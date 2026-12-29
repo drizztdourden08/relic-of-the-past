@@ -40,7 +40,8 @@ const GEAR_HINTS: Partial<Record<PauseSection, PauseHintId>> = {
   passive: 'assignAction',
 };
 
-const DUNGEON_RECORDS: readonly string[] = ['item-052', 'item-038', 'item-051'];
+const KEYLESS_DUNGEON_RECORDS: readonly string[] = ['item-052', 'item-038'];
+const DUNGEON_RECORDS: readonly string[] = [...KEYLESS_DUNGEON_RECORDS, 'item-051'];
 const NO_PALACE = 0xff;
 const TOP_BIT = 0x8000;
 
@@ -56,6 +57,6 @@ const AT_REST: HeroPose = { action: 0x00, frame: 0, facing: 1, offsetX: 0, offse
 
 export {
   ARMOUR_OUTFITS, AT_REST, CLUSTER_INSET, CLUSTER_TOP, DUNGEON_RECORDS, FIRST_CELL, GAME_FPS, GEAR_HINTS, HINT_COLUMNS,
-  MAX_GLOVES, MENU_INSET, NO_PALACE, PASSIVE_RECORDS, PAUSE_HERO_PLACE, PICKED_SPRITE_SIZE, REFUSE_MS, SCREEN_Y, SECTION_OF,
+  KEYLESS_DUNGEON_RECORDS, MAX_GLOVES, MENU_INSET, NO_PALACE, PASSIVE_RECORDS, PAUSE_HERO_PLACE, PICKED_SPRITE_SIZE, REFUSE_MS, SCREEN_Y, SECTION_OF,
   STICK_OF_AXIS, TABS_X, TABS_Y, TOP_BIT,
 };

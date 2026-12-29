@@ -2,9 +2,7 @@
 import { itemAt } from '../../checked-read';
 import type { DungeonRoomRecord, NativeDungeonLayer } from '../../dungeon/model';
 import { ROOM_SIDE } from './second-cartridge-chambers.constants';
-import type { RoomPatch } from './second-cartridge-chambers.type';
-
-type CellArrays = Pick<NativeDungeonLayer, 'collision' | 'gbaWords' | 'snesWords'>;
+import type { CellArrays, RoomPatch } from './second-cartridge-chambers.type';
 
 const copyCell = (target: CellArrays, at: number, source: CellArrays, from: number): void => {
   target.gbaWords[at] = itemAt(source.gbaWords, from, 'Chamber cell');

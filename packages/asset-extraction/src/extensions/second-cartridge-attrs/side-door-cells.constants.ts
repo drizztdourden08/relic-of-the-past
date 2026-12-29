@@ -1,5 +1,5 @@
 /* @layer shared-asset-extraction @kind constants */
-const SIDE_DOOR_STRIPE = 0x89;
+const SIDE_DOOR_STRIPE = 0x81;
 
 const SIDE_DOOR_ROWS = [32, 33] as const;
 

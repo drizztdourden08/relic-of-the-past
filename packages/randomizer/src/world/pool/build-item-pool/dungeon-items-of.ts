@@ -9,12 +9,13 @@ import type { WorldDungeon } from '../../region.type';
 const dungeonItemsOf = (
   dungeon: WorldDungeon, keyDropShuffle: boolean, lockedScopeLocations: ReadonlySet<LocationKey>,
 ): ItemKey[] => {
-  const items: ItemKey[] = Array<ItemKey>(dungeon.smallKeyCount).fill(dungeon.smallKey);
+  const smallKeys: ItemKey[] = dungeon.smallKey === null ? [] : [dungeon.smallKey];
+  const items: ItemKey[] = smallKeys.flatMap((key) => Array<ItemKey>(dungeon.smallKeyCount).fill(key));
   if (dungeon.bigKey !== null) items.push(dungeon.bigKey);
   if (dungeon.map !== null) items.push(dungeon.map);
   if (dungeon.compass !== null) items.push(dungeon.compass);
   if (!keyDropShuffle) removeCounted(items, lockedDropCounts(dungeon), 'drop table');
-  removeCounted(items, scopeLockedKeyCounts([dungeon.smallKey], lockedScopeLocations), 'npc-scope table');
+  removeCounted(items, scopeLockedKeyCounts(smallKeys, lockedScopeLocations), 'npc-scope table');
   return items;
 };
 

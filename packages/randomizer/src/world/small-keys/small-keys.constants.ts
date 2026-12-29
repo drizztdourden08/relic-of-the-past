@@ -5,6 +5,8 @@ import type { ItemId } from '@rotp/game-data';
 
 const MOST_KEYS_ASKED = 8;
 
-const SMALL_KEY_ITEMS: readonly ItemId[] = DUNGEON_ORDER.map((id) => worldDungeonOf(id).smallKey);
+const SMALL_KEY_ITEMS: readonly ItemId[] = DUNGEON_ORDER
+  .map((id) => worldDungeonOf(id).smallKey)
+  .filter((id): id is ItemId => id !== null);
 
 export { MOST_KEYS_ASKED, SMALL_KEY_ITEMS };

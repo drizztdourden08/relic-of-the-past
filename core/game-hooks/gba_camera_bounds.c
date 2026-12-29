@@ -50,7 +50,8 @@ static void HoldY(uint16 cam_min, uint16 cam_max) {
     return;
   room_bounds_y.a0 = room_bounds_y.b0 = cam_min;
   room_bounds_y.a1 = room_bounds_y.b1 = cam_max;
-  uint16 camera = BG2VOFS_copy2 < cam_min ? cam_min : BG2VOFS_copy2 > cam_max ? cam_max : BG2VOFS_copy2;
+  uint16 camera = BG2VOFS_copy2 < cam_min ? cam_min : BG2VOFS_copy2 > cam_max ? cam_max
+                                                                              : BG2VOFS_copy2;
   if (camera == BG2VOFS_copy2)
     return;
   BG2VOFS_copy2 = BG1VOFS_copy2 = BG2VOFS_copy = BG1VOFS_copy = camera;
@@ -62,7 +63,7 @@ static void HoldY(uint16 cam_min, uint16 cam_max) {
 static void GiveBackY(void) {
   if (room_bounds_y.b0 != room_bounds_y.b1)
     return;
-  uint16 top = (uint16)((dungeon_room_index & 0xff) >> kRoomRowShift << kRoomSpanShift);
+  uint16 top = (uint16)(dungeon_room_index >> kRoomRowShift << kRoomSpanShift);
   uint16 half = top + (link_quadrant_y ? kHalfRoom : 0);
   room_bounds_y.a0 = half;
   room_bounds_y.a1 = half + kLastRow;

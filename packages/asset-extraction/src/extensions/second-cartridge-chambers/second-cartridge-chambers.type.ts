@@ -1,4 +1,7 @@
 /* @layer shared-asset-extraction @kind types */
+import type { NativeDungeonLayer } from '../../dungeon/model';
+
+type CellArrays = Pick<NativeDungeonLayer, 'collision' | 'gbaWords' | 'snesWords'>;
 
 interface CellPosition {
   x: number;
@@ -37,4 +40,4 @@ interface PlacedObject extends CellPosition {
   id: number;
 }
 
-export type { CellBlock, CellPosition, PlacedObject, RoomPatch, SideChamber, TypedPosition };
+export type { CellArrays, CellBlock, CellPosition, PlacedObject, RoomPatch, SideChamber, TypedPosition };

@@ -4,7 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useTouchProfileActive } from '@app/input/touch-pad/useTouchProfileActive';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
-import { useGameUIStore } from '@app/stores/game-ui-store';
+import { dungeonItemPalaceOf, useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';
 import { usePadBindings } from '@app/hud/touch-pad-place';
 import { useStatusModel } from '../../EnhancedPauseView/behavior/useStatusModel';
@@ -17,7 +17,7 @@ const useMenuGame = (): MenuGame => {
   const hud = useGameUIStore((s) => s.hud);
   const dungeonProgress = useGameUIStore((s) => s.dungeonProgress);
   const fourSword = useGameUIStore((s) => s.fourSword);
-  const palaceIndex = useGameUIStore((s) => s.map.palaceIndex);
+  const palaceIndex = useGameUIStore(dungeonItemPalaceOf);
   const fileNumber = useGameUIStore((s) => s.saveMenu.fileNumber);
   const activeItem = useGameUIStore((s) => s.hostMenu.activeItem);
   const { scheme, assignments } = useControlSchemeStore();

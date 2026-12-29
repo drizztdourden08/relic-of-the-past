@@ -3,10 +3,12 @@ import { ITEM } from '../../../item-ids';
 import { canCrossDarkRoom } from '../../../dark-rooms/can-cross-dark-room';
 import { PALACE_ENTRY_PRICE, PALACE_LOCATION, PALACE_SWORDS } from '../../../four-sword-palace';
 import { allOf, anyOf, hasItem } from '../../combinators';
-import { arrows, canActivateCrystalSwitch } from '../../helper-rules';
+import { arrows, canActivateCrystalSwitch, hasFireSource, kill } from '../../helper-rules';
 import { canAfford } from '../../prices/can-afford';
 import { bossDefeatOf } from '../bosses';
 import type { RuleEntry } from '../../rule-entry.type';
+
+const MAP_CHAMBER_GUARDS = 2;
 
 const DARK_LINKS_DEFEAT = anyOf(hasItem(ITEM.temperedSword), hasItem(ITEM.goldenSword), hasItem(ITEM.hammer));
 
@@ -34,6 +36,8 @@ const PALACE_RULES: readonly RuleEntry[] = [
   { kind: 'location', target: PALACE_LOCATION.mothulaPedestal, mode: 'set', rule: bossDefeatOf('actor-141') },
   { kind: 'location', target: PALACE_LOCATION.blindPedestal, mode: 'set', rule: bossDefeatOf('actor-149') },
   { kind: 'location', target: PALACE_LOCATION.darkLinks, mode: 'set', rule: DARK_LINKS_DEFEAT },
+  { kind: 'location', target: PALACE_LOCATION.mapChest, mode: 'set', rule: kill(MAP_CHAMBER_GUARDS) },
+  { kind: 'location', target: PALACE_LOCATION.compassChest, mode: 'set', rule: hasFireSource },
 ];
 
 export { PALACE_RULES };

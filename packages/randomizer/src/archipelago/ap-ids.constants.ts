@@ -480,6 +480,8 @@ const AP_LOCATION_IDS: Readonly<Record<LocationKey, number>> = {
   'check-661': 0x525001DA,
   'check-662': 0x525001DB,
   'check-663': 0x525001DC,
+  'check-664': 0x52500220,
+  'check-665': 0x52500221,
 };
 
 const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
@@ -960,6 +962,8 @@ const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
   0x525001DA: 'Palace of the Four Sword - Mothula Pedestal',
   0x525001DB: 'Palace of the Four Sword - Blind Pedestal',
   0x525001DC: 'Palace of the Four Sword - Dark Links',
+  0x52500220: 'Palace of the Four Sword - Map Chest',
+  0x52500221: 'Palace of the Four Sword - Compass Chest',
 };
 
 const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
@@ -1246,6 +1250,8 @@ const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
   'item-181': 0x52510118,
   'item-182': 0x52510119,
   'item-183': 0x5251011A,
+  'item-184': 0x5251011B,
+  'item-185': 0x5251011C,
 };
 
 const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
@@ -1532,6 +1538,8 @@ const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
   0x52510118: 'Four Sword (Red)',
   0x52510119: 'Four Sword (Blue)',
   0x5251011A: 'Four Sword (Purple)',
+  0x5251011B: 'Map (Palace of the Four Sword)',
+  0x5251011C: 'Compass (Palace of the Four Sword)',
 };
 
 export { AP_ITEM_IDS, AP_ITEM_NAMES, AP_LOCATION_IDS, AP_LOCATION_NAMES };

@@ -5,7 +5,7 @@ export { foreignItemLine } from '../../foreign-item-line';
 export type { ForeignItem, ForeignItemOf, ForeignOwners } from '../../foreign-item-line';
 export type { PollEntry } from '../../location-poller/location-poller.type';
 export { buildHeapReads, liveRoomWordReader, thresholdMet } from '../../poll-heap-reads';
-export type { HeapReads } from '../../poll-heap-reads';
+export type { HeapReads, RoomWordSource } from '../../poll-heap-reads';
 export { pondDemandLineKey } from '../../pond-demand-line-key';
 export { pondDemandSessionOf } from '../../pond-demand-rows';
 export type { PondDemandSessionPlan } from '../../pond-demand-rows';

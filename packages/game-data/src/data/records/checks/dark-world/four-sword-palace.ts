@@ -56,7 +56,7 @@ const FOUR_SWORD_PALACE_CHECKS: CheckRecord[] = [
     regionId: 'region-240',
     dungeonId: 'dungeon-014',
     name: 'Palace of the Four Sword - Map Chest',
-    vanillaItemIds: ['item-184'],
+    vanillaItemIds: ['item-052'],
   },
   {
     id: 'check-665',
@@ -66,7 +66,7 @@ const FOUR_SWORD_PALACE_CHECKS: CheckRecord[] = [
     regionId: 'region-240',
     dungeonId: 'dungeon-014',
     name: 'Palace of the Four Sword - Compass Chest',
-    vanillaItemIds: ['item-185'],
+    vanillaItemIds: ['item-038'],
   },
 ];
 
