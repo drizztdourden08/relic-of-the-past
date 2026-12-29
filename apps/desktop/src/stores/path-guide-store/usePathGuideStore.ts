@@ -1,9 +1,7 @@
 /* @layer renderer-stores @kind logic */
 import { create } from 'zustand';
-import type { PathGuideShown, PathGuideState, PathNewsFacts } from './path-guide-store.type';
-
-const NO_FACTS: PathNewsFacts = { screens: 0, palace: null };
-const NOTHING: PathGuideShown = { target: null, news: 'none', ...NO_FACTS };
+import { NO_FACTS, NOTHING } from './path-guide-store.constants';
+import type { PathGuideState } from './path-guide-store.type';
 
 const usePathGuideStore = create<PathGuideState>((set) => ({
   ...NOTHING,

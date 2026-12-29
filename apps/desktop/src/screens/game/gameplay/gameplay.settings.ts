@@ -5,7 +5,7 @@ import { flyingTileDesignShown } from '@app/settings-controls/gameplay/flying-ti
 import { flyingTileSetShown } from '@app/settings-controls/gameplay/flying-tile-set-shown';
 import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
 import { PATH_COLOUR_CHOICES, PATH_HIDDEN_CHOICES, PATH_LOOK_CHOICES } from '@app/settings-controls/gameplay/path-choices.constants';
-import { asCount, asMinutes, asPercent, asSeconds } from '@app/settings-controls/gameplay/setting-formats';
+import { asCount, asMinutes, asPercent, asSeconds } from '@app/settings-controls/gameplay/setting-formats.constants';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.gameplay'), icon: 'gamepad-2', order: 1, keywords: ['gameplay', 'auto save', 'turbo', 'dialog', 'cheats', 'vanilla safe'] };
 

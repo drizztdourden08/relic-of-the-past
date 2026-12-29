@@ -15,6 +15,8 @@ interface PathSpot {
   column: number;
 }
 
+type IsWalked = (spot: PathSpot) => boolean;
+
 interface PathStand {
   isIndoors: boolean;
   index: number;
@@ -105,6 +107,6 @@ interface PathFinder {
 }
 
 export type {
-  DrawnWay, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
+  DrawnWay, IsWalked, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
   PathReplySlip, PathSpot, PathStand, PlaceWatch,
 };

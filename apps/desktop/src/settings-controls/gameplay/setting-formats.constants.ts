@@ -1,4 +1,4 @@
-/* @layer renderer-app @kind logic */
+/* @layer renderer-app @kind constants */
 const asMinutes = (seconds: number): string => (seconds >= 60 ? `${Math.floor(seconds / 60)}m` : `${seconds}s`);
 
 const asCount = (value: number): string => String(value);
