@@ -80,4 +80,6 @@ interface RunCardActionsProps {
   canSave: boolean;
 }
 
-export type { CardFace, CardNotice, CardSource, RunCardActionsProps, RunCardDialogProps, RunCardDialogState, RunCardWords, SeedOptionValues, TextOf };
+type SeedLabels = Pick<RunCardWords, 'seed' | 'seedCode'>;
+
+export type { CardFace, CardNotice, CardSource, RunCardActionsProps, RunCardDialogProps, RunCardDialogState, RunCardWords, SeedLabels, SeedOptionValues, TextOf };
