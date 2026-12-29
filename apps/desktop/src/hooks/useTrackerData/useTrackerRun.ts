@@ -5,6 +5,7 @@ import { liveChestItems } from '@rotp/game-data';
 import type { RunContext } from '@rotp/game-data';
 import { namedPlacementView } from '../../game/randomizer-client';
 import type { PlacementView } from '../../game/randomizer-client';
+import { useLeftOpenStore } from '../../stores/left-open-store';
 import { useStreamerMode } from '../useStreamerMode';
 import { shownCheckTexts } from './shown-check-texts';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
@@ -14,6 +15,7 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
   const { placement } = session;
   const foreignOwners = useStreamerMode() ? undefined : session.foreignOwners;
   const text = useText();
+  const leftOpen = useLeftOpenStore((state) => state.checkIds);
 
   const placementView: PlacementView = useMemo(
     () => namedPlacementView(placement, foreignOwners, text), [placement, foreignOwners, text],
@@ -27,10 +29,10 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
       ? {
         kind: runKind, placedItems: placementView.itemByCheck,
         foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
-        shownTexts: shownCheckTexts,
+        leftOpen, shownTexts: shownCheckTexts,
       }
       : { kind: runKind, liveItems, shownTexts: shownCheckTexts }),
-    [placement, runKind, placementView, liveItems],
+    [placement, runKind, placementView, liveItems, leftOpen],
   );
 
   return { placementView, run };

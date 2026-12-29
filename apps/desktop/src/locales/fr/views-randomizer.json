@@ -51,6 +51,8 @@
   "tracker.badge.swap": "échange",
   "tracker.badge.now": "maintenant",
   "tracker.badge.not-now": "pas maintenant",
+  "tracker.badge.left-open": "encore là",
+  "tracker.left-open.title": "Récupéré par le multiworld. Link peut encore l'ouvrir, mais l'objet est déjà compté.",
   "tracker.swap.already": "Ce coffre contient : {primary}. Vous en avez déjà un, il donne donc : {standIn}.",
   "tracker.swap.pending": "Ce coffre contient : {primary}. Une fois que vous en avez un, il donne : {standIn} à la place.",
   "tracker.facet-category.world": "Monde",

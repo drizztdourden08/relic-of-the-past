@@ -51,6 +51,8 @@
   "tracker.badge.swap": "scambio",
   "tracker.badge.now": "ora",
   "tracker.badge.not-now": "non ora",
+  "tracker.badge.left-open": "ancora lì",
+  "tracker.left-open.title": "Raccolto tramite il multiworld. Link può ancora aprirlo, ma l'oggetto è già contato.",
   "tracker.swap.already": "Questo forziere contiene: {primary}. Ne hai già uno, quindi dà: {standIn}.",
   "tracker.swap.pending": "Questo forziere contiene: {primary}. Una volta che ne hai uno, dà invece: {standIn}.",
   "tracker.facet-category.world": "Mondo",
