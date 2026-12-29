@@ -2731,8 +2731,8 @@
             "kind": "element",
             "id": "panel-buttons",
             "element": {"type": "part", "name": "live-buttons", "with": {"align": "center"}},
-            "scale": 0.76,
-            "margin": {"top": 4}
+            "scale": 0.64,
+            "margin": {"top": 5.5, "bottom": -6}
           },
           {"kind": "element", "id": "panel-rule-row-3", "element": {"type": "part", "name": "streamer-rule"}},
           {
