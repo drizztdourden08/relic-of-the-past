@@ -4547,6 +4547,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hide-and-seek:title': Record<never, never>;
     'hide-and-seek:open.note': Record<never, never>;
     'hide-and-seek:open.no-game': Record<never, never>;
+    'hide-and-seek:open.no-link': Record<never, never>;
     'hide-and-seek:open.of': { name: string | number };
     'hide-and-seek:tool.open': Record<never, never>;
     'hide-and-seek:tool.join': Record<never, never>;
@@ -4622,6 +4623,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hide-and-seek:rule.places.houses': Record<never, never>;
     'hide-and-seek:rule.places.dungeons': Record<never, never>;
     'hide-and-seek:rule.places.special': Record<never, never>;
+    'hide-and-seek:rule.regions': Record<never, never>;
+    'hide-and-seek:rule.all-regions': Record<never, never>;
     'hide-and-seek:rule.fly': Record<never, never>;
     'hide-and-seek:rule.see': Record<never, never>;
     'hide-and-seek:rule.all-items': Record<never, never>;
@@ -4659,7 +4662,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hide-and-seek:song.23': Record<never, never>;
     'hide-and-seek:round.number': { number: string | number };
     'hide-and-seek:round.hide-now': { time: string | number };
-    'hide-and-seek:round.done-hint': Record<never, never>;
     'hide-and-seek:round.you-hide': { time: string | number };
     'hide-and-seek:round.found-by': { found: string | number; all: string | number };
     'hide-and-seek:round.close': { count: string | number };
