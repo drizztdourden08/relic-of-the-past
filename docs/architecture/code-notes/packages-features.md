@@ -64,11 +64,12 @@ Field meanings:
 
 ## packages/features/src/flying-tiles/
 
-- The patterns of the rooms whose floor tiles rise and fly at the player. A pattern is drawn as rows of text: a dot is floor, a mark is a tile, and the marks (`0` to `9`, then `a` to `l`) give the order the tiles rise. No pattern has more than 22 tiles, the number the game sends.
-- `wide` goes into the open rooms. `narrow` is for a room where the wide one has no place, such as the room of spikes with six free columns. The core tries both, moved by a cell or two and mirrored.
-- `waits` are the frames from one tile to the next, repeated to the end of the pattern. Tiles a few frames apart fly as one group, and one step to the side dodges them all.
-- `level` was measured: two simple players that dodge ran every pattern in all six rooms, and their hits, in total and per second, were set against those of the original.
-- `ORIGINAL_TILES` is the order of the game's own 22 tiles, for its picture only. The original runs the game's code.
+- The designs of the rooms whose floor tiles rise and fly at the player, all from The Legend of Zelda. A design is drawn as rows of text, one mark for each small tile of 8 pixels: a `#` is pressed into the floor, a dot is floor.
+- `wide` is 20 by 18, the floor of every one of these rooms, so it fills the room and stands in its middle. `small` is 12 by 14, the floor that is free between the spikes of one room and beside the cut corner of another. A design that cannot be read that small has `null`, and another one comes in those rooms.
+- `draws` is the way the drawing is pressed in, `rises` the order its big tiles (16 pixels) fly in. At most 22 fly, the number the game sends. They are picked evenly from the drawing, whole ones first.
+- `waits` are the frames from one tile to the next, repeated to the end. Tiles a few frames apart fly as one group, and one step to the side dodges them all.
+- `level` was measured: two simple players that dodge ran every design in all six rooms, and their hits, in total and per second, were set against those of the original.
+- A small tile with pressed ones on all four sides takes the inside look, the hollow's texture with no edge. The others take the quarter of the hollow whose edge lies outward.
 
 ## packages/features/src/gba-differences.constants.ts
 

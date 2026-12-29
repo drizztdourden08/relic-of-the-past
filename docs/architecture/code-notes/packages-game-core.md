@@ -356,9 +356,9 @@ frame, when given, is uploaded separately and mirrored with its blue and red cha
 
 ## packages/game-core/src/flying-tiles/
 
-- `flyingTileTable` packs all patterns for `WasmSetFlyingTiles` (core/game-hooks/flying_tiles.c): for each one the wide and then the narrow layout, each as a count, the cells (x in the low four bits, y in the high four) and the waits in steps of two frames.
-- `allowedFlyingTiles` is one bit per pattern: one bit for a chosen pattern, all of them for Surprise, some for the favorites. The core picks among the set bits as the room is entered and skips the pattern of the time before.
-- The gate is bit 16 of gate word 2 (`kFlyingTiles_Gate`), so Vanilla Safe strips it. With Original the bit is down and the table is never read.
+- `flyingTileTable` packs all designs for `WasmSetFlyingTiles` (core/game-hooks/flying_tiles_table.c): for each one the wide and then the small layout, each as a width, a height, the number of drawing steps, the number of tiles that rise, a byte per small tile (its step in the low five bits, its look above), the spots and the waits in steps of two frames. A layout that does not exist is a single 0.
+- `allowedFlyingTiles` is one bit per design. The core picks among the set bits as the room is entered and skips the design of the time before.
+- The gate is bit 13 of gate word 2 (`kFlyingTiles_Gate`), so Vanilla Safe strips it. In the Vanilla mode the bit is down and no table is sent.
 
 ## packages/game-core/src/follower-state.ts
 

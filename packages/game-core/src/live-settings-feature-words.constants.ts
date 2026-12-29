@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 const FEATURES2_FLAGS = {
-  flyingTiles: 1 << 13,
+  flyingTilesMode: 1 << 13,
   jaTitleScreen: 1 << 19,
   jaFileSelectStyle: 1 << 23,
   widescreenPlayArea: 1 << 24,
@@ -24,6 +24,6 @@ const JA_GRAPHICS_KEYS = ['jaTitleScreen', 'jaFileSelectStyle'] as const;
 
 const LANG_GRAPHICS_KEYS = ['langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits'] as const;
 
-const PLAIN_FEATURE_KEYS = ['titleOverride', 'flyingTiles', 'extendedLetters', 'mapMemory', 'languageScreens'] as const;
+const PLAIN_FEATURE_KEYS = ['titleOverride', 'flyingTilesMode', 'extendedLetters', 'mapMemory', 'languageScreens'] as const;
 
 export { BUG_FIX_WORD_FEATURES2, FEATURES2_FLAGS, JA_GRAPHICS_KEYS, LANG_GRAPHICS_KEYS, PLAIN_FEATURE_KEYS };

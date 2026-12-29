@@ -55,11 +55,11 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     live: true,
   },
   {
-    id: 'flyingTiles',
-    label: msg('features:feature.flyingTiles.label'),
+    id: 'flyingTilesMode',
+    label: msg('features:feature.flyingTilesMode.label'),
     description:
-      'The rooms whose floor tiles rise and fly run a pattern of the host: its hollows are pressed into the floor first, then the tiles rise in the rhythm of the pattern. The tile itself, the way the room clears and the length of the attack stay as shipped. The entry is requested when the `flyingTiles` setting is not `original`; the patterns and the allowed set travel apart (WasmSetFlyingTiles).',
-    userMessage: msg('features:feature.flyingTiles.message'),
+      'The rooms whose floor tiles rise and fly run a design of the host: its whole drawing is pressed into the floor first, then up to 22 tiles rise out of it in the rhythm of the design. The tile itself, the way the room clears and the length of the attack stay as shipped. The entry is requested when the `flyingTilesMode` setting is not `vanilla`; the designs and the allowed set travel apart (WasmSetFlyingTiles).',
+    userMessage: msg('features:feature.flyingTilesMode.message'),
     group: 'Quality of life',
     kind: 'features0-bit',
     origin: 'relic',
