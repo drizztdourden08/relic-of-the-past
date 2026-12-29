@@ -1,4 +1,5 @@
 /* @layer shared-types @kind barrel */
+export type { HudCap, HudCapColor, HudCapLetter } from './hud-cap';
 export type {
   HudAction, HudBarSpec, HudControllerSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec,
   HudList, HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,
@@ -57,7 +58,7 @@ export type {
   HudButtonVerb,
 } from './hud-button';
 export type {
-  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec,
 } from './hud-shape';
 export type { HudCountdownSpec, HudCountdownVariantChoice } from './hud-countdown';
 export type {

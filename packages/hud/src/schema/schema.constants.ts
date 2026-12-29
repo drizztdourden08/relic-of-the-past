@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind constants */
 import { fieldsOf } from './fields-of';
 import { ACTION_TABLE } from './tables/action-table.constants';
+import { CAP_COLOR_TABLE, CAP_LETTER_TABLE, CAP_TABLE, SHAPE_PICTURES_TABLE } from './tables/cap-tables.constants';
 import { FLEX_TABLE, GRID_TABLE, RING_TABLE } from './tables/container-tables.constants';
 import { CONTROL_PARTS, RUPEE_RULE_TABLE } from './tables/control-parts.constants';
 import { FOCUS_TABLE, NEIGHBOUR_TABLE, PRESS_TABLE, STATE_TABLE } from './tables/focus-tables.constants';
@@ -59,6 +60,10 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   'notice-place': fieldsOf(NOTICE_PLACE_TABLE),
   'notice-timing': fieldsOf(NOTICE_TIMING_TABLE),
   'rupee-rule': fieldsOf(RUPEE_RULE_TABLE),
+  cap: fieldsOf(CAP_TABLE),
+  'cap-color': fieldsOf(CAP_COLOR_TABLE),
+  'cap-letter': fieldsOf(CAP_LETTER_TABLE),
+  'shape-pictures': fieldsOf(SHAPE_PICTURES_TABLE),
 };
 
 export { HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_ELEMENT_KINDS, HUD_INPUT_KINDS, HUD_NODE_FIELDS, HUD_TABLES };

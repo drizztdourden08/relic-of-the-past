@@ -29,6 +29,7 @@ const hudDataScope = (
   holding: flag(vitals.holding),
   slot_count: slotCount,
   pressed_slot: 0,
+  dpad_held: 0,
   countdown_active: countdown.active ? 1 : 0,
   countdown_seconds: countdown.active ? countdown.seconds : 0,
   countdown_frames: countdown.active ? countdown.frames : 0,

@@ -1,5 +1,6 @@
 {
   "id": "joycon",
+  "colors": { "rest": "#454a57" },
   "face": [
     { "at": "NORTH", "x": 1, "y": 0 },
     { "at": "WEST", "x": 0, "y": 1 },
@@ -12,5 +13,6 @@
     { "at": "DPAD_RIGHT", "x": 2, "y": 1 },
     { "at": "DPAD_DOWN", "x": 1, "y": 2 }
   ],
-  "more": ["LEFT_TRIGGER", "LEFT_SHOULDER", "RIGHT_SHOULDER", "RIGHT_TRIGGER", "LEFT_PADDLE1", "RIGHT_PADDLE1", "LEFT_PADDLE2", "RIGHT_PADDLE2", "LEFT_STICK", "RIGHT_STICK", "BACK", "START", "GUIDE", "MISC1"]
+  "top": { "left": ["LEFT_TRIGGER", "LEFT_SHOULDER"], "right": ["RIGHT_SHOULDER", "RIGHT_TRIGGER"] },
+  "more": ["LEFT_PADDLE1", "RIGHT_PADDLE1", "LEFT_PADDLE2", "RIGHT_PADDLE2", "LEFT_STICK", "RIGHT_STICK", "BACK", "START", "GUIDE", "MISC1"]
 }

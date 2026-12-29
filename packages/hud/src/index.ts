@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export {
   HUD_ART, HUD_CONTROLLER_KINDS, HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
-  HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr,
+  HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, capColor, clampFinite, compileExpr,
   compileExprCacheSize, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
   isHudArt, isHudScopeExtra, isHudVariableName, resolveValue, rupeePicture, sampleControls, suggestVariableName,
 } from './data';
@@ -74,7 +74,7 @@ export type {
   HudNoticeTiming, HudNoticeTone, HudNoticeValues, HudNotices, HudOutline, HudPage, HudPageOutletSpec, HudPart,
   HudPartInput, HudPartSpec, HudPartTree, HudPlace, HudPress, HudQuickMenu, HudRadius, HudRepeatSpec, HudRingContainer,
   HudBlend, HudPanel, HudPanelSide, HudScreenSide, HudScroll, HudShadow, HudShapeColors, HudShapeKind, HudShapeLook,
-  HudShapeOutline, HudShapeOutlineStep, HudShapeSpec, HudStretched, HudTexture, HudWordsByLanguage, Paint, Value,
+  HudCap, HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec, HudStretched, HudTexture, HudWordsByLanguage, Paint, Value,
   HudControlSlot, HudControllerKind, HudControllerSpec, HudControls, HudControlsSpec, HudRupeeRule, HudRupeeSpec,
   HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
   HudTextSpriteSet, HudTextStroke, HudTint, HudTintMode, HudTransition, HudTransitionProperty, HudWords,

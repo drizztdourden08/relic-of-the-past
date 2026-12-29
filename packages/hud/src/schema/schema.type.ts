@@ -13,7 +13,7 @@ type HudFieldGroup =
 type HudTableName =
   | 'focus' | 'neighbours' | 'press' | 'state' | 'list' | 'sort' | 'menu' | 'page' | 'quick' | 'veil' | 'pose' | 'frame'
   | 'notices' | 'notice-show' | 'notice-place' | 'notice-timing' | 'rupee-rule' | 'panel'
-  | 'stretched' | 'texture';
+  | 'stretched' | 'texture' | 'cap' | 'cap-color' | 'cap-letter' | 'shape-pictures';
 
 interface HudFieldChoice<T extends string = string> { value: T; label: Message }
 

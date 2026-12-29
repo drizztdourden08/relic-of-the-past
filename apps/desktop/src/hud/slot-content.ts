@@ -3,6 +3,7 @@ import { buildItemCells, clampGearTier, gearTierCells, maxGearTier } from '@rotp
 import { resolveGlyph } from '@rotp/input-mapping';
 import { controllerContent } from './controller-content';
 import { controlsOf } from './controller-kind';
+import { dpadGlyph } from './dpad-glyph';
 import { namedPackGlyph } from './named-pack-glyph';
 import { packSlotGlyph } from './pack-slot-glyph';
 import { slotScope } from './slot-scope';
@@ -68,7 +69,8 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
   const controller = controllerContent({ slots, family, packId, glyph });
 
   return {
-    slots: content, filledSlots, glyph, controller, controls: controlsOf(kind, slots), signature, scope: slotScope(input),
+    slots: content, filledSlots, glyph, dpad: dpadGlyph(kind, packId, packs), controller, controls: controlsOf(kind, slots),
+    signature, scope: slotScope(input),
   };
 };
 

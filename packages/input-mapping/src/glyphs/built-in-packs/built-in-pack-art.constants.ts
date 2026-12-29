@@ -17,4 +17,8 @@ const SNES_ICON_KEYS: Record<SnesButton, string> = {
   Up: 'snes-dup', Down: 'snes-ddown', Left: 'snes-dleft', Right: 'snes-dright',
 };
 
-export { GENERIC_PACK_ART, SNES_ICON_KEYS };
+const DPAD_ICON_KEYS: IconKeyTable = {
+  switch: 'switch-dpad', xbox: 'xbox-dpad', playstation: 'ps-dpad', gc: 'gc-dpad', snes: 'snes-dpad', generic: 'generic-dpad',
+};
+
+export { DPAD_ICON_KEYS, GENERIC_PACK_ART, SNES_ICON_KEYS };

@@ -14,6 +14,7 @@ const SHAPE_PART: HudElementTable['shape'] = {
     look: customField({ key: 'hud-editor:shape-content.label.look' }),
     outline: customField({ key: 'hud-editor:shape-outline.label' }),
     colors: customField({ key: 'hud-editor:shape-color.fill' }),
+    pictures: customField({ key: 'hud-editor:shape-look.picture' }),
   },
 };
 
@@ -65,6 +66,13 @@ const PLAY_PARTS: Pick<
       press: {
         type: 'choice', group: 'content', choices: HUD_PRESSES, label: { key: 'hud:schema.glyph.press' },
         note: { key: 'hud:schema.glyph.press.note' },
+      },
+      cap: {
+        type: 'object', of: 'cap', group: 'content', label: { key: 'hud:schema.glyph.cap' },
+        note: { key: 'hud:schema.glyph.cap.note' },
+      },
+      live: {
+        type: 'flag', group: 'content', label: { key: 'hud:schema.glyph.live' }, note: { key: 'hud:schema.glyph.live.note' },
       },
     },
   },

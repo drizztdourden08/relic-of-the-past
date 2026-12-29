@@ -1,6 +1,7 @@
 /* @layer shared-types @kind types */
 import type { SdlAxisName, SdlButtonName } from '@rotp/game-data';
 import type { HudButtonSpec } from '../hud-button';
+import type { HudCap } from '../hud-cap';
 import type { HudControlsSpec } from '../hud-controls';
 import type { HudCountdownSpec } from '../hud-countdown';
 import type {
@@ -25,7 +26,7 @@ interface HudSwitchCase { when: string; node: HudNode }
 interface HudSwitchSpec { type: 'switch'; cases: HudSwitchCase[]; otherwise?: HudNode }
 
 type HudElementSpec =
-  | { type: 'glyph'; position?: HudGlyphPosition; slot?: Value; press?: HudMenuPress; pack?: string }
+  | { type: 'glyph'; position?: HudGlyphPosition; slot?: Value; press?: HudMenuPress; pack?: string; cap?: HudCap; live?: boolean }
   | { type: 'slot'; index: Value }
   | { type: 'sprite'; file: string | HudDataPicture; box?: { w: number; h: number }; outline?: boolean }
   | { type: 'spacer' }

@@ -1,14 +1,15 @@
 /* @layer shared-hud @kind logic */
 import { SDL_AXIS, SDL_BUTTON } from '@rotp/game-data';
-import { HUD_PRESSES, choiceValues } from '../../schema';
+import { HUD_PRESSES, choiceValues, fieldNames } from '../../schema';
 import { ISSUE } from '../issue-texts';
 import { checkKeys, oneOf } from '../validate-box';
+import { readFields } from '../validate-fields';
 import { slotValueAt } from './slot-value-at';
-import { SOURCES } from './glyph-spec.constants';
+import { LOOK_FIELDS, SOURCES } from './glyph-spec.constants';
 import type { HudGlyphPosition } from '../../types/hud-node';
 import type { NodeContext } from '../node-context.type';
 import type { SpecReader } from '../validate-node.type';
-import type { GlyphSource } from './glyph-spec.type';
+import type { GlyphSource, GlyphSpec } from './glyph-spec.type';
 
 const isGlyphPosition = (value: string): value is HudGlyphPosition =>
   value === 'DPAD' || value in SDL_BUTTON || value in SDL_AXIS;
@@ -35,14 +36,16 @@ const sourceAt = (value: Record<string, unknown>, path: string, ctx: NodeContext
 
 const glyphSpec: SpecReader = (value, path, ctx) => {
   const { issues, menu } = ctx;
-  checkKeys(value, ['type', 'pack', ...SOURCES], path, issues);
+  checkKeys(value, ['type', 'pack', ...fieldNames(LOOK_FIELDS), ...SOURCES], path, issues);
+  if (value.live !== undefined && value.position !== 'DPAD') issues.push({ path: `${path}.live`, message: ISSUE.position(value.position) });
   const named = SOURCES.filter((key) => value[key] !== undefined).length;
   if (named > 1 || (named === 0 && !menu)) {
     issues.push({ path, message: ISSUE.glyphSource() });
     return null;
   }
   const source = sourceAt(value, path, ctx);
-  return source && { type: 'glyph', ...source, ...(typeof value.pack === 'string' ? { pack: value.pack } : {}) };
+  const look = readFields<Pick<GlyphSpec, 'cap' | 'live'>>(value, LOOK_FIELDS, { path, ctx });
+  return source && { type: 'glyph', ...source, ...(typeof value.pack === 'string' ? { pack: value.pack } : {}), ...look };
 };
 
 export { glyphSpec };

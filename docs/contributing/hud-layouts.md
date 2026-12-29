@@ -97,15 +97,24 @@ same fields. `packages/hud/data/presets/` holds a ready-made example of most of 
 ### Buttons of the controller in use
 
 The `controls` element draws one button per slot, placed the way the controller in use has
-them. One file per controller family in `packages/hud/data/controllers/` says where the face
-buttons and the D-pad stand (`face`, `dpad`) and in which order the other buttons follow
-(`more`). A keyboard lists its rows of keys, and only the keys in use take room.
+them. One file per controller family in `packages/hud/data/controllers/` says how. From top to
+bottom the order is:
+
+1. `top`, the bumpers and triggers in one row, as on a controller seen from the front: those of the left
+   hand at the left end, those of the right hand at the right end. Without one that holds something
+   the row takes no room.
+2. `face`, the face buttons.
+3. `dpad`, the D-pad. With `arrange: "pad"` it stands to the left of the face buttons.
+4. `more`, the sticks, the paddles and the rest.
+
+A keyboard lists its rows of keys, and only the keys in use take room.
 
 The layout gives the look of one button in `button`, a node of its own. Inside it these
 numbers describe the button being drawn: `slot`, `filled`, `action`, `amount`, `has_amount`,
 `side`, `pressed`, `size`, `index`, `count`, `dpad`, and `x` and `y`, which say on which side of its group
 the button stands (-1, 0 or 1). `cross` is 1 when the buttons of the group stand around an empty middle,
-which leaves room there for the letters. `pressed` works in a menu.
+which leaves room there for the letters. `pressed` works in a menu. `keys` is 1 on a keyboard, where the
+arrow keys are four buttons and no D-pad.
 
 | Field | What it does |
 |-------|--------------|
@@ -119,6 +128,47 @@ The same element is the play screen's button block and a menu's button map.
 
 `holding` is 1 while Link holds something over his head. The built-in layouts use it to change the
 word on the action button from Lift to Throw.
+
+### Coloured buttons
+
+A `glyph` with a `cap` is drawn as a button of its controller. The button pictures are white with the
+letter cut out. The cap fills the body with a colour, and the letter gets its own colour and a dark
+edge. An empty `"cap": {}` uses the standard look.
+
+| Field | What it does |
+|-------|--------------|
+| `color` | one colour for every button |
+| `colors` | a list of `{ "on": "xbox", "at": "SOUTH", "color": "#3f9c35" }` for single buttons |
+| `letter` | `color`, `edge`, `size` (1 is the drawn size), and `x` and `y`, a move in parts of the button's width |
+| `edge`, `edgeWidth` | the line around the button, its width also in parts of the button |
+| `light`, `shade` | light at the top and shade at the bottom, 0 to 1. Both at 0 make a flat button |
+| `pressed` | 1 draws it pushed in |
+
+Without `color` and `colors` the button takes the colour in `colors` of its controller file, by
+position, and `rest` for every other button. A picture that has colours of its own, from a player's own
+pack for example, is never filled. The numbers can be formulas: Majora moves the letter to the side
+that the item leaves free.
+
+### The D-pad
+
+`{"type": "glyph", "position": "DPAD", "live": true}` draws the whole D-pad of the controller in use, from
+its glyph pack: white at rest, and each held direction in the pack's own red. Majora puts it in
+`dpadGround` and lays the items on the arms. A keyboard draws nothing there.
+
+A pack names the picture at rest in `dpad`. The four `DPAD_*` pictures show one direction pressed. The app joins
+the D-pad from both, one quarter per arm, so two directions can be red together. A player's pack
+with the four pictures and no `dpad` works too: an arm at rest comes from the picture of the opposite
+direction. `dpad_held` holds the pressed directions as a number: 1 up, 2 down, 4 left, 8 right.
+
+### Hearts and bars from drawings
+
+A `shape` with `"look": "picture"` fills a drawing. `pictures.full` is the full one and `pictures.empty`
+lies under it. `from` and `to` say where the fill starts and ends when the drawing has a margin. The heart
+setting (smooth or original) works on it as on a drawn heart. A frame that follows the mail is a `switch` on
+`armor` over the heart.
+
+A magic bar as wide as ten hearts needs no width of its own. The box of the hearts has the width of ten,
+the box around both has none, and the bar takes `"w": "fill"`.
 
 ### One button with two jobs
 
@@ -172,9 +222,15 @@ node draws one. `style.picture` stretches a drawing between corners that keep th
 `cut` trims the background and the texture to that drawing. `style.texture` repeats a drawing
 over the box, with a size, an opacity and a way to mix.
 
-Drawings that ship with the app are SVG files in `apps/desktop/public/hud-art/<layout>/`, listed
+Drawings that ship with the app are files in `apps/desktop/public/hud-art/<layout>/`, listed
 with their size and corner widths in `packages/hud/data/art.json`. A layout names one as
 `art/<layout>/<name>`, in a picture field too. Only drawings made for this project go there.
+
+- A smooth drawing is an SVG file.
+- Pixel art is a PNG file with a palette and `"ext": "png"` in the list. Save it four times as large as it was drawn,
+  every pixel a block of 4 by 4, and list the size it was drawn in. The app scales it down smoothly. That
+  gives exact pixels at whole sizes and even ones between them. The hearts of Majora are 32 dots wide on
+  a 1080 line screen for this reason.
 
 ### Panels, versions and pages without a tab
 
@@ -218,6 +274,7 @@ claiming a control exists.
 interface GlyphPack {
   id: string; name: string; builtIn: boolean;
   glyphs: Partial<Record<SdlButtonName | SdlAxisName, GlyphSource>>;
+  dpad?: GlyphSource;
   fallbackPack?: string;
 }
 ```
