@@ -18,7 +18,10 @@ const giveUpStored = async (runId: string, at: number): Promise<void> => {
 const onNewFile = async (slot: RunSlot, at: number): Promise<void> => {
   const { run, index } = useRunStore.getState();
   const runId = index.slots[slot]?.runId ?? null;
-  if (run !== null && run.slot === slot) {
+  if (run?.setup.race !== undefined) {
+    applyToRun({ kind: 'new-file', at });
+    await persistRun();
+  } else if (run !== null && run.slot === slot) {
     applyToRun({ kind: 'given-up', at });
     await persistRun();
   } else if (runId !== null) {

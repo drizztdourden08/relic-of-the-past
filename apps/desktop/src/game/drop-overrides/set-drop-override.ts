@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { log } from '../../log-bus';
 import { isArmableOverrideId, DROP_NO_FIRE_ID, TEMPLATE_MESSAGE } from '@rotp/randomizer';
 import { getModule, setDropOverridesActive } from '@rotp/game-core';
@@ -21,7 +22,7 @@ const setDropOverride = (params: SetDropOverrideParams): void => {
   reassertGateWord3();
   mod.ccall('WasmSetDropOverride', null, ['number', 'number', 'number', 'number', 'number'],
     [roomId, big ? 1 : 0, newItem, messageId, fireId]);
-  log.randomizer(`[Randomizer] Drop override set: room ${roomId} ${big ? 'big' : 'small'} `
+  logSeedSecret(`[Randomizer] Drop override set: room ${roomId} ${big ? 'big' : 'small'} `
     + `-> 0x${newItem.toString(16)} (msg ${messageId})`);
 };
 

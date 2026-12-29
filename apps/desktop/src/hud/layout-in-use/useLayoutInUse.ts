@@ -1,10 +1,14 @@
 /* @layer renderer-lib @kind hook */
 import { useEffect } from 'react';
+import { useProfilesStore } from '@drizztdourden08/brock-react';
+import { raceLayoutOf } from '@app/game/race/race-layout-of';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { applyLayoutInUse } from './apply-layout-in-use';
 
 const useLayoutInUse = (): void => {
-  const layoutId = useControlSchemeStore((s) => s.bindings?.layoutId);
+  const chosen = useControlSchemeStore((s) => s.bindings?.layoutId);
+  const race = useProfilesStore((s) => s.active?.race);
+  const layoutId = race === undefined || race.ownGroups.includes('hud') ? chosen : raceLayoutOf(race);
 
   useEffect(() => {
     const abort = new AbortController();

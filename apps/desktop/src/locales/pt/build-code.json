@@ -1,0 +1,10 @@
+{
+  "build": "Compilação",
+  "code": "Código da compilação",
+  "copy": "Copiar o hash completo",
+  "note": "Um programa alterado também pode alterar o que aparece aqui.",
+  "state.changed": "Compilação alterada ou própria",
+  "state.development": "Compilação de desenvolvimento",
+  "state.official": "Compilação oficial v{version}",
+  "state.unchecked": "Ainda não verificada"
+}

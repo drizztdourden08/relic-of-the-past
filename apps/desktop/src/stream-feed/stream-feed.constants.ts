@@ -9,6 +9,10 @@ const SLICE_KINDS: readonly SliceKind[] = [
   'look', 'menus', 'navigation',
 ];
 
+const WIDGETS_OF_SLICE: Readonly<Partial<Record<SliceKind, readonly string[]>>> = {
+  timer: ['timer'], tracker: ['checks', 'inventory'], input: ['controls'], mapping: ['controls'], music: ['music'],
+};
+
 const AREA_GROUPING = 'area';
 
 const CLOCK_SLACK_MS = 60;
@@ -45,5 +49,5 @@ const HIDDEN_NOTICE_KINDS: ReadonlySet<NoticeKind> = new Set<NoticeKind>(['hintO
 
 export {
   AREA_GROUPING, CHECK_NOTICE_KIND, CLOCK_SLACK_MS, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, ITEM_NOTICE_KINDS, KEPT_ROWS, KIND_OF_RUN,
-  LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE, SEED_MASK, SHOWN_MS, SLICE_KINDS, SLOW_BEATS,
+  LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE, SEED_MASK, SHOWN_MS, SLICE_KINDS, SLOW_BEATS, WIDGETS_OF_SLICE,
 };

@@ -32,6 +32,7 @@ export type { RunCardClock, RunCardContent, RunCardFact } from './run/RunCard';
 export { runCardText } from './run/run-card-text';
 export { cardPicture, cardPictureBlob } from './run/card-picture';
 export type { CardPicture } from './run/card-picture';
+export { raceLines } from './run/race-lines';
 export { CheckRun } from './run/CheckRun';
 export type { CheckRunWords, PickedRunFile } from './run/CheckRun';
 export { navigate } from './hooks/useLocation';

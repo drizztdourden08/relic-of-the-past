@@ -15,6 +15,7 @@ const emptyRunView = (status: RunViewStatus): RunView => ({
   marks: [],
   code: null,
   seedName: null,
+  race: null,
   bestGapMs: null,
 });
 

@@ -1,0 +1,10 @@
+{
+  "build": "Build",
+  "code": "Code du build",
+  "copy": "Copier le hachage complet",
+  "note": "Un programme modifié peut aussi modifier ce qui s'affiche ici.",
+  "state.changed": "Build modifié ou personnel",
+  "state.development": "Build de développement",
+  "state.official": "Build officiel v{version}",
+  "state.unchecked": "Pas encore vérifié"
+}

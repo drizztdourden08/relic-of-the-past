@@ -82,6 +82,8 @@
   "hud-count-layout.description": "Posición de los contadores de rupias, bombas, flechas y llaves respecto a la pantalla.",
   "hud-countdown-style.label": "Cuenta atrás",
   "hud-countdown-style.description": "Cómo se dibuja la cuenta atrás de los eventos cronometrados, como el juego de excavar o la superbomba.",
+  "map-memory.label": "Memoria del mapa",
+  "map-memory.description": "Recuerda para los mapas del HUD dónde has estado en el exterior y lo que una sala te ha mostrado.",
   "hud-streamer-mode.label": "Modo streamer",
   "hud-streamer-mode.description": "Oculta semillas, el registro de spoilers, nombres de guardados, direcciones de servidor, códigos de sala y nombres de otros jugadores. El HUD Relic pasa a un panel junto a la imagen.",
   "section.hud-dialog.title": "Cuadro de diálogo",

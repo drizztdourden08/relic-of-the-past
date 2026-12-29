@@ -82,6 +82,8 @@
   "hud-count-layout.description": "ルピー、爆弾、矢、カギのカウンターの画面上の位置です。",
   "hud-countdown-style.label": "カウントダウンタイマー",
   "hud-countdown-style.description": "穴掘りゲームやスーパー爆弾など、時間制限のあるイベントのカウントダウンの描き方です。",
+  "map-memory.label": "マップの記憶",
+  "map-memory.description": "地上で訪れた場所と部屋で見たものを、HUDのマップのために記憶します。",
   "hud-streamer-mode.label": "配信者モード",
   "hud-streamer-mode.description": "シード、ネタバレログ、セーブの名前、サーバーアドレス、部屋コード、ほかのプレイヤーの名前を隠します。Relicのステータス表示は画面横のパネルに移ります。",
   "section.hud-dialog.title": "会話ボックス",

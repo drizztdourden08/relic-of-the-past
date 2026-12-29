@@ -15,6 +15,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "game_hooks.h"
+#include "other_players.h"
 ZeldaEnv g_zenv;
 uint8 g_ram[131072];
 
@@ -776,6 +777,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // Sprites placed for the base frame on a frame whose scene the camera lock shifts: they keep their place.
   g_zenv.ppu->lockShiftSomeFixed = GameHook_LockFixedSlots(g_zenv.ppu->oamLockFixed);
   GbaAlttp_BlendSpritesUnderWater(g_zenv.ppu);
+  GameHook_OtherPlayersHandOver(g_zenv.ppu);  // the players of other games in this picture (other_players.c)
 
   // The iris writes its circle to the window through this indirect table. On the frames that widen it,
   // each transferred line also hands the renderer the circle's unclamped edges (iris_wide.c).
@@ -1354,7 +1356,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
   kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
-  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens,
+  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 
   // features3: cheats (the master + all four per-category permission bits), the randomizer item-override
   // table, tracker notifications, the custom player sprite/palette, and the HUD override all diverge

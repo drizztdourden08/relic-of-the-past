@@ -75,6 +75,7 @@ const sections: SectionDef[] = [
       { key: 'hudMagicMode', label: msg('settings-hud:hud-magic-mode.label'), description: msg('settings-hud:hud-magic-mode.description'), keywords: 'magic meter style bar accurate', control: { kind: 'choice', options: magicModes } },
       { key: 'hudCountLayout', label: msg('settings-hud:hud-count-layout.label'), description: msg('settings-hud:hud-count-layout.description'), keywords: 'counter layout position center original rupee bomb arrow key', control: { kind: 'choice', options: countLayouts } },
       { key: 'hudCountdownStyle', label: msg('settings-hud:hud-countdown-style.label'), description: msg('settings-hud:hud-countdown-style.description'), keywords: 'countdown timer pie pixel smooth digging super bomb', control: { kind: 'choice', options: countdownStyles } },
+      { key: 'mapMemory', label: msg('settings-hud:map-memory.label'), description: msg('settings-hud:map-memory.description'), keywords: 'map memory minimap dungeon map visited places secrets remember' },
     ],
   },
   minimapSection,

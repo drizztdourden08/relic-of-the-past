@@ -10,7 +10,7 @@ import { runSeedOf } from './run-seed-of';
 const seedFactsFor = async (profileId: string): Promise<SeedCardFacts | null> => {
   const profile = await loadProfile(platformFiles(), profileId);
   const randomizer = profile?.randomizer;
-  if (randomizer === undefined || randomizer.seed === '') return null;
+  if (randomizer === undefined || randomizer.seed === '' || profile?.race !== undefined) return null;
   return seedCardFacts({
     app: await appVersion(),
     romSha1: await romSha1Of(profile?.romFile),

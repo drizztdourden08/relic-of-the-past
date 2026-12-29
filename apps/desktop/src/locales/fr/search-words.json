@@ -136,6 +136,7 @@
   "setting.hudMagicMode": "magie, jauge de magie, barre de magie, mana, interface, affichage, barre d'état, Magic Meter, magic meter style bar accurate",
   "setting.hudCountLayout": "compteur, disposition, position, bombes, flèches, clés, interface, affichage, barre d'état, rubis, argent, Counter Layout, counter layout position center original rupee bomb arrow key",
   "setting.hudCountdownStyle": "horloge, temps, minuteur, compte à rebours, super bombe, creuser, interface, affichage, barre d'état, Countdown Timer, countdown timer pie pixel smooth digging super bomb",
+  "setting.mapMemory": "carte mémoire minicarte donjon lieux visités secrets retenir",
   "setting.dialogBox": "amélioré, original, style, apparence, dialogue, boîte de texte, bulle, message, Box, dialog box message text overlay enhanced original",
   "setting.dialogBoxFit": "largeur, ajuster, dialogue, boîte de texte, bulle, message, taille, grand, petit, échelle, Size, dialog box frame fit full message width shrink size",
   "setting.dialogButtonPrompts": "indications, boutons, touches, aide, guide, légende, dialogue, boîte de texte, bulle, message, Button Prompts, dialog box button prompts controls hints legend guide",

@@ -11,7 +11,7 @@ import type { RunHistoryRowProps } from '../RunHistory.type';
 
 const RunHistoryRow = ({ profileId, run, narrow, onShow }: RunHistoryRowProps) => {
   const t = useT();
-  const { id, status, seedName, startedAt, realMs, gameMs, code } = run;
+  const { id, status, seedName, race, startedAt, realMs, gameMs, code } = run;
   const handleSave = useCallback(() => {
     void saveStoredRun(profileId, id);
   }, [profileId, id]);
@@ -28,7 +28,7 @@ const RunHistoryRow = ({ profileId, run, narrow, onShow }: RunHistoryRowProps) =
 
   return (
     <ListItemRow
-      name={seedName ?? t('profiles:home.runs.noSeed')}
+      name={race === undefined ? seedName ?? t('profiles:home.runs.noSeed') : t('race:history', { code: race })}
       meta={`${runStatusNames(t)[status]}, ${new Date(startedAt).toLocaleDateString()}`}
       columns={columns}
       action={(
