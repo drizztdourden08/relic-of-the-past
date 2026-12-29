@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "start_items.h"
 #include "map_memory.h"
 #include "run_clock.h"
 #include "shared_progress.h"
@@ -37,6 +38,8 @@ void GameHook_ModuleFrameEnd(void) {
   CutSoldierHelmet_FrameEnd();
   // A dungeon that asks for no medallion in this seed stands open (medallion_gates.c).
   MedallionGates_FrameEnd();
+  // The items a seed lets a new file begin with (start_items.c).
+  StartItems_FrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is
   // rasterised, so anything that needs to EDIT what the module produced belongs here and not at a
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its

@@ -15,9 +15,9 @@ const ENGLISH_GIVERS: GiverTexts = {
     no: 'I just dropped by',
   },
   zoraPrice: {
-    ask: ['Wah ha ha. Nothing is free here. I sell this for 500 Rupees: {item}.', '500 Rupees for this: {item}.'],
+    ask: ['Wah ha ha. Nothing is free here. I sell this for {price} Rupees: {item}.', '{price} Rupees for this: {item}.'],
     prompt: ['What do you do?'],
-    yes: 'Pay 500 Rupees',
+    yes: 'Pay {price} Rupees',
     no: 'Quit after all',
   },
   zoraSells: [
@@ -39,7 +39,7 @@ const ENGLISH_GIVERS: GiverTexts = {
   mazeStart: [['Welcome to the maze. Reach the end of it within {seconds} seconds and you get this: {item}.', 'Reach the end within {seconds} seconds and this is yours: {item}.'], ['Your time starts now. Run.']],
   mazeRace: [['You qualified. Congratulations. I present you with this: {item}!', 'You qualified. This is yours: {item}!']],
   merchantOffers: {
-    ask: ['Step right up. I\'ve got this for the low, low price of 100 Rupees: {item}!', '100 Rupees for this: {item}!'],
+    ask: ['Step right up. I\'ve got this for the low, low price of {price} Rupees: {item}!', '{price} Rupees for this: {item}!'],
     prompt: ['Interested?'],
     yes: 'I\'ll take it',
     no: 'Don\'t need it',

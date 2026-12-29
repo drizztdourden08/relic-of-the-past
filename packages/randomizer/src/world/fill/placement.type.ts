@@ -54,6 +54,7 @@ interface Placement extends SeedTwists {
   shopPrices: ShopPriceView;
   pondDemands: PondDemandView;
   ownItems?: readonly ItemKey[];
+  startItems?: readonly ItemKey[];
   telepathicHints?: readonly TelepathicHint[];
   spheres: PlacementSphere[];
   stats: PlacementStats;

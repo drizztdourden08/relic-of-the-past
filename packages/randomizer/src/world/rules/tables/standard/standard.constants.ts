@@ -1,7 +1,7 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
 import { REGION } from '../../../region-ids.constants';
-import { allOf, canCollect, canReach, hasItem, hasKeys } from '../../combinators';
+import { allOf, canCollect, canReach, hasBigKey, hasKeys } from '../../combinators';
 import { killStart } from '../../helper-rules';
 import type { RuleEntry } from '../../rule-entry.type';
 
@@ -29,7 +29,7 @@ const STANDARD_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'location', target: 'check-102', mode: 'set',
-    rule: allOf(hasKeys(ITEM.smallKeyHyruleCastle, 2), hasItem(ITEM.bigKeyHyruleCastle)),
+    rule: allOf(hasKeys(ITEM.smallKeyHyruleCastle, 2), hasBigKey(ITEM.bigKeyHyruleCastle)),
   },
   {
     kind: 'location', target: 'check-110', mode: 'set',

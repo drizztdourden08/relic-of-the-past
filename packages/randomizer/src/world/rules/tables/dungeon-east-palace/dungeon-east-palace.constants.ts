@@ -1,14 +1,12 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, anyOf, hasItem, hasKeys, placedAt,
-} from '../../combinators';
+import { allOf, anyOf, hasBigKey, hasKeys, placedAt } from '../../combinators';
 import { arrows, kill } from '../../helper-rules';
 import { dungeonBossDefeat } from '../bosses';
 import type { RuleEntry } from '../../rule-entry.type';
 
 const BOSS_ACCESS = allOf(
-  hasItem(ITEM.bigKeyEasternPalace),
+  hasBigKey(ITEM.bigKeyEasternPalace),
   hasKeys(ITEM.smallKeyEasternPalace, 2),
   dungeonBossDefeat('dungeon-003'),
   arrows(),
@@ -27,11 +25,11 @@ const EAST_PALACE_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'location', target: 'check-124', mode: 'set',
-    rule: allOf(hasItem(ITEM.bigKeyEasternPalace), kill(1)),
+    rule: allOf(hasBigKey(ITEM.bigKeyEasternPalace), kill(1)),
   },
   {
     kind: 'location', target: 'check-117', mode: 'set',
-    rule: hasItem(ITEM.bigKeyEasternPalace),
+    rule: hasBigKey(ITEM.bigKeyEasternPalace),
   },
   { kind: 'location', target: 'check-121', mode: 'add', rule: BOSS_ACCESS },
   { kind: 'location', target: 'check-122', mode: 'add', rule: BOSS_ACCESS },

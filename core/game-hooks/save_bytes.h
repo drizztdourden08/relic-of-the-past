@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -164,6 +164,10 @@
 #define SRM_MINIGAME_ITEMS_GIVEN 0xF490
 #define SRM_MINIGAME_ITEMS_GIVEN_COUNT 10
 
+// ─── 0xF4A0: start_items.c, the items a seed lets a new file begin with ───
+// One when this file has them. Written together with the items, zero outside such a seed.
+#define SRM_START_ITEMS_GIVEN 0xF4A0
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -220,8 +224,10 @@ _Static_assert(SRM_ARCHERY_GOALS_REACHED >= SRM_MINIGAME_ROUNDS + SRM_MINIGAME_R
                "archery goals overlap the minigame rounds");
 _Static_assert(SRM_MINIGAME_ITEMS_GIVEN >= SRM_ARCHERY_GOALS_REACHED + 1,
                "minigame items given overlap the archery goals");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
-               "the Four Sword parts overlap the minigame items given");
+_Static_assert(SRM_START_ITEMS_GIVEN >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
+               "the start items overlap the minigame items given");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_START_ITEMS_GIVEN + 1,
+               "the Four Sword parts overlap the start items");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

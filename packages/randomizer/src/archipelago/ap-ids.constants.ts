@@ -1618,6 +1618,21 @@ const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
   0x52510118: 'Four Sword (Red)',
   0x52510119: 'Four Sword (Blue)',
   0x5251011A: 'Four Sword (Purple)',
+  0x52510120: 'Key Ring (Hyrule Castle)',
+  0x52510121: 'Key Ring (Agahnims Tower)',
+  0x52510122: 'Key Ring (Eastern Palace)',
+  0x52510123: 'Key Ring (Desert Palace)',
+  0x52510124: 'Key Ring (Tower of Hera)',
+  0x52510125: 'Key Ring (Palace of Darkness)',
+  0x52510126: 'Key Ring (Swamp Palace)',
+  0x52510127: 'Key Ring (Skull Woods)',
+  0x52510128: 'Key Ring (Thieves Town)',
+  0x52510129: 'Key Ring (Ice Palace)',
+  0x5251012A: 'Key Ring (Misery Mire)',
+  0x5251012B: 'Key Ring (Turtle Rock)',
+  0x5251012C: 'Key Ring (Ganons Tower)',
+  0x5251012D: 'Skeleton Key',
+  0x5251012E: 'Big Skeleton Key',
 };
 
 export { AP_ITEM_IDS, AP_ITEM_NAMES, AP_LOCATION_IDS, AP_LOCATION_NAMES };

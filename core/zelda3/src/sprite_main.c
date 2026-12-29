@@ -3037,8 +3037,8 @@ void Sprite_52_KingZora(int k) {  // 85995b
         sprite_delay_main[k] = 0x30;
       }
     } else if (j == 78) {
-      if (choice_in_multiselect_box == 0 && link_rupees_goal >= 500) {
-        link_rupees_goal -= 500;
+      if (choice_in_multiselect_box == 0 && link_rupees_goal >= GameHook_SellerPrice(kSeller_KingZora, 500)) {
+        link_rupees_goal -= GameHook_SellerPrice(kSeller_KingZora, 500);
         dialogue_message_index = 0x144;
         Sprite_ShowMessageMinimal();
         sprite_E[k] = 1;
@@ -6209,7 +6209,7 @@ void Sprite_BottleVendor(int k) {  // 85ea79
       sprite_ai_state[k] = 1;
     break;
   case 1:  // selling
-    if (choice_in_multiselect_box == 0 && link_rupees_goal >= 100) {
+    if (choice_in_multiselect_box == 0 && link_rupees_goal >= GameHook_SellerPrice(kSeller_BottleMerchant, 100)) {
       Sprite_ShowMessageUnconditional(0xd2);
       sprite_ai_state[k] = 2;
     } else {
@@ -6221,7 +6221,7 @@ void Sprite_BottleVendor(int k) {  // 85ea79
     item_receipt_method = 0;
     Link_ReceiveItem(0x16, 0);
     sram_progress_indicator_3 |= 2;
-    link_rupees_goal -= 100;
+    link_rupees_goal -= GameHook_SellerPrice(kSeller_BottleMerchant, 100);
     sprite_ai_state[k] = 0;
     break;
   case 3:  // buying

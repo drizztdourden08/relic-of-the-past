@@ -15,9 +15,9 @@ const DUTCH_GIVERS: GiverTexts = {
     no: 'Ik kijk maar wat',
   },
   zoraPrice: {
-    ask: ['Wah ha ha! Hier is niets gratis. Voor 500 Rupees: {item}.', 'Voor 500 Rupees: {item}.'],
+    ask: ['Wah ha ha! Hier is niets gratis. Voor {price} Rupees: {item}.', 'Voor {price} Rupees: {item}.'],
     prompt: ['Wat doe je?'],
-    yes: 'Betaal 500 Rupees',
+    yes: 'Betaal {price} Rupees',
     no: 'Toch maar niet',
   },
   zoraSells: [
@@ -39,7 +39,7 @@ const DUTCH_GIVERS: GiverTexts = {
   mazeStart: [['Welkom in het doolhof. Bereik het einde binnen {seconds} seconden en je krijgt dit: {item}.', 'Het einde binnen {seconds} seconden, en dit is voor jou: {item}.'], ['De tijd gaat nu in. Rennen!']],
   mazeRace: [['Gehaald! Gefeliciteerd! Dit is je prijs: {item}!', 'Gefeliciteerd! Voor jou: {item}!']],
   merchantOffers: {
-    ask: ['Kom maar kijken! Nu te koop voor maar 100 Rupees: {item}!', 'Voor 100 Rupees: {item}!'],
+    ask: ['Kom maar kijken! Nu te koop voor maar {price} Rupees: {item}!', 'Voor {price} Rupees: {item}!'],
     prompt: ['Interesse?'],
     yes: 'Ik neem het',
     no: 'Niet nodig',

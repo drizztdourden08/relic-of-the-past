@@ -1,8 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, anyOf, hasItem, hasKeys, placedAt,
-} from '../../combinators';
+import { allOf, anyOf, hasBigKey, hasItem, hasKeys, placedAt } from '../../combinators';
 import { arrows, bombs, canBombOrBonk } from '../../helper-rules';
 import { actGate } from '../../../events';
 import { dungeonBossDefeat } from '../bosses';
@@ -24,7 +22,7 @@ const DARK_PALACE_RULES: readonly RuleEntry[] = [
     kind: 'exit', target: 'Palace of Darkness Big Key Door', mode: 'set',
     rule: allOf(
       hasKeys(ITEM.smallKeyPalaceOfDarkness, 6),
-      hasItem(ITEM.bigKeyPalaceOfDarkness),
+      hasBigKey(ITEM.bigKeyPalaceOfDarkness),
       ARROWS,
       hasItem(ITEM.hammer),
     ),
@@ -32,7 +30,7 @@ const DARK_PALACE_RULES: readonly RuleEntry[] = [
   { kind: 'exit', target: 'Palace of Darkness (North)', mode: 'set', rule: hasKeys(ITEM.smallKeyPalaceOfDarkness, 4) },
   {
     kind: 'location', target: 'check-153', mode: 'set',
-    rule: allOf(BOMBS, hasItem(ITEM.bigKeyPalaceOfDarkness)),
+    rule: allOf(BOMBS, hasBigKey(ITEM.bigKeyPalaceOfDarkness)),
   },
   { kind: 'location', target: 'check-146', mode: 'set', rule: BOMBS },
   {

@@ -2,6 +2,7 @@
 import { medallionsOfSeed } from '../../medallions';
 import { minigameSettingsOf } from '../../minigames/settings';
 import { minigameWorldOf } from '../../minigames/world-part';
+import { sellerTermsOfSeed } from '../../sellers';
 import { EMPTY_DELIVERABLE } from '../fill.constants';
 import { fillFlagsOf } from './fill-flags-of';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
@@ -17,6 +18,7 @@ const fillOptionsFromSnapshot = (
   deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
   minigames: minigameWorldOf(seed, minigameSettingsOf(snapshot.values)),
   medallions: medallionsOfSeed(seed, snapshot.values),
+  sellers: sellerTermsOfSeed(seed, snapshot.values),
   ...pickers,
 });
 

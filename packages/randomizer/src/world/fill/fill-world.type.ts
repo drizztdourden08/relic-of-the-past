@@ -2,6 +2,9 @@
 import type { ActToken } from '../events/event-gate.type';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
+import type { BossSpots } from '../boss-spots/boss-spots.type';
+import type { DungeonKeySetting } from '../dungeon-keys/dungeon-keys.type';
+import type { SellerTermsView } from '../sellers';
 import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DungeonItemSetting } from '../dungeon-items/dungeon-item.type';
@@ -49,6 +52,10 @@ interface FillWorldOptions {
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
   minigames?: MinigameWorld;
+  dungeonKeys?: DungeonKeySetting;
+  startItems?: readonly ItemKey[];
+  bossSpots?: BossSpots;
+  sellers?: SellerTermsView;
   medallions: MedallionPair;
   pickBottle?: BottlePicker;
   pickWeapon?: WeaponPicker;
