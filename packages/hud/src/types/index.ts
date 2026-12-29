@@ -1,5 +1,4 @@
 /* @layer shared-types @kind barrel */
-export type { HudCap, HudCapColor, HudCapLetter } from './hud-cap';
 export type {
   HudAction, HudBarSpec, HudControllerSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec,
   HudList, HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,

@@ -5,6 +5,7 @@ import { controllerContent } from './controller-content';
 import { controlsOf } from './controller-kind';
 import { dpadGlyph } from './dpad-glyph';
 import { namedPackGlyph } from './named-pack-glyph';
+import { ownPackOf } from './own-pack-of';
 import { packSlotGlyph } from './pack-slot-glyph';
 import { slotScope } from './slot-scope';
 import { GROUP_GLYPH_ART } from '@app/compounds/HudNodeRenderer';
@@ -29,7 +30,8 @@ const isDimmed = (kind: SlotAssignment['kind'], isOwned: boolean, swordTier: num
   kind === 'none' || (kind === 'item' && !isOwned) || (kind === 'sword' && swordTier === 0);
 
 const buildSlotContent = (input: SlotContentInput): SlotContent => {
-  const { slots, assignments, items, bottles, shared, swordTier, packId, packs, family, kind } = input;
+  const { slots, assignments, items, bottles, shared, swordTier, family, kind } = input;
+  const { packId, packs } = ownPackOf(kind, input);
   const itemCells = new Map(buildItemCells(items, bottles, shared).map((cell) => [cell.hudItem, cell]));
   const swordSprite = equippedSwordSprite(swordTier);
 

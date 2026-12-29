@@ -1,6 +1,5 @@
 {
   "id": "playstation",
-  "colors": { "SOUTH": "#4a78d2", "EAST": "#d0393f", "WEST": "#cf62a8", "NORTH": "#2f9f82", "rest": "#454a57" },
   "face": [
     { "at": "NORTH", "x": 1, "y": 0 },
     { "at": "WEST", "x": 0, "y": 1 },

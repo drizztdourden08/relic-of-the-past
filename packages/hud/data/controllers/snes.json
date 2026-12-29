@@ -1,6 +1,5 @@
 {
   "id": "snes",
-  "colors": { "SOUTH": "#d8ab14", "EAST": "#c22a26", "WEST": "#23894a", "NORTH": "#2f55b4", "rest": "#6a6b7c" },
   "face": [
     { "at": "NORTH", "x": 1, "y": 0 },
     { "at": "WEST", "x": 0, "y": 1 },

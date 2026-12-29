@@ -662,15 +662,14 @@
                 "id": "glyph",
                 "element": {
                   "type": "glyph",
-                  "press": "@press",
-                  "cap": {}
+                  "press": "@press"
                 },
                 "size": {
                   "w": {
-                    "px": 10
+                    "px": 11
                   },
                   "h": {
-                    "px": 10
+                    "px": 11
                   }
                 }
               },
@@ -988,19 +987,14 @@
               "slot": {
                 "from": "data",
                 "expr": "slot"
-              },
-              "cap": {
-                "letter": {
-                  "size": 1.25
-                }
               }
             },
             "size": {
               "w": {
-                "px": 7
+                "px": 7.6
               },
               "h": {
-                "px": 7
+                "px": 7.6
               }
             },
             "place": {
@@ -1550,9 +1544,9 @@
             "element": {
               "type": "controls",
               "box": 12,
-              "step": 10.4,
+              "step": { "from": "data", "expr": "keys == 1 ? 12.4 : 10.4" },
               "gap": 16,
-              "rowGap": 1,
+              "rowGap": { "from": "data", "expr": "keys == 1 ? 12.5 : 4.5" },
               "arrange": "pad",
               "hide": "none",
               "perRow": 7,
@@ -1612,35 +1606,19 @@
                       "slot": {
                         "from": "data",
                         "expr": "slot"
-                      },
-                      "cap": {
-                        "letter": {
-                          "size": {
-                            "from": "data",
-                            "expr": "filled == 1 ? 0.68 : 1"
-                          },
-                          "x": {
-                            "from": "data",
-                            "expr": "filled * (1 - action) * x * (y == 0 or keys == 1 ? -0.27 : -0.22)"
-                          },
-                          "y": {
-                            "from": "data",
-                            "expr": "filled * (action == 1 ? (y < 0 ? 0.3 : -0.3) : x == 0 and y == 0 ? 0.26 : x == 0 and y < 0 ? 0.3 : y * (keys == 1 ? -0.29 : -0.24))"
-                          }
-                        },
-                        "pressed": {
-                          "from": "data",
-                          "expr": "pressed"
-                        }
                       }
                     },
                     "size": {
                       "w": {
-                        "px": 12
+                        "px": 16
                       },
                       "h": {
-                        "px": 12
+                        "px": 16
                       }
+                    },
+                    "margin": {
+                      "left": -2,
+                      "top": -2
                     },
                     "place": {
                       "column": 1,
@@ -1653,7 +1631,7 @@
                     "states": [
                       {
                         "if": "filled == 0",
-                        "opacity": 0.75
+                        "opacity": 0.7
                       }
                     ]
                   },
@@ -1725,7 +1703,7 @@
                       {
                         "px": {
                           "from": "data",
-                          "expr": "5.667 + (1 - action) * x * (dpad == 1 ? 1.2 : 2)"
+                          "expr": "5.667 + (1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 1.2 : 7))"
                         }
                       },
                       {
@@ -1736,7 +1714,7 @@
                       {
                         "px": {
                           "from": "data",
-                          "expr": "5.667 + (action == 1 ? (y < 0 ? -1.3 : 1.3) : dpad == 1 ? y * 1.2 : x == 0 and y == 0 ? -3.6 : x == 0 and y < 0 ? -2.8 : y * 2)"
+                          "expr": "5.667 + (action == 1 ? (y < 0 ? -6.1 : 6.1) : keys == 1 ? (y > 0 ? 6.2 : -6.2) : dpad == 1 ? y * 1.2 : x == 0 and y == 0 ? -7.4 : y * 7.2)"
                         }
                       },
                       {
@@ -1755,6 +1733,7 @@
                       {
                         "kind": "element",
                         "id": "map-control-item",
+                        "style": { "outline": { "width": 0.35, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.4, "blur": 1.1, "color": "#000000", "opacity": 0.7 }] },
                         "element": {
                           "type": "slot",
                           "index": {
@@ -1806,17 +1785,26 @@
                           "column": 2,
                           "row": 2
                         },
-                        "scale": 0.42,
+                        "scale": 0.36,
                         "justifySelf": "end",
                         "alignSelf": "end",
                         "margin": {
                           "right": -0.8,
-                          "bottom": -1
+                          "bottom": -2.4
                         },
                         "visible": {
                           "from": "data",
-                          "expr": "has_amount == 1 and filled == 1"
+                          "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))"
                         }
+                      },
+                      {
+                        "kind": "element", "id": "map-control-count-corner",
+                        "element": {
+                          "type": "text", "value": { "from": "data", "expr": "amount" }, "face": { "from": "font", "family": "game", "size": 16 },
+                          "color": "#f8f8f8", "stroke": { "width": 1.8, "color": "#000000" }, "align": "center"
+                        },
+                        "place": { "column": 2, "row": 2 }, "scale": 0.36, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -2.2, "bottom": -1.3 },
+                        "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)" }
                       },
                       {
                         "kind": "element",
@@ -2003,7 +1991,7 @@
               "row": 1
             },
             "margin": {
-              "top": 14.5
+              "top": 18.5
             }
           }
         ]
@@ -2748,8 +2736,8 @@
           "y": 2.5
         },
         "margin": {
-          "top": 6,
-          "right": 6
+          "top": 11.5,
+          "right": 9
         },
         "place": {
           "column": 3,
@@ -2763,8 +2751,8 @@
             "element": {
               "type": "controls",
               "box": 16,
-              "step": 13.3,
-              "gap": 3,
+              "step": { "from": "data", "expr": "keys == 1 ? 16 : 13.3" },
+              "gap": { "from": "data", "expr": "keys == 1 ? 17 : 6.5" },
               "rowGap": 1,
               "dpadGround": {
                 "kind": "element",
@@ -2835,37 +2823,25 @@
                   {
                     "kind": "element",
                     "id": "control-letter",
-                    "$comment": "The button itself. With something on it the letter moves to the side the item leaves free.",
+                    "$comment": "The picture of the button, as the controller in use has it. A quarter of its width is empty rim, so it is larger than its place.",
                     "element": {
                       "type": "glyph",
                       "slot": {
                         "from": "data",
                         "expr": "slot"
-                      },
-                      "cap": {
-                        "letter": {
-                          "size": {
-                            "from": "data",
-                            "expr": "filled == 1 ? 0.68 : 1"
-                          },
-                          "x": {
-                            "from": "data",
-                            "expr": "filled * (1 - action) * x * (y == 0 or keys == 1 ? -0.27 : -0.22)"
-                          },
-                          "y": {
-                            "from": "data",
-                            "expr": "filled * (action == 1 ? (y < 0 ? 0.3 : -0.3) : x == 0 and y == 0 ? 0.26 : x == 0 and y < 0 ? 0.3 : y * (keys == 1 ? -0.29 : -0.24))"
-                          }
-                        }
                       }
                     },
                     "size": {
                       "w": {
-                        "px": 16
+                        "px": 21.333
                       },
                       "h": {
-                        "px": 16
+                        "px": 21.333
                       }
+                    },
+                    "margin": {
+                      "left": -2.667,
+                      "top": -2.667
                     },
                     "place": {
                       "column": 1,
@@ -2878,7 +2854,7 @@
                     "states": [
                       {
                         "if": "filled == 0",
-                        "opacity": 0.8
+                        "opacity": 0.7
                       }
                     ]
                   },
@@ -2891,7 +2867,7 @@
                       {
                         "px": {
                           "from": "data",
-                          "expr": "5.889 + (1 - action) * x * (dpad == 1 ? 1.5 : 2.8)"
+                          "expr": "5.889 + (1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 1.5 : 9.2))"
                         }
                       },
                       {
@@ -2902,7 +2878,7 @@
                       {
                         "px": {
                           "from": "data",
-                          "expr": "5.889 + (action == 1 ? (y < 0 ? -1.7 : 1.7) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -5 : x == 0 and y < 0 ? -4 : y * 2.8)"
+                          "expr": "5.889 + (action == 1 ? (y < 0 ? -8.2 : 8.2) : keys == 1 ? (y > 0 ? 8.2 : -8.2) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -10 : y * 9.6)"
                         }
                       },
                       {
@@ -2921,6 +2897,7 @@
                       {
                         "kind": "element",
                         "id": "control-item",
+                        "style": { "outline": { "width": 0.45, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.5, "blur": 1.4, "color": "#000000", "opacity": 0.7 }] },
                         "element": {
                           "type": "slot",
                           "index": {
@@ -2966,17 +2943,27 @@
                           "column": 2,
                           "row": 2
                         },
-                        "scale": 0.5,
+                        "scale": 0.44,
                         "justifySelf": "end",
                         "alignSelf": "end",
                         "margin": {
                           "right": -0.8,
-                          "bottom": -1
+                          "bottom": -3
                         },
                         "visible": {
                           "from": "data",
-                          "expr": "has_amount == 1 and filled == 1"
+                          "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))"
                         }
+                      },
+                      {
+                        "kind": "element", "id": "control-count-corner",
+                        "$comment": "The same count where the letter stands under the item: further out to the right, clear of the letter.",
+                        "element": {
+                          "type": "text", "value": { "from": "data", "expr": "amount" }, "face": { "from": "font", "family": "game", "size": 16 },
+                          "color": "#f8f8f8", "stroke": { "width": 2, "color": "#000000" }, "align": "center"
+                        },
+                        "place": { "column": 2, "row": 2 }, "scale": 0.44, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -3.4, "bottom": -1 },
+                        "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)" }
                       },
                       {
                         "kind": "element",
@@ -4871,8 +4858,7 @@
                                         "slot": {
                                           "from": "data",
                                           "expr": "slot"
-                                        },
-                                        "cap": {}
+                                        }
                                       },
                                       "size": {
                                         "w": {

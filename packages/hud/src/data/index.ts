@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind barrel */
 export { HUD_ART, isHudArt } from './art';
-export { HUD_CONTROLLER_KINDS, capColor, sampleControls } from './controllers';
+export { HUD_CONTROLLER_KINDS, sampleControls } from './controllers';
 export { rupeePicture } from './rupees';
 export {
   HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,

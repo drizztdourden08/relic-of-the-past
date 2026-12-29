@@ -1,20 +1,21 @@
 /* @layer renderer-lib @kind logic */
 import { DPAD_ARMS } from '@rotp/input-mapping';
 import type { DpadArm } from '@rotp/input-mapping';
-import { drawTrimmed, keptCanvas, newCanvas } from '../glyph-cap';
-import type { CapPicture } from '../glyph-cap';
 import { armAt } from './arm-at';
 import { OTHER_SIDE } from './dpad-picture.constants';
-import type { DpadPictures } from './dpad-picture.type';
+import type { ArmPicture, DpadPictures } from './dpad-picture.type';
+import { drawTrimmed } from './draw-trimmed';
+import { keptCanvas } from './kept-canvas';
+import { newCanvas } from './new-canvas';
 
-const pixelsOf = (picture: CapPicture, box: CapPicture['box'], size: number): Uint32Array | null => {
+const pixelsOf = (picture: ArmPicture, box: ArmPicture['box'], size: number): Uint32Array | null => {
   const ctx = newCanvas(size);
   if (!ctx) return null;
   drawTrimmed(ctx, { ...picture, box }, size);
   return new Uint32Array(ctx.getImageData(0, 0, size, size).data.buffer);
 };
 
-const joined = (armPictures: ReadonlyMap<DpadArm, CapPicture>, box: CapPicture['box'], size: number): HTMLCanvasElement | null => {
+const joined = (armPictures: ReadonlyMap<DpadArm, ArmPicture>, box: ArmPicture['box'], size: number): HTMLCanvasElement | null => {
   const ctx = newCanvas(size);
   if (!ctx) return null;
   const pixels = new Map([...new Set(armPictures.values())].map((picture) => [picture, pixelsOf(picture, box, size)]));
