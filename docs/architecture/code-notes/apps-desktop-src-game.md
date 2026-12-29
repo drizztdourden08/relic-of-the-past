@@ -149,6 +149,18 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - It is handed to the core when a randomizer session arms, written to MEMFS and applied with WasmApplyGearIconsFile, the upgrade-icons pattern.
 - The core draws those tiles for a substituted world blade or shield under kFeatures3_GearArt, so a shelf shows the item it is selling instead of the gear the player carries. A set extracted before the binary existed, or no running module, leaves the vanilla art in place.
 
+## apps/desktop/src/game/hide-and-seek/
+
+- One connection carries both playing together and the round. `splitLink` shares it out, and it is the only place that decides who gets a pose: a pose holds the place of the player, so in a round it goes to the players `mayGetPlace` names and to nobody else.
+- The host's app keeps the table until a lobby server does. When no word came from the host for 15 seconds, the others leave the round and get their own game back.
+- The seekers stand still while the hider hides, held the way a race is held before its start. Everybody is held again when the round is over.
+- The hider's place is checked when he stood still for a moment, not on every step: the check walks the whole room. `settle` runs once when the seeking starts, and it puts him back on his last good place when the one he stands on does not count.
+- The picture is not renewed while the game changes the screen, shows a menu, a map or a text. The last piece stays, so a map never shows in it. The random spot is drawn inside the visible part, never on the black sides of a small room.
+- The pixels go through `stores/hide-piece-feed` and never through a React property or a store value a component reads. The development build of React copies every changed property into its timing log, and at five pictures a second it ran out of memory after some minutes.
+- Whether a place can be reached comes from the exits of the walk field. Without the navigation data of the developer tools it counts as reachable, and only the named rooms and the rules are left.
+- Leaving is kept by the app itself too, because a game that is over takes no more events.
+- The names over the players are hidden in a round, or a name would hang over the bush he hides behind.
+
 ## apps/desktop/src/game/host-subscriptions/
 
 - The host-side records and subscriptions a running core feeds, started with it.

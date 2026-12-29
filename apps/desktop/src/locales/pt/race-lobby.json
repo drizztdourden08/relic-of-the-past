@@ -130,7 +130,7 @@
   "room.address": "Endereço da sala",
   "room.address-later": "Você pode adicionar depois, quando a sala estiver aberta.",
   "room.password": "Senha da sala",
-  "room.connect": "Conectar",
+  "room.connect": "Usar este endereço",
   "room.files-shared": "Uma sala para todos. O arquivo do jogador contém todos os jogadores.",
   "room.files-own-copy": "Uma sala própria para cada jogador, todas abertas do mesmo jogo.",
   "room.others": "Outros jogadores",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Corrida abandonada",
   "room.unreachable": "Não foi possível ler a sala: {reason}",
   "room.no-race": "Esta sala não contém uma corrida. Peça o arquivo do jogador ao anfitrião.",
-  "problem.no-others": "Informe pelo menos outro jogador."
+  "problem.no-others": "Informe pelo menos outro jogador.",
+  "room.on-play": "O jogo conecta quando você aperta Jogar."
 }

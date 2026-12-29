@@ -4,8 +4,9 @@ import { log } from '@app/log-bus';
 import * as profileStore from '@app/storage/profile-store';
 import { withDeliverable } from './with-deliverable';
 
-const failedRoll = (error: unknown): CreateProfileResult => {
+const failedRoll = (error: unknown, cancelled: boolean): CreateProfileResult => {
   const message = error instanceof Error ? error.message : String(error);
+  if (cancelled) return { success: false, error: message };
   log.error(`Randomizer generation failed: ${message}`);
   return { success: false, error: message };
 };
@@ -17,7 +18,7 @@ const runCreateProfileFlow = async (opts: CreateProfileOptions): Promise<CreateP
     return { success: true, profile };
   } catch (error) {
     if (opts.randomizer?.mode !== 'local') throw error;
-    return failedRoll(error);
+    return failedRoll(error, opts.signal?.aborted === true);
   }
 };
 

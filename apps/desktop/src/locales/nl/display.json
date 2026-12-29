@@ -52,5 +52,10 @@
   "dialog.cancel": "Annuleren",
   "dialog.note.stays": "De frequentie blijft staan tot iets haar terugzet. Kies hier een andere frequentie of gebruik de beeldscherminstellingen van je besturingssysteem.",
   "dialog.note.synced": "Wil je je bureaublad met rust laten, annuleer dan en zet de gesynchroniseerde frequentie in schermvullend aan. {name} leent de frequentie dan alleen in schermvullend en geeft haar terug als dat stopt.",
-  "dialog.note.others": "Andere vensters kunnen verschuiven of van grootte veranderen als de frequentie wijzigt, en sommige schermen hebben even tijd nodig om te stabiliseren."
+  "dialog.note.others": "Andere vensters kunnen verschuiven of van grootte veranderen als de frequentie wijzigt, en sommige schermen hebben even tijd nodig om te stabiliseren.",
+  "ratio.detected": "Gevonden: {w}:{h}",
+  "ratio.calculated": "Berekend: {w}:{h}",
+  "ratio.calculatedCapped": "Berekend: {w}:{h} (begrensd door de app)",
+  "ratio.width": "Breedte van de verhouding",
+  "ratio.height": "Hoogte van de verhouding"
 }

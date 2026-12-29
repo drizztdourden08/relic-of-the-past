@@ -34,6 +34,8 @@ export type { HeightmapElement, LightSource, ScreenLightingConfig, ScreenShadowD
 export { createShadowRenderer } from '../../shadow-casting';
 export type { ShadowRenderer } from '../../shadow-casting';
 export { bgr555ToHex, bgr555ToRgba, hexToBgr555, isExactColor } from '../../snes-color';
+export { trickStanding } from '../../tricks';
+export type { TrickStanding, TrickState } from '../../tricks';
 export { DEFAULT_TURBO_SPEED, TURBO_SPEEDS, formatTurboSpeed, turboSpeedAt, turboSpeedIndex } from '../../turbo-speed';
 export { WALK_SPEEDS } from '../../walk-speed';
 export { setTurboHeld } from '../../turbo';

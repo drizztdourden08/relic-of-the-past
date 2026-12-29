@@ -24,6 +24,8 @@
   "timing.in-step": "I takt med ljudet",
   "timing.fastest": "Snabbast",
   "timing.note": "I takt med ljudet väntar sidorna på ljudet, som tar längre tid på sig.",
+  "priority.switch": "Högre prioritet när en sida är öppen",
+  "priority.note": "Håller bilden jämn medan ett tungt spel körs. När den sista sidan stängs är prioriteten normal igen.",
   "pages-open": "{count, plural, =0 {Ingen sida öppen} one {# sida öppen} other {# sidor öppna}}",
   "from.this-computer": "Den här datorn",
   "from.network": "Lokalt nätverk",

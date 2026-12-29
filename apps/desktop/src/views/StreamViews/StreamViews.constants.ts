@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { StatusTone } from '@drizztdourden08/tessera/primitives';
+import type { OsKind } from '@drizztdourden08/brock-core';
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { PictureTiming, RouteId, ServerFault } from '@rotp/stream-views';
 import type { RouteGroup, ServerPhase, SoundChoice, SoundSettings } from './StreamViews.type';
@@ -21,6 +22,8 @@ const ROUTE_NOTES: Partial<Record<RouteId, MessageKey>> = {
 };
 
 const TIMINGS: readonly PictureTiming[] = ['in-step', 'fastest'];
+
+const PRIORITY_SYSTEMS: readonly OsKind[] = ['windows', 'linux'];
 
 const ACTIVE_DEVICE = 'active';
 
@@ -62,4 +65,4 @@ const STREAM_CANVAS = { width: 1920, height: 1080 } as const;
 const LAYOUT_STORAGE_KEY = 'stream-views';
 const LIST_WIDTH = 360;
 
-export { ACTIVE_DEVICE, ROUTE_NOTES, TIMINGS, COLOR_PRESETS, FAULT_KEYS, FIRST_ROUTE, HIDDEN, LAYOUT_ID_SHAPE, LAYOUT_STORAGE_KEY, LIST_WIDTH, PHASE_TONES, ROUTE_GROUPS, SOUND_CHOICES, SOUND_SETTINGS, STREAM_CANVAS };
+export { ACTIVE_DEVICE, PRIORITY_SYSTEMS, ROUTE_NOTES, TIMINGS, COLOR_PRESETS, FAULT_KEYS, FIRST_ROUTE, HIDDEN, LAYOUT_ID_SHAPE, LAYOUT_STORAGE_KEY, LIST_WIDTH, PHASE_TONES, ROUTE_GROUPS, SOUND_CHOICES, SOUND_SETTINGS, STREAM_CANVAS };

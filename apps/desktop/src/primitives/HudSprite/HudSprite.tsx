@@ -16,6 +16,7 @@ const HudSprite = (props: HudSpriteProps) => {
 
   return (
     <img
+      alt=""
       src={src}
       width={width}
       height={height}

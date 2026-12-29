@@ -130,7 +130,7 @@
   "room.address": "Adresse des Raums",
   "room.address-later": "Du kannst sie später eintragen, wenn der Raum offen ist.",
   "room.password": "Raumpasswort",
-  "room.connect": "Verbinden",
+  "room.connect": "Adresse übernehmen",
   "room.files-shared": "Ein Raum für alle. Die Spielerdatei enthält alle Spieler des Rennens.",
   "room.files-own-copy": "Ein eigener Raum für jeden Spieler, alle aus demselben Spiel geöffnet.",
   "room.others": "Andere Spieler",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Rennen aufgegeben",
   "room.unreachable": "Der Raum konnte nicht gelesen werden: {reason}",
   "room.no-race": "Dieser Raum enthält kein Rennen. Bitte den Gastgeber um die Spielerdatei des Rennens.",
-  "problem.no-others": "Nenne mindestens einen weiteren Spieler."
+  "problem.no-others": "Nenne mindestens einen weiteren Spieler.",
+  "room.on-play": "Das Spiel verbindet sich, wenn du auf Spielen drückst."
 }

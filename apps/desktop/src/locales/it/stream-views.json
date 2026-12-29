@@ -24,6 +24,8 @@
   "timing.in-step": "A tempo con l'audio",
   "timing.fastest": "La più veloce",
   "timing.note": "A tempo, le pagine aspettano l'audio, che impiega di più ad arrivare.",
+  "priority.switch": "Aumenta la priorità con una pagina aperta",
+  "priority.note": "Mantiene l'immagine fluida mentre gira un gioco pesante. La priorità torna normale alla chiusura dell'ultima pagina.",
   "pages-open": "{count, plural, =0 {Nessuna pagina aperta} one {# pagina aperta} other {# pagine aperte}}",
   "from.this-computer": "Questo computer",
   "from.network": "Rete locale",

@@ -130,7 +130,7 @@
   "room.address": "Adresse de la salle",
   "room.address-later": "Vous pourrez l'ajouter plus tard, quand la salle sera ouverte.",
   "room.password": "Mot de passe de la salle",
-  "room.connect": "Se connecter",
+  "room.connect": "Utiliser cette adresse",
   "room.files-shared": "Une salle pour tous. Le fichier de joueur contient tous les joueurs de la course.",
   "room.files-own-copy": "Une salle à soi pour chaque joueur, toutes ouvertes depuis la même partie.",
   "room.others": "Autres joueurs",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Course abandonnée",
   "room.unreachable": "La salle n'a pas pu être lue : {reason}",
   "room.no-race": "Cette salle ne contient aucune course. Demandez le fichier de joueur à l'hôte.",
-  "problem.no-others": "Nommez au moins un autre joueur."
+  "problem.no-others": "Nommez au moins un autre joueur.",
+  "room.on-play": "Le jeu se connecte quand vous appuyez sur Jouer."
 }

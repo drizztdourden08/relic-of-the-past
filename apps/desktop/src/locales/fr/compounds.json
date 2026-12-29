@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "Activé : les lignes derrière une porte à clé attendent les clés que compte la logique. Désactivé : toute porte à petite clé est vue comme ouverte",
   "tracker.panels.flat": "Sans regroupement (liste à plat)",
   "tracker.panels.remove": "Retirer le regroupement {name}",
+  "tracker.place.count": "{done} sur {total}",
   "tracker.search.active": "{count, plural, one {# filtre actif} other {# filtres actifs}}",
   "tracker.search.filters": "Filtres et options d'affichage",
   "tracker.search.label": "Rechercher des checks",

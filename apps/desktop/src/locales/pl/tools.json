@@ -7,5 +7,11 @@
   "install.step.extract": "Rozpakuj",
   "install.downloading": "Pobieranie {label}",
   "install.checking": "Sprawdzanie sumy kontrolnej",
-  "install.unpacking": "Rozpakowywanie {label}"
+  "install.unpacking": "Rozpakowywanie {label}",
+  "install.looking": "Szukanie narzędzia...",
+  "install.needsFfmpeg": "Potrzebny jest ffmpeg, którego nie ma w aplikacji.",
+  "install.oneTime": "Jednorazowe pobranie, sprawdzone opublikowaną sumą kontrolną i zapisane w folderze danych aplikacji.",
+  "install.fetching": "Pobieranie...",
+  "install.get": "Pobierz narzędzie",
+  "install.retry": "Pobierz ponownie"
 }

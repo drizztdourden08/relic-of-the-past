@@ -59,6 +59,7 @@ interface CreateContext {
   text: (value: Text) => string;
   experimental: boolean;
   modules: readonly ProfileWizardStepDef[];
+  signal: AbortSignal;
   onCreateProfile: (opts: CreateProfileOptions) => Promise<CreateProfileResult>;
 }
 

@@ -45,4 +45,6 @@ export type { MinimapSettings, MinimapSign } from './settings/hud-settings.type'
 export type { GameSettings } from './settings/settings.type';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
 export { extraDungeonOn } from './settings/extra-dungeon-on';
+export type { Trick, TrickGroup, TrickNeed, TrickSwitch } from './tricks/trick.type';
+export { TRICKS } from './tricks/tricks.constants';
 export { isVanillaSafeLockedSetting } from './vanilla-safe-settings/is-vanilla-safe-locked-setting';

@@ -24,6 +24,8 @@
   "timing.in-step": "In step with the sound",
   "timing.fastest": "Fastest",
   "timing.note": "In step, the pages wait for the sound, which takes longer to arrive.",
+  "priority.switch": "Raise priority while a page is open",
+  "priority.note": "Keeps the picture steady while a heavy game runs. The priority is normal again when the last page closes.",
   "pages-open": "{count, plural, =0 {No page open} one {# page open} other {# pages open}}",
   "from.this-computer": "This computer",
   "from.network": "Local network",

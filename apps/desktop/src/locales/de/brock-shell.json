@@ -139,5 +139,8 @@
   "host.not-available": "Auf diesem Gerät nicht verfügbar",
   "host.no-filesystem": "Das Filesystem-Plugin ist nicht installiert",
   "host.app-storage": "{system} (App-Speicher)",
-  "documents.no-profile": "Momentaufnahmen zur Wiederherstellung brauchen ein aktives Profil"
+  "documents.no-profile": "Momentaufnahmen zur Wiederherstellung brauchen ein aktives Profil",
+  "number.min": "Min. {value}",
+  "number.max": "Max. {value}",
+  "number.range": "{title}, {min} bis {max}"
 }

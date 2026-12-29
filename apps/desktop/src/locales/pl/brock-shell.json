@@ -139,5 +139,8 @@
   "host.not-available": "Niedostępne na tym urządzeniu",
   "host.no-filesystem": "Wtyczka Filesystem nie jest zainstalowana",
   "host.app-storage": "{system} (pamięć aplikacji)",
-  "documents.no-profile": "Migawki odzyskiwania wymagają aktywnego profilu"
+  "documents.no-profile": "Migawki odzyskiwania wymagają aktywnego profilu",
+  "number.min": "Min. {value}",
+  "number.max": "Maks. {value}",
+  "number.range": "{title}, od {min} do {max}"
 }

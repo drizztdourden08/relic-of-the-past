@@ -24,6 +24,8 @@
   "timing.in-step": "Al compás del sonido",
   "timing.fastest": "La más rápida",
   "timing.note": "Al compás, las páginas esperan al sonido, que tarda más en llegar.",
+  "priority.switch": "Subir la prioridad con una página abierta",
+  "priority.note": "Mantiene la imagen fluida mientras se ejecuta un juego exigente. La prioridad vuelve a ser normal al cerrar la última página.",
   "pages-open": "{count, plural, =0 {Ninguna página abierta} one {# página abierta} other {# páginas abiertas}}",
   "from.this-computer": "Este equipo",
   "from.network": "Red local",

@@ -17,7 +17,7 @@ const optionsOf = async (values: ProfileWizardValues, opts: CreateProfileOptions
 
 const createProfileFromValues = async (values: ProfileWizardValues, context: CreateContext): Promise<CreateOutcome> => {
   const { name, rom, preset, language, msuPack, palace } = values;
-  const { experimental, modules, onCreateProfile } = context;
+  const { experimental, modules, onCreateProfile, signal } = context;
   const overrides = { ...applyProfilePreset(preset), ...timerConfigOf(values), extraDungeon: palace };
   const opts: CreateProfileOptions = {
     name: name.trim(),
@@ -26,6 +26,7 @@ const createProfileFromValues = async (values: ProfileWizardValues, context: Cre
     msuPack: msuPack || undefined,
     ...wizardCreateOptions(modules, values),
     initialConfig: experimental ? { ...overrides, developerToolsEnabled: true, experimentalFeaturesEnabled: true } : overrides,
+    signal,
   };
   if (play.roleOf(values) !== null && !play.inRoom(values)) return createOnlineRace(values, opts, context);
   const result = await onCreateProfile(await optionsOf(values, opts));
