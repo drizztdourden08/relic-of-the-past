@@ -8,6 +8,7 @@ import {
   INVENTORY_ITEM_COUNT,
   INVENTORY_ORDER_COUNT,
   MODULE,
+  SWORD_AT_THE_SMITHS,
   UI_BUFFER as O,
 } from './ui-bridge-parser.constants';
 import type { UiBufferReader } from './ui-bridge-parser.type';
@@ -51,8 +52,12 @@ const inventoryOf = ({ run, u8 }: UiBufferReader): InventoryState => ({
   shared: u8(O.sharedSlots),
 });
 
+const swordOf = (level: number): Pick<EquipmentState, 'sword' | 'swordAtSmiths'> => (
+  level === SWORD_AT_THE_SMITHS ? { sword: 0, swordAtSmiths: 1 } : { sword: level, swordAtSmiths: 0 }
+);
+
 const equipmentOf = ({ u8 }: UiBufferReader): EquipmentState => ({
-  sword: u8(O.sword),
+  ...swordOf(u8(O.sword)),
   shield: u8(O.shield),
   armor: u8(O.armor),
   gloves: u8(O.gloves),

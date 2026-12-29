@@ -272,6 +272,7 @@
   "text.text.note": "短い説明文。",
   "text.picture.note": "画像。スプライトのファイルとして使う。",
   "text.group.note": "種類。アイテムや装備など。",
+  "text.missing.note": "持っていない理由。まだ見つけていない、など。",
   "text.page-title.note": "開いているページの題名。",
   "text.slot-name.note": "このアイテムを割り当てたボタンの名前。",
   "text.dungeon-name.note": "今いるダンジョンの名前。外では空。",

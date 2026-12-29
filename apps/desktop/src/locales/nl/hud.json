@@ -272,6 +272,7 @@
   "text.text.note": "Een korte tekst erover.",
   "text.picture.note": "De afbeelding. Gebruik die als bestand van een sprite.",
   "text.group.note": "Het soort ding, zoals voorwerpen of uitrusting.",
+  "text.missing.note": "Waarom het er niet is, zoals nog niet gevonden.",
   "text.page-title.note": "De titel van de open pagina.",
   "text.slot-name.note": "De naam van de knop waar dit voorwerp op staat.",
   "text.dungeon-name.note": "De naam van de dungeon waar je bent, buiten leeg.",

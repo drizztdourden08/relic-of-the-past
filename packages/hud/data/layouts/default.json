@@ -1232,20 +1232,7 @@
                     "id": "text-missing",
                     "element": {
                       "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Not found yet",
-                          "de": "Noch nicht gefunden",
-                          "es": "Aún no encontrado",
-                          "fr": "Pas encore trouvé",
-                          "it": "Non ancora trovato",
-                          "ja": "まだ みつけていない",
-                          "nl": "Nog niet gevonden",
-                          "pl": "Jeszcze nie znaleziono",
-                          "pt": "Ainda não encontrado",
-                          "sv": "Inte hittad än"
-                        }
-                      },
+                      "value": "{focus.missing}",
                       "face": {
                         "from": "font",
                         "family": "game",

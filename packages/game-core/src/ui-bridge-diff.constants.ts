@@ -18,7 +18,7 @@ const HUD_FIELDS = [
 ] as const satisfies readonly (keyof HUDState)[];
 
 const EQUIPMENT_FIELDS = [
-  'sword', 'shield', 'armor', 'gloves', 'boots', 'flippers', 'moonPearl', 'heartPieces', 'abilityFlags',
+  'sword', 'swordAtSmiths', 'shield', 'armor', 'gloves', 'boots', 'flippers', 'moonPearl', 'heartPieces', 'abilityFlags',
 ] as const satisfies readonly (keyof EquipmentState)[];
 
 const DUNGEON_PROGRESS_FIELDS = [

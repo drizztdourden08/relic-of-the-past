@@ -6,6 +6,7 @@ const ENTRY_TEXTS = [
   { name: 'text', note: { key: 'hud:text.text.note' } },
   { name: 'picture', note: { key: 'hud:text.picture.note' } },
   { name: 'group', note: { key: 'hud:text.group.note' } },
+  { name: 'missing', note: { key: 'hud:text.missing.note' } },
 ] as const;
 
 const textsOf = (subject: string): readonly HudVariableDef[] =>

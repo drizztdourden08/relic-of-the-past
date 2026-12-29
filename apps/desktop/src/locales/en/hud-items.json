@@ -14,6 +14,7 @@
   "rule.release": "Release once",
   "rule.fill": "Ready to fill",
   "rule.missing": "Not found yet",
+  "rule.at-smiths": "The smiths have your sword",
   "rule.bring": "Bring it to the witch",
   "rule.quest": "Quest item",
   "rule.dungeon": "This dungeon only",

@@ -6050,20 +6050,7 @@
                   "id": "card-missing",
                   "element": {
                     "type": "text",
-                    "value": {
-                      "words": {
-                        "en": "Not found yet",
-                        "de": "Noch nicht gefunden",
-                        "es": "Aún no encontrado",
-                        "fr": "Pas encore trouvé",
-                        "it": "Non ancora trovato",
-                        "ja": "まだ見つけていない",
-                        "nl": "Nog niet gevonden",
-                        "pl": "Jeszcze nie znaleziono",
-                        "pt": "Ainda não encontrado",
-                        "sv": "Inte hittad än"
-                      }
-                    },
+                    "value": "{focus.missing}",
                     "face": {
                       "from": "font",
                       "family": "sans",

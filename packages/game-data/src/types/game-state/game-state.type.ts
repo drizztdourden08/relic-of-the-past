@@ -48,6 +48,7 @@ interface InventoryState {
 
 interface EquipmentState {
   sword: number;
+  swordAtSmiths: number;
   shield: number;
   armor: number;
   gloves: number;

@@ -44,6 +44,7 @@ interface EntrySpec {
   picture: string;
   textId?: string;
   textAmount?: number;
+  missing?: Message;
   numbers: HudMenuEntry['numbers'];
 }
 

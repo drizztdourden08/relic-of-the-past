@@ -6103,20 +6103,7 @@
                                 "type": "part",
                                 "name": "map-line-words",
                                 "with": {
-                                  "value": {
-                                    "words": {
-                                      "en": "Not found yet.",
-                                      "de": "Noch nicht gefunden.",
-                                      "es": "Aún no encontrado.",
-                                      "fr": "Pas encore trouvé.",
-                                      "it": "Non ancora trovato.",
-                                      "ja": "まだ見つけていません。",
-                                      "nl": "Nog niet gevonden.",
-                                      "pl": "Jeszcze nie znaleziono.",
-                                      "pt": "Ainda não encontrado.",
-                                      "sv": "Inte hittat än."
-                                    }
-                                  },
+                                  "value": "{focus.missing}",
                                   "faceWeight": 500,
                                   "color": "$text-dim"
                                 }
@@ -6459,20 +6446,7 @@
                               "id": "about-gear-missing",
                               "element": {
                                 "type": "text",
-                                "value": {
-                                  "words": {
-                                    "en": "Not found yet.",
-                                    "de": "Noch nicht gefunden.",
-                                    "es": "Aún no encontrado.",
-                                    "fr": "Pas encore trouvé.",
-                                    "it": "Non ancora trovato.",
-                                    "ja": "まだ見つけていません。",
-                                    "nl": "Nog niet gevonden.",
-                                    "pl": "Jeszcze nie znaleziono.",
-                                    "pt": "Ainda não encontrado.",
-                                    "sv": "Inte hittat än."
-                                  }
-                                },
+                                "value": "{focus.missing}",
                                 "face": {"from": "font", "family": "sans", "size": 6.4, "weight": 600},
                                 "color": "$text-dim",
                                 "align": "center",

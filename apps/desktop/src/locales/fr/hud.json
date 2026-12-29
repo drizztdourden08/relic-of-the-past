@@ -272,6 +272,7 @@
   "text.text.note": "Un court texte à son sujet.",
   "text.picture.note": "Son image. À utiliser comme fichier d'un sprite.",
   "text.group.note": "Le type de chose, comme objets ou équipement.",
+  "text.missing.note": "Pourquoi il manque, par exemple pas encore trouvé.",
   "text.page-title.note": "Le titre de la page ouverte.",
   "text.slot-name.note": "Le nom du bouton où se trouve cet objet.",
   "text.dungeon-name.note": "Le nom du donjon où vous êtes, vide dehors.",

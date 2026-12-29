@@ -18,7 +18,7 @@ interface SlotContentInput {
   counts: { arrows: number; bombs: number };
 }
 
-type SlotScopeInput = Pick<SlotContentInput, 'slots' | 'assignments' | 'items' | 'bottles' | 'shared' | 'counts'>;
+type SlotScopeInput = Pick<SlotContentInput, 'slots' | 'assignments' | 'items' | 'bottles' | 'shared' | 'swordTier' | 'counts'>;
 
 interface PackSlotGlyphInput {
   slot: ModernSlot;

@@ -272,6 +272,7 @@
   "text.text.note": "A short text about it.",
   "text.picture.note": "Its picture. Use it as the file of a sprite.",
   "text.group.note": "The kind of thing it is, such as items or gear.",
+  "text.missing.note": "Why it is not there, such as not found yet.",
   "text.page-title.note": "The title of the open page.",
   "text.slot-name.note": "The name of the button this item is on.",
   "text.dungeon-name.note": "The name of the dungeon you are in, empty outside.",

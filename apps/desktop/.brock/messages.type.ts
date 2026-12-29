@@ -5629,6 +5629,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-items:rule.release': Record<never, never>;
     'hud-items:rule.fill': Record<never, never>;
     'hud-items:rule.missing': Record<never, never>;
+    'hud-items:rule.at-smiths': Record<never, never>;
     'hud-items:rule.bring': Record<never, never>;
     'hud-items:rule.quest': Record<never, never>;
     'hud-items:rule.dungeon': Record<never, never>;
@@ -5960,6 +5961,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:text.text.note': Record<never, never>;
     'hud:text.picture.note': Record<never, never>;
     'hud:text.group.note': Record<never, never>;
+    'hud:text.missing.note': Record<never, never>;
     'hud:text.page-title.note': Record<never, never>;
     'hud:text.slot-name.note': Record<never, never>;
     'hud:text.dungeon-name.note': Record<never, never>;

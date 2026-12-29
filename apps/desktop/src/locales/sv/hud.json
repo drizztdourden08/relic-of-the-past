@@ -272,6 +272,7 @@
   "text.text.note": "En kort text om det.",
   "text.picture.note": "Bilden. Använd den som fil för en sprite.",
   "text.group.note": "Vilken sorts sak det är, som föremål eller utrustning.",
+  "text.missing.note": "Varför den saknas, till exempel inte hittad än.",
   "text.page-title.note": "Titeln på den öppna sidan.",
   "text.slot-name.note": "Namnet på knappen det här föremålet ligger på.",
   "text.dungeon-name.note": "Namnet på fängelsehålan du är i, tomt utanför.",
