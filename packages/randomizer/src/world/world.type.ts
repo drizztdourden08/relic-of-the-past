@@ -7,6 +7,7 @@ import type { WorldDungeon, WorldEvent, WorldLocation, Region } from './region.t
 import type { ItemKey } from './item-ids';
 import type { LocationKey } from './location-key.type';
 import type { BossSpots } from './boss-spots/boss-spots.type';
+import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
 import type { SellerTermsView } from './sellers';
 import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
@@ -56,6 +57,8 @@ interface WorldOptions {
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
   dungeonItems?: DungeonItemSetting;
+  dungeonKeys?: DungeonKeySetting;
+  startItems?: readonly ItemKey[];
   accessibility?: AccessibilityMode;
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;

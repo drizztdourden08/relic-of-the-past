@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-type SeedTable = 'digging-game' | 'medallions' | 'sellers';
+type SeedTable = 'digging-game' | 'medallions' | 'sellers' | 'start-items';
 
 interface ItemPowerState {
   settingsWord: number;

@@ -9,6 +9,7 @@ import { applyQuiverIcon } from '../quiver-icon';
 import { applyCurrencySymbols } from '../currency-symbols';
 import { armMedallionGates } from '../medallion-gates';
 import { armSellerPrices } from '../seller-prices';
+import { armStartItems } from '../start-items';
 import { armTelepathicHints } from '../telepathic-hints';
 import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
@@ -60,6 +61,7 @@ const armSessionFromPlacement = async (
   armSellerPrices(placement.sellers);
   armReceiptGates();
   armDungeonItemGrants();
+  armStartItems(placement.startItems);
   await armCapacitySession(capacity, tag, receiptTexts);
   await applyGearIcons(tag);
   await applyQuiverIcon(tag);

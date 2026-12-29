@@ -60,7 +60,8 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);
   const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro });
-  const { dungeonItems, escaped } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
+  const { dungeonItems, escaped, freed } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
+  balanceFiller(pool, -freed, pickFiller);
   pool.push(...escaped);
   return classifiedPoolOf(pool, capacity, dungeonItems, uncleWeapon);
 };

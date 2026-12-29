@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF482-0xF4FB) are free.
+// 0xF41F, 0xF482-0xF49F, 0xF4A1-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -150,6 +150,10 @@
 #define SRM_MAP_SEEN 0xF476
 #define SRM_MAP_SEEN_COUNT 12
 
+// ─── 0xF4A0: start_items.c, the items a seed lets a new file begin with ───
+// One when this file has them. Written together with the items, zero outside such a seed.
+#define SRM_START_ITEMS_GIVEN 0xF4A0
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -198,8 +202,10 @@ _Static_assert(SRM_MAP_SCREENS >= SRM_AP_TAKEN_AHEAD + 1,
                "the walked screens overlap the online items taken ahead");
 _Static_assert(SRM_MAP_SEEN >= SRM_MAP_SCREENS + SRM_MAP_SCREENS_COUNT,
                "the things a room has shown overlap the walked screens");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_MAP_SEEN + SRM_MAP_SEEN_COUNT,
-               "the Four Sword parts overlap the things a room has shown");
+_Static_assert(SRM_START_ITEMS_GIVEN >= SRM_MAP_SEEN + SRM_MAP_SEEN_COUNT,
+               "the start items overlap the things a room has shown");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_START_ITEMS_GIVEN + 1,
+               "the Four Sword parts overlap the start items");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,
