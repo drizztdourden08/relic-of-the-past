@@ -13,6 +13,7 @@
 #include "misc.h"
 #include "player_oam.h"
 #include "game_hooks.h"
+#include "shared_progress.h"
 #include "tagalong.h"
 #include "messaging.h"
 #include "assets.h"
@@ -8141,7 +8142,8 @@ void Dung_SaveDataForCurrentRoom() {  // 82b947
   (*SaveDungInfoFor(dungeon_room_index)) =
     (dung_savegame_state_bits >> 4) |
     (dung_door_opened & 0xf000) |
-    dung_quadrants_visited;
+    dung_quadrants_visited |
+    GameHook_SharedRoomFlags(dungeon_room_index);  // what a partner did here (shared_progress_room.c)
 }
 
 void HandleEdgeTransition_AdjustCameraBoundaries(uint8 arg) {  // 82b9dc
