@@ -173,6 +173,7 @@ void Link_Main() {  // 878000
 
 void Link_ControlHandler() {  // 87807f
   GameHook_ApKillApply();
+  GameHook_ShedHarm();
   if (link_give_damage) {
     if (link_cape_mode) {
       link_give_damage = 0;
@@ -1531,6 +1532,8 @@ endif_1:
 
   // Initiate fall down
   if (player_near_pit_state != 2) {
+    if (GameHook_PitIsSpared())
+      return;
     if (link_item_moon_pearl) {
       link_need_for_poof_for_transform = 0;
       link_is_bunny = 0;
@@ -2720,7 +2723,7 @@ void LinkItem_Flute() {  // 87a3db
     return;
   flute_countdown = 128;
   Ancilla_Sfx2_Near(19);
-  if (player_is_indoors || overworld_screen_index & 0x40 || main_module_index == 11)
+  if (!GameHook_FluteIsHeard(!(player_is_indoors || overworld_screen_index & 0x40 || main_module_index == 11)))
     return;
   int i = 4;
   do {

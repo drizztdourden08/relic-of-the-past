@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { useLocationNotification } from '../../hooks/useLocationNotification';
 import { useDeliveryQueueSync } from './behavior/useDeliveryQueueSync';
 import { useEnhancedAspectWatch } from './behavior/useEnhancedAspectWatch';
+import { PlayerNames } from '../PlayerNames';
 import { MainHudLayer } from './sub-components/MainHudLayer';
 import { PictureLayers } from './sub-components/PictureLayers';
 import type { GameOverlayProps, PictureLayersProps } from './GameOverlay.type';
@@ -17,7 +18,11 @@ const GameOverlay = ({ width, height, profileId }: GameOverlayProps) => {
     <MainHudLayer spriteHudRenderable={spriteHudRenderable} enhancedRenderable={enhancedRenderable} slide={slide} />
   ), []);
 
-  return <PictureLayers width={width} height={height} profileId={profileId ?? null} mainHud={mainHud} />;
+  return (
+    <PictureLayers width={width} height={height} profileId={profileId ?? null} mainHud={mainHud}>
+      <PlayerNames width={width} height={height} />
+    </PictureLayers>
+  );
 };
 
 export { GameOverlay };

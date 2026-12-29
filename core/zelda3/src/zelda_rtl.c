@@ -15,6 +15,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "game_hooks.h"
+#include "other_players.h"
 ZeldaEnv g_zenv;
 uint8 g_ram[131072];
 
@@ -341,7 +342,11 @@ static bool BuildDungeonWorldTilemap(bool in_transition) {
   if (in_transition) {
     if (!g_dun_src_valid && subsubmodule_index == 0)
       ZeldaSnapshotDungeonTransitionSource();
-    if (subsubmodule_index >= 2 || g_dun_fade_in > 0)
+    // A way that fades to black shows the room being left until it is black, and the incoming one
+    // alone after that.
+    if (GbaAlttp_RoomChangesInBlack())
+      g_dun_src_valid = false;
+    else if (!GbaAlttp_WayFades() && (subsubmodule_index >= 2 || g_dun_fade_in > 0))
       g_dun_fade_in++;
     g_dun_fade_out = kDunFadeFrames;
   } else if (g_dun_fade_out > 0) {
@@ -777,6 +782,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // Sprites placed for the base frame on a frame whose scene the camera lock shifts: they keep their place.
   g_zenv.ppu->lockShiftSomeFixed = GameHook_LockFixedSlots(g_zenv.ppu->oamLockFixed);
   GbaAlttp_BlendSpritesUnderWater(g_zenv.ppu);
+  GameHook_OtherPlayersHandOver(g_zenv.ppu);  // the players of other games in this picture (other_players.c)
 
   // The iris writes its circle to the window through this indirect table. On the frames that widen it,
   // each transferred line also hands the renderer the circle's unclamped edges (iris_wide.c).
@@ -1355,7 +1361,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
   kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
-  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens,
+  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 
   // features3: cheats (the master + all four per-category permission bits), the randomizer item-override
   // table, tracker notifications, the custom player sprite/palette, and the HUD override all diverge
@@ -1453,6 +1459,7 @@ typedef struct {
 
 static const CheatWramSlot kCheatWramSlots[] = {
   { 0x37F, GameHook_GetWantedIgnoreCollision },  // cheatWalkThroughWalls
+  { kRam_OpenWorld, OpenWorld_WantedByte },      // the switches of an open world
 };
 
 // Re-asserts each cheat-owned WRAM byte from its host-side wanted value (see game-hooks/cheats.c),

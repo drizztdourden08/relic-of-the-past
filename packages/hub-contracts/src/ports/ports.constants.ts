@@ -12,6 +12,7 @@ const PORT_OFFSET = {
   store: 6,
   storeApi: 7,
   stream: 8,
+  together: 9,
 } as const;
 
 const ARCHIPELAGO_DEFAULT_PORT = 38281;

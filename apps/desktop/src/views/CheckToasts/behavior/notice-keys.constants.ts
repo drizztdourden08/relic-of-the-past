@@ -65,6 +65,7 @@ const HIDDEN_NOTICE_KEYS: Readonly<Partial<Record<string, MessageKey>>> = {
   'randomizer:notice.item-sent': 'randomizer-rotp:notice.hidden.item-sent',
   'randomizer:notice.other-found': 'randomizer-rotp:notice.hidden.other-found',
   'randomizer:notice.other-sent': 'randomizer-rotp:notice.hidden.other-sent',
+  'randomizer-rotp:notice.partner-found': 'randomizer-rotp:notice.hidden.partner-found',
   'randomizer:notice.joined-playing': 'randomizer-rotp:notice.hidden.joined-playing',
   'randomizer:notice.joined': 'randomizer-rotp:notice.hidden.joined',
   'randomizer:notice.left': 'randomizer-rotp:notice.hidden.left',
