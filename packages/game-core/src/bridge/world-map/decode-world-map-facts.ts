@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { BIRD_AT, BIRD_PLACES, MARK_BYTES, MARKS_AT, MIRROR_AT, SIGN_OF_CODE } from './world-map-facts.constants';
+import { landingsOfMask } from './landings-of-mask';
+import { BIRD_AT, BIRD_PLACES, MARK_BYTES, MARKS_AT, MIRROR_AT, OFFERS_AT, SIGN_OF_CODE } from './world-map-facts.constants';
 import type { OutdoorPlace, StoryMark, WorldMapFacts } from './world-map-facts.type';
 
 const wordAt = (bytes: Uint8Array, at: number): number => (bytes[at] ?? 0) | ((bytes[at + 1] ?? 0) << 8);
@@ -28,6 +29,7 @@ const decodeWorldMapFacts = (bytes: Uint8Array): WorldMapFacts => ({
     const at = BIRD_AT + 1 + place * 4;
     return { x: wordAt(bytes, at), y: wordAt(bytes, at + 2) };
   }),
+  landings: landingsOfMask(wordAt(bytes, OFFERS_AT)),
   marksSide: sideOf(bytes[MARKS_AT]),
   marks: Array.from({ length: bytes[MARKS_AT + 1] ?? 0 }, (_, mark) => markAt(bytes, MARKS_AT + 2 + mark * MARK_BYTES)),
 });

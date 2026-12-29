@@ -29,7 +29,7 @@ const useWorldPage = (): WorldPage | null => {
   const pictures = useMemo(() => (isOn ? worldPictures() : null), [isOn]);
   const pictureOf = useMarkPictures(isOn);
   const zoom = useMapPageStore((s) => s.zoom);
-  const { look, cursor, side: asked, landing, standIn, reset } = useWorldMapStore();
+  const { look, cursor, side: asked, landing, landings, standIn, reset } = useWorldMapStore();
   const lists = useWorldLists(isOn, { side: asked, landing });
   const { here = 'light', side = 'light' } = lists ?? {};
   const nameAt = useMemo(() => (save ? placeNameAt(save, side) : undefined), [save, side]);
@@ -43,14 +43,14 @@ const useWorldPage = (): WorldPage | null => {
     const isBirdAsked = landing !== null;
     const sight = (): WorldMapSight => worldSight(look ?? startOf(marks), zoom);
     return {
-      numbers: worldNumbers({ save, here, side, zoom, hasCursor: cursor !== null, isBirdAsked }),
+      numbers: worldNumbers({ save, here, side, zoom, hasCursor: cursor !== null, landings: isBirdAsked ? landings : null }),
       view: {
         pictures, side, hidden: hiddenScreens(save, side, hidesUnseenMap), quality: 'full', movesWater: movesMapWater, pictureOf,
         pins: pinsOf(mapPins, side), sight, marks, cursor, nameAt,
         moves: worldMoves(sight, (spot) => (isBirdAsked ? pressLanding(marks, spot) : pressPin({ side, ...spot }))),
       },
     };
-  }, [cursor, here, hidesUnseenMap, landing, lists, look, mapPins, movesMapWater, nameAt, pictureOf, pictures, save, side, zoom]);
+  }, [cursor, here, hidesUnseenMap, landing, landings, lists, look, mapPins, movesMapWater, nameAt, pictureOf, pictures, save, side, zoom]);
 };
 
 export { useWorldPage };

@@ -14,6 +14,7 @@
 #include "game_hooks_internal.h"
 #include "host_bird_map.h"
 #include "host_menu_hooks.h"
+#include "flight/flight.h"
 
 enum {
   kState_FadeOut = 0,
@@ -42,7 +43,11 @@ bool GameHook_HostBirdMap(void) {
   if (overworld_map_state == kState_FadeOut) return Waiting();
   if (g_choice == kChoice_Open || overworld_map_state != kState_LoadMap) return false;
   some_menu_ctr = g_choice == kChoice_Stay ? kButton_Cancel : 0;
-  birdtravel_var1[0] = g_choice == kChoice_Stay ? 0 : g_choice;
+  int place = g_choice == kChoice_Stay ? 0 : g_choice;
+  if (Flight_On())
+    Flight_Pick(place);
+  else
+    birdtravel_var1[0] = place;
   g_choice = kChoice_Open;
   INIDISP_copy = 1;
   overworld_map_state = kState_RestoreGraphics;
@@ -62,10 +67,16 @@ int WasmHostBirdAsked(void) {
   return BirdMapStands() && Waiting() ? 1 : 0;
 }
 
-// The landing place 0-7, or -1 to stay. Returns 1 when the game took it.
+static bool IsPlace(int place) {
+  if (place == kChoice_Stay) return true;
+  return Flight_On() ? place >= 0 && place < kFlight_AllPlaces && Flight_Offers(place) : place >= 0 && place < kBirdPlaces;
+}
+
+// The landing place 0-7, 8-15 for the Dark World in a seed that offers it, or -1 to stay. Returns 1 when the
+// game took it.
 EMSCRIPTEN_KEEPALIVE
 int WasmHostBirdChoose(int place) {
-  if (!BirdMapStands() || !Waiting() || place < kChoice_Stay || place >= kBirdPlaces) return 0;
+  if (!BirdMapStands() || !Waiting() || !IsPlace(place)) return 0;
   g_choice = place;
   return 1;
 }

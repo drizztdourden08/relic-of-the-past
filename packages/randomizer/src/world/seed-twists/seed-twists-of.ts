@@ -2,12 +2,14 @@
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
 import { bushesOfSeed } from '../bushes';
+import { flyingOfSeed } from '../flying';
 import { groveGamesOfSeed } from '../grove';
 import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
+import { given } from './given';
 import { startOfGame } from '../start-of-game';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
@@ -19,15 +21,17 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
   const sellers = sellerTermsOfSeed(seed, values);
   const bushes = bushesOfSeed(seed, values);
   const universalKeys = universalKeysOfSeed(seed, values);
+  const flying = flyingOfSeed(seed, values);
   return {
-    ...(fluteDigSpot === undefined ? {} : { fluteDigSpot }),
+    ...given('fluteDigSpot', fluteDigSpot),
     ...(changesMinigames(minigames) ? { minigames } : {}),
     ...(fourSwordPalaceOf(values) ? { fourSwordPalace: true } : {}),
-    ...(groveGames === undefined ? {} : { groveGames }),
+    ...given('groveGames', groveGames),
     ...(hidesMedallionSigns(values) ? { hideMedallionSigns: true } : {}),
     ...(startOfGame(values).openStart ? { openStart: true } : {}),
-    ...(bushes === undefined ? {} : { bushes }),
-    ...(universalKeys === undefined ? {} : { universalKeys }),
+    ...given('bushes', bushes),
+    ...given('universalKeys', universalKeys),
+    ...given('flying', flying),
     ...(Object.keys(sellers).length > 0 ? { sellers } : {}),
   };
 };

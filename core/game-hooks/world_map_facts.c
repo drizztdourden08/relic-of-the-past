@@ -11,6 +11,7 @@
 // Gate: kFeatures2_MapMemory, the switch of the host's maps. Reads only.
 #include "game_hooks_internal.h"
 #include "story_events.h"
+#include "flight/flight.h"
 
 enum {
   kStageCount = 9,
@@ -24,6 +25,7 @@ enum {
   kPyramidOpen = 0x20,
   kMirrorSlot = 15,
   kBirdPlaces = 8,
+  kOriginalOffer = 0xff,  // the eight places of the Light World
   kFirstSpecialArea = 0x80,
   kDarkAreas = 0x40,
 };
@@ -161,16 +163,23 @@ static void PutHero(BufW *b) {
   }
 }
 
+static bool BirdComesHere(void) {
+  if (!Flight_On()) return BYTE(overworld_screen_index) < kDarkAreas;
+  bool rabbit = link_is_bunny_mirror && !GameHook_RabbitCallsBird(kFlight_FluteSlot);
+  return BYTE(overworld_screen_index) < kFirstSpecialArea && !rabbit && Flight_Offered() != 0;
+}
+
 static bool BirdCalls(void) {
-  return !player_is_indoors && BYTE(overworld_screen_index) < kDarkAreas && link_item_flute >= 2 && GameHook_StoryGate(kGate_FluteBird, link_item_flute != 2);
+  return !player_is_indoors && BirdComesHere() && link_item_flute >= 2 && GameHook_StoryGate(kGate_FluteBird, link_item_flute != 2);
 }
 
 // Layout, little endian: the hero's place (u8 known, u8 dark, u16 x, u16 y), the mirror's way back in the
-// same form, u8 the bird comes, 8 places (u16 x, u16 y), u8 the marks are in the dark world, u8 count and per
+// same form, u8 the bird comes, 8 places (u16 x, u16 y), u16 the offered ones (bits 8 to 15 are the same
+// places in the Dark World), u8 the marks are in the dark world, u8 count and per
 // mark u16 x, u16 y, u8 sign, u8 number or 0, u8 next. 0 while the gate is clear.
 EMSCRIPTEN_KEEPALIVE
 int WasmWorldMapFacts(void) {
-  static uint8 buf[12 + 1 + kBirdPlaces * 4 + 2 + kMarkCount * 7];
+  static uint8 buf[12 + 1 + kBirdPlaces * 4 + 2 + 2 + kMarkCount * 7];
   if (!(enhanced_features2 & kFeatures2_MapMemory)) return 0;
   BufW b = BufW_Init(buf);
   PutHero(&b);
@@ -182,6 +191,7 @@ int WasmWorldMapFacts(void) {
     BufW_U16(&b, kBirdX[i]);
     BufW_U16(&b, kBirdY[i]);
   }
+  BufW_U16(&b, Flight_On() ? Flight_Offered() : kOriginalOffer);
   PutMarks(&b);
   return (int)buf;
 }

@@ -7,9 +7,13 @@ import { otherSide } from './other-side';
 import { pressPin } from './press-pin';
 
 const turnToOther = (): void => {
-  const { side, here, showSide } = useWorldMapStore.getState();
+  const { side, here, landing, landings, chooseLanding, showSide } = useWorldMapStore.getState();
   const next = otherSide(side ?? here);
-  showSide(next === here ? null : next);
+  const shown = next === here ? null : next;
+  if (landing === null) return showSide(shown);
+  const offered = landings[next];
+  const place = offered.includes(landing) ? landing : offered[0];
+  if (place !== undefined) chooseLanding(place, shown);
 };
 
 const pinAtCursor = (): void => {
@@ -20,10 +24,11 @@ const pinAtCursor = (): void => {
 const turnWorldPage = (effect: HudWorldEffect): void => {
   if (effect.do === 'set-pin') return pinAtCursor();
   if (effect.do === 'other-world') return turnToOther();
-  const { landing, chooseLanding } = useWorldMapStore.getState();
+  const { side, here, landing, landings, chooseLanding } = useWorldMapStore.getState();
   if (landing === null) return;
-  if (effect.do === 'step-landing') return chooseLanding(nextLanding(landing, effect.by));
-  wasmHostBirdChoose(landing);
+  const shown = side ?? here;
+  if (effect.do === 'step-landing') return chooseLanding(nextLanding(landings[shown], landing, effect.by), side);
+  wasmHostBirdChoose(landing, shown);
 };
 
 export { turnWorldPage };

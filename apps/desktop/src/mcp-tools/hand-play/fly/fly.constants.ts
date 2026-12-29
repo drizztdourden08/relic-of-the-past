@@ -13,8 +13,10 @@ const Y_ITEM_BUSY = 0x40;
 const FLUTE_FRAMES = 140;
 
 const LANDINGS = 8;
+const WORLD_OPTIONS = [{ value: 'light', label: 'light world' }, { value: 'dark', label: 'dark world' }] as const;
 const PRESS_FRAMES = 2;
-const PICK_TAPS = 20;
+const PICK_TAPS = 30;
+const PICK_MOVES = 40;
 const STEP_FRAMES = 2;
 const SOUND_FRAMES = 24;
 const MAP_WAIT_FRAMES = 700;
@@ -24,6 +26,7 @@ const SETTLE_FRAMES = 4;
 const WRONG_LANDING = `landing is a number from 1 to ${LANDINGS}, as the bird map shows them`;
 const INDOORS = 'Link is indoors, where the bird does not come: go outside first';
 const DARK_WORLD = 'the bird does not come in the dark world: go to the light world first';
+const NOT_OFFERED = 'the bird does not land there from here in this seed';
 const SPECIAL_AREA = 'the bird does not come to this area: walk back to a normal light world screen first';
 const NO_FLUTE = 'Link does not have the flute';
 const HANDS_FULL = 'Link carries something: use rotp_action throw first';
@@ -39,7 +42,7 @@ const FLY_ON = 'the time of one call was over during the flight: call again with
 
 export {
   AT_WEATHERVANE, BIRD_EFFECT, BUNNY, DARK_WORLD, FLUTE, FLUTE_ASLEEP, FLUTE_FRAMES, FLUTE_RAM, FLY_ON, HANDS_FULL, INDOORS,
-  LAND_WAIT_FRAMES, LANDINGS, LOST, MAP_PICKED_STATE, MAP_STATE_RAM, MAP_WAIT_FRAMES, NO_BIRD, NO_FLUTE, NOT_ACTIVE,
-  PICK_TAPS, PRESS_FRAMES, SETTLE_FRAMES, SOUND_FRAMES, SPECIAL_AREA, STEP_FRAMES, WEATHERVANE,
-  WRONG_LANDING, Y_ITEM_BUSY, Y_ITEM_RAM,
+  LAND_WAIT_FRAMES, LANDINGS, LOST, MAP_PICKED_STATE, MAP_STATE_RAM, MAP_WAIT_FRAMES, NO_BIRD, NO_FLUTE, NOT_ACTIVE, NOT_OFFERED,
+  PICK_MOVES, PICK_TAPS, PRESS_FRAMES, SETTLE_FRAMES, SOUND_FRAMES, SPECIAL_AREA, STEP_FRAMES, WEATHERVANE,
+  WORLD_OPTIONS, WRONG_LANDING, Y_ITEM_BUSY, Y_ITEM_RAM,
 };

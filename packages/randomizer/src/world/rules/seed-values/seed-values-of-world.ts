@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { writeFlying } from './write-flying';
 import { writeShopPrices } from './write-shop-prices';
 import { writeMinigamePrices } from './write-minigame-prices';
 import { writePondPrices } from './write-pond-prices';
@@ -18,6 +19,7 @@ const seedValuesOfWorld = (world: World): SeedTable => {
   writePondPrices(world, table);
   writePondDemands(world, table);
   writeMinigamePrices(world, table);
+  writeFlying(world, table);
   return table;
 };
 

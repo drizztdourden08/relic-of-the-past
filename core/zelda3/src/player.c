@@ -2092,7 +2092,7 @@ void Link_HandleYItem() {  // 879b0e
 
   uint8 item = current_item_y;
 
-  if (link_is_bunny_mirror && (item != 11 && item != 20))
+  if (link_is_bunny_mirror && (item != 11 && item != 20) && !GameHook_RabbitCallsBird(item))
     return;
 
   if (is_archer_or_shovel_game && !link_is_bunny_mirror) {

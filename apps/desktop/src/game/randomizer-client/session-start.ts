@@ -12,6 +12,7 @@ import { armMazeRace } from '../maze-field';
 import { armMinigameTables } from '../minigames';
 import { armMedallionGates } from '../medallion-gates';
 import { armBushes } from '../bushes';
+import { armFlying } from '../flying';
 import { armOpenStart } from '../open-start';
 import { armSellerPrices } from '../seller-prices';
 import { armStartItems } from '../start-items';
@@ -69,6 +70,7 @@ const armSessionFromPlacement = async (
   armSellerPrices(placement.sellers);
   armOpenStart(placement.openStart);
   armBushes(placement.bushes);
+  armFlying(placement.flying);
   armReceiptGates();
   armDungeonItemGrants();
   armStartItems(placement);
