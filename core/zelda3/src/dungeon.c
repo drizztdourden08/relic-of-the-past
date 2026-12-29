@@ -6576,6 +6576,7 @@ void Module07_Dungeon() {  // 8287a2
     Dungeon_TryScreenEdgeTransition();
 skip:
   GbaAlttp_KeepDarkMaskRoom();
+  GbaAlttp_HideSpritesOnTheWay();
   OrientLampLightCone();
 
   int bg2x = BG2HOFS_copy2;
@@ -6700,7 +6701,7 @@ void DungeonTransition_Subtile_PrepTransition() {  // 8289b6
 }
 
 void DungeonTransition_Subtile_ApplyFilter() {  // 8289d8
-  if (!dung_want_lights_out) {
+  if (!dung_want_lights_out && !GbaAlttp_FadesInsideRoom()) {
     subsubmodule_index++;
     return;
   }

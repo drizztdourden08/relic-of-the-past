@@ -81,25 +81,38 @@ static void ReleaseMask(void) {
   BG1VOFS_copy2 = BG2VOFS_copy2;
 }
 
-/* On the stairs down the picture is black while the room is loaded. Once it comes back, both maps
-   are this room's, and the cone is already on the player who has yet to step out. */
-static bool ArrivesByStairs(void) {
+/* On the stairs down and at a side door the picture is black while the room is loaded. Once it
+   comes back, both maps are this room's, and the cone is already on the player who has yet to step
+   out. */
+static bool PictureComesBack(void) {
   enum { kStairsSubmodule = 0x0e,
-         kPictureComesBack = 0x08 };
-  return submodule_index == kStairsSubmodule && subsubmodule_index >= kPictureComesBack;
+         kStairsStep = 0x08,
+         kDoorSubmodule = 0x02,
+         kDoorStep = 0x0c };
+  return (submodule_index == kStairsSubmodule && subsubmodule_index >= kStairsStep)
+      || (submodule_index == kDoorSubmodule && subsubmodule_index >= kDoorStep);
+}
+
+/* The sheet's own two colours are none of those a fade takes down, so the rim of the cone would
+   stay on the black picture. The upper map comes back with the landing in the next room. */
+static void HideSheetInBlack(void) {
+  enum { kUpperMap = 0x01 };
+  if (GbaAlttp_RoomChangesInBlack())
+    TM_copy &= ~kUpperMap;
 }
 
 void GbaAlttp_KeepDarkMaskRoom(void) {
   if (!GbaAlttp_IsDarkMaskRoom()) {
     if (GbaAlttp_IsBakedRoomActive())
       ReleaseMask();
+    HideSheetInBlack();
     return;
   }
   bool lit = PlayerHalfIsLit();
   bool carries_light = GameHook_CarriesDarkRoomLight();
   /* The cone follows the player only once he has control: during the scroll in, the upper map
      still holds the walls of the room being left, and sliding it would tear them. */
-  if (carries_light && (submodule_index == 0 || ArrivesByStairs()))
+  if (carries_light && (submodule_index == 0 || PictureComesBack()))
     hdr_dungeon_dark_with_lantern = 1;
   CGWSEL_copy = kMathFromSubscreen;
   CGADSUB_copy = lit ? kMathAverageUpperLayer : kMathNone;
@@ -109,4 +122,5 @@ void GbaAlttp_KeepDarkMaskRoom(void) {
      stays during a scroll, which still shows the room being left. */
   bool floor_shown = lit || carries_light || submodule_index != 0;
   TM_copy = floor_shown ? kMainEverything : kMainWithoutFloor;
+  HideSheetInBlack();
 }

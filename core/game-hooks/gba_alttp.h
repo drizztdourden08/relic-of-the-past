@@ -165,8 +165,14 @@ void GbaAlttp_RegisterBakedTorches(uint16 room);
 uint8 GbaAlttp_BakedRoomLayout(uint16 room);
 /* Fill the engine's stair table from the objects the cartridge lists for a baked room. */
 void GbaAlttp_RegisterBakedStairs(uint16 room);
+/* The room the player comes from while a room loads (gba_teleport_arrival.c). */
+uint16 GbaAlttp_RoomLeft(void);
 /* The way between two rooms fades to black where the cartridge's does (gba_room_fade.c). */
 void GbaAlttp_FadeBetweenRooms(void);
+bool GbaAlttp_FadesInsideRoom(void);
+bool GbaAlttp_WayFades(void);
+void GbaAlttp_HideSpritesOnTheWay(void);
+bool GbaAlttp_RoomChangesInBlack(void);
 /* A north or south door whose grid neighbour is not a palace room goes where the room's header says. */
 void GbaAlttp_RetargetVerticalDoor(bool up);
 uint16 GbaAlttp_TorchDataOffset(uint16 offset);

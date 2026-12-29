@@ -341,7 +341,11 @@ static bool BuildDungeonWorldTilemap(bool in_transition) {
   if (in_transition) {
     if (!g_dun_src_valid && subsubmodule_index == 0)
       ZeldaSnapshotDungeonTransitionSource();
-    if (subsubmodule_index >= 2 || g_dun_fade_in > 0)
+    // A way that fades to black shows the room being left until it is black, and the incoming one
+    // alone after that.
+    if (GbaAlttp_RoomChangesInBlack())
+      g_dun_src_valid = false;
+    else if (!GbaAlttp_WayFades() && (subsubmodule_index >= 2 || g_dun_fade_in > 0))
       g_dun_fade_in++;
     g_dun_fade_out = kDunFadeFrames;
   } else if (g_dun_fade_out > 0) {

@@ -90,9 +90,13 @@ static uint16 *RowColours(uint16 *buffer) {
   return buffer + kFirstObjRow + kSwordRow * kSwordRowColours + kSwordOwnFirst;
 }
 
+// While a door has faded the picture to black, the colours are only what the fade in works up to.
 static void PutColours(const void *colours) {
-  memcpy(RowColours(main_palette_buffer), colours, sizeof(s_shown_colours));
   memcpy(RowColours(aux_palette_buffer), colours, sizeof(s_shown_colours));
+  if (GbaAlttp_PictureIsFadedOut())
+    memset(RowColours(main_palette_buffer), 0, sizeof(s_shown_colours));
+  else
+    memcpy(RowColours(main_palette_buffer), colours, sizeof(s_shown_colours));
   flag_update_cgram_in_nmi = 1;
 }
 
@@ -100,9 +104,10 @@ static bool ShowsOurColours(const uint16 *buffer) {
   return s_room_colours_kept && memcmp(buffer, s_shown_colours, sizeof(s_shown_colours)) == 0;
 }
 
+// The buffer of the full colours is asked, since a fade changes the one on screen.
 void GbaAltarSword_ShowColours(int part) {
   const uint8 *own = GbaAltarSword_Colours(part) + kSwordOwnFirst * sizeof(uint16);
-  uint16 *shown = RowColours(main_palette_buffer);
+  uint16 *shown = RowColours(aux_palette_buffer);
   if (!ShowsOurColours(shown)) {
     memcpy(s_room_colours, shown, sizeof(s_room_colours));
     s_room_colours_kept = true;
@@ -127,7 +132,7 @@ static bool SwordStands(void) {
 void GbaAltarSword_FrameEnd(bool sword_held_up) {
   if (!s_room_colours_kept || sword_held_up || SwordStands())
     return;
-  if (ShowsOurColours(RowColours(main_palette_buffer)))
+  if (ShowsOurColours(RowColours(aux_palette_buffer)))
     PutColours(s_room_colours);
   s_room_colours_kept = false;
 }
