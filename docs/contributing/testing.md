@@ -379,7 +379,7 @@ It is refused with the reason indoors, in the dark world, in a special area, wit
 
 The list stops early when a text box or a menu opens, the screen changes, Link is hurt, a command is refused or the 10 seconds are over. `stopped` gives the command, counted from 1, and the reason.
 
-The game stays paused until the next tool that drives it, and that tool leaves it paused. `freeze: false` lets it run again. A look runs one frame to redraw the screen. A fade or a screen change is run to its end before the picture is taken.
+The game stays paused until the next tool that drives it, and that tool leaves it paused. `freeze: false` lets it run again. The tool also answers in the Triforce room, the ending and the title, where `press` and `wait` are the only commands. A look runs one frame to redraw the screen. A fade or a screen change is run to its end before the picture is taken.
 
 `sprites` are the 8 nearest as `[name, x, y, health]`, with `hostile` after an enemy. `exits` are the 8 nearest as `[id, x, y, state]`, without the edges between the quarters of one area. `boss`, `heldBy` and `birdMap` appear while there is one. A point of the picture is in the world at `origin + pixel / scale`. The picture is saved as `<name>.png` under `Data/screenshots`, `rotp-turn.png` by default. The CRT filter can bend the picture, so positions near its edges are then approximate.
 

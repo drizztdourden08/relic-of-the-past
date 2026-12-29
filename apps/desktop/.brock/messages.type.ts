@@ -8271,7 +8271,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-390.name': Record<never, never>;
     'record-checks:check-392.name': Record<never, never>;
     'record-checks:check-393.name': Record<never, never>;
-    'record-checks:check-394.name': Record<never, never>;
     'record-checks:check-396.name': Record<never, never>;
     'record-checks:check-397.name': Record<never, never>;
     'record-checks:check-398.name': Record<never, never>;
@@ -8348,7 +8347,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-471.name': Record<never, never>;
     'record-checks:check-472.name': Record<never, never>;
     'record-checks:check-473.name': Record<never, never>;
-    'record-checks:check-474.name': Record<never, never>;
     'record-checks:check-476.name': Record<never, never>;
     'record-checks:check-477.name': Record<never, never>;
     'record-checks:check-478.name': Record<never, never>;
