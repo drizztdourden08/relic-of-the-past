@@ -6,6 +6,7 @@ import { subscribeGameState } from '@rotp/game-core';
 import { onActiveNamesChanged } from '@app/game/record-text/on-active-names-changed';
 import { onFiredLocation, subscribeSessionStore } from '@app/game/randomizer-client';
 import { onCompletedChecksChanged, onEventStatusChanged, onInventoryChanged } from '@app/game/tracker';
+import { useBottleMarksStore } from '@app/stores/bottle-marks-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useLeftOpenStore } from '@app/stores/left-open-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
@@ -25,6 +26,7 @@ const sessionSource = (): SharedStore<SessionSlice> => sliceSource(readSessionSl
 const trackerSource = (): SharedStore<TrackerSlice> => sliceSource(readTrackerSlice, [
   onInventoryChanged, onCompletedChecksChanged, onEventStatusChanged, onFiredLocation,
   subscribeSessionStore, subscribeGameState, checkSignal.subscribe, useLeftOpenStore.subscribe,
+  useBottleMarksStore.subscribe,
 ]);
 
 const shareGameWithWidgets = (): void => {

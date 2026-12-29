@@ -2,6 +2,7 @@
 import type { InventorySlot as BrockSlot } from '@drizztdourden08/brock-randomizer';
 import type { InventorySlot as RotpSlot } from '@rotp/game-data';
 import { slotItemName } from '@app/game/record-text';
+import { BOTTLE_ITEM, BOTTLE_MARKS } from '@app/game/tracker/bridge/bottle-marks.constants';
 import { textOf } from '@app/shell/text-bridge';
 
 const toInventorySlot = (slot: RotpSlot): BrockSlot => {
@@ -11,7 +12,7 @@ const toInventorySlot = (slot: RotpSlot): BrockSlot => {
     get label() {
       return slotItemName(tiers, textOf(slot.displayName));
     },
-    tiers,
+    tiers: tiers.includes(BOTTLE_ITEM) ? [...tiers, ...BOTTLE_MARKS] : tiers,
   };
 };
 
