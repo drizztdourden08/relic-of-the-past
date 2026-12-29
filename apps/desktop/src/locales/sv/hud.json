@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "Bara versaler",
   "schema.glyph.press": "menyknapp",
   "schema.glyph.press.note": "Ritar knappen som spelaren har valt för den här menyfunktionen.",
+  "schema.glyph.tap": "vad ett klick gör",
+  "schema.glyph.tap.note": "Menyfunktionen som ett klick eller tryck på bilden utför. Tomt: den som ritas.",
   "schema.repeat.list": "Lista",
   "schema.repeat.list.note": "Upprepa över riktiga speldata, som föremålen, i stället för ett tal.",
   "schema.part.page": "Sidyta",

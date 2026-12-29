@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Parti migliorate",
   "hud-enhanced-parts.description": "Scegli quali componenti dell'HUD sono sostituiti dalla sovrapposizione migliorata. Le parti non selezionate continuano a usare il rendering originale del gioco.",
   "hud-style.label": "Stile",
-  "hud-style.description": "Originale è l'HUD del gioco stesso. Moderno affida l'HUD e il menu di pausa all'app e aggiunge lo schema di controllo moderno. Richiede uno schermo 16:9 o più largo.",
+  "hud-style.description": "Originale è l'HUD del gioco stesso. Moderno affida l'HUD e il menu di pausa all'app e aggiunge lo schema di controllo moderno. Richiede uno schermo 16:10 o più largo.",
   "hud-ratio.label": "Proporzioni",
   "hud-ratio.description": "Proporzioni della sovrapposizione migliorata. Adatta la mantiene allineata all'area di gioco.",
   "section.hud-main.title": "HUD principale",

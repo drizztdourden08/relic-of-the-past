@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind hook */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { layoutMenu, menuScope, reduceMenu } from '@rotp/hud';
-import type { HudMenuLayoutInput, HudMenuState } from '@rotp/hud';
+import { layoutMenu, menuScope, reduceMenu, resolvePress } from '@rotp/hud';
+import type { HudMenuLayoutInput, HudMenuPress, HudMenuState } from '@rotp/hud';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { NOTHING_DRAWN } from '../LayoutMenuView.constants';
 import type { MenuEngine, MenuEngineInput, MenuEventOf } from '../LayoutMenuView.type';
@@ -30,7 +30,8 @@ const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine =
   const drawn = useMemo(() => {
     try {
       const { placed, view } = layoutMenu(menu, state, input);
-      return { placed, focus: view.focused, numbers: { ...menuScope(state, view).numbers }, failure: null };
+      const canPress = (on: HudMenuPress): boolean => on === 'pause' || resolvePress(on, state, view) !== null;
+      return { placed, focus: view.focused, numbers: { ...menuScope(state, view).numbers }, canPress, failure: null };
     } catch (e: unknown) {
       return { ...NOTHING_DRAWN, failure: errorText(e) };
     }
@@ -57,7 +58,8 @@ const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine =
     }
   }, [menu]);
 
-  return { placed: drawn.placed, focus: drawn.focus, numbers: drawn.numbers, send };
+  const { placed, focus, numbers, canPress } = drawn;
+  return { placed, focus, numbers, canPress, send };
 };
 
 export { useMenuEngine };

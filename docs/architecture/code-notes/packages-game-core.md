@@ -344,7 +344,7 @@ frame, when given, is uploaded separately and mirrored with its blue and red cha
 
 ## packages/game-core/src/enhanced-fallback/
 
-- The app-drawn HUD style (Modern) needs a 16:9 or wider display. There are two ways to lose one: narrow the ratio in settings, or narrow the window.
+- The app-drawn HUD style (Modern) needs a 16:10 or wider display. There are two ways to lose one: narrow the ratio in settings, or narrow the window.
 - The settings screen owns the correction either way, because it alone holds the profile's settings and the toast queue. Both routes ask through this one event instead of each dropping the style and raising its own message: one rule, one wording, one toast id, so a player who trips it twice sees the notice replaced, not stacked.
 - requestEnhancedFallback asks the settings owner to drop back to the Original style and say why.
 
@@ -854,7 +854,7 @@ token measures by its slot.
 ## packages/game-core/src/settings/
 
 - The old file was `@kind data` with code in it. DEFAULT_SETTINGS is now the data file packages/game-core/src/settings/default-settings.ts; the INI writer, the merge and the small helpers moved to logic files beside it.
-- MIN_ENHANCED_ASPECT: the host drawn HUD style (Modern) draws the life, magic and consumable groups and the host owned menu out into the side bands, which only exist from 16:9 up. The 0.001 absorbs the rounding in a reduced W:H pair, so a display that is 16:9 is never rejected by a last decimal miss.
+- MIN_ENHANCED_ASPECT: the host drawn HUD style (Modern) draws the life, magic and consumable groups and the host owned menu out into the side bands, which have room for them from 16:10 up. The 0.001 absorbs the rounding in a reduced W:H pair, so a display that is 16:10 is never rejected by a last decimal miss.
 - Dialog pacing defaults are the stock values, so a fresh profile plays text exactly as the game does.
 - The enhanced dialog box is what the app ships with, so a fresh profile gets the chamfered single line frame over a dark ground with drifting triforces. Vanilla Safe masks the HudOverride bit these all ride on, which keeps a stock profile stock.
 - hudHighlightPrimary and hudHighlightSecondary are the app's own accent gold and ok green, snapped to the game's 15 bit colours when pushed.

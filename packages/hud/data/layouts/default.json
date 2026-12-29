@@ -3319,7 +3319,8 @@
                       "id": "tabs-left-edge",
                       "element": {
                         "type": "glyph",
-                        "press": "left"
+                        "press": "left",
+                        "tap": "shoulder-left"
                       },
                       "size": {
                         "w": {
@@ -3432,7 +3433,8 @@
                       "id": "tabs-right-edge",
                       "element": {
                         "type": "glyph",
-                        "press": "right"
+                        "press": "right",
+                        "tap": "shoulder-right"
                       },
                       "size": {
                         "w": {

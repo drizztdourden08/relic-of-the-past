@@ -50,7 +50,7 @@
   "hud.style.original": "Original",
   "hud.style.modern": "Modern",
   "hud.style.no-sprites": "No HUD sprites are extracted for this ROM. Extract them to use the HUD.",
-  "hud.style.too-narrow": "Modern needs a display of 16:9 or wider. Widen the aspect ratio in Display settings.",
+  "hud.style.too-narrow": "Modern needs a display of 16:10 or wider. Widen the aspect ratio in Display settings.",
   "hud.style.waits": "Modern needs a wide picture. The original HUD is shown until the picture is wide again.",
   "hud.style.extract": "Extract sprites",
   "hud.style.extracting": "Extracting...",

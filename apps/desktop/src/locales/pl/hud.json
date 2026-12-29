@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "Same wielkie litery",
   "schema.glyph.press": "przycisk menu",
   "schema.glyph.press.note": "Rysuje przycisk ustawiony przez gracza dla tej akcji menu.",
+  "schema.glyph.tap": "co robi kliknięcie",
+  "schema.glyph.tap.note": "Akcja menu wysyłana przez kliknięcie lub dotknięcie obrazka. Puste: ta, którą rysuje.",
   "schema.repeat.list": "Lista",
   "schema.repeat.list.note": "Powtarzaj po prawdziwych danych gry, na przykład przedmiotach, zamiast po liczbie.",
   "schema.part.page": "Miejsce na stronę",

@@ -7,8 +7,8 @@ import type { HudDrawing, HudViewport } from '../../HudLayoutView/HudLayoutView.
 import { useFilledSlots } from '../../HudLayoutView/behavior/useFilledSlots';
 import { usePadPlace } from '../../HudLayoutView/behavior/usePadPlace';
 import { usePlacedLayout } from '../../HudLayoutView/behavior/usePlacedLayout';
-import { NO_SLOTS, NO_TARGETS } from './menu-touch.constants';
-import type { TouchTargetSet } from './menu-touch.type';
+import { NO_SLOTS, NO_TARGETS } from './menu-pointer.constants';
+import type { TouchTargetSet } from './menu-pointer.type';
 
 const useTouchTargets = (viewport: HudViewport, { ctx, art }: HudDrawing): TouchTargetSet => {
   const layout = withPalette(useHudLayoutStore((s) => s.layout));

@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "Alleen hoofdletters",
   "schema.glyph.press": "menuknop",
   "schema.glyph.press.note": "Tekent de knop die de speler voor deze menuactie heeft ingesteld.",
+  "schema.glyph.tap": "wat een klik doet",
+  "schema.glyph.tap.note": "De menuactie die een klik of tik op het plaatje uitvoert. Leeg: de getekende actie.",
   "schema.repeat.list": "Lijst",
   "schema.repeat.list.note": "Herhaal over echte spelgegevens, zoals de voorwerpen, in plaats van een getal.",
   "schema.part.page": "Paginagebied",

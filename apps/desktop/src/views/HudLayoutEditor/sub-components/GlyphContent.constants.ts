@@ -8,6 +8,6 @@ const GLYPH_MODES: readonly GlyphModeEntry[] = [
   { value: 'entry', label: { key: 'hud-editor:glyph-content.shows.entry' }, start: {} },
 ];
 
-const NO_GLYPH = { position: undefined, slot: undefined, press: undefined } as const;
+const NO_GLYPH = { position: undefined, slot: undefined, press: undefined, tap: undefined } as const;
 
 export { GLYPH_MODES, NO_GLYPH };

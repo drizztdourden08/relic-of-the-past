@@ -209,7 +209,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 
 ## packages/features/src/settings/hud-settings.type.ts
 
-- `hudStyle`: `vanilla` rebuilds the original look from extracted sprites; `modern` is the same sprite set driven by the host (host owned pause menu, free HUD layout) plus the modern control scheme, and needs a 16:9 or wider display.
+- `hudStyle`: `vanilla` rebuilds the original look from extracted sprites; `modern` is the same sprite set driven by the host (host owned pause menu, free HUD layout) plus the modern control scheme, and needs a 16:10 or wider display.
 - The stored value and the label are the same word on purpose. There is no separate control scheme key; the scheme is derived from this field (see packages/features/src/hud-style).
 - `customHudAspectW` and `customHudAspectH` apply when `hudRatio` is `custom`; 0 means auto detect from the screen.
 - Title screen fields are on the HUD tab: the host draws the title over the hidden native one. `titleMotion: 'drifting'` adds a slow parallax and drifting clouds while the title idles. `titleFollowsProgress` takes the world, and the sword when it is set to progress, from the most advanced save. `titleSword` is the sword planted in the title, or the save's own.

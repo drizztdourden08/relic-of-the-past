@@ -50,7 +50,7 @@
   "hud.style.original": "Oryginalny",
   "hud.style.modern": "Nowoczesny",
   "hud.style.no-sprites": "Dla tego ROM-u nie wyodrębniono sprite'ów HUD. Wyodrębnij je, aby używać HUD.",
-  "hud.style.too-narrow": "Nowoczesny wymaga wyświetlacza 16:9 lub szerszego. Zwiększ proporcje w ustawieniach Wyświetlania.",
+  "hud.style.too-narrow": "Nowoczesny wymaga wyświetlacza 16:10 lub szerszego. Zwiększ proporcje w ustawieniach Wyświetlania.",
   "hud.style.waits": "Nowoczesny wymaga szerokiego obrazu. Do czasu, aż obraz znów będzie szeroki, widać oryginalny HUD.",
   "hud.style.extract": "Wyodrębnij sprite'y",
   "hud.style.extracting": "Wyodrębnianie...",

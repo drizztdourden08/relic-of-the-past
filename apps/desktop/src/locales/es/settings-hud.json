@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Partes mejoradas",
   "hud-enhanced-parts.description": "Elige qué componentes del HUD sustituye la capa mejorada. Las partes no elegidas siguen con el dibujo original del juego.",
   "hud-style.label": "Estilo",
-  "hud-style.description": "Original es el HUD del propio juego. Moderno cede el HUD y el menú de pausa a la app y añade el esquema de control moderno. Requiere una pantalla de 16:9 o más ancha.",
+  "hud-style.description": "Original es el HUD del propio juego. Moderno cede el HUD y el menú de pausa a la app y añade el esquema de control moderno. Requiere una pantalla de 16:10 o más ancha.",
   "hud-ratio.label": "Relación de aspecto",
   "hud-ratio.description": "Relación de aspecto de la capa mejorada. Igualar la mantiene sincronizada con la vista del juego.",
   "section.hud-main.title": "HUD principal",

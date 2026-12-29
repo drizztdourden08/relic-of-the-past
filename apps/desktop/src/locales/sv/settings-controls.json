@@ -50,7 +50,7 @@
   "hud.style.original": "Original",
   "hud.style.modern": "Modern",
   "hud.style.no-sprites": "Inga HUD-sprites är extraherade för denna ROM. Extrahera dem för att använda HUD:en.",
-  "hud.style.too-narrow": "Modern kräver en skärm på 16:9 eller bredare. Bredda bildformatet i Skärminställningar.",
+  "hud.style.too-narrow": "Modern kräver en skärm på 16:10 eller bredare. Bredda bildformatet i Skärminställningar.",
   "hud.style.waits": "Modern behöver en bred bild. Den ursprungliga HUD:en visas tills bilden är bred igen.",
   "hud.style.extract": "Extrahera sprites",
   "hud.style.extracting": "Extraherar...",
