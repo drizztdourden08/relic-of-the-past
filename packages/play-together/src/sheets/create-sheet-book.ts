@@ -5,7 +5,6 @@ import type { SheetBook } from './sheets.type';
 const MAX_SHEETS = 32;
 const ASK_AGAIN_MS = 4000;
 
-/** The sheets of everybody met so far, by hash. Each is asked for once, and only an asked one is kept. */
 const createSheetBook = (): SheetBook => {
   const sheets = new Map<string, Uint8Array<ArrayBuffer>>();
   const askedAt = new Map<string, number>();

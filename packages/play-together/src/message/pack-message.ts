@@ -18,7 +18,6 @@ const packPose = ({ seq, at, pose }: PoseMessage): Uint8Array<ArrayBuffer> => {
   return bytes;
 };
 
-/** A message as it travels. Its first byte is the version, its second the kind. */
 const packMessage = (message: Message): Uint8Array<ArrayBuffer> => {
   switch (message.kind) {
     case 'pose':

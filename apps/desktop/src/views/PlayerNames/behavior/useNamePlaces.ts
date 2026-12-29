@@ -7,7 +7,6 @@ import { nameSpot } from '@app/game/together';
 import { BODY_MIDDLE_PX, HEAD_ABOVE_PX } from '../PlayerNames.constants';
 import type { PlayerNamesProps } from '../PlayerNames.type';
 
-/** Moves each name over its player, every frame, without a React render. */
 const useNamePlaces = ({ width, height }: PlayerNamesProps, count: number): RefObject<HTMLDivElement | null> => {
   const layerRef = useRef<HTMLDivElement>(null);
 

@@ -11,7 +11,6 @@ const stopLocalTogether = (): void => {
   stop = null;
 };
 
-/** With --play-together=NAME, in a development build only: joins the other games on this computer under NAME. */
 const startLocalTogether = (): void => {
   const name = startupFlag('play-together');
   if (!import.meta.env.DEV || typeof name !== 'string') return;

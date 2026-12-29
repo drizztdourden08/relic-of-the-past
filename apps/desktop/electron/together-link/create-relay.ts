@@ -4,10 +4,6 @@ import { readFrame } from './read-frame';
 import { MAX_MEMBERS, NOTE, OPCODE, TO_ALL } from './together-link.constants';
 import { writeFrame } from './write-frame';
 
-/**
- * Passes messages between the games of one computer. A member writes [to, message]; everybody else reads
- * [note, from, message], with the number the relay gave the sender.
- */
 const createRelay = (): { join: (socket: Duplex) => void } => {
   const members = new Map<number, Duplex>();
 

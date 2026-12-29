@@ -15,7 +15,6 @@ const publishNames = (players: readonly OtherPlayer[]): void => {
   if (!isSame) setNames(players.map(({ id, name, isBusy }) => ({ id, name, isBusy })));
 };
 
-/** Plays together over |channel| until the returned function is called. */
 const startTogether = (channel: Channel, name: string): (() => void) => {
   wasmSetPlayTogether(true);
   const session = createSession({ channel, name, sheet: readWornSheet(), isSharedRoom, now: () => performance.now() });

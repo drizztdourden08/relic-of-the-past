@@ -2,7 +2,6 @@
 import { ENTRIES_AT, ENTRY_BYTES, POSE_VERSION, TILES_AT } from './pose.constants';
 import type { Pose } from './pose.type';
 
-/** Packs a pose without unused entries: 40 bytes and 5 for each entry. */
 const writePose = (pose: Pose): Uint8Array<ArrayBuffer> => {
   const { gear, tiles, entries } = pose;
   const bytes = new Uint8Array(ENTRIES_AT + entries.length * ENTRY_BYTES);

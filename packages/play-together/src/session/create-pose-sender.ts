@@ -6,7 +6,6 @@ import { writePose } from '../pose/write-pose';
 
 const same = (a: Uint8Array, b: Uint8Array): boolean => a.length === b.length && a.every((byte, i) => byte === b[i]);
 
-/** Sends a pose at most thirty times a second, and twice a second while nothing about it changes. */
 const createPoseSender = (send: (bytes: Uint8Array<ArrayBuffer>) => void): ((pose: Pose, now: number) => void) => {
   let seq = 0;
   let sentAt = -Infinity;

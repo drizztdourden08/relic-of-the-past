@@ -8,10 +8,6 @@ import { LOCAL_HOST, WEBSOCKET_GUID } from './together-link.constants';
 
 const isBusyPort = (error: NodeJS.ErrnoException): boolean => error.code === 'EADDRINUSE';
 
-/**
- * Opens the way between games on this computer. The first game holds the relay; for the next ones the port is
- * taken, and they join the one that stands.
- */
 const openLocalLink = (): void => {
   const relay = createRelay();
   const server = createServer((_request, response) => response.writeHead(404).end());

@@ -2,7 +2,6 @@
 import { getModule } from '@rotp/game-core';
 import { isZspr, PLAYER_SPRITE_MEMFS_PATH } from '@rotp/packs';
 
-/** The sheet this player wears, or null in the game's own. */
 const readWornSheet = (): Uint8Array<ArrayBuffer> | null => {
   try {
     const bytes = getModule()?.FS.readFile(PLAYER_SPRITE_MEMFS_PATH);

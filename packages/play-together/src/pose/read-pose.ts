@@ -4,7 +4,6 @@ import type { Pose } from './pose.type';
 import { readEntries } from './read-entries';
 import { readTiles } from './read-tiles';
 
-/** Reads a packed pose, with or without the unused entries at its end. Null for anything the core would refuse. */
 const readPose = (bytes: Uint8Array): Pose | null => {
   if (bytes.length < ENTRIES_AT || bytes[0] !== POSE_VERSION) return null;
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

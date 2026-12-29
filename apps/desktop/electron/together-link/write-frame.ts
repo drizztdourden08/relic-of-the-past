@@ -1,7 +1,6 @@
 /* @layer electron-main @kind logic */
 import { LENGTH_16, OPCODE } from './together-link.constants';
 
-/** One binary WebSocket frame of up to 65535 bytes, as a server sends it. */
 const writeFrame = (payload: Buffer): Buffer => {
   const head = payload.length < LENGTH_16 ? Buffer.from([0x80 | OPCODE.binary, payload.length]) : Buffer.alloc(4);
   if (payload.length >= LENGTH_16) {

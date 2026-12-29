@@ -1,10 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { OtherPlayer } from '@rotp/play-together';
-
-interface NameSpot {
-  x: number;
-  y: number;
-}
+import type { NameSpot } from './name-spots.type';
 
 const spots = new Map<string, NameSpot>();
 
@@ -13,7 +9,6 @@ const setNameSpots = (players: readonly OtherPlayer[]): void => {
   for (const { id, pose } of players) spots.set(id, { x: pose.x, y: pose.y });
 };
 
-/** Where player |id| stands in the world in this frame. Read once a frame, so it is no React state. */
 const nameSpot = (id: string): NameSpot | undefined => spots.get(id);
 
 export { nameSpot, setNameSpots };

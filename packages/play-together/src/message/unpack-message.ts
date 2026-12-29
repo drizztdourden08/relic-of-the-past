@@ -22,7 +22,6 @@ const unpackHello = (bytes: Uint8Array): HelloMessage | null => {
   return { kind: 'hello', name, sheet: rest === 0 ? null : bytesToHash(bytes.subarray(nameEnd)) };
 };
 
-/** Reads a message from another game. Null for anything broken, oversized or of another version. */
 const unpackMessage = (bytes: Uint8Array): Message | null => {
   if (bytes[0] !== MESSAGE_VERSION) return null;
   const body = bytes.length - HEAD_BYTES;

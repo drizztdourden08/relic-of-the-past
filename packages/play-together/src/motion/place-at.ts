@@ -1,18 +1,8 @@
 /* @layer shared-together @kind logic */
 import { PREDICT_MS } from './motion.constants';
-import type { Snapshot } from './motion.type';
+import type { Snapshot, Spot } from './motion.type';
 import { stepBetween } from './step-between';
 
-interface Spot {
-  shown: Snapshot;
-  x: number;
-  y: number;
-}
-
-/**
- * Where a player was at |time| of their own clock. Between two snapshots it is the point on the way; past the
- * newest one they are taken to keep walking for a short while, and then stand.
- */
 const placeAt = (snapshots: readonly Snapshot[], time: number): Spot | null => {
   const after = snapshots.findIndex(({ at }) => at > time);
   const last = after === -1 ? snapshots.length - 1 : Math.max(after - 1, 0);
@@ -30,4 +20,3 @@ const placeAt = (snapshots: readonly Snapshot[], time: number): Spot | null => {
 };
 
 export { placeAt };
-export type { Spot };

@@ -11,11 +11,10 @@ import { createSheetBook } from '../sheets/create-sheet-book';
 import { sheetHash } from '../sheets/sheet-hash';
 import { createPoseSender } from './create-pose-sender';
 import { createRoster } from './create-roster';
-import type { Member } from './create-roster';
+import type { Member } from './create-roster.type';
 import { GREET_EVERY_MS } from './session.constants';
 import type { OtherPlayer, Session, SessionSetup } from './session.type';
 
-/** Everything between one game and the others: what goes out, what comes in, and who is seen where. */
 const createSession = ({ channel, name, sheet, isSharedRoom, now }: SessionSetup): Session => {
   const ownSheet = sheet === null ? null : sheetHash(sheet);
   const roster = createRoster();

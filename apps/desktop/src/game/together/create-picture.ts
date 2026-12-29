@@ -3,7 +3,6 @@ import { wasmSetOtherPlayer, wasmSetOtherPlayerSheet } from '@rotp/game-core';
 import { poseBlock } from '@rotp/play-together';
 import type { OtherPlayer } from '@rotp/play-together';
 
-/** Keeps the core's list of other players equal to the one handed in, frame after frame. */
 const createPicture = (): ((players: readonly OtherPlayer[]) => void) => {
   const worn = new Map<number, OtherPlayer['sheet']>();
 

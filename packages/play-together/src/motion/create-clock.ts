@@ -1,10 +1,6 @@
 /* @layer shared-together @kind logic */
 import { OFFSET_DRIFT } from './motion.constants';
 
-/**
- * The sender's clock seen from here. The quickest message so far tells the way's own delay; later ones only
- * waited longer. The estimate gives way slowly, so a way that has become slower is noticed too.
- */
 const createClock = (): { hear: (at: number, now: number) => void; read: (now: number) => number } => {
   let offset: number | null = null;
   return {

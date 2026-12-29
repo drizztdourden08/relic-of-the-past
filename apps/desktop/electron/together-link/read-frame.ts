@@ -1,14 +1,7 @@
 /* @layer electron-main @kind logic */
 import { LENGTH_16, LENGTH_64, MASK_BYTES, MAX_FRAME_BYTES } from './together-link.constants';
+import type { Frame } from './read-frame.type';
 
-interface Frame {
-  opcode: number;
-  payload: Buffer;
-  /** How many bytes of the input the frame took. */
-  size: number;
-}
-
-/** The first WebSocket frame in |data|: null while it is incomplete. Throws for one nobody here sends. */
 const readFrame = (data: Buffer): Frame | null => {
   if (data.length < 2) return null;
   const opcode = data.readUInt8(0) & 0xf;

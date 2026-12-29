@@ -15,6 +15,13 @@ interface Miss {
   since: number;
 }
 
+/** The snapshot shown now, and where its player is by then. */
+interface Spot {
+  shown: Snapshot;
+  x: number;
+  y: number;
+}
+
 /** What is shown of a player now: the pose moved to where they are, and the places they are on screen in. */
 interface TrackView {
   pose: Pose;
@@ -28,4 +35,4 @@ interface Track {
   view: (now: number) => TrackView | null;
 }
 
-export type { Miss, Snapshot, Track, TrackView };
+export type { Miss, Snapshot, Spot, Track, TrackView };

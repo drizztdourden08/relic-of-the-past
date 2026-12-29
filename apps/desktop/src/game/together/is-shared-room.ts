@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { all } from '@rotp/game-data';
 
-/** The rooms the game uses for more than one house or cave. */
 const findSharedRooms = (): ReadonlySet<number> => {
   const met = new Set<number>();
   const shared = new Set<number>();

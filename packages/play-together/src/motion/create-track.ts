@@ -7,9 +7,8 @@ import type { Pose } from '../pose/pose.type';
 import { createClock } from './create-clock';
 import { missAt, missOf, NO_MISS } from './fade-miss';
 import { BUFFER_MS, KEEP_SNAPSHOTS, LOADING_MS, RESTART_MS, SILENT_MS } from './motion.constants';
-import type { Snapshot, Track, TrackView } from './motion.type';
+import type { Snapshot, Spot, Track, TrackView } from './motion.type';
 import { placeAt } from './place-at';
-import type { Spot } from './place-at';
 import { onWorld } from './signed-gap';
 
 const isSettled = (pose: Pose): boolean => (pose.flags & (POSE_FLAG.firm | POSE_FLAG.busy)) !== 0 || isScrolling(pose);
