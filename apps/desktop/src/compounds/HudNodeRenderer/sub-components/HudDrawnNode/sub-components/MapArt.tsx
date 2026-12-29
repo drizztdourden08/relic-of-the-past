@@ -3,17 +3,18 @@ import { resolveValue } from '@rotp/hud';
 import { HudBox } from '../../../../../primitives/HudBox';
 import { cornerCss } from '../../../behavior/corner-css';
 import { radiusCss } from '../../../behavior/radius-css';
-import { USUAL_SIGN } from './MapArt.constants';
 import type { PartProps } from '../HudDrawnNode.type';
 import { borderInset } from '../behavior/border-inset';
-import { MapPicture } from './MapPicture';
+import { USUAL_SIGN } from './MapArt.constants';
+import { MapInside } from './MapInside';
 
 const MapArt = ({ spec, placed, surface }: PartProps<'map'>) => {
   const { content: { map }, dataScope, scale } = surface;
   if (!map?.[spec.view]) return null;
   const { rect, node: { style } } = placed;
   const unit = placed.scale * scale;
-  const { reach = 0, sign = USUAL_SIGN } = spec;
+  const { sign = USUAL_SIGN } = spec;
+  const box = { width: rect.w * scale, height: rect.h * scale, sign: resolveValue(sign, dataScope) * unit };
 
   return (
     <HudBox
@@ -22,10 +23,7 @@ const MapArt = ({ spec, placed, surface }: PartProps<'map'>) => {
         ...radiusCss(style?.radius, dataScope, unit), ...cornerCss(style?.corner),
       }}
     >
-      <MapPicture
-        spec={spec} maps={map} width={rect.w * scale} height={rect.h * scale}
-        reach={resolveValue(reach, dataScope)} sign={resolveValue(sign, dataScope) * unit}
-      />
+      <MapInside spec={spec} map={map} dataScope={dataScope} box={box} />
     </HudBox>
   );
 };
