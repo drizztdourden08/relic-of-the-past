@@ -17,15 +17,18 @@
 static uint8 *s_piece_frame = NULL;
 static size_t s_piece_size = 0;
 
-// The size of the view, or of the console's own picture in a core without a window.
+// The size ZeldaDrawPpuFrame draws, wide and tall views included. It comes from the PPU, because a core
+// without a window has no view size of its own.
 EMSCRIPTEN_KEEPALIVE
 int WasmGetPieceFrameWidth(void) {
-  return g_snes_width ? g_snes_width : 256;
+  return 256 + g_zenv.ppu->extraLeftRight * 2;
 }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmGetPieceFrameHeight(void) {
-  return g_snes_height ? g_snes_height : 224;
+  int top = g_zenv.ppu->extraTopBottom;
+  int bottom = top > 0 ? top : ((g_ppu_render_flags & kPpuRenderFlags_Height240) ? 16 : 0);
+  return 224 + top + bottom;
 }
 
 // Buffer pointer of the picture in tight rows, or 0 without memory.
