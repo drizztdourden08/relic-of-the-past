@@ -51,7 +51,7 @@ bool GbaAlttp_FadesInsideRoom(void) {
 
 /* The cartridge shows no sprite on such a way until the player steps out behind the door. The
    engine has the new room's already, and a wide view would show them beside the old room. */
-void GbaAlttp_HideSpritesOnTheWay(void) {
+static void HideSpritesOnTheWay(void) {
   enum { kDungeonModule = 7,
          kInsideRoom = 1,
          kInsideLanding = 5,
@@ -68,4 +68,20 @@ void GbaAlttp_HideSpritesOnTheWay(void) {
     TM_copy &= ~kSprites;
   else if (inside || between)
     TM_copy |= kSprites;
+}
+
+/* The new room is loaded while the old one is still seen, so its moving tiles wait for the black. */
+bool GbaAlttp_AnimatedTilesWait(void) {
+  enum { kDungeonModule = 7,
+         kRoomScroll = 2,
+         kFirstBlackStep = 3 };
+  return GbaAlttp_WayFades() && main_module_index == kDungeonModule && submodule_index == kRoomScroll
+      && subsubmodule_index < kFirstBlackStep;
+}
+
+/** Once a frame, after the step of the way has run. */
+void GbaAlttp_RunRoomFade(void) {
+  HideSpritesOnTheWay();
+  if (GbaAlttp_RoomChangesInBlack())
+    GbaAlttp_ApplyAnimatedTiles();
 }

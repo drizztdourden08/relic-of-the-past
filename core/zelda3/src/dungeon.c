@@ -2501,15 +2501,16 @@ void OrientLampLightCone() {  // 80f567
     }
   }
 
+  int shift_x = GbaAlttp_LampConeShiftX(idx), shift_y = GbaAlttp_LampConeShiftY(idx);
   if (idx < 2) {
-    BG1HOFS_copy2 = BG2HOFS_copy2 - (link_x_coord - 0x77) + kOrientLampBgTab0[idx];
-    uint16 t = BG2VOFS_copy2 - (link_y_coord - 0x58) + kOrientLampBgTab1[idx] + kOrientLampBgTab2[idx] + kOrientLampBgTab3[idx];
+    BG1HOFS_copy2 = BG2HOFS_copy2 - (link_x_coord - 0x77) + kOrientLampBgTab0[idx] + shift_x;
+    uint16 t = BG2VOFS_copy2 - (link_y_coord - 0x58) + kOrientLampBgTab1[idx] + kOrientLampBgTab2[idx] + kOrientLampBgTab3[idx] + shift_y;
     if ((int16)t < 0) t = 0;
     if (t > kOrientLampBgTab4[idx]) t = kOrientLampBgTab4[idx];
     BG1VOFS_copy2 = t - kOrientLampBgTab3[idx];
   } else {
-    BG1VOFS_copy2 = BG2VOFS_copy2 - (link_y_coord - 0x72) + kOrientLampBgTab1[idx];
-    uint16 t = BG2HOFS_copy2 - (link_x_coord - 0x58) + kOrientLampBgTab0[idx] + kOrientLampBgTab2[idx] + kOrientLampBgTab3[idx];
+    BG1VOFS_copy2 = BG2VOFS_copy2 - (link_y_coord - 0x72) + kOrientLampBgTab1[idx] + shift_y;
+    uint16 t = BG2HOFS_copy2 - (link_x_coord - 0x58) + kOrientLampBgTab0[idx] + kOrientLampBgTab2[idx] + kOrientLampBgTab3[idx] + shift_x;
     if ((int16)t < 0) t = 0;
     if (t > kOrientLampBgTab4[idx]) t = kOrientLampBgTab4[idx];
     BG1HOFS_copy2 = t - kOrientLampBgTab3[idx];
@@ -6576,7 +6577,7 @@ void Module07_Dungeon() {  // 8287a2
     Dungeon_TryScreenEdgeTransition();
 skip:
   GbaAlttp_KeepDarkMaskRoom();
-  GbaAlttp_HideSpritesOnTheWay();
+  GbaAlttp_RunRoomFade();
   OrientLampLightCone();
 
   int bg2x = BG2HOFS_copy2;

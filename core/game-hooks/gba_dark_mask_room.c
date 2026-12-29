@@ -101,6 +101,19 @@ static void HideSheetInBlack(void) {
     TM_copy &= ~kUpperMap;
 }
 
+/* How far each cone of the cartridge's sheet lies from where the engine puts its own: what its two
+   tables at 0x081536CE and 0x081536D6 hold more than the engine's, by direction (up, down, left,
+   right). The rest of its routine (0x0808AB9C) is the engine's. */
+int GbaAlttp_LampConeShiftX(uint8 direction) {
+  static const int8 kShift[4] = {1, 1, -4, 4};
+  return GbaAlttp_IsDarkMaskRoom() ? kShift[direction & 3] : 0;
+}
+
+int GbaAlttp_LampConeShiftY(uint8 direction) {
+  static const int8 kShift[4] = {-4, 12, 0, 0};
+  return GbaAlttp_IsDarkMaskRoom() ? kShift[direction & 3] : 0;
+}
+
 /* The sheet lies in front of every sprite. A piece drawn at the foremost priority, such as a
    dropped rupee, would shine through it wherever it lies in the dark. */
 void GbaAlttp_KeepSpritesBehindSheet(void) {

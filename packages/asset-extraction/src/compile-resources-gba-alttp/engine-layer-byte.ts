@@ -18,10 +18,12 @@ const designationFor = (native: number, water: boolean): number => {
   return hasUnderlay(native) && !isDark(native) ? UNDERLAY_LAYER_DESIGNATION : OPAQUE_LAYER_DESIGNATION;
 };
 
+const hasDarkSheet = (native: number): boolean => hasUnderlay(native) && isDark(native);
+
 const engineLayerByte = (native: number, water: boolean): number => {
-  const darkMask = !water && hasUnderlay(native) && isDark(native);
+  const darkMask = !water && hasDarkSheet(native);
   const flags = (native & LAYER_FLAGS_KEPT) | (darkMask ? DARK_MASK_FLAG : 0);
   return flags | (designationFor(native, water) << DESIGNATION_SHIFT);
 };
 
-export { engineLayerByte };
+export { engineLayerByte, hasDarkSheet };

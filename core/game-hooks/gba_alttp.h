@@ -171,8 +171,11 @@ uint16 GbaAlttp_RoomLeft(void);
 void GbaAlttp_FadeBetweenRooms(void);
 bool GbaAlttp_FadesInsideRoom(void);
 bool GbaAlttp_WayFades(void);
-void GbaAlttp_HideSpritesOnTheWay(void);
+bool GbaAlttp_AnimatedTilesWait(void);
+void GbaAlttp_RunRoomFade(void);
 void GbaAlttp_KeepSpritesBehindSheet(void);
+int GbaAlttp_LampConeShiftX(uint8 direction);
+int GbaAlttp_LampConeShiftY(uint8 direction);
 bool GbaAlttp_RoomChangesInBlack(void);
 /* A north or south door whose grid neighbour is not a palace room goes where the room's header says. */
 void GbaAlttp_RetargetVerticalDoor(bool up);
