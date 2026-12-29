@@ -28,6 +28,7 @@ interface LitPlace {
 
 interface LightFrame {
   picture: TexImageSource;
+  drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
   view: { width: number; height: number };
   places: readonly LitPlace[];

@@ -35,6 +35,12 @@ interface RibbonCover {
   bytes: Uint8Array;
 }
 
+interface RibbonLayers {
+  data: Uint8Array;
+  width: number;
+  height: number;
+}
+
 interface RibbonFrame {
   view: { left: number; top: number; width: number; height: number };
   black: { left: number; top: number; right: number; bottom: number };
@@ -50,6 +56,7 @@ interface RibbonFrame {
 interface RibbonRenderer {
   setCover: (cover: RibbonCover | null) => void;
   setHud: (mask: Uint8Array) => void;
+  setLayers: (layers: RibbonLayers | null) => void;
   draw: (frame: RibbonFrame) => void;
   dispose: () => void;
 }

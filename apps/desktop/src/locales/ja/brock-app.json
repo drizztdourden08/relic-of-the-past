@@ -204,5 +204,6 @@
   "boot.profiles.only": "プロフィール：{name}",
   "boot.profiles.choose": "{count, plural, other {#件のプロフィールから選択}}",
   "boot.profiles.resuming": "{name}を再開しています",
-  "boot.profiles.single": "唯一のプロフィール：{name}"
+  "boot.profiles.single": "唯一のプロフィール：{name}",
+  "bugReport.contact.placeholder": "you@example.com"
 }

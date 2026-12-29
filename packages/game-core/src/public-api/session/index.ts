@@ -55,7 +55,7 @@ export { createWorldMapPainter } from '../../world-map-painter';
 export { createPlainWater, createWaterEffect } from '../../world-map-water';
 export type { WaterEffect } from '../../world-map-water';
 export {
-  decodeWorldMapFacts, wasmGetWorldMapFacts, wasmHostBirdAsked, wasmHostBirdChoose, wasmHostBirdSetWanted,
+  decodeWorldMapFacts, wasmGetWorldMapFacts, wasmHostBirdAsked, wasmHostBirdChoose, wasmHostBirdSetWanted, wasmMapSetSwordGoal,
 } from '../../bridge/world-map';
 export type { OutdoorPlace, StoryMark, WorldMapFacts } from '../../bridge/world-map';
 export { heroHeadPicture, readWorldSigns } from '../../world-map-signs';

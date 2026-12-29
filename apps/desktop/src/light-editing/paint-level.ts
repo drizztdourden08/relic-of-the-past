@@ -1,6 +1,5 @@
 /* @layer renderer-app @kind logic */
-import type { GroundLevel, ScreenShadowData, TileRun } from '@rotp/game-core';
-import type { LevelValue } from './light-editing.type';
+import type { GroundLevel, LevelValue, ScreenShadowData, TileRun } from '@rotp/game-core';
 import { levelCells } from './level-cells';
 
 const runsOf = (cells: readonly number[], cols: number): TileRun[] => {

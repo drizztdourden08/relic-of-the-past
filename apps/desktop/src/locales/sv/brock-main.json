@@ -12,6 +12,11 @@
   "dialog.cancel": "Avbryt",
   "boot.modules": "Startar moduler",
   "boot.window": "Återställer fönstret",
+  "boot.interface": "Läser in gränssnittet",
+  "boot.stuck": "Gränssnittet har inte skickat något på {seconds} s och verkar ha fastnat",
+  "boot.processGone": "Gränssnittets process stoppades ({reason})",
+  "boot.notLoaded": "{url} lästes inte in: {description} ({code})",
+  "boot.interfaceFailed": "Gränssnittet kunde inte läsas in: {error}",
   "splash.starting": "Startar",
   "splash.loading": "Läser in",
   "splash.retry": "Försök igen",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} misslyckades",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Tillåt mappåtkomst",
+  "folder.question": "Ska {name} få läsa och skriva i mappen {folder}?",
+  "folder.allow": "Tillåt",
+  "folder.deny": "Inte nu",
+  "storage.export.pickFolder": "Välj var exportmappen ska ligga"
 }
