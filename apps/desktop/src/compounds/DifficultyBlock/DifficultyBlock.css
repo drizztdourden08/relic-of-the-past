@@ -21,3 +21,9 @@
   font-size: var(--text-xs);
   text-transform: uppercase;
 }
+
+.difficulty-block__description {
+  color: var(--c-text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}

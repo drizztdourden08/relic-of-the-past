@@ -59,11 +59,11 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
     pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots
       + minigamePoolDelta(world.options.minigames),
     pickFiller);
-  takeStartGear(pool, world);
   takeBossContainers(pool, world, lockedScope, pickFiller);
+  takeStartGear(pool, world);
   pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);
-  const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro });
+  const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro, startGear: world.options.startGear });
   const { dungeonItems, escaped, freed } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
   balanceFiller(pool, -freed, pickFiller);
   pool.push(...escaped);

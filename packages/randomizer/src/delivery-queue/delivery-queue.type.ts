@@ -21,6 +21,7 @@ type DeliveryAction =
   }
   | { type: 'already_held' }
   | { type: 'quiet_receipt'; itemId: number; fallback: DeliveryAction }
+  | { type: 'start_item'; itemId: number; fallback: DeliveryAction }
   | { type: 'trigger_check'; roomId: number; chestIndex: number; itemId: number }
   | {
     type: 'trigger_npc_check'; flagType: number; flagMask: number; itemId: number; spriteType: number; postGfx: number;
