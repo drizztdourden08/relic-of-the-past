@@ -15,6 +15,7 @@
 // to check when reading this file: nothing here writes anything, and with the word clear every
 // answer is the one the vendored code already had.
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 
 static bool SwordlessBit(uint32 bit) {
   return (enhanced_features4 & bit) != 0;
@@ -133,6 +134,10 @@ bool GameHook_HammerReachesLastFight(void) {
 // of taking it. The vendored expression is the beam-blade test, returned untouched; the bit lets
 // a hammer swung by someone who can hold no blade through it.
 bool GameHook_TowerSealRepels(void) {
+  // The second cartridge's dungeon has a barrier of its own, with its own rule (gba_sword_parts.c).
+  bool repels;
+  if (GbaAlttp_BarrierRepels(&repels))
+    return repels;
   // link_item_in_hand carries the hammer as bit 1; the mask is the one the melee damage class
   // uses for the same question (sprite.c Sprite_CalculateSwordDamage).
   if (SwordlessBit(kFeatures4_HammerBreaksSeal) && (link_item_in_hand & 10))

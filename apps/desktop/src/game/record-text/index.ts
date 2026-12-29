@@ -11,4 +11,5 @@ export { screenLabel } from './screen-label';
 export { screenName } from './screen-name';
 export { slotItemName } from './slot-item-name';
 export { slotLocationText } from './slot-location-text';
+export { spriteName } from './sprite-name';
 export { useActiveNames } from './behavior/useActiveNames';

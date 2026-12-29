@@ -12,6 +12,8 @@ export { paintTexture } from '../../dialog-texture/paint-texture';
 export { activeAlphabet, activeLanguageCode, activeTextLang } from '../../dialog/active-alphabet';
 export { initDialogBridge, pollDialogFrame, resyncDialogFrames, stopDialogBridge } from '../../dialog/dialog-bridge';
 export { clearGlyphAtlas, getGlyphAtlas } from '../../dialog/glyph-atlas';
+export { glyphSource, letterFeed } from '../../dialog/letter-feed';
+export type { FedLetters } from '../../dialog/letter-feed';
 export { INACTIVE_FRAME } from '../../dialog/parse-dialog-state';
 export { stateChanged } from '../../ui-bridge-diff';
 export { parseGameUIBuffer } from '../../ui-bridge-parser';

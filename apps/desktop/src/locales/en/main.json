@@ -45,5 +45,6 @@
   "store.duplicateFailed": "\"{name}\" could not be duplicated. The log has the details.",
   "store.installFailed": "This download could not be installed. The log has the details.",
   "store.uninstallFailed": "This item could not be removed. The log has the details.",
-  "hub.token.label": "Sanctuary and Hookshop sign-in"
+  "hub.token.label": "Sanctuary and Hookshop sign-in",
+  "streamViews.playSound": "Play the game sound"
 }

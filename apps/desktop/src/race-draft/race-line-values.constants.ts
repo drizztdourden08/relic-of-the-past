@@ -33,8 +33,13 @@ const spriteValue: RaceLineValue = ({ rules }, t) => {
   return rules.spritePacks.length > 0 ? t('race:line.packs', { count: rules.spritePacks.length }) : t('race:line.original');
 };
 
+const gameplayValue: RaceLineValue = ({ rules, play }, t) => {
+  const options = originalOr(t, changedInGroup(rules.settings, 'gameplay'));
+  return play.palace ? `${options}, ${t('wizards:profile.palace.label')}` : options;
+};
+
 const LINE_VALUES: Readonly<Record<RaceGroup, RaceLineValue>> = {
-  gameplay: ({ rules }, t) => originalOr(t, changedInGroup(rules.settings, 'gameplay')),
+  gameplay: gameplayValue,
   language: ({ play }, t) => languageLabel(playedLanguage(play.language), t),
   picture: pictureValue,
   hud: hudValue,

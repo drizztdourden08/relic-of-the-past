@@ -3,6 +3,7 @@ import { useCallback, useMemo } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { useDateFormatOptions } from '@app/hooks/useDateFormatOptions';
 import { useRevealProfileFolder } from '@app/hooks/useRevealProfileFolder';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { SceneBackdrop } from '@app/title';
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { MODE_BADGE_MESSAGES } from '@app/compounds/ModeBadge';
@@ -31,6 +32,7 @@ const HomeHeroContent = (props: HomeHeroContentProps) => {
   const t = useT();
   const text = useText();
   const dates = useDateFormatOptions();
+  const streaming = useStreamerMode();
   const { id: profileId, romFile, lastPlayed, created, randomizer, race } = profile;
   const saves = useHomeTabSaves({ profileId, isGameRunning, onStartGame });
   const { heroSave, normalScreenshots, busyNormal, handleLoadNormal, handleImportSram } = saves;
@@ -41,10 +43,10 @@ const HomeHeroContent = (props: HomeHeroContentProps) => {
   const art = heroArtSrc(mode);
 
   const facts = useMemo(() => {
-    const run = buildRandomizerFacts(t, randomizer, randomizerStatus);
+    const run = buildRandomizerFacts(t, randomizer, randomizerStatus, streaming);
     const own = factGroupOf(buildProfileFacts({ romFile, lastPlayed, created }, t, dates));
     return [own, ...(run ? [factGroupOf(run)] : []), ...(race ? [factGroupOf(buildRaceFacts(race, t))] : [])];
-  }, [romFile, lastPlayed, created, randomizer, race, randomizerStatus, t, dates]);
+  }, [romFile, lastPlayed, created, randomizer, race, randomizerStatus, streaming, t, dates]);
 
   const handleImportSramClick = useCallback(() => void handleImportSram(), [handleImportSram]);
 

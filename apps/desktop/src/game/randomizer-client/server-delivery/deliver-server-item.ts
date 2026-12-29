@@ -4,13 +4,13 @@ import { arrivalLineOf, itemKeyOfName, resolveServerItemLocalId, waitingDeliveri
 import { deliverItem } from '../../delivery-api';
 import { appendSessionReceiptMessage, releaseSessionReceiptMessage } from '../../session-dialogue';
 import { deliveryItemText } from '../../delivery-api/delivery-item-text';
-import { receiptVoiceState } from '../receipt-voice';
+import { receiptVoiceState, shownSenderOf } from '../receipt-voice';
 import type { DeliverResult } from '@drizztdourden08/brock-randomizer/archipelago';
 
 const deliverServerItem = (itemName: string, senderName: string | null, onGranted: () => void): DeliverResult => {
   const localId = resolveServerItemLocalId(itemName);
   if (localId === undefined) return 'unknown';
-  const line = arrivalLineOf(senderName, itemName, receiptVoiceState.current);
+  const line = arrivalLineOf(shownSenderOf(senderName), itemName, receiptVoiceState.current);
   let arrival: number | null = null;
   const messageOf = (): number => {
     arrival ??= appendSessionReceiptMessage(line);

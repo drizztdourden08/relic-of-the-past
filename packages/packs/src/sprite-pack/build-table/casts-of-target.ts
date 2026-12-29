@@ -15,6 +15,7 @@ const spriteCasts = (slot: Slot, when: CastCondition | undefined, placeOf: Place
 const castsOf = (cast: TargetCast, target: number, placeOf: PlaceOfScreen): SpriteTableCast[] => {
   if (cast.by === 'sprite') return spriteCasts({ kind: 'sprite', id: cast.spriteType, target }, cast.when, placeOf);
   if (cast.by === 'follower') return [{ kind: 'follower', id: cast.follower, target }];
+  if (cast.by === 'ancilla') return [{ kind: 'ancilla', id: cast.ancilla, target }];
   if (cast.by === 'scene') return [{ kind: cast.scene, id: cast.entry, target }];
   return [{ kind: 'item', id: cast.receiptId, target }];
 };

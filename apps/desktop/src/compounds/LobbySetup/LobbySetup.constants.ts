@@ -18,6 +18,10 @@ const CONNECT_OPTIONS: { value: LobbyConnect; label: Message }[] = [
   { value: 'manual', label: msg('compounds:lobby-setup.connect.manual') },
 ];
 
+const BASE_CLASS = 'lobby-setup';
+
+const STREAMER_CLASS = `${BASE_CLASS} lobby-setup--streamer`;
+
 const NO_LOBBIES_HINT = msg('compounds:lobby-setup.no-lobbies-hint');
 
 const REMOTE_NEEDS_ADDRESS = msg('compounds:lobby-setup.remote-needs-address');
@@ -53,6 +57,9 @@ const HOST_PATTERN = `{kind:choice @kinds} {host:text max253 lower}:${PORT_SLOT}
 const IP_PATTERN =
   `{kind:choice @kinds} {a:number 0..255}.{b:number 0..255}.{c:number 0..255}.{d:number 0..255}:${PORT_SLOT}`;
 
+const HIDDEN_IP_PATTERN =
+  `{kind:choice @kinds} {a:text max3 digits}.{b:text max3 digits}.{c:text max3 digits}.{d:text max3 digits}:${PORT_SLOT}`;
+
 const addressLists = (text: TextOf): PatternLists => ({
   kinds: [
     { value: 'host', label: text(msg('compounds:lobby-setup.address.host-name')) },
@@ -80,5 +87,6 @@ const addressSlots = (text: TextOf): PatternSlotConfigs => ({
 });
 
 export {
-  ANY_SEAT, ANY_SEAT_LABEL, CODE_PATTERN, CONNECT_OPTIONS, HOST_PATTERN, IP_PATTERN, LOCATION_OPTIONS, NO_LOBBIES_HINT, REMOTE_NEEDS_ADDRESS, addressLists, addressSlots, codeSlots,
+  ANY_SEAT, ANY_SEAT_LABEL, BASE_CLASS, CODE_PATTERN, CONNECT_OPTIONS, HIDDEN_IP_PATTERN, HOST_PATTERN, IP_PATTERN, LOCATION_OPTIONS, NO_LOBBIES_HINT, REMOTE_NEEDS_ADDRESS,
+  STREAMER_CLASS, addressLists, addressSlots, codeSlots,
 };

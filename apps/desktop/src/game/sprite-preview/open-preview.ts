@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { applyRoomPatches, devTeleport } from '@rotp/game-core';
+import { applyRoomPatches, devTeleport, statusSet } from '@rotp/game-core';
 import { enterFile, withQuietHooks } from '../save-studio-build';
 import type { BuilderCore } from '../save-studio-build';
 import { buildSpritesFor } from './build-sprites-for';
 import { centerFrame } from './center-frame';
+import { FULL_HEALTH } from './equip-link.constants';
 import { reachTarget } from './reach-target';
 import { readPreviewFrame } from './read-preview-frame';
 import { showPreviewSprites } from './show-preview-sprites';
@@ -30,6 +31,7 @@ const openPreview = async (
     startAgain: () => (withQuietHooks(() => enterFile(module, 0)) === null ? goThere() : null),
     stop,
     step: (frames, buttons) => withQuietHooks(() => {
+      statusSet(module, 'health', FULL_HEALTH, true);
       devTeleport.runFrames(module, frames, buttons);
       const frame = readPreviewFrame(module);
       return frame && centerFrame(frame);

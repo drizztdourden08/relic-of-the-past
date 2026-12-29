@@ -21,7 +21,6 @@ const CLASSIC_SETTINGS: RaceSettings = {
   cancelBirdTravel: false,
   bugFixToggles: {},
   archeryNeedsBow: false,
-  extraDungeon: false,
   wallmastersStayDefeated: false,
   walkSpeed: 1,
   itemSwitchLR: false,

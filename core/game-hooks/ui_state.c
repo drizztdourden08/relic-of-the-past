@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 
 // ─── Game UI State Export ───
 // Single buffer containing all state needed for the React UI overlay.
@@ -180,6 +181,9 @@ int WasmGetGameUIState(void) {
   b[135] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
   b[136] = (link_state_bits & kLinkStateBit_Holding) ? 1 : 0;
   b[137] = ItemIsHeldUp() ? 1 : 0;
+
+  // ─── Bytes 138-140: The extra dungeon (gba_menu_state.c) ───
+  GbaAlttp_FillMenuState(b + 138);
 
   return (int)g_ui_state_buf;
 }

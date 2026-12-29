@@ -32,7 +32,7 @@ interface SpritePackHost {
   loadGameArt: (target: SpriteTargetRecord) => Promise<ExtractedTarget | null>;
   loadBuildingArt: (buildingId: string) => Promise<RoomPatchArt | null>;
   createPack: (name: string) => Promise<string>;
-  savePack: (pack: StudioPack) => Promise<void>;
+  savePack: (pack: StudioPack) => Promise<boolean>;
   removePack: (packId: string) => Promise<void>;
   reorderPacks: (packIds: string[]) => Promise<void>;
   setPackOn: (packId: string, on: boolean) => Promise<void>;

@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { ProfilePresetId } from '@app/views/DataManager/sub-components/profile-manager/profile-presets';
 
@@ -21,4 +22,12 @@ const presetOptions = (t: I18n['t']): { value: ProfilePresetId; label: string }[
   { value: 'enhanced', label: t('wizards:profile.preset.enhanced') },
 ];
 
-export { presetOptions, STEP_IDS, stepLabels };
+const PALACE_DESCRIPTION = msg('wizards:profile.palace.description');
+
+const PALACE_BLOCKS = {
+  noRom: msg('wizards:profile.palace.no-rom'),
+  noExperimental: msg('wizards:profile.palace.no-experimental'),
+  vanilla: msg('wizards:profile.palace.vanilla'),
+};
+
+export { PALACE_BLOCKS, PALACE_DESCRIPTION, presetOptions, STEP_IDS, stepLabels };

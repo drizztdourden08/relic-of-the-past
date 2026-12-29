@@ -6,7 +6,7 @@ const classicStart = (): RaceStartValue => {
   const { settings, ownGroups, widgets, allow } = CLASSIC_RULES;
   return {
     rules: { settings, ownGroups, widgets, allow, hudLayout: null, namePacks: [], spritePacks: [] },
-    play: { language: '', msuPack: '' },
+    play: { language: '', msuPack: '', palace: false },
   };
 };
 

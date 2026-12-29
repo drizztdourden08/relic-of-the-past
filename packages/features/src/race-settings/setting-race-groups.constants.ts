@@ -21,7 +21,6 @@ const SETTING_RACE_GROUPS = {
   cancelBirdTravel: 'gameplay',
   bugFixToggles: 'gameplay',
   archeryNeedsBow: 'gameplay',
-  extraDungeon: 'gameplay',
   wallmastersStayDefeated: 'gameplay',
   walkSpeed: 'gameplay',
   itemSwitchLR: 'gameplay',
@@ -145,6 +144,7 @@ const SETTING_RACE_GROUPS = {
   runCheatsAllowed: 'rules',
   cheatsEnabled: 'rules',
   trackerEnabled: 'rules',
+  extraDungeon: 'rules',
 
   developerToolsEnabled: 'off',
   experimentalFeaturesEnabled: 'off',

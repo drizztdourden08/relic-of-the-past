@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { CLASSIC_RULES, hostDrawnHud, hostSettingsFrom } from '@rotp/features';
+import { CLASSIC_RULES, extraDungeonOn, hostDrawnHud, hostSettingsFrom } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import type { RaceAllow } from '@rotp/run-record';
 import type { RaceRules, RaceStartValue } from './race-draft.type';
@@ -27,7 +27,7 @@ const startOfProfile = (profile: Profile, settings: GameSettings, layoutId: stri
       hudLayout: hostDrawnHud(settings.hudStyle) ? layoutId : null,
       ...packsOf(profile, settings),
     },
-    play: { language, msuPack: settings.vanillaSafe ? '' : msuPack },
+    play: { language, msuPack: settings.vanillaSafe ? '' : msuPack, palace: extraDungeonOn(settings) },
   };
 };
 

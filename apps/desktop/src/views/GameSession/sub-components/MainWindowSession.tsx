@@ -14,7 +14,6 @@ import { GameSessionOverlays } from './GameSessionOverlays';
 import { useGameLocale } from '../behavior/useGameLocale';
 import { useGameSessionValue } from '../behavior/useGameSessionValue';
 import { useMarkedRebuilds } from '../behavior/useMarkedRebuilds';
-import { useRaceSecrecy } from '@app/shell/useRaceSecrecy';
 import type { GameSessionProps } from '../GameSession.type';
 
 const MainWindowSession = (props: GameSessionProps) => {
@@ -25,7 +24,6 @@ const MainWindowSession = (props: GameSessionProps) => {
   useLiveAspect();
   useMarkedRebuilds();
   useLeaveGuard();
-  useRaceSecrecy();
   const value = useGameSessionValue();
   useGameLocale(value.profileMgmt.activeProfile?.language);
   return (

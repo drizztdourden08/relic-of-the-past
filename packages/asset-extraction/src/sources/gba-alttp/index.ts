@@ -1,12 +1,17 @@
 /* @layer shared-asset-extraction @kind barrel */
 export {
   GbaAlttpDungeonSource,
+  PALACE_BLOCKSET,
 } from './dungeon-source';
+export type { GbaRoomObjectList } from './dungeon-source';
 export {
+  extractAnimatedTiles,
   extractDungeonPalette,
   extractDungeonSpriteGraphics,
   extractPalaceSnes4bppTiles,
   extractPalaceSpritePalettes,
+  extractRoomTilePatches,
+  extractSpritePaletteSets,
 } from './graphics-source';
 export {
   extractEntityHandlerTable,
@@ -15,8 +20,38 @@ export {
 export type { GbaEntityHandlerRecord, GbaRoomTagHandlerRecord } from './behavior-source';
 export {
   extractGbaAlttpText,
+  toPortDialogue,
 } from './text-source';
-export type { GbaAlttpTextMessage } from './text-source';
+export {
+  extractHostedSpriteRecords,
+  extractLikeLikeRecord,
+  extractRoomSpriteRows,
+  HOSTED_SPRITE_TYPES,
+} from './hosted-sprite-source';
+export { extractDarkLinkRecord } from './dark-link-source';
+export { extractAltarSwordRecord } from './altar-sword-source';
+export { extractMenuPartsRecord } from './menu-parts-source';
+export { extractAddedFallingPath } from './overlord-source';
+export { extractPalaceEntranceMusic, extractPalaceEntrancePalace } from './entrance-source';
+export { extractShieldShop } from './shop-source';
+export { extractTones } from './tone-source';
+export { extractEndingRecord } from './ending-source';
+export { extractRoomSpritePaletteSet } from './sprite-palette-source';
+export type { GbaAlttpTextMessage, PortTextFormat } from './text-source';
+export {
+  extractBasketPanel,
+  extractCarvings,
+  extractGatekeeper,
+  extractHurricaneSpin,
+  extractLumberjack,
+  extractNameCards,
+  extractPalaceNameCard,
+  extractQuestRooms,
+  extractRiddleQuest,
+} from './quest-source';
+export type {
+  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom,
+} from './quest-source';
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';
 export { compareSpriteSheets } from './sprite-sheet-identity';

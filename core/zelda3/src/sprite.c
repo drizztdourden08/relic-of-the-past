@@ -685,7 +685,7 @@ void SpriteModule_Explode(int k) {
       } else if (sprite_type[k] == 0x7a) {
         PrepareDungeonExitFromBossFight();
       } else {
-        SpriteExplode_SpawnEA(k);
+        if (!GbaAlttp_BossWinMarksRoom()) SpriteExplode_SpawnEA(k);
         return;
       }
     }
@@ -1222,6 +1222,8 @@ void Sprite_Get16BitCoords(int k) {  // 8684c1
 }
 
 void Sprite_ExecuteSingle(int k) {  // 8684e2
+  if (GbaAlttp_RiddleCatch(k))
+    return;
   uint8 st = sprite_state[k];
   if (st != 0)
     Sprite_TimersAndOam(k);
@@ -1424,6 +1426,7 @@ void Sprite_HandleAbsorptionByPlayer(int k) {  // 86d13c
     break;
   case 14:
     link_shield_type = sprite_subtype[k];
+    GbaAlttp_ShieldReturned(link_shield_type);
     // Shield needs to have the right palette after pikit
     if (enhanced_features1 & kFeatures1_ReloadShieldPaletteAfterPikit)
       Palette_Load_Shield();
@@ -2331,7 +2334,7 @@ void Guard_ParrySwordAttacks(int k) {  // 86eb5e
 
 void Sprite_AttemptZapDamage(int k) {  // 86ec02
   uint8 a = sprite_type[k];
-  if ((a == 0x7a || a == 0xd && (a = link_sword_type) < 4 || (a == 0x24 || a == 0x23) && sprite_delay_main[k] != 0) && sprite_state[k] == 9) {
+  if ((GbaAlttp_BossZaps(k) || a == 0x7a || a == 0xd && (a = link_sword_type) < 4 || (a == 0x24 || a == 0x23) && sprite_delay_main[k] != 0) && sprite_state[k] == 9) {
     if (!countdown_for_blink) {
       sprite_delay_aux1[k] = 64;
       link_electrocute_on_touch = 64;
@@ -2389,7 +2392,8 @@ void Sprite_CalculateSwordDamage(int k) {  // 86ed3f
 void Sprite_ApplyCalculatedDamage(int k, int a) {  // 86ed89
   if ((sprite_flags3[k] & 0x40) || sprite_type[k] >= 0xD8)
     return;
-  uint8 dmg = GameHook_BarrierDamage(k, kEnemyDamages[damage_type_determiner * 8 | enemy_damage_data[sprite_type[k] * 16 | damage_type_determiner]]);
+  uint8 damage_class = GbaAlttp_RoomSpriteDamageClass(k, enemy_damage_data[sprite_type[k] * 16 | damage_type_determiner]);
+  uint8 dmg = GameHook_BarrierDamage(k, kEnemyDamages[damage_type_determiner * 8 | damage_class]);
   Sprite_GiveDamage(k, dmg, a);
 }
 
@@ -2543,6 +2547,8 @@ void Sprite_MiniMoldorm_Recoil(int k) {  // 86eec8
     link_picking_throw_state = 0;
   }
   sprite_state[k] = 6;
+  if (GbaAlttp_BossCopyBursts(k))
+    return;
 
   if (type == 0xc) {
     Sprite_Func3(k);
@@ -2923,7 +2929,7 @@ void Sprite_DoHitBoxesFast(int k, SpriteHitBox *hb) {  // 86f645
   t = Sprite_GetY(k) + (int8)BYTE(dungmap_var8);
   hb->r5_spr_ylo = t;
   hb->r11_spr_yhi = t >> 8;
-  hb->r6_spr_xsize = hb->r7_spr_ysize = (sprite_type[k] == 0x6a) ? 16 : 3;
+  hb->r6_spr_xsize = hb->r7_spr_ysize = GbaAlttp_AttackBoxSize((sprite_type[k] == 0x6a) ? 16 : 3);
 }
 
 void Sprite_ApplyRecoilToLink(int k, uint8 vel) {  // 86f688
@@ -3839,7 +3845,7 @@ void Sprite_ManuallySetDeathFlagUW(int k) {  // 89c2f5
 }
 
 int Dungeon_LoadSingleSprite(int k, const uint8 *src) {  // 89c327
-  uint8 y = src[0], x = src[1], type = src[2];
+  uint8 y = src[0], x = src[1], type = GbaAlttp_HostSpriteType(src[2]);
   if (type == 0xe4) {
     if (y == 0xfe || y == 0xfd) {
       sprite_die_action[k - 1] = (y == 0xfe) ? 1 : 2;
@@ -3869,7 +3875,7 @@ void Dungeon_LoadSingleOverlord(const uint8 *src) {  // 89c3e8
   int k = AllocOverlord();
   if (k < 0)
     return;
-  uint8 y = src[0], x = src[1], type = src[2];
+  uint8 y = src[0], x = src[1], type = GbaAlttp_RoomOverlordType(src[2]);
   overlord_type[k] = type;
   overlord_floor[k] = (y >> 7);
   int t = ((y << 4) & 0x1ff) + (byte_7E0FB1 << 8);
@@ -4289,6 +4295,7 @@ void SpritePrep_LoadProperties(int k) {  // 8db818
   sprite_room[k] = player_is_indoors ? dungeon_room_index2 : overworld_area_index;
   sprite_flags3[k] = kSpriteInit_Flags3[j];
   sprite_oam_flags[k] = kSpriteInit_Flags3[j] & 0xf;
+  GbaAlttp_ApplyRoomSpriteProperties(k);
 }
 
 void SpritePrep_LoadPalette(int k) {  // 8db85c

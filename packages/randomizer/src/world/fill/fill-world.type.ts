@@ -46,6 +46,7 @@ interface FillWorldOptions {
   dungeonItems?: DungeonItemSetting;
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
+  fourSwordPalace?: boolean;
   medallions: {
     mire: MedallionId;
     turtleRock: MedallionId;

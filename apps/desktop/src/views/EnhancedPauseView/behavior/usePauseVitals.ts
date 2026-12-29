@@ -17,6 +17,7 @@ const usePauseVitals = (scale: number): PauseVitals => {
       heartPieces: data.heartPieces,
       pendants: data.pendants,
       crystals: data.crystals,
+      swordParts: data.fourSword.isInside ? data.fourSword.parts : undefined,
     },
     spritesBase: config.spritesBase,
   };

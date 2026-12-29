@@ -12,6 +12,7 @@ const initialProfileValues = (modules: readonly ProfileWizardStepDef[], copied: 
   preset: 'enhanced',
   language: '',
   msuPack: '',
+  palace: false,
   runTimer: true,
   runSaveStates: true,
   runLoadPenalty: 0,

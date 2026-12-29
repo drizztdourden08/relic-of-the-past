@@ -13,7 +13,7 @@ import { RaceRuleDialog } from './sub-components/RaceRuleDialog';
 const RaceRulesStep = (props: RaceRulesStepProps) => {
   const t = useT();
   const { values, update } = props;
-  const { race, language, msuPack } = values;
+  const { race, language, msuPack, palace } = values;
   const { startFrom, hasProfile, hasLast } = useRaceStart(props);
   const [open, setOpen] = useState<RaceLineId | null>(null);
   const change = (patch: Partial<RaceDraft>): void => update({ race: { ...race, ...patch } });
@@ -32,7 +32,7 @@ const RaceRulesStep = (props: RaceRulesStepProps) => {
         ]}
       />
       <ListItemList label={t('race:wizard.step.rules')}>
-        {raceLines({ rules: race, play: { language, msuPack } }, t).map(({ id, label, value }) => (
+        {raceLines({ rules: race, play: { language, msuPack, palace } }, t).map(({ id, label, value }) => (
           <ListItemRow key={id} name={label} columns={[{ primary: value, align: 'end' }]} action={<Icon name="chevron-right" />} actionVisibility="always" onClick={() => setOpen(id)} />
         ))}
       </ListItemList>

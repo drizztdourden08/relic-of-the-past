@@ -22,6 +22,12 @@ bool GbaAlttp_ApplyDungeonTileAttr(void) {
   if (!GbaAlttp_IsPalaceActive())
     return false;
   MemBlk bank = GbaAlttpAsset(kGbaAssetTileAttributes);
+  /* A room on another tile set than the shared one reads its own bank, as the cartridge does. */
+  int room = GbaAlttpFindRoom(dungeon_room_index);
+  MemBlk own = room < 0 ? (MemBlk){0, 0}
+                        : FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomTileAttributes), (size_t)room);
+  if (own.size == 0x80)
+    bank = own;
   if (bank.size != 0x80)
     return false;
   memcpy(&attributes_for_tile[0x140], bank.ptr, 0x80);
@@ -51,12 +57,15 @@ bool GbaAlttp_ApplyDungeonTileAttr(void) {
 void GbaAlttp_PatchTransAuxStaging(void) {
   enum { kStaging = 0x10000,
          kAuxByteOffset = (0x2c00 - 0x2000) * 2,
-         kAuxBytes = 4 * 0x800 };
+         kAuxBytes = 4 * 0x800,
+         kAuxFirstTile = kAuxByteOffset / 32,
+         kAuxTiles = kAuxBytes / 32 };
   if (!GbaAlttp_IsPalaceActive())
     return;
   if (g_gba_alttp_asset_sizes[kGbaAssetBgGfxSnes4bpp] != 512 * 32)
     return;
   memcpy(&g_ram[kStaging], g_gba_alttp_asset_ptrs[kGbaAssetBgGfxSnes4bpp] + kAuxByteOffset, kAuxBytes);
+  GbaAlttpPatchRoomTiles(&g_ram[kStaging], kAuxFirstTile, kAuxTiles);
 }
 
 /**
@@ -67,19 +76,43 @@ void GbaAlttp_PatchTransAuxStaging(void) {
  * reference tiles inside that window, so without its own frames there the base game's
  * animation overwrites them - the art is in the shipped sheet, uploaded correctly,
  * and then replaced a frame later. Writing the frames into the same buffers hands the whole
- * mechanism, cycling included, back to the engine.
+ * mechanism, cycling included, back to the engine. The room with the conveyor belts has a set
+ * of its own, the second one of the asset.
  */
 void GbaAlttp_ApplyAnimatedTiles(void) {
   enum { kFrameBase = 0xa680,
          kFrameBytes = 0x400,
-         kFrames = 3 };
+         kFrames = 3,
+         kSets = 2,
+         kConveyorRoom = 0x79 };
   if (!GbaAlttp_IsPalaceActive())
     return;
   MemBlk frames = GbaAlttpAsset(kGbaAssetAnimatedTiles);
-  if (frames.size != kFrames * kFrameBytes)
+  if (frames.size != kSets * kFrames * kFrameBytes)
     return;
+  const uint8 *set = frames.ptr + ((uint8)dungeon_room_index == kConveyorRoom ? kFrames * kFrameBytes : 0);
   for (int frame = 0; frame < kFrames; frame++)
-    memcpy(&g_ram[kFrameBase + frame * kFrameBytes], frames.ptr + frame * kFrameBytes, kFrameBytes);
+    memcpy(&g_ram[kFrameBase + frame * kFrameBytes], set + frame * kFrameBytes, kFrameBytes);
+}
+
+enum { kBgPaletteBytes = 6 * 16 * sizeof(uint16),
+       kSpriteSets = 3,
+       kSpriteSetWords = 7 };
+
+/* The three sprite palette sets of the room's header palette, as the cartridge's palette table
+   lists them. Its set numbers are the base game's, so the engine's own loaders read them; the
+   engine has no entry for this dungeon's header palettes and would pick sets of another place. */
+static void LoadSpritePaletteSets(const uint8 *sets) {
+  size_t first_sets = kPalette_SpriteAux3_SIZE / (kSpriteSetWords * sizeof(uint16));
+  size_t other_sets = kPalette_SpriteAux1_SIZE / (kSpriteSetWords * sizeof(uint16));
+  if (sets[0] >= first_sets || sets[1] >= other_sets || sets[2] >= other_sets)
+    return;
+  palette_sp0l = sets[0];
+  palette_sp5l = sets[1];
+  palette_sp6l = sets[2];
+  Palette_Load_Sp0L();
+  Palette_Load_Sp5L();
+  Palette_Load_Sp6L();
 }
 
 void GbaAlttp_ApplyDungeonPalette(void) {
@@ -93,11 +126,15 @@ void GbaAlttp_ApplyDungeonPalette(void) {
   int index = GbaAlttpFindRoom(dungeon_room_index);
   if (index < 0)
     return;
+  bool faded_out = GbaAlttp_PictureIsFadedOut();
   MemBlk palette = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetBgPalettes), index);
-  if (palette.size != 6 * 16 * sizeof(uint16))
+  if (palette.size < kBgPaletteBytes)
     return;
-  memcpy(main_palette_buffer + 32, palette.ptr, palette.size);
-  memcpy(aux_palette_buffer + 32, palette.ptr, palette.size);
+  if (palette.size >= kBgPaletteBytes + kSpriteSets)
+    LoadSpritePaletteSets(palette.ptr + kBgPaletteBytes);
+  memcpy(main_palette_buffer + 32, palette.ptr, kBgPaletteBytes);
+  memcpy(aux_palette_buffer + 32, palette.ptr, kBgPaletteBytes);
+  GbaAlttp_ApplyRoomSpriteRows(palette.ptr);
   /* The fixtures' sprite rows, captured from the cartridge alongside the background rows. */
   MemBlk objs = GbaAlttp_RoomHasFixtures() ? GbaAlttpAsset(kGbaAssetObjPalettes)
                                            : (MemBlk){0, 0};
@@ -108,6 +145,7 @@ void GbaAlttp_ApplyDungeonPalette(void) {
   }
   /* Rooms of this dungeon can differ in palette; the engine never pushes the buffers to the
      palette memory on a same-dungeon transition because base rooms never change sets. */
+  GbaAlttp_KeepPictureFadedOut(faded_out);
   flag_update_cgram_in_nmi = 1;
 }
 

@@ -733,6 +733,23 @@ const BUNDLE_FIXES: FeatureDef[] = [
     affectsVanillaParity: true,
     live: true,
   },
+  {
+    id: 'mountainGraphics',
+    label: { key: 'features:feature.mountainGraphics.label' },
+    description: "Bundled under MiscBugFixes upstream. Sites: core/zelda3/src/overworld.c (OverworldOverlay_HandleRain, OverworldHandleTransitions, PreOverworld_LoadOverlays, Module09_LoadNewSprites) via area_graphics.c",
+    userMessage: { key: 'features:feature.mountainGraphics.message' },
+    group: 'Bug fixes',
+    kind: 'features0-bit',
+    origin: 'snesrev',
+    bundleOrigin: 'MiscBugFixes',
+    flag: 'kFeatures2_MountainGraphics',
+    word: 2,
+    bit: 2048,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
 ];
 
 export { BUNDLE_FIXES };

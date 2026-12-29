@@ -1,0 +1,6 @@
+/* @layer shared-asset-extraction @kind constants */
+const LUMBERJACK_CARVING_COUNT = 3;
+const LUMBERJACK_SWORD_LEVELS = 5;
+const LUMBERJACK_TEXT_COUNT = 11;
+
+export { LUMBERJACK_CARVING_COUNT, LUMBERJACK_SWORD_LEVELS, LUMBERJACK_TEXT_COUNT };

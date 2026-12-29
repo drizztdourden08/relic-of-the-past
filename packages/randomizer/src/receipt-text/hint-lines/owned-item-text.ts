@@ -11,12 +11,14 @@ import type { HintLineSources } from './hint-lines.type';
 
 const ownedItemText = ({ item, player, game }: HintForeignItem, sources: HintLineSources): string => {
   const { voice } = sources;
-  const { owned, ownedAlone } = HINT_TEXTS[voice.language];
+  const texts = HINT_TEXTS[voice.language];
+  const shownPlayer = hintPlayerText(player, sources);
+  const { owned, ownedAlone } = shownPlayer === undefined ? texts.hidden : texts;
   const name = cutWords(foreignNameOf(item, game, voice));
   const isDrawn = name !== '' && (voice.draws?.(name) ?? true);
   const isRecorded = game !== undefined && GAMES_WITH_RECORDED_NAMES.has(game);
   const shown = isRecorded ? numberedItemLabel(item, undefined, voice) : primary(name);
-  return fillText(isDrawn ? owned : ownedAlone, { item: shown, player: hintPlayerText(player, sources) });
+  return fillText(isDrawn ? owned : ownedAlone, { item: shown, player: shownPlayer ?? '' });
 };
 
 export { ownedItemText };

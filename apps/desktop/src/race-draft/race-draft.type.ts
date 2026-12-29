@@ -22,6 +22,7 @@ type RaceRules = Omit<RaceDraft, 'on' | 'name' | 'start'>;
 interface RacePlayFields {
   language: string;
   msuPack: string;
+  palace: boolean;
 }
 
 interface RaceStartValue {

@@ -6,7 +6,7 @@ import { EMPTY_LAYOUT } from './picture.constants';
 import type { PictureLayout } from './picture.type';
 
 const poseLayout = (target: SpriteTargetRecord, pose: TargetPose): PictureLayout => {
-  const placements = [...pose.parts].reverse().flatMap((part) => partPlacements(target, part));
+  const placements = [...pose.parts].reverse().flatMap((part) => partPlacements(part));
   if (placements.length === 0) return EMPTY_LAYOUT;
   const left = Math.min(...placements.map(({ x }) => x));
   const top = Math.min(...placements.map(({ y }) => y));

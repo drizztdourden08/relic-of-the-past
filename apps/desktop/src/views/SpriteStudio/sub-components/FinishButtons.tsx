@@ -11,7 +11,7 @@ const FinishButtons = ({ editor, onBack, onSeeInGame }: FinishButtonsProps) => {
     <>
       <Button size="sm" variant="secondary" icon={<Icon name="eye" />} onClick={onSeeInGame}>{t('views-sprite-studio:action.seeInGame')}</Button>
       <Button size="sm" variant="ghost" onClick={onBack}>{t('views-sprite-studio:action.backToList')}</Button>
-      <Button size="sm" variant="primary" icon={<Icon name="save" />} disabled={draft.changes === 0} onClick={save}>{t('views-sprite-studio:action.save')}</Button>
+      <Button size="sm" variant="primary" icon={<Icon name="save" />} disabled={draft.changes === 0} onClick={() => void save()}>{t('views-sprite-studio:action.save')}</Button>
     </>
   );
 };

@@ -24,6 +24,7 @@ import { withSearchWords } from './search-words';
 import { rotpBugReport } from './bug-report/rotp-bug-report';
 import { installAppShim } from './platform/api-shim';
 import { installWidgetMirror } from './widget-mirror';
+import { linkStreamerMode } from './randomizer/streamer/link-streamer-mode';
 import { closeRunBeforeQuit } from './game/run';
 import { rotpShellModule } from './shell/rotp-shell-module';
 import { rotpControllersModule } from './controller-report/rotp-controllers-module';
@@ -57,6 +58,7 @@ installAppShim();
 provideWebLocales(appLocales);
 setIssueMessages(englishHud);
 installWidgetMirror();
+linkStreamerMode();
 
 const appTree = withSearchWords(withOwnRowTabs(screenTree));
 const modules = [...rendererModules, rotpShellModule, rotpControllersModule];

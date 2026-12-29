@@ -72,5 +72,8 @@
   "big-key.text": "Opent de grote deuren en de grote kist.",
   "small-key.text": "Opent één gesloten deur en is dan op.",
   "dungeon.place": "Ingang: {place}",
-  "dungeon.forest": "Meerdere ingangen in het bos"
+  "dungeon.forest": "Meerdere ingangen in het bos",
+  "sword-part.text": "Een van de vier die de barrière van het paleis breken.",
+  "basket.name": "Raadselmand",
+  "basket.text": "Bewaart wat je ving als antwoord op een raadsel."
 }

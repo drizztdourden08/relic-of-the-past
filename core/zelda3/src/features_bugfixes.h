@@ -52,6 +52,7 @@ enum {
   kFeatures2_WidescreenLinkHideViaOffscreenY = 256u, // visual-only: Widescreen Link hide
   kFeatures2_SaveMenuLockoutAfterMedallionFix = 512u, // gameplay-affecting: Fix save-menu lockout after medallion cast
   kFeatures2_FixBunnyPaletteAfterMap = 1024u,      // visual-only: Bunny colors after the map
+  kFeatures2_MountainGraphics = 2048u,             // visual-only: Death Mountain graphics
 };
 
 #endif  // ZELDA3_FEATURES_BUGFIXES_H_

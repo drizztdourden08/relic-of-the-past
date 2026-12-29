@@ -10,13 +10,14 @@ const withoutTurbo = ({ turbo }: RaceAllow): Partial<GameSettings> => (turbo ? {
 
 const withoutCheats = ({ cheats }: RaceAllow): Partial<GameSettings> => (cheats ? {} : { cheatsEnabled: false });
 
-const ruleSettingsOf = ({ allow, widgets }: Pick<RaceSettingRules, 'allow' | 'widgets'>): Partial<GameSettings> => ({
+const ruleSettingsOf = ({ allow, widgets, settings }: Pick<RaceSettingRules, 'allow' | 'widgets' | 'settings'>): Partial<GameSettings> => ({
   runTimerEnabled: true,
   runSaveStatesAllowed: allow.states,
   runLoadPenaltySeconds: 0,
   runTurboAllowed: allow.turbo,
   runCheatsAllowed: allow.cheats,
   trackerEnabled: TRACKER_WIDGETS.some((id) => widgets.includes(id)),
+  extraDungeon: settings.extraDungeon === true,
   ...withoutStates(allow),
   ...withoutTurbo(allow),
   ...withoutCheats(allow),
