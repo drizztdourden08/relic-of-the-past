@@ -55,6 +55,15 @@ const DW_PALACE_OF_DARKNESS_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-006',
   },
+  {
+    id: 'item-195',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Palace of Darkness)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-006',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_PALACE_OF_DARKNESS_DUNGEON_ITEMS };

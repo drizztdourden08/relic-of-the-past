@@ -55,6 +55,15 @@ const LW_DESERT_PALACE_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-004',
   },
+  {
+    id: 'item-193',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Desert Palace)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-004',
+    poolClass: 'progression',
+  },
 ];
 
 export { LW_DESERT_PALACE_DUNGEON_ITEMS };
