@@ -3,7 +3,10 @@ import type { OnlineNotice } from '@drizztdourden08/brock-randomizer/archipelago
 import { onlineEvents } from '@drizztdourden08/brock-randomizer/session';
 import { isToastQuiet } from '@app/game/play-quiet';
 import { onFileEntered } from '@app/game/randomizer-client/file-in-play';
+import { partnerFinds } from '@app/game/together';
+import { MAX_PARTNER_ITEMS } from '../CheckToasts.constants';
 import { noticeOfEvent } from './notice-of-event';
+import { partnerNotice } from './partner-notice';
 
 const startNoticeFeed = (tell: (notice: OnlineNotice) => void): (() => void) => {
   const connection: { unseen: OnlineNotice | null; last: string } = { unseen: null, last: '' };
@@ -27,8 +30,16 @@ const startNoticeFeed = (tell: (notice: OnlineNotice) => void): (() => void) => 
     if (notice.kind === 'connection') admitConnection(notice);
     else if (!isToastQuiet(0)) tell(notice);
   });
+  const offFinds = partnerFinds.add(({ by, items }) => {
+    if (items.length > MAX_PARTNER_ITEMS || isToastQuiet(0)) return;
+    for (const item of items) {
+      const notice = partnerNotice(by, item);
+      if (notice !== null) tell(notice);
+    }
+  });
   return () => {
     offEntered();
+    offFinds();
     offEvents();
   };
 };

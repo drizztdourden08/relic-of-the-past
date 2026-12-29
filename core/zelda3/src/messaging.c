@@ -934,6 +934,7 @@ void GameOver_ResituateLink() {  // 89f742
 }
 
 void Module0E_0A_FluteMenu() {  // 8ab730
+  if (GameHook_HostBirdMap()) return;  // the choice is made on a map of the host (host_bird_map.c)
   switch (overworld_map_state) {
   case 0:
     WorldMap_FadeOut();

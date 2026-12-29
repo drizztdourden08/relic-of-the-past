@@ -8,6 +8,7 @@ import { useWorldMapStore } from '@app/stores/world-map-store';
 import { hiddenScreens } from './hidden-screens';
 import { pinsOf } from './pins-of';
 import { useMarkPictures } from './useMarkPictures';
+import { useWorldLists } from './useWorldLists';
 import { worldMoves } from './world-moves';
 import { worldPictures } from './world-pictures';
 import { worldSight } from './world-sight';
@@ -23,13 +24,14 @@ const useWorldPage = (): WorldPage | null => {
   const facts = useMapFacts(isOutside);
   const pictures = useMemo(() => (isOutside ? worldPictures() : null), [isOutside]);
   const pictureOf = useMarkPictures(isOutside);
+  const lists = useWorldLists(isOutside);
   const zoom = useMapPageStore((s) => s.zoom);
   const { look, lookAt } = useWorldMapStore();
 
   useEffect(() => () => lookAt(null), [lookAt]);
 
   return useMemo(() => {
-    if (!facts || !pictures) return null;
+    if (!facts || !pictures || !lists) return null;
     const side = area < DARK_AREA ? 'light' : 'dark';
     const { linkX, linkY } = useGameUIStore.getState().map;
     const hero = worldSpot(linkX, linkY);
@@ -38,10 +40,10 @@ const useWorldPage = (): WorldPage | null => {
       numbers: { world_ready: 1, map_zoom: zoom },
       view: {
         pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseenMap), quality: 'full', movesWater: movesMapWater, pictureOf,
-        pins: pinsOf(mapPins, side), moves: worldMoves(side, sight), sight, marks: [{ id: 'hero', kind: 'hero', ...hero }],
+        pins: pinsOf(mapPins, side), moves: worldMoves(side, sight), sight, marks: lists.marks,
       },
     };
-  }, [area, facts, hidesUnseenMap, look, mapPins, movesMapWater, pictureOf, pictures, zoom]);
+  }, [area, facts, hidesUnseenMap, lists, look, mapPins, movesMapWater, pictureOf, pictures, zoom]);
 };
 
 export { useWorldPage };

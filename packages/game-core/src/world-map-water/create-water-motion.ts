@@ -2,8 +2,10 @@
 import { makeWaterField } from './field/make-water-field';
 import { fallLevel } from './fall-level';
 import { lakeLevel } from './lake-level';
+import { lightPixels } from './light-pixels';
 import { riverLevel } from './river-level';
-import { lightPixels, toneReach, waterTones } from './water-tones';
+import { toneReach } from './tone-reach';
+import { waterTones } from './water-tones';
 import { FULL_STEP, LOOP_TICKS, WATER_KIND } from './world-map-water.constants';
 import type { WaterField, WaterMotion, WaterPicture } from './world-map-water.type';
 

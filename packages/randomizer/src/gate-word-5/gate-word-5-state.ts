@@ -6,6 +6,7 @@ const gateWord5State = {
   storyHalf: DEFAULT_STORY_WORD,
   onlineBits: 0,
   quietBits: 0,
+  sharedBit: 0,
 };
 
 export { gateWord5State };

@@ -26,6 +26,7 @@ export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryKey } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export { wasmGetPlayerPose, wasmSetOtherPlayer, wasmSetOtherPlayerSheet, wasmSetPlayTogether } from '../../bridge/play-together';
+export { wasmApplySharedProgress, wasmReadSharedProgress, wasmSharedDoorTwin } from '../../bridge/shared-progress';
 export { compressMarkedStrings } from '../../session-dialogue/highlight-bytes';
 export { japaneseCharset } from '../../session-dialogue/japanese-charset';
 export { coreTakesLetters, loadBakedLetters } from '../../session-dialogue/letter-bank';
@@ -53,6 +54,10 @@ export type { WorldMapPicture, WorldMapSide } from '../../world-map';
 export { createWorldMapPainter } from '../../world-map-painter';
 export { createPlainWater, createWaterEffect } from '../../world-map-water';
 export type { WaterEffect } from '../../world-map-water';
+export {
+  decodeWorldMapFacts, wasmGetWorldMapFacts, wasmHostBirdAsked, wasmHostBirdChoose, wasmHostBirdSetWanted,
+} from '../../bridge/world-map';
+export type { OutdoorPlace, StoryMark, WorldMapFacts } from '../../bridge/world-map';
 export { heroHeadPicture, readWorldSigns } from '../../world-map-signs';
 export type { SignPicture, WorldSignName, WorldSigns } from '../../world-map-signs';
 export type {

@@ -1,12 +1,12 @@
 /* @layer package @kind barrel */
 export {
   HUD_ART, HUD_CONTROLLER_KINDS, HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
-  HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS, NO_MAP_PAGE, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr,
-  compileExprCacheSize, hasTriggers, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope, hudMapScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
+  HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr,
+  compileExprCacheSize, hasTriggers, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
   isHudArt, isHudScopeExtra, isHudVariableName, resolveValue, rupeePicture, sampleControls, suggestVariableName,
 } from './data';
 export type {
-  HudCountdownSource, HudMapSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,
+  HudCountdownSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,
 } from './data';
 export {
   TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, entryAt, expand, fillWords,
@@ -15,7 +15,7 @@ export {
   textIntrinsicSize, withPalette, textLineHeight, wrapText,
 } from './engine';
 export type { MeasureContext, PlacedNode } from './engine';
-export { controlNodes, mapControlNodes } from './engine/control-nodes';
+export { controlNodes } from './engine/control-nodes';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';
 export {
@@ -36,12 +36,13 @@ export { issueInEnglish, issueLine, setIssueMessages } from './layouts/issue-tex
 export type { HudIssue, Issues } from './layouts/issue-texts';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
 export { INPUT_NAME, inputProblem } from './layouts/validate-parts';
+export * from './map';
 export {
   FRESH_MENU, layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick,
   resolvePress, showPanel, touchTargetAt,
 } from './menu';
 export type {
-  FillWords, HudArrangement, HudEntryEffect, HudMapEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame,
+  FillWords, HudArrangement, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame,
   HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView, HudPlainEffect, HudPressMatch,
   HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudTouchTarget, HudWordsReader, LayoutMenu, LayoutQuick, MenuEntries,
   MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick, ResolvePress, ResolveStates, WithPalette,
@@ -63,20 +64,17 @@ export type { HudProblemPlace, HudReachedList, HudShipCode, HudShipProblem } fro
 export { clearOfTouch, onTouchButtons, touchZoom } from './touch-pad';
 export type { HudTouchPad, HudTouchSpot } from './touch-pad';
 export type {
-  Edges, Extent, GradientStop, HudAction, HudAlignSelf, HudAnimatableProperty, HudAnimation, HudAnimationKeyframe,
-  HudAnimationLoop, HudBarSpec, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudButtonBind, HudButtonFace,
-  HudButtonSpec, HudButtonState, HudButtonVerb, HudClusterReveal, HudContainer, HudCountdownSpec,
-  HudCountdownVariantChoice, HudDataPicture, HudEasing, HudElement, HudElementSpec, HudEnterExitProperty,
-  HudEnterExitTransition, HudFlexContainer, HudFocus, HudFocusNeighbours, HudFontFamily, HudCorner, HudFrame,
-  HudFrameArt, HudGlyphPosition, HudGridContainer, HudGridJustifyItems, HudHeroPose, HudHeroPoseRule, HudHeroSpec,
-  HudInputKind, HudInputValue, HudLayout, HudLinkSpec, HudList, HudListName, HudListSort, HudMenu, HudMenuPress,
-  HudMenuVeil, HudNamedEasing, HudNode, HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack,
-  HudNoticeTiming, HudNoticeTone, HudNoticeValues, HudNotices, HudOutline, HudPage, HudPageOutletSpec, HudPart,
-  HudPartInput, HudPartSpec, HudPartTree, HudPlace, HudPress, HudQuickMenu, HudRadius, HudRepeatSpec, HudRingContainer,
-  HudBlend, HudPanel, HudPanelSide, HudScreenSide, HudScroll, HudShadow, HudShapeColors, HudShapeKind, HudShapeLook,
-  HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec, HudStretched, HudTexture, HudWordsByLanguage, Paint, Value,
-  HudControlSlot, HudControllerKind, HudControllerSpec, HudControls, HudControlsSpec, HudMapSight, HudMapSpec,
-  HudRupeeRule, HudRupeeSpec,
-  HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
+  Edges, Extent, GradientStop, HudAction, HudAlignSelf, HudAnimatableProperty, HudAnimation, HudAnimationKeyframe, HudAnimationLoop,
+  HudBarSpec, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudButtonBind, HudButtonFace, HudButtonSpec, HudButtonState,
+  HudButtonVerb, HudClusterReveal, HudContainer, HudCountdownSpec, HudCountdownVariantChoice, HudDataPicture, HudEasing, HudElement,
+  HudElementSpec, HudEnterExitProperty, HudEnterExitTransition, HudFlexContainer, HudFocus, HudFocusNeighbours, HudFontFamily, HudCorner,
+  HudFrame, HudFrameArt, HudGlyphPosition, HudGridContainer, HudGridJustifyItems, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudInputKind,
+  HudInputValue, HudLayout, HudLinkSpec, HudList, HudListName, HudListSort, HudMenu, HudMenuPress, HudMenuVeil, HudNamedEasing, HudNode,
+  HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone, HudNoticeValues,
+  HudNotices, HudOutline, HudPage, HudPageOutletSpec, HudPart, HudPartInput, HudPartSpec, HudPartTree, HudPlace, HudPress, HudQuickMenu,
+  HudRadius, HudRepeatSpec, HudRingContainer, HudBlend, HudPanel, HudPanelSide, HudScreenSide, HudScroll, HudShadow, HudShapeColors,
+  HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec, HudStretched, HudTexture,
+  HudWordsByLanguage, Paint, Value, HudControlSlot, HudControllerKind, HudControllerSpec, HudControls, HudControlsSpec, HudRupeeRule,
+  HudRupeeSpec, HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
   HudTextSpriteSet, HudTextStroke, HudTint, HudTintMode, HudTransition, HudTransitionProperty, HudWords,
 } from './types';

@@ -11,7 +11,10 @@
 #include "game_hooks_internal.h"
 #include "host_menu_hooks.h"
 
-enum { kSubmodule_None = 0, kSubmodule_Menu = 1, kSubmodule_DungeonMap = 3, kSubmodule_WorldMap = 7 };
+enum { kSubmodule_None = 0,
+       kSubmodule_Menu = 1,
+       kSubmodule_DungeonMap = 3,
+       kSubmodule_WorldMap = 7 };
 
 // The first area that lies outside both worlds, such as the grove and the river's end.
 enum { kFirstSpecialArea = 0x80 };

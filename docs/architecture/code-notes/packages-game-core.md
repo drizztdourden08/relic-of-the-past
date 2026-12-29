@@ -230,6 +230,13 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Table layout: `countBytes` is the count header size (1 is u8, 2 is little-endian u16); `dataStart` is where the first row begins; `maxCount` is a defensive clamp, because several C tables cap their length.
 - Gated tables: byte 0 is a status flag, 0 when the export's gate was closed or the argument out of range, 1 when the count-prefixed table at byte 1 was filled. A closed gate returns null, not an empty array, so "not allowed" and "nothing here" stay distinct. C side: WasmGetRoomChests and friends (sim_queries.c).
 
+## packages/game-core/src/bridge/world-map/
+
+- `wasmGetWorldMapFacts` reads what the game's own world map would show: Link's place, the marks of the story stage, the mirror's way back and whether the bird comes. Null while the map memory is off, under Vanilla Safe included. The layout is written in `core/game-hooks/world_map_facts.c`.
+- Positions are outdoor pixels of the whole world, as the game counts them.
+- `hero` is null after a file that starts indoors, because the game knows no door then. The app takes the entrance from the map data in that case.
+- `wasmHostBirdSetWanted` holds the flute's map screen before it changes anything. `wasmHostBirdAsked` is true while the game waits, `wasmHostBirdChoose` gives it a landing from 1 to 8, or null to stay. Only a page that can take the choice may set the wish, or the game waits for ever.
+
 ## packages/game-core/src/canvas-context.ts
 
 - A stopped game loses its canvas WebGL context to free the GPU (apps/desktop/src/game/lifecycle stopGame). The canvas hands that same lost context back on the next getContext, SDL's renderer then fails to initialise on it, falls through to a 2d context the canvas can no longer give, and the core dies on "createImageData of null". So a restart first asks the canvas to restore the context and waits for the restored event (or a timeout).

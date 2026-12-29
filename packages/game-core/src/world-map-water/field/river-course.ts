@@ -1,13 +1,15 @@
 /* @layer bridge-wasm @kind logic */
 import { NO_LANDING, RIVER } from '../world-map-water.constants';
+import type { WaterBodies, WaterGround } from '../world-map-water.type';
 import { nearestLanding } from './nearest-landing';
 import { walkUpstream } from './walk-upstream';
 
-const riverCourse = (bodies: readonly (readonly number[])[], mouth: readonly number[], depth: Uint8Array, water: Uint8Array, size: number): Uint16Array => {
+const riverCourse = (bodies: WaterBodies, mouth: readonly number[], ground: WaterGround): Uint16Array => {
+  const { depth, size } = ground;
   const course = new Uint16Array(size * size).fill(RIVER.unreached);
   const banksOf = (cells: readonly number[]): number[] => cells.filter((at) => depth[at] === 1);
   mouth.forEach((at) => { course[at] = 0; });
-  walkUpstream(course, mouth, water, size);
+  walkUpstream(course, mouth, ground);
   const isDry = (body: readonly number[]): boolean => course[body[0] ?? 0] === RIVER.unreached;
   let reached = banksOf(bodies.filter((body) => !isDry(body)).flat());
   let waiting = bodies.filter(isDry).map((body) => ({ body, landing: NO_LANDING }));
@@ -20,7 +22,7 @@ const riverCourse = (bodies: readonly (readonly number[])[], mouth: readonly num
     const { body, landing } = next;
     const start = landing.at >= 0 ? landing.at : Math.max(...body);
     course[start] = landing.at >= 0 ? (course[landing.from] ?? 0) + landing.gap * RIVER.straight : 0;
-    walkUpstream(course, [start], water, size);
+    walkUpstream(course, [start], ground);
     reached = banksOf(body);
   }
   return course.map((way) => Math.round(way / RIVER.straight));
