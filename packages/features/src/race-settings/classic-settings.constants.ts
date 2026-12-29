@@ -50,6 +50,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   jaScreenEdges: false,
   jaFallTouch: false,
   jaBombRecoil: false,
+  oppositeDirections: false,
 
   jaFileSelectStyle: false,
   langMenuScreens: true,

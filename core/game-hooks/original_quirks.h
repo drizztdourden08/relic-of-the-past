@@ -25,11 +25,19 @@ enum {
   kOriginalQuirk_FallTouch = 32,
   // A blast throws the player by the height of the enemy in the first slot.
   kOriginalQuirk_BombRecoil = 64,
-  kOriginalQuirk_All = 127,
+  // Not Japanese, a quirk of every version: the game gets left and right, or up and down, together. The
+  // cross of an original pad cannot press both.
+  kOriginalQuirk_OppositeDirections = 128,
+  kOriginalQuirk_All = 255,
 };
 
 // Whether |quirk| is on in the frame that runs. Call sites: player.c, dungeon.c, overworld.c, ancilla.c.
 bool GameHook_OriginalQuirk(uint8 quirk);
+
+// The pad of the next frame, without the opposite directions unless their switch is on. It asks for the
+// wanted byte, since the pad is read before the frame takes its switches over. A replay holds the pad as
+// it left here. Call site: ZeldaRunFrame (zelda_rtl.c).
+int GameHook_PadDirections(int inputs);
 
 // The byte this frame should hold: what the host asked for, or 0 under Vanilla Safe. Read by the
 // vendored table kCheatWramSlots (zelda_rtl.c), which writes it into WRAM and into the replay log.

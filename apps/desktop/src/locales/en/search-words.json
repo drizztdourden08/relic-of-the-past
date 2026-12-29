@@ -107,6 +107,7 @@
   "setting.jaScreenEdges": "mirror wrap screen wrap bottle adventure yba edge glitch japanese 1.0",
   "setting.jaFallTouch": "pit fall enemy touch mothula glitch japanese 1.0",
   "setting.jaBombRecoil": "bomb recoil blast direction glitch japanese 1.0",
+  "setting.oppositeDirections": "left right up down together both opposite directions",
   "setting.dialogSpeed": "dialog text speed fast slow instant pacing multiplier",
   "setting.dialogHoldToAccelerate": "dialog hold a accelerate fast forward speed button",
   "setting.dialogFillOnB": "dialog b complete fill box skip typing advance",
