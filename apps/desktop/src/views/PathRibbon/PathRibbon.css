@@ -1,0 +1,28 @@
+/* @layer renderer-components @kind style */
+
+.path-ribbon {
+  width: var(--path-width);
+  height: var(--path-height);
+  pointer-events: none;
+}
+
+.path-ribbon__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.path-ribbon__news {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}

@@ -1,12 +1,9 @@
 /* @layer electron-main @kind logic */
+import { writeFile } from 'node:fs/promises';
 import type { ShadowCastingProject } from '@rotp/game-core';
-import { writeJsonFile } from '@drizztdourden08/brock-electron/main';
 import { getDataPath } from './get-data-path';
-import { shadowProjectState } from './shadow-project-state';
+import { projectText } from './project-text';
 
-const saveShadowProject = async (project: ShadowCastingProject): Promise<void> => {
-  await writeJsonFile(getDataPath(), project);
-  shadowProjectState.cachedProject = project;
-};
+const saveShadowProject = (project: ShadowCastingProject): Promise<void> => writeFile(getDataPath(), projectText(project), 'utf8');
 
 export { saveShadowProject };

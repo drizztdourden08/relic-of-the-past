@@ -5,6 +5,7 @@ import { useTrackerPresenceStore } from '@app/stores/tracker-presence-store';
 import { useTrackerData } from '../../hooks/useTrackerData';
 import { GoalLine } from './sub-components/GoalLine';
 import { useStickyHeader } from './behavior/useStickyHeader';
+import { useTrackerPath } from './behavior/useTrackerPath';
 
 const ChecksWidgetContent = () => {
   const {
@@ -13,6 +14,7 @@ const ChecksWidgetContent = () => {
     panels, setPanels, expandedGroups, toggleGroup,
   } = useTrackerData({ prefKey: 'checks', gathersPlaces: true });
   const [stickyHeader] = useStickyHeader();
+  const path = useTrackerPath();
   const setOpen = useTrackerPresenceStore((s) => s.setOpen);
   useEffect(() => {
     setOpen(true);
@@ -39,6 +41,7 @@ const ChecksWidgetContent = () => {
       onToggleGroup={toggleGroup}
       stickyHeader={stickyHeader}
       notice={<GoalLine />}
+      path={path}
     />
   );
 };

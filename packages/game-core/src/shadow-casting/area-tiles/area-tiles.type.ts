@@ -1,0 +1,28 @@
+/* @layer bridge-wasm @kind types */
+interface AreaTiles {
+  cols: number;
+  rows: number;
+  stride: number;
+  words: Uint16Array;
+  vram: Uint16Array;
+  cgram: Uint16Array;
+  attributes: Uint8Array;
+  tileBase: number;
+}
+
+interface AreaPixels {
+  cols: number;
+  rows: number;
+  width: number;
+  height: number;
+  entries: Uint8Array;
+  hashes: Uint32Array;
+  attributes: Uint8Array;
+}
+
+interface KnownTile {
+  pixels: Uint8Array;
+  hash: number;
+}
+
+export type { AreaPixels, AreaTiles, KnownTile };

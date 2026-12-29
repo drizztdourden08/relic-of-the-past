@@ -4,7 +4,6 @@ import type { InvokeContract } from './invoke-contract.type';
 interface ShadowCastingApi {
   load: InvokeContract['shadow-casting:load'];
   save: InvokeContract['shadow-casting:save'];
-  getScreen: InvokeContract['shadow-casting:get-screen'];
 }
 
 interface ScreenEditorApi {
