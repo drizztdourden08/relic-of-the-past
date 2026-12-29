@@ -1,0 +1,9 @@
+/* @layer renderer-components @kind style */
+
+:root {
+  --font-title: 'Relic Title', 'Constantia', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+}
+
+:lang(ja) {
+  --font-title: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+}

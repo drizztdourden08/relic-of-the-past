@@ -1,10 +1,8 @@
 /* @layer shared-hud @kind logic */
 import type { Rect } from '../layouts/geometry.type';
+import { isOver } from './is-over';
 import { BLOCK_GAP } from './touch-pad.constants';
 import type { Side } from './touch-pad.type';
-
-const isOver = (a: Rect, b: Rect): boolean => a.x < b.x + b.w + BLOCK_GAP && b.x < a.x + a.w + BLOCK_GAP
-  && a.y < b.y + b.h && b.y < a.y + a.h;
 
 const besideBlocks = (box: Rect, side: Side, blocks: readonly Rect[]): number => {
   if (side === 'middle') return box.x;

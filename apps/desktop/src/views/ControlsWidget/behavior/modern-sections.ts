@@ -6,7 +6,7 @@ import { assignmentLabel } from '@app/views/ProfileHub/sub-components/controls-s
 import { coreVerbDefs, coreVerbGroups } from '@app/views/ProfileHub/sub-components/controls-settings/core-verbs.constants';
 import { KEYBOARD_KEY } from '@app/input-display';
 import type { ControlSectionData, LiveControl, SlotSectionArgs } from '../ControlsWidget.type';
-import { schemeIconSource } from './scheme-icon-source';
+import { schemeIconSource } from '@app/input/scheme-icon-source';
 
 const boundOnly = ({ binding }: LiveControl): boolean => binding.type !== 'none';
 

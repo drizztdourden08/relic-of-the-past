@@ -224,5 +224,15 @@
   "screen.store.updates": "update new version outdated",
   "bug-fix": "bug fix {origin} {id}",
   "setting.miscBugFixes": "misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "game changing fixes all bundle",
+  "setting.hudMaps": "map minimap dungeon world screen original",
+  "setting.minimap": "map minimap corner radar",
+  "setting.minimapShape": "map minimap round square shape",
+  "setting.minimapCorner": "map minimap corner place position",
+  "setting.minimapSize": "map minimap size large small",
+  "setting.minimapZoom": "map minimap zoom near far room",
+  "setting.minimapStrength": "map minimap opacity transparent strength",
+  "setting.minimapSigns": "map minimap signs doors caves stairs chests name",
+  "setting.minimapTurns": "map minimap turn rotate north",
+  "setting.hudButtonSize": "button size buttons controller large small scale"
 }

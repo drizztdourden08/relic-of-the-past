@@ -12,6 +12,7 @@ interface LayoutRefs {
   screenNodes: readonly LayoutRef[];
   pages: readonly LayoutRef[];
   panels: readonly LayoutRef[];
+  choices: readonly LayoutRef[];
   palette: Readonly<Record<string, string>>;
   parts: Readonly<Record<string, HudPart>>;
 }

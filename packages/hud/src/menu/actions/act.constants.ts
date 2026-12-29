@@ -11,7 +11,9 @@ import { leave } from './leave';
 import { pick } from './pick';
 import { place } from './place';
 import { stay } from './stay';
+import { stepChoice } from './step-choice';
 import { stepSort } from './step-sort';
+import { turn } from './turn';
 import { unassign } from './unassign';
 import { use } from './use';
 import { wear } from './wear';
@@ -41,6 +43,9 @@ const HANDLERS: Handlers = {
   wear: (_action, { moment }) => wear(moment),
   use: (_action, { moment }) => use(moment),
   'step-sort': ({ list }, { moment }) => stay(stepSort(moment, list)),
+  'step-choice': ({ choice, to }, { moment }, { scope }) => (
+    stay(stepChoice(moment, choice, to === undefined ? undefined : resolveValue(to, scope.numbers)))
+  ),
   'open-panel': ({ panel }, { moment }) => stay(openPanel(moment, panel)),
   'toggle-panel': ({ panel }, { moment }) => stay(
     moment.state.panels.some(({ id }) => id === panel) ? closePanel(moment, panel) : openPanel(moment, panel),
@@ -48,6 +53,12 @@ const HANDLERS: Handlers = {
   'close-panel': ({ panel }, { moment }) => stay(closePanel(moment, panel)),
   'step-panel': ({ by }, { moment }) => stay(stepPanel(moment, by)),
   choose: (_action, { moment }) => choose(moment),
+  turn: ({ by }, { moment }) => turn(moment, by),
+  'step-floor': ({ by }, { moment: { state } }) => ({ state, effect: { do: 'step-floor', by } }),
+  'show-floor': (_action, { moment: { state, located } }) => (
+    located?.entry ? { state, effect: { do: 'show-floor', floor: located.entry.id } } : stay(state)
+  ),
+  'step-zoom': ({ by }, { moment: { state } }) => ({ state, effect: { do: 'step-zoom', by } }),
   save: plain,
   'save-quit': plain,
   options: ({ to }, { moment }) => ({ state: moment.state, effect: { do: 'options', to } }),

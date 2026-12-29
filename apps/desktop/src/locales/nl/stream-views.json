@@ -99,5 +99,9 @@
   "option.seconds": "Seconden in beeld",
   "option.rows": "Rijen",
   "option.areas": "Per gebied",
-  "option.columns": "Kolommen"
+  "option.columns": "Kolommen",
+  "route.minimap": "Minikaart",
+  "route.map": "Kerkerkaart",
+  "note.minimap": "Leeg zolang de minikaart uit staat.",
+  "note.map": "Leeg buiten kerkers."
 }

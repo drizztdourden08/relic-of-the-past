@@ -32,13 +32,17 @@ interface HudPanel {
   presses?: HudPress[];
 }
 
+interface HudMenuChoice { id: string; values: number[] }
+
 interface HudMenu {
   shell: HudContainer;
   pages: HudPage[];
   panels?: HudPanel[];
+  choices?: HudMenuChoice[];
   start?: string;
   remember?: boolean;
   roleButtons?: boolean;
+  mapPresses?: HudPress[];
   presses: HudPress[];
   veil?: HudMenuVeil;
   playHud?: 'keep' | 'hide' | string[];
@@ -60,4 +64,4 @@ interface HudQuickMenu {
   playHud?: 'keep' | 'hide' | string[];
 }
 
-export type { HudMenu, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu };
+export type { HudMenu, HudMenuChoice, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu };

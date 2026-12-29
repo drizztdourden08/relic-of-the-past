@@ -155,6 +155,8 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - The host's app keeps the table until a lobby server does. When no word came from the host for 15 seconds, the others leave the round and get their own game back.
 - The seekers stand still while the hider hides, held the way a race is held before its start. Everybody is held again when the round is over.
 - The hider's place is checked when he stood still for a moment, not on every step: the check walks the whole room. `settle` runs once when the seeking starts, and it puts him back on his last good place when the one he stands on does not count.
+- "I am hidden" is refused on a place that does not count. When the time runs out and he never stood on a good place, the game puts him on a random screen the rules allow.
+- A host whose game is over takes the table of somebody else; before that his own table wins.
 - The picture is not renewed while the game changes the screen, shows a menu, a map or a text. The last piece stays, so a map never shows in it. The random spot is drawn inside the visible part, never on the black sides of a small room.
 - The pixels go through `stores/hide-piece-feed` and never through a React property or a store value a component reads. The development build of React copies every changed property into its timing log, and at five pictures a second it ran out of memory after some minutes.
 - Whether a place can be reached comes from the exits of the walk field. Without the navigation data of the developer tools it counts as reachable, and only the named rooms and the rules are left.

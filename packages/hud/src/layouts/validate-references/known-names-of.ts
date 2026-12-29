@@ -23,6 +23,7 @@ const knownNamesOf = ({ screen, menu, palette, ...others }: Record<string, unkno
     nodes: new Set([...onScreen, ...nodeIdsIn([menu, others.quick, others.notices, others.streamer])]),
     pages: new Set(isRecord(menu) ? pageIdsIn(menu.pages) : []),
     panels: new Set(isRecord(menu) ? pageIdsIn(menu.panels) : []),
+    choices: new Set(isRecord(menu) ? pageIdsIn(menu.choices) : []),
     colors: new Set(isRecord(palette) ? Object.keys(palette) : []),
   };
 };

@@ -15,6 +15,12 @@ picture for that control, and an axis never stored an icon because its glyph dep
 end of the stick is meant. So the generic fallbacks are keyed off the binding's own shape,
 and only `none` draws nothing.
 
+## apps/desktop/src/input/chord-guard/
+
+- While somebody hides in hide and seek, L and R held together mean "I am hidden". In the modern scheme both buttons can hold an item, so the guard waits 90 ms before a single one counts, and drops both when the second one joins.
+- A tap shorter than the wait still uses the item: it is sent when the button goes up.
+- `expectChord` is called at each tick of the hiding and runs out by itself after half a second, so nobody has to switch it off.
+
 ## apps/desktop/src/input/frame-router.ts
 
 Where one frame of input goes. The first question is whether the host owns the pause menu,
@@ -116,6 +122,12 @@ so the press and the menu cannot drift. It lives in the input layer because the 
 only place holding both the pressed slot and the live state. The UI store publishes a new
 inventory object on most frames, so identity is useless as a memo key; the 24 bytes are
 compared instead and the cells rebuilt only when the inventory moved. Item ids are 1 to 24.
+
+## apps/desktop/src/input/pad-verbs/
+
+- The buttons of a card over the held game: confirm, cancel, and L and R together. In the modern scheme they come from the core bindings, as in the menus; in the classic scheme from the buttons mapped to A, B, L and R.
+- `areVerbsDown` answers false while the window is in the background, a menu is open or the input is held back, the same rule the frame router follows.
+- The pictures are the ones of the pad or the keys in use, drawn as they are. A phone without a pad shows none.
 
 ## apps/desktop/src/input/snes-button-glyph.ts
 
