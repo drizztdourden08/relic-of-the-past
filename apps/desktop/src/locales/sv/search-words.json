@@ -224,5 +224,15 @@
   "bug-fix": "bugg, fel, rätta, laga, bug fix {origin} {id}",
   "setting.miscBugFixes": "bugg, fel, rätta, laga, alla, allt, på en gång, misc bug fixes all bundle",
   "setting.gameChangingBugFixes": "bugg, fel, rätta, laga, alla, allt, på en gång, spelbeteende, speedrun, game changing fixes all bundle",
+  "setting.hudMaps": "karta, översikt, Minimap, map dungeon world screen original",
+  "setting.minimap": "karta, översikt, Minimap, map corner radar",
+  "setting.minimapShape": "karta, översikt, Minimap, map round square shape",
+  "setting.minimapCorner": "karta, översikt, Minimap, map corner place position",
+  "setting.minimapSize": "karta, översikt, Minimap, map size large small",
+  "setting.minimapZoom": "karta, översikt, Minimap, map zoom near far room",
+  "setting.minimapStrength": "karta, översikt, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "karta, översikt, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "karta, översikt, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "knappar, storlek, stor, liten, button size scale",
   "setting.groveGames": "glänta, dunge, spel, minispel, boll, krukor, flöjtpojke, pappa, översittare, vän, rupier, nytt, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
 }

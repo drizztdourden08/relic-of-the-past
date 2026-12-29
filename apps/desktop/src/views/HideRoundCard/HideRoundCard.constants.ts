@@ -1,4 +1,8 @@
 /* @layer renderer-components @kind constants */
-const PAD_QUIET_MS = 800;
+import type { PadVerb } from '@app/input/pad-verbs';
 
-export { PAD_QUIET_MS };
+const GO_VERBS: readonly PadVerb[] = ['confirm'];
+const LEAVE_VERBS: readonly PadVerb[] = ['cancel'];
+const LEAVE_HELD_MS = 1000;
+
+export { GO_VERBS, LEAVE_HELD_MS, LEAVE_VERBS };

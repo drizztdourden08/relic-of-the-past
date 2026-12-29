@@ -2,6 +2,7 @@
 import { CONSOLE_LAYOUT, GENERIC_PACK_ID } from './built-in-packs.constants';
 import { SNES_ICON_KEYS } from './built-in-pack-art.constants';
 import { tableFromIcons } from './table-from-icons';
+import { wholeDpad } from './whole-dpad';
 import type { GlyphPack } from '../../types/glyph-pack';
 import type { IconKeyTable } from './built-in-packs.type';
 
@@ -12,7 +13,7 @@ const snesPack = (): GlyphPack => {
   }
   return {
     id: 'snes', name: 'Console', builtIn: true,
-    glyphs: tableFromIcons(icons), fallbackPack: GENERIC_PACK_ID,
+    glyphs: tableFromIcons(icons), ...wholeDpad('snes'), fallbackPack: GENERIC_PACK_ID,
   };
 };
 

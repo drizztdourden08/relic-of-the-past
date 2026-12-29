@@ -3,11 +3,12 @@ import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { hudDataScope } from '@rotp/hud';
 import { getSpritesBase } from '@rotp/game-data';
+import { useSampleMap } from '@app/game/map-view';
 import { buildSlotContent } from '@app/hud/slot-content';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { samplePadOf } from './sample-pads';
 import { SAMPLE_COUNTDOWN, sampleSlotAssignments, sampleSlots, sampleVitals } from './sample-state';
-import { HEALTH_PER_HEART } from './sample-state.constants';
+import { HEALTH_PER_HEART, MINIMAP_OF_THE_HUD } from './sample-state.constants';
 import type { EditorSampleState, SampleStateArgs } from './sample-state.type';
 
 const useSampleState = (args: SampleStateArgs): EditorSampleState => {
@@ -15,6 +16,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
   const { packId, packs, slots: schemeSlots, preview } = args;
   const { view, sample, mail, extraArmorPct, values, controller } = preview;
   const { heartMode, showMaxInYellow, countdownStyle } = useHudSettingsStore();
+  const maps = useSampleMap();
 
   return useMemo(() => {
     const { counters, items, bottles, swordTier, isEmptyHanded } = sample;
@@ -43,13 +45,15 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
         slots: content.slots,
         glyph: content.glyph,
         controller: content.controller,
+        controls: content.controls,
+        dpad: content.dpad,
         countdown: {
-          variant: countdownStyle,
-          total: SAMPLE_COUNTDOWN.total,
-          remaining: SAMPLE_COUNTDOWN.remaining,
+          variant: countdownStyle, total: SAMPLE_COUNTDOWN.total, remaining: SAMPLE_COUNTDOWN.remaining,
           fractionLeft: SAMPLE_COUNTDOWN.fractionLeft,
         },
+        map: { around: maps?.around ?? null, floor: maps?.page.view ?? null },
       },
+      mapPage: maps?.page ?? null,
       filledSlots: content.filledSlots,
       controls: content.controls,
       hearts: Math.floor(counters.healthCapacity / HEALTH_PER_HEART),
@@ -57,6 +61,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
         ...hudDataScope(vitals, slots.length, {
           active: true, seconds: SAMPLE_COUNTDOWN.remaining, frames: SAMPLE_COUNTDOWN.frames,
         }),
+        minimap: MINIMAP_OF_THE_HUD,
         ...content.scope,
         ...values,
       },
@@ -64,7 +69,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
       spritesBase: getSpritesBase(),
     };
   }, [
-    controller, countdownStyle, extraArmorPct, heartMode, mail, packId, packs, sample, schemeSlots, showMaxInYellow, t,
+    controller, countdownStyle, extraArmorPct, heartMode, mail, maps, packId, packs, sample, schemeSlots, showMaxInYellow, t,
     values, view,
   ]);
 };

@@ -6665,9 +6665,10 @@ void Module07_00_PlayerControl() {  // 8288de
       main_module_index = 14;
       return;
     } else if (DidPressButtonForMap()) {  // x
-      if ((uint8)cur_palace_index_x2 != 0xff && (uint8)dungeon_room_index) {
+      int map_submodule = GameHook_DungeonMapSubmodule((uint8)cur_palace_index_x2 != 0xff && (uint8)dungeon_room_index);
+      if (map_submodule) {
         overworld_map_state = 0;
-        submodule_index = 3;
+        submodule_index = map_submodule;
         saved_module_for_menu = main_module_index;
         main_module_index = 14;
         return;

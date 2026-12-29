@@ -224,5 +224,15 @@
   "bug-fix": "bug, erreur, corriger, correctif, bug fix {origin} {id}",
   "setting.miscBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, misc bug fixes all bundle",
   "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle",
+  "setting.hudMaps": "carte, plan, Minimap, map dungeon world screen original",
+  "setting.minimap": "carte, plan, Minimap, map corner radar",
+  "setting.minimapShape": "carte, plan, Minimap, map round square shape",
+  "setting.minimapCorner": "carte, plan, Minimap, map corner place position",
+  "setting.minimapSize": "carte, plan, Minimap, map size large small",
+  "setting.minimapZoom": "carte, plan, Minimap, map zoom near far room",
+  "setting.minimapStrength": "carte, plan, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "carte, plan, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "carte, plan, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "boutons, taille, grand, petit, button size scale",
   "setting.groveGames": "clairière, bosquet, jeux, mini-jeu, ballon, pots, garçon à la flûte, père, brute, ami, rubis, nouveau, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
 }

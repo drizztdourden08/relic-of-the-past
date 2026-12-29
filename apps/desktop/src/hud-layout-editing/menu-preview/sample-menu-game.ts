@@ -1,10 +1,13 @@
 /* @layer renderer-components @kind logic */
 import { getItem, spriteFilename } from '@rotp/game-data';
 import type { ModernSlot } from '@rotp/game-data';
+import type { HudControllerKind } from '@rotp/hud';
 import type { MenuGame } from '@app/hud/menu-data';
+import { freeTriggers } from '@app/input/menu-presses';
 import { INITIAL_GAME_UI_STATE } from '@app/stores/game-ui-store/game-ui-store.constants';
 import { DUNGEON_RECORDS } from '@app/views/EnhancedPauseView/EnhancedPauseView.constants';
 import type { EditorPreview } from '../preview';
+import { padCore } from '../sample-pads';
 import { sampleSlotAssignments } from '../sample-state';
 import {
   EVERYTHING_WORN, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, SAMPLE_ACQUIRED, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE,
@@ -14,8 +17,13 @@ import {
 const dungeonItemsOf = (owned: boolean): MenuGame['dungeonItems'] =>
   DUNGEON_RECORDS.map((id) => ({ sprite: spriteFilename(getItem(id).spriteId) ?? '', owned }));
 
+const freeOn = (kind: HudControllerKind, slots: readonly ModernSlot[]): MenuGame['freeTriggers'] => {
+  const core = padCore(kind, null);
+  return core ? freeTriggers({ bindings: { core, slots: [...slots] }, scheme: { assignments: {} }, others: [] }, kind) : [];
+};
+
 const sampleMenuGame = (
-  { sample, mail }: Pick<EditorPreview, 'mail' | 'sample'>, slots: readonly ModernSlot[],
+  { sample, mail }: Pick<EditorPreview, 'mail' | 'sample'>, slots: readonly ModernSlot[], kind: HudControllerKind,
 ): MenuGame => {
   const { counters, items, bottles, swordTier, isEmptyHanded } = sample;
   const worn = isEmptyHanded ? NOTHING_WORN : EVERYTHING_WORN;
@@ -36,6 +44,7 @@ const sampleMenuGame = (
     assignments: sampleSlotAssignments(slots, isEmptyHanded),
     slots,
     sideSlots: slots.filter(({ position }) => position && SIDE_POSITIONS.includes(position)).map(({ index }) => index),
+    freeTriggers: freeOn(kind, slots),
     dungeonItems: dungeonItemsOf(!isEmptyHanded),
     prizesShuffled: false,
     isTrueQuarter: false,

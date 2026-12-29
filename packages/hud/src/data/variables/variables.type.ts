@@ -43,6 +43,16 @@ interface HudSlotSource {
   filled: boolean;
 }
 
+interface HudMapSource {
+  shown: number;
+  corner: number;
+  shape: number;
+  size: number;
+  reach: number;
+  strength: number;
+  hasName: boolean;
+}
+
 interface HudOwnedSource {
   items: readonly number[];
   bottles: readonly number[];
@@ -53,5 +63,5 @@ interface HudOwnedSource {
 }
 
 export type {
-  HudCountdownSource, HudMenuNames, HudOwnedSource, HudScopeExtra, HudSlotSource, HudVariableDef, HudVitalsSource,
+  HudCountdownSource, HudMapSource, HudMenuNames, HudOwnedSource, HudScopeExtra, HudSlotSource, HudVariableDef, HudVitalsSource,
 };

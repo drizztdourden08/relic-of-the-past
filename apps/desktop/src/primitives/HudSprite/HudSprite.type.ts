@@ -9,6 +9,7 @@ interface HudSpriteProps {
   silhouette?: boolean;
   silhouetteTone?: SilhouetteTone;
   scale: number;
+  smooth?: boolean;
 }
 
 export type { HudSpriteProps, SilhouetteTone };

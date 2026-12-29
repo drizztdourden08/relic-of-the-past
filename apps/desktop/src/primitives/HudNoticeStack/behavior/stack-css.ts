@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind logic */
+import { resolveValue } from '@rotp/hud';
 import { ANCHOR_SIDES, DEFAULT_NOTICE_GAP, DEFAULT_NOTICE_INSET, SIDE_ALIGN } from '../HudNoticeStack.constants';
 import type { CSSProperties } from 'react';
 import type { HudNoticePlace } from '@rotp/hud';
@@ -11,8 +12,8 @@ const acrossCss = (side: NoticeAnchorSides['side'], inset: number): CSSPropertie
 
 const stackCss = (place: HudNoticePlace, scale: number): CSSProperties => {
   const { edge, side } = ANCHOR_SIDES[place.anchor];
-  const across = (place.insetX ?? DEFAULT_NOTICE_INSET) * scale;
-  const down = (place.insetY ?? DEFAULT_NOTICE_INSET) * scale;
+  const across = resolveValue(place.insetX ?? DEFAULT_NOTICE_INSET, {}) * scale;
+  const down = resolveValue(place.insetY ?? DEFAULT_NOTICE_INSET, {}) * scale;
   return {
     position: 'absolute',
     display: 'flex',

@@ -18,6 +18,10 @@ interface HudControlsSpec {
   dpadGround?: HudNode;
   box?: Value;
   step?: Value;
+  rowStep?: Value;
+  dpadStep?: Value;
+  roomWidth?: Value;
+  roomHeight?: Value;
   gap?: Value;
   rowGap?: Value;
   perRow?: Value;
@@ -25,15 +29,19 @@ interface HudControlsSpec {
   align?: 'start' | 'center' | 'end';
   hide?: HudControlsHide;
   only?: string[];
+  roomy?: boolean;
 }
 
-interface HudControlSpot { at: string; x: number; y: number; size?: number }
+interface HudControlSpot { at: string; x: number; y: number; size?: number; way?: readonly number[] }
 
 interface HudControllerMap {
   id: string;
+  top?: { left: readonly string[]; right: readonly string[] };
   face: readonly HudControlSpot[];
   dpad: readonly HudControlSpot[];
   more: readonly string[];
+  roomy?: { face: readonly HudControlSpot[] };
+  fill?: Readonly<Partial<Record<string, number>>>;
   keys?: readonly (readonly string[])[];
   pitch?: number;
 }

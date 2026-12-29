@@ -51,6 +51,16 @@ const ACTION_TABLE: HudActionTable = {
       },
     },
   },
+  'step-choice': {
+    label: { key: 'hud:schema.action.step-choice' }, note: { key: 'hud:schema.action.step-choice.note' },
+    fields: {
+      choice: { type: 'menu-choice', group: 'buttons', required: true, label: { key: 'hud:schema.action.choice' } },
+      to: {
+        type: 'value', group: 'buttons', label: { key: 'hud:schema.action.choice-to' },
+        note: { key: 'hud:schema.action.choice-to.note' },
+      },
+    },
+  },
   'open-panel': {
     label: { key: 'hud:schema.action.open-panel' }, note: { key: 'hud:schema.action.open-panel.note' },
     fields: { panel: { type: 'panel', group: 'buttons', required: true, label: { key: 'hud:schema.action.panel' } } },
@@ -70,6 +80,27 @@ const ACTION_TABLE: HudActionTable = {
     },
   },
   choose: { label: { key: 'hud:schema.action.choose' }, note: { key: 'hud:schema.action.choose.note' }, fields: {} },
+  turn: {
+    label: { key: 'hud:schema.action.turn' }, note: { key: 'hud:schema.action.turn.note' },
+    fields: {
+      by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
+    },
+  },
+  'step-floor': {
+    label: { key: 'hud:schema.action.step-floor' },
+    fields: {
+      by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
+    },
+  },
+  'show-floor': {
+    label: { key: 'hud:schema.action.show-floor' }, note: { key: 'hud:schema.action.show-floor.note' }, fields: {},
+  },
+  'step-zoom': {
+    label: { key: 'hud:schema.action.step-zoom' }, note: { key: 'hud:schema.action.step-zoom.note' },
+    fields: {
+      by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
+    },
+  },
   save: {
     label: { key: 'hud:schema.action.save' },
     fields: { close: { type: 'flag', group: 'buttons', label: { key: 'hud:schema.action.save-close' } } },

@@ -41,6 +41,7 @@ interface HudHeroSpec {
   place: 'here' | 'in-game';
   zoom: Value;
   facing?: 'down' | 'up' | 'left' | 'right';
+  turn?: Value;
   poses?: HudHeroPoseRule[];
 }
 

@@ -8,7 +8,7 @@ const SWITCH_FILES: Record<string, string> = {
   'switch-gl': 'switch_button_gl', 'switch-gr': 'switch_button_gr',
   'switch-ls': 'switch_stick_l_press', 'switch-rs': 'switch_stick_r_press',
   'switch-dup': 'switch_dpad_up', 'switch-ddown': 'switch_dpad_down',
-  'switch-dleft': 'switch_dpad_left', 'switch-dright': 'switch_dpad_right',
+  'switch-dleft': 'switch_dpad_left', 'switch-dright': 'switch_dpad_right', 'switch-dpad': 'switch_dpad',
   'switch-stick-l': 'switch_stick_l', 'switch-stick-r': 'switch_stick_r',
 };
 
@@ -20,7 +20,7 @@ const XBOX_FILES: Record<string, string> = {
   'xbox-menu': 'xbox_button_menu', 'xbox-view': 'xbox_button_view',
   'xbox-share': 'xbox_button_share', 'xbox-guide': 'xbox_guide', 'xbox-home': 'xbox_guide',
   'xbox-dup': 'xbox_dpad_up', 'xbox-ddown': 'xbox_dpad_down',
-  'xbox-dleft': 'xbox_dpad_left', 'xbox-dright': 'xbox_dpad_right',
+  'xbox-dleft': 'xbox_dpad_left', 'xbox-dright': 'xbox_dpad_right', 'xbox-dpad': 'xbox_dpad',
   'xbox-stick-l': 'xbox_stick_l', 'xbox-stick-r': 'xbox_stick_r',
 };
 
@@ -33,7 +33,7 @@ const PLAYSTATION_FILES: Record<string, string> = {
   'ps-options': 'playstation5_button_options', 'ps-create': 'playstation5_button_create',
   'ps-share': 'playstation5_button_create',
   'ps-dup': 'playstation_dpad_up', 'ps-ddown': 'playstation_dpad_down',
-  'ps-dleft': 'playstation_dpad_left', 'ps-dright': 'playstation_dpad_right',
+  'ps-dleft': 'playstation_dpad_left', 'ps-dright': 'playstation_dpad_right', 'ps-dpad': 'playstation_dpad',
   'ps-stick-l': 'playstation_stick_l', 'ps-stick-r': 'playstation_stick_r',
 };
 
@@ -43,12 +43,13 @@ const GC_FILES: Record<string, string> = {
   'gc-start': 'gc_button_start', 'gc-chat': 'gc_button_chat', 'gc-home': 'gc_button_home',
   'gc-capture': 'gc_button_capture',
   'gc-dup': 'gc_dpad_up', 'gc-ddown': 'gc_dpad_down',
-  'gc-dleft': 'gc_dpad_left', 'gc-dright': 'gc_dpad_right',
+  'gc-dleft': 'gc_dpad_left', 'gc-dright': 'gc_dpad_right', 'gc-dpad': 'gc_dpad',
   'gc-stick-l': 'gc_stick_l', 'gc-stick-c': 'gc_stick_c',
 };
 
 const GENERIC_FILES: Record<string, string> = {
   'generic-btn': 'generic_button', 'generic-btn-circle': 'generic_button_circle',
+  'generic-btn-circle-fill': 'generic_button_circle_fill',
   'generic-btn-square': 'generic_button_square',
   'generic-trigger-a': 'generic_button_trigger_a', 'generic-trigger-b': 'generic_button_trigger_b',
   'generic-trigger-a-fill': 'generic_button_trigger_a_fill',
@@ -60,7 +61,7 @@ const GENERIC_FILES: Record<string, string> = {
   'generic-stick': 'generic_stick', 'generic-stick-press': 'generic_stick_press',
   'generic-stick-up': 'generic_stick_up', 'generic-stick-down': 'generic_stick_down',
   'generic-stick-left': 'generic_stick_left', 'generic-stick-right': 'generic_stick_right',
-  'generic-joystick': 'generic_joystick',
+  'generic-joystick': 'generic_joystick', 'generic-dpad': 'generic_dpad',
 };
 
 const SNES_FILES: Record<string, string> = {
@@ -68,7 +69,7 @@ const SNES_FILES: Record<string, string> = {
   'snes-l': 'snes_l', 'snes-r': 'snes_r',
   'snes-start': 'snes_start', 'snes-select': 'snes_select',
   'snes-dup': 'snes_dpad_up', 'snes-ddown': 'snes_dpad_down',
-  'snes-dleft': 'snes_dpad_left', 'snes-dright': 'snes_dpad_right',
+  'snes-dleft': 'snes_dpad_left', 'snes-dright': 'snes_dpad_right', 'snes-dpad': 'snes_dpad',
 };
 
 export { GC_FILES, GENERIC_FILES, PLAYSTATION_FILES, SNES_FILES, SWITCH_FILES, XBOX_FILES };

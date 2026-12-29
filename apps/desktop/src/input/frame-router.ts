@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import { computeBitmask, buildInputSample, edgeBaseline, heldBackMask, heldBackPresses, schemeRuntime, menuEdges, menuShadowedSlots, readFunctionMask, remapForScheme, KEEP_EQUIPPED_ITEM, NEUTRAL_MASK, NO_FUNCTIONS, NO_SHADOW, NO_SLOTS } from '@rotp/input-mapping';
+import { guardChord } from './chord-guard';
 import { functionBindings } from './function-bindings';
 import { ownsHudItem } from './item-ownership';
 import { itemPressMask } from './item-press';
@@ -36,7 +37,7 @@ const routeToMenu = (m: InputManager, runtime: SchemeRuntime): void => {
 
 const playPresses = (m: InputManager, bindings: ModernBindings): FunctionMask => {
   const sample = sampleOf(m);
-  const pressed = heldBackPresses(readFunctionMask(sample, bindings));
+  const pressed = guardChord(heldBackPresses(readFunctionMask(sample, bindings)), bindings);
   const others = functionBindings(m.getFunctionMappings());
   const play = routeQuickMenu({ sample, bindings, scheme: schemeRuntime.assignments, others });
   if (play === 'free') return pressed;
