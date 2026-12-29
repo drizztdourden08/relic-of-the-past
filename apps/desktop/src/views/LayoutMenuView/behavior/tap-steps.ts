@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind logic */
 import type { HudTouchTarget } from '@rotp/hud';
-import type { MenuEventOf } from '../../LayoutMenuView.type';
+import type { MenuEventOf } from '../LayoutMenuView.type';
 import { ACTS_AT_ONCE, ACTS_WHEN_HELD } from './menu-touch.constants';
 import { touchEvents } from './touch-events';
 

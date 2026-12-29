@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { menuShowsSnapshot } from './behavior/menu-shows-snapshot';
-import { useCoversTouch } from './behavior/touch/useCoversTouch';
+import { useCoversTouch } from './behavior/useCoversTouch';
 import { useGameSnapshot } from './behavior/useGameSnapshot';
 import { useMenuFade } from './behavior/useMenuFade';
 import { useMenuHero } from './behavior/useMenuHero';

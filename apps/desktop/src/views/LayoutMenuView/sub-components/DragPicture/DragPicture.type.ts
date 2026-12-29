@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { ReactNode } from 'react';
 import type { PlacedNode } from '@rotp/hud';
-import type { MenuDrag } from '../../behavior/touch/menu-touch.type';
+import type { MenuDrag } from '../../behavior/menu-touch.type';
 
 interface DragPictureProps {
   drag: MenuDrag | null;

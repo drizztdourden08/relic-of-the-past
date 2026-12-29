@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import { menuScope, resolvePress } from '@rotp/hud';
 import type { HudAction, HudMenuState } from '@rotp/hud';
-import type { MenuEventOf } from '../../LayoutMenuView.type';
+import type { MenuEventOf } from '../LayoutMenuView.type';
 import { PICKS_UP } from './menu-touch.constants';
 
 const touchEvents = {

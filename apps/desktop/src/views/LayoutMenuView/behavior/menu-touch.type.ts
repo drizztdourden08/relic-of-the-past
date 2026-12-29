@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { HTMLAttributes, RefObject } from 'react';
 import type { HudMenu, HudTouchSpot, HudTouchTarget, PlacedNode } from '@rotp/hud';
-import type { MenuEngine } from '../../LayoutMenuView.type';
+import type { MenuEngine } from '../LayoutMenuView.type';
 
 interface Spot { x: number; y: number }
 

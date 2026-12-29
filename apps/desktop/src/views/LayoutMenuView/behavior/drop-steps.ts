@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind logic */
 import type { HudTouchTarget } from '@rotp/hud';
-import type { MenuEventOf } from '../../LayoutMenuView.type';
+import type { MenuEventOf } from '../LayoutMenuView.type';
 import { touchEvents } from './touch-events';
 
 const dropSteps = (from: string, target: HudTouchTarget | null): MenuEventOf[] => {

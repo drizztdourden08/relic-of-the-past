@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 import { onTouchButtons, withPalette } from '@rotp/hud';
 import { usePadBindings } from '@app/hud/touch-pad-place';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
-import type { HudDrawing, HudViewport } from '../../../HudLayoutView/HudLayoutView.type';
-import { useFilledSlots } from '../../../HudLayoutView/behavior/useFilledSlots';
-import { usePadPlace } from '../../../HudLayoutView/behavior/usePadPlace';
-import { usePlacedLayout } from '../../../HudLayoutView/behavior/usePlacedLayout';
+import type { HudDrawing, HudViewport } from '../../HudLayoutView/HudLayoutView.type';
+import { useFilledSlots } from '../../HudLayoutView/behavior/useFilledSlots';
+import { usePadPlace } from '../../HudLayoutView/behavior/usePadPlace';
+import { usePlacedLayout } from '../../HudLayoutView/behavior/usePlacedLayout';
 import { NO_SLOTS, NO_TARGETS } from './menu-touch.constants';
 import type { TouchTargetSet } from './menu-touch.type';
 
