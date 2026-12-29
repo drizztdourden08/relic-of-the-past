@@ -5,6 +5,8 @@
 // Single buffer containing all state needed for the React UI overlay.
 // Polled every frame from JS via requestAnimationFrame.
 
+enum { kLinkStateBit_Holding = 0x80 };
+
 static uint8 g_ui_state_buf[256];
 
 // Overlay mode bitmask: controls native rendering suppression (future use)
@@ -166,6 +168,7 @@ int WasmGetGameUIState(void) {
   // ─── Byte 134: 1 while the wallet grows by upgrades (a Custom wallet ladder) ───
   b[134] = GameHook_WalletUpgrades() ? 1 : 0;
   b[135] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
+  b[136] = (link_state_bits & kLinkStateBit_Holding) ? 1 : 0;
 
   return (int)g_ui_state_buf;
 }

@@ -5971,12 +5971,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:text.notice-detail.note': Record<never, never>;
     'hud:text.button.note': Record<never, never>;
     'hud:text.sort-name.note': Record<never, never>;
+    'hud:text.sort-of-list.note': { name: string | number };
     'hud:variable.acquired.note': Record<never, never>;
     'hud:variable.name-order.note': Record<never, never>;
     'hud:variable.group-order.note': Record<never, never>;
     'hud:variable.custom-order.note': Record<never, never>;
     'hud:variable.carrying.note': Record<never, never>;
     'hud:variable.takes-button.note': Record<never, never>;
+    'hud:variable.by-touch.note': Record<never, never>;
     'hud:variable.action-slot.note': Record<never, never>;
     'hud:variable.cancel-slot.note': Record<never, never>;
     'hud:variable.slot-side.note': Record<never, never>;
@@ -5989,6 +5991,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.pressed-slot.note': Record<never, never>;
     'hud:variable.pressed.note': Record<never, never>;
     'hud:variable.wallet-upgrades.note': Record<never, never>;
+    'hud:variable.holding.note': Record<never, never>;
     'hud:variable.versions.note': Record<never, never>;
     'hud:variable.panels-open.note': Record<never, never>;
     'hud:variable.panel-focus.note': Record<never, never>;

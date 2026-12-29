@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "El botón de objeto recién pulsado en el menú, 0 si ninguno.",
   "variable.pressed.note": "1 justo después de pulsar este botón en el menú.",
   "variable.wallet-upgrades.note": "1 si esta partida tiene mejoras de cartera.",
+  "variable.holding.note": "1 mientras Link sostiene algo sobre la cabeza. El botón de acción lo lanza entonces.",
   "variable.versions.note": "Cuántas versiones de esto tiene el jugador.",
   "variable.panels-open.note": "Cuántos paneles abrió un botón.",
   "variable.panel-focus.note": "Dentro de un panel: 1 mientras el cursor está en él. Fuera: 1 mientras está en algún panel.",

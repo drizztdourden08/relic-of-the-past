@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "O botão de item que acabou de ser apertado no menu, 0 se nenhum.",
   "variable.pressed.note": "1 logo depois que este botão foi apertado no menu.",
   "variable.wallet-upgrades.note": "1 quando este jogo tem melhorias de carteira.",
+  "variable.holding.note": "1 enquanto Link segura algo sobre a cabeça. O botão de ação então joga isso.",
   "variable.versions.note": "Quantas versões disto o jogador tem.",
   "variable.panels-open.note": "Quantos painéis um botão abriu.",
   "variable.panel-focus.note": "Dentro de um painel: 1 enquanto o cursor está nele. Fora: 1 enquanto está em algum painel.",

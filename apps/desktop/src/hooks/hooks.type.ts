@@ -14,6 +14,7 @@ interface HudData {
   items: number[];
   maxRupees: number;
   walletUpgrades: boolean;
+  holding: boolean;
   maxBombs: number;
   maxArrows: number;
 }

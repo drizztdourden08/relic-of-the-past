@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "メニューで押したばかりのアイテムボタンです。なければ 0 です。",
   "variable.pressed.note": "メニューでこのボタンを押した直後は 1 です。",
   "variable.wallet-upgrades.note": "サイフの強化があるゲームなら 1 です。",
+  "variable.holding.note": "リンクが何かを頭の上に持っている間 1。そのとき行動ボタンで投げます。",
   "variable.versions.note": "プレイヤーが持っている種類の数です。",
   "variable.panels-open.note": "ボタンで開いたパネルの数です。",
   "variable.panel-focus.note": "パネル内：カーソルがそこにある間は1。それ以外：カーソルがどれかのパネルにある間は1。",

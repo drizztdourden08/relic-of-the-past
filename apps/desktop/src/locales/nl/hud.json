@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "De voorwerpknop die net in het menu is ingedrukt, 0 voor geen.",
   "variable.pressed.note": "1 direct nadat deze knop in het menu is ingedrukt.",
   "variable.wallet-upgrades.note": "1 als dit spel grotere portemonnees heeft.",
+  "variable.holding.note": "1 zolang Link iets boven zijn hoofd houdt. De actieknop gooit het dan.",
   "variable.versions.note": "Hoeveel versies hiervan de speler heeft.",
   "variable.panels-open.note": "Hoeveel panelen een knop opende.",
   "variable.panel-focus.note": "In een paneel: 1 zolang de cursor erin staat. Elders: 1 zolang hij in een paneel staat.",

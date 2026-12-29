@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "Föremålsknappen som just trycktes i menyn, 0 för ingen.",
   "variable.pressed.note": "1 precis efter att knappen tryckts i menyn.",
   "variable.wallet-upgrades.note": "1 när spelet har större plånböcker.",
+  "variable.holding.note": "1 medan Link håller något över huvudet. Aktionsknappen kastar det då.",
   "variable.versions.note": "Hur många versioner av detta spelaren har.",
   "variable.panels-open.note": "Hur många paneler en knapp har öppnat.",
   "variable.panel-focus.note": "I en panel: 1 medan markören är där. Annars: 1 medan den är i någon panel.",

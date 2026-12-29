@@ -14,7 +14,7 @@ const HUD_FIELDS = [
   'healthCurrent', 'healthCapacity', 'magicPower', 'halfMagic', 'magicLevel', 'rupees', 'rupeeTarget', 'bombs',
   'arrows', 'keys',
   'equippedY', 'equippedX', 'equippedL', 'equippedR', 'heartsFiller', 'magicFiller', 'bombFiller', 'arrowFiller',
-  'maxRupees', 'walletUpgrades', 'maxBombs', 'maxArrows',
+  'maxRupees', 'walletUpgrades', 'holding', 'maxBombs', 'maxArrows',
 ] as const satisfies readonly (keyof HUDState)[];
 
 const EQUIPMENT_FIELDS = [

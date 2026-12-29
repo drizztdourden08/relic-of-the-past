@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "Przycisk przedmiotu wciśnięty przed chwilą w menu, 0 gdy żaden.",
   "variable.pressed.note": "1 tuż po wciśnięciu tego przycisku w menu.",
   "variable.wallet-upgrades.note": "1, gdy w tej grze są ulepszenia sakiewki.",
+  "variable.holding.note": "1, gdy Link trzyma coś nad głową. Przycisk akcji wtedy to rzuca.",
   "variable.versions.note": "Ile wersji tej rzeczy ma gracz.",
   "variable.panels-open.note": "Ile paneli otworzył przycisk.",
   "variable.panel-focus.note": "W panelu: 1, gdy jest w nim kursor. Gdzie indziej: 1, gdy kursor jest w dowolnym panelu.",

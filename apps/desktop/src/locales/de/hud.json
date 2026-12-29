@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "Die Item-Taste, die im Menü gerade gedrückt wurde, 0 für keine.",
   "variable.pressed.note": "1 direkt nachdem diese Taste im Menü gedrückt wurde.",
   "variable.wallet-upgrades.note": "1, wenn es in diesem Spiel größere Börsen gibt.",
+  "variable.holding.note": "1, solange Link etwas über dem Kopf hält. Die Aktionstaste wirft es dann.",
   "variable.versions.note": "Wie viele Varianten davon der Spieler hat.",
   "variable.panels-open.note": "Wie viele Fenster eine Taste geöffnet hat.",
   "variable.panel-focus.note": "In einem Fenster: 1, solange der Cursor darin ist. Sonst: 1, solange er in irgendeinem Fenster ist.",

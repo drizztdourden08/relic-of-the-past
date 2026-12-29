@@ -302,6 +302,7 @@
   "variable.pressed-slot.note": "Le bouton d'objet que l'on vient d'appuyer dans le menu, 0 pour aucun.",
   "variable.pressed.note": "1 juste après un appui sur ce bouton dans le menu.",
   "variable.wallet-upgrades.note": "1 si la bourse peut grandir dans cette partie.",
+  "variable.holding.note": "1 tant que Link porte quelque chose au-dessus de sa tête. Le bouton d'action le lance alors.",
   "variable.versions.note": "Combien de versions de cette chose le joueur possède.",
   "variable.panels-open.note": "Combien de panneaux un bouton a ouverts.",
   "variable.panel-focus.note": "Dans un panneau : 1 tant que le curseur y est. Ailleurs : 1 tant qu'il est dans un panneau.",

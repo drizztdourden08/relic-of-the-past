@@ -35,6 +35,7 @@ interface HUDState {
   arrowFiller: number;
   maxRupees: number;
   walletUpgrades: boolean;
+  holding: boolean;
   maxBombs: number;
   maxArrows: number;
 }

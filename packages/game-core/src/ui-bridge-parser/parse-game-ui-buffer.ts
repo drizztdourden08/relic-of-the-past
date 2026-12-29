@@ -41,6 +41,7 @@ const hudOf = ({ u8, u16 }: UiBufferReader): HUDState => ({
   arrowFiller: u8(O.arrowFiller),
   maxRupees: u16(O.maxRupees),
   walletUpgrades: u8(O.walletUpgrades) === 1,
+  holding: u8(O.holding) === 1,
   maxBombs: u8(O.maxBombs),
   maxArrows: u8(O.maxArrows),
 });

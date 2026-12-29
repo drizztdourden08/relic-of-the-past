@@ -313,7 +313,7 @@
           "box": 11,
           "step": 13,
           "gap": 0,
-          "rowGap": 3,
+          "rowGap": 5,
           "perRow": 4,
           "dpadGround": "@ground",
           "button": "@button"
@@ -322,41 +322,84 @@
     },
     "pad-word": {
       "$comment": "What the action button does. It grows away from the letters in the middle.",
-      "inputs": {"across": {"kind": "setting"}, "at": {"kind": "setting"}},
+      "inputs": {"across": {"kind": "setting"}, "at": {"kind": "setting"}, "room": {"kind": "value", "default": 20}},
       "node": {
         "kind": "element",
-        "id": "pad-word",
+        "id": "pad-word-now",
         "element": {
-          "type": "part",
-          "name": "word",
-          "with": {
-            "align": "@across",
-            "words": {
-              "words": {
-                "en": "Lift",
-                "de": "Heben",
-                "es": "Alzar",
-                "fr": "Lever",
-                "it": "Alza",
-                "ja": "もつ",
-                "nl": "Tillen",
-                "pl": "Unieś",
-                "pt": "Erguer",
-                "sv": "Lyft"
+          "type": "switch",
+          "cases": [
+            {
+              "when": "holding == 1",
+              "node": {
+                "kind": "element",
+                "id": "pad-word-throw",
+                "element": {
+                  "type": "part",
+                  "name": "word",
+                  "with": {
+                    "align": "@across",
+                    "words": {
+                      "words": {
+                        "en": "Throw",
+                        "de": "Werfen",
+                        "es": "Lanzar",
+                        "fr": "Lancer",
+                        "it": "Lancia",
+                        "ja": "なげる",
+                        "nl": "Gooien",
+                        "pl": "Rzuć",
+                        "pt": "Jogar",
+                        "sv": "Kasta"
+                      }
+                    }
+                  }
+                },
+                "scale": 0.42,
+                "max": {"w": "@room"},
+                "margin": "@at",
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "@across",
+                "alignSelf": "center"
               }
             }
+          ],
+          "otherwise": {
+            "kind": "element",
+            "id": "pad-word",
+            "element": {
+              "type": "part",
+              "name": "word",
+              "with": {
+                "align": "@across",
+                "words": {
+                  "words": {
+                    "en": "Lift",
+                    "de": "Heben",
+                    "es": "Alzar",
+                    "fr": "Lever",
+                    "it": "Alza",
+                    "ja": "もつ",
+                    "nl": "Tillen",
+                    "pl": "Unieś",
+                    "pt": "Erguer",
+                    "sv": "Lyft"
+                  }
+                }
+              }
+            },
+            "scale": 0.42,
+            "max": {"w": "@room"},
+            "margin": "@at",
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "@across",
+            "alignSelf": "center"
           }
-        },
-        "scale": 0.42,
-        "max": {"w": 20},
-        "margin": "@at",
-        "place": {"column": 1, "row": 1},
-        "justifySelf": "@across",
-        "alignSelf": "center"
+        }
       }
     },
     "pad-button": {
-      "$comment": "One button: its item, and its letter small towards the middle of the group. Where the buttons do not stand around a middle the letter is at the corner of the item.",
+      "$comment": "One button: its item, and its letter small towards the middle of the group. Where the buttons do not stand around a middle the letter is on the left of the item.",
       "node": {
         "kind": "container",
         "id": "pad-button",
@@ -389,6 +432,18 @@
                     "id": "pad-letter-none",
                     "element": {"type": "spacer"},
                     "place": {"column": 1, "row": 1}
+                  }
+                },
+                {
+                  "when": "cross == 0 and action == 1",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-letter-word",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 6, "at": {"left": 4, "top": -2.5}}
+                    }
                   }
                 },
                 {
@@ -446,7 +501,7 @@
                 "element": {
                   "type": "part",
                   "name": "pad-letter",
-                  "with": {"size": 6, "at": {"left": -2.5, "top": -1.5}}
+                  "with": {"size": 6, "at": {"left": -5.4, "top": 2.5}}
                 }
               }
             }
@@ -480,6 +535,18 @@
                     "kind": "element",
                     "id": "pad-word-right",
                     "element": {"type": "part", "name": "pad-word", "with": {"across": "start", "at": {"left": 2}}}
+                  }
+                },
+                {
+                  "when": "cross == 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-word-between",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-word",
+                      "with": {"across": "end", "at": {"top": 4.5, "right": 0.5}, "room": 17}
+                    }
                   }
                 }
               ],
@@ -611,6 +678,18 @@
                   }
                 },
                 {
+                  "when": "cross == 0 and action == 1",
+                  "node": {
+                    "kind": "element",
+                    "id": "lit-letter-word",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 6, "at": {"left": 4, "top": -2.5}}
+                    }
+                  }
+                },
+                {
                   "when": "cross == 0",
                   "node": {
                     "kind": "element",
@@ -618,7 +697,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 6, "at": {"left": -2.5, "top": -1.5}}
+                      "with": {"size": 6, "at": {"left": -5.4, "top": 2.5}}
                     }
                   }
                 },
@@ -674,7 +753,7 @@
       }
     },
     "thing": {
-      "$comment": "One place in the dock: an item, a bottle or a piece of gear. The letter of its button stands at its corner, and a small diamond says that there is more than one version of it.",
+      "$comment": "One place in the dock: an item, a bottle or a piece of gear. The letter of its button stands on its left, and a small diamond says that there is more than one version of it.",
       "inputs": {
         "start": {"kind": "expression", "default": null},
         "moves": {"kind": "expression"},
@@ -851,7 +930,7 @@
                 "id": "badge",
                 "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
                 "size": {"w": {"px": 6}, "h": {"px": 6}},
-                "margin": {"left": -3, "top": -2.6},
+                "margin": {"left": -6, "top": -1},
                 "place": {"column": 1, "row": 1},
                 "visible": {"from": "data", "expr": "slot > 0 and picked == 0 and (carrying == 0 or focused == 0)"},
                 "style": {
@@ -2106,6 +2185,66 @@
                                     "with": {"file": "pause-crystal-empty"}
                                   }
                                 }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "container",
+                  "id": "status-always",
+                  "$comment": "What Link always has on: boots, flippers, Moon Pearl and the magic upgrade. Only what was found.",
+                  "direction": "column",
+                  "gap": {"y": 1},
+                  "align": "start",
+                  "children": [
+                    {
+                      "kind": "container",
+                      "id": "always-top",
+                      "direction": "row",
+                      "gap": {"x": 2},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "always-top-each",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "passives", "only": ["boots", "flippers"]},
+                            "child": {
+                              "kind": "element",
+                              "id": "always-top-thing",
+                              "element": {
+                                "type": "part",
+                                "name": "small-picture",
+                                "with": {"file": {"from": "data", "name": "item.picture"}, "size": 10}
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "container",
+                      "id": "always-bottom",
+                      "direction": "row",
+                      "gap": {"x": 2},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "always-bottom-each",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "passives", "only": ["moon-pearl", "half-magic"]},
+                            "child": {
+                              "kind": "element",
+                              "id": "always-bottom-thing",
+                              "element": {
+                                "type": "part",
+                                "name": "small-picture",
+                                "with": {"file": {"from": "data", "name": "item.picture"}, "size": 10}
                               }
                             }
                           }

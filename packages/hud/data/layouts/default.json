@@ -1742,53 +1742,115 @@
                   },
                   {
                     "kind": "element",
-                    "id": "map-control-word",
+                    "id": "map-control-word-now",
                     "element": {
-                      "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Lift",
-                          "de": "Heben",
-                          "es": "Alzar",
-                          "fr": "Lever",
-                          "it": "Alza",
-                          "ja": "もつ",
-                          "nl": "Tillen",
-                          "pl": "Unieś",
-                          "pt": "Erguer",
-                          "sv": "Lyft"
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "holding == 1",
+                          "node": {
+                            "kind": "element",
+                            "id": "map-control-word-throw",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "words": {
+                                  "en": "Throw",
+                                  "de": "Werfen",
+                                  "es": "Lanzar",
+                                  "fr": "Lancer",
+                                  "it": "Lancia",
+                                  "ja": "なげる",
+                                  "nl": "Gooien",
+                                  "pl": "Rzuć",
+                                  "pt": "Jogar",
+                                  "sv": "Kasta"
+                                }
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "game",
+                                "size": 16
+                              },
+                              "color": "$text",
+                              "align": "center",
+                              "stroke": {
+                                "width": 1,
+                                "color": "#000000"
+                              }
+                            },
+                            "place": {
+                              "column": 1,
+                              "row": 1
+                            },
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "margin": {
+                              "left": 2,
+                              "top": 2
+                            },
+                            "max": {
+                              "w": 14
+                            },
+                            "visible": {
+                              "from": "data",
+                              "expr": "action == 1"
+                            },
+                            "scale": 0.4
+                          }
                         }
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "game",
-                        "size": 16
-                      },
-                      "color": "$text",
-                      "align": "center",
-                      "stroke": {
-                        "width": 1,
-                        "color": "#000000"
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "map-control-word",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Lift",
+                              "de": "Heben",
+                              "es": "Alzar",
+                              "fr": "Lever",
+                              "it": "Alza",
+                              "ja": "もつ",
+                              "nl": "Tillen",
+                              "pl": "Unieś",
+                              "pt": "Erguer",
+                              "sv": "Lyft"
+                            }
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "game",
+                            "size": 16
+                          },
+                          "color": "$text",
+                          "align": "center",
+                          "stroke": {
+                            "width": 1,
+                            "color": "#000000"
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        },
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "margin": {
+                          "left": 2,
+                          "top": 2
+                        },
+                        "max": {
+                          "w": 14
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "action == 1"
+                        },
+                        "scale": 0.4
                       }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "justifySelf": "center",
-                    "alignSelf": "center",
-                    "margin": {
-                      "left": 2,
-                      "top": 2
-                    },
-                    "max": {
-                      "w": 14
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "action == 1"
-                    },
-                    "scale": 0.4
+                    }
                   },
                   {
                     "kind": "element",
@@ -2634,53 +2696,115 @@
                   },
                   {
                     "kind": "element",
-                    "id": "control-word",
+                    "id": "control-word-now",
                     "element": {
-                      "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Lift",
-                          "de": "Heben",
-                          "es": "Alzar",
-                          "fr": "Lever",
-                          "it": "Alza",
-                          "ja": "もつ",
-                          "nl": "Tillen",
-                          "pl": "Unieś",
-                          "pt": "Erguer",
-                          "sv": "Lyft"
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "holding == 1",
+                          "node": {
+                            "kind": "element",
+                            "id": "control-word-throw",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "words": {
+                                  "en": "Throw",
+                                  "de": "Werfen",
+                                  "es": "Lanzar",
+                                  "fr": "Lancer",
+                                  "it": "Lancia",
+                                  "ja": "なげる",
+                                  "nl": "Gooien",
+                                  "pl": "Rzuć",
+                                  "pt": "Jogar",
+                                  "sv": "Kasta"
+                                }
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "game",
+                                "size": 16
+                              },
+                              "color": "$text",
+                              "align": "center",
+                              "stroke": {
+                                "width": 1,
+                                "color": "#000000"
+                              }
+                            },
+                            "place": {
+                              "column": 1,
+                              "row": 1
+                            },
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "margin": {
+                              "left": 2,
+                              "top": 2
+                            },
+                            "max": {
+                              "w": 20
+                            },
+                            "visible": {
+                              "from": "data",
+                              "expr": "action == 1"
+                            },
+                            "scale": 0.4
+                          }
                         }
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "game",
-                        "size": 16
-                      },
-                      "color": "$text",
-                      "align": "center",
-                      "stroke": {
-                        "width": 1,
-                        "color": "#000000"
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "control-word",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Lift",
+                              "de": "Heben",
+                              "es": "Alzar",
+                              "fr": "Lever",
+                              "it": "Alza",
+                              "ja": "もつ",
+                              "nl": "Tillen",
+                              "pl": "Unieś",
+                              "pt": "Erguer",
+                              "sv": "Lyft"
+                            }
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "game",
+                            "size": 16
+                          },
+                          "color": "$text",
+                          "align": "center",
+                          "stroke": {
+                            "width": 1,
+                            "color": "#000000"
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        },
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "margin": {
+                          "left": 2,
+                          "top": 2
+                        },
+                        "max": {
+                          "w": 20
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "action == 1"
+                        },
+                        "scale": 0.4
                       }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "justifySelf": "center",
-                    "alignSelf": "center",
-                    "margin": {
-                      "left": 2,
-                      "top": 2
-                    },
-                    "max": {
-                      "w": 20
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "action == 1"
-                    },
-                    "scale": 0.4
+                    }
                   },
                   {
                     "kind": "element",

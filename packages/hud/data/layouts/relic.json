@@ -447,33 +447,75 @@
               },
               {
                 "kind": "element",
-                "id": "word",
+                "id": "word-now",
                 "element": {
-                  "type": "text",
-                  "value": {
-                    "words": {
-                      "en": "Lift",
-                      "de": "Heben",
-                      "es": "Alzar",
-                      "fr": "Lever",
-                      "it": "Alza",
-                      "ja": "もつ",
-                      "nl": "Tillen",
-                      "pl": "Unieś",
-                      "pt": "Erguer",
-                      "sv": "Lyft"
+                  "type": "switch",
+                  "cases": [
+                    {
+                      "when": "holding == 1",
+                      "node": {
+                        "kind": "element",
+                        "id": "word-throw",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Throw",
+                              "de": "Werfen",
+                              "es": "Lanzar",
+                              "fr": "Lancer",
+                              "it": "Lancia",
+                              "ja": "なげる",
+                              "nl": "Gooien",
+                              "pl": "Rzuć",
+                              "pt": "Jogar",
+                              "sv": "Kasta"
+                            }
+                          },
+                          "face": {"from": "font", "family": "sans", "size": 4.8, "weight": 700},
+                          "color": "$text",
+                          "align": "center",
+                          "stroke": {"width": 0.9, "color": "$edge"}
+                        },
+                        "place": {"column": 1, "row": 1},
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "max": {"w": 17},
+                        "visible": {"from": "data", "expr": "action == 1"}
+                      }
                     }
-                  },
-                  "face": {"from": "font", "family": "sans", "size": 4.8, "weight": 700},
-                  "color": "$text",
-                  "align": "center",
-                  "stroke": {"width": 0.9, "color": "$edge"}
-                },
-                "place": {"column": 1, "row": 1},
-                "justifySelf": "center",
-                "alignSelf": "center",
-                "max": {"w": 17},
-                "visible": {"from": "data", "expr": "action == 1"}
+                  ],
+                  "otherwise": {
+                    "kind": "element",
+                    "id": "word",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "words": {
+                          "en": "Lift",
+                          "de": "Heben",
+                          "es": "Alzar",
+                          "fr": "Lever",
+                          "it": "Alza",
+                          "ja": "もつ",
+                          "nl": "Tillen",
+                          "pl": "Unieś",
+                          "pt": "Erguer",
+                          "sv": "Lyft"
+                        }
+                      },
+                      "face": {"from": "font", "family": "sans", "size": 4.8, "weight": 700},
+                      "color": "$text",
+                      "align": "center",
+                      "stroke": {"width": 0.9, "color": "$edge"}
+                    },
+                    "place": {"column": 1, "row": 1},
+                    "justifySelf": "center",
+                    "alignSelf": "center",
+                    "max": {"w": 17},
+                    "visible": {"from": "data", "expr": "action == 1"}
+                  }
+                }
               },
               {
                 "kind": "element",
@@ -561,33 +603,75 @@
               },
               {
                 "kind": "element",
-                "id": "word",
+                "id": "word-now",
                 "element": {
-                  "type": "text",
-                  "value": {
-                    "words": {
-                      "en": "Lift",
-                      "de": "Heben",
-                      "es": "Alzar",
-                      "fr": "Lever",
-                      "it": "Alza",
-                      "ja": "もつ",
-                      "nl": "Tillen",
-                      "pl": "Unieś",
-                      "pt": "Erguer",
-                      "sv": "Lyft"
+                  "type": "switch",
+                  "cases": [
+                    {
+                      "when": "holding == 1",
+                      "node": {
+                        "kind": "element",
+                        "id": "word-throw",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Throw",
+                              "de": "Werfen",
+                              "es": "Lanzar",
+                              "fr": "Lancer",
+                              "it": "Lancia",
+                              "ja": "なげる",
+                              "nl": "Gooien",
+                              "pl": "Rzuć",
+                              "pt": "Jogar",
+                              "sv": "Kasta"
+                            }
+                          },
+                          "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
+                          "color": "$text",
+                          "align": "center",
+                          "stroke": {"width": 0.9, "color": "$edge"}
+                        },
+                        "place": {"column": 1, "row": 1},
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "max": {"w": 10},
+                        "visible": {"from": "data", "expr": "action == 1"}
+                      }
                     }
-                  },
-                  "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
-                  "color": "$text",
-                  "align": "center",
-                  "stroke": {"width": 0.9, "color": "$edge"}
-                },
-                "place": {"column": 1, "row": 1},
-                "justifySelf": "center",
-                "alignSelf": "center",
-                "max": {"w": 10},
-                "visible": {"from": "data", "expr": "action == 1"}
+                  ],
+                  "otherwise": {
+                    "kind": "element",
+                    "id": "word",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "words": {
+                          "en": "Lift",
+                          "de": "Heben",
+                          "es": "Alzar",
+                          "fr": "Lever",
+                          "it": "Alza",
+                          "ja": "もつ",
+                          "nl": "Tillen",
+                          "pl": "Unieś",
+                          "pt": "Erguer",
+                          "sv": "Lyft"
+                        }
+                      },
+                      "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
+                      "color": "$text",
+                      "align": "center",
+                      "stroke": {"width": 0.9, "color": "$edge"}
+                    },
+                    "place": {"column": 1, "row": 1},
+                    "justifySelf": "center",
+                    "alignSelf": "center",
+                    "max": {"w": 10},
+                    "visible": {"from": "data", "expr": "action == 1"}
+                  }
+                }
               },
               {
                 "kind": "element",
@@ -1319,22 +1403,64 @@
       },
       "node": {
         "kind": "element",
-        "id": "slot-word",
-        "$comment": "The word on the button that does the action.",
+        "id": "slot-word-now",
         "element": {
-          "type": "text",
-          "value": {"words": "@words"},
-          "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
-          "align": "center",
-          "color": "$text",
-          "stroke": {"width": 0.9, "color": "$edge"}
-        },
-        "place": {"column": 1, "row": 1},
-        "justifySelf": "center",
-        "alignSelf": "center",
-        "margin": {"left": 2, "top": 2},
-        "max": {"w": 10},
-        "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
+          "type": "switch",
+          "cases": [
+            {
+              "when": "holding == 1",
+              "node": {
+                "kind": "element",
+                "id": "slot-word-throw",
+                "$comment": "The word on the button that does the action.",
+                "element": {
+                  "type": "text",
+                  "value": {"words": {
+                      "en": "Throw",
+                      "de": "Werfen",
+                      "es": "Lanzar",
+                      "fr": "Lancer",
+                      "it": "Lancia",
+                      "ja": "なげる",
+                      "nl": "Gooien",
+                      "pl": "Rzuć",
+                      "pt": "Jogar",
+                      "sv": "Kasta"
+                    }},
+                  "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
+                  "align": "center",
+                  "color": "$text",
+                  "stroke": {"width": 0.9, "color": "$edge"}
+                },
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "center",
+                "alignSelf": "center",
+                "margin": {"left": 2, "top": 2},
+                "max": {"w": 10},
+                "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
+              }
+            }
+          ],
+          "otherwise": {
+            "kind": "element",
+            "id": "slot-word",
+            "$comment": "The word on the button that does the action.",
+            "element": {
+              "type": "text",
+              "value": {"words": "@words"},
+              "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
+              "align": "center",
+              "color": "$text",
+              "stroke": {"width": 0.9, "color": "$edge"}
+            },
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "center",
+            "alignSelf": "center",
+            "margin": {"left": 2, "top": 2},
+            "max": {"w": 10},
+            "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
+          }
+        }
       }
     }
   },
