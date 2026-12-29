@@ -12,12 +12,24 @@ type ProfileWizardValues = Record<string, unknown> & {
   preset: ProfilePresetId;
   language: string;
   msuPack: string;
+  palace: boolean;
   runTimer: boolean;
   runSaveStates: boolean;
   runLoadPenalty: number;
   runTurbo: boolean;
   runCheats: boolean;
 };
+
+interface PalaceFacts {
+  hasSupplement: boolean;
+  experimental: boolean;
+  preset: ProfilePresetId;
+}
+
+interface PalaceOffer {
+  available: boolean;
+  note: string;
+}
 
 type ProfileWizardApi = WizardApi<ProfileWizardValues>;
 
@@ -58,6 +70,6 @@ interface UseProfileWizardParams extends Pick<ProfileCreateWizardProps, 'readyRo
 }
 
 export type {
-  CreateContext, ProfileCreateWizardProps, ProfileWizardApi, ProfileWizardValues, RomLanguages, StepContext,
+  CreateContext, PalaceFacts, PalaceOffer, ProfileCreateWizardProps, ProfileWizardApi, ProfileWizardValues, RomLanguages, StepContext,
   TextLanguageContext, UpdateValues, UseProfileWizardParams,
 };

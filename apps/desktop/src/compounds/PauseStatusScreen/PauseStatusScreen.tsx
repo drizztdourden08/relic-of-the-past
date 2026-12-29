@@ -11,7 +11,7 @@ import type { PauseStatusScreenProps } from './PauseStatusScreen.type';
 const PauseStatusScreen = (props: PauseStatusScreenProps) => {
   const {
     healthCurrent, healthCapacity, heartMode, armor = 0, heartPieces, magic, halfMagic,
-    pendants, crystals, dungeonItems, labels, cursor, scale, spritesBase, onFocusAction, onConfirm,
+    pendants, crystals, swordParts, dungeonItems, labels, cursor, scale, spritesBase, onFocusAction, onConfirm,
   } = props;
 
   return (
@@ -44,6 +44,7 @@ const PauseStatusScreen = (props: PauseStatusScreenProps) => {
       <StatusIconRows
         pendants={pendants}
         crystals={crystals}
+        swordParts={swordParts}
         dungeonItems={dungeonItems}
         labels={labels.rows}
         scale={scale}

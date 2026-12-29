@@ -5,7 +5,7 @@ import { computeCompletedChecks } from '../completed-checks-core';
 import type { ProgressReaders } from '../completed-checks-core';
 import { outOfBedCheckId } from '../check-facts';
 import { withCollectedChecks } from '../collected-checks';
-import { heapDungeonSave, withDungeonNotices } from '../dungeon-notices';
+import { heapDungeonSave, playMoment, withDungeonNotices } from '../dungeon-notices';
 import type { DungeonSave } from '../dungeon-notices';
 import type { CheckId, ItemId } from '@rotp/game-data';
 import { BED_STATE_RAM, OUT_OF_BED_STATE, SAVE_DUNG_INFO_RAM } from './flag-polling.constants';
@@ -22,8 +22,13 @@ const byteReaders = (heap: Uint8Array, ptrs: { owPtr: number; progPtr: number; e
   };
 };
 
+const isSaveOpen = (roomPtr: number, owPtr: number): boolean => roomPtr !== 0 && roomPtr !== owPtr;
+
 const openDungeonSave = (heap: Uint8Array, roomPtr: number, owPtr: number): DungeonSave | null =>
-  (roomPtr !== 0 && roomPtr !== owPtr ? heapDungeonSave(heap, roomPtr) : null);
+  (isSaveOpen(roomPtr, owPtr) ? heapDungeonSave(heap, roomPtr) : null);
+
+const isSettledPlay = (heap: Uint8Array, roomPtr: number, owPtr: number): boolean =>
+  isSaveOpen(roomPtr, owPtr) && playMoment((address) => itemAt(heap, roomPtr - SAVE_DUNG_INFO_RAM + address)) === 'settled';
 
 const readCompletedChecks = (
   mod: WasmModule, inventory: ReadonlySet<ItemId> | null = null, placement: Placement | null = null,
@@ -50,7 +55,7 @@ const readCompletedChecks = (
     if (id) newCompleted.add(id);
   }
 
-  return withDungeonNotices(withCollectedChecks(newCompleted), {
+  return withDungeonNotices(withCollectedChecks(newCompleted, isSettledPlay(heap, roomPtr, owPtr)), {
     save: openDungeonSave(heap, roomPtr, owPtr),
     layout: placement,
     placement,

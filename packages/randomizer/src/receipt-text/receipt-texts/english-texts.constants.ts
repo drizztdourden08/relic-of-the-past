@@ -18,8 +18,11 @@ const ENGLISH_TEXTS: ReceiptTexts = {
     progressive: ['Your {item} is better than it was.'],
     sentItem: '{item} sent to {player}!',
     sentAlone: 'Sent to {player}!',
-    anotherPlayer: 'another player',
-    anotherSender: 'Another player',
+    hidden: {
+      online: ['Another player turned up your {item} over in their world.'],
+      sentItem: '{item} sent to another player.',
+      sentAlone: 'Sent to another player.',
+    },
   },
   flavours: {
     'small-key': {

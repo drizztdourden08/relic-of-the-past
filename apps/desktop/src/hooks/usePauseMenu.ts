@@ -10,6 +10,7 @@ const usePauseMenu = (scale: number): UsePauseMenuResult => {
   const hud = useGameUIStore((s) => s.hud);
   const saveMenu = useGameUIStore((s) => s.saveMenu);
   const map = useGameUIStore((s) => s.map);
+  const fourSword = useGameUIStore((s) => s.fourSword);
 
   const spritesBase = getSpritesBase();
 
@@ -36,6 +37,7 @@ const usePauseMenu = (scale: number): UsePauseMenuResult => {
     compasses: dungeon.compasses,
     palaceIndex: map.palaceIndex,
     bottles: inventory.bottles,
+    fourSword,
   };
 
   const config: PauseMenuConfig = { scale, spritesBase };

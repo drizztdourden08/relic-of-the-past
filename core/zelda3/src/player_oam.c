@@ -946,6 +946,7 @@ link_state_is_empty:
     }
   }
 continue_after_set:
+  GbaAlttp_LinkPose(&yt, &rt);
   value_computed_for_player_oam = yt;
   if (yt != 5)
     oam_priority_value_2 = oam_priority_value;

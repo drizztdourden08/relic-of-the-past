@@ -67,6 +67,7 @@ import app_ja_settings_picture from '../../src/locales/ja/settings-picture.json'
 import app_ja_settings_startup from '../../src/locales/ja/settings-startup.json';
 import app_ja_settings_window from '../../src/locales/ja/settings-window.json';
 import app_ja_sprite_packs from '../../src/locales/ja/sprite-packs.json';
+import app_ja_stream_views from '../../src/locales/ja/stream-views.json';
 import app_ja_tessera from '../../src/locales/ja/tessera.json';
 import app_ja_tools from '../../src/locales/ja/tools.json';
 import app_ja_updater from '../../src/locales/ja/updater.json';
@@ -162,6 +163,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'settings-startup', kind: 'app', messages: app_ja_settings_startup },
   { locale: 'ja', namespace: 'settings-window', kind: 'app', messages: app_ja_settings_window },
   { locale: 'ja', namespace: 'sprite-packs', kind: 'app', messages: app_ja_sprite_packs },
+  { locale: 'ja', namespace: 'stream-views', kind: 'app', messages: app_ja_stream_views },
   { locale: 'ja', namespace: 'tessera', kind: 'app', messages: app_ja_tessera },
   { locale: 'ja', namespace: 'tools', kind: 'app', messages: app_ja_tools },
   { locale: 'ja', namespace: 'updater', kind: 'app', messages: app_ja_updater },

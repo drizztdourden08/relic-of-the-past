@@ -476,7 +476,7 @@ void Dungeon_LightTorch() {  // 81f3ec
     byte_7E0333 = 0;
     return;
   }
-  uint8 r8 = (uint8)dungeon_room_index == 0 ? 0x80 : 0xc0;
+  uint8 r8 = GbaAlttp_TorchBurnTime((uint8)dungeon_room_index == 0 ? 0x80 : 0xc0);
 
   int i = (byte_7E0333 & 0xf) + (dung_index_of_torches_start >> 1);
   int opos = dung_object_pos_in_objdata[i];

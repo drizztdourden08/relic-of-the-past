@@ -244,6 +244,9 @@ struct Ppu {
   // lock, so they skip the shift. Only read while lockShiftSomeFixed is set, which PpuBeginDrawing clears.
   bool lockShiftSomeFixed;
   uint8_t oamLockFixed[128];
+  // While blendSomeSprites is set, color math reaches only the marked slots. PpuBeginDrawing clears it.
+  bool blendSomeSprites;
+  uint8_t oamBlends[128];
 
   // store 31 extra entries to remove the need for clamp
   uint8_t brightnessMult[32 + 31];

@@ -11,7 +11,8 @@ const PORT_OFFSET = {
   mgbaTracer: 5,
   store: 6,
   storeApi: 7,
-  together: 8,
+  stream: 8,
+  together: 9,
 } as const;
 
 const ARCHIPELAGO_DEFAULT_PORT = 38281;

@@ -6,6 +6,7 @@ import { bakedNamedTexts } from './baked-named-texts';
 import { bakedTexts } from './baked-texts';
 import { compileScreens } from './compile-screens';
 import type { NameBake, NameBakeOptions } from './compile.type';
+import { quarterMagicTexts } from './quarter-magic-texts';
 
 const textOnly = (screens: ScreenPayload | undefined): ScreenPayload | undefined =>
   screens ? { ...screens, tilemapFontData: undefined } : undefined;
@@ -20,7 +21,8 @@ const compileJapaneseSet = (
   set: LanguageSet, bake: NameBake | null = null, names: NameBakeOptions = {},
 ): PackedLangEntry => {
   const texts = bake === null ? bakedTexts(set) : namedTexts(set, bake, names);
-  const packed = buildJapaneseEntry({ code: set.id, texts });
+  const quarterMagic = quarterMagicTexts({ set, packs: names.namePacks ?? [], language: 'ja', metrics: null });
+  const packed = buildJapaneseEntry({ code: set.id, texts, quarterMagic });
   const screens = compileScreens(textOnly(set.screens));
   return { ...packed, base: set.base, ...(screens.length > 0 ? { screens } : {}) };
 };

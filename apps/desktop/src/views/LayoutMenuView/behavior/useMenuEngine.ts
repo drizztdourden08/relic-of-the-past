@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { layoutMenu, menuScope, reduceMenu, resolvePress } from '@rotp/hud';
 import type { HudMenuLayoutInput, HudMenuPress, HudMenuState } from '@rotp/hud';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { NOTHING_DRAWN } from '../LayoutMenuView.constants';
 import type { MenuEngine, MenuEngineInput, MenuEventOf } from '../LayoutMenuView.type';
 import { dropLayoutMenu } from './drop-layout-menu';
@@ -16,7 +17,8 @@ import { performEffect } from './perform-effect';
 const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine => {
   const { game, data } = feed;
   const { words, filledSlots, controls } = ctx;
-  const [state, setState] = useState<HudMenuState>(() => openMenuState(menu, data));
+  const [held, setState] = useState<HudMenuState>(() => openMenuState(menu, data));
+  const state = useFedCoreStore((s) => s.fed?.menu) ?? held;
   const input = useMemo<HudMenuLayoutInput>(
     () => ({ data, size, words, filledSlots, controls }), [controls, data, filledSlots, size, words],
   );

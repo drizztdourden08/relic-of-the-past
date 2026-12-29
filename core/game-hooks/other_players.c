@@ -47,10 +47,12 @@ static void AddSprites(Ppu *ppu, int player, const OwnPlayer *own) {
   for (int i = 0; i < pose->count; i++) {
     const PoseEntry *e = &pose->entries[i];
     int row = (e->attr >> 1) & 7, priority = (e->attr >> 4) & 3;
+    bool blends = row >= 4 && !ppu->blendSomeSprites;
     OtherSprite *sprite = OtherLine_Add();
     if (sprite == NULL) return;
-    // The layer type below is the PPU's own: 4 takes part in color math, 6, for the rows 0-3, does not.
-    *sprite = (OtherSprite){.x = (int16)(left + e->dx), .y = (int16)(top + e->dy), .size = e->large ? 16 : 8, .flip_x = (e->attr & 0x40) != 0, .flip_y = (e->attr & 0x80) != 0, .z = (PpuZbufType)(((priority * 4 + 2) << 12) | ((row < 4 ? 6 : 4) << 8) | (0x80 + row * 16)), .colors = OtherPalette_Row(ppu, player, pose, row)};
+    // The layer type below is the PPU's own: 4 takes part in color math, 6 does not. That is the rows 0-3, and
+    // everybody while a frame blends chosen sprites only (Ppu.blendSomeSprites), which a player never is.
+    *sprite = (OtherSprite){.x = (int16)(left + e->dx), .y = (int16)(top + e->dy), .size = e->large ? 16 : 8, .flip_x = (e->attr & 0x40) != 0, .flip_y = (e->attr & 0x80) != 0, .z = (PpuZbufType)(((priority * 4 + 2) << 12) | ((blends ? 4 : 6) << 8) | (0x80 + row * 16)), .colors = OtherPalette_Row(ppu, player, pose, row)};
     for (int q = 0; q < (e->large ? 4 : 1); q++) {
       int chr = (((e->tile >> 4) + (q >> 1)) << 4 | ((e->tile + (q & 1)) & 0xf)) & 0xff;
       sprite->cells[q] = OtherSheets_Tile(ppu, player, pose, chr);

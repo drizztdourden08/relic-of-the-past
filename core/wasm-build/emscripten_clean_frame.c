@@ -21,6 +21,7 @@
 static uint8 g_clean_frame_buf[CLEAN_FRAME_MAX_SIZE];
 static int g_clean_frame_width = 0;
 static int g_clean_frame_height = 0;
+static uint32 g_clean_frame_serial = 0;
 
 EMSCRIPTEN_KEEPALIVE
 int WasmRenderCleanFrame(void) {
@@ -54,6 +55,7 @@ int WasmRenderCleanFrame(void) {
 
   // Render with NoBG3 + NoSprites flags (suppresses HUD and character sprites)
   ZeldaDrawPpuFrame(g_clean_frame_buf, pitch, g_ppu_render_flags | kPpuRenderFlags_NoBG3 | kPpuRenderFlags_NoSprites);
+  g_clean_frame_serial++;
 
   return (int)g_clean_frame_buf;
 }
@@ -63,3 +65,7 @@ int WasmGetCleanFrameWidth(void) { return g_clean_frame_width; }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmGetCleanFrameHeight(void) { return g_clean_frame_height; }
+
+// Goes up each time the buffer is drawn again, so a host copies it only when it holds a new picture.
+EMSCRIPTEN_KEEPALIVE
+int WasmGetCleanFrameSerial(void) { return (int)g_clean_frame_serial; }

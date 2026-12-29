@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useRef, useState } from 'react';
 import { wasmGetMenuState } from '../../../game';
+import { useFedCoreStore } from '../../../stores/fed-core-store';
 import { MENU_PHASE_OF_STATE, MENU_TRANSITION_MS } from '../GameOverlay.constants';
 import type { MenuPhase, MenuSlide } from '../GameOverlay.type';
 
@@ -11,7 +12,7 @@ const useMenuSlide = (polling: boolean): MenuSlide => {
   useEffect(() => {
     if (!polling) return;
     const poll = () => {
-      const phase = MENU_PHASE_OF_STATE[wasmGetMenuState()] ?? 'gameplay';
+      const phase = MENU_PHASE_OF_STATE[useFedCoreStore.getState().fed?.menuState ?? wasmGetMenuState()] ?? 'gameplay';
       setMenuPhase((prev) => (prev !== phase ? phase : prev));
       rafRef.current = requestAnimationFrame(poll);
     };

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-const PROGRESS_BYTES = 32;
+const PROGRESS_BYTES = 33;
 const OW_EVENT_BYTES = 0x82;
 const ROOM_WORDS = 0x140;
 const STORY_STATUS_BYTES = 4;

@@ -161,6 +161,13 @@ encoding uses the right config, then the result's `code` is set to the set's own
 - A set read through storage carries `variables`. One built in memory may not, so the code falls
   back to projecting the glossary and name table pair and still compiles.
 
+## packages/languages/src/messages/compile/quarter-magic-texts.ts
+
+The lines of quarter magic with the set's names in them. A name comes from the top layer of the set
+or of a names pack. The original spelling is not taken from the catalog, because a set built on the
+US base would then get an English name in its own language. A row a longer name makes too wide is
+wrapped again, and a line that cannot be wrapped keeps the plain names.
+
 ## packages/languages/src/messages/compile/compile-sets.ts
 
 Bakes a whole collection of language sets into the packed entries the asset blob builder takes

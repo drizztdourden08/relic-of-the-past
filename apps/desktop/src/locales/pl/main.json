@@ -45,5 +45,6 @@
   "store.duplicateFailed": "Nie udało się zduplikować \"{name}\". Szczegóły są w dzienniku.",
   "store.installFailed": "Nie udało się zainstalować tego pobranego pliku. Szczegóły są w dzienniku.",
   "store.uninstallFailed": "Nie udało się usunąć tego elementu. Szczegóły są w dzienniku.",
-  "hub.token.label": "Logowanie do Sanctuary i Hookshop"
+  "hub.token.label": "Logowanie do Sanctuary i Hookshop",
+  "streamViews.playSound": "Odtwórz dźwięk gry"
 }

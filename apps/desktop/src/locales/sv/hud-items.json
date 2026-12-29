@@ -72,5 +72,8 @@
   "big-key.text": "Öppnar de stora dörrarna och den stora kistan.",
   "small-key.text": "Öppnar en låst dörr och är sedan förbrukad.",
   "dungeon.place": "Ingång: {place}",
-  "dungeon.forest": "Flera ingångar i skogen"
+  "dungeon.forest": "Flera ingångar i skogen",
+  "sword-part.text": "En av fyra som bryter palatsets barriär.",
+  "basket.name": "Gåtkorgen",
+  "basket.text": "Rymmer det du fångade som svar på en gåta."
 }

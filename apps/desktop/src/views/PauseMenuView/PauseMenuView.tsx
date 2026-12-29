@@ -54,7 +54,7 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
 
         <BottleColumn data={data} bottleSlot={selection.bottleSlot} bottle={bottle} scale={scale} spritesBase={spritesBase} />
         {bottle.showNormalPanels && (
-          <StatusPanels data={data} headings={words.headings} scale={scale} spritesBase={spritesBase} />
+          <StatusPanels data={data} headings={words.headings} swordHeading={words.swordHeading} scale={scale} spritesBase={spritesBase} />
         )}
 
         <PauseAbilitiesPanel

@@ -1,4 +1,6 @@
 /* @layer renderer-components @kind types */
+import type { ReactNode } from 'react';
+
 interface GameOverlayProps {
   width: number;
   height: number;
@@ -32,4 +34,12 @@ interface MainHudLayerProps {
   slide: MenuSlide;
 }
 
-export type { GameOverlayProps, HudRenderable, MainHudLayerProps, MenuPhase, MenuSlide, PauseLayerProps };
+interface PictureLayersProps {
+  width: number;
+  height: number;
+  profileId: string | null;
+  mainHud: (hud: HudRenderable, slide: MenuSlide) => ReactNode;
+  children?: ReactNode;
+}
+
+export type { GameOverlayProps, HudRenderable, MainHudLayerProps, MenuPhase, MenuSlide, PauseLayerProps, PictureLayersProps };

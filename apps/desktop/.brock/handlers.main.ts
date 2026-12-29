@@ -14,8 +14,9 @@ import { recommendationsHandlers } from '../electron/handlers/recommendations-ha
 import { sanctuaryHandlers } from '../electron/handlers/sanctuary-handlers';
 import { shadowCastingHandlers } from '../electron/handlers/shadow-casting-handlers';
 import { storeHandlers } from '../electron/handlers/store-handlers';
+import { streamViewsHandlers } from '../electron/handlers/stream-views-handlers';
 import { testHandlers } from '../electron/handlers/test-handlers';
 
-const mainHandlers: HandlerGroup[] = [bxelHandlers, debugHandlers, debugReportHandlers, documentsHandlers, ffmpegHandlers, hubHandlers, lanHandlers, msuHandlers, playViewHandlers, recommendationsHandlers, sanctuaryHandlers, shadowCastingHandlers, storeHandlers, testHandlers, ...devHandlers];
+const mainHandlers: HandlerGroup[] = [bxelHandlers, debugHandlers, debugReportHandlers, documentsHandlers, ffmpegHandlers, hubHandlers, lanHandlers, msuHandlers, playViewHandlers, recommendationsHandlers, sanctuaryHandlers, shadowCastingHandlers, storeHandlers, streamViewsHandlers, testHandlers, ...devHandlers];
 
 export { mainHandlers };

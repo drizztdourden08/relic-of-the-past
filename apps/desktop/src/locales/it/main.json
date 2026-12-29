@@ -45,5 +45,6 @@
   "store.duplicateFailed": "Impossibile duplicare \"{name}\". I dettagli sono nel registro.",
   "store.installFailed": "Impossibile installare questo download. I dettagli sono nel registro.",
   "store.uninstallFailed": "Impossibile rimuovere questo elemento. I dettagli sono nel registro.",
-  "hub.token.label": "Accesso a Sanctuary e Hookshop"
+  "hub.token.label": "Accesso a Sanctuary e Hookshop",
+  "streamViews.playSound": "Riproduci l'audio del gioco"
 }

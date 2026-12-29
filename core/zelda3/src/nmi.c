@@ -8,6 +8,7 @@
 #include "assets.h"
 #include "audio.h"
 #include "game_hooks.h"
+#include "gba_alttp.h"
 #include "other_players.h"
 
 // ---------------------------------------------------------------------------
@@ -553,6 +554,7 @@ void NMI_DoUpdates() {  // 8089e0
     }
 
     memcpy(&g_zenv.vram[animated_tile_vram_addr], &g_ram[animated_tile_data_src], 0x400);
+    GbaAlttp_BasketTilesUploaded();
   }
 
   if (flag_update_hud_in_nmi) {

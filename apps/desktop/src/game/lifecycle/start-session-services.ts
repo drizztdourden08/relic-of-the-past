@@ -16,6 +16,7 @@ import { startSramSync } from '../sram-sync';
 import { localTogether } from '../together';
 import { initTrackerBridge } from '../tracker';
 import { initUIBridge } from '../ui-bridge';
+import { installStreamFeed } from '@app/stream-feed';
 
 const startProfileServices = (): void => {
   const profileId = getProfileId();
@@ -42,6 +43,7 @@ const startSessionServices = (): void => {
   initUIBridge(useGameUIStore.getState()._setState);
   initDialogBridge(useDialogStore.getState()._setFrame);
   deliveryQueue.startProcessing();
+  installStreamFeed();
   localTogether.start();
   startProfileServices();
 };

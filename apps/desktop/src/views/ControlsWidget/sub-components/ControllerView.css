@@ -7,6 +7,7 @@
 }
 
 .controls-stage__pad {
+  position: relative;
   display: flex;
   flex: 1;
   min-inline-size: 0;
@@ -14,7 +15,8 @@
 }
 
 .controls-stage__named {
+  position: absolute;
+  inset: 0 auto auto 0;
   display: flex;
-  inline-size: calc(860 * var(--size-1));
-  block-size: calc(600 * var(--size-1));
+  transform-origin: 0 0;
 }
