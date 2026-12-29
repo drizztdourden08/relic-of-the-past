@@ -10,12 +10,14 @@ import { raceHold } from '../race/race-hold';
 import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
 import { stopSramSync } from '../sram-sync';
+import { localTogether } from '../together';
 import { destroyTrackerBridge } from '../tracker';
 import { stopUIBridge } from '../ui-bridge';
 import { rotpCore } from './rotp-core';
 import { saveBeforeQuit } from './save-before-quit';
 
 const stopSessionServices = (): void => {
+  localTogether.stop();
   stopAutoSave();
   stopSramSync();
   followItems(null);

@@ -92,6 +92,8 @@ ReplaceDrawn SpriteReplace_LastDrawn(void);
 // Writes the sixteen colors of a bank: the pack colors |pack|, carried through whatever the game is
 // doing to sprite row |row| of |cgram| right now when |follows| is set.
 void ReplacePalette_Fill(uint16 *bank, const uint16 *pack, int row, bool follows, const uint16 *cgram);
+// The sixteen colors of sprite row |row| at rest, as the fill above takes them; the first is 0.
+void ReplacePalette_RestRow(int row, uint16 *out);
 
 // Drops every tag (sprite_replace_tags.c); called when the table changes.
 void SpriteReplace_Reset(void);
