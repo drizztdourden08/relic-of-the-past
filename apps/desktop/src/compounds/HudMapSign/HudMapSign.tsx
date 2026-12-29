@@ -1,10 +1,8 @@
 /* @layer renderer-hud @kind component */
 import { useCallback } from 'react';
 import { HudLiveCanvas } from '../../primitives/HudLiveCanvas';
-import { SIGN_ROOM } from './HudMap.constants';
-import { drawMark } from './behavior/draw-mark';
-import { MARK_PATHS } from './behavior/mark-paths.constants';
-import type { HudMapSignProps } from './HudMap.type';
+import { MARK_PATHS, SIGN_ROOM, drawMark } from '../HudMap';
+import type { HudMapSignProps } from './HudMapSign.type';
 
 const HudMapSign = ({ sign, mark, edge, side }: HudMapSignProps) => {
   const paint = useCallback((ctx: CanvasRenderingContext2D) => {

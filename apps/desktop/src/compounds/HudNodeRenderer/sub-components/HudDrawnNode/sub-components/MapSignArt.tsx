@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind component */
-import { HudMapSign } from '../../../../HudMap';
+import { HudMapSign } from '../../../../HudMapSign';
 import type { PartProps } from '../HudDrawnNode.type';
 import { lineColor } from '../behavior/line-color';
 

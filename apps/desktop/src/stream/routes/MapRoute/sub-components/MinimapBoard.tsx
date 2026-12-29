@@ -4,8 +4,8 @@ import { layoutHud, withPalette } from '@rotp/hud';
 import { HudNodeRenderer } from '@app/compounds/HudNodeRenderer';
 import { useHudDrawing } from '@app/views/HudLayoutView/behavior/useHudDrawing';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
-import { MINIMAP_VIEW, UNIT_PX } from './MapRoute.constants';
-import { minimapScreen } from './behavior/minimap-screen';
+import { MINIMAP_VIEW, UNIT_PX } from '../MapRoute.constants';
+import { minimapScreen } from '../behavior/minimap-screen';
 
 const MinimapBoard = () => {
   const layout = useHudLayoutStore((s) => s.layout);

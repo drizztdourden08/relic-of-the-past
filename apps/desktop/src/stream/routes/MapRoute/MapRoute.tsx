@@ -4,8 +4,8 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { WholePage } from '../../parts/WholePage';
 import { useStreamStore } from '../../store/useStreamStore';
 import type { RoutePageProps } from '../../stream.type';
-import { MapBoard } from './MapBoard';
-import { MinimapBoard } from './MinimapBoard';
+import { MapBoard } from './sub-components/MapBoard';
+import { MinimapBoard } from './sub-components/MinimapBoard';
 import { MAP_VIEW, MINIMAP_VIEW, UNIT_PX } from './MapRoute.constants';
 
 const MapRoute = ({ route }: RoutePageProps) => {

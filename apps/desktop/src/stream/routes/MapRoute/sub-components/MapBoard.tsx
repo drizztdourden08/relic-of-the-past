@@ -7,8 +7,8 @@ import { useMapPage } from '@app/game/map-view';
 import { useMenuFeed } from '@app/views/LayoutMenuView/behavior/useMenuFeed';
 import { useHudDrawing } from '@app/views/HudLayoutView/behavior/useHudDrawing';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
-import { MAP_VIEW, UNIT_PX } from './MapRoute.constants';
-import { mapMenu } from './behavior/map-menu';
+import { MAP_VIEW, UNIT_PX } from '../MapRoute.constants';
+import { mapMenu } from '../behavior/map-menu';
 
 const MapBoard = () => {
   const layout = useHudLayoutStore((s) => s.layout);

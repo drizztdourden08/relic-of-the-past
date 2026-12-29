@@ -71,8 +71,6 @@ type MapTone = 'high' | 'mid' | 'low' | 'step' | 'unseen';
 
 interface ToneRun { y: number; from: number; cells: number; tone: MapTone }
 
-interface HudMapSignProps { sign: MapMarkKind; mark: string; edge: string; side: number }
-
 interface PaintedPiece { floor: HTMLCanvasElement; edge: HTMLCanvasElement | null }
 
 interface GridDrawing { box: MapBox; sight: MapSight; size: { w: number; h: number }; color: string }
@@ -92,7 +90,7 @@ type DrawDoor = (ctx: CanvasRenderingContext2D, look: MapLook, along: MapDoorway
 type DoorSize = readonly [number, number];
 
 export type {
-  DoorSize, DrawDoor, GridDrawing, HudMapContent, HudMapProps, HudMapSignProps, HudMapView, MapBox, MapCamera, MapDoorway,
+  DoorSize, DrawDoor, GridDrawing, HudMapContent, HudMapProps, HudMapView, MapBox, MapCamera, MapDoorway,
   MapDoorwayKind, MapDrawing, MapLook, MapMark, MapMarkKind, MapPiece, MapPose, MapSight, MapTone, PaintedPiece, ShownSight,
   SightArgs, ToneRun,
 };
