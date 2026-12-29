@@ -6013,6 +6013,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.action.step-choice': Record<never, never>;
     'hud:schema.action.step-choice.note': Record<never, never>;
     'hud:schema.action.choice': Record<never, never>;
+    'hud:variable.trigger-left-free.note': Record<never, never>;
+    'hud:variable.trigger-right-free.note': Record<never, never>;
     'hud:variable.choice.note': { name: string | number };
     'hud:issue.no-choice': { id: string | number };
     'hud:issue.choice-name': Record<never, never>;

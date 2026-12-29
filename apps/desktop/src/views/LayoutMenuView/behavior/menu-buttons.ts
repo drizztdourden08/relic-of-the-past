@@ -1,16 +1,22 @@
 /* @layer renderer-hud @kind logic */
 import type { ModernBindings } from '@rotp/game-data';
 import type { MenuGame } from '@app/hud/menu-data';
+import { activeControllerKind } from '@app/hud/controller-kind';
 import { functionBindings } from '@app/input/function-bindings';
 import { getInputManager } from '@app/input/input-manager/get-input-manager';
-import { sideSlots } from '@app/input/menu-presses';
+import { freeTriggers, sideSlots } from '@app/input/menu-presses';
+import { declaredDeviceFamily } from '../../HudLayoutView/behavior/declared-family';
+import { deviceFamilyOf } from '../../HudLayoutView/behavior/device-family';
 
 const menuButtons = (
   bindings: ModernBindings | null, assignments: MenuGame['assignments'],
-): Pick<MenuGame, 'sideSlots' | 'slots'> => {
-  if (!bindings) return { slots: [], sideSlots: [] };
+): Pick<MenuGame, 'freeTriggers' | 'sideSlots' | 'slots'> => {
+  if (!bindings) return { slots: [], sideSlots: [], freeTriggers: [] };
+  const { slots } = bindings;
   const others = functionBindings(getInputManager().getFunctionMappings());
-  return { slots: bindings.slots, sideSlots: sideSlots({ bindings, scheme: { assignments }, others }) };
+  const use = { bindings, scheme: { assignments }, others };
+  const kind = activeControllerKind(slots, deviceFamilyOf(slots, declaredDeviceFamily()));
+  return { slots, sideSlots: sideSlots(use), freeTriggers: freeTriggers(use, kind) };
 };
 
 export { menuButtons };

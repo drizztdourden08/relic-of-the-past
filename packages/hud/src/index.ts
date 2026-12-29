@@ -2,7 +2,7 @@
 export {
   HUD_ART, HUD_CONTROLLER_KINDS, HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
   HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr,
-  compileExprCacheSize, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
+  compileExprCacheSize, hasTriggers, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
   isHudArt, isHudScopeExtra, isHudVariableName, resolveValue, rupeePicture, sampleControls, suggestVariableName,
 } from './data';
 export type {

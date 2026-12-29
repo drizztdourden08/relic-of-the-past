@@ -324,6 +324,8 @@
   "schema.action.step-choice": "Ändra ett av spelarens val",
   "schema.action.step-choice.note": "Tar nästa värde. Efter det sista börjar det om.",
   "schema.action.choice": "val",
+  "variable.trigger-left-free.note": "1 när vänster avtryckare, eller dess tangent, finns och inte är en föremålsknapp.",
+  "variable.trigger-right-free.note": "1 när höger avtryckare, eller dess tangent, finns och inte är en föremålsknapp.",
   "variable.choice.note": "Vad spelaren har valt för {name}.",
   "issue.no-choice": "det finns inget val som heter ''{id}''",
   "issue.choice-name": "namnet på ett val börjar med en bokstav och innehåller bara bokstäver, siffror, - och _",

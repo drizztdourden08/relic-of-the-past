@@ -324,6 +324,8 @@
   "schema.action.step-choice": "Change a choice of the player",
   "schema.action.step-choice.note": "Takes the next value. After the last one it starts over.",
   "schema.action.choice": "choice",
+  "variable.trigger-left-free.note": "1 while the left trigger, or its key, is there and is no item button.",
+  "variable.trigger-right-free.note": "1 while the right trigger, or its key, is there and is no item button.",
   "variable.choice.note": "What the player chose for {name}.",
   "issue.no-choice": "there is no choice called ''{id}''",
   "issue.choice-name": "a choice name starts with a letter and holds only letters, digits, - and _",

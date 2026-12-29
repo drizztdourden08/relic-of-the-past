@@ -232,7 +232,7 @@ The first value counts until the player changes it. The action `step-choice` tak
 after the last value it starts over:
 
 ```json
-{ "on": "shoulder-left", "when": "choice_rows == 2", "act": { "do": "step-choice", "choice": "rows" }, "hint": "..." }
+{ "on": "trigger-left", "when": "choice_rows == 2", "act": { "do": "step-choice", "choice": "rows" }, "hint": "..." }
 ```
 
 - Every formula of the menu, its pages and its panels reads the value as `choice_` and the id. A `-` in
@@ -240,6 +240,11 @@ after the last value it starts over:
 - A part reads it through an input. An input of the kind `expression` takes `"choice_rows"`, one of
   the kind `value` takes `{"from": "data", "expr": "choice_rows"}`.
 - Two presses on one button, each with its own `when`, give a hint that names what the button brings.
+- On a controller every shoulder button and trigger can be an item button too, and then a press of the
+  layout wins over putting an item there. `trigger_left_free` and `trigger_right_free` are 1 while that
+  trigger is there and is no item button. With it in the `when`, the press takes nothing away and its hint
+  hides too. Most controllers have an item on each trigger, so offer such a choice in a panel as well.
+  Compact does, below Save and quit.
 - When the choice puts another list on screen, the cursor stays on the same entry of the same list.
 - The value is kept in the profile beside the order of the lists (`hudMenuOrder`), by its id. A copy of
   a layout therefore starts with the same choice. A kept value that is not in `values` is ignored.
@@ -252,7 +257,7 @@ middle, and the first entry follows the last. A state such as
 
 Compact has its dock in two forms. The element `dock-rows` on its page `items` takes `rows`: 2 for two
 rows that show everything, 1 for one row that goes round with the chosen item large in the middle. It
-reads the choice `rows`, so the player changes it with a button. Write `"2"` or `"1"` there to fix it.
+reads the choice `rows`, so the player changes it with a free left trigger or in the panel of Save and quit. Write `"2"` or `"1"` there to fix it.
 
 ## Glyph packs
 

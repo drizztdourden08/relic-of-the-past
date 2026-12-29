@@ -816,7 +816,7 @@
               }
             },
             {
-              "on": "trigger-left",
+              "on": "shoulder-left",
               "when": "@moves == 1 and owned == 1 and carrying == 0 and versions > 1 and group_order < 10",
               "act": {"do": "carry"},
               "hint": {
@@ -1134,7 +1134,7 @@
               {
                 "kind": "element",
                 "id": "hint-rows",
-                "element": {"type": "part", "name": "hint", "with": {"press": "shoulder-left", "color": "$order"}}
+                "element": {"type": "part", "name": "hint", "with": {"press": "trigger-left", "color": "$order"}}
               },
               {
                 "kind": "element",
@@ -1159,7 +1159,7 @@
               {
                 "kind": "element",
                 "id": "hint-carry",
-                "element": {"type": "part", "name": "hint", "with": {"press": "trigger-left"}}
+                "element": {"type": "part", "name": "hint", "with": {"press": "shoulder-left"}}
               },
               {
                 "kind": "element",
@@ -1522,11 +1522,13 @@
       }
     },
     "choice": {
-      "$comment": "One line to choose. The four corners of the window mark it, as they mark an item.",
+      "$comment": "One line to choose. The four corners of the window mark it, as they mark an item. While swap is not 0 it says other instead of words.",
       "inputs": {
         "start": {"kind": "expression", "default": null},
         "act": {"kind": "setting"},
-        "words": {"kind": "text"}
+        "words": {"kind": "text"},
+        "swap": {"kind": "expression", "default": "0"},
+        "other": {"kind": "text", "default": {"en": "-"}}
       },
       "node": {
         "kind": "container",
@@ -1574,11 +1576,31 @@
           {"kind": "element", "id": "choice-mark", "element": {"type": "part", "name": "focus-mark"}},
           {
             "kind": "element",
-            "id": "choice-word",
-            "element": {"type": "part", "name": "word", "with": {"words": {"words": "@words"}}},
-            "scale": 0.52,
-            "margin": {"left": 6, "right": 6},
-            "place": {"column": 1, "row": 1}
+            "id": "choice-says",
+            "element": {
+              "type": "switch",
+              "cases": [
+                {
+                  "when": "@swap",
+                  "node": {
+                    "kind": "element",
+                    "id": "choice-other",
+                    "element": {"type": "part", "name": "word", "with": {"words": {"words": "@other"}}},
+                    "scale": 0.52,
+                    "margin": {"left": 6, "right": 6},
+                    "place": {"column": 1, "row": 1}
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "element",
+                "id": "choice-word",
+                "element": {"type": "part", "name": "word", "with": {"words": {"words": "@words"}}},
+                "scale": 0.52,
+                "margin": {"left": 6, "right": 6},
+                "place": {"column": 1, "row": 1}
+              }
+            }
           }
         ]
       }
@@ -2397,8 +2419,8 @@
             "hint": "{sort.name}"
           },
           {
-            "on": "shoulder-left",
-            "when": "carrying == 0 and choice_rows == 2",
+            "on": "trigger-left",
+            "when": "trigger_left_free == 1 and carrying == 0 and choice_rows == 2",
             "act": {"do": "step-choice", "choice": "rows"},
             "hint": {
               "words": {
@@ -2416,8 +2438,8 @@
             }
           },
           {
-            "on": "shoulder-left",
-            "when": "carrying == 0 and choice_rows == 1",
+            "on": "trigger-left",
+            "when": "trigger_left_free == 1 and carrying == 0 and choice_rows == 1",
             "act": {"do": "step-choice", "choice": "rows"},
             "hint": {
               "words": {
@@ -2705,7 +2727,7 @@
               "layout": "grid",
               "columns": ["auto"],
               "rows": ["auto"],
-              "margin": {"left": -3, "top": 78},
+              "margin": {"left": -3, "top": 64},
               "min": {"w": 96},
               "place": {"column": 1, "row": 1},
               "justifySelf": "start",
@@ -2821,6 +2843,51 @@
                             "pl": "Wstecz",
                             "pt": "Voltar",
                             "sv": "Tillbaka"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "save-line-rows",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "margin": {"left": 3, "right": 3, "top": 2, "bottom": 2},
+                      "style": {"background": "$line"}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "save-rows",
+                      "$comment": "The rows of the dock once more, for a controller without triggers or with an item on the left one.",
+                      "element": {
+                        "type": "part",
+                        "name": "choice",
+                        "with": {
+                          "act": {"do": "step-choice", "choice": "rows"},
+                          "words": {
+                            "en": "One row",
+                            "de": "Eine Reihe",
+                            "es": "Una fila",
+                            "fr": "Une rangée",
+                            "it": "Una riga",
+                            "ja": "1段",
+                            "nl": "Eén rij",
+                            "pl": "Jeden rząd",
+                            "pt": "Uma fileira",
+                            "sv": "En rad"
+                          },
+                          "swap": "choice_rows == 1",
+                          "other": {
+                            "en": "Two rows",
+                            "de": "Zwei Reihen",
+                            "es": "Dos filas",
+                            "fr": "Deux rangées",
+                            "it": "Due righe",
+                            "ja": "2段",
+                            "nl": "Twee rijen",
+                            "pl": "Dwa rzędy",
+                            "pt": "Duas fileiras",
+                            "sv": "Två rader"
                           }
                         }
                       }

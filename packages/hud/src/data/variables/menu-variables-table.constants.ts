@@ -37,6 +37,8 @@ const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
   { name: 'panel_focus', note: { key: 'hud:variable.panel-focus.note' } },
   { name: 'action_slot', note: { key: 'hud:variable.action-slot.note' } },
   { name: 'cancel_slot', note: { key: 'hud:variable.cancel-slot.note' } },
+  { name: 'trigger_left_free', note: { key: 'hud:variable.trigger-left-free.note' } },
+  { name: 'trigger_right_free', note: { key: 'hud:variable.trigger-right-free.note' } },
   ...SIDE_VARIABLES,
   ...ENTRY_NAMES.map((name) => ({
     name: `focus_${name}`, note: { key: 'hud:variable.under-cursor.note', values: { name } } as const,

@@ -324,6 +324,8 @@
   "schema.action.step-choice": "Cambiar una elección del jugador",
   "schema.action.step-choice.note": "Toma el valor siguiente. Después del último vuelve a empezar.",
   "schema.action.choice": "elección",
+  "variable.trigger-left-free.note": "1 cuando existe el gatillo izquierdo, o su tecla, y no es un botón de objeto.",
+  "variable.trigger-right-free.note": "1 cuando existe el gatillo derecho, o su tecla, y no es un botón de objeto.",
   "variable.choice.note": "Lo que el jugador eligió para {name}.",
   "issue.no-choice": "no hay ninguna elección llamada ''{id}''",
   "issue.choice-name": "el nombre de una elección empieza por una letra y solo contiene letras, cifras, - y _",

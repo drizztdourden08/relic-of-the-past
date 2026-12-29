@@ -324,6 +324,8 @@
   "schema.action.step-choice": "Auswahl des Spielers wechseln",
   "schema.action.step-choice.note": "Nimmt den nächsten Wert. Nach dem letzten geht es von vorn los.",
   "schema.action.choice": "Auswahl",
+  "variable.trigger-left-free.note": "1, wenn es den linken Trigger oder seine Taste gibt und kein Gegenstand darauf liegt.",
+  "variable.trigger-right-free.note": "1, wenn es den rechten Trigger oder seine Taste gibt und kein Gegenstand darauf liegt.",
   "variable.choice.note": "Was der Spieler für {name} gewählt hat.",
   "issue.no-choice": "es gibt keine Auswahl namens ''{id}''",
   "issue.choice-name": "der Name einer Auswahl beginnt mit einem Buchstaben und enthält nur Buchstaben, Ziffern, - und _",
