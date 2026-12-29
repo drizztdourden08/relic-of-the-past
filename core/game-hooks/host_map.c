@@ -11,7 +11,9 @@
 #include "game_hooks_internal.h"
 #include "host_menu_hooks.h"
 
-enum { kSubmodule_None = 0, kSubmodule_Menu = 1, kSubmodule_DungeonMap = 3 };
+enum { kSubmodule_None = 0,
+       kSubmodule_Menu = 1,
+       kSubmodule_DungeonMap = 3 };
 
 static bool g_wanted_map;
 
