@@ -5,6 +5,10 @@
 
 #include "src/types.h"
 
+// A piece of gear a file may begin with, by its native receive id (start_gear.c).
+bool StartGear_Holds(uint8 item);
+bool StartGear_Give(uint8 item);
+
 // Credits |item| to its own dungeon with no receipt (dungeon_item_grants.c).
 void DungeonItem_GiveSilently(uint8 item);
 

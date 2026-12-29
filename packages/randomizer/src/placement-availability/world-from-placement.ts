@@ -39,6 +39,8 @@ const worldFromPlacement = (
     fourSwordPalace: placement.fourSwordPalace === true,
     minigames: minigameWorldOf(placement.seed, placement.minigames),
     startItems: placement.startItems ?? [],
+    openStart: placement.openStart === true,
+    ...(placement.startGear === undefined ? {} : { startGear: placement.startGear }),
     medallions: placement.medallions,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     deliverableCapacityLocations: placementPondSpots(placement),
