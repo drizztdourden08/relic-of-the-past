@@ -26,7 +26,7 @@ type HintContent =
   | { kind: 'place'; location: LocationKey; foreign?: HintForeignItem }
   | { kind: 'pair'; locations: HintPair; foreign?: HintForeignPair }
   | { kind: 'item'; location: LocationKey }
-  | { kind: 'far'; item: string; place: string; player?: string }
+  | { kind: 'far'; item: string; place: string; player?: string; game?: string }
   | { kind: 'filler'; line: number }
   | { kind: 'sign'; mode: Exclude<HintsMode, 'off'> };
 

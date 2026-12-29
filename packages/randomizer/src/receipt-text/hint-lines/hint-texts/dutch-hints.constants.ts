@@ -12,6 +12,7 @@ const DUTCH_HINTS: HintTexts = {
   owned: '{item} voor {player}',
   ownedAlone: 'een voorwerp voor {player}',
   far: ['{item}. Vindplaats in de wereld van {player}: {place}.', '{item}: {place}, wereld van {player}.'],
+  farGiver: ['{place} in de wereld van {player} heeft dit: {item}.', '{place}, wereld van {player}: {item}.'],
   farAlone: ['{item}. Vindplaats: de wereld van {player}.'],
   sign: {
     on: ['De telepathische tegels hebben soms een hint voor je.'],

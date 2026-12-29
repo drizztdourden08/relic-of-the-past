@@ -11,7 +11,8 @@ const FRENCH_HINTS: HintTexts = {
   item: ['{item}. Cachette: {place}.', '{item}: {place}.'],
   owned: '{item} pour {player}',
   ownedAlone: 'un objet pour {player}',
-  far: ['{item}. Cachette chez {player}: {place}.', '{item}: {place}, chez {player}.'],
+  far: ['{item}. Lieu, chez {player}: {place}.', '{item}: {place}, chez {player}.'],
+  farGiver: ['{place}, chez {player}, a ceci: {item}.', '{place}, chez {player}: {item}.'],
   farAlone: ['{item}. Cachette: chez {player}.'],
   sign: {
     on: ['Les dalles télépathiques ont parfois un indice pour toi.'],

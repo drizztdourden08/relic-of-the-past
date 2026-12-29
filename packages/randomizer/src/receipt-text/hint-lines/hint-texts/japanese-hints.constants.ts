@@ -8,7 +8,8 @@ const JAPANESE_HINTS: HintTexts = {
   item: ['{item}の ばしょは {place}。', '{item}は {place}。'],
   owned: '{player}の {item}',
   ownedAlone: '{player}の アイテム',
-  far: ['{item}の ばしょは {player}の せかいの {place}。', '{item}は {player}の {place}。'],
+  far: [['{item}は {player}の せかいに ある。', '{item}は {player}の せかい。'], ['ばしょは {place}。']],
+  farGiver: [['{player}の せかいの {place}が', '{player}の {place}が'], ['{item}を 持って いる。']],
   farAlone: ['{item}は {player}の せかいに ある。'],
   sign: {
     on: ['テレパシーの かべが ヒントを くれる ことが ある。'],
