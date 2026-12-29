@@ -25,7 +25,8 @@ const unpackHello = (bytes: Uint8Array): HelloMessage | null => {
 const unpackMessage = (bytes: Uint8Array): Message | null => {
   if (bytes[0] !== MESSAGE_VERSION) return null;
   const body = bytes.length - HEAD_BYTES;
-  switch (bytes[1]) {
+  const code: number = bytes[1] ?? 0;
+  switch (code) {
     case MESSAGE_CODE.pose:
       return unpackPose(bytes);
     case MESSAGE_CODE.hello:

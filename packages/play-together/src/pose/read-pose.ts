@@ -1,4 +1,5 @@
 /* @layer shared-together @kind logic */
+import { gearFits } from './gear-fits';
 import { ENTRIES_AT, ENTRY_BYTES, MAX_ENTRIES, POSE_LIMIT, POSE_VERSION, TILE_RANGES } from './pose.constants';
 import type { Pose } from './pose.type';
 import { readEntries } from './read-entries';
@@ -13,8 +14,7 @@ const readPose = (bytes: Uint8Array): Pose | null => {
   if (count > MAX_ENTRIES || bytes.length < ENTRIES_AT + count * ENTRY_BYTES) return null;
   const gear = { sword: u8(18), shield: u8(19), outfit: u8(20), gloves: u8(21) };
   const floor = u8(16);
-  if (floor > POSE_LIMIT.floor || gear.sword > POSE_LIMIT.sword || gear.shield > POSE_LIMIT.shield) return null;
-  if (gear.outfit > POSE_LIMIT.outfit || gear.gloves > POSE_LIMIT.gloves) return null;
+  if (floor > POSE_LIMIT.floor || !gearFits(gear)) return null;
   const tiles = count === 0 ? TILE_RANGES.map(({ first }) => first) : readTiles(view);
   const entries = readEntries(view, count);
   if (tiles === null || entries === null) return null;
