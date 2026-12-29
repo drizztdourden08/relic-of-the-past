@@ -7,7 +7,7 @@ import { keyboardIconUrl } from './keyboard-icon-url';
 
 const fallbackIconId = (binding: InputBinding): string | null => {
   if (binding.type === 'keyboard') return 'kb-any';
-  if (binding.type === 'gamepad-button') return 'generic-btn-circle';
+  if (binding.type === 'gamepad-button') return 'generic-btn-circle-fill';
   if (binding.type === 'gamepad-axis') {
     return AXIS_FALLBACK[binding.axisIndex]?.[binding.direction] ?? 'generic-stick';
   }
