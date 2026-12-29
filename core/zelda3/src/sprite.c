@@ -15,6 +15,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "game_hooks.h"
+#include "room_enemies.h"
 
 // True once a sprite is confirmed to sit in the wide/tall extra band (Sprite_PrepOamCoordOrDoubleRet)
 // and the idle-AI mode is selected: the sprite keeps running its handler (moves, animates, draws) but
@@ -1150,7 +1151,7 @@ void Sprite_Main() {  // 868328
   Ancilla_Main();
   Overlord_Main();
   archery_game_out_of_arrows = 0;
-  for (int i = 15; i >= 0; i--) {
+  for (int i = GameHook_RoomEnemies() ? -1 : 15; i >= 0; i--) {
     cur_object_index = i;
     Sprite_ExecuteSingle(i);
   }
@@ -1509,11 +1510,11 @@ void Sprite_InvertSpeed_XY(int k) {  // 86d9d5
 }
 
 bool Sprite_ReturnIfInactive(int k) {  // 86d9ec
-  return (sprite_state[k] != 9 || flag_unk1 || submodule_index || !(sprite_defl_bits[k] & 0x80) && sprite_pause[k]);
+  return (GameHook_EnemyDrawsOnly() || sprite_state[k] != 9 || flag_unk1 || submodule_index || !(sprite_defl_bits[k] & 0x80) && sprite_pause[k]);
 }
 
 bool Sprite_ReturnIfPaused(int k) {  // 86d9f3
-  return (flag_unk1 || submodule_index || !(sprite_defl_bits[k] & 0x80) && sprite_pause[k]);
+  return (GameHook_EnemyDrawsOnly() || flag_unk1 || submodule_index || !(sprite_defl_bits[k] & 0x80) && sprite_pause[k]);
 }
 
 void SpriteDraw_SingleLarge(int k) {  // 86dc10
