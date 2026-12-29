@@ -6226,6 +6226,13 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.controls.box.note': Record<never, never>;
     'hud:schema.controls.step': Record<never, never>;
     'hud:schema.controls.step.note': Record<never, never>;
+    'hud:schema.controls.dpad-step': Record<never, never>;
+    'hud:schema.controls.roomy': Record<never, never>;
+    'hud:schema.controls.roomy.note': Record<never, never>;
+    'hud:schema.controls.row-step': Record<never, never>;
+    'hud:schema.controls.room-width': Record<never, never>;
+    'hud:schema.controls.room-height': Record<never, never>;
+    'hud:schema.controls.room.note': Record<never, never>;
     'hud:schema.controls.gap': Record<never, never>;
     'hud:schema.controls.row-gap': Record<never, never>;
     'hud:schema.controls.per-row': Record<never, never>;
@@ -6235,6 +6242,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.controls.dpad-ground': Record<never, never>;
     'hud:schema.glyph.live': Record<never, never>;
     'hud:schema.glyph.live.note': Record<never, never>;
+    'hud:variable.control-fill.note': Record<never, never>;
     'hud:variable.control-keys.note': Record<never, never>;
     'hud:variable.dpad-held.note': Record<never, never>;
     'hud:schema.shape-pictures.full': Record<never, never>;

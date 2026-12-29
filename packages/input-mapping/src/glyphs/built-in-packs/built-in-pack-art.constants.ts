@@ -3,6 +3,10 @@ import type { SnesButton } from '@rotp/game-data';
 import type { IconKeyTable } from './built-in-packs.type';
 
 const GENERIC_PACK_ART: IconKeyTable = {
+  NORTH: 'generic-btn-circle',
+  WEST: 'generic-btn-circle',
+  EAST: 'generic-btn-circle',
+  SOUTH: 'generic-btn-circle',
   LEFT_TRIGGER: 'generic-trigger-a-fill',
   RIGHT_TRIGGER: 'generic-trigger-b-fill',
   LEFT_PADDLE1: 'generic-trigger-c',

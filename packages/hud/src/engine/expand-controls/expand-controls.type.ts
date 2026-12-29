@@ -11,7 +11,20 @@ interface ControlTop { left: readonly number[]; right: readonly number[] }
 
 interface ControlGroups { top: ControlTop; face: ControlCross; dpad: ControlCross; more: readonly number[] }
 
-interface ControlMetrics { box: number; step: number; gap: number; rowGap: number; perRow: number }
+interface ControlMetrics {
+  box: number;
+  step: number;
+  rowStep: number;
+  dpadStep: number;
+  gap: number;
+  rowGap: number;
+  perRow: number;
+  room: { w: number; h: number };
+}
+
+interface KeyFrameLook { pitch: number; lean: number }
+
+interface FrameLook { lean: number; roomy: boolean }
 
 type ExpandNode = (node: HudNode, state: ExpandState) => HudNode[];
 
@@ -23,6 +36,7 @@ interface ControlsPass {
   state: ExpandState;
   count: number;
   keys: number;
+  fillOf: (slot: number) => number;
   expandNode: ExpandNode;
 }
 
@@ -31,5 +45,6 @@ interface ButtonWay { x: number; y: number; dpad: number; cross: number }
 interface ButtonPlace { slot: number; size: number; left: number; top: number; way?: ButtonWay }
 
 export type {
-  ButtonPlace, ButtonWay, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ControlTop, ExpandNode,
+  ButtonPlace, ButtonWay, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ControlTop, ExpandNode, FrameLook,
+  KeyFrameLook,
 };
