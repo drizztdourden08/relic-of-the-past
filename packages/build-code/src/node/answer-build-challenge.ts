@@ -1,40 +1,36 @@
 /* @layer packages @kind logic */
-import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import type { BuildChallenge, ByteRange, ChallengeAnswer, ChallengeRefusal } from '../challenge.type';
+import { BUILD_RANGES_MAX, BUILD_RANGE_BYTES_MAX } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { BuildChallenge, BuildRange } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { ChallengeAnswer, ChallengeRefusal } from '../challenge.type';
 import type { ProgramFolder } from './node.type';
-import { feedFile } from './feed-file';
 import { listProgramFiles } from './list-program-files';
-import { MAX_CHALLENGE_BYTES, MAX_RANGES, NONCE } from './node.constants';
+import { rangesProofOf } from './ranges-proof-of';
+import { readRange } from './read-range';
 
-const isRange = (value: unknown): boolean => {
-  if (value === null || typeof value !== 'object') return false;
-  const { file, from, to } = value as Partial<ByteRange>;
-  return typeof file === 'string' && Number.isSafeInteger(from) && Number.isSafeInteger(to) && Number(from) >= 0 && Number(to) > Number(from);
+const isRange = ({ file, offset, length }: Partial<BuildRange>): boolean =>
+  typeof file === 'string' && Number.isSafeInteger(offset) && Number.isSafeInteger(length) && Number(offset) >= 0 && Number(length) > 0;
+
+const badShape = (ranges: BuildRange[]): ChallengeRefusal | null => {
+  if (!Array.isArray(ranges) || ranges.length === 0 || ranges.length > BUILD_RANGES_MAX || !ranges.every(isRange)) return 'ranges';
+  return ranges.some(({ length }) => length > BUILD_RANGE_BYTES_MAX) ? 'too-much' : null;
 };
 
-const badShape = ({ nonce, ranges }: BuildChallenge): ChallengeRefusal | null => {
-  if (typeof nonce !== 'string' || !NONCE.test(nonce)) return 'nonce';
-  if (!Array.isArray(ranges) || ranges.length === 0 || ranges.length > MAX_RANGES || !ranges.every(isRange)) return 'ranges';
-  return ranges.reduce((sum, { from, to }) => sum + to - from, 0) > MAX_CHALLENGE_BYTES ? 'too-much' : null;
-};
-
-const badFile = async (program: ProgramFolder, ranges: ByteRange[]): Promise<ChallengeRefusal | null> => {
+const badFile = async (program: ProgramFolder, ranges: BuildRange[]): Promise<ChallengeRefusal | null> => {
   const { root, fs } = program;
   const listed = await listProgramFiles(program);
   const known = new Set(listed.filter(({ isLink }) => !isLink).map(({ path }) => path));
   if (!ranges.every(({ file }) => known.has(file))) return 'unknown-file';
   const sizes = await Promise.all(ranges.map(async ({ file }) => (await fs.promises.stat(join(root, file))).size));
-  return ranges.every(({ to }, index) => to <= (sizes[index] ?? 0)) ? null : 'outside-file';
+  return ranges.every(({ offset, length }, index) => offset + length <= (sizes[index] ?? 0)) ? null : 'outside-file';
 };
 
 const answerBuildChallenge = async (program: ProgramFolder, challenge: BuildChallenge): Promise<ChallengeAnswer> => {
-  const { nonce, ranges } = challenge;
-  const refused = badShape(challenge) ?? await badFile(program, ranges);
+  if (challenge.method !== 'ranges') return { refused: 'method' };
+  const { id, nonce, ranges } = challenge;
+  const refused = badShape(ranges) ?? await badFile(program, ranges);
   if (refused !== null) return { refused };
-  const hash = createHash('sha256').update(nonce, 'utf8');
-  for (const range of ranges) await feedFile(hash, program, range);
-  return { answer: hash.digest('hex') };
+  return { hash: await rangesProofOf({ id, nonce, ranges }, (range) => readRange(program, range)) };
 };
 
 export { answerBuildChallenge };

@@ -1,5 +1,6 @@
 /* @layer shared-types @kind types */
-import type { BuildChallenge, BuildState, ChallengeAnswer } from '@rotp/build-code';
+import type { BuildChallenge } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { BuildState, ChallengeAnswer } from '@rotp/build-code';
 import type { RunBuild } from '@rotp/run-record';
 
 interface BuildCodeInvokeContract {

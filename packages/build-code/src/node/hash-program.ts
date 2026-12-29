@@ -10,7 +10,7 @@ import { listProgramFiles } from './list-program-files';
 const hashFile = async (program: ProgramFolder, { path, isLink }: ListedFile): Promise<ProgramFile> => {
   const hash = createHash('sha256');
   if (isLink) hash.update(`link ${await program.fs.promises.readlink(join(program.root, path))}`);
-  else await feedFile(hash, program, { file: path, from: 0, to: Infinity });
+  else await feedFile(hash, program, path);
   return { path, sha256: hash.digest('hex') };
 };
 

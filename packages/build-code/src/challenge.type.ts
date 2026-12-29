@@ -1,17 +1,6 @@
 /* @layer packages @kind types */
-interface ByteRange {
-  file: string;
-  from: number;
-  to: number;
-}
+type ChallengeRefusal = 'method' | 'ranges' | 'too-much' | 'unknown-file' | 'outside-file';
 
-interface BuildChallenge {
-  nonce: string;
-  ranges: ByteRange[];
-}
+type ChallengeAnswer = { hash: string } | { refused: ChallengeRefusal };
 
-type ChallengeRefusal = 'nonce' | 'ranges' | 'too-much' | 'unknown-file' | 'outside-file';
-
-type ChallengeAnswer = { answer: string } | { refused: ChallengeRefusal };
-
-export type { BuildChallenge, ByteRange, ChallengeAnswer, ChallengeRefusal };
+export type { ChallengeAnswer, ChallengeRefusal };
