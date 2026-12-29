@@ -26,4 +26,4 @@ interface SheetMessage {
 
 type Message = PoseMessage | HelloMessage | WantSheetMessage | SheetMessage;
 
-export type { HelloMessage, Message, PoseMessage, SheetMessage, WantSheetMessage };
+export type { HelloMessage, Message, PoseMessage };

@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind style */
 .player-names {
   position: absolute;
-  z-index: var(--z-base);
-  overflow: hidden;
+  inset: 0;
   pointer-events: none;
 }
 

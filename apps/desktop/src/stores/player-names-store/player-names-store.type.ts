@@ -12,4 +12,4 @@ interface PlayerNamesState {
   setNames: (names: readonly PlayerName[]) => void;
 }
 
-export type { PlayerName, PlayerNamesState };
+export type { PlayerNamesState };

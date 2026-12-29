@@ -13,7 +13,7 @@ const PlayerNames = ({ width, height }: PlayerNamesProps) => {
 
   if (count === 0) return null;
   return (
-    <Box className="player-names" ref={layerRef} style={{ width, height }}>
+    <Box className="player-names" ref={layerRef}>
       {names.map(({ id, name, isBusy }) => (
         <Box key={id} className="player-names__tag" data-player={id} data-busy={isBusy} hidden>
           <Text className="player-names__name">{name}</Text>

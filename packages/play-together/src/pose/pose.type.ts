@@ -37,4 +37,4 @@ interface TileRange {
   last: number;
 }
 
-export type { Gear, Pose, PoseEntry, TileRange };
+export type { Pose, PoseEntry, TileRange };

@@ -3,6 +3,7 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { LocationNotification } from '../LocationNotification';
 import { DeliveryQueueIndicator } from '../DeliveryQueueIndicator';
 import { DialogView } from '../DialogView';
+import { PlayerNames } from '../PlayerNames';
 import { useLocationNotification } from '../../hooks/useLocationNotification';
 import { useDialogSettingsStore } from '../../stores/dialog-settings-store';
 import { useTitleSettingsStore } from '../../stores/title-settings-store';
@@ -29,6 +30,7 @@ const GameOverlay = ({ width, height, profileId }: GameOverlayProps) => {
 
   return (
     <Box className="game-layer__picture game-overlay" style={{ width, height }}>
+      <PlayerNames width={width} height={height} />
       {hud.showPauseMenu && <PauseLayer enhancedRenderable={hud.enhancedRenderable} slide={slide} />}
       {hud.showMainSlot && (
         <MainHudLayer
