@@ -1,6 +1,7 @@
 /* @layer package @kind barrel */
 export { openRun } from './record/open-run';
 export { recoverRun } from './record/recover-run';
+export { runBuilds } from './record/run-builds';
 export { EMPTY_COUNTS, RUN_MARKS, RUN_VERSION } from './record/run-record.constants';
 export { applyRunEvent } from './events/apply-run-event';
 export { FRAMES_PER_SECOND } from './clock/clock.constants';
@@ -59,7 +60,7 @@ export { readStateCounts } from './counts/read-state-counts';
 export type { RunIndex, RunSummary, SlotRun } from './store/run-index.type';
 export type { StateCountKind, StateCounts } from './counts/state-counts.type';
 export type {
-  OpenRunInput, RunCounts, RunEventId, RunLogEntry, RunMark, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot, RunStatus,
+  OpenRunInput, RunBuild, RunCounts, RunEventId, RunLogEntry, RunMark, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot, RunStatus,
   SplitDef, SplitTime, StateStampRun,
 } from './record/run-record.type';
 export type { RunEvent } from './events/run-event.type';

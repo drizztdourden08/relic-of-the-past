@@ -10,10 +10,11 @@ import type { PlayViewInvokeContract } from './play-view-contract.type';
 import type { DevToolsInvokeContract } from './invoke/dev-tools-invoke-contract.type';
 import type { ScreenEditorInvokeContract } from './invoke/screen-editor-invoke-contract.type';
 import type { BxelInvokeContract } from './bxel-contract.type';
+import type { BuildCodeInvokeContract } from './build-code-contract.type';
 
 interface InvokeContract extends
   DevToolsInvokeContract, ScreenEditorInvokeContract, MsuInvokeContract,
   FfmpegInvokeContract, SanctuaryInvokeContract, HubInvokeContract, StoreInvokeContract, LanInvokeContract,
-  DocumentsInvokeContract, BxelInvokeContract, PlayViewInvokeContract {}
+  DocumentsInvokeContract, BxelInvokeContract, PlayViewInvokeContract, BuildCodeInvokeContract {}
 
 export type { InvokeContract };

@@ -2683,6 +2683,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'tessera:keys.mouse-forward': Record<never, never>;
     'tessera:keys.mouse-any': Record<never, never>;
     'tessera:keys.mouse-drag': Record<never, never>;
+    'build-code:build': Record<never, never>;
+    'build-code:code': Record<never, never>;
+    'build-code:copy': Record<never, never>;
+    'build-code:note': Record<never, never>;
+    'build-code:state.changed': Record<never, never>;
+    'build-code:state.development': Record<never, never>;
+    'build-code:state.official': { version: string | number };
+    'build-code:state.unchecked': Record<never, never>;
     'compounds:armed.caption': { caption: string | number };
     'compounds:armed.confirm': { label: string | number };
     'compounds:capacity-upgrades-block.capacity-upgrades': Record<never, never>;
