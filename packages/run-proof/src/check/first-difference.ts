@@ -7,7 +7,7 @@ const firstDifference = (recorded: Uint32Array, replayed: Uint32Array): FrameSpa
   const rows = checksOf(recorded);
   const at = rows.findIndex(({ hash, frame }, row) => {
     const other = again[row];
-    return other === undefined || hash !== other.hash || frame !== other.frame;
+    return other?.hash !== hash || other.frame !== frame;
   });
   const wrong = rows[at];
   return wrong === undefined ? null : { from: rows[at - 1]?.frame ?? 0, to: wrong.frame };
