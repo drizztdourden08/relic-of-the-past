@@ -980,7 +980,7 @@
             "layout": "grid",
             "columns": ["fill", {"px": 7.6}],
             "rows": [{"px": 12}],
-            "gap": {"x": 1.4},
+            "gap": {"x": 1.2},
             "justifyItems": "end",
             "alignItems": "center",
             "size": {"w": "fill", "h": {"px": 12}},
@@ -4273,7 +4273,7 @@
               "align": "end",
               "justify": "end",
               "size": {"w": {"px": 29.4}, "h": {"px": 52}},
-              "margin": {"left": 2, "top": 164},
+              "margin": {"left": 3.8, "top": 164},
               "place": {"column": 1, "row": 1},
               "transition": {
                 "properties": ["opacity"],
