@@ -130,7 +130,7 @@
   "fault.not-standing": "Ga op vaste grond staan.",
   "fault.no-way": "Er leidt geen weg hierheen.",
   "fault.put-back": "Terug op je laatste goede plek",
-  "found.title": "Gevonden! Plaats {place}",
+  "found.title": "Gevonden: plaats {place}",
   "found.first": "Je was de eerste.",
   "found.behind": "{name} was {time} sneller.",
   "wait.title": "{name} verstopt zich nu",

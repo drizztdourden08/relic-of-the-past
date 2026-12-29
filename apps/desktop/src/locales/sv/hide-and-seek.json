@@ -130,7 +130,7 @@
   "fault.not-standing": "Ställ dig på fast mark.",
   "fault.no-way": "Ingen väg leder hit.",
   "fault.put-back": "Tillbaka på din senaste bra plats",
-  "found.title": "Hittad! Plats {place}",
+  "found.title": "Hittad: plats {place}",
   "found.first": "Du var först.",
   "found.behind": "{name} var {time} snabbare.",
   "wait.title": "{name} gömmer sig nu",

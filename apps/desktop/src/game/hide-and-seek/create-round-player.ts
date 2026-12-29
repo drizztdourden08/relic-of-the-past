@@ -1,64 +1,52 @@
 /* @layer bridge-wasm @kind logic */
 import type { HideGame } from '@rotp/play-modes';
-import { buildRound, endPreparedRound, isRoundRunning } from '@app/game/prepared-round';
-import type { BuiltRound } from '@app/game/prepared-round';
+import { endPreparedRound } from '@app/game/prepared-round';
 import { useHideStore } from '@app/stores/hide-store';
 import { usePlayerNamesStore } from '@app/stores/player-names-store';
 import type { RoundMoment } from './create-player.type';
+import { createPrebuilt } from './create-prebuilt';
 import { enterRound } from './enter-round';
-import { START_PLACE } from './hide-and-seek.constants';
-import { createDoneHold } from './hider/create-done-hold';
-import { createHiderWork } from './hider/create-hider-work';
+import { createHiderTurn } from './hider/create-hider-turn';
 import type { Keeper } from './keeper.type';
 import { momentOf } from './moment-of';
-import { ownPose } from './own-pose';
 import { roundHold } from './round-hold';
 
+const showNames = (isShown: boolean): void => usePlayerNamesStore.getState().setShown(isShown);
+
+const isPlaying = ({ kind, part }: RoundMoment): boolean => part !== 'none' && (kind === 'hiding' || kind === 'seeking');
+
 const createRoundPlayer = (keeper: Keeper) => {
+  const prebuilt = createPrebuilt(keeper.me);
   let last: RoundMoment | null = null;
   let entered = '';
   let isEntering = false;
-  let work: ReturnType<typeof createHiderWork> | null = null;
-  let building: Promise<BuiltRound> | null = null;
-  const doneHeld = createDoneHold();
+  let hider: ReturnType<typeof createHiderTurn> | null = null;
 
-  const enter = async (moment: RoundMoment, { rules }: HideGame): Promise<void> => {
+  const enter = async (moment: RoundMoment, game: HideGame): Promise<void> => {
     isEntering = true;
     entered = moment.key;
-    work = moment.part === 'hider' ? createHiderWork(keeper, rules) : null;
+    hider = moment.part === 'hider' ? createHiderTurn(keeper, game) : null;
     roundHold.set(false);
-    const isIn = await enterRound({ playerName: keeper.me, place: START_PLACE, rules }, building ?? undefined);
-    building = null;
+    const isIn = await enterRound(prebuilt.roundOf(game.rules), prebuilt.take());
     isEntering = false;
     roundHold.set(isIn && moment.part === 'seeker' && last?.kind === 'hiding');
   };
 
-  const finish = (moment: RoundMoment): void => {
+  const finish = (round: number): void => {
     roundHold.set(true);
-    const screen = work?.screenId();
-    if (moment.part !== 'hider' || !screen) return;
-    keeper.tell({ kind: 'spot', round: Number(moment.key.split(':').at(-1)), screen });
+    const screen = hider?.screenId();
+    if (!screen) return;
+    keeper.tell({ kind: 'spot', round, screen });
     useHideStore.setState({ revealed: screen });
   };
 
   const change = (moment: RoundMoment, game: HideGame): void => {
-    usePlayerNamesStore.getState().setShown(moment.kind === 'waiting' || moment.kind === 'over');
-    const isActive = moment.kind === 'hiding' || moment.kind === 'seeking';
-    if (moment.kind === 'waiting' && !isRoundRunning()) building = buildRound({ playerName: keeper.me, place: START_PLACE, rules: game.rules });
-    if (isActive && moment.part !== 'none' && entered !== moment.key) void enter(moment, game);
-    else if (moment.kind === 'seeking') roundHold.set(false);
-    else if (moment.kind === 'over' && entered === moment.key) finish(moment);
-  };
-
-  const turn = (game: HideGame, at: number): void => {
-    const { round } = game;
-    const pose = work === null || isEntering ? null : ownPose();
-    if (work === null || pose === null) return;
-    if (round.kind === 'hiding') {
-      work.hide({ game, pose, at });
-      if (doneHeld(at)) keeper.ask('hidden');
-    }
-    if (round.kind === 'seeking') work.seek(round, { game, pose, at });
+    const { kind, key } = moment;
+    showNames(kind === 'waiting' || kind === 'over');
+    if (kind === 'waiting') prebuilt.prepare(game.rules);
+    if (isPlaying(moment) && entered !== key) void enter(moment, game);
+    else if (kind === 'seeking') roundHold.set(false);
+    else if (kind === 'over' && entered === key) finish(game.round.number);
   };
 
   return {
@@ -67,15 +55,14 @@ const createRoundPlayer = (keeper: Keeper) => {
       const isNew = moment.key !== last?.key || moment.kind !== last.kind;
       last = moment;
       if (isNew) change(moment, game);
-      turn(game, keeper.now());
+      if (!isEntering) hider?.play(game, keeper.now());
     },
     leave: (): void => {
       roundHold.set(false);
-      usePlayerNamesStore.getState().setShown(true);
+      showNames(true);
       last = null;
       entered = '';
-      work = null;
-      building = null;
+      hider = null;
       endPreparedRound();
     },
   };

@@ -130,7 +130,7 @@
   "fault.not-standing": "しっかりした地面に立ってください。",
   "fault.no-way": "ここへ来る道がありません。",
   "fault.put-back": "最後の有効な場所に戻りました",
-  "found.title": "見つけた！{place}位",
+  "found.title": "見つけた：{place}位",
   "found.first": "1番のりです。",
   "found.behind": "{name}のほうが{time}早かった。",
   "wait.title": "{name}がかくれています",

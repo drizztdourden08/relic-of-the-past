@@ -130,7 +130,7 @@
   "fault.not-standing": "Ponte en suelo firme.",
   "fault.no-way": "Ningún camino llega aquí.",
   "fault.put-back": "De vuelta a tu último sitio válido",
-  "found.title": "¡Encontrado! Puesto {place}",
+  "found.title": "Encontrado: puesto {place}",
   "found.first": "Has sido el primero.",
   "found.behind": "{name} fue {time} más rápido.",
   "wait.title": "{name} se está escondiendo",

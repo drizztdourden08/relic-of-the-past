@@ -130,7 +130,7 @@
   "fault.not-standing": "Mets-toi sur la terre ferme.",
   "fault.no-way": "Aucun chemin ne mène ici.",
   "fault.put-back": "Retour à ton dernier bon endroit",
-  "found.title": "Trouvé ! Place {place}",
+  "found.title": "Trouvé : place {place}",
   "found.first": "Tu étais le premier.",
   "found.behind": "{name} a été plus rapide de {time}.",
   "wait.title": "{name} se cache maintenant",
