@@ -19,6 +19,7 @@ export { COPY_MULTIPLIERS, COPY_MULTIPLIER_LABELS, MAX_HEART_CAP, STARTING_HEART
 export type { DifficultySetting } from '../../world/difficulty/difficulty.type';
 export type { GroveGames } from '../../world/grove';
 export { MINIGAME_PLACE_BY_LOCATION } from '../../world/minigames/places';
+export { MINIGAME_IDS } from '../../world/minigames/minigame-games.constants';
 export { withRaceLuck } from '../../world/minigames/race-luck/with-race-luck';
 export { mazeOfSeed } from '../../world/minigames/maze';
 export type { MazeOfSeed, MazeSettings } from '../../world/minigames/maze';
@@ -47,6 +48,8 @@ export type { CurrencyRow } from '../../world/shops/shop-price-options';
 export { rollShopPrices, shopPricePlanOf } from '../../world/shops/shop-price-plan';
 export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../world/shops/shop-price.type';
 export { priceLabelOf } from '../../world/shops/shop-price-native';
+export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
+export type { SellerTermsView } from '../../world/sellers';
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';
 export type { BuiltInPreset } from '../../world/option-presets';

@@ -22,6 +22,7 @@ interface LockedVanillaInput {
   lockedScope: ReadonlySet<LocationKey>;
   lockedPondGrants: ReadonlyMap<LocationKey, ItemKey>;
   lockedCapacity: ReadonlySet<LocationKey>;
+  bossContainers: readonly LocationKey[];
 }
 
 export type { LockedScopeInput, LockedVanillaInput };

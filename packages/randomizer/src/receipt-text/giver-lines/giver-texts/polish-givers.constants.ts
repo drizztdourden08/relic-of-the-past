@@ -15,9 +15,9 @@ const POLISH_GIVERS: GiverTexts = {
     no: 'Tylko zaglądam',
   },
   zoraPrice: {
-    ask: ['Ła ha ha! Tu nic nie jest za darmo. Za 500 rupii: {item}.', 'Za 500 rupii: {item}.'],
+    ask: ['Ła ha ha! Tu nic nie jest za darmo. Za {price} rupii: {item}.', 'Za {price} rupii: {item}.'],
     prompt: ['Co robisz?'],
-    yes: 'Zapłać 500 rupii',
+    yes: 'Zapłać {price} rupii',
     no: 'Jednak nie',
   },
   zoraSells: [
@@ -39,7 +39,7 @@ const POLISH_GIVERS: GiverTexts = {
   mazeStart: [['Witaj w labiryncie. Dotrzyj do końca w {seconds} sekund, a dostaniesz to: {item}.', 'Do końca w {seconds} sekund i to jest twoje: {item}.'], ['Czas start. Biegnij!']],
   mazeRace: [['Udało się! Gratulacje! Oto twoja nagroda: {item}!', 'Gratulacje! To twoje: {item}!']],
   merchantOffers: {
-    ask: ['Zapraszam! Sprzedam to za jedyne 100 rupii: {item}!', 'Za 100 rupii: {item}!'],
+    ask: ['Zapraszam! Sprzedam to za jedyne {price} rupii: {item}!', 'Za {price} rupii: {item}!'],
     prompt: ['Zainteresowany?'],
     yes: 'Biorę',
     no: 'Nie potrzebuję',

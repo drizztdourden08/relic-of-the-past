@@ -15,9 +15,9 @@ const GERMAN_GIVERS: GiverTexts = {
     no: 'Nur mal schauen',
   },
   zoraPrice: {
-    ask: ['Wah ha ha! Umsonst gibt es nichts. Das kostet 500 Rubine: {item}.', 'Für 500 Rubine: {item}.'],
+    ask: ['Wah ha ha! Umsonst gibt es nichts. Das kostet {price} Rubine: {item}.', 'Für {price} Rubine: {item}.'],
     prompt: ['Was machst du?'],
-    yes: '500 Rubine zahlen',
+    yes: '{price} Rubine zahlen',
     no: 'Doch nicht',
   },
   zoraSells: [
@@ -39,7 +39,7 @@ const GERMAN_GIVERS: GiverTexts = {
   mazeStart: [['Willkommen im Labyrinth. Finde in {seconds} Sekunden zum Ziel, dann bekommst du das hier: {item}.', 'In {seconds} Sekunden zum Ziel, dann gehört es dir: {item}.'], ['Die Zeit läuft. Los!']],
   mazeRace: [['Geschafft! Glückwunsch! Das hier gehört jetzt dir: {item}!', 'Geschafft! Für dich: {item}!']],
   merchantOffers: {
-    ask: ['Nur herbei! Heute für lächerliche 100 Rubine: {item}!', 'Für 100 Rubine: {item}!'],
+    ask: ['Nur herbei! Heute für lächerliche {price} Rubine: {item}!', 'Für {price} Rubine: {item}!'],
     prompt: ['Interesse?'],
     yes: 'Ich nehme es',
     no: 'Brauche ich nicht',

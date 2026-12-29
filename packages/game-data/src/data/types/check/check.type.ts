@@ -94,6 +94,7 @@ interface CheckRecord {
   price?: number;
   shop?: CheckShop;
   pond?: CheckPond;
+  minigame?: string;
   isGuaranteedReward?: boolean;
   tags?: readonly TagId[];
   actorId?: ActorId;

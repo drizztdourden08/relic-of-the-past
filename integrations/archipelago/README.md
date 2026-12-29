@@ -32,6 +32,7 @@ The data folder, the manifest and the build output are generated and gitignored.
 | Rule trees, locations, regions, items, options | the package (`data/*.json`), the same for every player |
 | Which locations exist, the pool, locked spots, readings, seed values | the player file, `pre_rolled.world` |
 | Which items stay in the player's own world ("Own World" keys, maps and compasses) | the player file, `pre_rolled.world.localItems`; the package adds them to Archipelago's own local items |
+| Which items must lie in another player's world ("Different World" keys, maps and compasses) | the player file, `pre_rolled.world.nonLocalItems`; the package adds them to Archipelago's own non-local items |
 | Pond demands, shelf prices, capacity profile (for the client) | the player file, `pre_rolled` |
 | The rules of a race | the player file, `pre_rolled.race`, handed back unchanged in the slot data as `preRolled.race` |
 | The plan of the telepathic hints (spots, awkward places, hinted items, filler order) | the player file, `pre_rolled.hints`, only while `hints` is on |

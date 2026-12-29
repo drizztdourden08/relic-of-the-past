@@ -25,7 +25,7 @@ const LOCATION_FIELDS = ['id', 'areaId', 'name', 'review'] as const satisfies re
 
 const CHECK_FIELDS = [
   'id', 'gameId', 'kind', 'screenId', 'regionId', 'dungeonId', 'subArea', 'name',
-  'vanillaItemIds', 'scope', 'price', 'shop', 'pond',
+  'vanillaItemIds', 'scope', 'price', 'shop', 'pond', 'minigame',
   'isGuaranteedReward', 'tags', 'actorId', 'requirements', 'presence', 'visualNote', 'sourceFunc',
   'eventGroup', 'derived', 'derivedDungeon', 'fallback', 'reachAny', 'now', 'statusOnly', 'review',
 ] as const satisfies readonly (keyof CheckRecord)[];

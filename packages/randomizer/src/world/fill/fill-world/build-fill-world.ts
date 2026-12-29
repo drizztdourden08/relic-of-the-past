@@ -8,6 +8,7 @@ import { capacityPoolCountsOf } from '../../capacity/family-plan';
 import { CAPACITY_POND } from '../../pond/pond-instances';
 import { pondPrizeLocations, presentPondSlots } from '../../pond/pond-spots';
 import { pondVanillaSlotsOf } from '../../pond/pond-vanilla-slots';
+import { PLAIN_DUNGEON_KEYS, startDungeonItemsOf } from '../../dungeon-keys';
 import { checkSpotCount } from './check-spot-count';
 import { resolveFillDefaults } from './defaults/resolve-fill-defaults';
 import { dungeonOwnershipOf } from './dungeon-ownership-of';
@@ -21,7 +22,7 @@ import type { FillWorld, FillWorldOptions } from '../fill-world.type';
 const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
-    pondDemands, unlitEscapeExempt, fourSwordPalace, minigames, actTokens, pickBottle, pickWeapon, pickFiller,
+    pondDemands, unlitEscapeExempt, fourSwordPalace, bossSpots, sellers, minigames, dungeonKeys = PLAIN_DUNGEON_KEYS, actTokens, pickBottle, pickWeapon, pickFiller,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -31,9 +32,13 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const pondSlotLocations = presentPondSlots(ponds, capacity, deliverableCapacityLocations);
   const pondLocations = pondPrizeLocations(ponds, capacity, deliverableCapacityLocations);
   const pondSlots = pondVanillaSlotsOf(ponds, deliverableCapacityLocations, pondSlotsFollowMode);
+  const lockedScope = lockedScopeLocationsOf({
+    includeNpcChecks, includeWorldItems, capacity, deliverableNpcLocations, deliverableWorldLocations, pondSlots, minigames,
+  });
+  const startItems = options.startItems ?? startDungeonItemsOf({ keyDropShuffle, lockedScope, dungeonItems, dungeonKeys });
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
-    storyGates, fourSwordPalace,
+    storyGates, fourSwordPalace, bossSpots, sellers, dungeonKeys, startItems,
     ...(minigames === undefined ? {} : { minigames }),
     ...(actTokens === undefined ? {} : { actTokens }),
     progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
@@ -45,9 +50,6 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   });
   registerRules(world);
   pruneAlwaysAllow(world, accessibility);
-  const lockedScope = lockedScopeLocationsOf({
-    includeNpcChecks, includeWorldItems, capacity, deliverableNpcLocations, deliverableWorldLocations, pondSlots, minigames,
-  });
   const lockedCapacity = ponds[CAPACITY_POND.id].mode === 'capacity'
     ? lockedCapacitySpotsOf(capacity, deliverableCapacityLocations)
     : new Set<LocationKey>();
@@ -64,6 +66,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   });
   const lockedVanilla = lockedVanillaOf({
     world, keyDropShuffle, lockedScope, lockedPondGrants: pondSlots.locked, lockedCapacity,
+    bossContainers: bossSpots?.containers ?? [],
   });
   for (const [location, item] of lockedVanilla) world.placedItems.set(location, item);
   if (pool.uncleWeapon !== undefined) world.placedItems.set(UNCLE_LOCATION, pool.uncleWeapon);

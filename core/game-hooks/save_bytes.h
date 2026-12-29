@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF4A6-0xF4BF, 0xF4C5-0xF4FB) are free.
+// 0xF41F, 0xF4A7-0xF4BF, 0xF4C5-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -164,6 +164,10 @@
 #define SRM_MINIGAME_ITEMS_GIVEN 0xF498
 #define SRM_MINIGAME_ITEMS_GIVEN_COUNT 14
 
+// ─── 0xF4A6: start_items.c, the items a seed lets a new file begin with ───
+// One when this file has them. Written together with the items, zero outside such a seed.
+#define SRM_START_ITEMS_GIVEN 0xF4A6
+
 // ─── 0xF4C0-0xF4C4: grove/grove_save.c, the two games in the clearing of the flute boy ───
 // Two bytes with the most rounds won in a row, the Light World's game first; one with the first wins
 // already rewarded (bit 0 Light World, bit 1 Dark World); two that count the games played, which pick
@@ -230,8 +234,10 @@ _Static_assert(SRM_ARCHERY_GOALS_REACHED >= SRM_MINIGAME_ROUNDS + SRM_MINIGAME_R
                "archery goals overlap the minigame rounds");
 _Static_assert(SRM_MINIGAME_ITEMS_GIVEN >= SRM_ARCHERY_GOALS_REACHED + 1,
                "minigame items given overlap the archery goals");
-_Static_assert(SRM_GROVE_BEST >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
-               "the games in the grove overlap the minigame items given");
+_Static_assert(SRM_START_ITEMS_GIVEN >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
+               "the start items overlap the minigame items given");
+_Static_assert(SRM_GROVE_BEST >= SRM_START_ITEMS_GIVEN + 1,
+               "the games in the grove overlap the start items");
 _Static_assert(SRM_GROVE_FIRST >= SRM_GROVE_BEST + SRM_GROVE_BEST_COUNT && SRM_GROVE_TRIES >= SRM_GROVE_FIRST + 1,
                "the bytes of the games in the grove overlap each other");
 _Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,

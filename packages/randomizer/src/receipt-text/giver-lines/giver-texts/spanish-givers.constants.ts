@@ -15,9 +15,9 @@ const SPANISH_GIVERS: GiverTexts = {
     no: 'Solo pasaba',
   },
   zoraPrice: {
-    ask: ['¡Uaj ja ja! Aquí nada es gratis. Por 500 Rupias: {item}.', 'Por 500 Rupias: {item}.'],
+    ask: ['¡Uaj ja ja! Aquí nada es gratis. Por {price} Rupias: {item}.', 'Por {price} Rupias: {item}.'],
     prompt: ['¿Qué haces?'],
-    yes: 'Pagar 500 Rupias',
+    yes: 'Pagar {price} Rupias',
     no: 'Mejor no',
   },
   zoraSells: [
@@ -39,7 +39,7 @@ const SPANISH_GIVERS: GiverTexts = {
   mazeStart: [['Bienvenido al laberinto. Llega al final en {seconds} segundos y ganas esto: {item}.', 'Al final en {seconds} segundos, y es tuyo: {item}.'], ['El tiempo empieza ahora. ¡Ya!']],
   mazeRace: [['¡Lo lograste! ¡Felicidades! Este es tu premio: {item}.', '¡Felicidades! Es tuyo: {item}.']],
   merchantOffers: {
-    ask: ['¡Acércate! Lo vendo por solo 100 Rupias: {item}.', 'Por 100 Rupias: {item}.'],
+    ask: ['¡Acércate! Lo vendo por solo {price} Rupias: {item}.', 'Por {price} Rupias: {item}.'],
     prompt: ['¿Te interesa?'],
     yes: 'Me lo llevo',
     no: 'No lo necesito',

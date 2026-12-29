@@ -1,8 +1,9 @@
 /* @layer shared-game @kind logic */
 import { USEFUL_ITEMS } from '../../world/pool/item-classes.constants';
 import { isProgressionUnder } from '../../world/pool/progression-class';
-import { modeOfDungeonItem, staysInOwnDungeon } from '../../world/dungeon-items/dungeon-item-modes';
+import { familyOfDungeonItem, modeOfDungeonItem, staysInOwnDungeon } from '../../world/dungeon-items/dungeon-item-modes';
 import { localItemsOf } from './local-items-of';
+import { nonLocalItemsOf } from './non-local-items-of';
 import { PINNED_SORT_BONUS } from './model-items.constants';
 import type { FillWorld } from '../../world/fill/fill-world.type';
 import type { ItemKey } from '../../world/item-ids';
@@ -16,12 +17,12 @@ const countsOf = (items: readonly string[]): Record<string, number> => {
 };
 
 const dungeonItemsOf = (fillWorld: FillWorld): WorldModel['dungeonItems'] => {
-  const { world, pool, itemDungeon, dungeonItems: setting } = fillWorld;
+  const { pool, itemDungeon, dungeonItems: setting } = fillWorld;
   const rankOf = (item: ItemKey, pinned: boolean): number => {
-    const dungeon = world.dungeons.get(itemDungeon.get(item) ?? '');
+    const kind = familyOfDungeonItem(item);
     const bonus = pinned ? PINNED_SORT_BONUS : 0;
-    if (dungeon?.bigKey === item) return 3 + bonus;
-    return (dungeon?.smallKey === item ? 2 : 1) + bonus;
+    if (kind === 'bigKey') return 3 + bonus;
+    return (kind === 'smallKey' ? 2 : 1) + bonus;
   };
   return [...pool.dungeonItems.values()].flat().map((item) => {
     const pinned = staysInOwnDungeon(modeOfDungeonItem(setting, item));
@@ -69,6 +70,7 @@ const itemHalfOf = (input: ItemHalfInput): ItemHalf => {
     classes: Object.fromEntries([...every].sort().map((item) => [item, classOf(item)])),
     forbidden: forbiddenOf(fillWorld, fillable, placeable),
     localItems: localItemsOf(fillWorld, poolItems),
+    nonLocalItems: nonLocalItemsOf(fillWorld, poolItems),
     fillerItem: commonestFiller(pool.filler),
   };
 };
