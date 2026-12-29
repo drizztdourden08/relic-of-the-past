@@ -1,7 +1,7 @@
 /* @layer packages @kind constants */
 const INSTALLER_NOTES: readonly string[] = ['app-update.yml', 'package-type'];
 
-const READ_BYTES = 1024 * 1024;
+const READ_BYTES = 256 * 1024;
 
 const MAX_RANGES = 64;
 

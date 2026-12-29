@@ -3,8 +3,9 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import type { BuildChallenge, ByteRange, ChallengeAnswer, ChallengeRefusal } from '../challenge.type';
 import type { ProgramFolder } from './node.type';
+import { feedFile } from './feed-file';
 import { listProgramFiles } from './list-program-files';
-import { MAX_CHALLENGE_BYTES, MAX_RANGES, NONCE, READ_BYTES } from './node.constants';
+import { MAX_CHALLENGE_BYTES, MAX_RANGES, NONCE } from './node.constants';
 
 const isRange = (value: unknown): boolean => {
   if (value === null || typeof value !== 'object') return false;
@@ -32,10 +33,7 @@ const answerBuildChallenge = async (program: ProgramFolder, challenge: BuildChal
   const refused = badShape(challenge) ?? await badFile(program, ranges);
   if (refused !== null) return { refused };
   const hash = createHash('sha256').update(nonce, 'utf8');
-  for (const { file, from, to } of ranges) {
-    const bytes = program.fs.createReadStream(join(program.root, file), { start: from, end: to - 1, highWaterMark: READ_BYTES });
-    for await (const chunk of bytes) hash.update(chunk as Uint8Array);
-  }
+  for (const range of ranges) await feedFile(hash, program, range);
   return { answer: hash.digest('hex') };
 };
 

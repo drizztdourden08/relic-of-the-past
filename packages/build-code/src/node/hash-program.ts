@@ -4,14 +4,13 @@ import { join } from 'node:path';
 import type { ProgramFile } from '../build.type';
 import { buildHash } from '../hash/build-hash';
 import type { HashedProgram, ListedFile, ProgramFolder } from './node.type';
+import { feedFile } from './feed-file';
 import { listProgramFiles } from './list-program-files';
-import { READ_BYTES } from './node.constants';
 
-const hashFile = async ({ root, fs }: ProgramFolder, { path, isLink }: ListedFile): Promise<ProgramFile> => {
-  const full = join(root, path);
+const hashFile = async (program: ProgramFolder, { path, isLink }: ListedFile): Promise<ProgramFile> => {
   const hash = createHash('sha256');
-  if (isLink) return { path, sha256: hash.update(`link ${await fs.promises.readlink(full)}`).digest('hex') };
-  for await (const chunk of fs.createReadStream(full, { highWaterMark: READ_BYTES })) hash.update(chunk as Uint8Array);
+  if (isLink) hash.update(`link ${await program.fs.promises.readlink(join(program.root, path))}`);
+  else await feedFile(hash, program, { file: path, from: 0, to: Infinity });
   return { path, sha256: hash.digest('hex') };
 };
 
