@@ -40,7 +40,7 @@
     "@capacitor/core": "catalog:",
     "@capacitor/filesystem": "catalog:",
     "@capacitor/haptics": "catalog:",
-    "@drizztdourden08/archipelia-lobby-protocol": "^1.7.0",
+    "@drizztdourden08/archipelia-lobby-protocol": "^1.8.0",
     "@drizztdourden08/brock-catalog": "^0.132.0",
     "@drizztdourden08/brock-core": "^0.132.0",
     "@drizztdourden08/brock-display": "^0.132.0",
