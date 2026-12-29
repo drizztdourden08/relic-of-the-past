@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { createProgram, createTexture } from '../webgl/gl-helpers';
 import { createMeshStore } from './create-mesh-store';
-import { NO_GROUND, RIBBON_LABEL } from './path-ribbon.constants';
+import { HUD_MASK, NO_GROUND, RIBBON_LABEL } from './path-ribbon.constants';
 import type { RibbonLook, RibbonRenderer } from './path-ribbon.type';
 import { RIBBON_UNIFORMS } from './ribbon-gl.constants';
 import type { RibbonGround, RibbonUniforms } from './ribbon-gl.type';
@@ -9,6 +9,7 @@ import { RIBBON_PIXEL_FRAG } from './ribbon-pixel-frag';
 import { RIBBON_SOFT_FRAG } from './ribbon-soft-frag';
 import { RIBBON_VERT } from './ribbon-vert';
 import { setRibbonLook } from './set-ribbon-look';
+import { uploadMask } from './upload-mask';
 
 const createRibbonRenderer = (canvas: HTMLCanvasElement, look: RibbonLook): RibbonRenderer | null => {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -18,17 +19,18 @@ const createRibbonRenderer = (canvas: HTMLCanvasElement, look: RibbonLook): Ribb
   const setLook = setRibbonLook(gl, at, look);
   const meshes = createMeshStore(gl, program);
   const cover = createTexture(gl, gl.NEAREST);
+  const hud = createTexture(gl, gl.NEAREST);
+  uploadMask(gl, { unit: 0, texture: cover, width: 1, height: 1, bytes: new Uint8Array(1) });
+  uploadMask(gl, { unit: 1, texture: hud, width: 1, height: 1, bytes: new Uint8Array(1) });
   const brighter = gl.getExtension('EXT_blend_minmax');
   let ground: RibbonGround = NO_GROUND;
 
   return {
     setCover: (next) => {
       ground = next ? { side: next.side, ...next.origin } : NO_GROUND;
-      if (!next) return;
-      gl.bindTexture(gl.TEXTURE_2D, cover);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, next.side, next.side, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, next.bytes);
+      if (next) uploadMask(gl, { unit: 0, texture: cover, width: next.side, height: next.side, bytes: next.bytes });
     },
+    setHud: (bytes) => uploadMask(gl, { unit: 1, texture: hud, ...HUD_MASK, bytes }),
     draw: (frame) => {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
@@ -39,7 +41,6 @@ const createRibbonRenderer = (canvas: HTMLCanvasElement, look: RibbonLook): Ribb
       gl.enable(gl.BLEND);
       gl.blendEquation(brighter ? brighter.MAX_EXT : gl.FUNC_ADD);
       gl.blendFunc(gl.ONE, gl.ONE);
-      gl.bindTexture(gl.TEXTURE_2D, cover);
       setLook(frame, ground);
       for (const { mesh, from, grown, fade } of frame.ways) {
         meshes.bind(mesh);
@@ -53,6 +54,7 @@ const createRibbonRenderer = (canvas: HTMLCanvasElement, look: RibbonLook): Ribb
     dispose: () => {
       meshes.keepOnly([]);
       gl.deleteTexture(cover);
+      gl.deleteTexture(hud);
       gl.deleteProgram(program);
     },
   };

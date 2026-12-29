@@ -18,6 +18,8 @@ enum { kSaveBlock = 0xf000,
        kMaxSide = 1024,
        kRoomTiles = 64,
        kMapBlocks = 64,
+       kHudRows = 8,
+       kHudCols = 32,
        kTileWords = 16,
        kGroundTiles = 0x2000,
        kFlipX = 0x4000,
@@ -89,6 +91,27 @@ static void CoverArea(int side) {
       CoverTile(block[(row & 1) * 2 + (col & 1)], row, col, side);
     }
   }
+}
+
+// The pixels the game's own status bar draws on, one byte each, so the way stays under it.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathHud(void) {
+  static uint8 hud[kHudRows * kTile * kHudCols * kTile];
+  if (!g_path_view_on) return 0;
+  const BgLayer *bar = &g_zenv.ppu->bgLayer[2];
+  memset(hud, 0, sizeof(hud));
+  for (int at = 0; at < kHudRows * kHudCols; at++) {
+    uint16 word = g_zenv.ppu->vram[bar->tilemapAdr + at];
+    const uint16 *tile = &g_zenv.ppu->vram[bar->tileAdr + (word & 0x3ff) * kTile];
+    for (int y = 0; y < kTile; y++) {
+      uint16 line = tile[word & kFlipY ? kTile - 1 - y : y];
+      uint8 used = line | line >> 8;
+      uint8 *out = &hud[(at / kHudCols * kTile + y) * kHudCols * kTile + at % kHudCols * kTile];
+      for (int x = 0; x < kTile; x++)
+        if (used >> (word & kFlipX ? x : kTile - 1 - x) & 1) out[x] = 255;
+    }
+  }
+  return (int)(uintptr_t)hud;
 }
 
 // The covered pixels of the loaded place: its side as a word, two bytes free, then a byte per pixel.

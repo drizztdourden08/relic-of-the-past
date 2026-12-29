@@ -1,13 +1,7 @@
 /* @layer bridge-wasm @kind data */
-const RIBBON_SOFT_FRAG = `
-precision highp float;
-varying vec2 v_uv; varying vec3 v_side; varying vec2 v_at;
-uniform sampler2D u_cover; uniform vec2 u_coverAt; uniform float u_coverSide;
-float covered(vec2 at) {
-  vec2 p = (at - u_coverAt) / u_coverSide;
-  if (u_coverSide < 1.0 || p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return 0.0;
-  return texture2D(u_cover, p).r;
-}
+import { RIBBON_MASKS_FRAG } from './ribbon-masks-frag';
+
+const RIBBON_SOFT_FRAG = `${RIBBON_MASKS_FRAG}
 uniform vec3 u_deep; uniform vec3 u_pale;
 uniform float u_time, u_from, u_ahead, u_total, u_grow, u_fade, u_strength, u_light, u_move;
 float hash(float n) { return fract(sin(n * 91.3458) * 47453.5453); }
@@ -46,6 +40,7 @@ float whirl(vec2 p, float T, float quiet) {
   return arms + drift + heart;
 }
 void main() {
+  if (underHud(v_at) > 0.5) discard;
   float T = u_time * u_move, light = 0.0, s = v_side.z;
   if (v_side.x > 1.5) {
     light = whirl(v_uv, T + 3.0, v_side.y) * (1.0 - smoothstep(11.0, 15.0, length(v_uv * vec2(1.0, 1.55))));

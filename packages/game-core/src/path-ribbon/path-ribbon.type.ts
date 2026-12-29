@@ -38,6 +38,7 @@ interface RibbonCover {
 interface RibbonFrame {
   view: { left: number; top: number; width: number; height: number };
   ways: readonly RibbonWay[];
+  hudAt: RibbonPoint;
   seconds: number;
   colours: readonly [deep: RibbonRgb, pale: RibbonRgb];
   strength: number;
@@ -47,6 +48,7 @@ interface RibbonFrame {
 
 interface RibbonRenderer {
   setCover: (cover: RibbonCover | null) => void;
+  setHud: (mask: Uint8Array) => void;
   draw: (frame: RibbonFrame) => void;
   dispose: () => void;
 }

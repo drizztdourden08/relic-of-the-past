@@ -30,9 +30,11 @@ const CORNERS = [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const;
 const HEX_COLOUR = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})/i;
 const FULL_BYTE = 255;
 
-const NO_GROUND = { side: 0, x: 0, y: 0 } as const;
+const HUD_MASK = { width: 256, height: 64 } as const;
+
+const NO_GROUND ={ side: 0, x: 0, y: 0 } as const;
 
 export {
-  AHEAD_PX, CORNERS, CORNER_CUTS, FULL_BYTE, HALF_WIDTH_PX, HEX_COLOUR, LINE_STEP_PX, LOOK_STRENGTH, NO_GROUND, PALE_SHARE, RIBBON_COLOURS,
+  AHEAD_PX, CORNERS, CORNER_CUTS, FULL_BYTE, HALF_WIDTH_PX, HEX_COLOUR, HUD_MASK, LINE_STEP_PX, LOOK_STRENGTH, NO_GROUND, PALE_SHARE, RIBBON_COLOURS,
   RIBBON_LABEL, ROUND_PASSES, ROUND_REACH, TANGENT_REACH, VERTEX_FLOATS, WHIRL_HALF_PX, WHIRL_KIND,
 };

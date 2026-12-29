@@ -10,5 +10,6 @@ const PREVIEW_LINE: readonly RibbonPoint[] = [
   { x: -24, y: 28 }, { x: 16, y: 28 }, { x: 40, y: 14 }, { x: 72, y: 14 }, { x: 92, y: 26 }, { x: 112, y: 22 },
 ];
 const PREVIEW_START = -40;
+const NO_HUD_AT: RibbonPoint = { x: 0, y: -1000 };
 
-export { PATH_LOOKS, PREVIEW_LINE, PREVIEW_PIXELS, PREVIEW_SIZE, PREVIEW_START };
+export { NO_HUD_AT, PATH_LOOKS, PREVIEW_LINE, PREVIEW_PIXELS, PREVIEW_SIZE, PREVIEW_START };

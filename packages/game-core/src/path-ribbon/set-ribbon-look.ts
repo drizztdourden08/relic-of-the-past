@@ -8,6 +8,9 @@ const setRibbonLook = (gl: WebGLRenderingContext, at: RibbonUniforms, look: Ribb
   gl.uniform4f(at.view, view.left, view.top, view.width, view.height);
   gl.uniform2f(at.coverAt, ground.x, ground.y);
   gl.uniform1f(at.coverSide, ground.side);
+  gl.uniform1i(at.cover, 0);
+  gl.uniform1i(at.hud, 1);
+  gl.uniform2f(at.hudAt, frame.hudAt.x, frame.hudAt.y);
   gl.uniform3f(at.deep, ...deep);
   gl.uniform3f(at.pale, ...pale);
   gl.uniform1f(at.time, frame.seconds);

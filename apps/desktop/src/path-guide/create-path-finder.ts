@@ -26,6 +26,7 @@ const createPathFinder = (): PathFinder => {
     next.addEventListener('error', giveUp);
     return next;
   };
+  worker = start();
 
   return {
     ask: (order) => new Promise((resolve) => {
