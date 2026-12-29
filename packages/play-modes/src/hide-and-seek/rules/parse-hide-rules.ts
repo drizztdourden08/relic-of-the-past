@@ -6,8 +6,8 @@ import type { HideRules, PlaceKind } from './hide-rules.type';
 import { parsePictureRules } from './parse-picture-rules';
 import { parseRoundCount } from './parse-round-count';
 import { parseTextList } from './parse-text-list';
+import { choiceAt, flagAt, listAt, numberAt, recordAt, refuseTwice } from './readers';
 import type { Limit, ParsedHideRules, Refuse, RuleRefusal } from './refusal.type';
-import { choiceAt, flagAt, listAt, numberAt, recordAt, refuseTwice } from './rule-readers';
 
 const parsePlaces = (value: unknown, refuse: Refuse): HideRules['places'] => {
   const { kinds: wanted, regions } = recordAt(value, 'places', refuse);

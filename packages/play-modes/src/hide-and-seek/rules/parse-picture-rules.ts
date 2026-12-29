@@ -1,11 +1,9 @@
 /* @layer package @kind logic */
 import { CLUES, HIDE_LIMITS, PICTURE_AROUND, PICTURE_KINDS } from './hide-rules.constants';
 import type { ClueStep, PictureRules, PieceSize } from './hide-rules.type';
+import { CLUES_FIELD, SIZES_FIELD } from './parse-rules.constants';
+import { choiceAt, listAt, numberAt, recordAt, refuseTwice } from './readers';
 import type { Refuse } from './refusal.type';
-import { choiceAt, listAt, numberAt, recordAt, refuseTwice } from './rule-readers';
-
-const SIZES_FIELD = 'picture.sizes';
-const CLUES_FIELD = 'picture.clues';
 
 const parseSizes = (value: unknown, refuse: Refuse): PieceSize[] => {
   const sizes = listAt(value, SIZES_FIELD, HIDE_LIMITS.steps, refuse).map((size): PieceSize => (

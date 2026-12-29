@@ -1,8 +1,7 @@
 /* @layer package @kind logic */
+import { SECOND_MS } from '../clock/clock.constants';
 import type { HideRules } from '../rules/hide-rules.type';
 import { stepAt } from './step-at';
-
-const SECOND_MS = 1000;
 
 const msToNextStep = (rules: Pick<HideRules, 'picture'>, sinceMs: number): number | null => {
   const { everySeconds, sizes } = rules.picture;

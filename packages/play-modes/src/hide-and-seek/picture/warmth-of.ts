@@ -1,5 +1,5 @@
 /* @layer package @kind logic */
-type Warmth = 'warmer' | 'colder' | 'same';
+import type { Warmth } from './picture.type';
 
 const warmthOf = (before: number | null, now: number | null): Warmth => {
   if (before === null || now === null || before === now) return 'same';
@@ -7,4 +7,3 @@ const warmthOf = (before: number | null, now: number | null): Warmth => {
 };
 
 export { warmthOf };
-export type { Warmth };

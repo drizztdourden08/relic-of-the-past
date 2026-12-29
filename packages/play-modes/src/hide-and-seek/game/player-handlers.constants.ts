@@ -3,6 +3,7 @@ import { noteFinding } from '../round/note-finding';
 import { HIDE_LIMITS } from '../rules/hide-rules.constants';
 import type { HidePlayer, PlayerEventKind, PlayerHandler } from './hide-game.type';
 import { removePlayer } from './remove-player';
+import { roundWithPlayer } from './round-with-player';
 import { withRound } from './with-round';
 
 const withAway = (players: readonly HidePlayer[], player: string, awaySince: number | null): HidePlayer[] => (
@@ -24,8 +25,7 @@ const addPlayer: PlayerHandler = (game, player) => {
     ...game,
     players: [...players, { id: player, awaySince: null }],
     order: order.includes(player) ? order : [...order, player],
-    round: round.kind === 'hiding' ? { ...round, seekers: [...round.seekers, player] }
-      : round.kind === 'waiting' && round.hider === '' ? { ...round, hider: player } : round,
+    round: roundWithPlayer(round, player),
   };
 };
 

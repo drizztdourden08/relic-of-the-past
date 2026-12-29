@@ -1,4 +1,6 @@
 /* @layer package @kind types */
+import type { HideRules } from '../rules/hide-rules.type';
+
 interface PictureSize {
   width: number;
   height: number;
@@ -16,4 +18,14 @@ interface PictureSpot {
 
 interface PicturePiece extends PicturePoint, PictureSize {}
 
-export type { PicturePiece, PicturePoint, PictureSize, PictureSpot };
+interface PieceRequest {
+  rules: Pick<HideRules, 'picture'>;
+  step: number;
+  screen: PictureSize;
+  spot: PictureSpot;
+  link: PicturePoint | null;
+}
+
+type Warmth = 'warmer' | 'colder' | 'same';
+
+export type { PicturePiece, PicturePoint, PictureSize, PictureSpot, PieceRequest, Warmth };

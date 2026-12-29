@@ -1,10 +1,9 @@
 /* @layer package @kind logic */
 import { HIDE_LIMITS } from './hide-rules.constants';
 import type { NextHider, RoundCount } from './hide-rules.type';
+import { ROUND_KINDS } from './parse-rules.constants';
+import { choiceAt, numberAt, recordAt } from './readers';
 import type { Refuse } from './refusal.type';
-import { choiceAt, numberAt, recordAt } from './rule-readers';
-
-const ROUND_KINDS: readonly RoundCount['kind'][] = ['count', 'everybody', 'points'];
 
 const parseRoundCount = (value: unknown, nextHider: NextHider, refuse: Refuse): RoundCount => {
   const { kind: wanted, count, points } = recordAt(value, 'rounds', refuse);

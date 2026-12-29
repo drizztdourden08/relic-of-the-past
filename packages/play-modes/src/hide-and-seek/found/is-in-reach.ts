@@ -1,14 +1,8 @@
 /* @layer package @kind logic */
-import type { FoundRange, HideRules } from '../rules/hide-rules.type';
-import { TILE_PX } from './found.constants';
+import type { HideRules } from '../rules/hide-rules.type';
 import type { Spot } from './place.type';
+import { REACH_PX } from './reach.constants';
 import { samePlace } from './same-place';
-
-const REACH_PX: Readonly<Record<FoundRange, (tiles: number) => number>> = {
-  screen: () => Infinity,
-  near: (tiles) => tiles * TILE_PX,
-  touch: () => TILE_PX,
-};
 
 const isInReach = ({ found }: Pick<HideRules, 'found'>, hider: Spot, seeker: Spot): boolean => {
   const { place } = hider;

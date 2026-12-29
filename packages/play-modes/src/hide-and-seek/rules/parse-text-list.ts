@@ -1,7 +1,7 @@
 /* @layer package @kind logic */
 import { HIDE_LIMITS } from './hide-rules.constants';
+import { listAt, refuseTwice } from './readers';
 import type { Limit, Refuse } from './refusal.type';
-import { listAt, refuseTwice } from './rule-readers';
 
 const parseTextList = (value: unknown, field: string, limit: Limit, refuse: Refuse): string[] => {
   const { min, max } = HIDE_LIMITS.textLength;

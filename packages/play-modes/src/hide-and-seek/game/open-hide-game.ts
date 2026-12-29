@@ -1,17 +1,18 @@
 /* @layer package @kind logic */
 import { drawOne } from '../seed/draw-one';
 import { shuffled } from '../seed/shuffled';
-import type { HideGame, NewHideGame } from './hide-game.type';
+import type { HideGame, HideGameSetup } from './hide-game.type';
 
-const firstHiderOf = ({ rules, players, seed, firstHider }: NewHideGame, order: readonly string[]): string => {
+const firstHiderOf = ({ rules: { nextHider }, players, seed, firstHider }: HideGameSetup, order: readonly string[]): string => {
   if (firstHider !== undefined && players.includes(firstHider)) return firstHider;
-  const chosen = rules.nextHider === 'same' ? players[0] : rules.nextHider === 'random-order' ? order[0] : drawOne(players, seed, 'hider:1');
-  return chosen ?? '';
+  if (nextHider === 'same') return players[0] ?? '';
+  if (nextHider === 'random-order') return order[0] ?? '';
+  return drawOne(players, seed, 'hider:1') ?? '';
 };
 
-const openHideGame = (request: NewHideGame): HideGame => {
-  const { rules, seed } = request;
-  const players = [...new Set(request.players)];
+const openHideGame = (setup: HideGameSetup): HideGame => {
+  const { rules, seed } = setup;
+  const players = [...new Set(setup.players)];
   const order = shuffled(players, seed);
   return {
     rules,
@@ -19,7 +20,7 @@ const openHideGame = (request: NewHideGame): HideGame => {
     now: 0,
     players: players.map((id) => ({ id, awaySince: null })),
     order,
-    round: { kind: 'waiting', number: 1, hider: firstHiderOf({ ...request, players }, order) },
+    round: { kind: 'waiting', number: 1, hider: firstHiderOf({ ...setup, players }, order) },
     results: [],
     end: null,
   };

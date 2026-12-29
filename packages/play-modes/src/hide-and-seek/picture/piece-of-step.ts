@@ -1,14 +1,5 @@
 /* @layer package @kind logic */
-import type { HideRules } from '../rules/hide-rules.type';
-import type { PicturePiece, PicturePoint, PictureSize, PictureSpot } from './picture.type';
-
-interface PieceRequest {
-  rules: Pick<HideRules, 'picture'>;
-  step: number;
-  screen: PictureSize;
-  spot: PictureSpot;
-  link: PicturePoint | null;
-}
+import type { PicturePiece, PieceRequest } from './picture.type';
 
 const startOf = (middle: number, length: number, room: number): number => (
   Math.min(Math.max(0, Math.round(middle - length / 2)), room - length)

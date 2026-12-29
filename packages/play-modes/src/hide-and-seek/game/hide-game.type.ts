@@ -20,7 +20,7 @@ interface HideGame {
   end: GameEnd | null;
 }
 
-interface NewHideGame {
+interface HideGameSetup {
   rules: HideRules;
   players: readonly string[];
   seed: string;
@@ -50,6 +50,12 @@ type PlayerHandler = (game: HideGame, player: string) => HideGame;
 
 type TableHandler = (game: HideGame) => HideGame;
 
+interface DueChange {
+  at: number;
+  run: TableHandler;
+}
+
 export type {
-  GameEnd, HideEvent, HideGame, HidePlayer, NewHideGame, PlayerEventKind, PlayerHandler, StartRefusal, TableEventKind, TableHandler,
+  DueChange, GameEnd, HideEvent, HideGame, HideGameSetup, HidePlayer, PlayerEventKind, PlayerHandler, StartRefusal, TableEventKind,
+  TableHandler,
 };

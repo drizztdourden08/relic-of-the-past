@@ -1,5 +1,5 @@
 /* @layer package @kind logic */
-const SECOND_MS = 1000;
+import { SECOND_MS } from '../clock/clock.constants';
 
 const secondsAfter = (at: number, seconds: number | null): number | null => (seconds === null ? null : at + seconds * SECOND_MS);
 
