@@ -186,7 +186,7 @@
                   "hint": {
                     "words": {
                       "en": "Put it here", "de": "Hier ablegen", "es": "Poner aquí", "fr": "Poser ici", "it": "Metti qui",
-                      "ja": "ここに置く", "nl": "Hier neerleggen", "pl": "Połóż tutaj", "pt": "Pôr aqui", "sv": "Lägg här"
+                      "ja": "ここに置く", "nl": "Leg hier neer", "pl": "Połóż tutaj", "pt": "Pôr aqui", "sv": "Lägg här"
                     }
                   }
                 },
@@ -613,7 +613,7 @@
                   "hint": {
                     "words": {
                       "en": "Put it here", "de": "Hier ablegen", "es": "Poner aquí", "fr": "Poser ici", "it": "Metti qui",
-                      "ja": "ここに置く", "nl": "Hier neerleggen", "pl": "Połóż tutaj", "pt": "Pôr aqui", "sv": "Lägg här"
+                      "ja": "ここに置く", "nl": "Leg hier neer", "pl": "Połóż tutaj", "pt": "Pôr aqui", "sv": "Lägg här"
                     }
                   }
                 }
@@ -5763,8 +5763,8 @@
         "act": {"do": "stop-assigning"},
         "hint": {
           "words": {
-            "en": "Put back", "de": "Zurück legen", "es": "Devolver", "fr": "Remettre", "it": "Rimetti",
-            "ja": "元に戻す", "nl": "Terug leggen", "pl": "Odłóż", "pt": "Devolver", "sv": "Lägg tillbaka"
+            "en": "Put back", "de": "Ablegen", "es": "Devolver", "fr": "Remettre", "it": "Rimetti",
+            "ja": "元に戻す", "nl": "Leg terug", "pl": "Odłóż", "pt": "Devolver", "sv": "Lägg tillbaka"
           }
         }
       },
@@ -6660,8 +6660,8 @@
                           "transition": {
                             "properties": ["opacity"],
                             "duration": 170,
-                            "enter": {"properties": ["opacity"], "duration": 200},
-                            "exit": {"properties": ["opacity"], "duration": 90}
+                            "enter": {"properties": ["opacity"], "duration": 220, "easing": "ease-in"},
+                            "exit": {"properties": ["opacity"], "duration": 60}
                           },
                           "children": [
                             {
@@ -6728,6 +6728,12 @@
                         "child": {
                           "kind": "container",
                           "id": "side-hero",
+                          "transition": {
+                            "properties": ["opacity"],
+                            "duration": 170,
+                            "enter": {"properties": ["opacity"], "duration": 220, "easing": "ease-in"},
+                            "exit": {"properties": ["opacity"], "duration": 60}
+                          },
                           "layout": "grid",
                           "columns": ["fill"],
                           "rows": ["fill"],
