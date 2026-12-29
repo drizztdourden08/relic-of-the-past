@@ -1,17 +1,21 @@
 /* @layer renderer-components @kind logic */
-import { deathLinkOnlineNotice } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { OnlineNotice } from '@drizztdourden08/brock-randomizer/archipelago';
-import { onlineEvents } from '@drizztdourden08/brock-randomizer/session';
-import { isToastQuiet } from '@app/game/play-quiet';
+import { startNoticeFeed } from './start-notice-feed';
 
-const watchOnlineNotices = (admit: (notice: OnlineNotice) => void): (() => void) => {
-  const take = (notice: OnlineNotice): void => {
-    if (!isToastQuiet(0)) admit(notice);
+const listeners = new Set<(notice: OnlineNotice) => void>();
+const feed: { stop: (() => void) | null } = { stop: null };
+
+const tell = (notice: OnlineNotice): void => listeners.forEach((listener) => listener(notice));
+
+const watchOnlineNotices = (listener: (notice: OnlineNotice) => void): (() => void) => {
+  listeners.add(listener);
+  feed.stop ??= startNoticeFeed(tell);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size > 0) return;
+    feed.stop?.();
+    feed.stop = null;
   };
-  return onlineEvents.add((event) => {
-    if (event.type === 'notice') take(event.notice);
-    if (event.type === 'death-link') take(deathLinkOnlineNotice(event.notice));
-  });
 };
 
 export { watchOnlineNotices };

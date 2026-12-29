@@ -169,6 +169,7 @@
   "check-kind.shop-slot": "Shop Slot",
   "check-kind.pond-slot": "Pond Slot",
   "notice.item-received": "Received {item} from {player}",
+  "notice.item-received-server": "Received {item} from the server",
   "notice.item-sent": "{item} sent to {player}",
   "notice.own-check": "You found your {item}",
   "notice.other-found": "{player} found their {item}",

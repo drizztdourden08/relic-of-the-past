@@ -1270,6 +1270,11 @@ completed, as the room does. The game's own completion flags are never written: 
 app's view alone, and it goes with the online session. `addCollectedChecks` returns true when any
 id was new. `withCollectedChecks` adds every collected check to the completed set the save shows.
 
+`takeRetakenChecks` names the collected checks the save came to hold since the last poll: a chest opened
+again on an older save. The bits of the room Link stands in are only readable in plain play, so a text box
+hides them and gives them back when it closes. The save's own set is therefore renewed in plain play only
+(`playMoment`), or each text box would report the checks of that room as taken again.
+
 ## packages/navigation/src/tracker/completed-checks-core.ts
 
 The per-check completion sweep, shared by the live poller (flag-polling) and the offline battery

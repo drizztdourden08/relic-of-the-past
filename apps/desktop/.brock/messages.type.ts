@@ -7529,6 +7529,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:check-kind.shop-slot': Record<never, never>;
     'randomizer-rotp:check-kind.pond-slot': Record<never, never>;
     'randomizer-rotp:notice.item-received': { item: string | number; player: string | number };
+    'randomizer-rotp:notice.item-received-server': { item: string | number };
     'randomizer-rotp:notice.item-sent': { item: string | number; player: string | number };
     'randomizer-rotp:notice.own-check': { item: string | number };
     'randomizer-rotp:notice.other-found': { player: string | number; item: string | number };

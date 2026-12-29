@@ -16,7 +16,7 @@ vi.mock('@rotp/game-core', async (importOriginal) => {
 });
 vi.mock('@app/game/tracker', async () => {
   const { pollModule: fake } = await import('./poll-fake-module');
-  return { getCompletedChecks: () => fake.completed };
+  return { getCompletedChecks: () => fake.completed, pollRoomFlags: (): void => undefined };
 });
 vi.mock('@rotp/randomizer', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),

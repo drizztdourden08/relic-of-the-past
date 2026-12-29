@@ -169,6 +169,7 @@
   "check-kind.shop-slot": "Miejsce w sklepie",
   "check-kind.pond-slot": "Miejsce w stawie",
   "notice.item-received": "Otrzymano od gracza {player}: {item}",
+  "notice.item-received-server": "Otrzymano od serwera: {item}",
   "notice.item-sent": "Wysłano do gracza {player}: {item}",
   "notice.own-check": "Znaleziono twój przedmiot: {item}",
   "notice.other-found": "{player} znajduje swój przedmiot: {item}",

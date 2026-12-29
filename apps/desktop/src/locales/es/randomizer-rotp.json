@@ -169,6 +169,7 @@
   "check-kind.shop-slot": "Puesto de tienda",
   "check-kind.pond-slot": "Puesto de estanque",
   "notice.item-received": "Has recibido {item} de {player}",
+  "notice.item-received-server": "Has recibido {item} del servidor",
   "notice.item-sent": "Enviado a {player}: {item}",
   "notice.own-check": "Has encontrado tu objeto: {item}",
   "notice.other-found": "{player} ha encontrado su objeto: {item}",

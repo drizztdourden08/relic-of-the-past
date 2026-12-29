@@ -108,8 +108,8 @@ With either flag, the `--auto-state` save load and the `--input-script` wait (up
 ```
 
 - `location-checked` is written when this instance reports a check (the line is written even if the server is not reachable yet; the report is then sent on connect).
-- `item-received` is written when an item the server sent is handed to the game, or arrives back as the echo of this instance's own pickup. `from` is the sending player, or `the server` for items the server sent itself; `self` is true when the sender is this slot.
-- `disconnected` reasons are `connection lost` (the link dropped; the client retries) and `session stopped`.
+- `item-received` is written when an item the server sent is handed to the game. `from` is the sending player, or `the server` for items the server sent itself; `self` is true when the sender is this slot. An item Link picked up himself comes back from the server as an echo; the game has already given it, so the echo writes no line.
+- `disconnected` carries the reason in English: `Connection lost` or `Could not reach the server` (the client retries), the text of a refusal, or the line of a closed session.
 
 For example, two instances playing the same multiworld, one through a lobby and one by hand:
 

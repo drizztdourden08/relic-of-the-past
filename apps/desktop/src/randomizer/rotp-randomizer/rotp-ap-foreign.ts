@@ -5,6 +5,7 @@ import type { ForeignHooks } from './rotp-ap-foreign.type';
 import type { ApplyContext } from '@drizztdourden08/brock-randomizer/session';
 import { applyForeignIcons } from '@app/game/foreign-icons';
 import { streamerModeOn } from '@app/hooks/streamer-mode-on';
+import { shownSenderOf } from '@app/game/randomizer-client/receipt-voice';
 import { setForeignOwners } from '@app/game/randomizer-client/session-store/set-foreign-owners';
 
 const foreignItemsOf = (placement: Placement, foreign: NonNullable<ApplyContext['foreign']>): Map<LocationKey, ForeignItem> => {
@@ -25,8 +26,6 @@ const ownersOf = (items: ReadonlyMap<LocationKey, ForeignItem>): ForeignOwners =
 const shownItem = (entry: ForeignItem | undefined): ForeignItem | undefined =>
   (entry !== undefined && streamerModeOn() ? { ...entry, owner: undefined } : entry);
 
-const shownPlayerOf = (player: string): string | undefined => (streamerModeOn() ? undefined : player);
-
 const rotpApForeignHooks = async (placement: Placement, ctx: ApplyContext): Promise<ForeignHooks> => {
   if (ctx.foreign === undefined) return {};
   const items = foreignItemsOf(placement, ctx.foreign);
@@ -34,7 +33,7 @@ const rotpApForeignHooks = async (placement: Placement, ctx: ApplyContext): Prom
   stopScoutedTexts();
   const coreTookPictures = items.size > 0 && await applyForeignIcons(TAG);
   const foreignItemOf: ForeignItemOf = (location) => shownItem(items.get(location));
-  const hooks = { foreignItemOf, shownPlayerOf };
+  const hooks: ForeignHooks = { foreignItemOf, shownPlayerOf: shownSenderOf };
   return coreTookPictures
     ? { ...hooks, foreignIconIdOf: (location: LocationKey) => foreignIconIdOfGame(items.get(location)?.game) }
     : hooks;

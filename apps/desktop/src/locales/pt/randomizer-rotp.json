@@ -169,6 +169,7 @@
   "check-kind.shop-slot": "Vaga de loja",
   "check-kind.pond-slot": "Vaga de lago",
   "notice.item-received": "Você recebeu {item} de {player}",
+  "notice.item-received-server": "Você recebeu {item} do servidor",
   "notice.item-sent": "Enviado para {player}: {item}",
   "notice.own-check": "Você encontrou seu item: {item}",
   "notice.other-found": "{player} encontrou o próprio item: {item}",

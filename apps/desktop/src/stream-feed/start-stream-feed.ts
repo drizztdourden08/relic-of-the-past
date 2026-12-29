@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import type { Demand, SliceKind } from '@rotp/stream-views';
 import { itemBook } from './books/item-book';
+import { noticeBook } from './books/notice-book';
 import { createFrameTap } from './frame-tap/create-frame-tap';
 import { createSliceSender } from './send/create-slice-sender';
 import { createSoundFeed } from './sound';
@@ -15,7 +16,7 @@ const startStreamFeed = ({ port, sound }: StreamFeedDeps): StreamFeedRun => {
     post: (packet) => port.postMessage(packet),
     handOver: (soundPort) => port.postMessage({ sound: true }, [soundPort]),
   });
-  const stopItems = itemBook.watch(() => undefined);
+  const stopBooks = [itemBook, noticeBook].map((book) => book.watch(() => undefined));
   const live = new Map<SliceKind, Stop>();
   const state: { demand: Demand; sound: SoundSettings } = { demand: NO_DEMAND, sound };
   const open = <K extends SliceKind>(kind: K): void => {
@@ -52,7 +53,7 @@ const startStreamFeed = ({ port, sound }: StreamFeedDeps): StreamFeedRun => {
     stop: () => {
       follow(NO_DEMAND);
       soundFeed.stop();
-      stopItems();
+      stopBooks.forEach((stop) => stop());
     },
   };
 };

@@ -19,6 +19,7 @@ import { OnlineNoticeToast } from './sub-components/OnlineNoticeToast';
 import { PlayAreaNotice } from './sub-components/PlayAreaNotice';
 import type { PlayAreaNoticeItem } from './sub-components/PlayAreaNotice.type';
 import { checkName } from '@app/game/record-text';
+import { inGameLanguage } from '@app/shell/game-locale';
 import { COMPACT_HEIGHT, MAX_VISIBLE, TOAST_DURATION_MS } from './CheckToasts.constants';
 import type { CheckToastsProps } from './CheckToasts.type';
 import './CheckToasts.css';
@@ -36,7 +37,7 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
 
   const toasts: PlayAreaNoticeItem[] = useMemo(() => entries.map((moment) => ({
     id: moment.id,
-    label: [moment.check, ...moment.more].map(checkName).join(', '),
+    label: inGameLanguage(() => [moment.check, ...moment.more].map(checkName).join(', ')),
     content: <CheckMomentToast moment={moment} run={run} />,
   })), [entries, run]);
 

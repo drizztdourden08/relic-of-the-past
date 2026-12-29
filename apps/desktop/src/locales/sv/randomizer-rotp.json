@@ -169,6 +169,7 @@
   "check-kind.shop-slot": "Butiksplats",
   "check-kind.pond-slot": "Dammplats",
   "notice.item-received": "Du fick {item} från {player}",
+  "notice.item-received-server": "Du fick {item} från servern",
   "notice.item-sent": "Skickat till {player}: {item}",
   "notice.own-check": "Du hittade ditt föremål: {item}",
   "notice.other-found": "{player} hittade sitt föremål: {item}",
