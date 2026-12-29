@@ -723,5 +723,10 @@
   "schema.map.key": "Doors for a small key",
   "schema.map.big-key": "Doors for the Big Key",
   "schema.map.slat": "Shutters",
-  "variable.map-floors.note": "How many floors of the dungeon the map can show."
+  "variable.map-floors.note": "How many floors of the dungeon the map can show.",
+  "map.floor.hall": "Hall",
+  "map.floor.dark": "Dark",
+  "map.floor.water": "Water",
+  "map.floor.hidden": "Hidden",
+  "variable.map-floors-named.note": "1 when the floors of the dungeon have names instead of numbers."
 }
