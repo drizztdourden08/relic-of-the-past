@@ -1869,7 +1869,7 @@
                   "kind": "element",
                   "id": "cross",
                   "$comment": "The D-pad is one picture in the middle of its four items.",
-                  "element": {"type": "glyph", "position": "DPAD"},
+                  "element": {"type": "glyph", "position": "DPAD", "live": true},
                   "size": {"w": {"px": 14}, "h": {"px": 14}},
                   "place": {"column": 1, "row": 1},
                   "justifySelf": "center",

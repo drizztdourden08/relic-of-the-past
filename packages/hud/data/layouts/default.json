@@ -1665,7 +1665,6 @@
                       {
                         "if": "focus_slot == slot or picked_slot == slot",
                         "style": {
-                          "background": "rgba(0, 216, 0, 0.2)",
                           "border": {
                             "width": 1,
                             "color": "$focus"
@@ -1675,7 +1674,6 @@
                       {
                         "if": "pressed == 1",
                         "style": {
-                          "background": "rgba(0, 216, 0, 0.4)",
                           "border": {
                             "width": 1,
                             "color": "$focus-light"
@@ -1685,7 +1683,6 @@
                       {
                         "if": "focused == 1",
                         "style": {
-                          "background": "rgba(0, 216, 0, 0.3)",
                           "border": {
                             "width": 1,
                             "color": "$focus-light",
@@ -1991,7 +1988,7 @@
               "row": 1
             },
             "margin": {
-              "top": 19.5
+              "top": 22
             }
           }
         ]

@@ -12,7 +12,6 @@
     "dusk-top": "rgba(55, 61, 56, 0.85)",
     "dusk": "rgba(32, 37, 32, 0.87)",
     "dusk-low": "rgba(22, 24, 20, 0.89)",
-    "paper": "#d8cdae",
     "paper-line": "#f6ebc8",
     "inset": "rgba(76, 60, 58, 0.97)",
     "inset-low": "rgba(66, 50, 49, 0.97)",
@@ -650,20 +649,13 @@
                 "states": [
                   {
                     "if": "(focus_slot == slot and focus_owned == 1) or picked_slot == slot",
-                    "style": {
-                      "background": "rgba(31, 138, 230, 0.35)",
-                      "border": {"width": 0.8, "color": "$blue-top"}
-                    }
+                    "style": {"border": {"width": 0.9, "color": "$blue-top"}}
                   },
-                  {
-                    "if": "pressed == 1",
-                    "style": {"background": "rgba(88, 185, 255, 0.5)", "border": {"width": 1, "color": "#ffffff"}}
-                  },
+                  {"if": "pressed == 1", "style": {"border": {"width": 1, "color": "#ffffff"}}},
                   {
                     "if": "focused == 1",
                     "style": {
-                      "background": "$paper",
-                      "border": {"width": 0.8, "color": "$paper-line"},
+                      "border": {"width": 1.1, "color": "$paper-line"},
                       "shadow": [{"x": 0, "y": 1, "blur": 2.4, "color": "rgba(0, 0, 0, 0.7)"}]
                     }
                   }
