@@ -607,6 +607,13 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
 
+// ─── The minigames of a seed (minigames/) ───
+#include "minigames/archery_goals.h"
+#include "minigames/maze_field.h"
+#include "minigames/maze_race.h"
+#include "minigames/minigame_play.h"
+#include "minigames/minigame_prices.h"
+
 // ─── Sprite packs: a cast member drawn with a pack's own cells and colors (sprite_replace.c) ───
 #include "sprite_replace.h"
 

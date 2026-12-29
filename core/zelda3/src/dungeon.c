@@ -5932,6 +5932,13 @@ uint8 OpenMiniGameChest(int *chest_position) {  // 81edab
 
   vram_upload_offset += 24;
 
+  int listed = GameHook_MinigameChest();
+  if (listed >= 0) {
+    nmi_load_bg_from_vram = 1;
+    sound_effect_2 = 14;
+    return listed;
+  }
+
   uint8 rv;
 
   uint16 r16 = some_menu_ctr;

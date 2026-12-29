@@ -5226,6 +5226,7 @@ void StartMovementCollisionChecks_X_HandleOutdoors() {  // 87c8e9
     } else {
       LinkHop_FindTileToLandOnSouth();
     }
+    GameHook_SideJumpLanded();
     link_x_coord = xbak;
     return;
   }  // endif_5
@@ -6737,6 +6738,8 @@ void DiggingGameGuy_AttemptPrizeSpawn() {  // 9dfd5c
   static const int8 kDiggingGameGuy_Xvel[2] = { -16, 16 };
   static const int8 kDiggingGameGuy_X[2] = { 0, 19 };
   static const uint8 kDiggingGameGuy_Items[4] = { 0xdb, 0xda, 0xd9, 0xdf };
+  if (GameHook_DigByList())
+    return;
 
   beamos_x_hi[1]++;
   if (link_y_coord >= 0xb18)

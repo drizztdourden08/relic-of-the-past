@@ -3945,9 +3945,11 @@ void Overworld_LoadSprites() {  // 89c4ac
       byte_7E0FFD++;
       continue;
     }
-    uint8 r2 = (src[0] >> 4) << 2;
-    uint8 r6 = (src[1] >> 4) + r2;
-    uint8 r5 = src[1] & 0xf | src[0] << 4;
+    uint8 x = src[1], y = src[0];
+    GameHook_MazeSpritePlace(src[2], &x, &y);
+    uint8 r2 = (y >> 4) << 2;
+    uint8 r6 = (x >> 4) + r2;
+    uint8 r5 = x & 0xf | y << 4;
     sprite_where_in_overworld[r5 | r6 << 8] = src[2] + 1;
   }
 }

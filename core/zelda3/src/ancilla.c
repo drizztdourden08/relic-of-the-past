@@ -2044,6 +2044,7 @@ void Ancilla09_Arrow(int k) {  // 88a131
           byte_7E0B88++;
         sprite_B[j] = byte_7E0B88;
         sprite_G[j] += 1;
+        GameHook_ArcheryHit();
       } else {
         sprite_delay_aux3[j] = 4;
         byte_7E0B88 = 0;

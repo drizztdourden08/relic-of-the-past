@@ -36,6 +36,7 @@ const PORTUGUESE_GIVERS: GiverTexts = {
     ['Uhh... Eu queria lhe dar isto: {item}.', 'Isto é para você: {item}.'],
   ],
   stumpy: [['Então eu lhe dou isto: {item}. Boa sorte!', 'Isto é para você: {item}.']],
+  mazeStart: [['Bem-vindo ao labirinto. Chegue ao fim em {seconds} segundos e ganhe isto: {item}.', 'Ao fim em {seconds} segundos, e é seu: {item}.'], ['O tempo começa agora. Vá!']],
   mazeRace: [['Você conseguiu! Parabéns! Este é o seu prêmio: {item}!', 'Parabéns! É seu: {item}!']],
   merchantOffers: {
     ask: ['Venha ver! À venda por apenas 100 Rupias: {item}!', 'Por 100 Rupias: {item}!'],

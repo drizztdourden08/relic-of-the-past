@@ -36,6 +36,7 @@ const GERMAN_GIVERS: GiverTexts = {
     ['Uhh... Das wollte ich dir geben: {item}.', 'Für dich: {item}.'],
   ],
   stumpy: [['Dann gebe ich dir das hier: {item}. Viel Glück!', 'Für dich: {item}.']],
+  mazeStart: [['Willkommen im Labyrinth. Finde in {seconds} Sekunden zum Ziel, dann bekommst du das hier: {item}.', 'In {seconds} Sekunden zum Ziel, dann gehört es dir: {item}.'], ['Die Zeit läuft. Los!']],
   mazeRace: [['Geschafft! Glückwunsch! Das hier gehört jetzt dir: {item}!', 'Geschafft! Für dich: {item}!']],
   merchantOffers: {
     ask: ['Nur herbei! Heute für lächerliche 100 Rubine: {item}!', 'Für 100 Rubine: {item}!'],

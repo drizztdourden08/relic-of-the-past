@@ -36,6 +36,7 @@ const POLISH_GIVERS: GiverTexts = {
     ['Ech... Chciałem ci to dać: {item}.', 'To dla ciebie: {item}.'],
   ],
   stumpy: [['W takim razie daję ci to: {item}. Powodzenia!', 'To dla ciebie: {item}.']],
+  mazeStart: [['Witaj w labiryncie. Dotrzyj do końca w {seconds} sekund, a dostaniesz to: {item}.', 'Do końca w {seconds} sekund i to jest twoje: {item}.'], ['Czas start. Biegnij!']],
   mazeRace: [['Udało się! Gratulacje! Oto twoja nagroda: {item}!', 'Gratulacje! To twoje: {item}!']],
   merchantOffers: {
     ask: ['Zapraszam! Sprzedam to za jedyne 100 rupii: {item}!', 'Za 100 rupii: {item}!'],

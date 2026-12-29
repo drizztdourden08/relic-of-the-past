@@ -15,6 +15,7 @@ import { foreignItemLine } from './foreign-item-line';
 import { appendGiverLines } from './giver-messages';
 import { appendGuideLines } from './guide-messages';
 import { appendHintLines } from './hint-messages';
+import { appendMazeLines } from './maze-messages';
 import { appendPondDemandLines } from './pond-demand-messages';
 import { NO_POND_LINES } from './receipt-plan-messages.constants';
 import type { Placement } from '../world/fill/placement.type';
@@ -95,7 +96,7 @@ const buildPlanReceiptTexts = (
     lines, indexByLocation, fallbackByLocation, rungIndexByFamily, fixedLines, pondLines, wishPondLines, pondDemandLines,
     hintLines: [
       ...appendHintLines(placement, lines, sources), ...appendGiverLines(placement, lines, sources),
-      ...appendGuideLines(placement, lines, sources),
+      ...appendGuideLines(placement, lines, sources), ...appendMazeLines(placement, lines, sources),
     ],
   };
 };

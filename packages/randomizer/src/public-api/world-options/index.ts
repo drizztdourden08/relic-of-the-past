@@ -19,6 +19,8 @@ export { COPY_MULTIPLIERS, COPY_MULTIPLIER_LABELS, MAX_HEART_CAP, STARTING_HEART
 export type { DifficultySetting } from '../../world/difficulty/difficulty.type';
 export { DIGGING_GAME_KEY } from '../../world/digging-game';
 export type { DiggingGameRules } from '../../world/digging-game';
+export { mazeOfSeed } from '../../world/minigames/maze';
+export type { MazeOfSeed, MazeSettings } from '../../world/minigames/maze';
 export { FINAL_FIGHT_SILVER_HITS } from '../../world/final-fight';
 export { FOUR_SWORD_PALACE_KEY, PALACE_LOCATIONS } from '../../world/four-sword-palace';
 export { FLUTE_DIG_SPOT_KEY } from '../../world/flute-dig-spot';

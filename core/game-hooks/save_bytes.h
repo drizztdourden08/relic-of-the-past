@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF465-0xF4FB) are free.
+// 0xF41F, 0xF465-0xF475, 0xF48E-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -138,6 +138,20 @@
 // took, so a reload in the middle of a batch does not take them again. Zero on a vanilla file.
 #define SRM_AP_TAKEN_AHEAD 0xF464
 
+// ─── 0xF476-0xF48D: minigames/, what each minigame of a seed has given so far ───
+// SRM_MINIGAME_RESULTS_READ: two bytes per game with a result list (the three chest games, the
+// digging game), how many results were read from the front of it. SRM_MINIGAME_ROUNDS: one byte per
+// game, archery the last, the rounds paid for. SRM_ARCHERY_GOALS_REACHED: one bit per archery goal.
+// SRM_MINIGAME_ITEMS_GIVEN: two bytes per game, one bit per item of the seed handed over. None of
+// them rewinds, so no result comes twice. All zero outside a seed.
+#define SRM_MINIGAME_RESULTS_READ 0xF476
+#define SRM_MINIGAME_RESULTS_READ_COUNT 8
+#define SRM_MINIGAME_ROUNDS 0xF47E
+#define SRM_MINIGAME_ROUNDS_COUNT 5
+#define SRM_ARCHERY_GOALS_REACHED 0xF483
+#define SRM_MINIGAME_ITEMS_GIVEN 0xF484
+#define SRM_MINIGAME_ITEMS_GIVEN_COUNT 10
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -182,8 +196,16 @@ _Static_assert(SRM_SHARED_SLOTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
                "shared slots overlap the owned gear");
 _Static_assert(SRM_AP_TAKEN_AHEAD >= SRM_SHARED_SLOTS + 1,
                "online items taken ahead overlap the shared slots");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_AP_TAKEN_AHEAD + 1,
-               "the Four Sword parts overlap the online items taken ahead");
+_Static_assert(SRM_MINIGAME_RESULTS_READ >= SRM_AP_TAKEN_AHEAD + 1,
+               "minigame results read overlap the online items taken ahead");
+_Static_assert(SRM_MINIGAME_ROUNDS >= SRM_MINIGAME_RESULTS_READ + SRM_MINIGAME_RESULTS_READ_COUNT,
+               "minigame rounds overlap the minigame results read");
+_Static_assert(SRM_ARCHERY_GOALS_REACHED >= SRM_MINIGAME_ROUNDS + SRM_MINIGAME_ROUNDS_COUNT,
+               "archery goals overlap the minigame rounds");
+_Static_assert(SRM_MINIGAME_ITEMS_GIVEN >= SRM_ARCHERY_GOALS_REACHED + 1,
+               "minigame items given overlap the archery goals");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
+               "the Four Sword parts overlap the minigame items given");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,
