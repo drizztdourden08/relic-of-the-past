@@ -50,3 +50,7 @@ export type { ByteProgress, WarmPhase, WarmReport } from '../../wasm-warmup/wasm
 export { wasmGetRunFrames, wasmGetRunSlot, wasmGetRunSlotHash, wasmRunClockResync, wasmSetRunClock } from '../../wasm-bridge';
 export { readWorldMap } from '../../world-map';
 export type { WorldMapPicture, WorldMapSide } from '../../world-map';
+export { createWorldMapPainter } from '../../world-map-painter';
+export type {
+  WorldMapEffect, WorldMapEffectInput, WorldMapFrame, WorldMapPainter, WorldMapPainterOptions, WorldMapQuality, WorldMapSight,
+} from '../../world-map-painter';

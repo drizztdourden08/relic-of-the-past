@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-const FULL = 31;
+import { FULL } from './colour-of.constants';
 
 const channel = (word: number, shift: number): number => Math.round((((word >> shift) & FULL) * 255) / FULL);
 

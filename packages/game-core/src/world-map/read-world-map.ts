@@ -10,7 +10,6 @@ const sourceOf = (file: Uint8Array): WorldMapSource | null => {
   return graphics && light && dark && palette ? { graphics, light, dark, palette } : null;
 };
 
-/** Null when the asset file holds no world map: the page then leaves the map to the game. */
 const readWorldMap = (file: Uint8Array, side: WorldMapSide): WorldMapPicture | null => {
   const source = sourceOf(file);
   return source && buildWorldMap(source, side);
