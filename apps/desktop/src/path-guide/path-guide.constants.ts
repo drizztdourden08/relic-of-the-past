@@ -12,7 +12,7 @@ const NEAR_CELLS: readonly (readonly [down: number, right: number])[] = [[0, 0],
 
 const CELL_PX = 8;
 const FEET_RIGHT = 8;
-const FEET_DOWN = 20;
+const FEET_DOWN = 16;
 const CELL_LIFT = 8;
 const EXIT_PX = 18;
 
