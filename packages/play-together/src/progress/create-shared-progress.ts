@@ -1,86 +1,65 @@
 /* @layer shared-together @kind logic */
-import { createRecord } from './create-record';
+import { continues } from './continues';
+import { createEventList } from './create-event-list';
+import { createTally } from './create-tally';
 import { findCauses } from './find-causes';
 import { findMissing } from './find-missing';
 import { findNews } from './find-news';
 import { START_CAUSE } from './progress.constants';
-import type { ProgressChange, ProgressEvent, ProgressRecord, ProgressSetup, SharedProgress } from './progress.type';
-import { readProgressEvent } from './read-progress-event';
+import type { ProgressSetup, SharedProgress } from './progress.type';
 import { sameBytes } from './same-bytes';
+import { settle } from './settle';
 import { sharedPlaces } from './shared-places';
-import { sharedValue } from './shared-value';
 
-const createSharedProgress = ({ me, game, list, choices }: ProgressSetup): SharedProgress => {
-  const counters = sharedPlaces(choices).filter(({ merge }) => merge === 'change').map(({ at }) => at);
-  const events: ProgressEvent[] = [];
-  let waiting: ProgressEvent[] = [];
-  let record = createRecord(choices);
-  let number = 0;
-  let isCaughtUp = false;
-  let hasHeard = false;
+const createSharedProgress = ({ me, game, list, choices, onFound, onKept, resume = null }: ProgressSetup): SharedProgress => {
+  const places = sharedPlaces(choices);
+  const counted = places.filter(({ merge }) => merge === 'change' || merge === 'steps').map(({ at }) => at);
+  const climbing = new Set(places.filter(({ merge }) => merge === 'steps').map(({ at }) => at));
+  const events = createEventList({ me, list, choices, onFound });
+  const tally = createTally(places);
+  let kept = resume;
   let before: Uint8Array | null = null;
-  let counted: ReadonlyMap<number, number> = new Map();
 
-  const rebuilt = (): ProgressRecord => {
-    const next = createRecord(choices);
-    [...events, ...waiting].forEach(next.add);
-    return next;
+  const start = (block: Uint8Array): Uint8Array => {
+    const hasStart = events.record().hasStart();
+    const from = kept !== null && hasStart && continues(kept, block) ? kept : block;
+    tally.restart(from);
+    if (!hasStart) events.send(counted.map((at) => ({ at, value: tally.last(at) ?? 0, causes: [START_CAUSE] })));
+    return from;
   };
 
-  list.listen({
-    heard: (sent) => {
-      const event = readProgressEvent(sent, choices);
-      if (event === null || events.some(({ by, number: known }) => by === event.by && known === event.number)) return;
-      events.push(event);
-      if (event.by === me) number = Math.max(number, event.number + 1);
-      waiting = waiting.filter((own) => event.by !== me || own.number !== event.number);
-      record = rebuilt();
-      hasHeard = true;
-    },
-    caughtUp: () => {
-      isCaughtUp = true;
-      waiting.forEach(list.append);
-    },
-  });
-
-  const send = (changes: readonly ProgressChange[]): void => {
-    if (changes.length === 0) return;
-    const event = { by: me, number, changes };
-    number += 1;
-    waiting = [...waiting, event];
-    record.add(event);
-    list.append(event);
+  const report = (last: Uint8Array, block: Uint8Array): void => {
+    const news = findNews({ block, record: events.record(), tally, causes: findCauses(last, block, game), places, isFirst: before === null });
+    events.send(news);
+    tally.rise(news.filter(({ at }) => climbing.has(at)));
   };
 
-  const count = (block: Uint8Array): ReadonlyMap<number, number> => {
-    const values = new Map(counted);
-    for (const at of counters) {
-      const value = sharedValue(block, at);
-      if (value !== null) values.set(at, value);
+  const take = (block: Uint8Array): Uint8Array => {
+    const steps = findMissing(block, events.record(), tally, places);
+    if (steps.length === 0) return block;
+    if (!game.apply(steps)) {
+      events.lookAgain();
+      return block;
     }
-    return values;
-  };
-
-  const start = (block: Uint8Array): void => {
-    counted = count(block);
-    if (record.hasStart()) return;
-    send(counters.map((at) => ({ at, value: counted.get(at) ?? 0, causes: [START_CAUSE] })));
+    settle(steps, events.record(), tally, places);
+    return game.read()?.slice() ?? block;
   };
 
   return {
     tick: () => {
-      const block = isCaughtUp ? game.read()?.slice() : undefined;
-      if (block === undefined || (!hasHeard && before !== null && sameBytes(block, before))) return;
-      hasHeard = false;
-      if (before === null) start(block);
-      send(findNews({ block, record, counted, causes: findCauses(before ?? block, block, game, choices), choices }));
-      const steps = findMissing(block, record, choices);
-      const isTaken = steps.length > 0 && game.apply(steps);
-      before = (isTaken ? game.read()?.slice() : undefined) ?? block;
-      counted = count(before);
-      hasHeard = steps.length > 0;
+      const block = events.isCaughtUp() ? game.read()?.slice() : undefined;
+      if (block === undefined) return;
+      const isSame = before !== null && sameBytes(block, before);
+      if (!events.takeHeard() && isSame) return;
+      report(before ?? start(block), block);
+      before = take(block);
+      tally.note(before);
+      onKept?.(before);
     },
-    reloaded: () => { before = null; },
+    reloaded: () => {
+      before = null;
+      kept = null;
+    },
   };
 };
 

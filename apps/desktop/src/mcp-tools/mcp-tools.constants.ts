@@ -27,6 +27,7 @@ const MCP_TOOL_NAMES = {
   saveState: 'rotp_save_state',
   playTurn: 'rotp_play_turn',
   fly: 'rotp_fly',
+  playTogether: 'rotp_play_together',
 } as const;
 
 export { MCP_TOOL_NAMES };

@@ -1,24 +1,25 @@
 /* @layer shared-together @kind logic */
+import { FLAG_PLACES } from './flag-places';
 import { liveCauses } from './live-causes';
-import { mergeOf } from './merge-of';
-import { BITS_PER_BYTE, BLOCK_BYTES, DOOR_ROOMS, FIRST_DOOR_BIT, PLACE, VISITED_BITS } from './progress.constants';
-import type { ProgressGame, ShareChoices } from './progress.type';
+import { placeOfRoom } from './place-of-room';
+import { BITS_PER_BYTE, FIRST_DOOR_BIT, PLACE, VISITED_BITS } from './progress.constants';
+import type { ProgressGame } from './progress.type';
+import { roomAt } from './room-at';
 
 const twinCause = (at: number, bit: number, game: ProgressGame): number[] => {
-  const isDoor = at < DOOR_ROOMS * 2 && at % 2 === 1 && bit >= FIRST_DOOR_BIT;
-  const twin = isDoor ? game.doorTwin((at - 1) / 2, BITS_PER_BYTE - 1 - bit) : null;
+  const room = at % 2 === 1 && bit >= FIRST_DOOR_BIT ? roomAt(at) : null;
+  const twin = room === null ? null : game.doorTwin(room, BITS_PER_BYTE - 1 - bit);
   if (twin === null) return [];
-  return [(Math.floor(twin / 16) * 2 + 1) * BITS_PER_BYTE + BITS_PER_BYTE - 1 - (twin % 16)];
+  return [(placeOfRoom(Math.floor(twin / 16)) + 1) * BITS_PER_BYTE + BITS_PER_BYTE - 1 - (twin % 16)];
 };
 
 const addedBits = (before: Uint8Array, now: Uint8Array, at: number): number => {
-  const isRoomLow = at < PLACE.overworld && at % 2 === 0;
+  const isRoomLow = at % 2 === 0 && at !== PLACE.bankFlags && roomAt(at) !== null;
   return (now[at] ?? 0) & ~(before[at] ?? 0) & (isRoomLow ? ~VISITED_BITS : 0xff);
 };
 
-const findCauses = (before: Uint8Array, now: Uint8Array, game: ProgressGame, choices: ShareChoices): number[] => {
-  const kept = Array.from({ length: BLOCK_BYTES }, (_, at) => ({ at, bits: addedBits(before, now, at) }))
-    .filter(({ at, bits }) => bits !== 0 && mergeOf(at, choices) === 'either');
+const findCauses = (before: Uint8Array, now: Uint8Array, game: ProgressGame): number[] => {
+  const kept = FLAG_PLACES.map((at) => ({ at, bits: addedBits(before, now, at) })).filter(({ bits }) => bits !== 0);
   const causes = [...kept, ...liveCauses(before, now)].flatMap(({ at, bits }) =>
     Array.from({ length: BITS_PER_BYTE }, (_, bit) => bit)
       .filter((bit) => (bits & (1 << bit)) !== 0)

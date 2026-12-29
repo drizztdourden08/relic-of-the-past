@@ -1,9 +1,27 @@
 /* @layer shared-together @kind types */
-type Merge = 'either' | 'highest' | 'change' | 'own';
+type Merge = 'either' | 'highest' | 'steps' | 'change' | 'latest' | 'own';
+
+type ShareGroup = 'items' | 'keys' | 'hearts' | 'purse' | 'doors' | 'story';
 
 interface ProgressRule {
   first: number;
   last: number;
+  merge: Merge;
+  group: ShareGroup;
+  most?: number;
+}
+
+interface ShareRules {
+  groups: readonly ShareGroup[];
+  hasSharedBottles: boolean;
+}
+
+interface ShareChoices extends ShareRules {
+  progressive: readonly number[];
+}
+
+interface SharedPlace {
+  at: number;
   merge: Merge;
 }
 
@@ -19,12 +37,8 @@ interface ProgressEvent {
   changes: readonly ProgressChange[];
 }
 
-interface ShareChoices {
-  isProgressive: boolean;
-}
-
 interface ProgressStep {
-  kind: 'or' | 'set' | 'add' | 'hearts' | 'bottle';
+  kind: 'or' | 'set' | 'add';
   at: number;
   value: number;
 }
@@ -36,7 +50,7 @@ interface ProgressGame {
 }
 
 interface ProgressEars {
-  heard: (event: ProgressEvent) => void;
+  heard: (event: unknown) => void;
   caughtUp: () => void;
 }
 
@@ -50,21 +64,50 @@ interface ProgressSetup {
   game: ProgressGame;
   list: ProgressList;
   choices: ShareChoices;
+  onFound?: (by: string, items: readonly number[]) => void;
+  resume?: Uint8Array | null;
+  onKept?: (block: Uint8Array) => void;
 }
 
 interface ProgressRecord {
   add: (event: ProgressEvent) => void;
   merged: (at: number) => number;
   total: (at: number) => number;
+  latest: (at: number) => number | null;
   hasStart: () => boolean;
+}
+
+interface ProgressTally {
+  restart: (block: Uint8Array) => void;
+  note: (block: Uint8Array) => void;
+  rise: (changes: readonly ProgressChange[]) => void;
+  reach: (at: number, value: number) => void;
+  last: (at: number) => number | null;
+  reached: (at: number) => number;
+}
+
+interface EventList {
+  isCaughtUp: () => boolean;
+  takeHeard: () => boolean;
+  lookAgain: () => void;
+  record: () => ProgressRecord;
+  send: (changes: readonly ProgressChange[]) => void;
+}
+
+interface PlaceQuestion {
+  at: number;
+  value: number;
+  record: ProgressRecord;
+  tally: ProgressTally;
 }
 
 interface NewsQuestion {
   block: Uint8Array;
   record: ProgressRecord;
-  counted: ReadonlyMap<number, number>;
+  tally: ProgressTally;
   causes: readonly number[];
-  choices: ShareChoices;
+  places: readonly SharedPlace[];
+  isFirst: boolean;
 }
 
 interface SharedProgress {
@@ -73,5 +116,6 @@ interface SharedProgress {
 }
 
 export type {
-  Merge, NewsQuestion, ProgressChange, ProgressEars, ProgressEvent, ProgressGame, ProgressList, ProgressRecord, ProgressRule, ProgressSetup, ProgressStep, ShareChoices, SharedProgress,
+  EventList, Merge, NewsQuestion, PlaceQuestion, ProgressChange, ProgressEars, ProgressEvent, ProgressGame, ProgressList, ProgressRecord, ProgressRule, ProgressSetup, ProgressStep, ProgressTally,
+  ShareChoices, SharedPlace, SharedProgress, ShareGroup, ShareRules,
 };

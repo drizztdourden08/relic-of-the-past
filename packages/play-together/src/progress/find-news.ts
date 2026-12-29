@@ -1,19 +1,17 @@
 /* @layer shared-together @kind logic */
+import { newValue } from './new-value';
+import { START_CAUSE } from './progress.constants';
 import type { NewsQuestion, ProgressChange } from './progress.type';
-import { sharedPlaces } from './shared-places';
 import { sharedValue } from './shared-value';
 
-const findNews = ({ block, record, counted, causes, choices }: NewsQuestion): ProgressChange[] =>
-  sharedPlaces(choices).flatMap(({ at, merge }) => {
+const findNews = ({ block, record, tally, causes, places, isFirst }: NewsQuestion): ProgressChange[] => {
+  const own = isFirst ? [START_CAUSE] : [];
+  return places.flatMap(({ at, merge }) => {
     const value = sharedValue(block, at);
-    if (value === null) return [];
-    if (merge === 'either') {
-      const bits = value & ~record.merged(at);
-      return bits === 0 ? [] : [{ at, value: bits, causes: [] }];
-    }
-    if (merge === 'highest') return value > record.merged(at) ? [{ at, value, causes: [] }] : [];
-    const change = value - (counted.get(at) ?? value);
-    return change === 0 ? [] : [{ at, value: change, causes }];
+    if (value === null || merge === 'own') return [];
+    const news = newValue(merge, { at, value, record, tally }, causes.length > 0);
+    return news === null ? [] : [{ at, value: news, causes: merge === 'change' || merge === 'steps' ? causes : own }];
   });
+};
 
 export { findNews };

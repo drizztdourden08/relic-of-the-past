@@ -24,6 +24,7 @@ export { ARRIVAL_SLOTS, releaseSlot, takeSlot } from '../../session-dialogue/arr
 export { toDialogueText } from '../../session-dialogue/dialogue-text';
 export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { wasmGetPlayerPose, wasmSetOtherPlayer, wasmSetOtherPlayerSheet, wasmSetPlayTogether } from '../../bridge/play-together';
+export { wasmApplySharedProgress, wasmReadSharedProgress, wasmSharedDoorTwin } from '../../bridge/shared-progress';
 export { compressMarkedStrings } from '../../session-dialogue/highlight-bytes';
 export { japaneseCharset } from '../../session-dialogue/japanese-charset';
 export { coreTakesLetters, loadBakedLetters } from '../../session-dialogue/letter-bank';

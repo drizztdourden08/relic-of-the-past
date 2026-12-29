@@ -8,6 +8,7 @@ import {
   listItemsTool, listObjectsTool, listSeedChecksTool, listSpritesTool, playTurnTool, saveStateTool, screenshotTool, standAtExitTool, waitUntilTool,
   walkToTool,
 } from './hand-play';
+import { playTogetherTool } from './play-together-tool';
 import { pressTool } from './press-tool';
 import { readMemoryTool } from './read-memory-tool';
 import { statusGetTool } from './status-get-tool';
@@ -23,6 +24,7 @@ const DRIVING_TOOLS = [
 const APP_MCP_TOOLS = [
   currentScreenTool, checkLocationTool, gameStateTool, readMemoryTool, writeMemoryTool, statusGetTool, statusSetTool,
   listExitsTool, listItemsTool, listSeedChecksTool, listSpritesTool, listObjectsTool, invincibleTool, screenshotTool,
+  playTogetherTool,
   ...DRIVING_TOOLS.map(exclusiveTool),
 ];
 

@@ -1,22 +1,18 @@
 /* @layer shared-together @kind logic */
-import { BOTTLE_SLOTS, HEART, HELD_BY_SMITHS, OWN_BITS, PIECES_PER_HEART, PLACE } from './progress.constants';
+import { LOADED, OWN_BITS, PLACE, SWORD_AWAY } from './progress.constants';
+import { wordAt } from './word-at';
 
-const bowRank = (bow: number): number => Math.ceil(bow / 2);
+const secretsAt = (block: Uint8Array, at: number): number | null => {
+  const isHere = Math.floor((at - PLACE.secrets) / 2) === wordAt(block, LOADED.area);
+  return isHere ? block[LOADED.areaSecrets + (at % 2)] ?? 0 : null;
+};
 
 const sharedValue = (block: Uint8Array, at: number): number | null => {
+  if (at >= PLACE.secrets) return secretsAt(block, at);
+  if (at === PLACE.rupees) return wordAt(block, at);
   const value = block[at] ?? 0;
-  switch (at) {
-    case PLACE.heartPieces:
-      return Math.floor((block[PLACE.heartCapacity] ?? 0) / HEART) * PIECES_PER_HEART + (value & 3);
-    case PLACE.bottles:
-      return block.subarray(at, at + BOTTLE_SLOTS).filter((bottle) => bottle !== 0).length;
-    case PLACE.bow:
-      return bowRank(value);
-    case PLACE.sword:
-      return value === HELD_BY_SMITHS ? null : value;
-    default:
-      return value & ~(OWN_BITS[at] ?? 0);
-  }
+  if (at === PLACE.sword && value === SWORD_AWAY) return null;
+  return value & ~(OWN_BITS[at] ?? 0);
 };
 
 export { sharedValue };
