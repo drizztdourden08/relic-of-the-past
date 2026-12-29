@@ -3,7 +3,7 @@ import type { PictureStep } from './useShadowCastingLoop.type';
 
 const PICTURE_STEPS: readonly PictureStep[] = [
   { quality: 'high', longestSide: 3840 },
-  { quality: 'high', longestSide: 1920 },
+  { quality: 'low', longestSide: 1920 },
   { quality: 'low', longestSide: 1280 },
   { quality: 'low', longestSide: 852 },
 ];
