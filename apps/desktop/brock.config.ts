@@ -107,6 +107,7 @@ export default defineBrockConfig({
       ],
       worker: ['fs', 'crypto', 'path', 'js-yaml'],
     },
+    pages: ['src/stream/index.html'],
   },
   packaging: {
     fileAssociations: {
