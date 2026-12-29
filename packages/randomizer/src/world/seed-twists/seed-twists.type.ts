@@ -16,11 +16,8 @@ interface SeedTwists {
   openStart?: boolean;
   bushes?: SeedBushes;
   sellers?: SellerTermsView;
-<<<<<<< HEAD
   tricks?: readonly LogicTrickId[];
-=======
   tellers?: SeedTellers;
->>>>>>> origin/master
   universalKeys?: UniversalKeys;
 }
 

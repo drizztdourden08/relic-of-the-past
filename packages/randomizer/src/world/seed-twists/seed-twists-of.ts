@@ -1,15 +1,4 @@
 /* @layer shared-game @kind logic */
-<<<<<<< HEAD
-import { gameTwistsOf } from './game-twists-of';
-import { worldTwistsOf } from './world-twists-of';
-import type { RandomizerOptionsSnapshot } from '../options.type';
-import type { SeedTwists } from './seed-twists.type';
-
-const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values']): SeedTwists => ({
-  ...gameTwistsOf(seed, values),
-  ...worldTwistsOf(seed, values),
-});
-=======
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
 import { bushesOfSeed } from '../bushes';
@@ -21,6 +10,7 @@ import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
 import { startOfGame } from '../start-of-game';
 import { tellersOfSeed } from '../tellers';
+import { tricksOf } from '../tricks';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
 
@@ -40,9 +30,9 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     universalKeys: universalKeysOfSeed(seed, values),
     sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
     tellers: tellersOfSeed(seed, values),
+    tricks: tricksOf(values),
   };
   return Object.fromEntries(Object.entries(twists).filter(isSet));
 };
->>>>>>> origin/master
 
 export { seedTwistsOf };

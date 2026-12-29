@@ -18,11 +18,7 @@ import type { OptionSeed } from '../options.type';
 
 const SETTING_BLOCKS: readonly SettingBlock[] = [
   START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
-<<<<<<< HEAD
-  ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK,
-=======
-  TELLER_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS,
->>>>>>> origin/master
+  TELLER_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK,
 ];
 
 const SETTING_BLOCK_SEEDS: readonly OptionSeed[] = SETTING_BLOCKS.flatMap(settingSeedsOf);
