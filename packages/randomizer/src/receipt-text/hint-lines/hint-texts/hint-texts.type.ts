@@ -6,7 +6,6 @@ interface OwnerTexts {
   owned: string;
   ownedAlone: string;
   far: Lines | Speech;
-  farGiver: Lines | Speech;
   farAlone: Lines;
 }
 
@@ -15,6 +14,7 @@ interface HintTexts extends OwnerTexts {
   giver: Lines;
   pair: Lines;
   item: Lines;
+  farGiver: Lines | Speech;
   hidden: OwnerTexts;
   sign: Readonly<Record<'on' | 'full', Lines>>;
   fillers: readonly Lines[];
