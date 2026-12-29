@@ -4,6 +4,7 @@
 #include "grove_internal.h"
 
 enum {
+  kBlinksBelow = 192,    // kSlowAt of grove_ball_move.c
   kStumpX = 240,
   kFatherFoot = 248,
   kFatherFlags = 0x27,
@@ -93,6 +94,8 @@ static void DrawBall(void) {
   if (g_grove->phase == kGrove_Won && (g_grove->timer & 2)) return;
   int x = b->x >> 8, y = b->y >> 8;
   Grove_Shadow(x, y + 7, true);
+  // It blinks before it runs out, so the player sees that it needs a hit.
+  if (g_grove->phase == kGrove_Play && b->speed < kBlinksBelow && (frame_counter & 6) == 0) return;
   DrawOneBall(g_grove->lives, x, y + 7, b->z, kBallTurns[b->spin >> 5 & 3]);
 }
 

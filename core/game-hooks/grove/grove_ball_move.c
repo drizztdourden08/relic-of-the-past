@@ -15,7 +15,8 @@ enum {
   kKeeperPace = 9,      // of 256 parts of the gap, a frame
   kKeeperFrom = 98,
   kKeeperTo = 156,
-  kSlowAt = 192,        // below 3/4 px a frame the ball runs out
+  kSlowAt = 192,        // below 3/4 px a frame the ball is tired: it blinks, and runs out if nobody hits it
+  kStillFrames = 150,
   kHopFrames = 24,
   kTurn = 128,          // how far off the true angle a bounce goes at most, half of it to each side
   kTurnStump = 512,     // the stump stands across from a tree, so it turns the ball more
@@ -113,5 +114,6 @@ void GroveBall_Roll(void) {
   }
   for (int i = 0; i < kGrove_Trees; i++)
     if (OffTree(b, i)) GroveBall_TreeHit(i);
-  if (b->speed < kSlowAt && ++b->still > 40) GroveBall_Lose();
+  if (b->speed < 0) b->speed = 0;
+  if (b->speed < kSlowAt && ++b->still > kStillFrames) GroveBall_Lose();
 }
