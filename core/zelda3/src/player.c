@@ -3548,7 +3548,7 @@ bool CheckYButtonPress() {  // 87b073
 }
 
 bool LinkCheckMagicCost(uint8 x) {  // 87b0ab
-  uint8 cost = GameHook_MagicCost(kLinkItem_MagicCosts[x * 3 + link_magic_consumption]);
+  uint8 cost = GameHook_MagicCost(x, kLinkItem_MagicCosts[x * 3 + link_magic_consumption]);
   uint8 a = link_magic_power;
   if (a && (a -= cost) < 0x80) {
     link_magic_power = a;

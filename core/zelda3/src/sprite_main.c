@@ -1281,7 +1281,7 @@ void Sprite_WishPond3(int k) {
   case 10: {
     static const uint8 kWishPondMsgs[5] = { 0x8f, 0x90, 0x92, 0x91, 0x93 };
     if (sprite_head_dir[k])
-      Sprite_ShowMessageUnconditional(kWishPondMsgs[sprite_head_dir[k] - 1]);
+      Sprite_ShowMessageUnconditional(GameHook_WishPondClosingLine(k, kWishPondMsgs[sprite_head_dir[k] - 1]));
     sprite_ai_state[k] = 0;
     sprite_delay_main[k] = 255;
     break;
@@ -11161,7 +11161,7 @@ void Sprite_3A_MagicBat(int k) {  // 86c044
       Palette_Restore_BG_And_HUD();
       flag_update_cgram_in_nmi++;
       sprite_ai_state[k]++;
-      link_magic_consumption = GameHook_BatMagicLevel(1);
+      link_magic_consumption = 1;
       GameHook_RecordEvent(kEvent_MagicBatSummoned);
       Hud_RefreshIcon();
     } else if (sprite_delay_aux1[k] == 0x10) {
@@ -12915,7 +12915,7 @@ void FortuneTeller_PerformPseudoScience(int k) {  // 8dc849
   int j;
 done:
   j = ((sram_progress_flags ^= 0x40) & 0x40) != 0;
-  Sprite_ShowMessageUnconditional(kFortuneTeller_Readings[slots[j]]);
+  Sprite_ShowMessageUnconditional(GameHook_FortuneReading(slots, j, kFortuneTeller_Readings));
 }
 
 void FortuneTeller_Draw(int k) {  // 8dcb01

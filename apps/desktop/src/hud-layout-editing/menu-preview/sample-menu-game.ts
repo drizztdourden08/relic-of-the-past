@@ -37,6 +37,7 @@ const sampleMenuGame = (
     sideSlots: slots.filter(({ position }) => position && SIDE_POSITIONS.includes(position)).map(({ index }) => index),
     dungeonItems: dungeonItemsOf(!isEmptyHanded),
     prizesShuffled: false,
+    isTrueQuarter: false,
     playMinutes: SAMPLE_PLAY_MINUTES,
     mushroomHeld: !isEmptyHanded,
     byTouch: false,

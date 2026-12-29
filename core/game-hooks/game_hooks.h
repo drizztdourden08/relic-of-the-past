@@ -404,9 +404,10 @@ bool GameHook_CapacityFamilyCustom(int kind);
 // the gate stands on the empty rung, where the capacity is 0.
 int GameHook_CapacityMax(int kind, int level);
 
-// Meter cost seam (player.c LinkCheckMagicCost): |cost| back untouched unless a Custom meter
-// under the gate stands on the empty rung, where the cost exceeds any meter.
-uint8 GameHook_MagicCost(uint8 cost);
+// Meter cost seam (player.c LinkCheckMagicCost): the |cost| of row |item| back untouched unless a
+// Custom meter under the gate stands on the empty rung, where the cost exceeds any meter, or the lamp
+// burns at a true quarter (cut_quarter_magic.c).
+uint8 GameHook_MagicCost(uint8 item, uint8 cost);
 
 // Meter capacity seam (hud.c refill drain and Hud_RefillMagicPower, the cheat clamp): the
 // full meter, 0x80, unless a Custom meter under the gate stands on the empty rung, where it is 0.
@@ -628,6 +629,12 @@ enum {
   kReceiptMsg_Delivered = kReceiptMsgBase + 3,
   kReceiptMsg_Online = kReceiptMsgBase + 4,
   // Position 5 is the archery host's refusal, named where it is shown (archery_host.c).
+  // Positions 15 to 18 are the lines of quarter magic (cut_quarter_magic.c), in the order of
+  // packages/asset-extraction/src/text/data/quarter-magic-lines/quarter-magic-lines.constants.ts.
+  kQuarterMagicMsg_Fortune = kReceiptMsgBase + 15,
+  kQuarterMagicMsg_Gift = kReceiptMsgBase + 16,
+  kQuarterMagicMsg_Missing = kReceiptMsgBase + 17,
+  kQuarterMagicMsg_Closing = kReceiptMsgBase + 18,
 };
 // The line a placed quiet rupee, bomb or arrow is armed with: no dialogue line has this id, and the
 // message seam shows no text for it (receipt_messages.c, kFeatures5_QuietMask). Mirrored by
