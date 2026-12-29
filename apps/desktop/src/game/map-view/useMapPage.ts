@@ -26,7 +26,7 @@ const useMapPage = (): MapPage | null => {
 
   return useMemo(() => (plan && dungeon ? mapPage({
     plan, floors, place: { room: dungeon.room, entrance }, wish: { room, zoom },
-    words: pageWords(plan.map, dungeon.room, t('hud:map.not-seen')), mapNow: () => useGameUIStore.getState().map,
+    words: pageWords(plan.map, dungeon.room, t), mapNow: () => useGameUIStore.getState().map,
   }) : null), [dungeon, entrance, floors, plan, room, t, zoom]);
 };
 

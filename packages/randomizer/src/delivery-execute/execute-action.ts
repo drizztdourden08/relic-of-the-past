@@ -2,7 +2,7 @@
 import { getModule } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
 import type { DeliveryAction } from '../delivery-queue/delivery-queue.type';
-import type { ExecuteOutcome, GiveItemAction, QuietReceiptAction, TriggerNpcCheckAction } from './delivery-execute.type';
+import type { ExecuteOutcome, GiveItemAction, QuietReceiptAction, StartItemAction, TriggerNpcCheckAction } from './delivery-execute.type';
 import {
   HEART_PIECE_ID, QUIET_RECEIPT_GRANTED, QUIET_RECEIPT_NOT_QUIET, RECEIPT_REFUSED,
 } from './delivery-execute.constants';
@@ -39,15 +39,23 @@ const quietReceipt = (mod: EmscriptenModule, action: QuietReceiptAction): Execut
   return status === QUIET_RECEIPT_GRANTED ? 'settled' : 'refused';
 };
 
+const startItem = (mod: EmscriptenModule, { itemId, fallback }: StartItemAction): ExecuteOutcome =>
+  (mod.ccall('WasmGiveStartItem', 'number', ['number'], [itemId]) === 1 ? 'settled' : executeAction(fallback));
+
+const outcomeWithoutCore = (action: DeliveryAction): ExecuteOutcome =>
+  (isReceiptGrant(action) || 'fallback' in action ? 'refused' : 'done');
+
 const executeAction = (action: DeliveryAction): ExecuteOutcome => {
   const mod = getModule();
-  if (!mod) return isReceiptGrant(action) || action.type === 'quiet_receipt' ? 'refused' : 'done';
+  if (!mod) return outcomeWithoutCore(action);
 
   switch (action.type) {
     case 'already_held':
       return 'settled';
     case 'quiet_receipt':
       return quietReceipt(mod, action);
+    case 'start_item':
+      return startItem(mod, action);
     case 'give_item':
       return giveItem(mod, action);
     case 'trigger_check':
