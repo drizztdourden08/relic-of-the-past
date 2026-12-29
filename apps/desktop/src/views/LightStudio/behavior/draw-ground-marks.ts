@@ -1,0 +1,27 @@
+/* @layer renderer-components @kind logic */
+import { levelCells, screenOf, TILE } from '@app/light-editing';
+import type { MarkSheet } from './draw-marks.type';
+
+const LABEL_ZOOM = 2.4;
+
+const drawGroundMarks = ({ ctx, model, stage, ink, box, spot }: MarkSheet): void => {
+  const { shot, project } = model;
+  const { cols } = shot.pixels;
+  const canLabel = stage.view.zoom >= LABEL_ZOOM;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const [cell, level] of levelCells(screenOf(project, shot.area).levels, cols)) {
+    const x = (cell % cols) * TILE, y = Math.floor(cell / cols) * TILE;
+    ctx.globalAlpha = level === null ? 0.35 : 0.2 + Math.min(0.35, Math.abs(level) / 120);
+    ctx.fillStyle = level === null ? ink.warning : level < 0 ? ink.quiet : ink.accent;
+    ctx.fillRect(...box({ x, y, width: TILE, height: TILE }));
+    if (!canLabel || level === null || (cell % 2) + (Math.floor(cell / cols) % 2) !== 0) continue;
+    const at = spot({ x: x + TILE, y: y + TILE });
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = ink.text;
+    ctx.fillText(String(level), at.x, at.y);
+  }
+  ctx.globalAlpha = 1;
+};
+
+export { drawGroundMarks };

@@ -873,34 +873,19 @@ token measures by its slot.
 - enableAudio is no longer in the UI and is always kept on.
 - The settings key `offscreenAI` and the INI key `PauseOffscreenAI` keep their names: they are persisted or wire names, and "AI" there means enemy behaviour. The reader for that setting is `offscreenEnemyMode`.
 
-## packages/game-core/src/shadow-casting-types/shadow-casting.constants.ts
+## packages/game-core/src/shadow-casting-types/
 
-- `DEFAULT_LIGHTING_CONFIG` is used when no per screen data exists. `EMPTY_SHADOW_PROJECT` is the empty project template.
-
-## packages/game-core/src/shadow-casting-types/shadow-casting.type.ts
-
-- `ShapeDefinition.sides` is the number of polygon sides (3 triangle, 4 rectangle, 64 and up a circle); ignored for freehand. `cornerRadius` runs 0 (sharp) to 1 (fully rounded, a circle at 4 sides).
-- `scaleX` and `scaleY` are stretch factors, default 1. `rotation` is in degrees.
-- `x` and `y` are the centre in screen local coordinates (x 0 to 512, y 0 to 448). `width` and `height` are the bounding size. `points` holds arbitrary vertices for freehand shapes.
-- `HeightmapElement.height` is normalized 0 to 1. `smoothing` is the edge falloff radius in pixels.
-- `LightSource.intensity` runs 0 to 1, `radius` is the falloff radius in pixels. `color` is `sample` to sample the game pixel colour at the light's position, or a hex colour string. `castShadows` makes the light cast shadows through the heightmap.
-- `ScreenLightingConfig.sunAngle` is in degrees (0 east, 90 south). `sunElevation` is degrees above the horizon. Intensities and `shadowSoftness` run 0 to 1. `cycleSpeed` is the full day and night cycle duration in seconds.
+The light project. An object is a pattern of 8 px tiles, each named by a hash of its pixels without its palette, so the same tree is found in every area and in every color. `null` in the pattern means any tile. A part's `front` is how many pixels of the picture are wall, the rest is its top; `rise` is the height of a roof, the height of a round part, or the thickness of an upright one. A mood's `direction` is where the sun stands in degrees (0 east, 90 south) and `elevation` how high. A rule picks the mood from the story; the first that fits wins.
 
 ## packages/game-core/src/shadow-casting/
 
-A WebGL pipeline: a single channel heightmap rasterized on the CPU from shape elements, a shadow
-pass that ray marches through it for the sun and point lights, an optional separable blur that
-softens shadow edges (up to 8 px, skipped in debug mode or below 0.1 px), and a composite that
-outputs the light map, which CSS `mix-blend-mode: multiply` combines with the game. The
-heightmap is rebuilt every frame in viewport local space, matching the NavigationOverlay's
-coordinates: the view origin is subtracted from world coordinates, and light positions are
-offset the same way. The heightmap is one byte per pixel and its width need not be a multiple
-of 4, so row alignment is set to 1. Inside a shape the height is hard edged and full. A shape
-with 32 or more sides is treated as an ellipse, otherwise as a regular polygon with rounded
-corners; freehand shapes use point in polygon tests. A light coloured `sample` takes its colour
-from the game canvas at its position. Lights are capped at 16. With no screen data, or when
-disabled, the canvas is cleared to fully transparent. The default viewport is 512 by 240 SNES
-pixels.
+The picture of the game is seen from the south, slanted: a point at height z over the ground point (x, y) is drawn at (x, y - z). `height-scene` turns the parts into two maps from that: `plan`, the height above every ground point, which casts the shadows, and `surface`, the height and direction of what each pixel of the picture shows. Ground levels are the exception: the game draws all sides of a cliff, so a level lifts the ground without moving it in the picture.
+
+The sun and the lamps are baked once per scene and per sun into area sized textures, so a frame only reads them. The sun is nine rays over the sun's disc through `plan`; the angle of the highest thing on a ray decides, which makes a shadow softer with its distance. `SHADE_HEIGHT` keeps how high the shade reaches above each ground point, so a character is lit from the knees up when it stands at the edge of a shadow.
+
+A character casts through its own pixels: the core's mask says whose sprite a pixel is, and the shader asks where the way to the sun crosses the character standing upright on its foot line. With a sun in the east or west that plane is turned a little, or the shadow would be a line.
+
+`live-scene` follows the game: it reads the area's tiles every few frames and builds again when they changed (a cut bush), and it fades the light out when the area scrolls away.
 
 ## packages/game-core/src/simulation/types/room-section.type.ts
 

@@ -1,0 +1,50 @@
+/* @layer renderer-components @kind style */
+.light-studio {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.light-studio__stage {
+  position: relative;
+  flex: 1;
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+  background: var(--c-sunken);
+  touch-action: none;
+}
+
+.light-studio__canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.light-studio__canvas[hidden] {
+  display: none;
+}
+
+.light-studio__side {
+  inline-size: 100%;
+  block-size: var(--size-128);
+  background: var(--c-sunken);
+  border: var(--border-width-thin) solid var(--c-border);
+  border-radius: var(--radius-sm);
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.light-studio__side-ground {
+  stroke: var(--c-border-strong);
+}
+
+.light-studio__side-shape {
+  fill: var(--c-primary-soft);
+  stroke: var(--c-primary);
+}

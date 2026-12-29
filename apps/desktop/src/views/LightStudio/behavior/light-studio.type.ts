@@ -34,6 +34,12 @@ interface StagePoint {
   y: number;
 }
 
+interface StageView {
+  left: number;
+  top: number;
+  zoom: number;
+}
+
 interface PartHandle {
   id: 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw' | 'front' | 'rise';
   x: number;
@@ -50,4 +56,4 @@ interface StageInk {
 
 type LampPlace = ObjectLamp & { owner: string | null };
 
-export type { AreaShot, LampPlace, PartHandle, PickedPart, StageInk, StagePoint, StudioModel, StudioProps };
+export type { AreaShot, LampPlace, PartHandle, PickedPart, StageInk, StagePoint, StageView, StudioModel, StudioProps };

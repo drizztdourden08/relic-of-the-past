@@ -4,8 +4,10 @@
 #include "game_hooks_internal.h"
 #include "light_scene.h"
 
-enum { kBlocks = 64,
-       kTiles = kBlocks * 2 };
+enum {
+  kBlocks = 64,
+  kTiles = kBlocks * 2,
+};
 
 static uint16 s_tiles[kTiles * kTiles];
 

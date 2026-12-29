@@ -5,7 +5,7 @@ export { createPass } from './create-pass';
 export { DUST_FRAG, DUST_VERT } from './dust-shaders';
 export { fitLayer } from './fit-layer';
 export type { GlPass, Layer, PassTarget } from './gl-pass.type';
-export { QUAD_STRIP } from './gl-passes.constants';
+export { PASS_LABEL, QUAD_STRIP } from './gl-passes.constants';
 export { LAMPS_FRAG } from './lamps-frag';
 export { pictureFrag } from './picture-frag';
 export { SHADE_HEIGHT_FRAG } from './shade-height-frag';

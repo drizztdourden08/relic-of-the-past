@@ -1,32 +1,86 @@
 <!-- @layer docs @kind doc -->
-# Shadow Casting
+# Light and shadows
 
 > [!WARNING]
-> **Heavy development.** Shadow casting is experimental and actively changing. Expect rough edges and incomplete per-screen data. It's fine to leave it off.
+> **In work.** One area is finished: the outside of Link's house. Every other area looks as it always did, with the setting on or off.
 
-An optional post-processing effect that adds **heightmap-based dynamic shadows and lighting** over the
-game canvas, authored per screen. It's a visual enhancement plus a dev-facing editor.
+The setting **Shadows** (Graphics) puts light on the picture of the game. The art stays the original: every pixel comes from your
+own game, and the light lies over it.
 
-## What it does
+## What you see
 
-Each screen can carry a **heightmap** (shapes with a height) and one or more **light sources**. At
-runtime the app computes a shadow/lighting mask from the light positions and composites it onto the
-frame, giving overworld scenes depth and ambient lighting.
+- The sun casts long shadows. They start sharp at the foot of a tree or a wall and get softer with the distance.
+- A roof has a bright side and a dark side, a tree is round, and corners are darker.
+- Link, people and enemies cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
+- Windows glow, lamps light the ground in front of the door, water sparkles.
+- The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
-## The Shadow Editor (dev tool)
+The light follows the story: rain and night at the start, dawn after the rain, a clear day once you own a pendant, a late afternoon
+after the castle tower.
 
-Open it from Widgets, Shadow Editor, Open kit (developer tools on, a game running). The kit docks the Shadow Editor panel and the Shadow Elements list around the game and draws the shapes over the picture. It lets you author the per-screen data:
+It is off by default and always off with Vanilla Safe. When the computer cannot keep up, the picture lowers its own detail in three steps
+and then turns the light off until the next start. Stream pages show the picture without the light.
 
-- **Tools:** select, heightmap, and light editing.
-- **Heightmap elements:** rectangles, polygons, freehand shapes; per-element height (presets
-  Low/Mid/High/Wall or custom) and a smoothing radius.
-- **Lights:** position, intensity, radius, falloff/colour; plus global defaults for the screen.
-- **Preview:** see the effect live on the canvas; a debug mode visualizes the heightmap and light projection.
-- **Undo/redo:** 20-level history.
+## The Light Studio
 
-Projects are stored per screen and saved through the Electron `shadow-casting` IPC domain; editor
-state lives in `apps/desktop/src/stores/shadow-editor-store`. Runtime loads each screen's heightmap + lighting and
-renders the overlay.
+The studio is where an area gets its light. It needs Developer Tools, a running game and a window of 1920 by 1080 or larger. Walk outside
+in the game, then open **Data, Light Studio**. The whole area is on one page, with its light, and every change shows at once.
 
-> Heavier than the other enhancements. Leave it off if you want pixel-pure output. See
-> [Display & Graphics](display-graphics.md) and [Visual Enhancements](visual-enhancements.md).
+### An object once, found everywhere
+
+An object is a tree, a bush, a post or a house. Take **New object** and drag a box around one of them. The studio remembers its tiles and
+finds the same object everywhere in this area and in every other one. A bush that Link cuts loses its shadow, because the studio looks at
+the ground as it is now.
+
+The list on the left holds the known objects with their pictures. Under it, **Not set up yet** lists what still stands in the area without
+a height: click an entry and it becomes an object.
+
+Every object has one or more parts, and each part has a shape:
+
+| Shape | For |
+|---|---|
+| Block | A wall in front and a flat top: a rock, a chest |
+| House with a roof | A wall in front and a roof that rises behind it |
+| Round | A tree crown, a bush, a round stone |
+| Thin and upright | A fence, a post, a sign |
+| Flat | No height, only what it is made of: a window that glows |
+
+The yellow handle, the slider and the side view all change the height of the front: how many pixels of the picture are wall. The rest is
+the top.
+
+- **Tiles** picks which tiles must match for the object to be found. Turn off a tile that differs from place to place, such as the grass
+  next to a tree.
+- **Outline** paints which pixels belong to the object. **Take the outline from the pixels** makes a first one from the ground colors.
+- Drag an object from the list onto the area to place one by hand. Copies snap to the tiles; hold Shift to move by single pixels.
+
+### Ground
+
+The ground tool gives tiles a height. **Fill** raises everything up to the next cliff, **Slope** marks a ramp, and the cliffs between two
+heights slope by themselves.
+
+### Light
+
+Drag the sun in the circle at the top right: around for its direction, inwards for its height. The panel on the right holds the time of
+day, the color of sun and shade, and the air: clouds, rays, dust, glow.
+
+### Keys
+
+| Key | What it does |
+|---|---|
+| 1 to 6 | Select, New object, Tiles, Outline, Ground, Lamp |
+| B | The original picture and back |
+| H | The height picture and back |
+| G | Grid |
+| 0 | The whole area |
+| Arrows | Move by one pixel, with Shift by eight |
+| + and - | Height of the front, or of the ground brush |
+| M | Mirror a placed object |
+| Ctrl+D, Delete | Copy, remove |
+| Ctrl+Z, Ctrl+Y | Undo, redo |
+| Ctrl+S | Save |
+
+The wheel zooms and the right mouse button moves the view.
+
+**Show this area with light in the game** marks an area as finished. Until then the game shows nothing of it, because half an effect would
+look like a mistake. Saving writes `apps/desktop/public/data/shadow-casting.json` and works in a development build. Leaving the page with
+changes asks first.

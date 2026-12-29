@@ -50,6 +50,7 @@ float shafts(vec2 area, vec2 frame) {
 
 void main() {
   vec2 frame = v_at;
+  if (any(lessThan(frame, u_from.xy)) || any(greaterThan(frame, u_from.xy + u_from.zw))) { o_color = vec4(0.0); return; }
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec3 art = artAt(frame);
   vec2 area = frame + u_view;
@@ -66,7 +67,7 @@ void main() {
     if (isOutside) spot.rim = 0.0;
     color = shine(art, spot, area);
   }
-  if (!isOutside) color += u_sunColor * shafts(area, frame);
+  if (mask.r != 5u) color += u_sunColor * shafts(area, frame);
   color = graded(color, frame);
   if (IS_SMALL) { o_color = vec4(color, 1.0); return; }
   float far = abs(frame.y / u_frame.y - 0.52) * 2.0;

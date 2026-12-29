@@ -22,7 +22,6 @@ interface LightScene {
 interface SceneDraft {
   width: number;
   height: number;
-  ground: Float32Array;
   rise: Float32Array;
   footing: Float32Array;
   normalX: Float32Array;
@@ -32,6 +31,13 @@ interface SceneDraft {
   planLeaves: Uint8Array;
   glow: Uint8Array;
   water: Uint8Array;
+}
+
+interface GroundBase {
+  tiles: (number | null)[];
+  heights: Float32Array;
+  normalX: Float32Array;
+  normalY: Float32Array;
 }
 
 interface PartPlace {
@@ -69,4 +75,4 @@ interface SurfacePoint {
   normalY: number;
 }
 
-export type { ColumnProfile, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };
+export type { ColumnProfile, GroundBase, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };

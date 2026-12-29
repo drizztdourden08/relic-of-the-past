@@ -12,6 +12,7 @@ const searchIndex = buildSearchIndex(config, [
   {"kind":"page","id":"storage","bucket":"data","title":{"key":"views-data-home:folder.storage.title"},"icon":"hard-drive","keywords":["data","disk","folder","export","import","clean","backup"]},
   {"kind":"page","id":"characters","bucket":"data","group":"studios","title":{"key":"views-data-home:studios.characters.title"},"icon":"user","keywords":["character","player","sprite","zspr","rsp","palette","outfit"]},
   {"kind":"page","id":"languages","bucket":"data","group":"studios","title":{"key":"views-data-home:studios.languages.title"},"icon":"globe","keywords":["language","translation","dialogue","text","messages"]},
+  {"kind":"page","id":"light","bucket":"data","group":"studios","title":{"key":"light-studio:title"},"icon":"sun","keywords":["light","shadow","sun","height","lamp","studio","mood"],"devOnly":true},
   {"kind":"page","id":"msu","bucket":"data","group":"studios","title":{"key":"views-data-home:studios.msu.title"},"icon":"headphones","keywords":["msu","music","soundtrack","pcm","tracks","sounds"]},
   {"kind":"page","id":"saves","bucket":"data","group":"studios","title":{"key":"views-data-home:studios.saves.title"},"icon":"save","keywords":["save","file","sram","srm","slot","backup","import","export"]},
   {"kind":"page","id":"sprite-packs","bucket":"data","group":"studios","title":{"key":"views-sprite-studio:title"},"icon":"image","keywords":["sprite","sprites","pack","pixel","art","studio","npc","enemy","boss"]},

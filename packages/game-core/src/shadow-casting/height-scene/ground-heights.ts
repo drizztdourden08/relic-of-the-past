@@ -1,15 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import type { GroundLevel } from '../../shadow-casting-types';
 import { TILE_PX } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
 import { blurHeights } from './blur-heights';
 import { SLOPE_BLUR_PX } from './height-scene.constants';
 import { smoothSlopes } from './smooth-slopes';
-import { tileLevels } from './tile-levels';
 
-const groundHeights = (area: AreaPixels, levels: readonly GroundLevel[], waterLevel: number): Float32Array => {
+const groundHeights = (area: AreaPixels, levels: readonly (number | null)[]): Float32Array => {
   const { cols, rows, width, height } = area;
-  const tiles = smoothSlopes(tileLevels(area, levels, waterLevel), cols, rows);
+  const tiles = smoothSlopes(levels, cols, rows);
   const at = (col: number, row: number): number =>
     tiles[Math.min(rows - 1, Math.max(0, row)) * cols + Math.min(cols - 1, Math.max(0, col))] ?? 0;
   const out = new Float32Array(width * height);

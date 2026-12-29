@@ -10,9 +10,11 @@
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
 
-enum { kSlots = 128,
-       kLinkSlots = 12,
-       kHidden = 0xf0 };
+enum {
+  kSlots = 128,
+  kLinkSlots = 12,
+  kHidden = 0xf0,
+};
 
 static LightCast s_cast[kLightCast_Max];
 static int s_count;

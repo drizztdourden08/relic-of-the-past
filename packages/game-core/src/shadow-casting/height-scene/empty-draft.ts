@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { SceneDraft } from './height-scene.type';
 
-const emptyDraft = (width: number, height: number, ground: Float32Array): SceneDraft => {
+const emptyDraft = (width: number, height: number): SceneDraft => {
   const cells = width * height;
   return {
-    width, height, ground,
+    width, height,
     rise: new Float32Array(cells),
     footing: new Float32Array(cells),
     normalX: new Float32Array(cells),

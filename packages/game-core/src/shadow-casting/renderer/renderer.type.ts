@@ -75,9 +75,17 @@ interface SunLight {
   softness: number;
 }
 
+interface Dust {
+  program: WebGLProgram;
+  seeds: WebGLBuffer;
+  place: number;
+  at: (name: string) => WebGLUniformLocation | null;
+}
+
 interface Renderer {
   gl: WebGL2RenderingContext;
   quad: WebGLBuffer;
+  dust: Dust;
   passes: Passes;
   scene: LightScene | null;
   textures: SceneTextures;
@@ -88,4 +96,4 @@ interface Renderer {
   quality: ShadowQuality;
 }
 
-export type { FrameMask, Layers, LightFrame, Passes, Renderer, SceneTextures, ShadowQuality, ShadowRenderer, StandingCast, SunLight };
+export type { Dust, FrameMask, Layers, LightFrame, Passes, Renderer, SceneTextures, ShadowQuality, ShadowRenderer, StandingCast, SunLight };

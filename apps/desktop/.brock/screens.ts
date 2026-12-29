@@ -11,6 +11,7 @@ import { meta as dataLibrarySpritesPageMeta } from '../src/screens/data/library/
 import { meta as dataStoragePageMeta } from '../src/screens/data/storage.page';
 import { meta as dataStudiosCharactersPageMeta } from '../src/screens/data/studios/characters.page';
 import { meta as dataStudiosLanguagesPageMeta } from '../src/screens/data/studios/languages.page';
+import { meta as dataStudiosLightPageMeta } from '../src/screens/data/studios/light.page';
 import { meta as dataStudiosMsuPageMeta } from '../src/screens/data/studios/msu.page';
 import { meta as dataStudiosSavesPageMeta } from '../src/screens/data/studios/saves.page';
 import { meta as dataStudiosSpritePacksPageMeta } from '../src/screens/data/studios/sprite-packs.page';
@@ -52,6 +53,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'page', bucket: 'data', id: 'storage', component: lazyComponent(() => import('../src/screens/data/storage.page')), meta: dataStoragePageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'characters', component: lazyComponent(() => import('../src/screens/data/studios/characters.page')), meta: dataStudiosCharactersPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'languages', component: lazyComponent(() => import('../src/screens/data/studios/languages.page')), meta: dataStudiosLanguagesPageMeta },
+  { kind: 'page', bucket: 'data', group: 'studios', id: 'light', component: lazyComponent(() => import('../src/screens/data/studios/light.page')), meta: dataStudiosLightPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'msu', component: lazyComponent(() => import('../src/screens/data/studios/msu.page')), meta: dataStudiosMsuPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'saves', component: lazyComponent(() => import('../src/screens/data/studios/saves.page')), meta: dataStudiosSavesPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'sprite-packs', component: lazyComponent(() => import('../src/screens/data/studios/sprite-packs.page')), meta: dataStudiosSpritePacksPageMeta },
