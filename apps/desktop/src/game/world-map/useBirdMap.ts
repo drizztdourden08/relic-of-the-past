@@ -1,16 +1,13 @@
 /* @layer renderer-lib @kind hook */
-import { useEffect, useMemo, useState } from 'react';
-import { wasmHostBirdAsked, wasmHostBirdChoose, wasmHostBirdSetWanted } from '@rotp/game-core';
-import { useHudSettingsStore } from '@app/stores/hud-settings-store';
+import { useEffect, useState } from 'react';
+import { wasmHostBirdAsked, wasmHostBirdSetWanted } from '@rotp/game-core';
 import { LOOK_MS } from './world-lists.constants';
-import type { BirdMap } from './world-lists.type';
 
-const useBirdMap = (canShow: boolean): BirdMap => {
-  const isOn = useHudSettingsStore((s) => s.hasOwnMaps) && canShow;
+const useBirdMap = (canShow: boolean): boolean => {
   const [isAsked, setAsked] = useState(false);
 
   useEffect(() => {
-    if (!isOn) return undefined;
+    if (!canShow) return undefined;
     wasmHostBirdSetWanted(true);
     const timer = setInterval(() => setAsked(wasmHostBirdAsked()), LOOK_MS);
     return () => {
@@ -18,9 +15,9 @@ const useBirdMap = (canShow: boolean): BirdMap => {
       setAsked(false);
       wasmHostBirdSetWanted(false);
     };
-  }, [isOn]);
+  }, [canShow]);
 
-  return useMemo(() => ({ isAsked, choose: wasmHostBirdChoose }), [isAsked]);
+  return isAsked;
 };
 
 export { useBirdMap };

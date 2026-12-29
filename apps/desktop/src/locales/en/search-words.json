@@ -242,5 +242,6 @@
   "setting.minimapStrength": "map minimap opacity transparent strength",
   "setting.minimapSigns": "map minimap signs doors caves stairs chests name",
   "setting.minimapTurns": "map minimap turn rotate north",
-  "setting.hudButtonSize": "button size buttons controller large small scale"
+  "setting.hudButtonSize": "button size buttons controller large small scale",
+  "setting.groveGames": "grove games minigame ball pots flute boy father bully friend rupees new"
 }

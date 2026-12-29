@@ -31,6 +31,8 @@ type HudAction =
   | { do: 'step-zoom'; by: 1 | -1 }
   | { do: 'set-pin' }
   | { do: 'other-world' }
+  | { do: 'step-landing'; by: 1 | -1 }
+  | { do: 'fly' }
   | { do: 'save'; close?: boolean }
   | { do: 'save-quit' }
   | { do: 'options'; to?: string }

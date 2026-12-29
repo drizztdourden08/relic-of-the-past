@@ -44,26 +44,18 @@ const sections: SectionDef[] = [
       },
     ],
   },
-  {
-    id: 'run-timer',
-    title: msg('settings-gameplay:section.run-timer.title'),
-    items: [
-      { key: 'runTimerEnabled', label: msg('settings-gameplay:run-timer-enabled.label'), description: msg('settings-gameplay:run-timer-enabled.description'), keywords: runKeywords },
-      { key: 'runSaveStatesAllowed', label: msg('settings-gameplay:run-save-states-allowed.label'), description: msg('settings-gameplay:run-save-states-allowed.description'), keywords: `${runKeywords} save state load rule` },
-      { key: 'runLoadPenaltySeconds', label: msg('settings-gameplay:run-load-penalty-seconds.label'), description: msg('settings-gameplay:run-load-penalty-seconds.description'), keywords: `${runKeywords} penalty load state seconds`, control: { kind: 'range', min: 0, max: 300, step: 5, format: asSeconds } },
-      { key: 'runTurboAllowed', label: msg('settings-gameplay:run-turbo-allowed.label'), description: msg('settings-gameplay:run-turbo-allowed.description'), keywords: `${runKeywords} turbo rule` },
-      { key: 'runCheatsAllowed', label: msg('settings-gameplay:run-cheats-allowed.label'), description: msg('settings-gameplay:run-cheats-allowed.description'), keywords: `${runKeywords} cheats rule` },
-    ],
-  },
-  {
-    id: 'received-items',
-    title: msg('settings-gameplay:section.received-items.title'),
-    items: [
-      { key: 'quietRupees', label: msg('settings-gameplay:quiet-rupees.label'), description: msg('settings-gameplay:quiet-rupees.description'), keywords: 'quiet rupees message received randomizer archipelago online hold up' },
-      { key: 'quietBombs', label: msg('settings-gameplay:quiet-bombs.label'), description: msg('settings-gameplay:quiet-bombs.description'), keywords: 'quiet bombs message received randomizer archipelago online hold up' },
-      { key: 'quietArrows', label: msg('settings-gameplay:quiet-arrows.label'), description: msg('settings-gameplay:quiet-arrows.description'), keywords: 'quiet arrows message received randomizer archipelago online hold up' },
-    ],
-  },
+  { id: 'run-timer', title: msg('settings-gameplay:section.run-timer.title'), items: [
+    { key: 'runTimerEnabled', label: msg('settings-gameplay:run-timer-enabled.label'), description: msg('settings-gameplay:run-timer-enabled.description'), keywords: runKeywords },
+    { key: 'runSaveStatesAllowed', label: msg('settings-gameplay:run-save-states-allowed.label'), description: msg('settings-gameplay:run-save-states-allowed.description'), keywords: `${runKeywords} save state load rule` },
+    { key: 'runLoadPenaltySeconds', label: msg('settings-gameplay:run-load-penalty-seconds.label'), description: msg('settings-gameplay:run-load-penalty-seconds.description'), keywords: `${runKeywords} penalty load state seconds`, control: { kind: 'range', min: 0, max: 300, step: 5, format: asSeconds } },
+    { key: 'runTurboAllowed', label: msg('settings-gameplay:run-turbo-allowed.label'), description: msg('settings-gameplay:run-turbo-allowed.description'), keywords: `${runKeywords} turbo rule` },
+    { key: 'runCheatsAllowed', label: msg('settings-gameplay:run-cheats-allowed.label'), description: msg('settings-gameplay:run-cheats-allowed.description'), keywords: `${runKeywords} cheats rule` },
+  ] },
+  { id: 'received-items', title: msg('settings-gameplay:section.received-items.title'), items: [
+    { key: 'quietRupees', label: msg('settings-gameplay:quiet-rupees.label'), description: msg('settings-gameplay:quiet-rupees.description'), keywords: 'quiet rupees message received randomizer archipelago online hold up' },
+    { key: 'quietBombs', label: msg('settings-gameplay:quiet-bombs.label'), description: msg('settings-gameplay:quiet-bombs.description'), keywords: 'quiet bombs message received randomizer archipelago online hold up' },
+    { key: 'quietArrows', label: msg('settings-gameplay:quiet-arrows.label'), description: msg('settings-gameplay:quiet-arrows.description'), keywords: 'quiet arrows message received randomizer archipelago online hold up' },
+  ] },
   { id: 'path', title: msg('path:section.title'), items: [
     { key: 'pathOnClick', label: msg('path:on-click.label'), description: msg('path:on-click.description'), keywords: 'path way route guide light ribbon click tracker check' },
     { key: 'pathLook', label: msg('path:look.label'), description: msg('path:look.description'), keywords: 'path way route guide light ribbon pixels soft look', control: { kind: 'choice', options: PATH_LOOK_CHOICES } },
@@ -95,6 +87,13 @@ const sections: SectionDef[] = [
       { key: 'flyingTilesMode', label: msg('settings-gameplay:flying-tiles-mode.label'), description: msg('settings-gameplay:flying-tiles-mode.description'), keywords: 'flying tiles floor tile design pattern shape vanilla one set random room trap' },
       { key: 'flyingTileDesign', label: msg('settings-gameplay:flying-tile-design.label'), description: msg('settings-gameplay:flying-tile-design.description'), keywords: 'flying tiles design triforce shield cucco majora', visible: flyingTileDesignShown },
       { key: 'flyingTileSet', label: msg('settings-gameplay:flying-tile-set.label'), description: msg('settings-gameplay:flying-tile-set.description'), keywords: 'flying tiles designs set random all none list', visible: flyingTileSetShown },
+    ],
+  },
+  {
+    id: 'extra-games',
+    title: msg('settings-gameplay:section.extra-games.title'),
+    items: [
+      { key: 'groveGames', label: msg('settings-gameplay:grove-games.label'), description: msg('settings-gameplay:grove-games.description'), keywords: 'grove games minigame ball pots flute boy father bully friend rupees new' },
     ],
   },
   {

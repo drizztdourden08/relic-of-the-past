@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "ダンジョン",
   "option-tabs.goal": "ゴール",
   "option-tabs.items": "アイテム",
+  "option-tabs.minigames": "ミニゲーム",
   "option-tabs.panel": "ランダマイザーのオプション",
   "option-tabs.pond": "妖精の泉",
   "option-tabs.pool": "アイテムプール",
@@ -492,7 +493,7 @@
   "package-names.need-names": "このセットには名前がありません。",
   "package-names.need-change": "このセットの名前はまだ変更されていません。先に名前を変えるか、「すべての名前」を選んでください。",
   "lobby.seats-free": "{total}席中{free}席空き",
+  "settings-sections.label.grove-games": "森の広場のゲーム",
   "option-tabs.presets": "プリセット",
-  "option-tabs.preset-start": "この項目の初期値です。",
-  "option-tabs.minigames": "ミニゲーム"
+  "option-tabs.preset-start": "この項目の初期値です。"
 }

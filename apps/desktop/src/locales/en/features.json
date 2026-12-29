@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Map Labels",
   "feature.langMapLabels.message": "Dungeon map and floor labels in the language. Off shows the US graphics.",
   "feature.langEndingCredits.label": "Ending and Credits",
-  "feature.langEndingCredits.message": "Ending captions and credits in the language. Off shows the US graphics."
+  "feature.langEndingCredits.message": "Ending captions and credits in the language. Off shows the US graphics.",
+  "feature.groveGames.label": "Games in the Grove",
+  "feature.groveGames.message": "Two new games where the flute boy sat, once the flute is awake: his father has a ball for you in the Light World, and the bully hides his friend in the Dark World. In a seed, the randomizer options decide."
 }
