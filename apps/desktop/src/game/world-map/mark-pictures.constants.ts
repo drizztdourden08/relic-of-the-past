@@ -18,6 +18,11 @@ const FIRST_NUMBER = 1;
 
 const LAST_NUMBER = 8;
 
-const POINTER = { reach: 11, long: 3, half: 2.5, fill: '#ffd76a', edge: '#181216' } as const;
+const QUARTER_TURN = 90;
 
-export { FIRST_NUMBER, FLAP_MS, FLAPS, LAST_NUMBER, NUMBER_SHIFT, POINTER, SHEET_SIZE, USUAL_SIGN };
+const POINTER_LINES: readonly (readonly [colour: string, from: number, wide: number])[] = [
+  ['#181216', -13, 1], ['#181216', -12, 3], ['#181216', -11, 5], ['#181216', -10, 5],
+  ['#ffd76a', -12, 1], ['#ffd76a', -11, 3],
+];
+
+export { FIRST_NUMBER, FLAP_MS, FLAPS, LAST_NUMBER, NUMBER_SHIFT, POINTER_LINES, QUARTER_TURN, SHEET_SIZE, USUAL_SIGN };
