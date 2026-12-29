@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" width="1280" height="880">
+  <defs>
+    <radialGradient id="glow" cx="80" cy="94" r="80" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 .82 0 17)">
+      <stop offset="0" stop-color="#f58a22" stop-opacity="1"/>
+      <stop offset=".34" stop-color="#d96a14" stop-opacity=".82"/>
+      <stop offset=".62" stop-color="#a34d0e" stop-opacity=".42"/>
+      <stop offset=".84" stop-color="#7c3a0b" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#6a310a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="beam" cx="80" cy="104" r="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffc269" stop-opacity=".7"/>
+      <stop offset=".45" stop-color="#f79a3c" stop-opacity=".46"/>
+      <stop offset=".68" stop-color="#e2802a" stop-opacity=".18"/>
+      <stop offset=".86" stop-color="#c96a1c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".78" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="fade"><rect width="160" height="110" fill="url(#floor)"/></mask>
+    <filter id="soft" x="-.1" y="-.1" width="1.200" height="1.200"><feGaussianBlur stdDeviation="1.300"/></filter>
+  </defs>
+  <g mask="url(#fade)">
+    <rect width="160" height="110" fill="url(#glow)"/>
+    <g fill="url(#beam)" filter="url(#soft)">
+      <path d="M80 114L0 80L0 66Z"/>
+      <path d="M80 114L6 52L14 39Z"/>
+      <path d="M80 114L20 32L25 27Z"/>
+      <path d="M80 114L30 21L43 10Z"/>
+      <path d="M80 114L52 7L57 5Z"/>
+      <path d="M80 114L62 3L75 0Z"/>
+      <path d="M80 114L84 0L88 0Z"/>
+      <path d="M80 114L97 2L111 7Z"/>
+      <path d="M80 114L117 10L122 13Z"/>
+      <path d="M80 114L129 19L140 31Z"/>
+      <path d="M80 114L147 40L151 46Z"/>
+      <path d="M80 114L156 58L160 72Z"/>
+    </g>
+  </g>
+</svg>

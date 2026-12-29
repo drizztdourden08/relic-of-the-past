@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind barrel */
 export { wasmHostGearOwned } from './wasm-host-gear-owned';
+export { wasmHostMapAsked } from './wasm-host-map-asked';
+export { wasmHostMapSetWanted } from './wasm-host-map-set-wanted';
 export { wasmHostMenuClose } from './wasm-host-menu-close';
 export { wasmHostMenuIsHolding } from './wasm-host-menu-is-holding';
 export { wasmHostMenuSave } from './wasm-host-menu-save';

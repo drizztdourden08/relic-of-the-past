@@ -1,0 +1,10 @@
+/* @layer shared-game @kind constants */
+const FRAMES_PER_SECOND = 60;
+const CLOCK_STEP_FRAMES = 63;
+const ORIGINAL_CLOCK_STEPS = 16;
+
+const WALK_START = 166;
+const WALK_PER_CELL = 22;
+const ROOM_TO_SPARE = 1.17;
+
+export { CLOCK_STEP_FRAMES, FRAMES_PER_SECOND, ORIGINAL_CLOCK_STEPS, ROOM_TO_SPARE, WALK_PER_CELL, WALK_START };

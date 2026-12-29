@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="800" height="800">
+  <defs>
+    <radialGradient id="paper" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#ded4b6"/>
+      <stop offset=".6" stop-color="#cfc3a2"/>
+      <stop offset="1" stop-color="#ad9f7c"/>
+    </radialGradient>
+    <path id="corner" d="M.500 9V1.900A1.400 1.400 0 0 1 1.900.500H9L.500 9Z"/>
+  </defs>
+  <path d="M10.200 1.700H29.800L38.300 10.200V29.800L29.800 38.300H10.200L1.700 29.800V10.200Z" fill="url(#paper)" stroke="#f3e8c6" stroke-width=".9"/>
+  <path d="M10.900 3.400H29.100L36.600 10.900V29.100L29.100 36.600H10.900L3.400 29.100V10.900Z" fill="none" stroke="#8f815d" stroke-opacity=".5" stroke-width=".4"/>
+  <g fill="#ecdcae" stroke="#fff6d8" stroke-width=".35">
+    <use href="#corner"/>
+    <use href="#corner" transform="matrix(-1 0 0 1 40 0)"/>
+    <use href="#corner" transform="matrix(1 0 0-1 0 40)"/>
+    <use href="#corner" transform="matrix(-1 0 0-1 40 40)"/>
+  </g>
+</svg>

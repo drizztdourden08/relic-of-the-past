@@ -282,9 +282,6 @@
   "wishing-pond-row.items-count": "{count, plural, =0 {inga, ingen kontroll} one {# föremål} other {# föremål}}",
   "wishing-pond-row.throws-count": "{count, plural, one {# kast} other {# kast}}",
   "progressive-tiers-block.count": "{ticked, plural, =0 {inga i poolen} other {{ticked} av {total} i poolen}}",
-  "option-tag.not-in-version": "inte i den här versionen",
-  "option-tag.not-used": "används inte här",
-  "option-tag.fixed": "fast",
   "shop-prices-block.blocked-content": "{label} är inte till salu: kitteln innehåller ett blandat föremål.",
   "studio-pane.actions": "{label}: åtgärder",
   "ffmpeg-install-step.hint-linux": "Ingen ffmpeg i PATH. Installera paketet \"ffmpeg\" med din pakethanterare och öppna dialogrutan igen.",
@@ -306,5 +303,8 @@
   "shop-slots-block.shop.potion-shop": "Dryckesförsäljerskans stuga",
   "shop-slots-block.shop.red-shield-shop": "Butik för röda skölden",
   "shop-slots-block.shop.village-of-outcasts-shop": "Butik i De utstöttas by",
-  "sprite-picker.group": "Spritegrupp"
+  "sprite-picker.group": "Spritegrupp",
+  "setting-block.details": "Detaljer",
+  "setting-block.place": "Plats",
+  "setting-block.shared": "En inställning för alla platser"
 }

@@ -29,6 +29,7 @@ const HUD_MENU_TEXTS: readonly HudVariableDef[] = [
     name: `sort.${list}`, note: { key: 'hud:text.sort-of-list.note', values: { name: list } } as const,
   })),
   { name: 'dungeon_name', note: { key: 'hud:text.dungeon-name.note' } },
+  { name: 'floor_name', note: { key: 'hud:text.floor-name.note' } },
 ];
 
 const HUD_NOTICE_TEXTS: readonly HudVariableDef[] = [
@@ -37,4 +38,8 @@ const HUD_NOTICE_TEXTS: readonly HudVariableDef[] = [
   { name: 'picture', note: { key: 'hud:text.picture.note' } },
 ];
 
-export { HUD_ENTRY_TEXTS, HUD_MENU_TEXTS, HUD_NOTICE_TEXTS };
+const HUD_PLAY_TEXTS: readonly HudVariableDef[] = [
+  { name: 'place_name', note: { key: 'hud:text.place-name.note' } },
+];
+
+export { HUD_ENTRY_TEXTS, HUD_MENU_TEXTS, HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS };

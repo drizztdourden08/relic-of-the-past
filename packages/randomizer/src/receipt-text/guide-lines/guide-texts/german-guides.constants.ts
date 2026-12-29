@@ -102,6 +102,11 @@ const GERMAN_GUIDES: GuideTexts = {
     ['He he. Danke. Weißt du, die Magie der Monster lässt es im Sumpf regnen.'],
     ['Das Zeichen auf dem Boden dort zeigt, welche Magie den Regen beenden kann.'],
   ],
+  gossipSwampSecret: [
+    ['He he. Danke. Weißt du, die Magie der Monster lässt es im Sumpf regnen.'],
+    ['Dort ist ein Zeichen auf dem Boden, aber es ist verwittert. Die richtige Magie musst du selbst finden.'],
+  ],
+  gossipSwampOpen: [['He he. Danke. Der Regen im Sumpf hat aufgehört. Die Ruine dort steht offen, heißt es.']],
   fortuneTower: [['Abrakadabra. Der wahre Held wird im Turm auf dem Berg einen Schatz finden.']],
 };
 

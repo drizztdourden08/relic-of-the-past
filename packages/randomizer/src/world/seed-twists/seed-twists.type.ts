@@ -1,10 +1,13 @@
 /* @layer shared-game @kind types */
-import type { DiggingGameRules } from '../digging-game';
+import type { MinigameSettings } from '../minigames/settings';
+import type { SellerTermsView } from '../sellers';
 
 interface SeedTwists {
   fluteDigSpot?: number;
-  diggingGame?: DiggingGameRules;
   fourSwordPalace?: boolean;
+  minigames?: MinigameSettings;
+  hideMedallionSigns?: boolean;
+  sellers?: SellerTermsView;
 }
 
 export type { SeedTwists };

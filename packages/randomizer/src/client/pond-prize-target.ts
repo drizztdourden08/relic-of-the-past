@@ -4,7 +4,9 @@ import type { ScriptedGrantSurface } from '../scripted-grant-overrides/scripted-
 import type { ScopeFlags } from './scope-lock';
 
 const pondPrizeTargetOf = (location: LocationKey, flags: ScopeFlags): ScriptedGrantSurface | null => {
-  const { pondPrizeLocations, wishPondRungs } = flags;
+  const { pondPrizeLocations, wishPondRungs, minigameItems } = flags;
+  const minigame = minigameItems?.get(location);
+  if (minigame !== undefined) return { surface: 'minigame-item', ...minigame };
   const prize = pondPrizeLocations?.indexOf(location) ?? -1;
   if (prize >= 0) return { surface: 'pond', prize };
   const rung = wishPondRungs?.get(location);

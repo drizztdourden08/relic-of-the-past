@@ -102,6 +102,11 @@ const SPANISH_GUIDES: GuideTexts = {
     ['Je je. Gracias. En realidad, la magia de los monstruos hace llover en el pantano.'],
     ['Allí la marca del suelo muestra qué magia necesitas. Entonces quizá pare la lluvia.'],
   ],
+  gossipSwampSecret: [
+    ['Je je. Gracias. En realidad, la magia de los monstruos hace llover en el pantano.'],
+    ['Allí hay una marca en el suelo, pero está borrada. La magia correcta debes hallarla tú.'],
+  ],
+  gossipSwampOpen: [['Je je. Gracias. Ya no llueve en el pantano. Dicen que las ruinas están abiertas.']],
   fortuneTower: [['Abracadabra. El verdadero Héroe hallará un tesoro en la torre de la montaña.']],
 };
 

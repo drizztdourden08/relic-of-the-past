@@ -18,6 +18,10 @@ bool HostMenu_Holding(void);
 // browse state so the host can draw its own menu over it; the caller must return immediately.
 bool GameHook_HostMenuHolds(void);
 
+// What the map button starts inside a dungeon: the game's map screen, or the pause menu while the host has a
+// map of its own (host_map.c). `has_map` is the game's own condition, 0 back means nothing.
+int GameHook_DungeonMapSubmodule(bool has_map);
+
 // Called from Hud_ChooseNextMode: true suppresses the native bottle sub-menu, which the 24-entry
 // item ids replace with four addressable bottle slots.
 bool GameHook_HostMenuSkipsBottleMenu(void);

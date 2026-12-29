@@ -6,7 +6,7 @@ import { paintAt, widthColorAt } from './validate-style';
 import { validateValue } from './validate-value';
 import { ALIGN, FONT_FAMILIES, PAD, SPRITE_SETS, TEXT_FIELDS, TEXT_KEYS } from './validate-text-node.constants';
 import type { Issues } from './validate-box';
-import type { HudTextFace, HudTextFormat, HudTextSpec } from '../types/hud-text';
+import type { HudFontFamily, HudTextFace, HudTextFormat, HudTextSpec } from '../types/hud-text';
 import type { NodeContext } from './node-context.type';
 import type { TextPaintFragment, TextPaintParts } from './validate-text-node.type';
 
@@ -44,7 +44,7 @@ const fontFaceAt = (value: Record<string, unknown>, path: string, issues: Issues
   }
   const weight = numberAt(value.weight, `${path}.weight`, issues);
   return {
-    from: 'font', family: value.family as 'game' | 'sans' | 'mono', size, ...(weight !== undefined ? { weight } : {}),
+    from: 'font', family: value.family as HudFontFamily, size, ...(weight !== undefined ? { weight } : {}),
   };
 };
 
@@ -87,7 +87,7 @@ const textSpec = (value: Record<string, unknown>, path: string, ctx: NodeContext
     ...(format && Object.keys(format).length ? { format } : {}),
     face,
     ...paintParts({ color, stroke, align, tracking }),
-    ...readFields<Pick<HudTextSpec, 'letterCase' | 'wrap' | 'lines'>>(value, TEXT_FIELDS, { path, ctx }),
+    ...readFields<Pick<HudTextSpec, 'letterCase' | 'slant' | 'wrap' | 'lines'>>(value, TEXT_FIELDS, { path, ctx }),
   };
 };
 

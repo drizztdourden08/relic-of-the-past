@@ -2,6 +2,7 @@
 import { ITEM } from '../../../item-ids';
 import { PRIZE_LOCATIONS } from '../../../scope-tables';
 import { DEFAULT_DUNGEON_ITEM_SETTING, staysInOwnDungeon } from '../../../dungeon-items/dungeon-item-modes';
+import { bossSpotRules } from './boss-spot-rules';
 import { PRIZE_SET } from './item-rules.constants';
 import type { World } from '../../../world.type';
 import type { ItemRuleEntry } from '../../rule-entry.type';
@@ -17,6 +18,7 @@ const buildItemRuleEntries = (world: World): ItemRuleEntry[] => {
       location: 'check-157', allowed: (item) => item !== ITEM.bigKeySwampPalace,
     });
   }
+  entries.push(...bossSpotRules(world));
   return entries;
 };
 

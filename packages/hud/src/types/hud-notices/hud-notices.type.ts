@@ -1,5 +1,6 @@
 /* @layer shared-types @kind types */
 import type { HudContainer } from '../hud-node';
+import type { Value } from '../hud-value';
 
 type HudNoticeAnchor = 'top-left' | 'top' | 'top-right' | 'bottom-left' | 'bottom' | 'bottom-right';
 
@@ -9,8 +10,8 @@ interface HudNoticePlace {
   anchor: HudNoticeAnchor;
   stack: HudNoticeStack;
   gap?: number;
-  insetX?: number;
-  insetY?: number;
+  insetX?: Value;
+  insetY?: Value;
   max?: number;
 }
 

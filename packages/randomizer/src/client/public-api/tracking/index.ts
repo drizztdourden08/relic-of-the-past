@@ -6,6 +6,8 @@ export type { ForeignItem, ForeignItemOf, ForeignOwners } from '../../foreign-it
 export type { PollEntry } from '../../location-poller/location-poller.type';
 export { buildHeapReads, liveRoomWordReader, thresholdMet } from '../../poll-heap-reads';
 export type { HeapReads, RoomWordSource } from '../../poll-heap-reads';
+export { minigamePriceKey, minigameSessionOf } from '../../minigame-session';
+export type { MinigamePriceMessagesOf, PlanMinigameLines } from '../../minigame-session';
 export { pondDemandLineKey } from '../../pond-demand-line-key';
 export { pondDemandSessionOf } from '../../pond-demand-rows';
 export type { PondDemandSessionPlan } from '../../pond-demand-rows';

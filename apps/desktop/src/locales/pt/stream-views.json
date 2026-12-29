@@ -99,5 +99,9 @@
   "option.seconds": "Segundos no ecrã",
   "option.rows": "Linhas",
   "option.areas": "Por zona",
-  "option.columns": "Colunas"
+  "option.columns": "Colunas",
+  "route.minimap": "Minimapa",
+  "route.map": "Mapa da masmorra",
+  "note.minimap": "Vazio enquanto o minimapa está desligado.",
+  "note.map": "Vazio fora das masmorras."
 }

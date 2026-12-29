@@ -30,6 +30,8 @@
 #include "game_hooks_internal.h"
 #include "dungeon_item_ids.h"
 #include "gba_alttp.h"
+#include "key_bundles.h"
+#include "start_items.h"
 
 // The target banked by the resolver and consumed by whichever receipt seam owns that
 // family, or -1 for none. A plain static, not a save byte: arming and consuming
@@ -40,6 +42,11 @@
 // grant) is recognised as stale at the next receipt instead of landing on it.
 static int g_pending_palace = -1;
 static uint8 g_pending_native = 0;
+// The key bundle of that target (key_bundles.h), 0 for a single item of one dungeon.
+static uint8 g_pending_bundle = 0;
+
+// The bits of palace index 0 to 13 in the big key, map and compass fields.
+enum { kEveryPalaceBit = 0xFFFC };
 
 static bool DungeonItemGate(void) {
   return (enhanced_features3 & kFeatures3_DungeonItemGrants) != 0;
@@ -79,12 +86,13 @@ static int LiveKeySlot(void) {
 // The second sanctioned extension of the 76-entry native bound, alongside
 // GameHook_IsVirtualGrantId and GameHook_IsPrizeGrantId.
 bool GameHook_IsDungeonItemGrantId(uint8 item) {
-  return DungeonItemIdIsValid(item);
+  return KeyBundle_IsId(item) || DungeonItemIdIsValid(item);
 }
 
 // Pure presentation lookup for the draw seams: a targeted id draws as its family's own
 // native item.
 uint8 GameHook_DungeonItemPresentationOf(uint8 item) {
+  if (KeyBundle_IsId(item)) return KeyBundle_NativeOf(item);
   return GameHook_IsDungeonItemGrantId(item) ? kDungeonItemNativeId[DungeonItemKindOfId(item)] : item;
 }
 
@@ -96,8 +104,9 @@ uint8 GameHook_DungeonItemPresentationOf(uint8 item) {
 // then credits to the current dungeon exactly as it always did.
 uint8 GameHook_ResolveDungeonItemGrant(uint8 item) {
   if (!GameHook_IsDungeonItemGrantId(item)) return item;
-  uint8 native = kDungeonItemNativeId[DungeonItemKindOfId(item)];
+  uint8 native = GameHook_DungeonItemPresentationOf(item);
   if (!DungeonItemGate() || !GrantSeamOpen()) return native;
+  g_pending_bundle = KeyBundle_IsId(item) ? item : 0;
   g_pending_palace = DungeonItemPalaceOfId(item);
   g_pending_native = native;
   printf("[Randomizer] Dungeon item grant resolved: 0x%02x -> native 0x%02x for palace %d\n",
@@ -125,6 +134,7 @@ uint8 *GameHook_ReceiptTargetByte(int item, uint8 *vanilla) {
   int slot = KeySlotOfPalace(g_pending_palace);
   int live = LiveKeySlot();
   g_pending_palace = -1;
+  if (g_pending_bundle != 0) return KeyBundle_Fill(g_pending_bundle, vanilla, live);
   if (slot == live) return vanilla;
   printf("[Randomizer] Dungeon key grant: slot %d (live slot %d)\n", slot, live);
   return &link_keys_earned_per_dungeon[slot];
@@ -140,8 +150,24 @@ int GameHook_DungeonItemBit(int vanilla_bit) {
   if (g_pending_native == kDungeonItemNativeId[0]) return vanilla_bit;
   int palace = g_pending_palace;
   g_pending_palace = -1;
+  if (g_pending_bundle != 0) return kEveryPalaceBit;
   printf("[Randomizer] Dungeon item bit: palace %d -> 0x%04x\n", palace, BitsOfPalace(palace));
   return BitsOfPalace(palace);
+}
+
+// Credits |item| to its own dungeon with no receipt: a file that begins with it (start_items.c).
+void DungeonItem_GiveSilently(uint8 item) {
+  int kind = DungeonItemKindOfId(item), palace = DungeonItemPalaceOfId(item);
+  if (KeyBundle_IsId(item)) return;
+  if (kind == 0) {
+    int slot = KeySlotOfPalace(palace);
+    uint8 *count = slot == LiveKeySlot() ? &link_num_keys : &link_keys_earned_per_dungeon[slot];
+    if (*count < 99) *count += 1;
+    return;
+  }
+  uint16 *field = kind == 1 ? &link_bigkey : kind == 2 ? &link_dungeon_map
+                                                       : &link_compass;
+  *field |= BitsOfPalace(palace);
 }
 
 // Read side for the probes: the palace a receipt in flight will credit, -1 for none.

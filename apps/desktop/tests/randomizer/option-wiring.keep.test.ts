@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { randomizerChoiceOverrides, snapshotOfChoices } from '@app/hooks/randomizer/randomizer-choices';
 import { partitionCatalogByLock } from '@app/compounds/RandomizerOptionRow/behavior/partition-catalog-by-lock';
 import { OPTION_GROUPS, optionCatalog, DEFAULT_CAPACITY_BONUS, customSetting, DEFAULT_ITEM_POWER, DEFAULT_DARK_ROOM_SETTING, DEFAULT_ACCESSIBILITY, DEFAULT_DUNGEON_ITEM_SETTING, DEFAULT_STORY_GATES, DARK_ROOM_OPTION_KEYS, DIFFICULTY_OPTION_KEYS, defaultDifficulty, defaultProgressiveSetting, defaultProgressiveModes, defaultRetroBow, LEGACY_POND_PROFILES, SHOP_PRICE_BLOCK_KEYS, SHOP_PRICE_OPTION_KEYS, SHOP_SCOPE_OPTION_KEYS, defaultShopScope, CANONICAL_SLOTS, accountingOf, fillFlagsOf } from '@rotp/randomizer';
+import { settingBlockValuesOf } from '@app/hooks/randomizer/setting-block-choices';
 import type { RandomizerOptionChoices } from '@app/hooks/randomizer/randomizer-choices';
 
 const BASE: RandomizerOptionChoices = {
@@ -13,7 +14,6 @@ const BASE: RandomizerOptionChoices = {
   shufflePrizes: false,
   fluteDigSpot: false,
   hints: 'off',
-  diggingGame: false,
   fourSwordPalace: false,
   bigKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.bigKey,
   smallKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.smallKey,
@@ -43,6 +43,7 @@ const BASE: RandomizerOptionChoices = {
   darkRoomLightBombos: DEFAULT_DARK_ROOM_SETTING.lights.bombos,
   darkRoomLightRedCane: DEFAULT_DARK_ROOM_SETTING.lights.redCane,
   storyGates: DEFAULT_STORY_GATES,
+  settingBlocks: settingBlockValuesOf({}),
 };
 
 const NO_DELIVERABLE = {};

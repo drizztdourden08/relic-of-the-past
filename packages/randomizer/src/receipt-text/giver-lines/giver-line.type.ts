@@ -7,6 +7,7 @@ interface GiverLine {
   location: LocationKey;
   says: GiverTextKey;
   room?: number;
+  beforeSale?: boolean;
 }
 
 export type { GiverLine };

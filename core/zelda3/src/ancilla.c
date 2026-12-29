@@ -2048,6 +2048,7 @@ void Ancilla09_Arrow(int k) {  // 88a131
           byte_7E0B88++;
         sprite_B[j] = byte_7E0B88;
         sprite_G[j] += 1;
+        GameHook_ArcheryHit();
       } else {
         sprite_delay_aux3[j] = 4;
         byte_7E0B88 = 0;
@@ -2589,11 +2590,7 @@ void EtherSpell_HandleRadialSpin(int k) {  // 88abef
   link_cant_change_direction = 0;
   flag_unk1 = 0;
 
-  if (BYTE(overworld_screen_index) == 0x70 && !(save_ow_event_info[0x70] & 0x20) && Ancilla_CheckForEntranceTrigger(2)) {
-    trigger_special_entrance = 3;
-    subsubmodule_index = 0;
-    BYTE(R16) = 0;
-  }
+  GameHook_MedallionEnds(kGateAsks_Ether);
 
   if (link_player_handler_state != kPlayerState_ReceivingEther) {
     link_player_handler_state = kPlayerState_Ground;
@@ -2897,6 +2894,7 @@ void BombosSpell_ControlBlasting(int kk) {  // 88b40d
   step_counter_for_spin_attack = 0;
   link_cant_change_direction = 0;
   flag_unk1 = 0;
+  GameHook_MedallionEnds(kGateAsks_Bombos);
   if (link_player_handler_state != kPlayerState_ReceivingBombos) {
     link_player_handler_state = kPlayerState_Ground;
     link_delay_timer_spin_attack = 0;
@@ -2974,11 +2972,7 @@ void Ancilla1C_QuakeSpell(int k) {  // 88b66a
   flag_unk1 = 0;
   bg1_x_offset = 0;
   bg1_y_offset = 0;
-  if (BYTE(overworld_screen_index) == 0x47 && !(save_ow_event_info[0x47] & 0x20) && Ancilla_CheckForEntranceTrigger(3)) {
-    trigger_special_entrance = 4;
-    subsubmodule_index = 0;
-    BYTE(R16) = 0;
-  }
+  GameHook_MedallionEnds(kGateAsks_Quake);
   button_mask_b_y = button_b_frames ? (joypad1H_last & 0x80) : 0;
   link_speed_setting = 0;
   byte_7E0325 = 0;

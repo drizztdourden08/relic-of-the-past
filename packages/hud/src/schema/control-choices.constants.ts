@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { choicesOf } from './choices-of';
-import type { HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec } from '../types';
+import type { HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec, HudMapSight, HudMapSignName } from '../types';
 
 const HUD_CONTROL_GROUPS = choicesOf<HudControlsGroup>({
   face: { key: 'hud:schema.controls.group.face' },
@@ -25,4 +25,24 @@ const HUD_CONTROL_ALIGNS = choicesOf<NonNullable<HudControlsSpec['align']>>({
   end: { key: 'hud:schema.controls.align.end' },
 });
 
-export { HUD_CONTROL_ALIGNS, HUD_CONTROL_ARRANGES, HUD_CONTROL_GROUPS, HUD_CONTROL_HIDES };
+const HUD_MAP_SIGHTS = choicesOf<HudMapSight>({
+  around: { key: 'hud:schema.map.view.around' },
+  floor: { key: 'hud:schema.map.view.floor' },
+});
+
+const HUD_MAP_SIGNS = choicesOf<HudMapSignName>({
+  door: { key: 'hud:schema.map.sign.door' },
+  'way-in': { key: 'hud:schema.map.sign.way-in' },
+  hole: { key: 'hud:schema.map.sign.hole' },
+  warp: { key: 'hud:schema.map.sign.warp' },
+  stairs: { key: 'hud:schema.map.sign.stairs' },
+  chest: { key: 'hud:schema.map.sign.chest' },
+  'chest-open': { key: 'hud:schema.map.sign.chest-open' },
+  'big-chest': { key: 'hud:schema.map.sign.big-chest' },
+  'big-chest-open': { key: 'hud:schema.map.sign.big-chest-open' },
+  'small-key-door': { key: 'hud:schema.map.sign.small-key-door' },
+  'big-key-door': { key: 'hud:schema.map.sign.big-key-door' },
+  boss: { key: 'hud:schema.map.sign.boss' },
+});
+
+export { HUD_CONTROL_ALIGNS, HUD_CONTROL_ARRANGES, HUD_CONTROL_GROUPS, HUD_CONTROL_HIDES, HUD_MAP_SIGHTS, HUD_MAP_SIGNS };

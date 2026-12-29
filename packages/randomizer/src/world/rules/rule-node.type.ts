@@ -41,5 +41,5 @@ type RuleNode = WorldRuleNode<RotpKeys>;
 type HelperNode = WorldHelperNode<RotpKeys>;
 
 export type {
-  HelperName, HelperNode, RuleArg, RuleCount, RuleNode, RuleOptionKey, RuleOptionValue,
+  DerivedHelperName, HelperName, HelperNode, RuleArg, RuleCount, RuleNode, RuleOptionKey, RuleOptionValue,
 };

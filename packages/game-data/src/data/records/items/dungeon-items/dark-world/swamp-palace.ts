@@ -55,6 +55,15 @@ const DW_SWAMP_PALACE_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-007',
   },
+  {
+    id: 'item-196',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Swamp Palace)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-007',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_SWAMP_PALACE_DUNGEON_ITEMS };
