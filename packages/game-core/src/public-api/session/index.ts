@@ -26,6 +26,7 @@ export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export { wasmGetPlayerPose, wasmSetOtherPlayer, wasmSetOtherPlayerSheet, wasmSetPlayTogether } from '../../bridge/play-together';
+export { wasmApplySharedProgress, wasmReadSharedProgress, wasmSharedDoorTwin } from '../../bridge/shared-progress';
 export { compressMarkedStrings } from '../../session-dialogue/highlight-bytes';
 export { japaneseCharset } from '../../session-dialogue/japanese-charset';
 export { coreTakesLetters, loadBakedLetters } from '../../session-dialogue/letter-bank';

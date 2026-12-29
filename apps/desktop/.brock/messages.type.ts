@@ -7662,6 +7662,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:notice.item-sent': { item: string | number; player: string | number };
     'randomizer-rotp:notice.own-check': { item: string | number };
     'randomizer-rotp:notice.other-found': { player: string | number; item: string | number };
+    'randomizer-rotp:notice.partner-found': { player: string | number; item: string | number };
     'randomizer-rotp:notice.other-sent': { player: string | number; item: string | number; other: string | number };
     'randomizer-rotp:notice.joined-playing': { player: string | number; game: string | number };
     'randomizer-rotp:notice.joined': { player: string | number };
@@ -7675,6 +7676,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:notice.hidden.item-received': { item: string | number };
     'randomizer-rotp:notice.hidden.item-sent': { item: string | number };
     'randomizer-rotp:notice.hidden.other-found': { item: string | number };
+    'randomizer-rotp:notice.hidden.partner-found': { item: string | number };
     'randomizer-rotp:notice.hidden.other-sent': { item: string | number };
     'randomizer-rotp:notice.hidden.joined-playing': { game: string | number };
     'randomizer-rotp:notice.hidden.joined': Record<never, never>;
