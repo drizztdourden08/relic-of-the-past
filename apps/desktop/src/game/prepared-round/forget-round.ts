@@ -2,7 +2,7 @@
 import { roundHolder } from './round-holder';
 
 const forgetRound = (): void => {
-  roundHolder.before = null;
+  Object.assign(roundHolder, { before: null, state: null });
 };
 
 export { forgetRound };

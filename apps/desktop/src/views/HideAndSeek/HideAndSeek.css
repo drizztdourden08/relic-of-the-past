@@ -1,0 +1,6 @@
+/* @layer renderer-components @kind style */
+.hide-rules__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-224)), 1fr));
+  gap: var(--space-md);
+}

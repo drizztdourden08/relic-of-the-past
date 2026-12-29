@@ -2,12 +2,17 @@
 import type { ManualSavePlace, ManualSaveRefusal } from '../save-studio-build';
 import type { HideRules } from '@rotp/play-modes';
 
-type RoundWorldRules = Pick<HideRules, 'enemies' | 'flyInBothWorlds'>;
+type RoundWorldRules = Pick<HideRules, 'enemies' | 'flyInBothWorlds' | 'items'>;
 
 interface PreparedRound {
   playerName: string;
   place: ManualSavePlace;
   rules: RoundWorldRules;
+}
+
+interface HeldRound {
+  before: ArrayBuffer | null;
+  state: ArrayBuffer | null;
 }
 
 type RoundRefusal =
@@ -21,4 +26,4 @@ type RoundRefusal =
 
 type RoundStart = { ok: true } | { ok: false; failure: RoundRefusal } | ManualSaveRefusal;
 
-export type { PreparedRound, RoundRefusal, RoundStart, RoundWorldRules };
+export type { HeldRound, PreparedRound, RoundRefusal, RoundStart, RoundWorldRules };

@@ -1,0 +1,72 @@
+/* @layer bridge-wasm @kind logic */
+import { cluesAtStep, createReferee, stepAt, warmthOf } from '@rotp/play-modes';
+import { useHideStore } from '@app/stores/hide-store';
+import { CLUES_EVERY_MS, WARMTH_EVERY_MS } from '../hide-and-seek.constants';
+import type { Keeper } from '../keeper.type';
+import { readSpot } from '../read-spot';
+import { clueValues } from './clue-values';
+import { createGroundWatch } from './create-ground-watch';
+import { createPieceSender } from './create-piece-sender';
+import type { HiderTurn, SeekingNow } from './hider.type';
+import { createWallTest } from './wall-test';
+import { wayBetween } from './way-between';
+
+const createHiderWork = (keeper: Keeper, { found: foundRules }: HiderTurn['game']['rules']) => {
+  const ground = createGroundWatch();
+  const referee = createReferee({ found: foundRules });
+  const isWall = createWallTest();
+  const sendPiece = createPieceSender(keeper.sendPiece, (piece) => useHideStore.setState({ piece }));
+  const ways = new Map<string, number>();
+  let isSettled = false;
+  let cluesAt = -Infinity;
+  let warmthAt = -Infinity;
+
+  const judge = (round: SeekingNow, { pose, at }: HiderTurn): void => {
+    const hider = readSpot(pose);
+    const poses = keeper.poses();
+    const seekers = new Map(round.seekers.flatMap((name) => {
+      const seeker = poses.get(name);
+      return seeker === undefined ? [] : [[name, readSpot(seeker)] as const];
+    }));
+    const { found, close } = referee({ hider, seekers, isWallBetween: (seeker) => isWall(hider, seeker), at });
+    for (const name of found) keeper.ask('found', name);
+    useHideStore.setState({ close });
+  };
+
+  const tellClues = (round: SeekingNow, { game, pose, at }: HiderTurn): void => {
+    const step = stepAt(game.rules, at - round.since);
+    if (at - cluesAt > CLUES_EVERY_MS) {
+      cluesAt = at;
+      const values = clueValues(game.rules, step, { pose, screenId: ground.screenId() });
+      keeper.tell({ kind: 'clues', round: round.number, values });
+      useHideStore.setState({ clues: values });
+    }
+    if (at - warmthAt < WARMTH_EVERY_MS || !cluesAtStep(game.rules, step).includes('warmth')) return;
+    warmthAt = at;
+    for (const [name, other] of keeper.poses()) {
+      const way = wayBetween(pose, other);
+      keeper.tell({ kind: 'warmth', warmth: warmthOf(ways.get(name) ?? null, way) }, name);
+      ways.set(name, way);
+    }
+  };
+
+  return {
+    hide: ground.look,
+    seek: (round: SeekingNow, turn: HiderTurn): void => {
+      if (!isSettled) {
+        isSettled = true;
+        ground.settle(turn);
+        return;
+      }
+      ground.look(turn);
+      ground.keepIn(turn);
+      judge(round, turn);
+      tellClues(round, turn);
+      const { game, at, pose } = turn;
+      sendPiece({ game, round, step: stepAt(game.rules, at - round.since) }, readSpot(pose).place.firm);
+    },
+    screenId: ground.screenId,
+  };
+};
+
+export { createHiderWork };

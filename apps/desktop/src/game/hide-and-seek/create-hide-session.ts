@@ -1,0 +1,64 @@
+/* @layer bridge-wasm @kind logic */
+import { gameOfTable, readPiece } from '@rotp/play-modes';
+import type { AskKind, HideNote, HideRules } from '@rotp/play-modes';
+import { HIDE_STORE_AT_REST, useHideStore } from '@app/stores/hide-store';
+import { createKeeper } from './create-keeper';
+import { createRoundPlayer } from './create-round-player';
+import type { HideLink } from './hide-link.type';
+import { TICK_MS } from './hide-and-seek.constants';
+import { sameMoment } from './same-moment';
+
+const createHideSession = (link: HideLink, me: string) => {
+  const hiderNow = (): string | null => useHideStore.getState().game?.round.hider ?? null;
+
+  const hear = (from: string, note: HideNote): void => {
+    if (from !== hiderNow()) return;
+    if (note.kind === 'clues') useHideStore.setState({ clues: note.values });
+    if (note.kind === 'warmth') useHideStore.setState({ warmth: note.warmth });
+    if (note.kind === 'spot') useHideStore.setState({ revealed: note.screen });
+  };
+  const draw = async (from: string, bytes: Uint8Array): Promise<void> => {
+    if (from !== hiderNow()) return;
+    const piece = await readPiece(bytes);
+    if (piece !== null) useHideStore.setState({ piece });
+  };
+
+  const keeper = createKeeper(link, me, { note: hear, piece: (from, bytes) => { void draw(from, bytes); } });
+  const player = createRoundPlayer(keeper);
+
+  const tick = (): void => {
+    keeper.tick();
+    const table = keeper.table();
+    const store = useHideStore.getState();
+    if (table === null) {
+      if (store.table !== null) leave();
+      return;
+    }
+    const game = gameOfTable(table, keeper.now());
+    const isIn = game.players.some(({ id }) => id === me);
+    if (store.isIn && !isIn) player.leave();
+    if (isIn) player.play(table.id, game);
+    if (store.table !== table || store.isIn !== isIn || !sameMoment(store.game, game)) useHideStore.setState({ table, game, isIn });
+  };
+  const leave = (): void => {
+    player.leave();
+    useHideStore.setState({ ...HIDE_STORE_AT_REST, me });
+  };
+
+  useHideStore.setState({ ...HIDE_STORE_AT_REST, me });
+  const timer = setInterval(tick, TICK_MS);
+
+  return {
+    open: (rules: HideRules): void => keeper.open(rules),
+    ask: (want: AskKind): void => keeper.ask(want),
+    stop: (): void => {
+      clearInterval(timer);
+      keeper.ask('leave');
+      keeper.close();
+      leave();
+      useHideStore.setState({ me: null });
+    },
+  };
+};
+
+export { createHideSession };

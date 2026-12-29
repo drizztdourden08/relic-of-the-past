@@ -1,0 +1,24 @@
+/* @layer renderer-components @kind style */
+.hider-picture {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 8 / 7;
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--c-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--c-bg);
+}
+
+.hider-picture__canvas {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: 100%;
+  aspect-ratio: var(--piece-across) / var(--piece-down);
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.hider-picture[data-empty] .hider-picture__canvas {
+  visibility: hidden;
+}

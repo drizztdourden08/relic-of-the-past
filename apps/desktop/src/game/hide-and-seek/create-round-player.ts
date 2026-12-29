@@ -1,0 +1,70 @@
+/* @layer bridge-wasm @kind logic */
+import type { HideGame } from '@rotp/play-modes';
+import { endPreparedRound } from '@app/game/prepared-round';
+import { useHideStore } from '@app/stores/hide-store';
+import type { RoundMoment } from './create-player.type';
+import { enterRound } from './enter-round';
+import { createHiderWork } from './hider/create-hider-work';
+import type { Keeper } from './keeper.type';
+import { momentOf } from './moment-of';
+import { ownPose } from './own-pose';
+import { roundHold } from './round-hold';
+
+const createRoundPlayer = (keeper: Keeper) => {
+  let last: RoundMoment | null = null;
+  let entered = '';
+  let isEntering = false;
+  let work: ReturnType<typeof createHiderWork> | null = null;
+
+  const enter = async (moment: RoundMoment, { rules }: HideGame): Promise<void> => {
+    isEntering = true;
+    entered = moment.key;
+    work = moment.part === 'hider' ? createHiderWork(keeper, rules) : null;
+    roundHold.set(false);
+    const isIn = await enterRound(keeper.me, rules);
+    isEntering = false;
+    roundHold.set(isIn && moment.part === 'seeker' && last?.kind === 'hiding');
+  };
+
+  const finish = (moment: RoundMoment): void => {
+    roundHold.set(true);
+    const screen = work?.screenId();
+    if (moment.part !== 'hider' || !screen) return;
+    keeper.tell({ kind: 'spot', round: Number(moment.key.split(':').at(-1)), screen });
+    useHideStore.setState({ revealed: screen });
+  };
+
+  const change = (moment: RoundMoment, game: HideGame): void => {
+    const isActive = moment.kind === 'hiding' || moment.kind === 'seeking';
+    if (isActive && moment.part !== 'none' && entered !== moment.key) void enter(moment, game);
+    else if (moment.kind === 'seeking') roundHold.set(false);
+    else if (moment.kind === 'over' && entered === moment.key) finish(moment);
+  };
+
+  const turn = (game: HideGame, at: number): void => {
+    const { round } = game;
+    const pose = work === null || isEntering ? null : ownPose();
+    if (work === null || pose === null) return;
+    if (round.kind === 'hiding') work.hide({ game, pose, at });
+    if (round.kind === 'seeking') work.seek(round, { game, pose, at });
+  };
+
+  return {
+    play: (tableId: string, game: HideGame): void => {
+      const moment = momentOf(tableId, game, keeper.me);
+      const isNew = moment.key !== last?.key || moment.kind !== last.kind;
+      last = moment;
+      if (isNew) change(moment, game);
+      turn(game, keeper.now());
+    },
+    leave: (): void => {
+      roundHold.set(false);
+      last = null;
+      entered = '';
+      work = null;
+      endPreparedRound();
+    },
+  };
+};
+
+export { createRoundPlayer };
