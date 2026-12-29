@@ -2,9 +2,14 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { PriceValues } from '../blocks/block-fields.type';
+import { askedKinds } from './asked-kinds';
 
-const pricePreview = ({ price, asks, rupees, rounds }: PriceValues): Text => msg('randomizer-world:block.minigame.preview.price', {
-  price, rounds, from: rupees[0], to: rupees[1], money: asks.includes('rupees') ? 'yes' : 'no', kinds: asks.length,
-});
+const pricePreview = (values: PriceValues): Text => {
+  const { price, asks, rounds } = values;
+  return msg('randomizer-world:block.minigame.preview.price', {
+    price, rounds, kinds: asks.length === 0 ? 'none' : 'some',
+    get asked() { return askedKinds(values); },
+  });
+};
 
 export { pricePreview };
