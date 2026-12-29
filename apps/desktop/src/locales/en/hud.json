@@ -608,5 +608,11 @@
   "schema.blend.multiply": "Darkens",
   "schema.blend.screen": "Lightens",
   "schema.blend.overlay": "More contrast",
-  "schema.blend.soft-light": "Soft"
+  "schema.blend.soft-light": "Soft",
+  "schema.list-name.sword-parts": "Four Sword parts",
+  "schema.list-name.basket": "Riddle basket",
+  "variable.sword-parts.note": "How many parts of the Four Sword you own.",
+  "variable.in-four-sword.note": "1 while you are inside the Palace of the Four Sword.",
+  "variable.riddle-basket.note": "1 while the riddle basket holds a catch.",
+  "variable.sword-part.note": "1 once you own this part of the Four Sword."
 }

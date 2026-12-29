@@ -23,6 +23,7 @@
 // without drawing them keeps the helmet.
 #include "game_hooks_internal.h"
 #include "cut_content.h"
+#include "sprite_replace_table.h"
 #include "src/load_gfx.h"
 
 enum {
@@ -140,8 +141,9 @@ void GameHook_SoldierHelmet(int k, const OamEnt *head) {
   g_any = true;
 }
 
+// A head tile that comes from a sprite pack stays the pack's.
 const uint16 *GameHook_SoldierHelmetTile(int slot, int row, int col, const uint16 *vendored) {
-  if (!g_any || !g_slots[slot].on) return vendored;
+  if (!g_any || !g_slots[slot].on || ReplaceTable_HoldsTile(vendored)) return vendored;
   int quarter = (row >> 3) * 2 + (col >> 3);
   return &g_art[g_slots[slot].picture][quarter][row & 7];
 }

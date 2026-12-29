@@ -36,6 +36,8 @@ const CLAIMS: ReadonlyArray<readonly [string, string]> = [
   ['SRM_GEAR_OWNED', 'SRM_GEAR_OWNED_COUNT'],
   ['SRM_SHARED_SLOTS', ''],
   ['SRM_AP_TAKEN_AHEAD', ''],
+  ['SRM_FOUR_SWORD_PARTS', ''],
+  ['SRM_PALACE_DONE', ''],
 ];
 
 const SPAN_NAMES = ['SAVE_BLOCK_BASE', 'HOOK_SAVE_FIRST', 'HOOK_SAVE_LAST'] as const;

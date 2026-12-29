@@ -95,12 +95,15 @@ void DrawGameFrame(void) {
     return;
   ZeldaDrawPpuFrame(pixel_buffer, pitch, g_ppu_render_flags);
   g_renderer_funcs.EndDraw();
+  GameHook_StreamFramePresented(pixel_buffer, pitch, g_snes_width * render_scale, g_snes_height * render_scale, g_input1_state);
 }
 
 // ---------------------------------------------------------------------------
 // Frame callback for emscripten_set_main_loop
 // ---------------------------------------------------------------------------
 static void MainFrameCallback(void) {
+  PaceTimerTick();
+
   // Apply deferred sub-volumes once the player/DSP are initialized
   FlushPendingVolumes();
 

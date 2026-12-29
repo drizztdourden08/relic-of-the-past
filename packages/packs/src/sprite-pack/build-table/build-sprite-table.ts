@@ -20,11 +20,12 @@ const buildSpriteTable = async (input: SpriteTableInput): Promise<BuiltSpriteTab
     for (const sprite of check.sprites) if (!winners.has(sprite.target.id)) winners.set(sprite.target.id, sprite);
   }
 
-  const table: SpriteTable = { casts: [], cells: [], palettes: [], icons: [] };
+  const table: SpriteTable = { casts: [], cells: [], streamed: [], palettes: [], icons: [] };
   [...winners.values()].forEach((sprite, target) => {
-    const rows = rowsOfSprite(sprite, shownCells(sprite, gameCells), target);
+    const rows = rowsOfSprite(sprite, { shown: shownCells(sprite, gameCells), gameCells, target });
     table.casts.push(...castsOfTarget(sprite.target, target, placeOf));
     table.cells.push(...rows.cells);
+    table.streamed.push(...rows.streamed);
     table.palettes.push(...rows.palettes);
   });
   const items = [...winners.values()].flatMap((sprite) => itemArtOf(sprite, { gameCells, gamePalettes }));

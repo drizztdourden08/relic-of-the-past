@@ -9,6 +9,7 @@ interface StartupInputContext {
   patch: (change: Partial<StartupOptions>) => void;
   profiles: readonly { id: string; name: string }[];
   saveNames: readonly string[];
+  streaming: boolean;
   text: TextOf;
 }
 

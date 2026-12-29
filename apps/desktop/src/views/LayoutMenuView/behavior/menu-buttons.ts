@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind logic */
+import type { FunctionMapping } from '@rotp/features';
 import type { ModernBindings } from '@rotp/game-data';
 import type { MenuGame } from '@app/hud/menu-data';
 import { activeControllerKind } from '@app/hud/controller-kind';
@@ -9,11 +10,11 @@ import { declaredDeviceFamily } from '../../HudLayoutView/behavior/declared-fami
 import { deviceFamilyOf } from '../../HudLayoutView/behavior/device-family';
 
 const menuButtons = (
-  bindings: ModernBindings | null, assignments: MenuGame['assignments'],
+  bindings: ModernBindings | null, assignments: MenuGame['assignments'], fedFunctions?: readonly FunctionMapping[],
 ): Pick<MenuGame, 'freeTriggers' | 'sideSlots' | 'slots'> => {
   if (!bindings) return { slots: [], sideSlots: [], freeTriggers: [] };
   const { slots } = bindings;
-  const others = functionBindings(getInputManager().getFunctionMappings());
+  const others = functionBindings(fedFunctions ?? getInputManager().getFunctionMappings());
   const use = { bindings, scheme: { assignments }, others };
   const kind = activeControllerKind(slots, deviceFamilyOf(slots, declaredDeviceFamily()));
   return { slots, sideSlots: sideSlots(use), freeTriggers: freeTriggers(use, kind) };

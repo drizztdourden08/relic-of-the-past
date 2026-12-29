@@ -32,6 +32,7 @@ import app_de_record_checks from '../../src/locales/de/record-checks.json';
 import app_de_record_items from '../../src/locales/de/record-items.json';
 import app_de_record_places from '../../src/locales/de/record-places.json';
 import app_de_record_screens from '../../src/locales/de/record-screens.json';
+import app_de_record_sprites from '../../src/locales/de/record-sprites.json';
 import app_de_rom_loader from '../../src/locales/de/rom-loader.json';
 import app_de_roms from '../../src/locales/de/roms.json';
 import app_de_save_fields from '../../src/locales/de/save-fields.json';
@@ -66,6 +67,7 @@ import app_de_settings_picture from '../../src/locales/de/settings-picture.json'
 import app_de_settings_startup from '../../src/locales/de/settings-startup.json';
 import app_de_settings_window from '../../src/locales/de/settings-window.json';
 import app_de_sprite_packs from '../../src/locales/de/sprite-packs.json';
+import app_de_stream_views from '../../src/locales/de/stream-views.json';
 import app_de_tessera from '../../src/locales/de/tessera.json';
 import app_de_tools from '../../src/locales/de/tools.json';
 import app_de_updater from '../../src/locales/de/updater.json';
@@ -126,6 +128,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'record-items', kind: 'app', messages: app_de_record_items },
   { locale: 'de', namespace: 'record-places', kind: 'app', messages: app_de_record_places },
   { locale: 'de', namespace: 'record-screens', kind: 'app', messages: app_de_record_screens },
+  { locale: 'de', namespace: 'record-sprites', kind: 'app', messages: app_de_record_sprites },
   { locale: 'de', namespace: 'rom-loader', kind: 'app', messages: app_de_rom_loader },
   { locale: 'de', namespace: 'roms', kind: 'app', messages: app_de_roms },
   { locale: 'de', namespace: 'save-fields', kind: 'app', messages: app_de_save_fields },
@@ -160,6 +163,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'settings-startup', kind: 'app', messages: app_de_settings_startup },
   { locale: 'de', namespace: 'settings-window', kind: 'app', messages: app_de_settings_window },
   { locale: 'de', namespace: 'sprite-packs', kind: 'app', messages: app_de_sprite_packs },
+  { locale: 'de', namespace: 'stream-views', kind: 'app', messages: app_de_stream_views },
   { locale: 'de', namespace: 'tessera', kind: 'app', messages: app_de_tessera },
   { locale: 'de', namespace: 'tools', kind: 'app', messages: app_de_tools },
   { locale: 'de', namespace: 'updater', kind: 'app', messages: app_de_updater },

@@ -6,6 +6,7 @@
 // that lands carries the beam blade's own table value when the event holds, nothing when it does
 // not. With the field at zero the table value passes through untouched.
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 #include "src/sprite.h"
 
 // sprite.c kSprite_Func14_Damage[link_sword_type - 1]: the damage class of a plain beam-blade slash.
@@ -18,7 +19,7 @@ static uint32 BarrierMode(void) {
 
 // sprite.c Sprite_ApplyCalculatedDamage: |dmg| is what the table computed for this blow.
 uint8 GameHook_BarrierDamage(int k, uint8 dmg) {
-  if (sprite_type[k] != BARRIER_SPRITE || BarrierMode() == 0) return dmg;
+  if (sprite_type[k] != BARRIER_SPRITE || BarrierMode() == 0 || GbaAlttp_IsBakedRoomActive()) return dmg;
   if (!GameHook_StoryGate(kGate_Barrier, false)) return 0;
   return kEnemyDamages[BEAM_BLADE_DAMAGE_CLASS * 8 | enemy_damage_data[BARRIER_SPRITE * 16 | BEAM_BLADE_DAMAGE_CLASS]];
 }

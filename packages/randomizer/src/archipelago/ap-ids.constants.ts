@@ -475,6 +475,11 @@ const AP_LOCATION_IDS: Readonly<Record<LocationKey, number>> = {
   'slot-pond-wishing-18': 0x525001D5,
   'slot-pond-wishing-19': 0x525001D6,
   'slot-pond-wishing-20': 0x525001D7,
+  'check-659': 0x525001D8,
+  'check-660': 0x525001D9,
+  'check-661': 0x525001DA,
+  'check-662': 0x525001DB,
+  'check-663': 0x525001DC,
 };
 
 const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
@@ -950,6 +955,11 @@ const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
   0x525001D5: 'Waterfall Fairy 18',
   0x525001D6: 'Waterfall Fairy 19',
   0x525001D7: 'Waterfall Fairy 20',
+  0x525001D8: 'Palace of the Four Sword - Arrghus Pedestal',
+  0x525001D9: 'Palace of the Four Sword - Helmasaur King Pedestal',
+  0x525001DA: 'Palace of the Four Sword - Mothula Pedestal',
+  0x525001DB: 'Palace of the Four Sword - Blind Pedestal',
+  0x525001DC: 'Palace of the Four Sword - Dark Links',
 };
 
 const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
@@ -1232,6 +1242,10 @@ const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
   'unrecorded-Wallet Upgrade (+10000)': 0x52510114,
   'item-075': 0x52510115,
   'item-179': 0x52510116,
+  'item-180': 0x52510117,
+  'item-181': 0x52510118,
+  'item-182': 0x52510119,
+  'item-183': 0x5251011A,
 };
 
 const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
@@ -1514,6 +1528,10 @@ const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
   0x52510114: 'Wallet Upgrade (+10000)',
   0x52510115: 'Activated Flute',
   0x52510116: 'Progressive Ocarina',
+  0x52510117: 'Four Sword (Green)',
+  0x52510118: 'Four Sword (Red)',
+  0x52510119: 'Four Sword (Blue)',
+  0x5251011A: 'Four Sword (Purple)',
 };
 
 export { AP_ITEM_IDS, AP_ITEM_NAMES, AP_LOCATION_IDS, AP_LOCATION_NAMES };

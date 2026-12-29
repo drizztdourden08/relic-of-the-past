@@ -4,8 +4,8 @@
 // the loop body itself stays there and just asks StepsOwedThisTick() what to do.
 //
 // Two schedules exist:
-//   timer:   Emscripten drives the loop from setTimeout at a fixed ~60 Hz. This is what the build
-//            has always done. It free-runs against the display's own clock, so on a 60 Hz panel the
+//   timer:   Emscripten drives the loop from setTimeout, at the console's 60.0988 Hz on average.
+//            It free-runs against the display's own clock, so on a 60 Hz panel the
 //            two beat and a frame is periodically shown twice or dropped; in smooth scrolling that
 //            reads as a stutter. High-refresh and variable-refresh displays mostly hide it, which
 //            is why it goes unnoticed on some machines and not others.
@@ -37,6 +37,8 @@ static bool g_turbo_held = false;
 // Fractional steps carried over between ticks on the timer schedule, where a 125% factor owes
 // one step on three ticks and two on the fourth.
 static double g_turbo_step_carry = 0.0;
+// When the current timer tick was due, on the browser's clock. 0 until the first tick.
+static double g_timer_due = 0.0;
 
 // Never advance more than this per tick at real-time speed. A display slower than the game
 // legitimately owes two steps, but a long stall (window hidden, load hitch) must not cash in as
@@ -74,10 +76,24 @@ void SetVsyncMode(bool enable) {
   g_frame_accumulator = 0.0;
   g_last_frame_time = 0.0;
   g_turbo_step_carry = 0.0;
+  g_timer_due = 0.0;
   if (enable)
     emscripten_set_main_loop_timing(EM_TIMING_RAF, 1);
   else
     emscripten_set_main_loop_timing(EM_TIMING_SETTIMEOUT, (int)(1000 / 60));
+}
+
+// Moves the moment the next timer tick is due by one console frame and asks for a wait that ends
+// there. The wait is whole milliseconds, so every tick lands a little early or late, and the due
+// moment takes that back on the next one. A tick later than the catch-up ceiling starts afresh.
+void PaceTimerTick(void) {
+  if (g_vsync)
+    return;
+  double now = emscripten_get_now();
+  bool stalled = g_timer_due == 0.0 || now - g_timer_due > FRAME_INTERVAL_MS * MAX_STEPS_PER_TICK;
+  g_timer_due = (stalled ? now : g_timer_due) + FRAME_INTERVAL_MS;
+  double wait = g_timer_due - now;
+  emscripten_set_main_loop_timing(EM_TIMING_SETTIMEOUT, wait > 0.0 ? (int)(wait + 0.5) : 0);
 }
 
 // Timer schedule: the schedule itself is the clock, so one tick owes exactly |factor| steps.

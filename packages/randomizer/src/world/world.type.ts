@@ -52,6 +52,7 @@ interface WorldOptions {
   retroBow?: RetroBowSetting;
   itemPower?: ItemPowerSetting;
   unlitEscapeExempt?: boolean;
+  fourSwordPalace?: boolean;
   dungeonItems?: DungeonItemSetting;
   accessibility?: AccessibilityMode;
   actTokens?: ReadonlySet<ActToken>;

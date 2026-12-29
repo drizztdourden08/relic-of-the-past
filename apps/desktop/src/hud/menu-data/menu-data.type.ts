@@ -9,7 +9,7 @@ type MenuAssignments = Readonly<Record<number, SlotAssignment>>;
 
 interface MenuCounts { hud: Pick<GameUIState['hud'], 'arrows' | 'bombs'> }
 
-interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' | 'dungeonProgress'> {
+interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' | 'dungeonProgress' | 'fourSword'> {
   palaceIndex: number;
   fileNumber: number;
   activeItem: number;
@@ -20,6 +20,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   freeTriggers: readonly HudMenuPress[];
   dungeonItems: readonly { sprite: string; owned: boolean }[];
   prizesShuffled: boolean;
+  isTrueQuarter: boolean;
   playMinutes: number;
   mushroomHeld: boolean;
   byTouch: boolean;

@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind hook */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { computeSaveFileChecks } from './compute-save-file-checks';
 import type { ProfileModeId } from '../../../../compounds/ModeBadge';
 import { RUN_OF_MODE } from './home-tab.constants';
@@ -10,6 +11,7 @@ const useHomeSaveFileChecks = (
   mode: ProfileModeId,
   isGameRunning: boolean,
 ): SaveFileChecks[] | null => {
+  const streaming = useStreamerMode();
   const [files, setFiles] = useState<SaveFileChecks[] | null>(null);
 
   useEffect(() => {
@@ -25,7 +27,7 @@ const useHomeSaveFileChecks = (
     return () => { cancelled = true; };
   }, [profileId, mode, isGameRunning]);
 
-  return files;
+  return useMemo(() => (files !== null && streaming ? files.map((file) => ({ ...file, name: null })) : files), [files, streaming]);
 };
 
 export { useHomeSaveFileChecks };

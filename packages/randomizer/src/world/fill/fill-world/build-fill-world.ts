@@ -21,7 +21,7 @@ import type { FillWorld, FillWorldOptions } from '../fill-world.type';
 const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
-    pondDemands, unlitEscapeExempt, actTokens, pickBottle, pickWeapon, pickFiller,
+    pondDemands, unlitEscapeExempt, fourSwordPalace, actTokens, pickBottle, pickWeapon, pickFiller,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -33,7 +33,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const pondSlots = pondVanillaSlotsOf(ponds, deliverableCapacityLocations, pondSlotsFollowMode);
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
-    storyGates,
+    storyGates, fourSwordPalace,
     ...(actTokens === undefined ? {} : { actTokens }),
     progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
     ...(pondDemands === undefined ? {} : { pondDemands }),

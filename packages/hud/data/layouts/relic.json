@@ -2963,9 +2963,80 @@
           {"kind": "element", "id": "panel-rule-row-4", "element": {"type": "part", "name": "streamer-rule"}},
           {
             "kind": "container",
+            "id": "panel-sword-parts",
+            "$comment": "In place of the pendants and the crystals while Link is in the Palace of the Four Sword.",
+            "direction": "row",
+            "gap": {"x": 4, "y": 4},
+            "visible": {"from": "data", "expr": "in_four_sword == 1"},
+            "children": [
+              {
+                "kind": "element",
+                "id": "panel-sword-part-green",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_green",
+                    "found": "palace-sword-green",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-red",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_red",
+                    "found": "palace-sword-red",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-blue",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_blue",
+                    "found": "palace-sword-blue",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-purple",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_purple",
+                    "found": "palace-sword-purple",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "container",
             "id": "panel-pendants",
             "direction": "row",
             "gap": {"x": 9, "y": 9},
+            "visible": {"from": "data", "expr": "in_four_sword == 0"},
             "children": [
               {
                 "kind": "element",
@@ -3019,6 +3090,7 @@
             "id": "panel-crystals",
             "direction": "row",
             "gap": {"x": 0.6, "y": 0.6},
+            "visible": {"from": "data", "expr": "in_four_sword == 0"},
             "children": [
               {
                 "kind": "element",
@@ -4306,7 +4378,13 @@
                   "margin": {"left": 116.5, "top": 14.5},
                   "place": {"column": 1, "row": 1},
                   "focus": {
-                    "presses": [{"on": "right", "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true}}]
+                    "presses": [
+                      {
+                        "on": "right",
+                        "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
+                        "when": "riddle_basket == 0"
+                      }
+                    ]
                   },
                   "children": [
                     {"kind": "element", "id": "pieces-place", "element": {"type": "part", "name": "well"}},
@@ -4317,6 +4395,46 @@
                       "place": {"column": 1, "row": 1},
                       "justifySelf": "center",
                       "alignSelf": "center"
+                    },
+                    {
+                      "kind": "element",
+                      "id": "pieces-count-small",
+                      "$comment": "The basket of the riddles takes the room of the longer count.",
+                      "element": {
+                        "type": "text",
+                        "value": "{heart_pieces}/{heart_pieces_max}",
+                        "face": {"from": "font", "family": "sans", "size": 5.6, "weight": 600},
+                        "color": "$cream",
+                        "stroke": {"width": 0.9, "color": "rgba(20, 12, 12, 0.85)"},
+                        "align": "end"
+                      },
+                      "place": {"column": 1, "row": 1},
+                      "justifySelf": "end",
+                      "alignSelf": "end",
+                      "margin": {"right": 1.8, "bottom": 1},
+                      "visible": {"from": "data", "expr": "riddle_basket == 1"}
+                    }
+                  ]
+                },
+                {
+                  "kind": "container",
+                  "id": "basket-row",
+                  "direction": "row",
+                  "margin": {"left": 161.5, "top": 14.5},
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "riddle_basket == 1"},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "basket-each",
+                      "element": {
+                        "type": "part",
+                        "name": "prize-place",
+                        "with": {
+                          "list": "basket", "max": 1, "width": 28, "height": 27.5, "picture": 24,
+                          "leftEdge": "0", "rightEdge": "1"
+                        }
+                      }
                     }
                   ]
                 },
@@ -4341,7 +4459,8 @@
                   },
                   "size": {"w": {"px": 40}},
                   "margin": {"left": 151, "top": 24.5},
-                  "place": {"column": 1, "row": 1}
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "riddle_basket == 0"}
                 },
                 {
                   "kind": "element",
@@ -4507,7 +4626,56 @@
                   "size": {"w": {"px": 184}, "h": {"px": 12}},
                   "margin": {"top": 19},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "in_dungeon == 1"}
+                  "visible": {"from": "data", "expr": "in_dungeon == 1 and in_four_sword == 0"}
+                },
+                {
+                  "kind": "element",
+                  "id": "palace-title",
+                  "$comment": "The Palace of the Four Sword has no map, compass or big key. Its page shows the four swords.",
+                  "element": {
+                    "type": "part",
+                    "name": "heading",
+                    "with": {
+                      "faceSize": 10,
+                      "align": "center",
+                      "value": {
+                        "words": {
+                          "en": "Palace of the Four Sword", "de": "Palast des Schwerts der Vier",
+                          "es": "Palacio de la Espada Cuádruple", "fr": "Palais de l'Épée de Quatre",
+                          "it": "Palazzo della Spada Quadrupla", "ja": "フォーソードの神殿",
+                          "nl": "Paleis van het Vierzwaard", "pl": "Pałac Poczwórnego Miecza",
+                          "pt": "Palácio da Espada Quádrupla", "sv": "De fyra svärdens palats"
+                        }
+                      }
+                    }
+                  },
+                  "size": {"w": {"px": 184}, "h": {"px": 12}},
+                  "margin": {"top": 19},
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "in_four_sword == 1"}
+                },
+                {
+                  "kind": "container",
+                  "id": "sword-parts-row",
+                  "direction": "row",
+                  "margin": {"top": 65},
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "in_four_sword == 1"},
+                  "gap": {"x": 9},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "sword-parts-each",
+                      "element": {
+                        "type": "part",
+                        "name": "prize-place",
+                        "with": {
+                          "list": "sword-parts", "max": 4, "width": 32, "height": 32, "picture": 23.24,
+                          "leftEdge": "index == 0", "rightEdge": "index == count - 1"
+                        }
+                      }
+                    }
+                  ]
                 },
                 {
                   "kind": "element",
@@ -4516,7 +4684,7 @@
                   "size": {"w": {"px": 108}, "h": {"px": 12}},
                   "margin": {"top": 35},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "in_dungeon == 1"}
+                  "visible": {"from": "data", "expr": "in_dungeon == 1 or in_four_sword == 1"}
                 },
                 {
                   "kind": "container",
@@ -4525,7 +4693,7 @@
                   "gap": {"x": 9},
                   "margin": {"top": 65},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "in_dungeon == 1"},
+                  "visible": {"from": "data", "expr": "in_dungeon == 1 and in_four_sword == 0"},
                   "children": [
                     {
                       "kind": "element",
@@ -4607,7 +4775,7 @@
                   "size": {"w": {"px": 180}, "h": {"px": 10}},
                   "margin": {"top": 58},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "in_dungeon == 0"}
+                  "visible": {"from": "data", "expr": "in_dungeon == 0 and in_four_sword == 0"}
                 }
               ]
             }

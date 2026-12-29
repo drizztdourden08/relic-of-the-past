@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { HudQuickMenu } from '@rotp/hud';
 import { setQuickMenuListener } from '@app/input/quick-menu';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useLayoutMenuStore } from '@app/stores/layout-menu-store';
 import { QUICK_CANCEL } from '../../../LayoutMenuView.constants';
 import type { QuickRelay } from '../QuickMenuLayer.type';
@@ -15,6 +16,7 @@ const useQuickOpen = (quick: HudQuickMenu): { open: boolean; relay: QuickRelay }
   const setOpen = useLayoutMenuStore((s) => s.setQuickOpen);
 
   useEffect(() => {
+    if (useFedCoreStore.getState().fed) return undefined;
     setQuickMenuListener({
       walks: quick.game !== 'stop',
       cancel: quick.cancel ?? QUICK_CANCEL,

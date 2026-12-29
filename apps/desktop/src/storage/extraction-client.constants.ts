@@ -7,6 +7,7 @@ const STEP_JOB_OPTIONS: Record<ExtractStepId, Pick<AssetWebWorkerJobOptions, 'vi
   'japanese-graphics': { onDuplicate: 'join', visible: false },
   language: { onDuplicate: 'parallel' },
   'menu-text': { onDuplicate: 'join', visible: false },
+  'palace-pictures': { onDuplicate: 'join', visible: false },
   'patched-language': { onDuplicate: 'parallel' },
   sprites: { onDuplicate: 'join' },
   'sprite-targets': { onDuplicate: 'parallel', visible: false },

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { BUILT_IN_GLYPH_PACKS } from '@rotp/input-mapping';
 import { allGlyphPacks, primeGlyphUrls } from '@app/hud/custom-glyph-store';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { log } from '@app/log-bus';
 import type { GlyphPack } from '@rotp/input-mapping';
@@ -9,8 +10,11 @@ import type { GlyphPack } from '@rotp/input-mapping';
 const useGlyphPacks = (): readonly GlyphPack[] => {
   const [packs, setPacks] = useState<readonly GlyphPack[]>(BUILT_IN_GLYPH_PACKS);
   const layoutId = useHudLayoutStore((s) => s.layoutId);
+  const fedPacks = useFedCoreStore((s) => s.fed?.glyphPacks);
+  const isFed = fedPacks !== undefined;
 
   useEffect(() => {
+    if (isFed) return undefined;
     const cancel = new AbortController();
     void (async () => {
       try {
@@ -22,9 +26,9 @@ const useGlyphPacks = (): readonly GlyphPack[] => {
       }
     })();
     return () => cancel.abort();
-  }, [layoutId]);
+  }, [layoutId, isFed]);
 
-  return packs;
+  return fedPacks ?? packs;
 };
 
 export { useGlyphPacks };

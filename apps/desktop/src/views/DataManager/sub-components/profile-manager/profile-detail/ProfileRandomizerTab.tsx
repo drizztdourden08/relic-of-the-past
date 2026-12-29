@@ -2,6 +2,7 @@
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { useState } from 'react';
 import { Box, SegmentedControl, Stack, Text } from '@drizztdourden08/tessera/primitives';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { buildOptionFactGroups } from './build-option-facts';
 import type { OptionScope } from './build-option-facts.type';
 import { changedOptions } from './changed-options';
@@ -13,13 +14,14 @@ import type { ProfileRandomizerTabProps } from './profile-detail.type';
 const ProfileRandomizerTab = ({ randomizer }: ProfileRandomizerTabProps) => {
   const t = useT();
   const text = useText();
+  const streaming = useStreamerMode();
   const [scope, setScope] = useState<OptionScope>('changed');
   const groups = buildOptionFactGroups(randomizer.options, t, text, scope);
   const changed = changedOptions(randomizer.options).length;
 
   return (
     <Stack gap="lg">
-      <FactsSection title={t('data-manager:profile-manager.profile-randomizer-tab.run')} facts={[buildRunFacts(randomizer, t)]} />
+      <FactsSection title={t('data-manager:profile-manager.profile-randomizer-tab.run')} facts={[buildRunFacts(randomizer, t, streaming)]} />
       <Stack gap="sm">
         <Text variant="subtitle">{scopeTitles(t)[scope]}</Text>
         <Text variant="caption" tone="muted">

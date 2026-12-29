@@ -1,9 +1,9 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect, useMemo, useState } from 'react';
 import { resolvePalette } from '@rotp/packs';
-import { loadSheet } from '@app/game/player-sheet/load-sheet';
-import { loadStockSheet } from '@app/game/stock-player-sheet';
+import { readWornSheet } from '@app/game/player-sheet/read-worn-sheet';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
 import type { GloveLevel, OutfitId, PlayerSheet, Wearing } from '@rotp/game-data';
@@ -16,23 +16,18 @@ const outfitFor = (armour: number): OutfitId =>
 const glovesFor = (gloves: number): GloveLevel =>
   Math.min(Math.max(Math.trunc(gloves) || 0, 0), MAX_GLOVES) as GloveLevel;
 
-const readSheet = async (romFile: string | null, custom: string | null): Promise<PlayerSheet | null> => {
-  const stock = romFile ? await loadStockSheet(romFile) : null;
-  if (!custom) return stock;
-  return (await loadSheet(custom, stock?.original)) ?? stock;
-};
-
 const useHeroWearing = (): HeroWearing => {
   const armour = useGameUIStore((s) => s.equipment.armor);
   const gloves = useGameUIStore((s) => s.equipment.gloves);
   const romFile = useSpriteAvailabilityStore((s) => s.romFile);
   const custom = liveSettingsNow()?.linkSprite ?? null;
 
-  const [sheet, setSheet] = useState<PlayerSheet | null>(null);
+  const [read, setSheet] = useState<PlayerSheet | null>(null);
+  const sheet = useFedCoreStore((s) => s.fed?.hero) ?? read;
 
   useEffect(() => {
     let live = true;
-    void readSheet(romFile, custom).then((next) => { if (live) setSheet(next); });
+    void readWornSheet(romFile, custom).then((next) => { if (live) setSheet(next); });
     return () => { live = false; };
   }, [custom, romFile]);
 

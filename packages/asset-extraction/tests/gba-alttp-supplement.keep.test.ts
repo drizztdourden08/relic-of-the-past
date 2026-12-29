@@ -36,9 +36,9 @@ integration('extracts and compiles every Palace room from the validated ROM', { 
   expect(rooms.every(room => room.layers.every(layer => layer.snesWords.length === 4096))).toBe(true);
   expect(rooms.every(room => room.layers.every(layer => layer.collision.length === 4096))).toBe(true);
   const entrance = required(rooms.find(room => room.id === 0x88), 'the Palace entrance room');
-  expect(entrance.provenance.tileAttributesAddress).toBe(0x0815e714);
+  expect(entrance.provenance.tileAttributesAddress).toBe(0x0815e694);
   const entranceFloor = required(entrance.layers[0], 'the entrance room first layer');
-  expect(entranceFloor.collision[8 * 64 + 32]).toBe(0x00);
+  expect(entranceFloor.collision[8 * 64 + 32]).toBe(0x01);
   expect(entranceFloor.collision[9 * 64 + 32]).toBe(0x68);
   const spriteGraphics = extractDungeonSpriteGraphics(rom, [44, 46, 47, 48, 49, 50, 51]);
   expect(spriteGraphics.tilesets.find(tileset => tileset.enemyBlockset === 44)?.sheetIds).toEqual([21, 255, 39, 29]);
@@ -47,8 +47,8 @@ integration('extracts and compiles every Palace room from the validated ROM', { 
   const source = new GbaAlttpDungeonSource(rom);
   expect(source.palaceTopology().some(edge => edge.insidePalace)).toBe(true);
   const handlers = extractEntityHandlerTable(rom);
-  expect(handlers).toHaveLength(0xf8);
-  expect(required(handlers[0xf5], 'entity handler 0xf5').thumbAddress).toBe(0x080e5570);
+  expect(handlers).toHaveLength(0xf9);
+  expect(required(handlers[0xf5], 'entity handler 0xf5').thumbAddress).toBe(0x08111bb8);
   const tagHandlers = extractRoomTagHandlerTable(rom);
   expect(tagHandlers).toHaveLength(0x43);
   expect(tagHandlers.slice(0x40).map(handler => handler.thumbAddress)).toEqual([

@@ -188,10 +188,10 @@ export { nextTitleSword } from './title/title-swords/next-title-sword';
 export { resolveTitleSword } from './title/title-swords/resolve-title-sword';
 export { titleSwordLabel } from './title/title-swords/title-sword-label';
 export type { TitleSword, TitleSwordPicture } from './title/title-swords/title-swords.type';
-export type { CountdownState, DungeonProgressState, EquipmentState, FloorIndicatorState, GameModeState, GameUIState, HUDState, HostMenuState, InventoryState, MapState, SaveMenuState, TextState, UIMode } from './types/game-state/game-state.type';
+export type { CountdownState, DungeonProgressState, EquipmentState, FloorIndicatorState, FourSwordState, GameModeState, GameUIState, HUDState, HostMenuState, InventoryState, MapState, SaveMenuState, TextState, UIMode } from './types/game-state/game-state.type';
 export { allRoomPatches, getRoomPatch } from './data/room-patches';
 export type { DoorPiece, RoomPatchId, RoomPatchRecord } from './data/room-patches';
-export { allSpriteTargets, getSpriteTarget, paletteSpan, sheetCellId } from './data/sprite-targets';
+export { allSpriteTargets, getSpriteTarget, paletteSpan } from './data/sprite-targets';
 export type {
   AnimationStep, CastCondition, ItemPicture, PosePart, SceneName, SpriteTargetId, SpriteTargetKind, SpriteTargetRecord, TargetAnimation,
   TargetCast, TargetCell, TargetItem, TargetPalette, TargetPose,

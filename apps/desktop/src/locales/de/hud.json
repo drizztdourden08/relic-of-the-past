@@ -608,5 +608,11 @@
   "schema.blend.multiply": "Dunkelt ab",
   "schema.blend.screen": "Hellt auf",
   "schema.blend.overlay": "Mehr Kontrast",
-  "schema.blend.soft-light": "Weich"
+  "schema.blend.soft-light": "Weich",
+  "schema.list-name.sword-parts": "Teile des Schwerts der Vier",
+  "schema.list-name.basket": "Rätselkorb",
+  "variable.sword-parts.note": "Wie viele Teile des Schwerts der Vier du besitzt.",
+  "variable.in-four-sword.note": "1, solange du im Palast des Schwerts der Vier bist.",
+  "variable.riddle-basket.note": "1, solange im Rätselkorb ein Fang liegt.",
+  "variable.sword-part.note": "1, sobald du diesen Teil des Schwerts der Vier hast."
 }

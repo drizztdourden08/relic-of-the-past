@@ -2129,6 +2129,7 @@ void Dungeon_StartInterRoomTrans_Up() {
       Dungeon_AdjustAfterSpiralStairs();
     }
     BYTE(dungeon_room_index) -= 0x10;
+    GbaAlttp_RetargetVerticalDoor(true);
     submodule_index = 2;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
@@ -2164,6 +2165,7 @@ void Dungeon_StartInterRoomTrans_Down() {
       Dungeon_AdjustAfterSpiralStairs();
     }
     BYTE(dungeon_room_index) += 16;
+    GbaAlttp_RetargetVerticalDoor(false);
     submodule_index = 2;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
@@ -2402,6 +2404,8 @@ uint16 Dungeon_GetTeleMsg(int room) {
 }
 
 bool Dungeon_IsPitThatHurtsPlayer() {
+  if (GbaAlttp_IsHurtPitRoom(dungeon_room_index))
+    return true;
   for (int i = kDungeonPitsHurtPlayer_SIZE / 2 - 1; i >= 0; i--) {
     if (kDungeonPitsHurtPlayer[i] == dungeon_room_index)
       return true;
@@ -3736,6 +3740,7 @@ void Dungeon_LoadHeader() {  // 81b564
   palette_sp0l = dpi->pal1;
   palette_sp5l = dpi->pal2;
   palette_sp6l = dpi->pal3;
+  GbaAlttp_SelectRoomSpritePalettes();
   aux_tile_theme_index = hdr_ptr[2];
   sprite_graphics_index = hdr_ptr[3] + 0x40;
   dung_hdr_collision_2 = hdr_ptr[4];
@@ -4331,6 +4336,7 @@ void Dungeon_HandleRoomTags() {  // 81c2fd
     kDungTagroutines[dung_hdr_tag[0]](0);
     g_ram[14] = 1;
     kDungTagroutines[dung_hdr_tag[1]](1);
+    GbaAlttp_RunRoomTags();
   }
   flag_skip_call_tag_routines = 0;
 }
@@ -4496,6 +4502,8 @@ void RoomTag_RoomTrigger_BlockDoor(int k) {  // 81c4e7
 
 // Used for bosses
 void RoomTag_PrizeTriggerDoorDoor(int k) {  // 81c508
+  if (GbaAlttp_RunPrizeDoorTag(k))
+    return;
   int t = savegame_is_darkworld ? link_has_crystals : link_which_pendants;
   if (GameHook_DungeonPrizeTaken(t & kDungeonCrystalPendantBit[BYTE(cur_palace_index_x2) >> 1])) {
     dung_flag_trapdoors_down = 0;
@@ -4619,6 +4627,8 @@ void Dung_TagRoutine_BlastWallStuff(int k) {  // 81c68c
 
 // Used for bosses
 void RoomTag_GetHeartForPrize(int k) {  // 81c709
+  if (GbaAlttp_RunPrizeTag(k))
+    return;
   static const uint8 kBossFinishedFallingItem[15] = { 0, 0, 1, 2, 0, 6, 6, 6, 6, 6, 3, 6, 6, 6, 6 };
   if (!(dung_savegame_state_bits & 0x8000))
     return;
@@ -5598,7 +5608,7 @@ uint8 ThievesAttic_DrawLightenedHole(uint16 pos6, uint16 a, Point16U *pt) {  // 
 }
 
 uint8 HandleItemTileAction_Dungeon(uint16 x, uint16 y) {  // 81dabb
-  if (!(link_item_in_hand & 2)) {
+  if (!(link_item_in_hand & 2) && !GbaAlttp_SwordBreaksPots()) {
     if (!(enhanced_features0 & kFeatures0_BreakPotsWithSword) ||
         button_b_frames == 0 || link_sword_type == 1)
       return 0;
@@ -5659,7 +5669,7 @@ void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   if (data < 0x80) {
     if (data != 8) {
       uint16 mask = 1 << index;
-      uint16 *pr = &pots_revealed_in_room[dungeon_room_index];
+      uint16 *pr = &pots_revealed_in_room[GbaAlttp_PotsRevealedIndex(dungeon_room_index)];
       if (*pr & mask)
         return;
       *pr |= mask;
@@ -6564,6 +6574,7 @@ void Module07_Dungeon() {  // 8287a2
   if (!is_standing_in_doorway)
     Dungeon_TryScreenEdgeTransition();
 skip:
+  GbaAlttp_KeepDarkMaskRoom();
   OrientLampLightCone();
 
   int bg2x = BG2HOFS_copy2;
@@ -6898,7 +6909,9 @@ void Dungeon_PlayMusicIfDefeated() {  // 828bd7
 }
 
 void Module07_03_OverlayChange() {  // 828c05
-  const uint8 *overlay_p = kDungeonRoomOverlay + kDungeonRoomOverlayOffs[dung_overlay_to_load];
+  const uint8 *overlay_p = GbaAlttp_GetRoomOverlay(dung_overlay_to_load);
+  if (!overlay_p)
+    overlay_p = kDungeonRoomOverlay + kDungeonRoomOverlayOffs[dung_overlay_to_load];
   Dungeon_DrawRoomOverlay(overlay_p);
   int dst_pos = 0;
   for (;;) {
@@ -7521,6 +7534,7 @@ void Module07_0F_01_OperateSpotlight() {  // 829334
     subsubmodule_index = 0;
     if (queued_music_control != 0xff)
       music_control = queued_music_control;
+    GbaAlttp_ShowNameCard();
   }
 }
 
@@ -8271,6 +8285,7 @@ void Module07_11_0A_ScrollCamera() {  // 82be75
 void DungeonTransition_FindSubtileLanding() {  // 82c110
   Dungeon_ResetTorchBackgroundAndPlayerInner();
   SubtileTransitionCalculateLanding();
+  GbaAlttp_LandInScrolledHalf();
   subsubmodule_index++;
   (*SaveDungInfoFor(dungeon_room_index)) |= dung_quadrants_visited;
 }
@@ -8478,7 +8493,7 @@ void Dungeon_LoadEntrance() {  // 82d8b3
       queued_music_control = 18;
 
     dung_cur_floor = kEntranceData_floor[i];
-    BYTE(cur_palace_index_x2) = kEntranceData_palace[i];
+    BYTE(cur_palace_index_x2) = GbaAlttp_EntrancePalace(i, kEntranceData_palace[i]);
     is_standing_in_doorway = kEntranceData_doorwayOrientation[i];
     link_is_on_lower_level = kEntranceData_startingBg[i] >> 4;
     link_is_on_lower_level_mirror = kEntranceData_startingBg[i] & 0xf;

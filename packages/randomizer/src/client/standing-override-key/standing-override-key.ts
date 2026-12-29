@@ -4,6 +4,7 @@ import {
   BONK_KEY_ROOMS, DASH_ITEM_SPRITE, DUNGEON_KEY_ITEM_ID, HALF_ANY, HALF_BY_MASK, HALF_FALLBACK_BY_ROOM,
   HEART_PIECE_ITEM_ID, PRIZE_SPRITE,
 } from './standing-override-key.constants';
+import { altarOverrideKeyOf } from './altar-override-key';
 import { isWorldItemKind } from './is-world-item-kind';
 import type { CheckId, CheckRecord } from '@rotp/game-data';
 import type { StandingOverrideTarget } from '../../standing-overrides/standing-overrides.type';
@@ -28,7 +29,7 @@ const standingOverrideKeyOf = (checkId: CheckId): StandingOverrideTarget | null 
   if (vanillaItem === DUNGEON_KEY_ITEM_ID && roomId !== undefined && BONK_KEY_ROOMS.has(roomId)) {
     return { area: roomId, indoors: true, sprite: DASH_ITEM_SPRITE, half: HALF_ANY };
   }
-  return null;
+  return altarOverrideKeyOf(check);
 };
 
 export { standingOverrideKeyOf };

@@ -1,0 +1,39 @@
+/* @layer shared-game @kind constants */
+import { ITEM } from '../../../item-ids';
+import { canCrossDarkRoom } from '../../../dark-rooms/can-cross-dark-room';
+import { PALACE_ENTRY_PRICE, PALACE_LOCATION, PALACE_SWORDS } from '../../../four-sword-palace';
+import { allOf, anyOf, hasItem } from '../../combinators';
+import { arrows, canActivateCrystalSwitch } from '../../helper-rules';
+import { canAfford } from '../../prices/can-afford';
+import { bossDefeatOf } from '../bosses';
+import type { RuleEntry } from '../../rule-entry.type';
+
+const DARK_LINKS_DEFEAT = anyOf(hasItem(ITEM.temperedSword), hasItem(ITEM.goldenSword), hasItem(ITEM.hammer));
+
+const PALACE_RULES: readonly RuleEntry[] = [
+  { kind: 'exit', target: 'Palace of the Four Sword', mode: 'set', rule: canAfford(PALACE_ENTRY_PRICE) },
+  { kind: 'exit', target: 'Palace of the Four Sword Water Wing', mode: 'set', rule: hasItem(ITEM.flippers) },
+  {
+    kind: 'exit', target: 'Palace of the Four Sword East Dark Wing', mode: 'set',
+    rule: allOf(canCrossDarkRoom, hasItem(ITEM.caneOfSomaria), hasItem(ITEM.hookshot), arrows()),
+  },
+  {
+    kind: 'exit', target: 'Palace of the Four Sword West Dark Wing', mode: 'set',
+    rule: allOf(canCrossDarkRoom, hasItem(ITEM.caneOfSomaria), hasItem(ITEM.hookshot), canActivateCrystalSwitch),
+  },
+  {
+    kind: 'exit', target: 'Palace of the Four Sword North Wing', mode: 'set',
+    rule: allOf(hasItem(ITEM.hookshot), hasItem(ITEM.hammer), canActivateCrystalSwitch),
+  },
+  {
+    kind: 'exit', target: 'Palace of the Four Sword Barrier', mode: 'set',
+    rule: allOf(...PALACE_SWORDS.map((sword) => hasItem(sword))),
+  },
+  { kind: 'location', target: PALACE_LOCATION.arrghusPedestal, mode: 'set', rule: bossDefeatOf('actor-142') },
+  { kind: 'location', target: PALACE_LOCATION.helmasaurPedestal, mode: 'set', rule: bossDefeatOf('actor-143') },
+  { kind: 'location', target: PALACE_LOCATION.mothulaPedestal, mode: 'set', rule: bossDefeatOf('actor-141') },
+  { kind: 'location', target: PALACE_LOCATION.blindPedestal, mode: 'set', rule: bossDefeatOf('actor-149') },
+  { kind: 'location', target: PALACE_LOCATION.darkLinks, mode: 'set', rule: DARK_LINKS_DEFEAT },
+];
+
+export { PALACE_RULES };

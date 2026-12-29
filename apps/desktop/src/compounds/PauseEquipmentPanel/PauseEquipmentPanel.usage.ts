@@ -16,7 +16,7 @@ import { PauseEquipmentPanel } from '@app/compounds/PauseEquipmentPanel';
 
 const Mounted = (props: ComponentProps<typeof PauseEquipmentPanel>) => <PauseEquipmentPanel {...props} />;
 `,
-  propsHash: '5daf4dd7c8170f4a',
+  propsHash: '93dc8dcd53b55542',
 } satisfies ComponentUsage;
 
 export { usage };

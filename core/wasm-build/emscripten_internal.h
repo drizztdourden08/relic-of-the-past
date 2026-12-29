@@ -42,6 +42,8 @@ extern double g_frame_accumulator;
 extern double g_last_frame_time;
 void SetVsyncMode(bool enable);
 int StepsOwedThisTick(void);
+// Timer schedule only: sets the wait before the next tick, so the game keeps the console's speed.
+void PaceTimerTick(void);
 // Turbo: a configured speed (percent of real time, 100 = off) applied while the shortcut is held.
 void SetTurboSpeed(int percent);
 void SetTurboHeld(bool held);

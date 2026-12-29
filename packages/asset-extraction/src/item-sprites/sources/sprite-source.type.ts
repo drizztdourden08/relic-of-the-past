@@ -4,7 +4,7 @@ import type { RomData } from '../../rom/rom-types';
 type SheetKind = 'spr' | 'bg';
 
 type PaletteTable =
-  | 'hud' | 'spriteMain' | 'spriteAux1' | 'spriteAux3' | 'sword' | 'shield' | 'armor'
+  | 'hud' | 'spriteMain' | 'spriteAux1' | 'spriteAux3' | 'spriteMisc' | 'sword' | 'shield' | 'armor'
   | 'dungeonBg' | 'overworldMain' | 'overworldAux12' | 'overworldAux3';
 
 interface SpriteSource {

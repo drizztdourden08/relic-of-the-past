@@ -1281,7 +1281,7 @@ void Sprite_WishPond3(int k) {
   case 10: {
     static const uint8 kWishPondMsgs[5] = { 0x8f, 0x90, 0x92, 0x91, 0x93 };
     if (sprite_head_dir[k])
-      Sprite_ShowMessageUnconditional(kWishPondMsgs[sprite_head_dir[k] - 1]);
+      Sprite_ShowMessageUnconditional(GameHook_WishPondClosingLine(k, kWishPondMsgs[sprite_head_dir[k] - 1]));
     sprite_ai_state[k] = 0;
     sprite_delay_main[k] = 255;
     break;
@@ -7264,7 +7264,10 @@ void SpritePrep_ThrowableScenery(int k) {  // 86850f
 void SpriteModule_Initialize(int k) {  // 86864d
   SpritePrep_LoadProperties(k);
   sprite_state[k]++;
+  if (GbaAlttp_InitHostedSprite(k))
+    return;
   kSpritePrep_Main[sprite_type[k]](k);
+  GbaAlttp_BossAfterPrep(k);
 }
 
 void SpritePrep_Mantle(int k) {  // 868841
@@ -7678,6 +7681,7 @@ void SpritePrep_Shopkeeper(int k) {  // 868bf1
     ShopKeeper_SpawnShopItem(k, 2, 12);
     break;
   case 1:
+    if (GbaAlttp_StockShop(k)) break;
     ShopKeeper_SpawnShopItem(k, 0, 9);
     ShopKeeper_SpawnShopItem(k, 1, 13);
     ShopKeeper_SpawnShopItem(k, 2, 11);
@@ -7714,6 +7718,8 @@ void SpritePrep_Shopkeeper(int k) {  // 868bf1
 }
 
 void SpritePrep_Storyteller(int k) {  // 868c9e
+  if (GbaAlttp_GatekeeperPrep(k))
+    return;
   static const uint8 kStoryTellerRooms[5] = {0xe, 0xe, 0x12, 0x1a, 0x14};
   int r = FindInByteArray(kStoryTellerRooms, BYTE(dungeon_room_index), 5);
   if (r == 0 && sprite_x_hi[k] & 1)
@@ -7930,7 +7936,7 @@ void SpritePrep_KingZora(int k) {  // 868f0f
 }
 
 bool Sprite_ReturnIfBossFinished(int k) {  // 868f1c
-  if (dung_savegame_state_bits & 0x8000) {
+  if ((dung_savegame_state_bits & 0x8000) && !GbaAlttp_BossAlwaysReturns()) {
     sprite_state[k] = 0;
     return true;
   }
@@ -8284,6 +8290,9 @@ void SpritePrep_KeySetItemDrop(int k) {  // 869267
 
 void SpriteActive_Main(int k) {  // 869271
   uint8 type = sprite_type[k];
+  if (GbaAlttp_RunBossSprite(k)) return;
+  if (GbaAlttp_RunHostedSprite(k))
+    return;
   kSpriteActiveRoutines[type](k);
 }
 
@@ -9742,6 +9751,8 @@ void Sprite_TransmuteToBomb(int k) {  // 86ad50
 }
 
 void Sprite_28_DarkWorldHintNPC(int k) {  // 86ad6f
+  if (GbaAlttp_GatekeeperMain(k))
+    return;
   StoryTeller_1_Draw(k);
   if (Sprite_ReturnIfInactive(k))
     return;
@@ -11161,7 +11172,7 @@ void Sprite_3A_MagicBat(int k) {  // 86c044
       Palette_Restore_BG_And_HUD();
       flag_update_cgram_in_nmi++;
       sprite_ai_state[k]++;
-      link_magic_consumption = GameHook_BatMagicLevel(1);
+      link_magic_consumption = 1;
       GameHook_RecordEvent(kEvent_MagicBatSummoned);
       Hud_RefreshIcon();
     } else if (sprite_delay_aux1[k] == 0x10) {
@@ -12915,7 +12926,7 @@ void FortuneTeller_PerformPseudoScience(int k) {  // 8dc849
   int j;
 done:
   j = ((sram_progress_flags ^= 0x40) & 0x40) != 0;
-  Sprite_ShowMessageUnconditional(kFortuneTeller_Readings[slots[j]]);
+  Sprite_ShowMessageUnconditional(GameHook_FortuneReading(slots, j, kFortuneTeller_Readings));
 }
 
 void FortuneTeller_Draw(int k) {  // 8dcb01
@@ -13864,6 +13875,7 @@ void Mothula_Draw(int k) {  // 9afdb5
   };
   oam_cur_ptr = 0x920;
   oam_ext_cur_ptr = 0xa68;
+  GbaAlttp_BossMothOam(k);
   PrepOamCoordsRet info;
   Sprite_DrawMultiple(k, &kMothula_Dmd[sprite_graphics[k] * 8], 8, &info);
   if (sprite_pause[k])
@@ -13875,7 +13887,7 @@ void Mothula_Draw(int k) {  // 9afdb5
   };
   OamEnt *oam = GetOamCurPtr() + 10;
   int g = sprite_graphics[k];
-  for (int i = 8; i >= 0; i--, oam++) {
+  for (int i = GbaAlttp_BossMothLastShadow(8); i >= 0; i--, oam++) {
     SetOamHelper0(oam, info.x + kMothula_Draw_X[g * 9 + i], info.y + 16,
                   0x6c, 0x24, 2);
   }
@@ -19644,6 +19656,7 @@ void HelmasaurKing_Draw(int k) {  // 9e853b
   KingHelmasaur_OperateTail(k, &info);
   SpriteDraw_KingHelmasaur_Eyes(k, &info);
   KingHelmasaurMask(k, &info);
+  GbaAlttp_BossHelmasaurEye(k, &info);
   SpriteDraw_KingHelmasaur_Body(k, &info);
   SpriteDraw_KingHelmasaur_Legs(k, &info);
   SpriteDraw_KingHelmasaur_Mouth(k, &info);
@@ -21113,6 +21126,7 @@ void Kyameron_Draw(int k) {  // 9ea158
   } else {
     Sprite_DrawMultiple(k, &kKyameron_Dmd[(j - 12) * 4], 4, NULL);
   }
+  GbaAlttp_BossWaterWalkerPictures(k);
 }
 
 void Sprite_99_Pengator(int k) {  // 9ea196
@@ -24094,6 +24108,8 @@ void Bee_Main(int k) {  // 9edd45
   if (sprite_head_dir[k])
     Sprite_SpawnSparkleGarnish(k);
   Bee_Bzzt(k);
+  if (GbaAlttp_BossBeeIsHome(k))
+    return;
   Sprite_MoveXY(k);
   sprite_graphics[k] = (k ^ frame_counter) >> 1 & 1;
   if (!sprite_delay_aux4[k]) {
@@ -25042,6 +25058,7 @@ void Sprite_BA_Whirlpool(int k) {  // 9eee5a
 void Sprite_BB_Shopkeeper(int k) {  // 9eeeef
   if (GameHook_OverrideShopItem(k)) return;
   if (GameHook_RetroShopItem(k)) return;
+  if (GbaAlttp_RunShopItem(k)) return;
   switch (sprite_subtype2[k]) {
   case 0: Shopkeeper_StandardClerk(k); break;
   case 1: ChestGameGuy(k); break;

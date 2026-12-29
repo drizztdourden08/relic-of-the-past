@@ -7,6 +7,7 @@ import { sectionsForDevice } from '../behavior/sections-for-device';
 import { useControlSections } from '../behavior/useControlSections';
 import type { LiveViewProps } from '../ControlsWidget.type';
 import { ControlSection } from './ControlSection';
+import './MappingView.css';
 
 const MappingView = ({ display }: Pick<LiveViewProps, 'display'>) => {
   const t = useT();

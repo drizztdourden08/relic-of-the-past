@@ -14,6 +14,7 @@
 #include "src/zelda_rtl.h"
 
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 #include "emscripten_internal.h"
 
 // Renderer state, owned here (only the SdlRenderer_* functions touch it).
@@ -28,6 +29,7 @@ void SDLCALL AudioCallback(void *userdata, Uint8 *stream, int len) {
   while (len != 0) {
     if (g_audiobuffer_end - g_audiobuffer_cur == 0) {
       ZeldaRenderAudio((int16 *)g_audiobuffer, g_frames_per_block, g_audio_channels);
+      GbaAlttp_MixTones((int16 *)g_audiobuffer, g_frames_per_block, g_audio_channels);
       g_audiobuffer_cur = g_audiobuffer;
       g_audiobuffer_end = g_audiobuffer + g_frames_per_block * g_audio_channels * sizeof(int16);
     }

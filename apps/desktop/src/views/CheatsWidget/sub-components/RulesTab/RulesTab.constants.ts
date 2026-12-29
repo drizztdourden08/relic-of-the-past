@@ -6,7 +6,7 @@ import {
 } from '@app/game';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { ActionTileSpec, RuleTileSpec, RungTileSpec } from './RulesTab.type';
+import type { ActionTileSpec, RuleTileSpec, RungTileSpec, TileSpec } from './RulesTab.type';
 
 const multiplier = (n: number): Message => msg('views-cheats:rung.multiplier', { n });
 const reduction = (n: number): Message => msg('views-cheats:rung.reduction', { n });
@@ -21,6 +21,16 @@ const RULE_TILES: RuleTileSpec[] = [
     read: getIlluminateDarkRoomsEnabled, write: cheatSetIlluminateDarkRooms,
   },
 ];
+
+const PALACE_TILE: TileSpec = {
+  id: 'palace', label: msg('views-cheats:rules.palace.label'), name: msg('views-cheats:rules.palace.name'), sprite: 'hud-golden-sword', category: 'stats',
+};
+
+const PALACE_GATE_OFF = {
+  noPalace: msg('views-cheats:palace.off.no-palace'),
+  noFile: msg('views-cheats:palace.off.no-file'),
+  unavailable: msg('views-cheats:palace.off.unavailable'),
+};
 
 const RUNG_TILES: RungTileSpec[] = [
   {
@@ -46,4 +56,4 @@ const ACTION_TILES: ActionTileSpec[] = [
   { id: 'unblock', label: msg('views-cheats:rules.unblock.label'), name: msg('views-cheats:rules.unblock.name'), sprite: 'hud-magic-mirror', category: 'collision', run: cheatUnblockLink },
 ];
 
-export { ACTION_TILES, RULE_TILES, RUNG_TILES };
+export { ACTION_TILES, PALACE_GATE_OFF, PALACE_TILE, RULE_TILES, RUNG_TILES };
