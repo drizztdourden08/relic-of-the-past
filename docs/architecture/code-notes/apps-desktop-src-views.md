@@ -146,7 +146,7 @@ The way lies over the plain and the lit picture, so its layer needs a place abov
 
 ## apps/desktop/src/views/GameLayer/behavior/useShadowCastingLoop.ts
 
-Draws the lit picture over the edge glow canvas, at the size of the window instead of the size of the game's picture. The core records its mask only while the setting is on, and leaves the small ovals out only while a lit picture is on screen. Vanilla Safe turns it off here, whatever the setting says. `keepPace` counts slow frames: when half of ninety frames take longer than 24 ms it goes one step down in `PICTURE_STEPS`, and past the last step the effect rests. After a number of calm rounds it goes one step up again. That number doubles each time such a try is too slow again, so a computer that is too slow tries less and less often, and one that was busy for a minute gets its light back.
+Draws the lit picture over the edge glow canvas, at the size of the window instead of the size of the game's picture. The core records its mask only while the setting is on, and leaves the small ovals out only while a lit picture is on screen. Vanilla Safe turns it off here, whatever the setting says. `keepPace` counts slow frames: when half of ninety frames take longer than 24 ms it goes one step down in `PICTURE_STEPS`, and past the last step the effect rests. After five calm rounds it goes one step up again. The wait doubles each time such a try is too slow again, so a computer that is too slow tries less and less often, and one that was busy for a minute gets its light back.
 
 ## apps/desktop/src/views/GameLayer/GameLayer.tsx
 
