@@ -1,0 +1,38 @@
+/* @layer renderer-hud @kind component */
+import { useMemo } from 'react';
+import { resolveValue } from '@rotp/hud';
+import { HudBox } from '../../../../../primitives/HudBox';
+import { HudMap } from '../../../../HudMap';
+import { cornerCss } from '../../../behavior/corner-css';
+import { radiusCss } from '../../../behavior/radius-css';
+import type { PartProps } from '../HudDrawnNode.type';
+import { borderInset } from '../behavior/border-inset';
+import { mapLook } from '../behavior/map-look';
+
+const USUAL_SIGN = 5;
+
+const MapArt = ({ spec, placed, surface }: PartProps<'map'>) => {
+  const { content, dataScope, scale } = surface;
+  const look = useMemo(() => mapLook(spec), [spec]);
+  const view = content.map?.[spec.view];
+  if (!view) return null;
+  const { rect, node: { style } } = placed;
+  const unit = placed.scale * scale;
+
+  return (
+    <HudBox
+      style={{
+        position: 'absolute', inset: borderInset(style, dataScope, unit), overflow: 'hidden',
+        ...radiusCss(style?.radius, dataScope, unit), ...cornerCss(style?.corner),
+      }}
+    >
+      <HudMap
+        view={view} look={look} follows={spec.view === 'around'}
+        reach={resolveValue(spec.reach ?? 0, dataScope)} sign={resolveValue(spec.sign ?? USUAL_SIGN, dataScope) * unit}
+        width={rect.w * scale} height={rect.h * scale}
+      />
+    </HudBox>
+  );
+};
+
+export { MapArt };

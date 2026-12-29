@@ -38,6 +38,7 @@ export type {
   HudBlend, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius,
   HudShadow, HudStretched, HudTexture, HudTint, HudTintMode,
 } from './hud-style';
+export type { HudMapSight, HudMapSpec } from './hud-map';
 export type { HudRupeeRule, HudRupeeSpec } from './hud-rupee';
 export type { GradientStop, Paint, Value } from './hud-value';
 export type {

@@ -7,6 +7,7 @@ import { useHudWords } from '@app/hooks/useHudWords';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useCountdownContent } from './useCountdownContent';
 import { useHeldArms } from './useHeldArms';
+import { useMinimap } from './useMinimap';
 import { useOwnedScope } from './useOwnedScope';
 import { useSlotContent } from './useSlotContent';
 import { useVitalsContent } from './useVitalsContent';
@@ -18,21 +19,23 @@ const useHudDrawing = (scale: number, glyphPack: string = AUTO_PACK_ID): HudDraw
   const { countdown, source } = useCountdownContent();
   const streamer = useHudSettingsStore((s) => s.streamer);
   const owned = useOwnedScope();
-  const words = useHudWords();
+  const plainWords = useHudWords();
+  const { scope: mapScope, around, placeName } = useMinimap();
+  const words = useMemo(() => ({ ...plainWords, texts: { place_name: placeName } }), [placeName, plainWords]);
   const dpadHeld = useHeldArms(usePadBindings());
 
   const slotCount = Object.keys(slots).length;
   const dataScope = useMemo(
-    () => ({ ...hudDataScope(vitals, slotCount, source, streamer), ...owned, ...held, dpad_held: dpadHeld }),
-    [dpadHeld, held, owned, slotCount, source, streamer, vitals],
+    () => ({ ...hudDataScope(vitals, slotCount, source, streamer), ...mapScope, ...owned, ...held, dpad_held: dpadHeld }),
+    [dpadHeld, held, mapScope, owned, slotCount, source, streamer, vitals],
   );
   const ctx = useMemo(
     () => ({ hearts, filledSlots, controls, scope: dataScope, words }),
     [controls, dataScope, filledSlots, hearts, words],
   );
   const content = useMemo(
-    () => ({ vitals, slots, glyph, dpad, controller, controls, countdown }),
-    [controller, controls, countdown, dpad, glyph, slots, vitals],
+    () => ({ vitals, slots, glyph, dpad, controller, controls, countdown, map: { around, floor: null } }),
+    [around, controller, controls, countdown, dpad, glyph, slots, vitals],
   );
 
   return { signature, ctx, art: { content, spritesBase, dataScope, scale, words } };

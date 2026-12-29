@@ -1,6 +1,12 @@
 /* @layer renderer-components @kind logic */
-import type { GameSettings } from '@rotp/features';
+import type { GameSettings, MinimapSettings } from '@rotp/features';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
+
+const minimapSettings = ({
+  minimap, minimapShape, minimapCorner, minimapSize, minimapZoom, minimapStrength, minimapSigns, minimapTurns,
+}: GameSettings): MinimapSettings => ({
+  minimap, minimapShape, minimapCorner, minimapSize, minimapZoom, minimapStrength, minimapSigns, minimapTurns,
+});
 
 const syncHudStore = (s: GameSettings): void => {
   const vanilla = s.vanillaSafe === true;
@@ -16,6 +22,8 @@ const syncHudStore = (s: GameSettings): void => {
     countLayout: s.hudCountLayout,
     countdownStyle: s.hudCountdownStyle,
     streamer: s.hudStreamerMode,
+    minimap: minimapSettings(s),
+    hasOwnMaps: !vanilla && s.hudMaps === 'hud',
     showMaxInYellow: s.showMaxItemsInYellow,
     pauseWords: !vanilla && s.langPauseWords,
   });

@@ -210,5 +210,14 @@
   "screen.store.updates": "bijwerken, nieuwe versie, verouderd, vernieuwen, update new version outdated",
   "bug-fix": "bug, fout, oplossen, herstellen, bug fix {origin} {id}",
   "setting.miscBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, spelgedrag, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, spelgedrag, speedrun, game changing fixes all bundle",
+  "setting.hudMaps": "kaart, plattegrond, Minimap, map dungeon world screen original",
+  "setting.minimap": "kaart, plattegrond, Minimap, map corner radar",
+  "setting.minimapShape": "kaart, plattegrond, Minimap, map round square shape",
+  "setting.minimapCorner": "kaart, plattegrond, Minimap, map corner place position",
+  "setting.minimapSize": "kaart, plattegrond, Minimap, map size large small",
+  "setting.minimapZoom": "kaart, plattegrond, Minimap, map zoom near far room",
+  "setting.minimapStrength": "kaart, plattegrond, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "kaart, plattegrond, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "kaart, plattegrond, Minimap, map turn rotate north"
 }

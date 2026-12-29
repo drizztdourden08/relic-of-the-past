@@ -4,11 +4,11 @@ export { HUD_CONTROLLER_KINDS, hasTriggers, sampleControls } from './controllers
 export { rupeePicture } from './rupees';
 export {
   HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
-  HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope,
-  hudMenuNamesFor, hudOwnedScope, hudSideScope,hudSlotScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName, suggestVariableName,
+  HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope,
+  hudMapScope, hudMenuNamesFor, hudOwnedScope, hudSideScope,hudSlotScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName, suggestVariableName,
 } from './variables';
 export type {
-  HudCountdownSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,
+  HudCountdownSource, HudMapSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,
 } from './variables';
 export { compileExpr, compileExprCacheSize, MAX_EXPR_LENGTH } from './compile-expr';
 export { clampFinite, MAX_SAFE_RESULT, resolveValue } from './resolve-value';

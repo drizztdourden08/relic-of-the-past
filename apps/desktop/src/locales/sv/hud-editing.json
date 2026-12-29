@@ -186,5 +186,7 @@
   "summary.image": "bild",
   "summary.linear": "linjär",
   "summary.radial": "radiell",
-  "summary.inset": "inåt"
+  "summary.inset": "inåt",
+  "toolbar.map": "Karta",
+  "toolbar.map.hint": "Marken runt Link, eller en våning i en grotta."
 }

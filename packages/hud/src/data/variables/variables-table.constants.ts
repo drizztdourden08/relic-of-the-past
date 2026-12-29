@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind data */
+import { MAP_VARIABLES } from './map-variables-table.constants';
 import { OWNED_VARIABLES } from './owned-variables-table.constants';
 import { SLOT_VARIABLES } from './slot-variables-table.constants';
 import type { HudCountdownSource, HudVariableDef } from './variables.type';
@@ -32,6 +33,7 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'notice_has_detail', note: { key: 'hud:variable.notice-has-detail.note' } },
   { name: 'notice_has_picture', note: { key: 'hud:variable.notice-has-picture.note' } },
   { name: 'streamer', note: { key: 'hud:variable.streamer.note' } },
+  ...MAP_VARIABLES,
   ...OWNED_VARIABLES,
   ...SLOT_VARIABLES,
 ];

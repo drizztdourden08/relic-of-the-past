@@ -31,6 +31,22 @@
     "heart-empty": "#8d918c"
   },
   "parts": {
+    "minimap": {
+      "node": {
+        "$comment": "The land around Link, with the name of the place under it. The settings of the minimap set its size, shape, strength and zoom.",
+        "kind": "container", "id": "minimap", "direction": "column", "align": "center", "gap": {"x": 0, "y": 2.4}, "opacity": {"from": "data", "expr": "minimap_strength / 100"},
+        "children": [
+          {
+            "kind": "container", "id": "minimap-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}, "h": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}},
+            "children": [
+              {"kind": "element", "id": "minimap-plate", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "rgba(40, 27, 27, 0.9)", "border": {"width": 1, "color": "$line"}, "radius": {"from": "data", "expr": "minimap_shape == 2 ? 3.5 : 100"}, "shadow": [{"x": 0, "y": 0.8, "blur": 4, "color": "#000000", "opacity": 0.6}]}},
+              {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 5, "high": "#a48e74", "mid": "#826e5a", "low": "#5c4c3e", "step": "#42362c", "unseen": "#2e2620", "mark": "#f6ebc8", "markEdge": "#1c1110", "hero": "#ffd96a"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1, "right": 1, "top": 1, "bottom": 1}, "place": {"column": 1, "row": 1}, "style": {"radius": {"from": "data", "expr": "minimap_shape == 2 ? 3.5 : 100"}}}
+            ]
+          },
+          {"kind": "element", "id": "minimap-place", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "sans", "size": 6, "weight": 600}, "color": "$cream", "stroke": {"width": 1, "color": "#1c1110"}, "align": "center"}, "visible": {"from": "data", "expr": "minimap_name == 1"}}
+        ]
+      }
+    },
     "well": {
       "inputs": {"lit": {"kind": "expression", "default": "0"}, "full": {"kind": "expression", "default": "1"}},
       "node": {
@@ -2276,6 +2292,10 @@
         "justifySelf": "end",
         "visible": {"from": "data", "expr": "streamer == 0"}
       },
+      {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 8, "top": 32}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 1"}},
+      {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 86, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
+      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 8, "bottom": 18}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
+      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 8, "bottom": 5}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
       {
         "kind": "element",
         "id": "countdown",

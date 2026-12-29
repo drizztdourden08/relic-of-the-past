@@ -5,6 +5,7 @@ import { BarArt } from './BarArt';
 import { ControllerArt } from './ControllerArt';
 import { HeroArt } from './HeroArt';
 import { LinkArt } from './LinkArt';
+import { MapArt } from './MapArt';
 import { SnapshotArt } from './SnapshotArt';
 
 const DrawnArt = ({ placed, surface }: DrawnPartProps) => {
@@ -17,6 +18,7 @@ const DrawnArt = ({ placed, surface }: DrawnPartProps) => {
   if (spec.type === 'link') return <LinkArt {...part} spec={spec} />;
   if (spec.type === 'hero') return <HeroArt {...part} spec={spec} />;
   if (spec.type === 'controller') return <ControllerArt {...part} spec={spec} />;
+  if (spec.type === 'map') return <MapArt {...part} spec={spec} />;
   if (spec.type === 'snapshot') return <SnapshotArt {...part} spec={spec} />;
 
   const { scale, content, spritesBase, dataScope, words, menu } = surface;

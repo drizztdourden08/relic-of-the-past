@@ -210,5 +210,14 @@
   "screen.store.updates": "更新, 新しいバージョン, 新版, 古い, Updates, update new version outdated",
   "bug-fix": "バグ, 不具合, 修正, bug fix {origin} {id}",
   "setting.miscBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle",
+  "setting.hudMaps": "地図, マップ, ミニマップ, Minimap, map dungeon world screen original",
+  "setting.minimap": "地図, マップ, ミニマップ, Minimap, map corner radar",
+  "setting.minimapShape": "地図, マップ, ミニマップ, Minimap, map round square shape",
+  "setting.minimapCorner": "地図, マップ, ミニマップ, Minimap, map corner place position",
+  "setting.minimapSize": "地図, マップ, ミニマップ, Minimap, map size large small",
+  "setting.minimapZoom": "地図, マップ, ミニマップ, Minimap, map zoom near far room",
+  "setting.minimapStrength": "地図, マップ, ミニマップ, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "地図, マップ, ミニマップ, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "地図, マップ, ミニマップ, Minimap, map turn rotate north"
 }

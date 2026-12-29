@@ -6,6 +6,7 @@ import { CONTROL_PARTS, RUPEE_RULE_TABLE } from './tables/control-parts.constant
 import { FOCUS_TABLE, NEIGHBOUR_TABLE, PRESS_TABLE, STATE_TABLE } from './tables/focus-tables.constants';
 import { INPUT_TABLE } from './tables/input-table.constants';
 import { LIST_TABLE, SORT_TABLE } from './tables/list-tables.constants';
+import { MAP_PART } from './tables/map-part.constants';
 import { MENU_PARTS, POSE_TABLE } from './tables/menu-parts.constants';
 import {
   CHOICE_TABLE, MENU_TABLE, PAGE_TABLE, PANEL_TABLE, QUICK_TABLE, VEIL_TABLE,
@@ -22,7 +23,7 @@ import type {
   HudActionEntry, HudActionName, HudElementKind, HudElementTable, HudElementType, HudField, HudInputEntry, HudTableName,
 } from './schema.type';
 
-const ELEMENT_TABLE: HudElementTable = { ...PLAY_PARTS, ...CONTROL_PARTS, ...MENU_PARTS };
+const ELEMENT_TABLE: HudElementTable = { ...PLAY_PARTS, ...CONTROL_PARTS, ...MAP_PART, ...MENU_PARTS };
 
 const HUD_ELEMENT_KINDS: readonly HudElementKind[] = (Object.keys(ELEMENT_TABLE) as HudElementType[])
   .map((type) => ({ ...ELEMENT_TABLE[type], type, fields: fieldsOf(ELEMENT_TABLE[type].fields) }));

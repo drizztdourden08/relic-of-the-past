@@ -30,6 +30,7 @@ const SPEC_READERS: Readonly<Record<HudElementType, NodeSpecReader>> = {
   controller: menuPartSpec('controller'),
   controls: controlsSpec,
   rupee: menuPartSpec('rupee'),
+  map: menuPartSpec('map'),
   part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
 };
 
