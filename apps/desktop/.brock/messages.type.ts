@@ -3292,6 +3292,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.vsync': Record<never, never>;
     'data-manager:settings-sections.label.walk-speed': Record<never, never>;
     'data-manager:settings-sections.label.wallmasters-stay-defeated': Record<never, never>;
+    'data-manager:settings-sections.label.grove-games': Record<never, never>;
     'data-manager:settings-sections.label.skull-statue': Record<never, never>;
     'data-manager:settings-sections.label.quarter-magic': Record<never, never>;
     'data-manager:settings-sections.label.duck-wing-frame': Record<never, never>;
@@ -3554,6 +3555,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.walkSpeed.message': Record<never, never>;
     'features:feature.wallmastersStayDefeated.label': Record<never, never>;
     'features:feature.wallmastersStayDefeated.message': Record<never, never>;
+    'features:feature.groveGames.label': Record<never, never>;
+    'features:feature.groveGames.message': Record<never, never>;
     'features:feature.skullStatue.label': Record<never, never>;
     'features:feature.skullStatue.message': Record<never, never>;
     'features:feature.quarterMagic.label': Record<never, never>;
@@ -10565,6 +10568,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.breakPotsWithSword': Record<never, never>;
     'search-words:setting.moreActiveBombs': Record<never, never>;
     'search-words:setting.wallmastersStayDefeated': Record<never, never>;
+    'search-words:setting.groveGames': Record<never, never>;
     'search-words:setting.skullStatue': Record<never, never>;
     'search-words:setting.quarterMagic': Record<never, never>;
     'search-words:setting.duckWingFrame': Record<never, never>;
@@ -10888,6 +10892,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:more-active-bombs.description': Record<never, never>;
     'settings-gameplay:wallmasters-stay-defeated.label': Record<never, never>;
     'settings-gameplay:wallmasters-stay-defeated.description': Record<never, never>;
+    'settings-gameplay:section.extra-games.title': Record<never, never>;
+    'settings-gameplay:grove-games.label': Record<never, never>;
+    'settings-gameplay:grove-games.description': Record<never, never>;
     'settings-gameplay:section.cut-content.title': Record<never, never>;
     'settings-gameplay:skull-statue.label': Record<never, never>;
     'settings-gameplay:skull-statue.description': Record<never, never>;

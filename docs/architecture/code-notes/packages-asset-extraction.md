@@ -23,6 +23,7 @@ Facts about `packages/asset-extraction` that the code cannot say on its own. Eac
   - v4: one more after those, a shelf's thanks over a purchase's hold-up (`packages/asset-extraction/src/text/data/randomizer-templates`, shown by `core/game-hooks/shop_overrides.c`).
   - v9: the template lines follow the set's language (`packages/asset-extraction/src/text/data/randomizer-templates/template-translations.constants.ts`).
   - v10: four lines for quarter magic after the templates (`packages/asset-extraction/src/text/data/quarter-magic-lines`, shown by `core/game-hooks/cut_quarter_magic.c`).
+  - v11: nineteen lines for the hosts of the two games in the grove after those (`packages/asset-extraction/src/text/data/grove-lines`, shown by `core/game-hooks/grove/grove_talk.c`).
 
 ## packages/asset-extraction/src/buffer/index.ts
 
@@ -660,6 +661,13 @@ Named ROM addresses used by asset extraction, which replace magic numbers from t
 - A player sees these lines on any set: shelf refusals and a shelf's thanks are always baked lines, and the receipt lines among them show when the session cannot compose its own.
 - Each row between two row commands fits the box's 164 px.
 - `template-language-of.constants.ts` picks the language by set id first, then by base code, because a set built on the US base keeps `us` as its base.
+
+## packages/asset-extraction/src/text/data/grove-lines/grove-lines.ts
+
+- What the father of the flute boy and the bully say in their games, one list per language, baked behind the four lines of quarter magic. `kGroveLine_*` in `core/game-hooks/grove/grove.h` index them, so the order is fixed.
+- A number is written with all its digits, `[Number 02][Number 01][Number 00]`, and a record with `[Number 07][Number 06]`. The core takes the zeros in front out of the loaded text, so 40 is not shown as 040.
+- An answer row starts with the cursor sign. With two answers they stand on the second and third row, with three they fill the box, because the game moves the sign between fixed rows.
+- The game's letters have no colon, so a count follows three dots.
 
 ## packages/asset-extraction/src/text/data/quarter-magic-lines/quarter-magic-lines.constants.ts
 

@@ -3950,6 +3950,7 @@ void Overworld_LoadSprites() {  // 89c4ac
     uint8 r5 = src[1] & 0xf | src[0] << 4;
     sprite_where_in_overworld[r5 | r6 << 8] = src[2] + 1;
   }
+  GameHook_GroveHostPlace();
 }
 
 void Sprite_ActivateAllProxima() {  // 89c55e

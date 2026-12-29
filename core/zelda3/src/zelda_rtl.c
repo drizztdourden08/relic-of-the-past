@@ -1454,6 +1454,7 @@ typedef struct {
 
 static const CheatWramSlot kCheatWramSlots[] = {
   { 0x37F, GameHook_GetWantedIgnoreCollision },  // cheatWalkThroughWalls
+  { kRam_GroveGames, GameHook_GroveWantedByte },  // the games in the clearing of the flute boy
 };
 
 // Re-asserts each cheat-owned WRAM byte from its host-side wanted value (see game-hooks/cheats.c),

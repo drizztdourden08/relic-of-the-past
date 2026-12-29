@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF465-0xF4FB) are free.
+// 0xF41F, 0xF465-0xF4BF, 0xF4C8-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -138,6 +138,19 @@
 // took, so a reload in the middle of a batch does not take them again. Zero on a vanilla file.
 #define SRM_AP_TAKEN_AHEAD 0xF464
 
+// ─── 0xF4C0-0xF4C7: grove/grove_save.c, the two games in the clearing of the flute boy ───
+// Two bytes with the most rounds won in a row, the Light World's game first; one with the first wins
+// already rewarded (bit 0 Light World, bit 1 Dark World); two that count the games played, which pick
+// the numbers of a seed's game; three with the seed's items already won there, ten bits a game, the
+// Light World's from bit 0 and the Dark World's from bit 12. Zero on a vanilla file.
+#define SRM_GROVE_BEST 0xF4C0
+#define SRM_GROVE_BEST_COUNT 2
+#define SRM_GROVE_FIRST 0xF4C2
+#define SRM_GROVE_TRIES 0xF4C3
+#define SRM_GROVE_TRIES_COUNT 2
+#define SRM_GROVE_ITEMS 0xF4C5
+#define SRM_GROVE_ITEMS_COUNT 3
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -182,8 +195,12 @@ _Static_assert(SRM_SHARED_SLOTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
                "shared slots overlap the owned gear");
 _Static_assert(SRM_AP_TAKEN_AHEAD >= SRM_SHARED_SLOTS + 1,
                "online items taken ahead overlap the shared slots");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_AP_TAKEN_AHEAD + 1,
-               "the Four Sword parts overlap the online items taken ahead");
+_Static_assert(SRM_GROVE_BEST >= SRM_AP_TAKEN_AHEAD + 1,
+               "the games in the grove overlap the online items taken ahead");
+_Static_assert(SRM_GROVE_FIRST >= SRM_GROVE_BEST + SRM_GROVE_BEST_COUNT && SRM_GROVE_TRIES >= SRM_GROVE_FIRST + 1 && SRM_GROVE_ITEMS >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,
+               "the bytes of the games in the grove overlap each other");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GROVE_ITEMS + SRM_GROVE_ITEMS_COUNT,
+               "the Four Sword parts overlap the games in the grove");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

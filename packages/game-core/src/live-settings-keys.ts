@@ -7,6 +7,7 @@ const LIVE_SETTING_KEYS = [
   'turnWhileDashing',
   'allowDiving',
   'wallmastersStayDefeated',
+  'groveGames',
   'walkSpeed',
   'itemSwitchLR',
   'itemSwitchLRLimit',

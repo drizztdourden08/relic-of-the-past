@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { PackedLangEntry } from '@rotp/asset-extraction';
-import { buildPackedEntry, kLanguages, receiptTemplateTexts, templateLanguage } from '@rotp/asset-extraction';
+import { buildPackedEntry, groveLines, kLanguages, receiptTemplateTexts, templateLanguage } from '@rotp/asset-extraction';
 import { bakedLetterTable, withCyrillicLetters } from '@rotp/game-data';
 import type { GlyphMetrics } from '../layout/types';
 import { linkForPacks } from '../names/convert/link-for-packs';
@@ -36,7 +36,7 @@ const compileSet = (stored: LanguageSet, font: SetFont, names: NameBakeOptions =
   const texts = named === null ? bakedTexts(set) : named.texts;
   const language = templateLanguage(set.id, set.base);
   const quarterMagic = quarterMagicTexts({ set, packs: names.namePacks ?? [], language, metrics });
-  const table = bakedLetterTable([...texts, ...receiptTemplateTexts(language), ...quarterMagic], set.base);
+  const table = bakedLetterTable([...texts, ...receiptTemplateTexts(language), ...quarterMagic, ...groveLines(language)], set.base);
   const packed = buildPackedEntry({
     code: set.base,
     texts: table.texts.slice(0, texts.length),

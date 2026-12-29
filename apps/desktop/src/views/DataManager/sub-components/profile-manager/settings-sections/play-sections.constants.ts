@@ -41,6 +41,7 @@ const GAMEPLAY_SECTION: SettingsSection = {
     { key: 'collectItemsWithSword', label: msg('data-manager:settings-sections.label.collect-items-with-sword') },
     { key: 'breakPotsWithSword', label: msg('data-manager:settings-sections.label.break-pots-with-sword') },
     { key: 'wallmastersStayDefeated', label: msg('data-manager:settings-sections.label.wallmasters-stay-defeated') },
+    { key: 'groveGames', label: msg('data-manager:settings-sections.label.grove-games') },
     { key: 'disableLowHealthBeep', label: msg('data-manager:settings-sections.label.disable-low-health-beep') },
     { key: 'skipIntroOnKeypress', label: msg('data-manager:settings-sections.label.skip-intro-on-keypress') },
     { key: 'showMaxItemsInYellow', label: msg('data-manager:settings-sections.label.show-max-items-in-yellow') },

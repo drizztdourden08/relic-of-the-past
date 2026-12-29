@@ -635,6 +635,8 @@ enum {
   kQuarterMagicMsg_Gift = kReceiptMsgBase + 16,
   kQuarterMagicMsg_Missing = kReceiptMsgBase + 17,
   kQuarterMagicMsg_Closing = kReceiptMsgBase + 18,
+  // Positions 19 to 37 are what the two hosts in the clearing say (grove/grove_talk.c).
+  kGroveMsgBase = kReceiptMsgBase + 19,
 };
 // The line a placed quiet rupee, bomb or arrow is armed with: no dialogue line has this id, and the
 // message seam shows no text for it (receipt_messages.c, kFeatures5_QuietMask). Mirrored by
@@ -1035,5 +1037,8 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 // ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
 #include "cut_content.h"
 #include "area_graphics.h"
+
+// ─── The two games in the clearing of the flute boy (grove/) ───
+#include "grove/grove.h"
 
 #endif // GAME_HOOKS_H

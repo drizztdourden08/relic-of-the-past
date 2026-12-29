@@ -15,6 +15,9 @@ enum {
   // carries a dive in progress without the snapshot changing size.
   kRam_DiveTimer = 0x64b,
   kRam_Features0 = 0x64c,
+  // The games in the clearing of the flute boy that are on, one bit each (core/game-hooks/grove), 0 for the
+  // plain game. One byte of the free gap named below, reconciled each frame through kCheatWramSlots.
+  kRam_GroveGames = 0x65b,
   // Gates overflow features0 (>32 bits), so they continue in further recorded WRAM words taken from the
   // free 0x659-0x66f gap (msu/hud end at 0x658, next named var is 0x670). Recorded for determinism.
   kRam_Features1 = 0x65c,

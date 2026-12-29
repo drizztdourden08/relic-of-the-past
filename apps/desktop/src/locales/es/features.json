@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Caminas 1,5 o 2 veces más rápido. La carrera, el nado y el resto del mundo mantienen su ritmo. Déjalo en Normal para igualar el vanilla.",
   "feature.wallmastersStayDefeated.label": "Los Wallmaster siguen derrotados",
   "feature.wallmastersStayDefeated.message": "Tras derrotar a un Wallmaster, no cae ninguno más del techo hasta que salgas de la sala. Uno que vuelve a subir sigue regresando.",
+  "feature.groveGames.label": "Juegos en el claro",
+  "feature.groveGames.message": "Dos juegos nuevos donde se sentaba el niño de la flauta, cuando la flauta ha despertado: su padre tiene una pelota para ti en el Mundo de la Luz, y el matón esconde a su amigo en el Mundo Oscuro. En una semilla deciden las opciones del randomizer.",
   "feature.skullStatue.label": "Estatua de calavera en el Bosque de las Calaveras",
   "feature.skullStatue.message": "Muestra la gran calavera que está en el juego pero nunca se dibuja, en las salas del fondo del Bosque de las Calaveras. Solo decoración.",
   "feature.quarterMagic.label": "Un cuarto de magia con el hada de la Pirámide",
