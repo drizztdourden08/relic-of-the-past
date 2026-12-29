@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { getRegion } from '@rotp/game-data';
 import { REGION_GRAPH, DUNGEON_ORDER, REGION, VANILLA_MEDALLIONS, bunnyImpassableRegionIds, regionRecords } from '@rotp/randomizer';
 import { describeDataset } from '../../dataset-guard';
-import { BUNNY_IMPASSABLE, REGION_COUNT } from './world-from-records.constants';
+import { BUNNY_IMPASSABLE, PALACE_WINGS, REGION_COUNT } from './world-from-records.constants';
 import { vanillaWorld } from './vanilla-world';
 
 describeDataset('the records are the engine region list', { tags: ['standard'] }, () => {
@@ -59,12 +59,13 @@ describeDataset('the dungeons and the medallion gates read the same collection',
     expect(wrong).toEqual([]);
   });
 
-  it('spans all but the three wings the reference leaves out of its own dungeons', () => {
+  it('spans all but the three wings the reference leaves out, and the wings of the palace, which its option adds', () => {
     const built = vanillaWorld();
     const spanned = new Set([...built.dungeons.values()].flatMap((dungeon) => dungeon.regions));
     const wings = regionRecords().filter((region) => region.dungeonId !== undefined);
-    const outside = wings.filter((region) => !spanned.has(region.id)).map((region) => region.name);
-    expect(outside).toEqual([
+    const outside = wings.filter((region) => !spanned.has(region.id));
+    expect(outside.filter((region) => PALACE_WINGS.includes(region.id)).map((region) => region.id)).toEqual(PALACE_WINGS);
+    expect(outside.filter((region) => !PALACE_WINGS.includes(region.id)).map((region) => region.name)).toEqual([
       'Sewers Secret Room', 'Turtle Rock (Second Section Bomb Wall)',
       'Turtle Rock (Eye Bridge Bomb Wall)',
     ]);

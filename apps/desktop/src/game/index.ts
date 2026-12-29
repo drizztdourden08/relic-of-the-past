@@ -22,4 +22,4 @@ export {
 } from './tracker';
 export { deliveryQueue } from './delivery-queue';
 export { deliverItem } from './delivery-api';
-export { overworldScreenIdOf, OVERWORLD_MODULE } from './overworld-screen';
+export { OVERWORLD_MODULE } from './overworld-screen';

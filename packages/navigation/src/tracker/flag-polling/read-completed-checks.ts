@@ -38,13 +38,14 @@ const readCompletedChecks = (
 
   const roomPtr = mod.ccall('WasmGetRoomFlags', 'number', [], []) as number;
   const livePtr = mod.ccall('WasmGetLiveRoomFlags', 'number', [], []) as number;
+  const palacePtr = mod.ccall('WasmGetPalaceRoomFlags', 'number', [], []) as number;
   const owPtr = mod.ccall('WasmGetOverworldFlags', 'number', [], []) as number;
   const progPtr = mod.ccall('WasmGetProgressFlags', 'number', [], []) as number;
   let eventPtr: number;
   try { eventPtr = mod.ccall('WasmGetEventBytes', 'number', [], []) as number; } catch { eventPtr = 0; }
 
   const newCompleted = computeCompletedChecks({
-    readRoomWord: roomPtr ? roomWordReader(heap, roomPtr, livePtr).read : null,
+    readRoomWord: roomPtr ? roomWordReader({ heap, roomPtr, livePtr, palacePtr }).read : null,
     ...byteReaders(heap, { owPtr, progPtr, eventPtr }),
     inventory,
     isSeed: isSeedArmed(),

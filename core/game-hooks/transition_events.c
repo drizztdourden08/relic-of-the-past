@@ -40,6 +40,7 @@ void GameHook_ModuleFrameEnd(void) {
   MedallionGates_FrameEnd();
   // The items a seed lets a new file begin with (start_items.c).
   StartItems_FrameEnd();
+  DungeonItem_FrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is
   // rasterised, so anything that needs to EDIT what the module produced belongs here and not at a
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its

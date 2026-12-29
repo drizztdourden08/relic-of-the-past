@@ -1,6 +1,6 @@
 /* @layer renderer-widgets @kind hook */
 import { useMemo } from 'react';
-import { useGameUIStore } from '@app/stores/game-ui-store';
+import { dungeonItemPalaceOf, useGameUIStore } from '@app/stores/game-ui-store';
 import type { InventoryView } from '@app/compounds/InventoryEditor';
 import { NOT_IN_DUNGEON } from '../ItemsTab.constants';
 
@@ -10,7 +10,8 @@ const useLiveInventory = (): InventoryView => {
   const equipment = useGameUIStore((s) => s.equipment);
   const progress = useGameUIStore((s) => s.dungeonProgress);
   const progressIndicator = useGameUIStore((s) => s.saveMenu.progressIndicator);
-  const palaceIndex = useGameUIStore((s) => s.map.palaceIndex);
+  const palaceIndex = useGameUIStore(dungeonItemPalaceOf);
+  const hasBigKey = useGameUIStore((s) => !s.fourSword.isInside);
 
   return useMemo(() => ({
     items,
@@ -21,8 +22,8 @@ const useLiveInventory = (): InventoryView => {
     progressIndicator,
     dungeon: palaceIndex === NOT_IN_DUNGEON
       ? null
-      : { palaceIndex, maps: progress.maps, compasses: progress.compasses, bigKeys: progress.bigKeys },
-  }), [items, bottles, equipment, progress, progressIndicator, palaceIndex]);
+      : { palaceIndex, hasBigKey, maps: progress.maps, compasses: progress.compasses, bigKeys: progress.bigKeys },
+  }), [items, bottles, equipment, progress, progressIndicator, palaceIndex, hasBigKey]);
 };
 
 export { useLiveInventory };

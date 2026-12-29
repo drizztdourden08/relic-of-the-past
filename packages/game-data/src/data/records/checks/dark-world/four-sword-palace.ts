@@ -48,6 +48,26 @@ const FOUR_SWORD_PALACE_CHECKS: CheckRecord[] = [
     name: 'Palace of the Four Sword - Dark Links',
     vanillaItemIds: [],
   },
+  {
+    id: 'check-664',
+    gameId: { roomId: 647, chestIndex: 0 },
+    kind: 'chest',
+    screenId: 'screen-508',
+    regionId: 'region-240',
+    dungeonId: 'dungeon-014',
+    name: 'Palace of the Four Sword - Map Chest',
+    vanillaItemIds: ['item-052'],
+  },
+  {
+    id: 'check-665',
+    gameId: { roomId: 649, chestIndex: 0 },
+    kind: 'chest',
+    screenId: 'screen-509',
+    regionId: 'region-240',
+    dungeonId: 'dungeon-014',
+    name: 'Palace of the Four Sword - Compass Chest',
+    vanillaItemIds: ['item-038'],
+  },
 ];
 
 export { FOUR_SWORD_PALACE_CHECKS };

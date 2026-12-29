@@ -9,6 +9,7 @@ const CHOICE_LABELS: Readonly<Record<string, Message>> = {
   any_world: msg('randomizer-world:choice.any_world'),
   different_world: msg('randomizer-world:choice.different_world'),
   start_with: msg('randomizer-world:choice.start_with'),
+  universal: msg('randomizer-world:choice.universal'),
   off: msg('randomizer-world:choice.off'),
   on: msg('randomizer-world:choice.on'),
   full: msg('randomizer-world:choice.full'),

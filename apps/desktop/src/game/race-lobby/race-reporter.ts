@@ -5,7 +5,7 @@ import type { RaceSession } from '@rotp/race-lobby';
 import { peekInputManager } from '@app/input/input-manager/peek-input-manager';
 import { useRunStore } from '@app/stores/run-store';
 import type { Reporting } from './race-lobby.type';
-import { PROGRESS_EVERY_MS } from './race-lobby.constants';
+import { PROGRESS_EVERY_MS, REPORT_GAP_MS } from './race-lobby.constants';
 import { raceProgressNow } from './race-progress-now';
 
 const current: { reporting: Reporting | null } = { reporting: null };
@@ -15,22 +15,37 @@ const tellEnd = ({ report }: RaceSession, run: RunRecord): boolean => {
   return run.status === 'finished' && report.finished({ timeMs: run.realMs, runHash: sha256Hex(runFileText(run)) });
 };
 
-const tellProgress = ({ session, told }: Reporting): void => {
+const progressNow = ({ session: { report }, told }: Reporting): boolean => {
   const paused = peekInputManager()?.isPaused() ?? false;
-  if (paused !== told.paused && session.report.paused(paused)) told.paused = paused;
+  if (paused !== told.paused) {
+    told.paused = report.paused(paused) ? paused : told.paused;
+    return true;
+  }
   const values = raceProgressNow();
-  if (values[0] !== told.done && session.report.progress({ values })) [told.done] = values;
+  if (values[0] === told.done || !report.progress({ values })) return false;
+  [told.done] = values;
+  return true;
+};
+
+const tellStep = ({ session, told, ...reporting }: Reporting, run: RunRecord): void => {
+  const now = Date.now();
+  if (!told.started) {
+    told.started = session.report.started();
+    told.sentAt = now;
+    return;
+  }
+  told.ended = tellEnd(session, run);
+  if (told.ended || now - told.sentAt < REPORT_GAP_MS) return;
+  if (progressNow({ session, told, ...reporting })) told.sentAt = now;
 };
 
 const tell = (): void => {
   const { reporting } = current;
   const { run, profileId } = useRunStore.getState();
   if (reporting === null || run === null || profileId !== reporting.profileId || run.setup.race === undefined) return;
-  const { session, told } = reporting;
-  if (told.ended || session.state.phase !== 'running' || session.state.status !== 'joined') return;
-  if (!told.started) told.started = session.report.started();
-  told.ended = tellEnd(session, run);
-  if (!told.ended) tellProgress(reporting);
+  const { session: { state }, told } = reporting;
+  if (told.ended || state.phase !== 'running' || state.status !== 'joined') return;
+  tellStep(reporting, run);
 };
 
 const stop = (): void => {
@@ -46,7 +61,7 @@ const start = (profileId: string, session: RaceSession): void => {
   });
   current.reporting = {
     profileId, session,
-    told: { started: false, ended: false, paused: false, done: -1 },
+    told: { started: false, ended: false, paused: false, done: -1, sentAt: 0 },
     stop: () => {
       clearInterval(timer);
       unfollow();
