@@ -2,6 +2,7 @@
 import type { AtlasFile, AtlasPlaceRecord } from '@rotp/game-data/world-atlas';
 import type { AtlasGraph, AtlasPlace, NodeAt } from './atlas-graph.type';
 import { cellNeeds } from './cell-needs';
+import { doorSteps } from './door-steps';
 import { edgeList } from './edge-list';
 import { linkBorders } from './link-borders';
 import { linkSteps } from './link-steps';
@@ -45,7 +46,7 @@ const buildAtlasGraph = (files: readonly AtlasFile[]): AtlasGraph => {
     need,
     needs: needs.names,
     ...edges.pack(place.length),
-    mirror: mirrorOf(grid, place.length, new Set(records.flatMap(([id, { ways }]) => ways.map(({ from }) => nodeAt(id, from))))),
+    mirror: mirrorOf(grid, place.length, doorSteps(records, nodeAt)),
     flights: files.flatMap(({ flights = [] }) => flights.map(({ place: id, cell: at }) => nodeAt(id, at))).filter((node) => node >= 0),
   };
 };
