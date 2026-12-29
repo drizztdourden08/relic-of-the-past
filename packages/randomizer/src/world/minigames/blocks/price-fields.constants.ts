@@ -28,7 +28,7 @@ const PRICE_FIELDS: PriceFields = {
   rupees: { kind: 'range', label: blockText('rupees'), min: 0, max: 9999, start: [20, 100], shown: asksFor('rupees') },
   bombs: { kind: 'range', label: blockText('bombs'), min: 1, max: 50, start: [1, 10], shown: asksFor('bombs') },
   arrows: { kind: 'range', label: blockText('arrows'), min: 1, max: 70, start: [5, 20], shown: asksFor('arrows') },
-  hearts: { kind: 'range', label: blockText('hearts'), min: 1, max: 19, start: [1, 2], shown: asksFor('hearts') },
+  hearts: { kind: 'range', label: blockText('hearts'), min: 1, max: 10, start: [1, 2], shown: asksFor('hearts') },
   bottles: {
     kind: 'ticks', label: blockText('bottles'), of: BOTTLES, start: BOTTLES.map(({ value }) => value), shown: asksFor('bottle'),
   },

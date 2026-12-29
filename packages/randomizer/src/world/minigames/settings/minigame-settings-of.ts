@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import type { PartialOptionValues } from '../../options.type';
+import type { OptionValues } from '../../options.type';
 import { settingOfPlace, settingOfValues } from '../../setting-pattern';
 import { ARCHERY_BLOCK } from '../blocks/archery-block.constants';
 import { CHEST_BLOCK, CHEST_PLACES } from '../blocks/chest-block.constants';
@@ -15,7 +15,7 @@ import { priceSettingOf } from './price-setting-of';
 const held = <K extends string, V>(entries: readonly (readonly [K, V | undefined])[]): Partial<Record<K, V>> =>
   Object.fromEntries(entries.filter(([, value]) => value !== undefined)) as Partial<Record<K, V>>;
 
-const minigameSettingsOf = (values: PartialOptionValues): MinigameSettings => {
+const minigameSettingsOf = (values: OptionValues): MinigameSettings => {
   const chests = settingOfValues(CHEST_BLOCK, values);
   const digging = settingOfPlace(settingOfValues(DIGGING_BLOCK, values), 'digging');
   const archeryValues = settingOfPlace(settingOfValues(ARCHERY_BLOCK, values), 'archery');
@@ -27,8 +27,8 @@ const minigameSettingsOf = (values: PartialOptionValues): MinigameSettings => {
       ...chestValues.map(([id, place]) => [id, listGameOf(id, place)] as const), ['digging', listGameOf('digging', digging)],
     ]),
     prices: held<MinigameId, PriceSetting>([
-      ...chestValues.map(([id, place]) => [id, priceSettingOf(place)] as const),
-      ['digging', priceSettingOf(digging)], ['archery', priceSettingOf(archeryValues)],
+      ...chestValues.map(([id, place]) => [id, priceSettingOf(place, values)] as const),
+      ['digging', priceSettingOf(digging, values)], ['archery', priceSettingOf(archeryValues, values)],
     ]),
     ...(archery === undefined ? {} : { archery }),
     ...(maze === undefined ? {} : { maze }),
