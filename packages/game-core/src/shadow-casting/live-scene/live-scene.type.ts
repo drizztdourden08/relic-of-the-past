@@ -28,4 +28,4 @@ interface LiveState {
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
-export type { LiveScene, LiveState, LiveView, ShadowRenderer, Story };
+export type { LiveScene, LiveState, ShadowRenderer, Story };

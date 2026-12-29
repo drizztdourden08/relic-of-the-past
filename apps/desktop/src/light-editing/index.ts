@@ -7,7 +7,7 @@ export { fillCells } from './fill-cells';
 export { freeId } from './free-id';
 export { levelCells } from './level-cells';
 export { NEW_LAMP, NEW_PART, TILE } from './light-editing.constants';
-export type { LevelValue, OpenPlace, PixelRect, TilePoint } from './light-editing.type';
+export type { OpenPlace, PixelRect } from './light-editing.type';
 export { objectFromArea } from './object-from-area';
 export { openPlaces } from './open-places';
 export { outlineFromPixels } from './outline-from-pixels';

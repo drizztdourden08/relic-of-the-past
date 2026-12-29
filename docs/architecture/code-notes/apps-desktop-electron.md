@@ -302,7 +302,7 @@ Locates the repo root the editor writes into by walking up to the ancestor that 
 
 ## apps/desktop/electron/shadow-casting/store/
 
-Shadow data is a committed source asset (not per user state), so it lives under `public/data`, not userData. Writes are dev only (`shadow-casting:save` refuses otherwise); in dev, `__dirname` resolves into the build output beside the bundled public folder. The project is cached after the first read.
+Shadow data is a committed source asset (not per user state), so it lives under `public/data`, not userData. Writes are dev only (`shadow-casting:save` refuses otherwise); in dev the file under `public/data` is read, otherwise the bundled copy. The file is read fresh each time, so an edit by hand shows without a restart.
 
 ## apps/desktop/electron/storage/installed-guard/
 

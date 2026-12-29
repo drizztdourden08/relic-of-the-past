@@ -98,4 +98,4 @@ interface Renderer {
   quality: ShadowQuality;
 }
 
-export type { Dust, FrameMask, Layers, LightFrame, Passes, Renderer, SceneTextures, ShadowQuality, ShadowRenderer, StandingCast, SunLight };
+export type { Dust, FrameMask, Layers, LightFrame, Passes, Renderer, ShadowQuality, ShadowRenderer, StandingCast, SunLight };

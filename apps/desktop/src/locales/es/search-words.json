@@ -177,6 +177,7 @@
   "setting.linearFiltering": "filtro, suavizar, borroso, píxeles, Linear Filtering, filter smooth pixel crisp bilinear",
   "setting.dimFlashes": "destellos, parpadeo, epilepsia, accesibilidad, reducir, Dim Flashes, flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "borde, brillo, reflejo, desenfoque, mundo exterior, pantalla ancha, panorámico, ancho, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
+  "setting.postProcessingShadows": "luz, sombra, sol, lámpara, ventana, noche, lluvia, amanecer, tarde, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
   "setting.coloredRupees": "verde, azul, rojo, oro, plata, morado, rupias, dinero, color, tono, colorear, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "brillar, destello, resplandor, resaltar, objetos, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "ocultar, negro, fondo, casa, cueva, interior, pared, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",

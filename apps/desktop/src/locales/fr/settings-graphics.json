@@ -17,6 +17,8 @@
   "section.enhancements-overworld.title": "Monde extérieur",
   "overworld-edge-effect.label": "Effet de bord",
   "overworld-edge-effect.description": "Remplit les bordures noires par un reflet miroir flouté avec un effet de fondu animé, au lieu du noir uni",
+  "light-and-shadows.label": "Lumière et ombres",
+  "light-and-shadows.description": "Ajoute la lumière du soleil, de longues ombres et des fenêtres éclairées sur l'image d'origine. Pour l'instant, seul l'extérieur de la maison de Link est prêt ; les autres lieux ne changent pas",
   "section.enhancements-items.title": "Objets dans le monde",
   "colored-rupees.label": "Rubis colorés",
   "colored-rupees.description": "Affiche les rubis posés dans le monde comme de simples gemmes colorées, une couleur par valeur, au lieu de l'image avec le montant écrit à côté",

@@ -177,6 +177,7 @@
   "setting.linearFiltering": "filter, vervagen, glad, zacht, pixels, Linear Filtering, filter smooth pixel crisp bilinear",
   "setting.dimFlashes": "knipperen, flitsen, epilepsie, toegankelijkheid, verminderen, Dim Flashes, flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "rand, gloed, spiegelen, vervagen, bovenwereld, breedbeeld, breed scherm, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
+  "setting.postProcessingShadows": "licht, schaduw, zon, lamp, raam, nacht, regen, ochtend, avond, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
   "setting.coloredRupees": "groen, blauw, rood, goud, zilver, paars, rupees, geld, kleur, tint, inkleuren, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "glanzen, glinsteren, fonkelen, schitteren, items, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "verbergen, zwart, achtergrond, huis, grot, binnen, muur, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",

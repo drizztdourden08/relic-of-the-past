@@ -177,6 +177,7 @@
   "setting.linearFiltering": "フィルター, ぼかし, なめらか, ドット, ピクセル, Linear Filtering, filter smooth pixel crisp bilinear",
   "setting.dimFlashes": "点滅, 光, てんかん, 光過敏, アクセシビリティ, まぶしい, Dim Flashes, flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "画面端, 縁, 光, 反射, ぼかし, 地上, ワイドスクリーン, ワイド画面, 横長, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
+  "setting.postProcessingShadows": "光, 影, 太陽, 明かり, 窓, 夜, 雨, 夜明け, 夕方, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
   "setting.coloredRupees": "緑, 青, 赤, 金, 銀, 紫, ルピー, お金, 色, カラー, 色合い, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "光る, きらきら, キラキラ, 輝き, 強調, アイテム, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "隠す, 黒, 背景, 家, 洞窟, 屋内, 壁, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",

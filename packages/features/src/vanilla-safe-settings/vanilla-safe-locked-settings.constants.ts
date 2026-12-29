@@ -23,6 +23,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'enhancedMode7',
   'noSpriteLimits',
   'hideSpaceBeyondWalls',
+  'postProcessingShadows',
   'dialogSpeed',
   'dialogHoldSpeed',
   'dialogHoldToAccelerate',

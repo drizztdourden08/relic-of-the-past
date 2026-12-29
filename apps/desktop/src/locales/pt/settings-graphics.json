@@ -17,6 +17,8 @@
   "section.enhancements-overworld.title": "Mundo externo",
   "overworld-edge-effect.label": "Efeito de borda",
   "overworld-edge-effect.description": "Preenche as bordas pretas com um reflexo espelhado desfocado e efeito de esmaecimento animado, em vez de preto sólido",
+  "light-and-shadows.label": "Luz e sombras",
+  "light-and-shadows.description": "Coloca luz do sol, sombras longas e janelas iluminadas sobre a imagem original. Por enquanto só o exterior da casa de Link está pronto; os outros lugares continuam como antes",
   "section.enhancements-items.title": "Itens no mundo",
   "colored-rupees.label": "Rupias coloridas",
   "colored-rupees.description": "Mostra as rupias no mundo como gemas coloridas simples, uma cor por valor, em vez da imagem com o valor escrito ao lado",

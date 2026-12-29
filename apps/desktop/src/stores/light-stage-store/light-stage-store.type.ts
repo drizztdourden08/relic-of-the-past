@@ -37,4 +37,4 @@ interface LightStageStore {
   setView: (view: LightStageStore['view']) => void;
 }
 
-export type { GroundBrush, GroundMode, LightStageStore, StagePicture, StageSelection, StageTool };
+export type { GroundMode, LightStageStore, StagePicture, StageSelection, StageTool };

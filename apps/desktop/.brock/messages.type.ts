@@ -10701,6 +10701,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.linearFiltering': Record<never, never>;
     'search-words:setting.dimFlashes': Record<never, never>;
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
+    'search-words:setting.postProcessingShadows': Record<never, never>;
     'search-words:setting.coloredRupees': Record<never, never>;
     'search-words:setting.itemSheen': Record<never, never>;
     'search-words:setting.hideSpaceBeyondWalls': Record<never, never>;
@@ -11020,6 +11021,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:section.enhancements-overworld.title': Record<never, never>;
     'settings-graphics:overworld-edge-effect.label': Record<never, never>;
     'settings-graphics:overworld-edge-effect.description': Record<never, never>;
+    'settings-graphics:light-and-shadows.label': Record<never, never>;
+    'settings-graphics:light-and-shadows.description': Record<never, never>;
     'settings-graphics:section.enhancements-items.title': Record<never, never>;
     'settings-graphics:colored-rupees.label': Record<never, never>;
     'settings-graphics:colored-rupees.description': Record<never, never>;

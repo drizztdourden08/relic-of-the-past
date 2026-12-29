@@ -112,6 +112,7 @@ const LIVE_SETTING_KEYS = [
   'mapOnSelect',
   'inputWhileUnfocused',
   'overworldEdgeEffect',
+  'postProcessingShadows',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',
   'hudMode',

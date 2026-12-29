@@ -27,4 +27,4 @@ interface OpenPlace extends PixelRect {
 
 type LevelValue = number | null;
 
-export type { FoundObject, FromArea, LevelValue, OpenPlace, PixelRect, ScreenChange, TilePoint };
+export type { FromArea, LevelValue, OpenPlace, PixelRect, TilePoint };

@@ -4,7 +4,7 @@
 > [!WARNING]
 > **In work.** One area is finished: the outside of Link's house. Every other area looks as it always did, with the setting on or off.
 
-The setting **Shadows** (Graphics) puts light on the picture of the game. The art stays the original: every pixel comes from your
+The setting **Light and shadows** (Graphics, Enhancements) puts light on the picture of the game. The art stays the original: every pixel comes from your
 own game, and the light lies over it.
 
 ## What you see

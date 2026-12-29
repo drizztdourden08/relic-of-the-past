@@ -31,4 +31,4 @@ interface Layer extends PassTarget {
 
 type Place = (name: string) => WebGLUniformLocation | null;
 
-export type { Box, GlPass, Layer, PassRun, PassTarget, Place };
+export type { GlPass, Layer, PassRun, Place };
