@@ -607,6 +607,9 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
 
+// The patterns of the rooms with flying floor tiles.
+#include "flying_tiles.h"
+
 // ─── Sprite packs: a cast member drawn with a pack's own cells and colors (sprite_replace.c) ───
 #include "sprite_replace.h"
 
@@ -1034,6 +1037,10 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 
 // ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
 #include "cut_content.h"
+
+// ─── Open world (open_world*.c): the switches a play mode sets for the whole round ───
+#include "open_world.h"
 #include "area_graphics.h"
+#include "original_quirks.h"
 
 #endif // GAME_HOOKS_H

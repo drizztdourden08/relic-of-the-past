@@ -7,5 +7,11 @@
   "install.step.extract": "展開",
   "install.downloading": "{label}をダウンロード中",
   "install.checking": "チェックサムを確認中",
-  "install.unpacking": "{label}を展開中"
+  "install.unpacking": "{label}を展開中",
+  "install.looking": "ツールを確認中...",
+  "install.needsFfmpeg": "ffmpegが必要です。アプリには含まれていません。",
+  "install.oneTime": "ダウンロードは一度だけです。公開されたチェックサムで確認し、アプリのデータフォルダーに保存します。",
+  "install.fetching": "取得中...",
+  "install.get": "ツールを入手",
+  "install.retry": "もう一度ダウンロード"
 }

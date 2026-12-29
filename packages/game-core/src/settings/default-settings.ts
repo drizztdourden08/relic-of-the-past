@@ -1,11 +1,12 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
-import { DIALOG_FRAME_LOOK } from '@rotp/features';
+import { DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
 import { ONLINE_NOTICE_DEFAULTS } from '../archipelago/online-notice-settings';
 import { CUT_CONTENT_DEFAULTS } from './cut-content-defaults.constants';
+import { ORIGINAL_QUIRK_DEFAULTS } from './original-quirk-defaults.constants';
 import { QUIET_RECEIPT_DEFAULTS } from '@rotp/game-data';
 import { DEFAULT_TOUCH_CONTROLS } from '@rotp/input-mapping';
 
@@ -64,6 +65,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDiving: false,
   wallmastersStayDefeated: false,
   walkSpeed: 1,
+  ...FLYING_TILES_DEFAULTS,
   itemSwitchLR: false,
   itemSwitchLRLimit: false,
   mirrorToDarkworld: false,
@@ -141,6 +143,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudMagicMode: 'original',
   hudCountLayout: 'centered',
   hudCountdownStyle: 'pixel',
+  mapMemory: true,
   hudStreamerMode: false,
   hudMenuOrder: { sorts: {}, orders: {} },
 
@@ -169,6 +172,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   },
   hapticsEnabled: true,
   inputWhileUnfocused: false,
+  oppositeDirections: false,
 
   cheatsEnabled: false,
   vanillaSafe: false,
@@ -182,6 +186,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDebugLogging: false,
   trackerEnabled: true,
   ...CUT_CONTENT_DEFAULTS,
+  ...ORIGINAL_QUIRK_DEFAULTS,
   ...ONLINE_NOTICE_DEFAULTS,
   ...QUIET_RECEIPT_DEFAULTS,
   ...RUN_TIMER_DEFAULTS,

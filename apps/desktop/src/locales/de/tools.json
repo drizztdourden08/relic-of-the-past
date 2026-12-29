@@ -7,5 +7,11 @@
   "install.step.extract": "Entpacken",
   "install.downloading": "{label} wird heruntergeladen",
   "install.checking": "Prüfsumme wird geprüft",
-  "install.unpacking": "{label} wird entpackt"
+  "install.unpacking": "{label} wird entpackt",
+  "install.looking": "Das Werkzeug wird gesucht...",
+  "install.needsFfmpeg": "Dafür wird ffmpeg gebraucht, das nicht mit der App kommt.",
+  "install.oneTime": "Ein einmaliger Download, geprüft mit der veröffentlichten Prüfsumme und im Datenordner der App abgelegt.",
+  "install.fetching": "Wird geladen...",
+  "install.get": "Werkzeug holen",
+  "install.retry": "Download erneut versuchen"
 }

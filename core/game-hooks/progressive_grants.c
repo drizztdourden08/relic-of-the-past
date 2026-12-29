@@ -125,6 +125,8 @@ static int CurrentTier(int family) {
   return owned > live ? owned : live;
 }
 
+int GameHook_ProgressiveTierHeld(int family) { return CurrentTier(family); }
+
 bool GameHook_IsProgressiveVirtualId(uint8 item) {
   return (item >= PROGRESSIVE_VIRT_FIRST && item <= PROGRESSIVE_VIRT_LAST) || item == PROGRESSIVE_OCARINA_ID;
 }

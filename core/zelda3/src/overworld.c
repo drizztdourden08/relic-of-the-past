@@ -835,7 +835,7 @@ after:
       music_control = 0xf1;
   }
   Overworld_LoadGFXAndScreenSize();
-  submodule_index = 1;
+  submodule_index = GameHook_OriginalQuirk(kOriginalQuirk_ScreenEdges) ? submodule_index + 1 : 1;
   BYTE(overworld_screen_trans_dir_bits) = dir;
   BYTE(overworld_screen_trans_dir_bits2) = dir;
   byte_7E069C = overworld_screen_transition = DirToEnum(dir);
@@ -900,6 +900,7 @@ void Module09_LoadAuxGFX() {  // 82ab88
   save_ow_event_info[0x7b] &= ~0x20;
   save_dung_info[267] &= ~0x80;
   save_dung_info[40] &= ~0x100;
+  GameHook_KeepDamOpen();
   LoadTransAuxGFX();
   PrepTransAuxGfx();
   nmi_disable_core_updates = nmi_subroutine_index = 9;
@@ -2006,7 +2007,7 @@ void Overworld_LoadBirdTravelPos(int k) {  // 82ec47
   overworld_unk3 = kBirdTravel_Unk3[k];
   overworld_unk1_neg = -overworld_unk1;
   overworld_unk3_neg = -overworld_unk3;
-  overworld_area_index = overworld_screen_index = kBirdTravel_ScreenIndex[k];
+  overworld_area_index = overworld_screen_index = GameHook_BirdLanding(k, kBirdTravel_ScreenIndex[k]);
 
   map16_load_src_off = kBirdTravel_Map16LoadSrcOff[k];
   map16_load_var2 = (map16_load_src_off - 0x400 & 0xf80) >> 7;

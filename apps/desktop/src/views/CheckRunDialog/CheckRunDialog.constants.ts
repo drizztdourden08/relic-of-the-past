@@ -25,6 +25,7 @@ const checkRunWords = (t: I18n['t']): CheckRunWords => ({
     copied: t('widgets:timer.chip.copied'),
     crash: t('widgets:timer.chip.crash'),
     'rules-changed': t('race:chip.rules-changed'),
+    'race-ended': t('race-lobby:chip.race-ended'),
   },
   problems: {
     'not-a-run': t('widgets:timer.check.notRun'),

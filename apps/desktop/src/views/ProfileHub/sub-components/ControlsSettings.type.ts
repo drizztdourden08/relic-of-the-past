@@ -5,6 +5,7 @@ interface ControlsSettingsProps {
   settings: GameSettings;
   onChange: (patch: Partial<GameSettings>) => void;
   profileId: string;
+  initialTab?: string;
 }
 
 export type { ControlsSettingsProps };

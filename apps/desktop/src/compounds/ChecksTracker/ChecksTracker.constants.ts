@@ -2,8 +2,8 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { I18n, Message, Text } from '@drizztdourden08/brock-core/i18n';
 import { CHECK_FACET_DEFS } from '@rotp/game-data';
-import type { ItemFilter, ShowMode } from '@rotp/game-data';
-import type { IconPath, SegmentOption, TagPickerGroup } from '@drizztdourden08/tessera/primitives';
+import type { CheckStatus, ItemFilter, ShowMode } from '@rotp/game-data';
+import type { IconPath, SegmentOption, StatusTone, TagPickerGroup } from '@drizztdourden08/tessera/primitives';
 import type { StatusKey, TrackerPanels } from './ChecksTracker.type';
 
 const CHECK_PATHS = [
@@ -106,10 +106,12 @@ const summaryStats = (t: I18n['t']): { key: StatusKey; label: string }[] => [
   { key: 'total', label: t('compounds:tracker.summary.total') },
 ];
 
+const PLACE_TONES: Readonly<Record<CheckStatus, StatusTone>> = { completed: 'success', reachable: 'warning', blocked: 'neutral' };
+
 const EVENT_MARK = './logos/logo/logo-128.png';
 
 export {
   CLOSED_PANELS, CLOSE_PATHS, EVENT_MARK, FUNNEL_PATHS, GRID_PATHS, itemFilterOptions,
-  LIST_DETAIL_PATHS, LIST_PATHS, MAX_DIMENSIONS, NESTED_PATHS, showModeOptions,
+  LIST_DETAIL_PATHS, LIST_PATHS, MAX_DIMENSIONS, NESTED_PATHS, PLACE_TONES, showModeOptions,
   statusLabels, STATUS_SHAPES, summaryStats, tagGroups, tagModeOptions, TAG_PATHS,
 };

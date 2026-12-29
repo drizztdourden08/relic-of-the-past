@@ -2,7 +2,9 @@
 #include "sprite.h"
 #include "misc.h"
 #include "sprite_main.h"
+#include "game_hooks.h"
 #include "gba_alttp.h"
+#include "game_hooks.h"
 
 uint16 Overlord_GetX(int k) { return (overlord_x_lo[k] | overlord_x_hi[k] << 8); }
 uint16 Overlord_GetY(int k) { return (overlord_y_lo[k] | overlord_y_hi[k] << 8); }
@@ -89,6 +91,8 @@ void Overlord_SpawnBoulder() {  // 89b714
 }
 
 void Overlord_Main() {  // 89b773
+  if (GameHook_OverlordsStayOut())
+    return;
   Overlord_ExecuteAll();
   Overlord_SpawnBoulder();
 }
@@ -269,6 +273,8 @@ void Overlord14_TileRoom(int k) {  // 89b9e8
   uint16 x = (overlord_x_lo[k] | overlord_x_hi[k] << 8) - BG2HOFS_copy2;
   uint16 y = (overlord_y_lo[k] | overlord_y_hi[k] << 8) - BG2VOFS_copy2;
   if (x & 0xff00 || y & 0xff00)
+    return;
+  if (GameHook_FlyingTiles(k))
     return;
   if (--overlord_gen2[k] != 0x80)
     return;

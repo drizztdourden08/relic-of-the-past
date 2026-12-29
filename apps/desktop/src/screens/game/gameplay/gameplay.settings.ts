@@ -1,6 +1,8 @@
 /* @layer renderer-app @kind config */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
+import { flyingTileDesignShown } from '@app/settings-controls/gameplay/flying-tile-design-shown';
+import { flyingTileSetShown } from '@app/settings-controls/gameplay/flying-tile-set-shown';
 import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.gameplay'), icon: 'gamepad-2', order: 1, keywords: ['gameplay', 'auto save', 'turbo', 'dialog', 'cheats', 'vanilla safe'] };
@@ -8,6 +10,7 @@ const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.game
 const turboKeywords = 'turbo fast forward speed up faster skip hold multiplier speedrun grind';
 
 const runKeywords = 'run timer speedrun clock splits real time game time';
+
 
 const asMinutes = (seconds: number): string => (seconds >= 60 ? `${Math.floor(seconds / 60)}m` : `${seconds}s`);
 const asCount = (value: number): string => String(value);
@@ -85,6 +88,9 @@ const sections: SectionDef[] = [
       { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level' },
       { key: 'moreActiveBombs', label: msg('settings-gameplay:more-active-bombs.label'), description: msg('settings-gameplay:more-active-bombs.description'), keywords: 'bombs active limit' },
       { key: 'wallmastersStayDefeated', label: msg('settings-gameplay:wallmasters-stay-defeated.label'), description: msg('settings-gameplay:wallmasters-stay-defeated.description'), keywords: 'wallmaster wall master hand ceiling respawn defeated kill dungeon' },
+      { key: 'flyingTilesMode', label: msg('settings-gameplay:flying-tiles-mode.label'), description: msg('settings-gameplay:flying-tiles-mode.description'), keywords: 'flying tiles floor tile design pattern shape vanilla one set random room trap' },
+      { key: 'flyingTileDesign', label: msg('settings-gameplay:flying-tile-design.label'), description: msg('settings-gameplay:flying-tile-design.description'), keywords: 'flying tiles design triforce shield cucco majora', visible: flyingTileDesignShown },
+      { key: 'flyingTileSet', label: msg('settings-gameplay:flying-tile-set.label'), description: msg('settings-gameplay:flying-tile-set.description'), keywords: 'flying tiles designs set random all none list', visible: flyingTileSetShown },
     ],
   },
   {
@@ -147,6 +153,20 @@ const sections: SectionDef[] = [
       { key: 'largeHylianGlyphs', label: msg('settings-gameplay:large-hylian-glyphs.label'), description: msg('settings-gameplay:large-hylian-glyphs.description'), keywords: 'hylian script glyphs hieroglyphs book mudora japanese large cut content' },
       { key: 'wantedSignName', label: msg('settings-gameplay:wanted-sign-name.label'), description: msg('settings-gameplay:wanted-sign-name.description'), keywords: 'wanted sign kakariko name file poster japanese cut content' },
       { key: 'originalEasternSymbol', label: msg('settings-gameplay:original-eastern-symbol.label'), description: msg('settings-gameplay:original-eastern-symbol.description'), keywords: 'eastern palace symbol emblem japanese original cut content' },
+    ],
+  },
+  {
+    id: 'original-quirks',
+    title: msg('settings-gameplay:section.original-quirks.title'),
+    items: [
+      { key: 'japaneseBehaviour', label: msg('settings-gameplay:japanese-behaviour.label'), description: msg('settings-gameplay:japanese-behaviour.description'), keywords: 'japanese original first version 1.0 behaviour glitch speedrun quirks cartridge' },
+      { key: 'jaDashItems', label: msg('settings-gameplay:ja-dash-items.label'), description: msg('settings-gameplay:ja-dash-items.description'), keywords: 'item dash hook dash spinspeed super speed boots glitch japanese 1.0' },
+      { key: 'jaSwimAnyone', label: msg('settings-gameplay:ja-swim-anyone.label'), description: msg('settings-gameplay:ja-swim-anyone.description'), keywords: 'fake flippers swim deep water glitch japanese 1.0' },
+      { key: 'jaMirrorBlocks', label: msg('settings-gameplay:ja-mirror-blocks.label'), description: msg('settings-gameplay:ja-mirror-blocks.description'), keywords: 'mirror block erase push block glitch japanese 1.0' },
+      { key: 'jaSuperBunny', label: msg('settings-gameplay:ja-super-bunny.label'), description: msg('settings-gameplay:ja-super-bunny.description'), keywords: 'super bunny moon pearl entrance glitch japanese 1.0' },
+      { key: 'jaScreenEdges', label: msg('settings-gameplay:ja-screen-edges.label'), description: msg('settings-gameplay:ja-screen-edges.description'), keywords: 'mirror wrap screen wrap bottle adventure yba edge glitch japanese 1.0' },
+      { key: 'jaFallTouch', label: msg('settings-gameplay:ja-fall-touch.label'), description: msg('settings-gameplay:ja-fall-touch.description'), keywords: 'pit fall enemy touch mothula glitch japanese 1.0' },
+      { key: 'jaBombRecoil', label: msg('settings-gameplay:ja-bomb-recoil.label'), description: msg('settings-gameplay:ja-bomb-recoil.description'), keywords: 'bomb recoil blast direction glitch japanese 1.0' },
     ],
   },
   {

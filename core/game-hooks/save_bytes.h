@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF465-0xF4FB) are free.
+// 0xF41F, 0xF482-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -138,6 +138,18 @@
 // took, so a reload in the middle of a batch does not take them again. Zero on a vanilla file.
 #define SRM_AP_TAKEN_AHEAD 0xF464
 
+// ─── 0xF465-0xF475: map_memory.c, outdoor screens walked on ───
+// One bit per outdoor screen of either world, then one per special area. Written only while
+// kFeatures2_MapMemory is set. Zero on a vanilla file.
+#define SRM_MAP_SCREENS 0xF465
+#define SRM_MAP_SCREENS_COUNT 17
+
+// ─── 0xF476-0xF481: map_memory.c, things a room has shown ───
+// One bit per entry of kMapSeen: a chest that appeared, a cracked floor that was opened, a dark room
+// that was lit. The same gate. Zero on a vanilla file.
+#define SRM_MAP_SEEN 0xF476
+#define SRM_MAP_SEEN_COUNT 12
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -182,8 +194,12 @@ _Static_assert(SRM_SHARED_SLOTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
                "shared slots overlap the owned gear");
 _Static_assert(SRM_AP_TAKEN_AHEAD >= SRM_SHARED_SLOTS + 1,
                "online items taken ahead overlap the shared slots");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_AP_TAKEN_AHEAD + 1,
-               "the Four Sword parts overlap the online items taken ahead");
+_Static_assert(SRM_MAP_SCREENS >= SRM_AP_TAKEN_AHEAD + 1,
+               "the walked screens overlap the online items taken ahead");
+_Static_assert(SRM_MAP_SEEN >= SRM_MAP_SCREENS + SRM_MAP_SCREENS_COUNT,
+               "the things a room has shown overlap the walked screens");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_MAP_SEEN + SRM_MAP_SEEN_COUNT,
+               "the Four Sword parts overlap the things a room has shown");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

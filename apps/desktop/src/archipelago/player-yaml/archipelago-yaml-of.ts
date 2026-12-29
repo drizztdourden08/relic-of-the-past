@@ -1,10 +1,11 @@
 /* @layer renderer-lib @kind logic */
 import { deliverableSetsOf, rotpPlayerFileOf, setExportOptionMessages } from '@rotp/randomizer';
+import type { RacePlayerBlock } from '@rotp/randomizer';
 import english from '@app/locales/en/randomizer-rotp.json';
 import englishWorld from '@app/locales/en/randomizer-world.json';
 import type { ProfileRandomizerConfig } from '@app/profiles/types';
 
-const archipelagoYamlOf = (config: ProfileRandomizerConfig, appVersion: string) => {
+const archipelagoYamlOf = (config: ProfileRandomizerConfig, appVersion: string, race?: RacePlayerBlock) => {
   setExportOptionMessages({ ...english, ...englishWorld });
   return rotpPlayerFileOf({
     slotName: config.slotName,
@@ -13,6 +14,7 @@ const archipelagoYamlOf = (config: ProfileRandomizerConfig, appVersion: string) 
     seedText: config.seed,
     deliverable: config.deliverable ? deliverableSetsOf(config.deliverable) : {},
     deathLink: config.deathLink === true,
+    race,
   });
 };
 

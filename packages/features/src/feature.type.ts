@@ -18,6 +18,7 @@ type FeatureGroup =
   | 'Quality of life'
   | 'Dialog'
   | 'Bug fixes'
+  | 'Original quirks'
   | 'Cheats'
   | 'Dev';
 

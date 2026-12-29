@@ -7,5 +7,11 @@
   "install.step.extract": "Packa upp",
   "install.downloading": "Hämtar {label}",
   "install.checking": "Kontrollerar kontrollsumman",
-  "install.unpacking": "Packar upp {label}"
+  "install.unpacking": "Packar upp {label}",
+  "install.looking": "Söker efter verktyget...",
+  "install.needsFfmpeg": "Det här behöver ffmpeg, som inte följer med appen.",
+  "install.oneTime": "En enda nedladdning, kontrollerad mot den publicerade kontrollsumman och sparad i appens datamapp.",
+  "install.fetching": "Hämtar...",
+  "install.get": "Hämta verktyget",
+  "install.retry": "Försök ladda ner igen"
 }

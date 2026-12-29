@@ -115,5 +115,9 @@
   "controls.presetMessage": "¿Asignar \"{deviceName}\" a este perfil y aplicar sus asignaciones predeterminadas? Esto sobrescribirá todas las asignaciones actuales.",
   "controls.deleteMessage": "¿Eliminar \"{profileName}\"? No se puede deshacer.",
   "controls.inputConnected": "{name} está conectado.",
-  "controls.inputNotConnected": "{name} no está conectado."
+  "controls.inputNotConnected": "{name} no está conectado.",
+  "overlay.direction.up": "Arriba",
+  "overlay.direction.right": "Derecha",
+  "overlay.direction.down": "Abajo",
+  "overlay.direction.left": "Izquierda"
 }

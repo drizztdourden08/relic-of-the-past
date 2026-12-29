@@ -224,6 +224,16 @@ and a door to a header travel slot uses the portal.
 - A spawn records the player sprite's TOP LEFT, so the tile under his feet is one column right and two rows down (his hitbox is the bottom 2x2 of the 16x24 sprite). The widget applied this offset and the dumper did not, so the same fall hole was reported on two different tiles.
 - `screenOriginFor` is the ONE place that decides "indoors, use the page the player stands on; outdoors, use the screen index". Five call sites used to derive this inline (the dumper, the sim run flag, the observation builder, the overlay draw context and the tile inspector). A drifted origin silently draws every marker on the wrong screen.
 
+## packages/navigation/src/open-world/
+
+- `openWorldBlock` turns a save file block into one with every item and every way open that a save can open. The name of the file stays. It needs no core: a playable save comes from `buildManualSave`, which loads the block in a core of its own on the ROM of the profile.
+- The story stage is 2. At 3 the big doors of the castle stay shut from outside, and 20 rooms are lost. At 2 the lumberjacks stand before the hole of their tree.
+- `OPEN_ROOM_BITS` opens the four door slots, takes the chests, and sets the bits for moved water, walls and cells. The boss bit 0x800 is left to the preset, because in other rooms it takes floor away. In room 0x97 the bit 0x100 puts Link inside the moved wall, so it stays clear.
+- `OPEN_AREAS` lists only the areas with an overlay of their own. The bit 0x20 on another area draws a stair of its neighbour. The bit 0x40 on area 0x1b breaks the barrier of the castle tower.
+- The bits that open the dam (areas 0x3b and 0x7b, room 0x28) hold until the first outdoor screen change or flight. The game clears them there, unless the `dam` switch of the open world is on (core/game-hooks/open_world.h).
+- With a list of `items`, every item of `ROUND_ITEMS` outside it is set to zero after all are given. Gear such as the gloves, the flippers and the sword always stays, or parts of the world could not be reached.
+- Shutters, cane and lever rooms, enemies and falls are not in a save. The switches of `core/game-hooks/open_world.h` do those, and `startPreparedRound` in the app sets both together.
+
 ## packages/navigation/src/pathfinding/analysis/
 
 The analysis pass that fills the `nav` fields of the dataset.

@@ -1359,9 +1359,9 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_SuperBombClearFollowerOnExplode | kFeatures2_SuperBombPaletteOnFrameZero |
   kFeatures2_FixPortalMusicRestart | kFeatures2_IcePortalRevealChime |
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
-  kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics |
+  kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics | kFeatures2_EffectMemoryFix |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
-  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens,
+  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 
   // features3: cheats (the master + all four per-category permission bits), the randomizer item-override
   // table, tracker notifications, the custom player sprite/palette, and the HUD override all diverge
@@ -1459,6 +1459,8 @@ typedef struct {
 
 static const CheatWramSlot kCheatWramSlots[] = {
   { 0x37F, GameHook_GetWantedIgnoreCollision },  // cheatWalkThroughWalls
+  { kRam_OriginalQuirks, OriginalQuirks_WantedByte },  // the first Japanese version's behaviour
+  { kRam_OpenWorld, OpenWorld_WantedByte },      // the switches of an open world
 };
 
 // Re-asserts each cheat-owned WRAM byte from its host-side wanted value (see game-hooks/cheats.c),
@@ -1516,9 +1518,8 @@ uint32 ZeldaGetEffectiveGateWord(int index) {
 
 bool ZeldaRunFrame(int inputs) {
 
-  // Avoid up/down and left/right from being pressed at the same time
-  if ((inputs & 0x30) == 0x30) inputs ^= 0x30;
-  if ((inputs & 0xc0) == 0xc0) inputs ^= 0xc0;
+  // Up/down and left/right cannot be pressed at the same time, unless the player asked for it.
+  inputs = GameHook_PadDirections(inputs);
 
   frame_ctr_dbg++;
 

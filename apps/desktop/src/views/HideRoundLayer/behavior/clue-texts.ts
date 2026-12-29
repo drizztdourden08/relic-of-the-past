@@ -1,0 +1,19 @@
+/* @layer renderer-components @kind logic */
+import { all } from '@rotp/game-data';
+import { placeName } from '@app/game/record-text';
+import { KNOWN_MUSIC } from '../HideRoundLayer.constants';
+import type { RoundLinesRequest } from '../HideRoundLayer.type';
+
+const regionName = (region: string | undefined): string[] => all('location').filter(({ id }) => id === region).map(placeName);
+
+const clueTexts = ({ store: { clues }, t }: RoundLinesRequest): string[] => {
+  const { world, region, indoors, music } = clues;
+  return [
+    ...(world === undefined ? [] : [t(`hide-and-seek:clue.world.${world}`)]),
+    ...regionName(region),
+    ...(indoors === undefined ? [] : [t(`hide-and-seek:clue.indoors.${indoors ? 'yes' : 'no'}`)]),
+    ...(music !== undefined && KNOWN_MUSIC.has(music) ? [t('hide-and-seek:clue.music.plays', { song: t(`hide-and-seek:song.${music}`) })] : []),
+  ];
+};
+
+export { clueTexts };

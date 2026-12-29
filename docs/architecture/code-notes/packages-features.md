@@ -13,7 +13,17 @@ Facts about `packages/features` that the code cannot say on its own. Each headin
 
 The registry lists every feature that departs from vanilla, one data file per settings group, joined in a fixed order by `features.constants.ts`. `FEATURES_BY_ID` indexes the joined list.
 
-The 42 split bug fix toggles come from `bundle-fixes.constants.ts`, written by `tooling/bundle-flags/gen-bundle-flags.mjs` from `tooling/bundle-flags/bundle-settings.json`, so they stay in step with the C gate sites.
+The split bug fix toggles come from `bundle-fixes.constants.ts`, written by `tooling/bundle-flags/gen-bundle-flags.mjs` from `tooling/bundle-flags/bundle-settings.json`, so they stay in step with the C gate sites.
+
+The behaviour of the first Japanese version travels apart from the feature words: `japaneseBehaviour` and the
+`ja*` switches of `original-quirks.constants.ts` become one mask (`buildOriginalQuirks`), sent with
+`WasmSetOriginalQuirks` and kept in one recorded WRAM byte (`core/game-hooks/original_quirks.h`). Its last
+bit is `oppositeDirections`: left with right, and up with down, reach the core.
+
+`tricks/tricks.constants.ts` is the one list of speedrun tricks the game allows. An entry enters it only with a
+recording that was replayed in the core. `needs` holds the items, `removedBy` the bug fixes that end the trick
+and `requires` the switch it cannot do without. `trickStanding` in `@rotp/game-core` turns that and the
+settings into possible, turned off or needs a switch.
 
 The rendering dependency chain is: extended rendering, then linear world tilemap, then ultrawide or tall. Camera lock needs extended rendering, and smooth transitions need camera lock.
 
@@ -61,6 +71,15 @@ Field meanings:
 - `suggests`: soft companions the suggestion card offers when the feature is turned on, without forcing them.
 - `affectsVanillaParity`: true when the feature shifts render output or RAM. It gets the parity disclaimer and Vanilla Safe forces it off.
 - `live`: false when the feature needs a restart to take effect.
+
+## packages/features/src/flying-tiles/
+
+- The designs of the rooms whose floor tiles rise and fly at the player, all from The Legend of Zelda. A design is drawn as rows of text, one mark for each small tile of 8 pixels: a `#` is pressed into the floor, a dot is floor.
+- `wide` is 20 by 18, the floor of every one of these rooms, so it fills the room and stands in its middle. `small` is 12 by 14, the floor that is free between the spikes of one room and beside the cut corner of another. A design that cannot be read that small has `null`, and another one comes in those rooms.
+- `draws` is the way the drawing is pressed in, `rises` the order its big tiles (16 pixels) fly in. At most 22 fly, the number the game sends. They are picked evenly from the drawing, whole ones first.
+- `waits` are the frames from one tile to the next, repeated to the end. Tiles a few frames apart fly as one group, and one step to the side dodges them all.
+- `level` was measured: two simple players that dodge ran every design in all six rooms, and their hits, in total and per second, were set against those of the original.
+- A small tile with pressed ones on all four sides takes the inside look, the hollow's texture with no edge. The others take the quarter of the hollow whose edge lies outward.
 
 ## packages/features/src/gba-differences.constants.ts
 
@@ -178,7 +197,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `prefillFileName` names a new file Link with the naming strip parked on End. Non vanilla.
 - `allowDiving` lets B while swimming duck under for a moment, as the handheld port allows. Non vanilla. The extra dungeon forces it on, because its water room is built around it.
 - `miscBugFixes` and `gameChangingBugFixes` are bundle masters that enable all split fixes of the MiscBugFixes and GameChangingBugFixes origin unless overridden.
-- `bugFixToggles` holds per-fix overrides for the 42 split bug fixes, keyed by feature id (see packages/features/src). Unset inherits the bundle master; an explicit true or false overrides it.
+- `bugFixToggles` holds per-fix overrides for the split bug fixes, keyed by feature id (see packages/features/src). Unset inherits the bundle master; an explicit true or false overrides it.
 - `archeryNeedsBow` lets the archery host refuse the fee when the shots it buys could not be fired.
 - A new profile starts with two fixes on, set in `CUT_CONTENT_DEFAULTS` of packages/game-core: `bugFixToggles.kholdstareShellPaletteRange` (the melting shell of the Ice Palace boss) and `bugFixToggles.mountainGraphics` (Death Mountain reached before the story allows it, or over its edge).
 - `wallmastersStayDefeated` stops the ceiling hands of a room once one is defeated, until the room is loaded again. Non vanilla, off by default.
@@ -201,6 +220,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `hideSpaceBeyondWalls` paints the space past the walls of a house, a cave or the sanctuary black. The core decides per frame (hide_space_beyond_walls.c), so dungeons and the overworld are never touched.
 - `clearOldRoomEnemies` drops the enemies of the room being left when the next room brings other enemy sheets (room_sprite_clear.c), so none is drawn from a sheet that is being replaced. A room change that keeps the sheets is untouched. Non vanilla, off by default.
 - `spriteReplacement` lets the sprite packs of the profile draw their own pictures and room changes. It opens two bits of gate word 4: bit 31 (sprite_replace.c) and bit 30 (room_patch.c). The pack list lives on the profile (`spritePacks`), so this switch turns every pack off at once without losing the list. Non vanilla, off by default.
+- `mapMemory` opens bit 16 of gate word 2 (map_memory.c): the core keeps the outdoor screens walked on and what a room has shown, in save bytes the game never uses. The maps of the HUD read it. Non vanilla, on by default.
 - `coloredRupees` draws a rupee reward lying in the world as the plain coloured gem, not the game's numbered picture. `itemSheen` sweeps a slow glint across a world item's pixels.
 
 ## packages/features/src/settings/haptic-settings.type.ts
