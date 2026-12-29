@@ -9,6 +9,8 @@ import { onCompletedChecksChanged, onEventStatusChanged, onInventoryChanged } fr
 import { useBottleMarksStore } from '@app/stores/bottle-marks-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useLeftOpenStore } from '@app/stores/left-open-store';
+import { usePathGuideStore } from '@app/stores/path-guide-store';
+import type { PathGuideShown } from '@app/stores/path-guide-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
 import { readNamesSlice } from './read-names-slice';
 import { readSessionSlice } from './read-session-slice';
@@ -38,6 +40,9 @@ const shareGameWithWidgets = (): void => {
   });
   shareWithWidgets(sessionSource(), { kind: MIRROR_SLICE.session, pick: (state: SessionSlice) => state });
   shareWithWidgets(trackerSource(), { kind: MIRROR_SLICE.tracker, pick: steadyLists<TrackerSlice>() });
+  shareWithWidgets(usePathGuideStore, {
+    kind: MIRROR_SLICE.path, pick: ({ target, news, screens, palace }): PathGuideShown => ({ target, news, screens, palace }),
+  });
 };
 
 export { shareGameWithWidgets };

@@ -237,5 +237,12 @@
   "setting.minimapSigns": "mapa, planta, Minimap, map signs doors caves stairs chests name",
   "setting.minimapTurns": "mapa, planta, Minimap, map turn rotate north",
   "setting.hudButtonSize": "botões, tamanho, grande, pequeno, button size scale",
-  "setting.groveGames": "clareira, bosque, jogos, minijogo, bola, vasos, menino da flauta, pai, valentão, amigo, rupias, novo, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
+  "setting.groveGames": "clareira, bosque, jogos, minijogo, bola, vasos, menino da flauta, pai, valentão, amigo, rupias, novo, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new",
+  "setting.pathOnClick": "caminho, rota, guia, fita de luz, clique, rastreador, check, path way route guide light ribbon band click tracker check",
+  "setting.pathLook": "caminho, rota, guia, fita de luz, aparência, pixels, luz suave, path way route guide light ribbon band pixels soft light look",
+  "setting.pathColour": "caminho, rota, guia, fita de luz, cor, dourado, verde, azul, violeta, path way route guide light ribbon band colour color gold green blue violet",
+  "setting.pathStrength": "caminho, rota, guia, fita de luz, intensidade, brilho, fraco, path way route guide light ribbon band strength bright faint",
+  "setting.pathMoves": "caminho, rota, guia, fita de luz, movimento, parado, animação, path way route guide light ribbon band moving still motion animation",
+  "setting.pathHidden": "caminho, rota, guia, fita de luz, escondido, segredo, parede, bomba, pedra, path way route guide light ribbon band hidden secret bomb wall rock",
+  "setting.pathScreens": "caminho, rota, guia, fita de luz, telas, número, distância, path way route guide light ribbon band screens count distance"
 }

@@ -1075,7 +1075,7 @@ int Sprite_SpawnThrowableTerrain_silently(uint8 what, uint16 x, uint16 y) {  // 
 }
 
 void Sprite_SpawnSecret(int k) {  // 868264
-  if (!player_is_indoors && (GetRandomNumber() & 8))
+  if (!player_is_indoors && !GameHook_SecretIsSure() && (GetRandomNumber() & 8))
     return;
   int b = BYTE(dung_secrets_unk1);
   if (b == 0)
@@ -3579,7 +3579,7 @@ void Garnish0A_CannonSmoke(int k) {  // 89b3ee
   if (Garnish_ReturnIfPrepFails(k, &pt))
     return;
   int j = garnish_sprite[k];
-  Garnish_SetOam(GetOamCurPtr(), pt.x, pt.y, kGarnish_CannonPoof_Char[garnish_countdown[k] >> 3], kGarnish_CannonPoof_Flags[j] | 4, 2);
+  Garnish_SetOam(GetOamCurPtr(), pt.x, pt.y, kGarnish_CannonPoof_Char[garnish_countdown[k] >> 3], GbaAlttp_FixtureEffectOamFlags(kGarnish_CannonPoof_Flags[j] | 4), 2);
 }
 
 void Garnish09_LightningTrail(int k) {  // 89b429

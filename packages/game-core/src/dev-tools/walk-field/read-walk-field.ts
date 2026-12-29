@@ -2,10 +2,10 @@
 import { coreNumberCall } from '../core-number-call';
 import type { DevCore, Point } from '../dev-tools.type';
 import {
-  CELL_BYTES, CELL_PX, CELLS, DIRECTIONS, DOORWAY_FLAGS, EDGE_KINDS, FELL_FLAG, FLOOR_CELLS, GRID_SPAN, HALF_CELL_PX, HEAD_BYTES,
+  CELL_BYTES, CELL_PX, CELLS, DEV_FIELD_EXPORTS, DIRECTIONS, DOORWAY_FLAGS, EDGE_KINDS, FELL_FLAG, FLOOR_CELLS, GRID_SPAN, HALF_CELL_PX, HEAD_BYTES,
   NO_TARGET_NODE, NODE_AT, NODE_BYTES, SCREEN_SPAN, SWIMS_FLAG, TOP_PX,
 } from './walk-field.constants';
-import type { WalkEdge, WalkField, WalkNode } from './walk-field.type';
+import type { WalkEdge, WalkField, WalkFieldExports, WalkNode } from './walk-field.type';
 
 const edgeAt = (view: DataView, node: number, direction: number): WalkEdge => {
   const kind = EDGE_KINDS[view.getUint8(node + NODE_AT.kinds + direction)] ?? 'none';
@@ -31,15 +31,15 @@ const nodeReader = (view: DataView, origin: Point) => (index: number): WalkNode 
   };
 };
 
-const readWalkField = (core: DevCore, isWide: boolean): WalkField | null => {
-  const base = coreNumberCall(core, 'WasmDevWalkField');
+const readWalkField = (core: DevCore, isWide: boolean, exports: WalkFieldExports = DEV_FIELD_EXPORTS): WalkField | null => {
+  const base = coreNumberCall(core, exports.field);
   if (base <= 0) return null;
   const { buffer, byteOffset } = core.HEAPU8;
   const head = new DataView(buffer, byteOffset + base, HEAD_BYTES);
   const count = head.getUint16(0, true);
   const origin = { x: head.getUint16(2, true), y: head.getUint16(4, true) };
   const readNode = nodeReader(new DataView(buffer, byteOffset + base, HEAD_BYTES + count * NODE_BYTES), origin);
-  const grid = coreNumberCall(core, 'WasmDevWalkGrid');
+  const grid = coreNumberCall(core, exports.grid);
   const cells = core.HEAPU8.slice(grid, grid + CELL_BYTES);
   return {
     origin,

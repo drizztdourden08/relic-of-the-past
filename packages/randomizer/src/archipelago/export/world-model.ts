@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { UNCLE_LOCATION } from '../../world/pool/standard-escape';
 import { PRIZE_ITEMS } from '../../world/pool/prize-items.constants';
+import { isStartSpot } from '../../world/start-of-game';
 import { VANILLA_PRIZES } from '../../world/scope-tables';
 import { ruleOptionsOfWorld } from '../../world/rules/rule-options';
 import { progressiveSettingOf, progressiveTierMapOf } from '../../world/progressive/progressive-reach';
@@ -41,7 +42,7 @@ const worldModelOf = (input: WorldModelInput): WorldModel => {
   const locked = lockedOf(fillWorld);
   const primitives = primitiveDataOf(world);
   const fillable = [...world.locationsByKey.values()]
-    .filter((location) => !location.prize && locked[location.key] === undefined)
+    .filter((location) => !location.prize && locked[location.key] === undefined && !isStartSpot(location.key))
     .map((location): LocationKey => location.key);
   const items = itemHalfOf({
     fillWorld,
@@ -52,7 +53,8 @@ const worldModelOf = (input: WorldModelInput): WorldModel => {
   });
   return {
     options,
-    present: [...world.locationsByKey.keys()],
+    present: [...world.locationsByKey.keys()].filter((key) => !isStartSpot(key)),
+    startGear: [...(world.options.startGear?.items ?? [])],
     locked,
     prizes: { shuffle: shufflePrizes, vanilla: Object.fromEntries(VANILLA_PRIZES), items: [...pool.prizes] },
     ...items,

@@ -4,6 +4,12 @@
   display: flex;
 }
 
+.tracker-place > .tracker-place__head,
+.tracker-place > .tracker-place__tail {
+  font: inherit;
+  color: inherit;
+}
+
 .tracker-place__head {
   flex: 0 1 auto;
   min-width: 0;

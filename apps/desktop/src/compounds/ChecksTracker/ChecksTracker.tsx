@@ -18,7 +18,7 @@ const ChecksTracker = (props: ChecksTrackerProps) => {
   const {
     stats, filter, onFilterChange, grouping, onGroupingChange, viewMode, onViewModeChange,
     groupTree, statuses, eventStatus, run, dimensions, notice, stickyHeader = true, className,
-    panels, onPanelsChange, expandedGroups, onToggleGroup,
+    panels, onPanelsChange, expandedGroups, onToggleGroup, path,
   } = props;
 
   return (
@@ -49,6 +49,7 @@ const ChecksTracker = (props: ChecksTrackerProps) => {
       </Box>
       <Box className="checks-tracker__list">
         <TrackerGroupTree
+          path={path}
           node={groupTree}
           statuses={statuses}
           eventStatus={eventStatus}

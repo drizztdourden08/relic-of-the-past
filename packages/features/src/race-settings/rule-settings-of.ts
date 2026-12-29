@@ -18,6 +18,7 @@ const ruleSettingsOf = ({ allow, widgets, settings }: Pick<RaceSettingRules, 'al
   runCheatsAllowed: allow.cheats,
   trackerEnabled: TRACKER_WIDGETS.some((id) => widgets.includes(id)),
   extraDungeon: settings.extraDungeon === true,
+  pathOnClick: allow.path === true,
   ...withoutStates(allow),
   ...withoutTurbo(allow),
   ...withoutCheats(allow),

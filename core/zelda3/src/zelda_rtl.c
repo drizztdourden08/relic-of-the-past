@@ -328,8 +328,9 @@ static void BlitRoomWords(uint16 *world, int worldW, int worldH, const uint16 *r
 // The margin ring around the rooms, wide enough to cover any horizontal budget the build allows.
 enum { kDunWorldMarginTiles = kPpuExtraLeftRight / 8 };
 // Beyond the room the lower layer continues the grey stipple void the rooms already use for
-// their own margins; the upper layer continues with its transparent filler tile.
-enum { kDunVoidWordBg2 = 0x1c15, kDunVoidWordBg1 = 0x01ec };
+// their own margins; the upper layer continues with its transparent filler tile. The void is the
+// ceiling, so it has the priority bit: a player halfway through a side door stays under it.
+enum { kDunVoidWordBg2 = 0x3c15, kDunVoidWordBg1 = 0x01ec };
 
 // World tilemap for the bank rooms: the current room (and, mid-transition, the room being
 // left at its visual position) ringed by the stipple void, so the widescreen band always

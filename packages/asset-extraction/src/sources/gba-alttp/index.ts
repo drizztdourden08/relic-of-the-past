@@ -2,6 +2,7 @@
 export {
   GbaAlttpDungeonSource,
   PALACE_BLOCKSET,
+  parseHeaderBytes,
 } from './dungeon-source';
 export type { GbaRoomObjectList } from './dungeon-source';
 export {
@@ -35,7 +36,7 @@ export { extractAddedFallingPath } from './overlord-source';
 export { extractPalaceEntranceMusic, extractPalaceEntrancePalace } from './entrance-source';
 export { extractShieldShop } from './shop-source';
 export { extractTones } from './tone-source';
-export { extractEndingRecord } from './ending-source';
+export { extractEndingRecord, extractStaffRoll } from './ending-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
 export type { GbaAlttpTextMessage, PortTextFormat } from './text-source';
 export {

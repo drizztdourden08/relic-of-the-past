@@ -27,6 +27,7 @@ import app_ja_light_studio from '../../src/locales/ja/light-studio.json';
 import app_ja_msu_studio from '../../src/locales/ja/msu-studio.json';
 import app_ja_msu from '../../src/locales/ja/msu.json';
 import app_ja_nav_labels from '../../src/locales/ja/nav-labels.json';
+import app_ja_path from '../../src/locales/ja/path.json';
 import app_ja_profiles from '../../src/locales/ja/profiles.json';
 import app_ja_race_lobby from '../../src/locales/ja/race-lobby.json';
 import app_ja_race from '../../src/locales/ja/race.json';
@@ -128,6 +129,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'msu-studio', kind: 'app', messages: app_ja_msu_studio },
   { locale: 'ja', namespace: 'msu', kind: 'app', messages: app_ja_msu },
   { locale: 'ja', namespace: 'nav-labels', kind: 'app', messages: app_ja_nav_labels },
+  { locale: 'ja', namespace: 'path', kind: 'app', messages: app_ja_path },
   { locale: 'ja', namespace: 'profiles', kind: 'app', messages: app_ja_profiles },
   { locale: 'ja', namespace: 'race-lobby', kind: 'app', messages: app_ja_race_lobby },
   { locale: 'ja', namespace: 'race', kind: 'app', messages: app_ja_race },

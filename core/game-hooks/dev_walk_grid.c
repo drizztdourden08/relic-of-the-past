@@ -60,6 +60,8 @@ void DevWalkGrid_Fill(const DevArea *area) {
   }
 }
 
+const uint8 *DevWalkGrid_Bytes(void) { return g_grid; }
+
 EMSCRIPTEN_KEEPALIVE
 int WasmDevWalkGrid(void) {
   return DevTeleport_Gate() ? (int)(uintptr_t)g_grid : 0;

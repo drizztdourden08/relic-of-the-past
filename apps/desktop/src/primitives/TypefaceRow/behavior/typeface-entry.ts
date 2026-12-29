@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind logic */
-import { ELLIPSIS, ELLIPSIS_ENTRY } from '../TypefaceRow.constants';
+import { TYPEFACE_LETTERS } from '../TypefaceRow.constants';
 
-const typefaceEntry = (entry: string | undefined): string => (entry === ELLIPSIS_ENTRY ? ELLIPSIS : entry ?? '');
+const typefaceEntry = (entry: string | undefined): string => (entry === undefined ? '' : TYPEFACE_LETTERS[entry] ?? entry);
 
 export { typefaceEntry };

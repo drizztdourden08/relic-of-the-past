@@ -1,0 +1,112 @@
+/* @layer renderer-lib @kind types */
+import type { AtlasCheckRecord } from '@rotp/game-data/world-atlas';
+import type { PathHidden } from '@rotp/features';
+import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
+import type { AtlasGraph, Possessions, RouteLock } from '@rotp/navigation';
+
+interface PathAsk {
+  target: string;
+  isOpen: boolean;
+}
+
+interface PathSpot {
+  floor: number;
+  row: number;
+  column: number;
+}
+
+type IsWalked = (spot: PathSpot) => boolean;
+
+interface PathStand {
+  isIndoors: boolean;
+  index: number;
+  spot: PathSpot;
+}
+
+interface PathOrder {
+  target: string;
+  stand: PathStand;
+  cameFrom: number | null;
+  seenRooms: readonly number[];
+  has: Omit<Possessions, 'cameFrom'>;
+}
+
+interface PathOrderSlip extends PathOrder {
+  id: number;
+}
+
+type PathEnd = 'door' | 'jump' | 'check';
+
+interface PathLeg {
+  cells: readonly PathSpot[];
+  free: number;
+  hiddenAt: number | null;
+  workAt: number | null;
+  hasWork: boolean;
+  lock: RouteLock | null;
+  jumps: readonly number[];
+  end: PathEnd;
+  atDoor: boolean;
+  walk: number | null;
+  screens: number;
+  isDark: boolean;
+}
+
+type PathReply = { kind: 'leg'; leg: PathLeg } | { kind: 'money' | 'key' | 'not-yet' | 'unknown' };
+
+interface PathReplySlip {
+  id: number;
+  reply: PathReply;
+}
+
+interface PathAtlas {
+  graph: AtlasGraph;
+  checks: Readonly<Record<string, AtlasCheckRecord>>;
+}
+
+interface LegShape {
+  points: RibbonPoint[];
+  whirls: RibbonWhirl[];
+}
+
+interface DrawnWay {
+  mesh: RibbonMesh;
+  from: number;
+  grown: number;
+  fade: number;
+  isLeaving: boolean;
+}
+
+interface PathShown {
+  ways: readonly DrawnWay[];
+  light: number;
+}
+
+interface LegDrawing {
+  show: (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean) => void;
+  leave: () => void;
+  move: (feet: RibbonPoint, seconds: number) => boolean;
+  shown: () => PathShown;
+}
+
+interface PlaceWatch {
+  look: (viewport: ViewportInfo) => boolean;
+  wait: () => true;
+  place: () => string;
+  isSettled: () => boolean;
+}
+
+interface PathGuide {
+  frame: (input: { viewport: ViewportInfo; seconds: number; hidden: PathHidden }) => PathShown;
+  stop: () => void;
+}
+
+interface PathFinder {
+  ask: (order: PathOrder) => Promise<PathReply>;
+  stop: () => void;
+}
+
+export type {
+  DrawnWay, IsWalked, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
+  PathReplySlip, PathSpot, PathStand, PlaceWatch,
+};
