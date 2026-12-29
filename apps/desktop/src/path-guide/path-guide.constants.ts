@@ -1,0 +1,36 @@
+/* @layer renderer-lib @kind constants */
+import type { ItemId } from '@rotp/game-data';
+
+const PATH_ACTION = 'rotp-path-to-check';
+
+const LAMP: ItemId = 'item-019';
+const NO_PALACE = 0xff;
+const NEAR_CELLS: readonly (readonly [down: number, right: number])[] = [[0, 0], [0, 1], [0, -1], [1, 0], [-1, 0]];
+
+const CELL_PX = 8;
+const FEET_RIGHT = 8;
+const FEET_DOWN = 20;
+const CELL_LIFT = 8;
+const EXIT_PX = 18;
+
+const WALK_STEPS: readonly (readonly [right: number, down: number])[] = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+
+const DOOR_KINDS: ReadonlySet<string> = new Set(['door', 'stairs', 'entrance', 'border', 'edge']);
+
+const GROW_PX_PER_SECOND = 420;
+const GROW_START = 24;
+const FADE_SECONDS = 0.55;
+const STRAY_PX = 22;
+const STRAY_SECONDS = 0.5;
+const SKIP_PX = 96;
+const DARK_LIGHT = 0.55;
+const SETTLE_FRAMES = 6;
+const LONGEST_STEP = 0.1;
+const PERCENT = 100;
+const NEWS_SECONDS = 4;
+
+export {
+  CELL_LIFT, CELL_PX, DARK_LIGHT, DOOR_KINDS, EXIT_PX, FADE_SECONDS, FEET_DOWN, FEET_RIGHT, GROW_PX_PER_SECOND, GROW_START, LAMP,
+  LONGEST_STEP, NEAR_CELLS, NEWS_SECONDS, NO_PALACE, PATH_ACTION, PERCENT, SETTLE_FRAMES, SKIP_PX, STRAY_PX, STRAY_SECONDS,
+  WALK_STEPS,
+};

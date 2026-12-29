@@ -210,5 +210,12 @@
   "screen.store.updates": "mettre à jour, nouvelle version, obsolète, actualiser, Updates, update new version outdated",
   "bug-fix": "bug, erreur, corriger, correctif, bug fix {origin} {id}",
   "setting.miscBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle",
+  "setting.pathOnClick": "chemin, route, guide, ruban de lumière, clic, suivi, check, path way route guide light ribbon band click tracker check",
+  "setting.pathLook": "chemin, route, guide, ruban de lumière, aspect, pixels, lumière douce, path way route guide light ribbon band pixels soft light look",
+  "setting.pathColour": "chemin, route, guide, ruban de lumière, couleur, or, vert, bleu, violet, path way route guide light ribbon band colour color gold green blue violet",
+  "setting.pathStrength": "chemin, route, guide, ruban de lumière, intensité, éclat, faible, path way route guide light ribbon band strength bright faint",
+  "setting.pathMoves": "chemin, route, guide, ruban de lumière, mouvement, immobile, animation, path way route guide light ribbon band moving still motion animation",
+  "setting.pathHidden": "chemin, route, guide, ruban de lumière, caché, secret, mur, bombe, rocher, path way route guide light ribbon band hidden secret bomb wall rock",
+  "setting.pathScreens": "chemin, route, guide, ruban de lumière, écrans, nombre, distance, path way route guide light ribbon band screens count distance"
 }

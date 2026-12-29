@@ -1,0 +1,28 @@
+/* @layer renderer-components @kind style */
+.path-look-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.path-look-control__previews {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.path-look-control__preview {
+  width: calc(4 * var(--size-64));
+  max-width: 100%;
+  border: var(--border-width-thin) solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-secondary-soft);
+  image-rendering: pixelated;
+  opacity: 0.55;
+}
+
+.path-look-control__preview[data-active='yes'] {
+  border-color: var(--c-primary);
+  opacity: 1;
+}

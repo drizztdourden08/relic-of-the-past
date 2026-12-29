@@ -4,6 +4,7 @@ import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { getGroupValue } from '@rotp/game-data';
 import { checkName, groupValueText } from '@app/game/record-text';
 import { displayItemOf } from '../behavior/display-item';
+import { pathPress } from '../behavior/path-press';
 import type { TrackerCheckRowProps } from '../ChecksTracker.type';
 import { CheckStatusIcon } from './CheckStatusIcon';
 import { LeftOpenPill } from './LeftOpenPill';
@@ -14,10 +15,10 @@ import './TrackerCheckRow.css';
 
 const TrackerCheckRow = (props: TrackerCheckRowProps) => {
   const text = useText();
-  const { check, status, detailed, item, foreignItem, now, leftOpen, tailAt } = props;
+  const { check, status, detailed, item, foreignItem, now, leftOpen, tailAt, path } = props;
   const { shownId, name } = displayItemOf(item, foreignItem);
   return (
-    <Box className={`tracker-check tracker-check--${status}`}>
+    <Box className={`tracker-check tracker-check--${status}`} {...pathPress(path, check, status)}>
       <CheckStatusIcon status={status} size={11} />
       <Box className="tracker-check__text">
         <PlaceName className="tracker-check__name" name={checkName(check)} tailAt={tailAt} />

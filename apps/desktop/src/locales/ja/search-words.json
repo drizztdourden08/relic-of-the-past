@@ -210,5 +210,12 @@
   "screen.store.updates": "更新, 新しいバージョン, 新版, 古い, Updates, update new version outdated",
   "bug-fix": "バグ, 不具合, 修正, bug fix {origin} {id}",
   "setting.miscBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle",
+  "setting.pathOnClick": "道, ルート, 案内, 光の帯, クリック, トラッカー, チェック, path way route guide light ribbon band click tracker check",
+  "setting.pathLook": "道, ルート, 案内, 光の帯, 見た目, ドット, やわらかい光, path way route guide light ribbon band pixels soft light look",
+  "setting.pathColour": "道, ルート, 案内, 光の帯, 色, 金, 緑, 青, 紫, path way route guide light ribbon band colour color gold green blue violet",
+  "setting.pathStrength": "道, ルート, 案内, 光の帯, 明るさ, 濃い, 薄い, path way route guide light ribbon band strength bright faint",
+  "setting.pathMoves": "道, ルート, 案内, 光の帯, 動き, 静止, アニメーション, path way route guide light ribbon band moving still motion animation",
+  "setting.pathHidden": "道, ルート, 案内, 光の帯, 隠し, 秘密, 壁, 爆弾, 岩, path way route guide light ribbon band hidden secret bomb wall rock",
+  "setting.pathScreens": "道, ルート, 案内, 光の帯, 画面, 数, 距離, path way route guide light ribbon band screens count distance"
 }

@@ -4,6 +4,7 @@ const MIRROR_SLICE = {
   session: 'rotp-session',
   sprites: 'rotp-sprites',
   names: 'rotp-names',
+  path: 'rotp-path',
 } as const;
 
 const MIRRORED_WIDGETS: readonly string[] = ['checks', 'inventory'];

@@ -34,3 +34,9 @@ export type { DarkRoomLightField, DarkRoomLights, DarkRoomSetting } from '../../
 export type { ItemPowerSetting } from '../../world/item-power/item-power.type';
 export { armRunEvents, decodeRunEvent, disarmRunEvents } from '../../run-events';
 export type { RunClockEvent, RunClockHandler } from '../../run-events';
+export { RIBBON_COLOURS, buildRibbonMesh, createRibbonRenderer, hexColours } from '../../path-ribbon';
+export type {
+  RibbonColour, RibbonCover, RibbonFrame, RibbonLook, RibbonMesh, RibbonPoint, RibbonRenderer, RibbonRgb, RibbonWay, RibbonWhirl,
+} from '../../path-ribbon';
+export { readPathCameFrom, readPathCover, readPathField, readPathSave, setPathView } from '../../path-view';
+export type { PathCameFrom, PathCover } from '../../path-view';

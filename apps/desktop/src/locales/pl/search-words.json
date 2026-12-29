@@ -210,5 +210,12 @@
   "screen.store.updates": "aktualizuj, nowa wersja, nieaktualne, Updates, update new version outdated",
   "bug-fix": "błąd, naprawa, poprawka, bug fix {origin} {id}",
   "setting.miscBugFixes": "błąd, naprawa, poprawka, wszystkie, naraz, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "błąd, naprawa, poprawka, wszystkie, naraz, rozgrywka, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "błąd, naprawa, poprawka, wszystkie, naraz, rozgrywka, speedrun, game changing fixes all bundle",
+  "setting.pathOnClick": "droga, ścieżka, trasa, przewodnik, wstęga światła, kliknięcie, tracker, kontrola, path way route guide light ribbon band click tracker check",
+  "setting.pathLook": "droga, ścieżka, trasa, przewodnik, wstęga światła, wygląd, piksele, miękkie światło, path way route guide light ribbon band pixels soft light look",
+  "setting.pathColour": "droga, ścieżka, trasa, przewodnik, wstęga światła, kolor, złoty, zielony, niebieski, fioletowy, path way route guide light ribbon band colour color gold green blue violet",
+  "setting.pathStrength": "droga, ścieżka, trasa, przewodnik, wstęga światła, siła, jasny, słaby, path way route guide light ribbon band strength bright faint",
+  "setting.pathMoves": "droga, ścieżka, trasa, przewodnik, wstęga światła, ruch, nieruchomy, animacja, path way route guide light ribbon band moving still motion animation",
+  "setting.pathHidden": "droga, ścieżka, trasa, przewodnik, wstęga światła, ukryte, sekret, ściana, bomba, kamień, path way route guide light ribbon band hidden secret bomb wall rock",
+  "setting.pathScreens": "droga, ścieżka, trasa, przewodnik, wstęga światła, ekrany, liczba, odległość, path way route guide light ribbon band screens count distance"
 }

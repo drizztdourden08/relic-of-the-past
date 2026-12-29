@@ -1,0 +1,17 @@
+/* @layer renderer-components @kind component */
+import { useT } from '@drizztdourden08/brock-react';
+import { Text } from '@drizztdourden08/tessera/primitives';
+import { usePathNews } from '../behavior/usePathNews';
+import type { PathNewsProps } from '../PathRibbon.type';
+
+const PathNewsLine = ({ showsScreens }: PathNewsProps) => {
+  const t = useT();
+  const { news, screens, isFresh } = usePathNews();
+  if (news === 'shown') {
+    return showsScreens && screens > 0 ? <Text className="path-ribbon__news">{t('path:news.screens', { count: screens })}</Text> : null;
+  }
+  if (!isFresh || news === 'none' || news === 'looking') return null;
+  return <Text className="path-ribbon__news" role="status">{t(`path:news.${news}`)}</Text>;
+};
+
+export { PathNewsLine };

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
-import { DIALOG_FRAME_LOOK } from '@rotp/features';
+import { DIALOG_FRAME_LOOK, PATH_DEFAULTS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
@@ -181,6 +181,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   devNavigationData: true,
   allowDebugLogging: false,
   trackerEnabled: true,
+  ...PATH_DEFAULTS,
   ...CUT_CONTENT_DEFAULTS,
   ...ONLINE_NOTICE_DEFAULTS,
   ...QUIET_RECEIPT_DEFAULTS,

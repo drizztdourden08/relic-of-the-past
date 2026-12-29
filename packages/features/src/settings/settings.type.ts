@@ -11,6 +11,7 @@ import type { GameplaySettings } from './gameplay-settings.type';
 import type { GeneralSettings } from './general-settings.type';
 import type { GraphicsSettings } from './graphics-settings.type';
 import type { HudSettings } from './hud-settings.type';
+import type { PathSettings } from './path-settings.type';
 
 interface GameSettings extends
   OnlineNoticeSettings,
@@ -23,6 +24,7 @@ interface GameSettings extends
   AudioSettings,
   DialogSettings,
   HudSettings,
+  PathSettings,
   ControlSettings,
   DeveloperSettings {}
 

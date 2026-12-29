@@ -210,5 +210,12 @@
   "screen.store.updates": "bijwerken, nieuwe versie, verouderd, vernieuwen, update new version outdated",
   "bug-fix": "bug, fout, oplossen, herstellen, bug fix {origin} {id}",
   "setting.miscBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, spelgedrag, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, spelgedrag, speedrun, game changing fixes all bundle",
+  "setting.pathOnClick": "weg, pad, route, gids, lint van licht, klik, tracker, check, path way route guide light ribbon band click tracker check",
+  "setting.pathLook": "weg, pad, route, gids, lint van licht, uiterlijk, pixels, zacht licht, path way route guide light ribbon band pixels soft light look",
+  "setting.pathColour": "weg, pad, route, gids, lint van licht, kleur, goud, groen, blauw, violet, path way route guide light ribbon band colour color gold green blue violet",
+  "setting.pathStrength": "weg, pad, route, gids, lint van licht, sterkte, helder, zwak, path way route guide light ribbon band strength bright faint",
+  "setting.pathMoves": "weg, pad, route, gids, lint van licht, beweging, stil, animatie, path way route guide light ribbon band moving still motion animation",
+  "setting.pathHidden": "weg, pad, route, gids, lint van licht, verborgen, geheim, muur, bom, rots, path way route guide light ribbon band hidden secret bomb wall rock",
+  "setting.pathScreens": "weg, pad, route, gids, lint van licht, schermen, aantal, afstand, path way route guide light ribbon band screens count distance"
 }

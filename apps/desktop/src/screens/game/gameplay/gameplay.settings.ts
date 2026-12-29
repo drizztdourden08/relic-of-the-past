@@ -12,6 +12,27 @@ const runKeywords = 'run timer speedrun clock splits real time game time';
 const asMinutes = (seconds: number): string => (seconds >= 60 ? `${Math.floor(seconds / 60)}m` : `${seconds}s`);
 const asCount = (value: number): string => String(value);
 const asSeconds = (value: number): string => `${value}s`;
+const asPercent = (value: number): string => `${value}%`;
+
+const pathKeywords = 'path way route guide light ribbon band';
+
+const pathLooks = [
+  { value: 'pixels', label: msg('path:look.pixels') },
+  { value: 'soft', label: msg('path:look.soft') },
+];
+
+const pathColours = [
+  { value: 'gold', label: msg('path:colour.gold') },
+  { value: 'green', label: msg('path:colour.green') },
+  { value: 'blue', label: msg('path:colour.blue') },
+  { value: 'violet', label: msg('path:colour.violet') },
+  { value: 'hud', label: msg('path:colour.hud') },
+];
+
+const pathHiddens = [
+  { value: 'say', label: msg('path:hidden.say') },
+  { value: 'show', label: msg('path:hidden.show') },
+];
 
 const sections: SectionDef[] = [
   {
@@ -64,6 +85,19 @@ const sections: SectionDef[] = [
       { key: 'quietRupees', label: msg('settings-gameplay:quiet-rupees.label'), description: msg('settings-gameplay:quiet-rupees.description'), keywords: 'quiet rupees message received randomizer archipelago online hold up' },
       { key: 'quietBombs', label: msg('settings-gameplay:quiet-bombs.label'), description: msg('settings-gameplay:quiet-bombs.description'), keywords: 'quiet bombs message received randomizer archipelago online hold up' },
       { key: 'quietArrows', label: msg('settings-gameplay:quiet-arrows.label'), description: msg('settings-gameplay:quiet-arrows.description'), keywords: 'quiet arrows message received randomizer archipelago online hold up' },
+    ],
+  },
+  {
+    id: 'path',
+    title: msg('path:section.title'),
+    items: [
+      { key: 'pathOnClick', label: msg('path:on-click.label'), description: msg('path:on-click.description'), keywords: `${pathKeywords} click tracker check` },
+      { key: 'pathLook', label: msg('path:look.label'), description: msg('path:look.description'), keywords: `${pathKeywords} pixels soft light look`, control: { kind: 'choice', options: pathLooks } },
+      { key: 'pathColour', label: msg('path:colour.label'), description: msg('path:colour.description'), keywords: `${pathKeywords} colour color gold green blue violet`, control: { kind: 'choice', options: pathColours } },
+      { key: 'pathStrength', label: msg('path:strength.label'), description: msg('path:strength.description'), keywords: `${pathKeywords} strength bright faint`, control: { kind: 'range', min: 30, max: 130, step: 10, format: asPercent } },
+      { key: 'pathMoves', label: msg('path:moves.label'), description: msg('path:moves.description'), keywords: `${pathKeywords} moving still motion animation` },
+      { key: 'pathHidden', label: msg('path:hidden.label'), description: msg('path:hidden.description'), keywords: `${pathKeywords} hidden secret bomb wall rock`, control: { kind: 'choice', options: pathHiddens } },
+      { key: 'pathScreens', label: msg('path:screens.label'), description: msg('path:screens.description'), keywords: `${pathKeywords} screens count distance` },
     ],
   },
   {

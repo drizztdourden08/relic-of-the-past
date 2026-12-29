@@ -16,7 +16,7 @@ const AllowEditor = ({ values, change }: RaceEditorProps) => {
   return (
     <Stack gap="md">
       {ALLOW_KEYS.map((key) => (
-        <Toggle key={key} checked={allow[key]} onChange={(on) => setAllow(key, on)} label={t(`race:allow.${key}`)} description={t(`race:allow.${key}.description`)} />
+        <Toggle key={key} checked={allow[key] === true} onChange={(on) => setAllow(key, on)} label={t(`race:allow.${key}`)} description={t(`race:allow.${key}.description`)} />
       ))}
     </Stack>
   );

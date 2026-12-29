@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, RunContext } from '@rotp/game-data';
 
 type ViewMode = 'compact' | 'detailed' | 'visual';
@@ -17,7 +17,17 @@ interface TrackerPanels {
   tags: boolean;
 }
 
+interface TrackerPath {
+  target: string | null;
+  onAsk: (checkId: string, isOpen: boolean) => void;
+}
+
+type PathPress = Pick<HTMLAttributes<HTMLElement>, 'role' | 'tabIndex' | 'aria-pressed' | 'onClick' | 'onKeyDown'> & {
+  'data-path'?: 'shown' | 'offered';
+};
+
 interface ChecksTrackerProps {
+  path?: TrackerPath;
   stats: TrackerStats;
   filter: FilterState;
   onFilterChange: (filter: FilterState) => void;
@@ -69,6 +79,7 @@ interface TrackerLogicTogglesProps {
 }
 
 interface CheckCardProps {
+  path?: TrackerPath;
   check: CheckRecord;
   status: CheckStatus;
   item?: ItemId;
@@ -98,6 +109,7 @@ interface CheckRow {
 }
 
 interface CheckRowViewProps {
+  path?: TrackerPath;
   row: CheckRow;
   columns: number;
   statuses: ReadonlyMap<string, CheckStatus>;
@@ -120,6 +132,7 @@ interface SwapBadgeProps {
 }
 
 interface TrackerCheckRowProps {
+  path?: TrackerPath;
   check: CheckRecord;
   status: CheckStatus;
   detailed?: boolean;
@@ -160,6 +173,7 @@ interface FilterControlsProps {
 }
 
 interface TrackerGroupTreeProps {
+  path?: TrackerPath;
   node: GroupNode;
   statuses: ReadonlyMap<string, CheckStatus>;
   eventStatus?: ReadonlyMap<string, boolean>;
@@ -195,6 +209,7 @@ interface TrackerSummaryProps {
 
 export type {
   CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
-  FilterSearchProps, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PlaceNameProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
-  TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, ViewMode,
+  FilterSearchProps, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PathPress, PlaceNameProps, StatusKey,
+  SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
+  TrackerLogicTogglesProps, TrackerPanels, TrackerPath, TrackerShape, TrackerSummaryProps, ViewMode,
 };

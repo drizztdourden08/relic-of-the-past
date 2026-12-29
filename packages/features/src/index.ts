@@ -35,6 +35,8 @@ export type { ControlSchemeId, RemapResult } from './scheme/remap.type';
 export type { OffscreenEnemyMode } from './settings/aspect-settings.type';
 export type { CutContentSettings } from './settings/cut-content-settings.type';
 export type { HapticSettings } from './settings/haptic-settings.type';
+export { PATH_DEFAULTS } from './settings/path-settings.constants';
+export type { PathColour, PathHidden, PathLook, PathSettings } from './settings/path-settings.type';
 export type {
   DynamicStick, FixedStick, MovementType, OrientationLayout, SnapCell, TouchButton, TouchButtonForm,
   TouchControlsSettings, TouchDpad, TouchEmit, TouchGroup, TouchMovements, TouchOrientation, TouchPoint,

@@ -7,6 +7,7 @@ import type { DialogSpeedStop } from '@rotp/game-data';
 import { TURBO_SPEEDS, WALK_SPEEDS, formatTurboSpeed, turboSpeedAt, turboSpeedIndex } from '@rotp/game-core';
 import { IndexSliderRow, stopSliderRow } from '../IndexSliderRow';
 import { KeyedControlRow } from '../KeyedControlRow';
+import { PathLookControl } from '../PathLookControl';
 import { DialogHoldRow } from './DialogHoldRow';
 import { formatDialogSpeed } from './format-dialog-speed';
 import { formatWalkSpeed } from './format-walk-speed';
@@ -19,6 +20,8 @@ const formatSeconds = (value: number): string => `${value}s`;
 const renderGameplayControl = (key: string, ctx: ControlContext): ReactNode | null => {
   const { settings, onChange, disabled } = ctx;
   switch (key) {
+    case 'pathLook':
+      return createElement(PathLookControl, { settings, onChange, disabled });
     case 'turboSpeed':
       return createElement(IndexSliderRow, {
         settingKey: key,

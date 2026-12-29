@@ -1,0 +1,56 @@
+/* @layer bridge-wasm @kind types */
+type RibbonLook = 'pixels' | 'soft';
+
+type RibbonColour = 'gold' | 'green' | 'blue' | 'violet';
+
+type RibbonRgb = readonly [red: number, green: number, blue: number];
+
+interface RibbonPoint {
+  x: number;
+  y: number;
+}
+
+interface RibbonWhirl extends RibbonPoint {
+  isQuiet: boolean;
+}
+
+interface RibbonMesh {
+  vertices: Float32Array;
+  indices: Uint16Array;
+  total: number;
+  along: (point: RibbonPoint) => number;
+  beside: (point: RibbonPoint) => number;
+}
+
+interface RibbonWay {
+  mesh: RibbonMesh;
+  from: number;
+  grown: number;
+  fade: number;
+}
+
+interface RibbonCover {
+  side: number;
+  origin: RibbonPoint;
+  bytes: Uint8Array;
+}
+
+interface RibbonFrame {
+  view: { left: number; top: number; width: number; height: number };
+  ways: readonly RibbonWay[];
+  seconds: number;
+  colours: readonly [deep: RibbonRgb, pale: RibbonRgb];
+  strength: number;
+  light: number;
+  moves: boolean;
+}
+
+interface RibbonRenderer {
+  setCover: (cover: RibbonCover | null) => void;
+  draw: (frame: RibbonFrame) => void;
+  dispose: () => void;
+}
+
+export type {
+  RibbonColour, RibbonCover, RibbonFrame, RibbonLook, RibbonMesh, RibbonPoint, RibbonRenderer, RibbonRgb, RibbonWay, RibbonWhirl,
+};

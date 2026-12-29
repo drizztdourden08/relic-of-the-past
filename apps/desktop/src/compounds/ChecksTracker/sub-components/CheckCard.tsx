@@ -5,6 +5,7 @@ import { checkName } from '@app/game/record-text';
 import { readTextIn } from '@app/shell/text-bridge';
 import { cardSpriteOf } from '../behavior/card-sprite';
 import { displayItemOf } from '../behavior/display-item';
+import { pathPress } from '../behavior/path-press';
 import type { CheckCardProps } from '../ChecksTracker.type';
 import { CardSpritePlaceholder } from './CardSpritePlaceholder';
 import { LeftOpenPill } from './LeftOpenPill';
@@ -13,7 +14,7 @@ import { PlaceName } from './PlaceName';
 import { SwapBadge } from './SwapBadge';
 import './CheckCard.css';
 
-const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt }: CheckCardProps) => {
+const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt, path }: CheckCardProps) => {
   const t = useT();
   const isEvent = check.kind === 'event';
   const text = useText();
@@ -22,7 +23,7 @@ const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt }: 
   const sprite = cardSpriteOf(isEvent, shownId);
 
   return (
-    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={place}>
+    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={place} {...pathPress(path, check, status)}>
       {sprite
         ? <Image className="tracker-card__sprite" src={sprite} alt={name ?? ''} draggable={false} fallback={<CardSpritePlaceholder />} />
         : <CardSpritePlaceholder />}
