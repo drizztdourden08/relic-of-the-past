@@ -2879,6 +2879,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'compounds:tracker.logic.small-keys-title': Record<never, never>;
     'compounds:tracker.panels.flat': Record<never, never>;
     'compounds:tracker.panels.remove': { name: string | number };
+    'compounds:tracker.place.count': { done: string | number; total: string | number };
     'compounds:tracker.search.active': { count: number };
     'compounds:tracker.search.filters': Record<never, never>;
     'compounds:tracker.search.label': Record<never, never>;
@@ -11343,6 +11344,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'stream-views:timing.in-step': Record<never, never>;
     'stream-views:timing.fastest': Record<never, never>;
     'stream-views:timing.note': Record<never, never>;
+    'stream-views:priority.switch': Record<never, never>;
+    'stream-views:priority.note': Record<never, never>;
     'stream-views:pages-open': { count: number };
     'stream-views:from.this-computer': Record<never, never>;
     'stream-views:from.network': Record<never, never>;
