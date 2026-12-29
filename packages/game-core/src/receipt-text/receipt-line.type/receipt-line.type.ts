@@ -20,6 +20,10 @@ interface SpeechReceiptLine {
   readonly style?: SpeechStyle;
 }
 
-type ReceiptLine = PlainReceiptLine | ChoiceReceiptLine | PageReceiptLine | SpeechReceiptLine;
+interface RowsReceiptLine {
+  readonly rows: readonly [PlainReceiptLine, PlainReceiptLine, PlainReceiptLine];
+}
 
-export type { ChoiceReceiptLine, PageReceiptLine, PlainReceiptLine, ReceiptLine, SpeechReceiptLine, SpeechStyle };
+type ReceiptLine = PlainReceiptLine | ChoiceReceiptLine | PageReceiptLine | RowsReceiptLine | SpeechReceiptLine;
+
+export type { ChoiceReceiptLine, PageReceiptLine, PlainReceiptLine, ReceiptLine, RowsReceiptLine, SpeechReceiptLine, SpeechStyle };

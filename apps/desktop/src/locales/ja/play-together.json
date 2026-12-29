@@ -1,0 +1,14 @@
+{
+  "title": "いっしょに遊ぶ",
+  "note": "自分のゲームの中にほかの人が見えます。何を共有するかはホストが決めます。",
+  "game-of": "{name}のゲーム",
+  "players": "プレイヤー",
+  "share.label": "共有するもの",
+  "share.everything": "すべて",
+  "share.items": "アイテム",
+  "share.see": "なし",
+  "share.everything.description": "アイテム、ハート、カギ、扉、物語、ルピーが全員のものになります。",
+  "share.items.description": "アイテムとハートが全員のものになります。扉はそれぞれが開けます。",
+  "share.see.description": "おたがいが見えるだけです。",
+  "other-world": "ほかの人とアイテムの配置がちがいます。全員が同じシードで遊んでください。"
+}

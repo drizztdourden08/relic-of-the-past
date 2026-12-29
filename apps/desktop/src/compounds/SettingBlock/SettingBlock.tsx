@@ -12,7 +12,8 @@ const SettingBlock = (props: SettingBlockProps) => {
   const { block, setting, presets, onChange } = props;
   const t = useT();
   const text = useText();
-  const { label, help, common, places } = block;
+  const { label, help, places } = block;
+  const common = block.commonIdle?.(setting) === true ? undefined : block.common;
   const problem = block.problem?.(setting) ?? null;
 
   return (

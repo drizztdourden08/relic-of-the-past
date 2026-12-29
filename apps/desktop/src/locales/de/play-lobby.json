@@ -1,0 +1,15 @@
+{
+  "title": "Lobby",
+  "way.open": "Lobby erstellen",
+  "way.join": "Mit einem Code beitreten",
+  "status.connecting": "Verbindung wird aufgebaut",
+  "status.joined": "Verbunden. Gib den anderen diesen Code.",
+  "status.reconnecting": "Die Verbindung ist weg. Neuer Versuch.",
+  "leave": "Lobby verlassen",
+  "name-taken": "Ein anderer in dieser Lobby hat diesen Namen.",
+  "open-refused": "Dieser Server öffnet dir keine Lobby.",
+  "join": "Mitspielen",
+  "game-first": "Starte zuerst dein Spiel. Dann kannst du hier mit den anderen spielen.",
+  "locked": "Das Spiel läuft und nimmt gerade niemanden auf. Versuch es später.",
+  "unsupported": "Dieser Server kann dieses Spiel noch nicht."
+}
