@@ -7,5 +7,10 @@
   "art/majora/frame-white": { "w": 32, "h": 32, "ext": "png" },
   "art/majora/frame-blue": { "w": 32, "h": 32, "ext": "png" },
   "art/majora/frame-red": { "w": 32, "h": 32, "ext": "png" },
-  "art/majora/magic-frame": { "w": 22, "h": 22, "edges": [10, 10, 10, 10], "ext": "png" }
+  "art/majora/magic-frame": { "w": 22, "h": 22, "edges": [10, 10, 10, 10], "ext": "png" },
+  "art/modern/heart": { "w": 48, "h": 48 },
+  "art/modern/heart-empty": { "w": 48, "h": 48 },
+  "art/modern/shell-clear": { "w": 48, "h": 48 },
+  "art/modern/shell-silver": { "w": 48, "h": 48 },
+  "art/modern/shell-gold": { "w": 48, "h": 48 }
 }
