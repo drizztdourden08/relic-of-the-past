@@ -67,6 +67,8 @@ bool GbaAlttp_TeleportArrivalHoldsPlayer(void);
 bool GbaAlttp_TeleportLandingSnap(void);
 bool GbaAlttp_TeleportWalkTarget(uint8 *target);
 void GbaAlttp_TeleportArrivalDone(void);
+/* The sound of shutter |door|: |sound|, or none for one in a part of a palace room out of sight. */
+uint8 GbaAlttp_ShutterSound(int door, uint8 sound);
 /* The side chambers of the entrance corridor (gba_side_chambers.c): how far the current room's side
    doors stand in from its edge, the page step of a player in a side doorway, the camera behind such
    a door, and the chest table of a room. Outside this dungeon each leaves the engine's value. */

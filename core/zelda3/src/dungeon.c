@@ -5335,14 +5335,14 @@ void OperateShutterDoors() {  // 81d38f
       if (dung_door_opened_incl_adjacent & mask)
         continue;
       if (door_animation_step_indicator == 8) {
-        sound_effect_2 = 21;
+        sound_effect_2 = GbaAlttp_ShutterSound(j, 21);
         dung_door_opened_incl_adjacent ^= mask;
       }
     } else {
       if (!(dung_door_opened_incl_adjacent & mask))
         continue;
       if (door_animation_step_indicator == 8) {
-        sound_effect_2 = 22;
+        sound_effect_2 = GbaAlttp_ShutterSound(j, 22);
         dung_door_opened_incl_adjacent ^= mask;
       }
     }
