@@ -11,4 +11,6 @@ const ORIGINAL_QUIRK_BITS: Record<(typeof ORIGINAL_QUIRK_KEYS)[number], number> 
   jaBombRecoil: 64,
 };
 
-export { ORIGINAL_QUIRK_BITS };
+const OPPOSITE_DIRECTIONS_BIT = 128;
+
+export { OPPOSITE_DIRECTIONS_BIT, ORIGINAL_QUIRK_BITS };

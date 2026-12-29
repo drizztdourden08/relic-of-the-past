@@ -14,14 +14,16 @@ const searchEntries: SearchEntrySeed[] = [
   { label: msg('data-manager:settings-search.cheat-bindings.label'), keywords: ['cheat', 'hotkey', 'noclip'], anchor: 'bindings', description: msg('data-manager:settings-search.cheat-bindings.description') },
   { label: msg('data-manager:settings-search.controllers.label'), keywords: ['gamepad', 'device', 'controller', 'rescan', 'preset', 'adapter'], anchor: 'devices', description: msg('data-manager:settings-search.controllers.description') },
   { label: msg('profiles:controls.background.unfocused.label'), keywords: ['background', 'unfocused', 'focus', 'window', 'controller', 'gamepad', 'alt tab'], anchor: 'bindings', description: msg('profiles:controls.background.unfocused.description') },
+  { label: msg('profiles:controls.directions.opposite.label'), keywords: ['left', 'right', 'up', 'down', 'together', 'opposite', 'directions', 'glitch'], anchor: 'oppositeDirections', params: { controls: 'directions' }, description: msg('profiles:controls.directions.opposite.description') },
 ];
 
 const ControlsPage = (props: PageProps) => {
-  const { profile } = props;
+  const { profile, params } = props;
   const { settings, patch } = useSettings<AppSettings>();
   const { active } = useProfiles();
   const profileId = active?.id ?? profile?.id ?? '';
-  return <ControlsSettings settings={settings} onChange={patch} profileId={profileId} />;
+  const tab = typeof params.controls === 'string' ? params.controls : undefined;
+  return <ControlsSettings key={tab} settings={settings} onChange={patch} profileId={profileId} initialTab={tab} />;
 };
 
 export default ControlsPage;

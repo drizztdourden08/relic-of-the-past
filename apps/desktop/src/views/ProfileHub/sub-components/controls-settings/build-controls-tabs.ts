@@ -7,6 +7,7 @@ import { assignmentLabel } from './assignment-label';
 import { backgroundInputTab } from './background-input-tab';
 import { cheatActionDefs } from './cheat-action-defs';
 import { clashName } from './clash-name';
+import { directionsTab } from './directions-tab';
 import { markClashingActions } from './mark-clashing-actions';
 import { slotRowLabel } from './slot-row-label';
 import { shortcutActionDefs } from './shortcut-action-defs';
@@ -38,7 +39,8 @@ const modernTab = (args: BuildControlsTabsArgs, disabledReason: string | null): 
 };
 
 const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef[] => {
-  const { scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, clashes, onChange, cheatsOffMessage, t, text } = args;
+  const { settings, scheme, experimental, touch, mobile, clashes, onChange, cheatsOffMessage, t, text } = args;
+  const { cheatsEnabled, hapticsEnabled, inputWhileUnfocused } = settings;
   return [
     {
       id: 'controls',
@@ -76,6 +78,7 @@ const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef
       haptics: { enabled: hapticsEnabled, onChange: (enabled) => onChange({ hapticsEnabled: enabled }) },
     },
     ...(mobile ? [touchTab({ touch, onChange }, t)] : [backgroundInputTab({ inputWhileUnfocused, onChange }, t)]),
+    directionsTab({ settings, onChange }, t),
   ];
 };
 
