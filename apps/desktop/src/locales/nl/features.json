@@ -103,6 +103,8 @@
   "feature.coloredRupees.message": "Toont rupees die in de wereld liggen als gewone gekleurde edelstenen, een kleur per waarde, in plaats van het plaatje met het bedrag ernaast. Verandert alleen hoe ze eruitzien, nooit wat je krijgt. Standaard aan; niet in het originele spel, dus zet uit voor vanilla-pariteit.",
   "feature.itemSheen.label": "Itemglans",
   "feature.itemSheen.message": "Laat items in de wereld elke seconde of zo het licht vangen, zodat een item op de grond opvalt tegen de omgeving. Puur een visueel effect. Niet in het originele spel, dus laat uit voor vanilla-pariteit.",
+  "feature.mapMemory.label": "Kaartgeheugen",
+  "feature.mapMemory.message": "Onthoudt waar je buiten bent geweest en wat een kamer je heeft laten zien, zoals een kist die verscheen of een vloer die brak, zodat de kaarten van de HUD het kunnen tekenen. Uitgeschakeld zijn die kaarten niet beschikbaar. Niet in het originele spel, dus laat dit uit voor het originele gedrag.",
   "feature.showMaxItemsInYellow.label": "Maximale items geel tonen",
   "feature.showMaxItemsInYellow.message": "Toont itemaantallen in geel als je het maximum van dat item hebt. Verandert alleen de HUD-kleur en niet de gameplay.",
   "feature.autoSkipDialog.label": "Dialoog automatisch overslaan",

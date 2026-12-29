@@ -117,6 +117,10 @@ enum {
 // throws if it ever grows past this floor, so the two ranges can never collide.
 enum {
   kFeatures2_HandAuthoredFloor  = 1u << 24,
+  // Which outdoor screens were walked on and what a room has shown, kept for the maps the host draws
+  // (core/game-hooks/map_memory.c). Only writes bytes the game never uses. The bits around it are in
+  // ja_graphics.h and language_screens.h.
+  kFeatures2_MapMemory          = 1u << 16,
   kFeatures2_WidescreenPlayArea = 1u << 24,
   kFeatures2_WidescreenIdleAI   = 1u << 25,
   // The host draws the title screen itself and the native one is kept off the picture

@@ -103,6 +103,8 @@
   "feature.coloredRupees.message": "ワールドにあるルピーを、金額が横に書かれた絵の代わりに、金額ごとに色の違う宝石として表示します。見た目だけが変わり、手に入るものは変わりません。初期設定でオンです。オリジナルにはないため、バニラ同等にはオフにしてください。",
   "feature.itemSheen.label": "アイテムの輝き",
   "feature.itemSheen.message": "ワールドにあるアイテムが1秒ごとくらいに光を反射して、床の上のアイテムが風景から目立つようにします。見た目だけの効果です。オリジナルにはないため、バニラ同等にはオフにしてください。",
+  "feature.mapMemory.label": "マップの記憶",
+  "feature.mapMemory.message": "地上で訪れた場所と、現れた宝箱や崩れた床など部屋で見たものを記憶し、HUDのマップに描けるようにします。オフにすると、これらのマップは使えません。元のゲームにはない機能なので、元の動作にしたい場合はオフにしてください。",
   "feature.showMaxItemsInYellow.label": "最大所持を黄色で表示",
   "feature.showMaxItemsInYellow.message": "アイテムを最大数持っているとき、数を黄色で表示します。ステータス表示の色が変わるだけで、ゲームプレイには影響しません。",
   "feature.autoSkipDialog.label": "会話を自動スキップ",

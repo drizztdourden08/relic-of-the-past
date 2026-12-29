@@ -103,6 +103,8 @@
   "feature.coloredRupees.message": "Zeigt Rubine in der Welt als schlichte farbige Edelsteine, eine Farbe je Wert, statt als Bild mit daneben geschriebenem Betrag. Ändert nur das Aussehen, nie, was du bekommst. Standardmäßig an; nicht im Originalspiel, daher für Original-Parität ausschalten.",
   "feature.itemSheen.label": "Gegenstandsglanz",
   "feature.itemSheen.message": "Lässt Gegenstände in der Welt etwa jede Sekunde das Licht einfangen, damit ein Fundstück am Boden sich von der Kulisse abhebt. Rein ein visueller Effekt. Nicht im Originalspiel; für Original-Parität aus lassen.",
+  "feature.mapMemory.label": "Kartengedächtnis",
+  "feature.mapMemory.message": "Merkt sich, wo du draußen warst und was ein Raum dir gezeigt hat, etwa eine erschienene Truhe oder einen eingebrochenen Boden, damit die Karten des HUD es zeichnen können. Ausgeschaltet gibt es diese Karten nicht. Nicht im Originalspiel, also für das Originalverhalten ausgeschaltet lassen.",
   "feature.showMaxItemsInYellow.label": "Maximale Vorräte gelb zeigen",
   "feature.showMaxItemsInYellow.message": "Zeigt Gegenstandszahlen gelb, wenn du das Maximum dieses Gegenstands hast. Ändert nur die HUD-Farbe, nicht das Gameplay.",
   "feature.autoSkipDialog.label": "Dialog automatisch überspringen",

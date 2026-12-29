@@ -75,6 +75,7 @@
     "@rotp/msu": "workspace:*",
     "@rotp/navigation": "workspace:*",
     "@rotp/packs": "workspace:*",
+    "@rotp/play-together": "workspace:*",
     "@rotp/randomizer": "workspace:*",
     "@rotp/roms": "workspace:*",
     "@rotp/run-record": "workspace:*",

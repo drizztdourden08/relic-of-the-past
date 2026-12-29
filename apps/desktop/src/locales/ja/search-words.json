@@ -138,6 +138,7 @@
   "setting.hudMagicMode": "魔法, 魔力, まほう, 魔力メーター, ゲージ, 画面表示, UI, Magic Meter, magic meter style bar accurate",
   "setting.hudCountLayout": "数, カウンター, 配置, 位置, ばくだん, や, カギ, 画面表示, ゲージ, UI, ルピー, お金, Counter Layout, counter layout position center original rupee bomb arrow key",
   "setting.hudCountdownStyle": "タイマー, 時間, 残り時間, カウントダウン, 巨大ばくだん, 穴掘り, 画面表示, ゲージ, UI, Countdown Timer, countdown timer pie pixel smooth digging super bomb",
+  "setting.mapMemory": "マップ 記憶 ミニマップ ダンジョンマップ 訪れた場所 秘密",
   "setting.dialogBox": "拡張, オリジナル, スタイル, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, Box, dialog box message text overlay enhanced original",
   "setting.dialogBoxFit": "幅, 合わせる, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, 大きさ, サイズ, 大きい, 小さい, 拡大, Size, dialog box frame fit full message width shrink size",
   "setting.dialogButtonPrompts": "ボタン表示, 操作ガイド, ヒント, 説明, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, Button Prompts, dialog box button prompts controls hints legend guide",

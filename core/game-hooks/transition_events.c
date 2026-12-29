@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "map_memory.h"
 #include "run_clock.h"
 #include "sprite_art_slots.h"
 
@@ -96,6 +97,8 @@ void GameHook_ModuleFrameEnd(void) {
   GameHook_EventWatchFrameEnd();
   // The pyramid hole modes (story_events.c), under their own word-5 field.
   GameHook_StoryGatesFrameEnd();
+  // What the player has been shown so far, for the host's maps (map_memory.c), under its own gate.
+  MapMemory_FrameEnd();
 
   // Off by default: makes zero host-calls, same contract as haptics.
   if (!(enhanced_features0 & kFeatures0_DeveloperTools))

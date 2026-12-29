@@ -6,6 +6,7 @@
 #include "misc.h"
 #include "features.h"
 #include "gba_alttp.h"
+#include "other_players.h"
 
 static const int8 kPlayerOam_StairsOffsY[] = {
   0, -2, -3, 0, -2, -3, 0, 0, 0, 0, 0, 0, 0, -2, -3, 0,
@@ -1179,6 +1180,7 @@ continue_after_set:
   // Runs after the hide block above so it sees this frame's final hidden state (the y == 0xf0 skip
   // inside it must not touch, or un-hide, an entry the hide block just hid).
   LinkOam_CarryWideHighX();
+  GameHook_PlayerDrawn(xcoord);  // for the games of other players (other_players_pose.c)
 
   if (submodule_index == 18 || submodule_index == 19)
     link_y_coord = y_coord_backup;

@@ -103,6 +103,8 @@
   "feature.coloredRupees.message": "Affiche les rubis posés dans le monde comme de simples gemmes colorées, une couleur par valeur, au lieu de l'image avec le montant écrit à côté. Ne change que l'apparence, jamais ce que vous obtenez. Activé par défaut ; absent du jeu d'origine, donc désactivez-le pour la parité vanilla.",
   "feature.itemSheen.label": "Reflet des objets",
   "feature.itemSheen.message": "Fait accrocher la lumière aux objets posés dans le monde environ chaque seconde, pour qu'un objet au sol se distingue du décor. Un pur effet visuel. Absent du jeu d'origine : laissez désactivé pour la parité vanilla.",
+  "feature.mapMemory.label": "Mémoire de la carte",
+  "feature.mapMemory.message": "Retient où vous êtes allé dehors et ce qu'une salle vous a montré, comme un coffre apparu ou un sol brisé, pour que les cartes du HUD puissent le dessiner. Désactivé, ces cartes ne sont pas disponibles. Absent du jeu d'origine, à laisser désactivé pour rester fidèle à l'original.",
   "feature.showMaxItemsInYellow.label": "Indiquer les ressources au maximum",
   "feature.showMaxItemsInYellow.message": "Affiche en jaune les quantités d'objets quand vous avez le maximum. Ne change que la couleur du HUD, sans effet sur le gameplay.",
   "feature.autoSkipDialog.label": "Passer les dialogues auto",
