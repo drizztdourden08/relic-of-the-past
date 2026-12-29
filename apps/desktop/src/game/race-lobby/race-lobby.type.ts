@@ -38,6 +38,7 @@ interface ToldReports {
   ended: boolean;
   paused: boolean;
   done: number;
+  sentAt: number;
 }
 
 interface Reporting {
