@@ -8,6 +8,7 @@
 #include "assets.h"
 #include "audio.h"
 #include "game_hooks.h"
+#include "other_players.h"
 
 // ---------------------------------------------------------------------------
 // HUD tile value arrays for per-component hiding.
@@ -519,6 +520,7 @@ void NMI_ReadJoypads(uint16 joypad_input) {  // 8083d1
 }
 
 void NMI_DoUpdates() {  // 8089e0
+  GameHook_PlayerUploaded(!nmi_disable_core_updates);
   if (!nmi_disable_core_updates) {
     memcpy(&g_zenv.vram[0x4100], &kLinkGraphics[dma_source_addr_0 - 0x8000], 0x40);
     memcpy(&g_zenv.vram[0x4120], &kLinkGraphics[dma_source_addr_1 - 0x8000], 0x40);

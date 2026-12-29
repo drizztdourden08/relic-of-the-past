@@ -771,6 +771,9 @@ void PlayerSprite_Restore(bool push_live);
 // True while a custom sheet is applied.
 bool PlayerSprite_HasCustom(void);
 
+// The game's own player tiles, also while a custom sheet stands in their place.
+const uint8 *PlayerSprite_StockTiles(void);
+
 // Reload gear palettes so the player's banked colors are rebuilt for the current armor and gloves.
 void PlayerSprite_RefreshPalette(void);
 

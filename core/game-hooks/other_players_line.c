@@ -1,0 +1,82 @@
+/* @layer core-game-hooks @kind native */
+// One line of the other players' pixels, written into the sprite line the PPU is building.
+//
+// They follow the PPU's own rule: a pixel lands where no earlier sprite has one, and its entry carries the
+// same priority and layer type as an OAM entry's would, so backgrounds, windows and color math treat it as
+// one. Only the color is kept elsewhere. A sprite pixel's entry has no room for more palettes, so the color
+// itself goes into a second line, which the PPU looks at only on a line where another player was drawn.
+// They stand outside the hardware's count of sprites per line, so nobody's visit makes an enemy flicker.
+#include "game_hooks_internal.h"
+#include "other_players.h"
+
+enum {
+  kMaxSprites = kOtherPlayers_Max * kPose_Entries,
+  kMaxRanges = 3,
+  kOwnColor = 0x8000,
+};
+
+bool g_other_players_in_frame, g_other_players_on_line;
+uint16 g_other_players_color[kPpuXPixels];
+
+static OtherSprite s_sprites[kMaxSprites];
+static OtherRange s_ranges[kMaxRanges];
+static int s_sprite_count, s_range_count;
+
+void OtherLine_Begin(void) {
+  s_sprite_count = s_range_count = 0;
+  g_other_players_in_frame = g_other_players_on_line = false;
+}
+
+int OtherLine_Count(void) { return s_sprite_count; }
+
+OtherSprite *OtherLine_Add(void) {
+  return s_sprite_count < kMaxSprites ? &s_sprites[s_sprite_count++] : NULL;
+}
+
+void OtherLine_Range(int at, int from, int to) {
+  if (from == to || s_range_count == kMaxRanges) return;
+  s_ranges[s_range_count++] = (OtherRange){at, from, to};
+  g_other_players_in_frame = true;
+}
+
+static void StartLine(void) {
+  if (g_other_players_on_line) return;
+  g_other_players_on_line = true;
+  memset(g_other_players_color, 0, sizeof(g_other_players_color));
+}
+
+static void DrawSprite(Ppu *ppu, const OtherSprite *sprite, int row, int x) {
+  if (sprite->flip_y) row = sprite->size - 1 - row;
+  for (int col = 0; col < sprite->size; col += 8) {
+    int used = sprite->flip_x ? sprite->size - 1 - col : col;
+    const uint16 *tile = sprite->cells[(row >> 3) * 2 + (used >> 3)] + (row & 7);
+    const uint32 plane = tile[0] | (uint32)tile[8] << 16;
+    int from = x + col + kPpuExtraLeftRight;
+    for (int px = IntMax(-from, 0), end = IntMin(kPpuXPixels - from, 8); px < end; px++) {
+      uint32 bits = plane >> (sprite->flip_x ? px : 7 - px);
+      int pixel = (bits & 1) | ((bits >> 7) & 2) | ((bits >> 14) & 4) | ((bits >> 21) & 8);
+      PpuZbufType *dst = &ppu->objBuffer.data[from + px];
+      if (pixel == 0 || (*dst & 0xff) != 0) continue;
+      StartLine();
+      *dst = (PpuZbufType)(sprite->z + pixel);
+      g_other_players_color[from + px] = kOwnColor | sprite->colors[pixel];
+    }
+  }
+}
+
+int GameHook_OtherPlayersLine(Ppu *ppu, int line, int at) {
+  if (at == 0) g_other_players_on_line = false;
+  int own = OtherPlayers_Own().slot;
+  bool fixed = ppu->lockShiftSomeFixed && ppu->oamLockFixed[own];
+  int shift_x = fixed ? 0 : ppu->cameraLockShiftX, shift_y = fixed ? 0 : ppu->cameraLockShiftY;
+  for (int r = 0; r < s_range_count; r++) {
+    if (s_ranges[r].at > at) return s_ranges[r].at;
+    if (s_ranges[r].at < at) continue;
+    for (int i = s_ranges[r].from; i < s_ranges[r].to; i++) {
+      const OtherSprite *sprite = &s_sprites[i];
+      int row = line - sprite->y - shift_y;
+      if (row >= 0 && row < sprite->size) DrawSprite(ppu, sprite, row, sprite->x + shift_x);
+    }
+  }
+  return 0;
+}

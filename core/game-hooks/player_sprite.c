@@ -13,17 +13,15 @@
 //
 // The stock gfx is snapshotted on first apply so a sheet can be swapped or removed without rebooting.
 #include "game_hooks_internal.h"
+#include "zspr.h"
 #include <stdlib.h>
 #include "src/load_gfx.h"
 
 enum {
-  kSheetBytes = 0x7000,   // 4bpp player tiles
-  kColorsPerOutfit = 15,  // pixel indices 1-15; index 0 is transparent and has no stored entry
-  kSheetOutfits = 4,      // a ZSPR carries green/blue/red/bunny, but not the electro palette
-  kOutfitBytes = kSheetOutfits * kColorsPerOutfit * 2,
-  kGloveBytes = 4,        // 2 colors x 2 bytes
+  kSheetBytes = kZspr_SheetBytes,
+  kColorsPerOutfit = kZspr_ColorsPerOutfit,
+  kSheetOutfits = kZspr_Outfits,
   kArmorAssetBytes = 150, // the stock armor/gloves asset, 5 outfits x 15 colors
-  kHeaderBytes = 27,
   kBankColors = 16,       // the private bank mirrors one full sprite palette
   kGlovesBankIndex = 13,  // the gloves color lands at 0xFD, i.e. index 13 of the row
 };
@@ -37,9 +35,6 @@ static uint16 g_sheet_gloves[2];
 static bool g_have_sheet_palette;
 // Which outfit the game last loaded, so a gloves-only update can rebuild the bank without being told again.
 static int g_last_outfit = -1;
-
-static uint32 ReadWord(const uint8 *b) { return b[0] | (b[1] << 8); }
-static uint32 ReadDword(const uint8 *b) { return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24); }
 
 // The asset layout is a fixed contract; refuse instead of memcpy past an asset that changed size.
 static bool AssetsHaveExpectedSize(void) {
@@ -117,6 +112,10 @@ bool PlayerSprite_HasCustom(void) {
   return g_has_custom;
 }
 
+const uint8 *PlayerSprite_StockTiles(void) {
+  return g_have_stock ? g_stock_sheet : kLinkGraphics;
+}
+
 bool PlayerSprite_Apply(const uint8 *data, size_t len, bool push_live) {
   // Single gate point for the whole feature: every hook below (GameHook_PlayerGearPaletteLoaded,
   // GameHook_PlayerGlovesColorUpdated, PlayerSprite_RefreshPalette, PlayerSprite_Restore) only acts
@@ -126,34 +125,17 @@ bool PlayerSprite_Apply(const uint8 *data, size_t len, bool push_live) {
     printf("[PlayerSprite] Blocked: the player sprite override gate is off\n");
     return false;
   }
-  if (data == NULL || len < kHeaderBytes || memcmp(data, "ZSPR", 4) != 0) {
-    printf("[PlayerSprite] Not a ZSPR sheet\n");
-    return false;
-  }
-  uint32 px_off = ReadDword(data + 9), px_len = ReadWord(data + 13);
-  uint32 pal_off = ReadDword(data + 15), pal_len = ReadWord(data + 19);
-  if (px_len != kSheetBytes || (uint64)px_off + px_len > len || (uint64)pal_off + pal_len > len) {
-    printf("[PlayerSprite] Malformed ZSPR header (px=%u+%u pal=%u+%u len=%u)\n",
-           px_off, px_len, pal_off, pal_len, (unsigned)len);
-    return false;
-  }
-  if (!AssetsHaveExpectedSize() || !CaptureStock())
+  ZsprSheet sheet;
+  if (!Zspr_Parse(data, len, &sheet) || !AssetsHaveExpectedSize() || !CaptureStock())
     return false;
 
-  memcpy(kLinkGraphics, data + px_off, kSheetBytes);
+  memcpy(kLinkGraphics, sheet.tiles, kSheetBytes);
   // A sheet may ship pixels only; leave the player on the stock row in that case instead of banking a
   // partial palette.
-  g_have_sheet_palette = false;
-  if (pal_len >= kOutfitBytes) {
-    for (int i = 0; i < kSheetOutfits * kColorsPerOutfit; i++)
-      g_sheet_outfits[i] = (uint16)ReadWord(data + pal_off + i * 2);
-    g_sheet_gloves[0] = kGlovesColor[0];
-    g_sheet_gloves[1] = kGlovesColor[1];
-    if (pal_len >= kOutfitBytes + kGloveBytes) {
-      g_sheet_gloves[0] = (uint16)ReadWord(data + pal_off + kOutfitBytes);
-      g_sheet_gloves[1] = (uint16)ReadWord(data + pal_off + kOutfitBytes + 2);
-    }
-    g_have_sheet_palette = true;
+  g_have_sheet_palette = sheet.has_palette;
+  if (sheet.has_palette) {
+    memcpy(g_sheet_outfits, sheet.outfits, sizeof(g_sheet_outfits));
+    memcpy(g_sheet_gloves, sheet.gloves, sizeof(g_sheet_gloves));
   }
   g_has_custom = true;
 
