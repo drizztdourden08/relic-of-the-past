@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { LogicTrickId } from '../tricks/trick-logic.type';
 import type {
   PlacementSphere as WorldPlacementSphere, PlacementSweep as WorldPlacementSweep,
 } from '@drizztdourden08/brock-randomizer/world';
@@ -62,7 +63,7 @@ interface SnapshotFillFlags {
   dungeonItems: DungeonItemSetting;
   accessibility: AccessibilityMode;
   fourSwordPalace: boolean;
-  tricks: readonly string[] | undefined;
+  tricks: readonly LogicTrickId[] | undefined;
 }
 
 type FillPickers = Pick<FillWorldOptions, 'pickBottle' | 'pickWeapon' | 'pickFiller'>;

@@ -15,7 +15,7 @@ interface RunContext {
   liveItems?: ReadonlyMap<string, ItemId>;
   hidesClosed?: boolean;
   leftOpen?: ReadonlySet<string>;
-  tricks?: ReadonlyMap<string, readonly string[]>;
+  tricks?: ReadonlyMap<string, string>;
   places?: PlaceCounts;
   shownTexts?: (check: CheckRecord, items: readonly ItemId[]) => readonly string[];
 }

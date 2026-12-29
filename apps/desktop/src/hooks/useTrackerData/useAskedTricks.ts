@@ -1,16 +1,19 @@
 /* @layer renderer-lib @kind hook */
 import { useMemo } from 'react';
-import { BIG_KEY_DOORS, DARK_ROOMS_NEED_LIGHT, SMALL_KEY_DOORS, tricksAsked } from '@rotp/randomizer';
+import { useText } from '@drizztdourden08/brock-react';
+import { BIG_KEY_DOORS, DARK_ROOMS_NEED_LIGHT, SMALL_KEY_DOORS, trickNamesLine, tricksAsked } from '@rotp/randomizer';
 import type { LocationKey } from '@rotp/randomizer';
 import type { CheckId, ItemId } from '@rotp/game-data';
+import { readTextIn } from '@app/shell/text-bridge';
 import { NO_TRICKS } from './use-tracker-data.constants';
 import type { AskedTricksInputs } from './use-tracker-data.type';
 
-const useAskedTricks = (inputs: AskedTricksInputs): ReadonlyMap<string, readonly string[]> => {
+const useAskedTricks = (inputs: AskedTricksInputs): ReadonlyMap<string, string> => {
   const { placement, feed, checks, assumed } = inputs;
+  const text = useText();
   return useMemo(() => {
     if (placement?.tricks === undefined || !feed) return NO_TRICKS;
-    return tricksAsked({
+    const asked = tricksAsked({
       placement,
       checks,
       completedChecks: feed.completed as ReadonlySet<CheckId>,
@@ -20,7 +23,8 @@ const useAskedTricks = (inputs: AskedTricksInputs): ReadonlyMap<string, readonly
       bigKeyDoors: assumed.includes(BIG_KEY_DOORS),
       smallKeyDoors: assumed.includes(SMALL_KEY_DOORS),
     });
-  }, [placement, feed, checks, assumed]);
+    return new Map([...asked].map(([id, tricks]) => [id, readTextIn(text, () => trickNamesLine(tricks))]));
+  }, [placement, feed, checks, assumed, text]);
 };
 
 export { useAskedTricks };

@@ -5,10 +5,10 @@ import { TRICK_LOGIC_GROUPS } from './trick-groups.constants';
 import { trickNameText } from './trick-name-text';
 import { trickPreview } from './trick-preview';
 import { trickProblem } from './trick-problem';
-import type { SettingBlock } from '../setting-pattern';
-import type { TrickCommon, TrickFields } from './trick-logic.type';
+import type { FieldValues, SettingBlock, SettingField } from '../setting-pattern';
+import type { TrickLogicGroup } from './trick-logic.type';
 
-const groupFieldsOf = ({ id, tricks }: (typeof TRICK_LOGIC_GROUPS)[number]) => [
+const groupFieldsOf = ({ id, tricks }: TrickLogicGroup): [string, SettingField][] => [
   [id, {
     kind: 'switch',
     label: msg(`randomizer-world:block.tricks.${id}`),
@@ -18,20 +18,20 @@ const groupFieldsOf = ({ id, tricks }: (typeof TRICK_LOGIC_GROUPS)[number]) => [
   [`${id}-which`, {
     kind: 'ticks',
     label: msg('randomizer-world:block.tricks.which'),
-    of: tricks.map((trick) => ({ value: trick, label: trickNameText(trick) })),
+    of: tricks.map((trick) => ({ value: trick, label: trickNameText(trick), help: msg(`tricks:${trick}.how`) })),
     start: tricks,
-    shown: (values: Readonly<Record<string, unknown>>) => values[id] === true,
+    shown: (values: FieldValues) => values[id] === true,
   }],
-] as const;
+];
 
-const TRICK_BLOCK: SettingBlock<TrickFields, TrickCommon> = {
+const TRICK_BLOCK: SettingBlock = {
   key: 'tricks',
   label: msg('randomizer-world:block.tricks'),
   help: msg('randomizer-world:block.tricks.help'),
   group: 'tricks',
   places: [],
   fields: {},
-  common: Object.fromEntries(TRICK_LOGIC_GROUPS.flatMap(groupFieldsOf)) as unknown as TrickCommon,
+  common: Object.fromEntries(TRICK_LOGIC_GROUPS.flatMap(groupFieldsOf)),
   presets: [
     ORIGINAL_PRESET,
     {

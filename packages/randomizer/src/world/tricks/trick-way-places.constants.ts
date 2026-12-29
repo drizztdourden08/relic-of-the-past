@@ -1,7 +1,8 @@
 /* @layer shared-game @kind data */
 import type { RegionId } from '@rotp/game-data';
+import type { LogicTrickId } from './trick-logic.type';
 
-const TRICK_WAY_PLACES: Readonly<Record<string, readonly RegionId[]>> = {
+const TRICK_WAY_PLACES: Readonly<Partial<Record<LogicTrickId, readonly RegionId[]>>> = {
   hover: [
     'region-159', 'region-192', 'region-200', 'region-209', 'region-214', 'region-219', 'region-231', 'region-233', 'region-239',
   ],

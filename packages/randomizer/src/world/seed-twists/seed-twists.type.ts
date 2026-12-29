@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { LogicTrickId } from '../tricks/trick-logic.type';
 import type { GroveGames } from '../grove';
 import type { MinigameSettings } from '../minigames/settings';
 import type { SeedBushes } from '../bushes';
@@ -13,7 +14,7 @@ interface SeedTwists {
   openStart?: boolean;
   bushes?: SeedBushes;
   sellers?: SellerTermsView;
-  tricks?: readonly string[];
+  tricks?: readonly LogicTrickId[];
 }
 
 export type { SeedTwists };

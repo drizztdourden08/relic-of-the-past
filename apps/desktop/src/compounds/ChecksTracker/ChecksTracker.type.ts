@@ -75,7 +75,7 @@ interface CheckCardProps {
   foreignItem?: string;
   now?: boolean;
   leftOpen?: boolean;
-  tricks?: readonly string[];
+  tricks?: string;
   tailAt?: number;
 }
 
@@ -149,12 +149,12 @@ interface TrackerCheckRowProps {
   foreignItem?: string;
   now?: boolean;
   leftOpen?: boolean;
-  tricks?: readonly string[];
+  tricks?: string;
   tailAt?: number;
 }
 
 interface TrickPillProps {
-  tricks?: readonly string[];
+  tricks?: string;
   className?: string;
 }
 

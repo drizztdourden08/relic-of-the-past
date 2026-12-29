@@ -5,16 +5,15 @@ import { DEFAULT_DUNGEON_ITEM_SETTING, staysInOwnDungeon } from '../../dungeon-i
 import { retroShotWalletNeed } from '../../retro/retro-shot-wallet-need';
 import { retroWalletNeed } from '../../retro/retro-wallet-need';
 import { retroQuiverInPool } from '../../retro/retro-shops';
-import { LOGIC_TRICKS } from '../../tricks/trick-groups.constants';
 import { storyGatesOf } from './story-gates-of';
 import { darkRoomsOf } from './dark-rooms-of';
 import { crystalsOf } from './crystals-of';
 import { retroNeed } from './retro-need';
 import type { RuleOptionKey } from '../rule-node.type';
 import type { OptionReader } from '../rules.type';
+import type { LogicTrickId } from '../../tricks/trick-logic.type';
 
-const TRICK_READERS = Object.fromEntries(LOGIC_TRICKS.map((trick): [string, OptionReader] =>
-  [`tricks.${trick}`, (world) => world.options.tricks?.includes(trick) === true]));
+const asksFor = (trick: LogicTrickId): OptionReader => (world) => world.options.tricks?.includes(trick) === true;
 
 const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'storyGates.pedestal': (world) => storyGatesOf(world).pedestal,
@@ -52,7 +51,15 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'start.open': (world) => world.options.openStart === true,
   'medallions.mire': (world) => world.options.medallions.mire,
   'medallions.turtleRock': (world) => world.options.medallions.turtleRock,
-  ...TRICK_READERS,
+  'tricks.hover': asksFor('hover'),
+  'tricks.bomb-jump': asksFor('bomb-jump'),
+  'tricks.desert-clip': asksFor('desert-clip'),
+  'tricks.ow-boots-clip': asksFor('ow-boots-clip'),
+  'tricks.spectacle-clip': asksFor('spectacle-clip'),
+  'tricks.floating-clip': asksFor('floating-clip'),
+  'tricks.bumper-clip': asksFor('bumper-clip'),
+  'tricks.turtle-clip': asksFor('turtle-clip'),
+  'tricks.dmd': asksFor('dmd'),
 };
 
 const RULE_OPTION_KEYS = Object.keys(RULE_OPTIONS) as RuleOptionKey[];

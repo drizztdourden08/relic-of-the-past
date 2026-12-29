@@ -1,20 +1,18 @@
 /* @layer shared-game @kind types */
-import type { SwitchField, TicksField } from '../setting-pattern';
 import type { RegionGraphRow } from '../region.type';
+import type { LOGIC_TRICKS } from './logic-tricks.constants';
+
+type LogicTrickId = (typeof LOGIC_TRICKS)[number];
 
 type TrickGroupId = 'small' | 'overworld';
 
 interface TrickLogicGroup {
   id: TrickGroupId;
-  tricks: readonly string[];
+  tricks: readonly LogicTrickId[];
 }
 
 interface TrickPassage extends RegionGraphRow {
-  trick: string;
+  trick: LogicTrickId;
 }
 
-type TrickFields = Record<never, never>;
-
-type TrickCommon = Readonly<Record<TrickGroupId, SwitchField>> & Readonly<Record<`${TrickGroupId}-which`, TicksField>>;
-
-export type { TrickCommon, TrickFields, TrickGroupId, TrickLogicGroup, TrickPassage };
+export type { LogicTrickId, TrickGroupId, TrickLogicGroup, TrickPassage };

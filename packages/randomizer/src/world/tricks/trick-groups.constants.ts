@@ -9,6 +9,4 @@ const TRICK_LOGIC_GROUPS: readonly TrickLogicGroup[] = [
   },
 ];
 
-const LOGIC_TRICKS: readonly string[] = TRICK_LOGIC_GROUPS.flatMap(({ tricks }) => tricks);
-
-export { LOGIC_TRICKS, TRICK_LOGIC_GROUPS };
+export { TRICK_LOGIC_GROUPS };

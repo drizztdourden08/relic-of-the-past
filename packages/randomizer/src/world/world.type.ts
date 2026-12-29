@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { LogicTrickId } from './tricks/trick-logic.type';
 import type {
   ItemRule as WorldItemRule, SeedValue, World as BaseWorld,
 } from '@drizztdourden08/brock-randomizer/world';
@@ -69,7 +70,7 @@ interface WorldOptions {
   sellers?: SellerTermsView;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
-  tricks?: readonly string[];
+  tricks?: readonly LogicTrickId[];
 }
 
 interface RotpWorld extends BaseWorld<RotpKeys> {

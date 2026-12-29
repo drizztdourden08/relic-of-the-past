@@ -7,11 +7,12 @@ import { trickNameText } from './trick-name-text';
 import { trickPlacesLine } from './trick-places-line';
 import { tricksOfSetting } from './tricks-of-setting';
 import type { BlockSetting } from '../setting-pattern';
+import type { LogicTrickId } from './trick-logic.type';
 
 const settingNames = (ids: readonly string[]): string =>
   ids.map((id) => optionText(FEATURES_BY_ID[id]?.label ?? id)).join(', ');
 
-const trickLine = (trick: string): Text => msg('randomizer-world:block.tricks.preview.trick', {
+const trickLine = (trick: LogicTrickId): Text => msg('randomizer-world:block.tricks.preview.trick', {
   get trick() { return optionText(trickNameText(trick)); },
   get places() { return trickPlacesLine(trick); },
 });

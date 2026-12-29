@@ -3,13 +3,14 @@ import type { CheckId } from '@rotp/game-data';
 import { placementWithTricks } from './placement-with-tricks';
 import { trackerReading } from './tracker-reading';
 import type { TrackerReadingRequest } from './tracker-availability.type';
+import type { LogicTrickId } from '../../world/tricks';
 
-const reachableWith = (request: TrackerReadingRequest) => (tricks: readonly string[]): ReadonlySet<CheckId> => {
+const reachableWith = (request: TrackerReadingRequest) => (tricks: readonly LogicTrickId[]): ReadonlySet<CheckId> => {
   const { statuses } = trackerReading({ ...request, placement: placementWithTricks(request.placement, tricks) });
   return new Set([...statuses].flatMap(([id, status]) => (status === 'reachable' ? [id] : [])));
 };
 
-const tricksAsked = (request: TrackerReadingRequest): ReadonlyMap<CheckId, readonly string[]> => {
+const tricksAsked = (request: TrackerReadingRequest): ReadonlyMap<CheckId, readonly LogicTrickId[]> => {
   const { tricks = [] } = request.placement;
   if (tricks.length === 0) return new Map();
   const reachable = reachableWith(request);

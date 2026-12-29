@@ -4,6 +4,7 @@ import type {
   RuleCount as WorldRuleCount, RuleNode as WorldRuleNode, RuleOptionValue,
 } from '@drizztdourden08/brock-randomizer/world';
 import type { RotpKeys } from '../rotp-keys.type';
+import type { LogicTrickId } from '../tricks/trick-logic.type';
 
 type RuleOptionKey =
   | 'storyGates.pedestal' | 'storyGates.sahasrahla' | 'storyGates.barrier' | 'storyGates.bombShop'
@@ -18,7 +19,7 @@ type RuleOptionKey =
   | 'progressive.swordless' | 'dungeonItems.keyFamilyPinned'
   | 'retroBow.enabled' | 'retroBow.quiverInPool' | 'retroBow.shotWalletNeed' | 'retroBow.walletNeed'
   | 'start.open' | 'medallions.mire' | 'medallions.turtleRock'
-  | `tricks.${string}`;
+  | `tricks.${LogicTrickId}`;
 
 type RuleCount = WorldRuleCount<RotpKeys>;
 
