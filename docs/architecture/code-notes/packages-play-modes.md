@@ -12,7 +12,7 @@ Facts about `packages/play-modes` that the code cannot say on its own. Each head
 ## packages/play-modes/src/hide-and-seek/rules/
 
 - `parseHideRules` builds a new object from the fields it knows, so an unknown field of a sender never travels on. Each refusal has the field, a reason code and the limit. The app turns the code into a sentence.
-- A piece size is a number of game pixels or `whole`. The game's picture is 256 to 1024 pixels wide, so no number means the whole picture on every screen. `growingSizes` grows by the same factor each step, up to 224, the lowest height of the picture.
+- A piece size is a count of game pixels or `whole`. The game's picture is 256 to 1024 pixels wide, so no number means the whole picture on every screen. `growingSizes` grows by the same factor each step, up to 224, the lowest height of the picture.
 - `everybody` with `same` is refused, because one player hides forever and the game has no end. Words without a clue are refused too.
 
 ## packages/play-modes/src/hide-and-seek/game/
