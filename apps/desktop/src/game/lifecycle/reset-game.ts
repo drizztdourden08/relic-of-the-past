@@ -7,6 +7,7 @@ import { stopAutoSave } from '../auto-save';
 import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, destroyTransitionEventsBridge, setModule, setProfileId, setState, lifecycleState } from '@rotp/game-core';
 import { deliveryQueue } from '../delivery-queue';
 import { forgetRound } from '../prepared-round/forget-round';
+import { endProof } from '../race-proof';
 import { raceHold } from '../race/race-hold';
 import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
@@ -43,6 +44,7 @@ const resetGame = async (): Promise<void> => {
   await stopRunClock();
   await endSession();
   stopSessionServices();
+  await endProof();
   rotpCore.stop();
   raceHold.forget();
   setModule(null);

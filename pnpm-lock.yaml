@@ -375,6 +375,9 @@ importers:
       '@rotp/roms':
         specifier: workspace:*
         version: link:../../packages/roms
+      '@rotp/run-proof':
+        specifier: workspace:*
+        version: link:../../packages/run-proof
       '@rotp/run-record':
         specifier: workspace:*
         version: link:../../packages/run-record
@@ -1075,6 +1078,8 @@ importers:
         specifier: ^3.10.1
         version: 3.10.1
 
+  packages/run-proof: {}
+
   packages/run-record: {}
 
   packages/stream-views:
@@ -1686,6 +1691,13 @@ packages:
       stylelint: ^17.0.0
       typescript: ^6.0.0
       vitest: ^4.1.0
+    peerDependenciesMeta:
+      stylelint:
+        optional: true
+      typescript:
+        optional: true
+      vitest:
+        optional: true
 
   '@drizztdourden08/tessera@0.152.3':
     resolution: {integrity: sha512-8MFH2pqLCw63uY1gian5yfhSUTjbMPSkDj+lLHVGW1gKFOCz4HDizQeD4ol5GhS4cMAxLi/3U0tMXSTH/WOOXA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/tessera/0.152.3/81a90840cf2df1bd859ee0fbdae771a2712602cb}
@@ -8493,12 +8505,13 @@ snapshots:
       jscpd: 4.3.0
       knip: 5.88.1(@types/node@24.19.1)(typescript@6.0.3)
       markdownlint-cli2: 0.22.1
-      stylelint: 17.13.0(typescript@6.0.3)
       stylelint-config-standard: 40.0.0(stylelint@17.13.0(typescript@6.0.3))
-      typescript: 6.0.3
       typescript-eslint: 8.61.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)
-      vitest: 4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1))
       yaml: 2.9.1
+    optionalDependencies:
+      stylelint: 17.13.0(typescript@6.0.3)
+      typescript: 6.0.3
+      vitest: 4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@types/node'
       - supports-color
