@@ -17,7 +17,7 @@ const useSampleMap = (): ReturnType<typeof sampleMap> | null => {
       .catch((error: unknown) => log.app(`The sample map did not load: ${String(error)}`, 'warn'));
   }, []);
 
-  return useMemo(() => map && sampleMap(map, useGameUIStore.getState().map, t('hud:map.not-seen')), [map, t]);
+  return useMemo(() => map && sampleMap(map, useGameUIStore.getState().map, t), [map, t]);
 };
 
 export { useSampleMap };

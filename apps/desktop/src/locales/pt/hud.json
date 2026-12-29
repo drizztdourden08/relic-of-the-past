@@ -723,5 +723,10 @@
   "schema.map.key": "Portas de chave pequena",
   "schema.map.big-key": "Portas da chave grande",
   "schema.map.slat": "Grades",
-  "variable.map-floors.note": "Quantos andares da masmorra o mapa pode mostrar."
+  "variable.map-floors.note": "Quantos andares da masmorra o mapa pode mostrar.",
+  "map.floor.hall": "Salão",
+  "map.floor.dark": "Escuro",
+  "map.floor.water": "Água",
+  "map.floor.hidden": "Oculto",
+  "variable.map-floors-named.note": "1 quando os andares da masmorra têm nomes em vez de números."
 }
