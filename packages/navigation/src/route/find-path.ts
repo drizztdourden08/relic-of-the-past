@@ -52,7 +52,7 @@ const findPath = (graph: AtlasGraph, { from, targets, has }: RouteQuery): FoundP
       if (price >= 0) reach(graph.to[edge] ?? 0, spent + price, node, graph.passage[edge] ?? 0);
     }
     const twin = graph.mirror[node] ?? -1;
-    if (mirrors && twin >= 0) reach(twin, spent + MIRROR_COST, node, BY_MIRROR);
+    if (mirrors && twin >= 0 && (open.price[graph.need[twin] ?? 0] ?? -1) >= 0) reach(twin, spent + MIRROR_COST, node, BY_MIRROR);
     const place = graph.places[graph.place[node] ?? 0];
     if (canFly && place && !place.indoors && !place.isDarkWorld && !graph.swims[node]) {
       canFly = false;

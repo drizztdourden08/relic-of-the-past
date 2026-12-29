@@ -2,7 +2,7 @@
 import type { PathSettings } from './path-settings.type';
 
 const PATH_DEFAULTS: PathSettings = {
-  pathOnClick: true,
+  pathOnClick: false,
   pathLook: 'pixels',
   pathColour: 'gold',
   pathStrength: 100,

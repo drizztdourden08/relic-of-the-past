@@ -4,7 +4,7 @@ import {
 } from './possessions.constants';
 import type { Possessions } from './route.type';
 
-type FromSave = Pick<Possessions, 'areaBits' | 'openDoors' | 'keys' | 'bigKeys'>;
+type FromSave = Pick<Possessions, 'areaBits' | 'openDoors' | 'keys' | 'bigKeys' | 'stage' | 'rupees' | 'hasFollower'>;
 
 const wordAt = (save: Uint8Array, at: number): number => (save[at] ?? 0) | ((save[at + 1] ?? 0) << 8);
 
@@ -37,6 +37,9 @@ const possessionsOfSave = (save: Uint8Array, palaceNow: number | null): FromSave
   openDoors: doorsOf(save),
   keys: keysOf(save, palaceNow),
   bigKeys: bigKeysOf(save),
+  stage: save[SAVE_AT.stage] ?? 0,
+  rupees: wordAt(save, SAVE_AT.rupees),
+  hasFollower: (save[SAVE_AT.follower] ?? 0) !== 0,
 });
 
 export { possessionsOfSave };

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { BIG_KEY, BOMBABLE, DOOR_PREFIX, ITEM, SMALL_KEY } from './route.constants';
+import { BIG_KEY, BOMBABLE, ITEM, NEED_PREFIX, SMALL_KEY } from './route.constants';
 import type { Possessions } from './route.type';
 
 interface DoorNeed {
@@ -13,7 +13,7 @@ const readDoorNeed = (need: string): DoorNeed => {
   return { key: `${room}:${door}`, palace: Number(palace), kind };
 };
 
-const isDoorNeed = (need: string): boolean => need.startsWith(DOOR_PREFIX);
+const isDoorNeed = (need: string): boolean => need.startsWith(NEED_PREFIX.door);
 
 const doorOpens = (need: string, { openDoors, keys, bigKeys, items, deeds }: Possessions): boolean => {
   const { key, palace, kind } = readDoorNeed(need);

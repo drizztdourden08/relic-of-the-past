@@ -12,6 +12,9 @@ interface Possessions {
   bigKeys: ReadonlySet<number>;
   cameFrom: AtlasPlaceId | null;
   sees: boolean;
+  stage: number;
+  rupees: number;
+  hasFollower: boolean;
   deeds?: boolean;
 }
 

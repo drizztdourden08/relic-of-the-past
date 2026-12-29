@@ -40,14 +40,23 @@ const ITEM_NEEDS: Readonly<Record<string, Requirement>> = {
 
 const HANDS = 'hands';
 const DEED = 'deed';
-const DOOR_PREFIX = 'door:';
-const EVENT_PREFIX = 'event:';
-const LATER_PREFIX = 'later:';
-const DONE_PREFIX = 'done:';
+const ALONE = 'alone';
 
-const CAME_PREFIX = 'came:';
+const NEED_PREFIX = {
+  door: 'door:',
+  event: 'event:',
+  later: 'later:',
+  done: 'done:',
+  came: 'came:',
+  bit: 'bit:',
+  stage: 'stage:',
+  before: 'before:',
+  money: 'money:',
+} as const;
 
-const BIT_PREFIX = 'bit:';
+const RABBIT_PREFIXES: readonly string[] = [
+  NEED_PREFIX.door, NEED_PREFIX.came, NEED_PREFIX.bit, NEED_PREFIX.stage, NEED_PREFIX.before,
+];
 
 const SMALL_KEY = 'small-key';
 const BIG_KEY = 'big-key';
@@ -67,6 +76,6 @@ const BY_MIRROR = -1;
 const BY_FLUTE = -2;
 
 export {
-  BIG_KEY, BIT_PREFIX, BOMBABLE, BY_FLUTE, BY_MIRROR, CAME_PREFIX, DEED, DONE_PREFIX, DOOR_COST, DOOR_PREFIX, EVENT_COST, EVENT_PREFIX, FLUTE_COST, HANDS, ITEM, ITEM_NEEDS,
-  KEY_COST, LATER_PREFIX, MIRROR_COST, NEED_COST, SMALL_KEY,
+  ALONE, BIG_KEY, BOMBABLE, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLUTE_COST, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
+  NEED_COST, NEED_PREFIX, RABBIT_PREFIXES, SMALL_KEY,
 };

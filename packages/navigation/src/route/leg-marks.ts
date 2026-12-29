@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { AtlasGraph } from '../atlas';
 import { isDoorNeed, readDoorNeed } from './door-need';
-import { BOMBABLE, EVENT_PREFIX } from './route.constants';
+import { BOMBABLE, NEED_PREFIX } from './route.constants';
 import type { Possessions, RouteLeg } from './route.type';
 
 const BOMBED_FLOOR = 'bombs';
@@ -12,7 +12,7 @@ const isHidden = (needs: readonly string[], { openDoors, done }: Possessions): b
     const { key, kind } = readDoorNeed(need);
     return kind === BOMBABLE && !openDoors.has(key);
   }
-  return need.startsWith(EVENT_PREFIX) && !done.has(need.slice(EVENT_PREFIX.length) as `check-${number}`);
+  return need.startsWith(NEED_PREFIX.event) && !done.has(need.slice(NEED_PREFIX.event.length) as `check-${number}`);
 });
 
 interface LegMarks {

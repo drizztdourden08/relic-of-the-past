@@ -9,7 +9,9 @@ const cellNeeds = (record: AtlasPlaceRecord, { nodes, span }: AtlasPlace, needs:
   for (const [name, cells] of record.asks ?? []) {
     for (const cell of cells) {
       const node = nodes[cell] ?? -1;
-      if (node >= 0) need[node] = needs.numberOf([name]);
+      if (node < 0) continue;
+      const known = needs.names[need[node] ?? 0] ?? '';
+      need[node] = needs.numberOf(known === '' ? [name] : [known, name]);
     }
   }
   for (const [name, floor, top, left, rows, columns] of record.things ?? []) {

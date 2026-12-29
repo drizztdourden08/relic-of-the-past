@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind constants */
-const SAVE_AT = { areaBits: 0x280, bigKeys: 0x366, keysInHand: 0x36f, keysOf: 0x37c } as const;
+const SAVE_AT = {
+  areaBits: 0x280, rupees: 0x360, bigKeys: 0x366, keysInHand: 0x36f, keysOf: 0x37c, stage: 0x3c5, follower: 0x3cc,
+} as const;
 
 const ROOMS = 0x128;
 const AREAS = 0x82;
