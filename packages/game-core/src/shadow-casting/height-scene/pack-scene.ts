@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
-import { MARK_CHANNELS, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
+import { FULL_MARK, MARK_CHANNELS, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
 
 const valueAt = (values: ArrayLike<number>, cell: number): number => values[cell] ?? 0;
 
