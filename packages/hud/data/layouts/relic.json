@@ -34,7 +34,7 @@
     "dungeon-map": {
       "$comment": "The map of the dungeon Link is in, on the whole page of the book.",
       "node": {
-        "kind": "container", "id": "dungeon-map", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 196}, "h": {"px": 190}},
+        "kind": "container", "id": "dungeon-map", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"}, "max": {"w": 196, "h": 190},
         "children": [
           {"kind": "element", "id": "map-ground", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": {"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "rgba(52, 40, 37, 0.98)"}, {"at": 1, "color": "rgba(42, 31, 29, 0.98)"}]}, "radius": 4, "shadow": [{"x": 0, "y": 0, "blur": 5, "color": "rgba(0, 0, 0, 0.35)", "inset": true}]}},
           {"kind": "element", "id": "map-title", "element": {"type": "part", "name": "heading", "with": {"value": "{dungeon_name}", "faceSize": 9, "align": "center"}}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "margin": {"top": 4}, "max": {"w": 180}},

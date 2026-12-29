@@ -119,9 +119,9 @@
                     ]
                   },
                   {
-                    "kind": "container", "id": "map-dungeon-things", "direction": "row", "gap": {"x": 2.4, "y": 2.4}, "wrap": true, "size": {"w": "fill"},
+                    "kind": "container", "id": "map-dungeon-things", "direction": "column", "gap": {"x": 0, "y": 2.2}, "align": "start", "size": {"w": "fill"},
                     "children": [
-                      {"kind": "element", "id": "map-dungeon-list", "element": {"type": "repeat", "list": {"from": "dungeon-items"}, "child": {"kind": "container", "id": "map-thing", "direction": "row", "padding": {"left": 3, "right": 3, "top": 1.2, "bottom": 1.2}, "style": {"border": {"width": 0.4, "color": "$ink"}, "radius": 6}, "states": [{"if": "owned == 0", "opacity": 0.45}], "children": [{"kind": "element", "id": "map-thing-name", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "sans", "size": 4.8, "weight": 500}, "color": "$ink"}, "states": [{"if": "owned == 0", "color": "$ink-dim"}], "max": {"w": 36}}]}}}
+                      {"kind": "element", "id": "map-dungeon-list", "element": {"type": "repeat", "list": {"from": "dungeon-items"}, "child": {"kind": "container", "id": "map-thing", "direction": "row", "padding": {"left": 3, "right": 3, "top": 1.2, "bottom": 1.2}, "style": {"border": {"width": 0.4, "color": "$ink"}, "radius": 6}, "states": [{"if": "owned == 0", "opacity": 0.45}], "children": [{"kind": "element", "id": "map-thing-name", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "sans", "size": 4.8, "weight": 500}, "color": "$ink"}, "states": [{"if": "owned == 0", "color": "$ink-dim"}], "max": {"w": 70}}]}}}
                     ]
                   }
                 ]
