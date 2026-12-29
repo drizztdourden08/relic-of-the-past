@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind barrel */
+export { guardLeaving } from './guard-leaving';
 export { PhoneColumns } from './PhoneColumns';
 export type { PhoneColumn } from './PhoneColumns';
 export { StudioPane } from './StudioPane';

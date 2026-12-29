@@ -6,8 +6,8 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 const readPlace = (text: string | null): RacePlaceTokens | null => {
   try {
     const { joinToken, hostToken, token } = JSON.parse(text ?? 'null') as Partial<RacePlaceTokens>;
-    if (!isText(joinToken)) return null;
-    return { joinToken, ...(isText(hostToken) ? { hostToken } : {}), ...(isText(token) ? { token } : {}) };
+    if (!isText(joinToken) && !isText(token)) return null;
+    return { ...(isText(joinToken) ? { joinToken } : {}), ...(isText(hostToken) ? { hostToken } : {}), ...(isText(token) ? { token } : {}) };
   } catch {
     return null;
   }

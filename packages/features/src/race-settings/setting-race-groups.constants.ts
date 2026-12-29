@@ -172,12 +172,20 @@ const SETTING_RACE_GROUPS = {
   cheatsEnabled: 'rules',
   trackerEnabled: 'rules',
   extraDungeon: 'rules',
+  pathOnClick: 'rules',
 
   developerToolsEnabled: 'off',
   experimentalFeaturesEnabled: 'off',
   devNavigationData: 'off',
   allowDebugLogging: 'off',
   vanillaSafe: 'off',
+
+  pathLook: 'own',
+  pathColour: 'own',
+  pathStrength: 'own',
+  pathMoves: 'own',
+  pathHidden: 'own',
+  pathScreens: 'own',
 
   autoSaveIntervalSeconds: 'own',
   autoSaveMaxEntries: 'own',

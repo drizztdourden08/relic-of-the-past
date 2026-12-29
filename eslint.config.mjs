@@ -85,9 +85,8 @@ const rotpExtension = {
       }, {
         files: [
           'apps/desktop/src/views/GameLayer/sub-components/NavigationOverlay/sub-components/{TileInspector,RectSelectionView,TileTooltipContent,LegendSwatch}.tsx',
-          'apps/desktop/src/views/ShadowEditorPanel/sub-components/HeightSwatch.tsx',
         ],
-        why: 'The navigation overlay sits on the live game picture: the inspector takes its size, the selection box sits at tile coordinates times the live scale, the tooltip follows the pointer, a legend swatch shows the exact colour the canvas draws and a height swatch takes its opacity from the height level.',
+        why: 'The navigation overlay sits on the live game picture: the inspector takes its size, the selection box sits at tile coordinates times the live scale, the tooltip follows the pointer and a legend swatch shows the exact colour the canvas draws.',
       }, {
         files: [
           'apps/desktop/src/compounds/InventoryEditor/sub-components/*.tsx',
@@ -150,7 +149,7 @@ const rotpExtension = {
         'apps/desktop/electron/screen-editor/enumeration-writer/regenerate-types.ts',
         'packages/game-core/src/cheats/actions/cheat-start-trace.ts',
         'packages/game-core/src/webgl/gl-helpers/{create-shader,create-program}.ts',
-        'packages/game-core/src/{shadow-casting,edge-glow}/renderer.ts',
+        'packages/game-core/src/edge-glow/renderer.ts',
         'packages/input-mapping/src/runtime/haptic-bridge/start-debug-log.ts',
         'packages/input-mapping/src/runtime/scheme-runtime/rebuild-scheme-bindings.ts',
       ],

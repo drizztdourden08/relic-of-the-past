@@ -6,4 +6,6 @@ const DUNGEON_ITEM_CHOICES = optionChoices(
   ['different_world', 4], ['start_with', 6],
 );
 
-export { DUNGEON_ITEM_CHOICES };
+const SMALL_KEY_CHOICES = [...DUNGEON_ITEM_CHOICES, ...optionChoices(['universal', 5])];
+
+export { DUNGEON_ITEM_CHOICES, SMALL_KEY_CHOICES };

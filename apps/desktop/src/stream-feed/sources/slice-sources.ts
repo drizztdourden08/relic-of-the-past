@@ -16,7 +16,6 @@ import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useLayoutMenuStore } from '@app/stores/layout-menu-store';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
 import { useRunStore } from '@app/stores/run-store';
-import { useShadowEditorStore } from '@app/stores/shadow-editor-store';
 import { useShownSavesStore } from '@app/stores/shown-saves-store';
 import { useShownToastsStore } from '@app/stores/shown-toasts-store';
 import { useTitleSettingsStore } from '@app/stores/title-settings-store';
@@ -50,7 +49,7 @@ import type { SliceSources } from '../stream-feed.type';
 
 const sliceSources: SliceSources = {
   picture: sliceSource(readStreamPicture, [
-    useGameFitStore.subscribe, useShadowEditorStore.subscribe, watchGameEvents.resize, streamPulse.slow,
+    useGameFitStore.subscribe, watchGameEvents.resize, streamPulse.slow,
   ]),
   viewport: sliceSource(readStreamViewport, [streamPulse.beat]),
   overlays: sliceSource(readStreamOverlays, [

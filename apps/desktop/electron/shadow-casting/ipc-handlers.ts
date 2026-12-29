@@ -4,7 +4,7 @@ import { is } from '@electron-toolkit/utils';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { mainText } from '../lib/main-text';
 import type { ShadowCastingProject } from '@rotp/game-core';
-import { loadShadowProject, saveShadowProject, getScreenData } from './store';
+import { loadShadowProject, saveShadowProject } from './store';
 
 const registerShadowCastingHandlers = (): void => {
   handle('shadow-casting:load', () => loadShadowProject());
@@ -16,8 +16,6 @@ const registerShadowCastingHandlers = (): void => {
     await saveShadowProject(data);
     return { success: true };
   });
-
-  handle('shadow-casting:get-screen', (_event, screenId: number) => getScreenData(screenId));
 };
 
 export { registerShadowCastingHandlers };

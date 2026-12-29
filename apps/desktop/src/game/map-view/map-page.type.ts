@@ -31,7 +31,12 @@ interface MapPage {
   view: HudMapView | null;
 }
 
-interface PageWords { roomName: (room: DungeonMapRoom) => string; notSeen: string; dungeonName: string }
+interface PageWords {
+  roomName: (room: DungeonMapRoom) => string;
+  notSeen: string;
+  dungeonName: string;
+  floorName: (floor: number) => string;
+}
 
 interface PageInput {
   plan: FloorPlan;

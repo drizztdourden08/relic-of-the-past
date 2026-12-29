@@ -27,7 +27,7 @@ const toggledKeys = (before: readonly string[], after: readonly string[]): strin
 const TrackerGroupTree = (props: TrackerGroupTreeProps) => {
   const t = useT();
   const text = useText();
-  const { node, statuses, eventStatus, viewMode, run, expandedGroups, onToggleGroup } = props;
+  const { node, statuses, eventStatus, viewMode, run, expandedGroups, onToggleGroup, path } = props;
   const listRef = useRef<HTMLElement>(null);
   const { narrow, short, columns } = useTrackerShape(listRef, groupDepth(node));
   const cards = viewMode === 'visual';
@@ -40,8 +40,10 @@ const TrackerGroupTree = (props: TrackerGroupTreeProps) => {
     rowsOf: (checks) => checkRowsOf(checkEntriesOf(checks, run, viewMode !== 'compact'), perRow),
   }), [node, text, run, viewMode, perRow, short]);
   const renderItem = useCallback(
-    (row: CheckRow) => <CheckRowView row={row} columns={perRow} statuses={statuses} eventStatus={eventStatus} viewMode={viewMode} run={run} tails={tails} />,
-    [perRow, statuses, eventStatus, viewMode, run, tails],
+    (row: CheckRow) => (
+      <CheckRowView row={row} columns={perRow} statuses={statuses} eventStatus={eventStatus} viewMode={viewMode} run={run} tails={tails} path={path} />
+    ),
+    [perRow, statuses, eventStatus, viewMode, run, tails, path],
   );
   const handleExpanded = useCallback((next: readonly string[]) => {
     toggledKeys(expandedGroups ?? [], next).forEach((key) => onToggleGroup?.(key));
