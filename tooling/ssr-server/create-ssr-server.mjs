@@ -8,7 +8,7 @@ const createSsrServer = (root) => createServer({
   appType: 'custom',
   logLevel: 'error',
   optimizeDeps: { noDiscovery: true },
-  server: { middlewareMode: true, watch: null },
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@app': path.join(root, 'apps/desktop/src') } },
 });
 

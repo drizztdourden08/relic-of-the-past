@@ -23,9 +23,11 @@ import app_de_i18n from '../../src/locales/de/i18n.json';
 import app_de_input from '../../src/locales/de/input.json';
 import app_de_language_editor from '../../src/locales/de/language-editor.json';
 import app_de_language_names from '../../src/locales/de/language-names.json';
+import app_de_light_studio from '../../src/locales/de/light-studio.json';
 import app_de_msu_studio from '../../src/locales/de/msu-studio.json';
 import app_de_msu from '../../src/locales/de/msu.json';
 import app_de_nav_labels from '../../src/locales/de/nav-labels.json';
+import app_de_path from '../../src/locales/de/path.json';
 import app_de_play_lobby from '../../src/locales/de/play-lobby.json';
 import app_de_play_together from '../../src/locales/de/play-together.json';
 import app_de_profiles from '../../src/locales/de/profiles.json';
@@ -93,7 +95,6 @@ import app_de_views_music from '../../src/locales/de/views-music.json';
 import app_de_views_navigation from '../../src/locales/de/views-navigation.json';
 import app_de_views_player_sprite_studio from '../../src/locales/de/views-player-sprite-studio.json';
 import app_de_views_randomizer from '../../src/locales/de/views-randomizer.json';
-import app_de_views_shadow_editor from '../../src/locales/de/views-shadow-editor.json';
 import app_de_views_simulator from '../../src/locales/de/views-simulator.json';
 import app_de_views_sprite_debug from '../../src/locales/de/views-sprite-debug.json';
 import app_de_views_sprite_studio from '../../src/locales/de/views-sprite-studio.json';
@@ -126,9 +127,11 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'input', kind: 'app', messages: app_de_input },
   { locale: 'de', namespace: 'language-editor', kind: 'app', messages: app_de_language_editor },
   { locale: 'de', namespace: 'language-names', kind: 'app', messages: app_de_language_names },
+  { locale: 'de', namespace: 'light-studio', kind: 'app', messages: app_de_light_studio },
   { locale: 'de', namespace: 'msu-studio', kind: 'app', messages: app_de_msu_studio },
   { locale: 'de', namespace: 'msu', kind: 'app', messages: app_de_msu },
   { locale: 'de', namespace: 'nav-labels', kind: 'app', messages: app_de_nav_labels },
+  { locale: 'de', namespace: 'path', kind: 'app', messages: app_de_path },
   { locale: 'de', namespace: 'play-lobby', kind: 'app', messages: app_de_play_lobby },
   { locale: 'de', namespace: 'play-together', kind: 'app', messages: app_de_play_together },
   { locale: 'de', namespace: 'profiles', kind: 'app', messages: app_de_profiles },
@@ -196,7 +199,6 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'views-navigation', kind: 'app', messages: app_de_views_navigation },
   { locale: 'de', namespace: 'views-player-sprite-studio', kind: 'app', messages: app_de_views_player_sprite_studio },
   { locale: 'de', namespace: 'views-randomizer', kind: 'app', messages: app_de_views_randomizer },
-  { locale: 'de', namespace: 'views-shadow-editor', kind: 'app', messages: app_de_views_shadow_editor },
   { locale: 'de', namespace: 'views-simulator', kind: 'app', messages: app_de_views_simulator },
   { locale: 'de', namespace: 'views-sprite-debug', kind: 'app', messages: app_de_views_sprite_debug },
   { locale: 'de', namespace: 'views-sprite-studio', kind: 'app', messages: app_de_views_sprite_studio },

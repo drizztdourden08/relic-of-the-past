@@ -1,5 +1,7 @@
 /* @layer package @kind barrel */
 export { landingCrossings, listedCrossings, markerCrossings } from '../../crossing-sections';
+export { buildAtlasGraph } from '../../atlas';
+export type { AtlasGraph, AtlasPassage, AtlasPlace } from '../../atlas';
 export { collectCrossings, togglesLayer } from '../../crossings';
 export { crossingIcon } from '../../entrance-icons';
 export { annotateScreen } from '../../flood/annotate-screen';
@@ -34,3 +36,5 @@ export { classifyTile, resolveRoomContext, roomTypeLabel } from '../../pathfindi
 export type { TileClassification, TileInteractable } from '../../pathfinding/tile-classification';
 export { GRID_SIZE, STAIRS_TRAVERSAL_STATE, TRAVERSAL_DIR_OFFSET } from '../../pathfinding/types/grid.constants';
 export { connectionCrossingId, midOf, takeableCrossing, usableCrossings } from '../../usable-crossings';
+export { checkNodes, findRoute, lackOf, legMarks, legWork, lockOf, nearestNode, possessionsOfSave } from '../../route';
+export type { LegMarks, Possessions, Route, RouteAnswer, RouteLeg, RouteLock, RouteQuery } from '../../route';

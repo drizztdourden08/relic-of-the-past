@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind component */
+import { useState } from 'react';
 import { useProfilesStore, useT } from '@drizztdourden08/brock-react';
 import { PasswordInput } from '@drizztdourden08/tessera/composites';
-import { Field, Grid, Select, Stack, TextInput } from '@drizztdourden08/tessera/primitives';
+import { Button, Field, Flex, Grid, Select, Stack, TextInput } from '@drizztdourden08/tessera/primitives';
 import { useLanServers } from '@app/hooks/randomizer/lobby-setup';
 import { usedServers } from '@app/race-online';
 import { PLAYER_NAME_LENGTH } from '../PlayStep.constants';
@@ -10,7 +11,8 @@ import type { RaceServerProps } from '../PlayStep.type';
 const RaceServer = ({ online, onChange }: RaceServerProps) => {
   const t = useT();
   const used = useProfilesStore((s) => s.profiles);
-  const found = useLanServers(true).map(({ name, address, port }) => ({ value: `${address}:${port}`, label: `${name} (${address})` }));
+  const [isSearching, setSearching] = useState(false);
+  const found = useLanServers(isSearching).map(({ name, address, port }) => ({ value: `${address}:${port}`, label: `${name} (${address})` }));
   const known = usedServers(used).filter((server) => !found.some(({ value }) => value === server)).map((server) => ({ value: server, label: server }));
   const options = [...found, ...known];
   const { server, password, playerName, role } = online;
@@ -27,6 +29,9 @@ const RaceServer = ({ online, onChange }: RaceServerProps) => {
           </Field>
         )}
       </Grid>
+      <Flex>
+        <Button variant="secondary" disabled={isSearching} onClick={() => setSearching(true)}>{t(isSearching ? 'race-lobby:server.searching' : 'race-lobby:server.search')}</Button>
+      </Flex>
       <Grid columns={2} gap="md">
         <Field label={t('race-lobby:player.label')}>
           <TextInput type="text" maxLength={PLAYER_NAME_LENGTH} placeholder={t('race-lobby:player.placeholder')} value={playerName} onChange={(e) => onChange({ playerName: e.target.value })} />

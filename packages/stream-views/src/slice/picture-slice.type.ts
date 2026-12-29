@@ -1,5 +1,5 @@
 /* @layer shared-types @kind types */
-import type { ShadowCastingProject, ViewportInfo } from '@rotp/game-core';
+import type { ViewportInfo } from '@rotp/game-core';
 import type { TitleFrame } from '@rotp/game-data';
 import type { RouteSize } from '../route/route.type';
 
@@ -13,8 +13,6 @@ interface PictureSlice {
   pixelPerfect: boolean;
   filtering: 'nearest' | 'linear';
   edgeEffect: boolean;
-  shadowCasting: boolean;
-  shadowProject: ShadowCastingProject | null;
   align: PictureAlign;
 }
 

@@ -1,6 +1,6 @@
 /* @layer shared-game @kind barrel */
 export {
-  DEFAULT_DUNGEON_ITEM_SETTING, DUNGEON_ITEM_FAMILIES, DUNGEON_ITEM_OPTION_KEYS, REFUSED_MODES,
+  DEFAULT_DUNGEON_ITEM_SETTING, DUNGEON_ITEM_FAMILIES, DUNGEON_ITEM_OPTION_KEYS,
 } from './dungeon-item-modes.constants';
 export { familyOfDungeonItem } from './family-of-dungeon-item';
 export { modeOfDungeonItem } from './mode-of-dungeon-item';

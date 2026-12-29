@@ -136,9 +136,13 @@ The mirror pass uses a clean frame without the HUD. A pending save-state screens
 
 The profile switcher opens on an active profile change and hides itself after `AUTO_HIDE_MS`. With a single profile it never opens, because cycling never fires.
 
+## apps/desktop/src/views/GameLayer/behavior/draw-lit-picture.ts
+
+The size comes from the edge glow canvas, which is always laid out. The light's own canvas is `hidden` until its first picture, so it measures 0 there, and that first picture would be one pixel stretched over the screen.
+
 ## apps/desktop/src/views/GameLayer/behavior/useShadowCastingLoop.ts
 
-The shadow project loads when the loop starts, then follows the editor store while the editor is open or dirty, so live edits show at once. The renderer gets the view origin every frame through the same helper the overlays use, and new screen data whenever the overworld screen changes or the editor is dirty.
+Draws the lit picture over the edge glow canvas, at the size of the window instead of the size of the game's picture. The core records its mask only while the setting is on, and leaves the small ovals out only while a lit picture is on screen. Vanilla Safe turns it off here, whatever the setting says. `keepPace` counts slow frames: when half of ninety frames take longer than 24 ms it goes one step down in `PICTURE_STEPS`, and past the last step the effect stays off until the next start.
 
 ## apps/desktop/src/views/GameLayer/GameLayer.tsx
 
@@ -429,34 +433,6 @@ The tiles decode once for the whole app. A failed load forgets the attempt so th
 
 The title's lake scene drawn once and still, as the background of a box, at a whole number pixel scale. `horizon` places the water line as a fraction of the box's height. Without `scale`, the smallest whole scale that lets the 224 row frame cover the box's height is used. The same `seed` always draws the same scene.
 
-## apps/desktop/src/views/ShadowEditorOverlay/
-
-The editor overlay is the Shadow drawing overlay of the Shadow Editor kit (`src/widgets/shadow-drawing.overlay.tsx`). It takes its size from the game fit store, which `GameLayer` fills, so it covers exactly the game picture. It draws only on the overworld and only with preview mode off. Hit testing works in world space: lights first (a small radius), then heightmap shapes, last drawn first. A freehand shape is hit inside its polygon or near an edge. Dragging a vertex of a regular polygon turns it into a freehand shape with those vertices. A right click during a drag puts the element back where the drag started. Keyboard shortcuts while the overlay is shown: Ctrl+Z undo, Ctrl+Y or Ctrl+Shift+Z redo, Delete or Backspace removes the selection, Ctrl+S saves, Escape returns to the select tool.
-
-## apps/desktop/src/views/ShadowEditorOverlay/behavior/ (the gizmo files)
-
-The transform gizmo of the shadow editor, in display pixels around the shape's center. The Y axis arrow points up. The uniform resize handle sits on the upper left diagonal. Vertex points are stored in the same local, unrotated space the hit test turns the mouse into. Shape rotation is stored in degrees and the gizmo works in radians.
-
-## apps/desktop/src/views/ShadowEditorOverlay/behavior/render.ts
-
-- Viewport info feeds the edge-glow shader. Null when the module is not running or the export does not exist.
-- Main module values: 7 dungeon, 9 overworld, 14 menu, 0 and 1 intro and title. The location module is the physical location, unaffected by text and menu overlays; active gameplay is location module 7 or 9.
-- Location type: 0 overworld or other, 1 house or cave, 2 dungeon.
-- `extraLeftRight` is the most extra pixels per side the config allows; the left, right and current extras are uint16 because very wide ratios exceed 255.
-- The current extras are valid map content beyond the base 256 width or 224 height. Black edge = budget minus actual extra.
-- `extraTopBottom` is the tall budget per side, 0 when the view is not tall. Without it the legacy extend_y mode adds 16 lines at the bottom only (a 240-line picture).
-- Camera X and Y are the BG2 scroll. The camera lock shift is signed: the rendered view sits at camera minus shift; 0 means no lock.
-- `inDoorway` is nonzero while the player occupies a doorway (its orientation, not a flag). `doorAnimStep` is 0 when no door animates.
-- The clean frame is rendered without HUD or BG3 into WASM memory as RGBA.
-
-## apps/desktop/src/views/ShadowEditorPanel/
-
-The Shadow Editor kit holds the editor's widgets: the panel (`shadow-editor.widget.tsx`, with its Preview, Debug, Undo, Redo and Save buttons in the widget title strip through `ShadowEditorTools`), the element list (`shadow-elements.widget.tsx`) and the drawing overlay. The project loads once per run, by whichever of the three mounts first (`shadow-editor/ensure-shadow-project.ts`), so closing and reopening the kit keeps unsaved edits. The screen shown is the overworld screen under the camera, read from the game when the game UI store reports a new screen.
-
-## apps/desktop/src/views/ShadowEditorPanel/sub-components/NumberField.tsx
-
-Escape calls `preventDefault` so the dismiss stack treats the key as consumed and leaves the surface the field sits on alone.
-
 ## apps/desktop/src/views/SimulatorWidget/behavior/classify-event.ts
 
 The order of the tests matters: specific prefixes come before the broad flood match, so the `Unlock! re-flooding` line is an unlock, not a flood line.
@@ -539,3 +515,11 @@ The sword tier and the world come from the profile's battery save, read once per
 ## apps/desktop/src/views/TitleView/sub-components/TitlePrompts.css
 
 The Start prompt blinks 32 frames on and 32 off at 60 fps: the pace of the game's own blinking cursors, doubled.
+
+## apps/desktop/src/views/LightStudio/
+
+The page where an area gets its light. `useAreaShot` reads the tiles of the area the running game stands in once and keeps them, so the game may go on or be paused. It arms the core's record only when the game's own light loop has not, and ends it again when the page closes. `useStudioModel` builds the scene from the shot and a deferred copy of the project, so a drag stays smooth while the heights are worked out.
+
+The stage is two canvases: the light, drawn by the same renderer the game uses, and the marks over it. Both are drawn every frame from refs and stores, never through React, because the light moves anyway. Every tool is a set of hands (`stage-hands.ts`): what happens on press, move and release. A drag always works from the project it started with, so it never adds up rounding.
+
+A click on an object the studio found selects its description, and a change there reaches every place it is found at. A placed copy is selected by itself. Delete on a found object leaves that one place out.

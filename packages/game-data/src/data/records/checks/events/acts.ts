@@ -3,7 +3,7 @@ import type { Requirement } from '../../../types';
 import type { EventSpec } from '../../../checks/event-spec.type';
 import { canLiftRocks } from '../../../requirements/helpers';
 
-const BOOTS: Requirement = { itemId: 'item-026' };
+const BOOTS: Requirement = { itemId: 'item-076' };
 const BOMBS: Requirement = { itemId: 'item-041' };
 
 const STAIRCASE = 0x20;
@@ -22,7 +22,7 @@ const ACT_EVENTS: EventSpec[] = [
   { n: 316, name: '20 Rupee Cave uncovered', group: 'story', gameId: { owScreen: 0x37, mask: STAIRCASE }, requirements: canLiftRocks },
   { n: 317, name: '50 Rupee Cave uncovered', group: 'story', gameId: { owScreen: 0x3a, mask: STAIRCASE }, requirements: canLiftRocks },
   { n: 325, name: 'Lumberjack tree fallen', group: 'story', gameId: { owScreen: 0x02, mask: STAIRCASE },
-    requirements: { checkId: 'check-329' } },
+    requirements: { allOf: [{ checkId: 'check-329' }, BOOTS] } },
   { n: 318, name: 'Bomb Hut wall blown open', group: 'story', gameId: { owScreen: 0x18, mask: BOMBED }, requirements: BOMBS },
   { n: 319, name: 'Light Hype Fairy blown open', group: 'story', gameId: { owScreen: 0x34, mask: BOMBED }, requirements: BOMBS },
   { n: 320, name: 'Mini Moldorm Cave blown open', group: 'story', gameId: { owScreen: 0x35, mask: BOMBED }, requirements: BOMBS },
