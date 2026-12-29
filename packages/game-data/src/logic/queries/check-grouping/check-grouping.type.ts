@@ -3,6 +3,7 @@ import type { Message, Text } from '@drizztdourden08/brock-core/i18n';
 import type { CheckRecord, ItemId, ScreenRecord } from '../../../data';
 import type { CheckStatus } from '../../check-status.type';
 import type { RunKind } from '../../run-kind.type';
+import type { PlaceCounts } from '../shared-place';
 
 type GroupDimension = 'world' | 'area' | 'location' | 'dungeon' | 'screen' | 'type' | 'content' | 'sphere';
 
@@ -14,6 +15,7 @@ interface RunContext {
   liveItems?: ReadonlyMap<string, ItemId>;
   hidesClosed?: boolean;
   leftOpen?: ReadonlySet<string>;
+  places?: PlaceCounts;
   shownTexts?: (check: CheckRecord, items: readonly ItemId[]) => readonly string[];
 }
 

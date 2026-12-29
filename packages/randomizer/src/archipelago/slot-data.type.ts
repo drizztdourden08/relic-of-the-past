@@ -2,11 +2,19 @@
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { TelepathicHint } from '../world/telepathic-hints';
 
+type RaceRoomForm = 'own-copy' | 'shared';
+
+interface RacePlayerBlock {
+  form: RaceRoomForm;
+  text: string;
+}
+
 interface RotpPreRolled {
   pondDemands?: unknown;
   shopPrices?: unknown;
   capacity?: unknown;
   deliverable?: unknown;
+  race?: RacePlayerBlock;
 }
 
 interface RotpSlotData {
@@ -24,4 +32,4 @@ type ParsedSlotData =
   | { kind: 'malformed' }
   | { kind: 'version'; message: Message };
 
-export type { ParsedSlotData, RotpPreRolled, RotpSlotData };
+export type { ParsedSlotData, RacePlayerBlock, RaceRoomForm, RotpPreRolled, RotpSlotData };

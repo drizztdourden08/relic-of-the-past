@@ -271,6 +271,8 @@
   "variable.play-hours.note": "Hela timmar spelade i den här sparningen.",
   "variable.play-minutes-rest.note": "Minuter efter den senaste hela timmen, 0 till 59.",
   "variable.file-number.note": "Vilken sparfil du spelar, 1 till 3.",
+  "variable.race-place.note": "Din plats i loppet med andra, 0 utan lopp.",
+  "variable.race-racers.note": "Hur många som kör med dig, 0 utan lopp.",
   "variable.action.note": "1 när den här knappen gör handlingen: lyfta, prata, läsa, öppna.",
   "variable.slot-filled.note": "1 när den här knappen har något du äger, svärdet eller handlingen.",
   "variable.side.note": "1 när den ligger på en knapp som också bläddrar i menyns sidor.",

@@ -7,5 +7,11 @@
   "install.step.extract": "Estrai",
   "install.downloading": "Download di {label}",
   "install.checking": "Verifica del checksum",
-  "install.unpacking": "Estrazione di {label}"
+  "install.unpacking": "Estrazione di {label}",
+  "install.looking": "Ricerca dello strumento...",
+  "install.needsFfmpeg": "Serve ffmpeg, che non è incluso nell'app.",
+  "install.oneTime": "Un solo download, controllato con la somma pubblicata e tenuto nella cartella dati dell'app.",
+  "install.fetching": "Download in corso...",
+  "install.get": "Scarica lo strumento",
+  "install.retry": "Riprova il download"
 }

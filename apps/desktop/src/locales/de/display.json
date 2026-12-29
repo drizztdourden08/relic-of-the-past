@@ -52,5 +52,10 @@
   "dialog.cancel": "Abbrechen",
   "dialog.note.stays": "Die Rate bleibt, bis etwas sie zurückändert. Wähle hier eine andere Rate oder nutze die Anzeigeeinstellungen deines Betriebssystems.",
   "dialog.note.synced": "Um deinen Desktop unangetastet zu lassen, brich ab und aktiviere die synchronisierte Rate im Vollbild. {name} leiht sich die Rate dann nur im Vollbild und gibt sie danach zurück.",
-  "dialog.note.others": "Andere Fenster können sich verschieben oder ihre Größe ändern, wenn sich die Rate ändert, und manche Anzeigen brauchen einen Moment, um sich zu stabilisieren."
+  "dialog.note.others": "Andere Fenster können sich verschieben oder ihre Größe ändern, wenn sich die Rate ändert, und manche Anzeigen brauchen einen Moment, um sich zu stabilisieren.",
+  "ratio.detected": "Erkannt: {w}:{h}",
+  "ratio.calculated": "Berechnet: {w}:{h}",
+  "ratio.calculatedCapped": "Berechnet: {w}:{h} (durch die Grenze der App gekürzt)",
+  "ratio.width": "Breite des Seitenverhältnisses",
+  "ratio.height": "Höhe des Seitenverhältnisses"
 }

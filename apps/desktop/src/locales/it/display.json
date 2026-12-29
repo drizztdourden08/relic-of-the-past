@@ -52,5 +52,10 @@
   "dialog.cancel": "Annulla",
   "dialog.note.stays": "La frequenza resta finché qualcosa non la cambia di nuovo. Scegli un'altra frequenza qui, oppure usa le impostazioni dello schermo del sistema operativo.",
   "dialog.note.synced": "Per non toccare il desktop, annulla e attiva la frequenza sincronizzata a schermo intero. {name} prende allora in prestito la frequenza solo a schermo intero e la restituisce all'uscita.",
-  "dialog.note.others": "Le altre finestre possono spostarsi o ridimensionarsi quando la frequenza cambia, e alcuni schermi impiegano un attimo ad assestarsi."
+  "dialog.note.others": "Le altre finestre possono spostarsi o ridimensionarsi quando la frequenza cambia, e alcuni schermi impiegano un attimo ad assestarsi.",
+  "ratio.detected": "Rilevato: {w}:{h}",
+  "ratio.calculated": "Calcolato: {w}:{h}",
+  "ratio.calculatedCapped": "Calcolato: {w}:{h} (ridotto dal limite dell'app)",
+  "ratio.width": "Larghezza del formato",
+  "ratio.height": "Altezza del formato"
 }

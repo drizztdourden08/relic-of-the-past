@@ -271,6 +271,8 @@
   "variable.play-hours.note": "このセーブで遊んだ時間(時)。",
   "variable.play-minutes-rest.note": "時間を引いた残りの分。0から59。",
   "variable.file-number.note": "遊んでいるファイルの番号。1から3。",
+  "variable.race-place.note": "みんなでレースの自分の順位。レースでなければ0。",
+  "variable.race-racers.note": "一緒にレースする人数。レースでなければ0。",
   "variable.action.note": "このボタンがアクション（持ち上げる、話す、読む、開ける）なら1。",
   "variable.slot-filled.note": "このボタンに持っているアイテム、剣、アクションのどれかがあれば1。",
   "variable.side.note": "メニューのページもめくるボタンにあれば1。",

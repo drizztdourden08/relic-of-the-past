@@ -271,6 +271,8 @@
   "variable.play-hours.note": "Hele uren gespeeld op deze save.",
   "variable.play-minutes-rest.note": "Minuten na het laatste hele uur, 0 tot 59.",
   "variable.file-number.note": "Welk savebestand je speelt, 1 tot 3.",
+  "variable.race-place.note": "Je plaats in de race met anderen, 0 zonder race.",
+  "variable.race-racers.note": "Hoeveel er meeracen, 0 zonder race.",
   "variable.action.note": "1 als deze knop de actie doet: tillen, praten, lezen, openen.",
   "variable.slot-filled.note": "1 als er op deze knop iets zit dat je hebt, het zwaard of de actie.",
   "variable.side.note": "1 als het op een knop zit die ook door de menupagina's bladert.",

@@ -835,7 +835,7 @@ after:
       music_control = 0xf1;
   }
   Overworld_LoadGFXAndScreenSize();
-  submodule_index = 1;
+  submodule_index = GameHook_OriginalQuirk(kOriginalQuirk_ScreenEdges) ? submodule_index + 1 : 1;
   BYTE(overworld_screen_trans_dir_bits) = dir;
   BYTE(overworld_screen_trans_dir_bits2) = dir;
   byte_7E069C = overworld_screen_transition = DirToEnum(dir);

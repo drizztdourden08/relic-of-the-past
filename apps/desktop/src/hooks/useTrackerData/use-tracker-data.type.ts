@@ -10,6 +10,7 @@ interface TrackerDataOptions {
   initialGrouping?: GroupDimension[];
   initialViewMode?: ViewMode;
   prefKey?: string;
+  gathersPlaces?: boolean;
 }
 
 interface TrackerStats {
@@ -38,6 +39,7 @@ interface TrackerRunInputs {
   checkRecords: readonly CheckRecord[];
   inventory: ReadonlySet<ItemId>;
   completed: ReadonlySet<CheckId>;
+  opened: ReadonlySet<CheckId>;
 }
 
 interface TrackerRun {

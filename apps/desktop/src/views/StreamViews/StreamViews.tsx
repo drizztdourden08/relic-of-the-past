@@ -3,6 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { ListDetailLayout } from '@drizztdourden08/tessera/composites';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { useStreamViews } from './behavior/useStreamViews';
+import { PriorityRow } from './sub-components/PriorityRow';
 import { RouteDetail } from './sub-components/RouteDetail';
 import { RouteGroupList } from './sub-components/RouteGroupList';
 import { StreamFooter } from './sub-components/StreamFooter';
@@ -22,6 +23,7 @@ const StreamViews = () => {
   return (
     <Box className="stream-views">
       <StreamHeader model={model} />
+      <PriorityRow model={model} />
       <StreamNotices model={model} />
       <Box className="stream-views__body">
         <ListDetailLayout

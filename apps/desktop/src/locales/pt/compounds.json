@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "Ligado: linhas além de uma porta de chave esperam as chaves que a lógica conta. Desligado: toda porta de chave pequena aparece como aberta",
   "tracker.panels.flat": "Sem agrupamento (lista simples)",
   "tracker.panels.remove": "Remover agrupamento por {name}",
+  "tracker.place.count": "{done} de {total}",
   "tracker.search.active": "{count, plural, one {# filtro ativo} other {# filtros ativos}}",
   "tracker.search.filters": "Filtros e opções de visualização",
   "tracker.search.label": "Buscar checks",

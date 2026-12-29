@@ -24,6 +24,8 @@
   "timing.in-step": "Calée sur le son",
   "timing.fastest": "La plus rapide",
   "timing.note": "Calées sur le son, les pages l'attendent, car il met plus de temps à arriver.",
+  "priority.switch": "Augmenter la priorité tant qu'une page est ouverte",
+  "priority.note": "Garde l'image fluide pendant qu'un jeu exigeant tourne. La priorité redevient normale à la fermeture de la dernière page.",
   "pages-open": "{count, plural, =0 {Aucune page ouverte} one {# page ouverte} other {# pages ouvertes}}",
   "from.this-computer": "Cet ordinateur",
   "from.network": "Réseau local",

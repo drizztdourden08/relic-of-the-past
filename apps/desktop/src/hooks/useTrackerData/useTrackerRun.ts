@@ -13,7 +13,7 @@ import { shownCheckTexts } from './shown-check-texts';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
-  const { session, runKind, checkRecords, inventory, completed } = inputs;
+  const { session, runKind, checkRecords, inventory, completed, opened } = inputs;
   const { placement } = session;
   const streaming = useStreamerMode();
   const foreignOwners = streaming ? undefined : session.foreignOwners;
@@ -30,13 +30,13 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
   const isRace = useProfilesStore((s) => s.active?.race !== undefined);
   const run: RunContext = useMemo(() => {
     if (!placement) return { kind: runKind, liveItems, shownTexts: shownCheckTexts };
-    if (streaming && !isRace) return { ...hideUnopened(placementView, completed), leftOpen, shownTexts: shownCheckTexts };
+    if (streaming && !isRace) return { ...hideUnopened(placementView, opened), leftOpen, shownTexts: shownCheckTexts };
     return closedKept({
       kind: runKind, placedItems: placementView.itemByCheck,
       foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
       leftOpen, shownTexts: shownCheckTexts,
-    }, isRace ? completed : null);
-  }, [placement, runKind, placementView, liveItems, streaming, isRace, completed, leftOpen]);
+    }, isRace ? opened : null);
+  }, [placement, runKind, placementView, liveItems, streaming, isRace, opened, leftOpen]);
 
   return { placementView, run };
 };

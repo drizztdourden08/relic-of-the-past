@@ -271,6 +271,8 @@
   "variable.play-hours.note": "Horas enteras jugadas en esta partida.",
   "variable.play-minutes-rest.note": "Minutos después de la última hora entera, de 0 a 59.",
   "variable.file-number.note": "Qué archivo de partida juegas, de 1 a 3.",
+  "variable.race-place.note": "Tu puesto en la carrera con otros, 0 sin carrera.",
+  "variable.race-racers.note": "Cuántos corren contigo, 0 sin carrera.",
   "variable.action.note": "1 cuando este botón hace la acción: levantar, hablar, leer, abrir.",
   "variable.slot-filled.note": "1 cuando este botón lleva algo que tienes, la espada o la acción.",
   "variable.side.note": "1 cuando está en un botón que también pasa las páginas del menú.",
