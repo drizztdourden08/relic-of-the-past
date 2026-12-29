@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "Tout en majuscules",
   "schema.glyph.press": "bouton de menu",
   "schema.glyph.press.note": "Dessine le bouton réglé par le joueur pour cette action de menu.",
+  "schema.glyph.tap": "ce que fait un clic",
+  "schema.glyph.tap.note": "L'action de menu envoyée par un clic ou un toucher sur l'image. Vide : celle qu'elle dessine.",
   "schema.repeat.list": "Liste",
   "schema.repeat.list.note": "Répète sur de vraies données du jeu, comme les objets, à la place d'un nombre.",
   "schema.part.page": "Zone de page",

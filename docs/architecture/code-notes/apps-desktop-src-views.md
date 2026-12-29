@@ -147,7 +147,7 @@ The ring of a dot says which layer or layers the flood reached the tile on; the 
 
 ## apps/desktop/src/views/GameOverlay/behavior/useEnhancedAspectWatch.ts
 
-The other half of the host drawn styles' 16:9 rule: the window itself getting narrower. The
+The other half of the host drawn styles' 16:10 rule: the window itself getting narrower. The
 settings screen already drops the style when a setting narrows the ratio, but with
 `aspectRatio: 'auto'` the ratio is measured from the live viewport, so a player who drags the window
 in changed nothing settings can see and would keep a clipped HUD until the next settings change.

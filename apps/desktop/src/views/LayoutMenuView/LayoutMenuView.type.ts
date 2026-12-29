@@ -1,6 +1,8 @@
 /* @layer renderer-hud @kind types */
 import type { CSSProperties } from 'react';
-import type { HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuState, HudMenuView, PlacedNode, Size } from '@rotp/hud';
+import type {
+  HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuPress, HudMenuState, HudMenuView, PlacedNode, Size,
+} from '@rotp/hud';
 import type { MenuTap, MenuTapListener } from '@app/input/menu-presses';
 import type { MenuGame } from '@app/hud/menu-data';
 import type { HudMenuHero } from '../../compounds/HudNodeRenderer';
@@ -65,6 +67,7 @@ interface MenuEngine {
   placed: readonly PlacedNode[];
   focus: string | null;
   numbers: Record<string, number>;
+  canPress: (on: HudMenuPress) => boolean;
   send: (eventOf: MenuEventOf) => void;
 }
 

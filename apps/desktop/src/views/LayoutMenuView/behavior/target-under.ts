@@ -1,11 +1,11 @@
 /* @layer renderer-hud @kind logic */
 import { touchTargetAt } from '@rotp/hud';
 import type { HudTouchTarget } from '@rotp/hud';
-import { SPOT_REACH_PX } from './menu-touch.constants';
-import type { MenuTouchInput, Spot, TouchSearch } from './menu-touch.type';
+import { SPOT_REACH_PX } from './menu-pointer.constants';
+import type { MenuPointerInput, PointerSearch, Spot } from './menu-pointer.type';
 
 const targetUnder = (
-  { x, y }: Spot, { kinds, reach, onButtons }: TouchSearch, input: MenuTouchInput,
+  { x, y }: Spot, { kinds, reach, onButtons }: PointerSearch, input: MenuPointerInput,
 ): HudTouchTarget | null => {
   const { menu, placed, scale, spots, containerRef } = input;
   const box = containerRef.current?.getBoundingClientRect();

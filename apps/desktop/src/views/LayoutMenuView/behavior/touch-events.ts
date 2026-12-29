@@ -2,10 +2,16 @@
 import { menuScope, resolvePress } from '@rotp/hud';
 import type { HudAction, HudMenuState } from '@rotp/hud';
 import type { MenuEventOf } from '../LayoutMenuView.type';
-import { PICKS_UP } from './menu-touch.constants';
+import { PICKS_UP } from './menu-pointer.constants';
 
 const touchEvents = {
   point: (at: string): MenuEventOf => () => ({ kind: 'point', at }),
+
+  hover: (at: string): MenuEventOf => (_, { focusables }) => (
+    focusables.some(({ id }) => id === at) ? { kind: 'point', at } : null
+  ),
+
+  goBack: ((state) => ({ kind: 'press', on: state.picked ? 'pause' : 'cancel' })) satisfies MenuEventOf,
 
   leavePanel: (at: string): MenuEventOf => (state, view) => (
     view.elsewhere?.some(({ id }) => id === at) && resolvePress('cancel', state, view)?.press.act.do === 'close-panel'

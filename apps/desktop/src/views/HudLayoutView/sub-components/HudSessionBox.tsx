@@ -5,7 +5,7 @@ import { HudBox } from '../../../primitives/HudBox';
 import type { HudSessionBoxProps } from './HudSessionBox.type';
 
 const HudSessionBox = forwardRef<HTMLElement, HudSessionBoxProps>((props, ref) => {
-  const { touchable, fade, spills = false, handlers, children } = props;
+  const { touchable, reacts = false, fade, spills = false, handlers, children } = props;
   const stage = useHudStage();
 
   return (
@@ -14,7 +14,7 @@ const HudSessionBox = forwardRef<HTMLElement, HudSessionBoxProps>((props, ref) =
       {...handlers}
       style={{
         ...stage, overflow: spills ? 'visible' : 'hidden', touchAction: 'none',
-        pointerEvents: touchable ? 'auto' : 'none', ...fade,
+        pointerEvents: touchable ? 'auto' : 'none', cursor: reacts ? 'pointer' : 'default', ...fade,
       }}
     >
       {children}

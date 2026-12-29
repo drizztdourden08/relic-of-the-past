@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Parties améliorées",
   "hud-enhanced-parts.description": "Choisissez quels éléments du HUD sont remplacés par la surcouche améliorée. Les parties non choisies gardent le rendu d'origine du jeu.",
   "hud-style.label": "Style",
-  "hud-style.description": "Original est le HUD du jeu lui-même. Moderne confie le HUD et le menu pause à l'appli et ajoute le schéma de commandes moderne. Nécessite un écran en 16:9 ou plus large.",
+  "hud-style.description": "Original est le HUD du jeu lui-même. Moderne confie le HUD et le menu pause à l'appli et ajoute le schéma de commandes moderne. Nécessite un écran en 16:10 ou plus large.",
   "hud-ratio.label": "Format d'image",
   "hud-ratio.description": "Format de la surcouche améliorée. Identique la garde synchronisée avec la vue du jeu.",
   "section.hud-main.title": "HUD principal",

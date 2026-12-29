@@ -393,7 +393,7 @@ The shipped block is `{ x: 8, y: 6, w: 116, h: 38 }`: life 8..88 x 6..22, magic 
 
 ## packages/hud/src/layouts/vitals-reserve/vitals-reserve.constants.ts
 
-`REFERENCE_VIEW` is 16:9 at 224 lines (398 by 224), the narrowest display a host drawn style allows. The vitals are top left anchored in every shipped layout, so it only matters if a layout ever anchors them to an edge that moves with the display.
+`REFERENCE_VIEW` is 16:10 at 224 lines (358 by 224), the narrowest display a host drawn style allows. The vitals are top left anchored in every shipped layout, so it only matters if a layout ever anchors them to an edge that moves with the display.
 
 ## packages/hud/src/layouts/vitals-reserve/vitals-reserve.ts
 

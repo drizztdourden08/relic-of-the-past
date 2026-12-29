@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Förbättrade delar",
   "hud-enhanced-parts.description": "Välj vilka HUD-komponenter som ersätts av det förbättrade överlägget. Delar som inte väljs fortsätter använda spelets originalrendering.",
   "hud-style.label": "Stil",
-  "hud-style.description": "Original är spelets egen HUD. Modern lämnar HUD:en och pausmenyn till appen och lägger till det moderna kontrollschemat. Kräver en skärm på 16:9 eller bredare.",
+  "hud-style.description": "Original är spelets egen HUD. Modern lämnar HUD:en och pausmenyn till appen och lägger till det moderna kontrollschemat. Kräver en skärm på 16:10 eller bredare.",
   "hud-ratio.label": "Bildformat",
   "hud-ratio.description": "Bildformat för det förbättrade överlägget. Matcha håller det synkroniserat med spelvyn.",
   "section.hud-main.title": "Huvud-HUD",

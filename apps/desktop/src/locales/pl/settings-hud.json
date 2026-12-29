@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Ulepszone części",
   "hud-enhanced-parts.description": "Wybierz, które elementy HUD zastępuje ulepszona nakładka. Niewybrane części nadal używają oryginalnego renderowania gry.",
   "hud-style.label": "Styl",
-  "hud-style.description": "Oryginalny to HUD samej gry. Nowoczesny oddaje HUD i menu pauzy aplikacji oraz dodaje nowoczesny schemat sterowania. Wymaga wyświetlacza 16:9 lub szerszego.",
+  "hud-style.description": "Oryginalny to HUD samej gry. Nowoczesny oddaje HUD i menu pauzy aplikacji oraz dodaje nowoczesny schemat sterowania. Wymaga wyświetlacza 16:10 lub szerszego.",
   "hud-ratio.label": "Proporcje obrazu",
   "hud-ratio.description": "Proporcje ulepszonej nakładki. Dopasuj synchronizuje je z widokiem gry.",
   "section.hud-main.title": "Główny HUD",

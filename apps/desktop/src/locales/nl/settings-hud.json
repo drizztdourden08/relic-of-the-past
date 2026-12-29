@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Verbeterde onderdelen",
   "hud-enhanced-parts.description": "Kies welke HUD-onderdelen door de verbeterde overlay worden vervangen. Niet gekozen onderdelen blijven de originele spelweergave gebruiken.",
   "hud-style.label": "Stijl",
-  "hud-style.description": "Origineel is de eigen HUD van het spel. Modern geeft de HUD en het pauzemenu aan de app en voegt het moderne besturingsschema toe. Vereist een scherm van 16:9 of breder.",
+  "hud-style.description": "Origineel is de eigen HUD van het spel. Modern geeft de HUD en het pauzemenu aan de app en voegt het moderne besturingsschema toe. Vereist een scherm van 16:10 of breder.",
   "hud-ratio.label": "Beeldverhouding",
   "hud-ratio.description": "Beeldverhouding voor de verbeterde overlay. Overeenkomen houdt hem gelijk met het spelkijkvenster.",
   "section.hud-main.title": "Hoofd-HUD",
