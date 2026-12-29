@@ -7,11 +7,13 @@ import { renderReceiptMessage } from '../receipt-text/render-receipt-message';
 import { capacityRungLinesOf } from '../receipt-text/capacity-rung-lines';
 import { capacityFixedLinesOf } from '../receipt-text/capacity-fixed-lines';
 import { pondLinesOf } from '../receipt-text/pond-lines';
+import { isGiverLocation } from '../world/location-record';
 import { pondPlanOf } from '../world/pond/pond-plan';
 import { isForeignItem } from '../archipelago/foreign-item';
 import { wishPondLinesOf } from './wish-pond-lines';
 import { foreignItemLine } from './foreign-item-line';
 import { appendGiverLines } from './giver-messages';
+import { appendGuideLines } from './guide-messages';
 import { appendHintLines } from './hint-messages';
 import { appendPondDemandLines } from './pond-demand-messages';
 import { NO_POND_LINES } from './receipt-plan-messages.constants';
@@ -51,6 +53,7 @@ const entryLine = (entry: PlanEntry, { countOf, foreignItemOf, voice }: ReceiptT
     kind: entry.planClass === 'deliver' ? 'delivered' : 'physical',
     itemName: itemKeyName(entry.item),
     locationName: locationTextOf(entry.location, voice),
+    fromGiver: isGiverLocation(entry.location),
     count: countOf(entry.location),
     voice,
   }));
@@ -90,7 +93,10 @@ const buildPlanReceiptTexts = (
   const pondDemandLines = appendPondDemandLines(placement, lines, voice);
   return {
     lines, indexByLocation, fallbackByLocation, rungIndexByFamily, fixedLines, pondLines, wishPondLines, pondDemandLines,
-    hintLines: [...appendHintLines(placement, lines, sources), ...appendGiverLines(placement, lines, sources)],
+    hintLines: [
+      ...appendHintLines(placement, lines, sources), ...appendGiverLines(placement, lines, sources),
+      ...appendGuideLines(placement, lines, sources),
+    ],
   };
 };
 

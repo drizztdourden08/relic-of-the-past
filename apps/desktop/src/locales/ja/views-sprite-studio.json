@@ -75,6 +75,7 @@
   "detail.whatIsReplaced": "置き換えるもの",
   "detail.where": "登場する場所",
   "editor.changes": "{count, plural, other {#件の変更}}",
+  "editor.draw": "描く",
   "editor.label": "{name}の絵",
   "editor.tools": "ツール",
   "editor.under": "下に表示",

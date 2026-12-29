@@ -38,13 +38,17 @@ type ShowFilter = 'all' | 'replaced' | 'game';
 
 type StudioDialog = 'export' | 'package' | null;
 
+type ListColumn = 'packs' | 'sprites' | 'selected';
+
+type EditColumn = 'draw' | 'pictures' | 'colors';
+
 interface SpriteStudioProps {
   host: SpriteStudioHost;
   targets?: readonly SpriteTargetRecord[];
 }
 
 export type {
-  BuildingArt, EntryFamily, EntryTab, ItemPlace, PackPreviewResult, PackPreviewSession, ScenePlace, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
+  BuildingArt, EditColumn, EntryFamily, EntryTab, ItemPlace, ListColumn, PackPreviewResult, PackPreviewSession, ScenePlace, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
   StudioBxelFollow, StudioBxelHost, StudioCells, StudioColors, StudioDialog, StudioEntry, StudioEntryKind, StudioExportRequest,
   StudioPack, StudioPackageRequest, StudioPreview, StudioRegion, StudioReplacement,
 };

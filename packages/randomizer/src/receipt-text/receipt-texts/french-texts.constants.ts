@@ -22,6 +22,7 @@ const FRENCH_TEXTS: TranslatedTexts = {
     sentItem: 'Envoyé à {player}: {item}!',
     sentAlone: 'Envoyé à {player}!',
     anotherPlayer: 'un autre joueur',
+    anotherSender: 'Un autre joueur',
   },
   flavours: {
     'small-key': {
@@ -42,6 +43,10 @@ const FRENCH_TEXTS: TranslatedTexts = {
       plain: ['{item}, prête à servir: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, prête à servir: {place}. La collection est complète.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, déjà remplie: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, déjà remplie: {place}. La collection est complète.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Il s\'élève enfin: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Il s\'élève enfin: {place}. C\'était le dernier.', '{item}! {place}.', '{item}!'],
@@ -57,6 +62,7 @@ const FRENCH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! L\'arc sert enfin à quelque chose: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Caché ici depuis toujours: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} l\'avait depuis toujours.', '{item}! De: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

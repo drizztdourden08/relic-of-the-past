@@ -1,6 +1,7 @@
 /* @layer tests @kind test */
 import { describe, expect, it, vi } from 'vitest';
 import { baselineEntriesOf } from '@rotp/randomizer';
+import { rotpApGrantedInWorld } from '@app/randomizer/rotp-randomizer/rotp-ap-granted-in-world';
 import { rebaselineEntries } from '../ap-rebaseline';
 import type { CreateSocket } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { PhysicalPlan } from '@rotp/randomizer';
@@ -94,6 +95,7 @@ describe('the offline baseline', { tags: ['critical'] }, () => {
     entries: [
       { location: 'check-019', item: 'item-bow', checkId: 'check-019', planClass: 'override-npc' },
       { location: 'check-001', item: 'item-bow', checkId: 'check-001', planClass: 'deliver' },
+      { location: 'slot-pond-wishing-3', item: 'item-bow', planClass: 'override-scripted' },
     ],
     errors: [],
     counts: {
@@ -109,9 +111,19 @@ describe('the offline baseline', { tags: ['critical'] }, () => {
   };
 
   it('reports an armed pickup the save shows and the server lacks', () => {
-    expect(baselineEntriesOf(plan).map((entry) => entry.key)).toEqual(['check-019']);
+    expect(baselineEntriesOf(plan).map((entry) => entry.key)).toEqual(['check-019', 'slot-pond-wishing-3']);
     expect(rebaselineEntries({ ...input, isKnownReported: () => false }).toReport).toEqual(['check-019']);
     expect(rebaselineEntries({ ...input, isKnownReported: () => true }).toReport).toEqual([]);
+  });
+
+  it('a pond gift with no check record is read by its own key', () => {
+    const taken = new Set(['slot-pond-wishing-3']);
+    const isComplete = (entry: { checkId?: string }): boolean => entry.checkId !== undefined && taken.has(entry.checkId);
+    expect(rebaselineEntries({ ...input, isComplete, isKnownReported: () => false }).toReport).toEqual(['slot-pond-wishing-3']);
+  });
+
+  it('names every place the game grants by itself, so its echo is not given twice', () => {
+    expect(rotpApGrantedInWorld(plan)).toEqual(['check-019', 'slot-pond-wishing-3']);
   });
 
   it('a local session adopts it silently', () => {

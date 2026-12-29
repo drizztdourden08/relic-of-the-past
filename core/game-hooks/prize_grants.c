@@ -34,6 +34,9 @@
 // The native receive id every crystal presents as.
 #define PRIZE_CRYSTAL_ITEM 0x20
 
+enum { kPalace_Darkness = 6,
+       kMapIcons_Crystals = 7 };
+
 // Save bytes, with addresses allocated in save_bytes.h, THE registry. Two bytes carrying one
 // bit per palace index (0-12) for "this dungeon's reward was handed over", and one byte
 // naming the crystal the receipt in flight must bank (0 for none). Nothing here reads or
@@ -128,6 +131,10 @@ bool GameHook_DungeonPrizeTaken(int vanilla_flagged) {
   return TakenBit(palace);
 }
 
+bool GameHook_PalacePrizeTaken(int palace) {
+  return GameHook_GiverTaken((EventId)(kEvent_PrizeTaken_Sewers + palace), false) || TakenBit(palace);
+}
+
 // Record that the reward of the dungeon the player is standing in was handed over. Called
 // from the substitution seam (npc_overrides.c) for every grant it applies: only a falling
 // boss reward qualifies (receipt method 3 carrying one of the four native reward ids)
@@ -137,6 +144,8 @@ void GameHook_NoteDungeonPrizeGrant(uint8 vanilla_item) {
   if (item_receipt_method != 3 || !IsVanillaPrizeItem(vanilla_item)) return;
   int palace = BYTE(cur_palace_index_x2) >> 1;
   MarkTaken(palace);
+  if (palace == kPalace_Darkness && savegame_map_icons_indicator < kMapIcons_Crystals)
+    savegame_map_icons_indicator = kMapIcons_Crystals;
   printf("[Randomizer] Dungeon prize claimed: palace %d (vanilla item 0x%02x)\n", palace, vanilla_item);
 }
 

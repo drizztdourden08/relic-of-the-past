@@ -1,13 +1,17 @@
 /* @layer renderer-app @kind logic */
 import type { OrientationLayout, TouchEmit } from '@rotp/features';
 import { buildPadState, movementRadiusPx, readDpad, readStick } from '@rotp/input-mapping';
-import type { ScreenBox } from '@rotp/input-mapping';
+import type { DpadReading, ScreenBox } from '@rotp/input-mapping';
 import { IDLE_VIEW } from '../TouchControls.constants';
 import type { TouchSession, TouchViewState } from '../TouchControls.type';
 import { DIRECTIONS } from './derive-touch-state.constants';
 import type { Derived } from './derive-touch-state.type';
 
-const deriveTouchState = (sessions: ReadonlyMap<number, TouchSession>, layout: OrientationLayout, box: ScreenBox): Derived => {
+const axesOf = ({ up, down, left, right }: DpadReading): [number, number] => [Number(right) - Number(left), Number(down) - Number(up)];
+
+const deriveTouchState = (
+  sessions: ReadonlyMap<number, TouchSession>, layout: OrientationLayout, box: ScreenBox, dpadIsStick = false,
+): Derived => {
   const pressed = new Set<string>();
   const emits = new Set<TouchEmit>();
   let stickAxes: [number, number] | null = null;
@@ -25,7 +29,8 @@ const deriveTouchState = (sessions: ReadonlyMap<number, TouchSession>, layout: O
     const radius = movementRadiusPx(layout, box);
     if (layout.movementType === 'dpad') {
       const dpad = readDpad(session.point, session.base, radius);
-      DIRECTIONS.forEach((dir) => { if (dpad[dir]) emits.add(dir); });
+      if (dpadIsStick) stickAxes = axesOf(dpad);
+      else DIRECTIONS.filter((dir) => dpad[dir]).forEach((dir) => emits.add(dir));
       view = { ...view, dpad };
       continue;
     }

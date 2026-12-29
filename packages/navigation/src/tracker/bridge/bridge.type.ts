@@ -6,6 +6,7 @@ type InventoryChangedListener = (inventory: Set<ItemId>) => void;
 type UnknownItemEntry = { id: number; method: number; timestamp: number };
 type UnknownItemListener = (items: UnknownItemEntry[]) => void;
 type CompletedChecksListener = (checks: Set<CheckId>) => void;
+type ChecksRetakenListener = (checks: readonly CheckId[]) => void;
 type EventStatusListener = (status: ReadonlyMap<CheckId, boolean>) => void;
 
 interface TrackerState {
@@ -13,6 +14,7 @@ interface TrackerState {
   readonly inventoryListeners: Set<InventoryChangedListener>;
   readonly unknownItemListeners: Set<UnknownItemListener>;
   readonly completedChecksListeners: Set<CompletedChecksListener>;
+  readonly checksRetakenListeners: Set<ChecksRetakenListener>;
   readonly eventStatusListeners: Set<EventStatusListener>;
   currentInventory: Set<ItemId>;
   currentCompletedChecks: Set<CheckId>;
@@ -23,5 +25,5 @@ interface TrackerState {
 
 export type {
   ItemReceivedListener, InventoryChangedListener, UnknownItemEntry, UnknownItemListener,
-  CompletedChecksListener, EventStatusListener, TrackerState,
+  ChecksRetakenListener, CompletedChecksListener, EventStatusListener, TrackerState,
 };

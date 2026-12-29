@@ -6,24 +6,37 @@ import { useHudDrawing } from '../../../HudLayoutView/behavior/useHudDrawing';
 import { useHudViewport } from '../../../HudLayoutView/behavior/useHudViewport';
 import { HudSessionBox } from '../../../HudLayoutView/sub-components/HudSessionBox';
 import { eventOfTap } from '../../behavior/event-of-tap';
+import { stayingNodes } from '../../behavior/staying-nodes';
+import { useMenuTouch } from '../../behavior/useMenuTouch';
+import { useTouchTargets } from '../../behavior/useTouchTargets';
 import { useMenuEngine } from '../../behavior/useMenuEngine';
 import { useMenuFeed } from '../../behavior/useMenuFeed';
 import { usePressedSlot } from '../../behavior/usePressedSlot';
 import { useSessionDrawing } from '../../behavior/useSessionDrawing';
 import type { MenuSessionProps } from '../../LayoutMenuView.type';
+import { DragPicture } from '../DragPicture';
+import { TouchTargets } from '../TouchTargets';
 
 const MenuSession = (props: MenuSessionProps) => {
   const { menu, open, fade, relay, hero, snapshot } = props;
 
-  const glyphPack = useHudLayoutStore((s) => s.layout.glyphPack);
-  const { containerRef, scale, view } = useHudViewport();
-  const { ctx, art } = useHudDrawing(scale, glyphPack);
+  const viewport = useHudViewport();
+  const { containerRef, scale, view, isMeasured } = viewport;
+  const hud = useHudDrawing(scale, useHudLayoutStore((s) => s.layout.glyphPack));
+  const { ctx, art } = hud;
   const { pressed, notePress } = usePressedSlot();
   const scope = useMemo(() => ({ ...art.dataScope, pressed_slot: pressed }), [art.dataScope, pressed]);
   const feed = useMenuFeed(scope);
-  const { placed, focus, numbers, send } = useMenuEngine({ menu, feed, size: view, ctx });
+  const engine = useMenuEngine({ menu, feed, size: view, ctx });
+  const { placed, focus, numbers, send } = engine;
+  const { spots, nodes: onButtons } = useTouchTargets(viewport, hud);
+  const { drag, showsButtons, handlers } = useMenuTouch({ ...engine, menu, open, scale, spots, containerRef });
   const drawing = useSessionDrawing({ menu, hero, snapshot, open, focus, send });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
+  const nodes = useMemo(() => {
+    if (!isMeasured) return [];
+    return open ? placed : stayingNodes(placed);
+  }, [isMeasured, open, placed]);
 
   useEffect(() => {
     if (!open) return;
@@ -35,8 +48,16 @@ const MenuSession = (props: MenuSessionProps) => {
   }, [notePress, open, relay, send]);
 
   return (
-    <HudSessionBox ref={containerRef} touchable={open} fade={fade}>
-      <HudNodeRenderer nodes={placed} {...art} dataScope={dataScope} menu={drawing} />
+    <HudSessionBox ref={containerRef} touchable={open} fade={fade} spills={showsButtons} handlers={handlers}>
+      <HudNodeRenderer nodes={nodes} {...art} dataScope={dataScope} menu={drawing} />
+      {showsButtons && (
+        <TouchTargets spots={spots} scale={scale}><HudNodeRenderer nodes={onButtons} {...art} /></TouchTargets>
+      )}
+      <DragPicture drag={drag} placed={nodes}>
+        {(held, origin) => (
+          <HudNodeRenderer nodes={held} {...art} origin={origin} dataScope={dataScope} menu={{ ...drawing, veil: undefined }} />
+        )}
+      </DragPicture>
     </HudSessionBox>
   );
 };

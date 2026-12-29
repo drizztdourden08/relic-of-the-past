@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
-import type { EntryTab, PackPreviewResult, ShowFilter, StudioEntryKind } from './SpriteStudio.type';
+import type { EntryTab,PackPreviewResult, ShowFilter, StudioEntryKind } from './SpriteStudio.type';
 
 const ENTRY_TABS: readonly EntryTab[] = ['all', 'people', 'animals', 'enemies', 'bosses', 'things', 'items', 'buildings'];
 

@@ -62,6 +62,10 @@ const JAPANESE_FLAVOURS: TranslatedTexts['flavours'] = {
       'ビンを 手に入れた!',
     ],
   },
+  'filled-bottle': {
+    plain: ['{place}で {item}を 手に入れた! なかみも はいっている。', '{place}の {item}だ!', '{item}を 手に入れた!'],
+    last: ['{place}で {item}を 手に入れた! これで 全部 そろった。', '{place}の {item}だ!', '{item}を 手に入れた!'],
+  },
   crystal: {
     plain: [
       '{place}から {item}が すがたを あらわした!',
@@ -123,6 +127,14 @@ const JAPANESE_FLAVOURS: TranslatedTexts['flavours'] = {
   standard: {
     plain: [
       '{item}は ずっと {place}に かくされて いた!',
+      '{place}の {item}だ!',
+      '{item}を 手に入れた!',
+      'アイテムを 手に入れた!',
+    ],
+  },
+  giver: {
+    plain: [
+      '{item}は ずっと {place}が 持って いた!',
       '{place}の {item}だ!',
       '{item}を 手に入れた!',
       'アイテムを 手に入れた!',

@@ -75,6 +75,7 @@
   "detail.whatIsReplaced": "O que é substituído",
   "detail.where": "Onde aparece",
   "editor.changes": "{count, plural, one {# alteração} other {# alterações}}",
+  "editor.draw": "Desenhar",
   "editor.label": "Imagens de {name}",
   "editor.tools": "Ferramentas",
   "editor.under": "Embaixo",

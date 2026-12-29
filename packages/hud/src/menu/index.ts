@@ -8,6 +8,8 @@ export { layoutQuick, openQuick, reduceQuick } from './quick';
 export { reduceMenu } from './reduce';
 export { resolvePress } from './resolve-press';
 export { showPanel } from './show-panel';
+export { touchTargetAt } from './touch';
+export type { HudTouchTarget } from './touch';
 export type { HudMenuData, HudMenuEntry, HudMenuScope, HudWordsReader } from './menu-data.type';
 export type {
   FillWords, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick,

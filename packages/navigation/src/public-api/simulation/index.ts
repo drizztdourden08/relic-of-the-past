@@ -68,5 +68,5 @@ export {
 } from '../../hand-play';
 export type {
   FloorSwitch, HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, NearNode, NodeTest, ObstacleFinder, ObstacleView, OutdoorView,
-  RoomFacts, TileThing, WalkDirection, WalkGround, WalkRoutes, WalkStep, WayBlocker, WorldPoint,
+  RoomFacts, RoomTorch, TileThing, WalkDirection, WalkGround, WalkRoutes, WalkStep, WayBlocker, WorldPoint,
 } from '../../hand-play';

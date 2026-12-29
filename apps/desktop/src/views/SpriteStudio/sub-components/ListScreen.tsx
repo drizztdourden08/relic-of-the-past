@@ -9,12 +9,12 @@ import { useListTools } from '../behavior/useListTools';
 import { DETAIL_PANEL_WIDTH, LIST_PANEL_WIDTH } from '../SpriteStudio.constants';
 import { EntryDetail } from './EntryDetail';
 import { PackFileButtons } from './PackFileButtons';
-import { PackList } from './PackList';
+import { PackPanel } from './PackPanel';
 import { TargetGrid } from './TargetGrid';
 
 const ListScreen = ({ model }: StudioScreenProps) => {
   const t = useT();
-  const { host, entries, view, filter, actions } = model;
+  const { entries, view, filter } = model;
   const { pack } = view;
   const toolbar = useListTools(filter);
   const count = entries.filter((entry) => entryInPack(entry, pack)).length;
@@ -39,20 +39,7 @@ const ListScreen = ({ model }: StudioScreenProps) => {
         title: t('views-sprite-studio:packs.title'),
         width: LIST_PANEL_WIDTH,
         storageKey: 'sprite-studio-packs',
-        content: (
-          <StudioPanelContent>
-            <PackList
-              packs={host.packs}
-              selectedId={pack?.id}
-              onSelect={view.selectPack}
-              onCreate={() => void actions.create()}
-              onMove={actions.move}
-              onToggle={(packId, on) => void host.setPackOn(packId, on)}
-              onRemove={(packId) => void host.removePack(packId)}
-              onPackage={() => view.openDialog('package')}
-            />
-          </StudioPanelContent>
-        ),
+        content: <PackPanel model={model} />,
       }}
       end={{
         title: t('views-sprite-studio:detail.title'),

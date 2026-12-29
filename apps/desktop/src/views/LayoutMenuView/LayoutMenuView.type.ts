@@ -59,7 +59,7 @@ interface MenuEngineInput {
   ctx: HudDrawing['ctx'];
 }
 
-type MenuEventOf = (state: HudMenuState, view: HudMenuView) => HudMenuEvent;
+type MenuEventOf = (state: HudMenuState, view: HudMenuView) => HudMenuEvent | null;
 
 interface MenuEngine {
   placed: readonly PlacedNode[];

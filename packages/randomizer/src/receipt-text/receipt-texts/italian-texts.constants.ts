@@ -22,6 +22,7 @@ const ITALIAN_TEXTS: TranslatedTexts = {
     sentItem: 'Inviato a {player}: {item}!',
     sentAlone: 'Inviato a {player}!',
     anotherPlayer: 'un altro giocatore',
+    anotherSender: 'Un altro giocatore',
   },
   flavours: {
     'small-key': {
@@ -42,6 +43,10 @@ const ITALIAN_TEXTS: TranslatedTexts = {
       plain: ['{item}, pronta all\'uso: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, pronta all\'uso: {place}. Ora le hai tutte.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, già piena: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, già piena: {place}. Ora le hai tutte.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Qui si leva in alto: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Qui si leva in alto: {place}. Era l\'ultimo.', '{item}! {place}.', '{item}!'],
@@ -57,6 +62,7 @@ const ITALIAN_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Ora l\'arco serve a qualcosa: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Era qui fin dall\'inizio: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} ce l\'aveva fin dall\'inizio.', '{item}! Da: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

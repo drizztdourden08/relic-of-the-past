@@ -22,6 +22,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
     sentItem: 'An {player} geschickt: {item}!',
     sentAlone: 'An {player} geschickt!',
     anotherPlayer: 'jemand anderen',
+    anotherSender: 'Jemand anderes',
   },
   flavours: {
     'small-key': {
@@ -42,6 +43,10 @@ const GERMAN_TEXTS: TranslatedTexts = {
       plain: ['{item}, einsatzbereit: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, einsatzbereit: {place}. Damit hast du alle.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, schon gefüllt: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, schon gefüllt: {place}. Damit hast du alle.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Hier steigt er empor: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Hier steigt er empor: {place}. Das war der letzte.', '{item}! {place}.', '{item}!'],
@@ -57,6 +62,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Jetzt lohnt sich der Bogen: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Die ganze Zeit hier versteckt: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} hatte das die ganze Zeit.', '{item}! Von: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

@@ -11,5 +11,6 @@
   "msu.trackNotFound": "Traccia non trovata: {file}",
   "msu.noTracks": "Non sono state trovate tracce da installare.",
   "import.failed": "L'importazione non è riuscita.",
-  "download.failed": "Download non riuscito: HTTP {status}"
+  "download.failed": "Download non riuscito: HTTP {status}",
+  "download.unreachable": "Impossibile scaricare il file. Controlla l'indirizzo e la connessione."
 }

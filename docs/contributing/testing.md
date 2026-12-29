@@ -108,8 +108,8 @@ With either flag, the `--auto-state` save load and the `--input-script` wait (up
 ```
 
 - `location-checked` is written when this instance reports a check (the line is written even if the server is not reachable yet; the report is then sent on connect).
-- `item-received` is written when an item the server sent is handed to the game, or arrives back as the echo of this instance's own pickup. `from` is the sending player, or `the server` for items the server sent itself; `self` is true when the sender is this slot.
-- `disconnected` reasons are `connection lost` (the link dropped; the client retries) and `session stopped`.
+- `item-received` is written when an item the server sent is handed to the game. `from` is the sending player, or `the server` for items the server sent itself; `self` is true when the sender is this slot. An item Link picked up himself comes back from the server as an echo; the game has already given it, so the echo writes no line.
+- `disconnected` carries the reason in English: `Connection lost` or `Could not reach the server` (the client retries), the text of a refusal, or the line of a closed session.
 
 For example, two instances playing the same multiworld, one through a lobby and one by hand:
 
@@ -190,7 +190,7 @@ Call it with the MCP `tools/call` request, once or many times while the app runs
 { "name": "rotp_check_location", "arguments": { "name": "Blind's Hideout - Top" } }
 ```
 
-The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. Load a game and connect first.
+The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. With Developer Tools off it is refused, like the tools below. Load a game and connect first.
 
 ## Moving Link and reading the game without playing it
 
@@ -311,7 +311,7 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 - `tile` and `position`, where the exit is, and `standTile`, `standPosition` and `standFloor`, a free spot before it.
 - `target`: `screenId`, `name`, `room`, `overworld`, `palace`. A field the data does not know is null. The name is the real shop or house, also when several of them share one room.
 - `state`: `open`, `locked-small-key`, `locked-big-key`, `bombable`, `shutter`, `switch-door`, `trap-door`, `needs-item`, `blocked` or `closed`. `open` means Link walks there and through it now. A door that a switch opened is `open`: the live tiles decide.
-- `opens`, what opens a shut door, read from the room: the floor switch at a point (and the pot it is under), the enemies to defeat, the block to push, the statue to hold a switch with, a key, a bomb. Some doors take a small key on one side and the big key on the other; `opens` then names both.
+- `opens`, what opens a shut door, read from the room: the floor switch at a point (and the pot it is under), the enemies to defeat, the block to push, the statue to hold a switch with, a key, a bomb. Some doors take a small key on one side and the big key on the other; `opens` then names both. A door that is open only while Link looks away from it says so and names the direction to face. For a shutter that opens by its torches, `opens` gives each torch, how many frames a torch burns, and how many frames are left on the ones that burn now.
 - `inTheWay`, what stands between Link and the exit, in order, each with `kind` (`bush`, `pot`, `light-rock`, `push-block`, `bombable wall`, `shutter`, `raised-peg`, `deep-water`, `ledge`, `pit` and so on), `position`, `needs` (the item), `has` (whether he has it) and `opens`. `requirements` names the items he lacks. An empty list on a blocked exit means that no way on foot leads there from this part of the place.
 - `reachable`, true when Link can walk there now, `steps`, the walking distance in tiles, with 60 for a ledge jump, and `needsLedgeHop`, true when the way takes one.
 - `sameRoom`, true for a door between two parts of one room.
@@ -336,7 +336,7 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 ### Buttons
 
-- `rotp_use_item` is for a Y item: `bow`, `boomerang`, `hookshot`, `bombs`, `powder`, `fire-rod`, `ice-rod`, `bombos`, `ether`, `quake`, `lamp`, `hammer`, `flute`, `shovel`, `net`, `book`, `bottle`, `somaria`, `byrna`, `cape`, `mirror`. It selects the item through the item menu when another one is selected, by the shortest way over the rows and columns, then holds Y.
+- `rotp_use_item` is for a Y item: `bow`, `boomerang`, `hookshot`, `bombs`, `powder`, `mushroom`, `fire-rod`, `ice-rod`, `bombos`, `ether`, `quake`, `lamp`, `hammer`, `flute`, `shovel`, `net`, `book`, `bottle`, `somaria`, `byrna`, `cape`, `mirror`. It selects the item through the item menu when another one is selected, by the shortest way over the rows and columns, then holds Y. In a seed Link can own both items of a shared slot, such as the shovel and the flute. When the menu shows the other one, the tool swaps them with A.
 - `rotp_action` is for a named move: `sword`, `spin`, `dash`, `lift`, `throw`, `interact`. A `direction` turns Link first, and the button follows only once he faces that way. `throw` waits until a big rock is raised.
 - `rotp_press` is for any other button sequence.
 - `rotp_wait_until` runs frames until `play`, `dialogue`, `dialogue-closed`, `transition-done` or `item-text` holds, 600 frames at most unless `frames` says otherwise. `play` does not hold while Link sleeps in his bed or while a scene holds him, and a miss says what is in the way (a text box still open, for example).

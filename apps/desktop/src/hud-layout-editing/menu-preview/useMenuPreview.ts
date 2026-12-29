@@ -19,7 +19,7 @@ const useMenuPreview = (args: MenuPreviewArgs): MenuPreview | null => {
     const { placed, focus, numbers, veil } = shot;
     const all = [...placed];
     return {
-      placed: { all, buttons: [], rest: all, bounds: null }, numbers, drawing: { focus, hero, pressGlyph, veil }, trouble,
+      placed: { ...NOTHING_PLACED, all, rest: all }, numbers, drawing: { focus, hero, pressGlyph, veil }, trouble,
     };
   }, [hero, look, pressGlyph]);
 };

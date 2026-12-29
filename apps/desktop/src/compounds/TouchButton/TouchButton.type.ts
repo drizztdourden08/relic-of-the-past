@@ -10,6 +10,7 @@ interface TouchButtonProps {
   pressed: boolean;
   strength: number;
   selected?: boolean;
+  dressed?: boolean;
 }
 
 export type { TouchButtonProps };

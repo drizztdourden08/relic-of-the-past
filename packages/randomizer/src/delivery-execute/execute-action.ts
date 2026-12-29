@@ -17,7 +17,9 @@ const giveItem = (mod: EmscriptenModule, action: GiveItemAction): ExecuteOutcome
     const messageId = action.messageOf?.() ?? action.messageId;
     if (messageId !== undefined) armReceiptMessage(mod, messageId);
     const status = mod.ccall('WasmGrantItemWithReceipt', 'number', ['number'], [action.itemId]);
-    return status === RECEIPT_REFUSED ? 'refused' : 'done';
+    if (status === RECEIPT_REFUSED) return 'refused';
+    action.onTaken?.();
+    return 'done';
   }
   mod.ccall('WasmCheatGiveItem', null, ['number'], [action.itemId]);
   return 'done';
@@ -42,6 +44,8 @@ const executeAction = (action: DeliveryAction): ExecuteOutcome => {
   if (!mod) return isReceiptGrant(action) || action.type === 'quiet_receipt' ? 'refused' : 'done';
 
   switch (action.type) {
+    case 'already_held':
+      return 'settled';
     case 'quiet_receipt':
       return quietReceipt(mod, action);
     case 'give_item':

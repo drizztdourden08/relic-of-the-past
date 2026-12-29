@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const ENGLISH_HINTS: HintTexts = {
   place: ['{place} holds {item}.'],
+  giver: ['{place} has {item}.', '{place}: {item}.'],
   pair: [
     'The two west chests of {dungeon} hold {first} and {second}.',
     '{dungeon}, west chests: {first} and {second}.',

@@ -2,12 +2,14 @@
 import { moveCss } from './move-css';
 import { ownMove } from './own-move';
 import { resolveNodeAnimationStyle } from './resolve-node-animation';
+import { useEnteringNodes } from './useEnteringNodes';
 import { useLeavingNodes } from './useLeavingNodes';
 import { useMotionClock } from './useMotionClock';
 import { useNodeTransitionCss } from './useNodeTransitionCss';
 import { useReducedMotion } from './useReducedMotion';
 import type { CSSProperties } from 'react';
 import type { PlacedNode } from '@rotp/hud';
+import type { PassedMove } from './drawn-node.type';
 import type { HudNodeMotionResult, MotionInput, NodeAnimationResult } from './hud-node-motion.type';
 
 const useHudNodeMotion = (input: MotionInput): HudNodeMotionResult => {
@@ -30,10 +32,13 @@ const useHudNodeMotion = (input: MotionInput): HudNodeMotionResult => {
     return { ...animated(placed).css, ...(transition ? { transition } : {}) };
   };
 
+  const moveOf = (placed: PlacedNode): PassedMove | undefined => ownMove(placed) ?? contextFor(placed).move;
+  const isEntering = useEnteringNodes(nodes, moveOf);
+
   const moveFor = (placed: PlacedNode): CSSProperties => {
-    if (reducedMotion) return {};
-    const move = ownMove(placed) ?? contextFor(placed).move;
-    return moveCss(move, ghostOf.has(placed) ? 'exit' : 'enter', placed.rect, { scale: displayScale, scope: dataScope });
+    const isLeaving = ghostOf.has(placed);
+    if (reducedMotion || (!isLeaving && !isEntering(placed))) return {};
+    return moveCss(moveOf(placed), isLeaving ? 'exit' : 'enter', placed.rect, { scale: displayScale, scope: dataScope });
   };
 
   return {

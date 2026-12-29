@@ -25,6 +25,7 @@ const COMPLETION_BIT_BY_CHECK: ReadonlyMap<string, CompletionBit> = new Map([
   ['check-274', { bufferIndex: SUBSTITUTION_BYTE_2, mask: 0x02 }],
   ['check-040', { bufferIndex: SUBSTITUTION_BYTE_2, mask: 0x04 }],
   ['check-078', { bufferIndex: SUBSTITUTION_BYTE_2, mask: 0x08 }],
+  ['check-056', { bufferIndex: SUBSTITUTION_BYTE_2, mask: 0x10 }],
 ]);
 
 export { COMPLETION_BIT_BY_CHECK };

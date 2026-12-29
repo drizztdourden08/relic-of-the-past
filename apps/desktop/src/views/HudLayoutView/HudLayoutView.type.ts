@@ -19,12 +19,14 @@ interface HudViewport {
   containerRef: RefObject<HTMLDivElement | null>;
   scale: number;
   view: Size;
+  isMeasured: boolean;
 }
 
 interface PlacedLayout {
   all: readonly PlacedNode[];
   buttons: readonly PlacedNode[];
   rest: readonly PlacedNode[];
+  bands: readonly (readonly PlacedNode[])[];
   bounds: Rect | null;
 }
 

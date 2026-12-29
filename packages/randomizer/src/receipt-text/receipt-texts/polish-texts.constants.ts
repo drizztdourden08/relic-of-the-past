@@ -22,6 +22,7 @@ const POLISH_TEXTS: TranslatedTexts = {
     sentItem: 'Przesyłka dla {player}: {item}!',
     sentAlone: 'Przesyłka dla {player}!',
     anotherPlayer: 'innego gracza',
+    anotherSender: 'Inny gracz',
   },
   flavours: {
     'small-key': {
@@ -42,6 +43,10 @@ const POLISH_TEXTS: TranslatedTexts = {
       plain: ['{item}, gotowa do użycia: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, gotowa do użycia: {place}. Masz już wszystkie.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, już pełna: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, już pełna: {place}. Masz teraz wszystkie.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Tu unosi się w górę: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Tu unosi się w górę: {place}. To był ostatni.', '{item}! {place}.', '{item}!'],
@@ -57,6 +62,7 @@ const POLISH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Teraz łuk wreszcie się przyda: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Cały czas w ukryciu: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! Kto to miał cały czas? {place}!', '{item}! Od: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

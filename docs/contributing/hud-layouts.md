@@ -104,7 +104,8 @@ buttons and the D-pad stand (`face`, `dpad`) and in which order the other button
 The layout gives the look of one button in `button`, a node of its own. Inside it these
 numbers describe the button being drawn: `slot`, `filled`, `action`, `amount`, `has_amount`,
 `side`, `pressed`, `size`, `index`, `count`, `dpad`, and `x` and `y`, which say on which side of its group
-the button stands (-1, 0 or 1). `pressed` works in a menu.
+the button stands (-1, 0 or 1). `cross` is 1 when the buttons of the group stand around an empty middle,
+which leaves room there for the letters. `pressed` works in a menu.
 
 | Field | What it does |
 |-------|--------------|
@@ -115,6 +116,23 @@ the button stands (-1, 0 or 1). `pressed` works in a menu.
 | `faceGround`, `dpadGround` | something to draw behind a group |
 
 The same element is the play screen's button block and a menu's button map.
+
+### Touch controls
+
+With touch controls the buttons are on the screen, so a play screen draws no second set. The layout
+and its menu use the whole screen, also where the picture leaves room around it. A layout needs
+nothing for this:
+
+- Each slot that holds something is taken out of the button block and drawn on its touch button,
+  in the layout's own look.
+- Every other direct child of `screen` keeps its side, grows until its text can be read, and
+  moves aside for the touch buttons and the cutout of the phone. One from a lower corner goes to
+  the top, because the thumbs are at the bottom.
+- A menu keeps its places. A tap moves the cursor, a second tap does what `confirm` does. An item
+  can be dragged to a button, and every hint and every page tab can be tapped.
+
+`onScreen` in `packages/hud/data/controllers/touch.json` holds the size a layout grows to and the
+room beside a touch button.
 
 ### Rupee
 
@@ -146,8 +164,17 @@ with their size and corner widths in `packages/hud/data/art.json`. A layout name
 `menu.panels` holds panels that open over the menu. The actions `open-panel`, `toggle-panel`,
 `close-panel` and `step-panel` work them, and several can be open while one has the cursor.
 A panel with `at` opens beside the part under the cursor, on the other side when there is no
-room. One with `focus: false` only shows something, and `when` opens it by itself. `enter` and
-`exit` say how it moves: `from` is the side of the screen, `distance` how far.
+room. With `outside`, the id of a box, it lines up with the cursor but stays clear of that box: the
+list of swords in Compact stands on top of the dock. One with `focus: false` only shows something, and
+`when` opens it by itself. Its texts are about the thing under the cursor, also while the cursor is in
+another panel. `enter` and `exit` say how it moves: `from` is the side of the screen, `distance` how far.
+
+A container inside the menu can have its own `transition` with `enter` and `exit`. It moves when the
+menu opens and closes, so one part can come from the bottom while another comes from the top.
+The `when` of a `transition` can read `delta`, how far a thing moved. A row that goes round uses it to
+glide by one place and to jump when an entry changes sides.
+
+The action `save` writes the file and leaves the menu open. With `"close": true` the game goes on.
 
 The list `versions` holds the versions of the thing the panel was opened on: the swords, the
 two boomerangs, the shovel and the flute (`packages/hud/data/versions.json`). The action `choose` wears or
@@ -160,6 +187,9 @@ A page with `tab: false` stays out of the row of tabs. The action `page` opens i
 A container with `scroll: "round-x"` or `"round-y"` keeps the entry under the cursor in the
 middle, and the first entry follows the last. A state such as
 `{"if": "focused", "scale": 1.6}` makes that entry larger.
+
+Compact has its dock in two forms. The element `dock-rows` on its page `items` takes `rows`: 2 for two
+rows that show everything, 1 for one row that goes round with the chosen item large in the middle.
 
 ## Glyph packs
 
@@ -281,7 +311,7 @@ reader, the writer and the store in `packages/packs/src/hud-pack/`.
   The main window takes the failure and shows it in a toast. `.msul` is read in the renderer and shows
   the same toast. `packFileProblemOf` in `@rotp/packs` turns the errors of the readers into reasons. It
   matches the texts of the `.rnames` and `.msul` readers, so a changed text there needs a changed pattern.
-- Deleting a pack points each control profile that used it back at the default layout.
+- Deleting a pack points each control profile that used it back at Majora.
 
 ## Adding a new HUD element
 

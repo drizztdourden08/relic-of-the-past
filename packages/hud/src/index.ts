@@ -19,8 +19,7 @@ export { controlNodes, mapControlNodes } from './engine/control-nodes';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';
 export {
-  ANY_INPUT, WHOLE_INPUT, addressHead, fillInputs, fillPart, nodeIds, outerAddress, readInputs, renameAddress,
-  renameIds, withParts,
+  ANY_INPUT, WHOLE_INPUT, addressHead, fillInputs, fillPart, nodeIds, outerAddress, readInputs, renameAddress, renameIds, withParts,
 } from './engine/with-parts';
 export type { GivenInputs } from './engine/with-parts';
 export { IDLE_TRACK, advanceCountdown } from './hud-countdown-track';
@@ -38,15 +37,14 @@ export type { HudIssue, Issues } from './layouts/issue-texts';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
 export { INPUT_NAME, inputProblem } from './layouts/validate-parts';
 export {
-  layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick,
-  resolvePress, showPanel,
+  layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick, resolvePress,
+  showPanel, touchTargetAt,
 } from './menu';
 export type {
-  FillWords, HudArrangement, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable,
-  HudMenuFrame, HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView,
-  HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudWordsReader,
-  LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick,
-  ResolvePress, ResolveStates, WithPalette,
+  FillWords, HudArrangement, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame,
+  HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView, HudPlainEffect, HudPressMatch,
+  HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudTouchTarget, HudWordsReader, LayoutMenu, LayoutQuick, MenuEntries,
+  MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick, ResolvePress, ResolveStates, WithPalette,
 } from './menu';
 export { noticeDocument, noticeScope, splitNotice } from './notices';
 export { HUD_PRESETS, instantiatePreset } from './presets';
@@ -62,6 +60,8 @@ export type {
 } from './schema';
 export { checkShippable } from './shipping';
 export type { HudProblemPlace, HudReachedList, HudShipCode, HudShipProblem } from './shipping';
+export { clearOfTouch, onTouchButtons, touchZoom } from './touch-pad';
+export type { HudTouchPad, HudTouchSpot } from './touch-pad';
 export type {
   Edges, Extent, GradientStop, HudAction, HudAlignSelf, HudAnimatableProperty, HudAnimation, HudAnimationKeyframe,
   HudAnimationLoop, HudBarSpec, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudButtonBind, HudButtonFace,

@@ -7,8 +7,8 @@ import type { SlotSource } from './effective-slots.type';
 
 const prefillFor = (source: SlotSource): ModernSlot[] => {
   if (source.keyboard) return keyboardModernBindings().slots;
-  if (source.controls && source.controls.length > 0) return defaultSlotList(source.controls, source.core);
-  return [];
+  const { controls = [], core, order } = source;
+  return controls.length > 0 ? defaultSlotList(controls, core, order) : [];
 };
 
 const effectiveSlots = (source: SlotSource): ModernSlot[] => {

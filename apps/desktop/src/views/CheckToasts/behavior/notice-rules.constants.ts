@@ -13,6 +13,7 @@ const HINT_RULES: readonly NoticeRule[] = [
 
 const NOTICE_RULES: Readonly<Record<NoticeKind, readonly NoticeRule[]>> = {
   itemReceived: [
+    noticeRule('Received {item} from the server', 'randomizer-rotp:notice.item-received-server'),
     noticeRule('Received {item} from {player}', 'randomizer-rotp:notice.item-received'),
     noticeRule('{count} items received from {player}', 'randomizer-rotp:notice.many.received-from'),
     noticeRule('{count} items received', 'randomizer-rotp:notice.many.received'),

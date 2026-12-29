@@ -23,6 +23,7 @@ const SPANISH_TEXTS: TranslatedTexts = {
     sentItem: 'Enviado a {player}: {item}.',
     sentAlone: 'Enviado a {player}.',
     anotherPlayer: 'otro jugador',
+    anotherSender: 'Otro jugador',
   },
   flavours: {
     'small-key': {
@@ -43,6 +44,10 @@ const SPANISH_TEXTS: TranslatedTexts = {
       plain: ['{item}, lista para usar: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, lista para usar: {place}. Ya las tienes todas.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, ya llena: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, ya llena: {place}. Con esta las tienes todas.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}. Aquí se alza por fin: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}. Aquí se alza por fin: {place}. Era el último.', '{item}. {place}.', '{item}.'],
@@ -58,6 +63,7 @@ const SPANISH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}. Ahora el arco sirve de algo: {place}.', '{item}. {place}.', '{item}.'] },
     standard: { plain: ['{item}. Aquí estuvo todo este tiempo: {place}.', '{item}. {place}.', '{item}.'] },
+    giver: { plain: ['{item}. {place} lo tuvo todo este tiempo.', '{item}. De: {place}.', '{item}.'] },
   },
   capacity: {
     climb: {

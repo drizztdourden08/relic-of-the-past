@@ -22,6 +22,7 @@ const SWEDISH_TEXTS: TranslatedTexts = {
     sentItem: 'Skickat till {player}: {item}!',
     sentAlone: 'Skickat till {player}!',
     anotherPlayer: 'en annan spelare',
+    anotherSender: 'En annan spelare',
   },
   flavours: {
     'small-key': {
@@ -42,6 +43,10 @@ const SWEDISH_TEXTS: TranslatedTexts = {
       plain: ['{item}, redo att fyllas: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, redo att fyllas: {place}. Nu har du alla.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, redan fylld: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, redan fylld: {place}. Nu har du alla.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Här stiger den upp: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Här stiger den upp: {place}. Det var den sista.', '{item}! {place}.', '{item}!'],
@@ -57,6 +62,7 @@ const SWEDISH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Nu är bågen värd att bära: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Gömt här hela tiden: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} hade det hela tiden.', '{item}! Från: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

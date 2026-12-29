@@ -22,6 +22,7 @@ const DUTCH_TEXTS: TranslatedTexts = {
     sentItem: 'Verstuurd naar {player}: {item}!',
     sentAlone: 'Verstuurd naar {player}!',
     anotherPlayer: 'een andere speler',
+    anotherSender: 'Een andere speler',
   },
   flavours: {
     'small-key': {
@@ -42,6 +43,10 @@ const DUTCH_TEXTS: TranslatedTexts = {
       plain: ['{item}, klaar voor gebruik: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, klaar voor gebruik: {place}. Nu heb je ze allemaal.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, al gevuld: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, al gevuld: {place}. Nu heb je ze allemaal.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Hier rijst het op: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Hier rijst het op: {place}. Dat was het laatste.', '{item}! {place}.', '{item}!'],
@@ -57,6 +62,7 @@ const DUTCH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Nu heb je echt iets aan de boog: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Al die tijd hier verstopt: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} had het al die tijd.', '{item}! Van: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

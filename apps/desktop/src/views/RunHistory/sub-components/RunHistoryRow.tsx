@@ -9,18 +9,22 @@ import { saveStoredRun } from '@app/storage/run-files';
 import { runStatusNames } from '../RunHistory.constants';
 import type { RunHistoryRowProps } from '../RunHistory.type';
 
-const RunHistoryRow = ({ profileId, run, onShow }: RunHistoryRowProps) => {
+const RunHistoryRow = ({ profileId, run, narrow, onShow }: RunHistoryRowProps) => {
   const t = useT();
   const { id, status, seedName, startedAt, realMs, gameMs, code } = run;
   const handleSave = useCallback(() => {
     void saveStoredRun(profileId, id);
   }, [profileId, id]);
   const handleShow = useCallback(() => onShow(id), [onShow, id]);
-  const columns = useMemo<ListItemColumn[]>(() => [
-    { primary: formatRunTime(realMs), secondary: t('widgets:timer.real'), align: 'end' },
-    { primary: formatRunTime(gameMs), secondary: t('widgets:timer.game'), align: 'end' },
-    { primary: code ?? '-', secondary: t('profiles:home.runs.code'), align: 'end' },
-  ], [realMs, gameMs, code, t]);
+  const columns = useMemo<ListItemColumn[]>(() => {
+    const real: ListItemColumn = { primary: formatRunTime(realMs), secondary: t('widgets:timer.real'), align: 'end' };
+    if (narrow) return [real];
+    return [
+      real,
+      { primary: formatRunTime(gameMs), secondary: t('widgets:timer.game'), align: 'end' },
+      { primary: code ?? '-', secondary: t('profiles:home.runs.code'), align: 'end' },
+    ];
+  }, [realMs, gameMs, code, narrow, t]);
 
   return (
     <ListItemRow

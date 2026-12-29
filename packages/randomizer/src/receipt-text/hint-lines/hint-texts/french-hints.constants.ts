@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const FRENCH_HINTS: HintTexts = {
   place: ['{place}. Trésor: {item}.', '{place}: {item}.'],
+  giver: ['{place} a ceci: {item}.', '{place}: {item}.'],
   pair: [
     '{dungeon}, les deux coffres de l\'ouest: {first} et {second}.',
     '{dungeon}, à l\'ouest: {first}, {second}.',

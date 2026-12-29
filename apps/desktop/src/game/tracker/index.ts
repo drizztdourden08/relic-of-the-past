@@ -5,6 +5,7 @@ export {
   onItemReceived,
   onInventoryChanged,
   onUnknownItem,
+  onChecksRetaken,
   onCompletedChecksChanged,
   getCurrentInventory,
   getCompletedChecks,

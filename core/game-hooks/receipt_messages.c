@@ -125,3 +125,13 @@ void WasmSetNextReceiptMessage(int msg_id) {
   g_receipt_msg_claimed = false;
   ReceiptPages_Clear();
 }
+
+// The vendored receipt says nothing in a shop room. A chest there speaks, and so does a grant
+// whose line still waits (an item of another player); a purchase took its own line already
+// (GameHook_TakeReceiptMessage), so it stays silent here.
+bool GameHook_ReceiptSpeaksInShop(int k) {
+  uint32 needed = kFeatures3_ItemOverrides | kFeatures3_ReceiptMessages;
+  if ((enhanced_features3 & needed) != needed) return false;
+  bool line_waits = g_receipt_msg_claimed && g_next_receipt_msg >= 0 && g_next_receipt_msg != kReceiptMsg_Silent;
+  return ancilla_step[k] == 1 || line_waits;
+}

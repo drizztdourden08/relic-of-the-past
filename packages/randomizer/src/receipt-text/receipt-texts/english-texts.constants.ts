@@ -18,6 +18,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
     sentItem: '{item} sent to {player}!',
     sentAlone: 'Sent to {player}!',
     anotherPlayer: 'another player',
+    anotherSender: 'Another player',
   },
   flavours: {
     'small-key': {
@@ -38,6 +39,10 @@ const ENGLISH_TEXTS: ReceiptTexts = {
       plain: ['{item}, empty and waiting, from {place}.', '{item}, from {place}.', '{item}.'],
       last: ['{item}, empty and waiting, from {place}. A full rack now.', '{item}, from {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, already filled, from {place}.', '{item}, from {place}.', '{item}.'],
+      last: ['{item}, already filled, from {place}. A full rack now.', '{item}, from {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item} rises out of {place}.', '{item}, from {place}.', '{item}!'],
       last: ['{item} rises out of {place}. That was the last one.', '{item}, from {place}.', '{item}!'],
@@ -55,6 +60,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
       plain: ['{item}! Out of {place}, and the bow is worth carrying now.', '{item}! From {place}.', '{item}!'],
     },
     standard: { plain: ['{item}! Hidden in {place} all this time.', '{item}! From {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} had it all this time.', '{item}! From {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

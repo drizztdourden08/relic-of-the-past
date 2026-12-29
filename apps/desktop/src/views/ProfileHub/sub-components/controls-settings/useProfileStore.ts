@@ -6,12 +6,14 @@ import type { UseProfileStoreArgs } from './controls-settings.type';
 
 const useProfileStore = ({ settings, onChange, profileId }: UseProfileStoreArgs) => {
   const latest = useRef({ settings, onChange });
-  const keyboardName = useT()('profiles:controls.labels.keyboard');
+  const t = useT();
+  const keyboardName = t('profiles:controls.labels.keyboard');
+  const touchName = t('profiles:controls.touch-device');
   useEffect(() => {
     latest.current = { settings, onChange };
   }, [settings, onChange]);
 
-  return useMemo(() => createProfileStore({ profileId, latest, keyboardName }), [profileId, keyboardName]);
+  return useMemo(() => createProfileStore({ profileId, latest, keyboardName, touchName }), [profileId, keyboardName, touchName]);
 };
 
 export { useProfileStore };

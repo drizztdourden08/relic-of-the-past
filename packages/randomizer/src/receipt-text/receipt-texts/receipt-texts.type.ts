@@ -30,6 +30,7 @@ interface ArrivalTexts {
   sentItem: string;
   sentAlone: string;
   anotherPlayer: string;
+  anotherSender: string;
 }
 
 interface PlainFlavour { plain: Lines }
@@ -44,12 +45,14 @@ interface FlavourTexts {
   'heart-piece': ClosingFlavour;
   'heart-container': ClosingFlavour;
   bottle: ClosingFlavour;
+  'filled-bottle': ClosingFlavour;
   crystal: ClosingFlavour;
   pendant: ClosingFlavour;
   triforce: PlainFlavour;
   progressive: ClosingFlavour;
   quiver: PlainFlavour;
   standard: PlainFlavour;
+  giver: PlainFlavour;
 }
 
 interface CapacityTexts {

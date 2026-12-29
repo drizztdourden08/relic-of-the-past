@@ -1,0 +1,7 @@
+/* @layer renderer-hud @kind style */
+.drag-picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  pointer-events: none;
+}

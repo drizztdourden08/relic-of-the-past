@@ -5,10 +5,12 @@ import { fireRegistryState } from '@rotp/randomizer';
 import type { FireReportingSession } from '@rotp/randomizer';
 
 const armFireReporting = (session: FireReportingSession): void => {
-  const { locationByFireId, fired, firedLocationKeys, firedListeners } = fireRegistryState;
+  const { locationByFireId, fired, firedLocationKeys, firedListeners, pickupListeners } = fireRegistryState;
   armOverrideFiredEvents((fireId) => {
     const location = locationByFireId.get(fireId);
-    if (location === undefined || fired.has(fireId)) return;
+    if (location === undefined) return;
+    for (const listener of pickupListeners) listener(location);
+    if (fired.has(fireId)) return;
     fired.add(fireId);
     firedLocationKeys.add(location);
     log.randomizer(`[Override] Substitution fired: ${location}`);

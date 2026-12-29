@@ -75,6 +75,7 @@
   "detail.whatIsReplaced": "Wat wordt vervangen",
   "detail.where": "Waar het voorkomt",
   "editor.changes": "{count, plural, one {# wijziging} other {# wijzigingen}}",
+  "editor.draw": "Tekenen",
   "editor.label": "Afbeeldingen van {name}",
   "editor.tools": "Gereedschap",
   "editor.under": "Eronder",

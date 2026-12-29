@@ -67,6 +67,7 @@ const PlayerSpriteStudio = (props: PlayerSpriteStudioProps) => {
     <ListDetailLayout
       listShowTitle={false}
       listContainers={[{ title: t('views-player-sprite-studio:library.title'), content: list }]}
+      onBack={flow.onBack}
       collapsed={flow.listCollapsed}
       onCollapsedChange={flow.setListCollapsed}
       detail={detail}

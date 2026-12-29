@@ -5,7 +5,7 @@ const DEFAULT_ROW_GAP = 1;
 
 const PLAIN_SIZE = 1;
 
-const NO_WAY = { x: 0, y: 0, dpad: 0 };
+const NO_WAY = { x: 0, y: 0, dpad: 0, cross: 0 };
 
 const SAME_LINE = 0.3;
 

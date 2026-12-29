@@ -3513,7 +3513,7 @@ label_a:
     sound_effect_ambient = 5;
     music_control = 2;
   }
-  link_player_handler_state = link_is_in_deep_water ? kPlayerState_Swimming : 0;
+  link_player_handler_state = GameHook_StateAfterReceipt(link_is_in_deep_water ? kPlayerState_Swimming : 0);
   link_receiveitem_index = 0;
   link_pose_for_item = 0;
   link_disable_sprite_damage = 0;
@@ -3564,7 +3564,8 @@ endif_11:
 endif_6:
   if (player_is_indoors) {
     int room = dungeon_room_index;
-    if (room == 0xff || room == 0x10f || room == 0x110 || room == 0x112 || room == 0x11f)
+    if ((room == 0xff || room == 0x10f || room == 0x110 || room == 0x112 || room == 0x11f) &&
+        !GameHook_ReceiptSpeaksInShop(k))
       goto label_b;
   }
   int msg;

@@ -17,7 +17,9 @@ type DeliveryAction =
     receiptExport?: boolean;
     messageId?: number;
     messageOf?: () => number;
+    onTaken?: () => void;
   }
+  | { type: 'already_held' }
   | { type: 'quiet_receipt'; itemId: number; fallback: DeliveryAction }
   | { type: 'trigger_check'; roomId: number; chestIndex: number; itemId: number }
   | {

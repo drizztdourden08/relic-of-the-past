@@ -23,6 +23,7 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
     sentItem: 'Enviado para {player}: {item}!',
     sentAlone: 'Enviado para {player}!',
     anotherPlayer: 'outra pessoa',
+    anotherSender: 'Outra pessoa',
   },
   flavours: {
     'small-key': {
@@ -43,6 +44,10 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
       plain: ['{item}, pronta para usar: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, pronta para usar: {place}. Agora você tem todas.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, já cheia: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, já cheia: {place}. Agora você tem todas.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Ele se ergue aqui: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Ele se ergue aqui: {place}. Era o último.', '{item}! {place}.', '{item}!'],
@@ -58,6 +63,7 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Agora o arco vale a pena: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Estava aqui esse tempo todo: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} guardou isto esse tempo todo.', '{item}! De: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

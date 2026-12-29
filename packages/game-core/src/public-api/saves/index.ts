@@ -10,7 +10,7 @@ export * as store from '../../profile-data';
 export { blockOffsetOf } from '../../save-file/block-offset-of';
 export { encodePlayerName } from '../../save-file/encode-player-name';
 export * as mirror from '../../save-file/hook-save-bytes';
-export { SRM_EVENT_LEDGER, SRM_MUSHROOM_BEHIND_POWDER, SRM_POND_THROWS, SRM_SWORD_AT_SMITHS } from '../../save-file/hook-save-bytes';
+export { SRM_EVENT_LEDGER, SRM_MUSHROOM_BEHIND_POWDER, SRM_POND_THROWS, SRM_SHARED_SLOTS, SRM_SHOP_SOLD, SRM_SWORD_AT_SMITHS, SRM_WISH_POND_THROWS } from '../../save-file/hook-save-bytes';
 export { offlinePlayerName } from '../../save-file/offline-player-name';
 export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';
 export { OW_EVENT_BASE, PROGRESS_OFFSETS, ROOM_FLAGS_BASE } from '../../save-file/progress-offsets';
