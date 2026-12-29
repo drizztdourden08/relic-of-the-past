@@ -328,7 +328,7 @@
   "block.minigame.mazeItem.in-time": "Bara i tid",
   "block.minigame.mazeItem.always": "Alltid där",
   "block.minigame.again": "Försök igen direkt",
-  "block.minigame.preview.list": "{place}: {way, select, original {som i originalspelet.} chance {föremål: {items}, varje försök vinner med {percent} procent.} sure {föremål: {items}, mellan {from} och {to}. Omgångar som mest: {rounds}.} limit {föremål: {items}, alla hittade vid {to}. Omgångar som mest: {rounds}.} other {}}",
+  "block.minigame.preview.list": "{place}: {way, select, original {som i originalspelet.} chance {föremål: {items}, varje försök vinner med {percent} procent.} sure {föremål: {items}, mellan {from} och {to}. Omgångar som mest: {rounds}.} limit {föremål: {items}, alla hittade vid {to}. Omgångar som mest: {rounds}.} other {}} {price}",
   "block.minigame.preview.price": "{price, select, original {Originalpriset.} by-seed {Ett pris för hela seeden{money, select, yes {, {from} till {to} rupier.} no {.} other {}}} every-try {Ett nytt pris varje omgång{money, select, yes {, {from} till {to} rupier.} no {.} other {}}} rising {Priset stiger under {rounds} omgångar{money, select, yes {, {from} till {to} rupier.} no {.} other {}}} other {}}",
   "block.minigame.preview.archery": "{way, select, original {Som i originalspelet: inga föremål.} custom {Föremål: {items} ({goals}). Pilar: {shots}.} other {}}",
   "block.minigame.preview.maze": "{way, select, original {Originalets labyrint och klocka.} by-seed {En ny labyrint. {clock, select, way {Klockan visar {from} till {to} sekunder.} original {Klockan visar 15 sekunder.} other {}} {item, select, in-time {Föremålet kommer bara i tid.} always {Föremålet finns alltid där.} other {}}} other {}}"

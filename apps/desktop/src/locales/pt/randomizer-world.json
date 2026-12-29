@@ -328,7 +328,7 @@
   "block.minigame.mazeItem.in-time": "Só a tempo",
   "block.minigame.mazeItem.always": "Sempre lá",
   "block.minigame.again": "Tentar de novo na hora",
-  "block.minigame.preview.list": "{place}: {way, select, original {como no jogo original.} chance {itens: {items}, cada tentativa ganha com {percent} por cento.} sure {itens: {items}, entre {from} e {to}. Rodadas necessárias no máximo: {rounds}.} limit {itens: {items}, todos até {to}. Rodadas necessárias no máximo: {rounds}.} other {}}",
+  "block.minigame.preview.list": "{place}: {way, select, original {como no jogo original.} chance {itens: {items}, cada tentativa ganha com {percent} por cento.} sure {itens: {items}, entre {from} e {to}. Rodadas necessárias no máximo: {rounds}.} limit {itens: {items}, todos até {to}. Rodadas necessárias no máximo: {rounds}.} other {}} {price}",
   "block.minigame.preview.price": "{price, select, original {O preço original.} by-seed {Um só preço para toda a seed{money, select, yes {, de {from} a {to} rupias.} no {.} other {}}} every-try {Um preço novo a cada rodada{money, select, yes {, de {from} a {to} rupias.} no {.} other {}}} rising {O preço sobe em {rounds} rodadas{money, select, yes {, de {from} a {to} rupias.} no {.} other {}}} other {}}",
   "block.minigame.preview.archery": "{way, select, original {Como no jogo original: sem itens.} custom {Itens: {items} ({goals}). Flechas: {shots}.} other {}}",
   "block.minigame.preview.maze": "{way, select, original {O labirinto e o tempo originais.} by-seed {Um labirinto novo. {clock, select, way {O relógio marca de {from} a {to} segundos.} original {O relógio marca 15 segundos.} other {}} {item, select, in-time {O item só vem a tempo.} always {O item está sempre lá.} other {}}} other {}}"

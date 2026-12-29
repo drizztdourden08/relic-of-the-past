@@ -328,7 +328,7 @@
   "block.minigame.mazeItem.in-time": "時間内だけ",
   "block.minigame.mazeItem.always": "いつでもある",
   "block.minigame.again": "すぐにやり直せる",
-  "block.minigame.preview.list": "{place}:{way, select, original {オリジナルのまま。} chance {アイテム{items}個、一回ごとに{percent}％で当たり。} sure {アイテム{items}個、{from}から{to}の間に出る。必要な回数は最大{rounds}回。} limit {アイテム{items}個、{to}までにすべて出る。必要な回数は最大{rounds}回。} other {}}",
+  "block.minigame.preview.list": "{place}:{way, select, original {オリジナルのまま。} chance {アイテム{items}個、一回ごとに{percent}％で当たり。} sure {アイテム{items}個、{from}から{to}の間に出る。必要な回数は最大{rounds}回。} limit {アイテム{items}個、{to}までにすべて出る。必要な回数は最大{rounds}回。} other {}}{price}",
   "block.minigame.preview.price": "{price, select, original {オリジナルの料金。} by-seed {シード全体で一つの料金{money, select, yes {、{from}から{to}ルピー。} no {。} other {}}} every-try {毎回新しい料金{money, select, yes {、{from}から{to}ルピー。} no {。} other {}}} rising {{rounds}回かけて料金が上がる{money, select, yes {、{from}から{to}ルピー。} no {。} other {}}} other {}}",
   "block.minigame.preview.archery": "{way, select, original {オリジナルのまま。アイテムなし。} custom {アイテム{items}個（{goals}）。矢は{shots}本。} other {}}",
   "block.minigame.preview.maze": "{way, select, original {オリジナルの迷路と時間。} by-seed {新しい迷路。{clock, select, way {制限時間は{from}から{to}秒。} original {制限時間は15秒。} other {}}{item, select, in-time {アイテムは時間内だけ。} always {アイテムはいつでもある。} other {}}} other {}}"
