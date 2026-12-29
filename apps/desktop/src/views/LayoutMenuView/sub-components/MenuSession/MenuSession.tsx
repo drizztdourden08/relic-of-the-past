@@ -1,6 +1,7 @@
 /* @layer renderer-hud @kind component */
 import { useEffect, useMemo } from 'react';
 import { useMapPage } from '@app/game/map-view';
+import { useWorldPage } from '@app/game/world-map';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { HudNodeRenderer } from '../../../../compounds/HudNodeRenderer';
 import { useHudDrawing } from '../../../HudLayoutView/behavior/useHudDrawing';
@@ -31,18 +32,20 @@ const MenuSession = (props: MenuSessionProps) => {
   const { pressed, notePress } = usePressedSlot();
   const scope = useMemo(() => ({ ...art.dataScope, pressed_slot: pressed }), [art.dataScope, pressed]);
   const page = useMapPage();
-  const feed = useMenuFeed(scope, page);
+  const world = useWorldPage(false);
+  const feed = useMenuFeed(scope, page, world);
   const engine = useMenuEngine({ menu, feed, size: view, ctx });
   const { placed, focus, numbers, send } = engine;
   const { spots, nodes: onButtons } = useTouchTargets(viewport, hud);
   const { drag, reacts, showsButtons, handlers } = useMenuPointer({ ...engine, menu, open, scale, spots, containerRef });
   useMenuEscape(open, send);
   useMapPageFocus(focus);
-  useMapOpening(menu, page !== null, send);
+  useMapOpening(menu, page !== null || world !== null, send);
   const drawing = useSessionDrawing({ menu, hero, snapshot, focus });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
   const content = useMemo(
-    () => ({ ...art.content, map: { around: art.content.map?.around ?? null, floor: page?.view ?? null } }), [art.content, page],
+    () => ({ ...art.content, map: { around: art.content.map?.around ?? null, floor: page?.view ?? null, world: world?.view ?? null } }),
+    [art.content, page, world],
   );
   const nodes = useMemo(() => {
     if (!isMeasured) return [];
