@@ -116,6 +116,6 @@ interface SharedProgress {
 }
 
 export type {
-  EventList, Merge, NewsQuestion, PlaceQuestion, ProgressChange, ProgressEars, ProgressEvent, ProgressGame, ProgressList, ProgressRecord, ProgressRule, ProgressSetup, ProgressStep, ProgressTally,
+  EventList, Merge, NewsQuestion, PlaceQuestion, ProgressChange, ProgressEars, ProgressEvent, ProgressGame, ProgressRecord, ProgressRule, ProgressSetup, ProgressStep, ProgressTally,
   ShareChoices, SharedPlace, SharedProgress, ShareGroup, ShareRules,
 };
