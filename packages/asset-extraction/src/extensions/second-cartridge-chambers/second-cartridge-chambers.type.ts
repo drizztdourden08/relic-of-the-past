@@ -40,4 +40,4 @@ interface PlacedObject extends CellPosition {
   id: number;
 }
 
-export type { CellArrays, CellBlock, CellPosition, PlacedObject, RoomPatch, SideChamber, TypedPosition };
+export type { CellArrays, CellPosition, PlacedObject, RoomPatch, SideChamber, TypedPosition };
