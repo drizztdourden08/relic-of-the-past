@@ -45,6 +45,10 @@ enum {
   kDissolveFrames = 48,
   kChannelFloor = 0x14a5,
   kHalfOfEach = 0x3def,
+  kFadeOutStep = 2,
+  kFadeSteps = 31,
+  kChannelBits = 5,
+  kChannelMask = 31,
 };
 
 static uint16 s_water[kRoomCells * kRoomCells];
@@ -86,9 +90,26 @@ void GbaAlttp_LendLeftWaterRow(uint16 *upper_map) {
     memcpy(upper_map, s_water, sizeof(s_water));
 }
 
+// A way that fades takes the picture down to black before the scroll, and the water goes with it.
 static bool WaterStillShows(const Ppu *ppu) {
-  return s_kept && GbaAlttp_IsBakedRoomActive() && main_module_index == kDungeonModule
+  bool black = GbaAlttp_WayFades() && subsubmodule_index > kFadeOutStep;
+  return s_kept && !black && GbaAlttp_IsBakedRoomActive() && main_module_index == kDungeonModule
       && submodule_index == kRoomScroll && !(ppu->screenEnabled[0] & kUpperBit);
+}
+
+// The water's colours as far down as the engine's own fade has taken the rest of the picture.
+static const uint16 *WaterColoursNow(void) {
+  static uint16 dimmed[kRowColours];
+  if (!GbaAlttp_WayFades() || subsubmodule_index != kFadeOutStep)
+    return s_water_colours;
+  int left = kFadeSteps - (BYTE(palette_filter_countdown) & kChannelMask);
+  for (int i = 0; i < kRowColours; i++) {
+    uint16 colour = 0;
+    for (int shift = 0; shift < 3 * kChannelBits; shift += kChannelBits)
+      colour |= ((s_water_colours[i] >> shift & kChannelMask) * left / kFadeSteps) << shift;
+    dimmed[i] = colour;
+  }
+  return dimmed;
 }
 
 static void PlaceKeptMap(BgLayer *bg) {
@@ -131,7 +152,7 @@ void GbaAlttpDrawLeftWater(struct Ppu *ppu) {
   if (s_placed) {
     s_dissolve_left = kDissolveFrames;
     PlaceKeptMap(upper);
-    LendRowTo(row, s_water_colours);
+    LendRowTo(row, WaterColoursNow());
     ppu->screenEnabled[1] |= kUpperBit;
     ppu->mathEnabled = kFloorAndBackdropMath;
     ppu->halfColor = true;
