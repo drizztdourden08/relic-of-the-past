@@ -597,5 +597,22 @@
   "block.elsewhere.preset.half.help": "Half of the dungeons, picked by the seed.",
   "block.elsewhere.preview.all": "{share} % of the dungeons have theirs in another world.",
   "block.elsewhere.preview.kind": "{kind}: {share} % of the dungeons.",
-  "block.universal-keys.big-skeleton.help": "One more item, hidden anywhere: it opens every big door and big chest."
+  "block.universal-keys.big-skeleton.help": "One more item, hidden anywhere: it opens every big door and big chest.",
+  "block.tricks": "Tricks",
+  "block.tricks.help": "The seed may ask you to use these tricks. Each place was played back in this game and works.",
+  "block.tricks.small": "Small tricks",
+  "block.tricks.small.help": "Cross a pit in the air with the boots or a bomb.",
+  "block.tricks.overworld": "Clips through cliffs",
+  "block.tricks.overworld.help": "Dash into a cliff outdoors and come out on a ledge.",
+  "block.tricks.which": "May be asked for",
+  "block.tricks.preset.small": "Small tricks",
+  "block.tricks.preset.small.help": "Only crossing pits with the boots or a bomb.",
+  "block.tricks.preset.all": "Every trick",
+  "block.tricks.preset.all.help": "The seed may ask for all of them.",
+  "block.tricks.preview.none": "No tricks are needed.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Stays off with this seed, because it removes a trick: {fixes}.",
+  "block.tricks.preview.on": "Turned on with this seed, because a trick needs it: {switches}.",
+  "block.tricks.preview.safe": "Vanilla Safe is not possible with tricks, so it is off for this seed.",
+  "block.tricks.problem.none": "Tick at least one trick, or turn the group off."
 }

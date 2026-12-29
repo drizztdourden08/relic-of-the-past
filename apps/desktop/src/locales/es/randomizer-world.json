@@ -597,5 +597,22 @@
   "block.tellers.preset.expensive.help": "Los cuatro tipos de ayuda, caros y sin curar.",
   "block.tellers.preset.ways": "Solo caminos",
   "block.tellers.preset.ways.help": "Solo el camino a un objeto, cinco veces por seed.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {no vende nada.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {no vende nada.} other {{help}.}}",
+  "block.tricks": "Trucos",
+  "block.tricks.help": "La semilla puede pedirte estos trucos. Cada lugar se ha jugado en este juego y funciona.",
+  "block.tricks.small": "Trucos pequeños",
+  "block.tricks.small.help": "Cruza un foso por el aire con las botas o una bomba.",
+  "block.tricks.overworld": "A través de acantilados",
+  "block.tricks.overworld.help": "Corre contra un acantilado al aire libre y sal en una cornisa.",
+  "block.tricks.which": "Pueden pedirse",
+  "block.tricks.preset.small": "Trucos pequeños",
+  "block.tricks.preset.small.help": "Solo cruzar fosos con las botas o una bomba.",
+  "block.tricks.preset.all": "Todos los trucos",
+  "block.tricks.preset.all.help": "La semilla puede pedirlos todos.",
+  "block.tricks.preview.none": "No hace falta ningún truco.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Queda desactivado con esta semilla, porque quita un truco: {fixes}.",
+  "block.tricks.preview.on": "Se activa con esta semilla, porque un truco lo necesita: {switches}.",
+  "block.tricks.preview.safe": "Original seguro no es posible con trucos, así que está desactivado con esta semilla.",
+  "block.tricks.problem.none": "Marca al menos un truco o desactiva el grupo."
 }

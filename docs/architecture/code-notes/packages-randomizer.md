@@ -2232,6 +2232,15 @@ A row is logic, not a place. The exit name is the key the rule tables hang their
 
 Standard-mode rules, ported from Archipelago worlds/alttp/Rules.py `standard_rules` (lines 1090 to 1121) for the fixed baseline: small keys stay in their own dungeon, never universal, so the 1099 to 1116 branch applies; enemy health is default, so the guarded chest's kill clause collapses to true (1110 to 1115). The escape gating: the throne door opens only once the cell chest is collectable (1093); the two upper castle exits (1094 to 1095), the church spawn and the home's front door open only once the church is reachable through the escape (1096 to 1097). Every escape kill check uses the start-arsenal helper (StateHelpers.py `can_kill_standard_start`). The start connection itself (`Uncle S&Q`, 1091 to 1092) is a row of the first-world graph and carries no rule. Rows 1100 to 1109 and 1117 to 1119 are the castle chests; 1106 to 1107 replaces the `global_rules` 304 to 305 most-things kill. The reference gates the home spawn itself, which puts the home chest after the escape. The game opens in that house with the chest in reach before anything else, so the gate sits on its front door: the chest is sphere 0 and the fields still wait for the church.
 
+## packages/randomizer/src/world/rules/tables/tricks/
+
+What each trick asks for at each place. A row changes an existing rule with the mode `or` (the old rule, or the trick), or it is the whole rule of a passage of its own.
+
+- Every row starts with a test of `tricks.<id>`, so the world package can hold all of them and one seed uses its own.
+- These tables run after the lamp rules and before the rules for the bunny, so the pearl rules of a dark region still count.
+- A place is here only when a recording plays the trick there and goes on to the door, the chest or the heart piece. A state or a room number alone is not enough.
+- The passages onto the two ledges of Turtle Rock ask for every small key of that dungeon. With fewer keys the player could spend them at the back doors, and the rules of the front doors count on the front way.
+
 ## packages/randomizer/src/world/rules/world-rules-view/
 
 A built world's rules as plain data: every location's tree, every passage's tree with its two ends, every story event's tree with the region it happens in, and the setting readings the trees test. Nothing here is compiled; it is the view an exporter serializes. A name no table ruled is registered open, so every location, event and exit of a registered world has a tree; one missing here reads as `true`, the same as the engine reads it.
@@ -2383,6 +2392,14 @@ The default story gates: the story as the game tells it. The scenes read their r
 - A message id is the index of the vanilla line in the dialogue table. `telepathic_hints.c` answers that index with the line the host armed, and the vanilla index stays in RAM. Both storytellers of room 0x10e ask for line 257 in the vendored core, where the cartridge gives the left one line 255. With hints armed the left half of the room answers with the hint of 255, so no hint is lost.
 - An online seed tells the same hints. A client knows what its own checks hold and not where its items are in other worlds, so the Archipelago world writes the list. `hintPlanOfSeed` draws what does not depend on the placement (the spots, the awkward places, the count and the names of the hinted items, the filler order) with the stream and the first two draws of the local generator, and the player file carries it as `pre_rolled.hints`. `hints.py` of the world package fills it in after the fill and writes `telepathic_hints` into the slot data. `parseTelepathicHints` reads it, `onlineHintsOf` keeps the hints whose places the placement holds, and a slot without the key keeps the game's own text.
 - An online hint has two shapes a local seed never has: `foreign` on a `place` or `pair` hint (the item belongs to another player) and the `far` kind (an item of this player in another world, with the Archipelago name of the place). A player's name is cut at 16 characters, and a word longer than 16 characters in a name from another game is cut with three dots, so no row of the text box passes its 164 pixels. `shownPlayerOf` hides the names while Streamer Mode is on. The hint list is never logged.
+
+## packages/randomizer/src/world/tricks/
+
+The Tricks part of the options. The ids are those of `TRICKS` in `packages/features/src/tricks/`, the one list the tricks page of the settings shows too.
+
+- A group is a switch, and `<group>-which` holds the tricks that stay in it. Everything is ticked from the start, so turning a group on asks for all of it.
+- `tricksOf` answers undefined when no trick is asked for. Then no passage, rule or placement field is added, and the seed is the one it was before.
+- What a chosen trick does to the game settings is in `packages/features/src/tricks/`: `trickLocksOf` names the bug fixes that must stay off and the switches that must be on. The app stores the switches with the other settings a seed freezes, and holds the bug fixes when the settings of the profile are read.
 
 ## packages/randomizer/src/world/update-reachable-regions.ts
 

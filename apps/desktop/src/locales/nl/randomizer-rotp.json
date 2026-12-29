@@ -246,5 +246,6 @@
   "minigame.name.digging": "Graafspel",
   "minigame.name.archery": "Boogschieten",
   "minigame.name.grove-ball": "Balspel, Spookbos",
-  "minigame.name.grove-pots": "Potspel, Deprimerend bos"
+  "minigame.name.grove-pots": "Potspel, Deprimerend bos",
+  "group.tricks": "Trucs"
 }

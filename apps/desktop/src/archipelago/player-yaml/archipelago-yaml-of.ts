@@ -3,10 +3,11 @@ import { deliverableSetsOf, rotpPlayerFileOf, setExportOptionMessages } from '@r
 import type { RacePlayerBlock } from '@rotp/randomizer';
 import english from '@app/locales/en/randomizer-rotp.json';
 import englishWorld from '@app/locales/en/randomizer-world.json';
+import englishTricks from '@app/locales/en/tricks.json';
 import type { ProfileRandomizerConfig } from '@app/profiles/types';
 
 const archipelagoYamlOf = (config: ProfileRandomizerConfig, appVersion: string, race?: RacePlayerBlock) => {
-  setExportOptionMessages({ ...english, ...englishWorld });
+  setExportOptionMessages({ ...englishTricks, ...english, ...englishWorld });
   return rotpPlayerFileOf({
     slotName: config.slotName,
     options: config.options,

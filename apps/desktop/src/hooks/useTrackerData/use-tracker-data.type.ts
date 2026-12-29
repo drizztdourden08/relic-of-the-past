@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind types */
 import type { CheckId, CheckRecord, CheckStatus, GroupDimension, ItemId, RunContext } from '@rotp/game-data';
 import type { Placement } from '@rotp/randomizer';
+import type { useTrackerFeed } from '@drizztdourden08/brock-randomizer/renderer';
 import type { TrackerReading } from '@drizztdourden08/brock-randomizer/tracker';
 import type { ViewMode } from '../../compounds/ChecksTracker';
 import type { runKindOfSession } from '../../game/randomizer-client';
@@ -21,6 +22,13 @@ interface TrackerStats {
 }
 
 type RunKind = ReturnType<typeof runKindOfSession>;
+
+interface AskedTricksInputs {
+  placement: Placement | null;
+  feed: ReturnType<typeof useTrackerFeed>;
+  checks: readonly CheckRecord[];
+  assumed: readonly string[];
+}
 
 interface TrackerStatusInputs {
   placement: Placement | null;
@@ -48,6 +56,7 @@ interface TrackerRun {
 }
 
 export type {
+  AskedTricksInputs,
   RunKind,
   TrackerDataOptions,
   TrackerRun,

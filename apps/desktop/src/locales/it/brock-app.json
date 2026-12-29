@@ -204,5 +204,6 @@
   "boot.profiles.only": "Profilo {name}",
   "boot.profiles.choose": "{count, plural, one {# profilo tra cui scegliere} other {# profili tra cui scegliere}}",
   "boot.profiles.resuming": "Ripresa di {name}",
-  "boot.profiles.single": "Profilo unico {name}"
+  "boot.profiles.single": "Profilo unico {name}",
+  "bugReport.contact.placeholder": "tu@esempio.com"
 }

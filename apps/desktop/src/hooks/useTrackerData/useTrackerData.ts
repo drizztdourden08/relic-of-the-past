@@ -12,6 +12,7 @@ import {
   DEFAULT_GROUPING, EMPTY_FILTER, NO_COMPLETED, NO_GROUPS, NO_ITEMS,
 } from './use-tracker-data.constants';
 import { assumedIdsOf } from './assumed-ids-of';
+import { useAskedTricks } from './useAskedTricks';
 import { useEventStatus } from './useEventStatus';
 import { useSessionState } from './useSessionState';
 import { useTrackerRun } from './useTrackerRun';
@@ -50,9 +51,10 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
     session: sessionState, runKind, checkRecords, inventory, completed, opened,
   });
 
+  const tricks = useAskedTricks({ placement, feed, checks: effectiveCheckRecords, assumed });
   const run: RunContext = useMemo(
-    () => (gathersPlaces ? { ...wholeRun, places: placeCountsOf(effectiveCheckRecords, snapshot) } : wholeRun),
-    [gathersPlaces, wholeRun, effectiveCheckRecords, snapshot],
+    () => ({ ...wholeRun, tricks, ...(gathersPlaces ? { places: placeCountsOf(effectiveCheckRecords, snapshot) } : {}) }),
+    [gathersPlaces, wholeRun, tricks, effectiveCheckRecords, snapshot],
   );
 
   const stats = useMemo(

@@ -495,5 +495,6 @@
   "lobby.seats-free": "{free} von {total} Plätzen frei",
   "settings-sections.label.grove-games": "Spiele auf der Lichtung",
   "option-tabs.presets": "Vorlagen",
-  "option-tabs.preset-start": "Die Startwerte dieses Teils."
+  "option-tabs.preset-start": "Die Startwerte dieses Teils.",
+  "option-tabs.tricks": "Tricks"
 }

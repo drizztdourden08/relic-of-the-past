@@ -495,5 +495,6 @@
   "lobby.seats-free": "wolne miejsca: {free} z {total}",
   "settings-sections.label.grove-games": "Gry na polanie",
   "option-tabs.presets": "Presety",
-  "option-tabs.preset-start": "Wartości początkowe tej części."
+  "option-tabs.preset-start": "Wartości początkowe tej części.",
+  "option-tabs.tricks": "Sztuczki"
 }
