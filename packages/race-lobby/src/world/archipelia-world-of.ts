@@ -11,6 +11,7 @@ const archipeliaWorldOf = ({ gameName, appVersion, apworld }: WorldInput): Archi
   protocol: { versions: [PLAY_PROTOCOL_VERSION], capabilities: [RACE_CAPABILITY, ...PLAY_CAPABILITIES.seek] },
   plays: [RACE_PLAY, SEEK_PLAY, TOGETHER_PLAY],
   facts: WORLD_FACTS,
+  archipelago: { game: gameName },
   apworld,
   data: { label: RULES_LABEL, maxBytes: RACE_BLOCK_BYTES },
 });

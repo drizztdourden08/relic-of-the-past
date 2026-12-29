@@ -39,7 +39,7 @@ interface LobbyFact {
   value: string;
 }
 
-type NewLobby = Omit<OpenLobby, 'play'> & Pick<LobbyPlace, 'name'>;
+type LobbyPlan = Omit<OpenLobby, 'play'> & Pick<LobbyPlace, 'name'>;
 
 interface LiveLobby {
   session: PlaySession;
@@ -57,4 +57,4 @@ type FrameRouter = (bytes: Uint8Array) => { place?: string } | null;
 
 type LobbySession = Pick<PlaySession, 'live' | 'relay' | 'seek' | 'state' | 'subscribe' | 'table'>;
 
-export type { EntryPart, FrameRouter, LifeSetup, LiveLobby, LobbyPlace, LobbySession, NewLobby, OpenLobby, OpenPart, WaitingPart };
+export type { EntryPart, FrameRouter, LifeSetup, LiveLobby, LobbyPlace, LobbySession, LobbyPlan, OpenLobby, OpenPart, WaitingPart };
