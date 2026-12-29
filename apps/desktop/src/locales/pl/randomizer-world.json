@@ -277,7 +277,7 @@
   "block.dungeon-keys.preset.skeleton.help": "Oba klucze szkieletowe są gdzieś ukryte, obok zwykłych kluczy.",
   "block.dungeon-keys.preset.unlocked": "Bez małych zamków",
   "block.dungeon-keys.preset.unlocked.help": "Zaczynasz ze wszystkimi małymi kluczami.",
-  "block.dungeon-keys.preview": "{way, select, keys {{place}: małe klucze pojedynczo.} some {{place}: małe klucze na początku: {count}, reszta pojedynczo.} all {{place}: wszystkie małe klucze na początku.} other {{place}: jeden pęk kluczy do wszystkich małych zamków.}}",
+  "block.dungeon-keys.preview": "{way, select, keys {{place}: małe klucze pojedynczo.} some {{place}: {count, plural, one {# mały klucz} few {# małe klucze} many {# małych kluczy} other {# małego klucza}} na początku, reszta pojedynczo.} all {{place}: wszystkie małe klucze na początku.} other {{place}: jeden pęk kluczy do wszystkich małych zamków.}}",
   "block.dungeon-keys.preview.skeleton": "Gdzieś jest ukryty klucz szkieletowy do wszystkich małych zamków.",
   "block.dungeon-keys.preview.big-skeleton": "Gdzieś jest ukryty duży klucz szkieletowy do wszystkich dużych zamków."
 }
