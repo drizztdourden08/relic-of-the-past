@@ -12,8 +12,8 @@ import type { HiderTurn, HidingNow, SeekingNow } from './hider.type';
 import { createWallTest } from './wall-test';
 import { wayBetween } from './way-between';
 
-const createHiderWork = (keeper: Keeper, { found: foundRules }: HiderTurn['game']['rules']) => {
-  const ground = createGroundWatch();
+const createHiderWork = (keeper: Keeper, { rules: { found: foundRules }, round: { number } }: HiderTurn['game']) => {
+  const ground = createGroundWatch(`${keeper.table()?.id ?? ''}:${number}`);
   const referee = createReferee({ found: foundRules });
   const isWall = createWallTest();
   const sendPiece = createPieceSender(keeper.sendPiece, hidePieces.set);

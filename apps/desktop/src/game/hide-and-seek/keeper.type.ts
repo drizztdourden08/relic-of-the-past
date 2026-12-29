@@ -66,4 +66,4 @@ interface Keeper {
   close: () => void;
 }
 
-export type { AskedFor, HeldPose, Keeper, KeeperEvents, KeeperParts, MakeKeeper, RoundJudge, TableKeeper, ToldTable };
+export type { AskedFor, HeldPose, Keeper, KeeperParts, MakeKeeper, RoundJudge, TableKeeper, ToldTable };

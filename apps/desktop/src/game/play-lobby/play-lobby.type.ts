@@ -10,6 +10,8 @@ interface LobbyPlace {
   token?: string;
 }
 
+type OpenPart = Pick<LobbyPlace, 'server' | 'code' | 'name'>;
+
 interface OpenLobby {
   server: string;
   password: string;
@@ -18,12 +20,8 @@ interface OpenLobby {
   options: { name: string; value: string | number | boolean }[];
 }
 
-interface FrameWay {
-  place?: string;
-}
-
-type FrameRouter = (bytes: Uint8Array) => FrameWay | null;
+type FrameRouter = (bytes: Uint8Array) => { place?: string } | null;
 
 type LobbySession = Pick<PlaySession, 'live' | 'relay' | 'seek' | 'state' | 'subscribe' | 'table'>;
 
-export type { FrameRouter, FrameWay, LobbyPlace, LobbySession, OpenLobby };
+export type { FrameRouter, LobbyPlace, LobbySession, OpenLobby, OpenPart };

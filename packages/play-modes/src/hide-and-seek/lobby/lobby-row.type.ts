@@ -7,7 +7,7 @@ interface LobbyRow {
   at: number;
 }
 
-type NewRow = Pick<LobbyRow, 'kind' | 'body'>;
+type UnsentRow = Pick<LobbyRow, 'kind' | 'body'>;
 
 interface LobbyTable {
   table: HideTable;
@@ -19,4 +19,4 @@ interface SetupOption {
   value: string | number | boolean;
 }
 
-export type { LobbyRow, LobbyTable, NewRow, SetupOption };
+export type { LobbyRow, LobbyTable, UnsentRow, SetupOption };

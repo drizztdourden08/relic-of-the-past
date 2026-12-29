@@ -58,7 +58,7 @@ export { isWallBetween } from './hide-and-seek/referee/is-wall-between';
 export type { HidingFault } from './hide-and-seek/referee/hiding-fault.type';
 export { hidingFault } from './hide-and-seek/referee/hiding-fault';
 export { mayGetPlace } from './hide-and-seek/referee/may-get-place';
-export type { LobbyRow, LobbyTable, NewRow, SetupOption } from './hide-and-seek/lobby/lobby-row.type';
+export type { LobbyTable, UnsentRow } from './hide-and-seek/lobby/lobby-row.type';
 export { nextLobbyTable } from './hide-and-seek/lobby/next-lobby-table';
 export { rowsOfChange } from './hide-and-seek/lobby/rows-of-change';
 export { placeKeyOf } from './hide-and-seek/lobby/place-key-of';

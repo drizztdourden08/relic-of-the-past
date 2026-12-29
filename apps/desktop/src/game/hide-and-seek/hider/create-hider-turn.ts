@@ -7,8 +7,8 @@ import { ownPose } from '../own-pose';
 import { createDoneHold } from './create-done-hold';
 import { createHiderWork } from './create-hider-work';
 
-const createHiderTurn = (keeper: Keeper, { rules }: HideGame) => {
-  const work = createHiderWork(keeper, rules);
+const createHiderTurn = (keeper: Keeper, start: HideGame) => {
+  const work = createHiderWork(keeper, start);
   const isDoneHeld = createDoneHold();
 
   return {
