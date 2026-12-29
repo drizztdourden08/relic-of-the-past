@@ -11,6 +11,7 @@ import { disarmPrizeShuffle } from '../prize-shuffle';
 import { disarmDungeonItemGrants } from '../dungeon-item-grants';
 import { clearSessionDialogue } from '../session-dialogue';
 import { clearGroveGames } from '../grove-games';
+import { clearTellers } from '../tellers';
 import { clearGearIcons } from '../gear-icons';
 import { clearQuiverIcon } from '../quiver-icon';
 import { clearCurrencySymbols } from '../currency-symbols';
@@ -36,6 +37,7 @@ const disarmSession = (): void => {
   disarmCapacitySession();
   disarmItemBehavior();
   clearGroveGames();
+  clearTellers();
   clearGearIcons();
   clearQuiverIcon();
   clearCurrencySymbols();
