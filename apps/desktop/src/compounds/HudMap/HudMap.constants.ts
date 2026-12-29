@@ -15,7 +15,7 @@ const SIGN_BOX = 40;
 
 const SIGN_ROOM = 44;
 
-const FLOOR_MARGIN = 0.97;
+const FLOOR_MARGIN = 0.95;
 
 const ROOM_CELLS = 68;
 
@@ -36,13 +36,23 @@ const STEPS = 4;
 
 const DOOR_CELLS = 1.15;
 
-const DOOR_OF_SIGN = 0.15;
+const DOOR_OF_SIGN = 0.19;
+
+const DOOR_LINE = 0.35;
+
+const DOOR_POST = 0.8;
+
+const SILL_STRENGTH = 0.4;
+
+const EMPTY_STRENGTH = 0.75;
+
+const HERO_SIZE = 1.35;
 
 const DOOR_SIZES = {
-  open: [3.4, 0.9], 'small-key': [3.6, 1.6], 'big-key': [5, 2], shutter: [3.8, 1.5], broken: [4, 2.2], stairs: [3.4, 3.4],
+  open: [4, 2], 'small-key': [3.8, 2.2], 'big-key': [5.6, 3.2], shutter: [3.8, 2], broken: [4, 2.4], stairs: [3.4, 3.4],
 } as const;
 
 export {
-  CHEST_GLOW, DOOR_CELLS, DOOR_OF_SIGN, DOOR_SIZES, GRID_LINE, SLATS, STEPS,
+  CHEST_GLOW, DOOR_CELLS, DOOR_LINE, DOOR_OF_SIGN, DOOR_POST, DOOR_SIZES, EMPTY_STRENGTH, HERO_SIZE, SILL_STRENGTH, GRID_LINE, SLATS, STEPS,
   CELL_PIXELS, EASE_MS, EDGE_CELLS, FLOOR_MARGIN, KEPT_PIECES, PAD_CELLS, ROOM_CELLS, SCREEN_CELLS, SIGN_BOX, SIGN_ROOM, TONE_OF_SIGN,
 };

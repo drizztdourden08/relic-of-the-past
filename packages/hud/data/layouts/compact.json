@@ -24,7 +24,7 @@
         "kind": "container", "id": "dungeon-map", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"},
         "children": [
           {
-            "kind": "container", "id": "map-dock", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": {"px": 90}}, "max": {"w": 340}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "alignSelf": "end",
+            "kind": "container", "id": "map-dock", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": {"px": 114}}, "max": {"w": 340}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "alignSelf": "end",
             "children": [
               {"kind": "element", "id": "map-dock-ground", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "rgba(8, 20, 10, 0.96)"}},
               {"kind": "element", "id": "map-dock-lip", "element": {"type": "part", "name": "lip"}, "place": {"column": 1, "row": 1}},
@@ -35,10 +35,10 @@
                 ]
               },
               {
-                "kind": "container", "id": "map-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 150}, "h": {"px": 66}}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "margin": {"top": 6},
+                "kind": "container", "id": "map-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 184}, "h": {"px": 92}}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "margin": {"top": 5},
                 "children": [
                   {"kind": "element", "id": "map-floor", "element": {"type": "map", "view": "floor", "sign": 6, "high": "#8e8e8e", "mid": "#707070", "low": "#525252", "step": "#383838", "unseen": "#3e3e3e", "focus": "$focus", "mark": "#ffffff", "markEdge": "#000000", "hero": "#ffe03a", "grid": "rgba(120, 150, 125, 0.28)", "glow": "#38e038", "door": "#f0f0f0", "key": "#e8b830", "bigKey": "#ffd028", "slat": "#989898"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}},
-                  {"kind": "element", "id": "map-rooms", "element": {"type": "repeat", "list": {"from": "map-rooms"}, "child": {"kind": "container", "id": "map-room", "layout": "grid", "columns": [{"px": {"from": "data", "expr": "max(0, 75 + (map_left - map_x) * min(150 / map_width, 66 / map_height) * 0.97 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_wide * min(150 / map_width, 66 / map_height) * 0.97 * map_zoom)"}}], "rows": [{"px": {"from": "data", "expr": "max(0, 33 + (map_top - map_y) * min(150 / map_width, 66 / map_height) * 0.97 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_tall * min(150 / map_width, 66 / map_height) * 0.97 * map_zoom)"}}], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "map-room-spot", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 2, "row": 2}, "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "step-zoom", "by": 1}, "hint": {"words": {"en": "Closer", "de": "Näher", "es": "Acercar", "fr": "Rapprocher", "it": "Avvicina", "ja": "近づく", "nl": "Dichterbij", "pl": "Bliżej", "pt": "Aproximar", "sv": "Närmare"}}}]}}]}}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}
+                  {"kind": "element", "id": "map-rooms", "element": {"type": "repeat", "list": {"from": "map-rooms"}, "child": {"kind": "container", "id": "map-room", "layout": "grid", "columns": [{"px": {"from": "data", "expr": "max(0, 92 + (map_left - map_x) * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_wide * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}], "rows": [{"px": {"from": "data", "expr": "max(0, 46 + (map_top - map_y) * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_tall * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "map-room-spot", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 2, "row": 2}, "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "step-zoom", "by": 1}, "hint": {"words": {"en": "Closer", "de": "Näher", "es": "Acercar", "fr": "Rapprocher", "it": "Avvicina", "ja": "近づく", "nl": "Dichterbij", "pl": "Bliżej", "pt": "Aproximar", "sv": "Närmare"}}}]}}]}}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}
                 ]
               },
               {
@@ -66,10 +66,11 @@
                       {"kind": "element", "id": "map-room-locked-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_locked_doors"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5}
                     ]
                   },
+                  {"kind": "element", "id": "map-dungeon-title", "element": {"type": "text", "value": {"words": {"en": "In this dungeon", "de": "In diesem Dungeon", "es": "En esta mazmorra", "fr": "Dans ce donjon", "it": "In questo dungeon", "ja": "このダンジョン", "nl": "In deze kerker", "pl": "W tym lochu", "pt": "Nesta masmorra", "sv": "I den här grottan"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "#b8c4ba", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 180}, "visible": {"from": "data", "expr": "has_compass == 1"}},
                   {
                     "kind": "container", "id": "map-dungeon-chests", "direction": "row", "gap": {"x": 4}, "visible": {"from": "data", "expr": "has_compass == 1"},
                     "children": [
-                      {"kind": "element", "id": "map-dungeon-chests-label", "element": {"type": "text", "value": {"words": {"en": "In this dungeon", "de": "In diesem Dungeon", "es": "En esta mazmorra", "fr": "Dans ce donjon", "it": "In questo dungeon", "ja": "このダンジョン", "nl": "In deze kerker", "pl": "W tym lochu", "pt": "Nesta masmorra", "sv": "I den här grottan"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 110}},
+                      {"kind": "element", "id": "map-dungeon-chests-label", "element": {"type": "text", "value": {"words": {"en": "Chests", "de": "Truhen", "es": "Cofres", "fr": "Coffres", "it": "Forzieri", "ja": "宝箱", "nl": "Kisten", "pl": "Skrzynie", "pt": "Baús", "sv": "Kistor"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 110}},
                       {"kind": "element", "id": "map-dungeon-chests-count", "element": {"type": "text", "value": {"words": {"en": "{dungeon_chests_open} of {dungeon_chests}", "de": "{dungeon_chests_open} von {dungeon_chests}", "es": "{dungeon_chests_open} de {dungeon_chests}", "fr": "{dungeon_chests_open} sur {dungeon_chests}", "it": "{dungeon_chests_open} di {dungeon_chests}", "ja": "{dungeon_chests_open} / {dungeon_chests}", "nl": "{dungeon_chests_open} van {dungeon_chests}", "pl": "{dungeon_chests_open} z {dungeon_chests}", "pt": "{dungeon_chests_open} de {dungeon_chests}", "sv": "{dungeon_chests_open} av {dungeon_chests}"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5}
                     ]
                   }
@@ -88,7 +89,7 @@
             ]
           },
           {
-            "kind": "container", "id": "map-label", "direction": "row", "padding": {"left": 5, "right": 5, "top": 2, "bottom": 2}, "style": {"background": "$ink"}, "place": {"column": 1, "row": 1}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 28, "bottom": 91},
+            "kind": "container", "id": "map-label", "direction": "row", "padding": {"left": 5, "right": 5, "top": 2, "bottom": 2}, "style": {"background": "$ink"}, "place": {"column": 1, "row": 1}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 28, "bottom": 115},
             "children": [
               {"kind": "element", "id": "map-title", "element": {"type": "text", "value": "{dungeon_name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "#ffc83a", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 220}}
             ]
@@ -2840,7 +2841,7 @@
         "id": "name",
         "at": "up",
         "outside": "dock",
-        "when": "has_focus == 1 and carrying == 0",
+        "when": "has_focus == 1 and carrying == 0 and focus_on_map == 0",
         "focus": false,
         "gap": {"from": "data", "expr": "panels_open > 0 ? 10 + 21 * focus_count : 2"},
         "enter": {"properties": ["opacity"], "duration": 220, "easing": "ease-in"},

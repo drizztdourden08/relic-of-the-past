@@ -1,17 +1,14 @@
 /* @layer renderer-lib @kind logic */
 import type { DoorView, MapDoor, MapRoomView } from '@rotp/game-data';
 import type { MapDoorway, MapDoorwayKind } from '@app/compounds/HudMap';
+import { isUnlocked } from './door-lock';
 import { doorPoint } from './door-point';
 import type { CellPoint, MapSignGroup } from './map-view.type';
-
-const FIRST_DOOR_BIT = 0x8000;
 
 const DRAWN_AS: Readonly<Record<MapDoor['kind'], MapDoorwayKind>> = {
   open: 'open', exit: 'open', 'small-key': 'small-key', 'big-key': 'big-key', shutter: 'shutter', trap: 'shutter',
   bombable: 'broken', dash: 'broken', exploding: 'broken',
 };
-
-const isUnlocked = ({ index }: MapDoor, word: number): boolean => index !== undefined && (word & (FIRST_DOOR_BIT >> index)) !== 0;
 
 const doorwayOf = ({ door, kindKnown }: DoorView, word: number): MapDoorway => ({
   kind: kindKnown && !isUnlocked(door, word) ? DRAWN_AS[door.kind] : 'open',

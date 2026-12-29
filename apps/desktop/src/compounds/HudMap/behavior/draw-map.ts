@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import { CELL_PIXELS, DOOR_CELLS, DOOR_OF_SIGN, PAD_CELLS, SCREEN_CELLS, SIGN_BOX } from '../HudMap.constants';
+import { CELL_PIXELS, DOOR_CELLS, DOOR_OF_SIGN, HERO_SIZE, PAD_CELLS, SCREEN_CELLS, SIGN_BOX } from '../HudMap.constants';
 import { drawDoorway } from './draw-doorway';
 import { drawGrid } from './draw-grid';
 import { drawMark } from './draw-mark';
@@ -32,7 +32,7 @@ const drawPieces = (drawing: Drawing): void => {
   ctx.translate(-sight.x, -sight.y);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  if (look.grid !== null && view.box) drawGrid(ctx, view.box, sight, look.grid);
+  if (look.grid !== null && view.box) drawGrid(ctx, { box: view.box, sight, size: drawing.size, color: look.grid });
   pieces.forEach(({ piece, art }) => { if (art.edge) place(art.edge, piece); });
   pieces.forEach(({ piece, art }) => place(art.floor, piece));
   const door = Math.max(DOOR_CELLS, (sign * DOOR_OF_SIGN) / sight.scale);
@@ -59,7 +59,7 @@ const atPoint = ({ ctx, sight }: Drawing, { x, y }: { x: number; y: number }, sc
 
 const drawHero = (drawing: Drawing, pose: MapPose): void => {
   const { ctx, look, sign, sight } = drawing;
-  atPoint(drawing, pose, sign / SIGN_BOX, () => {
+  atPoint(drawing, pose, (sign / SIGN_BOX) * (look.grid === null ? 1 : HERO_SIZE), () => {
     ctx.fillStyle = look.hero;
     ctx.globalAlpha = 0.25;
     ctx.beginPath();

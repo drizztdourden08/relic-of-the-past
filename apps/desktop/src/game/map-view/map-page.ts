@@ -21,7 +21,7 @@ const mapPage = ({ plan, floors, place, wish, words, mapNow }: PageInput): MapPa
   const chests = chestCount(plan);
   const heroPose = (): MapPose | null => (map.rooms[place.room]?.floor === floor ? poseOf(mapNow(), { kind: 'dungeon', map }) : null);
   return {
-    lists: { 'map-rooms': rooms.map((room) => roomEntry(room, place, words)), 'map-floors': floorEntries(plan, floors, place) },
+    lists: { 'map-rooms': rooms.map((room) => roomEntry(room, plan.facts.save.roomWord(room.id), place, words)), 'map-floors': floorEntries(plan, floors, place) },
     numbers: {
       map_ready: 1, map_x: camera.x, map_y: camera.y, map_width: box.w, map_height: box.h, map_zoom: camera.zoom,
       has_compass: facts.itemsOf(map.palaceIndex).compass ? 1 : 0,
