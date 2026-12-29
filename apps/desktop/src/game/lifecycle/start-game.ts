@@ -3,6 +3,7 @@ import { log } from '../../log-bus';
 import { errorText } from '../../storage/localized-error';
 import { reassertHostGates, getGameState, loadBakedLetters, pushPendingJapaneseGraphics, pushPendingLanguageScreens, setModule, setProfileId, setState, exposeDebugHandles } from '@rotp/game-core';
 import { pushPendingGameSprites } from '../sprite-packs';
+import { raceHold } from '../race/race-hold';
 import { bootGameModule } from './boot-game-module';
 import { readProfileSram } from './read-profile-sram';
 import { rotpCore } from './rotp-core';
@@ -31,6 +32,7 @@ const startGame = async (canvas: HTMLCanvasElement, assetData: Uint8Array, confi
     setProfileId(profileId ?? null);
     exposeDebugHandles(module);
     setState({ status: 'running', error: null });
+    raceHold.hold();
     reassertHostGates();
     log.wasm('WASM module running');
     startSessionServices();

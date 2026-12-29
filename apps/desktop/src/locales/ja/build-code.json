@@ -1,0 +1,10 @@
+{
+  "build": "ビルド",
+  "code": "ビルドコード",
+  "copy": "ハッシュ全体をコピー",
+  "note": "改変されたプログラムは、この表示も変えられます。",
+  "state.changed": "改変または自作のビルド",
+  "state.development": "開発用ビルド",
+  "state.official": "公式ビルド v{version}",
+  "state.unchecked": "未確認"
+}

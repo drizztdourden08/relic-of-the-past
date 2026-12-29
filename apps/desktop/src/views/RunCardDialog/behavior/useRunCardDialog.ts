@@ -2,8 +2,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { useT, useText } from '@drizztdourden08/brock-react';
-import { splitRows } from '@rotp/run-record';
+import { runBuilds, splitRows } from '@rotp/run-record';
 import type { RunRecord, SeedCardFacts } from '@rotp/run-record';
+import { useBuildsText } from '@app/build-code';
 import { splitLineOf } from '@app/game/split-text';
 import { saveRunFile } from '@app/storage/run-files';
 import { runCardWords } from '../RunCardDialog.constants';
@@ -21,7 +22,9 @@ const useRunCardDialog = (run: RunRecord | null, given: SeedCardFacts | null): R
   const [notice, setNotice] = useState<CardNotice>('none');
   const words = useMemo(() => runCardWords(t), [t]);
   const seed = useMemo(() => given ?? seedOfRun(run), [given, run]);
-  const card = useMemo(() => cardOf({ run, seed, face, words, text }), [run, seed, face, words, text]);
+  const played = useMemo(() => (run === null ? [] : runBuilds(run)), [run]);
+  const builds = useBuildsText(played);
+  const card = useMemo(() => cardOf({ run, seed, face, words, text, builds }), [run, seed, face, words, text, builds]);
   const lines = useMemo(() => (run === null ? [] : splitRows(run, null).map((row) => splitLineOf(row, 'real', t))), [run, t]);
   const tell = useCallback((done: boolean) => setNotice(done ? 'copied' : 'failed'), []);
 

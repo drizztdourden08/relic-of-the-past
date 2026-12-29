@@ -38,4 +38,12 @@ interface DialogSettings {
   dialogTextureScatter: number;
 }
 
-export type { DialogSettings };
+type DialogFrameLook = Pick<
+  DialogSettings,
+  | 'dialogBoxFit' | 'dialogGroundColor' | 'dialogBorder' | 'dialogBorderThickness'
+  | 'dialogBorderColor' | 'dialogCorner' | 'dialogCornerMark' | 'dialogCornerMarkAngle'
+  | 'dialogTexture' | 'dialogTextureColor' | 'dialogTextureOpacity' | 'dialogTextureAnimation'
+  | 'dialogTextureSpeed' | 'dialogTextureScale' | 'dialogTextureDensity' | 'dialogTextureScatter'
+>;
+
+export type { DialogFrameLook, DialogSettings };

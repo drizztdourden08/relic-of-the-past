@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind logic */
+import { raceLines } from '@rotp/design';
 import type { RunCardContent, RunCardFact } from '@rotp/design';
 import { formatRunTime } from '@rotp/run-record';
 import type { RunCardFacts } from '@rotp/run-record';
@@ -13,20 +14,22 @@ const seedLines = ({ seed, seedCode }: RunCardFacts, words: RunCardWords): RunCa
 const penaltyLines = ({ penaltyMs }: RunCardFacts, words: RunCardWords): RunCardFact[] =>
   penaltyMs > 0 ? [{ label: words.penalty, value: formatRunTime(penaltyMs) }] : [];
 
-const runCardContent = (facts: RunCardFacts, words: RunCardWords, goal: readonly RunCardFact[]): RunCardContent => ({
-  heading: words.headings[facts.status],
+const runCardContent = (facts: RunCardFacts, words: RunCardWords, goal: readonly RunCardFact[], builds: string | null): RunCardContent => ({
+  heading: (facts.race === null ? undefined : words.raceHeadings[facts.status]) ?? words.headings[facts.status],
   badge: words.badge,
-  title: null,
+  title: facts.race?.name ?? null,
   clock: { large: formatRunTime(facts.realMs), small: words.gameTime(formatRunTime(facts.gameMs)) },
   facts: [
+    ...raceLines(facts, words),
     ...seedLines(facts, words),
     ...goal,
     { label: words.sittings, value: String(facts.sittings) },
     { label: words.counts, value: words.countsLine(facts.counts) },
     { label: words.states, value: words.statesLine(facts.counts) },
     ...penaltyLines(facts, words),
-    { label: words.vanillaSafe, value: facts.vanillaSafe ? words.on : words.off },
+    ...(facts.race === null ? [{ label: words.vanillaSafe, value: facts.vanillaSafe ? words.on : words.off }] : []),
     { label: words.appRom, value: `${facts.app}, ${romLabel(facts.romSha1)}` },
+    ...(builds === null ? [] : [{ label: words.build, value: builds }]),
   ],
   chips: [...facts.chips.map((chip) => words.chips[chip]), words.sittingsChip(facts.sittings)],
   codeLabel: words.runCode,

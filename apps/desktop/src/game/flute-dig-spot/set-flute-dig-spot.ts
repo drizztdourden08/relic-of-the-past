@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { log } from '../../log-bus';
 import { getModule } from '@rotp/game-core';
 import { setFluteDigSpotActive } from '../item-power';
@@ -11,7 +12,7 @@ const setFluteDigSpot = (position: number): void => {
   }
   const accepted = mod.ccall('WasmSetFluteDigSpot', 'number', ['number'], [position]) === 1;
   setFluteDigSpotActive(accepted);
-  if (accepted) log.randomizer(`[Randomizer] Flute dig spot moved to tile 0x${position.toString(16)}`);
+  if (accepted) logSeedSecret(`[Randomizer] Flute dig spot moved to tile 0x${position.toString(16)}`);
   else log.error(`[Randomizer] Flute dig spot refused: tile 0x${position.toString(16)}`);
 };
 

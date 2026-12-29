@@ -1,0 +1,12 @@
+/* @layer renderer-app @kind component */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { ScreenMeta } from '@drizztdourden08/brock-react';
+import { isRaceProfile } from '@app/shell/show-rules';
+import { RaceMenuPage } from '@app/views/RaceMenuPage';
+
+const meta: ScreenMeta = { title: msg('race:title'), icon: 'flag', when: isRaceProfile, keywords: ['race', 'clock', 'forfeit', 'rules', 'race code'] };
+
+const RaceCard = () => <RaceMenuPage />;
+
+export default RaceCard;
+export { meta };

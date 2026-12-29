@@ -13,7 +13,7 @@ const ProfileManager = (props: ProfileManagerProps) => {
   const { profiles, romStatuses, romGap, createFirst, onOpenRoms, onSelectProfile, onCreateProfile, onDeleteProfile, onRefresh, loadingProfile } = props;
 
   const manager = useProfileManager({ profiles, romStatuses, createFirst, onRefresh });
-  const { creating, languages, msuPacks, readyRoms, settings, selectedProfile, listCollapsed } = manager;
+  const { creating, languages, msuPacks, readyRoms, settings, selectedProfile, listCollapsed, copiedRace } = manager;
 
   const list = (
     <ProfileListPane
@@ -27,12 +27,14 @@ const ProfileManager = (props: ProfileManagerProps) => {
 
   const detail = creating ? (
     <ProfileCreateWizard
+      key={copiedRace === null ? 'new' : 'copy'}
       readyRoms={readyRoms}
       languages={languages}
       msuPacks={msuPacks}
       onCreateProfile={onCreateProfile}
       onCancel={manager.stopCreating}
       onCreated={manager.finishCreating}
+      copiedRace={copiedRace}
     />
   ) : selectedProfile && (
     <ProfileDetailPanel

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { RetroShelfStock } from '@rotp/randomizer';
 import { resolveLocalItemId, RETRO_QUIVER_ITEM } from '@rotp/randomizer';
 import { log } from '../../log-bus';
@@ -22,7 +23,7 @@ const setRetroShelves = (shelves: readonly RetroShelfStock[]): void => {
       shelf.roomId, shelf.entrance ?? ENTRANCE_ANY, shelf.owArea ?? OW_AREA_ANY, shelf.subtype,
       quiverPrice, refillId, refillPrice,
     ]);
-    log.randomizer(`[Randomizer] Retro shelf armed: room 0x${shelf.roomId.toString(16)} `
+    logSeedSecret(`[Randomizer] Retro shelf armed: room 0x${shelf.roomId.toString(16)} `
       + `subtype ${shelf.subtype} ${role === 'quiver' ? `${RETRO_QUIVER_ITEM} at ${quiverPrice}, then ` : ''}`
       + `${refillItem} at ${refillPrice}`);
   }

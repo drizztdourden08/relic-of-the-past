@@ -22,7 +22,15 @@ const profileWizardSteps = ({ joining, modules, t, text }: StepContext): readonl
       {
         id: STEP_IDS.timer,
         label: stepLabels(t).timer,
+        when: (values) => !values.race.on,
         summary: (values) => timerSummary(values, t),
+      },
+      {
+        id: STEP_IDS.race,
+        label: stepLabels(t).race,
+        when: (values) => values.race.on,
+        hint: t('race:wizard.step.rules-hint'),
+        summary: (values) => t(`race:start-from.${values.race.start}`),
       },
       {
         id: STEP_IDS.review,
