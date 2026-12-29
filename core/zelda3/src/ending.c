@@ -2562,7 +2562,10 @@ void Credits_AddNextAttribution() {  // 8ebe24
   dst[2] = kEnding_MapData[159];
   dst += 3;
 
-  if (R18 < LanguageScreens_AssetLen(kLangAsset_CreditsOffs, 394 * 2) / 2) {
+  uint16 *palace_end = GbaAlttp_StaffRollLine(dst);
+  if (palace_end) {
+    dst = palace_end;
+  } else if (R18 < LanguageScreens_AssetLen(kLangAsset_CreditsOffs, 394 * 2) / 2) {
     const uint8 *src = &kEnding_Credits_Text[kEnding_Credits_Offs[R18]];
     if (*src != 0xff) {
       *dst++ = swap16(R16 + *src++);

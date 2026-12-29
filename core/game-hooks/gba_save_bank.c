@@ -16,6 +16,7 @@
  * the room words. Erasing a file forgets its block and copying a file copies it, so a new file
  * never inherits the dungeon's progress from the one that was in its place.
  */
+#include "game_hooks_internal.h"
 #include "gba_alttp_internal.h"
 
 #include <string.h>
@@ -88,6 +89,18 @@ uint16 *SaveDungInfoFor(int room) {
   if (GbaAlttp_IsBankRoom((uint16)room))
     return &save_dung_info_bank1[room - kBankFirstRoom];
   return &save_dung_info[room];
+}
+
+/**
+ * The bank's room words, from room 0x200 on, for the check polls. The base game's words are
+ * WasmGetRoomFlags. Without the dungeon the answer is the empty region, so no check of it reads
+ * as done.
+ */
+EMSCRIPTEN_KEEPALIVE
+int WasmGetPalaceRoomFlags(void) {
+  if (!FlagQueryGate() || !GbaAlttp_IsBankRoom(kBankFirstRoom))
+    return (int)GatedEmpty();
+  return (int)save_dung_info_bank1;
 }
 
 /** The dungeon's room list, so a slot stores only words that can ever be non-zero. */

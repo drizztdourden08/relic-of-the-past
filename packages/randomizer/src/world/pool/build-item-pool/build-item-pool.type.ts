@@ -4,6 +4,7 @@ import type { DifficultySetting } from '../../difficulty/difficulty.type';
 import type { DungeonItemSetting } from '../../dungeon-items/dungeon-item.type';
 import type { LocationKey } from '../../location-key';
 import type { RetroBowSetting } from '../../retro/retro.type';
+import type { StartGear } from '../../start-of-game';
 import type { BottlePicker, FillerPicker, WeaponPicker } from '../pool.type';
 
 interface PoolLocks {
@@ -31,6 +32,7 @@ interface UncleInput {
   lockedScope: ReadonlySet<LocationKey>;
   capacity: CapacityProfile;
   retro: RetroBowSetting | undefined;
+  startGear: StartGear | undefined;
 }
 
 export type { PoolLocks, PoolPickers, PoolSettings, UncleInput };

@@ -34,7 +34,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const lockedScope = lockedScopeLocationsOf({
     includeNpcChecks, includeWorldItems, capacity, deliverableNpcLocations, deliverableWorldLocations, pondSlots, minigames,
   });
-  const startItems = startDungeonItemsOf({ given: options.startItems, keyDropShuffle, lockedScope, dungeonItems, dungeonKeys });
+  const startItems = startDungeonItemsOf({ given: options.startItems, keyDropShuffle, lockedScope, dungeonItems, dungeonKeys, fourSwordPalace });
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
     storyGates, fourSwordPalace, bossSpots, sellers, minigames, dungeonKeys, startItems, openStart, startGear,

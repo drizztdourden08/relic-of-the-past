@@ -3,6 +3,13 @@ const DUNGEON_ITEM_VIRT_FIRST = 0xc0;
 const DUNGEON_ITEM_VIRT_LAST = 0xfd;
 const DUNGEON_ITEM_PALACE_COUNT = 14;
 
+const KEYLESS_PALACE_INDEX = 14;
+
+const MAP_KIND = 2;
+const COMPASS_KIND = 3;
+const KEYLESS_ID_BY_KIND: ReadonlyMap<number, number> = new Map([[MAP_KIND, 0xee], [COMPASS_KIND, 0xef]]);
+const KEYLESS_KIND_BY_ID: ReadonlyMap<number, number> = new Map([...KEYLESS_ID_BY_KIND].map(([kind, id]) => [id, kind]));
+
 const SMALL_KEY_NATIVE_ID = 36;
 const BIG_KEY_NATIVE_ID = 50;
 const MAP_NATIVE_ID = 51;
@@ -20,4 +27,7 @@ export {
   DUNGEON_ITEM_PALACE_MASK,
   DUNGEON_ITEM_VIRT_FIRST,
   DUNGEON_ITEM_VIRT_LAST,
+  KEYLESS_ID_BY_KIND,
+  KEYLESS_KIND_BY_ID,
+  KEYLESS_PALACE_INDEX,
 };

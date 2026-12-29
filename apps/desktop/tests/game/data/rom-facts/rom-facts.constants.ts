@@ -1,6 +1,6 @@
 /* @layer tests @kind constants */
 const BOSS_TAGS = [37, 56];
-const CHEST_ROW_EXCEPTIONS = ['check-270'];
+const CHEST_ROW_EXCEPTIONS = ['check-270', 'check-664', 'check-665'];
 const SCRIPTED_ENTRANCES = [0];
 const MOUTHS_NO_SCREEN_CARRIES = [118, 121];
 const MOUTH_AREA_EXCEPTIONS: readonly string[] = [];
