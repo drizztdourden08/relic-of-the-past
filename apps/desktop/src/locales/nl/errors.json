@@ -11,5 +11,6 @@
   "msu.trackNotFound": "Track niet gevonden: {file}",
   "msu.noTracks": "Er zijn geen nummers gevonden om te installeren.",
   "import.failed": "De import is mislukt.",
-  "download.failed": "Download mislukt: HTTP {status}"
+  "download.failed": "Download mislukt: HTTP {status}",
+  "download.unreachable": "Het bestand kon niet worden gedownload. Controleer het adres en de verbinding."
 }

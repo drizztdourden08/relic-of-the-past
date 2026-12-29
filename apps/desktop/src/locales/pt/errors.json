@@ -11,5 +11,6 @@
   "msu.trackNotFound": "Faixa não encontrada: {file}",
   "msu.noTracks": "Não foram encontradas faixas para instalar.",
   "import.failed": "A importação falhou.",
-  "download.failed": "O download falhou: HTTP {status}"
+  "download.failed": "O download falhou: HTTP {status}",
+  "download.unreachable": "Não foi possível baixar o arquivo. Verifique o endereço e a conexão."
 }

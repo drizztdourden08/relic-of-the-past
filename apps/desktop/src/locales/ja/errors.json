@@ -11,5 +11,6 @@
   "msu.trackNotFound": "トラックが見つかりません：{file}",
   "msu.noTracks": "インストールするトラックが見つかりませんでした。",
   "import.failed": "インポートに失敗しました。",
-  "download.failed": "ダウンロードに失敗しました: HTTP {status}"
+  "download.failed": "ダウンロードに失敗しました: HTTP {status}",
+  "download.unreachable": "ファイルをダウンロードできませんでした。アドレスと接続を確認してください。"
 }

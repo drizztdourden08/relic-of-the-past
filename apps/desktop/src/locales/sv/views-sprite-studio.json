@@ -72,6 +72,7 @@
   "detail.where": "Var det syns",
   "editor.changes": "{count, plural, one {# ändring} other {# ändringar}}",
   "editor.crumb": "{pack} / {name}",
+  "editor.draw": "Rita",
   "editor.label": "Bilder av {name}",
   "editor.tools": "Verktyg",
   "editor.under": "Under",

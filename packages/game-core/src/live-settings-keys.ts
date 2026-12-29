@@ -116,6 +116,7 @@ const LIVE_SETTING_KEYS = [
   'clearOldRoomEnemies',
   'hudMode',
   'hudStyle',
+  'hudStyleWaits',
   'hudRatio',
   'customHudAspectW',
   'customHudAspectH',

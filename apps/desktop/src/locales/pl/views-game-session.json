@@ -13,7 +13,7 @@
   "toast.languageUnbuilt": "Gra nie może jeszcze pokazać języka \"{name}\". Język na start: {fallback}. {reason}",
   "toast.oldText": "Nie udało się utworzyć nowego tekstu. Gra uruchomi się ze starym tekstem. Powód: {reason}",
   "toast.restartNeeded": "Niektóre zmiany wymagają ponownego uruchomienia gry, aby zaczęły działać",
-  "toast.enhancedFallback": "Nowoczesny styl HUD wymaga ekranu 16:9 lub szerszego, więc styl wrócił do Oryginalnego",
+  "toast.enhancedFallback": "Nowoczesny HUD wymaga szerokiego obrazu. Do czasu, aż obraz znów będzie szeroki, widać oryginalny HUD.",
   "openFailed.message": "Nie zaimportowano {name}. {reason}",
   "openFailed.unreadable": "Aplikacja nie mogła odczytać pliku. Mógł zostać przeniesiony albo używa go inny program.",
   "openFailed.wrongKind": "Ten plik nie jest pakietem, którego ta gra może użyć.",

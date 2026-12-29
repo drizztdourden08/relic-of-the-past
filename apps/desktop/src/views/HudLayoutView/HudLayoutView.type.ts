@@ -26,6 +26,7 @@ interface PlacedLayout {
   all: readonly PlacedNode[];
   buttons: readonly PlacedNode[];
   rest: readonly PlacedNode[];
+  bands: readonly (readonly PlacedNode[])[];
   bounds: Rect | null;
 }
 

@@ -5,6 +5,7 @@ import { Box, Field, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { useLayoutAbout } from '@app/hooks/useLayoutAbout';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { useImportedHuds } from '@app/hud-layout-editing/useImportedHuds';
+import { DEFAULT_LAYOUT } from '@rotp/hud';
 import type { SchemeLayoutRowProps } from './slots-footer.type';
 
 const SchemeLayoutRow = (props: SchemeLayoutRowProps) => {
@@ -28,7 +29,7 @@ const SchemeLayoutRow = (props: SchemeLayoutRowProps) => {
         <Select
           value={value}
           options={options}
-          placeholder={t('profiles:controls.layout.placeholder')}
+          placeholder={layoutLabel(DEFAULT_LAYOUT, t)}
           disabled={disabled || options.length === 0}
           onChange={onChange}
         />

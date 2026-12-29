@@ -1,9 +1,11 @@
 /* @layer renderer-hud @kind types */
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 
 interface HudSessionBoxProps {
   touchable: boolean;
   fade?: CSSProperties;
+  spills?: boolean;
+  handlers?: HTMLAttributes<HTMLElement>;
   children: ReactNode;
 }
 
