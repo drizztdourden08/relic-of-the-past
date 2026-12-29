@@ -23,7 +23,7 @@ const HeroArt = (props: PartProps<'hero'>) => {
     <HudBox style={{ position: 'absolute', left: place.x * scale, top: place.y * scale }}>
       <PauseHeroPortrait
         sheet={hero.sheet} row={hero.row} state={frame.state}
-        facing={heroFacing(spec.facing, frame)}
+        facing={heroFacing(spec, frame, dataScope)}
         frame={frame.frame + tick} zoom={zoom} scale={place.unit * scale}
       />
     </HudBox>

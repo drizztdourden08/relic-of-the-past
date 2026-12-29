@@ -8,7 +8,7 @@ interface HudTextFormat { digits?: number; pad?: HudTextPad }
 
 type HudTextSpriteSet = 'hud-digits' | 'pause-letters';
 
-type HudFontFamily = 'game' | 'sans' | 'mono';
+type HudFontFamily = 'game' | 'sans' | 'mono' | 'title';
 
 type HudTextFace =
   | { from: 'sprite'; set: HudTextSpriteSet }
@@ -18,7 +18,7 @@ interface HudTextStroke { width: Value; color: Paint }
 
 type HudTextAlign = 'start' | 'center' | 'end';
 
-type HudLetterCase = 'upper';
+type HudLetterCase = 'upper' | 'small-caps';
 
 interface HudTextSpec {
   type: 'text';
@@ -30,6 +30,7 @@ interface HudTextSpec {
   align?: HudTextAlign;
   tracking?: number;
   letterCase?: HudLetterCase;
+  slant?: boolean;
   wrap?: boolean;
   lines?: Value;
 }

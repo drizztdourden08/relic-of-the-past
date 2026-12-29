@@ -6,6 +6,7 @@ import type { HudCountdownSpec } from '../hud-countdown';
 import type {
   HudBarSpec, HudControllerSpec, HudHeroSpec, HudLinkSpec, HudList, HudMenuPress, HudPageOutletSpec, HudSnapshotSpec,
 } from '../hud-interact';
+import type { HudMapSignSpec, HudMapSpec } from '../hud-map';
 import type { HudPartSpec } from '../hud-part';
 import type { HudRupeeSpec } from '../hud-rupee';
 import type { HudShapeSpec } from '../hud-shape';
@@ -24,8 +25,18 @@ interface HudSwitchCase { when: string; node: HudNode }
 
 interface HudSwitchSpec { type: 'switch'; cases: HudSwitchCase[]; otherwise?: HudNode }
 
+interface HudGlyphElementSpec {
+  type: 'glyph';
+  position?: HudGlyphPosition;
+  slot?: Value;
+  press?: HudMenuPress;
+  tap?: HudMenuPress;
+  pack?: string;
+  live?: boolean;
+}
+
 type HudElementSpec =
-  | { type: 'glyph'; position?: HudGlyphPosition; slot?: Value; press?: HudMenuPress; tap?: HudMenuPress; pack?: string }
+  | HudGlyphElementSpec
   | { type: 'slot'; index: Value }
   | { type: 'sprite'; file: string | HudDataPicture; box?: { w: number; h: number }; outline?: boolean }
   | { type: 'spacer' }
@@ -43,6 +54,8 @@ type HudElementSpec =
   | HudControllerSpec
   | HudControlsSpec
   | HudRupeeSpec
+  | HudMapSpec
+  | HudMapSignSpec
   | HudPartSpec;
 
 interface HudElement extends HudBox {

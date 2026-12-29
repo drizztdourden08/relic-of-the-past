@@ -68,6 +68,9 @@ const HERO_PART: HudElementTable['hero'] = {
     },
     zoom: { type: 'value', group: 'content', required: true, min: 0, default: 2, label: { key: 'hud:schema.hero.zoom' } },
     facing: { type: 'choice', group: 'content', choices: HUD_SIDES, label: { key: 'hud:schema.hero.facing' } },
+    turn: {
+      type: 'value', group: 'content', label: { key: 'hud:schema.hero.turn' }, note: { key: 'hud:schema.hero.turn.note' },
+    },
     poses: {
       type: 'objects', of: 'pose', group: 'content', label: { key: 'hud:schema.hero.poses' },
       note: { key: 'hud:schema.hero.poses.note' },

@@ -31,6 +31,10 @@ const CONTROL_PARTS: Pick<HudElementTable, 'controls' | 'rupee'> = {
         type: 'names', group: 'content', label: { key: 'hud:schema.controls.only' },
         note: { key: 'hud:schema.controls.only.note' },
       },
+      roomy: {
+        type: 'flag', group: 'content', label: { key: 'hud:schema.controls.roomy' },
+        note: { key: 'hud:schema.controls.roomy.note' },
+      },
       box: {
         type: 'value', group: 'content', min: 1, default: 16, label: { key: 'hud:schema.controls.box' },
         note: { key: 'hud:schema.controls.box.note' },
@@ -38,6 +42,16 @@ const CONTROL_PARTS: Pick<HudElementTable, 'controls' | 'rupee'> = {
       step: {
         type: 'value', group: 'content', min: 1, label: { key: 'hud:schema.controls.step' },
         note: { key: 'hud:schema.controls.step.note' },
+      },
+      dpadStep: { type: 'value', group: 'content', min: 1, label: { key: 'hud:schema.controls.dpad-step' } },
+      rowStep: { type: 'value', group: 'content', min: 1, label: { key: 'hud:schema.controls.row-step' } },
+      roomWidth: {
+        type: 'value', group: 'content', min: 0, label: { key: 'hud:schema.controls.room-width' },
+        note: { key: 'hud:schema.controls.room.note' },
+      },
+      roomHeight: {
+        type: 'value', group: 'content', min: 0, label: { key: 'hud:schema.controls.room-height' },
+        note: { key: 'hud:schema.controls.room.note' },
       },
       gap: { type: 'value', group: 'content', min: 0, default: 2, label: { key: 'hud:schema.controls.gap' } },
       rowGap: { type: 'value', group: 'content', min: 0, default: 1, label: { key: 'hud:schema.controls.row-gap' } },

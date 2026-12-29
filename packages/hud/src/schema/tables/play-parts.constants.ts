@@ -14,6 +14,7 @@ const SHAPE_PART: HudElementTable['shape'] = {
     look: customField({ key: 'hud-editor:shape-content.label.look' }),
     outline: customField({ key: 'hud-editor:shape-outline.label' }),
     colors: customField({ key: 'hud-editor:shape-color.fill' }),
+    pictures: customField({ key: 'hud-editor:shape-look.picture' }),
   },
 };
 
@@ -30,8 +31,12 @@ const TEXT_PART: HudElementTable['text'] = {
     tracking: customField({ key: 'hud-editor:text-content.label.tracking' }),
     letterCase: {
       type: 'choice', group: 'content', label: { key: 'hud:schema.text.letter-case' },
-      choices: [{ value: 'upper', label: { key: 'hud:schema.letter-case.upper' } }],
+      choices: [
+        { value: 'upper', label: { key: 'hud:schema.letter-case.upper' } },
+        { value: 'small-caps', label: { key: 'hud:schema.letter-case.small-caps' } },
+      ],
     },
+    slant: { type: 'flag', group: 'content', label: { key: 'hud:schema.text.slant' } },
     wrap: {
       type: 'flag', group: 'content', label: { key: 'hud:schema.text.wrap' }, note: { key: 'hud:schema.text.wrap.note' },
     },
@@ -69,6 +74,9 @@ const PLAY_PARTS: Pick<
       tap: {
         type: 'choice', group: 'content', choices: HUD_PRESSES, label: { key: 'hud:schema.glyph.tap' },
         note: { key: 'hud:schema.glyph.tap.note' },
+      },
+      live: {
+        type: 'flag', group: 'content', label: { key: 'hud:schema.glyph.live' }, note: { key: 'hud:schema.glyph.live.note' },
       },
     },
   },

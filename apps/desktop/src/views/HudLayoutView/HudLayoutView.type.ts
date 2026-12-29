@@ -2,6 +2,7 @@
 import type { RefObject } from 'react';
 import type { HudCountdownSource, HudWordsReader, MeasureContext, PlacedNode, Rect, Size } from '@rotp/hud';
 import type { ModernBindings, SlotAssignment, SlotIndex } from '@rotp/game-data';
+import type { HudMapView } from '../../compounds/HudMap';
 import type { HudCountdownContent, HudNodeContent, HudVitalsContent } from '../../compounds/HudNodeRenderer';
 
 interface HudLayoutViewProps {
@@ -57,7 +58,13 @@ interface HudDrawing {
   };
 }
 
+interface Minimap {
+  scope: Record<string, number>;
+  around: HudMapView | null;
+  placeName: string;
+}
+
 export type {
-  ControlSchemeSlice, CountdownContent, HudDrawing, HudLayoutViewProps, HudViewport, PlacedLayout, PlayHudNodes,
+  ControlSchemeSlice, CountdownContent, HudDrawing, HudLayoutViewProps, HudViewport, Minimap, PlacedLayout, PlayHudNodes,
   VitalsContent,
 };

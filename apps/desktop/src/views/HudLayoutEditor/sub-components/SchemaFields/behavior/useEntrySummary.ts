@@ -19,7 +19,8 @@ const useEntrySummary = (): (table: HudTableName, bag: FieldBag) => string => {
       const action = actionOf(value.do);
       return action ? text(action.label) : '';
     }
-    if (typeof value === 'number') return String(value);
+    const numbers = [value].flat();
+    if (numbers.every((one) => typeof one === 'number')) return numbers.join(', ');
     return isWords(value) ? say(value) : '';
   };
 

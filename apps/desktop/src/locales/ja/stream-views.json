@@ -99,5 +99,9 @@
   "option.seconds": "表示する秒数",
   "option.rows": "行数",
   "option.areas": "エリア別",
-  "option.columns": "列数"
+  "option.columns": "列数",
+  "route.minimap": "ミニマップ",
+  "route.map": "ダンジョンの地図",
+  "note.minimap": "ミニマップがオフの間は何も出ません。",
+  "note.map": "ダンジョンの外では何も出ません。"
 }

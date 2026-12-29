@@ -4,6 +4,7 @@ import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { menuShowsSnapshot } from './behavior/menu-shows-snapshot';
 import { useCoversTouch } from './behavior/useCoversTouch';
 import { useGameSnapshot } from './behavior/useGameSnapshot';
+import { useMapWanted } from './behavior/useMapWanted';
 import { useMenuFade } from './behavior/useMenuFade';
 import { useMenuHero } from './behavior/useMenuHero';
 import { useMenuOpen } from './behavior/useMenuOpen';
@@ -24,6 +25,7 @@ const LayoutMenuView = (props: LayoutMenuViewProps) => {
   const { url, taken } = useGameSnapshot({ wanted, drawn, session });
   usePlayerShown(!menu.hideLink || (wanted && !taken));
   useCoversTouch(open);
+  useMapWanted(menu);
 
   if (!drawn) return null;
   return (

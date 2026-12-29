@@ -11,6 +11,7 @@ import gridIcon from '@iconify-icons/lucide/grid-3x3';
 import heartIcon from '@iconify-icons/lucide/heart';
 import imageIcon from '@iconify-icons/lucide/image';
 import layersIcon from '@iconify-icons/lucide/layers';
+import mapIcon from '@iconify-icons/lucide/map';
 import moveHorizontalIcon from '@iconify-icons/lucide/move-horizontal';
 import orbitIcon from '@iconify-icons/lucide/orbit';
 import personIcon from '@iconify-icons/lucide/person-standing';
@@ -47,6 +48,8 @@ const NODE_ICONS: Readonly<Record<string, IconifyIcon>> = {
   controller: gamepadIcon,
   controls: gamepadIcon,
   rupee: gemIcon,
+  map: mapIcon,
+  'map-sign': mapIcon,
   part: puzzleIcon,
 };
 

@@ -27,7 +27,13 @@ const placeAtOnce = (step: PressStep): HudMenuStep => {
   return held?.press.act.do === 'pick' ? assign(step, slot) : stay(moment.state);
 };
 
-const chosenPress = ({ moment, on, slot }: PressStep): PressCandidate | null => {
+const withHandFull = (step: PressStep): HudMenuStep => {
+  const { moment, on } = step;
+  const own = findPress(on, moment);
+  return placeOnButton(step, own?.press.keeps ? own : findPress('slot-any', moment));
+};
+
+const chosenPress =({ moment, on, slot }: PressStep): PressCandidate | null => {
   const match = findPress(on, moment);
   const place = match?.press.yields && slot > 0 ? findPress('slot-any', moment) : null;
   return place ?? match;
@@ -37,7 +43,7 @@ const reducePress = (step: PressStep): HudMenuStep => {
   const { moment, on, slot } = step;
   const { state } = moment;
   if (on === 'pause') return state.picked ? stay(endAssigning(step)) : leave(state);
-  if (state.picked && slot > 0) return placeOnButton(step, findPress('slot-any', moment));
+  if (state.picked && slot > 0) return withHandFull(step);
   const match = chosenPress(step);
   if (match) return act(step, match);
   if (slot > 0) return placeAtOnce(step);

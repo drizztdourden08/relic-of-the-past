@@ -1,2 +1,2 @@
 /* @layer shared-types @kind barrel */
-export type { GlyphPack, GlyphSource } from './glyph-pack.type';
+export type { DpadArm, DpadGlyph, GlyphPack, GlyphSource } from './glyph-pack.type';
