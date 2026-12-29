@@ -2,11 +2,12 @@
 import { buildNormalPlacement } from '@rotp/randomizer';
 import type { Placement } from '@rotp/randomizer';
 
-let built: Placement | null = null;
+const built = new Map<boolean, Placement>();
 
-const normalPlacement = (): Placement => {
-  built ??= buildNormalPlacement();
-  return built;
+const normalPlacement = (hasPalace = false): Placement => {
+  const placement = built.get(hasPalace) ?? buildNormalPlacement({ world: { fourSwordPalace: hasPalace } });
+  built.set(hasPalace, placement);
+  return placement;
 };
 
 export { normalPlacement };

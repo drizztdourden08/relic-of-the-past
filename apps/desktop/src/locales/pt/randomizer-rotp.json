@@ -124,6 +124,7 @@
   "impact.note.unused": "não usado",
   "impact.note.unshuffled": "não misturado",
   "archipelago.not-allowed": "O Archipelago exige os recursos experimentais nas configurações de contribuição",
+  "notice.refused.palace-off": "Este slot inclui o Palácio da Espada Quádrupla, mas a opção Masmorra extra está desativada neste perfil. Ative-a nas configurações de GBA, deixe Original seguro desativado e inicie o jogo novamente.",
   "range.from-to": "{low} a {high}",
   "pond.name.capacity": "Fada de Hylia",
   "pond.name.wishing": "Fada da Cachoeira",

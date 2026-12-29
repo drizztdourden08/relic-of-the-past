@@ -11,6 +11,7 @@ type ExtractStepId =
   | 'japanese-graphics'
   | 'language'
   | 'menu-text'
+  | 'palace-pictures'
   | 'patched-language'
   | 'sprites'
   | 'sprite-targets';
@@ -44,6 +45,7 @@ interface ExtractInputs {
   'japanese-graphics': undefined;
   language: undefined;
   'menu-text': undefined;
+  'palace-pictures': undefined;
   'patched-language': PatchedLanguageStepInput;
   sprites: { defs: SpriteDef[] };
   'sprite-targets': { targets: readonly SpriteTargetRecord[] };

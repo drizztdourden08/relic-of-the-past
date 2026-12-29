@@ -569,5 +569,11 @@
   "schema.blend.multiply": "Gör mörkare",
   "schema.blend.screen": "Gör ljusare",
   "schema.blend.overlay": "Mer kontrast",
-  "schema.blend.soft-light": "Mjukt"
+  "schema.blend.soft-light": "Mjukt",
+  "schema.list-name.sword-parts": "Fyrsvärdets delar",
+  "schema.list-name.basket": "Gåtkorgen",
+  "variable.sword-parts.note": "Hur många delar av Fyrsvärdet du har.",
+  "variable.in-four-sword.note": "1 medan du är i De fyra svärdens palats.",
+  "variable.riddle-basket.note": "1 medan det ligger en fångst i gåtkorgen.",
+  "variable.sword-part.note": "1 när du har den här delen av Fyrsvärdet."
 }

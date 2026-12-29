@@ -16,6 +16,7 @@ const useMenuGame = (): MenuGame => {
   const equipment = useGameUIStore((s) => s.equipment);
   const hud = useGameUIStore((s) => s.hud);
   const dungeonProgress = useGameUIStore((s) => s.dungeonProgress);
+  const fourSword = useGameUIStore((s) => s.fourSword);
   const palaceIndex = useGameUIStore((s) => s.map.palaceIndex);
   const fileNumber = useGameUIStore((s) => s.saveMenu.fileNumber);
   const activeItem = useGameUIStore((s) => s.hostMenu.activeItem);
@@ -25,7 +26,7 @@ const useMenuGame = (): MenuGame => {
   const byTouch = useTouchProfileActive();
 
   return useMemo(() => ({
-    inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems, byTouch,
+    inventory, equipment, hud, dungeonProgress, fourSword, palaceIndex, fileNumber, assignments, dungeonItems, byTouch,
     activeItem: wantedActiveItem() || activeItem,
     ownedMax: ownedMax(),
     ...menuButtons(scheme === 'modern' ? bindings : null, assignments),
@@ -35,7 +36,7 @@ const useMenuGame = (): MenuGame => {
     mushroomHeld: isMushroomHeld(),
     acquired: acquiredNow(fileNumber),
   }), [
-    activeItem, assignments, bindings, byTouch, dungeonItems, dungeonProgress, equipment, fileNumber, hud, inventory,
+    activeItem, assignments, bindings, byTouch, dungeonItems, dungeonProgress, equipment, fileNumber, fourSword, hud, inventory,
     palaceIndex, scheme,
   ]);
 };

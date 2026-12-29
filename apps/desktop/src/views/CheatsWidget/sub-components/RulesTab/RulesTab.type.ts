@@ -38,10 +38,16 @@ type ActionTileProps = {
 };
 
 type RuleTileProps = {
-  spec: RuleTileSpec;
+  spec: TileSpec;
   checked: boolean;
   reason?: string;
   onChange: (on: boolean) => void;
+};
+
+type PalaceGate = {
+  open: boolean;
+  reason?: string;
+  set: (open: boolean) => void;
 };
 
 type RungTileProps = {
@@ -51,4 +57,7 @@ type RungTileProps = {
   onChange: (value: number) => void;
 };
 
-export type { ActionTileProps, ActionTileSpec, RuleTileProps, RuleTileSpec, RungTileProps, RungTileSpec, TileState };
+export type {
+  ActionTileProps, ActionTileSpec, PalaceGate, RuleTileProps, RuleTileSpec, RungTileProps, RungTileSpec, TileSpec,
+  TileState,
+};

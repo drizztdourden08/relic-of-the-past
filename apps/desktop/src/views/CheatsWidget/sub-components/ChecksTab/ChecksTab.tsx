@@ -4,6 +4,7 @@ import { Box, TextInput } from '@drizztdourden08/tessera/primitives';
 import { find } from '@rotp/game-data';
 import type { CheckId } from '@rotp/game-data';
 import { getCompletedChecks, onCompletedChecksChanged, planCheckGrant } from '@app/game';
+import { palaceOn } from '@app/game/live-settings';
 import { trackerCheckRecords } from '@rotp/navigation';
 import { recordNameMatches } from '@app/game/record-text';
 import { getSessionState, subscribeSessionStore } from '@app/game/randomizer-client';
@@ -24,10 +25,11 @@ const ChecksTab = ({ gates }: CheatTabProps) => {
   useEffect(() => onCompletedChecksChanged((checks) => setCompletedChecks(new Set(checks))), []);
   useEffect(() => subscribeSessionStore(setSessionState), []);
 
+  const hasPalace = palaceOn();
   const checkRecords = useMemo(() => find('check', () => true), []);
   const allChecks = useMemo(
-    () => trackerCheckRecords(checkRecords, sessionState.placement),
-    [checkRecords, sessionState.placement],
+    () => trackerCheckRecords(checkRecords, sessionState.placement, hasPalace),
+    [checkRecords, sessionState.placement, hasPalace],
   );
   const filteredChecks = useMemo(() => {
     if (!search) return allChecks;

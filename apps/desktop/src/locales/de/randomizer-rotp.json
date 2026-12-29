@@ -124,6 +124,7 @@
   "impact.note.unused": "nicht verwendet",
   "impact.note.unshuffled": "nicht gemischt",
   "archipelago.not-allowed": "Archipelago erfordert die experimentellen Funktionen in den Beitragseinstellungen",
+  "notice.refused.palace-off": "Dieser Slot enthält den Palast des Schwerts der Vier, aber in diesem Profil ist \"Zusätzlicher Dungeon\" aus. Schalte \"Zusätzlicher Dungeon\" in den GBA-Einstellungen ein, lass \"Original-sicher\" aus und starte das Spiel neu.",
   "range.from-to": "{low} bis {high}",
   "pond.name.capacity": "Hylia-Fee",
   "pond.name.wishing": "Wasserfall-Fee",

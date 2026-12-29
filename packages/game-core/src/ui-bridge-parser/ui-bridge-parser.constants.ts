@@ -127,6 +127,9 @@ const UI_BUFFER = {
   sharedSlots: 135,
   holding: 136,
   itemHeldUp: 137,
+  isInFourSwordPalace: 138,
+  swordParts: 139,
+  riddleBasket: 140,
 } as const;
 
 export {

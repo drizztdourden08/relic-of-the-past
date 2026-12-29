@@ -2,7 +2,8 @@
 import type { GbaAlttpSaveSlotProgression } from './progression-source.type';
 import {
   GBA_SAVE_BYTES, GBA_SAVE_SLOT_COUNT, GBA_SAVE_SLOT_DATA, GBA_SAVE_SLOT_STRIDE, HURRICANE_SPIN_POWER,
-  INITIALIZED_SLOT_TYPE, SLOT_CHECKSUM_DATA_BYTES, SLOT_HEADER_BASE, SLOT_HEADER_STRIDE, SWORD_BEAM_POWER,
+  INITIALIZED_SLOT_TYPE, PALACE_OPEN, RIDDLE_QUEST_OPEN, SLOT_CHECKSUM_DATA_BYTES, SLOT_HEADER_BASE, SLOT_HEADER_STRIDE,
+  SWORD_BEAM_POWER,
 } from './progression-source.constants';
 import { normalizeGbaAlttpSave } from './normalize-gba-alttp-save';
 import { slotChecksum } from './slot-checksum';
@@ -28,6 +29,8 @@ const decodeGbaAlttpSaveProgression = (save: Uint8Array): GbaAlttpSaveSlotProgre
       powers,
       swordBeam: Boolean(powers & SWORD_BEAM_POWER),
       hurricaneSpin: Boolean(powers & HURRICANE_SPIN_POWER),
+      riddleQuestOpen: Boolean(powers & RIDDLE_QUEST_OPEN),
+      palaceOpen: Boolean(powers & PALACE_OPEN),
       playerName: initialized
         ? normalized.subarray(offset + 8, offset + 14).toString('ascii').replace(/\0+$/, '')
         : '',

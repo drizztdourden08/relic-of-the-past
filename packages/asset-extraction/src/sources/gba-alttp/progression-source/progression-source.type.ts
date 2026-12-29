@@ -6,6 +6,8 @@ interface GbaAlttpSaveSlotProgression {
   powers: number;
   swordBeam: boolean;
   hurricaneSpin: boolean;
+  riddleQuestOpen: boolean;
+  palaceOpen: boolean;
   playerName: string;
   checksumStored: number;
   checksumCalculated: number;

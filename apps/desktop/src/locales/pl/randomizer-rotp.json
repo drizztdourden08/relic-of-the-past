@@ -124,6 +124,7 @@
   "impact.note.unused": "nieużywane",
   "impact.note.unshuffled": "nie tasowane",
   "archipelago.not-allowed": "Archipelago wymaga funkcji eksperymentalnych w ustawieniach współtworzenia",
+  "notice.refused.palace-off": "Ten slot zawiera Pałac Poczwórnego Miecza, ale w tym profilu opcja Dodatkowy loch jest wyłączona. Włącz ją w ustawieniach GBA, pozostaw opcję Bezpieczny oryginalny wyłączoną i uruchom grę ponownie.",
   "range.from-to": "od {low} do {high}",
   "pond.name.capacity": "Wróżka z Hylia",
   "pond.name.wishing": "Wodospadowa wróżka",

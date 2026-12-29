@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind constants */
+import { PALACE_OFF_MESSAGE } from '@app/randomizer/rotp-randomizer/rotp-ap-palace-refusal.constants';
 import { noticeRule } from './notice-rule';
 import type { NoticeRule } from './localize-notice.type';
 
@@ -24,6 +25,7 @@ const CONNECTION_RULES: readonly NoticeRule[] = [
     'World package version {world} does not match this app ({app}). Regenerate the game with the package this app saves.',
     'randomizer-rotp:notice.refused.world-version',
   ),
+  noticeRule(PALACE_OFF_MESSAGE, 'randomizer-rotp:notice.refused.palace-off'),
   noticeRule('{count} connection changes', 'randomizer-rotp:notice.many.connections'),
 ];
 

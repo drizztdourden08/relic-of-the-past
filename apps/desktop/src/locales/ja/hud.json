@@ -569,5 +569,11 @@
   "schema.blend.multiply": "暗くする",
   "schema.blend.screen": "明るくする",
   "schema.blend.overlay": "くっきりさせる",
-  "schema.blend.soft-light": "やわらかく"
+  "schema.blend.soft-light": "やわらかく",
+  "schema.list-name.sword-parts": "フォーソードのかけら",
+  "schema.list-name.basket": "なぞなぞのかご",
+  "variable.sword-parts.note": "持っているフォーソードの数。",
+  "variable.in-four-sword.note": "フォーソードの神殿の中にいれば1。",
+  "variable.riddle-basket.note": "なぞなぞのかごに何か入っていれば1。",
+  "variable.sword-part.note": "フォーソードのこの部分を手に入れていれば1。"
 }

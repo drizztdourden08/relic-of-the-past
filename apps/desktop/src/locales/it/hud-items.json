@@ -72,5 +72,8 @@
   "big-key.text": "Apre le porte grandi e il forziere grande.",
   "small-key.text": "Apre una porta chiusa, poi si consuma.",
   "dungeon.place": "Ingresso: {place}",
-  "dungeon.forest": "Più ingressi nella foresta"
+  "dungeon.forest": "Più ingressi nella foresta",
+  "sword-part.text": "Una delle quattro che infrangono la barriera del palazzo.",
+  "basket.name": "Cesto degli indovinelli",
+  "basket.text": "Contiene ciò che hai catturato in risposta a un indovinello."
 }

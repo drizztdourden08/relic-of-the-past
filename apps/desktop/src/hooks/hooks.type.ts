@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind types */
+import type { GameUIState } from '@rotp/game-data';
 import type { HudNotices, HudWordsReader } from '@rotp/hud';
 
 interface HudData {
@@ -53,6 +54,7 @@ interface PauseMenuData {
   compasses: number;
   palaceIndex: number;
   bottles: number[];
+  fourSword: GameUIState['fourSword'];
 }
 
 interface PauseMenuConfig {

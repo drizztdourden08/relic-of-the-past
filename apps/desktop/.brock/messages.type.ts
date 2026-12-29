@@ -3827,6 +3827,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'game-labels:group.other': Record<never, never>;
     'game-labels:group.outsideSweep': Record<never, never>;
     'game-labels:group.allChecks': Record<never, never>;
+    'game-labels:group.extraDungeon': Record<never, never>;
     'game-labels:group.unknown': Record<never, never>;
     'game-labels:group.sphere': { n: string | number };
     'game-labels:sprite.wallet': Record<never, never>;
@@ -5690,6 +5691,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-items:small-key.text': Record<never, never>;
     'hud-items:dungeon.place': { place: string | number };
     'hud-items:dungeon.forest': Record<never, never>;
+    'hud-items:sword-part.text': Record<never, never>;
+    'hud-items:basket.name': Record<never, never>;
+    'hud-items:basket.text': Record<never, never>;
     'hud:preset.arrow-indicator.name': Record<never, never>;
     'hud:preset.bomb-indicator.name': Record<never, never>;
     'hud:preset.dpad-group.name': Record<never, never>;
@@ -6261,6 +6265,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.blend.screen': Record<never, never>;
     'hud:schema.blend.overlay': Record<never, never>;
     'hud:schema.blend.soft-light': Record<never, never>;
+    'hud:schema.list-name.sword-parts': Record<never, never>;
+    'hud:schema.list-name.basket': Record<never, never>;
+    'hud:variable.sword-parts.note': Record<never, never>;
+    'hud:variable.in-four-sword.note': Record<never, never>;
+    'hud:variable.riddle-basket.note': Record<never, never>;
+    'hud:variable.sword-part.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;
@@ -7492,6 +7502,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:impact.note.unused': Record<never, never>;
     'randomizer-rotp:impact.note.unshuffled': Record<never, never>;
     'randomizer-rotp:archipelago.not-allowed': Record<never, never>;
+    'randomizer-rotp:notice.refused.palace-off': Record<never, never>;
     'randomizer-rotp:range.from-to': { low: string | number; high: string | number };
     'randomizer-rotp:pond.name.capacity': Record<never, never>;
     'randomizer-rotp:pond.name.wishing': Record<never, never>;
@@ -7699,6 +7710,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:desc.entrance_shuffle': Record<never, never>;
     'randomizer-world:desc.entrance_shuffle_seed': Record<never, never>;
     'randomizer-world:desc.flute_dig_spot': Record<never, never>;
+    'randomizer-world:desc.four_sword_palace': Record<never, never>;
     'randomizer-world:desc.glitch_boots': Record<never, never>;
     'randomizer-world:desc.glitches_required': Record<never, never>;
     'randomizer-world:desc.goal': Record<never, never>;
@@ -7781,6 +7793,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:option.entrance_shuffle': Record<never, never>;
     'randomizer-world:option.entrance_shuffle_seed': Record<never, never>;
     'randomizer-world:option.flute_dig_spot': Record<never, never>;
+    'randomizer-world:option.four_sword_palace': Record<never, never>;
     'randomizer-world:option.glitch_boots': Record<never, never>;
     'randomizer-world:option.glitches_required': Record<never, never>;
     'randomizer-world:option.goal': Record<never, never>;
@@ -8504,6 +8517,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-656.name': Record<never, never>;
     'record-checks:check-657.name': Record<never, never>;
     'record-checks:check-658.name': Record<never, never>;
+    'record-checks:check-659.name': Record<never, never>;
+    'record-checks:check-660.name': Record<never, never>;
+    'record-checks:check-661.name': Record<never, never>;
+    'record-checks:check-662.name': Record<never, never>;
+    'record-checks:check-663.name': Record<never, never>;
     'record-items:item-001.name': Record<never, never>;
     'record-items:item-002.name': Record<never, never>;
     'record-items:item-003.name': Record<never, never>;
@@ -8672,6 +8690,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-items:item-177.name': Record<never, never>;
     'record-items:item-178.name': Record<never, never>;
     'record-items:item-179.name': Record<never, never>;
+    'record-items:item-180.name': Record<never, never>;
+    'record-items:item-181.name': Record<never, never>;
+    'record-items:item-182.name': Record<never, never>;
+    'record-items:item-183.name': Record<never, never>;
     'record-places:area-001.name': Record<never, never>;
     'record-places:area-002.name': Record<never, never>;
     'record-places:area-003.name': Record<never, never>;
@@ -8972,6 +8994,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-places:region-237.name': Record<never, never>;
     'record-places:region-238.name': Record<never, never>;
     'record-places:region-239.name': Record<never, never>;
+    'record-places:region-240.name': Record<never, never>;
+    'record-places:region-241.name': Record<never, never>;
+    'record-places:region-242.name': Record<never, never>;
+    'record-places:region-243.name': Record<never, never>;
+    'record-places:region-244.name': Record<never, never>;
+    'record-places:region-245.name': Record<never, never>;
     'record-screens:screen-001.name': Record<never, never>;
     'record-screens:screen-002.name': Record<never, never>;
     'record-screens:screen-003.name': Record<never, never>;
@@ -9731,6 +9759,19 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-sprites:target-ganons-fire-bats.name': Record<never, never>;
     'record-sprites:target-wall-cannons-ball.name': Record<never, never>;
     'record-sprites:target-shadow.name': Record<never, never>;
+    'record-screens:screen-495.name': Record<never, never>;
+    'record-screens:screen-496.name': Record<never, never>;
+    'record-screens:screen-497.name': Record<never, never>;
+    'record-screens:screen-498.name': Record<never, never>;
+    'record-screens:screen-499.name': Record<never, never>;
+    'record-screens:screen-500.name': Record<never, never>;
+    'record-screens:screen-501.name': Record<never, never>;
+    'record-screens:screen-502.name': Record<never, never>;
+    'record-screens:screen-503.name': Record<never, never>;
+    'record-screens:screen-504.name': Record<never, never>;
+    'record-screens:screen-505.name': Record<never, never>;
+    'record-screens:screen-506.name': Record<never, never>;
+    'record-screens:screen-507.name': Record<never, never>;
     'rom-loader:error.fanTranslation': { name: string | number };
     'rom-loader:error.unknownRelease': { hash: string | number };
     'rom-loader:error.usRomRequired': { hash: string | number };
@@ -11260,6 +11301,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-cheats:rules.kill.name': Record<never, never>;
     'views-cheats:rules.unblock.label': Record<never, never>;
     'views-cheats:rules.unblock.name': Record<never, never>;
+    'views-cheats:rules.palace.label': Record<never, never>;
+    'views-cheats:rules.palace.name': Record<never, never>;
+    'views-cheats:palace.off.no-palace': Record<never, never>;
+    'views-cheats:palace.off.no-file': Record<never, never>;
+    'views-cheats:palace.off.unavailable': Record<never, never>;
     'views-cheats:rung.multiplier': { n: string | number };
     'views-cheats:rung.reduction': { n: string | number };
     'views-cheats:rung.ohko': Record<never, never>;
@@ -11688,6 +11734,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:pause.header.equipment': Record<never, never>;
     'views-game-layer:pause.header.dungeonItem': Record<never, never>;
     'views-game-layer:pause.header.crystals': Record<never, never>;
+    'views-game-layer:pause.header.four-sword': Record<never, never>;
     'views-game-layer:pause.header.pendants': Record<never, never>;
     'views-game-layer:pause.header.do': Record<never, never>;
     'views-game-layer:pause.ability.lift': Record<never, never>;
@@ -11722,6 +11769,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:pause.status.life': Record<never, never>;
     'views-game-layer:pause.status.pieces': Record<never, never>;
     'views-game-layer:pause.status.magic': Record<never, never>;
+    'views-game-layer:pause.status.four-sword': Record<never, never>;
     'views-game-layer:pause.status.pendants': Record<never, never>;
     'views-game-layer:pause.status.crystals': Record<never, never>;
     'views-game-layer:pause.status.dungeon': Record<never, never>;
@@ -13051,6 +13099,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.buttons.cancel-join': Record<never, never>;
     'wizards:profile.buttons.create': Record<never, never>;
     'wizards:profile.none': Record<never, never>;
+    'wizards:profile.palace.label': Record<never, never>;
+    'wizards:profile.palace.description': Record<never, never>;
+    'wizards:profile.palace.no-rom': Record<never, never>;
+    'wizards:profile.palace.no-experimental': Record<never, never>;
+    'wizards:profile.palace.vanilla': Record<never, never>;
     'wizards:profile.preset.enhanced': Record<never, never>;
     'wizards:profile.preset.vanilla': Record<never, never>;
     'wizards:profile.problem.join-cancelled': Record<never, never>;
@@ -13066,6 +13119,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.rows.language': Record<never, never>;
     'wizards:profile.rows.msu': Record<never, never>;
     'wizards:profile.rows.name': Record<never, never>;
+    'wizards:profile.rows.palace': Record<never, never>;
     'wizards:profile.rows.preset': Record<never, never>;
     'wizards:profile.rows.rom': Record<never, never>;
     'wizards:profile.steps.profile': Record<never, never>;

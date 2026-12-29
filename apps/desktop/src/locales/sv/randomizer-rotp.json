@@ -124,6 +124,7 @@
   "impact.note.unused": "används inte",
   "impact.note.unshuffled": "inte blandat",
   "archipelago.not-allowed": "Archipelago kräver experimentella funktioner i bidragsinställningarna",
+  "notice.refused.palace-off": "Den här sloten innehåller De fyra svärdens palats, men Extra fängelsehåla är av i den här profilen. Slå på Extra fängelsehåla i GBA-inställningarna, låt Original säker vara av och starta spelet igen.",
   "range.from-to": "{low} till {high}",
   "pond.name.capacity": "Hylia-fe",
   "pond.name.wishing": "Vattenfallsfe",

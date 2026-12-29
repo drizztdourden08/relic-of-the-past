@@ -569,5 +569,11 @@
   "schema.blend.multiply": "Escurece",
   "schema.blend.screen": "Clareia",
   "schema.blend.overlay": "Mais contraste",
-  "schema.blend.soft-light": "Suave"
+  "schema.blend.soft-light": "Suave",
+  "schema.list-name.sword-parts": "Partes da Espada Quádrupla",
+  "schema.list-name.basket": "Cesta das charadas",
+  "variable.sword-parts.note": "Quantas partes da Espada Quádrupla você tem.",
+  "variable.in-four-sword.note": "1 enquanto você está no Palácio da Espada Quádrupla.",
+  "variable.riddle-basket.note": "1 enquanto a cesta das charadas guarda uma captura.",
+  "variable.sword-part.note": "1 quando você tem esta parte da Espada Quádrupla."
 }
