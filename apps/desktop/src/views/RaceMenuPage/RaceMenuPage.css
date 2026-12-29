@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind style */
 .race-page {
   inline-size: 100%;
-  max-inline-size: 48rem;
+  max-inline-size: var(--race-page-w);
   margin-inline: auto;
   padding: var(--space-lg);
 }

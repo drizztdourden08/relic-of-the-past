@@ -1,7 +1,6 @@
 /* @layer shared-run @kind constants */
 import { RACE_GROUPS, RACE_ITEMS, RACE_NAME_LENGTH, RACE_VERSION } from './race.constants';
-
-type FieldTest = (value: unknown) => boolean;
+import type { FieldTest } from './race-fields.type';
 
 const isText: FieldTest = (value) => typeof value === 'string';
 

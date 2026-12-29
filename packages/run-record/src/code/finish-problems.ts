@@ -11,7 +11,7 @@ const endKindOf = ({ status, setup }: RunRecord): RunLogEntry['kind'] | null => 
 
 const finishProblems = (run: RunRecord): RunProblem[] => {
   const last = run.log.at(-1);
-  if (last === undefined || last.kind !== endKindOf(run)) return ['not-finished'];
+  if (last?.kind !== endKindOf(run)) return ['not-finished'];
   const sameFinish = last.detail === finishDetail(run) && last.realMs === run.realMs && last.frames === run.frames;
   const sameCode = run.code === shortCode(last.link);
   return [...(sameFinish ? [] : ['finish-mismatch' as const]), ...(sameCode ? [] : ['code-mismatch' as const])];

@@ -13,8 +13,15 @@ const jsonOf = (text: string): { value: unknown } | null => {
   }
 };
 
-const knownPart = (found: Record<string, unknown>): RaceSetup =>
-  Object.fromEntries(Object.keys(RACE_FIELDS).map((field) => [field, found[field]])) as unknown as RaceSetup;
+const wrongField = (found: Record<string, unknown>): string | undefined =>
+  Object.entries(RACE_FIELDS).find(([field, test]) => !test(found[field]))?.[0];
+
+const isRaceSetup = (found: object): found is RaceSetup => wrongField({ ...found }) === undefined;
+
+const knownPart = (found: RaceSetup): RaceSetup => {
+  const { v, name, app, romSha1, items, options, hiddenSeed, placement, settings, ownGroups, packs, widgets, allow } = found;
+  return { v, name, app, romSha1, items, options, hiddenSeed, placement, settings, ownGroups, packs, widgets, allow };
+};
 
 const parseRaceSetup = (text: string): RaceSetupReading => {
   if (new TextEncoder().encode(text).length > RACE_BLOCK_BYTES) return refused('too-large');
@@ -24,8 +31,7 @@ const parseRaceSetup = (text: string): RaceSetupReading => {
   const found = read.value as Record<string, unknown>;
   if (typeof found.v !== 'number' || !('settings' in found)) return refused('not-a-race');
   if (found.v > RACE_VERSION) return refused('newer-version');
-  const wrong = Object.entries(RACE_FIELDS).find(([field, test]) => !test(found[field]));
-  return wrong === undefined ? { ok: true, setup: knownPart(found) } : refused('bad-field', wrong[0]);
+  return isRaceSetup(found) ? { ok: true, setup: knownPart(found) } : refused('bad-field', wrongField(found));
 };
 
 export { parseRaceSetup };

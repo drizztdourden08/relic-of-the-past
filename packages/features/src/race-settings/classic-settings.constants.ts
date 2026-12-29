@@ -1,4 +1,5 @@
 /* @layer shared-features @kind data */
+import { DIALOG_FRAME_LOOK } from '../settings/dialog-frame-look.constants';
 import type { RaceSettings } from './race-settings.type';
 
 const CLASSIC_SETTINGS: RaceSettings = {
@@ -105,22 +106,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   dialogFloatingGround: false,
   dialogIntroTelepathyGround: false,
   dialogGroundFade: false,
-  dialogBoxFit: 'full',
-  dialogGroundColor: '#000000',
-  dialogBorder: 'single',
-  dialogBorderThickness: 'thin',
-  dialogBorderColor: '#a6a6a6',
-  dialogCorner: 'chamfered',
-  dialogCornerMark: 'none',
-  dialogCornerMarkAngle: 315,
-  dialogTexture: 'triforce-filled',
-  dialogTextureColor: '#ffeb00',
-  dialogTextureOpacity: 0.25,
-  dialogTextureAnimation: 'drift',
-  dialogTextureSpeed: 'normal',
-  dialogTextureScale: 0.75,
-  dialogTextureDensity: 30,
-  dialogTextureScatter: 100,
+  ...DIALOG_FRAME_LOOK,
 
   linkSprite: null,
   spriteReplacement: false,

@@ -17,6 +17,7 @@ export { detectMsuPackProfile } from './msu-auto-config/detect-msu-pack-profile'
 export type { MsuPackProfile, ResolvedAudioConfig } from './msu-auto-config/msu-auto-config.type';
 export { resolveAudioConfig } from './msu-auto-config/resolve-audio-config';
 export { resolveMsuPlayback } from './msu-auto-config/resolve-msu-playback';
+export { DIALOG_FRAME_LOOK } from './settings/dialog-frame-look.constants';
 export { changedRaceKeys } from './race-settings/changed-race-keys';
 export { CHEATS_WIDGET, CLASSIC_RULES, RACE_WIDGETS } from './race-settings/classic-rules.constants';
 export { CLASSIC_SETTINGS } from './race-settings/classic-settings.constants';

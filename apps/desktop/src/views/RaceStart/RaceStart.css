@@ -18,7 +18,7 @@
 
 .race-start__card {
   position: relative;
-  max-inline-size: 28rem;
+  max-inline-size: var(--race-card-w);
   text-align: center;
 }
 

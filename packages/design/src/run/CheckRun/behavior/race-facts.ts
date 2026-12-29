@@ -1,14 +1,13 @@
 /* @layer site-kit @kind logic */
 import type { RunCardFacts } from '@rotp/run-record';
+import { raceLines } from '../../race-lines';
 import type { CheckRunWords, RaceFact } from '../CheckRun.type';
 
-const raceFacts = ({ race, build, status }: RunCardFacts, words: CheckRunWords): RaceFact[] => [
-  ...(race === null ? [] : [
-    { label: words.race, value: status === 'given-up' ? `${race.name} (${words.forfeited})` : race.name },
-    { label: words.raceCode, value: race.code },
-    { label: words.raceRules, value: race.rulesKept ? words.rulesKept : words.rulesBroken },
-  ]),
-  ...(build === null ? [] : [{ label: words.build, value: build }]),
-];
+const raceFacts = (facts: RunCardFacts, words: CheckRunWords): RaceFact[] => {
+  const { race, status } = facts;
+  const lines = raceLines(facts, words);
+  if (race === null) return lines;
+  return [{ label: words.race, value: status === 'given-up' ? `${race.name} (${words.forfeited})` : race.name }, ...lines];
+};
 
 export { raceFacts };
