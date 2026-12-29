@@ -22,6 +22,10 @@ const under = (place: Rect, side: Side, others: readonly BandPlace[]): Rect => o
   return { ...at, x, y: other.rect.y + other.rect.h + BLOCK_GAP };
 }, place);
 
+const insideFree = ({ x, w }: Rect, free: Rect): number => (
+  Math.max(free.x + BLOCK_GAP, Math.min(x, free.x + free.w - w - BLOCK_GAP))
+);
+
 const bandPlace = (box: Rect, pad: HudTouchPad, others: readonly BandPlace[]): BandPlace => {
   const { free, view, blocks } = pad;
   const across = { at: box.x, length: box.w };
@@ -30,7 +34,7 @@ const bandPlace = (box: Rect, pad: HudTouchPad, others: readonly BandPlace[]): B
   const grown = {
     x: grownAt(across, side, { at: free.x, length: free.w }, zoom), y: topOf(box, side, { ...pad, zoom }), w: box.w * zoom, h: box.h * zoom,
   };
-  if (side === 'middle') return { side, rect: { ...grown, y: aboveBlocks(grown, blocks) } };
+  if (side === 'middle') return { side, rect: { ...grown, x: insideFree(grown, free), y: aboveBlocks(grown, blocks) } };
   const place = under({ ...grown, x: besideBlocks(grown, side, blocks) }, side, others);
   return { side, rect: { ...place, x: besideBlocks(place, side, blocks) } };
 };
