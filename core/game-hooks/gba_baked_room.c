@@ -27,8 +27,8 @@ enum { kCellsPerLayer = 4096,
        kLayerBytes = 0x2000,
        kAttrBytes = 0x1000,
        kLayersPerRoom = 3 };
-enum { kAttrSolid = 0x01,
-       kPriority = 0x2000 };
+enum { kAttrSolid = 0x01 };
+
 bool GbaAlttp_IsBakedRoomActive(void) {
   return player_is_indoors && GbaAlttp_IsBankRoom(dungeon_room_index);
 }
@@ -43,16 +43,6 @@ bool GbaAlttp_IsBakedRoomActive(void) {
  */
 bool GbaAlttp_SkipAttrLoadForVoidRoom(void) {
   return GbaAlttp_IsBakedRoomActive() && GbaAlttpFindRoom(dungeon_room_index) < 0;
-}
-
-static bool TileHasVisiblePixels(uint16 map_word) {
-  int tile = map_word & 0x3ff;
-  const uint8 *gfx = g_gba_alttp_asset_ptrs[kGbaAssetBgGfxSnes4bpp] + tile * 32;
-  for (int i = 0; i < 32; i++) {
-    if (gfx[i])
-      return true;
-  }
-  return false;
 }
 
 static void InstallVoidRoom(void) {
@@ -81,95 +71,6 @@ void GbaAlttp_ApplyBakedAttrOverlay(void) {
 }
 
 /**
- * Whether this room spawns the fixtures whose palettes differ from the base game's.
- *
- * The adjustment belongs only to those rooms: applied everywhere it would recolour other
- * rooms' enemies, which share the same characters.
- */
-bool GbaAlttp_RoomHasFixtures(void) {
-  static uint16 cached_room = 0xffff;
-  static bool cached_result;
-  if (!GbaAlttp_IsPalaceActive())
-    return false;
-  if (dungeon_room_index != cached_room) {
-    cached_room = dungeon_room_index;
-    cached_result = false;
-    const uint8 *src = GbaAlttp_GetRoomSprites(dungeon_room_index);
-    if (src) {
-      for (src++; *src != 0xff; src += 3) {
-        uint8 type = src[2];
-        if (type == 0x5d || type == 0x66 || type == 0x67) {
-          cached_result = true;
-          break;
-        }
-      }
-    }
-  }
-  return cached_result;
-}
-
-/**
- * Palettes for the dungeon's fixtures.
- *
- * Their art is already in the room's own sheets and the engine names the right characters
- * for it; what the cartridge does differently is the palette each one draws with, read from
- * its live object attribute memory in the room itself. The cannons also rise to the top
- * object priority: on the cartridge they draw in front of the covering layer (objects win
- * priority ties there), and this engine's equivalent is the priority level that beats a
- * priority-promoted upper layer.
- */
-enum {
-  kOamPaletteMask = 0x0e,
-  kOamPaletteShift = 1,
-  kOamPriorityMask = 0x30,
-  kOamPriorityShift = 4,
-  kPriorityInFront = 3,  /* every fixture: measured at one depth on the cartridge, all in front */
-  kCannonCharClosed = 0x2e,
-  kCannonCharOpen = 0x0e,
-  kBallChar = 0x24,
-  kRollerCharFirst = 0x88,
-  kRollerCharLast = 0x9e,
-  kCannonPalette = 6,
-  kBallPalette = 4,
-  kRollerPalette = 6,
-  kNoPalette = 0xff,
-};
-
-/**
- * Palette and depth for one fixture character.
- *
- * Depth needs translating, not copying: on the cartridge these objects sit in front of every
- * background but the topmost, while the level this engine gives them draws behind even plain
- * floor - which is why a roller could damage the player without ever appearing.
- */
-static uint8 FixturePalette(uint8 charnum, uint8 *priority) {
-  if (charnum == kCannonCharClosed || charnum == kCannonCharOpen) {
-    *priority = kPriorityInFront;
-    return kCannonPalette;
-  }
-  if (charnum == kBallChar) {
-    *priority = kPriorityInFront;
-    return kBallPalette;
-  }
-  if (charnum >= kRollerCharFirst && charnum <= kRollerCharLast) {
-    *priority = kPriorityInFront;
-    return kRollerPalette;
-  }
-  return kNoPalette;
-}
-
-uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags) {
-  if (!GbaAlttp_RoomHasFixtures())
-    return flags;
-  uint8 priority = 0;
-  uint8 palette = FixturePalette(charnum, &priority);
-  if (palette == kNoPalette)
-    return flags;
-  flags = (uint8)((flags & ~kOamPaletteMask) | (palette << kOamPaletteShift));
-  return (uint8)((flags & ~kOamPriorityMask) | (priority << kOamPriorityShift));
-}
-
-/**
  * Let this dungeon's room tags run, minus the ones this engine has no handler for.
  *
  * Tags drive a room's behaviour - prize doors, switch-held doors, heart rewards - and the
@@ -179,30 +80,11 @@ uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags) {
  */
 enum {
   kTagHandlerCount = 64,
-  /* Opens a boss room's shutter once this palace's crystal is held. */
-  kTagBossPrizeDoor = 21,
-  /* Opens the same shutter once every sprite in the room is dead. */
-  kTagRoomClearDoor = 10,
 };
 
-/**
- * One tag, translated into what this engine can actually carry out.
- *
- * The prize-door tag asks whether the player holds this palace's crystal, and reads the bit to
- * test from a fifteen-entry table indexed by the palace. This dungeon's index lands on an entry
- * that is zero, so the test is false however the fight goes and the shutter can never reopen -
- * a room the player would be walked into and left in. Its partner, the tag that hands out the
- * prize, is worse than useless: it ends the dungeon through an exit table this dungeon has no
- * row in, and the engine asserts on the lookup.
- *
- * The room-clear tag opens that same shutter on the condition this room actually expresses -
- * everything in it is dead - so the fight, the shutter and the way onward all work, and none of
- * it is a second mechanism running alongside the engine's own.
- */
+/* The two boss room tags, 0x15 and 0x25, have rules of their own here (gba_sword_parts.c). */
 static uint8 RemapRoomTag(uint8 tag) {
-  if (tag >= kTagHandlerCount)
-    return 0;
-  return tag == kTagBossPrizeDoor ? kTagRoomClearDoor : tag;
+  return tag >= kTagHandlerCount ? 0 : tag;
 }
 
 void GbaAlttp_FilterRoomTags(uint8 *first, uint8 *second) {
@@ -219,7 +101,11 @@ static void RegisterDoors(uint16 room) {
   Dungeon_PrepDoorDrawLayer();
   for (int i = 0; doors[i] != 0xffff; i++)
     RoomData_DrawObject_Door(doors[i]);
+  /* The door pass advances the step counter of the attribute pass. A warp, a fall and a
+     staircase run that pass over the frames after this load and need it to start at zero. */
+  uint8 pass_step = overworld_map_state;
   Dungeon_LoadDoorAttribute();
+  overworld_map_state = pass_step;
 }
 
 bool GbaAlttp_LoadBakedRoom(void) {
@@ -239,38 +125,25 @@ bool GbaAlttp_LoadBakedRoom(void) {
     return true;
   }
 
-  memcpy(dung_bg2, bottom.ptr, kLayerBytes);
-  const uint16 *bottom_words = (const uint16 *)bottom.ptr;
-  const uint16 *middle_words = (const uint16 *)middle.ptr;
-  const uint16 *top_words = (const uint16 *)top.ptr;
-  const uint8 *header = GbaAlttp_GetRoomHeader(dungeon_room_index);
-  if (header && (header[0] >> 5) == 4) {
-    /* Water mode, matching the cartridge's own blend registers: the middle layer is the
-       half-transparent water surface, which the engine's translucent screen mode renders
-       from the upper layer, and the covering pieces of the top layer fold into the lower
-       one - they are opaque, so nothing behind them ever shows anyway. */
-    for (int i = 0; i < kCellsPerLayer; i++) {
-      dung_bg2[i] = TileHasVisiblePixels(top_words[i]) ? top_words[i] : bottom_words[i];
-      dung_bg1[i] = middle_words[i];
-    }
-  } else {
-    for (int i = 0; i < kCellsPerLayer; i++) {
-      /* The port's top layer draws in front of the player wholesale; this engine carries
-         that per tile, so a visible top tile arrives with its priority bit set. */
-      bool top_visible = TileHasVisiblePixels(top_words[i]);
-      dung_bg1[i] = top_visible ? (uint16)(top_words[i] | kPriority) : middle_words[i];
-    }
-  }
+  /* The room's tiles bring what each of them does along. A door loads the map alone, so the last
+     room would otherwise keep the walls and floors of the tile set before it. */
+  GbaAlttpSyncRoomTiles();
+  GbaAlttp_ApplyDungeonTileAttr();
+  GbaAlttpFoldLayers(GbaAlttp_GetRoomHeader(dungeon_room_index), (const uint16 *)bottom.ptr,
+                     (const uint16 *)middle.ptr, (const uint16 *)top.ptr);
 
   /* The engine only refreshes the animated tile frames on a full dungeon load, while a room
      transition leaves the base game's frames sitting in the window this dungeon draws from. */
   GbaAlttp_ApplyAnimatedTiles();
 
-  /* Layout 7 is a full-size 512x512 room to the quadrant camera (kLayoutQuadrantFlags);
-     anything narrower makes the camera treat the room as 256px pages and refuse to pan. */
-  dung_layout_and_starting_quadrant = 7 << 2;
+  /* The cartridge's own layout byte: the camera scrolls freely over the quarters it joins and
+     slides from one to the next where it keeps them apart, as on the cartridge. */
+  dung_layout_and_starting_quadrant = GbaAlttp_BakedRoomLayout(dungeon_room_index);
   GbaAlttp_ResetWaterRoom();
   RegisterDoors(dungeon_room_index);
+  GbaAlttp_RegisterBakedStairs(dungeon_room_index);
+  GbaAlttp_RegisterRoomObjects(dungeon_room_index);
+  GbaAlttp_RegisterPushBlocks(dungeon_room_index);
   GbaAlttp_RegisterBakedTorches(dungeon_room_index);
   return true;
 }

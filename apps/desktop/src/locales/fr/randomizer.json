@@ -371,5 +371,7 @@
   "name.item": "Objet {id}",
   "name.location": "Emplacement {id}",
   "name.server": "Serveur",
-  "name.someone": "Quelqu'un"
+  "name.someone": "Quelqu'un",
+  "streamer.hidden": "Masqué",
+  "streamer.seedHidden": "Seed masquée"
 }

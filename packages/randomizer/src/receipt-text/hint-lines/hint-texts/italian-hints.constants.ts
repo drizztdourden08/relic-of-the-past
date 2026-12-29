@@ -11,6 +11,12 @@ const ITALIAN_HINTS: HintTexts = {
   far: ['{item}. Luogo nel mondo di {player}: {place}.', '{item}: {place}, mondo di {player}.'],
   farGiver: ['{place}, nel mondo di {player}, ha questo: {item}.', '{place}, mondo di {player}: {item}.'],
   farAlone: ['{item}. Nascondiglio: il mondo di {player}.'],
+  hidden: {
+    owned: '{item} per un altro giocatore',
+    ownedAlone: 'un oggetto per un altro giocatore',
+    far: ['{item}. Nascondiglio nel mondo di un altro giocatore: {place}.', '{item}: {place}, mondo di un altro giocatore.'],
+    farAlone: ['{item}. Nascondiglio: il mondo di un altro giocatore.'],
+  },
   sign: {
     on: ['Le lastre telepatiche a volte hanno un indizio per te.'],
     full: ['Ogni lastra telepatica ha un indizio per te.'],

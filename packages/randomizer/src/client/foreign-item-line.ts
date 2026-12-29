@@ -17,8 +17,10 @@ const shortenedNames = (item: string, tail: RegExp): string[] => {
 };
 
 const foreignItemLine = (foreign: ForeignItem | undefined, voice: ReceiptVoice = ENGLISH_VOICE): ReceiptLine => {
-  const { sentAlone, sentItem } = voice.texts.arrivals;
-  const player = playerText(foreign?.owner, voice);
+  const { arrivals } = voice.texts;
+  const owner = playerText(foreign?.owner, voice);
+  const { sentAlone, sentItem } = owner === undefined ? arrivals.hidden : arrivals;
+  const player = owner ?? '';
   const alone = fillText(sentAlone, { player });
   const item = foreignNameOf(foreign?.item, foreign?.game, voice);
   if (item === '') return alone;

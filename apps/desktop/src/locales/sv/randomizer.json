@@ -371,5 +371,7 @@
   "name.item": "Föremål {id}",
   "name.location": "Plats {id}",
   "name.server": "Server",
-  "name.someone": "Någon"
+  "name.someone": "Någon",
+  "streamer.hidden": "Dolt",
+  "streamer.seedHidden": "Seed dold"
 }

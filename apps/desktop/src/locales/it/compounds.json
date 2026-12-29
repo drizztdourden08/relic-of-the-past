@@ -96,6 +96,7 @@
   "lobby-setup.row.closed": "Chiusa",
   "lobby-setup.row.no-build": "Nessuna build, {address}",
   "lobby-setup.seat": "Posto",
+  "lobby-setup.seat-number": "Posto {number}",
   "lobby-setup.server-address": "Indirizzo del server",
   "mode-badge.aria": "Modalità {mode}",
   "mode-badge.randomizer": "Randomizzatore",

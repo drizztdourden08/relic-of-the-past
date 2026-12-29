@@ -25,9 +25,12 @@ const useStudioEdits = ({ romFile, setOnIds }: Pick<ReturnType<typeof useOnPacks
   }, ''), [run]);
 
   const savePack = useCallback(async (pack: StudioPack) => {
-    if (packFor(pack.id)) return;
+    if (packFor(pack.id)) return false;
     useSpriteStudioStore.getState().draw(pack);
-    await run(() => writeDraft(pack.id, romFile), undefined);
+    return run(async () => {
+      await writeDraft(pack.id, romFile);
+      return true;
+    }, false);
   }, [packFor, romFile, run]);
 
   const removePack = useCallback((packId: string) => run(async () => {

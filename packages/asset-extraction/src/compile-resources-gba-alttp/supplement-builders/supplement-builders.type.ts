@@ -5,6 +5,7 @@ import type { RomData } from '../../rom/rom-types';
 import type {
   GbaAlttpDungeonSource,
   GbaAlttpTextMessage,
+  GbaPalaceGatekeeper,
   GbaEntityHandlerRecord,
   GbaRoomTagHandlerRecord,
   extractDungeonSpriteGraphics,
@@ -27,8 +28,10 @@ type SupplementContext = {
   bgTiles: ReturnType<typeof extractPalaceSnes4bppTiles>;
   text: GbaAlttpTextMessage[];
   portText: ReturnType<typeof encodePortText>;
+  portTextEu: ReturnType<typeof encodePortText>;
   handlers: GbaEntityHandlerRecord[];
   roomTagHandlers: GbaRoomTagHandlerRecord[];
+  gatekeeper: GbaPalaceGatekeeper;
 };
 
 type SupplementBuilders = Record<string, () => void>;

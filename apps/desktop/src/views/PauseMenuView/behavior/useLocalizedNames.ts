@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { PauseLabelKey } from '@rotp/languages';
 import { defaultPauseNames } from '@rotp/languages';
 import { getActiveProfileId } from '@app/game';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { gameBottleName } from './game-bottle-name';
 import { gameItemName } from './game-item-name';
 import { loadNameTable } from './load-name-table';
@@ -15,7 +16,8 @@ const pick = (value: string | undefined, fallback: string): string =>
 
 const useLocalizedNames = (): LocalizedNames => {
   const profileId = getActiveProfileId();
-  const [names, setNames] = useState<SetPauseNames | null>(null);
+  const [read, setNames] = useState<SetPauseNames | null>(null);
+  const names = useFedCoreStore((s) => s.fed?.pauseNames) as SetPauseNames | null | undefined ?? read;
   const locale = useGameTag();
   const table = names?.table;
   const original = names?.original;

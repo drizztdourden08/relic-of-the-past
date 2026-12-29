@@ -96,6 +96,7 @@
   "lobby-setup.row.closed": "Fechado",
   "lobby-setup.row.no-build": "Sem build, {address}",
   "lobby-setup.seat": "Vaga",
+  "lobby-setup.seat-number": "Vaga {number}",
   "lobby-setup.server-address": "Endereço do servidor",
   "mode-badge.aria": "Modo {mode}",
   "mode-badge.randomizer": "Randomizador",

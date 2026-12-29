@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box, Image, Text } from '@drizztdourden08/tessera/primitives';
 import { checkName } from '@app/game/record-text';
+import { readTextIn } from '@app/shell/text-bridge';
 import { cardSpriteOf } from '../behavior/card-sprite';
 import { displayItemOf } from '../behavior/display-item';
 import type { CheckCardProps } from '../ChecksTracker.type';
@@ -15,8 +16,9 @@ import './CheckCard.css';
 const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt }: CheckCardProps) => {
   const t = useT();
   const isEvent = check.kind === 'event';
-  const place = checkName(check);
-  const { shownId, name } = displayItemOf(item, foreignItem);
+  const text = useText();
+  const place = readTextIn(text, () => checkName(check));
+  const { shownId, name } = readTextIn(text, () => displayItemOf(item, foreignItem));
   const sprite = cardSpriteOf(isEvent, shownId);
 
   return (

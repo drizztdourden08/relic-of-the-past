@@ -132,7 +132,7 @@ describe('every composer marks the item and the player', { tags: ['critical'] },
     for (const text of candidates) expect(spansOf(text, HIGHLIGHT_SECONDARY)).toEqual(['Zelda_']);
     for (const text of candidates.slice(0, -1)) expect(spansOf(text, HIGHLIGHT_PRIMARY)).toHaveLength(1);
     expect(spansOf(required(candidates[0], 'first candidate'), HIGHLIGHT_PRIMARY)).toEqual(['Progressive Scale']);
-    expect(foreignItemLine(undefined)).toBe('Sent to another player!');
+    expect(foreignItemLine(undefined)).toBe('Sent to another player.');
   });
 
   it('a pond demand marks what she asks for in every line, capitalised past the marker', () => {

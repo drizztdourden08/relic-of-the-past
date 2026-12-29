@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { GEAR_LADDER_KINDS, arrowTypeOf, gearTierCells, getItem, spriteFilename } from '@rotp/game-data';
 import { ownedMax } from '@rotp/game-core';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { PASSIVE_RECORDS, SECTION_OF } from '../EnhancedPauseView.constants';
 import type { GearLadderKind } from '@rotp/game-data';
@@ -19,9 +20,10 @@ const passiveSprite = (records: readonly string[], level: number): string => {
 const useGearModel = (labels: PauseScreenWords['gear']): GearModel => {
   const equipment = useGameUIStore((s) => s.equipment);
   const items = useGameUIStore((s) => s.inventory.items);
+  const fedMax = useFedCoreStore((s) => s.fed?.ownedMax);
 
   return useMemo(() => {
-    const highest = ownedMax();
+    const highest = fedMax ?? ownedMax();
     const worn: Record<GearLadderKind, number> = {
       sword: equipment.sword, shield: equipment.shield, mail: equipment.armor,
       bow: arrowTypeOf(items[0] ?? 0),
@@ -46,7 +48,7 @@ const useGearModel = (labels: PauseScreenWords['gear']): GearModel => {
     });
 
     return { ladders, passives };
-  }, [equipment, items, labels]);
+  }, [equipment, fedMax, items, labels]);
 };
 
 export { useGearModel };

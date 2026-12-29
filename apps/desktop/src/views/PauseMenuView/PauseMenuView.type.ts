@@ -32,6 +32,7 @@ interface PauseScreenWords {
 
 interface PauseWords {
   headings: PauseHeadingWords;
+  swordHeading: string;
   abilities: PauseAbilityWords | undefined;
   screen: PauseScreenWords;
 }
@@ -78,6 +79,7 @@ interface BottleColumnProps {
 interface StatusPanelsProps {
   data: PauseMenuData;
   headings: PauseHeadingWords;
+  swordHeading: string;
   scale: number;
   spritesBase: string;
 }

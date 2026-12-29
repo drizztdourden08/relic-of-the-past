@@ -16,7 +16,7 @@ import { PauseStatusScreen } from '@app/compounds/PauseStatusScreen';
 
 const Mounted = (props: ComponentProps<typeof PauseStatusScreen>) => <PauseStatusScreen {...props} />;
 `,
-  propsHash: '81aa5b509171226e',
+  propsHash: '59f371ba45862030',
 } satisfies ComponentUsage;
 
 export { usage };

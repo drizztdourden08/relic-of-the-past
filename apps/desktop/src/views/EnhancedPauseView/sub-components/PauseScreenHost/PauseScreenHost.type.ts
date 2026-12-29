@@ -13,6 +13,7 @@ interface StatusVitals {
   heartPieces: number;
   pendants: number;
   crystals: number;
+  swordParts?: number;
 }
 
 interface PauseScreenHostProps {

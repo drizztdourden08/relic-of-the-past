@@ -11,6 +11,7 @@ interface PauseEquipmentPanelProps {
   maps: number;
   compasses: number;
   palaceIndex: number;
+  basket?: number;
   headings?: PauseHeadingWords;
   scale: number;
   spritesBase: string;
@@ -25,6 +26,7 @@ interface EquipDotsProps {
 interface EquipFooterProps {
   isInDungeon: boolean;
   heartPieces: number;
+  basket: number;
   hasMap: boolean;
   hasCompass: boolean;
   hasBigKey: boolean;

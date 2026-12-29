@@ -12,6 +12,8 @@ import type { StudioEntry } from '../SpriteStudio.type';
 import { ArtPicture } from './ArtPicture';
 import { BuildingPictures } from './BuildingPictures';
 import { EntryActions } from './EntryActions';
+import { EntryFamily } from './EntryFamily';
+import { SameTiles } from './SameTiles';
 
 const noteOf = ({ target, kind }: StudioEntry) => {
   if (!target) return 'noteDoorway' as const;
@@ -49,6 +51,8 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
       <StudioSection title={t('views-sprite-studio:detail.where')}>
         <List>{places.map((place) => <ListItem key={place}>{place}</ListItem>)}</List>
       </StudioSection>
+      <EntryFamily entry={entry} entries={model.entries} onSelect={view.selectEntry} />
+      <SameTiles entry={entry} entries={model.entries} />
       <StudioSection title={t('views-sprite-studio:detail.goodToKnow')}>
         <Callout tone="info" variant="footnote">
           {t(`views-sprite-studio:detail.${noteOf(entry)}`)}

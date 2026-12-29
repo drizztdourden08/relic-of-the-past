@@ -5,7 +5,7 @@ import { flag } from './flag';
 import { gearTiersOf } from './gear-tiers-of';
 import { heldBits } from './held-bits';
 import {
-  CRYSTAL_DUNGEONS, HEART, HEARTS_MAX, HEART_PIECES_MAX, MINUTES_PER_HOUR, NO_PALACE, PENDANTS,
+  CRYSTAL_DUNGEONS, HEART, HEARTS_MAX, HEART_PIECES_MAX, MINUTES_PER_HOUR, NO_PALACE, PENDANTS, SWORD_PARTS,
 } from './menu-data.constants';
 import { ACTION_ROLE, CANCEL_ROLE } from './menu-roles.constants';
 import { slotOf } from './slot-of';
@@ -33,6 +33,10 @@ const menuNumbers = ({ game, cells }: MenuSource): HudMenuData['numbers'] => ({
   ...fightNumbers(game),
   items_owned: cells.filter(({ owned }) => owned).length,
   items_max: cells.length,
+  sword_parts: heldBits(game.fourSword.parts, SWORD_PARTS.length),
+  sword_parts_max: SWORD_PARTS.length,
+  in_four_sword: flag(game.fourSword.isInside),
+  riddle_basket: flag(game.fourSword.basket !== 0),
   in_dungeon: flag(game.palaceIndex !== NO_PALACE),
   play_minutes: game.playMinutes,
   play_hours: Math.floor(game.playMinutes / MINUTES_PER_HOUR),

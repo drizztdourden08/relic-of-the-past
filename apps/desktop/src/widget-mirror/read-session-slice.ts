@@ -7,11 +7,13 @@ import type { SessionSlice } from './widget-mirror.type';
 
 const readSessionSlice = (): SessionSlice => {
   const { session, placement, foreignOwners } = getSessionState();
+  const streamer = streamerModeOn();
   return {
     kind: session?.kind ?? null,
     status: useSessionStore.getState().status,
     placement,
-    foreignOwners: streamerModeOn() ? NO_OWNERS : foreignOwners,
+    foreignOwners: streamer ? NO_OWNERS : foreignOwners,
+    streamer,
   };
 };
 

@@ -5,10 +5,11 @@ import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import type { CheatCategory } from '@app/game';
 import { onCheatRulesRestored } from '@rotp/game-core';
 import type { CheatTabProps } from '../../CheatsWidget.type';
-import { ACTION_TILES, RULE_TILES, RUNG_TILES } from './RulesTab.constants';
+import { ACTION_TILES, PALACE_TILE, RULE_TILES, RUNG_TILES } from './RulesTab.constants';
 import { RuleTile } from './sub-components/RuleTile';
 import { RungTile } from './sub-components/RungTile';
 import { ActionTile } from './sub-components/ActionTile';
+import { usePalaceGate } from './behavior/usePalaceGate';
 import './RulesTab.css';
 
 const bump = (tick: number): number => tick + 1;
@@ -17,6 +18,7 @@ const RulesTab = (props: CheatTabProps) => {
   const { gates } = props;
   const t = useT();
   const [, rerender] = useReducer(bump, 0);
+  const palace = usePalaceGate();
   useEffect(() => onCheatRulesRestored(rerender), []);
   const reasonFor = (category: CheatCategory): string | undefined =>
     (gates.allowed[category] ? undefined : gates.reason(category));
@@ -34,6 +36,12 @@ const RulesTab = (props: CheatTabProps) => {
             onChange={(on) => { spec.write(on); rerender(); }}
           />
         ))}
+        <RuleTile
+          spec={PALACE_TILE}
+          checked={palace.open}
+          reason={reasonFor(PALACE_TILE.category) ?? palace.reason}
+          onChange={palace.set}
+        />
       </Box>
 
       <Text as="h3" className="cheats-section__title">{t('views-cheats:rules.combat')}</Text>

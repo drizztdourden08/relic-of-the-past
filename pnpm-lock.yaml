@@ -366,6 +366,9 @@ importers:
       '@rotp/run-record':
         specifier: workspace:*
         version: link:../../packages/run-record
+      '@rotp/stream-views':
+        specifier: workspace:*
+        version: link:../../packages/stream-views
       '@tiptap/core':
         specifier: ^3.30.2
         version: 3.30.2(@tiptap/pm@3.30.2)
@@ -1028,6 +1031,21 @@ importers:
         version: 3.10.1
 
   packages/run-record: {}
+
+  packages/stream-views:
+    dependencies:
+      '@rotp/game-core':
+        specifier: workspace:*
+        version: link:../game-core
+      '@rotp/game-data':
+        specifier: workspace:*
+        version: link:../game-data
+      '@rotp/hud':
+        specifier: workspace:*
+        version: link:../hud
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../run-record
 
   tooling/analyze:
     dependencies:

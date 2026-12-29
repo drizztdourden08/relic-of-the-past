@@ -4,7 +4,7 @@ import {
   SHEET_SLOT_TILES, SPRITE_TABLE_BYTES, SPRITE_TABLE_LIMITS,
 } from './sprite-replace.constants';
 import type {
-  SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTableProblem,
+  SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTableProblem, SpriteTableStreamed,
 } from './sprite-replace.type';
 
 const isIndex = (value: number, limit: number): boolean => Number.isInteger(value) && value >= 0 && value < limit;
@@ -20,6 +20,9 @@ const isCell = (cell: SpriteTableCell): boolean => {
   return isIndex(cell.sheet, 256) && isIndex(cell.tile, tiles) && cell.pixels.length === SPRITE_TABLE_BYTES.cellPixels;
 };
 
+const isStreamed = ({ shown, pixels }: SpriteTableStreamed): boolean =>
+  shown.length === SPRITE_TABLE_BYTES.cellPixels && pixels.length === SPRITE_TABLE_BYTES.cellPixels;
+
 const isColorRow = (colors: readonly number[]): boolean =>
   colors.length === PALETTE_ROW_COLORS && colors.every((color) => isIndex(color, COLOR_MAX + 1));
 
@@ -34,9 +37,10 @@ const isIcon = ({ words, colors, cells }: SpriteTableIcon): boolean =>
 const sizeProblem = (table: SpriteTable): SpriteTableProblem | null => {
   if (table.casts.length > SPRITE_TABLE_LIMITS.casts) return 'too-many-casts';
   if (table.cells.length > SPRITE_TABLE_LIMITS.cells) return 'too-many-cells';
+  if (table.streamed.length > SPRITE_TABLE_LIMITS.streamed) return 'too-many-streamed';
   if (table.palettes.length > SPRITE_TABLE_LIMITS.palettes) return 'too-many-palettes';
   if (table.icons.length > SPRITE_TABLE_LIMITS.icons) return 'too-many-icons';
-  const targets = [...table.casts, ...table.cells, ...table.palettes].map((row) => row.target);
+  const targets = [...table.casts, ...table.cells, ...table.streamed, ...table.palettes].map((row) => row.target);
   return targets.every((target) => isIndex(target, SPRITE_TABLE_LIMITS.targets)) ? null : 'too-many-targets';
 };
 
@@ -45,6 +49,7 @@ const spriteTableProblem = (table: SpriteTable): SpriteTableProblem | null => {
   if (size !== null) return size;
   if (!table.casts.every(isCast)) return 'bad-cast';
   if (!table.cells.every(isCell)) return 'bad-cell';
+  if (!table.streamed.every(isStreamed)) return 'bad-streamed';
   if (!table.palettes.every(isPalette)) return 'bad-palette';
   return table.icons.every(isIcon) ? null : 'bad-icon';
 };
