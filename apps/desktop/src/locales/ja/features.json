@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "マップの表示",
   "feature.langMapLabels.message": "ダンジョンマップと階数の表示が言語に合います。オフにすると米国版の画像になります。",
   "feature.langEndingCredits.label": "エンディングとスタッフロール",
-  "feature.langEndingCredits.message": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。"
+  "feature.langEndingCredits.message": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。",
+  "feature.groveGames.label": "森の広場のゲーム",
+  "feature.groveGames.message": "笛の少年がいた場所の新しいゲーム2つです。笛が目ざめると遊べます。光の世界では父親とのボール遊び、闇の世界ではいじめっ子が隠した友だちさがしです。シードではランダマイザーの設定で決まります。"
 }

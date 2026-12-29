@@ -2,6 +2,7 @@
 import type { GameSettings } from '@rotp/features';
 import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildOriginalQuirks, callIfExported, FEATURES3_GATE_WORD } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
+import { setChosenGroveGames } from '../grove-games';
 import { setGameplayGateBits } from '../item-power';
 import { setSettingsStoryGates } from '../story-gates';
 
@@ -15,6 +16,7 @@ const pushFeatureWords = (mod: EmscriptenModule, settings: GameSettings): number
   callIfExported(() => mod.ccall('WasmSetOriginalQuirks', null, ['number'], [buildOriginalQuirks(settings)]));
   setGameplayGateBits(buildFeatureWord4(settings));
   setSettingsStoryGates(settings.vanillaSafe);
+  setChosenGroveGames(settings.groveGames);
   return features;
 };
 
