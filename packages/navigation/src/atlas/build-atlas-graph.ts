@@ -9,11 +9,12 @@ import { linkWays } from './link-ways';
 import { needTable } from './need-table';
 import { readPlaces } from './read-places';
 import { worldGrid } from './world-grid';
+import type { WorldGrid } from './world-grid';
 
-const mirrorOf = (light: Int32Array, dark: Int32Array, count: number): Int32Array => {
+const mirrorOf = ({ light, dark }: WorldGrid, count: number, doorsteps: ReadonlySet<number>): Int32Array => {
   const mirror = new Int32Array(count).fill(-1);
   dark.forEach((node, at) => {
-    if (node >= 0) mirror[node] = light[at] ?? -1;
+    if (node >= 0 && !doorsteps.has(node)) mirror[node] = light[at] ?? -1;
   });
   return mirror;
 };
@@ -44,7 +45,7 @@ const buildAtlasGraph = (files: readonly AtlasFile[]): AtlasGraph => {
     need,
     needs: needs.names,
     ...edges.pack(place.length),
-    mirror: mirrorOf(grid.light, grid.dark, place.length),
+    mirror: mirrorOf(grid, place.length, new Set(records.flatMap(([id, { ways }]) => ways.map(({ from }) => nodeAt(id, from))))),
     flights: files.flatMap(({ flights = [] }) => flights.map(({ place: id, cell: at }) => nodeAt(id, at))).filter((node) => node >= 0),
   };
 };

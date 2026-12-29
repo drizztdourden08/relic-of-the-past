@@ -12,8 +12,9 @@ const edgePrice = (graph: AtlasGraph, open: OpenTable, edge: number, from: numbe
   const isRabbit = open.isRabbitIn(here);
   const prices = isRabbit ? open.rabbitPrice : open.price;
   const [asked, cell] = [graph.edgeNeed[edge] ?? 0, graph.need[next] ?? 0];
-  const [forWay, forCell] = [prices[asked] ?? -1, cell === graph.need[from] ? 0 : prices[cell] ?? -1];
-  if (forWay < 0 || forCell < 0) return -1;
+  const [forWay, asksForCell] = [prices[asked] ?? -1, prices[cell] ?? -1];
+  if (forWay < 0 || asksForCell < 0) return -1;
+  const forCell = cell === graph.need[from] ? 0 : asksForCell;
   if (graph.swims[next] && (!open.swims || isRabbit)) return -1;
   if (here !== there && !open.sees && graph.places[there]?.isDarkRoom && !graph.places[here]?.isDarkRoom) return -1;
   return (graph.cost[edge] ?? 0) + forWay + forCell;

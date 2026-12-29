@@ -34,6 +34,7 @@ const ITEM_NEEDS: Readonly<Record<string, Requirement>> = {
   'bombs': has(ITEM.bombs),
   'boots': has(ITEM.boots),
   'book': has(ITEM.book),
+  'cape': has(ITEM.cape),
   'barrier': { anyOf: [{ checkId: BARRIER_BROKEN }, { checkId: AGAHNIM_BEATEN }, has(ITEM.cape), ...BEAM_SWORDS.map(has)] },
   'bombs-or-boots': { anyOf: [has(ITEM.bombs), has(ITEM.boots)] },
 };
@@ -75,7 +76,10 @@ const FLUTE_COST = 120;
 const BY_MIRROR = -1;
 const BY_FLUTE = -2;
 
+const NEAR_REACH = 3;
+const FLOOR_GAP = 6;
+
 export {
-  ALONE, BIG_KEY, BOMBABLE, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLUTE_COST, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
-  NEED_COST, NEED_PREFIX, RABBIT_PREFIXES, SMALL_KEY,
+  ALONE, BIG_KEY, BOMBABLE, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLOOR_GAP, FLUTE_COST, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
+  NEAR_REACH, NEED_COST, NEED_PREFIX, RABBIT_PREFIXES, SMALL_KEY,
 };

@@ -36,7 +36,7 @@ const findLeg = ({ graph, checks }: PathAtlas, { target, stand, cameFrom, has: h
   const record = checks[target];
   if (!record) return { kind: 'unknown' };
   const has: Possessions = { ...held, cameFrom: cameFrom === null ? null : placeIdOf({ isIndoors: false, index: cameFrom }) };
-  const from = nearestNode(graph, placeIdOf(stand), stand.spot);
+  const from = nearestNode(graph, placeIdOf(stand), stand.spot, has);
   const answer = findRoute(graph, { from, targets: checkNodes(graph, record), has });
   const leg = answer.kind === 'route' ? legOf(graph, answer.route, has) : null;
   return leg ? { kind: 'leg', leg } : { kind: 'not-yet' };

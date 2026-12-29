@@ -18,6 +18,12 @@ interface Possessions {
   deeds?: boolean;
 }
 
+interface RouteSpot {
+  floor: number;
+  row: number;
+  column: number;
+}
+
 interface RouteLeg {
   place: AtlasPlaceId;
   cells: readonly AtlasCell[];
@@ -44,4 +50,4 @@ interface FoundPath {
   cost: number;
 }
 
-export type { FoundPath, Possessions, Route, RouteAnswer, RouteLeg, RouteQuery };
+export type { FoundPath, Possessions, Route, RouteAnswer, RouteLeg, RouteQuery, RouteSpot };
