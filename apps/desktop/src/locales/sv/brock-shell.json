@@ -139,5 +139,8 @@
   "host.not-available": "Inte tillgängligt på den här enheten",
   "host.no-filesystem": "Tillägget Filesystem är inte installerat",
   "host.app-storage": "{system} (appens lagring)",
-  "documents.no-profile": "Ögonblicksbilder för återställning kräver en aktiv profil"
+  "documents.no-profile": "Ögonblicksbilder för återställning kräver en aktiv profil",
+  "number.min": "Min {value}",
+  "number.max": "Max {value}",
+  "number.range": "{title}, {min} till {max}"
 }
