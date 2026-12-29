@@ -24,6 +24,7 @@ interface MapStairs {
   at: MapCell;
   way: 'up' | 'down';
   to: number | null;
+  shows?: RevealRule;
 }
 
 /** A pit that leads to another room, at its middle. */
@@ -31,6 +32,14 @@ interface MapHole {
   at: MapCell;
   cells: number;
   to: number;
+  shows?: RevealRule;
+}
+
+/** A tile that carries Link to another room. */
+interface MapWarp {
+  at: MapCell;
+  to: number | null;
+  shows?: RevealRule;
 }
 
 /** The upper left cell of a chest. A small one is 2 by 2 cells, a big one 4 by 3. */
@@ -62,8 +71,8 @@ interface MapRoom {
   chests?: readonly MapChest[];
   /** Checks of the room without a chest, such as the prize of a boss. */
   checks?: readonly { check: CheckId; kind: 'boss' | 'prize' | 'standing' | 'chest' }[];
-  warps?: readonly { at: MapCell; to: number | null }[];
+  warps?: readonly MapWarp[];
   hidden?: readonly MapHidden[];
 }
 
-export type { MapChest, MapDoor, MapDoorKind, MapEntrance, MapHole, MapRoom, MapSide, MapStairs };
+export type { MapChest, MapDoor, MapDoorKind, MapEntrance, MapHole, MapRoom, MapSide, MapStairs, MapWarp };

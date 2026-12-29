@@ -86,6 +86,6 @@ export {
 } from './maps';
 export type {
   DungeonMap, DungeonMapKey, DungeonMapRoom, HiddenKind, InteriorMapRoom, InteriorMaps, MapCell, MapChest,
-  MapDoor, MapDoorKind, MapEntrance, MapHidden, MapHole, MapRoom, MapRows, MapRun, MapSide, MapSign, MapStairs,
+  MapDoor, MapDoorKind, MapEntrance, MapHidden, MapHole, MapRoom, MapRows, MapRun, MapSide, MapSign, MapStairs, MapWarp, MapWhirlpool,
   OutdoorEntrance, OutdoorMapScreen, RevealRule, SeenKind, WorldMap, WorldMapKey,
 } from './maps';

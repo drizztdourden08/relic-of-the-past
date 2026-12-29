@@ -46,12 +46,19 @@ interface OutdoorEntrance extends MapEntrance {
   shows?: RevealRule;
 }
 
+/** `to` is the outdoor area with the other end. */
+interface Whirlpool {
+  at: MapCell;
+  to: number;
+}
+
 interface OutdoorMapScreen {
   /** The outdoor area this screen belongs to; a large area has four screens. */
   area: number;
   rows: MapRows;
   entrances: readonly OutdoorEntrance[];
   holes: readonly OutdoorEntrance[];
+  whirlpools?: readonly Whirlpool[];
   hidden: readonly (MapHidden & { at: MapCell })[];
 }
 
@@ -63,5 +70,5 @@ interface WorldMap {
 
 export type {
   DungeonMap, DungeonMapKey, DungeonMapRoom, InteriorMapRoom, InteriorMaps, OutdoorEntrance, OutdoorMapScreen,
-  WorldMap, WorldMapKey,
+  Whirlpool, WorldMap, WorldMapKey,
 };
