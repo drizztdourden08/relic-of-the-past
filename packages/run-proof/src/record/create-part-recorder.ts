@@ -7,7 +7,7 @@ import type { ProofPart } from '../log/proof-log.type';
 import { createCallNotes } from './create-call-notes';
 import type { CallLogger, PartRecorder, PartRecorderInput } from './part-recorder.type';
 
-const createPartRecorder = ({ core, boot, store }: PartRecorderInput): PartRecorder => {
+const createPartRecorder = ({ core, boot, store, own }: PartRecorderInput): PartRecorder => {
   const raw: CallLogger = core.ccall.bind(core);
   const write = core.FS.writeFile.bind(core.FS);
   const ask = (what: number): number => Number(raw('WasmReplayGet', 'number', ['number'], [what]));
@@ -34,7 +34,7 @@ const createPartRecorder = ({ core, boot, store }: PartRecorderInput): PartRecor
     },
     isStarted: () => state.startedAt !== null,
     read: () => ({
-      ...state, boot, blobs: [...store.blobs], calls: [...notes.calls], pauses: [...pauses], free: [],
+      ...state, boot, blobs: [...store.blobs], calls: [...notes.calls], pauses: [...pauses], own,
       runs: readWords(core, ask(REPLAY.runs), ask(REPLAY.runCount) * RUN_WORDS),
       checks: readWords(core, ask(REPLAY.checks), ask(REPLAY.checkCount) * CHECK_WORDS),
     }),

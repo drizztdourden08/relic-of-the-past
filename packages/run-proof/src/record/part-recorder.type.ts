@@ -7,6 +7,7 @@ interface PartRecorderInput {
   core: ProofCore;
   boot: ProofBoot;
   store: BlobStore;
+  own: ProofPart['own'];
 }
 
 interface PartRecorder {
