@@ -1,123 +1,102 @@
 /* @layer core-game-hooks @kind native */
-// Patterns for the rooms whose floor tiles rise and fly at the player (kFlyingTiles_Gate).
+// Designs for the rooms whose floor tiles rise and fly at the player (kFlyingTiles_Gate).
 //
 // The vendored spawner (overlord 0x14) waits 128 frames, then sends 22 tiles from fixed places, one
-// every 96 frames, and retires. A pattern keeps that length and shows itself first: the hollows of all
-// its tiles are pressed into the floor one after the other within the vendored first wait, so the shape
-// lies there before anything flies. The tiles then rise out of the hollows in the pattern's own rhythm.
-// Each tile is the vendored sprite, spawned by the vendored function, and only its place differs.
+// every 96 frames, and retires. A design keeps that length and shows itself first: its whole drawing is
+// pressed into the floor within the vendored first wait. Then up to 22 of its big tiles rise out of it,
+// in the design's own order and rhythm. Each is the vendored sprite, spawned by the vendored function,
+// and only its place differs. A tile the player stands on stays where it is.
 //
-// The host sends the patterns and the set of those it allows (WasmSetFlyingTiles). One is picked as the
-// room is entered; with several allowed, never the one of the time before. The first layout that fits
-// is used, and a room that fits none of them runs the vendored code.
+// One of the allowed designs is picked as the room is entered; with several, never the one of the time
+// before. A design that cannot be read on the floor of this room gives way to another allowed one, and
+// when none of them can, to any that can. A room that fits none runs the vendored code.
 //
 // All state sits in bytes of the spawner's own row in the overlord table, so a save state holds it:
-//   gen3  0 while the vendored code owns the room, else 1 + pattern * 2 + layout, bit 6 for mirrored
-//   gen1  the step: a hollow per tile, then a tile per tile
+//   gen3  0 while the vendored code owns the room, else 1 + design * 2 + layout
+//   gen1  the step: the steps of the drawing, then one per tile
 //   gen2  steps of two frames until the next step, so a byte holds a rest of up to 510 frames
-//   offset_sprite_pos  (read outdoors only) low byte the place, high byte the last pattern + 1
-// When the bit goes down, or the pattern is unknown, a room in progress goes back to the vendored code
+//   offset_sprite_pos  (read outdoors only) x in 5 bits, y in 5 bits, then the last design + 1
+// When the bit goes down, or the design is unknown, a room in progress goes back to the vendored code
 // at the tile it had reached.
 #include "game_hooks_internal.h"
 #include "flying_tiles.h"
 #include "src/overlord.h"
-#include "src/sprite.h"
 
 enum {
-  kMaxPatterns = 31,
   kLayouts = 2,
-  kMaxTiles = 22,
-  kTableBytes = 4096,
-  kMirroredBit = 0x40,
+  kVendoredTiles = 22,
   kPressTicks = 2,
   kLookTicks = 18,
   kVendoredWait = 0xe0,
-  kHollowTile = 6,
+  kStepMask = 0x1f,
+  kLookShift = 5,
+  kRisingState = 1,
+  kRiseFrames = 128,
+  kLeastPressed = 2,
   kPressSound = 0x25,
   kFlyingTileSprite = 0x94,
   kSpriteSlots = 16,
   kSlotsKeptFree = 1,
+  kLinkClearance = 20,
 };
 
-static uint8 g_bytes[kTableBytes];
-static FlyingTileLayout g_layouts[kMaxPatterns][kLayouts];
-static int g_patterns;
-static uint32 g_allowed;
-
-static int ReadLayout(const uint8 *src, int left, FlyingTileLayout *out) {
-  int count = left > 0 ? src[0] : 0;
-  if (count < 1 || count > kMaxTiles || left < 1 + count * 2)
-    return 0;
-  *out = (FlyingTileLayout){.count = (uint8)count, .cells = src + 1, .waits = src + 1 + count};
-  for (int i = 0; i < count; i++) {
-    out->width = (uint8)clampi((out->cells[i] & 0xf) + 1, out->width, 16);
-    out->height = (uint8)clampi((out->cells[i] >> 4) + 1, out->height, 16);
-  }
-  return 1 + count * 2;
-}
-
-// |bytes|: for each pattern its wide and its narrow layout, each a count, the cells and the waits.
-// |allowed|: a bit per pattern the player may meet. Returns the patterns read, 0 for a bad table.
-EMSCRIPTEN_KEEPALIVE
-int WasmSetFlyingTiles(const uint8 *bytes, int size, uint32 allowed) {
-  g_patterns = 0;
-  if (bytes == NULL || size <= 0 || size > kTableBytes)
-    return 0;
-  memcpy(g_bytes, bytes, (size_t)size);
-  int at = 0, read = 0;
-  for (; at < size && read < kMaxPatterns * kLayouts; read++) {
-    int used = ReadLayout(g_bytes + at, size - at, &g_layouts[read / kLayouts][read % kLayouts]);
-    if (used == 0)
-      return 0;
-    at += used;
-  }
-  if (at != size || read % kLayouts != 0)
-    return 0;
-  g_patterns = read / kLayouts;
-  g_allowed = allowed & ((1u << g_patterns) - 1);
-  return g_patterns;
-}
-
-static int PickPattern(int last) {
-  uint32 pool = g_allowed;
-  if (last >= 0 && last < kMaxPatterns && (pool & ~(1u << last)))
-    pool &= ~(1u << last);
-  int count = __builtin_popcount(pool);
-  if (count == 0)
-    return -1;
-  int skip = count > 1 ? GetRandomNumber() % count : 0;
+static int PopRandom(uint32 *pool) {
+  int skip = __builtin_popcount(*pool) > 1 ? GetRandomNumber() % __builtin_popcount(*pool) : 0;
+  uint32 rest = *pool;
   while (skip-- > 0)
-    pool &= pool - 1;
-  return __builtin_ctz(pool);
+    rest &= rest - 1;
+  int design = __builtin_ctz(rest);
+  *pool &= ~(1u << design);
+  return design;
 }
 
-static bool StartPattern(int k) {
-  int pattern = PickPattern((overlord_offset_sprite_pos[k] >> 8) - 1);
-  if (pattern < 0)
-    return false;
-  for (int layout = 0; layout < kLayouts; layout++) {
-    FlyingTileSpot spot;
-    if (!FlyingTiles_FindSpot(k, &g_layouts[pattern][layout], &spot))
+static bool TryDesign(int k, int design) {
+  for (int index = 0; index < kLayouts; index++) {
+    const FlyingTileLayout *layout = FlyingTiles_Layout(design, index);
+    FlyingTilePlace place;
+    if (layout == NULL || !FlyingTiles_FindPlace(k, layout, &place))
       continue;
-    overlord_gen3[k] = (uint8)(1 + pattern * kLayouts + layout) | (spot.mirrored ? kMirroredBit : 0);
-    overlord_offset_sprite_pos[k] = (uint16)((pattern + 1) << 8 | spot.y << 4 | spot.x);
+    overlord_gen3[k] = (uint8)(1 + design * kLayouts + index);
+    overlord_offset_sprite_pos[k] = (uint16)((design + 1) << 10 | place.y << 5 | place.x);
     return true;
   }
   return false;
 }
 
-static bool HandBack(int k, int hollows) {
-  overlord_gen1[k] = (uint8)clampi(overlord_gen1[k] - hollows, 0, kMaxTiles - 1);
+static bool TryAnyOf(int k, uint32 pool) {
+  while (pool != 0)
+    if (TryDesign(k, PopRandom(&pool)))
+      return true;
+  return false;
+}
+
+static bool StartDesign(int k) {
+  uint32 all = (1u << FlyingTiles_Designs()) - 1, allowed = FlyingTiles_Allowed();
+  int last = (overlord_offset_sprite_pos[k] >> 10) - 1;
+  uint32 before = last >= 0 && last < FlyingTiles_Designs() ? 1u << last : 0;
+  if (allowed == 0)
+    return false;
+  return TryAnyOf(k, allowed & ~before) || TryAnyOf(k, allowed & before) || TryAnyOf(k, all & ~allowed);
+}
+
+static bool HandBack(int k, int steps) {
+  overlord_gen1[k] = (uint8)clampi(overlord_gen1[k] - steps, 0, kVendoredTiles - 1);
   overlord_gen2[k] = kVendoredWait;
   overlord_gen3[k] = 0;
   return false;
 }
 
-static void PressHollow(int k, uint8 cell) {
-  int x = overlord_x_hi[k] << 8 | (cell & 0xf) << 4;
-  int y = overlord_y_hi[k] << 8 | (cell & 0xf0);
-  Dungeon_UpdateTileMapWithCommonTile(x, y, kHollowTile);
-  sound_effect_2 = kPressSound;
+static void PressStep(int k, const FlyingTileLayout *layout, int left, int top) {
+  int step = overlord_gen1[k] + 1;
+  for (int i = 0; i < layout->width * layout->height; i++) {
+    uint8 cell = layout->cells[i];
+    int x = left + i % layout->width, y = top + i / layout->width;
+    if ((cell & kStepMask) == step && FlyingTiles_IsFloor(k, x, y))
+      FlyingTiles_Press(k, x, y, cell >> kLookShift);
+  }
+  if (step & 1)
+    sound_effect_2 = kPressSound;
+  overlord_gen2[k] = step == layout->steps ? kLookTicks : kPressTicks;
 }
 
 // A room full of enemies keeps a slot for what they drop, unless no tile is in the air.
@@ -130,53 +109,65 @@ static bool SlotsAreShort(void) {
   return tiles > 0 && free <= kSlotsKeptFree;
 }
 
-static bool RaiseTile(int k, uint8 cell) {
-  if (SlotsAreShort())
+static bool CanRise(int k, int x, int y) {
+  int pressed = 0;
+  for (int i = 0; i < 4; i++)
+    pressed += FlyingTiles_IsPressed(k, x + (i & 1), y + (i >> 1));
+  if (pressed < kLeastPressed)
     return false;
+  int dx = (overlord_x_hi[k] << 8 | x * 8) - link_x_coord, dy = (overlord_y_hi[k] << 8 | y * 8) - (link_y_coord + 8);
+  return abs(dx) >= kLinkClearance || abs(dy) >= kLinkClearance;
+}
+
+// The vendored tile's first state only draws its hollow, which the drawing already holds, so it starts
+// in the next one.
+static int RaiseTile(int k, int x, int y) {
   uint8 step = overlord_gen1[k];
   overlord_gen1[k] = 0;
   int j = TileRoom_SpawnTile(k);
   overlord_gen1[k] = step;
   if (j < 0)
+    return j;
+  sprite_x_lo[j] = (uint8)(x * 8);
+  sprite_y_lo[j] = (uint8)(y * 8 - 8);
+  sprite_ai_state[j] = kRisingState;
+  sprite_delay_main[j] = kRiseFrames;
+  return j;
+}
+
+// False while no sprite slot is free: the step is tried again the next frame.
+static bool RiseStep(int k, const FlyingTileLayout *layout, int left, int top) {
+  int tile = overlord_gen1[k] - layout->steps;
+  int x = left + layout->spots[tile * 2], y = top + layout->spots[tile * 2 + 1];
+  if (CanRise(k, x, y) && (SlotsAreShort() || RaiseTile(k, x, y) < 0))
     return false;
-  sprite_x_lo[j] = (uint8)(cell << 4);
-  sprite_y_lo[j] = (cell & 0xf0) - 8;
+  if (tile + 1 == layout->count)
+    overlord_type[k] = 0;
+  else
+    overlord_gen2[k] = layout->waits[tile + 1];
   return true;
 }
 
-static void RunStep(int k, const FlyingTileLayout *layout, const FlyingTileSpot *spot) {
-  int step = overlord_gen1[k], tile = step - layout->count;
-  uint8 cell = FlyingTiles_CellAt(layout, spot, tile < 0 ? step : tile);
-  if (tile < 0) {
-    PressHollow(k, cell);
-    overlord_gen2[k] = tile == -1 ? kLookTicks : kPressTicks;
-  } else {
-    if (!RaiseTile(k, cell))
-      return;
-    if (tile + 1 == layout->count)
-      overlord_type[k] = 0;
-    else
-      overlord_gen2[k] = layout->waits[tile + 1];
-  }
-  overlord_gen1[k]++;
-}
-
 bool GameHook_FlyingTiles(int k) {
-  bool on = (enhanced_features2 & kFlyingTiles_Gate) && g_patterns > 0;
+  bool on = (enhanced_features2 & kFlyingTiles_Gate) && FlyingTiles_Designs() > 0;
   if (overlord_gen3[k] == 0) {
     bool entering = overlord_gen1[k] == 0 && overlord_gen2[k] == 0;
-    if (!on || !entering || !StartPattern(k))
+    if (!on || !entering || !StartDesign(k))
       return false;
   }
-  int index = (overlord_gen3[k] & ~kMirroredBit) - 1;
-  if (!on || index >= g_patterns * kLayouts)
-    return HandBack(k, index < g_patterns * kLayouts ? g_layouts[index / kLayouts][index % kLayouts].count : 0);
+  int index = overlord_gen3[k] - 1;
+  const FlyingTileLayout *layout = index < FlyingTiles_Designs() * kLayouts ? FlyingTiles_Layout(index / kLayouts, index % kLayouts) : NULL;
+  if (!on || layout == NULL)
+    return HandBack(k, layout != NULL ? layout->steps : 0);
   if (overlord_gen2[k] != 0) {
     overlord_gen2[k] -= frame_counter & 1;
     return true;
   }
-  uint8 place = (uint8)overlord_offset_sprite_pos[k];
-  FlyingTileSpot spot = {place & 0xf, place >> 4, (overlord_gen3[k] & kMirroredBit) != 0};
-  RunStep(k, &g_layouts[index / kLayouts][index % kLayouts], &spot);
+  int left = overlord_offset_sprite_pos[k] & 0x1f, top = overlord_offset_sprite_pos[k] >> 5 & 0x1f;
+  if (overlord_gen1[k] < layout->steps)
+    PressStep(k, layout, left, top);
+  else if (!RiseStep(k, layout, left, top))
+    return true;
+  overlord_gen1[k]++;
   return true;
 }

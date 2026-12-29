@@ -1,6 +1,0 @@
-/* @layer renderer-app @kind style */
-.flying-tiles-row {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
