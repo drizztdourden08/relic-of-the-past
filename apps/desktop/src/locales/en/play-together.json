@@ -1,0 +1,14 @@
+{
+  "title": "Play together",
+  "note": "You see the others in your game. The host chooses what you share.",
+  "game-of": "Game of {name}",
+  "players": "Players",
+  "share.label": "What you share",
+  "share.everything": "Everything",
+  "share.items": "Items",
+  "share.see": "Nothing",
+  "share.everything.description": "Items, hearts, keys, doors, story and rupees count for all.",
+  "share.items.description": "Items and hearts count for all. Everybody opens his own doors.",
+  "share.see.description": "You only see each other.",
+  "other-world": "The others play with other item places. Everybody needs the same seed."
+}

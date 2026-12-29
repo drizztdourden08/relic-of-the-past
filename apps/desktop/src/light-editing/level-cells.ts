@@ -1,6 +1,5 @@
 /* @layer renderer-app @kind logic */
-import type { GroundLevel } from '@rotp/game-core';
-import type { LevelValue } from './light-editing.type';
+import type { GroundLevel, LevelValue } from '@rotp/game-core';
 
 const levelCells = (levels: readonly GroundLevel[], cols: number): Map<number, LevelValue> => {
   const cells = new Map<number, LevelValue>();

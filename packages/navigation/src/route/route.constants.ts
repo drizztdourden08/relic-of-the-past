@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-import type { Requirement } from '@rotp/game-data';
+import type { ItemId, Requirement } from '@rotp/game-data';
 
 const ITEM = {
   hammer: 'item-010',
@@ -15,6 +15,7 @@ const ITEM = {
   flute: 'item-075',
   boots: 'item-076',
   cape: 'item-026',
+  cane: 'item-022',
 } as const;
 
 const BARRIER_BROKEN = 'check-314';
@@ -35,6 +36,7 @@ const ITEM_NEEDS: Readonly<Record<string, Requirement>> = {
   'boots': has(ITEM.boots),
   'book': has(ITEM.book),
   'cape': has(ITEM.cape),
+  'cane': has(ITEM.cane),
   'barrier': { anyOf: [{ checkId: BARRIER_BROKEN }, { checkId: AGAHNIM_BEATEN }, has(ITEM.cape), ...BEAM_SWORDS.map(has)] },
   'bombs-or-boots': { anyOf: [has(ITEM.bombs), has(ITEM.boots)] },
 };
@@ -43,6 +45,7 @@ const HANDS = 'hands';
 const DEED = 'deed';
 const GUESS = 'guess';
 const ALONE = 'alone';
+const ORNAMENT = 'ornament';
 
 const NEED_PREFIX = {
   door: 'door:',
@@ -62,8 +65,12 @@ const RABBIT_PREFIXES: readonly string[] = [
 
 const SMALL_KEY = 'small-key';
 const BIG_KEY = 'big-key';
-const BOMBABLE = 'bombable';
 const ONE_SIDED = 'one-sided';
+
+const WALL_BREAKERS: Readonly<Record<string, readonly ItemId[]>> = {
+  bombable: [ITEM.bombs],
+  breakable: [ITEM.bombs, ITEM.boots],
+};
 
 const NEED_COST: Readonly<Record<string, number>> = {
   'hands': 6, 'rock': 8, 'dark-rock': 10, 'peg': 6, 'bombs': 20, 'boots': 10, 'bombs-or-boots': 10, 'book': 30, 'deed': 120, 'guess': 5000, 'hookshot': 6,
@@ -85,6 +92,6 @@ const SHUT = -1;
 const BOMBED_FLOOR = 'bombs';
 
 export {
-  ALONE, BIG_KEY, BOMBABLE, BOMBED_FLOOR, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLOOR_GAP, FLUTE_COST, GUESS, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
-  NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, ONE_SIDED, RABBIT_PREFIXES, SHUT, SMALL_KEY,
+  ALONE, BIG_KEY, BOMBED_FLOOR, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLOOR_GAP, FLUTE_COST, GUESS, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
+  NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, ONE_SIDED, ORNAMENT, RABBIT_PREFIXES, SHUT, SMALL_KEY, WALL_BREAKERS,
 };

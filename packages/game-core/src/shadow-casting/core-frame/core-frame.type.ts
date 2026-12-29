@@ -20,6 +20,7 @@ interface CoreLightFrame {
   tiles: () => AreaTiles | null;
   stage: number;
   isRaining: boolean;
+  isMisty: boolean;
   hasPendant: boolean;
   isFresh: boolean;
   mainModule: number;

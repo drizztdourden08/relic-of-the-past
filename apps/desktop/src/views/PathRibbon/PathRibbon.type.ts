@@ -8,4 +8,9 @@ interface PathNewsProps {
   showsScreens: boolean;
 }
 
-export type { PathNewsProps, PathRibbonProps };
+interface LayerWatch {
+  look: (isShown: boolean) => boolean;
+  stop: () => void;
+}
+
+export type { LayerWatch, PathNewsProps, PathRibbonProps };

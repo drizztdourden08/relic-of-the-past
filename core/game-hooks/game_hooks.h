@@ -613,6 +613,7 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 #include "minigames/minigame_prices.h"
 #include "medallion_gates.h"
 #include "seller_prices.h"
+#include "teller_visits.h"
 #include "open_start.h"
 #include "bush_secrets.h"
 #include "enemies/enemy_numbers.h"

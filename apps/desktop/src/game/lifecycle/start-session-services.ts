@@ -8,12 +8,14 @@ import { followItems } from '../acquired-items';
 import { saveOnQuit, startAutoSave } from '../auto-save';
 import { deliveryQueue } from '../delivery-queue';
 import { initDialogBridge, initTransitionEventsBridge, getProfileId, setInput, lifecycleState } from '@rotp/game-core';
+import { hideLobby } from '../hide-lobby';
 import { startHostSubscriptions } from '../host-subscriptions';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { startRunClock } from '../run';
 import { startSession } from '../session-tracker';
 import { startSramSync } from '../sram-sync';
 import { localTogether } from '../together';
+import { togetherLobby } from '../together-lobby';
 import { initTrackerBridge } from '../tracker';
 import { initUIBridge } from '../ui-bridge';
 import { installStreamFeed } from '@app/stream-feed';
@@ -45,6 +47,7 @@ const startSessionServices = (): void => {
   deliveryQueue.startProcessing();
   installStreamFeed();
   localTogether.start();
+  void hideLobby.resume().then(togetherLobby.resume);
   startProfileServices();
 };
 

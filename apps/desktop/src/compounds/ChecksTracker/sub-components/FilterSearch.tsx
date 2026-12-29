@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Badge, Box, Icon, IconButton, SearchInput } from '@drizztdourden08/tessera/primitives';
 import { FUNNEL_PATHS } from '../ChecksTracker.constants';
-import type { FilterSearchProps } from '../ChecksTracker.type';
+import type { FilterSearchProps } from './TrackerFilters.type';
 
 const FilterSearch = ({ filter, onFilterChange, activeCount, filtersOpen, onToggleFilters }: FilterSearchProps) => {
   const t = useT();

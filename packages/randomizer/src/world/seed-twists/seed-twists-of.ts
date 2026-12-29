@@ -4,37 +4,41 @@ import { fourSwordPalaceOf } from '../four-sword-palace';
 import { bushesOfSeed } from '../bushes';
 import { dropsOfSeed } from '../drops';
 import { enemyNumbersOfSeed } from '../enemy-numbers';
+import { thievesOfSeed } from '../thieves';
 import { groveGamesOfSeed } from '../grove';
 import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
-import { thievesOfSeed } from '../thieves';
 import { universalKeysOfSeed } from '../universal-keys';
 import { startOfGame } from '../start-of-game';
-import { heldTwists } from './held-twists';
+import { tellersOfSeed } from '../tellers';
+import { tricksOf } from '../tricks';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
 
-const whenOn = (isOn: boolean): true | undefined => (isOn ? true : undefined);
+const isSet = ([, twist]: [string, unknown]): boolean => twist !== undefined;
 
 const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values']): SeedTwists => {
   const minigames = minigameSettingsOf(values);
   const sellers = sellerTermsOfSeed(seed, values);
-  return heldTwists({
+  const twists: { [K in keyof Required<SeedTwists>]: SeedTwists[K] | undefined } = {
     fluteDigSpot: fluteDigSpotOfSeed(seed, values),
     minigames: changesMinigames(minigames) ? minigames : undefined,
-    fourSwordPalace: whenOn(fourSwordPalaceOf(values)),
+    fourSwordPalace: fourSwordPalaceOf(values) || undefined,
     groveGames: groveGamesOfSeed(seed, values),
-    hideMedallionSigns: whenOn(hidesMedallionSigns(values)),
-    openStart: whenOn(startOfGame(values).openStart),
+    hideMedallionSigns: hidesMedallionSigns(values) || undefined,
+    openStart: startOfGame(values).openStart || undefined,
     bushes: bushesOfSeed(seed, values),
     universalKeys: universalKeysOfSeed(seed, values),
+    sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
+    tellers: tellersOfSeed(seed, values),
+    tricks: tricksOf(values),
     enemyNumbers: enemyNumbersOfSeed(seed, values),
     drops: dropsOfSeed(seed, values),
     thieves: thievesOfSeed(seed, values),
-    sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
-  });
+  };
+  return Object.fromEntries(Object.entries(twists).filter(isSet));
 };
 
 export { seedTwistsOf };

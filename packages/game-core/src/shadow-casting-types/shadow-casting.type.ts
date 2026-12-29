@@ -12,8 +12,10 @@ interface PlacedObject {
 
 type TileRun = [row: number, from: number, to: number];
 
+type LevelValue = number | null | 'sky';
+
 interface GroundLevel {
-  level: number | null;
+  level: LevelValue;
   runs: TileRun[];
 }
 
@@ -29,7 +31,9 @@ interface ScreenShadowData {
 interface ShadowCastingProject {
   version: 2;
   strength: number;
+  mistStrength: number;
   ground: number[];
+  skyColors: number[];
   waterLevel: number;
   objects: ShadowObject[];
   moods: ShadowMood[];
@@ -37,4 +41,4 @@ interface ShadowCastingProject {
   screens: Record<number, ScreenShadowData>;
 }
 
-export type { GroundLevel, PlacedObject, ScreenShadowData, ShadowCastingProject, TileRun };
+export type { GroundLevel, LevelValue, PlacedObject, ScreenShadowData, ShadowCastingProject, TileRun };

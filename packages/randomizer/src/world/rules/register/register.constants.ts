@@ -17,7 +17,6 @@ import { ICE_RULES } from '../tables/dungeon-ice';
 import { MIRE_RULES } from '../tables/dungeon-mire';
 import { TURTLE_RULES } from '../tables/dungeon-turtle';
 import { FINAL_TOWER_RULES } from '../tables/dungeon-final-tower';
-import { DUNGEON_DANGERS } from '../tables/dungeon-dangers';
 import type { RuleEntry } from '../rule-entry.type';
 
 const RULE_TABLES: readonly (readonly RuleEntry[])[] = [
@@ -39,7 +38,6 @@ const RULE_TABLES: readonly (readonly RuleEntry[])[] = [
   STANDARD_RULES,
   COMPLETION_RULES,
   LAMP_RULES,
-  DUNGEON_DANGERS,
 ];
 
 export { RULE_TABLES };

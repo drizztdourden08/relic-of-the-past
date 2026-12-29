@@ -16,8 +16,7 @@ const pushApart = (one: PlacedMark, other: PlacedMark, reach: number): void => {
   other.top += down * step * rest;
 };
 
-const placeMarks = (marks: readonly WorldMark[], { width, height, sight, size }: MarkBoard): PlacedMark[] => {
-  const scale = height / sight.tall;
+const placeMarks = (marks: readonly WorldMark[], { width, height, sight, size, scale = height / sight.tall }: MarkBoard): PlacedMark[] => {
   const placed = marks.map((mark) => ({
     mark, left: width / 2 + (mark.x - sight.x) * scale, top: height / 2 + (mark.y - sight.y) * scale,
   }));

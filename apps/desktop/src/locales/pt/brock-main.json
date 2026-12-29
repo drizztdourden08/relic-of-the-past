@@ -12,6 +12,11 @@
   "dialog.cancel": "Cancelar",
   "boot.modules": "Iniciando módulos",
   "boot.window": "Restaurando a janela",
+  "boot.interface": "Carregando a interface",
+  "boot.stuck": "A interface não envia nada há {seconds} s e parece travada",
+  "boot.processGone": "O processo da interface parou ({reason})",
+  "boot.notLoaded": "{url} não carregou: {description} ({code})",
+  "boot.interfaceFailed": "Não foi possível carregar a interface: {error}",
   "splash.starting": "Iniciando",
   "splash.loading": "Carregando",
   "splash.retry": "Tentar de novo",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} falhou",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Permitir acesso à pasta",
+  "folder.question": "Permitir que {name} leia e grave na pasta {folder}?",
+  "folder.allow": "Permitir",
+  "folder.deny": "Agora não",
+  "storage.export.pickFolder": "Escolha onde fica a pasta de exportação"
 }

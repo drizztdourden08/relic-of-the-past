@@ -42,6 +42,7 @@ const worldFromPlacement = (
     openStart: placement.openStart === true,
     ...(placement.startGear === undefined ? {} : { startGear: placement.startGear }),
     medallions: placement.medallions,
+    tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     universalKeys: placement.universalKeys,
     enemyNumbers: placement.enemyNumbers,
