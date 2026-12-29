@@ -910,6 +910,8 @@ A character casts through its own pixels: the core's mask says whose sprite a pi
 
 `live-scene` follows the game: it reads the area's tiles every few frames and builds again when they changed (a cut bush), and it fades the light out when the area scrolls away.
 
+A scroll to the next area keeps the old one in the picture, so its light may fade there. A loaded state, a step indoors or a change of world is another picture at once, and the light ends with it (`is-cut.ts`).
+
 ## packages/game-core/src/simulation/types/room-section.type.ts
 
 A multi screen indoor room can carry more than one scrolling section, each with its own shutters and sprites. The game loads sprites only for the section the player stands in.
