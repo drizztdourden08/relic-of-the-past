@@ -1,5 +1,5 @@
 /* @layer renderer-stores @kind types */
-import type { MinimapSettings } from '@rotp/features';
+import type { MinimapSettings, WorldMapPin } from '@rotp/features';
 
 interface HudSettings {
   mode: 'original' | 'enhanced';
@@ -18,6 +18,8 @@ interface HudSettings {
   minimap: MinimapSettings;
   hasOwnMaps: boolean;
   movesMapWater: boolean;
+  hidesUnseenMap: boolean;
+  mapPins: readonly WorldMapPin[];
 }
 
 interface HudSettingsStore extends HudSettings {

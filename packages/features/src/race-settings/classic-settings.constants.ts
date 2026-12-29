@@ -94,6 +94,8 @@ const CLASSIC_SETTINGS: RaceSettings = {
   mapMemory: false,
   hudMaps: 'original',
   worldMapWater: true,
+  worldMapClouds: false,
+  worldMapPins: [],
   minimap: 'off',
   minimapShape: 'hud',
   minimapCorner: 'bottom-right',

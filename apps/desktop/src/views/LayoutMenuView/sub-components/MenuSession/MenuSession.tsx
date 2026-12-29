@@ -32,7 +32,7 @@ const MenuSession = (props: MenuSessionProps) => {
   const { pressed, notePress } = usePressedSlot();
   const scope = useMemo(() => ({ ...art.dataScope, pressed_slot: pressed }), [art.dataScope, pressed]);
   const page = useMapPage();
-  const world = useWorldPage(false);
+  const world = useWorldPage();
   const feed = useMenuFeed(scope, page, world);
   const engine = useMenuEngine({ menu, feed, size: view, ctx });
   const { placed, focus, numbers, send } = engine;

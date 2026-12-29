@@ -94,6 +94,8 @@ const SETTING_RACE_GROUPS = {
   mapMemory: 'hud',
   hudMaps: 'hud',
   worldMapWater: 'hud',
+  worldMapClouds: 'hud',
+  worldMapPins: 'hud',
   minimap: 'hud',
   minimapShape: 'hud',
   minimapCorner: 'hud',

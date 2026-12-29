@@ -145,6 +145,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudStreamerMode: false,
   hudMaps: 'hud',
   worldMapWater: true,
+  worldMapClouds: false,
+  worldMapPins: [],
   minimap: 'hud',
   minimapShape: 'hud',
   minimapCorner: 'bottom-right',

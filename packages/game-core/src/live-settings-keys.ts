@@ -129,6 +129,8 @@ const LIVE_SETTING_KEYS = [
   'hudStreamerMode',
   'hudMaps',
   'worldMapWater',
+  'worldMapClouds',
+  'worldMapPins',
   'minimap',
   'minimapShape',
   'minimapCorner',

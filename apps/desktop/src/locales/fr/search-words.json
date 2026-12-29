@@ -214,6 +214,7 @@
   "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle",
   "setting.hudMaps": "carte, plan, Minimap, map dungeon world screen original",
   "setting.worldMapWater": "carte du monde, eau, rivière, lac, animation, mouvement",
+  "setting.worldMapClouds": "carte du monde, nuages, cacher, inconnu, inexploré, brouillard",
   "setting.minimap": "carte, plan, Minimap, map corner radar",
   "setting.minimapShape": "carte, plan, Minimap, map round square shape",
   "setting.minimapCorner": "carte, plan, Minimap, map corner place position",

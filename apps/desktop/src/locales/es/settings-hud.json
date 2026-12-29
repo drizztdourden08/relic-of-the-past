@@ -173,6 +173,8 @@
   "hud-maps.description": "Qué mapa de mazmorra se abre: el del HUD o la pantalla propia del juego.",
   "world-map-water.label": "Agua en movimiento en el mapa del mundo",
   "world-map-water.description": "Los ríos corren y el lago tiene olas lentas. Se detiene si el sistema pide menos movimiento.",
+  "world-map-clouds.label": "Nubes sobre lugares sin visitar",
+  "world-map-clouds.description": "Los lugares donde Link no ha estado quedan bajo nubes en el mapa del mundo.",
   "option.maps.hud.label": "Del HUD",
   "option.maps.original.label": "Original",
   "minimap.label": "Minimapa",

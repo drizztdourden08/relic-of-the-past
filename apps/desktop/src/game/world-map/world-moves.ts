@@ -1,8 +1,10 @@
 /* @layer renderer-lib @kind logic */
-import type { WorldMapSight } from '@rotp/game-core';
+import type { WorldMapSide, WorldMapSight } from '@rotp/game-core';
 import type { WorldMoves } from '@app/compounds/HudWorldMap';
+import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useMapPageStore } from '@app/stores/map-page-store';
 import { useWorldMapStore } from '@app/stores/world-map-store';
+import { togglePin } from './toggle-pin';
 import { worldSight } from './world-sight';
 import { PIN_REACH } from './world-page.constants';
 
@@ -11,7 +13,7 @@ const lookFrom = (at: { x: number; y: number }, zoom: number): void => {
   useWorldMapStore.getState().lookAt({ x, y });
 };
 
-const worldMoves = (sightNow: () => WorldMapSight): WorldMoves => ({
+const worldMoves = (side: WorldMapSide, sightNow: () => WorldMapSight): WorldMoves => ({
   moveBy: (x, y) => {
     const now = sightNow();
     lookFrom({ x: now.x + x, y: now.y + y }, useMapPageStore.getState().zoom);
@@ -23,7 +25,11 @@ const worldMoves = (sightNow: () => WorldMapSight): WorldMoves => ({
     const part = worldSight(now, zoom).tall / now.tall;
     lookFrom({ x: at.x + (now.x - at.x) * part, y: at.y + (now.y - at.y) * part }, zoom);
   },
-  press: (at) => useWorldMapStore.getState().togglePin(at, PIN_REACH / useMapPageStore.getState().zoom),
+  press: ({ x, y }) => {
+    const { mapPins } = useHudSettingsStore.getState();
+    const worldMapPins = togglePin(mapPins, { side, x, y }, PIN_REACH / useMapPageStore.getState().zoom);
+    window.dispatchEvent(new CustomEvent('settings:change', { detail: { worldMapPins } }));
+  },
 });
 
 export { worldMoves };

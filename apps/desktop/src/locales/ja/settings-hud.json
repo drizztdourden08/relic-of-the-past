@@ -173,6 +173,8 @@
   "hud-maps.description": "開くダンジョンの地図。HUDの地図か、ゲーム本来の画面かを選びます。",
   "world-map-water.label": "ワールドマップの水の動き",
   "world-map-water.description": "川が流れ、湖にゆっくりとした波が立ちます。システムで動きを減らす設定にしていると止まります。",
+  "world-map-clouds.label": "行っていない場所の雲",
+  "world-map-clouds.description": "リンクがまだ行っていない場所は、ワールドマップで雲に隠れます。",
   "option.maps.hud.label": "HUDの地図",
   "option.maps.original.label": "オリジナル",
   "minimap.label": "ミニマップ",

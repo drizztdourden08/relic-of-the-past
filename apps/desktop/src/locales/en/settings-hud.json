@@ -173,6 +173,8 @@
   "hud-maps.description": "Which dungeon map opens: the one of the HUD or the game's own screen.",
   "world-map-water.label": "Moving Water on the World Map",
   "world-map-water.description": "Rivers flow and the lake has slow waves. Stands still when the system asks for less motion.",
+  "world-map-clouds.label": "Clouds over Unseen Places",
+  "world-map-clouds.description": "Places Link has not been to stay under clouds on the world map.",
   "option.maps.hud.label": "Of the HUD",
   "option.maps.original.label": "Original",
   "minimap.label": "Minimap",

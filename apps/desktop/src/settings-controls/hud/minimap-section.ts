@@ -46,6 +46,7 @@ const minimapSection: SectionDef = {
   items: [
     { key: 'hudMaps', label: msg('settings-hud:hud-maps.label'), description: msg('settings-hud:hud-maps.description'), keywords: 'map dungeon world screen original', control: { kind: 'choice', options: maps } },
     { key: 'worldMapWater', label: msg('settings-hud:world-map-water.label'), description: msg('settings-hud:world-map-water.description'), keywords: 'world map water river lake animation motion' },
+    { key: 'worldMapClouds', label: msg('settings-hud:world-map-clouds.label'), description: msg('settings-hud:world-map-clouds.description'), keywords: 'world map clouds hide unseen unexplored fog' },
     { key: 'minimap', label: msg('settings-hud:minimap.label'), description: msg('settings-hud:minimap.description'), keywords: 'minimap map corner radar', control: { kind: 'choice', options: places } },
     { key: 'minimapShape', label: msg('settings-hud:minimap-shape.label'), description: msg('settings-hud:minimap-shape.description'), keywords: 'minimap round square shape', control: { kind: 'choice', options: shapes } },
     { key: 'minimapCorner', label: msg('settings-hud:minimap-corner.label'), description: msg('settings-hud:minimap-corner.description'), keywords: 'minimap corner place position', control: { kind: 'choice', options: corners } },

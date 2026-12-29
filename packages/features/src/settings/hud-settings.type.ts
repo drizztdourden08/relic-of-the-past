@@ -20,6 +20,8 @@ interface MinimapSettings {
   minimapTurns: boolean;
 }
 
+interface WorldMapPin { side: 'light' | 'dark'; x: number; y: number }
+
 interface HudSettings extends MinimapSettings {
   hudMenuOrder: HudMenuOrder;
   hudMode: 'original' | 'enhanced';
@@ -36,6 +38,8 @@ interface HudSettings extends MinimapSettings {
   hudStreamerMode: boolean;
   hudMaps: 'hud' | 'original';
   worldMapWater: boolean;
+  worldMapClouds: boolean;
+  worldMapPins: WorldMapPin[];
   mapMemory: boolean;
   titleScreen: 'original' | 'reimagined';
   originalTitle: 'us' | 'ja';
@@ -48,4 +52,4 @@ interface HudSettings extends MinimapSettings {
   langEndingCredits: boolean;
 }
 
-export type { HudSettings, MinimapSettings, MinimapSign };
+export type { HudSettings, MinimapSettings, MinimapSign, WorldMapPin };

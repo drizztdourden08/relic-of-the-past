@@ -173,6 +173,8 @@
   "hud-maps.description": "Quale mappa del dungeon si apre: quella dell'HUD o la schermata del gioco.",
   "world-map-water.label": "Acqua in movimento sulla mappa del mondo",
   "world-map-water.description": "I fiumi scorrono e il lago ha onde lente. Si ferma se il sistema chiede meno movimento.",
+  "world-map-clouds.label": "Nuvole sui luoghi mai visti",
+  "world-map-clouds.description": "I luoghi dove Link non è ancora stato restano sotto le nuvole sulla mappa del mondo.",
   "option.maps.hud.label": "Dell'HUD",
   "option.maps.original.label": "Originale",
   "minimap.label": "Minimappa",
