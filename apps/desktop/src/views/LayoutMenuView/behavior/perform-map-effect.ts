@@ -9,7 +9,9 @@ const performMapEffect = (effect: HudMapEffect | HudWorldEffect): void => {
     case 'show-floor':
     case 'step-zoom': return turnMapPage(effect);
     case 'set-pin':
-    case 'other-world': return turnWorldPage(effect);
+    case 'other-world':
+    case 'step-landing':
+    case 'fly': return turnWorldPage(effect);
   }
 };
 

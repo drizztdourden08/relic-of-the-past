@@ -23,6 +23,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   bugFixToggles: {},
   archeryNeedsBow: false,
   wallmastersStayDefeated: false,
+  groveGames: false,
   walkSpeed: 1,
   ...FLYING_TILES_DEFAULTS,
   itemSwitchLR: false,

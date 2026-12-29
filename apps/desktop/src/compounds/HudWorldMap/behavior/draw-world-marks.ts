@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import { DOT, NEXT_DOT, PIN_EDGE, SHADOW } from '../HudWorldMap.constants';
+import { DOT, NEXT_DOT, PIN_EDGE, SHADOW, SIGN_SIZE } from '../HudWorldMap.constants';
 import type { PlacedMark } from '../HudWorldMap.type';
 import type { MarkBrush } from './world-painter.type';
 
@@ -27,7 +27,7 @@ const drawWorldMarks = (ctx: CanvasRenderingContext2D, placed: readonly PlacedMa
     ctx.fillStyle = SHADOW;
     ctx.fill();
     if (!picture) return drawRound(ctx, one, size);
-    const wish = size * 2 * (one.mark.isChosen ? 1.15 : 1);
+    const wish = size * SIGN_SIZE * (one.mark.isChosen ? 1.15 : 1);
     const step = Math.max(1, Math.round(wish / picture.height));
     const [wide, tall] = [picture.width * step, picture.height * step];
     ctx.imageSmoothingEnabled = false;

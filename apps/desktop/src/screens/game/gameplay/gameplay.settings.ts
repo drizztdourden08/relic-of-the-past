@@ -94,6 +94,13 @@ const sections: SectionDef[] = [
     ],
   },
   {
+    id: 'extra-games',
+    title: msg('settings-gameplay:section.extra-games.title'),
+    items: [
+      { key: 'groveGames', label: msg('settings-gameplay:grove-games.label'), description: msg('settings-gameplay:grove-games.description'), keywords: 'grove games minigame ball pots flute boy father bully friend rupees new' },
+    ],
+  },
+  {
     id: 'dialog',
     title: msg('settings-gameplay:section.dialog.title'),
     subsections: [

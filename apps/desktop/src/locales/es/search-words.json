@@ -236,5 +236,6 @@
   "setting.minimapStrength": "mapa, plano, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "mapa, plano, Minimap, map signs doors caves stairs chests name",
   "setting.minimapTurns": "mapa, plano, Minimap, map turn rotate north",
-  "setting.hudButtonSize": "botones, tamaño, grande, pequeño, button size scale"
+  "setting.hudButtonSize": "botones, tamaño, grande, pequeño, button size scale",
+  "setting.groveGames": "claro, bosque, juegos, minijuego, pelota, vasijas, niño de la flauta, padre, matón, amigo, rupias, nuevo, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
 }

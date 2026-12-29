@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { SRM_MINIGAME_ITEMS_GIVEN, SRM_POND_THROWS, SRM_SHOP_SOLD, SRM_WISH_POND_THROWS, blockOffsetOf } from '@rotp/game-core';
+import { SRM_GROVE_WON, SRM_MINIGAME_ITEMS_GIVEN, SRM_POND_THROWS, SRM_SHOP_SOLD, SRM_WISH_POND_THROWS, blockOffsetOf } from '@rotp/game-core';
 import { WISH_POND_WATERS } from '../wish-pond-rung-keys.constants';
+import { FIRST_GROVE_GAME } from './save-counters.constants';
 import type { SaveCounters } from './save-counters.type';
 
 const blockSaveCounters = (block: Uint8Array): SaveCounters => {
@@ -8,7 +9,7 @@ const blockSaveCounters = (block: Uint8Array): SaveCounters => {
   return {
     soldAt: (shelf) => byteAt(SRM_SHOP_SOLD + shelf),
     minigameItemsAt: (game) => {
-      const first = SRM_MINIGAME_ITEMS_GIVEN + game * 2;
+      const first = game < FIRST_GROVE_GAME ? SRM_MINIGAME_ITEMS_GIVEN + game * 2 : SRM_GROVE_WON + (game - FIRST_GROVE_GAME) * 2;
       return byteAt(first) + byteAt(first + 1) * 256;
     },
     throwsAt: (id) => {
