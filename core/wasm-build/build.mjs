@@ -55,7 +55,7 @@ const hookSrcs = [
   'cut_quarter_magic', 'cut_text_load', 'cut_wanted_sign', 'cut_hylian_glyphs', 'cut_skull_statue',
   'cheat_lighting', 'cheat_wallet', 'cheat_unblock', 'cheat_check_mark', 'cheat_inventory', 'gift_keep_tier', 'cheat_capacity', 'dev_frame_dump',
   'dev_teleport_state', 'dev_teleport_position', 'dev_teleport_place', 'dev_teleport_overworld',
-  'dev_teleport_room', 'dev_teleport_front', 'dev_memory', 'dev_walk_cell', 'dev_walk_sim', 'dev_walk_pass', 'dev_walk_field', 'dev_walk_grid', 'dev_room_secrets', 'dev_hit_damage',
+  'dev_teleport_room', 'dev_teleport_front', 'dev_memory', 'dev_walk_cell', 'dev_walk_sim', 'dev_walk_pass', 'dev_walk_field', 'dev_walk_grid', 'path_view', 'dev_room_secrets', 'dev_hit_damage',
   'title_override', 'title_mirror', 'title_skip', 'title_ja',
   'host_menu', 'host_menu_gear', 'host_map',
   'save_studio_enter_file',

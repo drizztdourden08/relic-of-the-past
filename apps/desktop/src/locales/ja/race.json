@@ -93,5 +93,7 @@
   "widget-code": "レースコード {code}",
   "history": "レース {code}",
   "chip.rules-changed": "ルール変更あり",
-  "check.clock-behind": "時計より長くゲームが進んでいるか、時計が戻されています。"
+  "check.clock-behind": "時計より長くゲームが進んでいるか、時計が戻されています。",
+  "allow.path": "チェックへの道",
+  "allow.path.description": "トラッカーをクリックすると、チェックへの道がゲームに描かれます。"
 }
