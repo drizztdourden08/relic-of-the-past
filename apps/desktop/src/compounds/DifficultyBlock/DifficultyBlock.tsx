@@ -20,6 +20,7 @@ const DifficultyBlock = (props: DifficultyBlockProps) => {
   return (
     <OptionGroup title={t('compounds:difficulty-block.title')} tone="live" className="difficulty-block">
       <Text className="difficulty-block__heading">{t('compounds:difficulty-block.copies-heading')}</Text>
+      <OptionDescription description={descriptionOf(difficultyCopiesKeyOf('sword'))} className="difficulty-block__description" />
       <Box className="difficulty-block__copies">
         {PROGRESSIVE_FAMILIES.map((family) => {
           const rungs = tickedCountOf(tiers, family.id);
@@ -27,9 +28,7 @@ const DifficultyBlock = (props: DifficultyBlockProps) => {
             <OptionRow
               key={family.id}
               label={progressiveFamilyName(family)}
-              description={<OptionDescription description={rungs === 0
-                ? t('compounds:difficulty-block.no-rungs')
-                : descriptionOf(difficultyCopiesKeyOf(family.id))} />}
+              description={rungs === 0 ? t('compounds:difficulty-block.no-rungs') : undefined}
               control={readOnly ? <ValueTag value={multipleLabel(setting.copies[family.id])} /> : (
                 <Slider
                   value={setting.copies[family.id]}
@@ -49,9 +48,9 @@ const DifficultyBlock = (props: DifficultyBlockProps) => {
         })}
       </Box>
       <Text className="difficulty-block__heading">{t('compounds:difficulty-block.hearts-heading')}</Text>
+      <OptionDescription description={descriptionOf(HEART_CAP_KEY)} className="difficulty-block__description" />
       <OptionRow
         label={text(optionByKey.get(HEART_CAP_KEY)?.displayName ?? HEART_CAP_KEY)}
-        description={<OptionDescription description={descriptionOf(HEART_CAP_KEY)} />}
         control={readOnly ? <ValueTag value={heartLabel(setting.heartCap)} /> : (
           <Slider
             value={setting.heartCap}
