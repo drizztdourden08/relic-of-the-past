@@ -1,4 +1,6 @@
 /* @layer renderer-hud @kind types */
+import type { HudWorldView } from '../HudWorldMap';
+
 interface MapPiece {
   key: string;
   x: number;
@@ -28,7 +30,7 @@ interface HudMapView {
   camera?: MapCamera;
 }
 
-interface HudMapContent { around: HudMapView | null; floor: HudMapView | null }
+interface HudMapContent { around: HudMapView | null; floor: HudMapView | null; world?: HudWorldView | null }
 
 interface MapLook {
   high: string;
