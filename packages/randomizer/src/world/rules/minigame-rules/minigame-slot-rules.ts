@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { MINIGAME_PLACES } from '../../minigames/places';
-import type { MinigamePlaces } from '../../minigames/places';
+import type { MinigamePlaces } from '../../minigames/places/minigame-places.type';
 import type { LocationKey } from '../../location-key';
 import type { Rule, World } from '../../world.type';
 import { always, helperRule } from '../combinators';
@@ -16,7 +16,6 @@ const ruleOfGame = (world: World, { id, locations }: MinigamePlaces): Rule => {
   return ruleOfPrize(world, locations[0]);
 };
 
-/** Gives each added place the rule of its game, before the bunny rules and the prices join it. */
 const registerMinigameSlots = (world: World): void => {
   for (const game of MINIGAME_PLACES) {
     const rule = ruleOfGame(world, game);

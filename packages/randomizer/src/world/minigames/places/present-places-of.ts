@@ -12,7 +12,6 @@ const itemCountOf = (game: MinigameId, locations: readonly LocationKey[], { list
   return lists[game]?.win.items ?? originalCount(locations);
 };
 
-/** The places for items the settings leave in the world. */
 const presentPlacesOf = (settings: MinigameSettings): readonly LocationKey[] =>
   MINIGAME_PLACES.flatMap(({ id, locations }) => locations.slice(0, itemCountOf(id, locations, settings)));
 

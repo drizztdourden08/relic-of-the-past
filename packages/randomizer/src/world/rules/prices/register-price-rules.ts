@@ -12,8 +12,7 @@ import type { LocationKey } from '../../location-key.type';
 import type { World, Rule } from '../../world.type';
 
 const registerPriceRules = (world: World): void => {
-  for (const { kind, target, price } of PRICED_ENTRIES) {
-    if (MINIGAME_PLACE_BY_LOCATION.has(target)) continue;
+  for (const { kind, target, price } of PRICED_ENTRIES.filter((entry) => !MINIGAME_PLACE_BY_LOCATION.has(entry.target))) {
     const registry: Map<string, Rule> = kind === 'exit' ? world.rules : world.locationRules;
     const existing = registry.get(target);
     if (existing === undefined) {

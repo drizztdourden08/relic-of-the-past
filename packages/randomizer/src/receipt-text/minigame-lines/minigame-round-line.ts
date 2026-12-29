@@ -5,20 +5,16 @@ import { primary } from '../highlight-markup/primary';
 import { demandLabelOf } from '../pond-demand-lines/demand-label-of';
 import { drawableLines, fillText, pluralText } from '../receipt-voice';
 import type { ReceiptVoice } from '../receipt-voice';
+import { OFFER_TEXT } from './minigame-round-line.constants';
 import { MINIGAME_TEXTS } from './minigame-texts.constants';
 import type { MinigameRound } from './minigame-round.type';
 import type { MinigameTexts } from './minigame-texts.type';
-
-const OFFER_TEXT: Readonly<Partial<Record<MinigameRound['game'], 'digging' | 'archery' | 'ball' | 'pots'>>> = {
-  digging: 'digging', archery: 'archery', 'grove-ball': 'ball', 'grove-pots': 'pots',
-};
 
 const priceTextOf = (price: ShopPrice, { cost, show, free }: MinigameTexts, voice: ReceiptVoice): string => {
   if (price.currency !== 'item' && price.amount === 0) return free;
   return fillText(price.currency === 'item' ? show : cost, { want: primary(demandLabelOf(price, voice)) });
 };
 
-/** The question a host asks before a round: what the player gets, and what it costs. */
 const minigameRoundLine = ({ game, chests, seconds, shots }: MinigameRound, price: ShopPrice, voice: ReceiptVoice): ReceiptLine => {
   const texts = MINIGAME_TEXTS[voice.language];
   const offer = texts[OFFER_TEXT[game] ?? 'chest'];

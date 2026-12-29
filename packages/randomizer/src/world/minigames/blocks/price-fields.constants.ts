@@ -3,7 +3,8 @@ import { itemNameText } from '../../display-names/item-name-text';
 import { ITEM } from '../../item-ids';
 import type { FieldValues, SettingChoice } from '../../setting-pattern';
 import type { PriceFields } from './block-fields.type';
-import { blockChoice, blockText } from './block-text';
+import { blockChoice } from './block-choice';
+import { blockText } from './block-text';
 
 const BOTTLES: readonly SettingChoice[] = [
   blockChoice('bottle', 'fairy'),

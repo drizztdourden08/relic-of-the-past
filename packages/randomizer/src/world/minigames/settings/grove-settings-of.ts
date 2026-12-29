@@ -5,17 +5,10 @@ import { GROVE_POTS_BLOCK, POTS_PLACE } from '../../grove/blocks/grove-pots-bloc
 import type { GroveOpens } from '../../grove/grove.type';
 import type { OptionValues } from '../../options.type';
 import { settingOfPlace, settingOfValues } from '../../setting-pattern';
-import type { PriceSetting } from '../minigame.type';
+import type { GroveGameSetting } from './grove-game-setting.type';
 import { listGameOf } from './list-game-of';
-import type { GroveGameId, ListGameSettings } from './minigame-settings.type';
+import type { GroveGameId } from './minigame-settings.type';
 import { priceSettingOf } from './price-setting-of';
-
-interface GroveGameSetting {
-  id: GroveGameId;
-  opens: GroveOpens;
-  list: ListGameSettings | undefined;
-  price: PriceSetting | undefined;
-}
 
 const groveSettingsOf = (options: OptionValues): readonly GroveGameSetting[] => {
   const games: readonly (readonly [GroveGameId, GrovePlaceValues])[] = [

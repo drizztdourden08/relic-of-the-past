@@ -3,8 +3,7 @@ import { columnRowOf } from '../column-row-of';
 import { CELL_ROWS } from '../maze-place.constants';
 import { HEDGE_TILES, STUMP } from '../maze-tiles.constants';
 import type { TileMap } from '../maze.type';
-
-const LAST_COLUMN = 16;
+import { LAST_COLUMN } from './put-stump.constants';
 
 const putStump = (map: TileMap, walls: ReadonlySet<number>, cell: number): boolean => {
   const { column, row } = columnRowOf(cell);

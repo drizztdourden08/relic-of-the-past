@@ -1,18 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import type { MinigameItemArm } from '@rotp/game-core';
-import type { LocationKey } from '../../world/location-key';
 import { presentPlacesOf } from '../../world/minigames/places';
 import type { MinigameSettings } from '../../world/minigames/settings';
 import { minigameItemKeysOf } from '../minigame-item-keys';
 import type { PhysicalPlan } from '../physical-plan.type';
+import type { MinigameItemContext } from './minigame-session.type';
 import { HEART_PIECE } from './minigame-session.constants';
 
-interface MinigameItemContext {
-  messageIdOf: (location: LocationKey) => number;
-  fireIdOf: (location: LocationKey) => number;
-}
-
-/** Every item a game can hand over. A place the seed leaves alone holds its heart piece. */
 const minigameItemArmsOf = (settings: MinigameSettings, { entries }: PhysicalPlan, { messageIdOf, fireIdOf }: MinigameItemContext): MinigameItemArm[] => {
   const keys = minigameItemKeysOf(settings);
   const byLocation = new Map(entries.map((entry) => [entry.location, entry]));
@@ -26,4 +20,3 @@ const minigameItemArmsOf = (settings: MinigameSettings, { entries }: PhysicalPla
 };
 
 export { minigameItemArmsOf };
-export type { MinigameItemContext };

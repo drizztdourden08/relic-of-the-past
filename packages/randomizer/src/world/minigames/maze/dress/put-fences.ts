@@ -1,11 +1,10 @@
 /* @layer shared-game @kind logic */
 import { SLOPE_NODES } from '../maze-place.constants';
-import { DOUBLE_POST, FENCE } from '../maze-tiles.constants';
+import { DOUBLE_POST } from '../maze-tiles.constants';
 import type { TileMap } from '../maze.type';
 import { tileAt } from '../tile-at';
 import { fencePiece } from './fence-piece';
-
-const HALF_PIECES: ReadonlySet<number | undefined> = new Set<number | undefined>([FENCE.post, FENCE.down]);
+import { HALF_PIECES } from './put-fences.constants';
 
 const putFences = (map: TileMap, walls: ReadonlySet<number>): void => {
   for (const tile of walls) map.set(tile, fencePiece(walls, tile));

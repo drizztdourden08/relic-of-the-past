@@ -1,7 +1,7 @@
 /* @layer shared-game @kind types */
 import type { GroveOpens } from '../../grove/grove.type';
 import type { SettingShares } from '../../setting-pattern';
-import type { ArcheryGoal } from '../archery/archery-goal-of';
+import type { ArcheryGoal } from '../archery/archery-goal.type';
 import type { MazeSettings } from '../maze';
 import type { MinigameId, PriceSetting, WinSetting } from '../minigame.type';
 
@@ -25,7 +25,6 @@ interface ArcherySettings {
   pays: readonly number[];
 }
 
-/** What the player set, without the games that stay as they are. */
 interface MinigameSettings {
   lists: Readonly<Partial<Record<ListGameId, ListGameSettings>>>;
   prices: Readonly<Partial<Record<MinigameId, PriceSetting>>>;

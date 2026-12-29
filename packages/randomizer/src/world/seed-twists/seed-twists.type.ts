@@ -6,7 +6,6 @@ interface SeedTwists {
   fluteDigSpot?: number;
   fourSwordPalace?: boolean;
   groveGames?: GroveGames;
-  /** Only when the seed changes one of the minigames. */
   minigames?: MinigameSettings;
   hideMedallionSigns?: boolean;
 }

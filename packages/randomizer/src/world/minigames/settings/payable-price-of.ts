@@ -9,10 +9,6 @@ import type { NumberRange, PriceKind, PriceSetting } from '../minigame.type';
 
 const under = ([from, to]: NumberRange, ceiling: number): NumberRange => [Math.min(from, ceiling), Math.min(to, ceiling)];
 
-/**
- * The price as the player set it, kept to what a seed with these options lets anyone carry and buy. Hearts stop
- * at half of them: a price of nearly all hearts could need one that lies in the same game.
- */
 const payablePriceOf = (setting: PriceSetting, values: OptionValues): PriceSetting => {
   const top = priceCeilingsOf(shopPricePlanOf(values), parseCapacityProfile(values).profile);
   const blocked = new Set<PriceKind>(blockedCurrenciesOfValues(values));

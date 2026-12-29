@@ -1,5 +1,4 @@
 /* @layer shared-game @kind constants */
-/** What the core reads as a result (core/game-hooks/minigames/minigame_lists.h): a receive id, or one of these. */
 const RESULT = { item: 0x80, bee: 0xfe, nothing: 0xff } as const;
 
 const PRIZE_RESULT = {

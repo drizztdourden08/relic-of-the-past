@@ -1,19 +1,16 @@
 /* @layer shared-game @kind constants */
 import { GROUND } from '../maze-tiles.constants';
+import type { Clearing, TileRun } from './field-tiles.type';
 
 const FOOT_TILES = [0xfff0, 0xfff1] as const;
 
 const SAND = 0xc6;
 const CLIFF_SIDE = 0x16a;
 
-type Clearing = readonly [fromColumn: number, toColumn: number, fromRow: number, toRow: number];
-
 const CLEARINGS: readonly Clearing[] = [
   [8, 31, 0, 17], [7, 7, 16, 16], [6, 7, 17, 17], [5, 24, 18, 18], [4, 24, 19, 19], [3, 24, 20, 20], [2, 24, 21, 21], [3, 24, 22, 22],
   [4, 24, 23, 23], [5, 22, 24, 24], [6, 24, 25, 25], [7, 23, 26, 26], [8, 22, 27, 27], [20, 21, 28, 28], [21, 21, 29, 29],
 ];
-
-type TileRun = readonly [column: number, row: number, tiles: readonly number[]];
 
 const many = (count: number, tile: number): number[] => Array<number>(count).fill(tile);
 

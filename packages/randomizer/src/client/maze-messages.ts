@@ -8,7 +8,6 @@ import type { PlanHintLine } from './hint-messages.type';
 import { itemTextAt } from './item-text-at';
 import type { ReceiptTextSources } from './receipt-plan-messages.type';
 
-/** The woman at the start names the time and the prize. The original line has the original time in it. */
 const appendMazeLines = (
   { seed, minigames, locations }: Placement, lines: ReceiptLine[], { voice = ENGLISH_VOICE, shownPlayerOf, foreignItemOf }: ReceiptTextSources,
 ): PlanHintLine[] => {

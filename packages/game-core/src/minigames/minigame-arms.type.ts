@@ -1,9 +1,7 @@
 /* @layer bridge-wasm @kind types */
 interface MinigameListArm {
   game: number;
-  /** One byte for each result. */
   results: readonly number[];
-  /** How many of the last ones repeat after the end. */
   tail: number;
   chests: number;
   seconds: number;

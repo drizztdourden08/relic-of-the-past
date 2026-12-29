@@ -1,5 +1,5 @@
 /* @layer shared-game @kind constants */
-import { blockChoice } from '../../minigames/blocks/block-text';
+import { blockChoice } from '../../minigames/blocks/block-choice';
 import { LIST_FIELDS } from '../../minigames/blocks/list-fields.constants';
 import type { FieldValues, SettingShares } from '../../setting-pattern';
 import type { GrovePrizeFields } from './grove-fields.type';

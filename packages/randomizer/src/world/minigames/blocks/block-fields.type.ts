@@ -57,5 +57,5 @@ type MazeRaceSetting = ValuesOfFields<MazeFields>;
 
 export type {
   ArcheryFields, ArcherySetting, ChestFields, ChestSetting, DiggingFields, DiggingSetting, ListFields, ListValues, MazeFields,
-  MazeRaceSetting, PayFields, PriceFields, PriceValues,
+  MazeRaceSetting, PriceFields, PriceValues,
 };
