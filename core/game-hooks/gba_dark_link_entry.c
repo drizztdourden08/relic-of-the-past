@@ -1,6 +1,8 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_dark_link_internal.h"
 
+#include "gba_boss.h"
+
 #include "src/misc.h"
 #include "src/sprite_main.h"
 
@@ -53,6 +55,7 @@ void GbaDarkLink_Arrive(int k, uint8 timer) {
   sprite_z_subpos[k] = 0;
   sprite_z_vel[k] = 0;
   GbaDarkLink_Halt(k);
+  GbaBoss_StartMusic();
 }
 
 // 0x08113108.

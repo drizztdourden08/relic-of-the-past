@@ -3235,6 +3235,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.clear-old-room-enemies': Record<never, never>;
     'data-manager:settings-sections.label.hud-count-layout': Record<never, never>;
     'data-manager:settings-sections.label.hud-countdown-style': Record<never, never>;
+    'data-manager:settings-sections.label.map-memory': Record<never, never>;
     'data-manager:settings-sections.label.hud-streamer-mode': Record<never, never>;
     'data-manager:settings-sections.label.hud-heart-mode': Record<never, never>;
     'data-manager:settings-sections.label.hud-magic-mode': Record<never, never>;
@@ -3605,6 +3606,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.coloredRupees.message': Record<never, never>;
     'features:feature.itemSheen.label': Record<never, never>;
     'features:feature.itemSheen.message': Record<never, never>;
+    'features:feature.mapMemory.label': Record<never, never>;
+    'features:feature.mapMemory.message': Record<never, never>;
     'features:feature.showMaxItemsInYellow.label': Record<never, never>;
     'features:feature.showMaxItemsInYellow.message': Record<never, never>;
     'features:feature.autoSkipDialog.label': Record<never, never>;
@@ -7651,6 +7654,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:notice.item-sent': { item: string | number; player: string | number };
     'randomizer-rotp:notice.own-check': { item: string | number };
     'randomizer-rotp:notice.other-found': { player: string | number; item: string | number };
+    'randomizer-rotp:notice.partner-found': { player: string | number; item: string | number };
     'randomizer-rotp:notice.other-sent': { player: string | number; item: string | number; other: string | number };
     'randomizer-rotp:notice.joined-playing': { player: string | number; game: string | number };
     'randomizer-rotp:notice.joined': { player: string | number };
@@ -7664,6 +7668,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:notice.hidden.item-received': { item: string | number };
     'randomizer-rotp:notice.hidden.item-sent': { item: string | number };
     'randomizer-rotp:notice.hidden.other-found': { item: string | number };
+    'randomizer-rotp:notice.hidden.partner-found': { item: string | number };
     'randomizer-rotp:notice.hidden.other-sent': { item: string | number };
     'randomizer-rotp:notice.hidden.joined-playing': { game: string | number };
     'randomizer-rotp:notice.hidden.joined': Record<never, never>;
@@ -10525,6 +10530,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.hudMagicMode': Record<never, never>;
     'search-words:setting.hudCountLayout': Record<never, never>;
     'search-words:setting.hudCountdownStyle': Record<never, never>;
+    'search-words:setting.mapMemory': Record<never, never>;
     'search-words:setting.dialogBox': Record<never, never>;
     'search-words:setting.dialogBoxFit': Record<never, never>;
     'search-words:setting.dialogButtonPrompts': Record<never, never>;
@@ -11004,6 +11010,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:hud-count-layout.description': Record<never, never>;
     'settings-hud:hud-countdown-style.label': Record<never, never>;
     'settings-hud:hud-countdown-style.description': Record<never, never>;
+    'settings-hud:map-memory.label': Record<never, never>;
+    'settings-hud:map-memory.description': Record<never, never>;
     'settings-hud:hud-streamer-mode.label': Record<never, never>;
     'settings-hud:hud-streamer-mode.description': Record<never, never>;
     'settings-hud:section.hud-dialog.title': Record<never, never>;

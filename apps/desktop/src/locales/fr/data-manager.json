@@ -236,6 +236,7 @@
   "settings-sections.label.clear-old-room-enemies": "Effacer les ennemis entre les salles",
   "settings-sections.label.hud-count-layout": "Disposition des compteurs",
   "settings-sections.label.hud-countdown-style": "Style du compte à rebours",
+  "settings-sections.label.map-memory": "Mémoire de la carte",
   "settings-sections.label.hud-streamer-mode": "Mode streamer",
   "settings-sections.label.hud-heart-mode": "Cœurs",
   "settings-sections.label.hud-magic-mode": "Jauge de magie",

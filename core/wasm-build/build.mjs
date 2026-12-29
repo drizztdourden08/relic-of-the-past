@@ -41,7 +41,7 @@ const hookSrcs = [
   'prize_grants', 'prize_probes', 'boss_receipt_gate', 'boss_exit_gate', 'prize_presentation', 'crystal_scene', 'map_prize_marks', 'fairy_proximity',
   'dungeon_item_grants', 'dungeon_item_probes', 'two_lock_doors', 'sprite_replace_probe',
   'player_sprite', 'player_sprite_map', 'transition_events', 'state_queries_combat', 'state_queries_oam',
-  'state_queries_pose', 'zspr', 'other_players', 'other_players_pose', 'other_players_block', 'other_players_sheets', 'other_players_palette', 'other_players_line',
+  'state_queries_pose', 'zspr', 'other_players', 'other_players_pose', 'other_players_block', 'other_players_sheets', 'other_players_palette', 'other_players_line', 'shared_progress', 'shared_progress_values', 'shared_progress_room', 'shared_progress_draw', 'shared_progress_area', 'shared_progress_pickups',
   'item_power', 'swordless_paths', 'story_events', 'story_probes', 'story_barrier', 'story_status', 'events/event_ledger', 'events/event_watch', 'events/event_receipts', 'retro_bow', 'retro_drops', 'retro_shelf', 'retro_quiver_icon', 'archery_host',
   'dark_room_lights', 'file_name_prefill', 'language_screens', 'language_screens_assets', 'language_screens_hud_tiles', 'language_screens_hud_extra', 'language_screens_font', 'language_screens_latin', 'language_screens_copy',
   'language_ja_mode', 'language_ja_naming', 'name_grid_input', 'language_ja_file_draw', 'language_ja_player_name', 'select_layout', 'ja_graphics', 'ja_graphics_title', 'select_us_ja_labels', 'select_us_ja_stripes', 'select_us_ja_frame', 'select_us_ja_name_grid', 'select_us_ja_name_header', 'select_us_ja_naming', 'select_screen_gfx',
@@ -49,6 +49,7 @@ const hookSrcs = [
   'view_gates', 'attract_view', 'spotlight_growth', 'attract_sprites', 'iris_wide', 'hide_space_beyond_walls', 'fixed_picture_edges',
   'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry', 'mirror_wave_view', 'world_range_rows', 'entrance_fade_view', 'world_map_view', 'south_rows', 'scroll_both_areas',
   'wallmaster_gate', 'walk_speed', 'turn_dash_end', 'bunny_receipt', 'flute_dig_spot', 'minigames/maze_field', 'minigames/maze_race', 'minigames/minigame_lists', 'minigames/minigame_prices', 'minigames/demand_payment', 'minigames/chest_games', 'minigames/digging_list', 'minigames/archery_goals', 'room_sprite_clear', 'telepathic_hints',
+  'open_world', 'open_world_doors', 'open_world_floors', 'open_world_sprites', 'open_world_harm', 'open_world_flute',
   'cut_soldier_helmet', 'cut_duck_wing', 'cut_cannon_trooper', 'cut_eastern_symbol', 'cut_bully_friend',
   'cut_quarter_magic', 'cut_text_load', 'cut_wanted_sign', 'cut_hylian_glyphs', 'cut_skull_statue',
   'cheat_lighting', 'cheat_wallet', 'cheat_unblock', 'cheat_check_mark', 'cheat_inventory', 'gift_keep_tier', 'cheat_capacity', 'dev_frame_dump',
@@ -60,8 +61,8 @@ const hookSrcs = [
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
   'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
   'gba_baked_layers', 'gba_fixture_palettes', 'gba_water_blend', 'gba_water_scroll', 'gba_open_sides',
-  'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_dark_mask_room', 'gba_room_objects', 'gba_vertical_door',
-  'gba_boss', 'gba_boss_helmasaur', 'gba_boss_helmasaur_eye', 'gba_boss_mothula', 'gba_boss_mothula_circle', 'gba_boss_mothula_bees', 'gba_boss_mothula_draw',
+  'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_dark_mask_room', 'gba_room_objects', 'gba_vertical_door', 'gba_room_fade',
+  'gba_boss', 'gba_boss_music', 'gba_boss_helmasaur', 'gba_boss_helmasaur_eye', 'gba_boss_mothula', 'gba_boss_mothula_circle', 'gba_boss_mothula_bees', 'gba_boss_mothula_draw',
   'gba_boss_arrghus', 'gba_boss_arrghus_swim', 'gba_boss_arrghi', 'gba_boss_blind', 'gba_boss_blind_intro', 'gba_boss_blind_rounds', 'gba_boss_blind_head',
   'gba_person', 'gba_quest_rooms', 'gba_lumberjack', 'gba_lumberjack_record', 'gba_riddle_catch', 'gba_quest_receipt', 'gba_hurricane_spin', 'gba_hurricane_move', 'gba_carvings', 'gba_basket_panel',
   'gba_hosted_sprites', 'gba_like_like', 'gba_sound_ids', 'gba_room_sprite_palettes', 'gba_room_overlords',
@@ -73,7 +74,7 @@ const hookSrcs = [
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own',
-  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock',
+  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_live_pits',
 ].map((f) => h(`${f}.c`));
 
 const emMain = [
