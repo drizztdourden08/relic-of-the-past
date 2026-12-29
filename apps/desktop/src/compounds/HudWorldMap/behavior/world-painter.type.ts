@@ -13,6 +13,8 @@ interface MarkBoard { width: number; height: number; sight: WorldMapSight; size:
 
 interface MarkBrush { size: number; now: number; pictureOf?: WorldMarkPictures }
 
+interface GlowBrush { size: number; now: number; isStill: boolean }
+
 interface PointBrush { left: number; top: number; size: number }
 
-export type { MarkBoard, MarkBrush, PointBrush, WorldSurfaces };
+export type { GlowBrush, MarkBoard, MarkBrush, PointBrush, WorldSurfaces };
