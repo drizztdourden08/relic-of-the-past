@@ -1339,7 +1339,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_SuperBombClearFollowerOnExplode | kFeatures2_SuperBombPaletteOnFrameZero |
   kFeatures2_FixPortalMusicRestart | kFeatures2_IcePortalRevealChime |
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
-  kFeatures2_FixBunnyPaletteAfterMap |
+  kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
   kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens,
 

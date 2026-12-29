@@ -211,6 +211,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Herstelt dat je uit het opslagmenu bent buitengesloten als je sterft vlak na het uitspreken van een medaillon.",
   "feature.fixBunnyPaletteAfterMap.label": "Konijnkleuren na de kaart",
   "feature.fixBunnyPaletteAfterMap.message": "Herstel dat het konijn de tuniekkleuren van Link houdt nadat het kaartscherm in de Donkere Wereld sluit.",
+  "feature.mountainGraphics.label": "Beelden van de Dodenberg",
+  "feature.mountainGraphics.message": "De Dodenberg houdt zijn eigen beelden als je erheen vliegt terwijl het nog regent, of als je te voet over de rand loopt.",
   "controls.function.saveState": "Savestate {slot} opslaan",
   "controls.function.loadState": "Savestate {slot} laden",
   "controls.function.pause": "Pauze",
