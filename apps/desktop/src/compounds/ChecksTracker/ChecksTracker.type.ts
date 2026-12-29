@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, PlaceCount, RunContext, SharedPlaceKey } from '@rotp/game-data';
+import type { TrackerPath } from './tracker-path.type';
 
 type ViewMode = 'compact' | 'detailed' | 'visual';
 
@@ -16,21 +17,6 @@ interface TrackerPanels {
   groupConfig: boolean;
   tags: boolean;
 }
-
-interface PathPriceProps {
-  path?: TrackerPath;
-  checkId: string;
-}
-
-interface TrackerPath {
-  prices: Readonly<Record<string, number>>;
-  target: string | null;
-  onAsk: (checkId: string, isOpen: boolean) => void;
-}
-
-type PathPress = Pick<HTMLAttributes<HTMLElement>, 'role' | 'tabIndex' | 'aria-pressed' | 'onClick' | 'onKeyDown'> & {
-  'data-path'?: 'shown' | 'offered';
-};
 
 interface ChecksTrackerProps {
   path?: TrackerPath;
@@ -236,7 +222,7 @@ interface TrackerSummaryProps {
 
 export type {
   CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
-  FilterSearchProps, GatheredChecks, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PathPress, PathPriceProps,
+  FilterSearchProps, GatheredChecks, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps,
   PlaceCardProps, PlaceCountPillProps, PlaceNameProps, PlaceRowProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
-  TrackerLogicTogglesProps, TrackerPanels, TrackerPath, TrackerShape, TrackerSummaryProps, ViewMode,
+  TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, ViewMode,
 };
