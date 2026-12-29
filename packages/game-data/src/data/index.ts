@@ -80,3 +80,12 @@ export type { GlyphSpan, PictureGlyphSprite } from './sprite-manifest/picture-gl
 export { directionOf, isReachable, toScreenIdOf, toScreenIdOrNone } from './connections/derive';
 export { pairLinksScreens } from './connections/pair-join';
 export { pendingPartnerId, pendingPartnerScreenId } from './connections/pending-partner';
+export {
+  DUNGEON_MAP_KEYS, MAP_FLOOR_ROOMS, MAP_SCREEN_CELLS, dungeonMapKeyOf, loadDungeonMap, loadInteriorMaps,
+  loadWorldMap, mapSignAt, worldMapKeyOf,
+} from './maps';
+export type {
+  DungeonMap, DungeonMapKey, DungeonMapRoom, HiddenKind, InteriorMapRoom, InteriorMaps, MapCell, MapChest,
+  MapDoor, MapDoorKind, MapEntrance, MapHidden, MapHole, MapRoom, MapRows, MapRun, MapSide, MapSign, MapStairs,
+  OutdoorEntrance, OutdoorMapScreen, RevealRule, SeenKind, WorldMap, WorldMapKey,
+} from './maps';
