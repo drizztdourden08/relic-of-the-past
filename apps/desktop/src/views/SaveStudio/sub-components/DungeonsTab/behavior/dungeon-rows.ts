@@ -3,6 +3,7 @@ import { all, getCheck } from '@rotp/game-data';
 import type { CheckId, DungeonRecord } from '@rotp/game-data';
 import { dungeonChecks, dungeonWorld, isCountedCheck, prizeFieldOf } from '@rotp/navigation';
 import { placeName } from '@app/game/record-text';
+import { FOUR_SWORD_DUNGEON } from '@app/stores/game-ui-store';
 import type { DungeonRowModel } from '../DungeonsTab.type';
 
 const rowOf = (dungeon: DungeonRecord, completed: ReadonlySet<CheckId>): DungeonRowModel => {
@@ -20,6 +21,8 @@ const rowOf = (dungeon: DungeonRecord, completed: ReadonlySet<CheckId>): Dungeon
   };
 };
 
-const dungeonRows = (completed: ReadonlySet<CheckId>): DungeonRowModel[] => all('dungeon').map((dungeon) => rowOf(dungeon, completed));
+const dungeonRows = (completed: ReadonlySet<CheckId>, hasPalace: boolean): DungeonRowModel[] => all('dungeon')
+  .map((dungeon) => rowOf(dungeon, completed))
+  .filter(({ dungeon, checksDone }) => dungeon.id !== FOUR_SWORD_DUNGEON || hasPalace || checksDone > 0);
 
 export { dungeonRows };

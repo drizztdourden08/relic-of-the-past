@@ -1,0 +1,9 @@
+/* @layer shared-asset-extraction @kind barrel */
+export { chamberCamera } from './chamber-camera';
+export { chamberChests } from './chamber-chests';
+export { chamberObjectList } from './chamber-object-list';
+export { chamberObjectStream } from './chamber-object-stream';
+export { chamberOf } from './chamber-of';
+export { chamberTorches } from './chamber-torches';
+export { fromChamber } from './from-chamber';
+export { withSideChambers } from './with-side-chambers';

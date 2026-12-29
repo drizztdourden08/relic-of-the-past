@@ -18,6 +18,7 @@ const EXPECTED: ReadonlyArray<readonly [number, string]> = [
   [0x16, 'thieves-town'],
   [0x18, 'turtle-rock'],
   [0x1A, 'ganons-tower'],
+  [0x1C, 'four-sword-palace'],
 ];
 
 const hex = (n: number): string => `0x${n.toString(16).toUpperCase().padStart(2, '0')}`;
@@ -29,7 +30,7 @@ describeDataset('palace index -> dungeon record', () => {
     });
   }
 
-  it('covers exactly the 14 dungeon palace values and nothing else', { tags: ['critical'] }, () => {
+  it('covers exactly the 15 dungeon palace values and nothing else', { tags: ['critical'] }, () => {
     const resolvable = Array.from({ length: 0x100 }, (_, i) => i)
       .filter(i => dungeonForPalaceIndex(i) !== undefined);
     expect(resolvable).toEqual(EXPECTED.map(([palace]) => palace));

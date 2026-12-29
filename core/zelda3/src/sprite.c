@@ -3579,7 +3579,7 @@ void Garnish0A_CannonSmoke(int k) {  // 89b3ee
   if (Garnish_ReturnIfPrepFails(k, &pt))
     return;
   int j = garnish_sprite[k];
-  Garnish_SetOam(GetOamCurPtr(), pt.x, pt.y, kGarnish_CannonPoof_Char[garnish_countdown[k] >> 3], kGarnish_CannonPoof_Flags[j] | 4, 2);
+  Garnish_SetOam(GetOamCurPtr(), pt.x, pt.y, kGarnish_CannonPoof_Char[garnish_countdown[k] >> 3], GbaAlttp_FixtureEffectOamFlags(kGarnish_CannonPoof_Flags[j] | 4), 2);
 }
 
 void Garnish09_LightningTrail(int k) {  // 89b429
