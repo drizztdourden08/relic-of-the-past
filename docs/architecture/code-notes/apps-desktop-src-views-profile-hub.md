@@ -264,6 +264,14 @@ Resolves once the core can take a command, booting it first if nothing is on its
 
 The Home tab's data fetchers (quick slots, normal saves, auto saves) each return null on error, so the caller keeps its previous state.
 
+## apps/desktop/src/views/ProfileHub/sub-components/home-tab/hero/hero-art-src.ts
+
+Hero art lives in `apps/desktop/assets/home-hero/` as `hero-art-<mode>.png`: a 128 pixel square piece of pixel art on a transparent ground, drawn at twice its pixels so it stays pixel art. A mode without its piece shows the backdrop alone.
+
+## apps/desktop/src/views/ProfileHub/sub-components/home-tab/hero/HeroProgress.tsx
+
+One row per save file holding a game, with a segmented bar in the Checks widget's palette (green taken, yellow available now, grey left), the percent done and the raw counts. A file shows as slot plus one, under the name typed on the file select screen when there is one. The rows share one grid, so every bar, percent and count lines up.
+
 ## apps/desktop/src/views/ProfileHub/sub-components/home-tab/home-tab.constants.ts
 
 - `BOOT_WAIT_MS` is the ceiling on waiting out a boot. It is long because a first run extracts assets before the core starts.

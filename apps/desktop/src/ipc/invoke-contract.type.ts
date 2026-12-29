@@ -12,10 +12,12 @@ import type { DevToolsInvokeContract } from './invoke/dev-tools-invoke-contract.
 import type { ScreenEditorInvokeContract } from './invoke/screen-editor-invoke-contract.type';
 import type { BxelInvokeContract } from './bxel-contract.type';
 import type { BuildCodeInvokeContract } from './build-code-contract.type';
+import type { RaceKeysInvokeContract } from './race-keys-contract.type';
 
 interface InvokeContract extends
   DevToolsInvokeContract, ScreenEditorInvokeContract, MsuInvokeContract,
   FfmpegInvokeContract, SanctuaryInvokeContract, HubInvokeContract, StoreInvokeContract, LanInvokeContract,
-  DocumentsInvokeContract, StreamViewsInvokeContract, BxelInvokeContract, PlayViewInvokeContract, BuildCodeInvokeContract {}
+  DocumentsInvokeContract, StreamViewsInvokeContract, BxelInvokeContract, PlayViewInvokeContract, BuildCodeInvokeContract,
+  RaceKeysInvokeContract {}
 
 export type { InvokeContract };

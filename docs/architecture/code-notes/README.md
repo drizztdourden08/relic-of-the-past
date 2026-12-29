@@ -10,7 +10,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | Page | Notes |
 |---|---|
 | [packages/asset-extraction](packages-asset-extraction.md) | 126 |
-| [packages/build-code](packages-build-code.md) | 17 |
+| [packages/build-code](packages-build-code.md) | 5 |
 | [packages/design](packages-design.md) | 101 |
 | [packages/features](packages-features.md) | 26 |
 | [packages/game-core](packages-game-core.md) | 91 |
@@ -27,6 +27,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [packages/play-modes](packages-play-modes.md) | 6 |
 | [packages/randomizer](packages-randomizer.md) | 405 |
 | [packages/roms](packages-roms.md) | 7 |
+| [packages/race-lobby](packages-race-lobby.md) | 5 |
 | [packages/run-record](packages-run-record.md) | 5 |
 
 ## Desktop app

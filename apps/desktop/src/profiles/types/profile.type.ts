@@ -1,6 +1,8 @@
 /* @layer shared-types @kind types */
 import type { RandomizerProfileConfig } from '@drizztdourden08/brock-randomizer';
 import type { GameSettings } from '@rotp/features';
+import type { RaceRoomForm } from '@rotp/randomizer';
+import type { LobbyChoices } from '@rotp/race-lobby';
 import type { RaceSetup } from '@rotp/run-record';
 import '@app/randomizer/rotp-randomizer/rotp-randomizer-augment.type';
 
@@ -19,6 +21,21 @@ interface Profile {
   automation?: boolean;
   randomizer?: ProfileRandomizerConfig;
   race?: RaceSetup;
+  raceLobby?: ProfileRaceLobby;
+  raceRoom?: ProfileRaceRoom;
+}
+
+interface ProfileRaceRoom {
+  form: RaceRoomForm;
+  players: readonly string[];
+}
+
+interface ProfileRaceLobby {
+  role: 'host' | 'guest';
+  server: string;
+  code: string;
+  playerName: string;
+  choices: LobbyChoices;
 }
 
 interface CreateProfileOptions {
@@ -30,6 +47,8 @@ interface CreateProfileOptions {
   spritePacks?: string[];
   randomizer?: ProfileRandomizerConfig;
   race?: RaceSetup;
+  raceLobby?: ProfileRaceLobby;
+  raceRoom?: ProfileRaceRoom;
   initialConfig?: Partial<GameSettings>;
 }
 
@@ -59,6 +78,6 @@ interface AppState {
 }
 
 export type {
-  AppState, CreateProfileOptions, CreateProfileResult, Profile, ProfilePatch, ProfileRandomizerConfig,
+  AppState, CreateProfileOptions, CreateProfileResult, Profile, ProfilePatch, ProfileRaceLobby, ProfileRaceRoom, ProfileRandomizerConfig,
   RandomizerConnectionPatch,
 };

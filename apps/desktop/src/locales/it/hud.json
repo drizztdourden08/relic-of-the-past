@@ -271,6 +271,8 @@
   "variable.play-hours.note": "Ore intere giocate in questo salvataggio.",
   "variable.play-minutes-rest.note": "Minuti dopo l'ultima ora intera, da 0 a 59.",
   "variable.file-number.note": "Quale file di salvataggio giochi, da 1 a 3.",
+  "variable.race-place.note": "La tua posizione nella gara con altri, 0 senza gara.",
+  "variable.race-racers.note": "Quanti gareggiano con te, 0 senza gara.",
   "variable.action.note": "1 quando questo pulsante fa l'azione: sollevare, parlare, leggere, aprire.",
   "variable.slot-filled.note": "1 quando su questo pulsante c'è qualcosa che possiedi, la spada o l'azione.",
   "variable.side.note": "1 quando è su un pulsante che gira anche le pagine del menu.",

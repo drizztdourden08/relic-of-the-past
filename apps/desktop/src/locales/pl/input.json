@@ -115,5 +115,9 @@
   "controls.presetMessage": "Przypisać \"{deviceName}\" do tego profilu i zastosować jego domyślne mapowania? Nadpisze to wszystkie obecne przypisania.",
   "controls.deleteMessage": "Usunąć \"{profileName}\"? Tej operacji nie można cofnąć.",
   "controls.inputConnected": "{name} jest podłączony.",
-  "controls.inputNotConnected": "{name} nie jest podłączony."
+  "controls.inputNotConnected": "{name} nie jest podłączony.",
+  "overlay.direction.up": "Góra",
+  "overlay.direction.right": "Prawo",
+  "overlay.direction.down": "Dół",
+  "overlay.direction.left": "Lewo"
 }

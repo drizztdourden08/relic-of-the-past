@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
 import type { ProfileModeDef } from '@drizztdourden08/brock-react';
-import { MODE_BADGE_MESSAGES, MODE_BADGE_MONOGRAMS } from '@app/compounds/ModeBadge';
 import { textOf } from '@app/shell/text-bridge';
+import { MODE_BADGE_MESSAGES, MODE_BADGE_MONOGRAMS } from './mode-badge.constants';
 
 const vanillaProfileMode: ProfileModeDef = {
   id: 'vanilla',

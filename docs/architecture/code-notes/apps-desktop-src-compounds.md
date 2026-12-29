@@ -410,16 +410,6 @@ chip is flagged when its jump ran past the top of the ladder. An ordered ladder 
 sprite of the currency its value is asked in: the picture names the currency and the number the
 amount, so a demand with no amount (one item, held up and handed back) is the icon alone.
 
-## apps/desktop/src/compounds/ModeBadge/ModeBadge.tsx
-
-The badge says at a glance what kind of playthrough a profile is. The art lives in
-`apps/desktop/assets/mode-badges/` as `mode-<id>.png`: a 128 pixel transparent square (the
-source art trimmed, squared and downscaled with a quality filter), drawn smoothly at
-`--mode-badge-d`. The glob in `apps/desktop/src/compounds/ModeBadge/behavior/mode-badge-src.constants.ts` resolves to an empty map
-until a file exists, so dropping a PNG in swaps the monogram chip for the image with no code
-change. The image and the chip share the same square footprint, so nothing shifts when the art
-arrives, and the chip's per mode tint gives way to the art's own colour.
-
 ## apps/desktop/src/compounds/OptionDescription/OptionDescription.tsx
 
 A setting's words come in whichever shape the catalog wrote them: one sentence, or a list of lines
@@ -548,27 +538,6 @@ broken image glyph.
 
 When the pool cannot be built (more upgrades than the filler can absorb) the row carries the
 reason in place of the bar.
-
-## apps/desktop/src/compounds/ProfileHero/behavior/hero-art-src.ts
-
-Hero art lives in `apps/desktop/assets/home-hero/` as `hero-art-<mode>.png`: a 128 pixel square
-piece of pixel art on a transparent ground, drawn at twice its pixels so it stays pixel art. A
-mode without its piece shows the backdrop alone.
-
-## apps/desktop/src/compounds/ProfileHero/ProfileHero.tsx
-
-The Home tab hero, drawn through the shared Hero: the scene the host hands in as a full bleed
-backdrop, the mode's piece (sword, shield) beside the intro, the mode and its game controls on
-the left (Play, or Pause, Stop and Reset while a game runs), the last save on the right, and the
-facts and per file progress along the bottom. `runFacts` holds the seed, connection and session
-row and is null on an unrandomized profile.
-
-## apps/desktop/src/compounds/ProfileHero/sub-components/HeroProgress.tsx
-
-One row per save file holding a game, with a segmented bar in the Checks widget's palette (green
-taken, yellow available now, grey left), the percent done and the raw counts. A file shows as
-slot plus one, under the name typed on the file select screen when there is one. The rows share
-one grid, so every bar, percent and count lines up.
 
 ## apps/desktop/src/compounds/ProgressiveTiersBlock/behavior/progressive-cards.ts
 

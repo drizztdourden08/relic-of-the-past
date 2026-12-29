@@ -36,7 +36,7 @@ const useProfileWizard = (params: UseProfileWizardParams) => {
   const handleFinish = useCallback(async (values: ProfileWizardValues) => {
     try {
       const romLanguage = romLanguages.get(values.rom) ?? await getRomLanguage(values.rom);
-      return await createProfileFromValues(withTextLanguage(values, { romLanguage, languages }), { experimental, modules, onCreateProfile });
+      return await createProfileFromValues(withTextLanguage(values, { romLanguage, languages }), { experimental, modules, onCreateProfile, text });
     } catch (error) {
       return { success: false as const, error: text(errorText(error)) };
     }
