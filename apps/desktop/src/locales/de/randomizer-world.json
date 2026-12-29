@@ -544,5 +544,6 @@
   "block.elsewhere.preset.half": "Die Hälfte",
   "block.elsewhere.preset.half.help": "Die Hälfte der Dungeons, vom Seed gewählt.",
   "block.elsewhere.preview.all": "{share} % der Dungeons haben ihre in einer anderen Welt.",
-  "block.elsewhere.preview.kind": "{kind}: {share} % der Dungeons."
+  "block.elsewhere.preview.kind": "{kind}: {share} % der Dungeons.",
+  "block.universal-keys.big-skeleton.help": "Ein weiterer Gegenstand, irgendwo versteckt: Er öffnet jede große Tür und jede große Truhe."
 }

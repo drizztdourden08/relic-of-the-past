@@ -22,7 +22,7 @@ const UNIVERSAL_KEY_BLOCK: SettingBlock<UniversalKeyFields, UniversalKeyCommon> 
     },
     price: { kind: 'range', label: msg('randomizer-world:block.universal-keys.price'), min: 0, max: 500, step: 10, start: [100, 100] },
     big_skeleton: {
-      kind: 'switch', label: msg('randomizer-world:block.dungeon-keys.big-skeleton'), help: msg('randomizer-world:block.dungeon-keys.big-skeleton.help'),
+      kind: 'switch', label: msg('randomizer-world:block.dungeon-keys.big-skeleton'), help: msg('randomizer-world:block.universal-keys.big-skeleton.help'),
       start: false,
     },
   },

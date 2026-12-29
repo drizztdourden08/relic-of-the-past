@@ -544,5 +544,6 @@
   "block.elsewhere.preset.half": "Połowa",
   "block.elsewhere.preset.half.help": "Połowa lochów, wybiera seed.",
   "block.elsewhere.preview.all": "{share} % lochów ma swoje w innym świecie.",
-  "block.elsewhere.preview.kind": "{kind}: {share} % lochów."
+  "block.elsewhere.preview.kind": "{kind}: {share} % lochów.",
+  "block.universal-keys.big-skeleton.help": "Dodatkowy przedmiot ukryty gdziekolwiek: otwiera każde duże drzwi i każdą dużą skrzynię."
 }

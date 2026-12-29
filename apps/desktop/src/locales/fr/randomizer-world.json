@@ -544,5 +544,6 @@
   "block.elsewhere.preset.half": "La moitié",
   "block.elsewhere.preset.half.help": "La moitié des donjons, choisis par la seed.",
   "block.elsewhere.preview.all": "{share} % des donjons ont les leurs dans un autre monde.",
-  "block.elsewhere.preview.kind": "{kind} : {share} % des donjons."
+  "block.elsewhere.preview.kind": "{kind} : {share} % des donjons.",
+  "block.universal-keys.big-skeleton.help": "Un objet de plus, caché n'importe où : il ouvre toutes les grandes portes et tous les grands coffres."
 }

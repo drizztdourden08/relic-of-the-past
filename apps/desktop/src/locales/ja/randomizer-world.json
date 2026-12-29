@@ -544,5 +544,6 @@
   "block.elsewhere.preset.half": "半分",
   "block.elsewhere.preset.half.help": "シードが選んだ半分のダンジョン。",
   "block.elsewhere.preview.all": "ダンジョンの{share} %は他の世界にあります。",
-  "block.elsewhere.preview.kind": "{kind}：ダンジョンの{share} %。"
+  "block.elsewhere.preview.kind": "{kind}：ダンジョンの{share} %。",
+  "block.universal-keys.big-skeleton.help": "どこかに隠された1つのアイテムで、大きな扉と大きな宝箱をすべて開けます。"
 }

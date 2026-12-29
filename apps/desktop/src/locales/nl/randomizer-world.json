@@ -544,5 +544,6 @@
   "block.elsewhere.preset.half": "De helft",
   "block.elsewhere.preset.half.help": "De helft van de kerkers, gekozen door de seed.",
   "block.elsewhere.preview.all": "{share} % van de kerkers heeft de hunne in een andere wereld.",
-  "block.elsewhere.preview.kind": "{kind}: {share} % van de kerkers."
+  "block.elsewhere.preview.kind": "{kind}: {share} % van de kerkers.",
+  "block.universal-keys.big-skeleton.help": "Eén extra voorwerp, ergens verstopt: het opent elke grote deur en elke grote kist."
 }

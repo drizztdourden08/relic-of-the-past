@@ -544,5 +544,6 @@
   "block.elsewhere.preset.half": "Hälften",
   "block.elsewhere.preset.half.help": "Hälften av hålorna, valda av seeden.",
   "block.elsewhere.preview.all": "{share} % av hålorna har sina i en annan värld.",
-  "block.elsewhere.preview.kind": "{kind}: {share} % av hålorna."
+  "block.elsewhere.preview.kind": "{kind}: {share} % av hålorna.",
+  "block.universal-keys.big-skeleton.help": "Ett föremål till, gömt var som helst: det öppnar alla stora dörrar och stora kistor."
 }

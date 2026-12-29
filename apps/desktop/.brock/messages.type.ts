@@ -8757,6 +8757,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.elsewhere.preset.half.help': Record<never, never>;
     'randomizer-world:block.elsewhere.preview.all': { share: string | number };
     'randomizer-world:block.elsewhere.preview.kind': { kind: string | number; share: string | number };
+    'randomizer-world:block.universal-keys.big-skeleton.help': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

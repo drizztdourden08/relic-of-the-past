@@ -544,5 +544,6 @@
   "block.elsewhere.preset.half": "Metade",
   "block.elsewhere.preset.half.help": "Metade das masmorras, escolhidas pela seed.",
   "block.elsewhere.preview.all": "{share} % das masmorras têm os seus em outro mundo.",
-  "block.elsewhere.preview.kind": "{kind}: {share} % das masmorras."
+  "block.elsewhere.preview.kind": "{kind}: {share} % das masmorras.",
+  "block.universal-keys.big-skeleton.help": "Um item a mais, escondido em qualquer lugar: abre todas as portas grandes e os baús grandes."
 }
