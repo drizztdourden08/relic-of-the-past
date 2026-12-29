@@ -1339,10 +1339,10 @@ void Sprite_EE_MovableMantle(int k) {
   Sprite_NullifyHookshotDrag();
   Sprite_RepelDash();
 
-  if (follower_indicator != 1 || !GameHook_MantleRequirementSatisfied() || link_is_running || sprite_G[k] == 0x90 || sign8(link_actual_vel_x - 24))
+  if (!GameHook_MantleMoves(follower_indicator == 1) || !GameHook_MantleRequirementSatisfied() || link_is_running || sprite_G[k] == 0x90 || sign8(link_actual_vel_x - 24))
     return;
 
-  which_starting_point = 4;
+  which_starting_point = GameHook_StartAtMantle(4);
   sprite_subtype2[k]++;
 
   if (!(sprite_subtype2[k] & 1))
@@ -5752,9 +5752,9 @@ void Uncle_InPassage(int k) {  // 85df19
     Link_ReceiveItem(0, 0);
     sprite_ai_state[k]++;
     sprite_graphics[k] = 1;
-    which_starting_point = 3;
+    which_starting_point = GameHook_StartAfterPassage(3);
     sram_progress_flags |= 1;
-    sram_progress_indicator = 1;
+    sram_progress_indicator = GameHook_StageAfterPassage(1);
     break;
   }
 }

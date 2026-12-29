@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { accessibilityFailures } from '../accessibility/accessibility-check';
 import { FillError } from '@drizztdourden08/brock-randomizer/world';
+import { isStartSpot } from '../start-of-game';
 import { verifyStandardEscape } from './verify-standard';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
@@ -19,9 +20,9 @@ const verifiedLocationsOf = (fillWorld: FillWorld, sweep: PlacementSweep): Recor
   }
   if (!sweep.beaten) throw new FillError('completion', 'goal not reachable at fill end');
   const locations = Object.fromEntries(
-    [...world.locationsByKey.keys()].map((key) => [key, world.placedItems.get(key) as ItemKey]),
+    [...world.locationsByKey.keys()].filter((key) => !isStartSpot(key)).map((key) => [key, world.placedItems.get(key) as ItemKey]),
   ) as Record<LocationKey, ItemKey>;
-  const escapeProblems = verifyStandardEscape(locations, capacity, retroBow.enabled);
+  const escapeProblems = world.options.openStart === true ? [] : verifyStandardEscape(locations, capacity, retroBow.enabled);
   if (escapeProblems.length > 0) throw new FillError('standard escape', escapeProblems.join('; '));
   return locations;
 };
