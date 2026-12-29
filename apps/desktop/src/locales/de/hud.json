@@ -728,5 +728,6 @@
   "map.floor.dark": "Dunkel",
   "map.floor.water": "Wasser",
   "map.floor.hidden": "Geheim",
-  "variable.map-floors-named.note": "1, wenn die Stockwerke des Dungeons Namen statt Nummern haben."
+  "variable.map-floors-named.note": "1, wenn die Stockwerke des Dungeons Namen statt Nummern haben.",
+  "variable.boss.note": "1 für das Stockwerk mit dem Boss, sobald du den Kompass hast."
 }

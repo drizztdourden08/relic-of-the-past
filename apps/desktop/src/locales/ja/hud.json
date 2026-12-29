@@ -728,5 +728,6 @@
   "map.floor.dark": "暗闇",
   "map.floor.water": "水",
   "map.floor.hidden": "隠し",
-  "variable.map-floors-named.note": "ダンジョンの階が番号ではなく名前のとき 1。"
+  "variable.map-floors-named.note": "ダンジョンの階が番号ではなく名前のとき 1。",
+  "variable.boss.note": "コンパスを持っているとき、ボスのいる階なら 1。"
 }

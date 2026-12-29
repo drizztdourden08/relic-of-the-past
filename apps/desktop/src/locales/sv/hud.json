@@ -728,5 +728,6 @@
   "map.floor.dark": "Mörkt",
   "map.floor.water": "Vatten",
   "map.floor.hidden": "Dolt",
-  "variable.map-floors-named.note": "1 när grottans våningar har namn i stället för nummer."
+  "variable.map-floors-named.note": "1 när grottans våningar har namn i stället för nummer.",
+  "variable.boss.note": "1 för våningen med bossen, när du har kompassen."
 }

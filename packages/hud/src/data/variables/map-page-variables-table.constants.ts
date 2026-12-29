@@ -8,6 +8,7 @@ const MAP_ENTRY_VARIABLES: readonly HudVariableDef[] = [
   { name: 'map_wide', note: { key: 'hud:variable.map-wide.note' } },
   { name: 'map_tall', note: { key: 'hud:variable.map-tall.note' } },
   { name: 'here', note: { key: 'hud:variable.here.note' } },
+  { name: 'boss', note: { key: 'hud:variable.boss.note' } },
   { name: 'seen', note: { key: 'hud:variable.seen.note' } },
   { name: 'chests', note: { key: 'hud:variable.chests.note' } },
   { name: 'big_chests', note: { key: 'hud:variable.big-chests.note' } },

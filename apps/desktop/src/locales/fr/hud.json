@@ -728,5 +728,6 @@
   "map.floor.dark": "Sombre",
   "map.floor.water": "Eau",
   "map.floor.hidden": "Caché",
-  "variable.map-floors-named.note": "1 quand les étages du donjon ont un nom au lieu d'un numéro."
+  "variable.map-floors-named.note": "1 quand les étages du donjon ont un nom au lieu d'un numéro.",
+  "variable.boss.note": "1 pour l'étage du boss, dès que tu as la boussole."
 }

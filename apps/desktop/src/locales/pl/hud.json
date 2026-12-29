@@ -728,5 +728,6 @@
   "map.floor.dark": "Ciemne",
   "map.floor.water": "Woda",
   "map.floor.hidden": "Ukryte",
-  "variable.map-floors-named.note": "1, gdy piętra lochu mają nazwy zamiast numerów."
+  "variable.map-floors-named.note": "1, gdy piętra lochu mają nazwy zamiast numerów.",
+  "variable.boss.note": "1 dla piętra z bossem, gdy masz kompas."
 }
