@@ -24,7 +24,15 @@ enum {
   kChoice_Open = -2,
   kChoice_Stay = -1,
   kButton_Cancel = 0x40,
+  kWorld_Light = 1,
+  kWorld_Dark = 2,
 };
+
+// The worlds the bird may land in: 1 the light one, 2 the dark one. The game knows the light one only; an
+// option that lets him cross answers here.
+uint8 HostBird_Worlds(void) {
+  return kWorld_Light;
+}
 
 static bool g_wanted_bird;
 
@@ -42,7 +50,7 @@ bool GameHook_HostBirdMap(void) {
   if (overworld_map_state == kState_FadeOut) return Waiting();
   if (g_choice == kChoice_Open || overworld_map_state != kState_LoadMap) return false;
   some_menu_ctr = g_choice == kChoice_Stay ? kButton_Cancel : 0;
-  birdtravel_var1[0] = g_choice == kChoice_Stay ? 0 : g_choice;
+  birdtravel_var1[0] = g_choice == kChoice_Stay ? 0 : g_choice % kBirdPlaces;
   g_choice = kChoice_Open;
   INIDISP_copy = 1;
   overworld_map_state = kState_RestoreGraphics;
@@ -62,10 +70,11 @@ int WasmHostBirdAsked(void) {
   return BirdMapStands() && Waiting() ? 1 : 0;
 }
 
-// The landing place 0-7, or -1 to stay. Returns 1 when the game took it.
+// The landing place 0-7 in the light world, 8-15 in the dark one, or -1 to stay. Returns 1 when the game took it.
 EMSCRIPTEN_KEEPALIVE
 int WasmHostBirdChoose(int place) {
-  if (!BirdMapStands() || !Waiting() || place < kChoice_Stay || place >= kBirdPlaces) return 0;
+  int worlds = HostBird_Worlds() & kWorld_Dark ? 2 : 1;
+  if (!BirdMapStands() || !Waiting() || place < kChoice_Stay || place >= kBirdPlaces * worlds) return 0;
   g_choice = place;
   return 1;
 }

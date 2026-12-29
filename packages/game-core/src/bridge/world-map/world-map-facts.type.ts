@@ -20,6 +20,8 @@ interface WorldMapFacts {
   mirror: OutdoorPlace | null;
   birdComes: boolean;
   birdPlaces: readonly { x: number; y: number }[];
+  birdSides: readonly OutdoorPlace['side'][];
+  swordGoal: OutdoorPlace | null;
   marksSide: OutdoorPlace['side'];
   marks: readonly StoryMark[];
 }
