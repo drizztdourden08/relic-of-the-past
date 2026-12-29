@@ -87,12 +87,6 @@ const bundleWorldProof: WorkflowStep = {
 done`,
 };
 
-const linuxSdl3Soname: WorkflowStep = {
-  name: 'Make the Linux SDL3 runtime loadable',
-  platforms: ['linux'],
-  run: 'node tooling/ensure-linux-sdl3-soname.mjs',
-};
-
 export default defineBrockConfig({
   product: {
     id: 'relic-of-the-past',
@@ -118,7 +112,7 @@ export default defineBrockConfig({
     ],
     icons: { brand: 'rotp', wordmark: { src: './logos/wordmark.svg', rendering: 'pixelated' } },
     dataDirs: ['assets', 'roms', 'profiles', 'config', 'msu', 'languages', 'names', 'sprites', 'link-sprites', 'hud-packs', 'sprite-packs'],
-    schemes: [{ scheme: 'app-sprite', dir: 'sprites' }, { scheme: 'app-sprite-missing' }, { scheme: 'app-debug-capture', stream: true }],
+    schemes: [{ scheme: 'app-sprite', dir: 'sprites' }, { scheme: 'app-debug-capture', stream: true }],
   },
   targets: ['desktop', 'android', 'web'],
   modules: ['updater', 'secrets', 'display', 'tools', 'catalog', 'port-kit', 'input', 'mcp', 'randomizer', 'i18n'],
@@ -132,6 +126,7 @@ export default defineBrockConfig({
       ],
       worker: ['fs', 'crypto', 'path', 'js-yaml'],
     },
+    pages: ['src/stream/index.html'],
   },
   packaging: {
     fileAssociations: {
@@ -150,7 +145,6 @@ export default defineBrockConfig({
     steps: {
       ci: {
         beforeBuild: wasmCoreSteps,
-        afterBuild: [{ name: linuxSdl3Soname.name, jobs: 'review', run: linuxSdl3Soname.run }],
         beforeTest: [{ name: 'Analyze every file type', jobs: 'quality', run: 'node tooling/analyze/analyze.mjs --ci' }],
       },
       release: {
@@ -158,7 +152,7 @@ export default defineBrockConfig({
           { name: 'Check the save state format', run: 'node tooling/state-format/check-state-format.mjs' },
           { name: 'Analyze every file type', run: 'node tooling/analyze/analyze.mjs --ci' },
         ],
-        beforePackage: [...wasmCoreSteps, linuxSdl3Soname, ...releaseInputSteps, macosBuildMemory],
+        beforePackage: [...wasmCoreSteps, ...releaseInputSteps, macosBuildMemory],
         afterPackage: [publishStateFormat, shipArchipelagoBuilds, ...listOfficialBuilds],
       },
     },

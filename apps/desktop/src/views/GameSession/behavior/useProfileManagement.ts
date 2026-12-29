@@ -3,6 +3,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useProfiles, useProfilesStore } from '@drizztdourden08/brock-react';
 import type { CreateProfileOptions, CreateProfileResult } from '@app/profiles/types';
 import { runCreateProfileFlow } from './create-profile-flow';
+import { discardProfile } from './discard-profile';
 import { spriteRomOf } from '@rotp/packs';
 import { useActivateRomSprites } from '@app/hooks/useActivateRomSprites';
 import * as romsStore from '@app/storage/roms-store';
@@ -47,6 +48,7 @@ const useProfileManagement = (params: ProfileManagementParams) => {
     const result = await runCreateProfileFlow(opts);
     if (!result.success) return result;
     await refreshProfilesAndRoms();
+    if (opts.signal?.aborted) return discardProfile(result.profile);
     if (opts.randomizer?.mode === 'archipelia') return result;
     return { ...result, opened: await handleSelectProfile(result.profile) };
   }, [refreshProfilesAndRoms, handleSelectProfile]);

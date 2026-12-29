@@ -37,6 +37,7 @@ const normalizeSettings = (raw: unknown): StreamViewsSettings => {
     sound: source.sound === 'stream' ? 'stream' : 'computer',
     keepLocalSound: source.keepLocalSound !== false,
     timing: source.timing === 'fastest' ? 'fastest' : 'in-step',
+    raisePriority: source.raisePriority !== false,
     routes: routesOf(source.routes),
     scenes: scenesOf(source.scenes),
   };

@@ -1359,7 +1359,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_SuperBombClearFollowerOnExplode | kFeatures2_SuperBombPaletteOnFrameZero |
   kFeatures2_FixPortalMusicRestart | kFeatures2_IcePortalRevealChime |
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
-  kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics |
+  kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics | kFeatures2_EffectMemoryFix |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
   kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 
@@ -1459,6 +1459,7 @@ typedef struct {
 
 static const CheatWramSlot kCheatWramSlots[] = {
   { 0x37F, GameHook_GetWantedIgnoreCollision },  // cheatWalkThroughWalls
+  { kRam_OriginalQuirks, OriginalQuirks_WantedByte },  // the first Japanese version's behaviour
   { kRam_OpenWorld, OpenWorld_WantedByte },      // the switches of an open world
   { kRam_GroveGames, GameHook_GroveWantedByte },  // the games in the clearing of the flute boy
 };

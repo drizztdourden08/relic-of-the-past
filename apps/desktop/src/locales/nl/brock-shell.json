@@ -139,5 +139,8 @@
   "host.not-available": "Niet beschikbaar op dit apparaat",
   "host.no-filesystem": "De Filesystem-plug-in is niet geïnstalleerd",
   "host.app-storage": "{system} (appopslag)",
-  "documents.no-profile": "Voor herstelmomentopnamen is een actief profiel nodig"
+  "documents.no-profile": "Voor herstelmomentopnamen is een actief profiel nodig",
+  "number.min": "Min. {value}",
+  "number.max": "Max. {value}",
+  "number.range": "{title}, {min} tot {max}"
 }

@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "An: Zeilen hinter einer Schlüsseltür warten auf die Schlüssel, die die Logik zählt. Aus: jede Tür mit kleinem Schlüssel gilt als offen",
   "tracker.panels.flat": "Keine Gruppierung (flache Liste)",
   "tracker.panels.remove": "Gruppierung {name} entfernen",
+  "tracker.place.count": "{done} von {total}",
   "tracker.search.active": "{count, plural, one {# Filter aktiv} other {# Filter aktiv}}",
   "tracker.search.filters": "Filter und Ansichtsoptionen",
   "tracker.search.label": "Checks suchen",

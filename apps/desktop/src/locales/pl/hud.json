@@ -269,6 +269,8 @@
   "variable.play-hours.note": "Pełne godziny gry w tym zapisie.",
   "variable.play-minutes-rest.note": "Minuty po ostatniej pełnej godzinie, od 0 do 59.",
   "variable.file-number.note": "Który plik zapisu grasz, od 1 do 3.",
+  "variable.race-place.note": "Twoje miejsce w wyścigu z innymi, 0 bez wyścigu.",
+  "variable.race-racers.note": "Ilu ściga się z tobą, 0 bez wyścigu.",
   "variable.action.note": "1, gdy ten przycisk wykonuje akcję: podnieś, rozmawiaj, czytaj, otwórz.",
   "variable.slot-filled.note": "1, gdy na tym przycisku jest coś, co masz, miecz albo akcja.",
   "variable.side.note": "1, gdy jest na przycisku, który też przewraca strony menu.",

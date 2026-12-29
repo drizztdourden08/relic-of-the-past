@@ -1045,6 +1045,7 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 // ─── Open world (open_world*.c): the switches a play mode sets for the whole round ───
 #include "open_world.h"
 #include "area_graphics.h"
+#include "original_quirks.h"
 
 // ─── The two games in the clearing of the flute boy (grove/) ───
 #include "grove/grove.h"

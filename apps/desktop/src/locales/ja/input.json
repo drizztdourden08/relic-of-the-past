@@ -115,5 +115,9 @@
   "controls.presetMessage": "「{deviceName}」をこのプロフィールに割り当て、既定のマッピングを適用しますか？ 現在の割り当てはすべて上書きされます。",
   "controls.deleteMessage": "「{profileName}」を削除しますか？ この操作は元に戻せません。",
   "controls.inputConnected": "{name}は接続されています。",
-  "controls.inputNotConnected": "{name}は接続されていません。"
+  "controls.inputNotConnected": "{name}は接続されていません。",
+  "overlay.direction.up": "上",
+  "overlay.direction.right": "右",
+  "overlay.direction.down": "下",
+  "overlay.direction.left": "左"
 }

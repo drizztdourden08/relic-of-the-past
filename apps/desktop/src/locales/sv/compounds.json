@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "På: rader bakom en nyckeldörr väntar på de nycklar logiken räknar. Av: alla små nyckeldörrar räknas som öppna",
   "tracker.panels.flat": "Ingen gruppering (platt lista)",
   "tracker.panels.remove": "Ta bort grupperingen {name}",
+  "tracker.place.count": "{done} av {total}",
   "tracker.search.active": "{count, plural, one {# filter aktivt} other {# filter aktiva}}",
   "tracker.search.filters": "Filter och visningsalternativ",
   "tracker.search.label": "Sök kontroller",

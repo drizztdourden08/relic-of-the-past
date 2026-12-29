@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "オン：カギの扉の先の行は、ロジックが数えるカギを待ちます。オフ：すべての小さなカギの扉を開いているものとして扱います",
   "tracker.panels.flat": "グループ化なし（フラットなリスト）",
   "tracker.panels.remove": "{name}のグループ化を解除",
+  "tracker.place.count": "{total}個中{done}個",
   "tracker.search.active": "{count, plural, other {#件のフィルターが有効}}",
   "tracker.search.filters": "フィルターと表示オプション",
   "tracker.search.label": "チェックを検索",

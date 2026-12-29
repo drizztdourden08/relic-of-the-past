@@ -52,5 +52,10 @@
   "dialog.cancel": "Avbryt",
   "dialog.note.stays": "Frekvensen ligger kvar tills något ändrar tillbaka den. Välj en annan frekvens här, eller använd bildskärmsinställningarna i operativsystemet.",
   "dialog.note.synced": "Om du vill lämna skrivbordet ifred, avbryt och slå på synkad frekvens i helskärm. {name} lånar då frekvensen bara medan helskärmen är aktiv och lämnar tillbaka den när den avslutas.",
-  "dialog.note.others": "Andra fönster kan flyttas eller ändra storlek när frekvensen ändras, och vissa skärmar behöver en stund på sig att stabilisera sig."
+  "dialog.note.others": "Andra fönster kan flyttas eller ändra storlek när frekvensen ändras, och vissa skärmar behöver en stund på sig att stabilisera sig.",
+  "ratio.detected": "Hittat: {w}:{h}",
+  "ratio.calculated": "Beräknat: {w}:{h}",
+  "ratio.calculatedCapped": "Beräknat: {w}:{h} (begränsat av appen)",
+  "ratio.width": "Bildförhållandets bredd",
+  "ratio.height": "Bildförhållandets höjd"
 }

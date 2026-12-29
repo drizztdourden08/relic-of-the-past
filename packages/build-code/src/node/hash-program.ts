@@ -1,6 +1,6 @@
 /* @layer packages @kind logic */
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import type { ProgramFile } from '../build.type';
 import { buildHash } from '../hash/build-hash';
 import type { HashedProgram, ListedFile, ProgramFolder } from './node.type';
@@ -10,8 +10,8 @@ import { listProgramFiles } from './list-program-files';
 const hashFile = async (program: ProgramFolder, { path, isLink }: ListedFile): Promise<ProgramFile> => {
   const hash = createHash('sha256');
   if (isLink) hash.update(`link ${await program.fs.promises.readlink(join(program.root, path))}`);
-  else await feedFile(hash, program, { file: path, from: 0, to: Infinity });
-  return { path, sha256: hash.digest('hex') };
+  else await feedFile(hash, program, path);
+  return { path: `${basename(program.root)}/${path}`, sha256: hash.digest('hex') };
 };
 
 const hashProgram = async (program: ProgramFolder): Promise<HashedProgram> => {
