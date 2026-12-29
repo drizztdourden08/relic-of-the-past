@@ -64,8 +64,6 @@ interface SharesField extends FieldBase {
 
 type SettingField = PickField | NumberField | RangeField | SwitchField | TicksField | SharesField;
 
-type FieldKind = SettingField['kind'];
-
 type SettingFields = Readonly<Record<string, SettingField>>;
 
 type ValueOfField<F extends SettingField> =
