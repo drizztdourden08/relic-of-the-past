@@ -7,11 +7,12 @@
   "status.reconnecting": "A conexão caiu. Tentando de novo.",
   "leave": "Sair da sala",
   "name-taken": "Outro jogador nesta sala tem esse nome.",
-  "open-refused": "Este servidor não abre salas para você.",
+  "open-refused": "Este servidor não abre salas para você. Está neste computador? Então use 127.0.0.1:38290.",
   "join": "Entrar",
   "game-first": "Inicie seu jogo primeiro. Depois você pode jogar aqui com os outros.",
   "locked": "O jogo está em curso e não aceita ninguém agora. Tente mais tarde.",
   "unsupported": "Este servidor ainda não aceita este jogo.",
   "server.example": "192.168.1.20:38290",
-  "young": "Novo e ainda jovem: se algo der errado, saia da sala e crie outra. Todos precisam da mesma versão do app."
+  "young": "Novo e ainda jovem: se algo der errado, saia da sala e crie outra. Todos precisam da mesma versão do app.",
+  "server.here": "127.0.0.1:38290"
 }

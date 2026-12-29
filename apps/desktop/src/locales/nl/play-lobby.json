@@ -7,11 +7,12 @@
   "status.reconnecting": "De verbinding is weg. Nieuwe poging.",
   "leave": "Lobby verlaten",
   "name-taken": "Een andere speler in deze lobby heeft deze naam.",
-  "open-refused": "Deze server opent geen lobby voor jou.",
+  "open-refused": "Deze server opent geen lobby voor jou. Draait hij op deze computer? Gebruik dan 127.0.0.1:38290.",
   "join": "Meedoen",
   "game-first": "Start eerst je spel. Daarna kun je hier met de anderen spelen.",
   "locked": "Het spel loopt en neemt nu niemand op. Probeer het later opnieuw.",
   "unsupported": "Deze server kan dit spel nog niet.",
   "server.example": "192.168.1.20:38290",
-  "young": "Nieuw en nog jong: gaat er iets mis, verlaat dan de lobby en maak een nieuwe. Iedereen heeft dezelfde versie van de app nodig."
+  "young": "Nieuw en nog jong: gaat er iets mis, verlaat dan de lobby en maak een nieuwe. Iedereen heeft dezelfde versie van de app nodig.",
+  "server.here": "127.0.0.1:38290"
 }

@@ -7,11 +7,12 @@
   "status.reconnecting": "Anslutningen bröts. Försöker igen.",
   "leave": "Lämna lobbyn",
   "name-taken": "En annan spelare i lobbyn har det namnet.",
-  "open-refused": "Servern öppnar ingen lobby åt dig.",
+  "open-refused": "Servern öppnar ingen lobby åt dig. Körs den på den här datorn? Använd då 127.0.0.1:38290.",
   "join": "Gå med",
   "game-first": "Starta ditt spel först. Sedan kan du spela med de andra här.",
   "locked": "Spelet pågår och tar inte emot någon nu. Försök igen senare.",
   "unsupported": "Servern klarar inte det här spelet än.",
   "server.example": "192.168.1.20:38290",
-  "young": "Nytt och fortfarande ungt: om något går fel, lämna lobbyn och skapa en ny. Alla behöver samma version av appen."
+  "young": "Nytt och fortfarande ungt: om något går fel, lämna lobbyn och skapa en ny. Alla behöver samma version av appen.",
+  "server.here": "127.0.0.1:38290"
 }

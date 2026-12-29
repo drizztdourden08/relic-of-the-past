@@ -7,11 +7,12 @@
   "status.reconnecting": "The connection is lost. Trying again.",
   "leave": "Leave the lobby",
   "name-taken": "Another player in this lobby has this name.",
-  "open-refused": "This server opens no lobby for you.",
+  "open-refused": "This server opens no lobby for you. Is it on this computer? Then use 127.0.0.1:38290.",
   "join": "Join",
   "game-first": "Start your game first. Then you can play with the others here.",
   "locked": "The game is running and takes nobody now. Try again later.",
   "unsupported": "This server cannot host this game yet.",
   "server.example": "192.168.1.20:38290",
-  "young": "New and still young: if something goes wrong, leave the lobby and make a new one. Everybody needs the same version of the app."
+  "young": "New and still young: if something goes wrong, leave the lobby and make a new one. Everybody needs the same version of the app.",
+  "server.here": "127.0.0.1:38290"
 }
