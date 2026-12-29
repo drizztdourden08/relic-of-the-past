@@ -1,22 +1,17 @@
 /* @layer renderer-components @kind logic */
-import type { I18n, MessageKey, Text } from '@drizztdourden08/brock-core/i18n';
+import type { I18n, MessageKey } from '@drizztdourden08/brock-core/i18n';
 import { TRICKS } from '@rotp/features';
-import type { GameSettings, Trick } from '@rotp/features';
+import type { Trick } from '@rotp/features';
 import { trickStanding } from '@rotp/game-core';
 import { TRICK_GROUPS } from '../tricks-settings.constants';
 import type { TrickLine, TrickSection } from '../tricks-settings.type';
 import { settingLabel } from './setting-label';
-
-interface TrickSectionsArgs {
-  settings: GameSettings;
-  t: I18n['t'];
-  text: (text: Text) => string;
-}
+import type { TrickSectionsArgs } from './trick-sections.type';
 
 const howOf = (trick: Trick, t: I18n['t']): string => {
   const how = t(`tricks:${trick.id}.how` as MessageKey);
   if (trick.needs.length === 0) return how;
-  const items = trick.needs.map((need) => t(`tricks:need.${need}` as MessageKey)).join(', ');
+  const items = trick.needs.map((need) => t(`tricks:need.${need}`)).join(', ');
   return `${how} ${t('tricks:needs', { items })}`;
 };
 

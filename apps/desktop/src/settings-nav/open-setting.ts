@@ -5,8 +5,7 @@ import { BUNDLE_FIXES } from '@rotp/features';
 import { searchIndex } from '../../.brock/search';
 import { HOME_HUB } from '@app/views/GameSession/GameSession.constants';
 import { textOf } from '@app/shell/text-bridge';
-
-const BUG_FIX_PAGE = /(^|\/)bugfixes$/;
+import { BUG_FIX_PAGE } from './open-setting.constants';
 
 const bugFixTarget = (key: string): SearchTarget | null => {
   const page = searchIndex.find((candidate) => BUG_FIX_PAGE.test(candidate.target?.route ?? ''));

@@ -11531,6 +11531,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'tricks:kikiskip.how': Record<never, never>;
     'tricks:hera-clips.name': Record<never, never>;
     'tricks:hera-clips.how': Record<never, never>;
+    'tricks:hera-swamp.name': Record<never, never>;
+    'tricks:hera-swamp.how': Record<never, never>;
     'tricks:ice-breaker.name': Record<never, never>;
     'tricks:ice-breaker.how': Record<never, never>;
     'tricks:item-dash.name': Record<never, never>;

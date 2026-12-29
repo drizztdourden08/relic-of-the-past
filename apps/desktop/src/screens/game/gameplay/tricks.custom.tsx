@@ -31,6 +31,7 @@ const searchEntries: SearchEntrySeed[] = [
   { label: msg('tricks:diagonal-stairs.name'), keywords: ['trick', 'glitch', 'diagonal', 'stairs'], anchor: 'trick-diagonal-stairs', description: msg('tricks:diagonal-stairs.how') },
   { label: msg('tricks:kikiskip.name'), keywords: ['trick', 'glitch', 'kikiskip'], anchor: 'trick-kikiskip', description: msg('tricks:kikiskip.how') },
   { label: msg('tricks:hera-clips.name'), keywords: ['trick', 'glitch', 'hera', 'clips'], anchor: 'trick-hera-clips', description: msg('tricks:hera-clips.how') },
+  { label: msg('tricks:hera-swamp.name'), keywords: ['trick', 'glitch', 'hera', 'swamp'], anchor: 'trick-hera-swamp', description: msg('tricks:hera-swamp.how') },
   { label: msg('tricks:ice-breaker.name'), keywords: ['trick', 'glitch', 'ice', 'breaker'], anchor: 'trick-ice-breaker', description: msg('tricks:ice-breaker.how') },
   { label: msg('tricks:item-dash.name'), keywords: ['trick', 'glitch', 'item', 'dash'], anchor: 'trick-item-dash', description: msg('tricks:item-dash.how') },
   { label: msg('tricks:item-door.name'), keywords: ['trick', 'glitch', 'item', 'door'], anchor: 'trick-item-door', description: msg('tricks:item-door.how') },

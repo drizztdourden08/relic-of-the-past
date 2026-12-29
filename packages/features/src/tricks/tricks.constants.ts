@@ -25,6 +25,7 @@ const TRICKS: readonly Trick[] = [
   { id: 'diagonal-stairs', group: 'clips', needs: [], removedBy: [], requires: 'oppositeDirections' },
   { id: 'kikiskip', group: 'clips', needs: ['bombs-or-boots'], removedBy: ['slopeJudderOobReadFix'], requires: null },
   { id: 'hera-clips', group: 'clips', needs: ['bombs', 'mire-big-key'], removedBy: ['slopeJudderOobReadFix'], requires: null },
+  { id: 'hera-swamp', group: 'clips', needs: ['boots'], removedBy: ['slopeJudderOobReadFix'], requires: null },
   { id: 'ice-breaker', group: 'clips', needs: ['somaria'], removedBy: ['slopeJudderOobReadFix'], requires: null },
   { id: 'item-dash', group: 'items', needs: ['boots', 'any-item'], removedBy: [], requires: 'jaDashItems' },
   { id: 'item-door', group: 'items', needs: ['any-item'], removedBy: [], requires: 'oppositeDirections' },
