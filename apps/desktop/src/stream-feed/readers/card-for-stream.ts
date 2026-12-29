@@ -1,5 +1,7 @@
 /* @layer renderer-lib @kind logic */
+import { runBuilds } from '@rotp/run-record';
 import type { StreamCardContent } from '@rotp/stream-views';
+import { buildsTextNow } from '@app/build-code';
 import { streamerModeOn } from '@app/hooks/streamer-mode-on';
 import { gameI18n } from '@app/shell/game-locale';
 import { runCardWords } from '@app/views/RunCardDialog/RunCardDialog.constants';
@@ -16,7 +18,8 @@ const withoutSeed = (card: StreamCardContent, { seed, seedCode }: { seed: string
 
 const cardForStream = (parts: CardParts): StreamCardContent | null => {
   const words = runCardWords(gameI18n.t);
-  const card = cardOf({ ...parts, words, text: gameI18n.text });
+  const builds = buildsTextNow(parts.run === null ? [] : runBuilds(parts.run), gameI18n.t);
+  const card = cardOf({ ...parts, words, text: gameI18n.text, builds });
   if (card === null) return null;
   const still = { ...card, clock: null };
   return streamerModeOn() ? withoutSeed(still, words) : still;
