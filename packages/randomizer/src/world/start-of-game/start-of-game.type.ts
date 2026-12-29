@@ -1,15 +1,15 @@
 /* @layer shared-game @kind types */
-import type { ItemId } from '@rotp/game-data';
-import type { NumberField, PickField, SwitchField, TicksField } from '../setting-pattern';
+import type { ItemKey } from '../item-ids';
+import type { PickField } from '../setting-pattern';
 
 type StartFields = Record<never, never>;
 
-type StartCommon = {
-  mode: PickField; uncle: PickField; items: TicksField; more: NumberField; rupees: NumberField; extra: SwitchField;
-};
+type StartCommon = { mode: PickField; uncle: PickField };
 
 interface StartGear {
-  items: readonly ItemId[];
+  items: readonly ItemKey[];
+  bombs: number;
+  arrows: number;
   rupees: number;
   extra: boolean;
   from: 'file' | 'server';

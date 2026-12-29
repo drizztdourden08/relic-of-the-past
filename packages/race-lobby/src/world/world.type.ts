@@ -1,4 +1,6 @@
 /* @layer packages @kind types */
+import type { LobbyRoom, RaceForm } from '@drizztdourden08/archipelia-lobby-protocol';
+
 interface WorldInput {
   gameName: string;
   appVersion: string;
@@ -17,7 +19,8 @@ interface WorldReport extends WorldLabel {
 
 interface WorldPlay {
   play: 'race' | 'seek';
-  rooms: readonly 'self'[];
+  rooms: readonly LobbyRoom[];
+  forms?: readonly RaceForm[];
   finish?: WorldLabel;
   reports: readonly WorldReport[];
 }
@@ -28,6 +31,7 @@ interface ArchipeliaWorldFile {
   protocol: { versions: readonly number[]; capabilities: readonly string[] };
   plays: readonly WorldPlay[];
   facts: readonly (WorldLabel & { name: string })[];
+  archipelago: { game: string };
   apworld: WorldInput['apworld'];
   data: { label: string; maxBytes: number };
 }
