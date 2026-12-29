@@ -16,9 +16,6 @@ enum { kSubmodule_None = 0,
        kSubmodule_DungeonMap = 3,
        kSubmodule_WorldMap = 7 };
 
-// The first area that lies outside both worlds, such as the grove and the river's end.
-enum { kFirstSpecialArea = 0x80 };
-
 static bool g_wanted_dungeon;
 static bool g_wanted_world;
 
@@ -30,17 +27,19 @@ static bool InsidePalace(void) {
 }
 
 // The call-site is the map button of Module07_00_PlayerControl. `has_map` is the game's own condition.
+// A house or a cave has no map of its own: the host's world map opens there, with the player at his door.
 // Returns the submodule of the interface module to start, or 0 for nothing.
 int GameHook_DungeonMapSubmodule(bool has_map) {
-  g_opened_by_map = g_wanted_dungeon && HostMenu_Holding() && (has_map || InsidePalace());
+  bool wanted = has_map || InsidePalace() ? g_wanted_dungeon : g_wanted_world;
+  g_opened_by_map = wanted && HostMenu_Holding();
   if (g_opened_by_map) return kSubmodule_Menu;
   return has_map ? kSubmodule_DungeonMap : kSubmodule_None;
 }
 
-// The call-site is the map button of Module09_00_PlayerControl. A special area is on neither world map,
-// so the game keeps its own answer there.
+// The call-site is the map button of Module09_00_PlayerControl. In a special area the host shows the player
+// where he left the world.
 int GameHook_WorldMapSubmodule(void) {
-  g_opened_by_map = g_wanted_world && HostMenu_Holding() && BYTE(overworld_screen_index) < kFirstSpecialArea;
+  g_opened_by_map = g_wanted_world && HostMenu_Holding();
   return g_opened_by_map ? kSubmodule_Menu : kSubmodule_WorldMap;
 }
 

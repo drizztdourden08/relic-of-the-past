@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind constants */
-const WHOLE_MAP = 352;
+const WHOLE_MAP = 298;
 
 const MAP_MIDDLE = 256;
 
@@ -11,9 +11,11 @@ const GAME_PIXELS = 16;
 
 const DARK_AREA = 0x40;
 
-const SPECIAL_AREA = 0x80;
+const NO_SPOT = { x: MAP_MIDDLE, y: MAP_MIDDLE };
 
 const PIN_REACH = 8;
+
+const BIRD_REACH = 14;
 
 const PIN_COLOUR = '#e0524a';
 
@@ -22,5 +24,5 @@ const PIN_PARTS = 10;
 const MOST_PINS = 40;
 
 export {
-  DARK_AREA, GAME_PIXELS, LAND_END, LAND_START, MAP_MIDDLE, MOST_PINS, PIN_COLOUR, PIN_PARTS, PIN_REACH, SPECIAL_AREA, WHOLE_MAP,
+  BIRD_REACH, DARK_AREA, GAME_PIXELS, LAND_END, LAND_START, MAP_MIDDLE, MOST_PINS, NO_SPOT, PIN_COLOUR, PIN_PARTS, PIN_REACH, WHOLE_MAP,
 };

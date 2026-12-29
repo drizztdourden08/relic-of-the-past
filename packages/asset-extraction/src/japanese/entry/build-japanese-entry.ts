@@ -1,5 +1,6 @@
 /* @layer shared-asset-extraction @kind logic */
 import { packArrays } from '../../asset-builder/pack-arrays';
+import { groveLines } from '../../text/data/grove-lines/grove-lines';
 import { plainQuarterMagicLines } from '../../text/data/quarter-magic-lines/plain-quarter-magic-lines';
 import { US_MESSAGE_COUNT } from '../message-map/message-map.constants';
 import { JAPANESE_TEXT_FLAG, NOT_US_ROM_FLAG } from '../text/core-encoding.constants';
@@ -12,7 +13,7 @@ const buildJapaneseEntry = (params: JapaneseEntryParams): JapanesePackedEntry =>
   if (texts.length !== US_MESSAGE_COUNT) {
     throw new Error(`buildJapaneseEntry: expected ${US_MESSAGE_COUNT} dialogue lines for "${code}", got ${texts.length}`);
   }
-  const dialogue = [...texts, ...JAPANESE_RANDOMIZER_TEMPLATES, ...quarterMagic]
+  const dialogue = [...texts, ...JAPANESE_RANDOMIZER_TEMPLATES, ...quarterMagic, ...groveLines('ja')]
     .map((text) => Buffer.from(encodeForCore(text)));
   return {
     code,

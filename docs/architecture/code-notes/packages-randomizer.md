@@ -1310,6 +1310,15 @@ The numbers the setting is built from, each read off something real.
 - The logic asks for the dearest price of each kind in the whole list (`world-part/dearest-prices-of`), because a player who fails a round meets the later prices too. A game asks to see one item only, the same every time.
 - `maze/` makes the field, the maze, its look and the clock. The clock numbers were measured on walks of the core: 166 frames at the start and 22 for each cell of the right way.
 
+## packages/randomizer/src/world/grove/
+
+- The two games in the grove of the flute boy, one setting block each: `grove_ball_*` and `grove_pots_*`. The start value of both is "not in the seed". The gameplay option of the plain game does not count in a seed.
+- `groveGamesOfSeed` turns the values into the rules the core gets. `stream` starts the numbers of the throws and the moves. The core mixes it with how often the game was played, so every player of a seed sees the same ones and loading a state changes nothing.
+- `speed` is in percent of the plain first round, `speedUp` what every round adds to it. The rules reach the core through `apps/desktop/src/game/grove-games`.
+- Items, small prizes and prices are the shared tables of `minigames/`: both games are entries of `MINIGAME_IDS`, and `minigames/settings/grove-settings-of` turns the values of the two blocks into a list and a price. A won round reads one result of the list, or every `prizeEvery`th round in a row. The save counts the results, so a run that ends early loses no item.
+- With a price of the seed the pots game has no choice of stake. What the friend is worth is then the Rupees of that price, or 20 when the price is something else or nothing.
+- The logic asks for the way to the clearing, for the Flute or its awake bird when the host waits for one (`minigames/world-part` `opens`, `rules/minigame-rules/grove-opens-node`), and for the dearest price of each kind.
+
 ## packages/randomizer/src/world/display-names/item-key-name/
 
 The engine keys items by id. This is the only place a name is made, and only for something shown: a receipt line, a spoiler line, a tracker row. An item with no record carries its own name behind the unrecorded prefix (see `item-ids.constants.ts`), so one call answers for both. Another player's item from an online placement has no record either, and answers with the foreign item name.

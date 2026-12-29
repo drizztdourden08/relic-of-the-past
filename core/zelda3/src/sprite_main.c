@@ -12745,6 +12745,7 @@ void Sprite_ThiefHideoutGuy(int k) {  // 8dc308
 }
 
 void Sprite_FluteDad(int k) {  // 8dc343
+  if (GameHook_GroveHostIsAway(k)) return;
   FluteBoyFather_Draw(k);
   if (Sprite_ReturnIfInactive(k))
     return;
@@ -24832,10 +24833,11 @@ void Sprite_AD_OldMan(int k) {  // 9ee992
 }
 
 void Sprite_B8_DialogueTester(int k) {  // 9eeae7
-  assert(0);
+  GameHook_GroveHost(k);
 }
 
 void Sprite_B9_BullyAndPinkBall(int k) {  // 9eeb33
+  if (GameHook_GroveHostIsAway(k)) return;
   switch(sprite_subtype2[k]) {
   case 0: Sprite_PinkBall(k); return;
   case 1: PinkBall_Distress(k); return;

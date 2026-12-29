@@ -7,6 +7,7 @@ import { DIGGING_BLOCK } from '../blocks/digging-block.constants';
 import { MAZE_BLOCK } from '../blocks/maze-block.constants';
 import type { MinigameId, PriceSetting } from '../minigame.type';
 import { archerySettingsOf } from './archery-settings-of';
+import { groveSettingsOf } from './grove-settings-of';
 import { listGameOf } from './list-game-of';
 import { mazeSettingsOf } from './maze-settings-of';
 import type { ListGameId, ListGameSettings, MinigameSettings } from './minigame-settings.type';
@@ -21,17 +22,21 @@ const minigameSettingsOf = (values: OptionValues): MinigameSettings => {
   const archeryValues = settingOfPlace(settingOfValues(ARCHERY_BLOCK, values), 'archery');
   const archery = archerySettingsOf(archeryValues);
   const maze = mazeSettingsOf(settingOfPlace(settingOfValues(MAZE_BLOCK, values), 'maze'));
+  const grove = groveSettingsOf(values);
   const chestValues = CHEST_PLACES.map(({ id }) => [id, settingOfPlace(chests, id)] as const);
   return {
     lists: held<ListGameId, ListGameSettings>([
       ...chestValues.map(([id, place]) => [id, listGameOf(id, place)] as const), ['digging', listGameOf('digging', digging)],
+      ...grove.map(({ id, list }) => [id, list] as const),
     ]),
     prices: held<MinigameId, PriceSetting>([
       ...chestValues.map(([id, place]) => [id, priceSettingOf(place, values)] as const),
       ['digging', priceSettingOf(digging, values)], ['archery', priceSettingOf(archeryValues, values)],
+      ...grove.map(({ id, price }) => [id, price] as const),
     ]),
     ...(archery === undefined ? {} : { archery }),
     ...(maze === undefined ? {} : { maze }),
+    ...(grove.length === 0 ? {} : { opens: Object.fromEntries(grove.map(({ id, opens }) => [id, opens])) }),
   };
 };
 

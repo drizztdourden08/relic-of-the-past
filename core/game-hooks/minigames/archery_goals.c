@@ -125,11 +125,7 @@ bool GameHook_ArcheryGives(void) {
   for (int i = 0; i < kGoals; i++) {
     if (!(goals_reached >> i & 1) || MinigameItem_Given(kMinigame_Archery, i)) continue;
     if (MinigameItem_Picture(kMinigame_Archery, i) < 0) continue;
-    uint8 grant = MinigameItem_Give(kMinigame_Archery, i);
-    item_receipt_method = 0;
-    GameHook_NpcOverrideBypassOnce();
-    Link_ReceiveItem(grant, 0);
-    return true;
+    return MinigameList_HandOver(kMinigame_Archery, kResult_Item + i);
   }
   return false;
 }

@@ -1,0 +1,31 @@
+/* @layer shared-game @kind constants */
+import type { GrovePotFields } from './grove-fields.type';
+import { grovePotsPreview } from './grove-pots-preview';
+import { groveBlockOf } from './grove-block-of';
+import { groveChoice } from './grove-choice';
+import { grovePreset } from './grove-preset';
+import { groveText } from './grove-text';
+import { isOn } from './shared-fields.constants';
+
+const POTS_PLACE = 'grove-pots';
+
+const GROVE_POTS_BLOCK = groveBlockOf<GrovePotFields>({
+  game: 'pots',
+  own: {
+    pots: { kind: 'range', label: groveText('count'), help: groveText('count.help'), min: 3, max: 6, start: [3, 6], shown: isOn },
+    moves: { kind: 'range', label: groveText('moves'), help: groveText('moves.help'), min: 2, max: 40, start: [6, 24], shown: isOn },
+    tricks: {
+      kind: 'ticks', label: groveText('tricks'), of: [groveChoice('tricks.pretend'), groveChoice('tricks.two')], start: ['pretend', 'two'], shown: isOn,
+    },
+    pays: { kind: 'pick', label: groveText('pays'), of: [groveChoice('pays.double'), groveChoice('pays.triple')], start: 'double', shown: isOn },
+  },
+  price: groveText('stake'),
+  originalPrice: groveText('stake.original'),
+  presets: [
+    { ...grovePreset('generous', { pots: [3, 4], moves: [4, 12], tricks: [], pays: 'triple', items: 5, at: [1, 5] }), help: groveText('preset.generous-pots.help') },
+    grovePreset('hard', { pots: [4, 6], moves: [10, 30], at: [2, 8], price: 'rising', rupees: [20, 200], rounds: 8 }),
+  ],
+  preview: grovePotsPreview,
+});
+
+export { GROVE_POTS_BLOCK, POTS_PLACE };

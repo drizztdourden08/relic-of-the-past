@@ -193,5 +193,8 @@
   "dialog-speed.instant": "Instant",
   "dialog-speed.original": "Original",
   "names-in-trackers.label": "Names Packs In Trackers",
-  "names-in-trackers.description": "Trackers, notifications and the pause menu show the names of this profile's names packs, when a name exists in the app's language. Off shows the usual names."
+  "names-in-trackers.description": "Trackers, notifications and the pause menu show the names of this profile's names packs, when a name exists in the app's language. Off shows the usual names.",
+  "section.extra-games.title": "New Games",
+  "grove-games.label": "Games in the Grove",
+  "grove-games.description": "Two new games where the flute boy sat, once the flute is awake: his father has a ball for you in the Light World, and the bully hides his friend in the Dark World. In a seed, the randomizer options decide."
 }

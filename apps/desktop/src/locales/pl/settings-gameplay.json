@@ -193,5 +193,8 @@
   "dialog-speed.instant": "Natychmiast",
   "dialog-speed.original": "Oryginalny",
   "names-in-trackers.label": "Pakiety nazw w trackerach",
-  "names-in-trackers.description": "Trackery, powiadomienia i menu pauzy pokazują nazwy z pakietów nazw tego profilu, gdy nazwa istnieje w języku aplikacji. Wyłączone pokazuje zwykłe nazwy."
+  "names-in-trackers.description": "Trackery, powiadomienia i menu pauzy pokazują nazwy z pakietów nazw tego profilu, gdy nazwa istnieje w języku aplikacji. Wyłączone pokazuje zwykłe nazwy.",
+  "section.extra-games.title": "Nowe gry",
+  "grove-games.label": "Gry na polanie",
+  "grove-games.description": "Dwie nowe gry tam, gdzie siedział chłopiec z fletem, gdy flet się przebudzi: jego ojciec ma dla ciebie piłkę w Świecie Światła, a łobuz chowa przyjaciela w Mrocznym Świecie. W seedzie decydują opcje randomizera."
 }

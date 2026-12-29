@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Dungeon",
   "option-tabs.goal": "Doel",
   "option-tabs.items": "Items",
+  "option-tabs.minigames": "Minigames",
   "option-tabs.panel": "randomizeropties",
   "option-tabs.pond": "Feeënfonteinen",
   "option-tabs.pool": "Itempool",
@@ -492,7 +493,7 @@
   "package-names.need-names": "Deze set heeft geen namen.",
   "package-names.need-change": "Je hebt in deze set nog geen naam gewijzigd. Wijzig er eerst een of kies \"Alle namen\".",
   "lobby.seats-free": "{free} van {total} plekken vrij",
+  "settings-sections.label.grove-games": "Spellen op de open plek",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "De beginwaarden van dit deel.",
-  "option-tabs.minigames": "Minigames"
+  "option-tabs.preset-start": "De beginwaarden van dit deel."
 }

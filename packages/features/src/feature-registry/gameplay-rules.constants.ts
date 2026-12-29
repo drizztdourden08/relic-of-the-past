@@ -55,6 +55,20 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     live: true,
   },
   {
+    id: 'groveGames',
+    label: msg('features:feature.groveGames.label'),
+    description:
+      'Two games in the clearing of the flute boy, once the flute is awake: his father has a ball to keep in play in the Light World, the bully hides his friend under pots in the Dark World. The host (sprite 0xB8) runs and draws his game, his sprite sheets go into slots the two areas leave free, and the records use the save bytes 0xF4C0 to 0xF4C7. In a randomizer seed the options of the seed decide instead of this one. The switch is a WRAM byte, not a gate bit, set through WasmSetGroveGames (core/game-hooks/grove).',
+    userMessage: msg('features:feature.groveGames.message'),
+    group: 'Quality of life',
+    kind: 'host-event',
+    origin: 'relic',
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'flyingTilesMode',
     label: msg('features:feature.flyingTilesMode.label'),
     description:
