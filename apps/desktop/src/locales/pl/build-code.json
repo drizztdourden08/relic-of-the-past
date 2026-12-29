@@ -1,0 +1,10 @@
+{
+  "build": "Kompilacja",
+  "code": "Kod kompilacji",
+  "copy": "Kopiuj pełny skrót",
+  "note": "Zmieniony program może też zmienić to, co tu widać.",
+  "state.changed": "Kompilacja zmieniona lub własna",
+  "state.development": "Kompilacja deweloperska",
+  "state.official": "Oficjalna kompilacja v{version}",
+  "state.unchecked": "Jeszcze nie sprawdzono"
+}

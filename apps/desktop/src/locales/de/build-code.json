@@ -1,0 +1,10 @@
+{
+  "build": "Build",
+  "code": "Build-Code",
+  "copy": "Ganzen Hash kopieren",
+  "note": "Ein geändertes Programm kann auch diese Anzeige ändern.",
+  "state.changed": "Geänderter oder eigener Build",
+  "state.development": "Entwicklungs-Build",
+  "state.official": "Offizieller Build v{version}",
+  "state.unchecked": "Noch nicht geprüft"
+}

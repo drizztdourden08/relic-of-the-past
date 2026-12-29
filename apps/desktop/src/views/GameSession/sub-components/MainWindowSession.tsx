@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind component */
 import { I18nProvider, useSettings, useShowFlags } from '@drizztdourden08/brock-react';
 import { experimentalFeaturesEnabled } from '@rotp/features';
+import { useBuildInfoAtStart } from '@app/build-code';
 import { GameSessionContext } from '@app/contexts/game-session-context';
 import { useLiveAspect } from '@app/hooks/useLiveAspect';
 import { useLeaveGuard } from '@app/language-editor/behavior/persistence/useLeaveGuard';
@@ -24,6 +25,7 @@ const MainWindowSession = (props: GameSessionProps) => {
   useLiveAspect();
   useMarkedRebuilds();
   useLeaveGuard();
+  useBuildInfoAtStart();
   const value = useGameSessionValue();
   useGameLocale(value.profileMgmt.activeProfile?.language);
   return (

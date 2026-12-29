@@ -1,0 +1,10 @@
+{
+  "build": "Build",
+  "code": "Build code",
+  "copy": "Copy the full hash",
+  "note": "A changed program can also change what is shown here.",
+  "state.changed": "Changed or own build",
+  "state.development": "Development build",
+  "state.official": "Official build v{version}",
+  "state.unchecked": "Not checked yet"
+}

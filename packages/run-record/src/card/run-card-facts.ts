@@ -4,6 +4,7 @@ import type { RunCardFacts } from './run-card.type';
 import { shownTimes } from '../clock/shown-times';
 import { liveCode } from '../code/live-code';
 import { seedCode } from '../code/seed-code';
+import { runBuilds } from '../record/run-builds';
 import { runChips } from './run-chips';
 
 const runCardFacts = (run: RunRecord, now: number): RunCardFacts => {
@@ -21,6 +22,7 @@ const runCardFacts = (run: RunRecord, now: number): RunCardFacts => {
     app,
     core,
     romSha1,
+    builds: runBuilds(run),
     chips: runChips(marks),
     marks,
     code: liveCode(run),
