@@ -6,10 +6,10 @@ import { groveText } from './grove-text';
 
 const isOn = ({ way }: FieldValues): boolean => way !== 'original';
 
-const GROVE_WAY: PickField = { kind: 'pick', label: groveText('way'), of: [{ ...WAY.original, label: groveText('way.original') }, groveChoice('way', 'on')], start: 'original' };
+const GROVE_WAY: PickField = { kind: 'pick', label: groveText('way'), of: [{ ...WAY.original, label: groveText('way.original') }, groveChoice('way.on')], start: 'original' };
 
 const GROVE_OPENS: PickField = {
-  kind: 'pick', label: groveText('opens'), of: ['start', 'flute', 'bird'].map((value) => groveChoice('opens', value)), start: 'start', shown: isOn,
+  kind: 'pick', label: groveText('opens'), of: [groveChoice('opens.start'), groveChoice('opens.flute'), groveChoice('opens.bird')], start: 'start', shown: isOn,
 };
 
 const NO_GROVE_PRESET = { ...ORIGINAL_PRESET, help: groveText('preset.original.help') } as const;
