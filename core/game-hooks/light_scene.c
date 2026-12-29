@@ -63,7 +63,7 @@ int WasmLightSceneFrame(void) {
   s_header[kHeader_Overlay] = overlay_index;
   s_header[kHeader_Module] = main_module_index;
   s_header[kHeader_Submodule] = submodule_index;
-  s_header[kHeader_Area] = overworld_area_index;
+  s_header[kHeader_Area] = player_is_indoors ? -1 : overworld_area_index;
   s_header[kHeader_IsBig] = BYTE(overworld_area_is_big) != 0;
   s_header[kHeader_IsFresh] = mask->fresh && mask->data != NULL;
   s_header[kHeader_Pendants] = link_which_pendants;
