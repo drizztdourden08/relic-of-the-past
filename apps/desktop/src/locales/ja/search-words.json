@@ -90,6 +90,9 @@
   "setting.breakPotsWithSword": "つぼ, 壺, 割る, 壊す, 剣, 攻撃, 斬る, Break Pots with Sword, pots sword break level",
   "setting.moreActiveBombs": "ばくだん, 爆弾, 同時, 数, 上限, More Active Bombs, bombs active limit",
   "setting.wallmastersStayDefeated": "ウォールマスター, 手, 天井, 倒す, 復活, 敵, ダンジョン, 迷宮, Wallmasters Stay Defeated, wallmaster wall master hand ceiling respawn defeated kill dungeon",
+  "setting.flyingTilesMode": "飛ぶ床タイル, 床, 絵, 模様, ランダム, 部屋, わな, Flying Tiles, flying tiles floor tile design pattern shape vanilla one set random room trap",
+  "setting.flyingTileDesign": "飛ぶ床タイル, 絵, トライフォース, 盾, コッコ, ムジュラ, Design, flying tiles design triforce shield cucco majora",
+  "setting.flyingTileSet": "飛ぶ床タイル, 絵, 選択, ランダム, すべて, なし, 一覧, Designs in the set, flying tiles designs set random all none list",
   "setting.skullStatue": "ドクロ, 像, ドクロの森, 未使用, Skull statue in Skull Woods, skull statue skull woods unused cut content decoration",
   "setting.quarterMagic": "魔法, 4分の1, ピラミッド, 妖精, 泉, 魔法の粉, 占い師, 半分, 未使用, Quarter magic from the Pyramid fairy, quarter magic pyramid fairy pond powder fortune teller half consumption unused cut content",
   "setting.duckWingFrame": "鳥, アヒル, オカリナ, 羽, アニメ, Flute duck flaps fully, duck bird flute wing frame flap animation unused cut content",
@@ -220,5 +223,15 @@
   "screen.store.updates": "更新, 新しいバージョン, 新版, 古い, Updates, update new version outdated",
   "bug-fix": "バグ, 不具合, 修正, bug fix {origin} {id}",
   "setting.miscBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle",
+  "setting.hudMaps": "地図, マップ, ミニマップ, Minimap, map dungeon world screen original",
+  "setting.minimap": "地図, マップ, ミニマップ, Minimap, map corner radar",
+  "setting.minimapShape": "地図, マップ, ミニマップ, Minimap, map round square shape",
+  "setting.minimapCorner": "地図, マップ, ミニマップ, Minimap, map corner place position",
+  "setting.minimapSize": "地図, マップ, ミニマップ, Minimap, map size large small",
+  "setting.minimapZoom": "地図, マップ, ミニマップ, Minimap, map zoom near far room",
+  "setting.minimapStrength": "地図, マップ, ミニマップ, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "地図, マップ, ミニマップ, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "地図, マップ, ミニマップ, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "ボタン, 大きさ, サイズ, button size scale"
 }

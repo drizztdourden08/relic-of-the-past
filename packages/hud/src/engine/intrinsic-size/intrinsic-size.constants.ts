@@ -28,6 +28,8 @@ const FIXED_SIZES: Readonly<Record<FixedSizeType, Size>> = {
   controller: CONTROLLER_SIZE,
   controls: EMPTY_SIZE,
   rupee: TILE_SIZE,
+  map: EMPTY_SIZE,
+  'map-sign': TILE_SIZE,
 };
 
 export { FIXED_SIZES, HEART_SHAPE_SIZE, TILE, TILE_SIZE };

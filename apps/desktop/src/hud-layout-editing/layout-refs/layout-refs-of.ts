@@ -29,6 +29,7 @@ const layoutRefsOf = (input: LayoutRefsInput): LayoutRefs => {
     screenNodes: nodesOf(input, layout.screen),
     pages: pagesOf(input),
     panels: (layout.menu?.panels ?? []).map(({ id }) => ({ id, name: id })),
+    choices: (layout.menu?.choices ?? []).map(({ id }) => ({ id, name: id })),
     palette: layout.palette ?? EMPTY_REFS.palette,
     parts: layout.parts ?? EMPTY_REFS.parts,
   };

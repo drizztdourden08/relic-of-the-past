@@ -1,8 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, hasItem, hasKeys,
-} from '../../combinators';
+import { allOf, hasBigKey, hasItem, hasKeys } from '../../combinators';
 import { bombs } from '../../helper-rules';
 import { STORY_EVENT, storyEvent } from '../../../events';
 import { dungeonBossDefeat } from '../bosses';
@@ -23,7 +21,7 @@ const SWAMP_RULES: readonly RuleEntry[] = [
   },
   { kind: 'location', target: 'check-170', mode: 'set', rule: hasItem(ITEM.hookshot) },
   { kind: 'exit', target: 'Swamp Palace (West)', mode: 'set', rule: hasKeys(ITEM.smallKeySwampPalace, 6) },
-  { kind: 'location', target: 'check-159', mode: 'set', rule: hasItem(ITEM.bigKeySwampPalace) },
+  { kind: 'location', target: 'check-159', mode: 'set', rule: hasBigKey(ITEM.bigKeySwampPalace) },
   {
     kind: 'exit', target: 'Swamp Palace (North)', mode: 'set',
     rule: allOf(hasItem(ITEM.hookshot), hasKeys(ITEM.smallKeySwampPalace, 5)),

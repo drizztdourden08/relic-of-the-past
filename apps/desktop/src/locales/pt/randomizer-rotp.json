@@ -52,7 +52,6 @@
   "group.items": "Itens",
   "group.shops": "Lojas",
   "group.enemies": "Inimigos",
-  "group.timers": "Temporizadores",
   "group.session": "Sessão compartilhada",
   "group.other": "Outros",
   "curvePreset.reference": "Referência",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} locais · {upgrades, plural, one {# melhoria} other {# melhorias}}",
   "impact.locItems": "{loc} locais · {items} itens",
   "impact.note.unused": "não usado",
-  "impact.note.unshuffled": "não misturado",
   "archipelago.not-allowed": "O Archipelago exige os recursos experimentais nas configurações de contribuição",
   "notice.refused.palace-off": "Este slot inclui o Palácio da Espada Quádrupla, mas a opção Masmorra extra está desativada neste perfil. Ative-a nas configurações de GBA, deixe Original seguro desativado e inicie o jogo novamente.",
   "range.from-to": "{low} a {high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# objetivo completado} other {# objetivos completados}}",
   "notice.many.releases": "{count, plural, one {# liberação ou coleta} other {# liberações e coletas}}",
   "notice.many.deaths": "{count, plural, one {# morte} other {# mortes}}",
-  "notice.many.chats": "{count, plural, one {# mensagem de chat} other {# mensagens de chat}}"
+  "notice.many.chats": "{count, plural, one {# mensagem de chat} other {# mensagens de chat}}",
+  "group.minigames": "Minijogos",
+  "minigame.name.chest": "Jogo dos baús, Vila dos Excluídos",
+  "minigame.name.kakariko": "Jogo dos baús, Kakariko",
+  "minigame.name.lost-woods": "Jogo dos baús, Bosque Perdido",
+  "minigame.name.digging": "Jogo de cavar",
+  "minigame.name.archery": "Arco e flecha"
 }

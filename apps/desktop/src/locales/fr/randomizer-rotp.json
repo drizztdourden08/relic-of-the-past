@@ -52,7 +52,6 @@
   "group.items": "Objets",
   "group.shops": "Boutiques",
   "group.enemies": "Ennemis",
-  "group.timers": "Minuteurs",
   "group.session": "Session partagée",
   "group.other": "Autre",
   "curvePreset.reference": "Référence",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} empl. · {upgrades, plural, one {# amélioration} other {# améliorations}}",
   "impact.locItems": "{loc} empl. · {items} objets",
   "impact.note.unused": "non utilisé",
-  "impact.note.unshuffled": "non mélangé",
   "archipelago.not-allowed": "Archipelago nécessite les fonctions expérimentales dans les réglages de contribution",
   "notice.refused.palace-off": "Ce slot contient le Palais de l'Épée de Quatre, mais l'option Donjon supplémentaire est désactivée dans ce profil. Activez-la dans les réglages GBA, laissez Original sécurisé désactivé, puis relancez le jeu.",
   "range.from-to": "{low} à {high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# objectif atteint} other {# objectifs atteints}}",
   "notice.many.releases": "{count, plural, one {# libération ou récupération} other {# libérations et récupérations}}",
   "notice.many.deaths": "{count, plural, one {# mort} other {# morts}}",
-  "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}"
+  "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}",
+  "group.minigames": "Mini-jeux",
+  "minigame.name.chest": "Jeu des coffres, village des Hors-la-loi",
+  "minigame.name.kakariko": "Jeu des coffres, Cocorico",
+  "minigame.name.lost-woods": "Jeu des coffres, Bois perdus",
+  "minigame.name.digging": "Jeu de creusage",
+  "minigame.name.archery": "Tir à l'arc"
 }

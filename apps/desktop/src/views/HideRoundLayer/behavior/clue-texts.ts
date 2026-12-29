@@ -8,11 +8,12 @@ const regionName = (region: string | undefined): string[] => all('location').fil
 
 const clueTexts = ({ store: { clues }, t }: RoundLinesRequest): string[] => {
   const { world, region, indoors, music } = clues;
+  const song = KNOWN_MUSIC.find((id) => id === music);
   return [
     ...(world === undefined ? [] : [t(`hide-and-seek:clue.world.${world}`)]),
     ...regionName(region),
     ...(indoors === undefined ? [] : [t(`hide-and-seek:clue.indoors.${indoors ? 'yes' : 'no'}`)]),
-    ...(music !== undefined && KNOWN_MUSIC.has(music) ? [t('hide-and-seek:clue.music.plays', { song: t(`hide-and-seek:song.${music}`) })] : []),
+    ...(song === undefined ? [] : [t('hide-and-seek:clue.music.plays', { song: t(`hide-and-seek:song.${song}`) })]),
   ];
 };
 

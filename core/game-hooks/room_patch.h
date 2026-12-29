@@ -7,7 +7,7 @@
 #include "src/types.h"
 
 // This feature's bit in the WRAM gate word kRam_Features4, under the sprite packs' top bit. The bits
-// below it are listed in features.h, flute_dig_spot.h and digging_game.h; GameHook_ParityMask strips
+// below it are listed in features.h, flute_dig_spot.h and minigames/seed_tables.h; GameHook_ParityMask strips
 // this one under Vanilla Safe.
 enum { kRoomPatch_Gate = 1u << 30 };
 

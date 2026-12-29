@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind data */
+import { MAP_ENTRY_VARIABLES } from './map-page-variables-table.constants';
 import type { HudVariableDef } from './variables.type';
 
 const HUD_ENTRY_VARIABLES: readonly HudVariableDef[] = [
@@ -23,6 +24,7 @@ const HUD_ENTRY_VARIABLES: readonly HudVariableDef[] = [
   { name: 'can_swap', note: { key: 'hud:variable.can-swap.note' } },
   { name: 'versions', note: { key: 'hud:variable.versions.note' } },
   { name: 'custom_order', note: { key: 'hud:variable.custom-order.note' } },
+  ...MAP_ENTRY_VARIABLES,
 ];
 
 const CURSOR_NAMES = ['owned', 'worn', 'picked', 'focused'] as const;

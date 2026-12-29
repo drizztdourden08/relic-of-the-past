@@ -6,4 +6,6 @@ const MAX_PANELS = 24;
 const MENU_PATH = 'layout.menu';
 const QUICK_PATH = 'layout.quick';
 
-export { MAX_PAGES, MAX_PAGE_LEVELS, MAX_PANELS,MENU_PATH, QUICK_PATH };
+const CHOICE_ID = /^[A-Za-z][\w-]*$/;
+
+export { CHOICE_ID, MAX_PAGES, MAX_PAGE_LEVELS, MAX_PANELS, MENU_PATH, QUICK_PATH };

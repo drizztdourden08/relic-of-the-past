@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
-import { DIALOG_FRAME_LOOK } from '@rotp/features';
+import { DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
@@ -65,6 +65,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDiving: false,
   wallmastersStayDefeated: false,
   walkSpeed: 1,
+  ...FLYING_TILES_DEFAULTS,
   itemSwitchLR: false,
   itemSwitchLRLimit: false,
   mirrorToDarkworld: false,
@@ -144,7 +145,17 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudCountdownStyle: 'pixel',
   mapMemory: true,
   hudStreamerMode: false,
-  hudMenuOrder: { sorts: {}, orders: {} },
+  hudButtonSize: 100,
+  hudMaps: 'hud',
+  minimap: 'hud',
+  minimapShape: 'hud',
+  minimapCorner: 'bottom-right',
+  minimapSize: 12,
+  minimapZoom: 'middle',
+  minimapStrength: 90,
+  minimapSigns: ['doors', 'caves', 'stairs', 'chests', 'name'],
+  minimapTurns: false,
+  hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
 
   titleScreen: 'reimagined',
   originalTitle: 'us',

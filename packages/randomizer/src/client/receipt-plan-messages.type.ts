@@ -5,6 +5,7 @@ import type { ReceiptCountOf } from '../receipt-text/receipt-counts';
 import type { ReceiptVoice } from '../receipt-text/receipt-voice';
 import type { ShownPlayerOf } from '../world/telepathic-hints';
 import type { ForeignItemOf } from './foreign-item-line';
+import type { PlanMinigameLines } from './minigame-session';
 import type { PlanHintLine } from './hint-messages.type';
 import type { PlanPondDemandLines } from './pond-demand-messages';
 
@@ -44,6 +45,7 @@ interface PlanReceiptTexts {
   pondLines: PlanPondLines;
   wishPondLines: PlanWishPondLines;
   pondDemandLines: PlanPondDemandLines;
+  minigameLines: PlanMinigameLines;
   hintLines: readonly PlanHintLine[];
 }
 

@@ -9,6 +9,7 @@ interface GiverTexts {
   sickKid: Speech;
   oldMan: Speech;
   stumpy: Speech;
+  mazeStart: Speech;
   mazeRace: Speech;
   merchantOffers: Question;
   merchantSoldOut: Speech;

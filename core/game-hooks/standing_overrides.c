@@ -81,6 +81,7 @@ static void GrantStandingEntry(const StandingOverride *entry) {
 }
 
 bool GameHook_OverrideStandingAbsorption(int k) {
+  if (GameHook_TakeDugItem(k)) return true;
   const StandingOverride *entry = FindStandingOverride(k);
   if (entry == NULL) return false;
   sprite_state[k] = 0;
@@ -119,6 +120,7 @@ int GameHook_StandingOverrideItem(int k) {
 }
 
 bool GameHook_DrawStandingOverride(int k) {
+  if (GameHook_DrawDugItem(k)) return true;
   return GameHook_DrawStandingOverrideAt(k, 0, 0);
 }
 

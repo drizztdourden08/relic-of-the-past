@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { CSSProperties } from 'react';
+import type { CSSProperties, HTMLAttributes } from 'react';
 import type {
   HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuPress, HudMenuState, HudMenuView, PlacedNode, Size,
 } from '@rotp/hud';
@@ -71,7 +71,9 @@ interface MenuEngine {
   send: (eventOf: MenuEventOf) => void;
 }
 
+type ZoomHandlers = Pick<HTMLAttributes<HTMLElement>, 'onWheel' | 'onTouchMove' | 'onTouchEnd'>;
+
 export type {
-  GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade,
-  MenuFadeInput, MenuFeed, MenuSessionProps, TapRelay,
+  GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade, MenuFadeInput,
+  MenuFeed, MenuSessionProps, TapRelay, ZoomHandlers,
 };

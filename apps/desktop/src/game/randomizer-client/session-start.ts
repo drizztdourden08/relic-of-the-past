@@ -1,14 +1,19 @@
 /* @layer bridge-wasm @kind logic */
 import { log } from '../../log-bus';
-import { armDiggingGame } from '../digging-game';
+import { activeRace } from '../race/active-race';
 import { armFluteDigSpot } from '../flute-dig-spot';
 import { armReceiptGates } from '../receipt-grants';
 import { armDungeonItemGrants } from '../dungeon-item-grants';
 import { applyGearIcons } from '../gear-icons';
 import { applyQuiverIcon } from '../quiver-icon';
 import { applyCurrencySymbols } from '../currency-symbols';
+import { armMazeRace } from '../maze-field';
+import { armMinigameTables } from '../minigames';
+import { armMedallionGates } from '../medallion-gates';
+import { armSellerPrices } from '../seller-prices';
+import { armStartItems } from '../start-items';
 import { armTelepathicHints } from '../telepathic-hints';
-import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf } from '@rotp/randomizer';
+import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf, minigameSessionOf, withRaceLuck } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
 import { startSessionReceiptTexts } from './receipt-text-refresh';
 import { applyOverrides, pollEntriesOf } from './apply-overrides';
@@ -34,8 +39,9 @@ const refuseSession = (plan: PhysicalPlan, tag: string): SessionArmResult => {
 };
 
 const armSessionFromPlacement = async (
-  placement: Placement, tag: string, hooks: SessionStartHooks,
+  given: Placement, tag: string, hooks: SessionStartHooks,
 ): Promise<SessionArmResult> => {
+  const placement = activeRace() === undefined ? given : withRaceLuck(given);
   const { stats } = placement;
   const capacity = capacitySessionOf(stats.capacity, stats.capacityProgressive, stats.capacityBonus);
   primeCapacitySession(capacity);
@@ -53,9 +59,12 @@ const armSessionFromPlacement = async (
   }
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
-  armDiggingGame(placement.diggingGame);
+  armMazeRace(placement);
+  armMedallionGates(placement);
+  armSellerPrices(placement.sellers);
   armReceiptGates();
   armDungeonItemGrants();
+  armStartItems(placement.startItems);
   await armCapacitySession(capacity, tag, receiptTexts);
   await applyGearIcons(tag);
   await applyQuiverIcon(tag);
@@ -65,6 +74,9 @@ const armSessionFromPlacement = async (
   applyOverrides(plan, messageIdOf, tag);
   armWishPondSession(wishPondSessionOf(placement, plan, { messageIdOf, fireIdOf: allocateFireId, lines: receiptTexts.wishPondMessages }), tag);
   armPondDemandSession(pondDemandSessionOf(placement, resolveLocalItemId, receiptTexts.pondDemandMessagesOf), tag);
+  armMinigameTables(minigameSessionOf(placement, plan, {
+    messageIdOf, fireIdOf: allocateFireId, receiveIdOf: resolveLocalItemId, priceMessagesOf: receiptTexts.minigamePriceMessagesOf,
+  }), tag);
   return { ok: true, plan, receiptTexts, messageIdOf, pollEntries: pollEntriesOf(plan, tag) };
 };
 

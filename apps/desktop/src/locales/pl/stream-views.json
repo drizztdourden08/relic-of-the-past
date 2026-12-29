@@ -99,5 +99,9 @@
   "option.seconds": "Sekundy na ekranie",
   "option.rows": "Wiersze",
   "option.areas": "Według obszaru",
-  "option.columns": "Kolumny"
+  "option.columns": "Kolumny",
+  "route.minimap": "Minimapa",
+  "route.map": "Mapa lochu",
+  "note.minimap": "Puste, gdy minimapa jest wyłączona.",
+  "note.map": "Puste poza lochami."
 }

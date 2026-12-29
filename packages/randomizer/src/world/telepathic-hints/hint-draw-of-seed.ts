@@ -1,5 +1,7 @@
 /* @layer shared-game @kind logic */
 import { createRng } from '../../rng';
+import { lastPlacesOf } from '../minigames/places/last-places-of';
+import { minigameSettingsOf } from '../minigames/settings';
 import { awkwardHints } from './awkward-hints';
 import { hintsModeOfValues } from './hints-mode-of-values';
 import { hintsStreamOf } from './hints-stream-of';
@@ -11,7 +13,7 @@ const hintDrawOfSeed = ({ seed, snapshot }: Pick<HintPlanSources, 'seed' | 'snap
   if (mode === 'off') return undefined;
   const rng = createRng(hintsStreamOf(seed));
   const spots = rng.shuffle([...HINT_MESSAGE_IDS]);
-  const awkward = awkwardHints(rng);
+  const awkward = awkwardHints(rng, lastPlacesOf(minigameSettingsOf(snapshot.values)));
   return { mode, rng, spots, awkward, itemCount: Math.min(ITEM_HINT_COUNT[mode], spots.length - awkward.length) };
 };
 

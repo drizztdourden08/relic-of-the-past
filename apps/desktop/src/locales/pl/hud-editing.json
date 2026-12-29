@@ -186,5 +186,7 @@
   "summary.image": "obraz",
   "summary.linear": "liniowy",
   "summary.radial": "promienisty",
-  "summary.inset": "wewnętrzny"
+  "summary.inset": "wewnętrzny",
+  "toolbar.map": "Mapa",
+  "toolbar.map.hint": "Teren wokół Linka albo piętro lochu."
 }

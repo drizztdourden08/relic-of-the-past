@@ -11,7 +11,8 @@ type ShopPondDefaults = Required<Pick<
 
 type ItemDefaults = Required<Pick<
   FillWorldOptions,
-  'progressiveTiers' | 'progressiveModes' | 'itemPower' | 'retroBow' | 'dungeonItems' | 'accessibility' | 'difficulty'
+  'progressiveTiers' | 'progressiveModes' | 'itemPower' | 'retroBow' | 'dungeonItems' | 'dungeonKeys'
+  | 'accessibility' | 'difficulty'
 >>;
 
 type FillDefaults = ScopeDefaults & ShopPondDefaults & ItemDefaults;

@@ -47,4 +47,4 @@ type HideNote = HelloNote | TableNote | AskNote | CluesNote | WarmthNote | SpotN
 
 type HideMessage = { kind: 'note'; note: HideNote } | { kind: 'piece'; bytes: Uint8Array };
 
-export type { AskNote, ClueValues, CluesNote, HideMessage, HideNote, SpotNote, TableNote };
+export type { ClueValues, HideMessage, HideNote };

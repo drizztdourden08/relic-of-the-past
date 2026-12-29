@@ -9,6 +9,7 @@ export type { GearTiers } from '../../gear-ownership/gear-ownership.type';
 export { keepOwnedGear } from '../../gear-ownership/keep-owned-gear';
 export { ownedMax } from '../../gear-ownership/owned-max';
 export { itemPowerState } from '../../item-power/item-power-state';
+export type { SeedTable } from '../../item-power/item-power-state.type';
 export { itemPowerWordOf } from '../../item-power/item-power-word-of';
 export { ITEM_POWER_BIT, ITEM_POWER_GATE_WORD } from '../../item-power/item-power.constants';
 export { PlayerState, playerStates } from '../../player-state-rules';

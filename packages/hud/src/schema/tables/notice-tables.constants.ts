@@ -13,8 +13,8 @@ const NOTICE_PLACE_TABLE: HudFieldTable<HudNoticePlace> = {
     label: { key: 'hud:schema.notice.stack' },
   },
   gap: { type: 'integer', group: 'placement', min: 0, label: { key: 'hud:schema.notice.gap' } },
-  insetX: { type: 'integer', group: 'placement', min: 0, label: { key: 'hud:schema.notice.inset-x' } },
-  insetY: { type: 'integer', group: 'placement', min: 0, label: { key: 'hud:schema.notice.inset-y' } },
+  insetX: { type: 'value', group: 'placement', min: 0, label: { key: 'hud:schema.notice.inset-x' } },
+  insetY: { type: 'value', group: 'placement', min: 0, label: { key: 'hud:schema.notice.inset-y' } },
   max: { type: 'integer', group: 'placement', min: 1, label: { key: 'hud:schema.notice.max' } },
 };
 

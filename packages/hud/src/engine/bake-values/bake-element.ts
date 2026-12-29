@@ -2,6 +2,7 @@
 import { isWords } from '../resolve-text/is-words';
 import { bakeFields } from './bake-fields';
 import { bakePart } from './bake-part';
+import { PICTURES_VALUES } from './bake-part.constants';
 import { bakeShapeOutline } from './bake-shape-outline';
 import { bakeValue } from './bake-value';
 import type { HudNode } from '../../types/hud-node';
@@ -28,6 +29,7 @@ const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
         ...(element.armor !== undefined ? { armor: bakeValue(element.armor, scope) } : {}),
         ...(element.outline ? { outline: bakeShapeOutline(element.outline, scope) } : {}),
         ...(element.bands !== undefined ? { bands: bakeValue(element.bands, scope) } : {}),
+        ...(element.pictures ? { pictures: bakeFields(element.pictures, PICTURES_VALUES, scope) } : {}),
       },
     };
   }

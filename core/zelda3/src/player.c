@@ -5256,6 +5256,7 @@ void StartMovementCollisionChecks_X_HandleOutdoors() {  // 87c8e9
     } else {
       LinkHop_FindTileToLandOnSouth();
     }
+    GameHook_SideJumpLanded();
     link_x_coord = xbak;
     return;
   }  // endif_5
@@ -6767,6 +6768,8 @@ void DiggingGameGuy_AttemptPrizeSpawn() {  // 9dfd5c
   static const int8 kDiggingGameGuy_Xvel[2] = { -16, 16 };
   static const int8 kDiggingGameGuy_X[2] = { 0, 19 };
   static const uint8 kDiggingGameGuy_Items[4] = { 0xdb, 0xda, 0xd9, 0xdf };
+  if (GameHook_DigByList())
+    return;
 
   beamos_x_hi[1]++;
   if (link_y_coord >= 0xb18)
@@ -6778,7 +6781,7 @@ void DiggingGameGuy_AttemptPrizeSpawn() {  // 9dfd5c
     item_to_spawn = kDiggingGameGuy_Items[j];
     break;
   case 4:
-    if (beamos_x_hi[0] || !GameHook_DiggingGameWins(beamos_x_hi[1]))
+    if (beamos_x_hi[0] || beamos_x_hi[1] < 25 || GetRandomNumber() & 3)
       return;
     item_to_spawn = beamos_x_hi[0] = 0xeb;
     break;

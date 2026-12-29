@@ -22,6 +22,7 @@ const choiceValuesOf = (choices: RandomizerOptionChoices): Readonly<Record<strin
   ...itemPowerValuesOf(choices.itemPower),
   ...difficultyValuesOf(choices.difficulty),
   ...storyGateValuesOf(choices.storyGates),
+  ...choices.settingBlocks,
 });
 
 export { choiceValuesOf };
