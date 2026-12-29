@@ -15,6 +15,17 @@ uint8 OriginalQuirks_WantedByte(void) {
   return (g_wanted_gate_words[3] & kFeatures3_VanillaSafe) ? 0 : g_wanted_original_quirks;
 }
 
+int GameHook_PadDirections(int inputs) {
+  enum { kUpDown = 0x30, kLeftRight = 0xc0 };
+  if (OriginalQuirks_WantedByte() & kOriginalQuirk_OppositeDirections)
+    return inputs;
+  if ((inputs & kUpDown) == kUpDown)
+    inputs &= ~kUpDown;
+  if ((inputs & kLeftRight) == kLeftRight)
+    inputs &= ~kLeftRight;
+  return inputs;
+}
+
 // |quirks| is a set of kOriginalQuirk_* bits, 0 for the vendored game. It takes effect with the next frame.
 EMSCRIPTEN_KEEPALIVE
 void WasmSetOriginalQuirks(int quirks) {

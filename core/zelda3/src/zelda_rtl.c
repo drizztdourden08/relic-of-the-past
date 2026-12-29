@@ -1516,9 +1516,8 @@ uint32 ZeldaGetEffectiveGateWord(int index) {
 
 bool ZeldaRunFrame(int inputs) {
 
-  // Avoid up/down and left/right from being pressed at the same time
-  if ((inputs & 0x30) == 0x30) inputs ^= 0x30;
-  if ((inputs & 0xc0) == 0xc0) inputs ^= 0xc0;
+  // Up/down and left/right cannot be pressed at the same time, unless the player asked for it.
+  inputs = GameHook_PadDirections(inputs);
 
   frame_ctr_dbg++;
 

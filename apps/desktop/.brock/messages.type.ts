@@ -7114,6 +7114,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.clash.clear': { name: string | number };
     'profiles:controls.clash.note': Record<never, never>;
     'profiles:controls.clash.row': { label: string | number; name: string | number };
+    'profiles:controls.directions.opposite.description': Record<never, never>;
+    'profiles:controls.directions.opposite.label': Record<never, never>;
+    'profiles:controls.directions.title': Record<never, never>;
     'profiles:controls.groups.menu.hint': Record<never, never>;
     'profiles:controls.groups.menu.title': Record<never, never>;
     'profiles:controls.groups.movement.hint': Record<never, never>;
@@ -7195,6 +7198,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.tabs.background': Record<never, never>;
     'profiles:controls.tabs.cheats': Record<never, never>;
     'profiles:controls.tabs.cheats-title': Record<never, never>;
+    'profiles:controls.tabs.directions': Record<never, never>;
     'profiles:controls.tabs.modern': Record<never, never>;
     'profiles:controls.tabs.modern-only': Record<never, never>;
     'profiles:controls.tabs.open-menu': Record<never, never>;
@@ -10589,6 +10593,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.jaScreenEdges': Record<never, never>;
     'search-words:setting.jaFallTouch': Record<never, never>;
     'search-words:setting.jaBombRecoil': Record<never, never>;
+    'search-words:setting.oppositeDirections': Record<never, never>;
     'search-words:setting.dialogSpeed': Record<never, never>;
     'search-words:setting.dialogHoldToAccelerate': Record<never, never>;
     'search-words:setting.dialogFillOnB': Record<never, never>;

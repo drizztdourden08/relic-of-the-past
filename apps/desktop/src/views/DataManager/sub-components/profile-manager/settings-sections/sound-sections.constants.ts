@@ -36,6 +36,7 @@ const CONTROLS_SECTION: SettingsSection = {
     { key: 'mapOnSelect', label: msg('data-manager:settings-sections.label.map-on-select') },
     { key: 'hapticsEnabled', label: msg('data-manager:settings-sections.label.haptics-enabled') },
     { key: 'inputWhileUnfocused', label: msg('data-manager:settings-sections.label.input-while-unfocused') },
+    { key: 'oppositeDirections', label: msg('profiles:controls.directions.opposite.label') },
   ],
 };
 

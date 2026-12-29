@@ -2745,8 +2745,7 @@ void LinkItem_Book() {  // 87a471
     return;
   button_mask_b_y &= ~0x40;
   if (byte_7E02ED) {
-    if (!GameHook_PrayerWaitsForMessage())
-      Link_PerformDesertPrayer();
+    Link_PerformDesertPrayer();
   } else {
     Ancilla_Sfx2_Near(60);
   }
