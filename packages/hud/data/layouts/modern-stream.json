@@ -3293,8 +3293,8 @@
       },
       {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 3, "top": 40}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 1"}},
       {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 105, "top": 9}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
-      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 3, "bottom": 14}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
-      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 3, "bottom": -3}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
+      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 3, "bottom": 22}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
+      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 3, "bottom": 5}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
       {
         "kind": "element",
         "id": "countdown",

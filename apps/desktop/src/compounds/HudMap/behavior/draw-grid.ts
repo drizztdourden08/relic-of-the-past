@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind logic */
 import { GRID_LINE, SCREEN_CELLS } from '../HudMap.constants';
-import type { GridDrawing, MapBox, MapSight } from '../HudMap.type';
+import type { GridDrawing } from '../HudMap.type';
 
 const linesIn = (middle: number, room: number): number[] => {
   const first = Math.ceil((middle - room / 2) / SCREEN_CELLS) * SCREEN_CELLS;

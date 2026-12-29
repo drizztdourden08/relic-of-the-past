@@ -6,7 +6,7 @@ import { drawMark } from './draw-mark';
 import { drawSign } from './draw-sign';
 import { keptPiece } from './kept-piece';
 import { HERO_GLOW, HERO_PATH, MARK_SIZES } from './mark-paths.constants';
-import type { HudMapProps, MapDrawing, MapPiece, MapPose, MapSight } from '../HudMap.type';
+import type { MapDrawing, MapPiece, MapPose } from '../HudMap.type';
 
 const inSight = ({ x, y }: MapPiece, { sight, size }: MapDrawing): boolean => {
   const reach = Math.hypot(size.w, size.h) / 2 / sight.scale + SCREEN_CELLS * 0.75;

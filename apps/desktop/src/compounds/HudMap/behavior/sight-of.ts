@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind logic */
 import { FLOOR_MARGIN, ROOM_CELLS, SCREEN_CELLS } from '../HudMap.constants';
-import type { HudMapProps, HudMapView, MapPose, MapSight, SightArgs } from '../HudMap.type';
+import type { HudMapView, MapPose, MapSight, SightArgs } from '../HudMap.type';
 
 const roomMiddle = (pieces: HudMapView['pieces'], pose: MapPose): { x: number; y: number } => {
   const at = pieces.find(({ x, y }) => pose.x >= x && pose.x < x + SCREEN_CELLS && pose.y >= y && pose.y < y + SCREEN_CELLS);

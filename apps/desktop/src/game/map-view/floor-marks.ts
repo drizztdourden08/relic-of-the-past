@@ -3,7 +3,6 @@ import type { MapMark } from '@app/compounds/HudMap';
 import { roomMarks } from './room-marks';
 import { BOSS_BEATEN } from './map-view.constants';
 import type { FloorPlan } from './map-page.type';
-import type { MapSignGroup } from './map-view.type';
 
 const bossMark = ({ map, facts, rooms }: FloorPlan): MapMark[] => {
   const at = rooms.find(({ id }) => id === map.bossRoom);

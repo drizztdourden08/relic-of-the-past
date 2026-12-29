@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { drawMap } from './draw-map';
 import { easedSight } from './eased-sight';
 import { sightOf } from './sight-of';
-import type { HudMapProps, MapSight, ShownSight } from '../HudMap.type';
+import type { HudMapProps, ShownSight } from '../HudMap.type';
 
 const useMapPainter = (props: HudMapProps): ((ctx: CanvasRenderingContext2D, now: number) => void) => {
   const latest = useRef(props);
