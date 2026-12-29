@@ -19,6 +19,8 @@ const MINIGAME_PLACES: readonly MinigamePlaces[] = [
   { id: 'lost-woods', label: 'Lost Woods Chest Game', region: 'region-116', record: 'screen-215', locations: numbered('lost-woods', 1, MOST_ITEMS) },
   { id: 'digging', label: 'Digging Game', region: 'region-037', record: DIGGING_PRIZE, locations: [DIGGING_PRIZE, ...numbered('digging', 2, MOST_ITEMS)] },
   { id: 'archery', label: 'Archery Game', region: 'region-137', record: 'screen-469', locations: numbered('archery', 1, MOST_GOALS) },
+  { id: 'grove-ball', label: 'Grove Ball Game', region: 'region-002', record: 'screen-056', locations: numbered('grove-ball', 1, MOST_ITEMS) },
+  { id: 'grove-pots', label: 'Grove Pot Game', region: 'region-037', record: 'screen-274', locations: numbered('grove-pots', 1, MOST_ITEMS) },
 ];
 
 const MINIGAME_PLACE_BY_LOCATION: ReadonlyMap<string, MinigamePlace> = new Map(

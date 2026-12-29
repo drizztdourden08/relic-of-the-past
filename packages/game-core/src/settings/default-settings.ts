@@ -64,6 +64,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   turnWhileDashing: false,
   allowDiving: false,
   wallmastersStayDefeated: false,
+  groveGames: false,
   walkSpeed: 1,
   ...FLYING_TILES_DEFAULTS,
   itemSwitchLR: false,

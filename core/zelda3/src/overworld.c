@@ -1547,6 +1547,7 @@ void Module09_2A_00_ScrollToLand() {  // 82b532
 // parallax drifts against the static scene.
 
 void Overworld_OperateCameraScroll() {  // 82bb90
+  if (GameHook_GroveCamera()) return;
   int z = (allow_scroll_z && link_z_coord != 0xffff) ? link_z_coord : 0;
   uint16 y = link_y_coord - z + 12;
 
