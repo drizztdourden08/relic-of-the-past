@@ -1626,8 +1626,8 @@
             "id": "hearts",
             "direction": "row",
             "wrap": true,
-            "gap": {"x": 0.9, "y": 0.9},
-            "size": {"w": {"px": 58.3}},
+            "gap": {"x": 0, "y": 0},
+            "size": {"w": {"px": 59}},
             "children": [
               {
                 "kind": "element",
@@ -1637,45 +1637,87 @@
                   "count": {"from": "data", "expr": "ceil(life_max / 8)"},
                   "item": "min(max(life_current - index * 8, 0), 8) / 8",
                   "child": {
-                    "kind": "element",
-                    "id": "heart-shape",
-                    "element": {
-                      "type": "shape",
-                      "shape": "heart",
-                      "look": "flat",
-                      "fill": {"from": "data", "expr": "item"},
-                      "colors": {"fill": "#e0283c", "empty": "rgba(20, 4, 7, 0.45)", "rim": "#140407"},
-                      "outline": {
-                        "width": 0.55,
-                        "rimWidth": 1.2,
-                        "of": {"from": "data", "expr": "armor_percent"},
-                        "steps": [
-                          {"from": 0, "color": "#ffffff"},
-                          {"from": 25, "color": "#a9d4ff"},
-                          {"from": 50, "color": "#4f9dff"},
-                          {"from": 75, "color": "#ffc83d"},
-                          {"from": 100, "color": "#c98bff"}
-                        ]
+                    "kind": "container",
+                    "id": "heart-cell",
+                    "layout": "grid",
+                    "columns": ["fill"],
+                    "rows": ["fill"],
+                    "size": {"w": {"px": 5.9}, "h": {"px": 5.9}},
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "heart-shell",
+                        "$comment": "The shell follows the mail: clear, silver with the Blue Mail, gold with the Red Mail.",
+                        "element": {
+                          "type": "switch",
+                          "cases": [
+                            {"when": "armor >= 2", "node": {"kind": "element", "id": "heart-shell-gold", "element": {"type": "sprite", "file": "art/modern/shell-gold"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}},
+                            {"when": "armor == 1", "node": {"kind": "element", "id": "heart-shell-silver", "element": {"type": "sprite", "file": "art/modern/shell-silver"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}}
+                          ],
+                          "otherwise": {"kind": "element", "id": "heart-shell-clear", "element": {"type": "sprite", "file": "art/modern/shell-clear"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}
+                        }
+                      },
+                      {
+                        "kind": "element",
+                        "id": "heart-shape",
+                        "element": {
+                          "type": "shape",
+                          "shape": "heart",
+                          "look": "picture",
+                          "fill": {"from": "data", "expr": "item"},
+                          "pictures": {"full": "art/modern/heart", "empty": "art/modern/heart-empty", "from": 0.1883, "to": 0.8117}
+                        },
+                        "size": {"w": "fill", "h": "fill"},
+                        "place": {"column": 1, "row": 1}
                       }
-                    },
-                    "size": {"w": {"px": 5}, "h": {"px": 5}}
+                    ]
                   }
                 }
               }
             ]
           },
           {
-            "kind": "element",
-            "id": "magic-bar",
-            "element": {
-              "type": "shape",
-              "shape": "magic-bar",
-              "look": "flat",
-              "fill": {"from": "data", "expr": "magic_current / magic_max"},
-              "colors": {"fill": "#00d800", "empty": "rgba(16, 16, 16, 0.45)", "rim": "#101010"},
-              "outline": {"width": 0.5, "steps": [{"from": 0, "color": "rgba(244, 236, 236, 0.85)"}]}
-            },
-            "size": {"w": {"px": 57.9}}
+            "kind": "container",
+            "id": "magic",
+            "$comment": "The outer columns are the empty rim of a heart drawing, so the bar ends where the first and the tenth heart end.",
+            "layout": "grid",
+            "columns": [{"px": {"from": "data", "expr": "armor == 0 ? 0.82 : 0.37"}}, "fill", {"px": {"from": "data", "expr": "armor == 0 ? 0.82 : 0.37"}}],
+            "rows": ["fill"],
+            "size": {"w": "fill", "h": {"px": 4.6}},
+            "children": [
+              {
+                "kind": "element",
+                "id": "magic-edge",
+                "element": {"type": "spacer"},
+                "size": {"w": "fill", "h": "fill"},
+                "place": {"column": 2, "row": 1},
+                "style": {"border": {"width": 0.4, "color": "#101010"}, "radius": 999}
+              },
+              {
+                "kind": "element",
+                "id": "magic-line",
+                "element": {"type": "spacer"},
+                "size": {"w": "fill", "h": "fill"},
+                "margin": {"top": 0.3, "right": 0.3, "bottom": 0.3, "left": 0.3},
+                "place": {"column": 2, "row": 1},
+                "style": {"background": "rgba(16, 16, 16, 0.45)", "border": {"width": 0.36, "color": "rgba(244, 236, 236, 0.85)"}, "radius": 999}
+              },
+              {
+                "kind": "element",
+                "id": "magic-bar",
+                "element": {
+                  "type": "bar",
+                  "value": {"from": "data", "expr": "magic_current"},
+                  "max": {"from": "data", "expr": "magic_max"},
+                  "fill": "#00d800",
+                  "track": "rgba(0, 0, 0, 0)"
+                },
+                "size": {"w": "fill", "h": "fill"},
+                "margin": {"top": 0.95, "right": 0.95, "bottom": 0.95, "left": 0.95},
+                "place": {"column": 2, "row": 1},
+                "style": {"radius": 999}
+              }
+            ]
           },
           {
             "kind": "container",
