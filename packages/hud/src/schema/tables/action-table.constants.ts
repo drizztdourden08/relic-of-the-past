@@ -51,6 +51,12 @@ const ACTION_TABLE: HudActionTable = {
       },
     },
   },
+  'step-choice': {
+    label: { key: 'hud:schema.action.step-choice' }, note: { key: 'hud:schema.action.step-choice.note' },
+    fields: {
+      choice: { type: 'menu-choice', group: 'buttons', required: true, label: { key: 'hud:schema.action.choice' } },
+    },
+  },
   'open-panel': {
     label: { key: 'hud:schema.action.open-panel' }, note: { key: 'hud:schema.action.open-panel.note' },
     fields: { panel: { type: 'panel', group: 'buttons', required: true, label: { key: 'hud:schema.action.panel' } } },

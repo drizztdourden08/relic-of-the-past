@@ -11,6 +11,7 @@ import { leave } from './leave';
 import { pick } from './pick';
 import { place } from './place';
 import { stay } from './stay';
+import { stepChoice } from './step-choice';
 import { stepSort } from './step-sort';
 import { unassign } from './unassign';
 import { use } from './use';
@@ -41,6 +42,7 @@ const HANDLERS: Handlers = {
   wear: (_action, { moment }) => wear(moment),
   use: (_action, { moment }) => use(moment),
   'step-sort': ({ list }, { moment }) => stay(stepSort(moment, list)),
+  'step-choice': ({ choice }, { moment }) => stay(stepChoice(moment, choice)),
   'open-panel': ({ panel }, { moment }) => stay(openPanel(moment, panel)),
   'toggle-panel': ({ panel }, { moment }) => stay(
     moment.state.panels.some(({ id }) => id === panel) ? closePanel(moment, panel) : openPanel(moment, panel),

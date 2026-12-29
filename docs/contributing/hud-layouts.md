@@ -206,7 +206,8 @@ list of swords in Compact stands on top of the dock. One with `focus: false` onl
 another panel. `enter` and `exit` say how it moves: `from` is the side of the screen, `distance` how far.
 
 A container inside the menu can have its own `transition` with `enter` and `exit`. It moves when the
-menu opens and closes, so one part can come from the bottom while another comes from the top.
+menu opens and closes, so one part can come from the bottom while another comes from the top. It also
+moves when a `switch` brings it or takes it away: Compact's two docks slide past each other.
 The `when` of a `transition` can read `delta`, how far a thing moved. A row that goes round uses it to
 glide by one place and to jump when an entry changes sides.
 
@@ -218,6 +219,31 @@ picks one and closes the panel. An entry's `versions` says how many the player h
 
 A page with `tab: false` stays out of the row of tabs. The action `page` opens it.
 
+### Choices of the player
+
+`menu.choices` holds what the player changes with a button while the menu is open. Each choice has an
+`id` and its `values`, a list of whole numbers:
+
+```json
+"choices": [{ "id": "rows", "values": [2, 1] }]
+```
+
+The first value counts until the player changes it. The action `step-choice` takes the next one, and
+after the last value it starts over:
+
+```json
+{ "on": "shoulder-left", "when": "choice_rows == 2", "act": { "do": "step-choice", "choice": "rows" }, "hint": "..." }
+```
+
+- Every formula of the menu, its pages and its panels reads the value as `choice_` and the id. A `-` in
+  the id becomes `_`. The quick menu and the play screen cannot read it.
+- A part reads it through an input. An input of the kind `expression` takes `"choice_rows"`, one of
+  the kind `value` takes `{"from": "data", "expr": "choice_rows"}`.
+- Two presses on one button, each with its own `when`, give a hint that names what the button brings.
+- When the choice puts another list on screen, the cursor stays on the same entry of the same list.
+- The value is kept in the profile beside the order of the lists (`hudMenuOrder`), by its id. A copy of
+  a layout therefore starts with the same choice. A kept value that is not in `values` is ignored.
+
 ### Lists that go round
 
 A container with `scroll: "round-x"` or `"round-y"` keeps the entry under the cursor in the
@@ -225,7 +251,8 @@ middle, and the first entry follows the last. A state such as
 `{"if": "focused", "scale": 1.6}` makes that entry larger.
 
 Compact has its dock in two forms. The element `dock-rows` on its page `items` takes `rows`: 2 for two
-rows that show everything, 1 for one row that goes round with the chosen item large in the middle.
+rows that show everything, 1 for one row that goes round with the chosen item large in the middle. It
+reads the choice `rows`, so the player changes it with a button. Write `"2"` or `"1"` there to fix it.
 
 ## Glyph packs
 

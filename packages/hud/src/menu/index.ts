@@ -4,6 +4,7 @@ export { menuEntries } from './menu-entries';
 export { menuHints } from './menu-hints';
 export { menuScope } from './menu-scope';
 export { openMenu } from './open-menu';
+export { FRESH_MENU } from './open-menu.constants';
 export { layoutQuick, openQuick, reduceQuick } from './quick';
 export { reduceMenu } from './reduce';
 export { resolvePress } from './resolve-press';

@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { choiceNumbers } from '../choices';
 import { chainOf } from '../pages';
 import type { HudMenuState } from '../menu-state.type';
 import type { GroundInput, MenuGround } from '../moment.type';
@@ -20,7 +21,7 @@ const groundOf = ({ menu, state, data, words, panel: asked }: GroundInput): Menu
     panel: menu.panels?.find((one) => one.id === id) ?? null,
     opened: state.panels.find((one) => one.id === id) ?? null,
     numbers: {
-      focused: 0, ...data.numbers, ...pickedNumbers(state.picked),
+      focused: 0, ...choiceNumbers(menu, state), ...data.numbers,...pickedNumbers(state.picked),
       panels_open: state.panels.length, panel_focus: hasFocus ? 1 : 0,
     },
   };

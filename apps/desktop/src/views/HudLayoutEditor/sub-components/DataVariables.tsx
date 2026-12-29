@@ -11,11 +11,11 @@ const DataVariables = (props: Pick<DataSectionProps, 'scope'>) => {
   const t = useT();
   const text = useText();
   const { scope } = props;
-  const { place } = useLayoutRefs();
+  const { place, choices } = useLayoutRefs();
   const [query, setQuery] = useState('');
   const matching = (rows: readonly { name: string; note: string }[]) =>
     rows.filter(({ name, note }) => matchesQuery(query, [name, note]));
-  const rows = matching(variablesForPlace(place).map(({ name, note }) => ({ name, note: text(note) })));
+  const rows = matching(variablesForPlace({ place, choices }).map(({ name, note }) => ({ name, note: text(note) })));
   const texts = matching(textsForPlace(place, true).map(({ name, note }) => ({ name: `{${name}}`, note: text(note) })));
 
   return (

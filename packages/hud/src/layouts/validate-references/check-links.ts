@@ -22,6 +22,11 @@ const checkAction = (record: Record<string, unknown>, site: ReferenceSite): void
   }
 };
 
+const checkChoice = ({ do: action, choice }: Record<string, unknown>, { path, issues, known }: ReferenceSite): void => {
+  if (action !== 'step-choice' || typeof choice !== 'string' || known.choices.has(choice)) return;
+  issues.push({ path: `${path}.choice`, message: ISSUE.noChoice(choice) });
+};
+
 const checkPlayHud = (raw: unknown, { path, issues, known }: ReferenceSite): void => {
   if (!Array.isArray(raw)) return;
   raw.forEach((id: unknown, i) => {
@@ -42,6 +47,7 @@ const checkLinks = (record: Record<string, unknown>, site: ReferenceSite): void 
   }
   checkNode(record.outside, `${path}.outside`, site);
   checkAction(record, site);
+  checkChoice(record, site);
   checkPlayHud(record.playHud, site);
 };
 

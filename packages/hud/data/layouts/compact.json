@@ -2,7 +2,7 @@
   "id": "compact",
   "name": "Compact",
   "builtIn": true,
-  "$comment": "Everything in the two top corners and small. The menu is a dock that comes up from the bottom while the game stays in sight. The dock has two rows or one: set rows on the element dock-rows of the page items to 2 or 1.",
+  "$comment": "Everything in the two top corners and small. The menu is a dock that comes up from the bottom while the game stays in sight. The dock has two rows or one, and the player changes that with a button.",
   "palette": {
     "ink": "rgba(8, 10, 9, 0.66)",
     "ink-deep": "rgba(4, 6, 5, 0.82)",
@@ -816,7 +816,7 @@
               }
             },
             {
-              "on": "shoulder-left",
+              "on": "trigger-left",
               "when": "@moves == 1 and owned == 1 and carrying == 0 and versions > 1 and group_order < 10",
               "act": {"do": "carry"},
               "hint": {
@@ -1108,7 +1108,7 @@
       }
     },
     "dock-hints": {
-      "$comment": "What the buttons do right now: the order at the left, the item in the middle, Save and quit at the right.",
+      "$comment": "What the buttons do right now: the rows and the order at the left, the item in the middle, Save and quit at the right.",
       "node": {
         "kind": "container",
         "id": "dock-hints",
@@ -1127,9 +1127,15 @@
             "kind": "container",
             "id": "hints-left",
             "direction": "row",
+            "gap": {"x": 5},
             "place": {"column": 1, "row": 1},
             "justifySelf": "start",
             "children": [
+              {
+                "kind": "element",
+                "id": "hint-rows",
+                "element": {"type": "part", "name": "hint", "with": {"press": "shoulder-left", "color": "$order"}}
+              },
               {
                 "kind": "element",
                 "id": "hint-order",
@@ -1142,7 +1148,7 @@
             "id": "hints-middle",
             "place": {"column": 2, "row": 1},
             "direction": "row",
-            "gap": {"x": 12},
+            "gap": {"x": 8},
             "align": "center",
             "children": [
               {
@@ -1153,7 +1159,7 @@
               {
                 "kind": "element",
                 "id": "hint-carry",
-                "element": {"type": "part", "name": "hint", "with": {"press": "shoulder-left"}}
+                "element": {"type": "part", "name": "hint", "with": {"press": "trigger-left"}}
               },
               {
                 "kind": "element",
@@ -1212,6 +1218,12 @@
         "rows": ["fill"],
         "size": {"w": "fill", "h": {"px": 74}},
         "max": {"w": 352},
+        "transition": {
+          "properties": [],
+          "duration": 0,
+          "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "bottom"},
+          "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "bottom"}
+        },
         "children": [
           {
             "kind": "element",
@@ -1332,6 +1344,12 @@
         "columns": ["fill"],
         "rows": ["fill"],
         "size": {"w": "fill", "h": {"px": 60}},
+        "transition": {
+          "properties": [],
+          "duration": 0,
+          "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "bottom"},
+          "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "bottom"}
+        },
         "children": [
           {
             "kind": "element",
@@ -1486,8 +1504,8 @@
       }
     },
     "dock": {
-      "$comment": "The dock itself. rows is the one thing to change: 2 for two rows, 1 for one row with the chosen item large in the middle.",
-      "inputs": {"rows": {"kind": "value", "default": 2}},
+      "$comment": "The dock itself. rows is 2 for two rows, or 1 for one row with the chosen item large in the middle. Each form slides up from the bottom, when the menu opens and when the player changes the rows.",
+      "inputs": {"rows": {"kind": "expression", "default": "2"}},
       "node": {
         "kind": "element",
         "id": "dock-rows",
@@ -1893,6 +1911,7 @@
     "start": "items",
     "remember": true,
     "roleButtons": true,
+    "choices": [{"id": "rows", "values": [2, 1]}],
     "playHud": ["vitals", "buttons"],
     "exit": {"properties": ["opacity"], "duration": 200, "easing": "ease-in"},
     "presses": [
@@ -2376,6 +2395,44 @@
             "when": "carrying == 0",
             "act": {"do": "step-sort", "list": "tools"},
             "hint": "{sort.name}"
+          },
+          {
+            "on": "shoulder-left",
+            "when": "carrying == 0 and choice_rows == 2",
+            "act": {"do": "step-choice", "choice": "rows"},
+            "hint": {
+              "words": {
+                "en": "One row",
+                "de": "Eine Reihe",
+                "es": "Una fila",
+                "fr": "Une rangée",
+                "it": "Una riga",
+                "ja": "1段",
+                "nl": "Eén rij",
+                "pl": "Jeden rząd",
+                "pt": "Uma fileira",
+                "sv": "En rad"
+              }
+            }
+          },
+          {
+            "on": "shoulder-left",
+            "when": "carrying == 0 and choice_rows == 1",
+            "act": {"do": "step-choice", "choice": "rows"},
+            "hint": {
+              "words": {
+                "en": "Two rows",
+                "de": "Zwei Reihen",
+                "es": "Dos filas",
+                "fr": "Deux rangées",
+                "it": "Due righe",
+                "ja": "2段",
+                "nl": "Twee rijen",
+                "pl": "Dwa rzędy",
+                "pt": "Duas fileiras",
+                "sv": "Två rader"
+              }
+            }
           }
         ],
         "root": {
@@ -2389,23 +2446,17 @@
             {
               "kind": "container",
               "id": "dock",
-              "$comment": "The dock slides up from the bottom. Its rows are set on dock-rows below: 2 or 1.",
+              "$comment": "The dock at the bottom. Its rows are the choice of the player called rows: write 2 or 1 on dock-rows below to fix them.",
               "direction": "column",
               "align": "center",
               "size": {"w": "fill"},
               "place": {"column": 1, "row": 1},
               "alignSelf": "end",
-              "transition": {
-                "properties": [],
-                "duration": 0,
-                "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "bottom"},
-                "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "bottom"}
-              },
               "children": [
                 {
                   "kind": "element",
                   "id": "dock-rows",
-                  "element": {"type": "part", "name": "dock", "with": {"rows": 2}}
+                  "element": {"type": "part", "name": "dock", "with": {"rows": "choice_rows"}}
                 }
               ]
             }
