@@ -723,5 +723,10 @@
   "schema.map.key": "Deuren voor kleine sleutels",
   "schema.map.big-key": "Deuren voor de grote sleutel",
   "schema.map.slat": "Schuiven",
-  "variable.map-floors.note": "Hoeveel verdiepingen van de kerker de kaart kan tonen."
+  "variable.map-floors.note": "Hoeveel verdiepingen van de kerker de kaart kan tonen.",
+  "map.floor.hall": "Hal",
+  "map.floor.dark": "Donker",
+  "map.floor.water": "Water",
+  "map.floor.hidden": "Geheim",
+  "variable.map-floors-named.note": "1 als de verdiepingen van de kerker namen hebben in plaats van nummers."
 }

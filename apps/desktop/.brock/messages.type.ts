@@ -6609,6 +6609,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.map.big-key': Record<never, never>;
     'hud:schema.map.slat': Record<never, never>;
     'hud:variable.map-floors.note': Record<never, never>;
+    'hud:map.floor.hall': Record<never, never>;
+    'hud:map.floor.dark': Record<never, never>;
+    'hud:map.floor.water': Record<never, never>;
+    'hud:map.floor.hidden': Record<never, never>;
+    'hud:variable.map-floors-named.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;
@@ -7730,6 +7735,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:role.guest.description': Record<never, never>;
     'race-lobby:server.label': Record<never, never>;
     'race-lobby:server.found': Record<never, never>;
+    'race-lobby:server.search': Record<never, never>;
+    'race-lobby:server.searching': Record<never, never>;
     'race-lobby:server.typed': Record<never, never>;
     'race-lobby:server.address': Record<never, never>;
     'race-lobby:server.placeholder': Record<never, never>;

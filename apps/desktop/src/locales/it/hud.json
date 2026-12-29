@@ -723,5 +723,10 @@
   "schema.map.key": "Porte con chiave piccola",
   "schema.map.big-key": "Porte con chiave grande",
   "schema.map.slat": "Saracinesche",
-  "variable.map-floors.note": "Quanti piani del dungeon può mostrare la mappa."
+  "variable.map-floors.note": "Quanti piani del dungeon può mostrare la mappa.",
+  "map.floor.hall": "Sala",
+  "map.floor.dark": "Buio",
+  "map.floor.water": "Acqua",
+  "map.floor.hidden": "Nascosto",
+  "variable.map-floors-named.note": "1 quando i piani del dungeon hanno un nome invece di un numero."
 }
