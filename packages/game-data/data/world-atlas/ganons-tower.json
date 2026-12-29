@@ -293,7 +293,7 @@
    "things": [["hands",0,24,38,2,2],["hands",0,24,56,2,2],["deed",0,40,10,2,2],["hands",0,40,38,2,2],["hands",0,40,46,2,2],["hands",0,42,50,2,2],["hands",0,52,52,2,2],["hands",0,54,44,2,2],["bombs",0,55,53,4,4]],
    "asks": [["never",[499,500,501]]],
    "ways": [
-    {"kind":"door","from":1871,"walk":1,"to":"room:140","land":2511,"cost":10,"needs":["door:140:1:26:shutter"]},
+    {"kind":"door","from":1871,"walk":1,"to":"room:140","land":2511,"cost":10,"needs":["guess"]},
     {"kind":"door","from":1053,"walk":3,"to":"room:140","land":1059,"cost":10,"needs":["door:140:2:26:small-key"]},
     {"kind":"door","from":1058,"walk":2,"to":"room:140","land":1051,"cost":10,"needs":["door:140:2:26:small-key"]},
     {"kind":"door","from":2319,"walk":0,"to":"room:140","land":1615,"cost":10,"needs":["door:140:1:26:one-sided"]},
@@ -2052,7 +2052,7 @@
    "things": [["hands",0,10,16,2,2],["hands",0,22,23,2,2],["hands",0,34,16,2,2],["hands",0,36,7,2,2],["hands",0,42,38,2,2],["hands",0,42,56,2,2],["hands",0,48,7,2,2],["hands",0,48,16,2,2]],
    "ways": [
     {"kind":"door","from":3105,"walk":2,"to":"room:150","land":3097,"cost":10,"needs":["door:150:0:26:one-sided"]},
-    {"kind":"door","from":3101,"walk":3,"to":"room:150","land":3109,"cost":10,"needs":["door:150:0:26:shutter"]},
+    {"kind":"door","from":3101,"walk":3,"to":"room:150","land":3109,"cost":10,"needs":["guess"]},
     {"kind":"stairs","from":3439,"walk":0,"to":"room:61","land":3119,"cost":17},
     {"kind":"door","from":3173,"walk":2,"to":"room:150","land":3097,"cost":22,"needs":["door:150:0:26:one-sided"]},
     {"kind":"door","from":1093,"walk":2,"to":"room:149","land":1083,"cost":21}

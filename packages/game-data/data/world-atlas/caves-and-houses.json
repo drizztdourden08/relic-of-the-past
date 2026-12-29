@@ -5027,7 +5027,7 @@
    "things": [["deed",0,16,38,2,6],["deed",0,16,54,2,4]],
    "ways": [
     {"kind":"door","from":2351,"walk":0,"to":"room:239","land":1647,"cost":10,"needs":["door:239:0:255:one-sided"]},
-    {"kind":"door","from":1903,"walk":1,"to":"room:239","land":2543,"cost":10,"needs":["door:239:0:255:shutter"]},
+    {"kind":"door","from":1903,"walk":1,"to":"room:239","land":2543,"cost":10,"needs":["guess"]},
     {"kind":"door","from":3871,"walk":1,"to":"overworld:5","land":14201,"cost":12,"entrance":31},
     {"kind":"stairs","from":2447,"walk":0,"to":"room:223","land":6863,"cost":40},
     {"kind":"hole","from":2919,"walk":3,"to":"room:255","land":2921,"cost":34},

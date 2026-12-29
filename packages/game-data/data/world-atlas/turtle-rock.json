@@ -642,7 +642,7 @@
    "things": [["hands",0,8,6,2,2],["hands",0,8,24,2,2],["hands",0,24,6,2,2],["hands",0,24,24,2,2]],
    "ways": [
     {"kind":"door","from":1057,"walk":2,"to":"room:36","land":1049,"cost":10,"needs":["door:36:1:24:one-sided"]},
-    {"kind":"door","from":1903,"walk":1,"to":"room:36","land":2543,"cost":10,"needs":["door:36:3:24:shutter"]},
+    {"kind":"door","from":1903,"walk":1,"to":"room:36","land":2543,"cost":10,"needs":["guess"]},
     {"kind":"door","from":1053,"walk":3,"to":"room:36","land":1061,"cost":10,"needs":["door:36:1:24:shutter"]},
     {"kind":"door","from":2351,"walk":0,"to":"room:36","land":1647,"cost":10,"needs":["door:36:3:24:one-sided"]},
     {"kind":"door","from":1871,"walk":1,"to":"room:36","land":2511,"cost":10,"needs":["door:36:2:24:shutter"]},
