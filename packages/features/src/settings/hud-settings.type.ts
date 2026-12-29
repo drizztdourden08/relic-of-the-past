@@ -4,6 +4,7 @@ import type { TitleSword } from '@rotp/game-data';
 interface HudMenuOrder {
   sorts: Partial<Record<string, string>>;
   orders: Partial<Record<string, readonly string[]>>;
+  choices: Partial<Record<string, number>>;
 }
 
 interface HudSettings {

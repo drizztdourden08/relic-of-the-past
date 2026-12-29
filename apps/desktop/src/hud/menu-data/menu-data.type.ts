@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind types */
 import type { I18n, Message } from '@drizztdourden08/brock-core/i18n';
-import type { HudMenuEntry } from '@rotp/hud';
+import type { HudMenuEntry, HudMenuPress } from '@rotp/hud';
 import type { GameUIState, HeldLadderKind, ItemCell, ModernSlot, SlotAssignment } from '@rotp/game-data';
 
 interface MenuI18n extends Pick<I18n, 't' | 'text'> { language: string }
@@ -17,6 +17,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   assignments: MenuAssignments;
   slots: readonly ModernSlot[];
   sideSlots: readonly number[];
+  freeTriggers: readonly HudMenuPress[];
   dungeonItems: readonly { sprite: string; owned: boolean }[];
   prizesShuffled: boolean;
   playMinutes: number;

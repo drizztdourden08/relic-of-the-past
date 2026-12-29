@@ -255,7 +255,8 @@ list of swords in Compact stands on top of the dock. One with `focus: false` onl
 another panel. `enter` and `exit` say how it moves: `from` is the side of the screen, `distance` how far.
 
 A container inside the menu can have its own `transition` with `enter` and `exit`. It moves when the
-menu opens and closes, so one part can come from the bottom while another comes from the top.
+menu opens and closes, so one part can come from the bottom while another comes from the top. It also
+moves when a `switch` brings it or takes it away: Compact's two docks slide past each other.
 The `when` of a `transition` can read `delta`, how far a thing moved. A row that goes round uses it to
 glide by one place and to jump when an entry changes sides.
 
@@ -298,6 +299,36 @@ The font `title` is the decorated serif of `packages/design/game-text/font/title
 to put a font file in place of the serif of the system. Japanese has a Mincho face behind it. A text can be
 `slant`ed, and `letterCase` knows `small-caps`.
 
+### Choices of the player
+
+`menu.choices` holds what the player changes with a button while the menu is open. Each choice has an
+`id` and its `values`, a list of whole numbers:
+
+```json
+"choices": [{ "id": "rows", "values": [2, 1] }]
+```
+
+The first value counts until the player changes it. The action `step-choice` takes the next one, and
+after the last value it starts over:
+
+```json
+{ "on": "trigger-left", "when": "choice_rows == 2", "act": { "do": "step-choice", "choice": "rows" }, "hint": "..." }
+```
+
+- Every formula of the menu, its pages and its panels reads the value as `choice_` and the id. A `-` in
+  the id becomes `_`. The quick menu and the play screen cannot read it.
+- A part reads it through an input. An input of the kind `expression` takes `"choice_rows"`, one of
+  the kind `value` takes `{"from": "data", "expr": "choice_rows"}`.
+- Two presses on one button, each with its own `when`, give a hint that names what the button brings.
+- On a controller every shoulder button and trigger can be an item button too, and then a press of the
+  layout wins over putting an item there. `trigger_left_free` and `trigger_right_free` are 1 while that
+  trigger is there and is no item button. With it in the `when`, the press takes nothing away and its hint
+  hides too. Most controllers have an item on each trigger, so offer such a choice in a panel as well.
+  Compact does, below Save and quit.
+- When the choice puts another list on screen, the cursor stays on the same entry of the same list.
+- The value is kept in the profile beside the order of the lists (`hudMenuOrder`), by its id. A copy of
+  a layout therefore starts with the same choice. A kept value that is not in `values` is ignored.
+
 ### Lists that go round
 
 A container with `scroll: "round-x"` or `"round-y"` keeps the entry under the cursor in the
@@ -305,7 +336,8 @@ middle, and the first entry follows the last. A state such as
 `{"if": "focused", "scale": 1.6}` makes that entry larger.
 
 Compact has its dock in two forms. The element `dock-rows` on its page `items` takes `rows`: 2 for two
-rows that show everything, 1 for one row that goes round with the chosen item large in the middle.
+rows that show everything, 1 for one row that goes round with the chosen item large in the middle. It
+reads the choice `rows`, so the player changes it with a free left trigger or in the panel of Save and quit. Write `"2"` or `"1"` there to fix it.
 
 ## Glyph packs
 

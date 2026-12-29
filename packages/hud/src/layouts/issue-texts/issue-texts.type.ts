@@ -14,7 +14,7 @@ type IssueText =
   | 'id' | 'text' | 'expression' | 'filled-expression' | 'colour' | 'file' | 'language' | 'text-key'
   | 'credit' | 'based-on' | 'glyph-pack';
 
-type IssueName = 'text' | 'node' | 'page' | 'panel' | 'app-page' | 'picture';
+type IssueName = 'text' | 'node' | 'page' | 'panel' | 'app-page' | 'picture' | 'menu-choice';
 
 type IssueItems = 'slots' | 'extents' | 'shadows' | 'animations' | 'ids';
 

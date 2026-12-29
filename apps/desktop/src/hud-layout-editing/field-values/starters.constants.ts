@@ -9,6 +9,8 @@ const STARTERS: Partial<Record<HudFieldType, (field: HudField, refs: LayoutRefs)
   flag: (field) => field.default ?? true,
   integer: (field) => field.default ?? field.min ?? 0,
   'list-ref': (field) => field.default ?? 'items',
+  'menu-choice': (_field, refs) => refs.choices[0]?.id ?? '',
+  numbers: () => [1, 2],
   node: (_field, refs) => refs.nodes[0]?.id ?? '',
   objects: () => [],
   page: (_field, refs) => refs.pages[0]?.id ?? '',

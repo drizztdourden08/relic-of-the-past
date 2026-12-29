@@ -11,6 +11,7 @@ import { IntegerControl } from './sub-components/IntegerControl';
 import { ListsControl } from './sub-components/ListsControl';
 import { MotionControl } from './sub-components/MotionControl';
 import { NamesControl } from './sub-components/NamesControl';
+import { NumbersControl } from './sub-components/NumbersControl';
 import { PaintControl } from './sub-components/PaintControl';
 import { PictureControl } from './sub-components/PictureControl';
 import { PlayHudControl } from './sub-components/PlayHudControl';
@@ -34,7 +35,9 @@ const FIELD_CONTROLS: Partial<Record<HudFieldType, FieldControl>> = {
   'list-ref': ChoiceControl,
   lists: ListsControl,
   motion: MotionControl,
+  'menu-choice': RefControl,
   names: NamesControl,
+  numbers: NumbersControl,
   node: RefControl,
   object: GroupControl,
   objects: EntriesControl,

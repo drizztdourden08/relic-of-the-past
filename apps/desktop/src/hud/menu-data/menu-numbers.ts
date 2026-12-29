@@ -39,6 +39,8 @@ const menuNumbers = ({ game, cells }: MenuSource): HudMenuData['numbers'] => ({
   play_minutes_rest: game.playMinutes % MINUTES_PER_HOUR,
   file_number: game.fileNumber,
   by_touch: flag(game.byTouch),
+  trigger_left_free: flag(game.freeTriggers.includes('trigger-left')),
+  trigger_right_free: flag(game.freeTriggers.includes('trigger-right')),
   action_slot: slotOf(game, 'roles', ACTION_ROLE),
   cancel_slot: slotOf(game, 'roles', CANCEL_ROLE),
   ...hudSideScope(game.sideSlots),

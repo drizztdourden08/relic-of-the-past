@@ -8,6 +8,7 @@ interface HudPicked extends HudMenuTarget { home: string | null; moving?: boolea
 interface HudArrangement {
   sorts: Partial<Record<HudListName, string>>;
   orders: Partial<Record<HudListName, readonly string[]>>;
+  choices: Partial<Record<string, number>>;
 }
 
 interface HudOpenPanel { id: string; on: HudMenuTarget | null; at: string | null }

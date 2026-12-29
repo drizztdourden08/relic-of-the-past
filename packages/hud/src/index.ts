@@ -2,7 +2,7 @@
 export {
   HUD_ART, HUD_CONTROLLER_KINDS, HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
   HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr,
-  compileExprCacheSize, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
+  compileExprCacheSize, hasTriggers, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
   isHudArt, isHudScopeExtra, isHudVariableName, resolveValue, rupeePicture, sampleControls, suggestVariableName,
 } from './data';
 export type {
@@ -37,8 +37,8 @@ export type { HudIssue, Issues } from './layouts/issue-texts';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
 export { INPUT_NAME, inputProblem } from './layouts/validate-parts';
 export {
-  layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick, resolvePress,
-  showPanel, touchTargetAt,
+  FRESH_MENU, layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick,
+  resolvePress, showPanel, touchTargetAt,
 } from './menu';
 export type {
   FillWords, HudArrangement, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame,

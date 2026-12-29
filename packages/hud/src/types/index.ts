@@ -7,7 +7,7 @@ export type {
   HudControlSlot, HudControllerKind, HudControls, HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec,
 } from './hud-controls';
 export type { HudClusterReveal, HudLayout } from './hud-layout';
-export type { HudMenu, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu } from './hud-menu';
+export type { HudMenu, HudMenuChoice, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu } from './hud-menu';
 export type {
   HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
   HudNoticeValues, HudNotices,
