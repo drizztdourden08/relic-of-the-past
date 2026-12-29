@@ -24,6 +24,8 @@
   "timing.in-step": "Im Takt mit dem Ton",
   "timing.fastest": "So schnell wie möglich",
   "timing.note": "Im Takt warten die Seiten auf den Ton, der länger braucht.",
+  "priority.switch": "Priorität erhöhen, solange eine Seite offen ist",
+  "priority.note": "Hält das Bild ruhig, während ein forderndes Spiel läuft. Wenn die letzte Seite schließt, ist die Priorität wieder normal.",
   "pages-open": "{count, plural, =0 {Keine Seite offen} one {# Seite offen} other {# Seiten offen}}",
   "from.this-computer": "Dieser Computer",
   "from.network": "Lokales Netzwerk",

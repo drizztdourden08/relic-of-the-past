@@ -24,6 +24,8 @@
   "timing.in-step": "Gelijk met het geluid",
   "timing.fastest": "Snelst",
   "timing.note": "Gelijk met het geluid wachten de pagina's op het geluid, dat er langer over doet.",
+  "priority.switch": "Hogere prioriteit zolang een pagina open is",
+  "priority.note": "Houdt het beeld vloeiend terwijl een zwaar spel draait. Als de laatste pagina sluit, is de prioriteit weer normaal.",
   "pages-open": "{count, plural, =0 {Geen pagina open} one {# pagina open} other {# pagina's open}}",
   "from.this-computer": "Deze computer",
   "from.network": "Lokaal netwerk",

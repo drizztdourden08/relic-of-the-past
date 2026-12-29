@@ -24,6 +24,8 @@
   "timing.in-step": "No ritmo do som",
   "timing.fastest": "Mais rápida",
   "timing.note": "No ritmo do som, as páginas esperam o som, que demora mais para chegar.",
+  "priority.switch": "Aumentar a prioridade com uma página aberta",
+  "priority.note": "Mantém a imagem estável enquanto um jogo pesado roda. A prioridade volta ao normal quando a última página fecha.",
   "pages-open": "{count, plural, =0 {Nenhuma página aberta} one {# página aberta} other {# páginas abertas}}",
   "from.this-computer": "Este computador",
   "from.network": "Rede local",

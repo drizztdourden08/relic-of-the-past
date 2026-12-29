@@ -544,7 +544,8 @@ ProjectSpeedRet Bomb_ProjectSpeedTowardsPlayer(int k, uint16 x, uint16 y, uint8 
   uint16 old_x = Sprite_GetX(0), old_y = Sprite_GetY(0), old_z = sprite_z[0];
   Sprite_SetX(0, x);
   Sprite_SetY(0, y);
-  sprite_z[0] = 0;
+  if (!GameHook_OriginalQuirk(kOriginalQuirk_BombRecoil))
+    sprite_z[0] = 0;
   ProjectSpeedRet pt = Sprite_ProjectSpeedTowardsLink(0, vel);
   sprite_z[0] = old_z;
   Sprite_SetX(0, old_x);

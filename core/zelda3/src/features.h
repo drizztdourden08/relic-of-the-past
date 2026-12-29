@@ -15,6 +15,9 @@ enum {
   // carries a dive in progress without the snapshot changing size.
   kRam_DiveTimer = 0x64b,
   kRam_Features0 = 0x64c,
+  // The behaviour of the first Japanese version (core/game-hooks/original_quirks.h), 0 for the vendored game.
+  // One byte of the free gap named below, reconciled each frame through kCheatWramSlots.
+  kRam_OriginalQuirks = 0x65b,
   // The switches of the open world a play mode sets (core/game-hooks/open_world.h), 0 for the plain game.
   // One byte of the free gap named below, reconciled each frame through kCheatWramSlots.
   kRam_OpenWorld = 0x65a,
@@ -112,7 +115,7 @@ enum {
   kFeatures0_PrefillFileName = 2147483648u,
 };
 
-// The 42 split bug-fix toggles (kFeatures1_* / kFeatures2_*) — generated from the Wave-1b catalog.
+// The split bug-fix toggles (kFeatures1_* / kFeatures2_*) — generated from the Wave-1b catalog.
 #include "features_bugfixes.h"
 
 // Hand-authored features2 bits, allocated DOWNWARD from bit 31. The generated catalog above

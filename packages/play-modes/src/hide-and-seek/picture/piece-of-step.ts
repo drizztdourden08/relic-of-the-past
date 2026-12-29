@@ -9,7 +9,7 @@ const pieceOfStep = ({ rules, step, screen, spot, link }: PieceRequest): Picture
   const { kind, around, sizes } = rules.picture;
   if (kind === 'words') return null;
   const size = sizes[step - 1] ?? 'whole';
-  if (size === 'whole') return { x: 0, y: 0, ...screen };
+  if (size === 'whole') return { x: 0, y: 0, width: screen.width, height: screen.height };
   const middle = around === 'link' && link ? link : { x: spot.across * screen.width, y: spot.down * screen.height };
   const width = Math.min(size, screen.width);
   const height = Math.min(size, screen.height);

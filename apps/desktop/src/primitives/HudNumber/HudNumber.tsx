@@ -23,6 +23,7 @@ const HudNumber = (props: HudNumberProps) => {
       {str.split('').map((d, i) => (
         <img
           key={i}
+          alt=""
           src={`${spritesBase}font-digit-${d}${suffix}.png`}
           height={tile}
           draggable={false}

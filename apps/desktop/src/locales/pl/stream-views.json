@@ -24,6 +24,8 @@
   "timing.in-step": "Równo z dźwiękiem",
   "timing.fastest": "Najszybszy",
   "timing.note": "Równo z dźwiękiem strony czekają na dźwięk, który dociera później.",
+  "priority.switch": "Wyższy priorytet, gdy strona jest otwarta",
+  "priority.note": "Obraz pozostaje płynny, gdy działa wymagająca gra. Po zamknięciu ostatniej strony priorytet wraca do normalnego.",
   "pages-open": "{count, plural, =0 {Brak otwartych stron} one {# otwarta strona} few {# otwarte strony} many {# otwartych stron} other {# otwartej strony}}",
   "from.this-computer": "Ten komputer",
   "from.network": "Sieć lokalna",

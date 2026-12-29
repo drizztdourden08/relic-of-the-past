@@ -6,6 +6,8 @@ const SEED_OPTION_KEYS: readonly string[] = ['goal', 'mode', 'small_key_shuffle'
 
 const ROM_HASH_SHOWN = 8;
 
+const SEED_MASK = '******';
+
 const runCardWords = (t: I18n['t']): RunCardWords => ({
   badge: t('widgets:timer.card.badge'),
   headings: {
@@ -58,4 +60,4 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
   },
 });
 
-export { ROM_HASH_SHOWN, SEED_OPTION_KEYS, runCardWords };
+export { ROM_HASH_SHOWN, SEED_MASK, SEED_OPTION_KEYS, runCardWords };

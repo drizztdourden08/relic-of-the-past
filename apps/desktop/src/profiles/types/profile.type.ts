@@ -50,6 +50,7 @@ interface CreateProfileOptions {
   raceLobby?: ProfileRaceLobby;
   raceRoom?: ProfileRaceRoom;
   initialConfig?: Partial<GameSettings>;
+  signal?: AbortSignal;
 }
 
 type CreateProfileResult =

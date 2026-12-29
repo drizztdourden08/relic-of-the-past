@@ -52,5 +52,10 @@
   "dialog.cancel": "Anuluj",
   "dialog.note.stays": "Częstotliwość pozostaje, dopóki coś jej nie zmieni. Wybierz tu inną albo użyj ustawień wyświetlacza systemu operacyjnego.",
   "dialog.note.synced": "Aby nie ruszać pulpitu, anuluj i włącz zsynchronizowaną częstotliwość w pełnym ekranie. {name} pożycza wtedy częstotliwość tylko na czas pełnego ekranu i oddaje ją po jego zakończeniu.",
-  "dialog.note.others": "Inne okna mogą się przesunąć lub zmienić rozmiar po zmianie częstotliwości, a niektóre wyświetlacze potrzebują chwili na ustabilizowanie się."
+  "dialog.note.others": "Inne okna mogą się przesunąć lub zmienić rozmiar po zmianie częstotliwości, a niektóre wyświetlacze potrzebują chwili na ustabilizowanie się.",
+  "ratio.detected": "Wykryto: {w}:{h}",
+  "ratio.calculated": "Obliczono: {w}:{h}",
+  "ratio.calculatedCapped": "Obliczono: {w}:{h} (przycięte przez limit aplikacji)",
+  "ratio.width": "Szerokość proporcji",
+  "ratio.height": "Wysokość proporcji"
 }

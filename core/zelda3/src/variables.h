@@ -371,7 +371,9 @@
 #define door_debris_y ((uint16*)(g_ram+0x732))
 #define door_debris_direction ((uint8*)(g_ram+0x73c))
 #define ancilla_arr26 ((uint8*)(g_ram+0x741))
-#define ancilla_arr25 ((uint8*)(g_ram+0x746))
+// On the cartridge this one has two entries, so a third writes ancilla_alloc_rotate and a fourth and fifth
+// the return speed of a boomerang in slot 0 or 1. The fix gives it five of its own (kFeatures2_EffectMemoryFix).
+#define ancilla_arr25 ((uint8*)(g_ram + ((enhanced_features2 & kFeatures2_EffectMemoryFix) ? 0x746 : 0x3C2)))
 #define ancilla_arr22 ((uint8*)(g_ram+0x74b))
 
 #define ancilla_alloc_rotate (*(uint8*)(g_ram+0x3C4))
