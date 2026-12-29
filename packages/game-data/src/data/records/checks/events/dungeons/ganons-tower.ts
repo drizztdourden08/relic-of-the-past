@@ -12,8 +12,6 @@ const GANONS_TOWER_EVENTS: EventSpec[] = [
     requirements: { allOf: [{ itemId: 'item-084' }, { allOf: [hasSword, { itemId: 'item-011' }, { itemId: 'item-012' }, hasFireSource, { itemId: 'item-010' }, { itemId: 'item-022' }] }] } },
   { n: 173, name: "Ganon's Tower: Agahnim beaten", group: 'dungeon', dungeonId: 'dungeon-013', gameId: { eventBit: BOSS_KILLED_BIT[13] },
     requirements: { allOf: [{ itemId: 'item-084' }, { allOf: [hasSword, { itemId: 'item-011' }, { itemId: 'item-012' }, hasFireSource, { itemId: 'item-010' }, { itemId: 'item-022' }] }] } },
-  { n: 174, name: "Ganon's Tower: heart container taken", group: 'dungeon', dungeonId: 'dungeon-013', gameId: { roomId: 0x0d, mask: 0x800 },
-    requirements: { checkId: 'check-473' } },
   { n: 176, name: "Ganon's Tower: all treasure chests opened", group: 'dungeon', dungeonId: 'dungeon-013',
     derivedDungeon: { dungeonId: 'dungeon-013', kinds: ['chest'] } },
   { n: 177, name: "Ganon's Tower: all keys, map and compass found", group: 'dungeon', dungeonId: 'dungeon-013',

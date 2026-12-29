@@ -13,8 +13,8 @@ const SEED_EVENT_TEXTS: Readonly<Partial<Record<string, Text>>> = {
 };
 
 const BOSS_ITEM_EVENTS: ReadonlySet<string> = new Set([
-  'check-364', 'check-374', 'check-384', 'check-394', 'check-404', 'check-414',
-  'check-424', 'check-434', 'check-444', 'check-454', 'check-464', 'check-474',
+  'check-364', 'check-374', 'check-384', 'check-404', 'check-414',
+  'check-424', 'check-434', 'check-444', 'check-454', 'check-464',
 ]);
 
 export { BOSS_ITEM_EVENTS, SEED_EVENT_TEXTS };
