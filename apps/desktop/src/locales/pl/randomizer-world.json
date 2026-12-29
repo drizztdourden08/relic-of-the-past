@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Wszystkie lochy mają wspólną liczbę małych kluczy. Przy starcie Standard zamek zachowuje własne klucze.",
   "block.universal-keys.found": "Klucze do znalezienia",
   "block.universal-keys.shops": "Sklepy sprzedające klucze",
-  "block.universal-keys.shops.help": "Na środkowej półce i nigdy się nie kończą. Gdy nie wybierzesz żadnego, sprzedają wszystkie. Przy starcie Standard Kakariko sprzedaje zawsze.",
+  "block.universal-keys.shops.help": "Środkowa półka ma wtedy tylko klucze i nigdy się nie wyczerpuje. Gdy nie wybierzesz żadnego, sprzedają wszystkie. Przy starcie Standard Kakariko sprzedaje zawsze.",
   "block.universal-keys.price": "Cena w rupiach",
   "block.universal-keys.preset.usual": "Zwykłe",
   "block.universal-keys.preset.usual.help": "15 kluczy do znalezienia, a każdy sklep sprzedaje kolejne za 100 rupii.",

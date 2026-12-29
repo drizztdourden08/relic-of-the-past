@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Tous les donjons partagent un même nombre de petites clés. Avec le départ Standard, le château garde les siennes.",
   "block.universal-keys.found": "Clés à trouver",
   "block.universal-keys.shops": "Boutiques qui vendent des clés",
-  "block.universal-keys.shops.help": "Sur l'étagère du milieu, sans jamais s'épuiser. Si aucune n'est choisie, toutes en vendent. Avec le départ Standard, Cocorico en vend toujours.",
+  "block.universal-keys.shops.help": "L'étagère du milieu n'a alors que des clés et ne s'épuise jamais. Si aucune n'est choisie, toutes en vendent. Avec le départ Standard, Cocorico en vend toujours.",
   "block.universal-keys.price": "Prix en rubis",
   "block.universal-keys.preset.usual": "Habituel",
   "block.universal-keys.preset.usual.help": "15 clés à trouver, et chaque boutique en vend d'autres pour 100 rubis.",

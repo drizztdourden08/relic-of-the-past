@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Todas as masmorras compartilham a mesma quantidade de chaves pequenas. No início Padrão, o castelo mantém as suas.",
   "block.universal-keys.found": "Chaves para encontrar",
   "block.universal-keys.shops": "Lojas que vendem chaves",
-  "block.universal-keys.shops.help": "Na prateleira do meio, e nunca acabam. Sem nenhuma escolhida, todas vendem. No início Padrão, Kakariko sempre vende.",
+  "block.universal-keys.shops.help": "A prateleira do meio passa a ter só chaves e nunca se esgota. Sem nenhuma escolhida, todas vendem. No início Padrão, Kakariko sempre vende.",
   "block.universal-keys.price": "Preço em rupias",
   "block.universal-keys.preset.usual": "Habitual",
   "block.universal-keys.preset.usual.help": "15 chaves para encontrar, e todas as lojas vendem mais por 100 rupias.",

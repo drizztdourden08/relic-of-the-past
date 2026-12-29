@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Alle kerkers delen één aantal kleine sleutels. Bij een Standaard-start houdt het kasteel zijn eigen sleutels.",
   "block.universal-keys.found": "Sleutels te vinden",
   "block.universal-keys.shops": "Winkels die sleutels verkopen",
-  "block.universal-keys.shops.help": "Op de middelste plank, en nooit uitverkocht. Kies je er geen, dan verkopen ze allemaal. Bij een Standaard-start verkoopt Kakariko ze altijd.",
+  "block.universal-keys.shops.help": "De middelste plank heeft dan alleen sleutels en raakt nooit leeg. Kies je er geen, dan verkopen ze allemaal. Bij een Standaard-start verkoopt Kakariko ze altijd.",
   "block.universal-keys.price": "Prijs in rupees",
   "block.universal-keys.preset.usual": "Gebruikelijk",
   "block.universal-keys.preset.usual.help": "15 sleutels te vinden, en elke winkel verkoopt er meer voor 100 rupees.",

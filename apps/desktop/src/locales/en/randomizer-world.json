@@ -526,7 +526,7 @@
   "block.universal-keys.help": "All dungeons share one count of small keys. In a Standard start the castle keeps its own keys.",
   "block.universal-keys.found": "Keys to find",
   "block.universal-keys.shops": "Shops that sell keys",
-  "block.universal-keys.shops.help": "On the middle shelf, and never sold out. With none picked, all of them do. In a Standard start Kakariko always does.",
+  "block.universal-keys.shops.help": "The middle shelf then holds only keys and never runs out. With none picked, all of them do. In a Standard start Kakariko always does.",
   "block.universal-keys.price": "Price in Rupees",
   "block.universal-keys.preset.usual": "Usual",
   "block.universal-keys.preset.usual.help": "15 keys to find, and every shop sells more for 100 Rupees.",

@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Todas las mazmorras comparten un mismo número de llaves pequeñas. Con el inicio Estándar, el castillo conserva las suyas.",
   "block.universal-keys.found": "Llaves por encontrar",
   "block.universal-keys.shops": "Tiendas que venden llaves",
-  "block.universal-keys.shops.help": "En el estante del centro, y nunca se agotan. Si no eliges ninguna, las venden todas. Con el inicio Estándar, Kakariko siempre las vende.",
+  "block.universal-keys.shops.help": "El estante del centro solo tiene entonces llaves y nunca se agota. Si no eliges ninguna, las venden todas. Con el inicio Estándar, Kakariko siempre las vende.",
   "block.universal-keys.price": "Precio en rupias",
   "block.universal-keys.preset.usual": "Habitual",
   "block.universal-keys.preset.usual.help": "15 llaves por encontrar, y todas las tiendas venden más por 100 rupias.",

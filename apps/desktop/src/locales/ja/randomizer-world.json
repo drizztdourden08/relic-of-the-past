@@ -526,7 +526,7 @@
   "block.universal-keys.help": "すべてのダンジョンで小さなカギの数を共有します。「標準」の始まりでは、城のカギは城の中にあります。",
   "block.universal-keys.found": "見つかるカギの数",
   "block.universal-keys.shops": "カギを売る店",
-  "block.universal-keys.shops.help": "真ん中の棚で、売り切れることはありません。1つも選ばないとすべての店で売ります。「標準」の始まりではカカリコ村の店が必ず売ります。",
+  "block.universal-keys.shops.help": "真ん中の棚はカギだけになり、売り切れません。1つも選ばないとすべての店で売ります。「標準」の始まりではカカリコ村の店が必ず売ります。",
   "block.universal-keys.price": "値段（ルピー）",
   "block.universal-keys.preset.usual": "ふつう",
   "block.universal-keys.preset.usual.help": "見つかるカギは15個。どの店でも100ルピーで買えます。",

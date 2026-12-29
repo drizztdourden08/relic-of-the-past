@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Tutti i dungeon condividono lo stesso numero di piccole chiavi. Con l'inizio Standard il castello tiene le sue.",
   "block.universal-keys.found": "Chiavi da trovare",
   "block.universal-keys.shops": "Negozi che vendono chiavi",
-  "block.universal-keys.shops.help": "Sullo scaffale centrale, e non finiscono mai. Se non ne scegli nessuno, le vendono tutti. Con l'inizio Standard Kakariko le vende sempre.",
+  "block.universal-keys.shops.help": "Lo scaffale centrale ha allora solo chiavi e non finisce mai. Se non ne scegli nessuno, le vendono tutti. Con l'inizio Standard Kakariko le vende sempre.",
   "block.universal-keys.price": "Prezzo in rupie",
   "block.universal-keys.preset.usual": "Consueto",
   "block.universal-keys.preset.usual.help": "15 chiavi da trovare, e ogni negozio ne vende altre per 100 rupie.",

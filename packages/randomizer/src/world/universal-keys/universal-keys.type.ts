@@ -22,4 +22,4 @@ interface UniversalKeys {
   shelves: readonly KeyShelf[];
 }
 
-export type { KeyShelf, KeyShop, UniversalKeyCommon, UniversalKeyFields, UniversalKeys };
+export type { KeyShop, UniversalKeyCommon, UniversalKeyFields, UniversalKeys };

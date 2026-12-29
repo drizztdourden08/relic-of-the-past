@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Alla hålor delar på samma antal små nycklar. Vid en Standard-start behåller slottet sina egna.",
   "block.universal-keys.found": "Nycklar att hitta",
   "block.universal-keys.shops": "Butiker som säljer nycklar",
-  "block.universal-keys.shops.help": "På hyllan i mitten, och de tar aldrig slut. Om ingen är vald säljer alla. Vid en Standard-start säljer Kakariko alltid.",
+  "block.universal-keys.shops.help": "Hyllan i mitten har då bara nycklar och tar aldrig slut. Om ingen är vald säljer alla. Vid en Standard-start säljer Kakariko alltid.",
   "block.universal-keys.price": "Pris i rupier",
   "block.universal-keys.preset.usual": "Vanligt",
   "block.universal-keys.preset.usual.help": "15 nycklar att hitta, och varje butik säljer fler för 100 rupier.",

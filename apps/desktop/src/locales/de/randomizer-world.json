@@ -526,7 +526,7 @@
   "block.universal-keys.help": "Alle Dungeons teilen sich eine Zahl kleiner Schlüssel. Beim Standard-Start behält das Schloss seine eigenen.",
   "block.universal-keys.found": "Schlüssel zu finden",
   "block.universal-keys.shops": "Läden, die Schlüssel verkaufen",
-  "block.universal-keys.shops.help": "Im mittleren Regal, und nie ausverkauft. Ist keiner gewählt, verkaufen alle. Beim Standard-Start verkauft Kakariko immer.",
+  "block.universal-keys.shops.help": "Das mittlere Regal hat dann nur Schlüssel und wird nie leer. Ist keiner gewählt, verkaufen alle. Beim Standard-Start verkauft Kakariko immer.",
   "block.universal-keys.price": "Preis in Rubinen",
   "block.universal-keys.preset.usual": "Üblich",
   "block.universal-keys.preset.usual.help": "15 Schlüssel zu finden, und jeder Laden verkauft weitere für 100 Rubine.",
