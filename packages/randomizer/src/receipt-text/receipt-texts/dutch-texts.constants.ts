@@ -18,6 +18,7 @@ const DUTCH_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. Het lot kan wreed zijn.'],
+    money: ['{item}. Goed geld voor de beurs.'],
     progressive: ['{item}: beter dan eerst.'],
     sentItem: 'Verstuurd naar {player}: {item}!',
     sentAlone: 'Verstuurd naar {player}!',
@@ -66,10 +67,10 @@ const DUTCH_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Je [bomcapaciteit] stijgt {tiers}. {from} > {to}',
-      projectiles: 'Je [pijlcapaciteit] stijgt {tiers}. {from} > {to}',
-      meter: 'Je [magiecapaciteit] stijgt {tiers}. {from} > {to}',
-      wallet: 'Je [portemonnee] groeit {tiers}. {from} > {to} rupees',
+      explosives: 'Er past meer in je [bommentas]. {from} > {to} bommen',
+      projectiles: 'Er past meer in je [pijlkoker]. {from} > {to} pijlen',
+      meter: 'Je [magie] reikt nu verder. {from} > {to}',
+      wallet: 'Er past meer in je [portemonnee]. {from} > {to} rupees',
     },
     tiers: { one: '{count} trede', other: '{count} treden' },
     atCeiling: '{climb}. Dat is het maximum.',
@@ -145,6 +146,7 @@ const DUTCH_TEXTS: TranslatedTexts = {
     closingMore: 'Het water bewaart nog meer.',
     closingLast: 'Het water is nu leeg.',
     yes: 'Erin gooien',
+    show: 'Laten zien',
     no: 'Nu niet',
   },
   names: {

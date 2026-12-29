@@ -1,6 +1,6 @@
 /* @layer core-game-hooks @kind native */
 // The max-wallet cheat. The wallet has no native cap table: its ceiling is the vanilla
-// 999 (9999 under CarryMoreRupees) lowered by the hook-owned ladder (capacity_tiers.h)
+// 999 (9999 under CarryMoreRupees), or the rung of the hook-owned ladder (capacity_tiers.h)
 // whenever a Custom wallet is armed. So "set max wallet" sets the RUNG the file stands
 // on, the same persisted index a wallet upgrade climbs, and never a ceiling of its own:
 // every reader (the HUD drain, the shop ceilings, the pickup bonus, the UI bridge) keeps
@@ -17,7 +17,7 @@
 #include "capacity_tiers.h"
 #include "wallet_cheat.h"
 
-// The rupee ceilings hud.c MaxRupees chooses between before the ladder lowers them.
+// The rupee ceilings hud.c MaxRupees chooses between without a ladder.
 #define RUPEE_CEILING 999
 #define RUPEE_CEILING_EXTENDED 9999
 

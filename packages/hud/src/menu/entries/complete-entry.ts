@@ -1,6 +1,5 @@
 /* @layer shared-hud @kind logic */
 import { ENTRY_NUMBERS } from '../menu.constants';
-import { ownPlace } from './own-place';
 import { shownPair } from './shown-pair';
 import { versionEntries } from './version-entries';
 import type { HudList } from '../../types/hud-interact';
@@ -8,7 +7,7 @@ import type { HudMenuEntry } from '../menu-data.type';
 import type { MenuGround } from '../moment.type';
 
 const completeEntry = (
-  list: HudList, entry: HudMenuEntry, index: number, { state: { picked, orders }, data }: MenuGround,
+  list: HudList, entry: HudMenuEntry, index: number, { state: { picked }, data }: MenuGround,
 ): HudMenuEntry => {
   const { from } = list;
   return {
@@ -21,7 +20,6 @@ const completeEntry = (
       ...entry.numbers,
       has_pair: shownPair(list, entry),
       index,
-      custom_order: ownPlace(orders[from], entry.id, index),
       picked: picked?.list === from && picked.entry === entry.id ? 1 : 0,
       can_swap: picked?.moving === true && picked.list === from ? 1 : 0,
     },

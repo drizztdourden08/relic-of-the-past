@@ -5,6 +5,8 @@ import { NOTHING_ON_SLOTS } from './slot-variables-table.constants';
 import { FULL_MAGIC, IDLE_COUNTDOWN } from './variables-table.constants';
 import type { HudCountdownSource, HudVitalsSource } from './variables.type';
 
+const flag = (on?: boolean): number => (on ? 1 : 0);
+
 const hudDataScope = (
   vitals: HudVitalsSource, slotCount: number, countdown: HudCountdownSource = IDLE_COUNTDOWN, streamer = false,
 ): Record<string, number> => ({
@@ -12,7 +14,7 @@ const hudDataScope = (
   life_max: vitals.healthCapacity,
   magic_current: vitals.magic,
   magic_max: FULL_MAGIC,
-  half_magic: vitals.halfMagic ? 1 : 0,
+  half_magic: flag(vitals.halfMagic),
   armor: vitals.armor,
   armor_percent: armorPercent(vitals.armor, vitals.extraArmorPct),
   arrow_current: vitals.arrows,
@@ -22,8 +24,9 @@ const hudDataScope = (
   key_current: vitals.keys,
   rupee_current: vitals.rupees,
   rupee_max: vitals.maxRupees,
-  wallet_upgrades: vitals.walletUpgrades ? 1 : 0,
-  silver_arrows: vitals.hasSilverArrows ? 1 : 0,
+  wallet_upgrades: flag(vitals.walletUpgrades),
+  silver_arrows: flag(vitals.hasSilverArrows),
+  holding: flag(vitals.holding),
   slot_count: slotCount,
   pressed_slot: 0,
   countdown_active: countdown.active ? 1 : 0,

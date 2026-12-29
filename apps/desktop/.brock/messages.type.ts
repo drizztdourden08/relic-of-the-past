@@ -3500,6 +3500,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'errors:msu.noTracks': Record<never, never>;
     'errors:import.failed': Record<never, never>;
     'errors:download.failed': { status: string | number };
+    'errors:download.unreachable': Record<never, never>;
     'features:feature.perGroupVolume.label': Record<never, never>;
     'features:feature.perGroupVolume.message': Record<never, never>;
     'features:feature.miscBugFixes.label': Record<never, never>;
@@ -5156,7 +5157,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:glyph-pack.name.snes': Record<never, never>;
     'hud-editor:glyph-pack.name.generic': Record<never, never>;
     'hud-editor:glyph-pack.name.arrows': Record<never, never>;
-    'hud-editor:layout.name.default': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
     'hud-editor:layout.name.modern-stream': Record<never, never>;
     'hud-editor:preset-bar.meta.built-in': Record<never, never>;
@@ -5629,6 +5629,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-items:rule.release': Record<never, never>;
     'hud-items:rule.fill': Record<never, never>;
     'hud-items:rule.missing': Record<never, never>;
+    'hud-items:rule.at-smiths': Record<never, never>;
     'hud-items:rule.bring': Record<never, never>;
     'hud-items:rule.quest': Record<never, never>;
     'hud-items:rule.dungeon': Record<never, never>;
@@ -5748,6 +5749,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.press.act': Record<never, never>;
     'hud:schema.press.when': Record<never, never>;
     'hud:schema.press.when.note': Record<never, never>;
+    'hud:schema.press.yields': Record<never, never>;
+    'hud:schema.press.yields.note': Record<never, never>;
     'hud:schema.press.hint': Record<never, never>;
     'hud:schema.press.hint.note': Record<never, never>;
     'hud:schema.focus.when': Record<never, never>;
@@ -5960,6 +5963,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:text.text.note': Record<never, never>;
     'hud:text.picture.note': Record<never, never>;
     'hud:text.group.note': Record<never, never>;
+    'hud:text.missing.note': Record<never, never>;
     'hud:text.page-title.note': Record<never, never>;
     'hud:text.slot-name.note': Record<never, never>;
     'hud:text.dungeon-name.note': Record<never, never>;
@@ -5967,11 +5971,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:text.notice-detail.note': Record<never, never>;
     'hud:text.button.note': Record<never, never>;
     'hud:text.sort-name.note': Record<never, never>;
+    'hud:text.sort-of-list.note': { name: string | number };
     'hud:variable.acquired.note': Record<never, never>;
     'hud:variable.name-order.note': Record<never, never>;
     'hud:variable.group-order.note': Record<never, never>;
     'hud:variable.custom-order.note': Record<never, never>;
     'hud:variable.carrying.note': Record<never, never>;
+    'hud:variable.takes-button.note': Record<never, never>;
+    'hud:variable.by-touch.note': Record<never, never>;
     'hud:variable.action-slot.note': Record<never, never>;
     'hud:variable.cancel-slot.note': Record<never, never>;
     'hud:variable.slot-side.note': Record<never, never>;
@@ -5984,6 +5991,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.pressed-slot.note': Record<never, never>;
     'hud:variable.pressed.note': Record<never, never>;
     'hud:variable.wallet-upgrades.note': Record<never, never>;
+    'hud:variable.holding.note': Record<never, never>;
     'hud:variable.versions.note': Record<never, never>;
     'hud:variable.panels-open.note': Record<never, never>;
     'hud:variable.panel-focus.note': Record<never, never>;
@@ -8263,7 +8271,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-390.name': Record<never, never>;
     'record-checks:check-392.name': Record<never, never>;
     'record-checks:check-393.name': Record<never, never>;
-    'record-checks:check-394.name': Record<never, never>;
     'record-checks:check-396.name': Record<never, never>;
     'record-checks:check-397.name': Record<never, never>;
     'record-checks:check-398.name': Record<never, never>;
@@ -8340,7 +8347,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-471.name': Record<never, never>;
     'record-checks:check-472.name': Record<never, never>;
     'record-checks:check-473.name': Record<never, never>;
-    'record-checks:check-474.name': Record<never, never>;
     'record-checks:check-476.name': Record<never, never>;
     'record-checks:check-477.name': Record<never, never>;
     'record-checks:check-478.name': Record<never, never>;
@@ -10380,6 +10386,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-controls:hud.style.modern': Record<never, never>;
     'settings-controls:hud.style.no-sprites': Record<never, never>;
     'settings-controls:hud.style.too-narrow': Record<never, never>;
+    'settings-controls:hud.style.waits': Record<never, never>;
     'settings-controls:hud.style.extract': Record<never, never>;
     'settings-controls:hud.style.extracting': Record<never, never>;
     'settings-controls:sprite.title': Record<never, never>;
@@ -11969,6 +11976,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:tracker.badge.swap': Record<never, never>;
     'views-randomizer:tracker.badge.now': Record<never, never>;
     'views-randomizer:tracker.badge.not-now': Record<never, never>;
+    'views-randomizer:tracker.badge.left-open': Record<never, never>;
+    'views-randomizer:tracker.left-open.title': Record<never, never>;
     'views-randomizer:tracker.swap.already': { primary: string | number; standIn: string | number };
     'views-randomizer:tracker.swap.pending': { primary: string | number; standIn: string | number };
     'views-randomizer:tracker.facet-category.world': Record<never, never>;
@@ -12257,6 +12266,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-sprite-studio:detail.where': Record<never, never>;
     'views-sprite-studio:editor.changes': { count: number };
     'views-sprite-studio:editor.crumb': { pack: string | number; name: string | number };
+    'views-sprite-studio:editor.draw': Record<never, never>;
     'views-sprite-studio:editor.label': { name: string | number };
     'views-sprite-studio:editor.tools': Record<never, never>;
     'views-sprite-studio:editor.under': Record<never, never>;

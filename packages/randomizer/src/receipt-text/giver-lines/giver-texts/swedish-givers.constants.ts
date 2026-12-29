@@ -5,7 +5,7 @@ const SWEDISH_GIVERS: GiverTexts = {
   uncle: [
     ['Uhh... Jag ville inte blanda in dig... Jag sa ju att du skulle stanna hemma...'],
     ['Ta det här och lyssna: {item}.', '{item}. Ta det och lyssna.'],
-    ['Ett svärd kan samla kraft: håll in B-knappen och släpp den sedan.'],
+    ['Ett svärd kan samla kraft: håll kvar slaget och släpp det sedan.'],
     ['Du klarar det! Rädda Prinsessan... Zelda är din... ...'],
   ],
   zoraGreets: {
@@ -44,6 +44,17 @@ const SWEDISH_GIVERS: GiverTexts = {
     no: 'Behövs inte',
   },
   merchantSoldOut: [['Allt är slutsålt. Kom tillbaka senare, okej?']],
+  smithsWelcome: {
+    ask: ['Hallå där! Välkommen! Be oss om vad du vill!'],
+    prompt: ['Vad vill du?'],
+    yes: 'Gör något åt mig',
+    no: 'Jag tittade bara in',
+  },
+  smithsAlone: [['Om min kompanjon kommer tillbaka kan vi arbeta igen. Ensam kan jag inte göra något.']],
+  smithsTogether: [
+    ['Åh! Vilken lycklig dag! Du hittade min kompanjon! Vi är så glada...'],
+    ['Kom hit igen! Då gör vi något åt dig!'],
+  ],
   smithsOffer: {
     ask: ['Det här gör vi åt dig: {item}. Stor rabatt! Bara 10 rupier!', 'För 10 rupier: {item}!'],
     prompt: ['Är vi överens?'],

@@ -16,7 +16,6 @@
 //   receipt art pipeline (the shared animated-tile decode slot + the receipt's own OAM
 //   shape), so what the player sees on the floor is what the pickup will grant.
 #include "game_hooks_internal.h"
-#include "sprite_art_slots.h"
 #include "src/sprite.h"
 
 #define MAX_DROP_OVERRIDES 40
@@ -92,17 +91,8 @@ bool GameHook_OverrideDropAbsorption(int k) {
 
 bool GameHook_DrawDropOverride(int k) {
   const DropOverride *entry = FindDropOverride(k);
-  if (entry == NULL) return false;
   // A small-drop hitbox is half a tile wide; center the receipt's full-tile art on it.
-  bool drawn = GameHook_DrawSpriteAsReceiptItem(k, entry->new_item, entry->big ? 0 : -4, 0);
-  // A capacity upgrade shows its own icon over the presentation's fresh decode.
-  if (drawn) GameHook_WriteUpgradeIconFor(entry->new_item);
-  // Last write before the upload, so the glint runs over the icon and the art.
-  if (drawn) GameHook_ApplyItemSheen();
-  // Finished picture into this sprite's own tiles, so a second drop drawn later this
-  // frame cannot overwrite it (sprite_art_slots.c).
-  if (drawn) GameHook_CommitSpriteArt(k);
-  return drawn;
+  return entry != NULL && GameHook_DrawSpriteAsGrant(k, entry->new_item, entry->big ? 0 : -4, 0);
 }
 
 // Record-only setters, the same contract as WasmSetChestSlotOverride: the gate word

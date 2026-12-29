@@ -14,11 +14,11 @@ const HUD_FIELDS = [
   'healthCurrent', 'healthCapacity', 'magicPower', 'halfMagic', 'magicLevel', 'rupees', 'rupeeTarget', 'bombs',
   'arrows', 'keys',
   'equippedY', 'equippedX', 'equippedL', 'equippedR', 'heartsFiller', 'magicFiller', 'bombFiller', 'arrowFiller',
-  'maxRupees', 'walletUpgrades', 'maxBombs', 'maxArrows',
+  'maxRupees', 'walletUpgrades', 'holding', 'maxBombs', 'maxArrows',
 ] as const satisfies readonly (keyof HUDState)[];
 
 const EQUIPMENT_FIELDS = [
-  'sword', 'shield', 'armor', 'gloves', 'boots', 'flippers', 'moonPearl', 'heartPieces', 'abilityFlags',
+  'sword', 'swordAtSmiths', 'shield', 'armor', 'gloves', 'boots', 'flippers', 'moonPearl', 'heartPieces', 'abilityFlags',
 ] as const satisfies readonly (keyof EquipmentState)[];
 
 const DUNGEON_PROGRESS_FIELDS = [
@@ -26,7 +26,7 @@ const DUNGEON_PROGRESS_FIELDS = [
 ] as const satisfies readonly (keyof DungeonProgressState)[];
 
 const TEXT_FIELDS = [
-  'messageId', 'isActive', 'renderPhase', 'choice', 'waitTimer', 'incrementalState',
+  'messageId', 'isActive', 'renderPhase', 'choice', 'waitTimer', 'incrementalState', 'itemHeldUp',
 ] as const satisfies readonly (keyof TextState)[];
 
 const MAP_FIELDS = [

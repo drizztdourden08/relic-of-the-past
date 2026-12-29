@@ -8,7 +8,8 @@ const ITALIAN_HINTS: HintTexts = {
   item: ['{item}. Nascondiglio: {place}.', '{item}: {place}.'],
   owned: '{item} per {player}',
   ownedAlone: 'un oggetto per {player}',
-  far: ['{item}. Nascondiglio nel mondo di {player}: {place}.', '{item}: {place}, mondo di {player}.'],
+  far: ['{item}. Luogo nel mondo di {player}: {place}.', '{item}: {place}, mondo di {player}.'],
+  farGiver: ['{place}, nel mondo di {player}, ha questo: {item}.', '{place}, mondo di {player}: {item}.'],
   farAlone: ['{item}. Nascondiglio: il mondo di {player}.'],
   sign: {
     on: ['Le lastre telepatiche a volte hanno un indizio per te.'],

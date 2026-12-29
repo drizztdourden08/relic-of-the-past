@@ -13,7 +13,7 @@ interface PageReceiptLine {
   readonly page: PlainReceiptLine;
 }
 
-type SpeechStyle = 'maiden' | 'telepathy' | 'tile';
+type SpeechStyle = 'maiden' | 'telepathy' | 'tile' | 'fortune';
 
 interface SpeechReceiptLine {
   readonly speech: readonly PlainReceiptLine[];

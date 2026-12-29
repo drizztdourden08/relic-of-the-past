@@ -8,4 +8,6 @@ const PIECE_BY_BASE: Readonly<Record<string, DungeonPiece>> = {
   Compass: 'compass',
 };
 
-export { PIECE_BY_BASE };
+const GOOD_MONEY: ReadonlySet<string> = new Set(['Rupees (50)', 'Rupees (100)', 'Rupees (300)']);
+
+export { GOOD_MONEY, PIECE_BY_BASE };

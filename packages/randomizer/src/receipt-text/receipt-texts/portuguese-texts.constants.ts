@@ -19,6 +19,7 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. A sorte pode ser cruel.'],
+    money: ['{item}. Um bom dinheiro para a carteira.'],
     progressive: ['{item}: melhor do que antes.'],
     sentItem: 'Enviado para {player}: {item}!',
     sentAlone: 'Enviado para {player}!',
@@ -67,10 +68,10 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Sua [capacidade de bombas] sobe {tiers}. {from} > {to}',
-      projectiles: 'Sua [capacidade de flechas] sobe {tiers}. {from} > {to}',
-      meter: 'Sua [capacidade de magia] sobe {tiers}. {from} > {to}',
-      wallet: 'Sua [carteira] cresce {tiers}. {from} > {to} rupias',
+      explosives: 'Cabe mais na sua [bolsa de bombas]. {from} > {to} bombas',
+      projectiles: 'Cabe mais na sua [aljava]. {from} > {to} flechas',
+      meter: 'Sua [magia] dura mais agora. {from} > {to}',
+      wallet: 'Cabe mais na sua [carteira]. {from} > {to} rupias',
     },
     tiers: { one: '{count} degrau', other: '{count} degraus' },
     atCeiling: '{climb}. É o máximo.',
@@ -144,6 +145,7 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
     closingMore: 'A água guarda mais.',
     closingLast: 'A água está vazia agora.',
     yes: 'Jogar',
+    show: 'Mostrar',
     no: 'Agora não',
   },
   names: {

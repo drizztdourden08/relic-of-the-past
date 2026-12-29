@@ -230,11 +230,10 @@ int GameHook_CapacityStartRung(int family) {
 }
 
 // hud.c MaxRupees seam. |vanilla| is the expression the vendored code already computes
-// (999, or 9999 under CarryMoreRupees); the ladder only ever lowers it, never raises.
+// (999, or 9999 under CarryMoreRupees). A Custom wallet holds what its rung says, below or
+// above it: the seed's own ladder decides, whatever the player's option is.
 int GameHook_WalletMax(int vanilla) {
-  if (!FamilyCustom(kFamily_Wallet)) return vanilla;
-  int cap = WalletCapOfIndex(srm_wallet_ladder_index);
-  return cap < vanilla ? cap : vanilla;
+  return FamilyCustom(kFamily_Wallet) ? (int)WalletCapOfIndex(srm_wallet_ladder_index) : vanilla;
 }
 
 // The cheat's direct write (wallet_cheat.h): the persisted index becomes |rung|, so the

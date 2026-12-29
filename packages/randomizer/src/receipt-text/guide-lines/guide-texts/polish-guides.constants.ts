@@ -54,6 +54,55 @@ const POLISH_GUIDES: GuideTexts = {
     ['Kto to nosi, zachowuje swoją postać w Świecie Ciemności. Nie zapomnij o tym.'],
   ],
   tileZelda: [['Słyszysz mnie? To ja, Zelda. Wiem, że robisz, co możesz, ale proszę, pospiesz się...']],
+  aginahBook: [
+    ['Jestem Aginah. Czuję, że w Złotej Krainie coś się budzi.'],
+    ['To musi być omen Wielkiego Kataklizmu, który przepowiedział lud Hylian.'],
+    ['Przepowiednia mówi, że Bohater stanie na pustyni i będzie miał to: {book}.'],
+    ['Dzięki temu odczytasz język Hylian. Jeśli tego nie masz, szukaj dalej.'],
+  ],
+  aginahPendants: [
+    ['Masz już wszystkie trzy Wisiory.'],
+    ['Jeśli jesteś Bohaterem o Mądrości, Odwadze i Mocy, to, co śpi w lesie, będzie twoje.'],
+  ],
+  aginahTrials: [['Próby dodały ci sił. W twoich żyłach musi płynąć krew Bohatera...']],
+  pedestalAwaits: [['Idź do Zagubionego Lasu. To, co spoczywa w piedestale, czeka na Bohatera.']],
+  pedestalStone: [
+    ['W przeddzień Kataklizmu Bohater zdobywa symbole cnoty.'],
+    ['To, co śpi w tym kamieniu, wtedy wydobędzie, wierny rodowi Rycerzy.'],
+  ],
+  lastPendant: [['To ostatni z trzech Wisiorów. Coś czeka na ciebie w Zagubionym Lesie.']],
+  villageLegend: {
+    ask: ['Hylianie ukryli w tej krainie wiele skarbów. Jeden z nich śpi głęboko w lesie...'],
+    prompt: ['Rozumiesz?'],
+    yes: 'Tak',
+    no: 'Ani trochę',
+  },
+  oldManPearl: [
+    ['Czarodziej oszukał Króla, a teraz próbuje otworzyć drogę do Świata Ciemności.'],
+    ['Do swojej misji potrzebujesz tego: {item}. Jeśli tego nie masz, szukaj dalej.'],
+    ['Teraz mogę tylko ukoić twoje zmęczenie... Wracaj, kiedy chcesz.'],
+  ],
+  bullyPearl: [
+    ['Czego chcesz? Masz mi coś do powiedzenia, głupi króliku?'],
+    ['Przybyłem tu po Złotą Moc, a teraz jestem dziwadłem i nie mogę wrócić.'],
+    ['Gdybym to miał: {item}. Odzyskałbym swoją postać. Zjeżdżaj. Sio.'],
+  ],
+  stumpyFlute: {
+    ask: ['Tutaj zmieniłem się w to drzewo. W tamtym świecie zgubiłem swój flet...'],
+    prompt: ['Poszukasz mojego fletu?'],
+    yes: 'Tak',
+    no: 'Nie ma mowy',
+  },
+  neighbourZora: [
+    ['Cześć. Wybacz, ogród mi trochę zarósł. Opowiem ci ciekawą historię.'],
+    ['U źródeł rzeki jest jezioro pełne Zor, ale trudno je znaleźć.'],
+    ['Zora trzyma tam skarb. He he he. Chętnie bym go zobaczył.'],
+  ],
+  gossipSwamp: [
+    ['He he. Dziękuję. Tak naprawdę to magia potworów sprowadza deszcz na bagno.'],
+    ['Znak na ziemi pokazuje tam, jakiej magii potrzebujesz. Wtedy deszcz może ustanie.'],
+  ],
+  fortuneTower: [['Abrakadabra. Prawdziwy Bohater znajdzie skarb w wieży na górze.']],
 };
 
 export { POLISH_GUIDES };

@@ -6,6 +6,7 @@ import { logLocalArmed } from '@app/game/randomizer-client/local-armed-log';
 import { localStats } from '@app/game/randomizer-client/session-store/local-stats';
 import { suppressSink } from '@app/game/randomizer-client/location-poller';
 import { loadReceiptVoice } from '@app/game/randomizer-client/receipt-voice';
+import { noteRoomPlacement } from '@app/game/randomizer-client/room-record';
 import { armSessionFromPlacement } from '@app/game/randomizer-client/session-start';
 import { disarmSession } from '@app/game/randomizer-client/session-stop';
 import { armedSeedOf } from './armed-seed-of';
@@ -26,6 +27,7 @@ const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
       logLocalArmed(armed.plan.counts);
       return { ok: true, armed: armedSeedOf(armed) };
     }
+    noteRoomPlacement(placement);
     scoutedTextsState.active = armed.receiptTexts;
     const seed = armedSeedOf({ ...armed, pollEntries: [...armed.pollEntries, ...baselineEntriesOf(armed.plan)] });
     return { ok: true, armed: { ...seed, serverGrants: rotpApGrantedInWorld(armed.plan) } };

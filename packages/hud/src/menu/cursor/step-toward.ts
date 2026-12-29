@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { HEADINGS, SAME_LINE, SIDEWAYS_WEIGHT, TIE_WEIGHT } from './cursor.constants';
-import type { Heading, Measured } from './cursor.type';
+import { rowBetween } from './row-between';
+import type { CursorMove, Heading, Measured } from './cursor.type';
 import type { HudFocusNeighbours } from '../../types/hud-interact';
 import type { Rect } from '../../layouts/geometry.type';
 import type { HudMenuFocusable } from '../menu-view.type';
@@ -17,9 +18,17 @@ const measured = (from: Rect, target: HudMenuFocusable, { along, sign }: Heading
   return { target, ahead, overlaps, cost: ahead + aside * (overlaps ? TIE_WEIGHT : SIDEWAYS_WEIGHT) };
 };
 
-const cheapest = (options: readonly Measured[]): string | null => (
-  options.reduce<Measured | null>((best, one) => (best && best.cost <= one.cost ? best : one), null)?.target.id ?? null
+const best = (options: readonly Measured[]): Measured | null => (
+  options.reduce<Measured | null>((found, one) => (found && found.cost <= one.cost ? found : one), null)
 );
+
+const cheapest = (options: readonly Measured[]): string | null => best(options)?.target.id ?? null;
+
+const nextRow = (move: CursorMove): string | null => {
+  const reached = best(move.ahead);
+  if (!reached) return null;
+  return cheapest(rowBetween(move, reached)) ?? reached.target.id;
+};
 
 const stepToward = (
   focused: string | null, focusables: readonly HudMenuFocusable[], direction: keyof HudFocusNeighbours,
@@ -32,7 +41,7 @@ const stepToward = (
   const behind = options.filter((one) => one.ahead < -SAME_LINE);
   const inLine = ({ overlaps }: Measured): boolean => overlaps;
   const alongTheRow = heading.along === 'x' ? cheapest(ahead.filter(inLine)) ?? cheapest(behind.filter(inLine)) : null;
-  return alongTheRow ?? cheapest(ahead) ?? cheapest(behind.filter(inLine)) ?? cheapest(behind);
+  return alongTheRow ?? nextRow({ from: from.rect, ahead, heading }) ?? cheapest(behind.filter(inLine)) ?? cheapest(behind);
 };
 
 export { stepToward };

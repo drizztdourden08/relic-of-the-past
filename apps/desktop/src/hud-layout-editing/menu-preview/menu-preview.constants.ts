@@ -3,10 +3,10 @@ import type { GameUIState } from '@rotp/game-data';
 import type { PlacedLayout } from '@app/views/HudLayoutView/HudLayoutView.type';
 
 const EVERYTHING_WORN: Omit<GameUIState['equipment'], 'armor' | 'sword'> = {
-  shield: 2, gloves: 1, boots: 1, flippers: 1, moonPearl: 1, abilityFlags: 0, heartPieces: 2,
+  swordAtSmiths: 0, shield: 2, gloves: 1, boots: 1, flippers: 1, moonPearl: 1, abilityFlags: 0, heartPieces: 2,
 };
 const NOTHING_WORN: typeof EVERYTHING_WORN = {
-  shield: 0, gloves: 0, boots: 0, flippers: 0, moonPearl: 0, abilityFlags: 0, heartPieces: 0,
+  swordAtSmiths: 0, shield: 0, gloves: 0, boots: 0, flippers: 0, moonPearl: 0, abilityFlags: 0, heartPieces: 0,
 };
 
 const QUEST_UNDER_WAY: GameUIState['dungeonProgress'] = {

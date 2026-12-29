@@ -16,6 +16,7 @@ const SAMPLE_HUD = {
   rupees: 486,
   maxRupees: 999,
   walletUpgrades: false,
+  holding: false,
 };
 
 const SWORD_AT = 1;

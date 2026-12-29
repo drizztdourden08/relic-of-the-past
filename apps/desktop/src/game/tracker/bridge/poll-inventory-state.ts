@@ -3,6 +3,8 @@ import { getItem } from '@rotp/game-data';
 import { getModule } from '@rotp/game-core';
 import { log } from '../../../log-bus';
 import { inventoryToItemSet, parseInventoryBuffer, setsEqual, trackerState } from '@rotp/navigation';
+import { useBottleMarksStore } from '@app/stores/bottle-marks-store';
+import { bottleMarksOf } from './bottle-marks-of';
 import { heapOf } from './heap-of';
 import { notifyListeners } from './notify-listeners';
 import { pollRoomFlags } from './poll-room-flags';
@@ -11,7 +13,9 @@ import type { EmscriptenModule } from '@rotp/game-core';
 const ignoreRoomFlagFailure = (): void => undefined;
 
 const readInventory = (heap: Uint8Array, ptr: number, force: boolean): void => {
-  const newInventory = inventoryToItemSet(parseInventoryBuffer(heap, ptr));
+  const raw = parseInventoryBuffer(heap, ptr);
+  useBottleMarksStore.getState().setMarks(bottleMarksOf(raw));
+  const newInventory = inventoryToItemSet(raw);
   if (!force && setsEqual(trackerState.currentInventory, newInventory)) return;
   log.app(`[Tracker] Inventory changed: ${[...newInventory].map((id) => getItem(id).name).join(', ') || '(empty)'}`);
   trackerState.currentInventory = newInventory;

@@ -6,6 +6,7 @@ import { checkName, groupValueText } from '@app/game/record-text';
 import { displayItemOf } from '../behavior/display-item';
 import type { TrackerCheckRowProps } from '../ChecksTracker.type';
 import { CheckStatusIcon } from './CheckStatusIcon';
+import { LeftOpenPill } from './LeftOpenPill';
 import { NowPill } from './NowPill';
 import { PlaceName } from './PlaceName';
 import { SwapBadge } from './SwapBadge';
@@ -13,7 +14,7 @@ import './TrackerCheckRow.css';
 
 const TrackerCheckRow = (props: TrackerCheckRowProps) => {
   const text = useText();
-  const { check, status, detailed, item, foreignItem, now, tailAt } = props;
+  const { check, status, detailed, item, foreignItem, now, leftOpen, tailAt } = props;
   const { shownId, name } = displayItemOf(item, foreignItem);
   return (
     <Box className={`tracker-check tracker-check--${status}`}>
@@ -28,6 +29,7 @@ const TrackerCheckRow = (props: TrackerCheckRowProps) => {
         </Box>
       </Box>
       <NowPill now={now} status={status} />
+      {leftOpen && <LeftOpenPill />}
       <SwapBadge check={check} shown={shownId} />
     </Box>
   );

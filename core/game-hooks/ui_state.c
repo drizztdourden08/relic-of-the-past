@@ -5,10 +5,22 @@
 // Single buffer containing all state needed for the React UI overlay.
 // Polled every frame from JS via requestAnimationFrame.
 
+enum { kLinkStateBit_Holding = 0x80,
+       kAncilla_ItemHeldUp = 0x22,
+       kAncillaCount = 10 };
+
 static uint8 g_ui_state_buf[256];
 
 // Overlay mode bitmask: controls native rendering suppression (future use)
 static uint8 g_ui_overlay_mode = 0;
+
+static bool ItemIsHeldUp(void) {
+  if (!flag_is_link_immobilized) return false;
+  for (int k = 0; k < kAncillaCount; k++) {
+    if (ancilla_type[k] == kAncilla_ItemHeldUp) return true;
+  }
+  return false;
+}
 
 EMSCRIPTEN_KEEPALIVE
 int WasmGetGameUIState(void) {
@@ -166,6 +178,8 @@ int WasmGetGameUIState(void) {
   // ─── Byte 134: 1 while the wallet grows by upgrades (a Custom wallet ladder) ───
   b[134] = GameHook_WalletUpgrades() ? 1 : 0;
   b[135] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
+  b[136] = (link_state_bits & kLinkStateBit_Holding) ? 1 : 0;
+  b[137] = ItemIsHeldUp() ? 1 : 0;
 
   return (int)g_ui_state_buf;
 }

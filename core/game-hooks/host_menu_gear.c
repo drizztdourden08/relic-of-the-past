@@ -33,6 +33,10 @@ enum {
   kMaxBoomerang = 2,   // 0 = none, 1 = blue, 2 = red
 };
 
+static bool SwordIsAway(void) {
+  return link_sword_type > kMaxSwordTier;
+}
+
 // Gloves and the boomerang are swapped, never taken off: with none held there is nothing to
 // swap, and tier 0 would take the item away. Returns false when the write was declined.
 static bool SwapHeld(uint8 *held, int tier, int max) {
@@ -115,6 +119,8 @@ EMSCRIPTEN_KEEPALIVE
 int WasmHostGearOwned(int kind) {
   if (!HostMenuGate() || (unsigned)kind >= kGearKind_Count)
     return 0;
+  if (kind == kGearKind_Sword && SwordIsAway())
+    return 0;
   uint8 worn = WornGear(kind);
   uint8 owned = g_ram[SRM_GEAR_OWNED + kind];
   return worn > owned ? worn : owned;
@@ -131,6 +137,8 @@ void WasmHostSetGear(int kind, int tier) {
   HostMenu_RecordOwnedGear();
   switch (kind) {
     case kGearKind_Sword:
+      if (SwordIsAway())
+        return;
       link_sword_type = (uint8)clampi(tier, 0, kMaxSwordTier);
       break;
     case kGearKind_Shield:

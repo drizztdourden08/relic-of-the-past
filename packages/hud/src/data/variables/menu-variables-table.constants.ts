@@ -31,6 +31,8 @@ const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
   { name: 'has_focus', note: { key: 'hud:variable.has-focus.note' } },
   { name: 'assigning', note: { key: 'hud:variable.assigning.note' } },
   { name: 'carrying', note: { key: 'hud:variable.carrying.note' } },
+  { name: 'takes_button', note: { key: 'hud:variable.takes-button.note' } },
+  { name: 'by_touch', note: { key: 'hud:variable.by-touch.note' } },
   { name: 'panels_open', note: { key: 'hud:variable.panels-open.note' } },
   { name: 'panel_focus', note: { key: 'hud:variable.panel-focus.note' } },
   { name: 'action_slot', note: { key: 'hud:variable.action-slot.note' } },

@@ -145,6 +145,7 @@ export { itemLabel } from './logic/queries/item-duplicates/item-label';
 export { resolveDuplicate } from './logic/queries/item-duplicates/resolve-duplicate';
 export { getCapacityUpgradeSprite } from './logic/queries/item-sprites/get-capacity-upgrade-sprite';
 export { getItemSprite } from './logic/queries/item-sprites/get-item-sprite';
+export { itemSpriteFile } from './logic/queries/item-sprites/item-sprite-file';
 export { getSpritesBase } from './logic/queries/item-sprites/get-sprites-base';
 export { resolveItemSprite } from './logic/queries/item-sprites/resolve-item-sprite';
 export { setSpritesBase } from './logic/queries/item-sprites/set-sprites-base';

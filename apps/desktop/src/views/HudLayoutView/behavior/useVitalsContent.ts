@@ -32,6 +32,7 @@ const useVitalsContent = (scale: number): VitalsContent => {
       rupees: data.rupees,
       maxRupees: data.maxRupees,
       walletUpgrades: data.walletUpgrades,
+      holding: data.holding,
       showMaxInYellow,
     },
     hearts: Math.floor(data.healthCapacity / HEALTH_PER_HEART),

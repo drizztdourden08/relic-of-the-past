@@ -54,6 +54,55 @@ const DUTCH_GUIDES: GuideTexts = {
     ['Wie het draagt, houdt zijn gedaante in de Duistere Wereld. Vergeet het niet.'],
   ],
   tileZelda: [['Kun je mij horen? Ik ben het, Zelda. Ik weet dat je je best doet, maar haast je alsjeblieft...']],
+  aginahBook: [
+    ['Ik ben Aginah. Ik voel iets in het Gouden Land dat de zeven wijzen verzegelden.'],
+    ['Het moet een voorteken zijn van de Grote Ramp die het volk van de Hylia voorspelde.'],
+    ['De profetie zegt dat de Held in de woestijn zal staan met dit: {book}.'],
+    ['Daarmee kun je de taal van de Hylia lezen. Heb je het niet, ga het dan zoeken.'],
+  ],
+  aginahPendants: [
+    ['Je hebt de drie Hangers verzameld.'],
+    ['Ben jij de Held met Wijsheid, Moed en Kracht, dan is wat in het bos slaapt van jou.'],
+  ],
+  aginahTrials: [['Je beproevingen maakten je sterk. In jou moet het bloed van de Held stromen...']],
+  pedestalAwaits: [['Ga nu naar het Verloren Woud. In de sokkel daar rust iets dat op de ware Held wacht.']],
+  pedestalStone: [
+    ['Aan de vooravond van de Ramp wint de Held de tekens van deugd.'],
+    ['Wat in deze steen slaapt, haalt hij er dan uit, trouw aan het geslacht van de Ridders.'],
+  ],
+  lastPendant: [['Dit is de laatste van de drie Hangers. In het Verloren Woud wacht iets op je.']],
+  villageLegend: {
+    ask: ['De Hylia verstopten veel schatten in dit land. Een ervan slaapt diep in het bos...'],
+    prompt: ['Begrijp je dat?'],
+    yes: 'Ja',
+    no: 'Helemaal niet',
+  },
+  oldManPearl: [
+    ['De tovenaar bedroog de Koning. Nu wil hij de weg naar de Duistere Wereld openen.'],
+    ['Voor je taak heb je dit nodig: {item}. Heb je het niet, ga het dan zoeken.'],
+    ['Ik kan nu alleen je vermoeidheid verlichten... Kom gerust terug.'],
+  ],
+  bullyPearl: [
+    ['Wat wil je? Heb je me iets te zeggen, dom konijn?'],
+    ['Ik kwam hier voor de Gouden Kracht, maar nu ben ik een monster en kan ik niet terug.'],
+    ['Had ik dit maar: {item}. Dan kreeg ik mijn gedaante terug. Dus wegwezen. Kssst.'],
+  ],
+  stumpyFlute: {
+    ask: ['Hier kreeg ik deze vorm. In de andere wereld speelde ik fluit. Daar raakte ik hem kwijt...'],
+    prompt: ['Zoek je mijn fluit?'],
+    yes: 'Ja',
+    no: 'Geen denken aan',
+  },
+  neighbourZora: [
+    ['Hoi. Sorry voor mijn tuin, hij is wat verwilderd. Ik vertel je een mooi verhaal.'],
+    ['Bij de bron van de rivier ligt een meer vol Zora\'s, maar het is moeilijk te vinden.'],
+    ['Zora bewaart daar een schat. He he he. Die zou ik graag zien.'],
+  ],
+  gossipSwamp: [
+    ['He he. Dank je. Weet je, de magie van monsters laat het regenen in het moeras.'],
+    ['Het teken op de grond daar toont welke magie de regen kan stoppen.'],
+  ],
+  fortuneTower: [['Abracadabra. De ware Held vindt een schat in de toren op de berg.']],
 };
 
 export { DUTCH_GUIDES };

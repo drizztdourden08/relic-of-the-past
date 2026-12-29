@@ -9,6 +9,8 @@ type UIMode =
   | 'save_menu'
   | 'game_over'
   | 'save_and_quit'
+  | 'triforce_room'
+  | 'credits'
   | 'loading'
   | 'title';
 
@@ -33,6 +35,7 @@ interface HUDState {
   arrowFiller: number;
   maxRupees: number;
   walletUpgrades: boolean;
+  holding: boolean;
   maxBombs: number;
   maxArrows: number;
 }
@@ -46,6 +49,7 @@ interface InventoryState {
 
 interface EquipmentState {
   sword: number;
+  swordAtSmiths: number;
   shield: number;
   armor: number;
   gloves: number;
@@ -72,6 +76,7 @@ interface TextState {
   choice: number;
   waitTimer: number;
   isActive: boolean;
+  itemHeldUp: boolean;
 }
 
 interface MapState {

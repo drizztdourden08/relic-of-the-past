@@ -23,6 +23,11 @@ describe('deriveUIMode (via parseGameUIBuffer)', () => {
     }
   });
 
+  it('hides the HUD in the Triforce room, the credits and the start point choice, as the original does', { tags: ['critical'] }, () => {
+    expect([25, 26, 27].map(modeForModule)).toEqual(['triforce_room', 'credits', 'loading']);
+    for (const mainModule of [25, 26, 27]) expect(isMainHudVisibleForMode(modeForModule(mainModule))).toBe(false);
+  });
+
   it('keeps active overworld and dungeon play as gameplay (HUD shown)', { tags: ['critical'] }, () => {
     for (const mainModule of [7, 9]) {
       expect(modeForModule(mainModule)).toBe('gameplay');

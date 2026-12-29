@@ -17,12 +17,15 @@ const closingOf = (place: PondDemandPlace, voice: ReceiptVoice): string => {
 const templatesOf = (demand: ShopPrice, place: PondDemandPlace, voice: ReceiptVoice) => {
   const { demand: texts } = voice.texts;
   if (demand.currency === 'item') {
-    return { ask: texts.itemAsk, prompt: texts.itemPrompt, refuse: texts.itemRefuse, award: texts.itemAward };
+    return {
+      ask: texts.itemAsk, prompt: texts.itemPrompt, refuse: texts.itemRefuse, award: texts.itemAward, yes: texts.show,
+    };
   }
   return {
     ask: texts.goodsAsk,
     prompt: demand.currency === 'bottle' ? texts.bottlePrompt : texts.amountPrompt,
     refuse: texts.goodsRefuse,
+    yes: texts.yes,
     award: place === 'wish' ? texts.goodsAward : undefined,
   };
 };
@@ -30,8 +33,8 @@ const templatesOf = (demand: ShopPrice, place: PondDemandPlace, voice: ReceiptVo
 const pondDemandLinesOf = (
   demand: ShopPrice, place: PondDemandPlace, voice: ReceiptVoice = ENGLISH_VOICE,
 ): PondDemandLineSet => {
-  const { no, pronoun, yes } = voice.texts.demand;
-  const { ask, award, prompt, refuse } = templatesOf(demand, place, voice);
+  const { no, pronoun } = voice.texts.demand;
+  const { ask, award, prompt, refuse, yes } = templatesOf(demand, place, voice);
   const label = primary(demandLabelOf(demand, voice));
   const values = {
     item: label,

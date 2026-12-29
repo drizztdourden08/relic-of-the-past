@@ -9,8 +9,6 @@ const CASTLE_TOWER_EVENTS: EventSpec[] = [
     requirements: { allOf: [hasSword, canSeeInDarkRooms] } },
   { n: 93, name: "Agahnim's Tower: Agahnim beaten", group: 'dungeon', dungeonId: 'dungeon-002', gameId: { eventBit: BOSS_KILLED_BIT[4] },
     requirements: { allOf: [hasSword, canSeeInDarkRooms] } },
-  { n: 94, name: "Agahnim's Tower: heart container taken", group: 'dungeon', dungeonId: 'dungeon-002', gameId: { roomId: 0x20, mask: 0x800 },
-    requirements: { checkId: 'check-393' } },
   { n: 96, name: "Agahnim's Tower: all treasure chests opened", group: 'dungeon', dungeonId: 'dungeon-002',
     derivedDungeon: { dungeonId: 'dungeon-002', kinds: ['chest'] } },
   { n: 97, name: "Agahnim's Tower: all small keys found", group: 'dungeon', dungeonId: 'dungeon-002',

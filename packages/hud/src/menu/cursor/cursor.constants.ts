@@ -12,5 +12,6 @@ const HEADINGS: Record<keyof HudFocusNeighbours, Heading> = {
 const SAME_LINE = 0.5;
 const SIDEWAYS_WEIGHT = 2;
 const TIE_WEIGHT = 0.001;
+const ROW_REACH = 2.5;
 
-export { HEADINGS, SAME_LINE, SIDEWAYS_WEIGHT, TIE_WEIGHT };
+export { HEADINGS, ROW_REACH, SAME_LINE, SIDEWAYS_WEIGHT, TIE_WEIGHT };

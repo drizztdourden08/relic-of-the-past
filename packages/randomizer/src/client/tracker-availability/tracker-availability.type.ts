@@ -25,15 +25,4 @@ interface StatusInputs {
   completedLocations: ReadonlySet<LocationKey>;
 }
 
-type TrackerSnapshotArgs = [
-  placement: Placement,
-  completedChecks: ReadonlySet<CheckId>,
-  checks: readonly CheckRecord[],
-  firedLocationKeys?: ReadonlySet<LocationKey>,
-  darkRoomsNeedLight?: boolean,
-  heldItemIds?: ReadonlySet<ItemId>,
-  bigKeyDoors?: boolean,
-  smallKeyDoors?: boolean,
-];
-
-export type { StatusInputs, TrackerReading, TrackerReadingRequest, TrackerSnapshotArgs };
+export type { StatusInputs, TrackerReading, TrackerReadingRequest };

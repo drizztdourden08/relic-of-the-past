@@ -117,6 +117,23 @@ which leaves room there for the letters. `pressed` works in a menu.
 
 The same element is the play screen's button block and a menu's button map.
 
+`holding` is 1 while Link holds something over his head. The built-in layouts use it to change the
+word on the action button from Lift to Throw.
+
+### One button with two jobs
+
+A shoulder button often turns the page and holds an item too. A press with `"yields": true` gives
+way: when the same button is an item button and the thing under the cursor has a `slot-any` press
+that works right now, that press runs in its place. `takes_button` is 1 in that moment, so a layout
+can show another button for the page. Majora shows the arrows there, because its rows turn the page
+at their edge. `by_touch` is 1 while the game is played with the buttons on the screen.
+
+### Why something is missing
+
+`{focus.missing}` says why the thing under the cursor is not there: not found yet, or kept by the
+smiths while they work on the sword. `{sort.tools}` is the name of the order of one list, wherever
+the cursor is.
+
 ### Touch controls
 
 With touch controls the buttons are on the screen, so a play screen draws no second set. The layout

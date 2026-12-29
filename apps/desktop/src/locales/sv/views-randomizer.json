@@ -51,6 +51,8 @@
   "tracker.badge.swap": "byte",
   "tracker.badge.now": "nu",
   "tracker.badge.not-now": "inte nu",
+  "tracker.badge.left-open": "kvar",
+  "tracker.left-open.title": "Insamlat genom multiworlden. Link kan fortfarande öppna det, men föremålet är redan räknat.",
   "tracker.swap.already": "Den här kistan innehåller: {primary}. Du har redan en, så den ger: {standIn}.",
   "tracker.swap.pending": "Den här kistan innehåller: {primary}. När du har en ger den i stället: {standIn}.",
   "tracker.facet-category.world": "Värld",
