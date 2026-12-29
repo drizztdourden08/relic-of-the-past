@@ -7,6 +7,7 @@ const openLocalChannel = (port: number): Channel => {
   socket.binaryType = 'arraybuffer';
   let events: ChannelEvents | null = null;
 
+  socket.addEventListener('open', () => events?.opened());
   socket.addEventListener('message', ({ data }: MessageEvent<unknown>) => {
     if (!(data instanceof ArrayBuffer)) return;
     const bytes = new Uint8Array(data);

@@ -57,6 +57,7 @@ const createSession = ({ channel, name, sheet, isSharedRoom, now }: SessionSetup
       const message = unpackMessage(bytes);
       if (message !== null) take(from, message);
     },
+    opened: () => greet(),
     joined: greet,
     left: roster.drop,
   });

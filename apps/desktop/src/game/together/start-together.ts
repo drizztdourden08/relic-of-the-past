@@ -21,14 +21,15 @@ const startTogether = (channel: Channel, name: string): (() => void) => {
   const draw = createPicture();
   let frame = 0;
 
-  const show = (players: readonly OtherPlayer[]): void => {
+  const show = (players: readonly OtherPlayer[], isSceneShown: boolean): void => {
     draw(players);
-    nameSpots.keep(players);
+    nameSpots.keep(isSceneShown ? players : []);
     publishNames(players);
   };
   const loop = (): void => {
     const block = wasmGetPlayerPose();
-    show(session.tick(block === null ? null : readPose(block)));
+    const own = block === null ? null : readPose(block);
+    show(session.tick(own), own !== null && own.entries.length > 0);
     frame = requestAnimationFrame(loop);
   };
   frame = requestAnimationFrame(loop);
@@ -36,7 +37,7 @@ const startTogether = (channel: Channel, name: string): (() => void) => {
   return () => {
     cancelAnimationFrame(frame);
     session.close();
-    show([]);
+    show([], false);
     wasmSetPlayTogether(false);
   };
 };

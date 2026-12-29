@@ -9,6 +9,7 @@ interface Channel {
 }
 
 interface ChannelEvents {
+  opened: () => void;
   message: (from: string, bytes: Uint8Array) => void;
   joined: (player: string) => void;
   left: (player: string) => void;

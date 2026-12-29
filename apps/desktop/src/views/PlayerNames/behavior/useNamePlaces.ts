@@ -1,11 +1,10 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
-import { viewOrigin } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { nameSpots } from '@app/game/together';
-import { BODY_MIDDLE_PX, HEAD_ABOVE_PX } from '../PlayerNames.constants';
 import type { PlayerNamesProps } from '../PlayerNames.type';
+import { placeName } from './place-name';
 
 const useNamePlaces = ({ width, height }: PlayerNamesProps, count: number): RefObject<HTMLDivElement | null> => {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -17,12 +16,9 @@ const useNamePlaces = ({ width, height }: PlayerNamesProps, count: number): RefO
       const vp = wasmGetViewportInfo();
       for (const tag of layerRef.current?.querySelectorAll<HTMLElement>('[data-player]') ?? []) {
         const spot = nameSpots.find(tag.dataset.player ?? '');
-        tag.hidden = vp === null || spot === undefined;
-        if (vp === null || spot === undefined) continue;
-        const { viewLeft, viewTop } = viewOrigin(vp);
-        const x = (spot.x + BODY_MIDDLE_PX - viewLeft) * (width / vp.snesWidth);
-        const y = (spot.y - HEAD_ABOVE_PX - viewTop) * (height / vp.snesHeight);
-        tag.style.translate = `${Math.round(x)}px ${Math.round(y)}px`;
+        const at = vp === null || spot === undefined ? null : placeName(spot, vp, { width, height });
+        tag.hidden = at === null;
+        if (at !== null) tag.style.translate = `${Math.round(at.x)}px ${Math.round(at.y)}px`;
       }
       frame = requestAnimationFrame(place);
     };
