@@ -52,7 +52,6 @@
   "group.items": "Objetos",
   "group.shops": "Tiendas",
   "group.enemies": "Enemigos",
-  "group.timers": "Temporizadores",
   "group.session": "Sesión compartida",
   "group.other": "Otros",
   "curvePreset.reference": "Referencia",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} ubic. · {upgrades, plural, one {# mejora} other {# mejoras}}",
   "impact.locItems": "{loc} ubic. · {items} objetos",
   "impact.note.unused": "sin usar",
-  "impact.note.unshuffled": "sin mezclar",
   "archipelago.not-allowed": "Archipelago requiere las funciones experimentales en los ajustes de colaboración",
   "notice.refused.palace-off": "Este slot incluye el Palacio de la Espada Cuádruple, pero la opción Mazmorra extra está desactivada en este perfil. Actívala en los ajustes de GBA, deja Original seguro desactivado y vuelve a iniciar el juego.",
   "range.from-to": "de {low} a {high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# objetivo completado} other {# objetivos completados}}",
   "notice.many.releases": "{count, plural, one {# liberación o recogida} other {# liberaciones y recogidas}}",
   "notice.many.deaths": "{count, plural, one {# muerte} other {# muertes}}",
-  "notice.many.chats": "{count, plural, one {# mensaje de chat} other {# mensajes de chat}}"
+  "notice.many.chats": "{count, plural, one {# mensaje de chat} other {# mensajes de chat}}",
+  "group.minigames": "Minijuegos",
+  "minigame.name.chest": "Juego de cofres, Aldea de los Marginados",
+  "minigame.name.kakariko": "Juego de cofres, Kakariko",
+  "minigame.name.lost-woods": "Juego de cofres, Bosque perdido",
+  "minigame.name.digging": "Juego de cavar",
+  "minigame.name.archery": "Tiro con arco"
 }

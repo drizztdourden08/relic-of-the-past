@@ -67,6 +67,7 @@ int WasmBuildOverworldAttrGrid(int screen_idx) {
 
   map16_decode_last = 0xffff;
   Overworld_DecompressAndDrawOneQuadrant(nav_map16_buf, screen_idx);
+  GameHook_MazeFieldApply(nav_map16_buf, screen_idx);
 
   WriteAttrsOfMap16(nav_map16_buf);
 

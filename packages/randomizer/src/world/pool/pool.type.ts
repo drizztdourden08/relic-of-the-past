@@ -38,6 +38,7 @@ interface PoolImpact {
 interface DungeonItemSets {
   dungeonItems: Map<string, readonly ItemKey[]>;
   escaped: ItemKey[];
+  freed: number;
 }
 
 export type {

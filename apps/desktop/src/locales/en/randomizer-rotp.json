@@ -52,7 +52,6 @@
   "group.items": "Items",
   "group.shops": "Shops",
   "group.enemies": "Enemies",
-  "group.timers": "Timers",
   "group.session": "Shared session",
   "group.other": "Other",
   "curvePreset.reference": "Reference",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} loc · {upgrades, plural, one {# upgrade} other {# upgrades}}",
   "impact.locItems": "{loc} loc · {items} items",
   "impact.note.unused": "not used",
-  "impact.note.unshuffled": "not shuffled",
   "archipelago.not-allowed": "Archipelago requires Experimental Features in Contributing settings",
   "notice.refused.palace-off": "This slot includes the Palace of the Four Sword, but Extra Dungeon is off in this profile. Turn Extra Dungeon on in the GBA settings, leave Vanilla Safe off, then start the game again.",
   "range.from-to": "{low} to {high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# goal completed} other {# goals completed}}",
   "notice.many.releases": "{count, plural, one {# release or collect} other {# releases and collects}}",
   "notice.many.deaths": "{count, plural, one {# death} other {# deaths}}",
-  "notice.many.chats": "{count, plural, one {# chat message} other {# chat messages}}"
+  "notice.many.chats": "{count, plural, one {# chat message} other {# chat messages}}",
+  "group.minigames": "Minigames",
+  "minigame.name.chest": "Chest Game, Village of Outcasts",
+  "minigame.name.kakariko": "Chest Game, Kakariko",
+  "minigame.name.lost-woods": "Chest Game, Lost Woods",
+  "minigame.name.digging": "Digging Game",
+  "minigame.name.archery": "Archery"
 }

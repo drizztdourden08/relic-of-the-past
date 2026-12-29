@@ -52,7 +52,6 @@
   "group.items": "Föremål",
   "group.shops": "Butiker",
   "group.enemies": "Fiender",
-  "group.timers": "Tidtagare",
   "group.session": "Delad session",
   "group.other": "Övrigt",
   "curvePreset.reference": "Referens",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} plats. · {upgrades, plural, one {# uppgradering} other {# uppgraderingar}}",
   "impact.locItems": "{loc} plats. · {items} föremål",
   "impact.note.unused": "används inte",
-  "impact.note.unshuffled": "inte blandat",
   "archipelago.not-allowed": "Archipelago kräver experimentella funktioner i bidragsinställningarna",
   "notice.refused.palace-off": "Den här sloten innehåller De fyra svärdens palats, men Extra fängelsehåla är av i den här profilen. Slå på Extra fängelsehåla i GBA-inställningarna, låt Original säker vara av och starta spelet igen.",
   "range.from-to": "{low} till {high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# mål uppnått} other {# mål uppnådda}}",
   "notice.many.releases": "{count, plural, one {# släpp eller insamling} other {# släpp och insamlingar}}",
   "notice.many.deaths": "{count, plural, one {# död} other {# dödsfall}}",
-  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}"
+  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}",
+  "group.minigames": "Minispel",
+  "minigame.name.chest": "Kistspelet, De utstöttas by",
+  "minigame.name.kakariko": "Kistspelet, Kakariko",
+  "minigame.name.lost-woods": "Kistspelet, De förlorade skogarna",
+  "minigame.name.digging": "Grävspelet",
+  "minigame.name.archery": "Bågskytte"
 }

@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { KEY_RING_OF_DUNGEON } from '@rotp/game-data';
 import type { ItemKey } from '../../item-ids';
 import type { LocationKey } from '../../location-key';
 import type { World } from '../../world.type';
@@ -17,6 +18,8 @@ const dungeonOwnershipOf = (world: World): DungeonOwnership => {
     for (const item of [dungeon.smallKey, dungeon.bigKey, dungeon.map, dungeon.compass]) {
       if (item !== null) itemDungeon.set(item, dungeon.name);
     }
+    const ring = KEY_RING_OF_DUNGEON[dungeon.id];
+    if (ring !== undefined) itemDungeon.set(ring, dungeon.name);
   }
   return { locationDungeon, itemDungeon };
 };

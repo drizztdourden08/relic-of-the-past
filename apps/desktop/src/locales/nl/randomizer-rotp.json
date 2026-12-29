@@ -52,7 +52,6 @@
   "group.items": "Voorwerpen",
   "group.shops": "Winkels",
   "group.enemies": "Vijanden",
-  "group.timers": "Tijdklokken",
   "group.session": "Gedeelde sessie",
   "group.other": "Overig",
   "curvePreset.reference": "Referentie",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} loc. · {upgrades, plural, one {# upgrade} other {# upgrades}}",
   "impact.locItems": "{loc} loc. · {items} items",
   "impact.note.unused": "niet gebruikt",
-  "impact.note.unshuffled": "niet gehusseld",
   "archipelago.not-allowed": "Archipelago vereist experimentele functies in de bijdrage-instellingen",
   "notice.refused.palace-off": "Dit slot bevat het Paleis van het Vierzwaard, maar in dit profiel staat Extra dungeon uit. Zet Extra dungeon aan in de GBA-instellingen, laat Origineel veilig uit en start het spel opnieuw.",
   "range.from-to": "{low} tot {high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# doel gehaald} other {# doelen gehaald}}",
   "notice.many.releases": "{count, plural, one {# keer vrijgegeven of verzameld} other {# keer vrijgegeven of verzameld}}",
   "notice.many.deaths": "{count, plural, one {# dood} other {# doden}}",
-  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}"
+  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}",
+  "group.minigames": "Minigames",
+  "minigame.name.chest": "Kistenspel, Dorp der Verstotenen",
+  "minigame.name.kakariko": "Kistenspel, Kakariko",
+  "minigame.name.lost-woods": "Kistenspel, Verloren Woud",
+  "minigame.name.digging": "Graafspel",
+  "minigame.name.archery": "Boogschieten"
 }

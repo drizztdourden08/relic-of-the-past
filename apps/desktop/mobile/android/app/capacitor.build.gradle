@@ -15,6 +15,7 @@ dependencies {
     implementation project(':capacitor-haptics')
     implementation project(':drizztdourden08-brock-display')
     implementation project(':drizztdourden08-brock-input')
+    implementation project(':drizztdourden08-brock-randomizer')
 
 }
 

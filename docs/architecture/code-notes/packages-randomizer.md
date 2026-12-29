@@ -1302,11 +1302,13 @@ The numbers the setting is built from, each read off something real.
 
 `asCopyMultiplier` brings a stored number back to the three stops; `asHeartCap` brings it back inside the range the game can honour. `isReferenceDifficulty` is true while the setting still describes the reference pool.
 
-## packages/randomizer/src/world/digging-game/
+## packages/randomizer/src/world/minigames/
 
-- `digging_game_shuffle` draws two numbers: `firstDig` (5 to 25), the first counted dig that can turn up the main prize, and `odds` (64 to 256, out of 256), how often the prize roll succeeds from then on. The original game is 25 and 64, the hardest end of both ranges, so the option never makes the main prize harder to win and a seed stays completable.
-- The prizes and the chance of each small prize stay as they are. The core rolls the main prize on one dig in eight, and `odds` applies to that roll.
-- The core refuses values outside 1 to 25 and 64 to 256 and then plays by the original rules.
+- Each chest game, the Digging Game and archery has at most two tables, drawn from the seed: `tables/results-of-game` lists what every opened chest or dig holds, `tables/prices-of-game` what every round costs. A way to win (a chance, a sure place, a chance with a limit) is only a way to fill the list. The game with no table keeps the original rules, so `original luck` has no list and no added places.
+- The core counts how many results were read and how many rounds were paid, in the save. The last results and prices of a list repeat for ever, and never hold an item of the seed.
+- A place for an item is `slot-minigame-<game>-<number>`, or the old check for the first prize of the Chest Game and of the Digging Game. It exists while the settings bring that many items (`places/present-places-of`).
+- The logic asks for the dearest price of each kind in the whole list (`world-part/dearest-prices-of`), because a player who fails a round meets the later prices too. A game asks to see one item only, the same every time.
+- `maze/` makes the field, the maze, its look and the clock. The clock numbers were measured on walks of the core: 166 frames at the start and 22 for each cell of the right way.
 
 ## packages/randomizer/src/world/display-names/item-key-name/
 
@@ -2239,7 +2241,7 @@ Which rows of the dataset a seed fills, read off the record and nothing else. A 
 
 ## packages/randomizer/src/world/seed-twists/
 
-- What a seed changes in the game besides the items: the dig spot of the Flute and the rules of the Digging Game. Each one is drawn from the seed text and its own option, with its own rng stream, so no item placement moves.
+- What a seed changes in the game besides the items: the dig spot of the Flute and the minigames. Each one is drawn from the seed text and its own option, with its own rng stream, so no item placement moves.
 - `seedTwistsOf` is the only place that draws them. A local seed calls it in `finishPlacement` and an online slot in `scoutsToPlacement`, so the same seed and options give the same result in a local seed, an Archipelago room and an Archipelia room. That is a standing rule for every randomizer change.
 - A new option of this kind adds a field to `SeedTwists`, a draw in `seedTwistsOf` and a row in the option catalog. The hint option is not of this kind: its result depends on where the items of every world are, so the world package writes it (`world/telepathic-hints/`). The world package, the slot data and the player file take the row from the catalog. `AP_WORLD_VERSION` goes up when the rows change.
 - A field is present only when its option is on, so a seed without the options is the same as one made before they existed.

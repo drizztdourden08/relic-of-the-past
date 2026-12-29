@@ -1,6 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import { allOf, anyOf, hasItem, placedAt } from '../../combinators';
+import { allOf, anyOf, hasBigKey, hasItem, placedAt } from '../../combinators';
 import { arrows, bombs, hasFireSource, kill } from '../../helper-rules';
 import { STORY_EVENT, actGate } from '../../../events';
 import { dungeonBossDefeat, FINAL_TOWER_SUB_BOSSES } from '../bosses';
@@ -79,13 +79,13 @@ const FINAL_TOWER_RULES: readonly RuleEntry[] = [
       anyOf(finalTowerKeys(7), allOf(finalTowerBigKeyIn(COMPASS_ROOM_CHESTS), finalTowerKeys(5))),
     ),
   })),
-  { kind: 'location', target: 'check-254', mode: 'set', rule: hasItem(ITEM.bigKeyGanonsTower) },
+  { kind: 'location', target: 'check-254', mode: 'set', rule: hasBigKey(ITEM.bigKeyGanonsTower) },
   ...BOTTOM_FIGHT_CHESTS.map((target): RuleEntry => ({
     kind: 'location', target, mode: 'set', rule: allOf(BOMBS, FINAL_TOWER_SUB_BOSSES.bottom),
   })),
   {
     kind: 'exit', target: 'Ganons Tower Big Key Door', mode: 'set',
-    rule: allOf(hasItem(ITEM.bigKeyGanonsTower), ARROWS),
+    rule: allOf(hasBigKey(ITEM.bigKeyGanonsTower), ARROWS),
   },
   {
     kind: 'exit', target: 'Ganons Tower Torch Rooms', mode: 'set',

@@ -55,6 +55,15 @@ const DW_TURTLE_ROCK_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-012',
   },
+  {
+    id: 'item-201',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Turtle Rock)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-012',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_TURTLE_ROCK_DUNGEON_ITEMS };

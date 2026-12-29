@@ -6,7 +6,7 @@ import type { PanelBodyProps } from '../RandomizerOptionsPanel.type';
 
 const PanelBody = (props: PanelBodyProps) => {
   const { tab, model, choices, seed, onChange } = props;
-  const { snapshot, groups, fixed, valueOf, cellOf, pondDemands, notes, accounting, listing, totals, error, handleRowChange } = model;
+  const { snapshot, groups, valueOf, cellOf, pondDemands, notes, accounting, listing, totals, error, handleRowChange } = model;
 
   if (tab === POOL_TAB) return <PoolListing groups={listing} totals={totals} error={error} />;
 
@@ -14,7 +14,6 @@ const PanelBody = (props: PanelBodyProps) => {
     <OptionTabBody
       tab={tab}
       groups={groups}
-      lockedGroups={fixed}
       values={snapshot.values}
       valueOf={valueOf}
       cellOf={cellOf}

@@ -55,6 +55,15 @@ const LW_HYRULE_CASTLE_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-001',
   },
+  {
+    id: 'item-190',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Hyrule Castle)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-001',
+    poolClass: 'progression',
+  },
 ];
 
 export { LW_HYRULE_CASTLE_DUNGEON_ITEMS };

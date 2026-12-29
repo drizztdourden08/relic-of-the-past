@@ -250,7 +250,7 @@ const uint8 *GetMap8toTileAttr() {
 }
 
 const uint16 *GetMap16toMap8Table() {
-  return kMap16ToMap8;
+  return GameHook_Map16Table(kMap16ToMap8, kMap16ToMap8_SIZE);
 }
 
 bool LookupInOwEntranceTab(uint16 r0, uint16 r2) {
@@ -2117,6 +2117,7 @@ void Overworld_HandleOverlaysAndBombDoors() {  // 82ef29
     dung_bg2[pos + 1] = 0xdb5;
   }
   GbaAlttp_ApplyPyramidEntrance();
+  GameHook_MazeFieldApply(dung_bg2, overworld_screen_index);
 }
 
 void TriggerAndFinishMapLoadStripe_Y(int n) {  // 82ef7a
@@ -3574,6 +3575,13 @@ uint16 Overworld_RevealSecret(uint16 pos) {  // 9bc8a4
 
   if (overworld_screen_index >= 0x80) {
 fail:
+    AdjustSecretForPowder();
+    return 0;
+  }
+
+  int maze_secret = GameHook_MazeSecret(pos);
+  if (maze_secret >= 0) {
+    BYTE(dung_secrets_unk1) = maze_secret;
     AdjustSecretForPowder();
     return 0;
   }

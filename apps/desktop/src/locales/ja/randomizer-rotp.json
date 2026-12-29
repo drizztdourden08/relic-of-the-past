@@ -52,7 +52,6 @@
   "group.items": "アイテム",
   "group.shops": "ショップ",
   "group.enemies": "敵",
-  "group.timers": "タイマー",
   "group.session": "共有セッション",
   "group.other": "その他",
   "curvePreset.reference": "基準",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} か所 · アップグレード {upgrades, plural, other {#}} 個",
   "impact.locItems": "{loc} か所 · アイテム {items} 個",
   "impact.note.unused": "未使用",
-  "impact.note.unshuffled": "シャッフルなし",
   "archipelago.not-allowed": "Archipelago を使うには、コントリビュート設定で試験的機能を有効にする必要があります",
   "notice.refused.palace-off": "このスロットには「フォーソードの神殿」が含まれていますが、このプロファイルでは「追加ダンジョン」がオフです。GBAの設定で「追加ダンジョン」をオンにし、「オリジナルセーフ」はオフのまま、ゲームを起動し直してください。",
   "range.from-to": "{low}～{high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "ゴール達成{count, plural, other {#}}件",
   "notice.many.releases": "リリースとコレクト{count, plural, other {#}}件",
   "notice.many.deaths": "死亡{count, plural, other {#}}回",
-  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件"
+  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件",
+  "group.minigames": "ミニゲーム",
+  "minigame.name.chest": "宝箱ゲーム（はぐれ者の村）",
+  "minigame.name.kakariko": "宝箱ゲーム（カカリコ村）",
+  "minigame.name.lost-woods": "宝箱ゲーム（迷いの森）",
+  "minigame.name.digging": "穴掘りゲーム",
+  "minigame.name.archery": "弓矢ゲーム"
 }

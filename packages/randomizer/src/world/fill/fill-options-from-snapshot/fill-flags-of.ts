@@ -16,6 +16,8 @@ import { shopScopeOfValues } from '../../shops/shop-scope-from-values';
 import { accessibilityFromSnapshot } from '../../accessibility/accessibility-from-snapshot';
 import { dungeonItemSettingFromSnapshot } from '../../dungeon-items/dungeon-item-from-snapshot';
 import { storyGatesFromSnapshot } from '../../story-gates/story-gate-from-snapshot';
+import { dungeonKeysOf } from '../../dungeon-keys';
+import { bossSpotsOf } from '../../boss-spots/boss-spots-of';
 import { fourSwordPalaceOf } from '../../four-sword-palace';
 import { POND_SLOTS_FOLLOW_MODE_FROM_SNAPSHOT } from '../fill.constants';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
@@ -43,6 +45,8 @@ const fillFlagsOf = (snapshot: RandomizerOptionsSnapshot, shopSeed = ''): Snapsh
     dungeonItems: dungeonItemSettingFromSnapshot(snapshot),
     accessibility: accessibilityFromSnapshot(snapshot),
     fourSwordPalace: fourSwordPalaceOf(snapshot.values),
+    dungeonKeys: dungeonKeysOf(snapshot.values),
+    bossSpots: bossSpotsOf(snapshot.values),
   };
 };
 

@@ -1,8 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, anyOf, hasItem, hasKeys, never,
-} from '../../combinators';
+import { allOf, anyOf, hasBigKey, hasItem, hasKeys, never } from '../../combinators';
 import { bombs, hasSword } from '../../helper-rules';
 import { actGate } from '../../../events';
 import { dungeonBossDefeat } from '../bosses';
@@ -31,7 +29,7 @@ const WOODS_RULES: readonly RuleEntry[] = [
   })),
   {
     kind: 'location', target: 'check-186', mode: 'set',
-    rule: allOf(hasItem(ITEM.bigKeySkullWoods), bombs()),
+    rule: allOf(hasBigKey(ITEM.bigKeySkullWoods), bombs()),
   },
   {
     kind: 'exit', target: 'Skull Woods Torch Room', mode: 'set',
