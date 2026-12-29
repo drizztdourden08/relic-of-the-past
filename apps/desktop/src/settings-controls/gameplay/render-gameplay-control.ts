@@ -7,6 +7,9 @@ import type { DialogSpeedStop } from '@rotp/game-data';
 import { TURBO_SPEEDS, WALK_SPEEDS, formatTurboSpeed, turboSpeedAt, turboSpeedIndex } from '@rotp/game-core';
 import { IndexSliderRow, stopSliderRow } from '../IndexSliderRow';
 import { KeyedControlRow } from '../KeyedControlRow';
+import { FlyingTileDesignRow } from './FlyingTileDesignRow';
+import { FlyingTileSetRow } from './FlyingTileSetRow';
+import { FlyingTilesModeRow } from './FlyingTilesModeRow';
 import { DialogHoldRow } from './DialogHoldRow';
 import { formatDialogSpeed } from './format-dialog-speed';
 import { formatWalkSpeed } from './format-walk-speed';
@@ -46,6 +49,12 @@ const renderGameplayControl = (key: string, ctx: ControlContext): ReactNode | nu
         onStop: (walkSpeed) => onChange({ walkSpeed }),
         disabled,
       });
+    case 'flyingTilesMode':
+      return createElement(FlyingTilesModeRow, ctx);
+    case 'flyingTileDesign':
+      return createElement(FlyingTileDesignRow, ctx);
+    case 'flyingTileSet':
+      return createElement(FlyingTileSetRow, ctx);
     case 'dialogHoldToAccelerate':
       return createElement(DialogHoldRow, {
         label: msg('settings-gameplay:dialog-hold-to-accelerate.label'),

@@ -72,6 +72,15 @@ Field meanings:
 - `affectsVanillaParity`: true when the feature shifts render output or RAM. It gets the parity disclaimer and Vanilla Safe forces it off.
 - `live`: false when the feature needs a restart to take effect.
 
+## packages/features/src/flying-tiles/
+
+- The designs of the rooms whose floor tiles rise and fly at the player, all from The Legend of Zelda. A design is drawn as rows of text, one mark for each small tile of 8 pixels: a `#` is pressed into the floor, a dot is floor.
+- `wide` is 20 by 18, the floor of every one of these rooms, so it fills the room and stands in its middle. `small` is 12 by 14, the floor that is free between the spikes of one room and beside the cut corner of another. A design that cannot be read that small has `null`, and another one comes in those rooms.
+- `draws` is the way the drawing is pressed in, `rises` the order its big tiles (16 pixels) fly in. At most 22 fly, the number the game sends. They are picked evenly from the drawing, whole ones first.
+- `waits` are the frames from one tile to the next, repeated to the end. Tiles a few frames apart fly as one group, and one step to the side dodges them all.
+- `level` was measured: two simple players that dodge ran every design in all six rooms, and their hits, in total and per second, were set against those of the original.
+- A small tile with pressed ones on all four sides takes the inside look, the hollow's texture with no edge. The others take the quarter of the hollow whose edge lies outward.
+
 ## packages/features/src/gba-differences.constants.ts
 
 A read only catalogue of everything the Game Boy Advance release changes. It is `@kind data`, which is why the game's own proper names are allowed in it while code, labels and comments elsewhere stay neutral.

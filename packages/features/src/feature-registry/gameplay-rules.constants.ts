@@ -54,6 +54,23 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     affectsVanillaParity: true,
     live: true,
   },
+  {
+    id: 'flyingTilesMode',
+    label: msg('features:feature.flyingTilesMode.label'),
+    description:
+      'The rooms whose floor tiles rise and fly run a design of the host: its whole drawing is pressed into the floor first, then up to 22 tiles rise out of it in the rhythm of the design. The tile itself, the way the room clears and the length of the attack stay as shipped. The entry is requested when the `flyingTilesMode` setting is not `vanilla`; the designs and the allowed set travel apart (WasmSetFlyingTiles).',
+    userMessage: msg('features:feature.flyingTilesMode.message'),
+    group: 'Quality of life',
+    kind: 'features0-bit',
+    origin: 'relic',
+    flag: 'kFlyingTiles_Gate',
+    word: 2,
+    bit: 8192,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
 ];
 
 export { GAMEPLAY_RULE_FEATURES };
