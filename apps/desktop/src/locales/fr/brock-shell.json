@@ -139,5 +139,8 @@
   "host.not-available": "Non disponible sur cet appareil",
   "host.no-filesystem": "Le plugin Filesystem n'est pas installé",
   "host.app-storage": "{system} (stockage de l'application)",
-  "documents.no-profile": "Les instantanés de récupération nécessitent un profil actif"
+  "documents.no-profile": "Les instantanés de récupération nécessitent un profil actif",
+  "number.min": "Min. {value}",
+  "number.max": "Max. {value}",
+  "number.range": "{title}, de {min} à {max}"
 }
