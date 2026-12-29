@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { PauseHeading } from '@app/composites/PauseHeading';
 import { SNES_TILE } from '../InventoryEditor.constants';
-import { editorHeading } from '../behavior/editor-words';
+import { editorHeading } from '../behavior/editor-heading';
 import type { EditorHeadingProps } from '../InventoryEditor.type';
 
 const EditorHeading = ({ name, tiles, cols, scale, spritesBase }: EditorHeadingProps) => {

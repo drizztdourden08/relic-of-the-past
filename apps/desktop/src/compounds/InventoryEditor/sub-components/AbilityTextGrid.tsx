@@ -4,7 +4,7 @@ import { AbilityGrid } from '@app/compounds/PauseAbilitiesPanel';
 import {
   ABILITY_FLAG_LIFT, ABILITY_FLAG_PULL, ABILITY_FLAG_READ_TALK, ABILITY_FLAG_RUN, ABILITY_FLAG_SWIM, BOOK_SLOT_INDEX, SNES_TILE,
 } from '../InventoryEditor.constants';
-import { editorAbilities } from '../behavior/editor-words';
+import { editorAbilities } from '../behavior/editor-abilities';
 import type { AbilityTextGridProps } from '../InventoryEditor.type';
 
 const derivedFlags = (gloves: number, book: number, boots: number, flippers: number): number =>
