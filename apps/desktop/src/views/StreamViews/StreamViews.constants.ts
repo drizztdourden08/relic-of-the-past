@@ -6,7 +6,7 @@ import type { RouteGroup, ServerPhase, SoundChoice, SoundSettings } from './Stre
 
 const ROUTE_GROUPS: readonly RouteGroup[] = [
   { id: 'game', routes: ['game', 'game-no-hud'] },
-  { id: 'hud', routes: ['hud', 'dialog', 'notices'] },
+  { id: 'hud', routes: ['hud', 'minimap', 'map', 'dialog', 'notices'] },
   { id: 'trackers', routes: ['checks', 'inventory', 'items', 'controls', 'music', 'sound'] },
   { id: 'run', routes: ['timer', 'run', 'seed'] },
 ];
@@ -16,6 +16,8 @@ const ROUTE_NOTES: Partial<Record<RouteId, MessageKey>> = {
   run: 'stream-views:note.timer',
   seed: 'stream-views:note.seed',
   music: 'stream-views:note.music',
+  minimap: 'stream-views:note.minimap',
+  map: 'stream-views:note.map',
 };
 
 const TIMINGS: readonly PictureTiming[] = ['in-step', 'fastest'];

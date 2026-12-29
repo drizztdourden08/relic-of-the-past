@@ -97,5 +97,9 @@
   "option.seconds": "Sekunder på skärmen",
   "option.rows": "Rader",
   "option.areas": "Efter område",
-  "option.columns": "Kolumner"
+  "option.columns": "Kolumner",
+  "route.minimap": "Minikarta",
+  "route.map": "Grottkarta",
+  "note.minimap": "Tomt medan minikartan är av.",
+  "note.map": "Tomt utanför grottor."
 }

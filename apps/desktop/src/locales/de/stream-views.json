@@ -97,5 +97,9 @@
   "option.seconds": "Sekunden auf dem Bildschirm",
   "option.rows": "Zeilen",
   "option.areas": "Nach Gebiet",
-  "option.columns": "Spalten"
+  "option.columns": "Spalten",
+  "route.minimap": "Minikarte",
+  "route.map": "Dungeonkarte",
+  "note.minimap": "Leer, solange die Minikarte aus ist.",
+  "note.map": "Leer außerhalb von Dungeons."
 }

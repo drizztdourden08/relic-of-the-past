@@ -6413,6 +6413,13 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.map.sign.big-key-door': Record<never, never>;
     'hud:schema.map.sign.boss': Record<never, never>;
     'hud:variable.button-size.note': Record<never, never>;
+    'hud:schema.map.grid': Record<never, never>;
+    'hud:schema.map.grid.note': Record<never, never>;
+    'hud:schema.map.glow': Record<never, never>;
+    'hud:schema.map.door': Record<never, never>;
+    'hud:schema.map.key': Record<never, never>;
+    'hud:schema.map.big-key': Record<never, never>;
+    'hud:schema.map.slat': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;
@@ -11600,6 +11607,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'stream-views:option.rows': Record<never, never>;
     'stream-views:option.areas': Record<never, never>;
     'stream-views:option.columns': Record<never, never>;
+    'stream-views:route.minimap': Record<never, never>;
+    'stream-views:route.map': Record<never, never>;
+    'stream-views:note.minimap': Record<never, never>;
+    'stream-views:note.map': Record<never, never>;
     'views-bug-report-recordings:title': Record<never, never>;
     'views-bug-report-recordings:showSent': Record<never, never>;
     'views-bug-report-recordings:empty.new': Record<never, never>;

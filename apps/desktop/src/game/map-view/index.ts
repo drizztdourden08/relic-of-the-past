@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind barrel */
 export { ROOM_ENTRY } from './map-page.constants';
 export { turnMapPage } from './turn-map-page';
+export { useSampleMap } from './useSampleMap';
 export { useMapAround } from './useMapAround';
 export { useMapPage } from './useMapPage';
 export { usePlaceName } from './usePlaceName';

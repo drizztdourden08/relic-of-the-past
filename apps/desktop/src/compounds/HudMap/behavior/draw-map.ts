@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import { CELL_PIXELS, DOOR_CELLS, PAD_CELLS, SCREEN_CELLS, SIGN_BOX } from '../HudMap.constants';
+import { CELL_PIXELS, DOOR_CELLS, DOOR_OF_SIGN, PAD_CELLS, SCREEN_CELLS, SIGN_BOX } from '../HudMap.constants';
 import { drawDoorway } from './draw-doorway';
 import { drawGrid } from './draw-grid';
 import { drawMark } from './draw-mark';
@@ -21,7 +21,7 @@ const inSight = ({ x, y }: MapPiece, { sight, size }: Drawing): boolean => {
 };
 
 const drawPieces = (drawing: Drawing): void => {
-  const { ctx, sight, view, look } = drawing;
+  const { ctx, sight, view, look, sign } = drawing;
   const pieces = view.pieces.filter((piece) => inSight(piece, drawing)).map((piece) => ({ piece, art: keptPiece(piece, look) }));
   const place = (art: HTMLCanvasElement, { x, y }: MapPiece): void => {
     ctx.drawImage(art, x - PAD_CELLS, y - PAD_CELLS, art.width / CELL_PIXELS, art.height / CELL_PIXELS);
@@ -35,11 +35,12 @@ const drawPieces = (drawing: Drawing): void => {
   if (look.grid !== null && view.box) drawGrid(ctx, view.box, sight, look.grid);
   pieces.forEach(({ piece, art }) => { if (art.edge) place(art.edge, piece); });
   pieces.forEach(({ piece, art }) => place(art.floor, piece));
+  const door = Math.max(DOOR_CELLS, (sign * DOOR_OF_SIGN) / sight.scale);
   view.doors.forEach((doorway) => {
     ctx.save();
     ctx.translate(doorway.x, doorway.y);
     if (doorway.along === 'y') ctx.rotate(Math.PI / 2);
-    ctx.scale(DOOR_CELLS, DOOR_CELLS);
+    ctx.scale(door, door);
     drawDoorway(ctx, doorway, look);
     ctx.restore();
   });

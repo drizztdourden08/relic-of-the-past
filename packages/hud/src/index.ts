@@ -76,7 +76,6 @@ export type {
   HudBlend, HudPanel, HudPanelSide, HudScreenSide, HudScroll, HudShadow, HudShapeColors, HudShapeKind, HudShapeLook,
   HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec, HudStretched, HudTexture, HudWordsByLanguage, Paint, Value,
   HudControlSlot, HudControllerKind, HudControllerSpec, HudControls, HudControlsSpec, HudMapSight, HudMapSignName, HudMapSignSpec, HudMapSpec,
-  HudRupeeRule, HudRupeeSpec,
-  HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
+  HudRupeeRule, HudRupeeSpec, HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
   HudTextSpriteSet, HudTextStroke, HudTint, HudTintMode, HudTransition, HudTransitionProperty, HudWords,
 } from './types';
