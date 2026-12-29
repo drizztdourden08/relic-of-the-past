@@ -29,6 +29,10 @@ interface WorldMark {
 
 interface PlacedMark { mark: WorldMark; left: number; top: number }
 
+interface WorldPlace { name: string; x: number; y: number }
+
+interface PlacedLabel extends WorldPlace { half: number }
+
 interface MarkPicture { image: CanvasImageSource; width: number; height: number }
 
 type WorldMarkPictures = (mark: WorldMark, now: number) => MarkPicture | null;
@@ -46,6 +50,7 @@ interface HudWorldView {
   moves?: WorldMoves;
   cursor?: WorldSpotPress | null;
   nameAt?: (spot: WorldSpotPress) => string | null;
+  places?: readonly WorldPlace[];
 }
 
 interface WorldWater {
@@ -56,6 +61,6 @@ interface WorldWater {
 interface HudWorldMapProps { view: HudWorldView; width: number; height: number; pinSize: number }
 
 export type {
-  HudWorldMapProps, HudWorldView, MarkPicture, PlacedMark, WorldMark, WorldMarkKind, WorldMarkPictures, WorldMoves,
-  WorldPin, WorldSpotPress, WorldWater,
+  HudWorldMapProps, HudWorldView, MarkPicture, PlacedLabel, PlacedMark, WorldMark, WorldMarkKind, WorldMarkPictures, WorldMoves,
+  WorldPin, WorldPlace, WorldSpotPress, WorldWater,
 };

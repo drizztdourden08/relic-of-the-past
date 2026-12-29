@@ -8,6 +8,7 @@ interface WorldLists {
   here: WorldMapSide;
   side: WorldMapSide;
   marks: readonly WorldMark[];
+  canCross: boolean;
 }
 
 export type { WorldLists, WorldWish };

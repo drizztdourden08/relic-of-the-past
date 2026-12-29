@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { wasmMapSetSwordGoal } from '@rotp/game-core';
 import { clear as clearDeliveryQueue } from '../delivery-queue';
 import { disarmReceiptGates } from '../receipt-grants';
 import { clearItemOverrides } from '../randomizer';
@@ -31,6 +32,7 @@ const disarmSession = (): void => {
   clearScriptedGrantOverrides();
   clearShopSlotOverrides();
   disarmPrizeShuffle();
+  wasmMapSetSwordGoal(false);
   disarmDungeonItemGrants();
   disarmPondSession();
   disarmCapacitySession();
