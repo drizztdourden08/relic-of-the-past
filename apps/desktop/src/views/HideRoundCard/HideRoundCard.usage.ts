@@ -6,7 +6,7 @@ const usage = {
   useWhen: ['Once, over the whole game view.'],
   avoidWhen: [{ case: 'A question with an answer.', use: 'Dialog' }],
   rules: ['The game stands still behind it.', 'It draws nothing while the player plays.'],
-  a11y: ['Any controller button answers it, and its button has the focus.'],
+  a11y: ['Each button shows the controller button that does the same, and the main one has the focus.'],
   buildingBlock: true,
   example: `import { HideRoundCard } from '@app/views/HideRoundCard';
 
