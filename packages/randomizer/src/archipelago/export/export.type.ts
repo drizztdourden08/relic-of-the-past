@@ -47,6 +47,7 @@ interface WorldModel {
   tiers: Record<string, readonly string[]>;
   primitives: PrimitiveData;
   forbidden: Record<string, string[]>;
+  localItems: string[];
   fillerItem: string;
 }
 
@@ -56,7 +57,7 @@ interface WorldModelInput {
   shufflePrizes: boolean;
 }
 
-type ItemHalf = Pick<WorldModel, 'pool' | 'dungeonItems' | 'classes' | 'forbidden' | 'fillerItem'>;
+type ItemHalf = Pick<WorldModel, 'pool' | 'dungeonItems' | 'classes' | 'forbidden' | 'localItems' | 'fillerItem'>;
 
 interface ItemHalfInput {
   fillWorld: FillWorld;

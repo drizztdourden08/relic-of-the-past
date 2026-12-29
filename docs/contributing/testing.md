@@ -78,16 +78,11 @@ Five more flags let a run play the game, reach a multiworld and report what happ
 The slot data RotP reads (`parseSlotData`): `worldVersion` (must equal the app's), `seed`, `options` (a flat map of option name to string, number or boolean), `medallions` (`mire`, `turtleRock`), `deathLink` and `preRolled`. Every name in `options` is a key of the option catalog (`packages/randomizer/src/world/options/`); a name missing from the slot data keeps its baseline value. The keys:
 
 ```text
-accessibility allow_collect beemizer_total_chance beemizer_trap_chance big_key_shuffle blue_clock_time
-boss_shuffle bush_shuffle compass_shuffle countdown_start_time dark_room_light_required death_link
-difficulty_heart_cap digging_game_shuffle dungeon_prize_shuffle enemy_damage enemy_health enemy_shuffle
-entrance_shuffle entrance_shuffle_seed flute_dig_spot four_sword_palace glitch_boots glitches_required goal green_clock_time
-hints include_npc_checks include_world_items key_drop_shuffle killable_thieves map_shuffle misery_mire_medallion mode
-plando_connections pot_shuffle red_clock_time restrict_dungeon_item_on_boss retro_arrow_cost_silver
-retro_arrow_cost_wood retro_bow retro_caves scams shop_item_slots shop_price_bottle shop_price_modifier
-shop_shuffle_mode shop_slot_depth shuffle_prizes small_key_shuffle start_inventory_from_pool tile_shuffle
-timer triforce_pieces_available triforce_pieces_extra triforce_pieces_mode triforce_pieces_percentage
-triforce_pieces_required turtle_rock_medallion
+accessibility big_key_shuffle compass_shuffle dark_room_light_required death_link
+difficulty_heart_cap digging_game_shuffle dungeon_prize_shuffle flute_dig_spot four_sword_palace
+hints include_npc_checks include_world_items key_drop_shuffle map_shuffle retro_arrow_cost_silver
+retro_arrow_cost_wood retro_bow shop_item_slots shop_price_bottle shop_price_modifier
+shop_shuffle_mode shop_slot_depth small_key_shuffle
 ```
 
 Two more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`). Every option of the app works in an online seed. With `hints` on or full the slot data also holds `telepathic_hints`, the 21 hint lines the world wrote after the fill (`integrations/archipelago/README.md` lists the fields); the app reads them into the placement (`parseTelepathicHints`, `onlineHintsOf`), and a slot without the key keeps the game's own text.

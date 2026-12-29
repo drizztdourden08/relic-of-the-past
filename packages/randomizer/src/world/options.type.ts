@@ -4,7 +4,7 @@ import type { OptionDetail } from './option-description.type';
 
 type OptionKind = 'choice' | 'range' | 'toggle' | 'text';
 
-type OptionImplementation = 'active' | 'vanilla-fixed' | 'not-implemented' | 'not-applicable';
+type OptionImplementation = 'active';
 
 type OptionValue = string | number | boolean;
 
@@ -27,7 +27,6 @@ type OptionGroupId =
   | 'items'
   | 'shops'
   | 'enemies'
-  | 'timers'
   | 'session'
   | 'other';
 
@@ -63,7 +62,7 @@ type PartialOptionValues = Readonly<Record<string, OptionValue | undefined>>;
 
 type OptionSeed = Omit<OptionDef, 'description'>;
 
-type OptionHead = Pick<OptionDef, 'key' | 'displayName' | 'group' | 'implementation'>;
+type OptionHead = Pick<OptionDef, 'key' | 'displayName' | 'group' | 'synthetic'>;
 
 type OptionChoiceSpec = [string, number | string] | [string, number | string, string];
 
@@ -76,6 +75,7 @@ export type {
   OptionChoice,
   OptionDef,
   OptionGroup,
+  OptionGroupId,
   OptionImplementation,
   OptionRange,
   OptionValue,
