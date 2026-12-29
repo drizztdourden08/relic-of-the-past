@@ -13,6 +13,7 @@ const optionTabLabels = (t: I18n['t']): Readonly<Record<OptionTabId, string>> =>
   capacity: t('data-manager:option-tabs.capacity'),
   pond: t('data-manager:option-tabs.pond'),
   minigames: t('data-manager:option-tabs.minigames'),
+  tricks: t('data-manager:option-tabs.tricks'),
 });
 
 const FIRST_OPTION_TAB: OptionTabId = OPTION_TAB_IDS[0];

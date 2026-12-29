@@ -19,7 +19,7 @@ const GroundPanel = () => {
           onChange={(mode) => setBrush({ mode })}
         />
         <Text variant="caption" tone="muted">{t(`light-studio:groundHint.${brush.mode}`)}</Text>
-        <SliderRow label={t('light-studio:ground.level')} value={brush.level} min={-48} max={96} step={2} onChange={(level) => setBrush({ level })} />
+        <SliderRow label={t('light-studio:ground.level')} value={brush.level} min={-48} max={144} step={2} onChange={(level) => setBrush({ level })} />
         <SliderRow label={t('light-studio:ground.size')} value={brush.size} min={1} max={8} onChange={(size) => setBrush({ size })} />
       </Stack>
     </StudioSection>

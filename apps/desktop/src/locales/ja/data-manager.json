@@ -495,5 +495,6 @@
   "lobby.seats-free": "{total}席中{free}席空き",
   "settings-sections.label.grove-games": "森の広場のゲーム",
   "option-tabs.presets": "プリセット",
-  "option-tabs.preset-start": "この項目の初期値です。"
+  "option-tabs.preset-start": "この項目の初期値です。",
+  "option-tabs.tricks": "テクニック"
 }

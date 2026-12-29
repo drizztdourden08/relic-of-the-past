@@ -22,12 +22,18 @@ interface RibbonGround {
   y: number;
 }
 
+interface RibbonMasks {
+  ground: RibbonGround;
+  hasLayers: boolean;
+}
+
 interface MaskPicture {
   unit: number;
   texture: WebGLTexture;
   width: number;
   height: number;
   bytes: Uint8Array;
+  isPaired?: boolean;
 }
 
-export type { MaskPicture, MeshBuffers, MeshStore, RibbonGround, RibbonUniforms };
+export type { MaskPicture, MeshBuffers, MeshStore, RibbonMasks, RibbonUniforms };

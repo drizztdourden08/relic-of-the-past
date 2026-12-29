@@ -16,6 +16,7 @@ uniform sampler2D u_soft;
 uniform sampler2D u_glow;
 uniform vec4 u_cast[49];
 uniform vec4 u_from;
+uniform vec4 u_drawn;
 uniform vec2 u_view;
 uniform vec2 u_home;
 uniform vec2 u_frame;

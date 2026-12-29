@@ -5,6 +5,7 @@ import type { GameSettings } from '@rotp/features';
 import { createRibbonRenderer, getModule, readPathHud, viewOrigin, wasmGetFramesRun, wasmGetViewportInfo } from '@rotp/game-core';
 import { GAME_FRAMES, HUD_FRAMES, LONGEST_STEP, PERCENT, createPathGuide, ribbonColours } from '@app/path-guide';
 import type { PathRibbonProps } from '../PathRibbon.type';
+import { createLayerWatch } from './create-layer-watch';
 import { fitRibbonCanvas } from './fit-ribbon-canvas';
 
 const usePathRibbon = (canvasRef: RefObject<HTMLCanvasElement | null>, size: PathRibbonProps, settings: GameSettings, moves: boolean): void => {
@@ -18,6 +19,7 @@ const usePathRibbon = (canvasRef: RefObject<HTMLCanvasElement | null>, size: Pat
     const renderer = canvas && createRibbonRenderer(canvas, pathLook);
     if (!canvas || !core || !renderer) return undefined;
     const guide = createPathGuide(core, renderer.setCover);
+    const layers = createLayerWatch(renderer);
     let before = wasmGetFramesRun();
     let clock = 0;
     let frames = 0;
@@ -34,7 +36,8 @@ const usePathRibbon = (canvasRef: RefObject<HTMLCanvasElement | null>, size: Pat
       const { size: shown, settings: chosen, moves: isMoving } = latest.current;
       const { ways, light } = guide.frame({ viewport, seconds, hidden: chosen.pathHidden });
       const { viewLeft: left, viewTop: top } = viewOrigin(viewport);
-      const hud = ways.length > 0 && frames % HUD_FRAMES === 0 ? readPathHud(core) : null;
+      const hasLayers = layers.look(ways.length > 0);
+      const hud = ways.length > 0 && !hasLayers && frames % HUD_FRAMES === 0 ? readPathHud(core) : null;
       frames += 1;
       if (hud) renderer.setHud(hud);
       fitRibbonCanvas(canvas, pathLook, viewport, shown);
@@ -50,6 +53,7 @@ const usePathRibbon = (canvasRef: RefObject<HTMLCanvasElement | null>, size: Pat
     return () => {
       cancelAnimationFrame(request);
       guide.stop();
+      layers.stop();
       renderer.dispose();
     };
   }, [canvasRef, pathLook]);

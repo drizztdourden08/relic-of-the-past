@@ -2,6 +2,7 @@
 import { VANILLA_MEDALLIONS } from '../../world/item-groups';
 import { capacityPondSpots } from '../../world/capacity/capacity-spots';
 import { POND_EXTRA_LOCATIONS, POND_PRIZE_LOCATIONS } from '../../world/pond/pond-rungs';
+import { LOGIC_TRICKS } from '../../world/tricks';
 import { MINIGAME_PLACES } from '../../world/minigames/places';
 import { minigameWorldOf } from '../../world/minigames/world-part';
 import { WIDEST_GOAL } from '../../world/goal';
@@ -16,6 +17,7 @@ const widestWorldOptions = (): WorldOptions => ({
   shops: WIDEST_SHOP_SCOPE,
   fourSwordPalace: true,
   goal: WIDEST_GOAL,
+  tricks: LOGIC_TRICKS,
   minigames: { ...minigameWorldOf(''), present: MINIGAME_PLACES.flatMap(({ locations }) => locations) },
 });
 

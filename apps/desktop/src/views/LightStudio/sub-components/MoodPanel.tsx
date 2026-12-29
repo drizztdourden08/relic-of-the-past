@@ -28,6 +28,10 @@ const MoodPanel = () => {
           label={t('light-studio:mood.whole')} value={project.strength} min={0} max={1.5} step={0.02}
           onChange={(strength) => change({ ...project, strength }, 'whole')}
         />
+        <SliderRow
+          label={t('light-studio:mood.mist')} value={project.mistStrength} min={0} max={1} step={0.02}
+          onChange={(mistStrength) => change({ ...project, mistStrength }, 'mist')}
+        />
         <Select
           size="sm" aria-label={t('light-studio:mood.title')} value={mood.id} onChange={setMood}
           options={project.moods.map(({ id, name }) => ({ value: id, label: text(MOOD_NAMES[id] ?? name) }))}

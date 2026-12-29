@@ -118,5 +118,7 @@
   "presets.add.other-part": "Este ajuste es para otra parte de las opciones.",
   "presets.preset": "Ajuste guardado",
   "presets.own-setting": "Tu propio ajuste",
-  "presets.more": "Acciones de los ajustes"
+  "presets.more": "Acciones de los ajustes",
+  "tracker.trick.title": "Abierto solo con un truco: {tricks}",
+  "tracker.badge.trick": "truco"
 }

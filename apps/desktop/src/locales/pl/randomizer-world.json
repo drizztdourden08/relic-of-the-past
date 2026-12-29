@@ -640,5 +640,22 @@
   "block.tellers.preset.expensive.help": "Wszystkie cztery rodzaje pomocy, drogo i bez leczenia.",
   "block.tellers.preset.ways": "Tylko drogi",
   "block.tellers.preset.ways.help": "Tylko droga do przedmiotu, pięć razy w seedzie.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {nic nie sprzedaje.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {nic nie sprzedaje.} other {{help}.}}",
+  "block.tricks": "Sztuczki",
+  "block.tricks.help": "Seed może wymagać tych sztuczek. Każde miejsce rozegrano w tej grze i działa.",
+  "block.tricks.small": "Małe sztuczki",
+  "block.tricks.small.help": "Przejdź nad dziurą dzięki butom albo bombie.",
+  "block.tricks.overworld": "Przez klify",
+  "block.tricks.overworld.help": "Wbiegnij w klif na zewnątrz i wyjdź na półce.",
+  "block.tricks.which": "Mogą być wymagane",
+  "block.tricks.preset.small": "Małe sztuczki",
+  "block.tricks.preset.small.help": "Tylko przechodzenie nad dziurami dzięki butom albo bombie.",
+  "block.tricks.preset.all": "Wszystkie sztuczki",
+  "block.tricks.preset.all.help": "Seed może wymagać wszystkich.",
+  "block.tricks.preview.none": "Żadne sztuczki nie są potrzebne.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Pozostaje wyłączone z tym seedem, bo usuwa sztuczkę: {fixes}.",
+  "block.tricks.preview.on": "Włączone z tym seedem, bo sztuczka tego potrzebuje: {switches}.",
+  "block.tricks.preview.safe": "Bezpieczny oryginalny nie działa ze sztuczkami, więc jest wyłączony dla tego seeda.",
+  "block.tricks.problem.none": "Zaznacz przynajmniej jedną sztuczkę albo wyłącz grupę."
 }
