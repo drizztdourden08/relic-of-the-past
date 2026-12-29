@@ -17,6 +17,8 @@
   "section.enhancements-overworld.title": "Mondo esterno",
   "overworld-edge-effect.label": "Effetto bordo",
   "overworld-edge-effect.description": "Riempie i bordi neri con un riflesso speculare sfocato e un effetto di dissolvenza animato invece del nero pieno",
+  "light-and-shadows.label": "Luce e ombre",
+  "light-and-shadows.description": "Mette luce del sole, ombre lunghe e finestre illuminate sull'immagine originale. Per ora sono pronti il castello di Hyrule, i dintorni della casa di Link e qualche altro luogo; tutti gli altri restano come prima",
   "section.enhancements-items.title": "Oggetti nel mondo",
   "colored-rupees.label": "Rupie colorate",
   "colored-rupees.description": "Mostra le rupie nel mondo come semplici gemme colorate, un colore per valore, invece dell'immagine con l'importo scritto accanto",

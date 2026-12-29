@@ -27,6 +27,7 @@ import { armPondSession } from './arm-pond-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-behavior-session';
 import { allocateFireId, armFireReporting } from './override-fire-registry';
+import { armUniversalKeys } from '../universal-keys';
 import { armWishPondSession } from './wish-pond-session';
 import { armPondDemandSession } from './pond-demand-session';
 import type { Placement, PhysicalPlan, SessionArmResult, SessionStartHooks } from '@rotp/randomizer';
@@ -78,6 +79,7 @@ const armSessionFromPlacement = async (
   armPondSession(pondSessionOf(placement, receiptTexts.pondMessages), tag);
   armFireReporting(hooks.reporter);
   applyOverrides(plan, messageIdOf, tag);
+  armUniversalKeys(placement.universalKeys);
   armWishPondSession(wishPondSessionOf(placement, plan, { messageIdOf, fireIdOf: allocateFireId, lines: receiptTexts.wishPondMessages }), tag);
   armPondDemandSession(pondDemandSessionOf(placement, resolveLocalItemId, receiptTexts.pondDemandMessagesOf), tag);
   armMinigameTables(minigameSessionOf(placement, plan, {
