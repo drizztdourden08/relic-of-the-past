@@ -55,6 +55,16 @@ options with `--options <file.json|yaml>` (a flat `key: value` map), `--set key=
 For example: `node tooling/apworld/write-player-file.mjs --name RotP-B --out RotP-B.yaml --set death_link=true
 small_key_shuffle=own_world shop_item_slots=6`. It prints the written path.
 
+## A packed block, for a server that makes the player file
+
+An Archipelia server writes the player files of a race by itself, from the options of the lobby. The
+block is too big for that message, about 120 to 190 KB, so `pre_rolled` may also be
+`{ "packed": "<base64 of the gzipped JSON>" }`, about 20 KB (`packedPreRolledOf`). The packed block also
+holds `seed` and `accessibility`, and `packed.py` puts all of it in place before anything reads it. Beside
+a packed block the file need not name any option. One it does name must be the default or fit the block.
+Unpacking stops at 1 MB, and a block that is cut, broken or larger is refused with the reason. The file
+the app saves stays unpacked, and both forms are read.
+
 ## A race in an Archipelago room
 
 A race profile that plays in an Archipelago room writes its rules into the player file as
