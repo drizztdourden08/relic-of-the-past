@@ -1,14 +1,11 @@
 /* @layer renderer-lib @kind logic */
 import type { MapDoorway, MapMark } from '@app/compounds/HudMap';
-import { onePerSpot } from './one-per-spot';
+import { onePerDoor } from './one-per-door';
 import { roomDoorways } from './room-doorways';
 import { roomMarks } from './room-marks';
+import { BOSS_BEATEN, PAGE_SIGNS } from './map-view.constants';
 import type { FloorPlan, PagePlace } from './map-page.type';
 import type { MapSignGroup } from './map-view.type';
-
-const PAGE_SIGNS: ReadonlySet<MapSignGroup> = new Set(['doors', 'stairs', 'chests']);
-
-const BOSS_BEATEN = 0x800;
 
 const bossMark = ({ map, facts, rooms }: FloorPlan): MapMark[] => {
   const at = rooms.find(({ id }) => id === map.bossRoom);
@@ -26,9 +23,9 @@ const floorMarks = (plan: FloorPlan): MapMark[] => [
   ...plan.rooms.flatMap(({ view, corner }) => roomMarks(view, corner)), ...bossMark(plan),
 ];
 
-const floorDoors = (plan: FloorPlan, place: PagePlace): MapDoorway[] => onePerSpot([
+const floorDoors = (plan: FloorPlan, place: PagePlace): MapDoorway[] => onePerDoor([
   ...entranceDoor(plan, place),
   ...plan.rooms.flatMap(({ id, view, corner }) => roomDoorways(view, plan.facts.save.roomWord(id), corner, PAGE_SIGNS)),
-], 'open');
+]);
 
 export { floorDoors, floorMarks };

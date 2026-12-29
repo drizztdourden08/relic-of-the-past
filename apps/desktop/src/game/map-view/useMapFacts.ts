@@ -3,9 +3,8 @@ import { useEffect, useMemo } from 'react';
 import { decodeMapMemory, isCoreReady, wasmGetMapMemoryBytes } from '@rotp/game-core';
 import { useMapMemoryStore } from '@app/stores/map-memory-store';
 import { bytesText } from '@app/stream-stores/bytes-text';
+import { LOOK_MS } from './map-view.constants';
 import type { MapFacts } from './map-view.type';
-
-const LOOK_MS = 150;
 
 const lookAtMemory = (): void => {
   if (!isCoreReady()) return;

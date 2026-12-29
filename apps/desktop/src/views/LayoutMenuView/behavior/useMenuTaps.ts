@@ -4,9 +4,8 @@ import { setMenuSinkReader } from '@rotp/input-mapping';
 import { zoomMapPage } from '@app/game/map-view';
 import { createMenuReader } from '@app/input/menu-presses';
 import { createTapRelay } from './create-tap-relay';
+import { TILT_SPEED } from '../LayoutMenuView.constants';
 import type { TapRelay } from '../LayoutMenuView.type';
-
-const TILT_SPEED = 0.04;
 
 const useMenuTaps = (roleButtons = false): TapRelay => {
   const [relay] = useState(createTapRelay);

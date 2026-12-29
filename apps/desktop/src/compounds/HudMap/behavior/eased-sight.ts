@@ -1,11 +1,9 @@
 /* @layer renderer-hud @kind logic */
-import { EASE_MS } from '../HudMap.constants';
+import { EASE_MS, NEAR_SHARE } from '../HudMap.constants';
 import type { MapSight } from '../HudMap.type';
 
-const NEAR = 0.002;
-
 const step = (from: number, to: number, share: number): number => (
-  Math.abs(to - from) < Math.abs(to) * NEAR + NEAR ? to : from + (to - from) * share
+  Math.abs(to - from) < Math.abs(to) * NEAR_SHARE + NEAR_SHARE ? to : from + (to - from) * share
 );
 
 const easedSight = (from: MapSight | null, to: MapSight, passed: number): MapSight => {

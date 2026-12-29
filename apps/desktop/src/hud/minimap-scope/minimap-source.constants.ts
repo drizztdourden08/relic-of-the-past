@@ -11,4 +11,6 @@ const ZOOM_REACH: Readonly<Record<MinimapSettings['minimapZoom'], number>> = { n
 
 const SHOWN = { no: 0, asked: 1, usual: 2 } as const;
 
-export { CORNER_NUMBERS, SHAPE_NUMBERS, SHOWN, ZOOM_REACH };
+const NO_PALACE = 0xff;
+
+export { CORNER_NUMBERS, NO_PALACE, SHAPE_NUMBERS, SHOWN, ZOOM_REACH };

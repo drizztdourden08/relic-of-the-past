@@ -16,7 +16,7 @@ const landAround = (map: WorldMap, { facts, signs }: MapScene): MapAround => {
   ]);
   return {
     pieces: views.map(({ id, view, corner }) => ({ key: `land:${id}`, ...corner, rows: view.rows })),
-    marks: signs.has('caves') ? onePerSpot(marks, 'hole') : [],
+    marks: signs.has('caves') ? onePerSpot(marks, ({ kind }) => (kind === 'hole' ? 0 : 1)) : [],
     doors: [],
   };
 };

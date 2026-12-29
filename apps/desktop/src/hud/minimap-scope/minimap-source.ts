@@ -2,8 +2,7 @@
 import type { MinimapSettings } from '@rotp/features';
 import type { HudMapSource } from '@rotp/hud';
 import { CORNER_NUMBERS, SHAPE_NUMBERS, SHOWN, ZOOM_REACH } from './minimap-source.constants';
-
-interface MinimapPlace { byTouch: boolean; isOutside: boolean; inDungeon: boolean }
+import type { MinimapPlace } from './minimap-source.type';
 
 const shownOf = (wish: MinimapSettings['minimap'], { byTouch, isOutside, inDungeon }: MinimapPlace): number => {
   if (wish === 'hud') return byTouch ? SHOWN.no : SHOWN.usual;

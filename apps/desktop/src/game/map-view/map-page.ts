@@ -19,9 +19,10 @@ const mapPage = ({ plan, floors, place, wish, words, mapNow }: PageInput): MapPa
   const { map, facts, floor, rooms, box } = plan;
   const camera = pageCamera(plan, wish);
   const chests = chestCount(plan);
+  const doors = floorDoors(plan, place);
   const heroPose = (): MapPose | null => (map.rooms[place.room]?.floor === floor ? poseOf(mapNow(), { kind: 'dungeon', map }) : null);
   return {
-    lists: { 'map-rooms': rooms.map((room) => roomEntry(room, plan.facts.save.roomWord(room.id), place, words)), 'map-floors': floorEntries(plan, floors, place) },
+    lists: { 'map-rooms': rooms.map((room) => roomEntry(room, doors, place, words)), 'map-floors': floorEntries(plan, floors, place) },
     numbers: {
       map_ready: 1, map_x: camera.x, map_y: camera.y, map_width: box.w, map_height: box.h, map_zoom: camera.zoom,
       has_compass: facts.itemsOf(map.palaceIndex).compass ? 1 : 0,
@@ -30,7 +31,7 @@ const mapPage = ({ plan, floors, place, wish, words, mapNow }: PageInput): MapPa
     texts: { floor_name: map.floors[floor] ?? '', dungeon_name: words.dungeonName },
     view: {
       pieces: rooms.map(({ id, view, corner }) => ({ key: `${map.key}:${id}`, ...corner, rows: view.rows, focus: id === wish.room })),
-      marks: floorMarks(plan), doors: floorDoors(plan, place), pose: heroPose, box, camera,
+      marks: floorMarks(plan), doors, pose: heroPose, box, camera,
     },
   };
 };

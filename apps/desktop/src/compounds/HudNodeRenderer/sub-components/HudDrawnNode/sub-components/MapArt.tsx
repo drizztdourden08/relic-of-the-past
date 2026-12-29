@@ -5,11 +5,10 @@ import { HudBox } from '../../../../../primitives/HudBox';
 import { HudMap } from '../../../../HudMap';
 import { cornerCss } from '../../../behavior/corner-css';
 import { radiusCss } from '../../../behavior/radius-css';
+import { USUAL_SIGN } from './MapArt.constants';
 import type { PartProps } from '../HudDrawnNode.type';
 import { borderInset } from '../behavior/border-inset';
 import { mapLook } from '../behavior/map-look';
-
-const USUAL_SIGN = 5;
 
 const MapArt = ({ spec, placed, surface }: PartProps<'map'>) => {
   const { content, dataScope, scale } = surface;

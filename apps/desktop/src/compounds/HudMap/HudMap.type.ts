@@ -15,7 +15,7 @@ interface MapMark { kind: MapMarkKind; x: number; y: number }
 
 type MapDoorwayKind = 'open' | 'entry' | 'small-key' | 'big-key' | 'shutter' | 'broken' | 'stairs';
 
-interface MapDoorway { kind: MapDoorwayKind; x: number; y: number; along: 'x' | 'y' }
+interface MapDoorway { kind: MapDoorwayKind; x: number; y: number; along: 'x' | 'y'; isUnlocked?: boolean }
 
 interface MapPose { x: number; y: number; turn: number }
 
@@ -75,7 +75,24 @@ interface HudMapSignProps { sign: MapMarkKind; mark: string; edge: string; side:
 
 interface PaintedPiece { floor: HTMLCanvasElement; edge: HTMLCanvasElement | null }
 
+interface GridDrawing { box: MapBox; sight: MapSight; size: { w: number; h: number }; color: string }
+
+type MapDrawing = Pick<HudMapProps, 'view' | 'look' | 'sign'> & {
+  ctx: CanvasRenderingContext2D;
+  sight: MapSight;
+  size: { w: number; h: number };
+};
+
+type SightArgs = Pick<HudMapProps, 'view' | 'follows' | 'reach' | 'width' | 'height'>;
+
+interface ShownSight { sight: MapSight | null; at: number; key: string }
+
+type DrawDoor = (ctx: CanvasRenderingContext2D, look: MapLook, along: MapDoorway['along']) => void;
+
+type DoorSize = readonly [number, number];
+
 export type {
-  HudMapContent, HudMapProps, HudMapSignProps, HudMapView, MapBox, MapCamera, MapDoorway, MapDoorwayKind, MapLook, MapMark, MapMarkKind, MapPiece, MapPose, MapSight,
-  MapTone, PaintedPiece, ToneRun,
+  DoorSize, DrawDoor, GridDrawing, HudMapContent, HudMapProps, HudMapSignProps, HudMapView, MapBox, MapCamera, MapDoorway,
+  MapDoorwayKind, MapDrawing, MapLook, MapMark, MapMarkKind, MapPiece, MapPose, MapSight, MapTone, PaintedPiece, ShownSight,
+  SightArgs, ToneRun,
 };

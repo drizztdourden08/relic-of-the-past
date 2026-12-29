@@ -1,14 +1,12 @@
 /* @layer renderer-hud @kind logic */
-import { CELL_PIXELS, EDGE_CELLS, PAD_CELLS, SCREEN_CELLS } from '../HudMap.constants';
+import { CELL_PIXELS, EDGE_CELLS, PAD_CELLS, PIECE_SIDE, SCREEN_CELLS } from '../HudMap.constants';
 import { toneRuns } from './tone-runs';
 import type { MapLook, MapPiece, PaintedPiece, ToneRun } from '../HudMap.type';
 
-const SIDE = (SCREEN_CELLS + 2 * PAD_CELLS) * CELL_PIXELS;
-
 const painted = (runs: readonly ToneRun[], grow: number, colorOf: (run: ToneRun) => string): HTMLCanvasElement => {
   const canvas = document.createElement('canvas');
-  canvas.width = SIDE;
-  canvas.height = SIDE;
+  canvas.width = PIECE_SIDE;
+  canvas.height = PIECE_SIDE;
   const ctx = canvas.getContext('2d');
   if (!ctx) return canvas;
   const more = grow * CELL_PIXELS;

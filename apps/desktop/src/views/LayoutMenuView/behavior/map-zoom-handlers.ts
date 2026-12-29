@@ -1,10 +1,8 @@
 /* @layer renderer-hud @kind logic */
 import type { HTMLAttributes, TouchList } from 'react';
 import { zoomMapPage } from '@app/game/map-view';
-
-const WHEEL_SPEED = 0.0015;
-
-type ZoomHandlers = Pick<HTMLAttributes<HTMLElement>, 'onWheel' | 'onTouchMove' | 'onTouchEnd'>;
+import { WHEEL_SPEED } from '../LayoutMenuView.constants';
+import type { ZoomHandlers } from '../LayoutMenuView.type';
 
 const spread = (touches: TouchList): number | null => {
   const [first, second] = [touches[0], touches[1]];

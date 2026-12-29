@@ -5,4 +5,6 @@ const MAP_VIEW = { w: 398, h: 196 };
 
 const UNIT_PX = 4;
 
-export { MAP_VIEW, MINIMAP_VIEW, UNIT_PX };
+const PAGE_ID = 'map';
+
+export { MAP_VIEW, MINIMAP_VIEW, PAGE_ID, UNIT_PX };

@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind constants */
-import type { MapTone } from './HudMap.type';
+import type { DoorSize, MapMarkKind, MapTone } from './HudMap.type';
 
 const SCREEN_CELLS = 64;
 
@@ -52,7 +52,21 @@ const DOOR_SIZES = {
   open: [4, 2], 'small-key': [3.8, 2.2], 'big-key': [5.6, 3.2], shutter: [3.8, 2], broken: [4, 2.4], stairs: [3.4, 3.4],
 } as const;
 
+const NEAR_SHARE = 0.002;
+
+const PIECE_SIDE = (SCREEN_CELLS + 2 * PAD_CELLS) * CELL_PIXELS;
+
+const CLOSED_SIGNS: ReadonlySet<MapMarkKind> = new Set(['chest', 'big-chest']);
+
+const EMPTY_SIGNS: ReadonlySet<MapMarkKind> = new Set(['chest-open', 'big-chest-open']);
+
+const RAGGED: readonly DoorSize[] = [
+  [-1, -0.6], [-0.55, -1], [-0.1, -0.5], [0.4, -1], [1, -0.4], [0.7, 0.1], [1, 0.8], [0.35, 0.5], [-0.1, 1], [-0.6, 0.45], [-1, 0.9],
+  [-0.75, 0.1],
+];
+
 export {
-  CHEST_GLOW, DOOR_CELLS, DOOR_LINE, DOOR_OF_SIGN, DOOR_POST, DOOR_SIZES, EMPTY_STRENGTH, HERO_SIZE, SILL_STRENGTH, GRID_LINE, SLATS, STEPS,
-  CELL_PIXELS, EASE_MS, EDGE_CELLS, FLOOR_MARGIN, KEPT_PIECES, PAD_CELLS, ROOM_CELLS, SCREEN_CELLS, SIGN_BOX, SIGN_ROOM, TONE_OF_SIGN,
+  CELL_PIXELS, CHEST_GLOW, CLOSED_SIGNS, DOOR_CELLS, DOOR_LINE, DOOR_OF_SIGN, DOOR_POST, DOOR_SIZES, EASE_MS, EDGE_CELLS,
+  EMPTY_SIGNS, EMPTY_STRENGTH, FLOOR_MARGIN, GRID_LINE, HERO_SIZE, KEPT_PIECES, NEAR_SHARE, PAD_CELLS, PIECE_SIDE, RAGGED,
+  ROOM_CELLS, SCREEN_CELLS, SIGN_BOX, SIGN_ROOM, SILL_STRENGTH, SLATS, STEPS, TONE_OF_SIGN,
 };

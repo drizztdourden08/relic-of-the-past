@@ -22,4 +22,6 @@ interface MapAround { pieces: MapPiece[]; marks: MapMark[]; doors: MapDoorway[] 
 
 interface CellPoint { x: number; y: number }
 
-export type { CellPoint, MapAround, MapFacts, MapFile, MapPlace, MapScene, MapSignGroup };
+interface Span { from: number; size: number }
+
+export type { CellPoint, MapAround, MapFacts, MapFile, MapPlace, MapScene, MapSignGroup, Span };

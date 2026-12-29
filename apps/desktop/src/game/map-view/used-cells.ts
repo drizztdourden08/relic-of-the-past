@@ -1,11 +1,8 @@
 /* @layer renderer-lib @kind logic */
 import { MAP_FLOOR_ROOMS, MAP_SCREEN_CELLS } from '@rotp/game-data';
 import type { MapBox } from '@app/compounds/HudMap';
-import type { CellPoint } from './map-view.type';
-
-const LEAST_CELLS = 2;
-
-interface Span { from: number; size: number }
+import { LEAST_CELLS } from './map-view.constants';
+import type { CellPoint, Span } from './map-view.type';
 
 const span = (starts: readonly number[]): Span => {
   const first = Math.min(...starts) / MAP_SCREEN_CELLS;

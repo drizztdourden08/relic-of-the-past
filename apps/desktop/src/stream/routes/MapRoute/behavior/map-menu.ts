@@ -2,8 +2,7 @@
 import type { HudContainer, HudLayout, HudMenu, HudPage } from '@rotp/hud';
 import { alone } from './alone';
 import { smallestHolder } from './smallest-holder';
-
-const PAGE_ID = 'map';
+import { PAGE_ID } from '../MapRoute.constants';
 
 const rootsOf = (pages: readonly HudPage[] = []): HudContainer[] => pages.flatMap(({ root, pages: below }) => (
   [...(root ? [root] : []), ...rootsOf(below)]

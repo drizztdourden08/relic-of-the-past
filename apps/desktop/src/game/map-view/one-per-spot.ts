@@ -1,12 +1,12 @@
 /* @layer renderer-lib @kind logic */
-interface Spot { kind: string; x: number; y: number }
+import { SAME_SPOT } from './map-view.constants';
+import type { CellPoint } from './map-view.type';
 
-const NEAR = 2;
-
-const onePerSpot = <T extends Spot>(spots: readonly T[], weakest: T['kind']): T[] => spots.reduce<T[]>((kept, spot) => {
-  const at = kept.findIndex(({ x, y }) => Math.abs(x - spot.x) <= NEAR && Math.abs(y - spot.y) <= NEAR);
-  if (at < 0) return [...kept, spot];
-  return kept[at]?.kind === weakest ? kept.map((old, index) => (index === at ? spot : old)) : kept;
+const onePerSpot = <T extends CellPoint>(spots: readonly T[], rankOf: (spot: T) => number): T[] => spots.reduce<T[]>((kept, spot) => {
+  const at = kept.findIndex(({ x, y }) => Math.abs(x - spot.x) <= SAME_SPOT && Math.abs(y - spot.y) <= SAME_SPOT);
+  const there = kept[at];
+  if (!there) return [...kept, spot];
+  return rankOf(spot) > rankOf(there) ? kept.map((old, index) => (index === at ? spot : old)) : kept;
 }, []);
 
 export { onePerSpot };

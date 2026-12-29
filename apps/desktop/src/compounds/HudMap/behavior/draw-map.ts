@@ -6,21 +6,15 @@ import { drawMark } from './draw-mark';
 import { drawSign } from './draw-sign';
 import { keptPiece } from './kept-piece';
 import { HERO_GLOW, HERO_PATH, MARK_SIZES } from './mark-paths.constants';
-import type { HudMapProps, MapPiece, MapPose, MapSight } from '../HudMap.type';
+import type { HudMapProps, MapDrawing, MapPiece, MapPose, MapSight } from '../HudMap.type';
 
-type Drawing = Pick<HudMapProps, 'view' | 'look' | 'sign'> & {
-  ctx: CanvasRenderingContext2D;
-  sight: MapSight;
-  size: { w: number; h: number };
-};
-
-const inSight = ({ x, y }: MapPiece, { sight, size }: Drawing): boolean => {
+const inSight = ({ x, y }: MapPiece, { sight, size }: MapDrawing): boolean => {
   const reach = Math.hypot(size.w, size.h) / 2 / sight.scale + SCREEN_CELLS * 0.75;
   const middle = SCREEN_CELLS / 2;
   return Math.abs(x + middle - sight.x) < reach && Math.abs(y + middle - sight.y) < reach;
 };
 
-const drawPieces = (drawing: Drawing): void => {
+const drawPieces = (drawing: MapDrawing): void => {
   const { ctx, sight, view, look, sign } = drawing;
   const pieces = view.pieces.filter((piece) => inSight(piece, drawing)).map((piece) => ({ piece, art: keptPiece(piece, look) }));
   const place = (art: HTMLCanvasElement, { x, y }: MapPiece): void => {
@@ -47,7 +41,7 @@ const drawPieces = (drawing: Drawing): void => {
   ctx.restore();
 };
 
-const atPoint = ({ ctx, sight }: Drawing, { x, y }: { x: number; y: number }, scale: number, draw: () => void): void => {
+const atPoint = ({ ctx, sight }: MapDrawing, { x, y }: { x: number; y: number }, scale: number, draw: () => void): void => {
   const turn = (sight.turn * Math.PI) / 180;
   const [dx, dy] = [(x - sight.x) * sight.scale, (y - sight.y) * sight.scale];
   ctx.save();
@@ -57,7 +51,7 @@ const atPoint = ({ ctx, sight }: Drawing, { x, y }: { x: number; y: number }, sc
   ctx.restore();
 };
 
-const drawHero = (drawing: Drawing, pose: MapPose): void => {
+const drawHero = (drawing: MapDrawing, pose: MapPose): void => {
   const { ctx, look, sign, sight } = drawing;
   atPoint(drawing, pose, (sign / SIGN_BOX) * (look.grid === null ? 1 : HERO_SIZE), () => {
     ctx.fillStyle = look.hero;
@@ -71,7 +65,7 @@ const drawHero = (drawing: Drawing, pose: MapPose): void => {
   });
 };
 
-const drawMap = (drawing: Drawing, pose: MapPose | null): void => {
+const drawMap = (drawing: MapDrawing, pose: MapPose | null): void => {
   const { ctx, size, view, look, sign } = drawing;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, size.w, size.h);

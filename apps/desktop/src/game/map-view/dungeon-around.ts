@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { mapRoomView } from '@rotp/game-data';
 import type { DungeonMap } from '@rotp/game-data';
-import { onePerSpot } from './one-per-spot';
+import { onePerDoor } from './one-per-door';
 import { roomCorner } from './room-corner';
 import { roomDoorways } from './room-doorways';
 import { roomMarks } from './room-marks';
@@ -16,9 +16,7 @@ const dungeonAround = (map: DungeonMap, room: number, { facts, signs }: MapScene
   return {
     pieces: views.map(({ id, view, corner }) => ({ key: `${map.key}:${id}`, ...corner, rows: view.rows })),
     marks: signs.has('chests') ? views.flatMap(({ view, corner }) => roomMarks(view, corner)) : [],
-    doors: onePerSpot(
-      views.flatMap(({ id, view, corner }) => roomDoorways(view, facts.save.roomWord(id), corner, signs)), 'open',
-    ),
+    doors: onePerDoor(views.flatMap(({ id, view, corner }) => roomDoorways(view, facts.save.roomWord(id), corner, signs))),
   };
 };
 
