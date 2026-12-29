@@ -7,7 +7,7 @@
 
 // This feature's bit in the WRAM gate word kRam_Features2, between the language graphics bits (14, 15,
 // 17, 18). GameHook_ParityMask strips it under Vanilla Safe.
-enum { kFlyingTiles_Gate = 1u << 16 };
+enum { kFlyingTiles_Gate = 1u << 13 };
 
 // One layout of a pattern: |count| floor cells of 16 pixels in the order they are drawn and rise, each
 // as x | y << 4 from the layout's top left corner, then the wait of each one after the one before, in

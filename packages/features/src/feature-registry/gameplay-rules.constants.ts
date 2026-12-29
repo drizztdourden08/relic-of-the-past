@@ -65,7 +65,7 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     origin: 'relic',
     flag: 'kFlyingTiles_Gate',
     word: 2,
-    bit: 65536,
+    bit: 8192,
     default: false,
     requires: [],
     affectsVanillaParity: true,
