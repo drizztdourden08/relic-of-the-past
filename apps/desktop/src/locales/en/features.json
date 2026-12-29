@@ -43,8 +43,8 @@
   "feature.walkSpeed.message": "Walk 1.5 or 2 times as fast. Dashing, swimming and the rest of the world keep their pace. Leave on Normal for vanilla parity.",
   "feature.wallmastersStayDefeated.label": "Wallmasters stay defeated",
   "feature.wallmastersStayDefeated.message": "Once you defeat a Wallmaster, no more drop from the ceiling until you leave the room. One that climbs back up still returns.",
-  "feature.groveGames.label": "Games in the Grove",
-  "feature.groveGames.message": "Two new games where the flute boy sat, once the flute is awake: his father has a ball for you in the Light World, and the bully hides his friend in the Dark World. In a seed, the randomizer options decide.",
+  "feature.flyingTilesMode.label": "Flying Tiles",
+  "feature.flyingTilesMode.message": "Floor tiles that fly at you follow a Zelda design: it fills the floor of the room first, then its tiles rise in its own rhythm. Leave on Vanilla for vanilla parity.",
   "feature.skullStatue.label": "Skull statue in Skull Woods",
   "feature.skullStatue.message": "Shows the big skull that is in the game but never drawn, in the back rooms of Skull Woods. Decoration only.",
   "feature.quarterMagic.label": "Quarter magic from the Pyramid fairy",
@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Map Labels",
   "feature.langMapLabels.message": "Dungeon map and floor labels in the language. Off shows the US graphics.",
   "feature.langEndingCredits.label": "Ending and Credits",
-  "feature.langEndingCredits.message": "Ending captions and credits in the language. Off shows the US graphics."
+  "feature.langEndingCredits.message": "Ending captions and credits in the language. Off shows the US graphics.",
+  "feature.groveGames.label": "Games in the Grove",
+  "feature.groveGames.message": "Two new games where the flute boy sat, once the flute is awake: his father has a ball for you in the Light World, and the bully hides his friend in the Dark World. In a seed, the randomizer options decide."
 }

@@ -8,6 +8,8 @@ const runRefusalMessage = (kind: RunRefusalKind, t: I18n['t']): string => {
       return t('views-game-session:runRefused.stateSave');
     case 'state-load':
       return t('views-game-session:runRefused.stateLoad');
+    case 'round-state':
+      return t('hide-and-seek:refused.states');
     case 'turbo':
       return t('views-game-session:runRefused.turbo');
   }

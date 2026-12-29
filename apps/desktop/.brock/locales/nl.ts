@@ -13,6 +13,7 @@ import app_nl_features from '../../src/locales/nl/features.json';
 import app_nl_game_labels from '../../src/locales/nl/game-labels.json';
 import app_nl_game_states from '../../src/locales/nl/game-states.json';
 import app_nl_gba_differences from '../../src/locales/nl/gba-differences.json';
+import app_nl_hide_and_seek from '../../src/locales/nl/hide-and-seek.json';
 import app_nl_hub_contracts from '../../src/locales/nl/hub-contracts.json';
 import app_nl_hud_editing from '../../src/locales/nl/hud-editing.json';
 import app_nl_hud_editor from '../../src/locales/nl/hud-editor.json';
@@ -73,6 +74,7 @@ import app_nl_sprite_packs from '../../src/locales/nl/sprite-packs.json';
 import app_nl_stream_views from '../../src/locales/nl/stream-views.json';
 import app_nl_tessera from '../../src/locales/nl/tessera.json';
 import app_nl_tools from '../../src/locales/nl/tools.json';
+import app_nl_tricks from '../../src/locales/nl/tricks.json';
 import app_nl_updater from '../../src/locales/nl/updater.json';
 import app_nl_views_bug_report_recordings from '../../src/locales/nl/views-bug-report-recordings.json';
 import app_nl_views_cheats from '../../src/locales/nl/views-cheats.json';
@@ -112,6 +114,7 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'game-labels', kind: 'app', messages: app_nl_game_labels },
   { locale: 'nl', namespace: 'game-states', kind: 'app', messages: app_nl_game_states },
   { locale: 'nl', namespace: 'gba-differences', kind: 'app', messages: app_nl_gba_differences },
+  { locale: 'nl', namespace: 'hide-and-seek', kind: 'app', messages: app_nl_hide_and_seek },
   { locale: 'nl', namespace: 'hub-contracts', kind: 'app', messages: app_nl_hub_contracts },
   { locale: 'nl', namespace: 'hud-editing', kind: 'app', messages: app_nl_hud_editing },
   { locale: 'nl', namespace: 'hud-editor', kind: 'app', messages: app_nl_hud_editor },
@@ -172,6 +175,7 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'stream-views', kind: 'app', messages: app_nl_stream_views },
   { locale: 'nl', namespace: 'tessera', kind: 'app', messages: app_nl_tessera },
   { locale: 'nl', namespace: 'tools', kind: 'app', messages: app_nl_tools },
+  { locale: 'nl', namespace: 'tricks', kind: 'app', messages: app_nl_tricks },
   { locale: 'nl', namespace: 'updater', kind: 'app', messages: app_nl_updater },
   { locale: 'nl', namespace: 'views-bug-report-recordings', kind: 'app', messages: app_nl_views_bug_report_recordings },
   { locale: 'nl', namespace: 'views-cheats', kind: 'app', messages: app_nl_views_cheats },

@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Dungeon",
   "option-tabs.goal": "Ziel",
   "option-tabs.items": "Gegenstände",
+  "option-tabs.minigames": "Minispiele",
   "option-tabs.panel": "Randomizer-Optionen",
   "option-tabs.pond": "Feenteiche",
   "option-tabs.pool": "Gegenstandspool",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Gehgeschwindigkeit",
   "settings-sections.label.wallmasters-stay-defeated": "Wallmaster bleiben besiegt",
-  "settings-sections.label.grove-games": "Spiele auf der Lichtung",
+  "settings-sections.label.flying-tiles-mode": "Fliegende Bodenplatten",
+  "settings-sections.label.flying-tile-design": "Fliegende Bodenplatten: Motiv",
+  "settings-sections.label.flying-tile-set": "Fliegende Bodenplatten: Motive der Auswahl",
   "settings-sections.label.skull-statue": "Schädelstatue im Schädelwald",
   "settings-sections.label.quarter-magic": "Viertel Magie von der Pyramidenfee",
   "settings-sections.label.duck-wing-frame": "Flötenente schlägt ganz mit den Flügeln",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Dieses Set hat keine Namen.",
   "package-names.need-change": "Du hast in diesem Set noch keinen Namen geändert. Ändere erst einen oder wähle \"Alle Namen\".",
   "lobby.seats-free": "{free} von {total} Plätzen frei",
+  "settings-sections.label.grove-games": "Spiele auf der Lichtung",
   "option-tabs.presets": "Vorlagen",
-  "option-tabs.preset-start": "Die Startwerte dieses Teils.",
-  "option-tabs.minigames": "Minispiele"
+  "option-tabs.preset-start": "Die Startwerte dieses Teils."
 }

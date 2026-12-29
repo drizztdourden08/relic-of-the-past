@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Mazmorra",
   "option-tabs.goal": "Objetivo",
   "option-tabs.items": "Objetos",
+  "option-tabs.minigames": "Minijuegos",
   "option-tabs.panel": "opciones del randomizer",
   "option-tabs.pond": "Fuentes de las hadas",
   "option-tabs.pool": "Pool de objetos",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Velocidad al caminar",
   "settings-sections.label.wallmasters-stay-defeated": "Los Wallmaster siguen derrotados",
-  "settings-sections.label.grove-games": "Juegos en el claro",
+  "settings-sections.label.flying-tiles-mode": "Baldosas voladoras",
+  "settings-sections.label.flying-tile-design": "Baldosas voladoras: Dibujo",
+  "settings-sections.label.flying-tile-set": "Baldosas voladoras: Dibujos del grupo",
   "settings-sections.label.skull-statue": "Estatua de calavera en el Bosque de las Calaveras",
   "settings-sections.label.quarter-magic": "Un cuarto de magia con el hada de la Pirámide",
   "settings-sections.label.duck-wing-frame": "El pato de la flauta aletea por completo",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Este conjunto no tiene nombres.",
   "package-names.need-change": "Todavía no has cambiado ningún nombre de este conjunto. Cambia uno primero o elige \"Todos los nombres\".",
   "lobby.seats-free": "{free} de {total} plazas libres",
+  "settings-sections.label.grove-games": "Juegos en el claro",
   "option-tabs.presets": "Ajustes guardados",
-  "option-tabs.preset-start": "Los valores iniciales de esta parte.",
-  "option-tabs.minigames": "Minijuegos"
+  "option-tabs.preset-start": "Los valores iniciales de esta parte."
 }

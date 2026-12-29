@@ -482,7 +482,10 @@ void SpinSpark_Draw(int k, int offs) {
   Ancilla_PrepOamCoord(k, &info);
   OamEnt *oam = GetOamCurPtr();
   int t = (ancilla_item_to_link[k] + offs) * 4;
-  assert(t < 32);
+  // A slot can start with the count of an older effect. The cartridge then draws the bytes behind its
+  // table for a few frames. Nothing is drawn here, and the spark runs on as it does there.
+  if (t < 0 || t >= 32)
+    return;
   for(int i = 0; i < 4; i++, t++) {
     if (kInitialSpinSpark_Char[t] != 0xff) {
       Ancilla_SetOam(oam, info.x + kInitialSpinSpark_X[t], info.y + kInitialSpinSpark_Y[t],

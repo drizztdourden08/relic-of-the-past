@@ -1,5 +1,6 @@
 /* @layer shared-features @kind data */
 import { DIALOG_FRAME_LOOK } from '../settings/dialog-frame-look.constants';
+import { FLYING_TILES_DEFAULTS } from '../flying-tiles/flying-tiles.constants';
 import type { RaceSettings } from './race-settings.type';
 
 const CLASSIC_SETTINGS: RaceSettings = {
@@ -24,6 +25,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   wallmastersStayDefeated: false,
   groveGames: false,
   walkSpeed: 1,
+  ...FLYING_TILES_DEFAULTS,
   itemSwitchLR: false,
   itemSwitchLRLimit: false,
   quietRupees: false,
@@ -51,6 +53,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   jaScreenEdges: false,
   jaFallTouch: false,
   jaBombRecoil: false,
+  oppositeDirections: false,
 
   jaFileSelectStyle: false,
   langMenuScreens: true,

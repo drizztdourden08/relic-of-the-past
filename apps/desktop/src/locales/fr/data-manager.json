@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Donjon",
   "option-tabs.goal": "Objectif",
   "option-tabs.items": "Objets",
+  "option-tabs.minigames": "Mini-jeux",
   "option-tabs.panel": "options du randomizer",
   "option-tabs.pond": "Fontaines des fées",
   "option-tabs.pool": "Réserve d'objets",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Vitesse de marche",
   "settings-sections.label.wallmasters-stay-defeated": "Les Wallmasters restent vaincus",
-  "settings-sections.label.grove-games": "Jeux dans la clairière",
+  "settings-sections.label.flying-tiles-mode": "Dalles volantes",
+  "settings-sections.label.flying-tile-design": "Dalles volantes: Motif",
+  "settings-sections.label.flying-tile-set": "Dalles volantes: Motifs de la sélection",
   "settings-sections.label.skull-statue": "Statue de crâne dans la Forêt des Crânes",
   "settings-sections.label.quarter-magic": "Quart de magie par la fée de la Pyramide",
   "settings-sections.label.duck-wing-frame": "Le canard de la flûte bat des ailes en entier",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Ce jeu ne contient aucun nom.",
   "package-names.need-change": "Aucun nom de ce jeu n'a encore été changé. Changez-en un d'abord ou choisissez \"Tous les noms\".",
   "lobby.seats-free": "{free} places libres sur {total}",
+  "settings-sections.label.grove-games": "Jeux dans la clairière",
   "option-tabs.presets": "Préréglages",
-  "option-tabs.preset-start": "Les valeurs de départ de cette partie.",
-  "option-tabs.minigames": "Mini-jeux"
+  "option-tabs.preset-start": "Les valeurs de départ de cette partie."
 }

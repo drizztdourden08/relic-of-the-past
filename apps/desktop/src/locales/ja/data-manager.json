@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "ダンジョン",
   "option-tabs.goal": "ゴール",
   "option-tabs.items": "アイテム",
+  "option-tabs.minigames": "ミニゲーム",
   "option-tabs.panel": "ランダマイザーのオプション",
   "option-tabs.pond": "妖精の泉",
   "option-tabs.pool": "アイテムプール",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "垂直同期",
   "settings-sections.label.walk-speed": "歩く速度",
   "settings-sections.label.wallmasters-stay-defeated": "ウォールマスターは倒したまま",
-  "settings-sections.label.grove-games": "森の広場のゲーム",
+  "settings-sections.label.flying-tiles-mode": "飛ぶ床タイル",
+  "settings-sections.label.flying-tile-design": "飛ぶ床タイル: 絵",
+  "settings-sections.label.flying-tile-set": "飛ぶ床タイル: ランダムに出る絵",
   "settings-sections.label.skull-statue": "ドクロの森のドクロ像",
   "settings-sections.label.quarter-magic": "ピラミッドの妖精で魔法力消費を4分の1に",
   "settings-sections.label.duck-wing-frame": "オカリナの鳥が全部のコマで羽ばたく",
@@ -490,7 +493,7 @@
   "package-names.need-names": "このセットには名前がありません。",
   "package-names.need-change": "このセットの名前はまだ変更されていません。先に名前を変えるか、「すべての名前」を選んでください。",
   "lobby.seats-free": "{total}席中{free}席空き",
+  "settings-sections.label.grove-games": "森の広場のゲーム",
   "option-tabs.presets": "プリセット",
-  "option-tabs.preset-start": "この項目の初期値です。",
-  "option-tabs.minigames": "ミニゲーム"
+  "option-tabs.preset-start": "この項目の初期値です。"
 }

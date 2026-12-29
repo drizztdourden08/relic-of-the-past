@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Dungeon",
   "option-tabs.goal": "Obiettivo",
   "option-tabs.items": "Oggetti",
+  "option-tabs.minigames": "Minigiochi",
   "option-tabs.panel": "opzioni del randomizzatore",
   "option-tabs.pond": "Stagni delle fate",
   "option-tabs.pool": "Pool di oggetti",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Velocità di camminata",
   "settings-sections.label.wallmasters-stay-defeated": "I Wallmaster restano sconfitti",
-  "settings-sections.label.grove-games": "Giochi nella radura",
+  "settings-sections.label.flying-tiles-mode": "Piastrelle volanti",
+  "settings-sections.label.flying-tile-design": "Piastrelle volanti: Disegno",
+  "settings-sections.label.flying-tile-set": "Piastrelle volanti: Disegni del gruppo",
   "settings-sections.label.skull-statue": "Statua del teschio nella Foresta dei Teschi",
   "settings-sections.label.quarter-magic": "Un quarto di magia dalla fata della Piramide",
   "settings-sections.label.duck-wing-frame": "L'anatra del flauto batte le ali per intero",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Questo set non ha nomi.",
   "package-names.need-change": "Non hai ancora cambiato nomi in questo set. Cambiane uno prima o scegli \"Tutti i nomi\".",
   "lobby.seats-free": "{free} posti liberi su {total}",
+  "settings-sections.label.grove-games": "Giochi nella radura",
   "option-tabs.presets": "Preset",
-  "option-tabs.preset-start": "I valori di partenza di questa parte.",
-  "option-tabs.minigames": "Minigiochi"
+  "option-tabs.preset-start": "I valori di partenza di questa parte."
 }

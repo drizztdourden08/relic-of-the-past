@@ -51,6 +51,7 @@ void GameHook_ModuleFrameEnd(void) {
   HostMenu_RecordOwnedGear();
   // Retires the room's hand spawners once a hand is defeated; a no-op while its gate bit is clear.
   WallmasterGate_FrameEnd();
+  FlyingTiles_FrameEnd();
 
   const uint8 mod = main_module_index;
   const uint8 sub = submodule_index;

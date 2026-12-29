@@ -43,8 +43,8 @@
   "feature.walkSpeed.message": "Você anda 1,5 ou 2 vezes mais rápido. A corrida, o nado e o resto do mundo mantêm o ritmo. Deixe em Normal para manter a paridade com o original.",
   "feature.wallmastersStayDefeated.label": "Wallmasters continuam derrotados",
   "feature.wallmastersStayDefeated.message": "Depois de derrotar um Wallmaster, nenhum outro cai do teto até você sair da sala. Um que sobe de volta ainda retorna.",
-  "feature.groveGames.label": "Jogos na clareira",
-  "feature.groveGames.message": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo das Trevas. Em uma seed, as opções do randomizer decidem.",
+  "feature.flyingTilesMode.label": "Ladrilhos voadores",
+  "feature.flyingTilesMode.message": "Os ladrilhos que voam na sua direção seguem um desenho de Zelda: primeiro ele enche o chão da sala, depois os seus ladrilhos se erguem no próprio ritmo. Deixe em Vanilla para jogar como no jogo original.",
   "feature.skullStatue.label": "Estátua de caveira na Floresta das Caveiras",
   "feature.skullStatue.message": "Mostra a grande caveira que está no jogo mas nunca é desenhada, nas salas do fundo da Floresta das Caveiras. Só decoração.",
   "feature.quarterMagic.label": "Um quarto de magia com a fada da Pirâmide",
@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Rótulos de mapas",
   "feature.langMapLabels.message": "Rótulos do mapa da masmorra e dos andares no idioma. Desativado mostra os gráficos dos EUA.",
   "feature.langEndingCredits.label": "Final e créditos",
-  "feature.langEndingCredits.message": "Legendas do final e créditos no idioma. Desativado mostra os gráficos dos EUA."
+  "feature.langEndingCredits.message": "Legendas do final e créditos no idioma. Desativado mostra os gráficos dos EUA.",
+  "feature.groveGames.label": "Jogos na clareira",
+  "feature.groveGames.message": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo das Trevas. Em uma seed, as opções do randomizer decidem."
 }

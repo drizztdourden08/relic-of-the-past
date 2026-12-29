@@ -1,12 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { liveSettingsNow } from '@rotp/game-core';
-import { refuseRunAction } from './refuse-run-action';
+import { statesRefused } from './states-refused';
 
-const stateSaveRefused = (): boolean => {
-  const settings = liveSettingsNow();
-  if (settings === null || !settings.runTimerEnabled || settings.runSaveStatesAllowed) return false;
-  refuseRunAction('state-save');
-  return true;
-};
+const stateSaveRefused = (): boolean => statesRefused('state-save');
 
 export { stateSaveRefused };

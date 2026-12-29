@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Fängelsehåla",
   "option-tabs.goal": "Mål",
   "option-tabs.items": "Föremål",
+  "option-tabs.minigames": "Minispel",
   "option-tabs.panel": "randomizer-alternativ",
   "option-tabs.pond": "Fefontäner",
   "option-tabs.pool": "Föremålspool",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Gånghastighet",
   "settings-sections.label.wallmasters-stay-defeated": "Wallmasters förblir besegrade",
-  "settings-sections.label.grove-games": "Spel i gläntan",
+  "settings-sections.label.flying-tiles-mode": "Flygande plattor",
+  "settings-sections.label.flying-tile-design": "Flygande plattor: Motiv",
+  "settings-sections.label.flying-tile-set": "Flygande plattor: Motiv i urvalet",
   "settings-sections.label.skull-statue": "Dödskallestaty i Dödskalleskogen",
   "settings-sections.label.quarter-magic": "Kvarts magi från Pyramidfen",
   "settings-sections.label.duck-wing-frame": "Flöjtens anka flaxar fullt ut",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Den här uppsättningen har inga namn.",
   "package-names.need-change": "Du har inte ändrat något namn i den här uppsättningen än. Ändra ett först eller välj \"Alla namn\".",
   "lobby.seats-free": "{free} av {total} platser lediga",
+  "settings-sections.label.grove-games": "Spel i gläntan",
   "option-tabs.presets": "Förval",
-  "option-tabs.preset-start": "Startvärdena för den här delen.",
-  "option-tabs.minigames": "Minispel"
+  "option-tabs.preset-start": "Startvärdena för den här delen."
 }

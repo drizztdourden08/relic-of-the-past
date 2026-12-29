@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Dungeon",
   "option-tabs.goal": "Doel",
   "option-tabs.items": "Items",
+  "option-tabs.minigames": "Minigames",
   "option-tabs.panel": "randomizeropties",
   "option-tabs.pond": "Feeënfonteinen",
   "option-tabs.pool": "Itempool",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Loopsnelheid",
   "settings-sections.label.wallmasters-stay-defeated": "Wallmasters blijven verslagen",
-  "settings-sections.label.grove-games": "Spellen op de open plek",
+  "settings-sections.label.flying-tiles-mode": "Vliegende tegels",
+  "settings-sections.label.flying-tile-design": "Vliegende tegels: Ontwerp",
+  "settings-sections.label.flying-tile-set": "Vliegende tegels: Ontwerpen in de selectie",
   "settings-sections.label.skull-statue": "Schedelbeeld in het Schedelbos",
   "settings-sections.label.quarter-magic": "Kwart magie van de Piramidefee",
   "settings-sections.label.duck-wing-frame": "Fluiteend klappert volledig",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Deze set heeft geen namen.",
   "package-names.need-change": "Je hebt in deze set nog geen naam gewijzigd. Wijzig er eerst een of kies \"Alle namen\".",
   "lobby.seats-free": "{free} van {total} plekken vrij",
+  "settings-sections.label.grove-games": "Spellen op de open plek",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "De beginwaarden van dit deel.",
-  "option-tabs.minigames": "Minigames"
+  "option-tabs.preset-start": "De beginwaarden van dit deel."
 }

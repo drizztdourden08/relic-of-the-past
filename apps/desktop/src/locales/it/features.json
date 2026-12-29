@@ -43,8 +43,8 @@
   "feature.walkSpeed.message": "Cammini 1,5 o 2 volte più veloce. Lo scatto, il nuoto e il resto del mondo mantengono il loro ritmo. Lascia su Normale per la parità con l'originale.",
   "feature.wallmastersStayDefeated.label": "I Wallmaster restano sconfitti",
   "feature.wallmastersStayDefeated.message": "Dopo aver sconfitto un Wallmaster, non ne cadono altri dal soffitto finché non esci dalla stanza. Uno che risale da solo torna comunque.",
-  "feature.groveGames.label": "Giochi nella radura",
-  "feature.groveGames.message": "Due nuovi giochi dove sedeva il ragazzo del flauto, quando il flauto si è risvegliato: suo padre ha una palla per te nel Mondo della Luce, e il bullo nasconde il suo amico nel Mondo Oscuro. In un seed decidono le opzioni del randomizer.",
+  "feature.flyingTilesMode.label": "Piastrelle volanti",
+  "feature.flyingTilesMode.message": "Le piastrelle che ti volano addosso seguono un disegno di Zelda: prima riempie il pavimento della stanza, poi le sue piastrelle si alzano con il loro ritmo. Lascia su Vanilla per giocare come nel gioco originale.",
   "feature.skullStatue.label": "Statua del teschio nella Foresta dei Teschi",
   "feature.skullStatue.message": "Mostra il grande teschio presente nel gioco ma mai disegnato, nelle stanze in fondo alla Foresta dei Teschi. Solo decorazione.",
   "feature.quarterMagic.label": "Un quarto di magia dalla fata della Piramide",
@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Etichette delle mappe",
   "feature.langMapLabels.message": "Etichette della mappa del dungeon e dei piani nella lingua. Se disattivato, mostra la grafica US.",
   "feature.langEndingCredits.label": "Finale e titoli di coda",
-  "feature.langEndingCredits.message": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US."
+  "feature.langEndingCredits.message": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US.",
+  "feature.groveGames.label": "Giochi nella radura",
+  "feature.groveGames.message": "Due nuovi giochi dove sedeva il ragazzo del flauto, quando il flauto si è risvegliato: suo padre ha una palla per te nel Mondo della Luce, e il bullo nasconde il suo amico nel Mondo Oscuro. In un seed decidono le opzioni del randomizer."
 }

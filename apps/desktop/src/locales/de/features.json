@@ -43,8 +43,8 @@
   "feature.walkSpeed.message": "Du gehst 1,5- oder 2-mal so schnell. Sprint, Schwimmen und der Rest der Welt behalten ihr Tempo. Für Original-Parität auf Normal lassen.",
   "feature.wallmastersStayDefeated.label": "Wallmaster bleiben besiegt",
   "feature.wallmastersStayDefeated.message": "Nach einem besiegten Wallmaster fällt keiner mehr von der Decke, bis du den Raum verlässt. Einer, der wieder nach oben klettert, kommt weiterhin zurück.",
-  "feature.groveGames.label": "Spiele auf der Lichtung",
-  "feature.groveGames.message": "Zwei neue Spiele, wo der Flötenjunge saß, sobald die Flöte erwacht ist: Sein Vater hat in der Lichtwelt einen Ball für dich, und der Rüpel versteckt in der Schattenwelt seinen Freund. In einem Seed entscheiden die Randomizer-Optionen.",
+  "feature.flyingTilesMode.label": "Fliegende Bodenplatten",
+  "feature.flyingTilesMode.message": "Bodenplatten, die auf dich zufliegen, folgen einem Zelda-Motiv: Es füllt zuerst den Boden des Raums, dann steigen seine Platten in ihrem eigenen Takt auf. Für das Verhalten des Originals auf Vanilla lassen.",
   "feature.skullStatue.label": "Schädelstatue im Schädelwald",
   "feature.skullStatue.message": "Zeigt den großen Schädel, der im Spiel steckt, aber nie gezeichnet wird, in den hinteren Räumen des Schädelwalds. Nur Dekoration.",
   "feature.quarterMagic.label": "Viertel Magie von der Pyramidenfee",
@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Kartenbeschriftungen",
   "feature.langMapLabels.message": "Beschriftungen der Dungeonkarte und der Etagen in der Sprache. Aus zeigt die US-Grafiken.",
   "feature.langEndingCredits.label": "Abspann und Credits",
-  "feature.langEndingCredits.message": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken."
+  "feature.langEndingCredits.message": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken.",
+  "feature.groveGames.label": "Spiele auf der Lichtung",
+  "feature.groveGames.message": "Zwei neue Spiele, wo der Flötenjunge saß, sobald die Flöte erwacht ist: Sein Vater hat in der Lichtwelt einen Ball für dich, und der Rüpel versteckt in der Schattenwelt seinen Freund. In einem Seed entscheiden die Randomizer-Optionen."
 }

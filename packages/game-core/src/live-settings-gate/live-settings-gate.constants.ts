@@ -11,6 +11,7 @@ const RAW_FEATURE_KEYS = [
   'clearOldRoomEnemies', 'spriteReplacement',
   'jaFileSelectStyle', 'mapMemory',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',
+  'oppositeDirections',
   ...CUT_CONTENT_KEYS,
   ORIGINAL_QUIRKS_MASTER,
   ...ORIGINAL_QUIRK_KEYS,

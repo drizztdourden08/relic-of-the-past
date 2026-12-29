@@ -43,8 +43,8 @@
   "feature.walkSpeed.message": "Vous marchez 1,5 ou 2 fois plus vite. La course, la nage et le reste du monde gardent leur rythme. Laissez sur Normale pour la parité vanilla.",
   "feature.wallmastersStayDefeated.label": "Les Wallmasters restent vaincus",
   "feature.wallmastersStayDefeated.message": "Après avoir vaincu un Wallmaster, plus aucun ne tombe du plafond tant que vous restez dans la salle. Celui qui remonte de lui-même revient toujours.",
-  "feature.groveGames.label": "Jeux dans la clairière",
-  "feature.groveGames.message": "Deux nouveaux jeux là où jouait le garçon à la flûte, une fois la flûte éveillée : son père a un ballon pour vous dans le monde de la Lumière, et la brute cache son ami dans le monde des Ténèbres. Dans une seed, les options du randomizer décident.",
+  "feature.flyingTilesMode.label": "Dalles volantes",
+  "feature.flyingTilesMode.message": "Les dalles qui vous foncent dessus suivent un motif de Zelda : il remplit d'abord le sol de la salle, puis ses dalles se lèvent à leur propre rythme. Laissez sur Vanilla pour jouer comme dans le jeu d'origine.",
   "feature.skullStatue.label": "Statue de crâne dans la Forêt des Crânes",
   "feature.skullStatue.message": "Affiche le grand crâne présent dans le jeu mais jamais dessiné, dans les salles du fond de la Forêt des Crânes. Décor seulement.",
   "feature.quarterMagic.label": "Quart de magie par la fée de la Pyramide",
@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Libellés des cartes",
   "feature.langMapLabels.message": "Libellés des cartes de donjon et des étages dans la langue. Désactivé, les graphismes US s'affichent.",
   "feature.langEndingCredits.label": "Fin et générique",
-  "feature.langEndingCredits.message": "Légendes de fin et générique dans la langue. Désactivé, les graphismes US s'affichent."
+  "feature.langEndingCredits.message": "Légendes de fin et générique dans la langue. Désactivé, les graphismes US s'affichent.",
+  "feature.groveGames.label": "Jeux dans la clairière",
+  "feature.groveGames.message": "Deux nouveaux jeux là où jouait le garçon à la flûte, une fois la flûte éveillée : son père a un ballon pour vous dans le monde de la Lumière, et la brute cache son ami dans le monde des Ténèbres. Dans une seed, les options du randomizer décident."
 }

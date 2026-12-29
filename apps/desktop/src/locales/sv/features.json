@@ -43,8 +43,8 @@
   "feature.walkSpeed.message": "Du går 1,5 eller 2 gånger så fort. Språng, simning och resten av världen behåller sin takt. Låt stå på Normal för vanillaparitet.",
   "feature.wallmastersStayDefeated.label": "Wallmasters förblir besegrade",
   "feature.wallmastersStayDefeated.message": "När du har besegrat en Wallmaster faller ingen ny från taket förrän du lämnar rummet. En som klättrar upp igen kommer fortfarande tillbaka.",
-  "feature.groveGames.label": "Spel i gläntan",
-  "feature.groveGames.message": "Två nya spel där flöjtpojken satt, när flöjten har vaknat: hans pappa har en boll till dig i Ljusa världen, och översittaren gömmer sin vän i Mörka världen. I en seed bestämmer randomizerns val.",
+  "feature.flyingTilesMode.label": "Flygande plattor",
+  "feature.flyingTilesMode.message": "Golvplattor som flyger mot dig följer ett Zelda-motiv: först fyller det rummets golv, sedan lyfter dess plattor i sin egen takt. Låt stå på Vanilla för att spela som originalspelet.",
   "feature.skullStatue.label": "Dödskallestaty i Dödskalleskogen",
   "feature.skullStatue.message": "Visar den stora dödskallen som finns i spelet men aldrig ritas, i de bakre rummen i Dödskalleskogen. Bara dekoration.",
   "feature.quarterMagic.label": "Kvarts magi från Pyramidfen",
@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Kartetiketter",
   "feature.langMapLabels.message": "Etiketter på fängelsehålans karta och våningarna på språket. Av visar USA-grafiken.",
   "feature.langEndingCredits.label": "Slut och eftertexter",
-  "feature.langEndingCredits.message": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken."
+  "feature.langEndingCredits.message": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken.",
+  "feature.groveGames.label": "Spel i gläntan",
+  "feature.groveGames.message": "Två nya spel där flöjtpojken satt, när flöjten har vaknat: hans pappa har en boll till dig i Ljusa världen, och översittaren gömmer sin vän i Mörka världen. I en seed bestämmer randomizerns val."
 }

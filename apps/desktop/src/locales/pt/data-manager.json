@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Masmorra",
   "option-tabs.goal": "Objetivo",
   "option-tabs.items": "Itens",
+  "option-tabs.minigames": "Minijogos",
   "option-tabs.panel": "opções do randomizador",
   "option-tabs.pond": "Fontes das fadas",
   "option-tabs.pool": "Pool de itens",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Velocidade de caminhada",
   "settings-sections.label.wallmasters-stay-defeated": "Wallmasters continuam derrotados",
-  "settings-sections.label.grove-games": "Jogos na clareira",
+  "settings-sections.label.flying-tiles-mode": "Ladrilhos voadores",
+  "settings-sections.label.flying-tile-design": "Ladrilhos voadores: Desenho",
+  "settings-sections.label.flying-tile-set": "Ladrilhos voadores: Desenhos do grupo",
   "settings-sections.label.skull-statue": "Estátua de caveira na Floresta das Caveiras",
   "settings-sections.label.quarter-magic": "Um quarto de magia com a fada da Pirâmide",
   "settings-sections.label.duck-wing-frame": "O pato da flauta bate as asas por inteiro",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Este conjunto não tem nomes.",
   "package-names.need-change": "Ainda não mudou nenhum nome neste conjunto. Mude um primeiro ou escolha \"Todos os nomes\".",
   "lobby.seats-free": "{free} de {total} vagas livres",
+  "settings-sections.label.grove-games": "Jogos na clareira",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "Os valores iniciais desta parte.",
-  "option-tabs.minigames": "Minijogos"
+  "option-tabs.preset-start": "Os valores iniciais desta parte."
 }

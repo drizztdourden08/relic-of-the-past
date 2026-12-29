@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Loch",
   "option-tabs.goal": "Cel",
   "option-tabs.items": "Przedmioty",
+  "option-tabs.minigames": "Minigry",
   "option-tabs.panel": "opcje randomizera",
   "option-tabs.pond": "Wróżkowe fontanny",
   "option-tabs.pool": "Pula przedmiotów",
@@ -285,7 +286,9 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Szybkość chodzenia",
   "settings-sections.label.wallmasters-stay-defeated": "Wallmastery pozostają pokonane",
-  "settings-sections.label.grove-games": "Gry na polanie",
+  "settings-sections.label.flying-tiles-mode": "Latające płytki",
+  "settings-sections.label.flying-tile-design": "Latające płytki: Wzór",
+  "settings-sections.label.flying-tile-set": "Latające płytki: Wzory w zestawie",
   "settings-sections.label.skull-statue": "Posąg czaszki w Czaszkowym Lesie",
   "settings-sections.label.quarter-magic": "Ćwierć magii od wróżki z Piramidy",
   "settings-sections.label.duck-wing-frame": "Kaczka z fletu macha skrzydłami w pełni",
@@ -490,7 +493,7 @@
   "package-names.need-names": "Ten zestaw nie ma nazw.",
   "package-names.need-change": "W tym zestawie nie zmieniono jeszcze żadnej nazwy. Najpierw zmień jedną albo wybierz \"Wszystkie nazwy\".",
   "lobby.seats-free": "wolne miejsca: {free} z {total}",
+  "settings-sections.label.grove-games": "Gry na polanie",
   "option-tabs.presets": "Presety",
-  "option-tabs.preset-start": "Wartości początkowe tej części.",
-  "option-tabs.minigames": "Minigry"
+  "option-tabs.preset-start": "Wartości początkowe tej części."
 }
