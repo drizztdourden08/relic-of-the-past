@@ -26,8 +26,9 @@ bool GameHook_PotionWaitsForMessage(uint8 content) {
     return false;
   bool hurt = link_health_capacity != link_health_current;
   bool drained = link_magic_power != kMagic_Full;
-  return content == kBottle_Red && hurt || content == kBottle_Green && drained ||
-      content == kBottle_Blue && (hurt || drained);
+  if (content == kBottle_Blue)
+    return hurt || drained;
+  return content == kBottle_Red ? hurt : content == kBottle_Green && drained;
 }
 
 bool GameHook_MirrorWaitsForMessage(void) {
