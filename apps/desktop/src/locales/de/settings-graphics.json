@@ -17,6 +17,8 @@
   "section.enhancements-overworld.title": "Oberwelt",
   "overworld-edge-effect.label": "Randeffekt",
   "overworld-edge-effect.description": "Füllt schwarze Ränder mit einer verschwommenen Spiegelung und animiertem Ausblendeffekt statt mit reinem Schwarz",
+  "light-and-shadows.label": "Licht und Schatten",
+  "light-and-shadows.description": "Legt Sonnenlicht, lange Schatten und leuchtende Fenster über das Originalbild. Bisher sind Schloss Hyrule, das Land um Links Haus und einige weitere Orte eingerichtet, alle anderen sehen aus wie vorher",
   "section.enhancements-items.title": "Gegenstände in der Welt",
   "colored-rupees.label": "Farbige Rubine",
   "colored-rupees.description": "Zeigt in der Welt liegende Rubine als einfache farbige Edelsteine, eine Farbe pro Wert, statt des Bildes mit daneben geschriebenem Betrag",

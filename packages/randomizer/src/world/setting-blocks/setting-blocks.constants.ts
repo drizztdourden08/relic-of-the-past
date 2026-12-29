@@ -9,12 +9,14 @@ import { TRICK_BLOCK } from '../tricks/trick-block.constants';
 import { BUSH_BLOCK } from '../bushes/bush-block.constants';
 import { GEAR_BLOCK } from '../start-gear/gear-block.constants';
 import { START_BLOCK } from '../start-of-game/start-block.constants';
+import { ELSEWHERE_BLOCK } from '../elsewhere/elsewhere-block.constants';
+import { UNIVERSAL_KEY_BLOCK } from '../universal-keys/universal-key-block.constants';
 import { settingSeedsOf } from '../setting-pattern';
 import type { SettingBlock } from '../setting-pattern';
 import type { OptionSeed } from '../options.type';
 
 const SETTING_BLOCKS: readonly SettingBlock[] = [
-  START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
+  START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
   ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK,
 ];
 

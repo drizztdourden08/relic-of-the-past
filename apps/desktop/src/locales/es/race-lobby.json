@@ -9,6 +9,8 @@
   "role.guest.description": "El anfitrión ya ha decidido. Lo ves antes de unirte.",
   "server.label": "Servidor de Archipelia",
   "server.found": "Encontrado o ya usado",
+  "server.search": "Buscar en mi red",
+  "server.searching": "Buscando",
   "server.typed": "Otra dirección",
   "server.address": "Dirección",
   "server.placeholder": "192.168.1.20:38281",

@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
 import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, PlaceCount, RunContext, SharedPlaceKey } from '@rotp/game-data';
+import type { TrackerPath } from './behavior/tracker-path.type';
 
 type ViewMode = 'compact' | 'detailed' | 'visual';
 
@@ -18,6 +19,7 @@ interface TrackerPanels {
 }
 
 interface ChecksTrackerProps {
+  path?: TrackerPath;
   stats: TrackerStats;
   filter: FilterState;
   onFilterChange: (filter: FilterState) => void;
@@ -69,6 +71,7 @@ interface TrackerLogicTogglesProps {
 }
 
 interface CheckCardProps {
+  path?: TrackerPath;
   check: CheckRecord;
   status: CheckStatus;
   item?: ItemId;
@@ -120,6 +123,7 @@ interface CheckRow {
 }
 
 interface CheckRowViewProps {
+  path?: TrackerPath;
   row: CheckRow;
   columns: number;
   statuses: ReadonlyMap<string, CheckStatus>;
@@ -142,6 +146,7 @@ interface SwapBadgeProps {
 }
 
 interface TrackerCheckRowProps {
+  path?: TrackerPath;
   check: CheckRecord;
   status: CheckStatus;
   detailed?: boolean;
@@ -188,6 +193,7 @@ interface FilterControlsProps {
 }
 
 interface TrackerGroupTreeProps {
+  path?: TrackerPath;
   node: GroupNode;
   statuses: ReadonlyMap<string, CheckStatus>;
   eventStatus?: ReadonlyMap<string, boolean>;

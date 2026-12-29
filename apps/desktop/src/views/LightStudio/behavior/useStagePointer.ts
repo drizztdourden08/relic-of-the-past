@@ -1,0 +1,80 @@
+/* @layer renderer-hooks @kind hook */
+import { useRef } from 'react';
+import type { DragEvent, PointerEvent, WheelEvent } from 'react';
+import { useT } from '@drizztdourden08/brock-react';
+import { useLightStageStore } from '@app/stores/light-stage-store';
+import { useLightStudioStore } from '@app/stores/light-studio-store';
+import { ZOOM_MAX, ZOOM_MIN, ZOOM_RATE } from '../LightStudio.constants';
+import { goOnDrag } from './go-on-drag';
+import { selectHands } from './select-hands';
+import { stageHands } from './stage-hands';
+import type { StageScreen } from './stage-screen.type';
+import type { StageDrag, StagePress } from './stage-tool.type';
+import { stageView } from './stage-view';
+import { startDrag } from './start-drag';
+
+const useStagePointer = ({ boxRef, hoverRef, draftRef, modelRef }: StageScreen) => {
+  const t = useT();
+  const dragRef = useRef<StageDrag | null>(null);
+  const { change, endStep } = useLightStudioStore.getState();
+
+  const pressOf = (event: { clientX: number; clientY: number; shiftKey: boolean }): StagePress => {
+    const rect = boxRef.current?.getBoundingClientRect();
+    const px = { x: event.clientX - (rect?.left ?? 0), y: event.clientY - (rect?.top ?? 0) };
+    const stage = useLightStageStore.getState();
+    return {
+      stage, px, at: stageView.toArea(stage.view, px), isAdding: event.shiftKey, change, drag: dragRef.current,
+      model: { ...modelRef.current, project: useLightStudioStore.getState().project ?? modelRef.current.project },
+      names: { object: t('light-studio:object.newName') },
+    };
+  };
+
+  const dialWidth = (): number => boxRef.current?.clientWidth ?? 0;
+
+  const keep = (drag: StageDrag | null): void => {
+    dragRef.current = drag;
+    draftRef.current = drag?.kind === 'draft' ? drag.rect : null;
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLElement>): void => {
+    const press = pressOf(event);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.focus();
+    keep(startDrag(press, event.button, dialWidth()));
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLElement>): void => {
+    const press = pressOf(event);
+    hoverRef.current = press.at;
+    if (press.drag) keep(goOnDrag(press, press.drag, dialWidth()));
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLElement>): void => {
+    const press = pressOf(event);
+    stageHands[press.stage.tool].up?.(press);
+    keep(null);
+    endStep();
+  };
+
+  const onWheel = (event: WheelEvent<HTMLElement>): void => {
+    const { stage, px } = pressOf(event);
+    const zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, stage.view.zoom * ZOOM_RATE ** -event.deltaY));
+    stage.setView(stageView.zoomAt(stage.view, px, zoom));
+  };
+
+  const onDrop = (event: DragEvent<HTMLElement>): void => {
+    event.preventDefault();
+    const object = event.dataTransfer.getData('text/plain');
+    const press = pressOf(event);
+    if (press.model.project.objects.some(({ id }) => id === object)) selectHands.down({ ...press, stage: { ...press.stage, placing: object } });
+  };
+
+  return {
+    onPointerDown, onPointerMove, onPointerUp, onWheel, onDrop,
+    onPointerLeave: () => { hoverRef.current = null; },
+    onDragOver: (event: DragEvent<HTMLElement>) => event.preventDefault(),
+    onContextMenu: (event: { preventDefault: () => void }) => event.preventDefault(),
+  };
+};
+
+export { useStagePointer };

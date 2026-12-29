@@ -32,6 +32,7 @@
 #include "gba_alttp.h"
 #include "key_bundles.h"
 #include "start_items.h"
+#include "universal_keys.h"
 
 // The target banked by the resolver and consumed by whichever receipt seam owns that
 // family, or -1 for none. A plain static, not a save byte: arming and consuming
@@ -83,10 +84,16 @@ static int LiveKeySlot(void) {
   return x2 == 0xff ? -1 : KeySlotOfPalace(x2 >> 1);
 }
 
+// The slot a granted key goes to. A shared count has one place, whatever dungeon the key names.
+static int KeySlotOfGrant(int palace) {
+  bool shared = palace == DungeonItemPalaceOfId(UNIVERSAL_KEY_ID) || UniversalKeys_Active();
+  return shared ? UniversalKeys_Slot(LiveKeySlot()) : KeySlotOfPalace(palace);
+}
+
 // The second sanctioned extension of the 76-entry native bound, alongside
 // GameHook_IsVirtualGrantId and GameHook_IsPrizeGrantId.
 bool GameHook_IsDungeonItemGrantId(uint8 item) {
-  return KeyBundle_IsId(item) || DungeonItemIdIsValid(item);
+  return KeyBundle_IsId(item) || item == UNIVERSAL_KEY_ID || DungeonItemIdIsValid(item);
 }
 
 // Pure presentation lookup for the draw seams: a targeted id draws as its family's own
@@ -131,7 +138,7 @@ uint8 *GameHook_ReceiptTargetByte(int item, uint8 *vanilla) {
   }
   // A bitfield family is the bit seam's to consume; only the key count is written here.
   if (g_pending_native != kDungeonItemNativeId[0]) return vanilla;
-  int slot = KeySlotOfPalace(g_pending_palace);
+  int slot = KeySlotOfGrant(g_pending_palace);
   int live = LiveKeySlot();
   g_pending_palace = -1;
   if (g_pending_bundle != 0) return KeyBundle_Fill(g_pending_bundle, vanilla, live);
@@ -160,7 +167,7 @@ void DungeonItem_GiveSilently(uint8 item) {
   int kind = DungeonItemKindOfId(item), palace = DungeonItemPalaceOfId(item);
   if (KeyBundle_IsId(item)) return;
   if (kind == 0) {
-    int slot = KeySlotOfPalace(palace);
+    int slot = KeySlotOfGrant(palace);
     uint8 *count = slot == LiveKeySlot() ? &link_num_keys : &link_keys_earned_per_dungeon[slot];
     if (*count < 99) *count += 1;
     return;
@@ -168,6 +175,10 @@ void DungeonItem_GiveSilently(uint8 item) {
   uint16 *field = kind == 1 ? &link_bigkey : kind == 2 ? &link_dungeon_map
                                                        : &link_compass;
   *field |= BitsOfPalace(palace);
+}
+
+void DungeonItem_FrameEnd(void) {
+  UniversalKeys_FrameEnd(LiveKeySlot());
 }
 
 // Read side for the probes: the palace a receipt in flight will credit, -1 for none.

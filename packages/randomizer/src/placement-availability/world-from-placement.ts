@@ -44,6 +44,7 @@ const worldFromPlacement = (
     medallions: placement.medallions,
     tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
+    universalKeys: placement.universalKeys,
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {

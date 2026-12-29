@@ -723,5 +723,10 @@
   "schema.map.key": "Portes à petite clé",
   "schema.map.big-key": "Portes à grande clé",
   "schema.map.slat": "Herses",
-  "variable.map-floors.note": "Combien d'étages du donjon la carte peut montrer."
+  "variable.map-floors.note": "Combien d'étages du donjon la carte peut montrer.",
+  "map.floor.hall": "Hall",
+  "map.floor.dark": "Sombre",
+  "map.floor.water": "Eau",
+  "map.floor.hidden": "Caché",
+  "variable.map-floors-named.note": "1 quand les étages du donjon ont un nom au lieu d'un numéro."
 }

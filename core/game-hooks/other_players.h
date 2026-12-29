@@ -77,7 +77,9 @@ void OtherPalette_FrameBegin(void);
 // ── Drawing (other_players_line.c) ──
 typedef struct OtherSprite {
   int16 x, y;
-  uint8 size;
+  uint8 size;  // 0 once the light picture took the oval away (light_scene_cast.c)
+  uint8 player, tile;
+  int16 height;
   bool flip_x, flip_y;
   PpuZbufType z;
   const uint16 *cells[4];
@@ -92,6 +94,7 @@ typedef struct OtherRange {
 void OtherLine_Begin(void);
 OtherSprite *OtherLine_Add(void);
 int OtherLine_Count(void);
+OtherSprite *OtherLine_All(void);
 void OtherLine_Range(int at, int from, int to);
 
 // ── Call sites ──

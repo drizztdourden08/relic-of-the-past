@@ -723,5 +723,10 @@
   "schema.map.key": "Puertas de llave pequeña",
   "schema.map.big-key": "Puertas de la llave grande",
   "schema.map.slat": "Rejas",
-  "variable.map-floors.note": "Cuántos pisos de la mazmorra puede mostrar el mapa."
+  "variable.map-floors.note": "Cuántos pisos de la mazmorra puede mostrar el mapa.",
+  "map.floor.hall": "Sala",
+  "map.floor.dark": "Oscuro",
+  "map.floor.water": "Agua",
+  "map.floor.hidden": "Oculto",
+  "variable.map-floors-named.note": "1 cuando los pisos de la mazmorra tienen nombre en vez de número."
 }

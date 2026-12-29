@@ -16,6 +16,7 @@ interface RaceAllow {
   turbo: boolean;
   cheats: boolean;
   pause: boolean;
+  path?: boolean;
 }
 
 interface RaceSetup {
