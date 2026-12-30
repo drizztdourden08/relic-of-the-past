@@ -38,6 +38,9 @@ const TEXT_PART: HudElementTable['text'] = {
       ],
     },
     slant: { type: 'flag', group: 'content', label: { key: 'hud:schema.text.slant' } },
+    even: {
+      type: 'flag', group: 'content', label: { key: 'hud:schema.text.even' }, note: { key: 'hud:schema.text.even.note' },
+    },
     wrap: {
       type: 'flag', group: 'content', label: { key: 'hud:schema.text.wrap' }, note: { key: 'hud:schema.text.wrap.note' },
     },

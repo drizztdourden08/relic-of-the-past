@@ -20,6 +20,7 @@ export { DRAW_STEPS } from './flying-tiles/layout/layout.constants';
 export { risingTiles } from './flying-tiles/layout/rising-tiles';
 export { controlSchemeOf } from './hud-style/control-scheme-of';
 export { hostDrawnHud } from './hud-style/host-drawn-hud';
+export { hostsFileSelect } from './hud-style/hosts-file-select';
 export { tallHud } from './hud-style/tall-hud';
 export { detectMsuMismatch } from './msu-auto-config/detect-msu-mismatch';
 export { detectMsuPackProfile } from './msu-auto-config/detect-msu-pack-profile';
@@ -54,6 +55,7 @@ export type {
   TouchRect, TouchSnap,
 } from './settings/touch-controls-settings.type';
 export type { MinimapSettings, MinimapSign, WorldMapPin } from './settings/hud-settings.type';
+export type { FileSelectLook } from './settings/hud-settings.type';
 export type { GameSettings } from './settings/settings.type';
 export { hudStylesOpen } from './settings/hud-styles-open';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';

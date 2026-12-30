@@ -4,6 +4,7 @@ import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
 import { roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
+import { carriedShare } from './carried-share';
 import { DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE } from './live-scene.constants';
 import type { LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
 import { roomFrame } from './room-frame';
@@ -41,7 +42,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
 
   const show = (frame: LiveFrame, room: CoreRoom, hour: number): boolean => {
     if (!now.scene) return false;
-    renderer.render(roomFrame(frame, { room, hour, state: now, scene: now.scene, mixed: mixer.mix(frame) }));
+    renderer.render(roomFrame(frame, { room, hour, state: now, scene: now.scene, mixed: mixer.mix({ ...frame, night: carriedShare(frame.project.rooms, room.index, hour) }) }));
     return true;
   };
 
