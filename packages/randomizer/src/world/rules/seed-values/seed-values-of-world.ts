@@ -7,6 +7,7 @@ import { writeKeyShelves } from './write-key-shelves';
 import { writeKeyNeeds } from './write-key-needs';
 import { writeSellerPrices } from './write-seller-prices';
 import { writePondDemands } from './write-pond-demands';
+import { writeFightNeeds } from './write-fight-needs';
 import type { World } from '../../world.type';
 import type { SeedTable } from '../rules.type';
 
@@ -19,6 +20,7 @@ const seedValuesOfWorld = (world: World): SeedTable => {
   writePondPrices(world, table);
   writePondDemands(world, table);
   writeMinigamePrices(world, table);
+  writeFightNeeds(world, table);
   writeFlying(world, table);
   return table;
 };

@@ -12,6 +12,7 @@ import { armMazeRace } from '../maze-field';
 import { armMinigameTables } from '../minigames';
 import { armMedallionGates } from '../medallion-gates';
 import { armBushes } from '../bushes';
+import { armEnemies } from '../enemies';
 import { armFlying } from '../flying';
 import { armOpenStart } from '../open-start';
 import { armSellerPrices } from '../seller-prices';
@@ -72,6 +73,7 @@ const armSessionFromPlacement = async (
   armTellers(placement, { foreignItemOf, shownPlayerOf, voice });
   armOpenStart(placement.openStart);
   armBushes(placement.bushes);
+  armEnemies(placement);
   armFlying(placement.flying);
   armReceiptGates();
   armDungeonItemGrants();

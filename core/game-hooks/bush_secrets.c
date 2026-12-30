@@ -2,7 +2,8 @@
 // What lies under a bush, from the seed (the shared gate of the seed's tables).
 //
 // Each world is original, moved or new. Moved shuffles the finds of one area among their places. New
-// draws every bush from the shares the player set. Both come from the seed, the area and the place, so
+// draws every bush from the shares the player set. In any of them a share of the bushes can hide an
+// enemy in place of what they hold. All of it comes from the seed, the area and the place, so
 // a bush that grew back holds the same again and two players of a seed find the same.
 //
 // A bush that hides a hole, a stair or a warp keeps it: those have a number from 0x80 up, and the
@@ -30,6 +31,7 @@ enum {
 typedef struct BushRules {
   uint8 way;
   uint8 enemies;  // one bit per kind
+  uint8 ambush;   // percent
   uint16 shares[kContents];
 } BushRules;
 
@@ -54,6 +56,14 @@ int WasmSetBushRules(int world, int way, int enemies) {
   memset(&g_rules[world], 0, sizeof(g_rules[world]));
   g_rules[world].way = (uint8)way;
   g_rules[world].enemies = (uint8)(enemies & ((1 << kEnemies) - 1));
+  return 1;
+}
+
+// How many bushes in a hundred hide an enemy, whatever else the world's way puts under them.
+EMSCRIPTEN_KEEPALIVE
+int WasmSetBushAmbush(int world, int percent) {
+  if (world < 0 || world >= kWorlds) return 0;
+  g_rules[world].ambush = (uint8)clampi(percent, 0, 100);
   return 1;
 }
 
@@ -134,9 +144,12 @@ static int NewFind(uint16 pos, const BushRules *rules) {
 static int UnderBush(uint16 pos) {
   const BushRules *rules = &g_rules[(overworld_screen_index & 0x40) != 0];
   uint16 tile = dung_bg2[pos >> 1];
-  if (!(enhanced_features4 & kSeedTables_Gate) || rules->way == kWay_Original) return -1;
+  if (!(enhanced_features4 & kSeedTables_Gate)) return -1;
+  if (rules->way == kWay_Original && rules->ambush == 0) return -1;
+  bool bush = (tile == kBush || tile == kDarkBush) && !IsSpecial(pos);
+  if (bush && HashAt(pos, 4) % 100 < rules->ambush) return EnemyAt(pos, rules->enemies);
   if (rules->way == kWay_Moved) return IsSpecial(pos) ? -1 : MovedFind(pos);
-  return (tile == kBush || tile == kDarkBush) && !IsSpecial(pos) ? NewFind(pos, rules) : -1;
+  return bush && rules->way == kWay_New ? NewFind(pos, rules) : -1;
 }
 
 int GameHook_SecretUnder(uint16 pos) {

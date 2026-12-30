@@ -5,6 +5,7 @@ import { clearMazeRace } from '../../maze-field';
 import { clearMinigameTables } from '../../minigames';
 import { clearMedallionGates } from '../../medallion-gates';
 import { armBushes } from '../../bushes';
+import { armEnemies } from '../../enemies';
 import { armFlying } from '../../flying';
 import { armOpenStart } from '../../open-start';
 import { armSellerPrices } from '../../seller-prices';
@@ -29,6 +30,7 @@ const disarmItemBehavior = (): void => {
   armSellerPrices(undefined);
   armOpenStart();
   armBushes(undefined);
+  armEnemies({});
   armFlying();
   armStartItems({});
   armUniversalKeys();

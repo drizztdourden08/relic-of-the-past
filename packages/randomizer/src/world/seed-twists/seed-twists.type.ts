@@ -3,9 +3,12 @@ import type { LogicTrickId } from '../tricks/trick-logic.type';
 import type { GroveGames } from '../grove';
 import type { MinigameSettings } from '../minigames/settings';
 import type { SeedBushes } from '../bushes';
+import type { SeedDrops } from '../drops';
+import type { EnemyNumbers } from '../enemy-numbers';
 import type { SellerTermsView } from '../sellers';
 import type { Flying } from '../flying';
 import type { SeedTellers } from '../tellers';
+import type { SeedThieves } from '../thieves';
 import type { UniversalKeys } from '../universal-keys';
 
 interface SeedTwists {
@@ -20,6 +23,9 @@ interface SeedTwists {
   tricks?: readonly LogicTrickId[];
   tellers?: SeedTellers;
   universalKeys?: UniversalKeys;
+  enemyNumbers?: EnemyNumbers;
+  drops?: SeedDrops;
+  thieves?: SeedThieves;
   flying?: Flying;
 }
 
