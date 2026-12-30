@@ -29,6 +29,8 @@ interface Layer extends PassTarget {
   texture: WebGLTexture;
 }
 
+type PictureKind = 'small' | 'final' | 'light';
+
 type Place = (name: string) => WebGLUniformLocation | null;
 
-export type { Box, GlPass, Layer, PassRun, PassTarget, Place };
+export type { Box, GlPass, Layer, PassRun, PassTarget, PictureKind, Place };

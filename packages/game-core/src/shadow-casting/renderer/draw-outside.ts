@@ -1,0 +1,37 @@
+/* @layer bridge-wasm @kind logic */
+import type { ShadowMood } from '../../shadow-casting-types';
+import { bakeLamps } from './bake-lamps';
+import { bakeSky } from './bake-sky';
+import { doorInputs } from './door-inputs';
+import { drawAir } from './draw-air';
+import { drawCasts } from './draw-casts';
+import { drawDust } from './draw-dust';
+import { drawFlash } from './draw-flash';
+import { drawGlow } from './draw-glow';
+import { drawGround } from './draw-ground';
+import { drawLive } from './draw-live';
+import { drawPicture } from './draw-picture';
+import { drawSky } from './draw-sky';
+import type { Renderer } from './renderer-state.type';
+import type { LightFrame, ShownPlace } from './renderer.type';
+import { skyLight } from './sky-light';
+
+const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], mood: ShadowMood): void => {
+  const sun = skyLight(mood.sun), inputs = doorInputs(renderer, frame, shown);
+  const hasGround = drawGround(renderer, inputs);
+  for (const { slot } of shown) {
+    bakeSky(renderer, slot, sun, 'light');
+    bakeLamps(renderer, slot);
+  }
+  const hasSky = drawSky(renderer, inputs);
+  const flash = renderer.doors.sky.map((pass) => pass.flash?.(inputs) ?? null).find((found) => found !== null) ?? null;
+  drawCasts(renderer, frame, shown, { light: { flat: sun.flat, share: 1, lamp: null }, isFlash: false });
+  if (flash) drawFlash(renderer, frame, shown, flash);
+  drawLive(renderer, frame, shown);
+  drawPicture(renderer, frame, shown, { sun, mood, hasGround, hasSky, flash });
+  drawGlow(renderer, inputs, frame.glows);
+  for (const part of shown) drawDust(renderer, frame, { part, mood });
+  drawAir(renderer, inputs);
+};
+
+export { drawOutside };
