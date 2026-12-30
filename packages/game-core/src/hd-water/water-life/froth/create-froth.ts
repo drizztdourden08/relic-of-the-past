@@ -3,7 +3,7 @@ import { put } from '../splashes';
 import type { LifeFrame, Push, StampLayer } from '../water-life.type';
 import { BORN_PER_PX, LANDING_PUSH, LANDING_RADIUS, LONGEST_STEP_S, MOST_FLECKS, MOST_LANDINGS, PULL } from './froth.constants';
 import type { Fleck, Froth } from './froth.type';
-import { halfOf } from './landing-line';
+import { halfOf } from './half-of';
 import { newFleck } from './new-fleck';
 
 const flightOf = ({ rise }: Fleck): number => (2 * rise) / PULL;

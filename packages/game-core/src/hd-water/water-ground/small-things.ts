@@ -7,25 +7,26 @@ const besides = (at: number, cols: number): number[] => {
 };
 
 const thingFrom = (start: number, depths: Uint8Array, cols: number, seen: Set<number>): number[] => {
-  const cells = [start];
+  const cells: number[] = [], open = [start];
   seen.add(start);
-  for (let at = 0; at < cells.length; at += 1) {
-    for (const beside of besides(cells[at] ?? start, cols)) {
-      if (depths[beside] !== 0 || seen.has(beside)) continue;
-      seen.add(beside);
-      cells.push(beside);
-    }
+  for (let cell = open.pop(); cell !== undefined; cell = open.pop()) {
+    cells.push(cell);
+    const fresh = besides(cell, cols).filter((beside) => depths[beside] === 0 && !seen.has(beside));
+    for (const beside of fresh) seen.add(beside);
+    open.push(...fresh);
   }
   return cells;
 };
 
+const thingsIn = (depths: Uint8Array, cols: number): number[][] => {
+  const seen = new Set<number>();
+  return [...depths.keys()].flatMap((start) => (depths[start] === 0 && !seen.has(start) ? [thingFrom(start, depths, cols, seen)] : []));
+};
+
 const smallThings = (depths: Uint8Array, cols: number): Uint8Array => {
-  const marks = new Uint8Array(depths.length), seen = new Set<number>();
-  for (const [start, depth] of depths.entries()) {
-    if (depth > 0 || seen.has(start)) continue;
-    const cells = thingFrom(start, depths, cols, seen);
-    if (cells.length <= THING_CELLS) for (const cell of cells) for (const beside of besides(cell, cols)) if (beside >= 0 && beside < marks.length) marks[beside] = MARKED;
-  }
+  const marks = new Uint8Array(depths.length);
+  const around = thingsIn(depths, cols).filter((cells) => cells.length <= THING_CELLS).flat().flatMap((cell) => besides(cell, cols));
+  for (const cell of around) if (cell >= 0 && cell < marks.length) marks[cell] = MARKED;
   return marks;
 };
 

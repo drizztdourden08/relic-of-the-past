@@ -30,7 +30,8 @@ vec3 rockAt(vec2 area, float left, float right) {
   bool isLeft = left < right;
   if (u_room > 0.5 && !isPlainWall(area, isLeft ? -left : right, isLeft ? -1.0 : 1.0)) isLeft = !isLeft;
   uint entry = entryBeside(area, isLeft ? -left - 1.0 - mod(left, 16.0) : right + 1.0 + mod(right, 16.0));
-  return isWaterEntry(entry) ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01) * mix(vec3(0.90, 0.93, 0.97), vec3(1.0), u_room);
+  bool isWet = entry == 0u || (texelFetch(u_kinds, ivec2(int(entry), 0), 0).r & 7u) > 0u;
+  return isWet ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01) * mix(vec3(0.90, 0.93, 0.97), vec3(1.0), u_room);
 }
 
 Sheet sheetAt(vec2 area) {

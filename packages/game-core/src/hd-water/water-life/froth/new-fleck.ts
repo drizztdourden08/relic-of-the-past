@@ -2,7 +2,8 @@
 import type { FallFoot } from '../../water-ground';
 import { FAR_SHARE, FAR_SPEED, HIGH_HOP, LOW_HOP, PULL, REST_S, WHITE_SHARE } from './froth.constants';
 import type { Fleck } from './froth.type';
-import { halfOf, landingLine } from './landing-line';
+import { halfOf } from './half-of';
+import { landingLine } from './landing-line';
 
 const between = ([low, high]: readonly [number, number]): number => low + Math.random() * (high - low);
 

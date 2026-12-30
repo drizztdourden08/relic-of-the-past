@@ -71,7 +71,7 @@ void main() {
   uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
   vec4 runs = isWet && mask.r < 4u ? texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) : vec4(0.0);
   bool isFalling = runs.r > 0.0;
-  if ((isFalling || (runs.b > 0.8 && u_room > 0.5)) && kind == 0u && entry > 0u) kind = 1u;
+  if ((isFalling || (runs.b > 0.66 && u_room > 0.5)) && kind == 0u && entry > 0u) kind = 1u;
   if (!isWet && entry > 0u && wallAgain(area, mask.r)) return;
   float sunk = isWet && mask.r == 6u ? sunkAt(v_at, mask.g) : -1.0;
   bool isStripped = mask.r == 6u && (stamp >= 16u || sunk >= 0.0), isStamped = (stamp & 7u) > 0u;

@@ -1,15 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { Followed } from './follow-body.type';
-import { DROP_PX, FORGET_MS, MOVE_MS, RISE_SHARE, SPLASH_SHARE } from './water-life.constants';
-import type { Body, BodyPast, LifeFrame, Splash } from './water-life.type';
-
-const splashOf = ({ x, foot, halfWidth, isAtWater, isFlat, isSplash, isWhirl }: Body, past: BodyPast | undefined, { left, top, time }: LifeFrame): Splash | null => {
-  if (isSplash && !past) return { kind: 'fall', x: x + left, foot: foot + top, radius: halfWidth * SPLASH_SHARE, start: time };
-  if (past && past.isWhirl !== isWhirl) return { kind: 'rise', x: x + left, foot: foot + top, radius: Math.max(halfWidth, past.halfWidth) * RISE_SHARE, start: time };
-  if (!past || isFlat || isWhirl || past.isAtWater === isAtWater) return null;
-  if (isAtWater && past.height < DROP_PX) return null;
-  return { kind: isAtWater ? 'fall' : 'out', x: x + left, foot: foot + top, radius: halfWidth, start: time };
-};
+import { splashOf } from './splash-of';
+import { FORGET_MS, MOVE_MS } from './water-life.constants';
+import type { Body, BodyPast, LifeFrame } from './water-life.type';
 
 const followBody = (body: Body, known: BodyPast | undefined, frame: LifeFrame): Followed => {
   const { x, foot, cast, isAtWater } = body, { left, top, time } = frame;

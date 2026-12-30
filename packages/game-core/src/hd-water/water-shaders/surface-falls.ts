@@ -27,7 +27,7 @@ vec3 jetWater(vec2 at, Sheet sheet) {
   if (inside < 0.0) return sheet.rock;
   vec3 color = bodyOf(vec2(at.x - sheet.across + asin(clamp(off, -1.0, 1.0)) * reach * 1.25, at.y), sheet);
   color *= 1.08 - 0.40 * smoothstep(0.1, 1.0, off) - 0.24 * smoothstep(0.55, 1.0, -off);
-  return atTheLip(color, at, sheet);
+  return color * mix(0.5, 1.0, inSteps(smoothstep(-0.5, 5.0, sheet.top), 0.0));
 }
 
 vec3 fallingWater(vec2 area, Sheet sheet) {
