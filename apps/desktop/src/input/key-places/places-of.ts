@@ -1,18 +1,10 @@
 /* @layer renderer-lib @kind logic */
-import { capOfTarget } from './cap-of-target';
-import { TALL_KEYS } from './key-places.constants';
-import type { KeyPlace, KeyRowDef } from './key-places.type';
-import { targetOfCode } from './target-of-code';
+import { keyboardGeometry } from '@drizztdourden08/tessera/composites';
+import type { KeyboardSize } from '@drizztdourden08/tessera/composites';
+import type { KeyPlace } from './key-places.type';
 
-const placesOf = ({ x: start, y, keys }: KeyRowDef): KeyPlace[] => {
-  let x = start;
-  return keys.split(' ').flatMap((entry) => {
-    const [code = '', width = '1'] = entry.split(':');
-    const target = targetOfCode(code);
-    const place = { code, x, y, w: Number(width), h: TALL_KEYS.has(code) ? 2 : 1 };
-    x += place.w;
-    return target ? [{ ...place, cap: capOfTarget(target) }] : [];
-  });
-};
+const placesOf = (size: KeyboardSize): KeyPlace[] => (
+  keyboardGeometry(size).keys.map(({ code, key, x, y, w, h }) => ({ code, cap: key, x, y, w, h }))
+);
 
 export { placesOf };

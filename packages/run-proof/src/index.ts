@@ -13,5 +13,6 @@ export { markText } from './marks/mark-text';
 export { nextMark } from './marks/next-mark';
 export type { SeenMark, SeenMarks } from './marks/proof-mark.type';
 export { readMark } from './marks/read-mark';
+export { configLines } from './setup/config-lines';
 export type { FreeBits, RaceSetupCalls } from './setup/race-setup-calls.type';
 export { WHOLLY_FREE } from './setup/setup.constants';
