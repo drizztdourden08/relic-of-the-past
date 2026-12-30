@@ -8,6 +8,7 @@ export type { UnknownItemEntry } from '../../tracker/bridge/bridge.type';
 export { destroyTrackerBridge } from '../../tracker/bridge/destroy-tracker-bridge';
 export { getCompletedChecks } from '../../tracker/bridge/get-completed-checks';
 export { getCurrentInventory } from '../../tracker/bridge/get-current-inventory';
+export { getHeldHearts } from '../../tracker/bridge/get-held-hearts';
 export { getEventStatus } from '../../tracker/bridge/get-event-status';
 export { getUnknownItems } from '../../tracker/bridge/get-unknown-items';
 export { loadUnknownItems } from '../../tracker/bridge/load-unknown-items';

@@ -4,6 +4,7 @@ import type { AtlasCheckRecord } from '@rotp/game-data/world-atlas';
 import type { PathHidden } from '@rotp/features';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
 import type { AtlasGraph, Possessions, RouteLock } from '@rotp/navigation';
+import type { LogicTrickId } from '@rotp/randomizer';
 
 interface PathAsk {
   target: string;
@@ -46,6 +47,7 @@ interface PathLeg {
   workAt: number | null;
   hasWork: boolean;
   lock: RouteLock | null;
+  trick: LogicTrickId | null;
   jumps: readonly number[];
   end: PathEnd;
   atDoor: boolean;

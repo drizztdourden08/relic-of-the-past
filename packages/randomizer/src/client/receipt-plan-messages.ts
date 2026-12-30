@@ -22,6 +22,7 @@ import { NO_POND_LINES } from './receipt-plan-messages.constants';
 import type { Placement } from '../world/fill/placement.type';
 import type { CapacityFamilyId } from '../world/capacity';
 import type { ReceiptLine } from '@rotp/game-core';
+import { appendGoalLines } from './goal-messages';
 import type { PhysicalPlan, PlanEntry } from './physical-plan.type';
 import type { ReceiptVoice } from '../receipt-text/receipt-voice';
 import type { PlanFixedLine, PlanPondLines, PlanReceiptTexts, ReceiptTextSources } from './receipt-plan-messages.type';
@@ -99,7 +100,7 @@ const buildPlanReceiptTexts = (
     hintLines: [
       ...appendHintLines(placement, lines, sources), ...appendGiverLines(placement, lines, sources),
       ...appendGuideLines(placement, lines, sources), ...appendMazeLines(placement, lines, sources),
-      ...appendBeginLines(placement, lines, voice),
+      ...appendBeginLines(placement, lines, voice), ...appendGoalLines(placement, lines, sources),
     ],
   };
 };

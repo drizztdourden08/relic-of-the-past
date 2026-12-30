@@ -8,6 +8,7 @@ import { medallionGateNode } from '../../rules/derived-nodes/medallion-gate-node
 import { compileRule } from '../../rules/rule-eval';
 import { bombShopRule, towerRule } from '../../rules/story-gate-rules';
 import { BOMBS_HELD_CHECK } from '../bombs-record.constants';
+import { GOAL_EVENT_IDS } from '../../goal/goal-events.constants';
 import { WORLD_EVENT_IDS } from '../story-events.constants';
 import type { ActToken, EventGate } from '../event-gate.type';
 
@@ -33,6 +34,6 @@ const EVENT_GATES: readonly EventGate[] = [
 
 const GATE_BY_CHECK: ReadonlyMap<string, EventGate> = new Map(EVENT_GATES.map((gate) => [gate.checkId, gate]));
 
-const RECORDED_ACTS: readonly ActToken[] = [...EVENT_GATES.map((gate) => gate.checkId), ...WORLD_EVENT_IDS];
+const RECORDED_ACTS: readonly ActToken[] = [...EVENT_GATES.map((gate) => gate.checkId), ...WORLD_EVENT_IDS, ...GOAL_EVENT_IDS];
 
 export { GATE_BY_CHECK, RECORDED_ACTS };

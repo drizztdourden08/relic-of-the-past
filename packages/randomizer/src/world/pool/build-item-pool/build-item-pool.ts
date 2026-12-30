@@ -15,6 +15,7 @@ import { balanceFiller } from '../balance-filler';
 import { isProgressionUnder } from '../progression-class';
 import { removeScopeLockedFromPool } from '../remove-scope-locked-from-pool';
 import { removePondGrantsFromPool } from '../pond-grant-subtraction';
+import { addGoalPieces } from './add-goal-pieces';
 import { addShopBackfill } from './add-shop-backfill';
 import { baselinePoolOf } from './baseline-pool-of';
 import { classifiedPoolOf } from './classified-pool-of';
@@ -68,6 +69,7 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro, startGear, enemyNumbers });
   const { dungeonItems, escaped, freed } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
   balanceFiller(pool, -freed, pickFiller);
+  addGoalPieces(pool, world, pickFiller);
   pool.push(...escaped);
   return classifiedPoolOf({ pool, isProgression: isProgressionUnder(capacity, enemyNumbers), dungeonItems, uncleWeapon });
 };

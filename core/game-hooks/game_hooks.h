@@ -1062,4 +1062,7 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 // ─── The two games in the clearing of the flute boy (grove/) ───
 #include "grove/grove.h"
 
+// ─── The bird in both worlds, as a seed wants it (flight/) ───
+#include "flight/flight.h"
+
 #endif // GAME_HOOKS_H

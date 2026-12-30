@@ -60,7 +60,7 @@
   "fake-flippers.name": "Falsche Schwimmflossen",
   "fake-flippers.how": "Geh neben dem Bildschirmrand ins tiefe Wasser und schwimm über den Rand, bevor das Platschen endet.",
   "fairy-water.name": "Fee über Wasser",
-  "fairy-water.how": "Lass dich im tiefen Wasser von einer Fee wiederbeleben und schwimm ohne Schwimmflossen weiter.",
+  "fairy-water.how": "Spring mit dem letzten Herz ins tiefe Wasser, genau wenn deine Bombe hochgeht. Die Fee aus der Flasche weckt dich schwimmend, ohne Schwimmflossen.",
   "spinspeed.name": "Wirbeltempo",
   "spinspeed.how": "Drücke A in dem Bild, in dem du das geladene Schwert loslässt, und berühre eine Treppe, um das Sprinttempo zu behalten.",
   "ow-boots-clip.name": "Stiefelsprung in die Klippe",
@@ -152,5 +152,7 @@
   "statue-mirror.name": "Luft ziehen",
   "statue-mirror.how": "Benutze den Spiegel neben einer Statue, die man ziehen kann. Link zieht danach an nichts.",
   "houlihan.name": "Versteckter Rubinraum",
-  "houlihan.how": "Fall von einer Stelle, die das Spiel nicht kennt, in ein Loch und lande im versteckten Raum."
+  "houlihan.how": "Fall von einer Stelle, die das Spiel nicht kennt, in ein Loch und lande im versteckten Raum.",
+  "surf-state.name": "Link ohne Mondperle",
+  "surf-state.how": "Schwimm als Hase im dunklen See und lass dir dort das letzte Herz nehmen. Die Fee aus der Flasche weckt dich als Link. Es endet, wenn du eine Höhle oder einen Palast verlässt."
 }

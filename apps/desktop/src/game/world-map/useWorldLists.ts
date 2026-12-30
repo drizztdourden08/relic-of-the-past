@@ -19,7 +19,7 @@ const useWorldLists = (isWanted: boolean, { side: asked, landing }: WorldWish): 
   return useMemo(() => {
     if (!facts) return null;
     const birds = facts.birdComes || landing !== null ? birdMarks(facts, side, landing) : [];
-    return { here, side, marks: [...storyMarks(facts, side), ...birds, ...heroMarks(hero, side, turn)], canCross: facts.birdSides.length > 1 };
+    return { here, side, marks: [...storyMarks(facts, side), ...birds, ...heroMarks(hero, side, turn)] };
   }, [facts, here, hero, landing, side, turn]);
 };
 

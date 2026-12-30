@@ -6,12 +6,14 @@ import { potsOfSeed } from '../pots';
 import { dropsOfSeed } from '../drops';
 import { enemyNumbersOfSeed } from '../enemy-numbers';
 import { thievesOfSeed } from '../thieves';
+import { flyingOfSeed } from '../flying';
 import { groveGamesOfSeed } from '../grove';
 import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
+import { goalOfSeed } from '../goal';
 import { startOfGame } from '../start-of-game';
 import { tellersOfSeed } from '../tellers';
 import { tricksOf } from '../tricks';
@@ -33,6 +35,8 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     bushes: bushesOfSeed(seed, values),
     pots: potsOfSeed(seed, values),
     universalKeys: universalKeysOfSeed(seed, values),
+    goal: goalOfSeed(seed, values),
+    flying: flyingOfSeed(seed, values),
     sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
     tellers: tellersOfSeed(seed, values),
     tricks: tricksOf(values),

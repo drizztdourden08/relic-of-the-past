@@ -8,6 +8,7 @@ const destroyTrackerBridge = (): void => {
   }
   Object.assign(window, { __onItemReceived: null });
   trackerState.currentInventory = new Set();
+  trackerState.heartsHeld = 0;
   trackerState.currentCompletedChecks = new Set();
 };
 
