@@ -42,6 +42,7 @@ vec2 ownLight(vec2 area, vec4 here) {
   vec2 cell = floor(area);
   vec2 side = sign(fract(area) - 0.5);
   vec2 inside = clamp(area, cell + 0.25, cell + 0.75);
+  if (isApart(here, cell + side)) return inside;
   return vec2(
     isApart(here, cell + vec2(side.x, 0.0)) ? inside.x : area.x,
     isApart(here, cell + vec2(0.0, side.y)) ? inside.y : area.y

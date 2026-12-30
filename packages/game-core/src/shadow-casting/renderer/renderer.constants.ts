@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind constants */
+import type { GlPass } from '../gl-passes';
 import type { FrameLayers, FrameMask, LightFrame, ShadowQuality, SunLight } from './renderer.type';
 
 const LIGHT_SCALE: Readonly<Record<ShadowQuality, number>> = { high: 2, low: 1 };
@@ -35,10 +36,11 @@ const DEGREES = Math.PI / 180;
 const STILL_FRAME: Pick<LightFrame, 'lights' | 'glows' | 'weather' | 'clock'> = {
   lights: [], glows: [], weather: { area: -1, isRaining: false, isMisty: false, isUndimmed: false }, clock: { hour: 12, night: 0 },
 };
+const NO_PASS: GlPass = { run: () => undefined, dispose: () => undefined };
 const UNIT_BOX = [0, 0, 1, 1] as const;
 
 export {
   CASTS_PER_BODY, CAST_DROP, CAST_LIMIT, CAST_SCALE, CHANNELS, DARKEST_NIGHT, DEGREES, DUST_COUNT, FAINTEST_CAST, FLASH_SOFTNESS, FULL_DAY, LAMP_LIMIT, LIGHT_SCALE,
-  LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, NO_LAYERS, NO_MASK, ROOM_SKY, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, UNIT_BOX,
+  LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, NO_LAYERS, NO_MASK, NO_PASS, ROOM_SKY, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, UNIT_BOX,
   WAY_STEPS, WIDEST_CAST_TURN,
 };

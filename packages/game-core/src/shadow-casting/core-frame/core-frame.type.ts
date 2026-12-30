@@ -50,4 +50,4 @@ interface CoreLightFrame {
   hasLinkLight: boolean;
 }
 
-export type { CoreCast, CoreLightFrame, CoreRoom, HeaderReader, OriginalRoom };
+export type { CoreCast, CoreLightFrame, CoreRoom, HeaderReader };

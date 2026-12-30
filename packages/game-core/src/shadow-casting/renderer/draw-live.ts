@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { fitLayer } from '../gl-passes';
+import { fitFineLayer } from '../gl-passes';
 import { drawShades } from './draw-shades';
 import { fadeStep } from './fade-step';
 import { liveLights } from './live-lights';
@@ -21,7 +21,7 @@ const lightLists = ({ lights, channels }: LiveLights) => {
 const drawLive = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[]): void => {
   const { gl, layers, passes, quality } = renderer;
   const { width, height } = frame.view;
-  const target = layers.live = fitLayer(gl, layers.live, Math.round(width * LIVE_SCALE[quality]), Math.round(height * LIVE_SCALE[quality]), true);
+  const target = layers.live = fitFineLayer(gl, layers.live, Math.round(width * LIVE_SCALE[quality]), Math.round(height * LIVE_SCALE[quality]));
   for (const [at, part] of shown.entries()) {
     const picks = renderer.picks[at];
     if (!picks) continue;

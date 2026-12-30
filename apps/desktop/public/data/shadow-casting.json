@@ -9273,8 +9273,8 @@
     {
       "id": "lamp",
       "name": "Lamp of Link",
-      "color": "#ffbd6e",
-      "strength": 0.9,
+      "color": "#ffb05a",
+      "strength": 1.25,
       "reach": 92,
       "height": 16,
       "flicker": {
@@ -16084,7 +16084,9 @@
     "27": {
       "screenId": 27,
       "isFinished": true,
-      "placed": [],
+      "placed": [
+        { "id": "hedge-680-448", "object": "object-23", "x": 680, "y": 448, "isMirrored": false }
+      ],
       "ignored": [],
       "lamps": [],
       "levels": [
