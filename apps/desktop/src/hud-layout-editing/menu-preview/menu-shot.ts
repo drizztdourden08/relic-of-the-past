@@ -1,15 +1,17 @@
 /* @layer renderer-components @kind logic */
 import { withPalette } from '@rotp/hud';
 import type { HudLayout, HudMenuLayoutInput } from '@rotp/hud';
-import { MENU_ROOT, QUICK_ROOT } from './menu-preview.constants';
+import { FILES_ROOT, MENU_ROOT, QUICK_ROOT } from './menu-preview.constants';
+import { shootFiles } from './shoot-files';
 import { shootMenu } from './shoot-menu';
 import { shootQuick } from './shoot-quick';
 import { failedScreen, inTheDraft, menuChain, unplacedScreen } from './trouble';
 import type { MenuLook, MenuShot } from './menu-preview.type';
 import type { MenuTrouble } from './trouble';
 
-const shotOf = ({ menu, quick }: HudLayout, key: string, input: HudMenuLayoutInput): MenuShot | null => {
+const shotOf = ({ menu, quick, files }: HudLayout, key: string, input: HudMenuLayoutInput): MenuShot | null => {
   if (menu && key.startsWith(MENU_ROOT)) return shootMenu(menu, key, input);
+  if (files && key.startsWith(FILES_ROOT)) return shootFiles(files, key, input);
   return quick && key.startsWith(QUICK_ROOT) ? shootQuick(quick, input) : null;
 };
 

@@ -12,8 +12,9 @@
 //   kJaGfx_Intro       the intro's background sheets and its tilemap (asset 99). The Japanese file select
 //                      layout reads the same sheets itself.
 //   kJaGfx_Copyright   the tile patch on sprite sheet 8 that draws the Japanese copyright line.
-//   kJaGfx_Hud         never set: the two HUD sprite sheets (105, 106) carry the pause words, which a
+//   kJaGfx_Hud         no option: the two HUD sprite sheets (105, 106) carry the pause words, which a
 //                      Japanese set draws with the pack (HudPackDrawn) and no other set does.
+// Bit 21 is the host's file select (kFileSelectHost_Gate, file_select_host.h).
 // The bits sit at 19 to 23, below kFeatures2_HandAuthoredFloor, above the language graphics bits 14 to 18
 // (kLangGfx_*, language_screens.h). gen-bundle-flags.mjs refuses to allocate a generated word-2 bit at 14
 // or above, so the generated bug-fix flags never reach either set.
@@ -21,9 +22,9 @@
 #include "src/types.h"
 
 enum {
+  kJaGfx_Hud = 1,  // no bit of the word: the name of the two HUD sheets
   kJaGfx_Title = 1u << 19,
   kJaGfx_Intro = 1u << 20,
-  kJaGfx_Hud = 1u << 21,
   kJaGfx_Copyright = 1u << 22,
   kJaGfx_FileSelect = 1u << 23,
 };

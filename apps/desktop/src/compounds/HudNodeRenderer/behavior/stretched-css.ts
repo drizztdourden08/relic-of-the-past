@@ -1,6 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import { HUD_ART, resolveValue } from '@rotp/hud';
 import type { HudStretched } from '@rotp/hud';
+import { isGameArt } from '@app/hud/game-art';
 import { pictureUrl } from '@app/hud/picture-url';
 import { NO_EDGES } from './stretched-css.constants';
 import type { StretchedCss } from './stretched-css.type';
@@ -18,6 +19,7 @@ const stretchedCss = (picture: HudStretched, scope: StyleScope, unit: number): S
     drawn: {
       borderStyle: 'solid', borderColor: 'transparent', borderWidth: widths, boxSizing: 'border-box',
       borderImage: `${image} ${slices} fill / ${widths} ${tail}`,
+      ...(isGameArt(file) ? { imageRendering: 'pixelated' } : {}),
     },
     mask: { WebkitMaskBoxImage: `${image} ${slices} fill / ${widths} ${tail}` },
   };

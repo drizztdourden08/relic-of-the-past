@@ -5,6 +5,7 @@ const lifecycleState: LifecycleState = {
   pendingLinkSprite: null,
   pendingLanguageScreens: [],
   pendingJapaneseGraphics: [],
+  pendingJapaneseLayout: { set: [], english: [] },
   activeAutoSaveConfig: null,
   appPauseUnsub: null,
 };

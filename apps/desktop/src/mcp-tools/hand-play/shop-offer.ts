@@ -2,7 +2,7 @@
 import { readLiveSprites } from '@rotp/game-core';
 import type { DevCore, Point } from '@rotp/game-core';
 import type { CheckRecord } from '@rotp/game-data';
-import { ALL_SHOP_SLOT_LOCATIONS, itemKeyName, priceLabelOf } from '@rotp/randomizer';
+import { ALL_SHOP_SLOT_LOCATIONS, itemKeyName, priceLabelOf, seenItemAt } from '@rotp/randomizer';
 import type { Placement } from '@rotp/randomizer';
 import type { ShopOffer } from './check-sale.type';
 import { SEAM_SPRITES } from './shop-offer.constants';
@@ -21,7 +21,7 @@ const goodsOf = (check: CheckRecord, placement: Placement | null, sold: number):
   const rupees = priceLabelOf({ currency: 'rupees', amount: check.price ?? 0 });
   if (rows.length === 0) return { steps: 0, item: vanilla === undefined ? null : itemKeyName(vanilla), price: rupees };
   const row = rows.find(({ depthIndex }) => depthIndex === sold);
-  const item = row && placement?.locations[row.key];
+  const item = row && placement ? seenItemAt(row.key, placement) : undefined;
   if (!row || item === undefined) return { steps: rows.length, item: null, price: null };
   const price = placement?.shopPrices[row.key];
   return { steps: rows.length, item: itemKeyName(item), price: price ? priceLabelOf(price) : rupees };

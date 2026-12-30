@@ -25,6 +25,8 @@ enum {
   // A room index in the range the loader reads as "a doorway, use the remembered record",
   // past the rooms that shift the arrival row and clear of the rooms with their own music.
   kDoorwayRoom = 0x140,
+  kSavedRooms = 0x128,
+  kHomeRoom = 0x104,
   kFirstSpecialRoom = 0x180,
 };
 
@@ -59,6 +61,8 @@ static int LoadArea(int screen) {
   int area = AreaHead(screen);
   uint16 bx = kOverworld_OffsetBaseX[area & 0x3f], by = kOverworld_OffsetBaseY[area & 0x3f];
   DevTeleport_LeaveRoom();
+  uint16 left_room = dungeon_room_index;
+  uint8 first_area = save_ow_event_info[0];
   savegame_is_darkworld = area & 0x40;
   DevTeleport_ApplyWorld();
   overworld_area_index_exit = overworld_screen_index_exit = (uint16)area;
@@ -82,6 +86,10 @@ static int LoadArea(int screen) {
   submodule_index = 0;
   subsubmodule_index = 0;
   int code = DevTeleport_RunUntilPlay(kLoadCap);
+  // The game goes on noting the quarters Link sees under the room he left. The word of kDoorwayRoom
+  // would lie past the rooms, on the event byte of the first area.
+  dungeon_room_index = left_room < kSavedRooms ? left_room : kHomeRoom;
+  save_ow_event_info[0] = first_area;
   if (code == kDevTp_Ok) ApplyAreaMusic();
   return code;
 }

@@ -2,6 +2,7 @@
 import type { CSSProperties } from 'react';
 import { HUD_ART, resolveValue } from '@rotp/hud';
 import type { HudTexture } from '@rotp/hud';
+import { isGameArt } from '@app/hud/game-art';
 import { pictureUrl } from '@app/hud/picture-url';
 import type { StyleScope } from './hud-node-style.type';
 
@@ -11,6 +12,7 @@ const textureCss = (texture: HudTexture, scope: StyleScope, unit: number): CSSPr
   const size = resolveValue(zoom, scope) * unit;
   return {
     backgroundImage: `url("${pictureUrl(file, '')}")`,
+    ...(isGameArt(file) ? { imageRendering: 'pixelated' } : {}),
     backgroundSize: `${w * size}px ${h * size}px`,
     opacity: resolveValue(opacity, scope),
     mixBlendMode: blend,
