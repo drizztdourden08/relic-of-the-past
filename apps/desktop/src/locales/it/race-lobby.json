@@ -33,6 +33,7 @@
   "visibility.all": "Check e posizione",
   "visibility.finished": "Chi ha finito",
   "visibility.end": "Niente fino alla fine",
+  "visibility.hidden-note": "Il controllo tramite ripetizione prova allora di meno: la lobby trasmette solo l'ultima impronta di ogni partita.",
   "countdown.label": "Conto alla rovescia",
   "countdown.seconds": "{seconds} secondi",
   "late.label": "Si può entrare in ritardo",

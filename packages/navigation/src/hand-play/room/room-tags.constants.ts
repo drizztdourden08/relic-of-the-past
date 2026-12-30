@@ -8,7 +8,7 @@ const KILL_AREAS: readonly string[] = [
 const KILL_DOOR_TAG = 0x01;
 const BLOCK_DOOR_TAG = 0x0b;
 const KILL_CHEST_TAG = 0x29;
-const ROOM_AREA = 9;
+const LAST_BLOCK_DOOR_TAG = 0x13;
 
 const TORCH_DOOR_TAG = 0x33;
 const FRAMES_A_SECOND = 60;
@@ -17,6 +17,7 @@ const TOGGLE_SWITCH_DOOR = 0x17;
 const SWITCH_CHEST = 0x27;
 
 const DOOR_TAGS: Readonly<Record<number, string>> = {
+  0x14: 'pulling the lever, or pushing the movable block',
   0x15: 'taking the prize of this room',
   0x20: 'the switch that blows up the wall',
   0x26: 'defeating every enemy of the room, which frees the block',
@@ -40,6 +41,6 @@ const CURTAIN_OPENER = 'a sword swing';
 
 export {
   BLOCK_DOOR_TAG, CHEST_TAGS, CURTAIN_OPENER, DOOR_OPENERS, DOOR_TAGS, FRAMES_A_SECOND, FROM_BEYOND, HOLD_NOTE, HOLD_SWITCH_DOOR, KILL_AREAS,
-  KILL_CHEST_TAG, KILL_DOOR_TAG, LOCKS, NO_SWITCH, ROOM_AREA, SWITCH_CHEST, TOGGLE_SWITCH_DOOR,
+  KILL_CHEST_TAG, KILL_DOOR_TAG, LAST_BLOCK_DOOR_TAG, LOCKS, NO_SWITCH, SWITCH_CHEST, TOGGLE_SWITCH_DOOR,
   TORCH_DOOR_TAG,
 };

@@ -8,6 +8,8 @@ type SlotAssignment =
   | { kind: 'none' }
   | { kind: 'sword' }
   | { kind: 'action' }
+  | { kind: 'cancel' }
+  | { kind: 'map' }
   | { kind: 'item'; hudItem: number };
 
 interface CoreBindings {

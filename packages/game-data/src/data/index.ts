@@ -50,6 +50,7 @@ export {
   dungeonItemReceiveIdOf, isDungeonItemReceiveId,
 } from './dungeon-item-receive-id';
 export { BIG_SKELETON_KEY, KEY_RING_OF_DUNGEON, SKELETON_KEY, UNIVERSAL_KEY } from './key-bundles';
+export { triforcePieceReceiveIdOfName } from './triforce-piece';
 export { dungeonItemReceiveIdOfName, dungeonItemReceiveIdOfRecord } from './dungeon-item-target';
 export { registerRecord, replaceRecord, unregisterRecord } from './session-records';
 export {
@@ -81,6 +82,8 @@ export type { GlyphSpan, PictureGlyphSprite } from './sprite-manifest/picture-gl
 export { directionOf, isReachable, toScreenIdOf, toScreenIdOrNone } from './connections/derive';
 export { pairLinksScreens } from './connections/pair-join';
 export { pendingPartnerId, pendingPartnerScreenId } from './connections/pending-partner';
+export { POT_SECRET, potRooms } from './pots';
+export type { PotRecord, PotRoom } from './pots';
 export {
   DUNGEON_MAP_KEYS, MAP_FLOOR_ROOMS, MAP_SCREEN_CELLS, dungeonMapKeyOf, loadDungeonMap, loadInteriorMaps,
   loadWorldMap, mapSignAt, worldMapKeyOf,

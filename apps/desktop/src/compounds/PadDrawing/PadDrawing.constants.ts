@@ -1,7 +1,11 @@
 /* @layer renderer-components @kind constants */
-import type { PadPart, PadSpot } from '@app/input/pad-art';
+import type { PadLook, PadPart, PadSpot } from '@app/input/pad-art';
 
 const HALO_ROOM = 3.5;
+
+const DRAWN_SHARE: Readonly<Partial<Record<PadLook, Partial<Record<PadPart['anchor'], number>>>>> = {
+  gamecube: { 'face.west': 0.7 },
+};
 
 const STICK_MARKS: Readonly<Partial<Record<PadPart['anchor'], string>>> = { 'stick.left': 'L', 'stick.right': 'R' };
 
@@ -24,5 +28,5 @@ const EXTRA_ROW = { perRow: 4, centre: 200, top: 222, height: 18, gap: 6, letter
 const EXTRA_HALF_HEIGHT = EXTRA_ROW.height / 2;
 
 export {
-  CAP_RATIO, C_STICK, EXTRA_HALF_HEIGHT, EXTRA_ROW,HALO_ROOM, ICON_BOX, ICON_SPOT, IDLE_CROSS, STICK_MARKS, WELL_GAP,
+  CAP_RATIO, C_STICK, DRAWN_SHARE, EXTRA_HALF_HEIGHT, EXTRA_ROW, HALO_ROOM, ICON_BOX, ICON_SPOT, IDLE_CROSS, STICK_MARKS, WELL_GAP,
 };

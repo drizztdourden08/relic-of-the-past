@@ -1887,6 +1887,12 @@ Unlike the capacity and pond pair this one is not symmetric: a price cannot make
 
 `PotionPriceSelection.prices` is the price rows as the panel holds them: a patch over the catalog baselines. In `ReconciledPotionPrice`, `prices` is the rows the seed is built from, `notes` has one sentence per content taken away, `blockedContents` is what the roll must refuse, and `blockedKeys` lets the panel grey exactly those rows.
 
+## packages/randomizer/src/world/pots/
+
+- The seed carries only the rules and a number. `potFindsOf` draws the finds of each room from them, so the app, a room of Archipelago and the path to a check always see the same pots, and a room's draw does not depend on any other room.
+- A key or a floor switch moves only inside its group: the pots Link walks to from the old one and back again with no item, with the crystal pegs both ways up. So every rule of the logic stays as it is. Pots with a hole under them never change.
+- An empty pot counts as a place too. The game's own list leaves empty pots out, so the table handed to the core names every pot of a changed room.
+
 ## packages/randomizer/src/world/progressive/progression-tiers.constants.ts
 
 What a copy of a family's pool item hands over, by rung. Ported from Archipelago `worlds/alttp/Items.py` `progression_mapping`, inverted: collecting the Nth copy of a progressive base item grants the Nth concrete tier. The rungs are the families' own, so nothing is written twice. The alternate bow row rides the same ladder as the main one, as the source map has it. The mail family is absent on purpose: its tiers are classed useful, so the source never expands a mail pickup and no rule reads a mail rung.

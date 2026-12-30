@@ -5,7 +5,8 @@
 //
 // Nothing here writes the game's memory. Off, no hook does more than test one flag, and the frame is the
 // same byte for byte. On, the picture differs in one thing, and only when the host asks for it: the small
-// oval shadows of the game are left out, because the characters cast shadows in their own shape then.
+// oval shadows of the game are left out, because the characters cast shadows in their own shape then, and
+// with them the shadows painted into the pictures (light_unpaint.h).
 #ifndef GAME_HOOKS_LIGHT_SCENE_H
 #define GAME_HOOKS_LIGHT_SCENE_H
 
@@ -16,6 +17,8 @@ struct Ppu;
 enum {
   kLightScene_Record = 1,
   kLightScene_HideOvals = 2,
+  // Names the room Link is in, too. Without it a room is reported as no place at all.
+  kLightScene_Rooms = 4,
 };
 
 enum {

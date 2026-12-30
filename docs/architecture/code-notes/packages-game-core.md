@@ -878,6 +878,7 @@ token measures by its slot.
 
 - The armed state of every gate a randomizer session opens and closes, one record instead of a dozen module level booleans. `SessionGate` names each gate the way its setter is spelled.
 - They share one contract: the host arms a gate when it has something for the core to apply (a table with entries, a profile, a plan, a live session) and disarms it when that goes away, then pushes features word 3 again so the bit latches into WRAM.
+- The bit reaches the core one frame after the host asked for it, and a session arms its item tables in the same tick. So an item table of the core works in one of two ways. It records what it is given and checks the item at the pick-up (chests, drops, standing items, givers, shops). Or it checks the item when it is armed, and then asks `GameHook_ForeignSentinelRequested` beside `GameHook_IsVirtualGrantId` (fairy ponds, minigames). With the second question alone, the item of another player is refused and the whole table stays empty.
 - Nothing here decides what a gate means. packages/game-core/src/live-settings-flags maps each one to its features.h bit and strips every one of them under Vanilla Safe.
 - Kept out of packages/game-core/src/live-settings-flags because each gate arrived there as its own `let` plus its own setter, and twelve copies of the same two lines pushed that file past its size policy.
 
@@ -922,6 +923,14 @@ The renderer holds up to two places, each with its own maps and baked light. Dur
 A pale surface keeps the drawing on it. Its light is held back by the brightest pixel around it, not by its own, so neighbors get the same gain and keep their difference; bloom and shafts only fill what is left to white. A cast shadow fades over the last 40 pixels before a border of the area, because the shadow of a thing beyond it is not known there. `strength` of the project mixes the whole light with the plain picture; it is the one number for all of it.
 
 A scroll to an area without light keeps the old one in the picture, so its light may fade there. A loaded state, a step indoors or a change of world is another picture at once, and the light ends with it (`is-cut.ts`).
+
+## packages/game-core/src/shadow-casting/room-scene/
+
+Builds the height scene of a room without any hand work. A tile is judged by its picture (`attributes_for_tile`), never by the collision of its place: the game sets some places apart from their picture, such as a wall that can be bombed or a floor that is not there, and a light that followed the collision would point them out. `groundKinds` makes this a rule: two places with the same picture get the same kind of ground, whatever their tile numbers say. Ground that shows only black, such as a pit or a floor that is still hidden, has no height of its own. Two floors that touch without a wall between them get one height, unless the border is as narrow as a stair, so the light draws no edge where the picture has none. The tile of the upper floor counts where it has a pixel, else the one of the lower floor, which lies 18 px deeper. Walls rise over three tiles from the floor to the roof, and the roof takes no light. A small solid group in the room is a thing, 11 px high.
+
+`FLAMES` lists the tile numbers of a burning torch, a brazier and the two wall lamps. They are the same in every tile set, because they lie in the animated part of the characters. An unlit torch has other numbers, so lighting it or letting it burn down changes the tiles, and the scene is built again with the known heights. A room without a flame and without the lamp's cone is not built and not drawn.
+
+In a room with the lamp's cone the picture is never brighter than the game's own: the warm tint only takes blue and green away.
 
 ## packages/game-core/src/simulation/types/room-section.type.ts
 

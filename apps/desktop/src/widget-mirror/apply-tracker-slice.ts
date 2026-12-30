@@ -6,11 +6,12 @@ import { useLeftOpenStore } from '@app/stores/left-open-store';
 import { mirroredReports } from './mirrored-reports';
 import type { TrackerSlice } from './widget-mirror.type';
 
-const applyTrackerSlice = ({ items, completed, eventsOn, eventsOff, reported, leftOpen, bottleMarks }: TrackerSlice): void => {
+const applyTrackerSlice = ({ items, completed, eventsOn, eventsOff, reported, leftOpen, bottleMarks, hearts }: TrackerSlice): void => {
   mirroredReports.keys = new Set(reported);
   useLeftOpenStore.getState().setCheckIds(leftOpen);
   useBottleMarksStore.getState().setMarks(bottleMarks);
   trackerState.currentInventory = new Set(items);
+  trackerState.heartsHeld = hearts;
   trackerState.currentCompletedChecks = new Set(completed);
   trackerState.currentEventStatus = new Map([
     ...eventsOn.map((id) => [id, true] as const),

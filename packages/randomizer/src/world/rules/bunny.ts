@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { ITEM } from '../item-ids';
 import { BUNNY_ACCESSIBLE_LOCATIONS } from './tables/bunny-lists';
+import { revivalRuleOf } from './tables/tricks';
 import { REGION } from '../region-ids.constants';
 import { bunnyImpassableRegionIds } from '../world-from-records';
 import {
@@ -37,8 +38,11 @@ const mixedRegionRule = (world: World, region: Region): Rule => {
   return anyOf(...options);
 };
 
-const bunnyRegionRule = (world: World, region: Region): Rule =>
-  (region.isLightWorld ? mixedRegionRule(world, region) : suppressionItem);
+const bunnyRegionRule = (world: World, region: Region): Rule => {
+  const asLink = region.isLightWorld ? mixedRegionRule(world, region) : suppressionItem;
+  const revived = revivalRuleOf(world, region.id);
+  return revived === undefined ? asLink : anyOf(asLink, revived);
+};
 
 const addRule = (map: Map<string, Rule>, name: string, rule: Rule): void => {
   const existing = map.get(name);

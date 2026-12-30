@@ -2,8 +2,8 @@
 # Light and shadows
 
 > [!NOTE]
-> The whole Light World is finished, with the grove of the sword, the place under the bridge and the river of the Zoras. The Dark World, houses,
-> caves and dungeons look as they always did, with the setting on or off.
+> The whole Light World is finished, with the grove of the sword, the place under the bridge and the river of the Zoras. The Dark World outside
+> looks as it always did. Rooms have a first version, see **In rooms** below.
 
 The setting **Light and shadows** (Graphics, Enhancements) puts light on the picture of the game. The art stays the original: every pixel comes from your
 own game, and the light lies over it.
@@ -13,6 +13,7 @@ own game, and the light lies over it.
 - The sun casts long shadows. They start sharp at the foot of a tree or a wall and get softer with the distance.
 - A roof has a bright side and a dark side, a tree is round, and corners are darker.
 - Link, people, enemies and the other players of a shared game cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
+- The shadows drawn into the original pictures go too: under trees and fences, beside houses, on the ground behind a cliff. With the light off they are back.
 - Windows glow, lamps light the ground in front of the door, water sparkles.
 - The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
@@ -25,6 +26,15 @@ In the mist of the Lost Woods the light holds back, so that enemies stay easy to
 
 It is off by default and always off with Vanilla Safe. When the computer cannot keep up, the picture lowers its own detail in three steps
 and then turns the light off. After a calm while it tries again. Stream pages show the picture without the light.
+
+### In rooms
+
+- Burning torches, braziers and wall lamps throw warm light. Walls stop it.
+- Link lights a torch or it burns down: the light comes and goes with it.
+- People and enemies near a flame cast a shadow away from it.
+- In a dark room the lamp gives its cone a warm color. The room stays as dark as the game makes it, and the light never points out something
+  the game hides.
+- A room without a flame looks as it always did.
 
 ## The Light Studio
 

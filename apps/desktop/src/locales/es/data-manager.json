@@ -45,7 +45,7 @@
   "msu-manager.new-msu-pack": "Nuevo pack MSU",
   "msu-manager.packs": "Packs MSU",
   "msu-manager.select-pack": "Selecciona un pack de música para editar sus ranuras, capas y sonidos",
-  "option-tabs.capacity": "Mejoras de capacidad",
+  "option-tabs.capacity": "Capacidad",
   "option-tabs.dungeon": "Mazmorra",
   "option-tabs.goal": "Objetivo",
   "option-tabs.items": "Objetos",
@@ -496,5 +496,6 @@
   "settings-sections.label.grove-games": "Juegos en el claro",
   "option-tabs.presets": "Ajustes guardados",
   "option-tabs.preset-start": "Los valores iniciales de esta parte.",
-  "option-tabs.tricks": "Trucos"
+  "option-tabs.tricks": "Trucos",
+  "option-tabs.enemies": "Enemigos"
 }

@@ -60,7 +60,7 @@
   "fake-flippers.name": "Nep-zwemvliezen",
   "fake-flippers.how": "Ga naast de schermrand het diepe water in en zwem over de rand voor de plons voorbij is.",
   "fairy-water.name": "Fee boven water",
-  "fairy-water.how": "Laat een fee je in diep water tot leven wekken en zwem verder zonder de zwemvliezen.",
+  "fairy-water.how": "Spring met je laatste hart in diep water, net als je bom afgaat. De fee uit je fles wekt je zwemmend, zonder de zwemvliezen.",
   "spinspeed.name": "Draaisnelheid",
   "spinspeed.how": "Druk op A in het frame waarin je het geladen zwaard loslaat en raak een trap aan om de sprintsnelheid te houden.",
   "ow-boots-clip.name": "Laarzenclip in de klif",
@@ -152,5 +152,7 @@
   "statue-mirror.name": "Aan lucht trekken",
   "statue-mirror.how": "Gebruik de spiegel naast een standbeeld waaraan je kunt trekken. Daarna trekt Link aan niets.",
   "houlihan.name": "Verborgen rupeekamer",
-  "houlihan.how": "Val in een gat vanaf een plek die het spel niet kent en kom in de verborgen kamer."
+  "houlihan.how": "Val in een gat vanaf een plek die het spel niet kent en kom in de verborgen kamer.",
+  "surf-state.name": "Link zonder parel",
+  "surf-state.how": "Zwem als konijn in het duistere meer en verlies daar je laatste hart. De fee uit je fles wekt je als Link. Het eindigt als je een grot of paleis verlaat."
 }

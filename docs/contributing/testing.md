@@ -85,7 +85,7 @@ retro_arrow_cost_wood retro_bow shop_item_slots shop_price_bottle shop_price_mod
 shop_shuffle_mode shop_slot_depth small_key_shuffle
 ```
 
-Three more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`), and the rows of the setting blocks: every key that starts with `start_`, `gear_`, `bushes_`, `dungeon_keys_`, `universal_keys_`, `elsewhere_`, `enemy_health_`, `enemy_damage_`, `drops_`, `thieves_`, `medallions_`, `boss_items_`, `sellers_`, `tricks_`, `include_npc_`, `include_world_`, `key_drop_`, `dungeon_prize_` or `flute_dig_` (`world/setting-blocks/`). Every option of the app works in an online seed. With `hints` on or full the slot data also holds `telepathic_hints`, the 21 hint lines the world wrote after the fill (`integrations/archipelago/README.md` lists the fields); the app reads them into the placement (`parseTelepathicHints`, `onlineHintsOf`), and a slot without the key keeps the game's own text.
+Three more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`), and the rows of the setting blocks: every key that starts with `start_`, `gear_`, `entrances_`, `bushes_`, `pots_`, `dungeon_keys_`, `universal_keys_`, `elsewhere_`, `goal_`, `enemy_health_`, `enemy_damage_`, `drops_`, `thieves_`, `medallions_`, `boss_items_`, `sellers_`, `tricks_`, `include_npc_`, `include_world_`, `key_drop_`, `dungeon_prize_` or `flute_dig_` (`world/setting-blocks/`). Every option of the app works in an online seed. With `hints` on or full the slot data also holds `telepathic_hints`, the 21 hint lines the world wrote after the fill (`integrations/archipelago/README.md` lists the fields); the app reads them into the placement (`parseTelepathicHints`, `onlineHintsOf`), and a slot without the key keeps the game's own text.
 
 A randomizer change works the same in a local seed, in an Archipelago room and in an Archipelia room. An option that draws something from the seed (`flute_dig_spot`, the minigame blocks) sends only its own value and the `seed`. The app draws the result from those two on both sides, through `seedTwistsOf` (`packages/randomizer/src/world/seed-twists/`).
 
@@ -294,7 +294,7 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 | `rotp_stand_at_exit` | `id`, `screen`, `place` | `method` (`walked` `placed` `missed`), `walk`, `facing`, `exit`, `end`, `transitionStarted`, `wentThrough`, `to`, `note` |
 | `rotp_go_through_exit` | `id`, `screen`, `direction`, `frames` | `from`, `to`, `expected`, `frames`, `transitions`, `reason`, `matched`, `exitState` |
 | `rotp_walk_to` | `x`, `y`, `floor`, `place` | `target`, `method`, `arrived`, `walk` (`reason`, `frames`, `end`, `floor`, `distance`, `by`, `aim`) |
-| `rotp_fly` | `landing` | `from`, `to`, `frames`, `selected` |
+| `rotp_fly` | `landing`, `world` | `from`, `to`, `frames`, `selected`, `world` |
 | `rotp_list_items` | none | `drops`, `checks`, `chests`, `playNote` |
 | `rotp_list_seed_checks` | `show`, `area` | `counts`, `areas` (each with `opened`, `total`, `checks`) |
 | `rotp_list_sprites` | none | `sprites`, `boss`, `asleep`, `playNote` |
@@ -352,7 +352,9 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 `rotp_fly` with a `landing` from 1 to 8 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia. With the map open already it goes on from there. `selected` is the number it flew to.
 
-It is refused with the reason indoors, in the dark world, in a special area, without the flute or with one that has not woken the bird, as a bunny, with something in hand, and while a text or a scene holds Link. While the map is open, `state.birdMap.selected` is the number under the cursor.
+In a seed with the option Flying, `world` picks `light` or `dark`, and the same numbers stand for the same spots of the Dark World. Without `world` it is the one Link is in. On the game's own map L, R and Select turn to the other world, and the arrows go on into it after the last number.
+
+It is refused with the reason indoors, in the dark world without that option, for a place the seed does not offer, in a special area, without the flute or with one that has not woken the bird, as a bunny, with something in hand, and while a text or a scene holds Link. While the map is open, `state.birdMap.selected` is the number under the cursor.
 
 ### The checks of the seed
 

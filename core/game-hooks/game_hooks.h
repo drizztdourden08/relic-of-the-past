@@ -616,6 +616,9 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 #include "teller_visits.h"
 #include "open_start.h"
 #include "bush_secrets.h"
+#include "moved_entrances.h"
+#include "pot_secrets.h"
+#include "tower_door.h"
 #include "enemies/enemy_numbers.h"
 #include "enemies/enemy_drops.h"
 #include "enemies/thieves.h"
@@ -1057,8 +1060,12 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 #include "open_world.h"
 #include "area_graphics.h"
 #include "original_quirks.h"
+#include "palace_way_out.h"
 
 // ─── The two games in the clearing of the flute boy (grove/) ───
 #include "grove/grove.h"
+
+// ─── The bird in both worlds, as a seed wants it (flight/) ───
+#include "flight/flight.h"
 
 #endif // GAME_HOOKS_H

@@ -16,6 +16,7 @@ int WasmDevRoomSecrets(void) {
   if (!player_is_indoors) return (int)(uintptr_t)g_secrets;
   const uint8 *from = GbaAlttp_GetRoomSecrets(dungeon_room_index);
   if (!from) from = kDungeonSecrets + WORD(kDungeonSecrets[dungeon_room_index * 2]);
+  from = GameHook_RoomSecrets(dungeon_room_index, from);
   uint8 count = 0;
   for (; count < kSecretCap && WORD(from[0]) != 0xffff; from += kSecretBytes)
     memcpy(g_secrets + 1 + count++ * kSecretBytes, from, kSecretBytes);

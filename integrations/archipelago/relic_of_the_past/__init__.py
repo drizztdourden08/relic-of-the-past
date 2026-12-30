@@ -9,7 +9,7 @@ readings and seed values the rules read) arrives in the player file under
 from BaseClasses import Item
 from worlds.AutoWorld import WebWorld, World
 
-from .data import GAME, GOAL_EVENT, REGIONS, WORLD_VERSION
+from .data import GAME, REGIONS, WORLD_VERSION
 from .dungeon_fill import prefill
 from .hints import telepathic_hints
 from .items import ITEM_NAME_TO_ID, KEY_BY_NAME, RotpItem, make_event_item, make_item, name_of_item
@@ -86,16 +86,19 @@ class RotpWorld(World):
 
     def set_rules(self) -> None:
         compiler = RuleCompiler(self, self.model, self.primitives)
+        # A few rules depend on what lies behind a moved entrance: the player file brings those along.
+        changed = self.model["rules"]
         for exit_row in REGIONS["exits"]:
-            rule = compiler.compile(exit_row["rule"])
+            rule = compiler.compile(changed["exits"].get(exit_row["name"], exit_row["rule"]))
             compiler.exit_rules[exit_row["name"]] = rule
             self.get_entrance(exit_row["name"]).access_rule = rule
         for key, location in self.locations_by_key.items():
-            location.access_rule = compiler.compile(LOCATION_BY_KEY[key]["rule"])
+            location.access_rule = compiler.compile(changed["locations"].get(key, LOCATION_BY_KEY[key]["rule"]))
             location.item_rule = self._item_rule(key)
         for event_row in REGIONS["events"]:
-            self.events_by_key[event_row["key"]].access_rule = compiler.compile(event_row["rule"])
-        goal = name_of_item(GOAL_EVENT)
+            if event_row["key"] in self.events_by_key:
+                self.events_by_key[event_row["key"]].access_rule = compiler.compile(changed["events"].get(event_row["key"], event_row["rule"]))
+        goal = name_of_item(self.model["goalEvent"])
         self.multiworld.completion_condition[self.player] = lambda state: state.has(goal, self.player)
 
     def _item_rule(self, key: str):

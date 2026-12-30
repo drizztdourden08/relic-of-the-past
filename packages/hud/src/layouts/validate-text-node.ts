@@ -62,9 +62,10 @@ const textValueAt = (raw: unknown, path: string, ctx: NodeContext): HudTextSpec[
   return validateValue(raw, path, ctx.issues, ctx.context);
 };
 
-const paintParts = ({ color, stroke, align, tracking }: TextPaintParts): TextPaintFragment => ({
+const paintParts = ({ color, stroke, underline, align, tracking }: TextPaintParts): TextPaintFragment => ({
   ...(color !== undefined ? { color } : {}),
   ...(stroke ? { stroke } : {}),
+  ...(underline ? { underline } : {}),
   ...(align ? { align } : {}),
   ...(tracking !== undefined ? { tracking } : {}),
 });
@@ -79,6 +80,7 @@ const textSpec = (value: Record<string, unknown>, path: string, ctx: NodeContext
   if (!face) return null;
   const color = paintAt(value.color, `${path}.color`, issues, { context });
   const stroke = widthColorAt(value.stroke, `${path}.stroke`, issues, context);
+  const underline = widthColorAt(value.underline, `${path}.underline`, issues, context);
   const align: 'start' | 'center' | 'end' | undefined = oneOf(value.align, ALIGN, `${path}.align`, issues);
   const tracking = numberAt(value.tracking, `${path}.tracking`, issues);
   return {
@@ -86,7 +88,7 @@ const textSpec = (value: Record<string, unknown>, path: string, ctx: NodeContext
     value: textValue,
     ...(format && Object.keys(format).length ? { format } : {}),
     face,
-    ...paintParts({ color, stroke, align, tracking }),
+    ...paintParts({ color, stroke, underline, align, tracking }),
     ...readFields<Pick<HudTextSpec, 'letterCase' | 'slant' | 'wrap' | 'lines'>>(value, TEXT_FIELDS, { path, ctx }),
   };
 };

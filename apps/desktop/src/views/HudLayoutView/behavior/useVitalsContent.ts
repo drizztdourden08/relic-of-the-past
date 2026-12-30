@@ -11,6 +11,7 @@ const useVitalsContent = (scale: number): VitalsContent => {
   const { data, config } = useHud(scale);
   const armor = useGameUIStore((s) => s.equipment.armor);
   const extraArmorPct = useExtraArmorPct();
+  const hasMagic = useGameUIStore((s) => s.magicKnown);
   const { heartMode, showMaxInYellow } = useHudSettingsStore();
   const { spritesBase } = config;
 
@@ -23,6 +24,7 @@ const useVitalsContent = (scale: number): VitalsContent => {
       extraArmorPct,
       magic: data.magicPower,
       halfMagic: data.halfMagic,
+      hasMagic,
       bombs: data.bombs,
       maxBombs: data.maxBombs,
       arrows: data.arrows,
@@ -37,7 +39,7 @@ const useVitalsContent = (scale: number): VitalsContent => {
     },
     hearts: Math.floor(data.healthCapacity / HEALTH_PER_HEART),
     spritesBase,
-  }), [armor, data, extraArmorPct, heartMode, showMaxInYellow, spritesBase]);
+  }), [armor, data, extraArmorPct, hasMagic, heartMode, showMaxInYellow, spritesBase]);
 };
 
 export { useVitalsContent };

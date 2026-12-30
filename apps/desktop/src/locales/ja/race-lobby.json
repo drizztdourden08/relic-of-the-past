@@ -33,6 +33,7 @@
   "visibility.all": "チェックと順位",
   "visibility.finished": "ゴールした人",
   "visibility.end": "最後まで見せない",
+  "visibility.hidden-note": "この場合、再生チェックで証明できることは少なくなります。ロビーは各プレイの最後の指紋データだけを伝えます。",
   "countdown.label": "カウントダウン",
   "countdown.seconds": "{seconds}秒",
   "late.label": "途中参加できる",

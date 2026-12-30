@@ -1,7 +1,10 @@
 /* @layer shared-game @kind constants */
 import { CANONICAL_SLOTS } from '../../world/shops/shop-slot-facts';
 import { MAX_SHOP_SLOT_DEPTH } from '../../world/shops/shop-slots';
+import { DEFAULT_STORY_GATES } from '../../world/story-gates/story-gates.constants';
+import type { Flying } from '../../world/flying';
 import type { ShopScope } from '../../world/shops/shop-scope.type';
+import type { StoryGateSetting } from '../../world/story-gates/story-gate.type';
 
 const WIDEST_SHOP_SCOPE: ShopScope = {
   mode: 'custom',
@@ -11,4 +14,11 @@ const WIDEST_SHOP_SCOPE: ShopScope = {
   seed: 'archipelago',
 };
 
-export { WIDEST_SHOP_SCOPE };
+const WIDEST_FLYING: Flying = {
+  bothWorlds: true, crossesOnceBeen: false, needsPearl: false, rabbitCalls: true,
+  light: { landings: [], onlyBeen: false }, dark: { landings: [], onlyBeen: false },
+};
+
+const WIDEST_STORY_GATES: StoryGateSetting = { ...DEFAULT_STORY_GATES, pedestal: 'lightWorldDungeons' };
+
+export { WIDEST_FLYING, WIDEST_SHOP_SCOPE, WIDEST_STORY_GATES };

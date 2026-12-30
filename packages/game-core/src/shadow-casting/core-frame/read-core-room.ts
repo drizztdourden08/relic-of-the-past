@@ -1,0 +1,22 @@
+/* @layer bridge-wasm @kind logic */
+import { ATTRIBUTE_BYTES, CGRAM_WORDS, ROOM_FLOORS, ROOM_LIGHT, SCREEN_TILES, VRAM_WORDS } from './core-frame.constants';
+import type { CoreRoom, HeaderReader } from './core-frame.type';
+
+const readCoreRoom = (heap: Uint8Array, at: HeaderReader): CoreRoom | null => {
+  const index = at('room'), light = at('roomLight');
+  if (index < 0) return null;
+  const words = (pointer: number, count: number): Uint16Array => new Uint16Array(heap.buffer, heap.byteOffset + pointer, count);
+  return {
+    index, facing: at('facing'),
+    isDark: (light & ROOM_LIGHT.isDark) !== 0, hasCone: (light & ROOM_LIGHT.hasCone) !== 0, hasTorches: (light & ROOM_LIGHT.hasTorches) !== 0,
+    tiles: () => ({
+      cols: SCREEN_TILES, rows: SCREEN_TILES, stride: SCREEN_TILES,
+      words: words(at('roomTiles'), SCREEN_TILES * SCREEN_TILES * ROOM_FLOORS),
+      vram: words(at('vram'), VRAM_WORDS), cgram: words(at('cgram'), CGRAM_WORDS),
+      attributes: heap.subarray(at('roomAttributes'), at('roomAttributes') + ATTRIBUTE_BYTES),
+      tileBase: at('groundTiles'), withoutShadows: null,
+    }),
+  };
+};
+
+export { readCoreRoom };

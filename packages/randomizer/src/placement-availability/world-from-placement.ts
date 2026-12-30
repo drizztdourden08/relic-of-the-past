@@ -43,10 +43,13 @@ const worldFromPlacement = (
     openStart: placement.openStart === true,
     ...(placement.startGear === undefined ? {} : { startGear: placement.startGear }),
     medallions: placement.medallions,
+    entrances: placement.entrances,
     tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     universalKeys: placement.universalKeys,
+    goal: placement.goal,
     enemyNumbers: placement.enemyNumbers,
+    flying: placement.flying,
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {

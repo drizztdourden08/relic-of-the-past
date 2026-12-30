@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "seed_goal.h"
 #include "start_items.h"
 #include "map_memory.h"
 #include "run_clock.h"
@@ -38,9 +39,12 @@ void GameHook_ModuleFrameEnd(void) {
   CutSoldierHelmet_FrameEnd();
   // A dungeon that asks for no medallion in this seed stands open (medallion_gates.c).
   MedallionGates_FrameEnd();
+  MovedEntrances_FrameEnd();
   // The items a seed lets a new file begin with (start_items.c).
   StartItems_FrameEnd();
   DungeonItem_FrameEnd();
+  // What wins the seed (seed_goal.c).
+  SeedGoal_FrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is
   // rasterised, so anything that needs to EDIT what the module produced belongs here and not at a
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its
@@ -53,6 +57,8 @@ void GameHook_ModuleFrameEnd(void) {
   // Retires the room's hand spawners once a hand is defeated; a no-op while its gate bit is clear.
   WallmasterGate_FrameEnd();
   FlyingTiles_FrameEnd();
+  // Where the player has been, for a seed whose bird only returns there (flight/flight_rules.c).
+  Flight_Remember();
 
   const uint8 mod = main_module_index;
   const uint8 sub = submodule_index;

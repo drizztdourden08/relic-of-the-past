@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Cyfry",
   "text-format-fields.label.pad": "dopełnienie",
   "text-stroke-fields.label.stroke": "Obrys",
+  "text-stroke-fields.label.underline": "Podkreślenie",
   "text-stroke-fields.label.width": "szerokość",
   "text-stroke-fields.label.colour": "kolor",
   "text-value-field.label.value": "wartość",

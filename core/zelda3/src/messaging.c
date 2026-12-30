@@ -798,7 +798,7 @@ void Death_Func15(bool count_as_death) {  // 89f50f
   if (player_is_indoors)
     Dungeon_FlagRoomData_Quadrants();
   AdjustLinkBunnyStatus();
-  if (sram_progress_indicator < 3) {
+  if (GameHook_QuitLeavesDarkWorld(sram_progress_indicator < 3)) {
     savegame_is_darkworld = 0;
     if (!link_item_moon_pearl)
       ForceNonbunnyStatus();
@@ -935,6 +935,7 @@ void GameOver_ResituateLink() {  // 89f742
 
 void Module0E_0A_FluteMenu() {  // 8ab730
   if (GameHook_HostBirdMap()) return;  // the choice is made on a map of the host (host_bird_map.c)
+  if (GameHook_FlightMap()) return;  // the choice of the other world's map (flight/flight_map.c)
   switch (overworld_map_state) {
   case 0:
     WorldMap_FadeOut();
@@ -997,7 +998,7 @@ void FluteMenu_HandleSelection() {  // 8ab78b
     sound_effect_2 = 32;
   }
   birdtravel_var1[0] = birdtravel_var1[0] & 7;
-  if (frame_counter & 0x10 && WorldMap_CalculateOamCoordinates(&pt)) {
+  if (frame_counter & 0x10 && GameHook_FlightShowsPlayer() && WorldMap_CalculateOamCoordinates(&pt)) {
     WorldMap_ShiftMarkerForWideView(&pt);
     WorldMap_AddSprite(16, 2, 0x3e, 0, pt.x - 4, pt.y - 4);
   }
@@ -1013,7 +1014,7 @@ void FluteMenu_HandleSelection() {  // 8ab78b
     bird_travel_y_hi[i] = kBirdTravel_y_hi[i];
     link_y_coord_spexit = kBirdTravel_y_hi[i] << 8 | kBirdTravel_y_lo[i];
 
-    if (WorldMap_CalculateOamCoordinates(&pt)) {
+    if (GameHook_FlightShowsNumber(i) && WorldMap_CalculateOamCoordinates(&pt)) {
       WorldMap_ShiftMarkerForWideView(&pt);
       WorldMap_AddSprite(i, 0, (i == birdtravel_var1[0]) ? 0x30 + (frame_counter & 6) : 0x32, kBirdTravel_tab1[i], pt.x, pt.y);
     }
@@ -1045,7 +1046,7 @@ void FluteMenu_LoadSelectedScreen() {  // 8ab8c5
   Overworld_LoadOverlays2();
   submodule_index--;
   sound_effect_2 = 16;
-  uint8 m = overworld_music[BYTE(overworld_screen_index)];
+  uint8 m = GameHook_FlightSong(overworld_music[BYTE(overworld_screen_index)]);
   sound_effect_ambient = m >> 4;
   music_control = ZeldaIsPlayingMusicTrack(m & 0xf) ? 0xf3 : m & 0xf;
 }
@@ -1061,6 +1062,7 @@ void Overworld_LoadOverlayAndMap() {  // 8ab948
 void FluteMenu_FadeInAndQuack() {  // 8ab964
   if (++INIDISP_copy == 15) {
     BirdTravel_Finish_Doit();
+    GameHook_FlightEnds();
   } else {
     Sprite_Main();
   }
@@ -1475,6 +1477,7 @@ out:
 }
 
 static bool WorldMap_CalculateOamCoordinates(Point16U *pt) {  // 8ac39f
+  GameHook_MapMarkSpot(&link_x_coord_spexit, &link_y_coord_spexit);
   if (overworld_map_flags == 0) {
     int j = -(link_y_coord_spexit >> 4) + M7Y_copy + (link_y_coord_spexit >> 3 & 1) - 0xc0;
     uint8 t0 = kOverworldMap_tab1[j];

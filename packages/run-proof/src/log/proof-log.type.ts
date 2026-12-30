@@ -1,4 +1,6 @@
 /* @layer shared-run @kind types */
+import type { SeenMarks } from '../marks/proof-mark.type';
+
 type CallArg = number | string | null;
 
 interface ProofCall {
@@ -23,7 +25,7 @@ interface ProofPart {
   startedAt: number | null;
   setupCalls: number;
   pauses: number[];
-  free: [slot: string, bits: number][];
+  own: Readonly<Record<string, unknown>>;
   calls: ProofCall[];
   runs: Uint32Array;
   checks: Uint32Array;
@@ -31,12 +33,13 @@ interface ProofPart {
 }
 
 interface ProofLog {
-  v: 1;
+  v: 2;
   race: string;
   app: string;
   core: string;
   assets: string;
   parts: ProofPart[];
+  seen: SeenMarks[];
 }
 
 type ProofLogHead = Pick<ProofLog, 'race' | 'app' | 'core' | 'assets'>;

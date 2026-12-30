@@ -1,0 +1,5 @@
+/* @layer renderer-components @kind style */
+.preset-bar__label {
+  flex: none;
+  white-space: nowrap;
+}

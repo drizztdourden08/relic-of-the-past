@@ -33,6 +33,7 @@
   "visibility.all": "Checks et place",
   "visibility.finished": "Qui a fini",
   "visibility.end": "Rien avant la fin",
+  "visibility.hidden-note": "La vérification par relecture prouve alors moins : le salon ne transmet que la dernière empreinte de chaque partie.",
   "countdown.label": "Compte à rebours",
   "countdown.seconds": "{seconds} secondes",
   "late.label": "Les retardataires peuvent entrer",
