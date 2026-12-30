@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { ShoreBox } from '../../land-end';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
@@ -24,6 +25,7 @@ interface WaterScene {
   shown: ShownWater;
   drawnBox: DrawnBox;
   goesOn: boolean;
+  shores: readonly ShoreBox[];
   left: number;
   top: number;
   time: number;
@@ -47,6 +49,13 @@ interface LiveWater {
 }
 
 type HeightStep = () => Uint8Array | null;
+type Shore = 'bank' | 'cliff' | 'post';
+
+interface LandColumn {
+  ownAt: (y: number) => number;
+  isWet: (y: number) => boolean;
+  isSolid: (y: number) => boolean;
+}
 
 interface PlaceTiles {
   words: Uint16Array;
@@ -68,4 +77,4 @@ interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
   nextHeights: HeightStep | null;
 }
 
-export type { CoreColors, HeightStep, KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook, WaterScene };
+export type { CoreColors, HeightStep, KnownPlace, LandColumn, LiveWater, PlaceNow, PlaceTiles, Shore, WaterLook, WaterScene };

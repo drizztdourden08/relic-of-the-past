@@ -32,4 +32,6 @@ const NAMELESS_GIVER_LINES: ReadonlySet<GiverTextKey> = new Set([
   'zoraGreets', 'merchantSoldOut', 'smithsWelcome', 'smithsAlone', 'smithsTogether', 'smithsAskAgain', 'bombShop', 'bombShopWithSuperBomb',
 ]);
 
-export { GIVER_LINES, NAMELESS_GIVER_LINES };
+const FREE_WORDS: Readonly<Partial<Record<GiverTextKey, GiverTextKey>>> = { zoraPrice: 'zoraFree', merchantOffers: 'merchantFree' };
+
+export { FREE_WORDS, GIVER_LINES, NAMELESS_GIVER_LINES };

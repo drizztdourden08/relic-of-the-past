@@ -19,7 +19,7 @@ const READ_CALLS: readonly string[] = [
   'WasmGetRoomCellLocks', 'WasmGetRoomChests', 'WasmGetRoomCollisionType', 'WasmGetRoomCollisionTypeForRoom', 'WasmGetRoomDoorBoundaryTiles',
   'WasmGetRoomDoorInfo', 'WasmGetRoomExitDoors', 'WasmGetRoomFlags', 'WasmGetRoomLayoutInfo', 'WasmGetRoomSpriteSpawns', 'WasmGetRoomStairInfo',
   'WasmGetRoomStairInfoFor', 'WasmGetRoomTagsFor', 'WasmGetRoomTravelDestinations', 'WasmGetRoomTravelDestinationsFor', 'WasmGetRoomWalkBoundaries',
-  'WasmGetRoomWalkBoundariesFor', 'WasmGetRunFrames', 'WasmGetRunSlot', 'WasmGetRunSlotHash', 'WasmGetShopDigitTile', 'WasmGetShopSlotSold',
+  'WasmGetRoomWalkBoundariesFor', 'WasmGetRunFrames', 'WasmGetRunSlot', 'WasmGetRunSlotHash', 'WasmGetScreenOfPlace', 'WasmGetShopDigitTile', 'WasmGetShopSlotSold',
   'WasmGetSpriteCombat', 'WasmGetStaircaseType', 'WasmGetStoryStatusByteCount', 'WasmGetStoryStatusBytes', 'WasmGetTellerByte', 'WasmGetTitleFrame',
   'WasmGetTitleHidden', 'WasmGetTitlePalette', 'WasmGetTitlePoly', 'WasmGetToggleFloorPositions', 'WasmGetTurboFactorPercent',
   'WasmGetUIOverlayMode', 'WasmGetViewportInfo', 'WasmGetVsync', 'WasmHdWeatherArm', 'WasmHdWeatherFrame', 'WasmHostBirdAsked', 'WasmHostGearOwned',
@@ -27,7 +27,7 @@ const READ_CALLS: readonly string[] = [
   'WasmLightSceneEntries', 'WasmLightSceneFrame', 'WasmLightSceneTiles', 'WasmLightTilesWithoutShadows', 'WasmMapLivePits', 'WasmMapMemory',
   'WasmMinigameItemsGiven', 'WasmMinigameResultsRead', 'WasmMovedDoorUsed', 'WasmOneHitCounts', 'WasmPathBird', 'WasmPathCameFrom', 'WasmPathCover', 'WasmPathForm',
   'WasmPathHud', 'WasmPathSave', 'WasmPathWalkField', 'WasmPathWalkGrid', 'WasmPondThrowsTaken', 'WasmProbeRoomPatch', 'WasmProbeSpriteReplace',
-  'WasmReadSharedProgress', 'WasmRenderBareFrame', 'WasmRenderCleanFrame', 'WasmRenderPieceFrame', 'WasmReplayGet', 'WasmSetLayerProbeRow',
+  'WasmReadSharedProgress', 'WasmRenderBareFrame', 'WasmRenderCleanFrame', 'WasmRenderOriginalFrame', 'WasmRenderPieceFrame', 'WasmReplayGet', 'WasmSetLayerProbeRow',
   'WasmSetPathView', 'WasmSharedDoorTwin', 'WasmSoundPreviewBank', 'WasmSoundPreviewBuffer', 'WasmSoundPreviewMaxFrames', 'WasmSoundPreviewRate',
   'WasmSoundPreviewReady', 'WasmStreamFrameInfo', 'WasmTellerSees', 'WasmTrapsWaiting', 'WasmWishPondThrowsTaken', 'WasmWorldMapFacts',
 ];

@@ -126,6 +126,12 @@ const GERMAN_TEXTS: TranslatedTexts = {
       bee: { one: 'eine Biene in der Flasche', other: '{count} Bienen in Flaschen' },
     },
     pronoun: null,
+    free: {
+      ask: ['Das Wasser birgt eine Gabe für dich. Diese ist umsonst.', 'Diese Gabe ist umsonst.'],
+      prompt: ['Nimmst du sie an?'],
+      yes: 'Annehmen',
+      award: ['Diese Gabe gehört dir.'],
+    },
     itemAsk: [
       'Das Wasser birgt eine Gabe für dich. Zeig mir zuerst dies: {item}. Du bekommst es gleich zurück.',
       'Das Wasser birgt eine Gabe für dich. Zeig mir zuerst dies: {item}.',

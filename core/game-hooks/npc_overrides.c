@@ -22,6 +22,7 @@
 #include "save_bytes.h"
 #include "cheat_inventory.h"
 #include "events/event_ids.h"
+#include "session_marks.h"
 
 #define MAX_NPC_OVERRIDES 64
 #define NPC_OVERRIDE_ROOM_ANY 0xFFFF
@@ -49,8 +50,8 @@ typedef struct {
 
 static NpcGrantOverride g_npc_overrides[MAX_NPC_OVERRIDES];
 static int g_npc_override_count = 0;
-static bool g_bypass_once = false;
-static bool g_match_anywhere_once = false;
+static SESSION_MARK bool g_bypass_once = false;
+static SESSION_MARK bool g_match_anywhere_once = false;
 
 // The re-offer gate for every possession-gated giver. The vanilla scripts gate on
 // OWNING the item the script grants (a possession proxy for "check taken"), but with

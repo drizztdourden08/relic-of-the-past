@@ -109,6 +109,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightHour: 12,
   lightDayMinutes: 24,
   hdWater: false,
+  pictureSwipeSeconds: 1.6,
   hideSpaceBeyondWalls: true,
   clearOldRoomEnemies: false,
 

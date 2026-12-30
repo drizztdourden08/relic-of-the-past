@@ -44,7 +44,8 @@ const shareGameWithWidgets = (): void => {
   shareWithWidgets(trackerSource(), { kind: MIRROR_SLICE.tracker, pick: steadySlice<TrackerSlice>() });
   shareWithWidgets(usePathGuideStore, {
     kind: MIRROR_SLICE.path,
-    pick: ({ target, news, screens, palace, trick, landing, hiddenBy }): PathGuideShown => ({ target, news, screens, palace, trick, landing, hiddenBy }),
+    pick: ({ target, news, screens, palace, trick, landing, hiddenBy, hasWay }): PathGuideShown => (
+      { target, news, screens, palace, trick, landing, hiddenBy, hasWay }),
   });
   shareWithWidgets(useToldStore, {
     kind: MIRROR_SLICE.told, pick: ({ named, kinds, looks, isFinished }): ToldFacts => ({ named, kinds, looks, isFinished }),

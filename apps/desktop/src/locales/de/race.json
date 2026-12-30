@@ -10,6 +10,7 @@
   "play.normal.description": "Spiele in deinem eigenen Tempo.",
   "play.online.description": "Ein Randomizer-Spiel auf einem Archipelago-Server.",
   "play.archipelia.description": "Ein Randomizer-Spiel mit Freunden in einer Archipelia-Lobby.",
+  "play.needs-experimental": "Braucht die experimentellen Funktionen. Die App kann sie einschalten, wenn du auf Spielen drückst.",
   "play.race.description": "Gegen die Uhr, mit Regeln, die nach dem Start niemand ändern kann.",
   "items.label": "Gegenstände",
   "items.randomizer": "Randomizer",

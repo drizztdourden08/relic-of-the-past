@@ -11,6 +11,7 @@ import { renderHudControl } from './hud/render-hud-control';
 import { renderContributingControl } from './contributing/render-contributing-control';
 import { renderStartupControl } from './startup/render-startup-control';
 import { renderNotificationsControl } from './notifications/render-notifications-control';
+import { renderOriginalPictureControl } from './original-picture/render-original-picture-control';
 import { renderOnlineControl } from './online/render-online-control';
 import { isSettingDisabled } from './is-setting-disabled';
 import type { SettingsPatch } from './settings-controls.type';
@@ -18,7 +19,7 @@ import type { SettingsPatch } from './settings-controls.type';
 const renderSettingControl = (key: string, settings: GameSettings, onChange: SettingsPatch): ReactNode | null => {
   const ctx = { settings, onChange, disabled: isSettingDisabled(key, settings) };
   const renderers = [
-    renderDisplayControl, renderGraphicsControl, renderGameplayControl, renderAudioControl,
+    renderDisplayControl, renderGraphicsControl, renderOriginalPictureControl, renderGameplayControl, renderAudioControl,
     renderHudControl, renderHapticsControl, renderBugFixControl, renderOnlineControl,
     renderNotificationsControl, renderContributingControl, renderStartupControl,
   ];
