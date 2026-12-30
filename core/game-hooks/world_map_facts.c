@@ -95,8 +95,8 @@ static StageMark MarkOf(int stage, int mark) {
 
 static bool MarkDone(int stage, int mark) {
   if (MapMark_IsUnknown(mark)) return true;
-  if (stage == kStage_Pendants && mark < 3) return MapMark_IsDone(mark, (link_which_pendants & kPendantBit[mark]) != 0);
-  return stage == kStage_Crystals && MapMark_IsDone(mark, (link_has_crystals & kCrystalBit[mark]) != 0);
+  if (stage == kStage_Pendants && mark < 3) return GameHook_MapMarkDone(mark, (link_which_pendants & kPendantBit[mark]) != 0);
+  return stage == kStage_Crystals && GameHook_MapMarkDone(mark, (link_has_crystals & kCrystalBit[mark]) != 0);
 }
 
 static uint8 SignOf(uint8 tile, uint8 flags) {
