@@ -16,7 +16,8 @@ const blendParts = <T extends object>(from: T, to: T, share: number): T => {
     if (typeof value === 'number' && typeof next === 'number') return [name, between(value, next, share)];
     return [name, typeof value === 'string' && typeof next === 'string' ? blendColor(value, next, share) : value];
   });
-  return { ...from, ...Object.fromEntries(mixed) };
+  const parts: Record<string, unknown> = Object.fromEntries(mixed);
+  return { ...from, ...parts };
 };
 
 const blendMoods = (from: ShadowMood, to: ShadowMood, share: number): ShadowMood => ({

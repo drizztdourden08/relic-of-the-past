@@ -3,6 +3,7 @@ export { BLUR_FRAG } from './blur-frag';
 export { CAST_FRAG } from './cast-frag';
 export { createPass } from './create-pass';
 export { DUST_FRAG, DUST_VERT } from './dust-shaders';
+export { fitFineLayer } from './fit-fine-layer';
 export { fitLayer } from './fit-layer';
 export type { Box, GlPass, Layer, PassTarget } from './gl-pass.type';
 export { PASS_LABEL, QUAD_STRIP } from './gl-passes.constants';

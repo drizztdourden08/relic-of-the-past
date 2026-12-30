@@ -2,6 +2,7 @@
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { GroundBase, LightScene } from '../height-scene';
+import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer } from '../renderer';
 import type { RoomStep } from '../room-scene';
 
@@ -77,8 +78,22 @@ interface LivePlaces {
   clear: () => void;
 }
 
+interface RoomParts {
+  room: CoreRoom;
+  hour: number;
+  state: RoomState;
+  scene: LightScene;
+  mixed: MixedLights;
+}
+
+interface OutsideParts {
+  state: LiveState;
+  places: readonly LivePlace[];
+  mixed: MixedLights;
+}
+
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, RoomState, ShadowRenderer, Story,
+  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
 };

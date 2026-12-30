@@ -11,7 +11,7 @@ const releaseGround = (draft: SceneDraft, { entries, palette }: AreaPixels, grou
   let edge = objectEdges(footing, entries, { width, wanted, isObject: true });
   for (let round = 0; round < OVERLAP_PX && edge.length > 0; round += 1) {
     for (const cell of edge) for (const values of [footing, rise, normalX, normalY, leaves]) values[cell] = 0;
-    const isNext = (cell: number): boolean => (footing[cell] ?? 0) > 0 && wanted[entries[cell] ?? 0] === 1;
+    const isNext = (cell: number): boolean => (footing[cell] ?? 0) > 0 && ground.has(entries[cell] ?? 0);
     edge = [...new Set(edge.flatMap((cell) => [cell - 1, cell + 1, cell - width, cell + width].filter(isNext)))];
   }
 };
