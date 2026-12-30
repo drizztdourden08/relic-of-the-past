@@ -4,6 +4,7 @@ import type { LightColor, RoomDay } from '../renderer/renderer.type';
 import type { RoomState } from './live-scene.type';
 
 const SEEN_MODULES: ReadonlySet<number> = new Set([0x08, 0x09, 0x0b, 0x0e, 0x0f, 0x10]);
+const IRIS_MODULES: ReadonlySet<number> = new Set([0x0f, 0x10]);
 const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b]);
 const PAUSE_MODULE = 0x0e;
 const FIRST_SCROLL_STEP = 1;
@@ -31,6 +32,7 @@ const EMPTY_ROOM: RoomState = {
 
 const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, nightAlone: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };
 const HOUR_STEPS = 20;
+const WET_MOON = 0.6;
 const CARRIED_LEVEL = 2;
 const MOST_CARRIED = 2.4;
 const FULL_SUN = 0.84;
@@ -41,13 +43,13 @@ const DRY_STAGE = 2;
 const WET_NIGHT_HOUR = 0;
 const WHITE_LIGHT: LightColor = [1, 1, 1];
 const NO_SUN: LightColor = [0, 0, 0];
-const NO_DAY: RoomDay = { way: [0, 1], rise: 1, soft: 0, sun: NO_SUN, sky: NO_SUN, pane: NO_SUN };
+const NO_DAY: RoomDay = { way: [0, 1], rise: 1, soft: 0, sun: NO_SUN, sky: NO_SUN, pane: NO_SUN, door: NO_SUN };
 const CLOUDED = { sun: 0.9, spread: 0.2, grey: '#9aa6b4', tint: 0.6, saturation: 0.82 } as const;
 const OVERCAST_STEPS = 16;
 
 export {
   AREA_GRID, AREA_PX, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP, FULL_MOON, FULL_SUN,
-  HOUR_STEPS, LANDS_AHEAD, LOOK_AHEAD_FRAMES, LAST_SCROLL_STEP, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, MOST_CARRIED, MOST_CHANGED, LOADING_STEPS, NO_AREA, NO_DAY, NO_ROOM_BASE, NO_SUN,
+  HOUR_STEPS, IRIS_MODULES, LANDS_AHEAD, LOOK_AHEAD_FRAMES, LAST_SCROLL_STEP, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, MOST_CARRIED, MOST_CHANGED, LOADING_STEPS, NO_AREA, NO_DAY, NO_ROOM_BASE, NO_SUN,
   OVERCAST_STEPS, PANE_TINT, PAUSE_MODULE,
-  PLAYED_MODULES, RAIN_LIFT, ROOM_GRID, SKY_TINT, STORY_HOUR, SEEN_MODULES, WAVING_STEPS, WET_NIGHT_HOUR, WHITE_LIGHT,
+  PLAYED_MODULES, RAIN_LIFT, ROOM_GRID, SKY_TINT, STORY_HOUR, SEEN_MODULES, WAVING_STEPS, WET_MOON, WET_NIGHT_HOUR, WHITE_LIGHT,
 };

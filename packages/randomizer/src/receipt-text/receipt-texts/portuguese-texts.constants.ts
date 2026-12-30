@@ -125,6 +125,12 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
       bee: { one: 'uma abelha na garrafa', other: '{count} abelhas em garrafas' },
     },
     pronoun: null,
+    free: {
+      ask: ['A água guarda um presente para você. Este é de graça.', 'Este presente é de graça.'],
+      prompt: ['Quer aceitar?'],
+      yes: 'Aceitar',
+      award: ['Este presente é seu.'],
+    },
     itemAsk: [
       'A água guarda um presente para você. Primeiro me mostre isto: {item}. Devolvo logo.',
       'A água guarda um presente para você. Primeiro me mostre isto: {item}.',

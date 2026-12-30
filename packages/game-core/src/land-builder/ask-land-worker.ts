@@ -1,9 +1,7 @@
-/* @layer renderer-lib @kind logic */
-import { makeLand } from '@rotp/game-core/land-builder';
-import type { BuiltLand, LandMaker, LandOrder } from '@rotp/game-core/land-builder';
-import type { ShadowCastingProject } from '@rotp/game-core/shadow-casting-types';
-import type { LandAnswer, LandSlip } from './land-builder.type';
-import LandWorker from './land-worker?worker';
+/* @layer bridge-wasm @kind logic */
+import type { ShadowCastingProject } from '../shadow-casting-types';
+import type { BuiltLand, LandAnswer, LandMaker, LandOrder, LandSlip } from './land-builder.type';
+import { makeLand } from './make-land';
 
 const askLandWorker = (): LandMaker => {
   const now: { worker: Worker | null; isBroken: boolean; sent: ShadowCastingProject | null; count: number } = { worker: null, isBroken: false, sent: null, count: 0 };
@@ -18,7 +16,7 @@ const askLandWorker = (): LandMaker => {
   };
 
   const start = (): Worker => {
-    const worker = new LandWorker();
+    const worker = new Worker(new URL('./land-worker.ts', import.meta.url), { type: 'module' });
     worker.addEventListener('message', ({ data: { id, built } }: MessageEvent<LandAnswer>) => {
       waiting.get(id)?.resolve(built);
       waiting.delete(id);

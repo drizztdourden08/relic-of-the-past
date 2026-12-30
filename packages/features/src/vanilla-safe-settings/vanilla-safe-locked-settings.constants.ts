@@ -61,6 +61,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'lightDayMinutes',
   'hdGround',
   'hdWater',
+  'pictureSwipe',
   'dialogSpeed',
   'dialogHoldSpeed',
   'dialogHoldToAccelerate',
