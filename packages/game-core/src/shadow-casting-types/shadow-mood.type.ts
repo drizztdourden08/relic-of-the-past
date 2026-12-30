@@ -22,7 +22,6 @@ interface MoodAir {
   dust: number;
   bloom: number;
   depth: number;
-  rim: number;
   sparkle: number;
 }
 

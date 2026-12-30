@@ -30,7 +30,7 @@ interface LitPlace {
 
 interface RoomLook {
   ambient: number;
-  hasFlames: boolean;
+  flames: number;
   plain: PlainPicture | null;
 }
 
@@ -74,12 +74,14 @@ type Passes = {
   room: GlPass;
   live: GlPass;
   lit: GlPass | null;
+  tint: GlPass;
 };
 
 type SceneTextures = {
   surface: WebGLTexture;
   plan: WebGLTexture;
   marks: WebGLTexture;
+  tint: WebGLTexture;
 };
 
 type BakedLayers = {
@@ -87,12 +89,12 @@ type BakedLayers = {
   light: Layer | null;
   flash: Layer | null;
   shade: Layer | null;
+  tint: Layer | null;
   lamps: Layer | null;
 };
 
 type FrameLayers = {
   casts: Layer | null;
-  flashCasts: Layer | null;
   shades: Layer | null;
   moreShades: Layer | null;
   live: Layer | null;

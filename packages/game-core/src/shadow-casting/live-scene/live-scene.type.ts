@@ -36,8 +36,8 @@ interface RoomState {
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;
-  isCarried: boolean;
   sinceLook: number;
+  flames: number;
   strength: number;
   lastTime: number;
 }

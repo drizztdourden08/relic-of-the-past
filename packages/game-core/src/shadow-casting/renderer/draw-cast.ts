@@ -1,5 +1,4 @@
 /* @layer bridge-wasm @kind logic */
-import type { Layer } from '../gl-passes';
 import { castBox } from './cast-box';
 import { castFacing } from './cast-facing';
 import type { Renderer } from './renderer-state.type';
@@ -19,7 +18,7 @@ const drawCast = ({ passes, mask }: Renderer, { part, cast, light, view, target,
       u_foot: [cast.x, cast.foot, cast.ground, cast.halfWidth * 2], u_facing: castFacing(flat),
       u_lamp: [lamp?.height ?? 0, lamp?.away ?? 0, cast.upright],
     },
-    floats: { u_share: light.share, u_isLamp: isLamp ? 1 : 0 },
+    floats: { u_share: light.share, u_isLamp: lamp ? 1 : 0, u_isWhole: isLamp ? 1 : 0 },
     uints: { u_cast: cast.number },
   });
 };

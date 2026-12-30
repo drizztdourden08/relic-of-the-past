@@ -31,7 +31,7 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   facing = mix(facing, 1.0, 0.35 * spot.leaves);
   vec3 sun = spot.sky.rgb * spot.lit * facing * play(area, spot.leaves);
   vec3 light = u_shadeColor * spot.sky.a * mix(0.5, 1.0, spot.corner) * (0.88 + 0.12 * spot.normal.y + 0.06 * spot.normal.z);
-  light += u_sunColor * (sun + 0.13 * max(0.0, spot.normal.y));
+  light += u_sunColor * (sun + 0.13 * max(0.0, spot.normal.y) + 0.22 * spot.passed);
   light += u_flash * (0.25 + 0.75 * max(0.0, dot(spot.normal, u_flashWay)) * spot.flashLit);
   vec3 lamps = spot.lamps * u_more.x * (0.94 + 0.06 * sin(u_time * 7.0) * noise(vec2(u_time * 3.0, 1.0)));
   light += lamps;
