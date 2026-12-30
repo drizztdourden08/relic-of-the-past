@@ -4,18 +4,15 @@ import { wasmGetViewportInfo } from '@app/game';
 import { useDayClockStore } from '@app/stores/day-clock-store';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { armGround } from './arm-ground';
+import { asksGround } from './asks-ground';
 import { clockNow } from './clock-now';
 import { keepPace } from './keep-pace';
 import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 import type { GroundFrame } from './useHdGround.type';
-import { wantsHdGround } from './wants-hd-ground';
 
 const paintHdGround = ({ renderer, live, picture, pace, time }: GroundFrame): boolean => {
-  const isStill = armGround(wantsHdGround(), pace, live.isLeftAlone());
-  if (isStill === null) {
-    live.rest();
-    return false;
-  }
+  const isStill = armGround(asksGround(live), pace, live.isLeftAlone());
+  if (isStill === null) return false;
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport || picture.width === 0 || picture.height === 0) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport);

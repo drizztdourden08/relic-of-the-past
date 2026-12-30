@@ -13,6 +13,8 @@ const performEffect = (effect: HudMenuEffect, game: MenuGame): void => {
   switch (effect.do) {
     case 'save': return saveHostMenu();
     case 'options': return openOptions(effect.to);
+    case 'file-line':
+    case 'letter':
     case 'save-quit':
     case 'close': return undefined;
   }

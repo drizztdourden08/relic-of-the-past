@@ -165,7 +165,7 @@ static void PutHero(BufW *b) {
     bool known = (link_x_coord_exit | link_y_coord_exit) != 0 && overworld_screen_index_exit < kFirstSpecialArea;
     PutPlace(b, known, (overworld_screen_index_exit & kDarkAreas) != 0, link_x_coord_exit, link_y_coord_exit);
   } else if (BYTE(overworld_screen_index) >= kFirstSpecialArea) {
-    PutPlace(b, true, is_in_dark_world, link_x_coord_spexit, link_y_coord_spexit);
+    PutPlace(b, true, savegame_is_darkworld != 0, link_x_coord_spexit, link_y_coord_spexit);
   } else {
     PutPlace(b, true, (overworld_screen_index & kDarkAreas) != 0, link_x_coord, link_y_coord);
   }
@@ -193,7 +193,7 @@ int WasmWorldMapFacts(void) {
   PutHero(&b);
   uint16 x = bird_travel_x_hi[kMirrorSlot] << 8 | bird_travel_x_lo[kMirrorSlot];
   uint16 y = bird_travel_y_hi[kMirrorSlot] << 8 | bird_travel_y_lo[kMirrorSlot];
-  PutPlace(&b, (x | y) != 0 && !is_in_dark_world, false, x, y);
+  PutPlace(&b, (x | y) != 0 && !savegame_is_darkworld, false, x, y);
   BufW_U8(&b, BirdCalls());
   for (int i = 0; i < kBirdPlaces; i++) {
     BufW_U16(&b, kBirdX[i]);

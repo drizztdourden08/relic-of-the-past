@@ -24,6 +24,7 @@ interface GraphicsSettings {
   lightDayMinutes: number;
   hdGround: boolean;
   hdWater: boolean;
+  pictureSwipeSeconds: number;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;
   coloredRupees: boolean;

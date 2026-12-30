@@ -4,7 +4,7 @@ import { moodAtHour, nightShare, skyWay } from '../day-cycle';
 import { colorOf } from '../renderer/color-of';
 import type { LightColor, RoomDay } from '../renderer/renderer.type';
 import { skyLight } from '../renderer/sky-light';
-import { FULL_MOON, FULL_SUN, HOUR_STEPS, NO_DAY, NO_SUN, PANE_TINT, SKY_TINT, WHITE_LIGHT } from './live-scene.constants';
+import { FULL_MOON, FULL_SUN, HOUR_STEPS, NO_DAY, NO_SUN, PANE_TINT, SKY_TINT, WET_MOON, WHITE_LIGHT } from './live-scene.constants';
 import { mixedColor } from './mixed-color';
 import { overcastDay } from './overcast-day';
 
@@ -22,12 +22,13 @@ const clearDay = (daylight: RoomDaylight, { sun, colors }: ShadowMood, hour: num
   return {
     way: [-x, -y], rise: rise * daylight.rise, soft: daylight.sun.soft, sun: beamOf(daylight, sun, hour),
     sky: brightened(skyColor, daylight.sun.sky * (1 - night) + daylight.moon.sky * night), pane: mixedColor(byDay, daylight.moon.pane, night),
+    door: brightened(mixedColor(skyColor, sunColor, 0.5), daylight.sun.door * (1 - night) + daylight.moon.door * night),
   };
 };
 
 const greyDay = ({ rain, moon }: RoomDaylight, hour: number): RoomDay => {
   const night = nightShare(hour);
-  return { ...NO_DAY, sun: NO_SUN, sky: mixedColor(colorOf(rain.tint, rain.sky), colorOf(moon.tint, moon.sky), night), pane: mixedColor(rain.pane, moon.pane, night) };
+  return { ...NO_DAY, sun: NO_SUN, sky: mixedColor(colorOf(rain.tint, rain.sky), colorOf(moon.tint, moon.sky), night), pane: mixedColor(rain.pane, moon.pane, night), door: mixedColor(colorOf(rain.tint, rain.door), colorOf(moon.tint, moon.door * WET_MOON), night) };
 };
 
 const roomDay = ({ moods, cycles, rooms: { daylight } }: ShadowCastingProject, wholeHour: number, { isRaining, gloom }: { isRaining: boolean; gloom: number }): RoomDay => {

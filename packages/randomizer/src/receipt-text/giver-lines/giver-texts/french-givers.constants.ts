@@ -20,6 +20,12 @@ const FRENCH_GIVERS: GiverTexts = {
     yes: 'Payer {price} Rubis',
     no: 'Renoncer',
   },
+  zoraFree: {
+    ask: ['Ouah ha ha! Aujourd\'hui, je ne demande rien: {item}.', 'Gratuit: {item}.'],
+    prompt: ['Que fais-tu?'],
+    yes: 'Le prendre',
+    no: 'Renoncer',
+  },
   zoraSells: [
     ['Ouah ha ha! Voilà pour toi: {item}. Et tu as un bonus gratuit avec.', 'Voilà pour toi: {item}.'],
     ['Tu peux prendre les voies magiques de l\'eau. Elles relient lacs et rivières.'],
@@ -40,6 +46,12 @@ const FRENCH_GIVERS: GiverTexts = {
   mazeRace: [['Tu es qualifié! Bravo! Voici ta récompense: {item}!', 'Bravo! C\'est à toi: {item}!']],
   merchantOffers: {
     ask: ['Approchez! En vente au tout petit prix de {price} Rubis: {item}!', 'Pour {price} Rubis: {item}!'],
+    prompt: ['Ça t\'intéresse?'],
+    yes: 'Je le prends',
+    no: 'Pas besoin',
+  },
+  merchantFree: {
+    ask: ['Approchez! Celui-ci ne coûte rien: {item}!', 'Gratuit: {item}!'],
     prompt: ['Ça t\'intéresse?'],
     yes: 'Je le prends',
     no: 'Pas besoin',

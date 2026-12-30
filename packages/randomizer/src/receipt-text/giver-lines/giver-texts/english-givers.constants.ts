@@ -20,6 +20,12 @@ const ENGLISH_GIVERS: GiverTexts = {
     yes: 'Pay {price} Rupees',
     no: 'Quit after all',
   },
+  zoraFree: {
+    ask: ['Wah ha ha. Today I ask nothing for this: {item}.', 'This costs nothing: {item}.'],
+    prompt: ['What do you do?'],
+    yes: 'Take it',
+    no: 'Quit after all',
+  },
   zoraSells: [
     ['Wah ha ha. Here you are: {item}. You get a free bonus with it.', 'Here you are: {item}.'],
     ['You may use the magic water ways of the sea folk. They link lakes and rivers.'],
@@ -40,6 +46,12 @@ const ENGLISH_GIVERS: GiverTexts = {
   mazeRace: [['You qualified. Congratulations. I present you with this: {item}!', 'You qualified. This is yours: {item}!']],
   merchantOffers: {
     ask: ['Step right up. I\'ve got this for the low, low price of {price} Rupees: {item}!', '{price} Rupees for this: {item}!'],
+    prompt: ['Interested?'],
+    yes: 'I\'ll take it',
+    no: 'Don\'t need it',
+  },
+  merchantFree: {
+    ask: ['Step right up. This one costs you nothing: {item}!', 'This is free: {item}!'],
     prompt: ['Interested?'],
     yes: 'I\'ll take it',
     no: 'Don\'t need it',
