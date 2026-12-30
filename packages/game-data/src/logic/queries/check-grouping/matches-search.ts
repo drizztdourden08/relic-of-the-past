@@ -38,7 +38,7 @@ const matchesSearch = (check: CheckRecord, query: string, run?: RunContext): boo
   const decided = runItemMatch(check, query, run);
   if (decided !== undefined) return decided;
   if (liveMatches(check, query, run)) return true;
-  if (run?.hidesClosed === true) return false;
+  if (run?.hidesClosed === true || run?.untold?.has(check.id) === true) return false;
   return check.vanillaItemIds.some(id => includes(getItem(id).name, query));
 };
 
