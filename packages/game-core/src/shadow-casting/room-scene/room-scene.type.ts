@@ -61,4 +61,4 @@ type RoomSources = Pick<RoomWork, 'kinds' | 'lights' | 'added' | 'fix' | 'painte
 
 type RoomStep = () => RoomStep | RoomScene;
 
-export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, TileColors, TilePixel };
+export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, TileColors };
