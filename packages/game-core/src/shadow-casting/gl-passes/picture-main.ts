@@ -42,13 +42,13 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   float over = max(0.0, topOf(light) * u_grade.z / CEILING - 1.0);
   vec3 color = paint * light / (1.0 + over * paleAround(frame, topOf(paint)));
   color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + paint * 2.6);
-  if (spot.water > 0.5) {
+  if (spot.water > 0.0) {
     vec2 cell = floor(area + u_home);
     float swell = noise(cell / vec2(26.0, 9.0) + vec2(u_time * 0.3, u_time * 0.42));
     float ripple = noise(cell / vec2(6.0, 1.6) + vec2(-u_time * 0.5, u_time * 0.8));
     float twinkle = hash(cell + floor(u_time * 5.0) * 7.0);
-    color *= 0.82 + 0.3 * swell + 0.12 * ripple;
-    color += u_sunColor * u_more.y * smoothstep(0.7, 0.9, swell) * smoothstep(0.74, 0.94, ripple) * (0.1 + 0.7 * step(0.9, twinkle)) * smoothstep(0.6, 1.0, spot.lit) * spot.sky.rgb;
+    color *= mix(1.0, 0.82 + 0.3 * swell + 0.12 * ripple, spot.water);
+    color += spot.water * u_sunColor * u_more.y * smoothstep(0.7, 0.9, swell) * smoothstep(0.74, 0.94, ripple) * (0.1 + 0.7 * step(0.9, twinkle)) * smoothstep(0.6, 1.0, spot.lit) * spot.sky.rgb;
   }
   if (spot.mirror > 0.0) {
     float gleam = pow(max(0.0, dot(spot.normal, normalize(u_sun + vec3(0.0, 0.35, 1.0)))), 70.0);
@@ -99,12 +99,12 @@ void main() {
     Spot spot;
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), frame);
+    spot.water = float(spot.water > 0.5) * (1.0 - paint.a);
     if (paint.a > 0.0) {
       vec4 relief = texture(u_relief, frame / u_frame);
       vec2 slope = (relief.rg - 0.5) * 2.0;
       spot.normal = normalize(mix(spot.normal, vec3(slope, sqrt(max(0.05, 1.0 - dot(slope, slope)))), paint.a));
       spot.mirror = relief.b * paint.a;
-      spot.water *= 1.0 - paint.a;
     }
     color = shine(art, spot, area, frame);
     if (paint.a > 0.0) color += glitter(texture(u_relief, frame / u_frame).a);
