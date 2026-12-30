@@ -1,7 +1,8 @@
 /* @layer core-game-hooks @kind native */
 // Shade that is a tile of its own: the way through the open castle gate is laid with black squares and dark edge
 // stones. While the light casts its own shadows (light_unpaint.h) the map shows the plain path there, for the draw
-// of one frame.
+// of one frame. The wide view reads its ground from a map of the whole area (BgLayer.world), the plain view from the
+// one in the video memory, so the squares are exchanged in the one that is drawn.
 #include "game_hooks_internal.h"
 #include "light_unpaint_map.h"
 
@@ -11,7 +12,8 @@ typedef struct MapSwap {
 } MapSwap;
 
 typedef struct MapUndo {
-  uint16 address, word;
+  uint16 *place;
+  uint16 word;
 } MapUndo;
 
 enum {
@@ -29,25 +31,31 @@ static const MapSwap kSwaps[] = {
 static MapUndo s_undo[kUndo_Max];
 static int s_undo_count;
 
-static void Swap(uint16 *vram, uint16 address, const MapSwap *swap) {
-  if (vram[address] != swap->from || s_undo_count == kUndo_Max) return;
-  s_undo[s_undo_count++] = (MapUndo){address, swap->from};
-  vram[address] = swap->to;
+static void Swap(uint16 *place, const MapSwap *swap) {
+  if (*place != swap->from || s_undo_count == kUndo_Max) return;
+  s_undo[s_undo_count++] = (MapUndo){place, swap->from};
+  *place = swap->to;
+}
+
+static void SwapAll(Ppu *ppu, BgLayer *layer, const MapSwap *swap) {
+  if (layer->useWorld && layer->world != NULL) {
+    const int cells = (int)layer->worldW * layer->worldH;
+    for (int cell = 0; cell < cells; cell++) Swap(&layer->world[cell], swap);
+  }
+  const int words = kMapWords << (layer->tilemapWider + layer->tilemapHigher);
+  for (int word = 0; word < words; word++) Swap(&ppu->vram[(layer->tilemapAdr + word) & kVramMask], swap);
 }
 
 void LightUnpaintMap_Begin(Ppu *ppu, uint8 area) {
   s_undo_count = 0;
-  const BgLayer *layer = &ppu->bgLayer[1];
-  const int words = kMapWords << (layer->tilemapWider + layer->tilemapHigher);
-  for (int i = 0; i < (int)countof(kSwaps); i++) {
-    if (kSwaps[i].area != area) continue;
-    for (int word = 0; word < words; word++) Swap(ppu->vram, (uint16)((layer->tilemapAdr + word) & kVramMask), &kSwaps[i]);
-  }
+  for (int i = 0; i < (int)countof(kSwaps); i++)
+    if (kSwaps[i].area == area) SwapAll(ppu, &ppu->bgLayer[1], &kSwaps[i]);
 }
 
 void LightUnpaintMap_End(Ppu *ppu) {
+  (void)ppu;
   while (s_undo_count > 0) {
     const MapUndo *undo = &s_undo[--s_undo_count];
-    ppu->vram[undo->address] = undo->word;
+    *undo->place = undo->word;
   }
 }
