@@ -13,6 +13,7 @@ interface WeatherState {
   wet: number;
   pools: number;
   clouds: number;
+  cover: number;
   dusk: number;
   mist: number;
   canopy: number;
