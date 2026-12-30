@@ -31,5 +31,8 @@
   "folder.question": "Mag {name} de map {folder} lezen en beschrijven?",
   "folder.allow": "Toestaan",
   "folder.deny": "Niet nu",
-  "storage.export.pickFolder": "Kies waar de exportmap komt"
+  "storage.export.pickFolder": "Kies waar de exportmap komt",
+  "dialog.filter.all": "Alle bestanden",
+  "dialog.filter.files": "Bestanden",
+  "storage.filter.zip": "ZIP-archief"
 }

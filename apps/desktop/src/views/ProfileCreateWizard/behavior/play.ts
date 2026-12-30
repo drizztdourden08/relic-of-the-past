@@ -25,6 +25,12 @@ const inRoom = (values: ProfileWizardValues): boolean => {
   return roleOf(values) !== null && typeof online === 'object' && online !== null && 'via' in online && online.via === 'archipelago';
 };
 
+const inHostedRoom = (values: ProfileWizardValues): boolean => {
+  const { online } = values;
+  if (roleOf(values) !== 'host' || inRoom(values) || !wizardFactsOf(values).enabled) return false;
+  return typeof online === 'object' && online !== null && 'hosted' in online && online.hosted === true;
+};
+
 const choosesItems = (values: ProfileWizardValues): boolean => {
   const kind = playKindOf(values);
   if (kind === 'normal') return true;
@@ -36,6 +42,6 @@ const formPatch = (values: ProfileWizardValues, patch: { enabled?: boolean; mode
   return { [RANDOMIZER_SLICE]: { ...(typeof form === 'object' ? form : {}), ...patch } };
 };
 
-const play = { kindOf: playKindOf, isRace: isRaceOn, roleOf, inRoom, choosesItems, formPatch };
+const play = { kindOf: playKindOf, isRace: isRaceOn, roleOf, inRoom, inHostedRoom, choosesItems, formPatch };
 
 export { play };
