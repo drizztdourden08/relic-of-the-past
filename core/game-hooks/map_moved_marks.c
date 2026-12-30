@@ -9,6 +9,7 @@
 // other world has no mark there; the map the host draws shows it on its own side.
 #include "game_hooks_internal.h"
 #include "moved_entrances.h"
+#include "session_marks.h"
 
 enum {
   kStage_Elder = 1,
@@ -35,7 +36,7 @@ static const uint8 kCrystalDoor[kCrystalMarks] = {37, 42, 52, 51, 38, 44, 36};
 
 // The mark the game's map asked for and the frame it did. It places a mark in the frame it asks, or not
 // at all when the picture blinks, so an older answer must not reach the next sprite.
-static int g_next_mark = kNoMark;
+static SESSION_MARK int g_next_mark = kNoMark;
 static uint8 g_next_frame;
 
 static MovedPlace PlaceOfMark(int mark) {
