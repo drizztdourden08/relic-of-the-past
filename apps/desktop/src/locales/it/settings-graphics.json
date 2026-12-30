@@ -28,6 +28,8 @@
   "light-day-minutes.description": "Quanti minuti di gioco dura un giorno intero con la notte. Solo se l'ora scorre",
   "light-hour.label": "Ora",
   "light-hour.description": "L'ora del giorno che resta. Solo con un'ora fissa",
+  "hd-water.label": "Acqua HD",
+  "hd-water.description": "Disegna laghi, fiumi e cascate come un'unica superficie in movimento, con i colori del gioco. L'acqua profonda e quella bassa restano dove sono. Funziona con e senza Luce e ombre.",
   "section.enhancements-items.title": "Oggetti nel mondo",
   "colored-rupees.label": "Rupie colorate",
   "colored-rupees.description": "Mostra le rupie nel mondo come semplici gemme colorate, un colore per valore, invece dell'immagine con l'importo scritto accanto",

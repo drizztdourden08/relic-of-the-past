@@ -28,6 +28,8 @@
   "light-day-minutes.description": "Combien de minutes de jeu dure un jour entier avec sa nuit. Seulement si l'heure avance",
   "light-hour.label": "Heure",
   "light-hour.description": "L'heure qui reste. Seulement avec une heure fixe",
+  "hd-water.label": "Eau HD",
+  "hd-water.description": "Dessine les lacs, les rivières et les cascades comme une seule surface mouvante, avec les couleurs du jeu. L'eau profonde et l'eau peu profonde restent à leur place. Fonctionne avec ou sans Lumière et ombres.",
   "section.enhancements-items.title": "Objets dans le monde",
   "colored-rupees.label": "Rubis colorés",
   "colored-rupees.description": "Affiche les rubis posés dans le monde comme de simples gemmes colorées, une couleur par valeur, au lieu de l'image avec le montant écrit à côté",

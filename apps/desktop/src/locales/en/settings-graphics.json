@@ -28,6 +28,8 @@
   "light-day-minutes.description": "How many minutes of play a whole day and night take. Only with a time that moves",
   "light-hour.label": "Hour",
   "light-hour.description": "The time of day that stays. Only with a fixed time",
+  "hd-water.label": "HD water",
+  "hd-water.description": "Draw lakes, rivers and falls as one moving surface, in the colours of the game. Deep and shallow water stay where they are. It works with and without Light and shadows.",
   "section.enhancements-items.title": "Items in the World",
   "colored-rupees.label": "Colored Rupees",
   "colored-rupees.description": "Show rupees waiting in the world as plain colored gems, one color per value, instead of the picture with the amount written beside it",
