@@ -1,6 +1,7 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { ORIGINAL_PRESET, WAY, WAY_LABEL } from '../setting-blocks/setting-words.constants';
+import { FIND_WAY_FIELD, findSharesField } from '../finds';
+import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
 import { BUSH_CONTENTS, BUSH_ENEMIES, START_SHARES } from './bush-choices.constants';
 import { BUSH_PLACES } from './bush-places.constants';
 import { bushPreview } from './bush-preview';
@@ -20,15 +21,8 @@ const BUSH_BLOCK: SettingBlock<BushFields, BushCommon> = {
   group: 'world',
   places: BUSH_PLACES,
   fields: {
-    way: {
-      kind: 'pick', label: WAY_LABEL,
-      of: [WAY.original, { value: 'moved', label: msg('randomizer-world:block.bushes.way.moved') }, WAY.custom],
-      start: 'original',
-    },
-    contents: {
-      kind: 'shares', label: msg('randomizer-world:block.bushes.contents'), of: BUSH_CONTENTS, start: START_SHARES,
-      shown: ({ way }) => way === 'custom',
-    },
+    way: FIND_WAY_FIELD,
+    contents: findSharesField(BUSH_CONTENTS, START_SHARES),
     ambush: {
       kind: 'range', label: msg('randomizer-world:block.bushes.ambush'), min: 0, max: 100, step: 5, start: [0, 0],
       valueText: (value) => `${value} %`, shown: ({ way }) => way !== 'custom',
