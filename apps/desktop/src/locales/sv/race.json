@@ -100,5 +100,6 @@
   "chip.rules-changed": "Regler ändrade",
   "check.clock-behind": "Mer har spelats än klockan medger, eller så har klockan ställts tillbaka.",
   "allow.path": "Vägen till en kontroll",
-  "allow.path.description": "Ett klick i spåraren ritar vägen till en kontroll i spelet."
+  "allow.path.description": "Ett klick i spåraren ritar vägen till en kontroll i spelet.",
+  "proof.uncertain": "Inte säkert. Spelet fick ett anrop som kontrollen inte känner till: {call}."
 }
