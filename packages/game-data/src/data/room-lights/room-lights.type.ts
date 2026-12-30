@@ -3,7 +3,7 @@ import type { WindowGlow, WindowTiles } from '../outdoor-windows';
 
 type RoomLightKind =
   | 'wall-lamp' | 'torch' | 'brazier' | 'bowl' | 'shell' | 'eyes' | 'window' | 'opening' | 'daylight' | 'door' | 'furnace' | 'lava'
-  | 'crystal' | 'star';
+  | 'crystal' | 'star' | 'hearth';
 
 type RoomLightWay = 'south' | 'north' | 'east' | 'west' | 'up';
 
