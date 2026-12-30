@@ -12,6 +12,8 @@ interface PartTier {
   rise: number;
 }
 
+type EdgePoint = readonly [across: number, down: number];
+
 interface ShadowPart {
   id: string;
   x: number;
@@ -28,6 +30,7 @@ interface ShadowPart {
   gap?: number;
   tiers?: PartTier[];
   above?: number;
+  edge?: readonly EdgePoint[];
 }
 
 interface ObjectLamp {
@@ -51,4 +54,4 @@ interface ShadowObject {
   lamps: ObjectLamp[];
 }
 
-export type { ObjectLamp, PartMaterial, PartOutline, PartShape, PartTier, ShadowObject, ShadowPart };
+export type { EdgePoint, ObjectLamp, PartMaterial, PartOutline, PartShape, PartTier, ShadowObject, ShadowPart };

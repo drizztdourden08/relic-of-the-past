@@ -2,19 +2,18 @@
 import type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
 import { FEET_MARKS, FULL_MARK, MARK_CHANNELS, NO_CROWN, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
 import { packLamps } from './pack-lamps';
-import { standLevel } from './stand-level';
 
 const valueAt = (values: ArrayLike<number>, cell: number): number => values[cell] ?? 0;
 
 const packSurface = (draft: SceneDraft, base: GroundBase): Float32Array => {
   const { width, height, footing, rise } = draft;
-  const surface = new Float32Array(width * height * SURFACE_CHANNELS), levelAt = standLevel(draft, base.heights);
+  const surface = new Float32Array(width * height * SURFACE_CHANNELS);
   for (let cell = 0; cell < width * height; cell += 1) {
     const foot = valueAt(footing, cell), up = valueAt(rise, cell), at = cell * SURFACE_CHANNELS;
     const standing = foot > 0 ? Math.min(height - 1, Math.round(foot)) * width + (cell % width) : cell;
     const normals = foot > 0 ? draft : base;
     surface[at] = foot > 0 ? up : -valueAt(base.faces ?? [], cell);
-    surface[at + 1] = levelAt(standing) + up;
+    surface[at + 1] = valueAt(base.heights, standing) + up;
     surface[at + 2] = valueAt(normals.normalX, cell);
     surface[at + 3] = valueAt(normals.normalY, cell);
   }
@@ -28,11 +27,11 @@ const hangLevel = (draft: SceneDraft, cell: number, level: number): number => {
 
 const packPlan = (draft: SceneDraft, { plan: ground, heights }: GroundBase): Float32Array => {
   const cells = draft.width * draft.height;
-  const plan = new Float32Array(cells * PLAN_CHANNELS), groundAt = standLevel(draft, ground), levelAt = standLevel(draft, heights);
+  const plan = new Float32Array(cells * PLAN_CHANNELS);
   for (let cell = 0; cell < cells; cell += 1) {
-    const level = groundAt(cell), top = valueAt(draft.hangTo, cell), at = cell * PLAN_CHANNELS;
+    const level = valueAt(ground, cell), top = valueAt(draft.hangTo, cell), at = cell * PLAN_CHANNELS;
     const object = valueAt(draft.plan, cell), hung = hangLevel(draft, cell, level);
-    plan[at] = object > 0 ? Math.max(level, levelAt(cell) + object) : level;
+    plan[at] = object > 0 ? Math.max(level, valueAt(heights, cell) + object) : level;
     plan[at + 1] = hung + (top > 0 ? valueAt(draft.hangFrom, cell) : NO_CROWN);
     plan[at + 2] = hung + (top > 0 ? top : NO_CROWN);
     plan[at + 3] = valueAt(top > 0 ? draft.hangLeaves : draft.planLeaves, cell) / FULL_MARK;

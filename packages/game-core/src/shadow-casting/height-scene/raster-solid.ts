@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { WALL_DROP } from './height-scene.constants';
+import { bentNormal } from './bent-normal';
 import type { ColumnProfile, PartColumn, PartPlace, SceneDraft } from './height-scene.type';
 import { columnProfile } from './column-profile';
 import { partColumns } from './part-columns';
@@ -23,7 +24,8 @@ const rasterSolid = (draft: SceneDraft, place: PartPlace): void => {
     const { back, depth, heightAt } = profile;
     const front = (from: number, to: number, footing: number): void => {
       for (let y = from; y <= to; y += 1) {
-        writeSurface(draft, place, { x: column.x, y, rise: footing - y, footing, ...turn });
+        const bent = place.part.edge ? bentNormal(turn, y - from) : turn;
+        writeSurface(draft, place, { x: column.x, y, rise: footing - y, footing, ...bent });
       }
     };
     let last = Math.round(back - heightAt(0)) - 1;
@@ -38,7 +40,7 @@ const rasterSolid = (draft: SceneDraft, place: PartPlace): void => {
       for (let to = isWall ? y : Math.min(y, last + 1); to <= y; to += 1) {
         writeSurface(draft, place, { x: column.x, y: to, rise: height, footing, ...top });
       }
-      writePlan(draft, place, { x: column.x, y: footing, stands: Math.round(back + depth / 2) }, height);
+      writePlan(draft, place, { x: column.x, y: footing }, height);
       last = y;
     }
     front(last + 1, column.bottom, back + depth - 1);
