@@ -14,7 +14,7 @@ const drawShades = (renderer: Renderer, { view }: LightFrame, part: ShownPlace, 
   for (const { cast, channel, light } of pairs) {
     const own = channel % CHANNELS;
     gl.colorMask(own === 0, own === 1, own === 2, own === 3);
-    drawCast(renderer, { part, cast, light, view, target: channel < CHANNELS ? layers.shades : layers.moreShades, isLamp: true });
+    drawCast(renderer, { part, cast, light, view, target: channel < CHANNELS ? layers.shades : layers.moreShades, use: 'channel' });
   }
   gl.colorMask(true, true, true, true);
   gl.disable(gl.BLEND);

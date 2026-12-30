@@ -60,7 +60,7 @@ static void TriggerNpcCheckImpl(uint8 flag_type, uint8 flag_mask, uint8 item_id,
   }
 
   if (sprite_type_id == 0x28) {
-    uint16 room = dungeon_room_index;
+    uint16 room = GameHook_RoomInPlay();
     (*SaveDungInfoFor(room)) |= 0x40;
     printf("[GameHook] Room flag: save_dung_info[0x%03x] |= 0x40\n", room);
   }

@@ -3,6 +3,12 @@ import type { CheckId, ItemId } from '@rotp/game-data';
 import type { AtlasCell, AtlasPlaceId } from '@rotp/game-data/world-atlas';
 import type { AtlasPassage } from '../atlas';
 
+interface BirdWays {
+  fromLight: readonly number[];
+  fromDark: readonly number[];
+  hearsRabbit: boolean;
+}
+
 interface Possessions {
   items: ReadonlySet<ItemId>;
   done: ReadonlySet<CheckId>;
@@ -19,6 +25,7 @@ interface Possessions {
   tricks?: ReadonlySet<string>;
   deeds?: boolean;
   asLink?: boolean;
+  bird?: BirdWays;
 }
 
 interface RouteSpot {
@@ -60,4 +67,4 @@ interface FoundPath {
   cost: number;
 }
 
-export type { FoundPath, OpenLeg, Possessions, Route, RouteAnswer, RouteLeg, RouteQuery, RouteSpot };
+export type { BirdWays, FoundPath, OpenLeg, Possessions, Route, RouteAnswer, RouteLeg, RouteQuery, RouteSpot };

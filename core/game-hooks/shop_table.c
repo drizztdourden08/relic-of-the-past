@@ -19,7 +19,7 @@ static int g_shop_override_count = 0;
 // shelves stay with the shop.
 static bool EntryKeyMatches(const ShopSlotOverride *entry, uint8 subtype) {
   if (!entry->armed || entry->subtype != subtype) return false;
-  if (entry->room_id != dungeon_room_index) return false;
+  if (entry->room_id != GameHook_RoomInPlay()) return false;
   if (entry->entrance >= 0 && (uint8)entry->entrance != which_entrance) return false;
   return entry->ow_area < 0 || entry->ow_area == GameHook_AreaOfPlace(BYTE(overworld_area_index_exit));
 }

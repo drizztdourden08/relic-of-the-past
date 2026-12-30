@@ -2,15 +2,8 @@
 import { drawRange } from '../setting-pattern';
 import { MOST_DRAWS, MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
 import type { Rng } from '../../rng';
-import type { SettingRange } from '../setting-pattern';
-import type { EntranceDoor, EntranceGroups, MovedEntrance, SeedEntrances } from './entrances.type';
-
-interface Draw {
-  rng: Rng;
-  groups: EntranceGroups;
-  move: SettingRange;
-  isGood?: (moved: SeedEntrances) => boolean;
-}
+import type { Draw } from './drawn-entrances.type';
+import type { EntranceDoor, MovedEntrance, SeedEntrances } from './entrances.type';
 
 const mixed = (rng: Rng, doors: readonly EntranceDoor[]): MovedEntrance[] => {
   const places = rng.shuffle(doors);

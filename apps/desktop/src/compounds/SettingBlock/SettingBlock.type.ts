@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
-import type { BlockSetting, FieldValue, FieldValues, SettingBlock, SettingField, SettingFields } from '@rotp/randomizer';
+import type { BlockSetting, FieldValue, FieldValues, SettingBlock, SettingField, SettingFields, TickGroup } from '@rotp/randomizer';
 
 interface SettingBlockProps {
   block: SettingBlock;
@@ -40,4 +40,8 @@ interface TickListProps {
   onChange?: (ticked: readonly string[]) => void;
 }
 
-export type { FieldControlProps, FieldListProps, PlaceFieldsProps, PlacePickerProps, SettingBlockProps, TickListProps };
+interface TickGroupsProps extends TickListProps {
+  groups: readonly TickGroup[];
+}
+
+export type { FieldControlProps, FieldListProps, PlaceFieldsProps, PlacePickerProps, SettingBlockProps, TickGroupsProps, TickListProps };

@@ -108,8 +108,8 @@ int WasmReadSharedProgress(void) {
   memcpy(s_block, &g_ram[0xF000], kShared_SaveBytes);
   if (GbaAlttp_IsBankRoom(kBankFirstRoom))
     for (int i = 0; i <= kBankRooms; i++) PutU16(s_block, kShared_BankAt + i * 2, *(SaveDungInfoFor(kBankFirstRoom) + i));
-  int live = SharedRoom_Live(), at = live < 0 ? -1 : PlaceOfRoom(dungeon_room_index);
-  if (at >= 0) PutU16(s_block, at, SharedRoom_Word(dungeon_room_index));
+  int live = SharedRoom_Live(), at = live < 0 ? -1 : PlaceOfRoom(GameHook_RoomInPlay());
+  if (at >= 0) PutU16(s_block, at, SharedRoom_Word(GameHook_RoomInPlay()));
   int slot = LiveKeySlot();
   if (slot >= 0 && slot < kKeySlots) s_block[kKeysAt + slot] = link_num_keys;
   PutU16(s_block, kShared_LoadedAt, at < 0 ? kShared_NoPlace : at);

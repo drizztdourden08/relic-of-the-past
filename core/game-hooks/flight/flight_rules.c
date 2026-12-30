@@ -49,19 +49,22 @@ static bool MayCross(bool to_dark) {
   return !to_dark || !HasRule(kRule_CrossBeen) || been_in_dark_world != 0;
 }
 
-bool Flight_Offers(int place) {
+static bool OffersFrom(int place, bool from_dark) {
   bool to_dark = (place & kFlight_DarkPlace) != 0;
-  bool crosses = to_dark != (savegame_is_darkworld != 0);
   if (to_dark && HasRule(kRule_NeedsPearl) && !link_item_moon_pearl) return false;
-  return PlaceIsOpen(place) && (!crosses || MayCross(to_dark));
+  return PlaceIsOpen(place) && (to_dark == from_dark || MayCross(to_dark));
 }
 
-uint16 Flight_Offered(void) {
+bool Flight_Offers(int place) { return OffersFrom(place, savegame_is_darkworld != 0); }
+
+uint16 Flight_OfferedFrom(bool dark) {
   uint16 offered = 0;
   for (int place = 0; place < kFlight_AllPlaces; place++)
-    if (Flight_Offers(place)) offered |= 1 << place;
+    if (OffersFrom(place, dark)) offered |= 1 << place;
   return offered;
 }
+
+uint16 Flight_Offered(void) { return Flight_OfferedFrom(savegame_is_darkworld != 0); }
 
 int Flight_NextPlace(int place, int step) {
   for (int i = 0; i < kFlight_AllPlaces; i++) {
@@ -97,8 +100,10 @@ void Flight_Remember(void) {
     if (kBirdTravel_ScreenIndex[k] == (area & ~kDarkWorldBit)) been_places[dark] |= 1 << k;
 }
 
+bool Flight_HearsRabbit(void) { return Flight_On() && HasRule(kRule_RabbitCalls); }
+
 bool GameHook_RabbitCallsBird(uint8 item) {
-  return item == kFlight_FluteSlot && link_item_flute >= kFluteWithBird && Flight_On() && HasRule(kRule_RabbitCalls);
+  return item == kFlight_FluteSlot && link_item_flute >= kFluteWithBird && Flight_HearsRabbit();
 }
 
 // Without the pearl and the mirror a rabbit has no way out of the Dark World but this one, and once

@@ -75,6 +75,10 @@ bool GameHook_PitIsSpared(void);
 // the special areas (open_world_flute.c). Call site: player.c, LinkItem_Flute.
 bool GameHook_FluteIsHeard(bool vendored);
 
+// Where the bird takes the player from the Light World or the Dark World, with every rule of the mode or
+// the seed counted: bits 0 to 7 the places of the Light World, bits 8 to 15 those of the Dark World.
+uint16 OpenWorld_BirdPlacesFrom(bool dark);
+
 // The screen landing spot |k| of the bird is on: |vendored|, or its twin in the dark world, where one
 // spot also moves clear of a wall. Call site: overworld.c, Overworld_LoadBirdTravelPos.
 uint16 GameHook_BirdLanding(int k, uint16 vendored);

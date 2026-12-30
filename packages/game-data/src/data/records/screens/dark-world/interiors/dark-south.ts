@@ -9,7 +9,7 @@ const DW_INTERIORS_DARK_SOUTH_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'dark',
     interiorKind: 'fairy',
-    name: 'Bonk Fairy (Dark)',
+    name: 'Fairies Under the Rocks (Dark)',
     areaId: 'area-007',
     locationId: 'location-008',
     regionId: 'region-078',
