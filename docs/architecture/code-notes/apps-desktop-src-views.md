@@ -498,6 +498,10 @@ The screen limit here is the same widget pref the run controls edit, so a change
 
 No shared per kind icon set exists elsewhere, so the check kind glyphs live here. Their keys follow the `CheckKind` union in `packages/game-data/src/data`.
 
+## apps/desktop/src/views/PictureSwipe/
+
+The swipe between the improved and the original picture. The original side is a second picture from the core, drawn with every effect's arming off for that one draw, on a canvas of its own whose CSS clip follows the border in whole game pixels. A canvas list for a screenshot leaves it out, because the clip is not part of the pixels. At rest the canvas is hidden: the game then draws the original itself, and light, water, weather and the soft edge rest. The first swipe would compile the ribbon's shader and make both buffers, so `prepareRun` draws one hidden step soon after the game starts. A swipe time of 0 changes the picture at once.
+
 ## apps/desktop/src/views/SpriteDebug/sub-components/
 
 The review panels share one card per row and one status button strip.
