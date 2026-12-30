@@ -39,6 +39,7 @@ interface RoomLook {
 interface LightFrame {
   picture: TexImageSource;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
+  goesOn?: boolean;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
   view: { width: number; height: number };
   places: readonly LitPlace[];
@@ -145,7 +146,7 @@ interface CastDraw {
   part: ShownPlace;
   cast: StandingCast;
   light: CastLight;
-  view: { width: number; height: number };
+  frame: LightFrame;
   target: Layer;
   use: CastUse;
 }

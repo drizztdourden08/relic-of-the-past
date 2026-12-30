@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind data */
+import { LAND_PAST } from '../../land-end/land-past';
+
 const WEATHER_HEAD = `#version 300 es
 precision highp float;
 precision highp usampler2D;
@@ -16,6 +18,8 @@ uniform float u_time;
 uniform float u_zoom;
 uniform float u_rain;
 uniform float u_open;
+uniform float u_goesOn;
+${LAND_PAST}
 
 float hash(vec2 at) {
   vec3 p = fract(vec3(at.xyx) * 0.1031);
@@ -29,7 +33,9 @@ float noise(vec2 at) {
   return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0)), f.x), f.y);
 }
 uint layerAt(vec2 frame) {
-  return texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).r;
+  uint layer = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).r;
+  bool isLand = u_goesOn > 0.5 && layer != 4u && layer != 6u && isPast(frame);
+  return isLand ? 1u : layer;
 }
 bool isBare(uint layer) { return layer == 4u || layer == 5u; }
 `;

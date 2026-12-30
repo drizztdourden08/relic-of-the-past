@@ -1,34 +1,33 @@
 /* @layer bridge-wasm @kind data */
+import { LAND_FOLD } from '../../land-end/land-fold';
+
 const PAST_LAND = `
-const float DIMMEST = 0.6;
-const float WIDEST_BLUR = 6.0;
-const float DRIFT = 40.0;
 const float STARTS_BEFORE = 9.0;
-
-vec2 turnedBack(vec2 area, vec2 low, vec2 high) {
-  vec2 past = max(vec2(0.0), max(low - area, area - high));
-  vec2 away = smoothstep(vec2(-6.0), vec2(46.0), past) * DRIFT - smoothstep(-6.0, 46.0, 0.0) * DRIFT;
-  area += vec2((noise(vec2(area.x / 52.0, 3.0)) - 0.35) * away.y, (noise(vec2(area.y / 52.0, 9.0)) - 0.35) * away.x);
-  vec2 turned = mix(area, 2.0 * low - area, lessThan(area, low));
-  return clamp(mix(turned, 2.0 * high - turned, greaterThan(turned, high)), low + 0.5, high - 0.5);
-}
-
+const float BESIDE[5] = float[5](0.0, 20.0, -20.0, 36.0, -36.0);
+${LAND_FOLD}
 vec3 landAt(vec2 area) { return texelFetch(u_marks, ivec2(area.x, area.y + u_size.y), 0).rgb; }
 
-vec3 artOfLand(vec2 area) {
-  vec2 frame = area - u_view;
-  uint layer = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).r;
-  return layer == 1u || layer == 2u ? artAt(frame) : landAt(area);
+bool isGround(vec2 frame) {
+  if (any(lessThan(frame, vec2(0.0))) || any(greaterThanEqual(frame, u_frame))) return false;
+  uint layer = texelFetch(u_mask, ivec2(frame), 0).r;
+  return layer == 1u || layer == 2u;
 }
 
-float farShare(vec2 past, vec2 low, vec2 high) {
-  vec2 margin = max(vec2(1.0), max(low - u_view, u_view + u_frame - high));
-  return clamp(max(past.x / margin.x, past.y / margin.y), 0.0, 1.0);
+vec3 artOfLand(vec2 area) { return isGround(area - u_view) ? artAt(area - u_view) : landAt(area); }
+
+vec2 waterPlace(vec2 area, vec2 low, vec2 high) {
+  bool isWater = texelFetch(u_marks, ivec2(area), 0).b > 0.5;
+  for (int at = 0; at < 5; at += 1) {
+    vec2 there = area + vec2(0.0, BESIDE[at]);
+    bool isLike = at == 0 || (isWater && all(greaterThan(there, low)) && all(lessThan(there, high)) && texelFetch(u_marks, ivec2(there), 0).b > 0.5);
+    if (isLike && isGround(there - u_view)) return there - u_view;
+  }
+  return vec2(-1.0);
 }
 
 float pastEdge(vec2 area, vec2 low, vec2 high) {
-  vec2 before = mix(vec2(-1e3), low - area, greaterThan(low - u_view, vec2(0.5)));
-  vec2 after = mix(vec2(-1e3), area - high, greaterThan(u_view + u_frame - high, vec2(0.5)));
+  vec2 before = mix(vec2(-1e3), low - area, greaterThan(u_drawn.xy, vec2(0.5)));
+  vec2 after = mix(vec2(-1e3), area - high, lessThan(u_drawn.zw, u_frame - 0.5));
   return max(max(before.x, before.y), max(after.x, after.y));
 }
 
@@ -36,8 +35,6 @@ float inBlur(uvec2 mask, float edge) {
   bool isPlain = mask.r == 6u && (mask.g == 0u || u_castLight[int(mask.g)].a <= 0.5);
   return isPlain ? 1.0 - smoothstep(-STARTS_BEFORE - 18.0, -STARTS_BEFORE, edge) : 1.0;
 }
-
-float dimmed(float share) { return mix(1.0, DIMMEST, share * share * (3.0 - 2.0 * share)); }
 
 vec3 blurred(vec2 frame, vec3 sharp, float edge) {
   float radius = WIDEST_BLUR * smoothstep(-STARTS_BEFORE, 44.0, edge);

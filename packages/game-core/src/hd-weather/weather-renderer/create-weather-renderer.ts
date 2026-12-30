@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { createLandEnd } from '../../land-end';
 import { openCanvas } from '../../shadow-casting/gl-passes';
 import { createTexture, destroyFBO } from '../../webgl/gl-helpers';
 import { createGroundTexture } from '../rain-ground';
@@ -11,12 +12,13 @@ import { drawWeather } from './draw-weather';
 import { uploadWeather } from './upload-weather';
 import type { WeatherGl, WeatherRenderer } from './weather-renderer.type';
 
-const disposeOf = ({ gl, quad, passes, picture, mask, blank, ground, own, lit }: WeatherGl): void => {
+const disposeOf = ({ gl, quad, passes, picture, mask, blank, ground, own, lit, whole, landEnd }: WeatherGl): void => {
   ground.dispose();
   own.dispose();
   for (const pass of Object.values(passes)) pass.dispose();
   for (const texture of [picture, mask, blank]) gl.deleteTexture(texture);
-  if (lit?.framebuffer) destroyFBO(gl, { framebuffer: lit.framebuffer, texture: lit.texture });
+  landEnd.dispose();
+  for (const layer of [lit, whole]) if (layer?.framebuffer) destroyFBO(gl, { framebuffer: layer.framebuffer, texture: layer.texture });
   gl.deleteBuffer(quad);
 };
 
@@ -24,11 +26,11 @@ const createWeatherRenderer = (canvas: HTMLCanvasElement): WeatherRenderer | nul
   const opened = openCanvas(canvas);
   if (!opened) return null;
   const { gl, quad } = opened;
-  const passes = createWeatherPasses(gl, quad);
-  if (!passes) return null;
+  const passes = createWeatherPasses(gl, quad), landEnd = createLandEnd(gl, quad);
+  if (!passes || !landEnd) return null;
   const drawing: WeatherGl = {
     gl, quad, passes, picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), blank: createTexture(gl),
-    ground: createGroundTexture(gl), own: createWoodsTextures(gl), lit: null,
+    ground: createGroundTexture(gl), own: createWoodsTextures(gl), lit: null, landEnd, whole: null,
   };
   return {
     resize: (width, height) => {

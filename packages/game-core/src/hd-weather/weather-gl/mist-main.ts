@@ -40,14 +40,14 @@ void main() {
   o_color = vec4(0.0);
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec2 world = v_at + u_world, area = world - u_land.xy, inside = insideLand(area);
-  bool isOutside = distance(area, inside) > 0.01, isBeyond = isOutside && isBlackSide(v_at.x);
-  if (mask.r == 4u || (isOutside && !isBeyond)) return;
-  float past = distance(area, inside) * 0.5, wall = limitVeil(area, past, isBeyond);
+  bool isOutside = distance(area, inside) > 0.01, isLand = u_goesOn > 0.5 && isPast(v_at), isBeyond = isOutside && !isLand && isBlackSide(v_at.x);
+  if (mask.r == 4u || (isOutside && !isBeyond && !isLand)) return;
+  float past = distance(area, inside) * 0.5, wall = u_goesOn > 0.5 ? 0.0 : limitVeil(area, past, isBeyond);
   float veil = lowVeil(world, inside, aboveFoot(v_at, inside, mask));
   veil = 1.0 - (1.0 - veil) * (1.0 - wall * (mask.r == 6u ? 0.4 : 1.0));
-  vec3 lit = litAt(clamp(v_at + inside - area, vec2(1.0), u_frame - 1.0));
+  vec3 lit = litAt(clamp(isLand ? v_at : v_at + inside - area, vec2(1.0), u_frame - 1.0));
   vec3 color = sqrt(min(vec3(1.0), u_mistColor * (0.3 + lit * 0.8))) * (0.88 + 0.12 * noise(world / vec2(19.0, 8.0)));
-  color = mix(color, DEEP_MIST, deepness(past, wall));
+  color = mix(color, DEEP_MIST, isLand ? 0.0 : deepness(past, wall));
   float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0, whole = u_mist * u_open * u_share;
   if (!isBeyond) { o_color = vec4(color * veil + grain * step(0.01, veil), veil) * whole; return; }
   vec3 land = texelFetch(u_landColors, ivec2(inside), 0).rgb;

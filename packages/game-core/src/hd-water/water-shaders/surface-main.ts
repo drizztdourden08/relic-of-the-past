@@ -87,7 +87,7 @@ void main() {
   Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, vec3(0.0));
   if (isFalling) sheet = sheetAt(floor(area) + 0.5);
   float fall = isFalling && !isPooled(sheet, floor(area.x + u_home.x)) ? 1.0 : 0.0;
-  float edge = edgeShare(v_at);
+  float edge = u_goesOn > 0.5 ? 1.0 : edgeShare(v_at);
   if (IS_RELIEF) {
     float share = pow(edge * (kind > 0u ? dimmedBy(entry, plain) : u_bright), 2.0);
     o_color = mix(reliefAt(area, share), vec4(0.5, 0.5, MIRROR * share, 0.0), fall);

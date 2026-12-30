@@ -89,34 +89,34 @@ void main() {
   if (any(lessThan(frame, u_from.xy)) || any(greaterThan(frame, u_from.xy + u_from.zw))) { o_color = vec4(0.0); return; }
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec3 art = artAt(frame);
-  vec4 paint = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u || mask.r == 6u) ? texture(u_paint, frame / u_frame) : vec4(0.0);
-  art = mix(art, paint.rgb, paint.a);
-  vec2 area = frame + u_view;
+  vec2 area = frame + u_view, wet = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u || mask.r == 6u) ? frame : vec2(-1.0);
   bool isHud = mask.r == 4u;
   vec2 low = max(vec2(0.0), u_drawn.xy + u_view), high = min(u_size, u_drawn.zw + u_view);
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
   vec2 past = max(vec2(0.0), max(low - area, area - high));
   bool isBeyond = max(past.x, past.y) > 0.0 && mask.r != 6u;
   float edge = pastEdge(area, low, high);
-  vec3 plain = art;
   if (isBeyond) {
+    if (u_air.w < 0.5) { o_color = vec4(vec3(0.0), 1.0); return; }
     area = turnedBack(area, low, high);
     frame = area - u_view;
     art = artOfLand(area);
     mask = uvec2(1u, 0u);
-    paint = vec4(0.0);
-    g_hasCasts = 0.0;
+    wet = u_doors.x > 0.5 ? waterPlace(area, low, high) : vec2(-1.0);
   }
+  vec4 paint = wet.x >= 0.0 ? texture(u_paint, wet / u_frame) : vec4(0.0);
+  art = mix(art, paint.rgb, paint.a);
+  vec3 plain = art;
   vec3 color;
   if (mask.r == 5u) {
     color = art * art * u_shadeColor;
   } else {
     Spot spot;
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
-    else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), frame);
+    else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), v_at);
     spot.water = float(spot.water > 0.5) * (1.0 - paint.a);
     if (paint.a > 0.0) {
-      vec4 relief = texture(u_relief, frame / u_frame);
+      vec4 relief = texture(u_relief, wet / u_frame);
       vec2 slope = (relief.rg - 0.5) * 2.0;
       spot.normal = normalize(mix(spot.normal, vec3(slope, sqrt(max(0.05, 1.0 - dot(slope, slope)))), paint.a));
       spot.mirror = relief.b * paint.a;
@@ -124,12 +124,12 @@ void main() {
     color = shine(art, spot, area, frame);
     if (isWet(mask.r, area) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
-    if (paint.a > 0.0) color += glitter(texture(u_relief, frame / u_frame).a);
+    if (paint.a > 0.0) color += glitter(texture(u_relief, wet / u_frame).a);
   }
-  if (mask.r != 5u) color += u_sunColor * shafts(area, frame) * max(0.0, 1.0 - topOf(color));
+  if (mask.r != 5u) color += u_sunColor * shafts(v_at + u_view, v_at) * max(0.0, 1.0 - topOf(color));
   if (IS_LIGHT) { o_color = vec4(g_light * 0.5, 1.0); return; }
   float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
-  color = graded(color, v_at) * seen * (isBeyond ? dimmed(farShare(past, low, high)) : 1.0);
+  color = graded(color, v_at) * seen * (isBeyond ? dimmed(farShare(past, max(low - u_view, u_view + u_frame - high))) : 1.0);
   float kept = inBlur(mask, edge);
   if (IS_SMALL) { o_color = vec4(color, 1.0) * kept; return; }
   float far = abs(v_at.y / u_frame.y - 0.52) * 2.0;

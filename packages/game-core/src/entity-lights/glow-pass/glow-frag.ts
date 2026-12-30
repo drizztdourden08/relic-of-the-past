@@ -13,6 +13,7 @@ uniform vec2 u_frame;
 uniform vec4 u_drawn;
 uniform float u_time;
 uniform float u_strength;
+uniform float u_goesOn;
 uniform int u_count;
 
 float noise(vec2 at) {
@@ -44,11 +45,11 @@ float effectOf(int effect, vec2 way, float seed) {
 }
 
 void main() {
-  if (any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw))) discard;
+  bool isPast = any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
   uvec2 mask = maskAt(v_at);
-  if (mask.r != 6u && mask.r != 1u && mask.r != 2u) discard;
+  if (isPast ? mask.r == 4u || u_goesOn < 0.5 : mask.r != 6u && mask.r != 1u && mask.r != 2u) discard;
   vec3 art = texture(u_picture, v_at / u_frame).rgb, sum = vec3(0.0);
-  float seen = smoothstep(0.02, 0.12, max(art.r, max(art.g, art.b)));
+  float seen = isPast ? 1.0 : smoothstep(0.02, 0.12, max(art.r, max(art.g, art.b)));
   for (int at = 0; at < u_count; at += 1) {
     vec4 spot = u_spot[at], tone = u_tone[at], look = u_look[at];
     vec2 way = v_at - spot.xy;

@@ -4,6 +4,7 @@ import type { Layer } from '../gl-passes';
 import { castList } from './cast-list';
 import { castLights } from './cast-lights';
 import { colorOf } from './color-of';
+import { drawnOf } from './drawn-of';
 import { flashVectors } from './flash-vectors';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, PictureLight, SceneSlot, ShownPlace } from './renderer.type';
@@ -30,11 +31,11 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, pla
     vectors: {
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
-      u_drawn: frame.drawnBox ?? [0, 0, view.width, view.height],
+      u_drawn: drawnOf(frame),
       u_view: [place.left, place.top], u_home: place.home, u_frame: [view.width, view.height], u_size: [scene.width, scene.height],
       u_sun: sun.vector, u_sunColor: colorOf(mood.sun.color, mood.sun.strength), u_shadeColor: colorOf(colors.shade, colors.shadeStrength),
       u_grade: [colors.saturation, colors.contrast, colors.exposure, colors.vignette],
-      u_air: [air.shafts, air.clouds, air.depth, 0], u_more: [mood.lamps, air.sparkle, air.bloom, air.dust],
+      u_air: [air.shafts, air.clouds, air.depth, frame.goesOn ? 1 : 0], u_more: [mood.lamps, air.sparkle, air.bloom, air.dust],
     },
     lists: { u_cast: castList(place), u_castLight: castLights({ slot, scene, place }, frame.lights) },
   };

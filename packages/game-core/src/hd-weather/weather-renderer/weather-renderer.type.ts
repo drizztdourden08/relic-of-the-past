@@ -1,24 +1,29 @@
 /* @layer bridge-wasm @kind types */
 import type { FrameMask } from '../../shadow-casting/renderer';
+import type { LandEnd } from '../../land-end';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { Foot } from '../mist';
 import type { GroundTexture } from '../rain-ground';
 import type { WeatherState } from '../weather-now';
 import type { WoodsTextures } from '../woods';
 
-interface WeatherFrame {
+interface AirFrame {
+  world: readonly [x: number, y: number];
+  size: { width: number; height: number };
+  drawnBox: readonly [left: number, top: number, right: number, bottom: number];
+  goesOn: boolean;
+}
+
+interface WeatherFrame extends Omit<AirFrame, 'size'> {
   picture: TexImageSource;
   mask: FrameMask;
-  world: readonly [x: number, y: number];
   state: WeatherState;
   share: number;
   feet: readonly Foot[];
 }
 
-interface AirDrawing {
+interface AirDrawing extends AirFrame {
   gl: WebGL2RenderingContext;
-  world: readonly [x: number, y: number];
-  size: { width: number; height: number };
   share: number;
   mask: WebGLTexture;
   lit: WebGLTexture;
@@ -46,6 +51,8 @@ interface WeatherGl {
   ground: GroundTexture;
   own: WoodsTextures;
   lit: Layer | null;
+  landEnd: LandEnd;
+  whole: Layer | null;
 }
 
-export type { AirDrawing, Color, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
+export type { AirDrawing, AirFrame, Color, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
