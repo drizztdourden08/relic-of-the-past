@@ -7,14 +7,4 @@ const cutValues = <T extends Values>(from: T, cols: number, box: TileBox): T => 
   return out;
 };
 
-const pasteValues = (to: Values, from: Values, { cols, box, inner, channels }: { cols: number; box: TileBox; inner: TileBox; channels: number }): void => {
-  const wide = box.right - box.left;
-  for (let row = inner.top; row < inner.bottom; row += 1) {
-    const start = ((row - box.top) * wide + inner.left - box.left) * channels;
-    to.set(from.subarray(start, start + (inner.right - inner.left) * channels), (row * cols + inner.left) * channels);
-  }
-};
-
-const inPixels = ({ left, top, right, bottom }: TileBox, size: number): TileBox => ({ left: left * size, top: top * size, right: right * size, bottom: bottom * size });
-
-export { cutValues, inPixels, pasteValues };
+export { cutValues };

@@ -4,7 +4,8 @@ import { areaColors, TILE_PX } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
 import { drawnWork, packScene } from '../height-scene';
 import type { GroundBase } from '../height-scene';
-import { cutValues, inPixels } from './cut-values';
+import { cutValues } from './cut-values';
+import { inPixels } from './in-pixels';
 import type { DrawnPart, PatchPlan, TileBox } from './scene-patch.type';
 
 const cutArea = ({ cols, width, entries, hashes, attributes, isInk, palette }: AreaPixels, crop: TileBox): AreaPixels => {

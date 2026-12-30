@@ -2,15 +2,14 @@
 import { TILE_PX } from '../area-tiles';
 import { MARK_CHANNELS, sceneMemory, screenObjects, unchangedBase } from '../height-scene';
 import type { LightScene } from '../height-scene';
-import { inPixels, pasteValues } from './cut-values';
 import { drawPart } from './draw-part';
+import { inPixels } from './in-pixels';
+import { isMeeting } from './is-meeting';
+import { pasteValues } from './paste-values';
 import { patchLights } from './patch-lights';
 import { planPatch } from './plan-patch';
-import { SKY_CHANNEL } from './scene-patch.constants';
+import { PATCHED_VALUES, SKY_CHANNEL } from './scene-patch.constants';
 import type { PatchInput, PatchPlan, ScenePatch, TileBox } from './scene-patch.type';
-import { isMeeting } from './tile-box';
-
-const VALUES = ['surface', 'plan', 'marks', 'tint', 'land'] as const;
 
 const hasSky = ({ marks, width }: LightScene, crop: TileBox): boolean => {
   const { left, top, right, bottom } = inPixels(crop, TILE_PX);
@@ -20,7 +19,7 @@ const hasSky = ({ marks, width }: LightScene, crop: TileBox): boolean => {
 
 const pasteScene = (scene: LightScene, part: LightScene, { inner, crop }: PatchPlan): void => {
   const boxes = { cols: scene.width, box: inPixels(crop, TILE_PX), inner: inPixels(inner, TILE_PX) };
-  for (const name of VALUES) {
+  for (const name of PATCHED_VALUES) {
     const to = scene[name], from = part[name];
     if (to && from) pasteValues(to, from, { ...boxes, channels: from.length / (part.width * part.height) });
   }
