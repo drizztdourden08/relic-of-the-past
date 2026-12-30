@@ -34,7 +34,7 @@ const drawPicture = (renderer: Renderer, frame: LightFrame, shown: readonly Show
       setCrossing(gl, at === 0 ? 1 : shownPart.part.share);
       run(shownPart, NO_GAP, scissor);
     }
-    if (isCrossing && first && second) {
+    if (isCrossing) {
       setGapBlend(gl);
       run(second, gapInputs(second.part, first.part));
     }
