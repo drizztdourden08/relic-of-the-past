@@ -28523,6 +28523,20 @@
       "castsShadows": false
     },
     {
+      "id": "presence",
+      "name": "Somebody is there",
+      "color": "#ffffff",
+      "strength": 0.6,
+      "reach": 30,
+      "height": 12,
+      "flicker": {
+        "amount": 0.07,
+        "speed": 0.7
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
       "id": "bubble",
       "name": "Bubble",
       "color": "#ffc6d0",
@@ -34150,6 +34164,484 @@
         }
       },
       {
+        "id": "wizzrobe-here",
+        "target": "target-wizzrobe",
+        "cast": "sprite",
+        "types": [
+          155
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 3
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ffe3a0",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "wizzrobe-casting",
+        "target": "target-wizzrobe",
+        "cast": "sprite",
+        "types": [
+          155
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "field": "behavior",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ffe08a",
+          "reach": 46
+        },
+        "share": 1.5,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "blue-zazak-here",
+        "target": "target-blue-zazak",
+        "cast": "sprite",
+        "types": [
+          165
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#e0503e",
+          "reach": null
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "red-zazak-here",
+        "target": "target-red-zazak",
+        "cast": "sprite",
+        "types": [
+          166
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#e0503e",
+          "reach": null
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "stalfos-here",
+        "target": "target-stalfos",
+        "cast": "sprite",
+        "types": [
+          167
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#bcd4ff",
+          "reach": null
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "yellow-stalfos-here",
+        "target": "target-yellow-stalfos",
+        "cast": "sprite",
+        "types": [
+          133
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#d6dcff",
+          "reach": null
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "stalfos-knight-here",
+        "target": "target-stalfos-knight",
+        "cast": "sprite",
+        "types": [
+          145
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 10,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#bcd4ff",
+          "reach": 36
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "gibdo-here",
+        "target": "target-gibdo",
+        "cast": "sprite",
+        "types": [
+          139
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#9ad873",
+          "reach": null
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "green-eyegore-eye",
+        "target": "target-green-eyegore",
+        "cast": "sprite",
+        "types": [
+          131
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 12,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ffd84a",
+          "reach": 34
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "red-eyegore-eye",
+        "target": "target-red-eyegore",
+        "cast": "sprite",
+        "types": [
+          132
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 12,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ff8a4a",
+          "reach": 34
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "lynel-here",
+        "target": "target-lynel",
+        "cast": "sprite",
+        "types": [
+          208
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 10,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ff7446",
+          "reach": 36
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "hinox-here",
+        "target": "target-hinox",
+        "cast": "sprite",
+        "types": [
+          17
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 10,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ff9a5c",
+          "reach": 36
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "moblin-here",
+        "target": "target-moblin",
+        "cast": "sprite",
+        "types": [
+          18
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ffa268",
+          "reach": null
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "zora-here",
+        "target": "target-zora",
+        "cast": "sprite",
+        "types": [
+          86
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 6,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#7fd6cf",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "thief-here",
+        "target": "target-thief",
+        "cast": "sprite",
+        "types": [
+          196
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "presence",
+        "own": {
+          "color": "#ffd9b0",
+          "reach": null
+        },
+        "share": 0.6,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
         "id": "wall-spark",
         "target": "target-spark",
         "cast": "sprite",
@@ -34168,17 +34660,17 @@
         },
         "kind": "fire-small",
         "own": {
-          "color": null,
-          "reach": null
+          "color": "#f4d3dc",
+          "reach": 64
         },
-        "share": 1,
+        "share": 1.4,
         "isItself": true,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
         "glow": {
           "effect": "spark",
-          "color": "#ffb04a",
+          "color": "#efc9ff",
           "strength": 0.7,
           "spread": 8
         }
