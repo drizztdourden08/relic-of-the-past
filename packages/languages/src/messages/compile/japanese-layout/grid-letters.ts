@@ -7,7 +7,7 @@ const blocksOf = (cells: readonly SetCell[]): number[][] => {
   return used.reduce<number[][]>((blocks, isUsed, column) => {
     if (!isUsed) return blocks;
     const last = blocks.at(-1);
-    if (last && last.at(-1) === column - 1) last.push(column);
+    if (last?.at(-1) === column - 1) last.push(column);
     else blocks.push([column]);
     return blocks;
   }, []);

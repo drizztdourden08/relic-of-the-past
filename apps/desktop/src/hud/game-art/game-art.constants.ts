@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind constants */
-const GAME_ART: Map<string, string> = new Map();
+const GAME_ART = new Map<string, string>();
 
 const GAME_ART_FOLDER = 'art/game/';
 

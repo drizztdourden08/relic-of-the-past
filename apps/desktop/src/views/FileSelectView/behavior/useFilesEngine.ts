@@ -3,11 +3,12 @@ import { useCallback, useMemo } from 'react';
 import { FRESH_MENU, layoutMenu, menuScope, reduceMenu } from '@rotp/hud';
 import type { HudFilesEffect, HudMenuState } from '@rotp/hud';
 import { filesMenuData } from '@app/file-select';
+import { NO_SCOPE } from '../FileSelectView.constants';
 import type { FilesEngine, FilesEngineInput } from '../FileSelectView.type';
 import { isFilesEffect } from './is-files-effect';
 
 const useFilesEngine = ({ files, view, size, ctx }: FilesEngineInput): FilesEngine => {
-  const { words, filledSlots, controls, scope } = ctx;
+  const { words, filledSlots, controls, scope = NO_SCOPE } = ctx;
   const { page } = view;
   const input = useMemo(
     () => ({ data: filesMenuData(view, size, scope), size, words, filledSlots, controls }), [controls, filledSlots, scope, size, view, words],

@@ -6,8 +6,9 @@ import { useHudWords } from '@app/hooks/useHudWords';
 import { HudBox } from '@app/primitives/HudBox';
 import { getSpritesBase } from '@rotp/game-data';
 import { HudNodeRenderer } from '../../../../compounds/HudNodeRenderer';
-import { THUMB_BOX, THUMB_CONTENT, THUMB_PAGE, THUMB_SCALE, THUMB_VIEW } from './FilesThumb.constants';
+import { THUMB_CONTENT, THUMB_PAGE, THUMB_SCALE, THUMB_VIEW } from './FilesThumb.constants';
 import type { FilesThumbProps } from './FilesThumb.type';
+import './FilesThumb.css';
 
 const FilesThumb = ({ layout }: FilesThumbProps) => {
   const words = useHudWords();
@@ -20,7 +21,7 @@ const FilesThumb = ({ layout }: FilesThumbProps) => {
   }, [files, words]);
 
   return (
-    <HudBox style={THUMB_BOX} aria-hidden>
+    <HudBox className="files-thumb" aria-hidden>
       {drawn && (
         <HudNodeRenderer
           nodes={drawn.placed} scale={THUMB_SCALE} content={THUMB_CONTENT} spritesBase={getSpritesBase()} dataScope={drawn.numbers}

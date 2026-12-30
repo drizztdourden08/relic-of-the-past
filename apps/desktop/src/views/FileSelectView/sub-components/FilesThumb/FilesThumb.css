@@ -1,0 +1,7 @@
+/* @layer renderer-hud @kind style */
+.files-thumb {
+  position: relative;
+  width: 159px;
+  height: 89px;
+  overflow: hidden;
+}

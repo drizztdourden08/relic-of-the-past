@@ -76,12 +76,16 @@ static bool ThreePlaces(void) {
   return message == 0x185 || (message >= 6 && message <= 8);
 }
 
+static bool HoldsGame(int k) {
+  return k < kFiles && WORD(g_zenv.sram[k * kFileBytes + kUsedMark]) == 0x55aa;
+}
+
 static void ReadFile(int k) {
   const uint8 *file = g_zenv.sram + k * kFileBytes;
   FileView *out = &g_view.files[k];
   memcpy(out->name, file + kSrmOffs_Name, sizeof(out->name));
   out->deaths = WORD(file[kSrmOffs_DiedCounter]);
-  out->used = WORD(file[kUsedMark]) == 0x55aa;
+  out->used = HoldsGame(k);
   out->hearts = file[kSrmOffs_Health] >> 3;
   out->sword = file[kSrmOffs_Sword];
   out->shield = file[kSrmOffs_Shield];
@@ -214,10 +218,15 @@ int FileSelectHost_Input(int inputs) {
   return On() ? inputs | kButtonA : inputs;
 }
 
+// True on the questions whose first answer destroys a game.
+static bool QuestionDestroys(void) {
+  if (main_module_index == kModule_Erase) return submodule_index == kErase_Question;
+  return main_module_index == kModule_Copy && submodule_index == kCopy_Question && HoldsGame(selectfile_R18 >> 1);
+}
+
 void FileSelectHost_FrameEnd(void) {
-  bool asked = main_module_index == kModule_Erase && submodule_index == kErase_Question;
-  bool new_question = asked && !(g_last_module == kModule_Erase && g_last_submodule == kErase_Question);
+  bool is_new = main_module_index != g_last_module || submodule_index != g_last_submodule;
   g_last_module = main_module_index;
   g_last_submodule = submodule_index;
-  if (new_question && On()) selectfile_R16 = 1;
+  if (is_new && On() && QuestionDestroys()) selectfile_R16 = 1;
 }

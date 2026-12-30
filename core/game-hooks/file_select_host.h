@@ -11,7 +11,7 @@
 enum { kFileSelectHost_Gate = 1u << 21 };
 
 // Called by GameHook_ModuleFrameEnd. The question before a file is erased opens on its second line, which
-// keeps the file.
+// keeps the file. So does the question before a copy replaces a file that holds a game.
 void FileSelectHost_FrameEnd(void);
 
 // select_file.c NameFile_DoTheNaming, every frame, with the Latin grid it reads: the set's own or the US one.

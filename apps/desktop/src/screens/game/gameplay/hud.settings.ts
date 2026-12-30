@@ -41,8 +41,8 @@ const sections: SectionDef[] = [
       { key: 'originalTitle', label: msg('settings-hud:original-title.label'), description: msg('settings-hud:original-title.description'), keywords: 'title screen original japanese us cartridge logo plate', control: { kind: 'choice', options: originalTitles } },
       { key: 'titleMotion', label: msg('settings-hud:title-motion.label'), description: msg('settings-hud:title-motion.description'), keywords: 'title motion parallax drift clouds still', control: { kind: 'choice', options: titleMotions } },
       { key: 'titleSword', label: msg('settings-hud:title-sword.label'), description: msg('settings-hud:title-sword.description'), hint: msg('settings-hud:title-sword.hint'), keywords: 'title sword fighter master tempered golden progress' },
-      { key: 'fileSelectLook', label: msg('settings-hud:file-select-look.label'), description: msg('settings-hud:file-select-look.description'), keywords: 'file select save copy erase name entry enhanced majora modern relic original japanese look menu' },
       { key: 'titleFollowsProgress', label: msg('settings-hud:title-follows-progress.label'), description: msg('settings-hud:title-follows-progress.description'), keywords: 'title progress save sword tier dark world' },
+      { key: 'fileSelectLook', label: msg('settings-hud:file-select-look.label'), description: msg('settings-hud:file-select-look.description'), keywords: 'file select save copy erase name entry enhanced majora modern relic original japanese look menu' },
     ],
   },
   {

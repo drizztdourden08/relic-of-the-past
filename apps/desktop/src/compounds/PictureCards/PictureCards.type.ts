@@ -11,4 +11,4 @@ interface PictureCardsProps<T extends string> {
   onPick: (value: T) => void;
 }
 
-export type { PictureCard, PictureCardsProps };
+export type { PictureCardsProps };

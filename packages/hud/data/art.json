@@ -1,6 +1,6 @@
 {
   "art/game/scales": { "w": 16, "h": 16 },
-  "art/game/title-plate": { "w": 161, "h": 32 },
+  "art/game/title-plate": { "w": 161, "h": 32, "edges": [8, 16, 8, 16] },
   "art/game/frame": { "w": 224, "h": 160, "edges": [8, 8, 8, 8] },
   "art/files/dust": { "w": 24, "h": 36 },
   "art/files/dust-gold": { "w": 24, "h": 36 },

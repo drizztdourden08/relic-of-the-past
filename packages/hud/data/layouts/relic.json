@@ -258,10 +258,39 @@
               "type": "repeat",
               "count": 20,
               "child": {
-                "kind": "element",
+                "kind": "container",
                 "id": "files-heart",
-                "element": {"type": "shape", "shape": "heart", "look": "flat", "fill": 1, "colors": {"fill": "$heart", "empty": "$heart-empty", "rim": "rgba(20, 10, 10, 0.55)"}},
+                "layout": "grid",
+                "columns": ["fill"],
+                "rows": ["fill"],
+                "justifyItems": "start",
+                "alignItems": "start",
                 "size": {"w": {"px": 6.2}, "h": {"px": 6.2}},
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "files-heart-light",
+                    "element": {"type": "shape", "shape": "heart", "look": "flat", "fill": 1, "colors": {"fill": "$heart", "empty": "$heart-empty", "rim": "rgba(20, 10, 10, 0.55)"}},
+                    "size": {"w": {"px": 6.2}, "h": {"px": 6.2}},
+                    "place": {"column": 1, "row": 1},
+                    "visible": {"from": "data", "expr": "here == 0 and target == 0"}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "files-heart-dark",
+                    "element": {
+                      "type": "shape",
+                      "shape": "heart",
+                      "look": "flat",
+                      "fill": 1,
+                      "colors": {"fill": "#c4201e", "empty": "$heart-empty", "rim": "rgba(20, 10, 10, 0.55)"},
+                      "outline": {"width": 0.5, "steps": [{"from": 0, "color": "rgba(20, 10, 10, 0.55)"}]}
+                    },
+                    "size": {"w": {"px": 6.2}, "h": {"px": 6.2}},
+                    "place": {"column": 1, "row": 1},
+                    "visible": {"from": "data", "expr": "here == 1 or target == 1"}
+                  }
+                ],
                 "visible": {"from": "data", "expr": "index < file_hearts"}
               }
             }
@@ -5660,7 +5689,7 @@
                   "kind": "element",
                   "id": "files-book",
                   "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": {"px": 176}},
+                  "size": {"w": "fill", "h": {"px": 200}},
                   "place": {"column": 1, "row": 1},
                   "margin": {"top": -1},
                   "style": {"picture": {"file": "art/relic/frame", "zoom": 0.66}}

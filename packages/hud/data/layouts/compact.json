@@ -3417,16 +3417,17 @@
                   "rows": ["fill"],
                   "justifyItems": "start",
                   "alignItems": "start",
-                  "size": {"w": {"px": 167}, "h": {"px": 33.2}},
+                  "size": {"w": {"px": {"from": "data", "expr": "max(167, min(230, view_wide - 20) * (file_asked > 0))"}}, "h": {"px": 33.2}},
                   "margin": {"top": 7.6},
                   "place": {"column": 1, "row": 1},
                   "children": [
                     {
                       "kind": "element",
                       "id": "files-title-wood",
-                      "element": {"type": "sprite", "file": "art/game/title-plate", "outline": false},
-                      "size": {"w": {"px": 167}, "h": {"px": 33.2}},
-                      "place": {"column": 1, "row": 1}
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": "fill"},
+                      "place": {"column": 1, "row": 1},
+                      "style": {"picture": {"file": "art/game/title-plate", "zoom": 1.037, "repeat": true}}
                     },
                     {
                       "kind": "element",

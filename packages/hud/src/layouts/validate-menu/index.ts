@@ -1,3 +1,4 @@
 /* @layer shared-hud @kind barrel */
-export { validateFiles, validateMenu } from './validate-menu';
+export { validateFiles } from './validate-files';
+export { validateMenu } from './validate-menu';
 export { validateQuick } from './validate-quick';

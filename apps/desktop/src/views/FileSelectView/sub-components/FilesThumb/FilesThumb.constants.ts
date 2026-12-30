@@ -1,5 +1,4 @@
 /* @layer renderer-hud @kind constants */
-import type { CSSProperties } from 'react';
 import type { Size } from '@rotp/hud';
 import type { FilesPageId } from '@app/file-select';
 import type { HudNodeContent } from '../../../../compounds/HudNodeRenderer';
@@ -7,10 +6,6 @@ import type { HudNodeContent } from '../../../../compounds/HudNodeRenderer';
 const THUMB_VIEW: Size = { w: 398, h: 224 };
 const THUMB_SCALE = 0.4;
 const THUMB_PAGE: FilesPageId = 'files';
-
-const THUMB_BOX: CSSProperties = {
-  position: 'relative', overflow: 'hidden', width: Math.floor(THUMB_VIEW.w * THUMB_SCALE), height: Math.floor(THUMB_VIEW.h * THUMB_SCALE),
-};
 
 const EMPTY_SLOT = { itemSprite: null, role: 'none', dimmed: true } as const;
 
@@ -23,4 +18,4 @@ const THUMB_CONTENT: HudNodeContent = {
   glyph: () => null,
 };
 
-export { THUMB_BOX, THUMB_CONTENT, THUMB_PAGE, THUMB_SCALE, THUMB_VIEW };
+export { THUMB_CONTENT, THUMB_PAGE, THUMB_SCALE, THUMB_VIEW };
