@@ -32,7 +32,7 @@ const createLifeKeeper = (): LifeKeeper => {
     pasts.set(body.key, past);
     const fresh = splash && frame.shown.hasSplashes && isNewSplash(splash, splashes) ? splash : null;
     if (fresh) splashes.push(fresh);
-    return { body, past, pushes: pushesOf({ body, before, past, splash: fresh }) };
+    return { body, past, pushes: pushesOf({ body, before, past, splash: fresh, shown: frame.shown }) };
   };
 
   return {
@@ -49,7 +49,7 @@ const createLifeKeeper = (): LifeKeeper => {
       stampSplashes(stamps, frame);
       const list = new Float32Array(PUSH_LIMIT * PARTS);
       list.set([...moved.flatMap(({ pushes }) => pushes), ...landed, ...footPushes(frame)].slice(0, PUSH_LIMIT).flat());
-      return { stamps, ...lifeLists(bodies), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
+      return { stamps, ...lifeLists(bodies, shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
     },
   };
 };

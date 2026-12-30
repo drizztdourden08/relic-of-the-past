@@ -65,6 +65,12 @@ interface LifeFrame {
   time: number;
 }
 
+interface OldWaterOwners {
+  whirls: ReadonlySet<number>;
+  blue: ReadonlySet<number>;
+  swimmers: ReadonlySet<number>;
+}
+
 interface WaterLife {
   stamps: StampLayer;
   bodies: Float32Array;
@@ -88,4 +94,4 @@ interface StampAt {
   way: readonly [x: number, y: number];
 }
 
-export type { Body, BodyPast, Depth, LifeFrame, LifeKeeper, Push, Splash, SplashKind, StampAt, StampLayer, WaterLife };
+export type { Body, BodyPast, Depth, LifeFrame, LifeKeeper, OldWaterOwners, Push, Splash, SplashKind, StampAt, StampLayer, WaterLife };
