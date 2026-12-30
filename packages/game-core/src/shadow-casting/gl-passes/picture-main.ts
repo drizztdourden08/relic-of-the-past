@@ -130,6 +130,7 @@ void main() {
       spot.mirror = relief.b * paint.a;
       spot.lit = mix(spot.lit, 1.0, WATER_CLEARS * paint.a);
       spot.corner = mix(spot.corner, 1.0, WATER_CLEARS * paint.a);
+      spot.feet *= 1.0 - paint.a;
     }
     color = shine(art, spot, area, frame) * (1.0 - UNDER_FEET * spot.feet);
     if (isWet(mask.r) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
