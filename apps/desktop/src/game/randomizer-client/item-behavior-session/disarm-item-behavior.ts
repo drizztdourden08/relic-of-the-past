@@ -6,6 +6,7 @@ import { clearMinigameTables } from '../../minigames';
 import { clearMedallionGates } from '../../medallion-gates';
 import { armBushes } from '../../bushes';
 import { armEnemies } from '../../enemies';
+import { armFlying } from '../../flying';
 import { armOneHit } from '../../one-hit';
 import { armTraps } from '../../traps';
 import { armOpenStart } from '../../open-start';
@@ -32,6 +33,7 @@ const disarmItemBehavior = (): void => {
   armOpenStart();
   armBushes(undefined);
   armEnemies({});
+  armFlying();
   armOneHit();
   armTraps();
   armStartItems({});

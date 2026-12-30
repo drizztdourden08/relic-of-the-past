@@ -6,6 +6,7 @@ import type { SeedBushes } from '../bushes';
 import type { SeedDrops } from '../drops';
 import type { EnemyNumbers } from '../enemy-numbers';
 import type { SellerTermsView } from '../sellers';
+import type { Flying } from '../flying';
 import type { SeedTellers } from '../tellers';
 import type { SeedThieves } from '../thieves';
 import type { OneHit } from '../one-hit';
@@ -29,6 +30,7 @@ interface SeedTwists {
   enemyNumbers?: EnemyNumbers;
   drops?: SeedDrops;
   thieves?: SeedThieves;
+  flying?: Flying;
 }
 
 export type { SeedTwists };

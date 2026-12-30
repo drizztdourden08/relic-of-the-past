@@ -13,6 +13,7 @@ import { armMinigameTables } from '../minigames';
 import { armMedallionGates } from '../medallion-gates';
 import { armBushes } from '../bushes';
 import { armEnemies } from '../enemies';
+import { armFlying } from '../flying';
 import { armOneHit } from '../one-hit';
 import { armOpenStart } from '../open-start';
 import { armSellerPrices } from '../seller-prices';
@@ -77,6 +78,7 @@ const armSessionFromPlacement = async (
   armOneHit(placement.oneHit);
   armTraps(placement.traps);
   armEnemies(placement);
+  armFlying(placement.flying);
   armReceiptGates();
   armDungeonItemGrants();
   armStartItems(placement);

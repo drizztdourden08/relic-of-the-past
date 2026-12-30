@@ -132,7 +132,7 @@
   "timer.card.sittings": "Sittningar",
   "timer.card.counts": "Räknare",
   "timer.card.countsLine": "Dödsfall: {deaths}, spara och avsluta: {saveQuits}, omstarter: {resets}",
-  "timer.card.states": "States",
+  "timer.card.states": "Sparade lägen",
   "timer.card.statesLine": "Sparade: {saves}, laddade: {loads}",
   "timer.card.penalty": "Laddningsstraff",
   "timer.card.vanillaSafe": "Original säker",

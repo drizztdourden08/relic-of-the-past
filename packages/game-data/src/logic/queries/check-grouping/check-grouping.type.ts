@@ -14,6 +14,7 @@ interface RunContext {
   spheres?: ReadonlyMap<string, number>;
   liveItems?: ReadonlyMap<string, ItemId>;
   hidesClosed?: boolean;
+  untold?: ReadonlySet<string>;
   leftOpen?: ReadonlySet<string>;
   tricks?: ReadonlyMap<string, string>;
   places?: PlaceCounts;

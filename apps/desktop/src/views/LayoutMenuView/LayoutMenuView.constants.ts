@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind constants */
+import type { BirdLandings } from '@rotp/game-core';
 import type { HudHeroPose, HudMenuEffect, HudMenuPress, HudScreenSide } from '@rotp/hud';
 import { FLOOR_ENTRY, ROOM_ENTRY } from '@app/game/map-view';
 import type { GameSnapshot, MenuEngine } from './LayoutMenuView.type';
@@ -38,7 +39,7 @@ const PRESSED_MS = 260;
 
 const OPTIONS_PAGE = 'game/picture';
 
-const FIRST_LANDING = 1;
+const NO_LANDINGS: BirdLandings = { light: [], dark: [] };
 
 const MAP_EFFECTS: ReadonlySet<HudMenuEffect['do']> = new Set([
   'step-floor', 'show-floor', 'step-zoom', 'set-pin', 'other-world', 'step-landing', 'fly',
@@ -57,7 +58,7 @@ const ROOM_ADDRESS = new RegExp(`#${ROOM_ENTRY}(\\d+)`);
 const FLOOR_ADDRESS = new RegExp(`#${FLOOR_ENTRY}(\\d+)`);
 
 export {
-  FIRST_LANDING, FLOOR_ADDRESS, HERO_ACTIONS, HERO_FACING, HIDDEN_SCALE, LONGEST_PAN_MS, MAP_EFFECTS, NOTHING_DRAWN, NOT_TAKEN, OPTIONS_PAGE,
+  FLOOR_ADDRESS, HERO_ACTIONS, HERO_FACING, HIDDEN_SCALE, LONGEST_PAN_MS, MAP_EFFECTS, NO_LANDINGS, NOTHING_DRAWN, NOT_TAKEN, OPTIONS_PAGE,
   PAN_PER_SECOND,
   PRESSED_MS, QUICK_CANCEL, REPEAT_DELAY_MS, REPEAT_EVERY_MS, ROOM_ADDRESS, SHORTEST_STEP_MS, SLIDE_OUT, SLOW_STEP_MS, TILT_SPEED,
   WHEEL_SPEED,

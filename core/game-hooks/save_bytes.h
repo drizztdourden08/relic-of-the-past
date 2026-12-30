@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4BF, 0xF4D4-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4BF, 0xF4D4-0xF4D7, 0xF4DB-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -187,6 +187,13 @@
 #define SRM_TELLER 0xF4C8
 #define SRM_TELLER_COUNT 12
 
+// ─── 0xF4D8-0xF4DA: flight/flight_rules.c, where the bird may bring the player back to ───
+// SRM_FLIGHT_BEEN: one bit per landing place he has been to, a byte per world, the Light World first.
+// SRM_FLIGHT_DARK_SEEN: 1 once he has stood in the Dark World. Only written while a seed asks for it.
+#define SRM_FLIGHT_BEEN 0xF4D8
+#define SRM_FLIGHT_BEEN_COUNT 2
+#define SRM_FLIGHT_DARK_SEEN 0xF4DA
+
 // ─── 0xF4DB-0xF4DC: one_hit.c, the seconds a seed's one hit has waited ───
 // Counted only while the seed waits for a number of minutes, and only in play. Zero in every other file.
 #define SRM_ONE_HIT_SECONDS 0xF4DB
@@ -255,8 +262,10 @@ _Static_assert(SRM_GROVE_TRIES >= SRM_GROVE_WON + SRM_GROVE_WON_COUNT && SRM_GRO
                "the bytes of the games in the grove overlap each other");
 _Static_assert(SRM_TELLER >= SRM_GROVE_RESULTS_READ + SRM_GROVE_RESULTS_READ_COUNT,
                "what the fortune tellers sold overlaps the games in the grove");
-_Static_assert(SRM_ONE_HIT_SECONDS >= SRM_TELLER + SRM_TELLER_COUNT,
-               "the wait of the one hit overlaps what the fortune tellers sold");
+_Static_assert(SRM_FLIGHT_BEEN >= SRM_TELLER + SRM_TELLER_COUNT && SRM_FLIGHT_DARK_SEEN >= SRM_FLIGHT_BEEN + SRM_FLIGHT_BEEN_COUNT,
+               "the bytes of the flights overlap what the fortune tellers sold or each other");
+_Static_assert(SRM_ONE_HIT_SECONDS >= SRM_FLIGHT_DARK_SEEN + 1,
+               "the wait of the one hit overlaps the bytes of the flights");
 _Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_ONE_HIT_SECONDS + 2,
                "the Four Sword parts overlap the wait of the one hit");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,

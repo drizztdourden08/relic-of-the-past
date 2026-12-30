@@ -13,6 +13,7 @@ import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
 import type { ElsewhereDungeons } from './elsewhere';
 import type { SellerTermsView } from './sellers';
 import type { EnemyNumbers } from './enemy-numbers';
+import type { Flying } from './flying';
 import type { UniversalKeys } from './universal-keys';
 import type { OneHit } from './one-hit';
 import type { SeedTraps } from './traps';
@@ -76,6 +77,7 @@ interface WorldOptions {
   universalKeys?: UniversalKeys | undefined;
   enemyNumbers?: EnemyNumbers | undefined;
   elsewhere?: ElsewhereDungeons | undefined;
+  flying?: Flying | undefined;
   oneHit?: OneHit | undefined;
   traps?: SeedTraps | undefined;
   actTokens?: ReadonlySet<ActToken>;
