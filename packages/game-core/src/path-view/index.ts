@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
-export type { PathCameFrom, PathCover, PathRoomSecret } from './path-view.type';
+export type { PathCameFrom, PathCover } from './path-view.type';
 export { pathHasSprite } from './path-has-sprite';
 export { readPathAsLink } from './read-path-as-link';
 export { readPathBird } from './read-path-bird';

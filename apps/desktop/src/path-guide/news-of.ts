@@ -10,14 +10,20 @@ const closedNews = ({ workAt, lock }: PathLeg): PathNews => {
 
 const fliesFirst = ({ landing, workAt, lock }: PathLeg): boolean => landing !== null && workAt === null && lock === null;
 
-const newsOf = (leg: PathLeg, stopsAtHidden: boolean): PathNews => {
-  const { hiddenAt, workAt, hasWork, trick, isGoalHidden } = leg;
-  if (isGoalHidden && !hasWork) return 'hidden';
-  if (stopsAtHidden && hiddenAt !== null && hiddenAt <= (workAt ?? hiddenAt)) return 'hidden';
-  if (fliesFirst(leg)) return 'fly';
-  if (hasWork) return closedNews(leg);
+const hidesFirst = ({ hiddenAt, workAt, hasWork, isGoalHidden }: PathLeg, stopsAtHidden: boolean): boolean => {
+  if (isGoalHidden && !hasWork) return true;
+  return stopsAtHidden && hiddenAt !== null && hiddenAt <= (workAt ?? hiddenAt);
+};
+
+const openNews = ({ trick, cells, end }: PathLeg): PathNews => {
   if (trick !== null) return 'trick';
-  return leg.cells.length < LEAST_CELLS && leg.end !== 'door' ? 'here' : 'shown';
+  return cells.length < LEAST_CELLS && end !== 'door' ? 'here' : 'shown';
+};
+
+const newsOf = (leg: PathLeg, stopsAtHidden: boolean): PathNews => {
+  if (hidesFirst(leg, stopsAtHidden)) return 'hidden';
+  if (fliesFirst(leg)) return 'fly';
+  return leg.hasWork ? closedNews(leg) : openNews(leg);
 };
 
 export { newsOf };
