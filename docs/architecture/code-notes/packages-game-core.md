@@ -903,6 +903,18 @@ token measures by its slot.
 - enableAudio is no longer in the UI and is always kept on.
 - The settings key `offscreenAI` and the INI key `PauseOffscreenAI` keep their names: they are persisted or wire names, and "AI" there means enemy behaviour. The reader for that setting is `offscreenEnemyMode`.
 
+## packages/game-core/src/hd-water/
+
+The water of the game, drawn anew. The core tells for every pixel the colour number that won it, and in rooms also the one the second screen mixes in (`light_scene_entries.c`). A pixel is water when that number is a water colour (palette row 7) and the ground painted it, so whatever stands above the water stays as it is. No list of places and no painted mask exists.
+
+`water-field` bakes one texture per area or room on the graphics card: distance to the shore, share of shallow water, share of the dark ring under a cliff, falls. It is baked again when the tiles change. The surface shader works in world pixels, so nothing jumps when the picture scrolls or an area changes, and on half game pixels with a few steps of the palette, so it stays pixel art.
+
+What the game does to the picture afterwards is kept: the difference between the drawn pixel and its palette colour is added to the new colour, halved where the game halves it. That covers fades, rain, mist and the half clear water of rooms.
+
+Row 0 of the recorded picture shows row `scroll + 1` of the ground.
+
+With the light on, `water-ground-pass.ts` paints into the light's ground door before anything is lit. Without it, the water has a canvas of its own. Both read `waterFeed`, which is filled once per picture.
+
 ## packages/game-core/src/shadow-casting-types/
 
 The light project. An object is a pattern of 8 px tiles, each named by a hash of its pixels without its palette, so the same tree is found in every area and in every color. `null` in the pattern means any tile. A part's `front` is how many pixels of the picture are wall, the rest is its top; `rise` is the height of a roof, the height of a round part, or the thickness of an upright one. A mood's `direction` is where the sun stands in degrees (0 east, 90 south) and `elevation` how high. A rule picks the mood from the story; the first that fits wins.

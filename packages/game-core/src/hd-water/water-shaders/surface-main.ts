@@ -22,14 +22,16 @@ uint waterAt(ivec2 cell, vec3 plain) {
   uvec2 entry = texelFetch(u_entries, cell, 0).rg;
   uint layer = texelFetch(u_mask, cell, 0).r;
   if (layer < 1u || layer > (u_room > 0.5 ? 3u : 2u)) return 0u;
-  if (u_veil < 0.5) return entry.r;
-  if (layer == 3u) return entry.r;
+  if (u_veil < 0.5 || layer == 3u) return entry.r;
   bool isMixed = distance(plain, colorOf(entry.r)) > 0.03;
   return isMixed ? entry.g : 0u;
 }
 
-float shareOf(ivec2 cell) {
-  return u_veil > 0.5 && texelFetch(u_mask, cell, 0).r < 3u ? u_veil : 1.0;
+float shareOf(ivec2 cell, vec3 plain) {
+  uint layer = texelFetch(u_mask, cell, 0).r, entry = texelFetch(u_entries, cell, 0).r;
+  if (layer == 3u) return 1.0;
+  if (u_veil > 0.0) return u_mixed;
+  return distance(plain, colorOf(entry)) > 0.03 ? u_mixed : 1.0;
 }
 
 void leave() {
@@ -53,7 +55,7 @@ void main() {
   if (IS_RELIEF) { o_color = mix(reliefAt(area), vec4(0.5, 0.5, 0.15, 1.0), fall); return; }
   vec3 color = fall < 0.5 ? openWater(area, v_at, field) : fallingWater(area);
   color = spray(color, area, fall);
-  vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(cell);
+  vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(cell, plain);
   o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength), 1.0);
 }
 `;
