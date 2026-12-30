@@ -8,12 +8,12 @@ const numberIn = (address: RegExp, focus: string | null): number | null => {
   return found === undefined ? null : Number(found);
 };
 
-const useMapPageFocus = (focus: string | null): void => {
-  const { lookAt, showFloor, reset } = useMapPageStore.getState();
+const useMapPageFocus = (focus: string | null, isByMouse: () => boolean): void => {
+  const { pointAt, showFloor, reset } = useMapPageStore.getState();
   const room = numberIn(ROOM_ADDRESS, focus);
   const floor = numberIn(FLOOR_ADDRESS, focus);
 
-  useEffect(() => { if (room !== null) lookAt(room); }, [lookAt, room]);
+  useEffect(() => { if (room !== null) pointAt(room, !isByMouse()); }, [isByMouse, pointAt, room]);
 
   useEffect(() => { if (floor !== null) showFloor(floor); }, [floor, showFloor]);
 

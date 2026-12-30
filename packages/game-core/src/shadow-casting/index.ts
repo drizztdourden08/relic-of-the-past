@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind barrel */
 export { areaColors, isCliffAttribute, isStandingAttribute, readAreaPixels, TILE_PX } from './area-tiles';
 export type { AreaPixels, AreaTiles } from './area-tiles';
+export { nightShare, skyWay } from './day-cycle';
 export { armLightScene, readCoreLight, standingCasts } from './core-frame';
 export type { CoreCast, CoreLightFrame } from './core-frame';
 export { buildLightScene, openGround, outlineHas, screenObjects } from './height-scene';
