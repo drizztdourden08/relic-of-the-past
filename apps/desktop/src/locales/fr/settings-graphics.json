@@ -45,7 +45,7 @@
   "item-sheen.description": "Fait briller les objets posés dans le monde environ chaque seconde, pour qu'un objet au sol se distingue du décor",
   "section.enhancements-indoor.title": "Intérieurs / Donjons",
   "hide-space-beyond-walls.label": "Masquer l'espace derrière les murs",
-  "hide-space-beyond-walls.description": "Noircit l'espace au-delà des murs d'une maison, d'une grotte ou du sanctuaire. La salle elle-même et les donjons restent inchangés",
+  "hide-space-beyond-walls.description": "Noircit l'espace au-delà des murs d'une maison, d'une grotte ou du sanctuaire. Avec Lumière et ombres, aussi dans les donjons",
   "clear-old-room-enemies.label": "Effacer les ennemis entre les salles",
   "clear-old-room-enemies.description": "Quand la salle suivante utilise d'autres images d'ennemis, ceux de la salle que vous quittez disparaissent avant le défilement. Dans le jeu d'origine, ils peuvent devenir des blocs brouillés",
   "section.appearance.title": "Apparence",

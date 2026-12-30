@@ -298,3 +298,7 @@ An online multiworld has no placement of its own, so it is judged over that same
 - The placement the rules answer over is the seed's own, or the one where nothing moved, which is also the fullest world an online session can be judged in.
 - A swap chest reads the stand-in once its item is held (`liveItems`). Only on the plain game: a seed's chests hold what the seed placed, and online knows none of its contents.
 - `countTrackerStats`: the totals follow the Items, Events or Both switch and the shelves rule. The summary counts what the list shows (`isListedRow`), before any search or facet narrows it, so it always equals the sum of the groups. The Items view lists no event, so there a seed's total is its locations (`tracker-count.ts`), the count an Archipelago room keeps.
+
+## apps/desktop/src/hooks/useCoverTouchControls.ts
+
+The one rule for whatever lies over the game on a phone: while it is up, the touch buttons are gone. They fill the window above the game view, so a button of a card below them never gets the finger. The store counts the covers, because the pause menu and a card can be up at the same time and the first to go must not bring the buttons back. A card takes `GameCover`, which does this for it; the picture-lost card and the pause menu have a place of their own and call the hook.

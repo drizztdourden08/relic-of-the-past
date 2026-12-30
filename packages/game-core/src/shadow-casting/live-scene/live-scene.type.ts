@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { GroundBase, LightScene } from '../height-scene';
@@ -36,6 +37,8 @@ interface RoomState {
   index: number;
   words: Uint16Array | null;
   scene: LightScene | null;
+  added: readonly AddedLamp[];
+  lampMark: number;
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;

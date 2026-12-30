@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { castBox } from './cast-box';
+import { castSwitches } from './cast-switches';
 import { drawnOf } from './drawn-of';
 import { THICKEST_BODY, THINNEST_BODY } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
@@ -21,7 +22,7 @@ const drawCast = ({ passes, mask, picture }: Renderer, { part, cast, light, fram
       u_body: [cast.x - place.left - cast.halfWidth, cast.top - place.top, cast.halfWidth * 2, cast.foot - cast.top], u_frame: [view.width, view.height], u_drawn: drawnOf(frame),
       u_lamp: [lamp?.height ?? 0, lamp?.away ?? 0, cast.upright],
     },
-    floats: { u_share: light.share, u_isLamp: lamp ? 1 : 0, u_isWhole: use === 'channel' ? 1 : 0, u_isTint: use === 'tint' ? 1 : 0 },
+    floats: castSwitches(cast, light, use),
     uints: { u_cast: cast.number },
   });
 };
