@@ -26,6 +26,8 @@ void TrapStart_Begin(void) {
   g_start.left = kStartFrames;
 }
 
+void TrapStart_End(void) { g_start.left = 0; }
+
 static void KeepReceipt(int k) {
   g_start.kept = true;
   g_start.clock = ancilla_aux_timer[k];

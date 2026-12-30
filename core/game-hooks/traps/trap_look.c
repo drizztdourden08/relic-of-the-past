@@ -71,6 +71,7 @@ void TrapLook_FrameEnd(void) {
     return;
   }
   g_bound = false;
+  TrapStart_End();
 }
 
 void TrapLook_WriteWorldArt(uint8 grant) {

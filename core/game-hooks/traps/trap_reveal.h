@@ -15,6 +15,8 @@ void TrapReveal_Draw(TrapKind kind, int step, uint8 *tiles);
 
 // The receipt of a trap just appeared: Link starts before he holds anything up.
 void TrapStart_Begin(void);
+// The receipt is gone, also when a save was loaded in the middle: the start ends with it.
+void TrapStart_End(void);
 // Holds receipt |k| back while he starts. True as long as it shows nothing yet.
 bool TrapStart_Holds(int k);
 // The pose of the start, in place of the one the game picked. True when it changed it.
