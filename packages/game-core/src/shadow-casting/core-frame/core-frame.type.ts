@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { LandPlace } from '../../land-end';
 import type { AreaTiles } from '../area-tiles';
 import type { FrameMask } from '../renderer';
 import type { HEADER } from './core-frame.constants';
@@ -40,14 +41,17 @@ interface CoreLightFrame {
   mask: FrameMask;
   casts: CoreCast[];
   tiles: () => AreaTiles | null;
+  nextTiles: (area: number) => AreaTiles | null;
   stage: number;
   isRaining: boolean;
   isMisty: boolean;
   hasPendant: boolean;
   isFresh: boolean;
+  isDark: boolean;
   mainModule: number;
   submodule: number;
   area: number;
+  lands: readonly LandPlace[];
   room: CoreRoom | null;
   facing: number;
   hasLinkLight: boolean;
@@ -71,4 +75,12 @@ interface CastView {
   mask: CoreLightFrame['mask'];
 }
 
-export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader, Standing };
+interface TileAddresses {
+  tiles: number;
+  withoutShadows: () => number;
+  vram: number;
+  cgram: number;
+  isBig: boolean;
+}
+
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader, Standing, TileAddresses };

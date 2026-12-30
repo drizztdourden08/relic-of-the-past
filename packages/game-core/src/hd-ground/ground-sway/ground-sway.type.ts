@@ -19,4 +19,4 @@ interface Press {
   dispose: () => void;
 }
 
-export type { GroundWind, Press, PressStep };
+export type { GroundWind, Press };

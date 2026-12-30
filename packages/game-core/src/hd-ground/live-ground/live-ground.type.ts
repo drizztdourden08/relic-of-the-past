@@ -7,21 +7,17 @@ import type { GroundPlace } from '../ground-bake';
 import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
 
-interface GroundAhead {
-  area: number;
-  tiles: () => AreaTiles | null;
-}
-
 interface GroundLook {
   core: CoreLightFrame;
   colors: CoreColors;
-  ahead: GroundAhead | null;
   weather: Pick<WeatherState, 'rain' | 'gloom'>;
   isStill: boolean;
   left: number;
   top: number;
   time: number;
 }
+
+type GroundLife = Pick<GroundScene, 'movers' | 'footRows' | 'wind'>;
 
 interface TileMark {
   words: Uint16Array;
@@ -39,9 +35,20 @@ interface ComingGround {
   next: () => GroundKinds | null;
 }
 
+interface GroundStore {
+  build: (area: number, tiles: AreaTiles) => void;
+  isBuilding: () => boolean;
+  find: (area: number) => KnownGround | undefined;
+  places: () => GroundPlace[];
+  keep: (wanted: readonly number[]) => void;
+  goOn: () => void;
+  compare: (here: KnownGround, tiles: AreaTiles) => void;
+  clear: () => void;
+}
+
 interface LiveGround {
   follow: (look: GroundLook) => GroundScene | null;
   rest: () => void;
 }
 
-export type { ComingGround, GroundAhead, GroundLook, KnownGround, LiveGround, TileMark };
+export type { ComingGround, GroundLife, GroundLook, GroundStore, KnownGround, LiveGround, TileMark };
