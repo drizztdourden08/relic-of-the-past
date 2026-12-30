@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { BLACK_PICTURE, NOTHING, THING_NATURES, WALL_NATURES } from './room-scene.constants';
+import { BLACK_PICTURE, NOTHING, STANDING_NATURES, WALL_NATURES } from './room-scene.constants';
 import type { GroundKind, PictureKind } from './room-scene.type';
 
 const kindOf = (nature: number): PictureKind => {
   if (WALL_NATURES.has(nature)) return 'wall';
-  return THING_NATURES.has(nature) ? 'thing' : 'floor';
+  return STANDING_NATURES.has(nature) ? 'standing' : 'floor';
 };
 
 const groundKinds = (natures: Uint8Array, pictures: readonly string[]): GroundKind[] => {
@@ -16,9 +16,9 @@ const groundKinds = (natures: Uint8Array, pictures: readonly string[]): GroundKi
   }
   return pictures.map((picture, cell) => {
     if (picture === BLACK_PICTURE) return kindOf(natures[cell] ?? 0) === 'wall' ? 'wall' : 'black';
-    const { wall, thing, floor } = counts.get(picture) ?? NOTHING;
-    if (wall >= thing && wall >= floor) return 'wall';
-    return thing > floor ? 'thing' : 'floor';
+    const { wall, standing, floor } = counts.get(picture) ?? NOTHING;
+    if (wall >= standing && wall >= floor) return 'wall';
+    return standing > floor ? 'standing' : 'floor';
   });
 };
 

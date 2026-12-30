@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { GroundBase, LightScene } from '../height-scene';
 
-type PictureKind = 'wall' | 'thing' | 'floor';
+type PictureKind = 'wall' | 'standing' | 'floor';
 type GroundKind = PictureKind | 'black';
 
 interface ShownTiles {
