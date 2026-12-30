@@ -76,7 +76,7 @@ const searchEntries: SearchEntrySeed[] = [
   { label: msg('tricks:super-jump.name'), keywords: ['trick', 'glitch', 'super', 'jump'], anchor: 'trick-super-jump', description: msg('tricks:super-jump.how') },
   { label: msg('tricks:screenwrap.name'), keywords: ['trick', 'glitch', 'screenwrap'], anchor: 'trick-screenwrap', description: msg('tricks:screenwrap.how') },
   { label: msg('tricks:hera-boot-clip.name'), keywords: ['trick', 'glitch', 'hera', 'boot', 'clip'], anchor: 'trick-hera-boot-clip', description: msg('tricks:hera-boot-clip.how') },
-  { label: msg('tricks:eastern-clip.name'), keywords: ['trick', 'glitch', 'eastern', 'clip'], anchor: 'trick-eastern-clip', description: msg('tricks:eastern-clip.how') },
+  { label: msg('tricks:edge-door.name'), keywords: ['trick', 'glitch', 'edge', 'door'], anchor: 'trick-edge-door', description: msg('tricks:edge-door.how') },
   { label: msg('tricks:ancilla-toss.name'), keywords: ['trick', 'glitch', 'ancilla', 'toss'], anchor: 'trick-ancilla-toss', description: msg('tricks:ancilla-toss.how') },
   { label: msg('tricks:somaria-refund.name'), keywords: ['trick', 'glitch', 'somaria', 'refund'], anchor: 'trick-somaria-refund', description: msg('tricks:somaria-refund.how') },
   { label: msg('tricks:bomb-through.name'), keywords: ['trick', 'glitch', 'bomb', 'through'], anchor: 'trick-bomb-through', description: msg('tricks:bomb-through.how') },

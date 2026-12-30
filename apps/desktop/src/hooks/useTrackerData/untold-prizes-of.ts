@@ -11,7 +11,8 @@ const hasCompass = (compasses: number, dungeonId: string): boolean => {
 
 const untoldPrizesOf = ({ placement, compasses, opened }: UntoldPrizesInputs): ReadonlySet<string> => {
   if (placement?.stats.shufflePrizes !== true) return NO_CHECKS;
-  return new Set([...PRIZE_LOCATIONS].filter((location) => {
+  const told = new Set(placement.stats.keptLocations);
+  return new Set([...PRIZE_LOCATIONS].filter((location) => !told.has(location)).filter((location) => {
     const { id, dungeonId } = getCheck(location);
     return !opened.has(id) && !(dungeonId !== undefined && hasCompass(compasses, dungeonId));
   }));

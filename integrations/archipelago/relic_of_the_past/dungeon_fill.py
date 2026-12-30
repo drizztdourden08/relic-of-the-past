@@ -2,7 +2,7 @@
 
 The same passes the engine runs (world/fill/generate.ts, world/fill/dungeon-fill.ts,
 after the reference's fill_dungeons_restrictive): the ten prizes on the ten prize
-slots, shuffled when the profile shuffles them; then every dungeon location
+slots, some of them settled by the profile and the others shuffled in their group; then every dungeon location
 pooled and shuffled, the dungeon items taken highest rank first (big keys, then
 small keys, pinned ones ahead), against a state that holds everything else, each
 pinned item kept to its own dungeon by the location's item rule (set in
@@ -22,14 +22,14 @@ ATTEMPTS = 20
 
 
 def _place_prizes(world, prizes: dict, by_key: dict) -> list:
-    slots = sorted(prizes["vanilla"])
-    items = [prizes["vanilla"][slot] for slot in slots]
-    if prizes["shuffle"]:
-        items = list(prizes["items"])
-        world.random.shuffle(items)
-    for slot, item in zip(slots, items):
+    for slot, item in prizes["fixed"].items():
         by_key[slot].place_locked_item(world.create_item_by_key(item))
-    return [by_key[slot] for slot in slots]
+    for group in prizes["groups"]:
+        items = list(group["items"])
+        world.random.shuffle(items)
+        for slot, item in zip(sorted(group["slots"]), items):
+            by_key[slot].place_locked_item(world.create_item_by_key(item))
+    return [by_key[slot] for slot in sorted(prizes["vanilla"])]
 
 
 def _whole_pool_state(world) -> CollectionState:

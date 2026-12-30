@@ -3,18 +3,13 @@ import type { AccessibilityMode, CapacityBonusSetting, CapacityProfile, Difficul
 import type { ItemPowerSetting } from '@rotp/game-core';
 
 interface RandomizerOptionChoices {
-  keyDropShuffle: boolean;
   deathLink: boolean;
-  includeNpcChecks: boolean;
-  includeWorldItems: boolean;
   bigKeyShuffle: DungeonItemMode;
   smallKeyShuffle: DungeonItemMode;
   compassShuffle: DungeonItemMode;
   mapShuffle: DungeonItemMode;
   shops: ShopScope;
   shopPrices: Readonly<Record<string, OptionValue>>;
-  shufflePrizes: boolean;
-  fluteDigSpot: boolean;
   hints: HintsMode;
   fourSwordPalace: boolean;
   capacityEnabled: boolean;
