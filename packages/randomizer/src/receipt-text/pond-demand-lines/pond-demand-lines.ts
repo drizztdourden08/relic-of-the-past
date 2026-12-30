@@ -14,8 +14,14 @@ const closingOf = (place: PondDemandPlace, voice: ReceiptVoice): string => {
   return ` ${place === 'more' ? closingMore : closingLast}`;
 };
 
+const isFree = (demand: ShopPrice): boolean => demand.currency !== 'item' && demand.amount === 0;
+
 const templatesOf = (demand: ShopPrice, place: PondDemandPlace, voice: ReceiptVoice) => {
   const { demand: texts } = voice.texts;
+  if (isFree(demand)) {
+    const { ask, prompt, yes, award } = texts.free;
+    return { ask, prompt, refuse: texts.goodsRefuse, yes, award: place === 'wish' ? award : undefined };
+  }
   if (demand.currency === 'item') {
     return {
       ask: texts.itemAsk, prompt: texts.itemPrompt, refuse: texts.itemRefuse, award: texts.itemAward, yes: texts.show,
