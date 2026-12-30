@@ -51,7 +51,7 @@ const GameLayer = (props: GameLayerProps) => {
 
   useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
   useShadowCastingLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef });
-  useHdWeatherLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, weatherCanvasRef });
+  useHdWeatherLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, weatherCanvasRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);
   usePauseWhilePictureLost(isPictureLost);

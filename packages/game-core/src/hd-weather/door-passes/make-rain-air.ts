@@ -1,0 +1,31 @@
+/* @layer bridge-wasm @kind logic */
+import type { AirPass, MakePass } from '../../shadow-casting/doors/doors.type';
+import { createPass } from '../../shadow-casting/gl-passes';
+import { rainFrag } from '../weather-gl';
+import { weatherNow } from '../weather-now';
+import { rainVectors } from '../weather-renderer';
+import { worldOf } from './world-of';
+
+const makeRainAir: MakePass<AirPass> = (gl, quad) => {
+  const pass = createPass(gl, quad, rainFrag(true));
+  if (!pass) return null;
+  return {
+    isNeeded: ({ time }) => weatherNow.at(time).rain > 0,
+    draw: (inputs) => {
+      const { view, time, strength, picture, mask, lit } = inputs;
+      const { box, floats, vectors } = rainVectors(weatherNow.at(time), worldOf(inputs), view);
+      const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
+      weatherNow.markLit(time, strength);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      pass.run({
+        target, box, isFlipped: true, vectors, textures: { u_picture: picture, u_mask: mask, u_lit: lit },
+        floats: { ...floats, u_zoom: target.width / view.width, u_share: strength },
+      });
+      gl.disable(gl.BLEND);
+    },
+    dispose: pass.dispose,
+  };
+};
+
+export { makeRainAir };

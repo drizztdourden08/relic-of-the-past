@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { armHdWeather, armLightScene, createLiveWeather, createWeatherRenderer } from '@rotp/game-core';
+import { armHdWeather, armLightScene, createWeatherRenderer, weatherNow } from '@rotp/game-core';
 import { WEATHER_USER } from './useHdWeatherLoop.constants';
 import type { WeatherPicture } from './useHdWeatherLoop.type';
 
@@ -8,9 +8,9 @@ const createWeatherPicture = (canvas: HTMLCanvasElement): WeatherPicture | null 
   if (!renderer) return null;
   return {
     renderer,
-    live: createLiveWeather(renderer),
     dispose: () => {
       armHdWeather([]);
+      weatherNow.reset();
       armLightScene(WEATHER_USER, 'off');
       renderer.dispose();
     },

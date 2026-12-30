@@ -1,27 +1,14 @@
 /* @layer bridge-wasm @kind types */
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
-import type { Flash } from '../storm';
-import type { Wind } from '../wind';
-
-interface CarriedLamp {
-  x: number;
-  y: number;
-  strength: number;
-}
+import type { WeatherState } from '../weather-now';
 
 interface WeatherFrame {
   picture: TexImageSource;
   mask: FrameMask;
   world: readonly [x: number, y: number];
-  time: number;
-  rain: number;
-  dark: number;
-  open: number;
-  flash: Flash;
-  wind: Wind;
-  lamp: CarriedLamp | null;
-  isDarkWorld: boolean;
+  state: WeatherState;
+  share: number;
 }
 
 interface WeatherRenderer {
@@ -47,4 +34,4 @@ interface WeatherGl {
   lit: Layer | null;
 }
 
-export type { CarriedLamp, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
+export type { WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };

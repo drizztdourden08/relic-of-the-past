@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
-export { armHdWeather, readCoreWeather } from './core-weather';
-export { createLiveWeather } from './live-weather';
-export type { LiveWeather } from './live-weather';
+export { armHdWeather } from './core-weather';
+export { weatherNow } from './weather-now';
 export { createWeatherRenderer } from './weather-renderer';
 export type { WeatherRenderer } from './weather-renderer';

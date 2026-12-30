@@ -1,12 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../../shadow-casting/gl-passes';
-import { weatherInputs } from './weather-inputs';
+import { stormInputs } from './storm-inputs';
 import { LIT_SHARE } from './weather-renderer.constants';
 import type { WeatherFrame, WeatherGl } from './weather-renderer.type';
 
 const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
   const { gl, passes, picture, mask, blank } = drawing;
-  const { box, floats, vectors } = weatherInputs(frame);
+  const { box, floats, vectors } = stormInputs(frame);
   const { width, height } = frame.mask;
   const lit = drawing.lit = fitLayer(gl, drawing.lit, Math.round(width * LIT_SHARE), Math.round(height * LIT_SHARE));
   const screen = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
@@ -14,7 +14,7 @@ const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
   passes.light.run({ ...shared, target: lit, textures: { u_picture: picture, u_mask: mask, u_lit: blank } });
   const textures = { u_picture: picture, u_mask: mask, u_lit: lit.texture };
   passes.picture.run({ ...shared, target: screen, isFlipped: true, textures });
-  if (frame.rain <= 0) return;
+  if (frame.state.rain <= 0) return;
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   passes.rain.run({ ...shared, target: screen, isFlipped: true, textures });

@@ -1,7 +1,8 @@
-/* @layer bridge-wasm @kind data */
-import { WEATHER_HEAD } from './weather-head';
+/* @layer bridge-wasm @kind logic */
+import { weatherHead } from './weather-head';
 
-const RAIN_FRAG = `${WEATHER_HEAD}
+const rainFrag = (isLitLinear: boolean): string => `${weatherHead(isLitLinear)}
+uniform float u_share;
 const vec3 DROP_COLOR = vec3(0.7, 0.82, 1.0);
 
 struct Fall { vec2 cell; float speed; float reach; float thin; float share; float salt; };
@@ -63,8 +64,8 @@ void main() {
   vec3 light = litAt(v_at);
   vec3 color = DROP_COLOR * (0.05 + light * 1.15);
   float veil = min(1.0, (rain + drops) * seen);
-  o_color = vec4(sqrt(min(color, vec3(1.0))) * veil, veil * 0.55);
+  o_color = vec4(sqrt(min(color, vec3(1.0))) * veil, veil * 0.55) * u_share;
 }
 `;
 
-export { RAIN_FRAG };
+export { rainFrag };

@@ -1,0 +1,26 @@
+/* @layer bridge-wasm @kind types */
+import type { Flash, StormClock } from '../storm';
+import type { Wind } from '../wind';
+
+interface WeatherState {
+  time: number;
+  area: number;
+  rain: number;
+  open: number;
+  isDarkWorld: boolean;
+  link: readonly [x: number, y: number];
+  hasLamp: boolean;
+  wind: Wind;
+  storm: StormClock;
+  flash: Flash;
+}
+
+interface WeatherNow {
+  at: (time: number) => WeatherState;
+  setGentle: (isGentle: boolean) => void;
+  markLit: (time: number, strength: number) => void;
+  litShare: (time: number) => number;
+  reset: () => void;
+}
+
+export type { WeatherNow, WeatherState };

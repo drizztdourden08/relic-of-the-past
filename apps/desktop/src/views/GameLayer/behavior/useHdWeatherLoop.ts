@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useRef } from 'react';
-import { armHdWeather, armLightScene } from '@rotp/game-core';
+import { armHdWeather, armLightScene, weatherNow } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
 import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
@@ -19,7 +19,7 @@ const isAsked = (): boolean => {
 const isGentle = (): boolean => liveSettingsNow()?.dimFlashes === true || window.matchMedia(LESS_MOTION_QUERY).matches;
 
 const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
-  const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, weatherCanvasRef } = params;
+  const { status, canvasKey, canvasRef, fxCanvasRef, weatherCanvasRef } = params;
   const weatherRef = useRef<WeatherPicture | null>(null);
   const armedRef = useRef(false);
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
@@ -39,17 +39,16 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
         armLightScene(WEATHER_USER, isOn ? 'record' : 'off');
         armedRef.current = isOn;
       };
-      const pace = paceRef.current, step = PICTURE_STEPS[pace.step], plain = fxCanvasRef.current, lit = shadowCanvasRef.current;
+      const pace = paceRef.current, step = PICTURE_STEPS[pace.step], plain = fxCanvasRef.current;
       if (!isAsked() || !step || !plain) {
         if (isAsked()) keepPace(pace, time);
         arm(false);
-        weather.live.rest();
         fxCanvas.hidden = true;
         return;
       }
       arm(true);
-      const picture = lit && !lit.hidden ? lit : plain;
-      const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time, isGentle: isGentle() });
+      weatherNow.setGentle(isGentle());
+      const isDrawn = drawWeatherPicture({ weather, picture: plain, longestSide: step.longestSide, time });
       fxCanvas.hidden = !isDrawn;
       if (isDrawn) keepPace(pace, time);
     },

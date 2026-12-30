@@ -1,5 +1,5 @@
-/* @layer bridge-wasm @kind data */
-const WEATHER_HEAD = `#version 300 es
+/* @layer bridge-wasm @kind logic */
+const weatherHead = (isLitLinear: boolean): string => `#version 300 es
 precision highp float;
 precision highp usampler2D;
 in vec2 v_at;
@@ -30,7 +30,7 @@ float noise(vec2 at) {
 }
 vec3 litAt(vec2 frame) {
   vec3 kept = texture(u_lit, frame / u_frame).rgb;
-  return kept * kept * 2.0;
+  return ${isLitLinear ? 'kept' : 'kept * kept'} * 2.0;
 }
 uint layerAt(vec2 frame) {
   return texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).r;
@@ -38,4 +38,4 @@ uint layerAt(vec2 frame) {
 bool isBare(uint layer) { return layer == 4u || layer == 5u; }
 `;
 
-export { WEATHER_HEAD };
+export { weatherHead };
