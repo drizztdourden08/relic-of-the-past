@@ -12897,7 +12897,7 @@ void Sprite_FortuneTeller(int k) {  // 8dc762
     FortuneTeller_Draw(k);
     if (Sprite_ReturnIfInactive(k))
       return;
-    FortuneTeller_LightOrDarkWorld(k, savegame_is_darkworld >> 6 & 1);
+    FortuneTeller_LightOrDarkWorld(k, GameHook_WorldOfPlace(savegame_is_darkworld) >> 6 & 1);
     break;
   case 1: // dwarf solidity
     if (Sprite_ReturnIfInactive(k))
@@ -12959,7 +12959,7 @@ void FortuneTeller_Draw(int k) {  // 8dcb01
     { 4, -40, 0x4068, 2},
     {-4, -40, 0x0068, 2},
   };
-  int j = (savegame_is_darkworld >> 6 & 1) * 2 + sprite_graphics[k];
+  int j = (GameHook_WorldOfPlace(savegame_is_darkworld) >> 6 & 1) * 2 + sprite_graphics[k];
   Sprite_DrawMultiple(k, &kFortuneTeller_Dmd[j * 3], 3, NULL);
 }
 

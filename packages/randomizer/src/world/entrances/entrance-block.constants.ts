@@ -2,14 +2,18 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { dungeonNameText } from '../display-names/dungeon-name-text';
 import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
-import { AMONG, DUNGEON_WAYS, NEVER_CHOICES } from './entrance-choices.constants';
+import { AMONG, DOOR_WAYS, NEVER_CHOICES, STAY_CHOICES } from './entrance-choices.constants';
 import { MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
 import { entrancePreview } from './entrance-preview';
 import { entranceProblem } from './entrance-problem';
 import type { FieldValues, SettingBlock } from '../setting-pattern';
 import type { EntranceFields } from './entrances.type';
 
-const isMixed = ({ dungeons }: FieldValues): boolean => dungeons === AMONG.value;
+const moveDungeons = ({ dungeons }: FieldValues): boolean => dungeons === AMONG.value;
+
+const moveCaves = ({ caves }: FieldValues): boolean => caves === AMONG.value;
+
+const moveAny = (values: FieldValues): boolean => moveDungeons(values) || moveCaves(values);
 
 const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
   key: 'entrances',
@@ -19,18 +23,25 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
   places: [],
   fields: {},
   common: {
-    dungeons: { kind: 'pick', label: msg('randomizer-world:block.entrances.dungeons'), of: DUNGEON_WAYS, start: 'original' },
+    dungeons: { kind: 'pick', label: msg('randomizer-world:block.entrances.dungeons'), of: DOOR_WAYS, start: 'original' },
+    caves: {
+      kind: 'pick', label: msg('randomizer-world:block.entrances.caves'), help: msg('randomizer-world:block.entrances.caves.help'),
+      of: DOOR_WAYS, start: 'original',
+    },
     move: {
       kind: 'range', label: msg('randomizer-world:block.entrances.move'), help: msg('randomizer-world:block.entrances.move.help'),
-      min: 0, max: WHOLE_SHARE, step: MOVE_STEP, start: [WHOLE_SHARE, WHOLE_SHARE], valueText: (value) => `${value} %`, shown: isMixed,
+      min: 0, max: WHOLE_SHARE, step: MOVE_STEP, start: [WHOLE_SHARE, WHOLE_SHARE], valueText: (value) => `${value} %`, shown: moveAny,
     },
     worlds: {
       kind: 'switch', label: msg('randomizer-world:block.entrances.worlds'), help: msg('randomizer-world:block.entrances.worlds.help'),
-      start: false, shown: isMixed,
+      start: false, shown: moveAny,
     },
     never: {
       kind: 'ticks', label: msg('randomizer-world:block.entrances.never'), help: msg('randomizer-world:block.entrances.never.help', { get rock() { return dungeonNameText('dungeon-012'); } }),
-      of: NEVER_CHOICES, start: ['tower'], shown: isMixed,
+      of: NEVER_CHOICES, start: ['tower'], shown: moveDungeons,
+    },
+    stay: {
+      kind: 'ticks', label: msg('randomizer-world:block.entrances.stay'), of: STAY_CHOICES, start: [], shown: moveCaves,
     },
   },
   presets: [
@@ -46,6 +57,18 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
       label: msg('randomizer-world:block.entrances.preset.both-worlds'),
       help: msg('randomizer-world:block.entrances.preset.both-worlds.help'),
       common: { dungeons: AMONG.value, worlds: true },
+    },
+    {
+      id: 'caves',
+      label: msg('randomizer-world:block.entrances.preset.caves'),
+      help: msg('randomizer-world:block.entrances.preset.caves.help'),
+      common: { caves: AMONG.value },
+    },
+    {
+      id: 'dungeons-and-caves',
+      label: msg('randomizer-world:block.entrances.preset.dungeons-and-caves'),
+      help: msg('randomizer-world:block.entrances.preset.dungeons-and-caves.help'),
+      common: { dungeons: AMONG.value, caves: AMONG.value, worlds: true },
     },
   ],
   preview: entrancePreview,
