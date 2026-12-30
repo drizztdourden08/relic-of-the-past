@@ -7,7 +7,7 @@ const useCanvasDisplaySize = (
   canvasRefs: readonly React.RefObject<HTMLCanvasElement | null>[],
   fitSize: DisplaySize,
   status: string,
-  canvasKey: number,
+  canvasKey: string | number,
 ): void => {
   useEffect(() => {
     const applyStyles = () => {
