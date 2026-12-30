@@ -15,6 +15,10 @@ import { toward } from './toward';
 
 const isSettled = ({ mainModule, submodule }: CoreLightFrame): boolean => mainModule === PAUSE_MODULE || (mainModule === DUNGEON_MODULE && submodule === 0);
 
+const isKnown = (now: RoomState, room: CoreRoom): now is RoomState & { words: Uint16Array } => now.words !== null && now.isDark === room.isDark;
+
+const needsScene = ({ isCarried, words }: RoomState, { isDark }: CoreRoom): boolean => isCarried || isDark || (words !== null && hasFlame(words));
+
 const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom => {
   const now: RoomState = { ...EMPTY_ROOM };
 
@@ -22,13 +26,13 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     now.sinceLook += 1;
     if (isCarried && !now.isCarried && !now.scene) now.words = null;
     now.isCarried ||= isCarried;
-    if (now.words && now.isDark === room.isDark && now.sinceLook < LOOK_EVERY_FRAMES) return;
+    if (isKnown(now, room) && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;
     const tiles = room.tiles();
-    if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
-    now.words = tiles.words.slice();
-    now.isDark = room.isDark;
-    if (now.isCarried || room.isDark || hasFlame(now.words)) now.coming = roomSceneInSteps({ ...tiles, words: now.words }, lights, now.base);
+    if (isKnown(now, room) && sameRoom(now.words, tiles.words)) return;
+    const words = tiles.words.slice();
+    Object.assign(now, { words, isDark: room.isDark });
+    if (needsScene(now, room)) now.coming = roomSceneInSteps({ ...tiles, words }, lights, now.base);
     else Object.assign(now, { scene: null, coming: null });
   };
 

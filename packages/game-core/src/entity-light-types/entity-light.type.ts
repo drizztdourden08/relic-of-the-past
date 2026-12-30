@@ -3,7 +3,7 @@
 type EntityCast = 'sprite' | 'ancilla' | 'garnish';
 
 type SpriteField =
-  | 'aiState' | 'spriteState' | 'graphics' | 'health' | 'facing' | 'timer' | 'timer1' | 'timer2' | 'timer3' | 'timer4'
+  | 'behavior' | 'spriteState' | 'graphics' | 'health' | 'facing' | 'timer' | 'timer1' | 'timer2' | 'timer3' | 'timer4'
   | 'speedX' | 'speedY' | 'colorRow' | 'subtype' | 'step' | 'a' | 'b' | 'c' | 'e' | 'g';
 
 type AncillaField = 'phase' | 'timer' | 'facing' | 'speedX' | 'speedY' | 'step';
@@ -77,5 +77,5 @@ interface EntityLights {
 
 export type {
   AncillaField, EntityCast, EntityCurve, EntityField, EntityGlow, EntityLight, EntityLights, EntityOwn, EntitySpot, EntityState,
-  GarnishField, GlowEffect, InTheDark, LightWay, SpriteField, TileRange,
+  GarnishField, GlowEffect, InTheDark, LightWay, SpriteField,
 };

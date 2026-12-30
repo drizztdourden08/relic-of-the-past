@@ -1,8 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { EntityLight } from '../../entity-light-types';
 import { fieldOf } from './field-of';
-
-const FACINGS: ReadonlyArray<readonly [x: number, y: number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+import { FACINGS } from './way-of.constants';
 
 const signed = (value: number): number => (value > 0x7f ? value - 0x100 : value);
 

@@ -9,6 +9,10 @@ import { SliderRow } from './SliderRow';
 const EntityLightFields = ({ light, kind, onChange }: EntityLightFieldsProps) => {
   const t = useT();
   const { own, glow, share } = light;
+  const setEffect = (value: string): void => {
+    const effect = GLOW_EFFECTS.find((known) => known === value);
+    if (glow && effect) onChange({ glow: { ...glow, effect } });
+  };
 
   return (
     <Stack gap="sm">
@@ -22,7 +26,7 @@ const EntityLightFields = ({ light, kind, onChange }: EntityLightFieldsProps) =>
       {glow && (
         <>
           <Select
-            size="sm" aria-label={t('light-studio:entity.effect')} value={glow.effect} onChange={(effect) => onChange({ glow: { ...glow, effect } })}
+            size="sm" aria-label={t('light-studio:entity.effect')} value={glow.effect} onChange={setEffect}
             options={GLOW_EFFECTS.map((value) => ({ value, label: t(`light-studio:glowEffect.${value}`) }))}
           />
           <SliderRow label={t('light-studio:entity.glow')} value={glow.strength} min={0} max={2} step={0.05} onChange={(strength) => onChange({ glow: { ...glow, strength } })} />

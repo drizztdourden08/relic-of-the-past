@@ -1,11 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import type { EntityLight } from '../../entity-light-types';
 import type { LightPart, LightParts } from '../light-parts';
+import { LARGE_PX, NEAR_PX } from './garnish-bodies.constants';
 import { GARNISH, GARNISH_SLOTS } from './light-source.constants';
 import type { Body } from './light-source.type';
-
-const LARGE_PX = 16;
-const NEAR_PX = 12;
 
 const placeOf = ({ memory, left, top }: LightParts, slot: number): { x: number; y: number } => {
   const word = (low: number, high: number): number => (memory[low + slot] ?? 0) | (memory[high + slot] ?? 0) << 8;

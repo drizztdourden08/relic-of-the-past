@@ -23201,7 +23201,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 3,
             "to": 3
           },
@@ -23513,7 +23513,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 3,
             "to": 3
           },
@@ -23566,7 +23566,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 3,
             "to": 3
           },
@@ -23811,7 +23811,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 3,
             "to": 4
           },
@@ -23893,7 +23893,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 1,
             "to": 255
           }
@@ -24040,7 +24040,7 @@
             "to": 0
           },
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 0,
             "to": 0
           }
@@ -24088,7 +24088,7 @@
             "to": 0
           },
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 1,
             "to": 255
           }
@@ -24298,7 +24298,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 1,
             "to": 255
           }
@@ -24336,7 +24336,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 1,
             "to": 255
           }
@@ -24734,7 +24734,7 @@
         ],
         "states": [
           {
-            "field": "aiState",
+            "field": "behavior",
             "from": 1,
             "to": 2
           }

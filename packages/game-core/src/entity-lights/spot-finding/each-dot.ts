@@ -1,11 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightPart } from '../light-parts';
+import { SHEET_ROW_WORDS, TILE_PX, TILE_WORDS, VRAM_MASK } from './each-dot.constants';
 import type { Dot } from './spot-finding.type';
-
-const TILE_PX = 8;
-const TILE_WORDS = 16;
-const SHEET_ROW_WORDS = 0x100;
-const VRAM_MASK = 0x7fff;
 
 const colorAt = (vram: Uint16Array, tile: number, x: number, y: number): number => {
   const low = vram[(tile + y) & VRAM_MASK] ?? 0, high = vram[(tile + y + TILE_PX) & VRAM_MASK] ?? 0;
