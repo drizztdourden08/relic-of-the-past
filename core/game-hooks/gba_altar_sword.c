@@ -28,6 +28,7 @@
 #include <string.h>
 
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 #include "src/misc.h"
 #include "src/sprite.h"
 #include "src/variables.h"
@@ -76,7 +77,7 @@ static const uint8 kPieceTiles[kPieces] = {0x00, 0x02};
 
 static uint16 s_room_colours[kOwnColours];
 static uint16 s_shown_colours[kOwnColours];
-static bool s_room_colours_kept;
+static SESSION_MARK bool s_room_colours_kept;
 
 static const uint8 *Record(void) {
   return GbaAlttpAsset(kGbaAssetAltarSword).ptr;

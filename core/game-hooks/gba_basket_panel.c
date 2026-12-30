@@ -14,6 +14,7 @@
  * one, so both are gone the frame after the menu closes.
  */
 #include "gba_alttp_internal.h"
+#include "session_marks.h"
 
 #include <string.h>
 
@@ -61,7 +62,7 @@ enum {
 static const uint8 kBlocks[] = {0x24, 0x22, 0x20, 0x0c, 0x09, 0x07, 0x05};
 
 static uint8 s_blocks[kPieces];
-static bool s_shown;
+static SESSION_MARK bool s_shown;
 
 static MemBlk BasketPicture(void) {
   MemBlk none = {NULL, 0};

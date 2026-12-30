@@ -65,12 +65,12 @@ bool GbaAlttp_IsDarkMaskRoom(void);
 void GbaAlttp_KeepDarkMaskRoom(void);
 void GbaAlttp_ApplyBakedAttrOverlay(void);
 void GbaAlttp_MirrorWaterRoomCollision(void);
-void GbaAlttp_ArmTeleportArrival(uint8 entering_left);
 void GbaAlttp_PlaceTeleportArrival(void);
 bool GbaAlttp_TeleportArrivalHoldsPlayer(void);
 bool GbaAlttp_TeleportLandingSnap(void);
 bool GbaAlttp_TeleportWalkTarget(uint8 *target);
-void GbaAlttp_TeleportArrivalDone(void);
+/* Puts a player who stands outside the palace room he is in behind the door he came by (gba_room_rescue.c). */
+void GbaAlttp_RescueFromOutside(void);
 /* The sound of shutter |door|: |sound|, or none for one in a part of a palace room out of sight. */
 uint8 GbaAlttp_ShutterSound(int door, uint8 sound);
 /* The side chambers of the entrance corridor (gba_side_chambers.c): how far the current room's side

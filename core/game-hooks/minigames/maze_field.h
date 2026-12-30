@@ -21,6 +21,10 @@ void GameHook_MazeFieldApply(uint16 *map16, int screen);
 // has, so with a maze the table is a copy with those two at the end.
 const uint16 *GameHook_Map16Table(const uint16 *vendored, uint32 bytes);
 
+// How many 16 px tiles that table holds: |bytes| of the vendored one, and the two of the maze. Whoever checks a
+// tile number asks this and not the size of the asset.
+int GameHook_Map16Count(uint32 bytes);
+
 // The place of a sprite in the area's own list, in 16 px tiles: the man and the item have new ones.
 void GameHook_MazeSpritePlace(uint8 type, uint8 *x, uint8 *y);
 

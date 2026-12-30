@@ -24,11 +24,12 @@
 #include "game_hooks_internal.h"
 #include "decode_slot.h"
 #include "sprite_art_slots.h"
+#include "session_marks.h"
 #include "src/sprite.h"
 
 #define ANCILLA_ITEM_RECEIPT 0x22
 
-static bool g_have;
+static SESSION_MARK bool g_have;
 static uint8 g_clean[SPRITE_ART_BYTES];
 static uint8 g_painted[SPRITE_ART_BYTES];
 
