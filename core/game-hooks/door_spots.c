@@ -18,6 +18,7 @@ enum {
   kBlock = 16,
   kBlocksInRow = 64,
   kAreaSize = 512,
+  kNear = 48,
 };
 
 uint8 DoorSpot_Entrance(int spot) {
@@ -43,7 +44,7 @@ int DoorSpot_Same(int spot) {
 }
 
 int DoorSpot_CameBy(void) {
-  int best = kNoSpot, nearest = 2 * kAreaSize;
+  int best = kNoSpot, nearest = kNear;
   for (int spot = 0; spot < kDoorSpots; spot++) {
     if (kOverworld_Entrance_Area[spot] != overworld_area_index_exit) continue;
     uint16 x, y;

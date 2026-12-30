@@ -13,6 +13,9 @@
 // already. Only what belongs to the building at that spot must come from there: how far below the door
 // he stands, the open door that is drawn, the music.
 //
+// The game also marks rooms as visited by that number, long after Link is outside (a jump off a ledge
+// does). So it gets its own number back as soon as the way out is loaded.
+//
 // With the bit clear or no pair the answers are the vendored ones. The pairs are session state the
 // host arms again from the seed. Only which doors Link has used is saved, for the maps and the tracker.
 #include "game_hooks_internal.h"
@@ -28,11 +31,13 @@ enum {
   kDarkWorldBit = 0x40,
   kSavedDoors = 128,
   kUnusedSpot = 76,
+  kNoRoom = 0xffff,
 };
 
 static uint8 g_place_of_door[kDoorSpots];
 static int g_pairs;
 static uint8 g_door_asked = kNoSpot;
+static uint16 g_room_left = kNoRoom;
 
 static bool Armed(void) {
   return (enhanced_features4 & kSeedTables_Gate) != 0 && g_pairs > 0;
@@ -97,8 +102,15 @@ static void UseDoor(int door) {
   g_ram[SRM_DOORS_USED + (bit >> 3)] |= 1 << (bit & 7);
 }
 
+static void GiveTheRoomBack(void) {
+  if (g_room_left == kNoRoom || main_module_index == MODULE_PRE_OVERWORLD) return;
+  dungeon_room_index = g_room_left;
+  g_room_left = kNoRoom;
+}
+
 // A follower can still keep Link outside, so the door counts once the room behind it loads.
 void MovedEntrances_FrameEnd(void) {
+  GiveTheRoomBack();
   if (g_door_asked == kNoSpot || main_module_index != MODULE_PRE_DUNGEON) return;
   UseDoor(g_door_asked);
   g_door_asked = kNoSpot;
@@ -114,10 +126,16 @@ static void ComeOutInWorldOf(uint16 room) {
   if (!savegame_is_darkworld && link_is_bunny_mirror) ForceNonbunnyStatus();
 }
 
+static void LoadExitOf(int door) {
+  g_room_left = dungeon_room_index;
+  dungeon_room_index = DoorSpot_Room(door);
+}
+
 static void LeaveByTheKeptWay(void) {
   int door = DoorSpot_CameBy();
-  if (door == kNoSpot || PlaceBehind(door) == door) return;
-  dungeon_room_index = DoorSpot_Room(door);
+  int place = door == kNoSpot ? kNoSpot : PlaceBehind(door);
+  if (place == door || DoorSpot_Room(place) != dungeon_room_index) return;
+  LoadExitOf(door);
   ow_entrance_value = kEntranceData_doorSettings[DoorSpot_Entrance(door)];
 }
 
@@ -130,7 +148,7 @@ void GameHook_LeaveByMovedDoor(void) {
   for (int door = 0; door < kDoorSpots; door++) {
     int place = g_place_of_door[door];
     if (place == kNoSpot || DoorSpot_Room(place) != dungeon_room_index) continue;
-    dungeon_room_index = DoorSpot_Room(door);
+    LoadExitOf(door);
     UseDoor(door);
     break;
   }
