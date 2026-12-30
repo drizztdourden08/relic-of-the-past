@@ -195,6 +195,9 @@ int WasmGetGameUIState(void) {
   // ─── Byte 147: The area the door of this place stands in (moved_entrances.c) ───
   b[147] = GameHook_AreaOfPlace(BYTE(overworld_area_index_exit));
 
+  // ─── Byte 148: The area outdoors spans four screens ───
+  b[148] = overworld_area_is_big != 0;
+
   return (int)g_ui_state_buf;
 }
 

@@ -1,8 +1,8 @@
 /* @layer renderer-lib @kind logic */
-import type { ScreenQuery, SpecialPlace } from '@rotp/game-data';
+import type { MapState, SpecialPlace } from '@rotp/game-data';
 import { nameOfPlace } from './name-of-place';
 import { screenHere } from './screen-here';
 
-const placeNameOf = (query: ScreenQuery, special: SpecialPlace | null): string => nameOfPlace(screenHere(query, special), special);
+const placeNameOf = (map: MapState, special: SpecialPlace | null): string => nameOfPlace(screenHere(map, special), special);
 
 export { placeNameOf };

@@ -137,6 +137,7 @@ const UI_BUFFER = {
   goalHave: 145,
   goalNeed: 146,
   doorArea: 147,
+  isLargeArea: 148,
 } as const;
 
 export {

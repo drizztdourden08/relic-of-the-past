@@ -93,6 +93,7 @@ interface MapState {
   isDarkWorld: boolean;
   whichEntrance: number;
   doorArea: number;
+  isLargeArea: boolean;
   linkLayer: number;
   linkX: number;
   linkY: number;
