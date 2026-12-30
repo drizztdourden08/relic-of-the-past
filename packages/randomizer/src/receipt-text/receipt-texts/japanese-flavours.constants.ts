@@ -85,13 +85,13 @@ const JAPANESE_FLAVOURS: TranslatedTexts['flavours'] = {
       '{item}は {place}で 守られて いた!',
       '{place}の {item}だ!',
       '{item}を 手に入れた!',
-      'ペンダントを 手に入れた!',
+      '紋章を 手に入れた!',
     ],
     last: [
       '{item}は {place}で 守られて いた! ついに 3つ そろった。',
       '{place}の {item}だ!',
       '{item}を 手に入れた!',
-      'ペンダントを 手に入れた!',
+      '紋章を 手に入れた!',
     ],
   },
   triforce: {

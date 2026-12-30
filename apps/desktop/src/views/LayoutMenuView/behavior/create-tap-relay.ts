@@ -1,21 +1,20 @@
 /* @layer renderer-hud @kind logic */
 import type { HudMenuPress } from '@rotp/hud';
-import { zoomMapPage } from '@app/game/map-view';
 import type { MenuTap } from '@app/input/menu-presses';
-import { TILT_SPEED } from '../LayoutMenuView.constants';
+import { STICK_AT_REST } from '../LayoutMenuView.constants';
 import type { TapRelay } from '../LayoutMenuView.type';
 
 const createTapRelay = (): TapRelay => {
   let current: ((tap: MenuTap) => void) | null = null;
   let held: readonly HudMenuPress[] = [];
-  let zoom = zoomMapPage;
+  let tilt = STICK_AT_REST;
   return {
     onTap: (tap) => current?.(tap),
     onHeld: (presses) => { held = presses; },
-    onTilt: (tilt) => zoom(1 - tilt * TILT_SPEED),
+    onTilt: (now) => { tilt = now; },
     heldNow: () => held,
+    tiltNow: () => tilt,
     listen: (listener) => { current = listener; },
-    zoomWith: (zoomer) => { zoom = zoomer ?? zoomMapPage; },
   };
 };
 

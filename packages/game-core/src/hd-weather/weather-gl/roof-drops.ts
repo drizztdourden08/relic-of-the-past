@@ -7,6 +7,10 @@ const float DROP_ROOM = 5.0;
 
 vec4 surfaceAt(vec2 area) { return texelFetch(u_surface, ivec2(clamp(area, vec2(0.0), u_size - 1.0)), 0); }
 bool isRoof(vec4 surface) { return surface.x > 9.0 && dot(surface.zw, surface.zw) < 0.8; }
+bool isUpright(vec2 frame, uint kind) {
+  vec4 surface = surfaceAt(frame + u_area);
+  return surface.x > 0.5 ? dot(surface.zw, surface.zw) >= 0.8 : kind == UPRIGHT;
+}
 
 float roofDrops(vec2 frame) {
   vec2 area = frame + u_area;
@@ -32,4 +36,9 @@ float roofDrops(vec2 frame) {
 }
 `;
 
-export { ROOF_DROPS };
+const WITHOUT_HEIGHTS = `
+bool isUpright(vec2 frame, uint kind) { return kind == UPRIGHT; }
+float roofDrops(vec2 frame) { return 0.0; }
+`;
+
+export { ROOF_DROPS, WITHOUT_HEIGHTS };

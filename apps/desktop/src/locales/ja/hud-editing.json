@@ -23,7 +23,7 @@
   "expr.fix.use": "{suggestion}を使う",
   "expr.unknown-name": "{name}はこのステータス表示が知らない名前です。",
   "starter.fraction": "{stem}の最大値に対する割合",
-  "starter.containers": "容量がハートの器いくつ分か",
+  "starter.containers": "容量がハートのうつわいくつ分か",
   "starter.slice": "合計のうちこのインスタンスの取り分",
   "starter.stagger": "インスタンスごとのずらし（ミリ秒）",
   "starter.above-zero": "値が0より大きい",
@@ -188,5 +188,6 @@
   "summary.radial": "放射状",
   "summary.inset": "内側",
   "toolbar.map": "地図",
-  "toolbar.map.hint": "リンクのまわりの床、またはダンジョンの階。"
+  "toolbar.map.hint": "リンクのまわりの床、またはダンジョンの階。",
+  "toolbar.clock": "昼夜の時計"
 }

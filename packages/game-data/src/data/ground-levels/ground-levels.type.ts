@@ -1,16 +1,18 @@
 /* @layer shared-game-data @kind types */
 type GroundCell = number | null | 'cliff' | 'sky';
 
-interface GroundLevels {
+type RoomGroundCell = number | null | 'wall' | 'open';
+
+interface GroundLevels<Cell = GroundCell> {
   size: number;
   base: number;
-  cells: GroundCell[];
+  cells: Cell[];
 }
 
-interface GroundLevelEntry {
+interface GroundLevelEntry<Cell = GroundCell> {
   size: number;
   base: number;
-  levels: GroundCell[];
+  levels: Cell[];
   cells: string;
 }
 
@@ -19,4 +21,21 @@ interface GroundLevelFile {
   areas: Record<string, GroundLevelEntry | undefined>;
 }
 
-export type { GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels };
+interface RoomGroundLevels {
+  upper: GroundLevels<RoomGroundCell>;
+  lower: GroundLevels<RoomGroundCell> | null;
+}
+
+interface RoomGroundEntry {
+  upper: GroundLevelEntry<RoomGroundCell>;
+  lower?: GroundLevelEntry<RoomGroundCell>;
+}
+
+interface RoomGroundFile {
+  version: number;
+  rooms: Record<string, RoomGroundEntry | undefined>;
+}
+
+export type {
+  GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels, RoomGroundCell, RoomGroundFile, RoomGroundLevels,
+};

@@ -1,7 +1,7 @@
 {
   "label.chest": "宝箱",
   "label.item": "アイテム",
-  "label.bigKeyGuard": "ボスカギを持つ番人",
+  "label.bigKeyGuard": "大きなカギを持つ番人",
   "label.keyGuard": "カギを持つ番人",
   "label.pullSwitch": "引っ張るスイッチ",
   "label.princess": "姫",
@@ -9,7 +9,7 @@
   "label.throne": "玉座の間への通路",
   "label.cellLock": "独房のカギ #{index}",
   "label.keyDoor": "カギのドア #{index}",
-  "label.bigKeyDoor": "ボスカギのドア #{index}",
+  "label.bigKeyDoor": "大きなカギのドア #{index}",
   "label.bombable": "爆破できる壁 #{index}",
   "label.shutter": "シャッター #{index}",
   "label.clearRoom": "部屋の敵を倒すとドアが開く",

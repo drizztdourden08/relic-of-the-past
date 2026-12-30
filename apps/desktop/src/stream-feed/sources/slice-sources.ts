@@ -10,6 +10,7 @@ import { useDialogSettingsStore } from '@app/stores/dialog-settings-store';
 import { useDialogStore } from '@app/stores/dialog-store';
 import { useGameFitStore } from '@app/stores/game-fit-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
+import { useDayClockStore } from '@app/stores/day-clock-store';
 import { useHudCountdownStore } from '@app/stores/hud-countdown-store';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
@@ -60,11 +61,11 @@ const sliceSources: SliceSources = {
   ]),
   hud: sliceSource(readStreamHud, [
     useGameUIStore.subscribe, useHudLayoutStore.subscribe, useControlSchemeStore.subscribe,
-    useHudCountdownStore.subscribe, watchGameEvents.profile,
+    useHudCountdownStore.subscribe, useDayClockStore.subscribe, watchGameEvents.profile,
   ]),
   look: sliceSource(readStreamLook, [
     watchStores('look'), lookFiles.watch, useShownSavesStore.subscribe, useDialogStore.subscribe, onActiveNamesChanged, gameI18n.subscribe,
-    watchGameEvents.profile,
+    watchGameEvents.profile, onCompletedChecksChanged, subscribeSessionStore,
   ]),
   menus: sliceSource(readStreamMenus, [
     watchStores('menus'), useHudLayoutStore.subscribe, watchGameEvents.pause, watchGameEvents.profile, streamPulse.beat,

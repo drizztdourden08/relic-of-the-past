@@ -29,20 +29,20 @@ const ITALIAN_GUIDES: GuideTexts = {
   ],
   sageThanks: [
     ['Oh. Hai sconfitto il male in questo luogo: {dungeon}. Ora ti racconterò di più sulla leggenda.'],
-    ['Tempo fa i Cavalieri di Hyrule proteggevano la famiglia reale e custodivano i Ciondoli.'],
+    ['Tempo fa i Cavalieri di Hyrule proteggevano la famiglia reale e custodivano i Pendenti.'],
     ['Quasi tutti caddero nella grande guerra. Tra i loro discendenti deve apparire un Eroe.'],
-    ['Capisco. Ti credo. Vai a cercare i Ciondoli. E porta questo con te.'],
+    ['Capisco. Ti credo. Vai a cercare i Pendenti. E porta questo con te.'],
   ],
   sageDarkWorld: [
     ['Sono io, Sahasrahla. Ti parlo attraverso il vuoto con la telepatia.'],
-    ['Questo luogo era la Terra d\'Oro, ma un potere malvagio l\'ha reso il Mondo delle Tenebre.'],
+    ['Questo luogo era la Terra d\'Oro, ma un potere malvagio l\'ha reso il Mondo Oscuro.'],
     ['Per salvare il Mondo della Luce, riprendi il Potere d\'Oro e libera le sette fanciulle.'],
     ['Sono in sotterranei pieni di mostri e trappole. Cercale in tutti e due i mondi.'],
     ['Posso contare solo su di te. Ti prego, esaudisci il desiderio di un vecchio.'],
   ],
   sagePearl: [
     ['Ma sento che sei indifeso. Prima di andare avanti, trova questo: {item}.'],
-    ['Ti protegge dalla magia del Mondo delle Tenebre, così manterrai il tuo aspetto.'],
+    ['Ti protegge dalla magia del Mondo Oscuro, così manterrai il tuo aspetto.'],
   ],
   sageCave: [['C\'è qualcosa di nascosto in questo luogo: {place}. Vai a prenderlo.']],
   tileTreasure: [
@@ -51,7 +51,7 @@ const ITALIAN_GUIDES: GuideTexts = {
   ],
   tilePearl: [
     ['Sono io, Sahasrahla l\'anziano. Hai questo: {item}? Se no, continua a cercare.'],
-    ['Chi lo porta mantiene il suo aspetto nel Mondo delle Tenebre. Non dimenticarlo.'],
+    ['Chi lo porta mantiene il suo aspetto nel Mondo Oscuro. Non dimenticarlo.'],
   ],
   tileZelda: [['Mi senti? Sono io, Zelda. So che fai del tuo meglio, ma ti prego, fai presto...']],
   aginahBook: [
@@ -61,7 +61,7 @@ const ITALIAN_GUIDES: GuideTexts = {
     ['Così potrai leggere la lingua degli Hylia. Se non ce l\'hai, continua a cercare.'],
   ],
   aginahPendants: [
-    ['Hai raccolto i tre Ciondoli.'],
+    ['Hai raccolto i tre Pendenti.'],
     ['Se sei l\'Eroe con Saggezza, Coraggio e Potere, ciò che dorme nella foresta sarà tuo.'],
   ],
   aginahTrials: [['Le prove ti hanno reso più forte. Nelle tue vene deve scorrere il sangue dell\'Eroe...']],
@@ -70,7 +70,7 @@ const ITALIAN_GUIDES: GuideTexts = {
     ['Alla vigilia del Cataclisma l\'Eroe vince i simboli della virtù.'],
     ['Ciò che dorme in questa pietra lui lo prenderà, fedele alla stirpe dei Cavalieri.'],
   ],
-  lastPendant: [['Questo è l\'ultimo dei tre Ciondoli. Qualcosa ti aspetta nel Bosco Perduto.']],
+  lastPendant: [['Questo è l\'ultimo dei tre Pendenti. Qualcosa ti aspetta nel Bosco Perduto.']],
   villageLegend: {
     ask: ['Gli Hylia nascosero molti tesori in questa terra. Uno di loro dorme nella foresta...'],
     prompt: ['Hai capito?'],
@@ -78,7 +78,7 @@ const ITALIAN_GUIDES: GuideTexts = {
     no: 'Per niente',
   },
   oldManPearl: [
-    ['Il mago ha ingannato il Re e ora vuole aprire la via per il Mondo delle Tenebre.'],
+    ['Il mago ha ingannato il Re e ora vuole aprire la via per il Mondo Oscuro.'],
     ['Per la tua missione ti serve questo: {item}. Se non ce l\'hai, continua a cercare.'],
     ['Ora posso solo dare sollievo alla tua stanchezza... Torna quando vuoi.'],
   ],

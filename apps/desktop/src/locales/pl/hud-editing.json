@@ -188,5 +188,6 @@
   "summary.radial": "promienisty",
   "summary.inset": "wewnętrzny",
   "toolbar.map": "Mapa",
-  "toolbar.map.hint": "Teren wokół Linka albo piętro lochu."
+  "toolbar.map.hint": "Teren wokół Linka albo piętro lochu.",
+  "toolbar.clock": "Zegar dnia"
 }

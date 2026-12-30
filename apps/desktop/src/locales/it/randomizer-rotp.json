@@ -249,5 +249,10 @@
   "minigame.name.archery": "Tiro con l'arco",
   "minigame.name.grove-ball": "Gioco della palla, Boschetto infestato",
   "minigame.name.grove-pots": "Gioco dei vasi, Boschetto deprimente",
-  "group.tricks": "Trucchi"
+  "group.tricks": "Trucchi",
+  "arena.boss-number": "Boss {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: boss sconfitto",
+  "arena.beaten-note": "{place}: boss sconfitto ({note})",
+  "arena.pedestal": "{place} - Piedistallo ({boss})"
 }

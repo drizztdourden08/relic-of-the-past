@@ -6,7 +6,7 @@ import { RIPPLE_COLS, RIPPLE_ROWS } from './water-ripples.constants';
 const rippleLayer = (gl: WebGL2RenderingContext): Layer | null => {
   const texture = createTexture(gl), framebuffer = gl.createFramebuffer();
   gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, RIPPLE_COLS, RIPPLE_ROWS, 0, gl.RG, gl.HALF_FLOAT, null);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, RIPPLE_COLS, RIPPLE_ROWS, 0, gl.RGBA, gl.HALF_FLOAT, null);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);

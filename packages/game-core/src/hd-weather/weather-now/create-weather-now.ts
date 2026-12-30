@@ -5,9 +5,12 @@ import { NO_WEATHER } from './weather-now.constants';
 import type { WeatherNow, WeatherState } from './weather-now.type';
 
 const createWeatherNow = (): WeatherNow => {
-  const now: { state: WeatherState; isGentle: boolean; lit: { time: number; strength: number } } =
-    { state: NO_WEATHER, isGentle: false, lit: { time: -1, strength: 0 } };
+  const now: { state: WeatherState; isGentle: boolean; lit: { time: number; strength: number }; waveTime: number } =
+    { state: NO_WEATHER, isGentle: false, lit: { time: -1, strength: 0 }, waveTime: -1 };
   return {
+    latest: () => now.state,
+    markWaves: (time) => { now.waveTime = time; },
+    hasWaves: (time) => now.waveTime === time,
     at: (time) => {
       if (now.state.time === time) return now.state;
       const core = readCoreWeather();
