@@ -29,20 +29,20 @@ const SWEDISH_GUIDES: GuideTexts = {
   ],
   sageThanks: [
     ['Åh. Du besegrade ondskan på den här platsen: {dungeon}. Nu ska jag berätta mer om legenden.'],
-    ['För länge sedan skyddade Hyrules riddare kungahuset och vaktade Hängsmyckena.'],
+    ['För länge sedan skyddade Hyrules riddare kungahuset och vaktade Hängena.'],
     ['De flesta stupade i det stora kriget. Bland deras ättlingar måste en Hjälte träda fram.'],
-    ['Jag förstår. Jag tror på dig. Gå och sök Hängsmyckena. Och ta det här med dig.'],
+    ['Jag förstår. Jag tror på dig. Gå och sök Hängena. Och ta det här med dig.'],
   ],
   sageDarkWorld: [
     ['Det är jag, Sahasrahla. Jag talar till dig genom tomheten med telepati.'],
-    ['Den här platsen var det Gyllene Landet, men ond makt gjorde den till Mörkervärlden.'],
-    ['För att rädda Ljusvärlden måste du ta tillbaka den Gyllene Kraften och befria de sju flickorna.'],
-    ['De är inlåsta i hålor fulla av monster och fällor. Sök efter dem i båda världarna.'],
+    ['Den här platsen var det Gyllene Landet, men ond makt gjorde den till Mörka världen.'],
+    ['För att rädda Ljusa världen måste du ta tillbaka den Gyllene Kraften och befria de sju flickorna.'],
+    ['De är inlåsta i fängelsehålor fulla av monster och fällor. Sök efter dem i båda världarna.'],
     ['Jag kan bara lita på dig. Snälla, uppfyll en gammal mans önskan.'],
   ],
   sagePearl: [
     ['Men jag känner hur hjälplös du är. Innan du går vidare, hitta det här: {item}.'],
-    ['Det skyddar dig mot Mörkervärldens magi, så att du behåller din skepnad.'],
+    ['Det skyddar dig mot Mörka världens magi, så att du behåller din skepnad.'],
   ],
   sageCave: [['Något är gömt på den här platsen: {place}. Gå och hämta det.']],
   tileTreasure: [
@@ -51,7 +51,7 @@ const SWEDISH_GUIDES: GuideTexts = {
   ],
   tilePearl: [
     ['Det är jag, Sahasrahla den äldste. Har du det här: {item}? Om inte, leta vidare.'],
-    ['Den som bär det behåller sin skepnad i Mörkervärlden. Glöm det inte.'],
+    ['Den som bär det behåller sin skepnad i Mörka världen. Glöm det inte.'],
   ],
   tileZelda: [['Hör du mig? Det är jag, Zelda. Jag vet att du gör ditt bästa, men skynda dig...']],
   aginahBook: [
@@ -61,16 +61,16 @@ const SWEDISH_GUIDES: GuideTexts = {
     ['Med det kan du läsa Hyliafolkets språk. Har du det inte, leta vidare.'],
   ],
   aginahPendants: [
-    ['Du har samlat de tre Hängsmyckena.'],
+    ['Du har samlat de tre Hängena.'],
     ['Är du Hjälten med Vishet, Mod och Kraft blir det som sover i skogen ditt.'],
   ],
   aginahTrials: [['Dina prövningar har gjort dig starkare. Hjältens blod måste rinna i dina ådror...']],
-  pedestalAwaits: [['Gå till den Förlorade Skogen. Det som vilar i piedestalen väntar på Hjälten.']],
+  pedestalAwaits: [['Gå till Vilsna skogen. Det som vilar i piedestalen väntar på Hjälten.']],
   pedestalStone: [
     ['På Katastrofens afton vinner Hjälten dygdens tecken.'],
     ['Det som sover i den här stenen tar han då, trogen Riddarnas ätt.'],
   ],
-  lastPendant: [['Det här är det sista av de tre Hängsmyckena. Något väntar på dig i den Förlorade Skogen.']],
+  lastPendant: [['Det här är det sista av de tre Hängena. Något väntar på dig i Vilsna skogen.']],
   villageLegend: {
     ask: ['Hyliafolket gömde många skatter i det här landet. En av dem sover djupt i skogen...'],
     prompt: ['Förstår du?'],
@@ -78,7 +78,7 @@ const SWEDISH_GUIDES: GuideTexts = {
     no: 'Inte alls',
   },
   oldManPearl: [
-    ['Trollkarlen har lurat Kungen och försöker nu öppna vägen till Mörkervärlden.'],
+    ['Trollkarlen har lurat Kungen och försöker nu öppna vägen till Mörka världen.'],
     ['För ditt uppdrag behöver du det här: {item}. Har du det inte, leta vidare.'],
     ['Nu kan jag bara lindra din trötthet... Kom tillbaka när du vill.'],
   ],

@@ -23,7 +23,7 @@
   "expr.fix.use": "{suggestion}を使う",
   "expr.unknown-name": "{name}はこのステータス表示が知らない名前です。",
   "starter.fraction": "{stem}の最大値に対する割合",
-  "starter.containers": "容量がハートの器いくつ分か",
+  "starter.containers": "容量がハートのうつわいくつ分か",
   "starter.slice": "合計のうちこのインスタンスの取り分",
   "starter.stagger": "インスタンスごとのずらし（ミリ秒）",
   "starter.above-zero": "値が0より大きい",

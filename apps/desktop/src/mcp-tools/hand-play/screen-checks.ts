@@ -4,7 +4,7 @@ import type { DevCore, DevGameState } from '@rotp/game-core';
 import { all } from '@rotp/game-data';
 import type { CheckRecord } from '@rotp/game-data';
 import { annotateScreen, readCompletedChecks } from '@rotp/navigation';
-import { AP_LOCATION_IDS, AP_LOCATION_NAMES } from '@rotp/randomizer';
+import { apNameOfCheck } from '@rotp/randomizer';
 import { checkPlaces } from './check-places';
 import { checkSale } from './check-sale';
 import { chestSpot } from './chest-spot';
@@ -18,11 +18,6 @@ import { pondRungs } from './pond-rungs';
 import { potSpot } from './pot-spot';
 import { spotReport } from './spot-report';
 import { spriteSpot } from './sprite-spot';
-
-const apNameOf = (check: CheckRecord): string | null => {
-  const apId = (AP_LOCATION_IDS as Readonly<Record<string, number | undefined>>)[check.id];
-  return apId === undefined ? null : (AP_LOCATION_NAMES as Readonly<Record<number, string | undefined>>)[apId] ?? null;
-};
 
 const spotOf = (core: DevCore, check: CheckRecord, live: LiveScreen, placed: PlacedChecks): CheckSpot => {
   if (check.kind === 'chest') return chestSpot(check, live);
@@ -60,7 +55,7 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
   const rungs = pondRungs(core, here);
   const rows = here.flatMap((check) => {
     const place = checkPlace(check);
-    const apName = apNameOf(check);
+    const apName = apNameOfCheck(check.id) ?? null;
     if (place === undefined) return [];
     if (!PLACED_CHECK_KINDS.includes(check.kind) && apName === null) return [];
     const isAreaOnly = place.startsWith('overworld:') && place !== `overworld:${screen.screenIndex}`;

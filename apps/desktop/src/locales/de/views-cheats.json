@@ -81,7 +81,7 @@
   "tier.bottleNotice": "Flaschen sind im Tab Spieler",
   "items.toggle": "{name}: Klick zum {action, select, take {Wegnehmen} other {Geben}}",
   "items.heartPieces": "Herzteile {count}/{max}: Klick zum Durchschalten",
-  "items.show": "{view, select, pendants {Anhänger} other {Kristalle}} zeigen",
+  "items.show": "{view, select, pendants {Amulette} other {Kristalle}} zeigen",
   "items.crystal": "Kristall {n}",
   "rules.states": "Zustände",
   "rules.combat": "Kampf",
@@ -178,9 +178,9 @@
   "item.mail-green": "Grünes Gewand",
   "item.mail-blue": "Blaues Gewand",
   "item.mail-red": "Rotes Gewand",
-  "item.pendant-courage": "Anhänger des Mutes",
-  "item.pendant-wisdom": "Anhänger der Weisheit",
-  "item.pendant-power": "Anhänger der Kraft",
+  "item.pendant-courage": "Amulett des Mutes",
+  "item.pendant-wisdom": "Amulett der Weisheit",
+  "item.pendant-power": "Amulett der Kraft",
   "tier.none": "Keine",
   "tier.value": "Wert {n}"
 }
