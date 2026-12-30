@@ -154,5 +154,7 @@
   "houlihan.name": "Hidden rupee room",
   "houlihan.how": "Fall into a hole from a place the game does not know and land in the hidden room.",
   "surf-state.name": "Pearlless Link",
-  "surf-state.how": "Swim in the dark lake as a bunny, let your last heart be hit there, and the fairy in your bottle wakes you as Link. It ends when you leave a cave or palace."
+  "surf-state.how": "Swim in the dark lake as a bunny, let your last heart be hit there, and the fairy in your bottle wakes you as Link. It ends when you leave a cave or palace.",
+  "edge-door.name": "Door over the edge",
+  "edge-door.how": "Dash into a cliff and slip out over the bottom edge of the screen. The game takes you for standing at its top, so you go through the door there."
 }

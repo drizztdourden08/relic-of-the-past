@@ -26,6 +26,7 @@ const TRICKS: readonly Trick[] = [
   { id: 'desert-clip', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
   { id: 'bumper-clip', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
   { id: 'turtle-clip', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
+  { id: 'edge-door', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
   { id: 'zip', group: 'clips', needs: [], removedBy: ['slopeJudderOobReadFix'], requires: null },
   { id: 'pixelport', group: 'clips', needs: [], removedBy: [], requires: 'oppositeDirections' },
   { id: 'diagonal-stairs', group: 'clips', needs: [], removedBy: [], requires: 'oppositeDirections' },

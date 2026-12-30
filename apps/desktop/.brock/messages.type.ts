@@ -13319,6 +13319,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'tricks:houlihan.how': Record<never, never>;
     'tricks:surf-state.name': Record<never, never>;
     'tricks:surf-state.how': Record<never, never>;
+    'tricks:edge-door.name': Record<never, never>;
+    'tricks:edge-door.how': Record<never, never>;
     'views-bug-report-recordings:title': Record<never, never>;
     'views-bug-report-recordings:showSent': Record<never, never>;
     'views-bug-report-recordings:empty.new': Record<never, never>;

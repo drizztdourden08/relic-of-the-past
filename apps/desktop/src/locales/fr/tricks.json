@@ -154,5 +154,7 @@
   "houlihan.name": "Salle de rubis cachée",
   "houlihan.how": "Tombez dans un trou depuis un endroit que le jeu ne connaît pas et arrivez dans la salle cachée.",
   "surf-state.name": "Link sans perle",
-  "surf-state.how": "Nagez en lapin dans le lac sombre et perdez-y votre dernier cœur. La fée de la bouteille vous réveille en Link. Cela prend fin quand vous sortez d'une grotte ou d'un palais."
+  "surf-state.how": "Nagez en lapin dans le lac sombre et perdez-y votre dernier cœur. La fée de la bouteille vous réveille en Link. Cela prend fin quand vous sortez d'une grotte ou d'un palais.",
+  "edge-door.name": "Porte par le bord",
+  "edge-door.how": "Foncez dans une falaise et sortez par le bord inférieur de l'écran. Le jeu vous croit en haut, et vous passez la porte qui s'y trouve."
 }

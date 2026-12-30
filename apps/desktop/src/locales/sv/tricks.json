@@ -154,5 +154,7 @@
   "houlihan.name": "Dolt rupierum",
   "houlihan.how": "Fall i ett hål från en plats som spelet inte känner till och landa i det dolda rummet.",
   "surf-state.name": "Link utan pärla",
-  "surf-state.how": "Simma som kanin i den mörka sjön och förlora ditt sista hjärta där. Fen i flaskan väcker dig som Link. Det tar slut när du går ut ur en grotta eller ett palats."
+  "surf-state.how": "Simma som kanin i den mörka sjön och förlora ditt sista hjärta där. Fen i flaskan väcker dig som Link. Det tar slut när du går ut ur en grotta eller ett palats.",
+  "edge-door.name": "Dörr över kanten",
+  "edge-door.how": "Rusa in i en klippa och glid ut över skärmens nederkant. Spelet tror att du står högst upp, så du går in genom dörren där."
 }
