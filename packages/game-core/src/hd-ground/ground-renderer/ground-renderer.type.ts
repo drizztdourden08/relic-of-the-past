@@ -56,4 +56,4 @@ interface GroundRenderer {
 
 type FiveBitColor = readonly [red: number, green: number, blue: number];
 
-export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene, GroundTextures, Living, ShownBake };
+export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene, Living, ShownBake };

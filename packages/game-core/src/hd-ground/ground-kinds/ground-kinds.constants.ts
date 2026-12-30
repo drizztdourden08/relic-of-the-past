@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-const KIND = { none: 0, grass: 1, dirt: 2, tall: 3, thing: 4, edge: 5, shade: 6, detail: 7, bush: 9, ledge: 10 } as const;
+const KIND = { none: 0, grass: 1, dirt: 2, tall: 3, solid: 4, edge: 5, shade: 6, detail: 7, bush: 9, ledge: 10 } as const;
 const INK = {
   rockLine: 0x21, rockDark: 0x22, rock: 0x23, soilDark: 0x24, edge: 0x25, grass: 0x26, soil: 0x27,
   leafDark: 0x55, line: 0x61, blade: 0x65, bladeGap: 0x66, bladeLight: 0x67,
