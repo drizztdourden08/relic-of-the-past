@@ -54,7 +54,8 @@ static uint16 Nearer(uint16 from, uint16 to) {
 }
 
 static uint8 *AddedOf(Ppu *ppu, int channel) {
-  return channel == 0 ? &ppu->fixedColorR : channel == 1 ? &ppu->fixedColorG : &ppu->fixedColorB;
+  return channel == 0 ? &ppu->fixedColorR : channel == 1 ? &ppu->fixedColorG
+                                                         : &ppu->fixedColorB;
 }
 
 static void TakeColors(Ppu *ppu) {
@@ -120,8 +121,16 @@ static bool Approach(void) {
 // The game is on its way to another place: a loader runs, or a step of the play module that scrolls or warps.
 static bool IsLoading(void) {
   switch (main_module_index) {
-    case 0x05: case 0x06: case 0x08: case 0x0a: case 0x0f: case 0x10: case 0x11: return true;
-    case 0x07: case 0x09: case 0x0b: return submodule_index != 0;
+    case 0x05:
+    case 0x06:
+    case 0x08:
+    case 0x0a:
+    case 0x0f:
+    case 0x10:
+    case 0x11: return true;
+    case 0x07:
+    case 0x09:
+    case 0x0b: return submodule_index != 0;
     default: return false;
   }
 }
