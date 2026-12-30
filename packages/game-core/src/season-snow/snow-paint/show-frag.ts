@@ -11,21 +11,25 @@ Laid groundLaid(ivec2 at, vec2 world, uint layer, vec3 color) {
   int stalk = layer <= GROUND_LAYER && u_amount > 0.02 && own.b < 1.5 ? stalkAt(ivec2(world), at) : 0;
   if (stalk > 0) return Laid(stalkColor(stalk), 1.0, 0.0, true);
   Laid laid = coverLaid(at, world, own, false, layer == 0u ? -10000.0 : own.g, color);
-  return laid.isLaid || own.b > 0.5 ? laid : eavesLaid(at, world, color);
+  if (!laid.isLaid && own.b < 0.5) laid = eavesLaid(at, world, color);
+  return laid;
 }
 
 Laid bodyLaid(ivec2 at, vec2 world, int number, vec3 color) {
   vec4 body = u_bodies[clamp(number, 0, 63)];
   if (body.x < NOWHERE) return bare();
   Laid sunk = sunkLaid(float(at.y) + 1.0, body.y + (drift(vec2(world.x, 3.0), 3.0, 61) - 0.5) * 1.1);
-  return sunk.isLaid ? sunk : coverLaid(at, world, snowAt(at), true, body.x, color);
+  if (sunk.isLaid) return sunk;
+  return coverLaid(at, world, snowAt(at), true, body.x, color);
 }
 
 Laid laidAt(ivec2 at, uvec2 mask, vec3 color) {
   vec2 world = vec2(at) + u_origin + u_home;
   bool isBody = mask.r == BODY;
-  if (u_isSnow < 0.5) return isBody ? bare() : ashLaid(at, world);
-  return isBody ? bodyLaid(at, world, int(mask.g), color) : groundLaid(at, world, mask.r, color);
+  if (u_isSnow < 0.5 && isBody) return bare();
+  if (u_isSnow < 0.5) return ashLaid(at, world);
+  if (isBody) return bodyLaid(at, world, int(mask.g), color);
+  return groundLaid(at, world, mask.r, color);
 }
 
 vec3 underVeil(vec3 full, vec3 paint, ivec2 at) {

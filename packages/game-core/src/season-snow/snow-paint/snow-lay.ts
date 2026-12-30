@@ -57,7 +57,8 @@ Laid eavesLaid(ivec2 at, vec2 world, vec3 color) {
     bool hasIcicle = chance(ivec2(col, int(world.y) - down), 32) < drift(vec2(world.x, 7.0), 9.0, 31) * 0.75;
     int size = hasIcicle ? 1 + int(chance(ivec2(col, 5), 33) * 4.5 * u_amount * u_amount) : 0;
     if (down <= size) return Laid((down == size ? vec3(214.0, 232.0, 250.0) : vec3(168.0, 196.0, 232.0)) / 255.0, 1.0, 1.0, true);
-    return down - size <= 1 ? Laid(color * 0.72, 1.0, 0.0, true) : bare();
+    if (down - size <= 1) return Laid(color * 0.72, 1.0, 0.0, true);
+    return bare();
   }
   return bare();
 }
