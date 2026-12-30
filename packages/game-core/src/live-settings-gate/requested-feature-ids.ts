@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
-import { BUNDLE_FIXES, flyingTileDesignsOn } from '@rotp/features';
+import { BUNDLE_FIXES, flyingTileDesignsOn, hostsFileSelect } from '@rotp/features';
 import { offscreenEnemyMode } from '../settings';
 import { rendersExtended } from '../ratio-capability';
 import { LANG_GRAPHICS_KEYS } from '../live-settings-feature-words.constants';
@@ -20,6 +20,8 @@ const pictureFeatureIds = (s: GameSettings): string[] => {
   const ids: string[] = [];
   if (s.titleScreen === 'reimagined') ids.push('titleOverride');
   if (s.titleScreen === 'original' && s.originalTitle === 'ja') ids.push('jaTitleScreen');
+  if (hostsFileSelect(s)) ids.push('hostFileSelect');
+  if (s.fileSelectLook === 'original-ja') ids.push('jaFileSelectStyle');
   if (LANG_GRAPHICS_KEYS.some((key) => s[key] === true)) ids.push('languageScreens');
   if (s.widescreenPlayArea === true) ids.push('widescreenPlayArea');
   return ids;

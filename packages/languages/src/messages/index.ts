@@ -10,6 +10,7 @@ export { validateEntry } from './validate/validate-entry';
 export type { EntryIssue } from './validate/validate.type';
 export { compileBake } from './compile/compile-bake';
 export { compileScreens } from './compile/compile-screens';
+export { compileJapaneseLayout } from './compile/japanese-layout';
 export { screensWithNames } from './compile/screens-with-names';
 export { namesFromScreens } from './pack-set/names-from-screens';
 export type { BakedLanguages, NameBakeOptions, SetBakeInput } from './compile/compile.type';
