@@ -36,11 +36,11 @@ const cliffGround = (area: AreaPixels, tiles: readonly LevelCell[], sides: Cliff
     if (isPost(cell)) eachRow(cell, (from, to) => isGround.fill(0, from, to));
   }
   spreadGround(levels, width, cliffs, isGround);
-  const spread = (known: ReadonlySet<number>, wanted: Float32Array, reach: number): void =>
-    spreadBrow(levels, { width, cliffs, isBrow: entries.map((entry) => (known.has(entry) ? 1 : 0)), wanted, reach });
-  spread(BROW_ENTRIES, highs, BROW_PX);
-  spread(SHORE_ENTRIES, lows, BROW_PX);
-  spread(ABYSS_ENTRIES, lows, ABYSS_PX);
+  const spread = (known: ReadonlySet<number>, wanted: Float32Array, isOwn = false): void =>
+    spreadBrow(levels, { width, cliffs, isBrow: entries.map((entry) => (known.has(entry) ? 1 : 0)), wanted, isOwn, reach: isOwn ? ABYSS_PX : BROW_PX });
+  spread(BROW_ENTRIES, highs);
+  spread(SHORE_ENTRIES, lows);
+  spread(ABYSS_ENTRIES, lows, true);
   return { levels, lows, highs, pixels: Int32Array.from(cliffs.filter((at) => Number.isNaN(levels[at] ?? 0))) };
 };
 
