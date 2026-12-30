@@ -90,6 +90,7 @@ const mapOf = ({ u8, u16 }: UiBufferReader): MapState => ({
   isIndoors: u8(O.isIndoors) !== 0,
   isDarkWorld: u8(O.isDarkWorld) !== 0,
   whichEntrance: u8(O.whichEntrance),
+  doorArea: u8(O.doorArea),
   linkLayer: u8(O.linkLayer),
   linkX: u16(O.linkX),
   linkY: u16(O.linkY),

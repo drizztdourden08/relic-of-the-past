@@ -133,6 +133,7 @@ export type { ScreenMatchResult, ScreenQuery, VariantGameState } from './logic/q
 export { getScreenLookup } from './logic/queries/detection/get-screen-lookup';
 export { resolveCurrentScreenDetailed } from './logic/queries/detection/resolve-current-screen-detailed';
 export { resolveCurrentScreen } from './logic/queries/detection/resolve-current-screen';
+export { hasPlaces, placeInRoom } from './logic/queries/detection/room-places';
 export { dungeonForScreen } from './logic/queries/dungeon-group/dungeon-for-screen';
 export { dungeonGroupForScreen } from './logic/queries/dungeon-group/dungeon-group-for-screen';
 export { dungeonGroupName } from './logic/queries/dungeon-group/dungeon-group-name';

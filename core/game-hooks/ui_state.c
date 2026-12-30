@@ -192,6 +192,9 @@ int WasmGetGameUIState(void) {
   // ─── Bytes 142-146: How far the goal of the seed is (seed_goal.c) ───
   SeedGoal_FillState(b + 142);
 
+  // ─── Byte 147: The area the door of this place stands in (moved_entrances.c) ───
+  b[147] = GameHook_AreaOfPlace(BYTE(overworld_area_index_exit));
+
   return (int)g_ui_state_buf;
 }
 

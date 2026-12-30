@@ -92,6 +92,7 @@ interface MapState {
   isIndoors: boolean;
   isDarkWorld: boolean;
   whichEntrance: number;
+  doorArea: number;
   linkLayer: number;
   linkX: number;
   linkY: number;
