@@ -16,7 +16,7 @@ const farPlaceOf = ({ place, game }: HintOf<'far'>, voice: ReceiptVoice) => {
   const known = knownPlaceOf(place, game);
   return known === undefined
     ? { text: cutWords(voice.spell?.(place) ?? place), isGiver: false }
-    : { text: locationTextOf(known, voice), isGiver: isGiverLocation(known) };
+    : { text: locationTextOf(known, { ...voice, ownPlace: undefined }), isGiver: isGiverLocation(known) };
 };
 
 const farLine = (hint: HintOf<'far'>, sources: HintLineSources): ReceiptLine => {

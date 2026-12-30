@@ -4,6 +4,7 @@ import { activeRace } from '../race/active-race';
 import { armFluteDigSpot } from '../flute-dig-spot';
 import { armGroveGames } from '../grove-games';
 import { armReceiptGates } from '../receipt-grants';
+import { seedArenasNow } from '../record-text/arena-names';
 import { armDungeonItemGrants } from '../dungeon-item-grants';
 import { applyGearIcons } from '../gear-icons';
 import { applyQuiverIcon } from '../quiver-icon';
@@ -62,6 +63,7 @@ const armSessionFromPlacement = async (
   logPlanSummary(plan, tag);
   if (plan.errors.length > 0) return refuseSession(plan, tag);
   const { foreignItemOf, shownPlayerOf, voice } = hooks;
+  seedArenasNow.set(placement.bossArenas);
   const receiptTexts = startSessionReceiptTexts(plan, placement, tag, { foreignItemOf, shownPlayerOf, voice });
   const { messageIdOf } = receiptTexts;
   if (receiptTexts.composed) {
