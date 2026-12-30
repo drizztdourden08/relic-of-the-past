@@ -1,4 +1,4 @@
-/* @layer renderer-appshell @kind logic */
+/* @layer renderer-lib @kind logic */
 import type { SettingsStore } from '@drizztdourden08/brock-react';
 import type { GameSettings } from '@rotp/features';
 import { raceSettingsForStart } from '@app/game/race';

@@ -1009,3 +1009,9 @@ progress is indeterminate.
 
 - A split with no name of its own is named by the app: five fixed names from the locale files, the palace of a prize event, or the name of the check behind the event. A name the player typed always wins.
 - The events offered by the split editor are the host events of the run record (except the finish event, which is always the last split), every event of the story-event ledger that has a check record, and one by-hand event.
+
+## apps/desktop/src/game/start-check
+
+Every way to start the game (Play, Reset, the start option, a launch flag) runs through `useLoadProfileForGame`, so a start that cannot happen says so there, in one place. A profile that is online and not a race in an Archipelago room needs Experimental Features: `settingsToPlay` asks before anything is loaded, turns on Developer Mode with it (the second setting does nothing without the first) and the start goes on. Every other refusal is told by `tellNotStarted`, which stays on screen until it is closed.
+
+The setting goes through the settings store when the store holds this profile, because the store would write its own copy over a direct change of the file a moment later. Otherwise the file is changed.

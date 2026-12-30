@@ -1,4 +1,4 @@
-/* @layer renderer-appshell @kind constants */
+/* @layer renderer-lib @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 
 const EXPERIMENTAL_ON = { developerToolsEnabled: true, experimentalFeaturesEnabled: true } as const;

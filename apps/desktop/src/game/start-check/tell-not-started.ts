@@ -1,4 +1,4 @@
-/* @layer renderer-appshell @kind logic */
+/* @layer renderer-lib @kind logic */
 import { msg, type Text } from '@drizztdourden08/brock-core/i18n';
 import { toast } from '@drizztdourden08/tessera/composites';
 import { log } from '@app/log-bus';

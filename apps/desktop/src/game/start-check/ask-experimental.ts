@@ -1,4 +1,4 @@
-/* @layer renderer-appshell @kind logic */
+/* @layer renderer-lib @kind logic */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { confirmAction } from '@drizztdourden08/brock-react';
 

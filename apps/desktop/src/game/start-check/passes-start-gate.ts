@@ -1,4 +1,4 @@
-/* @layer renderer-appshell @kind logic */
+/* @layer renderer-lib @kind logic */
 import { gateRandomizerBoot } from '@drizztdourden08/brock-randomizer/renderer';
 import { DEFAULT_SLOT_NAME } from '@rotp/randomizer';
 import type { GameSettings } from '@rotp/features';

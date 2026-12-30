@@ -1,4 +1,4 @@
-/* @layer renderer-appshell @kind logic */
+/* @layer renderer-lib @kind logic */
 import type { SettingsStore } from '@drizztdourden08/brock-react';
 import type { AppSettings } from '@app/settings.type';
 import { updateConfig } from '@app/storage/profile-store';

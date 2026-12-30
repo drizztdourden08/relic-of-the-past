@@ -1,4 +1,4 @@
-/* @layer renderer-appshell @kind logic */
+/* @layer renderer-lib @kind logic */
 import type { GameSettings } from '@rotp/features';
 import { mayPlayOnline } from '@app/game/race/may-play-online';
 

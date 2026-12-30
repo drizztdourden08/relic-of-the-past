@@ -10,13 +10,13 @@ import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
 import { loadSpritePacks } from '@app/game/sprite-packs';
 import { resetSession } from '@app/game/randomizer-client';
+import { NO_GAME_FILES, passesStartGate, settingsToPlay, tellNotStarted } from '@app/game/start-check';
 import type { LoadProfileForGameDeps } from './useProfileManagement.type';
 import { ensureProfileAssets } from './ensure-profile-assets';
 import { loadInputProfile } from './load-input-profile';
 import { loadPlayerSprite } from './load-player-sprite';
 import { loadProfileText } from './load-profile-text';
 import { loadJapaneseGraphics } from './load-japanese-graphics';
-import { NO_GAME_FILES, passesStartGate, settingsToPlay, tellNotStarted } from './start-check';
 
 const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile }: LoadProfileForGameDeps) => {
   const store = useSettingsStore<AppSettings>();
