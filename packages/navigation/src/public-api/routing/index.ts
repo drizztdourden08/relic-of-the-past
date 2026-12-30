@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export { landingCrossings, listedCrossings, markerCrossings } from '../../crossing-sections';
-export { buildAtlasGraph } from '../../atlas';
-export type { AtlasGraph, AtlasPassage, AtlasPlace } from '../../atlas';
+export { buildAtlasGraph, movedAtlas } from '../../atlas';
+export type { AtlasGraph, AtlasPassage, AtlasMoves, AtlasPlace } from '../../atlas';
 export { collectCrossings, togglesLayer } from '../../crossings';
 export { crossingIcon } from '../../entrance-icons';
 export { annotateScreen } from '../../flood/annotate-screen';

@@ -14,7 +14,7 @@ export type { SellerTermsView } from '../../world/sellers';
 export { isMajorForTellers, nativePriceOf, priceNow, shownItemIdOf } from '../../world/tellers';
 export type { SeedTellers, Teller, TellerChoice, TellerHelp, TellerOffer, TellerPrice, TellerStay } from '../../world/tellers';
 export { ENTRANCE_DOORS } from '../../world/entrances';
-export type { EntranceId, SeedEntrances } from '../../world/entrances';
+export type { EntranceDoor, EntranceId, SeedEntrances } from '../../world/entrances';
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';
 export type { BuiltInPreset } from '../../world/option-presets';
