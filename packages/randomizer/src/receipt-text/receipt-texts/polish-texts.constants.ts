@@ -123,6 +123,12 @@ const POLISH_TEXTS: TranslatedTexts = {
       bee: { one: 'pszczołę w butelce', few: '{count} pszczoły w butelkach', other: '{count} pszczół w butelkach' },
     },
     pronoun: null,
+    free: {
+      ask: ['Woda kryje dla ciebie dar. Jest za darmo.', 'Ten dar jest za darmo.'],
+      prompt: ['Przyjmiesz go?'],
+      yes: 'Przyjmuję',
+      award: ['Ten dar jest twój.'],
+    },
     itemAsk: [
       'Woda kryje dla ciebie dar. Najpierw pokaż mi to: {item}. Zaraz ci to oddam.',
       'Woda kryje dla ciebie dar. Najpierw pokaż mi to: {item}.',

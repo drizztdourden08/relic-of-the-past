@@ -36957,6 +36957,7 @@
             "to": 3
           }
         ],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37034,6 +37035,7 @@
           25
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37067,6 +37069,7 @@
           195
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37095,6 +37098,7 @@
           2
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37123,6 +37127,7 @@
           124
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37151,6 +37156,7 @@
           122
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37184,6 +37190,7 @@
           162
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -38982,6 +38989,7 @@
         "tint": "#d6e6ff",
         "beam": 3.2,
         "sky": 0.55,
+        "door": 1.5,
         "soft": 0.045,
         "pane": [
           1,
@@ -38993,6 +39001,7 @@
         "tint": "#b4c2d4",
         "beam": 0.9,
         "sky": 0.5,
+        "door": 0.7,
         "soft": 0.3,
         "pane": [
           0.68,
@@ -39004,6 +39013,7 @@
         "tint": "#8fb0ff",
         "beam": 0.42,
         "sky": 0.12,
+        "door": 0.45,
         "soft": 0.045,
         "pane": [
           0.33,

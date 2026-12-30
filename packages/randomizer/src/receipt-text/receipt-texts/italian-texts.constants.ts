@@ -123,6 +123,12 @@ const ITALIAN_TEXTS: TranslatedTexts = {
       bee: { one: 'un\'ape in bottiglia', other: '{count} api in bottiglia' },
     },
     pronoun: null,
+    free: {
+      ask: ['L\'acqua serba un dono per te. Questo è gratis.', 'Questo dono è gratis.'],
+      prompt: ['Lo accetti?'],
+      yes: 'Lo accetto',
+      award: ['Questo dono è tuo.'],
+    },
     itemAsk: [
       'L\'acqua serba un dono per te. Prima mostrami questo: {item}. Te lo rendo subito.',
       'L\'acqua serba un dono per te. Prima mostrami questo: {item}.',
