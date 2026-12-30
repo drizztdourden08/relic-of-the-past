@@ -10,7 +10,7 @@ const wetInputsOf = (state: WeatherState): WetInputs => {
   const dampOf = (ground: 'soil' | 'other'): number => Math.max(story[ground] * dark, shower[ground] * wet);
   return {
     lists: found.lists, vectors: { ...found.vectors, u_damp: [dampOf('other'), dampOf('soil')] },
-    floats: { u_wet: Math.max(dark, wet), u_pools: pools, u_drops: rain, u_wetTime: weatherSeconds(time) },
+    floats: { u_wet: Math.max(dark, wet), u_pools: pools * found.grown, u_drops: rain, u_wetTime: weatherSeconds(time) },
   };
 };
 

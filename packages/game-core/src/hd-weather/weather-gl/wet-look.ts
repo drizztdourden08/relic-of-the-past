@@ -27,8 +27,14 @@ float levelness(vec2 area) {
   return even * 0.2;
 }
 
+float lowAt(vec2 area) {
+  vec4 here = groundAt(area);
+  bool isUpright = here.x < -0.5 || (here.x > 0.5 && dot(here.zw, here.zw) >= 0.6);
+  return isUpright ? 0.0 : 1.0 - smoothstep(11.0, 13.0, here.x);
+}
+
 vec3 wetGround(vec3 color, vec3 cold, vec2 area, vec2 frame) {
-  float soil = soilAt(frame), even = levelness(area) * soil * u_wet, open = max(u_story, abs(groundAt(area).x) < 0.5 ? 1.0 : 0.0);
+  float soil = soilAt(frame), even = levelness(area) * soil * u_wet, open = max(u_story, lowAt(area));
   vec3 mirrored = cold + lampsBeside(area - vec2(0.0, 12.0)) * WARM * 0.6;
   return withPuddle(damped(color, soil, open) + lampsBeside(area) * WARM * 0.018 * even, mirrored, area + u_home);
 }

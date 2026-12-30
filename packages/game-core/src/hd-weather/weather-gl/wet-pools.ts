@@ -88,8 +88,9 @@ vec3 withPuddle(vec3 damp, vec3 light, vec2 world) {
   if (pool <= 0.0) return damp * (1.0 - 0.3 * rim);
   vec2 at = floor(world) + 0.5;
   float sky = smoothstep(0.4, 0.75, wetNoise(vec2(at.x / 9.0, at.y / 2.6) + 5.0)) * smoothstep(0.5, -2.5, edge);
-  vec3 water = damp * 0.36 + min(light, vec3(1.2)) * PUDDLE_SKY * (0.55 + 0.75 * sky);
-  if (u_drops > 0.0 && edge < -0.5) water += min(light, vec3(1.2)) * PUDDLE_RING * max(ringsAt(at, dry, vec2(0.0)), ringsAt(at, dry, vec2(607.0, 1206.0)));
+  vec3 mirrored = min(light * (1.0 + 1.1 * max(vec3(0.0), 1.0 - light)), vec3(1.2));
+  vec3 water = damp * 0.36 + mirrored * PUDDLE_SKY * (0.55 + 0.75 * sky);
+  if (u_drops > 0.0 && edge < -0.5) water += mirrored * PUDDLE_RING * max(ringsAt(at, dry, vec2(0.0)), ringsAt(at, dry, vec2(607.0, 1206.0)));
   return mix(damp * (1.0 - 0.3 * rim), water, pool);
 }
 `;

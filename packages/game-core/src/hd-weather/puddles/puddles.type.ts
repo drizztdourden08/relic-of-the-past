@@ -34,12 +34,20 @@ interface PuddleInputs {
   lists: { u_puddles: Float32Array };
 }
 
+interface PuddlesShown extends PuddleInputs {
+  grown: number;
+}
+
 interface PuddlesNow {
   standing: Standing | null;
   area: number;
   time: number;
+  changedAt: number;
+  shownArea: number;
+  shownAt: number;
+  coming: PuddleInputs | null;
   next: (() => PuddleInputs | null) | null;
   found: PuddleInputs;
 }
 
-export type { Cover, Land, PlacedPuddle, Puddle, PuddleDraft, PuddleInputs, PuddlesNow };
+export type { Cover, Land, PlacedPuddle, Puddle, PuddleDraft, PuddleInputs, PuddlesNow, PuddlesShown };
