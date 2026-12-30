@@ -7,8 +7,8 @@ import type { BuiltLand, LandOrder } from './land-builder.type';
 const makeLand = ({ area, project, tiles }: LandOrder): BuiltLand | null => {
   const screen = project.screens[area];
   if (!screen) return null;
-  const scene = wholeScene(project, screen, readAreaPixels(tiles)), from = sceneMemory.get(scene);
-  return from ? { scene, from, aboveWater: aboveWater(scene, project.waterLevel) } : null;
+  const pixels = readAreaPixels(tiles), scene = wholeScene(project, screen, pixels), from = sceneMemory.get(scene);
+  return from ? { scene, from, aboveWater: aboveWater(scene, pixels) } : null;
 };
 
 export { makeLand };

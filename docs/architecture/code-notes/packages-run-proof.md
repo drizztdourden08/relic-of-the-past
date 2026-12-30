@@ -12,8 +12,10 @@ Facts about `packages/run-proof` that the code cannot say on its own. The whole 
 ## packages/run-proof/src/calls/table/
 
 - Every call of the core stands in exactly one group. A new export goes into the file of its group.
-- `play`, `setup` and `own` are recorded and replayed. `setup` is compared with the setup of the race and may not change after the start. `play` is compared with the setup as long as the setup runs. `own` is how the player's interface draws, and is not compared.
+- `play`, `setup` and `own` are recorded and replayed. `setup` is compared with the setup of the race and may not change after the start. `play` is compared with the setup as long as the setup runs. `own` is what the player's interface draws and does by itself, and is not compared.
 - `read`, `quiet` and `pad` leave no line in the log: they read, draw, or are kept by the core itself.
+- `WasmFileSelectPress` is `pad`: the core adds the press to the buttons before the tick is written down, so the log already holds it. The pointing calls and the name calls change memory by themselves, so they are `own`.
+- `WasmGetHeroPose` and `WasmNextLandTiles` work on the game's memory and put it back whole. They count as `read`.
 - `never` and `grant` show that a run was tampered with. `test` is for the headless probes; the app does not call them.
 - A call in no group is replayed too. It makes the verdict "not certain" with its name, never "different". In development the app writes a warning with all such names when a game starts.
 

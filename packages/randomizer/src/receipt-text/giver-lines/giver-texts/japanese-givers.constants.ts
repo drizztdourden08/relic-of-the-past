@@ -20,6 +20,12 @@ const JAPANESE_GIVERS: GiverTexts = {
     yes: '{price}ルピー はらう',
     no: 'やめておく',
   },
+  zoraFree: {
+    ask: ['ガハハハ! きょうは ただで やろう。 {item}だ。', '{item}は ただだ。'],
+    prompt: ['どうする?'],
+    yes: 'うけとる',
+    no: 'やめておく',
+  },
   zoraSells: [
     ['ガハハハ! そら {item}だ。 おまけも つけて やろう。', 'そら {item}だ。'],
     ['まほうの 水の みちを つかえ。 みずうみと 川を つないで いる。'],
@@ -40,6 +46,12 @@ const JAPANESE_GIVERS: GiverTexts = {
   mazeRace: [['ごうかくです! おめでとう! {item}を さしあげます!', 'おめでとう! {item}を どうぞ!']],
   merchantOffers: {
     ask: ['さあ いらっしゃい! {item}が たったの {price}ルピーだよ!', '{item}が {price}ルピー!'],
+    prompt: ['どうだい?'],
+    yes: 'かう',
+    no: 'いらない',
+  },
+  merchantFree: {
+    ask: ['さあ いらっしゃい! {item}が きょうは ただだよ!', '{item}が ただ!'],
     prompt: ['どうだい?'],
     yes: 'かう',
     no: 'いらない',
