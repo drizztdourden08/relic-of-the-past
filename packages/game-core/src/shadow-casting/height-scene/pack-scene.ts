@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { doorLamp } from './door-lamp';
 import type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
 import { FEET_MARKS, FULL_MARK, MARK_CHANNELS, NO_CROWN, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
 
@@ -68,7 +69,7 @@ const packScene = (draft: SceneDraft, base: GroundBase, lamps: SceneLamp[]): Lig
   const groundAt = ({ x, y }: SceneLamp): number => valueAt(base.heights, inside(y, height) * width + inside(x, width));
   return {
     width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), land: null, marks: packMarks(draft), tint: draft.tint, panes: null, windows: [], glass: null, added: null,
-    lamps: lamps.map((lamp) => ({ ...lamp, height: lamp.height + groundAt(lamp) })),
+    lamps: lamps.map((lamp) => (lamp.isDoor ? doorLamp(lamp, draft, base) : { ...lamp, height: lamp.height + groundAt(lamp) })),
   };
 };
 

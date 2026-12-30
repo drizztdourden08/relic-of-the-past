@@ -2,7 +2,7 @@
 import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
 import { areaColors } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
-import { placedWindows, sceneWindows } from '../windows';
+import { lightSpots, sceneWindows } from '../windows';
 import { cleanEdges } from './clean-edges';
 import { cliffSteps } from './cliff-steps';
 import { drawMoreObjects } from './draw-more-objects';
@@ -21,10 +21,10 @@ const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, a
   const edges = (work: ObjectWork, base: GroundBase): SceneStep => () => {
     cleanEdges(work.draft, area, work.ground);
     return () => {
-      const land = areaColors(area, area.palette), placed = placedWindows(screen.screenId, work.objects);
+      const land = areaColors(area, area.palette), spots = lightSpots(screen.screenId, work.objects, area);
       return () => {
-        const panes = sceneWindows(placed, area);
-        return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen, placed)), land, panes });
+        const panes = sceneWindows(spots);
+        return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen, spots)), land, panes });
       };
     };
   };
