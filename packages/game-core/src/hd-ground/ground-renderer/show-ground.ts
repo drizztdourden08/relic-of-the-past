@@ -1,15 +1,15 @@
 /* @layer bridge-wasm @kind logic */
 import { footList } from './foot-list';
-import type { GroundGl, GroundScene, ShownBake } from './ground-renderer.type';
+import type { GroundGl, GroundScene, PictureSize, ShownLayers } from './ground-renderer.type';
 import { placeTones } from './place-tones';
 import { tonesTexture } from './tones-texture';
 
-const showGround = ({ gl, show, textures }: GroundGl, scene: GroundScene, bakes: readonly ShownBake[], living: WebGLTexture | null): void => {
+const showGround = ({ gl, show, textures }: GroundGl, scene: GroundScene, size: PictureSize, { bakes, living }: ShownLayers): void => {
   const { width, height } = scene.mask, lists = { u_footRows: footList(scene.footRows) };
   for (const [at, { home, surface, bake }] of bakes.entries()) {
     tonesTexture(gl, placeTones(scene.colors.palette, surface), textures.tones);
     show.run({
-      target: { framebuffer: null, width, height }, box: [0, 0, width, height], isFlipped: true, lists,
+      target: { framebuffer: null, ...size }, box: [0, 0, width, height], isFlipped: true, lists,
       textures: {
         u_picture: textures.picture, u_mask: textures.mask, u_shown: textures.entries, u_tones: textures.tones, u_palette: textures.palette,
         u_entries: bake.entries, u_baked: bake.layers.baked.texture, u_under: bake.layers.under.texture, u_living: living ?? textures.picture,

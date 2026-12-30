@@ -15,7 +15,7 @@ const canShow = ({ core, colors }: GroundLook): boolean =>
   !core.room && core.isFresh && core.area !== NO_AREA && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const createLiveGround = (): LiveGround => {
-  const lifeAt = createGroundLife(), store = createGroundStore(), now: { ahead: readonly NextLand[]; sinceLook: number; sinceAhead: number } = { ahead: [], sinceLook: 0, sinceAhead: 0 };
+  const lifeAt = createGroundLife(), store = createGroundStore(), now: { ahead: readonly NextLand[]; from: number; sinceLook: number; sinceAhead: number } = { ahead: [], from: NO_AREA, sinceLook: 0, sinceAhead: 0 };
 
   const look = (core: CoreLightFrame): void => {
     const here = store.find(core.area);
@@ -41,8 +41,9 @@ const createLiveGround = (): LiveGround => {
     follow: (wanted) => {
       if (!canShow(wanted)) return null;
       const { core, colors, parts, project, hour, isStill, left, top, time } = wanted, ahead = now.ahead.map(({ area }) => area);
+      if (core.submodule === 0) now.from = core.area;
       store.take(parts);
-      store.keep([core.area, ...ahead]);
+      store.keep([core.area, now.from, ...ahead]);
       if (store.isBuilding()) store.goOn();
       else look(core);
       lookAhead(core);

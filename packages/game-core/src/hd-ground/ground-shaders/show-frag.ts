@@ -55,7 +55,7 @@ float shadeAt(ivec2 at, ivec2 frame) {
 
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
-  vec3 color = texelFetch(u_picture, frame, 0).rgb;
+  vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
   o_color = vec4(color, 1.0);
   uvec2 owner = texelFetch(u_mask, frame, 0).rg;
   int tone = at == inside(at) ? toneOf(at, frame, owner) : 0;
