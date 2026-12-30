@@ -6,8 +6,13 @@ import { PICTURES_VALUES } from './bake-part.constants';
 import { bakeShapeOutline } from './bake-shape-outline';
 import { bakeValue } from './bake-value';
 import type { HudNode } from '../../types/hud-node';
+import type { HudTextStroke } from '../../types/hud-text';
 import type { Value } from '../../types/hud-value';
 import type { Scope } from '../engine.type';
+
+const bakeLine = (name: 'stroke' | 'underline', line: HudTextStroke | undefined, scope: Scope): Record<string, unknown> => (
+  line ? { [name]: { ...line, width: bakeValue(line.width, scope) as Value } } : {}
+);
 
 const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
   if (node.kind !== 'element') return {};
@@ -17,7 +22,8 @@ const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
       element: {
         ...bakeFields(element, ['lines'], scope),
         ...(isWords(element.value) ? {} : { value: bakeValue(element.value, scope) }),
-        ...(element.stroke ? { stroke: { ...element.stroke, width: bakeValue(element.stroke.width, scope) as Value } } : {}),
+        ...bakeLine('stroke', element.stroke, scope),
+        ...bakeLine('underline', element.underline, scope),
       },
     };
   }

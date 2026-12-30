@@ -1,9 +1,10 @@
 /* @layer renderer-lib @kind logic */
-import { buildItemCells, clampGearTier, gearTierCells, maxGearTier } from '@rotp/game-data';
+import { buildItemCells, clampGearTier, gearTierCells, getItem, maxGearTier, spriteFilename } from '@rotp/game-data';
 import { resolveGlyph } from '@rotp/input-mapping';
 import { controllerContent } from './controller-content';
 import { controlsOf } from './controller-kind';
 import { dpadGlyph } from './dpad-glyph';
+import { MAP_RECORD } from './menu-data/menu-data.constants';
 import { namedPackGlyph } from './named-pack-glyph';
 import { ownPackOf } from './own-pack-of';
 import { packSlotGlyph } from './pack-slot-glyph';
@@ -23,8 +24,10 @@ const equippedSwordSprite = (tier: number): string => {
   return cells[clampGearTier('sword', tier)]?.sprite ?? '';
 };
 
-const fixedGearSprite = (assignment: SlotAssignment, swordSprite: string): string | null =>
-  (assignment.kind === 'sword' ? (swordSprite || null) : null);
+const fixedGearSprite = ({ kind }: SlotAssignment, swordSprite: string): string | null => {
+  if (kind === 'map') return spriteFilename(getItem(MAP_RECORD).spriteId) ?? null;
+  return kind === 'sword' ? (swordSprite || null) : null;
+};
 
 const isDimmed = (kind: SlotAssignment['kind'], isOwned: boolean, swordTier: number): boolean =>
   kind === 'none' || (kind === 'item' && !isOwned) || (kind === 'sword' && swordTier === 0);

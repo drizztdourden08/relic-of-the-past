@@ -5070,6 +5070,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:text-format-fields.aria.digits': Record<never, never>;
     'hud-editor:text-format-fields.label.pad': Record<never, never>;
     'hud-editor:text-stroke-fields.label.stroke': Record<never, never>;
+    'hud-editor:text-stroke-fields.label.underline': Record<never, never>;
     'hud-editor:text-stroke-fields.label.width': Record<never, never>;
     'hud-editor:text-stroke-fields.label.colour': Record<never, never>;
     'hud-editor:text-value-field.label.value': Record<never, never>;
@@ -5813,6 +5814,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-items:role.action.text': Record<never, never>;
     'hud-items:role.cancel': Record<never, never>;
     'hud-items:role.cancel.text': Record<never, never>;
+    'hud-items:role.map': Record<never, never>;
+    'hud-items:role.map.text': Record<never, never>;
     'hud-items:rule.use': Record<never, never>;
     'hud-items:rule.toggle': Record<never, never>;
     'hud-items:rule.burst': Record<never, never>;
@@ -6469,6 +6472,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.controls.dpad-ground': Record<never, never>;
     'hud:schema.glyph.live': Record<never, never>;
     'hud:schema.glyph.live.note': Record<never, never>;
+    'hud:schema.countdown.bare': Record<never, never>;
+    'hud:schema.countdown.bare.note': Record<never, never>;
     'hud:variable.control-fill.note': Record<never, never>;
     'hud:variable.control-keys.note': Record<never, never>;
     'hud:variable.dpad-held.note': Record<never, never>;
@@ -7736,6 +7741,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'play-together:other-world': Record<never, never>;
     'profiles:controls.absent.note': Record<never, never>;
     'profiles:controls.assignment.action': Record<never, never>;
+    'profiles:controls.assignment.cancel': Record<never, never>;
+    'profiles:controls.assignment.map': Record<never, never>;
     'profiles:controls.assignment.item': Record<never, never>;
     'profiles:controls.assignment.none': Record<never, never>;
     'profiles:controls.assignment.sword': Record<never, never>;

@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Dígitos",
   "text-format-fields.label.pad": "relleno",
   "text-stroke-fields.label.stroke": "Trazo",
+  "text-stroke-fields.label.underline": "Subrayado",
   "text-stroke-fields.label.width": "grosor",
   "text-stroke-fields.label.colour": "color",
   "text-value-field.label.value": "valor",

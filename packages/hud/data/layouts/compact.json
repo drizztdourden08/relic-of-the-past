@@ -386,16 +386,7 @@
     },
     "pad-letter": {
       "inputs": {"size": {"kind": "value"}, "at": {"kind": "setting"}},
-      "node": {
-        "kind": "element",
-        "id": "pad-letter",
-        "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
-        "size": {"w": {"px": "@size"}, "h": {"px": "@size"}},
-        "margin": "@at",
-        "place": {"column": 1, "row": 1},
-        "style": {"shadow": [{"x": 0, "y": 0.3, "blur": 0.6, "color": "#000000", "opacity": 0.7}]},
-        "states": [{"if": "filled == 0", "opacity": 0.45}]
-      }
+      "node": {"kind": "container", "id": "pad-letter", "$comment": "A button picture fills its square more or less, fill says how much. Drawn to one size, no two touch.", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "center", "alignItems": "center", "size": {"w": {"px": "@size"}, "h": {"px": "@size"}}, "margin": "@at", "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "pad-letter-picture", "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}}, "size": {"w": {"pct": {"from": "data", "expr": "75 / fill"}}, "h": {"pct": {"from": "data", "expr": "75 / fill"}}}, "place": {"column": 1, "row": 1}, "style": {"shadow": [{"x": 0, "y": 0.3, "blur": 0.6, "color": "#000000", "opacity": 0.7}]}, "states": [{"if": "filled == 0", "opacity": 0.45}]}]}
     },
     "pad": {
       "$comment": "The buttons of the controller in use, placed the way that controller has them. The game draws them with pad-button, and the menu lays its marks over them with pad-lit.",
@@ -1814,7 +1805,7 @@
           },
           {
             "kind": "container",
-            "id": "magic",
+            "id": "magic", "visible": {"from": "data", "expr": "magic_max > 0"},
             "$comment": "The outer columns are the empty rim of a heart drawing, so the bar ends where the first and the tenth heart end.",
             "layout": "grid",
             "columns": [{"px": {"from": "data", "expr": "armor == 0 ? 0.82 : 0.37"}}, "fill", {"px": {"from": "data", "expr": "armor == 0 ? 0.82 : 0.37"}}],
@@ -2842,7 +2833,7 @@
         "id": "name",
         "at": "up",
         "outside": "dock",
-        "when": "has_focus == 1 and carrying == 0 and focus_on_map == 0",
+        "when": "has_focus == 1 and carrying == 0 and focus_on_map == 0 and (panels_open == 0 or focus_tier > 0)",
         "focus": false,
         "gap": {"from": "data", "expr": "panels_open > 0 ? 10 + 21 * focus_count : 2"},
         "enter": {"properties": ["opacity"], "duration": 220, "easing": "ease-in"},
@@ -2936,7 +2927,7 @@
               "layout": "grid",
               "columns": ["auto"],
               "rows": ["auto"],
-              "margin": {"left": -3, "top": 64},
+              "margin": {"left": -3, "top": 44},
               "min": {"w": 96},
               "place": {"column": 1, "row": 1},
               "justifySelf": "start",
@@ -3100,7 +3091,9 @@
                           }
                         }
                       }
-                    }
+                    },
+{"kind": "element", "id": "save-line-roles", "element": {"type": "spacer"}, "size": {"w": "fill", "h": {"px": 0.5}}, "margin": {"left": 3, "right": 3, "top": 2, "bottom": 2}, "style": {"background": "$line"}},
+{"kind": "element", "id": "role-each", "$comment": "The buttons with a job of their own: action, cancel and the map.", "element": {"type": "repeat", "list": {"from": "roles"}, "child": {"kind": "container", "id": "role", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "center", "size": {"w": "fill", "h": {"px": 11.5}}, "focus": {"presses": [{"on": "confirm", "act": {"do": "assign", "slot": {"from": "data", "expr": "action == 1 ? cancel_slot : action_slot"}}, "when": "index < 2 and action_slot > 0 and cancel_slot > 0", "hint": {"words": {"en": "Swap the two", "de": "Beide tauschen", "es": "Intercambiar los dos", "fr": "Échanger les deux", "it": "Scambia i due", "ja": "2つを入れ替える", "nl": "Beide wisselen", "pl": "Zamień oba", "pt": "Trocar os dois", "sv": "Byt plats på dem"}}}, {"on": "slot-any", "act": {"do": "assign"}, "hint": {"words": {"en": "Press the button you want", "de": "Drücke die gewünschte Taste", "es": "Pulsa el botón que quieras", "fr": "Appuyez sur le bouton voulu", "it": "Premi il tasto che vuoi", "ja": "使いたいボタンを押す", "nl": "Druk op de knop die je wilt", "pl": "Naciśnij wybrany przycisk", "pt": "Aperte o botão que quiser", "sv": "Tryck på knappen du vill ha"}}}]}, "children": [{"kind": "element", "id": "role-light", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "opacity": 0, "style": {"background": "rgba(34, 198, 41, 0.22)"}, "states": [{"if": "focused", "opacity": 1}]}, {"kind": "element", "id": "role-mark", "element": {"type": "part", "name": "focus-mark"}}, {"kind": "container", "id": "role-face", "direction": "row", "gap": {"x": 3}, "align": "center", "margin": {"left": 6}, "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "role-button", "element": {"type": "switch", "cases": [{"when": "index == 1", "node": {"kind": "element", "id": "role-button-cancel", "element": {"type": "glyph", "press": "cancel"}, "size": {"w": {"px": 8}, "h": {"px": 8}}}}, {"when": "index == 2", "node": {"kind": "element", "id": "role-button-map", "element": {"type": "glyph", "press": "map"}, "size": {"w": {"px": 8}, "h": {"px": 8}}}}], "otherwise": {"kind": "element", "id": "role-button-action", "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}}, "size": {"w": {"px": 8}, "h": {"px": 8}}}}}, {"kind": "element", "id": "role-name", "element": {"type": "part", "name": "word", "with": {"words": "{item.name}"}}, "scale": 0.52}]}]}}}
                   ]
                 }
               ]
