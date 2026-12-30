@@ -14,7 +14,9 @@ vec3 receive(vec3 paint, vec3 lamps, float dusk) {
   float dim = dusk * (1.0 - smoothstep(0.08, 0.7, lamp));
   vec3 seen = mix(paint, greyOf(paint) * vec3(0.88, 0.97, 1.2), 0.72 * dim);
   float warmth = most > 0.001 ? (most - min(lamps.r, min(lamps.g, lamps.b))) / most : 0.0;
-  return mix(seen, greyOf(seen) * vec3(1.12, 1.0, 0.8), 0.85 * warmth * smoothstep(0.02, 0.45, lamp));
+  float cool = most > 0.001 ? clamp((lamps.b - lamps.r) / most * 1.6, 0.0, 1.0) : 0.0;
+  vec3 kept = mix(vec3(1.12, 1.0, 0.8), vec3(0.92, 0.98, 1.14), cool);
+  return mix(seen, greyOf(seen) * kept, 0.85 * warmth * smoothstep(0.02, 0.45, lamp));
 }
 `;
 
