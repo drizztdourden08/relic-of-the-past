@@ -6,7 +6,6 @@ import type { RegionId } from '@rotp/game-data';
 import type { WorldEvent } from '../region.type';
 import type { WorldOptions } from '../world.type';
 
-// The weathervane only opens to the plain flute, so a seed without that step has no such event.
 const isVaneShut = ({ progressiveTiers, startGear }: WorldOptions): boolean =>
   progressiveTiers?.ocarina[0] === false && startGear?.items.includes(ITEM.flute) !== true;
 

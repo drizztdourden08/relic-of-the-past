@@ -3,7 +3,6 @@ import { MAGIC_ITEMS } from './pool-tables.constants';
 import type { ItemKey } from '../item-ids';
 import type { MeterPoolItems } from './pool.type';
 
-// The bat asks for powder, which takes magic. When he keeps his own upgrade, a meter that starts empty needs another one in the world.
 const meterPoolItemsOf = (meterItems: readonly ItemKey[], meterSpotLocked: boolean, startsEmpty = false): MeterPoolItems => {
   const [vanillaItem, padding] = MAGIC_ITEMS;
   const items = [...meterItems];
