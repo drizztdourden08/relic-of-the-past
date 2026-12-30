@@ -14,7 +14,7 @@ import { strongerFlash } from './stronger-flash';
 import { DARK_WORLD_BIT, LONGEST_STEP_MS, NO_AREA } from './weather-now.constants';
 import type { NextFrame, WeatherState } from './weather-now.type';
 
-const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, hour, chance, parts }: NextFrame): WeatherState => {
+const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, hour, chance, parts, flame }: NextFrame): WeatherState => {
   const { area, around, brightness, clock, hasLamp, hasOwnBed, hidden, link, place, stage } = core;
   const passed = Math.min(LONGEST_STEP_MS, Math.max(0, time - before.time));
   const dark = layerShare('rain', before.dark, core, passed), storm = nextStormClock(before.storm, clock);
@@ -22,7 +22,7 @@ const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, 
   const sky = shownSky(place, dark, shower, parts.wetGround);
   const showerBolt = showerFlash(place, shower, isGentle), storyFlash = hidden.has('rain') ? flashOf(storm, isGentle) : mountainFlash(storm, area, isGentle);
   return {
-    time, area, link, hasLamp, storm, dark, shower, place, hasOwnBed, ...sky,
+    time, area, link, hasLamp, flame, storm, dark, shower, place, hasOwnBed, ...sky,
     mist: layerShare('mist', before.mist, core, passed),
     canopy: layerShare('canopy', before.canopy, core, passed),
     ...(parts.groveRays ? nextGrove(before, core, { passed, isGentle, hour }) : NO_GROVE),
