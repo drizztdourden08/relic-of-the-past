@@ -50,7 +50,9 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - In a dark room Link's flame takes the place of the cone. It reaches about as far, with a soft edge, and everything beyond stays black. With
   the light off the cone is back.
 - The light never points out something the game hides, such as a hidden floor.
-- Every other room has a small light from above, with soft dark corners and a shadow under everybody.
+- By day windows light a room. Their panes are bright and throw their own form on the floor: lattice, bars, arches, and coloured glass in its own colours. The light follows the hour and the weather, copper in the evening, grey in rain, a faint moon at night. Tables, pots and pillars stand in its way.
+- The middle of a room gets light thrown back from floor and walls, the corners stay darker, and everybody has a shadow.
+- How bright a kind of place is by day and at night stands under `rooms` in the light data file. A single room can have its own numbers there.
 
 ## The Light Studio
 

@@ -108,6 +108,10 @@ void main() {
     color = litRoom(art, lampsAt(place, more) * open, beams, sheltered * cornered(place));
   }
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
+  if (u_hasGlass > 0.5) {
+    vec3 halo = (textureLod(u_glass, area / u_size, 1.6).rgb * 0.6 + textureLod(u_glass, area / u_size, 2.8).rgb * 0.5) * u_pane;
+    color += halo * halo * 0.55 * (1.0 - 0.6 * color);
+  }
   vec4 pane = u_hasGlass > 0.5 && !isSprite ? texelFetch(u_glass, ivec2(area), 0) : vec4(0.0);
   if (pane.a > 0.0) color = mix(color, min(vec3(1.0), pane.rgb / pane.a * u_pane), pane.a);
   o_color = vec4(mix(art, color, u_strength), 1.0);
