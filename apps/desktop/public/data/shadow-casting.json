@@ -104,9 +104,9 @@
         "0000000000000000",
         "0000000000000000",
         "0000000000000000",
-        "0000000000000000",
-        "0000000000000000",
-        "000000ffff000000",
+        "0000000180000000",
+        "0000003ffc000000",
+        "000001ffff800000",
         "000007ffffe00000",
         "00001ffffff80000",
         "00003ffffffc0000",
@@ -167,9 +167,9 @@
         {
           "id": "p0",
           "x": 0,
-          "y": 7,
+          "y": 6,
           "width": 64,
-          "height": 58,
+          "height": 59,
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
@@ -1704,7 +1704,64 @@
         "7jmuz1",
         "cjxns6"
       ],
-      "outline": null,
+      "outline": [
+        "00000000",
+        "000ff000",
+        "003ffc00",
+        "007ffe00",
+        "007ffe00",
+        "00ffff00",
+        "00ffff00",
+        "01ffff80",
+        "01ffff80",
+        "01ffff80",
+        "03ffffc0",
+        "03ffffc0",
+        "07ffffe0",
+        "1ffffff8",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ],
       "lamps": [],
       "parts": [
         {
@@ -1713,11 +1770,11 @@
           "y": 0,
           "width": 32,
           "height": 56,
-          "shape": "upright",
+          "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 0,
-          "rise": 18,
+          "front": 38,
+          "rise": 0,
           "flatTop": 0,
           "lift": 0
         }
@@ -2519,7 +2576,7 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 112,
+          "width": 224,
           "height": 96,
           "shape": "roof",
           "outline": "pixels",
@@ -2758,9 +2815,9 @@
       "parts": [
         {
           "id": "part-1",
-          "x": 0,
+          "x": -112,
           "y": 0,
-          "width": 112,
+          "width": 224,
           "height": 96,
           "shape": "roof",
           "outline": "pixels",
@@ -5873,7 +5930,64 @@
         "tota7o",
         null
       ],
-      "outline": null,
+      "outline": [
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff"
+      ],
       "lamps": [],
       "parts": [
         {
@@ -5883,7 +5997,7 @@
           "width": 48,
           "height": 56,
           "shape": "round",
-          "outline": "oval",
+          "outline": "pixels",
           "material": "solid",
           "front": 8,
           "rise": 18,
@@ -6701,22 +6815,22 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 64,
-          "height": 92,
+          "width": 16,
+          "height": 144,
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 24,
+          "front": 14,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
         },
         {
           "id": "part-2",
-          "x": 0,
-          "y": 78,
+          "x": 48,
+          "y": 0,
           "width": 16,
-          "height": 66,
+          "height": 144,
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
@@ -6727,14 +6841,14 @@
         },
         {
           "id": "part-3",
-          "x": 48,
-          "y": 78,
-          "width": 16,
-          "height": 66,
+          "x": 16,
+          "y": 0,
+          "width": 32,
+          "height": 78,
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 14,
+          "front": 24,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -8052,7 +8166,40 @@
         "1k1alfd",
         null
       ],
-      "outline": null,
+      "outline": [
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ],
       "lamps": [],
       "parts": [
         {
@@ -8062,7 +8209,7 @@
           "width": 32,
           "height": 32,
           "shape": "round",
-          "outline": "oval",
+          "outline": "pixels",
           "material": "solid",
           "front": 4,
           "rise": 14,
@@ -8833,9 +8980,9 @@
       "parts": [
         {
           "id": "part-1",
-          "x": 0,
+          "x": 8,
           "y": 0,
-          "width": 240,
+          "width": 224,
           "height": 191,
           "shape": "block",
           "outline": "box",
@@ -8900,6 +9047,20 @@
           "rise": 0,
           "flatTop": 0,
           "lift": 157
+        },
+        {
+          "id": "ledge",
+          "x": 0,
+          "y": 0,
+          "width": 240,
+          "height": 160,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 6,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 31
         }
       ]
     },
@@ -14441,43 +14602,6 @@
         null
       ],
       "outline": [
-        "000000000000",
-        "000000000000",
-        "000000000000",
-        "000000000000",
-        "000000000000",
-        "000000000000",
-        "000000000000",
-        "000000000000",
-        "0001e0078000",
-        "0003f00fc000",
-        "000ffffff000",
-        "001ffffff800",
-        "003ffffffc00",
-        "003ffffffc00",
-        "007ffffffe00",
-        "00ffffffff00",
-        "01ffffffff80",
-        "03ffffffffc0",
-        "0ffffffffff0",
-        "1ffffffffff8",
-        "3ffffffffffc",
-        "3ffffffffffc",
-        "7ffffffffffe",
-        "ffffffffffff",
-        "ffffffffffff",
-        "ffffffffffff",
-        "ffffffffffff",
-        "ffffffffffff",
-        "7ffffffffffe",
-        "3ffffffffffc",
-        "3ffffffffffc",
-        "3ffffffffffc",
-        "3ffffffffffc",
-        "3ffffffffffc",
-        "3ffffffffffc",
-        "3ffffffffffc",
-        "7ffffffffffe",
         "ffffffffffff",
         "ffffffffffff",
         "ffffffffffff",
@@ -14485,18 +14609,55 @@
         "ffffffffffff",
         "ffffffffffff",
         "ffffffffffff",
-        "7ffffffffffe",
-        "1ffffffffff8",
-        "0ffffffffff0",
-        "07ffffffffe0",
-        "00ffffffff00",
-        "00ffffffff00",
-        "00ffffffff00",
-        "00ffffffff00",
-        "00ffffffff00",
-        "007ffffffe00",
-        "003ffffffc00",
-        "001ffffff800"
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff"
       ],
       "lamps": [],
       "parts": [
@@ -19234,21 +19395,21 @@
         null
       ],
       "outline": [
-        "fffffffffffffff3fffffff3cfffddffffffffffffffffffffbbfff3cfffffffcfffffffffffffff",
-        "fffffffffffffff3fffffff3cfffdc000000000000000000003bfff3cfffffffcfffffffffffffff",
-        "fffffffffffffff3fffffff3cfffdffffffffffffffffffffffbfff3cfffffffcfffffffffffffff",
-        "fffffffffffffff3fffffff3cfffdffffffffffffffffffffffbfff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcfffdffffffffffffffffffffffbfff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcfffc1ffffffffffffffffffff83fff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
-        "ffffffffffffffffffffffffcffffffffffffffffffffffffffffff3cfffffffcfffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
@@ -19394,38 +19555,38 @@
         "0000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000",
         "0000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000",
         "0000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000001",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000003",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000f",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000001f",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000003f",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000003f",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000007f",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000ff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff000000000001ff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff000000000003ff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000fff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000001fff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000003fff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000003fff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000007fff",
-        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000ffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff00000000000001ffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff00000000000003ffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff0000000000000fffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff0000000000001fffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff0000000000003fffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff0000000000003fffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff0000000000007fffff",
-        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000ffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000001ffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000003ffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff0000000000000000000fffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff0000000000000000001fffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff0000000000000000003fffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff0000000000000000003fffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff0000000000000000007fffffff",
-        "00000000000000000000000000ffffffffffffffffffffffffffff000000000000000000ffffffff"
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "000000000000000000ffffffffffffffffffffffffffffffffffffffffffff000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000",
+        "00000000000000000000000000ffffffffffffffffffffffffffff00000000000000000000000000"
       ],
       "lamps": [
         {
@@ -19456,13 +19617,13 @@
         {
           "id": "part-2",
           "x": 32,
-          "y": 0,
+          "y": -8,
           "width": 16,
-          "height": 66,
+          "height": 74,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 63,
+          "front": 71,
           "rise": 0,
           "flatTop": 0,
           "lift": 64
@@ -19470,13 +19631,13 @@
         {
           "id": "part-3",
           "x": 272,
-          "y": 0,
+          "y": -8,
           "width": 16,
-          "height": 66,
+          "height": 74,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 63,
+          "front": 71,
           "rise": 0,
           "flatTop": 0,
           "lift": 64
@@ -19484,13 +19645,13 @@
         {
           "id": "part-4",
           "x": 48,
-          "y": 0,
+          "y": -8,
           "width": 16,
-          "height": 80,
+          "height": 88,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 77,
+          "front": 85,
           "rise": 0,
           "flatTop": 0,
           "lift": 64
@@ -19498,13 +19659,13 @@
         {
           "id": "part-5",
           "x": 256,
-          "y": 0,
+          "y": -8,
           "width": 16,
-          "height": 80,
+          "height": 88,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 77,
+          "front": 85,
           "rise": 0,
           "flatTop": 0,
           "lift": 64
@@ -19512,13 +19673,13 @@
         {
           "id": "part-6",
           "x": 64,
-          "y": 0,
+          "y": -8,
           "width": 16,
-          "height": 90,
+          "height": 98,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 87,
+          "front": 95,
           "rise": 0,
           "flatTop": 0,
           "lift": 64
@@ -19526,13 +19687,13 @@
         {
           "id": "part-7",
           "x": 240,
-          "y": 0,
+          "y": -8,
           "width": 16,
-          "height": 90,
+          "height": 98,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 87,
+          "front": 95,
           "rise": 0,
           "flatTop": 0,
           "lift": 64
@@ -19540,13 +19701,13 @@
         {
           "id": "part-8",
           "x": 80,
-          "y": 0,
+          "y": -8,
           "width": 160,
-          "height": 97,
+          "height": 105,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 94,
+          "front": 102,
           "rise": 0,
           "flatTop": 0,
           "lift": 64
@@ -20218,22 +20379,22 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 64,
-          "height": 92,
+          "width": 16,
+          "height": 144,
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 24,
+          "front": 14,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
         },
         {
           "id": "part-2",
-          "x": 0,
-          "y": 78,
+          "x": 48,
+          "y": 0,
           "width": 16,
-          "height": 66,
+          "height": 144,
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
@@ -20244,14 +20405,14 @@
         },
         {
           "id": "part-3",
-          "x": 48,
-          "y": 78,
-          "width": 16,
-          "height": 66,
+          "x": 16,
+          "y": 0,
+          "width": 32,
+          "height": 78,
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 14,
+          "front": 24,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -23743,126 +23904,6 @@
       ]
     },
     {
-      "id": "dw-roots-wood-west",
-      "name": "Dark tree, roots in the wood",
-      "cols": 3,
-      "rows": 3,
-      "tiles": [
-        null,
-        null,
-        null,
-        null,
-        "brfak6",
-        "1biz8gf",
-        null,
-        null,
-        null
-      ],
-      "outline": [
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffff7f",
-        "ffff3f",
-        "ffff1e",
-        "ffff10",
-        "ffff80",
-        "ffffc3",
-        "ffffff",
-        "ffffff"
-      ],
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 24,
-          "height": 24,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "solid",
-          "front": 6,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-roots-wood-east",
-      "name": "Dark tree, roots in the wood",
-      "cols": 3,
-      "rows": 3,
-      "tiles": [
-        null,
-        null,
-        null,
-        "10nk5p3",
-        "brfak6",
-        null,
-        null,
-        null,
-        null
-      ],
-      "outline": [
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "ffffff",
-        "feff7f",
-        "fcff3f",
-        "78ff1e",
-        "08ff10",
-        "01ff80",
-        "c3ffc3",
-        "ffffff",
-        "ffffff"
-      ],
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 24,
-          "height": 24,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "solid",
-          "front": 6,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
       "id": "dw-slab-worn",
       "name": "Pale stone, worn",
       "cols": 4,
@@ -24598,144 +24639,9 @@
       ]
     },
     {
-      "id": "dw-hedge-top-1x6",
+      "id": "dw-hedge-1x10",
       "name": "Hedge",
-      "cols": 2,
-      "rows": 12,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 96,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 0,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 16
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-top-1x16",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 32,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 256,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 0,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 16
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x7",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 14,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 112,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x7",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 14,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 112,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x17",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 34,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 272,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x5",
-      "name": "Hedge",
-      "cols": 2,
+      "cols": 1,
       "rows": 10,
       "tiles": [
         "only-placed"
@@ -24747,238 +24653,22 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 16,
+          "width": 8,
           "height": 80,
           "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-11x4",
-      "name": "Hedge",
-      "cols": 22,
-      "rows": 8,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 176,
-          "height": 64,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-3x3",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 6,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 48,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-3x24",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 48,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 384,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-top-2x2",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 4,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 32,
-          "shape": "block",
-          "outline": "pixels",
+          "outline": "box",
           "material": "leaves",
           "front": 0,
           "rise": 0,
           "flatTop": 0,
-          "lift": 16
+          "lift": 12
         }
       ]
     },
     {
-      "id": "dw-hedge-front-8x3",
+      "id": "dw-hedge-1x30",
       "name": "Hedge",
-      "cols": 16,
-      "rows": 6,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 128,
-          "height": 48,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-9x3",
-      "name": "Hedge",
-      "cols": 18,
-      "rows": 6,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 144,
-          "height": 48,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x3",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 6,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 48,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-6x3",
-      "name": "Hedge",
-      "cols": 12,
-      "rows": 6,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 96,
-          "height": 48,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-4x15",
-      "name": "Hedge",
-      "cols": 8,
+      "cols": 1,
       "rows": 30,
       "tiles": [
         "only-placed"
@@ -24990,12 +24680,39 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 64,
+          "width": 8,
           "height": 240,
+          "shape": "block",
+          "outline": "box",
+          "material": "leaves",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 12
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x13-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 13,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 101,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25003,10 +24720,91 @@
       ]
     },
     {
-      "id": "dw-hedge-front-12x3",
+      "id": "dw-hedge-2x13-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 13,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 101,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x33-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 33,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 261,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x9-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 9,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 69,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-24x7-front-2",
       "name": "Hedge",
       "cols": 24,
-      "rows": 6,
+      "rows": 7,
       "tiles": [
         "only-placed"
       ],
@@ -25018,11 +24816,11 @@
           "x": 0,
           "y": 0,
           "width": 192,
-          "height": 48,
+          "height": 53,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25030,10 +24828,10 @@
       ]
     },
     {
-      "id": "dw-hedge-top-1x14",
+      "id": "dw-hedge-6x5-front-2",
       "name": "Hedge",
-      "cols": 2,
-      "rows": 28,
+      "cols": 6,
+      "rows": 5,
       "tiles": [
         "only-placed"
       ],
@@ -25044,23 +24842,77 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 16,
-          "height": 224,
+          "width": 48,
+          "height": 37,
           "shape": "block",
           "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x47-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 47,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 373,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-6x3",
+      "name": "Hedge",
+      "cols": 6,
+      "rows": 3,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 24,
+          "shape": "block",
+          "outline": "box",
           "material": "leaves",
           "front": 0,
           "rise": 0,
           "flatTop": 0,
-          "lift": 16
+          "lift": 12
         }
       ]
     },
     {
-      "id": "dw-hedge-front-8x15",
+      "id": "dw-hedge-20x5-front-2",
       "name": "Hedge",
-      "cols": 16,
-      "rows": 30,
+      "cols": 20,
+      "rows": 5,
       "tiles": [
         "only-placed"
       ],
@@ -25071,12 +24923,12 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 128,
-          "height": 240,
+          "width": 160,
+          "height": 37,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25084,91 +24936,10 @@
       ]
     },
     {
-      "id": "dw-hedge-front-3x8",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 16,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 128,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-3x7",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 14,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 112,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-4x4",
-      "name": "Hedge",
-      "cols": 8,
-      "rows": 8,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 64,
-          "height": 64,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x4",
+      "id": "dw-hedge-4x5-front-2",
       "name": "Hedge",
       "cols": 4,
-      "rows": 8,
+      "rows": 5,
       "tiles": [
         "only-placed"
       ],
@@ -25180,11 +24951,11 @@
           "x": 0,
           "y": 0,
           "width": 32,
-          "height": 64,
+          "height": 37,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25192,10 +24963,10 @@
       ]
     },
     {
-      "id": "dw-hedge-front-3x11",
+      "id": "dw-hedge-14x5-front-2",
       "name": "Hedge",
-      "cols": 6,
-      "rows": 22,
+      "cols": 14,
+      "rows": 5,
       "tiles": [
         "only-placed"
       ],
@@ -25206,12 +24977,12 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 48,
-          "height": 176,
+          "width": 112,
+          "height": 37,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25219,493 +24990,7 @@
       ]
     },
     {
-      "id": "dw-hedge-top-1x2",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 4,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 32,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 0,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 16
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x16",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 32,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 256,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x3",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 6,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 48,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x4",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 8,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 64,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-3x12",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 24,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 192,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-3x18",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 36,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 288,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x9",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 18,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 144,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x9",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 18,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 144,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x10",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 20,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 160,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x15",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 30,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 240,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-3x6",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 12,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 96,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x6",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 12,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 96,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x20",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 40,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 320,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x8",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 16,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 128,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-top-1x5",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 10,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 80,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 0,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 16
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-1x6",
-      "name": "Hedge",
-      "cols": 2,
-      "rows": 12,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 96,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-3x10",
-      "name": "Hedge",
-      "cols": 6,
-      "rows": 20,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 48,
-          "height": 160,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-2x14",
-      "name": "Hedge",
-      "cols": 4,
-      "rows": 28,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 32,
-          "height": 224,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-front-7x3",
+      "id": "dw-hedge-14x6-front-2",
       "name": "Hedge",
       "cols": 14,
       "rows": 6,
@@ -25720,11 +25005,11 @@
           "x": 0,
           "y": 0,
           "width": 112,
-          "height": 48,
+          "height": 45,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25732,10 +25017,10 @@
       ]
     },
     {
-      "id": "dw-hedge-front-3x5",
+      "id": "dw-hedge-6x29-front-2",
       "name": "Hedge",
       "cols": 6,
-      "rows": 10,
+      "rows": 29,
       "tiles": [
         "only-placed"
       ],
@@ -25747,11 +25032,11 @@
           "x": 0,
           "y": 0,
           "width": 48,
-          "height": 80,
+          "height": 229,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25759,7 +25044,331 @@
       ]
     },
     {
-      "id": "dw-hedge-front-2x11",
+      "id": "dw-hedge-24x5-front-2",
+      "name": "Hedge",
+      "cols": 24,
+      "rows": 5,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 192,
+          "height": 37,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x27",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 27,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 216,
+          "shape": "block",
+          "outline": "box",
+          "material": "leaves",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 12
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-16x29-front-2",
+      "name": "Hedge",
+      "cols": 16,
+      "rows": 29,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 229,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x15-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 15,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 117,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x7-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 7,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 53,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-6x7-front-2",
+      "name": "Hedge",
+      "cols": 6,
+      "rows": 7,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 53,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x5-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 5,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 37,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x3",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 3,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 24,
+          "shape": "block",
+          "outline": "box",
+          "material": "leaves",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 12
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x21-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 21,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 165,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x31-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 31,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 245,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x23-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 23,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 181,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x35-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 35,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 277,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x22-front-2",
       "name": "Hedge",
       "cols": 4,
       "rows": 22,
@@ -25774,11 +25383,11 @@
           "x": 0,
           "y": 0,
           "width": 32,
-          "height": 176,
+          "height": 173,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25786,10 +25395,10 @@
       ]
     },
     {
-      "id": "dw-hedge-front-5x4",
+      "id": "dw-hedge-4x17-front-2",
       "name": "Hedge",
-      "cols": 10,
-      "rows": 8,
+      "cols": 4,
+      "rows": 17,
       "tiles": [
         "only-placed"
       ],
@@ -25800,12 +25409,12 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 80,
-          "height": 64,
+          "width": 32,
+          "height": 133,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 15,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -25813,36 +25422,90 @@
       ]
     },
     {
-      "id": "dw-hedge-front-4x3",
-      "name": "Hedge",
-      "cols": 8,
-      "rows": 6,
-      "tiles": [
-        "only-placed"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 64,
-          "height": 48,
-          "shape": "block",
-          "outline": "pixels",
-          "material": "leaves",
-          "front": 15,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
-      "id": "dw-hedge-top-1x8",
+      "id": "dw-hedge-2x17-front-2",
       "name": "Hedge",
       "cols": 2,
+      "rows": 17,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 133,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x11-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 11,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 85,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x29-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 29,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 229,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x16-front-2",
+      "name": "Hedge",
+      "cols": 4,
       "rows": 16,
       "tiles": [
         "only-placed"
@@ -25854,23 +25517,23 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 16,
-          "height": 128,
+          "width": 32,
+          "height": 125,
           "shape": "block",
           "outline": "pixels",
           "material": "leaves",
-          "front": 0,
+          "front": 12,
           "rise": 0,
           "flatTop": 0,
-          "lift": 16
+          "lift": 0
         }
       ]
     },
     {
-      "id": "dw-hedge-top-1x3",
+      "id": "dw-hedge-2x19-front-2",
       "name": "Hedge",
       "cols": 2,
-      "rows": 6,
+      "rows": 19,
       "tiles": [
         "only-placed"
       ],
@@ -25882,14 +25545,392 @@
           "x": 0,
           "y": 0,
           "width": 16,
-          "height": 48,
+          "height": 149,
           "shape": "block",
           "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x9",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 9,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 72,
+          "shape": "block",
+          "outline": "box",
           "material": "leaves",
           "front": 0,
           "rise": 0,
           "flatTop": 0,
-          "lift": 16
+          "lift": 12
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x11-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 11,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 85,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-4x19-front-2",
+      "name": "Hedge",
+      "cols": 4,
+      "rows": 19,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 149,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-8x5-front-2",
+      "name": "Hedge",
+      "cols": 8,
+      "rows": 5,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 37,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x28-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 28,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 221,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-8x9-front-2",
+      "name": "Hedge",
+      "cols": 8,
+      "rows": 9,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 69,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-12x5-front-2",
+      "name": "Hedge",
+      "cols": 12,
+      "rows": 5,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 37,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-2x21-front-2",
+      "name": "Hedge",
+      "cols": 2,
+      "rows": 21,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 165,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-10x5-front-2",
+      "name": "Hedge",
+      "cols": 10,
+      "rows": 5,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 80,
+          "height": 37,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-10x7-front-2",
+      "name": "Hedge",
+      "cols": 10,
+      "rows": 7,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 80,
+          "height": 53,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "leaves",
+          "front": 12,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-1x14",
+      "name": "Hedge",
+      "cols": 1,
+      "rows": 14,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 112,
+          "shape": "block",
+          "outline": "box",
+          "material": "leaves",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 12
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-1x2",
+      "name": "Hedge",
+      "cols": 1,
+      "rows": 2,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 16,
+          "shape": "block",
+          "outline": "box",
+          "material": "leaves",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 12
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-1x4",
+      "name": "Hedge",
+      "cols": 1,
+      "rows": 4,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 32,
+          "shape": "block",
+          "outline": "box",
+          "material": "leaves",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 12
+        }
+      ]
+    },
+    {
+      "id": "dw-hedge-1x26",
+      "name": "Hedge",
+      "cols": 1,
+      "rows": 26,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 208,
+          "shape": "block",
+          "outline": "box",
+          "material": "leaves",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 12
         }
       ]
     },
@@ -26191,6 +26232,141 @@
           "outline": "pixels",
           "material": "solid",
           "front": 11,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-roots-wood-2x1",
+      "name": "Dark tree, roots in the wood",
+      "cols": 2,
+      "rows": 1,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": -12,
+          "width": 16,
+          "height": 20,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 16,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-roots-wood-1x1",
+      "name": "Dark tree, roots in the wood",
+      "cols": 1,
+      "rows": 1,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": -12,
+          "width": 8,
+          "height": 20,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 16,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-roots-wood-2x2",
+      "name": "Dark tree, roots in the wood",
+      "cols": 2,
+      "rows": 2,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": -12,
+          "width": 16,
+          "height": 28,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 24,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-roots-wood-4x1",
+      "name": "Dark tree, roots in the wood",
+      "cols": 4,
+      "rows": 1,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": -12,
+          "width": 32,
+          "height": 20,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 16,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-roots-wood-1x2",
+      "name": "Dark tree, roots in the wood",
+      "cols": 1,
+      "rows": 2,
+      "tiles": [
+        "only-placed"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": -12,
+          "width": 8,
+          "height": 28,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 24,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -28696,7 +28872,743 @@
       "ground": [
         95
       ],
-      "placed": [],
+      "placed": [
+        {
+          "id": "roots-1",
+          "object": "dw-roots-wood-2x1",
+          "x": 48,
+          "y": 224,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-2",
+          "object": "dw-roots-wood-2x1",
+          "x": 48,
+          "y": 512,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-3",
+          "object": "dw-roots-wood-2x1",
+          "x": 48,
+          "y": 608,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-4",
+          "object": "dw-roots-wood-2x1",
+          "x": 72,
+          "y": 176,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-5",
+          "object": "dw-roots-wood-2x1",
+          "x": 72,
+          "y": 368,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-6",
+          "object": "dw-roots-wood-1x1",
+          "x": 72,
+          "y": 464,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-7",
+          "object": "dw-roots-wood-2x1",
+          "x": 72,
+          "y": 848,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-8",
+          "object": "dw-roots-wood-2x1",
+          "x": 96,
+          "y": 128,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-9",
+          "object": "dw-roots-wood-2x1",
+          "x": 96,
+          "y": 800,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-10",
+          "object": "dw-roots-wood-2x1",
+          "x": 120,
+          "y": 80,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-11",
+          "object": "dw-roots-wood-2x1",
+          "x": 120,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-12",
+          "object": "dw-roots-wood-2x1",
+          "x": 144,
+          "y": 32,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-13",
+          "object": "dw-roots-wood-2x1",
+          "x": 168,
+          "y": 416,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-14",
+          "object": "dw-roots-wood-2x2",
+          "x": 184,
+          "y": 416,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-15",
+          "object": "dw-roots-wood-2x2",
+          "x": 200,
+          "y": 8,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-16",
+          "object": "dw-roots-wood-2x1",
+          "x": 200,
+          "y": 112,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-17",
+          "object": "dw-roots-wood-2x1",
+          "x": 200,
+          "y": 416,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-18",
+          "object": "dw-roots-wood-2x1",
+          "x": 208,
+          "y": 992,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-19",
+          "object": "dw-roots-wood-2x1",
+          "x": 216,
+          "y": 864,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-20",
+          "object": "dw-roots-wood-2x1",
+          "x": 224,
+          "y": 160,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-21",
+          "object": "dw-roots-wood-2x2",
+          "x": 232,
+          "y": 864,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-22",
+          "object": "dw-roots-wood-2x1",
+          "x": 248,
+          "y": 208,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-23",
+          "object": "dw-roots-wood-2x1",
+          "x": 248,
+          "y": 864,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-24",
+          "object": "dw-roots-wood-2x2",
+          "x": 264,
+          "y": 208,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-25",
+          "object": "dw-roots-wood-2x1",
+          "x": 280,
+          "y": 112,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-26",
+          "object": "dw-roots-wood-2x1",
+          "x": 280,
+          "y": 208,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-27",
+          "object": "dw-roots-wood-4x1",
+          "x": 304,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-28",
+          "object": "dw-roots-wood-2x1",
+          "x": 304,
+          "y": 416,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-29",
+          "object": "dw-roots-wood-2x1",
+          "x": 304,
+          "y": 608,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-30",
+          "object": "dw-roots-wood-2x2",
+          "x": 320,
+          "y": 608,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-31",
+          "object": "dw-roots-wood-2x1",
+          "x": 328,
+          "y": 464,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-32",
+          "object": "dw-roots-wood-2x2",
+          "x": 336,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-33",
+          "object": "dw-roots-wood-2x1",
+          "x": 336,
+          "y": 608,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-34",
+          "object": "dw-roots-wood-4x1",
+          "x": 352,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-35",
+          "object": "dw-roots-wood-2x1",
+          "x": 376,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-36",
+          "object": "dw-roots-wood-2x1",
+          "x": 376,
+          "y": 848,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-37",
+          "object": "dw-roots-wood-2x2",
+          "x": 384,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-38",
+          "object": "dw-roots-wood-2x2",
+          "x": 392,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-39",
+          "object": "dw-roots-wood-2x2",
+          "x": 392,
+          "y": 848,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-40",
+          "object": "dw-roots-wood-1x1",
+          "x": 400,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-41",
+          "object": "dw-roots-wood-2x1",
+          "x": 400,
+          "y": 224,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-42",
+          "object": "dw-roots-wood-2x2",
+          "x": 408,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-43",
+          "object": "dw-roots-wood-2x1",
+          "x": 408,
+          "y": 368,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-44",
+          "object": "dw-roots-wood-2x1",
+          "x": 408,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-45",
+          "object": "dw-roots-wood-4x1",
+          "x": 408,
+          "y": 848,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-46",
+          "object": "dw-roots-wood-1x1",
+          "x": 424,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-47",
+          "object": "dw-roots-wood-2x2",
+          "x": 432,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-48",
+          "object": "dw-roots-wood-2x1",
+          "x": 432,
+          "y": 320,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-49",
+          "object": "dw-roots-wood-2x1",
+          "x": 432,
+          "y": 704,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-50",
+          "object": "dw-roots-wood-4x1",
+          "x": 448,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-51",
+          "object": "dw-roots-wood-2x1",
+          "x": 448,
+          "y": 896,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-52",
+          "object": "dw-roots-wood-2x1",
+          "x": 456,
+          "y": 272,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-53",
+          "object": "dw-roots-wood-2x2",
+          "x": 464,
+          "y": 896,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-54",
+          "object": "dw-roots-wood-2x2",
+          "x": 480,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-55",
+          "object": "dw-roots-wood-4x1",
+          "x": 480,
+          "y": 896,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-56",
+          "object": "dw-roots-wood-4x1",
+          "x": 496,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-57",
+          "object": "dw-roots-wood-2x2",
+          "x": 512,
+          "y": 896,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-58",
+          "object": "dw-roots-wood-2x1",
+          "x": 520,
+          "y": 704,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-59",
+          "object": "dw-roots-wood-2x2",
+          "x": 528,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-60",
+          "object": "dw-roots-wood-2x1",
+          "x": 528,
+          "y": 896,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-61",
+          "object": "dw-roots-wood-2x1",
+          "x": 536,
+          "y": 208,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-62",
+          "object": "dw-roots-wood-2x1",
+          "x": 536,
+          "y": 496,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-63",
+          "object": "dw-roots-wood-4x1",
+          "x": 544,
+          "y": 64,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-64",
+          "object": "dw-roots-wood-2x1",
+          "x": 544,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-65",
+          "object": "dw-roots-wood-2x2",
+          "x": 552,
+          "y": 496,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-66",
+          "object": "dw-roots-wood-2x1",
+          "x": 560,
+          "y": 256,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-67",
+          "object": "dw-roots-wood-2x2",
+          "x": 560,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-68",
+          "object": "dw-roots-wood-1x1",
+          "x": 568,
+          "y": 496,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-69",
+          "object": "dw-roots-wood-2x2",
+          "x": 576,
+          "y": 256,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-70",
+          "object": "dw-roots-wood-2x1",
+          "x": 576,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-71",
+          "object": "dw-roots-wood-2x1",
+          "x": 592,
+          "y": 256,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-72",
+          "object": "dw-roots-wood-1x1",
+          "x": 616,
+          "y": 208,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-73",
+          "object": "dw-roots-wood-2x1",
+          "x": 648,
+          "y": 608,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-74",
+          "object": "dw-roots-wood-1x2",
+          "x": 664,
+          "y": 608,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-75",
+          "object": "dw-roots-wood-2x1",
+          "x": 680,
+          "y": 768,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-76",
+          "object": "dw-roots-wood-2x1",
+          "x": 704,
+          "y": 816,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-77",
+          "object": "dw-roots-wood-2x2",
+          "x": 720,
+          "y": 816,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-78",
+          "object": "dw-roots-wood-2x1",
+          "x": 728,
+          "y": 368,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-79",
+          "object": "dw-roots-wood-2x1",
+          "x": 728,
+          "y": 464,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-80",
+          "object": "dw-roots-wood-2x1",
+          "x": 736,
+          "y": 816,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-81",
+          "object": "dw-roots-wood-2x2",
+          "x": 744,
+          "y": 464,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-82",
+          "object": "dw-roots-wood-2x1",
+          "x": 760,
+          "y": 464,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-83",
+          "object": "dw-roots-wood-4x1",
+          "x": 760,
+          "y": 768,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-84",
+          "object": "dw-roots-wood-2x1",
+          "x": 784,
+          "y": 416,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-85",
+          "object": "dw-roots-wood-2x2",
+          "x": 792,
+          "y": 768,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-86",
+          "object": "dw-roots-wood-4x1",
+          "x": 808,
+          "y": 368,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-87",
+          "object": "dw-roots-wood-4x1",
+          "x": 808,
+          "y": 768,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-88",
+          "object": "dw-roots-wood-2x2",
+          "x": 840,
+          "y": 368,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-89",
+          "object": "dw-roots-wood-2x2",
+          "x": 840,
+          "y": 768,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-90",
+          "object": "dw-roots-wood-2x1",
+          "x": 848,
+          "y": 608,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-91",
+          "object": "dw-roots-wood-2x1",
+          "x": 856,
+          "y": 368,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-92",
+          "object": "dw-roots-wood-1x1",
+          "x": 856,
+          "y": 768,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-93",
+          "object": "dw-roots-wood-2x1",
+          "x": 872,
+          "y": 656,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-94",
+          "object": "dw-roots-wood-2x1",
+          "x": 880,
+          "y": 320,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-95",
+          "object": "dw-roots-wood-2x2",
+          "x": 888,
+          "y": 656,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-96",
+          "object": "dw-roots-wood-4x1",
+          "x": 904,
+          "y": 272,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-97",
+          "object": "dw-roots-wood-4x1",
+          "x": 904,
+          "y": 656,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-98",
+          "object": "dw-roots-wood-2x2",
+          "x": 936,
+          "y": 272,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-99",
+          "object": "dw-roots-wood-2x1",
+          "x": 944,
+          "y": 704,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-100",
+          "object": "dw-roots-wood-2x1",
+          "x": 952,
+          "y": 272,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-101",
+          "object": "dw-roots-wood-2x1",
+          "x": 968,
+          "y": 368,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-102",
+          "object": "dw-roots-wood-2x1",
+          "x": 968,
+          "y": 752,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-103",
+          "object": "dw-roots-wood-2x1",
+          "x": 984,
+          "y": 240,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-104",
+          "object": "dw-roots-wood-2x2",
+          "x": 1000,
+          "y": 240,
+          "isMirrored": false
+        },
+        {
+          "id": "roots-105",
+          "object": "dw-roots-wood-1x1",
+          "x": 1016,
+          "y": 240,
+          "isMirrored": false
+        }
+      ],
       "ignored": [],
       "lamps": [],
       "levels": []
@@ -29024,657 +29936,646 @@
     "94": {
       "screenId": 94,
       "isFinished": true,
-      "ground": [54, 127, 39],
+      "ground": [
+        54,
+        39
+      ],
       "placed": [
         {
           "id": "hedge-1",
-          "object": "dw-hedge-top-1x6",
+          "object": "dw-hedge-1x10",
           "x": 16,
-          "y": 128,
+          "y": 144,
           "isMirrored": false
         },
         {
           "id": "hedge-2",
-          "object": "dw-hedge-top-1x6",
+          "object": "dw-hedge-1x10",
           "x": 16,
-          "y": 272,
+          "y": 288,
           "isMirrored": false
         },
         {
           "id": "hedge-3",
-          "object": "dw-hedge-top-1x16",
+          "object": "dw-hedge-1x30",
           "x": 16,
-          "y": 480,
+          "y": 496,
           "isMirrored": false
         },
         {
           "id": "hedge-4",
-          "object": "dw-hedge-front-2x7",
-          "x": 32,
-          "y": 128,
+          "object": "dw-hedge-4x13-front-2",
+          "x": 24,
+          "y": 136,
           "isMirrored": false
         },
         {
           "id": "hedge-5",
-          "object": "dw-hedge-front-1x7",
-          "x": 32,
-          "y": 272,
+          "object": "dw-hedge-2x13-front-2",
+          "x": 24,
+          "y": 280,
           "isMirrored": false
         },
         {
           "id": "hedge-6",
-          "object": "dw-hedge-front-1x17",
-          "x": 32,
-          "y": 480,
+          "object": "dw-hedge-2x33-front-2",
+          "x": 24,
+          "y": 488,
           "isMirrored": false
         },
         {
           "id": "hedge-7",
-          "object": "dw-hedge-front-1x5",
-          "x": 48,
-          "y": 304,
+          "object": "dw-hedge-2x9-front-2",
+          "x": 40,
+          "y": 312,
           "isMirrored": false
         },
         {
           "id": "hedge-8",
-          "object": "dw-hedge-front-11x4",
-          "x": 48,
-          "y": 480,
+          "object": "dw-hedge-24x7-front-2",
+          "x": 40,
+          "y": 488,
           "isMirrored": false
         },
         {
           "id": "hedge-9",
-          "object": "dw-hedge-front-1x7",
-          "x": 48,
-          "y": 640,
+          "object": "dw-hedge-2x13-front-2",
+          "x": 40,
+          "y": 648,
           "isMirrored": false
         },
         {
           "id": "hedge-10",
-          "object": "dw-hedge-front-3x3",
-          "x": 64,
-          "y": 704,
+          "object": "dw-hedge-6x5-front-2",
+          "x": 56,
+          "y": 712,
           "isMirrored": false
         },
         {
           "id": "hedge-11",
-          "object": "dw-hedge-front-3x24",
-          "x": 80,
-          "y": 80,
+          "object": "dw-hedge-4x47-front-2",
+          "x": 88,
+          "y": 88,
           "isMirrored": false
         },
         {
           "id": "hedge-12",
-          "object": "dw-hedge-top-2x2",
-          "x": 112,
-          "y": 704,
+          "object": "dw-hedge-6x3",
+          "x": 104,
+          "y": 712,
           "isMirrored": false
         },
         {
           "id": "hedge-13",
-          "object": "dw-hedge-front-8x3",
-          "x": 128,
-          "y": 16,
+          "object": "dw-hedge-20x5-front-2",
+          "x": 120,
+          "y": 88,
           "isMirrored": false
         },
         {
           "id": "hedge-14",
-          "object": "dw-hedge-front-9x3",
-          "x": 128,
-          "y": 80,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 120,
+          "y": 248,
           "isMirrored": false
         },
         {
           "id": "hedge-15",
-          "object": "dw-hedge-front-1x3",
-          "x": 128,
-          "y": 240,
+          "object": "dw-hedge-14x5-front-2",
+          "x": 120,
+          "y": 424,
           "isMirrored": false
         },
         {
           "id": "hedge-16",
-          "object": "dw-hedge-front-6x3",
-          "x": 128,
-          "y": 416,
+          "object": "dw-hedge-14x6-front-2",
+          "x": 136,
+          "y": 16,
           "isMirrored": false
         },
         {
           "id": "hedge-17",
-          "object": "dw-hedge-front-4x15",
-          "x": 144,
-          "y": 160,
+          "object": "dw-hedge-6x29-front-2",
+          "x": 152,
+          "y": 168,
           "isMirrored": false
         },
         {
           "id": "hedge-18",
-          "object": "dw-hedge-front-12x3",
-          "x": 144,
-          "y": 704,
+          "object": "dw-hedge-24x5-front-2",
+          "x": 152,
+          "y": 712,
           "isMirrored": false
         },
         {
           "id": "hedge-19",
-          "object": "dw-hedge-top-1x14",
-          "x": 208,
-          "y": 160,
+          "object": "dw-hedge-4x27",
+          "x": 200,
+          "y": 168,
           "isMirrored": false
         },
         {
           "id": "hedge-20",
-          "object": "dw-hedge-front-8x15",
-          "x": 224,
-          "y": 160,
+          "object": "dw-hedge-16x29-front-2",
+          "x": 232,
+          "y": 168,
           "isMirrored": false
         },
         {
           "id": "hedge-21",
-          "object": "dw-hedge-front-3x8",
-          "x": 224,
-          "y": 416,
+          "object": "dw-hedge-4x15-front-2",
+          "x": 232,
+          "y": 424,
           "isMirrored": false
         },
         {
           "id": "hedge-22",
-          "object": "dw-hedge-front-3x7",
-          "x": 240,
-          "y": 768,
+          "object": "dw-hedge-4x13-front-2",
+          "x": 248,
+          "y": 776,
           "isMirrored": false
         },
         {
           "id": "hedge-23",
-          "object": "dw-hedge-front-4x4",
-          "x": 272,
-          "y": 64,
+          "object": "dw-hedge-4x7-front-2",
+          "x": 264,
+          "y": 456,
           "isMirrored": false
         },
         {
           "id": "hedge-24",
-          "object": "dw-hedge-front-2x4",
-          "x": 272,
-          "y": 448,
+          "object": "dw-hedge-6x7-front-2",
+          "x": 280,
+          "y": 72,
           "isMirrored": false
         },
         {
           "id": "hedge-25",
-          "object": "dw-hedge-front-1x3",
-          "x": 336,
-          "y": 80,
+          "object": "dw-hedge-2x5-front-2",
+          "x": 328,
+          "y": 88,
           "isMirrored": false
         },
         {
           "id": "hedge-26",
-          "object": "dw-hedge-front-3x11",
-          "x": 336,
-          "y": 576,
+          "object": "dw-hedge-4x3",
+          "x": 344,
+          "y": 88,
           "isMirrored": false
         },
         {
           "id": "hedge-27",
-          "object": "dw-hedge-top-1x2",
-          "x": 352,
-          "y": 80,
+          "object": "dw-hedge-4x21-front-2",
+          "x": 344,
+          "y": 584,
           "isMirrored": false
         },
         {
           "id": "hedge-28",
-          "object": "dw-hedge-front-2x16",
-          "x": 352,
-          "y": 144,
+          "object": "dw-hedge-2x31-front-2",
+          "x": 360,
+          "y": 152,
           "isMirrored": false
         },
         {
           "id": "hedge-29",
-          "object": "dw-hedge-front-2x3",
-          "x": 368,
-          "y": 80,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 376,
+          "y": 88,
           "isMirrored": false
         },
         {
           "id": "hedge-30",
-          "object": "dw-hedge-front-1x3",
-          "x": 384,
-          "y": 144,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 376,
+          "y": 152,
           "isMirrored": false
         },
         {
           "id": "hedge-31",
-          "object": "dw-hedge-front-1x4",
-          "x": 384,
-          "y": 304,
+          "object": "dw-hedge-4x7-front-2",
+          "x": 376,
+          "y": 312,
           "isMirrored": false
         },
         {
           "id": "hedge-32",
-          "object": "dw-hedge-front-1x3",
-          "x": 384,
-          "y": 576,
+          "object": "dw-hedge-2x5-front-2",
+          "x": 376,
+          "y": 584,
           "isMirrored": false
         },
         {
           "id": "hedge-33",
-          "object": "dw-hedge-front-3x7",
-          "x": 400,
-          "y": 80,
+          "object": "dw-hedge-4x3",
+          "x": 392,
+          "y": 584,
           "isMirrored": false
         },
         {
           "id": "hedge-34",
-          "object": "dw-hedge-front-3x12",
-          "x": 400,
-          "y": 224,
+          "object": "dw-hedge-4x13-front-2",
+          "x": 408,
+          "y": 88,
           "isMirrored": false
         },
         {
           "id": "hedge-35",
-          "object": "dw-hedge-top-1x2",
-          "x": 400,
-          "y": 576,
+          "object": "dw-hedge-4x23-front-2",
+          "x": 408,
+          "y": 232,
           "isMirrored": false
         },
         {
           "id": "hedge-36",
-          "object": "dw-hedge-front-1x3",
-          "x": 416,
-          "y": 576,
+          "object": "dw-hedge-2x5-front-2",
+          "x": 424,
+          "y": 584,
           "isMirrored": false
         },
         {
           "id": "hedge-37",
-          "object": "dw-hedge-front-1x5",
-          "x": 416,
-          "y": 784,
+          "object": "dw-hedge-2x9-front-2",
+          "x": 424,
+          "y": 792,
           "isMirrored": false
         },
         {
           "id": "hedge-38",
-          "object": "dw-hedge-front-3x18",
-          "x": 432,
-          "y": 576,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 440,
+          "y": 152,
           "isMirrored": false
         },
         {
           "id": "hedge-39",
-          "object": "dw-hedge-front-1x3",
-          "x": 448,
-          "y": 144,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 440,
+          "y": 232,
           "isMirrored": false
         },
         {
           "id": "hedge-40",
-          "object": "dw-hedge-front-1x3",
-          "x": 448,
-          "y": 224,
+          "object": "dw-hedge-14x5-front-2",
+          "x": 440,
+          "y": 376,
           "isMirrored": false
         },
         {
           "id": "hedge-41",
-          "object": "dw-hedge-front-6x3",
-          "x": 448,
-          "y": 368,
+          "object": "dw-hedge-4x35-front-2",
+          "x": 440,
+          "y": 584,
           "isMirrored": false
         },
         {
           "id": "hedge-42",
-          "object": "dw-hedge-front-3x11",
-          "x": 464,
+          "object": "dw-hedge-4x22-front-2",
+          "x": 472,
           "y": 16,
           "isMirrored": false
         },
         {
           "id": "hedge-43",
-          "object": "dw-hedge-front-3x7",
-          "x": 464,
-          "y": 224,
+          "object": "dw-hedge-4x13-front-2",
+          "x": 472,
+          "y": 232,
           "isMirrored": false
         },
         {
           "id": "hedge-44",
-          "object": "dw-hedge-front-1x3",
-          "x": 480,
-          "y": 720,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 472,
+          "y": 728,
           "isMirrored": false
         },
         {
           "id": "hedge-45",
-          "object": "dw-hedge-front-2x9",
-          "x": 496,
-          "y": 624,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 504,
+          "y": 120,
           "isMirrored": false
         },
         {
           "id": "hedge-46",
-          "object": "dw-hedge-front-1x3",
-          "x": 512,
-          "y": 112,
+          "object": "dw-hedge-6x5-front-2",
+          "x": 504,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-47",
-          "object": "dw-hedge-front-2x3",
-          "x": 512,
-          "y": 288,
+          "object": "dw-hedge-4x17-front-2",
+          "x": 504,
+          "y": 632,
           "isMirrored": false
         },
         {
           "id": "hedge-48",
-          "object": "dw-hedge-front-1x9",
-          "x": 528,
-          "y": 96,
+          "object": "dw-hedge-2x17-front-2",
+          "x": 536,
+          "y": 104,
           "isMirrored": false
         },
         {
           "id": "hedge-49",
-          "object": "dw-hedge-front-1x10",
-          "x": 528,
-          "y": 608,
+          "object": "dw-hedge-4x11-front-2",
+          "x": 536,
+          "y": 616,
           "isMirrored": false
         },
         {
           "id": "hedge-50",
-          "object": "dw-hedge-front-1x15",
-          "x": 544,
-          "y": 96,
+          "object": "dw-hedge-2x29-front-2",
+          "x": 552,
+          "y": 104,
           "isMirrored": false
         },
         {
           "id": "hedge-51",
-          "object": "dw-hedge-front-3x6",
-          "x": 544,
-          "y": 368,
+          "object": "dw-hedge-4x11-front-2",
+          "x": 552,
+          "y": 376,
           "isMirrored": false
         },
         {
           "id": "hedge-52",
-          "object": "dw-hedge-front-2x6",
-          "x": 544,
-          "y": 608,
+          "object": "dw-hedge-4x16-front-2",
+          "x": 568,
+          "y": 16,
           "isMirrored": false
         },
         {
           "id": "hedge-53",
-          "object": "dw-hedge-front-1x20",
-          "x": 560,
-          "y": 16,
+          "object": "dw-hedge-2x19-front-2",
+          "x": 568,
+          "y": 184,
           "isMirrored": false
         },
         {
           "id": "hedge-54",
-          "object": "dw-hedge-front-2x8",
-          "x": 576,
-          "y": 16,
+          "object": "dw-hedge-4x9",
+          "x": 568,
+          "y": 616,
           "isMirrored": false
         },
         {
           "id": "hedge-55",
-          "object": "dw-hedge-front-1x10",
-          "x": 576,
-          "y": 176,
+          "object": "dw-hedge-2x5-front-2",
+          "x": 584,
+          "y": 184,
           "isMirrored": false
         },
         {
           "id": "hedge-56",
-          "object": "dw-hedge-top-1x5",
-          "x": 576,
-          "y": 608,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 584,
+          "y": 424,
           "isMirrored": false
         },
         {
           "id": "hedge-57",
-          "object": "dw-hedge-front-1x3",
-          "x": 592,
-          "y": 176,
+          "object": "dw-hedge-6x5-front-2",
+          "x": 600,
+          "y": 104,
           "isMirrored": false
         },
         {
           "id": "hedge-58",
-          "object": "dw-hedge-front-1x3",
-          "x": 592,
-          "y": 416,
+          "object": "dw-hedge-4x3",
+          "x": 600,
+          "y": 184,
           "isMirrored": false
         },
         {
           "id": "hedge-59",
-          "object": "dw-hedge-front-1x6",
-          "x": 592,
-          "y": 608,
+          "object": "dw-hedge-2x11-front-2",
+          "x": 600,
+          "y": 616,
           "isMirrored": false
         },
         {
           "id": "hedge-60",
-          "object": "dw-hedge-front-2x3",
-          "x": 608,
-          "y": 96,
+          "object": "dw-hedge-4x35-front-2",
+          "x": 616,
+          "y": 424,
           "isMirrored": false
         },
         {
           "id": "hedge-61",
-          "object": "dw-hedge-top-1x2",
-          "x": 608,
-          "y": 176,
+          "object": "dw-hedge-2x5-front-2",
+          "x": 632,
+          "y": 184,
           "isMirrored": false
         },
         {
           "id": "hedge-62",
-          "object": "dw-hedge-front-3x18",
-          "x": 608,
-          "y": 416,
+          "object": "dw-hedge-4x16-front-2",
+          "x": 648,
+          "y": 16,
           "isMirrored": false
         },
         {
           "id": "hedge-63",
-          "object": "dw-hedge-front-1x3",
-          "x": 624,
-          "y": 176,
+          "object": "dw-hedge-4x19-front-2",
+          "x": 648,
+          "y": 184,
           "isMirrored": false
         },
         {
           "id": "hedge-64",
-          "object": "dw-hedge-front-3x8",
-          "x": 640,
-          "y": 16,
+          "object": "dw-hedge-8x5-front-2",
+          "x": 648,
+          "y": 424,
           "isMirrored": false
         },
         {
           "id": "hedge-65",
-          "object": "dw-hedge-front-3x10",
-          "x": 640,
-          "y": 176,
+          "object": "dw-hedge-4x11-front-2",
+          "x": 648,
+          "y": 616,
           "isMirrored": false
         },
         {
           "id": "hedge-66",
-          "object": "dw-hedge-front-3x3",
-          "x": 656,
-          "y": 416,
+          "object": "dw-hedge-14x5-front-2",
+          "x": 680,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-67",
-          "object": "dw-hedge-front-2x6",
-          "x": 656,
-          "y": 608,
-          "isMirrored": false
-        },
-        {
-          "id": "hedge-68",
-          "object": "dw-hedge-front-6x3",
-          "x": 688,
-          "y": 288,
-          "isMirrored": false
-        },
-        {
-          "id": "hedge-69",
-          "object": "dw-hedge-front-2x14",
-          "x": 704,
+          "object": "dw-hedge-2x28-front-2",
+          "x": 712,
           "y": 16,
           "isMirrored": false
         },
         {
+          "id": "hedge-68",
+          "object": "dw-hedge-4x21-front-2",
+          "x": 712,
+          "y": 424,
+          "isMirrored": false
+        },
+        {
+          "id": "hedge-69",
+          "object": "dw-hedge-14x5-front-2",
+          "x": 728,
+          "y": 200,
+          "isMirrored": false
+        },
+        {
           "id": "hedge-70",
-          "object": "dw-hedge-front-3x11",
-          "x": 704,
-          "y": 416,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 728,
+          "y": 616,
           "isMirrored": false
         },
         {
           "id": "hedge-71",
-          "object": "dw-hedge-front-3x3",
-          "x": 720,
-          "y": 608,
+          "object": "dw-hedge-6x5-front-2",
+          "x": 744,
+          "y": 424,
           "isMirrored": false
         },
         {
           "id": "hedge-72",
-          "object": "dw-hedge-front-7x3",
-          "x": 736,
-          "y": 192,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 744,
+          "y": 552,
           "isMirrored": false
         },
         {
           "id": "hedge-73",
-          "object": "dw-hedge-front-2x3",
-          "x": 752,
-          "y": 416,
+          "object": "dw-hedge-4x21-front-2",
+          "x": 792,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-74",
-          "object": "dw-hedge-front-2x3",
-          "x": 752,
-          "y": 544,
+          "object": "dw-hedge-8x9-front-2",
+          "x": 824,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-75",
-          "object": "dw-hedge-front-3x11",
-          "x": 784,
-          "y": 288,
+          "object": "dw-hedge-4x5-front-2",
+          "x": 824,
+          "y": 520,
           "isMirrored": false
         },
         {
           "id": "hedge-76",
-          "object": "dw-hedge-front-3x3",
-          "x": 816,
-          "y": 512,
+          "object": "dw-hedge-4x3",
+          "x": 840,
+          "y": 200,
           "isMirrored": false
         },
         {
           "id": "hedge-77",
-          "object": "dw-hedge-front-3x5",
-          "x": 832,
-          "y": 288,
+          "object": "dw-hedge-12x5-front-2",
+          "x": 872,
+          "y": 200,
           "isMirrored": false
         },
         {
           "id": "hedge-78",
-          "object": "dw-hedge-top-1x2",
-          "x": 848,
-          "y": 192,
+          "object": "dw-hedge-2x21-front-2",
+          "x": 888,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-79",
-          "object": "dw-hedge-front-6x3",
-          "x": 864,
-          "y": 192,
+          "object": "dw-hedge-2x5-front-2",
+          "x": 904,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-80",
-          "object": "dw-hedge-front-2x11",
-          "x": 880,
-          "y": 288,
+          "object": "dw-hedge-10x5-front-2",
+          "x": 904,
+          "y": 424,
           "isMirrored": false
         },
         {
           "id": "hedge-81",
-          "object": "dw-hedge-front-5x4",
-          "x": 896,
-          "y": 512,
+          "object": "dw-hedge-10x7-front-2",
+          "x": 904,
+          "y": 520,
           "isMirrored": false
         },
         {
           "id": "hedge-82",
-          "object": "dw-hedge-front-1x3",
-          "x": 912,
-          "y": 288,
+          "object": "dw-hedge-4x3",
+          "x": 920,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-83",
-          "object": "dw-hedge-front-4x3",
-          "x": 912,
-          "y": 416,
+          "object": "dw-hedge-2x5-front-2",
+          "x": 952,
+          "y": 296,
           "isMirrored": false
         },
         {
           "id": "hedge-84",
-          "object": "dw-hedge-top-1x2",
-          "x": 928,
-          "y": 288,
+          "object": "dw-hedge-2x11-front-2",
+          "x": 952,
+          "y": 648,
           "isMirrored": false
         },
         {
           "id": "hedge-85",
-          "object": "dw-hedge-front-1x3",
-          "x": 944,
-          "y": 288,
+          "object": "dw-hedge-2x13-front-2",
+          "x": 952,
+          "y": 776,
           "isMirrored": false
         },
         {
           "id": "hedge-86",
-          "object": "dw-hedge-front-1x6",
-          "x": 944,
-          "y": 640,
+          "object": "dw-hedge-2x17-front-2",
+          "x": 968,
+          "y": 200,
           "isMirrored": false
         },
         {
           "id": "hedge-87",
-          "object": "dw-hedge-front-1x7",
-          "x": 944,
-          "y": 768,
+          "object": "dw-hedge-2x29-front-2",
+          "x": 968,
+          "y": 648,
           "isMirrored": false
         },
         {
           "id": "hedge-88",
-          "object": "dw-hedge-front-1x9",
-          "x": 960,
-          "y": 192,
+          "object": "dw-hedge-1x14",
+          "x": 984,
+          "y": 208,
           "isMirrored": false
         },
         {
           "id": "hedge-89",
-          "object": "dw-hedge-front-1x15",
-          "x": 960,
-          "y": 640,
+          "object": "dw-hedge-1x2",
+          "x": 984,
+          "y": 432,
           "isMirrored": false
         },
         {
           "id": "hedge-90",
-          "object": "dw-hedge-top-1x8",
-          "x": 976,
-          "y": 192,
+          "object": "dw-hedge-1x4",
+          "x": 984,
+          "y": 528,
           "isMirrored": false
         },
         {
           "id": "hedge-91",
-          "object": "dw-hedge-top-1x2",
-          "x": 976,
-          "y": 416,
-          "isMirrored": false
-        },
-        {
-          "id": "hedge-92",
-          "object": "dw-hedge-top-1x3",
-          "x": 976,
-          "y": 512,
-          "isMirrored": false
-        },
-        {
-          "id": "hedge-93",
-          "object": "dw-hedge-top-1x14",
-          "x": 976,
-          "y": 640,
+          "object": "dw-hedge-1x26",
+          "x": 984,
+          "y": 656,
           "isMirrored": false
         }
       ],
