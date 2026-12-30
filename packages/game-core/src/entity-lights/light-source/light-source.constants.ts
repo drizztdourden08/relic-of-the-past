@@ -1,0 +1,24 @@
+/* @layer bridge-wasm @kind constants */
+import type { EntityLight } from '../../entity-light-types';
+
+const CAST_KINDS: Partial<Record<number, EntityLight['cast']>> = { 0: 'sprite', 5: 'ancilla' };
+const GARNISH_SLOTS = 30;
+const GARNISH = { type: 0x1f800, yLow: 0x1f81e, xLow: 0x1f83c, yHigh: 0x1f85a, xHigh: 0x1f878 } as const;
+const RISE_MS = 90;
+const FALL_MS = 260;
+const HOLD_MS = 120;
+const LONGEST_STEP_MS = 50;
+const FAINTEST = 0.004;
+const SHOWN_LEVEL = 56;
+const SHOWN_DOTS = 3;
+const MOST_LIGHTS = 24;
+const MOST_GLOWS = 16;
+const LARGE_FLASH = 60;
+const FLASH_GAP_MS = 360;
+const CALM_SHARE = 0.45;
+const CROWDED_SHARE = 0.4;
+
+export {
+  CALM_SHARE, CAST_KINDS, CROWDED_SHARE, FAINTEST, FALL_MS, FLASH_GAP_MS, GARNISH, GARNISH_SLOTS, HOLD_MS, LARGE_FLASH, LONGEST_STEP_MS,
+  MOST_GLOWS, MOST_LIGHTS, RISE_MS, SHOWN_DOTS, SHOWN_LEVEL,
+};

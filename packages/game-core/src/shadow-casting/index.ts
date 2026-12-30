@@ -2,7 +2,7 @@
 export { areaColors, isCliffAttribute, isStandingAttribute, readAreaPixels, TILE_PX } from './area-tiles';
 export type { AreaPixels, AreaTiles } from './area-tiles';
 export { armLightScene, readCoreLight, standingCasts } from './core-frame';
-export type { CoreLightFrame } from './core-frame';
+export type { CoreCast, CoreLightFrame } from './core-frame';
 export { buildLightScene, openGround, outlineHas, screenObjects } from './height-scene';
 export type { LightScene } from './height-scene';
 export { createLiveScene, pickMood } from './live-scene';

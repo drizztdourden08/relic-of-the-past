@@ -1,0 +1,77 @@
+/* @layer shared-types @kind types */
+import type { LightKind } from './light-kind.type';
+
+type EntityCast = 'sprite' | 'ancilla' | 'garnish';
+
+type SpriteField =
+  | 'aiState' | 'spriteState' | 'graphics' | 'health' | 'facing' | 'timer' | 'timer1' | 'timer2' | 'timer3' | 'timer4'
+  | 'speedX' | 'speedY' | 'colorRow' | 'subtype' | 'step' | 'a' | 'b' | 'c' | 'e' | 'g';
+
+type AncillaField = 'phase' | 'timer' | 'facing' | 'speedX' | 'speedY' | 'step';
+
+type GarnishField = 'countdown';
+
+type EntityField = SpriteField | AncillaField | GarnishField;
+
+interface EntityState {
+  field: EntityField;
+  from: number;
+  to: number;
+}
+
+type TileRange = readonly [first: number, last: number];
+
+interface EntitySpot {
+  rows: readonly number[];
+  colors: readonly number[];
+  tiles: readonly TileRange[];
+  ahead: number;
+  up: number;
+}
+
+type GlowEffect = 'soft' | 'gem' | 'fire' | 'frost' | 'spark';
+
+interface EntityGlow {
+  effect: GlowEffect;
+  color: string;
+  strength: number;
+  spread: number;
+}
+
+interface EntityCurve {
+  field: EntityField;
+  every: number;
+  shares: readonly number[];
+}
+
+type InTheDark = 'shown' | 'noticed' | 'always';
+
+type LightWay = 'none' | 'facing' | 'motion';
+
+interface EntityLight {
+  id: string;
+  target: string;
+  cast: EntityCast;
+  types: readonly number[];
+  states: readonly EntityState[];
+  spot: EntitySpot;
+  kind: string | null;
+  share: number;
+  way: LightWay;
+  inTheDark: InTheDark;
+  curve: EntityCurve | null;
+  glow: EntityGlow | null;
+}
+
+interface EntityLightProject {
+  version: 1;
+  strength: number;
+  glowStrength: number;
+  kinds: LightKind[];
+  entities: EntityLight[];
+}
+
+export type {
+  AncillaField, EntityCast, EntityCurve, EntityField, EntityGlow, EntityLight, EntityLightProject, EntitySpot, EntityState,
+  GarnishField, GlowEffect, InTheDark, LightWay, SpriteField, TileRange,
+};
