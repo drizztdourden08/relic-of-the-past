@@ -10,6 +10,7 @@ import { disposeRenderer } from './dispose-renderer';
 import { drawCasts } from './draw-casts';
 import { drawDust } from './draw-dust';
 import { drawPicture } from './draw-picture';
+import { drawRoom } from './draw-room';
 import { NO_LAYERS, SLOT_COUNT } from './renderer.constants';
 import type { LightFrame, Renderer, ShadowRenderer } from './renderer.type';
 import { setScenes } from './set-scenes';
@@ -46,15 +47,17 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
     render: (frame: LightFrame) => {
       const shown = shownPlaces(renderer, frame);
       if (gl.isContextLost() || shown.length === 0) return;
-      const sun = sunLight(frame.mood);
       uploadFrame(renderer, frame);
+      if (frame.room) drawRoom(renderer, frame, shown, frame.room);
+      if (!frame.mood) return;
+      const mood = frame.mood, sun = sunLight(mood);
       for (const { slot } of shown) {
         bakeSun(renderer, slot, sun);
         bakeLamps(renderer, slot);
       }
-      drawCasts(renderer, frame, shown, sun);
-      drawPicture(renderer, frame, shown, sun);
-      for (const part of shown) drawDust(renderer, frame, part);
+      drawCasts(renderer, frame, shown, () => ({ flat: sun.flat, share: 1 }));
+      drawPicture(renderer, frame, shown, { sun, mood });
+      for (const part of shown) drawDust(renderer, frame, { part, mood });
     },
     clear,
     dispose: () => disposeRenderer(renderer),

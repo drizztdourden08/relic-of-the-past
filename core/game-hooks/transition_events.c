@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "seed_goal.h"
 #include "start_items.h"
 #include "map_memory.h"
 #include "one_hit.h"
@@ -43,6 +44,8 @@ void GameHook_ModuleFrameEnd(void) {
   // The items a seed lets a new file begin with (start_items.c).
   StartItems_FrameEnd();
   DungeonItem_FrameEnd();
+  // What wins the seed (seed_goal.c).
+  SeedGoal_FrameEnd();
   // The seconds before one hit ends it (one_hit.c).
   OneHit_FrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is

@@ -1,6 +1,8 @@
 {
   "controls.absent.note": "Conservé pour les emplacements que ce profil n'a plus. Ils reviennent si vous rajoutez ces emplacements.",
   "controls.assignment.action": "Action",
+  "controls.assignment.cancel": "Retour",
+  "controls.assignment.map": "Carte",
   "controls.assignment.item": "Objet",
   "controls.assignment.none": "Non assigné",
   "controls.assignment.sword": "Épée",

@@ -1,8 +1,10 @@
 {
-  "role.action": "Botão de ação",
+  "role.action": "Ação",
   "role.action.text": "Ergue, fala, abre e corre. Nos menus, pega e coloca.",
-  "role.cancel": "Botão de voltar",
-  "role.cancel.text": "Usa a espada. Nos menus, volta.",
+  "role.cancel": "Voltar",
+  "role.cancel.text": "Volta nos menus.",
+  "role.map": "Mapa",
+  "role.map.text": "Abre o mapa durante o jogo.",
   "rule.use": "Usar",
   "rule.toggle": "Usar, e usar de novo para parar",
   "rule.burst": "Usar, e usar de novo para explodir",

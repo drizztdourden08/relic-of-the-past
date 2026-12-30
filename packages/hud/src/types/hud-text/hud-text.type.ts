@@ -27,6 +27,7 @@ interface HudTextSpec {
   face: HudTextFace;
   color?: Paint;
   stroke?: HudTextStroke;
+  underline?: HudTextStroke;
   align?: HudTextAlign;
   tracking?: number;
   letterCase?: HudLetterCase;

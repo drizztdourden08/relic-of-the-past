@@ -197,8 +197,7 @@ the box around both has none, and the bar takes `"w": "fill"`.
 A shoulder button often turns the page and holds an item too. A press with `"yields": true` gives
 way: when the same button is an item button and the thing under the cursor has a `slot-any` press
 that works right now, that press runs in its place. `takes_button` is 1 in that moment, so a layout
-can show another button for the page. Majora shows the arrows there, because its rows turn the page
-at their edge. `by_touch` is 1 while the game is played with the buttons on the screen.
+can show another button for the page. None of the five layouts uses it. `by_touch` is 1 while the game is played with the buttons on the screen.
 
 With a thing in the hand, an item button puts it on that button, also when the same button confirms.
 A press with `"keeps": true` keeps its job then. Relic uses it on `confirm`: on another place it swaps the
@@ -216,13 +215,13 @@ With touch controls the buttons are on the screen, so a play screen draws no sec
 and its menu use the whole screen, also where the picture leaves room around it. A layout needs
 nothing for this:
 
-- Each slot that holds something is taken out of the button block and drawn on its touch button,
-  in the layout's own look.
+- Of each slot that holds something only the item, its count and the action word are drawn, on its touch
+  button. No button picture of the layout is drawn: the touch button is the button.
 - Every other direct child of `screen` keeps its side, grows until its text can be read, and
   moves aside for the touch buttons and the cutout of the phone. One from a lower corner goes to
   the top, because the thumbs are at the bottom.
-- Nothing leaves the screen: a block grows no wider than the screen, one that spans the middle of the lower edge
-  stands above the touch buttons there, and an item beside a touch button at the edge gets smaller, so it never covers the letter.
+- Nothing leaves the screen: a block grows no wider than the screen and one that spans the middle of the lower edge
+  stands above the touch buttons there.
 - A menu keeps its places. A tap moves the cursor, a second tap does what `confirm` does. An item
   can be dragged to a button, and every hint and every page tab can be tapped.
 

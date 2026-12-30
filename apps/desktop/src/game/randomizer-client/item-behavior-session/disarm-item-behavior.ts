@@ -17,6 +17,7 @@ import { clearRetroBow } from '../../retro-bow';
 import { clearRetroShelves } from '../../retro-shelf';
 import { setSessionStoryGates } from '../../story-gates';
 import { clearTelepathicHints } from '../../telepathic-hints';
+import { armSeedGoal } from '../../seed-goal';
 import { armUniversalKeys } from '../../universal-keys';
 import { seedLadders } from '../../together/seed-ladders';
 
@@ -38,6 +39,7 @@ const disarmItemBehavior = (): void => {
   armTraps();
   armStartItems({});
   armUniversalKeys();
+  armSeedGoal();
   clearItemPower();
   clearRetroShelves();
   clearRetroBow();

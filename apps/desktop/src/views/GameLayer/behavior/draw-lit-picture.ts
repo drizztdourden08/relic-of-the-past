@@ -1,15 +1,16 @@
 /* @layer renderer-components @kind logic */
 import { readCoreLight, viewOrigin } from '@rotp/game-core';
+import type { LitWhere } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { litSize } from './lit-size';
 import { PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitFrame } from './useShadowCastingLoop.type';
 
-const drawLitPicture = ({ lit, project, picture, step, time }: LitFrame): boolean => {
+const drawLitPicture = ({ lit, project, picture, step, time }: LitFrame): LitWhere => {
   const core = readCoreLight();
   const viewport = wasmGetViewportInfo();
   const pictureStep = PICTURE_STEPS[step];
-  if (!core || !viewport || !pictureStep) return false;
+  if (!core || !viewport || !pictureStep) return 'none';
   const { viewLeft, viewTop } = viewOrigin(viewport);
   const { blackLeft, blackTop, blackRight, blackBottom } = viewport;
   const { width: across, height: down } = core.mask;

@@ -32,6 +32,7 @@ import { armPondSession } from './arm-pond-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-behavior-session';
 import { allocateFireId, armFireReporting } from './override-fire-registry';
+import { armSeedGoal } from '../seed-goal';
 import { armUniversalKeys } from '../universal-keys';
 import { armWishPondSession } from './wish-pond-session';
 import { armPondDemandSession } from './pond-demand-session';
@@ -68,6 +69,7 @@ const armSessionFromPlacement = async (
   }
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
+  armSeedGoal(placement.goal, receiptTexts.hintMessages);
   armMazeRace(placement);
   armMedallionGates(placement);
   armGroveGames(placement.groveGames);

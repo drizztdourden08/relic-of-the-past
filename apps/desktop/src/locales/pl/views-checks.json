@@ -9,5 +9,7 @@
   "pin.label": "Przypnij nagłówek",
   "pin.description": "Zachowaj podsumowanie i filtry na miejscu",
   "closed.label": "Przy zamknięciu",
-  "closed.description": "Powiadamiaj dalej, gdy ten tracker jest zamknięty"
+  "closed.description": "Powiadamiaj dalej, gdy ten tracker jest zamknięty",
+  "goal.all": "Cel",
+  "goal.some": "Cel, wystarczy {count}"
 }

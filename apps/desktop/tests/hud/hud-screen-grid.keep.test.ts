@@ -46,10 +46,10 @@ describe('the shipped HUD keeps its corners and its button shapes', { tags: ['cr
     expect(ids.indexOf('control-item#4')).toBeGreaterThan(ids.indexOf('control-letter#4'));
   });
 
-  it('puts the d-pad cross right under the face buttons, on the same middle', () => {
-    expect(rect('controls.dpad')).toEqual(inBlock(0, 56.5, 49, 49));
-    expect(rect('control#5')).toEqual(inBlock(16.5, 56.5, 16, 16));
-    expect(rect('control#8')).toEqual(inBlock(16.5, 89.5, 16, 16));
+  it('puts the d-pad cross under the middle of the face buttons, which stay where they are', () => {
+    expect(rect('controls.dpad')).toEqual(inBlock(2, 56.5, 49, 49));
+    expect(rect('control#5')).toEqual(inBlock(18.5, 56.5, 16, 16));
+    expect(rect('control#8')).toEqual(inBlock(18.5, 89.5, 16, 16));
   });
 });
 

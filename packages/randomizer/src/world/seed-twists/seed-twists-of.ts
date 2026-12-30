@@ -12,6 +12,7 @@ import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
+import { goalOfSeed } from '../goal';
 import { oneHitOfSeed } from '../one-hit';
 import { trapsOfSeed } from '../traps';
 import { startOfGame } from '../start-of-game';
@@ -34,6 +35,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     openStart: startOfGame(values).openStart || undefined,
     bushes: bushesOfSeed(seed, values),
     universalKeys: universalKeysOfSeed(seed, values),
+    goal: goalOfSeed(seed, values),
     flying: flyingOfSeed(seed, values),
     sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
     tellers: tellersOfSeed(seed, values),

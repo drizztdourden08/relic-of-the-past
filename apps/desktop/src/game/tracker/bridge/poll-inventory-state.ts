@@ -4,6 +4,7 @@ import { getModule } from '@rotp/game-core';
 import { log } from '../../../log-bus';
 import { inventoryToItemSet, parseInventoryBuffer, setsEqual, trackerState } from '@rotp/navigation';
 import { useBottleMarksStore } from '@app/stores/bottle-marks-store';
+import { HEALTH_PER_HEART } from './poll-inventory-state.constants';
 import { bottleMarksOf } from './bottle-marks-of';
 import { heapOf } from './heap-of';
 import { notifyListeners } from './notify-listeners';
@@ -16,7 +17,9 @@ const readInventory = (heap: Uint8Array, ptr: number, force: boolean): void => {
   const raw = parseInventoryBuffer(heap, ptr);
   useBottleMarksStore.getState().setMarks(bottleMarksOf(raw));
   const newInventory = inventoryToItemSet(raw);
-  if (!force && setsEqual(trackerState.currentInventory, newInventory)) return;
+  const heartsHeld = Math.floor(raw.healthCapacity / HEALTH_PER_HEART);
+  if (!force && heartsHeld === trackerState.heartsHeld && setsEqual(trackerState.currentInventory, newInventory)) return;
+  trackerState.heartsHeld = heartsHeld;
   log.app(`[Tracker] Inventory changed: ${[...newInventory].map((id) => getItem(id).name).join(', ') || '(empty)'}`);
   trackerState.currentInventory = newInventory;
   notifyListeners(trackerState.inventoryListeners, newInventory);

@@ -4,6 +4,7 @@ import { AREA_STRIDE, ATTRIBUTE_BYTES, CGRAM_WORDS, HEADER, HEADER_WORDS, MIST_O
 import type { CoreLightFrame } from './core-frame.type';
 import type { AreaTiles } from '../area-tiles';
 import { readCasts } from './read-casts';
+import { readCoreRoom } from './read-core-room';
 
 const readTiles = (header: Int32Array): AreaTiles | null => callWhenRunning<AreaTiles | null>(null, (mod) => {
   const pointer = mod.ccall('WasmLightSceneTiles', 'number', [], []);
@@ -39,6 +40,7 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     mainModule: at('mainModule'),
     submodule: at('submodule'),
     area: at('area'),
+    room: readCoreRoom(heap, at),
   };
 });
 

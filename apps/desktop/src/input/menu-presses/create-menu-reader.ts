@@ -1,13 +1,13 @@
 /* @layer renderer-lib @kind logic */
-import { isBindingDown, schemeRuntime, withRoleButtons } from '@rotp/input-mapping';
+import { isBindingDown, menuUse, schemeRuntime } from '@rotp/input-mapping';
 import { menuControls } from './menu-controls';
 import { tellTilt } from './tell-tilt';
 import type { ExtraVerbUse, MenuReader } from '@rotp/input-mapping';
 import type { MenuControl, MenuReaderInput } from './menu-presses.type';
 
-const isSameUse = (last: ExtraVerbUse | null, next: ExtraVerbUse, roleButtons: boolean): boolean =>
+const isSameUse = (last: ExtraVerbUse | null, next: ExtraVerbUse): boolean =>
   last?.bindings.core === next.bindings.core && last.bindings.slots === next.bindings.slots && last.others === next.others
-    && (!roleButtons || last.scheme === next.scheme);
+    && last.scheme === next.scheme;
 
 const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuReaderInput): MenuReader => {
   let read: ExtraVerbUse | null = null;
@@ -17,10 +17,10 @@ const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuRe
   return ({ sample, lens, fresh, others }) => {
     if (!lens) return onHeld?.([]);
     const use: ExtraVerbUse = { bindings: lens, scheme: schemeRuntime.assignments, others };
-    const moved = !isSameUse(read, use, roleButtons);
+    const moved = !isSameUse(read, use);
     if (moved) {
       read = use;
-      controls = menuControls(roleButtons ? withRoleButtons(use) : use);
+      controls = menuControls(menuUse(use, roleButtons));
     }
     const down = controls.map(({ binding }) => isBindingDown(binding, sample));
     const before = fresh || moved ? down : held;

@@ -1,6 +1,8 @@
 {
   "controls.absent.note": "このプロフィールにもうないスロット用に保持されています。スロットを再び追加すると戻ります。",
   "controls.assignment.action": "アクション",
+  "controls.assignment.cancel": "戻る",
+  "controls.assignment.map": "地図",
   "controls.assignment.item": "アイテム",
   "controls.assignment.none": "未割り当て",
   "controls.assignment.sword": "剣",
