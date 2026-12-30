@@ -41,6 +41,7 @@ interface CoreLightFrame {
   mask: FrameMask;
   casts: CoreCast[];
   tiles: () => AreaTiles | null;
+  nextTiles: (area: number) => AreaTiles | null;
   stage: number;
   isRaining: boolean;
   isMisty: boolean;
@@ -73,4 +74,12 @@ interface CastView {
   mask: CoreLightFrame['mask'];
 }
 
-export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader, Standing };
+interface TileAddresses {
+  tiles: number;
+  withoutShadows: number;
+  vram: number;
+  cgram: number;
+  isBig: boolean;
+}
+
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader, Standing, TileAddresses };
