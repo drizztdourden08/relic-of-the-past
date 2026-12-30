@@ -28,7 +28,7 @@ float underEaves(vec3 from, vec3 normal, vec3 lamp) {
 }
 
 float ownWall(vec3 from, vec3 normal, vec3 lamp, float reach) {
-  return reach < 0.0 ? 0.94 * smoothstep(0.35, 0.75, normal.y) * step(from.y, lamp.y + 1.0) * smoothstep(-15.0, -9.0, from.z - lamp.z) : 0.0;
+  return reach < 0.0 ? 0.94 * smoothstep(0.35, 0.75, normal.y) * step(from.y, lamp.y + 1.0) : 0.0;
 }
 
 float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
