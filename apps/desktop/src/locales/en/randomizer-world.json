@@ -865,7 +865,7 @@
   "block.traps.take": "How much is lost",
   "block.traps.take.help": "The part of the hearts, Rupees, magic, bombs or arrows you hold at that moment.",
   "block.traps.look": "What a trap looks like",
-  "block.traps.look.help": "On a shelf and on the ground. Once you have it, Link starts and holds up what it really is.",
+  "block.traps.look.help": "On a shelf and on the ground. Once you have it, Link starts and holds up what it is.",
   "block.traps.look.itself": "Like a trap: a skull",
   "block.traps.look.good": "Like a good item",
   "block.traps.look.mixed": "Some of each",
