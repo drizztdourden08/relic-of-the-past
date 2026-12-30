@@ -1,5 +1,6 @@
 /* @layer shared-game @kind types */
 import type { SeedEntrances } from './entrances';
+import type { SeedArenas } from './boss-arenas';
 import type { BossSpots } from './boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
 import type { ElsewhereDungeons } from './elsewhere';
@@ -22,6 +23,7 @@ interface SeedParts {
   startItems?: readonly ItemKey[];
   openStart?: boolean;
   startGear?: StartGear;
+  bossArenas?: SeedArenas | undefined;
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;
   universalKeys?: UniversalKeys | undefined;

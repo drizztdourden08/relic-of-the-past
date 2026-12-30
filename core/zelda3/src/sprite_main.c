@@ -3340,7 +3340,7 @@ void Sprite_53_ArmosKnight(int k) {  // 85a036
       }
     }
     sprite_state[k] = 0;
-    if (Sprite_CheckIfScreenIsClear()) {
+    if (Sprite_CheckIfScreenIsClear() && !GbaAlttp_BossWinMarksRoom()) {
       SpriteSpawnInfo info;
       int j = Sprite_SpawnDynamically(k, 0xea, &info);
       assert(j >= 0);
@@ -3538,7 +3538,7 @@ lbl_a:
   case 5:
     if (!sprite_delay_main[k]) {
       sprite_state[k] = 0;
-      if (Sprite_CheckIfScreenIsClear()) {
+      if (Sprite_CheckIfScreenIsClear() && !GbaAlttp_BossWinMarksRoom()) {
         SpriteSpawnInfo info;
         int j = Sprite_SpawnDynamically(k, 0xEA, &info);
         assert(j >= 0);
@@ -15466,7 +15466,7 @@ void Swamola_Draw(int k) {  // 9d9f64
 }
 
 void SpritePrep_Blind_PrepareBattle(int k) {  // 9da081
-  if (follower_indicator != 6 && dung_savegame_state_bits & 0x2000) {
+  if (GameHook_IsGuestHere(kBoss_Blind) || (follower_indicator != 6 && dung_savegame_state_bits & 0x2000)) {
     sprite_delay_aux2[k] = 96;
     sprite_C[k] = 1;
     sprite_D[k] = 2;
@@ -22603,7 +22603,8 @@ void Sprite_88_Mothula(int k) {  // 9ebe7e
   Mothula_Main(k);
   if (Sprite_ReturnIfInactive(k))
     return;
-  Mothula_HandleSpikes(k);
+  if (!GameHook_IsGuestHere(kBoss_Mothula))
+    Mothula_HandleSpikes(k);
 }
 
 void Mothula_Main(int k) {  // 9ebe88

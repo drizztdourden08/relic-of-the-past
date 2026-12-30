@@ -10,7 +10,7 @@ interface ReceiptCount {
 
 interface ReceiptCountSource {
   locations: Readonly<Record<LocationKey, ItemKey>>;
-  keyDropShuffle: boolean;
+  silentDrops: ReadonlySet<LocationKey>;
   completed: ReadonlySet<LocationKey>;
   ownItems?: readonly ItemKey[];
   gifts?: readonly ItemKey[];

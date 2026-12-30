@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { writeBunnyGrounds } from './write-bunny-grounds';
+import { writeArenas } from './write-arenas';
 import { writeFlying } from './write-flying';
 import { writeShopPrices } from './write-shop-prices';
 import { writeMinigamePrices } from './write-minigame-prices';
@@ -26,6 +27,7 @@ const seedValuesOfWorld = (world: World): SeedTable => {
   writeFightNeeds(world, table);
   writeFlying(world, table);
   writeBunnyGrounds(world, table);
+  writeArenas(world, table);
   return table;
 };
 

@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind constants */
-import { NEW_SEED_VALUES, DEFAULT_CAPACITY_BONUS, DEFAULT_CAPACITY_PROFILE, DEFAULT_POND_PROFILES, defaultShopScope, DEFAULT_DARK_ROOM_SETTING, defaultDifficulty, DEFAULT_ITEM_POWER, defaultProgressiveSetting, defaultProgressiveModes, defaultRetroBow, DEFAULT_ACCESSIBILITY, INCLUDE_NPC_CHECKS_KEY, INCLUDE_WORLD_ITEMS_KEY, DEFAULT_DUNGEON_ITEM_SETTING, DEFAULT_STORY_GATES, DEATH_LINK_KEY, DEFAULT_HINTS, FLUTE_DIG_SPOT_KEY, FOUR_SWORD_PALACE_KEY } from '@rotp/randomizer';
+import { NEW_SEED_VALUES, DEFAULT_CAPACITY_BONUS, DEFAULT_CAPACITY_PROFILE, DEFAULT_POND_PROFILES, defaultShopScope, DEFAULT_DARK_ROOM_SETTING, defaultDifficulty, DEFAULT_ITEM_POWER, defaultProgressiveSetting, defaultProgressiveModes, defaultRetroBow, DEFAULT_ACCESSIBILITY, DEFAULT_DUNGEON_ITEM_SETTING, DEFAULT_STORY_GATES, DEATH_LINK_KEY, DEFAULT_HINTS, FOUR_SWORD_PALACE_KEY } from '@rotp/randomizer';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { EMPTY_LOBBY_DRAFT } from '@app/hooks/randomizer/lobby-setup';
 import { settingBlockValuesOf } from '@app/hooks/randomizer/setting-block-choices';
@@ -9,12 +9,7 @@ import type { RandomizerFormState } from './build-randomizer-config.type';
 const EMPTY_RANDOMIZER_FORM: RandomizerFormState = {
   enabled: false, seed: '', mode: 'local',
   lobby: EMPTY_LOBBY_DRAFT, lobbyCheck: { kind: 'idle' },
-  keyDropShuffle: baselineSwitch('key_drop_shuffle'),
   deathLink: baselineSwitch(DEATH_LINK_KEY),
-  includeNpcChecks: baselineSwitch(INCLUDE_NPC_CHECKS_KEY),
-  includeWorldItems: baselineSwitch(INCLUDE_WORLD_ITEMS_KEY),
-  shufflePrizes: baselineSwitch('dungeon_prize_shuffle'),
-  fluteDigSpot: baselineSwitch(FLUTE_DIG_SPOT_KEY),
   fourSwordPalace: baselineSwitch(FOUR_SWORD_PALACE_KEY),
   hints: DEFAULT_HINTS,
   bigKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.bigKey,
