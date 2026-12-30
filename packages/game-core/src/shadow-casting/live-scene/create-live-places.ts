@@ -1,10 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowCastingProject } from '../../shadow-casting-types';
-import { readAreaPixels } from '../area-tiles';
-import type { AreaTiles } from '../area-tiles';
 import type { CoreLightFrame } from '../core-frame';
-import { sceneInSteps } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
+import { comingPlace } from './coming-place';
 import { createCrossing } from './create-crossing';
 import { FIRST_SCROLL_STEP, KEPT_PLACES, LOOK_EVERY_FRAMES, NO_AREA, SCROLL_MODULES, TILES_READY_STEP } from './live-scene.constants';
 import { inAHurry } from './in-a-hurry';
@@ -31,12 +29,6 @@ const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
     show([...others(now.places).slice(-1), place]);
   };
 
-  const build = (project: ShadowCastingProject, area: number, tiles: AreaTiles): void => {
-    const screen = project.screens[area];
-    if (!screen) return;
-    now.coming = { area, project, words: tiles.words.slice(), scene: null, next: sceneInSteps(project, screen, readAreaPixels(tiles)) };
-  };
-
   const stepOn = (): boolean => {
     if (!now.coming) return false;
     const { next, scene, ...place } = now.coming;
@@ -55,7 +47,7 @@ const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
     if (!tiles || (!isNew && sameWords(shown.words, tiles))) return;
     const known = now.kept.find((place) => place.area === core.area && place.project === project && sameWords(place.words, tiles));
     if (known) arrive(known);
-    else build(project, core.area, tiles);
+    else now.coming = comingPlace(project, core.area, tiles);
   };
 
   return {

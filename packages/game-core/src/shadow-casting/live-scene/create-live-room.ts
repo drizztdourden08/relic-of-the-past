@@ -1,9 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import type { CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
 import { carriedShare } from './carried-share';
 import { EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
-import type { Arrival, LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
+import type { Arrival, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
 import { roomBuilder } from './room-builder';
 import { roomFrame } from './room-frame';
 import { toward } from './toward';
