@@ -22,6 +22,7 @@ import type { ShopScope } from '../shops/shop-scope.type';
 import type { ShopPriceView } from '../shops/shop-price.type';
 
 interface FillWorldOptions extends SeedParts {
+  isFinished?: boolean;
   keyDropShuffle: boolean;
   includeNpcChecks?: boolean;
   includeWorldItems?: boolean;

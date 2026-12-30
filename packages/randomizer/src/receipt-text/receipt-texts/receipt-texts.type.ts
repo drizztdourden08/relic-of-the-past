@@ -32,6 +32,7 @@ interface ArrivalTexts extends PlayerTexts {
   fromServer: Lines;
   junk: Lines;
   money: Lines;
+  trap: Lines;
   progressive: Lines;
   hidden: PlayerTexts;
 }

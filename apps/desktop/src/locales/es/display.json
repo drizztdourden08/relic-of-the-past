@@ -57,5 +57,8 @@
   "ratio.calculated": "Calculada: {w}:{h}",
   "ratio.calculatedCapped": "Calculada: {w}:{h} (recortada por el límite de la aplicación)",
   "ratio.width": "Ancho de la proporción",
-  "ratio.height": "Alto de la proporción"
+  "ratio.height": "Alto de la proporción",
+  "ratio.error.whole": "Usa números enteros a partir de 1",
+  "ratio.error.tall": "Demasiado alto (máximo {max, number}:1 en vertical)",
+  "ratio.error.wide": "Demasiado ancho (máximo {max, number}:1)"
 }

@@ -1219,7 +1219,6 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
-  GameHook_LightSceneLine(ppu, y);
   uint8 *plain = GameHook_LightScenePlainRow(ppu, y);
   if (plain != NULL) {
     for (uint32 i = kPpuExtraLeftRight - ppu->extraLeftRight, end = i + 256 + ppu->extraLeftRight * 2; i < end; i++, plain += 4) {
@@ -1251,6 +1250,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
       rendered_subscreen = true;
     }
   }
+  GameHook_LightSceneLine(ppu, y);
 
   // Color window affects the drawing mode in each region
   PpuWindows cwin;

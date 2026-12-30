@@ -12,6 +12,8 @@ import type { SellerTermsView } from '../sellers';
 import type { Flying } from '../flying';
 import type { SeedTellers } from '../tellers';
 import type { SeedThieves } from '../thieves';
+import type { OneHit } from '../one-hit';
+import type { SeedTraps } from '../traps';
 import type { UniversalKeys } from '../universal-keys';
 
 interface SeedTwists {
@@ -29,6 +31,8 @@ interface SeedTwists {
   tellers?: SeedTellers;
   universalKeys?: UniversalKeys;
   goal?: SeedGoal;
+  oneHit?: OneHit;
+  traps?: SeedTraps;
   enemyNumbers?: EnemyNumbers;
   drops?: SeedDrops;
   thieves?: SeedThieves;

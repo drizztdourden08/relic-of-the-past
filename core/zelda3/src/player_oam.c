@@ -7,6 +7,7 @@
 #include "features.h"
 #include "gba_alttp.h"
 #include "other_players.h"
+#include "light_scene.h"
 
 static const int8 kPlayerOam_StairsOffsY[] = {
   0, -2, -3, 0, -2, -3, 0, 0, 0, 0, 0, 0, 0, -2, -3, 0,
@@ -854,6 +855,7 @@ void LinkOam_Main() {  // 8da18e
       yt = 0x13, rt = byte_7E02CC;
     if (link_maybe_swim_faster)
       yt = 0x12, rt = link_maybe_swim_faster - 1;
+    GameHook_WadingPose(&yt, &rt);
     goto continue_after_set;
   }
   if (link_pose_for_item) {

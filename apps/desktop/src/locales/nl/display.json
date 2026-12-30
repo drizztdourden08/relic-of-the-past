@@ -57,5 +57,8 @@
   "ratio.calculated": "Berekend: {w}:{h}",
   "ratio.calculatedCapped": "Berekend: {w}:{h} (begrensd door de app)",
   "ratio.width": "Breedte van de verhouding",
-  "ratio.height": "Hoogte van de verhouding"
+  "ratio.height": "Hoogte van de verhouding",
+  "ratio.error.whole": "Gebruik hele getallen vanaf 1",
+  "ratio.error.tall": "Te hoog (maximaal {max, number}:1 staand)",
+  "ratio.error.wide": "Te breed (maximaal {max, number}:1)"
 }

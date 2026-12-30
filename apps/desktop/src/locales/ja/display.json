@@ -57,5 +57,8 @@
   "ratio.calculated": "計算: {w}:{h}",
   "ratio.calculatedCapped": "計算: {w}:{h}(アプリの上限で制限)",
   "ratio.width": "比率の幅",
-  "ratio.height": "比率の高さ"
+  "ratio.height": "比率の高さ",
+  "ratio.error.whole": "1以上の整数を入力してください",
+  "ratio.error.tall": "縦に長すぎます (縦向きで最大{max, number}:1)",
+  "ratio.error.wide": "横に長すぎます (最大{max, number}:1)"
 }
