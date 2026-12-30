@@ -35,11 +35,13 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   vec3 light = u_shadeColor * spot.sky.a * mix(0.5, 1.0, spot.corner) * (0.88 + 0.12 * spot.normal.y + 0.06 * spot.normal.z);
   light += u_sunColor * (sun + 0.13 * max(0.0, spot.normal.y));
   light += u_flash * (0.35 + 0.65 * max(0.0, dot(spot.normal, u_flashWay)));
+  vec3 cold = light;
   light += spot.lamps * u_more.x * (0.94 + 0.06 * sin(u_time * 7.0) * noise(vec2(u_time * 3.0, 1.0)));
   g_light = light;
   vec3 paint = art * art;
   float over = max(0.0, topOf(light) * u_grade.z / CEILING - 1.0);
-  vec3 color = paint * light / (1.0 + over * paleAround(frame, topOf(paint)));
+  vec3 color = (u_wet > 0.0 ? stormPaint(paint, cold, light - cold) : paint * light) / (1.0 + over * paleAround(frame, topOf(paint)));
+  color = wetShine(color, paint, cold, area, spot.water > 0.5 ? 0.0 : spot.normal.z);
   color += u_sunColor * spot.rim * spot.sky.rgb * u_air.w * paint * 1.6;
   color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + paint * 2.6);
   if (spot.water > 0.5) {
@@ -89,6 +91,7 @@ void main() {
   vec2 low = max(vec2(0.0), u_drawn.xy + u_view), high = min(u_size, u_drawn.zw + u_view);
   bool isOutside = any(lessThan(area, low)) || any(greaterThanEqual(area, high));
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
+  g_drained = mask.r == 6u ? 0.3 : 1.0;
   vec3 color;
   if (mask.r == 5u) {
     color = art * art * u_shadeColor;
