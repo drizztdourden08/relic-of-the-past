@@ -27,7 +27,7 @@ vec3 paintedUnderVeil(vec3 color, ivec2 frame, ivec2 at, uint layer) {
 
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
-  vec3 color = texelFetch(u_picture, frame, 0).rgb;
+  vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
   o_color = vec4(color, 1.0);
   uint layer = texelFetch(u_mask, frame, 0).r;
   bool isInside = all(greaterThanEqual(at, ivec2(0))) && all(lessThan(at, ivec2(u_size)));
