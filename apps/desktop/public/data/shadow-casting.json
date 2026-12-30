@@ -36957,6 +36957,7 @@
             "to": 3
           }
         ],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37034,6 +37035,7 @@
           25
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37067,6 +37069,7 @@
           195
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37095,6 +37098,7 @@
           2
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37123,6 +37127,7 @@
           124
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37151,6 +37156,7 @@
           122
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37184,6 +37190,7 @@
           162
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
