@@ -118,6 +118,8 @@
   "free-sequence.sum": "sum {sum} is not the span {span}",
   "capacity-row.floor-note.wallet": "{label} can ask for {need} at once, so the final max stops no lower than {floor}",
   "capacity-row.floor-note.projectiles": "The ending takes {hits} silver shots back to back, so the final max stops no lower than {floor}",
+  "capacity-row.floor-note.explosives": "Some walls need a bomb, so the final max stops no lower than {floor}",
+  "capacity-row.floor-note.meter": "Some places need magic, so the final max stops no lower than the normal meter",
   "impact.locUpgrades": "{loc} loc · {upgrades, plural, one {# upgrade} other {# upgrades}}",
   "impact.locItems": "{loc} loc · {items} items",
   "impact.note.unused": "not used",

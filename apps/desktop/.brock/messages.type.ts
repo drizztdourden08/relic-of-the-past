@@ -8427,6 +8427,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:free-sequence.sum': { sum: string | number; span: string | number };
     'randomizer-rotp:capacity-row.floor-note.wallet': { label: string | number; need: string | number; floor: string | number };
     'randomizer-rotp:capacity-row.floor-note.projectiles': { hits: string | number; floor: string | number };
+    'randomizer-rotp:capacity-row.floor-note.explosives': { floor: string | number };
+    'randomizer-rotp:capacity-row.floor-note.meter': Record<never, never>;
     'randomizer-rotp:impact.locUpgrades': { loc: string | number; upgrades: number };
     'randomizer-rotp:impact.locItems': { loc: string | number; items: string | number };
     'randomizer-rotp:impact.note.unused': Record<never, never>;
@@ -8717,12 +8719,15 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:tpl.shop.min': { currency: 'rupees' | 'arrows' | 'bombs' | 'hearts' | (string & {}) };
     'randomizer-world:tpl.shop.price': { currency: 'rupees' | 'arrows' | 'bombs' | 'hearts' | (string & {}) };
     'randomizer-world:wallet.counter': { item: string | number };
+    'randomizer-world:capacity.needs.bombs': Record<never, never>;
+    'randomizer-world:capacity.needs.magic': Record<never, never>;
     'randomizer-world:wallet.ending': { hits: string | number };
     'randomizer-world:wallet.reason': { label: string | number; need: string | number };
     'randomizer-world:wallet.shots': Record<never, never>;
     'randomizer-world:shop.arrows-off': Record<never, never>;
     'randomizer-world:progressive.required.bow': Record<never, never>;
     'randomizer-world:progressive.required.glove': Record<never, never>;
+    'randomizer-world:progressive.required.ocarina': Record<never, never>;
     'randomizer-world:pond.note.off': Record<never, never>;
     'randomizer-world:pond.note.forced-in-pool': Record<never, never>;
     'randomizer-world:pond.note.forced-in-pool-retro': Record<never, never>;
