@@ -12,7 +12,7 @@ const armMovedEntrances = (entrances: SeedEntrances | undefined): void => {
   if (!mod) return;
   mod.ccall('WasmClearMovedEntrances', null, [], []);
   const armed = (entrances ?? []).filter(({ door, leadsTo }) =>
-    mod.ccall('WasmMoveEntrance', 'number', ['number', 'number'], [entranceDoorOf(door).entrance, entranceDoorOf(leadsTo).entrance]) === 1);
+    mod.ccall('WasmMoveEntrance', 'number', ['number', 'number'], [entranceDoorOf(door).spot, entranceDoorOf(leadsTo).spot]) === 1);
   setSeedTableActive('entrances', armed.length > 0);
   if (armed.length > 0) logSeedSecret(`[Randomizer] Entrances moved: ${armed.map(({ door, leadsTo }) => `${door}>${leadsTo}`).join(', ')}`);
 };
