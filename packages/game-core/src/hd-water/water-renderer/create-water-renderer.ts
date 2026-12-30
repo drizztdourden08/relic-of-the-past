@@ -7,6 +7,7 @@ import { closeWaterGl } from './close-water-gl';
 import { drawSurface } from './draw-surface';
 import { openWaterGl } from './open-water-gl';
 import { screenQuad } from './screen-quad';
+import { uploadPicture } from './upload-picture';
 import type { WaterRenderer } from './water-renderer.type';
 
 const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null => {
@@ -25,9 +26,7 @@ const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null =>
     },
     render: (picture, scene) => {
       if (gl.isContextLost()) return;
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, drawn);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
+      uploadPicture(gl, drawn, picture);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.bindTexture(gl.TEXTURE_2D, mask);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8UI, scene.mask.width, scene.mask.height, 0, gl.RG_INTEGER, gl.UNSIGNED_BYTE, scene.mask.data);

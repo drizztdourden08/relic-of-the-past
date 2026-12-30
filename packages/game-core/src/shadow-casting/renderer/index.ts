@@ -2,5 +2,5 @@
 export { colorOf } from './color-of';
 export { createShadowRenderer } from './create-shadow-renderer';
 export { STILL_FRAME } from './renderer.constants';
-export type { FrameClock, FrameFlash, FrameLight, FrameWeather, SpriteGlow } from './frame-light.type';
-export type { FrameMask, LightFrame, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast } from './renderer.type';
+export type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlainPicture, SpriteGlow } from './frame-light.type';
+export type { FrameMask, LightFrame, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, WaterOver } from './renderer.type';
