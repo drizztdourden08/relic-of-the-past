@@ -42,6 +42,7 @@ const float KNEE = 1.35;
 const float BEND = 1.1;
 const float SPILL = 0.05;
 const float GLANCE = 0.035;
+const float MOON_ON_WHITE = 0.45;
 
 vec3 artAt(sampler2D source, vec2 frame) {
   vec2 texels = vec2(textureSize(source, 0));
@@ -76,7 +77,8 @@ vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
   vec3 light = softly(u_base * sheltered + beams + lamps * GAIN);
   light = mix(light, min(light, vec3(1.0)), 1.0 - smoothstep(0.17, 0.25, topOf(art)));
   vec3 paint = mix(art, receive(art, lamps, 0.0), 0.3);
-  vec3 lit = paint * paint * light + greyOf(art) * max(light - u_base, 0.0) * SPILL + beams * GLANCE * smoothstep(0.02, 0.12, topOf(art));
+  vec3 cooled = mix(paint, greyOf(paint) * vec3(0.9, 0.97, 1.16), 0.7 * u_fire * smoothstep(0.0, 0.25, topOf(beams)) * (1.0 - smoothstep(0.05, 0.4, topOf(lamps))));
+  vec3 lit = cooled * cooled * light + greyOf(art) * max(light - u_base, 0.0) * SPILL + beams * GLANCE * smoothstep(0.02, 0.12, topOf(art));
   float most = topOf(lit);
   if (most > 0.8) lit *= (0.8 + 0.2 * (1.0 - exp((0.8 - most) / 0.2))) / most;
   return sqrt(max(lit, 0.0));
@@ -93,9 +95,9 @@ void main() {
   vec3 game = artAt(u_picture, v_at), art = game;
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec2 area = v_at + u_view;
-  bool isOff = mask.r == 4u || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
-  if (isOff || any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) {
-    o_color = vec4(art, 1.0);
+  bool isUndrawn = any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw)) || any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size));
+  if (mask.r == 4u || isUndrawn) {
+    o_color = vec4(mask.r == 4u ? art : art * (1.0 - u_hidesBeyond * u_strength), 1.0);
     return;
   }
   bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u;
@@ -114,7 +116,7 @@ void main() {
   } else {
     float sheltered = isSprite ? 1.0 : mix(1.0, shelter(area, v_at), open);
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
-    color = litRoom(art, lampsAt(place, more) * open, beams, sheltered * cornered(place));
+    color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }
   if (isBeyond && u_isDark < 0.5) color = art * (1.0 - u_hidesBeyond);
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;

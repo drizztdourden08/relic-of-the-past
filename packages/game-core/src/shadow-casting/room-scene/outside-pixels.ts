@@ -1,8 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
-import { ROOF_MARK, ROOM_SIDE, ROOM_TILES } from './room-scene.constants';
-
-const WAYS = [1, -1, ROOM_SIDE, -ROOM_SIDE];
+import { PIXEL_WAYS, ROOF_MARK, ROOM_SIDE, ROOM_TILES } from './room-scene.constants';
 
 const cellOf = (pixel: number): number => Math.floor(pixel / ROOM_SIDE / TILE_PX) * ROOM_TILES + Math.floor((pixel % ROOM_SIDE) / TILE_PX);
 
@@ -15,9 +13,9 @@ const outsidePixels = (sky: Uint8Array, isRoof: Uint8Array, pictures: readonly s
     const cell = cellOf(pixel), at = (Math.floor(pixel / ROOM_SIDE) % TILE_PX) * TILE_PX + (pixel % TILE_PX);
     return fillers.has(colorsOf[cell]?.[at] ?? '') && isBeside(cell);
   };
-  let edge = Array.from(sky.keys()).filter((pixel) => sky[pixel] === ROOF_MARK && WAYS.some((way) => sky[pixel + way] === 0));
+  let edge = Array.from(sky.keys()).filter((pixel) => sky[pixel] === ROOF_MARK && PIXEL_WAYS.some((way) => sky[pixel + way] === 0));
   while (edge.length > 0) {
-    const next = new Set(edge.flatMap((pixel) => WAYS.map((way) => pixel + way)).filter((pixel) => sky[pixel] === 0 && isFiller(pixel)));
+    const next = new Set(edge.flatMap((pixel) => PIXEL_WAYS.map((way) => pixel + way)).filter((pixel) => sky[pixel] === 0 && isFiller(pixel)));
     for (const pixel of next) sky[pixel] = ROOF_MARK;
     edge = [...next];
   }

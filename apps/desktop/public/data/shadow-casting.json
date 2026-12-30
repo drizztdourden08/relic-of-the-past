@@ -34080,6 +34080,7 @@
     },
     "rooms": {
       "119": {"inside": [[12, 29, 12, 13], [40, 29, 12, 13]]},
+      "13": {"surround": [111, 119]},
       "32": {"surround": [111, 119]},
       "261": {"keepsSurround": true},
       "275": {"keepsSurround": true},
