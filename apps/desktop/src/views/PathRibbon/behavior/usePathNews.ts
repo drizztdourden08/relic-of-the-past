@@ -6,14 +6,17 @@ import { NEWS_SECONDS, SECOND_MS } from '@app/path-guide';
 import { inGameLanguage } from '@app/shell/game-locale';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
 import type { PathNews } from '@app/stores/path-guide-store';
+import type { PathNewsShown } from '../PathRibbon.type';
 
 const palaceNameOf = (palace: number | null): string => {
   const dungeon = palace === null ? undefined : dungeonForPalaceIndex(palace);
   return dungeon ? inGameLanguage(() => placeName(dungeon)) : '';
 };
 
-const usePathNews = (): { news: PathNews; screens: number; place: string; isFresh: boolean } => {
-  const { news, screens, palace, asked, target } = usePathGuideStore();
+const noWay = (news: PathNews): boolean => news === 'not-yet' || news === 'unknown';
+
+const usePathNews = (): PathNewsShown => {
+  const { news, screens, palace, asked, target, trick } = usePathGuideStore();
   const [isFresh, setFresh] = useState(false);
 
   useEffect(() => {
@@ -22,7 +25,7 @@ const usePathNews = (): { news: PathNews; screens: number; place: string; isFres
     return () => clearTimeout(timer);
   }, [news, asked, target]);
 
-  return { news, screens, place: palaceNameOf(palace), isFresh };
+  return { news: trick !== null && noWay(news) ? 'trick' : news, screens, place: palaceNameOf(palace), trick: trick ?? '', isFresh };
 };
 
 export { usePathNews };

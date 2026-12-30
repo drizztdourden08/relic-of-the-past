@@ -25,6 +25,7 @@
   "screens.description": "あと何画面あるかを小さく表示します。",
   "news.screens": "{count, plural, other {あと#画面}}",
   "news.not-yet": "まだそこへは行けません。",
+  "news.trick": "ここへ行くにはテクニックが必要です：{trick}。",
   "news.hidden": "ここに何かが隠されています。",
   "news.unknown": "このチェックへの道は分かっていません。",
   "news.money": "そこへ行くにはルピーが足りません。",

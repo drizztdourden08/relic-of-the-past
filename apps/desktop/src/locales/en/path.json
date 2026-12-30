@@ -25,6 +25,7 @@
   "screens.description": "A small line says how many screens lie ahead.",
   "news.screens": "{count, plural, one {# screen ahead} other {# screens ahead}}",
   "news.not-yet": "You cannot get there yet.",
+  "news.trick": "This check needs a trick: {trick}.",
   "news.money": "You need more Rupees to get there.",
   "news.key": "You need a key first.",
   "news.small-key": "A small key is missing on this way: {place}.",

@@ -6,12 +6,13 @@ import type { PathNewsProps } from '../PathRibbon.type';
 
 const PathNewsLine = ({ showsScreens }: PathNewsProps) => {
   const t = useT();
-  const { news, screens, place, isFresh } = usePathNews();
+  const { news, screens, place, trick, isFresh } = usePathNews();
   if (news === 'shown') {
     return showsScreens && screens > 0 ? <Text className="path-ribbon__news">{t('path:news.screens', { count: screens })}</Text> : null;
   }
   if (!isFresh || news === 'none' || news === 'looking') return null;
   if (news === 'small-key' || news === 'big-key') return <Text className="path-ribbon__news" role="status">{t(`path:news.${news}`, { place })}</Text>;
+  if (news === 'trick') return <Text className="path-ribbon__news" role="status">{t('path:news.trick', { trick })}</Text>;
   return <Text className="path-ribbon__news" role="status">{t(`path:news.${news}`)}</Text>;
 };
 

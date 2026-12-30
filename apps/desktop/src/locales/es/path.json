@@ -25,6 +25,7 @@
   "screens.description": "Una línea pequeña dice cuántas pantallas quedan por delante.",
   "news.screens": "{count, plural, one {Queda # pantalla} other {Quedan # pantallas}}",
   "news.not-yet": "Todavía no puedes llegar allí.",
+  "news.trick": "Para esto hace falta un truco: {trick}.",
   "news.hidden": "Aquí hay algo escondido.",
   "news.unknown": "No se conoce ningún camino a este check.",
   "news.money": "Necesitas más rupias para llegar allí.",
