@@ -11,6 +11,7 @@
 #include "moved_entrances.h"
 
 enum {
+  kStage_Elder = 1,
   kStage_Hut = 2,
   kStage_Pendants = 3,
   kStage_CastleTower = 5,
@@ -20,6 +21,7 @@ enum {
   kPendantMarks = 3,
   kCrystalMarks = 7,
   kNoMark = -1,
+  kElderDoor = 13,
   kHutDoor = 68,
   kCastleTowerDoor = 35,
   kLastTowerDoor = 54,
@@ -40,6 +42,7 @@ static MovedPlace PlaceOfMark(int mark) {
   MovedPlace none = {0};
   int stage = savegame_map_icons_indicator;
   if (mark < 0) return none;
+  if (stage == kStage_Elder && mark == 0) return MovedEntrances_Find(kElderDoor);
   if (stage == kStage_Hut && mark == 0) return MovedEntrances_Find(kHutDoor);
   if (stage == kStage_Pendants && mark < kPendantMarks) return MovedEntrances_Find(kPendantDoor[mark]);
   if (stage == kStage_CastleTower && mark == 0) return MovedEntrances_Find(kCastleTowerDoor);

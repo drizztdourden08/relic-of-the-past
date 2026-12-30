@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { fitFineLayer } from '../gl-passes';
 import { drawShades } from './draw-shades';
+import { drawnOf } from './drawn-of';
 import { fadeStep } from './fade-step';
 import { liveLights } from './live-lights';
 import { LIVE_LIMIT, LIVE_SCALE } from './renderer.constants';
@@ -10,8 +11,8 @@ import { placeScissor } from './place-scissor';
 
 const lightLists = ({ lights, channels }: LiveLights) => {
   const places = new Float32Array(LIVE_LIMIT * 4), colors = new Float32Array(LIVE_LIMIT * 4), ways = new Float32Array(LIVE_LIMIT * 4);
-  for (const [at, { x, y, height, reach, color, way, lean, isFixed }] of lights.slice(0, LIVE_LIMIT).entries()) {
-    places.set([x, y, height, reach], at * 4);
+  for (const [at, { x, y, height, reach, color, way, lean, isFixed, isWindow }] of lights.slice(0, LIVE_LIMIT).entries()) {
+    places.set([x, y, height, isWindow ? -reach : reach], at * 4);
     colors.set([...color, isFixed ? 1 : 0], at * 4);
     ways.set([...way, lean, channels[at] ?? -1], at * 4);
   }
@@ -33,7 +34,7 @@ const drawLive = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
     passes.live.run({
       target, scissor, box: [0, 0, width, height],
       textures: { u_surface: slot.textures.surface, u_plan: slot.textures.plan, u_shades: layers.shades.texture, u_moreShades: layers.moreShades.texture },
-      vectors: { u_size: [scene.width, scene.height], u_view: [place.left, place.top], u_frame: [width, height] },
+      vectors: { u_size: [scene.width, scene.height], u_view: [place.left, place.top], u_frame: [width, height], u_drawn: drawnOf(frame) },
       ints: { u_count: Math.min(LIVE_LIMIT, live.lights.length) }, lists: lightLists(live),
     });
   }

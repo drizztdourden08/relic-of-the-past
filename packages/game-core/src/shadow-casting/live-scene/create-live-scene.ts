@@ -25,7 +25,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       state.strength = 0;
       places.clear();
     }
-    if (isWanted) places.follow(project, core);
+    if (isWanted) places.follow(project, core, time);
     fadeLight(state, isWanted && places.list().length > 0, { clearness: core.isMisty && !isLayerHidden() ? project.mistStrength : 1, time });
   };
 

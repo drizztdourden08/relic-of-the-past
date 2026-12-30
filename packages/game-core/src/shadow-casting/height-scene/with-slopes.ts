@@ -13,7 +13,7 @@ const withSlopes = ({ width, height }: AreaSize, tiles: GroundBase['tiles'], hei
       normalY[row + x] = slope.normalY;
     }
   }
-  return { tiles, heights, normalX, normalY };
+  return { tiles, heights, plan: heights, faces: null, normalX, normalY };
 };
 
 export { withSlopes };

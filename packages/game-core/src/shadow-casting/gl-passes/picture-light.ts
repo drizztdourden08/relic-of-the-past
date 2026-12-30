@@ -23,19 +23,23 @@ float play(vec2 area, float leaves) {
   return 1.0 + wide * 0.16 + gust * 0.14 + fine * mix(0.10, 0.42, leaves);
 }
 
+vec2 beside(vec2 neighbour) { return u_air.w > 0.5 ? smoothstep(vec2(0.0), vec2(60.0), neighbour) : vec2(1.0); }
+
 float stays(vec2 area) {
   vec2 away = -normalize(u_sun.xy);
   vec2 far = u_size - area;
   vec2 ahead = vec2(away.x > 0.0 ? far.x : area.x, away.y > 0.0 ? far.y : area.y);
   vec2 behind = u_size - ahead;
   vec2 alongside = 1.0 - smoothstep(vec2(0.1), vec2(0.5), abs(away));
-  vec2 share = max(1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead), (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside);
+  vec2 before = beside(-u_view - u_drawn.xy), after = beside(u_drawn.zw + u_view - u_size);
+  vec2 aheadBeside = mix(before, after, greaterThan(away, vec2(0.0))), behindBeside = mix(after, before, greaterThan(away, vec2(0.0)));
+  vec2 share = max((1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead)) * aheadBeside, (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside * behindBeside);
   return (1.0 - share.x) * (1.0 - share.y);
 }
 
 bool isApart(vec4 here, vec2 cell) {
   vec4 there = texelFetch(u_surface, clamp(ivec2(cell), ivec2(0), ivec2(u_size) - 1), 0);
-  return abs(there.x - here.x) > 2.0 || distance(there.zw, here.zw) > 0.5;
+  return abs(there.x - here.x) > 2.0 || distance(there.zw, here.zw) > 0.3;
 }
 
 vec2 ownLight(vec2 area, vec4 here) {
@@ -61,7 +65,7 @@ vec4 leafLight(vec2 area, vec4 here) {
 }
 
 vec4 skyAt(vec2 area, vec2 frame) {
-  return u_doors.y > 0.5 ? texture(u_sky, frame / u_frame) : vec4(vec3(clouds(area)), 1.0);
+  return u_doors.y > 0.5 ? texture(u_sky, frame / u_frame) : vec4(vec3(clouds(frame + u_view)), 1.0);
 }
 
 Spot groundSpot(vec2 area, vec2 frame) {
@@ -80,7 +84,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
   spot.sky = skyAt(area, frame);
   spot.flashLit = topOf(u_flash) > 0.0 ? texture(u_flashLight, ownLight(area, surface) / u_size).r * (1.0 - casts.b) : 1.0;
-  vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, frame / u_frame).rgb;
+  vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, (area - u_view) / u_frame).rgb;
   spot.passed = passed * (1.0 - spot.lit);
   spot.mirror = 0.0;
   if (marks.a > 0.5) {

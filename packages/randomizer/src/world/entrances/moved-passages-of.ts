@@ -21,7 +21,7 @@ const movedPassagesOf = (entrances: SeedEntrances | undefined): ReadonlyMap<stri
   new Map((entrances ?? []).flatMap(({ door, leadsTo, isUnknown }) => {
     const [from, place] = [doorOf(door), doorOf(leadsTo)];
     const wayIn = [from.way, isUnknown === true ? rowOf(from.way).from : rowOf(place.way).to] as const;
-    if (from.kind !== 'dungeon' || place.kind !== 'dungeon') return [wayIn];
+    if (!('back' in from) || !('back' in place)) return [wayIn];
     return [wayIn, [place.back, isUnknown === true ? rowOf(place.back).from : rowOf(from.back).to] as const];
   }));
 

@@ -10,6 +10,8 @@ interface StandingCast {
   foot: number;
   ground: number;
   halfWidth: number;
+  girth: number;
+  lowest: number;
   height: number;
   top: number;
   upright: number;
@@ -37,6 +39,7 @@ interface RoomLook {
 interface LightFrame {
   picture: TexImageSource;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
+  goesOn?: boolean;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
   view: { width: number; height: number };
   places: readonly LitPlace[];
@@ -82,6 +85,7 @@ type SceneTextures = {
   surface: WebGLTexture;
   plan: WebGLTexture;
   marks: WebGLTexture;
+  marksAndLand: WebGLTexture;
   tint: WebGLTexture;
 };
 
@@ -116,12 +120,16 @@ interface SceneSlot {
   textures: SceneTextures;
   layers: BakedLayers;
   baked: { light: string; flash: string; lamps: boolean };
+  shownFrom: number | null;
+  goneFrom: number | null;
 }
 
 interface ShownPlace {
   slot: SceneSlot;
   scene: LightScene;
   place: LitPlace;
+  share: number;
+  isGone: boolean;
 }
 
 interface CastLight {
@@ -142,7 +150,7 @@ interface CastDraw {
   part: ShownPlace;
   cast: StandingCast;
   light: CastLight;
-  view: { width: number; height: number };
+  frame: LightFrame;
   target: Layer;
   use: CastUse;
 }

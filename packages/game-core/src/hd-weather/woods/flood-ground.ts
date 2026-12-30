@@ -1,32 +1,31 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
-import { REACHED } from './woods.constants';
+import { IS_GROUND, IS_HOME_GROUND } from './woods.constants';
 
-const floodGround = ({ entries, width }: AreaPixels, open: Uint8Array, isGround: Uint8Array): Uint8Array => {
-  const seen = open.slice(), waiting = new Int32Array(entries.length);
+const floodGround = ({ entries, width }: AreaPixels, open: Uint8Array, kinds: Uint8Array): Uint8Array => {
+  const ground = new Uint8Array(entries.length), waiting = new Int32Array(entries.length);
+  const kindAt = (at: number): number => {
+    const kind = kinds[entries[at] ?? 0] ?? 0;
+    return kind === IS_GROUND && open[at] === 1 ? IS_HOME_GROUND : kind;
+  };
   let count = 0;
   const reach = (at: number): void => {
-    if (seen[at] !== 0 || isGround[entries[at] ?? 0] !== 1) return;
-    seen[at] = REACHED;
+    const kind = ground[at] === 0 ? kindAt(at) : 0;
+    if (kind === 0) return;
+    ground[at] = kind;
     waiting[count] = at;
     count += 1;
   };
-  const spread = (at: number): void => {
-    const x = at % width;
+  for (let at = 0; at < entries.length; at += 1) if (kindAt(at) === IS_HOME_GROUND) reach(at);
+  while (count > 0) {
+    count -= 1;
+    const at = waiting[count] ?? 0, x = at % width;
     if (x > 0) reach(at - 1);
     if (x < width - 1) reach(at + 1);
     reach(at - width);
     reach(at + width);
-  };
-  for (let at = 0; at < open.length; at += 1) {
-    const isEdge = open[at] === 1 && !(open[at - 1] === 1 && open[at + 1] === 1 && open[at - width] === 1 && open[at + width] === 1);
-    if (isEdge) spread(at);
   }
-  while (count > 0) {
-    count -= 1;
-    spread(waiting[count] ?? 0);
-  }
-  return seen;
+  return ground;
 };
 
 export { floodGround };

@@ -1,0 +1,63 @@
+/* @layer bridge-wasm @kind data */
+import { LAND_FOLD } from '../../land-end/land-fold';
+
+const PAST_LAND = `
+const float STARTS_BEFORE = 9.0;
+const float BESIDE[5] = float[5](0.0, 20.0, -20.0, 36.0, -36.0);
+${LAND_FOLD}
+vec3 landAt(vec2 area) { return texelFetch(u_marks, ivec2(area.x, area.y + u_size.y), 0).rgb; }
+
+bool isGround(vec2 frame) {
+  if (any(lessThan(frame, vec2(0.0))) || any(greaterThanEqual(frame, u_frame))) return false;
+  uint layer = texelFetch(u_mask, ivec2(frame), 0).r;
+  return layer == 1u || layer == 2u;
+}
+
+vec3 artOfLand(vec2 area) {
+  if (isGround(area - u_view)) return artAt(area - u_view);
+  vec3 shown = vec3(0.02), known = vec3(0.02);
+  for (int at = 1; at < 5; at += 1) {
+    vec2 there = clamp(area + vec2(0.0, BESIDE[at]), vec2(0.5), u_size - 0.5);
+    if (!isGround(there - u_view)) continue;
+    shown += artAt(there - u_view);
+    known += landAt(there);
+  }
+  return landAt(area) * clamp(shown / known, 0.2, 1.4);
+}
+
+vec2 waterPlace(vec2 area, vec2 low, vec2 high) {
+  bool isWater = texelFetch(u_marks, ivec2(area), 0).b > 0.5;
+  for (int at = 0; at < 5; at += 1) {
+    vec2 there = area + vec2(0.0, BESIDE[at]);
+    bool isLike = at == 0 || (isWater && all(greaterThan(there, low)) && all(lessThan(there, high)) && texelFetch(u_marks, ivec2(there), 0).b > 0.5);
+    if (isLike && isGround(there - u_view)) return there - u_view;
+  }
+  return vec2(-1.0);
+}
+
+float pastEdge(vec2 area, vec2 low, vec2 high) {
+  vec2 before = mix(vec2(-1e3), low - area, greaterThan(u_drawn.xy, vec2(0.5)));
+  vec2 after = mix(vec2(-1e3), area - high, lessThan(u_drawn.zw, u_frame - 0.5));
+  return max(max(before.x, before.y), max(after.x, after.y));
+}
+
+float inBlur(uvec2 mask, float edge) {
+  bool isPlain = mask.r == 6u && (mask.g == 0u || u_castLight[int(mask.g)].a <= 0.5);
+  return isPlain ? 1.0 - smoothstep(-STARTS_BEFORE - 18.0, -STARTS_BEFORE, edge) : 1.0;
+}
+
+vec3 blurred(vec2 frame, vec3 sharp, float edge) {
+  float radius = WIDEST_BLUR * smoothstep(-STARTS_BEFORE, 44.0, edge);
+  vec3 sum = vec3(0.0);
+  float weight = 0.0;
+  for (int tap = 0; tap < 20; tap += 1) {
+    float turn = float(tap) * 2.39996, reach = radius * sqrt((float(tap) + 0.5) / 20.0);
+    vec4 there = texture(u_soft, clamp((frame + vec2(cos(turn), sin(turn)) * reach) / u_frame, 0.0, 1.0));
+    sum += there.rgb;
+    weight += there.a;
+  }
+  return weight > 1.0 ? mix(sharp, sum / weight, smoothstep(-STARTS_BEFORE, 3.0, edge)) : sharp;
+}
+`;
+
+export { PAST_LAND };

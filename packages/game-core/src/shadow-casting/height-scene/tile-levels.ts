@@ -1,19 +1,32 @@
 /* @layer bridge-wasm @kind logic */
-import type { GroundLevel } from '../../shadow-casting-types';
-import { DEEP_WATER_ATTRIBUTE, isCliffAttribute } from '../area-tiles';
+import { groundLevelsOf } from '@rotp/game-data';
+import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
+import { easeSteps } from './ease-steps';
+import { handLevels } from './hand-levels';
 import { SKY_LEVEL } from './height-scene.constants';
-import { levelShallows } from './level-shallows';
+import type { LevelCell } from './height-scene.type';
 
-const tileLevels = (area: AreaPixels, levels: readonly GroundLevel[], waterLevel: number): (number | null)[] => {
-  const out = Array.from(area.attributes, (attribute): number | null => {
-    if (attribute === DEEP_WATER_ATTRIBUTE) return waterLevel;
-    return isCliffAttribute(attribute) ? null : 0;
-  });
+const tileLevels = (area: AreaPixels, { screenId, levels }: ScreenShadowData, waterLevel: number): LevelCell[] => {
+  const ground = groundLevelsOf(screenId);
+  if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
+  const out = easeSteps(area, ground.cells.map((cell): LevelCell => {
+    if (cell === 'sky') return SKY_LEVEL;
+    return typeof cell === 'number' ? cell - ground.base : cell;
+  }));
+  const isBuilt = new Set<number>();
+  const build = (cell: number, height: number | 'sky' | null): void => {
+    const under = out[cell];
+    out[cell] = typeof height === 'number' && typeof under === 'number' ? under + height : 'cliff';
+    isBuilt.add(cell);
+  };
   for (const { level, runs } of levels) {
-    for (const [row, from, to] of runs) out.fill(level === 'sky' ? SKY_LEVEL : level, row * area.cols + from, row * area.cols + to + 1);
+    for (const [row, from, to] of runs) for (let col = from; col <= to; col += 1) build(row * area.cols + col, level);
   }
-  levelShallows(out, area);
+  const isBetween = (cell: number, step: number): boolean => isBuilt.has(cell - step) && isBuilt.has(cell + step);
+  const holes = [...isBuilt].flatMap((cell) => [cell + 1, cell + area.cols])
+    .filter((cell) => !isBuilt.has(cell) && (isBetween(cell, 1) || isBetween(cell, area.cols)));
+  for (const cell of holes) out[cell] = 'cliff';
   return out;
 };
 

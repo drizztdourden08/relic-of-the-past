@@ -3,6 +3,7 @@ import type { ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
 import type { ObjectTint, PartPlace } from './height-scene.type';
+import { windowGaps } from './window-gaps';
 import { TILE_PX } from '../area-tiles';
 import { openGround } from './open-ground';
 import { outlineHas } from './outline-has';
@@ -21,7 +22,9 @@ const partPlace = (found: FoundObject, part: ShadowPart, area: AreaPixels, { gro
   const isPlain = part.outline === 'box' || painted !== null;
   const open = isPlain ? null : openGround(area, { x, y, width: part.width, height: part.height }, ground);
 
+  const gaps = part.material === 'glow' ? windowGaps(area, { x, y, width: part.width, height: part.height }) : null;
   const isInside = (px: number, py: number): boolean => {
+    if (gaps) return gaps[(py - y) * part.width + px - x] === 1;
     if (part.outline === 'oval') return inOval(part, px - x, py - y);
     return painted === null || outlineHas(painted, isMirrored ? width - 1 - (px - found.x) : px - found.x, py - found.y);
   };

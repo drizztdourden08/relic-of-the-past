@@ -1,0 +1,7 @@
+{
+  "not-host": "Questo non è l'host di questa lobby.",
+  "expired": "Il certificato dell'host è scaduto o un orologio è sbagliato. Riavvia Archipelia sul computer dell'host.",
+  "old-host": "L'host ha bisogno di una versione più recente di Archipelia.",
+  "no-code": "In casa un telefono può entrare in una lobby solo con il suo codice.",
+  "plain-room": "Questa stanza non è cifrata. In casa un telefono può entrare solo dalla lobby della sua gara."
+}

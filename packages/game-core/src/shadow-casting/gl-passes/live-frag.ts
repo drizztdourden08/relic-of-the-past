@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind data */
+import { LAND_PAST } from '../../land-end/land-past';
 import { LAMP_SHARE } from './lamp-share';
+import { STANDS_AT } from './stands-at';
 
 const LIVE_FRAG = `#version 300 es
 precision highp float;
@@ -17,14 +19,16 @@ uniform int u_count;
 uniform vec4 u_lights[MAX_LIGHTS];
 uniform vec4 u_colors[MAX_LIGHTS];
 uniform vec4 u_ways[MAX_LIGHTS];
+${STANDS_AT}
+${LAND_PAST}
 ${LAMP_SHARE}
 void main() {
-  vec2 area = v_at + u_view;
-  if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { o_live = vec4(0.5); return; }
-  vec4 surface = texelFetch(u_surface, ivec2(area), 0);
+  vec2 area = v_at + u_view, land = folded(area, u_size);
+  if (distance(area, land) > 0.6 && !isPast(v_at)) { o_live = vec4(0.5); return; }
+  vec4 surface = texelFetch(u_surface, ivec2(land), 0);
   vec3 normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
-  vec3 from = vec3(area.x, area.y + surface.x, surface.y);
-  from.xy += normal.xy * 1.6;
+  vec3 from = standsAt(land, surface);
+  from.xy += area - land + normal.xy * 1.6;
   vec4 near = texture(u_shades, v_at / u_frame), more = texture(u_moreShades, v_at / u_frame);
   vec3 sum = vec3(0.0);
   for (int i = 0; i < u_count; i += 1) {
