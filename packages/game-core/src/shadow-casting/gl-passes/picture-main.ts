@@ -120,6 +120,7 @@ void main() {
     Spot spot;
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), v_at);
+    if (isBeyond) spot = withoutLamps(spot);
     spot.water = float(spot.water > 0.5) * (1.0 - paint.a);
     if (paint.a > 0.0) {
       vec4 relief = texture(u_relief, wet / u_frame);
