@@ -113,8 +113,15 @@ interface OutsideParts {
   mixed: MixedLights;
 }
 
+interface Outside {
+  renderer: ShadowRenderer;
+  arrival: Arrival;
+  places: LivePlaces;
+  state: LiveState;
+}
+
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  Arrival, ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
+  Arrival, ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, Outside, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
 };

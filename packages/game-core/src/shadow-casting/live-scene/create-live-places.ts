@@ -37,10 +37,12 @@ const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
     now.coming = { area, project, words: tiles.words.slice(), scene: null, next: sceneInSteps(project, screen, readAreaPixels(tiles)) };
   };
 
-  const goOn = (coming: ComingPlace): void => {
-    const { next, scene, ...place } = coming;
+  const stepOn = (): boolean => {
+    if (!now.coming) return false;
+    const { next, scene, ...place } = now.coming;
     if (scene) arrive({ ...place, scene });
-    else coming.scene = next();
+    else now.coming.scene = next();
+    return now.coming !== null;
   };
 
   const look = (project: ShadowCastingProject, core: CoreLightFrame): void => {
@@ -62,10 +64,7 @@ const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
     follow: (project, core, { time, isHurry }) => {
       if (now.coming && now.coming.area !== core.area) now.coming = null;
       if (!now.coming && !isLoading(core)) look(project, core);
-      inAHurry(isHurry, () => {
-        if (now.coming) goOn(now.coming);
-        return now.coming !== null;
-      });
+      inAHurry(isHurry, stepOn);
       const here = now.places.at(-1), isSettled = now.places.length > 1 && core.submodule === 0 && here?.area === core.area;
       if (crossing.isOver(isSettled, time) && here) show([here]);
     },
