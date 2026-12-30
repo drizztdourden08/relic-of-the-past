@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { CoreCast } from '../../shadow-casting/core-frame/core-frame.type';
 import type { WaterPlace } from '../water-ground';
+import type { ShownWater } from '../water-parts';
 
 type Depth = 'dry' | 'shallow' | 'deep';
 
@@ -58,6 +59,7 @@ interface LifeFrame {
   width: number;
   height: number;
   places: readonly WaterPlace[];
+  shown: ShownWater;
   left: number;
   top: number;
   time: number;
