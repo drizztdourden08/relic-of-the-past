@@ -63,6 +63,11 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'tricks.bumper-clip': asksFor('bumper-clip'),
   'tricks.turtle-clip': asksFor('turtle-clip'),
   'tricks.dmd': asksFor('dmd'),
+  'tricks.hera-clips': asksFor('hera-clips'),
+  'tricks.bunny-revival': asksFor('bunny-revival'),
+  'tricks.ow-superbunny': asksFor('ow-superbunny'),
+  'tricks.surf-state': asksFor('surf-state'),
+  'tricks.fairy-water': asksFor('fairy-water'),
 };
 
 const RULE_OPTION_KEYS = Object.keys(RULE_OPTIONS) as RuleOptionKey[];

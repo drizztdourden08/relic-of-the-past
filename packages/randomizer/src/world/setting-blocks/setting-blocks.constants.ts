@@ -7,6 +7,7 @@ import { MINIGAME_BLOCKS } from '../minigames/blocks';
 import { SELLER_BLOCK } from '../sellers/seller-block.constants';
 import { TRICK_BLOCK } from '../tricks/trick-block.constants';
 import { BUSH_BLOCK } from '../bushes/bush-block.constants';
+import { POT_BLOCK } from '../pots/pot-block.constants';
 import { DROP_BLOCK } from '../drops/drop-block.constants';
 import { HARM_BLOCK } from '../enemy-numbers/blocks/harm-block.constants';
 import { HEALTH_BLOCK } from '../enemy-numbers/blocks/health-block.constants';
@@ -25,7 +26,7 @@ import type { SettingBlock } from '../setting-pattern';
 import type { OptionSeed } from '../options.type';
 
 const SETTING_BLOCKS: readonly SettingBlock[] = [
-  GOAL_BLOCK, START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK,
+  GOAL_BLOCK, START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, POT_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK,
   SELLER_BLOCK, TELLER_BLOCK, FLYING_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK, HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK,
   ONE_HIT_BLOCK, TRAP_BLOCK,
 ];

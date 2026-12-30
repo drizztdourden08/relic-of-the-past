@@ -1,6 +1,8 @@
 /* @layer shared-game @kind constants */
 import type { LogicTrickId } from '../tricks/trick-logic.type';
 
-const HARMFUL_TRICKS: ReadonlySet<LogicTrickId> = new Set<LogicTrickId>(['bomb-jump']);
+const HARMFUL_IN_DUNGEONS: readonly LogicTrickId[] = ['bomb-jump', 'bunny-revival'];
 
-export { HARMFUL_TRICKS };
+const HARMFUL_OUTDOORS: readonly LogicTrickId[] = ['fairy-water', 'surf-state'];
+
+export { HARMFUL_IN_DUNGEONS, HARMFUL_OUTDOORS };

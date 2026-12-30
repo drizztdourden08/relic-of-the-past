@@ -44,9 +44,13 @@ interface AtlasPlaceRecord {
   ways: readonly AtlasWay[];
 }
 
-interface AtlasCheckRecord {
+interface AtlasSpots {
   place: AtlasPlaceId;
   cells: readonly AtlasCell[];
+}
+
+interface AtlasCheckRecord extends AtlasSpots {
+  door?: AtlasSpots;
 }
 
 interface AtlasFile {
@@ -56,5 +60,5 @@ interface AtlasFile {
 }
 
 export type {
-  AtlasBorder, AtlasCell, AtlasCheckRecord, AtlasFile, AtlasPlaceId, AtlasPlaceRecord, AtlasThing, AtlasWay, AtlasWayKind,
+  AtlasBorder, AtlasCell, AtlasCheckRecord, AtlasFile, AtlasPlaceId, AtlasPlaceRecord, AtlasSpots, AtlasThing, AtlasWay, AtlasWayKind,
 };
