@@ -2,4 +2,4 @@
 export { lightSpots } from './light-spots';
 export { sceneWindows } from './scene-windows';
 export { windowLevel } from './window-level';
-export type { LightSpot, SceneWindows, SpotLamp, WindowHours, WindowPatch } from './windows.type';
+export type { LightSpot, SceneWindows, WindowHours, WindowPatch } from './windows.type';
