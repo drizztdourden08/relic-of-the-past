@@ -53,8 +53,8 @@ const NO_PASS: GlPass = { run: () => undefined, dispose: () => undefined };
 const UNIT_BOX = [0, 0, 1, 1] as const;
 
 const CROSSING_MS = 260;
-const BEAM_REACH = { ahead: 150, behind: 60 };
-const BEAM_SIDE = 210;
+const BEAM_REACH = { ahead: 200, behind: 60 };
+const BEAM_SIDE = 280;
 const SUN_FACES = { from: 0.12, full: 0.62, widest: 1.4, steepest: 1.1 };
 
 export {
