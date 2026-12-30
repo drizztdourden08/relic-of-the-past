@@ -22,12 +22,12 @@ const createHomeSockets = (push: HomeSocketPush) => {
     }
     const { transport } = opened;
     entry.transport = transport;
+    if (!entry.isClosing) push({ id, kind: 'open' });
     transport.listen((event) => {
       if (event.kind === 'text') push({ id, kind: 'message', text: event.text });
       else if (event.kind === 'close') end(id, event.code, 'closed');
     });
     if (entry.isClosing) transport.close();
-    else push({ id, kind: 'open' });
   };
 
   const close = (id: string): void => {

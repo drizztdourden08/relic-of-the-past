@@ -7,10 +7,16 @@ const lateSocket = (openLine: LineOpener): ArchipelagoSocket => {
   const heard: { open?: () => void; message?: (text: string) => void; close?: (code: number) => void } = {};
   let line: Line | null = null;
   let isClosed = false;
+  let early: (() => void)[] | null = [];
 
   const end = (code: number): void => {
     line = null;
     heard.close?.(code);
+  };
+
+  const inOrder = (tell: () => void): void => {
+    if (early === null) tell();
+    else early.push(tell);
   };
 
   const settle = (opened: Line | null): void => {
@@ -21,9 +27,15 @@ const lateSocket = (openLine: LineOpener): ArchipelagoSocket => {
     }
     line = opened;
     heard.open?.();
+    const waiting = early ?? [];
+    early = null;
+    for (const tell of waiting) tell();
   };
 
-  openLine({ message: (text) => heard.message?.(text), close: end }).then(settle, () => end(NO_LINE_CODE));
+  openLine({
+    message: (text) => inOrder(() => heard.message?.(text)),
+    close: (code) => inOrder(() => end(code)),
+  }).then(settle, () => end(NO_LINE_CODE));
 
   return {
     send: (text) => line?.send(text),

@@ -1,8 +1,8 @@
 /* @layer electron-main @kind logic */
-import { createSocketTransport, upgradeSocket } from '@drizztdourden08/archipelia-lobby-protocol/node';
 import type { SocketTransport } from '@drizztdourden08/archipelia-lobby-protocol/node';
 import type { HomeEnd, HomeSocketRequest } from '@app/ipc/home-link-contract.type';
 import { shakeHands } from './shake-hands';
+import { upgradeHome } from './upgrade-home';
 
 const openPinned = async ({ host, port, path, fingerprint }: HomeSocketRequest): Promise<{ transport: SocketTransport } | { reason: HomeEnd }> => {
   const shaken = await shakeHands({ host, port });
@@ -12,12 +12,8 @@ const openPinned = async ({ host, port, path, fingerprint }: HomeSocketRequest):
     socket.destroy();
     return { reason: seen.fingerprint === fingerprint ? 'date' : 'certificate' };
   }
-  try {
-    await upgradeSocket(socket, { secure: true, host, port }, path);
-    return { transport: createSocketTransport(socket, { client: true }) };
-  } catch {
-    return { reason: 'refused' };
-  }
+  const transport = await upgradeHome(socket, { host, port, path });
+  return transport === null ? { reason: 'refused' } : { transport };
 };
 
 export { openPinned };
