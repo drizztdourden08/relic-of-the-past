@@ -66,8 +66,16 @@ interface RoomWork {
   painted: RoomPaintedLight | null;
 }
 
+interface CornerLook {
+  across: number;
+  down: number;
+  away: number;
+  share: number;
+}
+
 interface Ledge {
   cell: number;
+  low: number;
   high: number;
 }
 
@@ -89,6 +97,7 @@ interface RoomLevels {
   tiles: LevelCell[];
   isRoof: Uint8Array;
   below: (number | null)[];
+  ledges: readonly Ledge[];
 }
 
 interface RoomScene {
@@ -101,5 +110,5 @@ type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' 
 type RoomStep = () => RoomStep | RoomScene;
 
 export type {
-  ColorAt, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, Ledge, PictureKind, RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel,
+  ColorAt, CornerLook, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, Ledge, PictureKind, RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel,
 };

@@ -15,14 +15,14 @@ const ledgeCells = ({ tiles, isWall, isRoof, isStanding }: RoomLevels): Ledge[] 
     }
     return null;
   };
-  const highOf = (cell: number): number | null => LEDGE_WAYS.map(({ across, down, thickest }) => {
+  const sidesOf = (cell: number): Pick<Ledge, 'low' | 'high'> | null => LEDGE_WAYS.map(({ across, down, thickest }) => {
     const here = floorToward(cell, [across, down], thickest), there = floorToward(cell, [-across, -down], thickest);
     if (here === null || there === null || here.steps + there.steps > thickest || Math.abs(here.level - there.level) < LOWEST_LEDGE) return null;
-    return Math.max(here.level, there.level);
-  }).find((high) => high !== null) ?? null;
+    return { low: Math.min(here.level, there.level), high: Math.max(here.level, there.level) };
+  }).find((sides) => sides !== null) ?? null;
   return tiles.flatMap((_, cell) => {
-    const high = isWall[cell] === 1 && isRoof[cell] !== 1 ? highOf(cell) : null;
-    return high === null ? [] : [{ cell, high }];
+    const sides = isWall[cell] === 1 && isRoof[cell] !== 1 ? sidesOf(cell) : null;
+    return sides ? [{ cell, ...sides }] : [];
   });
 };
 

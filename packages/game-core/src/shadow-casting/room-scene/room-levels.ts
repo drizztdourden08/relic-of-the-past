@@ -28,7 +28,7 @@ const roomLevels = ({ pictures, kinds, isLower }: ShownTiles, floors: RoomFloors
     return floors.shown[cell] ?? nearestFloor(floors, cell);
   };
   const levels: RoomLevels = {
-    isRoof, isStanding, isWall, below: floors?.below ?? [],
+    isRoof, isStanding, isWall, below: floors?.below ?? [], ledges: [],
     tiles: Array.from({ length: ROOM_CELLS }, (_, cell) => {
       if (isWall[cell]) return isRoof[cell] ? ROOF_HEIGHT : null;
       if (kinds[cell] === 'black') return null;
@@ -37,8 +37,9 @@ const roomLevels = ({ pictures, kinds, isLower }: ShownTiles, floors: RoomFloors
     }),
   };
   const ledges = floors ? ledgeCells(levels) : [], rims = ledgeRims(ledges, levels);
-  for (const { cell } of ledges) levels.tiles[cell] = rims.get(cell) ?? 'cliff';
-  return levels;
+  for (const { cell } of ledges) levels.tiles[cell] = 'cliff';
+  for (const [cell, high] of rims) levels.tiles[cell] = high;
+  return { ...levels, ledges };
 };
 
 export { roomLevels };
