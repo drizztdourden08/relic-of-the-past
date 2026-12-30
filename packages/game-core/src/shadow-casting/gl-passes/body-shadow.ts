@@ -2,7 +2,8 @@
 const BODY_SHADOW = `
 const float FEWEST_SLICES = 6.0;
 const float MOST_SLICES = 32.0;
-const float SLICES_A_PIXEL = 2.0;
+const float SUN_SLICES = 2.0;
+const float LAMP_SLICES = 1.5;
 
 float covered(vec2 at) {
   ivec2 cell = ivec2(floor(at));
@@ -36,7 +37,7 @@ float bodyShadow(vec3 at, float base) {
   if (far < near) return 0.0;
   float best = 0.0;
   float passed = max(abs(u_sun.x), climb / u_lamp.z) * (far - near);
-  int slices = int(clamp(ceil(passed * SLICES_A_PIXEL), FEWEST_SLICES, MOST_SLICES));
+  int slices = int(clamp(ceil(passed * (u_isLamp > 0.5 ? LAMP_SLICES : SUN_SLICES)), FEWEST_SLICES, MOST_SLICES));
   for (int i = 0; i < slices; i += 1) {
     float reach = mix(near, far, (float(i) + 0.5) / float(slices));
     best = max(best, slice(at.xy + u_sun.xy * reach, base + reach * climb, reach));
