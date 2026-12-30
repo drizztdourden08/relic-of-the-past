@@ -11,7 +11,7 @@ const surfaceInputs = (water: WaterGl, draw: SurfaceDraw, { place, field, ripple
   return {
     textures: {
       u_picture: picture, u_mask: mask, u_entries: water.entries, u_palette: water.palette, u_stamps: water.stamps, u_ripples: ripples ?? picture,
-      u_kinds: field.kinds, u_field: field.layer.texture, u_open: field.open, u_mirror: field.mirror.texture,
+      u_kinds: field.kinds, u_field: field.layer.texture, u_open: field.open, u_mirror: field.mirror.texture, u_falls: field.falls.texture, u_things: field.things,
     },
     floats: {
       u_time: scene.time / 1000, u_zoom: target.width / width, u_bright: colors.brightness, u_strength: strength, u_mixed: colors.veilShare,
