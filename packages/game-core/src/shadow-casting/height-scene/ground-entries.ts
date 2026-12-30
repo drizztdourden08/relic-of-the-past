@@ -5,13 +5,14 @@ import { COMMON_GROUND, LOWEST_CLIFF } from './height-scene.constants';
 import type { CliffSides, LevelCell } from './height-scene.type';
 
 const groundEntries = ({ cols, width, entries, palette, isInk }: AreaPixels, tiles: readonly LevelCell[], { low, high }: CliffSides, known: ReadonlySet<number>): Set<number> => {
-  const onGround = new Map<number, number>(), onFaces = new Map<number, number>();
-  const count = (cell: number, into: Map<number, number>): void => {
+  const onGround = new Float64Array(256), onFaces = new Float64Array(256);
+  const count = (cell: number, into: Float64Array): void => {
     const start = Math.floor(cell / cols) * TILE_PX * width + (cell % cols) * TILE_PX;
     for (let row = start; row < start + TILE_PX * width; row += width) {
-      for (const entry of entries.subarray(row, row + TILE_PX)) into.set(palette[entry] ?? 0, (into.get(palette[entry] ?? 0) ?? 0) + 1);
+      for (let at = row; at < row + TILE_PX; at += 1) into[entries[at] ?? 0] = (into[entries[at] ?? 0] ?? 0) + 1;
     }
   };
+  const ofColor = (counts: Float64Array, color: number): number => counts.reduce((sum, value, entry) => ((palette[entry] ?? 0) === color ? sum + value : sum), 0);
   const isInside = (cell: number): boolean => [cell - 1, cell + 1, cell - cols, cell + cols].every((next) => tiles[next] === 'cliff');
   let plain = 1, faces = 1;
   for (const [cell, tile] of tiles.entries()) {
@@ -23,7 +24,7 @@ const groundEntries = ({ cols, width, entries, palette, isInk }: AreaPixels, til
       faces += TILE_PX * TILE_PX;
     }
   }
-  const isGround = (color: number): boolean => (onGround.get(color) ?? 0) / plain > Math.max(COMMON_GROUND, (onFaces.get(color) ?? 0) / faces);
+  const isGround = (color: number): boolean => ofColor(onGround, color) / plain > Math.max(COMMON_GROUND, ofColor(onFaces, color) / faces);
   return new Set([...known, ...Array.from(palette.keys()).filter((entry) => entry > 0 && isInk[entry] !== 1 && isGround(palette[entry] ?? 0))]);
 };
 

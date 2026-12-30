@@ -26,6 +26,8 @@ interface CliffFaces {
 
 type FaceLooks = (at: number) => readonly [across: number, down: number];
 
+type NearestSearch = () => Nearest | null;
+
 interface NearestRules {
   width: number;
   sideways: number;
@@ -145,6 +147,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LevelCell, LightScene, Nearest, NearestRules, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneStep, SeenLevel, SurfacePoint,
 };
