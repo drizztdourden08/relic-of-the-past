@@ -11,7 +11,7 @@ import type { KeptLight, LightMixer, LightSourceFrame, MovingLight } from './mov
 const frameLight = ({ light, fade }: KeptLight, kind: LightKind, time: number): FrameLight => ({
   id: light.id, x: light.x, y: light.y, height: kind.height + light.lift, reach: kind.reach,
   color: colorOf(kind.color, kind.strength * light.share * fade * flickerOf(light.id, kind.flicker, time)),
-  way: light.way ?? [0, 0], lean: light.way ? kind.lean : 0, castsShadows: kind.castsShadows, carrier: light.carrier,
+  way: light.way ?? [0, 0], lean: light.way ? kind.lean : 0, castsShadows: kind.castsShadows, carrier: light.carrier, isItself: light.isItself,
 });
 
 const createLightMixer = (makers = LIGHT_SOURCES): LightMixer => {

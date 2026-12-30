@@ -3,7 +3,7 @@ import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
 import type { CoreLightFrame } from '../core-frame';
-import { buildLightScene, sceneInSteps } from '../height-scene';
+import { sceneInSteps } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
 import { FIRST_SCROLL_STEP, KEPT_PLACES, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE, TILES_READY_STEP } from './live-scene.constants';
 import type { ComingPlace, LivePlace, LivePlaces } from './live-scene.type';
@@ -30,9 +30,7 @@ const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
   const build = (project: ShadowCastingProject, area: number, tiles: AreaTiles): void => {
     const screen = project.screens[area];
     if (!screen) return;
-    const pixels = readAreaPixels(tiles), place = { area, project, words: tiles.words.slice() };
-    if (now.places.length === 0) arrive({ ...place, scene: buildLightScene(project, screen, pixels) });
-    else now.coming = { ...place, scene: null, next: sceneInSteps(project, screen, pixels) };
+    now.coming = { area, project, words: tiles.words.slice(), scene: null, next: sceneInSteps(project, screen, readAreaPixels(tiles)) };
   };
 
   const goOn = (coming: ComingPlace): void => {

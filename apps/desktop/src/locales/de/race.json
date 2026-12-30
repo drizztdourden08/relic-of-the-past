@@ -100,5 +100,6 @@
   "chip.rules-changed": "Regeln geändert",
   "check.clock-behind": "Es wurde mehr gespielt, als die Uhr erlaubt, oder die Uhr wurde zurückgestellt.",
   "allow.path": "Der Weg zu einem Check",
-  "allow.path.description": "Ein Klick im Tracker zeichnet den Weg zu einem Check ins Spiel."
+  "allow.path.description": "Ein Klick im Tracker zeichnet den Weg zu einem Check ins Spiel.",
+  "proof.uncertain": "Nicht sicher. Das Spiel bekam einen Aufruf, den die Prüfung nicht kennt: {call}."
 }

@@ -1,12 +1,13 @@
 /* @layer shared @kind types */
 import type { ORIGINAL_QUIRK_KEYS } from '../original-quirks/original-quirk-keys.constants';
 
-type TrickGroup = 'movement' | 'clips' | 'items' | 'bunny' | 'dungeons' | 'camera';
+type TrickGroup = 'movement' | 'clips' | 'items' | 'bunny' | 'dungeons' | 'camera' | 'bosses' | 'oddities';
 
 type TrickNeed =
-  | 'any-item' | 'blue-potion' | 'bombs' | 'bombs-or-boots' | 'boomerang' | 'boomerang-or-hookshot' | 'boots'
-  | 'cape' | 'fairy' | 'flippers' | 'ice-rod' | 'key' | 'medallion' | 'mire-big-key' | 'mirror' | 'mushroom'
-  | 'no-pearl' | 'potion' | 'somaria' | 'sword';
+  | 'any-item' | 'bees' | 'blue-potion' | 'bombs' | 'bombs-or-boots' | 'boomerang' | 'boomerang-or-hookshot'
+  | 'boots' | 'cape' | 'ether' | 'fairy' | 'fire-rod' | 'flippers' | 'flute' | 'hammer' | 'hookshot' | 'ice-rod'
+  | 'key' | 'medallion' | 'mire-big-key' | 'mirror' | 'mushroom' | 'no-pearl' | 'potion' | 'red-shield' | 'rod'
+  | 'somaria' | 'super-bomb' | 'sword';
 
 type TrickSwitch = (typeof ORIGINAL_QUIRK_KEYS)[number] | 'oppositeDirections';
 

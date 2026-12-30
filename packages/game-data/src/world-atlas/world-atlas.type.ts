@@ -57,7 +57,7 @@ interface AtlasCheckRecord extends AtlasSpots {
 interface AtlasFile {
   places: Readonly<Record<AtlasPlaceId, AtlasPlaceRecord>>;
   checks?: Readonly<Record<string, AtlasCheckRecord>>;
-  flights?: readonly { place: AtlasPlaceId; cell: AtlasCell }[];
+  flights?: readonly { landing: number; place: AtlasPlaceId; cell: AtlasCell }[];
 }
 
 export type {

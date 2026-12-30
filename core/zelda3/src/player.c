@@ -3934,7 +3934,7 @@ void Link_PerformOpenChest() {  // 87b574
   bitfield_for_a_button = 0;
   int chest_position = -1;
   uint8 item = OpenChestForItem(index_of_interacting_tile, &chest_position);
-  item = GameHook_OverrideChestItem(dungeon_room_index, (uint8)index_of_interacting_tile - 0x58, item);
+  item = GameHook_OverrideChestItem(GameHook_RoomInPlay(), (uint8)index_of_interacting_tile - 0x58, item);
   if (sign8(item)) {
     item_receipt_method = 0;
     return;
@@ -5473,7 +5473,7 @@ void TileDetect_MainHandler(uint8 item) {  // 87d077
     uint8 tx = (link_x_coord + 0) & 0xf;
     uint8 ty = (link_y_coord + 8) & 0xf;
 
-    if ((ty < 4 || ty >= 11) && (tx < 4 || tx >= 12) && countdown_for_blink == 0 && link_auxiliary_state == 0) {
+    if ((ty < 4 || ty >= 11) && (tx < 4 || tx >= 12) && countdown_for_blink == 0 && link_auxiliary_state == 0 && !GameHook_RoomNoLongerPlays()) {
       if (player_is_indoors) {
         Dungeon_FlagRoomData_Quadrants();
         Ancilla_Sfx2_Near(0x33);
@@ -6269,6 +6269,8 @@ void HandleDoorTransitions() {  // 87e901
     }
   }
   link_x_page_movement_delta = GbaAlttp_SideDoorStep(link_x_page_movement_delta);
+  if (GameHook_DoorWaitsForPotion())
+    return;
 
   if (link_x_page_movement_delta) {
     some_animation_timer = 0;
