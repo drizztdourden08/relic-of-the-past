@@ -7,12 +7,14 @@ interface PartRecorderInput {
   core: ProofCore;
   boot: ProofBoot;
   store: BlobStore;
+  own: ProofPart['own'];
 }
 
 interface PartRecorder {
   start: () => void;
   isStarted: () => boolean;
   settle: () => void;
+  isSettled: () => boolean;
   read: () => ProofPart;
 }
 

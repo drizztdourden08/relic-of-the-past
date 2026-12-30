@@ -54,7 +54,7 @@ const itemHalfOf = (input: ItemHalfInput): ItemHalf => {
   const { pool } = fillWorld;
   const poolItems = [...pool.progression, ...pool.useful, ...pool.filler];
   const dungeonItems = dungeonItemsOf(fillWorld);
-  const isProgression = isProgressionUnder(fillWorld.capacity);
+  const isProgression = isProgressionUnder(fillWorld.capacity, fillWorld.world.options.enemyNumbers);
   const classOf = (item: string): ItemClass => {
     if (fixedProgression.has(item) || isProgression(item as ItemKey)) return 'progression';
     if (read.has(item)) return 'progression_skip_balancing';
