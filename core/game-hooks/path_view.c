@@ -136,10 +136,11 @@ static void CoverRoom(void) {
 }
 
 static void CoverArea(int side) {
+  const uint16 *map8 = GetMap16toMap8Table();
   int tiles = side / kTile;
   for (int row = 0; row < tiles; row++) {
     for (int col = 0; col < tiles; col++) {
-      const uint16 *block = kMap16ToMap8 + dung_bg2[(row >> 1) * kMapBlocks + (col >> 1)] * 4;
+      const uint16 *block = map8 + dung_bg2[(row >> 1) * kMapBlocks + (col >> 1)] * 4;
       CoverTile(block[(row & 1) * 2 + (col & 1)], row, col, side);
     }
   }
