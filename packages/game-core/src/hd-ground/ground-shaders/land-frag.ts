@@ -6,6 +6,13 @@ import { SORTED_KIND } from './sorted-kind';
 const LAND_FRAG = `${SHADER_HEAD}${SORTED_KIND}${DICE}
 uniform sampler2D u_field;
 
+bool isCutNear(ivec2 at) {
+  for (int row = -1; row <= 1; row += 1) {
+    for (int col = -1; col <= 1; col += 1) if (kindAt(at + ivec2(col, row) * 5) == STUB) return true;
+  }
+  return false;
+}
+
 bool isTallAt(ivec2 at) { return kindAt(at) == TALL; }
 
 float straightness(ivec2 at, ivec2 over, ivec2 along) {
@@ -39,7 +46,7 @@ void main() {
     under += (tallLine - field.g) * min(1.0, (1.0 - field.g) * 3.0);
     if (soilLine > 0.5) kind = DIRT;
     else if (tallLine > 0.5) kind = TALL;
-    else if (kind != BROW && kind != RIM) kind = GRASS;
+    else if (kind != BROW && kind != RIM) kind = field.g > 0.0 && isCutNear(at) ? STUB : kind == STUB ? STUB : GRASS;
   }
   float slow = drift(world, 52.0, 51) * 0.55 + drift(world, 21.0, 52) * 0.3 + drift(world, 8.0, 53) * 0.15;
   o_color = vec4(float(kind) / 255.0, slow, clamp(under, 0.0, 1.0), 1.0);

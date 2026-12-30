@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-type TileSort = 'tall' | 'soil' | 'bush' | 'plain';
+type TileSort = 'cut' | 'tall' | 'soil' | 'bush' | 'plain';
 
 interface PaletteFacts {
   isGrass: Uint8Array;

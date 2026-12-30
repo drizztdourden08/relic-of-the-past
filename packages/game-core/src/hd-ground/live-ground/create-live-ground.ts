@@ -4,10 +4,11 @@ import type { NextLand } from '../../next-land';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
 import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
+import { createCuts } from '../ground-cuts';
 import { shadeAt } from '../ground-shade';
 import { createGroundLife } from './create-ground-life';
 import { createGroundStore } from './create-ground-store';
-import { ENTRY_BYTES, LEFT_ALONE, LOOK_EVERY_PICTURES } from './live-ground.constants';
+import { ENTRY_BYTES, LEFT_ALONE } from './live-ground.constants';
 import type { GroundLook, LiveGround } from './live-ground.type';
 import { shownTiles } from './shown-tiles';
 
@@ -15,15 +16,13 @@ const canShow = ({ core, colors }: GroundLook): boolean =>
   !core.room && core.isFresh && core.area !== NO_AREA && !LEFT_ALONE.has(core.area) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const createLiveGround = (): LiveGround => {
-  const lifeAt = createGroundLife(), store = createGroundStore(), now: { ahead: readonly NextLand[]; from: number; area: number; sinceLook: number; sinceAhead: number } = { ahead: [], from: NO_AREA, area: NO_AREA, sinceLook: 0, sinceAhead: 0 };
+  const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts();
+  const now: { ahead: readonly NextLand[]; from: number; area: number; sinceAhead: number } = { ahead: [], from: NO_AREA, area: NO_AREA, sinceAhead: 0 };
 
-  const look = (core: CoreLightFrame): void => {
-    const here = store.find(core.area);
-    now.sinceLook += 1;
-    if (isLoading(core) || (here && now.sinceLook < LOOK_EVERY_PICTURES)) return;
-    now.sinceLook = 0;
-    const tiles = shownTiles(core.tiles());
-    if (here && tiles) store.compare(here, tiles);
+  const look = (core: CoreLightFrame, time: number): void => {
+    if (isLoading(core)) return;
+    const here = store.find(core.area), tiles = shownTiles(core.tiles());
+    if (here && tiles) cuts.add(store.compare(here, tiles), here.place.home, time);
     else if (tiles) store.build(core.area, tiles);
   };
 
@@ -46,12 +45,12 @@ const createLiveGround = (): LiveGround => {
       if (core.submodule === 0) now.from = core.area;
       store.keep([core.area, now.from, ...ahead]);
       if (store.isBuilding()) store.goOn();
-      else look(core);
+      else look(core, time);
       lookAhead(core);
       const places = store.places();
       return {
         shown: places.filter(({ key }) => key === core.area || core.submodule !== 0),
-        ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top, time, isStill, ...lifeAt(wanted), shade: shadeAt(project, core.area, hour),
+        ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted), shade: shadeAt(project, core.area, hour),
       };
     },
   };

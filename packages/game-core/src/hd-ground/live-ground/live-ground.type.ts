@@ -5,6 +5,7 @@ import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { GroundPlace } from '../ground-bake';
+import type { CutSpot } from '../ground-cuts';
 import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
 
@@ -46,7 +47,7 @@ interface GroundStore {
   places: () => GroundPlace[];
   keep: (wanted: readonly number[]) => void;
   goOn: () => void;
-  compare: (here: KnownGround, tiles: AreaTiles) => void;
+  compare: (here: KnownGround, tiles: AreaTiles) => readonly CutSpot[];
   clear: () => void;
 }
 

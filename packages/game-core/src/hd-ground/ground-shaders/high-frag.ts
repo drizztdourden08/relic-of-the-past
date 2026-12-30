@@ -61,7 +61,7 @@ void main() {
     }
   }
   if (landAt(world) != TALL || stands(kind) || kind == DETAIL || underAt(world) < 0.74 || landAt(world + ivec2(0, 2)) != TALL) discard;
-  grow(swayAt(world, here, 1.0).y > 4.5 ? T4 : T3, 0);
+  grow(swayAt(world, here, 1.0).y > 4.5 && chance(world, 136) < 0.55 ? T4 : T3, 0);
 }
 `;
 
