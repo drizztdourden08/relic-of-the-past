@@ -6,7 +6,7 @@ const liftLimits = (rise: Uint8Array, width: number): Uint8Array => {
   for (let at = 0; at < rise.length; at += 1) {
     const own = rise[at] ?? 0;
     if (own === 0) continue;
-    const run = runs[at - width] || own;
+    const above = runs[at - width] ?? 0, run = above === 0 ? own : above;
     runs[at] = run;
     limits[at] = Math.min(highest, own + Math.max(LEAST_LIFT, (run - THIN_RUN) * LIFT_PER_PIXEL));
   }
