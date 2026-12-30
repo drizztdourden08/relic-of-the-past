@@ -166,6 +166,8 @@
   "lang-map-labels.description": "Etiquetas del mapa de la mazmorra y de las plantas en el idioma. Desactivado muestra los gráficos de EE. UU.",
   "lang-ending-credits.label": "Final y créditos",
   "lang-ending-credits.description": "Textos del final y créditos en el idioma. Desactivado muestra los gráficos de EE. UU.",
+  "hud-large.label": "Grande y claro",
+  "hud-large.description": "Texto más grande y grueso sobre fondo oscuro. Para una pantalla pequeña o un vídeo.",
   "hud-layout.label": "Diseño",
   "hud-layout.description": "El diseño del HUD moderno que muestra el juego. Se guarda con el perfil de control activo.",
   "section.hud-maps.title": "Mapas",

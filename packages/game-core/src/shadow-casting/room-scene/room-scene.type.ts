@@ -33,6 +33,15 @@ interface GlassPixel {
 }
 
 type TileColors = (word: number) => TilePixel[];
+type IsPixel = (x: number, y: number) => boolean;
+
+interface StandingBase {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
 type ColorAt = (x: number, y: number) => GlassPixel['color'];
 
 interface RoomWork {
@@ -61,4 +70,4 @@ type RoomSources = Pick<RoomWork, 'kinds' | 'lights' | 'added' | 'fix' | 'painte
 
 type RoomStep = () => RoomStep | RoomScene;
 
-export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, TileColors };
+export type { ColorAt, FloorBorder, GlassPixel, GroundKind, IsPixel, PictureKind, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, StandingBase, TileColors };

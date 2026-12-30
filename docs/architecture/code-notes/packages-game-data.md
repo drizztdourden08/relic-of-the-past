@@ -891,9 +891,10 @@ its loader, because the vault dataset imports it from there.
   (core/game-hooks/events/event_ids.h), for events the game never records itself.
 - `shopSeam` is where the port arms a shop substitution, never a completion flag: the game records
   nothing for a bought shelf item. Four dark world doors share entrance 0x60 into one shelf room and
-  two cave doors share 0x58 into another, so the seam is (room, entrance, overworld area, subtype),
+  two cave doors share 0x58 into another, so the seam is (room, overworld area, subtype),
   using `overworld_area_index_exit`, which the game keeps for the whole indoor visit. `null` matches
-  anything for a field the earlier ones already decide (core/game-hooks/shop_table.h).
+  anything, for a shop that is alone in its room (core/game-hooks/shop_table.h). `entrance` is the
+  shop's own door, a fact of the record that the core is not asked about.
 - `CheckShop.slot` is the slot's index across every shop: the index of its sold counter in the save
   block (`SRM_SHOP_SOLD`) and the order the sequential mode opens slots. It is append only, so a
   stored placement keeps naming the same slots. `position` is also the order the game spawns the

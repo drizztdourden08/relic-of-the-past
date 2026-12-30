@@ -1,6 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { NumberInput, Select, Toggle } from '@drizztdourden08/tessera/primitives';
+import { NumberInput, Select, Stack, Toggle } from '@drizztdourden08/tessera/primitives';
+import { plainLayoutId } from '@rotp/hud';
+import { HudSizeToggle } from '@app/compounds/HudSizeToggle';
 import { choicesOf } from '../behavior/choices-of';
 import type { OptionControlProps } from '../StreamViews.type';
 
@@ -8,6 +10,15 @@ const OptionControl = ({ option, label, value, layouts, pads, onChange }: Option
   const t = useT();
   const choices = choicesOf(option, value, { t, layouts, pads });
 
+  if (choices !== null && option.key === 'layout') {
+    const layoutId = String(value);
+    return (
+      <Stack gap="xs">
+        <Select aria-label={label} value={plainLayoutId(layoutId)} options={choices} onChange={onChange} />
+        <HudSizeToggle layoutId={layoutId} onChange={onChange} />
+      </Stack>
+    );
+  }
   if (choices !== null) {
     const asNumber = option.kind === 'number';
     return <Select aria-label={label} value={String(value)} options={choices} onChange={(next) => onChange(asNumber ? Number(next) : next)} />;
