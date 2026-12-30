@@ -235,5 +235,20 @@
   "objectName.mountain-tower": "Torre de la montaña",
   "objectName.sword-pedestal": "Pedestal de la espada",
   "objectName.tent": "Tienda",
-  "objectName.bridge-pillar": "Pilar de puente"
+  "objectName.bridge-pillar": "Pilar de puente",
+  "entity.title": "Criaturas y disparos",
+  "entity.whole": "Fuerza de todas sus luces",
+  "entity.glowWhole": "Fuerza de todos sus brillos",
+  "entity.who": "Quién da la luz",
+  "entity.hint": "El cambio se ve al momento en la partida.",
+  "entity.light": "Luz {number}",
+  "entity.effect": "Tipo de brillo",
+  "entity.glow": "Fuerza del brillo",
+  "entity.glowColor": "Color del brillo",
+  "entity.glowSize": "Tamaño del brillo",
+  "glowEffect.soft": "Suave",
+  "glowEffect.gem": "Gema",
+  "glowEffect.fire": "Fuego",
+  "glowEffect.frost": "Escarcha",
+  "glowEffect.spark": "Chispas"
 }
