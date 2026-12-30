@@ -21,7 +21,6 @@ interface HudRenderable {
   enhancedRenderable: boolean;
   showMainSlot: boolean;
   showPauseMenu: boolean;
-  showGoalCount: boolean;
 }
 
 interface PauseLayerProps {
