@@ -25,7 +25,7 @@ enum {
   kGoal_Bosses = 1 << 3,
   kGoal_Pedestal = 1 << 4,
   kGoal_Ganon = 1 << 5,
-  kGoalCount = 6,
+  kGoal_Counted = kGoal_Pieces | kGoal_Crystals | kGoal_Pendants | kGoal_Bosses,
   kPedestalClaimed = 0x40,
   kEveryCrystal = 0x7f,
   kEveryPendant = 7,
@@ -155,7 +155,7 @@ void SeedGoal_FillState(uint8 *out) {
   out[0] = srm_goal_pieces;
   out[1] = (uint8)BossesBeaten();
   out[2] = Met();
-  if (g_goal.counted) FillCounter(out + 3);
+  if (g_goal.counted && (g_goal.wanted & kGoal_Counted)) FillCounter(out + 3);
 }
 
 static bool ItemIsHeldUp(void) {

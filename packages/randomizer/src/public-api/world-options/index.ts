@@ -52,8 +52,6 @@ export { BUSH_CONTENTS, BUSH_ENEMIES } from '../../world/bushes';
 export type { BushRules, SeedBushes } from '../../world/bushes';
 export { NEW_SEED_VALUES, NO_START_GEAR } from '../../world/start-of-game';
 export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
-export { GOAL_CONDITIONS, GOAL_REACHED } from '../../world/goal';
-export type { SeedGoal } from '../../world/goal';
 export { KEY_SHOPS } from '../../world/universal-keys';
 export type { UniversalKeys } from '../../world/universal-keys';
 export type { SellerTermsView } from '../../world/sellers';

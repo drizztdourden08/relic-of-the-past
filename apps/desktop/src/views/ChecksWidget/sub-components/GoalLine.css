@@ -4,6 +4,7 @@
   flex-wrap: wrap;
   gap: var(--space-xs) var(--space-md);
   align-items: center;
+  padding: var(--space-sm) var(--space-md);
 }
 
 .goal-line__title {

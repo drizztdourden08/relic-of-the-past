@@ -1,11 +1,16 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { GOAL_CONDITIONS, MOST_PIECES, NO_LIMIT } from './goal-numbers.constants';
+import { COUNTED_CONDITIONS, GOAL_CONDITIONS, MOST_PIECES, NO_LIMIT } from './goal-numbers.constants';
 import { isGoalTicked } from './is-goal-ticked';
 import type { FieldValues } from '../setting-pattern';
 import type { GoalCommon } from './goal.type';
 
-const endsWithGanon = (values: FieldValues): boolean => isGoalTicked('ganon')(values) && values['fulfil'] !== 'some';
+const hasSeveral = ({ conditions }: FieldValues): boolean => Array.isArray(conditions) && conditions.length > 1;
+
+const endsWithGanon = (values: FieldValues): boolean =>
+  isGoalTicked('ganon')(values) && !(hasSeveral(values) && values['fulfil'] === 'some');
+
+const hasCount = (values: FieldValues): boolean => COUNTED_CONDITIONS.some((condition) => isGoalTicked(condition)(values));
 
 const GOAL_FIELDS: GoalCommon = {
   conditions: {
@@ -13,13 +18,16 @@ const GOAL_FIELDS: GoalCommon = {
     of: GOAL_CONDITIONS.map((value) => ({ value, label: msg(`randomizer-world:block.goal.${value}`) })),
   },
   fulfil: {
-    kind: 'pick', label: msg('randomizer-world:block.goal.fulfil'), start: 'all',
+    kind: 'pick', label: msg('randomizer-world:block.goal.fulfil'), start: 'all', shown: hasSeveral,
     of: [
       { value: 'all', label: msg('randomizer-world:block.goal.fulfil.all') },
       { value: 'some', label: msg('randomizer-world:block.goal.fulfil.some') },
     ],
   },
-  some: { kind: 'range', label: msg('randomizer-world:block.goal.some'), min: 1, max: 5, start: [2, 2], shown: ({ fulfil }) => fulfil === 'some' },
+  some: {
+    kind: 'range', label: msg('randomizer-world:block.goal.some'), min: 1, max: 5, start: [2, 2],
+    shown: (values) => hasSeveral(values) && values['fulfil'] === 'some',
+  },
   needed: { kind: 'range', label: msg('randomizer-world:block.goal.needed'), min: 1, max: MOST_PIECES, start: [20, 20], shown: isGoalTicked('pieces') },
   hidden: {
     kind: 'range', label: msg('randomizer-world:block.goal.hidden'), help: msg('randomizer-world:block.goal.hidden.help'),
@@ -55,7 +63,10 @@ const GOAL_FIELDS: GoalCommon = {
       { value: 'sage', label: msg('randomizer-world:block.goal.end.sage') },
     ],
   },
-  counter: { kind: 'switch', label: msg('randomizer-world:block.goal.counter'), help: msg('randomizer-world:block.goal.counter.help'), start: true },
+  counter: {
+    kind: 'switch', label: msg('randomizer-world:block.goal.counter'), help: msg('randomizer-world:block.goal.counter.help'), start: true,
+    shown: hasCount,
+  },
 };
 
 export { GOAL_FIELDS };
