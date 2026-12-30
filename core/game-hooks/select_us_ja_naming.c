@@ -82,5 +82,6 @@ bool SelectUsJaName_Frame(void) {
   NameGrid_DrawSprites((uint8)(kCursorX0 + selectfile_var4 * kCursorStep), kCursorY);
   if (selectfile_var9 | selectfile_var11)
     return true;
-  return NameGrid_HandleInput(SelectUsJaName_Cell(selectfile_var5, selectfile_var3), kBoxVram, kBoxStep);
+  uint8 cell = SelectUsJaName_Cell(selectfile_var5, selectfile_var3);
+  return NameGrid_HandleInput(cell, NameGrid_KanaWord(cell), kBoxVram, kBoxStep);
 }

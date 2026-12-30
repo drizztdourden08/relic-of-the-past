@@ -72,6 +72,8 @@ static uint16 TileOfGlyph(int g) {
 }
 
 uint16 LanguageJa_NameTile(uint16 w) {
+  if (JaLayoutWords_On())
+    return w & kJaNameMark ? kJaNameBlank : w & kJaNameTileMask;
   if (w & kJaNameMark)
     return w & kJaNameTileMask;
   if (w == kJaNameBlank)

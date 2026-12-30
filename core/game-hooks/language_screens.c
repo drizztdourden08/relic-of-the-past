@@ -149,12 +149,17 @@ const void *LanguageScreens_Pick(int id, const void *orig) {
   if (id == kLangTbl_HudNotAssigned && JapaneseHudWords()) return kBlankNotAssigned;
   const void *pack = PackText(id);
   if (pack != NULL) return pack;
+  int words_len = 0;
+  const void *words = JaLayoutWords_Table(id, &words_len);
+  if (words != NULL) return words;
   return HostPicked(id) ? g_language_screens.table[id] : orig;
 }
 
 int LanguageScreens_Len(int id, int orig_len) {
   if (id == kLangTbl_HudNotAssigned && JapaneseHudWords()) return (int)sizeof(kBlankNotAssigned);
   if (PackText(id) != NULL) return kTableBytes[id];
+  int words_len = 0;
+  if (JaLayoutWords_Table(id, &words_len) != NULL) return words_len;
   return HostPicked(id) ? g_language_screens.length[id] : orig_len;
 }
 
