@@ -47,6 +47,12 @@ interface HintDraw {
   itemCount: number;
 }
 
+interface AwkwardSources {
+  minigames: readonly LocationKey[];
+  /** The places that keep their own item: nothing worth telling lies there. */
+  settled: Pick<ReadonlyMap<LocationKey, unknown>, 'has'>;
+}
+
 interface HintPlan extends Omit<HintDraw, 'rng'> {
   sign: number;
   items: readonly ItemKey[];
@@ -63,6 +69,6 @@ interface HintPlanSources {
 type ShownPlayerOf = (player: string) => string | undefined;
 
 export type {
-  AwkwardHint, HintContent, HintDraw, HintForeignItem, HintForeignPair, HintPair, HintPlan, HintPlanSources, HintSources, HintsMode,
+  AwkwardHint, AwkwardSources, HintContent, HintDraw, HintForeignItem, HintForeignPair, HintPair, HintPlan, HintPlanSources, HintSources, HintsMode,
   ShownPlayerOf, TelepathicHint,
 };
