@@ -4,6 +4,7 @@ import type { RefObject } from 'react';
 import { wasmGetViewportInfo } from '@rotp/game-core';
 import type { RibbonLook } from '@rotp/game-core';
 import { usePictureSwipeStore } from '@app/stores/picture-swipe-store';
+import { PREPARE_AFTER_MS } from '../PictureSwipe.constants';
 import { createSwipeEngine } from './create-swipe-engine';
 
 const usePictureSwipe = (
@@ -24,9 +25,14 @@ const usePictureSwipe = (
     const wake = (): void => {
       if (request === 0) request = requestAnimationFrame(follow);
     };
+    const prepare = window.setTimeout(() => {
+      const viewport = wasmGetViewportInfo();
+      if (game.current && viewport) engine.prepare(game.current, viewport);
+    }, PREPARE_AFTER_MS);
     const stop = usePictureSwipeStore.subscribe(({ isMoving }) => { if (isMoving) wake(); });
     return () => {
       stop();
+      window.clearTimeout(prepare);
       cancelAnimationFrame(request);
       engine.dispose();
     };
