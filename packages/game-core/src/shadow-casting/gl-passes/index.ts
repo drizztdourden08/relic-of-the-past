@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { BEAM_FRAG } from './beam-frag';
 export { BLUR_FRAG } from './blur-frag';
 export { CAST_FRAG } from './cast-frag';
 export { createPass } from './create-pass';

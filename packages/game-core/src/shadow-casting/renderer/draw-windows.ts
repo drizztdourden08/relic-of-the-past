@@ -8,9 +8,9 @@ import { windowScissor } from './window-scissor';
 const drawWindows = ({ gl, passes, mask }: Renderer, frame: LightFrame, shown: readonly ShownPlace[], sun: SunLight): void => {
   const { view, clock, time } = frame, { core, halo, glint } = windowPower(frame);
   const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
-  const drawPlace = ({ slot, scene: { windows }, place, share }: ShownPlace): void => {
-    if (!windows) return;
-    for (const patch of windows.patches) {
+  const drawPlace = ({ slot, scene: { panes }, place, share }: ShownPlace): void => {
+    if (!panes) return;
+    for (const patch of panes.patches) {
       const lit = windowLevel(patch, clock.hour), level = lit * share, shine = glint * (1 - lit) * share, scissor = windowScissor(patch, place, frame, target);
       if (!scissor || level + shine <= 0) continue;
       passes.windows.run({
@@ -18,7 +18,7 @@ const drawWindows = ({ gl, passes, mask }: Renderer, frame: LightFrame, shown: r
         textures: { u_windows: slot.textures.windows, u_mask: mask },
         floats: { u_row: patch.row, u_core: core * level, u_halo: halo * level, u_glint: shine, u_time: time / 1000 },
         vectors: {
-          u_frame: [view.width, view.height], u_sheet: [windows.width, windows.height], u_way: [sun.flat[0], sun.flat[1]],
+          u_frame: [view.width, view.height], u_sheet: [panes.width, panes.height], u_way: [sun.flat[0], sun.flat[1]],
           u_patch: [patch.x - place.left, patch.y - place.top, patch.width, patch.height],
         },
       });

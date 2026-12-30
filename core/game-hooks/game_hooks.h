@@ -895,6 +895,8 @@ void HudOverride_SetWantedDialogHidden(bool on);
 #include "language_ja_screens.h"
 // ─── Kana name grid parts shared by both layouts (name_grid_input.c): name_grid.h ───
 #include "name_grid.h"
+// ─── Name grid of the French, Canadian and German cartridges (name_grid_latin.c): name_grid_latin.h ───
+#include "name_grid_latin.h"
 // ─── File select layout strategy, US or Japanese (select_layout.c): select_layout.h ───
 #include "select_layout.h"
 // ─── US file select layout with a Japanese set's words (select_us_ja_*.c): select_us_ja.h ───

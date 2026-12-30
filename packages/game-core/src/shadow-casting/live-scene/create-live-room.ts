@@ -7,6 +7,7 @@ import type { RoomStep } from '../room-scene';
 import { DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE } from './live-scene.constants';
 import type { LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
 import { roomFrame } from './room-frame';
+import { roomSources } from './room-sources';
 import { sameRoom } from './same-room';
 import { toward } from './toward';
 
@@ -15,7 +16,7 @@ const isSettled = ({ mainModule, submodule }: CoreLightFrame): boolean => mainMo
 const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom => {
   const now: RoomState = { ...EMPTY_ROOM };
 
-  const look = (room: CoreRoom, { lights }: ShadowCastingProject): void => {
+  const look = (room: CoreRoom, project: ShadowCastingProject): void => {
     now.sinceLook += 1;
     if (now.words && now.isDark === room.isDark && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;
@@ -23,7 +24,9 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
     now.words = tiles.words.slice();
     now.isDark = room.isDark;
-    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, lights, now.base);
+    const sources = roomSources(project, room);
+    now.added = sources.added;
+    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
   };
 
   const goOn = (step: RoomStep): void => {
@@ -32,7 +35,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
       now.coming = made;
       return;
     }
-    Object.assign(now, { ...made, coming: null });
+    Object.assign(now, { ...made, coming: null, lampMark: 0 });
     renderer.setScenes([made.scene]);
   };
 

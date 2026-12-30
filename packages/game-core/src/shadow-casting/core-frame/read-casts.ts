@@ -8,7 +8,7 @@ const readCasts = (heap: Uint8Array, pointer: number, count: number): CoreCast[]
     const field = (place: number): number => words[at * CAST_FIELDS + place] ?? 0;
     return {
       kind: field(0), id: field(1), slot: field(2), height: field(3), left: field(4), right: field(5), top: field(6), bottom: field(7),
-      ground: field(8), ovalLeft: field(9), ovalRight: field(10),
+      ground: field(8), ovalLeft: field(9), ovalRight: field(10), isUnder: field(11) !== 0,
     };
   });
 };

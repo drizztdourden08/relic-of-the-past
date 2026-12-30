@@ -22,8 +22,8 @@ const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, a
     return () => {
       const land = areaColors(area, area.palette), placed = placedWindows(screen.screenId, work.objects);
       return () => {
-        const windows = sceneWindows(placed, area);
-        return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen, placed)), land, windows });
+        const panes = sceneWindows(placed, area);
+        return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen, placed)), land, panes });
       };
     };
   };
