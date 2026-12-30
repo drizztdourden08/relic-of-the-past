@@ -13,6 +13,11 @@
  * have. Instead the arrival stands in the destination door mouth, holds still through the
  * pan, and steps out just clear of the door frame, which is where the original game leaves
  * the player.
+ *
+ * Whether such a way is under way is read from the game's own memory every time: the change of
+ * room, its direction and the tile the player stood on when it began, the same tile the engine
+ * itself asked. Nothing is remembered beside it, so a loaded save, a quit or a walk that is only
+ * worked out can never leave a landing behind for the next door.
  */
 enum {
   kTeleportEnterRight = 2,
@@ -21,13 +26,26 @@ enum {
   kTeleportWestStop = 0x14,
   kTeleportEastMouthX = 61 * 8,
   kTeleportEastStop = 0xdc,
+  kNoArrival = 0,
 };
-static uint8 g_teleport_arrival;
 
-void GbaAlttp_ArmTeleportArrival(uint8 entering_left) {
-  if (!GbaAlttp_IsBakedRoomActive())
-    return;
-  g_teleport_arrival = entering_left ? kTeleportEnterLeft : kTeleportEnterRight;
+static bool ChangesRoomSideways(void) {
+  enum { kDungeonModule = 7,
+         kBetweenRooms = 2 };
+  return GbaAlttp_IsBakedRoomActive() && main_module_index == kDungeonModule && submodule_index == kBetweenRooms
+      && (overworld_screen_transition == kTeleportEnterRight || overworld_screen_transition == kTeleportEnterLeft);
+}
+
+static bool ThroughNamedDoor(void) {
+  enum { kNamedDoorTile = 0x89,
+         kNamedDoorMask = 0xcf };
+  return ChangesRoomSideways() && (link_tile_below & kNamedDoorMask) == kNamedDoorTile;
+}
+
+/* The way in at a side door of its own: right or left, or none. */
+static uint8 Arrival(void) {
+  bool arrives = ThroughNamedDoor() || (ChangesRoomSideways() && GbaAlttp_ArrivesBesideCorridor());
+  return arrives ? overworld_screen_transition : kNoArrival;
 }
 
 /* The engine calls the grid neighbour of the new room the room before, also behind one of these
@@ -37,19 +55,18 @@ uint16 GbaAlttp_RoomLeft(void) {
   enum { kWestDoorByte = 12,
          kEastDoorByte = 13,
          kBankMask = 0xff00 };
-  const uint8 *header = g_teleport_arrival ? GbaAlttp_GetRoomHeader(dungeon_room_index) : NULL;
-  uint8 door = g_teleport_arrival == kTeleportEnterRight ? kWestDoorByte : kEastDoorByte;
+  const uint8 *header = ThroughNamedDoor() ? GbaAlttp_GetRoomHeader(dungeon_room_index) : NULL;
+  uint8 door = overworld_screen_transition == kTeleportEnterRight ? kWestDoorByte : kEastDoorByte;
   /* The engine writes the low byte of the room before alone. It is a room of the same page. */
   return (dungeon_room_index & kBankMask) | (header ? header[door] : BYTE(dungeon_room_index_prev));
 }
 
 void GbaAlttp_PlaceTeleportArrival(void) {
-  if (!g_teleport_arrival && GbaAlttp_ArrivesBesideCorridor())
-    GbaAlttp_ArmTeleportArrival(overworld_screen_transition == kTeleportEnterLeft);
-  if (!g_teleport_arrival)
+  uint8 arrival = Arrival();
+  if (arrival == kNoArrival)
     return;
   int in_by = GbaAlttp_SideDoorsStandIn();
-  uint16 mouth = g_teleport_arrival == kTeleportEnterRight ? kTeleportWestMouthX + in_by : kTeleportEastMouthX - in_by;
+  uint16 mouth = arrival == kTeleportEnterRight ? kTeleportWestMouthX + in_by : kTeleportEastMouthX - in_by;
   /* Anchor to the room's own column base: entering rightward the coordinate still sits in
      the 512px block west of the boundary, so masking the current position picks that block. */
   uint16 room_x = (uint16)((dungeon_room_index & 0xf) << 9);
@@ -61,32 +78,30 @@ void GbaAlttp_PlaceTeleportArrival(void) {
 }
 
 bool GbaAlttp_TeleportArrivalHoldsPlayer(void) {
-  return g_teleport_arrival != 0;
+  return Arrival() != kNoArrival;
 }
 
 /* Where the player comes to a stop, as the low byte of his position. */
-static uint8 StopBehindDoor(void) {
+static uint8 StopBehindDoor(uint8 arrival) {
   int in_by = GbaAlttp_SideDoorsStandIn();
-  return g_teleport_arrival == kTeleportEnterRight ? kTeleportWestStop + in_by : kTeleportEastStop - in_by;
+  return arrival == kTeleportEnterRight ? kTeleportWestStop + in_by : kTeleportEastStop - in_by;
 }
 
 bool GbaAlttp_TeleportLandingSnap(void) {
-  if (!g_teleport_arrival)
+  uint8 arrival = Arrival();
+  if (arrival == kNoArrival)
     return false;
-  uint8 stop = StopBehindDoor();
-  BYTE(link_x_coord) = g_teleport_arrival == kTeleportEnterRight ? stop - 8 : stop + 8;
+  uint8 stop = StopBehindDoor(arrival);
+  BYTE(link_x_coord) = arrival == kTeleportEnterRight ? stop - 8 : stop + 8;
   GbaAlttp_CentreOnSideDoor(stop);
   link_visibility_status = 0;
   return true;
 }
 
 bool GbaAlttp_TeleportWalkTarget(uint8 *target) {
-  if (!g_teleport_arrival)
+  uint8 arrival = Arrival();
+  if (arrival == kNoArrival)
     return false;
-  *target = StopBehindDoor();
+  *target = StopBehindDoor(arrival);
   return true;
-}
-
-void GbaAlttp_TeleportArrivalDone(void) {
-  g_teleport_arrival = 0;
 }

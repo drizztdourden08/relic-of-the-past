@@ -136,11 +136,11 @@ const uint8 *DevWalkField_Build(void) {
   AddNode(&here, 0);
   for (int at = 0; at < g_count; at++) Expand(at);
   DevWalkGrid_Fill(&g_area);
-  DevWalkSim_Close();
   PutU16(g_field, 0, (uint16)g_count);
   PutU16(g_field, 2, (uint16)g_area.ox);
   PutU16(g_field, 4, (uint16)g_area.oy);
   PutU16(g_field, 6, (uint16)g_sims);
+  DevWalkSim_Close();
   return g_field;
 }
 

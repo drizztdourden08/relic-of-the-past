@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // ─── Dialog pacing ───
 // The text engine advances one step per frame: one glyph, one tick of a [Wait] timer, one slice of a
@@ -25,17 +26,17 @@ static uint8 g_base_q4 = 4;
 static uint8 g_hold_q4 = 8;
 static bool g_hold_on;
 static bool g_fill_on;
-static bool g_fill_latched;
+static SESSION_MARK bool g_fill_latched;
 static bool g_typewriter;
 // True while GameHook_DialogRender is stepping a message frame by frame, the only place typing one glyph
 // per step makes sense. The game-over menu enters through the same hook but writes its lines with five
 // steps inside that one call, so it needs whole lines.
-static bool g_in_paced_run;
+static SESSION_MARK bool g_in_paced_run;
 
 // kMessaging_Text[2], RenderText_PostDeathSaveOptions: the game-over menu's one-frame writer.
 enum { kMessagingModule_PostDeath = 2 };
 // Fractional step credit carried between frames, in 1/4 steps.
-static uint16 g_credit;
+static SESSION_MARK uint16 g_credit;
 
 // Steps a frame at "instant". Enough to clear the longest [Wait 0F] (500 frames) in two frames while
 // keeping one frame's work bounded; the loop stops earlier at any key wait or when the box closes.

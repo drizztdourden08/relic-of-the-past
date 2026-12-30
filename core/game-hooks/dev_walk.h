@@ -45,6 +45,8 @@ typedef struct {
   uint8 layer, doorway, swims, fell;
 } DevWalkSpot;
 
+// What runs between Open and Close is a calculation (calculation.h): Close puts every variable of the core
+// back, so the answer has to stand in its own memory before that.
 bool DevWalkSim_Open(void);
 void DevWalkSim_Close(void);
 void DevWalkSim_MarkDirty(void);

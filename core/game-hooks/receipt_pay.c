@@ -1,9 +1,10 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 #define SCRIPTED_METHOD 2
 
-static bool g_pay_owed;
+static SESSION_MARK bool g_pay_owed;
 
 ReceiptPay GameHook_ReceiptPayOf(int item) {
   switch (item) {

@@ -15,6 +15,7 @@
 #include "minigames/seed_tables.h"
 #include "save_bytes.h"
 #include "seed_goal.h"
+#include "session_marks.h"
 #include "src/dungeon.h"
 #include "src/sprite.h"
 
@@ -56,8 +57,8 @@ static struct {
   int16 sage_line;
 } g_goal;
 
-static uint8 g_calm;
-static bool g_handed_in;
+static SESSION_MARK uint8 g_calm;
+static SESSION_MARK bool g_handed_in;
 
 #define srm_goal_pieces (*(uint8 *)(g_ram + SRM_GOAL_PIECES))
 

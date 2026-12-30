@@ -24,7 +24,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
+  'session_marks', 'calculation', 'room_change_end', 'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
   'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
@@ -61,7 +61,7 @@ const hookSrcs = [
   'host_menu', 'host_menu_gear', 'host_map',
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
-  'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
+  'gba_teleport_arrival', 'gba_room_rescue', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
   'gba_baked_layers', 'gba_fixture_palettes', 'gba_water_blend', 'gba_water_scroll', 'gba_open_sides',
   'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_dark_mask_room', 'gba_room_objects', 'gba_vertical_door', 'gba_room_fade',
   'gba_boss', 'gba_boss_music', 'gba_boss_helmasaur', 'gba_boss_helmasaur_eye', 'gba_boss_mothula', 'gba_boss_mothula_circle', 'gba_boss_mothula_bees', 'gba_boss_mothula_draw',

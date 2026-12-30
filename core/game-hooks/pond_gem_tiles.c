@@ -46,6 +46,7 @@
 // kFeatures4_WishPondPlan).
 #include "game_hooks_internal.h"
 #include "decode_slot.h"
+#include "session_marks.h"
 
 // The pond's own flying-gem ancilla, and the vendored tossed-item one a demand's single
 // picture flies in (pond_demand_toss.c).
@@ -84,7 +85,7 @@ static const PondGem kPondGems[] = {
 #define POND_GEM_COUNT ((int)(sizeof(kPondGems) / sizeof(kPondGems[0])))
 
 // The violet row's own two words, kept while they are borrowed.
-static bool g_row_borrowed = false;
+static SESSION_MARK bool g_row_borrowed = false;
 static uint16 g_row_saved[2];
 
 static bool GemGate(void) {

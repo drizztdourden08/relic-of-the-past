@@ -25,6 +25,7 @@
 // refill shows byte for byte. Nothing here touches the save block.
 #include "game_hooks_internal.h"
 #include "seed_goal.h"
+#include "session_marks.h"
 #include "src/util.h"
 #include <stdlib.h>
 
@@ -55,9 +56,9 @@
 
 static uint8 g_icons[FOREIGN_ICON_MAX * FOREIGN_ICON_BYTES];
 static int g_icon_count;
-static int g_armed_icon = -1;  // the picture of the foreign grant resolving this frame
-static int g_live_icon = -1;   // the picture bound to the live hold-up receipt
-static int g_written_icon = -1;  // the picture written into the decode slot last
+static SESSION_MARK int g_armed_icon = -1;  // the picture of the foreign grant resolving this frame
+static SESSION_MARK int g_live_icon = -1;   // the picture bound to the live hold-up receipt
+static SESSION_MARK int g_written_icon = -1;  // the picture written into the decode slot last
 
 static bool IconReady(int icon) {
   if (icon == FOREIGN_ICON_PIECE) return true;

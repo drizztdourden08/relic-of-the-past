@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_dark_link_internal.h"
 #include "traps/trap_reveal.h"
+#include "session_marks.h"
 
 #include <string.h>
 
@@ -48,7 +49,7 @@ typedef struct PlayerDrawState {
 } PlayerDrawState;
 
 static PlayerDrawState s_kept;
-static bool s_drawing;
+static SESSION_MARK bool s_drawing;
 static uint8 s_pose, s_frame;
 
 // The engine's player draw picks the pose from the player's state. While the boss is being

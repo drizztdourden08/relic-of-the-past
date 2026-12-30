@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_dark_link_internal.h"
+#include "session_marks.h"
 
 #include <string.h>
 
@@ -21,7 +22,7 @@ enum {
   kSwordFrames = 9,
 };
 
-static uint8 s_box_size;
+static SESSION_MARK uint8 s_box_size;
 
 uint8 GbaAlttp_AttackBoxSize(uint8 engine_size) {
   return s_box_size != 0 ? s_box_size : engine_size;

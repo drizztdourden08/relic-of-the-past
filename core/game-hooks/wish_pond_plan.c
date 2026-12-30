@@ -25,6 +25,7 @@
 // file we wrote sees bytes it never looks at.
 #include "game_hooks_internal.h"
 #include "save_bytes.h"
+#include "session_marks.h"
 #include "src/sprite.h"
 
 // The two rooms the handler serves, in counter order: the water the light world's falls feed,
@@ -76,7 +77,7 @@ static struct {
 
 // Whether the grant now crossing the receive seam is a planned rung's. Set by the rung grant
 // just before it starts its receipt, and cleared by the next pond grant (wish_pond_visit.c).
-static uint8 g_rung_in_flight;
+static SESSION_MARK uint8 g_rung_in_flight;
 
 // Which pond the player is standing in, or -1 outside both. A plain position read: it states
 // where the player is and nothing more, so it answers the same with the gate up or down.

@@ -29,6 +29,7 @@
 // No save byte and no WRAM of its own: the latch below lives for the two calls of one
 // branch in one frame, so a save state carries no trace of it.
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // The value link_item_bow carries with nothing in the slot. Above it the bow is owned at
 // some rung (hud.c writes 1/2 for the plain one and 3/4 once it has climbed to silver).
@@ -43,7 +44,7 @@
 // Set by the guard when IT was what refused, read by the message call that follows it in
 // the same branch, the same frame. False at every other moment, so a refusal the vendored
 // condition made on its own keeps the vendored line.
-static bool g_host_refused;
+static SESSION_MARK bool g_host_refused;
 
 // Would the five shots the fee buys be unfirable? Each reason answers to its own gate, and
 // either one alone is enough to refuse.

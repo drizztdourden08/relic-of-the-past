@@ -10,6 +10,7 @@
 // leaves. The host keeps those for everybody, so they are named here by their number in the area's own list.
 #include "game_hooks_internal.h"
 #include "shared_progress.h"
+#include "session_marks.h"
 #include "src/assets.h"
 #include "src/overworld.h"
 
@@ -37,7 +38,7 @@ enum {
 static const uint8 kNoOverlay[] = {0x72, 0x73, 0x74, 0x75, 0x76, 0x7a, 0x7c, 0x7d, 0x7e, 0x7f};
 
 static uint16 s_before[kCells];
-static int s_next = kCells;  // the first cell not looked at yet
+static SESSION_MARK int s_next = kCells;  // the first cell not looked at yet
 static uint16 s_area;
 
 uint16 SharedArea_Loaded(void) {

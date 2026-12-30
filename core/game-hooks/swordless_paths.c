@@ -16,6 +16,7 @@
 // answer is the one the vendored code already had.
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "session_marks.h"
 
 static bool SwordlessBit(uint32 bit) {
   return (enhanced_features4 & bit) != 0;
@@ -38,7 +39,7 @@ static bool SwordlessBit(uint32 bit) {
 // instead of something that repeats while the button is held.
 
 // The anchor an armed pull points the vendored sampler at, or -1 when nothing is armed.
-static int g_pull_anchor = -1;
+static SESSION_MARK int g_pull_anchor = -1;
 
 // player.c kGrabWallDirs: the direction that pulls AWAY from the wall being faced.
 static const uint8 kPullAwayDirs[4] = {4, 8, 1, 2};

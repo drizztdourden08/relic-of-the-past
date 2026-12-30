@@ -23,6 +23,7 @@
 #include "moved_entrances.h"
 #include "save_bytes.h"
 #include "minigames/seed_tables.h"
+#include "session_marks.h"
 #include "src/assets.h"
 #include "src/overworld.h"
 #include "src/variables.h"
@@ -36,8 +37,8 @@ enum {
 
 static uint8 g_place_of_door[kDoorSpots];
 static int g_pairs;
-static uint8 g_door_asked = kNoSpot;
-static uint16 g_room_left = kNoRoom;
+static SESSION_MARK uint8 g_door_asked = kNoSpot;
+static SESSION_MARK uint16 g_room_left = kNoRoom;
 
 static bool Armed(void) {
   return (enhanced_features4 & kSeedTables_Gate) != 0 && g_pairs > 0;
