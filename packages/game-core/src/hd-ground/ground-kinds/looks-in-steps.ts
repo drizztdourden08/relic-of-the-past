@@ -20,7 +20,7 @@ const looksInSteps = (tiles: AreaTiles, { pairs, parts, hasDry }: LooksWanted): 
       const row = ((word >> PALETTE_SHIFT) & PALETTE_ROW_MASK) * ROW_COLORS;
       inks.set(word, tileOf(word).pixels.map((pixel) => (pixel ? row + pixel : 0)));
     }
-    const facts = paletteFacts(palette, hasDry ?? hasDryLand(cells.flatMap((word) => inks.get(word) ?? [])));
+    const facts = paletteFacts(palette, hasDry ?? hasDryLand(cells.flatMap((word) => inks.get(word) ?? []), parts));
     return { facts, palette, pairs, parts };
   };
 
