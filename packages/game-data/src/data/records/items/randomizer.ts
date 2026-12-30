@@ -94,6 +94,53 @@ const RANDOMIZER_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-hud-flute',
     poolClass: 'progression',
   },
+  {
+    id: 'item-205',
+    origin: 'randomizer',
+    category: 'junk',
+    name: 'Bomb Trap',
+    spriteId: 'sprite-receipt-bomb-3',
+  },
+  {
+    id: 'item-206',
+    origin: 'randomizer',
+    category: 'junk',
+    name: 'Pain Trap',
+    spriteId: 'sprite-receipt-heart-refill',
+  },
+  {
+    id: 'item-207',
+    origin: 'randomizer',
+    category: 'junk',
+    name: 'Bunny Trap',
+  },
+  {
+    id: 'item-208',
+    origin: 'randomizer',
+    category: 'junk',
+    name: 'Dizzy Trap',
+  },
+  {
+    id: 'item-209',
+    origin: 'randomizer',
+    category: 'junk',
+    name: 'Thief Trap',
+    spriteId: 'sprite-receipt-rupee-20',
+  },
+  {
+    id: 'item-210',
+    origin: 'randomizer',
+    category: 'junk',
+    name: 'Magic Trap',
+    spriteId: 'sprite-drop-small-magic',
+  },
+  {
+    id: 'item-211',
+    origin: 'randomizer',
+    category: 'junk',
+    name: 'Empty Bag Trap',
+    spriteId: 'sprite-receipt-arrows',
+  },
 ];
 
 export { RANDOMIZER_ITEMS };

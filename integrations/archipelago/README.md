@@ -116,6 +116,8 @@ and the goal is the event `game.json` names as `goalEvent`.
 `classification` is what the pool calls the item under the default options. The world model's
 `classes` restates the class of every item one profile uses; an item a rule reads is at least
 `progression_skip_balancing`, because Archipelago only counts advancement items while it sweeps.
+The traps of a seed have the class `trap` there. They take the place of filler, and
+`fillerItem` never names one, so an item Archipelago adds by itself is not a trap.
 
 ### rules.json
 

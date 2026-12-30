@@ -20,8 +20,8 @@ import type { FillWorld, FillWorldOptions } from '../fill-world.type';
 const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
-    pondDemands, unlitEscapeExempt, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, minigames,
-    openStart, startGear, actTokens, pickBottle, pickWeapon, pickFiller,
+    pondDemands, unlitEscapeExempt, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, oneHit, traps,
+    minigames, openStart, startGear, actTokens, pickBottle, pickWeapon, pickFiller,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -37,8 +37,8 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const startItems = startDungeonItemsOf({ given: options.startItems, keyDropShuffle, lockedScope, dungeonItems, dungeonKeys, fourSwordPalace });
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
-    storyGates, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, minigames, dungeonKeys, startItems,
-    openStart, startGear,
+    storyGates, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, oneHit, traps, minigames,
+    dungeonKeys, startItems, openStart, startGear,
     ...(actTokens === undefined ? {} : { actTokens }),
     progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
     ...(pondDemands === undefined ? {} : { pondDemands }),

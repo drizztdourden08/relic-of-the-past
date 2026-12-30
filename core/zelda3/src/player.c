@@ -185,7 +185,7 @@ void Link_ControlHandler() {  // 87807f
         uint8 dmg = link_give_damage;
         link_give_damage = 0;
         // Cheat: apply extra armor reduction (stacks with normal armor)
-        dmg = GameHook_ApplyExtraArmor(dmg);
+        dmg = GameHook_OneHitDamage(GameHook_ApplyExtraArmor(dmg));
         if (dmg == 0) {
           link_auxiliary_state = 0;
           link_incapacitated_timer = 0;
@@ -1641,7 +1641,7 @@ void HandleLayerOfDestination() {  // 8794f1
 
 void DungeonPitDoDamage() {  // 879502
   submodule_index = 20;
-  link_health_current -= 8;
+  link_health_current -= GameHook_OneHitFall(8);
   if (link_health_current >= 0xa8)
     link_health_current = 0;
 }

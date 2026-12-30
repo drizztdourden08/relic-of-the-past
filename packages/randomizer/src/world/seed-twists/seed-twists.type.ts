@@ -8,6 +8,8 @@ import type { EnemyNumbers } from '../enemy-numbers';
 import type { SellerTermsView } from '../sellers';
 import type { SeedTellers } from '../tellers';
 import type { SeedThieves } from '../thieves';
+import type { OneHit } from '../one-hit';
+import type { SeedTraps } from '../traps';
 import type { UniversalKeys } from '../universal-keys';
 
 interface SeedTwists {
@@ -22,6 +24,8 @@ interface SeedTwists {
   tricks?: readonly LogicTrickId[];
   tellers?: SeedTellers;
   universalKeys?: UniversalKeys;
+  oneHit?: OneHit;
+  traps?: SeedTraps;
   enemyNumbers?: EnemyNumbers;
   drops?: SeedDrops;
   thieves?: SeedThieves;

@@ -11,6 +11,8 @@ import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
+import { oneHitOfSeed } from '../one-hit';
+import { trapsOfSeed } from '../traps';
 import { startOfGame } from '../start-of-game';
 import { tellersOfSeed } from '../tellers';
 import { tricksOf } from '../tricks';
@@ -37,6 +39,8 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     enemyNumbers: enemyNumbersOfSeed(seed, values),
     drops: dropsOfSeed(seed, values),
     thieves: thievesOfSeed(seed, values),
+    oneHit: oneHitOfSeed(seed, values),
+    traps: trapsOfSeed(seed, values),
   };
   return Object.fromEntries(Object.entries(twists).filter(isSet));
 };

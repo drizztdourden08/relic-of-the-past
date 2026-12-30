@@ -50,6 +50,7 @@ export {
   dungeonItemReceiveIdOf, isDungeonItemReceiveId,
 } from './dungeon-item-receive-id';
 export { BIG_SKELETON_KEY, KEY_RING_OF_DUNGEON, SKELETON_KEY, UNIVERSAL_KEY } from './key-bundles';
+export { TRAP_ITEMS, isTrapItem, trapReceiveIdOfRecord } from './traps';
 export { dungeonItemReceiveIdOfName, dungeonItemReceiveIdOfRecord } from './dungeon-item-target';
 export { registerRecord, replaceRecord, unregisterRecord } from './session-records';
 export {

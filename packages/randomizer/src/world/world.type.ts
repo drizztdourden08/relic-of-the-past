@@ -14,6 +14,8 @@ import type { ElsewhereDungeons } from './elsewhere';
 import type { SellerTermsView } from './sellers';
 import type { EnemyNumbers } from './enemy-numbers';
 import type { UniversalKeys } from './universal-keys';
+import type { OneHit } from './one-hit';
+import type { SeedTraps } from './traps';
 import type { StartGear } from './start-of-game';
 import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
@@ -74,6 +76,8 @@ interface WorldOptions {
   universalKeys?: UniversalKeys | undefined;
   enemyNumbers?: EnemyNumbers | undefined;
   elsewhere?: ElsewhereDungeons | undefined;
+  oneHit?: OneHit | undefined;
+  traps?: SeedTraps | undefined;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
   tricks?: readonly LogicTrickId[];

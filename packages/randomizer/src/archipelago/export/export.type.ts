@@ -5,7 +5,7 @@ import type { OptionValue } from '../../world/options.type';
 import type { FillWorld } from '../../world/fill/fill-world.type';
 import type { LocationKey } from '../../world/location-key';
 
-type ItemClass = 'progression' | 'progression_skip_balancing' | 'useful' | 'filler';
+type ItemClass = 'progression' | 'progression_skip_balancing' | 'useful' | 'filler' | 'trap';
 
 interface CapacityFamilyData {
   mode: string;
