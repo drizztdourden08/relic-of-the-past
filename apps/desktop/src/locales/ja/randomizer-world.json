@@ -876,7 +876,7 @@
   "block.traps.take": "なくなる量",
   "block.traps.take.help": "そのとき持っているハート、ルピー、魔力、バクダン、矢のうちの割合です。",
   "block.traps.look": "ワナの見た目",
-  "block.traps.look.help": "棚の上、地面、頭の上での見た目です。文章はいつも本当のことを伝えます。",
+  "block.traps.look.help": "棚の上と地面での見た目です。手に入れるとリンクが驚き、本当の姿をかかげます。",
   "block.traps.look.itself": "ワナらしくドクロ",
   "block.traps.look.good": "良いアイテムのように",
   "block.traps.look.mixed": "両方",

@@ -1,14 +1,14 @@
 /* @layer bridge-wasm @kind logic */
 import type { AtlasWay } from '@rotp/game-data/world-atlas';
 import { AREA_PREFIX, CAME_PREFIX, NEEDS_OF_THE_PLACE } from './atlas-moves.constants';
-import type { AtlasDoorMove, DoorPairs } from './atlas-moves.type';
+import type { AtlasDoorMove, PairOf } from './atlas-moves.type';
 
 const cameByDoor = (needs: AtlasWay['needs'], place: number, door: number): AtlasWay['needs'] =>
   needs?.map((need) => need.replace(`${CAME_PREFIX}${AREA_PREFIX}${place}`, `${CAME_PREFIX}${AREA_PREFIX}${door}`));
 
-const swappedWays = (doors: readonly AtlasDoorMove[], pairs: DoorPairs): ReadonlyMap<AtlasWay, AtlasWay | null> =>
+const swappedWays = (doors: readonly AtlasDoorMove[], pairOf: PairOf): ReadonlyMap<AtlasWay, AtlasWay | null> =>
   new Map(doors.flatMap(({ door, leadsTo }): (readonly [AtlasWay, AtlasWay | null])[] => {
-    const [own, behind] = [pairs.of(door), leadsTo ? pairs.of(leadsTo) : undefined];
+    const [own, behind] = [pairOf(door), leadsTo ? pairOf(leadsTo) : undefined];
     if (!own) return [];
     if (!leadsTo || !behind) return [[own.way, null]];
     const needs = [

@@ -876,7 +876,7 @@
   "block.traps.take": "Hur mycket som går förlorat",
   "block.traps.take.help": "Delen av de hjärtan, rupier, magi, bomber eller pilar du har just då.",
   "block.traps.look": "Hur en fälla ser ut",
-  "block.traps.look.help": "På en hylla, på marken och över ditt huvud. Texten säger alltid sanningen.",
+  "block.traps.look.help": "På en hylla och på marken. När du har den rycker Link till och håller upp vad den egentligen är.",
   "block.traps.look.itself": "Som en fälla: en dödskalle",
   "block.traps.look.good": "Som ett bra föremål",
   "block.traps.look.mixed": "Lite av varje",
