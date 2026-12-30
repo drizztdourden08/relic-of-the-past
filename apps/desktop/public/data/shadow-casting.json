@@ -9899,10 +9899,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
@@ -10208,10 +10208,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7ffffffffffffffffffffffe",
+        "3ffffffffffffffffffffffc",
+        "1ffffffffffffffffffffff8",
+        "0ffffffffffffffffffffff0"
       ],
       "lamps": [
         {
@@ -10459,10 +10459,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
@@ -10710,10 +10710,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
@@ -10979,10 +10979,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
@@ -11248,10 +11248,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
@@ -11477,10 +11477,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
@@ -11674,10 +11674,10 @@
         "ffffffffffffffff",
         "ffffffffffffffff",
         "ffffffffffffffff",
-        "ffffffffffffffff",
-        "ffffffffffffffff",
-        "ffffffffffffffff",
-        "ffffffffffffffff"
+        "7fffffffffffffff",
+        "3fffffffffffffff",
+        "1ffffffffffffffe",
+        "0ffffffffffffff8"
       ],
       "lamps": [],
       "parts": [
@@ -12356,10 +12356,10 @@
         "ffffffffff0000ffffffffff",
         "ffffffffff0000ffffffffff",
         "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff"
+        "7fffffffff0000ffffffffff",
+        "3fffffffff0000ffffffffff",
+        "1fffffffff0000fffffffffe",
+        "0fffffffff0000fffffffff8"
       ],
       "lamps": [],
       "parts": [
@@ -13249,10 +13249,10 @@
         "ffffffffff0000ffffffffff",
         "ffffffffff0000ffffffffff",
         "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff"
+        "7fffffffff0000ffffffffff",
+        "3fffffffff0000ffffffffff",
+        "1fffffffff0000fffffffffe",
+        "0fffffffff0000fffffffff8"
       ],
       "lamps": [],
       "parts": [
@@ -13743,10 +13743,10 @@
         "ffffffffff0000ffffffffff",
         "ffffffffff0000ffffffffff",
         "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff",
-        "ffffffffff0000ffffffffff"
+        "7fffffffff0000ffffffffff",
+        "3fffffffff0000ffffffffff",
+        "1fffffffff0000fffffffffe",
+        "0fffffffff0000fffffffff8"
       ],
       "lamps": [],
       "parts": [
@@ -23595,10 +23595,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
@@ -23864,10 +23864,10 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff",
-        "ffffffffffffffffffffffff"
+        "7fffffffffffffffffffffff",
+        "3fffffffffffffffffffffff",
+        "1ffffffffffffffffffffffe",
+        "0ffffffffffffffffffffff8"
       ],
       "lamps": [
         {
