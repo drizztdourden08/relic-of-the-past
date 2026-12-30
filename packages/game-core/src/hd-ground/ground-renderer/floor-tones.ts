@@ -5,7 +5,6 @@ import { fiveBit } from './five-bit';
 import { EARTH_MIXES, SAND_MIXES, TONES_PER_LAND } from './ground-renderer.constants';
 import type { FiveBitColor, FloorInk } from './ground-renderer.type';
 
-
 const floorTones = (palette: Uint16Array, { base, inks, isSand }: FloorLand): FiveBitColor[] => {
   const colors = inks.map((ink) => palette[ink] ?? 0).sort((one, other) => brightness(one) - brightness(other));
   const own: Record<FloorInk, FiveBitColor> = { ground: fiveBit.of(palette[base] ?? 0), low: fiveBit.of(colors[0] ?? 0), high: fiveBit.of(colors.at(-1) ?? 0), black: [0, 0, 0] };
