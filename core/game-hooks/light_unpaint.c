@@ -3,6 +3,7 @@
 #include "game_hooks_internal.h"
 #include "light_scene.h"
 #include "light_unpaint.h"
+#include "light_unpaint_map.h"
 
 enum {
   kTileWords = 16,
@@ -106,11 +107,13 @@ void LightUnpaint_Begin(Ppu *ppu) {
   const uint8 area = BYTE(overworld_area_index);
   s_is_new_area = area != s_area;
   s_area = area;
+  if (!player_is_indoors) LightUnpaintMap_Begin(ppu, area);
   if (!player_is_indoors) UnpaintAll(ppu, 0, kGroundTiles, ppu->bgLayer[1].tileAdr, kUnpaint_All & ~kUnpaint_Sprites);
   UnpaintAll(ppu, kGroundTiles, kSpriteTiles, ppu->objTileAdr2, kUnpaint_All & kUnpaint_Sprites);
 }
 
 void LightUnpaint_End(Ppu *ppu) {
+  LightUnpaintMap_End(ppu);
   if (s_hides_layer) ppu->screenEnabled[1] = s_kept_screens;
   s_hides_layer = false;
   while (s_undo_count > 0) {

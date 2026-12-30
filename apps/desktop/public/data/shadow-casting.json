@@ -29193,6 +29193,58 @@
           "gap": 22
         }
       ]
+    },
+    {
+      "id": "gate-passage",
+      "name": "Way through the open gate",
+      "cols": 8,
+      "rows": 3,
+      "tiles": [
+        "1wy61w9",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "2q2ykl",
+        "2q2ykl",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "1wy61w9",
+        "1wy61w9",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "2q2ykl"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": -40,
+          "width": 64,
+          "height": 64,
+          "shape": "flat",
+          "outline": "box",
+          "material": "solid",
+          "front": 0,
+          "rise": 6,
+          "flatTop": 0,
+          "lift": 0,
+          "gap": 22,
+          "above": 0
+        }
+      ]
     }
   ],
   "moods": [
@@ -30383,6 +30435,14 @@
     },
     "27": {
       "screenId": 27,
+      "doorways": [
+        {
+          "x": 60,
+          "y": 79,
+          "width": 8,
+          "height": 3
+        }
+      ],
       "bridges": [
         {
           "x": 56,
@@ -30428,6 +30488,8 @@
         {
           "level": null,
           "runs": [
+            [77, 60, 67],
+            [78, 60, 67],
             [0, 22, 23],
             [0, 25, 26],
             [0, 51, 52],
