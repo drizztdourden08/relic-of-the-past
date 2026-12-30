@@ -57,6 +57,8 @@ typedef struct OwnPlayer {
 bool OtherPlayers_IsOpen(void);
 OwnPlayer OtherPlayers_Own(void);
 void OtherPlayers_Clear(void);
+// While on, a drawing of the player is no frame of the game: a menu asks for a picture of him (hero_pose.c).
+void OtherPlayers_Rest(bool on);
 
 void Pose_Pack(const PlayerPose *pose, uint8 *out);
 // Reads a packed block and checks every field. False, with |pose| unset, for a block that fails.

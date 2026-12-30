@@ -26,7 +26,7 @@ const openFirst = async (input: OpenLobbyInput, [parts, ...others]: readonly [Op
 
 const openRaceLobby = async (input: OpenLobbyInput): Promise<RaceOpenResult> => {
   const { facts } = sharedRaceOf(input.race).setup;
-  if (input.hosted !== null) return openWith(input, { facts, ...await hostedSetupOf(input.hosted) });
+  if (input.hosted !== null) return openWith(input, { facts, ...hostedSetupOf(input.hosted) });
   return openFirst(input, [
     { facts, options: changedOptions(input.race.options) },
     { facts, options: [] },

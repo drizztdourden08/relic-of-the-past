@@ -86,6 +86,9 @@ const ACTION_TABLE: HudActionTable = {
       by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
     },
   },
+  'show-map': {
+    label: { key: 'hud:schema.action.show-map' }, note: { key: 'hud:schema.action.show-map.note' }, fields: {},
+  },
   'step-floor': {
     label: { key: 'hud:schema.action.step-floor' },
     fields: {
