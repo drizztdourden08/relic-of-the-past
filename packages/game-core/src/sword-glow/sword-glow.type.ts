@@ -46,6 +46,7 @@ interface BladeWish {
   level: number;
   isSpinning: boolean;
   isCalm: boolean;
+  isRaised: boolean;
 }
 
 export type { Blade, BladeLook, BladeNow, BladePatch, BladeWish, Point, Spark, Tone };

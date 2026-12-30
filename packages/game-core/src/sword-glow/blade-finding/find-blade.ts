@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
-import { BODY_UP, EDGE_ENTRY, LINK_CAST, SHINE_ENTRY, SPRITE_LAYER, TIP_PIXELS } from '../sword-glow.constants';
+import { BODY_UP, EDGE_ENTRY, GIFT_CAST, LINK_CAST, SHINE_ENTRY, SPRITE_LAYER, TIP_PIXELS } from '../sword-glow.constants';
 import type { Blade, Point } from '../sword-glow.type';
 import type { BladeColors } from './find-blade.type';
 import { toneOf } from './tone-of';
@@ -22,11 +22,15 @@ const pixelsOf = ({ mask, casts }: CoreLightFrame, entries: Uint8Array, owner: n
   return pixels;
 };
 
-const findBlade = (core: CoreLightFrame, { entries, palette }: BladeColors): Blade | null => {
-  const owner = core.casts.findIndex(({ kind }) => kind === LINK_CAST) + 1, cast = core.casts[owner - 1];
+const ownersOf = ({ casts }: CoreLightFrame, isRaised: boolean): number[] =>
+  casts.flatMap(({ kind }, at) => (kind === LINK_CAST || (isRaised && kind === GIFT_CAST) ? [at + 1] : []));
+
+const findBlade = (core: CoreLightFrame, { entries, palette }: BladeColors, isRaised: boolean): Blade | null => {
+  const cast = core.casts.find(({ kind }) => kind === LINK_CAST);
   if (!cast || entries.length < core.mask.width * core.mask.height * 2) return null;
-  const pixels = pixelsOf(core, entries, owner);
-  if (pixels.length < TIP_PIXELS) return null;
+  const found = ownersOf(core, isRaised).map((owner) => ({ owner, pixels: pixelsOf(core, entries, owner) })).find(({ pixels }) => pixels.length >= TIP_PIXELS);
+  if (!found) return null;
+  const { owner, pixels } = found;
   const body: Point = [(cast.ovalLeft + cast.ovalRight + 1) / 2, (cast.ground >= 0 ? cast.ground : cast.bottom) - BODY_UP];
   const away = ([x, y]: Point): number => Math.hypot(x - body[0], y - body[1]);
   const sorted = [...pixels].sort((one, other) => away(one) - away(other));

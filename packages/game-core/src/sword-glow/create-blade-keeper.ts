@@ -12,8 +12,8 @@ const darkness = ({ core: { room }, night }: BladeFrame): number => {
   return PALE_LIGHT.day + (1 - PALE_LIGHT.day) * night;
 };
 
-const bladeOf = ({ core, colors, wish: { level } }: BladeFrame): Blade | null =>
-  (isGlowingSword(level) && core.isFresh && colors ? findBlade(core, colors) : null);
+const bladeOf = ({ core, colors, wish: { level, isRaised } }: BladeFrame): Blade | null =>
+  (isGlowingSword(level) && core.isFresh && colors ? findBlade(core, colors, isRaised) : null);
 
 const createBladeKeeper = (): { follow: (frame: BladeFrame) => BladeNow | null; clear: () => void } => {
   const sparks = createSparks();
