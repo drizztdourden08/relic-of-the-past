@@ -2,7 +2,7 @@
 import { getCheck } from '@rotp/game-data';
 import type { CheckId } from '@rotp/game-data';
 import { normalPlacement } from '@rotp/navigation';
-import { completedLocationKeys, locationKeyOfCheck } from '@rotp/randomizer';
+import { checkLocationsOf, completedLocationKeys, locationKeyOfCheck } from '@rotp/randomizer';
 import type { TrackerSlice } from '@rotp/stream-views';
 import { activeRace } from '@app/game/race/active-race';
 import { firedLocations, getSessionState } from '@app/game/randomizer-client';
@@ -18,7 +18,7 @@ import { trackerAreas } from './tracker-areas';
 const isOpen = (widget: string): boolean => activeRace()?.widgets.includes(widget) !== false;
 
 const readStreamTracker = (): TrackerSlice => {
-  const locations = Object.keys((getSessionState().placement ?? normalPlacement()).locations);
+  const locations = checkLocationsOf(getSessionState().placement ?? normalPlacement());
   const checks = [...getCompletedChecks()].filter((id) => rotpKindOf(id) === 'item');
   const byId = new Map<string, CheckId>(checks.map((id) => [id, id]));
   const listed = new Set(locations);

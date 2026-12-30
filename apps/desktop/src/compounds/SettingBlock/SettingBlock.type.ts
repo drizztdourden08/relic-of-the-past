@@ -22,7 +22,7 @@ interface FieldControlProps {
   onChange?: (value: FieldValue) => void;
 }
 
-interface PlaceFieldsProps {
+interface BlockPartProps {
   block: SettingBlock;
   setting: BlockSetting;
   onChange?: (next: BlockSetting) => void;
@@ -40,4 +40,4 @@ interface TickListProps {
   onChange?: (ticked: readonly string[]) => void;
 }
 
-export type { FieldControlProps, FieldListProps, PlaceFieldsProps, PlacePickerProps, SettingBlockProps, TickListProps };
+export type { BlockPartProps, FieldControlProps, FieldListProps, PlacePickerProps, SettingBlockProps, TickListProps };

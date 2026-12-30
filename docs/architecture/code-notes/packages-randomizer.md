@@ -755,7 +755,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 ## packages/randomizer/src/client/scope-lock.ts
 
 - Which planned locations the session treats as locked vanilla, and the vanilla item a capability-locked location must still hold (now capability-vanilla-item.ts).
-- Lock sources: an option toggled off locks its whole scope table (key drops, npc gifts, world items); with a toggle on, the capability probe's undeliverable remainder stays locked so generation and the session always name the same locations; the boss-prize slots are locked whenever the placement was generated without the prize shuffle (packages/game-data/src/data/records/items/prizes.ts).
+- Lock sources: an option toggled off locks its whole scope table (key drops, npc gifts, world items); the checks in `keptLocations` stay locked one by one; with a toggle on, the capability probe's undeliverable remainder stays locked so generation and the session always name the same locations; the boss-prize slots are locked whenever the placement was generated without the prize shuffle (packages/game-data/src/data/records/items/prizes.ts).
 - A slot sold as a pond prize is exempt from the npc and world scopes.
 - The pond's own table is checked before the npc remainder, because it names the item she produces. The fairy slots carry their vanilla item in the capacity table; the bat is an npc-scope row.
 - ScopeFlags fields that are absent mean the online flags: nothing capability-locked, nothing capacity-locked, no pond lock, no rung locations, no exemptions.
@@ -1472,7 +1472,7 @@ Per region: in `region-167` the three pots come before the boss and its prize. I
 
 ## packages/randomizer/src/world/fill/place-prizes.ts
 
-With the prize option on, the reference's own model: the ten reward items over the ten reward slots, uniformly (its pre-fill runs with an everything-collected state, which degenerates to exactly this), with the reward slots kept reward-only by the item rule (Rules.py 204 to 211). A placement that leaves something unreachable is caught by the sweep and retried on a derived seed. With it off, each dungeon's vanilla prize sits on its own slot.
+Places what `prizePlanOf` settled. `fixed` prizes go straight to their slot. Each group is shuffled over its own slots. With everything mixed there is one group of ten, which is the reference's own model: the ten reward items over the ten reward slots, uniformly, with the slots kept reward-only by the item rule (Rules.py 204 to 211). A placement that leaves something unreachable is caught by the sweep and retried on a derived seed.
 
 ## packages/randomizer/src/world/fill/placement-stats.ts
 
@@ -1511,6 +1511,21 @@ Standard-mode structural checks on a finished placement. The reference guarantee
 ## packages/randomizer/src/world/final-fight.constants.ts
 
 What the final fight asks of the bow, read off the core. The evidence, all in the vendored core (read only, never edited here): in `sprite_main.c`, the boss sprite's state 16, after the fourth ceiling fall the last phase opens with `sprite_health[k] = 96`. In the boss sprite's invincibility helper, a blade hit that lands while the hit timer reads 26 stuns the boss for 127 frames and switches its sprite type from 0xD6 to 0xD7 (`sprite_type[k] = 215`); state 19 switches it back. In `ancilla.c` `Ancilla_CheckDamageToSprite_aggressive`, an arrow (damage class 6) fired from the silver bow (`link_item_bow >= 3`) is promoted to class 9, and a class-9 hit on type 0xD7 starts the 32-frame recoil. The enemy damage table the ROM ships (asset `kEnemyDamageData` at 0x83e800, one nibble per damage class, unpacked by `DecompressEnemyDamageSubclasses`) gives type 0xD7 bucket 2 for class 9 and bucket 0 for every other class, and type 0xD6 bucket 0 for both arrow classes, so only a silver shot on the stunned form scores at all. In `sprite.c`, `kEnemyDamages[9 * 8 + 2] = 24` per such hit, and `Sprite_GiveDamage` ends the sprite the moment health minus damage reaches zero. 96 / 24 = 4 exactly: four silver shots, each landed on a fresh stun, and nothing can be farmed between them. Every reading that depends on the count (the final fight's rule, the retro wallet floor, the arrow capacity floor) takes it from here. `final-fight` re-exports these under the path the app imports.
+
+## packages/randomizer/src/world/check-scopes/
+
+- Three setting blocks built by `checkScopeOf`: people and gifts, items lying in the world, key drops. The first switch of each block keeps the key the option had as a plain switch (`include_npc_checks`, `include_world_items`, `key_drop_shuffle`), so a stored setting keeps its meaning.
+- With the switch on, each group says which of its checks take part: all of them, a share the seed picks, the ones ticked in `own`, or none.
+- `keptChecksOfSeed` returns the checks that stay original. Each group draws from its own stream, so the main stream of a seed does not move.
+- A kept check is locked to its own item in the world, exactly as when the whole switch is off. The rules keep their shape, and Archipelago gets it as a locked location.
+- `placement.stats.keptLocations` holds the kept checks that are really locked. A pond or a minigame that gives a check another use wins. The field is absent when nothing is kept.
+
+## packages/randomizer/src/world/dungeon-prizes/
+
+- The prizes of the ten dungeons. `prizePlanOf` turns the setting into fixed prizes and groups to shuffle; with every dungeon by seed there is one group, the same draw as before.
+- `alike` shuffles pendants and crystals apart. It falls back to one group when the chosen prizes leave no even split, and the form says so.
+- A prize chosen twice stays in the first dungeon. The second one gets another from the seed.
+- The world model for Archipelago carries `fixed` and `groups`, and `dungeon_fill.py` places them the same way.
 
 ## packages/randomizer/src/world/flute-dig-spot/
 

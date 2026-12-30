@@ -33,6 +33,7 @@ interface FillWorldOptions {
   keyDropShuffle: boolean;
   includeNpcChecks?: boolean;
   includeWorldItems?: boolean;
+  keptLocations?: ReadonlySet<LocationKey>;
   deliverableNpcLocations?: ReadonlySet<LocationKey>;
   deliverableWorldLocations?: ReadonlySet<LocationKey>;
   capacity?: CapacityProfile;
@@ -98,6 +99,8 @@ interface FillWorld {
   pondLocations: readonly LocationKey[];
   pool: ItemPool;
   lockedVanilla: ReadonlyMap<LocationKey, ItemKey>;
+  lockedDrops: ReadonlySet<LocationKey>;
+  keptLocations: ReadonlySet<LocationKey>;
   locationDungeon: ReadonlyMap<LocationKey, string>;
   itemDungeon: ReadonlyMap<ItemKey, string>;
 }

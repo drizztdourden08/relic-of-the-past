@@ -25,6 +25,7 @@ interface PlacementStats {
   includeNpcChecks: boolean;
   includeWorldItems: boolean;
   shufflePrizes: boolean;
+  keptLocations?: readonly LocationKey[];
   npcDeliverableCount: number;
   worldDeliverableCount: number;
   capacityDeliverableCount: number;

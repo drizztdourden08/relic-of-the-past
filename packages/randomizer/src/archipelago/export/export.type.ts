@@ -4,6 +4,7 @@ import type { SeedValue } from '../../world/world.type';
 import type { OptionValue } from '../../world/options.type';
 import type { FillWorld } from '../../world/fill/fill-world.type';
 import type { LocationKey } from '../../world/location-key';
+import type { PrizePlan } from '../../world/dungeon-prizes';
 
 type ItemClass = 'progression' | 'progression_skip_balancing' | 'useful' | 'filler';
 
@@ -37,7 +38,7 @@ interface WorldModel {
   options: Record<string, OptionValue>;
   present: string[];
   locked: Record<string, string>;
-  prizes: { shuffle: boolean; vanilla: Record<string, string>; items: string[] };
+  prizes: { vanilla: Record<string, string>; items: string[]; fixed: Record<string, string>; groups: PrizePlan['groups'] };
   pool: Record<string, number>;
   dungeonItems: { item: string; dungeon: string | null; rank: number }[];
   locationDungeon: Record<string, string>;
@@ -56,7 +57,7 @@ interface WorldModel {
 interface WorldModelInput {
   fillWorld: FillWorld;
   options: Record<string, OptionValue>;
-  shufflePrizes: boolean;
+  prizes: PrizePlan;
 }
 
 type ItemHalf = Pick<WorldModel, 'pool' | 'dungeonItems' | 'classes' | 'forbidden' | 'localItems' | 'nonLocalItems' | 'fillerItem'>;

@@ -41,6 +41,7 @@ type AlwaysAllowRule = (state: CollectionState, item: ItemKey) => boolean;
 
 interface WorldOptions {
   keyDropShuffle: boolean;
+  lockedDrops?: ReadonlySet<LocationKey>;
   includeNpcChecks?: boolean;
   includeWorldItems?: boolean;
   capacity?: CapacityProfile;

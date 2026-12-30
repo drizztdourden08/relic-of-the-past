@@ -1,7 +1,10 @@
 /* @layer shared-game @kind constants */
 import type { DigTileRow } from './flute-dig-spot.type';
 
-const FLUTE_DIG_SPOT_KEY = 'flute_dig_spot';
+const MIDDLE_ROW_FROM = 14;
+const SOUTH_FROM = 21;
+const MIDDLE_COLUMN_FROM = 12;
+const EAST_FROM = 20;
 
 const DIG_TILE_ROWS: readonly DigTileRow[] = [
   { row: 5, runs: [[14, 15]] },
@@ -32,4 +35,4 @@ const DIG_TILE_ROWS: readonly DigTileRow[] = [
 const MAP_ROW_BYTES = 128;
 const MAP_TILE_BYTES = 2;
 
-export { DIG_TILE_ROWS, FLUTE_DIG_SPOT_KEY, MAP_ROW_BYTES, MAP_TILE_BYTES };
+export { DIG_TILE_ROWS, EAST_FROM, MAP_ROW_BYTES, MAP_TILE_BYTES, MIDDLE_COLUMN_FROM, MIDDLE_ROW_FROM, SOUTH_FROM };

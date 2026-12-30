@@ -19,5 +19,5 @@ export type { BuiltInPreset } from '../../world/option-presets';
 export { trickNamesLine, tricksOf } from '../../world/tricks';
 export type { LogicTrickId } from '../../world/tricks';
 export { SETTING_BLOCKS, SETTING_BLOCK_KEYS } from '../../world/setting-blocks';
-export { SHARED_PLACE, balancedShares, fieldValueIs, isSameSetting, settingKeysOf, settingOfPlace, settingOfPreset, settingOfValues, valuesOfSetting } from '../../world/setting-pattern';
+export { SHARED_PLACE, balancedShares, fieldValueIs, isLedOff, isSameSetting, settingKeysOf, settingOfPlace, settingOfPreset, settingOfValues, valuesOfSetting } from '../../world/setting-pattern';
 export type { BlockSetting, FieldValue, FieldValues, NumberField, RangeField, SettingBlock, SettingField, SettingFields } from '../../world/setting-pattern';

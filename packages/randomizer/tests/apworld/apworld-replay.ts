@@ -89,7 +89,7 @@ const reversePlayerYaml = (
   const locked = Object.fromEntries(Object.entries(placement.locations).filter(([location]) => !skip.has(location)));
   const prizes = Object.fromEntries(Object.keys(model.prizes.vanilla).map((slot) => [slot, placement.locations[slot as LocationKey]]));
   const world = {
-    ...model, locked, dungeonItems: [], pool: {}, prizes: { ...model.prizes, shuffle: false, vanilla: prizes },
+    ...model, locked, dungeonItems: [], pool: {}, prizes: { ...model.prizes, fixed: prizes, groups: [] },
   };
   return rotpPlayerFileOf({ slotName: 'Oracle', options: snapshot, seedText: seed, preRolled: { ...preRolled, world } }).yaml;
 };

@@ -46,6 +46,7 @@ const scopeFlagsOfStats = (stats: PlacementStats): ScopeFlags => {
     includeNpcChecks: stats.includeNpcChecks,
     includeWorldItems,
     shufflePrizes: stats.shufflePrizes,
+    ...(stats.keptLocations === undefined ? {} : { keptLocations: new Set(stats.keptLocations) }),
     ...(stats.includeNpcChecks ? { npcLockedLocations: undeliverableNpcLocations() } : {}),
     ...(includeWorldItems ? { worldLockedLocations: undeliverableWorldLocations() } : {}),
     capacityLockedLocations,

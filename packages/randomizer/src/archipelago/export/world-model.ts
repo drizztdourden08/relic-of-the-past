@@ -37,7 +37,7 @@ const specializedTrees = (fillWorld: FillWorld): RuleNode[] => {
 };
 
 const worldModelOf = (input: WorldModelInput): WorldModel => {
-  const { fillWorld, options, shufflePrizes } = input;
+  const { fillWorld, options, prizes } = input;
   const { world, pool } = fillWorld;
   const locked = lockedOf(fillWorld);
   const primitives = primitiveDataOf(world);
@@ -56,7 +56,9 @@ const worldModelOf = (input: WorldModelInput): WorldModel => {
     present: [...world.locationsByKey.keys()].filter((key) => !isStartSpot(key)),
     startGear: [...(world.options.startGear?.items ?? [])],
     locked,
-    prizes: { shuffle: shufflePrizes, vanilla: Object.fromEntries(VANILLA_PRIZES), items: [...pool.prizes] },
+    prizes: {
+      vanilla: Object.fromEntries(VANILLA_PRIZES), items: [...pool.prizes], fixed: Object.fromEntries(prizes.fixed), groups: prizes.groups,
+    },
     ...items,
     locationDungeon: Object.fromEntries(fillWorld.locationDungeon),
     readings: ruleOptionsOfWorld(world),

@@ -32,7 +32,7 @@ export { UNCLE_ARSENAL_CANDIDATES, UNCLE_BOMB_CANDIDATE, UNCLE_BOW_CANDIDATES, U
 export { uncleWeaponCandidates } from '../../world/pool/uncle-weapon';
 export { REGION } from '../../world/region-ids.constants';
 export * from '../../world/rules';
-export { CAPACITY_UPGRADE_LOCATIONS, KEY_DROP_LOCATIONS, NPC_SCOPE_LOCATIONS, PRIZE_LOCATIONS, VANILLA_PRIZES, WORLD_ITEM_SCOPE_LOCATIONS } from '../../world/scope-tables';
+export { CAPACITY_UPGRADE_LOCATIONS, KEY_DROP_LOCATIONS, NPC_SCOPE_LOCATIONS, PRIZE_LOCATIONS, VANILLA_PRIZES, WORLD_ITEM_SCOPE_LOCATIONS, lockedDropsOf } from '../../world/scope-tables';
 export { isSeedLocation } from '../../world/seed-locations';
 export { bunnyImpassableRegionIds, crossingsByRegion, regionRecords } from '../../world/world-from-records';
 export type { Rule, World } from '../../world/world.type';

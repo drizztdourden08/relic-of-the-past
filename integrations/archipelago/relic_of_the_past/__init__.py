@@ -78,8 +78,7 @@ class RotpWorld(World):
 
     def get_pre_fill_items(self) -> list:
         """The prizes and dungeon items, so every other world's all-state counts them before they are placed."""
-        prizes = self.model["prizes"]
-        keys = prizes["items"] if prizes["shuffle"] else list(prizes["vanilla"].values())
+        keys = self.model["prizes"]["items"]
         return [self.create_item_by_key(key) for key in [*keys, *(entry["item"] for entry in self.model["dungeonItems"])]]
 
     def pre_fill(self) -> None:

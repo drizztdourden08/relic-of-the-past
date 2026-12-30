@@ -19,6 +19,7 @@ const worldFromPlacement = (
     keyDropShuffle: stats.keyDropShuffle,
     includeNpcChecks: stats.includeNpcChecks,
     includeWorldItems: stats.includeWorldItems,
+    keptLocations: new Set(stats.keptLocations),
     capacity: stats.capacity,
     capacityProgressive: stats.capacityProgressive,
     capacityBonus: stats.capacityBonus,
