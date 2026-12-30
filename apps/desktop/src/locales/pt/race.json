@@ -101,5 +101,5 @@
   "check.clock-behind": "Jogou-se mais do que o relógio permite, ou o relógio foi atrasado.",
   "allow.path": "O caminho até um check",
   "allow.path.description": "Um clique no rastreador desenha no jogo o caminho até um check.",
-  "proof.uncertain": "Não é certo. O jogo recebeu uma chamada que a verificação não conhece: {call}."
+  "proof.uncertain": "Não é certo. Chamada desconhecida: {call}"
 }
