@@ -1477,6 +1477,7 @@ out:
 }
 
 static bool WorldMap_CalculateOamCoordinates(Point16U *pt) {  // 8ac39f
+  GameHook_MapMarkSpot(&link_x_coord_spexit, &link_y_coord_spexit);
   if (overworld_map_flags == 0) {
     int j = -(link_y_coord_spexit >> 4) + M7Y_copy + (link_y_coord_spexit >> 3 & 1) - 0xc0;
     uint8 t0 = kOverworldMap_tab1[j];
