@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { loadConfig } from './config.mjs';
-import { log, warn, fail, run, capture, captureOrNull, sleep } from './run.mjs';
+import { log, warn, fail, readArgs, run, capture, captureOrNull, sleep } from './run.mjs';
 
 const sdk = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || '';
 const ext = process.platform === 'win32' ? '.exe' : '';
@@ -13,26 +13,45 @@ const emulatorBin = tool('emulator', 'emulator');
 const APP_ID = 'com.relicofthepast.app';
 const DEBUG_APP_ID = `${APP_ID}.debug`;
 
-const onlineDevices = () =>
+const HELP = `Builds the Android app, installs it and starts it. Without a name it uses an emulator only.
+  pnpm push:android                    build, install and launch on the emulator
+  pnpm push:android --apk <path>       install a prebuilt APK
+  pnpm push:android --device <serial>  use this device; the only way to reach a real one
+  pnpm push:android --list             list the devices, touch none of them
+  pnpm emulator:start                  boot the emulator
+  pnpm push:android --help             this text, nothing else happens`;
+
+const OPTIONS = {
+  apk: { type: 'string' },
+  device: { type: 'string' },
+  'emulator-only': { type: 'boolean' },
+  list: { type: 'boolean' },
+};
+
+const isEmulator = (serial) => serial.startsWith('emulator-');
+
+const onlineSerials = () =>
   capture(adb, ['devices'])
     .split('\n')
     .slice(1)
-    .filter((line) => line.trim().endsWith('\tdevice'));
+    .filter((line) => line.trim().endsWith('\tdevice'))
+    .map((line) => line.split('\t')[0]);
 
-const deviceSerial = () => {
-  const online = onlineDevices().map((line) => line.split(/\s+/)[0]);
-  const preferred = process.env.ANDROID_SERIAL;
-  if (preferred && online.includes(preferred)) return preferred;
-  return online[0] ?? null;
+const listDevices = () => {
+  const serials = onlineSerials();
+  if (serials.length === 0) log('No device is online.');
+  for (const serial of serials) log(`${serial}  ${isEmulator(serial) ? 'emulator' : 'real device, only with --device'}`);
 };
 
-const waitForBoot = () => {
-  run(adb, ['wait-for-device']);
+const isBooted = (serial) => captureOrNull(adb, ['-s', serial, 'shell', 'getprop', 'sys.boot_completed']) === '1';
+
+const waitForEmulator = () => {
   for (let i = 0; i < 180; i += 1) {
-    if (captureOrNull(adb, ['shell', 'getprop', 'sys.boot_completed']) === '1') return;
+    const booted = onlineSerials().find((serial) => isEmulator(serial) && isBooted(serial));
+    if (booted) return booted;
     sleep(1000);
   }
-  fail('Emulator did not finish booting within 3 minutes.');
+  return fail('Emulator did not finish booting within 3 minutes.');
 };
 
 const bootEmulator = (avd) => {
@@ -43,7 +62,26 @@ const bootEmulator = (avd) => {
     windowsHide: true,
   });
   child.unref();
-  waitForBoot();
+  return waitForEmulator();
+};
+
+const chosenEmulator = (avd) => {
+  const emulators = onlineSerials().filter(isEmulator);
+  const wanted = process.env.ANDROID_SERIAL;
+  if (wanted && emulators.includes(wanted)) return wanted;
+  if (emulators.length > 1) return fail(`Several emulators are online (${emulators.join(', ')}). Name one with --device.`);
+  if (emulators.length === 1) return emulators[0];
+  try {
+    return bootEmulator(avd);
+  } catch {
+    return fail(`Couldn't boot AVD "${avd}". Create it, or name a device with --device.`);
+  }
+};
+
+const targetOf = (device, avd) => {
+  if (!device) return chosenEmulator(avd);
+  if (!onlineSerials().includes(device)) return fail(`Device ${device} is not online. --list shows the ones that are.`);
+  return device;
 };
 
 const pushRoms = (serial) => {
@@ -85,11 +123,8 @@ const deployCapacitor = (serial) => {
 };
 
 const main = () => {
-  const config = loadConfig();
-  const args = process.argv.slice(2);
-  const emulatorOnly = args.includes('--emulator-only');
-  const apkIndex = args.indexOf('--apk');
-  const apkPath = apkIndex >= 0 ? args[apkIndex + 1] : null;
+  const { apk, device, 'emulator-only': emulatorOnly, list } = readArgs(OPTIONS, HELP);
+  if (apk && !existsSync(apk)) fail(`APK not found: ${apk}`);
 
   try {
     capture(adb, ['version']);
@@ -97,25 +132,15 @@ const main = () => {
     fail('adb not found. Install the Android SDK and set ANDROID_HOME. See docs/contributing/testing-linux-and-android.md.');
   }
 
-  if (onlineDevices().length === 0) {
-    try {
-      bootEmulator(config.avdName);
-    } catch {
-      fail(`Couldn't boot AVD "${config.avdName}". Create it or plug in a device with USB debugging.`);
-    }
-  }
-  log('Android device online.');
+  if (list) return listDevices();
+  const serial = targetOf(device, loadConfig().avdName);
+  log(`Android device online: ${serial}.`);
 
-  if (emulatorOnly) return;
-  const serial = deviceSerial();
+  if (emulatorOnly) return undefined;
   pushRoms(serial);
-  if (apkPath) {
-    if (!existsSync(apkPath)) fail(`APK not found: ${apkPath}`);
-    run(adb, ['-s', serial, 'install', '-r', apkPath]);
-    log('APK installed.');
-    return;
-  }
-  deployCapacitor(serial);
+  if (!apk) return deployCapacitor(serial);
+  run(adb, ['-s', serial, 'install', '-r', apk]);
+  return log('APK installed.');
 };
 
 main();
