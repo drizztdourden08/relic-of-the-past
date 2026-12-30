@@ -1,6 +1,9 @@
 /* @layer bridge-wasm @kind types */
 import type { AreaTiles } from '../area-tiles';
 import type { FrameMask } from '../renderer';
+import type { HEADER } from './core-frame.constants';
+
+type HeaderReader = (name: keyof typeof HEADER) => number;
 
 interface CoreCast {
   kind: number;
@@ -12,6 +15,15 @@ interface CoreCast {
   top: number;
   bottom: number;
   ground: number;
+}
+
+interface CoreRoom {
+  index: number;
+  isDark: boolean;
+  hasCone: boolean;
+  hasTorches: boolean;
+  facing: number;
+  tiles: () => AreaTiles;
 }
 
 interface CoreLightFrame {
@@ -26,6 +38,7 @@ interface CoreLightFrame {
   mainModule: number;
   submodule: number;
   area: number;
+  room: CoreRoom | null;
 }
 
-export type { CoreCast, CoreLightFrame };
+export type { CoreCast, CoreLightFrame, CoreRoom, HeaderReader };

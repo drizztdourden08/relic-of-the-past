@@ -1,0 +1,48 @@
+/* @layer bridge-wasm @kind types */
+import type { LightKind, ShadowCastingProject } from '../../shadow-casting-types';
+import type { CoreLightFrame } from '../core-frame';
+import type { FrameLight, SpriteGlow } from '../renderer';
+
+interface MovingLight {
+  id: string;
+  kind: string;
+  x: number;
+  y: number;
+  lift: number;
+  way: readonly [x: number, y: number] | null;
+  share: number;
+  carrier: number;
+}
+
+interface LightSourceFrame {
+  core: CoreLightFrame;
+  project: ShadowCastingProject;
+  time: number;
+}
+
+interface FoundLights {
+  lights: readonly MovingLight[];
+  glows: readonly SpriteGlow[];
+}
+
+interface LightSource {
+  kinds: () => readonly LightKind[];
+  find: (frame: LightSourceFrame) => FoundLights;
+}
+
+interface KeptLight {
+  light: MovingLight;
+  fade: number;
+}
+
+interface MixedLights {
+  lights: readonly FrameLight[];
+  glows: readonly SpriteGlow[];
+}
+
+interface LightMixer {
+  mix: (frame: LightSourceFrame) => MixedLights;
+  clear: () => void;
+}
+
+export type { FoundLights, KeptLight, LightMixer, LightSource, LightSourceFrame, MixedLights, MovingLight };

@@ -1,0 +1,23 @@
+/* @layer bridge-wasm @kind logic */
+import type { LightScene } from '../height-scene';
+import { colorOf } from './color-of';
+import { LAMP_LIMIT } from './renderer.constants';
+import type { FrameLight, PlacedLight, ShownPlace } from './renderer.type';
+
+const groundAt = ({ plan, width, height }: LightScene, x: number, y: number): number => {
+  const col = Math.min(width - 1, Math.max(0, Math.round(x))), row = Math.min(height - 1, Math.max(0, Math.round(y)));
+  return plan[(row * width + col) * 2] ?? 0;
+};
+
+const placeLights = ({ scene, place }: ShownPlace, moving: readonly FrameLight[]): PlacedLight[] => [
+  ...moving.map((light): PlacedLight => {
+    const x = light.x + place.left, y = light.y + place.top;
+    return { ...light, x, y, height: groundAt(scene, x, y) + light.height, isFixed: false };
+  }),
+  ...scene.lamps.slice(0, LAMP_LIMIT).map(({ x, y, height, radius, strength, color }): PlacedLight => {
+    const [red = 0, green = 0, blue = 0] = colorOf(color, strength);
+    return { x, y, height, reach: radius, color: [red, green, blue], way: [0, 0], lean: 0, castsShadows: true, carrier: 0, isFixed: true };
+  }),
+];
+
+export { placeLights };

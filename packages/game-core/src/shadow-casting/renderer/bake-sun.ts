@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../gl-passes';
 import { LIGHT_SCALE } from './renderer.constants';
-import type { Renderer, SceneSlot, SunLight } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
+import type { SceneSlot, SunLight } from './renderer.type';
 
 const bakeSun = ({ gl, passes, quality }: Renderer, slot: SceneSlot, sun: SunLight): void => {
   const { scene, textures, layers, baked } = slot;

@@ -8,6 +8,7 @@ const EMPTY_SHADOW_PROJECT: ShadowCastingProject = {
   objects: [],
   moods: [],
   rules: [],
+  lights: [],
   screens: {},
 };
 

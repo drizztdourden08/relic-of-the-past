@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightScene } from '../height-scene';
-import type { Renderer, SceneSlot } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
+import type { SceneSlot } from './renderer.type';
 import { uploadScene } from './upload-scene';
 
 const setScenes = (renderer: Renderer, scenes: readonly LightScene[]): void => {

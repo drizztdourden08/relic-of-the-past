@@ -1,20 +1,18 @@
 /* @layer bridge-wasm @kind logic */
 import { createTexture } from '../../webgl/gl-helpers';
+import { openDoors } from '../doors';
 import { QUAD_STRIP } from '../gl-passes';
-import { bakeLamps } from './bake-lamps';
-import { bakeSun } from './bake-sun';
 import { createDust } from './create-dust';
 import { createPasses } from './create-passes';
 import { createSlot } from './create-slot';
 import { disposeRenderer } from './dispose-renderer';
-import { drawCasts } from './draw-casts';
-import { drawDust } from './draw-dust';
-import { drawPicture } from './draw-picture';
+import { drawOutside } from './draw-outside';
+import { drawRoom } from './draw-room';
 import { NO_LAYERS, SLOT_COUNT } from './renderer.constants';
-import type { LightFrame, Renderer, ShadowRenderer } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
+import type { LightFrame, ShadowRenderer } from './renderer.type';
 import { setScenes } from './set-scenes';
 import { shownPlaces } from './shown-places';
-import { sunLight } from './sun-light';
 import { uploadFrame } from './upload-frame';
 
 const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null => {
@@ -23,10 +21,11 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   const quad = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quad);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(QUAD_STRIP), gl.STATIC_DRAW);
-  const passes = createPasses(gl, quad), dust = createDust(gl);
+  const doors = openDoors(gl, quad);
+  const passes = createPasses(gl, quad, doors.air.length > 0), dust = createDust(gl);
   if (!passes || !dust) return null;
   const renderer: Renderer = {
-    gl, quad, dust, passes, quality: 'high',
+    gl, quad, dust, passes, doors, quality: 'high',
     slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)),
     picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST),
     layers: { ...NO_LAYERS },
@@ -46,15 +45,9 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
     render: (frame: LightFrame) => {
       const shown = shownPlaces(renderer, frame);
       if (gl.isContextLost() || shown.length === 0) return;
-      const sun = sunLight(frame.mood);
       uploadFrame(renderer, frame);
-      for (const { slot } of shown) {
-        bakeSun(renderer, slot, sun);
-        bakeLamps(renderer, slot);
-      }
-      drawCasts(renderer, frame, shown, sun);
-      drawPicture(renderer, frame, shown, sun);
-      for (const part of shown) drawDust(renderer, frame, part);
+      if (frame.room) drawRoom(renderer, frame, shown, frame.room);
+      if (frame.mood) drawOutside(renderer, frame, shown, frame.mood);
     },
     clear,
     dispose: () => disposeRenderer(renderer),

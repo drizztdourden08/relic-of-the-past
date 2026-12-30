@@ -1,9 +1,12 @@
 /* @layer bridge-wasm @kind logic */
+import type { ShadowMood } from '../../shadow-casting-types';
 import { colorOf } from './color-of';
 import { DUST_COUNT } from './renderer.constants';
-import type { LightFrame, Renderer, ShownPlace } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
+import type { LightFrame, ShownPlace } from './renderer.type';
 
-const drawDust = ({ gl, dust }: Renderer, { mood, view, time, strength }: LightFrame, { slot, scene, place: here }: ShownPlace): void => {
+const drawDust = ({ gl, dust }: Renderer, { view, time, strength }: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
+  const { slot, scene, place: here } = part;
   const { light } = slot.layers;
   const amount = mood.air.dust * strength;
   if (amount <= 0 || !light) return;

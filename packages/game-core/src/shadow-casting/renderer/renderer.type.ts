@@ -26,6 +26,43 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
+interface RoomCone {
+  x: number;
+  y: number;
+  way: readonly [x: number, y: number];
+}
+
+interface RoomLook {
+  burns: boolean;
+  cone: RoomCone | null;
+}
+
+interface FrameLight {
+  id: string;
+  x: number;
+  y: number;
+  height: number;
+  reach: number;
+  color: readonly [red: number, green: number, blue: number];
+  way: readonly [x: number, y: number];
+  lean: number;
+  castsShadows: boolean;
+  carrier: number;
+}
+
+type GlowEffect = 'soft' | 'gem' | 'fire' | 'frost' | 'spark';
+
+interface SpriteGlow {
+  id: string;
+  carrier: number;
+  x: number;
+  y: number;
+  radius: number;
+  color: string;
+  strength: number;
+  effect: GlowEffect;
+}
+
 interface LightFrame {
   picture: TexImageSource;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
@@ -33,9 +70,26 @@ interface LightFrame {
   view: { width: number; height: number };
   places: readonly LitPlace[];
   mask: FrameMask | null;
-  mood: ShadowMood;
+  mood: ShadowMood | null;
+  room?: RoomLook;
+  lights: readonly FrameLight[];
+  glows: readonly SpriteGlow[];
+  weather: FrameWeather;
+  clock: FrameClock;
   time: number;
   strength: number;
+}
+
+interface FrameWeather {
+  area: number;
+  isRaining: boolean;
+  isMisty: boolean;
+  isUndimmed: boolean;
+}
+
+interface FrameClock {
+  hour: number;
+  night: number;
 }
 
 type ShadowQuality = 'high' | 'low';
@@ -58,6 +112,9 @@ type Passes = {
   small: GlPass;
   blur: GlPass;
   picture: GlPass;
+  room: GlPass;
+  live: GlPass;
+  lit: GlPass | null;
 };
 
 type SceneTextures = {
@@ -75,6 +132,13 @@ type BakedLayers = {
 
 type FrameLayers = {
   casts: Layer | null;
+  shades: Layer | null;
+  moreShades: Layer | null;
+  live: Layer | null;
+  paint: Layer | null;
+  relief: Layer | null;
+  sky: Layer | null;
+  lit: Layer | null;
   small: Layer | null;
   softAcross: Layer | null;
   soft: Layer | null;
@@ -95,10 +159,69 @@ interface ShownPlace {
   place: LitPlace;
 }
 
+interface CastLight {
+  flat: readonly [number, number, number];
+  share: number;
+}
+
+interface PlacedLight {
+  x: number;
+  y: number;
+  height: number;
+  reach: number;
+  color: readonly [red: number, green: number, blue: number];
+  way: readonly [x: number, y: number];
+  lean: number;
+  castsShadows: boolean;
+  carrier: number;
+  isFixed: boolean;
+}
+
+interface CastPair {
+  cast: StandingCast;
+  channel: number;
+  light: CastLight;
+}
+
+interface CastDraw {
+  part: ShownPlace;
+  cast: StandingCast;
+  light: CastLight;
+  view: { width: number; height: number };
+  target: Layer;
+  isLamp: boolean;
+}
+
+interface ReachedLight {
+  light: PlacedLight;
+  weight: number;
+}
+
+interface LiveLights {
+  lights: readonly PlacedLight[];
+  channels: readonly number[];
+  pairs: readonly CastPair[];
+}
+
 interface SunLight {
   flat: readonly [number, number, number];
   vector: readonly [number, number, number];
   softness: number;
+}
+
+interface FrameFlash {
+  color: string;
+  strength: number;
+  direction: number;
+  elevation: number;
+}
+
+interface PictureLight {
+  sun: SunLight;
+  mood: ShadowMood;
+  hasGround: boolean;
+  hasSky: boolean;
+  flash: FrameFlash | null;
 }
 
 interface Dust {
@@ -108,18 +231,8 @@ interface Dust {
   at: (name: string) => WebGLUniformLocation | null;
 }
 
-interface Renderer {
-  gl: WebGL2RenderingContext;
-  quad: WebGLBuffer;
-  dust: Dust;
-  passes: Passes;
-  slots: SceneSlot[];
-  picture: WebGLTexture;
-  mask: WebGLTexture;
-  layers: FrameLayers;
-  quality: ShadowQuality;
-}
-
 export type {
-  Dust, FrameLayers, FrameMask, LightFrame, LitPlace, Passes, Renderer, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
+  CastDraw, CastLight, CastPair, Dust, FrameClock, FrameFlash, FrameLayers, FrameLight, FrameMask, FrameWeather, GlowEffect, LightFrame, LitPlace, LiveLights,
+  Passes, PictureLight, PlacedLight, ReachedLight, RoomCone, RoomLook, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, SpriteGlow, StandingCast,
+  SunLight,
 };

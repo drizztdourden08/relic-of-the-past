@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind data */
 const PICTURE_MAIN = `
 const float CEILING = 0.9;
+vec3 g_light = vec3(1.0);
 const vec2 PALE_TAPS[8] = vec2[8](
   vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0), vec2(2.0), vec2(-2.0, 2.0), vec2(2.0, -2.0), vec2(-2.0)
 );
@@ -30,14 +31,16 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   float wrap = 0.42;
   float facing = clamp((dot(spot.normal, u_sun) + wrap) / (u_sun.z + wrap), 0.0, 1.55);
   facing = mix(facing, 1.0, 0.35 * spot.leaves);
-  float sun = spot.lit * clouds(area) * facing * play(area, spot.leaves);
-  vec3 light = u_shadeColor * mix(0.5, 1.0, spot.corner) * (0.88 + 0.12 * spot.normal.y + 0.06 * spot.normal.z);
+  vec3 sun = spot.sky.rgb * spot.lit * facing * play(area, spot.leaves);
+  vec3 light = u_shadeColor * spot.sky.a * mix(0.5, 1.0, spot.corner) * (0.88 + 0.12 * spot.normal.y + 0.06 * spot.normal.z);
   light += u_sunColor * (sun + 0.13 * max(0.0, spot.normal.y));
+  light += u_flash * (0.35 + 0.65 * max(0.0, dot(spot.normal, u_flashWay)));
   light += spot.lamps * u_more.x * (0.94 + 0.06 * sin(u_time * 7.0) * noise(vec2(u_time * 3.0, 1.0)));
+  g_light = light;
   vec3 paint = art * art;
   float over = max(0.0, topOf(light) * u_grade.z / CEILING - 1.0);
   vec3 color = paint * light / (1.0 + over * paleAround(frame, topOf(paint)));
-  color += u_sunColor * spot.rim * clouds(area) * u_air.w * (0.12 + paint);
+  color += u_sunColor * spot.rim * spot.sky.rgb * u_air.w * paint * 1.6;
   color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + paint * 2.6);
   if (spot.water > 0.5) {
     vec2 cell = floor(area + u_home);
@@ -46,6 +49,10 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
     float twinkle = hash(cell + floor(u_time * 5.0) * 7.0);
     color *= 0.82 + 0.3 * swell + 0.12 * ripple;
     color += u_sunColor * u_more.y * smoothstep(0.62, 0.86, swell) * smoothstep(0.66, 0.9, ripple) * (0.25 + step(0.86, twinkle)) * spot.lit;
+  }
+  if (spot.mirror > 0.0) {
+    float gleam = pow(max(0.0, dot(spot.normal, normalize(u_sun + vec3(0.0, 0.35, 1.0)))), 70.0);
+    color += spot.mirror * (u_sunColor * spot.sky.rgb * spot.lit * gleam + spot.lamps * 0.12);
   }
   return color;
 }
@@ -75,6 +82,8 @@ void main() {
   if (any(lessThan(frame, u_from.xy)) || any(greaterThan(frame, u_from.xy + u_from.zw))) { o_color = vec4(0.0); return; }
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec3 art = artAt(frame);
+  vec4 paint = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u) ? texture(u_paint, frame / u_frame) : vec4(0.0);
+  art = mix(art, paint.rgb, paint.a);
   vec2 area = frame + u_view;
   bool isHud = mask.r == 4u;
   vec2 low = max(vec2(0.0), u_drawn.xy + u_view), high = min(u_size, u_drawn.zw + u_view);
@@ -88,11 +97,19 @@ void main() {
     if (mask.r == 6u && mask.g > 0u) spot = castSpot(area, frame, int(mask.g));
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), frame);
     if (isOutside) spot.rim = 0.0;
+    if (paint.a > 0.0) {
+      vec4 relief = texture(u_relief, frame / u_frame);
+      vec2 slope = (relief.rg - 0.5) * 2.0;
+      spot.normal = normalize(mix(spot.normal, vec3(slope, sqrt(max(0.05, 1.0 - dot(slope, slope)))), paint.a));
+      spot.mirror = relief.b * paint.a;
+      spot.water *= 1.0 - paint.a;
+    }
     color = shine(art, spot, area, frame);
     vec2 past = max(low - area, area - high);
     color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));
   }
   if (mask.r != 5u) color += u_sunColor * shafts(area, frame) * max(0.0, 1.0 - topOf(color));
+  if (IS_LIGHT) { o_color = vec4(g_light * 0.5, 1.0); return; }
   float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
   color = graded(color, frame) * seen;
   if (IS_SMALL) { o_color = vec4(color, 1.0); return; }

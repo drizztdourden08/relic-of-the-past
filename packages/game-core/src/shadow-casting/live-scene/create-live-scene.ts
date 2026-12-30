@@ -1,19 +1,22 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowMood } from '../../shadow-casting-types';
-import { standingCasts } from '../core-frame';
-import { areaHome } from './area-home';
+import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
+import { createLiveRoom } from './create-live-room';
+import { framePlaces } from './frame-places';
+import { frameState } from './frame-state';
 import { isCut } from './is-cut';
 import { isLit } from './is-lit';
 import { FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
 import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { pickMood } from './pick-mood';
-
-const toward = (value: number, goal: number, step: number): number => (value < goal ? Math.min(goal, value + step) : Math.max(goal, value - step));
+import { toward } from './toward';
 
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, lastTime: 0 };
   const places = createLivePlaces(renderer);
+  const mixer = createLightMixer();
+  const inside = createLiveRoom(renderer, mixer);
 
   const fade = (isWanted: boolean, clearness: number, time: number): void => {
     const step = Math.min(LONGEST_STEP_MS, time - state.lastTime) * FADE_PER_MS;
@@ -32,35 +35,45 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     fade(isWanted && places.list().length > 0, core.isMisty ? project.mistStrength : 1, time);
   };
 
-  const show = (mood: ShadowMood, { project, core, view, time }: LiveFrame): void => {
+  const show = (mood: ShadowMood, frame: LiveFrame): void => {
+    const { project, core, view, time } = frame;
     state.mood = mood;
     renderer.render({
       picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
       mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
-      places: places.list().map(({ area, scene }) => {
-        const home = areaHome(area);
-        const corner = { left: view.left - home[0], top: view.top - home[1] };
-        return { ...corner, home, casts: standingCasts(core.casts, corner, scene) };
-      }),
+      places: framePlaces(places.list(), frame), ...mixer.mix(frame), ...frameState(core),
     });
+  };
+
+  const leaveOutside = (): void => {
+    state.strength = 0;
+    places.clear();
   };
 
   return {
     rest: () => {
+      inside.rest();
       if (state.strength === 0 && places.list().length === 0) return;
-      state.strength = 0;
-      places.clear();
+      leaveOutside();
       renderer.clear();
     },
     draw: (frame) => {
+      const { room } = frame.core;
+      if (room) {
+        leaveOutside();
+        if (inside.draw(frame, room)) return 'room';
+        renderer.clear();
+        return 'none';
+      }
+      inside.rest();
       follow(frame);
       const mood = pickMood(frame.project, frame.core) ?? state.mood;
       if (state.strength > 0 && mood) {
         show(mood, frame);
-        return true;
+        return 'outside';
       }
       renderer.clear();
-      return false;
+      return 'none';
     },
   };
 };

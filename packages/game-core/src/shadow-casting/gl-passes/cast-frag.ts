@@ -12,6 +12,8 @@ uniform vec3 u_sun;
 uniform vec4 u_foot;
 uniform vec2 u_facing;
 uniform uint u_cast;
+uniform float u_share;
+uniform float u_isLamp;
 const vec2 TAPS[9] = vec2[9](
   vec2(0.0), vec2(0.9, 0.1), vec2(-0.8, 0.4), vec2(0.2, -0.9), vec2(-0.3, 0.9),
   vec2(0.6, 0.7), vec2(-0.7, -0.6), vec2(0.5, -0.5), vec2(-0.1, 0.4)
@@ -42,7 +44,7 @@ void main() {
   shade *= along < -0.5 ? 0.0 : (1.0 / 9.0) * (1.0 - smoothstep(26.0, 60.0, along));
   float touch = length((at.xy - u_foot.xy) / vec2(u_foot.w * 0.62, u_foot.w * 0.36));
   float contact = 0.85 * (1.0 - smoothstep(0.3, 1.05, touch)) * (1.0 - smoothstep(1.0, 5.0, max(0.0, abs(step) - 5.0)));
-  o_shade = vec4(shade, contact, 0.0, 1.0);
+  o_shade = u_isLamp > 0.5 ? vec4(max(shade, contact * 0.7) * u_share) : vec4(shade * u_share, contact * u_share, 0.0, 1.0);
 }
 `;
 
