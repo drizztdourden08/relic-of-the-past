@@ -64,6 +64,7 @@ const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
     const { stop, leg } = await runLegs(run, plan.legs);
     if (stop !== 'blocked' && stop !== 'strayed') return { ...outcomeOf(order, run, plan, stop), ...holderOf(core, stop) };
     if (stop === 'blocked' && leg) by = blockerText(barred.learn(leg)) ?? by;
+    if (pad.isOutOfTime()) return { ...outcomeOf(order, run, plan, 'time-limit'), by };
     const next = turn < REPLANS ? detour(order, first, barred.test) : null;
     if (!next) return { ...outcomeOf(order, run, plan, 'blocked'), by };
     plan = next;
