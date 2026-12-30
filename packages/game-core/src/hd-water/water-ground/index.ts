@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind barrel */
 export { areaWords } from './area-words';
+export { hasFalls } from './has-falls';
 export { kindsOf } from './kinds-of';
 export { outdoorGround } from './outdoor-ground';
 export { roomGrounds } from './room-grounds';

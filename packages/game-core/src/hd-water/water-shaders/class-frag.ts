@@ -8,6 +8,7 @@ uniform usampler2D u_words;
 uniform usampler2D u_atlas;
 uniform usampler2D u_kinds;
 uniform usampler2D u_natures;
+const uint WATER_ROW = 7u;
 void main() {
   ivec2 at = ivec2(v_at);
   uint word = texelFetch(u_words, at / 8, 0).r;
@@ -21,8 +22,9 @@ void main() {
   uint found = texelFetch(u_kinds, ivec2(int(entry), 0), 0).r, kind = found & 7u;
   uint nature = texelFetch(u_natures, cell, 0).r;
   bool isLike = found > 7u || nature == 0u;
-  float fall = kind > 0u && nature == 2u ? 1.0 : 0.0;
-  float water = kind == 0u ? 0.0 : (isLike ? 0.5 : 1.0);
+  bool isWhole = nature > 2u && entry / 16u == WATER_ROW;
+  float fall = (nature == 2u && kind > 0u) || (nature == 3u && isWhole) ? 1.0 : 0.0;
+  float water = isWhole ? 1.0 : (kind == 0u ? 0.0 : (isLike ? 0.5 : 1.0));
   o_color = vec4(water, kind == 4u && fall < 0.5 ? 1.0 : 0.0, kind == 1u ? 1.0 : 0.0, fall);
 }
 `;

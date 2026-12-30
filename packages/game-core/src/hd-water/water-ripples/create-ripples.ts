@@ -11,13 +11,13 @@ const createRipples = (gl: WebGL2RenderingContext, quad: WebGLBuffer): Ripples |
   if (!pass || !first || !second) return null;
   const now = { front: first, back: second, time: 0, window: [0, 0] };
   return {
-    step: ({ left, top, time, home, field, pushes }) => {
+    step: ({ left, top, time, home, field, pushes, wakes, ways }) => {
       const steps = Math.min(MOST_STEPS, Math.max(0, Math.round((time - now.time) / STEP_MS)));
       for (let at = 0; at < steps; at += 1) {
         const window = [Math.floor(left / CELL_PX) - MARGIN_CELLS, Math.floor(top / CELL_PX) - MARGIN_CELLS];
         pass.run({
           target: now.back, box: [0, 0, RIPPLE_COLS, RIPPLE_ROWS], textures: { u_from: now.front.texture, u_field: field.layer.texture },
-          floats: { u_pushes: at === 0 ? 1 : 0 }, lists: { u_push: pushes },
+          floats: { u_pushes: at === 0 ? 1 : 0 }, lists: { u_push: pushes, u_wakes: wakes, u_ways: ways },
           vectors: { u_window: window, u_before: now.window, u_home: home, u_size: [field.width, field.height] },
         });
         Object.assign(now, { front: now.back, back: now.front, window });

@@ -2,7 +2,7 @@
 import type { WaterLooks, WaterPlane } from './water-ground.type';
 
 const WATER_CLASS = { none: 0, dark: 1, deep: 2, foam: 3, shallow: 4 } as const;
-const TILE_NATURE = { dry: 0, wet: 1, fall: 2 } as const;
+const TILE_NATURE = { dry: 0, wet: 1, fall: 2, jet: 3, basin: 4 } as const;
 const ENTRY_COUNT = 256;
 const TILE_COUNT = 1024;
 const TILES_ACROSS = 32;
@@ -29,12 +29,15 @@ const CHANNEL_SHIFTS = [0, 5, 10] as const;
 const COLOR_MASK = 0x7fff;
 const COLORS_PER_ROW = 16;
 const BACKGROUND_ENTRIES = 128;
-const ROOM_FALLS: ReadonlySet<number> = new Set([0x1b2, 0x1b3]);
+const ROOM_JETS: ReadonlySet<number> = new Set([0x1b2, 0x1b3]);
+const JET_BASIN = 0x1b5;
+const THING_CELLS = 16;
+const MARKED = 255;
 const CURRENT_TILE = 0x1b0;
 const CURRENT_SPEED = 18;
 const WATER_PLANES: readonly WaterPlane[] = ['ground', 'veil'];
 
 export {
   ALIKE_STEPS, ATLAS_SIDE, BACKGROUND_ENTRIES, CALM, CHANNEL_SHIFTS, COLOR_MASK, COLORS_PER_ROW, DEEP, DEEP_ATTRIBUTE, CURRENT_SPEED, CURRENT_TILE, ENTRY_COUNT, LAKE_REACH, LIKE_WATER, OUTDOOR_FALLS, OUTDOOR_LOOK, OUTDOOR_OPEN_TILES,
-  ROOM_FALLS, ROOM_LOOK, SHALLOW, TILE_COUNT, TILE_NATURE, TILES_ACROSS, WATER_CLASS, WATER_PLANES, WATER_ROW, WATER_ROW_START, WET_ATTRIBUTES,
+  JET_BASIN, MARKED, ROOM_JETS, ROOM_LOOK, SHALLOW, THING_CELLS, TILE_COUNT, TILE_NATURE, TILES_ACROSS, WATER_CLASS, WATER_PLANES, WATER_ROW, WATER_ROW_START, WET_ATTRIBUTES,
 };

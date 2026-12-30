@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreCast } from '../../shadow-casting/core-frame/core-frame.type';
 import { depthAt } from './depth-at';
-import { AROUND, FLAT_IDS, LOW_PX, OVAL_REACH, SPLASH_ID, SPRITE, STANDING_KINDS, THROWN, WHIRL_ID } from './water-life.constants';
+import { AROUND, FLAT_IDS, LOW_PX, OVAL_REACH, RIVER_ZORA, SPLASH_ID, SPRITE, STANDING_KINDS, THROWN, WHIRL_ID, ZORA_WIDTH } from './water-life.constants';
 import { sunkOf } from './sunk-of';
 import type { Body, LifeFrame } from './water-life.type';
 
@@ -9,7 +9,8 @@ const footOf = ({ ground, bottom, height }: CoreCast): number => (ground >= 0 &&
 
 const isTurning = ({ kind, id }: CoreCast, isBlue: boolean): boolean => kind === SPRITE && (id === WHIRL_ID || isBlue);
 
-const isLying = ({ kind, id }: CoreCast): boolean => kind === SPRITE && FLAT_IDS.has(id);
+const isLying = ({ kind, id, left, right }: CoreCast): boolean =>
+  kind === SPRITE && FLAT_IDS.has(id) && (id !== RIVER_ZORA || right - left < ZORA_WIDTH * 2);
 
 const isWetAround = (places: LifeFrame['places'], x: number, y: number): boolean =>
   AROUND.some(([across, down]) => depthAt(places, x + across, y + down) !== 'dry');

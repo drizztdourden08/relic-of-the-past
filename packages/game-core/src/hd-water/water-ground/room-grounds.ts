@@ -13,8 +13,8 @@ const roomGrounds = (tiles: AreaTiles, layers: Uint16Array, kinds: WaterKinds): 
   const words = layers.slice(at * cols * rows, (at + 1) * cols * rows), wet = wetCells(words, attributes);
   if (!wet.includes(true)) return [];
   return [{
-    cols, rows, words, plane, flow: roomFlow(words), kinds,
-    atlas: tileAtlas(tiles, words), natures: roomNatures(attributes), open: new Uint8Array(cols * rows).fill(CALM), ...cellFacts(words, attributes),
+    cols, rows, words, plane, isRoom: true, flow: roomFlow(words), kinds,
+    atlas: tileAtlas(tiles, words), open: new Uint8Array(cols * rows).fill(CALM), ...cellFacts(words, attributes, roomNatures(attributes), cols),
   }];
 });
 

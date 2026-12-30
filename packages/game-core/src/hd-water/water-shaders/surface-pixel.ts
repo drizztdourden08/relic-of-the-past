@@ -2,7 +2,10 @@
 const SURFACE_PIXEL = `
 float shoreOf(vec4 field) { return (field.r - 0.5) * 48.0; }
 
-float rippleAt(vec2 at) { return texture(u_ripples, at / (RIPPLE_CELL * RIPPLE_CELLS)).r; }
+float rippleAt(vec2 at) {
+  vec2 waves = texture(u_ripples, at / (RIPPLE_CELL * RIPPLE_CELLS)).rb;
+  return waves.x + waves.y;
+}
 
 vec3 pushAt(vec2 at) {
   if (u_hasRipples < 0.5) return vec3(0.0);

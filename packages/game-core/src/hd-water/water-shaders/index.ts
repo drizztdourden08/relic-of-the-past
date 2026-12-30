@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind barrel */
 export { CLASS_FRAG } from './class-frag';
 export { DISTANCE_FRAG } from './distance-frag';
+export { FALL_FRAG } from './fall-frag';
+export { FALL_SPREAD_FRAG } from './fall-spread-frag';
 export { FIELD_FRAG } from './field-frag';
 export { HEIGHT_FRAG } from './height-frag';
 export { JOIN_FRAG } from './join-frag';
