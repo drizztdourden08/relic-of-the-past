@@ -614,5 +614,20 @@
   "block.tricks.preview.off": "Blijft uit bij deze seed, omdat het een truc weghaalt: {fixes}.",
   "block.tricks.preview.on": "Staat aan bij deze seed, omdat een truc het nodig heeft: {switches}.",
   "block.tricks.preview.safe": "Origineel veilig kan niet samen met trucs en staat dus uit bij deze seed.",
-  "block.tricks.problem.none": "Vink minstens één truc aan of zet de groep uit."
+  "block.tricks.problem.none": "Vink minstens één truc aan of zet de groep uit.",
+  "block.pots": "Onder potten",
+  "block.pots.help": "Wat je onder een pot vindt. Gaten blijven waar ze zijn.",
+  "block.pots.caves": "Grotten en huizen",
+  "block.pots.content.full-magic": "Volle magie",
+  "block.pots.keys": "Sleutels verhuizen mee",
+  "block.pots.keys.help": "Een sleutel gaat onder een andere pot in de kamer die je op dezelfde manier bereikt.",
+  "block.pots.switches": "Schakelaars verhuizen mee",
+  "block.pots.switches.help": "Een vloerschakelaar gaat onder een andere pot in de kamer die je op dezelfde manier bereikt.",
+  "block.pots.preset.moved.help": "Dezelfde vondsten als in het origineel, maar onder andere potten in dezelfde kamer. Sleutels en schakelaars blijven.",
+  "block.pots.preset.search": "Zoek onder elke pot",
+  "block.pots.preset.search.help": "Alles wisselt in de kamer van pot, ook sleutels en schakelaars.",
+  "block.pots.preset.generous.help": "Onder elke pot ligt iets goeds.",
+  "block.pots.preset.bare": "Karig",
+  "block.pots.preset.bare.help": "De meeste potten zijn leeg.",
+  "block.pots.preview": "{way, select, original {{place}: zoals in het origineel.} moved {{place}: de vondsten van een kamer wisselen van plaats.} other {{place}: {nothing}% niets, de rest is nuttig.}}{moves, select, both { Sleutels en schakelaars ook.} keys { Sleutels ook.} switches { Schakelaars ook.} other {}}"
 }

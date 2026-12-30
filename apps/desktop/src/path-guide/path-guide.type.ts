@@ -25,6 +25,7 @@ interface PathStand {
 
 interface PathOrder {
   target: string;
+  cells: readonly number[];
   stand: PathStand;
   cameFrom: number | null;
   seenRooms: readonly number[];

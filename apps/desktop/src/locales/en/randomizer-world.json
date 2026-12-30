@@ -614,5 +614,20 @@
   "block.tricks.preview.off": "Stays off with this seed, because it removes a trick: {fixes}.",
   "block.tricks.preview.on": "Turned on with this seed, because a trick needs it: {switches}.",
   "block.tricks.preview.safe": "Vanilla Safe is not possible with tricks, so it is off for this seed.",
-  "block.tricks.problem.none": "Tick at least one trick, or turn the group off."
+  "block.tricks.problem.none": "Tick at least one trick, or turn the group off.",
+  "block.pots": "Under pots",
+  "block.pots.help": "What you find under a pot. Holes stay where they are.",
+  "block.pots.caves": "Caves and houses",
+  "block.pots.content.full-magic": "Full magic",
+  "block.pots.keys": "Keys move too",
+  "block.pots.keys.help": "A key goes under another pot of the room that you reach the same way.",
+  "block.pots.switches": "Switches move too",
+  "block.pots.switches.help": "A floor switch goes under another pot of the room that you reach the same way.",
+  "block.pots.preset.moved.help": "The same finds as in the original, but under other pots of the same room. Keys and switches stay.",
+  "block.pots.preset.search": "Search every pot",
+  "block.pots.preset.search.help": "Everything changes its pot inside the room, keys and switches too.",
+  "block.pots.preset.generous.help": "Every pot holds something good.",
+  "block.pots.preset.bare": "Bare",
+  "block.pots.preset.bare.help": "Most pots are empty.",
+  "block.pots.preview": "{way, select, original {{place}: as in the original.} moved {{place}: the finds of a room change places.} other {{place}: {nothing}% nothing, the rest something useful.}}{moves, select, both { Keys and switches move too.} keys { Keys move too.} switches { Switches move too.} other {}}"
 }

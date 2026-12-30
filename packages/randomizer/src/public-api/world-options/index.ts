@@ -48,6 +48,8 @@ export type { CurrencyRow } from '../../world/shops/shop-price-options';
 export { rollShopPrices, shopPricePlanOf } from '../../world/shops/shop-price-plan';
 export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../world/shops/shop-price.type';
 export { priceLabelOf } from '../../world/shops/shop-price-native';
+export { keyPotOf, potFindsOf } from '../../world/pots';
+export type { SeedPots } from '../../world/pots';
 export { BUSH_CONTENTS, BUSH_ENEMIES } from '../../world/bushes';
 export type { BushRules, SeedBushes } from '../../world/bushes';
 export { NEW_SEED_VALUES, NO_START_GEAR } from '../../world/start-of-game';

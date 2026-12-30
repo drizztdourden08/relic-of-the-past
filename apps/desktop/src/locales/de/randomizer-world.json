@@ -614,5 +614,20 @@
   "block.tricks.preview.off": "Bleibt bei diesem Seed aus, weil es einen Trick entfernt: {fixes}.",
   "block.tricks.preview.on": "Bei diesem Seed eingeschaltet, weil ein Trick es braucht: {switches}.",
   "block.tricks.preview.safe": "Original-sicher geht nicht mit Tricks und ist bei diesem Seed aus.",
-  "block.tricks.problem.none": "Wähle mindestens einen Trick oder schalte die Gruppe aus."
+  "block.tricks.problem.none": "Wähle mindestens einen Trick oder schalte die Gruppe aus.",
+  "block.pots": "Unter Töpfen",
+  "block.pots.help": "Was du unter einem Topf findest. Löcher bleiben, wo sie sind.",
+  "block.pots.caves": "Höhlen und Häuser",
+  "block.pots.content.full-magic": "Volle Magie",
+  "block.pots.keys": "Schlüssel wandern mit",
+  "block.pots.keys.help": "Ein Schlüssel kommt unter einen anderen Topf des Raums, den du auf demselben Weg erreichst.",
+  "block.pots.switches": "Schalter wandern mit",
+  "block.pots.switches.help": "Ein Bodenschalter kommt unter einen anderen Topf des Raums, den du auf demselben Weg erreichst.",
+  "block.pots.preset.moved.help": "Dieselben Funde wie im Original, aber unter anderen Töpfen desselben Raums. Schlüssel und Schalter bleiben.",
+  "block.pots.preset.search": "Jeden Topf absuchen",
+  "block.pots.preset.search.help": "Alles wechselt im Raum den Topf, auch Schlüssel und Schalter.",
+  "block.pots.preset.generous.help": "In jedem Topf steckt etwas Gutes.",
+  "block.pots.preset.bare": "Karg",
+  "block.pots.preset.bare.help": "Die meisten Töpfe sind leer.",
+  "block.pots.preview": "{way, select, original {{place}: wie im Original.} moved {{place}: die Funde eines Raums tauschen die Plätze.} other {{place}: {nothing} % nichts, der Rest ist nützlich.}}{moves, select, both { Schlüssel und Schalter wandern mit.} keys { Schlüssel wandern mit.} switches { Schalter wandern mit.} other {}}"
 }

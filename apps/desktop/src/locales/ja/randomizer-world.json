@@ -614,5 +614,20 @@
   "block.tricks.preview.off": "テクニックが使えなくなるため、このシードではオフのままです：{fixes}。",
   "block.tricks.preview.on": "テクニックに必要なため、このシードではオンになります：{switches}。",
   "block.tricks.preview.safe": "オリジナルセーフはテクニックと同時に使えないため、このシードではオフになります。",
-  "block.tricks.problem.none": "テクニックを一つ以上選ぶか、グループをオフにしてください。"
+  "block.tricks.problem.none": "テクニックを一つ以上選ぶか、グループをオフにしてください。",
+  "block.pots": "ツボの中",
+  "block.pots.help": "ツボを持ち上げた時に出るもの。穴の場所は変わりません。",
+  "block.pots.caves": "どうくつと家",
+  "block.pots.content.full-magic": "魔法のツボ（大）",
+  "block.pots.keys": "カギも移動",
+  "block.pots.keys.help": "同じように行ける、同じ部屋の別のツボに移ります。",
+  "block.pots.switches": "スイッチも移動",
+  "block.pots.switches.help": "床のスイッチが、同じように行ける同じ部屋の別のツボの下に移ります。",
+  "block.pots.preset.moved.help": "中身はオリジナルと同じですが、同じ部屋のツボの間で入れ替わります。カギとスイッチはそのままです。",
+  "block.pots.preset.search": "ツボ探し",
+  "block.pots.preset.search.help": "カギとスイッチも含めて、すべてが部屋の中で入れ替わります。",
+  "block.pots.preset.generous.help": "どのツボにも良いものが入っています。",
+  "block.pots.preset.bare": "ほとんど空",
+  "block.pots.preset.bare.help": "ほとんどのツボが空です。",
+  "block.pots.preview": "{way, select, original {{place}: オリジナルと同じ。} moved {{place}: 部屋の中で入れ替わります。} other {{place}: 何もなし{nothing}%、残りは役に立つもの。}}{moves, select, both { カギとスイッチも移動。} keys { カギも移動。} switches { スイッチも移動。} other {}}"
 }

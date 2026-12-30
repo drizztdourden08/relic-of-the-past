@@ -614,5 +614,20 @@
   "block.tricks.preview.off": "Fica desligado com esta seed, porque remove um truque: {fixes}.",
   "block.tricks.preview.on": "Ligado com esta seed, porque um truque precisa: {switches}.",
   "block.tricks.preview.safe": "Original seguro não é possível com truques, então fica desligado nesta seed.",
-  "block.tricks.problem.none": "Marque pelo menos um truque ou desligue o grupo."
+  "block.tricks.problem.none": "Marque pelo menos um truque ou desligue o grupo.",
+  "block.pots": "Sob os potes",
+  "block.pots.help": "O que você encontra sob um pote. Os buracos ficam onde estão.",
+  "block.pots.caves": "Cavernas e casas",
+  "block.pots.content.full-magic": "Magia cheia",
+  "block.pots.keys": "As chaves também mudam",
+  "block.pots.keys.help": "Uma chave vai para outro pote da sala que você alcança do mesmo jeito.",
+  "block.pots.switches": "Os interruptores também mudam",
+  "block.pots.switches.help": "Um interruptor do chão vai para outro pote da sala que você alcança do mesmo jeito.",
+  "block.pots.preset.moved.help": "Os mesmos achados do original, mas sob outros potes da mesma sala. Chaves e interruptores ficam.",
+  "block.pots.preset.search": "Procure em cada pote",
+  "block.pots.preset.search.help": "Tudo muda de pote dentro da sala, também chaves e interruptores.",
+  "block.pots.preset.generous.help": "Todo pote guarda algo bom.",
+  "block.pots.preset.bare": "Quase vazios",
+  "block.pots.preset.bare.help": "A maioria dos potes está vazia.",
+  "block.pots.preview": "{way, select, original {{place}: como no original.} moved {{place}: os achados de uma sala trocam de lugar.} other {{place}: {nothing}% nada, o resto é útil.}}{moves, select, both { Chaves e interruptores também.} keys { As chaves também.} switches { Os interruptores também.} other {}}"
 }
