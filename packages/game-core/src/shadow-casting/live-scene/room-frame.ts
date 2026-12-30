@@ -14,7 +14,7 @@ const roomFrame = (frame: LiveFrame, { room, hour, state, scene, mixed }: RoomPa
   return {
     picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox, mask: core.mask, mood: null,
     room: { ...roomLook(frame, room, { hour, flames: state.flames }), waterOver: view.waterOver, movedLamps: movedLamps(state, room) }, time, strength: state.strength,
-    places: [{ ...corner, home, casts: standingCasts(core.casts, corner, scene) }], ...mixed, ...frameState(core, hour),
+    places: [{ ...corner, home, casts: standingCasts(core.casts, { ...corner, isRoom: true }, scene) }], ...mixed, ...frameState(core, hour),
   };
 };
 

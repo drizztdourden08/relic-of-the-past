@@ -26963,16 +26963,16 @@
     {
       "id": "bubble",
       "name": "Bubble",
-      "color": "#ff8f9a",
-      "strength": 0.32,
-      "reach": 42,
-      "height": 8,
+      "color": "#ffc6d0",
+      "strength": 0.8,
+      "reach": 66,
+      "height": 10,
       "flicker": {
-        "amount": 0.05,
-        "speed": 0.4
+        "amount": 0.22,
+        "speed": 1.5
       },
       "lean": 0,
-      "castsShadows": false
+      "castsShadows": true
     },
     {
       "id": "eye-yellow",
@@ -32065,8 +32065,8 @@
         "curve": null,
         "glow": {
           "effect": "fire",
-          "color": "#ff8f9a",
-          "strength": 0.5,
+          "color": "#ffb6c2",
+          "strength": 0.65,
           "spread": 7
         }
       },
