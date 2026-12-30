@@ -24,6 +24,7 @@
 // and a spent pond stays spent across reloads. Zero on a vanilla file, and a vanilla read of a
 // file we wrote sees bytes it never looks at.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "save_bytes.h"
 #include "src/sprite.h"
 
@@ -165,6 +166,7 @@ void WasmArmWishPondPlan(int pond, int rung, int new_item, int msg, int fire_id,
   if (item >= 76 && !GameHook_IsVirtualGrantId(item) && !GameHook_IsPrizeGrantId(item)
       && !GameHook_ForeignSentinelRequested(item)) {
     printf("[Randomizer] Wish pond %d rung %d refused: item 0x%02x has no receipt\n", pond, rung, new_item);
+    SeedRefusal_Tell(kSeedTable_Ponds);
     return;
   }
   g_wish_pond[pond].rung[rung] = (WishPondRung){1, assigned != 0, item, (int16)msg, (int16)fire_id};

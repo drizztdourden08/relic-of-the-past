@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { seedRefusals } from '../seed-refusals';
 import type { WishPondRungArm } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { isArmableOverrideId } from '@rotp/randomizer';
@@ -15,6 +16,7 @@ const setWishPondRungs = (rungs: readonly WishPondRungArm[]): void => {
     if (isArmableOverrideId(arm.newItem)) return true;
     log.error(`[Randomizer] Wish pond rung refused: item 0x${arm.newItem.toString(16)} `
       + `is outside the grantable id range (pond ${arm.pond}, rung ${arm.rung})`);
+    seedRefusals.note('ponds');
     return false;
   });
   mod.ccall('WasmClearWishPondPlan', null, [], []);

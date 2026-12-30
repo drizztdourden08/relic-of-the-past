@@ -7,6 +7,7 @@
 //
 // The ids are the ones an assigned item has (dungeon_item_ids.h, start_gear.c, start_gear_tiers.c). Nothing is held up and no text opens.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "dungeon_item_ids.h"
 #include "minigames/seed_tables.h"
 #include "save_bytes.h"
@@ -57,7 +58,7 @@ static void GiveStartItem(uint8 item) {
 // Adds one item to the list. Returns 1 when it is an item the core can hand over in silence.
 EMSCRIPTEN_KEEPALIVE
 int WasmAddStartItem(int item) {
-  if (g_count >= kMostStartItems || !IsStartItem(item)) return 0;
+  if (g_count >= kMostStartItems || !IsStartItem(item)) return SeedRefusal_Tell(kSeedTable_Start);
   g_items[g_count++] = (uint8)item;
   return 1;
 }

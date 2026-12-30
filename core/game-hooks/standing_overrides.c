@@ -17,6 +17,7 @@
 // - draw: the prize renders as the ASSIGNED item via the receipt art pipeline, so what
 //   the player sees standing in the world is what the pickup will grant.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "src/sprite.h"
 #include "src/sprite_main.h"
 
@@ -152,6 +153,7 @@ void WasmSetStandingOverride(int area, int indoors, int sprite, int half,
   }
   if (g_standing_override_count >= MAX_STANDING_OVERRIDES) {
     printf("[Randomizer] Standing override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   StandingOverride *entry = &g_standing_overrides[g_standing_override_count++];

@@ -29,5 +29,18 @@
   "openFailed.unknown": "Die App konnte diese Datei nicht verwenden oder speichern.",
   "runRefused.stateSave": "Die Lauf-Regeln dieses Profils erlauben das Speichern eines Zustands nicht.",
   "runRefused.stateLoad": "Die Lauf-Regeln dieses Profils erlauben das Laden eines Zustands nicht.",
-  "runRefused.turbo": "Die Lauf-Regeln dieses Profils erlauben Turbo nicht."
+  "runRefused.turbo": "Die Lauf-Regeln dieses Profils erlauben Turbo nicht.",
+  "seedRefused.message": "Das Spiel hat einen Teil dieses Seeds nicht angenommen: {tables}. Dort können Checks fehlen. Erstelle einen neuen Seed und melde diesen.",
+  "seedRefused.whole": "Das Spiel hat diesen Seed nicht angenommen und läuft ohne ihn. Erstelle einen neuen Seed und melde diesen.",
+  "seedRefused.table.items": "Gegenstände",
+  "seedRefused.table.shops": "Läden",
+  "seedRefused.table.ponds": "Feenteiche",
+  "seedRefused.table.minigames": "Minispiele",
+  "seedRefused.table.pots": "Krüge",
+  "seedRefused.table.entrances": "Eingänge",
+  "seedRefused.table.enemies": "Gegner",
+  "seedRefused.table.hints": "Hinweise",
+  "seedRefused.table.start": "Startgegenstände",
+  "seedRefused.table.maze": "das Labyrinthrennen",
+  "seedRefused.table.dig": "die Grabstelle der Flöte"
 }

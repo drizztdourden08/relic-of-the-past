@@ -29,5 +29,18 @@
   "openFailed.unknown": "The app could not use this file or store it.",
   "runRefused.stateSave": "The run rules of this profile do not allow saving a state.",
   "runRefused.stateLoad": "The run rules of this profile do not allow loading a state.",
-  "runRefused.turbo": "The run rules of this profile do not allow Turbo."
+  "runRefused.turbo": "The run rules of this profile do not allow Turbo.",
+  "seedRefused.message": "The game did not take a part of this seed: {tables}. Checks can be missing there. Make a new seed, and report this one.",
+  "seedRefused.whole": "The game did not take this seed and runs without it. Make a new seed, and report this one.",
+  "seedRefused.table.items": "items",
+  "seedRefused.table.shops": "shops",
+  "seedRefused.table.ponds": "fairy ponds",
+  "seedRefused.table.minigames": "minigames",
+  "seedRefused.table.pots": "pots",
+  "seedRefused.table.entrances": "entrances",
+  "seedRefused.table.enemies": "enemies",
+  "seedRefused.table.hints": "hints",
+  "seedRefused.table.start": "start items",
+  "seedRefused.table.maze": "the Maze Race",
+  "seedRefused.table.dig": "the dig spot of the Flute"
 }

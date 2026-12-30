@@ -17,6 +17,7 @@
 // The table is session state the host arms again from the seed. With the bit clear, nothing armed
 // for the index, or a line past the end of the table, the lookup keeps the vendored index.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "telepathic_hints.h"
 
 enum { kHintSlots = 96,
@@ -43,7 +44,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmAddTelepathicHint(int vanilla_id, int line_id, int room) {
   bool valid = vanilla_id > 0 && line_id > 0 && line_id <= 0xffff && vanilla_id < line_id;
   if (!valid || g_hint_count == kHintSlots || !DialogueLineExists(line_id))
-    return 0;
+    return SeedRefusal_Tell(kSeedTable_Hints);
   g_hints[g_hint_count++] = (HintLine){(uint16)vanilla_id, (uint16)line_id, room};
   return 1;
 }

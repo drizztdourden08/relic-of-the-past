@@ -2,7 +2,8 @@
 import { useCallback } from 'react';
 import { Box, Toggle } from '@drizztdourden08/tessera/primitives';
 import { SettingsSection } from '@drizztdourden08/tessera/composites';
-import { SearchAnchor, useT } from '@drizztdourden08/brock-react';
+import { SearchAnchor, useProfilesStore, useT } from '@drizztdourden08/brock-react';
+import { seedHoldsPalace } from '@app/game/seed-palace';
 import { GbaDifferenceTable } from './GbaDifferenceTable';
 import { useGbaAvailability } from './behavior/useGbaAvailability';
 import type { GbaSettingsProps } from './gba-settings.type';
@@ -11,15 +12,14 @@ import './GbaSettings.css';
 const GbaSettings = ({ settings, onChange }: GbaSettingsProps) => {
   const t = useT();
   const { hasSupplement } = useGbaAvailability();
+  const isSetBySeed = useProfilesStore((state) => seedHoldsPalace(state.active?.randomizer));
 
   const handleExtraDungeonChange = useCallback(
     (extraDungeon: boolean) => onChange({ extraDungeon }),
     [onChange],
   );
 
-  const extraDungeonDescription = hasSupplement
-    ? t('profiles:gba.extra-dungeon.description')
-    : t('profiles:gba.extra-dungeon.description-missing');
+  const available = hasSupplement ? t('profiles:gba.extra-dungeon.description') : t('profiles:gba.extra-dungeon.description-missing');
 
   return (
     <Box className="gba-settings">
@@ -27,10 +27,10 @@ const GbaSettings = ({ settings, onChange }: GbaSettingsProps) => {
         <SearchAnchor anchor="extraDungeon">
           <Toggle
             label={t('profiles:gba.extra-dungeon.label')}
-            description={extraDungeonDescription}
-            checked={settings.extraDungeon}
+            description={isSetBySeed ? t('profiles:gba.extra-dungeon.by-seed') : available}
+            checked={isSetBySeed || settings.extraDungeon}
             onChange={handleExtraDungeonChange}
-            disabled={!hasSupplement}
+            disabled={isSetBySeed || !hasSupplement}
           />
         </SearchAnchor>
       </SettingsSection>

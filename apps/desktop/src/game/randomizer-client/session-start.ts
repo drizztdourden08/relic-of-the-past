@@ -35,6 +35,8 @@ import { armPondSession } from './arm-pond-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-behavior-session';
 import { allocateFireId, armFireReporting } from './override-fire-registry';
+import { holdSeedPalace } from '../seed-palace/hold-seed-palace';
+import { seedRefusals, tellSeedNotArmed, tellSeedRefusals } from '../seed-refusals';
 import { armSeedGoal } from '../seed-goal';
 import { armUniversalKeys } from '../universal-keys';
 import { armWishPondSession } from './wish-pond-session';
@@ -48,6 +50,8 @@ const refuseSession = (plan: PhysicalPlan, tag: string): SessionArmResult => {
   disarmPondSession();
   disarmCapacitySession();
   disarmItemBehavior();
+  holdSeedPalace(false);
+  tellSeedNotArmed();
   return { ok: false, plan };
 };
 
@@ -56,6 +60,8 @@ const armSessionFromPlacement = async (
 ): Promise<SessionArmResult> => {
   const placement = activeRace() === undefined ? given : withRaceLuck(given);
   const { stats } = placement;
+  seedRefusals.begin();
+  holdSeedPalace(placement.fourSwordPalace === true);
   const capacity = capacitySessionOf(stats.capacity, stats.capacityProgressive, stats.capacityBonus);
   primeCapacitySession(capacity);
   armItemBehavior(itemBehaviorOf(placement.stats), tag);
@@ -103,6 +109,7 @@ const armSessionFromPlacement = async (
   armMinigameTables(minigameSessionOf(placement, plan, {
     messageIdOf, fireIdOf: allocateFireId, receiveIdOf: resolveLocalItemId, priceMessagesOf: receiptTexts.minigamePriceMessagesOf,
   }), tag);
+  tellSeedRefusals(seedRefusals.end());
   return { ok: true, plan, receiptTexts, messageIdOf, pollEntries: pollEntriesOf(plan, tag) };
 };
 

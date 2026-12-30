@@ -5,7 +5,7 @@ import { clearMinigames } from './clear-minigames';
 import { encodeMinigamePrices } from './encode-minigame-prices';
 import type { MinigameArms, MinigameItemArm, MinigameListArm } from './minigame-arms.type';
 import { setArchery } from './set-archery';
-import { DIGGING } from './set-minigames.constants';
+import { DIGGING, STAND_IN_ITEM } from './set-minigames.constants';
 
 const setList = (mod: EmscriptenModule, { game, results, tail, chests, seconds }: MinigameListArm): boolean => {
   if (game === DIGGING) mod.ccall('WasmSetDigSeconds', null, ['number'], [seconds]);
@@ -18,12 +18,10 @@ const setItem = (mod: EmscriptenModule, { game, item, newItem, messageId, fireId
 
 const setMinigames = (mod: EmscriptenModule, { lists, items, prices, archery }: MinigameArms): boolean => {
   clearMinigames(mod);
-  const taken = items.every((item) => setItem(mod, item))
-    && lists.every((list) => setList(mod, list))
-    && prices.every((price) => pushBytes(mod, 'WasmSetMinigamePrices', encodeMinigamePrices(price.prices), { table: price.game, tail: price.tail }))
-    && (archery === undefined || setArchery(mod, archery));
-  if (!taken) clearMinigames(mod);
-  return taken;
+  for (const item of items) if (!setItem(mod, item)) setItem(mod, { ...item, newItem: STAND_IN_ITEM, messageId: -1 });
+  for (const { game, tail, prices: rounds } of prices) pushBytes(mod, 'WasmSetMinigamePrices', encodeMinigamePrices(rounds), { table: game, tail });
+  if (archery !== undefined) setArchery(mod, archery);
+  return lists.map((list) => setList(mod, list)).some(Boolean);
 };
 
 export { setMinigames };
