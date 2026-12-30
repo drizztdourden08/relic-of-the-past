@@ -83,6 +83,7 @@ type SceneTextures = {
   surface: WebGLTexture;
   plan: WebGLTexture;
   marks: WebGLTexture;
+  marksAndLand: WebGLTexture;
   tint: WebGLTexture;
 };
 

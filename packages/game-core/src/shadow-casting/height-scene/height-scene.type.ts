@@ -44,6 +44,7 @@ interface LightScene {
   tint: Uint8Array | null;
   lamps: SceneLamp[];
   highest: number;
+  land: Uint8ClampedArray | null;
 }
 
 interface SceneDraft {

@@ -64,12 +64,14 @@ vec4 skyAt(vec2 area, vec2 frame) {
   return u_doors.y > 0.5 ? texture(u_sky, frame / u_frame) : vec4(vec3(clouds(area)), 1.0);
 }
 
+float g_hasCasts = 1.0;
+
 Spot groundSpot(vec2 area, vec2 frame) {
   Spot spot;
   vec4 surface = texelFetch(u_surface, ivec2(area), 0);
   vec4 marks = texelFetch(u_marks, ivec2(area), 0);
   vec4 light = leafLight(area, surface);
-  vec4 casts = texture(u_casts, frame / u_frame);
+  vec4 casts = texture(u_casts, frame / u_frame) * g_hasCasts;
   spot.normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
   spot.lit = mix(1.0, light.r, stays(area)) * (1.0 - casts.r) * (1.0 - 0.8 * casts.g);
   spot.corner = light.g * (1.0 - casts.g);
