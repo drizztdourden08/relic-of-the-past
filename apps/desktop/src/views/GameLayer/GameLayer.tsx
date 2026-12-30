@@ -84,12 +84,7 @@ const GameLayer = (props: GameLayerProps) => {
         waterCanvasRef={hasWater ? waterCanvasRef : undefined}
         weatherCanvasRef={hasWeather ? weatherCanvasRef : undefined}
       />
-      <GameLayerOverlays
-        status={status}
-        width={fitSize.width}
-        height={fitSize.height}
-        profileId={profileId}
-      />
+      <GameLayerOverlays status={status} width={fitSize.width} height={fitSize.height} profileId={profileId} />
       {isPictureLost && <PictureLostOverlay onReload={reloadPicture} />}
     </Box>
   );

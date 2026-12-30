@@ -16,4 +16,4 @@ interface CaptureState {
   layers: PictureLayers | null;
 }
 
-export type { CaptureResolve, CaptureState, KeptPicture, PictureLayers };
+export type { CaptureState, KeptPicture, PictureLayers };
