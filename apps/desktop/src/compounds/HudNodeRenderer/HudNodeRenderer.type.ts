@@ -10,7 +10,7 @@ import type { HudMenuDrawing } from './behavior/hud-menu-drawing.type';
 
 type HudGlyphSpec = Omit<Extract<HudElementSpec, { type: 'glyph' }>, 'slot'> & { slot?: SlotIndex };
 
-type HudSlotRole = 'item' | 'sword' | 'action' | 'none';
+type HudSlotRole = 'item' | 'sword' | 'action' | 'cancel' | 'map' | 'none';
 
 interface HudVitalsContent {
   healthCurrent: number;
@@ -20,6 +20,7 @@ interface HudVitalsContent {
   extraArmorPct?: number;
   magic: number;
   halfMagic: boolean;
+  hasMagic?: boolean;
   bombs: number;
   maxBombs: number;
   arrows: number;

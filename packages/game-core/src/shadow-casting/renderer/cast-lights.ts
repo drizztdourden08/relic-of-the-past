@@ -2,7 +2,8 @@
 import { lightAt } from './light-at';
 import { placeLights } from './place-lights';
 import { CAST_LIMIT } from './renderer.constants';
-import type { FrameLight, ShownPlace } from './renderer.type';
+import type { FrameLight } from './frame-light.type';
+import type { ShownPlace } from './renderer.type';
 
 const castLights = (part: ShownPlace, moving: readonly FrameLight[]): Float32Array => {
   const list = new Float32Array((CAST_LIMIT + 1) * 4);

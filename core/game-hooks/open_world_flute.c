@@ -1,5 +1,5 @@
 /* @layer core-game-hooks @kind native */
-// The flute in both worlds (kOpenWorld_DarkFlute).
+// The flute in both worlds: for a play mode (kOpenWorld_DarkFlute) and for a seed (flight/).
 //
 // The bird knows eight landing spots of the light world. The two worlds share their coordinates, and
 // all eight spots are ground in the dark world too, except the third, which is inside a wall there and
@@ -13,16 +13,24 @@ enum {
   kLandingSpots = 8,
   kWalledSpot = 2,
   kWalledSpotStep = 16,
+  kFluteAsleep = 2,
 };
 
-bool GameHook_FluteIsHeard(bool vendored) {
-  if (vendored || !OpenWorld_On(kOpenWorld_DarkFlute))
-    return vendored;
+static bool IsOutside(void) {
   return !player_is_indoors && overworld_screen_index < kFirstSpecialArea && main_module_index == MODULE_OVERWORLD;
 }
 
+bool GameHook_FluteIsHeard(bool vendored) {
+  if (Flight_On())
+    return IsOutside() && (Flight_Offered() != 0 || (vendored && link_item_flute == kFluteAsleep));
+  return vendored || (OpenWorld_On(kOpenWorld_DarkFlute) && IsOutside());
+}
+
 uint16 GameHook_BirdLanding(int k, uint16 vendored) {
-  if (k >= kLandingSpots || !savegame_is_darkworld || !OpenWorld_On(kOpenWorld_DarkFlute))
+  if (k >= kLandingSpots)
+    return vendored;
+  bool dark = Flight_On() ? Flight_Arrive() : savegame_is_darkworld && OpenWorld_On(kOpenWorld_DarkFlute);
+  if (!dark)
     return vendored;
   if (k == kWalledSpot)
     link_x_coord += kWalledSpotStep;

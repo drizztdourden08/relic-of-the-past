@@ -1,31 +1,37 @@
 /* @layer bridge-wasm @kind logic */
+import type { FrameLight, ReachedLight, ShadowPicks } from './frame-light.type';
 import { lampDirection } from './lamp-direction';
-import { lightAt } from './light-at';
-import { CASTS_PER_BODY, FAINTEST_CAST, SHADOW_LIGHTS } from './renderer.constants';
-import type { CastPair, FrameLight, LiveLights, PlacedLight, ReachedLight, ShadowQuality, ShownPlace } from './renderer.type';
 import { placeLights } from './place-lights';
-import { strongestLights } from './strongest-lights';
+import { reachedLights } from './reached-lights';
+import { CASTS_PER_BODY, SHADOW_FADE_MS, SHADOW_LIGHTS } from './renderer.constants';
+import type { CastPair, LiveLights, ShadowQuality, ShownPlace } from './renderer.type';
+import { strongestIds } from './strongest-ids';
 
-const brightest = ({ color }: PlacedLight): number => Math.max(...color);
+const strongestOf = (reached: readonly ReachedLight[]): ReachedLight[] => {
+  const best = new Map<string, ReachedLight>();
+  for (const entry of reached) if (entry.weight > (best.get(entry.light.id)?.weight ?? 0)) best.set(entry.light.id, entry);
+  return [...best.values()];
+};
 
-const liveLights = (part: ShownPlace, moving: readonly FrameLight[], quality: ShadowQuality): LiveLights => {
+const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, picks, step }: { quality: ShadowQuality; picks: ShadowPicks; step: number }): LiveLights => {
   const placed = placeLights(part, moving);
-  const totals = new Map<PlacedLight, number>();
-  const wanted = part.place.casts.flatMap((cast) => {
-    const reached = placed.filter(({ castsShadows, carrier }) => castsShadows && carrier !== cast.number)
-      .map((light): ReachedLight => ({ light, weight: lightAt(part.scene, cast, light) * brightest(light) }))
-      .filter(({ weight }) => weight > FAINTEST_CAST);
-    for (const { light, weight } of reached) totals.set(light, Math.max(totals.get(light) ?? 0, weight));
-    return strongestLights(reached, CASTS_PER_BODY[quality]).map((entry) => ({ ...entry, cast }));
+  const bodies = part.place.casts.map((cast) => ({ cast, reached: reachedLights(part, cast, placed) }));
+  picks.lights = strongestIds(strongestOf(bodies.flatMap(({ reached }) => reached)), SHADOW_LIGHTS[quality], (id) => picks.lights.has(id));
+  const casting = [...picks.lights], fades = new Map<string, number>();
+  const pairs = bodies.flatMap(({ cast, reached }): CastPair[] => {
+    const wanted = strongestIds(reached, CASTS_PER_BODY[quality], (id) => (picks.pairs.get(`${cast.number}:${id}`) ?? 0) > 0);
+    return reached.flatMap(({ light }): CastPair[] => {
+      const key = `${cast.number}:${light.id}`, channel = casting.indexOf(light.id);
+      const isWanted = wanted.has(light.id) && channel >= 0;
+      const share = Math.min(1, Math.max(0, (picks.pairs.get(key) ?? 0) + (isWanted ? step : -step)));
+      if (share === 0) return [];
+      fades.set(key, share);
+      return channel < 0 ? [] : [{ cast, channel, light: { flat: lampDirection(cast, light), share } }];
+    });
   });
-  const casting = strongestLights([...totals].map(([light, weight]) => ({ light, weight })), SHADOW_LIGHTS[quality]);
-  const pairs = wanted.flatMap(({ cast, light, fade }): CastPair[] => {
-    const channel = casting.findIndex((entry) => entry.light === light);
-    const share = fade * (casting[channel]?.fade ?? 0);
-    return share > 0 ? [{ cast, channel, light: { flat: lampDirection(cast, light), share } }] : [];
-  });
-  const lights = placed.filter((light) => !light.isFixed || casting.some((entry) => entry.light === light));
-  return { lights, pairs, channels: lights.map((light) => casting.findIndex((entry) => entry.light === light)) };
+  picks.pairs = fades;
+  const lights = placed.filter(({ isFixed, id }) => !isFixed || picks.lights.has(id));
+  return { lights, pairs, channels: lights.map(({ id }) => casting.indexOf(id)) };
 };
 
 export { liveLights };

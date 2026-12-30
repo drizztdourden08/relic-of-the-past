@@ -6,7 +6,6 @@ import type { LightMixer, MixedLights } from '../moving-lights';
 import { hasFlame, roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
 import { frameState } from './frame-state';
-import { lampCone } from './lamp-cone';
 import {
   AREA_PX, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE, ROOM_GRID,
 } from './live-scene.constants';
@@ -23,13 +22,13 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     now.sinceLook += 1;
     if (isCarried && !now.isCarried && !now.scene) now.words = null;
     now.isCarried ||= isCarried;
-    if (now.words && now.hasCone === room.hasCone && now.sinceLook < LOOK_EVERY_FRAMES) return;
+    if (now.words && now.isDark === room.isDark && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;
     const tiles = room.tiles();
-    if (now.words && now.hasCone === room.hasCone && sameRoom(now.words, tiles.words)) return;
+    if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
     now.words = tiles.words.slice();
-    now.hasCone = room.hasCone;
-    if (now.isCarried || room.hasCone || hasFlame(now.words)) now.coming = roomSceneInSteps({ ...tiles, words: now.words }, lights, now.base);
+    now.isDark = room.isDark;
+    if (now.isCarried || room.isDark || hasFlame(now.words)) now.coming = roomSceneInSteps({ ...tiles, words: now.words }, lights, now.base);
     else Object.assign(now, { scene: null, coming: null });
   };
 
@@ -47,14 +46,13 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     const { core, view, time } = frame;
     const { scene, index } = now;
     if (!scene) return false;
-    const hasFlames = scene.lamps.length > 0 && (!room.isDark || room.hasTorches), cone = hasFlames ? null : lampCone(room, core);
-    const burns = hasFlames || (now.isCarried && !cone);
-    if (!burns && !cone) return false;
+    const hasFlames = scene.lamps.length > 0;
+    if (!room.original && !hasFlames && mixed.lights.length + mixed.glows.length === 0) return false;
     const home = [(index % ROOM_GRID) * AREA_PX, Math.floor(index / ROOM_GRID) * AREA_PX] as const;
     const corner = { left: view.left - home[0], top: view.top - home[1] };
     renderer.render({
       picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
-      mask: core.mask, mood: null, room: { burns, hasFlames, cone }, ...mixed, ...frameState(core), time, strength: now.strength,
+      mask: core.mask, mood: null, room: { ambient: 1 - room.darkness, plain: room.original, hasFlames }, ...mixed, ...frameState(core), time, strength: now.strength,
       places: [{ ...corner, home, casts: standingCasts(core.casts, corner, scene) }],
     });
     return true;
@@ -64,7 +62,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     rest: () => { Object.assign(now, EMPTY_ROOM); },
     draw: (frame, room) => {
       const { core, time } = frame;
-      const mixed = mixer.mix(frame), isCarried = mixed.lights.length > 0 || mixed.glows.length > 0;
+      const mixed = mixer.mix(frame), isCarried = mixed.lights.length + mixed.glows.length > 0;
       if (isSettled(core)) {
         if (now.index !== room.index) Object.assign(now, { ...EMPTY_ROOM, index: room.index, lastTime: now.lastTime });
         if (now.coming) goOn(now.coming);

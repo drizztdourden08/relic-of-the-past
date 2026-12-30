@@ -17,6 +17,7 @@ enum {
   kOwners = kSlots + kOtherPlayers_Max,
   kLinkSlots = 12,
   kHidden = 0xf0,
+  kArmosKnight = 0x53,
 };
 
 static LightCast s_cast[kLightCast_Max];
@@ -71,14 +72,18 @@ static uint8 NumberOf(int kind, int id, int slot) {
   return (uint8)++s_count;
 }
 
-// The ovals the game draws under a character: Link's two halves and the large one use cell 0x6c, the small
-// one is 0x38 under a sprite and 0x28 or 0x38 under Link in the air.
-static bool IsOvalCell(uint8 cell, bool link) {
-  return cell == 0x6c || cell == 0x38 || (link && cell == 0x28);
+// The ovals the game draws under a character. The first page of the sprite tiles always holds them: 0x6c is
+// half of the large one, 0x28 half of the middle one and 0x38 the small one. On the second page the same
+// numbers are parts of pictures: the point of a soldier's sword, an arrow, Ganon.
+static bool IsOvalCell(uint8 cell) { return cell == 0x6c || cell == 0x28 || cell == 0x38; }
+
+// The Armos Knights bring a disc of their own, in two halves of the second page.
+static bool IsArmosDisc(const OamEnt *entry, const uint8 *owner) {
+  return entry->charnum == 0xe4 && owner[0] == kReplaceCast_Sprite && owner[1] == kArmosKnight;
 }
 
-static bool IsOval(const OamEnt *entry, bool link) {
-  return entry->charnum == 0x6c || ((entry->flags & 1) == 0 && IsOvalCell(entry->charnum, link));
+static bool IsOval(const OamEnt *entry, const uint8 *owner) {
+  return (entry->flags & 1) ? IsArmosDisc(entry, owner) : IsOvalCell(entry->charnum);
 }
 
 // The lowest row of the oval with a pixel in it, in rows of the picture.
@@ -122,7 +127,7 @@ static void AddOthers(const Ppu *ppu) {
     if (number == kLightCast_None) continue;
     s_of_slot[kSlots + sprite->player] = number;
     s_cast[number - 1].height = (int16)JumpHeight(sprite->height);
-    if (!IsOvalCell(sprite->tile, true)) continue;
+    if (!IsOvalCell(sprite->tile)) continue;
     s_cast[number - 1].ground = (int16)OtherOvalRow(ppu, sprite);
     if (g_light_scene_flags & kLightScene_HideOvals) sprite->size = 0;
   }
@@ -139,7 +144,7 @@ void LightCast_Begin(Ppu *ppu) {
     const bool is_link = g_oam_player[slot] || (nobody && slot >= link && slot < link + kLinkSlots);
     if (nobody && !is_link) continue;
     const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0) : NumberOf(owner[0], owner[1], owner[3]);
-    if (IsOval(entry, is_link)) {
+    if (IsOval(entry, owner)) {
       if (number != kLightCast_None) s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
       if (g_light_scene_flags & kLightScene_HideOvals) Hide(ppu, slot);
       continue;

@@ -3265,7 +3265,7 @@ is_149_or_169:
       door_open_closed_counter = 0;
       if (a & 0x20) {
         // 0x169
-        if ((sram_progress_indicator & 0xf) >= 3)
+        if (!GameHook_TowerDoorOpens((sram_progress_indicator & 0xf) < 3))
           goto after;
         door_open_closed_counter = 24;
       }

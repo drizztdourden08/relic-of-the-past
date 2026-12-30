@@ -17,6 +17,7 @@ const PREFIXED_NEEDS: Readonly<Record<string, NeedReader>> = {
   [NEED_PREFIX.stage]: (value, { stage }) => stage >= Number(value),
   [NEED_PREFIX.before]: (value, { stage }) => stage < Number(value),
   [NEED_PREFIX.money]: (value, { rupees }) => rupees >= Number(value),
+  [NEED_PREFIX.trick]: (id, { tricks }) => tricks?.has(id) === true,
 };
 
 export { PREFIXED_NEEDS };

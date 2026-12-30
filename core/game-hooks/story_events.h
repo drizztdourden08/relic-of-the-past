@@ -50,4 +50,8 @@ bool GameHook_PrizeTaken(int palace);
 void GameHook_StoryGatesFrameEnd(void);
 int GameHook_StoryCount(int which);
 
+// The sage's talk (core/game-hooks/seed_goal.c), called for him alone. True: the goal of the seed is met and
+// is handed in here, and the hook has spoken.
+bool GameHook_GoalAtSage(int k);
+
 #endif  // GAME_HOOKS_STORY_EVENTS_H

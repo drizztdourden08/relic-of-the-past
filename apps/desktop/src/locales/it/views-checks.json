@@ -9,5 +9,7 @@
   "pin.label": "Fissa intestazione",
   "pin.description": "Tiene fissi riepilogo e filtri",
   "closed.label": "Da chiuso",
-  "closed.description": "Continua a notificare mentre questo tracker è chiuso"
+  "closed.description": "Continua a notificare mentre questo tracker è chiuso",
+  "goal.all": "Obiettivo",
+  "goal.some": "Obiettivo, ne bastano {count}"
 }

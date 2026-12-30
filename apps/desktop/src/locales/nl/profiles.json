@@ -1,6 +1,8 @@
 {
   "controls.absent.note": "Bewaard voor slots die dit profiel niet meer heeft. Ze komen terug als je de slots opnieuw toevoegt.",
   "controls.assignment.action": "Actie",
+  "controls.assignment.cancel": "Terug",
+  "controls.assignment.map": "Kaart",
   "controls.assignment.item": "Item",
   "controls.assignment.none": "Niet toegewezen",
   "controls.assignment.sword": "Zwaard",

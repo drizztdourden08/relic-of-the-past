@@ -1,8 +1,10 @@
 {
-  "role.action": "Handlingsknapp",
+  "role.action": "Handling",
   "role.action.text": "Lyfter, pratar, öppnar och rusar. I menyer tar den upp och lägger ner.",
-  "role.cancel": "Tillbakaknapp",
-  "role.cancel.text": "Svingar svärdet. I menyer går den tillbaka.",
+  "role.cancel": "Tillbaka",
+  "role.cancel.text": "Går tillbaka i menyer.",
+  "role.map": "Karta",
+  "role.map.text": "Öppnar kartan medan du spelar.",
   "rule.use": "Använd",
   "rule.toggle": "Använd, använd igen för att sluta",
   "rule.burst": "Använd, använd igen för att spränga",

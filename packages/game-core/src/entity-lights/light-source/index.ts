@@ -1,2 +1,2 @@
 /* @layer bridge-wasm @kind barrel */
-export { entitySource } from './entity-source';
+export { createEntitySource } from './create-entity-source';

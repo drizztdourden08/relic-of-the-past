@@ -6,6 +6,7 @@ import { clearMinigameTables } from '../../minigames';
 import { clearMedallionGates } from '../../medallion-gates';
 import { armBushes } from '../../bushes';
 import { armEnemies } from '../../enemies';
+import { armFlying } from '../../flying';
 import { armOpenStart } from '../../open-start';
 import { armSellerPrices } from '../../seller-prices';
 import { armStartItems } from '../../start-items';
@@ -14,6 +15,7 @@ import { clearRetroBow } from '../../retro-bow';
 import { clearRetroShelves } from '../../retro-shelf';
 import { setSessionStoryGates } from '../../story-gates';
 import { clearTelepathicHints } from '../../telepathic-hints';
+import { armSeedGoal } from '../../seed-goal';
 import { armUniversalKeys } from '../../universal-keys';
 import { seedLadders } from '../../together/seed-ladders';
 
@@ -30,8 +32,10 @@ const disarmItemBehavior = (): void => {
   armOpenStart();
   armBushes(undefined);
   armEnemies({});
+  armFlying();
   armStartItems({});
   armUniversalKeys();
+  armSeedGoal();
   clearItemPower();
   clearRetroShelves();
   clearRetroBow();

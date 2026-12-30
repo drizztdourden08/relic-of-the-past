@@ -137,6 +137,7 @@ const parseGameUIBuffer = (heap: Uint8Array, ptr: number): GameUIState => {
     },
     hostMenu: { holding: u8(O.hostMenuHolding) !== 0, activeItem: u8(O.hostMenuActiveItem) },
     fourSword: { isInside: u8(O.isInFourSwordPalace) !== 0, parts: u8(O.swordParts), basket: u8(O.riddleBasket) },
+    goal: { pieces: u8(O.goalPieces), bosses: u8(O.goalBosses), met: u8(O.goalMet), have: u8(O.goalHave), need: u8(O.goalNeed) },
   };
 };
 
