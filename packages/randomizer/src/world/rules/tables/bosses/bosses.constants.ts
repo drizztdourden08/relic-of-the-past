@@ -9,6 +9,11 @@ import {
 import { compileRule } from '../../rule-eval';
 import { all, has, option } from '../../rule-node-build';
 import { FINAL_FIGHT_SILVER_HITS } from '../../../final-fight.constants';
+import {
+  TOUGH_ARMOS, TOUGH_ARRGHUS, TOUGH_BLIND, TOUGH_HELMASAUR, TOUGH_KHOLDSTARE, TOUGH_LANMOLAS, TOUGH_LAST_FIGHT,
+  TOUGH_MOTHULA, TOUGH_TRINEXX, TOUGH_VITREOUS,
+} from './bosses-tough.constants';
+import { fightRuleOf } from './fight-rule-of';
 import type { ActorId } from '@rotp/game-data';
 import type { Rule } from '../../../world.type';
 
@@ -86,33 +91,41 @@ const agahnimDefeat: Rule = anyOf(hasSword, hasItem(ITEM.hammer), hasItem(ITEM.b
 
 const lastFightTakesHammer: Rule = compileRule(all(option('itemPower.hammerLastFight', true), has(ITEM.hammer)));
 
-const ganonDefeat: Rule = allOf(
+const ganonDefeat: Rule = fightRuleOf(allOf(
   anyOf(hasBeamSword, lastFightTakesHammer),
   hasFireSource,
   hasItem(ITEM.silverBow),
   arrows(FINAL_FIGHT_SILVER_HITS),
-);
+), TOUGH_LAST_FIGHT);
+
+const armosFight = fightRuleOf(armosDefeat, TOUGH_ARMOS);
+
+const lanmolasFight = fightRuleOf(lanmolasDefeat, TOUGH_LANMOLAS);
+
+const moldormFight = fightRuleOf(moldormDefeat);
+
+const trinexxFight = fightRuleOf(trinexxDefeat, TOUGH_TRINEXX);
 
 const BOSS_RULES: ReadonlyMap<ActorId, Rule> = new Map<ActorId, Rule>([
-  ['actor-138', armosDefeat],
-  ['actor-139', lanmolasDefeat],
-  ['actor-137', moldormDefeat],
-  ['actor-143', helmasaurDefeat],
-  ['actor-142', arrghusDefeat],
-  ['actor-141', mothulaDefeat],
-  ['actor-149', blindDefeat],
-  ['actor-144', kholdstareDefeat],
-  ['actor-145', vitreousDefeat],
-  ['actor-146', trinexxDefeat],
-  ['actor-147', trinexxDefeat],
-  ['actor-148', trinexxDefeat],
-  ['actor-140', agahnimDefeat],
+  ['actor-138', armosFight],
+  ['actor-139', lanmolasFight],
+  ['actor-137', moldormFight],
+  ['actor-143', fightRuleOf(helmasaurDefeat, TOUGH_HELMASAUR)],
+  ['actor-142', fightRuleOf(arrghusDefeat, TOUGH_ARRGHUS)],
+  ['actor-141', fightRuleOf(mothulaDefeat, TOUGH_MOTHULA)],
+  ['actor-149', fightRuleOf(blindDefeat, TOUGH_BLIND)],
+  ['actor-144', fightRuleOf(kholdstareDefeat, TOUGH_KHOLDSTARE)],
+  ['actor-145', fightRuleOf(vitreousDefeat, TOUGH_VITREOUS)],
+  ['actor-146', trinexxFight],
+  ['actor-147', trinexxFight],
+  ['actor-148', trinexxFight],
+  ['actor-140', fightRuleOf(agahnimDefeat)],
 ]);
 
 const FINAL_TOWER_SUB_BOSSES = {
-  bottom: armosDefeat,
-  middle: lanmolasDefeat,
-  top: moldormDefeat,
+  bottom: armosFight,
+  middle: lanmolasFight,
+  top: moldormFight,
 } as const;
 
 export { BOSS_RULES, FINAL_TOWER_SUB_BOSSES, ganonDefeat, lastFightTakesHammer };

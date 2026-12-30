@@ -13,11 +13,14 @@ const percentOf = ({ contents }: BushSetting, content: string): number => {
 };
 
 const bushPreview = (setting: BlockSetting): readonly Text[] =>
-  (setting.shared ? [SHARED_PLACE] : BUSH_PLACES).map(({ id, label }) => {
+  (setting.shared ? [SHARED_PLACE] : BUSH_PLACES).flatMap(({ id, label }) => {
     const place = settingOfPlace(setting, id) as BushSetting;
-    return msg('randomizer-world:block.bushes.preview', {
-      way: place.way, enemy: percentOf(place, 'enemy'), nothing: percentOf(place, 'nothing'), get place() { return optionText(label); },
+    const { way, ambush: [from, to] } = place;
+    const holds = msg('randomizer-world:block.bushes.preview', {
+      way, enemy: percentOf(place, 'enemy'), nothing: percentOf(place, 'nothing'), get place() { return optionText(label); },
     });
+    if (way === 'custom' || to === 0) return [holds];
+    return [holds, msg('randomizer-world:block.bushes.preview.ambush', { from, to, same: from === to ? 'yes' : 'no' })];
   });
 
 export { bushPreview };
