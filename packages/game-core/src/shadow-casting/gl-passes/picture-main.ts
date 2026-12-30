@@ -91,12 +91,17 @@ void main() {
   vec3 art = artAt(frame);
   vec2 area = frame + u_view, wet = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u || mask.r == 6u) ? frame : vec2(-1.0);
   bool isHud = mask.r == 4u;
-  vec2 low = max(vec2(0.0), u_drawn.xy + u_view), high = min(u_size, u_drawn.zw + u_view);
+  bool isGone = u_isGone > 0.5;
+  vec2 low = isGone ? vec2(0.0) : max(vec2(0.0), u_drawn.xy + u_view), high = isGone ? u_size : min(u_size, u_drawn.zw + u_view);
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
   vec2 past = max(vec2(0.0), max(low - area, area - high));
   bool isBeyond = max(past.x, past.y) > 0.0 && mask.r != 6u;
-  float edge = pastEdge(area, low, high);
-  if (isBeyond) {
+  float edge = isBeyond ? max(past.x, past.y) : isGone ? -1e3 : pastEdge(area, low, high);
+  if (isGone && mask.r != 6u) {
+    art = landAt(clamp(area, vec2(0.5), u_size - 0.5));
+    mask = uvec2(1u, 0u);
+    wet = vec2(-1.0);
+  } else if (isBeyond) {
     if (u_air.w < 0.5) { o_color = vec4(vec3(0.0), 1.0); return; }
     area = turnedBack(area, low, high);
     frame = area - u_view;

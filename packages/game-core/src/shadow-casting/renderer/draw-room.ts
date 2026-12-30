@@ -7,6 +7,7 @@ import { doorInputs } from './door-inputs';
 import { drawCasts } from './draw-casts';
 import { drawGlow } from './draw-glow';
 import { drawLive } from './draw-live';
+import { drawnOf } from './drawn-of';
 import { ROOM_SKY } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, RoomLook, ShownPlace } from './renderer.type';

@@ -120,12 +120,16 @@ interface SceneSlot {
   textures: SceneTextures;
   layers: BakedLayers;
   baked: { light: string; flash: string; lamps: boolean };
+  shownFrom: number | null;
+  goneFrom: number | null;
 }
 
 interface ShownPlace {
   slot: SceneSlot;
   scene: LightScene;
   place: LitPlace;
+  share: number;
+  isGone: boolean;
 }
 
 interface CastLight {

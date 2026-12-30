@@ -5,6 +5,7 @@ import type { AreaTiles } from '../area-tiles';
 import type { CoreLightFrame } from '../core-frame';
 import { sceneInSteps } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
+import { CROSSING_MS } from '../renderer/renderer.constants';
 import { FIRST_SCROLL_STEP, KEPT_PLACES, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE, TILES_READY_STEP } from './live-scene.constants';
 import type { ComingPlace, LivePlace, LivePlaces } from './live-scene.type';
 import { sameWords } from './same-words';
@@ -13,7 +14,7 @@ const isLoading = ({ mainModule, submodule }: CoreLightFrame): boolean =>
   mainModule !== PAUSE_MODULE && submodule >= FIRST_SCROLL_STEP && submodule < TILES_READY_STEP;
 
 const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
-  const now: { places: LivePlace[]; kept: LivePlace[]; coming: ComingPlace | null; sinceLook: number } = { places: [], kept: [], coming: null, sinceLook: 0 };
+  const now: { places: LivePlace[]; kept: LivePlace[]; coming: ComingPlace | null; sinceLook: number; settledFrom: number | null } = { places: [], kept: [], coming: null, sinceLook: 0, settledFrom: null };
 
   const show = (places: LivePlace[]): void => {
     now.places = places;
@@ -52,15 +53,24 @@ const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
     else build(project, core.area, tiles);
   };
 
+  const settle = ({ submodule, area }: CoreLightFrame, time: number): void => {
+    const here = now.places.at(-1);
+    if (now.places.length < 2 || submodule !== 0 || here?.area !== area) {
+      now.settledFrom = null;
+      return;
+    }
+    now.settledFrom ??= time;
+    if (time - now.settledFrom > CROSSING_MS) show([here]);
+  };
+
   return {
     list: () => now.places,
     area: () => now.places.at(-1)?.area ?? NO_AREA,
-    follow: (project, core) => {
+    follow: (project, core, time) => {
       if (now.coming && now.coming.area !== core.area) now.coming = null;
       if (now.coming) goOn(now.coming);
       else if (!isLoading(core)) look(project, core);
-      const here = now.places.at(-1);
-      if (now.places.length > 1 && core.submodule === 0 && here?.area === core.area) show([here]);
+      settle(core, time);
     },
     clear: () => {
       now.coming = null;

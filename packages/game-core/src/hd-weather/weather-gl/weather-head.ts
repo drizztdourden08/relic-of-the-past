@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { LAND_FOLD } from '../../land-end/land-fold';
 import { LAND_PAST } from '../../land-end/land-past';
 
 const WEATHER_HEAD = `#version 300 es
@@ -19,7 +20,7 @@ uniform float u_zoom;
 uniform float u_rain;
 uniform float u_open;
 uniform float u_goesOn;
-${LAND_PAST}
+${LAND_PAST}${LAND_FOLD}
 
 float hash(vec2 at) {
   vec3 p = fract(vec3(at.xyx) * 0.1031);

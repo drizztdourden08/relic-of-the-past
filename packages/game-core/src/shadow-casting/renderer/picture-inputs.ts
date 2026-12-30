@@ -22,12 +22,12 @@ const layerTextures = ({ picture, mask, layers: { casts, tints, live, paint, rel
   };
 };
 
-const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, place }: ShownPlace, { sun, mood, hasGround, hasSky, flash }: PictureLight) => {
-  const { view, time, strength } = frame;
+const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, { sun, mood, hasGround, hasSky, flash }: PictureLight) => {
+  const { slot, scene, place, isGone } = part, { view, time, strength } = frame;
   const { colors, air } = mood;
   return {
     textures: layerTextures(renderer, slot),
-    floats: { u_time: time / 1000, u_strength: strength, u_dusk: colors.drain, ...wetFloats(time) },
+    floats: { u_time: time / 1000, u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, ...wetFloats(time) },
     vectors: {
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
@@ -37,7 +37,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, pla
       u_grade: [colors.saturation, colors.contrast, colors.exposure, colors.vignette],
       u_air: [air.shafts, air.clouds, air.depth, frame.goesOn ? 1 : 0], u_more: [mood.lamps, air.sparkle, air.bloom, air.dust],
     },
-    lists: { u_cast: castList(place), u_castLight: castLights({ slot, scene, place }, frame.lights) },
+    lists: { u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
   };
 };
 

@@ -23,13 +23,17 @@ float play(vec2 area, float leaves) {
   return 1.0 + wide * 0.16 + gust * 0.14 + fine * mix(0.10, 0.42, leaves);
 }
 
+vec2 beside(vec2 neighbour) { return u_air.w > 0.5 ? smoothstep(vec2(0.0), vec2(60.0), neighbour) : vec2(1.0); }
+
 float stays(vec2 area) {
   vec2 away = -normalize(u_sun.xy);
   vec2 far = u_size - area;
   vec2 ahead = vec2(away.x > 0.0 ? far.x : area.x, away.y > 0.0 ? far.y : area.y);
   vec2 behind = u_size - ahead;
   vec2 alongside = 1.0 - smoothstep(vec2(0.1), vec2(0.5), abs(away));
-  vec2 share = max(1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead), (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside);
+  vec2 before = beside(-u_view - u_drawn.xy), after = beside(u_drawn.zw + u_view - u_size);
+  vec2 aheadBeside = mix(before, after, greaterThan(away, vec2(0.0))), behindBeside = mix(after, before, greaterThan(away, vec2(0.0)));
+  vec2 share = max((1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead)) * aheadBeside, (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside * behindBeside);
   return (1.0 - share.x) * (1.0 - share.y);
 }
 
