@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightSpot, SceneWindows, SheetSpot, WindowPatch } from './windows.type';
-import { ringSum } from './ring-sum';
 import { SHEET_CHANNELS } from './windows.constants';
 
 const writeSheet = (data: Uint8Array, width: number, { sheet, left, top, hot }: SheetSpot): void => {
@@ -15,14 +14,14 @@ const writeSheet = (data: Uint8Array, width: number, { sheet, left, top, hot }: 
 
 const sceneWindows = (spots: readonly LightSpot[]): SceneWindows | null => {
   if (spots.length === 0) return null;
-  const width = Math.max(...spots.map(({ sheet }) => sheet.width)) * 2, height = spots.reduce((sum, { sheet }) => sum + sheet.height, 0);
+  const width = Math.max(...spots.map(({ core }) => core.width)) * 2, height = spots.reduce((sum, { core }) => sum + core.height, 0);
   const data = new Uint8Array(width * height * SHEET_CHANNELS), patches: WindowPatch[] = [];
   let row = 0;
-  for (const { habit, seed, x, y, sheet, hot, core, halo } of spots) {
-    writeSheet(data, width, { sheet: ringSum(sheet, core), left: 0, top: row, hot });
-    writeSheet(data, width, { sheet: ringSum(sheet, halo), left: width / 2, top: row, hot: 0 });
-    patches.push({ habit, seed, x, y, width: sheet.width, height: sheet.height, row });
-    row += sheet.height;
+  for (const { habit, seed, x, y, hot, core, halo, isDoor } of spots) {
+    writeSheet(data, width, { sheet: core, left: 0, top: row, hot });
+    writeSheet(data, width, { sheet: halo, left: width / 2, top: row, hot: 0 });
+    patches.push({ habit, seed, x, y, width: core.width, height: core.height, row, isDoor });
+    row += core.height;
   }
   return { width, height, data, patches };
 };

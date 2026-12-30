@@ -39,7 +39,7 @@
   "item-sheen.description": "Faz os itens no mundo reluzirem a cada segundo ou so, para que um item no chão se destaque do cenário",
   "section.enhancements-indoor.title": "Interiores / Masmorras",
   "hide-space-beyond-walls.label": "Ocultar espaço além das paredes",
-  "hide-space-beyond-walls.description": "Escurece o espaço além das paredes de uma casa, caverna ou do santuário. A sala em si e as masmorras não mudam",
+  "hide-space-beyond-walls.description": "Escurece o espaço além das paredes de uma casa, caverna ou do santuário. Com Luz e sombras, também nas masmorras",
   "clear-old-room-enemies.label": "Remover inimigos entre salas",
   "clear-old-room-enemies.description": "Quando a próxima sala usa outras imagens de inimigos, os da sala que você deixa somem antes de a vista rolar. No jogo original eles podem virar blocos embaralhados",
   "section.appearance.title": "Aparência",

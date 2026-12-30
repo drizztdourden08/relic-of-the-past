@@ -90,7 +90,7 @@ export type { GroundCell, GroundLevels, RoomGroundCell, RoomGroundLevels } from 
 export { addedLampsOf } from './added-lamps';
 export type { AddedLamp } from './added-lamps';
 export { outdoorDoorsOf } from './outdoor-doors';
-export type { DoorKind, OutdoorDoor } from './outdoor-doors';
+export type { DoorKind, DoorWay, OutdoorDoor } from './outdoor-doors';
 export { outdoorWindowsOf } from './outdoor-windows';
 export type { OutdoorWindow, OutdoorWindowDrawing, WindowGlow, WindowGlowColor, WindowTiles } from './outdoor-windows';
 export { roomLightsOf } from './room-lights';

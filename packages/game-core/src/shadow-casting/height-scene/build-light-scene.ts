@@ -13,7 +13,7 @@ import { packScene } from './pack-scene';
 const buildLightScene = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): LightScene => {
   const { draft, lamps, spots } = drawObjects(project, screen, area);
   cleanEdges(draft, area, screenGround(project, screen));
-  return { ...packScene(draft, groundBase(area, screen, project), lamps), land: areaColors(area, area.palette), windows: sceneWindows(spots) };
+  return { ...packScene(draft, groundBase(area, screen, project), lamps), land: areaColors(area, area.palette), panes: sceneWindows(spots) };
 };
 
 export { buildLightScene };

@@ -14,6 +14,7 @@ interface WindowPatch extends WindowHours {
   width: number;
   height: number;
   row: number;
+  isDoor: boolean;
 }
 
 interface SceneWindows {
@@ -55,11 +56,9 @@ interface SheetSpot {
   hot: number;
 }
 
-interface PixelBox {
+interface PixelBox extends PatchSize {
   x: number;
   y: number;
-  width: number;
-  height: number;
 }
 
 interface OpenHole {
@@ -82,13 +81,14 @@ interface LightSpot extends WindowHours {
   key: string;
   x: number;
   y: number;
-  sheet: LightSheet;
+  core: LightSheet;
+  halo: LightSheet;
   hot: number;
-  core: readonly GlowRing[];
-  halo: readonly GlowRing[];
+  hole: OpenHole | null;
+  isDoor: boolean;
   lamp: SpotLamp | null;
 }
 
 type Rgb = readonly [red: number, green: number, blue: number];
 
-export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, SpotLamp, WindowHours, WindowPatch };
+export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, SpotLamp, WindowHours, WindowPatch };

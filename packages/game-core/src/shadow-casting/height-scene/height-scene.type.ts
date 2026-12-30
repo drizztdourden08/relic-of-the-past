@@ -76,6 +76,26 @@ interface SceneLamp {
   hours?: WindowHours;
 }
 
+interface SceneWindow {
+  x: number;
+  y: number;
+  faces: readonly [across: number, down: number];
+  foot: number;
+  halfWidth: number;
+  hasGlass: boolean;
+  gain: number;
+  color: readonly [red: number, green: number, blue: number];
+  share: number;
+}
+
+interface LampPicture {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  data: Uint8Array;
+}
+
 interface LightScene {
   width: number;
   height: number;
@@ -86,7 +106,10 @@ interface LightScene {
   lamps: SceneLamp[];
   highest: number;
   land: Uint8ClampedArray | null;
-  windows: SceneWindows | null;
+  panes: SceneWindows | null;
+  windows: readonly SceneWindow[];
+  glass: Uint8Array | null;
+  added: Uint8Array | null;
 }
 
 interface SceneDraft {
@@ -175,6 +198,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
 };
