@@ -120,7 +120,7 @@ static bool SetPicturesDrawn(void) {
 static void ApplyAssetSlots(bool on, bool held) {
   for (int i = 0; i < kLangAsset_Count; i++) {
     uint32 pack_size = 0;
-    const uint8 *pack = i == kIntroSlot ? JaGraphics_IntroTilemap(&pack_size) : NULL;
+    const uint8 *pack = i == kIntroSlot ? JaGraphics_IntroTilemap(&pack_size) : JaLayoutWords_Tilemap(i, &pack_size);
     bool host = on && g_assets[i].data != NULL && LanguageScreens_PieceOn(SlotPiece(i)) && !(held && i >= kFirstMenuSlot) && !SelectSlotOff(i) && (i != kIntroSlot || SetPicturesDrawn());
     if (pack != NULL) {
       g_asset_ptrs[kSlotAsset[i]] = pack;

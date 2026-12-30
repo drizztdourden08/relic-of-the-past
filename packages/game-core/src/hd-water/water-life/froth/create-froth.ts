@@ -10,7 +10,7 @@ const flightOf = ({ rise }: Fleck): number => (2 * rise) / PULL;
 
 const highOf = ({ rise, age }: Fleck): number => Math.max(0, rise * age - (PULL * age * age) / 2);
 
-const born = ({ places, left, top, width, height }: LifeFrame, step: number): Fleck[] => places.flatMap(({ ground, home }) => ground.feet.flatMap((foot) => {
+const born = ({ places, shown, left, top, width, height }: LifeFrame, step: number): Fleck[] => (shown.hasFalls ? places : []).flatMap(({ ground, home }) => ground.feet.flatMap((foot) => {
   const x = home[0] + foot.left - left, y = home[1] + foot.y - top;
   if (x > width || x + foot.right - foot.left < 0 || y < 0 || y > height + PULL) return [];
   const wanted = halfOf(foot) * 2 * BORN_PER_PX * step;
