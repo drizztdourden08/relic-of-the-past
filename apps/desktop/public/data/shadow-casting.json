@@ -9071,7 +9071,7 @@
       },
       "colors": {
         "shade": "#a6a6f2",
-        "shadeStrength": 0.56,
+        "shadeStrength": 0.66,
         "saturation": 0.92,
         "contrast": 0.95,
         "exposure": 1.14,
@@ -9127,10 +9127,10 @@
       },
       "colors": {
         "shade": "#8481d8",
-        "shadeStrength": 0.48,
+        "shadeStrength": 0.7,
         "saturation": 1,
         "contrast": 1,
-        "exposure": 1.15,
+        "exposure": 1.2,
         "vignette": 0.42
       },
       "air": {
