@@ -34,17 +34,17 @@ catalogs:
       specifier: ^8.0.2
       version: 8.0.2
     '@drizztdourden08/brock-build':
-      specifier: ^0.133.0
-      version: 0.133.0
+      specifier: ^0.134.1
+      version: 0.134.1
     '@drizztdourden08/brock-lint-config':
-      specifier: ^0.133.0
-      version: 0.133.0
+      specifier: ^0.134.1
+      version: 0.134.1
     '@drizztdourden08/brock-plugin-snes':
-      specifier: ^0.133.0
-      version: 0.133.0
+      specifier: ^0.134.1
+      version: 0.134.1
     '@drizztdourden08/brock-thread':
-      specifier: ^0.133.0
-      version: 0.133.0
+      specifier: ^0.134.1
+      version: 0.134.1
     '@drizztdourden08/tessera':
       specifier: '>=0.154.0 <1'
       version: 0.154.0
@@ -155,16 +155,16 @@ importers:
     devDependencies:
       '@drizztdourden08/brock-build':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@drizztdourden08/brock-lint-config':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@drizztdourden08/brock-plugin-snes':
         specifier: 'catalog:'
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(@types/node@24.19.1)(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(@types/node@24.19.1)(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@drizztdourden08/brock-thread':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@drizztdourden08/standards':
         specifier: ^0.21.0
         version: 0.21.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
@@ -256,47 +256,47 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       '@drizztdourden08/brock-catalog':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@drizztdourden08/brock-display':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(koffi@3.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(koffi@3.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-electron':
-        specifier: ^0.133.0
-        version: 0.133.0(electron@42.4.0)
+        specifier: ^0.134.1
+        version: 0.134.1(electron@42.4.0)
       '@drizztdourden08/brock-i18n':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-input':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-mcp':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@3.25.76)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@3.25.76)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-msu':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-port-kit':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-randomizer':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-react':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-secrets':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-tools':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-updater':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera':
         specifier: 'catalog:'
         version: 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
@@ -456,10 +456,10 @@ importers:
         version: 8.4.0
       '@drizztdourden08/brock-build':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@drizztdourden08/brock-lint-config':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@iconify/types':
         specifier: ^2.0.0
         version: 2.0.0
@@ -575,7 +575,7 @@ importers:
     devDependencies:
       '@drizztdourden08/brock-build':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.1
@@ -655,7 +655,7 @@ importers:
     devDependencies:
       '@drizztdourden08/brock-build':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.1
@@ -712,8 +712,8 @@ importers:
   packages/asset-extraction:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       js-yaml:
         specifier: ^4.1.1
         version: 4.2.0
@@ -741,8 +741,8 @@ importers:
   packages/design:
     dependencies:
       '@drizztdourden08/brock-msu':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera':
         specifier: 'catalog:'
         version: 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
@@ -793,8 +793,8 @@ importers:
   packages/features:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/game-data':
         specifier: workspace:*
         version: link:../game-data
@@ -812,11 +812,11 @@ importers:
   packages/game-core:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@drizztdourden08/brock-display':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(koffi@3.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(koffi@3.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@rotp/asset-extraction':
         specifier: workspace:*
         version: link:../asset-extraction
@@ -836,8 +836,8 @@ importers:
   packages/game-data:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/asset-extraction':
         specifier: workspace:*
         version: link:../asset-extraction
@@ -851,8 +851,8 @@ importers:
   packages/hub-contracts:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/game-data':
         specifier: workspace:*
         version: link:../game-data
@@ -889,7 +889,7 @@ importers:
     devDependencies:
       '@drizztdourden08/brock-thread':
         specifier: 'catalog:'
-        version: 0.133.0(@types/node@25.9.2)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@25.9.2)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@25.9.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+        version: 0.134.1(@types/node@25.9.2)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@25.9.2)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@25.9.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       tsx:
         specifier: ^4.23.12
         version: 4.23.12
@@ -897,8 +897,8 @@ importers:
   packages/hud:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/features':
         specifier: workspace:*
         version: link:../features
@@ -912,11 +912,11 @@ importers:
   packages/input-mapping:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@drizztdourden08/brock-input':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@rotp/features':
         specifier: workspace:*
         version: link:../features
@@ -931,8 +931,8 @@ importers:
   packages/languages:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/asset-extraction':
         specifier: workspace:*
         version: link:../asset-extraction
@@ -952,8 +952,8 @@ importers:
   packages/msu:
     dependencies:
       '@drizztdourden08/brock-msu':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@rotp/features':
         specifier: workspace:*
         version: link:../features
@@ -970,8 +970,8 @@ importers:
   packages/navigation:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@iconify-icons/game-icons':
         specifier: ^1.2.1
         version: 1.2.1
@@ -988,8 +988,8 @@ importers:
   packages/packs:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/asset-extraction':
         specifier: workspace:*
         version: link:../asset-extraction
@@ -1029,8 +1029,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/run-record':
         specifier: workspace:*
         version: link:../run-record
@@ -1044,11 +1044,11 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@drizztdourden08/brock-randomizer':
-        specifier: ^0.133.0
-        version: 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        specifier: ^0.134.1
+        version: 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@rotp/asset-extraction':
         specifier: workspace:*
         version: link:../asset-extraction
@@ -1069,8 +1069,8 @@ importers:
   packages/roms:
     dependencies:
       '@drizztdourden08/brock-core':
-        specifier: ^0.133.0
-        version: 0.133.0
+        specifier: ^0.134.1
+        version: 0.134.1
       '@rotp/asset-extraction':
         specifier: workspace:*
         version: link:../asset-extraction
@@ -1505,8 +1505,8 @@ packages:
     resolution: {integrity: sha512-UEOMxSGgSuKeCQyDMrbohX8/qgfvdTCbubfsf8kYmwiMALkIW0Km24bMbKUz6C7Ch8MFGmRNBvzIIasr3V0grg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/archipelia-lobby-protocol/1.9.0/cda1068255977e932587e8497f99ed64f8a19fee}
     engines: {node: '>=24'}
 
-  '@drizztdourden08/brock-build@0.133.0':
-    resolution: {integrity: sha512-ZCWoaEXyYZBihSjQZaMUiSGLQHBIMQ8NppR0R/ftAaFlQNxk9E53BN39AMkeH6QDGmAvnKkjVe77Yr3RgQk6zA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-build/0.133.0/6dda1c8b609870ad53edd538c6630a7edbc922ef}
+  '@drizztdourden08/brock-build@0.134.1':
+    resolution: {integrity: sha512-upLXgdmcZDaK2Zu+TYRDPDFYWf5aplQ7bCsWTQqU/skgP0AfdQwn9gusmfpiP9JK2x5g3MpC+/1kBcxcAXS8PQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-build/0.134.1/1c26257648e16d47b16aebc22a7833439d9b2828}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -1521,8 +1521,8 @@ packages:
       playwright-core:
         optional: true
 
-  '@drizztdourden08/brock-catalog@0.133.0':
-    resolution: {integrity: sha512-gmGRK361RFixJOVd9L6rudlZBnOG/hqaGwYk71D68/yGcvvR93Bf0S8crr2bVX8sgOeNqA5xKcAZo3jDCZIhbA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-catalog/0.133.0/1d6289bcf0d935e205509f4ea60240165696b282}
+  '@drizztdourden08/brock-catalog@0.134.1':
+    resolution: {integrity: sha512-75wB1Q/MSMRxbsGlOHBd8SXKAvytqMjusn9N1P9axhahlgQlxyaqO87sHeRqQhcs0URyd+Z2tFZMX+0/cFT0pw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-catalog/0.134.1/c989cec63712194223403b759f940dc72b59b48e}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '>=0.27.0'
@@ -1530,12 +1530,12 @@ packages:
       react: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/brock-core@0.133.0':
-    resolution: {integrity: sha512-C4x/SmtoSMzkrmiAWyQ+mFtXzzUpeTmRWKOmlAimBTO2phVfszGxJnM1vJQ7aGKdCM//ry+cq4vcHP3pHK6x2A==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-core/0.133.0/5657e194b3b69243fc21dc7a81d5c6247f82dffb}
+  '@drizztdourden08/brock-core@0.134.1':
+    resolution: {integrity: sha512-PMcp2YAqz8wNhbcgSDOsXQATLYzrsKSfIutN2Ua5ViSHSAtOfJLSGcwg+32K4Fm2qufwbZnGxAiCsG2OMNaiOQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-core/0.134.1/1b350a21d77484bf74c5c535432934de055cc6a3}
     engines: {node: '>=24'}
 
-  '@drizztdourden08/brock-display@0.133.0':
-    resolution: {integrity: sha512-JH8rVnOmj6tAmvPuiGy0rRkjfbzw38GsbqcuqO+lRerdLHHOqGBj3na5+jPQaMzRa0WyadCMSbj9JM1Tm+sFvg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-display/0.133.0/d0572e61070519eeb34b031bceb19b7c1b480e22}
+  '@drizztdourden08/brock-display@0.134.1':
+    resolution: {integrity: sha512-LGCSmOzbGfU08W991ebYoUE0yfRM56A15MX/lkNjjN32IiZAaXDmuoAv80gRzJ5LoSfMTqbYVonj/NZEGeL+AA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-display/0.134.1/7a72fc4fce439320b0a75d84d7c077ba0a350da4}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '*'
@@ -1547,14 +1547,14 @@ packages:
       koffi:
         optional: true
 
-  '@drizztdourden08/brock-electron@0.133.0':
-    resolution: {integrity: sha512-JaPo7PKwS03Bbp3IL69dZ0YCNhaEYFpJd9Al3kC0MMiQvTQ3qMkcBTuD5UwU4hArULkNYnwOqO7y+EaV6oqUbg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-electron/0.133.0/857f6cecc09301270be0621eee9a5c4354a95a43}
+  '@drizztdourden08/brock-electron@0.134.1':
+    resolution: {integrity: sha512-nlwcOdxiHQYmy/9jPdcRPDVmbO2uKQgwjpN0Nk5PkMLQuLXfcLtMhAoYaVXTjafV98Emj9qJCE1nDGUXxr39lg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-electron/0.134.1/ff0d2498cd85e963e394412e1220860ceb13ff8e}
     engines: {node: '>=24'}
     peerDependencies:
       electron: '>=38'
 
-  '@drizztdourden08/brock-i18n@0.133.0':
-    resolution: {integrity: sha512-lEBBD8li3GPK+R8X2I2EpptbmWvM25KPsl4c3jw83T7VLgBp8bH0kTlGVcmjEO2T6GPDj+DrvS9dy+J+y1u+1g==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-i18n/0.133.0/d0420a40c39a336d15e36a607d1a6d00f35e4b2d}
+  '@drizztdourden08/brock-i18n@0.134.1':
+    resolution: {integrity: sha512-RQu7VEElD1dfHSOoX3jdx+ZmfzBboIe107N+Aw8RYBmgZckqTm1CJVTVaN3Lg6uyVXQZLQcUTt+g4w6vZl1ljw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-i18n/0.134.1/e0f7ecc08d977db4e5c4f89dd34b3ef9edebd9bc}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '*'
@@ -1562,8 +1562,8 @@ packages:
       react: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/brock-input@0.133.0':
-    resolution: {integrity: sha512-um5+wnJqbkJjaEUzaXz6UpKca/PONKQzm5lYg5iIPTe+3MJCBy62Nr21Iu/B5hzILZbvRMlqgHdxmg5V5Y/Ulw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-input/0.133.0/5ad62de2ec39555bf2eef6fb2acc8be41ba175da}
+  '@drizztdourden08/brock-input@0.134.1':
+    resolution: {integrity: sha512-/KRLrkotvd4N9DsV0Rwz5LenO49bvw2TMD1FsttvAnBUFrkgIHfSC3dyZylEumWRlIuUIwgkn+HUsbr6uuHW1A==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-input/0.134.1/70f8251df5e884cdcadbfc54b91ec0fe9a992452}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '>=0.60.0'
@@ -1571,8 +1571,8 @@ packages:
       react: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/brock-lint-config@0.133.0':
-    resolution: {integrity: sha512-yqa0EehMRqX1qqmagoVHn83dwIcpajI8R8jB5VZkOvyV41nO2RArlHZAaHumEyNGzEQVyvGOUSoYa+YX3vz1lw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-lint-config/0.133.0/f60ebce49d8d248c6aa600fdfdaef6b6b0df60fa}
+  '@drizztdourden08/brock-lint-config@0.134.1':
+    resolution: {integrity: sha512-rzydXWzvFpwNZJiemwcoKNpLrAQaPweAXnjmovJRLKBsaL0H68rjVnPNBDyNmDPSp01QAzyH3UMrpNaplmvBZw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-lint-config/0.134.1/86cbcdd03ee6bd92ac2f6b453c00bbe29575407b}
     engines: {node: '>=24'}
     peerDependencies:
       eslint: ^10.0.0
@@ -1584,28 +1584,28 @@ packages:
       stylelint:
         optional: true
 
-  '@drizztdourden08/brock-mcp@0.133.0':
-    resolution: {integrity: sha512-5R1RJJCYzc5zuFpih0NUoriWpBmJPv5GYJPU+rrl8EbYglsC8zg03HiOULNP6tXuyHhWCWLbAKUhIAQv9Ld89g==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-mcp/0.133.0/61dd976a6feb92bc9791a24c49827863e171c3d9}
+  '@drizztdourden08/brock-mcp@0.134.1':
+    resolution: {integrity: sha512-2PYnTcd2AfMohfSrvN1UXl2q7nvYBC47+7xUmx3Xapfqc8f3ckE7KPoggLteu1TaLu97eH7Z6/wegUHoR5HDTQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-mcp/0.134.1/ed21e54c43422c1c711a8f968c4b80f2dd21dfe5}
     engines: {node: '>=24'}
     peerDependencies:
       electron: '>=38'
       react: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/brock-msu@0.133.0':
-    resolution: {integrity: sha512-vL5PEidS3/CuXWhv6MEkUyGFan82FsMsSGVBqAZh6cqkeFO7Y3ib+5eQ5h9X8eaq5tYHhlG2VN4IlIV+hu6XbA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-msu/0.133.0/97635af952b70e60553d0bba00b4ec74a1ccb0fc}
+  '@drizztdourden08/brock-msu@0.134.1':
+    resolution: {integrity: sha512-6cLmOF0w+k1oh/8Ae4d+h7+CGpcHYBccgvNAFHU1JKWYyfosYbcOPPHm9FGyBMTDtPQrcBk2D+uIwwhkB1IzJQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-msu/0.134.1/590bb592ed948f6fd287947c208ddabab7e85ec2}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '>=0.87.0 <1'
       electron: '>=38'
       react: ^19.0.0
 
-  '@drizztdourden08/brock-plugin-snes@0.133.0':
-    resolution: {integrity: sha512-+HTNEBXXFfNmDnUaUr3zJLSl8XUK/K/7CuYMj1eoPnVAekJRSmNY9n3GYdSKRaz3GSwLsIt3VCQKw9JzvynUHA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-plugin-snes/0.133.0/e97f83fe9410680495b3fa71f1459b4223f0c8da}
+  '@drizztdourden08/brock-plugin-snes@0.134.1':
+    resolution: {integrity: sha512-bNYYU/Wly461sdO0Qm+fRaU7KHYRwqvQ8k0aiX1AfUBvUK/QJ/pM2pOELdAgRBBLK9bYWDG3ht1eUNNwVRYPjA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-plugin-snes/0.134.1/41733db26e30ffefb3942d147ff582e2f701c1a4}
     engines: {node: '>=24'}
 
-  '@drizztdourden08/brock-port-kit@0.133.0':
-    resolution: {integrity: sha512-JbomhZpWsHhvf5p2kk1/qtmwSMlyc56WSvwjMjnwD57OaeCOau+tR3W/t8np8wZAdaLSvH7AGWklSaaT/Yfggw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-port-kit/0.133.0/1ec830dfc50b5b8fbb2496ffeec4a39e28984469}
+  '@drizztdourden08/brock-port-kit@0.134.1':
+    resolution: {integrity: sha512-KiIB37kyPHYI9w7cevZm6bKiK6lw7dN8SE3oDGfmegBNKnI3RyBcsfVy1jRfoP+kh2FJB3y/EJEKY3Uny2MkZw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-port-kit/0.134.1/b8fd8097f2d29bdb4a6b635b8b8c52a0180c5fb0}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -1613,8 +1613,8 @@ packages:
       electron: '>=38'
       react: ^19.0.0
 
-  '@drizztdourden08/brock-randomizer@0.133.0':
-    resolution: {integrity: sha512-sSBjaM8VzgPby7Pnhw0ud3Y9Hw+uw9k40NHc2TOQpS0/dejk625eZn/AOuIjRAXTIKWae1yoomWhb/ho13jUgw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-randomizer/0.133.0/a05ed15d4aa26947f1cc6d39e81509f274a541f4}
+  '@drizztdourden08/brock-randomizer@0.134.1':
+    resolution: {integrity: sha512-PTyh4snSmFmoieuDRAOPfwjMEbdi7LO3t0eNVrlRjqiII6WyInfqIQp8PuweeMfMLUSjaF3ox4kf/t7Hw5eOcg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-randomizer/0.134.1/3776a98252810683b31ea4eeb63877fdf06ea797}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '>=0.87.0 <1'
@@ -1622,8 +1622,8 @@ packages:
       react: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/brock-react@0.133.0':
-    resolution: {integrity: sha512-HTmNdwPnnJatOF9gqScBXji7MXMSock5/pxTQ6uTUjp51v1ZzKd1K16lkmnOSSCdyAcrsQetvpr9LsfmAKuOwg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-react/0.133.0/20cebe378a71e14818463dc66fd8a3153924e593}
+  '@drizztdourden08/brock-react@0.134.1':
+    resolution: {integrity: sha512-ucF7ZBArrFWn+7tzWFa0TD6MGMJUQrFGmJspGXfa2E7BzuqGCDifvEbOCJrEMQ9iUcTki9n3vGGDDt6aWFDD+Q==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-react/0.134.1/215f70c32638b583401b753e1bf6c176720ada0e}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '>=0.152.3 <1'
@@ -1631,29 +1631,29 @@ packages:
       react-dom: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/brock-secrets@0.133.0':
-    resolution: {integrity: sha512-y4Q18Ilt4K26va97u2YaI71nZjriznMXuuenvR0GHN1hnMMTuMhQvVXM3C6T20+/QIln/TwvnLpIavvFfd73aw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-secrets/0.133.0/10143e5e0a3e5a8378f66afb172d758cdda63160}
+  '@drizztdourden08/brock-secrets@0.134.1':
+    resolution: {integrity: sha512-9ljqvNyxe/woI5RbBvwUoF7i5ha9gwn2+s9IQUrSzYx3RlxAl+/gsxJCBxiZvMUgL9OnDdEPXr62DJVrHkXmqw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-secrets/0.134.1/13a974cf93f1819a4448d59f84007857a4646973}
     engines: {node: '>=24'}
     peerDependencies:
       electron: '>=38'
       react: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/brock-thread@0.133.0':
-    resolution: {integrity: sha512-Y4q1HMZSUvgRAkOSriBNl54VhAEo/6Jj9j9SNo7dqvgbiksWjiggjsZWBaoZjMx9Yyq2sfXvMNRxFRD9nkSj+A==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-thread/0.133.0/88ecec53dca3273d0ad171c04ba1e319bde59769}
+  '@drizztdourden08/brock-thread@0.134.1':
+    resolution: {integrity: sha512-hhmH9yMLzCXtjcw38wuQkPMiy+GxXqHp64hyU9HV0+28R14tfckP7YpJoZnK/9eluIoPneqPP6ahXbcux8Oilg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-thread/0.134.1/033babb5af41db0d36cec84cd8541b97533c1ec1}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@drizztdourden08/brock-tools@0.133.0':
-    resolution: {integrity: sha512-hE94uoLHC2iX2rfSF6XgEOQ4nxapQPSC8znluBKuH+lFW7yHUrQgm9J/yGO9153wpoB5ratIwPpTvErwA33qpQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-tools/0.133.0/f3e0b732fcf04d6b99ac2e55a73617db99d417e5}
+  '@drizztdourden08/brock-tools@0.134.1':
+    resolution: {integrity: sha512-ZQ92MQ3/w/oN9mtFI7rLCJCUop8WaPUi0X6UFfXHX/1V8RY/HStsRRzSMGPnq3nstVwjyvdCnJycktFx9Qdq4A==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-tools/0.134.1/7e100e9016bf4056adaaf4bcc82409732090aa32}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '>=0.87.0 <1'
       electron: '>=38'
       react: ^19.0.0
 
-  '@drizztdourden08/brock-updater@0.133.0':
-    resolution: {integrity: sha512-tVeDUGnQMyq6rXkj8XG8DgxFUpN05UV1XrE//P/vNcGuWBzi+iSyrWOQSx/A105fqTeDbIXnLKNhoIPaQHfOKg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-updater/0.133.0/55e00a23e89c4ca3e010e1b6ee1aca40a7f6ec47}
+  '@drizztdourden08/brock-updater@0.134.1':
+    resolution: {integrity: sha512-6avLdvhepb//zFcdMpYYcnMXxIklXerPuWLlmP0ASTT2GNef/6t50id001R5H+s4e0JBaCxCC/OMCP5GJZP8gQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/brock-updater/0.134.1/afcc8a1a024a0b8df3f9d733a42a4493c40baef6}
     engines: {node: '>=24'}
     peerDependencies:
       '@drizztdourden08/tessera': '*'
@@ -1661,8 +1661,8 @@ packages:
       react: ^19.0.0
       zustand: ^5.0.0
 
-  '@drizztdourden08/build-cache@0.133.0':
-    resolution: {integrity: sha512-EEC5J/eSnFbpKDohgxuIKR5nwb9pvGFxG6AIBcPuslIgsDQVYanX+gAzcFTgzvN03LlcUEbD4nCiyqjQu1qzvQ==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/build-cache/0.133.0/d9abc2ba94817f107d9d08633829dbabf3378570}
+  '@drizztdourden08/build-cache@0.134.1':
+    resolution: {integrity: sha512-fnaLbewcvqDprn1oHnAM6rysC4DFByz1/bHfxCFvtn3uYdw7YG08KPibdpmredazH1y47vAaH0hbuJLJdimZwg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/build-cache/0.134.1/dd29d3941400036e0be317ba372de7652a89df05}
     engines: {node: '>=24'}
 
   '@drizztdourden08/standards@0.21.0':
@@ -8192,12 +8192,12 @@ snapshots:
 
   '@drizztdourden08/archipelia-lobby-protocol@1.9.0': {}
 
-  '@drizztdourden08/brock-build@0.133.0(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
+  '@drizztdourden08/brock-build@0.134.1(@types/node@24.19.1)(@vitejs/plugin-react@5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron-builder@26.15.2(electron-builder-squirrel-windows@26.15.2(dmg-builder@26.15.2)))(electron-vite@5.0.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(playwright-core@1.60.0)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-lint-config': 0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
-      '@drizztdourden08/brock-thread': 0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
-      '@drizztdourden08/build-cache': 0.133.0
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-lint-config': 0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+      '@drizztdourden08/brock-thread': 0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+      '@drizztdourden08/build-cache': 0.134.1
       '@drizztdourden08/standards': 0.21.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       '@resvg/resvg-js': 2.6.2
       '@vitejs/plugin-react': 5.2.0(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1))
@@ -8217,11 +8217,11 @@ snapshots:
       - typescript
       - vitest
 
-  '@drizztdourden08/brock-catalog@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-catalog@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       react: 19.3.1
@@ -8229,13 +8229,13 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@drizztdourden08/brock-core@0.133.0': {}
+  '@drizztdourden08/brock-core@0.134.1': {}
 
-  '@drizztdourden08/brock-display@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(koffi@3.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-display@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(koffi@3.1.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       react: 19.3.1
@@ -8245,18 +8245,18 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@drizztdourden08/brock-electron@0.133.0(electron@42.4.0)':
+  '@drizztdourden08/brock-electron@0.134.1(electron@42.4.0)':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
+      '@drizztdourden08/brock-core': 0.134.1
       '@electron-toolkit/utils': 4.0.0(electron@42.4.0)
       electron: 42.4.0
       koffi: 3.1.2
 
-  '@drizztdourden08/brock-i18n@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-i18n@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       react: 19.3.1
@@ -8264,12 +8264,12 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@drizztdourden08/brock-input@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-input@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
-      '@drizztdourden08/build-cache': 0.133.0
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/build-cache': 0.134.1
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       '@iconify-icons/lucide': 1.2.136
       '@iconify/react': 6.0.2(react@19.3.1)
@@ -8280,7 +8280,7 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@drizztdourden08/brock-lint-config@0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
+  '@drizztdourden08/brock-lint-config@0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(markdownlint-cli2@0.22.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
     dependencies:
       '@drizztdourden08/standards': 0.21.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
       eslint: 10.4.1(jiti@2.7.0)
@@ -8293,11 +8293,11 @@ snapshots:
       - typescript
       - vitest
 
-  '@drizztdourden08/brock-mcp@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@3.25.76)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-mcp@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@3.25.76)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@modelcontextprotocol/sdk': 1.32.1(zod@3.25.76)
       electron: 42.4.0
       react: 19.3.1
@@ -8309,12 +8309,12 @@ snapshots:
       - supports-color
       - zod
 
-  '@drizztdourden08/brock-msu@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-msu@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
-      '@drizztdourden08/brock-tools': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-tools': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       jszip: 3.10.1
@@ -8323,10 +8323,10 @@ snapshots:
       - react-dom
       - zustand
 
-  '@drizztdourden08/brock-plugin-snes@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(@types/node@24.19.1)(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
+  '@drizztdourden08/brock-plugin-snes@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(@types/node@24.19.1)(electron@42.4.0)(eslint@10.4.1(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
     dependencies:
-      '@drizztdourden08/brock-port-kit': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
-      '@drizztdourden08/brock-thread': 0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
+      '@drizztdourden08/brock-port-kit': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-thread': 0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
     transitivePeerDependencies:
       - '@drizztdourden08/tessera'
       - '@types/node'
@@ -8340,11 +8340,11 @@ snapshots:
       - vitest
       - zustand
 
-  '@drizztdourden08/brock-port-kit@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-port-kit@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       react: 19.3.1
@@ -8352,13 +8352,13 @@ snapshots:
       - react-dom
       - zustand
 
-  '@drizztdourden08/brock-randomizer@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-randomizer@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
       '@drizztdourden08/archipelia-client-kit': 0.5.0
       '@drizztdourden08/archipelia-lobby-protocol': 1.9.0
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       react: 19.3.1
@@ -8366,19 +8366,19 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@drizztdourden08/brock-react@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-react@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
+      '@drizztdourden08/brock-core': 0.134.1
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       zustand: 5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))
 
-  '@drizztdourden08/brock-secrets@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-secrets@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       electron: 42.4.0
       react: 19.3.1
       zustand: 5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))
@@ -8386,9 +8386,9 @@ snapshots:
       - '@drizztdourden08/tessera'
       - react-dom
 
-  '@drizztdourden08/brock-thread@0.133.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
+  '@drizztdourden08/brock-thread@0.134.1(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
     dependencies:
-      '@drizztdourden08/build-cache': 0.133.0
+      '@drizztdourden08/build-cache': 0.134.1
       '@drizztdourden08/standards': 0.21.0(@types/node@24.19.1)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@24.19.1)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@24.19.1)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
     transitivePeerDependencies:
       - '@types/node'
@@ -8398,9 +8398,9 @@ snapshots:
       - typescript
       - vitest
 
-  '@drizztdourden08/brock-thread@0.133.0(@types/node@25.9.2)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@25.9.2)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@25.9.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
+  '@drizztdourden08/brock-thread@0.134.1(@types/node@25.9.2)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@25.9.2)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@25.9.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))':
     dependencies:
-      '@drizztdourden08/build-cache': 0.133.0
+      '@drizztdourden08/build-cache': 0.134.1
       '@drizztdourden08/standards': 0.21.0(@types/node@25.9.2)(eslint@10.4.1(jiti@2.7.0))(stylelint@17.13.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.8(@opentelemetry/api@1.9.1)(@types/node@25.9.2)(jsdom@29.1.1(@noble/hashes@2.2.0))(vite@7.3.5(@types/node@25.9.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.1)))
     transitivePeerDependencies:
       - '@types/node'
@@ -8410,11 +8410,11 @@ snapshots:
       - typescript
       - vitest
 
-  '@drizztdourden08/brock-tools@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-tools@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       react: 19.3.1
@@ -8422,11 +8422,11 @@ snapshots:
       - react-dom
       - zustand
 
-  '@drizztdourden08/brock-updater@0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-updater@0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
-      '@drizztdourden08/brock-core': 0.133.0
-      '@drizztdourden08/brock-electron': 0.133.0(electron@42.4.0)
-      '@drizztdourden08/brock-react': 0.133.0(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+      '@drizztdourden08/brock-core': 0.134.1
+      '@drizztdourden08/brock-electron': 0.134.1(electron@42.4.0)
+      '@drizztdourden08/brock-react': 0.134.1(@drizztdourden08/tessera@0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera': 0.154.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       electron: 42.4.0
       react: 19.3.1
@@ -8435,7 +8435,7 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@drizztdourden08/build-cache@0.133.0':
+  '@drizztdourden08/build-cache@0.134.1':
     dependencies:
       esbuild: 0.25.12
 
