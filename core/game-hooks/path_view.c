@@ -60,6 +60,11 @@ int WasmPathCameFrom(void) {
   return (int)(uintptr_t)from;
 }
 
+// How he walks right now: 1 as a rabbit, 2 as Link. Without the pearl the second is possible in the
+// Dark World as well, and only the game knows it.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathForm(void) { return !g_path_view_on ? 0 : link_is_bunny_mirror ? 1 : 2; }
+
 static uint8 *RowOf(int tile_row, int tile_col, int y, int width) {
   return g_cover + kHead + (tile_row * kTile + y) * width + tile_col * kTile;
 }

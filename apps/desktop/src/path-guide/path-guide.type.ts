@@ -48,6 +48,7 @@ interface PathLeg {
   hasWork: boolean;
   lock: RouteLock | null;
   trick: LogicTrickId | null;
+  beyond: readonly PathSpot[];
   jumps: readonly number[];
   end: PathEnd;
   atDoor: boolean;
