@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { CLUMP, CROWN, FLAT_UP, LEAF_UP } from './snow-land.constants';
+import { CLUMP, CROWN, FLAT_UP, LEAF_UP, WILD } from './snow-land.constants';
 import type { CellPlace } from './snow-land.type';
 import { driftNoise } from './drift-noise';
 import { softStep } from './soft-step';
@@ -24,5 +24,8 @@ const clumpUp = ({ down, rise }: Facing, { worldX, worldY }: CellPlace): number 
   return softStep(CLUMP.from, CLUMP.to, lump) * CLUMP.most;
 };
 
-export { clumpUp, flatUp, leafUp };
+const wildUp = ({ worldX, worldY }: CellPlace): number =>
+  softStep(WILD.from, WILD.to, driftNoise(worldX, worldY * WILD.slant, WILD.size, WILD.turn) * WILD.share + driftNoise(worldX, worldY, WILD.fine, WILD.fineTurn) * (1 - WILD.share));
+
+export { clumpUp, flatUp, leafUp, wildUp };
 export type { Facing };

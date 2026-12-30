@@ -2,9 +2,9 @@
 import { KIND, ROW_COLORS, WATER_ROW } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 import { cellPlace, tileOfCell } from './cell-place';
 import { BLUER, CROWN, GAP_RISE, GRASS_INK, LEAST_UP, LIGHT_SHARES, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, WATER_ATTRIBUTES } from './snow-land.constants';
-import type { SnowDraft } from './snow-land.type';
+import type { CellPlace, SnowDraft } from './snow-land.type';
 import { leanAt, riseAt } from './surface-at';
-import { clumpUp, flatUp, leafUp } from './up-share';
+import { clumpUp, flatUp, leafUp, wildUp } from './up-share';
 import type { Facing } from './up-share';
 import { valueAt } from './value-at';
 
@@ -46,11 +46,21 @@ const openGap = (draft: SnowDraft, cell: number, rise: number): void => {
   draft.isGap[cell] = 1;
 };
 
+const shareOf = (facing: Facing, place: CellPlace, { isWild, isLeaf }: { isWild: boolean; isLeaf: boolean }): number => {
+  if (isWild) return wildUp(place);
+  return isLeaf ? Math.max(leafUp(facing, place), clumpUp(facing, place)) : flatUp(facing);
+};
+
+const isWildLeaf = ({ isSpecial, entries, palette }: SnowDraft, cell: number): boolean => {
+  const entry = valueAt(entries, cell);
+  return isSpecial && Math.floor(entry / ROW_COLORS) === WATER_ROW && palette[entry] !== palette[GRASS_INK];
+};
+
 const sortCell = (draft: SnowDraft, cell: number): void => {
   const [across, down] = leanAt(draft.scene, cell), rise = riseAt(draft.scene, cell), facing: Facing = { down, rise, up: Math.sqrt(Math.max(0, 1 - across * across - down * down)) };
-  const isLeaf = markAt(draft, cell, MARKS.leaves) > MARKS.isLeaf, place = cellPlace(draft, cell);
+  const isWild = isWildLeaf(draft, cell), isLeaf = isWild || markAt(draft, cell, MARKS.leaves) > MARKS.isLeaf, place = cellPlace(draft, cell);
   if (isLeaf && rise > CROWN.high && facing.up - CROWN.down * down > CROWN.capFrom) draft.isCap[cell] = 1;
-  const share = isLeaf ? Math.max(leafUp(facing, place), clumpUp(facing, place)) : flatUp(facing);
+  const share = shareOf(facing, place, { isWild, isLeaf });
   if (share <= LEAST_UP) {
     openGap(draft, cell, rise);
     return;

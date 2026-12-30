@@ -4,6 +4,7 @@ import type { SeasonOrder } from '../../seasons/season-land/season-land.type';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import { readAreaPixels } from '../../shadow-casting/area-tiles';
 import { screenObjects, wholeScene } from '../../shadow-casting/height-scene';
+import { FIRST_SPECIAL_AREA } from '../../shadow-casting/core-frame/core-frame.constants';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { artLight } from './art-light';
 import { breakCrowns } from './break-crowns';
@@ -22,7 +23,7 @@ import { trimCrests } from './trim-crests';
 const readFacts = ({ area, tiles, project }: SeasonOrder, screen: ScreenShadowData): LandFacts => {
   const pixels = readAreaPixels(tiles), { width, height, cols, attributes } = pixels, { kinds, entries } = allKinds(tiles), palette = tiles.cgram;
   return {
-    cover: coverOf(area), home: areaHome(area), width, height, cols, attributes, kinds, entries, palette, light: artLight(entries, palette),
+    cover: coverOf(area), isSpecial: area >= FIRST_SPECIAL_AREA, home: areaHome(area), width, height, cols, attributes, kinds, entries, palette, light: artLight(entries, palette),
     scene: wholeScene(project, screen, pixels), found: screenObjects(project, screen, pixels),
   };
 };

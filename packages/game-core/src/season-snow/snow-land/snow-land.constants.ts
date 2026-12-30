@@ -16,6 +16,7 @@ const SOLID_ATTRIBUTES: ReadonlySet<number> = new Set([0x01, 0x02, 0x03, 0x26, 0
 const CROWN = { high: 14, wide: 16, capFrom: 0.3, down: 0.55 } as const;
 const LEAF_UP = { from: 0.12, to: 0.5, wide: 9, small: 4, wideShare: 0.95, smallShare: 0.5, fine: 3, fineShare: 0.3, turn: 11, fineTurn: 12 } as const;
 const CLUMP = { downFrom: 0.3, from: 0.55, to: 0.68, size: 6, slant: 1.7, share: 0.7, fine: 4, fineSlant: 1.6, fineShare: 0.3, most: 0.8, turn: 13, fineTurn: 14 } as const;
+const WILD = { from: 0.36, to: 0.52, size: 9, slant: 1.4, turn: 15, share: 0.6, fine: 4, fineTurn: 16 } as const;
 const FLAT_UP = { from: 0.3, to: 0.58, down: 0.25 } as const;
 const LEAST_UP = 0.02;
 const GAP_RISE = { least: 0, most: 40 } as const;
@@ -29,5 +30,5 @@ const NEIGHBOURS: readonly (readonly [x: number, y: number])[] = [[-1, 0], [1, 0
 
 export {
   BLUER, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EDGE, FLAT_UP, FLOOR, GAP_RISE, GRASS_INK, HOLD, HOLE, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS, NEIGHBOURS, PLAN, RISE_EDGE, SOIL,
-  SOLID_ATTRIBUTES, SORT, SURFACE, WALL, WATER_ATTRIBUTES, WINDOW_SEEN,
+  SOLID_ATTRIBUTES, SORT, SURFACE, WALL, WATER_ATTRIBUTES, WILD, WINDOW_SEEN,
 };

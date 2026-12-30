@@ -15,6 +15,7 @@ interface SnowLand {
 
 interface LandFacts {
   cover: CoverKind;
+  isSpecial: boolean;
   home: readonly [x: number, y: number];
   width: number;
   height: number;
