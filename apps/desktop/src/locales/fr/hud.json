@@ -736,7 +736,7 @@
   "variable.boss.note": "1 pour l'étage du boss, dès que vous avez la boussole.",
   "variable.map-alone.note": "1 sur la page de stream de la carte, où aucun menu n'est derrière.",
   "schema.part.clock": "Horloge du jour",
-  "schema.part.clock.note": "Montre l'heure du jour de l'éclairage : où se trouvent le soleil ou la lune. Ne dessine rien tant que le jour et la nuit sont désactivés.",
+  "schema.part.clock.note": "Montre l'heure du jour de l'éclairage : où se trouvent le soleil ou la lune. Ne dessine rien quand l'éclairage est désactivé.",
   "schema.clock.look": "Apparence",
   "schema.clock.look.sky": "Ciel avec les pixels du jeu",
   "schema.clock.look.disc": "Disque tournant",
@@ -748,11 +748,13 @@
   "schema.clock.moon": "Lune",
   "schema.clock.line": "Repère",
   "schema.clock.line.note": "Les collines du ciel, le repère du disque et le point du cadran.",
-  "variable.day-clock.note": "1 tant que l'heure du jour avance, 0 tant que le jour et la nuit sont désactivés.",
+  "variable.day-clock.note": "1 quand il y a une heure du jour, 0 quand l'éclairage est désactivé.",
   "variable.day-hour.note": "L'heure du jour, de 0 à 23.",
   "schema.press.look-up": "Second stick vers le haut",
   "schema.press.look-down": "Second stick vers le bas",
   "schema.press.look-left": "Second stick à gauche",
   "schema.press.look-right": "Second stick à droite",
-  "variable.second-stick.note": "1 si la manette a un second stick, 2 au clavier, 0 sinon."
+  "variable.second-stick.note": "1 si la manette a un second stick, 2 au clavier, 0 sinon.",
+  "schema.clock.haze": "Haut du ciel à l'aube et au crépuscule",
+  "schema.clock.haze.note": "Pour l'apparence ciel. Vide : la couleur d'aube et de crépuscule."
 }

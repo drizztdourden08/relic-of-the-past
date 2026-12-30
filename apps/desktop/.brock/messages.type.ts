@@ -6659,6 +6659,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.press.look-left': Record<never, never>;
     'hud:schema.press.look-right': Record<never, never>;
     'hud:variable.second-stick.note': Record<never, never>;
+    'hud:schema.clock.haze': Record<never, never>;
+    'hud:schema.clock.haze.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;

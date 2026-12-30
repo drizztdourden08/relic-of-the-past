@@ -18,13 +18,13 @@ const drawDisc = ({ ctx, paints, moment: { turn }, size: { w, h } }: ClockDrawin
   });
   ctx.fillStyle = ground;
   ctx.fillRect(-r, -r, r * 2, r * 2);
-  drawSun(ctx, { x: 0, y: -r * 0.5, r: r * 0.4, paint: paints.sun });
-  drawMoon(ctx, { x: 0, y: r * 0.52, r: r * 0.36, paint: paints.moon });
+  drawSun(ctx, { x: 0, y: -r * 0.36, r: r * 0.36, paint: paints.sun });
+  drawMoon(ctx, { x: 0, y: r * 0.38, r: r * 0.34, paint: paints.moon });
   ctx.restore();
   ctx.beginPath();
-  ctx.moveTo(-r * 0.2, -r);
-  ctx.lineTo(r * 0.2, -r);
-  ctx.lineTo(0, -r * 0.72);
+  ctx.moveTo(-r * 0.17, -r);
+  ctx.lineTo(r * 0.17, -r);
+  ctx.lineTo(0, -r * 0.8);
   ctx.closePath();
   ctx.fillStyle = paints.line;
   ctx.fill();

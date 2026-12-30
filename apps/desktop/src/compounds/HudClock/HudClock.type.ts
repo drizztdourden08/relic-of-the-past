@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { HudClockLook } from '@rotp/hud';
 
-interface ClockPaints { day: string; dusk: string; night: string; sun: string; moon: string; line: string }
+interface ClockPaints { day: string; dusk: string; haze: string; night: string; sun: string; moon: string; line: string }
 
 interface HudClockProps {
   look: HudClockLook;

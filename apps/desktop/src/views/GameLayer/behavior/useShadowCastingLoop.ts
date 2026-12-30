@@ -46,7 +46,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const pace = paceRef.current;
       if (!mayDraw(shadowCastingRef.current, pace, time) || !project || !picture) {
         arm('off');
-        tellDayClock(shadowCastingRef.current, null);
+        tellDayClock(shadowCastingRef.current);
         lit.live.rest();
         fxCanvas.hidden = true;
         return;

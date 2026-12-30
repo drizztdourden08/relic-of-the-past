@@ -8,6 +8,7 @@ interface HudClockSpec {
   look: HudClockLook;
   day: Paint;
   dusk: Paint;
+  haze?: Paint;
   night: Paint;
   sun: Paint;
   moon: Paint;

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { isLayerHidden } from '../../hd-weather/core-weather';
-import { createClock } from '../day-cycle';
+import { createClock, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
@@ -10,10 +10,11 @@ import { isLit } from './is-lit';
 import { PLAYED_MODULES } from './live-scene.constants';
 import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
+import { pickMood } from './pick-mood';
 import { outsideFrame } from './outside-frame';
 
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
-  const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, lastTime: 0 };
+  const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer);
   const mixer = createLightMixer(), clock = createClock();
   const inside = createLiveRoom(renderer, mixer);
@@ -34,7 +35,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   };
 
   return {
-    hour: () => state.hour,
+    hour: () => state.shownHour,
     rest: () => {
       inside.rest();
       if (state.strength === 0 && places.list().length === 0) return;
@@ -44,6 +45,8 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     draw: (frame) => {
       const { room, mainModule } = frame.core;
       state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
+      const { cycles } = frame.project;
+      state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
       if (room) {
         leaveOutside();
         if (inside.draw(frame, room, state.hour)) return 'room';

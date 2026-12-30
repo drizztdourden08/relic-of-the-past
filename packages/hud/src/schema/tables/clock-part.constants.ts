@@ -13,6 +13,7 @@ const CLOCK_PART: Pick<HudElementTable, 'clock'> = {
       },
       day: { type: 'paint', group: 'content', required: true, default: '#ffffff', label: { key: 'hud:schema.clock.day' } },
       dusk: { type: 'paint', group: 'content', required: true, default: '#f08038', label: { key: 'hud:schema.clock.dusk' } },
+      haze: { type: 'paint', group: 'content', label: { key: 'hud:schema.clock.haze' }, note: { key: 'hud:schema.clock.haze.note' } },
       night: { type: 'paint', group: 'content', required: true, default: '#5a6478', label: { key: 'hud:schema.clock.night' } },
       sun: { type: 'paint', group: 'content', required: true, default: '#f5ee8c', label: { key: 'hud:schema.clock.sun' } },
       moon: { type: 'paint', group: 'content', required: true, default: '#dfe6f2', label: { key: 'hud:schema.clock.moon' } },
