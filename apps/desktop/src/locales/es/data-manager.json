@@ -246,7 +246,7 @@
   "settings-sections.label.hud-style": "Estilo del HUD",
   "settings-sections.label.input-while-unfocused": "Entrada del mando sin foco",
   "settings-sections.label.item-sheen": "Brillo de objetos",
-  "settings-sections.label.ja-file-select-style": "Estilo japonés de selección de archivo",
+  "settings-sections.label.file-select-look": "Selección de partida",
   "settings-sections.label.linear-filtering": "Filtrado lineal",
   "settings-sections.label.link-sprite": "Sprite de Link",
   "settings-sections.label.sprite-replacement": "Paquetes de sprites",

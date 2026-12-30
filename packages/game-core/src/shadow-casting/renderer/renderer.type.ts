@@ -15,7 +15,7 @@ interface StandingCast {
   height: number;
   top: number;
   upright: number;
-  isUnder: boolean;
+  neverOn: number;
   base: number;
   lift: number;
   isRound: boolean;

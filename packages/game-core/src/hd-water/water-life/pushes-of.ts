@@ -11,11 +11,11 @@ const isBlast = ({ body, before, past }: Moved): boolean =>
 const hasStopped = ({ before, past }: Moved): boolean => before !== undefined && before.speed > 1 && past.speed <= 1;
 
 const amountOf = (moved: Moved): number => {
-  const { body, splash } = moved;
+  const { body, splash, shown } = moved;
   if (splash) return SPLASH_PUSHES[splash.kind];
   if (!body.isAtWater || body.isFlat) return 0;
-  if (isBlast(moved)) return BLAST_PUSH;
-  return hasStopped(moved) ? STOP_PUSH : 0;
+  if (isBlast(moved)) return shown.hasSplashes ? BLAST_PUSH : 0;
+  return shown.hasWake && hasStopped(moved) ? STOP_PUSH : 0;
 };
 
 const pushesOf = (moved: Moved): Push[] => {

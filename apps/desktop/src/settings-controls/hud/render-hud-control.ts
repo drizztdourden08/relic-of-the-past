@@ -7,6 +7,7 @@ import { DIALOG_FONT_SCALES, DIALOG_STROKE_WIDTHS } from '@rotp/game-data';
 import type { GameSettings } from '@rotp/features';
 import { HudStyleControl } from '../HudStyleControl';
 import { stopSliderRow } from '../IndexSliderRow';
+import { FileSelectLookRow } from './FileSelectLookRow';
 import { HudLayoutRow } from './HudLayoutRow';
 import { HudRatioRow } from './HudRatioRow';
 import { StreamerModeRow } from './StreamerModeRow';
@@ -47,6 +48,7 @@ const renderHudControl = (key: string, ctx: ControlContext): ReactNode | null =>
     case 'hudRatio': return createElement(HudRatioRow, ctx);
     case 'hudLayout': return createElement(HudLayoutRow, ctx);
     case 'hudStreamerMode': return createElement(StreamerModeRow, ctx);
+    case 'fileSelectLook': return createElement(FileSelectLookRow, ctx);
     case 'titleSword': return createElement(TitleSwordRow, ctx);
     default: return sliderRow(key, ctx);
   }
