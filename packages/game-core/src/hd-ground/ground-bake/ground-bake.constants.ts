@@ -18,7 +18,7 @@ const BAKE_RULES: readonly BakeRule[] = [
 ];
 const BAND_ROWS = 256;
 const BANDS_PER_PICTURE = 2;
-const KEPT_BAKES = 3;
+const KEPT_BAKES = 4;
 const REACH_PX = 24;
 const TONES_ACROSS = 256;
 const TONE_ROWS = 4;

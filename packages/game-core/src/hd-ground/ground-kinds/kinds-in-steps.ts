@@ -23,8 +23,10 @@ const draftInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround 
   };
 };
 
+const copiedFromCore = (tiles: AreaTiles): AreaTiles => ({ ...tiles, vram: tiles.vram.slice(), cgram: tiles.cgram.slice() });
+
 const kindsInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround | null = null): (() => GroundKinds | null) => {
-  const nextDraft = draftInSteps(tiles, parts, around), makers = [layLooks, joinLand, partThings, laySurfaces];
+  const nextDraft = draftInSteps(copiedFromCore(tiles), parts, around), makers = [layLooks, joinLand, partThings, laySurfaces];
   const now: { draft: KindsDraft | null; step: KindsStep | null } = { draft: null, step: null };
   return () => {
     if (!now.draft) {
