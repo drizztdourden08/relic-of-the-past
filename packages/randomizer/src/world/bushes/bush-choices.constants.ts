@@ -1,18 +1,10 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
+import { FIND } from '../finds';
 import type { SettingChoice, SettingShares } from '../setting-pattern';
 
 const BUSH_CONTENTS: readonly SettingChoice[] = [
-  { value: 'rupee', label: msg('randomizer-world:block.bushes.content.rupee') },
-  { value: 'blue-rupee', label: msg('randomizer-world:block.bushes.content.blue-rupee') },
-  { value: 'heart', label: msg('randomizer-world:block.bushes.content.heart') },
-  { value: 'magic', label: msg('randomizer-world:block.bushes.content.magic') },
-  { value: 'bomb', label: msg('randomizer-world:block.bushes.content.bomb') },
-  { value: 'arrows', label: msg('randomizer-world:block.bushes.content.arrows') },
-  { value: 'fairy', label: msg('randomizer-world:block.bushes.content.fairy') },
-  { value: 'bee', label: msg('randomizer-world:block.bushes.content.bee') },
-  { value: 'enemy', label: msg('randomizer-world:block.bushes.content.enemy') },
-  { value: 'nothing', label: msg('randomizer-world:block.bushes.content.nothing') },
+  FIND.rupee, FIND.blueRupee, FIND.heart, FIND.magic, FIND.bomb, FIND.arrows, FIND.fairy, FIND.bee, FIND.enemy, FIND.nothing,
 ];
 
 const BUSH_ENEMIES: readonly SettingChoice[] = [
