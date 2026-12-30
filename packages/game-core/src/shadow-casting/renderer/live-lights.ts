@@ -26,7 +26,7 @@ const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, 
       const share = Math.min(1, Math.max(0, (picks.pairs.get(key) ?? 0) + (isWanted ? step : -step)));
       if (share === 0) return [];
       fades.set(key, share);
-      return channel < 0 ? [] : [{ cast, channel, light: { flat: lampDirection(cast, light), share } }];
+      return channel < 0 ? [] : [{ cast, channel, light: lampDirection(cast, light, share) }];
     });
   });
   picks.pairs = fades;

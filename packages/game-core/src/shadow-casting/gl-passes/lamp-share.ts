@@ -20,7 +20,8 @@ float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
   float away = length(toLamp);
   if (away >= reach) return 0.0;
   float fall = 1.0 - away * away / (reach * reach);
-  float facing = clamp((dot(normal, toLamp / max(away, 0.01)) + 0.35) / 1.35, 0.0, 1.0);
+  float ahead = dot(normal, toLamp / max(away, 0.01));
+  float facing = clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
   return fall * fall * facing * open(from, lamp);
 }
 `;

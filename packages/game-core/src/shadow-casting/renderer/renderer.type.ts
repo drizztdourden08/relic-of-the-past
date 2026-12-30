@@ -84,12 +84,14 @@ type SceneTextures = {
 type BakedLayers = {
   raw: Layer | null;
   light: Layer | null;
+  flash: Layer | null;
   shade: Layer | null;
   lamps: Layer | null;
 };
 
 type FrameLayers = {
   casts: Layer | null;
+  flashCasts: Layer | null;
   shades: Layer | null;
   moreShades: Layer | null;
   live: Layer | null;
@@ -108,7 +110,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { sun: string; lamps: boolean };
+  baked: { light: string; flash: string; lamps: boolean };
 }
 
 interface ShownPlace {
@@ -120,6 +122,7 @@ interface ShownPlace {
 interface CastLight {
   flat: readonly [number, number, number];
   share: number;
+  lamp: { height: number; away: number; reach: number } | null;
 }
 
 interface CastPair {
