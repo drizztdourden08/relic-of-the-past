@@ -5,6 +5,7 @@ import type { HudFilesEffect, HudMenuPress, HudMenuState } from '@rotp/hud';
 import { filesMenuData } from '@app/file-select';
 import { NO_SCOPE } from '../FileSelectView.constants';
 import type { FilesEngine, FilesEngineInput, FilesStep } from '../FileSelectView.type';
+import { eventOfPress } from './event-of-press';
 import { isFilesEffect } from './is-files-effect';
 
 const useFilesEngine = ({ files, view, size, ctx }: FilesEngineInput): FilesEngine => {
@@ -25,7 +26,7 @@ const useFilesEngine = ({ files, view, size, ctx }: FilesEngineInput): FilesEngi
   }, [drawn, files, input, state]);
 
   const press = useCallback((on: HudMenuPress): FilesStep | null => {
-    const { state: next, effect } = reduceMenu(state, { kind: 'press', on }, drawn.view);
+    const { state: next, effect } = reduceMenu(state, eventOfPress(on, state, drawn.view), drawn.view);
     if (effect) return isFilesEffect(effect) ? { effect, isMove: false } : null;
     const { effect: under } = reduceMenu(next, { kind: 'press', on: 'confirm' }, layoutMenu(files, next, input).view);
     return under && isFilesEffect(under) ? { effect: under, isMove: true } : null;
