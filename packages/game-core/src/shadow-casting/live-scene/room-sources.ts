@@ -6,7 +6,7 @@ import type { RoomSources } from '../room-scene';
 
 const roomSources = ({ lights: kinds, rooms }: ShadowCastingProject, { index, isDark }: Pick<CoreRoom, 'index' | 'isDark'>): RoomSources => {
   const { lights = [], painted = null } = roomLightsOf(index) ?? {};
-  return { kinds, lights, painted, added: isDark ? [] : addedLampsOf(index), fix: rooms.rooms[index] ?? {} };
+  return { room: index, kinds, lights, painted, added: isDark ? [] : addedLampsOf(index), fix: rooms.rooms[index] ?? {} };
 };
 
 export { roomSources };

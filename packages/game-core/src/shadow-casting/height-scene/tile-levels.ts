@@ -2,6 +2,7 @@
 import { groundLevelsOf } from '@rotp/game-data';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
+import { bridgeCells } from './bridge-cells';
 import { easeShores } from './ease-shores';
 import { easeSteps } from './ease-steps';
 import { handLevels } from './hand-levels';
@@ -10,13 +11,17 @@ import type { LevelCell } from './height-scene.type';
 import { levelWaters } from './level-waters';
 import { liftShores } from './lift-shores';
 
-const tileLevels = (area: AreaPixels, { screenId, levels }: ScreenShadowData, waterLevel: number): LevelCell[] => {
+const tileLevels = (area: AreaPixels, { screenId, levels, bridges = [] }: ScreenShadowData, waterLevel: number): LevelCell[] => {
   const ground = groundLevelsOf(screenId);
   if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
-  const out = easeShores(area, easeSteps(area, liftShores(levelWaters(ground.cells.map((cell): LevelCell => {
+  const decks = bridgeCells(bridges, area.cols), isDeck = new Set(decks);
+  const known = ground.cells.map((cell): LevelCell => {
     if (cell === 'sky') return SKY_LEVEL;
     return typeof cell === 'number' ? cell - ground.base : cell;
-  }), area), area)));
+  });
+  const open = known.map((cell, at) => (isDeck.has(at) ? null : cell));
+  const out = easeShores(area, easeSteps(area, liftShores(levelWaters(open, area), area)));
+  for (const deck of decks) out[deck] = known[deck] ?? null;
   const isBuilt = new Set<number>();
   const build = (cell: number, height: number | 'sky' | null): void => {
     const under = out[cell];
