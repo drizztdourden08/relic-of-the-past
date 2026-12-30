@@ -3,6 +3,7 @@
 
 #include "gba_alttp_internal.h"
 #include "gba_sword_parts.h"
+#include "enemies/boss_arenas.h"
 
 #include "src/variables.h"
 #include "src/sprite.h"
@@ -18,12 +19,20 @@ enum {
   kBossDefeatedBit = 0x8000,
 };
 
+static uint8 ArenaRoomWithAnyBoss(void);
+
 /**
  * The gate of every boss difference: the dungeon's data is loaded, its setting is on, the
  * player is indoors in one of its rooms, and that room is one of the four arenas. Anywhere
- * else the answer is 0 and the engine runs its own routine.
+ * else the answer is 0 and the engine runs its own routine, and so it does for a boss that a
+ * seed put here in place of the arena's own.
  */
 uint8 GbaBoss_ArenaRoom(void) {
+  return GameHook_GuestIsHere() ? 0 : ArenaRoomWithAnyBoss();
+}
+
+/** One of the four arenas, whichever boss of a seed stands in it. */
+static uint8 ArenaRoomWithAnyBoss(void) {
   if (!GbaAlttp_IsPalaceActive() || !GbaAlttp_IsBankRoom(dungeon_room_index))
     return 0;
   uint8 room = (uint8)dungeon_room_index;
@@ -92,7 +101,7 @@ void GbaAlttp_BossAfterPrep(int k) {
 
 /** In the arenas a beaten boss is back on every visit: the room's defeated bit does not remove it. */
 bool GbaAlttp_BossAlwaysReturns(void) {
-  return GbaBoss_ArenaRoom() != 0;
+  return ArenaRoomWithAnyBoss() != 0;
 }
 
 /** Whether touching this sprite with the sword shocks the player instead of hurting the sprite. */
@@ -105,7 +114,7 @@ bool GbaAlttp_BossZaps(int k) {
  * Returns true when it did so, and the engine then skips its own reward.
  */
 bool GbaAlttp_BossWinMarksRoom(void) {
-  if (GbaBoss_ArenaRoom() == 0)
+  if (ArenaRoomWithAnyBoss() == 0)
     return false;
   dung_savegame_state_bits |= kBossDefeatedBit;
   return true;

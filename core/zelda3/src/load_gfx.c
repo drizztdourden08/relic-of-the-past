@@ -783,6 +783,7 @@ void PrepTransAuxGfx() {  // 80df1a
     Do3To4Low16Bit(&g_ram[0x10800], &g_ram[0x6600], 0xC0);
   }
   GbaAlttp_PatchTransAuxStaging();
+  GameHook_ShellTilesStaged();
 }
 
 void Do3To4High16Bit(uint8 *dst, const uint8 *src, int num) {  // 80df4f
@@ -874,6 +875,7 @@ void InitializeTilesets() {  // 80e19b
   LoadBackgroundGraphics(&g_zenv.vram[0x3800], aux_bg_subset_3, 1, &g_ram[0x7200]);
   LoadBackgroundGraphics(&g_zenv.vram[0x3c00], mt[7], 0, &g_ram[0x14000]);
   GbaAlttp_ApplyDungeonGraphics();
+  GameHook_ShellTiles();
 }
 
 void LoadDefaultGraphics() {  // 80e2d0
@@ -1139,6 +1141,7 @@ void PaletteFilter_SP5F() {  // 80ec0d
 
 void KholdstareShell_PaletteFiltering() {  // 80ec79
   int t = (enhanced_features2 & kFeatures2_KholdstareShellPaletteRange) ? 0x50 : 0x40;
+  if (GameHook_ShellColours()) t = GameHook_ShellColours();
   if (subsubmodule_index == 0) {
     memcpy(main_palette_buffer + t, aux_palette_buffer + t, 8 * sizeof(uint16));
     palette_filter_countdown = 0;
@@ -1386,8 +1389,8 @@ void PaletteFilter_RestoreBGAdditiveStrict() {  // 80f169
 void Trinexx_FlashShellPalette_Red() {  // 80f183
   if (!byte_7E04BE) {
     for (int i = 0; i < 7; i++) {
-      uint16 v = main_palette_buffer[0x41 + i];
-      main_palette_buffer[0x41 + i] = (v & 0xffe0) | ((v & 0x1f) + ((v & 0x1f) != 0x1f));
+      uint16 v = main_palette_buffer[GameHook_ShellColour(i)];
+      main_palette_buffer[GameHook_ShellColour(i)] = (v & 0xffe0) | ((v & 0x1f) + ((v & 0x1f) != 0x1f));
     }
     flag_update_cgram_in_nmi++;
     if (++byte_7E04C0 >= 12) {
@@ -1402,9 +1405,9 @@ void Trinexx_FlashShellPalette_Red() {  // 80f183
 void Trinexx_UnflashShellPalette_Red() {  // 80f1cf
   if (!byte_7E04BE) {
     for (int i = 0; i < 7; i++) {
-      uint16 u = aux_palette_buffer[0x41 + i];
-      uint16 v = main_palette_buffer[0x41 + i];
-      main_palette_buffer[0x41 + i] = (v & 0xffe0) | ((v & 0x1f) - ((v & 0x1f) != (u & 0x1f)));
+      uint16 u = aux_palette_buffer[GameHook_ShellColour(i)];
+      uint16 v = main_palette_buffer[GameHook_ShellColour(i)];
+      main_palette_buffer[GameHook_ShellColour(i)] = (v & 0xffe0) | ((v & 0x1f) - ((v & 0x1f) != (u & 0x1f)));
     }
     flag_update_cgram_in_nmi++;
     if (++byte_7E04C0 >= 12) {
@@ -1419,8 +1422,8 @@ void Trinexx_UnflashShellPalette_Red() {  // 80f1cf
 void Trinexx_FlashShellPalette_Blue() {  // 80f207
   if (!byte_7E04BF) {
     for (int i = 0; i < 7; i++) {
-      uint16 v = main_palette_buffer[0x41 + i];
-      main_palette_buffer[0x41 + i] = (v & ~0x7c00) | (v & 0x7c00) + (((v & 0x7c00) != 0x7c00) << 10);
+      uint16 v = main_palette_buffer[GameHook_ShellColour(i)];
+      main_palette_buffer[GameHook_ShellColour(i)] = (v & ~0x7c00) | (v & 0x7c00) + (((v & 0x7c00) != 0x7c00) << 10);
     }
     flag_update_cgram_in_nmi++;
     if (++byte_7E04C1 >= 12) {
@@ -1436,9 +1439,9 @@ void Trinexx_FlashShellPalette_Blue() {  // 80f207
 void Trinexx_UnflashShellPalette_Blue() {  // 80f253
   if (!byte_7E04BF) {
     for (int i = 0; i < 7; i++) {
-      uint16 u = aux_palette_buffer[0x41 + i];
-      uint16 v = main_palette_buffer[0x41 + i];
-      main_palette_buffer[0x41 + i] = (v & ~0x7c00) | (v & 0x7c00) - (((v & 0x7c00) != (u & 0x7c00)) << 10);
+      uint16 u = aux_palette_buffer[GameHook_ShellColour(i)];
+      uint16 v = main_palette_buffer[GameHook_ShellColour(i)];
+      main_palette_buffer[GameHook_ShellColour(i)] = (v & ~0x7c00) | (v & 0x7c00) - (((v & 0x7c00) != (u & 0x7c00)) << 10);
     }
     flag_update_cgram_in_nmi++;
     if (++byte_7E04C1 >= 12) {
@@ -1745,6 +1748,7 @@ void Dungeon_HandleTranslucencyAndPalette() {  // 82a1e9
   Palette_Load_Sp5L();
   Palette_Load_Sp6L();
   GbaAlttp_ApplyDungeonPalette();
+  GameHook_ShellPalette();
   subsubmodule_index += 1;
 }
 
@@ -1788,6 +1792,7 @@ void Dungeon_LoadPalettes() {  // 82c630
   Palette_Load_LinkArmorAndGloves();
   Palette_Load_HUD();
   Palette_Load_DungeonSet();
+  GameHook_ShellPalette();
   Overworld_LoadPalettesInner();
   GbaAlttp_ApplyDungeonPalette();
 }

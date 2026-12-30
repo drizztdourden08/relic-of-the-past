@@ -7,12 +7,7 @@ import { settingBlockValuesOf } from '@app/hooks/randomizer/setting-block-choice
 import type { RandomizerOptionChoices } from '@app/hooks/randomizer/randomizer-choices';
 
 const BASE: RandomizerOptionChoices = {
-  keyDropShuffle: true,
   deathLink: false,
-  includeNpcChecks: false,
-  includeWorldItems: false,
-  shufflePrizes: false,
-  fluteDigSpot: false,
   hints: 'off',
   fourSwordPalace: false,
   bigKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.bigKey,
@@ -43,7 +38,7 @@ const BASE: RandomizerOptionChoices = {
   darkRoomLightBombos: DEFAULT_DARK_ROOM_SETTING.lights.bombos,
   darkRoomLightRedCane: DEFAULT_DARK_ROOM_SETTING.lights.redCane,
   storyGates: DEFAULT_STORY_GATES,
-  settingBlocks: settingBlockValuesOf({}),
+  settingBlocks: settingBlockValuesOf({ include_npc_checks: false, include_world_items: false, dungeon_prize_shuffle: false }),
 };
 
 const NO_DELIVERABLE = {};

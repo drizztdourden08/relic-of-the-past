@@ -19,6 +19,7 @@ export type { PondDemandMessageIds, PondDemandMessagesOf, PondMessageIds, Sessio
 export { receivedBatchOrder } from '../../received-batch-order';
 export { scoutsToPlacement } from '../../scouts-to-placement';
 export { trackerReading, tricksAsked } from '../../tracker-availability';
+export { checkLocationsOf, offChecksOf } from '../../off-checks';
 export { VIRTUAL_PREFIX, eventCheckRecords, placementCheckRecords, virtualCheckIdOf, virtualChecksOf, virtualLocationOf } from '../../virtual-locations';
 export { wishPondSessionOf } from '../../wish-pond-rungs';
 export type { WishPondSessionPlan, WishPondWaterPlan } from '../../wish-pond-rungs';
