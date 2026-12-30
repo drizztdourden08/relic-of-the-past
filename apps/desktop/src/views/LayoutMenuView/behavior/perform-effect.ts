@@ -16,6 +16,8 @@ const performEffect = (effect: HudMenuEffect, game: MenuGame): void => {
     case 'file-line':
     case 'letter':
     case 'save-quit':
+    case 'file-line':
+    case 'letter':
     case 'close': return undefined;
   }
 };
