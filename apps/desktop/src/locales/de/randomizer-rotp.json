@@ -249,5 +249,10 @@
   "minigame.name.archery": "Bogenschießen",
   "minigame.name.grove-ball": "Ballspiel, Spukhain",
   "minigame.name.grove-pots": "Krugspiel, Trostloser Hain",
-  "group.tricks": "Tricks"
+  "group.tricks": "Tricks",
+  "arena.boss-number": "Boss {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: Boss besiegt",
+  "arena.beaten-note": "{place}: Boss besiegt ({note})",
+  "arena.pedestal": "{place} - Sockel ({boss})"
 }

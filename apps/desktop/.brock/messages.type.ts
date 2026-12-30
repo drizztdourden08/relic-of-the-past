@@ -8579,6 +8579,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:minigame.name.grove-ball': Record<never, never>;
     'randomizer-rotp:minigame.name.grove-pots': Record<never, never>;
     'randomizer-rotp:group.tricks': Record<never, never>;
+    'randomizer-rotp:arena.boss-number': { number: string | number };
+    'randomizer-rotp:arena.place': { place: string | number; boss: string | number };
+    'randomizer-rotp:arena.beaten': { place: string | number };
+    'randomizer-rotp:arena.beaten-note': { place: string | number; note: string | number };
+    'randomizer-rotp:arena.pedestal': { place: string | number; boss: string | number };
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;

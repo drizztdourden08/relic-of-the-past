@@ -30,7 +30,7 @@
   "storyGate.pyramidHole.choice.goal": "アグニム2の後",
   "storyGate.pyramidHole.choice.open": "最初から",
   "storyGate.pyramidHole.choice.auto": "塔の数に応じて",
-  "storyGate.heraMusic.name": "ヘラの塔の音楽はモルドームに従う",
+  "storyGate.heraMusic.name": "ヘラの塔の音楽はデグテールに従う",
   "storyGate.vaneScene.name": "風見鶏と切り株は風見鶏に従う",
   "storyGate.mountainRespawn.name": "デスマウンテンのリスポーンは老人に従う",
   "itemPower.catchFairies.name": "虫取り網で妖精を捕まえられる",
@@ -249,5 +249,10 @@
   "minigame.name.archery": "弓矢ゲーム",
   "minigame.name.grove-ball": "ボール遊び（おばけの林）",
   "minigame.name.grove-pots": "ツボ遊び（憂鬱な林）",
-  "group.tricks": "テクニック"
+  "group.tricks": "テクニック",
+  "arena.boss-number": "ボス{number}",
+  "arena.place": "{place}（{boss}）",
+  "arena.beaten": "{place}：ボスを撃破",
+  "arena.beaten-note": "{place}：ボスを撃破（{note}）",
+  "arena.pedestal": "{place} - 台座（{boss}）"
 }

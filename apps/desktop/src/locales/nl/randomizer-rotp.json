@@ -249,5 +249,10 @@
   "minigame.name.archery": "Boogschieten",
   "minigame.name.grove-ball": "Balspel, Spookbos",
   "minigame.name.grove-pots": "Potspel, Deprimerend bos",
-  "group.tricks": "Trucs"
+  "group.tricks": "Trucs",
+  "arena.boss-number": "Baas {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: baas verslagen",
+  "arena.beaten-note": "{place}: baas verslagen ({note})",
+  "arena.pedestal": "{place} - Sokkel ({boss})"
 }

@@ -64,7 +64,7 @@ const sliceSources: SliceSources = {
   ]),
   look: sliceSource(readStreamLook, [
     watchStores('look'), lookFiles.watch, useShownSavesStore.subscribe, useDialogStore.subscribe, onActiveNamesChanged, gameI18n.subscribe,
-    watchGameEvents.profile,
+    watchGameEvents.profile, onCompletedChecksChanged, subscribeSessionStore,
   ]),
   menus: sliceSource(readStreamMenus, [
     watchStores('menus'), useHudLayoutStore.subscribe, watchGameEvents.pause, watchGameEvents.profile, streamPulse.beat,

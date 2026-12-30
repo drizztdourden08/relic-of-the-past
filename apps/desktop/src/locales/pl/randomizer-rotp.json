@@ -249,5 +249,10 @@
   "minigame.name.archery": "Łucznictwo",
   "minigame.name.grove-ball": "Gra w piłkę, Nawiedzony zagajnik",
   "minigame.name.grove-pots": "Gra w dzbany, Przygnębiający zagajnik",
-  "group.tricks": "Sztuczki"
+  "group.tricks": "Sztuczki",
+  "arena.boss-number": "Boss {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: boss pokonany",
+  "arena.beaten-note": "{place}: boss pokonany ({note})",
+  "arena.pedestal": "{place} - Piedestał ({boss})"
 }

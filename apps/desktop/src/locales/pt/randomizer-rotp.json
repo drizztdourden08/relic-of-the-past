@@ -249,5 +249,10 @@
   "minigame.name.archery": "Arco e flecha",
   "minigame.name.grove-ball": "Jogo da bola, Bosque assombrado",
   "minigame.name.grove-pots": "Jogo dos potes, Bosque deprimente",
-  "group.tricks": "Truques"
+  "group.tricks": "Truques",
+  "arena.boss-number": "Chefe {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: chefe derrotado",
+  "arena.beaten-note": "{place}: chefe derrotado ({note})",
+  "arena.pedestal": "{place} - Pedestal ({boss})"
 }
