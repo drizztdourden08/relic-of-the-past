@@ -13,11 +13,14 @@ interface CoreColors {
   veilShift: readonly [x: number, y: number];
 }
 
+type DrawnBox = readonly [left: number, top: number, right: number, bottom: number];
+
 interface WaterScene {
   places: readonly WaterPlace[];
   mask: FrameMask;
   colors: CoreColors;
   life: WaterLife;
+  drawnBox: DrawnBox;
   left: number;
   top: number;
   time: number;
@@ -27,6 +30,7 @@ interface WaterLook {
   project: ShadowCastingProject | null;
   core: CoreLightFrame;
   colors: CoreColors;
+  drawnBox: DrawnBox;
   left: number;
   top: number;
   time: number;

@@ -6,6 +6,7 @@
 // player's own builder marks his body, and his sword, shield and shadow are the unowned entries of the
 // twelve that builder writes.
 #include "game_hooks_internal.h"
+#include "light_parts.h"
 #include "light_scene.h"
 #include "other_players.h"
 #include "sprite_replace.h"
@@ -151,6 +152,7 @@ void LightCast_Begin(Ppu *ppu) {
     s_of_slot[slot] = number;
   }
   AddOthers(ppu);
+  LightParts_Keep(ppu);
 }
 
 void LightCast_End(Ppu *ppu) {
