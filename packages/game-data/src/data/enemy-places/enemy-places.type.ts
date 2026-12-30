@@ -4,6 +4,7 @@ interface EnemyKindFacts {
   safe?: boolean;
   flies?: boolean;
   wide?: boolean;
+  splits?: boolean;
 }
 
 interface EnemyPlace {
