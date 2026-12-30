@@ -1219,7 +1219,6 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
-  GameHook_LightSceneLine(ppu, y);
 
   // Layer probe: for one chosen physical row, record the priority byte that painted each column. A pixel in
   // an extra band can come from any layer, and which one it is decides where the fix belongs; the priority
@@ -1242,6 +1241,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
       rendered_subscreen = true;
     }
   }
+  GameHook_LightSceneLine(ppu, y);
 
   // Color window affects the drawing mode in each region
   PpuWindows cwin;

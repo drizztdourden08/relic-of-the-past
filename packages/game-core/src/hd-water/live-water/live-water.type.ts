@@ -7,10 +7,12 @@ interface CoreColors {
   entries: Uint8Array;
   palette: Uint16Array;
   brightness: number;
+  veilShare: number;
+  veilShift: readonly [x: number, y: number];
 }
 
 interface WaterPlace {
-  area: number;
+  isRoom: boolean;
   ground: WaterGround;
   home: readonly [x: number, y: number];
 }
@@ -37,10 +39,16 @@ interface LiveWater {
   rest: () => void;
 }
 
-interface KnownPlace {
-  area: number;
-  words: Uint16Array;
-  ground: WaterGround | null;
+interface PlaceNow {
+  key: number;
+  isRoom: boolean;
+  home: readonly [x: number, y: number];
+  read: () => { words: Uint16Array; grounds: () => WaterGround[] } | null;
 }
 
-export type { CoreColors, KnownPlace, LiveWater, WaterLook, WaterPlace, WaterScene };
+interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
+  words: Uint16Array;
+  grounds: readonly WaterGround[];
+}
+
+export type { CoreColors, KnownPlace, LiveWater, PlaceNow, WaterLook, WaterPlace, WaterScene };

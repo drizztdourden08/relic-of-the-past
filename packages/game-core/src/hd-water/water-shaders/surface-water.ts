@@ -21,21 +21,21 @@ vec3 openWater(vec2 area, vec2 frame, vec4 field) {
   vec2 slope = vec2(swell(at + vec2(2.0, 0.0), open), swell(at + vec2(0.0, 2.0), open)) - high;
   vec2 bend = slope * 7.0;
   float shallow = floor(smoothstep(0.24, 0.76, texture(u_field, (area + bend) / u_size).g) * 5.0 + 0.5) / 5.0;
-  float bank = smoothstep(0.02, 0.4, field.b), shore = field.r * 24.0;
+  float bank = mix(smoothstep(0.02, 0.4, field.b), smoothstep(0.32, 0.6, field.b), u_room), shore = field.r * 24.0;
   float light = clamp(dot(slope, vec2(-2.2, -5.4)), -1.0, 1.0);
   float value = 2.45 + light * mix(3.6, 2.9, open) + (high - 0.5) * 3.4;
-  float ring = bank * step(shore + (high - 0.5) * 7.0, 14.0);
+  float ring = bank * step(shore + (high - 0.5) * 7.0, mix(14.0, 7.0, u_room));
   vec3 deep = stepped(mix(tone(1), tone(2), 0.62), tone(2), mix(tone(2), tone(4), 0.6), mix(tone(4), tone(3), 0.6), floor(value));
   vec3 flat_ = stepped(mix(tone(2), tone(4), 0.62), tone(4), mix(tone(4), tone(3), 0.38), mix(tone(4), tone(3), 0.7), floor(value + 0.2));
   vec3 under = stepped(tone(1) * 0.9, tone(1), mix(tone(1), tone(2), 0.5), tone(2), floor(value));
   vec3 color = mix(mix(deep, flat_, shallow), under, ring);
   int kind = 0;
-  float stone = stoneAt(frame, bend, kind) * smoothstep(0.7, 0.95, field.g);
+  float stone = stoneAt(frame, bend, kind) * smoothstep(0.7, 0.95, field.g) * (1.0 - u_room);
   color = mix(color, tone(kind), stone * 0.8);
-  color = mix(color, tone(3), step(0.90, net(at)) * mix(0.10, 0.30, shallow) * (1.0 - ring));
+  color = mix(color, tone(3), step(mix(0.90, 0.86, u_room), net(at)) * mix(mix(0.10, 0.30, shallow), 0.42, u_room) * (1.0 - ring));
   float lap = sin(u_time * 0.9 + noise(at / 26.0) * 9.0) * 0.5 + 0.5;
   float edge = mix(0.6, 1.1, bank) + mix(0.5, 1.1, bank) * lap + noise(at / 5.0 + u_time * 0.2) - 0.5;
-  color = mix(color, tone(3), step(shore, edge + 0.4) * mix(0.5, 1.0, bank));
+  color = mix(color, tone(3), step(shore, edge + 0.4) * mix(0.5, 1.0, bank) * mix(1.0, 0.6, u_room));
   float trail = step(abs(shore - 6.0 - 3.0 * lap), 0.7) * step(0.5, noise(at / 6.0 - u_time * 0.12));
   return mix(color, tone(2) * 1.1, trail * 0.9 * ring);
 }

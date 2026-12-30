@@ -1,20 +1,21 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { areaWords } from './area-words';
-import { fallTiles } from './fall-tiles';
 import { hasOutdoorWater } from './has-outdoor-water';
+import { kindsOf } from './kinds-of';
 import { openWater } from './open-water';
-import { outdoorKinds } from './outdoor-kinds';
+import { outdoorNatures } from './outdoor-natures';
 import { tileAtlas } from './tile-atlas';
+import { OUTDOOR_COLORS, OUTDOOR_TONES } from './water-ground.constants';
 import type { WaterGround } from './water-ground.type';
+import { wetCells } from './wet-cells';
 
 const outdoorGround = (tiles: AreaTiles): WaterGround | null => {
-  const words = areaWords(tiles);
+  const { cols, rows, attributes } = tiles, words = areaWords(tiles);
   if (!hasOutdoorWater(tiles, words)) return null;
-  const kinds = outdoorKinds();
   return {
-    cols: tiles.cols, rows: tiles.rows, words, kinds,
-    atlas: tileAtlas(tiles, words), falls: fallTiles(kinds), open: openWater(words, tiles.attributes, tiles.cols),
+    cols, rows, words, plane: 'ground', kinds: kindsOf(OUTDOOR_COLORS, OUTDOOR_TONES),
+    atlas: tileAtlas(tiles, words), natures: outdoorNatures(), open: openWater(wetCells(words, attributes), cols),
   };
 };
 

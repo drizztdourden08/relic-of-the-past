@@ -7,7 +7,7 @@ out vec4 o_color;
 uniform usampler2D u_words;
 uniform usampler2D u_atlas;
 uniform usampler2D u_kinds;
-uniform usampler2D u_falls;
+uniform usampler2D u_natures;
 void main() {
   ivec2 at = ivec2(v_at);
   uint word = texelFetch(u_words, at / 8, 0).r;
@@ -19,7 +19,9 @@ void main() {
   uint pixel = texelFetch(u_atlas, cell * 8 + inside, 0).r;
   uint entry = pixel == 0u ? 0u : ((word >> 10u) & 7u) * 16u + pixel;
   uint kind = texelFetch(u_kinds, ivec2(int(entry), 0), 0).r;
-  float fall = kind > 0u && texelFetch(u_falls, cell, 0).r > 0u ? 1.0 : 0.0;
+  uint nature = texelFetch(u_natures, cell, 0).r;
+  if (nature == 0u) kind = 0u;
+  float fall = kind > 0u && nature == 2u ? 1.0 : 0.0;
   o_color = vec4(kind > 0u ? 1.0 : 0.0, kind == 4u && fall < 0.5 ? 1.0 : 0.0, kind == 1u ? 1.0 : 0.0, fall);
 }
 `;

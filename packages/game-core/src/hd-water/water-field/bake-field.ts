@@ -15,7 +15,7 @@ const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: Wate
   const layer = (): Layer => fitLayer(gl, null, width, height);
   const words = numberTexture(gl, { data: ground.words, width: ground.cols, height: ground.rows });
   const atlas = numberTexture(gl, { data: ground.atlas, width: ATLAS_SIDE, height: ATLAS_SIDE });
-  const falls = numberTexture(gl, { data: ground.falls, width: TILES_ACROSS, height: TILES_ACROSS });
+  const natures = numberTexture(gl, { data: ground.natures, width: TILES_ACROSS, height: TILES_ACROSS });
   const kinds = numberTexture(gl, { data: ground.kinds.classes, width: ENTRY_COUNT, height: 1 });
   const open = shareTexture(gl, { data: ground.open, width: ground.cols, height: ground.rows });
   const classes = layer(), half = layer(), distance = layer(), spread = layer(), field = layer();
@@ -23,12 +23,12 @@ const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: Wate
     pass.run({ target: half, box, textures: { u_from: classes.texture }, vectors: { u_step: [1, 0] } });
     pass.run({ target, box, textures: { u_from: half.texture }, vectors: { u_step: [0, 1] } });
   };
-  passes.classes.run({ target: classes, box, textures: { u_words: words, u_atlas: atlas, u_kinds: kinds, u_falls: falls } });
+  passes.classes.run({ target: classes, box, textures: { u_words: words, u_atlas: atlas, u_kinds: kinds, u_natures: natures } });
   twice(passes.distance, distance);
   twice(passes.spread, spread);
   passes.field.run({ target: field, box, textures: { u_classes: classes.texture, u_distance: distance.texture, u_spread: spread.texture } });
   for (const { framebuffer, texture } of [classes, half, distance, spread]) if (framebuffer) destroyFBO(gl, { framebuffer, texture });
-  for (const texture of [words, atlas, falls]) gl.deleteTexture(texture);
+  for (const texture of [words, atlas, natures]) gl.deleteTexture(texture);
   return { layer: field, kinds, open, width, height };
 };
 

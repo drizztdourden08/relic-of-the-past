@@ -10,6 +10,7 @@ uniform usampler2D u_entries;
 uniform usampler2D u_kinds;
 uniform sampler2D u_field;
 uniform sampler2D u_open;
+uniform sampler2D u_palette;
 uniform vec4 u_tones[5];
 uniform vec2 u_view;
 uniform vec2 u_home;
@@ -20,6 +21,8 @@ uniform float u_time;
 uniform float u_bright;
 uniform float u_strength;
 uniform float u_isFirst;
+uniform float u_veil;
+uniform float u_room;
 
 const float GRAIN = 2.0;
 vec3 tone(int kind) { return u_tones[kind].rgb; }

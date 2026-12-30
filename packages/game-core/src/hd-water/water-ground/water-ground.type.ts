@@ -1,7 +1,16 @@
 /* @layer bridge-wasm @kind types */
+type WaterPlane = 'ground' | 'veil';
+type WaterColors = readonly (readonly [color: number, kind: 'dark' | 'deep' | 'foam' | 'shallow'])[];
+
 interface WaterKinds {
   classes: Uint8Array;
-  falls: ReadonlySet<number>;
+  tones: readonly number[];
+}
+
+interface TileSource {
+  vram: Uint16Array;
+  tileBase: number;
+  attributes: Uint8Array;
 }
 
 interface WaterGround {
@@ -9,9 +18,10 @@ interface WaterGround {
   rows: number;
   words: Uint16Array;
   atlas: Uint8Array;
-  falls: Uint8Array;
+  natures: Uint8Array;
   open: Uint8Array;
   kinds: WaterKinds;
+  plane: WaterPlane;
 }
 
-export type { WaterGround, WaterKinds };
+export type { TileSource, WaterColors, WaterGround, WaterKinds, WaterPlane };

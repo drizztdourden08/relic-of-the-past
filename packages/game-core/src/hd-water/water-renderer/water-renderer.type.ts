@@ -10,6 +10,7 @@ interface WaterGl {
   surface: GlPass;
   relief: GlPass;
   entries: WebGLTexture;
+  palette: WebGLTexture;
   fields: Map<WaterGround, WaterField>;
 }
 
