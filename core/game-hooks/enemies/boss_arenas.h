@@ -61,8 +61,9 @@ void BossArena_SpriteColours(void);
 bool GameHook_IsGuestHere(BossKind boss);
 bool GameHook_GuestIsHere(void);
 
-// sprite.c, Sprite_ExecuteSingle: a guest that was knocked out of its square comes back to its edge.
-void GameHook_GuestStaysIn(int k);
+// sprite.c, Sprite_ExecuteSingle: true while a part of a guest waits for Link to stand in its square. A
+// guest that was knocked out of the square comes back to its edge.
+bool GameHook_GuestRests(int k);
 
 // The background picture of Kholdstare's ice and Trinexx's body (boss_arena_shell.c).
 void GameHook_ShellCells(void);        // end of Dungeon_LoadRoom
