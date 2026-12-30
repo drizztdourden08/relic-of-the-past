@@ -1,6 +1,6 @@
 {
   "title": "Jouer ensemble",
-  "note": "Tu vois les autres dans ta partie. L'hôte choisit ce que vous partagez.",
+  "note": "Vous voyez les autres dans votre partie. L'hôte choisit ce que vous partagez.",
   "game-of": "Partie de {name}",
   "players": "Joueurs",
   "share.label": "Ce que vous partagez",
@@ -10,5 +10,5 @@
   "share.everything.description": "Objets, cœurs, clés, portes, histoire et rubis comptent pour tous.",
   "share.items.description": "Objets et cœurs comptent pour tous. Chacun ouvre ses portes.",
   "share.see.description": "Vous vous voyez, rien de plus.",
-  "other-world": "Les autres jouent avec une autre répartition des objets. Il faut la même graine pour tous."
+  "other-world": "Les autres jouent avec une autre répartition des objets. Il faut la même seed pour tous."
 }

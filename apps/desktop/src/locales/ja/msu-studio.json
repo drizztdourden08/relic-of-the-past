@@ -170,7 +170,7 @@
   "sound.audio.drop": "このパックにオーディオをドロップ",
   "sound.group.label": "連続グループ",
   "sound.group.hint": "同じグループのサウンドは途切れずにつながります。使わない場合は空のままにします。",
-  "sound.group.placeholder": "storm...",
+  "sound.group.placeholder": "あらし...",
   "sound.stop-replacing.title": "サウンドの置き換えをやめる",
   "sound.stop-replacing.message": "{sound}についてこのパックのレイヤーを削除しますか？ サウンドチップから再生されるように戻ります。",
   "sound.status.chip-again": "{sound}はサウンドチップから再生されます",

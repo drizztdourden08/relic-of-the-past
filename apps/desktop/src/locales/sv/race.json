@@ -44,7 +44,7 @@
   "line.packs": "{count, plural, one {# paket} other {# paket}}",
   "own.description": "Det går då att ändra när som helst, även under loppet.",
   "packs.label": "Paket",
-  "allow.states": "Save states",
+  "allow.states": "Sparade lägen",
   "allow.states.description": "Spelaren får spara och ladda states.",
   "allow.turbo": "Turbo",
   "allow.turbo.description": "Spelaren får snabba upp spelet.",
