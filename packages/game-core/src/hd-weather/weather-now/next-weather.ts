@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreWeather } from '../core-weather';
 import { nightShare } from '../../shadow-casting/day-cycle';
-import { nextGrove } from '../grove';
+import { nextGrove, NO_GROVE } from '../grove';
 import { nextTrail } from '../mist';
 import { nextShower } from '../showers';
 import { flashOf, mountainFlash, nextStormClock, NO_FLASH } from '../storm';
@@ -25,7 +25,7 @@ const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, 
     time, area, link, hasLamp, storm, dark, shower, place, hasOwnBed, ...sky,
     mist: layerShare('mist', before.mist, core, passed),
     canopy: layerShare('canopy', before.canopy, core, passed),
-    ...nextGrove(before, core, { passed, isGentle, hour }),
+    ...(parts.groveRays ? nextGrove(before, core, { passed, isGentle, hour }) : NO_GROVE),
     clouds: cloudShare(before.clouds, core, passed),
     dusk: hour === null ? 0 : nightShare(hour),
     trail: nextTrail(before.trail, link, passed),

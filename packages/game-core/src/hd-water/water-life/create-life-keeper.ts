@@ -30,26 +30,26 @@ const createLifeKeeper = (): LifeKeeper => {
   const follow = (frame: LifeFrame, body: Body): Pick<Followed, 'past'> & { body: Body; pushes: Push[] } => {
     const before = pasts.get(body.key), { past, splash } = followBody(body, before, frame);
     pasts.set(body.key, past);
-    const fresh = splash && isNewSplash(splash, splashes) ? splash : null;
+    const fresh = splash && frame.shown.hasSplashes && isNewSplash(splash, splashes) ? splash : null;
     if (fresh) splashes.push(fresh);
-    return { body, past, pushes: pushesOf({ body, before, past, splash: fresh }) };
+    return { body, past, pushes: pushesOf({ body, before, past, splash: fresh, shown: frame.shown }) };
   };
 
   return {
     follow: (frame) => {
-      const { width, height, time } = frame, bodies = bodiesOf(frame, blueCasts(frame));
+      const { width, height, time, shown } = frame, bodies = bodiesOf(frame, blueCasts(frame));
       const stamps: StampLayer = { data: new Uint8Array(width * height), width, height };
       stripSplashes(frame, bodies, stamps);
       const moved = bodies.map((body) => follow(frame, body));
       for (const { body, past } of moved) {
-        if (body.isAtWater && !body.isFlat && !body.isWhirl) stampBody(stamps, body, past, time);
-        if (!body.isWhirl) runOff(stamps, body, time - past.roseAt);
+        if (shown.hasWake && body.isAtWater && !body.isFlat && !body.isWhirl) stampBody(stamps, body, past, time);
+        if (shown.hasSplashes && !body.isWhirl) runOff(stamps, body, time - past.roseAt);
       }
       const landed = froth.follow(frame, stamps);
       stampSplashes(stamps, frame);
       const list = new Float32Array(PUSH_LIMIT * PARTS);
       list.set([...moved.flatMap(({ pushes }) => pushes), ...landed, ...footPushes(frame)].slice(0, PUSH_LIMIT).flat());
-      return { stamps, ...lifeLists(bodies), pushes: list, ...wakesOf(moved, frame.places) };
+      return { stamps, ...lifeLists(bodies, shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
     },
   };
 };
