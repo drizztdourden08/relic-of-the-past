@@ -2,6 +2,9 @@
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
 import { bushesOfSeed } from '../bushes';
+import { dropsOfSeed } from '../drops';
+import { enemyNumbersOfSeed } from '../enemy-numbers';
+import { thievesOfSeed } from '../thieves';
 import { groveGamesOfSeed } from '../grove';
 import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
@@ -31,6 +34,9 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
     tellers: tellersOfSeed(seed, values),
     tricks: tricksOf(values),
+    enemyNumbers: enemyNumbersOfSeed(seed, values),
+    drops: dropsOfSeed(seed, values),
+    thieves: thievesOfSeed(seed, values),
   };
   return Object.fromEntries(Object.entries(twists).filter(isSet));
 };

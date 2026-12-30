@@ -786,7 +786,7 @@ void SpriteModule_Burn(int k) {
 void Sprite_HitTimer31(int k) {
   if (sprite_type[k] != 0x7a || is_in_dark_world)
     return;
-  if (sprite_health[k] <= sprite_give_damage[k]) {
+  if (sprite_health[k] <= GameHook_BlowWouldTake(k, sprite_give_damage[k])) {
     dialogue_message_index = 0x140;
     Sprite_ShowMessageMinimal();
   }
@@ -2394,6 +2394,7 @@ void Sprite_ApplyCalculatedDamage(int k, int a) {  // 86ed89
   if ((sprite_flags3[k] & 0x40) || sprite_type[k] >= 0xD8)
     return;
   uint8 damage_class = GbaAlttp_RoomSpriteDamageClass(k, enemy_damage_data[sprite_type[k] * 16 | damage_type_determiner]);
+  damage_class = GameHook_ThiefBlowClass(k, damage_class);
   uint8 dmg = GameHook_BarrierDamage(k, kEnemyDamages[damage_type_determiner * 8 | damage_class]);
   Sprite_GiveDamage(k, dmg, a);
 }
@@ -2516,7 +2517,7 @@ void Sprite_MiniMoldorm_Recoil(int k) {  // 86eec8
     return;
   }
 
-  int t = sprite_health[k] - sprite_give_damage[k];
+  int t = sprite_health[k] - GameHook_BlowTaken(k, sprite_give_damage[k]);
   sprite_health[k] = t;
   sprite_give_damage[k] = 0;
   if (t > 0)
@@ -2851,7 +2852,7 @@ void Sprite_AttemptDamageToLinkPlusRecoil(int k) {  // 86f3db
   link_incapacitated_timer = 19;
   Sprite_ApplyRecoilToLink(k, 24);
   link_auxiliary_state = 1;
-  link_give_damage = kPlayerDamages[3 * (sprite_bump_damage[k] & 0xf) + link_armor];
+  link_give_damage = GameHook_HarmFrom(k, &kPlayerDamages[3 * (sprite_bump_damage[k] & 0xf)]);
   if (sprite_type[k] == 0x61 && sprite_C[k]) {
     link_actual_vel_x = sprite_x_vel[k] * 2;
     link_actual_vel_y = sprite_y_vel[k] * 2;
@@ -3110,7 +3111,8 @@ void Sprite_DoTheDeath(int k) {  // 86f923
         return;
       }
     } else {
-      if (!(GetRandomNumber() & kPrizeMasks[prize])) {
+      uint8 roll = GetRandomNumber();
+      if (GameHook_PackDrops(prize, roll, !(roll & kPrizeMasks[prize]))) {
         ForcePrizeDrop(k, prize, prize);
         return;
       }
@@ -3123,7 +3125,7 @@ void Sprite_DoTheDeath(int k) {  // 86f923
 void ForcePrizeDrop(int k, uint8 prize, uint8 slot) {  // 86f9bc
   prize = prize * 8 | prizes_arr1[slot];
   prizes_arr1[slot] = (prizes_arr1[slot] + 1) & 7;
-  PrepareEnemyDrop(k, kPrizeItems[prize]);
+  PrepareEnemyDrop(k, GameHook_DropAt(prize, kPrizeItems[prize]));
 }
 
 void PrepareEnemyDrop(int k, uint8 item) {  // 86f9d1
@@ -3603,7 +3605,7 @@ void Garnish_CheckPlayerCollision(int k, int x, int y) {  // 89b459
       (uint8)(link_y_coord - BG2VOFS_copy2 - y + 22) < 28) {
     link_auxiliary_state = 1;
     link_incapacitated_timer = 16;
-    link_give_damage = 16;
+    link_give_damage = GameHook_HarmOfBoss(16);
     link_actual_vel_x ^= 255;
     link_actual_vel_y ^= 255;
   }
@@ -4300,6 +4302,7 @@ void SpritePrep_LoadProperties(int k) {  // 8db818
   sprite_flags3[k] = kSpriteInit_Flags3[j];
   sprite_oam_flags[k] = kSpriteInit_Flags3[j] & 0xf;
   GbaAlttp_ApplyRoomSpriteProperties(k);
+  GameHook_PrepareThief(k);
 }
 
 void SpritePrep_LoadPalette(int k) {  // 8db85c

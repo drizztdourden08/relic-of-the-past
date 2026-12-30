@@ -16,7 +16,7 @@ interface OpenLobbyInput {
   choices: LobbyChoices;
 }
 
-type OpenOptions = LobbySetup['options'];
+type OpenParts = Pick<LobbySetup, 'facts' | 'options'>;
 
 interface FindRaceInput {
   server: string;
@@ -48,4 +48,4 @@ interface Reporting {
   stop: () => void;
 }
 
-export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, OpenOptions, Reporting };
+export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, OpenParts, Reporting };
