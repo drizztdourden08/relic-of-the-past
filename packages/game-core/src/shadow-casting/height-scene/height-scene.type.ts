@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { ShadowPart } from '../../shadow-casting-types';
+import type { ShadowObject, ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
 import type { LightSpot, SceneWindows, WindowHours } from '../windows';
@@ -127,6 +127,7 @@ interface SceneDraft {
   planLeaves: Uint8Array;
   tint: Uint8Array | null;
   glow: Uint8Array;
+  feet: Uint8Array;
   sky: Uint8Array;
   water: Uint8Array;
 }
@@ -197,7 +198,9 @@ interface SurfacePoint {
   normalY: number;
 }
 
+type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
+
 export type {
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
 };

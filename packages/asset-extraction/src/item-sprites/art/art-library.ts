@@ -24,6 +24,7 @@ import poolWindWaker from '../../../art/pool/wind-waker.svg?raw';
 import poolZelda1 from '../../../art/pool/zelda-1.svg?raw';
 import poolZelda2 from '../../../art/pool/zelda-2.svg?raw';
 import quiver from '../../../art/quiver.svg?raw';
+import triforcePiece from '../../../art/triforce-piece.svg?raw';
 import wallet from '../../../art/wallet.svg?raw';
 
 const ART_LIBRARY: Readonly<Record<string, string>> = {
@@ -52,6 +53,7 @@ const ART_LIBRARY: Readonly<Record<string, string>> = {
   'pool-zelda-1': poolZelda1,
   'pool-zelda-2': poolZelda2,
   quiver,
+  'triforce-piece': triforcePiece,
   wallet,
 };
 

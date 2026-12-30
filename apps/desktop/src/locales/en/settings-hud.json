@@ -166,6 +166,8 @@
   "lang-map-labels.description": "Dungeon map and floor labels in the language. Off shows the US graphics.",
   "lang-ending-credits.label": "Ending and Credits",
   "lang-ending-credits.description": "Ending captions and credits in the language. Off shows the US graphics.",
+  "hud-large.label": "Large and clear",
+  "hud-large.description": "Larger, bolder text and dark plates behind it. For a small screen or a video.",
   "hud-layout.label": "Layout",
   "hud-layout.description": "The Modern HUD layout the game shows. It is kept with the active control profile.",
   "section.hud-maps.title": "Maps",
