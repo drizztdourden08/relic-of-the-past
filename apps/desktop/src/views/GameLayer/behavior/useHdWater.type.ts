@@ -6,6 +6,7 @@ type RoomWaterRef = React.RefObject<(() => HTMLCanvasElement | null) | null>;
 
 interface WaterFeedParams {
   status: string;
+  isWanted: boolean;
   canvasKey: number;
 }
 

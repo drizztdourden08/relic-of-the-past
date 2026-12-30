@@ -35,7 +35,7 @@ const shareGameWithWidgets = (): void => {
   shareWithWidgets(sliceSource(readSpriteSlice, [useSpriteAvailabilityStore.subscribe]), {
     kind: MIRROR_SLICE.sprites, pick: (state: SpriteSlice) => state,
   });
-  shareWithWidgets(sliceSource(readNamesSlice, [onActiveNamesChanged]), {
+  shareWithWidgets(sliceSource(readNamesSlice, [onActiveNamesChanged, onCompletedChecksChanged, subscribeSessionStore]), {
     kind: MIRROR_SLICE.names, pick: (state: NamesSlice) => state,
   });
   shareWithWidgets(sessionSource(), { kind: MIRROR_SLICE.session, pick: (state: SessionSlice) => state });

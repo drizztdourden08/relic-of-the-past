@@ -23,12 +23,15 @@ enum {
 
 // |hash| is the FNV-1a of the 64 colour numbers, each one higher, row by row (tile-hash.ts has the same).
 // |rows| marks the shadow, one byte per row with the left pixel in the highest bit. |color| is what those
-// pixels become; 0 is the clear colour, behind which the ground lies.
+// pixels become; 0 is the clear colour, behind which the ground lies. |area| is the one outdoor area a row counts
+// for, or 0 for all of them: a plain square is the ground itself elsewhere. A shadow of two colours has two rows,
+// one after the other.
 typedef struct UnpaintTile {
   uint32 hash;
   uint8 rows[8];
   uint8 color;
   uint8 group;
+  uint8 area;
 } UnpaintTile;
 
 extern const UnpaintTile kUnpaintTiles[];

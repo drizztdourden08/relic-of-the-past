@@ -1,11 +1,11 @@
 {
-  "tab.label": "Grottor",
+  "tab.label": "Fängelsehålor",
   "toolbar.complete-up-to": "Klara fram till...",
   "toolbar.maps-compasses": "Alla kartor och kompasser",
   "toolbar.big-keys": "Alla stora nycklar",
-  "toolbar.reset-all": "Nollställ alla grottor",
+  "toolbar.reset-all": "Nollställ alla fängelsehålor",
   "filter.all": "Alla",
-  "column.dungeon": "Grotta",
+  "column.dungeon": "Fängelsehåla",
   "column.small-keys": "Små nycklar",
   "column.big-key": "Stor nyckel",
   "column.map": "Karta",
@@ -13,7 +13,7 @@
   "column.boss": "Boss",
   "column.prize": "Belöning",
   "column.checks": "Kontroller",
-  "column.actions": "Hela grottan",
+  "column.actions": "Hela fängelsehålan",
   "cell.none": "ingen",
   "cell.of": "av {total}",
   "cell.count": "{done} av {total}",
@@ -21,11 +21,11 @@
   "row.reset": "Nollställ",
   "change.complete": "Klara {dungeon}",
   "change.reset": "Nollställ {dungeon}",
-  "change.complete-up-to": "Klara grottorna fram till {dungeon}",
+  "change.complete-up-to": "Klara fängelsehålorna fram till {dungeon}",
   "change.maps-compasses": "Alla kartor och kompasser",
   "change.big-keys": "Alla stora nycklar",
-  "change.reset-all": "Nollställ alla grottor",
+  "change.reset-all": "Nollställ alla fängelsehålor",
   "change.boss-on": "{dungeon}: bossen besegrad",
   "change.boss-off": "{dungeon}: bossen inte besegrad",
-  "warning.prize-without-boss": "{field} finns i filen fast grottans boss står kvar"
+  "warning.prize-without-boss": "{field} finns i filen fast fängelsehålans boss står kvar"
 }

@@ -19,7 +19,7 @@ const goToward = (flame: LinkFlame, angle: number, spot: { x: number; y: number 
 const lightOf = ({ angle, x, y }: LinkFlame, spot: { x: number; y: number }, carrier: number): MovingLight => {
   const way = [Math.cos(angle), Math.sin(angle)] as const;
   return {
-    id: 'link', kind: LINK_LIGHT, carrier, isItself: false, lift: 0, share: 1, way,
+    id: 'link', kind: LINK_LIGHT, carrier, isItself: false, isPlain: false, lift: 0, share: 1, way,
     x: spot.x + x + way[0] * HAND_AHEAD_PX, y: spot.y + y + way[1] * HAND_AHEAD_PX,
   };
 };

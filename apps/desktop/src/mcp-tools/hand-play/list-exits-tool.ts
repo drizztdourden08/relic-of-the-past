@@ -13,7 +13,7 @@ const listExitsTool = defineMcpTool({
     + 'Each exit has an id that stays the same while Link is in the room or area, its kind and origin, the side and the pad '
     + 'direction to walk (walk), its tile and world pixel position, a free spot before it (standTile, standPosition, standFloor), '
     + 'the target (screenId, name, room or overworld number, palace; the real shop or house behind a door that shares its '
-    + 'room), and its state: open, locked-small-key, locked-big-key, bombable, shutter, switch-door, trap-door, needs-item, blocked, '
+    + 'room; isMoved marks a door this seed leads elsewhere, and the target is the real place behind it), and its state: open, locked-small-key, locked-big-key, bombable, shutter, switch-door, trap-door, needs-item, blocked, '
     + 'or closed for an entrance that stays shut until an event of this area happens. open means he walks there and through it '
     + 'now. opens says what opens a shut door, such as the floor switch at a point, the enemies to defeat or a key. '
     + 'inTheWay lists what stands between Link and the exit, in order: bush, pot, light-rock, push-block, bombable wall, '

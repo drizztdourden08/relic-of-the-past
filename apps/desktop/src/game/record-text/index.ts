@@ -1,5 +1,6 @@
 /* @layer renderer-app @kind barrel */
 export { checkName } from './check-name';
+export { checkNameElsewhere } from './check-name-elsewhere';
 export { groupValueText } from './group-value-text';
 export { itemKeyText } from './item-key-text';
 export { itemName } from './item-name';

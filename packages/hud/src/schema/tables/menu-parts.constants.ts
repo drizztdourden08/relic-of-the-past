@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind constants */
-import { HUD_BAR_WAYS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_POSES, HUD_SIDES } from '../choices.constants';
+import { HUD_BAR_WAYS, HUD_HERO_PIECES, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_POSES, HUD_SIDES } from '../choices.constants';
 import type { HudHeroPoseRule } from '../../types';
 import type { HudFieldTable, HudElementTable } from '../schema.type';
 
@@ -35,6 +35,14 @@ const LINK_PART: HudElementTable['link'] = {
     slot: {
       type: 'value', group: 'content', min: 1, label: { key: 'hud:schema.link.slot' },
       note: { key: 'hud:schema.link.slot.note' },
+    },
+    hero: {
+      type: 'node', group: 'content', label: { key: 'hud:schema.link.hero' }, note: { key: 'hud:schema.link.hero.note' },
+    },
+    piece: { type: 'choice', group: 'content', choices: HUD_HERO_PIECES, label: { key: 'hud:schema.link.piece' } },
+    faint: {
+      type: 'value', group: 'content', min: 0, max: 1, label: { key: 'hud:schema.link.faint' },
+      note: { key: 'hud:schema.link.faint.note' },
     },
   },
 };

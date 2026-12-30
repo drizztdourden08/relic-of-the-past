@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { LAMP_SHARE } from './lamp-share';
+import { STANDS_AT } from './stands-at';
 
 const LAMPS_FRAG = `#version 300 es
 precision highp float;
@@ -13,11 +14,12 @@ uniform int u_count;
 uniform vec4 u_lamps[MAX_LAMPS];
 uniform vec4 u_colors[MAX_LAMPS];
 
+${STANDS_AT}
 ${LAMP_SHARE}
 void main() {
   vec4 surface = texelFetch(u_surface, ivec2(v_at), 0);
   vec3 normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
-  vec3 from = vec3(v_at.x, v_at.y + surface.x, surface.y);
+  vec3 from = standsAt(v_at, surface);
   from.xy += normal.xy * 1.6;
   vec3 sum = vec3(0.0);
   for (int i = 0; i < u_count; i += 1) {

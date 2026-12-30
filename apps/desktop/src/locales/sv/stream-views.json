@@ -45,7 +45,7 @@
   "route.timer": "Timer",
   "route.run": "Omgångskort",
   "route.seed": "Seedkort",
-  "route.checks": "Platser",
+  "route.checks": "Kontroller",
   "route.inventory": "Föremål",
   "route.items": "Mottagna föremål",
   "route.controls": "Kontroller",
@@ -101,7 +101,7 @@
   "option.areas": "Efter område",
   "option.columns": "Kolumner",
   "route.minimap": "Minikarta",
-  "route.map": "Grottkarta",
+  "route.map": "Fängelsehålekarta",
   "note.minimap": "Tomt medan minikartan är av.",
-  "note.map": "Tomt utanför grottor."
+  "note.map": "Tomt utanför fängelsehålor."
 }

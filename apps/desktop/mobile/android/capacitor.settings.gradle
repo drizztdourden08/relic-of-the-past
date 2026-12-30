@@ -15,10 +15,10 @@ include ':capacitor-haptics'
 project(':capacitor-haptics').projectDir = new File('../../../../node_modules/.pnpm/@capacitor+haptics@8.0.2_@capacitor+core@8.4.0/node_modules/@capacitor/haptics/android')
 
 include ':drizztdourden08-brock-display'
-project(':drizztdourden08-brock-display').projectDir = new File('../../../../node_modules/.pnpm/@drizztdourden08+brock-disp_b113db47b4ff6ac71e19a4f059f601b0/node_modules/@drizztdourden08/brock-display/android')
+project(':drizztdourden08-brock-display').projectDir = new File('../../../../node_modules/.pnpm/@drizztdourden08+brock-disp_a4253dce3d1f668dbac31d791a6d636e/node_modules/@drizztdourden08/brock-display/android')
 
 include ':drizztdourden08-brock-input'
-project(':drizztdourden08-brock-input').projectDir = new File('../../../../node_modules/.pnpm/@drizztdourden08+brock-inpu_508c1724b9d1c00b195d5d38b40e42c4/node_modules/@drizztdourden08/brock-input/android')
+project(':drizztdourden08-brock-input').projectDir = new File('../../../../node_modules/.pnpm/@drizztdourden08+brock-inpu_0c88236d420f8556ba47483aa814bbec/node_modules/@drizztdourden08/brock-input/android')
 
 include ':drizztdourden08-brock-randomizer'
-project(':drizztdourden08-brock-randomizer').projectDir = new File('../../../../node_modules/.pnpm/@drizztdourden08+brock-rand_e675facce7f9dfa490bfb264a3a8c04f/node_modules/@drizztdourden08/brock-randomizer/android')
+project(':drizztdourden08-brock-randomizer').projectDir = new File('../../../../node_modules/.pnpm/@drizztdourden08+brock-rand_dad3452b25c517b9d7885796754a857d/node_modules/@drizztdourden08/brock-randomizer/android')

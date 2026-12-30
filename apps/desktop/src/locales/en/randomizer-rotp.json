@@ -249,5 +249,10 @@
   "minigame.name.archery": "Archery",
   "minigame.name.grove-ball": "Ball game, Haunted Grove",
   "minigame.name.grove-pots": "Pot game, Depressing Grove",
-  "group.tricks": "Tricks"
+  "group.tricks": "Tricks",
+  "arena.boss-number": "Boss {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: boss beaten",
+  "arena.beaten-note": "{place}: boss beaten ({note})",
+  "arena.pedestal": "{place} - Pedestal ({boss})"
 }

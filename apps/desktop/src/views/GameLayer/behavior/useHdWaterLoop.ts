@@ -11,12 +11,13 @@ import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants'
 import type { LitPace } from './useShadowCastingLoop.type';
 
 const useHdWaterLoop = (params: WaterLoopParams): void => {
-  const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, roomWaterRef } = params;
+  const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, roomWaterRef } = params;
   const rendererRef = useRef<WaterRenderer | null>(null);
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<WaterRenderer>({
     status,
+    isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
     fxCanvasRef: waterCanvasRef,

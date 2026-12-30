@@ -36,7 +36,7 @@ The widescreen options give you two more toggles. **Unchanged Sprites** keeps th
 
 **Linear Filtering:** a toggle, off by default. It smooths the upscale with bilinear filtering. Leave it off if you want crisp pixels.
 
-**Dim Flashes:** a toggle, off by default. It softens screen flashes such as lightning and boss hits, which helps with photosensitivity.
+**Dim Flashes:** a toggle, off by default. It softens every flash that fills the screen, such as lightning, medallions and boss hits, and it turns fades to white, like the Magic Mirror's, into fades to grey. This helps with photosensitivity.
 
 ## Related
 

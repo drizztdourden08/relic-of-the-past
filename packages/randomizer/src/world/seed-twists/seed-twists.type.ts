@@ -33,6 +33,7 @@ interface SeedTwists {
   tricks?: readonly LogicTrickId[];
   tellers?: SeedTellers;
   universalKeys?: UniversalKeys;
+  bigSkeleton?: boolean;
   goal?: SeedGoal;
   oneHit?: OneHit;
   traps?: SeedTraps;

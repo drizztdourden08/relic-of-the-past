@@ -8,7 +8,6 @@ interface ParentCallbacks {
   onDisplayPerfChange?: (enabled: boolean) => void;
   onSaveSlotSettingsChange?: (enhanced: boolean, holdDuration: number) => void;
   onEdgeEffectChange?: (enabled: boolean) => void;
-  onShadowCastingChange?: (enabled: boolean) => void;
   onPixelPerfectChange?: (enabled: boolean) => void;
 }
 

@@ -15,7 +15,7 @@ const surfaceInputs = (water: WaterGl, draw: SurfaceDraw, { place, field, ripple
     },
     floats: {
       u_time: scene.time / 1000, u_zoom: target.width / width, u_bright: colors.brightness, u_strength: strength, u_mixed: colors.veilShare,
-      u_isFirst: share(isFirst), u_isScreen: share(isScreen), u_room: share(isRoom), u_veil: share(isVeil), u_hasRipples: share(ripples !== null), u_hasMirror: share(water.effects !== 'plain'),
+      u_isFirst: share(isFirst), u_isScreen: share(isScreen), u_goesOn: share(scene.goesOn), u_room: share(isRoom), u_veil: share(isVeil), u_hasRipples: share(ripples !== null), u_hasMirror: share(water.effects !== 'plain'),
     },
     vectors: {
       u_view: [scene.left - home[0] + shift[0], scene.top - home[1] + shift[1]], u_home: home, u_flow: ground.flow,

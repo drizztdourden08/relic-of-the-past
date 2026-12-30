@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { dungeonKeysOf } from '../dungeon-keys';
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { entrancesOfSeed } from '../entrances';
 import { fourSwordPalaceOf } from '../four-sword-palace';
@@ -42,6 +43,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     entrances: entrancesOfSeed(seed, values),
     pots: potsOfSeed(seed, values),
     universalKeys: universalKeysOfSeed(seed, values),
+    bigSkeleton: dungeonKeysOf(values).bigSkeleton || undefined,
     goal: goalOfSeed(seed, values),
     flying: flyingOfSeed(seed, values),
     sellers: Object.keys(sellers).length > 0 ? sellers : undefined,

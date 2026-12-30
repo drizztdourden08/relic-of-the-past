@@ -8,6 +8,7 @@ import { writePondPrices } from './write-pond-prices';
 import { writeGoal } from './write-goal';
 import { writeKeyShelves } from './write-key-shelves';
 import { writeKeyNeeds } from './write-key-needs';
+import { writeKeyOrder } from './write-key-order';
 import { writeSellerPrices } from './write-seller-prices';
 import { writePondDemands } from './write-pond-demands';
 import { writeFightNeeds } from './write-fight-needs';
@@ -19,6 +20,7 @@ const seedValuesOfWorld = (world: World): SeedTable => {
   writeShopPrices(world, table);
   writeSellerPrices(world, table);
   writeKeyNeeds(world, table);
+  writeKeyOrder(world, table);
   writeGoal(world, table);
   writeKeyShelves(world, table);
   writePondPrices(world, table);

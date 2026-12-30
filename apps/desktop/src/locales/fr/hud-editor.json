@@ -804,7 +804,7 @@
   "ship.point.notices": "Notifications dans le style de ce HUD",
   "ship.point.menu": "Un menu Start",
   "ship.point.items": "Le menu donne accès à tous les objets",
-  "ship.point.bottles": "Le menu donne accès à toutes les bouteilles",
+  "ship.point.bottles": "Le menu donne accès à tous les flacons",
   "ship.point.medallions": "Le menu donne accès à tous les médaillons",
   "ship.point.close": "Le menu montre quel bouton le ferme",
   "ship.point.facts": "Nom, auteur et version",

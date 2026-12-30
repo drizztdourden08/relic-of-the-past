@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import type { CanvasOverlayLoopConfig, Disposable } from './useCanvasOverlayLoop.type';
 
 const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopConfig<R>): void => {
-  const { status, canvasKey, gameCanvasRef, fxCanvasRef, rendererRef, setup, createRenderer, onFrame } = config;
+  const { status, isWanted = true, canvasKey, gameCanvasRef, fxCanvasRef, rendererRef, setup, createRenderer, onFrame } = config;
 
   useEffect(() => {
-    if (status !== 'running') return;
+    if (status !== 'running' || !isWanted) return;
     const gameCanvas = gameCanvasRef.current;
     const fxCanvas = fxCanvasRef.current;
     if (!gameCanvas || !fxCanvas) return;
@@ -45,7 +45,7 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
         rendererRef.current = null;
       }
     };
-  }, [status, canvasKey]);
+  }, [status, canvasKey, isWanted]);
 };
 
 export { useCanvasOverlayLoop };

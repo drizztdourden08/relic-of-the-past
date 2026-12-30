@@ -17,7 +17,7 @@ const RaceLobby = () => {
     <Card title={t('race-lobby:lobby.title')}>
       <Stack gap="md">
         <FactsPanel layout="rows" groups={[[
-          { label: t('race-lobby:lobby.code'), value: raceLobby.code, mono: true, copyable: true },
+          ...(raceLobby.code === '' ? [] : [{ label: t('race-lobby:lobby.code'), value: raceLobby.code, mono: true, copyable: true }]),
           { label: t('race-lobby:server.label'), value: raceLobby.server },
         ]]} />
         <LobbyNote state={state} isPlaying={isPlaying} isFull={isFull} onAgain={again} />

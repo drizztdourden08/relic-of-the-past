@@ -23,7 +23,7 @@ enum {
   kFallingState = 3,
 };
 
-static bool s_open, s_drawn;
+static bool s_open, s_drawn, s_rests;
 static uint8 s_base_x, s_outfit, s_gloves;
 static uint16 s_tiles[kPose_Tiles];
 static PlayerPose s_pose;
@@ -32,9 +32,10 @@ static uint8 s_packed[kPose_Bytes];
 
 bool OtherPlayers_IsOpen(void) { return s_open; }
 OwnPlayer OtherPlayers_Own(void) { return s_own; }
+void OtherPlayers_Rest(bool on) { s_rests = on; }
 
 void GameHook_PlayerDrawn(uint8 x) {
-  if (!s_open) return;
+  if (!s_open || s_rests) return;
   s_drawn = true;
   s_base_x = x;
   s_next_own = (OwnPlayer){.drawn = true, .camera_x = BG2HOFS_copy2, .camera_y = BG2VOFS_copy2, .x = link_x_coord, .y = link_y_coord, .slot = (uint8)(sort_sprites_offset_into_oam_buffer >> 2), .floor = link_is_on_lower_level};

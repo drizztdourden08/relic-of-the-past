@@ -9,8 +9,8 @@ const raceYamlOf = ({ race, raceRoom }: Pick<Profile, 'race' | 'raceRoom'>, conf
   if (race === undefined || raceRoom === undefined) return archipelagoYamlOf(config, appVersion);
   const { form, players } = raceRoom;
   const block: RacePlayerBlock = { form, text: raceText(race) };
-  const own = archipelagoYamlOf(config, appVersion, block);
-  const others = players.filter((name) => name !== own.slotName).map((slotName) => archipelagoYamlOf({ ...config, slotName }, appVersion, block).yaml);
+  const own = archipelagoYamlOf(config, appVersion, { race: block });
+  const others = players.filter((name) => name !== own.slotName).map((slotName) => archipelagoYamlOf({ ...config, slotName }, appVersion, { race: block }).yaml);
   return { slotName: own.slotName, yaml: [own.yaml, ...others].join(DOCUMENT_BREAK) };
 };
 

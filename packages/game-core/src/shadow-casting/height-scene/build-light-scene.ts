@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
+import { areaColors } from '../area-tiles';
 import { cleanEdges } from './clean-edges';
 import { drawObjects } from './draw-objects';
 import { groundBase } from './ground-base';
@@ -10,7 +11,7 @@ import { packScene } from './pack-scene';
 const buildLightScene = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): LightScene => {
   const { draft, lamps } = drawObjects(project, screen, area);
   cleanEdges(draft, area, project);
-  return packScene(draft, groundBase(area, screen.levels, project.waterLevel), lamps);
+  return { ...packScene(draft, groundBase(area, screen, project), lamps), land: areaColors(area, area.palette) };
 };
 
 export { buildLightScene };

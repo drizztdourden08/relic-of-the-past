@@ -1,0 +1,7 @@
+{
+  "not-host": "Das ist nicht der Gastgeber dieser Lobby.",
+  "expired": "Das Zertifikat des Gastgebers ist abgelaufen, oder eine Uhr geht falsch. Starte Archipelia beim Gastgeber neu.",
+  "old-host": "Der Gastgeber braucht eine neuere Version von Archipelia.",
+  "no-code": "Zu Hause kommt ein Handy nur mit dem Code in eine Lobby.",
+  "plain-room": "Dieser Raum ist nicht verschlüsselt. Zu Hause kommt ein Handy nur über die Lobby seines Rennens in einen Raum."
+}

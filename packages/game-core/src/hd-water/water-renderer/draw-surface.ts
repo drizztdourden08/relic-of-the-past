@@ -16,7 +16,7 @@ const drawSurface = (water: WaterGl, draw: SurfaceDraw): void => {
   const ripples = water.effects === 'all' ? ripplesOf(water, scene, fields[0]) : null;
   for (const [at, place] of scene.places.entries()) {
     const field = fields[at];
-    if (field) pass.run({ target, isFlipped: isScreen, box: [0, 0, width, height], ...surfaceInputs(water, draw, { place, field, ripples, isFirst: isScreen && at === 0 }) });
+    if (field) pass.run({ target, isFlipped: target.framebuffer === null, box: [0, 0, width, height], ...surfaceInputs(water, draw, { place, field, ripples, isFirst: isScreen && at === 0 }) });
   }
 };
 

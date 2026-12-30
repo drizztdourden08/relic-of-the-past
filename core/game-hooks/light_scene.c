@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // Light of the scene, the switch and the one read the host makes per picture (light_scene.h).
 #include "game_hooks_internal.h"
+#include "dim_flashes.h"
 #include "light_scene.h"
 #include "light_scene_entries.h"
 #include "light_scene_mask.h"
@@ -106,7 +107,7 @@ int WasmLightSceneFrame(void) {
   s_header[kHeader_Cast] = (int32)(uintptr_t)cast;
   s_header[kHeader_CastCount] = count;
   s_header[kHeader_Vram] = (int32)(uintptr_t)ppu->vram;
-  s_header[kHeader_Cgram] = (int32)(uintptr_t)ppu->cgram;
+  s_header[kHeader_Cgram] = (int32)(uintptr_t)DimFlashes_ShownColors(ppu);
   s_header[kHeader_GroundTiles] = ppu->bgLayer[1].tileAdr;
   s_header[kHeader_Attributes] = (int32)(uintptr_t)GetMap8toTileAttr();
   // Both floors of a room, 64 x 64 tilemap words each, and what each tile picture is made of. The game sets

@@ -13,6 +13,7 @@ interface MovingLight {
   share: number;
   carrier: number;
   isItself: boolean;
+  isPlain: boolean;
 }
 
 interface LightSourceFrame {

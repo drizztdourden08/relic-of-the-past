@@ -52,7 +52,7 @@
   "feature.duckWingFrame.label": "O pato da flauta bate as asas por inteiro",
   "feature.duckWingFrame.message": "O pato chamado pela flauta mostra a imagem de asa que o original pula.",
   "feature.bullyFriendSad.label": "O amigo do valentão parece magoado",
-  "feature.bullyFriendSad.message": "O amigo do valentão, no Mundo das Trevas, mostra suas caras tristes sem uso quando leva um chute. Requer uma ROM japonesa importada.",
+  "feature.bullyFriendSad.message": "O amigo do valentão, no Mundo Sombrio, mostra suas caras tristes sem uso quando leva um chute. Requer uma ROM japonesa importada.",
   "feature.soldierHelmets.label": "Segundo capacete para os soldados",
   "feature.soldierHelmets.message": "Alguns soldados do Mundo da Luz com espada, arco ou lança usam o capacete com chifres sem uso. Quem recebe é aleatório, e cada soldado fica com o seu.",
   "feature.cannonTroopers.label": "Soldados com canhão na Torre do Castelo",
@@ -75,8 +75,8 @@
   "feature.cancelBirdTravel.message": "Permite cancelar as animações de chegada do pássaro com um botão. Não existe no jogo original, então deixe desligado para manter a paridade com o original.",
   "feature.collectItemsWithSword.label": "Coletar itens com a espada",
   "feature.collectItemsWithSword.message": "Permite coletar itens (rupias, munição etc.) golpeando-os com a espada. Muda o fluxo do combate, então deixe desligado para manter a paridade com o original.",
-  "feature.breakPotsWithSword.label": "Quebrar vasos com a espada",
-  "feature.breakPotsWithSword.message": "Permite golpear vasos para quebrá-los e pegar o conteúdo, em vez de examiná-los. Acelera a coleta de itens, então deixe desligado para manter a paridade com o original.",
+  "feature.breakPotsWithSword.label": "Quebrar potes com a espada",
+  "feature.breakPotsWithSword.message": "Permite golpear potes para quebrá-los e pegar o conteúdo, em vez de examiná-los. Acelera a coleta de itens, então deixe desligado para manter a paridade com o original.",
   "feature.moreActiveBombs.label": "Mais bombas ativas",
   "feature.moreActiveBombs.message": "Aumenta o limite de bombas para que mais delas explodam ao mesmo tempo. Não existe no jogo original, então deixe desligado para manter a paridade com o original.",
   "feature.disableLowHealthBeep.label": "Desativar bipe de vida baixa",
@@ -243,5 +243,5 @@
   "feature.langEndingCredits.label": "Final e créditos",
   "feature.langEndingCredits.message": "Legendas do final e créditos no idioma. Desativado mostra os gráficos dos EUA.",
   "feature.groveGames.label": "Jogos na clareira",
-  "feature.groveGames.message": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo das Trevas. Em uma seed, as opções do randomizer decidem."
+  "feature.groveGames.message": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo Sombrio. Em uma seed, as opções do randomizer decidem."
 }

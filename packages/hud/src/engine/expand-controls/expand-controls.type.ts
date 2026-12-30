@@ -37,6 +37,9 @@ interface ControlsPass {
   count: number;
   keys: number;
   fillOf: (slot: number) => number;
+  dropOf: (slot: number) => number;
+  dpadUnder?: string;
+  reach: number;
   expandNode: ExpandNode;
 }
 

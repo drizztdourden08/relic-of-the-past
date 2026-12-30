@@ -2,7 +2,7 @@
   "tab.label": "Wereld",
   "section.place": "Volger en plaats",
   "section.counters": "Tellers",
-  "section.deaths": "Doden per kerker",
+  "section.deaths": "Doden per dungeon",
   "counter.not-finished": "spel niet uitgespeeld",
   "follower.warning.text": "De gebeurtenis \"{event}\" staat niet in het register. Het spel kan het bestand toch laden.",
   "follower.old-man-waiting": "Oude man, wachtend (ongebruikt)",

@@ -4,7 +4,7 @@
   "source.rooms": "Kamers",
   "source.overworld": "Bovenwereld",
   "source.ledger": "Gebeurtenissenregister",
-  "search.placeholder": "Zoek op id, kerker of naam van een check",
+  "search.placeholder": "Zoek op id, dungeon of naam van een check",
   "search.label": "Zoek in de lijst",
   "mode.label": "Toon",
   "mode.all": "Alles",
