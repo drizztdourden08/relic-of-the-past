@@ -1,0 +1,61 @@
+/* @layer bridge-wasm @kind logic */
+import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
+import { cellPlace, tileOfCell } from './cell-place';
+import { CROWN, GAP_RISE, GRASS_INK, LEAST_UP, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, WATER_ATTRIBUTES } from './snow-land.constants';
+import type { SnowDraft } from './snow-land.type';
+import { leanAt, riseAt } from './surface-at';
+import { clumpUp, flatUp, leafUp } from './up-share';
+import type { Facing } from './up-share';
+import { valueAt } from './value-at';
+
+const THING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush, KIND.ledge]);
+
+const markAt = ({ scene }: SnowDraft, cell: number, channel: number): number => valueAt(scene.marks, cell * MARKS.channels + channel);
+
+const holdsNothing = (draft: SnowDraft, cell: number): boolean => {
+  if (markAt(draft, cell, MARKS.water) > 0 || markAt(draft, cell, MARKS.sky) > 0) return true;
+  const tile = tileOfCell(draft, cell);
+  return valueAt(draft.tiles.isHole, tile) > 0 || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
+};
+
+const isThing = ({ cover, kinds, attributes, tiles, ...sized }: SnowDraft, cell: number): boolean => {
+  const tile = tileOfCell(sized, cell);
+  return SOLID_ATTRIBUTES.has(valueAt(attributes, tile)) && (cover === 'ash' || !tiles.isFloor[tile]) && THING_KINDS.has(valueAt(kinds, cell));
+};
+
+const flatSort = (draft: SnowDraft, cell: number, rise: number): number => {
+  if (rise > RISE_EDGE) return SORT.raised;
+  if (rise < -RISE_EDGE) return SORT.none;
+  return isThing(draft, cell) ? SORT.thing : SORT.ground;
+};
+
+const isPlainGround = ({ kinds, entries, palette }: SnowDraft, cell: number): boolean => {
+  const kind = kinds[cell], entry = valueAt(entries, cell);
+  return kind === KIND.grass || kind === KIND.dirt || entry === 0 || palette[entry] === palette[GRASS_INK];
+};
+
+const openGap = (draft: SnowDraft, cell: number, rise: number): void => {
+  if (draft.cover !== 'ash' || rise <= GAP_RISE.least || rise >= GAP_RISE.most || !isPlainGround(draft, cell)) return;
+  draft.sorts[cell] = SORT.ground;
+  draft.shares[cell] = 1;
+  draft.isGap[cell] = 1;
+};
+
+const sortCell = (draft: SnowDraft, cell: number): void => {
+  const [across, down] = leanAt(draft.scene, cell), rise = riseAt(draft.scene, cell), facing: Facing = { down, rise, up: Math.sqrt(Math.max(0, 1 - across * across - down * down)) };
+  const isLeaf = markAt(draft, cell, MARKS.leaves) > MARKS.isLeaf, place = cellPlace(draft, cell);
+  if (isLeaf && rise > CROWN.high && facing.up - CROWN.down * down > CROWN.capFrom) draft.isCap[cell] = 1;
+  const share = isLeaf ? Math.max(leafUp(facing, place), clumpUp(facing, place)) : flatUp(facing);
+  if (share <= LEAST_UP) {
+    openGap(draft, cell, rise);
+    return;
+  }
+  draft.sorts[cell] = isLeaf ? SORT.leaves : flatSort(draft, cell, rise);
+  draft.shares[cell] = share;
+};
+
+const sortCells = (draft: SnowDraft): void => {
+  for (let cell = 0; cell < draft.sorts.length; cell += 1) if (!holdsNothing(draft, cell)) sortCell(draft, cell);
+};
+
+export { sortCells };

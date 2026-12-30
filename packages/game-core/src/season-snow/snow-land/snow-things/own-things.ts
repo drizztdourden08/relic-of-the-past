@@ -1,0 +1,23 @@
+/* @layer bridge-wasm @kind logic */
+import type { FoundObject } from '../../../shadow-casting/object-finding';
+import { riseAt } from '../surface-at';
+import { boxOfThing, cellInside } from './box-of-thing';
+import type { ThingWork } from './snow-things.type';
+import { standsOnLand } from './stands-on-land';
+
+const ownThing = (work: ThingWork, found: FoundObject, number: number): void => {
+  const { draft, owners, rules } = work, isOnLand = standsOnLand(work, found), { x, y, width, height } = boxOfThing(found);
+  for (let at = 0; at < width * height; at += 1) {
+    const cell = cellInside(draft, x + (at % width), y + Math.floor(at / width));
+    if (cell < 0) continue;
+    const rise = riseAt(draft.scene, cell);
+    if (rise > 0) owners[cell] = number;
+    else if (rise === 0) (isOnLand ? rules.ground : rules.water)(cell);
+  }
+};
+
+const ownThings = (work: ThingWork): void => {
+  for (const [number, found] of work.draft.found.entries()) ownThing(work, found, number);
+};
+
+export { ownThings };
