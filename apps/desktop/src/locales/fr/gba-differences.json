@@ -107,7 +107,7 @@
   "maxed-counters-turn-yellow.detail": "Les rubis, les flèches et les bombes passent au jaune au maximum, et perdent l'italique.",
   "compacted-inventory.label": "Inventaire resserré",
   "compacted-inventory.detail": "Plus d'espace entre les blocs du menu, et une seule police là où l'original en utilisait trois.",
-  "bottles-listed-individually.label": "Bouteilles affichées une par une",
+  "bottles-listed-individually.label": "Flacons affichés un par un",
   "bottles-listed-individually.detail": "Quatre cases séparées au lieu d'une icône qui ouvre un sous-menu.",
   "parenthesis-cursor.label": "Curseur en parenthèses",
   "parenthesis-cursor.detail": "Le cercle vert de sélection devient des parenthèses vertes.",
