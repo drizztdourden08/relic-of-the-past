@@ -7,7 +7,7 @@ interface RainGround {
 }
 
 interface GroundTexture {
-  show: (ground: RainGround) => { texture: WebGLTexture; place: readonly number[] };
+  show: (ground: RainGround | null) => { texture: WebGLTexture; place: readonly number[] };
   dispose: () => void;
 }
 

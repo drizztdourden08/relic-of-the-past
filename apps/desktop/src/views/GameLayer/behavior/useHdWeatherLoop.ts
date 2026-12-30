@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useRef } from 'react';
-import { armHdWeather, armLightScene, weatherNow } from '@rotp/game-core';
+import { armHdWeather, armLightScene, weatherNow, woods } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
 import { keepPace } from './keep-pace';
@@ -52,6 +53,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
       }
       arm(true);
       weatherNow.setGentle(isGentle());
+      woods.setProject(useLightStudioStore.getState().project);
       const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time });
       fxCanvas.hidden = !isDrawn;
       if (isDrawn) keepPace(pace, time);

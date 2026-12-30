@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { Trail } from '../mist';
 import type { Flash, StormClock } from '../storm';
 import type { Wind } from '../wind';
 
@@ -13,6 +14,7 @@ interface WeatherState {
   isDarkWorld: boolean;
   link: readonly [x: number, y: number];
   hasLamp: boolean;
+  trail: Trail;
   wind: Wind;
   storm: StormClock;
   flash: Flash;

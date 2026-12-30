@@ -13,7 +13,8 @@ const drawWeatherPicture = ({ weather, picture, longestSide, time }: WeatherPict
   const { viewLeft, viewTop } = viewOrigin(viewport);
   const { width, height } = litSize(picture, longestSide);
   weather.renderer.resize(width, height);
-  weather.renderer.render({ picture, mask: light.mask, world: [viewLeft, viewTop + FIRST_GROUND_ROW], state, share });
+  const feet = light.casts.map(({ ground, bottom, height: lift }, at) => ({ number: at + 1, row: ground >= 0 ? ground : bottom + 1 + lift }));
+  weather.renderer.render({ picture, feet, mask: light.mask, world: [viewLeft, viewTop + FIRST_GROUND_ROW], state, share });
   return true;
 };
 

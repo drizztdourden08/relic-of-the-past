@@ -1,15 +1,13 @@
 /* @layer bridge-wasm @kind data */
 const CANOPY_LIGHT = `
 uniform float u_canopy;
-const float CROWN_LAG = 0.22;
+uniform float u_hasCrowns;
+uniform sampler2D u_crowns;
+uniform sampler2D u_treetops;
+uniform vec4 u_land;
 
-float leafGroup(vec2 crown) {
-  float field = noise(crown / vec2(46.0, 36.0) + 4.0) * 0.66 + noise(crown / vec2(18.0, 15.0) + 1.0) * 0.34;
-  return smoothstep(0.47, 0.78, field);
-}
-
-float insideLeaf(vec2 crown, float size, float salt) {
-  vec2 at = crown / size;
+float insideLeaf(vec2 place, float size, float salt) {
+  vec2 at = place / size;
   vec2 cell = floor(at);
   float most = -9.0;
   for (int down = -1; down <= 1; down += 1) {
@@ -27,13 +25,15 @@ float insideLeaf(vec2 crown, float size, float salt) {
 }
 
 float canopySpots(vec2 frame) {
-  vec2 crown = frame + u_world * (1.0 - CROWN_LAG);
-  float group = leafGroup(crown);
-  if (group < 0.04) return 0.0;
-  vec2 sway = vec2(noise(crown / 90.0 + u_time * 0.16), noise(crown.yx / 90.0 - u_time * 0.13)) - 0.5;
-  float leaf = max(insideLeaf(crown + sway * 11.0, 9.0, 0.0), insideLeaf(crown - sway * 9.0, 5.5, 31.0));
-  float grown = leaf - 1.8 + 3.7 * group;
-  return smoothstep(-0.5, 0.9, grown) * (0.42 + 0.58 * smoothstep(0.2, 0.85, group)) * smoothstep(0.04, 0.2, group);
+  if (u_hasCrowns < 0.5) return 0.6;
+  vec2 area = frame + u_world - u_land.xy, whole = u_land.zw;
+  vec2 sway = vec2((noise(area / 70.0 + vec2(u_time * 0.13, 0.0)) - 0.5) * 4.0, (noise(area.yx / 70.0 - vec2(u_time * 0.11, 0.0)) - 0.5) * 3.0);
+  vec2 cover = texture(u_crowns, clamp((area + sway) / whole, 0.0, 1.0)).rg;
+  float leaf = max(insideLeaf(area + sway * 0.6, 8.0, 0.0), insideLeaf(area - sway * 0.5, 5.0, 31.0));
+  float gap = smoothstep(-0.6, 1.2, leaf + (0.23 - cover.r) * 30.0 - cover.g * 7.0) * (0.6 + 0.4 * (1.0 - smoothstep(0.03, 0.24, cover.r)));
+  float grove = smoothstep(0.42, 0.6, noise(area / vec2(29.0, 23.0) + vec2(3.0, 8.0))) * (1.0 - smoothstep(0.25, 0.9, cover.r));
+  float speck = smoothstep(-0.3, 1.0, leaf - 0.75 + 1.6 * (noise(area / vec2(21.0, 17.0) + vec2(3.0, 8.0)) - 0.5)) * grove * 0.72;
+  return mix(max(gap, speck), 0.58, texture(u_treetops, clamp(area / whole, 0.0, 1.0)).r);
 }
 `;
 

@@ -9,6 +9,13 @@ vec2 hopOf(vec2 off, float age, float turned, float fine) {
   return vec2(jet, smoothstep(0.36 + fine, 0.1, length(off - bead)) * (1.0 - hop));
 }
 
+float ringsOf(vec2 off, float age, float fine) {
+  float reach = length(off * vec2(1.0, 1.9));
+  float shown = smoothstep(0.42 + fine, 0.1, abs(reach - mix(0.4, 4.8, age))) * (1.0 - age) * (1.0 - age);
+  float second = smoothstep(0.4 + fine, 0.1, abs(reach - mix(-1.6, 3.0, age))) * (1.0 - age) * step(0.4, age);
+  return max(shown, second);
+}
+
 float splash(vec2 world) {
   vec2 cell = floor(world / LANDING_CELL);
   float beat = landingBeat(cell, u_time);
@@ -17,15 +24,12 @@ float splash(vec2 world) {
   vec2 home = landingSpot(cell, turn), off = world - home, frame = home - u_world;
   uint kind = groundKind(home);
   if (layerAt(frame) == 6u || isUpright(frame, kind)) return 0.0;
-  float fine = 1.0 / u_zoom, reach = length(off * vec2(1.0, 1.9));
+  float fine = 1.0 / u_zoom;
   vec2 hop = hopOf(off, age, (landHash(cell + turn * 3.1) - 0.5) * 1.7, fine);
-  if (kind == WATER && u_waves > 0.5) return max(hop.x, hop.y);
-  float bare = kind == WATER ? 1.0 : bareAt(texture(u_picture, frame / u_frame).rgb);
-  float pool = kind == WATER ? 1.0 : bare * poolAt(home);
-  float ring = abs(reach - mix(0.4, 3.4 + 1.4 * pool, age));
-  float shown = smoothstep(0.42 + fine, 0.1, ring) * (1.0 - age) * (1.0 - age) * mix(0.12, 0.5 + 0.5 * pool, bare);
-  float second = pool * smoothstep(0.4 + fine, 0.1, abs(reach - mix(-1.6, 3.0, age))) * (1.0 - age) * step(0.4, age);
-  return max(max(shown, second), max(hop.x, hop.y));
+  float drops = max(hop.x, hop.y) * 0.8;
+  if (kind == WATER) return u_waves > 0.5 ? drops : max(drops, ringsOf(off, age, fine));
+  bool isPuddle = poolAt(home) > 0.6 && poolAt(world) > 0.3 && bareAt(texture(u_picture, frame / u_frame).rgb) > 0.6;
+  return isPuddle ? max(drops, ringsOf(off, age, fine)) : drops;
 }
 `;
 

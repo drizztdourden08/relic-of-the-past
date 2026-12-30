@@ -8,6 +8,7 @@ uniform vec3 u_lampColor;
 uniform vec4 u_lamp;
 uniform float u_dark;
 uniform float u_mist;
+uniform float u_thick;
 uniform vec3 u_crownShade;
 
 const vec3 FLASH_COLOR = vec3(0.86, 0.93, 1.06);
@@ -17,8 +18,8 @@ void main() {
   vec2 drift = u_drift * 1.7;
   float bank = noise((world - drift) / 170.0) * 0.65 + noise((world - drift * 1.3) / 74.0 + 5.0) * 0.35;
   vec3 light = mix(vec3(1.0), u_night * (0.78 + 0.44 * bank), u_dark);
-  light *= mix(1.0, 0.72, u_mist);
-  if (u_canopy > 0.0) light *= mix(vec3(1.0), mix(u_crownShade, vec3(1.04, 1.02, 0.9), canopySpots(v_at)), u_canopy);
+  light *= mix(1.0, 1.0 - 0.3 * u_thick, u_mist);
+  if (u_canopy > 0.0) light *= mix(vec3(1.0), mix(u_crownShade, vec3(1.08, 1.04, 0.92), canopySpots(v_at)), u_canopy);
   vec2 off = v_at / u_frame - 0.5;
   light *= 1.0 - 0.34 * u_dark * smoothstep(0.1, 0.62, dot(off, off) * 1.6);
   float side = clamp(0.78 + 0.5 * off.x * u_flash.w - 0.36 * off.y, 0.35, 1.1);

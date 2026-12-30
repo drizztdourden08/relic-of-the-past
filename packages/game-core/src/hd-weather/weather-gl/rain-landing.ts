@@ -16,7 +16,7 @@ vec2 landingSpot(vec2 cell, float turn) {
 `;
 
 const RAIN_PUSH = `
-const float DROP_PUSH = 0.22;
+const float DROP_PUSH = 0.5;
 const float DROP_RADIUS = 4.2;
 
 float rainPush(vec2 world, vec3 rain) {

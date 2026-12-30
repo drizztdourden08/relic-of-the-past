@@ -1,8 +1,10 @@
 /* @layer bridge-wasm @kind types */
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
+import type { Foot } from '../mist';
 import type { GroundTexture } from '../rain-ground';
 import type { WeatherState } from '../weather-now';
+import type { WoodsTextures } from '../woods';
 
 interface WeatherFrame {
   picture: TexImageSource;
@@ -10,6 +12,7 @@ interface WeatherFrame {
   world: readonly [x: number, y: number];
   state: WeatherState;
   share: number;
+  feet: readonly Foot[];
 }
 
 interface AirDrawing {
@@ -19,6 +22,8 @@ interface AirDrawing {
   share: number;
   mask: WebGLTexture;
   lit: WebGLTexture;
+  own: WoodsTextures;
+  feet: readonly Foot[];
 }
 
 interface WeatherRenderer {
@@ -39,6 +44,7 @@ interface WeatherGl {
   mask: WebGLTexture;
   blank: WebGLTexture;
   ground: GroundTexture;
+  own: WoodsTextures;
   lit: Layer | null;
 }
 

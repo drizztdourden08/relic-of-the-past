@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind data */
+import { GROUND_KIND } from './ground-kind';
 import { LIT_ROOTED } from './lit-at';
 import { WEATHER_HEAD } from './weather-head';
-import { WET_POOLS } from './wet-pools';
+import { WET_POOLS, WET_SOIL } from './wet-pools';
 
-const STORM_PICTURE_FRAG = `${WEATHER_HEAD}${LIT_ROOTED}${WET_POOLS}
+const STORM_PICTURE_FRAG = `${WEATHER_HEAD}${LIT_ROOTED}${GROUND_KIND}${WET_POOLS}
 uniform float u_shine;
 uniform float u_share;
 const float FIGURE_LIFT = 0.17;
@@ -17,6 +18,12 @@ vec3 artAt(vec2 frame) {
   return texture(u_picture, (floor(at) + 0.5 + between) / texels).rgb;
 }
 
+vec3 artNear(vec2 frame) { return texture(u_picture, frame / u_frame).rgb; }
+float isFlat(vec2 world) {
+  uint middle = groundKind(world), above = groundKind(world - vec2(0.0, 6.0)), below = groundKind(world + vec2(0.0, 6.0));
+  return middle + above + below == 0u ? 1.0 : 0.0;
+}
+${WET_SOIL}
 void main() {
   vec3 art = artAt(v_at);
   uint layer = layerAt(v_at);
@@ -29,11 +36,8 @@ void main() {
   float dim = u_shine * (1.0 - smoothstep(0.3, 0.9, max(light.r, max(light.g, light.b))));
   color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim);
   if (layer == 1u && u_shine > 0.0) {
-    float wet = bareAt(art) * mix(0.3, 1.0, poolAt(world)) * u_shine;
-    vec2 ripple = vec2(noise(world / vec2(3.0, 1.6) + u_time * 1.9), noise(world / vec2(3.4, 1.8) - u_time * 1.6)) - 0.5;
-    float broken = smoothstep(0.32, 0.68, wetNoise(world / vec2(2.4, 1.5) + vec2(-u_time * 1.4, u_time * 2.3)));
-    float gleam = gleamAt(world, ripple, u_time) * (0.35 + 0.65 * broken);
-    color = color * (1.0 - 0.26 * wet) + min(light, vec3(0.6)) * wet * (0.02 + 0.06 * gleam) * vec3(0.92, 0.96, 1.04);
+    float soil = soilAt(v_at);
+    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.06, 0.075, 0.1), world, soil * u_shine * isFlat(world));
   }
   o_color = vec4(sqrt(color), 1.0) * u_share;
 }
