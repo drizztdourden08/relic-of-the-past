@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import type { FrameLight, ReachedLight, ShadowPicks } from './frame-light.type';
+import type { FrameLight, LiveWish, ReachedLight } from './frame-light.type';
 import { lampDirection } from './lamp-direction';
 import { placeLights } from './place-lights';
 import { reachedLights } from './reached-lights';
 import { CASTS_PER_BODY, SHADOW_LIGHTS } from './renderer.constants';
-import type { CastPair, LiveLights, ShadowQuality, ShownPlace } from './renderer.type';
+import type { CastPair, LiveLights, ShownPlace } from './renderer.type';
 import { strongestIds } from './strongest-ids';
 
 const strongestOf = (reached: readonly ReachedLight[]): ReachedLight[] => {
@@ -13,8 +13,8 @@ const strongestOf = (reached: readonly ReachedLight[]): ReachedLight[] => {
   return [...best.values()];
 };
 
-const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, picks, step, hour }: { quality: ShadowQuality; picks: ShadowPicks; step: number; hour: number }): LiveLights => {
-  const placed = placeLights(part, moving, hour);
+const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, picks, step, hour, sways }: LiveWish): LiveLights => {
+  const placed = placeLights(part, moving, hour, sways);
   const bodies = part.place.casts.map((cast) => ({ cast, reached: reachedLights(part, cast, placed) }));
   picks.lights = strongestIds(strongestOf(bodies.flatMap(({ reached }) => reached)), SHADOW_LIGHTS[quality], (id) => picks.lights.has(id));
   const casting = [...picks.lights], fades = new Map<string, number>();

@@ -27,7 +27,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, 
   const { colors, air } = mood, wet = wetInputs(time);
   return {
     textures: layerTextures(renderer, slot),
-    floats: { u_time: time / 1000, u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, ...wet.floats },
+    floats: { u_time: time / 1000, u_sway: frame.flame.amount > 0 ? 1 : 0, u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, ...wet.floats },
     vectors: {
       ...wet.vectors,
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),

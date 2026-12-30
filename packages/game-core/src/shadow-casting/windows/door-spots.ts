@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { outdoorDoorsOf } from '@rotp/game-data';
 import type { AreaPixels } from '../area-tiles';
+import { isFlameColor } from '../flame-sway';
 import type { FoundObject } from '../object-finding';
 import { doorBloom } from './door-bloom';
 import { doorSheet } from './door-sheet';
@@ -19,7 +20,7 @@ const doorSpots = (screenId: number, objects: readonly FoundObject[], area: Area
   const size = { width: wide + 1, height: hole.bottom - hole.top + 1 + (way?.length ?? 0) + DOOR_MARGIN * 2 };
   return [{
     key, habit: kind.id === 'house' ? 'house' : 'steady', seed: seedOf(`${String(screenId)} ${key}`), ...at,
-    core: doorBloom(doorSheet(kind, hole, size, at), hole, at.y), halo: waySheet(door, hole, size, at), hot: 0, hole, isDoor: true,
+    core: doorBloom(doorSheet(kind, hole, size, at), hole, at.y), halo: waySheet(door, hole, size, at), hot: 0, hole, isDoor: true, isFire: isFlameColor(kind.color),
     lamp: way ? null : { x, y: hole.bottom, radius: kind.reach, strength: kind.strength * DOOR_LAMP_SHARE, color: kind.color },
   }];
 });

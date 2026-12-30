@@ -23,7 +23,7 @@ const windowSpots = (screenId: number, objects: readonly FoundObject[], area: Ar
     const sheet = windowSheet(window, area);
     return {
       key, habit: cold.has(key) ? 'steady' : 'house', seed: seedOf(`${String(screenId)} ${key}`), x: window.left - SPREAD_PX, y: window.top - SPREAD_PX,
-      core: ringSum(sheet, CORE_RINGS), halo: ringSum(sheet, HALO_RINGS), hot: HOT * warmthOf(window), hole: null, isDoor: false, lamp: null,
+      core: ringSum(sheet, CORE_RINGS), halo: ringSum(sheet, HALO_RINGS), hot: HOT * warmthOf(window), hole: null, isDoor: false, isFire: window.drawing.glow.every(({ color }) => color === 'warm'), lamp: null,
     };
   });
 };

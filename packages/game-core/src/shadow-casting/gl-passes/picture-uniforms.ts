@@ -33,6 +33,7 @@ uniform vec2 u_frame;
 uniform vec2 u_size;
 uniform float u_zoom;
 uniform float u_time;
+uniform float u_sway;
 uniform float u_dusk;
 uniform float u_strength;
 uniform float u_isGone;

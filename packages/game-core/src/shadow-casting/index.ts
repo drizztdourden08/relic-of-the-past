@@ -4,6 +4,7 @@ export type { AreaPixels, AreaTiles } from './area-tiles';
 export { nightShare, skyWay } from './day-cycle';
 export { armLightScene, readCoreLight, standingCasts } from './core-frame';
 export type { CoreCast, CoreLightFrame } from './core-frame';
+export type { FlameWish } from './flame-sway';
 export { buildLightScene, openGround, outlineHas, screenObjects } from './height-scene';
 export type { LightScene } from './height-scene';
 export { createLiveScene, pickMood } from './live-scene';

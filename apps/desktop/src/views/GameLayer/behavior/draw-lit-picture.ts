@@ -3,6 +3,7 @@ import { readCoreLight, viewOrigin } from '@rotp/game-core';
 import type { LitWhere } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { clockNow } from './clock-now';
+import { flameNow } from './flame-now';
 import { landGoesOn } from './land-goes-on';
 import { litSize } from './lit-size';
 import { FIRST_GROUND_ROW, PICTURE_STEPS } from './useShadowCastingLoop.constants';
@@ -20,7 +21,7 @@ const drawLitPicture = ({ lit, project, picture, roomWater, step, time }: LitFra
   lit.renderer.resize(width, height);
   lit.renderer.setQuality(pictureStep.quality);
   return lit.live.draw({
-    project, core, time, clock: clockNow(),
+    project, core, time, clock: clockNow(), flame: flameNow(),
     view: {
       picture: roomWater?.() ?? picture, waterOver: roomWater, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, width: across, height: down,
       drawnBox: [blackLeft, blackTop, across - blackRight, down - blackBottom], goesOn: landGoesOn(),

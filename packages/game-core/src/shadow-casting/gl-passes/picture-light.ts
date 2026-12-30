@@ -83,7 +83,8 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.feet = feetOf(marks.g, casts.a);
   spot.water = marks.b;
   spot.lit = mix(spot.lit, 1.0, 0.3 * marks.r);
-  spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
+  vec4 live = texture(u_live, frame / u_frame);
+  spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 4.0 * live.a + live.rgb * 4.0 - 2.0);
   spot.sky = skyAt(area, frame);
   spot.flashLit = topOf(u_flash) > 0.0 ? texture(u_flashLight, ownLight(area, surface) / u_size).r * (1.0 - casts.b) : 1.0;
   vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, (area - u_view) / u_frame).rgb;
@@ -114,7 +115,7 @@ Spot castSpot(vec2 area, vec2 frame, int number) {
   spot.glow = 0.0;
   spot.feet = 0.0;
   spot.water = 0.0;
-  spot.lamps = texture(u_lamps, there).rgb * 2.0 + u_castLight[number].rgb;
+  spot.lamps = texture(u_lamps, there).rgb * 4.0 * texture(u_live, frame / u_frame).a + u_castLight[number].rgb;
   spot.sky = skyAt(vec2(area.x, foot), vec2(frame.x, foot - u_view.y));
   spot.flashLit = 1.0;
   spot.passed = vec3(0.0);

@@ -14,6 +14,7 @@ interface LightKind {
   flicker: LightFlicker;
   lean: number;
   castsShadows: boolean;
+  isFire?: boolean;
 }
 
 export type { LightFlicker, LightKind };

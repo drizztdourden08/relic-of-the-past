@@ -34,6 +34,7 @@ uniform vec2 u_frame;
 uniform vec2 u_size;
 uniform float u_zoom;
 uniform float u_time;
+uniform float u_sway;
 uniform float u_strength;
 uniform float u_isDark;
 uniform float u_ambient;
@@ -60,8 +61,8 @@ vec3 artAt(sampler2D source, vec2 frame) {
 ${RECEIVE}
 ${FEET}
 vec3 lampsAt(vec2 area, vec3 more) {
-  float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
-  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more) * u_lampShare;
+  float flicker = mix(0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7), 0.95, u_sway);
+  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 4.0 * texture(u_live, v_at / u_frame).a * flicker + more) * u_lampShare;
 }
 
 vec3 softly(vec3 light) {

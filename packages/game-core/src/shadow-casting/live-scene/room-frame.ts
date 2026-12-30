@@ -8,12 +8,12 @@ import { movedLamps } from './moved-lamps';
 import { roomLook } from './room-look';
 
 const roomFrame = (frame: LiveFrame, { room, hour, state, scene, mixed }: RoomParts): LightFrame => {
-  const { core, view, time } = frame;
+  const { core, view, flame, time } = frame;
   const home = [(state.index % ROOM_GRID) * AREA_PX, Math.floor(state.index / ROOM_GRID) * AREA_PX] as const;
   const corner = { left: view.left - home[0], top: view.top - home[1] };
   return {
     picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox, mask: core.mask, mood: null,
-    room: { ...roomLook(frame, room, { hour, flames: state.flames }), waterOver: view.waterOver, movedLamps: movedLamps(state, room) }, time, strength: state.strength,
+    room: { ...roomLook(frame, room, { hour, flames: state.flames }), waterOver: view.waterOver, movedLamps: movedLamps(state, room) }, flame, time, strength: state.strength,
     places: [{ ...corner, home, casts: standingCasts(core.casts, { ...corner, isRoom: true }, scene) }], ...mixed, ...frameState(core, hour),
   };
 };

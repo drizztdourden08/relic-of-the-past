@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightKind } from '../../shadow-casting-types';
+import { CALM, phaseOf, swayOf } from '../flame-sway';
+import type { Sway } from '../flame-sway';
 import { colorOf } from '../renderer';
 import type { FrameLight } from '../renderer';
 import { flickerOf } from './flicker-of';
@@ -8,9 +10,12 @@ import { lightWeight } from './light-weight';
 import { LIGHT_FADE_MS, LONGEST_MIX_STEP_MS, MOVING_LIMIT } from './moving-lights.constants';
 import type { KeptLight, LightMixer, LightSourceFrame, MovingLight } from './moving-lights.type';
 
-const frameLight = ({ light, fade }: KeptLight, kind: LightKind, time: number): FrameLight => ({
-  id: light.id, x: light.x, y: light.y, height: kind.height + light.lift, reach: kind.reach,
-  color: colorOf(kind.color, kind.strength * light.share * fade * flickerOf(light.id, kind.flicker, time)),
+const swayNow = ({ id }: MovingLight, { isFire, flicker }: LightKind, { time, flame }: LightSourceFrame): Sway =>
+  (isFire && flame.amount > 0 ? swayOf(phaseOf(id), flame) : { ...CALM, strength: flickerOf(id, flicker, time) });
+
+const frameLight = ({ light, fade }: KeptLight, kind: LightKind, sway: Sway): FrameLight => ({
+  id: light.id, x: light.x + sway.x, y: light.y + sway.y, height: kind.height + light.lift, reach: kind.reach * sway.reach,
+  color: colorOf(kind.color, kind.strength * light.share * fade * sway.strength),
   way: light.way ?? [0, 0], lean: light.way ? kind.lean : 0, castsShadows: kind.castsShadows, carrier: light.carrier, isItself: light.isItself, isPlain: light.isPlain,
 });
 
@@ -44,7 +49,7 @@ const createLightMixer = (makers = LIGHT_SOURCES): LightMixer => {
       return {
         lights: [...kept.values()].flatMap((entry) => {
           const kind = kinds.get(entry.light.kind);
-          return kind && entry.fade > 0 ? [frameLight(entry, kind, time)] : [];
+          return kind && entry.fade > 0 ? [frameLight(entry, kind, swayNow(entry.light, kind, frame))] : [];
         }),
         glows: found.flatMap((one) => one.glows),
       };

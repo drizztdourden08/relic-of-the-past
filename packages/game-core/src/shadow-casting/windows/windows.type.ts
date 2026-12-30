@@ -15,6 +15,7 @@ interface WindowPatch extends WindowHours {
   height: number;
   row: number;
   isDoor: boolean;
+  isFire: boolean;
 }
 
 interface SceneWindows {
@@ -86,6 +87,7 @@ interface LightSpot extends WindowHours {
   hot: number;
   hole: OpenHole | null;
   isDoor: boolean;
+  isFire: boolean;
   lamp: SpotLamp | null;
 }
 

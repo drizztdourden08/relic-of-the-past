@@ -6,6 +6,7 @@ import { STANDS_AT } from './stands-at';
 const LIVE_FRAG = `#version 300 es
 precision highp float;
 #define MAX_LIGHTS 20
+#define MAX_FIRES 24
 in vec2 v_at;
 out vec4 o_live;
 uniform highp sampler2D u_surface;
@@ -19,9 +20,25 @@ uniform int u_count;
 uniform vec4 u_lights[MAX_LIGHTS];
 uniform vec4 u_colors[MAX_LIGHTS];
 uniform vec4 u_ways[MAX_LIGHTS];
+uniform int u_fireCount;
+uniform vec4 u_fires[MAX_FIRES];
+uniform vec4 u_moves[MAX_FIRES];
+uniform vec4 u_levels[MAX_FIRES / 4];
 ${STANDS_AT}
 ${LAND_PAST}
 ${LAMP_SHARE}
+float breathAt(vec3 from, vec3 normal) {
+  float calm = 0.012, moved = 0.012;
+  for (int i = 0; i < u_fireCount; i += 1) {
+    vec4 fire = u_fires[i], move = u_moves[i];
+    if (distance(from.xy, fire.xy) > fire.w * 1.1 + 3.0) continue;
+    float level = u_levels[i / 4][i % 4];
+    calm += level * glowShare(from, normal, fire.xyz, fire.w);
+    moved += level * move.w * glowShare(from, normal, fire.xyz + vec3(move.xy, 0.0), fire.w * move.z);
+  }
+  return clamp(moved / calm, 0.5, 1.6);
+}
+
 void main() {
   vec2 area = v_at + u_view, land = folded(area, u_size);
   if (distance(area, land) > 0.6 && !isPast(v_at)) { o_live = vec4(0.5); return; }
@@ -39,7 +56,7 @@ void main() {
     float reach = u_lights[i].w * reachAhead(from.xy - u_lights[i].xy, u_ways[i].xy, u_ways[i].z);
     sum += u_colors[i].rgb * share * lampShare(from, normal, u_lights[i].xyz, reach);
   }
-  o_live = vec4(sum * 0.25 + 0.5, 1.0);
+  o_live = vec4(sum * 0.25 + 0.5, breathAt(from, normal) * 0.5);
 }
 `;
 

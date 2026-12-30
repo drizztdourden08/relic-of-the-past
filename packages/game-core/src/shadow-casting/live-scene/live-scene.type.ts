@@ -2,6 +2,7 @@
 import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
+import type { FlameNow, FlameWish } from '../flame-sway';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer, WaterOver } from '../renderer';
@@ -23,8 +24,11 @@ interface LiveFrame {
   project: ShadowCastingProject;
   core: CoreLightFrame;
   view: LiveView;
+  flame: FlameNow;
   time: number;
 }
+
+type LiveAsk = Omit<LiveFrame, 'flame'> & { flame: FlameWish };
 
 type LitWhere = 'none' | 'outside' | 'room';
 
@@ -49,7 +53,7 @@ interface RoomState {
 }
 
 interface LiveScene {
-  draw: (frame: LiveFrame) => LitWhere;
+  draw: (ask: LiveAsk) => LitWhere;
   hour: () => number | null;
   rest: () => void;
 }
@@ -102,5 +106,5 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
+  ComingPlace, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
 };

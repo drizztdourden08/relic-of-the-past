@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { GlowEffect } from '../../entity-light-types';
+import type { Sway } from '../flame-sway';
+import type { ShadowQuality } from './renderer.type';
 
 interface FrameLight {
   id: string;
@@ -68,6 +70,14 @@ interface ShadowPicks {
   lastTime: number;
 }
 
+interface LiveWish {
+  quality: ShadowQuality;
+  picks: ShadowPicks;
+  step: number;
+  hour: number;
+  sways: readonly Sway[];
+}
+
 export type {
-  FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
+  FrameClock, FrameFlash, FrameLight, FrameWeather, LiveWish, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
 };

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind constants */
+import { NO_FLAME } from '../flame-sway';
 import type { GlPass } from '../gl-passes';
 import type { FrameLayers, FrameMask, LightFrame, ShadowQuality, SunLight } from './renderer.type';
 
@@ -32,6 +33,7 @@ const WAY_STEPS = 14;
 const NEAR_SIDE_PX = 9;
 const CHANNELS = 4;
 const LIVE_LIMIT = 20;
+const FIRE_LIMIT = 24;
 const STAY_BONUS = 1.35;
 const SHADOW_FADE_MS = 180;
 const CASTS_PER_BODY: Readonly<Record<ShadowQuality, number>> = { high: 3, low: 2 };
@@ -44,8 +46,8 @@ const LIT_SCALE = 0.5;
 const NO_MASK: FrameMask = { data: new Uint8Array(4), width: 1, height: 1 };
 const DEGREES = Math.PI / 180;
 
-const STILL_FRAME: Pick<LightFrame, 'lights' | 'glows' | 'weather' | 'clock'> = {
-  lights: [], glows: [], weather: { area: -1, isRaining: false, isMisty: false, isUndimmed: false }, clock: { hour: 12, night: 0 },
+const STILL_FRAME: Pick<LightFrame, 'lights' | 'glows' | 'weather' | 'clock' | 'flame'> = {
+  lights: [], glows: [], weather: { area: -1, isRaining: false, isMisty: false, isUndimmed: false }, clock: { hour: 12, night: 0 }, flame: NO_FLAME,
 };
 const NO_PASS: GlPass = { run: () => undefined, dispose: () => undefined };
 const UNIT_BOX = [0, 0, 1, 1] as const;
@@ -58,6 +60,6 @@ const SUN_FACES = { from: 0.12, full: 0.62, widest: 1.4, steepest: 1.1 };
 export {
   BEAM_REACH, BEAM_SIDE, BEYOND_PX, BODY_DEPTH, CASTS_PER_BODY, CAST_DROP, CAST_LIMIT, CAST_SCALE, CHANNELS, CROSSING_MS, DEGREES, DUST_COUNT, FAINTEST_CAST,
   FLASH_SOFTNESS, FOOT_DEPTH, GLINT, LAMP_LIMIT, LAMP_STEPS, LIGHT_SCALE, LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, NEAR_SIDE_PX, NO_LAYERS, NO_MASK, NO_PASS,
-  DOORSTEP_PX, ON_BODY, OWN_LAMP_SHARE, PLAIN_LIGHT_SHARE, ROOM_SKY, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, SUN_FACES, UNIT_BOX, WAY_POWER, WINDOW_POWER,
+  DOORSTEP_PX, FIRE_LIMIT, ON_BODY, OWN_LAMP_SHARE, PLAIN_LIGHT_SHARE, ROOM_SKY, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, SUN_FACES, UNIT_BOX, WAY_POWER, WINDOW_POWER,
   THICKEST_BODY, THINNEST_BODY, WAY_STEPS,
 };

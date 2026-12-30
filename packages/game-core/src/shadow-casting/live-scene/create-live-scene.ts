@@ -2,6 +2,7 @@
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
 import { createClock, storyHour } from '../day-cycle';
+import { createFlameClock } from '../flame-sway';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
 import { createLivePlaces } from './create-live-places';
@@ -19,7 +20,7 @@ import { roomHour } from './room-hour';
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer);
-  const mixer = createLightMixer(), clock = createClock();
+  const mixer = createLightMixer(), clock = createClock(), flames = createFlameClock();
   const inside = createLiveRoom(renderer, mixer);
 
   const follow = ({ project, core, time }: LiveFrame): void => {
@@ -45,8 +46,8 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       leaveOutside();
       renderer.clear();
     },
-    draw: (frame) => {
-      const { room, mainModule } = frame.core;
+    draw: (ask) => {
+      const frame = { ...ask, flame: flames.tick(ask.flame, ask.time) }, { room, mainModule } = frame.core;
       state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
       const { cycles } = frame.project;
       state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
