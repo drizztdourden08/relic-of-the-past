@@ -11,7 +11,7 @@ const stepsFrom = (starts: readonly boolean[], cols: number): number[] => {
   const steps = starts.map((is) => (is ? 0 : Infinity));
   const order = Array.from(starts.keys());
   relax(steps, cols, order, 1);
-  relax(steps, cols, order.toReversed(), -1);
+  relax(steps, cols, [...order].reverse(), -1);
   return steps;
 };
 
