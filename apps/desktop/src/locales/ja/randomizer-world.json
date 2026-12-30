@@ -6,6 +6,8 @@
   "choice.items": "アイテム",
   "choice.minimal": "最小限",
   "choice.normal": "通常",
+  "choice.double": "2倍",
+  "choice.triple": "3倍",
   "choice.off": "オフ",
   "choice.on": "オン",
   "choice.order.progressive": "順番どおり",

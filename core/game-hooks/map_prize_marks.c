@@ -81,14 +81,14 @@ bool GameHook_MapSwordGoal(uint16 *x, uint16 *y) {
 bool GameHook_MapMarkIsNumber(int *spr, uint8 *big, uint8 *flags, uint8 *ch, bool vanilla_number) {
   bool is_mark = *spr >= kLastMarkSprite && *spr <= kFirstMarkSprite;
   const MarkedDungeon *dungeon = is_mark ? DungeonOfMark(kFirstMarkSprite - *spr) : NULL;
-  int item = dungeon ? GameHook_NpcGrantForRoom(dungeon->boss_room, dungeon->vanilla_item) : -1;
-  if (item < 0) return vanilla_number;
-  if (!MapMark_PrizeIsTold(kFirstMarkSprite - *spr)) {
+  if (dungeon && !MapMark_PrizeIsTold(kFirstMarkSprite - *spr)) {
     *big = 0;
     *flags = kMarkFlags_Spot;
     *ch = kSpotTiles[frame_counter >> 3 & 3];
     return false;
   }
+  int item = dungeon ? GameHook_NpcGrantForRoom(dungeon->boss_room, dungeon->vanilla_item) : -1;
+  if (item < 0) return vanilla_number;
   if (item >= kItem_GreenPendant && item <= kItem_BluePendant) {
     *ch = kMarkTile_Pendant;
     *flags = PendantFlags(item);

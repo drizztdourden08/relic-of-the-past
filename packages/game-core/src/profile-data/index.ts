@@ -19,3 +19,5 @@ export { loadRun } from './load-run';
 export { saveRun } from './save-run';
 export { loadStateCounts } from './load-state-counts';
 export { countStateUse } from './count-state-use';
+export { loadRaceProof } from './load-race-proof';
+export { saveRaceProof } from './save-race-proof';

@@ -2,7 +2,6 @@
 import { useMemo } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { PauseBorderBox } from '@app/primitives/PauseBorderBox';
-import { PauseLabel } from '@app/primitives/PauseLabel';
 import { PauseButtonLabel } from '@app/composites/PauseButtonLabel';
 import { PauseEquipSlot } from '@app/composites/PauseEquipSlot';
 import { ABILITY_ORDER, ABILITY_PANEL, SNES_TILE } from '../InventoryEditor.constants';
@@ -13,6 +12,7 @@ import { slotCellLook } from '../behavior/slot-cell-look';
 import { specByGear } from '../behavior/spec-by-gear';
 import { useSlotClick } from '../behavior/useSlotClick';
 import { AbilityTextGrid } from './AbilityTextGrid';
+import { EditorHeading } from './EditorHeading';
 import { SlotCell } from './SlotCell';
 import type { SlotPanelProps } from '../InventoryEditor.type';
 
@@ -55,7 +55,7 @@ const AbilitiesEditor = ({ view, specs, marked, scale, spritesBase, onHover, onO
         </Box>
       </PauseBorderBox>
       <Box className="inventory-editor__label" style={{ left: tile * ABILITY_PANEL.left }}>
-        <PauseLabel name="do" tiles={2} scale={scale} spritesBase={spritesBase} />
+        <EditorHeading name="do" tiles={2} cols={ABILITY_PANEL.cols - ABILITY_PANEL.left} scale={scale} spritesBase={spritesBase} />
       </Box>
     </Box>
   );

@@ -1,4 +1,5 @@
 /* @layer renderer-app @kind component */
+import { useT } from '@drizztdourden08/brock-react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { basePx, toPx } from '@rotp/input-mapping';
 import { TouchButton } from '@app/compounds/TouchButton';
@@ -6,6 +7,7 @@ import { TouchDpad } from '@app/compounds/TouchDpad';
 import { TouchGroupFrame } from '@app/compounds/TouchGroupFrame';
 import { TouchStick } from '@app/compounds/TouchStick';
 import { TouchZone } from '@app/compounds/TouchZone';
+import { emitName } from '@app/input/emit-name';
 import { groupFrameRects } from '../../behavior/group-frame-rects';
 import { movementGeometry } from '../../behavior/movement-geometry';
 import { NO_PRESS } from './TouchEditorVisuals.constants';
@@ -13,6 +15,7 @@ import './TouchEditorVisuals.css';
 import type { TouchEditorVisualsProps } from './TouchEditorVisuals.type';
 
 const TouchEditorVisuals = (props: TouchEditorVisualsProps) => {
+  const t = useT();
   const { layout, box, strength, selection } = props;
   const base = basePx(box);
   const geometry = movementGeometry(layout, box);
@@ -60,7 +63,7 @@ const TouchEditorVisuals = (props: TouchEditorVisualsProps) => {
       {layout.buttons.map((button) => (
         <TouchButton
           key={button.id}
-          label={button.label}
+          label={emitName(button.emit, t)}
           form={button}
           sizePx={base * button.scale}
           center={toPx(button.at, box)}

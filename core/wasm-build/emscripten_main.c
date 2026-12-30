@@ -34,6 +34,7 @@
 
 #include "game_hooks.h"
 #include "emscripten_internal.h"
+#include "emscripten_replay.h"
 
 // ---------------------------------------------------------------------------
 // Canonical definitions of the engine state shared across the WASM
@@ -161,12 +162,15 @@ static void MainFrameCallback(void) {
   // turbo is held; the intermediate states are simulated but never drawn, which keeps the owed
   // speed without rendering frames nobody sees.
   int inputs = g_input1_state;
+  Replay_NoteTick(inputs, steps);
   for (int i = 0; i < steps; i++) {
     ZeldaRunFrame(inputs);
     g_frames_run++;
+    Replay_AfterStep(i == steps - 1 && SdlRenderer_IsReady());
   }
 
   DrawGameFrame();
+  Replay_EndTick();
 }
 
 // ---------------------------------------------------------------------------
@@ -192,9 +196,7 @@ static void ApplyConfiguredPlayerSprite(void) {
 // ---------------------------------------------------------------------------
 // main
 // ---------------------------------------------------------------------------
-int main(int argc, char **argv) {
-  printf("zelda3 WASM starting...\n");
-
+void BootCore(void) {
   // Parse config (optional, defaults are used when no file is found)
   ParseConfigFile(NULL);
 
@@ -258,6 +260,11 @@ int main(int argc, char **argv) {
     features3 |= kFeatures3_PlayerSpriteOverride;
   g_wanted_gate_words[3] = features3;
   ZeldaSetLanguage(g_config.language);
+}
+
+int main(int argc, char **argv) {
+  printf("zelda3 WASM starting...\n");
+  BootCore();
 
   // Init SDL
   if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0) {
@@ -315,6 +322,7 @@ int main(int argc, char **argv) {
 
   // Load SRAM (saves)
   ZeldaReadSram();
+  Replay_StartIfAsked();
 
   printf("zelda3 WASM initialized. Starting main loop.\n");
 

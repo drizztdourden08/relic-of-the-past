@@ -6,6 +6,8 @@
   "choice.items": "Voorwerpen",
   "choice.minimal": "Minimaal",
   "choice.normal": "Normaal",
+  "choice.double": "Dubbel",
+  "choice.triple": "Driedubbel",
   "choice.off": "Uit",
   "choice.on": "Aan",
   "choice.order.progressive": "Op volgorde",

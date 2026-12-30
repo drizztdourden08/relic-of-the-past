@@ -1,0 +1,11 @@
+/* @layer shared-run @kind types */
+import type { ProofLog, ProofLogHead } from '../log/proof-log.type';
+import type { ReplayInput } from './replay-part.type';
+
+interface CheckInput extends Pick<ReplayInput, 'makeCore' | 'assets' | 'rest'> {
+  log: ProofLog;
+  here: Pick<ProofLogHead, 'core' | 'assets'>;
+  now: () => number;
+}
+
+export type { CheckInput };

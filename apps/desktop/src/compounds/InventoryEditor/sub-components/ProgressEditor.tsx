@@ -3,11 +3,11 @@ import { useT, useText } from '@drizztdourden08/brock-react';
 import { useState } from 'react';
 import { Pressable } from '@drizztdourden08/tessera/primitives';
 import { PauseBorderBox } from '@app/primitives/PauseBorderBox';
-import { PauseLabel } from '@app/primitives/PauseLabel';
 import { PauseCrystalIcon } from '@app/composites/PauseCrystalIcon';
 import { PausePendantIcon } from '@app/composites/PausePendantIcon';
 import { CRYSTAL_SPOTS, CRYSTALS_FROM_PROGRESS, PENDANT_SPOTS, PROGRESS_PANEL, SNES_TILE } from '../InventoryEditor.constants';
 import { SlotCell } from './SlotCell';
+import { EditorHeading } from './EditorHeading';
 import type { ProgressView, WritePanelProps } from '../InventoryEditor.type';
 
 const noHover = (): void => undefined;
@@ -24,7 +24,7 @@ const ProgressEditor = ({ view: state, scale, spritesBase, write }: WritePanelPr
   return (
     <PauseBorderBox color="yellow" cols={PROGRESS_PANEL.cols} rows={PROGRESS_PANEL.rows} scale={scale} spritesBase={spritesBase}>
       <Pressable className="inventory-editor__toggle" title={t('views-cheats:items.show', { view: other })} onClick={() => setChosen(other)}>
-        <PauseLabel name={view} tiles={5} scale={scale} spritesBase={spritesBase} />
+        <EditorHeading name={view} tiles={5} cols={PROGRESS_PANEL.cols} scale={scale} spritesBase={spritesBase} />
       </Pressable>
 
       {view === 'pendants' && PENDANT_SPOTS.map(({ bit, x, y, variant, name }) => {

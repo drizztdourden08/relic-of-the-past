@@ -15,8 +15,8 @@ const connectFeed = ({ url, onText, onBinary, onLive }: FeedHandlers): (() => vo
     };
     socket.onmessage = ({ data }) => (typeof data === 'string' ? onText(data) : onBinary(data as ArrayBuffer));
     socket.onclose = () => {
-      onLive(false);
       if (state.stopped) return;
+      onLive(false);
       state.timer = window.setTimeout(connect, state.wait);
       state.wait = Math.min(RETRY_MS.most, state.wait * 2);
     };
