@@ -11,6 +11,7 @@ import { floorUnder } from './floor-under';
 import { flameLamps } from './flame-lamps';
 import { glassPixels } from './glass-pixels';
 import { hangWalks } from './hang-walks';
+import { darkOpenings } from './dark-openings';
 import { markFires } from './mark-fires';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
@@ -43,7 +44,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   markStandingFeet(draft.feet, levels, amongPixels(floor));
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
-  return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
+  return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)] }) }, base };
 };
 
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
