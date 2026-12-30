@@ -123,6 +123,12 @@ const SWEDISH_TEXTS: TranslatedTexts = {
       bee: { one: 'ett bi i en flaska', other: '{count} bin i flaskor' },
     },
     pronoun: null,
+    free: {
+      ask: ['Vattnet gömmer en gåva åt dig. Den är gratis.', 'Den här gåvan är gratis.'],
+      prompt: ['Tar du emot den?'],
+      yes: 'Ta emot den',
+      award: ['Den här gåvan är din.'],
+    },
     itemAsk: [
       'Vattnet gömmer en gåva åt dig. Visa mig först detta: {item}. Du får genast tillbaka det.',
       'Vattnet gömmer en gåva åt dig. Visa mig först detta: {item}.',
