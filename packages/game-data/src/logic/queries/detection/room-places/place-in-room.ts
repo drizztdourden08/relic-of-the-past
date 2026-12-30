@@ -1,11 +1,6 @@
 /* @layer shared-logic @kind logic */
 import { FOOT, ROOMS_IN_ROW, ROOM_PLACES, ROOM_PX, TILE_PX } from './room-places.constants';
-import type { RoomPlace, RoomSpot, TilePart } from './room-places.type';
-
-interface Tile {
-  x: number;
-  y: number;
-}
+import type { RoomPlace, RoomSpot, Tile, TilePart } from './room-places.type';
 
 const tileUnder = ({ roomIndex, linkX, linkY }: RoomSpot): Tile | null => {
   if (linkX === undefined || linkY === undefined) return null;

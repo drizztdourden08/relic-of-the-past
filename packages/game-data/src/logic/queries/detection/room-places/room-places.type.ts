@@ -1,6 +1,11 @@
 /* @layer shared-logic @kind types */
 type TilePart = readonly [left: number, top: number, right: number, bottom: number];
 
+interface Tile {
+  x: number;
+  y: number;
+}
+
 interface RoomPlace {
   screenId: string;
   part?: TilePart;
@@ -14,4 +19,4 @@ interface RoomSpot {
   doorArea?: number;
 }
 
-export type { RoomPlace, RoomSpot, TilePart };
+export type { RoomPlace, RoomSpot, Tile, TilePart };
