@@ -16,6 +16,8 @@ export type {
   RaceHostTools, RaceJoinConfig, RaceJoinDeps, RaceLobbyState, RaceProblem, RaceReports, RaceSession, RaceSetupCheck, RaceSigner,
 } from './port/race-session.type';
 export type { RaceLobbyPort, RaceLobbyRef, RaceOpenConfig, RaceOpenResult } from './port/race-lobby-port.type';
+export { hostedRoomOf } from './hosted/hosted-room-of';
+export { isHostedRace } from './hosted/is-hosted-race';
 export { roomCountdownOf } from './room/room-countdown-of';
 export { roomPackets } from './room/room-packets';
 export { roomPlacesOf } from './room/room-places-of';

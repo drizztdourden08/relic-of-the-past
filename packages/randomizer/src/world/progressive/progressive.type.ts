@@ -2,6 +2,7 @@
 import type { ItemId } from '@rotp/game-data';
 import type { ItemPowerSetting } from '@rotp/game-core';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
+import type { PartialOptionValues } from '../options.type';
 
 type ProgressiveFamilyId = 'sword' | 'shield' | 'mail' | 'glove' | 'bow' | 'ocarina';
 
@@ -40,6 +41,7 @@ interface RequiredRung {
   family: ProgressiveFamilyId;
   from: number;
   reason: Message;
+  asked?: (values: PartialOptionValues) => boolean;
 }
 
 export type {

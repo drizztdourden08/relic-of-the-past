@@ -118,6 +118,8 @@
   "free-sequence.sum": "suma {sum} nie jest zakresem {span}",
   "capacity-row.floor-note.wallet": "{label} może zażądać {need} naraz, więc końcowe maksimum nie spada poniżej {floor}",
   "capacity-row.floor-note.projectiles": "Zakończenie wymaga {hits} srebrnych strzałów pod rząd, więc końcowe maksimum nie spada poniżej {floor}",
+  "capacity-row.floor-note.explosives": "Niektóre ściany wymagają bomby, więc końcowe maksimum nie spada poniżej {floor}",
+  "capacity-row.floor-note.meter": "Niektóre miejsca wymagają magii, więc końcowe maksimum nie spada poniżej zwykłego paska",
   "impact.locUpgrades": "{loc} lok. · {upgrades, plural, one {# ulepszenie} few {# ulepszenia} many {# ulepszeń} other {# ulepszenia}}",
   "impact.locItems": "{loc} lok. · {items} przedm.",
   "impact.note.unused": "nieużywane",

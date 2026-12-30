@@ -10,7 +10,7 @@ import { useSpriteRevision } from '@app/hooks/useSpriteRevision';
 import type { TabBlocksProps } from './OptionTabBody.type';
 
 const TabLeadBlocks = ({ tab, context }: TabBlocksProps) => {
-  const { choices, seed, edit, capacity, rule, heldPond } = context;
+  const { choices, values, seed, edit, capacity, rule, heldPond } = context;
   const spritesAvailable = useSpriteAvailability(null);
   useSpriteRevision();
 
@@ -29,6 +29,7 @@ const TabLeadBlocks = ({ tab, context }: TabBlocksProps) => {
           <ProgressiveTiersBlock
             setting={choices.progressiveTiers}
             modes={choices.progressiveModes}
+            values={values}
             spritesAvailable={spritesAvailable}
             onChange={edit((progressiveTiers) => ({ ...choices, progressiveTiers }))}
             onModesChange={edit((progressiveModes) => ({ ...choices, progressiveModes }))}

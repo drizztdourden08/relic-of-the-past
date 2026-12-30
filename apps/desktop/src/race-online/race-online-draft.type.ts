@@ -16,6 +16,7 @@ interface RaceOnlineDraft {
   company: RaceCompany;
   role: RaceRole;
   via: RaceVia;
+  hosted: boolean;
   form: RaceRoomForm;
   players: string;
   server: string;

@@ -31,5 +31,8 @@
   "folder.question": "¿Permitir que {name} lea y escriba en la carpeta {folder}?",
   "folder.allow": "Permitir",
   "folder.deny": "Ahora no",
-  "storage.export.pickFolder": "Elige dónde va la carpeta de exportación"
+  "storage.export.pickFolder": "Elige dónde va la carpeta de exportación",
+  "dialog.filter.all": "Todos los archivos",
+  "dialog.filter.files": "Archivos",
+  "storage.filter.zip": "Archivo ZIP"
 }

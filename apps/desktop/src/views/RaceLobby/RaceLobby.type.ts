@@ -7,6 +7,10 @@ interface LobbyPartProps {
   session: RaceSession;
 }
 
+interface HostedRoomProps {
+  state: RaceLobbyState;
+}
+
 interface HostToolsProps extends LobbyPartProps {
   choices: LobbyChoices;
 }
@@ -44,4 +48,4 @@ interface LobbyNoteProps extends LobbyNoteFacts {
   onAgain: () => void;
 }
 
-export type { EndRaceProps, HostToolsProps, LobbyMessage, LobbyNoteFacts, LobbyNoteProps, LobbyPartProps, PlayersProps, RemovePlayerProps, StartAtProps };
+export type { EndRaceProps, HostedRoomProps, HostToolsProps, LobbyMessage, LobbyNoteFacts, LobbyNoteProps, LobbyPartProps, PlayersProps, RemovePlayerProps, StartAtProps };

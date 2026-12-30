@@ -57,5 +57,8 @@
   "ratio.calculated": "Calcolato: {w}:{h}",
   "ratio.calculatedCapped": "Calcolato: {w}:{h} (ridotto dal limite dell'app)",
   "ratio.width": "Larghezza del formato",
-  "ratio.height": "Altezza del formato"
+  "ratio.height": "Altezza del formato",
+  "ratio.error.whole": "Usa numeri interi da 1 in su",
+  "ratio.error.tall": "Troppo alto (massimo {max, number}:1 in verticale)",
+  "ratio.error.wide": "Troppo largo (massimo {max, number}:1)"
 }

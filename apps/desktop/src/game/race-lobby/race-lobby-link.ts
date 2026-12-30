@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { hostBuildAnswer } from '@drizztdourden08/brock-randomizer/renderer';
 import { getPlatform } from '@drizztdourden08/brock-react';
+import { isHostedRace } from '@rotp/race-lobby';
 import type { RaceLobbyState, RaceSession } from '@rotp/race-lobby';
 import type { RacePlaceTokens } from '@app/ipc/race-keys-contract.type';
 import { useRaceLobbyStore } from '@app/stores/race-lobby-store';
@@ -27,8 +28,8 @@ const keepToken = (profileId: string, { token, forgetToken }: RaceLobbyState): v
   void getPlatform().raceKeys?.keepPlace(profileId, live.place);
 };
 
-const settleLate = ({ isHost, status, phase, lateJoin }: RaceLobbyState): void => {
-  if (live.late === null || !isHost || status !== 'joined' || phase !== 'open') return;
+const settleLate = ({ lobby, isHost, status, phase, lateJoin }: RaceLobbyState): void => {
+  if (live.late === null || isHostedRace({ lobby }) || !isHost || status !== 'joined' || phase !== 'open') return;
   const { late } = live;
   live.late = null;
   if (late !== lateJoin) live.session?.host.allowLate(late);

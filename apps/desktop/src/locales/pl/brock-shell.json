@@ -142,5 +142,7 @@
   "documents.no-profile": "Migawki odzyskiwania wymagają aktywnego profilu",
   "number.min": "Min. {value}",
   "number.max": "Maks. {value}",
-  "number.range": "{title}, od {min} do {max}"
+  "number.range": "{title}, od {min} do {max}",
+  "settings.saveFailed": "Nie zapisano ustawień: {error}.",
+  "settings.saveFailedUnknown": "Nie zapisano ustawień: nieznany błąd."
 }

@@ -71,6 +71,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'display:ratio.calculatedCapped': { w: string | number; h: string | number };
     'display:ratio.width': Record<never, never>;
     'display:ratio.height': Record<never, never>;
+    'display:ratio.error.whole': Record<never, never>;
+    'display:ratio.error.tall': { max: number };
+    'display:ratio.error.wide': { max: number };
     'brock-main:tray.show': { name: string | number };
     'brock-main:tray.quit': Record<never, never>;
     'brock-main:edit.menu': Record<never, never>;
@@ -82,6 +85,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:edit.selectAll': Record<never, never>;
     'brock-main:dialog.ok': Record<never, never>;
     'brock-main:dialog.cancel': Record<never, never>;
+    'brock-main:dialog.filter.all': Record<never, never>;
+    'brock-main:dialog.filter.files': Record<never, never>;
     'brock-main:boot.modules': Record<never, never>;
     'brock-main:boot.window': Record<never, never>;
     'brock-main:boot.interface': Record<never, never>;
@@ -104,6 +109,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:folder.allow': Record<never, never>;
     'brock-main:folder.deny': Record<never, never>;
     'brock-main:storage.export.pickFolder': Record<never, never>;
+    'brock-main:storage.filter.zip': Record<never, never>;
     'i18n:tab.label': Record<never, never>;
     'i18n:section.app.title': Record<never, never>;
     'i18n:section.profile.title': Record<never, never>;
@@ -2527,6 +2533,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-shell:profiles.never': Record<never, never>;
     'brock-shell:profiles.title.empty': Record<never, never>;
     'brock-shell:profiles.title.some': Record<never, never>;
+    'brock-shell:settings.saveFailed': { error: string | number };
+    'brock-shell:settings.saveFailedUnknown': Record<never, never>;
     'brock-shell:subtitle.activeProfile': Record<never, never>;
     'brock-shell:subtitle.notSaved': Record<never, never>;
     'brock-shell:subtitle.retry': Record<never, never>;
@@ -8167,6 +8175,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:via.label': Record<never, never>;
     'race-lobby:via.archipelia.description': Record<never, never>;
     'race-lobby:via.archipelago.description': Record<never, never>;
+    'race-lobby:hosted.shared': Record<never, never>;
+    'race-lobby:hosted.own-copy': Record<never, never>;
+    'race-lobby:hosted.making': Record<never, never>;
+    'race-lobby:hosted.failed': { reason: string | number };
+    'race-lobby:hosted.failed-host': { reason: string | number };
+    'race-lobby:hosted.refused': Record<never, never>;
     'race-lobby:room.title': Record<never, never>;
     'race-lobby:room.slot': Record<never, never>;
     'race-lobby:room.connection': Record<never, never>;
@@ -8413,6 +8427,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:free-sequence.sum': { sum: string | number; span: string | number };
     'randomizer-rotp:capacity-row.floor-note.wallet': { label: string | number; need: string | number; floor: string | number };
     'randomizer-rotp:capacity-row.floor-note.projectiles': { hits: string | number; floor: string | number };
+    'randomizer-rotp:capacity-row.floor-note.explosives': { floor: string | number };
+    'randomizer-rotp:capacity-row.floor-note.meter': Record<never, never>;
     'randomizer-rotp:impact.locUpgrades': { loc: string | number; upgrades: number };
     'randomizer-rotp:impact.locItems': { loc: string | number; items: string | number };
     'randomizer-rotp:impact.note.unused': Record<never, never>;
@@ -8703,12 +8719,15 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:tpl.shop.min': { currency: 'rupees' | 'arrows' | 'bombs' | 'hearts' | (string & {}) };
     'randomizer-world:tpl.shop.price': { currency: 'rupees' | 'arrows' | 'bombs' | 'hearts' | (string & {}) };
     'randomizer-world:wallet.counter': { item: string | number };
+    'randomizer-world:capacity.needs.bombs': Record<never, never>;
+    'randomizer-world:capacity.needs.magic': Record<never, never>;
     'randomizer-world:wallet.ending': { hits: string | number };
     'randomizer-world:wallet.reason': { label: string | number; need: string | number };
     'randomizer-world:wallet.shots': Record<never, never>;
     'randomizer-world:shop.arrows-off': Record<never, never>;
     'randomizer-world:progressive.required.bow': Record<never, never>;
     'randomizer-world:progressive.required.glove': Record<never, never>;
+    'randomizer-world:progressive.required.ocarina': Record<never, never>;
     'randomizer-world:pond.note.off': Record<never, never>;
     'randomizer-world:pond.note.forced-in-pool': Record<never, never>;
     'randomizer-world:pond.note.forced-in-pool-retro': Record<never, never>;
