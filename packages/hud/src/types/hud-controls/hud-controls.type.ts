@@ -34,17 +34,16 @@ interface HudControlsSpec {
 
 interface HudControlSpot { at: string; x: number; y: number; size?: number; way?: readonly number[] }
 
-interface HudSpotPlace { x: number; y: number }
-
 interface HudControllerMap {
   id: string;
   top?: { left: readonly string[]; right: readonly string[] };
   face: readonly HudControlSpot[];
   dpad: readonly HudControlSpot[];
   more: readonly string[];
-  dpadAt?: HudSpotPlace;
+  dpadUnder?: string;
+  reach?: number;
   drop?: Readonly<Partial<Record<string, number>>>;
-  roomy?: { face: readonly HudControlSpot[]; dpadAt?: HudSpotPlace };
+  roomy?: { face: readonly HudControlSpot[]; reach?: number };
   fill?: Readonly<Partial<Record<string, number>>>;
   keys?: readonly (readonly string[])[];
   pitch?: number;
@@ -56,5 +55,5 @@ interface HudControls { kind: HudControllerKind; slots: readonly HudControlSlot[
 
 export type {
   HudControlSlot, HudControlSpot, HudControllerKind, HudControllerMap, HudControls, HudControlsArrange, HudControlsGroup,
-  HudControlsHide, HudControlsSpec, HudSpotPlace,
+  HudControlsHide, HudControlsSpec,
 };

@@ -11,12 +11,12 @@ const slotReader = (
 
 const controlsPass = ({ id, spec, controls, state, expandNode }: PassStart): ControlsPass => {
   const { kind, slots } = controls;
-  const { fill, drop, dpadAt, roomy } = CONTROLLER_MAPS[kind];
+  const { fill, drop, dpadUnder, reach = 0, roomy } = CONTROLLER_MAPS[kind];
   const keys = Number(kind === 'keyboard');
   return {
     id, suffix: state.pass?.suffix ?? '', spec, metrics: controlMetrics(spec, { ...state.scope, keys }), state,
     count: slots.length, keys, expandNode, fillOf: slotReader(slots, fill, USUAL_FILL), dropOf: slotReader(slots, drop),
-    dpadAt: (spec.roomy ? roomy?.dpadAt : undefined) ?? dpadAt,
+    dpadUnder, reach: (spec.roomy ? roomy?.reach : undefined) ?? reach,
   };
 };
 

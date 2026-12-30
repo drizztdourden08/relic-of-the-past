@@ -44,7 +44,7 @@ const expandControls = (
   const isPad = spec.arrange === 'pad';
   const { gap, rowGap, room } = pass.metrics;
   const main = isPad ? sideBySide(pass, [...dpad, ...face]) : crossesTogether(pass, [...face, ...dpad], groups.face.frame);
-  const across = widthOf(isPad ? [...dpad, ...face] : pass.dpadAt ? main : face, gap, scope);
+  const across = widthOf(isPad ? [...dpad, ...face] : pass.dpadUnder ? main : face, gap, scope);
   const children = [...topGroup(pass, groups.top, across), ...main, ...moreGroup(pass, groups.more)];
   const between = isPad ? rowGap : gap;
   const shrink = shrinkToRoom(children, between, room, scope);

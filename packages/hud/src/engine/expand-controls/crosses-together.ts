@@ -2,7 +2,7 @@
 import { pxOf } from '../measure/px-of';
 import { PLAIN_SIZE } from './expand-controls.constants';
 import type { Size } from '../../layouts/geometry.type';
-import type { HudControlSpot, HudSpotPlace } from '../../types/hud-controls';
+import type { HudControlSpot } from '../../types/hud-controls';
 import type { HudContainer } from '../../types/hud-node';
 import type { ControlsPass } from './expand-controls.type';
 
@@ -23,23 +23,22 @@ const oneAboveTheOther = (pass: ControlsPass, face: HudContainer, dpad: HudConta
   };
 };
 
-const cornerOf = ({ metrics: { box, step, rowStep } }: ControlsPass, frame: readonly HudControlSpot[]): HudSpotPlace => ({
-  x: Math.min(...frame.map(({ x, size = PLAIN_SIZE }) => x * step - (box * size) / 2)),
-  y: Math.min(...frame.map(({ y, size = PLAIN_SIZE }) => y * rowStep - (box * size) / 2)),
-});
+const leftEdgeOf = ({ metrics: { box, step } }: ControlsPass, frame: readonly HudControlSpot[]): number => (
+  Math.min(...frame.map(({ x, size = PLAIN_SIZE }) => x * step - (box * size) / 2))
+);
 
-const eachInItsPlace = (
-  pass: ControlsPass, [face, dpad]: readonly [HudContainer, HudContainer], at: HudSpotPlace, frame: readonly HudControlSpot[],
+const underButton = (
+  pass: ControlsPass, [face, dpad]: readonly [HudContainer, HudContainer], button: HudControlSpot, frame: readonly HudControlSpot[],
 ): HudContainer => {
-  const { id, suffix, metrics: { step, rowStep } } = pass;
-  const corner = cornerOf(pass, frame);
+  const { id, suffix, reach, metrics: { step, gap } } = pass;
   const above = sizeOf(face, pass);
   const below = sizeOf(dpad, pass);
-  const left = at.x * step - corner.x - below.w / 2;
-  const top = at.y * rowStep - corner.y - below.h / 2;
-  const from = Math.min(0, left);
+  const leftUnder = (x: number): number => x * step - leftEdgeOf(pass, frame) - below.w / 2;
+  const left = leftUnder(button.x);
+  const top = above.h + gap;
+  const from = Math.min(0, left, leftUnder(reach));
   const w = { px: Math.max(above.w, left + below.w) - from };
-  const h = { px: Math.max(above.h, top + below.h) };
+  const h = { px: top + below.h };
   const place = { column: 1, row: 1 };
   return {
     kind: 'container', id: `${id}.crosses${suffix}`, layout: 'grid', columns: [w], rows: [h], justifyItems: 'start', alignItems: 'start',
@@ -51,7 +50,8 @@ const eachInItsPlace = (
 const crossesTogether = (pass: ControlsPass, crosses: HudContainer[], frame: readonly HudControlSpot[]): HudContainer[] => {
   const [face, dpad] = crosses;
   if (!face || !dpad) return crosses;
-  return [pass.dpadAt ? eachInItsPlace(pass, [face, dpad], pass.dpadAt, frame) : oneAboveTheOther(pass, face, dpad)];
+  const button = frame.find(({ at }) => at === pass.dpadUnder);
+  return [button ? underButton(pass, [face, dpad], button, frame) : oneAboveTheOther(pass, face, dpad)];
 };
 
 export { crossesTogether };

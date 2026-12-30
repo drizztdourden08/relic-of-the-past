@@ -119,9 +119,10 @@ which leaves room there for the letters. `pressed` works in a menu. `keys` is 1 
 arrow keys are keys like the others and no D-pad. `fill` says how much of its square the button picture
 fills: 0.75 for most, another number where the controller file says so, and below 0.75 the picture is larger than its place.
 
-`dpadAt` of a controller file is the middle of the D-pad, in the same units as the places in `face`. Without it
-the D-pad stands under the middle of the face buttons. `drop` lays a button of the top row lower, as a share of
-`box`. The GameCube uses both: its D-pad is below and to the left, and Z sits in front of R.
+`dpadUnder` of a controller file names the face button whose middle line the D-pad stands on. Without it
+the D-pad stands under the middle of the face buttons. `reach` says how far to the left the group begins, in the units
+of the places in `face`: the width of the top row follows it. `drop` lays a button of the top row lower, as a share of
+`box`. The GameCube uses all three: its D-pad is under A, L stands far to the left, and Z sits in front of R.
 
 | Field | What it does |
 |-------|--------------|
