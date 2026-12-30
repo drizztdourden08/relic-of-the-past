@@ -8,7 +8,7 @@ const createSeasonPicture = (canvas: HTMLCanvasElement): SeasonPicture | null =>
   if (!renderer) return null;
   return {
     renderer,
-    live: createLiveSeason(createSeasonLands(askSeasonWorker())),
+    live: createLiveSeason(createSeasonLands(askSeasonWorker)),
     dispose: () => {
       armLightScene(SEASON_USER, 'off');
       renderer.dispose();
