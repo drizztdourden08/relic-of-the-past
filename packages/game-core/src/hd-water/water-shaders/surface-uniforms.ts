@@ -12,6 +12,8 @@ uniform sampler2D u_field;
 uniform sampler2D u_open;
 uniform sampler2D u_palette;
 uniform sampler2D u_mirror;
+uniform sampler2D u_falls;
+uniform sampler2D u_things;
 uniform usampler2D u_stamps;
 uniform sampler2D u_ripples;
 uniform vec4 u_tones[5];

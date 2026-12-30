@@ -15401,6 +15401,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.profile.profile-name': Record<never, never>;
     'wizards:profile.profile.rom': Record<never, never>;
     'wizards:profile.profile.select-rom': Record<never, never>;
+    'wizards:profile.review.stay-shut.any': Record<never, never>;
+    'wizards:profile.review.stay-shut.chests': { count: string | number };
+    'wizards:profile.review.stay-shut.label': Record<never, never>;
     'wizards:profile.rows.language': Record<never, never>;
     'wizards:profile.rows.msu': Record<never, never>;
     'wizards:profile.rows.name': Record<never, never>;

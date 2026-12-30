@@ -37,6 +37,7 @@ export { RETRO_REFILL_ITEM } from '../../world/retro/retro-shelf.constants';
 export { ARROW_SLOT_INDEXES, RETRO_QUIVER_SLOT_INDEX } from '../../world/retro/retro-shops';
 export type { RetroShelfStock } from '../../world/retro/retro-shops';
 export type { RetroBowSetting } from '../../world/retro/retro.type';
+export { ownKeyChestsOf } from '../../world/own-key-chests';
 export { includeNpcChecksOf, includeWorldItemsOf } from '../../world/scope-option-keys';
 export { shortShopNameOf } from '../../world/shops/shop-list-name';
 export { priceCeilingsOf } from '../../world/shops/shop-price-ceilings';
