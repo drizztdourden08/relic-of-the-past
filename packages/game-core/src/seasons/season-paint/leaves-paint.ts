@@ -55,9 +55,14 @@ vec3 springLeaves(Spot spot, vec3 color, float leaf, float grain, float broad, f
   return mix(color, fresh, u_spring);
 }
 
+bool isLeaf(Spot spot) {
+  if (spot.top < 0.19) return false;
+  if (u_isDark > 0.5) return spot.sort != BUSH && (spot.color.g >= spot.color.r * 0.98 || spot.color.b > spot.color.g * 0.75);
+  return spot.color.g > max(spot.color.r, spot.color.b) + 0.02 || (spot.sort == SHRUB && spot.color.r > spot.color.g);
+}
+
 vec3 paintLeaves(Spot spot) {
-  bool isGreen = spot.color.g > max(spot.color.r, spot.color.b) + 0.02, isDark = u_isDark > 0.5;
-  if (spot.top < 0.19 || (isDark && spot.sort == BUSH) || (!isDark && !isGreen && !(spot.sort == SHRUB && spot.color.r > spot.color.g))) return spot.color;
+  if (!isLeaf(spot)) return spot.color;
   ivec2 cell = leafCell(spot.world);
   float leaf = chance(cell, 21), grain = chance(cell, 22);
   float broad = drift(spot.world + ivec2(spot.own.xy * 90.0), 19.0, 24) * 0.75 + drift(spot.world, 8.0, 25) * 0.25, lit = litOf(spot, grain);

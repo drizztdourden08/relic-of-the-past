@@ -30,9 +30,9 @@ const objectsOf = ({ tiles, objects, screen }: SeasonOrder): FoundObject[] => {
 
 const makeSeasonLand = (order: SeasonOrder): SeasonLand => {
   const { area, tiles } = order, width = tiles.cols * TILE_PX, height = tiles.rows * TILE_PX;
-  const draft: LandDraft = { home: areaHome(area), width, height, marks: new Uint8Array(width * height * MARK_CHANNELS) };
+  const kinds = allKinds(tiles), draft: LandDraft = { home: areaHome(area), width, height, entries: kinds.entries, marks: new Uint8Array(width * height * MARK_CHANNELS) };
   for (const found of objectsOf(order)) layObject(draft, found);
-  layGrass(draft, allKinds(tiles));
+  layGrass(draft, kinds);
   return { area, width, height, marks: draft.marks };
 };
 
