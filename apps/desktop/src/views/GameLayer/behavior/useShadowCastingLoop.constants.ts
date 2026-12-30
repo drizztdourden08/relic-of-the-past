@@ -8,10 +8,11 @@ const PICTURE_STEPS: readonly PictureStep[] = [
   { quality: 'low', longestSide: 1280 },
   { quality: 'low', longestSide: 852 },
 ];
+const FIRST_GROUND_ROW = 1;
 const PACE_FRAMES = 90;
 const SLOW_FRAME_MS = 24;
 const SLOW_SHARE = 0.5;
 const FIRST_PATIENCE = 5;
 const STORY_CLOCK: ClockSetting = { mode: 'story', hour: 12, dayMinutes: 24 };
 
-export { FIRST_PATIENCE, PACE_FRAMES, PICTURE_STEPS, SLOW_FRAME_MS, SLOW_SHARE, STORY_CLOCK };
+export { FIRST_GROUND_ROW, FIRST_PATIENCE, PACE_FRAMES, PICTURE_STEPS, SLOW_FRAME_MS, SLOW_SHARE, STORY_CLOCK };

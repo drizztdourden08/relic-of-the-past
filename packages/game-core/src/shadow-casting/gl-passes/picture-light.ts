@@ -59,7 +59,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
   vec2 own = ownLight(area, surface);
   vec4 still = texture(u_light, own / u_size);
   vec2 moved = area + breeze(area, still.a * (0.3 + still.b * 2.0));
-  bool isStill = still.a * still.b < 0.004 || own != area;
+  bool isStill = still.a * still.b < 0.004 || own != area || isApart(surface, floor(moved));
   vec4 light = isStill ? still : texture(u_light, moved / u_size);
   vec4 casts = texture(u_casts, frame / u_frame);
   spot.normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));

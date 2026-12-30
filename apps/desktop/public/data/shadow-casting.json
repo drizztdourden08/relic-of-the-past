@@ -9089,7 +9089,7 @@
     {
       "id": "moonlight",
       "name": "Moonlight",
-      "lamps": 1.5,
+      "lamps": 2.3,
       "sun": {
         "direction": 212,
         "elevation": 56,
@@ -9099,10 +9099,10 @@
       },
       "colors": {
         "shade": "#6f8be0",
-        "shadeStrength": 0.42,
+        "shadeStrength": 0.36,
         "saturation": 0.95,
         "contrast": 1.04,
-        "exposure": 1.35,
+        "exposure": 1.12,
         "vignette": 0.4
       },
       "air": {
@@ -9415,19 +9415,19 @@
         "mood": "day"
       },
       {
-        "hour": 16,
+        "hour": 16.5,
         "mood": "day"
       },
       {
-        "hour": 18.2,
+        "hour": 18.6,
         "mood": "evening"
       },
       {
-        "hour": 19.6,
+        "hour": 20,
         "mood": "dusk"
       },
       {
-        "hour": 21.2,
+        "hour": 21.6,
         "mood": "moonlight"
       }
     ],
