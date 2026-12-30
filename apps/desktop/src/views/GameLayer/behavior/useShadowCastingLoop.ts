@@ -20,13 +20,14 @@ const mayDraw = (isOn: boolean, pace: LitPace, time: number): boolean => {
 };
 
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
-  const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef, roomWaterRef } = params;
+  const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef, roomWaterRef } = params;
   const litRef = useRef<LitPicture | null>(null);
   const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals'>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
     status,
+    isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
     fxCanvasRef: shadowCanvasRef,

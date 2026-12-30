@@ -5,6 +5,7 @@ import type { RoomWaterRef } from './useHdWater.type';
 
 interface ShadowLoopParams {
   status: string;
+  isWanted: boolean;
   canvasKey: number;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
