@@ -2,8 +2,9 @@
 import type { LeafFrame, LeafProgram } from './leaf-paint.type';
 import { leafTones } from './leaf-tones';
 
-const setLeafFrame = ({ gl, at }: LeafProgram, { width, height, sun, lying, seconds, brightness, wind }: LeafFrame): void => {
+const setLeafFrame = ({ gl, at }: LeafProgram, { width, height, scale, sun, lying, seconds, brightness, wind }: LeafFrame): void => {
   gl.uniform2f(at('u_frame'), width, height);
+  gl.uniform1f(at('u_scale'), scale);
   gl.uniform4f(at('u_sun'), ...sun);
   gl.uniform1f(at('u_lying'), lying);
   gl.uniform1f(at('u_seconds'), seconds);

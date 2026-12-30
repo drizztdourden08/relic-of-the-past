@@ -16,6 +16,7 @@ interface LeafFrame {
   mask: WebGLTexture;
   width: number;
   height: number;
+  scale: number;
   left: number;
   top: number;
   lying: number;
@@ -36,7 +37,7 @@ interface LandTextures {
 }
 
 type LeafUniform =
-  | 'u_view' | 'u_frame' | 'u_home' | 'u_sun' | 'u_isShade' | 'u_lying' | 'u_seconds' | 'u_bright' | 'u_tones' | 'u_feet' | 'u_mask' | 'u_foot' | 'u_over'
+  | 'u_view' | 'u_frame' | 'u_scale' | 'u_home' | 'u_sun' | 'u_isShade' | 'u_lying' | 'u_seconds' | 'u_bright' | 'u_tones' | 'u_feet' | 'u_mask' | 'u_foot' | 'u_over'
   | 'u_windWay' | 'u_windMiddle' | 'u_windPhase' | 'u_windSize';
 
 interface LeafProgram {

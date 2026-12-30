@@ -9,6 +9,7 @@ layout(location = 0) in vec4 a_place;
 layout(location = 1) in vec4 a_look;
 uniform vec2 u_view;
 uniform vec2 u_frame;
+uniform float u_scale;
 uniform vec2 u_home;
 uniform vec4 u_sun;
 uniform float u_isShade;
@@ -67,7 +68,7 @@ void main() {
   vec2 middle = (vec2(v_at) + 0.5) / u_frame * 2.0 - 1.0;
   bool isLeftOut = fract(float(gl_VertexID) * 0.61803) > u_lying || (u_isShade > 0.5 && v_shade.x < 0.02);
   gl_Position = isLeftOut ? vec4(9.0) : vec4(middle.x, -middle.y, 0.0, 1.0);
-  gl_PointSize = 7.0;
+  gl_PointSize = 7.0 * u_scale;
 }
 `;
 

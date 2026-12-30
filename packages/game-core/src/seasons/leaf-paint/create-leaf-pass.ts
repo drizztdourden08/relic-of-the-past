@@ -27,11 +27,11 @@ const createLeafPass = (gl: WebGL2RenderingContext): LeafPass | null => {
 
   return {
     draw: (frame) => {
-      const { patches, lying, width, height } = frame;
+      const { patches, lying, width, height, scale } = frame;
       forget(patches);
       if (patches.length === 0 || lying <= 0) return;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, width, height);
+      gl.viewport(0, 0, width * scale, height * scale);
       gl.useProgram(leaves.program);
       gl.bindVertexArray(leaves.vertices);
       gl.enable(gl.BLEND);

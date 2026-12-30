@@ -14,7 +14,7 @@ const paintSeason = ({ renderer, live, picture, time }: SeasonFrame): boolean =>
   armLightScene(SEASON_USER, wanted.setting === 'off' ? 'off' : 'recordWithEntries');
   if (wanted.setting === 'off' || !project) return false;
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
-  if (!core || !colors || !viewport || core.mask.width !== picture.width || core.mask.height !== picture.height) return false;
+  if (!core || !colors || !viewport) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport), { dayMinutes } = clockNow(), litHour = useDayClockStore.getState().hour;
   const scene = live.follow({ ...wanted, core, colors, project, litHour, dayMinutes, time, left: viewLeft, top: viewTop + FIRST_GROUND_ROW });
   return scene !== null && renderer.render(picture, scene);

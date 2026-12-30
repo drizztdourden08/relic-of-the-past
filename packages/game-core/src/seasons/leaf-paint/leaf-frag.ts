@@ -15,6 +15,7 @@ uniform usampler2D u_mask;
 uniform usampler2D u_foot;
 uniform vec2 u_view;
 uniform vec2 u_frame;
+uniform float u_scale;
 uniform float u_isShade;
 uniform float u_bright;
 uniform vec3 u_tones[${TONES.length * 3}];
@@ -34,7 +35,7 @@ bool isHidden(ivec2 frame) {
 }
 
 void main() {
-  ivec2 frame = ivec2(gl_FragCoord.x, u_frame.y - gl_FragCoord.y), part = frame - v_at + ivec2(1, 2);
+  ivec2 frame = ivec2(gl_FragCoord.x / u_scale, u_frame.y - gl_FragCoord.y / u_scale), part = frame - v_at + ivec2(1, 2);
   if (any(lessThan(part, ivec2(0))) || any(greaterThan(part, ivec2(3)))) discard;
   uint tone = ART[int(v_look.y)] >> uint((part.y * 4 + part.x) * 2) & 3u;
   vec2 round = (vec2(part) - 1.5) / vec2(2.2, 1.5);
