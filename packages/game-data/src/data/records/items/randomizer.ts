@@ -113,12 +113,14 @@ const RANDOMIZER_ITEMS: ItemRecord[] = [
     origin: 'randomizer',
     category: 'junk',
     name: 'Bunny Trap',
+    spriteId: 'sprite-hud-moon-pearl',
   },
   {
     id: 'item-208',
     origin: 'randomizer',
     category: 'junk',
     name: 'Dizzy Trap',
+    spriteId: 'sprite-hud-mushroom',
   },
   {
     id: 'item-209',

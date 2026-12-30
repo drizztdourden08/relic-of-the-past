@@ -8,14 +8,14 @@ import type { SettingChoice, SettingShares } from '../setting-pattern';
 import type { TrapKind } from './traps.type';
 
 const TRAP_CHOICES: readonly SettingChoice[] = [
-  { value: 'bees', label: itemNameText(TRAP_ITEMS.bees), help: msg('randomizer-world:block.traps.kind.bees.help') },
-  { value: 'bomb', label: itemNameText(TRAP_ITEMS.bomb), help: msg('randomizer-world:block.traps.kind.bomb.help') },
-  { value: 'pain', label: itemNameText(TRAP_ITEMS.pain), help: msg('randomizer-world:block.traps.kind.pain.help') },
-  { value: 'bunny', label: itemNameText(TRAP_ITEMS.bunny), help: msg('randomizer-world:block.traps.kind.bunny.help') },
-  { value: 'dizzy', label: itemNameText(TRAP_ITEMS.dizzy), help: msg('randomizer-world:block.traps.kind.dizzy.help') },
-  { value: 'thief', label: itemNameText(TRAP_ITEMS.thief), help: msg('randomizer-world:block.traps.kind.thief.help') },
-  { value: 'magic', label: itemNameText(TRAP_ITEMS.magic), help: msg('randomizer-world:block.traps.kind.magic.help') },
-  { value: 'bag', label: itemNameText(TRAP_ITEMS.bag), help: msg('randomizer-world:block.traps.kind.bag.help') },
+  { value: 'bees', get label() { return itemNameText(TRAP_ITEMS.bees); }, help: msg('randomizer-world:block.traps.kind.bees.help') },
+  { value: 'bomb', get label() { return itemNameText(TRAP_ITEMS.bomb); }, help: msg('randomizer-world:block.traps.kind.bomb.help') },
+  { value: 'pain', get label() { return itemNameText(TRAP_ITEMS.pain); }, help: msg('randomizer-world:block.traps.kind.pain.help') },
+  { value: 'bunny', get label() { return itemNameText(TRAP_ITEMS.bunny); }, help: msg('randomizer-world:block.traps.kind.bunny.help') },
+  { value: 'dizzy', get label() { return itemNameText(TRAP_ITEMS.dizzy); }, help: msg('randomizer-world:block.traps.kind.dizzy.help') },
+  { value: 'thief', get label() { return itemNameText(TRAP_ITEMS.thief); }, help: msg('randomizer-world:block.traps.kind.thief.help') },
+  { value: 'magic', get label() { return itemNameText(TRAP_ITEMS.magic); }, help: msg('randomizer-world:block.traps.kind.magic.help') },
+  { value: 'bag', get label() { return itemNameText(TRAP_ITEMS.bag); }, help: msg('randomizer-world:block.traps.kind.bag.help') },
 ];
 
 const START_KINDS: SettingShares = { bees: 30, bomb: 10, pain: 10, bunny: 10, dizzy: 10, thief: 10, magic: 10, bag: 10 };
