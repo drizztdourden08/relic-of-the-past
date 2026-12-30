@@ -6,6 +6,7 @@ import { EmptyState, PixelThumbnail, Stack, Text } from '@drizztdourden08/tesser
 import { StudioSection } from '@app/studio';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { objectImage } from '../behavior/object-image';
+import { objectName } from '../behavior/object-name';
 import { useStudio } from '../behavior/useStudio';
 
 const ObjectList = () => {
@@ -27,7 +28,7 @@ const ObjectList = () => {
         {known.map(({ object, count, place, image }) => (
           <ListItemRow
             key={object.id}
-            name={object.name}
+            name={objectName(object.name, t)}
             meta={t('light-studio:objects.count', { count })}
             mediaWidth={56}
             media={<PixelThumbnail box={48} fit="contain" image={image} />}

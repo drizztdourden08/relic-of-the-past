@@ -143,7 +143,7 @@
               {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 6.6, "high": "#a8a8a8", "mid": "#787878", "low": "#545454", "step": "#3c3c3c", "unseen": "#242424", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#fff07a", "glow": "#f5ee8c", "door": "#ffffff", "key": "#e9b949", "bigKey": "#ffce3a", "slat": "#9aa09c"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1, "right": 1, "top": 1, "bottom": 1}, "place": {"column": 1, "row": 1}, "style": {"radius": {"from": "data", "expr": "minimap_shape == 2 ? 3.5 : 100"}}}
             ]
           },
-          {"kind": "container", "id": "minimap-place", "direction": "column", "align": "center", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}, "h": {"px": 14}}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "children": [{"kind": "element", "id": "minimap-place-name", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "sans", "size": 6, "weight": 600}, "color": "#ffffff", "stroke": {"width": 1, "color": "#000000"}, "align": "center", "wrap": true, "lines": 2}, "size": {"w": "fill"}}]}
+          {"kind": "container", "id": "minimap-place", "direction": "column", "align": "center", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}}, "min": {"h": 10}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "children": [{"kind": "element", "id": "minimap-place-name", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "sans", "size": 6, "weight": 600}, "color": "#ffffff", "stroke": {"width": 1, "color": "#000000"}, "align": "center", "wrap": true, "lines": 2}, "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}}}]}
         ]
       }
     },
@@ -3316,8 +3316,8 @@
       },
       {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 1, "top": 32}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 1"}},
       {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 79, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
-      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 17}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
-      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": 4}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
+      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 15}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
+      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": 2}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
       {
         "kind": "element",
         "id": "countdown",

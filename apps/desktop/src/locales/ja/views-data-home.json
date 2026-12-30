@@ -9,7 +9,7 @@
   "library.sprites.title": "スプライト",
   "library.sprites.description": "抽出したステータス表示、アイテム、メニューの画像を閲覧。",
   "studios.label": "スタジオ",
-  "studios.characters.title": "キャラクタースタジオ",
+  "studios.characters.title": "キャラスタジオ",
   "studios.characters.description": "プレイヤースプライトのインポート、作成、編集。",
   "studios.languages.title": "言語スタジオ",
   "studios.languages.description": "ゲームの会話とテキストを編集。",

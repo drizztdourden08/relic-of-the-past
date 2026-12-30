@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { DUNGEON_DANGERS, PALACE_DANGERS } from '../tables/dungeon-dangers';
 import { PALACE_RULES } from '../tables/four-sword-palace';
 import { trickRulesOf } from '../tables/tricks';
 import { RULE_TABLES } from './register.constants';
@@ -9,6 +10,8 @@ const ruleTablesOf = ({ options }: World): readonly (readonly RuleEntry[])[] => 
   ...RULE_TABLES,
   ...(options.fourSwordPalace === true ? [PALACE_RULES] : []),
   ...(options.tricks === undefined ? [] : [trickRulesOf(options.tricks)]),
+  DUNGEON_DANGERS,
+  ...(options.fourSwordPalace === true ? [PALACE_DANGERS] : []),
 ];
 
 export { ruleTablesOf };
