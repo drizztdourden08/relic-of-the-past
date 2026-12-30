@@ -8,7 +8,9 @@
 #include "src/features.h"
 #include "src/variables.h"
 
-enum { kModuleRoom = 7, kModuleMenu = 14, kStepRedPotion = 4 };
+enum { kModuleRoom = 7,
+       kModuleMenu = 14,
+       kStepRedPotion = 4 };
 
 static bool GuardOn(void) {
   return (enhanced_features2 & kFeatures2_SkipDungeonUpdateAfterModuleExit) != 0;
