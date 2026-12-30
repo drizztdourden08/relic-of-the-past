@@ -1,0 +1,71 @@
+/* @layer bridge-wasm @kind types */
+import type { GlowEffect } from '../../entity-light-types';
+
+interface FrameLight {
+  id: string;
+  x: number;
+  y: number;
+  height: number;
+  reach: number;
+  color: readonly [red: number, green: number, blue: number];
+  way: readonly [x: number, y: number];
+  lean: number;
+  castsShadows: boolean;
+  carrier: number;
+  isItself: boolean;
+}
+
+interface SpriteGlow {
+  id: string;
+  carrier: number;
+  x: number;
+  y: number;
+  radius: number;
+  color: string;
+  strength: number;
+  effect: GlowEffect;
+}
+
+interface FrameWeather {
+  area: number;
+  isRaining: boolean;
+  isMisty: boolean;
+  isUndimmed: boolean;
+}
+
+interface FrameClock {
+  hour: number;
+  night: number;
+}
+
+interface FrameFlash {
+  color: string;
+  strength: number;
+  direction: number;
+  elevation: number;
+}
+
+interface PlainPicture {
+  data: Uint8Array;
+  width: number;
+  height: number;
+}
+
+interface PlacedLight extends FrameLight {
+  isFixed: boolean;
+}
+
+interface ReachedLight {
+  light: PlacedLight;
+  weight: number;
+}
+
+interface ShadowPicks {
+  lights: Set<string>;
+  pairs: Map<string, number>;
+  lastTime: number;
+}
+
+export type {
+  FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
+};

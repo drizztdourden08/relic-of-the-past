@@ -33,6 +33,7 @@
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
 #include "capacity_tiers.h"
+#include "traps/seed_traps.h"
 
 // The whole virtual span: counter upgrades, progressive equipment, the wallet slots, then
 // the progressive capacity ids.
@@ -58,6 +59,7 @@ bool GameHook_IsVirtualGrantId(uint8 item) {
   // The foreign-item sentinel joins only while its gate is set (foreign_item.c). The ocarina's
   // progressive id sits above the prize span too (progressive_grants.c).
   if (GbaAlttp_IsSwordPartGrantId(item)) return true;
+  if (SeedTraps_IsTrapId(item)) return true;
   return GameHook_IsDungeonItemGrantId(item) || GameHook_IsForeignGrantId(item)
       || GameHook_IsProgressiveVirtualId(item);
 }
@@ -84,6 +86,7 @@ int GameHook_UpgradeFamilyOf(uint8 item) {
 // receipt, a native id as itself.
 uint8 GameHook_GrantPresentationOf(uint8 item) {
   if (GameHook_IsForeignGrantId(item)) return GameHook_ForeignPresentationOf(item);
+  if (SeedTraps_IsTrapId(item)) return TrapLook_Of(item);
   // A part of the second cartridge's Four Sword (gba_sword_parts.c), only while its dungeon is offered.
   if (GbaAlttp_IsSwordPartGrantId(item)) return GbaAlttp_SwordPartPresentation();
   if (GameHook_IsDungeonItemGrantId(item)) return GameHook_DungeonItemPresentationOf(item);
@@ -122,6 +125,7 @@ bool GameHook_CapacityStep(int kind) {
 // enters any vanilla receive path.
 uint8 GameHook_ResolveGrantItem(uint8 item) {
   if (GameHook_IsForeignGrantId(item)) return GameHook_ResolveForeignItem(item);
+  if (SeedTraps_IsTrapId(item)) return SeedTraps_Resolve(item);
   if (GbaAlttp_IsSwordPartGrantId(item)) return GbaAlttp_ResolveSwordPartGrant(item);
   if (GameHook_IsDungeonItemGrantId(item)) return GameHook_ResolveDungeonItemGrant(item);
   if (GameHook_IsProgressiveCapacityId(item)) return GameHook_ResolveProgressiveCapacityItem(item);

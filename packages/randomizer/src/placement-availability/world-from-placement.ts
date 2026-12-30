@@ -16,6 +16,7 @@ const worldFromPlacement = (
   const darkRooms = darkRoomsNeedLight ? stats.darkRooms
     : { ...stats.darkRooms, requireLight: false };
   const { world } = buildFillWorld({
+    isFinished: true,
     keyDropShuffle: stats.keyDropShuffle,
     includeNpcChecks: stats.includeNpcChecks,
     includeWorldItems: stats.includeWorldItems,
@@ -42,12 +43,14 @@ const worldFromPlacement = (
     openStart: placement.openStart === true,
     ...(placement.startGear === undefined ? {} : { startGear: placement.startGear }),
     medallions: placement.medallions,
+    entrances: placement.entrances,
     tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     universalKeys: placement.universalKeys,
     goal: placement.goal,
     enemyNumbers: placement.enemyNumbers,
     flying: placement.flying,
+    oneHit: placement.oneHit,
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {

@@ -2,11 +2,12 @@
 import { readCoreLight, viewOrigin } from '@rotp/game-core';
 import type { LitWhere } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
+import { clockNow } from './clock-now';
 import { litSize } from './lit-size';
-import { PICTURE_STEPS } from './useShadowCastingLoop.constants';
+import { FIRST_GROUND_ROW, PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitFrame } from './useShadowCastingLoop.type';
 
-const drawLitPicture = ({ lit, project, picture, step, time }: LitFrame): LitWhere => {
+const drawLitPicture = ({ lit, project, picture, roomWater, step, time }: LitFrame): LitWhere => {
   const core = readCoreLight();
   const viewport = wasmGetViewportInfo();
   const pictureStep = PICTURE_STEPS[step];
@@ -18,9 +19,9 @@ const drawLitPicture = ({ lit, project, picture, step, time }: LitFrame): LitWhe
   lit.renderer.resize(width, height);
   lit.renderer.setQuality(pictureStep.quality);
   return lit.live.draw({
-    project, core, time,
+    project, core, time, clock: clockNow(),
     view: {
-      picture, left: viewLeft, top: viewTop, width: across, height: down,
+      picture: roomWater ?? picture, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, width: across, height: down,
       drawnBox: [blackLeft, blackTop, across - blackRight, down - blackBottom],
     },
   });

@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { AtlasPlaceId, AtlasPlaceRecord } from '@rotp/game-data/world-atlas';
 import type { AtlasPlace } from './atlas-graph.type';
-import { CELL_MARK, LIGHT_WORLD_AREAS, NO_PALACE, WORLD_AREAS } from './atlas.constants';
+import { CELL_MARK, NO_PALACE } from './atlas.constants';
+import { isDarkArea } from './is-dark-area';
 import type { PlaceNodes } from './read-places.type';
 
 const placeHead = (id: AtlasPlaceId, { origin, span, palace, dark, darkWorld }: AtlasPlaceRecord): AtlasPlace => {
@@ -12,7 +13,7 @@ const placeHead = (id: AtlasPlaceId, { origin, span, palace, dark, darkWorld }: 
     id, origin, span, indoors, index,
     palace: palace === undefined || palace === NO_PALACE ? null : palace,
     isDarkRoom: dark === true,
-    isDarkWorld: darkWorld === true || (!indoors && index >= LIGHT_WORLD_AREAS && index < WORLD_AREAS),
+    isDarkWorld: darkWorld === true || isDarkArea(id),
     nodes: new Int32Array(span * span * 2).fill(-1),
   };
 };

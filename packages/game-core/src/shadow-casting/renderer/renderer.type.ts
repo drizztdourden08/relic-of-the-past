@@ -2,6 +2,7 @@
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { GlPass, Layer } from '../gl-passes';
 import type { LightScene } from '../height-scene';
+import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow } from './frame-light.type';
 
 interface StandingCast {
   number: number;
@@ -11,6 +12,7 @@ interface StandingCast {
   halfWidth: number;
   height: number;
   top: number;
+  upright: number;
 }
 
 interface FrameMask {
@@ -26,15 +28,10 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
-interface RoomCone {
-  x: number;
-  y: number;
-  way: readonly [x: number, y: number];
-}
-
 interface RoomLook {
-  burns: boolean;
-  cone: RoomCone | null;
+  ambient: number;
+  flames: number;
+  plain: PlainPicture | null;
 }
 
 interface LightFrame {
@@ -46,6 +43,10 @@ interface LightFrame {
   mask: FrameMask | null;
   mood: ShadowMood | null;
   room?: RoomLook;
+  lights: readonly FrameLight[];
+  glows: readonly SpriteGlow[];
+  weather: FrameWeather;
+  clock: FrameClock;
   time: number;
   strength: number;
 }
@@ -71,23 +72,36 @@ type Passes = {
   blur: GlPass;
   picture: GlPass;
   room: GlPass;
+  live: GlPass;
+  lit: GlPass | null;
+  tint: GlPass;
 };
 
 type SceneTextures = {
   surface: WebGLTexture;
   plan: WebGLTexture;
   marks: WebGLTexture;
+  tint: WebGLTexture;
 };
 
 type BakedLayers = {
   raw: Layer | null;
   light: Layer | null;
+  flash: Layer | null;
   shade: Layer | null;
+  tint: Layer | null;
   lamps: Layer | null;
 };
 
 type FrameLayers = {
   casts: Layer | null;
+  shades: Layer | null;
+  moreShades: Layer | null;
+  live: Layer | null;
+  paint: Layer | null;
+  relief: Layer | null;
+  sky: Layer | null;
+  lit: Layer | null;
   small: Layer | null;
   softAcross: Layer | null;
   soft: Layer | null;
@@ -99,7 +113,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { sun: string; lamps: boolean };
+  baked: { light: string; flash: string; lamps: boolean };
 }
 
 interface ShownPlace {
@@ -111,14 +125,42 @@ interface ShownPlace {
 interface CastLight {
   flat: readonly [number, number, number];
   share: number;
+  lamp: { height: number; away: number; reach: number } | null;
 }
 
-type LightOfCast = (cast: StandingCast, part: ShownPlace) => CastLight | null;
+interface CastPair {
+  cast: StandingCast;
+  channel: number;
+  light: CastLight;
+}
+
+interface CastDraw {
+  part: ShownPlace;
+  cast: StandingCast;
+  light: CastLight;
+  view: { width: number; height: number };
+  target: Layer;
+  isLamp: boolean;
+}
+
+interface LiveLights {
+  lights: readonly PlacedLight[];
+  channels: readonly number[];
+  pairs: readonly CastPair[];
+}
 
 interface SunLight {
   flat: readonly [number, number, number];
   vector: readonly [number, number, number];
   softness: number;
+}
+
+interface PictureLight {
+  sun: SunLight;
+  mood: ShadowMood;
+  hasGround: boolean;
+  hasSky: boolean;
+  flash: FrameFlash | null;
 }
 
 interface Dust {
@@ -128,18 +170,7 @@ interface Dust {
   at: (name: string) => WebGLUniformLocation | null;
 }
 
-interface Renderer {
-  gl: WebGL2RenderingContext;
-  quad: WebGLBuffer;
-  dust: Dust;
-  passes: Passes;
-  slots: SceneSlot[];
-  picture: WebGLTexture;
-  mask: WebGLTexture;
-  layers: FrameLayers;
-  quality: ShadowQuality;
-}
-
 export type {
-  CastLight, Dust, FrameLayers, FrameMask, LightFrame, LightOfCast, LitPlace, Passes, Renderer, RoomCone, RoomLook, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomLook,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
 };

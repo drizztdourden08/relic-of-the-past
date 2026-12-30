@@ -1074,8 +1074,6 @@
         "cave-shop-dark-death-mountain-shelf_right-slot_1",
         "cave-shop-dark-death-mountain-shelf_right-slot_2",
         "check-271",
-        "check-266",
-        "check-267",
         "check-089",
         "check-090",
         "check-091",
@@ -1161,6 +1159,8 @@
       "index": 16,
       "locations": [
         "check-039",
+        "check-266",
+        "check-267",
         "check-247",
         "check-249",
         "check-250",

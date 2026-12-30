@@ -4,6 +4,7 @@ import { Text } from '@drizztdourden08/tessera/primitives';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { pickedPart } from '../behavior/picked-part';
 import { useStudio } from '../behavior/useStudio';
+import { EntityPanel } from './EntityPanel';
 import { GroundPanel } from './GroundPanel';
 import { LampPanel } from './LampPanel';
 import { MoodPanel } from './MoodPanel';
@@ -24,6 +25,7 @@ const DetailPanel = () => {
       {selection?.kind === 'lamp' && <LampPanel id={selection.id} />}
       {tool !== 'ground' && picked && <ObjectPanel picked={picked} />}
       <MoodPanel />
+      <EntityPanel />
     </>
   );
 };

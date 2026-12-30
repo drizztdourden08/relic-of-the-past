@@ -30,6 +30,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .setting-block__field {
@@ -100,4 +101,11 @@
 
 .setting-block__share-name {
   font-size: var(--text-sm);
+}
+
+@container (max-width: 420px) {
+  .setting-block__field {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-xs);
+  }
 }

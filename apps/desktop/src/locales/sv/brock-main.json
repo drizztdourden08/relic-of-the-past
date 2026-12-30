@@ -31,5 +31,8 @@
   "folder.question": "Ska {name} få läsa och skriva i mappen {folder}?",
   "folder.allow": "Tillåt",
   "folder.deny": "Inte nu",
-  "storage.export.pickFolder": "Välj var exportmappen ska ligga"
+  "storage.export.pickFolder": "Välj var exportmappen ska ligga",
+  "dialog.filter.all": "Alla filer",
+  "dialog.filter.files": "Filer",
+  "storage.filter.zip": "ZIP-arkiv"
 }

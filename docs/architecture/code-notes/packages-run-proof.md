@@ -9,6 +9,14 @@ Facts about `packages/run-proof` that the code cannot say on its own. The whole 
 - A number that is the address of memory the app holds from `malloc` is logged with the bytes behind it. The check lends the same bytes to its own core and frees them after the call.
 - Two tables are written straight into fixed memory of the core before their call. Their address is the same in every core of the same file, so the log keeps address and bytes.
 
+## packages/run-proof/src/calls/table/
+
+- Every call of the core stands in exactly one group. A new export goes into the file of its group.
+- `play`, `setup` and `own` are recorded and replayed. `setup` is compared with the setup of the race and may not change after the start. `play` is compared with the setup as long as the setup runs. `own` is how the player's interface draws, and is not compared.
+- `read`, `quiet` and `pad` leave no line in the log: they read, draw, or are kept by the core itself.
+- `never` and `grant` show that a run was tampered with. `test` is for the headless probes; the app does not call them.
+- A call in no group is replayed too. It makes the verdict "not certain" with its name, never "different". In development the app writes a warning with all such names when a game starts.
+
 ## packages/run-proof/src/check/replay-part.ts
 
 - After every check the replay writes its save file and keeps a hash of it. The next part has to begin with one of these saves.
@@ -23,4 +31,4 @@ Facts about `packages/run-proof` that the code cannot say on its own. The whole 
 
 ## packages/run-proof/src/setup/setup-values.ts
 
-- The gate words are written again and again while the setup runs, and how often depends on timing. Only their last value counts. `WasmHostMenuSetTakeover` is sent when the interface draws its menu, not by the setup, so it is left out.
+- The gate words are written again and again while the setup runs, and how often depends on timing. Only their last value counts. The calls of the group `own` are sent when the interface draws its menu or its maps, not by the setup, so they are left out.

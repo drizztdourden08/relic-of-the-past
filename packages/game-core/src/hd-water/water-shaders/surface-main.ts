@@ -1,0 +1,92 @@
+/* @layer bridge-wasm @kind data */
+const SURFACE_MAIN = `
+vec3 artAt(vec2 frame) {
+  vec2 texels = vec2(textureSize(u_picture, 0));
+  vec2 at = frame * texels / u_frame - 0.5;
+  float share = max(1.0, u_zoom * u_frame.x / texels.x);
+  vec2 between = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
+  return texture(u_picture, (floor(at) + 0.5 + between) / texels).rgb;
+}
+
+float sparkle(vec2 at, float share) {
+  return step(1.0 - share, noise(vec2(at.x / 3.6, at.y / 1.5 - u_time * 1.1)) * 0.8 + noise(at / 1.6 + u_time * 1.7) * 0.2);
+}
+
+float glitterAt(vec2 at, vec2 frame) {
+  float away = abs(frame.x + 5.0 * sin(at.y / 9.0 + u_time * 0.7) - u_moon.x) / (6.0 + frame.y * 0.06);
+  float moon = u_moon.y * sparkle(at, 0.5 * max(0.0, 1.0 - away)) * smoothstep(8.0, 60.0, frame.y);
+  for (int number = 0; number < 8; number += 1) {
+    vec4 light = u_lights[number];
+    if (light.z <= 0.0) break;
+    vec2 way = frame - light.xy;
+    if (way.y < 0.0 || way.y > 52.0) continue;
+    float share = max(0.0, 1.0 - abs(way.x) / (3.0 + way.y * 0.16)) * (1.0 - way.y / 52.0);
+    if (sparkle(at, 0.9 * share) > 0.5) return 0.5 + 0.5 * light.z;
+  }
+  return moon * 0.5;
+}
+
+float dimmed(float glow, float share) { return glow > 0.5 ? 0.5 + (glow - 0.5) * share : glow * share; }
+
+vec4 reliefAt(vec2 area, float share) {
+  Swell wave = swellOf(area + u_home - u_flow * u_time, texture(u_open, area / u_size).r);
+  return vec4(clamp(0.5 - wave.slope * 0.45, 0.0, 1.0), MIRROR * share, dimmed(glitterAt(area + u_home, v_at), share));
+}
+
+vec3 groundUnder(vec2 area) {
+  uint entry = uint(round(texelFetch(u_mirror, ivec2(area), 0).b * 255.0));
+  return colorOf(entry);
+}
+
+void leave() {
+  if (u_isFirst < 0.5) discard;
+  o_color = vec4(artAt(v_at), 1.0);
+}
+
+void soak(vec2 area, uint layer) {
+  float away = -shoreOf(texture(u_field, area / u_size));
+  float reach = 2.2 + 0.9 * sin(u_time * 0.9 + noise((area + u_home) / 26.0) * 9.0);
+  if (IS_RELIEF || layer != 1u || u_veil > 0.5 || away <= 0.0 || away > reach) { leave(); return; }
+  o_color = vec4(artAt(v_at) * mix(vec3(0.70, 0.78, 0.86), vec3(1.0), inSteps(away / reach, 0.0)), 1.0);
+}
+
+void main() {
+  ivec2 cell = ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0));
+  vec3 plain = texture(u_picture, (vec2(cell) + 0.5) / u_frame).rgb;
+  uvec2 mask = texelFetch(u_mask, cell, 0).rg;
+  vec2 area = v_at + u_view;
+  if (u_room * u_veil > 0.0) area = mod(area, u_size);
+  if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
+  bool isWet = texelFetch(u_field, ivec2(area), 0).r > 0.5;
+  uint found = stampAt(cell);
+  if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
+  uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
+  float sunk = isWet && mask.r == 6u ? sunkAt(v_at, mask.g) : -1.0;
+  bool isStripped = mask.r == 6u && (stamp >= 16u || sunk >= 0.0), isStamped = (stamp & 7u) > 0u;
+  bool isOver = isStamped && (kind > 0u || isStripped || (mask.r == 6u && (stamp & 8u) > 0u));
+  if (kind == 0u && !isStripped && !isOver) {
+    if (mask.r == 1u || mask.r == 2u) soak(area, mask.r);
+    else leave();
+    return;
+  }
+  area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
+  g_push = pushAt(area + u_home);
+  vec4 field = texture(u_field, area / u_size);
+  float fall = smoothstep(0.35, 0.65, field.a);
+  float edge = edgeShare(v_at);
+  if (IS_RELIEF) {
+    float share = pow(edge * (kind > 0u ? dimmedBy(entry, plain) : u_bright), 2.0);
+    o_color = mix(reliefAt(area, share), vec4(0.5, 0.5, MIRROR * share, 0.0), fall);
+    return;
+  }
+  vec3 color = fall < 0.5 ? edged(funnels(mirrored(openWater(area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area);
+  color = spray(color, area, fall);
+  if (sunk >= 0.0 && stamp < 16u) color = throughWater(color, v_at, mask.g, sunk);
+  if (isOver) color = stampTone(stamp);
+  if (kind == 0u) { o_color = vec4(color * u_bright, 1.0); return; }
+  vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(mask.r, entry, plain);
+  o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength * mix(1.0, edge, u_isScreen)), edge);
+}
+`;
+
+export { SURFACE_MAIN };

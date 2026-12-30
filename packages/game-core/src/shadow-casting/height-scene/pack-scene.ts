@@ -45,7 +45,7 @@ const packScene = (draft: SceneDraft, base: GroundBase, lamps: SceneLamp[]): Lig
   const inside = (value: number, size: number): number => Math.min(size - 1, Math.max(0, Math.round(value)));
   const groundAt = ({ x, y }: SceneLamp): number => valueAt(base.heights, inside(y, height) * width + inside(x, width));
   return {
-    width, height, surface: packSurface(draft, base), plan: packPlan(draft, base), marks: packMarks(draft),
+    width, height, surface: packSurface(draft, base), plan: packPlan(draft, base), marks: packMarks(draft), tint: draft.tint,
     lamps: lamps.map((lamp) => ({ ...lamp, height: lamp.height + groundAt(lamp) })),
   };
 };

@@ -8,6 +8,7 @@ interface AreaTiles {
   cgram: Uint16Array;
   attributes: Uint8Array;
   tileBase: number;
+  withoutShadows: Uint16Array | null;
 }
 
 interface AreaPixels {
@@ -16,6 +17,8 @@ interface AreaPixels {
   width: number;
   height: number;
   entries: Uint8Array;
+  isInk: Uint8Array;
+  palette: Uint16Array;
   hashes: Uint32Array;
   attributes: Uint8Array;
 }

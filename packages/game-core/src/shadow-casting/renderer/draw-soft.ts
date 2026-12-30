@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../gl-passes';
 import type { Layer } from '../gl-passes';
-import type { Renderer } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
 import { UNIT_BOX } from './renderer.constants';
 
 const drawSoft = (renderer: Renderer, small: Layer): { soft: Layer; glow: Layer } => {

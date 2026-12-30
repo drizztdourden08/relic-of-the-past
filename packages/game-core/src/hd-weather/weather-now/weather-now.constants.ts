@@ -1,0 +1,16 @@
+/* @layer bridge-wasm @kind constants */
+import { NEW_STORM, NO_FLASH } from '../storm';
+import { STILL } from '../wind';
+import type { WeatherState } from './weather-now.type';
+
+const FADE_PER_MS = 1 / 700;
+const CLOUD_FADE_PER_MS = 1 / 2600;
+const FIRST_SPECIAL_AREA = 0x80;
+const LONGEST_STEP_MS = 100;
+const DARK_WORLD_BIT = 0x40;
+const NO_AREA = -1;
+const NO_WEATHER: WeatherState = {
+  time: -1, area: NO_AREA, rain: 0, clouds: 0, mist: 0, canopy: 0, open: 0, isDarkWorld: false, link: [0, 0], hasLamp: false, wind: STILL, storm: NEW_STORM, flash: NO_FLASH,
+};
+
+export { CLOUD_FADE_PER_MS, DARK_WORLD_BIT, FADE_PER_MS, FIRST_SPECIAL_AREA, LONGEST_STEP_MS, NO_AREA, NO_WEATHER };

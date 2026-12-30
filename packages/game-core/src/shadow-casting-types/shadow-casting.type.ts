@@ -1,4 +1,7 @@
 /* @layer shared-types @kind types */
+import type { EntityLights } from '../entity-light-types';
+import type { DayCycles } from './day-cycle.type';
+import type { LightKind } from './light-kind.type';
 import type { ObjectLamp, ShadowObject } from './shadow-object.type';
 import type { MoodRule, ShadowMood } from './shadow-mood.type';
 
@@ -38,6 +41,9 @@ interface ShadowCastingProject {
   objects: ShadowObject[];
   moods: ShadowMood[];
   rules: MoodRule[];
+  cycles: DayCycles;
+  lights: LightKind[];
+  entities: EntityLights;
   screens: Record<number, ScreenShadowData>;
 }
 

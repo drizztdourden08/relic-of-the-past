@@ -174,7 +174,7 @@
           "outline": "pixels",
           "material": "leaves",
           "front": 12,
-          "rise": 38,
+          "rise": 34,
           "flatTop": 0,
           "lift": 0
         }
@@ -223,7 +223,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 6,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -270,8 +270,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 1,
-          "rise": 11,
+          "front": 0,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -301,7 +301,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 10,
+          "rise": 8,
           "flatTop": 0,
           "lift": 0
         }
@@ -581,7 +581,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 4,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -609,7 +609,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 4,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -635,7 +635,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 5,
-          "rise": 8,
+          "rise": 0,
           "flatTop": 0,
           "lift": 0,
           "id": "part-1",
@@ -679,7 +679,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 7,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -722,7 +722,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 2,
-          "rise": 22,
+          "rise": 16,
           "flatTop": 0,
           "lift": 0
         }
@@ -821,7 +821,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 12,
+          "rise": 18,
           "flatTop": 0,
           "lift": 0
         }
@@ -1003,7 +1003,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 3,
+          "rise": 6,
           "flatTop": 0,
           "lift": 0
         }
@@ -1032,7 +1032,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 7,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -1061,7 +1061,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 2,
+          "rise": 9,
           "flatTop": 0,
           "lift": 0
         }
@@ -1089,7 +1089,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 4,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -1131,7 +1131,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 18,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -1356,8 +1356,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 6,
-          "rise": 14,
+          "front": 4,
+          "rise": 10,
           "flatTop": 0,
           "lift": 0
         }
@@ -1433,7 +1433,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 5,
+          "rise": 12,
           "flatTop": 0,
           "lift": 0
         }
@@ -1560,8 +1560,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 3,
-          "rise": 15,
+          "front": 2,
+          "rise": 10,
           "flatTop": 0,
           "lift": 0
         }
@@ -1603,7 +1603,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 18,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -1882,8 +1882,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 5,
-          "rise": 20,
+          "front": 3,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -1920,7 +1920,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 7,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -4843,7 +4843,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 14,
+          "rise": 22,
           "flatTop": 0,
           "lift": 0
         }
@@ -4872,8 +4872,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 2,
-          "rise": 9,
+          "front": 1,
+          "rise": 8,
           "flatTop": 0,
           "lift": 0
         }
@@ -4904,8 +4904,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 5,
-          "rise": 13,
+          "front": 4,
+          "rise": 9,
           "flatTop": 0,
           "lift": 0
         }
@@ -4937,7 +4937,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 5,
+          "rise": 10,
           "flatTop": 0,
           "lift": 0
         }
@@ -4978,8 +4978,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 5,
-          "rise": 20,
+          "front": 3,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -5008,8 +5008,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 2,
-          "rise": 9,
+          "front": 1,
+          "rise": 8,
           "flatTop": 0,
           "lift": 0
         }
@@ -5112,7 +5112,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 6,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -5430,7 +5430,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 7,
+          "front": 6,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -5465,7 +5465,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 9,
+          "rise": 14,
           "flatTop": 0,
           "lift": 0
         }
@@ -5506,7 +5506,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 8,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -5536,8 +5536,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 1,
-          "rise": 10,
+          "front": 0,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -5566,8 +5566,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 2,
-          "rise": 6,
+          "front": 1,
+          "rise": 3,
           "flatTop": 0,
           "lift": 0
         }
@@ -5780,8 +5780,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 10,
-          "rise": 26,
+          "front": 8,
+          "rise": 18,
           "flatTop": 0,
           "lift": 0
         }
@@ -6808,7 +6808,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 9,
+          "rise": 11,
           "flatTop": 0,
           "lift": 0
         }
@@ -7958,8 +7958,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 6,
-          "rise": 20,
+          "front": 4,
+          "rise": 14,
           "flatTop": 0,
           "lift": 0
         }
@@ -7988,8 +7988,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 3,
-          "rise": 8,
+          "front": 2,
+          "rise": 6,
           "flatTop": 0,
           "lift": 0
         }
@@ -8980,7 +8980,7 @@
       "lamps": 0.12,
       "sun": {
         "direction": 207,
-        "elevation": 52,
+        "elevation": 62,
         "strength": 0.84,
         "color": "#fff4d6",
         "softness": 0.45
@@ -8999,7 +8999,6 @@
         "dust": 0.5,
         "bloom": 0.3,
         "depth": 0.75,
-        "rim": 0.8,
         "sparkle": 1.2
       }
     },
@@ -9009,7 +9008,7 @@
       "lamps": 0.8,
       "sun": {
         "direction": 192,
-        "elevation": 18,
+        "elevation": 40,
         "strength": 0.85,
         "color": "#ffc28c",
         "softness": 0.9
@@ -9028,25 +9027,24 @@
         "dust": 0.6,
         "bloom": 0.6,
         "depth": 1,
-        "rim": 1.2,
         "sparkle": 1.6
       }
     },
     {
       "id": "night",
-      "name": "Rain and night",
+      "name": "Rainy night",
       "lamps": 1.6,
       "sun": {
         "direction": 212,
-        "elevation": 44,
-        "strength": 0.24,
-        "color": "#9fc0ff",
+        "elevation": 58,
+        "strength": 0.1,
+        "color": "#b8c8e6",
         "softness": 0.8
       },
       "colors": {
-        "shade": "#6a86e0",
-        "shadeStrength": 0.62,
-        "saturation": 1.05,
+        "shade": "#7f93c4",
+        "shadeStrength": 0.6,
+        "saturation": 0.9,
         "contrast": 1.05,
         "exposure": 1.55,
         "vignette": 0.45
@@ -9057,7 +9055,6 @@
         "dust": 0,
         "bloom": 0.9,
         "depth": 1,
-        "rim": 0.8,
         "sparkle": 0.8
       }
     },
@@ -9067,7 +9064,7 @@
       "lamps": 0.55,
       "sun": {
         "direction": 196,
-        "elevation": 22,
+        "elevation": 42,
         "strength": 0.7,
         "color": "#ffc4c0",
         "softness": 1.2
@@ -9086,9 +9083,766 @@
         "dust": 0.35,
         "bloom": 0.75,
         "depth": 1,
-        "rim": 0.9,
         "sparkle": 1.3
       }
+    },
+    {
+      "id": "moonlight",
+      "name": "Moonlight",
+      "lamps": 2.3,
+      "sun": {
+        "direction": 212,
+        "elevation": 56,
+        "strength": 0.4,
+        "color": "#d6e2ff",
+        "softness": 0.7
+      },
+      "colors": {
+        "shade": "#6f8be0",
+        "shadeStrength": 0.36,
+        "saturation": 0.95,
+        "contrast": 1.04,
+        "exposure": 1.12,
+        "vignette": 0.4
+      },
+      "air": {
+        "shafts": 0,
+        "clouds": 0.3,
+        "dust": 0,
+        "bloom": 0.9,
+        "depth": 1,
+        "sparkle": 0.8
+      }
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "lamps": 1.2,
+      "sun": {
+        "direction": 192,
+        "elevation": 34,
+        "strength": 0.4,
+        "color": "#ff9f86",
+        "softness": 1.1
+      },
+      "colors": {
+        "shade": "#8481d8",
+        "shadeStrength": 0.48,
+        "saturation": 1,
+        "contrast": 1,
+        "exposure": 1.15,
+        "vignette": 0.42
+      },
+      "air": {
+        "shafts": 0.16,
+        "clouds": 0.1,
+        "dust": 0.6,
+        "bloom": 0.6,
+        "depth": 1,
+        "sparkle": 1.6
+      }
+    },
+    {
+      "id": "dark-copper",
+      "name": "Dark World, copper sun",
+      "lamps": 0.85,
+      "sun": {
+        "direction": 318,
+        "elevation": 30,
+        "strength": 0.62,
+        "color": "#ffa860",
+        "softness": 0.6
+      },
+      "colors": {
+        "shade": "#6a4fb0",
+        "shadeStrength": 0.62,
+        "saturation": 0.94,
+        "contrast": 1.05,
+        "exposure": 1,
+        "vignette": 0.38
+      },
+      "air": {
+        "shafts": 0.28,
+        "clouds": 0.5,
+        "dust": 1.6,
+        "bloom": 0.55,
+        "depth": 0.8,
+        "sparkle": 0.6
+      }
+    },
+    {
+      "id": "dark-violet",
+      "name": "Dark World, violet moon",
+      "lamps": 1,
+      "sun": {
+        "direction": 300,
+        "elevation": 40,
+        "strength": 0.5,
+        "color": "#a78cff",
+        "softness": 0.7
+      },
+      "colors": {
+        "shade": "#3a3fae",
+        "shadeStrength": 0.62,
+        "saturation": 0.9,
+        "contrast": 1.08,
+        "exposure": 0.94,
+        "vignette": 0.42
+      },
+      "air": {
+        "shafts": 0.14,
+        "clouds": 0.6,
+        "dust": 1.2,
+        "bloom": 0.6,
+        "depth": 0.85,
+        "sparkle": 1
+      }
+    },
+    {
+      "id": "dark-green",
+      "name": "Dark World, green twilight",
+      "lamps": 0.9,
+      "sun": {
+        "direction": 330,
+        "elevation": 26,
+        "strength": 0.6,
+        "color": "#cfe07a",
+        "softness": 0.6
+      },
+      "colors": {
+        "shade": "#2f6a5a",
+        "shadeStrength": 0.58,
+        "saturation": 0.9,
+        "contrast": 1.06,
+        "exposure": 0.98,
+        "vignette": 0.42
+      },
+      "air": {
+        "shafts": 0.34,
+        "clouds": 0.55,
+        "dust": 1.8,
+        "bloom": 0.55,
+        "depth": 0.85,
+        "sparkle": 0.6
+      }
+    }
+  ],
+  "lights": [
+    {
+      "id": "torch",
+      "name": "Torch",
+      "color": "#ffa452",
+      "strength": 0.7,
+      "reach": 150,
+      "height": 20,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "brazier",
+      "name": "Brazier",
+      "color": "#ffa452",
+      "strength": 0.7,
+      "reach": 160,
+      "height": 24,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "wall-lamp",
+      "name": "Wall lamp",
+      "color": "#ffa452",
+      "strength": 0.55,
+      "reach": 115,
+      "height": 34,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp of Link",
+      "color": "#ffb05a",
+      "strength": 1.25,
+      "reach": 92,
+      "height": 16,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1.1
+      },
+      "lean": 0.9,
+      "castsShadows": true
+    },
+    {
+      "id": "fairy",
+      "name": "Fairy",
+      "color": "#ff9fc4",
+      "strength": 0.55,
+      "reach": 70,
+      "height": 14,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 1.6
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "fire-rod",
+      "name": "Fire",
+      "color": "#ff8a3c",
+      "strength": 1,
+      "reach": 110,
+      "height": 10,
+      "flicker": {
+        "amount": 0.16,
+        "speed": 1.8
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "ice-rod",
+      "name": "Ice",
+      "color": "#8fd4ff",
+      "strength": 0.7,
+      "reach": 90,
+      "height": 10,
+      "flicker": {
+        "amount": 0.04,
+        "speed": 0.8
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "blast",
+      "name": "Explosion",
+      "color": "#ffb870",
+      "strength": 1.8,
+      "reach": 170,
+      "height": 12,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 2
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "color": "#b9a2ff",
+      "strength": 0.6,
+      "reach": 80,
+      "height": 12,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1.4
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "gem-green",
+      "name": "Green gem",
+      "color": "#3dff6e",
+      "strength": 1,
+      "reach": 104,
+      "height": 20,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 0.3
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "guard-lamp",
+      "name": "Lamp of a guard",
+      "color": "#ffa848",
+      "strength": 1,
+      "reach": 132,
+      "height": 14,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 1
+      },
+      "lean": 1,
+      "castsShadows": true
+    },
+    {
+      "id": "fire-small",
+      "name": "Small flame",
+      "color": "#ff8a3c",
+      "strength": 0.5,
+      "reach": 46,
+      "height": 6,
+      "flicker": {
+        "amount": 0.14,
+        "speed": 1.7
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "fire-trail",
+      "name": "Fire trail",
+      "color": "#ff7a34",
+      "strength": 0.28,
+      "reach": 30,
+      "height": 4,
+      "flicker": {
+        "amount": 0.16,
+        "speed": 1.9
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "campfire",
+      "name": "Campfire",
+      "color": "#ff9d4a",
+      "strength": 0.85,
+      "reach": 88,
+      "height": 6,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1.3
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "ice-breath",
+      "name": "Ice breath",
+      "color": "#a6dcff",
+      "strength": 0.35,
+      "reach": 42,
+      "height": 6,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 0.9
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "great-explosion",
+      "name": "Great explosion",
+      "color": "#ffc890",
+      "strength": 1.7,
+      "reach": 196,
+      "height": 12,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 2
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "magic-bolt",
+      "name": "Magic missile",
+      "color": "#ffb84a",
+      "strength": 0.75,
+      "reach": 68,
+      "height": 8,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 1.9
+      },
+      "lean": 0.1,
+      "castsShadows": true
+    },
+    {
+      "id": "energy-ball",
+      "name": "Energy ball",
+      "color": "#f3d0cf",
+      "strength": 0.95,
+      "reach": 92,
+      "height": 10,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1.7
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "energy-blue",
+      "name": "Blue energy",
+      "color": "#8fb2ff",
+      "strength": 0.6,
+      "reach": 58,
+      "height": 10,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 2
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "color": "#dfe6ff",
+      "strength": 0.95,
+      "reach": 96,
+      "height": 8,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 2.4
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "shock-blue",
+      "name": "Electric shock, blue",
+      "color": "#8ed4ff",
+      "strength": 0.6,
+      "reach": 58,
+      "height": 8,
+      "flicker": {
+        "amount": 0.25,
+        "speed": 2.7
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "shock-yellow",
+      "name": "Electric shock, yellow",
+      "color": "#ffd76a",
+      "strength": 0.6,
+      "reach": 58,
+      "height": 8,
+      "flicker": {
+        "amount": 0.25,
+        "speed": 2.7
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "color": "#ff8f9a",
+      "strength": 0.32,
+      "reach": 42,
+      "height": 8,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 0.4
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "eye-yellow",
+      "name": "Yellow eye",
+      "color": "#ffd24a",
+      "strength": 0.3,
+      "reach": 40,
+      "height": 16,
+      "flicker": {
+        "amount": 0.04,
+        "speed": 0.3
+      },
+      "lean": 0.4,
+      "castsShadows": false
+    },
+    {
+      "id": "laser-red",
+      "name": "Red laser",
+      "color": "#ff5a48",
+      "strength": 0.55,
+      "reach": 42,
+      "height": 8,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 2.1
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "laser-amber",
+      "name": "Amber laser",
+      "color": "#ffb552",
+      "strength": 0.6,
+      "reach": 48,
+      "height": 10,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 2.1
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "poe-lantern",
+      "name": "Lantern of a ghost",
+      "color": "#ff7a3a",
+      "strength": 0.55,
+      "reach": 60,
+      "height": 8,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 1.1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "switch-red",
+      "name": "Red crystal",
+      "color": "#ff6f7a",
+      "strength": 0.35,
+      "reach": 40,
+      "height": 10,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 0.3
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "switch-blue",
+      "name": "Blue crystal",
+      "color": "#7f9dff",
+      "strength": 0.35,
+      "reach": 40,
+      "height": 10,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 0.3
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "barrier",
+      "name": "Magic barrier",
+      "color": "#ffe07a",
+      "strength": 0.65,
+      "reach": 72,
+      "height": 10,
+      "flicker": {
+        "amount": 0.2,
+        "speed": 2.3
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "portal",
+      "name": "Magic portal",
+      "color": "#8fb4ff",
+      "strength": 0.55,
+      "reach": 62,
+      "height": 2,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 0.4
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "platform",
+      "name": "Cane platform",
+      "color": "#ff8a6a",
+      "strength": 0.22,
+      "reach": 38,
+      "height": 4,
+      "flicker": {
+        "amount": 0.04,
+        "speed": 0.3
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "great-fairy",
+      "name": "Great fairy",
+      "color": "#ffc4dc",
+      "strength": 0.85,
+      "reach": 124,
+      "height": 20,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 0.3
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "holy-blade",
+      "name": "Sword on its pedestal",
+      "color": "#e6f0ff",
+      "strength": 0.38,
+      "reach": 60,
+      "height": 14,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 0.3
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "sword-beam",
+      "name": "Sword beam",
+      "color": "#dfe2f2",
+      "strength": 0.55,
+      "reach": 56,
+      "height": 8,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1.3
+      },
+      "lean": 0.1,
+      "castsShadows": false
+    },
+    {
+      "id": "byrna",
+      "name": "Cane of Byrna",
+      "color": "#7fa8ff",
+      "strength": 0.55,
+      "reach": 56,
+      "height": 8,
+      "flicker": {
+        "amount": 0.12,
+        "speed": 1.7
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "somaria",
+      "name": "Cane of Somaria",
+      "color": "#ff8a58",
+      "strength": 0.5,
+      "reach": 52,
+      "height": 8,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1.3
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "powder",
+      "name": "Magic powder",
+      "color": "#ffe9a0",
+      "strength": 0.3,
+      "reach": 42,
+      "height": 6,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 1.1
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "ether",
+      "name": "Ether",
+      "color": "#cfe4ff",
+      "strength": 1.3,
+      "reach": 190,
+      "height": 24,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1.3
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "bombos",
+      "name": "Bombos",
+      "color": "#ff8a3a",
+      "strength": 1.1,
+      "reach": 160,
+      "height": 8,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1.4
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "quake",
+      "name": "Quake",
+      "color": "#b9a2ff",
+      "strength": 0.8,
+      "reach": 150,
+      "height": 4,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1.6
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "color": "#9fc4ff",
+      "strength": 0.9,
+      "reach": 84,
+      "height": 16,
+      "flicker": {
+        "amount": 0.04,
+        "speed": 0.3
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "bunny-beam",
+      "name": "Bunny beam",
+      "color": "#ffe36a",
+      "strength": 0.5,
+      "reach": 54,
+      "height": 8,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 1.1
+      },
+      "lean": 0,
+      "castsShadows": false
+    },
+    {
+      "id": "silver",
+      "name": "Silver glitter",
+      "color": "#dfeaff",
+      "strength": 0.3,
+      "reach": 36,
+      "height": 8,
+      "flicker": {
+        "amount": 0.12,
+        "speed": 1.3
+      },
+      "lean": 0,
+      "castsShadows": false
     }
   ],
   "rules": [
@@ -9096,7 +9850,8 @@
       "mood": "night",
       "stages": [],
       "isRaining": true,
-      "hasPendant": null
+      "hasPendant": null,
+      "keepsLight": true
     },
     {
       "mood": "dawn",
@@ -9104,7 +9859,8 @@
         2
       ],
       "isRaining": null,
-      "hasPendant": false
+      "hasPendant": false,
+      "keepsLight": false
     },
     {
       "mood": "evening",
@@ -9112,9 +9868,76 @@
         3
       ],
       "isRaining": null,
-      "hasPendant": null
+      "hasPendant": null,
+      "keepsLight": false
     }
   ],
+  "cycles": {
+    "light": [
+      {
+        "hour": 0,
+        "mood": "moonlight"
+      },
+      {
+        "hour": 4.6,
+        "mood": "moonlight"
+      },
+      {
+        "hour": 6.4,
+        "mood": "dawn"
+      },
+      {
+        "hour": 8.2,
+        "mood": "day"
+      },
+      {
+        "hour": 16.5,
+        "mood": "day"
+      },
+      {
+        "hour": 18.6,
+        "mood": "evening"
+      },
+      {
+        "hour": 20,
+        "mood": "dusk"
+      },
+      {
+        "hour": 21.6,
+        "mood": "moonlight"
+      }
+    ],
+    "dark": [
+      {
+        "hour": 0,
+        "mood": "dark-violet"
+      },
+      {
+        "hour": 5,
+        "mood": "dark-violet"
+      },
+      {
+        "hour": 6.5,
+        "mood": "dark-green"
+      },
+      {
+        "hour": 8.5,
+        "mood": "dark-copper"
+      },
+      {
+        "hour": 17,
+        "mood": "dark-copper"
+      },
+      {
+        "hour": 19,
+        "mood": "dark-green"
+      },
+      {
+        "hour": 21,
+        "mood": "dark-violet"
+      }
+    ]
+  },
   "screens": {
     "0": {
       "screenId": 0,
@@ -15737,7 +16560,15 @@
     "27": {
       "screenId": 27,
       "isFinished": true,
-      "placed": [],
+      "placed": [
+        {
+          "id": "hedge-680-448",
+          "object": "object-23",
+          "x": 680,
+          "y": 448,
+          "isMirrored": false
+        }
+      ],
       "ignored": [],
       "lamps": [],
       "levels": [
@@ -22484,5 +23315,3246 @@
         }
       ]
     }
+  },
+  "entities": {
+    "strength": 1,
+    "glowStrength": 1,
+    "list": [
+      {
+        "id": "helmasaur-king-gem",
+        "target": "target-helmasaur-king",
+        "cast": "sprite",
+        "types": [
+          146
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 3,
+            "to": 3
+          }
+        ],
+        "spot": {
+          "rows": [
+            5
+          ],
+          "colors": [
+            3
+          ],
+          "tiles": [
+            [
+              394,
+              394
+            ],
+            [
+              398,
+              398
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "gem-green",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#4dff7a",
+          "strength": 1.7,
+          "spread": 13
+        }
+      },
+      {
+        "id": "helmasaur-king-fireball",
+        "target": "target-helmasaur-kings-fireball",
+        "cast": "sprite",
+        "types": [
+          112
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            1
+          ],
+          "colors": [2, 6, 7],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9a3c",
+          "strength": 0.8,
+          "spread": 9
+        }
+      },
+      {
+        "id": "agahnim-charge",
+        "target": "target-agahnim",
+        "cast": "sprite",
+        "types": [
+          122
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 3
+          },
+          {
+            "field": "timer",
+            "from": 112,
+            "to": 223
+          }
+        ],
+        "spot": {
+          "rows": [
+            1,
+            2
+          ],
+          "colors": [1, 6, 7],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "energy-blue",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1.2,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#a9bcff",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "agahnim-ball",
+        "target": "target-agahnims-energy-ball",
+        "cast": "sprite",
+        "types": [
+          123
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [
+            1,
+            2,
+            6,
+            7,
+            3,
+            4
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "energy-ball",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#e8d0dc",
+          "strength": 0.6,
+          "spread": 9
+        }
+      },
+      {
+        "id": "agahnim-blue-ball",
+        "target": "target-agahnims-lightning",
+        "cast": "sprite",
+        "types": [
+          123
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "energy-blue",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#9ab8ff",
+          "strength": 0.8,
+          "spread": 8
+        }
+      },
+      {
+        "id": "agahnim-spell",
+        "target": "target-agahnims-lightning",
+        "cast": "sprite",
+        "types": [
+          193
+        ],
+        "states": [
+          {
+            "field": "a",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "spot": {
+          "rows": [
+            2,
+            3
+          ],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "energy-blue",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#a9c4ff",
+          "strength": 0.6,
+          "spread": 9
+        }
+      },
+      {
+        "id": "lightning",
+        "target": "target-lightning-bolt",
+        "cast": "sprite",
+        "types": [
+          191
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "lightning",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#e8ecff",
+          "strength": 0.8,
+          "spread": 8
+        }
+      },
+      {
+        "id": "blind-eyes",
+        "target": "target-blind",
+        "cast": "sprite",
+        "types": [
+          206
+        ],
+        "states": [
+          {
+            "field": "a",
+            "from": 0,
+            "to": 127
+          }
+        ],
+        "spot": {
+          "rows": [
+            5
+          ],
+          "colors": [
+            4
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": null,
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff9a2e",
+          "strength": 0.7,
+          "spread": 6
+        }
+      },
+      {
+        "id": "ganon-bat",
+        "target": "target-ganons-fire-bats",
+        "cast": "sprite",
+        "types": [214, 215, 201],
+        "states": [],
+        "spot": {
+          "rows": [
+            1
+          ],
+          "colors": [2, 6, 7],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.7,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff7a2a",
+          "strength": 0.35,
+          "spread": 8
+        }
+      },
+      {
+        "id": "kholdstare-eye",
+        "target": "target-kholdstare",
+        "cast": "sprite",
+        "types": [
+          162
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            6
+          ],
+          "colors": [
+            3
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "ice-breath",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "frost",
+          "color": "#a8d8ff",
+          "strength": 0.8,
+          "spread": 9
+        }
+      },
+      {
+        "id": "trinexx-fire-mouth",
+        "target": "target-trinexx-fire-head",
+        "cast": "sprite",
+        "types": [
+          204
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 3
+          },
+          {
+            "field": "timer",
+            "from": 1,
+            "to": 120
+          }
+        ],
+        "spot": {
+          "rows": [
+            5
+          ],
+          "colors": [
+            4,
+            6
+          ],
+          "tiles": [
+            [
+              266,
+              266
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9a3c",
+          "strength": 0.9,
+          "spread": 10
+        }
+      },
+      {
+        "id": "trinexx-ice-mouth",
+        "target": "target-trinexx-ice-head",
+        "cast": "sprite",
+        "types": [
+          205
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 3
+          },
+          {
+            "field": "timer",
+            "from": 1,
+            "to": 120
+          }
+        ],
+        "spot": {
+          "rows": [
+            6
+          ],
+          "colors": [
+            4,
+            6
+          ],
+          "tiles": [
+            [
+              266,
+              266
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "ice-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "frost",
+          "color": "#a8dcff",
+          "strength": 0.9,
+          "spread": 10
+        }
+      },
+      {
+        "id": "trinexx-fire-breath",
+        "target": "target-trinexx-fire-head",
+        "cast": "garnish",
+        "types": [
+          14
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9440",
+          "strength": 0.45,
+          "spread": 6
+        }
+      },
+      {
+        "id": "trinexx-ice-breath",
+        "target": "target-trinexx-ice-head",
+        "cast": "garnish",
+        "types": [
+          12
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "ice-breath",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "frost",
+          "color": "#a8dcff",
+          "strength": 0.45,
+          "spread": 6
+        }
+      },
+      {
+        "id": "mothula-beam",
+        "target": "target-mothulas-beam",
+        "cast": "sprite",
+        "types": [
+          137
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9440",
+          "strength": 0.6,
+          "spread": 7
+        }
+      },
+      {
+        "id": "mothula-trail",
+        "target": "target-mothulas-beam",
+        "cast": "garnish",
+        "types": [
+          2
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-trail",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "blind-laser",
+        "target": "target-blind",
+        "cast": "garnish",
+        "types": [
+          15
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "laser-red",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff6a58",
+          "strength": 0.4,
+          "spread": 6
+        }
+      },
+      {
+        "id": "ganon-flame",
+        "target": "target-ganons-fire-bats",
+        "cast": "garnish",
+        "types": [
+          16,
+          17
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff8a3a",
+          "strength": 0.45,
+          "spread": 6
+        }
+      },
+      {
+        "id": "guard-lamp",
+        "target": "target-blue-soldier",
+        "cast": "sprite",
+        "types": [
+          65,
+          66,
+          67,
+          70,
+          72
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          },
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.5,
+          "spread": 3
+        }
+      },
+      {
+        "id": "fierce-guard-lamp",
+        "target": "target-red-spear-soldier",
+        "cast": "sprite",
+        "types": [
+          68,
+          69
+        ],
+        "states": [
+          {
+            "field": "g",
+            "from": 16,
+            "to": 16
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.5,
+          "spread": 3
+        }
+      },
+      {
+        "id": "chain-guard-lamp",
+        "target": "target-ball-and-chain-trooper",
+        "cast": "sprite",
+        "types": [
+          106
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 12,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.4,
+          "spread": 3
+        }
+      },
+      {
+        "id": "enemy-bomb",
+        "target": "target-enemy-bomb",
+        "cast": "sprite",
+        "types": [
+          74
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 2,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "blast",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": {
+          "field": "timer1",
+          "every": 4,
+          "shares": [
+            0.05,
+            0.15,
+            0.3,
+            0.45,
+            0.6,
+            0.8,
+            1,
+            1
+          ]
+        },
+        "glow": {
+          "effect": "fire",
+          "color": "#ffb060",
+          "strength": 0.5,
+          "spread": 10
+        }
+      },
+      {
+        "id": "poe-lantern",
+        "target": "target-poe",
+        "cast": "sprite",
+        "types": [
+          25
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            6
+          ],
+          "colors": [
+            2
+          ],
+          "tiles": [
+            [
+              310,
+              310
+            ],
+            [
+              502,
+              502
+            ],
+            [
+              294,
+              294
+            ],
+            [
+              486,
+              486
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "poe-lantern",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff7a3a",
+          "strength": 0.9,
+          "spread": 8
+        }
+      },
+      {
+        "id": "beamos-eye",
+        "target": "target-beamos",
+        "cast": "sprite",
+        "types": [
+          97
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "field": "behavior",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "spot": {
+          "rows": [
+            5
+          ],
+          "colors": [
+            1,
+            6
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "eye-yellow",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffd86a",
+          "strength": 0.6,
+          "spread": 7
+        }
+      },
+      {
+        "id": "beamos-charge",
+        "target": "target-beamos",
+        "cast": "sprite",
+        "types": [
+          97
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [
+            5,
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "colors": [
+            1,
+            6
+          ],
+          "tiles": [
+            [
+              328,
+              349
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "laser-red",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff6a4a",
+          "strength": 0.9,
+          "spread": 9
+        }
+      },
+      {
+        "id": "beamos-laser",
+        "target": "target-beamos-laser",
+        "cast": "sprite",
+        "types": [
+          97
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "laser-red",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff6a58",
+          "strength": 0.6,
+          "spread": 7
+        }
+      },
+      {
+        "id": "laser-trail",
+        "target": "target-beamos-laser",
+        "cast": "garnish",
+        "types": [
+          4
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "laser-red",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.35,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "wall-eye",
+        "target": "target-laser-eye",
+        "cast": "sprite",
+        "types": [
+          149,
+          150,
+          151,
+          152
+        ],
+        "states": [
+          {
+            "field": "a",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "field": "graphics",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [
+            13,
+            15
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "laser-amber",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.5,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffb552",
+          "strength": 0.7,
+          "spread": 6
+        }
+      },
+      {
+        "id": "wall-eye-beam",
+        "target": "target-laser-eyes-beam",
+        "cast": "sprite",
+        "types": [
+          149,
+          150,
+          151,
+          152
+        ],
+        "states": [
+          {
+            "field": "a",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "laser-amber",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffb552",
+          "strength": 0.6,
+          "spread": 7
+        }
+      },
+      {
+        "id": "bari-blue",
+        "target": "target-blue-bari",
+        "cast": "sprite",
+        "types": [
+          36
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "shock-blue",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#9adcff",
+          "strength": 0.8,
+          "spread": 8
+        }
+      },
+      {
+        "id": "bari-red",
+        "target": "target-red-bari",
+        "cast": "sprite",
+        "types": [
+          35
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "shock-yellow",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ffd76a",
+          "strength": 0.8,
+          "spread": 8
+        }
+      },
+      {
+        "id": "buzzblob",
+        "target": "target-buzzblob",
+        "cast": "sprite",
+        "types": [
+          13
+        ],
+        "states": [
+          {
+            "field": "timer1",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "shock-blue",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#b9c8ff",
+          "strength": 0.8,
+          "spread": 8
+        }
+      },
+      {
+        "id": "bubble",
+        "target": "target-bubble",
+        "cast": "sprite",
+        "types": [21, 119, 130],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "bubble",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff8f9a",
+          "strength": 0.5,
+          "spread": 7
+        }
+      },
+      {
+        "id": "fire-bar",
+        "target": "target-fire-bar",
+        "cast": "sprite",
+        "types": [
+          126,
+          127
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            1
+          ],
+          "colors": [
+            6,
+            7
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": true
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.6,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9a3c",
+          "strength": 0.5,
+          "spread": 9
+        }
+      },
+      {
+        "id": "winder",
+        "target": "target-winder",
+        "cast": "sprite",
+        "types": [
+          128
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9a3c",
+          "strength": 0.6,
+          "spread": 7
+        }
+      },
+      {
+        "id": "winder-tail",
+        "target": "target-winder",
+        "cast": "garnish",
+        "types": [
+          1
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-trail",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff8a34",
+          "strength": 0.3,
+          "spread": 5
+        }
+      },
+      {
+        "id": "wall-spark",
+        "target": "target-spark",
+        "cast": "sprite",
+        "types": [
+          91,
+          92
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ffb04a",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "kodongo-fire",
+        "target": "target-flames",
+        "cast": "sprite",
+        "types": [
+          135
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9440",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "zazak-fire",
+        "target": "target-zazaks-fire",
+        "cast": "sprite",
+        "types": [
+          165,
+          166
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ffa04a",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "wizard-missile",
+        "target": "target-wizzrobes-beam",
+        "cast": "sprite",
+        "types": [
+          155
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "magic-bolt",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ffc45a",
+          "strength": 0.9,
+          "spread": 9
+        }
+      },
+      {
+        "id": "fireball",
+        "target": "target-fireball",
+        "cast": "sprite",
+        "types": [
+          85,
+          86
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            3
+          ],
+          "colors": [],
+          "tiles": [
+            [
+              141,
+              141
+            ],
+            [
+              157,
+              157
+            ],
+            [
+              156,
+              156
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff7f6a",
+          "strength": 0.7,
+          "spread": 7
+        }
+      },
+      {
+        "id": "freezor-eyes",
+        "target": "target-freezor",
+        "cast": "sprite",
+        "types": [
+          161
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "spot": {
+          "rows": [
+            6
+          ],
+          "colors": [
+            3,
+            4
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": null,
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff9a3c",
+          "strength": 0.8,
+          "spread": 6
+        }
+      },
+      {
+        "id": "bunny-beam",
+        "target": "target-bunny-beam",
+        "cast": "sprite",
+        "types": [
+          209
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            1
+          ],
+          "colors": [
+            6
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "bunny-beam",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ffe36a",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "babasu-eyes",
+        "target": "target-babasu",
+        "cast": "sprite",
+        "types": [
+          157
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "tiles": [
+            [
+              366,
+              366
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": null,
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff4a5a",
+          "strength": 0.6,
+          "spread": 4
+        }
+      },
+      {
+        "id": "zoro-eyes",
+        "target": "target-zoro",
+        "cast": "sprite",
+        "types": [
+          156
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": null,
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff4a5a",
+          "strength": 0.6,
+          "spread": 4
+        }
+      },
+      {
+        "id": "bat-lightning",
+        "target": "target-magic-bats-lightning",
+        "cast": "sprite",
+        "types": [
+          58
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            1,
+            5
+          ],
+          "colors": [
+            6
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "lightning",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.7,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ffd45a",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "castle-barrier",
+        "target": "target-castle-barrier",
+        "cast": "sprite",
+        "types": [
+          64
+        ],
+        "states": [
+          {
+            "field": "graphics",
+            "from": 0,
+            "to": 3
+          }
+        ],
+        "spot": {
+          "rows": [
+            1
+          ],
+          "colors": [
+            1,
+            6
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "barrier",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ffe07a",
+          "strength": 0.6,
+          "spread": 14
+        }
+      },
+      {
+        "id": "crystal-switch-red",
+        "target": "target-crystal-switch",
+        "cast": "sprite",
+        "types": [
+          30
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            1
+          ],
+          "colors": [9, 11, 12],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "switch-red",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#ff7a86",
+          "strength": 0.6,
+          "spread": 7
+        }
+      },
+      {
+        "id": "crystal-switch-blue",
+        "target": "target-crystal-switch",
+        "cast": "sprite",
+        "types": [
+          30
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            2
+          ],
+          "colors": [
+            9,
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "switch-blue",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#8aa6ff",
+          "strength": 0.6,
+          "spread": 7
+        }
+      },
+      {
+        "id": "warp-portal",
+        "target": "target-warp-portal",
+        "cast": "sprite",
+        "types": [
+          108
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "portal",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#a4c0ff",
+          "strength": 0.45,
+          "spread": 9
+        }
+      },
+      {
+        "id": "cane-platform",
+        "target": "target-somaria-platform",
+        "cast": "sprite",
+        "types": [
+          237,
+          239,
+          240,
+          241
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [
+            1,
+            2
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "platform",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff9a7a",
+          "strength": 0.3,
+          "spread": 8
+        }
+      },
+      {
+        "id": "hobo-campfire",
+        "target": "target-hobos-campfire",
+        "cast": "sprite",
+        "types": [
+          43
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            1
+          ],
+          "colors": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "campfire",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ffa04a",
+          "strength": 0.7,
+          "spread": 7
+        }
+      },
+      {
+        "id": "witch-cauldron",
+        "target": "target-witchs-cauldron",
+        "cast": "sprite",
+        "types": [
+          54
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            6
+          ],
+          "colors": [
+            3
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": null,
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#8a80ff",
+          "strength": 0.7,
+          "spread": 6
+        }
+      },
+      {
+        "id": "pedestal-sword",
+        "target": "target-pedestal-sword",
+        "cast": "sprite",
+        "types": [
+          98
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [
+            1,
+            6
+          ],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "holy-blade",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#eaf2ff",
+          "strength": 0.55,
+          "spread": 8
+        }
+      },
+      {
+        "id": "fairy",
+        "target": "target-fairy",
+        "cast": "sprite",
+        "types": [
+          227
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fairy",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffb3d0",
+          "strength": 0.6,
+          "spread": 8
+        }
+      },
+      {
+        "id": "great-fairy",
+        "target": "target-great-fairy",
+        "cast": "sprite",
+        "types": [
+          200
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "great-fairy",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc4dc",
+          "strength": 0.4,
+          "spread": 14
+        }
+      },
+      {
+        "id": "fairy-queen",
+        "target": "target-fairy-queen",
+        "cast": "sprite",
+        "types": [
+          114
+        ],
+        "states": [],
+        "spot": {
+          "rows": [
+            5
+          ],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "great-fairy",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc4dc",
+          "strength": 0.35,
+          "spread": 14
+        }
+      },
+      {
+        "id": "fire-rod",
+        "target": "target-item-fire-rod",
+        "cast": "ancilla",
+        "types": [
+          2
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9a3c",
+          "strength": 0.8,
+          "spread": 9
+        }
+      },
+      {
+        "id": "ice-rod",
+        "target": "target-item-ice-rod",
+        "cast": "ancilla",
+        "types": [
+          11
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "ice-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "frost",
+          "color": "#a8e0ff",
+          "strength": 0.8,
+          "spread": 9
+        }
+      },
+      {
+        "id": "ice-hit",
+        "target": "target-item-ice-rod",
+        "cast": "ancilla",
+        "types": [
+          17
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "ice-rod",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": {
+          "field": "phase",
+          "every": 1,
+          "shares": [
+            1,
+            0.55,
+            0.2,
+            0
+          ]
+        },
+        "glow": {
+          "effect": "frost",
+          "color": "#b8e6ff",
+          "strength": 0.6,
+          "spread": 9
+        }
+      },
+      {
+        "id": "bomb",
+        "target": "target-item-bomb",
+        "cast": "ancilla",
+        "types": [
+          7
+        ],
+        "states": [
+          {
+            "field": "phase",
+            "from": 1,
+            "to": 11
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "blast",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": {
+          "field": "phase",
+          "every": 1,
+          "shares": [
+            0,
+            0.8,
+            1,
+            1,
+            0.85,
+            0.7,
+            0.55,
+            0.4,
+            0.28,
+            0.16,
+            0.06,
+            0
+          ]
+        },
+        "glow": {
+          "effect": "fire",
+          "color": "#ffb060",
+          "strength": 0.5,
+          "spread": 10
+        }
+      },
+      {
+        "id": "super-bomb-explosion",
+        "target": "target-super-bomb",
+        "cast": "ancilla",
+        "types": [
+          58
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "great-explosion",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": {
+          "field": "phase",
+          "every": 1,
+          "shares": [
+            0,
+            0.8,
+            1,
+            1,
+            0.85,
+            0.7,
+            0.55,
+            0.4,
+            0.28,
+            0.16,
+            0.06,
+            0
+          ]
+        },
+        "glow": {
+          "effect": "fire",
+          "color": "#ffb060",
+          "strength": 0.4,
+          "spread": 16
+        }
+      },
+      {
+        "id": "wall-blast",
+        "target": "target-item-bomb",
+        "cast": "ancilla",
+        "types": [
+          51,
+          14,
+          15,
+          16,
+          18
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "blast",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.6,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ffb060",
+          "strength": 0.35,
+          "spread": 12
+        }
+      },
+      {
+        "id": "blast-fireball",
+        "target": "target-item-bomb",
+        "cast": "ancilla",
+        "types": [
+          50
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9440",
+          "strength": 0.4,
+          "spread": 7
+        }
+      },
+      {
+        "id": "sword-beam",
+        "target": "target-item-master-sword",
+        "cast": "ancilla",
+        "types": [
+          12
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "sword-beam",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#b8d2ff",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "beam-hit",
+        "target": "target-item-master-sword",
+        "cast": "ancilla",
+        "types": [
+          4
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "sword-beam",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.6,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "charge-spark",
+        "target": "target-item-master-sword",
+        "cast": "ancilla",
+        "types": [
+          13
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "silver",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#eaf2ff",
+          "strength": 0.6,
+          "spread": 6
+        }
+      },
+      {
+        "id": "silver-glitter",
+        "target": "target-item-silver-bow",
+        "cast": "ancilla",
+        "types": [
+          60
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "silver",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.5,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "spin-sparkle",
+        "target": "target-item-master-sword",
+        "cast": "ancilla",
+        "types": [
+          42,
+          43
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "silver",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#fff0c0",
+          "strength": 0.4,
+          "spread": 7
+        }
+      },
+      {
+        "id": "lamp-flame",
+        "target": "target-item-lamp",
+        "cast": "ancilla",
+        "types": [
+          47
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fire-small",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9a3c",
+          "strength": 0.7,
+          "spread": 7
+        }
+      },
+      {
+        "id": "magic-powder",
+        "target": "target-item-magic-powder",
+        "cast": "ancilla",
+        "types": [
+          26
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "powder",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#fff0b0",
+          "strength": 0.45,
+          "spread": 7
+        }
+      },
+      {
+        "id": "ether",
+        "target": "target-item-ether",
+        "cast": "ancilla",
+        "types": [
+          24
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "ether",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#dcebff",
+          "strength": 0.5,
+          "spread": 14
+        }
+      },
+      {
+        "id": "bombos",
+        "target": "target-item-bombos",
+        "cast": "ancilla",
+        "types": [
+          25
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "bombos",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9440",
+          "strength": 0.35,
+          "spread": 14
+        }
+      },
+      {
+        "id": "quake",
+        "target": "target-item-quake",
+        "cast": "ancilla",
+        "types": [
+          28
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "quake",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#c9b4ff",
+          "strength": 0.35,
+          "spread": 14
+        }
+      },
+      {
+        "id": "somaria-bolt",
+        "target": "target-item-cane-of-somaria",
+        "cast": "ancilla",
+        "types": [
+          1
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "somaria",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "motion",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ff9a68",
+          "strength": 0.7,
+          "spread": 8
+        }
+      },
+      {
+        "id": "somaria-block",
+        "target": "target-item-cane-of-somaria",
+        "cast": "ancilla",
+        "types": [
+          44
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "somaria",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.45,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ff9a68",
+          "strength": 0.3,
+          "spread": 7
+        }
+      },
+      {
+        "id": "somaria-burst",
+        "target": "target-item-cane-of-somaria",
+        "cast": "ancilla",
+        "types": [
+          46
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "somaria",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#ff9a68",
+          "strength": 0.5,
+          "spread": 8
+        }
+      },
+      {
+        "id": "byrna-spark",
+        "target": "target-item-cane-of-byrna",
+        "cast": "ancilla",
+        "types": [
+          48,
+          49
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": true
+        },
+        "kind": "byrna",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.5,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "spark",
+          "color": "#9ab8ff",
+          "strength": 0.6,
+          "spread": 8
+        }
+      },
+      {
+        "id": "skull-woods-fire",
+        "target": "target-item-fire-rod",
+        "cast": "ancilla",
+        "types": [
+          52
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "bombos",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "fire",
+          "color": "#ff9440",
+          "strength": 0.35,
+          "spread": 14
+        }
+      },
+      {
+        "id": "sword-receipt",
+        "target": "target-item-master-sword",
+        "cast": "ancilla",
+        "types": [
+          53
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "holy-blade",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#eaf2ff",
+          "strength": 0.6,
+          "spread": 9
+        }
+      },
+      {
+        "id": "sword-up-glitter",
+        "target": "target-item-master-sword",
+        "cast": "ancilla",
+        "types": [
+          59
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "silver",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.6,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "fallen-crystal",
+        "target": "target-maiden",
+        "cast": "ancilla",
+        "types": [
+          41
+        ],
+        "states": [
+          {
+            "field": "phase",
+            "from": 32,
+            "to": 32
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "crystal",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#b4ccff",
+          "strength": 0.55,
+          "spread": 9
+        }
+      },
+      {
+        "id": "rising-crystal",
+        "target": "target-maiden",
+        "cast": "ancilla",
+        "types": [
+          62
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "crystal",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#b4ccff",
+          "strength": 0.55,
+          "spread": 12
+        }
+      },
+      {
+        "id": "tower-crystals",
+        "target": "target-maiden",
+        "cast": "ancilla",
+        "types": [
+          67
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "crystal",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 1,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#b4ccff",
+          "strength": 0.4,
+          "spread": 14
+        }
+      },
+      {
+        "id": "lightning-trail",
+        "target": "target-lightning-bolt",
+        "cast": "garnish",
+        "types": [
+          9
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "lightning",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.35,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
+      }
+    ]
   }
 }

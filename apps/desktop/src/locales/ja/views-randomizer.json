@@ -91,6 +91,7 @@
   "log.auto-start-online": "[Boot] このプロフィールの{mode}セッションを自動開始します(スロット {slot})",
   "log.auto-start-seed": "[Boot] このプロフィールの{mode}セッションを自動開始します(シード {seed})",
   "log.reroll-failed": "ランダマイザーの生成に失敗しました: {message}",
+  "no-seed": "この設定ではシードを作れません。いくつかの設定をゆるめるか、別のシードを試してください。",
   "presets.built-in": "用意されたプリセット",
   "presets.own": "自分のプリセット",
   "presets.own.empty": "まだ保存されていません。好みの設定にして、名前を付けてここに保存できます。",

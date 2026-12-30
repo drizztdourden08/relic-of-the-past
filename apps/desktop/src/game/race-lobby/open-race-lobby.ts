@@ -3,14 +3,15 @@ import { olderFactsOf, sharedRaceOf } from '@rotp/race-lobby';
 import type { RaceOpenResult } from '@rotp/race-lobby';
 import type { OpenLobbyInput, OpenParts } from './race-lobby.type';
 import { changedOptions } from './changed-options';
+import { hostedSetupOf } from './hosted-setup-of';
 import { SETUP_REFUSED } from './race-lobby.constants';
 import { raceLobbyPort } from './race-lobby-port';
 
-const openWith = ({ race, server, password, choices }: OpenLobbyInput, parts: OpenParts): Promise<RaceOpenResult> => raceLobbyPort.open({
+const openWith = ({ race, server, password, choices, hosted }: OpenLobbyInput, parts: OpenParts): Promise<RaceOpenResult> => raceLobbyPort.open({
   server,
   name: race.name,
   play: 'race',
-  room: 'self',
+  room: hosted === null ? 'self' : 'archipelago',
   builds: choices.builds,
   setup: { ...sharedRaceOf(race).setup, ...parts },
   ...(password === '' ? {} : { password }),
@@ -23,8 +24,9 @@ const openFirst = async (input: OpenLobbyInput, [parts, ...others]: readonly [Op
   return isOtherWorld && next !== undefined ? openFirst(input, [next, ...rest]) : opened;
 };
 
-const openRaceLobby = (input: OpenLobbyInput): Promise<RaceOpenResult> => {
+const openRaceLobby = async (input: OpenLobbyInput): Promise<RaceOpenResult> => {
   const { facts } = sharedRaceOf(input.race).setup;
+  if (input.hosted !== null) return openWith(input, { facts, ...await hostedSetupOf(input.hosted) });
   return openFirst(input, [
     { facts, options: changedOptions(input.race.options) },
     { facts, options: [] },
