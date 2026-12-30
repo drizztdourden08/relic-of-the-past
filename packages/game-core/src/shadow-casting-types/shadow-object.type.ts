@@ -31,6 +31,9 @@ interface ShadowPart {
   tiers?: PartTier[];
   above?: number;
   edge?: readonly EdgePoint[];
+  isEven?: boolean;
+  crest?: readonly EdgePoint[];
+  crown?: { x: number; y: number; width: number; height: number };
 }
 
 interface ObjectLamp {

@@ -21,11 +21,11 @@ const columnProfile = (part: ShadowPart, column: PartColumn): ColumnProfile => {
   const tall = column.bottom - column.top + 1;
   const front = Math.max(0, Math.min(wantedFront(part, column, tall), tall - MIN_DEPTH));
   const depth = tall - front;
-  const rise = part.shape === 'roof' ? part.rise : 0;
+  const rise = part.shape === 'roof' ? part.rise : 0, eave = part.lift + (part.isEven ? part.front : front);
   return {
-    back: column.top + front + part.lift,
+    back: column.top + eave,
     depth,
-    heightAt: (row) => part.lift + front + (rise ? rise * roofShare(part, column, row, depth) : 0),
+    heightAt: (row) => eave + (rise ? rise * roofShare(part, column, row, depth) : 0),
   };
 };
 
