@@ -731,7 +731,7 @@
   "map.floor.water": "Eau",
   "map.floor.hidden": "Caché",
   "variable.map-floors-named.note": "1 quand les étages du donjon ont un nom au lieu d'un numéro.",
-  "variable.goal-have.note": "Où tu en es avec le but de la seed.",
+  "variable.goal-have.note": "Où vous en êtes avec le but de la seed.",
   "variable.goal-need.note": "Combien le but de la seed demande, 0 sans compteur.",
   "variable.boss.note": "1 pour l'étage du boss, dès que vous avez la boussole.",
   "variable.map-alone.note": "1 sur la page de stream de la carte, où aucun menu n'est derrière.",
