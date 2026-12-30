@@ -140,7 +140,7 @@ void GameHook_LeaveByMovedDoor(void) {
 // Rooms that several doors share ask the game where he came from, to know which of them he is in. The
 // answer is the area their own door stands in, so the room stays the same behind any other door.
 uint8 GameHook_AreaOfPlace(uint8 vendored) {
-  if (!Armed()) return vendored;
+  if (!Armed() || !player_is_indoors) return vendored;
   int door = DoorSpot_CameBy(), place = door == kNoSpot ? kNoSpot : PlaceBehind(door);
   return place == door ? vendored : DoorSpot_Area(place);
 }

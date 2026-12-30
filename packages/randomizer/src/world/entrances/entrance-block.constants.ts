@@ -2,7 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { dungeonNameText } from '../display-names/dungeon-name-text';
 import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
-import { AMONG, DOOR_WAYS, NEVER_CHOICES, STAY_CHOICES } from './entrance-choices.constants';
+import { AMONG, DOOR_WAYS, KEEP_CHOICES, NEVER_CHOICES, STAY_CHOICES } from './entrance-choices.constants';
 import { MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
 import { entrancePreview } from './entrance-preview';
 import { entranceProblem } from './entrance-problem';
@@ -13,7 +13,9 @@ const moveDungeons = ({ dungeons }: FieldValues): boolean => dungeons === AMONG.
 
 const moveCaves = ({ caves }: FieldValues): boolean => caves === AMONG.value;
 
-const moveAny = (values: FieldValues): boolean => moveDungeons(values) || moveCaves(values);
+const moveShops = ({ shops }: FieldValues): boolean => shops === AMONG.value;
+
+const moveAny = (values: FieldValues): boolean => moveDungeons(values) || moveCaves(values) || moveShops(values);
 
 const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
   key: 'entrances',
@@ -26,6 +28,10 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
     dungeons: { kind: 'pick', label: msg('randomizer-world:block.entrances.dungeons'), of: DOOR_WAYS, start: 'original' },
     caves: {
       kind: 'pick', label: msg('randomizer-world:block.entrances.caves'), help: msg('randomizer-world:block.entrances.caves.help'),
+      of: DOOR_WAYS, start: 'original',
+    },
+    shops: {
+      kind: 'pick', label: msg('randomizer-world:block.entrances.shops'), help: msg('randomizer-world:block.entrances.shops.help'),
       of: DOOR_WAYS, start: 'original',
     },
     move: {
@@ -42,6 +48,9 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
     },
     stay: {
       kind: 'ticks', label: msg('randomizer-world:block.entrances.stay'), of: STAY_CHOICES, start: [], shown: moveCaves,
+    },
+    keep: {
+      kind: 'ticks', label: msg('randomizer-world:block.entrances.keep'), of: KEEP_CHOICES, start: [], shown: moveShops,
     },
   },
   presets: [

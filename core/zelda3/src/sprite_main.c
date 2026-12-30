@@ -1219,7 +1219,7 @@ void Sprite_WishPond3(int k) {
     sprite_ai_state[k] = 7;
     if (GameHook_WishPondPlanTakes(k))
       break;
-    if (!savegame_is_darkworld) {
+    if (!GameHook_WorldOfPlace(savegame_is_darkworld)) {
       if (sprite_graphics[k] == 12) {
         sprite_graphics[k] = 42;
         sprite_head_dir[k] = 1;
@@ -11692,7 +11692,7 @@ void FaerieQueen_Draw(int k) {  // 86cb26
     { 0, 32, 0x00ed, 2},
     {16, 32, 0x40ed, 2},
   };
-  if (!savegame_is_darkworld) {
+  if (!GameHook_WorldOfPlace(savegame_is_darkworld)) {
     PrepOamCoordsRet info;
     if (Sprite_PrepOamCoordOrDoubleRet(k, &info))
       return;
@@ -25103,7 +25103,7 @@ void Sprite_BB_Shopkeeper(int k) {  // 9eeeef
 }
 
 void Shopkeeper_StandardClerk(int k) {  // 9eef12
-  if (is_in_dark_world) {
+  if (GameHook_WorldOfPlace(savegame_is_darkworld)) {
     Oam_AllocateDeferToPlayer(k);
     SpriteDraw_SingleLarge(k);
     if (Sprite_ReturnIfInactive(k))
@@ -25117,7 +25117,7 @@ void Shopkeeper_StandardClerk(int k) {  // 9eef12
     sprite_graphics[k] = frame_counter >> 4 & 1;
   }
   Sprite_BehaveAsBarrier(k);
-  int msg = is_in_dark_world == 0 ? 0x165 : 0x15f;
+  int msg = GameHook_WorldOfPlace(savegame_is_darkworld) == 0 ? 0x165 : 0x15f;
   Sprite_ShowSolicitedMessage(k, msg);
   if (sprite_ai_state[k] == 0 && (uint16)(cur_sprite_y + 0x60) >= link_y_coord) {
     Sprite_ShowMessageUnconditional(msg);

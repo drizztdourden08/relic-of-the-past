@@ -6,7 +6,9 @@ import { namedText } from '../options/named-text';
 import { WAY } from '../setting-blocks/setting-words.constants';
 import { CAVE_DOORS } from './cave-doors.constants';
 import { DUNGEON_DOORS } from './dungeon-doors.constants';
+import { SHOP_DOORS } from './shop-doors.constants';
 import type { SettingChoice } from '../setting-pattern';
+import type { HouseDoor } from './entrances.type';
 
 const AMONG: SettingChoice = { value: 'among', label: msg('randomizer-world:block.entrances.way.among') };
 
@@ -20,9 +22,13 @@ const NEVER_CHOICES: readonly SettingChoice[] = DUNGEON_DOORS.map(({ id, dungeon
   }),
 }));
 
-const STAY_CHOICES: readonly SettingChoice[] = CAVE_DOORS.map(({ id, screenId }) => ({
+const choicesOf = (doors: readonly HouseDoor[]): readonly SettingChoice[] => doors.map(({ id, screenId }) => ({
   value: id,
   get label() { return namedText(`record-screens:${screenId}.name`, getScreen(screenId).name); },
 }));
 
-export { AMONG, DOOR_WAYS, NEVER_CHOICES, STAY_CHOICES };
+const STAY_CHOICES = choicesOf(CAVE_DOORS);
+
+const KEEP_CHOICES = choicesOf(SHOP_DOORS);
+
+export { AMONG, DOOR_WAYS, KEEP_CHOICES, NEVER_CHOICES, STAY_CHOICES };

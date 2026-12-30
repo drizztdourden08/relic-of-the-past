@@ -15,12 +15,13 @@ static int g_shop_override_count = 0;
 // Whether this entry names the spot the game is drawing right now. The three shop fields
 // narrow in order (room, then the entrance walked through, then the overworld area that
 // entrance was taken from) and each may be "any" for a shop the earlier fields already
-// pin down on their own.
+// pin down on their own. In a seed that moves doors the area is the one of the shop's own door, so the
+// shelves stay with the shop.
 static bool EntryKeyMatches(const ShopSlotOverride *entry, uint8 subtype) {
   if (!entry->armed || entry->subtype != subtype) return false;
   if (entry->room_id != dungeon_room_index) return false;
   if (entry->entrance >= 0 && (uint8)entry->entrance != which_entrance) return false;
-  return entry->ow_area < 0 || (uint16)entry->ow_area == overworld_area_index_exit;
+  return entry->ow_area < 0 || entry->ow_area == GameHook_AreaOfPlace(BYTE(overworld_area_index_exit));
 }
 
 const ShopSlotOverride *ShopFindEntry(uint8 subtype, bool *sold_out) {

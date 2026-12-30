@@ -8,6 +8,7 @@ import { dungeonGroupsOf } from './dungeon-groups-of';
 import { ENTRANCE_BLOCK } from './entrance-block.constants';
 import { keepsTheStory } from './keeps-the-story';
 import { reachesEveryDoor } from './reaches-every-door';
+import { shopGroupsOf } from './shop-groups-of';
 import type { PartialOptionValues } from '../options.type';
 import type { SeedEntrances } from './entrances.type';
 
@@ -20,6 +21,7 @@ const entrancesOfSeed = (seed: string, values: PartialOptionValues): SeedEntranc
       isGood: (drawn) => keepsTheStory(drawn) && reachesEveryDoor(drawn),
     }),
     ...drawnEntrances({ rng: createRng(`${seed}:caves`), move, groups: caveGroupsOf(setting) }),
+    ...drawnEntrances({ rng: createRng(`${seed}:shops`), move, groups: shopGroupsOf(setting) }),
   ];
   return moved.length === 0 ? undefined : moved;
 };
