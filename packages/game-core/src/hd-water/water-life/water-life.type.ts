@@ -21,6 +21,7 @@ interface Body {
   isBlue: boolean;
   isWhirl: boolean;
   isFlat: boolean;
+  isSplash: boolean;
   isAtWater: boolean;
   sunk: number;
 }

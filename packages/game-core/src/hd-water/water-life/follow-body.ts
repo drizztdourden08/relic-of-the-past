@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { Followed } from './follow-body.type';
-import { DROP_PX, FORGET_MS, MOVE_MS } from './water-life.constants';
+import { DROP_PX, FORGET_MS, MOVE_MS, SPLASH_SHARE } from './water-life.constants';
 import type { Body, BodyPast, LifeFrame, Splash } from './water-life.type';
 
-const splashOf = ({ x, foot, halfWidth, isAtWater, isFlat }: Body, past: BodyPast | undefined, { left, top, time }: LifeFrame): Splash | null => {
+const splashOf = ({ x, foot, halfWidth, isAtWater, isFlat, isSplash }: Body, past: BodyPast | undefined, { left, top, time }: LifeFrame): Splash | null => {
+  if (isSplash && !past) return { kind: 'fall', x: x + left, foot: foot + top, radius: halfWidth * SPLASH_SHARE, start: time };
   if (!past || isFlat || past.isAtWater === isAtWater) return null;
   if (isAtWater && past.height < DROP_PX) return null;
   return { kind: isAtWater ? 'fall' : 'out', x: x + left, foot: foot + top, radius: halfWidth, start: time };

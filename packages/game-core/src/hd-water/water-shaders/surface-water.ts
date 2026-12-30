@@ -37,20 +37,22 @@ vec3 openWater(vec2 area, vec2 frame, vec4 field) {
   Swell wave = swellOf(at, open);
   vec2 bend = wave.slope * 7.0;
   float wobble = (wave.high - 0.5) * 1.6;
-  float shallow = inSteps(smoothstep(0.06, 0.94, texture(u_field, (area + bend) / u_size).g), wobble);
+  float ragged = (noise(at / 7.0) - 0.5) * 0.34 + (noise(at / 19.0 + 5.0) - 0.5) * 0.3 + (wave.high - 0.5) * 0.5;
+  float shoal = texture(u_field, (area + bend * 1.6) / u_size).g;
+  float shallow = inSteps(smoothstep(0.08, 0.92, shoal + ragged * (1.0 - abs(shoal * 2.0 - 1.0))), wobble);
   float under = bank * (1.0 - smoothstep(mix(5.0, 2.0, u_room), mix(20.0, 9.0, u_room), shore));
   float value = 2.45 + wave.light * mix(3.6, 2.9, open) + (wave.high - 0.5) * 3.4;
   vec3 deep = stepped(tone(2) * 0.84, tone(2), mix(tone(2), tone(4), 0.6), mix(tone(4), tone(3), 0.6), floor(value));
-  vec3 flats = stepped(mix(tone(2), tone(4), 0.62), tone(4), mix(tone(4), tone(3), 0.38), mix(tone(4), tone(3), 0.7), floor(value + 0.2));
+  vec3 flats = stepped(mix(tone(2), tone(4), 0.34), mix(tone(2), tone(4), 0.92), mix(tone(4), tone(3), 0.34), mix(tone(4), tone(3), 0.72), floor(value));
   vec3 color = mix(deep, flats, shallow);
   int kind = 0;
   float stone = stoneAt(frame, bend, kind) * smoothstep(0.7, 0.95, field.g) * (1.0 - u_room);
-  color = mix(color, tone(kind), stone * 0.8);
+  color = mix(color, tone(kind), stone * 0.62);
   vec3 shade = stepped(tone(1) * 0.9, tone(1), mix(tone(1), tone(2), 0.35), mix(tone(1), tone(2), 0.7), floor(value));
   color = mix(color, shade, inSteps(under, wobble * under));
   float lines = step(mix(0.90, 0.86, u_room), net(at)) * mix(mix(0.10, 0.30, shallow), 0.42 + 0.3 * u_veil, u_room);
   color = mix(color, tone(3), lines * (1.0 - under));
-  float crest = step(0.12, g_push.x) * 0.4 + step(0.26, g_push.x) * 0.45;
+  float crest = step(0.14, g_push.x) * 0.22 + step(0.30, g_push.x) * 0.3;
   return mix(color, tone(3), crest);
 }
 `;

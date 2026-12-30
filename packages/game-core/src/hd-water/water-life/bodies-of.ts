@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreCast } from '../../shadow-casting/core-frame/core-frame.type';
 import { depthAt } from './depth-at';
-import { FLAT_IDS, LOW_PX, OVAL_REACH, SPRITE, STANDING_KINDS, WHIRL_ID } from './water-life.constants';
+import { FLAT_IDS, LOW_PX, OVAL_REACH, SPLASH_ID, SPRITE, STANDING_KINDS, THROWN, WHIRL_ID } from './water-life.constants';
 import { sunkOf } from './sunk-of';
 import type { Body, LifeFrame } from './water-life.type';
 
@@ -10,12 +10,13 @@ const footOf = ({ ground, bottom, height }: CoreCast): number => (ground >= 0 &&
 const bodiesOf = ({ casts, places, left, top }: LifeFrame, blue: ReadonlySet<number>): Body[] => casts.flatMap((cast, at) => {
   const { kind, id, slot, height, right } = cast;
   if (!STANDING_KINDS.has(kind) || right < cast.left) return [];
+  const isSplash = kind === THROWN && id === SPLASH_ID;
   const x = (cast.left + right + 1) / 2, foot = footOf(cast);
   const depth = depthAt(places, x + left, foot - 1 + top);
   return [{
     number: at + 1, key: `${kind}:${slot}:${id}`, cast, x, foot, halfWidth: (right - cast.left + 1) / 2, depth,
     isBlue: blue.has(at + 1), isWhirl: kind === SPRITE && depth !== 'dry' && (id === WHIRL_ID || blue.has(at + 1)),
-    isFlat: kind === SPRITE && FLAT_IDS.has(id),
+    isFlat: isSplash || (kind === SPRITE && FLAT_IDS.has(id)), isSplash,
     isAtWater: depth !== 'dry' && height <= LOW_PX, sunk: height <= LOW_PX ? sunkOf(cast, depth) : 0,
   }];
 });

@@ -31,6 +31,11 @@ vec4 reliefAt(vec2 area) {
   return vec4(clamp(0.5 - wave.slope * 1.6, 0.0, 1.0), 0.55, glitterAt(area + u_home, v_at));
 }
 
+vec3 groundUnder(vec2 area) {
+  uint entry = uint(round(texelFetch(u_mirror, ivec2(area), 0).b * 255.0));
+  return colorOf(entry);
+}
+
 void leave() {
   if (u_isFirst < 0.5) discard;
   o_color = vec4(artAt(v_at), 1.0);
@@ -51,7 +56,9 @@ void main() {
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
   bool isWet = texelFetch(u_field, ivec2(area), 0).r > 0.5;
-  uint stamp = isWet ? stampAt(cell) : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
+  uint found = stampAt(cell);
+  if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
+  uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
   float sunk = isWet && mask.r == 6u ? sunkAt(v_at, mask.g) : -1.0;
   bool isStripped = mask.r == 6u && (stamp >= 16u || sunk >= 0.0), isStamped = (stamp & 7u) > 0u;
   bool isOver = isStamped && (kind > 0u || isStripped || (mask.r == 6u && (stamp & 8u) > 0u));

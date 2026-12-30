@@ -1,16 +1,19 @@
 /* @layer bridge-wasm @kind logic */
-import { BACKGROUND_ENTRIES, COLOR_MASK, COLORS_PER_ROW, LIKE_WATER } from './water-ground.constants';
+import { CHANNEL_MASK } from '../../shadow-casting/area-tiles/area-tiles.constants';
+import { ALIKE_STEPS, BACKGROUND_ENTRIES, CHANNEL_SHIFTS, COLOR_MASK, COLORS_PER_ROW, LIKE_WATER } from './water-ground.constants';
+
+const isAlike = (one: number, other: number): boolean =>
+  CHANNEL_SHIFTS.every((shift) => Math.abs(((one >> shift) & CHANNEL_MASK) - ((other >> shift) & CHANNEL_MASK)) <= ALIKE_STEPS);
 
 const likeWater = (classes: Uint8Array, palette: Uint16Array): Uint8Array => {
   const colorOf = (entry: number): number => (palette[entry] ?? 0) & COLOR_MASK;
-  const known = new Map<number, number>();
-  for (const [entry, kind] of classes.entries()) if (kind > 0) known.set(colorOf(entry), kind);
-  const isReadable = !known.has(0) && known.size === classes.filter((kind) => kind > 0).length;
+  const known = [...classes.entries()].filter(([, kind]) => kind > 0).map(([entry, kind]) => ({ color: colorOf(entry), kind }));
+  const isReadable = known.every(({ color }, at) => color > 0 && known.findIndex((other) => other.color === color) === at);
   if (!isReadable) return classes;
   return classes.map((kind, entry) => {
     if (kind > 0 || entry >= BACKGROUND_ENTRIES || entry % COLORS_PER_ROW === 0) return kind;
-    const alike = known.get(colorOf(entry));
-    return alike === undefined ? 0 : LIKE_WATER | alike;
+    const alike = known.find(({ color }) => isAlike(color, colorOf(entry)));
+    return alike ? LIKE_WATER | alike.kind : 0;
   });
 };
 
