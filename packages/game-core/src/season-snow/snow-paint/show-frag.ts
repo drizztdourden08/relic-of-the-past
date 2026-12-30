@@ -1,0 +1,54 @@
+/* @layer bridge-wasm @kind data */
+import { SHOW_HEAD } from './show-head';
+import { SNOW_HEAD } from './snow-head';
+import { SNOW_LAY } from './snow-lay';
+import { SNOW_STALKS } from './snow-stalks';
+import { SNOW_TONE } from './snow-tone';
+
+const SHOW_FRAG = `${SNOW_HEAD}${SHOW_HEAD}${SNOW_TONE}${SNOW_STALKS}${SNOW_LAY}
+Laid groundLaid(ivec2 at, vec2 world, uint layer, vec3 color) {
+  vec4 own = snowAt(at);
+  int stalk = layer <= GROUND_LAYER && u_amount > 0.02 && own.b < 1.5 ? stalkAt(ivec2(world), at) : 0;
+  if (stalk > 0) return Laid(stalkColor(stalk), 1.0, 0.0, true);
+  Laid laid = coverLaid(at, world, own, false, layer == 0u ? -10000.0 : own.g, color);
+  return laid.isLaid || own.b > 0.5 ? laid : eavesLaid(at, world, color);
+}
+
+Laid bodyLaid(ivec2 at, vec2 world, int number, vec3 color) {
+  vec4 body = u_bodies[clamp(number, 0, 63)];
+  if (body.x < NOWHERE) return bare();
+  Laid sunk = sunkLaid(float(at.y) + 1.0, body.y + (drift(vec2(world.x, 3.0), 3.0, 61) - 0.5) * 1.1);
+  return sunk.isLaid ? sunk : coverLaid(at, world, snowAt(at), true, body.x, color);
+}
+
+Laid laidAt(ivec2 at, uvec2 mask, vec3 color) {
+  vec2 world = vec2(at) + u_origin + u_home;
+  bool isBody = mask.r == BODY;
+  if (u_isSnow < 0.5) return isBody ? bare() : ashLaid(at, world);
+  return isBody ? bodyLaid(at, world, int(mask.g), color) : groundLaid(at, world, mask.r, color);
+}
+
+vec3 underVeil(vec3 full, vec3 paint, ivec2 at) {
+  vec3 before = texelFetch(u_palette, ivec2(int(texelFetch(u_entries, at, 0).r), 0), 0).rgb;
+  return clamp(full + (paint - before) * u_veil, 0.0, 1.0);
+}
+
+void main() {
+  ivec2 at = ivec2(gl_FragCoord.x, u_view.y - gl_FragCoord.y);
+  vec2 place = vec2(at) + u_origin;
+  uvec2 mask = texelFetch(u_mask, at, 0).rg;
+  vec3 color = texelFetch(u_picture, at, 0).rgb;
+  o_color = vec4(color, 1.0);
+  bool isInside = all(greaterThanEqual(place, vec2(0.0))) && all(lessThan(place, u_size));
+  if (!isInside && u_isFirst < 0.5) discard;
+  bool isVeiled = u_veil < 0.99;
+  if (!isInside || (mask.r == OVERLAY && !isVeiled) || mask.r == HUD || mask.r == GAP || u_bright < 0.02) return;
+  vec3 full = min(vec3(1.0), color / u_bright);
+  Laid laid = laidAt(at, mask, full);
+  if (!laid.isLaid) return;
+  vec3 paint = mix(full, laid.mark > 0.0 && u_isSnow > 0.5 ? seasoned(laid.color) : laid.color, laid.share);
+  o_color = vec4((isVeiled ? underVeil(full, paint, at) : paint) * u_bright, 1.0 - laid.mark * u_isMarked / 255.0);
+}
+`;
+
+export { SHOW_FRAG };

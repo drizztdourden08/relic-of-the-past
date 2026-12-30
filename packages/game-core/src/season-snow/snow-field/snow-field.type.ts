@@ -42,7 +42,6 @@ interface CoverField {
   width: number;
   height: number;
   data: Float32Array;
-  isNew: boolean;
   dirty: DirtyBox | null;
 }
 
