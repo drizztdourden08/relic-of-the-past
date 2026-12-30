@@ -15,4 +15,4 @@ interface Ripples {
   dispose: () => void;
 }
 
-export type { Ripples, RippleStep };
+export type { Ripples };

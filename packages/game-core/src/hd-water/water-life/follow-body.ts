@@ -1,11 +1,7 @@
 /* @layer bridge-wasm @kind logic */
+import type { Followed } from './follow-body.type';
 import { DROP_PX, FORGET_MS, MOVE_MS } from './water-life.constants';
 import type { Body, BodyPast, LifeFrame, Splash } from './water-life.type';
-
-interface Followed {
-  past: BodyPast;
-  splash: Splash | null;
-}
 
 const splashOf = ({ x, foot, halfWidth, isAtWater, isFlat }: Body, past: BodyPast | undefined, { left, top, time }: LifeFrame): Splash | null => {
   if (!past || isFlat || past.isAtWater === isAtWater) return null;

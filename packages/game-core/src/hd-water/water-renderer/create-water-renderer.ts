@@ -1,18 +1,15 @@
 /* @layer bridge-wasm @kind logic */
-import { QUAD_STRIP } from '../../shadow-casting/gl-passes';
 import { createTexture } from '../../webgl/gl-helpers';
 import { closeWaterGl } from './close-water-gl';
 import { drawSurface } from './draw-surface';
 import { openWaterGl } from './open-water-gl';
+import { screenQuad } from './screen-quad';
 import type { WaterRenderer } from './water-renderer.type';
 
 const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null => {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
   if (!gl) return null;
-  const quad = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, quad);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(QUAD_STRIP), gl.STATIC_DRAW);
-  const water = openWaterGl(gl, quad);
+  const quad = screenQuad(gl), water = openWaterGl(gl, quad);
   if (!water) return null;
   const drawn = createTexture(gl), mask = createTexture(gl, gl.NEAREST);
   return {

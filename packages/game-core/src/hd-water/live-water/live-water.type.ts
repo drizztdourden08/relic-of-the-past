@@ -59,4 +59,4 @@ interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
   nextHeights: HeightStep | null;
 }
 
-export type { CoreColors, HeightStep, KnownPlace, LiveWater, PlaceNow, WaterLook, WaterScene };
+export type { CoreColors, HeightStep, KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook, WaterScene };

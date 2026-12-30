@@ -1,13 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { FRONT, STRIPPED, TONES } from '../water-life.constants';
 import type { StampLayer } from '../water-life.type';
-
-interface Dot {
-  x: number;
-  y: number;
-  tone: keyof typeof TONES;
-  isFront: boolean;
-}
+import type { Dot } from './splashes.type';
 
 const put = ({ data, width, height }: StampLayer, { x, y, tone, isFront }: Dot): void => {
   const col = Math.round(x), row = Math.round(y);
