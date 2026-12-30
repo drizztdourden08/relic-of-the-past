@@ -17,7 +17,7 @@ const CheckRowView = (props: CheckRowViewProps) => {
         {row.entries.map(({ key, check, item, gathered }) => (gathered ? <PlaceCard key={key} gathered={gathered} run={run} /> : (
           <CheckCard
             key={key} check={check} status={statuses.get(check.id) ?? 'blocked'} item={item}
-            foreignItem={run?.foreignItems?.get(check.id)} now={eventStatus?.get(check.id)} leftOpen={run?.leftOpen?.has(check.id)}
+            foreignItem={run?.foreignItems?.get(check.id)} picture={run?.itemPictures?.get(check.id)} now={eventStatus?.get(check.id)} leftOpen={run?.leftOpen?.has(check.id)}
             tricks={run?.tricks?.get(check.id)} tailAt={tails.get(checkName(check))} path={path}
           />
         )))}

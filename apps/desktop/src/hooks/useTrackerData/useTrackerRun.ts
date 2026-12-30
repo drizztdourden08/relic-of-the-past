@@ -4,7 +4,7 @@ import { useProfilesStore, useText } from '@drizztdourden08/brock-react';
 import { liveChestItems } from '@rotp/game-data';
 import type { RunContext } from '@rotp/game-data';
 import { namedPlacementView } from '../../game/randomizer-client';
-import type { PlacementView } from '../../game/randomizer-client';
+import type { NamedPlacementView } from '../../game/randomizer-client';
 import { useGameUIStore } from '../../stores/game-ui-store';
 import { useLeftOpenStore } from '../../stores/left-open-store';
 import { useStreamerMode } from '../useStreamerMode';
@@ -24,7 +24,7 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
   const text = useText();
   const leftOpen = useLeftOpenStore((state) => state.checkIds);
 
-  const placementView: PlacementView = useMemo(
+  const placementView: NamedPlacementView = useMemo(
     () => namedPlacementView(placement, foreignOwners, text), [placement, foreignOwners, text],
   );
   const liveItems = useMemo(
@@ -41,7 +41,7 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
     if (streaming && !isRace) return { ...hideUnopened(placementView, opened), leftOpen, shownTexts: shownCheckTexts };
     return prizesKept(closedKept({
       kind: runKind, placedItems: placementView.itemByCheck,
-      foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
+      foreignItems: placementView.foreignByCheck, itemPictures: placementView.pictureByCheck, spheres: placementView.sphereByCheck,
       leftOpen, shownTexts: shownCheckTexts,
     }, isRace ? opened : null), untold);
   }, [placement, runKind, placementView, liveItems, streaming, isRace, opened, leftOpen, untold]);

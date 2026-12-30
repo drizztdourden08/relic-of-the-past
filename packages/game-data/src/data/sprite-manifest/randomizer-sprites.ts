@@ -9,6 +9,12 @@ const RANDOMIZER_SPRITE_DEFINITIONS: readonly SpriteDefinition[] = [
     extract: { method: 'art', art: 'quiver' },
   },
   {
+    file: 'triforce-piece',
+    label: { key: 'record-items:item-174.name' },
+    category: 'receipt',
+    extract: { method: 'art', art: 'triforce-piece' },
+  },
+  {
     file: 'currency-rupee',
     label: { key: 'game-labels:sprite.priceRupees' },
     category: 'hud',
