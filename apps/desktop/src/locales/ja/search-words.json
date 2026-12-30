@@ -197,6 +197,9 @@
   "setting.lightDayMinutes": "昼, 夜, 長さ, 分, 太陽, 月, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "時刻, 正午, 夜, 夜明け, 固定, Hour, time hour clock fixed noon night dawn light",
   "setting.hdWater": "水, 湖, 川, 滝, 沼, 波, HD water, water lake river waterfall swamp waves hd",
+  "setting.pictureSwipe": "オリジナル 元の画面 比較 切り替え 効果なし, original vanilla compare swipe before after effects off",
+  "setting.pictureSwipeSeconds": "切り替え 時間 速さ 秒, swipe time speed seconds original",
+  "setting.pictureSwipeKey": "キー ボタン ショートカット オリジナル, key button shortcut original swipe",
   "setting.coloredRupees": "緑, 青, 赤, 金, 銀, 紫, ルピー, お金, 色, カラー, 色合い, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "光る, きらきら, キラキラ, 輝き, 強調, アイテム, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "隠す, 黒, 背景, 家, 洞窟, 屋内, 壁, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -250,5 +253,7 @@
   "setting.pathStrength": "道, ルート, 案内, 光の帯, 明るさ, 濃い, 薄い, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "道, ルート, 案内, 光の帯, 動き, 静止, アニメーション, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "道, ルート, 案内, 光の帯, 隠し, 秘密, 壁, 爆弾, 岩, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "道, ルート, 案内, 光の帯, 画面, 数, 距離, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "道, ルート, 案内, 光の帯, 画面, 数, 距離, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "トラッカー, チェック, 隠す, 未発見, アイテム, ヒント, シード, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "トラッカー, チェック, 名前, 種類, 場所, 数, tracker checks level names kinds places counts"
 }

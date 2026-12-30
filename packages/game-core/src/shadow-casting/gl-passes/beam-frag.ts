@@ -19,8 +19,11 @@ uniform float u_soft;
 uniform float u_hasGlass;
 uniform vec3 u_sunlight;
 uniform vec3 u_skylight;
+uniform float u_doorway;
+uniform vec3 u_doorlight;
 const float SILL = 26.0;
 const float SKY_REACH = 150.0;
+const float DOOR_REACH = 88.0;
 const float FADES_FROM = 56.0;
 const float FARTHEST = 200.0;
 const float SOFTER = 0.7;
@@ -45,6 +48,18 @@ vec3 paneAt(vec2 ground, float height, out vec3 pane, out float into) {
   return max(vec3(0.0), mix(vec3(grey), through, 1.7));
 }
 
+vec3 doorLight(vec3 from, vec3 normal) {
+  vec2 along = abs(u_face.yx);
+  float into = dot(from.xy, u_face) - u_foot, ahead = max(into, 0.0);
+  if (u_doorway <= 0.0 || into > DOOR_REACH || into < -34.0) return vec3(0.0);
+  float wide = u_doorway + ahead * 0.32, soft = 2.0 + ahead * 0.18;
+  float cover = 1.0 - smoothstep(wide - soft, wide + soft, abs(dot(from.xy - u_middle, along)));
+  float share = cover * (1.0 - smoothstep(-24.0, DOOR_REACH, into)) * smoothstep(-34.0, -26.0, into);
+  if (share < 0.004) return vec3(0.0);
+  vec3 way = normalize(vec3(-u_face, 0.7)), door = vec3(along * u_middle + u_face * (u_foot + 1.0), 14.0);
+  return u_doorlight * share * clamp(dot(normal, way) / way.z, 0.0, STEEPEST) * (into > 2.0 ? open(from, door) : 1.0);
+}
+
 void main() {
   vec4 surface = texelFetch(u_surface, ivec2(v_at), 0);
   vec3 normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
@@ -64,7 +79,7 @@ void main() {
   vec3 sill = vec3(abs(u_face.yx) * u_middle + u_face * (u_foot + 1.0), SILL);
   vec3 lifted = from + vec3(normal.xy * 1.6, 0.0);
   float sky = lampShare(lifted, normal, sill, SKY_REACH);
-  o_beam = vec4(beam * u_sunlight + haze / 7.0 * u_sunlight * 0.2 + u_skylight * sky, 1.0);
+  o_beam = vec4(beam * u_sunlight + haze / 7.0 * u_sunlight * 0.2 + u_skylight * sky + doorLight(from, normal), 1.0);
 }
 `;
 

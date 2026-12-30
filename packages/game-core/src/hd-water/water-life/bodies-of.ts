@@ -2,13 +2,14 @@
 import type { CoreCast } from '../../shadow-casting/core-frame/core-frame.type';
 import { depthAt } from './depth-at';
 import { AROUND, FLAT_IDS, LOW_PX, OVAL_REACH, RIVER_ZORA, SPRITE, STANDING_KINDS, WHIRL_ID, ZORA_WIDTH } from './water-life.constants';
+import { isFloatingGift } from './is-floating-gift';
 import { isSplashCast } from './is-splash-cast';
 import { sunkOf } from './sunk-of';
 import type { Body, LifeFrame } from './water-life.type';
 
 const footOf = ({ ground, bottom, height }: CoreCast): number => (ground >= 0 && ground - bottom <= height + OVAL_REACH ? ground : bottom + height);
 
-const isTurning = ({ kind, id }: CoreCast, isBlue: boolean): boolean => kind === SPRITE && (id === WHIRL_ID || isBlue);
+const isTurning = (cast: CoreCast, isBlue: boolean): boolean => cast.kind === SPRITE && !isFloatingGift(cast) && (cast.id === WHIRL_ID || isBlue);
 
 const isLying = ({ kind, id, left, right }: CoreCast): boolean =>
   kind === SPRITE && FLAT_IDS.has(id) && (id !== RIVER_ZORA || right - left < ZORA_WIDTH * 2);
@@ -25,7 +26,7 @@ const bodiesOf = ({ casts, places, shown, left, top }: LifeFrame, blue: Readonly
   return [{
     number: at + 1, key: `${kind}:${slot}:${id}`, cast, x, foot, halfWidth: (right - cast.left + 1) / 2, depth,
     isBlue, isWhirl: !isSplash && isTurning(cast, isBlue) && isWetAround(places, x + left, foot + top),
-    isFlat: isSplash || isLying(cast), isSplash,
+    isFlat: isSplash || isLying(cast) || isFloatingGift(cast), isSplash,
     isAtWater: depth !== 'dry' && height <= LOW_PX, sunk: shown.hasWake && height <= LOW_PX ? sunkOf(cast, depth) : 0,
   }];
 });

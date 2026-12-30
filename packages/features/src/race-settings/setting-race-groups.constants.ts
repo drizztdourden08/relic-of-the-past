@@ -193,6 +193,8 @@ const SETTING_RACE_GROUPS = {
   pathMoves: 'own',
   pathHidden: 'own',
   pathScreens: 'own',
+  trackerHides: 'own',
+  trackerHidesTo: 'own',
 
   autoSaveIntervalSeconds: 'own',
   autoSaveMaxEntries: 'own',
@@ -230,6 +232,7 @@ const SETTING_RACE_GROUPS = {
   enhancedSaveSlotShortcut: 'own',
   saveHoldDuration: 'own',
   haptics: 'own',
+  pictureSwipeSeconds: 'own',
   hapticsEnabled: 'own',
   inputWhileUnfocused: 'own',
   touchControls: 'own',

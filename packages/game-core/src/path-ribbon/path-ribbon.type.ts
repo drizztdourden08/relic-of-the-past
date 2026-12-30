@@ -51,6 +51,7 @@ interface RibbonFrame {
   strength: number;
   light: number;
   moves: boolean;
+  trail?: -1 | 1;
 }
 
 interface RibbonRenderer {

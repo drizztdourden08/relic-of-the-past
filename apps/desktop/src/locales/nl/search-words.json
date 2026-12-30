@@ -197,6 +197,9 @@
   "setting.lightDayMinutes": "dag, nacht, lengte, minuten, zon, maan, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "uur, middag, nacht, ochtend, vast, Hour, time hour clock fixed noon night dawn light",
   "setting.hdWater": "water, meer, rivier, waterval, moeras, golven, HD water, lake river waterfall swamp waves hd",
+  "setting.pictureSwipe": "origineel, vergelijken, vegen, voor, na, effecten uit, original vanilla compare swipe before after effects off",
+  "setting.pictureSwipeSeconds": "duur, snelheid, seconden, vegen, swipe time speed seconds original",
+  "setting.pictureSwipeKey": "toets, knop, sneltoets, origineel, key button shortcut original swipe",
   "setting.coloredRupees": "groen, blauw, rood, goud, zilver, paars, rupees, geld, kleur, tint, inkleuren, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "glanzen, glinsteren, fonkelen, schitteren, items, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "verbergen, zwart, achtergrond, huis, grot, binnen, muur, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -250,5 +253,7 @@
   "setting.pathStrength": "weg, pad, route, gids, lint van licht, sterkte, helder, zwak, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "weg, pad, route, gids, lint van licht, beweging, stil, animatie, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "weg, pad, route, gids, lint van licht, verborgen, geheim, muur, bom, rots, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "weg, pad, route, gids, lint van licht, schermen, aantal, afstand, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "weg, pad, route, gids, lint van licht, schermen, aantal, afstand, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "tracker, checks, verbergen, onontdekt, voorwerpen, hints, onthuld, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "tracker, checks, niveau, namen, soort, plekken, hoeveel, tracker checks level names kinds places counts"
 }

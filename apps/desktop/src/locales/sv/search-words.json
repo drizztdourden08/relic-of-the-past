@@ -197,6 +197,9 @@
   "setting.lightDayMinutes": "dag, natt, längd, minuter, sol, måne, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "klockslag, middag, natt, gryning, fast, Hour, time hour clock fixed noon night dawn light",
   "setting.hdWater": "vatten, sjö, flod, vattenfall, träsk, vågor, HD water, water lake river waterfall swamp waves hd",
+  "setting.pictureSwipe": "original, jämföra, svepa, före, efter, utan effekter, original vanilla compare swipe before after effects off",
+  "setting.pictureSwipeSeconds": "tid, hastighet, sekunder, svepa, swipe time speed seconds original",
+  "setting.pictureSwipeKey": "tangent, knapp, genväg, original, key button shortcut original swipe",
   "setting.coloredRupees": "grön, blå, röd, guld, silver, lila, rupier, pengar, färg, nyans, färgsätta, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "glänsa, glittra, skimra, framhäva, föremål, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "dölja, svart, bakgrund, hus, grotta, inomhus, vägg, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -250,5 +253,7 @@
   "setting.pathStrength": "väg, stig, rutt, guide, ljusband, styrka, ljus, svag, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "väg, stig, rutt, guide, ljusband, rörelse, stilla, animation, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "väg, stig, rutt, guide, ljusband, dold, hemlig, vägg, bomb, sten, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "väg, stig, rutt, guide, ljusband, skärmar, antal, avstånd, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "väg, stig, rutt, guide, ljusband, skärmar, antal, avstånd, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "spårare, kontroller, dölj, oupptäckta, föremål, tips, avslöjat, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "spårare, kontroller, nivå, namn, slag, platser, hur många, tracker checks level names kinds places counts"
 }

@@ -197,6 +197,9 @@
   "setting.lightDayMinutes": "Tageszeit, Tag, Nacht, Länge, Minuten, Sonne, Mond, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "Uhrzeit, Stunde, Mittag, Nacht, Morgen, fest, Hour, time hour clock fixed noon night dawn light",
   "setting.hdWater": "Wasser, See, Fluss, Wasserfall, Sumpf, Wellen, HD water, water lake river waterfall swamp waves hd",
+  "setting.pictureSwipe": "Original, vergleichen, wischen, vorher, nachher, Effekte aus, original vanilla compare swipe before after effects off",
+  "setting.pictureSwipeSeconds": "Dauer, Tempo, Sekunden, wischen, swipe time speed seconds original",
+  "setting.pictureSwipeKey": "Taste, Knopf, Kürzel, Original, key button shortcut original swipe",
   "setting.coloredRupees": "grün, blau, rot, Gold, Silber, lila, Rubine, Geld, Farbe, Farbton, einfärben, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "glänzen, funkeln, glitzern, schimmern, hervorheben, Gegenstände, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "verstecken, schwarz, Hintergrund, Haus, Höhle, innen, Wand, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -250,5 +253,7 @@
   "setting.pathStrength": "Weg, Pfad, Route, Lichtband, zeigen, Stärke, hell, schwach, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "Weg, Pfad, Route, Lichtband, zeigen, Bewegung, still, Animation, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "Weg, Pfad, Route, Lichtband, zeigen, versteckt, geheim, Bombenwand, Stein, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "Weg, Pfad, Route, Lichtband, zeigen, Bildschirme, Anzahl, Entfernung, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "Weg, Pfad, Route, Lichtband, zeigen, Bildschirme, Anzahl, Entfernung, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "Tracker, Checks, verbergen, unentdeckt, Gegenstände, Hinweise, enthüllt, Seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "Tracker, Checks, Stufe, Namen, Art, Orte, Anzahl, tracker checks level names kinds places counts"
 }

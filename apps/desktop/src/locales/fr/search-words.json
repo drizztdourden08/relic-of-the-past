@@ -197,6 +197,9 @@
   "setting.lightDayMinutes": "jour, nuit, durée, minutes, soleil, lune, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "heure, midi, nuit, aube, fixe, Hour, time hour clock fixed noon night dawn light",
   "setting.hdWater": "eau, lac, rivière, cascade, marais, vagues, HD water, water lake river waterfall swamp waves hd",
+  "setting.pictureSwipe": "original, comparer, glisser, avant, après, sans effets, original vanilla compare swipe before after effects off",
+  "setting.pictureSwipeSeconds": "durée, vitesse, secondes, glisser, swipe time speed seconds original",
+  "setting.pictureSwipeKey": "touche, bouton, raccourci, original, key button shortcut original swipe",
   "setting.coloredRupees": "vert, bleu, rouge, or, argent, violet, rubis, couleur, teinte, colorer, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "briller, éclat, scintiller, reflet, objets, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "cacher, noir, fond, maison, grotte, intérieur, mur, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -250,5 +253,7 @@
   "setting.pathStrength": "chemin, route, guide, ruban de lumière, intensité, éclat, faible, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "chemin, route, guide, ruban de lumière, mouvement, immobile, animation, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "chemin, route, guide, ruban de lumière, caché, secret, mur, bombe, rocher, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "chemin, route, guide, ruban de lumière, écrans, nombre, distance, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "chemin, route, guide, ruban de lumière, écrans, nombre, distance, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "suivi, checks, cacher, objets, non découverts, indices, révélé, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "suivi, checks, niveau, noms, genre, lieux, nombre, tracker checks level names kinds places counts"
 }

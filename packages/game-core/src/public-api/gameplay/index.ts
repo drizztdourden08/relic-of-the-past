@@ -13,6 +13,7 @@ export { transitionsFromCrossings } from '../../observations/crossing-transition
 export type { TransitionScope } from '../../observations/real-transitions.type';
 export { listenForSeedRefusals } from '../../seed-refusals';
 export type { SeedPart } from '../../seed-refusals';
+export { armSeenEvents, disarmSeenEvents } from '../../seen-events';
 export { armOverrideFiredEvents, disarmOverrideFiredEvents, emitOverrideFired } from '../../override-fired';
 export type { CrossingClass, CrossingOrigin, CrossingSpan, CrossingTarget, ScreenCrossing, ScreenCrossings } from '../../pathfinding/crossing.type';
 export type { BorderEdge, BorderSummary, CollisionGrid, ConnectionInfo, FloodFillResult, GridPos, LedgeDir, LedgeTraversal, Map32Tables, OverworldEntrance, ReachState, ScreenVariant, TilePassability, TransitionPoint, WorldPos } from '../../pathfinding/types';

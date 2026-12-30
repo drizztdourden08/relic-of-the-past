@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useRef } from 'react';
-import { armLightScene } from '@rotp/game-core';
+import { armLightScene, lightSwitches } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { effectsRest } from '@app/game/picture-swap';
 import { loadLightProject } from '@app/light-project';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { createLitPicture } from './create-lit-picture';
@@ -22,7 +23,7 @@ const mayDraw = (pace: LitPace, time: number): boolean => {
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
   const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, roomWaterRef } = params;
   const litRef = useRef<LitPicture | null>(null);
-  const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals'>('off');
+  const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals' | 'recordAllWithPainted'>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
@@ -42,6 +43,11 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         if (armedRef.current !== state) armLightScene('picture', state);
         armedRef.current = state;
       };
+      if (effectsRest()) {
+        arm('off');
+        fxCanvas.hidden = true;
+        return;
+      }
       const { project } = useLightStudioStore.getState();
       const picture = fxCanvasRef.current;
       const pace = paceRef.current;
@@ -56,7 +62,8 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const where = drawLitPicture({ lit, project, picture, roomWater: roomWaterRef.current, step: pace.step, time });
       tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
-      arm(where === 'none' ? 'recordAll' : 'recordAllWithoutOvals');
+      const litRecord = lightSwitches.sunShadows ? 'recordAllWithoutOvals' : 'recordAllWithPainted';
+      arm(where === 'none' ? 'recordAll' : litRecord);
       if (where !== 'none') keepPace(pace, time);
     },
   });

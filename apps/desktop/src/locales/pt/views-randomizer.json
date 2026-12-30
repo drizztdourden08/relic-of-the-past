@@ -121,5 +121,6 @@
   "presets.own-setting": "Sua própria configuração",
   "presets.more": "Ações dos presets",
   "tracker.trick.title": "Aberto só com um truque: {tricks}",
-  "tracker.badge.trick": "truque"
+  "tracker.badge.trick": "truque",
+  "spoiler.locked": "Esta seed mantém o registro de spoilers fechado até você alcançar o objetivo."
 }

@@ -16,6 +16,7 @@ import { clearSessionDialogue } from '../session-dialogue';
 import { clearGroveGames } from '../grove-games';
 import { holdSeedPalace } from '../seed-palace/hold-seed-palace';
 import { clearTellers } from '../tellers';
+import { stopTelling } from '../told';
 import { clearGearIcons } from '../gear-icons';
 import { clearQuiverIcon } from '../quiver-icon';
 import { clearCurrencySymbols } from '../currency-symbols';
@@ -45,6 +46,7 @@ const disarmSession = (): void => {
   clearGroveGames();
   clearTellers();
   holdSeedPalace(false);
+  stopTelling();
   clearGearIcons();
   clearQuiverIcon();
   clearCurrencySymbols();

@@ -204,6 +204,9 @@
   "setting.lightDayMinutes": "time day night length minutes speed sun moon light",
   "setting.lightHour": "time hour clock fixed noon night dawn light",
   "setting.hdWater": "water lake river sea fall falls waterfall swamp waves hd shader",
+  "setting.pictureSwipe": "original vanilla compare swipe before after effects off",
+  "setting.pictureSwipeSeconds": "swipe time speed seconds original",
+  "setting.pictureSwipeKey": "key button shortcut original swipe",
   "setting.coloredRupees": "rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -250,5 +253,7 @@
   "setting.minimapSigns": "map minimap signs doors caves stairs chests name",
   "setting.minimapTurns": "map minimap turn rotate north",
   "setting.hudButtonSize": "button size buttons controller large small scale",
-  "setting.groveGames": "grove games minigame ball pots flute boy father bully friend rupees new"
+  "setting.groveGames": "grove games minigame ball pots flute boy father bully friend rupees new",
+  "setting.trackerHides": "tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "tracker checks level names kinds places counts"
 }
