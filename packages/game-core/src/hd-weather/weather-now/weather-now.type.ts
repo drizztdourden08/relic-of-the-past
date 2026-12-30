@@ -14,6 +14,7 @@ interface WeatherState {
   pools: number;
   soaks: number;
   clouds: number;
+  cover: number;
   dusk: number;
   mist: number;
   canopy: number;
@@ -40,6 +41,7 @@ interface WeatherParts {
   showers: boolean;
   wetGround: boolean;
   lightning: boolean;
+  groveRays: boolean;
 }
 
 interface NextFrame {

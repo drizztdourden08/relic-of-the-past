@@ -32,6 +32,7 @@ interface HudTextSpec {
   tracking?: number;
   letterCase?: HudLetterCase;
   slant?: boolean;
+  even?: boolean;
   wrap?: boolean;
   lines?: Value;
 }

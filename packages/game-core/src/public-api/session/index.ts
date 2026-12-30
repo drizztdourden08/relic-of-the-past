@@ -13,6 +13,7 @@ export { setAutoSaveConfig } from '../../lifecycle/set-auto-save-config';
 export { setLinkSpriteData } from '../../lifecycle/set-link-sprite-data';
 export { setLanguageScreens } from '../../lifecycle/set-language-screens';
 export { pushPendingLanguageScreens } from '../../lifecycle/push-pending-language-screens';
+export { setJapaneseLayout } from '../../lifecycle/set-japanese-layout';
 export { setJapaneseGraphics } from '../../lifecycle/set-japanese-graphics';
 export { pushPendingJapaneseGraphics } from '../../lifecycle/push-pending-japanese-graphics';
 export { numArgs } from '../../num-args';
@@ -25,6 +26,13 @@ export { toDialogueText } from '../../session-dialogue/dialogue-text';
 export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryBytes } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
+export {
+  letterOfWord, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmGetFileSelect, wasmGetFileSelectPicture,
+  wasmGetNameGrid,
+} from '../../bridge/file-select';
+export type {
+  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, SaveFileView,
+} from '../../bridge/file-select';
 export { wasmGetHeroPose } from '../../bridge/hero-pose';
 export type { HeroPoseKind, HeroPosePicture } from '../../bridge/hero-pose';
 export { wasmGetPlayerPose, wasmSetOtherPlayer, wasmSetOtherPlayerSheet, wasmSetPlayTogether } from '../../bridge/play-together';

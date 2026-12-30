@@ -21,6 +21,7 @@ const SCREEN_OF_FIELD: ReadonlyMap<string, string> = new Map([
   ['streamer', 'streamer'],
   ['menu', MENU_FRAME],
   ['quick', 'quick.root'],
+  ['files', 'files.shell'],
 ]);
 
 export {

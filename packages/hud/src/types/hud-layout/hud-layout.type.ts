@@ -20,6 +20,7 @@ interface HudLayout {
   streamer?: HudContainer;
   menu?: HudMenu;
   quick?: HudQuickMenu;
+  files?: HudMenu;
   palette?: Record<string, string>;
   parts?: Record<string, HudPart>;
 }

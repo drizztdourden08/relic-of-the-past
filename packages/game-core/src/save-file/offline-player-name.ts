@@ -1,14 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { glyphToChar, kLanguages } from '@rotp/asset-extraction';
+import { kLanguages } from '@rotp/asset-extraction';
+import { kanaText } from './kana-text';
 import { slotBlockOffset } from './sram-slots';
 import {
-  DIGIT_TILE_SHIFT, FIRST_DIGIT_TILE, KANA_NAME_BIT, KANA_TILE_MASK, NAME_LENGTH, NAME_OFFSET, SPECIAL_TILE_CODES,
+  DIGIT_TILE_SHIFT, FIRST_DIGIT_TILE, KANA_NAME_BIT, NAME_LENGTH, NAME_OFFSET, SPECIAL_TILE_CODES,
 } from './offline-player-name.constants';
-
-const kanaText = (word: number): string => {
-  const tile = word & KANA_TILE_MASK;
-  return glyphToChar(((tile >> 1) & 0xf0) | (tile & 0xf));
-};
 
 const filterNameCode = (tile: number): number => {
   if (tile >= FIRST_DIGIT_TILE) return tile - DIGIT_TILE_SHIFT;

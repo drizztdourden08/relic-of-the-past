@@ -24,6 +24,7 @@
 #include "moved_entrances.h"
 #include "save_bytes.h"
 #include "minigames/seed_tables.h"
+#include "session_marks.h"
 #include "src/assets.h"
 #include "src/overworld.h"
 #include "src/variables.h"
@@ -37,8 +38,8 @@ enum {
 
 static uint8 g_place_of_door[kDoorSpots];
 static int g_pairs;
-static uint8 g_door_asked = kNoSpot;
-static uint16 g_room_left = kNoRoom;
+static SESSION_MARK uint8 g_door_asked = kNoSpot;
+static SESSION_MARK uint16 g_room_left = kNoRoom;
 
 static bool Armed(void) {
   return (enhanced_features4 & kSeedTables_Gate) != 0 && g_pairs > 0;
@@ -162,6 +163,18 @@ uint8 GameHook_AreaOfPlace(uint8 vendored) {
   if (!Armed() || !player_is_indoors) return vendored;
   int door = DoorSpot_CameBy(), place = door == kNoSpot ? kNoSpot : PlaceBehind(door);
   return place == door ? vendored : DoorSpot_Area(place);
+}
+
+// The outdoor screen the place's own door stands on, or -1 while Link is in it by that door. A plain read
+// for the host, which names a room that several places share by it.
+EMSCRIPTEN_KEEPALIVE
+int WasmGetScreenOfPlace(void) {
+  if (!Armed() || !player_is_indoors) return -1;
+  int door = DoorSpot_CameBy(), place = door == kNoSpot ? kNoSpot : PlaceBehind(door);
+  if (place == door || DoorSpot_Room(place) != dungeon_room_index) return -1;
+  uint16 x, y;
+  DoorSpot_Place(place, &x, &y);
+  return (DoorSpot_Area(place) & kDarkWorldBit) | (y >> 9 & 7) << 3 | (x >> 9 & 7);
 }
 
 uint8 GameHook_WorldOfPlace(uint8 vendored) {

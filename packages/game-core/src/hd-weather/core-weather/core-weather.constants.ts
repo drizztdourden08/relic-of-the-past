@@ -6,6 +6,7 @@ const HEADER = {
   hidden: 0, overlay: 1, area: 2, stage: 3, clock: 4, brightness: 5, linkX: 6, linkY: 7, hasLamp: 8, pedestal: 9, colors: 10, around: 11, place: 12, ambient: 13,
 } as const;
 const HEADER_WORDS = 14;
+const INDOORS = -1;
 const PLACES: readonly ShowerPlace[] = ['open', 'nearDoor', 'map', 'elsewhere'];
 const FULL_BRIGHTNESS = 15;
 const FULL_COLORS = 256;
@@ -17,5 +18,5 @@ const PEDESTAL_OTHER_ITEM = 16;
 const WEATHER_BITS: Readonly<Record<WeatherKind, number>> = { rain: 1, mist: 2, canopy: 4 };
 
 export {
-  COVERING_OVERLAYS, FULL_BRIGHTNESS, FULL_COLORS, HEADER, HEADER_WORDS, PEDESTAL_OTHER_ITEM, PEDESTAL_STEP, PLACES, QUIET_BEDS, STORY_OVERLAYS, WEATHER_BITS,
+  COVERING_OVERLAYS, FULL_BRIGHTNESS, FULL_COLORS, HEADER, HEADER_WORDS, INDOORS, PEDESTAL_OTHER_ITEM, PEDESTAL_STEP, PLACES, QUIET_BEDS, STORY_OVERLAYS, WEATHER_BITS,
 };

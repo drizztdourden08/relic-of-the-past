@@ -7,13 +7,15 @@ import { MAZE_LOCATION, MAZE_START_MESSAGE, mazeOfSeed } from '../world/minigame
 import type { PlanHintLine } from './hint-messages.type';
 import { itemTextAt } from './item-text-at';
 import type { ReceiptTextSources } from './receipt-plan-messages.type';
+import { seenItemsOf } from './seen-item';
 
 const appendMazeLines = (
-  { seed, minigames, locations }: Placement, lines: ReceiptLine[], { voice = ENGLISH_VOICE, shownPlayerOf, foreignItemOf }: ReceiptTextSources,
+  placement: Placement, lines: ReceiptLine[], { voice = ENGLISH_VOICE, shownPlayerOf, foreignItemOf }: ReceiptTextSources,
 ): PlanHintLine[] => {
+  const { seed, minigames } = placement;
   const maze = minigames?.maze;
   if (maze === undefined) return [];
-  const item = itemTextAt(MAZE_LOCATION, { items: locations, voice, shownPlayerOf }, foreignItemOf);
+  const item = itemTextAt(MAZE_LOCATION, { items: seenItemsOf(placement, MAZE_LOCATION), voice, shownPlayerOf }, foreignItemOf);
   const seconds = String(mazeOfSeed(seed, maze).clockSteps - 1);
   lines.push(giverLineOf('mazeStart', { item, seconds }, voice));
   return [{ vanillaId: MAZE_START_MESSAGE, index: lines.length - 1 }];

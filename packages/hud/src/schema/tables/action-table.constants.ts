@@ -119,6 +119,15 @@ const ACTION_TABLE: HudActionTable = {
   fly: {
     label: { key: 'hud:schema.action.fly' }, note: { key: 'hud:schema.action.fly.note' }, fields: {},
   },
+  'file-line': {
+    label: { key: 'hud:schema.action.file-line' }, note: { key: 'hud:schema.action.file-line.note' },
+    fields: {
+      line: { type: 'value', group: 'buttons', required: true, min: 0, default: 0, label: { key: 'hud:schema.action.line' } },
+    },
+  },
+  letter: {
+    label: { key: 'hud:schema.action.letter' }, note: { key: 'hud:schema.action.letter.note' }, fields: {},
+  },
   save: {
     label: { key: 'hud:schema.action.save' },
     fields: { close: { type: 'flag', group: 'buttons', label: { key: 'hud:schema.action.save-close' } } },

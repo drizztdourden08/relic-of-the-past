@@ -3,7 +3,7 @@ import type { CheckSpot } from '@rotp/randomizer';
 import type { AtlasCheckRecord } from '@rotp/game-data/world-atlas';
 import type { PathHidden } from '@rotp/features';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
-import type { AtlasGraph, AtlasMoves, Possessions, RouteLock } from '@rotp/navigation';
+import type { AtlasGraph, AtlasMoves, HiddenWay, Possessions, RouteLock } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
 
 interface PathAsk {
@@ -45,6 +45,8 @@ interface PathLeg {
   cells: readonly PathSpot[];
   free: number;
   hiddenAt: number | null;
+  hiddenBy: HiddenWay | null;
+  isGoalHidden: boolean;
   workAt: number | null;
   hasWork: boolean;
   lock: RouteLock | null;
@@ -94,15 +96,17 @@ interface PathShown {
 }
 
 interface LegDrawing {
-  show: (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean) => void;
+  show: (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean) => boolean;
   leave: () => void;
   move: (feet: RibbonPoint, seconds: number) => boolean;
   shown: () => PathShown;
+  isShown: () => boolean;
 }
 
 interface PlaceWatch {
   look: (viewport: ViewportInfo) => boolean;
   wait: () => true;
+  isTurn: () => boolean;
   refuse: () => void;
   hasLeftRefusal: () => boolean;
   place: () => string;

@@ -2,6 +2,7 @@
 const FEATURES2_FLAGS = {
   flyingTilesMode: 1 << 13,
   jaTitleScreen: 1 << 19,
+  hostFileSelect: 1 << 21,
   jaFileSelectStyle: 1 << 23,
   widescreenPlayArea: 1 << 24,
   widescreenIdleEnemies: 1 << 25,
@@ -24,6 +25,6 @@ const JA_GRAPHICS_KEYS = ['jaTitleScreen', 'jaFileSelectStyle'] as const;
 
 const LANG_GRAPHICS_KEYS = ['langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits'] as const;
 
-const PLAIN_FEATURE_KEYS = ['titleOverride', 'flyingTilesMode', 'extendedLetters', 'mapMemory', 'languageScreens'] as const;
+const PLAIN_FEATURE_KEYS = ['titleOverride', 'hostFileSelect', 'flyingTilesMode', 'extendedLetters', 'mapMemory', 'languageScreens'] as const;
 
 export { BUG_FIX_WORD_FEATURES2, FEATURES2_FLAGS, JA_GRAPHICS_KEYS, LANG_GRAPHICS_KEYS, PLAIN_FEATURE_KEYS };

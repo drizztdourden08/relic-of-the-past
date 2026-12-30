@@ -4,6 +4,7 @@ export { entryAt } from './menu-pass';
 export { TILE, aspectOf, intrinsicSize } from './intrinsic-size';
 export {
   columnsForSpriteChar,
+  evenAdvance,
   fillWords,
   resolveTextContent,
   snapGameFontSize,

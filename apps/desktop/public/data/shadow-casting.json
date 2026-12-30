@@ -293,18 +293,28 @@
       "outline": null,
       "parts": [
         {
-          "id": "p0",
+          "id": "part-1",
           "x": 0,
           "y": 0,
           "width": 16,
           "height": 16,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 0,
-          "rise": 8,
+          "front": 2,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 8,
+              "height": 8,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
         }
       ],
       "lamps": []
@@ -649,13 +659,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 7,
-          "rise": 0,
+          "front": 2,
+          "rise": 2,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 22,
+              "cut": 8,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -689,15 +709,121 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 32,
-          "height": 32,
-          "shape": "round",
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
           "front": 2,
-          "rise": 16,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-2",
+          "x": 17,
+          "y": 0,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-3",
+          "x": 0,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-4",
+          "x": 17,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-5",
+          "x": 8,
+          "y": 8,
+          "width": 16,
+          "height": 16,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 4,
+          "rise": 4,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 8,
+              "height": 8,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
         }
       ]
     },
@@ -1115,13 +1241,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 13,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 6,
+              "y": 6,
+              "width": 20,
+              "height": 20,
+              "cut": 4,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -1646,13 +1782,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 13,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 6,
+              "y": 6,
+              "width": 20,
+              "height": 20,
+              "cut": 4,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -4354,18 +4500,18 @@
         "1sylodf",
         "1m19tau",
         "2das2h",
-        "1b0ucwp",
-        "2das2h",
-        "1b0ucwp",
-        "2das2h",
+        null,
+        null,
+        null,
+        null,
         "1b0ucwp",
         "oz5oic",
         "151n8tz",
         "eyjtey",
-        "1krmn1k",
-        "eyjtey",
-        "1krmn1k",
-        "eyjtey",
+        null,
+        null,
+        null,
+        null,
         "1krmn1k",
         "1lja8zs"
       ],
@@ -4853,7 +4999,24 @@
         "kr5fg7",
         "11lej6r"
       ],
-      "outline": null,
+      "outline": [
+        "07e0",
+        "0ff0",
+        "1ff8",
+        "1ff8",
+        "3ffc",
+        "3ffc",
+        "7ffe",
+        "7ffe",
+        "7ffe",
+        "7ffe",
+        "7ffe",
+        "3ffc",
+        "3ffc",
+        "1ff8",
+        "0ff0",
+        "0000"
+      ],
       "lamps": [],
       "parts": [
         {
@@ -5900,16 +6063,34 @@
         {
           "id": "part-1",
           "x": 0,
-          "y": 0,
+          "y": 8,
           "width": 48,
-          "height": 56,
-          "shape": "round",
+          "height": 48,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 18,
+          "front": 5,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 9,
+              "y": 7,
+              "width": 30,
+              "height": 24,
+              "cut": 9,
+              "rise": 5
+            },
+            {
+              "x": 17,
+              "y": 10,
+              "width": 13,
+              "height": 12,
+              "cut": 4,
+              "rise": 4
+            }
+          ]
         }
       ]
     },
@@ -8099,6 +8280,24 @@
         null
       ],
       "outline": [
+        "0007e000",
+        "03ffffc0",
+        "07ffffe0",
+        "0ffffff0",
+        "1ffffff8",
+        "3ffffffc",
+        "7ffffffe",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "7ffffffe",
+        "7ffffffe",
+        "7ffffffe",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
@@ -8107,30 +8306,12 @@
         "ffffffff",
         "ffffffff",
         "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff"
+        "7ffffffe",
+        "3ffffffc",
+        "13ffffc8",
+        "02ffff40",
+        "007ffe00",
+        "00318c00"
       ],
       "lamps": [],
       "parts": [
@@ -8140,13 +8321,31 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 4,
-          "rise": 14,
+          "front": 5,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 24,
+              "height": 16,
+              "cut": 7,
+              "rise": 4
+            },
+            {
+              "x": 10,
+              "y": 1,
+              "width": 12,
+              "height": 9,
+              "cut": 4,
+              "rise": 4
+            }
+          ]
         }
       ]
     },
@@ -12698,18 +12897,18 @@
         "1q4nwcb",
         "r3c93j",
         "c5wejv",
-        "1o7wsym",
-        "c5wejv",
-        "1hpsdqb",
-        "fuob1k",
+        null,
+        null,
+        null,
+        null,
         "1hpsdqb",
         "1su6bra",
         "afsbdr",
         "1a5jyn9",
-        "1yitx7x",
-        "1a5jyn9",
-        "hz13m9",
-        "1v0vuo9",
+        null,
+        null,
+        null,
+        null,
         "hz13m9",
         "1f0b1x0"
       ],
@@ -14987,13 +15186,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 7,
-          "rise": 0,
+          "front": 2,
+          "rise": 2,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 22,
+              "cut": 8,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -15060,15 +15269,121 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 32,
-          "height": 32,
-          "shape": "round",
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 3,
-          "rise": 13,
+          "front": 2,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-2",
+          "x": 17,
+          "y": 0,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-3",
+          "x": 0,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-4",
+          "x": 17,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-5",
+          "x": 8,
+          "y": 8,
+          "width": 16,
+          "height": 16,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 4,
+          "rise": 4,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 8,
+              "height": 8,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
         }
       ]
     },
@@ -15137,13 +15452,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 0,
+          "front": 3,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 24,
+              "cut": 5,
+              "rise": 3
+            }
+          ]
         }
       ]
     },
@@ -15742,16 +16067,34 @@
         {
           "id": "part-1",
           "x": 0,
-          "y": 0,
+          "y": 8,
           "width": 48,
-          "height": 56,
-          "shape": "round",
+          "height": 48,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 18,
+          "front": 5,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 9,
+              "y": 7,
+              "width": 30,
+              "height": 24,
+              "cut": 9,
+              "rise": 5
+            },
+            {
+              "x": 17,
+              "y": 10,
+              "width": 13,
+              "height": 12,
+              "cut": 4,
+              "rise": 4
+            }
+          ]
         }
       ]
     },
@@ -15779,6 +16122,14 @@
         "19lvd95"
       ],
       "outline": [
+        "0007e000",
+        "01ffff80",
+        "03ffffc0",
+        "07ffffe0",
+        "0ffffff0",
+        "1ffffff8",
+        "3ffffffc",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
@@ -15798,19 +16149,11 @@
         "ffffffff",
         "ffffffff",
         "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff"
+        "7ffffffe",
+        "3ffffffc",
+        "1ffffff8",
+        "0ffffff0",
+        "01ffff80"
       ],
       "lamps": [],
       "parts": [
@@ -15820,13 +16163,31 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
           "front": 5,
-          "rise": 14,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 24,
+              "height": 16,
+              "cut": 7,
+              "rise": 4
+            },
+            {
+              "x": 10,
+              "y": 1,
+              "width": 12,
+              "height": 9,
+              "cut": 4,
+              "rise": 4
+            }
+          ]
         }
       ]
     },
@@ -19564,24 +19925,24 @@
         "3yv2zk"
       ],
       "outline": [
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
+        "03c0",
+        "07e0",
+        "0ff0",
+        "0ff0",
+        "0ff0",
+        "0ff0",
+        "0ff0",
+        "0ff0",
+        "1ff8",
+        "1ff8",
+        "1ff8",
+        "1ff8",
+        "1ff8",
+        "1ff8",
+        "3ffc",
+        "3ffc",
+        "3ffc",
+        "3ffc",
         "ffff",
         "ffff",
         "ffff",
@@ -19645,6 +20006,7 @@
         "1izdv7i"
       ],
       "outline": [
+        "0180",
         "ffff",
         "ffff",
         "ffff",
@@ -19665,10 +20027,9 @@
         "ffff",
         "ffff",
         "ffff",
-        "ffff",
-        "ffff",
-        "ffff",
-        "ffff"
+        "f81f",
+        "700e",
+        "0000"
       ],
       "lamps": [],
       "parts": [
@@ -25523,13 +25884,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 0,
+          "front": 3,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 24,
+              "cut": 5,
+              "rise": 3
+            }
+          ]
         }
       ]
     },
@@ -29020,6 +29391,518 @@
           "lift": 0
         }
       ]
+    },
+    {
+      "id": "rail-20",
+      "name": "Bridge rail, stone",
+      "cols": 2,
+      "rows": 20,
+      "tiles": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 160,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 6,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "rail-22",
+      "name": "Bridge rail, round ends",
+      "cols": 2,
+      "rows": 22,
+      "tiles": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 176,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 6,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "gate-lintel",
+      "name": "Gate lintel",
+      "cols": 10,
+      "rows": 1,
+      "tiles": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 80,
+          "height": 6,
+          "shape": "flat",
+          "outline": "box",
+          "material": "solid",
+          "front": 0,
+          "rise": 6,
+          "flatTop": 0,
+          "lift": 0,
+          "gap": 22
+        }
+      ]
+    },
+    {
+      "id": "weathercock-base",
+      "name": "Weathercock base",
+      "cols": 4,
+      "rows": 5,
+      "tiles": [
+        null,
+        null,
+        null,
+        null,
+        "18rgb2u",
+        "16wv2nn",
+        "1k6eiub",
+        "1lqmdgg",
+        "bn11j5",
+        "4x3zsz",
+        "1rz6csz",
+        "v83dxp",
+        "qln1wy",
+        "sxj9g4",
+        "1jxe8v2",
+        "1c6mb1k",
+        "1ujbo1g",
+        "m1cgap",
+        "za08pl",
+        "jcfsdq"
+      ],
+      "outline": [
+        "00000000",
+        "00000000",
+        "00018000",
+        "0003c000",
+        "0007e000",
+        "0007e000",
+        "0007e000",
+        "0003c000",
+        "7ffffffe",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "67ffffe6",
+        "27766ee4"
+      ],
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 40,
+          "shape": "upright",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 0,
+          "rise": 22,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "grave-open",
+      "name": "Open grave",
+      "cols": 4,
+      "rows": 6,
+      "tiles": [
+        null,
+        "db5af2",
+        "18bse8s",
+        null,
+        "17y62ha",
+        "1pn93fi",
+        "1lvmw5o",
+        "1oy5wmc",
+        "1793qia",
+        "1ikkrni",
+        "eg3uzs",
+        "455z2o",
+        "1maudnp",
+        "1u0b5aj",
+        "1td74cb",
+        "1ixp0rp",
+        "1ax7ipv",
+        "1w0jmsg",
+        "3fg4zi",
+        "1u700vb",
+        "1899s1b",
+        "6k8r6r",
+        "qg0dyn",
+        "2oi8er"
+      ],
+      "outline": [
+        "00ffff00",
+        "00ffff00",
+        "03ffffc0",
+        "07ffffe0",
+        "0ffffff0",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "1ffffff8",
+        "7ffffffe",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff"
+      ],
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 48,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 5,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        },
+        {
+          "id": "part-2",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 30,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 9,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 5
+        }
+      ]
+    },
+    {
+      "id": "hollow-stump",
+      "name": "Hollow stump",
+      "cols": 8,
+      "rows": 7,
+      "tiles": [
+        null,
+        null,
+        "1j13jsd",
+        "1x822fn",
+        "19x9ic3",
+        "5o8mxd",
+        null,
+        null,
+        null,
+        "1pndatn",
+        "chfixk",
+        "rtzf2g",
+        "13osem",
+        "1sw5mee",
+        "1v2e1in",
+        null,
+        null,
+        "1xot3t8",
+        "1swtkn3",
+        "qfnkcl",
+        "qfnkcl",
+        "1cuqvwv",
+        "1801jf2",
+        null,
+        "1wmylju",
+        "2m3wwd",
+        "1yio9ll",
+        "qfnkcl",
+        "qfnkcl",
+        "216g71",
+        "1dqaqvl",
+        "gw4olk",
+        null,
+        "h2fh4g",
+        "enxgpy",
+        "xl5deo",
+        "10g04t6",
+        "w95cqk",
+        "1r5jan6",
+        null,
+        null,
+        "n1azm1",
+        "f4dcu6",
+        "1qucens",
+        "1sgrpfm",
+        "qyqkak",
+        "131diet",
+        null,
+        null,
+        null,
+        null,
+        "wy5awc",
+        "1n0jmzi",
+        null,
+        null,
+        null
+      ],
+      "outline": [
+        "00000003c0000000",
+        "00000007e0000000",
+        "00001e0ff0780000",
+        "00003f1ff8fc0000",
+        "00007ffffffe0000",
+        "00007ffffffe0000",
+        "00007ffffffe0000",
+        "00007ffffffe0000",
+        "0000ffffffff0000",
+        "007ffffffffffe00",
+        "00ffffffffffff00",
+        "00ffffffffffff00",
+        "00ffffffffffff00",
+        "00ffffffffffff00",
+        "007ffffffffffe00",
+        "003ffffffffffc00",
+        "003ffffffffffc00",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "003ffffffffffc00",
+        "003ffffffffffc00",
+        "037ffffffffffec0",
+        "01ffffffffffff80",
+        "03ffffffffffffc0",
+        "07ffffffffffffe0",
+        "0ffffffffffffff0",
+        "1ffffffffffffff8",
+        "1ffffffffffffff8",
+        "0ffffffffffffff0",
+        "07ffffffffffffe0",
+        "03ffffffffffffc0",
+        "003ffffffffffc00",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "001ffffffffff800",
+        "003ffffffffffc00",
+        "007ffffffffffe00",
+        "00ffffffffffff00",
+        "00ffffffffffff00",
+        "00fff8ffff1fff00",
+        "00ffe0ffff07ff00",
+        "00ff807ffe01ff00",
+        "007f003ffc00fe00",
+        "0000003ffc000000",
+        "0000001ff8000000",
+        "0000001ff8000000",
+        "0000001ff8000000",
+        "0000000ff0000000",
+        "0000000ff0000000",
+        "00000007e0000000",
+        "00000003c0000000"
+      ],
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 56,
+          "shape": "block",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 8,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
     }
   ],
   "moods": [
@@ -29638,6 +30521,34 @@
       "castsShadows": false
     },
     {
+      "id": "folk-lamp",
+      "name": "Lamp somebody carries",
+      "color": "#ffb060",
+      "strength": 1.3,
+      "reach": 82,
+      "height": 14,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1
+      },
+      "lean": 0.3,
+      "castsShadows": true
+    },
+    {
+      "id": "magic-body",
+      "name": "Magic creature",
+      "color": "#c9a8ff",
+      "strength": 0.9,
+      "reach": 66,
+      "height": 14,
+      "flicker": {
+        "amount": 0.12,
+        "speed": 0.8
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
       "id": "bubble",
       "name": "Bubble",
       "color": "#ffc6d0",
@@ -30192,6 +31103,27 @@
       ],
       "isFinished": true,
       "placed": [
+        {
+          "id": "rail-448-736",
+          "object": "rail-20",
+          "x": 448,
+          "y": 736,
+          "isMirrored": false
+        },
+        {
+          "id": "rail-560-736",
+          "object": "rail-20",
+          "x": 560,
+          "y": 736,
+          "isMirrored": false
+        },
+        {
+          "id": "lintel-472-656",
+          "object": "gate-lintel",
+          "x": 472,
+          "y": 656,
+          "isMirrored": false
+        },
         {
           "id": "hedge-680-448",
           "object": "object-23",
@@ -31576,7 +32508,22 @@
         }
       ],
       "isFinished": true,
-      "placed": [],
+      "placed": [
+        {
+          "id": "rail-224-192",
+          "object": "rail-22",
+          "x": 224,
+          "y": 192,
+          "isMirrored": false
+        },
+        {
+          "id": "rail-320-192",
+          "object": "rail-22",
+          "x": 320,
+          "y": 192,
+          "isMirrored": false
+        }
+      ],
       "ignored": [],
       "lamps": [],
       "levels": []
@@ -34544,133 +35491,6 @@
         }
       },
       {
-        "id": "guard-lamp",
-        "target": "target-blue-soldier",
-        "cast": "sprite",
-        "types": [
-          65,
-          66,
-          67,
-          70,
-          72
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 3,
-            "to": 4
-          },
-          {
-            "field": "c",
-            "from": 0,
-            "to": 0
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 15,
-          "up": 0,
-          "isSplit": false
-        },
-        "kind": "guard-lamp",
-        "own": {
-          "color": null,
-          "reach": null
-        },
-        "share": 1,
-        "isItself": false,
-        "way": "looking",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": {
-          "effect": "soft",
-          "color": "#ffc67a",
-          "strength": 0.5,
-          "spread": 3
-        }
-      },
-      {
-        "id": "fierce-guard-lamp",
-        "target": "target-red-spear-soldier",
-        "cast": "sprite",
-        "types": [
-          68,
-          69
-        ],
-        "states": [
-          {
-            "field": "g",
-            "from": 16,
-            "to": 16
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 15,
-          "up": 0,
-          "isSplit": false
-        },
-        "kind": "guard-lamp",
-        "own": {
-          "color": null,
-          "reach": null
-        },
-        "share": 1,
-        "isItself": false,
-        "way": "looking",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": {
-          "effect": "soft",
-          "color": "#ffc67a",
-          "strength": 0.5,
-          "spread": 3
-        }
-      },
-      {
-        "id": "chain-guard-lamp",
-        "target": "target-ball-and-chain-trooper",
-        "cast": "sprite",
-        "types": [
-          106
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 1,
-            "to": 255
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 12,
-          "up": 0,
-          "isSplit": false
-        },
-        "kind": "guard-lamp",
-        "own": {
-          "color": null,
-          "reach": null
-        },
-        "share": 0.8,
-        "isItself": false,
-        "way": "looking",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": {
-          "effect": "soft",
-          "color": "#ffc67a",
-          "strength": 0.4,
-          "spread": 3
-        }
-      },
-      {
         "id": "enemy-bomb",
         "target": "target-enemy-bomb",
         "cast": "sprite",
@@ -35299,6 +36119,1092 @@
         }
       },
       {
+        "id": "blue-guard-lamp",
+        "target": "target-blue-soldier",
+        "cast": "sprite",
+        "types": [
+          65
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f8d4a4",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "green-guard-lamp",
+        "target": "target-green-soldier",
+        "cast": "sprite",
+        "types": [
+          66
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f4cc80",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "red-guard-lamp",
+        "target": "target-red-spear-soldier",
+        "cast": "sprite",
+        "types": [
+          67,
+          72
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#ff9e62",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "archer-lamp",
+        "target": "target-blue-archer",
+        "cast": "sprite",
+        "types": [
+          70
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f8d4a4",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "hog-lamp",
+        "target": "target-assault-soldier",
+        "cast": "sprite",
+        "types": [
+          68,
+          69
+        ],
+        "states": [],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "g",
+            "from": 16,
+            "to": 16
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#ff9560",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "trooper-lamp",
+        "target": "target-ball-and-chain-trooper",
+        "cast": "sprite",
+        "types": [
+          106
+        ],
+        "states": [],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 12,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#ffbe5c",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "recruit-lamp",
+        "target": "target-recruit",
+        "cast": "sprite",
+        "types": [
+          75
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f4cc80",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "bush-guard-lamp",
+        "target": "target-bush-archer",
+        "cast": "sprite",
+        "types": [
+          71,
+          73
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e6cc7c",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "bomb-guard-lamp",
+        "target": "target-bomb-soldier",
+        "cast": "sprite",
+        "types": [
+          74
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ff9a5e",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "geldman-lamp",
+        "target": "target-geldman",
+        "cast": "sprite",
+        "types": [
+          76
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e6c17c",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "zazak-lamp-blue",
+        "target": "target-blue-zazak",
+        "cast": "sprite",
+        "types": [
+          165
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e8685a",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "zazak-lamp-red",
+        "target": "target-red-zazak",
+        "cast": "sprite",
+        "types": [
+          166
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ea5c48",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "stalfos-lamp",
+        "target": "target-stalfos",
+        "cast": "sprite",
+        "types": [
+          167
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e0e2ea",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "yellow-stalfos-lamp",
+        "target": "target-yellow-stalfos",
+        "cast": "sprite",
+        "types": [
+          133
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ece0b6",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "stalfos-knight-lamp",
+        "target": "target-stalfos-knight",
+        "cast": "sprite",
+        "types": [
+          145
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#dfe4f0",
+          "reach": null
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "gibdo-lamp",
+        "target": "target-gibdo",
+        "cast": "sprite",
+        "types": [
+          139
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#c0d488",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "green-eyegore-lamp",
+        "target": "target-green-eyegore",
+        "cast": "sprite",
+        "types": [
+          131
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e8cd78",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "red-eyegore-lamp",
+        "target": "target-red-eyegore",
+        "cast": "sprite",
+        "types": [
+          132
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#f2905e",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "lynel-lamp",
+        "target": "target-lynel",
+        "cast": "sprite",
+        "types": [
+          208
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ff8250",
+          "reach": null
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "hinox-lamp",
+        "target": "target-hinox",
+        "cast": "sprite",
+        "types": [
+          17
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ff9a66",
+          "reach": null
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "moblin-lamp",
+        "target": "target-moblin",
+        "cast": "sprite",
+        "types": [
+          18
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#f5a062",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "zora-lamp",
+        "target": "target-zora",
+        "cast": "sprite",
+        "types": [
+          86
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#98d2be",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "thief-lamp",
+        "target": "target-thief",
+        "cast": "sprite",
+        "types": [
+          196
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e2a45c",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "wizzrobe-body",
+        "target": "target-wizzrobe",
+        "cast": "sprite",
+        "types": [
+          155
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 3
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#c9a8ff",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#c9a8ff",
+          "strength": 0.3,
+          "spread": 3
+        }
+      },
+      {
+        "id": "wizzrobe-casting",
+        "target": "target-wizzrobe",
+        "cast": "sprite",
+        "types": [
+          155
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "field": "behavior",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 8,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#d6b8ff",
+          "reach": 92
+        },
+        "share": 0.9,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#e2ccff",
+          "strength": 0.6,
+          "spread": 3
+        }
+      },
+      {
+        "id": "poe-body",
+        "target": "target-poe",
+        "cast": "sprite",
+        "types": [
+          25
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#a9cdf5",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#a9cdf5",
+          "strength": 0.3,
+          "spread": 3
+        }
+      },
+      {
+        "id": "gibo-body",
+        "target": "target-gibo",
+        "cast": "sprite",
+        "types": [
+          195
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 2,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#ff9ab0",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "stalfos-head-body",
+        "target": "target-stalfos-head",
+        "cast": "sprite",
+        "types": [
+          2
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 2,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#c4dcff",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "green-stalfos-body",
+        "target": "target-green-stalfos",
+        "cast": "sprite",
+        "types": [
+          124
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 2,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#a8ecc8",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "agahnim-body",
+        "target": "target-agahnim",
+        "cast": "sprite",
+        "types": [
+          122
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 6,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#9ab4ff",
+          "reach": 84
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#9ab4ff",
+          "strength": 0.3,
+          "spread": 3
+        }
+      },
+      {
+        "id": "kholdstare-core",
+        "target": "target-kholdstare",
+        "cast": "sprite",
+        "types": [
+          162
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#bfe6ff",
+          "reach": 88
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
         "id": "wall-spark",
         "target": "target-spark",
         "cast": "sprite",
@@ -35317,17 +37223,17 @@
         },
         "kind": "fire-small",
         "own": {
-          "color": null,
-          "reach": null
+          "color": "#f4d3dc",
+          "reach": 64
         },
-        "share": 1,
+        "share": 1.4,
         "isItself": true,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
         "glow": {
           "effect": "spark",
-          "color": "#ffb04a",
+          "color": "#efc9ff",
           "strength": 0.7,
           "spread": 8
         }
@@ -35449,8 +37355,7 @@
         "target": "target-fireball",
         "cast": "sprite",
         "types": [
-          85,
-          86
+          85
         ],
         "states": [],
         "spot": {

@@ -24,7 +24,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
+  'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
   'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
@@ -44,7 +44,7 @@ const hookSrcs = [
   'state_queries_pose', 'zspr', 'other_players', 'other_players_pose', 'other_players_block', 'other_players_sheets', 'other_players_palette', 'other_players_line', 'hero_pose', 'shared_progress', 'shared_progress_values', 'shared_progress_room', 'shared_progress_draw', 'shared_progress_area', 'shared_progress_pickups',
   'item_power', 'swordless_paths', 'story_events', 'story_probes', 'story_barrier', 'story_status', 'events/event_ledger', 'events/event_watch', 'events/event_receipts', 'retro_bow', 'retro_drops', 'retro_shelf', 'retro_quiver_icon', 'archery_host',
   'dark_room_lights', 'file_name_prefill', 'language_screens', 'language_screens_assets', 'language_screens_hud_tiles', 'language_screens_hud_extra', 'language_screens_font', 'language_screens_latin', 'language_screens_copy',
-  'language_ja_mode', 'language_ja_naming', 'name_grid_input', 'name_grid_latin', 'language_ja_file_draw', 'language_ja_player_name', 'select_layout', 'ja_graphics', 'ja_graphics_title', 'select_us_ja_labels', 'select_us_ja_stripes', 'select_us_ja_frame', 'select_us_ja_name_grid', 'select_us_ja_name_header', 'select_us_ja_naming', 'select_screen_gfx',
+  'language_ja_mode', 'language_ja_naming', 'name_grid_input', 'name_grid_latin', 'file_select_host', 'file_select_pictures', 'ja_layout_words', 'language_ja_file_draw', 'language_ja_player_name', 'select_layout', 'ja_graphics', 'ja_graphics_title', 'select_us_ja_labels', 'select_us_ja_stripes', 'select_us_ja_frame', 'select_us_ja_name_grid', 'select_us_ja_name_header', 'select_us_ja_naming', 'select_screen_gfx',
   'host_gates', 'hud_override', 'dialog_pacing', 'dialog_mirror', 'dialog_measure', 'dialog_presence', 'dialog_suppress', 'dialog_show_native', 'dialog_hook_state', 'dialog_glyphs', 'dialog_highlight', 'dialog_highlight_draw', 'dialog_extra_glyphs', 'dialog_letter_bank', 'dialog_wide_glyphs', 'running_man', 'music_hooks', 'sound_hooks',
   'view_gates', 'attract_view', 'spotlight_growth', 'attract_sprites', 'iris_wide', 'hide_space_beyond_walls', 'fixed_picture_edges',
   'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry', 'mirror_wave_view', 'world_range_rows', 'entrance_fade_view', 'world_map_view', 'south_rows', 'scroll_both_areas',
@@ -56,12 +56,12 @@ const hookSrcs = [
   'cut_quarter_magic', 'cut_text_load', 'cut_wanted_sign', 'cut_hylian_glyphs', 'cut_skull_statue',
   'cheat_lighting', 'cheat_wallet', 'cheat_unblock', 'cheat_check_mark', 'cheat_inventory', 'gift_keep_tier', 'cheat_capacity', 'dev_frame_dump',
   'dev_teleport_state', 'dev_teleport_position', 'dev_teleport_place', 'dev_teleport_overworld',
-  'dev_teleport_room', 'dev_teleport_front', 'dev_memory', 'dev_walk_cell', 'dev_walk_sim', 'dev_walk_pass', 'dev_walk_field', 'dev_walk_grid', 'path_view', 'dev_room_secrets', 'dev_hit_damage',
+  'dev_teleport_room', 'dev_teleport_front', 'dev_memory', 'dev_walk_cell', 'dev_walk_sim', 'dev_walk_pass', 'dev_walk_field', 'dev_walk_grid', 'path_view', 'path_secret', 'dev_room_secrets', 'dev_hit_damage',
   'title_override', 'title_mirror', 'title_skip', 'title_ja',
   'host_menu', 'host_menu_gear', 'host_map',
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
-  'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
+  'gba_teleport_arrival', 'gba_room_rescue', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
   'gba_baked_layers', 'gba_fixture_palettes', 'gba_water_blend', 'gba_water_scroll', 'gba_open_sides',
   'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_dark_mask_room', 'gba_room_objects', 'gba_vertical_door', 'gba_room_fade',
   'gba_boss', 'gba_boss_music', 'gba_boss_helmasaur', 'gba_boss_helmasaur_eye', 'gba_boss_mothula', 'gba_boss_mothula_circle', 'gba_boss_mothula_bees', 'gba_boss_mothula_draw',
@@ -76,7 +76,7 @@ const hookSrcs = [
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own', 'gba_staff_roll',
-  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'light_scene_plain', 'light_unpaint', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
+  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'light_scene_plain', 'light_unpaint', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
 ].map((f) => h(`${f}.c`));
 
 const emMain = [

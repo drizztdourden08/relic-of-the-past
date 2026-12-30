@@ -23,7 +23,7 @@ uniform uint u_cast;
 uniform float u_share;
 uniform float u_isLamp;
 uniform float u_isWhole;
-uniform float u_isUnder;
+uniform float u_neverOn;
 uniform float u_base;
 uniform float u_lift;
 uniform vec3 u_lamp;
@@ -46,6 +46,8 @@ float feetAt(vec2 at) {
   return best * (1.0 - smoothstep(0.5, 3.0, u_lift));
 }
 
+int layerAt(vec2 at) { return int(texelFetch(u_mask, clamp(ivec2(at), ivec2(0), textureSize(u_mask, 0) - 1), 0).r); }
+
 vec3 bodyColor() {
   vec3 sum = vec3(0.0);
   float count = 0.001;
@@ -66,7 +68,7 @@ void main() {
   if (distance(area, land) > 0.6 && !isPast(v_at)) discard;
   vec3 at = standsAt(land, texelFetch(u_surface, ivec2(land), 0)) + vec3(area - land, 0.0);
   float step = at.z - u_foot.z;
-  if (u_isUnder > 0.5 && step > 6.0) discard;
+  if (((int(u_neverOn) >> layerAt(v_at)) & 1) == 1) discard;
   float shade = bodyShadow(at, sign(step) * max(0.0, abs(step) - 7.0));
   if (u_isTint > 0.5) {
     if (shade < 0.06) discard;

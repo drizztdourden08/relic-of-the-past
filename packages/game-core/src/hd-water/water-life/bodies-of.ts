@@ -16,7 +16,7 @@ const isLying = ({ kind, id, left, right }: CoreCast): boolean =>
 const isWetAround = (places: LifeFrame['places'], x: number, y: number): boolean =>
   AROUND.some(([across, down]) => depthAt(places, x + across, y + down) !== 'dry');
 
-const bodiesOf = ({ casts, places, left, top }: LifeFrame, blue: ReadonlySet<number>): Body[] => casts.flatMap((cast, at) => {
+const bodiesOf = ({ casts, places, shown, left, top }: LifeFrame, blue: ReadonlySet<number>): Body[] => casts.flatMap((cast, at) => {
   const { kind, id, slot, height, right } = cast;
   if (!STANDING_KINDS.has(kind) || right < cast.left) return [];
   const x = (cast.left + right + 1) / 2, foot = footOf(cast);
@@ -26,7 +26,7 @@ const bodiesOf = ({ casts, places, left, top }: LifeFrame, blue: ReadonlySet<num
     number: at + 1, key: `${kind}:${slot}:${id}`, cast, x, foot, halfWidth: (right - cast.left + 1) / 2, depth,
     isBlue, isWhirl: !isSplash && isTurning(cast, isBlue) && isWetAround(places, x + left, foot + top),
     isFlat: isSplash || isLying(cast), isSplash,
-    isAtWater: depth !== 'dry' && height <= LOW_PX, sunk: height <= LOW_PX ? sunkOf(cast, depth) : 0,
+    isAtWater: depth !== 'dry' && height <= LOW_PX, sunk: shown.hasWake && height <= LOW_PX ? sunkOf(cast, depth) : 0,
   }];
 });
 

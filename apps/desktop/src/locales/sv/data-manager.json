@@ -246,7 +246,7 @@
   "settings-sections.label.hud-style": "HUD-stil",
   "settings-sections.label.input-while-unfocused": "Handkontroll utan fokus",
   "settings-sections.label.item-sheen": "Föremålsglans",
-  "settings-sections.label.ja-file-select-style": "Japansk filvalsstil",
+  "settings-sections.label.file-select-look": "Filval",
   "settings-sections.label.linear-filtering": "Linjär filtrering",
   "settings-sections.label.link-sprite": "Links sprite",
   "settings-sections.label.sprite-replacement": "Sprite-paket",

@@ -101,8 +101,10 @@ export { compressStrings } from './text/dialogue-encoder/compress-strings';
 export { extractScreens } from './screens/extract-screens';
 export { extractJapaneseScreens } from './screens/japanese/extract-japanese-screens';
 export { jaScreenAddressesOf, kScreenAddresses, US_SCREEN_ADDRESSES } from './screens/addresses';
-export { compileJapaneseGraphics, decodeJapaneseGraphicsPack, encodeJapaneseGraphicsPack, hasJapaneseFont } from './japanese-graphics';
-export type { JapaneseGraphicEntry } from './japanese-graphics';
+export {
+  compileJapaneseGraphics, decodeJapaneseGraphicsPack, encodeJapaneseGraphicsPack, hasJapaneseFont, isLayoutEntry, japaneseLayoutOfPack,
+} from './japanese-graphics';
+export type { JapaneseGraphicEntry, JapaneseLayoutSource } from './japanese-graphics';
 export { readSheetPointer } from './screens/read-sheet-pointers';
 export { PAUSE_TABLES, SELECT_FILE_TABLES } from './screens/screens.constants';
 export { HUD_TILE_BYTES, PORT_EXTRA_FIRST_TILE, PORT_EXTRA_TILE_COUNT } from './screens/hud-extra-tiles/hud-extra-tiles.constants';

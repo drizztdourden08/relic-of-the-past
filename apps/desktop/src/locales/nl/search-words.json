@@ -136,7 +136,7 @@
   "setting.titleSword": "zwaard, Meesterzwaard, gehard, gouden, titelscherm, intro, beginscherm, Sword, title sword fighter master tempered golden progress",
   "setting.titleFollowsProgress": "voortgang, save, zwaard, Donkere Wereld, titelscherm, intro, beginscherm, Follows Progress, title progress save sword tier dark world",
   "setting.langMenuScreens": "bestandskeuze, spelkeuze, naam invoeren, kopiëren, wissen, menu, taal, vertaling, vertaald, File Select Screens, language file select name entry copy erase menu screens translation graphics",
-  "setting.jaFileSelectStyle": "Japans, bestandskeuze, cartridge, intro, stijl, taal, vertaling, vertaald, Japanese file select style, japanese cartridge graphics intro hud copyright file select style",
+  "setting.fileSelectLook": "bestandskeuze, opslag, kopiëren, wissen, naam, uiterlijk, Japans, file select look",
   "setting.langPauseWords": "woorden, tekst, taal, vertaling, vertaald, pauze, pauzemenu, inventaris, HUD and Pause Words, language pause menu words text translation graphics",
   "setting.langMapLabels": "kaart, verdieping, opschriften, labels, taal, vertaling, vertaald, dungeon, kerker, Map Labels, language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "aftiteling, einde, credits, taal, vertaling, vertaald, Ending and Credits, language ending credits captions translation graphics",

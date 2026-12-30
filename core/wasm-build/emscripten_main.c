@@ -161,7 +161,7 @@ static void MainFrameCallback(void) {
   // More than one step happens when the display refreshes slower than the game runs, or while
   // turbo is held; the intermediate states are simulated but never drawn, which keeps the owed
   // speed without rendering frames nobody sees.
-  int inputs = g_input1_state;
+  int inputs = FileSelectHost_Input(g_input1_state);
   Replay_NoteTick(inputs, steps);
   for (int i = 0; i < steps; i++) {
     ZeldaRunFrame(inputs);

@@ -5,7 +5,7 @@ import type { FrameLight } from '../renderer';
 import { flickerOf } from './flicker-of';
 import { LIGHT_SOURCES } from './light-sources';
 import { lightWeight } from './light-weight';
-import { LIGHT_FADE_MS, LONGEST_MIX_STEP_MS, MOVING_LIMIT } from './moving-lights.constants';
+import { LIGHT_FADE_MS, LONGEST_MIX_STEP_MS, MOVING_LIMIT, STAY_SHARE } from './moving-lights.constants';
 import type { KeptLight, LightMixer, LightSourceFrame, MovingLight } from './moving-lights.type';
 
 const frameLight = ({ light, fade }: KeptLight, kind: LightKind, time: number): FrameLight => ({
@@ -21,7 +21,7 @@ const createLightMixer = (makers = LIGHT_SOURCES): LightMixer => {
 
   const strongest = (found: readonly MovingLight[], kinds: ReadonlyMap<string, LightKind>, { core }: LightSourceFrame): Set<string> => {
     const weighed = found.flatMap((light) => {
-      const kind = kinds.get(light.kind), weight = kind ? lightWeight(light, kind, core.mask) : 0;
+      const kind = kinds.get(light.kind), weight = kind ? lightWeight(light, kind, core.mask) * (kept.has(light.id) ? STAY_SHARE : 1) : 0;
       return weight > 0 ? [{ id: light.id, weight }] : [];
     });
     return new Set(weighed.sort((one, other) => other.weight - one.weight).slice(0, MOVING_LIMIT).map(({ id }) => id));

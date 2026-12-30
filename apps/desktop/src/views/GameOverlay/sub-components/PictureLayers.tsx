@@ -6,6 +6,7 @@ import { useTitleSettingsStore } from '@app/stores/title-settings-store';
 import { TitleView } from '@app/title';
 import { DeliveryQueueIndicator } from '../../DeliveryQueueIndicator';
 import { DialogView } from '../../DialogView';
+import { FileSelectView } from '../../FileSelectView';
 import { GoalCountPicture } from '../../HudLayoutView';
 import { LocationNotification } from '../../LocationNotification';
 import { useHudRenderable } from '../behavior/useHudRenderable';
@@ -30,6 +31,7 @@ const PictureLayers = ({ width, height, profileId, mainHud, children }: PictureL
       {hud.showMainSlot && hud.enhancedRenderable && <QuickMenuLayer />}
       {reimaginedTitle && hud.gameMode === 'title' && <TitleView profileId={profileId} />}
       {enhancedDialogBox && <DialogView />}
+      <FileSelectView />
       <LocationNotification height={height} />
       <DeliveryQueueIndicator />
     </ValueBox>

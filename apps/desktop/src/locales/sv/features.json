@@ -117,6 +117,8 @@
   "feature.languageScreens.message": "Varje skärm visar språkets egen text, inte bara dialogen.",
   "feature.jaFileSelectStyle.label": "Japansk filvalsstil",
   "feature.jaFileSelectStyle.message": "Filvalet använder den japanska layouten.",
+  "feature.hostFileSelect.label": "Ritat filval",
+  "feature.hostFileSelect.message": "Filvalet ritas i det utseende du valt.",
   "feature.jaTitleScreen.label": "Japansk titelskärm",
   "feature.jaTitleScreen.message": "Originaltiteln använder den japanska sekvensen.",
   "feature.prefillFileName.label": "Förifyll filnamn",

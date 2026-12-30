@@ -136,7 +136,7 @@
   "setting.titleSword": "épée, Épée de Légende, Master Sword, trempée, dorée, écran-titre, intro, introduction, Sword, title sword fighter master tempered golden progress",
   "setting.titleFollowsProgress": "progression, sauvegarde, épée, Monde des Ténèbres, écran-titre, intro, introduction, Follows Progress, title progress save sword tier dark world",
   "setting.langMenuScreens": "choix de fichier, choix de partie, saisie du nom, copier, effacer, menu, langue, traduction, traduit, File Select Screens, language file select name entry copy erase menu screens translation graphics",
-  "setting.jaFileSelectStyle": "japonais, choix de fichier, cartouche, intro, style, langue, traduction, traduit, Japanese file select style, japanese cartridge graphics intro hud copyright file select style",
+  "setting.fileSelectLook": "choix du fichier, sauvegarde, copier, effacer, nom, style, japonais, file select look",
   "setting.langPauseWords": "mots, texte, langue, traduction, traduit, pause, menu de pause, inventaire, HUD and Pause Words, language pause menu words text translation graphics",
   "setting.langMapLabels": "carte, étage, niveau, étiquettes, langue, traduction, traduit, donjon, Map Labels, language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "générique, fin, crédits, langue, traduction, traduit, Ending and Credits, language ending credits captions translation graphics",

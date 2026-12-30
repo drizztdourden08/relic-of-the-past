@@ -10,6 +10,7 @@ import { readStripeTable } from '../screens/read-stripe-table';
 import { PAUSE_TABLES } from '../screens/screens.constants';
 import { JA_COPYRIGHT_SHEET, JA_COPYRIGHT_TILES } from '../screens/japanese/japanese-screens.constants';
 import { japaneseFontEntries } from './japanese-font-entries';
+import { japaneseLayoutEntries } from './japanese-layout-entries';
 import {
   JA_GFX_BG_BASE, JA_GFX_COPYRIGHT_OAM_ID, JA_GFX_CUT_BG_SHEETS, JA_GFX_CUT_SPR_SHEETS, JA_GFX_HUD_SPR_SHEETS, JA_GFX_HUD_TEXT_BASE, JA_GFX_INTRO_BG_SHEETS, JA_GFX_INTRO_TILEMAP_ID, JA_GFX_OAM_ENTRY_BYTES,
   JA_GFX_PATCH_BASE,
@@ -68,6 +69,7 @@ const compileJapaneseGraphics = (rom: RomData): JapaneseGraphicEntry[] => {
     titleParams(rom, table),
     titlePalettes(rom, table),
     ...japaneseFontEntries(rom),
+    ...japaneseLayoutEntries(rom, table),
   ];
 };
 

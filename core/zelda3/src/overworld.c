@@ -13,6 +13,7 @@
 #include "snes/snes_regs.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "companions.h"
 
 const uint16 kOverworld_OffsetBaseX[64] = {
   0,     0, 0x400, 0x600, 0x600, 0xa00, 0xa00, 0xe00,
@@ -3291,7 +3292,7 @@ after:
     return;
 
   uint8 entrance = GameHook_EntranceBehind(lx);
-  if (!follower_dropped && (link_pose_for_item == 1 || !CanEnterWithTagalong(entrance - 1))) {
+  if (!follower_dropped && (link_pose_for_item == 1 || !GameHook_CompanyLetsIn(CanEnterWithTagalong(entrance - 1)))) {
     if (!big_key_door_message_triggered) {
       big_key_door_message_triggered = 1;
       dialogue_message_index = 5;

@@ -117,6 +117,8 @@
   "feature.languageScreens.message": "Every screen shows the language's own text, not only the dialog.",
   "feature.jaFileSelectStyle.label": "Japanese file select style",
   "feature.jaFileSelectStyle.message": "The file select uses the Japanese layout.",
+  "feature.hostFileSelect.label": "Drawn file select",
+  "feature.hostFileSelect.message": "The file select is drawn in the look you chose.",
   "feature.jaTitleScreen.label": "Japanese title screen",
   "feature.jaTitleScreen.message": "The original title uses the Japanese sequence.",
   "feature.prefillFileName.label": "Prefill file name",

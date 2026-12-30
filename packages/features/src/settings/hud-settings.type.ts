@@ -22,6 +22,8 @@ interface MinimapSettings {
 
 interface WorldMapPin { side: 'light' | 'dark'; x: number; y: number }
 
+type FileSelectLook = 'match' | 'enhanced' | 'majora' | 'modern' | 'relic' | 'original' | 'original-ja';
+
 interface HudSettings extends MinimapSettings {
   hudMenuOrder: HudMenuOrder;
   hudMode: 'original' | 'enhanced';
@@ -42,6 +44,7 @@ interface HudSettings extends MinimapSettings {
   worldMapClouds: boolean;
   worldMapPins: WorldMapPin[];
   mapMemory: boolean;
+  fileSelectLook: FileSelectLook;
   titleScreen: 'original' | 'reimagined';
   originalTitle: 'us' | 'ja';
   titleMotion: 'still' | 'drifting';
@@ -53,4 +56,4 @@ interface HudSettings extends MinimapSettings {
   langEndingCredits: boolean;
 }
 
-export type { HudSettings, MinimapSettings, MinimapSign, WorldMapPin };
+export type { FileSelectLook, HudSettings, MinimapSettings, MinimapSign, WorldMapPin };

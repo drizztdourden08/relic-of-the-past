@@ -12,6 +12,7 @@
 #include "../game_hooks_internal.h"
 #include "event_areas.h"
 #include "../run_clock.h"
+#include "session_marks.h"
 
 #define AGAHNIM_ALTAR_ROOM 0x30
 #define ALTAR_SCENE_DONE_BIT 0x4000
@@ -42,8 +43,8 @@
 #define SHELF_PUSHED_START 4
 #define MAP_ICONS_SAHASRAHLA 3
 
-static uint16 s_prev_area = 0xFFFF;
-static uint8 s_prev_indoors = 0xFF;
+static SESSION_MARK uint16 s_prev_area = 0xFFFF;
+static SESSION_MARK uint8 s_prev_indoors = 0xFF;
 
 // The recorders run for the ledger, and for the run clock when the ledger is off: they only
 // call GameHook_RecordEvent, which writes a save byte under the ledger's gate alone.

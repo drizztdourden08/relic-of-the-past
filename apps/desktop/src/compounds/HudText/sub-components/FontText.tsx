@@ -2,6 +2,7 @@
 import { snapGameFontSize } from '@rotp/hud';
 import { HudBox } from '../../../primitives/HudBox';
 import { DEFAULT_GAME_STROKE, FONT_VARS, LINE_CSS } from '../HudText.constants';
+import { Letters } from './Letters';
 import type { FontTextProps } from '../HudText.type';
 import { textColor } from '../behavior/text-color';
 import { strokeCss } from '../behavior/stroke-css';
@@ -29,7 +30,7 @@ const FontText = (props: FontTextProps) => {
         ...(spec.underline ? underlineCss(spec.underline, scope, { scale, isWrapped: breaks !== undefined }) : {}),
       }}
     >
-      {text}
+      <Letters text={text} even={spec.even} />
     </HudBox>
   );
 };

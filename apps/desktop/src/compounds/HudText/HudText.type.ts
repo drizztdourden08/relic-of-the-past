@@ -18,6 +18,8 @@ interface SpriteGlyphsProps {
   spritesBase: string;
 }
 
+interface LettersProps { text: string; even?: boolean }
+
 interface FontTextProps {
   text: string;
   spec: HudTextSpec;
@@ -41,6 +43,4 @@ interface WrappedTextProps extends Omit<HudTextProps, 'room' | 'words'> {
 
 interface UnderlineRoom { scale: number; isWrapped: boolean }
 
-export type {
-  FontTextProps, HudTextProps, SpriteGlyphsProps, SpriteLinesProps, UnderlineRoom, WrappedTextProps,
-};
+export type { FontTextProps, HudTextProps, LettersProps, SpriteGlyphsProps, SpriteLinesProps, UnderlineRoom, WrappedTextProps };

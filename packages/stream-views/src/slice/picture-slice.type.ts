@@ -23,6 +23,13 @@ interface StreamTitle {
   palette: number[] | null;
 }
 
-interface ViewportSlice { info: ViewportInfo | null; title: StreamTitle | null }
+interface StreamFiles {
+  look: string;
+  open: boolean;
+  view: object | null;
+  art: Record<string, string>;
+}
 
-export type { PictureAlign, PictureSlice, StreamTitle, ViewportSlice };
+interface ViewportSlice { info: ViewportInfo | null; title: StreamTitle | null; files: StreamFiles | null }
+
+export type { PictureAlign, PictureSlice, StreamFiles, StreamTitle, ViewportSlice };

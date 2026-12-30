@@ -1,13 +1,14 @@
 /* @layer bridge-wasm @kind logic */
 import { layTiles } from './lay-tiles';
-import { BLACK_PIXEL, GLASS_CHANNELS, ROOM_SIDE } from './room-scene.constants';
-import type { RoomWork } from './room-scene.type';
+import { BLACK_PIXEL, FULL_CHANNEL, GLASS_CHANNELS, ROOM_SIDE } from './room-scene.constants';
+import type { RoomWork, TilePixel } from './room-scene.type';
 import { paintedLight } from './painted-light';
 import { tileColors } from './tile-colors';
 
-const addedPicture = ({ tiles, added, painted }: RoomWork, surround: readonly number[]): Uint8Array | null => {
-  if (added.length + surround.length === 0 && !painted) return null;
+const addedPicture = ({ tiles, added, painted }: RoomWork, { surround, floor }: { surround: readonly number[]; floor: readonly TilePixel[] }): Uint8Array | null => {
+  if (added.length + surround.length + floor.length === 0 && !painted) return null;
   const out = new Uint8Array(ROOM_SIDE * ROOM_SIDE * GLASS_CHANNELS);
+  for (const { x, y, color } of floor) out.set([...color, FULL_CHANNEL], (y * ROOM_SIDE + x) * GLASS_CHANNELS);
   if (painted) paintedLight(out, tiles, painted);
   for (const pixel of surround) out.set(BLACK_PIXEL, pixel * GLASS_CHANNELS);
   const colorsOf = tileColors(tiles);

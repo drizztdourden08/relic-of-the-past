@@ -23,6 +23,8 @@ own game, and the light lies over it.
 - Ground has levels: a cliff throws its shadow on the ground below it, and light from below does not climb up.
 - A tree has two shadows: a small dark one at each root and a soft pale one from the crown.
 - Link gives light when he carries a light for dark rooms, such as the Lamp: more ahead of him than behind, and it swings after him when he turns.
+- At night soldiers and everybody else who walks upright carry a lamp in their own colour, the skeletons a pale one, the Moblins an ember one. By day it is out.
+- Magic creatures, such as the Wizzrobe and the ghosts, shine by themselves, brighter while they cast.
 - At the end of an area the ground goes on beside it in the same light, softer and a little darker with distance, so no edge shows on a wide screen. People stay sharp up to the border.
 - The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
@@ -49,10 +51,12 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - Burning torches, braziers and wall lamps throw warm light. Walls stop it.
 - Link lights a torch or it burns down: the light comes and goes with it.
 - People and enemies near a flame cast a shadow away from it.
+- Soldiers, skeletons and all others who walk upright have their lamp lit at any hour. In a room the game keeps dark a soldier lights it once he has seen Link, and the others only show as far as the game shows them.
 - In a dark room Link's flame takes the place of the cone. It reaches about as far, with a soft edge, and everything beyond stays black. With
   the light off the cone is back.
 - The light never points out something the game hides, such as a hidden floor.
 - Windows light a room by the sun of the outside. Only a window on the sunny side throws its form on the floor: the right wall in the morning, the back wall around noon, the left wall in the evening, the front wall never. Every other window gives soft light. The moon does the same at night, fainter, and rain leaves only soft light.
+- The light of a window grows weaker the further it lies from the window, and its far end is a little softer.
 - Panes shine in the colour of the hour, and coloured glass throws its own colours. Tables, pots and pillars stand in the way of a beam.
 - Light the game painted on the floor in front of windows is taken away, so there is only one light.
 - Dungeons, caves and a few houses get lamps on their walls, drawn with the game's own lamp and its moving flame. They are only part of the light: walls, chests and secrets of the game stay where they are, and with the light off no lamp hangs there. A room the game keeps dark gets none.

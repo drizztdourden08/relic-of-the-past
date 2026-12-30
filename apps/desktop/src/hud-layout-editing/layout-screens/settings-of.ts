@@ -9,8 +9,9 @@ const pathOf = (key: string): RootPath =>
 const settingsOf = (key: string): SettingsTarget | null => {
   if (key.startsWith('notices.')) return { table: 'notices', path: ['notices'] };
   if (key.startsWith('quick.')) return { table: 'quick', path: ['quick'] };
-  if (key.startsWith('menu.pages.')) return { table: 'page', path: pathOf(key) };
+  if (key.startsWith('menu.pages.') || key.startsWith('files.pages.')) return { table: 'page', path: pathOf(key) };
   if (key.startsWith('menu.panels.')) return { table: 'panel', path: pathOf(key) };
+  if (key.startsWith('files.')) return { table: 'menu', path: ['files'] };
   return key.startsWith('menu.') ? { table: 'menu', path: ['menu'] } : null;
 };
 

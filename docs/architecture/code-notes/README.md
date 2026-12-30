@@ -25,7 +25,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [packages/navigation](packages-navigation.md) | 167 |
 | [packages/packs](packages-packs.md) | 14 |
 | [packages/play-modes](packages-play-modes.md) | 6 |
-| [packages/randomizer](packages-randomizer.md) | 405 |
+| [packages/randomizer](packages-randomizer.md) | 406 |
 | [packages/roms](packages-roms.md) | 7 |
 | [packages/race-lobby](packages-race-lobby.md) | 6 |
 | [packages/run-proof](packages-run-proof.md) | 7 |

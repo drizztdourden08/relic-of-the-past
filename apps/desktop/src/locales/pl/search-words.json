@@ -136,7 +136,7 @@
   "setting.titleSword": "miecz, Miecz Mistrzowski, hartowany, złoty, ekran tytułowy, intro, wstęp, Sword, title sword fighter master tempered golden progress",
   "setting.titleFollowsProgress": "postęp, zapis gry, miecz, Mroczny Świat, ekran tytułowy, intro, wstęp, Follows Progress, title progress save sword tier dark world",
   "setting.langMenuScreens": "wybór pliku, wybór zapisu, wpisywanie imienia, kopiuj, usuń, menu, język, tłumaczenie, przekład, File Select Screens, language file select name entry copy erase menu screens translation graphics",
-  "setting.jaFileSelectStyle": "japoński, wybór pliku, kartridż, intro, styl, język, tłumaczenie, przekład, Japanese file select style, japanese cartridge graphics intro hud copyright file select style",
+  "setting.fileSelectLook": "wybór pliku, zapis, kopiuj, usuń, imię, wygląd, japoński, file select look",
   "setting.langPauseWords": "słowa, tekst, język, tłumaczenie, przekład, pauza, menu pauzy, ekwipunek, HUD and Pause Words, language pause menu words text translation graphics",
   "setting.langMapLabels": "mapa, piętro, etykiety, podpisy, język, tłumaczenie, przekład, loch, lochy, podziemia, Map Labels, language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "napisy końcowe, zakończenie, twórcy, język, tłumaczenie, przekład, Ending and Credits, language ending credits captions translation graphics",

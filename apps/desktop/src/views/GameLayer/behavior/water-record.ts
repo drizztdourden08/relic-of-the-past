@@ -1,6 +1,11 @@
 /* @layer renderer-components @kind logic */
+import type { WaterParts, WaterScene } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import type { WaterRecord } from './useHdWater.type';
 
-const waterRecord = (): 'recordAllWithEntries' | 'recordAllWading' => (liveSettingsNow()?.inRace === true ? 'recordAllWithEntries' : 'recordAllWading');
+const waterRecord = ({ wake }: WaterParts, scene: WaterScene | null): WaterRecord => {
+  const isOriginalPose = !wake || scene?.shown.hasWake === false || liveSettingsNow()?.inRace === true;
+  return isOriginalPose ? 'recordAllWithEntries' : 'recordAllWading';
+};
 
 export { waterRecord };

@@ -27,8 +27,11 @@ type HudWorldEffect =
   | { do: 'set-pin' | 'other-world' | 'fly' }
   | { do: 'step-landing'; by: 1 | -1 };
 
+type HudFilesEffect = { do: 'file-line'; line: number } | { do: 'letter'; row: number; column: number };
+
 type HudMenuEffect =
   | HudMapEffect
+  | HudFilesEffect
   | HudWorldEffect
   | { do: 'assign'; list: HudListName; entry: string; slot: number; clear: number[] }
   | { do: 'unassign'; list: HudListName; entry: string; slot: number }
@@ -44,5 +47,5 @@ interface HudQuickStep { state: HudQuickState; effect: HudMenuEffect | null }
 interface HudPressMatch { press: HudPress; level: number }
 
 export type {
-  HudEntryEffect, HudMapEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudWorldEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
+  HudEntryEffect, HudFilesEffect, HudMapEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudWorldEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
 };

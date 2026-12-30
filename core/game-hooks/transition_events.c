@@ -1,15 +1,18 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "companions.h"
 #include "gba_alttp.h"
 #include "seed_goal.h"
 #include "start_items.h"
 #include "map_memory.h"
 #include "minigames/archery_count.h"
 #include "one_hit.h"
+#include "room_change_end.h"
 #include "run_clock.h"
 #include "shared_progress.h"
 #include "sprite_art_slots.h"
 #include "traps/seed_traps.h"
+#include "session_marks.h"
 
 // ─── Transition Settled Events ───
 //
@@ -25,13 +28,16 @@
 static bool IsGameplayModule(uint8 m) { return m == 7 || m == 9; }
 
 static uint8 s_prev_module = 0xFF;
-static uint8 s_prev_submodule = 0;
+static SESSION_MARK uint8 s_prev_submodule = 0;
 
 void GameHook_ModuleFrameEnd(void) {
   // Every frame, after logic and before the draw: hold pinned camera bounds for the rooms
   // whose baked side columns are padding. No-op everywhere else.
+  GbaAlttp_RescueFromOutside();
   GbaAlttp_PinCameraBounds();
   JaGraphics_FrameEnd();
+  // The host's own file select (file_select_host.c).
+  FileSelectHost_FrameEnd();
   // A set's extra HUD tiles while the item menu is open (kLangGfx_Pause, language_screens_hud_extra.c).
   LanguageScreens_HudExtraTilesFrameEnd();
   // The Four Sword's panel in the item menu inside the extra dungeon (gba_menu_parts.c).
@@ -75,6 +81,13 @@ void GameHook_ModuleFrameEnd(void) {
   // a spurious "entered" event for a transition that never actually happened.
   s_prev_module = mod;
   s_prev_submodule = sub;
+
+  // A change of room that no longer ends by itself (room_change_end.c), and what a way back to the title or
+  // the load of a file leaves unfinished (session_marks.c).
+  RoomChangeEnd_FrameEnd();
+  SessionMarks_FrameEnd(mod, prev_module);
+  // Those who follow the player in a seed and wait outside a door (companions.c).
+  Companions_FrameEnd(prev_module);
 
   // Close the frame for the dialog presence latch: a message is up when the engine ran during it.
   DialogPresence_FrameEnd();

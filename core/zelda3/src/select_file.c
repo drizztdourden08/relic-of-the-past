@@ -47,6 +47,7 @@ void SelectFile_Func5_DrawOams(int k) {
   OamEnt *oam = oam_buf + kSelectFile_Draw_OamIdx[k] / 4;
   uint8 x = 0x34;
   uint8 y = kSelectFile_Draw_Y[k];
+  GameHook_FileSelectHero(&x, &y, false);
 
   uint8 sword = sram[kSrmOffs_Sword] - 1;
   uint8 swordchar = kSelectFile_Draw_SwordChar[sign8(sword) ? 0 : sword];
@@ -70,6 +71,7 @@ void SelectFile_Func6_DrawOams2(int k) {
   uint8 *sram = g_zenv.sram + 0x500 * k;
   uint8 x = 0x34;
   uint8 y = kSelectFile_Draw_Y[k];
+  GameHook_FileSelectHero(&x, &y, true);
 
   int died_ctr = WORD(sram[kSrmOffs_DiedCounter]);
   if (died_ctr == 0xffff)
@@ -804,6 +806,7 @@ void NameFile_DoTheNaming() {  // 8cda4d
     0x59, 0x59, 0x5a, 0x44, 0x59, 0x6f, 0x6f, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x5a,
   };
 #define kNamePlayer_Tab3 LANG_PICK(int8, kLangTbl_NameGrid, kNamePlayer_Tab3)
+  GameHook_NameFileNoteGrid(kNamePlayer_Tab3);
   for (;;) {
     int j = selectfile_var9;
     if (j == 0) {

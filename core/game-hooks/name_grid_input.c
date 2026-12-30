@@ -130,7 +130,11 @@ static bool HandToVendoredEnd(void) {
   return false;
 }
 
-bool NameGrid_HandleInput(uint8 cell, uint16 box_vram, int box_step) {
+uint16 NameGrid_KanaWord(uint8 cell) {
+  return cell == kNameCellBlank ? kJaNameBlank : (uint16)(((cell & 0xf0) << 1 | (cell & 0xf)) | kJaNameMark);
+}
+
+bool NameGrid_HandleInput(uint8 cell, uint16 word, uint16 box_vram, int box_step) {
   if (!(filtered_joypad_H & kPadStart)) {
     if (!((filtered_joypad_H & kPadAB) || (filtered_joypad_L & kPadAB)))
       return true;
@@ -148,8 +152,7 @@ bool NameGrid_HandleInput(uint8 cell, uint16 box_vram, int box_step) {
       case kNameCellEnd:
         break;
       default:
-        PickLetter(cell == kNameCellBlank ? kJaNameBlank : (uint16)(((cell & 0xf0) << 1 | (cell & 0xf)) | kJaNameMark),
-                   box_vram, box_step);
+        PickLetter(word, box_vram, box_step);
         return true;
     }
   }

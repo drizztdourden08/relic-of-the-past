@@ -4,7 +4,7 @@ import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { HudTableName } from '@rotp/hud';
 import type { LayoutChange, RootPath } from '../layout-roots';
 
-type ScreenSlot = 'notices' | 'streamer' | 'menu' | 'quick';
+type ScreenSlot = 'notices' | 'streamer' | 'menu' | 'quick' | 'files';
 
 interface ScreenKind {
   slot: ScreenSlot;

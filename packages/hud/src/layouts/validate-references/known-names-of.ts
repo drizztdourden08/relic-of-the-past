@@ -16,12 +16,12 @@ const pageIdsIn = (raw: unknown): string[] => (
   Array.isArray(raw) ? raw.flatMap((page: unknown) => (isRecord(page) ? [...textAt(page.id), ...pageIdsIn(page.pages)] : [])) : []
 );
 
-const knownNamesOf = ({ screen, menu, palette, ...others }: Record<string, unknown>): KnownNames => {
+const knownNamesOf = ({ screen, menu, files, palette, ...others }: Record<string, unknown>): KnownNames => {
   const onScreen = nodeIdsIn(screen);
   return {
     screen: new Set(onScreen),
-    nodes: new Set([...onScreen, ...nodeIdsIn([menu, others.quick, others.notices, others.streamer])]),
-    pages: new Set(isRecord(menu) ? pageIdsIn(menu.pages) : []),
+    nodes: new Set([...onScreen, ...nodeIdsIn([menu, files, others.quick, others.notices, others.streamer])]),
+    pages: new Set([menu, files].flatMap((one) => (isRecord(one) ? pageIdsIn(one.pages) : []))),
     panels: new Set(isRecord(menu) ? pageIdsIn(menu.panels) : []),
     choices: new Set(isRecord(menu) ? pageIdsIn(menu.choices) : []),
     colors: new Set(isRecord(palette) ? Object.keys(palette) : []),

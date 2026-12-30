@@ -3,7 +3,7 @@ export { checkNodes } from './check-nodes';
 export { findRoute } from './find-route';
 export { lackOf } from './lack-of';
 export { legMarks } from './leg-marks';
-export type { LegMarks } from './leg-marks.type';
+export type { HiddenWay, LegMarks } from './leg-marks.type';
 export { legWork } from './leg-work';
 export { lockOf } from './lock-of';
 export type { RouteLock } from './lock-of.type';

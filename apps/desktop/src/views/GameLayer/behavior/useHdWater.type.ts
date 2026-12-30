@@ -3,6 +3,7 @@ import type React from 'react';
 import type { PlainPicture, WaterRenderer } from '@rotp/game-core';
 
 type RoomWater = (plain?: PlainPicture) => HTMLCanvasElement | null;
+type WaterRecord = 'off' | 'recordAllWading' | 'recordAllWithEntries';
 type RoomWaterRef = React.RefObject<RoomWater | null>;
 
 interface WaterFeedParams {
@@ -28,4 +29,4 @@ interface WaterDraw {
   step: number;
 }
 
-export type { RoomWater, RoomWaterRef, WaterDraw, WaterFeedParams, WaterLoopParams };
+export type { RoomWater, RoomWaterRef, WaterDraw, WaterFeedParams, WaterLoopParams, WaterRecord };

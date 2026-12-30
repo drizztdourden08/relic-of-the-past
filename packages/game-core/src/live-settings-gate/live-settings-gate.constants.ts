@@ -9,7 +9,7 @@ const RAW_FEATURE_KEYS = [
   'prefillFileName', 'extendedLetters',
   'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'wallmastersStayDefeated', 'groveGames',
   'clearOldRoomEnemies', 'spriteReplacement',
-  'jaFileSelectStyle', 'mapMemory',
+  'mapMemory',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',
   'oppositeDirections',
   ...CUT_CONTENT_KEYS,

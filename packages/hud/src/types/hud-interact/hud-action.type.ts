@@ -35,6 +35,8 @@ type HudAction =
   | { do: 'other-world' }
   | { do: 'step-landing'; by: 1 | -1 }
   | { do: 'fly' }
+  | { do: 'file-line'; line: Value }
+  | { do: 'letter' }
   | { do: 'save'; close?: boolean }
   | { do: 'save-quit' }
   | { do: 'options'; to?: string }

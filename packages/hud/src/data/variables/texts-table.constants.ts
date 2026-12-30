@@ -30,6 +30,10 @@ const HUD_MENU_TEXTS: readonly HudVariableDef[] = [
   })),
   { name: 'dungeon_name', note: { key: 'hud:text.dungeon-name.note' } },
   { name: 'floor_name', note: { key: 'hud:text.floor-name.note' } },
+  { name: 'file.name', note: { key: 'hud:text.file-name.note' } },
+  { name: 'target.name', note: { key: 'hud:text.target-name.note' } },
+  { name: 'fairy.up', note: { key: 'hud:text.fairy.note' } },
+  { name: 'fairy.down', note: { key: 'hud:text.fairy.note' } },
 ];
 
 const HUD_NOTICE_TEXTS: readonly HudVariableDef[] = [

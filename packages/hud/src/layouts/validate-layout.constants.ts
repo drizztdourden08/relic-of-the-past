@@ -14,7 +14,7 @@ const CREDIT_KEYS = ['itemId', 'name', 'author', 'license', 'semver'] as const;
 const MAX_CREDIT_CHARS = 200;
 
 const LAYOUT_KEYS = [
-  'id', 'name', 'builtIn', 'basedOn', 'glyphPack', 'inGameplay', 'screen', 'notices', 'streamer', 'menu', 'quick',
+  'id', 'name', 'builtIn', 'basedOn', 'glyphPack', 'inGameplay', 'screen', 'notices', 'streamer', 'menu', 'quick', 'files',
   'palette', 'parts', 'credit',
 ] as const;
 

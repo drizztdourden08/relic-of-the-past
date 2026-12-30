@@ -5,8 +5,10 @@ const EMPTY_REFS: LayoutRefs = {
   place: 'screen', nodes: [], screenNodes: [], pages: [], panels: [], choices: [], palette: {}, parts: {},
 };
 
-const MENU_PLACES: ReadonlySet<LayoutPlace> = new Set(['menu', 'quick']);
+const MENU_PLACES: ReadonlySet<LayoutPlace> = new Set(['menu', 'quick', 'files']);
 
-const PLACES: readonly LayoutPlace[] = ['screen', 'notices', 'streamer', 'menu', 'quick'];
+const PLACES: readonly LayoutPlace[] = ['screen', 'notices', 'streamer', 'menu', 'quick', 'files'];
 
-export { EMPTY_REFS, MENU_PLACES, PLACES };
+const PAGED_PLACES: ReadonlySet<LayoutPlace> = new Set(['menu', 'files']);
+
+export { EMPTY_REFS, MENU_PLACES, PAGED_PLACES, PLACES };

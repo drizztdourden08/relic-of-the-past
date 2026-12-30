@@ -64,6 +64,9 @@ const uint8 *SelectUsJaName_Upload(const uint8 *p);
 // Asks the next upload to redraw the page rows.
 void SelectUsJaName_TurnPage(void);
 
+// The page of selectfile_var5 comes up with the bar on its row (select_us_ja_naming.c).
+void SelectUsJaName_ShowPage(void);
+
 // The cell at column |col| of virtual row |v| (page v / 4, its fourth row the control row), or
 // kNameCellNone past the grid's last row.
 uint8 SelectUsJaName_Cell(int v, int col);

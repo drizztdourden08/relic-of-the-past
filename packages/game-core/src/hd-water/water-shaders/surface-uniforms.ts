@@ -34,6 +34,8 @@ uniform float u_veil;
 uniform float u_mixed;
 uniform float u_hasRipples;
 uniform float u_hasMirror;
+uniform float u_still;
+uniform float u_falling;
 vec3 g_push = vec3(0.0);
 uniform vec4 u_bodies[16];
 uniform vec4 u_outlines[16];

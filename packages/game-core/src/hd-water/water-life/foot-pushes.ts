@@ -2,7 +2,8 @@
 import { FOOT_MS, FOOT_PUSH, FOOT_PUSHES, FOOT_RADIUS, GOLDEN } from './water-life.constants';
 import type { LifeFrame, Push } from './water-life.type';
 
-const footPushes = ({ places, left, top, width, height, time }: LifeFrame): Push[] => {
+const footPushes = ({ places, shown, left, top, width, height, time }: LifeFrame): Push[] => {
+  if (!shown.hasFalls) return [];
   const seen = places.flatMap(({ ground, home }) => ground.feet.map(({ left: from, right, y }) => [home[0] + from, home[0] + right, home[1] + y] as const))
     .filter(([from, to, y]) => to > left && from < left + width && y > top && y < top + height);
   const beat = Math.floor(time / FOOT_MS);

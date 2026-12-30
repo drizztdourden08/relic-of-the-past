@@ -6,8 +6,8 @@ import type { LiveFrame, LivePlace } from './live-scene.type';
 
 const framePlaces = (places: readonly LivePlace[], { core, view }: LiveFrame): LightFrame['places'] => places.map(({ area, scene }) => {
   const home = areaHome(area);
-  const corner = { left: view.left - home[0], top: view.top - home[1] };
-  return { ...corner, home, casts: standingCasts(core.casts, corner, scene) };
+  const corner = { left: view.left - home[0], top: view.top - home[1] }, { mask } = core;
+  return { ...corner, home, casts: standingCasts(core.casts, { ...corner, mask }, scene) };
 });
 
 export { framePlaces };
