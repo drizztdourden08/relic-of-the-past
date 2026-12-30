@@ -6,6 +6,7 @@ import { asHour } from '@app/settings-controls/graphics/as-hour';
 import { LIGHT_TIME_CHOICES } from '@app/settings-controls/graphics/light-time-choices.constants';
 import { RAIN_SHOWER_CHOICES } from '@app/settings-controls/graphics/rain-shower-choices.constants';
 import { SEASON_CHOICES } from '@app/settings-controls/graphics/season-choices.constants';
+import { asSwipeTime } from '@app/settings-controls/original-picture/as-swipe-time';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.graphics'), icon: 'palette', order: 2, keywords: ['graphics', 'renderer', 'filter', 'sprite', 'mode 7', 'rupees'] };
 
@@ -52,6 +53,15 @@ const sections: SectionDef[] = [
           { key: 'seasonLeaves', label: msg('settings-graphics:season-leaves.label'), description: msg('settings-graphics:season-leaves.description'), keywords: 'leaves leaf petals blossom wind autumn fall spring seasons ground physics' },
           { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground grass tall meadow dirt path earth soil hd shader' },
           { key: 'hdWater', label: msg('settings-graphics:hd-water.label'), description: msg('settings-graphics:hd-water.description'), keywords: 'water lake river sea fall falls waterfall swamp waves hd shader' },
+        ],
+      },
+      {
+        id: 'enhancements-original',
+        title: msg('settings-graphics:section.enhancements-original.title'),
+        items: [
+          { key: 'pictureSwipe', label: msg('settings-graphics:picture-swipe.label'), description: msg('settings-graphics:picture-swipe.description'), keywords: 'original vanilla compare swipe before after effects off' },
+          { key: 'pictureSwipeSeconds', label: msg('settings-graphics:picture-swipe-seconds.label'), description: msg('settings-graphics:picture-swipe-seconds.description'), keywords: 'swipe time speed seconds original', control: { kind: 'range', min: 0, max: 4, step: 0.2, format: asSwipeTime } },
+          { key: 'pictureSwipeKey', label: msg('settings-graphics:picture-swipe-key.label'), description: msg('settings-graphics:picture-swipe-key.description'), keywords: 'key button shortcut original swipe' },
         ],
       },
       {

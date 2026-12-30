@@ -26,6 +26,7 @@ interface GraphicsSettings {
   seasonLeaves: boolean;
   hdGround: boolean;
   hdWater: boolean;
+  pictureSwipeSeconds: number;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;
   coloredRupees: boolean;

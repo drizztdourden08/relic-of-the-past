@@ -1,5 +1,5 @@
-/* @layer renderer-lib @kind logic */
-import type { ShadowCastingProject } from '@rotp/game-core/shadow-casting-types';
+/* @layer bridge-wasm @kind logic */
+import type { ShadowCastingProject } from '../shadow-casting-types';
 import type { ProjectOrder, WorkerAnswer, WorkerMakerParts, WorkerSlip } from './worker-maker.type';
 
 const createWorkerMaker = <Order extends ProjectOrder, Made>({ open, make }: WorkerMakerParts<Order, Made>): ((order: Order) => Promise<Made | null>) => {

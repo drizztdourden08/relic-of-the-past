@@ -3767,6 +3767,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:controls.function.fullscreen': Record<never, never>;
     'features:controls.function.turbo': Record<never, never>;
     'features:controls.function.takeSplit': Record<never, never>;
+    'features:controls.function.originalPicture': Record<never, never>;
     'features:controls.function.profileNext': Record<never, never>;
     'features:controls.function.profilePrev': Record<never, never>;
     'features:controls.function.toggleDebugCapture': Record<never, never>;
@@ -12414,6 +12415,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.lightDayMinutes': Record<never, never>;
     'search-words:setting.lightHour': Record<never, never>;
     'search-words:setting.hdWater': Record<never, never>;
+    'search-words:setting.pictureSwipe': Record<never, never>;
+    'search-words:setting.pictureSwipeSeconds': Record<never, never>;
+    'search-words:setting.pictureSwipeKey': Record<never, never>;
     'search-words:setting.coloredRupees': Record<never, never>;
     'search-words:setting.itemSheen': Record<never, never>;
     'search-words:setting.hideSpaceBeyondWalls': Record<never, never>;
@@ -12846,6 +12850,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:hd-ground.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;
     'settings-graphics:hd-water.description': Record<never, never>;
+    'settings-graphics:section.enhancements-original.title': Record<never, never>;
+    'settings-graphics:picture-swipe.label': Record<never, never>;
+    'settings-graphics:picture-swipe.description': Record<never, never>;
+    'settings-graphics:picture-swipe-seconds.label': Record<never, never>;
+    'settings-graphics:picture-swipe-seconds.description': Record<never, never>;
+    'settings-graphics:picture-swipe-key.label': Record<never, never>;
+    'settings-graphics:picture-swipe-key.description': Record<never, never>;
+    'settings-graphics:picture-swipe-key.change': Record<never, never>;
     'settings-graphics:section.enhancements-items.title': Record<never, never>;
     'settings-graphics:colored-rupees.label': Record<never, never>;
     'settings-graphics:colored-rupees.description': Record<never, never>;
@@ -14175,6 +14187,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:screen.title': Record<never, never>;
     'views-game-layer:menu.save-states': Record<never, never>;
     'views-game-layer:menu.save-states-description': Record<never, never>;
+    'views-game-layer:swipe.original': Record<never, never>;
+    'views-game-layer:swipe.improved': Record<never, never>;
+    'views-game-layer:swipe.nothing-on': Record<never, never>;
     'views-game-layer:title-bar.frame-rate': Record<never, never>;
     'views-game-layer:title-bar.refresh-rate-hint': Record<never, never>;
     'views-game-layer:title-bar.refresh-rate-status': Record<never, never>;

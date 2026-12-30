@@ -5,7 +5,7 @@ export { createAir } from './season-air';
 export type { Air } from './season-air';
 export { seasonAt } from './season-calendar';
 export type { Season, SeasonName, SeasonSetting, SeasonShares } from './season-calendar';
-export { createSeasonLands } from './season-land';
+export { askSeasonWorker, createSeasonLands } from './season-land';
 export type { SeasonLand, SeasonLandMaker, SeasonLands } from './season-land';
 export { createStir } from './season-movers';
 export type { Bang, Blade, Mover, Stir } from './season-movers';

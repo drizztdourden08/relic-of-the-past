@@ -1,5 +1,5 @@
-/* @layer renderer-lib @kind types */
-import type { ShadowCastingProject } from '@rotp/game-core/shadow-casting-types';
+/* @layer bridge-wasm @kind types */
+import type { ShadowCastingProject } from '../shadow-casting-types';
 
 interface ProjectOrder {
   project: ShadowCastingProject;

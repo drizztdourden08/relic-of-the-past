@@ -127,6 +127,7 @@ const LIVE_SETTING_KEYS = [
   'seasonLeaves',
   'hdGround',
   'hdWater',
+  'pictureSwipeSeconds',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',
   'hudMode',

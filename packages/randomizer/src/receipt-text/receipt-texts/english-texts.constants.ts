@@ -82,11 +82,11 @@ const ENGLISH_TEXTS: ReceiptTexts = {
   },
   pond: {
     freeToss: ['This toss is on the house. In it goes.', 'This toss is free.'],
-    paidToss: ['The water asks {price} rupees for this toss. In they go.', '{price} rupees for this toss.'],
+    paidToss: ['The water asks {rupees} for this toss. Into the water.', '{rupees} for this toss.'],
     consolation: [
-      'Nothing rises this time. Take {price} rupees back for your trouble.',
-      'No luck this time. Take {price} rupees back.',
-      '{price} rupees back.',
+      'Nothing rises this time. Take {rupees} back for your trouble.',
+      'No luck this time. Take {rupees} back.',
+      '{rupees} back.',
     ],
     awardMore: [
       'I will make your wish come true. The water still holds more for you.',
@@ -120,6 +120,12 @@ const ENGLISH_TEXTS: ReceiptTexts = {
       bee: { one: 'a Bee in a bottle', other: '{count} Bees in bottles' },
     },
     pronoun: { one: 'it', other: 'them' },
+    free: {
+      ask: ['The water holds a gift for you. This one is free.', 'This gift is free.'],
+      prompt: ['Will you take it?'],
+      yes: 'Take it',
+      award: ['This gift is yours.'],
+    },
     itemAsk: [
       'The water holds a gift for you. Show it the {item} first. It goes straight back.',
       'The water holds a gift for you. Show it the {item} first.',

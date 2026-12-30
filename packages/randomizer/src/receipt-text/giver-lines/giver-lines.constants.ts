@@ -1,5 +1,6 @@
 /* @layer shared-game @kind constants */
 import type { GiverLine } from './giver-line.type';
+import type { GiverTextKey } from './giver-texts/giver-texts.type';
 
 const GIVER_LINES: readonly GiverLine[] = [
   { messageId: 14, location: 'check-017', says: 'uncle' },
@@ -27,4 +28,6 @@ const GIVER_LINES: readonly GiverLine[] = [
   { messageId: 280, location: 'big-bomb-shop-shelf_center-slot_1', says: 'bombShopWithSuperBomb' },
 ];
 
-export { GIVER_LINES };
+const FREE_WORDS: Readonly<Partial<Record<GiverTextKey, GiverTextKey>>> = { zoraPrice: 'zoraFree', merchantOffers: 'merchantFree' };
+
+export { FREE_WORDS, GIVER_LINES };

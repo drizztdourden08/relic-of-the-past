@@ -233,6 +233,7 @@ const SETTING_RACE_GROUPS = {
   enhancedSaveSlotShortcut: 'own',
   saveHoldDuration: 'own',
   haptics: 'own',
+  pictureSwipeSeconds: 'own',
   hapticsEnabled: 'own',
   inputWhileUnfocused: 'own',
   touchControls: 'own',

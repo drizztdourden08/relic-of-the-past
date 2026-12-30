@@ -6,6 +6,7 @@ import { useGameState } from './behavior/useGameState';
 import type { EdgeGlowRenderer } from '@rotp/game-core';
 import type { AppSettings } from '@app/settings.type';
 import { useCanvasFit } from '../../hooks/useCanvasFit';
+import { useEdgeEffectRef } from './behavior/useEdgeEffectRef';
 import { effectsWanted } from './behavior/effects-wanted';
 import { shownCanvases } from './behavior/shown-canvases';
 import { useCanvasDisplaySize } from './behavior/useCanvasDisplaySize';
@@ -38,8 +39,7 @@ const GameLayer = (props: GameLayerProps) => {
   const waterCanvasRef = useRef<HTMLCanvasElement>(null);
   const weatherCanvasRef = useRef<HTMLCanvasElement>(null);
   const glowRendererRef = useRef<EdgeGlowRenderer | null>(null);
-  const edgeEffectRef = useRef(edgeEffect);
-  edgeEffectRef.current = edgeEffect;
+  const edgeEffectRef = useEdgeEffectRef(edgeEffect);
   const effects = effectsWanted(useSettings<AppSettings>().settings), { hasLight, hasGround, hasSeasons, hasWater, hasWeather } = effects;
   const effectsKey = `${hasLight}-${hasGround}-${hasSeasons}-${hasWater}-${hasWeather}`;
   const { status, error, start } = useGameState();
@@ -77,6 +77,7 @@ const GameLayer = (props: GameLayerProps) => {
       />
       <GameLayerOverlays
         status={status}
+        gameCanvasRef={canvasRef}
         width={fitSize.width}
         height={fitSize.height}
         profileId={profileId}
