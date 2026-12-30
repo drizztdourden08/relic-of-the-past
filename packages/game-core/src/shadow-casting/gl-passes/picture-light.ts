@@ -73,7 +73,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
   spot.sky = skyAt(area, frame);
   spot.flashLit = topOf(u_flash) > 0.0 ? texture(u_flashLight, own / u_size).r * (1.0 - casts.b) : 1.0;
-  vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, area / u_size).rgb * u_hasTint;
+  vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, frame / u_frame).rgb;
   spot.passed = passed * (1.0 - spot.lit);
   spot.mirror = 0.0;
   if (marks.a > 0.5) {

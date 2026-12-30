@@ -3,6 +3,7 @@ import type { CyclePoint, ShadowMood } from '../../shadow-casting-types';
 import { blendMoods } from './blend-moods';
 import { HOURS } from './day-cycle.constants';
 import { skyPlace } from './sky-place';
+import { withAfterglow } from './with-afterglow';
 
 const moodAtHour = (moods: readonly ShadowMood[], cycle: readonly CyclePoint[], hour: number): ShadowMood | null => {
   const at = cycle.filter((point) => point.hour <= hour).length - 1;
@@ -11,8 +12,7 @@ const moodAtHour = (moods: readonly ShadowMood[], cycle: readonly CyclePoint[], 
   if (!from || !to || !early || !late) return null;
   const length = (to.hour - from.hour + HOURS) % HOURS || HOURS;
   const mood = blendMoods(early, late, ((hour - from.hour + HOURS) % HOURS) / length);
-  const { direction, elevation, share } = skyPlace(hour);
-  return { ...mood, sun: { ...mood.sun, direction, elevation, strength: mood.sun.strength * share } };
+  return withAfterglow(mood, skyPlace(hour));
 };
 
 export { moodAtHour };
