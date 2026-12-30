@@ -5,8 +5,8 @@ import { HudPixels } from '../../../../../primitives/HudPixels';
 import { PauseHeroPortrait, POSE_ORIGIN } from '../../../../PauseHeroPortrait';
 import type { PartProps } from '../HudDrawnNode.type';
 import { equippedPicture } from '../behavior/equipped-picture';
-import { PLAIN_POSES } from '../behavior/equipped-poses.constants';
 import { heroFacing } from '../behavior/hero-facing';
+import { heroFrame } from '../behavior/hero-frame';
 import { heroPlace } from '../behavior/hero-place';
 import { useHeroMoment } from '../behavior/useHeroMoment';
 
@@ -16,7 +16,7 @@ const HeroArt = (props: PartProps<'hero'>) => {
   const hero = menu?.hero;
   const moment = useHeroMoment(spec.poses ?? [], surface);
   const { pose, tick } = moment;
-  const frame = hero?.poses[PLAIN_POSES[pose] ?? pose] ?? hero?.poses.stand;
+  const frame = hero && heroFrame(hero, pose);
   if (!hero || !frame) return null;
 
   const zoom = resolveValue(spec.zoom, dataScope);

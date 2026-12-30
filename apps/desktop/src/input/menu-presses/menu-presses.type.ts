@@ -17,7 +17,7 @@ type MenuTapListener = (tap: MenuTap) => void;
 type MenuHeldListener = (presses: readonly HudMenuPress[]) => void;
 
 interface HoldWatch {
-  begin: (tap: MenuTap, nowMs: number) => void;
+  tap: (tap: MenuTap, nowMs: number, holds: boolean) => void;
   step: (isDown: boolean, nowMs: number) => void;
   drop: () => void;
 }

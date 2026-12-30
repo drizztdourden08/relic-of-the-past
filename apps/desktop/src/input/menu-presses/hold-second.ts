@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import { HOLD_MS } from './menu-presses.constants';
+import { isMap } from './is-map';
 import type { HoldWatch, MenuTap, MenuTapListener } from './menu-presses.type';
 
 const createHoldWatch = (onTap: MenuTapListener): HoldWatch => {
@@ -7,7 +8,9 @@ const createHoldWatch = (onTap: MenuTapListener): HoldWatch => {
   let since = 0;
 
   return {
-    begin: (tap, nowMs) => {
+    tap: ({ presses, slot }, nowMs, holds) => {
+      const tap = { presses, slot };
+      if (!holds || !isMap(tap)) return onTap(tap);
       waits = tap;
       since = nowMs;
     },
