@@ -1,6 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { armLightScene, createLiveSnow, createSeasonLands, createSnowFall, createSnowRenderer, weatherNow } from '@rotp/game-core';
-import { askSnowWorker } from '@app/game/snow-lands';
+import { armLightScene, askSnowWorker, createLiveSnow, createSeasonLands, createSnowFall, createSnowRenderer, weatherNow } from '@rotp/game-core';
 import { SNOW_USER } from './useSeasonSnow.constants';
 import type { SnowPicture } from './useSeasonSnow.type';
 

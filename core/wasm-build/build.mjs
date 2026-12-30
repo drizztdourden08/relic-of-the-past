@@ -76,12 +76,12 @@ const hookSrcs = [
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own', 'gba_staff_roll',
-  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'game_time', 'blow_facts', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'next_land', 'light_scene_plain', 'light_unpaint', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
+  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'game_time', 'blow_facts', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'next_land', 'light_scene_plain', 'light_scene_price', 'light_unpaint', 'light_unpaint_map', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
 ].map((f) => h(`${f}.c`));
 
 const emMain = [
   'emscripten_main.c', 'emscripten_sdl.c', 'emscripten_api.c', 'emscripten_io.c',
-  'emscripten_pacing.c', 'emscripten_sound_preview.c', 'emscripten_volumes.c', 'emscripten_clean_frame.c', 'emscripten_bare_frame.c', 'emscripten_piece_frame.c', 'emscripten_view.c', 'emscripten_replay.c',
+  'emscripten_pacing.c', 'emscripten_sound_preview.c', 'emscripten_volumes.c', 'emscripten_clean_frame.c', 'emscripten_bare_frame.c', 'emscripten_original_frame.c', 'emscripten_piece_frame.c', 'emscripten_view.c', 'emscripten_replay.c',
   'emscripten_debug_gba.c', 'object_probe.c', 'room_probe.c',
 ].map((f) => join(here, f));
 

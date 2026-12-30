@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind barrel */
 export { coldShare, createLiveSnow } from './live-snow';
 export type { LiveSnow, SnowShown, SnowView } from './live-snow';
+export { askSnowWorker } from './snow-land';
 export { createSnowFall } from './snow-fall';
 export type { SnowFall, SnowFallScene } from './snow-fall';
 export { snowNow } from './snow-now';

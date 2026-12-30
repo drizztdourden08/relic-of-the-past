@@ -111,6 +111,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   seasons: 'off',
   hdGround: false,
   hdWater: false,
+  pictureSwipeSeconds: 1.6,
   hideSpaceBeyondWalls: true,
   clearOldRoomEnemies: false,
 

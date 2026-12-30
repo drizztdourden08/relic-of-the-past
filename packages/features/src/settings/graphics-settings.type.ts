@@ -25,6 +25,7 @@ interface GraphicsSettings {
   seasons: 'off' | 'changing' | 'summer' | 'autumn' | 'winter' | 'spring';
   hdGround: boolean;
   hdWater: boolean;
+  pictureSwipeSeconds: number;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;
   coloredRupees: boolean;

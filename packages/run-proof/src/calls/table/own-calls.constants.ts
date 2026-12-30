@@ -2,6 +2,8 @@
 const OWN_CALLS: readonly string[] = [
   'WasmHostBirdSetWanted', 'WasmHostMapSetWanted', 'WasmHostMenuSetTakeover', 'WasmHostMenuShowPlayer', 'WasmMapSetSwordGoal',
   'WasmSetDialogHidden', 'WasmSetHudHidden', 'WasmSetPauseHidden', 'WasmSetTitleHidden',
+  'WasmFileSelectPoint', 'WasmFileSelectPointLetter', 'WasmNameEntryEnd', 'WasmNameEntryErase', 'WasmNameEntryLeave', 'WasmNameEntryMoveTo',
+  'WasmNameEntryWrite', 'WasmSetGameTime',
 ];
 
 export { OWN_CALLS };
