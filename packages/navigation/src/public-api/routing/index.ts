@@ -37,4 +37,6 @@ export type { TileClassification, TileInteractable } from '../../pathfinding/til
 export { GRID_SIZE, STAIRS_TRAVERSAL_STATE, TRAVERSAL_DIR_OFFSET } from '../../pathfinding/types/grid.constants';
 export { connectionCrossingId, midOf, takeableCrossing, usableCrossings } from '../../usable-crossings';
 export { checkNodes, findRoute, lackOf, legMarks, legWork, lockOf, nearestNode, possessionsOfSave, trickOf } from '../../route';
+export { withMoves } from '../../atlas-moves';
+export type { AtlasDoor, AtlasMoves, AtlasSpot, MovedAtlasDoor } from '../../atlas-moves';
 export type { LegMarks, Possessions, Route, RouteAnswer, RouteLeg, RouteLock, RouteQuery } from '../../route';
