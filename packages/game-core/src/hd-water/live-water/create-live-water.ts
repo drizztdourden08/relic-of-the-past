@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
-import { FIRST_SCROLL_STEP, LOOK_EVERY_FRAMES, PAUSE_MODULE, TILES_READY_STEP } from '../../shadow-casting/live-scene/live-scene.constants';
+import { LOADING_STEPS, LOOK_EVERY_FRAMES, PAUSE_MODULE } from '../../shadow-casting/live-scene/live-scene.constants';
 import type { WaterPlace } from '../water-ground';
 import { createLifeKeeper } from '../water-life';
 import { shownWater } from '../water-parts';
@@ -12,7 +12,7 @@ import { sameList } from './same-list';
 import { withHeights } from './with-heights';
 
 const isLoading = ({ mainModule, submodule, room }: CoreLightFrame): boolean =>
-  !room && mainModule !== PAUSE_MODULE && submodule >= FIRST_SCROLL_STEP && submodule < TILES_READY_STEP;
+  !room && mainModule !== PAUSE_MODULE && LOADING_STEPS.has(submodule);
 
 const isSame = ({ submodule }: CoreLightFrame, here: KnownPlace, { words, classes }: PlaceTiles): boolean =>
   sameList(here.words, words) && (submodule !== 0 || sameList(here.classes, classes));
