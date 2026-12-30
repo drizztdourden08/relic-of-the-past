@@ -20,6 +20,9 @@ interface WeatherState {
 
 interface WeatherNow {
   at: (time: number) => WeatherState;
+  latest: () => WeatherState;
+  markWaves: (time: number) => void;
+  hasWaves: (time: number) => boolean;
   setGentle: (isGentle: boolean) => void;
   markLit: (time: number, strength: number) => void;
   litShare: (time: number) => number;

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
+import type { GroundTexture } from '../rain-ground';
 import type { WeatherState } from '../weather-now';
 
 interface WeatherFrame {
@@ -37,7 +38,8 @@ interface WeatherGl {
   picture: WebGLTexture;
   mask: WebGLTexture;
   blank: WebGLTexture;
+  ground: GroundTexture;
   lit: Layer | null;
 }
 
-export type { AirDrawing, Color,WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
+export type { AirDrawing, Color, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
