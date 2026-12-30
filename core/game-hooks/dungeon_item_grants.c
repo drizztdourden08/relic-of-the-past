@@ -33,6 +33,7 @@
 #include "key_bundles.h"
 #include "start_items.h"
 #include "universal_keys.h"
+#include "session_marks.h"
 
 // The target banked by the resolver and consumed by whichever receipt seam owns that
 // family, or -1 for none. A plain static, not a save byte: arming and consuming
@@ -41,10 +42,10 @@
 // save. The native id it was armed for is kept alongside it so a target that was never
 // consumed (the receipt bailed out with no free ancilla slot, the one path that drops a
 // grant) is recognised as stale at the next receipt instead of landing on it.
-static int g_pending_palace = -1;
-static uint8 g_pending_native = 0;
+static SESSION_MARK int g_pending_palace = -1;
+static SESSION_MARK uint8 g_pending_native = 0;
 // The key bundle of that target (key_bundles.h), 0 for a single item of one dungeon.
-static uint8 g_pending_bundle = 0;
+static SESSION_MARK uint8 g_pending_bundle = 0;
 
 // The bits of palace index 0 to 13 in the big key, map and compass fields.
 enum { kEveryPalaceBit = 0xFFFC };

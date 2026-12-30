@@ -9,7 +9,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
   const { gl, quad, show, keeper, textures } = ground;
   return {
     render: (picture, scene) => {
-      const { width, height } = scene.mask;
+      const { width, height } = picture, { mask } = scene;
       if (gl.isContextLost()) return false;
       keeper.prepare([...scene.shown, ...scene.ahead]);
       const places = scene.shown.flatMap((place) => {
@@ -22,7 +22,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
       uploadScene(ground, picture, scene);
       for (const [at, { place: { home }, bake }] of places.entries()) {
         show.run({
-          target: { framebuffer: null, width, height }, box: [0, 0, width, height], isFlipped: true,
+          target: { framebuffer: null, width, height }, box: [0, 0, mask.width, mask.height], isFlipped: true,
           textures: {
             u_picture: textures.picture, u_mask: textures.mask, u_shown: textures.entries, u_tones: textures.tones, u_palette: textures.palette,
             u_entries: bake.entries, u_baked: bake.layers.baked.texture,

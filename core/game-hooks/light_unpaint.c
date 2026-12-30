@@ -100,13 +100,13 @@ static void HideBridgeShade(Ppu *ppu) {
 
 // Rooms hold no shadow on their floor, and one of the outdoor tiles is a plain square that a room may use
 // for something else, so the ground is looked at outdoors only.
-void LightUnpaint_Begin(Ppu *ppu) {
+void LightUnpaint_Begin(Ppu *ppu, bool ground) {
   s_undo_count = 0;
   HideBridgeShade(ppu);
   const uint8 area = BYTE(overworld_area_index);
   s_is_new_area = area != s_area;
   s_area = area;
-  if (!player_is_indoors) UnpaintAll(ppu, 0, kGroundTiles, ppu->bgLayer[1].tileAdr, kUnpaint_All & ~kUnpaint_Sprites);
+  if (ground && !player_is_indoors) UnpaintAll(ppu, 0, kGroundTiles, ppu->bgLayer[1].tileAdr, kUnpaint_All & ~kUnpaint_Sprites);
   UnpaintAll(ppu, kGroundTiles, kSpriteTiles, ppu->objTileAdr2, kUnpaint_All & kUnpaint_Sprites);
 }
 
@@ -125,7 +125,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmLightTilesWithoutShadows(void) {
   if (!(g_light_scene_flags & kLightScene_Record) || player_is_indoors) return 0;
   Ppu *ppu = g_zenv.ppu;
-  LightUnpaint_Begin(ppu);
+  LightUnpaint_Begin(ppu, true);
   for (int i = 0; i < kGroundTiles * kTileWords; i++)
     s_without[i] = ppu->vram[(ppu->bgLayer[1].tileAdr + i) & kVramMask];
   LightUnpaint_End(ppu);

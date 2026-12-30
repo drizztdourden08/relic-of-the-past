@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "calculation.h"
 #include "dev_walk.h"
 #include "src/player.h"
 #include "src/overworld.h"
@@ -19,7 +20,9 @@ bool DevWalkSim_Open(void) {
   if (!g_base) return false;
   memcpy(g_base, g_ram, kRamBytes);
   g_dirty = false;
-  return true;
+  // The table of the ground can be built on its first use, and memory taken in a calculation is lost at its end.
+  GetMap16toMap8Table();
+  return Calculation_Open();
 }
 
 void DevWalkSim_MarkDirty(void) {
@@ -32,8 +35,7 @@ void DevWalkSim_Rewind(void) {
 }
 
 void DevWalkSim_Close(void) {
-  memcpy(g_ram, g_base, kRamBytes);
-  g_dirty = false;
+  Calculation_Close();
 }
 
 static int ProbedCell(void) {
