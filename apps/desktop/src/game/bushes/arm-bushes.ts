@@ -12,6 +12,7 @@ const armBushes = (bushes: SeedBushes | undefined): void => {
   [bushes?.light, bushes?.dark].forEach((rules, world) => {
     const enemies = BUSH_ENEMIES.reduce((mask, { value }, bit) => (rules?.enemies.includes(value) === true ? mask | (1 << bit) : mask), 0);
     mod.ccall('WasmSetBushRules', 'number', ['number', 'number', 'number'], [world, BUSH_WAY[rules?.way ?? 'original'], enemies]);
+    mod.ccall('WasmSetBushAmbush', 'number', ['number', 'number'], [world, rules?.ambush ?? 0]);
     BUSH_CONTENTS.forEach(({ value }, content) =>
       mod.ccall('WasmSetBushShare', 'number', ['number', 'number', 'number'], [world, content, rules?.contents[value] ?? 0]));
   });

@@ -12,6 +12,7 @@ interface TrackerDataOptions {
   initialViewMode?: ViewMode;
   prefKey?: string;
   gathersPlaces?: boolean;
+  tellsPrizes?: boolean;
 }
 
 interface TrackerStats {
@@ -48,6 +49,13 @@ interface TrackerRunInputs {
   inventory: ReadonlySet<ItemId>;
   completed: ReadonlySet<CheckId>;
   opened: ReadonlySet<CheckId>;
+  tellsPrizes: boolean;
+}
+
+interface UntoldPrizesInputs {
+  placement: Placement | null;
+  compasses: number;
+  opened: ReadonlySet<string>;
 }
 
 interface TrackerRun {
@@ -64,4 +72,5 @@ export type {
   TrackerStats,
   TrackerStatusInputs,
   TrackerStatuses,
+  UntoldPrizesInputs,
 };

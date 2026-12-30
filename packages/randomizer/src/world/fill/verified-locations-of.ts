@@ -13,7 +13,7 @@ const verifiedLocationsOf = (fillWorld: FillWorld, sweep: PlacementSweep): Recor
   const { world, capacity, retroBow, accessibility } = fillWorld;
   const unreachable = accessibilityFailures({
     mode: accessibility, capacity, uncollected: sweep.uncollected, missedEvents: sweep.missedEvents,
-    placedItems: world.placedItems,
+    enemyNumbers: world.options.enemyNumbers, placedItems: world.placedItems,
   });
   if (unreachable.length > 0) {
     throw new FillError(`${accessibility} accessibility`,

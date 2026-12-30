@@ -2,8 +2,10 @@
 import type { CapacityProfile } from '../../capacity/capacity-profile.type';
 import type { DifficultySetting } from '../../difficulty/difficulty.type';
 import type { DungeonItemSetting } from '../../dungeon-items/dungeon-item.type';
+import type { ItemKey } from '../../item-ids';
 import type { LocationKey } from '../../location-key';
 import type { RetroBowSetting } from '../../retro/retro.type';
+import type { EnemyNumbers } from '../../enemy-numbers';
 import type { StartGear } from '../../start-of-game';
 import type { BottlePicker, FillerPicker, WeaponPicker } from '../pool.type';
 
@@ -33,6 +35,14 @@ interface UncleInput {
   capacity: CapacityProfile;
   retro: RetroBowSetting | undefined;
   startGear: StartGear | undefined;
+  enemyNumbers: EnemyNumbers | undefined;
 }
 
-export type { PoolLocks, PoolPickers, PoolSettings, UncleInput };
+interface ClassifiedPoolInput {
+  pool: readonly ItemKey[];
+  isProgression: (item: ItemKey) => boolean;
+  dungeonItems: ReadonlyMap<string, readonly ItemKey[]>;
+  uncleWeapon: ItemKey | undefined;
+}
+
+export type { ClassifiedPoolInput, PoolLocks, PoolPickers, PoolSettings, UncleInput };
