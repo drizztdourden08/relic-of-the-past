@@ -16,7 +16,6 @@ export { NEW_SEED_VALUES, NO_START_GEAR } from '../../world/start-of-game';
 export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
 export { ONE_HIT_PLACES } from '../../world/one-hit';
 export type { OneHit } from '../../world/one-hit';
-export { trapLookAt } from '../../world/traps';
 export type { SeedTraps } from '../../world/traps';
 export { KEY_SHOPS } from '../../world/universal-keys';
 export type { UniversalKeys } from '../../world/universal-keys';
