@@ -33,7 +33,6 @@ const sleep = (ms) => {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 };
 
-// Reads the command line before a script does anything. --help prints and ends, an argument nobody knows ends too.
 const readArgs = (options, help) => {
   const args = process.argv.slice(2).filter((arg, at) => at > 0 || arg !== '--');
   try {
