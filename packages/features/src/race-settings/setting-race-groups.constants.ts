@@ -56,7 +56,6 @@ const SETTING_RACE_GROUPS = {
   jaBombRecoil: 'gameplay',
   oppositeDirections: 'gameplay',
 
-  jaFileSelectStyle: 'language',
   langMenuScreens: 'language',
   langPauseWords: 'language',
   langMapLabels: 'language',
@@ -83,6 +82,7 @@ const SETTING_RACE_GROUPS = {
   overworldEdgeEffect: 'picture',
   postProcessingShadows: 'picture',
   hdWeather: 'picture',
+  rainShowers: 'picture',
   lightTime: 'picture',
   lightHour: 'picture',
   lightDayMinutes: 'picture',
@@ -91,6 +91,7 @@ const SETTING_RACE_GROUPS = {
   clearOldRoomEnemies: 'picture',
   coloredRupees: 'picture',
   itemSheen: 'picture',
+  fileSelectLook: 'picture',
   titleScreen: 'picture',
   originalTitle: 'picture',
   titleMotion: 'picture',

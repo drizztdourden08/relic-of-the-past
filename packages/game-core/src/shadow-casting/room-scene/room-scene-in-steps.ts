@@ -7,8 +7,10 @@ import { addedLamps } from './added-lamps';
 import { addedPicture } from './added-picture';
 import { flameLamps } from './flame-lamps';
 import { glassPixels } from './glass-pixels';
+import { hangWalks } from './hang-walks';
 import { markFires } from './mark-fires';
 import { markRoof } from './mark-roof';
+import { markStandingFeet } from './mark-standing-feet';
 import { outsideCells } from './outside-cells';
 import { outsidePixels } from './outside-pixels';
 import { roomColorAt } from './room-color-at';
@@ -26,6 +28,7 @@ import { withStanding } from './with-standing';
 const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
   const { tiles, shown, kinds, lights, added, fix } = work, surround = surroundPixels(tiles, fix.surround ?? []);
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
+  hangWalks(draft, work.room);
   const outside = outsideCells(levels.isRoof, fix);
   markRoof(draft.sky, outside);
   outsidePixels(draft.sky, outside, shown.pictures);
@@ -33,6 +36,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   draft.leaves.set(roomOpenness(levels.isWall));
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => glassPixels(light, colorAt);
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
+  markStandingFeet(draft.feet, levels, () => false);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
   return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, surround) }, base };

@@ -10,7 +10,7 @@ void main() {
   if (isBare(layerAt(v_at))) return;
   float shade = cloudShade(v_at + u_world) * u_share * u_open;
   float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0;
-  float veil = max(0.0, 0.1 * shade + grain * step(0.002, shade));
+  float veil = max(0.0, u_deep * shade + grain * step(0.002, shade));
   o_color = vec4(vec3(0.0), veil);
 }
 `;

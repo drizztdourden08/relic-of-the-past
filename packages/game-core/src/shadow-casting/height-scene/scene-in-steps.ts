@@ -2,9 +2,11 @@
 import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
 import { areaColors } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
+import { lightSpots, sceneWindows } from '../windows';
 import { cleanEdges } from './clean-edges';
 import { cliffSteps } from './cliff-steps';
 import { drawMoreObjects } from './draw-more-objects';
+import { flatDecks } from './flat-decks';
 import { groundHeights } from './ground-heights';
 import { groundMemory } from './ground-memory';
 import { OBJECTS_A_STEP } from './height-scene.constants';
@@ -19,8 +21,11 @@ const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, a
   const edges = (work: ObjectWork, base: GroundBase): SceneStep => () => {
     cleanEdges(work.draft, area, work.ground);
     return () => {
-      const land = areaColors(area, area.palette);
-      return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen)), land });
+      const land = areaColors(area, area.palette), spots = lightSpots(screen.screenId, work.objects, area);
+      return () => {
+        const panes = sceneWindows(spots);
+        return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen, spots)), land, panes });
+      };
     };
   };
   const objects = (work: ObjectWork, base: GroundBase): SceneStep => () =>
@@ -28,7 +33,7 @@ const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, a
   const begin = (base: GroundBase): SceneStep => () => objects(startObjects(project, screen, area), base);
   const cliffs = (step: BaseStep): SceneStep => () => {
     const made = step();
-    return typeof made === 'function' ? cliffs(made) : begin(groundMemory.keep(screen.levels, made));
+    return typeof made === 'function' ? cliffs(made) : begin(groundMemory.keep(screen.levels, flatDecks(made, screen.bridges ?? [], area)));
   };
   const ground: SceneStep = () => {
     const tiles = tileLevels(area, screen, project.waterLevel), known = groundMemory.find(screen.levels, tiles);

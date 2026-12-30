@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { FEET } from './feet';
 import { RECEIVE } from './receive';
 
 const ROOM_FRAG = `#version 300 es
@@ -42,6 +43,9 @@ const float KNEE = 1.35;
 const float BEND = 1.1;
 const float SPILL = 0.05;
 const float GLANCE = 0.035;
+const float UNDER_FEET = 0.55;
+const float OWN_MARKS = 48.1;
+const float BEAM_ON_THINGS = 0.6;
 const float SKY_CAST = 0.42;
 const float FEET_CAST = 0.62;
 const float MOON_ON_WHITE = 0.45;
@@ -55,6 +59,7 @@ vec3 artAt(sampler2D source, vec2 frame) {
 }
 
 ${RECEIVE}
+${FEET}
 vec3 lampsAt(vec2 area, vec3 more) {
   float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
   return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more) * u_lampShare;
@@ -64,6 +69,8 @@ vec3 softly(vec3 light) {
   return min(light, KNEE) + (1.0 - exp((KNEE - max(light, KNEE)) / BEND)) * BEND * 0.7;
 }
 
+float overhead(float roof) { return pow(1.0 - 0.68 * roof, 2.0); }
+
 float cornered(vec2 area) {
   float openness = texture(u_marks, clamp(area, vec2(0.5), u_size - 0.5) / u_size).r;
   return mix(u_corners, 1.0, smoothstep(0.38, 0.92, openness));
@@ -72,7 +79,7 @@ float cornered(vec2 area) {
 float shelter(vec2 area, vec2 frame) {
   vec4 room = texture(u_light, area / u_size), casts = texture(u_casts, frame / u_frame);
   float under = max(casts.r * SKY_CAST, casts.g * FEET_CAST);
-  return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * (1.0 - under);
+  return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * overhead(room.a) * (1.0 - under);
 }
 
 vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
@@ -86,6 +93,24 @@ vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
   return sqrt(max(lit, 0.0));
 }
 
+float thingAt(ivec2 cell) {
+  float mark = texelFetch(u_marks, clamp(cell, ivec2(0), ivec2(u_size) - 1), 0).g * 255.0;
+  if (mark > FEET_MARKS * 255.0 + 0.5) return 0.0;
+  return (mark > OWN_MARKS ? mark - OWN_MARKS : mark) / OWN_MARKS;
+}
+
+bool isThing(vec2 area) {
+  float mark = texelFetch(u_marks, ivec2(area), 0).g * 255.0;
+  return mark > OWN_MARKS && mark < FEET_MARKS * 255.0 + 0.5;
+}
+
+float thingShade(vec2 area, float mark) {
+  if (mark * 255.0 > OWN_MARKS) return 0.0;
+  vec2 at = area - 0.5, part = fract(at);
+  ivec2 cell = ivec2(floor(at));
+  return mix(mix(thingAt(cell), thingAt(cell + ivec2(1, 0)), part.x), mix(thingAt(cell + ivec2(0, 1)), thingAt(cell + 1), part.x), part.y);
+}
+
 vec3 inTheDark(vec3 plain, vec3 lamps) {
   float most = topOf(lamps);
   vec3 tint = mix(lamps / max(most, 0.001), vec3(1.0), 0.3);
@@ -94,7 +119,7 @@ vec3 inTheDark(vec3 plain, vec3 lamps) {
 }
 
 void main() {
-  vec3 game = artAt(u_picture, v_at), art = game;
+  vec3 game = artAt(u_picture, v_at), art = game, plain = artAt(u_plain, v_at);
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec2 area = v_at + u_view;
   bool isUndrawn = any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw)) || any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size));
@@ -105,6 +130,7 @@ void main() {
   bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u;
   if (u_hasAdded > 0.5 && mask.r != 6u) {
     vec4 added = texelFetch(u_added, ivec2(area), 0);
+    if (added.a > 0.9) plain = added.rgb;
     art = added.a > 0.9 ? added.rgb : max(vec3(0.0), art - added.rgb * step(0.3, added.a));
   }
   vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
@@ -114,15 +140,17 @@ void main() {
   place = clamp(place, vec2(0.5), u_size - 0.5);
   vec3 color;
   if (u_isDark > 0.5) {
-    color = inTheDark(artAt(u_plain, v_at), lampsAt(place, more) * open);
+    color = inTheDark(plain, lampsAt(place, more) * open);
   } else {
-    float sheltered = isSprite ? 1.0 : mix(1.0, shelter(area, v_at), open);
+    float sheltered = isSprite ? overhead(texture(u_light, place / u_size).a) : mix(1.0, shelter(area, v_at), open);
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
+    if (!isSprite && isThing(area)) beams *= BEAM_ON_THINGS;
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }
   if (isBeyond && u_isDark < 0.5) color = art * (1.0 - u_hidesBeyond);
-  if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
-  float fire = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g * u_fire;
+  if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? plain : art;
+  float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire;
+  if (!isSprite && !isBeyond) color *= 1.0 - UNDER_FEET * max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));
   if (fire > 0.0) color = max(color, vec3(1.0, 0.62, 0.24) * fire * 1.5 * (0.9 + 0.07 * sin(u_time * 9.0 + area.x) + 0.05 * sin(u_time * 23.0)) + vec3(0.0, 0.25, 0.1) * fire * fire);
   if (u_hasGlass > 0.5 && !isBeyond) {
     vec3 halo = (textureLod(u_glass, area / u_size, 1.6).rgb * 0.6 + textureLod(u_glass, area / u_size, 2.8).rgb * 0.5) * u_pane;

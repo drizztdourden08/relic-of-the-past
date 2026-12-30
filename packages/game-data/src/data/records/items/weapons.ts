@@ -28,6 +28,7 @@ const WEAPONS_ITEMS: ItemRecord[] = [
     origin: 'vanilla',
     category: 'weapon',
     name: 'Silver Arrows',
+    spriteId: 'sprite-receipt-silver-bow',
     review: {
       status: 'accepted',
       source: 'person',

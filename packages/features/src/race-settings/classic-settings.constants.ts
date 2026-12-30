@@ -55,7 +55,6 @@ const CLASSIC_SETTINGS: RaceSettings = {
   jaBombRecoil: false,
   oppositeDirections: false,
 
-  jaFileSelectStyle: false,
   langMenuScreens: true,
   langPauseWords: true,
   langMapLabels: true,
@@ -82,6 +81,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   overworldEdgeEffect: false,
   postProcessingShadows: false,
   hdWeather: false,
+  rainShowers: 'off',
   lightTime: 'story',
   lightHour: 12,
   lightDayMinutes: 24,
@@ -90,6 +90,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   clearOldRoomEnemies: false,
   coloredRupees: false,
   itemSheen: false,
+  fileSelectLook: 'original',
   titleScreen: 'original',
   originalTitle: 'us',
   titleMotion: 'still',

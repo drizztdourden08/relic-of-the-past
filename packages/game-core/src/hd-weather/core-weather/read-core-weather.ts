@@ -1,8 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr } from '../../bridge/wasm-call';
-import { COVERING_OVERLAYS, FULL_BRIGHTNESS, FULL_COLORS, HEADER, HEADER_WORDS, PEDESTAL_OTHER_ITEM, PEDESTAL_STEP } from './core-weather.constants';
+import {
+  COVERING_OVERLAYS, FULL_BRIGHTNESS, FULL_COLORS, HEADER, HEADER_WORDS, PEDESTAL_OTHER_ITEM, PEDESTAL_STEP, QUIET_BEDS, STORY_OVERLAYS,
+} from './core-weather.constants';
 import type { CoreWeather } from './core-weather.type';
 import { kindsOf } from './kinds-of';
+import { placeOf } from './place-of';
 
 const readCoreWeather = (): CoreWeather | null => callPtr<CoreWeather>('WasmHdWeatherFrame', (mod, pointer) => {
   const heap = mod.HEAPU8;
@@ -20,6 +23,10 @@ const readCoreWeather = (): CoreWeather | null => callPtr<CoreWeather>('WasmHdWe
     hasLamp: at('hasLamp') !== 0,
     pedestal: { step, hasSword: step > 0 && (pedestal & PEDESTAL_OTHER_ITEM) === 0 },
     colors: at('colors') / FULL_COLORS,
+    around: at('around'),
+    place: placeOf(at('place'), at('area')),
+    hasStoryWeather: STORY_OVERLAYS.has(at('overlay')),
+    hasOwnBed: !QUIET_BEDS.has(at('ambient')),
   };
 });
 

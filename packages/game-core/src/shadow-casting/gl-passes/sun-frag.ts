@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { OVERHEAD } from './overhead';
 import { STANDS_AT } from './stands-at';
 
 const SUN_FRAG = `#version 300 es
@@ -12,6 +13,7 @@ uniform vec3 u_sun;
 uniform float u_softness;
 uniform float u_highest;
 uniform float u_beyond;
+uniform float u_tellsRoof;
 const int RAYS = 9;
 const int STEPS = 64;
 const int SIDES = 10;
@@ -70,6 +72,7 @@ float corner(vec3 from, vec3 normal) {
   return 1.0 - closed / max(weight, 0.001);
 }
 
+${OVERHEAD}
 float turnedTo(vec2 look) { return smoothstep(-0.32, 0.32, dot(look / max(length(look), 0.01), u_sun.xy)); }
 
 void main() {
@@ -94,7 +97,9 @@ void main() {
     leaves += (1.0 - found.open) * found.leaves;
   }
   lit = lit / float(RAYS) * mix(1.0, turnedTo(normal.xy), wall);
-  o_light = vec4(lit, isFace ? FACE_CORNER : corner(from, normal), distance / float(RAYS) / 96.0, leaves / float(RAYS));
+  float roof = roofed(from);
+  lit *= 1.0 - ROOF_TAKES * roof;
+  o_light = vec4(lit, (isFace ? FACE_CORNER : corner(from, normal)) * (1.0 - roof), distance / float(RAYS) / 96.0, mix(leaves / float(RAYS), roof, u_tellsRoof));
 }
 `;
 

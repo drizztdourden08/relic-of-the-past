@@ -56,7 +56,6 @@ const DEFAULT_SETTINGS: GameSettings = {
   prefillFileName: false,
   extendedLetters: true,
   namesInTrackers: false,
-  jaFileSelectStyle: false,
   langMenuScreens: true,
   langPauseWords: true,
   langMapLabels: true,
@@ -105,6 +104,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   overworldEdgeEffect: true,
   postProcessingShadows: false,
   hdWeather: false,
+  rainShowers: 'normal',
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,
@@ -166,6 +166,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   minimapTurns: false,
   hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
 
+  fileSelectLook: 'match',
   titleScreen: 'reimagined',
   originalTitle: 'us',
   titleMotion: 'drifting',

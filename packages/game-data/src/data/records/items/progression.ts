@@ -38,6 +38,7 @@ const PROGRESSION_ITEMS: ItemRecord[] = [
     origin: 'randomizer',
     category: 'event',
     name: 'Triforce Piece',
+    spriteId: 'sprite-triforce-piece',
   },
 ];
 

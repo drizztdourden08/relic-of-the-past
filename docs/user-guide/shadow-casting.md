@@ -17,6 +17,8 @@ own game, and the light lies over it.
 - A roof has a bright side and a dark side, a tree is round, and corners are darker.
 - Link, people, enemies and the other players of a shared game cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
 - The shadows drawn into the original pictures go too: under trees and fences, beside houses, on the ground behind a cliff. With the light off they are back.
+- Whatever stands or crawls on the ground has a dark line right at its feet, so nobody seems to float. Whatever is in the air has none; it comes back at the landing.
+- Rocks, bushes, jars and signs stand on their lowest pixel, and their shadow starts there.
 - At night the light comes through the gaps of a window, not from its frame, and lies on the ground in front of the house. Water lies flat and casts nothing.
 - Ground has levels: a cliff throws its shadow on the ground below it, and light from below does not climb up.
 - A tree has two shadows: a small dark one at each root and a soft pale one from the crown.
@@ -51,6 +53,7 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
   the light off the cone is back.
 - The light never points out something the game hides, such as a hidden floor.
 - Windows light a room by the sun of the outside. Only a window on the sunny side throws its form on the floor: the right wall in the morning, the back wall around noon, the left wall in the evening, the front wall never. Every other window gives soft light. The moon does the same at night, fainter, and rain leaves only soft light.
+- The light of a window grows weaker the further it lies from the window, and its far end is a little softer.
 - Panes shine in the colour of the hour, and coloured glass throws its own colours. Tables, pots and pillars stand in the way of a beam.
 - Light the game painted on the floor in front of windows is taken away, so there is only one light.
 - Dungeons, caves and a few houses get lamps on their walls, drawn with the game's own lamp and its moving flame. They are only part of the light: walls, chests and secrets of the game stay where they are, and with the light off no lamp hangs there. A room the game keeps dark gets none.
@@ -58,6 +61,7 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - No light goes past the walls of a room. With **Hide Space Beyond Walls** on, that space is black in dungeons as well.
 - The game's small black oval is gone in rooms too. Whatever flies has a soft shadow apart from it, lower and softer the higher it is, and whatever crawls touches its shadow. Rings, chain links, balls and necks each have their own.
 - Whoever walks under a walkway leaves no shadow on top of it.
+- Tables, stools, chests and pots have one soft shadow that falls to the side, like Link's.
 - The middle of a room gets light thrown back from floor and walls, the corners stay darker, and everybody has a shadow.
 - How bright a kind of place is by day and at night stands under `rooms` in the light data file. A single room can have its own numbers there.
 

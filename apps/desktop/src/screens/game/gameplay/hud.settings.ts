@@ -42,6 +42,7 @@ const sections: SectionDef[] = [
       { key: 'titleMotion', label: msg('settings-hud:title-motion.label'), description: msg('settings-hud:title-motion.description'), keywords: 'title motion parallax drift clouds still', control: { kind: 'choice', options: titleMotions } },
       { key: 'titleSword', label: msg('settings-hud:title-sword.label'), description: msg('settings-hud:title-sword.description'), hint: msg('settings-hud:title-sword.hint'), keywords: 'title sword fighter master tempered golden progress' },
       { key: 'titleFollowsProgress', label: msg('settings-hud:title-follows-progress.label'), description: msg('settings-hud:title-follows-progress.description'), keywords: 'title progress save sword tier dark world' },
+      { key: 'fileSelectLook', label: msg('settings-hud:file-select-look.label'), description: msg('settings-hud:file-select-look.description'), keywords: 'file select save copy erase name entry enhanced majora modern relic original japanese look menu' },
     ],
   },
   {
@@ -49,7 +50,6 @@ const sections: SectionDef[] = [
     title: msg('settings-hud:section.hud-language.title'),
     items: [
       { key: 'langMenuScreens', label: msg('settings-hud:lang-menu-screens.label'), description: msg('settings-hud:lang-menu-screens.description'), keywords: 'language file select name entry copy erase menu screens translation graphics' },
-      { key: 'jaFileSelectStyle', label: msg('settings-hud:ja-file-select-style.label'), description: msg('settings-hud:ja-file-select-style.description'), keywords: 'japanese cartridge graphics intro hud copyright file select style' },
       { key: 'langPauseWords', label: msg('settings-hud:lang-pause-words.label'), description: msg('settings-hud:lang-pause-words.description'), keywords: 'language pause menu words text translation graphics' },
       { key: 'langMapLabels', label: msg('settings-hud:lang-map-labels.label'), description: msg('settings-hud:lang-map-labels.description'), keywords: 'language map dungeon floor labels translation graphics' },
       { key: 'langEndingCredits', label: msg('settings-hud:lang-ending-credits.label'), description: msg('settings-hud:lang-ending-credits.description'), keywords: 'language ending credits captions translation graphics' },
@@ -62,7 +62,7 @@ const sections: SectionDef[] = [
       { key: 'hudMode', label: msg('settings-hud:hud-mode.label'), description: msg('settings-hud:hud-mode.description'), hint: msg('settings-hud:hud-mode.hint'), keywords: 'hud mode original enhanced overlay', control: { kind: 'choice', options: drawChoices } },
       { key: 'hudEnhancedParts', label: msg('settings-hud:hud-enhanced-parts.label'), description: msg('settings-hud:hud-enhanced-parts.description'), keywords: 'hud parts main pause enhanced toggle', control: { kind: 'multi', options: enhancedParts } },
       { key: 'hudStyle', label: msg('settings-hud:hud-style.label'), description: msg('settings-hud:hud-style.description'), keywords: 'hud style original modern theme sprites widescreen pause menu control scheme slots' },
-      { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom', visible: hudLayoutOffered },
+      { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom large clear big bold text small screen video stream', visible: hudLayoutOffered },
       { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'hud streamer mode stream hide hides player names server address room code seed spoiler save panel privacy' },
       { key: 'hudRatio', label: msg('settings-hud:hud-ratio.label'), description: msg('settings-hud:hud-ratio.description'), keywords: 'hud ratio aspect match widescreen' },
     ],

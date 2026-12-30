@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { roomLightsOf } from '@rotp/game-data';
+import { weatherNow } from '../../hd-weather/weather-now';
 import type { CoreRoom } from '../core-frame';
 import { nightShare } from '../day-cycle';
 import { colorOf } from '../renderer/color-of';
@@ -11,9 +12,11 @@ import { mixedColor } from './mixed-color';
 import { roomBase } from './room-base';
 import { roomDay } from './room-day';
 
-const roomLook = ({ project, core }: LiveFrame, room: CoreRoom, { hour, flames }: { hour: number; flames: number }): Omit<RoomLook, 'waterOver' | 'movedLamps'> => {
+const roomLook = ({ project, core, time }: LiveFrame, room: CoreRoom, { hour, flames }: { hour: number; flames: number }): Omit<RoomLook, 'waterOver' | 'movedLamps'> => {
   const { day, dayStrength, night, nightStrength, nightAlone, corners, lampsByDay, lamps, windows } = roomBase(project.rooms, roomLightsOf(room.index)?.place, room.index);
-  const darkness = nightShare(hour), light = roomDay(project, hour, core.isRaining || core.stage < DRY_STAGE);
+  const darkness = nightShare(hour), light = roomDay(project, hour, {
+    isRaining: core.isRaining || core.stage < DRY_STAGE, gloom: weatherNow.at(time).shower.gloom,
+  });
   const scaled = ([red, green, blue]: LightColor): LightColor => [red * windows, green * windows, blue * windows];
   return {
     ambient: 1 - room.darkness, flames, plain: room.original, corners, lamps: lampsByDay * (1 - darkness) + lamps * darkness, fire: darkness, hidesBeyond: hidesBeyond(project.rooms.rooms[room.index]), day: { ...light, sun: scaled(light.sun), sky: scaled(light.sky) },

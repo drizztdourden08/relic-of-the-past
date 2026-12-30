@@ -3,6 +3,7 @@ import { PAST_LAND } from './past-land';
 
 const PICTURE_MAIN = `
 const float CEILING = 0.9;
+const float UNDER_FEET = 0.82;
 vec3 g_light = vec3(1.0);
 const vec2 PALE_TAPS[8] = vec2[8](
   vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0), vec2(2.0), vec2(-2.0, 2.0), vec2(2.0, -2.0), vec2(-2.0)
@@ -126,8 +127,8 @@ void main() {
       spot.normal = normalize(mix(spot.normal, vec3(slope, sqrt(max(0.05, 1.0 - dot(slope, slope)))), paint.a));
       spot.mirror = relief.b * paint.a;
     }
-    color = shine(art, spot, area, frame);
-    if (isWet(mask.r, area) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
+    color = shine(art, spot, area, frame) * (1.0 - UNDER_FEET * spot.feet);
+    if (isWet(mask.r) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
     if (paint.a > 0.0) color += glitter(texture(u_relief, wet / u_frame).a);
   }

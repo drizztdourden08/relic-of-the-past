@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind types */
-import type { ShadowPart } from '../../shadow-casting-types';
+import type { ShadowObject, ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
+import type { LightSpot, SceneWindows, WindowHours } from '../windows';
 
 type LevelCell = number | null | 'cliff' | 'eased';
 
@@ -71,6 +72,8 @@ interface SceneLamp {
   strength: number;
   color: string;
   isWindow?: boolean;
+  isDoor?: boolean;
+  hours?: WindowHours;
 }
 
 interface SceneWindow {
@@ -103,6 +106,7 @@ interface LightScene {
   lamps: SceneLamp[];
   highest: number;
   land: Uint8ClampedArray | null;
+  panes: SceneWindows | null;
   windows: readonly SceneWindow[];
   glass: Uint8Array | null;
   added: Uint8Array | null;
@@ -119,10 +123,12 @@ interface SceneDraft {
   hangFrom: Float32Array;
   hangTo: Float32Array;
   hangLeaves: Uint8Array;
+  hangAbove: Float32Array;
   leaves: Uint8Array;
   planLeaves: Uint8Array;
   tint: Uint8Array | null;
   glow: Uint8Array;
+  feet: Uint8Array;
   sky: Uint8Array;
   water: Uint8Array;
 }
@@ -141,6 +147,7 @@ type SceneStep = () => SceneStep | LightScene;
 interface DrawnObjects {
   draft: SceneDraft;
   lamps: SceneLamp[];
+  spots: LightSpot[];
 }
 
 type LaidGround = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'>;
@@ -192,7 +199,9 @@ interface SurfacePoint {
   normalY: number;
 }
 
+type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
+
 export type {
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
 };

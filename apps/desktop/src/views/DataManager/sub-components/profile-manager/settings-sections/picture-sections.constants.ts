@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { capitalizeSetting } from './capitalize-setting';
+import { fileSelectLookName } from './file-select-look-name';
 import type { SettingsSection } from './settings-sections.type';
 
 const DISPLAY_SECTION: SettingsSection = {
@@ -30,6 +31,7 @@ const GRAPHICS_SECTION: SettingsSection = {
     { key: 'dimFlashes', label: msg('data-manager:settings-sections.label.dim-flashes') },
     { key: 'postProcessingShadows', label: msg('data-manager:settings-sections.label.post-processing-shadows') },
     { key: 'hdWeather', label: msg('data-manager:settings-sections.label.hd-weather') },
+    { key: 'rainShowers', label: msg('data-manager:settings-sections.label.rain-showers') },
     { key: 'lightTime', label: msg('data-manager:settings-sections.label.light-time') },
     { key: 'lightDayMinutes', label: msg('data-manager:settings-sections.label.light-day-minutes') },
     { key: 'lightHour', label: msg('data-manager:settings-sections.label.light-hour') },
@@ -55,11 +57,11 @@ const HUD_SECTION: SettingsSection = {
     { key: 'hudCountdownStyle', label: msg('data-manager:settings-sections.label.hud-countdown-style'), format: (v, t) => capitalizeSetting(v, 'pixel', t) },
     { key: 'mapMemory', label: msg('data-manager:settings-sections.label.map-memory') },
     { key: 'hudStreamerMode', label: msg('data-manager:settings-sections.label.hud-streamer-mode') },
+    { key: 'fileSelectLook', label: msg('data-manager:settings-sections.label.file-select-look'), format: fileSelectLookName },
     { key: 'titleScreen', label: msg('data-manager:settings-sections.label.title-screen'), format: (v, t) => capitalizeSetting(v, 'original', t) },
     { key: 'titleMotion', label: msg('data-manager:settings-sections.label.title-motion'), format: (v, t) => capitalizeSetting(v, 'still', t) },
     { key: 'titleFollowsProgress', label: msg('data-manager:settings-sections.label.title-follows-progress') },
     { key: 'langMenuScreens', label: msg('data-manager:settings-sections.label.lang-menu-screens') },
-    { key: 'jaFileSelectStyle', label: msg('data-manager:settings-sections.label.ja-file-select-style') },
     { key: 'langPauseWords', label: msg('data-manager:settings-sections.label.lang-pause-words') },
     { key: 'langMapLabels', label: msg('data-manager:settings-sections.label.lang-map-labels') },
     { key: 'langEndingCredits', label: msg('data-manager:settings-sections.label.lang-ending-credits') },

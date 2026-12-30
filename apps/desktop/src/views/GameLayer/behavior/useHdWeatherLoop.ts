@@ -6,6 +6,7 @@ import { useDayClockStore } from '@app/stores/day-clock-store';
 import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
 import { keepPace } from './keep-pace';
+import { rainVolumes } from './rain-volumes';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { DRAWN_LAYERS, LESS_MOTION_QUERY, WEATHER_USER } from './useHdWeatherLoop.constants';
 import type { HdWeatherLoopParams, WeatherPicture } from './useHdWeatherLoop.type';
@@ -49,14 +50,17 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
       if (!isAsked() || !step || !picture) {
         if (isAsked()) keepPace(pace, time);
         arm(false);
+        weather.sound.stop();
         fxCanvas.hidden = true;
         return;
       }
       arm(true);
       weatherNow.setGentle(isGentle());
+      weatherNow.setShowers(liveSettingsNow()?.rainShowers ?? 'off');
       weatherNow.setHour(useDayClockStore.getState().hour);
       const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time });
       fxCanvas.hidden = !isDrawn;
+      weather.sound.follow(rainVolumes(liveSettingsNow()));
       if (isDrawn) keepPace(pace, time);
     },
   });

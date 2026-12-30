@@ -6,6 +6,7 @@ import type { LightColor, RoomDay } from '../renderer/renderer.type';
 import { skyLight } from '../renderer/sky-light';
 import { FULL_MOON, FULL_SUN, HOUR_STEPS, NO_DAY, NO_SUN, PANE_TINT, SKY_TINT, WHITE_LIGHT } from './live-scene.constants';
 import { mixedColor } from './mixed-color';
+import { overcastDay } from './overcast-day';
 
 const brightened = (color: LightColor, strength: number): LightColor => {
   const scale = strength / Math.max(0.01, ...color);
@@ -29,10 +30,11 @@ const greyDay = ({ rain, moon }: RoomDaylight, hour: number): RoomDay => {
   return { ...NO_DAY, sun: NO_SUN, sky: mixedColor(colorOf(rain.tint, rain.sky), colorOf(moon.tint, moon.sky), night), pane: mixedColor(rain.pane, moon.pane, night) };
 };
 
-const roomDay = ({ moods, cycles, rooms: { daylight } }: ShadowCastingProject, wholeHour: number, isRaining: boolean): RoomDay => {
+const roomDay = ({ moods, cycles, rooms: { daylight } }: ShadowCastingProject, wholeHour: number, { isRaining, gloom }: { isRaining: boolean; gloom: number }): RoomDay => {
   if (!daylight) return NO_DAY;
   const hour = Math.round(wholeHour * HOUR_STEPS) / HOUR_STEPS, mood = moodAtHour(moods, cycles.light, hour);
-  return isRaining || !mood ? greyDay(daylight, hour) : clearDay(daylight, mood, hour);
+  const grey = greyDay(daylight, hour);
+  return isRaining || !mood ? grey : overcastDay(clearDay(daylight, mood, hour), grey, gloom);
 };
 
 export { roomDay };
