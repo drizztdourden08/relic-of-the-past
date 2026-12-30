@@ -2,27 +2,10 @@
 import { createPass } from '../../shadow-casting/gl-passes/create-pass';
 import { createTexture } from '../../webgl/gl-helpers';
 import { PATCH_SIDE } from '../sword-glow.constants';
-import type { BladeNow, Point } from '../sword-glow.type';
 import { BLADE_FRAG } from './blade-frag';
+import { SPARK_POWER } from './blade-pass.constants';
+import type { BladeDraw, BladePass } from './blade-pass.type';
 import { createSparkPoints } from './create-spark-points';
-
-interface BladeDraw {
-  now: BladeNow;
-  picture: WebGLTexture;
-  mask: WebGLTexture;
-  view: { width: number; height: number };
-  world: Point;
-  time: number;
-  strength: number;
-  isCalm: boolean;
-}
-
-interface BladePass {
-  draw: (draw: BladeDraw) => void;
-  dispose: () => void;
-}
-
-const SPARK_POWER = { least: 0.25, share: 0.75 } as const;
 
 const createBladePass = (gl: WebGL2RenderingContext, quad: WebGLBuffer): BladePass | null => {
   const pass = createPass(gl, quad, BLADE_FRAG), points = createSparkPoints(gl), texture = createTexture(gl);
@@ -58,4 +41,3 @@ const createBladePass = (gl: WebGL2RenderingContext, quad: WebGLBuffer): BladePa
 };
 
 export { createBladePass };
-export type { BladePass };

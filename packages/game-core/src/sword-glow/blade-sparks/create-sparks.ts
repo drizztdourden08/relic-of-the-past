@@ -1,14 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import type { Blade, BladeWish, Point, Spark } from '../sword-glow.type';
+import type { BladeWish, Point, Spark } from '../sword-glow.type';
 import { arcPoints } from './arc-points';
 import { CALM_SHARE, DRIFT, FARTHEST_MOVE, FRAME_MS, HELD_MS, JITTER, LASTS_MS, LEAST_MOVE, MOST_SPARKS, PALE_SHARE, PER_PX, STAR_SHARE } from './blade-sparks.constants';
-
-interface SparkFrame {
-  blade: Blade | null;
-  world: Point;
-  time: number;
-  wish: BladeWish;
-}
+import type { ArcPoint, SparkFrame } from './blade-sparks.type';
 
 const moved = ([x, y]: Point, [across, down]: Point): Point => [x + across, y + down];
 const jitter = (): number => (Math.random() * 2 - 1) * JITTER;
@@ -16,7 +10,7 @@ const jitter = (): number => (Math.random() * 2 - 1) * JITTER;
 const createSparks = (): { follow: (frame: SparkFrame) => readonly Spark[]; clear: () => void } => {
   const now: { sparks: Spark[]; tip: Point | null; nextHeld: number } = { sparks: [], tip: null, nextHeld: 0 };
 
-  const sparkAt = (at: Point, along: Point, out: Point, born: number, { isSpinning, isCalm }: BladeWish): Spark => {
+  const sparkAt = ({ at, along, out }: Omit<ArcPoint, 'share'>, born: number, { isSpinning, isCalm }: BladeWish): Spark => {
     const push = 0.4 + Math.random() * 0.9;
     return {
       x: at[0] + jitter(), y: at[1] + jitter(), born, lasts: (LASTS_MS.least + Math.random() ** 2 * LASTS_MS.spread) * (isSpinning ? LASTS_MS.spin : 1),
@@ -29,13 +23,13 @@ const createSparks = (): { follow: (frame: SparkFrame) => readonly Spark[]; clea
     const far = Math.hypot(to[0] - from[0], to[1] - from[1]);
     if (far < LEAST_MOVE || far > FARTHEST_MOVE) return [];
     const wanted = far * (wish.isSpinning ? PER_PX.spin : PER_PX.swing) * (wish.isCalm ? CALM_SHARE : 1);
-    return arcPoints(body, from, to, Math.floor(wanted + Math.random())).map(({ at, along, out, share }) => sparkAt(at, along, out, time - (1 - share) * FRAME_MS, wish));
+    return arcPoints(body, from, to, Math.floor(wanted + Math.random())).map((point) => sparkAt(point, time - (1 - point.share) * FRAME_MS, wish));
   };
 
   const held = (tip: Point, { time, wish }: SparkFrame): Spark[] => {
     if (time < now.nextHeld) return [];
     now.nextHeld = time + HELD_MS * (0.6 + Math.random() * 0.8) * (wish.isCalm ? 2 : 1);
-    return [sparkAt(tip, [0, 0], [0, 0], time, wish)];
+    return [sparkAt({ at: tip, along: [0, 0], out: [0, 0] }, time, wish)];
   };
 
   return {

@@ -1,20 +1,19 @@
 /* @layer bridge-wasm @kind logic */
-import { HALO_PX, PATCH_SIDE } from '../sword-glow.constants';
+import { PATCH_SIDE } from '../sword-glow.constants';
 import type { Blade, BladePatch } from '../sword-glow.type';
+import { HALO_STEPS } from './halo-steps.constants';
+
+const isInside = (col: number, row: number): boolean => Math.min(col, row) >= 0 && Math.max(col, row) < PATCH_SIDE;
 
 const patchOf = ({ pixels, hilt, tip }: Blade): BladePatch => {
   const left = Math.round((hilt[0] + tip[0] - PATCH_SIDE) / 2), top = Math.round((hilt[1] + tip[1] - PATCH_SIDE) / 2);
   const data = new Uint8Array(PATCH_SIDE * PATCH_SIDE * 2);
   for (const [x, y] of pixels) {
-    const col = x - left, row = y - top;
-    for (let down = -HALO_PX; down <= HALO_PX; down += 1) {
-      for (let across = -HALO_PX; across <= HALO_PX; across += 1) {
-        const c = col + across, r = row + down, near = 1 - Math.hypot(across, down) / (HALO_PX + 0.5);
-        if (near <= 0 || c < 0 || r < 0 || c >= PATCH_SIDE || r >= PATCH_SIDE) continue;
-        const at = (r * PATCH_SIDE + c) * 2;
-        data[at + 1] = Math.max(data[at + 1] ?? 0, near * 255);
-        if (across === 0 && down === 0) data[at] = 255;
-      }
+    if (!isInside(x - left, y - top)) continue;
+    data[((y - top) * PATCH_SIDE + x - left) * 2] = 255;
+    for (const [across, down, near] of HALO_STEPS) {
+      const col = x - left + across, row = y - top + down, at = (row * PATCH_SIDE + col) * 2 + 1;
+      if (isInside(col, row)) data[at] = Math.max(data[at] ?? 0, near * 255);
     }
   }
   return { data, left, top };

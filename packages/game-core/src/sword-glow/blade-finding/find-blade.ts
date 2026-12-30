@@ -2,12 +2,8 @@
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { BODY_UP, EDGE_ENTRY, LINK_CAST, SHINE_ENTRY, SPRITE_LAYER, TIP_PIXELS } from '../sword-glow.constants';
 import type { Blade, Point } from '../sword-glow.type';
+import type { BladeColors } from './find-blade.type';
 import { toneOf } from './tone-of';
-
-interface BladeColors {
-  entries: Uint8Array;
-  palette: Uint16Array;
-}
 
 const middleOf = (points: readonly Point[]): Point => {
   const [across, down] = points.reduce<[number, number]>((sum, [x, y]) => [sum[0] + x, sum[1] + y], [0, 0]);

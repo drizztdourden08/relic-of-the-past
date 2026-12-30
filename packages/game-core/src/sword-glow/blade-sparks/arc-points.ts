@@ -1,12 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { Point } from '../sword-glow.type';
-
-interface ArcPoint {
-  at: Point;
-  along: Point;
-  out: Point;
-  share: number;
-}
+import type { ArcPoint } from './blade-sparks.type';
 
 const nearestTurn = (turn: number): number => turn - 2 * Math.PI * Math.round(turn / (2 * Math.PI));
 
