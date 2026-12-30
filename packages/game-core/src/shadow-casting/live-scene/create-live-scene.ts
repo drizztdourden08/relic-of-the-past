@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import type { ShadowMood } from '../../shadow-casting-types';
+import { createClock } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
@@ -8,15 +9,15 @@ import { framePlaces } from './frame-places';
 import { frameState } from './frame-state';
 import { isCut } from './is-cut';
 import { isLit } from './is-lit';
-import { FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
+import { FADE_PER_MS, LONGEST_STEP_MS, PLAYED_MODULES } from './live-scene.constants';
 import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
-import { pickMood } from './pick-mood';
+import { moodNow } from './mood-now';
 import { toward } from './toward';
 
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
-  const state: LiveState = { strength: 0, clearness: 1, mood: null, lastTime: 0 };
+  const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, lastTime: 0 };
   const places = createLivePlaces(renderer);
-  const mixer = createLightMixer();
+  const mixer = createLightMixer(), clock = createClock();
   const inside = createLiveRoom(renderer, mixer);
 
   const fade = (isWanted: boolean, clearness: number, time: number): void => {
@@ -42,7 +43,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     renderer.render({
       picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
       mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
-      places: framePlaces(places.list(), frame), ...mixer.mix(frame), ...frameState(core),
+      places: framePlaces(places.list(), frame), ...mixer.mix(frame), ...frameState(core, state.hour),
     });
   };
 
@@ -59,16 +60,17 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       renderer.clear();
     },
     draw: (frame) => {
-      const { room } = frame.core;
+      const { room, mainModule } = frame.core;
+      state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
       if (room) {
         leaveOutside();
-        if (inside.draw(frame, room)) return 'room';
+        if (inside.draw(frame, room, state.hour)) return 'room';
         renderer.clear();
         return 'none';
       }
       inside.rest();
       follow(frame);
-      const mood = pickMood(frame.project, frame.core) ?? state.mood;
+      const mood = moodNow(frame.project, frame.core, { mode: frame.clock.mode, hour: state.hour }) ?? state.mood;
       if (state.strength > 0 && mood) {
         show(mood, frame);
         return 'outside';

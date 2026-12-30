@@ -264,6 +264,9 @@
   "settings-sections.label.pixel-perfect": "Pixel perfeito",
   "settings-sections.label.post-processing-shadows": "Luz e sombras",
   "settings-sections.label.hd-weather": "Clima em HD",
+  "settings-sections.label.light-time": "Hora do dia",
+  "settings-sections.label.light-day-minutes": "Duração de um dia",
+  "settings-sections.label.light-hour": "Hora",
   "settings-sections.label.prefill-file-name": "Preencher nome do arquivo",
   "settings-sections.label.reset-msu-at-title": "Reiniciar MSU no título",
   "settings-sections.label.resume-msu": "Retomar MSU",
@@ -497,5 +500,6 @@
   "settings-sections.label.grove-games": "Jogos na clareira",
   "option-tabs.presets": "Presets",
   "option-tabs.preset-start": "Os valores iniciais desta parte.",
-  "option-tabs.tricks": "Truques"
+  "option-tabs.tricks": "Truques",
+  "option-tabs.enemies": "Inimigos"
 }

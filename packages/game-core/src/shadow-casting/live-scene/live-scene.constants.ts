@@ -1,5 +1,4 @@
 /* @layer bridge-wasm @kind constants */
-import type { FrameClock } from '../renderer';
 import type { RoomState } from './live-scene.type';
 
 const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b]);
@@ -17,17 +16,13 @@ const DARK_WORLD_BIT = 0x40;
 const NO_AREA = -1;
 const DUNGEON_MODULE = 0x07;
 const ROOM_GRID = 16;
-const LINK_KIND = 16;
-const HAND_AHEAD_PX = 5;
-const HAND_UP_PX = 7;
+const PLAYED_MODULES: ReadonlySet<number> = new Set([0x07, 0x09, 0x0b]);
 const EMPTY_ROOM: RoomState = {
-  index: NO_AREA, words: null, scene: null, base: null, coming: null, hasCone: false, sinceLook: 0, strength: 0, lastTime: 0,
+  index: NO_AREA, words: null, scene: null, base: null, coming: null, isDark: false, sinceLook: 0, strength: 0, lastTime: 0,
 };
-const NOON: FrameClock = { hour: 12, night: 0 };
-const FACING_WAYS = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;
 
 export {
-  AREA_GRID, AREA_PX, DARK_WORLD_BIT, DUNGEON_MODULE, EMPTY_ROOM, FACING_WAYS, FADE_PER_MS, FIRST_SCROLL_STEP, HAND_AHEAD_PX, HAND_UP_PX,
-  KEPT_PLACES, LAST_SCROLL_STEP, LINK_KIND, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NOON, NO_AREA, PAUSE_MODULE, ROOM_GRID,
+  AREA_GRID, AREA_PX, DARK_WORLD_BIT, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP,
+  KEPT_PLACES, LAST_SCROLL_STEP, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE, PLAYED_MODULES, ROOM_GRID,
   TILES_READY_STEP,
 };

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { ATTRIBUTE_MASK, PALETTE_ROW_MASK, PALETTE_SHIFT, TILE_PX } from './area-tiles.constants';
 import type { AreaPixels, AreaTiles } from './area-tiles.type';
+import { inkEntries } from './ink-entries';
 import { tileReader } from './tile-reader';
 
 const readAreaPixels = (area: AreaTiles): AreaPixels => {
@@ -9,6 +10,7 @@ const readAreaPixels = (area: AreaTiles): AreaPixels => {
   const out: AreaPixels = {
     cols, rows, width, height: rows * TILE_PX,
     entries: new Uint8Array(width * rows * TILE_PX),
+    isInk: inkEntries(area.cgram),
     hashes: new Uint32Array(cols * rows),
     attributes: new Uint8Array(cols * rows),
   };

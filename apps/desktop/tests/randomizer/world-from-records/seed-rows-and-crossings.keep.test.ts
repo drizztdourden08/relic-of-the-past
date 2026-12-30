@@ -50,7 +50,7 @@ describeDataset('the records say which rows a seed fills', { tags: ['standard'] 
     expect(placeless.length).toBeLessThanOrEqual(PLACELESS_ROWS_AT_MOST);
   });
 
-  it('holds sixteen regions no screen carries, which is why a screen cannot answer for this', () => {
+  it('holds seventeen regions no screen carries, which is why a screen cannot answer for this', () => {
     const owned = new Set(all('screen').map((screen) => screen.regionId));
     const screenless = regionRecords().filter((region) => !owned.has(region.id));
     expect(screenless.length).toBeLessThanOrEqual(SCREENLESS_REGIONS_AT_MOST);

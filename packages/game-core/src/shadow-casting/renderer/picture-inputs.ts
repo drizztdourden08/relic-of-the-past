@@ -3,17 +3,19 @@ import { wetFloats } from '../../hd-weather/door-passes';
 import { castList } from './cast-list';
 import { castLights } from './cast-lights';
 import { colorOf } from './color-of';
+import { duskOf } from './dusk-of';
 import { flashVectors } from './flash-vectors';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, PictureLight, SceneSlot, ShownPlace } from './renderer.type';
 
-const layerTextures = ({ picture, mask, layers: { casts, live, paint, relief, sky } }: Renderer, { textures, layers }: SceneSlot): Record<string, WebGLTexture> => {
-  const { light, lamps, shade } = layers;
+const layerTextures = ({ picture, mask, layers: { casts, flashCasts, live, paint, relief, sky } }: Renderer, { textures, layers }: SceneSlot): Record<string, WebGLTexture> => {
+  const { light, flash, lamps, shade } = layers;
   if (!light || !lamps || !shade || !casts || !live) return {};
   return {
     u_picture: picture, u_mask: mask, u_surface: textures.surface, u_marks: textures.marks,
     u_light: light.texture, u_lamps: lamps.texture, u_shade: shade.texture, u_casts: casts.texture, u_live: live.texture,
     u_paint: paint?.texture ?? picture, u_relief: relief?.texture ?? picture, u_sky: sky?.texture ?? picture,
+    u_flashLight: flash?.texture ?? picture, u_flashCasts: flashCasts?.texture ?? picture,
   };
 };
 
@@ -22,7 +24,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, pla
   const { colors, air } = mood;
   return {
     textures: layerTextures(renderer, slot),
-    floats: { u_time: time / 1000, u_strength: strength, ...wetFloats(time) },
+    floats: { u_time: time / 1000, u_strength: strength, u_dusk: duskOf(mood), ...wetFloats(time) },
     vectors: {
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],

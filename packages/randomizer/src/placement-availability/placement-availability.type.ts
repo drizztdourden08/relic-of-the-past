@@ -13,7 +13,7 @@ interface PlacementReadRequest extends Partial<LogicToggles> {
   placement: Placement;
   completedLocations: ReadonlySet<LocationKey>;
   completedCheckIds: Iterable<string>;
-  heldItems?: Iterable<ItemKey>;
+  heldItems?: Iterable<string>;
 }
 
 type PlacementAvailabilityArgs = [

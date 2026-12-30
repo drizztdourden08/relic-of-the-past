@@ -30,6 +30,12 @@ interface LightSource {
   find: (frame: LightSourceFrame) => FoundLights;
 }
 
+interface LinkFlame {
+  angle: number;
+  x: number;
+  y: number;
+}
+
 interface KeptLight {
   light: MovingLight;
   fade: number;
@@ -45,4 +51,4 @@ interface LightMixer {
   clear: () => void;
 }
 
-export type { FoundLights, KeptLight, LightMixer, LightSource, LightSourceFrame, MixedLights, MovingLight };
+export type { FoundLights, KeptLight, LightMixer, LightSource, LightSourceFrame, LinkFlame, MixedLights, MovingLight };

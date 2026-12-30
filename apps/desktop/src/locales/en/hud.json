@@ -26,7 +26,7 @@
   "variable.life-current.note": "Eighths - one heart is 8. 0 to life_max.",
   "variable.life-max.note": "Capacity, also in eighths. 8-160 (20 containers = 160).",
   "variable.magic-current.note": "Raw magic power. 0-128, a full bar.",
-  "variable.magic-max.note": "Constant 128 today; present so a layout never hard-codes it.",
+  "variable.magic-max.note": "128 once the player has magic, 0 before. Hide the bar while it is 0.",
   "variable.notice-has-detail.note": "1 when the notice has a second line.",
   "variable.notice-has-picture.note": "1 when the notice has a picture.",
   "variable.notice-kind.note": "1 item, 2 check, 3 connection, 4 place. Set for each notice; 0 on the screen.",
@@ -582,6 +582,8 @@
   "schema.controls.dpad-ground": "Behind the D-pad",
   "schema.glyph.live": "Shows held directions",
   "schema.glyph.live.note": "For the D-pad: draws the one of the controller in use, and a held direction lights up.",
+  "schema.countdown.bare": "Without its number",
+  "schema.countdown.bare.note": "A text of the layout shows the seconds, countdown_seconds, in a typeface of its own.",
   "variable.control-fill.note": "How much of its square the button picture fills, 0 to 1.",
   "variable.control-keys.note": "1 when the player uses a keyboard.",
   "variable.dpad-held.note": "The held directions of the D-pad, added up: 1 up, 2 down, 4 left, 8 right.",
@@ -729,6 +731,8 @@
   "map.floor.water": "Water",
   "map.floor.hidden": "Hidden",
   "variable.map-floors-named.note": "1 when the floors of the dungeon have names instead of numbers.",
+  "variable.goal-have.note": "How far you are with the goal of the seed.",
+  "variable.goal-need.note": "How much the goal of the seed asks for, 0 without a counter.",
   "variable.boss.note": "1 for the floor with the boss, once you hold the compass.",
   "variable.map-alone.note": "1 on the stream page of the map, where no menu lies behind it."
 }

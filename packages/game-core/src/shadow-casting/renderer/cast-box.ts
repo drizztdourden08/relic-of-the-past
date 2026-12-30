@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import type { Layer } from '../gl-passes';
-import { CAST_REACH } from './renderer.constants';
+import { castLength } from './cast-length';
+import { CAST_DROP } from './renderer.constants';
 import type { CastLight, LitPlace, StandingCast } from './renderer.type';
 
-const castBox = (cast: StandingCast, view: LitPlace & { width: number }, flat: CastLight['flat'], target: Layer) => {
+const castBox = (cast: StandingCast, view: LitPlace & { width: number }, light: CastLight, target: Layer) => {
+  const { flat } = light;
   const scale = target.width / view.width;
-  const tall = (cast.foot - cast.top) * CAST_REACH / flat[2] + 6;
+  const tall = castLength((cast.foot - cast.top) * cast.upright + CAST_DROP, light) + 6;
   const x = cast.x - view.left, y = cast.foot - view.top;
   const left = x - cast.halfWidth - 6 - Math.max(0, flat[0]) * tall;
   const right = x + cast.halfWidth + 6 + Math.max(0, -flat[0]) * tall;

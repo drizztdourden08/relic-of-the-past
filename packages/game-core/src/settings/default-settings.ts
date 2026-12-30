@@ -105,6 +105,9 @@ const DEFAULT_SETTINGS: GameSettings = {
   overworldEdgeEffect: true,
   postProcessingShadows: false,
   hdWeather: false,
+  lightTime: 'moves',
+  lightHour: 12,
+  lightDayMinutes: 24,
   hideSpaceBeyondWalls: true,
   clearOldRoomEnemies: false,
 

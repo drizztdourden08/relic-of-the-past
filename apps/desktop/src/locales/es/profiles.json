@@ -1,6 +1,8 @@
 {
   "controls.absent.note": "Se conservan para ranuras que este perfil ya no tiene. Vuelven si añades las ranuras otra vez.",
   "controls.assignment.action": "Acción",
+  "controls.assignment.cancel": "Volver",
+  "controls.assignment.map": "Mapa",
   "controls.assignment.item": "Objeto",
   "controls.assignment.none": "Sin asignar",
   "controls.assignment.sword": "Espada",

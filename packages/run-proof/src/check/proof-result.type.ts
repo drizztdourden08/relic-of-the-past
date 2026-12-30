@@ -1,5 +1,5 @@
 /* @layer shared-run @kind types */
-type ProofState = 'confirmed' | 'different' | 'unchecked';
+type ProofState = 'confirmed' | 'slow' | 'different' | 'unchecked';
 
 type FindingKind = 'memory' | 'forbidden' | 'settings' | 'slow' | 'save' | 'head' | 'start' | 'setup' | 'no-setup' | 'mark' | 'no-mark';
 
@@ -19,6 +19,7 @@ interface ProofResult {
   frames: number;
   checks: number;
   marks: number;
+  slowPercent: number;
   tookMs: number;
 }
 

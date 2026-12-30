@@ -7,7 +7,7 @@ const usage = {
   avoidWhen: [{ case: 'A button in a screen.', use: 'Button' }],
   rules: [
     'Position it by its centre in px inside the overlay; it never takes touches itself.',
-    'Set dressed when the HUD draws an item or an action word on it; the label and the outline then step back.',
+    'Set dressed when the HUD draws an item or an action word on it; the label then makes room for it.',
   ],
   a11y: ['It is decoration over the game picture; the overlay owns the touches.'],
   buildingBlock: true,

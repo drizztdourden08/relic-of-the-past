@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { Doors } from '../doors';
+import type { ShadowPicks } from './frame-light.type';
 import type { Dust, FrameLayers, Passes, SceneSlot, ShadowQuality } from './renderer.type';
 
 interface Renderer {
@@ -11,8 +12,10 @@ interface Renderer {
   slots: SceneSlot[];
   picture: WebGLTexture;
   mask: WebGLTexture;
+  plain: WebGLTexture;
   layers: FrameLayers;
   quality: ShadowQuality;
+  picks: ShadowPicks[];
 }
 
 export type { Renderer };

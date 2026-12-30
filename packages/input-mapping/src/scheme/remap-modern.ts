@@ -1,5 +1,5 @@
 /* @layer shared-input @kind logic */
-import { BIT } from './remap-modern.constants';
+import { BIT, ROLE_BITS } from './remap-modern.constants';
 import type { FunctionMask } from './function-mask';
 import type { ModernScheme, SlotAssignment } from '@rotp/game-data';
 import type { OwnsItem } from './remap-modern.type';
@@ -16,8 +16,7 @@ const remapModern = (pressed: FunctionMask, scheme: ModernScheme, ownsItem: Owns
   for (const slotIndex of slots) {
     const assignment: SlotAssignment | undefined = scheme.assignments[slotIndex];
     if (!assignment) continue;
-    if (assignment.kind === 'sword') mask |= BIT.B;
-    if (assignment.kind === 'action') mask |= BIT.A;
+    mask |= ROLE_BITS[assignment.kind] ?? 0;
     if (assignment.kind === 'item') {
       if (!ownsItem(assignment.hudItem)) continue;
       mask |= BIT.Y;

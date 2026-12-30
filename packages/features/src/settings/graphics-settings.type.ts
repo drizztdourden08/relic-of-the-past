@@ -18,6 +18,9 @@ interface GraphicsSettings {
   overworldEdgeEffect: boolean;
   postProcessingShadows: boolean;
   hdWeather: boolean;
+  lightTime: 'moves' | 'story' | 'fixed';
+  lightHour: number;
+  lightDayMinutes: number;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;
   coloredRupees: boolean;

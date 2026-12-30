@@ -9,5 +9,7 @@
   "pin.label": "Fixar cabeçalho",
   "pin.description": "Mantém o resumo e os filtros no lugar",
   "closed.label": "Quando fechado",
-  "closed.description": "Continuar notificando com este rastreador fechado"
+  "closed.description": "Continuar notificando com este rastreador fechado",
+  "goal.all": "Objetivo",
+  "goal.some": "Objetivo, bastam {count}"
 }

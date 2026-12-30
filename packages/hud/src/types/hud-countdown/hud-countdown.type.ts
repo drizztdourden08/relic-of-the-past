@@ -8,6 +8,7 @@ type HudCountdownVariantChoice = 'setting' | HudCountdownVariantId;
 interface HudCountdownSpec {
   type: 'countdown';
   variant?: HudCountdownVariantChoice;
+  bare?: boolean;
 }
 
 export type { HudCountdownSpec, HudCountdownVariantChoice };

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 const PICTURE_LIGHT = `
-struct Spot { vec3 normal; float lit; float corner; float rim; float leaves; float glow; float water; vec3 lamps; vec4 sky; float mirror; };
+struct Spot { vec3 normal; float lit; float corner; float leaves; float glow; float water; vec3 lamps; vec4 sky; float mirror; float flashLit; };
 
 float clouds(vec2 area) {
   vec2 at = (area + u_home) / 150.0 + vec2(u_time * 0.022, u_time * 0.009);
@@ -31,10 +31,6 @@ float stays(vec2 area) {
   vec2 alongside = 1.0 - smoothstep(vec2(0.1), vec2(0.5), abs(away));
   vec2 share = max(1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead), (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside);
   return (1.0 - share.x) * (1.0 - share.y);
-}
-
-float riseAt(vec2 area) {
-  return texelFetch(u_surface, ivec2(clamp(area, vec2(0.0), u_size - 1.0)), 0).y;
 }
 
 bool isApart(vec4 here, vec2 cell) {
@@ -72,19 +68,15 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.leaves = marks.r;
   spot.glow = marks.g;
   spot.water = marks.b;
-  vec2 back = -normalize(u_sun.xy) * -1.25;
-  vec2 middle = floor(area) + 0.5;
-  float drop = surface.y - 0.5 * (riseAt(middle + back) + riseAt(middle + vec2(back.x, 0.0) * 1.3));
-  spot.rim = surface.x > 1.0 ? smoothstep(4.0, 14.0, drop) * light.r * (1.0 - 0.6 * marks.r) : 0.0;
   spot.lit = mix(spot.lit, 1.0, 0.3 * marks.r);
   spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
   spot.sky = skyAt(area, frame);
+  spot.flashLit = topOf(u_flash) > 0.0 ? texture(u_flashLight, own / u_size).r * (1.0 - texture(u_flashCasts, frame / u_frame).r) : 1.0;
   spot.mirror = 0.0;
   if (marks.a > 0.5) {
     spot.normal = vec3(0.0, 0.0, 1.0);
     spot.lit = 1.0;
     spot.corner = 1.0;
-    spot.rim = 0.0;
   }
   return spot;
 }
@@ -104,11 +96,9 @@ Spot castSpot(vec2 area, vec2 frame, int number) {
   spot.leaves = 0.0;
   spot.glow = 0.0;
   spot.water = 0.0;
-  ivec2 toSun = ivec2(floor(frame) + round(normalize(u_sun.xy) * 1.2));
-  uint beside = texelFetch(u_mask, clamp(toSun, ivec2(0), ivec2(u_frame) - 1), 0).g;
-  spot.rim = beside == uint(number) ? 0.0 : spot.lit * 0.55;
   spot.lamps = texture(u_lamps, there).rgb * 2.0 + u_castLight[number].rgb;
   spot.sky = skyAt(vec2(area.x, foot), vec2(frame.x, foot - u_view.y));
+  spot.flashLit = 1.0;
   spot.mirror = 0.0;
   return spot;
 }

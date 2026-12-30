@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../gl-passes';
 import { drawShades } from './draw-shades';
+import { fadeStep } from './fade-step';
 import { liveLights } from './live-lights';
 import { LIVE_LIMIT, LIVE_SCALE } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
@@ -22,7 +23,9 @@ const drawLive = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   const { width, height } = frame.view;
   const target = layers.live = fitLayer(gl, layers.live, Math.round(width * LIVE_SCALE[quality]), Math.round(height * LIVE_SCALE[quality]), true);
   for (const [at, part] of shown.entries()) {
-    const live = liveLights(part, frame.lights, quality);
+    const picks = renderer.picks[at];
+    if (!picks) continue;
+    const live = liveLights(part, frame.lights, { quality, picks, step: fadeStep(picks, frame.time) });
     drawShades(renderer, frame, part, live.pairs);
     const scissor = at === 0 ? undefined : placeScissor(part, frame, target, false);
     if (scissor === null || !layers.shades || !layers.moreShades) continue;
