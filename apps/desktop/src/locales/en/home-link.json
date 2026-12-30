@@ -1,0 +1,7 @@
+{
+  "not-host": "This is not the host of this lobby.",
+  "expired": "The certificate of the host has run out, or a clock is wrong. Restart Archipelia on the host.",
+  "old-host": "The host needs a newer version of Archipelia.",
+  "no-code": "A phone can only join a lobby at home with its code.",
+  "plain-room": "This room is not encrypted. A phone can only join a room at home through the lobby of its race."
+}

@@ -7,6 +7,7 @@ import { partnerFinds } from '@app/game/together';
 import { MAX_PARTNER_ITEMS } from '../CheckToasts.constants';
 import { noticeOfEvent } from './notice-of-event';
 import { partnerNotice } from './partner-notice';
+import { withHomeTrouble } from './with-home-trouble';
 
 const startNoticeFeed = (tell: (notice: OnlineNotice) => void): (() => void) => {
   const connection: { unseen: OnlineNotice | null; last: string } = { unseen: null, last: '' };
@@ -27,7 +28,7 @@ const startNoticeFeed = (tell: (notice: OnlineNotice) => void): (() => void) => 
   const offEvents = onlineEvents.add((event) => {
     const notice = noticeOfEvent(event);
     if (notice === null) return;
-    if (notice.kind === 'connection') admitConnection(notice);
+    if (notice.kind === 'connection') admitConnection(withHomeTrouble(notice));
     else if (!isToastQuiet(0)) tell(notice);
   });
   const offFinds = partnerFinds.add(({ by, items }) => {
