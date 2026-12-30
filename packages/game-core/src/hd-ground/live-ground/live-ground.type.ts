@@ -51,6 +51,7 @@ interface GroundStore {
 }
 
 interface LiveGround {
+  isLeftAlone: () => boolean;
   follow: (look: GroundLook) => GroundScene | null;
   rest: () => void;
 }

@@ -11,7 +11,7 @@ import type { GroundFrame } from './useHdGround.type';
 import { wantsHdGround } from './wants-hd-ground';
 
 const paintHdGround = ({ renderer, live, picture, pace, time }: GroundFrame): boolean => {
-  const isStill = armGround(wantsHdGround(), pace);
+  const isStill = armGround(wantsHdGround(), pace, live.isLeftAlone());
   if (isStill === null) {
     live.rest();
     return false;
