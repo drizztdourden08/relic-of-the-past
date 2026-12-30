@@ -4,7 +4,7 @@ export { buildLightScene } from './build-light-scene';
 export { emptyDraft } from './empty-draft';
 export { groundHeights } from './ground-heights';
 export { PLAN_CHANNELS } from './height-scene.constants';
-export type { GroundBase, LightScene, SceneLamp } from './height-scene.type';
+export type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
 export { openGround } from './open-ground';
 export { outlineHas } from './outline-has';
 export { packScene } from './pack-scene';

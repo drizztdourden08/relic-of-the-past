@@ -18,6 +18,7 @@ interface FloorBorder {
 }
 
 interface RoomWork {
+  room: number;
   shown: ShownTiles;
   kinds: readonly LightKind[];
 }

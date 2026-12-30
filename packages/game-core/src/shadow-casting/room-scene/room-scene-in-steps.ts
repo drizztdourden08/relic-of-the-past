@@ -4,6 +4,7 @@ import type { AreaTiles } from '../area-tiles';
 import { emptyDraft, groundHeights, packScene, withSlopes } from '../height-scene';
 import type { GroundBase } from '../height-scene';
 import { flameLamps } from './flame-lamps';
+import { hangWalks } from './hang-walks';
 import { markRoof } from './mark-roof';
 import { roomLevels } from './room-levels';
 import { ROOM_SIDE, ROOM_SIZE, STANDING_HEIGHT } from './room-scene.constants';
@@ -11,9 +12,10 @@ import type { RoomLevels, RoomStep, RoomWork } from './room-scene.type';
 import { shownTiles } from './shown-tiles';
 import { withStanding } from './with-standing';
 
-const packStep = ({ shown, kinds }: RoomWork, { isRoof }: RoomLevels, base: GroundBase): RoomStep => () => {
+const packStep = ({ room, shown, kinds }: RoomWork, { isRoof }: RoomLevels, base: GroundBase): RoomStep => () => {
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
   markRoof(draft.sky, isRoof);
+  hangWalks(draft, room);
   return { scene: packScene(draft, base, flameLamps(shown.words, kinds)), base };
 };
 
@@ -29,7 +31,7 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
   return known && isKnown ? packStep(work, levels, known) : heightStep(work, levels);
 };
 
-const roomSceneInSteps = (tiles: AreaTiles, kinds: readonly LightKind[], known: GroundBase | null): RoomStep =>
-  () => levelStep({ shown: shownTiles(tiles), kinds }, known);
+const roomSceneInSteps = (tiles: AreaTiles, kinds: readonly LightKind[], known: GroundBase | null, room: number): RoomStep =>
+  () => levelStep({ room, shown: shownTiles(tiles), kinds }, known);
 
 export { roomSceneInSteps };
