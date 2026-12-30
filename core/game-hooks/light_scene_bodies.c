@@ -30,9 +30,17 @@ static int16 s_height[kSlots];
 
 static bool HasBodies(uint8 sprite) {
   switch (sprite) {
-  case 0x09: case 0x18: case 0x54: case kTrooper: case kHelmasaurKing:
-  case 0xca: case 0xcb: case 0xcc: case 0xcd: case 0xcf:
-    return true;
+    case 0x09:
+    case 0x18:
+    case 0x54:
+    case kTrooper:
+    case kHelmasaurKing:
+    case 0xca:
+    case 0xcb:
+    case 0xcc:
+    case 0xcd:
+    case 0xcf:
+      return true;
   }
   return false;
 }
@@ -91,7 +99,10 @@ static int Nearest(const Piece *p, bool down) {
     const int across = abs(Middle(p) - Middle(q)), along = abs(Level(p) - Level(q));
     const int away = down ? across * 4 + along : across + along;
     if (down ? across > 4 : (across > kNear || along > kNear)) continue;
-    if (away < least) { least = away; best = i; }
+    if (away < least) {
+      least = away;
+      best = i;
+    }
   }
   return best;
 }
