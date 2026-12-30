@@ -28,7 +28,7 @@ const ProfileCreateWizard = (props: ProfileCreateWizardProps) => {
 
   return (
     <OptionTabContext.Provider value={tabControl}>
-      <FormFrame>
+      <FormFrame stepId={wizard.current.id}>
         <Wizard
           wizard={frame}
           title={t('wizards:profile.title')}

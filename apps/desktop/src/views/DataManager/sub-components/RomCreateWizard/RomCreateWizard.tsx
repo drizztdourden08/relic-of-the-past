@@ -14,7 +14,7 @@ const RomCreateWizard = (props: RomCreateWizardProps) => {
   const { wizard, progress } = useRomWizard(props);
 
   return (
-    <FormFrame>
+    <FormFrame stepId={wizard.current.id}>
       <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:rom.title')} {...layout} onExit={onCancel}>
         <StepBody wizard={wizard} extraction={extraction} progress={progress} onKindChange={onKindChange} />
       </Wizard>

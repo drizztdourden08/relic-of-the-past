@@ -14,7 +14,7 @@ const LanguageCreateWizard = (props: LanguageCreateWizardProps) => {
   const { wizard, progress, patched } = useLanguageWizard({ sets, refresh, onCreated });
 
   return (
-    <FormFrame>
+    <FormFrame stepId={wizard.current.id}>
       <Wizard wizard={wizard} busy={patched.busy} title={t('wizards:language.title')} {...layout} onExit={onCancel}>
         <StepBody wizard={wizard} sets={sets} baseSets={baseSets} progress={progress} patched={patched} />
       </Wizard>

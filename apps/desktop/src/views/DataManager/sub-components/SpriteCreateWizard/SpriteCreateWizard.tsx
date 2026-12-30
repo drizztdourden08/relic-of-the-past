@@ -17,7 +17,7 @@ const SpriteCreateWizard = (props: SpriteCreateWizardProps) => {
   const { values, update } = wizard;
 
   return (
-    <FormFrame>
+    <FormFrame stepId={wizard.current.id}>
       <Wizard wizard={wizard} busy={busy} title={t('wizards:sprite.title')} {...layout} onExit={onCancel}>
         {wizard.current.id === STEP_IDS.rom
           ? <RomStep values={values} update={update} roms={roms} extractedMap={extractedMap} />

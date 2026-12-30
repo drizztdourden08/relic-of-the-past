@@ -29,7 +29,7 @@ const MsuCreateWizard = (props: MsuCreateWizardProps) => {
   })();
 
   return (
-    <FormFrame>
+    <FormFrame stepId={wizard.current.id}>
       <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:msu.title')} {...layout} onExit={onCancel}>
         {body}
       </Wizard>

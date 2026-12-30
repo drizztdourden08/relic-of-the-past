@@ -14,7 +14,7 @@ const CharacterCreateWizard = (props: CharacterCreateWizardProps) => {
   const { wizard, imported, importUrl, importFiles } = useCharacterWizard(rest);
 
   return (
-    <FormFrame>
+    <FormFrame stepId={wizard.current.id}>
       <Wizard wizard={wizard} busy={wizard.busy} title={t('views-player-sprite-studio:wizard.title')} {...layout} onExit={onCancel}>
         <StepBody wizard={wizard} imported={imported} onUrlImport={importUrl} onFileImport={importFiles} />
       </Wizard>
