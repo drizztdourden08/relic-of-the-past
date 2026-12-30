@@ -12,6 +12,7 @@ import type { Body, Burning, SourceFrame } from './light-source.type';
 import { ownKindId } from './own-kind-id';
 import { shineOf } from './shine-of';
 import { stepShare } from './step-share';
+import { turnTo } from './turn-to';
 import { wantOf } from './want-of';
 
 const createEntitySource = (): LightSource => {
@@ -37,7 +38,8 @@ const createEntitySource = (): LightSource => {
     const spot = findSpot(frame.vram, parts, light.spot);
     if (!spot) return;
     const limit = guard.limit(kinds.get(ownKindId(light) ?? ''), key, time, frame.hasCalmFlashes);
-    burnings.set(key, { light, spot, way: wayOf(light, frame.memory, slot), carrier, ground, share: burning?.share ?? 0, want: want * limit, lastSeen: time });
+    const way = turnTo(burning?.way ?? null, wayOf(light, frame.memory, slot), time - (burning?.lastSeen ?? time));
+    burnings.set(key, { light, spot, way, carrier, ground, share: burning?.share ?? 0, want: want * limit, lastSeen: time });
   };
 
   const burnOn = (time: number): void => {

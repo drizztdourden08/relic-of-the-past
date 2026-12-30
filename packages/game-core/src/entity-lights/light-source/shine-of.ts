@@ -2,6 +2,7 @@
 import type { EntityLights } from '../../entity-light-types';
 import type { MovingLight } from '../../shadow-casting/moving-lights';
 import type { SpriteGlow } from '../../shadow-casting/renderer';
+import { WIDEST_HAND_PX } from './light-source.constants';
 import type { Burning } from './light-source.type';
 import { ownKindId } from './own-kind-id';
 
@@ -14,11 +15,12 @@ const lightOf = (id: string, { light, spot, way, carrier, ground, share }: Burni
   return { id, kind, x, y: foot, lift: foot - y + light.spot.up, way, share: share * entities.strength, carrier };
 };
 
-const glowOf = (id: string, { light, spot, carrier, share }: Burning, entities: EntityLights): SpriteGlow | null => {
+const glowOf = (id: string, { light, spot, way, carrier, share }: Burning, entities: EntityLights): SpriteGlow | null => {
   const { glow } = light;
   if (!glow) return null;
+  const beside = Math.min(light.spot.ahead, WIDEST_HAND_PX);
   return {
-    id, carrier, x: spot.x, y: spot.y, radius: spot.radius + glow.spread, color: glow.color,
+    id, carrier, x: spot.x + (way?.[0] ?? 0) * beside, y: spot.y + (way?.[1] ?? 0) * beside, radius: spot.radius + glow.spread, color: glow.color,
     strength: glow.strength * share * entities.glowStrength, effect: glow.effect,
   };
 };

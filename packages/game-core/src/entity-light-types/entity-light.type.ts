@@ -3,7 +3,7 @@
 type EntityCast = 'sprite' | 'ancilla' | 'garnish';
 
 type SpriteField =
-  | 'behavior' | 'spriteState' | 'graphics' | 'health' | 'facing' | 'timer' | 'timer1' | 'timer2' | 'timer3' | 'timer4'
+  | 'behavior' | 'spriteState' | 'graphics' | 'health' | 'facing' | 'looking' | 'timer' | 'timer1' | 'timer2' | 'timer3' | 'timer4'
   | 'speedX' | 'speedY' | 'colorRow' | 'subtype' | 'step' | 'a' | 'b' | 'c' | 'e' | 'g';
 
 type AncillaField = 'phase' | 'timer' | 'facing' | 'speedX' | 'speedY' | 'step';
@@ -46,7 +46,7 @@ interface EntityCurve {
 
 type InTheDark = 'shown' | 'noticed' | 'always';
 
-type LightWay = 'none' | 'facing' | 'motion';
+type LightWay = 'none' | 'looking' | 'motion';
 
 interface EntityOwn {
   color: string | null;

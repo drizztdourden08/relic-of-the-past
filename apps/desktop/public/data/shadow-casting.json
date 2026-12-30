@@ -9285,20 +9285,6 @@
       "castsShadows": true
     },
     {
-      "id": "guard-lamp",
-      "name": "Lamp of a guard",
-      "color": "#ffb060",
-      "strength": 0.8,
-      "reach": 105,
-      "height": 16,
-      "flicker": {
-        "amount": 0.07,
-        "speed": 1
-      },
-      "lean": 0.7,
-      "castsShadows": true
-    },
-    {
       "id": "fairy",
       "name": "Fairy",
       "color": "#ff9fc4",
@@ -9381,6 +9367,20 @@
       },
       "lean": 0,
       "castsShadows": false
+    },
+    {
+      "id": "guard-lamp",
+      "name": "Lamp of a guard",
+      "color": "#ffa848",
+      "strength": 1,
+      "reach": 118,
+      "height": 14,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 1
+      },
+      "lean": 0.88,
+      "castsShadows": true
     },
     {
       "id": "fire-small",
@@ -24030,7 +24030,7 @@
           "rows": [],
           "colors": [],
           "tiles": [],
-          "ahead": 9,
+          "ahead": 15,
           "up": 0,
           "isSplit": false
         },
@@ -24040,7 +24040,7 @@
           "reach": null
         },
         "share": 1,
-        "way": "facing",
+        "way": "looking",
         "inTheDark": "noticed",
         "curve": null,
         "glow": {
@@ -24069,7 +24069,7 @@
           "rows": [],
           "colors": [],
           "tiles": [],
-          "ahead": 9,
+          "ahead": 15,
           "up": 0,
           "isSplit": false
         },
@@ -24079,7 +24079,7 @@
           "reach": null
         },
         "share": 1,
-        "way": "facing",
+        "way": "looking",
         "inTheDark": "noticed",
         "curve": null,
         "glow": {
@@ -24107,7 +24107,7 @@
           "rows": [],
           "colors": [],
           "tiles": [],
-          "ahead": 6,
+          "ahead": 12,
           "up": 0,
           "isSplit": false
         },
@@ -24117,7 +24117,7 @@
           "reach": null
         },
         "share": 0.8,
-        "way": "facing",
+        "way": "looking",
         "inTheDark": "noticed",
         "curve": null,
         "glow": {
