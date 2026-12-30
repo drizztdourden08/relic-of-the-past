@@ -35,6 +35,13 @@ vec2 waterPlace(vec2 area, vec2 low, vec2 high) {
   return vec2(-1.0);
 }
 
+Spot withoutLamps(Spot spot) {
+  spot.lamps = vec3(0.0);
+  spot.glow = 0.0;
+  spot.feet = 0.0;
+  return spot;
+}
+
 float pastEdge(vec2 area, vec2 low, vec2 high) {
   vec2 before = mix(vec2(-1e3), low - area, greaterThan(u_drawn.xy, vec2(0.5)));
   vec2 after = mix(vec2(-1e3), area - high, lessThan(u_drawn.zw, u_frame - 0.5));
@@ -47,11 +54,11 @@ float inBlur(uvec2 mask, float edge) {
 }
 
 vec3 blurred(vec2 frame, vec3 sharp, float edge) {
-  float radius = WIDEST_BLUR * smoothstep(-STARTS_BEFORE, 44.0, edge);
+  float radius = blurAt(edge);
   vec3 sum = vec3(0.0);
   float weight = 0.0;
-  for (int tap = 0; tap < 20; tap += 1) {
-    float turn = float(tap) * 2.39996, reach = radius * sqrt((float(tap) + 0.5) / 20.0);
+  for (int tap = 0; tap < 36; tap += 1) {
+    float turn = float(tap) * 2.39996, reach = radius * sqrt((float(tap) + 0.5) / 36.0);
     vec4 there = texture(u_soft, clamp((frame + vec2(cos(turn), sin(turn)) * reach) / u_frame, 0.0, 1.0));
     sum += there.rgb;
     weight += there.a;
