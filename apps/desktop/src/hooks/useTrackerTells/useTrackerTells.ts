@@ -5,7 +5,7 @@ import type { Placement } from '@rotp/randomizer';
 import { ownTellsOf, tellsAllowed } from '@app/game/told';
 import type { AppSettings } from '@app/settings.type';
 import { useToldStore } from '@app/stores/told-store';
-import type { TrackerTelling } from './useTrackerTells.type';
+import type { TrackerTelling } from './use-tracker-tells.type';
 
 const useTrackerTells = (placement: Placement | null): TrackerTelling => {
   const { settings } = useSettings<AppSettings>();
