@@ -1,5 +1,6 @@
 /* @layer electron-main @kind logic */
 import type { BrowserWindow } from 'electron';
+import type { MainContext } from '@drizztdourden08/brock-electron/main';
 import { registerDevicePermissions } from '../input';
 import { askBeforeUnload } from './ask-before-unload';
 import { closeInTime } from './end-in-time';
@@ -12,11 +13,11 @@ const forwardDumpLayersConsole = (win: BrowserWindow): void => {
   });
 };
 
-const onWindow = (win: BrowserWindow): void => {
+const onWindow = (win: BrowserWindow, ctx: MainContext): void => {
   forwardDumpLayersConsole(win);
   registerDevicePermissions(win);
-  askBeforeUnload(win);
-  closeInTime(win);
+  askBeforeUnload(win, ctx);
+  closeInTime(win, ctx);
   keepSavedFullscreen(win, process.argv);
 };
 

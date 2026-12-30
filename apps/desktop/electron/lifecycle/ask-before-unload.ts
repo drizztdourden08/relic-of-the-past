@@ -1,6 +1,7 @@
 /* @layer electron-main @kind logic */
 import { dialog } from 'electron';
 import type { BrowserWindow } from 'electron';
+import type { MainContext } from '@drizztdourden08/brock-electron/main';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { rotpAutomationFlags } from '../automation/rotp-automation-flags';
 import { mainText } from '../lib/main-text';
@@ -20,12 +21,12 @@ const leaves = (win: BrowserWindow): boolean => {
   return answer === 1;
 };
 
-const askBeforeUnload = (win: BrowserWindow): void => {
+const askBeforeUnload = (win: BrowserWindow, ctx: MainContext): void => {
   win.webContents.on('will-prevent-unload', (event) => {
     closeLimit.lift(win);
     if (!leaves(win)) return;
     event.preventDefault();
-    closeLimit.set(win);
+    closeLimit.set(win, ctx);
   });
 };
 
