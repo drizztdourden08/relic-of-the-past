@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import { DEEP_WATER_ATTRIBUTE, SHALLOW_WATER_ATTRIBUTE } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
+import type { LevelCell } from './height-scene.type';
 import { SHALLOW_LEVEL } from './height-scene.constants';
 
-const levelShallows = (tiles: (number | null)[], { attributes, cols }: AreaPixels): void => {
+const levelShallows = (tiles: LevelCell[], { attributes, cols }: AreaPixels): void => {
   const isOpen = Uint8Array.from(attributes, (attribute) => (attribute === SHALLOW_WATER_ATTRIBUTE ? 1 : 0));
   const wet = Array.from(attributes.keys()).filter((cell) => attributes[cell] === DEEP_WATER_ATTRIBUTE);
   for (const cell of wet) {
@@ -15,7 +16,7 @@ const levelShallows = (tiles: (number | null)[], { attributes, cols }: AreaPixel
       wet.push(next);
     }
   }
-  for (const [cell, open] of isOpen.entries()) if (open === 1) tiles[cell] = Math.min(tiles[cell] ?? 0, SHALLOW_LEVEL);
+  for (const [cell, open] of isOpen.entries()) if (open === 1) tiles[cell] = Math.min(Number(tiles[cell]) || 0, SHALLOW_LEVEL);
 };
 
 export { levelShallows };

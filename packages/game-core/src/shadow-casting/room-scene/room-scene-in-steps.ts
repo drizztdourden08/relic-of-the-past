@@ -6,9 +6,10 @@ import type { GroundBase } from '../height-scene';
 import { flameLamps } from './flame-lamps';
 import { markRoof } from './mark-roof';
 import { roomLevels } from './room-levels';
-import { ROOM_SIDE, ROOM_SIZE } from './room-scene.constants';
+import { ROOM_SIDE, ROOM_SIZE, STANDING_HEIGHT } from './room-scene.constants';
 import type { RoomLevels, RoomStep, RoomWork } from './room-scene.type';
 import { shownTiles } from './shown-tiles';
+import { withStanding } from './with-standing';
 
 const packStep = ({ shown, kinds }: RoomWork, { isRoof }: RoomLevels, base: GroundBase): RoomStep => () => {
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
@@ -17,8 +18,9 @@ const packStep = ({ shown, kinds }: RoomWork, { isRoof }: RoomLevels, base: Grou
 };
 
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
-  const heights = groundHeights(ROOM_SIZE, levels.tiles);
-  return () => packStep(work, levels, withSlopes(ROOM_SIZE, levels.tiles, heights));
+  const floors = levels.tiles.map((level, cell) => (levels.isStanding[cell] === 1 && level !== null ? level - STANDING_HEIGHT : level));
+  const heights = groundHeights(ROOM_SIZE, floors);
+  return () => packStep(work, levels, withStanding(withSlopes(ROOM_SIZE, floors, heights), levels));
 };
 
 const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => {

@@ -11,7 +11,7 @@ const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }:
   const lamps = scene.lamps.slice(0, LAMP_LIMIT);
   const places = new Float32Array(LAMP_LIMIT * 4), colors = new Float32Array(LAMP_LIMIT * 4);
   for (const [at, lamp] of lamps.entries()) {
-    places.set([lamp.x, lamp.y, lamp.height, lamp.radius], at * 4);
+    places.set([lamp.x, lamp.y, lamp.height, lamp.isWindow ? -lamp.radius : lamp.radius], at * 4);
     colors.set([...colorOf(lamp.color, 1), lamp.strength], at * 4);
   }
   layers.lamps = fitLayer(gl, layers.lamps, width, height);

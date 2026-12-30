@@ -90,7 +90,7 @@
   "feature.capacityProfile.label": "Capaciteitsprofiel van de randomizer",
   "feature.capacityProfile.message": "Ingesteld door een gerandomiseerd profiel: een nieuw bestand begint op de gekozen capaciteitsniveaus en de fontein en portemonnee stoppen bij de gekozen maxima. Verandert savebytes en economiegrenzen, dus Origineel veilig haalt het weg.",
   "feature.prizeShuffle.label": "Dungeonprijs-shuffle van de randomizer",
-  "feature.prizeShuffle.message": "Ingesteld door een gerandomiseerd profiel waarvan de dungeonbeloningen worden gehusseld: een eindbaas kan elk item geven en de hangers en kristallen worden geplaatst als al het andere. Verandert savebytes en dungeonvoortgang, dus Origineel veilig haalt het weg.",
+  "feature.prizeShuffle.message": "Ingesteld door een gerandomiseerd profiel waarvan de dungeonbeloningen worden gehusseld: een baas kan elk item geven en de hangers en kristallen worden geplaatst als al het andere. Verandert savebytes en dungeonvoortgang, dus Origineel veilig haalt het weg.",
   "feature.dungeonItemGrants.label": "Dungeonitem-toekenning van de randomizer",
   "feature.dungeonItemGrants.message": "Ingesteld door een gerandomiseerd profiel waarvan sleutels, kaarten of kompassen hun dungeon mogen verlaten: een elders gevonden item telt nog steeds voor de dungeon waartoe het hoort. Verandert savebytes, dus Origineel veilig haalt het weg.",
   "feature.retroBow.label": "Retroboog van de randomizer",

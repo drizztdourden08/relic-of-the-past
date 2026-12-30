@@ -116,11 +116,11 @@ const FRENCH_TEXTS: TranslatedTexts = {
       hearts: { one: '{count} cœur', other: '{count} cœurs' },
     },
     bottles: {
-      'red-potion': { one: 'une potion rouge en bouteille', other: '{count} potions rouges en bouteille' },
-      'green-potion': { one: 'une potion verte en bouteille', other: '{count} potions vertes en bouteille' },
-      'blue-potion': { one: 'une potion bleue en bouteille', other: '{count} potions bleues en bouteille' },
-      fairy: { one: 'une fée en bouteille', other: '{count} fées en bouteille' },
-      bee: { one: 'une abeille en bouteille', other: '{count} abeilles en bouteille' },
+      'red-potion': { one: 'une potion rouge en flacon', other: '{count} potions rouges en flacon' },
+      'green-potion': { one: 'une potion verte en flacon', other: '{count} potions vertes en flacon' },
+      'blue-potion': { one: 'une potion bleue en flacon', other: '{count} potions bleues en flacon' },
+      fairy: { one: 'une fée en flacon', other: '{count} fées en flacon' },
+      bee: { one: 'une abeille en flacon', other: '{count} abeilles en flacon' },
     },
     pronoun: null,
     itemAsk: [
