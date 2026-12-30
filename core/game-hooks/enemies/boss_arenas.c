@@ -12,8 +12,7 @@
 #include "minigames/seed_tables.h"
 #include "boss_arenas.h"
 
-enum { kArenas = 17,
-       kFirstSheetRow = 0x40 };
+enum { kArenas = 17 };
 
 static const BossArena kArena[kArenas] = {
   {0xc8, kBoss_Armos, 16, 16, 5},
@@ -29,10 +28,10 @@ static const BossArena kArena[kArenas] = {
   {0x1c, kBoss_Armos, 16, 16, 5},
   {0x6c, kBoss_Lanmolas, 0, 16, 6},
   {0x4d, kBoss_Moldorm, 8, 8, 5},
-  {0x2cd, kBoss_Arrghus, 0, 16, 0},
+  {0x2cd, kBoss_Arrghus, 16, 16, 0},
   {0x2ad, kBoss_Mothula, 16, 16, 0},
   {0x2ec, kBoss_Blind, 0, 16, 0},
-  {0x269, kBoss_Helmasaur, 16, 16, 0},
+  {0x269, kBoss_Helmasaur, 0, 16, 0},
 };
 
 static const BossHome kHome[kBosses] = {

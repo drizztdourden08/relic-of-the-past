@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "Torre di Ganon, secondo boss",
   "block.boss-shuffle.tower-third": "Torre di Ganon, terzo boss",
   "block.boss-shuffle.preview.drawn": "Il seed sceglie il boss di {count, plural, one {# stanza} other {# stanze}}{often, select, any {, lo stesso può ripetersi} other {, ognuno tante volte quanto nell’originale}}.",
-  "block.boss-shuffle.problem.refused": "{boss} non può combattere qui ({place}): {reason, select, small {la piattaforma rotonda è troppo piccola e il boss ne uscirebbe} floor {il pavimento mobile porta via il boss} other {il suo guscio ha bisogno di un livello d’immagine che questa stanza usa già}}. Scegli un altro boss."
+  "block.boss-shuffle.problem.refused": "{boss} non può combattere qui ({place}): {reason, select, small {la piattaforma rotonda è troppo piccola e il boss ne uscirebbe} floor {il pavimento mobile porta via il boss} other {il suo guscio ha bisogno di un livello d’immagine che questa stanza usa già}}. Scegli un altro boss.",
+  "block.boss-shuffle.palace-arrghus": "Palazzo della Spada Quadrupla, stanza di Arrghus",
+  "block.boss-shuffle.palace-mothula": "Palazzo della Spada Quadrupla, stanza di Mothula",
+  "block.boss-shuffle.palace-blind": "Palazzo della Spada Quadrupla, stanza di Blind",
+  "block.boss-shuffle.palace-helmasaur": "Palazzo della Spada Quadrupla, stanza di Helmasaur",
+  "block.boss-shuffle.preview.palace": "Sceglie anche per {count, plural, one {# stanza} other {# stanze}} del palazzo quando il palazzo è attivo."
 }

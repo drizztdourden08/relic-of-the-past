@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "ガノンの塔、2番目のボス",
   "block.boss-shuffle.tower-third": "ガノンの塔、3番目のボス",
   "block.boss-shuffle.preview.drawn": "シードが{count, plural, other {#部屋}}のボスを選びます{often, select, any {（同じボスが何度も出ることがあります）} other {（それぞれ元のゲームと同じ回数）}}",
-  "block.boss-shuffle.problem.refused": "{place}では{boss}と戦えません。{reason, select, small {丸い足場がせまく、ボスが外に出てしまいます。} floor {動く床がボスを運んでしまいます。} other {ボスの殻に必要な画面の層を、この部屋がすでに使っています。}}別のボスを選んでください。"
+  "block.boss-shuffle.problem.refused": "{place}では{boss}と戦えません。{reason, select, small {丸い足場がせまく、ボスが外に出てしまいます。} floor {動く床がボスを運んでしまいます。} other {ボスの殻に必要な画面の層を、この部屋がすでに使っています。}}別のボスを選んでください。",
+  "block.boss-shuffle.palace-arrghus": "フォーソードの神殿、ワートの部屋",
+  "block.boss-shuffle.palace-mothula": "フォーソードの神殿、ガモースの部屋",
+  "block.boss-shuffle.palace-blind": "フォーソードの神殿、ブラインドの部屋",
+  "block.boss-shuffle.palace-helmasaur": "フォーソードの神殿、ジークロックの部屋",
+  "block.boss-shuffle.preview.palace": "神殿がオンのときは、神殿の{count, plural, other {#部屋}}のボスも選びます。"
 }

@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { DungeonId } from '@rotp/game-data';
 import { dungeonNameText } from '../display-names/dungeon-name-text';
+import { PALACE_ARENAS } from './palace-arenas.constants';
 import type { ArenaFloor, ArenaId, BossArena, BossId } from './boss-arenas.type';
 
 const DUNGEON_ROWS: ReadonlyArray<readonly [ArenaId, DungeonId, BossId, ArenaFloor]> = [
@@ -27,6 +28,9 @@ const TOWER_ARENAS = {
   third: { id: 'tower-third', label: msg('randomizer-world:block.boss-shuffle.tower-third'), usual: 'moldorm', floor: 'round' },
 } as const satisfies Record<string, BossArena>;
 
-const BOSS_ARENAS: readonly BossArena[] = [...DUNGEON_ARENAS, TOWER_ARENAS.first, TOWER_ARENAS.second, TOWER_ARENAS.third];
+const BOSS_ARENAS: readonly BossArena[] = [
+  ...DUNGEON_ARENAS, TOWER_ARENAS.first, TOWER_ARENAS.second, TOWER_ARENAS.third,
+  PALACE_ARENAS.arrghus, PALACE_ARENAS.mothula, PALACE_ARENAS.blind, PALACE_ARENAS.helmasaur,
+];
 
 export { BOSS_ARENAS, TOWER_ARENAS };

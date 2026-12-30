@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "Ganons Toren, tweede baas",
   "block.boss-shuffle.tower-third": "Ganons Toren, derde baas",
   "block.boss-shuffle.preview.drawn": "De seed kiest de baas voor {count, plural, one {# kamer} other {# kamers}}{often, select, any {, dezelfde kan terugkomen} other {, elk even vaak als in het origineel}}.",
-  "block.boss-shuffle.problem.refused": "{boss} kan hier niet vechten ({place}): {reason, select, small {het ronde platform is te klein en de baas zou eraf gaan} floor {de bewegende vloer voert de baas mee} other {zijn pantser heeft een beeldlaag nodig die deze kamer zelf gebruikt}}. Kies een andere baas."
+  "block.boss-shuffle.problem.refused": "{boss} kan hier niet vechten ({place}): {reason, select, small {het ronde platform is te klein en de baas zou eraf gaan} floor {de bewegende vloer voert de baas mee} other {zijn pantser heeft een beeldlaag nodig die deze kamer zelf gebruikt}}. Kies een andere baas.",
+  "block.boss-shuffle.palace-arrghus": "Paleis van het Vierzwaard, kamer van Arrghus",
+  "block.boss-shuffle.palace-mothula": "Paleis van het Vierzwaard, kamer van Mothula",
+  "block.boss-shuffle.palace-blind": "Paleis van het Vierzwaard, kamer van Blind",
+  "block.boss-shuffle.palace-helmasaur": "Paleis van het Vierzwaard, kamer van Helmasaur",
+  "block.boss-shuffle.preview.palace": "Hij kiest ook voor {count, plural, one {# kamer} other {# kamers}} van het paleis als het paleis aan staat."
 }

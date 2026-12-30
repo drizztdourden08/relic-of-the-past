@@ -54,6 +54,9 @@ const uint8 *GameHook_ArenaSprites(uint16 room, const uint8 *vendored);
 // The colours and characters of a room with a guest when Link comes or goes by a door (boss_arena_scroll.c).
 void BossArena_Scroll(void);
 
+// gba_dungeon_gfx.c: the sprite colours of a guest in a room of the palace.
+void BossArena_SpriteColours(void);
+
 // Whether |boss| fights as a guest in the room Link is in, or the room's usual boss gave way to one.
 bool GameHook_IsGuestHere(BossKind boss);
 bool GameHook_GuestIsHere(void);

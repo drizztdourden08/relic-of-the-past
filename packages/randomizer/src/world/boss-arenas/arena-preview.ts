@@ -10,18 +10,19 @@ import type { BlockSetting } from '../setting-pattern';
 
 const arenaPreview = (setting: BlockSetting): readonly Text[] => {
   const asked = BOSS_ARENAS.map((arena) => ({ arena, boss: settingOfPlace(setting, arena.id)['boss'] }));
-  const drawn = asked.filter(({ boss }) => boss === 'by-seed').length;
+  const bySeed = asked.filter(({ boss }) => boss === 'by-seed');
+  const drawn = bySeed.filter(({ arena }) => arena.floor !== 'palace').length;
+  const palace = bySeed.length - drawn;
   const chosen = asked.flatMap(({ arena, boss }) => {
     const named = ARENA_BOSSES.find(({ id }) => id === boss);
     return named === undefined || !fitsArena(arena, named.id) ? [] : [{ arena, boss: named }];
   });
-  if (drawn === 0 && chosen.length === 0) return [msg('randomizer-world:block.boss-shuffle.preview.original')];
+  if (bySeed.length === 0 && chosen.length === 0) return [msg('randomizer-world:block.boss-shuffle.preview.original')];
   const often = setting.common['often'] === 'any' ? 'any' : 'once';
   return [
-    ...(drawn === 0 ? [] : [
-      msg('randomizer-world:block.boss-shuffle.preview.drawn', { count: drawn, often }),
-      msg('randomizer-world:block.boss-shuffle.preview.logic'),
-    ]),
+    ...(drawn === 0 ? [] : [msg('randomizer-world:block.boss-shuffle.preview.drawn', { count: drawn, often })]),
+    ...(palace === 0 ? [] : [msg('randomizer-world:block.boss-shuffle.preview.palace', { count: palace })]),
+    msg('randomizer-world:block.boss-shuffle.preview.logic'),
     ...chosen.map(({ arena, boss }) => msg('randomizer-world:block.boss-shuffle.preview.chosen', {
       get place() { return optionText(arena.label); }, get boss() { return optionText(boss.label); },
     })),

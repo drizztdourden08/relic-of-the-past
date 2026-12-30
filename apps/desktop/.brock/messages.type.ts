@@ -9371,7 +9371,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.boss-shuffle.tower-second': Record<never, never>;
     'randomizer-world:block.boss-shuffle.tower-third': Record<never, never>;
     'randomizer-world:block.boss-shuffle.preview.drawn': { count: number; often: 'any' | (string & {}) };
-    'randomizer-world:block.boss-shuffle.problem.refused': { boss: string | number; place: string | number; floor: 'round' | 'moving' | (string & {}) };
+    'randomizer-world:block.boss-shuffle.problem.refused': { boss: string | number; place: string | number; reason: 'small' | 'floor' | (string & {}) };
+    'randomizer-world:block.boss-shuffle.palace-arrghus': Record<never, never>;
+    'randomizer-world:block.boss-shuffle.palace-mothula': Record<never, never>;
+    'randomizer-world:block.boss-shuffle.palace-blind': Record<never, never>;
+    'randomizer-world:block.boss-shuffle.palace-helmasaur': Record<never, never>;
+    'randomizer-world:block.boss-shuffle.preview.palace': { count: number };
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

@@ -8,9 +8,10 @@ type BossId =
 
 type ArenaId =
   | 'eastern-palace' | 'desert-palace' | 'tower-of-hera' | 'palace-of-darkness' | 'swamp-palace' | 'skull-woods'
-  | 'thieves-town' | 'ice-palace' | 'misery-mire' | 'turtle-rock' | 'tower-first' | 'tower-second' | 'tower-third';
+  | 'thieves-town' | 'ice-palace' | 'misery-mire' | 'turtle-rock' | 'tower-first' | 'tower-second' | 'tower-third'
+  | 'palace-arrghus' | 'palace-mothula' | 'palace-blind' | 'palace-helmasaur';
 
-type ArenaFloor = 'square' | 'round' | 'moving';
+type ArenaFloor = 'square' | 'round' | 'moving' | 'palace';
 
 type RefusalReason = 'small' | 'floor' | 'layer';
 

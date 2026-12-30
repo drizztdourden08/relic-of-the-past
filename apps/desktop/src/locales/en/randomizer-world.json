@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "Ganon's Tower, second boss",
   "block.boss-shuffle.tower-third": "Ganon's Tower, third boss",
   "block.boss-shuffle.preview.drawn": "The seed picks the boss for {count, plural, one {# room} other {# rooms}}{often, select, any {, any of them more than once} other {, each as often as in the original}}.",
-  "block.boss-shuffle.problem.refused": "{boss} cannot fight in {place}: {reason, select, small {the platform there is round and too small, and the boss would leave it} floor {the moving floor there carries the boss away} other {its shell needs a picture layer that this room uses itself}}. Choose another boss."
+  "block.boss-shuffle.problem.refused": "{boss} cannot fight in {place}: {reason, select, small {the platform there is round and too small, and the boss would leave it} floor {the moving floor there carries the boss away} other {its shell needs a picture layer that this room uses itself}}. Choose another boss.",
+  "block.boss-shuffle.palace-arrghus": "Palace of the Four Sword, room of Arrghus",
+  "block.boss-shuffle.palace-mothula": "Palace of the Four Sword, room of Mothula",
+  "block.boss-shuffle.palace-blind": "Palace of the Four Sword, room of Blind",
+  "block.boss-shuffle.palace-helmasaur": "Palace of the Four Sword, room of Helmasaur",
+  "block.boss-shuffle.preview.palace": "It also picks for {count, plural, one {# room} other {# rooms}} of the palace when the palace is on."
 }

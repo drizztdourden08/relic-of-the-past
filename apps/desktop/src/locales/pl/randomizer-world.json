@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "Wieża Ganona, drugi boss",
   "block.boss-shuffle.tower-third": "Wieża Ganona, trzeci boss",
   "block.boss-shuffle.preview.drawn": "Seed wybiera bossa do {count, plural, one {# komnaty} few {# komnat} many {# komnat} other {# komnat}}{often, select, any {, ten sam może się powtórzyć} other {, każdy tyle razy co w oryginale}}.",
-  "block.boss-shuffle.problem.refused": "{boss} nie może tu walczyć ({place}): {reason, select, small {okrągła platforma jest za mała i boss by z niej zszedł} floor {ruchoma podłoga unosi bossa} other {jego pancerz potrzebuje warstwy obrazu, której używa już ta komnata}}. Wybierz innego bossa."
+  "block.boss-shuffle.problem.refused": "{boss} nie może tu walczyć ({place}): {reason, select, small {okrągła platforma jest za mała i boss by z niej zszedł} floor {ruchoma podłoga unosi bossa} other {jego pancerz potrzebuje warstwy obrazu, której używa już ta komnata}}. Wybierz innego bossa.",
+  "block.boss-shuffle.palace-arrghus": "Pałac Poczwórnego Miecza, komnata, w której jest Arrghus",
+  "block.boss-shuffle.palace-mothula": "Pałac Poczwórnego Miecza, komnata, w której jest Mothula",
+  "block.boss-shuffle.palace-blind": "Pałac Poczwórnego Miecza, komnata, w której jest Blind",
+  "block.boss-shuffle.palace-helmasaur": "Pałac Poczwórnego Miecza, komnata, w której jest Helmasaur",
+  "block.boss-shuffle.preview.palace": "Wybiera też dla {count, plural, one {# komnaty} few {# komnat} many {# komnat} other {# komnat}} pałacu, gdy pałac jest włączony."
 }

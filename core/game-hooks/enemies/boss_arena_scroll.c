@@ -4,11 +4,14 @@
 // they are loaded as the next room is read, when no sprite is on screen, and the dungeon's come back the
 // same way when Link walks out of such a room.
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 #include "src/load_gfx.h"
 #include "boss_arenas.h"
 
 enum { kSubmoduleDoor = 2,
        kFirstSp0L = 0x81,
+       kFirstSpMain = 0x90,
+       kMainRows = 4,
        kFirstSp5L = 0xd1,
        kFirstSp6L = 0xe1,
        kSpriteColours = 7,
@@ -24,6 +27,18 @@ static bool BringsShell(BossKind boss) {
 
 static void Show(int first, int count) {
   memcpy(main_palette_buffer + first, aux_palette_buffer + first, count * sizeof(uint16));
+}
+
+// The palace gives its rooms sprite colours of its own. A guest needs the ones of its home.
+void BossArena_SpriteColours(void) {
+  Palette_Load_SpriteMain();
+  Palette_Load_Sp0L();
+  Palette_Load_Sp5L();
+  Palette_Load_Sp6L();
+  Show(kFirstSp0L, kSpriteColours);
+  Show(kFirstSpMain, kMainRows * kRowColours);
+  Show(kFirstSp5L, kSpriteColours);
+  Show(kFirstSp6L, kSpriteColours);
 }
 
 // Only what a guest changed is copied to the screen, so every other colour stays as the scroll had it.
@@ -50,6 +65,10 @@ void BossArena_Scroll(void) {
   if (submodule_index != kSubmoduleDoor) return;
   BossKind here = BossArena_GuestIn(dungeon_room_index), before = BossArena_GuestIn(dungeon_room_index_prev);
   if (here == kBoss_None && before == kBoss_None) return;
+  if (GbaAlttp_IsBankRoom(dungeon_room_index)) {
+    GbaAlttp_ApplyDungeonPalette();
+    return;
+  }
   uint16 shell_room = BringsShell(here) ? dungeon_room_index : BringsShell(before) ? dungeon_room_index_prev : 0;
   LoadColours(shell_room ? BossArena_Of(shell_room)->free_row : 0);
   if (BringsShell(here))

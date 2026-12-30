@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { createRng } from '../../rng';
+import { fourSwordPalaceOf } from '../four-sword-palace/four-sword-palace-of';
 import { settingOfPlace, settingOfValues } from '../setting-pattern';
 import { ARENA_BLOCK } from './arena-block.constants';
 import { ARENA_BOSSES } from './arena-bosses.constants';
@@ -11,7 +12,10 @@ import type { BossArena, BossId, SeedArenas } from './boss-arenas.type';
 
 const arenasOfSeed = (seed: string, values: PartialOptionValues): SeedArenas | undefined => {
   const setting = settingOfValues(ARENA_BLOCK, values);
-  const asked = BOSS_ARENAS.map((arena) => ({ arena, boss: settingOfPlace(setting, arena.id).boss }));
+  const hasPalace = fourSwordPalaceOf(values);
+  const asked = BOSS_ARENAS
+    .filter(({ floor }) => hasPalace || floor !== 'palace')
+    .map((arena) => ({ arena, boss: settingOfPlace(setting, arena.id).boss }));
   const joins = ARENA_BOSSES.map(({ id }) => id).filter((id) => setting.common.joins.includes(id));
   const drawn = shareBosses(createRng(`${seed}:boss-arenas`), {
     arenas: asked.filter(({ boss }) => boss === 'by-seed').map(({ arena }) => arena), joins, once: setting.common.often !== 'any',

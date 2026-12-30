@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "Ganons torn, andra bossen",
   "block.boss-shuffle.tower-third": "Ganons torn, tredje bossen",
   "block.boss-shuffle.preview.drawn": "Seeden väljer boss för {count, plural, one {# rum} other {# rum}}{often, select, any {, samma kan komma igen} other {, var och en lika ofta som i originalet}}.",
-  "block.boss-shuffle.problem.refused": "{boss} kan inte slåss här ({place}): {reason, select, small {den runda plattformen är för liten och bossen skulle lämna den} floor {det rörliga golvet för bort bossen} other {skalet behöver ett bildlager som rummet redan använder}}. Välj en annan boss."
+  "block.boss-shuffle.problem.refused": "{boss} kan inte slåss här ({place}): {reason, select, small {den runda plattformen är för liten och bossen skulle lämna den} floor {det rörliga golvet för bort bossen} other {skalet behöver ett bildlager som rummet redan använder}}. Välj en annan boss.",
+  "block.boss-shuffle.palace-arrghus": "De fyra svärdens palats, Arrghus rum",
+  "block.boss-shuffle.palace-mothula": "De fyra svärdens palats, Mothulas rum",
+  "block.boss-shuffle.palace-blind": "De fyra svärdens palats, Blinds rum",
+  "block.boss-shuffle.palace-helmasaur": "De fyra svärdens palats, Helmasaurs rum",
+  "block.boss-shuffle.preview.palace": "Den väljer också för {count, plural, one {# rum} other {# rum}} i palatset när palatset är på."
 }

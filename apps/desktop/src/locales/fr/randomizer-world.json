@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "Tour de Ganon, deuxième boss",
   "block.boss-shuffle.tower-third": "Tour de Ganon, troisième boss",
   "block.boss-shuffle.preview.drawn": "La graine choisit le boss de {count, plural, one {# salle} other {# salles}}{often, select, any {, le même peut revenir} other {, chacun aussi souvent que dans l’original}}.",
-  "block.boss-shuffle.problem.refused": "{boss} ne peut pas se battre ici ({place}) : {reason, select, small {la plateforme ronde est trop petite, le boss en sortirait} floor {le sol mouvant emporte le boss} other {sa carapace a besoin d’un calque que cette salle utilise déjà}}. Choisis un autre boss."
+  "block.boss-shuffle.problem.refused": "{boss} ne peut pas se battre ici ({place}) : {reason, select, small {la plateforme ronde est trop petite, le boss en sortirait} floor {le sol mouvant emporte le boss} other {sa carapace a besoin d’un calque que cette salle utilise déjà}}. Choisis un autre boss.",
+  "block.boss-shuffle.palace-arrghus": "Palais de l'Épée de Quatre, salle d'Arrghus",
+  "block.boss-shuffle.palace-mothula": "Palais de l'Épée de Quatre, salle de Mothula",
+  "block.boss-shuffle.palace-blind": "Palais de l'Épée de Quatre, salle de Blind",
+  "block.boss-shuffle.palace-helmasaur": "Palais de l'Épée de Quatre, salle de Helmasaure",
+  "block.boss-shuffle.preview.palace": "Elle choisit aussi pour {count, plural, one {# salle} other {# salles}} du palais quand le palais est activé."
 }

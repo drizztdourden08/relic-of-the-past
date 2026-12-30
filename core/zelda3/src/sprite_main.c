@@ -3340,7 +3340,7 @@ void Sprite_53_ArmosKnight(int k) {  // 85a036
       }
     }
     sprite_state[k] = 0;
-    if (Sprite_CheckIfScreenIsClear()) {
+    if (Sprite_CheckIfScreenIsClear() && !GbaAlttp_BossWinMarksRoom()) {
       SpriteSpawnInfo info;
       int j = Sprite_SpawnDynamically(k, 0xea, &info);
       assert(j >= 0);
@@ -3538,7 +3538,7 @@ lbl_a:
   case 5:
     if (!sprite_delay_main[k]) {
       sprite_state[k] = 0;
-      if (Sprite_CheckIfScreenIsClear()) {
+      if (Sprite_CheckIfScreenIsClear() && !GbaAlttp_BossWinMarksRoom()) {
         SpriteSpawnInfo info;
         int j = Sprite_SpawnDynamically(k, 0xEA, &info);
         assert(j >= 0);

@@ -830,5 +830,10 @@
   "block.boss-shuffle.tower-second": "Torre de Ganon, segundo jefe",
   "block.boss-shuffle.tower-third": "Torre de Ganon, tercer jefe",
   "block.boss-shuffle.preview.drawn": "La semilla elige el jefe de {count, plural, one {# sala} other {# salas}}{often, select, any {, el mismo puede repetirse} other {, cada uno tantas veces como en el original}}.",
-  "block.boss-shuffle.problem.refused": "{boss} no puede luchar aquí ({place}): {reason, select, small {la plataforma redonda es demasiado pequeña y el jefe se saldría} floor {el suelo móvil arrastra al jefe} other {su caparazón necesita una capa de imagen que esta sala ya usa}}. Elige otro jefe."
+  "block.boss-shuffle.problem.refused": "{boss} no puede luchar aquí ({place}): {reason, select, small {la plataforma redonda es demasiado pequeña y el jefe se saldría} floor {el suelo móvil arrastra al jefe} other {su caparazón necesita una capa de imagen que esta sala ya usa}}. Elige otro jefe.",
+  "block.boss-shuffle.palace-arrghus": "Palacio de la Espada Cuádruple, sala de Arrghus",
+  "block.boss-shuffle.palace-mothula": "Palacio de la Espada Cuádruple, sala de Mothula",
+  "block.boss-shuffle.palace-blind": "Palacio de la Espada Cuádruple, sala de Blind",
+  "block.boss-shuffle.palace-helmasaur": "Palacio de la Espada Cuádruple, sala de Helmasaurio",
+  "block.boss-shuffle.preview.palace": "También elige para {count, plural, one {# sala} other {# salas}} del palacio cuando el palacio está activado."
 }
