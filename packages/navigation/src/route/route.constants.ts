@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 import type { ItemId, Requirement } from '@rotp/game-data';
+import type { BirdWays } from './route.type';
 
 const ITEM = {
   hammer: 'item-010',
@@ -93,6 +94,9 @@ const FLUTE_COST = 120;
 const BY_MIRROR = -1;
 const BY_FLUTE = -2;
 
+const FIRST_SPECIAL_AREA = 0x80;
+const ORIGINAL_BIRD: BirdWays = { fromLight: [0, 1, 2, 3, 4, 5, 6, 7], fromDark: [], hearsRabbit: false };
+
 const NEAR_STEPS: readonly number[] = [-3, -2, -1, 0, 1, 2, 3];
 const FLOOR_GAP = 6;
 const NOT_REACHED = 0xffffffff;
@@ -100,6 +104,6 @@ const SHUT = -1;
 const BOMBED_FLOOR = 'bombs';
 
 export {
-  ALONE, BIG_KEY, BOMBED_FLOOR, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLOOR_GAP, FLUTE_COST, GUESS, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
-  NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, ONE_SIDED, ORNAMENT, RABBIT, RABBIT_PREFIXES, SHUT, SMALL_KEY, TRICK_COST, WALL_BREAKERS,
+  ALONE, BIG_KEY, BOMBED_FLOOR, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FIRST_SPECIAL_AREA, FLOOR_GAP, FLUTE_COST, GUESS, HANDS, ITEM, ITEM_NEEDS, KEY_COST,
+  MIRROR_COST, NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, ONE_SIDED, ORIGINAL_BIRD, ORNAMENT, RABBIT, RABBIT_PREFIXES, SHUT, SMALL_KEY, TRICK_COST, WALL_BREAKERS,
 };

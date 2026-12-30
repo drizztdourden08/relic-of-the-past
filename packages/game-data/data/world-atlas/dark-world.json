@@ -3622,5 +3622,6 @@
     {"kind":"border","from":1153,"walk":2,"to":"overworld:69","land":2428,"cost":12}
    ]
   }
- }
+ },
+ "flights": [{"landing":8,"place":"overworld:67","cell":13071},{"landing":9,"place":"overworld:86","cell":3097},{"landing":10,"place":"overworld:88","cell":7234},{"landing":11,"place":"overworld:108","cell":2327},{"landing":12,"place":"overworld:111","cell":2854},{"landing":13,"place":"overworld:112","cell":15119},{"landing":14,"place":"overworld:123","cell":2671},{"landing":15,"place":"overworld:127","cell":2974}]
 }

@@ -24,6 +24,10 @@ bool Flight_On(void);
 bool Flight_Offers(int place);
 // The offered places, bit 0 for place 0. 0 where the bird does not come at all.
 uint16 Flight_Offered(void);
+// The same for a player who stands in the Light World or in the Dark World.
+uint16 Flight_OfferedFrom(bool dark);
+// Whether the seed lets a rabbit call it.
+bool Flight_HearsRabbit(void);
 // The nearest offered place after |place| in the order 0 to 15, |step| being 1 or -1.
 int Flight_NextPlace(int place, int step);
 // The other world's version of |place|, or its nearest offered one. |place| itself when that world has none.

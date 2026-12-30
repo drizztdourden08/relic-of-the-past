@@ -27,3 +27,11 @@ flowchart TD
     HOOK -->|"looks up"| T
     HOOK --> RET["returns new (or orig)"]
 ```
+
+## Which room a chest belongs to
+
+Some tricks at a door make the game count the next room while the old one stays loaded. In a seed the item, the
+flags, the pots, the key drops and the report to the tracker go by the loaded room (`GameHook_RoomInPlay`,
+`core/game-hooks/room_in_play.c`), so no chest of the next room is marked as emptied and none is reported that
+was never opened. A seed is running while the item override gate is set. In all other play the counted room
+decides, as on the cartridge.

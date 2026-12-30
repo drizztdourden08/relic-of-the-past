@@ -12,6 +12,7 @@ const castLights = (part: ShownPlace, moving: readonly FrameLight[]): Float32Arr
     const sum: [number, number, number, number] = [0, 0, 0, 0];
     for (const light of lights) {
       const share = lightAt(part.scene, cast, light);
+      if (light.isItself && light.carrier === cast.number) sum[3] = 1;
       for (const [at, value] of light.color.entries()) sum[at] = (sum[at] ?? 0) + value * share;
     }
     list.set(sum, cast.number * 4);

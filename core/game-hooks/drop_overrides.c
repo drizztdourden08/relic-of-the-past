@@ -47,7 +47,7 @@ static const DropOverride *FindDropOverride(int k) {
   if (!player_is_indoors) return NULL;
   uint8 big = type == DROP_SPRITE_LARGE;
   for (int i = 0; i < g_drop_override_count; i++) {
-    if (g_drop_overrides[i].room_id != dungeon_room_index || g_drop_overrides[i].big != big) continue;
+    if (g_drop_overrides[i].room_id != GameHook_RoomInPlay() || g_drop_overrides[i].big != big) continue;
     // The receipt arrays are exactly 76 entries, and anything past them corrupts g_ram
     // (the same bound WasmGrantItemWithReceipt enforces), so an oversized id armed by
     // a buggy host is ignored, not granted or drawn. The virtual upgrade ids

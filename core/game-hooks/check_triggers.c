@@ -30,9 +30,9 @@ static const uint16 kChestOpenMasksHook[] = {0x100, 0x200, 0x400, 0x800, 0x1000,
 // |console| is the cheat console's route: the room only counts as loaded while the player is
 // indoors, and a slot that is not a small chest keeps its tiles (a big chest opens elsewhere).
 static void TryVisualChestOpen(uint16 room_id, uint8 chest_index, bool console) {
-  if (dungeon_room_index != room_id || (console && !player_is_indoors)) {
+  if (GameHook_RoomInPlay() != room_id || (console && !player_is_indoors)) {
     printf("[GameHook] Visual skip: player in room 0x%03x, chest in 0x%03x\n",
-           dungeon_room_index, room_id);
+           GameHook_RoomInPlay(), room_id);
     return;
   }
 
@@ -189,7 +189,7 @@ static void TriggerCheckImpl(uint16 room_id, uint8 chest_index, uint8 item_id, b
   // A heart piece re-granted this way silently inflated the heart count, since
   // every fourth one converts into a container (sprite_main.c:6493).
   uint16 mask = kChestOpenMasksHook[chest_index];
-  bool here = dungeon_room_index == room_id && (!console || player_is_indoors);
+  bool here = GameHook_RoomInPlay() == room_id && (!console || player_is_indoors);
   uint16 already = here
                    ? (uint16)(dung_savegame_state_bits & mask)
                    : (uint16)((*SaveDungInfoFor(room_id)) & (mask >> 4));
