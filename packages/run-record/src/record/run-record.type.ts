@@ -80,9 +80,10 @@ interface RunCounts {
 }
 
 interface RunProof {
-  state: 'confirmed' | 'different' | 'unchecked';
+  state: 'confirmed' | 'slow' | 'different' | 'unchecked';
   frame: number | null;
   reason: string | null;
+  slowPercent: number;
   marks: number;
 }
 

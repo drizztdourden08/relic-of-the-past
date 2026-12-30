@@ -19,7 +19,7 @@ const RaceNow = ({ race, run, state }: RaceFactsProps) => {
         { label: t('race:code.short'), value: code, mono: true, copyable: true },
         { label: t('race:items.label'), value: itemsText(race.items, t) },
         ...(run === null ? [] : [{ label: t('race:rules-kept.label'), value: raceRulesKept(run) ? t('race:rules-kept.yes') : t('race:rules-kept.no') }]),
-        ...(run?.proof === undefined ? [] : [{ label: t('race:proof.label'), value: t(`race:proof.${run.proof.state}`, { frame: run.proof.frame ?? 0 }) }]),
+        ...(run?.proof === undefined ? [] : [{ label: t('race:proof.label'), value: t(`race:proof.${run.proof.state}`, { frame: run.proof.frame ?? 0, percent: run.proof.slowPercent }) }]),
         ...(build === null ? [] : [{ label: t('build-code:build'), value: build }]),
       ]]}
     />

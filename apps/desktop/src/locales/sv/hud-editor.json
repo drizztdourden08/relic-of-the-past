@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Siffror",
   "text-format-fields.label.pad": "fyll",
   "text-stroke-fields.label.stroke": "Kontur",
+  "text-stroke-fields.label.underline": "Understrykning",
   "text-stroke-fields.label.width": "bredd",
   "text-stroke-fields.label.colour": "färg",
   "text-value-field.label.value": "värde",

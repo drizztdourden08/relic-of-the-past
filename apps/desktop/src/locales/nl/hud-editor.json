@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Cijfers",
   "text-format-fields.label.pad": "opvullen",
   "text-stroke-fields.label.stroke": "Lijn",
+  "text-stroke-fields.label.underline": "Onderstreping",
   "text-stroke-fields.label.width": "breedte",
   "text-stroke-fields.label.colour": "kleur",
   "text-value-field.label.value": "waarde",

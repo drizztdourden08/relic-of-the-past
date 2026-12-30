@@ -497,5 +497,6 @@
   "settings-sections.label.grove-games": "Giochi nella radura",
   "option-tabs.presets": "Preset",
   "option-tabs.preset-start": "I valori di partenza di questa parte.",
-  "option-tabs.tricks": "Trucchi"
+  "option-tabs.tricks": "Trucchi",
+  "option-tabs.enemies": "Nemici"
 }

@@ -497,5 +497,6 @@
   "settings-sections.label.grove-games": "Juegos en el claro",
   "option-tabs.presets": "Ajustes guardados",
   "option-tabs.preset-start": "Los valores iniciales de esta parte.",
-  "option-tabs.tricks": "Trucos"
+  "option-tabs.tricks": "Trucos",
+  "option-tabs.enemies": "Enemigos"
 }

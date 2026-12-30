@@ -9,4 +9,5 @@ export { lockOf } from './lock-of';
 export type { RouteLock } from './lock-of.type';
 export { nearestNode } from './nearest-node';
 export { possessionsOfSave } from './possessions-of-save';
-export type { Possessions, Route, RouteAnswer, RouteLeg, RouteQuery } from './route.type';
+export { trickOf } from './trick-of';
+export type { Possessions, Route,RouteAnswer, RouteLeg, RouteQuery } from './route.type';

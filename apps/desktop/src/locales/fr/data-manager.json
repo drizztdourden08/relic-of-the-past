@@ -497,5 +497,6 @@
   "settings-sections.label.grove-games": "Jeux dans la clairière",
   "option-tabs.presets": "Préréglages",
   "option-tabs.preset-start": "Les valeurs de départ de cette partie.",
-  "option-tabs.tricks": "Astuces"
+  "option-tabs.tricks": "Astuces",
+  "option-tabs.enemies": "Ennemis"
 }

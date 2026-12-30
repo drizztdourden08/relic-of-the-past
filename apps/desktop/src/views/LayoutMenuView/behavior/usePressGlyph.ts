@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
-import { AUTO_PACK_ID, withRoleButtons } from '@rotp/input-mapping';
+import { AUTO_PACK_ID, menuUse } from '@rotp/input-mapping';
 import { activeControllerKind } from '@app/hud/controller-kind';
 import { ownPackOf } from '@app/hud/own-pack-of';
 import { functionBindings } from '@app/input/function-bindings';
@@ -26,7 +26,7 @@ const usePressGlyph = (roleButtons = false): HudMenuDrawing['pressGlyph'] => {
   return useMemo(() => {
     if (!bindings) return undefined;
     const use = { bindings, scheme: { assignments }, others };
-    const held = new Map(pressBindings(roleButtons ? withRoleButtons(use) : use));
+    const held = new Map(pressBindings(menuUse(use, roleButtons)));
     const family = deviceFamilyOf(bindings.slots, declaredDeviceFamily());
     const own = ownPackOf(activeControllerKind(bindings.slots, family), { packId: layoutPack ?? AUTO_PACK_ID, packs });
     return (press, pack = own.packId) => {

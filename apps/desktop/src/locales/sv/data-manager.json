@@ -497,5 +497,6 @@
   "settings-sections.label.grove-games": "Spel i gläntan",
   "option-tabs.presets": "Förval",
   "option-tabs.preset-start": "Startvärdena för den här delen.",
-  "option-tabs.tricks": "Trick"
+  "option-tabs.tricks": "Trick",
+  "option-tabs.enemies": "Fiender"
 }

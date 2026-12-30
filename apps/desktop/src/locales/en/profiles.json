@@ -1,6 +1,8 @@
 {
   "controls.absent.note": "Kept for slots this profile no longer has. They return if you add the slots again.",
   "controls.assignment.action": "Action",
+  "controls.assignment.cancel": "Cancel",
+  "controls.assignment.map": "Map",
   "controls.assignment.item": "Item",
   "controls.assignment.none": "Unassigned",
   "controls.assignment.sword": "Sword",

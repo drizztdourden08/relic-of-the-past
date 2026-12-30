@@ -81,6 +81,7 @@
   "state.given-up": "Poddany",
   "proof.label": "Powtórka",
   "proof.confirmed": "Potwierdzona. Odtworzona ponownie jest taka sama.",
+  "proof.slow": "Potwierdzona. Odtworzona ponownie jest taka sama. Gra działała wolno przez {percent} procent rozgrywki.",
   "proof.different": "Odtworzona ponownie różni się od klatki {frame}.",
   "proof.unchecked": "Nie sprawdzono.",
   "rules-kept.label": "Zasady",

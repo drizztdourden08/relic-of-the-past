@@ -15,6 +15,8 @@ import { rotpLog } from '@app/randomizer/rotp-randomizer/rotp-log';
 import { loadJapaneseGraphics } from '@app/views/GameSession/behavior/load-japanese-graphics';
 import { loadProfileText } from '@app/views/GameSession/behavior/load-profile-text';
 import { freeBits } from './free-bits';
+import { freeLines } from './free-lines';
+import { ownVariants } from './own-variants';
 import { placementOfRace } from './placement-of-race';
 import { SETUP_TAG } from './race-setup.constants';
 import type { SetupInput } from './setup-of-race.type';
@@ -58,7 +60,8 @@ const setupOfRace = async (input: SetupInput): Promise<RaceSetupCalls> => {
     if (!armed.ok) throw new Error('the items could not be placed');
   }
   const { calls, blobs } = recorder.read();
-  return { config, calls, blobs, free: freeBits(settings, race) };
+  const variants = ownVariants(settings, race);
+  return { config, calls, blobs, free: freeBits(settings, variants), freeLines: freeLines(settings, variants) };
 };
 
 export { setupOfRace };
