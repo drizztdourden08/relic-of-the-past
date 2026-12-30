@@ -13,6 +13,7 @@
 #include "minigames/seed_tables.h"
 #include "one_hit.h"
 #include "save_bytes.h"
+#include "session_marks.h"
 #include "src/ancilla.h"
 
 enum { kWhere_Nowhere = 0,
@@ -33,8 +34,8 @@ static struct {
   uint16 wait;
 } g_seed;
 
-static uint8 g_frames;
-static bool g_struck;
+static SESSION_MARK uint8 g_frames;
+static SESSION_MARK bool g_struck;
 
 #define srm_one_hit_seconds (*(uint16 *)(g_ram + SRM_ONE_HIT_SECONDS))
 
