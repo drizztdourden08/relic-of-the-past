@@ -19,10 +19,14 @@ vec3 artAt(vec2 frame) {
 }
 
 vec3 artNear(vec2 frame) { return texture(u_picture, frame / u_frame).rgb; }
-float isFlat(vec2 world) {
-  uint middle = groundKind(world), above = groundKind(world - vec2(0.0, 6.0)), below = groundKind(world + vec2(0.0, 6.0));
-  return middle + above + below == 0u ? 1.0 : 0.0;
+float openCell(vec2 world) { return onLand(world) && groundKind(world) == 0u ? 1.0 : 0.0; }
+float openAround(vec2 world) {
+  vec2 cell = floor(world / 8.0 - 0.5) * 8.0 + 4.0, between = (world - cell) / 8.0;
+  float upper = mix(openCell(cell), openCell(cell + vec2(8.0, 0.0)), between.x);
+  float lower = mix(openCell(cell + vec2(0.0, 8.0)), openCell(cell + 8.0), between.x);
+  return smoothstep(0.5, 1.0, mix(upper, lower, between.y));
 }
+float flatness(vec2 world) { return min(openAround(world), min(openAround(world - vec2(0.0, 6.0)), openAround(world + vec2(0.0, 6.0)))); }
 ${WET_SOIL}
 void main() {
   vec3 art = artAt(v_at);
@@ -35,9 +39,9 @@ void main() {
   vec3 color = paint * light;
   float dim = u_shine * (1.0 - smoothstep(0.3, 0.9, max(light.r, max(light.g, light.b))));
   color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim);
-  if (u_shine > 0.0 && (layer == 1u || (layer == 2u && groundKind(world) == 0u))) {
+  if (u_shine > 0.0 && layer != 6u) {
     float soil = soilAt(v_at);
-    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.006, 0.008, 0.011), world, soil * u_shine * isFlat(world));
+    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.006, 0.008, 0.011), world, soil * u_shine * flatness(world));
   }
   o_color = vec4(sqrt(color), 1.0) * u_share;
 }
