@@ -11,7 +11,7 @@ const hasFeet = ({ shape, lift, gap = 0 }: ShadowPart, { cols, rows }: ObjectSiz
 const partFeet = ({ feet, width }: SceneDraft, place: PartPlace, size: ObjectSize): void => {
   if (!hasFeet(place.part, size)) return;
   const columns = partColumns(place), lowest = columns.reduce((most, { bottom }) => Math.max(most, bottom), 0);
-  const highest = place.part.shape === 'round' ? 0 : lowest - FOOT_ROWS;
+  const highest = place.part.shape === 'round' || place.part.shape === 'stepped' ? 0 : lowest - FOOT_ROWS;
   for (const { x, bottom } of columns) if (bottom >= highest) markFeet(feet, width, { x, bottom });
 };
 

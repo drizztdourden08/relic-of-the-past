@@ -10,6 +10,7 @@
 #include "player.h"
 #include "misc.h"
 #include "gba_alttp.h"
+#include "companions.h"
 
 #define byte_7FFE01 (*(uint8*)(g_ram+0x1FE01))
 static const int8 kSpriteKeese_Tab2[16] = {0, 8, 11, 14, 16, 14, 11, 8, 0, -8, -11, -14, -16, -14, -11, -8};
@@ -19263,7 +19264,7 @@ void Sprite_D5_DigGameGuy(int k) {  // 9dfc38
   switch(sprite_ai_state[k]) {
   case 0:  // intro
     if ((uint8)(sprite_y_lo[k] + 7) < BYTE(link_y_coord) && Sprite_DirectionToFaceLink(k, NULL) == 2) {
-      if (follower_indicator == 0) {
+      if (GameHook_CompanyLooksOn(follower_indicator == 0)) {
         if (Sprite_ShowSolicitedMessage(k, GameHook_MinigameQuestion(kMinigame_Digging, 0x187)) & 0x100)
           sprite_ai_state[k]++;
       } else {
