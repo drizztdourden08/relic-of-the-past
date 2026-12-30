@@ -7,6 +7,7 @@ export { fitLayer } from './fit-layer';
 export type { Box, GlPass, Layer, PassTarget } from './gl-pass.type';
 export { PASS_LABEL, QUAD_STRIP } from './gl-passes.constants';
 export { LAMPS_FRAG } from './lamps-frag';
+export { LIVE_FRAG } from './live-frag';
 export { pictureFrag } from './picture-frag';
 export { ROOM_FRAG } from './room-frag';
 export { SHADE_HEIGHT_FRAG } from './shade-height-frag';

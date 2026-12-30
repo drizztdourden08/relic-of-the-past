@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind types */
+import type { LightKind } from '../../shadow-casting-types';
 import type { GroundBase, LightScene } from '../height-scene';
 
-type PictureKind = 'wall' | 'thing' | 'floor';
+type PictureKind = 'wall' | 'standing' | 'floor';
 type GroundKind = PictureKind | 'black';
 
 interface ShownTiles {
@@ -16,10 +17,9 @@ interface FloorBorder {
   length: number;
 }
 
-interface FlameKind {
-  height: number;
-  radius: number;
-  strength: number;
+interface RoomWork {
+  shown: ShownTiles;
+  kinds: readonly LightKind[];
 }
 
 interface RoomLevels {
@@ -34,4 +34,4 @@ interface RoomScene {
 
 type RoomStep = () => RoomStep | RoomScene;
 
-export type { FlameKind, FloorBorder, GroundKind, PictureKind, RoomLevels, RoomStep, ShownTiles };
+export type { FloorBorder, GroundKind, PictureKind, RoomLevels, RoomStep, RoomWork, ShownTiles };
