@@ -1,73 +1,79 @@
 /* @layer bridge-wasm @kind logic */
+import type { LandBuilder } from '../../land-builder';
+import { samePictures } from '../../land-builder';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
 import type { CoreLightFrame } from '../core-frame';
-import { sceneInSteps } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
+import { changedCells } from './changed-cells';
+import { changePlace } from './change-place';
 import { createCrossing } from './create-crossing';
-import { FIRST_SCROLL_STEP, KEPT_PLACES, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE, TILES_READY_STEP } from './live-scene.constants';
-import type { ComingPlace, LivePlace, LivePlaces } from './live-scene.type';
-import { sameWords } from './same-words';
+import { createPlaceShelf } from './create-place-shelf';
+import { holdsGround } from './holds-ground';
+import { isSliding } from './is-sliding';
+import { NO_AREA } from './live-scene.constants';
+import type { FreshTiles, LivePlace, LivePlaces } from './live-scene.type';
+import { createLookAhead } from './look-ahead';
+import { madePlace } from './made-place';
 
-const isLoading = ({ mainModule, submodule }: CoreLightFrame): boolean =>
-  mainModule !== PAUSE_MODULE && submodule >= FIRST_SCROLL_STEP && submodule < TILES_READY_STEP;
+const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LivePlaces => {
+  const now: { fresh: FreshTiles | null; isAnew: boolean; isThere: boolean } = { fresh: null, isAnew: false, isThere: false };
+  const crossing = createCrossing(), shelf = createPlaceShelf(renderer), lookAhead = createLookAhead(renderer, builder);
 
-const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
-  const now: { places: LivePlace[]; kept: LivePlace[]; coming: ComingPlace | null; sinceLook: number } = { places: [], kept: [], coming: null, sinceLook: 0 };
-
-  const crossing = createCrossing();
-
-  const show = (places: LivePlace[]): void => {
-    now.places = places;
-    renderer.setScenes(places.map(({ scene }) => scene));
+  const change = (fresh: FreshTiles): void => {
+    now.fresh = null;
+    if (!shelf.shown().includes(fresh.place)) return;
+    const changed = changePlace(renderer, fresh);
+    if (changed) {
+      builder.renew(fresh.place.scene, changed.scene, changed.words);
+      shelf.replace(fresh.place, changed);
+    } else now.isAnew = true;
   };
 
-  const arrive = (place: LivePlace): void => {
-    const others = (list: readonly LivePlace[]): LivePlace[] => list.filter(({ area }) => area !== place.area);
-    now.kept = [...others(now.kept), place].slice(-KEPT_PLACES);
-    now.coming = null;
-    show([...others(now.places).slice(-1), place]);
+  const touch = (place: LivePlace, tiles: AreaTiles): boolean => {
+    const changed = now.isAnew || !samePictures(place.pictures, tiles) ? [] : changedCells(place.words, tiles);
+    if (changed.length > 0) now.fresh = { place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed };
+    return changed.length > 0;
   };
 
-  const build = (project: ShadowCastingProject, area: number, tiles: AreaTiles): void => {
-    const screen = project.screens[area];
-    if (!screen) return;
-    now.coming = { area, project, words: tiles.words.slice(), scene: null, next: sceneInSteps(project, screen, readAreaPixels(tiles)) };
+  const isDone = (place: LivePlace, area: number, tiles: AreaTiles): boolean => holdsGround(place, tiles) || (place.area === area && touch(place, tiles));
+
+  const look = (project: ShadowCastingProject, { area, ...core }: CoreLightFrame): void => {
+    const known = shelf.shown().filter((place) => place.project === project).at(-1), tiles = core.tiles();
+    now.isThere = known?.area === area;
+    if (!tiles) return;
+    if (known && isDone(known, area, tiles)) {
+      now.isThere = true;
+      return;
+    }
+    const place = madePlace(builder, { area, project, tiles }, now.isAnew);
+    if (!place) return;
+    now.isAnew = false;
+    now.isThere = true;
+    shelf.arrive(place, isSliding(core));
   };
 
-  const goOn = (coming: ComingPlace): void => {
-    const { next, scene, ...place } = coming;
-    if (scene) arrive({ ...place, scene });
-    else coming.scene = next();
-  };
-
-  const look = (project: ShadowCastingProject, core: CoreLightFrame): void => {
-    const shown = now.places.find(({ area }) => area === core.area);
-    const isNew = shown?.project !== project;
-    now.sinceLook += 1;
-    if (!isNew && now.sinceLook < LOOK_EVERY_FRAMES) return;
-    now.sinceLook = 0;
-    const tiles = core.tiles();
-    if (!tiles || (!isNew && sameWords(shown.words, tiles))) return;
-    const known = now.kept.find((place) => place.area === core.area && place.project === project && sameWords(place.words, tiles));
-    if (known) arrive(known);
-    else build(project, core.area, tiles);
+  const settle = ({ submodule, area }: CoreLightFrame, time: number): void => {
+    const places = shelf.shown(), here = places.at(-1), isSettled = places.length > 1 && submodule === 0 && here?.area === area;
+    if (crossing.isOver(isSettled, time) && here) shelf.show([here]);
   };
 
   return {
-    list: () => now.places,
-    area: () => now.places.at(-1)?.area ?? NO_AREA,
+    list: shelf.shown,
+    area: () => shelf.shown().at(-1)?.area ?? NO_AREA,
+    isThere: () => now.isThere,
     follow: (project, core, time) => {
-      if (now.coming && now.coming.area !== core.area) now.coming = null;
-      if (now.coming) goOn(now.coming);
-      else if (!isLoading(core)) look(project, core);
-      const here = now.places.at(-1), isSettled = now.places.length > 1 && core.submodule === 0 && here?.area === core.area;
-      if (crossing.isOver(isSettled, time) && here) show([here]);
+      if (now.fresh) change(now.fresh);
+      else look(project, core);
+      settle(core, time);
+      if (shelf.shown().length === 1) lookAhead(project, core);
     },
     clear: () => {
-      now.coming = null;
-      if (now.places.length > 0) show([]);
+      now.fresh = null;
+      now.isAnew = false;
+      now.isThere = false;
+      if (shelf.shown().length > 0) shelf.show([]);
     },
   };
 };

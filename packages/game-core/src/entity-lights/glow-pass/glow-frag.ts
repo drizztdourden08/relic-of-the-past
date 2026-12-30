@@ -45,8 +45,8 @@ float effectOf(int effect, vec2 way, float seed) {
 }
 
 void main() {
-  bool isPast = any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
   uvec2 mask = maskAt(v_at);
+  bool isPast = mask.r == 5u || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
   if (isPast ? mask.r == 4u || u_goesOn < 0.5 : mask.r != 6u && mask.r != 1u && mask.r != 2u) discard;
   vec3 art = texture(u_picture, v_at / u_frame).rgb, sum = vec3(0.0);
   float seen = isPast ? 1.0 : smoothstep(0.02, 0.12, max(art.r, max(art.g, art.b)));

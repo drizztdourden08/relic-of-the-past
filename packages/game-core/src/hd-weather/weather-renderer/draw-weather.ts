@@ -17,7 +17,7 @@ const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
     drawGrove(drawing, grove, frame);
     return;
   }
-  const { gl, passes, mask, blank, own } = drawing, { state, world, drawnBox, goesOn, share, feet } = frame;
+  const { gl, passes, mask, blank, own } = drawing, { state, world, drawnBox, goesOn, shores, share, feet } = frame;
   const picture = pictureBelow(drawing, frame);
   const { box, floats, vectors } = stormInputs(frame);
   const { width, height } = frame.mask;
@@ -33,7 +33,7 @@ const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
     ...shared, target: screen, isFlipped: true, textures: { ...textures, ...standing.textures }, lists: wet.lists,
     vectors: { ...shared.vectors, ...wet.vectors, ...standing.vectors }, floats: { ...shared.floats, ...wet.floats },
   });
-  drawMist(passes.mist, state, { gl, world, drawnBox, goesOn, size: frame.mask, share, mask, lit: lit.texture, own, feet });
+  drawMist(passes.mist, state, { gl, world, drawnBox, goesOn, shores, size: frame.mask, share, mask, lit: lit.texture, own, feet });
   if (state.rain <= 0) return;
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
