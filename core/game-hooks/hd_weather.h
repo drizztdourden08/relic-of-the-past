@@ -18,6 +18,12 @@ enum {
   kHdWeather_Canopy = 4,
 };
 
+// Told with the step of the pedestal's scene: something else than the sword stands there.
+enum { kHdWeather_OtherItem = 16 };
+
+// Whether the last drawing of the pedestal showed another item than the blade (world_item_draws.c).
+bool GameHook_PedestalShowsItem(void);
+
 // Around the lines of a frame (ZeldaDrawPpuFrame).
 void GameHook_HdWeatherBegin(struct Ppu *ppu);
 void GameHook_HdWeatherEnd(struct Ppu *ppu);

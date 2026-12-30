@@ -29694,6 +29694,20 @@
   ],
   "lights": [
     {
+      "id": "hearth",
+      "name": "Hearth",
+      "color": "#ff9a4a",
+      "strength": 0.9,
+      "reach": 150,
+      "height": 14,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 0.9
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
       "id": "torch",
       "name": "Torch",
       "color": "#ffa452",
@@ -30004,16 +30018,16 @@
     {
       "id": "bubble",
       "name": "Bubble",
-      "color": "#ff8f9a",
-      "strength": 0.32,
-      "reach": 42,
-      "height": 8,
+      "color": "#ffc6d0",
+      "strength": 0.8,
+      "reach": 66,
+      "height": 10,
       "flicker": {
-        "amount": 0.05,
-        "speed": 0.4
+        "amount": 0.22,
+        "speed": 1.5
       },
       "lean": 0,
-      "castsShadows": false
+      "castsShadows": true
     },
     {
       "id": "eye-yellow",
@@ -35552,8 +35566,8 @@
         "curve": null,
         "glow": {
           "effect": "fire",
-          "color": "#ff8f9a",
-          "strength": 0.5,
+          "color": "#ffb6c2",
+          "strength": 0.65,
           "spread": 7
         }
       },
@@ -37434,5 +37448,120 @@
         "glow": null
       }
     ]
+  },
+  "rooms": {
+    "daylight": {
+      "sun": {
+        "tint": "#d6e6ff",
+        "beam": 3.2,
+        "sky": 0.55,
+        "soft": 0.045,
+        "pane": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rain": {
+        "tint": "#b4c2d4",
+        "beam": 0.9,
+        "sky": 0.5,
+        "soft": 0.3,
+        "pane": [
+          0.68,
+          0.74,
+          0.82
+        ]
+      },
+      "moon": {
+        "tint": "#8fb0ff",
+        "beam": 0.42,
+        "sky": 0.12,
+        "soft": 0.045,
+        "pane": [
+          0.33,
+          0.39,
+          0.52
+        ],
+        "inRain": 0.1
+      },
+      "rise": 0.4
+    },
+    "places": {
+      "house": {
+        "day": "#f4f2f4",
+        "dayStrength": 0.98,
+        "night": "#ffb978",
+        "nightStrength": 0.2,
+        "nightAlone": 0.38,
+        "corners": 0.62,
+        "lampsByDay": 0.2,
+        "lamps": 1,
+        "windows": 1
+      },
+      "shop": {
+        "day": "#f4f2f4",
+        "dayStrength": 1.0,
+        "night": "#ffc488",
+        "nightStrength": 0.24,
+        "nightAlone": 0.42,
+        "corners": 0.66,
+        "lampsByDay": 0.3,
+        "lamps": 1,
+        "windows": 1
+      },
+      "castle": {
+        "day": "#e6e9fb",
+        "dayStrength": 0.72,
+        "night": "#b9bfe8",
+        "nightStrength": 0.42,
+        "nightAlone": 0.42,
+        "corners": 0.66,
+        "lampsByDay": 1,
+        "lamps": 1,
+        "windows": 1
+      },
+      "dungeon": {
+        "day": "#dde2f6",
+        "dayStrength": 0.3,
+        "night": "#dde2f6",
+        "nightStrength": 0.3,
+        "nightAlone": 0.3,
+        "corners": 0.78,
+        "lampsByDay": 2,
+        "lamps": 2,
+        "windows": 1
+      },
+      "cave": {
+        "day": "#dde2f6",
+        "dayStrength": 0.3,
+        "night": "#dde2f6",
+        "nightStrength": 0.3,
+        "nightAlone": 0.3,
+        "corners": 0.78,
+        "lampsByDay": 2,
+        "lamps": 2,
+        "windows": 1
+      },
+      "special": {
+        "day": "#e4e7fb",
+        "dayStrength": 0.58,
+        "night": "#9fb0ee",
+        "nightStrength": 0.36,
+        "nightAlone": 0.36,
+        "corners": 0.7,
+        "lampsByDay": 1,
+        "lamps": 1,
+        "windows": 1
+      }
+    },
+    "rooms": {
+      "119": {"inside": [[12, 29, 12, 13], [40, 29, 12, 13]]},
+      "13": {"surround": [111, 119]},
+      "32": {"surround": [111, 119]},
+      "261": {"keepsSurround": true},
+      "275": {"keepsSurround": true},
+      "282": {"keepsSurround": true}
+    }
   }
 }

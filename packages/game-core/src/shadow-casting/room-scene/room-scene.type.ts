@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind types */
-import type { LightKind } from '../../shadow-casting-types';
+import type { AddedLamp, RoomLight, RoomPaintedLight } from '@rotp/game-data';
+import type { LightKind, RoomFix } from '../../shadow-casting-types';
+import type { AreaTiles } from '../area-tiles';
 import type { GroundBase, LightScene } from '../height-scene';
 
 type PictureKind = 'wall' | 'standing' | 'floor';
@@ -17,14 +19,36 @@ interface FloorBorder {
   length: number;
 }
 
+interface TilePixel {
+  x: number;
+  y: number;
+  color: readonly [red: number, green: number, blue: number];
+}
+
+interface GlassPixel {
+  x: number;
+  y: number;
+  color: readonly [red: number, green: number, blue: number];
+  share: number;
+}
+
+type TileColors = (word: number) => TilePixel[];
+type ColorAt = (x: number, y: number) => GlassPixel['color'];
+
 interface RoomWork {
   room: number;
+  tiles: AreaTiles;
   shown: ShownTiles;
   kinds: readonly LightKind[];
+  lights: readonly RoomLight[];
+  added: readonly AddedLamp[];
+  fix: RoomFix;
+  painted: RoomPaintedLight | null;
 }
 
 interface RoomLevels {
   isStanding: Uint8Array;
+  isWall: Uint8Array;
   tiles: (number | null)[];
   isRoof: Uint8Array;
 }
@@ -34,6 +58,8 @@ interface RoomScene {
   base: GroundBase;
 }
 
+type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' | 'painted'>;
+
 type RoomStep = () => RoomStep | RoomScene;
 
-export type { FloorBorder, GroundKind, PictureKind, RoomLevels, RoomStep, RoomWork, ShownTiles };
+export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, TileColors };

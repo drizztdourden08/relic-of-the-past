@@ -4019,7 +4019,17 @@ static void Sprite_SweepViewBand(int x0, int y0, int x1, int y1) {
 // frees the home block on the way out, so the next frame spawned a replacement, and the next, without end.
 // The four bands below are that leading edge generalized to a 2D rect, so a wide / locked view still
 // populates fully without re-arming anything already inside it.
+//
+// A room gives its sprites no bounds (Dungeon_ResetSpritesInner writes kNoAreaBounds), and an area sets its own
+// as it loads. Save and Quit from a room runs a frame that counts as outdoors with no area loaded. The stock
+// scans find nothing there, since the camera stands still. The sweep would read the list far past its end.
+enum { kNoAreaBounds = 0xffff };
+
 static void Sprite_ActivateWithinViewRect() {
+  if (sprcoll_x_size == kNoAreaBounds) {
+    g_sprite_view_rect_valid = false;
+    return;
+  }
   int x0, y0, x1, y1;
   Sprite_ViewRect(&x0, &y0, &x1, &y1);
   g_sprite_view_rect_alloc_full = false;
