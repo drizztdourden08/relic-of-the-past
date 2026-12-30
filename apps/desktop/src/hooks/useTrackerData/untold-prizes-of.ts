@@ -9,7 +9,6 @@ const hasCompass = (compasses: number, dungeonId: string): boolean => {
   return palace !== undefined && (compasses & (FIRST_PALACE_BIT >> (palace / 2))) !== 0;
 };
 
-/** Shuffled dungeon prizes the player has neither taken nor learned of from the compass, as on the world map. */
 const untoldPrizesOf = ({ placement, compasses, opened }: UntoldPrizesInputs): ReadonlySet<string> => {
   if (placement?.stats.shufflePrizes !== true) return NO_CHECKS;
   return new Set([...PRIZE_LOCATIONS].filter((location) => {

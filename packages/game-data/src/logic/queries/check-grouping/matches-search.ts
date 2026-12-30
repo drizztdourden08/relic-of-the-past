@@ -32,13 +32,16 @@ const shownMatches = (check: CheckRecord, query: string, run?: RunContext): bool
   return run.shownTexts(check, items).some((text) => includes(text, query));
 };
 
+const isKeptBack = (check: CheckRecord, run?: RunContext): boolean =>
+  run?.hidesClosed === true || run?.untold?.has(check.id) === true;
+
 const matchesSearch = (check: CheckRecord, query: string, run?: RunContext): boolean => {
   if (includes(check.id, query) || includes(check.name, query)) return true;
   if (locationMatches(check, query) || shownMatches(check, query, run)) return true;
   const decided = runItemMatch(check, query, run);
   if (decided !== undefined) return decided;
   if (liveMatches(check, query, run)) return true;
-  if (run?.hidesClosed === true || run?.untold?.has(check.id) === true) return false;
+  if (isKeptBack(check, run)) return false;
   return check.vanillaItemIds.some(id => includes(getItem(id).name, query));
 };
 
