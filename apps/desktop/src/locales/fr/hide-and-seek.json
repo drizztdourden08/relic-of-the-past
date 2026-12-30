@@ -129,7 +129,7 @@
   "fault.never": "Personne ne peut venir ici.",
   "fault.kind": "Les règles ne le permettent pas.",
   "fault.region": "Cette région n'est pas permise.",
-  "fault.not-standing": "Mets-toi sur la terre ferme.",
+  "fault.not-standing": "Mettez-vous sur la terre ferme.",
   "fault.no-way": "Aucun chemin ne mène ici.",
   "fault.put-back": "Retour à votre dernier bon endroit",
   "found.title": "Trouvé : place {place}",
