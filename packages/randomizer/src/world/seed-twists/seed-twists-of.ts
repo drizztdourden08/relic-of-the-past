@@ -5,6 +5,7 @@ import { bushesOfSeed } from '../bushes';
 import { potsOfSeed } from '../pots';
 import { dropsOfSeed } from '../drops';
 import { enemyNumbersOfSeed } from '../enemy-numbers';
+import { enemiesOfSeed } from '../enemy-shuffle';
 import { thievesOfSeed } from '../thieves';
 import { flyingOfSeed } from '../flying';
 import { groveGamesOfSeed } from '../grove';
@@ -41,6 +42,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     tellers: tellersOfSeed(seed, values),
     tricks: tricksOf(values),
     enemyNumbers: enemyNumbersOfSeed(seed, values),
+    enemies: enemiesOfSeed(seed, values),
     drops: dropsOfSeed(seed, values),
     thieves: thievesOfSeed(seed, values),
   };
