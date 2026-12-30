@@ -10,6 +10,7 @@
 //
 // Gate: kFeatures2_MapMemory, the switch of the host's maps. Reads only.
 #include "game_hooks_internal.h"
+#include "host_bird_map.h"
 #include "story_events.h"
 
 enum {
@@ -130,8 +131,9 @@ static void PutMarks(BufW *b) {
     StageMark mark = MarkOf(stage, i);
     int sprite = kFirstMarkSprite - i;
     uint8 flags = (uint8)mark.picture, tile = mark.picture >> 8;
-    if (tile) GameHook_MapMarkIsNumber(&sprite, &flags, &tile, false);
-    uint8 sign = MapMark_PrizeIsTold(i) ? SignOf(tile, flags) : kSign_Spot;
+    uint8 big = 0;
+    if (tile) GameHook_MapMarkIsNumber(&sprite, &big, &flags, &tile, false);
+    uint8 sign = SignOf(tile, flags);
     b->p[count_at]++;
     BufW_U16(b, mark.x);
     BufW_U16(b, mark.y);
@@ -166,11 +168,12 @@ static bool BirdCalls(void) {
 }
 
 // Layout, little endian: the hero's place (u8 known, u8 dark, u16 x, u16 y), the mirror's way back in the
-// same form, u8 the bird comes, 8 places (u16 x, u16 y), u8 the marks are in the dark world, u8 count and per
+// same form, u8 the bird comes, 8 places (u16 x, u16 y), u8 the worlds he may land in
+// (1 light, 2 dark), the sword's place while it wins the seed, u8 the marks are in the dark world, u8 count and per
 // mark u16 x, u16 y, u8 sign, u8 number or 0, u8 next. 0 while the gate is clear.
 EMSCRIPTEN_KEEPALIVE
 int WasmWorldMapFacts(void) {
-  static uint8 buf[12 + 1 + kBirdPlaces * 4 + 2 + kMarkCount * 7];
+  static uint8 buf[12 + 1 + kBirdPlaces * 4 + 1 + 6 + 2 + kMarkCount * 7];
   if (!(enhanced_features2 & kFeatures2_MapMemory)) return 0;
   BufW b = BufW_Init(buf);
   PutHero(&b);
@@ -182,6 +185,10 @@ int WasmWorldMapFacts(void) {
     BufW_U16(&b, kBirdX[i]);
     BufW_U16(&b, kBirdY[i]);
   }
+  BufW_U8(&b, HostBird_Worlds());
+  uint16 sword_x = 0, sword_y = 0;
+  bool sword = GameHook_MapSwordGoal(&sword_x, &sword_y);
+  PutPlace(&b, sword, false, sword_x, sword_y);
   PutMarks(&b);
   return (int)buf;
 }

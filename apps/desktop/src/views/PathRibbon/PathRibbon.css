@@ -3,6 +3,7 @@
 .path-ribbon {
   width: var(--path-width);
   height: var(--path-height);
+  z-index: var(--z-base);
   pointer-events: none;
 }
 

@@ -81,6 +81,7 @@
     "@rotp/race-lobby": "workspace:*",
     "@rotp/randomizer": "workspace:*",
     "@rotp/roms": "workspace:*",
+    "@rotp/run-proof": "workspace:*",
     "@rotp/run-record": "workspace:*",
     "@rotp/stream-views": "workspace:*",
     "@tiptap/core": "^3.30.2",

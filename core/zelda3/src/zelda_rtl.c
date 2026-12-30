@@ -706,6 +706,16 @@ static void SetIrisWideWindow(int line) {
   }
 }
 
+// The part of a draw the game reads back (the view's bounds and the camera lock), without the picture.
+// Only a race runs it, for the frames it does not draw (core/wasm-build/emscripten_replay.c).
+void ZeldaViewStep(uint32 render_flags) {
+  static uint8 unseen[4 * 4096];
+  PpuBeginDrawing(g_zenv.ppu, unseen, 0, render_flags);
+  if (g_zenv.ppu->extraLeftRight != 0 || g_zenv.ppu->extraTopBottom != 0 || render_flags & kPpuRenderFlags_Height240)
+    ConfigurePpuSideSpace();
+  if (irq_flag & 0x80) irq_flag = 0;
+}
+
 void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   SimpleHdma hdma_chans[2];
 

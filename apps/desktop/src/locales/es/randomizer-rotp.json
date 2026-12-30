@@ -246,5 +246,6 @@
   "minigame.name.digging": "Juego de cavar",
   "minigame.name.archery": "Tiro con arco",
   "minigame.name.grove-ball": "Juego de pelota, Arboleda encantada",
-  "minigame.name.grove-pots": "Juego de vasijas, Arboleda deprimente"
+  "minigame.name.grove-pots": "Juego de vasijas, Arboleda deprimente",
+  "group.tricks": "Trucos"
 }

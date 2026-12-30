@@ -25,6 +25,7 @@ export type { RoomPacket, RoomPlayer, RoomRules } from './room/room-race.type';
 export { roomRulesOf } from './room/room-rules-of';
 export { roomSlotOf } from './room/room-slot-of';
 export { RACE_MODE_KEY, ROOM_COUNTDOWN_S, RULES_UNKNOWN } from './room/room.constants';
+export { olderFactsOf } from './world/older-facts-of';
 export { wholeFactsOf } from './world/whole-facts-of';
 export { archipeliaWorldOf } from './world/archipelia-world-of';
 export { checkWorld, WORLD_FILE } from '@drizztdourden08/archipelia-lobby-protocol';

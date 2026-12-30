@@ -435,5 +435,13 @@
   "notice.many.goals": "{count, plural, one {# doel gehaald} other {# doelen gehaald}}",
   "notice.many.releases": "{count, plural, one {# keer vrijgegeven of verzameld} other {# keer vrijgegeven of verzameld}}",
   "notice.many.deaths": "{count, plural, one {# dood} other {# doden}}",
-  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}"
+  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}",
+  "lobby.failure.setup-unavailable": "De instelgegevens konden niet worden opgehaald.",
+  "lobby.failure.setup-mismatch": "De instelgegevens komen niet overeen met hun hash.",
+  "lobby.failure.setup-check": "De instelling kon niet worden gecontroleerd.",
+  "lobby.failure.build-unanswered": "De server wilde deze build controleren, en er is geen antwoord gestuurd.",
+  "lobby.failure.sign-failed": "Een bericht aan de lobby kon niet worden ondertekend.",
+  "export.seedText.description": "De seed van het profiel waaruit de vooraf gerolde waarden komen.",
+  "export.preRolled.description": "De waarden en de wereld die de app voor dit profiel heeft gerold. Geschreven door de app.",
+  "lobby.code.placeholder": "XXXX"
 }

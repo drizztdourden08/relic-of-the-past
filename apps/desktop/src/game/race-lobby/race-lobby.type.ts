@@ -19,7 +19,9 @@ interface OpenLobbyInput {
   hosted: { form: RaceRoomForm; randomizer: ProfileRandomizerConfig } | null;
 }
 
-type OpenSetup = Pick<LobbySetup, 'form' | 'options'>;
+type HostedSetup = Pick<LobbySetup, 'form' | 'options'>;
+
+type OpenParts = HostedSetup & Pick<LobbySetup, 'facts'>;
 
 interface FindRaceInput {
   server: string;
@@ -51,4 +53,4 @@ interface Reporting {
   stop: () => void;
 }
 
-export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, OpenSetup, Reporting };
+export type { CheckSetup, FindRaceInput, FoundRace, HostedSetup, LiveLink, OpenLobbyInput, OpenParts, Reporting };

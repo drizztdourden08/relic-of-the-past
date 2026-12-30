@@ -728,5 +728,7 @@
   "map.floor.dark": "Escuro",
   "map.floor.water": "Água",
   "map.floor.hidden": "Oculto",
-  "variable.map-floors-named.note": "1 quando os andares da masmorra têm nomes em vez de números."
+  "variable.map-floors-named.note": "1 quando os andares da masmorra têm nomes em vez de números.",
+  "variable.boss.note": "1 para o andar do chefe, quando você tem a bússola.",
+  "variable.map-alone.note": "1 na página de transmissão do mapa, onde não há menu atrás."
 }

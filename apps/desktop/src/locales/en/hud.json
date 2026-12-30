@@ -728,5 +728,7 @@
   "map.floor.dark": "Dark",
   "map.floor.water": "Water",
   "map.floor.hidden": "Hidden",
-  "variable.map-floors-named.note": "1 when the floors of the dungeon have names instead of numbers."
+  "variable.map-floors-named.note": "1 when the floors of the dungeon have names instead of numbers.",
+  "variable.boss.note": "1 for the floor with the boss, once you hold the compass.",
+  "variable.map-alone.note": "1 on the stream page of the map, where no menu lies behind it."
 }

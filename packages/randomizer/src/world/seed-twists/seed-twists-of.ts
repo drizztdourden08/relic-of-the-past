@@ -2,6 +2,9 @@
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
 import { bushesOfSeed } from '../bushes';
+import { dropsOfSeed } from '../drops';
+import { enemyNumbersOfSeed } from '../enemy-numbers';
+import { thievesOfSeed } from '../thieves';
 import { groveGamesOfSeed } from '../grove';
 import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
@@ -9,27 +12,33 @@ import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
 import { startOfGame } from '../start-of-game';
+import { tellersOfSeed } from '../tellers';
+import { tricksOf } from '../tricks';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
 
+const isSet = ([, twist]: [string, unknown]): boolean => twist !== undefined;
+
 const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values']): SeedTwists => {
-  const fluteDigSpot = fluteDigSpotOfSeed(seed, values);
-  const groveGames = groveGamesOfSeed(seed, values);
   const minigames = minigameSettingsOf(values);
   const sellers = sellerTermsOfSeed(seed, values);
-  const bushes = bushesOfSeed(seed, values);
-  const universalKeys = universalKeysOfSeed(seed, values);
-  return {
-    ...(fluteDigSpot === undefined ? {} : { fluteDigSpot }),
-    ...(changesMinigames(minigames) ? { minigames } : {}),
-    ...(fourSwordPalaceOf(values) ? { fourSwordPalace: true } : {}),
-    ...(groveGames === undefined ? {} : { groveGames }),
-    ...(hidesMedallionSigns(values) ? { hideMedallionSigns: true } : {}),
-    ...(startOfGame(values).openStart ? { openStart: true } : {}),
-    ...(bushes === undefined ? {} : { bushes }),
-    ...(universalKeys === undefined ? {} : { universalKeys }),
-    ...(Object.keys(sellers).length > 0 ? { sellers } : {}),
+  const twists: { [K in keyof Required<SeedTwists>]: SeedTwists[K] | undefined } = {
+    fluteDigSpot: fluteDigSpotOfSeed(seed, values),
+    minigames: changesMinigames(minigames) ? minigames : undefined,
+    fourSwordPalace: fourSwordPalaceOf(values) || undefined,
+    groveGames: groveGamesOfSeed(seed, values),
+    hideMedallionSigns: hidesMedallionSigns(values) || undefined,
+    openStart: startOfGame(values).openStart || undefined,
+    bushes: bushesOfSeed(seed, values),
+    universalKeys: universalKeysOfSeed(seed, values),
+    sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
+    tellers: tellersOfSeed(seed, values),
+    tricks: tricksOf(values),
+    enemyNumbers: enemyNumbersOfSeed(seed, values),
+    drops: dropsOfSeed(seed, values),
+    thieves: thievesOfSeed(seed, values),
   };
+  return Object.fromEntries(Object.entries(twists).filter(isSet));
 };
 
 export { seedTwistsOf };

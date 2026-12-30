@@ -9,6 +9,7 @@ import { useWorldMapStore } from '@app/stores/world-map-store';
 import { hiddenScreens } from './hidden-screens';
 import { pinsOf } from './pins-of';
 import { placeNameAt } from './place-name-at';
+import { knownPlaces } from './known-places';
 import { pressLanding } from './press-landing';
 import { pressPin } from './press-pin';
 import { startOf } from './start-of';
@@ -33,24 +34,25 @@ const useWorldPage = (): WorldPage | null => {
   const lists = useWorldLists(isOn, { side: asked, landing });
   const { here = 'light', side = 'light' } = lists ?? {};
   const nameAt = useMemo(() => (save ? placeNameAt(save, side) : undefined), [save, side]);
+  const places = useMemo(() => (save ? knownPlaces(save, side) : []), [save, side]);
 
   useEffect(() => { standIn(here); }, [here, standIn]);
   useEffect(() => reset, [reset]);
 
   return useMemo(() => {
     if (!save || !pictures || !lists) return null;
-    const { marks } = lists;
+    const { marks, canCross } = lists;
     const isBirdAsked = landing !== null;
     const sight = (): WorldMapSight => worldSight(look ?? startOf(marks), zoom);
     return {
-      numbers: worldNumbers({ save, here, side, zoom, hasCursor: cursor !== null, isBirdAsked }),
+      numbers: worldNumbers({ save, here, side, zoom, hasCursor: cursor !== null, isBirdAsked, canCross }),
       view: {
         pictures, side, hidden: hiddenScreens(save, side, hidesUnseenMap), quality: 'full', movesWater: movesMapWater, pictureOf,
-        pins: pinsOf(mapPins, side), sight, marks, cursor, nameAt,
+        pins: pinsOf(mapPins, side), sight, marks, cursor, nameAt, places,
         moves: worldMoves(sight, (spot) => (isBirdAsked ? pressLanding(marks, spot) : pressPin({ side, ...spot }))),
       },
     };
-  }, [cursor, here, hidesUnseenMap, landing, lists, look, mapPins, movesMapWater, nameAt, pictureOf, pictures, save, side, zoom]);
+  }, [cursor, here, hidesUnseenMap, landing, lists, look, mapPins, movesMapWater, nameAt, pictureOf, pictures, places, save, side, zoom]);
 };
 
 export { useWorldPage };

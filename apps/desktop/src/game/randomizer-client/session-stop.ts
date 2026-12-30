@@ -1,6 +1,9 @@
 /* @layer bridge-wasm @kind logic */
+import { wasmMapSetSwordGoal } from '@rotp/game-core';
 import { clear as clearDeliveryQueue } from '../delivery-queue';
 import { disarmReceiptGates } from '../receipt-grants';
+import { endProof } from '../race-proof/end-proof';
+import { raceIsRecorded } from '../race-proof/race-is-recorded';
 import { clearItemOverrides } from '../randomizer';
 import { clearNpcGrantOverrides } from '../npc-grant-overrides';
 import { clearDropOverrides } from '../drop-overrides';
@@ -11,6 +14,7 @@ import { disarmPrizeShuffle } from '../prize-shuffle';
 import { disarmDungeonItemGrants } from '../dungeon-item-grants';
 import { clearSessionDialogue } from '../session-dialogue';
 import { clearGroveGames } from '../grove-games';
+import { clearTellers } from '../tellers';
 import { clearGearIcons } from '../gear-icons';
 import { clearQuiverIcon } from '../quiver-icon';
 import { clearCurrencySymbols } from '../currency-symbols';
@@ -22,6 +26,7 @@ import { stopLocationPolling } from './location-poller';
 import { receiptVoiceState } from './receipt-voice';
 
 const disarmSession = (): void => {
+  if (raceIsRecorded()) void endProof();
   stopLocationPolling();
   disarmFireReporting();
   clearItemOverrides();
@@ -31,11 +36,13 @@ const disarmSession = (): void => {
   clearScriptedGrantOverrides();
   clearShopSlotOverrides();
   disarmPrizeShuffle();
+  wasmMapSetSwordGoal(false);
   disarmDungeonItemGrants();
   disarmPondSession();
   disarmCapacitySession();
   disarmItemBehavior();
   clearGroveGames();
+  clearTellers();
   clearGearIcons();
   clearQuiverIcon();
   clearCurrencySymbols();

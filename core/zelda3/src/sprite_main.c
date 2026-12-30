@@ -1023,6 +1023,7 @@ void FortuneTeller_LightOrDarkWorld(int k, bool dark_world) {
   int j;
   static const uint8 kFortuneTeller_Prices[4] = {10, 15, 20, 30};
 
+  if (GameHook_TellerVisit(k)) return;
   switch (sprite_ai_state[k]) {
   case 0:  // WaitForInquiry
     sprite_graphics[k] = 0;
@@ -15609,7 +15610,7 @@ void Sprite_Blind_Blind_Blind(int k) {  // 9da2d2
       sprite_health[k] = 128;
       sprite_delay_aux4[k] = 48;
       sprite_oam_flags[k] &= 1;
-      if (++sprite_z_subpos[k] < 3) {
+      if ((sprite_z_subpos[k] += GameHook_BlowTaken(k, 1)) < 3) {
         sprite_wallcoll[k] = 96;
         sprite_subtype[k] = 1;
       } else {
@@ -15860,7 +15861,7 @@ void Blind_CheckBumpDamage(int k) {  // 9da6c0
       (uint16)(link_y_coord - cur_sprite_y) < 28 &&
       !(countdown_for_blink | link_disable_sprite_damage)) {
     link_auxiliary_state = 1;
-    link_give_damage = 8;
+    link_give_damage = GameHook_HarmOfBoss(8);
     link_incapacitated_timer = 16;
     link_actual_vel_x ^= 255;
     link_actual_vel_y ^= 255;
@@ -16218,7 +16219,7 @@ void Sprite_TrinexxD_Draw(int k) {  // 9daf84
         !sign8(sprite_ai_state[k]) &&
         !(countdown_for_blink | link_disable_sprite_damage | submodule_index | flag_unk1)) {
       link_auxiliary_state = 1;
-      link_give_damage = 8;
+      link_give_damage = GameHook_HarmOfBoss(8);
       link_incapacitated_timer = 16;
       link_actual_vel_x ^= 255;
       link_actual_vel_y ^= 255;
@@ -16429,7 +16430,7 @@ void Trinexx_HandleShellCollision(int k) {  // 9db3e6
   uint16 y = sprite_C[k] | sprite_G[k] << 8;
   if ((uint16)(x - link_x_coord + 40) < 80 && (uint16)(y - link_y_coord + 16) < 64 && !(countdown_for_blink | link_disable_sprite_damage)) {
     link_auxiliary_state = 1;
-    link_give_damage = 8;
+    link_give_damage = GameHook_HarmOfBoss(8);
     link_incapacitated_timer = 16;
     ProjectSpeedRet pt = Sprite_ProjectSpeedTowardsLink(k, 32);
     link_actual_vel_x = pt.x;
@@ -17409,7 +17410,7 @@ thief_common:
 
 uint8 Thief_ScanForBooty(int k) {  // 9dca24
   for (int j = 15; j >= 0; j--) {
-    if (sprite_state[j] && (sprite_type[j] == 0xdc || sprite_type[j] == 0xe1 || sprite_type[j] == 0xd9)) {
+    if (sprite_state[j] && GameHook_ThiefWants(j, sprite_type[j] == 0xdc || sprite_type[j] == 0xe1 || sprite_type[j] == 0xd9)) {
       Thief_TargetBooty(k, j);
       return j;
     }
@@ -17427,7 +17428,7 @@ void Thief_TargetBooty(int k, int j) {  // 9dca4c
   }
   for (j = 15; j >= 0; j--) {
     if (!((j ^ frame_counter) & 3 | sprite_delay_aux4[j]) && sprite_state[j] &&
-        (sprite_type[j] == 0xdc || sprite_type[j] == 0xe1 || sprite_type[j] == 0xd9)) {
+        GameHook_ThiefWants(j, sprite_type[j] == 0xdc || sprite_type[j] == 0xe1 || sprite_type[j] == 0xd9)) {
       Thief_GrabBooty(k, j);
     }
   }
@@ -17461,6 +17462,8 @@ void Thief_SpillItems(int k) {  // 9dcb30
   static const uint8 kThiefSpawn_Items[4] = {0xd9, 0xe1, 0xdc, 0xd9};
   static const int8 kThiefSpawn_Xvel[6] = {0, 24, 24, 0, -24, -24};
   static const int8 kThiefSpawn_Yvel[6] = {-32, -16, 16, 32, 16, -16};
+  if (GameHook_ThiefTakes(k))
+    return;
 
   tmp_counter = 5;
   do {
@@ -19230,7 +19233,10 @@ void RupeePull_SpawnPrize(int k) {  // 9dfbd7
     tmp_counter = 3;
     do {
       SpriteSpawnInfo info;
-      int j = Sprite_SpawnDynamically(k, kSpawnRupees_Type[byte_7E0FB6], &info);
+      uint8 find = GameHook_GroundFind(kSpawnRupees_Type[byte_7E0FB6]);
+      if (!find)
+        continue;
+      int j = Sprite_SpawnDynamically(k, find, &info);
       if (j < 0)
         break;
       Sprite_SetSpawnedCoordinates(j, &info);
@@ -19583,7 +19589,7 @@ void HelmasaurKing_CheckMaskDamageFromHammer(int k) {  // 9e8385
   Sprite_SetupHitBox(k, &hb);
   sprite_y_lo[k] = bak;
   if (CheckIfHitBoxesOverlap(&hb)) {
-    sprite_health[k]--;
+    sprite_health[k] -= GameHook_BlowTaken(k, 1);
     sound_effect_2 = 0x21;
     ProjectSpeedRet pt = Sprite_ProjectSpeedTowardsLink(k, 0x30);
     link_actual_vel_y = pt.y;

@@ -10,9 +10,13 @@ import { roomEntry } from './room-entry';
 import { FLOOR_ENTRY, FLOOR_NAMES } from './map-page.constants';
 import type { MapPage, PageInput } from './map-page.type';
 
-const floorEntries = ({ plan: { map, floor }, floors, place, words }: PageInput): HudMenuEntry[] => floors.map((index) => ({
+const flag = (on: boolean): number => (on ? 1 : 0);
+
+const floorEntries = ({ plan: { map, floor, boss }, floors, place, words }: PageInput): HudMenuEntry[] => floors.map((index) => ({
   id: `${FLOOR_ENTRY}${index}`,
-  numbers: { on_map: 1, owned: 1, active: index === floor ? 1 : 0, here: map.rooms[place.room]?.floor === index ? 1 : 0 },
+  numbers: {
+    on_map: 1, owned: 1, active: flag(index === floor), here: flag(map.rooms[place.room]?.floor === index), boss: flag(boss?.floor === index),
+  },
   texts: { name: words.floorName(index), text: '' },
 })).reverse();
 

@@ -6,7 +6,8 @@ import type { DevCore } from './dev-tools.type';
 
 const devGates = {
   navigationData: (core: DevCore): boolean =>
-    (coreNumberCall(core, 'WasmGetEffectiveGateWord', NAVIGATION_GATE_WORD) & FEATURE_FLAGS_3.navigationQueries) !== 0,
+    (coreNumberCall(core, 'WasmGetEffectiveGateWord', NAVIGATION_GATE_WORD) & FEATURE_FLAGS_3.navigationQueries) !== 0
+    || coreNumberCall(core, 'WasmGetOpenWorld') !== 0,
 
   appMenu: (core: DevCore): boolean => coreNumberCall(core, 'WasmHostMenuIsHolding') !== 0,
 };

@@ -27,6 +27,7 @@ type OptionGroupId =
   | 'items'
   | 'shops'
   | 'minigames'
+  | 'tricks'
   | 'enemies'
   | 'session'
   | 'other';
