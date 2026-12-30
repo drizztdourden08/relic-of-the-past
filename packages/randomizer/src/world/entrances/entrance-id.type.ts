@@ -22,6 +22,12 @@ type ShopDoorId =
   | 'village-of-outcasts-shop' | 'dark-lumberjack-shop' | 'dark-potion-shop' | 'dark-lake-hylia-shop' | 'red-shield-shop'
   | 'pyramid-fairy';
 
-type EntranceId = DungeonDoorId | CaveDoorId | ShopDoorId;
+type PassageDoorId =
+  | 'elder-west' | 'elder-east' | 'brothers-west' | 'brothers-east' | 'return-west' | 'return-east'
+  | 'spectacle-west' | 'spectacle-east' | 'spectacle-top' | 'spiral-bottom' | 'spiral-top' | 'ascension-bottom'
+  | 'ascension-top' | 'paradox-bottom' | 'paradox-middle' | 'paradox-top' | 'bumper-bottom' | 'bumper-top'
+  | 'superbunny-bottom' | 'superbunny-top' | 'hookshot-front' | 'hookshot-back';
+
+type EntranceId = DungeonDoorId | CaveDoorId | ShopDoorId | PassageDoorId;
 
 export type { EntranceId };

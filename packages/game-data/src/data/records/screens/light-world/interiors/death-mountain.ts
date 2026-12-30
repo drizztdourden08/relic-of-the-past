@@ -61,7 +61,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_SCREENS: ScreenRecord[] = [
     name: 'Spiral Cave (Bottom)',
     areaId: 'area-008',
     locationId: 'location-009',
-    regionId: 'region-129',
+    regionId: 'region-130',
     tags: ['tag-003', 'tag-024'],
     spawns: [
       { actorId: 'actor-056', tile: { x: 44, y: 36 } },
@@ -438,7 +438,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_SCREENS: ScreenRecord[] = [
     name: 'Spiral Cave (Top)',
     areaId: 'area-008',
     locationId: 'location-009',
-    regionId: 'region-130',
+    regionId: 'region-129',
     tags: ['tag-003', 'tag-011'],
     spawns: [
       { actorId: 'actor-056', tile: { x: 32, y: 8 } },
