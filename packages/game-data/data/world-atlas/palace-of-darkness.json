@@ -160,9 +160,9 @@
     "                                              ...",
     "                                                .",
     "                                                .",
-    "              ...                               .",
-    "              ...                             ...",
-    "              ...                             ...",
+    "              ...",
+    "              ...                             .",
+    "              ...                             .",
     "              ...                             ...",
     "              ...                             ...",
     "              ...                             ...",
@@ -198,19 +198,19 @@
    ],
    "walls": [[1439,1]],
    "moves": [[3871,3678,1],[3871,3680,1],[3807,3678,1],[3807,3680,1],[3935,3678,1],[3935,3680,1],[3678,3743,1],[3680,3743,1],[3743,3678,1],[3743,3680,1],[496,431,1],[431,494,1],[431,496,1],[367,494,1],[367,496,1],[494,431,1],[303,494,1],[303,496,1],[335,462,1],[335,464,1],[271,462,1],[271,464,1],[399,462,1],[399,464,1],[462,399,1],[464,399,1],[1742,1230,8],[1358,1934,9]],
-   "things": [["bombs",0,23,15,4,4],["guess",0,28,48,2,2]],
+   "things": [["bombs",0,23,15,4,4]],
    "ways": [
     {"kind":"door","from":3871,"walk":1,"to":"room:74","land":351,"cost":16,"needs":["door:58:0:12:small-key"]},
     {"kind":"door","from":496,"walk":0,"to":"room:42","land":3887,"cost":20},
     {"kind":"hole","from":2409,"walk":0,"to":"room:10","land":1961,"cost":41},
     {"kind":"door","from":335,"walk":0,"to":"room:42","land":3855,"cost":17},
     {"kind":"stairs","from":415,"walk":0,"to":"room:10","land":543,"cost":41},
-    {"kind":"edge","from":1712,"walk":1,"to":"room:58","land":1968,"cost":40,"needs":["deed"]},
-    {"kind":"edge","from":1712,"walk":2,"to":"room:58","land":1838,"cost":40,"needs":["deed"]},
-    {"kind":"edge","from":1838,"walk":3,"to":"room:58","land":1712,"cost":40,"needs":["deed"]},
     {"kind":"hole","from":1360,"walk":1,"to":"room:10","land":1552,"cost":60,"needs":["bombs"]},
     {"kind":"door","from":1744,"walk":0,"to":"room:42","land":3855,"cost":20},
-    {"kind":"hole","from":1187,"walk":3,"to":"room:10","land":1194,"cost":36}
+    {"kind":"hole","from":1187,"walk":3,"to":"room:10","land":1194,"cost":36},
+    {"kind":"edge","from":1712,"walk":1,"to":"room:58","land":1838,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1838,"walk":0,"to":"room:58","land":1712,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1838,"walk":1,"to":"room:58","land":1838,"cost":40,"needs":["deed"]}
    ]
   },
   "room:75": {
