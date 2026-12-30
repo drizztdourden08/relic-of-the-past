@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr } from '../../bridge/wasm-call';
-import { COVERING_OVERLAYS, FULL_BRIGHTNESS, HEADER, HEADER_WORDS } from './core-weather.constants';
+import { COVERING_OVERLAYS, FULL_BRIGHTNESS, FULL_COLORS, HEADER, HEADER_WORDS, PEDESTAL_OTHER_ITEM, PEDESTAL_STEP } from './core-weather.constants';
 import type { CoreWeather } from './core-weather.type';
 import { kindsOf } from './kinds-of';
 
@@ -8,6 +8,7 @@ const readCoreWeather = (): CoreWeather | null => callPtr<CoreWeather>('WasmHdWe
   const heap = mod.HEAPU8;
   const header = new Int32Array(heap.buffer, heap.byteOffset + pointer, HEADER_WORDS);
   const at = (name: keyof typeof HEADER): number => header[HEADER[name]] ?? 0;
+  const pedestal = at('pedestal'), step = pedestal & PEDESTAL_STEP;
   return {
     hidden: kindsOf(at('hidden')),
     isCovered: COVERING_OVERLAYS.has(at('overlay')),
@@ -17,6 +18,8 @@ const readCoreWeather = (): CoreWeather | null => callPtr<CoreWeather>('WasmHdWe
     brightness: at('brightness') / FULL_BRIGHTNESS,
     link: [at('linkX'), at('linkY')],
     hasLamp: at('hasLamp') !== 0,
+    pedestal: { step, hasSword: step > 0 && (pedestal & PEDESTAL_OTHER_ITEM) === 0 },
+    colors: at('colors') / FULL_COLORS,
   };
 });
 
