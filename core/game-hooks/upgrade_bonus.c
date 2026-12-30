@@ -22,6 +22,7 @@
 // missing every payout site keeps its vendored expression byte for byte. The setters
 // are record-only, the shared latching contract.
 #include "game_hooks_internal.h"
+#include "traps/seed_traps.h"
 #include "gba_alttp.h"
 
 #define BONUS_FAMILY_COUNT 4
@@ -103,6 +104,8 @@ void GameHook_UpgradeBonusArm(int family, uint8 presentation, bool climbed) {
 int GameHook_ReceiptPayout(uint8 item, int native) {
   // A foreign item's hold-up hands over nothing (foreign_item.c). Only ever armed under its gate.
   if (GameHook_ForeignReceiptPaysNothing(item)) return 0;
+  // Nor does a trap (traps/seed_traps.c).
+  if (SeedTraps_ReceiptPaysNothing(item)) return 0;
   // So does a held up part of the Four Sword (gba_sword_receipt.c). Only ever armed under its gate.
   if (GbaAlttp_SwordReceiptPaysNothing(item)) return 0;
   if (g_pending_item < 0 || item != g_pending_item || !BonusGate()) return native;

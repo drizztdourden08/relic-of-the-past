@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import {
   dungeonItemReceiveIdOfRecord, fourSwordReceiveIdOfName, getItem, prizeReceiveIdOfName, progressiveReceiveIdOfName,
-  triforcePieceReceiveIdOfName, upgradeReceiveIdOfName,
+  trapReceiveIdOfRecord, triforcePieceReceiveIdOfName, upgradeReceiveIdOfName,
 } from '@rotp/game-data';
 import { itemKeyName } from '../../world/display-names/item-key-name';
 import { RETRO_QUIVER_GRANT_ITEM, RETRO_QUIVER_ITEM } from '../../world/retro/retro-bow.constants';
@@ -24,8 +24,8 @@ const resolveLocalItemId = (
   if (ownGrant !== undefined) return ownGrant;
   if (standardItemName === itemKeyName(RETRO_QUIVER_ITEM)) return receiveIdOf(getItem(RETRO_QUIVER_GRANT_ITEM));
   const record = itemByName(standardItemName);
-  const targetedAtOwnDungeon = dungeonItemReceiveIdOfRecord(record);
-  if (targetedAtOwnDungeon !== undefined) return targetedAtOwnDungeon;
+  const targeted = dungeonItemReceiveIdOfRecord(record) ?? trapReceiveIdOfRecord(record);
+  if (targeted !== undefined) return targeted;
   const direct = receiveIdOf(record);
   if (direct !== undefined) return direct;
   const baseName = flavorBaseName(standardItemName);

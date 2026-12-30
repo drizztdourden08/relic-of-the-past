@@ -2,6 +2,7 @@
 // Light of the scene, the switch and the one read the host makes per picture (light_scene.h).
 #include "game_hooks_internal.h"
 #include "light_scene.h"
+#include "light_scene_entries.h"
 #include "light_scene_mask.h"
 #include "light_scene_plain.h"
 #include "sprite_replace_table.h"
@@ -87,6 +88,7 @@ void WasmLightSceneArm(int flags) {
   g_light_scene_flags = (uint8)flags;
   ReplaceWatch_SetLight((flags & kLightScene_Record) != 0);
   if (!(flags & kLightScene_Record)) LightMask_Free();
+  if ((flags & (kLightScene_Record | kLightScene_Entries)) != (kLightScene_Record | kLightScene_Entries)) LightEntries_Free();
 }
 
 // The address of the header above, or 0 while nothing is recorded. The mask stays 0 until a frame is drawn.
