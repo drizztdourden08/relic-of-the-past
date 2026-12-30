@@ -4,7 +4,8 @@ import type { BrowRules } from './height-scene.type';
 const spreadBrow = (levels: Float32Array, { width, cliffs, isBrow, wanted, reach, isOwn }: BrowRules): void => {
   const ways = [1, -1, width, -width];
   const levelBeside = (at: number): number | undefined => {
-    const beside = ways.flatMap((way) => (isOwn && isBrow[at + way] !== 1 ? [] : [levels[at + way]]));
+    if (isOwn) return ways.map((way) => (isBrow[at + way] === 1 ? levels[at + way] : undefined)).find((level) => Number.isFinite(level ?? NaN));
+    const beside = ways.map((way) => levels[at + way]);
     return beside.includes(wanted[at]) ? wanted[at] : beside.find((level) => level === Infinity);
   };
   const isOpen = (at: number): boolean => Number.isNaN(levels[at] ?? 0) && isBrow[at] === 1;

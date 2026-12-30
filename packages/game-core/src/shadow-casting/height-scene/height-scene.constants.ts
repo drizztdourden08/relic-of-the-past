@@ -37,6 +37,10 @@ const BROW_ENTRIES: ReadonlySet<number> = new Set([39, 71]);
 const SHORE_ENTRIES: ReadonlySet<number> = new Set([114, 115, 116, 118]);
 const ABYSS_ENTRIES: ReadonlySet<number> = new Set([49, 57]);
 const ABYSS_PX = 48;
+const WALL_INK: ReadonlySet<number> = new Set([33, 34, 49, 50, 65, 66]);
+const WALL_INK_PX = 9;
+const CANOPY_GAP_PX = 14;
+const SKY_SHARE = 0.04;
 const BROW_PX = 12;
 const SHORE_CELLS = 2;
 const SOLID_ATTRIBUTES: ReadonlySet<number> = new Set([1, 2, 3]);
@@ -45,12 +49,15 @@ const PIXELS_A_STEP = 90000;
 const SLOPE_ROUNDING = 14;
 const SLOPE_ENDS = 5;
 const COMMON_GROUND = 0.01;
+const RARE_GROUND = 0.001;
+const NEVER_ON_FACES = 0.0005;
 const TILE_WAYS: readonly (readonly [across: number, down: number])[] = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [1, -1], [-1, -1], [-1, 1]];
 
 const NIBBLE = 4;
 const HEX = 16;
 
 export {
+  CANOPY_GAP_PX, NEVER_ON_FACES, RARE_GROUND, SKY_SHARE, WALL_INK, WALL_INK_PX,
   ABYSS_ENTRIES, ABYSS_PX, BROW_ENTRIES, BROW_PX, SHORE_ENTRIES, SHORE_CELLS, SOLID_ATTRIBUTES,
   CHANNEL_BITS, CHANNEL_MOST, CLIFF_LOOK, COMMON_GROUND, EASE_CELLS, FACE_NORMAL, FEWEST_GAPS, FOOT_SIDEWAYS, LEAF_SEAM_PX, LEAF_TINT, LOWEST_CLIFF, NO_CROWN, OUTLINE_SHARE,
   PANE_SHARE, PIXELS_A_STEP, PLAIN_TINT, TILE_WAYS, TINT_CHANNELS, VIVID_TINT, WIDEST_FACE,
