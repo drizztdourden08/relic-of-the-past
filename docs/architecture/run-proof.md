@@ -59,7 +59,7 @@ The check compares the player's own marks with the log. The marks of the others 
 | never | yes | after the start it is a finding of its own |
 | grant | yes | an item handed out by the app; after the start it is a finding, because the items of these races lie in the game |
 
-An export that nobody listed is logged and played again too, and the verdict is then "not certain" with its name, never "different". An honest race can come out like that, so a new export goes into the file of its group in `packages/run-proof/src/calls/table/` in the same change. A development start writes all missing names into the app log.
+An export that nobody listed is logged and played again too, and the verdict is then "not certain" with its name, never "different". An honest race can come out like that, so a new export goes into the file of its group in `packages/run-proof/src/calls/table/` in the same change. The build of the core names every call that is missing there, and GitHub refuses the change.
 
 ## What the check says
 
