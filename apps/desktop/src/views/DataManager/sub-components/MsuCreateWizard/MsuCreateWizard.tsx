@@ -1,6 +1,7 @@
 /* @layer renderer-views @kind view */
 import { useT } from '@drizztdourden08/brock-react';
 import { Wizard } from '@drizztdourden08/tessera/composites';
+import { FormFrame } from '@app/compounds/FormFrame';
 import { useWizardLayout } from '@app/hooks/useWizardLayout';
 import { STEP_IDS } from './MsuCreateWizard.constants';
 import type { MsuCreateWizardProps } from './MsuCreateWizard.type';
@@ -28,9 +29,11 @@ const MsuCreateWizard = (props: MsuCreateWizardProps) => {
   })();
 
   return (
-    <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:msu.title')} {...layout} onExit={onCancel}>
-      {body}
-    </Wizard>
+    <FormFrame>
+      <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:msu.title')} {...layout} onExit={onCancel}>
+        {body}
+      </Wizard>
+    </FormFrame>
   );
 };
 

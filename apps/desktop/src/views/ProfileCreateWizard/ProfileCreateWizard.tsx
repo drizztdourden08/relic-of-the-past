@@ -2,6 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { useCallback, useMemo } from 'react';
 import { Wizard } from '@drizztdourden08/tessera/composites';
+import { FormFrame } from '@app/compounds/FormFrame';
 import { useWizardLayout } from '@app/hooks/useWizardLayout';
 import { joinAttempt } from '@app/randomizer/lobby/join-attempt';
 import { OptionTabContext } from '@app/randomizer/wizard/option-tab-context';
@@ -27,16 +28,18 @@ const ProfileCreateWizard = (props: ProfileCreateWizardProps) => {
 
   return (
     <OptionTabContext.Provider value={tabControl}>
-      <Wizard
-        wizard={frame}
-        title={t('wizards:profile.title')}
-        {...layout}
-        activeSubStepId={optionTab}
-        onSubStepSelect={handleSubStepSelect}
-        onExit={handleExit}
-      >
-        <StepBody wizard={wizard} modules={modules} readyRoms={readyRoms} languages={languages} msuPacks={msuPacks} />
-      </Wizard>
+      <FormFrame>
+        <Wizard
+          wizard={frame}
+          title={t('wizards:profile.title')}
+          {...layout}
+          activeSubStepId={optionTab}
+          onSubStepSelect={handleSubStepSelect}
+          onExit={handleExit}
+        >
+          <StepBody wizard={wizard} modules={modules} readyRoms={readyRoms} languages={languages} msuPacks={msuPacks} />
+        </Wizard>
+      </FormFrame>
     </OptionTabContext.Provider>
   );
 };

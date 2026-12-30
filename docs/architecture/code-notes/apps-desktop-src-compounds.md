@@ -855,3 +855,7 @@ indexes and choices, never prices: `range` holds the price ladder indexes of the
 final throw. Custom alone lets the player set prices; every mode but the legacy one carries pool
 items. A price the wallet could not hold is held down to what it can and noted in the blocking
 colour.
+
+## apps/desktop/src/compounds/FormFrame/
+
+The Wizard keeps its title and its buttons and scrolls the rows between them. On a phone held sideways about 250 pixels are left for all three, so nothing remained for the rows and the buttons lay over them. Below 560 pixels of window height the frame scrolls and the form inside takes its natural height. The box in the middle is needed because the Wizard asks for 100 percent of its parent, which means its natural height only when that parent has none of its own.
