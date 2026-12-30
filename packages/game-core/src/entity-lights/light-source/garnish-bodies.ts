@@ -5,13 +5,14 @@ import { GARNISH, GARNISH_SLOTS } from './light-source.constants';
 import type { Body } from './light-source.type';
 
 const LARGE_PX = 16;
+const NEAR_PX = 12;
 
 const placeOf = ({ memory, left, top }: LightParts, slot: number): { x: number; y: number } => {
   const word = (low: number, high: number): number => (memory[low + slot] ?? 0) | (memory[high + slot] ?? 0) << 8;
-  return { x: word(GARNISH.xLow, GARNISH.xHigh) - left, y: word(GARNISH.yLow, GARNISH.yHigh) - top };
+  return { x: word(GARNISH.xLow, GARNISH.xHigh) - left, y: word(GARNISH.yLow, GARNISH.yHigh) - top - LARGE_PX };
 };
 
-const isNear = (part: LightPart, x: number, y: number): boolean => Math.abs(part.x - x) < LARGE_PX && Math.abs(part.y - y) < LARGE_PX * 2;
+const isNear = (part: LightPart, x: number, y: number): boolean => Math.abs(part.x - x) < NEAR_PX && Math.abs(part.y - y) < NEAR_PX;
 
 const garnishBodies = (entities: readonly EntityLight[], frame: LightParts, loose: readonly LightPart[]): Body[] => {
   const asked = entities.filter(({ cast }) => cast === 'garnish');

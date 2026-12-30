@@ -9333,7 +9333,7 @@
     {
       "id": "energy-ball",
       "name": "Energy ball",
-      "color": "#ffae5c",
+      "color": "#f3d0cf",
       "strength": 0.95,
       "reach": 92,
       "height": 10,
@@ -23222,18 +23222,18 @@
           "up": 0,
           "isSplit": false
         },
-        "kind": "energy-ball",
+        "kind": "energy-blue",
         "own": {
           "color": null,
           "reach": null
         },
-        "share": 0.7,
+        "share": 1.2,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
         "glow": {
           "effect": "spark",
-          "color": "#ffc070",
+          "color": "#a9bcff",
           "strength": 0.7,
           "spread": 8
         }
@@ -23278,8 +23278,8 @@
         "curve": null,
         "glow": {
           "effect": "spark",
-          "color": "#ffb870",
-          "strength": 0.8,
+          "color": "#e8d0dc",
+          "strength": 0.6,
           "spread": 9
         }
       },
@@ -24777,8 +24777,12 @@
         ],
         "states": [],
         "spot": {
-          "rows": [],
-          "colors": [],
+          "rows": [
+            1
+          ],
+          "colors": [
+            6
+          ],
           "tiles": [],
           "ahead": 0,
           "up": 0,
