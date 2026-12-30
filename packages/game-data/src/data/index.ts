@@ -87,6 +87,10 @@ export { POT_SECRET, potRooms } from './pots';
 export type { PotRecord, PotRoom } from './pots';
 export { groundLevelsOf, roomGroundLevelsOf } from './ground-levels';
 export type { GroundCell, GroundLevels, RoomGroundCell, RoomGroundLevels } from './ground-levels';
+export { outdoorWindowsOf } from './outdoor-windows';
+export type { OutdoorWindow, OutdoorWindowDrawing, WindowGlow, WindowGlowColor, WindowTiles } from './outdoor-windows';
+export { roomLightsOf } from './room-lights';
+export type { RoomLight, RoomLightDrawing, RoomLightKind, RoomLights, RoomLightWay, RoomPlace } from './room-lights';
 export {
   DUNGEON_MAP_KEYS, MAP_FLOOR_ROOMS, MAP_SCREEN_CELLS, dungeonMapKeyOf, loadDungeonMap, loadInteriorMaps,
   loadWorldMap, mapSignAt, worldMapKeyOf,
