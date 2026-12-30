@@ -542,9 +542,11 @@ What opens each dialogue entry, and for a prompt, where its options lead.
   chest game row is the top prize of the once only minigame roll (`OpenMiniGameChest`).
 - There is no "Blacksmith Ruins Rupees" pickup on the cartridge: overworld 0x63 carries no sprite,
   and the bushes on the ruins (0x62) hide green rupees that come back.
-- Two Ganon's Tower chests (check 657 on) are in the native chest table but in no reference: each is
-  the only chest of its room, so room and slot are the whole key. Both are fixed, real pickups no
-  seed fills.
+- Six rows of the native chest table (`0x81e96e`, US ROM) belong to no chest: room 5 (one), room 22
+  (two), room 91 (one), and the second row of rooms 126 and 179. The object data of these rooms draws
+  no chest for them, so nobody can open one, and they get no check record. Room 5 has no objects at
+  all and no door leads there. In the other 99 rooms with a chest, table and room agree. The two
+  records once made from rooms 5 and 91 are gone; their ids 657 and 658 stay unused.
 - Happiness Pond (room 0x115): each upgrade family sells seven tiers. The save byte counts 0 to 7
   (variables.h), and there is no chest or sprite table entry, so completion reads that byte. Only the
   first tier of each family is a location of the randomizer world; the other twelve show on a normal
