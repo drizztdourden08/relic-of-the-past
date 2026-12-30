@@ -7,8 +7,8 @@ const roomLightsOf = (room: number): RoomLights | null => {
   const file = Object.values(ROOM_LIGHT_FILES)[0];
   const entry = file?.rooms[room];
   if (!file || !entry) return null;
-  const { place, isDark = false, lights } = entry;
-  return { place, isDark, lights: lights.flatMap((row) => readRoomLight(file.drawings, row)) };
+  const { place, isDark = false, painted = null, lights } = entry;
+  return { place, isDark, painted, lights: lights.flatMap((row) => readRoomLight(file.drawings, row)) };
 };
 
 export { roomLightsOf };
