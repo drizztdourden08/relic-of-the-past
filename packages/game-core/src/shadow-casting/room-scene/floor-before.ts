@@ -4,13 +4,11 @@ import type { ColorAt, GlassPixel } from './room-scene.type';
 
 const floorBefore = (colorAt: ColorAt, { x, y, down }: { x: number; y: number; down: number }): GlassPixel['color'] => {
   const { halfWidth, from, to, brightest, plain } = FLOOR_BEFORE, sum: [number, number, number] = [0, 0, 0];
-  for (let ahead = from; ahead < to; ahead += 1) {
-    for (let across = -halfWidth; across < halfWidth; across += 1) {
-      const [red, green, blue] = colorAt(x + across, y + down * ahead);
-      sum[0] += red;
-      sum[1] += green;
-      sum[2] += blue;
-    }
+  const rows = Array.from({ length: to - from }, (_, row) => y + down * (from + row)), columns = Array.from({ length: halfWidth * 2 }, (_, column) => x - halfWidth + column);
+  for (const [red, green, blue] of rows.flatMap((row) => columns.map((column) => colorAt(column, row)))) {
+    sum[0] += red;
+    sum[1] += green;
+    sum[2] += blue;
   }
   const most = Math.max(1, ...sum), lit = (channel: number): number => brightest * (plain + ((1 - plain) * channel) / most);
   return [lit(sum[0]), lit(sum[1]), lit(sum[2])];
