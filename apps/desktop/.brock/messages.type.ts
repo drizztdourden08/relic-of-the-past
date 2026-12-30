@@ -3281,6 +3281,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.pixel-perfect': Record<never, never>;
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
     'data-manager:settings-sections.label.hd-weather': Record<never, never>;
+    'data-manager:settings-sections.label.rain-showers': Record<never, never>;
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
@@ -12353,6 +12354,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
     'search-words:setting.postProcessingShadows': Record<never, never>;
     'search-words:setting.hdWeather': Record<never, never>;
+    'search-words:setting.rainShowers': Record<never, never>;
     'search-words:setting.lightTime': Record<never, never>;
     'search-words:setting.lightDayMinutes': Record<never, never>;
     'search-words:setting.lightHour': Record<never, never>;
@@ -12760,6 +12762,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:light-and-shadows.description': Record<never, never>;
     'settings-graphics:hd-weather.label': Record<never, never>;
     'settings-graphics:hd-weather.description': Record<never, never>;
+    'settings-graphics:rain-showers.label': Record<never, never>;
+    'settings-graphics:rain-showers.description': Record<never, never>;
+    'settings-graphics:rain-showers.off': Record<never, never>;
+    'settings-graphics:rain-showers.rare': Record<never, never>;
+    'settings-graphics:rain-showers.normal': Record<never, never>;
+    'settings-graphics:rain-showers.often': Record<never, never>;
     'settings-graphics:light-time.label': Record<never, never>;
     'settings-graphics:light-time.description': Record<never, never>;
     'settings-graphics:light-time.moves': Record<never, never>;
