@@ -3285,6 +3285,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
+    'data-manager:settings-sections.label.hd-ground': Record<never, never>;
     'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
     'data-manager:settings-sections.label.reset-msu-at-title': Record<never, never>;
@@ -12813,6 +12814,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:light-day-minutes.description': Record<never, never>;
     'settings-graphics:light-hour.label': Record<never, never>;
     'settings-graphics:light-hour.description': Record<never, never>;
+    'settings-graphics:hd-ground.label': Record<never, never>;
+    'settings-graphics:hd-ground.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;
     'settings-graphics:hd-water.description': Record<never, never>;
     'settings-graphics:section.enhancements-items.title': Record<never, never>;

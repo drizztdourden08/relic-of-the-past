@@ -22,6 +22,7 @@ interface GraphicsSettings {
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;
+  hdGround: boolean;
   hdWater: boolean;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;
