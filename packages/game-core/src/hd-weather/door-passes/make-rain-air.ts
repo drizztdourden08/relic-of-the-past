@@ -25,7 +25,7 @@ const makeRainAir: MakePass<AirPass> = (gl, quad) => {
         target, box, isFlipped: true,
         vectors: { ...vectors, ...below.vectors, u_area: [shown.place.left, shown.place.top], u_size: [shown.scene.width, shown.scene.height] },
         textures: { u_picture: picture, u_mask: mask, u_lit: lit, u_surface: shown.slot.textures.surface, ...below.textures },
-        floats: { ...floats, ...below.floats, u_zoom: target.width / view.width, u_share: strength, u_eaves: quality === 'high' ? 1 : 0 },
+        floats: { ...floats, ...below.floats, u_zoom: target.width / view.width, u_share: strength, u_eaves: quality === 'high' ? state.rain : 0 },
       });
       gl.disable(gl.BLEND);
     },

@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
-import type { WeatherRenderer } from '@rotp/game-core';
+import type { RainSound, WeatherRenderer } from '@rotp/game-core';
 
 interface HdWeatherLoopParams {
   status: string;
@@ -14,6 +14,7 @@ interface HdWeatherLoopParams {
 
 interface WeatherPicture {
   renderer: WeatherRenderer;
+  sound: RainSound;
   dispose: () => void;
 }
 

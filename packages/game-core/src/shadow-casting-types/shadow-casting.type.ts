@@ -23,7 +23,15 @@ interface GroundLevel {
   runs: TileRun[];
 }
 
+interface CellBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 interface ScreenShadowData {
+  bridges?: CellBox[];
   screenId: number;
   isFinished: boolean;
   ground?: number[];
@@ -50,4 +58,4 @@ interface ShadowCastingProject {
   rooms: RoomSettings;
 }
 
-export type { GroundLevel, LevelValue, PlacedObject, ScreenShadowData, ShadowCastingProject, TileRun };
+export type { CellBox, GroundLevel, LevelValue, PlacedObject, ScreenShadowData, ShadowCastingProject, TileRun };

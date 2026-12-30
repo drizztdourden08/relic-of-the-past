@@ -1,12 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import { readCoreWeather } from '../core-weather';
 import { nextWeather } from './next-weather';
-import { NO_WEATHER } from './weather-now.constants';
-import type { WeatherNow, WeatherState } from './weather-now.type';
+import { ALL_PARTS, NO_WEATHER } from './weather-now.constants';
+import type { WeatherNow, WeatherState, WeatherWish } from './weather-now.type';
 
 const createWeatherNow = (): WeatherNow => {
-  const now: { state: WeatherState; isGentle: boolean; hour: number | null; lit: { time: number; strength: number }; waveTime: number } =
-    { state: NO_WEATHER, isGentle: false, hour: null, lit: { time: -1, strength: 0 }, waveTime: -1 };
+  const now: { state: WeatherState; wish: WeatherWish; lit: { time: number; strength: number }; waveTime: number } =
+    { state: NO_WEATHER, wish: { isGentle: false, hour: null, chance: 'off', parts: ALL_PARTS }, lit: { time: -1, strength: 0 }, waveTime: -1 };
   return {
     latest: () => now.state,
     markWaves: (time) => { now.waveTime = time; },
@@ -14,11 +14,13 @@ const createWeatherNow = (): WeatherNow => {
     at: (time) => {
       if (now.state.time === time) return now.state;
       const core = readCoreWeather();
-      now.state = core ? nextWeather(now.state, core, { time, isGentle: now.isGentle, hour: now.hour }) : { ...NO_WEATHER, wind: now.state.wind, time };
+      now.state = core ? nextWeather(now.state, core, { time, ...now.wish }) : { ...NO_WEATHER, wind: now.state.wind, time };
       return now.state;
     },
-    setGentle: (isGentle) => { now.isGentle = isGentle; },
-    setHour: (hour) => { now.hour = hour; },
+    setGentle: (isGentle) => { now.wish.isGentle = isGentle; },
+    setHour: (hour) => { now.wish.hour = hour; },
+    setShowers: (chance) => { now.wish.chance = chance; },
+    setParts: (parts) => { now.wish.parts = { ...now.wish.parts, ...parts }; },
     markLit: (time, strength) => { now.lit = { time, strength }; },
     litShare: (time) => (now.lit.time === time ? now.lit.strength : 0),
     reset: () => { now.state = { ...NO_WEATHER, wind: now.state.wind }; },

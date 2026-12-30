@@ -8,7 +8,7 @@ import type { ShownPlace } from './renderer.type';
 
 const castLights = (part: ShownPlace, moving: readonly FrameLight[]): Float32Array => {
   const list = new Float32Array((CAST_LIMIT + 1) * 4);
-  const lights = placeLights(part, moving).filter(({ isFixed }) => !isFixed);
+  const lights = placeLights(part, moving, 0).filter(({ isFixed }) => !isFixed);
   for (const cast of part.place.casts) {
     const sum: [number, number, number, number] = [0, 0, 0, 0];
     for (const light of lights) {

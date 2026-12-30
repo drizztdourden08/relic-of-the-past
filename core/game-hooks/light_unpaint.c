@@ -12,6 +12,8 @@ enum {
   kTiles = kGroundTiles + kSpriteTiles,
   kVramMask = 0x7fff,
   kUndo_Max = 256,
+  kOverlayBridgeShade = 0x94,
+  kLayerOverlay = 1,
 };
 
 typedef struct Undo {
@@ -26,6 +28,8 @@ static uint8 s_area;
 static bool s_is_new_area;
 static Undo s_undo[kUndo_Max];
 static int s_undo_count;
+static bool s_hides_layer;
+static uint8 s_kept_screens;
 static uint16 s_without[kGroundTiles * kTileWords];
 
 static uint32 HashOf(const uint16 *words) {
@@ -86,10 +90,19 @@ static void UnpaintAll(Ppu *ppu, int first, int count, int start, int groups) {
   }
 }
 
+// The place below the wooden bridge has its shade on a layer of its own, laid half over the ground.
+static void HideBridgeShade(Ppu *ppu) {
+  s_hides_layer = !player_is_indoors && BYTE(overlay_index) == kOverlayBridgeShade;
+  if (!s_hides_layer) return;
+  s_kept_screens = ppu->screenEnabled[1];
+  ppu->screenEnabled[1] = s_kept_screens & ~kLayerOverlay;
+}
+
 // Rooms hold no shadow on their floor, and one of the outdoor tiles is a plain square that a room may use
 // for something else, so the ground is looked at outdoors only.
 void LightUnpaint_Begin(Ppu *ppu) {
   s_undo_count = 0;
+  HideBridgeShade(ppu);
   const uint8 area = BYTE(overworld_area_index);
   s_is_new_area = area != s_area;
   s_area = area;
@@ -98,6 +111,8 @@ void LightUnpaint_Begin(Ppu *ppu) {
 }
 
 void LightUnpaint_End(Ppu *ppu) {
+  if (s_hides_layer) ppu->screenEnabled[1] = s_kept_screens;
+  s_hides_layer = false;
   while (s_undo_count > 0) {
     const Undo *undo = &s_undo[--s_undo_count];
     memcpy(&ppu->vram[undo->address], undo->words, sizeof(undo->words));

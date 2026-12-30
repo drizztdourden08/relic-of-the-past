@@ -2,7 +2,7 @@
 import type { ShadowObject, ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
-import type { PlacedWindow, SceneWindows, WindowHours } from '../windows';
+import type { LightSpot, SceneWindows, WindowHours } from '../windows';
 
 type LevelCell = number | null | 'cliff' | 'eased';
 
@@ -72,6 +72,7 @@ interface SceneLamp {
   strength: number;
   color: string;
   isWindow?: boolean;
+  isDoor?: boolean;
   hours?: WindowHours;
 }
 
@@ -122,6 +123,7 @@ interface SceneDraft {
   hangFrom: Float32Array;
   hangTo: Float32Array;
   hangLeaves: Uint8Array;
+  hangAbove: Float32Array;
   leaves: Uint8Array;
   planLeaves: Uint8Array;
   tint: Uint8Array | null;
@@ -145,7 +147,7 @@ type SceneStep = () => SceneStep | LightScene;
 interface DrawnObjects {
   draft: SceneDraft;
   lamps: SceneLamp[];
-  placed: PlacedWindow[];
+  spots: LightSpot[];
 }
 
 type LaidGround = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'>;
