@@ -11,8 +11,12 @@ int footAbove(ivec2 at) {
   return 0;
 }
 
+bool isLeafy(ivec2 at, int foot) {
+  return kindAt(at - ivec2(0, foot)) == BUSH || kindAt(at - ivec2(0, foot + 1)) == BUSH || kindAt(at - ivec2(0, foot + 2)) == BUSH;
+}
+
 int beforeTone(ivec2 world, ivec2 root, ivec2 cell, int foot) {
-  bool isBush = kindAt(toArea(root) - ivec2(0, foot)) == BUSH;
+  bool isBush = isLeafy(toArea(root), foot);
   float many = drift(root, 11.0, 100), lean = chance(cell, 103) * 3.0 - 1.5;
   if ((isBush && foot > 2) || chance(cell, 101) > (isBush ? 0.2 : many * 0.7 + 0.32)) return -1;
   int high = isBush ? foot + pick(cell, 102, 2) : foot + 1 + pick(cell, 102, 3) + (many > 0.6 ? 1 : 0);

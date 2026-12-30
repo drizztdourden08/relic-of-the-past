@@ -40,7 +40,7 @@ void main() {
   if (kind == LEDGE) return;
   if (kind == DIRT) {
     ivec2 above = world - ivec2(0, 1);
-    put(isSoil(landAt(above)) || stands(kindAt(at - ivec2(0, 1))) ? dirtTone(world) : D3);
+    put(isSoil(landAt(above)) || isBare(kindAt(at - ivec2(0, 1))) ? dirtTone(world) : D3);
     return;
   }
   if (isRimAt(world, field.r)) { put(isRimAt(world, field.r - 0.06) ? G3 : G2); return; }

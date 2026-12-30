@@ -9,6 +9,7 @@ import { changedCells } from './changed-cells';
 import { ENTRY_BYTES, KEPT_GROUNDS, LOOK_EVERY_PICTURES, STEP_BUDGET_MS } from './live-ground.constants';
 import type { ComingGround, GroundAhead, GroundLook, KnownGround, LiveGround } from './live-ground.type';
 import { markOf } from './mark-of';
+import { shownTiles } from './shown-tiles';
 
 const isLoading = ({ mainModule, submodule }: CoreLightFrame): boolean =>
   mainModule !== PAUSE_MODULE && submodule >= FIRST_SCROLL_STEP && submodule < TILES_READY_STEP;
@@ -51,14 +52,14 @@ const createLiveGround = (): LiveGround => {
     now.sinceLook += 1;
     if (isLoading(core) || (here && now.sinceLook < LOOK_EVERY_PICTURES)) return;
     now.sinceLook = 0;
-    const tiles = core.tiles();
+    const tiles = shownTiles(core.tiles());
     if (here && tiles) compare(here, tiles);
     else build(core.area, tiles);
   };
 
   const placesAhead = (ahead: GroundAhead | null): GroundPlace[] => {
     const next = ahead ? knownOf(ahead.area) : undefined;
-    if (ahead && !next && !now.coming) build(ahead.area, ahead.tiles());
+    if (ahead && !next && !now.coming) build(ahead.area, shownTiles(ahead.tiles()));
     return next ? [next.place] : [];
   };
 

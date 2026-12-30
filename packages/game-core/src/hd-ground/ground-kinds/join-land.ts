@@ -21,7 +21,7 @@ const joinLand = (draft: KindsDraft): KindsStep => {
     for (let row = 0; row < TILE_PX; row += 1) spread.reached.fill(1, corner + row * width, corner + row * width + TILE_PX);
   };
   const close = (): void => {
-    for (let at = 0; at < kinds.length; at += 1) if (soft[kinds[at] ?? 0] && !spread.reached[at]) kinds[at] = KIND.thing;
+    for (let at = 0; at < kinds.length; at += 1) if (soft[kinds[at] ?? 0] && !spread.reached[at]) kinds[at] = kinds[at] === KIND.grass ? KIND.bush : KIND.thing;
   };
   let isSeeded = false;
   return () => {
