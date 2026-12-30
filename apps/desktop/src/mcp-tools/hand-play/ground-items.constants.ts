@@ -43,7 +43,7 @@ const ACTIONS: Readonly<Record<string, { button: string; frames: number; then: n
 };
 
 const PLACED_CHECK_KINDS: ReadonlyArray<CheckRecord['kind']> = [
-  'chest', 'npc', 'standing', 'boss', 'prize', 'keyDrop', 'potItem', 'dig', 'bonk',
+  'chest', 'npc', 'standing', 'boss', 'prize', 'keyDrop', 'potItem', 'dig', 'bonk', 'shop-slot',
 ];
 
 export {

@@ -1,14 +1,8 @@
 /* @layer renderer-app @kind logic */
-import { readLiveSprites } from '@rotp/game-core';
 import type { DevCore, Point } from '@rotp/game-core';
 import type { CheckRecord } from '@rotp/game-data';
-import { SEAM_SPRITES } from './shelves.constants';
+import { shelfSprite } from './shelf-sprite';
 
-const shelfPosition = (core: DevCore, { shop, gameId }: CheckRecord): Point | null => {
-  if (!shop) return null;
-  const type = SEAM_SPRITES[shop.seam];
-  return readLiveSprites(core).find((sprite) =>
-    sprite.type === type && (shop.seam === 'bomb' || sprite.subtype === gameId.shopSeam?.subtype))?.world ?? null;
-};
+const shelfPosition = (core: DevCore, check: CheckRecord): Point | null => shelfSprite(core, check)?.world ?? null;
 
 export { shelfPosition };

@@ -50,7 +50,8 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
   };
   const here = all('check').filter((check) => {
     const place = checkPlace(check);
-    return place !== undefined && places.has(place);
+    const isOtherShop = check.shop !== undefined && state.placeNote === null && check.screenId !== state.screenId;
+    return place !== undefined && places.has(place) && !isOtherShop;
   });
   const rungs = pondRungs(core, here);
   const rows = here.flatMap((check) => {
