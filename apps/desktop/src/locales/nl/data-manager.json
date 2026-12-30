@@ -496,5 +496,6 @@
   "settings-sections.label.grove-games": "Spellen op de open plek",
   "option-tabs.presets": "Presets",
   "option-tabs.preset-start": "De beginwaarden van dit deel.",
-  "option-tabs.tricks": "Trucs"
+  "option-tabs.tricks": "Trucs",
+  "option-tabs.enemies": "Vijanden"
 }

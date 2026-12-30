@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Ziffern",
   "text-format-fields.label.pad": "Auffüllen",
   "text-stroke-fields.label.stroke": "Kontur",
+  "text-stroke-fields.label.underline": "Unterstreichung",
   "text-stroke-fields.label.width": "Breite",
   "text-stroke-fields.label.colour": "Farbe",
   "text-value-field.label.value": "Wert",

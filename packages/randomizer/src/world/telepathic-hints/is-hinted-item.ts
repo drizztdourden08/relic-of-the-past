@@ -10,7 +10,7 @@ const isHintedItem = ({ capacity, dungeonItems }: FillWorld) => {
   const isProgression = isProgressionUnder(capacity);
   const mails: ReadonlySet<ItemKey> = new Set([ITEM.blueMail, ITEM.redMail, ITEM.progressiveMail]);
   return (item: ItemKey): boolean => {
-    if (item === ITEM.activatedFlute) return false;
+    if (item === ITEM.activatedFlute || item === ITEM.triforcePiece) return false;
     const family = familyOfDungeonItem(item);
     if (family !== undefined && !HINTED_KEY_MODES.has(dungeonItems[family])) return false;
     return mails.has(item) || isProgression(item);

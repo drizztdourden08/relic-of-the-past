@@ -924,6 +924,14 @@ A pale surface keeps the drawing on it. Its light is held back by the brightest 
 
 A scroll to an area without light keeps the old one in the picture, so its light may fade there. A loaded state, a step indoors or a change of world is another picture at once, and the light ends with it (`is-cut.ts`).
 
+## packages/game-core/src/shadow-casting/room-scene/
+
+Builds the height scene of a room without any hand work. A tile is judged by its picture (`attributes_for_tile`), never by the collision of its place: the game sets some places apart from their picture, such as a wall that can be bombed or a floor that is not there, and a light that followed the collision would point them out. `groundKinds` makes this a rule: two places with the same picture get the same kind of ground, whatever their tile numbers say. Ground that shows only black, such as a pit or a floor that is still hidden, has no height of its own. Two floors that touch without a wall between them get one height, unless the border is as narrow as a stair, so the light draws no edge where the picture has none. The tile of the upper floor counts where it has a pixel, else the one of the lower floor, which lies 18 px deeper. Walls rise over three tiles from the floor to the roof, and the roof takes no light. A small solid group in the room is a thing, 11 px high.
+
+`FLAMES` lists the tile numbers of a burning torch, a brazier and the two wall lamps. They are the same in every tile set, because they lie in the animated part of the characters. An unlit torch has other numbers, so lighting it or letting it burn down changes the tiles, and the scene is built again with the known heights. A room without a flame and without the lamp's cone is not built and not drawn.
+
+In a room with the lamp's cone the picture is never brighter than the game's own: the warm tint only takes blue and green away.
+
 ## packages/game-core/src/simulation/types/room-section.type.ts
 
 A multi screen indoor room can carry more than one scrolling section, each with its own shutters and sprites. The game loads sprites only for the section the player stands in.

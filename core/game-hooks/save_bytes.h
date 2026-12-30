@@ -168,6 +168,8 @@
 // ─── 0xF4A0: start_items.c, the items a seed lets a new file begin with ───
 // One when this file has them. Written together with the items, zero outside such a seed.
 #define SRM_START_ITEMS_GIVEN 0xF4A0
+// The pieces of the Triforce the file holds, in a seed whose goal asks for them (seed_goal.c).
+#define SRM_GOAL_PIECES 0xF4A1
 
 // ─── 0xF4C0-0xF4C7: grove/grove_save.c, the two games in the clearing of the flute boy ───
 // The Light World's game first in each. SRM_GROVE_WON: a word per game, bits 0-9 the items of the seed

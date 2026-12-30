@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { GOAL_EVENT } from '../events/story-events.constants';
+import { goalEventOf } from '../goal';
 import { REGION } from '../region-ids.constants';
 import { readRuleOption } from '../rules/rule-options/read-rule-option';
 import { ALLOW_ANY_ITEM } from './build-world.constants';
@@ -48,7 +48,7 @@ const buildWorld = (options: World['options']): World => {
     getLocationRule: (key) => locationRules.get(key),
     getEventRule: (key) => eventRules.get(key),
     getItemRule: (key) => itemRules.get(key) ?? ALLOW_ANY_ITEM,
-    isBeaten: (state) => state.has(GOAL_EVENT),
+    isBeaten: (state) => state.has(goalEventOf(options.goal)),
   };
   return world;
 };

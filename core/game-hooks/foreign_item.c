@@ -27,6 +27,7 @@
 // every bound check refuses them, the resolvers pass them through untouched and no arm is ever
 // made, so each id reaches exactly the code it reached before this file existed.
 #include "game_hooks_internal.h"
+#include "seed_goal.h"
 
 #define FOREIGN_ITEM_ID 0xFE
 // The icon ids, in the free span above the prize ids (dungeon_item_ids.h leaves 0x82-0xBF free).
@@ -53,8 +54,9 @@ static bool IsForeignId(uint8 item) {
   return item == FOREIGN_ITEM_ID || IsIconId(item);
 }
 
+// A piece of the Triforce takes the same road: it is held up with a picture of its own and pays nothing.
 bool GameHook_IsForeignGrantId(uint8 item) {
-  return IsForeignId(item) && ForeignGate();
+  return (IsForeignId(item) && ForeignGate()) || SeedGoal_IsPieceId(item);
 }
 
 // A setter that validates at arm time reads the host's requested word: the latched one only
@@ -62,7 +64,7 @@ bool GameHook_IsForeignGrantId(uint8 item) {
 // Every setter that checks an item id must ask this beside GameHook_IsVirtualGrantId, or it refuses
 // the item of another player at the start (wish_pond_plan.c, minigames/minigame_lists.c).
 bool GameHook_ForeignSentinelRequested(uint8 item) {
-  return IsForeignId(item) && (g_wanted_gate_words[5] & kFeatures5_ApOnline) != 0;
+  return (IsForeignId(item) && (g_wanted_gate_words[5] & kFeatures5_ApOnline) != 0) || SeedGoal_IsPieceRequested(item);
 }
 
 // The sentinel reaching a grant while the latched gate is clear: the grant hands over nothing.
@@ -71,6 +73,7 @@ bool GameHook_ForeignSentinelStranded(uint8 item) {
 }
 
 int GameHook_ForeignIconOf(uint8 item) {
+  if (SeedGoal_IsPieceId(item)) return FOREIGN_ICON_PIECE;
   return IsIconId(item) && ForeignGate() ? item - FOREIGN_ICON_FIRST : -1;
 }
 
@@ -81,6 +84,7 @@ uint8 GameHook_ForeignPresentationOf(uint8 item) {
 uint8 GameHook_ResolveForeignItem(uint8 item) {
   if (!GameHook_IsForeignGrantId(item)) return item;
   g_armed = true;
+  if (SeedGoal_IsPieceId(item)) SeedGoal_AddPiece();
   GameHook_ArmForeignIcon(GameHook_ForeignIconOf(item));
   printf("[Online] Foreign item 0x%02x picked up, presented as 0x%02x\n", item, FOREIGN_PRESENTATION);
   return FOREIGN_PRESENTATION;
@@ -101,7 +105,7 @@ static bool ArmedReceiptAlive(void) {
 
 void GameHook_ForeignItemFrameEnd(void) {
   if (!g_armed) return;
-  if (ForeignGate() && ArmedReceiptAlive()) return;
+  if (ArmedReceiptAlive()) return;
   g_armed = false;
 }
 

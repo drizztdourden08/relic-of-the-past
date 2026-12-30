@@ -134,6 +134,14 @@ interface FourSwordState {
   basket: number;
 }
 
+interface GoalProgressState {
+  pieces: number;
+  bosses: number;
+  met: number;
+  have: number;
+  need: number;
+}
+
 interface GameUIState {
   mode: UIMode;
   gameMode: GameModeState;
@@ -148,6 +156,7 @@ interface GameUIState {
   saveMenu: SaveMenuState;
   hostMenu: HostMenuState;
   fourSword: FourSwordState;
+  goal: GoalProgressState;
 }
 
 export type {
@@ -158,6 +167,7 @@ export type {
   FourSwordState,
   GameModeState,
   GameUIState,
+  GoalProgressState,
   HostMenuState,
   HUDState,
   InventoryState,

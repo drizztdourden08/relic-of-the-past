@@ -6,6 +6,7 @@ import { regionRecords } from '../world-from-records';
 import { palaceKeepsLocation, palacePassagesOf } from '../four-sword-palace';
 import { flyingPassagesOf } from '../flying';
 import { minigameKeepsLocation, minigameSlotsOfRegion } from '../minigames/world-part';
+import { goalEventsOfRegion } from '../goal';
 import { trickPassagesOf } from '../tricks/trick-passages-of';
 import { startSpotsOfRegion } from '../start-of-game';
 import { PASSAGES_BY_SOURCE } from './build-world.constants';
@@ -46,7 +47,7 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
       name: record.name,
       type: record.type,
       locations,
-      events: worldEventsOf(record.id),
+      events: [...worldEventsOf(record.id), ...goalEventsOfRegion(options.goal, record.id)],
       exits,
       entrances: [],
       isLightWorld: false,

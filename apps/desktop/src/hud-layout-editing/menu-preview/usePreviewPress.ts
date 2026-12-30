@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
-import { keyboardModernBindings, withRoleButtons } from '@rotp/input-mapping';
+import { keyboardModernBindings, menuUse } from '@rotp/input-mapping';
 import type { HudMenuDrawing } from '@app/compounds/HudNodeRenderer';
 import { pressBindings } from '@app/input/menu-presses';
 import { glyphForBinding } from '@app/views/EnhancedPauseView/behavior/glyph-for-binding';
@@ -18,7 +18,7 @@ const usePreviewPress = (
     const bindings = { core: core ?? keyboardModernBindings().core, slots: [...slots] };
     const assignments = roleButtons ? sampleSlotAssignments(slots, false) : {};
     const use = { bindings, scheme: { assignments }, others: [] };
-    const held = new Map(pressBindings(roleButtons ? withRoleButtons(use) : use));
+    const held = new Map(pressBindings(menuUse(use, roleButtons)));
     const family = FAMILY_OF_KIND[kind];
     return (press, pack = packId) => {
       const binding = held.get(press);

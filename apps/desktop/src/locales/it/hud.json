@@ -26,7 +26,7 @@
   "variable.life-current.note": "Ottavi - un cuore vale 8. Da 0 a life_max.",
   "variable.life-max.note": "Capacità, anch'essa in ottavi. 8-160 (20 contenitori = 160).",
   "variable.magic-current.note": "Potere magico grezzo. 0-128, una barra piena.",
-  "variable.magic-max.note": "Costante 128 per ora; presente perché un layout non lo scriva mai fisso.",
+  "variable.magic-max.note": "128 quando il giocatore ha la magia, 0 prima. Nascondi la barra finché vale 0.",
   "variable.notice-has-detail.note": "1 quando l'avviso ha una seconda riga.",
   "variable.notice-has-picture.note": "1 quando l'avviso ha un'immagine.",
   "variable.notice-kind.note": "1 oggetto, 2 controllo, 3 connessione, 4 luogo. Impostato per ogni avviso; 0 sullo schermo.",
@@ -582,6 +582,8 @@
   "schema.controls.dpad-ground": "Dietro la croce direzionale",
   "schema.glyph.live": "Mostra le direzioni premute",
   "schema.glyph.live.note": "Per la croce direzionale: disegna quella del controller in uso, e una direzione premuta si accende.",
+  "schema.countdown.bare": "Senza numero",
+  "schema.countdown.bare.note": "Un testo del layout mostra i secondi, countdown_seconds, con un carattere proprio.",
   "variable.control-fill.note": "Quanta parte del suo quadrato riempie l'immagine del pulsante, da 0 a 1.",
   "variable.control-keys.note": "1 se il giocatore usa una tastiera.",
   "variable.dpad-held.note": "Le direzioni premute della croce direzionale, sommate: 1 su, 2 giù, 4 sinistra, 8 destra.",
@@ -729,6 +731,8 @@
   "map.floor.water": "Acqua",
   "map.floor.hidden": "Nascosto",
   "variable.map-floors-named.note": "1 quando i piani del dungeon hanno un nome invece di un numero.",
+  "variable.goal-have.note": "A che punto sei con l'obiettivo del seed.",
+  "variable.goal-need.note": "Quanto chiede l'obiettivo del seed, 0 senza contatore.",
   "variable.boss.note": "1 per il piano del boss, quando hai la bussola.",
   "variable.map-alone.note": "1 nella pagina streaming della mappa, dove non c'è un menu dietro."
 }

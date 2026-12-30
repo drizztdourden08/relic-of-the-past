@@ -19,6 +19,8 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'key_current', note: { key: 'hud:variable.key-current.note' } },
   { name: 'rupee_current', note: { key: 'hud:variable.rupee-current.note' } },
   { name: 'rupee_max', note: { key: 'hud:variable.rupee-max.note' } },
+  { name: 'goal_have', note: { key: 'hud:variable.goal-have.note' } },
+  { name: 'goal_need', note: { key: 'hud:variable.goal-need.note' } },
   { name: 'silver_arrows', note: { key: 'hud:variable.silver-arrows.note' } },
   { name: 'wallet_upgrades', note: { key: 'hud:variable.wallet-upgrades.note' } },
   { name: 'holding', note: { key: 'hud:variable.holding.note' } },
