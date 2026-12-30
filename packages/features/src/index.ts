@@ -46,7 +46,7 @@ export type { OffscreenEnemyMode } from './settings/aspect-settings.type';
 export type { CutContentSettings } from './settings/cut-content-settings.type';
 export type { HapticSettings } from './settings/haptic-settings.type';
 export {
-  ALL_PICTURE_PARTS, GROUP_MASTERS, isPicturePartOn, PART_GROUPS, PICTURE_PARTS, PICTURE_PRESET_KEY, picturePresetOf, picturePresetPatch,
+  ALL_PICTURE_PARTS, isPictureGroupOn, isPicturePartOn, PART_GROUPS, PICTURE_PARTS, PICTURE_PRESET_KEY, picturePresetOf, picturePresetPatch,
 } from './picture-parts';
 export type { PicturePart, PicturePartGroup, PictureParts, PicturePreset } from './picture-parts';
 export { PATH_DEFAULTS } from './settings/path-settings.constants';

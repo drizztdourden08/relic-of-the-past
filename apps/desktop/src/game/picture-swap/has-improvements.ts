@@ -1,10 +1,10 @@
 /* @layer renderer-lib @kind logic */
 import { wasmGetViewportInfo } from '@rotp/game-core';
-import { GROUP_MASTERS, isPicturePartOn, PART_GROUPS, PICTURE_PARTS } from '@rotp/features';
+import { isPictureGroupOn, isPicturePartOn, PART_GROUPS, PICTURE_PARTS } from '@rotp/features';
 import type { GameSettings, PicturePartGroup } from '@rotp/features';
 
 const hasPartOf = (settings: GameSettings, group: PicturePartGroup): boolean => {
-  if (!settings[GROUP_MASTERS[group]]) return false;
+  if (!isPictureGroupOn(settings, group)) return false;
   const hasShowers = group === 'weather' && settings.rainShowers !== 'off';
   return hasShowers || PICTURE_PARTS.some((part) => PART_GROUPS[part] === group && isPicturePartOn(settings, part));
 };
