@@ -18,7 +18,8 @@
 
 enum { kSlideCap = 700,
        kSubmoduleSlide = 0x2A,
-       kSpriteStateCarried = 10 };
+       kSpriteStateCarried = 10,
+       kSavedRooms = 0x128 };
 
 // Bunny exactly when the dark world lacks the Moon Pearl; any other bunny state is a leftover.
 void DevTeleport_ApplyWorld(void) {
@@ -35,7 +36,7 @@ void DevTeleport_ApplyWorld(void) {
 // What the game stores when Link walks out of a room: the room's flags and the key count.
 void DevTeleport_LeaveRoom(void) {
   if (!player_is_indoors) return;
-  Dungeon_FlagRoomData_Quadrants();
+  if (dungeon_room_index < kSavedRooms) Dungeon_FlagRoomData_Quadrants();
   SaveDungeonKeys();
 }
 

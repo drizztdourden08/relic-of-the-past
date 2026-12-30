@@ -1,4 +1,5 @@
 /* @layer renderer-stores @kind types */
+import type { HiddenWay } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
 
 type PathNews =
@@ -9,6 +10,7 @@ interface PathNewsFacts {
   palace: number | null;
   trick: LogicTrickId | null;
   landing: number | null;
+  hiddenBy: HiddenWay | null;
 }
 
 interface PathGuideShown extends PathNewsFacts {
