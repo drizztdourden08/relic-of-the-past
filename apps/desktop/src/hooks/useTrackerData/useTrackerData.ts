@@ -14,6 +14,7 @@ import {
 import { assumedIdsOf } from './assumed-ids-of';
 import { useAskedTricks } from './useAskedTricks';
 import { useEventStatus } from './useEventStatus';
+import { useKnownDoors } from './useKnownDoors';
 import { useSessionState } from './useSessionState';
 import { useTrackerRun } from './useTrackerRun';
 import { useTrackerStatuses } from './useTrackerStatuses';
@@ -41,7 +42,8 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
 
   const { placement } = sessionState;
   const runKind = runKindOfSession(sessionState);
-  const assumed = useMemo(() => assumedIdsOf(filter, runKind), [filter, runKind]);
+  const knownDoors = useKnownDoors();
+  const assumed = useMemo(() => assumedIdsOf(filter, runKind, knownDoors), [filter, runKind, knownDoors]);
   const reading = useTrackerReading(assumed);
 
   const inventory = useMemo(() => (feed ? new Set(feed.held as readonly ItemId[]) : NO_ITEMS), [feed]);

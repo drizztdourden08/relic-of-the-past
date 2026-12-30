@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
+#include "enemies/boss_arenas.h"
 
 #include <string.h>
 
@@ -130,11 +131,15 @@ void GbaAlttp_ApplyDungeonPalette(void) {
   MemBlk palette = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetBgPalettes), index);
   if (palette.size < kBgPaletteBytes)
     return;
-  if (palette.size >= kBgPaletteBytes + kSpriteSets)
+  bool guest = GameHook_GuestIsHere();
+  if (!guest && palette.size >= kBgPaletteBytes + kSpriteSets)
     LoadSpritePaletteSets(palette.ptr + kBgPaletteBytes);
   memcpy(main_palette_buffer + 32, palette.ptr, kBgPaletteBytes);
   memcpy(aux_palette_buffer + 32, palette.ptr, kBgPaletteBytes);
-  GbaAlttp_ApplyRoomSpriteRows(palette.ptr);
+  if (guest)
+    BossArena_SpriteColours();
+  else
+    GbaAlttp_ApplyRoomSpriteRows(palette.ptr);
   /* The fixtures' sprite rows, captured from the cartridge alongside the background rows. */
   MemBlk objs = GbaAlttp_RoomHasFixtures() ? GbaAlttpAsset(kGbaAssetObjPalettes)
                                            : (MemBlk){0, 0};
@@ -166,7 +171,7 @@ void GbaAlttp_ApplyDungeonPalette(void) {
 void GbaAlttp_SelectDungeonSpriteSheets(uint8 *slot0, uint8 *slot1, uint8 *slot2, uint8 *slot3) {
   enum { kSlots = 4,
          kUnchanged = 0xff };
-  if (!GbaAlttp_IsPalaceActive())
+  if (!GbaAlttp_IsPalaceActive() || GameHook_GuestIsHere())
     return;
   const uint8 *header = GbaAlttp_GetRoomHeader(dungeon_room_index);
   if (!header)

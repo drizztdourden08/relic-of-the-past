@@ -20,6 +20,7 @@ const TRICK_PASSAGES: readonly TrickPassage[] = [
   { trick: 'turtle-clip', from: 'region-053', to: 'region-052', exit: 'Isolated Ledge Clip' },
   { trick: 'dmd', from: 'region-049', to: 'region-041', exit: 'Dark Death Mountain Descent (West)' },
   { trick: 'dmd', from: 'region-053', to: 'region-036', exit: 'Dark Death Mountain Descent (East)' },
+  { trick: 'edge-door', from: 'region-053', to: 'region-160', exit: 'Screen Edge to Hookshot Cave Back Entrance' },
   { trick: 'ow-superbunny', from: 'region-034', to: 'region-011', exit: 'Super Bunny Swim to Lake Hylia Island' },
   { trick: 'hera-clips', from: 'region-205', to: 'region-179', exit: 'Misery Mire Wall Clip to Tower of Hera' },
 ];

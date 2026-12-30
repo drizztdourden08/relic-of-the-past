@@ -1,5 +1,4 @@
 /* @layer shared-game @kind logic */
-import { KEY_DROP_LOCATIONS } from '../../world/scope-tables';
 import { classTally } from './class-tally';
 import { countClassOf } from './count-class-of';
 import type { ItemKey } from '../../world/item-ids';
@@ -7,9 +6,9 @@ import type { LocationKey } from '../../world/location-key';
 import type { ReceiptCount, ReceiptCountOf, ReceiptCountSource } from './receipt-counts.type';
 
 const receiptCountsOf = (source: ReceiptCountSource): ReceiptCountOf => {
-  const { locations, keyDropShuffle, completed, triforceRequired, ownItems, gifts = [] } = source;
+  const { locations, silentDrops, completed, triforceRequired, ownItems, gifts = [] } = source;
   const placed = Object.entries(locations) as [LocationKey, ItemKey][];
-  const here = new Map(placed.filter(([where]) => keyDropShuffle || !KEY_DROP_LOCATIONS.has(where)));
+  const here = new Map(placed.filter(([where]) => !silentDrops.has(where)));
   const totals = classTally(ownItems ?? here.values());
   const found = classTally([...[...here].filter(([where]) => completed.has(where)).map(([, item]) => item), ...gifts]);
   return (location) => {

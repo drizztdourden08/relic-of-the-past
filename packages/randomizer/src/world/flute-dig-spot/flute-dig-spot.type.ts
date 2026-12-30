@@ -4,4 +4,9 @@ interface DigTileRow {
   runs: readonly (readonly [first: number, last: number])[];
 }
 
-export type { DigTileRow };
+interface GroveBand {
+  name: string;
+  from: number;
+}
+
+export type { DigTileRow, GroveBand };

@@ -3,7 +3,7 @@ import { ShopPricesBlock } from '@app/compounds/ShopPricesBlock';
 import { WishingPondSection } from '@app/views/Randomizer/sub-components/WishingPondSection';
 import { DarkRoomsSection } from '@app/views/Randomizer/sub-components/DarkRoomsSection';
 import { StoryGatesSection } from '@app/views/Randomizer/sub-components/StoryGatesSection';
-import { DARK_ROOM_REQUIRED_KEY, forcedDarkRoomLightReasons } from '@rotp/randomizer';
+import { DARK_ROOM_REQUIRED_KEY, forcedDarkRoomLightReasons, includeWorldItemsOf } from '@rotp/randomizer';
 import { darkRoomSettingOfChoices, withDarkRoomSetting } from '@app/hooks/randomizer/dark-room-choices';
 import { pondChangeOf } from './pond-change-of';
 import type { TabBlocksProps } from './OptionTabBody.type';
@@ -50,7 +50,7 @@ const TabTrailBlocks = ({ tab, context }: TabBlocksProps) => {
         <DarkRoomsSection
           setting={darkRoomSettingOfChoices(choices)}
           impact={cellOf(DARK_ROOM_REQUIRED_KEY)}
-          forced={forcedDarkRoomLightReasons(choices.includeWorldItems)}
+          forced={forcedDarkRoomLightReasons(includeWorldItemsOf(values))}
           onChange={edit((setting) => withDarkRoomSetting(choices, setting))}
         />
       )}
