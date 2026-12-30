@@ -44,10 +44,6 @@ static void TypeLetter(uint8 tile) {
     selectfile_var4 = 0;
 }
 
-bool GameHook_NameLettersPlain(void) {
-  return NameGridLatin_On();
-}
-
 bool GameHook_NameFileTileCell(uint8 *cell) {
   if (!NameGridLatin_On())
     return false;

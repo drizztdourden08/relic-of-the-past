@@ -2382,7 +2382,6 @@ uint8 *Text_WritePlayerName(uint8 *p) {  // 8ec5b3
 }
 
 uint8 Text_FilterPlayerNameCharacters(uint8 a) {  // 8ec639
-  if (GameHook_NameLettersPlain()) return a;
   if (a >= 0x5f) {
     if (a >= 0x76)
       a -= 0x42;
