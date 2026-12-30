@@ -40,9 +40,14 @@ interface SourceFrame {
   night: number;
 }
 
+interface LightSwitches {
+  carriedLamps: boolean;
+  magicLight: boolean;
+}
+
 interface FlashGuard {
   limit: (kind: LightKind | undefined, key: string, time: number, isCalm: boolean) => number;
   forget: (key: string) => void;
 }
 
-export type { Body, Burning, FlashGuard, SourceFrame, WholeBody };
+export type { Body, Burning, FlashGuard, LightSwitches, SourceFrame, WholeBody };
