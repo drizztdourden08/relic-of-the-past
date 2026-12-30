@@ -25,7 +25,7 @@ const READ_CALLS: readonly string[] = [
   'WasmGetUIOverlayMode', 'WasmGetViewportInfo', 'WasmGetVsync', 'WasmHdWeatherArm', 'WasmHdWeatherFrame', 'WasmHostBirdAsked', 'WasmHostGearOwned',
   'WasmHostMapAsked', 'WasmHostMenuIsHolding', 'WasmLetterBankSlots', 'WasmLetterBankTable', 'WasmLightParts', 'WasmLightSceneArm',
   'WasmLightSceneEntries', 'WasmLightSceneFrame', 'WasmLightSceneTiles', 'WasmLightTilesWithoutShadows', 'WasmMapLivePits', 'WasmMapMemory',
-  'WasmMinigameItemsGiven', 'WasmMinigameResultsRead', 'WasmMovedDoorUsed', 'WasmOneHitCounts', 'WasmPathCameFrom', 'WasmPathCover', 'WasmPathForm',
+  'WasmMinigameItemsGiven', 'WasmMinigameResultsRead', 'WasmMovedDoorUsed', 'WasmOneHitCounts', 'WasmPathBird', 'WasmPathCameFrom', 'WasmPathCover', 'WasmPathForm',
   'WasmPathHud', 'WasmPathSave', 'WasmPathWalkField', 'WasmPathWalkGrid', 'WasmPondThrowsTaken', 'WasmProbeRoomPatch', 'WasmProbeSpriteReplace',
   'WasmReadSharedProgress', 'WasmRenderBareFrame', 'WasmRenderCleanFrame', 'WasmRenderPieceFrame', 'WasmReplayGet', 'WasmSetLayerProbeRow',
   'WasmSetPathView', 'WasmSharedDoorTwin', 'WasmSoundPreviewBank', 'WasmSoundPreviewBuffer', 'WasmSoundPreviewMaxFrames', 'WasmSoundPreviewRate',

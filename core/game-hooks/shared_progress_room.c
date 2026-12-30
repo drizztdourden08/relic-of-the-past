@@ -36,7 +36,7 @@ static bool HasFlags(int room) {
 }
 
 static bool IsLoaded(int room) {
-  return player_is_indoors && main_module_index == MODULE_DUNGEON && dungeon_room_index == room;
+  return player_is_indoors && main_module_index == MODULE_DUNGEON && GameHook_RoomInPlay() == room;
 }
 
 uint16 SharedRoom_Word(int room) {
@@ -46,7 +46,7 @@ uint16 SharedRoom_Word(int room) {
 }
 
 int SharedRoom_Live(void) {
-  if (!IsLoaded(dungeon_room_index)) return -1;
+  if (!IsLoaded(GameHook_RoomInPlay())) return -1;
   return ((dung_savegame_state_bits >> 4) & 0xff0) | (dung_door_opened & 0xf000);
 }
 
@@ -129,14 +129,14 @@ static bool OpenSharedDoor(int room, uint16 bits) {
 }
 
 void SharedRoom_FrameEnd(void) {
-  if (!player_is_indoors || dungeon_room_index != s_room) s_room = -1, s_added = 0;
+  if (!player_is_indoors || GameHook_RoomInPlay() != s_room) s_room = -1, s_added = 0;
   if (!s_look || !SharedProgress_Quiet()) return;
-  if (!IsLoaded(dungeon_room_index)) {
+  if (!IsLoaded(GameHook_RoomInPlay())) {
     s_look = false;
     return;
   }
   if (nmi_load_bg_from_vram || nmi_copy_packets_flag || nmi_disable_core_updates) return;
-  if (!OpenSharedChest(s_added) && !OpenSharedDoor(dungeon_room_index, s_added)) s_look = false;
+  if (!OpenSharedChest(s_added) && !OpenSharedDoor(GameHook_RoomInPlay(), s_added)) s_look = false;
 }
 
 // The other side of door |door| (0 to 3) of |room| as room * 16 + door, or -1 when it has none that is kept.

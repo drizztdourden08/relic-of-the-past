@@ -106,7 +106,7 @@ static bool EntryMatchesHere(const NpcGrantOverride *entry, bool anywhere) {
     return k < 16 && sprite_state[k] != 0 && sprite_type[k] == entry->sprite_kind;
   }
   if (anywhere || entry->room_id == NPC_OVERRIDE_ROOM_ANY) return true;
-  return player_is_indoors && dungeon_room_index == entry->room_id;
+  return player_is_indoors && GameHook_RoomInPlay() == entry->room_id;
 }
 
 // The sprite slot a wish pond is executing in, or -1 when the grant crossing the seam is

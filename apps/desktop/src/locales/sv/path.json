@@ -24,6 +24,7 @@
   "screens.label": "Antal skärmar",
   "screens.description": "En liten rad säger hur många skärmar som är kvar.",
   "news.screens": "{count, plural, one {# skärm kvar} other {# skärmar kvar}}",
+  "news.fly": "Flyg härifrån: {place}",
   "news.not-yet": "Du kan inte ta dig dit än.",
   "news.hidden": "Något är dolt här.",
   "news.unknown": "Ingen väg är känd till den här kontrollen.",
