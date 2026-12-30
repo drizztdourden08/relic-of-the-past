@@ -54,7 +54,7 @@ type Shore = 'bank' | 'cliff' | 'post';
 interface LandColumn {
   ownAt: (y: number) => number;
   isWet: (y: number) => boolean;
-  isThing: (y: number) => boolean;
+  isSolid: (y: number) => boolean;
 }
 
 interface PlaceTiles {

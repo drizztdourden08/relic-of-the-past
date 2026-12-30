@@ -2,8 +2,7 @@
 import { isWaterAttribute, TILE_PX } from '../../shadow-casting/area-tiles';
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import type { LightScene } from '../../shadow-casting/height-scene';
-import { SURFACE_CHANNELS } from '../../shadow-casting/height-scene/height-scene.constants';
-import { smallThings } from '../water-ground/small-things';
+import { SOLID_ATTRIBUTES, SURFACE_CHANNELS } from '../../shadow-casting/height-scene/height-scene.constants';
 import { BANK_PX, COLUMNS_A_STEP, HIGHEST, LEAST_BANK, POST_PX, SHORE_PX } from './live-water.constants';
 import type { HeightStep, LandColumn, Shore } from './live-water.type';
 
@@ -24,10 +23,10 @@ const createLevel = (): { wet: (height: number) => number; dry: () => number } =
   };
 };
 
-const shoreAt = (from: number, level: number, { ownAt, isWet, isThing }: LandColumn): Shore => {
-  if (isThing(from)) return 'post';
-  let highest = ownAt(from);
-  for (let y = from - 1; y >= Math.max(0, from - BANK_PX) && !isWet(y); y -= 1) highest = Math.max(highest, ownAt(y));
+const shoreAt = (from: number, level: number, { ownAt, isWet, isSolid }: LandColumn): Shore => {
+  let highest = ownAt(from), y = from - 1;
+  for (; y >= Math.max(0, from - BANK_PX) && !isWet(y); y -= 1) highest = Math.max(highest, ownAt(y));
+  if (isSolid(from) && from - y < BANK_PX) return 'post';
   return highest - level < LEAST_BANK ? 'bank' : 'cliff';
 };
 
@@ -50,10 +49,10 @@ const columnHeights = (rows: number, column: LandColumn): number[] => {
 };
 
 const aboveWater = ({ surface, width, height }: LightScene, { attributes, cols }: Pick<AreaPixels, 'attributes' | 'cols'>): HeightStep => {
-  const heights = new Uint8Array(width * height), wet = Uint8Array.from(attributes, (attribute) => (isWaterAttribute(attribute) ? 1 : 0)), things = smallThings(wet, cols);
+  const heights = new Uint8Array(width * height), wet = Uint8Array.from(attributes, (attribute) => (isWaterAttribute(attribute) ? 1 : 0));
   const columnOf = (x: number): LandColumn => {
     const cellAt = (y: number): number => Math.floor(y / TILE_PX) * cols + Math.floor(x / TILE_PX);
-    return { ownAt: (y) => surface[(y * width + x) * SURFACE_CHANNELS + 1] ?? 0, isWet: (y) => wet[cellAt(y)] === 1, isThing: (y) => (things[cellAt(y)] ?? 0) > 0 };
+    return { ownAt: (y) => surface[(y * width + x) * SURFACE_CHANNELS + 1] ?? 0, isWet: (y) => wet[cellAt(y)] === 1, isSolid: (y) => SOLID_ATTRIBUTES.has(attributes[cellAt(y)] ?? 0) };
   };
   let next = 0;
   return () => {
