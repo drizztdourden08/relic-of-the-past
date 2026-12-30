@@ -30,10 +30,13 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
+type WaterOver = (plain: PlainPicture) => TexImageSource | null;
+
 interface RoomLook {
   ambient: number;
   flames: number;
   plain: PlainPicture | null;
+  waterOver: WaterOver | null;
 }
 
 interface LightFrame {
@@ -184,5 +187,5 @@ interface Dust {
 
 export type {
   CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

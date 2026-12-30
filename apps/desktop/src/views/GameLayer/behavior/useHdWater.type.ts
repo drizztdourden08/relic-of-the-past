@@ -1,11 +1,13 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
-import type { WaterRenderer } from '@rotp/game-core';
+import type { PlainPicture, WaterRenderer } from '@rotp/game-core';
 
-type RoomWaterRef = React.RefObject<(() => HTMLCanvasElement | null) | null>;
+type RoomWater = (plain?: PlainPicture) => HTMLCanvasElement | null;
+type RoomWaterRef = React.RefObject<RoomWater | null>;
 
 interface WaterFeedParams {
   status: string;
+  isWanted: boolean;
   canvasKey: number;
 }
 
@@ -21,8 +23,9 @@ interface WaterDraw {
   renderer: WaterRenderer;
   canvas: HTMLCanvasElement;
   picture: HTMLCanvasElement | null;
+  plain?: PlainPicture;
   isLit: boolean;
   step: number;
 }
 
-export type { RoomWaterRef, WaterDraw, WaterFeedParams, WaterLoopParams };
+export type { RoomWater, RoomWaterRef, WaterDraw, WaterFeedParams, WaterLoopParams };
