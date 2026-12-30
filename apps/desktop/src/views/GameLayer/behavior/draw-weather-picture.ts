@@ -6,7 +6,7 @@ import type { WeatherPictureFrame } from './useHdWeatherLoop.type';
 
 const drawWeatherPicture = ({ weather, picture, longestSide, time }: WeatherPictureFrame): boolean => {
   const state = weatherNow.at(time), share = 1 - weatherNow.litShare(time);
-  if (state.rain <= 0 || share <= 0) return false;
+  if (state.rain + state.clouds <= 0 || share <= 0) return false;
   const light = readCoreLight(), viewport = wasmGetViewportInfo();
   if (!light?.isFresh || !viewport) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport);

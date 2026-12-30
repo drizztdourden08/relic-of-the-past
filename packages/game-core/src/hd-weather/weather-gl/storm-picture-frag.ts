@@ -8,10 +8,10 @@ const float FIGURE_LIFT = 0.17;
 
 vec3 artAt(vec2 frame) {
   vec2 texels = vec2(textureSize(u_picture, 0));
-  vec2 at = frame * texels / u_frame;
+  vec2 at = frame * texels / u_frame - 0.5;
   float share = max(1.0, u_zoom * u_frame.x / texels.x);
-  vec2 edge = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
-  return texture(u_picture, (floor(at) + edge) / texels).rgb;
+  vec2 between = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
+  return texture(u_picture, (floor(at) + 0.5 + between) / texels).rgb;
 }
 
 float wetness(vec3 art, vec2 world) {

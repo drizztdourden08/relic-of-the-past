@@ -2,6 +2,8 @@
 import { QUAD_STRIP } from '../../shadow-casting/gl-passes';
 import { createTexture, destroyFBO } from '../../webgl/gl-helpers';
 import { createWeatherPasses } from './create-weather-passes';
+import { clearScreen } from './clear-screen';
+import { drawClouds } from './draw-clouds';
 import { drawWeather } from './draw-weather';
 import { uploadWeather } from './upload-weather';
 import type { WeatherGl, WeatherRenderer } from './weather-renderer.type';
@@ -32,12 +34,9 @@ const createWeatherRenderer = (canvas: HTMLCanvasElement): WeatherRenderer | nul
     render: (frame) => {
       if (gl.isContextLost()) return;
       uploadWeather(drawing, frame);
-      drawWeather(drawing, frame);
-    },
-    clear: () => {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
+      clearScreen(gl);
+      if (frame.state.rain > 0) drawWeather(drawing, frame);
+      drawClouds(drawing, frame);
     },
     dispose: () => disposeOf(drawing),
   };

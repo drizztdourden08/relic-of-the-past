@@ -2,6 +2,7 @@
 import type { CoreWeather } from '../core-weather';
 import { flashOf, nextStormClock, NO_FLASH } from '../storm';
 import { blowOn } from '../wind';
+import { cloudShare } from './cloud-share';
 import { DARK_WORLD_BIT, FADE_PER_MS, LONGEST_STEP_MS, NO_AREA } from './weather-now.constants';
 import type { WeatherState } from './weather-now.type';
 
@@ -16,6 +17,7 @@ const nextWeather = (before: WeatherState, core: CoreWeather, frame: { time: num
   const rain = rainOf(before, core, passed), storm = nextStormClock(before.storm, clock);
   return {
     time, area, rain, link, hasLamp, storm,
+    clouds: cloudShare(before.clouds, core, passed),
     open: brightness,
     isDarkWorld: area !== NO_AREA && (area & DARK_WORLD_BIT) !== 0,
     wind: blowOn(before.wind, rain, { time, passed }),

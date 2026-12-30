@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr } from '../../bridge/wasm-call';
-import { FULL_BRIGHTNESS, HEADER, HEADER_WORDS } from './core-weather.constants';
+import { COVERING_OVERLAYS, FULL_BRIGHTNESS, HEADER, HEADER_WORDS } from './core-weather.constants';
 import type { CoreWeather } from './core-weather.type';
 import { kindsOf } from './kinds-of';
 
@@ -10,6 +10,7 @@ const readCoreWeather = (): CoreWeather | null => callPtr<CoreWeather>('WasmHdWe
   const at = (name: keyof typeof HEADER): number => header[HEADER[name]] ?? 0;
   return {
     hidden: kindsOf(at('hidden')),
+    isCovered: COVERING_OVERLAYS.has(at('overlay')),
     area: at('area'),
     stage: at('stage'),
     clock: at('clock'),

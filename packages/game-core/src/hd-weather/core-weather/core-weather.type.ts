@@ -3,6 +3,7 @@ type WeatherKind = 'rain' | 'mist' | 'canopy';
 
 interface CoreWeather {
   hidden: ReadonlySet<WeatherKind>;
+  isCovered: boolean;
   area: number;
   stage: number;
   clock: number;

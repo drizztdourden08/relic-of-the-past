@@ -14,7 +14,6 @@ interface WeatherFrame {
 interface WeatherRenderer {
   resize: (width: number, height: number) => void;
   render: (frame: WeatherFrame) => void;
-  clear: () => void;
   dispose: () => void;
 }
 
@@ -22,6 +21,7 @@ interface WeatherPasses {
   light: GlPass;
   picture: GlPass;
   rain: GlPass;
+  clouds: GlPass;
 }
 
 interface WeatherGl {

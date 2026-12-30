@@ -6,6 +6,7 @@ interface WeatherState {
   time: number;
   area: number;
   rain: number;
+  clouds: number;
   open: number;
   isDarkWorld: boolean;
   link: readonly [x: number, y: number];
