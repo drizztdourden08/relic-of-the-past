@@ -7,8 +7,9 @@ const fits = ({ stages, isRaining, hasPendant }: MoodRule, story: Story): boolea
   && (hasPendant === null || hasPendant === story.hasPendant)
   && (stages.length === 0 || stages.includes(story.stage));
 
-const pickMood = ({ moods, rules }: ShadowCastingProject, story: Story): ShadowMood | null => {
-  const rule = rules.find((candidate) => fits(candidate, story));
+const pickMood = ({ moods, rules }: ShadowCastingProject, story: Story, isKept = false): ShadowMood | null => {
+  const rule = rules.find((candidate) => fits(candidate, story) && (!isKept || candidate.keepsLight));
+  if (isKept && !rule) return null;
   return moods.find(({ id }) => id === rule?.mood) ?? moods[0] ?? null;
 };
 

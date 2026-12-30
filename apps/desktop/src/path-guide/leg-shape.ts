@@ -1,12 +1,8 @@
 /* @layer renderer-lib @kind logic */
 import type { RibbonPoint, RibbonWhirl } from '@rotp/game-core';
-import { CELL_LIFT, CELL_PX, EXIT_PX, FEET_DOWN, FEET_RIGHT, WALK_STEPS } from './path-guide.constants';
-import type { LegShape, PathLeg, PathSpot } from './path-guide.type';
-
-const pointOf = ({ row, column }: PathSpot, origin: RibbonPoint): RibbonPoint => ({
-  x: origin.x + column * CELL_PX + FEET_RIGHT,
-  y: origin.y + row * CELL_PX - CELL_LIFT + FEET_DOWN,
-});
+import { EXIT_PX, WALK_STEPS } from './path-guide.constants';
+import type { LegShape, PathLeg } from './path-guide.type';
+import { pointOf } from './point-of';
 
 const throughDoor = (last: RibbonPoint, { end, walk }: PathLeg): RibbonPoint[] => {
   const step = end === 'door' && walk !== null ? WALK_STEPS[walk] : undefined;

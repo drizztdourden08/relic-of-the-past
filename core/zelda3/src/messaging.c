@@ -252,8 +252,8 @@ void DungMap_4() {
     overworld_map_state--;
 }
 
-void Module_Messaging_6() {
-  assert(0);
+void Module_Messaging_6() {  // 80f8e9
+  GameHook_RoomChangeStep();
 }
 
 void OverworldMap_SetupHdma() {

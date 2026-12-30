@@ -174,7 +174,7 @@
           "outline": "pixels",
           "material": "leaves",
           "front": 12,
-          "rise": 38,
+          "rise": 34,
           "flatTop": 0,
           "lift": 0
         }
@@ -223,7 +223,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 6,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -270,8 +270,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 1,
-          "rise": 11,
+          "front": 0,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -301,7 +301,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 10,
+          "rise": 8,
           "flatTop": 0,
           "lift": 0
         }
@@ -581,7 +581,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 4,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -609,7 +609,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 4,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -635,7 +635,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 5,
-          "rise": 8,
+          "rise": 0,
           "flatTop": 0,
           "lift": 0,
           "id": "part-1",
@@ -679,7 +679,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 7,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -722,7 +722,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 2,
-          "rise": 22,
+          "rise": 16,
           "flatTop": 0,
           "lift": 0
         }
@@ -821,7 +821,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 12,
+          "rise": 18,
           "flatTop": 0,
           "lift": 0
         }
@@ -1003,7 +1003,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 3,
+          "rise": 6,
           "flatTop": 0,
           "lift": 0
         }
@@ -1032,7 +1032,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 7,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -1061,7 +1061,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 2,
+          "rise": 9,
           "flatTop": 0,
           "lift": 0
         }
@@ -1089,7 +1089,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 4,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -1131,7 +1131,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 18,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -1356,8 +1356,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 6,
-          "rise": 14,
+          "front": 4,
+          "rise": 10,
           "flatTop": 0,
           "lift": 0
         }
@@ -1433,7 +1433,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 5,
+          "rise": 12,
           "flatTop": 0,
           "lift": 0
         }
@@ -1560,8 +1560,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 3,
-          "rise": 15,
+          "front": 2,
+          "rise": 10,
           "flatTop": 0,
           "lift": 0
         }
@@ -1603,7 +1603,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 18,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -1882,8 +1882,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 5,
-          "rise": 20,
+          "front": 3,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -1920,7 +1920,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 7,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -4843,7 +4843,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 14,
+          "rise": 22,
           "flatTop": 0,
           "lift": 0
         }
@@ -4872,8 +4872,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 2,
-          "rise": 9,
+          "front": 1,
+          "rise": 8,
           "flatTop": 0,
           "lift": 0
         }
@@ -4904,8 +4904,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 5,
-          "rise": 13,
+          "front": 4,
+          "rise": 9,
           "flatTop": 0,
           "lift": 0
         }
@@ -4937,7 +4937,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 5,
+          "rise": 10,
           "flatTop": 0,
           "lift": 0
         }
@@ -4978,8 +4978,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 5,
-          "rise": 20,
+          "front": 3,
+          "rise": 13,
           "flatTop": 0,
           "lift": 0
         }
@@ -5008,8 +5008,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "solid",
-          "front": 2,
-          "rise": 9,
+          "front": 1,
+          "rise": 8,
           "flatTop": 0,
           "lift": 0
         }
@@ -5112,7 +5112,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 6,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -5430,7 +5430,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 7,
+          "front": 6,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -5465,7 +5465,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 9,
+          "rise": 14,
           "flatTop": 0,
           "lift": 0
         }
@@ -5506,7 +5506,7 @@
           "shape": "block",
           "outline": "pixels",
           "material": "solid",
-          "front": 9,
+          "front": 8,
           "rise": 0,
           "flatTop": 0,
           "lift": 0
@@ -5536,8 +5536,8 @@
           "shape": "round",
           "outline": "pixels",
           "material": "leaves",
-          "front": 1,
-          "rise": 10,
+          "front": 0,
+          "rise": 7,
           "flatTop": 0,
           "lift": 0
         }
@@ -5566,8 +5566,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 2,
-          "rise": 6,
+          "front": 1,
+          "rise": 3,
           "flatTop": 0,
           "lift": 0
         }
@@ -5780,8 +5780,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 10,
-          "rise": 26,
+          "front": 8,
+          "rise": 18,
           "flatTop": 0,
           "lift": 0
         }
@@ -6808,7 +6808,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 9,
+          "rise": 11,
           "flatTop": 0,
           "lift": 0
         }
@@ -7958,8 +7958,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 6,
-          "rise": 20,
+          "front": 4,
+          "rise": 14,
           "flatTop": 0,
           "lift": 0
         }
@@ -7988,8 +7988,8 @@
           "shape": "round",
           "outline": "oval",
           "material": "solid",
-          "front": 3,
-          "rise": 8,
+          "front": 2,
+          "rise": 6,
           "flatTop": 0,
           "lift": 0
         }
@@ -8980,7 +8980,7 @@
       "lamps": 0.12,
       "sun": {
         "direction": 207,
-        "elevation": 52,
+        "elevation": 62,
         "strength": 0.84,
         "color": "#fff4d6",
         "softness": 0.45
@@ -8999,7 +8999,6 @@
         "dust": 0.5,
         "bloom": 0.3,
         "depth": 0.75,
-        "rim": 0.8,
         "sparkle": 1.2
       }
     },
@@ -9009,7 +9008,7 @@
       "lamps": 0.8,
       "sun": {
         "direction": 192,
-        "elevation": 18,
+        "elevation": 40,
         "strength": 0.85,
         "color": "#ffc28c",
         "softness": 0.9
@@ -9028,25 +9027,24 @@
         "dust": 0.6,
         "bloom": 0.6,
         "depth": 1,
-        "rim": 1.2,
         "sparkle": 1.6
       }
     },
     {
       "id": "night",
-      "name": "Rain and night",
+      "name": "Rainy night",
       "lamps": 1.6,
       "sun": {
         "direction": 212,
-        "elevation": 44,
-        "strength": 0.24,
-        "color": "#9fc0ff",
+        "elevation": 58,
+        "strength": 0.1,
+        "color": "#b8c8e6",
         "softness": 0.8
       },
       "colors": {
-        "shade": "#6a86e0",
-        "shadeStrength": 0.62,
-        "saturation": 1.05,
+        "shade": "#7f93c4",
+        "shadeStrength": 0.6,
+        "saturation": 0.9,
         "contrast": 1.05,
         "exposure": 1.55,
         "vignette": 0.45
@@ -9057,7 +9055,6 @@
         "dust": 0,
         "bloom": 0.9,
         "depth": 1,
-        "rim": 0.8,
         "sparkle": 0.8
       }
     },
@@ -9067,7 +9064,7 @@
       "lamps": 0.55,
       "sun": {
         "direction": 196,
-        "elevation": 22,
+        "elevation": 42,
         "strength": 0.7,
         "color": "#ffc4c0",
         "softness": 1.2
@@ -9086,9 +9083,290 @@
         "dust": 0.35,
         "bloom": 0.75,
         "depth": 1,
-        "rim": 0.9,
         "sparkle": 1.3
       }
+    },
+    {
+      "id": "moonlight",
+      "name": "Moonlight",
+      "lamps": 2.3,
+      "sun": {
+        "direction": 212,
+        "elevation": 56,
+        "strength": 0.4,
+        "color": "#d6e2ff",
+        "softness": 0.7
+      },
+      "colors": {
+        "shade": "#6f8be0",
+        "shadeStrength": 0.36,
+        "saturation": 0.95,
+        "contrast": 1.04,
+        "exposure": 1.12,
+        "vignette": 0.4
+      },
+      "air": {
+        "shafts": 0,
+        "clouds": 0.3,
+        "dust": 0,
+        "bloom": 0.9,
+        "depth": 1,
+        "sparkle": 0.8
+      }
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "lamps": 1.2,
+      "sun": {
+        "direction": 192,
+        "elevation": 34,
+        "strength": 0.4,
+        "color": "#ff9f86",
+        "softness": 1.1
+      },
+      "colors": {
+        "shade": "#8481d8",
+        "shadeStrength": 0.48,
+        "saturation": 1,
+        "contrast": 1,
+        "exposure": 1.15,
+        "vignette": 0.42
+      },
+      "air": {
+        "shafts": 0.16,
+        "clouds": 0.1,
+        "dust": 0.6,
+        "bloom": 0.6,
+        "depth": 1,
+        "sparkle": 1.6
+      }
+    },
+    {
+      "id": "dark-copper",
+      "name": "Dark World, copper sun",
+      "lamps": 0.85,
+      "sun": {
+        "direction": 318,
+        "elevation": 30,
+        "strength": 0.62,
+        "color": "#ffa860",
+        "softness": 0.6
+      },
+      "colors": {
+        "shade": "#6a4fb0",
+        "shadeStrength": 0.62,
+        "saturation": 0.94,
+        "contrast": 1.05,
+        "exposure": 1,
+        "vignette": 0.38
+      },
+      "air": {
+        "shafts": 0.28,
+        "clouds": 0.5,
+        "dust": 1.6,
+        "bloom": 0.55,
+        "depth": 0.8,
+        "sparkle": 0.6
+      }
+    },
+    {
+      "id": "dark-violet",
+      "name": "Dark World, violet moon",
+      "lamps": 1,
+      "sun": {
+        "direction": 300,
+        "elevation": 40,
+        "strength": 0.5,
+        "color": "#a78cff",
+        "softness": 0.7
+      },
+      "colors": {
+        "shade": "#3a3fae",
+        "shadeStrength": 0.62,
+        "saturation": 0.9,
+        "contrast": 1.08,
+        "exposure": 0.94,
+        "vignette": 0.42
+      },
+      "air": {
+        "shafts": 0.14,
+        "clouds": 0.6,
+        "dust": 1.2,
+        "bloom": 0.6,
+        "depth": 0.85,
+        "sparkle": 1
+      }
+    },
+    {
+      "id": "dark-green",
+      "name": "Dark World, green twilight",
+      "lamps": 0.9,
+      "sun": {
+        "direction": 330,
+        "elevation": 26,
+        "strength": 0.6,
+        "color": "#cfe07a",
+        "softness": 0.6
+      },
+      "colors": {
+        "shade": "#2f6a5a",
+        "shadeStrength": 0.58,
+        "saturation": 0.9,
+        "contrast": 1.06,
+        "exposure": 0.98,
+        "vignette": 0.42
+      },
+      "air": {
+        "shafts": 0.34,
+        "clouds": 0.55,
+        "dust": 1.8,
+        "bloom": 0.55,
+        "depth": 0.85,
+        "sparkle": 0.6
+      }
+    }
+  ],
+  "lights": [
+    {
+      "id": "torch",
+      "name": "Torch",
+      "color": "#ffa452",
+      "strength": 0.7,
+      "reach": 150,
+      "height": 20,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "brazier",
+      "name": "Brazier",
+      "color": "#ffa452",
+      "strength": 0.7,
+      "reach": 160,
+      "height": 24,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "wall-lamp",
+      "name": "Wall lamp",
+      "color": "#ffa452",
+      "strength": 0.55,
+      "reach": 115,
+      "height": 34,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp of Link",
+      "color": "#ffb05a",
+      "strength": 1.25,
+      "reach": 92,
+      "height": 16,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1.1
+      },
+      "lean": 0.9,
+      "castsShadows": true
+    },
+    {
+      "id": "guard-lamp",
+      "name": "Lamp of a guard",
+      "color": "#ffb060",
+      "strength": 0.8,
+      "reach": 105,
+      "height": 16,
+      "flicker": {
+        "amount": 0.07,
+        "speed": 1
+      },
+      "lean": 0.7,
+      "castsShadows": true
+    },
+    {
+      "id": "fairy",
+      "name": "Fairy",
+      "color": "#ff9fc4",
+      "strength": 0.55,
+      "reach": 70,
+      "height": 14,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 1.6
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "fire-rod",
+      "name": "Fire",
+      "color": "#ff8a3c",
+      "strength": 1,
+      "reach": 110,
+      "height": 10,
+      "flicker": {
+        "amount": 0.16,
+        "speed": 1.8
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "ice-rod",
+      "name": "Ice",
+      "color": "#8fd4ff",
+      "strength": 0.7,
+      "reach": 90,
+      "height": 10,
+      "flicker": {
+        "amount": 0.04,
+        "speed": 0.8
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "blast",
+      "name": "Explosion",
+      "color": "#ffb870",
+      "strength": 1.8,
+      "reach": 170,
+      "height": 12,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 2
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "color": "#b9a2ff",
+      "strength": 0.6,
+      "reach": 80,
+      "height": 12,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1.4
+      },
+      "lean": 0,
+      "castsShadows": true
     }
   ],
   "rules": [
@@ -9096,7 +9374,8 @@
       "mood": "night",
       "stages": [],
       "isRaining": true,
-      "hasPendant": null
+      "hasPendant": null,
+      "keepsLight": true
     },
     {
       "mood": "dawn",
@@ -9104,7 +9383,8 @@
         2
       ],
       "isRaining": null,
-      "hasPendant": false
+      "hasPendant": false,
+      "keepsLight": false
     },
     {
       "mood": "evening",
@@ -9112,9 +9392,76 @@
         3
       ],
       "isRaining": null,
-      "hasPendant": null
+      "hasPendant": null,
+      "keepsLight": false
     }
   ],
+  "cycles": {
+    "light": [
+      {
+        "hour": 0,
+        "mood": "moonlight"
+      },
+      {
+        "hour": 4.6,
+        "mood": "moonlight"
+      },
+      {
+        "hour": 6.4,
+        "mood": "dawn"
+      },
+      {
+        "hour": 8.2,
+        "mood": "day"
+      },
+      {
+        "hour": 16.5,
+        "mood": "day"
+      },
+      {
+        "hour": 18.6,
+        "mood": "evening"
+      },
+      {
+        "hour": 20,
+        "mood": "dusk"
+      },
+      {
+        "hour": 21.6,
+        "mood": "moonlight"
+      }
+    ],
+    "dark": [
+      {
+        "hour": 0,
+        "mood": "dark-violet"
+      },
+      {
+        "hour": 5,
+        "mood": "dark-violet"
+      },
+      {
+        "hour": 6.5,
+        "mood": "dark-green"
+      },
+      {
+        "hour": 8.5,
+        "mood": "dark-copper"
+      },
+      {
+        "hour": 17,
+        "mood": "dark-copper"
+      },
+      {
+        "hour": 19,
+        "mood": "dark-green"
+      },
+      {
+        "hour": 21,
+        "mood": "dark-violet"
+      }
+    ]
+  },
   "screens": {
     "0": {
       "screenId": 0,
@@ -15737,7 +16084,9 @@
     "27": {
       "screenId": 27,
       "isFinished": true,
-      "placed": [],
+      "placed": [
+        { "id": "hedge-680-448", "object": "object-23", "x": 680, "y": 448, "isMirrored": false }
+      ],
       "ignored": [],
       "lamps": [],
       "levels": [

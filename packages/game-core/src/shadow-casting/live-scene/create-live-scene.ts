@@ -1,26 +1,21 @@
 /* @layer bridge-wasm @kind logic */
-import type { ShadowMood } from '../../shadow-casting-types';
+import { createClock } from '../day-cycle';
+import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
-import { framePlaces } from './frame-places';
+import { fadeLight } from './fade-light';
 import { isCut } from './is-cut';
 import { isLit } from './is-lit';
-import { FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
+import { PLAYED_MODULES } from './live-scene.constants';
 import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
-import { pickMood } from './pick-mood';
-import { toward } from './toward';
+import { moodNow } from './mood-now';
+import { outsideFrame } from './outside-frame';
 
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
-  const state: LiveState = { strength: 0, clearness: 1, mood: null, lastTime: 0 };
+  const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, lastTime: 0 };
   const places = createLivePlaces(renderer);
-  const inside = createLiveRoom(renderer);
-
-  const fade = (isWanted: boolean, clearness: number, time: number): void => {
-    const step = Math.min(LONGEST_STEP_MS, time - state.lastTime) * FADE_PER_MS;
-    state.lastTime = time;
-    state.clearness = state.strength === 0 ? clearness : toward(state.clearness, clearness, step);
-    state.strength = toward(state.strength, isWanted ? 1 : 0, step);
-  };
+  const mixer = createLightMixer(), clock = createClock();
+  const inside = createLiveRoom(renderer, mixer);
 
   const follow = ({ project, core, time }: LiveFrame): void => {
     const isWanted = isLit(project, core);
@@ -29,17 +24,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       places.clear();
     }
     if (isWanted) places.follow(project, core);
-    fade(isWanted && places.list().length > 0, core.isMisty ? project.mistStrength : 1, time);
-  };
-
-  const show = (mood: ShadowMood, frame: LiveFrame): void => {
-    const { project, core, view, time } = frame;
-    state.mood = mood;
-    renderer.render({
-      picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
-      mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
-      places: framePlaces(places.list(), frame),
-    });
+    fadeLight(state, isWanted && places.list().length > 0, { clearness: core.isMisty ? project.mistStrength : 1, time });
   };
 
   const leaveOutside = (): void => {
@@ -55,18 +40,20 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       renderer.clear();
     },
     draw: (frame) => {
-      const { room } = frame.core;
+      const { room, mainModule } = frame.core;
+      state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
       if (room) {
         leaveOutside();
-        if (inside.draw(frame, room)) return 'room';
+        if (inside.draw(frame, room, state.hour)) return 'room';
         renderer.clear();
         return 'none';
       }
       inside.rest();
       follow(frame);
-      const mood = pickMood(frame.project, frame.core) ?? state.mood;
+      const mood = moodNow(frame.project, frame.core, { mode: frame.clock.mode, hour: state.hour }) ?? state.mood;
       if (state.strength > 0 && mood) {
-        show(mood, frame);
+        state.mood = mood;
+        renderer.render(outsideFrame(frame, mood, { state, places: places.list(), mixed: mixer.mix(frame) }));
         return 'outside';
       }
       renderer.clear();

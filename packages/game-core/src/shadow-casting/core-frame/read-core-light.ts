@@ -43,6 +43,8 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     submodule: at('submodule'),
     area: at('area'),
     room: readCoreRoom(heap, at),
+    facing: at('facing'),
+    hasLinkLight: at('linkLight') !== 0,
   };
 });
 
