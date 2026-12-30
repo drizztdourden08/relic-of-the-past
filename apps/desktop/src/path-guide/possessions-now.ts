@@ -27,6 +27,7 @@ const possessionsNow = (save: Uint8Array, { palace, ...now }: PathHouse): PathOr
     done: doneNow(),
     sees: items.has(LAMP),
     movesOrnament: isSeed && (saved.stage >= STAGE_AFTER_RESCUE || saved.hasFollower),
+    oneLockPerDoor: isSeed,
     tricks: new Set(isSeed ? tricksThatWork(activeTricks(), seed) : []),
     ...now,
     ...saved,

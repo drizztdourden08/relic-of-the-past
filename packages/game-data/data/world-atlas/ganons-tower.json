@@ -210,7 +210,7 @@
     {"kind":"door","from":3106,"walk":2,"to":"room:107","land":3097,"cost":10,"needs":["door:107:2:26:shutter"]},
     {"kind":"door","from":2319,"walk":0,"to":"room:107","land":1615,"cost":10,"needs":["door:107:3:26:shutter"]},
     {"kind":"stairs","from":415,"walk":0,"to":"room:12","land":543,"cost":43},
-    {"kind":"door","from":303,"walk":0,"to":"room:91","land":3887,"cost":12},
+    {"kind":"door","from":303,"walk":0,"to":"room:91","land":3887,"cost":12,"needs":["door:107:0:26:big-key"]},
     {"kind":"door","from":2543,"walk":0,"to":"room:107","land":2543,"cost":12,"needs":["door:107:1:26:shutter"]},
     {"kind":"door","from":3045,"walk":2,"to":"room:107","land":3045,"cost":12,"needs":["door:107:2:26:shutter"]},
     {"kind":"door","from":2512,"walk":0,"to":"room:107","land":2512,"cost":12,"needs":["door:107:3:26:shutter"]},

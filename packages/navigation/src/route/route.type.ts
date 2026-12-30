@@ -22,6 +22,7 @@ interface Possessions {
   rupees: number;
   hasFollower: boolean;
   movesOrnament?: boolean;
+  oneLockPerDoor?: boolean;
   tricks?: ReadonlySet<string>;
   deeds?: boolean;
   asLink?: boolean;
