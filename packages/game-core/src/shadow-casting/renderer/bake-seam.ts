@@ -3,12 +3,11 @@ import { fitFineLayer, fitLayer } from '../gl-passes';
 import type { Layer } from '../gl-passes';
 import type { Renderer } from './renderer-state.type';
 import type { ShownPlace } from './renderer.type';
-import { seamShare } from './seam-share';
 
 const bakeSeam = ({ gl, passes }: Renderer, part: ShownPlace, shown: readonly ShownPlace[]): void => {
   const { slot, scene, place } = part, { layers, textures, baked } = slot, { light } = layers;
   const other = shown.find((beside) => beside.slot !== slot), besideLight = other?.slot.layers.light;
-  const share = other ? seamShare(part, other) : 0;
+  const share = other ? part.seam : 0;
   if (!light || !other || !besideLight || share <= 0) {
     baked.seam = '';
     return;

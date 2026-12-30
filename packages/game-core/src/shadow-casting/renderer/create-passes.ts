@@ -5,7 +5,7 @@ import {
 } from '../gl-passes';
 import type { GlPass } from '../gl-passes';
 import { NO_PASS } from './renderer.constants';
-import type { Passes } from './renderer.type';
+import type { Passes } from './passes.type';
 
 const createPasses = (gl: WebGL2RenderingContext, quad: WebGLBuffer, hasAir: boolean): Passes | null => {
   const failed: string[] = [];

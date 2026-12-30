@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
 import { ALL_WATER, armLightScene, createLiveWater, waterFeed } from '@rotp/game-core';
+import { landBuilder } from '@app/game/land-builder';
 import { loadLightProject } from '@app/light-project';
 import { LESS_MOTION_QUERY, STILL_TIME } from './useHdWater.constants';
 import type { WaterFeedParams, WaterRecord } from './useHdWater.type';
@@ -12,7 +13,7 @@ const useHdWaterFeed = ({ status, isWanted, canvasKey }: WaterFeedParams): void 
   useEffect(() => {
     if (status !== 'running' || !isWanted) return;
     void loadLightProject();
-    const live = createLiveWater(), stillness = window.matchMedia(LESS_MOTION_QUERY);
+    const live = createLiveWater(landBuilder), stillness = window.matchMedia(LESS_MOTION_QUERY);
     let frame = 0, armed: WaterRecord = 'off';
     const arm = (record: WaterRecord): void => {
       if (armed === record) return;

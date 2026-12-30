@@ -5,7 +5,8 @@ import type { FrameLayers, FrameMask, LightFrame, ShadowQuality, SunLight } from
 const LIGHT_SCALE: Readonly<Record<ShadowQuality, number>> = { high: 2, low: 1 };
 const CAST_SCALE: Readonly<Record<ShadowQuality, number>> = { high: 3, low: 1 };
 const DUST_COUNT = 34;
-const SLOT_COUNT = 2;
+const SLOT_COUNT = 3;
+const LONG_SHOWN = Number.NEGATIVE_INFINITY;
 const NO_LAYERS: FrameLayers = {
   casts: null, tints: null, shades: null, moreShades: null, live: null, paint: null, relief: null, sky: null, lit: null,
   small: null, softAcross: null, soft: null, glowAcross: null, glow: null,
@@ -65,7 +66,7 @@ const NO_GAP = { floats: { u_gap: 0 }, vectors: { u_other: [0, 0, 0, 0] } } as c
 export {
   HAND_BACK_PX, HAND_STEPS, HIGHEST_STEP,
   BEAM_REACH, BEAM_SIDE, BEYOND_PX, BODY_DEPTH, CASTS_PER_BODY, CAST_DROP, CAST_LIMIT, CAST_SCALE, CHANNELS, CROSSING_MS, DEGREES, DUST_COUNT, FAINTEST_CAST,
-  FLASH_SOFTNESS, FOOT_DEPTH, GLINT, LAMP_LIMIT, LAMP_STEPS, LIGHT_SCALE, LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, NEAR_SIDE_PX, NO_GAP, SEAM_STEPS, NO_LAYERS, NO_MASK, NO_PASS,
+  FLASH_SOFTNESS, FOOT_DEPTH, GLINT, LAMP_LIMIT, LAMP_STEPS, LIGHT_SCALE, LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, LONG_SHOWN, NEAR_SIDE_PX, NO_GAP, SEAM_STEPS, NO_LAYERS, NO_MASK, NO_PASS,
   DOORSTEP_PX, NO_TOP, ON_BODY, OWN_LAMP_SHARE, PLAIN_LIGHT_SHARE, ROOM_SKY, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, SUN_FACES, TOP_SOFTNESS, UNIT_BOX, WAY_POWER, WINDOW_POWER,
   THICKEST_BODY, THINNEST_BODY, WAY_STEPS,
 };

@@ -71,14 +71,6 @@ interface LivePlace {
   words: Uint16Array;
 }
 
-interface ComingPlace {
-  area: number;
-  project: ShadowCastingProject;
-  words: Uint16Array;
-  scene: LightScene | null;
-  next: () => LightScene | null;
-}
-
 interface FreshTiles {
   place: LivePlace;
   words: Uint16Array;
@@ -88,7 +80,6 @@ interface FreshTiles {
 
 interface PlaceShelf {
   shown: () => readonly LivePlace[];
-  kept: () => readonly LivePlace[];
   show: (places: readonly LivePlace[]) => void;
   arrive: (place: LivePlace) => void;
   replace: (before: LivePlace, place: LivePlace) => void;
@@ -118,5 +109,5 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  ComingPlace, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
+  FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
 };

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
+import type { LandBuilder } from '../../land-builder';
 import { createClock, nightShare, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
@@ -16,9 +17,9 @@ import { pickMood } from './pick-mood';
 import { outsideFrame } from './outside-frame';
 import { roomHour } from './room-hour';
 
-const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
+const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
-  const places = createLivePlaces(renderer);
+  const places = createLivePlaces(renderer, builder);
   const mixer = createLightMixer(), clock = createClock();
   const inside = createLiveRoom(renderer, mixer);
 
