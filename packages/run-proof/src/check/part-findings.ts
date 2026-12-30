@@ -5,6 +5,7 @@ import type { PlayedPart } from './part-findings.type';
 import type { ProofFinding } from './proof-result.type';
 import { slowSpans } from './slow-spans';
 import { startFindings } from './start-findings';
+import { unsortedFindings } from './unsorted-findings';
 
 const partFindings = (input: PlayedPart): ProofFinding[] => {
   const { part, index, played, setup } = input;
@@ -12,6 +13,7 @@ const partFindings = (input: PlayedPart): ProofFinding[] => {
   return [
     ...startFindings(input),
     ...callFindings(part, index, setup),
+    ...unsortedFindings(part, index),
     ...slowSpans(part).map((span): ProofFinding => ({ ...span, kind: 'slow', part: index, detail: 'pace' })),
     ...(difference === null ? [] : [{ ...difference, kind: 'memory', part: index, detail: 'memory' } as const]),
   ];

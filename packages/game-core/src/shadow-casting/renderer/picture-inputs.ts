@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { wetFloats } from '../../hd-weather/door-passes';
 import type { Layer } from '../gl-passes';
 import { castList } from './cast-list';
 import { castLights } from './cast-lights';
@@ -25,7 +26,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, pla
   const { colors, air } = mood;
   return {
     textures: layerTextures(renderer, slot),
-    floats: { u_time: time / 1000, u_strength: strength, u_dusk: colors.drain },
+    floats: { u_time: time / 1000, u_strength: strength, u_dusk: colors.drain, ...wetFloats(time) },
     vectors: {
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],

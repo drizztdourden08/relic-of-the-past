@@ -3,7 +3,9 @@ import type { DungeonId } from '@rotp/game-data';
 import type { PickField, RangeField, SwitchField, TicksField, ValuesOfFields } from '../setting-pattern';
 
 type EntranceId =
-  | 'eastern' | 'hera' | 'castle-tower' | 'dark-palace' | 'swamp' | 'skull-back' | 'thieves' | 'ice' | 'mire';
+  | 'eastern' | 'desert-south' | 'desert-west' | 'desert-east' | 'desert-north' | 'hera' | 'castle-tower'
+  | 'dark-palace' | 'swamp' | 'skull-front' | 'skull-middle-east' | 'skull-middle-west' | 'skull-back' | 'thieves' | 'ice' | 'mire'
+  | 'turtle-front' | 'castle-south' | 'castle-west' | 'castle-east' | 'sanctuary' | 'tower';
 
 interface EntranceDoor {
   id: EntranceId;

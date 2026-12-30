@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { ITEM } from '../item-ids';
-import { BUNNY_ACCESSIBLE_LOCATIONS } from './tables/bunny-lists';
+import { BUNNY_ACCESSIBLE_LOCATIONS, NO_RABBIT_CROSSES } from './tables/bunny-lists';
 import { revivalRuleOf } from './tables/tricks';
 import { REGION } from '../region-ids.constants';
 import { bunnyImpassableRegionIds } from '../world-from-records';
@@ -50,7 +50,7 @@ const addRule = (map: Map<string, Rule>, name: string, rule: Rule): void => {
 };
 
 const ruleImpassableExits = (world: World): void => {
-  for (const id of bunnyImpassableRegionIds()) {
+  for (const id of [...bunnyImpassableRegionIds(), ...NO_RABBIT_CROSSES]) {
     if (id === REGION.mountainShop) continue;
     const region = world.regions.get(id);
     if (region === undefined) throw new Error(`unknown impassable region: ${id}`);
