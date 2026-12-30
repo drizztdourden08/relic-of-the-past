@@ -7,6 +7,7 @@ import type { EdgeGlowRenderer } from '@rotp/game-core';
 import type { AppSettings } from '@app/settings.type';
 import { useCanvasFit } from '../../hooks/useCanvasFit';
 import { effectsWanted } from './behavior/effects-wanted';
+import { shownCanvases } from './behavior/shown-canvases';
 import { useCanvasDisplaySize } from './behavior/useCanvasDisplaySize';
 import { useCanvasBufferSize } from './behavior/useCanvasBufferSize';
 import { useEdgeGlowLoop } from './behavior/useEdgeGlowLoop';
@@ -72,11 +73,7 @@ const GameLayer = (props: GameLayerProps) => {
         running={status === 'running'}
         canvasRef={canvasRef}
         fxCanvasRef={fxCanvasRef}
-        shadowCanvasRef={hasLight ? shadowCanvasRef : undefined}
-        groundCanvasRef={hasGround ? groundCanvasRef : undefined}
-        seasonCanvasRef={hasSeasons ? seasonCanvasRef : undefined}
-        waterCanvasRef={hasWater ? waterCanvasRef : undefined}
-        weatherCanvasRef={hasWeather ? weatherCanvasRef : undefined}
+        {...shownCanvases(effects, { shadowCanvasRef, groundCanvasRef, seasonCanvasRef, waterCanvasRef, weatherCanvasRef })}
       />
       <GameLayerOverlays
         status={status}
