@@ -125,6 +125,12 @@ const SPANISH_TEXTS: TranslatedTexts = {
       bee: { one: 'una abeja en una botella', other: '{count} abejas en botellas' },
     },
     pronoun: null,
+    free: {
+      ask: ['El agua guarda un regalo para ti. Este es gratis.', 'Este regalo es gratis.'],
+      prompt: ['Aceptar el regalo'],
+      yes: 'Aceptar',
+      award: ['Este regalo es tuyo.'],
+    },
     itemAsk: [
       'El agua guarda un regalo para ti. Primero enséñame esto: {item}. Te lo devuelvo enseguida.',
       'El agua guarda un regalo para ti. Primero enséñame esto: {item}.',

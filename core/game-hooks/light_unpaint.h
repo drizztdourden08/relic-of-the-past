@@ -37,7 +37,8 @@ typedef struct UnpaintTile {
 extern const UnpaintTile kUnpaintTiles[];
 extern const int kUnpaintTiles_Count;
 
-void LightUnpaint_Begin(struct Ppu *ppu);
+// |ground| also takes the shadows out of the ground's pictures, not only out of the sprites'.
+void LightUnpaint_Begin(struct Ppu *ppu, bool ground);
 void LightUnpaint_End(struct Ppu *ppu);
 
 #endif  // GAME_HOOKS_LIGHT_UNPAINT_H
