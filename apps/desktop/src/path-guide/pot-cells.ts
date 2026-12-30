@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { getCheck } from '@rotp/game-data';
 import { keyPotOf } from '@rotp/randomizer';
-import { getSessionState } from '@app/game/randomizer-client';
+import { getSessionState } from '@app/game/randomizer-client/session-store';
 import { BESIDE_POT, FLOOR_CELLS, ROW_CELLS } from './pot-cells.constants';
 
 const potCells = (target: string): number[] => {
