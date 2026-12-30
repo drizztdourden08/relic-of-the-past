@@ -8,6 +8,7 @@ import type { LogicTrickId } from '../tricks/trick-logic.type';
 
 type RuleOptionKey =
   | 'storyGates.pedestal' | 'storyGates.sahasrahla' | 'storyGates.barrier' | 'storyGates.bombShop'
+  | 'storyGates.bombShopAsksSmiths'
   | 'storyGates.pyramidHole' | 'storyGates.tower.kind' | 'storyGates.tower.count'
   | 'storyGates.tower.crystals' | 'storyGates.ganon.kind' | 'storyGates.ganon.count'
   | 'storyGates.ganon.crystals'

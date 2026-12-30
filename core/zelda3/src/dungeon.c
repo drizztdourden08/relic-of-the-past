@@ -2529,7 +2529,7 @@ void PrepareDungeonExitFromBossFight() {  // 80f945
   if (BYTE(dungeon_room_index) == 0x20) {
     sram_progress_indicator = 3;
     save_ow_event_info[2] |= 0x20;
-    savegame_is_darkworld ^= 0x40;
+    savegame_is_darkworld = GameHook_WorldAfterAgahnim(savegame_is_darkworld ^ 0x40);
     Sprite_LoadGraphicsProperties_light_world_only();
     Ancilla_TerminateSelectInteractives(0);
     link_disable_sprite_damage = 0;
@@ -6569,18 +6569,15 @@ void Module07_Dungeon() {  // 8287a2
   Dungeon_HandleLayerEffect();
   kDungeonSubmodules[submodule_index]();
 
-  // When having the somaria on door button and exiting in skull woods, 
-  // don't overwrite submodule_index
-  if (enhanced_features2 & kFeatures2_SkipDungeonUpdateAfterModuleExit && main_module_index != 7)
-    goto skip;
-
   dung_misc_objs_index = 0;
   Dungeon_PushBlock_Handler();
   if (submodule_index) goto skip;
   Graphics_LoadChrHalfSlot();
   Dungeon_HandleCamera();
   if (submodule_index) goto skip;
+  bool is_leaving = main_module_index != 7;
   Dungeon_HandleRoomTags();
+  if (is_leaving) GameHook_KeepWayOutStep();
   if (submodule_index) goto skip;
   Dungeon_ProcessTorchesAndDoors();
   if (dung_unk_blast_walls_2)
