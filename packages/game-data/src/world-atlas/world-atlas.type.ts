@@ -45,6 +45,7 @@ interface AtlasPlaceRecord {
   borders?: readonly AtlasBorder[];
   layout?: string;
   shuts?: readonly AtlasCell[];
+  opens?: readonly AtlasCell[];
   ways: readonly AtlasWay[];
 }
 

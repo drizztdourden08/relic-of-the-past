@@ -208,8 +208,8 @@
     {"kind":"hole","from":1360,"walk":1,"to":"room:10","land":1552,"cost":60,"needs":["bombs"]},
     {"kind":"door","from":1744,"walk":0,"to":"room:42","land":3855,"cost":20},
     {"kind":"hole","from":1187,"walk":3,"to":"room:10","land":1194,"cost":36},
-    {"kind":"edge","from":1838,"walk":0,"to":"room:58","land":1712,"cost":40,"needs":["deed"],"layouts":["1840|0","1842|0","1968|0"]},
-    {"kind":"edge","from":1712,"walk":1,"to":"room:58","land":1838,"cost":40,"needs":["deed"],"layouts":["1840|0","1842|0","1968|0"]}
+    {"kind":"edge","from":1968,"walk":0,"to":"room:58","land":1712,"cost":40,"needs":["deed"],"layouts":["1840|0","1842|0","1968|0"]},
+    {"kind":"edge","from":1712,"walk":1,"to":"room:58","land":1968,"cost":40,"needs":["deed"],"layouts":["1840|0","1968|0","1842|0"]}
    ],
    "layout": "1840|0"
   },

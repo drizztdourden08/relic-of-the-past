@@ -5,6 +5,7 @@ interface OpenTable {
   swims: boolean;
   sees: boolean;
   layout: string | null;
+  covered: ReadonlySet<number>;
   isRabbitIn: (place: number) => boolean;
 }
 
