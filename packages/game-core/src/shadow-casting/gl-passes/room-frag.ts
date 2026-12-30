@@ -45,6 +45,7 @@ const float SPILL = 0.05;
 const float GLANCE = 0.035;
 const float UNDER_FEET = 0.55;
 const float OWN_MARKS = 48.1;
+const float BEAM_ON_THINGS = 0.6;
 const float SKY_CAST = 0.42;
 const float FEET_CAST = 0.62;
 const float MOON_ON_WHITE = 0.45;
@@ -98,6 +99,11 @@ float thingAt(ivec2 cell) {
   return (mark > OWN_MARKS ? mark - OWN_MARKS : mark) / OWN_MARKS;
 }
 
+bool isThing(vec2 area) {
+  float mark = texelFetch(u_marks, ivec2(area), 0).g * 255.0;
+  return mark > OWN_MARKS && mark < FEET_MARKS * 255.0 + 0.5;
+}
+
 float thingShade(vec2 area, float mark) {
   if (mark * 255.0 > OWN_MARKS) return 0.0;
   vec2 at = area - 0.5, part = fract(at);
@@ -137,6 +143,7 @@ void main() {
   } else {
     float sheltered = isSprite ? overhead(texture(u_light, place / u_size).a) : mix(1.0, shelter(area, v_at), open);
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
+    if (!isSprite && isThing(area)) beams *= BEAM_ON_THINGS;
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }
   if (isBeyond && u_isDark < 0.5) color = art * (1.0 - u_hidesBeyond);
