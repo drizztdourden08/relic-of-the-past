@@ -9,6 +9,7 @@
 #include "dim_flashes.h"
 #include "light_scene.h"
 #include "light_scene_tiles.h"
+#include "src/load_gfx.h"
 
 enum {
   kAreasAcross = 8,
