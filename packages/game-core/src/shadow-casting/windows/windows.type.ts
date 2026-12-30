@@ -90,6 +90,8 @@ interface LightSpot extends WindowHours {
   lamp: SpotLamp | null;
 }
 
+type PaneSheets = Pick<LightSpot, 'core' | 'halo'>;
+
 type Rgb = readonly [red: number, green: number, blue: number];
 
-export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };
+export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PaneSheets, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };

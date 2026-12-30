@@ -13,6 +13,7 @@ import { OBJECTS_A_STEP } from './height-scene.constants';
 import type { BaseStep, GroundBase, LightScene, ObjectWork, SceneStep } from './height-scene.type';
 import { packScene } from './pack-scene';
 import { sceneLamps } from './scene-lamps';
+import { sceneMemory } from './scene-memory';
 import { startObjects } from './start-objects';
 import { tileLevels } from './tile-levels';
 import { withSlopes } from './with-slopes';
@@ -24,7 +25,11 @@ const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, a
       const land = areaColors(area, area.palette), spots = lightSpots(screen.screenId, work.objects, area);
       return () => {
         const panes = sceneWindows(spots);
-        return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen, spots)), land, panes });
+        return () => {
+          const lamps = sceneLamps(work.objects, screen, spots), scene = { ...packScene(work.draft, base, lamps), land, panes };
+          sceneMemory.set(scene, { objects: work.objects, base, lamps });
+          return scene;
+        };
       };
     };
   };

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
+import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
@@ -78,6 +79,21 @@ interface ComingPlace {
   next: () => LightScene | null;
 }
 
+interface FreshTiles {
+  place: LivePlace;
+  words: Uint16Array;
+  pixels: AreaPixels;
+  changed: readonly number[];
+}
+
+interface PlaceShelf {
+  shown: () => readonly LivePlace[];
+  kept: () => readonly LivePlace[];
+  show: (places: readonly LivePlace[]) => void;
+  arrive: (place: LivePlace) => void;
+  replace: (before: LivePlace, place: LivePlace) => void;
+}
+
 interface LivePlaces {
   list: () => readonly LivePlace[];
   area: () => number;
@@ -102,5 +118,5 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
+  ComingPlace, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
 };

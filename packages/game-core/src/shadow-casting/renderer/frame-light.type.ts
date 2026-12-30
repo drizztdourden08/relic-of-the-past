@@ -68,6 +68,14 @@ interface ShadowPicks {
   lastTime: number;
 }
 
+interface PixelPart {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export type {
+  PixelPart,
   FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
 };

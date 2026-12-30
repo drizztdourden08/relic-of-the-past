@@ -4,10 +4,9 @@ import type { OutdoorWindow } from '@rotp/game-data';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
 import { ownerOf } from './owner-of';
-import { ringSum } from './ring-sum';
+import { paneSheets } from './pane-sheets';
 import { seedOf } from './seed-of';
-import { windowSheet } from './window-sheet';
-import { CORE_RINGS, HALO_RINGS, HOT, SPREAD_PX } from './windows.constants';
+import { HOT, SPREAD_PX } from './windows.constants';
 import type { LightSpot } from './windows.type';
 
 const isCold = ({ drawing }: OutdoorWindow): boolean => drawing.glow.some(({ color, strength }) => color !== 'warm' || strength < 1);
@@ -19,13 +18,10 @@ const windowSpots = (screenId: number, objects: readonly FoundObject[], area: Ar
     window, key: ownerOf(screenId, objects, { x: window.left + window.drawing.width / 2, y: window.top + window.drawing.height / 2 }),
   }));
   const cold = new Set(windows.filter(({ window }) => isCold(window)).map(({ key }) => key));
-  return windows.map(({ window, key }): LightSpot => {
-    const sheet = windowSheet(window, area);
-    return {
-      key, habit: cold.has(key) ? 'steady' : 'house', seed: seedOf(`${String(screenId)} ${key}`), x: window.left - SPREAD_PX, y: window.top - SPREAD_PX,
-      core: ringSum(sheet, CORE_RINGS), halo: ringSum(sheet, HALO_RINGS), hot: HOT * warmthOf(window), hole: null, isDoor: false, lamp: null,
-    };
-  });
+  return windows.map(({ window, key }): LightSpot => ({
+    key, habit: cold.has(key) ? 'steady' : 'house', seed: seedOf(`${String(screenId)} ${key}`), x: window.left - SPREAD_PX, y: window.top - SPREAD_PX,
+    ...paneSheets(window, area), hot: HOT * warmthOf(window), hole: null, isDoor: false, lamp: null,
+  }));
 };
 
 export { windowSpots };
