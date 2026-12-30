@@ -19,7 +19,7 @@ const surfaceInputs = (water: WaterGl, draw: SurfaceDraw, { place, field, ripple
     },
     vectors: {
       u_view: [scene.left - home[0] + shift[0], scene.top - home[1] + shift[1]], u_home: home, u_flow: ground.flow,
-      u_moon: glow.moon, u_frame: [width, height], u_size: [field.width, field.height],
+      u_moon: glow.moon, u_frame: [width, height], u_drawn: scene.drawnBox, u_size: [field.width, field.height],
     },
     lists: {
       u_tones: waterTones(colors.palette, ground.kinds.tones), u_bodies: life.bodies, u_outlines: life.outlines, u_whirls: life.whirls, u_lights: glow.lights,
