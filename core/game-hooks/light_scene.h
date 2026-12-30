@@ -21,6 +21,10 @@ enum {
   kLightScene_Rooms = 4,
   // Keeps a dark room as it is painted, before the game darkens it (light_scene_plain.h).
   kLightScene_Plain = 8,
+  // Keeps the color number of every pixel, too (light_scene_entries.h).
+  kLightScene_Entries = 16,
+  // Draws Link walking where he swims; the host hides what is under water.
+  kLightScene_Wading = 32,
 };
 
 enum {
@@ -54,6 +58,7 @@ void GameHook_LightSceneBegin(struct Ppu *ppu, int rows);
 void GameHook_LightSceneEnd(struct Ppu *ppu);
 // Before a line's sprites are evaluated, and after its main screen is composed.
 void GameHook_LightSceneSprites(void);
+void GameHook_WadingPose(uint8 *group, uint8 *step);
 void GameHook_LightSceneLine(const struct Ppu *ppu, int y);
 // Where the line's colors go before any color math, four bytes a pixel, or NULL when nobody keeps them.
 uint8 *GameHook_LightScenePlainRow(const struct Ppu *ppu, int y);

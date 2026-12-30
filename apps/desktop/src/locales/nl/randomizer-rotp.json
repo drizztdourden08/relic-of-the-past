@@ -118,6 +118,8 @@
   "free-sequence.sum": "de som {sum} is niet de spanwijdte {span}",
   "capacity-row.floor-note.wallet": "{label} kan {need} ineens vragen, dus het uiteindelijke maximum komt niet onder {floor}",
   "capacity-row.floor-note.projectiles": "Het einde vergt {hits} zilveren schoten achter elkaar, dus het uiteindelijke maximum komt niet onder {floor}",
+  "capacity-row.floor-note.explosives": "Sommige muren vragen een bom, dus het uiteindelijke maximum komt niet onder {floor}",
+  "capacity-row.floor-note.meter": "Sommige plekken vragen magie, dus het uiteindelijke maximum komt niet onder de normale meter",
   "impact.locUpgrades": "{loc} loc. · {upgrades, plural, one {# upgrade} other {# upgrades}}",
   "impact.locItems": "{loc} loc. · {items} items",
   "impact.note.unused": "niet gebruikt",

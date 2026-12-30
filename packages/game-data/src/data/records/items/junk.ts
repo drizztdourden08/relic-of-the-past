@@ -272,6 +272,7 @@ const JUNK_ITEMS: ItemRecord[] = [
     origin: 'vanilla',
     category: 'junk',
     name: 'Bee Trap',
+    spriteId: 'sprite-hud-bottle-bee',
   },
 ];
 

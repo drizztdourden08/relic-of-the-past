@@ -118,6 +118,8 @@
   "free-sequence.sum": "die Summe {sum} ist nicht die Spanne {span}",
   "capacity-row.floor-note.wallet": "{label} kann {need} auf einmal verlangen, daher liegt das endgültige Maximum nicht unter {floor}",
   "capacity-row.floor-note.projectiles": "Das Ende verlangt {hits} Silberschüsse hintereinander, daher liegt das endgültige Maximum nicht unter {floor}",
+  "capacity-row.floor-note.explosives": "Manche Wände brauchen eine Bombe, daher liegt das endgültige Maximum nicht unter {floor}",
+  "capacity-row.floor-note.meter": "Manche Orte brauchen Magie, daher liegt das endgültige Maximum nicht unter der normalen Leiste",
   "impact.locUpgrades": "{loc} Orte · {upgrades, plural, one {# Erweiterung} other {# Erweiterungen}}",
   "impact.locItems": "{loc} Orte · {items} Gegenstände",
   "impact.note.unused": "nicht verwendet",

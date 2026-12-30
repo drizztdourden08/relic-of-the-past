@@ -30,6 +30,8 @@
   "light-day-minutes.description": "Ile minut gry trwa cała doba. Tylko gdy czas płynie",
   "light-hour.label": "Godzina",
   "light-hour.description": "Pora dnia, która zostaje. Tylko przy stałej porze",
+  "hd-water.label": "Woda HD",
+  "hd-water.description": "Rysuje jeziora, rzeki i wodospady jako jedną ruchomą powierzchnię w kolorach gry. Głęboka i płytka woda pozostają na swoich miejscach. Działa z opcją Światło i cienie i bez niej.",
   "section.enhancements-items.title": "Przedmioty w świecie",
   "colored-rupees.label": "Kolorowe rupie",
   "colored-rupees.description": "Pokazuje rupie leżące w świecie jako zwykłe kolorowe klejnoty, jeden kolor na wartość, zamiast obrazka z kwotą obok",

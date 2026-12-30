@@ -30,6 +30,8 @@
   "light-day-minutes.description": "Cuántos minutos de juego dura un día entero con su noche. Solo si la hora avanza",
   "light-hour.label": "Hora",
   "light-hour.description": "La hora del día que se queda. Solo con una hora fija",
+  "hd-water.label": "Agua HD",
+  "hd-water.description": "Dibuja lagos, ríos y cascadas como una sola superficie en movimiento, con los colores del juego. El agua honda y la poco profunda siguen en su sitio. Funciona con y sin Luz y sombras.",
   "section.enhancements-items.title": "Objetos en el mundo",
   "colored-rupees.label": "Rupias de colores",
   "colored-rupees.description": "Muestra las rupias del mundo como gemas de un solo color, un color por valor, en vez de la imagen con la cantidad escrita al lado",

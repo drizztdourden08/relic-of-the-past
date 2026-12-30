@@ -118,6 +118,8 @@
   "free-sequence.sum": "la suma {sum} no es el rango {span}",
   "capacity-row.floor-note.wallet": "{label} puede pedir {need} de una vez, así que el máximo final no baja de {floor}",
   "capacity-row.floor-note.projectiles": "El final exige {hits} disparos de plata seguidos, así que el máximo final no baja de {floor}",
+  "capacity-row.floor-note.explosives": "Algunos muros necesitan una bomba, así que el máximo final no baja de {floor}",
+  "capacity-row.floor-note.meter": "Algunos lugares necesitan magia, así que el máximo final no baja del medidor normal",
   "impact.locUpgrades": "{loc} ubic. · {upgrades, plural, one {# mejora} other {# mejoras}}",
   "impact.locItems": "{loc} ubic. · {items} objetos",
   "impact.note.unused": "sin usar",

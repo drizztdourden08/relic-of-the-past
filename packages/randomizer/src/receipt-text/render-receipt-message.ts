@@ -14,6 +14,7 @@ const plainLineOf = (itemClass: ReceiptItemClass, itemName: string, voice: Recei
       return renderProgressive(itemClass.slot, voice);
     case 'junk':
     case 'money':
+    case 'trap':
       return renderJunk(itemName, voice, itemClass.kind);
     case 'capacity':
     case 'capacity-progressive':

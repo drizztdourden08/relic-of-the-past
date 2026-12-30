@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind barrel */
 export type { PathCameFrom, PathCover } from './path-view.type';
+export { readPathAsLink } from './read-path-as-link';
 export { readPathCameFrom } from './read-path-came-from';
 export { readPathCover } from './read-path-cover';
 export { readPathField } from './read-path-field';

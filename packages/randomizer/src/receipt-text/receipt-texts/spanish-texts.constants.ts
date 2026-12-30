@@ -20,6 +20,7 @@ const SPANISH_TEXTS: TranslatedTexts = {
     ],
     junk: ['{item}. La suerte puede ser cruel.'],
     money: ['{item}. Buen dinero para la cartera.'],
+    trap: ['Era una trampa: {item}.'],
     progressive: ['{item}: mejor que antes.'],
     sentItem: 'Enviado a {player}: {item}.',
     sentAlone: 'Enviado a {player}.',
