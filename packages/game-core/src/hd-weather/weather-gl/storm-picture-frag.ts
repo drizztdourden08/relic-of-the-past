@@ -37,7 +37,7 @@ void main() {
   color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim);
   if (layer == 1u && u_shine > 0.0) {
     float soil = soilAt(v_at);
-    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.06, 0.075, 0.1), world, soil * u_shine * isFlat(world));
+    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.03, 0.037, 0.048), world, soil * u_shine * isFlat(world));
   }
   o_color = vec4(sqrt(color), 1.0) * u_share;
 }

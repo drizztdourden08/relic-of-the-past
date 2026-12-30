@@ -23,7 +23,7 @@ vec3 wetGround(vec3 color, vec3 cold, vec2 area, vec2 frame) {
   float soil = soilAt(frame), even = levelness(area) * soil * u_wet;
   vec3 damp = damped(color, soil, u_wet);
   if (even <= 0.0) return damp;
-  vec3 mirrored = min(cold, vec3(0.45)) * vec3(0.06, 0.075, 0.1) + lampsBeside(area - vec2(0.0, 12.0)) * WARM * 0.05;
+  vec3 mirrored = min(cold, vec3(0.45)) * vec3(0.03, 0.037, 0.048) + lampsBeside(area - vec2(0.0, 12.0)) * WARM * 0.05;
   return withPuddle(damp + lampsBeside(area) * WARM * 0.018 * even, mirrored, area + u_home, even);
 }
 `;

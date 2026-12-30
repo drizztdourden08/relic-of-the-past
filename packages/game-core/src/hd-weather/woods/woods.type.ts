@@ -1,11 +1,18 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 
+interface Shelter {
+  cols: number;
+  rows: number;
+  cells: Uint8Array;
+}
+
 interface Standing {
   width: number;
   height: number;
   home: readonly [x: number, y: number];
   rise: Uint8Array;
+  shelter: Shelter;
 }
 
 interface Crowns {
@@ -43,4 +50,4 @@ interface WoodsTextures {
   dispose: () => void;
 }
 
-export type { Crowns, Growing, InSteps, Standing, Woods, WoodsTextures };
+export type { Crowns, Growing, InSteps, Shelter, Standing, Woods, WoodsTextures };

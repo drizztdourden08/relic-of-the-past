@@ -19,7 +19,10 @@ void main() {
   float bank = noise((world - drift) / 170.0) * 0.65 + noise((world - drift * 1.3) / 74.0 + 5.0) * 0.35;
   vec3 light = mix(vec3(1.0), u_night * (0.78 + 0.44 * bank), u_dark);
   light *= mix(1.0, 1.0 - 0.3 * u_thick, u_mist);
-  if (u_canopy > 0.0) light *= mix(vec3(1.0), mix(u_crownShade, vec3(1.08, 1.04, 0.92), canopySpots(v_at)), u_canopy);
+  if (u_canopy > 0.0) {
+    vec2 wood = canopySpots(v_at);
+    light *= mix(vec3(1.0), mix(u_crownShade * (1.0 - 0.32 * wood.y), vec3(1.08, 1.04, 0.92), wood.x), u_canopy);
+  }
   vec2 off = v_at / u_frame - 0.5;
   light *= 1.0 - 0.34 * u_dark * smoothstep(0.1, 0.62, dot(off, off) * 1.6);
   float side = clamp(0.78 + 0.5 * off.x * u_flash.w - 0.36 * off.y, 0.35, 1.1);

@@ -12,21 +12,21 @@ float wetNoise(vec2 at) {
   return mix(mix(wetHash(cell), wetHash(cell + vec2(1.0, 0.0)), f.x), mix(wetHash(cell + vec2(0.0, 1.0)), wetHash(cell + vec2(1.0)), f.x), f.y);
 }
 float puddleAt(vec2 world) {
-  const vec2 ROOM = vec2(58.0, 40.0);
+  const vec2 ROOM = vec2(40.0, 28.0);
   vec2 cell = floor(world / ROOM);
-  float nearest = 9.0;
+  float nearest = 40.0;
   for (int down = -1; down <= 1; down += 1) {
     for (int over = -1; over <= 1; over += 1) {
       vec2 beside = cell + vec2(float(over), float(down));
-      if (wetHash(beside + vec2(7.0, 2.0)) > 0.42) continue;
+      if (wetHash(beside + vec2(7.0, 2.0)) > 0.36) continue;
       vec2 middle = (beside + 0.2 + 0.6 * vec2(wetHash(beside + vec2(0.0, 5.0)), wetHash(beside + vec2(3.0, 0.0)))) * ROOM;
-      float wide = 7.0 + 11.0 * wetHash(beside + vec2(11.0, 1.0));
-      nearest = min(nearest, length((world - middle) / vec2(wide, wide * (0.36 + 0.16 * wetHash(beside + vec2(1.0, 9.0))))));
+      float size = wetHash(beside + vec2(11.0, 1.0)), wide = 2.6 + 13.0 * size * size * size, flatness = 0.4 + 0.18 * wetHash(beside + vec2(1.0, 9.0));
+      nearest = min(nearest, (length((world - middle) / vec2(wide, wide * flatness)) - 1.0) * wide * 0.65);
     }
   }
-  return nearest + 0.55 * (wetNoise(world / vec2(6.5, 4.5) + 3.0) - 0.5) + 0.3 * (wetNoise(world / vec2(2.6, 2.0) + 9.0) - 0.5);
+  return nearest + 4.2 * (wetNoise(world / vec2(7.0, 4.8) + 3.0) - 0.5) + 1.6 * (wetNoise(world / vec2(2.8, 2.1) + 9.0) - 0.5);
 }
-float poolAt(vec2 world) { return 1.0 - smoothstep(0.93, 1.03, puddleAt(world)); }
+float poolAt(vec2 world) { return 1.0 - smoothstep(-1.6, 1.0, puddleAt(world)); }
 float bareAt(vec3 color) {
   float top = max(color.r, max(color.g, color.b));
   return 1.0 - smoothstep(-0.04, 0.1, (color.g - max(color.r, color.b)) / max(top, 0.04));
@@ -41,13 +41,13 @@ float soilAt(vec2 frame) {
 }
 vec3 damped(vec3 color, float soil, float wet) {
   vec3 rich = max(vec3(0.0), mix(vec3(dot(color, vec3(0.3, 0.55, 0.15))), color, 1.0 + 0.22 * wet));
-  return rich * (1.0 - wet * mix(0.12, 0.34, soil));
+  return rich * (1.0 - wet * mix(0.14, 0.42, soil));
 }
 vec3 withPuddle(vec3 damp, vec3 mirrored, vec2 world, float share) {
   if (share <= 0.0) return damp;
-  float edge = puddleAt(world), pool = (1.0 - smoothstep(0.93, 1.03, edge)) * share;
-  float rim = (1.0 - smoothstep(1.02, 1.25, edge)) * share * (1.0 - pool);
-  return mix(damp * (1.0 - 0.22 * rim), damp * 0.62 + mirrored, pool);
+  float edge = puddleAt(world), pool = (1.0 - smoothstep(-1.6, 1.0, edge)) * share;
+  float rim = (1.0 - smoothstep(0.0, 5.0, edge)) * share * (1.0 - pool);
+  return mix(damp * (1.0 - 0.3 * rim), damp * 0.56 + mirrored, pool);
 }
 `;
 

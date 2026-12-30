@@ -1,12 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
+import { REACHED } from './woods.constants';
 
 const floodGround = ({ entries, width }: AreaPixels, open: Uint8Array, isGround: Uint8Array): Uint8Array => {
   const seen = open.slice(), waiting = new Int32Array(entries.length);
   let count = 0;
   const reach = (at: number): void => {
     if (seen[at] !== 0 || isGround[entries[at] ?? 0] !== 1) return;
-    seen[at] = 1;
+    seen[at] = REACHED;
     waiting[count] = at;
     count += 1;
   };

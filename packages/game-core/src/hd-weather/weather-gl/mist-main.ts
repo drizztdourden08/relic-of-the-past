@@ -5,6 +5,7 @@ uniform float u_mist;
 uniform float u_thick;
 uniform vec3 u_mistColor;
 uniform sampler2D u_standing;
+uniform sampler2D u_shelter;
 uniform vec4 u_land;
 uniform vec4 u_feet[49];
 uniform vec4 u_trail[6];
@@ -35,7 +36,8 @@ void main() {
   vec2 foot = vec2(world.x, world.y + up), at = foot - u_drift * 0.55;
   float field = noise(at / vec2(86.0, 30.0)) * 0.5 + noise(at / vec2(37.0, 14.0) + vec2(4.0, u_time * 0.05)) * 0.32
     + noise(at / vec2(15.0, 6.5) + vec2(9.0, -u_time * 0.08)) * 0.18;
-  float bank = 0.6 + 0.65 * noise(foot / vec2(240.0, 150.0) + 17.0);
+  float shelter = texture(u_shelter, clamp(area / u_land.zw, 0.0, 1.0)).r;
+  float bank = 0.36 + 0.5 * noise(foot / vec2(240.0, 150.0) + 17.0) + 0.6 * smoothstep(0.12, 0.6, shelter);
   float veil = min(THICKEST, (0.14 + 0.62 * smoothstep(0.34, 0.72, field)) * bank) * low * parting(foot) * u_thick * u_mist * u_open * u_share;
   vec3 color = sqrt(min(vec3(1.0), u_mistColor * (0.3 + litAt(v_at) * 0.8))) * (0.88 + 0.12 * noise(foot / vec2(19.0, 8.0)));
   float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0;

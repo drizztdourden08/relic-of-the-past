@@ -24,8 +24,8 @@ float insideLeaf(vec2 place, float size, float salt) {
   return most;
 }
 
-float canopySpots(vec2 frame) {
-  if (u_hasCrowns < 0.5) return 0.6;
+vec2 canopySpots(vec2 frame) {
+  if (u_hasCrowns < 0.5) return vec2(0.6, 0.0);
   vec2 area = frame + u_world - u_land.xy, whole = u_land.zw;
   vec2 sway = vec2((noise(area / 70.0 + vec2(u_time * 0.13, 0.0)) - 0.5) * 4.0, (noise(area.yx / 70.0 - vec2(u_time * 0.11, 0.0)) - 0.5) * 3.0);
   vec2 cover = texture(u_crowns, clamp((area + sway) / whole, 0.0, 1.0)).rg;
@@ -33,7 +33,8 @@ float canopySpots(vec2 frame) {
   float gap = smoothstep(-0.6, 1.2, leaf + (0.23 - cover.r) * 30.0 - cover.g * 7.0) * (0.6 + 0.4 * (1.0 - smoothstep(0.03, 0.24, cover.r)));
   float grove = smoothstep(0.42, 0.6, noise(area / vec2(29.0, 23.0) + vec2(3.0, 8.0))) * (1.0 - smoothstep(0.25, 0.9, cover.r));
   float speck = smoothstep(-0.3, 1.0, leaf - 0.75 + 1.6 * (noise(area / vec2(21.0, 17.0) + vec2(3.0, 8.0)) - 0.5)) * grove * 0.72;
-  return mix(max(gap, speck), 0.58, texture(u_treetops, clamp(area / whole, 0.0, 1.0)).r);
+  float deep = smoothstep(0.1, 0.55, cover.r);
+  return vec2(mix(max(gap, speck), 0.5, texture(u_treetops, clamp(area / whole, 0.0, 1.0)).r), deep);
 }
 `;
 

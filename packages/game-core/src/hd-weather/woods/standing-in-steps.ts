@@ -7,25 +7,32 @@ import { groundEntries } from './ground-entries';
 import { openCells } from './open-cells';
 import { openPixels } from './open-pixels';
 import { risesOf } from './rises-of';
+import { shareFeet } from './share-feet';
+import { shelterOf } from './shelter-of';
 import type { InSteps, Standing } from './woods.type';
 
 interface StandingDraft {
   pixels: AreaPixels | null;
   open: Uint8Array | null;
   ground: Uint8Array | null;
+  rise: Uint8Array | null;
 }
 
 const goOn = (made: StandingDraft, tiles: AreaTiles): void => {
-  if (made.pixels && made.open) made.ground = floodGround(made.pixels, made.open, groundEntries(made.pixels, made.open));
+  if (made.pixels && made.ground) made.rise = shareFeet(risesOf(made.ground, made.pixels.width), made.pixels.width);
+  else if (made.pixels && made.open) made.ground = floodGround(made.pixels, made.open, groundEntries(made.pixels, made.open));
   else if (made.pixels) made.open = openPixels(made.pixels, openCells(tiles));
   else made.pixels = readAreaPixels(tiles);
 };
 
 const standingInSteps = (tiles: AreaTiles, area: number): InSteps<Standing> => {
-  const made: StandingDraft = { pixels: null, open: null, ground: null };
+  const made: StandingDraft = { pixels: null, open: null, ground: null, rise: null };
   return () => {
-    const { pixels, ground } = made;
-    if (pixels && ground) return { width: pixels.width, height: pixels.height, home: areaHome(area), rise: risesOf(ground, pixels.width) };
+    const { pixels, rise } = made;
+    if (pixels && rise) {
+      const { width, height } = pixels;
+      return { width, height, home: areaHome(area), rise, shelter: shelterOf(rise, width, height) };
+    }
     goOn(made, tiles);
     return null;
   };
