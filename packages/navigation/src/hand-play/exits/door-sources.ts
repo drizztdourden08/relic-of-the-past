@@ -3,6 +3,8 @@ import { roomTarget } from '../../crossings/resolve-target';
 import { ROOM_EDGE_ADJ } from '../../simulator/room-doorways';
 import type { SimDoor } from '../../simulation/types/interactable.type';
 import { doorOpener } from '../room/door-opener';
+import type { RoomFacts } from '../room/room.type';
+import { FROM_BEYOND } from '../room/room-tags.constants';
 import { doorFront } from './door-front';
 import { doorFronts } from './door-fronts';
 import { doorKey } from './door-key';
@@ -13,6 +15,7 @@ import type { ExitPass, ExitSource } from './exits.type';
 import { handTarget } from './hand-target';
 import { isDoorShut } from './is-door-shut';
 import { isOuterDoor } from './is-outer-door';
+import { isShelved } from './is-shelved';
 import { wayApproach } from './way-approach';
 
 const labelOf = ({ cellLock, kind, nativeType }: SimDoor, side: string): string => {
@@ -20,10 +23,14 @@ const labelOf = ({ cellLock, kind, nativeType }: SimDoor, side: string): string 
   return `${nativeType === CRACKED_DOOR_TYPE ? 'bombable' : kind} door ${side}`;
 };
 
+const openerOf = (door: SimDoor, room: RoomFacts | null, hasShelf: boolean): string | null =>
+  (hasShelf ? FROM_BEYOND : doorOpener(door, room));
+
 const doorSource = (door: SimDoor, { ground, room, here }: ExitPass): ExitSource => {
   const { side, tile, walk } = doorFront(door);
   const beyond = isOuterDoor(door) ? ROOM_EDGE_ADJ[side](door.roomId) : null;
-  const isShut = isDoorShut(ground.field, door);
+  const hasShelf = isShelved(tile, { ground, room });
+  const isShut = hasShelf || isDoorShut(ground.field, door);
   const target = handTarget(roomTarget(beyond ?? door.roomId).target);
   return {
     id: `${door.cellLock ? 'cell' : 'door'}:${door.index}`,
@@ -39,8 +46,8 @@ const doorSource = (door: SimDoor, { ground, room, here }: ExitPass): ExitSource
     goals: [tile],
     door,
     isShut,
-    opens: isShut ? doorOpener(door, room) : null,
-    approach: () => wayApproach(ground, doorWay(door)),
+    opens: isShut ? openerOf(door, room, hasShelf) : null,
+    approach: () => (hasShelf ? null : wayApproach(ground, doorWay(door, beyond === null))),
   };
 };
 
