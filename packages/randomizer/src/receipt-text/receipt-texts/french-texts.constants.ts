@@ -123,6 +123,12 @@ const FRENCH_TEXTS: TranslatedTexts = {
       bee: { one: 'une abeille en flacon', other: '{count} abeilles en flacon' },
     },
     pronoun: null,
+    free: {
+      ask: ['L\'eau garde un cadeau pour toi. Celui-ci est gratuit.', 'Ce cadeau est gratuit.'],
+      prompt: ['Prendre le cadeau?'],
+      yes: 'Le prendre',
+      award: ['Ce cadeau est à toi.'],
+    },
     itemAsk: [
       'L\'eau garde un cadeau pour toi. Montre d\'abord ceci: {item}. Je te le rends aussitôt.',
       'L\'eau garde un cadeau pour toi. Montre d\'abord ceci: {item}.',

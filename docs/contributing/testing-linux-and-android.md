@@ -12,7 +12,13 @@ pnpm push:linux --build-only       # build the Linux AppImage only
 pnpm emulator:start                # boot the Android emulator
 pnpm push:android                  # build, install, and launch on the emulator
 pnpm push:android --apk <path>     # install a prebuilt APK
+pnpm push:android --list           # list the devices, touch none of them
+pnpm push:android --device <serial>  # use this device
 ```
+
+Without `--device` the Android script uses an emulator and never a real phone, also when
+one is connected. Name the device to install on it. Both scripts answer `--help` and stop
+at an argument they do not know, before they do anything.
 
 ## Test ROMs
 

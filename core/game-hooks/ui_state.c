@@ -137,7 +137,7 @@ int WasmGetGameUIState(void) {
   // ─── Bytes 109-114: Location State ───
   PutU16(b, 109, overworld_screen_index);
   b[111] = player_is_indoors;
-  b[112] = is_in_dark_world;
+  b[112] = savegame_is_darkworld != 0;
   b[113] = (uint8)(overworld_area_index & 0xFF);
   b[114] = link_heart_pieces;
 

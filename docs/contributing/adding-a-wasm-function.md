@@ -44,6 +44,12 @@ const bytes = mod.HEAPU8.subarray(ptr, ptr + N);                       // read t
 Guard on module readiness like the existing helpers, document the buffer layout, and follow the
 [coding standards](coding-standards.md) (exports at end, destructure first line).
 
+**3 · Name it for the check of a race.** Put the new name into the file of its group in
+`packages/run-proof/src/calls/table/`: `read` when it changes nothing in the game's memory, `own`
+when the player's interface calls it and it does. The groups stand in
+[run-proof.md](../architecture/run-proof.md). A call without a group makes every race that uses it
+end as "Not certain".
+
 ## Direction B, from C into JS (event callback)
 
 For notifying the UI of a game event.

@@ -32,6 +32,7 @@ interface CellBox {
 
 interface ScreenShadowData {
   bridges?: CellBox[];
+  doorways?: CellBox[];
   screenId: number;
   isFinished: boolean;
   ground?: number[];
