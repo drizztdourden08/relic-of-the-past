@@ -25,7 +25,6 @@
   "screens.description": "Eine kleine Zeile sagt, wie viele Bildschirme noch vor dir liegen.",
   "news.screens": "{count, plural, one {Noch # Bildschirm} other {Noch # Bildschirme}}",
   "news.not-yet": "Dorthin kommst du noch nicht.",
-  "news.trick": "Dieser Fund braucht einen Trick: {trick}.",
   "news.hidden": "Hier ist etwas versteckt.",
   "news.unknown": "Für diesen Check ist kein Weg bekannt.",
   "news.money": "Dafür brauchst du mehr Rubine.",

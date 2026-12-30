@@ -25,7 +25,6 @@
   "screens.description": "En liten rad säger hur många skärmar som är kvar.",
   "news.screens": "{count, plural, one {# skärm kvar} other {# skärmar kvar}}",
   "news.not-yet": "Du kan inte ta dig dit än.",
-  "news.trick": "Hit behövs ett trick: {trick}.",
   "news.hidden": "Något är dolt här.",
   "news.unknown": "Ingen väg är känd till den här kontrollen.",
   "news.money": "Du behöver fler rupier för att komma dit.",

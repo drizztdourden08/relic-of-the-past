@@ -25,7 +25,6 @@
   "screens.description": "Mała linijka mówi, ile ekranów jest jeszcze przed tobą.",
   "news.screens": "{count, plural, one {Jeszcze # ekran} few {Jeszcze # ekrany} many {Jeszcze # ekranów} other {Jeszcze # ekranu}}",
   "news.not-yet": "Jeszcze nie możesz tam dotrzeć.",
-  "news.trick": "Aby tam dotrzeć, potrzebna jest sztuczka: {trick}.",
   "news.hidden": "Coś jest tu ukryte.",
   "news.unknown": "Nie znamy drogi do tej kontroli.",
   "news.money": "Potrzebujesz więcej rupii, żeby się tam dostać.",

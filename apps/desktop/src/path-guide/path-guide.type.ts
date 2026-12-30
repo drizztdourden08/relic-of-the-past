@@ -7,7 +7,6 @@ import type { AtlasGraph, Possessions, RouteLock } from '@rotp/navigation';
 interface PathAsk {
   target: string;
   isOpen: boolean;
-  trick: string | null;
 }
 
 interface PathSpot {

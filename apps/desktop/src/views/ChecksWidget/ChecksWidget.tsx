@@ -13,7 +13,7 @@ const ChecksWidgetContent = () => {
     panels, setPanels, expandedGroups, toggleGroup,
   } = useTrackerData({ prefKey: 'checks', gathersPlaces: true });
   const [stickyHeader] = useStickyHeader();
-  const path = useTrackerPath(run?.tricks);
+  const path = useTrackerPath();
   const setOpen = useTrackerPresenceStore((s) => s.setOpen);
   useEffect(() => {
     setOpen(true);
