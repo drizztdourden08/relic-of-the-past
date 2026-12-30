@@ -3,7 +3,7 @@ import type { FileStore } from '@drizztdourden08/brock-core';
 import { APP_STATE_FILE } from './race-setup.constants';
 import type { FileAnswer, FileAsk, ReadVerb, SetupJob } from './race-setup.type';
 
-const refuse = async (): Promise<never> => { throw new Error('the check of a race only reads'); };
+const refuse = (): Promise<never> => Promise.reject(new Error('the check of a race only reads'));
 
 const createPageFiles = (port: MessagePort): { files: (profileId: string) => FileStore; take: (answer: FileAnswer) => void } => {
   const waiting = new Map<number, (value: FileAnswer['value']) => void>();
