@@ -2,6 +2,7 @@
 import { readPathCameFrom, readPathField, readPathSave } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
 import type { GameUIState } from '@rotp/game-data';
+import { potsNow } from '@app/game/pots';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { LEAST_CELLS, NO_PALACE } from './path-guide.constants';
 import type { PathOrder } from './path-guide.type';
@@ -25,7 +26,7 @@ const readStand = (core: EmscriptenModule): StandReading | null => {
   const index = map.isIndoors ? map.roomIndex : map.overworldAreaIndex;
   const spot = { floor: here.floor, row: here.row, column: here.col };
   const stand = { isIndoors: map.isIndoors, index, spot };
-  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), has: possessionsNow(save, palace) } };
+  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), has: possessionsNow(save, palace), spots: potsNow.spots() } };
 };
 
 export { readStand };
