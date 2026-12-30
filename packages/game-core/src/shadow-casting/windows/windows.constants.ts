@@ -3,6 +3,15 @@ const SPREAD_PX = 30;
 const SHEET_CHANNELS = 4;
 const CORE_RINGS = [{ reach: 1, share: 0.55 }, { reach: 2, share: 0.6 }] as const;
 const HALO_RINGS = [{ reach: 5, share: 0.6 }, { reach: 13, share: 0.4 }] as const;
+const DOOR_CORE_RINGS = [{ reach: 1, share: 0.5 }, { reach: 3, share: 0.6 }] as const;
+const DOOR_HALO_RINGS = [{ reach: 6, share: 0.5 }, { reach: 14, share: 0.35 }] as const;
+const DOOR_DEEP = { power: 0.4, aside: 0.3, color: [1, 0.55, 0.3] } as const;
+const DOOR_LAMP = { before: 3, height: 10, share: 1.1 } as const;
+const DARK_HOLE = 6;
+const HOLE_CORE = 5;
+const LEAST_HOLE_PX = 100;
+const HOLE_BOX = { x: -12, y: -2, width: 40, height: 46 } as const;
+const WIDE_HOLE_BOX = { x: -24, y: -2, width: 64, height: 58 } as const;
 const WARM = '#ffb257';
 const SKY = '#a8c4ff';
 const HOT = 0.3;
@@ -20,5 +29,6 @@ const COLOR_SHIFTS = [0, 5, 10] as const;
 const HASH = { start: 0x811c9dc5, prime: 0x01000193, range: 0x100000000 } as const;
 
 export {
+  DARK_HOLE, DOOR_CORE_RINGS, DOOR_DEEP, DOOR_HALO_RINGS, DOOR_LAMP, HOLE_BOX, HOLE_CORE, LEAST_HOLE_PX, WIDE_HOLE_BOX,
   CHANNEL_MASK, COLOR_SHIFTS, CORE_RINGS, DAY, FULL_PIXELS, HALO_RINGS, HASH, HEX, HOT, HOUSE, LEAST_SHARE, NIBBLE, NOON, SHEET_CHANNELS, SKY, SPREAD_PX, STEADY, SWITCH_HOURS, WARM,
 };

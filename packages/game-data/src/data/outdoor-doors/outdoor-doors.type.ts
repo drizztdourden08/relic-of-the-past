@@ -1,0 +1,24 @@
+/* @layer shared-game-data @kind types */
+interface DoorKind {
+  id: string;
+  color: `#${string}`;
+  strength: number;
+  reach: number;
+  holes?: [red: number, green: number, blue: number][];
+}
+
+type OutdoorDoorRow = [kind: number, left: number, top: number];
+
+interface OutdoorDoorFile {
+  version: number;
+  kinds: DoorKind[];
+  areas: Record<string, OutdoorDoorRow[] | undefined>;
+}
+
+interface OutdoorDoor {
+  kind: DoorKind;
+  left: number;
+  top: number;
+}
+
+export type { DoorKind, OutdoorDoor, OutdoorDoorFile };

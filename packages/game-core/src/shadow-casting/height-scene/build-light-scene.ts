@@ -11,9 +11,9 @@ import type { LightScene } from './height-scene.type';
 import { packScene } from './pack-scene';
 
 const buildLightScene = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): LightScene => {
-  const { draft, lamps, placed } = drawObjects(project, screen, area);
+  const { draft, lamps, spots } = drawObjects(project, screen, area);
   cleanEdges(draft, area, screenGround(project, screen));
-  return { ...packScene(draft, groundBase(area, screen, project), lamps), land: areaColors(area, area.palette), windows: sceneWindows(placed, area) };
+  return { ...packScene(draft, groundBase(area, screen, project), lamps), land: areaColors(area, area.palette), windows: sceneWindows(spots) };
 };
 
 export { buildLightScene };
