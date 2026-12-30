@@ -18,7 +18,7 @@ vec3 toneAt(int tone) { return texelFetch(u_tones, ivec2(tone & 255, tone >> 8),
 
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
-  vec3 color = texelFetch(u_picture, frame, 0).rgb;
+  vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
   o_color = vec4(color, 1.0);
   bool isHere = at == inside(at) && texelFetch(u_mask, frame, 0).r <= 2u;
   vec4 baked = isHere ? texelFetch(u_baked, at, 0) : vec4(0.0);
