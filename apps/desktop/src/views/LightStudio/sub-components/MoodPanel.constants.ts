@@ -7,7 +7,7 @@ const COLOR_SLIDERS: readonly { key: Exclude<keyof ShadowMood['colors'], 'shade'
   { key: 'shadeStrength', max: 1.5 }, { key: 'saturation', max: 2 }, { key: 'contrast', max: 2 }, { key: 'exposure', max: 2 }, { key: 'vignette', max: 1 },
 ];
 const AIR_SLIDERS: readonly { key: keyof ShadowMood['air']; max: number }[] = [
-  { key: 'rim', max: 2 }, { key: 'clouds', max: 1 }, { key: 'shafts', max: 1 }, { key: 'dust', max: 2 },
+  { key: 'clouds', max: 1 }, { key: 'shafts', max: 1 }, { key: 'dust', max: 2 },
   { key: 'bloom', max: 1.5 }, { key: 'depth', max: 1 }, { key: 'sparkle', max: 3 },
 ];
 

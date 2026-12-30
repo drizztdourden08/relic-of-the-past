@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { valueAt } from '../atlas';
 import type { AtlasGraph } from '../atlas';
 import { openTable } from './open-table';
 import type { FoundPath, RouteQuery } from './route.type';
@@ -9,7 +10,8 @@ const findPath = (graph: AtlasGraph, { from, targets, has }: RouteQuery): FoundP
   const { reach, next, traceBack } = searchTrail(graph.count);
   const moves = searchMoves({ graph, open: openTable(graph, has), has, reach });
   const goal = new Set(targets);
-  reach(from, 0, -1, 0);
+  const isInDark = graph.places[valueAt(graph.place, from)]?.isDarkWorld === true;
+  reach(isInDark && has.asLink === true ? from + graph.count : from, 0, -1, 0);
   for (let step = next(); step; step = next()) {
     if (goal.has(step.node)) return traceBack(step);
     for (const move of moves) move(step);

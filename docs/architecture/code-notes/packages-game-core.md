@@ -928,9 +928,25 @@ A scroll to an area without light keeps the old one in the picture, so its light
 
 Builds the height scene of a room without any hand work. A tile is judged by its picture (`attributes_for_tile`), never by the collision of its place: the game sets some places apart from their picture, such as a wall that can be bombed or a floor that is not there, and a light that followed the collision would point them out. `groundKinds` makes this a rule: two places with the same picture get the same kind of ground, whatever their tile numbers say. Ground that shows only black, such as a pit or a floor that is still hidden, has no height of its own. Two floors that touch without a wall between them get one height, unless the border is as narrow as a stair, so the light draws no edge where the picture has none. The tile of the upper floor counts where it has a pixel, else the one of the lower floor, which lies 18 px deeper. Walls rise over three tiles from the floor to the roof, and the roof takes no light. A small solid group in the room is a thing, 11 px high.
 
-`FLAMES` lists the tile numbers of a burning torch, a brazier and the two wall lamps. They are the same in every tile set, because they lie in the animated part of the characters. An unlit torch has other numbers, so lighting it or letting it burn down changes the tiles, and the scene is built again with the known heights. A room without a flame and without the lamp's cone is not built and not drawn.
+`FLAMES` lists the tile numbers of a burning torch, a brazier and the two wall lamps. They are the same in every tile set, because they lie in the animated part of the characters. An unlit torch has other numbers, so lighting it or letting it burn down changes the tiles, and the scene is built again with the known heights.
 
-In a room with the lamp's cone the picture is never brighter than the game's own: the warm tint only takes blue and green away.
+A room the game darkens is lit from the colors before the darkening (`light_scene_plain.c` in the core): `u_plain` holds them, and only our light brings them out. What the game itself hides, such as a floor that is not there yet, is black in those colors too.
+
+## packages/game-core/src/shadow-casting/moving-lights/
+
+A light source finds its lights in every picture; `LIGHT_SOURCES` lists the sources. `createLightMixer` gives each light its kind, its flicker and a fade of 200 ms, and keeps the 12 strongest near the picture.
+
+## packages/game-core/src/shadow-casting/doors/
+
+The places where another part of the app adds to the light: a new ground picture before it, the share of the sky, a glow over a sprite, and rain or mist after it. Each list holds makers, and an empty list costs nothing.
+
+## packages/game-core/src/shadow-casting/day-cycle/
+
+`moodAtHour` mixes the two moods around an hour and puts the sun or the moon in its place. Angles move in steps of half a degree, because every new angle bakes the shadows of the area again. The strength goes to zero at the horizon, so the change from sun to moon is not seen.
+
+## packages/game-core/src/shadow-casting/renderer/live-lights.ts
+
+Every light is one share of the sum, and its shadow takes only that share away. A fixed lamp is baked with the area, so its shadow is a negative share in the live layer. Up to 8 lights cast at once, each in its own channel, and up to 3 for one body. A light that enters or leaves this choice fades over 180 ms.
 
 ## packages/game-core/src/simulation/types/room-section.type.ts
 

@@ -18,6 +18,7 @@ interface Possessions {
   movesOrnament?: boolean;
   tricks?: ReadonlySet<string>;
   deeds?: boolean;
+  asLink?: boolean;
 }
 
 interface RouteSpot {

@@ -23,7 +23,7 @@ export type { EntranceDoor, EntranceId, SeedEntrances } from '../../world/entran
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';
 export type { BuiltInPreset } from '../../world/option-presets';
-export { trickNamesLine, tricksOf } from '../../world/tricks';
+export { trickNamesLine, tricksOf, tricksThatWork } from '../../world/tricks';
 export type { LogicTrickId } from '../../world/tricks';
 export { SETTING_BLOCKS, SETTING_BLOCK_KEYS } from '../../world/setting-blocks';
 export { SHARED_PLACE, balancedShares, fieldValueIs, isSameSetting, settingKeysOf, settingOfPlace, settingOfPreset, settingOfValues, valuesOfSetting } from '../../world/setting-pattern';

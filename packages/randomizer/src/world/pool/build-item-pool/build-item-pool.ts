@@ -47,7 +47,7 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   const modes = progressiveModesOf(world);
   const retro = world.options.retroBow;
   const plans = capacityPlansOf(capacity, capacityProgressive);
-  const meter = meterPoolItemsOf(plans.meter.items, isMeterLocked(lockedScope));
+  const meter = meterPoolItemsOf(plans.meter.items, isMeterLocked(lockedScope), plans.meter.ladder[0] === 0);
   const pool = baselinePoolOf(pickBottle, meter.magicRow);
   const upgrades = [...capacityPoolItems(plans, lockedCapacityLocations), ...meter.overflow];
   pool.push(...upgrades);

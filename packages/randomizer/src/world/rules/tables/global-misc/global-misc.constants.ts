@@ -97,7 +97,6 @@ const GLOBAL_MISC_RULES: readonly RuleEntry[] = [
     rule: anyOf(hasItem(ITEM.hookshot), hasItem(ITEM.pegasusBoots)),
   },
   { kind: 'location', target: 'check-096', mode: 'set', rule: hasItem(ITEM.hookshot) },
-  { kind: 'event', target: STORY_EVENT.weathervaneOpened, mode: 'set', rule: hasItem(ITEM.flute) },
 ];
 
 export { GLOBAL_MISC_RULES };

@@ -1,11 +1,13 @@
 /* @layer renderer-lib @kind logic */
 import type { CheckId } from '@rotp/game-data';
 import { getEventStatus, possessionsOfSave } from '@rotp/navigation';
-import { isSeedArmed } from '@rotp/randomizer';
+import { isSeedArmed, tricksThatWork } from '@rotp/randomizer';
+import { getSessionState } from '@app/game/randomizer-client/session-store/get-session-state';
 import { getCompletedChecks, getCurrentInventory } from '@app/game/tracker';
 import { activeTricks } from '@app/randomizer/options/active-tricks';
 import { LAMP } from './path-guide.constants';
 import type { PathOrder } from './path-guide.type';
+import type { PathHouse } from './read-stand.type';
 
 const doneNow = (): Set<CheckId> => {
   const done = new Set(getCompletedChecks());
@@ -15,15 +17,17 @@ const doneNow = (): Set<CheckId> => {
   return done;
 };
 
-const possessionsNow = (save: Uint8Array, palace: number | null): PathOrder['has'] => {
+const possessionsNow = (save: Uint8Array, { palace, asLink }: PathHouse): PathOrder['has'] => {
   const items = new Set(getCurrentInventory());
   const isSeed = isSeedArmed();
+  const seed = getSessionState().placement ?? {};
   return {
     items,
     done: doneNow(),
     sees: items.has(LAMP),
     movesOrnament: isSeed,
-    tricks: new Set(isSeed ? activeTricks() : []),
+    tricks: new Set(isSeed ? tricksThatWork(activeTricks(), seed) : []),
+    asLink,
     ...possessionsOfSave(save, palace),
   };
 };
