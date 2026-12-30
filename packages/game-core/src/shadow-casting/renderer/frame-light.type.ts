@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind types */
+import type { GlowEffect } from '../../entity-light-types';
+
 interface FrameLight {
   id: string;
   x: number;
@@ -10,9 +12,8 @@ interface FrameLight {
   lean: number;
   castsShadows: boolean;
   carrier: number;
+  isItself: boolean;
 }
-
-type GlowEffect = 'soft' | 'gem' | 'fire' | 'frost' | 'spark';
 
 interface SpriteGlow {
   id: string;

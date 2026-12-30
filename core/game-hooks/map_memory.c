@@ -161,7 +161,7 @@ void MapMemory_FrameEnd(void) {
   }
   if (main_module_index != MODULE_DUNGEON) return;
   for (int i = 0; i < countof(kMapSeen); i++)
-    if (kMapSeen[i].room == dungeon_room_index && !HasBit(map_seen, i) && ShownNow(kMapSeen[i].kind)) SetBit(map_seen, i);
+    if (kMapSeen[i].room == GameHook_RoomInPlay() && !HasBit(map_seen, i) && ShownNow(kMapSeen[i].kind)) SetBit(map_seen, i);
 }
 
 // ─── The snapshot the host reads ───
@@ -182,7 +182,7 @@ static uint16 QuarterUnderPlayer(void) {
 // The word of a room as the game would save it now. The room the player is in holds its open doors and
 // chests in work RAM until he leaves it.
 static uint16 RoomWordNow(int room) {
-  if (player_is_indoors && room == dungeon_room_index && main_module_index == MODULE_DUNGEON)
+  if (player_is_indoors && room == GameHook_RoomInPlay() && main_module_index == MODULE_DUNGEON)
     return (uint16)((dung_savegame_state_bits >> 4) | (dung_door_opened & 0xf000) | dung_quadrants_visited | QuarterUnderPlayer());
   return *SaveDungInfoFor(room);
 }

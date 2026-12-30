@@ -14,6 +14,7 @@ interface AtlasPlace extends Pick<AtlasPlaceRecord, 'origin' | 'span'> {
 interface AtlasPassage {
   kind: AtlasWayKind | 'jump' | 'mirror' | 'flute';
   way: AtlasWay | null;
+  landing?: number;
 }
 
 interface AtlasGraph {

@@ -956,6 +956,7 @@
     {"kind":"warp","from":3151,"walk":3,"to":"room:125","land":3218,"cost":21},
     {"kind":"warp","from":2776,"walk":1,"to":"room:125","land":2904,"cost":22},
     {"kind":"warp","from":2697,"walk":2,"to":"room:125","land":2694,"cost":22},
+    {"kind":"warp","from":3096,"walk":0,"to":"room:125","land":2968,"cost":22},
     {"kind":"hookshot","from":2840,"walk":1,"to":"room:155","land":3288,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2839,"walk":1,"to":"room:155","land":3287,"cost":14,"needs":["hookshot"]}
    ]
