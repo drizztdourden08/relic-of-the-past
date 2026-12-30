@@ -1,6 +1,7 @@
 /* @layer shared-types @kind barrel */
 export type {
-  HudAction, HudBarSpec, HudControllerSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec,
+  HudAction, HudBarSpec, HudControllerSpec, HudFocus, HudFocusNeighbours, HudHeroPiece, HudHeroPose, HudHeroPoseRule, HudHeroSpec,
+  HudLinkSpec,
   HudList, HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,
 } from './hud-interact';
 export type {

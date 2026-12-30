@@ -3,7 +3,7 @@ import { getItem, spriteFilename } from '@rotp/game-data';
 import type { ModernSlot } from '@rotp/game-data';
 import type { HudControllerKind } from '@rotp/hud';
 import type { MenuGame } from '@app/hud/menu-data';
-import { freeTriggers, secondStick } from '@app/input/menu-presses';
+import { freeTriggers, lacksStickPress, secondStick } from '@app/input/menu-presses';
 import { INITIAL_GAME_UI_STATE } from '@app/stores/game-ui-store/game-ui-store.constants';
 import { DUNGEON_RECORDS } from '@app/views/EnhancedPauseView/EnhancedPauseView.constants';
 import type { EditorPreview } from '../preview';
@@ -17,9 +17,11 @@ import {
 const dungeonItemsOf = (owned: boolean): MenuGame['dungeonItems'] =>
   DUNGEON_RECORDS.map((id) => ({ sprite: spriteFilename(getItem(id).spriteId) ?? '', owned }));
 
-const freeOn = (kind: HudControllerKind, slots: readonly ModernSlot[]): MenuGame['freeTriggers'] => {
+const pressesOn = (kind: HudControllerKind, slots: readonly ModernSlot[]): Pick<MenuGame, 'freeTriggers' | 'holdsForSecond'> => {
   const core = padCore(kind, null);
-  return core ? freeTriggers({ bindings: { core, slots: [...slots] }, scheme: { assignments: {} }, others: [] }, kind) : [];
+  if (!core) return { freeTriggers: [], holdsForSecond: false };
+  const use = { bindings: { core, slots: [...slots] }, scheme: { assignments: {} }, others: [] };
+  return { freeTriggers: freeTriggers(use, kind), holdsForSecond: lacksStickPress(use, kind) };
 };
 
 const sampleMenuGame = (
@@ -44,7 +46,7 @@ const sampleMenuGame = (
     assignments: sampleSlotAssignments(slots, isEmptyHanded),
     slots,
     sideSlots: slots.filter(({ position }) => position && SIDE_POSITIONS.includes(position)).map(({ index }) => index),
-    freeTriggers: freeOn(kind, slots),
+    ...pressesOn(kind, slots),
     secondStick: secondStick(kind),
     dungeonItems: dungeonItemsOf(!isEmptyHanded),
     prizesShuffled: false,

@@ -4,7 +4,7 @@ import type { HudWords } from './hud-words.type';
 
 type HudMenuPress =
   | 'confirm' | 'cancel' | 'pause' | 'map' | 'slot-any' | 'up' | 'down' | 'left' | 'right'
-  | 'face-top' | 'face-left' | 'shoulder-left' | 'shoulder-right' | 'trigger-left' | 'trigger-right'
+  | 'face-top' | 'face-left' | 'shoulder-left' | 'shoulder-right' | 'trigger-left' | 'trigger-right' | 'stick-right'
   | 'look-up' | 'look-down' | 'look-left' | 'look-right';
 
 type HudAction =
@@ -27,6 +27,7 @@ type HudAction =
   | { do: 'step-panel'; by: 1 | -1 }
   | { do: 'choose' }
   | { do: 'turn'; by: 1 | -1 }
+  | { do: 'show-map' }
   | { do: 'step-floor'; by: 1 | -1 }
   | { do: 'show-floor' }
   | { do: 'step-zoom'; by: 1 | -1 }

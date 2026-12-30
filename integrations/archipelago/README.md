@@ -65,6 +65,8 @@ block is too big for that message, about 120 to 190 KB, so `pre_rolled` may also
 `{ "packed": "<base64 of the gzipped JSON>" }`, about 20 KB (`packedPreRolledOf`). The packed block also
 holds `seed` and `accessibility`, and `packed.py` puts all of it in place before anything reads it. Beside
 a packed block the file need not name any option. One it does name must be the default or fit the block.
+The app also sends its player file to a lobby this way (`lobbyYamlOf`), with every option still listed: a
+lobby takes 256 KB per file, and the plain one is larger.
 Unpacking stops at 1 MB, and a block that is cut, broken or larger is refused with the reason. The file
 the app saves stays unpacked, and both forms are read.
 

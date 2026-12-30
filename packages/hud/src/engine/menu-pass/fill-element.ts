@@ -26,7 +26,10 @@ const fillElement = (element: HudElementSpec, state: MenuState): HudElementSpec 
     const file = pass.texts[element.file.name];
     return file ? { ...element, file } : { type: 'spacer' };
   }
-  if (element.type === 'link') return { ...element, from: addressed(element.from, pass), to: addressed(element.to, pass) };
+  if (element.type === 'link') {
+    const { from, to, hero } = element;
+    return { ...element, from: addressed(from, pass), to: addressed(to, pass), ...(hero ? { hero: addressed(hero, pass) } : {}) };
+  }
   return element.type === 'glyph' ? fillGlyph(element, state) : element;
 };
 
