@@ -78,6 +78,7 @@ const ONE_SIDED = 'one-sided';
 const WALL_BREAKERS: Readonly<Record<string, readonly ItemId[]>> = {
   bombable: [ITEM.bombs],
   breakable: [ITEM.bombs, ITEM.boots],
+  blasted: [],
 };
 
 const NEED_COST: Readonly<Record<string, number>> = {

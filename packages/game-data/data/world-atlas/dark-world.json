@@ -2723,7 +2723,8 @@
     {"kind":"entrance","from":7651,"walk":0,"to":"room:213","land":3855,"cost":12,"entrance":24},
     {"kind":"trick","from":4942,"walk":1,"to":"overworld:69","land":6230,"cost":20,"needs":["trick:turtle-clip","boots"]},
     {"kind":"trick","from":10464,"walk":0,"to":"overworld:69","land":7780,"cost":20,"needs":["trick:turtle-clip","boots"]},
-    {"kind":"trick","from":14313,"walk":0,"to":"overworld:86","land":2140,"cost":20,"needs":["trick:dmd","boots"]}
+    {"kind":"trick","from":14313,"walk":0,"to":"overworld:86","land":2140,"cost":20,"needs":["trick:dmd","boots"]},
+    {"kind":"trick","from":14055,"walk":2,"to":"room:44","land":3727,"cost":20,"needs":["trick:edge-door","boots"]}
    ]
   },
   "overworld:66": {
