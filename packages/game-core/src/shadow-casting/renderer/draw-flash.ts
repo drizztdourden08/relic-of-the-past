@@ -10,7 +10,7 @@ import { skyLight } from './sky-light';
 const drawFlash = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { direction, elevation }: FrameFlash): void => {
   const light = skyLight({ direction, elevation, softness: FLASH_SOFTNESS });
   for (const { slot } of shown) bakeSky(renderer, slot, light, 'flash');
-  drawCasts(renderer, frame, shown, { light: { flat: light.flat, share: 1, lamp: null }, into: 'flashCasts' });
+  drawCasts(renderer, frame, shown, { light: { flat: light.flat, share: 1, lamp: null }, isFlash: true });
 };
 
 export { drawFlash };

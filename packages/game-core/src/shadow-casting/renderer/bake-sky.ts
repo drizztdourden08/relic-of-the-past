@@ -29,6 +29,12 @@ const bakeSky = ({ gl, passes, quality }: Renderer, slot: SceneSlot, sun: SunLig
     target: layers.shade, box,
     textures: { u_plan: textures.plan }, vectors: { u_size: [width, height], u_sun: sun.flat },
   });
+  if (!scene.tint) return;
+  layers.tint = fitLayer(gl, layers.tint, width / 2, height / 2);
+  passes.tint.run({
+    target: layers.tint, box,
+    textures: { u_plan: textures.plan, u_tint: textures.tint }, vectors: { u_size: [width, height], u_sun: sun.flat },
+  });
 };
 
 export { bakeSky };

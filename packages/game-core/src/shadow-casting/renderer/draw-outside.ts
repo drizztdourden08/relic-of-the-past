@@ -25,7 +25,7 @@ const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   }
   const hasSky = drawSky(renderer, inputs);
   const flash = renderer.doors.sky.map((pass) => pass.flash?.(inputs) ?? null).find((found) => found !== null) ?? null;
-  drawCasts(renderer, frame, shown, { light: { flat: sun.flat, share: 1, lamp: null }, into: 'casts' });
+  drawCasts(renderer, frame, shown, { light: { flat: sun.flat, share: 1, lamp: null }, isFlash: false });
   if (flash) drawFlash(renderer, frame, shown, flash);
   drawLive(renderer, frame, shown);
   drawPicture(renderer, frame, shown, { sun, mood, hasGround, hasSky, flash });

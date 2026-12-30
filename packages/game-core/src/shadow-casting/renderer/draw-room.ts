@@ -21,7 +21,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   if (plain) uploadPlain(renderer, plain);
   bakeLamps(renderer, part.slot);
   bakeSky(renderer, part.slot, ROOM_SKY, 'light');
-  drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, into: 'casts' });
+  drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });
   drawLive(renderer, frame, [part]);
   const { slot, scene, place } = part;
   const { lamps, light } = slot.layers;

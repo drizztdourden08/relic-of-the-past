@@ -6,7 +6,7 @@ const CAST_SCALE: Readonly<Record<ShadowQuality, number>> = { high: 3, low: 1 };
 const DUST_COUNT = 34;
 const SLOT_COUNT = 2;
 const NO_LAYERS: FrameLayers = {
-  casts: null, flashCasts: null, shades: null, moreShades: null, live: null, paint: null, relief: null, sky: null, lit: null,
+  casts: null, shades: null, moreShades: null, live: null, paint: null, relief: null, sky: null, lit: null,
   small: null, softAcross: null, soft: null, glowAcross: null, glow: null,
 };
 const LAMP_LIMIT = 40;
