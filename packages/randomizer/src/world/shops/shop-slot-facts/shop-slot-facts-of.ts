@@ -26,7 +26,6 @@ const shopSlotFactsOf = (check: CheckRecord): ShopSlotFacts => {
     price,
     subtype: gameId.shopSeam.subtype,
     roomId: gameId.shopSeam.roomId,
-    entrance: gameId.shopSeam.entrance,
     owArea: gameId.shopSeam.owArea,
     canonicalIndex: shop.slot,
   };

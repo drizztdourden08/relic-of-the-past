@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { wetFloats } from '../../hd-weather/door-passes';
+import { wetInputs } from '../../hd-weather/door-passes';
 import type { Layer } from '../gl-passes';
 import { castList } from './cast-list';
 import { castLights } from './cast-lights';
@@ -24,11 +24,12 @@ const layerTextures = ({ picture, mask, layers: { casts, tints, live, paint, rel
 
 const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, { sun, mood, hasGround, hasSky, flash }: PictureLight) => {
   const { slot, scene, place, isGone } = part, { view, time, strength } = frame;
-  const { colors, air } = mood;
+  const { colors, air } = mood, wet = wetInputs(time);
   return {
     textures: layerTextures(renderer, slot),
-    floats: { u_time: time / 1000, u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, ...wetFloats(time) },
+    floats: { u_time: time / 1000, u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, ...wet.floats },
     vectors: {
+      ...wet.vectors,
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
       u_drawn: drawnOf(frame),
@@ -37,7 +38,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, 
       u_grade: [colors.saturation, colors.contrast, colors.exposure, colors.vignette],
       u_air: [air.shafts, air.clouds, air.depth, frame.goesOn ? 1 : 0], u_more: [mood.lamps, air.sparkle, air.bloom, air.dust],
     },
-    lists: { u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
+    lists: { ...wet.lists, u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
   };
 };
 

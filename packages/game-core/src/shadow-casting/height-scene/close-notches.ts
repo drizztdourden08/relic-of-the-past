@@ -1,18 +1,24 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaPixels } from '../area-tiles';
 import { isCliffAttribute } from '../area-tiles';
-import { WIDEST_NOTCH } from './height-scene.constants';
+import { CAVE_NOTCH } from './height-scene.constants';
 import type { LevelCell } from './height-scene.type';
 
+const { width, height } = CAVE_NOTCH;
+
+const caveNotches = (levels: readonly LevelCell[], cols: number): number[][] => {
+  const isRow = (from: number, isIn: (cell: LevelCell | undefined) => boolean): boolean => isIn(levels[from]) && isIn(levels[from + width - 1]);
+  const isRock = (cell: LevelCell | undefined): boolean => cell === 'cliff', isGround = (cell: LevelCell | undefined): boolean => typeof cell === 'number';
+  const isGap = (from: number): boolean => isRock(levels[from - 1]) && isRock(levels[from + width]) && isRow(from, isGround);
+  const rowsFrom = (from: number): number[] => Array.from({ length: height }, (_, row) => from + row * cols);
+  const isNotch = (from: number): boolean => isRow(from - cols, isRock) && rowsFrom(from).every(isGap) && !isGap(from + height * cols);
+  const inside = [...levels.keys()].filter((from) => from >= cols && from % cols > 0 && (from % cols) + width < cols);
+  return inside.filter(isNotch).map(rowsFrom);
+};
+
 const closeNotches = ({ cols, attributes }: AreaPixels, levels: readonly LevelCell[]): LevelCell[] => {
-  const out = [...levels];
-  const isRock = (cell: number): boolean => typeof out[cell] === 'number' && isCliffAttribute(attributes[cell] ?? 0) && out[cell - cols] === 'cliff';
-  for (let from = cols; from < out.length; from += 1) {
-    if (from % cols === 0 || out[from - 1] !== 'cliff' || !isRock(from)) continue;
-    let to = from;
-    while ((to + 1) % cols !== 0 && isRock(to + 1)) to += 1;
-    if (to - from < WIDEST_NOTCH && out[to + 1] === 'cliff') out.fill('cliff', from, to + 1);
-  }
+  const out = [...levels], isRockNow = (cell: number): boolean => isCliffAttribute(attributes[cell] ?? 0);
+  for (const row of caveNotches(levels, cols).flat()) if (isRockNow(row) && isRockNow(row + width - 1)) out.fill('cliff', row, row + width);
   return out;
 };
 

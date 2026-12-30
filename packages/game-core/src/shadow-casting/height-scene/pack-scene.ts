@@ -20,15 +20,20 @@ const packSurface = (draft: SceneDraft, base: GroundBase): Float32Array => {
   return surface;
 };
 
+const hangLevel = (draft: SceneDraft, cell: number, level: number): number => {
+  const above = valueAt(draft.hangAbove, cell);
+  return Number.isNaN(above) ? level : above;
+};
+
 const packPlan = (draft: SceneDraft, { plan: ground, heights }: GroundBase): Float32Array => {
   const cells = draft.width * draft.height;
   const plan = new Float32Array(cells * PLAN_CHANNELS);
   for (let cell = 0; cell < cells; cell += 1) {
     const level = valueAt(ground, cell), top = valueAt(draft.hangTo, cell), at = cell * PLAN_CHANNELS;
-    const object = valueAt(draft.plan, cell);
+    const object = valueAt(draft.plan, cell), hung = hangLevel(draft, cell, level);
     plan[at] = object > 0 ? Math.max(level, valueAt(heights, cell) + object) : level;
-    plan[at + 1] = level + (top > 0 ? valueAt(draft.hangFrom, cell) : NO_CROWN);
-    plan[at + 2] = level + (top > 0 ? top : NO_CROWN);
+    plan[at + 1] = hung + (top > 0 ? valueAt(draft.hangFrom, cell) : NO_CROWN);
+    plan[at + 2] = hung + (top > 0 ? top : NO_CROWN);
     plan[at + 3] = valueAt(top > 0 ? draft.hangLeaves : draft.planLeaves, cell) / FULL_MARK;
   }
   return plan;
