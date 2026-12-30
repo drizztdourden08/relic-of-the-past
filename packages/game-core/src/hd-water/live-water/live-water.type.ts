@@ -49,8 +49,13 @@ interface LiveWater {
 }
 
 type HeightStep = () => Uint8Array | null;
-type RowHeight = (y: number) => number;
 type Shore = 'bank' | 'cliff' | 'post';
+
+interface LandColumn {
+  ownAt: (y: number) => number;
+  isWet: (y: number) => boolean;
+  isThing: (y: number) => boolean;
+}
 
 interface PlaceTiles {
   words: Uint16Array;
@@ -72,4 +77,4 @@ interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
   nextHeights: HeightStep | null;
 }
 
-export type { CoreColors, HeightStep, KnownPlace, LiveWater, PlaceNow, PlaceTiles, RowHeight, Shore, WaterLook, WaterScene };
+export type { CoreColors, HeightStep, KnownPlace, LandColumn, LiveWater, PlaceNow, PlaceTiles, Shore, WaterLook, WaterScene };
