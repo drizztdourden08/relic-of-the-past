@@ -5,6 +5,7 @@ import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { destroyFBO } from '../../webgl/gl-helpers';
 import { ATLAS_SIDE, ENTRY_COUNT, TILES_ACROSS } from '../water-ground';
 import type { WaterGround } from '../water-ground';
+import { JOIN_ROUNDS } from './water-field.constants';
 import { numberTexture } from './number-texture';
 import { shareTexture } from './share-texture';
 import type { FieldPasses, WaterField } from './water-field.type';
@@ -24,6 +25,10 @@ const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: Wate
     pass.run({ target, box, textures: { u_from: half.texture }, vectors: { u_step: [0, 1] } });
   };
   passes.classes.run({ target: classes, box, textures: { u_words: words, u_atlas: atlas, u_kinds: kinds, u_natures: natures } });
+  for (let round = 0; round < JOIN_ROUNDS; round += 1) {
+    const [from, to] = round % 2 === 0 ? [classes, half] : [half, classes];
+    passes.join.run({ target: to, box, textures: { u_from: from.texture } });
+  }
   twice(passes.distance, distance);
   twice(passes.spread, spread);
   passes.field.run({ target: field, box, textures: { u_classes: classes.texture, u_distance: distance.texture, u_spread: spread.texture } });

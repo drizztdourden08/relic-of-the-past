@@ -31,7 +31,7 @@ const drawSurface = (water: WaterGl, { scene, pass, target, picture, mask, isScr
         u_view: [scene.left - home[0] + shift[0], scene.top - home[1] + shift[1]], u_home: home, u_flow: ground.flow,
         u_frame: [width, height], u_size: [field.width, field.height],
       },
-      lists: { u_tones: waterTones(palette, ground.kinds.tones) },
+      lists: { u_tones: waterTones(palette, ground.kinds.tones), u_feet: scene.feet },
     });
   }
 };

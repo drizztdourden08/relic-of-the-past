@@ -9,29 +9,8 @@ vec3 artAt(vec2 frame) {
 }
 
 vec4 reliefAt(vec2 area) {
-  float open = texture(u_open, area / u_size).r;
-  vec2 at = area + u_home - u_flow * u_time;
-  float high = swell(at, open);
-  vec2 slope = vec2(swell(at + vec2(2.0, 0.0), open), swell(at + vec2(0.0, 2.0), open)) - high;
-  return vec4(clamp(0.5 - slope * 1.6, 0.0, 1.0), 0.55, 1.0);
-}
-
-vec3 colorOf(uint entry) { return texelFetch(u_palette, ivec2(int(entry), 0), 0).rgb * u_bright; }
-
-uint waterAt(ivec2 cell, vec3 plain) {
-  uvec2 entry = texelFetch(u_entries, cell, 0).rg;
-  uint layer = texelFetch(u_mask, cell, 0).r;
-  if (layer < 1u || layer > (u_room > 0.5 ? 3u : 2u)) return 0u;
-  if (u_veil < 0.5 || layer == 3u) return entry.r;
-  bool isMixed = distance(plain, colorOf(entry.r)) > 0.03;
-  return isMixed ? entry.g : 0u;
-}
-
-float shareOf(ivec2 cell, vec3 plain) {
-  uint layer = texelFetch(u_mask, cell, 0).r, entry = texelFetch(u_entries, cell, 0).r;
-  if (layer == 3u) return 1.0;
-  if (u_veil > 0.0) return u_mixed;
-  return distance(plain, colorOf(entry)) > 0.03 ? u_mixed : 1.0;
+  Swell wave = swellOf(area + u_home - u_flow * u_time, texture(u_open, area / u_size).r);
+  return vec4(clamp(0.5 - wave.slope * 1.6, 0.0, 1.0), 0.55, 1.0);
 }
 
 void leave() {
@@ -39,23 +18,41 @@ void leave() {
   o_color = vec4(artAt(v_at), 1.0);
 }
 
+void soak(vec2 area, uint layer) {
+  float away = -shoreOf(texture(u_field, area / u_size));
+  float reach = 2.2 + 0.9 * sin(u_time * 0.9 + noise((area + u_home) / 26.0) * 9.0);
+  if (IS_RELIEF || layer != 1u || u_veil > 0.5 || away <= 0.0 || away > reach) { leave(); return; }
+  o_color = vec4(artAt(v_at) * mix(vec3(0.70, 0.78, 0.86), vec3(1.0), inSteps(away / reach, 0.0)), 1.0);
+}
+
 void main() {
   ivec2 cell = ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0));
   vec3 plain = texture(u_picture, (vec2(cell) + 0.5) / u_frame).rgb;
-  uint entry = waterAt(cell, plain);
-  uint kind = entry == 0u ? 0u : texelFetch(u_kinds, ivec2(int(entry), 0), 0).r;
+  uvec2 mask = texelFetch(u_mask, cell, 0).rg;
   vec2 area = v_at + u_view;
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
-  bool isInside = all(greaterThanEqual(area, vec2(0.0))) && all(lessThan(area, u_size));
-  if (kind == 0u || !isInside) { leave(); return; }
-  if (u_room > 0.5 && texelFetch(u_field, ivec2(area), 0).r == 0.0) { leave(); return; }
+  if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
+  bool isWet = texelFetch(u_field, ivec2(area), 0).r > 0.5;
+  float splash = isWet && mask.r == 6u ? splashAt(cell, mask.g) : 0.0;
+  uint entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
+  if (kind == 0u && splash == 0.0) {
+    if (mask.r == 1u || mask.r == 2u) soak(area, mask.r);
+    else leave();
+    return;
+  }
   area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
   vec4 field = texture(u_field, area / u_size);
   float fall = smoothstep(0.35, 0.65, field.a);
   if (IS_RELIEF) { o_color = mix(reliefAt(area), vec4(0.5, 0.5, 0.15, 1.0), fall); return; }
-  vec3 color = fall < 0.5 ? openWater(area, v_at, field) : fallingWater(area);
+  vec3 color = fallingWater(area);
+  if (fall < 0.5) color = edged(ringed(mirrored(openWater(area, v_at, field), area, v_at, area + u_home), v_at), area, field);
   color = spray(color, area, fall);
-  vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(cell, plain);
+  if (splash > 0.0) {
+    vec3 lit = mix(mix(color, tone(3), min(splash, 1.0)), vec3(1.0), max(splash - 1.0, 0.0));
+    o_color = vec4(lit * u_bright, 1.0);
+    return;
+  }
+  vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(mask.r, entry, plain);
   o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength), 1.0);
 }
 `;

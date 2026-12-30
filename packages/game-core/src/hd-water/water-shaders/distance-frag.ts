@@ -7,17 +7,19 @@ uniform sampler2D u_from;
 uniform vec2 u_step;
 const int REACH = 24;
 const float FAR = 24.0;
-float across(ivec2 at) {
-  float side = texelFetch(u_from, clamp(at, ivec2(0), textureSize(u_from, 0) - 1), 0).r;
-  return u_step.x > 0.5 ? (side > 0.5 ? FAR : 0.0) : side * FAR;
+vec2 across(ivec2 at) {
+  vec2 there = texelFetch(u_from, clamp(at, ivec2(0), textureSize(u_from, 0) - 1), 0).rg;
+  if (u_step.x < 0.5) return there * FAR;
+  return there.r > 0.9 ? vec2(FAR, 0.0) : vec2(0.0, FAR);
 }
 void main() {
   ivec2 at = ivec2(v_at), way = ivec2(u_step);
-  float nearest = FAR;
+  vec2 nearest = vec2(FAR);
   for (int away = -REACH; away <= REACH; away += 1) {
-    nearest = min(nearest, length(vec2(float(away), across(at + way * away))));
+    vec2 there = across(at + way * away);
+    nearest = min(nearest, sqrt(float(away * away) + there * there));
   }
-  o_color = vec4(nearest / FAR, 0.0, 0.0, 1.0);
+  o_color = vec4(nearest / FAR, 0.0, 1.0);
 }
 `;
 

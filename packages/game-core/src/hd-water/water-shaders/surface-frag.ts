@@ -1,10 +1,15 @@
 /* @layer bridge-wasm @kind logic */
+import { SURFACE_FALLS } from './surface-falls';
 import { SURFACE_MAIN } from './surface-main';
+import { SURFACE_PIXEL } from './surface-pixel';
+import { SURFACE_RIM } from './surface-rim';
 import { SURFACE_UNIFORMS } from './surface-uniforms';
 import { SURFACE_WATER } from './surface-water';
 import { SURFACE_WAVES } from './surface-waves';
 
-const surfaceFrag = (isRelief: boolean): string =>
-  [SURFACE_UNIFORMS, `const bool IS_RELIEF = ${String(isRelief)};`, SURFACE_WAVES, SURFACE_WATER, SURFACE_MAIN].join('\n');
+const surfaceFrag = (isRelief: boolean): string => [
+  SURFACE_UNIFORMS, `const bool IS_RELIEF = ${String(isRelief)};`,
+  SURFACE_WAVES, SURFACE_PIXEL, SURFACE_WATER, SURFACE_RIM, SURFACE_FALLS, SURFACE_MAIN,
+].join('\n');
 
 export { surfaceFrag };

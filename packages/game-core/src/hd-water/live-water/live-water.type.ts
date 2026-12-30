@@ -21,6 +21,7 @@ interface WaterScene {
   places: readonly WaterPlace[];
   mask: FrameMask;
   colors: CoreColors;
+  feet: Float32Array;
   left: number;
   top: number;
   time: number;
@@ -39,15 +40,22 @@ interface LiveWater {
   rest: () => void;
 }
 
+interface PlaceTiles {
+  words: Uint16Array;
+  classes: Uint8Array;
+  grounds: () => WaterGround[];
+}
+
 interface PlaceNow {
   key: number;
   isRoom: boolean;
   home: readonly [x: number, y: number];
-  read: () => { words: Uint16Array; grounds: () => WaterGround[] } | null;
+  read: () => PlaceTiles | null;
 }
 
 interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
   words: Uint16Array;
+  classes: Uint8Array;
   grounds: readonly WaterGround[];
 }
 

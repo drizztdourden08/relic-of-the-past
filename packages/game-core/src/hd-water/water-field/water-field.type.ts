@@ -3,6 +3,7 @@ import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 
 interface FieldPasses {
   classes: GlPass;
+  join: GlPass;
   distance: GlPass;
   spread: GlPass;
   field: GlPass;

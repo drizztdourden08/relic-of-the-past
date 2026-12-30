@@ -13,12 +13,12 @@ void main() {
   for (int y = -1; y <= 1; y += 1) {
     for (int x = -1; x <= 1; x += 1) {
       vec4 there = texelFetch(u_classes, clamp(at + ivec2(x, y), ivec2(0), last), 0);
-      fall += there.a;
-      water += there.r;
+      if (there.r > 0.9) { fall += there.a; water += 1.0; }
     }
   }
   float share = max(wide.r, 0.004);
-  o_color = vec4(texelFetch(u_distance, at, 0).r, wide.g / share, wide.b / share, fall / max(water, 1.0));
+  vec2 away = texelFetch(u_distance, at, 0).rg;
+  o_color = vec4(0.5 + 0.5 * (away.r - away.g), wide.g / share, wide.b / share, fall / max(water, 1.0));
 }
 `;
 

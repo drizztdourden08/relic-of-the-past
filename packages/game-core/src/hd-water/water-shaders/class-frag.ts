@@ -18,11 +18,12 @@ void main() {
   ivec2 cell = ivec2(tile % 32, tile / 32);
   uint pixel = texelFetch(u_atlas, cell * 8 + inside, 0).r;
   uint entry = pixel == 0u ? 0u : ((word >> 10u) & 7u) * 16u + pixel;
-  uint kind = texelFetch(u_kinds, ivec2(int(entry), 0), 0).r;
+  uint found = texelFetch(u_kinds, ivec2(int(entry), 0), 0).r, kind = found & 7u;
   uint nature = texelFetch(u_natures, cell, 0).r;
-  if (nature == 0u) kind = 0u;
+  bool isLike = found > 7u || nature == 0u;
   float fall = kind > 0u && nature == 2u ? 1.0 : 0.0;
-  o_color = vec4(kind > 0u ? 1.0 : 0.0, kind == 4u && fall < 0.5 ? 1.0 : 0.0, kind == 1u ? 1.0 : 0.0, fall);
+  float water = kind == 0u ? 0.0 : (isLike ? 0.5 : 1.0);
+  o_color = vec4(water, kind == 4u && fall < 0.5 ? 1.0 : 0.0, kind == 1u ? 1.0 : 0.0, fall);
 }
 `;
 

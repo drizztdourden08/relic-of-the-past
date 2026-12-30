@@ -24,6 +24,8 @@ uniform float u_strength;
 uniform float u_isFirst;
 uniform float u_veil;
 uniform float u_mixed;
+uniform vec4 u_feet[16];
+const float DEPTH_STEPS = 7.0;
 uniform float u_room;
 
 const float GRAIN = 2.0;
