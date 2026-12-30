@@ -4,6 +4,7 @@ import { requireAdmin } from '../auth/require-admin';
 import { siteUserOf } from '../access/site-user';
 import { usersRepo } from '../db/users-repo';
 import { identitiesRepo } from '../db/identities-repo';
+import { publicIdentity } from '../names';
 import type { SiteConfig } from '../site-config.type';
 import type { Route } from '../route.type';
 
@@ -13,7 +14,7 @@ const adminPending = (site: SiteConfig): Route => ({
     await requireAdmin(req, site);
     const listed = await usersRepo.listForSite(site.id);
     const users = await Promise.all(
-      listed.map(async (user) => ({ user: siteUserOf(user, site), identities: await identitiesRepo.forUser(user.id) })),
+      listed.map(async (user) => ({ user: siteUserOf(user, site), identities: (await identitiesRepo.forUser(user.id)).map(publicIdentity) })),
     );
     res.status(200).json({ users });
   },

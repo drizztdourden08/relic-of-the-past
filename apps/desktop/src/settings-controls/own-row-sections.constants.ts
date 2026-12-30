@@ -3,6 +3,7 @@ import { BUNDLE_FIXES } from '@rotp/features';
 import { DEVICE_KEYS, VOLUME_ROWS } from './audio/audio-controls.constants';
 import { COLOR_KEYS } from './hud/hud-controls.constants';
 import { SESSION_ITEMS } from './online/online-rows.constants';
+import { SWIPE_KEYS } from './original-picture/original-picture.constants';
 import { STARTUP_ROW_KEYS } from './startup/startup.constants';
 
 const OWN_ROW_KEYS: ReadonlySet<string> = new Set<string>([
@@ -11,7 +12,7 @@ const OWN_ROW_KEYS: ReadonlySet<string> = new Set<string>([
   'enableMSU', ...DEVICE_KEYS, ...Object.keys(VOLUME_ROWS),
   'hudStyle', 'hudLayout', 'hudStreamerMode', 'hudRatio', 'fileSelectLook', 'titleSword', 'dialogFontScale', 'dialogStrokeWidth', 'dialogTextureScale', ...COLOR_KEYS,
   ...Object.keys(SESSION_ITEMS),
-  'sanctuaryAccount', 'notifications', ...STARTUP_ROW_KEYS,
+  ...SWIPE_KEYS, 'sanctuaryAccount', 'notifications', ...STARTUP_ROW_KEYS,
   ...BUNDLE_FIXES.map((fix) => fix.id),
 ]);
 

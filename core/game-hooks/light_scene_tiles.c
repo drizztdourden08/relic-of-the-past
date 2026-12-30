@@ -3,6 +3,7 @@
 // it, an opened door is open. The host finds its known objects in it and draws the area from it.
 #include "game_hooks_internal.h"
 #include "light_scene.h"
+#include "minigames/maze_field.h"
 
 enum {
   kBlocks = 64,
@@ -17,7 +18,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmLightSceneTiles(void) {
   if (!(g_light_scene_flags & kLightScene_Record) || player_is_indoors) return 0;
   const uint16 *map8 = GetMap16toMap8Table();
-  const uint32 blocks = kMap16ToMap8_SIZE / (4 * sizeof(uint16));
+  const int blocks = GameHook_Map16Count(kMap16ToMap8_SIZE);
   for (int row = 0; row < kBlocks; row++) {
     for (int col = 0; col < kBlocks; col++) {
       const uint16 block = dung_bg2[row * kBlocks + col];

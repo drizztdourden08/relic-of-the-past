@@ -1,10 +1,10 @@
 /* @layer renderer-components @kind component */
 import { useMemo } from 'react';
-import { Box, Grid, Pressable, Text } from '@drizztdourden08/tessera/primitives';
+import { Box, Grid } from '@drizztdourden08/tessera/primitives';
+import { CardButton } from '@app/compounds/CardButton';
 import { useCardArrows } from '@app/compounds/FlyingTilesPicker';
 import { CARD_MIN_WIDTH } from './PictureCards.constants';
 import type { PictureCardsProps } from './PictureCards.type';
-import './PictureCards.css';
 
 const PictureCards = <T extends string>(props: PictureCardsProps<T>) => {
   const { label, cards, chosen, disabled = false, onPick } = props;
@@ -14,9 +14,10 @@ const PictureCards = <T extends string>(props: PictureCardsProps<T>) => {
     <Box ref={gridRef} role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
       <Grid minColWidth={CARD_MIN_WIDTH} gap="sm">
         {cards.map((card) => (
-          <Pressable
+          <CardButton
             key={card.value}
-            className="picture-cards__card"
+            name={card.label}
+            picture={card.picture}
             role="radio"
             aria-checked={card.value === chosen}
             aria-label={card.label}
@@ -24,10 +25,7 @@ const PictureCards = <T extends string>(props: PictureCardsProps<T>) => {
             disabled={disabled || card.disabled}
             data-card={card.disabled ? undefined : card.value}
             onClick={() => onPick(card.value)}
-          >
-            {card.picture}
-            <Text as="span" className="picture-cards__name">{card.label}</Text>
-          </Pressable>
+          />
         ))}
       </Grid>
     </Box>

@@ -13,8 +13,7 @@ bool isGround(vec2 frame) {
   return layer == 1u || layer == 2u;
 }
 
-vec3 artOfLand(vec2 area) {
-  if (isGround(area - u_view)) return artAt(area - u_view);
+vec3 drawnShare(vec2 area) {
   vec3 shown = vec3(0.02), known = vec3(0.02);
   for (int at = 1; at < 5; at += 1) {
     vec2 there = clamp(area + vec2(0.0, BESIDE[at]), vec2(0.5), u_size - 0.5);
@@ -22,7 +21,19 @@ vec3 artOfLand(vec2 area) {
     shown += artAt(there - u_view);
     known += landAt(there);
   }
-  return landAt(area) * clamp(shown / known, 0.2, 1.4);
+  return clamp(shown / known, 0.2, 1.4);
+}
+
+vec3 groundLaid(vec3 art, vec2 area) {
+  vec4 land = texelFetch(u_marks, ivec2(area.x, area.y + u_size.y), 0);
+  if (land.a > 0.75) return art;
+  vec3 share = drawnShare(area);
+  return land.rgb * (topOf(abs(share - 1.0)) < 0.12 ? vec3(1.0) : min(share, 1.0));
+}
+
+vec3 artOfLand(vec2 area) {
+  if (isGround(area - u_view)) return groundLaid(artAt(area - u_view), area);
+  return landAt(area) * drawnShare(area);
 }
 
 vec2 waterPlace(vec2 area, vec2 low, vec2 high) {
@@ -42,6 +53,12 @@ Spot withoutLamps(Spot spot) {
   return spot;
 }
 
+float gapShare(vec2 area, vec2 past) {
+  vec2 away = max(vec2(0.0), max(u_other.xy - area, area - u_other.zw));
+  float own = 1.0 / (dot(past, past) + 9.0), other = 1.0 / (dot(away, away) + 9.0);
+  return max(away.x, away.y) > 0.0 ? u_gap * own / (own + other) : 0.0;
+}
+
 float pastEdge(vec2 area, vec2 low, vec2 high) {
   vec2 before = mix(vec2(-1e3), low - area, greaterThan(u_drawn.xy, vec2(0.5)));
   vec2 after = mix(vec2(-1e3), area - high, lessThan(u_drawn.zw, u_frame - 0.5));
@@ -53,13 +70,13 @@ float inBlur(uvec2 mask, float edge) {
   return isPlain ? 1.0 - smoothstep(-STARTS_BEFORE - 18.0, -STARTS_BEFORE, edge) : 1.0;
 }
 
-vec3 blurred(vec2 frame, vec3 sharp, float edge) {
+vec3 blurred(vec2 frame, vec3 sharp, float edge, vec2 past) {
   float radius = blurAt(edge);
   vec3 sum = vec3(0.0);
   float weight = 0.0;
-  for (int tap = 0; tap < 36; tap += 1) {
-    float turn = float(tap) * 2.39996, reach = radius * sqrt((float(tap) + 0.5) / 36.0);
-    vec4 there = texture(u_soft, clamp((frame + vec2(cos(turn), sin(turn)) * reach) / u_frame, 0.0, 1.0));
+  for (int tap = 0; tap < 48; tap += 1) {
+    float turn = float(tap) * 2.39996, reach = radius * sqrt((float(tap) + 0.5) / 48.0);
+    vec4 there = texture(u_soft, clamp((frame + vec2(cos(turn), sin(turn)) * reach + alongBorder(past, float(tap))) / u_frame, 0.0, 1.0));
     sum += there.rgb;
     weight += there.a;
   }

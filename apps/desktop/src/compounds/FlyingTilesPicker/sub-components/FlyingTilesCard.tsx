@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useCallback } from 'react';
-import { Pressable, Text } from '@drizztdourden08/tessera/primitives';
+import { CardButton } from '@app/compounds/CardButton';
 import { FlyingTilePicture } from '@app/compounds/FlyingTilePicture';
 import { LevelMarks } from './LevelMarks';
 import type { FlyingTilesCardProps } from '../FlyingTilesPicker.type';
@@ -10,8 +10,9 @@ const FlyingTilesCard = <T extends string>(props: FlyingTilesCardProps<T>) => {
   const { value, label, level, marks, rows } = card;
   const handleClick = useCallback(() => onPick(value), [onPick, value]);
   return (
-    <Pressable
-      className="flying-tiles-picker__card"
+    <CardButton
+      name={label}
+      picture={<FlyingTilePicture rows={rows} />}
       role={several ? 'checkbox' : 'radio'}
       aria-checked={chosen}
       aria-label={`${label}, ${level}`}
@@ -21,10 +22,8 @@ const FlyingTilesCard = <T extends string>(props: FlyingTilesCardProps<T>) => {
       data-card={value}
       onClick={handleClick}
     >
-      <FlyingTilePicture rows={rows} />
-      <Text as="span" className="flying-tiles-picker__name">{label}</Text>
       <LevelMarks marks={marks} />
-    </Pressable>
+    </CardButton>
   );
 };
 

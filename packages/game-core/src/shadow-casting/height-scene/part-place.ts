@@ -29,7 +29,7 @@ const partPlace = (found: FoundObject, part: ShadowPart, area: AreaPixels, { gro
     return painted === null || outlineHas(painted, isMirrored ? width - 1 - (px - found.x) : px - found.x, py - found.y);
   };
   const covers = (px: number, py: number): boolean => {
-    if (px < x || py < y || px >= x + part.width || py >= y + part.height) return false;
+    if (px < x || py < y || px >= x + part.width || py >= y + part.height || area.laid[py * area.width + px] === 1) return false;
     return open?.[(py - y) * part.width + px - x] !== 1 && isInside(px, py);
   };
   return { part, x, y, tint, covers };

@@ -6,13 +6,14 @@ import { useWayShown } from '../behavior/useWayShown';
 import { CheckToasts } from '../../CheckToasts';
 import { GameOverlay } from '../../GameOverlay';
 import { PathRibbon } from '../../PathRibbon';
+import { PictureSwipe } from '../../PictureSwipe';
 import type { GameLayerOverlaysProps } from './GameLayerOverlays.type';
 import { NavigationOverlay } from './NavigationOverlay';
 import { PauseLayer } from './PauseLayer';
 import { ProfileSwitcherOverlay } from './ProfileSwitcherOverlay';
 
 const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
-  const { status, width, height, profileId } = props;
+  const { status, gameCanvasRef, width, height, profileId } = props;
   const running = status === 'running';
   const profileSwitcher = useProfileSwitcher(running);
   const { settings } = useSettings<AppSettings>();
@@ -20,6 +21,7 @@ const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
 
   return (
     <>
+      {running && <PictureSwipe gameCanvasRef={gameCanvasRef} width={width} height={height} />}
       <PauseLayer status={status} />
       {running && (
         <ProfileSwitcherOverlay
