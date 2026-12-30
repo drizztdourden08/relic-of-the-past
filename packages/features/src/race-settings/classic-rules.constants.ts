@@ -6,6 +6,7 @@ import type { RaceOffSettings, RaceSettingRules } from './race-settings.type';
 const RACE_OFF_SETTINGS: RaceOffSettings = {
   developerToolsEnabled: false,
   experimentalFeaturesEnabled: false,
+  inRace: true,
   devNavigationData: false,
   allowDebugLogging: false,
   vanillaSafe: false,
@@ -21,7 +22,7 @@ const CLASSIC_WIDGETS: readonly string[] = ['timer', 'checks', 'inventory', 'con
 
 const CLASSIC_ALLOW: RaceAllow = { states: false, turbo: false, cheats: false, pause: false };
 
-const CLASSIC_OWN_GROUPS: readonly RaceGroup[] = ['sprite'];
+const CLASSIC_OWN_GROUPS: readonly RaceGroup[] = ['sprite', 'hud'];
 
 const CLASSIC_RULES: RaceSettingRules & Pick<RaceSetup, 'packs'> = {
   settings: { ...CLASSIC_SETTINGS },

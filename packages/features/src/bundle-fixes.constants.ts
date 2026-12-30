@@ -566,7 +566,7 @@ const BUNDLE_FIXES: FeatureDef[] = [
   {
     id: 'skipDungeonUpdateAfterModuleExit',
     label: { key: 'features:feature.skipDungeonUpdateAfterModuleExit.label' },
-    description: "Bundled under MiscBugFixes upstream. Sites: core/zelda3/src/dungeon.c:6510 (Module07_Dungeon)",
+    description: "Bundled under MiscBugFixes upstream. Sites: core/game-hooks/palace_way_out.c (Module07_Dungeon) and core/game-hooks/dead_end_guard.c (doors, warp plate, fading edges, mirror)",
     userMessage: { key: 'features:feature.skipDungeonUpdateAfterModuleExit.message' },
     group: 'Bug fixes',
     kind: 'features0-bit',

@@ -16,6 +16,7 @@
 #include "gba_alttp.h"
 #include "game_hooks.h"
 #include "light_scene.h"
+#include "hd_weather.h"
 #include "other_players.h"
 ZeldaEnv g_zenv;
 uint8 g_ram[131072];
@@ -829,6 +830,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
         iris_wide = true;
   }
 
+  GameHook_HdWeatherBegin(g_zenv.ppu);  // undone by the End call after the lines (hd_weather.h)
   GameHook_LightSceneBegin(g_zenv.ppu, height);  // undone by the End call after the lines (light_scene.h)
   for (int i = 0; i <= height; i++) {
     if (irq_flag && i == GameHook_FileSelectSplitLine() + topBudget) {  // file-select BG3 split, content line shifted down by the top budget
@@ -853,6 +855,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     GameHook_WorldFetchFollowsScroll(i == height);
   }
   GameHook_LightSceneEnd(g_zenv.ppu);
+  GameHook_HdWeatherEnd(g_zenv.ppu);
   // After the draw, so the OAM and the rasteriser's own account of what it drew describe the same frame.
   GameHook_CaptureOamFrame();
   GameHook_HideSpaceBeyondWallsDone();

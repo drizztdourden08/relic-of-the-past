@@ -235,5 +235,20 @@
   "objectName.mountain-tower": "Górska wieża",
   "objectName.sword-pedestal": "Cokół miecza",
   "objectName.tent": "Namiot",
-  "objectName.bridge-pillar": "Filar mostu"
+  "objectName.bridge-pillar": "Filar mostu",
+  "entity.title": "Stworzenia i pociski",
+  "entity.whole": "Siła wszystkich ich świateł",
+  "entity.glowWhole": "Siła wszystkich ich blasków",
+  "entity.who": "Kto daje światło",
+  "entity.hint": "Zmianę widać od razu w trwającej grze.",
+  "entity.light": "Światło {number}",
+  "entity.effect": "Rodzaj blasku",
+  "entity.glow": "Siła blasku",
+  "entity.glowColor": "Kolor blasku",
+  "entity.glowSize": "Wielkość blasku",
+  "glowEffect.soft": "Miękki",
+  "glowEffect.gem": "Klejnot",
+  "glowEffect.fire": "Ogień",
+  "glowEffect.frost": "Szron",
+  "glowEffect.spark": "Iskry"
 }

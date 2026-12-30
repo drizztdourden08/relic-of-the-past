@@ -17,6 +17,7 @@
 #include "save_bytes.h"
 #include "minigames/seed_tables.h"
 #include "src/assets.h"
+#include "src/overworld.h"
 #include "src/variables.h"
 
 enum {
@@ -67,11 +68,29 @@ uint8 GameHook_EntranceBehind(uint8 door) {
   return g_place_of_door[door];
 }
 
+static bool DoorUsed(int door) {
+  return (g_ram[SRM_DOORS_USED + (door >> 3)] >> (door & 7)) & 1;
+}
+
+static void UseDoor(int door) {
+  g_ram[SRM_DOORS_USED + (door >> 3)] |= 1 << (door & 7);
+}
+
 // A follower can still keep Link outside, so the door counts once the room behind it loads.
 void MovedEntrances_FrameEnd(void) {
   if (g_door_asked == kNoPlace || main_module_index != MODULE_PRE_DUNGEON) return;
-  g_ram[SRM_DOORS_USED + (g_door_asked >> 3)] |= 1 << (g_door_asked & 7);
+  UseDoor(g_door_asked);
   g_door_asked = kNoPlace;
+}
+
+// A dungeon with several doors can be entered in one world and left in the other, also through a door
+// that did not move. So the world is always the one of the door he comes out of, and a rabbit turns
+// back in the light. The game does the other half itself: without the pearl the dark makes him one.
+static void ComeOutInWorldOf(uint16 room) {
+  int area = AreaOfExit(room);
+  if (area < 0) return;
+  savegame_is_darkworld = area & kDarkWorldBit;
+  if (!savegame_is_darkworld && link_is_bunny_mirror) ForceNonbunnyStatus();
 }
 
 void GameHook_LeaveByMovedDoor(void) {
@@ -80,13 +99,10 @@ void GameHook_LeaveByMovedDoor(void) {
     int place = g_place_of_door[door];
     if (place == kNoPlace || kEntranceData_rooms[place] != dungeon_room_index) continue;
     dungeon_room_index = kEntranceData_rooms[door];
-    savegame_is_darkworld = AreaOfExit(dungeon_room_index) & kDarkWorldBit;
-    return;
+    UseDoor(door);
+    break;
   }
-}
-
-static bool DoorUsed(int door) {
-  return (g_ram[SRM_DOORS_USED + (door >> 3)] >> (door & 7)) & 1;
+  ComeOutInWorldOf(dungeon_room_index);
 }
 
 EMSCRIPTEN_KEEPALIVE
@@ -112,6 +128,6 @@ MovedPlace MovedEntrances_Find(uint8 place) {
   return found;
 }
 
-uint8 GameHook_WorldAfterAgahnim(uint8 flipped) {
-  return Armed() ? kDarkWorldBit : flipped;
+uint8 GameHook_WorldAfterAgahnim(uint8 vendored) {
+  return Armed() ? kDarkWorldBit : vendored;
 }

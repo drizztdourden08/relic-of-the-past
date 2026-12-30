@@ -19,6 +19,8 @@
   "overworld-edge-effect.description": "Füllt schwarze Ränder mit einer verschwommenen Spiegelung und animiertem Ausblendeffekt statt mit reinem Schwarz",
   "light-and-shadows.label": "Licht und Schatten",
   "light-and-shadows.description": "Legt Sonnenlicht, lange Schatten und leuchtende Fenster über das Originalbild. Bisher sind Schloss Hyrule, das Land um Links Haus und einige weitere Orte eingerichtet, alle anderen sehen aus wie vorher",
+  "hd-weather.label": "HD-Wetter",
+  "hd-weather.description": "Ersetzt Regen, Nebel und Blätterdach des Spiels durch feinere, mit Spritzern, Blitzen und Wind. Wolken werfen weiche Schatten auf das Land. Geht mit und ohne Licht und Schatten.",
   "light-time.label": "Tageszeit",
   "light-time.description": "Wie sich das Licht beim Spielen ändert. Im Spiel ziehen Sonne und Mond über den Himmel und bleiben in Menüs und Texten stehen. Die Regennacht am Anfang behält immer ihr eigenes Licht",
   "light-time.moves": "Läuft",

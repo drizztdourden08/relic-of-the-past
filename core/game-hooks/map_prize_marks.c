@@ -1,6 +1,5 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
-#include "moved_entrances.h"
 
 enum {
   kStage_Pendants = 3,
@@ -48,16 +47,9 @@ static uint8 PendantFlags(int item) {
   return item == kItem_RedPendant ? 0x32 : 0x34;
 }
 
-bool MapMark_IsDone(int mark, bool vanilla_done) {
+bool GameHook_MapMarkDone(int mark, bool vanilla_done) {
   const MarkedDungeon *dungeon = DungeonOfMark(mark);
   return dungeon ? GameHook_PalacePrizeTaken(dungeon->palace) : vanilla_done;
-}
-
-// The game skips a mark that is done. One whose dungeon stands elsewhere is skipped too until its door is known.
-bool GameHook_MapMarkDone(int mark, bool vanilla_done) {
-  bool skipped = MapMark_IsUnknown(mark) || MapMark_IsInOtherWorld(mark) || MapMark_IsDone(mark, vanilla_done);
-  MapMark_IsNext(skipped ? -1 : mark);
-  return skipped;
 }
 
 // A shuffled prize is told by the compass of its dungeon. Until then its mark is the plain spot, which says

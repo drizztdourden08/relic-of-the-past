@@ -17,6 +17,7 @@ interface GraphicsSettings {
   renderIntoNotch: boolean;
   overworldEdgeEffect: boolean;
   postProcessingShadows: boolean;
+  hdWeather: boolean;
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;
