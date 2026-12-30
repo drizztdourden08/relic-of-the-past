@@ -22,6 +22,8 @@ export { standardNameOfCheck } from './data/check-standard-name';
 export { contextFor } from './data/dialogue-context/context-for';
 export type { DialogueChoice, DialogueContext, DialogueTrigger, TriggerSourceRow } from './data/dialogue-context/dialogue-context.type';
 export { triggerSourceFor } from './data/dialogue-context/trigger-source-for';
+export { ENEMY_GROUND, ENEMY_PLACES } from './data/enemy-places/enemy-places.constants';
+export type { EnemyPlace, EnemyRoom } from './data/enemy-places/enemy-places.type';
 export { SOUND_CHANNEL_PORTS } from './data/game-sounds/game-sounds.constants';
 export { soundsOfChannel } from './data/game-sounds/sounds-of-channel';
 export { DELUXE_ENTRANCE_TRACKS, DELUXE_TRACKS } from './data/msu-deluxe-remap/msu-deluxe-remap.constants';

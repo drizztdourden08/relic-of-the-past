@@ -23,9 +23,6 @@ const OPTION_DESCRIPTIONS: Readonly<Record<string, OptionDescriptionSource>> = {
   ...RETRO_OPTION_DESCRIPTIONS,
   ...POND_OPTION_DESCRIPTIONS,
 
-  include_npc_checks: { key: 'randomizer-world:desc.include_npc_checks' },
-  include_world_items: { key: 'randomizer-world:desc.include_world_items' },
-  dungeon_prize_shuffle: { key: 'randomizer-world:desc.dungeon_prize_shuffle' },
   accessibility: [
     { term: { key: 'randomizer-world:choice.full' }, detail: { key: 'randomizer-world:detail.accessibility.full' } },
     { term: { key: 'randomizer-world:choice.items' }, detail: { key: 'randomizer-world:detail.accessibility.items' } },
@@ -39,7 +36,6 @@ const OPTION_DESCRIPTIONS: Readonly<Record<string, OptionDescriptionSource>> = {
 
   big_key_shuffle: PLACEMENT,
   small_key_shuffle: { key: 'randomizer-world:desc.placement.small_key' },
-  key_drop_shuffle: { key: 'randomizer-world:desc.key_drop_shuffle' },
   compass_shuffle: PLACEMENT,
   map_shuffle: PLACEMENT,
 
@@ -78,7 +74,6 @@ const OPTION_DESCRIPTIONS: Readonly<Record<string, OptionDescriptionSource>> = {
   open_pyramid: { key: 'randomizer-world:desc.open_pyramid' },
   crystals_needed_for_gt: { key: 'randomizer-world:desc.crystals_needed_for_gt' },
   crystals_needed_for_ganon: { key: 'randomizer-world:desc.crystals_needed_for_ganon' },
-  flute_dig_spot: { key: 'randomizer-world:desc.flute_dig_spot' },
   four_sword_palace: { key: 'randomizer-world:desc.four_sword_palace' },
   hints: { key: 'randomizer-world:desc.hints' },
   death_link: { key: 'randomizer-world:desc.death_link' },

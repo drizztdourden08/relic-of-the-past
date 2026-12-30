@@ -13,6 +13,8 @@ export { fillFlagsOf, fillOptionsFromSnapshot } from '../../world/fill/fill-opti
 export type { DeliverableSets } from '../../world/fill/fill-options-from-snapshot';
 export { buildFillWorld } from '../../world/fill/fill-world';
 export { generatePlacement } from '../../world/fill/generate';
+export { stuckDungeonsOf } from '../../world/fill/stuck-choices';
+export { PRIZE_BLOCK } from '../../world/dungeon-prizes';
 export type { Placement } from '../../world/fill/placement.type';
 export { pondDemandsOfSnapshot } from '../../world/fill/pond-demands-of-snapshot';
 export { rollPrices } from '../../world/fill/roll-placement-prices';
@@ -32,7 +34,7 @@ export { UNCLE_ARSENAL_CANDIDATES, UNCLE_BOMB_CANDIDATE, UNCLE_BOW_CANDIDATES, U
 export { uncleWeaponCandidates } from '../../world/pool/uncle-weapon';
 export { REGION } from '../../world/region-ids.constants';
 export * from '../../world/rules';
-export { CAPACITY_UPGRADE_LOCATIONS, KEY_DROP_LOCATIONS, NPC_SCOPE_LOCATIONS, PRIZE_LOCATIONS, VANILLA_PRIZES, WORLD_ITEM_SCOPE_LOCATIONS } from '../../world/scope-tables';
+export { CAPACITY_UPGRADE_LOCATIONS, KEY_DROP_LOCATIONS, NPC_SCOPE_LOCATIONS, PRIZE_LOCATIONS, VANILLA_PRIZES, WORLD_ITEM_SCOPE_LOCATIONS, lockedDropsOf } from '../../world/scope-tables';
 export { isSeedLocation } from '../../world/seed-locations';
 export { bunnyImpassableRegionIds, crossingsByRegion, regionRecords } from '../../world/world-from-records';
 export type { Rule, World } from '../../world/world.type';
