@@ -20,8 +20,8 @@ enum {
   kHalfPicture = 4,
 };
 
-// The entrance of the dungeon each mark stands for, in the order of the marks.
-static const uint8 kPendantEntrance[kPendantMarks] = {0x08, 0x33, 0x09};
+// The entrance each mark stands for, in the order of the marks: of a dungeon with several, the one to its boss.
+static const uint8 kPendantEntrance[kPendantMarks] = {0x08, 0x33, 0x0c};
 static const uint8 kCrystalEntrance[kCrystalMarks] = {0x26, 0x2b, 0x35, 0x34, 0x27, 0x2d, 0x25};
 
 // The mark the game's map asked for and the frame it did. It places a mark in the frame it asks, or not

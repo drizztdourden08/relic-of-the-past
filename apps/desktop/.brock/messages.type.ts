@@ -9043,7 +9043,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances': Record<never, never>;
     'randomizer-world:block.entrances.help': Record<never, never>;
     'randomizer-world:block.entrances.way.among': Record<never, never>;
-    'randomizer-world:block.entrances.place': { dungeon: string | number; part: 'skull-back' | (string & {}) };
+    'randomizer-world:block.entrances.place': { dungeon: string | number; part: 'desert-south' | 'desert-west' | 'desert-east' | 'desert-north' | 'skull-front' | 'skull-middle-east' | 'skull-middle-west' | 'skull-back' | (string & {}) };
     'randomizer-world:block.entrances.dungeons': Record<never, never>;
     'randomizer-world:block.entrances.move': Record<never, never>;
     'randomizer-world:block.entrances.move.help': Record<never, never>;

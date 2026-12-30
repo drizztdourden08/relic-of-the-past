@@ -4,7 +4,8 @@ import { drawRange, settingOfValues } from '../setting-pattern';
 import { ENTRANCE_BLOCK } from './entrance-block.constants';
 import { ENTRANCE_DOORS } from './entrance-doors.constants';
 import { entranceGroupsOf } from './entrance-groups-of';
-import { MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
+import { MOST_DRAWS, MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
+import { reachesEveryDoor } from './reaches-every-door';
 import type { Rng } from '../../rng';
 import type { PartialOptionValues } from '../options.type';
 import type { EntranceDoor, MovedEntrance, SeedEntrances } from './entrances.type';
@@ -25,8 +26,12 @@ const entrancesOfSeed = (seed: string, values: PartialOptionValues): SeedEntranc
   const free = ENTRANCE_DOORS.filter((door) => groups.flat().includes(door));
   const count = Math.round((free.length * drawRange(rng, setting.move, MOVE_STEP)) / WHOLE_SHARE);
   const taking = new Set(rng.shuffle(free).slice(0, count));
-  const moved = groups.flatMap((group) => mixed(rng, group.filter((door) => taking.has(door))));
-  return moved.length === 0 ? undefined : moved;
+  const parts = groups.map((group) => group.filter((door) => taking.has(door)));
+  for (let draw = 0; draw < MOST_DRAWS; draw += 1) {
+    const moved = parts.flatMap((part) => mixed(rng, part));
+    if (reachesEveryDoor(moved)) return moved.length === 0 ? undefined : moved;
+  }
+  return undefined;
 };
 
 export { entrancesOfSeed };
