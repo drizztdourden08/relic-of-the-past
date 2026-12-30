@@ -81,6 +81,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   linearFiltering: false,
   overworldEdgeEffect: false,
   postProcessingShadows: false,
+  hdWeather: false,
   lightTime: 'story',
   lightHour: 12,
   lightDayMinutes: 24,

@@ -19,6 +19,7 @@ const FRENCH_TEXTS: TranslatedTexts = {
     ],
     junk: ['{item}. Le sort est parfois cruel.'],
     money: ['{item}. Une belle somme pour la bourse.'],
+    trap: ['C\'était un piège! {item}.'],
     progressive: ['{item}: c\'est mieux qu\'avant.'],
     sentItem: 'Envoyé à {player}: {item}!',
     sentAlone: 'Envoyé à {player}!',

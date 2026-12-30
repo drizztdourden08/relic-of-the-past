@@ -11,6 +11,7 @@ import { capacityPoolItems } from '../capacity-pool-items';
 import { meterPoolItemsOf } from '../meter-pool-items-of';
 import { palacePoolItems } from '../../four-sword-palace';
 import { minigamePoolDelta } from '../../minigames/world-part';
+import { sowTraps } from '../../traps';
 import { balanceFiller } from '../balance-filler';
 import { isProgressionUnder } from '../progression-class';
 import { removeScopeLockedFromPool } from '../remove-scope-locked-from-pool';
@@ -22,6 +23,7 @@ import { classifiedPoolOf } from './classified-pool-of';
 import { defaultLockedScope } from './default-locked-scope';
 import { dungeonItemSetsOf } from './dungeon-item-sets-of';
 import { isMeterLocked } from './is-meter-locked';
+import { isSpareUnder } from './is-spare-under';
 import { openCapacitySpots } from './open-capacity-spots';
 import { poolSettingsOf } from './pool-settings-of';
 import { takeBossContainers } from './take-boss-containers';
@@ -71,7 +73,9 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   balanceFiller(pool, -freed, pickFiller);
   addGoalPieces(pool, world, pickFiller);
   pool.push(...escaped);
-  return classifiedPoolOf({ pool, isProgression: isProgressionUnder(capacity, enemyNumbers), dungeonItems, uncleWeapon });
+  const isProgression = isProgressionUnder(capacity, enemyNumbers);
+  sowTraps(pool, world.options.traps, isSpareUnder(isProgression));
+  return classifiedPoolOf({ pool, isProgression, dungeonItems, uncleWeapon });
 };
 
 export { buildItemPool };

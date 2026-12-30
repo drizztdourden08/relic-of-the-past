@@ -411,7 +411,7 @@ void MirrorWarp_BuildDewavingHDMATable() {  // 80ff2f
 void TakeDamageFromPit() {  // 81ffd9
   link_visibility_status = 12;
   submodule_index = player_is_indoors ? 20 : 42;
-  link_health_current -= 8;
+  link_health_current -= GameHook_OneHitFall(8);
   if (link_health_current >= 0xa8)
     link_health_current = 0;
 }
@@ -816,6 +816,8 @@ compare:
   return;
 after:
   y >>= 1;
+  if (GameHook_FadeWaitsForPotion(kOverworldAreaHeads[((current_area_of_player + kSwitchAreaTab3[y]) >> 1) & 0x3f]))
+    return;
   Dungeon_ResetTorchBackgroundAndPlayerInner();
   map16_load_src_off &= kSwitchAreaTab0[y];
   int pushed = ((current_area_of_player + kSwitchAreaTab3[y]) >> 1) & 0x3f;

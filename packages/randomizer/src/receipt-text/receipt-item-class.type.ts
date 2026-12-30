@@ -10,6 +10,7 @@ type ReceiptItemClass =
   | { kind: 'capacity-progressive'; family: CapacityFamilyId }
   | { kind: 'junk' }
   | { kind: 'money' }
+  | { kind: 'trap' }
   | { kind: 'standard' };
 
 export type { DungeonPiece, ReceiptItemClass };

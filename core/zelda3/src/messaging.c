@@ -711,7 +711,7 @@ void GameOver_SplatAndFade() {  // 89f3de
   MOSAIC_copy = 3;
 
   for (int i = 0; i != 4; i++) {
-    if (link_bottle_info[i] == 6) {
+    if (link_bottle_info[i] == 6 && !GameHook_OneHitKeepsFairy()) {
       link_bottle_info[i] = 2;
       some_menu_ctr = 12;
       load_chr_halfslot_even_odd = 15;
@@ -1555,7 +1555,7 @@ bool OverworldMap_CheckForPendant(int k) {  // 8ac5a9
 }
 
 bool OverworldMap_CheckForCrystal(int k) {  // 8ac5c6
-  return (savegame_map_icons_indicator == 7) && GameHook_MapMarkDone(k, (link_has_crystals & kCrystalBitMask[k]) != 0);
+  return GameHook_MapMarkElsewhere(k) || (savegame_map_icons_indicator == 7) && GameHook_MapMarkDone(k, (link_has_crystals & kCrystalBitMask[k]) != 0);
 }
 
 void Module0E_03_DungeonMap() {  // 8ae0b0

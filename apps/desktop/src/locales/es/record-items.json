@@ -187,5 +187,12 @@
   "item-201.name": "Llavero (Roca Tortuga)",
   "item-202.name": "Llavero (Torre de Ganon)",
   "item-203.name": "Llave esqueleto",
-  "item-204.name": "Llave esqueleto grande"
+  "item-204.name": "Llave esqueleto grande",
+  "item-205.name": "Trampa de bomba",
+  "item-206.name": "Trampa de dolor",
+  "item-207.name": "Trampa de conejo",
+  "item-208.name": "Trampa de mareo",
+  "item-209.name": "Trampa del ladrón",
+  "item-210.name": "Trampa de magia",
+  "item-211.name": "Trampa de la bolsa vacía"
 }

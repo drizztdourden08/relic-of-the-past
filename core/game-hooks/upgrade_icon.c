@@ -28,6 +28,7 @@
 // only once a file was applied. With either missing nothing is written and the refill
 // presentation shows, byte for byte. Nothing here touches the save block.
 #include "game_hooks_internal.h"
+#include "traps/seed_traps.h"
 #include "gba_alttp.h"
 #include "src/util.h"
 #include <stdlib.h>
@@ -83,6 +84,8 @@ void GameHook_ReceiptTilesDecoded(uint8 item) {
   GameHook_ForeignIconTilesDecoded(item);
   // A held up part of the Four Sword shows the sword (gba_sword_receipt.c).
   GbaAlttp_SwordReceiptTilesDecoded(item);
+  // A trap wears what it wants to look like (traps/trap_look.c).
+  SeedTraps_TilesDecoded(item);
   int family = g_armed_family;
   g_armed_family = -1;
   if (family < 0 || family >= ICON_FAMILY_COUNT || !IconGate()) return;
@@ -122,6 +125,7 @@ void GameHook_WriteUpgradeIconFor(uint8 grant_id) {
   GameHook_WriteForeignIconFor(grant_id);
   // One of the four swords of a seed shows the sword (gba_sword_world_art.c).
   GbaAlttp_WriteSwordArtFor(grant_id);
+  TrapLook_WriteWorldArt(grant_id);
   int family = GameHook_UpgradeFamilyOf(grant_id);
   if (IconShown(family, GameHook_GrantPresentationOf(grant_id))) GameHook_WriteUpgradeIcon(family);
 }
@@ -130,7 +134,7 @@ void GameHook_WriteUpgradeIconFor(uint8 grant_id) {
 // A foreign item's game icon answers when no capacity icon does (foreign_icon.c).
 uint8 GameHook_ReceiptPalette(uint8 item, uint8 native) {
   if (IconShown(g_live_family, item)) return ICON_PALETTE_ROW;
-  return GbaAlttp_SwordReceiptPalette(item, GameHook_ForeignIconPalette(item, native));
+  return GbaAlttp_SwordReceiptPalette(item, GameHook_ForeignIconPalette(item, TrapLook_HeldRow(item, native)));
 }
 
 // The sprite-side draw's palette read: the icon's row when |grant_id| draws as one.
@@ -138,13 +142,13 @@ uint8 GameHook_ReceiptPaletteFor(uint8 grant_id, uint8 native) {
   int family = GameHook_UpgradeFamilyOf(grant_id);
   return IconShown(family, GameHook_GrantPresentationOf(grant_id))
          ? ICON_PALETTE_ROW
-         : GbaAlttp_SwordArtPaletteFor(grant_id, GameHook_ForeignIconPaletteFor(grant_id, native));
+         : GbaAlttp_SwordArtPaletteFor(grant_id, GameHook_ForeignIconPaletteFor(grant_id, TrapLook_WorldRow(grant_id, native)));
 }
 
 // The hold-up seam's OAM size read: a wide receipt's while the live receipt shows an icon,
 // |native| (the presentation item's own kReceiveItem_Tab1 entry) otherwise.
 uint8 GameHook_ReceiptShape(uint8 item, uint8 native) {
-  return IconShown(g_live_family, item) ? ICON_OAM_SIZE : GameHook_ForeignIconShape(item, native);
+  return IconShown(g_live_family, item) ? ICON_OAM_SIZE : GameHook_ForeignIconShape(item, TrapLook_HeldShape(item, native));
 }
 
 // The sprite-side draw's OAM size read: a wide receipt's when |grant_id| draws as an icon.
@@ -152,7 +156,7 @@ uint8 GameHook_ReceiptShapeFor(uint8 grant_id, uint8 native) {
   int family = GameHook_UpgradeFamilyOf(grant_id);
   return IconShown(family, GameHook_GrantPresentationOf(grant_id))
          ? ICON_OAM_SIZE
-         : GbaAlttp_SwordArtShapeFor(grant_id, GameHook_ForeignIconShapeFor(grant_id, native));
+         : GbaAlttp_SwordArtShapeFor(grant_id, GameHook_ForeignIconShapeFor(grant_id, TrapLook_WorldShape(grant_id, native)));
 }
 
 // The hold-up spawn of |item| computed a narrow receipt's spot: moved to a wide one's while
@@ -160,6 +164,7 @@ uint8 GameHook_ReceiptShapeFor(uint8 grant_id, uint8 native) {
 // also place a narrow receipt two pixels lower than a wide one; the standing one does not.
 void GameHook_UpgradeIconSpawnOffset(uint8 item, int *x, int *y) {
   GameHook_ForeignIconSpawnOffset(item, x, y);
+  TrapLook_SpawnOffset(item, x, y);
   if (kReceiveItem_Tab1[item] != 0 || !IconShown(g_live_family, item)) return;
   *x += ICON_SPAWN_DX;
   int method = item_receipt_method == 3 ? 0 : item_receipt_method;

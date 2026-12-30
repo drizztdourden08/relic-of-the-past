@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import type { HudMenuEntry } from '@rotp/hud';
 import type { MapBox, MapDoorway } from '@app/compounds/HudMap';
+import { raceShowsChecks } from '@app/game/race/race-shows-checks';
 import { DOOR_REACH, ROOM_ENTRY } from './map-page.constants';
 import type { FloorRoom, PagePlace, PageWords } from './map-page.type';
 
@@ -11,7 +12,7 @@ const isLockOf = ({ kind, x, y }: MapDoorway, box: MapBox): boolean => (kind ===
 
 const roomEntry = ({ id, room, view, box }: FloorRoom, doors: readonly MapDoorway[], place: PagePlace, words: PageWords): HudMenuEntry => {
   const isSeen = view.quarters.includes('full');
-  const closed = view.chests.filter(({ opened }) => !opened);
+  const closed = (raceShowsChecks() ? view.chests : []).filter(({ opened }) => !opened);
   const count = (way: 'up' | 'down'): number => view.stairs.filter((stairs) => stairs.way === way).length;
   return {
     id: `${ROOM_ENTRY}${id}`,
