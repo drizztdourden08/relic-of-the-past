@@ -10,8 +10,7 @@ const withStanding = (base: GroundBase, { tiles, isStanding }: RoomLevels): Grou
   const stands = (col: number, row: number): boolean => col >= 0 && row >= 0 && col < ROOM_TILES && row < ROOM_TILES && isStanding[row * ROOM_TILES + col] === 1;
   const isBody = (x: number, y: number): boolean =>
     [[-1, 0], [1, 0], [0, -1], [0, 1]].every(([across = 0, down = 0]) => stands(Math.floor((x + across) / TILE_PX), Math.floor((y + down) / TILE_PX)));
-  for (const [cell, standing] of isStanding.entries()) {
-    if (standing !== 1) continue;
+  const raise = (cell: number): void => {
     const left = (cell % ROOM_TILES) * TILE_PX, top = Math.floor(cell / ROOM_TILES) * TILE_PX;
     for (let y = top; y < top + TILE_PX; y += 1) {
       for (let x = left; x < left + TILE_PX; x += 1) {
@@ -22,7 +21,8 @@ const withStanding = (base: GroundBase, { tiles, isStanding }: RoomLevels): Grou
         normalY[at] = 0;
       }
     }
-  }
+  };
+  for (const [cell, standing] of isStanding.entries()) if (standing === 1) raise(cell);
   return { ...base, tiles, heights, plan: blurHeights(heights, ROOM_SIDE, ROOM_SIDE, STANDING_SOFT_PX), normalX, normalY };
 };
 

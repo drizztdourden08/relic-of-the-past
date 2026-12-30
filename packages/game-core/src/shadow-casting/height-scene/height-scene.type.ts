@@ -12,6 +12,11 @@ interface SeenLevel {
   down: number;
 }
 
+interface StairCells {
+  isStair: (cell: number) => boolean;
+  isPost: (cell: number) => boolean;
+}
+
 interface CliffSides {
   low: Float32Array;
   high: Float32Array;
@@ -99,6 +104,8 @@ interface DrawnObjects {
   lamps: SceneLamp[];
 }
 
+type LaidGround = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'>;
+
 interface GroundBase {
   tiles: LevelCell[];
   heights: Float32Array;
@@ -147,6 +154,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneStep, SeenLevel, SurfacePoint,
+  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint,
 };
