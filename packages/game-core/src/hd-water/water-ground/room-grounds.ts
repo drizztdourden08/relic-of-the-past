@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import { calmOver } from './calm-over';
 import { cellFacts } from './cell-facts';
 import { hasFalls } from './has-falls';
 import { roomFlow } from './room-flow';
@@ -15,7 +16,7 @@ const roomGrounds = (tiles: AreaTiles, layers: Uint16Array, kinds: WaterKinds): 
   if (!wetCells(words, attributes).includes(true) && !hasFalls({ words, natures })) return [];
   return [{
     cols, rows, words, plane, isRoom: true, flow: roomFlow(words), kinds,
-    atlas: tileAtlas(tiles, words), open: new Uint8Array(cols * rows).fill(CALM), ...cellFacts(words, attributes, natures, cols),
+    atlas: tileAtlas(tiles, words), open: plane === 'veil' ? calmOver(layers.slice(0, cols * rows), attributes, natures) : new Uint8Array(cols * rows).fill(CALM), ...cellFacts(words, attributes, natures, cols),
   }];
 });
 

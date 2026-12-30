@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { AddedLamp, LightKind } from '../../shadow-casting-types';
+import type { AddedLamp } from '@rotp/game-data';
+import type { LightKind } from '../../shadow-casting-types';
 import type { SceneLamp } from '../height-scene';
 
 const addedLamps = (added: readonly AddedLamp[], kinds: readonly LightKind[]): SceneLamp[] => added.flatMap(({ kind: id, x, y }) => {

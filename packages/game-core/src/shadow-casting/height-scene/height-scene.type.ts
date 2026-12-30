@@ -69,6 +69,14 @@ interface SceneWindow {
   share: number;
 }
 
+interface LampPicture {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  data: Uint8Array;
+}
+
 interface LightScene {
   width: number;
   height: number;
@@ -169,6 +177,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint,
 };

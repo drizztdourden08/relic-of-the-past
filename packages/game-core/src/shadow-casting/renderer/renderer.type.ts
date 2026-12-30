@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { GlPass, Layer } from '../gl-passes';
-import type { LightScene } from '../height-scene';
+import type { LampPicture, LightScene } from '../height-scene';
 import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow } from './frame-light.type';
 
 interface StandingCast {
@@ -41,6 +41,8 @@ interface RoomDay {
   pane: LightColor;
 }
 
+type WaterOver = (plain: PlainPicture) => TexImageSource | null;
+
 interface RoomLook {
   ambient: number;
   flames: number;
@@ -51,6 +53,8 @@ interface RoomLook {
   hidesBeyond: boolean;
   day: RoomDay;
   plain: PlainPicture | null;
+  waterOver: WaterOver | null;
+  movedLamps: readonly LampPicture[];
 }
 
 interface LightFrame {
@@ -205,5 +209,5 @@ interface Dust {
 
 export type {
   CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

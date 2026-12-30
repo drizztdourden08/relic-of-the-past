@@ -24,7 +24,9 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
     now.words = tiles.words.slice();
     now.isDark = room.isDark;
-    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, roomSources(project, room.index), now.base);
+    const sources = roomSources(project, room);
+    now.added = sources.added;
+    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
   };
 
   const goOn = (step: RoomStep): void => {
@@ -33,7 +35,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
       now.coming = made;
       return;
     }
-    Object.assign(now, { ...made, coming: null });
+    Object.assign(now, { ...made, coming: null, lampMark: 0 });
     renderer.setScenes([made.scene]);
   };
 

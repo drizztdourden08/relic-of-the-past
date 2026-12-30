@@ -14,25 +14,21 @@ float frayOf(Sheet sheet, float row) {
   return 0.3 + (3.6 * wide * wide + 1.6 * fine) * (0.35 + 0.75 * sheet.down);
 }
 
-vec3 sheetWater(vec2 at, Sheet sheet) {
-  float fray = frayOf(sheet, sheet.across > 0.0 ? 3.0 : 11.0);
-  if (sheet.side < fray) return sheet.rock;
-  vec3 color = atTheLip(bodyOf(at, sheet), at, sheet);
-  return sheet.side < fray + 1.0 ? mix(sheet.rock, color, 0.6) : color;
-}
+float jetReach(Sheet sheet) { return 7.0 + 3.6 * smoothstep(0.0, 26.0, sheet.top); }
 
-vec3 jetWater(vec2 at, Sheet sheet) {
-  float reach = 7.0 + 3.6 * smoothstep(0.0, 26.0, sheet.top), off = sheet.across / reach;
-  float inside = reach - abs(sheet.across) - 0.7 * frayOf(sheet, off > 0.0 ? 3.0 : 11.0);
-  if (inside < 0.0) return sheet.rock;
-  vec3 color = bodyOf(vec2(at.x - sheet.across + asin(clamp(off, -1.0, 1.0)) * reach * 1.25, at.y), sheet);
-  color *= 1.08 - 0.40 * smoothstep(0.1, 1.0, off) - 0.24 * smoothstep(0.55, 1.0, -off);
-  return color * mix(0.5, 1.0, inSteps(smoothstep(-0.5, 5.0, sheet.top), 0.0));
+vec3 jetWater(vec3 body, Sheet sheet) {
+  float reach = jetReach(sheet), off = sheet.across / reach;
+  if (reach - abs(sheet.across) < 0.7 * frayOf(sheet, off > 0.0 ? 3.0 : 11.0)) return sheet.rock;
+  body *= 1.08 - 0.40 * smoothstep(0.1, 1.0, off) - 0.24 * smoothstep(0.55, 1.0, -off);
+  return body * mix(0.5, 1.0, inSteps(smoothstep(-0.5, 5.0, sheet.top), 0.0));
 }
 
 vec3 fallingWater(vec2 area, Sheet sheet) {
-  vec2 at = floor(area + u_home) + 0.5;
-  return u_room > 0.5 ? jetWater(at, sheet) : sheetWater(at, sheet);
+  vec2 at = floor(area + u_home) + 0.5, round = at;
+  float reach = jetReach(sheet);
+  if (u_room > 0.5) round.x += asin(clamp(sheet.across / reach, -1.0, 1.0)) * reach * 1.25 - sheet.across;
+  vec3 body = bodyOf(round, sheet);
+  return u_room > 0.5 ? jetWater(body, sheet) : atTheLip(body, at, sheet);
 }
 `;
 

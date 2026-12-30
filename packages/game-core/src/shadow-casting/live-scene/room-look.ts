@@ -11,7 +11,7 @@ import { mixedColor } from './mixed-color';
 import { roomBase } from './room-base';
 import { roomDay } from './room-day';
 
-const roomLook = ({ project, core }: LiveFrame, room: CoreRoom, { hour, flames }: { hour: number; flames: number }): RoomLook => {
+const roomLook = ({ project, core }: LiveFrame, room: CoreRoom, { hour, flames }: { hour: number; flames: number }): Omit<RoomLook, 'waterOver' | 'movedLamps'> => {
   const { day, dayStrength, night, nightStrength, nightAlone, corners, lampsByDay, lamps, windows } = roomBase(project.rooms, roomLightsOf(room.index)?.place, room.index);
   const darkness = nightShare(hour), light = roomDay(project, hour, core.isRaining || core.stage < DRY_STAGE);
   const scaled = ([red, green, blue]: LightColor): LightColor => [red * windows, green * windows, blue * windows];

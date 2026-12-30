@@ -5,6 +5,7 @@ import { loadLightProject } from '@app/light-project';
 import { LESS_MOTION_QUERY, STILL_TIME } from './useHdWater.constants';
 import type { WaterFeedParams } from './useHdWater.type';
 import { wantsHdWater } from './wants-hd-water';
+import { waterRecord } from './water-record';
 import { waterSceneNow } from './water-scene-now';
 
 const useHdWaterFeed = ({ status, isWanted, canvasKey }: WaterFeedParams): void => {
@@ -16,7 +17,7 @@ const useHdWaterFeed = ({ status, isWanted, canvasKey }: WaterFeedParams): void 
     const arm = (isOn: boolean): void => {
       if (isArmed === isOn) return;
       isArmed = isOn;
-      armLightScene('water', isOn ? 'recordAllWading' : 'off');
+      armLightScene('water', isOn ? waterRecord() : 'off');
       if (!isOn) live.rest();
     };
     const follow = (time: number): void => {

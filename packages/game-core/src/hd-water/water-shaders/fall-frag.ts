@@ -11,6 +11,7 @@ const int POOL_DOWN = 44;
 const int GAP = 3;
 const float ON_ITS_WAY = 60.0;
 const float NO_FOOT = 255.0;
+const int SKIRT = 4;
 
 bool isFall(ivec2 at) {
   ivec2 size = textureSize(u_from, 0);
@@ -34,7 +35,17 @@ bool isPool(ivec2 at) {
 vec4 runsAt(ivec2 at) {
   float top = runOf(at, ivec2(0, -1), TALLEST), foot = runOf(at, ivec2(0, 1), TALLEST);
   bool isBorn = u_isRoom > 0.5 || isPool(at - ivec2(0, int(top) + 2)), isLanding = isPool(at + ivec2(0, int(foot) + 2));
-  return vec4(top + (isBorn ? 1.0 : ON_ITS_WAY), isLanding ? foot + 1.0 : NO_FOOT, runOf(at, ivec2(-1, 0), WIDEST) + 1.0, runOf(at, ivec2(1, 0), WIDEST) + 1.0);
+  return vec4(top + (isBorn ? 1.0 : ON_ITS_WAY), isLanding ? foot + 1.0 : NO_FOOT, runOf(at, ivec2(-1, 0), WIDEST) + 1.0, runOf(at, ivec2(1, 0), WIDEST) + 1.0) + vec4(0.0, 0.0, SKIRT, SKIRT);
+}
+
+vec4 skirtAt(ivec2 at) {
+  if (u_isRoom > 0.5 || isPool(at)) return vec4(0.0);
+  for (int far = 1; far <= SKIRT; far += 1) {
+    float aside = float(far);
+    if (isFall(at + ivec2(far, 0))) return runsAt(at + ivec2(far, 0)) + vec4(0.0, 0.0, -aside, aside);
+    if (isFall(at - ivec2(far, 0))) return runsAt(at - ivec2(far, 0)) + vec4(0.0, 0.0, aside, -aside);
+  }
+  return vec4(0.0);
 }
 
 float belowFall(ivec2 at) {
@@ -57,7 +68,8 @@ float wallRun(ivec2 at, int way) {
 
 void main() {
   ivec2 at = ivec2(v_at);
-  o_color = (isFall(at) ? runsAt(at) : vec4(0.0, isWallAgain(at) ? wallRun(at, -1) : 0.0, belowFall(at), isWallAgain(at) ? wallRun(at, 1) : 0.0)) / 255.0;
+  vec4 skirt = isFall(at) ? runsAt(at) : skirtAt(at);
+  o_color = (skirt.r > 0.0 ? skirt : vec4(0.0, isWallAgain(at) ? wallRun(at, -1) : 0.0, belowFall(at), isWallAgain(at) ? wallRun(at, 1) : 0.0)) / 255.0;
 }
 `;
 

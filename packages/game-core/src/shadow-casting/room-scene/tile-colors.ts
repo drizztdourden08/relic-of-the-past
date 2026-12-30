@@ -2,10 +2,10 @@
 import { tileReader, TILE_PX } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
 import { PALETTE_COLORS, PALETTE_MASK, PALETTE_SHIFT } from './room-scene.constants';
-import type { TilePixel } from './room-scene.type';
+import type { TileColors } from './room-scene.type';
 import { screenColor } from './screen-color';
 
-const tileColors = (tiles: AreaTiles): ((word: number) => TilePixel[]) => {
+const tileColors = (tiles: AreaTiles): TileColors => {
   const tileOf = tileReader(tiles);
   return (word) => {
     const palette = ((word >> PALETTE_SHIFT) & PALETTE_MASK) * PALETTE_COLORS;

@@ -24,11 +24,11 @@ uint waterAt(ivec2 cell, uint layer, vec3 plain) {
   return isMixed ? entry.g : 0u;
 }
 
-uint kindOf(uint entry, bool isWet) {
+uint kindOf(uint entry, float wet) {
   if (entry == 0u) return 0u;
   uint found = texelFetch(u_kinds, ivec2(int(entry), 0), 0).r;
-  bool isSure = found < 8u && u_room < 0.5;
-  return isSure || isWet ? found & 7u : 0u;
+  bool isSure = found < 8u && u_room < 0.5 && wet > 0.01;
+  return isSure || wet > 0.5 ? found & 7u : 0u;
 }
 
 float shareOf(uint layer, uint entry, vec3 plain) {

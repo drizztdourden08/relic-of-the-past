@@ -12,17 +12,19 @@ import { drawnOf } from './drawn-of';
 import { ROOM_SKY } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, RoomLook, ShownPlace } from './renderer.type';
+import { uploadLamps } from './upload-lamps';
 import { uploadPlain } from './upload-plain';
 
 const on = (part: object | null): number => (part ? 1 : 0);
 
-const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain, base, corners, lamps: lampShare, fire, hidesBeyond, day }: RoomLook): void => {
+const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain, waterOver, movedLamps, base, corners, lamps: lampShare, fire, hidesBeyond, day }: RoomLook): void => {
   const { gl, layers, passes, picture, mask } = renderer;
   const { view, time, strength } = frame;
   const { width, height } = view;
   const part = shown.at(-1);
   if (!part) return;
-  if (plain) uploadPlain(renderer, plain);
+  if (plain) uploadPlain(renderer, plain, waterOver);
+  uploadLamps(gl, part.slot, movedLamps);
   bakeLamps(renderer, part.slot);
   bakeBeams(renderer, part.slot, day);
   bakeSky(renderer, part.slot, ROOM_SKY, 'light');

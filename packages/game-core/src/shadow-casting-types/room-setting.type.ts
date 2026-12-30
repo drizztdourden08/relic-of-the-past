@@ -11,23 +11,10 @@ interface RoomBase {
   windows: number;
 }
 
-interface LaidTiles {
-  left: number;
-  top: number;
-  words: number[][];
-}
-
 interface RoomFix {
   surround?: number[];
   keepsSurround?: boolean;
   inside?: [col: number, row: number, cols: number, rows: number][];
-}
-
-interface AddedLamp extends LaidTiles {
-  room: string;
-  kind: string;
-  x: number;
-  y: number;
 }
 
 interface RoomSky {
@@ -47,10 +34,8 @@ interface RoomDaylight {
 
 interface RoomSettings {
   daylight: RoomDaylight | null;
-  showsAdded: boolean;
-  added: AddedLamp[];
   places: Record<string, RoomBase>;
   rooms: Record<string, Partial<RoomBase> & RoomFix>;
 }
 
-export type { AddedLamp, LaidTiles, RoomBase, RoomDaylight, RoomFix, RoomSettings, RoomSky };
+export type { RoomBase, RoomDaylight, RoomFix, RoomSettings, RoomSky };
