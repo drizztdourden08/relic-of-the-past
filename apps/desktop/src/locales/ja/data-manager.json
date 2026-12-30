@@ -246,7 +246,7 @@
   "settings-sections.label.hud-style": "ステータス表示スタイル",
   "settings-sections.label.input-while-unfocused": "非アクティブ時のコントローラー入力",
   "settings-sections.label.item-sheen": "アイテムの輝き",
-  "settings-sections.label.ja-file-select-style": "日本版のファイル選択スタイル",
+  "settings-sections.label.file-select-look": "ファイル選択",
   "settings-sections.label.linear-filtering": "リニアフィルタリング",
   "settings-sections.label.link-sprite": "リンクのスプライト",
   "settings-sections.label.sprite-replacement": "スプライトパック",

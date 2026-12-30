@@ -37,6 +37,10 @@ uint8 LanguageJa_NameGlyph(uint16 w);
 // select_file.c FileSelect_DrawFairy: the faerie's position on the Japanese screens.
 void GameHook_FileSelectFairy(uint8 *x, uint8 *y);
 
+// select_file.c SelectFile_Func5_DrawOams and SelectFile_Func6_DrawOams2: Link's spot beside a file, and that of
+// the death count under him, on the Japanese select screen (Link at 0x28, 0x45; the count at 0x34, 0x59).
+void GameHook_FileSelectHero(uint8 *x, uint8 *y, bool deaths);
+
 // select_file.c LoadFileSelectGraphics: VRAM word address of sprite sheet 0x6b (|orig| without the
 // Japanese font, SelectLayout_JapaneseFont). The Japanese font reaches past the US one, so the sheet
 // sits above it in both layouts.
