@@ -24,7 +24,14 @@ interface HouseDoor extends DoorParts {
   screenId: ScreenId;
 }
 
-type EntranceDoor = DungeonDoor | HouseDoor;
+interface PassageDoor extends DoorParts {
+  kind: 'passage';
+  cave: 'elder' | 'brothers' | 'return' | 'spectacle' | 'spiral' | 'ascension' | 'paradox' | 'bumper' | 'superbunny' | 'hookshot';
+  side: 'west' | 'east' | 'top' | 'middle' | 'bottom' | 'front' | 'back';
+  back: string;
+}
+
+type EntranceDoor = DungeonDoor | HouseDoor | PassageDoor;
 
 type EntranceGroups = readonly (readonly EntranceDoor[])[];
 
@@ -37,12 +44,13 @@ interface MovedEntrance {
 type SeedEntrances = readonly MovedEntrance[];
 
 type EntranceFields = {
-  dungeons: PickField; caves: PickField; shops: PickField; move: RangeField; worlds: SwitchField;
-  never: TicksField; stay: TicksField; keep: TicksField;
+  dungeons: PickField; caves: PickField; shops: PickField; passages: PickField; move: RangeField; worlds: SwitchField;
+  never: TicksField; stay: TicksField; keep: TicksField; hold: TicksField;
 };
 
 type EntranceSetting = ValuesOfFields<EntranceFields>;
 
 export type {
-  DungeonDoor, EntranceDoor, EntranceFields, EntranceGroups, EntranceId, EntranceSetting, HouseDoor, MovedEntrance, SeedEntrances,
+  DungeonDoor, EntranceDoor, EntranceFields, EntranceGroups, EntranceId, EntranceSetting, HouseDoor, MovedEntrance, PassageDoor,
+  SeedEntrances,
 };

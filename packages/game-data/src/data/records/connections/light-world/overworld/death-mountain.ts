@@ -144,11 +144,11 @@ const LW_OVERWORLD_DEATH_MOUNTAIN_CONNECTIONS: ConnectionRecord[] = [
   {
     id: 'connection-333',
     screenId: 'screen-041',
-    toConnectionId: 'connection-1307',
+    toConnectionId: 'connection-394',
     kind: 'entrance',
     placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
     canExit: true,
-    gameId: { entranceId: 28 },
+    gameId: { entranceId: 29 },
     tags: ['tag-074'],
   },
   {
@@ -1029,11 +1029,11 @@ const LW_OVERWORLD_DEATH_MOUNTAIN_CONNECTIONS: ConnectionRecord[] = [
   {
     id: 'connection-392',
     screenId: 'screen-016',
-    toConnectionId: 'connection-394',
+    toConnectionId: 'connection-1307',
     kind: 'entrance',
     placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
     canExit: true,
-    gameId: { entranceId: 22 },
+    gameId: { entranceId: 28 },
     tags: ['tag-074'],
   },
   {

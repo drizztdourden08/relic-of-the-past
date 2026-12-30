@@ -3,7 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import { dungeonNameText } from '../display-names/dungeon-name-text';
 import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
 import {
-  AMONG, DOOR_WAYS, KEEP_CHOICES, KEEP_GROUPS, NEVER_CHOICES, NEVER_GROUPS, STAY_CHOICES, STAY_GROUPS,
+  AMONG, DOOR_WAYS, HOLD_CHOICES, HOLD_GROUPS, KEEP_CHOICES, KEEP_GROUPS, NEVER_CHOICES, NEVER_GROUPS, STAY_CHOICES, STAY_GROUPS,
 } from './entrance-choices.constants';
 import { MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
 import { entrancePreview } from './entrance-preview';
@@ -17,7 +17,9 @@ const moveCaves = ({ caves }: FieldValues): boolean => caves === AMONG.value;
 
 const moveShops = ({ shops }: FieldValues): boolean => shops === AMONG.value;
 
-const moveAny = (values: FieldValues): boolean => moveDungeons(values) || moveCaves(values) || moveShops(values);
+const movePassages = ({ passages }: FieldValues): boolean => passages === AMONG.value;
+
+const moveAny = (values: FieldValues): boolean => [moveDungeons, moveCaves, moveShops, movePassages].some((move) => move(values));
 
 const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
   key: 'entrances',
@@ -34,6 +36,10 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
     },
     shops: {
       kind: 'pick', label: msg('randomizer-world:block.entrances.shops'), help: msg('randomizer-world:block.entrances.shops.help'),
+      of: DOOR_WAYS, start: 'original',
+    },
+    passages: {
+      kind: 'pick', label: msg('randomizer-world:block.entrances.passages'), help: msg('randomizer-world:block.entrances.passages.help', { get rock() { return dungeonNameText('dungeon-012'); } }),
       of: DOOR_WAYS, start: 'original',
     },
     move: {
@@ -53,6 +59,9 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
     },
     keep: {
       kind: 'ticks', label: msg('randomizer-world:block.entrances.keep'), of: KEEP_CHOICES, groups: KEEP_GROUPS, start: [], shown: moveShops,
+    },
+    hold: {
+      kind: 'ticks', label: msg('randomizer-world:block.entrances.hold'), of: HOLD_CHOICES, groups: HOLD_GROUPS, start: [], shown: movePassages,
     },
   },
   presets: [
@@ -80,6 +89,12 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
       label: msg('randomizer-world:block.entrances.preset.dungeons-and-caves'),
       help: msg('randomizer-world:block.entrances.preset.dungeons-and-caves.help'),
       common: { dungeons: AMONG.value, caves: AMONG.value, worlds: true },
+    },
+    {
+      id: 'everything',
+      label: msg('randomizer-world:block.entrances.preset.everything'),
+      help: msg('randomizer-world:block.entrances.preset.everything.help'),
+      common: { dungeons: AMONG.value, caves: AMONG.value, shops: AMONG.value, passages: AMONG.value, worlds: true },
     },
   ],
   preview: entrancePreview,
