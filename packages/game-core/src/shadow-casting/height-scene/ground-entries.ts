@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
-import { COMMON_GROUND, LOWEST_CLIFF } from './height-scene.constants';
+import { COMMON_GROUND, LOWEST_CLIFF, NEVER_ON_FACES, RARE_GROUND } from './height-scene.constants';
 import type { CliffSides, LevelCell } from './height-scene.type';
 
 const groundEntries = ({ cols, width, entries, palette, isInk }: AreaPixels, tiles: readonly LevelCell[], { low, high }: CliffSides, known: ReadonlySet<number>): Set<number> => {
@@ -24,7 +24,10 @@ const groundEntries = ({ cols, width, entries, palette, isInk }: AreaPixels, til
       faces += TILE_PX * TILE_PX;
     }
   }
-  const isGround = (color: number): boolean => ofColor(onGround, color) / plain > Math.max(COMMON_GROUND, ofColor(onFaces, color) / faces);
+  const isGround = (color: number): boolean => {
+    const below = ofColor(onGround, color) / plain, above = ofColor(onFaces, color) / faces;
+    return below > (above < NEVER_ON_FACES ? RARE_GROUND : Math.max(COMMON_GROUND, above));
+  };
   return new Set([...known, ...Array.from(palette.keys()).filter((entry) => entry > 0 && isInk[entry] !== 1 && isGround(palette[entry] ?? 0))]);
 };
 

@@ -11,6 +11,7 @@ uniform vec2 u_size;
 uniform vec3 u_sun;
 uniform float u_softness;
 uniform float u_highest;
+uniform float u_beyond;
 const int RAYS = 9;
 const int STEPS = 64;
 const int SIDES = 10;
@@ -33,7 +34,7 @@ Found toward(vec3 from, vec2 toSun, float start, float wide) {
   float reach = 1.2 + 0.9 * start;
   for (int i = 0; i < STEPS; i += 1) {
     vec2 at = from.xy + toSun * reach;
-    if (any(lessThan(at, vec2(0.0))) || any(greaterThan(at, u_size))) break;
+    if (any(lessThan(at, vec2(-u_beyond))) || any(greaterThan(at, u_size + u_beyond))) break;
     vec4 there = planAt(at);
     float slope = (there.r - from.z - 0.8) / reach;
     if (slope > ground.x) ground = vec3(slope, reach, there.a);
@@ -76,7 +77,7 @@ void main() {
   float up = sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw)));
   vec3 normal = vec3(surface.zw, up);
   vec3 from = standsAt(vec2(v_at.x, surface.x > 0.0 ? floor(v_at.y) + 0.5 : v_at.y), surface);
-  from.xy += normal.xy * 1.6;
+  from.xy = clamp(from.xy + normal.xy * 1.6, vec2(0.5), u_size - 0.5);
   bool isFace = surface.x < 0.0;
   if (isFace) from.z = planAt(v_at).r + 1.0;
   float wall = 1.0 - smoothstep(0.26, 0.5, up);
