@@ -152,5 +152,7 @@
   "statue-mirror.name": "Ciągnięcie powietrza",
   "statue-mirror.how": "Użyj lustra przy posągu, który można ciągnąć. Potem Link ciągnie powietrze.",
   "houlihan.name": "Ukryta komnata rupii",
-  "houlihan.how": "Wpadnij w dziurę z miejsca, którego gra nie zna, i wyląduj w ukrytej komnacie."
+  "houlihan.how": "Wpadnij w dziurę z miejsca, którego gra nie zna, i wyląduj w ukrytej komnacie.",
+  "surf-state.name": "Link bez perły",
+  "surf-state.how": "Pływaj jako królik w mrocznym jeziorze i strać tam ostatnie serce. Wróżka z butelki obudzi cię jako Linka. Kończy się to, gdy wyjdziesz z jaskini lub pałacu."
 }

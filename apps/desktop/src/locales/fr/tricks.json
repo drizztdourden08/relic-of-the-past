@@ -152,5 +152,7 @@
   "statue-mirror.name": "Tirer dans le vide",
   "statue-mirror.how": "Utilisez le miroir à côté d'une statue que l'on peut tirer. Link tire ensuite dans le vide.",
   "houlihan.name": "Salle de rubis cachée",
-  "houlihan.how": "Tombez dans un trou depuis un endroit que le jeu ne connaît pas et arrivez dans la salle cachée."
+  "houlihan.how": "Tombez dans un trou depuis un endroit que le jeu ne connaît pas et arrivez dans la salle cachée.",
+  "surf-state.name": "Link sans perle",
+  "surf-state.how": "Nagez en lapin dans le lac sombre et perdez-y votre dernier cœur. La fée de la bouteille vous réveille en Link. Cela prend fin quand vous sortez d'une grotte ou d'un palais."
 }

@@ -152,5 +152,7 @@
   "statue-mirror.name": "Tirare l'aria",
   "statue-mirror.how": "Usa lo specchio accanto a una statua che si può tirare. Poi Link tira il nulla.",
   "houlihan.name": "Stanza di rupie nascosta",
-  "houlihan.how": "Cadi in un buco da un posto che il gioco non conosce e arrivi nella stanza nascosta."
+  "houlihan.how": "Cadi in un buco da un posto che il gioco non conosce e arrivi nella stanza nascosta.",
+  "surf-state.name": "Link senza perla",
+  "surf-state.how": "Nuota da coniglio nel lago oscuro e fatti togliere lì l'ultimo cuore. La fata nella bottiglia ti risveglia come Link. Finisce quando esci da una grotta o da un palazzo."
 }

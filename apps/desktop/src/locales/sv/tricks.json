@@ -152,5 +152,7 @@
   "statue-mirror.name": "Dra i luften",
   "statue-mirror.how": "Använd spegeln bredvid en staty som går att dra i. Sedan drar Link i ingenting.",
   "houlihan.name": "Dolt rupierum",
-  "houlihan.how": "Fall i ett hål från en plats som spelet inte känner till och landa i det dolda rummet."
+  "houlihan.how": "Fall i ett hål från en plats som spelet inte känner till och landa i det dolda rummet.",
+  "surf-state.name": "Link utan pärla",
+  "surf-state.how": "Simma som kanin i den mörka sjön och förlora ditt sista hjärta där. Fen i flaskan väcker dig som Link. Det tar slut när du går ut ur en grotta eller ett palats."
 }

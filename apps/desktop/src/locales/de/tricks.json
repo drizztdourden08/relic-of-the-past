@@ -152,5 +152,7 @@
   "statue-mirror.name": "Luft ziehen",
   "statue-mirror.how": "Benutze den Spiegel neben einer Statue, die man ziehen kann. Link zieht danach an nichts.",
   "houlihan.name": "Versteckter Rubinraum",
-  "houlihan.how": "Fall von einer Stelle, die das Spiel nicht kennt, in ein Loch und lande im versteckten Raum."
+  "houlihan.how": "Fall von einer Stelle, die das Spiel nicht kennt, in ein Loch und lande im versteckten Raum.",
+  "surf-state.name": "Link ohne Mondperle",
+  "surf-state.how": "Schwimm als Hase im dunklen See und lass dir dort das letzte Herz nehmen. Die Fee aus der Flasche weckt dich als Link. Es endet, wenn du eine Höhle oder einen Palast verlässt."
 }

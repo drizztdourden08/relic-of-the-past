@@ -152,5 +152,7 @@
   "statue-mirror.name": "Tirar del aire",
   "statue-mirror.how": "Usa el espejo junto a una estatua de la que se puede tirar. Link tira luego de la nada.",
   "houlihan.name": "Sala de rupias oculta",
-  "houlihan.how": "Cae por un agujero desde un lugar que el juego no conoce y llega a la sala oculta."
+  "houlihan.how": "Cae por un agujero desde un lugar que el juego no conoce y llega a la sala oculta.",
+  "surf-state.name": "Link sin perla",
+  "surf-state.how": "Nada como conejo en el lago oscuro y deja que te quiten allí el último corazón. El hada de la botella te despierta como Link. Termina al salir de una cueva o palacio."
 }

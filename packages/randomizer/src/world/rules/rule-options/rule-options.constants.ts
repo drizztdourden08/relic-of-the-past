@@ -63,6 +63,7 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'tricks.hera-clips': asksFor('hera-clips'),
   'tricks.bunny-revival': asksFor('bunny-revival'),
   'tricks.ow-superbunny': asksFor('ow-superbunny'),
+  'tricks.surf-state': asksFor('surf-state'),
   'tricks.fairy-water': asksFor('fairy-water'),
 };
 

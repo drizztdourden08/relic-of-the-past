@@ -152,5 +152,7 @@
   "statue-mirror.name": "Puxar o ar",
   "statue-mirror.how": "Use o espelho ao lado de uma estátua que se pode puxar. Depois Link puxa o nada.",
   "houlihan.name": "Sala de rupias escondida",
-  "houlihan.how": "Caia num buraco de um lugar que o jogo não conhece e chegue à sala escondida."
+  "houlihan.how": "Caia num buraco de um lugar que o jogo não conhece e chegue à sala escondida.",
+  "surf-state.name": "Link sem pérola",
+  "surf-state.how": "Nade como coelho no lago escuro e perca lá o último coração. A fada da garrafa acorda você como Link. Acaba quando você sai de uma caverna ou palácio."
 }
