@@ -11,12 +11,13 @@
 // shop to the pyramid can lead through any place as well. What the player set down himself stays where it lies.
 //
 // Some follow in one world only. The old man and the locksmith join him again in the Light World, the monkey in
-// the Dark World, and the smith has the shape of the world he is in.
+// the Dark World, and the smith has the shape of the world the place belongs to.
 //
 // Outside a seed every answer is the vendored one and nothing is written.
 #include "companions.h"
 #include "game_hooks_internal.h"
 #include "minigames/seed_tables.h"
+#include "moved_entrances.h"
 #include "save_bytes.h"
 #include "session_marks.h"
 #include "src/load_gfx.h"
@@ -126,7 +127,7 @@ static void StayOutside(uint8 module_before) {
 
 static uint8 ShapeOf(uint8 who) {
   if (who != kSmith && who != kFrog) return who;
-  return savegame_is_darkworld ? kFrog : kSmith;
+  return GameHook_WorldOfPlace(savegame_is_darkworld) ? kFrog : kSmith;
 }
 
 static bool IsHisWorld(int place) {
@@ -158,6 +159,16 @@ static bool PlaysOutdoors(void) {
       && submodule_index == 0 && !flag_is_link_immobilized && link_player_handler_state == kPlayerState_Ground;
 }
 
+// Behind a moved door the smithy can stand in the other world, and the smiths know him only as a man.
+static bool PlaysIndoors(void) {
+  return player_is_indoors && main_module_index == MODULE_DUNGEON && submodule_index == 0 && !flag_is_link_immobilized;
+}
+
+static void TakeHisShape(void) {
+  uint8 shape = ShapeOf(follower_indicator);
+  if (shape != follower_indicator) Join(shape);
+}
+
 // Before an area loads its people, or the frog and the chest would stand there a second time.
 static bool LoadsOutdoors(void) {
   return main_module_index == MODULE_PRE_OVERWORLD;
@@ -168,7 +179,7 @@ void Companions_FrameEnd(uint8 module_before) {
   NoteWhoFollows();
   ForgetTheServed();
   if (ComesInside(module_before)) StayOutside(module_before);
+  if (PlaysOutdoors() || PlaysIndoors()) TakeHisShape();
   if (!LoadsOutdoors() && !PlaysOutdoors()) return;
   if (follower_indicator == kNobody && companions_wait) JoinTheNext();
-  if (PlaysOutdoors() && ShapeOf(follower_indicator) != follower_indicator) Join(ShapeOf(follower_indicator));
 }
