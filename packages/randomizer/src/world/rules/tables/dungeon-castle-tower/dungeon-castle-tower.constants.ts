@@ -6,21 +6,16 @@ import {
 import { hasSword, kill } from '../../helper-rules';
 import { STORY_EVENT, actGate, storyEvent } from '../../../events';
 import { compileRule } from '../../rule-eval';
-import { all, has, option } from '../../rule-node-build';
+import { option } from '../../rule-node-build';
 import { dungeonBossDefeat } from '../bosses';
-import { barrierRule } from '../../story-gate-rules';
 import type { RuleEntry } from '../../rule-entry.type';
-
-const SEAL_TAKES_HAMMER = compileRule(all(option('itemPower.hammerTowerSeal', true), has(ITEM.hammer)));
 
 const BLADELESS_SEED = compileRule(option('progressive.swordless', true));
 
 const CASTLE_TOWER_RULES: readonly RuleEntry[] = [
   {
     kind: 'exit', target: 'Agahnims Tower', mode: 'set',
-    rule: anyOf(
-      hasItem(ITEM.cape), actGate('check-314'), SEAL_TAKES_HAMMER, barrierRule, storyEvent(STORY_EVENT.agahnim1Beaten),
-    ),
+    rule: anyOf(hasItem(ITEM.cape), actGate('check-314'), storyEvent(STORY_EVENT.agahnim1Beaten)),
   },
   {
     kind: 'exit', target: 'Agahnim 1', mode: 'set',
