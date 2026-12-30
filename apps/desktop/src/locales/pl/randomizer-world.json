@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "Pozostaje wyłączone z tym seedem, bo usuwa sztuczkę: {fixes}.",
   "block.tricks.preview.on": "Włączone z tym seedem, bo sztuczka tego potrzebuje: {switches}.",
   "block.tricks.preview.safe": "Bezpieczny oryginalny nie działa ze sztuczkami, więc jest wyłączony dla tego seeda.",
-  "block.tricks.problem.none": "Zaznacz przynajmniej jedną sztuczkę albo wyłącz grupę."
+  "block.tricks.problem.none": "Zaznacz przynajmniej jedną sztuczkę albo wyłącz grupę.",
+  "block.tricks.palaces": "W pałacach",
+  "block.tricks.palaces.help": "Przejdź przez ścianę do innego pałacu albo wstań w Mrocznym Świecie jako Link bez Księżycowej Perły.",
+  "block.tricks.japanese": "Tylko wersja japońska",
+  "block.tricks.japanese.help": "To, na co pozwalała tylko pierwsza wersja japońska. Seed włącza to zachowanie."
 }

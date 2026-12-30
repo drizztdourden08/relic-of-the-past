@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "Fica desligado com esta seed, porque remove um truque: {fixes}.",
   "block.tricks.preview.on": "Ligado com esta seed, porque um truque precisa: {switches}.",
   "block.tricks.preview.safe": "Original seguro não é possível com truques, então fica desligado nesta seed.",
-  "block.tricks.problem.none": "Marque pelo menos um truque ou desligue o grupo."
+  "block.tricks.problem.none": "Marque pelo menos um truque ou desligue o grupo.",
+  "block.tricks.palaces": "Nos palácios",
+  "block.tricks.palaces.help": "Atravesse uma parede para outro palácio, ou levante-se como Link no Mundo Escuro sem a Pérola da Lua.",
+  "block.tricks.japanese": "Só versão japonesa",
+  "block.tricks.japanese.help": "O que só a primeira versão japonesa permitia. A seed ativa esse comportamento."
 }

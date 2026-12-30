@@ -1,6 +1,7 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
 import { allOf, hasItem, hasKeys } from '../../combinators';
+import { bombs } from '../../helper-rules';
 import type { Rule } from '../../../world.type';
 
 const BOOTS = hasItem(ITEM.pegasusBoots);
@@ -30,6 +31,7 @@ const PASSAGE_NEEDS: Readonly<Record<string, Rule>> = {
   'Isolated Ledge Clip': BOOTS_AND_EVERY_KEY,
   'Dark Death Mountain Descent (West)': BOOTS_AS_LINK,
   'Dark Death Mountain Descent (East)': BOOTS_AS_LINK,
+  'Misery Mire Wall Clip to Tower of Hera': allOf(BOOTS_AS_LINK, bombs()),
 };
 
 export { PASSAGE_NEEDS };

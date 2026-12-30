@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "Blijft uit bij deze seed, omdat het een truc weghaalt: {fixes}.",
   "block.tricks.preview.on": "Staat aan bij deze seed, omdat een truc het nodig heeft: {switches}.",
   "block.tricks.preview.safe": "Origineel veilig kan niet samen met trucs en staat dus uit bij deze seed.",
-  "block.tricks.problem.none": "Vink minstens één truc aan of zet de groep uit."
+  "block.tricks.problem.none": "Vink minstens één truc aan of zet de groep uit.",
+  "block.tricks.palaces": "In de paleizen",
+  "block.tricks.palaces.help": "Door een muur naar een ander paleis, of in de Duistere Wereld opstaan als Link zonder de Maanparel.",
+  "block.tricks.japanese": "Alleen Japanse versie",
+  "block.tricks.japanese.help": "Wat alleen de eerste Japanse versie toeliet. De seed zet dat gedrag aan."
 }

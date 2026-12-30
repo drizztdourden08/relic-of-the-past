@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "Bleibt bei diesem Seed aus, weil es einen Trick entfernt: {fixes}.",
   "block.tricks.preview.on": "Bei diesem Seed eingeschaltet, weil ein Trick es braucht: {switches}.",
   "block.tricks.preview.safe": "Original-sicher geht nicht mit Tricks und ist bei diesem Seed aus.",
-  "block.tricks.problem.none": "Wähle mindestens einen Trick oder schalte die Gruppe aus."
+  "block.tricks.problem.none": "Wähle mindestens einen Trick oder schalte die Gruppe aus.",
+  "block.tricks.palaces": "In den Palästen",
+  "block.tricks.palaces.help": "Durch eine Wand in einen anderen Palast, oder in der Schattenwelt ohne Mondperle als Link aufstehen.",
+  "block.tricks.japanese": "Nur japanische Fassung",
+  "block.tricks.japanese.help": "Was nur die erste japanische Fassung erlaubte. Der Seed schaltet dieses Verhalten ein."
 }

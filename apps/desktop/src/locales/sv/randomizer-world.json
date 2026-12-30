@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "Förblir av med det här fröet, eftersom det tar bort ett trick: {fixes}.",
   "block.tricks.preview.on": "Slås på med det här fröet, eftersom ett trick behöver det: {switches}.",
   "block.tricks.preview.safe": "Original säker går inte ihop med trick och är därför av för det här fröet.",
-  "block.tricks.problem.none": "Kryssa i minst ett trick eller slå av gruppen."
+  "block.tricks.problem.none": "Kryssa i minst ett trick eller slå av gruppen.",
+  "block.tricks.palaces": "I palatsen",
+  "block.tricks.palaces.help": "Gå genom en vägg till ett annat palats, eller res dig som Link i Mörkrets värld utan Månpärlan.",
+  "block.tricks.japanese": "Bara japanska versionen",
+  "block.tricks.japanese.help": "Det som bara den första japanska versionen tillät. Fröet slår på det beteendet."
 }

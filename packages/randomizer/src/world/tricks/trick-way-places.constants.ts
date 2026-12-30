@@ -8,6 +8,8 @@ const TRICK_WAY_PLACES: Readonly<Partial<Record<LogicTrickId, readonly RegionId[
   ],
   'bomb-jump': ['region-192'],
   'ow-boots-clip': ['region-007'],
+  'bunny-revival': ['region-197', 'region-228'],
+  'fairy-water': ['region-004', 'region-005', 'region-008', 'region-060'],
 };
 
 export { TRICK_WAY_PLACES };

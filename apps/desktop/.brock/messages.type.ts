@@ -9044,6 +9044,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.tricks.preview.on': { switches: string | number };
     'randomizer-world:block.tricks.preview.safe': Record<never, never>;
     'randomizer-world:block.tricks.problem.none': Record<never, never>;
+    'randomizer-world:block.tricks.palaces': Record<never, never>;
+    'randomizer-world:block.tricks.palaces.help': Record<never, never>;
+    'randomizer-world:block.tricks.japanese': Record<never, never>;
+    'randomizer-world:block.tricks.japanese.help': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

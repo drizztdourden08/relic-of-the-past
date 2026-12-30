@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "テクニックが使えなくなるため、このシードではオフのままです：{fixes}。",
   "block.tricks.preview.on": "テクニックに必要なため、このシードではオンになります：{switches}。",
   "block.tricks.preview.safe": "オリジナルセーフはテクニックと同時に使えないため、このシードではオフになります。",
-  "block.tricks.problem.none": "テクニックを一つ以上選ぶか、グループをオフにしてください。"
+  "block.tricks.problem.none": "テクニックを一つ以上選ぶか、グループをオフにしてください。",
+  "block.tricks.palaces": "神殿の中",
+  "block.tricks.palaces.help": "壁を抜けて別の神殿に出るか、ムーンパールなしで闇の世界でリンクとして立ち上がります。",
+  "block.tricks.japanese": "日本版のみ",
+  "block.tricks.japanese.help": "最初の日本版だけで可能だった動きです。シードがその動作をオンにします。"
 }

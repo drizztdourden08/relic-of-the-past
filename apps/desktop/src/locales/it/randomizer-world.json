@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "Resta disattivato con questo seed, perché toglie un trucco: {fixes}.",
   "block.tricks.preview.on": "Attivato con questo seed, perché un trucco ne ha bisogno: {switches}.",
   "block.tricks.preview.safe": "Originale sicura non è possibile con i trucchi, quindi è disattivata per questo seed.",
-  "block.tricks.problem.none": "Seleziona almeno un trucco o disattiva il gruppo."
+  "block.tricks.problem.none": "Seleziona almeno un trucco o disattiva il gruppo.",
+  "block.tricks.palaces": "Nei palazzi",
+  "block.tricks.palaces.help": "Passa da un muro in un altro palazzo, o rialzati come Link nel Mondo Oscuro senza la Perla Lunare.",
+  "block.tricks.japanese": "Solo versione giapponese",
+  "block.tricks.japanese.help": "Ciò che permetteva solo la prima versione giapponese. Il seed attiva quel comportamento."
 }

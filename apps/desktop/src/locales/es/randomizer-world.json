@@ -612,5 +612,9 @@
   "block.tricks.preview.off": "Queda desactivado con esta semilla, porque quita un truco: {fixes}.",
   "block.tricks.preview.on": "Se activa con esta semilla, porque un truco lo necesita: {switches}.",
   "block.tricks.preview.safe": "Original seguro no es posible con trucos, así que está desactivado con esta semilla.",
-  "block.tricks.problem.none": "Marca al menos un truco o desactiva el grupo."
+  "block.tricks.problem.none": "Marca al menos un truco o desactiva el grupo.",
+  "block.tricks.palaces": "En los palacios",
+  "block.tricks.palaces.help": "Pasa por una pared a otro palacio, o levántate como Link en el Mundo Oscuro sin la Perla Lunar.",
+  "block.tricks.japanese": "Solo versión japonesa",
+  "block.tricks.japanese.help": "Lo que solo permitía la primera versión japonesa. La semilla activa ese comportamiento."
 }
