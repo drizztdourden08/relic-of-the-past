@@ -48,7 +48,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   const floor = floorUnder(tiles, shown);
   markStandingFeet(draft.feet, levels, amongPixels(floor));
   const shade = overhangShade(levels);
-  markOverhangs(draft.feet, shade);
+  markOverhangs(draft.water, shade, draft.feet);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
   return { scene: { ...packed, lift: floorLift(shade, levels), windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
