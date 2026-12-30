@@ -13,7 +13,7 @@ import { levelWaters } from './level-waters';
 import { liftShores } from './lift-shores';
 import { openDoorways } from './open-doorways';
 
-const tileLevels = (area: AreaPixels, { screenId, levels, bridges = [], doorways = [] }: ScreenShadowData, waterLevel: number): LevelCell[] => {
+const tileLevels = (area: AreaPixels, { screenId, levels, bridges = [], doorways }: ScreenShadowData, waterLevel: number): LevelCell[] => {
   const ground = groundLevelsOf(screenId);
   if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
   const decks = bridgeCells(bridges, area.cols), isDeck = new Set(decks);
