@@ -374,3 +374,8 @@ Remembers what ffprobe said about a file, so it is asked once per file, not once
 ## apps/desktop/electron/tools/probe-file.ts
 
 What ffprobe says about one media file, or null when the tool is not installed, the file is not media, or the probe failed. Null is a normal answer, not an error. The probe gets 30 seconds, long enough for a large file on a cold disk and short enough not to hang the UI. Each file is asked once (see `probe-cache/`).
+
+## apps/desktop/electron/home-link/
+
+- `shakeHands` switches the usual check off and reads the certificate. Both callers decide before they write: `askHome` sends one fixed question and nothing else, and `openPinned` compares the SHA-256 and the dates first. No other caller may be added.
+- The phone's side is `HomeSocketPlugin.java` with `OneCertificate.java`. The app keeps no network security file, so Android goes on refusing unencrypted addresses.

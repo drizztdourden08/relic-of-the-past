@@ -4721,6 +4721,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hide-and-seek:problem.bad-name': Record<never, never>;
     'hide-and-seek:problem.other': Record<never, never>;
     'hide-and-seek:refused.states': Record<never, never>;
+    'home-link:not-host': Record<never, never>;
+    'home-link:expired': Record<never, never>;
+    'home-link:old-host': Record<never, never>;
+    'home-link:no-code': Record<never, never>;
+    'home-link:plain-room': Record<never, never>;
     'hub-contracts:copy-refusal.known': { id: string | number };
     'hub-contracts:copy-refusal.unknown': Record<never, never>;
     'hub-contracts:license.ccBy': Record<never, never>;

@@ -22,4 +22,6 @@ const FAILURE_TEXTS: Readonly<Record<string, Message>> = {
   refused: msg('race-lobby:failure.refused'),
 };
 
-export { FAILURE_TEXTS };
+const UNREACHED: ReadonlySet<string> = new Set(['connection-failed', 'connection-lost']);
+
+export { FAILURE_TEXTS, UNREACHED };
