@@ -4,6 +4,7 @@ import { log } from '@app/log-bus';
 import { textOf } from '@app/shell/text-bridge';
 import { resetGame, setAutoSaveConfig } from '@app/game';
 import { serializeToIni } from '@rotp/game-core';
+import { waitsForRoom } from '@app/game/hosted-room';
 import { mayPlayOnline } from '@app/game/race/may-play-online';
 import { raceSettingsForStart, raceTamper, withRacePacks } from '@app/game/race';
 import * as profileStore from '@app/storage/profile-store';
@@ -13,6 +14,7 @@ import { gateRandomizerBoot } from '@drizztdourden08/brock-randomizer/renderer';
 import { resetSession, setOnlineAllowed } from '@app/game/randomizer-client';
 import { DEFAULT_SLOT_NAME } from '@rotp/randomizer';
 import { onlineSlotName } from '@app/randomizer/rotp-randomizer/online-slot-name-slot';
+import { OPEN_GATE } from './open-gate.constants';
 import type { LoadProfileForGameDeps } from './useProfileManagement.type';
 import { ensureProfileAssets } from './ensure-profile-assets';
 import { loadInputProfile } from './load-input-profile';
@@ -64,7 +66,7 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     if (profile.randomizer) {
       setOnlineAllowed(mayPlayOnline(settings, profile.race));
       onlineSlotName.current = profile.randomizer.slotName ?? DEFAULT_SLOT_NAME;
-      const gate = await gateRandomizerBoot(profile.id, profile.randomizer);
+      const gate = waitsForRoom(profile) ? OPEN_GATE : await gateRandomizerBoot(profile.id, profile.randomizer);
       if (!gate.ok) {
         log.error(textOf(gate.detail));
         setLoadingProfile(null);
