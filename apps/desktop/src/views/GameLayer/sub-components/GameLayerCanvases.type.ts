@@ -9,10 +9,12 @@ interface GameLayerCanvasesProps {
   shadowCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
   groundCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
   seasonCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
+  snowCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
+  snowfallCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
   waterCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
   weatherCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
 }
 
-type EffectCanvases = Required<Pick<GameLayerCanvasesProps, 'shadowCanvasRef' | 'groundCanvasRef' | 'seasonCanvasRef' | 'waterCanvasRef' | 'weatherCanvasRef'>>;
+type EffectCanvases = Required<Pick<GameLayerCanvasesProps, 'shadowCanvasRef' | 'groundCanvasRef' | 'seasonCanvasRef' | 'snowCanvasRef' | 'snowfallCanvasRef' | 'waterCanvasRef' | 'weatherCanvasRef'>>;
 
 export type { EffectCanvases, GameLayerCanvasesProps };

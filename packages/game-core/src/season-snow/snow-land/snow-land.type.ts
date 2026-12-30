@@ -1,18 +1,8 @@
 /* @layer bridge-wasm @kind types */
-import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
-import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { LightScene } from '../../shadow-casting/height-scene';
 import type { FoundObject } from '../../shadow-casting/object-finding';
 
 type CoverKind = 'snow' | 'ash';
-
-interface SnowOrder {
-  area: number;
-  tiles: AreaTiles;
-  project: ShadowCastingProject;
-  screen: ScreenShadowData;
-  cover: CoverKind;
-}
 
 interface SnowLand {
   area: number;
@@ -65,4 +55,4 @@ interface CellPlace {
   worldY: number;
 }
 
-export type { CellPlace, CoverKind, LandFacts, SnowDraft, SnowLand, SnowOrder, TileFacts };
+export type { CellPlace, CoverKind, LandFacts, SnowDraft, SnowLand, TileFacts };

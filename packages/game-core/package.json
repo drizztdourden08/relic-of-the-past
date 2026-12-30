@@ -15,6 +15,7 @@
     ".": "./src/index.ts",
     "./land-builder": "./src/land-builder/index.ts",
     "./season-land": "./src/seasons/season-land/index.ts",
+    "./snow-land": "./src/season-snow/snow-land/index.ts",
     "./snes-color": "./src/snes-color/index.ts",
     "./mem-file-store": "./src/mem-file-store/index.ts",
     "./save-paths": "./src/save-paths/index.ts",

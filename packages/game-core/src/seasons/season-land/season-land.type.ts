@@ -25,17 +25,17 @@ interface SeasonOrder {
   project: ShadowCastingProject;
 }
 
-interface KnownSeasonLand {
-  land: SeasonLand;
+interface KnownSeasonLand<Land> {
+  land: Land;
   order: SeasonOrder;
   pictures: Uint16Array;
 }
 
-type SeasonLandMaker = (order: SeasonOrder) => Promise<SeasonLand | null>;
+type SeasonLandMaker<Land = SeasonLand> = (order: SeasonOrder) => Promise<Land | null>;
 
-interface SeasonLands {
-  of: (order: SeasonOrder) => SeasonLand | null;
-  find: (area: number) => SeasonLand | null;
+interface SeasonLands<Land = SeasonLand> {
+  of: (order: SeasonOrder) => Land | null;
+  find: (area: number) => Land | null;
   keep: (areas: readonly number[]) => void;
   isWorking: () => boolean;
   clear: () => void;

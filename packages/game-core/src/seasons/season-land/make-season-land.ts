@@ -1,8 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { kindsInSteps } from '../../hd-ground/ground-kinds';
-import type { GroundKinds } from '../../hd-ground/ground-kinds';
+import { allKinds } from '../../hd-ground/ground-kinds/all-kinds';
 import { readAreaPixels, TILE_PX } from '../../shadow-casting/area-tiles';
-import type { AreaPixels, AreaTiles } from '../../shadow-casting/area-tiles';
+import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { screenObjects } from '../../shadow-casting/height-scene';
 import type { ScreenShadowData } from '../../shadow-casting-types';
@@ -11,13 +10,6 @@ import { layGrass } from './lay-grass';
 import { layObject } from './lay-object';
 import { MARK_CHANNELS } from './season-land.constants';
 import type { LandDraft, SeasonLand, SeasonOrder } from './season-land.type';
-
-const allKinds = (tiles: AreaTiles): GroundKinds => {
-  const next = kindsInSteps(tiles);
-  let kinds = next();
-  while (!kinds) kinds = next();
-  return kinds;
-};
 
 const marksOf = ({ area, tiles, project }: SeasonOrder, pixels: AreaPixels, screen: ScreenShadowData): Uint8Array => {
   const width = tiles.cols * TILE_PX, height = tiles.rows * TILE_PX, kinds = allKinds(tiles);
