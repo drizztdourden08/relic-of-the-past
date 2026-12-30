@@ -2529,7 +2529,7 @@ void PrepareDungeonExitFromBossFight() {  // 80f945
   if (BYTE(dungeon_room_index) == 0x20) {
     sram_progress_indicator = 3;
     save_ow_event_info[2] |= 0x20;
-    savegame_is_darkworld ^= 0x40;
+    savegame_is_darkworld = GameHook_WorldAfterAgahnim(savegame_is_darkworld ^ 0x40);
     Sprite_LoadGraphicsProperties_light_world_only();
     Ancilla_TerminateSelectInteractives(0);
     link_disable_sprite_damage = 0;

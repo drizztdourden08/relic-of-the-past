@@ -1163,7 +1163,8 @@
     {"kind":"edge","from":1300,"walk":2,"to":"room:151","land":1296,"cost":40,"needs":["deed"]},
     {"kind":"edge","from":1556,"walk":2,"to":"room:151","land":1552,"cost":40,"needs":["deed"]},
     {"kind":"edge","from":2708,"walk":2,"to":"room:151","land":2704,"cost":40,"needs":["deed"]},
-    {"kind":"hole","from":3119,"walk":3,"to":"room:209","land":3123,"cost":60,"needs":["deed"]}
+    {"kind":"hole","from":3119,"walk":3,"to":"room:209","land":3123,"cost":60,"needs":["deed"]},
+    {"kind":"trick","from":3599,"walk":0,"to":"room:167","land":455,"cost":20,"needs":["trick:hera-clips","boots","bomb-throw"]}
    ]
   },
   "room:161": {

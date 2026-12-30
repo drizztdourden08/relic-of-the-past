@@ -1,0 +1,31 @@
+/* @layer shared-game @kind types */
+import type { DungeonId } from '@rotp/game-data';
+import type { PickField, RangeField, SwitchField, TicksField, ValuesOfFields } from '../setting-pattern';
+
+type EntranceId =
+  | 'eastern' | 'hera' | 'castle-tower' | 'dark-palace' | 'swamp' | 'skull-back' | 'thieves' | 'ice' | 'mire';
+
+interface EntranceDoor {
+  id: EntranceId;
+  world: 'light' | 'dark';
+  dungeonId: DungeonId;
+  way: string;
+  back: string;
+  entrance: number;
+  room: number;
+  area: number;
+}
+
+interface MovedEntrance {
+  door: EntranceId;
+  leadsTo: EntranceId;
+  isUnknown?: boolean;
+}
+
+type SeedEntrances = readonly MovedEntrance[];
+
+type EntranceFields = { dungeons: PickField; move: RangeField; worlds: SwitchField; never: TicksField };
+
+type EntranceSetting = ValuesOfFields<EntranceFields>;
+
+export type { EntranceDoor, EntranceFields, EntranceId, EntranceSetting, MovedEntrance, SeedEntrances };

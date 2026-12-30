@@ -18,6 +18,9 @@ const endOf = ({ exit }: RouteLeg): PathEnd => {
 
 const isAtDoor = ({ exit }: RouteLeg): boolean => (exit?.way?.needs ?? []).some((need) => need.startsWith(DOOR_NEED));
 
+const beyondTrick = (graph: AtlasGraph, [leg, next]: Route['legs'], has: Possessions): readonly number[] =>
+  (leg && next && trickOf(leg) !== null && next.place === leg.place ? next.cells.slice(0, legMarks(graph, next, has).free) : []);
+
 const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | null => {
   const [leg] = legs;
   const place = leg && graph.places.find(({ id }) => id === leg.place);
@@ -29,6 +32,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
     hasWork: false,
     lock: null,
     trick: trickOf(leg) as LogicTrickId | null,
+    beyond: beyondTrick(graph, legs, has).map((cell) => spotOf(cell, place.span)),
     jumps: leg.jumps,
     end: endOf(leg),
     atDoor: isAtDoor(leg),

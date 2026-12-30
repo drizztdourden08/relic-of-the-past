@@ -921,6 +921,10 @@
     {"kind":"border","from":13564,"walk":3,"to":"overworld:63","land":2627,"cost":12},
     {"kind":"border","from":15484,"walk":3,"to":"overworld:63","land":3586,"cost":12},
     {"kind":"border","from":274,"walk":0,"to":"overworld:45","land":3922,"cost":12},
+    {"kind":"trick","from":14762,"walk":0,"to":"overworld:53","land":7380,"cost":20,"needs":["trick:fairy-water","fairy","bomb-throw"]},
+    {"kind":"trick","from":14762,"walk":0,"to":"overworld:128","land":1039,"cost":20,"needs":["trick:fairy-water","fairy","bomb-throw"]},
+    {"kind":"trick","from":14762,"walk":0,"to":"overworld:15","land":268,"cost":20,"needs":["trick:fairy-water","fairy","bomb-throw"]},
+    {"kind":"trick","from":14762,"walk":2,"to":"overworld:129","land":15121,"cost":20,"needs":["trick:fairy-water","fairy","bomb-throw"]},
     {"kind":"whirlpool","from":11088,"walk":0,"to":"overworld:15","land":2448,"cost":40}
    ]
   },

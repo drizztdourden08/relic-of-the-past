@@ -10,17 +10,29 @@ own game, and the light lies over it.
 
 ## What you see
 
-- The sun casts long shadows. They start sharp at the foot of a tree or a wall and get softer with the distance.
+- Every thing has a height, and its shadow follows from it. At noon a bush has a shadow of a few pixels and a tree a long one. Near sunrise
+  and sunset all of them stretch.
+- A flame is low and close, so the same bush can throw a long shadow beside a torch.
+- With two flames near him Link has two paler shadows, one for each.
 - A roof has a bright side and a dark side, a tree is round, and corners are darker.
 - Link, people, enemies and the other players of a shared game cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
 - The shadows drawn into the original pictures go too: under trees and fences, beside houses, on the ground behind a cliff. With the light off they are back.
-- Windows glow, lamps light the ground in front of the door, water sparkles.
+- Windows glow, lamps light the ground in front of the door. Water lies flat and casts nothing.
+- Link gives light when he carries a light for dark rooms, such as the Lamp: more ahead of him than behind, and it swings after him when he turns.
 - The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
 Between two finished areas the light goes on while the picture scrolls. On the way to an area without light it fades.
 
-The light follows the story: rain and night at the start, dawn after the rain, a clear day once you own a pendant, a late afternoon
-after the castle tower.
+### Time of day
+
+| Setting | What happens |
+|---|---|
+| Moves | The sun crosses the sky, then the moon. **Length of a day** says how many minutes of play a day and a night take. |
+| Follows the story | Dawn after the rain, a clear day once you own a pendant, a late afternoon after the castle tower. |
+| Fixed | The light stays at the **Hour** you pick. |
+
+The time stands still in menus and texts, and it is not part of a save. It changes nothing in the rules of the game. The rainy night at the
+start keeps its own light in all three.
 
 In the mist of the Lost Woods the light holds back, so that enemies stay easy to see.
 
@@ -32,9 +44,10 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - Burning torches, braziers and wall lamps throw warm light. Walls stop it.
 - Link lights a torch or it burns down: the light comes and goes with it.
 - People and enemies near a flame cast a shadow away from it.
-- In a dark room the lamp gives its cone a warm color. The room stays as dark as the game makes it, and the light never points out something
-  the game hides.
-- A room without a flame looks as it always did.
+- In a dark room Link's flame takes the place of the cone. It reaches about as far, with a soft edge, and everything beyond stays black. With
+  the light off the cone is back.
+- The light never points out something the game hides, such as a hidden floor.
+- Every other room has a small light from above, with soft dark corners and a shadow under everybody.
 
 ## The Light Studio
 

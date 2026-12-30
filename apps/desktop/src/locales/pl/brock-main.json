@@ -31,5 +31,8 @@
   "folder.question": "Zezwolić {name} na odczyt i zapis w folderze {folder}?",
   "folder.allow": "Zezwól",
   "folder.deny": "Nie teraz",
-  "storage.export.pickFolder": "Wybierz miejsce na folder eksportu"
+  "storage.export.pickFolder": "Wybierz miejsce na folder eksportu",
+  "dialog.filter.all": "Wszystkie pliki",
+  "dialog.filter.files": "Pliki",
+  "storage.filter.zip": "Archiwum ZIP"
 }

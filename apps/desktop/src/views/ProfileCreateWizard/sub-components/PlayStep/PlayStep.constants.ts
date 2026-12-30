@@ -14,14 +14,15 @@ const playOptions = (t: I18n['t'], withArchipelago: boolean): SegmentOption<Play
   { value: 'race', label: t('race:play.race') },
 ];
 
-const itemOptions = (t: I18n['t']): SegmentOption<PlayItems>[] => [
-  { value: 'randomizer', label: t('race:items.randomizer') },
-  { value: 'original', label: t('race:items.original') },
-];
-
 const formOptions = (t: I18n['t']): SegmentOption<RaceRoomForm>[] => [
   { value: 'shared', label: t('race-lobby:items.ap-shared') },
   { value: 'own-copy', label: t('race-lobby:items.ap-same') },
+];
+
+const itemOptions = (t: I18n['t'], withRooms: boolean): SegmentOption<PlayItems>[] => [
+  { value: 'randomizer', label: t('race:items.randomizer') },
+  { value: 'original', label: t('race:items.original') },
+  ...(withRooms ? formOptions(t) : []),
 ];
 
 const raceWays = (settings: AppSettings): SegmentOption<RaceVia>[] => [

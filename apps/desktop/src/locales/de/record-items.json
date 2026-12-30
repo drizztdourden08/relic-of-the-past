@@ -187,5 +187,12 @@
   "item-201.name": "Schlüsselbund (Schildkrötenfelsen)",
   "item-202.name": "Schlüsselbund (Ganons Turm)",
   "item-203.name": "Skelettschlüssel",
-  "item-204.name": "Großer Skelettschlüssel"
+  "item-204.name": "Großer Skelettschlüssel",
+  "item-205.name": "Bombenfalle",
+  "item-206.name": "Schmerzfalle",
+  "item-207.name": "Hasenfalle",
+  "item-208.name": "Schwindelfalle",
+  "item-209.name": "Diebesfalle",
+  "item-210.name": "Magiefalle",
+  "item-211.name": "Leere-Tasche-Falle"
 }

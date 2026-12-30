@@ -2,7 +2,9 @@
 // Light of the scene, the switch and the one read the host makes per picture (light_scene.h).
 #include "game_hooks_internal.h"
 #include "light_scene.h"
+#include "light_scene_entries.h"
 #include "light_scene_mask.h"
+#include "light_scene_plain.h"
 #include "sprite_replace_table.h"
 
 uint8 g_light_scene_flags;
@@ -32,6 +34,9 @@ enum {
   kHeader_Facing,
   kHeader_RoomTiles,
   kHeader_RoomAttributes,
+  kHeader_Plain,
+  kHeader_Darkness,
+  kHeader_LinkLight,
   kHeader_Words,
 };
 
@@ -73,6 +78,8 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Room] = NamesRoom() ? dungeon_room_index : -1;
   s_header[kHeader_RoomLight] = RoomLight();
   s_header[kHeader_Facing] = link_direction_facing >> 1;
+  s_header[kHeader_Darkness] = dung_want_lights_out ? overworld_fixed_color_plusminus : 0;
+  s_header[kHeader_LinkLight] = GameHook_CarriesDarkRoomLight();
 }
 
 // |flags| is a set of kLightScene_*; 0 ends the record and gives its memory back.
@@ -81,6 +88,7 @@ void WasmLightSceneArm(int flags) {
   g_light_scene_flags = (uint8)flags;
   ReplaceWatch_SetLight((flags & kLightScene_Record) != 0);
   if (!(flags & kLightScene_Record)) LightMask_Free();
+  if ((flags & (kLightScene_Record | kLightScene_Entries)) != (kLightScene_Record | kLightScene_Entries)) LightEntries_Free();
 }
 
 // The address of the header above, or 0 while nothing is recorded. The mask stays 0 until a frame is drawn.
@@ -106,6 +114,8 @@ int WasmLightSceneFrame(void) {
   // cannot show them either.
   s_header[kHeader_RoomTiles] = (int32)(uintptr_t)dung_bg2;
   s_header[kHeader_RoomAttributes] = (int32)(uintptr_t)attributes_for_tile;
+  const LightPlain *plain = LightPlain_Last();
+  s_header[kHeader_Plain] = plain->fresh ? (int32)(uintptr_t)plain->data : 0;
   s_header[kHeader_IsFresh] = mask->fresh && mask->data != NULL;
   return (int)(uintptr_t)s_header;
 }
