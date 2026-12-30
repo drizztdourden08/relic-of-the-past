@@ -140,7 +140,7 @@ int WasmGetLiveRoomFlags(void) {
   // While a room change runs, the room number is already the next room's and the bits are still
   // the last room's. Only plain play reports the pair; any other moment names no room at all.
   bool settled = main_module_index == 7 && submodule_index == 0;
-  uint16 room = settled ? dungeon_room_index : 0xffff;
+  uint16 room = settled ? GameHook_RoomInPlay() : 0xffff;
   uint16 flags = settled ? dung_savegame_state_bits >> 4 : 0;
   PutU16(g_live_room_buf, 0, room);
   PutU16(g_live_room_buf, 2, flags);

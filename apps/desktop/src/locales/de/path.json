@@ -24,6 +24,7 @@
   "screens.label": "Anzahl der Bildschirme",
   "screens.description": "Eine kleine Zeile sagt, wie viele Bildschirme noch vor dir liegen.",
   "news.screens": "{count, plural, one {Noch # Bildschirm} other {Noch # Bildschirme}}",
+  "news.fly": "Flieg von hier: {place}",
   "news.not-yet": "Dorthin kommst du noch nicht.",
   "news.hidden": "Hier ist etwas versteckt.",
   "news.unknown": "Für diesen Check ist kein Weg bekannt.",

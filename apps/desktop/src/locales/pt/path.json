@@ -24,6 +24,7 @@
   "screens.label": "Número de telas",
   "screens.description": "Uma linha pequena diz quantas telas ainda faltam.",
   "news.screens": "{count, plural, one {Falta # tela} other {Faltam # telas}}",
+  "news.fly": "Voe daqui: {place}",
   "news.not-yet": "Você ainda não consegue chegar lá.",
   "news.hidden": "Há algo escondido aqui.",
   "news.unknown": "Nenhum caminho é conhecido para este check.",

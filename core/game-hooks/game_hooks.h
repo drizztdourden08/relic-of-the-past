@@ -1067,6 +1067,7 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 #include "palace_way_out.h"
 #include "room_change_step.h"
 #include "dead_end_guard.h"
+#include "room_in_play.h"
 
 // ─── The two games in the clearing of the flute boy (grove/) ───
 #include "grove/grove.h"
