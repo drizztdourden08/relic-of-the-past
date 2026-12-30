@@ -119,6 +119,10 @@ which leaves room there for the letters. `pressed` works in a menu. `keys` is 1 
 arrow keys are keys like the others and no D-pad. `fill` says how much of its square the button picture
 fills: 0.75 for most, another number where the controller file says so, and below 0.75 the picture is larger than its place.
 
+`dpadAt` of a controller file is the middle of the D-pad, in the same units as the places in `face`. Without it
+the D-pad stands under the middle of the face buttons. `drop` lays a button of the top row lower, as a share of
+`box`. The GameCube uses both: its D-pad is below and to the left, and Z sits in front of R.
+
 | Field | What it does |
 |-------|--------------|
 | `box`, `step`, `gap`, `rowGap` | the size of one button and the distances |
@@ -326,6 +330,27 @@ not on others, in the shell. A `where` cannot read the thing under the cursor. P
 The action `turn` counts quarter turns in `turned`, 0 to 3. A `hero` with
 `"turn": {"from": "data", "expr": "turned"}` shows Link from that side. He looks at the player again
 each time the menu opens.
+
+### Link with his gear
+
+The poses `guard`, `charge` and `bow` of a `hero` show Link with the sword, the shield, the tunic and the bow he
+has now. The game draws them itself (`core/game-hooks/hero_pose.c`). A pose with a sword or a bow he has not
+got is left out. In the layout editor, where no game runs, a plain pose stands in for them.
+
+A `link` with `hero` and `piece` ends on that piece of him and moves with it. `piece` is `sword`, `shield`,
+`mail`, `gloves` or `bow`. While the piece is not to be seen, the line fades to the strength in `faint`, and with 0
+it is gone. `to` is where it ends in the editor:
+
+```json
+{ "type": "link", "from": "gear-end#sword", "to": "gear-point-sword", "hero": "gear-link", "piece": "sword", "faint": 0, "dot": 2.2, "color": "$line", "width": 0.4 }
+```
+
+### The map button
+
+`{ "on": "map", "act": { "do": "show-map" } }` runs the `mapPresses` of the menu, so the button that opens the map
+in play opens it from every page too. `page_is_map` is 1 on that page. The press `stick-right` is the right stick
+pushed in, for what else a page needs, such as the order of a list. A controller without such a stick, the
+GameCube and the SNES among them, has it on the map button held down, and the row of hints says so.
 
 ### Title letters
 

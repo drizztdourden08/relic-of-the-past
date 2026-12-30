@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { isLink } from '../is-link';
+import { isPieceLink } from '../is-piece-link';
 import { childBoxes } from '../place-flow';
 import { childBoxesGrid } from '../place-grid';
 import { childBoxesRing } from '../place-ring';
@@ -19,8 +20,8 @@ const flowedBoxes = (node: HudContainer, box: Rect, unit: number, ctx: MeasureCo
 const childBoxesOf = (node: HudContainer, box: Rect, unit: number, ctx: MeasureContext): ChildBox[] => {
   const boxes = inView(node, flowedBoxes(node, box, unit, ctx), { box, unit }, ctx);
   if (!node.children.some(isLink)) return boxes;
-  const links = node.children.filter((child) => isLink(child) && resolveVisible(child, ctx));
-  return [...links.map((link) => ({ node: link, box })), ...boxes];
+  const links = node.children.filter((child) => isLink(child) && resolveVisible(child, ctx)).map((link) => ({ node: link, box }));
+  return [...links.filter(({ node: link }) => !isPieceLink(link)), ...boxes, ...links.filter(({ node: link }) => isPieceLink(link))];
 };
 
 export { childBoxesOf };

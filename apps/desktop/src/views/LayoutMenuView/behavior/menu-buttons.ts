@@ -8,16 +8,17 @@ import { getInputManager } from '@app/input/input-manager/get-input-manager';
 import { freeTriggers, sideSlots } from '@app/input/menu-presses';
 import { declaredDeviceFamily } from '../../HudLayoutView/behavior/declared-family';
 import { deviceFamilyOf } from '../../HudLayoutView/behavior/device-family';
+import { holdsForSecond } from './holds-for-second';
 
 const menuButtons = (
   bindings: ModernBindings | null, assignments: MenuGame['assignments'], fedFunctions?: readonly FunctionMapping[],
-): Pick<MenuGame, 'freeTriggers' | 'sideSlots' | 'slots'> => {
-  if (!bindings) return { slots: [], sideSlots: [], freeTriggers: [] };
+): Pick<MenuGame, 'freeTriggers' | 'holdsForSecond' | 'sideSlots' | 'slots'> => {
+  if (!bindings) return { slots: [], sideSlots: [], freeTriggers: [], holdsForSecond: false };
   const { slots } = bindings;
   const others = functionBindings(fedFunctions ?? getInputManager().getFunctionMappings());
   const use = { bindings, scheme: { assignments }, others };
   const kind = activeControllerKind(slots, deviceFamilyOf(slots, declaredDeviceFamily()));
-  return { slots, sideSlots: sideSlots(use), freeTriggers: freeTriggers(use, kind) };
+  return { slots, sideSlots: sideSlots(use), freeTriggers: freeTriggers(use, kind), holdsForSecond: holdsForSecond(use) };
 };
 
 export { menuButtons };

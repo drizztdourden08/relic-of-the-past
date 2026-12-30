@@ -3,6 +3,8 @@ import type { HudHeroPose, HudMenuPress, HudMenuVeil } from '@rotp/hud';
 import type { Facing, PlayerSheet, PoseState } from '@rotp/game-data';
 import type { GlyphSource } from '@rotp/input-mapping';
 import type { ResolvedRow } from '@rotp/packs';
+import type { HeroPoseKind } from '@rotp/game-core';
+import type { HeroPicture } from '@app/game/hero-picture';
 
 interface HudHeroFrame {
   state: PoseState;
@@ -19,6 +21,7 @@ interface HudMenuHero {
   row: ResolvedRow;
   poses: Partial<Record<HudHeroPose, HudHeroFrame>>;
   inGame?: HudHeroSpot | null;
+  equipped?: (kind: HeroPoseKind, step: number) => HeroPicture | null;
 }
 
 interface HudMenuDrawing {

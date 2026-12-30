@@ -5,7 +5,7 @@
   "$comment": "Plain white lines: hearts, magic and the counts in one column top left, the face buttons top right with the directional slots under them. The menu has three pages (Map & Log, Inventory, System) on thin white lines over a dark veil, and the quick menu is one strip of seven. Its colours are named in the palette. Screen sizes are in game pixels, 224 high.",
   "palette": {
     "veil": "#000000",
-    "missing": "#7e827c",
+    "missing": "#49504a",
     "ink": "#ffffff",
     "ink-soft": "#c3c6c2",
     "ink-dim": "rgba(233, 234, 231, 0.6)",
@@ -555,7 +555,7 @@
                           "start": "index == 0",
                           "presses": [
                             {
-                              "on": "map",
+                              "on": "stick-right",
                               "act": {
                                 "do": "wear"
                               },
@@ -1056,62 +1056,8 @@
         ]
       }
     },
-    "gear-point": {
-      "node": {
-        "kind": "element",
-        "id": "gear-point",
-        "element": {
-          "type": "spacer"
-        },
-        "size": {
-          "w": {
-            "px": 2.2
-          },
-          "h": {
-            "px": 2.2
-          }
-        },
-        "style": {
-          "background": "$ink",
-          "radius": 999
-        },
-        "place": {
-          "column": 1,
-          "row": 1
-        },
-        "$comment": "Where a line ends on Link. It is drawn over him, the line itself goes behind him."
-      }
-    },
-    "gear-line": {
-      "inputs": {
-        "from": {
-          "kind": "setting"
-        },
-        "to": {
-          "kind": "setting"
-        }
-      },
-      "node": {
-        "kind": "element",
-        "id": "gear-line",
-        "element": {
-          "type": "link",
-          "from": "@from",
-          "to": "@to",
-          "color": "$line",
-          "width": 0.4,
-          "bend": "elbow"
-        },
-        "size": {
-          "w": "fill",
-          "h": "fill"
-        },
-        "place": {
-          "column": 1,
-          "row": 1
-        }
-      }
-    },
+    "gear-point": {"node": {"kind": "element", "id": "gear-point", "$comment": "Where a line ends in the layout editor, where no game draws Link with his gear. Nothing is drawn here.", "element": {"type": "spacer"}, "size": {"w": {"px": 2.2}, "h": {"px": 2.2}}, "place": {"column": 1, "row": 1}}},
+    "gear-line": {"inputs": {"from": {"kind": "setting"}, "to": {"kind": "setting"}, "piece": {"kind": "setting"}}, "node": {"kind": "element", "id": "gear-line", "element": {"type": "link", "from": "@from", "to": "@to", "color": "$line", "width": 0.4, "bend": "elbow", "hero": "gear-link", "piece": "@piece", "faint": 0, "dot": 2.2}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "$comment": "From a piece of gear to the spot on Link where it is to be seen in his pose of the moment. While it is not to be seen there is no line."}},
     "pad-line": {
       "inputs": {
         "slot": {
@@ -2973,7 +2919,7 @@
       {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 79, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
       {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 15}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
       {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": 2}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
-      {"kind": "container", "id": "countdown", "$comment": "The smooth clock with the seconds in the letters of this HUD.", "layout": "grid", "columns": ["auto"], "rows": ["auto"], "justifyItems": "center", "alignItems": "center", "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "alignSelf": "end", "justifySelf": "center", "margin": {"bottom": 12}, "children": [{"kind": "element", "id": "countdown-clock", "element": {"type": "countdown", "variant": "smooth", "bare": true}, "place": {"column": 1, "row": 1}}, {"kind": "element", "id": "countdown-number", "element": {"type": "text", "value": {"from": "data", "expr": "countdown_seconds"}, "face": {"from": "font", "family": "sans", "size": 14, "weight": 700}, "color": "#ffffff", "stroke": {"width": 1.6, "color": "#000000"}, "align": "center"}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "countdown_active == 1"}}]}
+      {"kind": "container", "id": "countdown", "$comment": "The smooth clock with the seconds in the letters of this HUD.", "layout": "grid", "columns": ["auto"], "rows": ["auto"], "justifyItems": "center", "alignItems": "center", "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "alignSelf": "end", "justifySelf": "center", "margin": {"bottom": 12}, "children": [{"kind": "element", "id": "countdown-clock", "element": {"type": "countdown", "variant": "smooth", "bare": true}, "place": {"column": 1, "row": 1}}, {"kind": "element", "id": "countdown-number", "scale": {"from": "data", "expr": "countdown_seconds > 99 ? 0.74 : 1"}, "element": {"type": "text", "value": {"from": "data", "expr": "countdown_seconds"}, "face": {"from": "font", "family": "sans", "size": 9.6, "weight": 600}, "color": "#ffffff", "stroke": {"width": 0.7, "color": "#000000"}, "align": "center"}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "countdown_active == 1"}}]}
     ]
   },
   "notices": {
@@ -3628,7 +3574,7 @@
                   "id": "hints",
                   "direction": "row",
                   "gap": {
-                    "x": 12,
+                    "x": 10,
                     "y": 0
                   },
                   "align": "center",
@@ -3652,7 +3598,7 @@
                       "align": "center",
                       "visible": {
                         "from": "data",
-                        "expr": "has_focus == 1"
+                        "expr": "has_focus == 1 and second_by_hold == 0"
                       },
                       "children": [
                         {
@@ -3783,6 +3729,17 @@
                           }
                         }
                       ]
+                    },
+                    {
+                      "kind": "element",
+                      "id": "hint-stick-list",
+                      "element": {
+                        "type": "part",
+                        "name": "hint",
+                        "with": {
+                          "press": "stick-right"
+                        }
+                      }
                     },
                     {
                       "kind": "element",
@@ -5229,7 +5186,7 @@
             },
             "presses": [
               {
-                "on": "map",
+                "on": "stick-right",
                 "act": {
                   "do": "step-sort",
                   "list": "items"
@@ -5291,7 +5248,7 @@
             },
             "presses": [
               {
-                "on": "map",
+                "on": "stick-right",
                 "act": {
                   "do": "step-sort",
                   "list": "bottles"
@@ -5352,7 +5309,7 @@
             },
             "presses": [
               {
-                "on": "map",
+                "on": "stick-right",
                 "act": {
                   "do": "step-sort",
                   "list": "medallions"
@@ -5956,9 +5913,9 @@
                                 "zoom": 2.7,
                                 "facing": "down",
                                 "poses": [
-                                  {
-                                    "pose": "stand"
-                                  }
+                                  {"pose": "guard", "time": 2600},
+                                  {"pose": "charge", "time": 2200},
+                                  {"pose": "bow", "time": 1800, "step": 600}
                                 ]
                               },
                               "size": {
@@ -6052,7 +6009,8 @@
                     "name": "gear-line",
                     "with": {
                       "from": "gear-end#sword",
-                      "to": "gear-point-sword"
+                      "to": "gear-point-sword",
+                      "piece": "sword"
                     }
                   }
                 },
@@ -6064,7 +6022,8 @@
                     "name": "gear-line",
                     "with": {
                       "from": "gear-end#shield",
-                      "to": "gear-point-shield"
+                      "to": "gear-point-shield",
+                      "piece": "shield"
                     }
                   }
                 },
@@ -6076,7 +6035,8 @@
                     "name": "gear-line",
                     "with": {
                       "from": "gear-end#mail",
-                      "to": "gear-point-mail"
+                      "to": "gear-point-mail",
+                      "piece": "mail"
                     }
                   }
                 },
@@ -6088,7 +6048,8 @@
                     "name": "gear-line",
                     "with": {
                       "from": "gear-end#gloves",
-                      "to": "gear-point-gloves"
+                      "to": "gear-point-gloves",
+                      "piece": "gloves"
                     }
                   }
                 },
@@ -6100,7 +6061,8 @@
                     "name": "gear-line",
                     "with": {
                       "from": "gear-end#bow",
-                      "to": "gear-point-bow"
+                      "to": "gear-point-bow",
+                      "piece": "bow"
                     }
                   }
                 },
@@ -8186,6 +8148,7 @@
     "remember": true,
     "roleButtons": true,
     "presses": [
+      {"on": "map", "when": "(page_is_map == 0 or choice_log_view == 0) and carrying == 0 and bird_asked == 0 and (map_ready == 1 or world_ready == 1)", "act": {"do": "show-map"}, "hint": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}},
       {
         "on": "shoulder-left",
         "act": {

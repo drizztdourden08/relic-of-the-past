@@ -397,7 +397,7 @@
         "element": {
           "type": "controls",
           "box": 11,
-          "step": 13,
+          "step": {"from": "data", "expr": "keys == 1 ? 13 : 10.5"},
           "gap": 0,
           "rowGap": 5,
           "perRow": 4,
@@ -485,7 +485,7 @@
       }
     },
     "pad-button": {
-      "$comment": "One button: its item, and its letter small towards the middle of the group. Where the buttons do not stand around a middle the letter is on the left of the item.",
+      "$comment": "One button: its letter towards the middle of the group, and its item over the outer part of the letter. Where the buttons do not stand around a middle the letter is on the left of the item.",
       "node": {
         "kind": "container",
         "id": "pad-button",
@@ -496,16 +496,6 @@
         "alignItems": "start",
         "size": {"w": {"px": 11}, "h": {"px": 11}},
         "children": [
-          {
-            "kind": "element",
-            "id": "pad-item",
-            "visible": {"from": "data", "expr": "filled == 1"},
-            "element": {"type": "slot", "index": {"from": "data", "expr": "slot"}},
-            "size": {"w": {"px": 10}, "h": {"px": 10}},
-            "margin": {"left": 0.5, "top": 0.5},
-            "place": {"column": 1, "row": 1},
-            "style": {"shadow": [{"x": 0, "y": 0.5, "blur": 0.7, "color": "#000000", "opacity": 0.6}]}
-          },
           {
             "kind": "element",
             "id": "pad-letter-spot",
@@ -541,7 +531,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 8, "at": {"left": 1.5, "top": 9.5}}
+                      "with": {"size": 8, "at": {"left": 1.5, "top": 7}}
                     }
                   }
                 },
@@ -553,7 +543,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 8, "at": {"left": 1.5, "top": -6.5}}
+                      "with": {"size": 8, "at": {"left": 1.5, "top": -4}}
                     }
                   }
                 },
@@ -565,7 +555,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 8, "at": {"left": 9.5, "top": 1.5}}
+                      "with": {"size": 8, "at": {"left": 7, "top": 1.5}}
                     }
                   }
                 },
@@ -577,7 +567,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 8, "at": {"left": -6.5, "top": 1.5}}
+                      "with": {"size": 8, "at": {"left": -4, "top": 1.5}}
                     }
                   }
                 }
@@ -588,10 +578,20 @@
                 "element": {
                   "type": "part",
                   "name": "pad-letter",
-                  "with": {"size": 6, "at": {"left": -5.4, "top": 2.5}}
+                  "with": {"size": 6, "at": {"left": -3.6, "top": 3.4}}
                 }
               }
             }
+          },
+          {
+            "kind": "element",
+            "id": "pad-item",
+            "visible": {"from": "data", "expr": "filled == 1"},
+            "element": {"type": "slot", "index": {"from": "data", "expr": "slot"}},
+            "size": {"w": {"px": 8.6}, "h": {"px": 8.6}},
+            "margin": {"left": 1.2, "top": 1.2},
+            "place": {"column": 1, "row": 1},
+            "style": {"shadow": [{"x": 0, "y": 0.5, "blur": 0.7, "color": "#000000", "opacity": 0.6}]}
           },
           {
             "kind": "element",
@@ -657,7 +657,7 @@
                     "id": "pad-count-beside",
                     "element": {"type": "part", "name": "number", "with": {"of": "amount"}},
                     "scale": 0.4,
-                    "margin": {"left": 11.4, "top": 2.6},
+                    "margin": {"left": 10.8, "top": 2.6},
                     "place": {"column": 1, "row": 1},
                     "visible": {"from": "data", "expr": "has_amount == 1 and filled == 1"}
                   }
@@ -668,7 +668,7 @@
                 "id": "pad-count-under",
                 "element": {"type": "part", "name": "number", "with": {"of": "amount"}},
                 "scale": 0.4,
-                "margin": {"right": -1, "bottom": -2.4},
+                "margin": {"right": 0, "bottom": -1.4},
                 "place": {"column": 1, "row": 1},
                 "justifySelf": "end",
                 "alignSelf": "end",
@@ -719,8 +719,8 @@
             "kind": "element",
             "id": "lit-ground",
             "element": {"type": "spacer"},
-            "size": {"w": {"px": 12}, "h": {"px": 12}},
-            "margin": {"left": -0.5, "top": -0.5},
+            "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
+            "margin": {"left": 0.3, "top": 0.3},
             "place": {"column": 1, "row": 1},
             "style": {"background": "rgba(8, 10, 9, 0.9)"},
             "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
@@ -733,8 +733,8 @@
               "file": {"from": "data", "name": "picked.picture"},
               "box": {"w": 16, "h": 16}
             },
-            "size": {"w": {"px": 10}, "h": {"px": 10}},
-            "margin": {"left": 0.5, "top": 0.5},
+            "size": {"w": {"px": 8.6}, "h": {"px": 8.6}},
+            "margin": {"left": 1.2, "top": 1.2},
             "place": {"column": 1, "row": 1},
             "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
           },
@@ -742,8 +742,8 @@
             "kind": "element",
             "id": "lit-mark",
             "element": {"type": "part", "name": "focus-mark"},
-            "size": {"w": {"px": 13}, "h": {"px": 13}},
-            "margin": {"left": -1, "top": -1},
+            "size": {"w": {"px": 11.4}, "h": {"px": 11.4}},
+            "margin": {"left": -0.2, "top": -0.2},
             "visible": {
               "from": "data",
               "expr": "focus_slot == slot or picked_slot == slot or pressed == 1 or focused == 1"
@@ -784,7 +784,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 6, "at": {"left": -5.4, "top": 2.5}}
+                      "with": {"size": 6, "at": {"left": -3.6, "top": 3.4}}
                     }
                   }
                 },
@@ -796,7 +796,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 14, "at": {"left": -1.5, "top": 11.5}}
+                      "with": {"size": 17, "at": {"left": -3, "top": 7.5}}
                     }
                   }
                 },
@@ -808,7 +808,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 14, "at": {"left": -1.5, "top": -14.5}}
+                      "with": {"size": 17, "at": {"left": -3, "top": -13.5}}
                     }
                   }
                 },
@@ -820,7 +820,7 @@
                     "element": {
                       "type": "part",
                       "name": "pad-letter",
-                      "with": {"size": 14, "at": {"left": 11.5, "top": -1.5}}
+                      "with": {"size": 17, "at": {"left": 7.5, "top": -3}}
                     }
                   }
                 }
@@ -831,7 +831,7 @@
                 "element": {
                   "type": "part",
                   "name": "pad-letter",
-                  "with": {"size": 14, "at": {"left": -14.5, "top": -1.5}}
+                  "with": {"size": 17, "at": {"left": -13.5, "top": -3}}
                 }
               }
             }
@@ -1262,7 +1262,7 @@
           },
           {
             "kind": "container",
-            "id": "hints-right",
+            "id": "hints-right", "gap": {"x": 7},
             "direction": "row",
             "align": "center",
             "place": {"column": 3, "row": 1},
@@ -1270,8 +1270,13 @@
             "children": [
               {
                 "kind": "element",
-                "id": "hint-save",
+                "id": "hint-map",
                 "element": {"type": "part", "name": "hint", "with": {"press": "map"}}
+              },
+              {
+                "kind": "element",
+                "id": "hint-save",
+                "element": {"type": "part", "name": "hint", "with": {"press": "stick-right"}}
               },
               {
                 "kind": "element",
@@ -1986,7 +1991,7 @@
                   "id": "cross",
                   "$comment": "The D-pad is one picture in the middle of its four items.",
                   "element": {"type": "glyph", "position": "DPAD", "live": true},
-                  "size": {"w": {"px": 14}, "h": {"px": 14}},
+                  "size": {"w": {"px": 17}, "h": {"px": 17}},
                   "place": {"column": 1, "row": 1},
                   "justifySelf": "center",
                   "alignSelf": "center",
@@ -2100,6 +2105,7 @@
     "playHud": ["vitals", "buttons"],
     "exit": {"properties": ["opacity"], "duration": 200, "easing": "ease-in"},
     "presses": [
+      {"on": "map", "when": "page_is_map == 0 and carrying == 0 and bird_asked == 0 and (map_ready == 1 or world_ready == 1)", "act": {"do": "show-map"}, "hint": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}},
       {
         "on": "pause",
         "when": "carrying == 0",
@@ -2121,7 +2127,7 @@
       },
       {"on": "cancel", "when": "carrying == 0", "act": {"do": "close"}},
       {
-        "on": "map",
+        "on": "stick-right",
         "when": "carrying == 0 and panel_focus == 0 and bird_asked == 0",
         "act": {"do": "open-panel", "panel": "save"},
         "hint": {
@@ -2939,7 +2945,7 @@
               }
             }
           },
-          {"on": "map", "act": {"do": "close-panel"}}
+          {"on": "stick-right", "act": {"do": "close-panel"}}
         ],
         "root": {
           "kind": "container",

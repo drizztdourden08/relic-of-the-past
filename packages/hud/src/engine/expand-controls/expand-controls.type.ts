@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind types */
-import type { HudControls, HudControlSpot, HudControlsSpec } from '../../types/hud-controls';
+import type { HudControls, HudControlSpot, HudControlsSpec, HudSpotPlace } from '../../types/hud-controls';
 import type { HudNode } from '../../types/hud-node';
 import type { ExpandState } from '../expand.type';
 
@@ -37,6 +37,8 @@ interface ControlsPass {
   count: number;
   keys: number;
   fillOf: (slot: number) => number;
+  dropOf: (slot: number) => number;
+  dpadAt?: HudSpotPlace;
   expandNode: ExpandNode;
 }
 

@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind types */
 import type { HudMenuPress } from '@rotp/hud';
 import type { InputBinding, SlotIndex } from '@rotp/game-data';
+import type { ExtraVerbUse } from '@rotp/input-mapping';
 
 interface MenuTap {
   presses: readonly HudMenuPress[];
@@ -15,11 +16,18 @@ type MenuTapListener = (tap: MenuTap) => void;
 
 type MenuHeldListener = (presses: readonly HudMenuPress[]) => void;
 
+interface HoldWatch {
+  begin: (tap: MenuTap, nowMs: number) => void;
+  step: (isDown: boolean, nowMs: number) => void;
+  drop: () => void;
+}
+
 interface MenuReaderInput {
   onTap: MenuTapListener;
   onHeld?: MenuHeldListener;
   onTilt?: (tilt: number) => void;
   roleButtons?: boolean;
+  holdsForSecond?: (use: ExtraVerbUse) => boolean;
 }
 
-export type { MenuControl, MenuHeldListener, MenuReaderInput, MenuTap, MenuTapListener };
+export type { HoldWatch, MenuControl, MenuHeldListener, MenuReaderInput, MenuTap, MenuTapListener };

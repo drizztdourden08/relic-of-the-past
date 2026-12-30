@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import { isBindingDown, menuUse, schemeRuntime } from '@rotp/input-mapping';
+import { createHoldWatch } from './hold-second';
 import { menuControls } from './menu-controls';
 import { tellTilt } from './tell-tilt';
 import type { ExtraVerbUse, MenuReader } from '@rotp/input-mapping';
@@ -9,10 +10,15 @@ const isSameUse = (last: ExtraVerbUse | null, next: ExtraVerbUse): boolean =>
   last?.bindings.core === next.bindings.core && last.bindings.slots === next.bindings.slots && last.others === next.others
     && last.scheme === next.scheme;
 
-const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuReaderInput): MenuReader => {
+const isMap = ({ presses }: MenuControl): boolean => presses.includes('map');
+
+const createMenuReader = (input: MenuReaderInput): MenuReader => {
+  const { onTap, onHeld, onTilt, roleButtons = false, holdsForSecond } = input;
+  const watch = createHoldWatch(onTap);
   let read: ExtraVerbUse | null = null;
   let controls: MenuControl[] = [];
   let held: boolean[] = [];
+  let holds = false;
 
   return ({ sample, lens, fresh, others }) => {
     if (!lens) return onHeld?.([]);
@@ -20,14 +26,23 @@ const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuRe
     const moved = !isSameUse(read, use);
     if (moved) {
       read = use;
-      controls = menuControls(menuUse(use, roleButtons));
+      const menu = menuUse(use, roleButtons);
+      controls = menuControls(menu);
+      holds = holdsForSecond?.(menu) ?? false;
+      watch.drop();
     }
     const down = controls.map(({ binding }) => isBindingDown(binding, sample));
     const before = fresh || moved ? down : held;
     held = down;
     onHeld?.(controls.filter((_, i) => down[i]).flatMap(({ presses }) => presses));
     const tapped = controls.filter((_, i) => down[i] && !before[i]);
-    for (const { presses, slot } of tapped) onTap({ presses, slot });
+    const nowMs = performance.now();
+    for (const control of tapped) {
+      const { presses, slot } = control;
+      if (holds && isMap(control)) watch.begin({ presses, slot }, nowMs);
+      else onTap({ presses, slot });
+    }
+    watch.step(controls.some((control, i) => down[i] && isMap(control)), nowMs);
     tellTilt(sample, onTilt);
   };
 };
