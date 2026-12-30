@@ -55,7 +55,6 @@ const CLASSIC_SETTINGS: RaceSettings = {
   jaBombRecoil: false,
   oppositeDirections: false,
 
-  jaFileSelectStyle: false,
   langMenuScreens: true,
   langPauseWords: true,
   langMapLabels: true,
@@ -91,6 +90,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   clearOldRoomEnemies: false,
   coloredRupees: false,
   itemSheen: false,
+  fileSelectLook: 'original',
   titleScreen: 'original',
   originalTitle: 'us',
   titleMotion: 'still',

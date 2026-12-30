@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind barrel */
 export { columnsForSpriteChar } from './columns-for-sprite-char';
 export { drawnTextSize } from './drawn-text-size';
+export { evenAdvance } from './even-advance';
 export { fillWords } from './fill-words';
 export { isWords } from './is-words';
 export { resolveTextContent } from './resolve-text-content';
