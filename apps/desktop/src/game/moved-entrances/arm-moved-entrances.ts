@@ -4,8 +4,10 @@ import type { SeedEntrances } from '@rotp/randomizer';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { setSeedTableActive } from '../item-power';
 import { entranceDoorOf } from './entrance-door-of';
+import { entrancesNow } from './entrances-now';
 
 const armMovedEntrances = (entrances: SeedEntrances | undefined): void => {
+  entrancesNow.set(entrances);
   const mod = getModule();
   if (!mod) return;
   mod.ccall('WasmClearMovedEntrances', null, [], []);
