@@ -10,6 +10,8 @@ uniform float u_dark;
 uniform float u_mist;
 uniform float u_thick;
 uniform vec3 u_crownShade;
+uniform vec3 u_gloomColor;
+uniform float u_gloom;
 
 const vec3 FLASH_COLOR = vec3(0.86, 0.93, 1.06);
 
@@ -23,6 +25,7 @@ void main() {
     vec2 roof = canopyRoof(world);
     light *= mix(vec3(1.0), mix(u_crownShade, vec3(1.08, 1.03, 0.9), roof.x) * (1.0 - 0.2 * roof.y), u_canopy);
   }
+  light *= mix(vec3(1.0), u_gloomColor * (0.9 + 0.2 * bank), u_gloom);
   vec2 off = v_at / u_frame - 0.5;
   light *= 1.0 - 0.34 * u_dark * smoothstep(0.1, 0.62, dot(off, off) * 1.6);
   float side = clamp(0.78 + 0.5 * off.x * u_flash.w - 0.36 * off.y, 0.35, 1.1);
