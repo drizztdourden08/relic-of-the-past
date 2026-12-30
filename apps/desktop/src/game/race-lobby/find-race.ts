@@ -11,7 +11,7 @@ const findRace = async ({ server, code, romFile, displayName }: FindRaceInput): 
   const config = await raceJoinConfig({ server, lobby: { code }, displayName });
   const seen: { check: RaceCheck | null } = { check: null };
   return new Promise((resolve) => {
-    const session = raceLobbyPort.join(config, { checkSetup: checkRaceHere(romFile, (check) => { seen.check = check; }) });
+    const session = raceLobbyPort.join(config, { code, checkSetup: checkRaceHere(romFile, (check) => { seen.check = check; }) });
     const stop = session.subscribe((_event, { failure, setupCheck, status }) => {
       if (failure !== null) finish({ ok: false, text: failureText(failure) });
       else if (setupCheck.status === 'failed') finish({ ok: false, text: setupCheck.problem.message });

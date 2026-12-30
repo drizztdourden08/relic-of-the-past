@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { joinPlayLobby } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { PlaySession } from '@drizztdourden08/brock-randomizer/archipelago';
-import { createMainSocket } from '@drizztdourden08/brock-randomizer/renderer';
+import { lobbySocketFor } from '@app/home-link';
 import { raceJoinConfig } from '../race-lobby/race-join-config';
 import { CAPABILITIES, RECONNECTS } from './play-lobby.constants';
 import type { LobbyPlace, OpenLobby } from './play-lobby.type';
@@ -14,7 +14,7 @@ const joinLobby = async (play: OpenLobby['play'], { server, code, name, joinToke
     token: token ?? null,
     ...(hostToken === undefined ? {} : { hostToken }),
   });
-  return joinPlayLobby({ ...config, capabilities: CAPABILITIES[play] }, { createSocket: createMainSocket, maxReconnects: RECONNECTS });
+  return joinPlayLobby({ ...config, capabilities: CAPABILITIES[play] }, { createSocket: lobbySocketFor(code), maxReconnects: RECONNECTS });
 };
 
 export { joinLobby };

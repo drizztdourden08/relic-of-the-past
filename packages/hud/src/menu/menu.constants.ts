@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { MAP_ENTRY_NUMBERS } from '../data/variables/map-page-variables-table.constants';
-import type { HudMenuPress } from '../types/hud-interact';
+import type { HudMenuPress, HudWords } from '../types/hud-interact';
 import type { HudMenuScope } from './menu-data.type';
 
 const ENTRY_NUMBERS: HudMenuScope['numbers'] = {
@@ -20,4 +20,11 @@ const SLOT_PRESSES: ReadonlySet<HudMenuPress> = new Set<HudMenuPress>([
   'confirm', 'cancel', 'face-top', 'face-left', 'shoulder-left', 'shoulder-right', 'trigger-left', 'trigger-right',
 ]);
 
-export { DIRECTIONS, ENTRY_NUMBERS, FOCUS_PREFIX, ITEM_PREFIX, PICKED_PREFIX, SLOT_PRESSES };
+const HELD_WORDS: HudWords = {
+  words: {
+    en: 'Hold: {held}', de: 'Halten: {held}', es: 'Mantener: {held}', fr: 'Maintenir : {held}', it: 'Tieni premuto: {held}',
+    ja: '長押し: {held}', nl: 'Vasthouden: {held}', pl: 'Przytrzymaj: {held}', pt: 'Segurar: {held}', sv: 'Håll in: {held}',
+  },
+};
+
+export { DIRECTIONS, ENTRY_NUMBERS, FOCUS_PREFIX, HELD_WORDS, ITEM_PREFIX, PICKED_PREFIX, SLOT_PRESSES };

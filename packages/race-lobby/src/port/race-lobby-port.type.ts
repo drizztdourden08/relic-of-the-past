@@ -22,7 +22,7 @@ type RaceOpenResult = { ok: true; lobby: RaceLobbyRef } | { ok: false; failure: 
 
 interface RaceLobbyPort {
   open: (config: RaceOpenConfig) => Promise<RaceOpenResult>;
-  join: (config: RaceJoinConfig, deps: RaceJoinDeps) => RaceSession;
+  join: (config: RaceJoinConfig, deps: RaceJoinDeps & { code: string | null }) => RaceSession;
 }
 
 export type { RaceLobbyPort, RaceLobbyRef, RaceOpenConfig, RaceOpenResult };

@@ -12,6 +12,7 @@ interface PlayerFileInput {
   deliverable?: DeliverableSets;
   deathLink?: boolean;
   race?: RacePlayerBlock;
+  isPacked?: boolean;
 }
 
 export type { PlayerFileInput };
