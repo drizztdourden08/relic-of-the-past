@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 const WET_POOLS = `
-uniform vec4 u_puddles[12];
+uniform vec4 u_puddles[23];
 uniform vec4 u_puddleRooms;
 float wetHash(vec2 at) {
   vec3 p = fract(vec3(at.xyx) * 0.1031);
@@ -13,11 +13,12 @@ float wetNoise(vec2 at) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(wetHash(cell), wetHash(cell + vec2(1.0, 0.0)), f.x), mix(wetHash(cell + vec2(0.0, 1.0)), wetHash(cell + vec2(1.0)), f.x), f.y);
 }
-bool hasPuddle(vec2 room) {
+float puddleSize(vec2 room) {
   vec2 at = room - u_puddleRooms.xy;
-  if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, u_puddleRooms.zw))) return false;
-  int number = int(at.y * u_puddleRooms.z + at.x), word = number / 24;
-  return ((uint(u_puddles[word / 4][word % 4]) >> uint(number % 24)) & 1u) == 1u;
+  if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, u_puddleRooms.zw))) return 0.0;
+  int number = int(at.y * u_puddleRooms.z + at.x), word = number / 12;
+  uint size = (uint(u_puddles[word / 4][word % 4]) >> uint(number % 12 * 2)) & 3u;
+  return size == 0u ? 0.0 : size == 1u ? 1.0 : size == 2u ? 0.7 : 0.48;
 }
 float puddleAt(vec2 world) {
   const vec2 ROOM = vec2(40.0, 28.0);
@@ -26,13 +27,16 @@ float puddleAt(vec2 world) {
   for (int down = -1; down <= 1; down += 1) {
     for (int over = -1; over <= 1; over += 1) {
       vec2 beside = cell + vec2(float(over), float(down));
-      if (!hasPuddle(beside)) continue;
+      float scale = puddleSize(beside);
+      if (scale == 0.0) continue;
       vec2 middle = (beside + 0.2 + 0.6 * vec2(wetHash(beside + vec2(0.0, 5.0)), wetHash(beside + vec2(3.0, 0.0)))) * ROOM;
       float size = wetHash(beside + vec2(11.0, 1.0)), wide = 2.6 + 13.0 * size * size * size, flatness = 0.4 + 0.18 * wetHash(beside + vec2(1.0, 9.0));
-      nearest = min(nearest, (length((world - middle) / vec2(wide, wide * flatness)) - 1.0) * wide * 0.65);
+      vec2 from = (world - middle) / scale, form = from + middle;
+      float edge = (length(from / vec2(wide, wide * flatness)) - 1.0) * wide * 0.65;
+      nearest = min(nearest, edge + 4.2 * (wetNoise(form / vec2(7.0, 4.8) + 3.0) - 0.5) + 1.6 * (wetNoise(form / vec2(2.8, 2.1) + 9.0) - 0.5));
     }
   }
-  return nearest + 4.2 * (wetNoise(world / vec2(7.0, 4.8) + 3.0) - 0.5) + 1.6 * (wetNoise(world / vec2(2.8, 2.1) + 9.0) - 0.5);
+  return nearest;
 }
 float bareAt(vec3 color) {
   float top = max(color.r, max(color.g, color.b));

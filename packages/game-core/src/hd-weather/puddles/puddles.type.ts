@@ -2,6 +2,8 @@
 import type { RainGround } from '../rain-ground/rain-ground.type';
 import type { Standing } from '../woods/woods.type';
 
+type Cover = 'bare' | 'grown';
+
 interface Puddle {
   x: number;
   y: number;
@@ -9,9 +11,22 @@ interface Puddle {
   flatness: number;
 }
 
+interface PlacedPuddle {
+  room: number;
+  size: number;
+  order: number;
+}
+
 interface Land {
   standing: Standing;
   ground: RainGround;
+}
+
+interface PuddleDraft {
+  bare: PlacedPuddle[];
+  grown: PlacedPuddle[];
+  wanted: number;
+  room: number;
 }
 
 interface PuddleInputs {
@@ -19,4 +34,12 @@ interface PuddleInputs {
   lists: { u_puddles: Float32Array };
 }
 
-export type { Land, Puddle, PuddleInputs };
+interface PuddlesNow {
+  standing: Standing | null;
+  area: number;
+  time: number;
+  next: (() => PuddleInputs | null) | null;
+  found: PuddleInputs;
+}
+
+export type { Cover, Land, PlacedPuddle, Puddle, PuddleDraft, PuddleInputs, PuddlesNow };
