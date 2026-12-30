@@ -17,7 +17,7 @@ import { readSessionSlice } from './read-session-slice';
 import { readSpriteSlice } from './read-sprite-slice';
 import { readTrackerSlice } from './read-tracker-slice';
 import { sliceSource } from './slice-source';
-import { steadyLists } from './steady-lists';
+import { steadySlice } from './steady-slice';
 import { MIRROR_SLICE } from './widget-mirror.constants';
 import type { NamesSlice, SessionSlice, SpriteSlice, TrackerSlice } from './widget-mirror.type';
 
@@ -39,7 +39,7 @@ const shareGameWithWidgets = (): void => {
     kind: MIRROR_SLICE.names, pick: (state: NamesSlice) => state,
   });
   shareWithWidgets(sessionSource(), { kind: MIRROR_SLICE.session, pick: (state: SessionSlice) => state });
-  shareWithWidgets(trackerSource(), { kind: MIRROR_SLICE.tracker, pick: steadyLists<TrackerSlice>() });
+  shareWithWidgets(trackerSource(), { kind: MIRROR_SLICE.tracker, pick: steadySlice<TrackerSlice>() });
   shareWithWidgets(usePathGuideStore, {
     kind: MIRROR_SLICE.path, pick: ({ target, news, screens, palace }): PathGuideShown => ({ target, news, screens, palace }),
   });
