@@ -17,6 +17,8 @@ void main() {
   vec2 area = v_at + u_view;
   bool isInside = all(greaterThanEqual(area, vec2(0.0))) && all(lessThan(area, u_size));
   if (layer < 1u || layer > 2u || kind == 0u || !isInside) return;
+  vec2 at = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN;
+  area = at - u_home;
   vec4 field = texture(u_field, area / u_size);
   float fall = smoothstep(0.35, 0.65, field.a);
   vec3 color = mix(openWater(area, v_at, field), fallingWater(area), fall);

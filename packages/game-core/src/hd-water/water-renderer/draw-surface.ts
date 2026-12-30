@@ -20,7 +20,7 @@ const drawSurface = (water: WaterGl, frame: WaterFrame): void => {
   const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
   surface.run({
     target, isFlipped: true, box: [0, 0, width, height],
-    textures: { u_picture: picture, u_mask: mask, u_entries: entries, u_kinds: field.kinds, u_field: field.layer.texture },
+    textures: { u_picture: picture, u_mask: mask, u_entries: entries, u_kinds: field.kinds, u_field: field.layer.texture, u_open: field.open },
     floats: { u_time: frame.time / 1000, u_zoom: target.width / width, u_bright: frame.brightness, u_strength: frame.strength },
     vectors: { u_view: [frame.left, frame.top], u_home: home, u_frame: [width, height], u_size: [field.width, field.height] },
     lists: { u_tones: frame.tones },

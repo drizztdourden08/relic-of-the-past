@@ -9,6 +9,7 @@ uniform usampler2D u_mask;
 uniform usampler2D u_entries;
 uniform usampler2D u_kinds;
 uniform sampler2D u_field;
+uniform sampler2D u_open;
 uniform vec4 u_tones[5];
 uniform vec2 u_view;
 uniform vec2 u_home;
@@ -19,6 +20,7 @@ uniform float u_time;
 uniform float u_bright;
 uniform float u_strength;
 
+const float GRAIN = 2.0;
 vec3 tone(int kind) { return u_tones[kind].rgb; }
 float hash(vec2 at) {
   vec3 p = fract(vec3(at.xyx) * 0.1031);

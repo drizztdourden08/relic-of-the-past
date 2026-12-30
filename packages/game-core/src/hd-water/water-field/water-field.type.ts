@@ -11,6 +11,7 @@ interface FieldPasses {
 interface WaterField {
   layer: Layer;
   kinds: WebGLTexture;
+  open: WebGLTexture;
   width: number;
   height: number;
 }

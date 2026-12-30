@@ -6,6 +6,7 @@ import { destroyFBO } from '../../webgl/gl-helpers';
 import { ATLAS_SIDE, ENTRY_COUNT, TILES_ACROSS } from '../water-ground';
 import type { WaterGround } from '../water-ground';
 import { numberTexture } from './number-texture';
+import { shareTexture } from './share-texture';
 import type { FieldPasses, WaterField } from './water-field.type';
 
 const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: WaterGround): WaterField => {
@@ -16,6 +17,7 @@ const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: Wate
   const atlas = numberTexture(gl, { data: ground.atlas, width: ATLAS_SIDE, height: ATLAS_SIDE });
   const falls = numberTexture(gl, { data: ground.falls, width: TILES_ACROSS, height: TILES_ACROSS });
   const kinds = numberTexture(gl, { data: ground.kinds.classes, width: ENTRY_COUNT, height: 1 });
+  const open = shareTexture(gl, { data: ground.open, width: ground.cols, height: ground.rows });
   const classes = layer(), half = layer(), distance = layer(), spread = layer(), field = layer();
   const twice = (pass: GlPass, target: Layer): void => {
     pass.run({ target: half, box, textures: { u_from: classes.texture }, vectors: { u_step: [1, 0] } });
@@ -27,7 +29,7 @@ const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: Wate
   passes.field.run({ target: field, box, textures: { u_classes: classes.texture, u_distance: distance.texture, u_spread: spread.texture } });
   for (const { framebuffer, texture } of [classes, half, distance, spread]) if (framebuffer) destroyFBO(gl, { framebuffer, texture });
   for (const texture of [words, atlas, falls]) gl.deleteTexture(texture);
-  return { layer: field, kinds, width, height };
+  return { layer: field, kinds, open, width, height };
 };
 
 export { bakeField };

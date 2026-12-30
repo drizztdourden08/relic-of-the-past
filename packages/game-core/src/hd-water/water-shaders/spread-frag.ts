@@ -5,13 +5,13 @@ in vec2 v_at;
 out vec4 o_color;
 uniform sampler2D u_from;
 uniform vec2 u_step;
-const int REACH = 14;
+const int REACH = 9;
 void main() {
   ivec2 at = ivec2(v_at), way = ivec2(u_step), last = textureSize(u_from, 0) - 1;
   vec4 sum = vec4(0.0);
   float whole = 0.0;
   for (int away = -REACH; away <= REACH; away += 1) {
-    float share = exp(-float(away * away) / 50.0);
+    float share = exp(-float(away * away) / 18.0);
     vec4 there = texelFetch(u_from, clamp(at + way * away, ivec2(0), last), 0);
     sum += share * there;
     whole += share;

@@ -10,6 +10,7 @@ interface WaterGround {
   words: Uint16Array;
   atlas: Uint8Array;
   falls: Uint8Array;
+  open: Uint8Array;
   kinds: WaterKinds;
 }
 
