@@ -5,7 +5,7 @@ import { askHome } from './ask-home';
 import { createHomeSockets } from './create-home-sockets';
 
 const registerHomeLinkHandlers = ({ handle }: Pick<MainContext, 'handle'>): void => {
-  const watched = new WeakSet<object>();
+  const watched = new WeakSet();
   const sockets = createHomeSockets((event) => {
     const win = getMainWindow();
     if (win) emit(win, 'homeLink:event', event);
