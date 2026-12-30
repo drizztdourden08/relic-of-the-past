@@ -1,12 +1,10 @@
 /* @layer renderer-hud @kind logic */
 import { wasmGetFileSelect, wasmGetNameGrid } from '@rotp/game-core';
 import type { FileSelectFrame } from '@rotp/game-core';
-import { createFilePictures } from './create-file-pictures';
-import type { FilesPageId, FilesView } from './file-select.type';
+import type { FilesPageId, FilesView, PictureTaker } from './file-select.type';
 import { pageOf } from './page-of';
 
-const createFilesReader = (languageNow: () => string | null): (() => FilesView | null) => {
-  const pictures = createFilePictures();
+const createFilesReader = (pictures: PictureTaker, languageNow: () => string | null): (() => FilesView | null) => {
   let key = '';
   let view: FilesView | null = null;
 

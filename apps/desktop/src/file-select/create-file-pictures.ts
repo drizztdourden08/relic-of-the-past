@@ -1,14 +1,14 @@
 /* @layer renderer-hud @kind logic */
 import { wasmGetFileSelectPicture } from '@rotp/game-core';
-import type { FileSelectFrame, FileSelectPictureKind } from '@rotp/game-core';
+import type { FileSelectPictureKind } from '@rotp/game-core';
 import { registerGameArt } from '@app/hud/game-art';
 import { FILE_KINDS, MODULE, NO_PICTURES, PICTURE_SETTLES, READY_AT } from './file-select.constants';
-import type { TakenPictures } from './file-select.type';
+import type { PictureTaker, TakenPictures } from './file-select.type';
 import { groundPieces } from './ground-pieces';
 import { sampleArt } from './sample-art';
 import { pictureToUrl } from './picture-to-url';
 
-const createFilePictures = (): { read: (frame: FileSelectFrame) => TakenPictures } => {
+const createFilePictures = (): PictureTaker => {
   let taken: TakenPictures = { pictures: NO_PICTURES, revision: 0 };
   let gearKey = '';
   let steady = 0;

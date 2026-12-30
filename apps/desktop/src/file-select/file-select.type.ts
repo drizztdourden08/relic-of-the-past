@@ -15,6 +15,8 @@ interface FilePictures {
 
 interface TakenPictures { pictures: FilePictures; revision: number }
 
+interface PictureTaker { read: (frame: FileSelectFrame) => TakenPictures }
+
 interface FilesView {
   page: FilesPageId;
   frame: FileSelectFrame;
@@ -48,4 +50,7 @@ interface LetterPage {
   pages: number;
 }
 
-export type { DrawnLook, FilePictures, FilesPageId, FilesView, LetterCell, LetterColumn, LetterPage, NameLists, PictureCut, TakenPictures };
+export type {
+  DrawnLook, FilePictures, FilesPageId, FilesView, LetterCell, LetterColumn, LetterPage, NameLists, PictureCut, PictureTaker,
+  TakenPictures,
+};

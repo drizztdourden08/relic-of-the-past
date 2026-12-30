@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind hook */
-import { useEffect } from 'react';
-import { createFilesReader, isFileSelect } from '@app/file-select';
+import { useEffect, useState } from 'react';
+import { createFilePictures, createFilesReader, isFileSelect } from '@app/file-select';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useFileSelectStore } from '@app/stores/file-select-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
@@ -11,10 +11,11 @@ const useFilesFeed = (isHosted: boolean): void => {
   const isFed = useFedCoreStore((s) => s.fed !== null);
   const isOpen = isHosted && !isFed && isFileSelect(module);
   const isLoading = module === LOADING_MODULE;
+  const [pictures] = useState(createFilePictures);
 
   useEffect(() => {
     if (!isOpen) return undefined;
-    const read = createFilesReader(() => useFileSelectStore.getState().language);
+    const read = createFilesReader(pictures, () => useFileSelectStore.getState().language);
     let raf = 0;
     const tick = (): void => {
       raf = requestAnimationFrame(tick);
@@ -23,7 +24,7 @@ const useFilesFeed = (isHosted: boolean): void => {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isOpen]);
+  }, [isOpen, pictures]);
 
   useEffect(() => {
     if (!isOpen && !isLoading && !isFed) useFileSelectStore.getState().close();
