@@ -14,6 +14,9 @@ bool NameGridLatin_On(void);
 // The first End cell of the active tile grid, -1 when it has none.
 int NameGridLatin_EndCell(void);
 
+// True for a letter of a tile grid. Any other cell becomes the US number of what it does.
+bool NameGridLatin_Letter(uint8 *cell);
+
 // select_file.c NameFile_DoTheNaming, on a press, with the cell under the cursor. A letter of a tile grid is
-// typed here (true, the frame is done). Any other cell becomes the US number of what it does (false).
+// typed here (true, the frame is done). Any other cell goes back to the game as the US number (false).
 bool GameHook_NameFileTileCell(uint8 *cell);

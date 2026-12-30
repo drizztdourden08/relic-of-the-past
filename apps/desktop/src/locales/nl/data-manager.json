@@ -246,7 +246,7 @@
   "settings-sections.label.hud-style": "HUD-stijl",
   "settings-sections.label.input-while-unfocused": "Controllerinvoer zonder focus",
   "settings-sections.label.item-sheen": "Itemglans",
-  "settings-sections.label.ja-file-select-style": "Japanse bestandskeuzestijl",
+  "settings-sections.label.file-select-look": "Bestandskeuze",
   "settings-sections.label.linear-filtering": "Lineaire filtering",
   "settings-sections.label.link-sprite": "Link-sprite",
   "settings-sections.label.sprite-replacement": "Sprite-pakketten",

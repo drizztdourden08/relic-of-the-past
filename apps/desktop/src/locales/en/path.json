@@ -34,5 +34,12 @@
   "news.work-ahead": "The way is closed further on. It can be opened.",
   "price": "{price} Rupees",
   "news.hidden": "Something is hidden here.",
+  "news.hidden.bomb": "Something is hidden here. A bomb opens it.",
+  "news.hidden.break": "Something is hidden here. A bomb opens it, or a run into it.",
+  "news.hidden.run": "Something is hidden here. Run into it.",
+  "news.hidden.lift": "Something is hidden here. Lift what lies on it.",
+  "news.hidden.push": "Something is hidden here. Push it away.",
+  "news.hidden.hammer": "Something is hidden here. Strike it with the hammer.",
+  "news.hidden.burn": "Something is hidden here. Burn it.",
   "news.unknown": "No way is known for this check."
 }
