@@ -11,7 +11,7 @@ import { HEART_SPRITE, KEY_SPRITES, PLACE_WAYS, TAG_WAYS } from './goal-secret.c
 const chestSecret = (core: EmscriptenModule, { gameId }: CheckRecord): HiddenWay | null => {
   const room = readPathRoomSecret(core);
   if (room === null || gameId.chestIndex === undefined || room.chests.has(gameId.chestIndex)) return null;
-  return room.tags.map((tag) => TAG_WAYS[tag]).find((way) => way !== undefined) ?? 'some';
+  return room.tags.map((tag) => TAG_WAYS[tag]).find((way) => way !== undefined) ?? null;
 };
 
 const keySecret = (core: EmscriptenModule, { id }: CheckRecord): HiddenWay | null => {

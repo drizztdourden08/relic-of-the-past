@@ -38,7 +38,9 @@ export { RIBBON_COLOURS, buildRibbonMesh, createRibbonRenderer, hexColours } fro
 export type {
   RibbonColour, RibbonCover, RibbonFrame, RibbonLook, RibbonMesh, RibbonPoint, RibbonRenderer, RibbonRgb, RibbonWay, RibbonWhirl,
 } from '../../path-ribbon';
-export { readPathAsLink, readPathBird, readPathCameFrom, readPathCover, readPathField, readPathHud, readPathLayout, readPathSave, setPathView } from '../../path-view';
+export {
+  pathHasSprite, readPathAsLink, readPathBird, readPathCameFrom, readPathCover, readPathField, readPathHud, readPathLayout, readPathRoomSecret, readPathSave, setPathView,
+} from '../../path-view';
 export type { PathCameFrom, PathCover } from '../../path-view';
 export { openWorldBits, wasmSetOpenWorld } from '../../bridge/open-world';
 export type { OpenWorldSwitch } from '../../bridge/open-world';
