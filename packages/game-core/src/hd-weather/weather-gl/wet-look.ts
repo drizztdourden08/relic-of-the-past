@@ -2,7 +2,7 @@
 import { WET_POOLS, WET_SOIL } from './wet-pools';
 
 const WET_LOOK = `
-uniform float u_wet;
+uniform float u_story;
 const vec3 WARM = vec3(1.06, 0.84, 0.58);
 vec3 artNear(vec2 frame) { return texture(u_picture, (floor(frame) + 0.5 - u_from.xy) / u_from.zw).rgb; }
 ${WET_POOLS}${WET_SOIL}
@@ -12,7 +12,7 @@ vec3 lampsBeside(vec2 area) {
 
 vec4 groundAt(vec2 area) { return texelFetch(u_surface, ivec2(clamp(area, vec2(0.0), u_size - 1.0)), 0); }
 
-bool isWet(uint layer) { return u_wet > 0.0 && layer <= 2u; }
+bool isWet(uint layer) { return u_wet + u_pools > 0.0 && layer <= 2u; }
 
 float evenOver(vec2 area) {
   vec4 here = groundAt(area);
@@ -28,9 +28,9 @@ float levelness(vec2 area) {
 }
 
 vec3 wetGround(vec3 color, vec3 cold, vec2 area, vec2 frame) {
-  float soil = soilAt(frame), even = levelness(area) * soil * u_wet;
-  vec3 mirrored = min(cold, vec3(0.45)) * vec3(0.006, 0.008, 0.011) + lampsBeside(area - vec2(0.0, 12.0)) * WARM * 0.03;
-  return withPuddle(damped(color, soil, u_wet) + lampsBeside(area) * WARM * 0.018 * even, mirrored, area + u_home, u_wet);
+  float soil = soilAt(frame), even = levelness(area) * soil * u_wet, open = max(u_story, abs(groundAt(area).x) < 0.5 ? 1.0 : 0.0);
+  vec3 mirrored = cold + lampsBeside(area - vec2(0.0, 12.0)) * WARM * 0.6;
+  return withPuddle(damped(color, soil, open) + lampsBeside(area) * WARM * 0.018 * even, mirrored, area + u_home);
 }
 `;
 

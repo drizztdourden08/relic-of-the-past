@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr } from '../../bridge/wasm-call';
-import { COVERING_OVERLAYS, FULL_BRIGHTNESS, HEADER, HEADER_WORDS } from './core-weather.constants';
+import { COVERING_OVERLAYS, FULL_BRIGHTNESS, HEADER, HEADER_WORDS, PLACES, QUIET_BEDS, STORY_OVERLAYS } from './core-weather.constants';
 import type { CoreWeather } from './core-weather.type';
 import { kindsOf } from './kinds-of';
 
@@ -17,6 +17,10 @@ const readCoreWeather = (): CoreWeather | null => callPtr<CoreWeather>('WasmHdWe
     brightness: at('brightness') / FULL_BRIGHTNESS,
     link: [at('linkX'), at('linkY')],
     hasLamp: at('hasLamp') !== 0,
+    around: at('around'),
+    place: PLACES[at('place')] ?? 'elsewhere',
+    hasStoryWeather: STORY_OVERLAYS.has(at('overlay')),
+    hasOwnBed: !QUIET_BEDS.has(at('ambient')),
   };
 });
 

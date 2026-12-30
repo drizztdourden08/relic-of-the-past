@@ -23,8 +23,10 @@ const EMPTY_ROOM: RoomState = {
   index: NO_AREA, words: null, scene: null, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
 };
 
+const CLOUDED = { sun: 0.9, spread: 0.2, color: '#9aa6b4', tint: 0.6, saturation: 0.82 } as const;
+
 export {
-  AREA_GRID, AREA_PX, DARK_WORLD_BIT, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP,
+  AREA_GRID, AREA_PX, CLOUDED, DARK_WORLD_BIT, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP,
   KEPT_PLACES, LAST_SCROLL_STEP, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE, PLAYED_MODULES, RAIN_LIFT, ROOM_GRID, STORY_HOUR,
   TILES_READY_STEP,
 };

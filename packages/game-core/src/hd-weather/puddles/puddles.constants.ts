@@ -4,7 +4,7 @@ import type { PuddleInputs } from './puddles.type';
 const ROOM = { x: 40, y: 28 } as const;
 const PUDDLE_SHARE = 0.17;
 const SIZES: readonly number[] = [1, 0.7, 0.48];
-const LEAST_WIDE = 2.2;
+const LEAST_WIDE = 4;
 const RIM_PX = 7.9;
 const EDGE_PER_WIDE = 0.65;
 const LEAST_BARE = 0.72;

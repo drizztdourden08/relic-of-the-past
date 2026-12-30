@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind constants */
+import { NO_SHOWER } from '../showers';
 import { NEW_STORM, NO_FLASH } from '../storm';
 import { STILL } from '../wind';
 import type { WeatherState } from './weather-now.type';
@@ -9,9 +10,11 @@ const FIRST_SPECIAL_AREA = 0x80;
 const LONGEST_STEP_MS = 100;
 const DARK_WORLD_BIT = 0x40;
 const NO_AREA = -1;
+const FRAMES_PER_MS = 60 / 1000;
 const TIME_ROUND_MS = 3_600_000;
 const NO_WEATHER: WeatherState = {
-  time: -1, area: NO_AREA, rain: 0, clouds: 0, mist: 0, canopy: 0, open: 0, isDarkWorld: false, link: [0, 0], hasLamp: false, trail: [], wind: STILL, storm: NEW_STORM, flash: NO_FLASH,
+  time: -1, area: NO_AREA, rain: 0, dark: 0, gloom: 0, wet: 0, pools: 0, clouds: 0, mist: 0, canopy: 0, open: 0, isDarkWorld: false, link: [0, 0], hasLamp: false,
+  trail: [], wind: STILL, storm: NEW_STORM, flash: NO_FLASH, shower: NO_SHOWER, place: 'elsewhere', hasOwnBed: false,
 };
 
-export { CLOUD_FADE_PER_MS, DARK_WORLD_BIT, FADE_PER_MS, FIRST_SPECIAL_AREA, LONGEST_STEP_MS, NO_AREA, NO_WEATHER, TIME_ROUND_MS };
+export { CLOUD_FADE_PER_MS, DARK_WORLD_BIT, FADE_PER_MS, FIRST_SPECIAL_AREA, FRAMES_PER_MS, LONGEST_STEP_MS, NO_AREA, NO_WEATHER, TIME_ROUND_MS };

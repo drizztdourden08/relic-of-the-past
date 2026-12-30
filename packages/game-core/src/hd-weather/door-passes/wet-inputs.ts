@@ -1,11 +1,11 @@
 /* @layer bridge-wasm @kind logic */
-import { puddles } from '../puddles';
-import type { PuddleInputs } from '../puddles';
 import { weatherNow } from '../weather-now';
+import { wetInputsOf } from '../weather-renderer';
+import type { WetInputs } from '../weather-renderer';
 
-const wetInputs = (time: number): PuddleInputs & { floats: { u_wet: number } } => {
-  const state = weatherNow.at(time);
-  return { ...puddles.of(state), floats: { u_wet: state.rain } };
+const wetInputs = (time: number): WetInputs & { floats: { u_story: number } } => {
+  const state = weatherNow.at(time), { floats, ...wet } = wetInputsOf(state);
+  return { ...wet, floats: { ...floats, u_story: state.dark } };
 };
 
 export { wetInputs };

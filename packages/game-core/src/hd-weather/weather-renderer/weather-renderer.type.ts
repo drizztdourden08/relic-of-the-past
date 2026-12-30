@@ -4,6 +4,7 @@ import type { LandEnd } from '../../land-end';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { Foot } from '../mist';
 import type { GroundTexture } from '../rain-ground';
+import type { PuddleInputs } from '../puddles';
 import type { WeatherState } from '../weather-now';
 import type { WoodsTextures } from '../woods';
 
@@ -37,6 +38,12 @@ interface WeatherRenderer {
   dispose: () => void;
 }
 
+interface WetInputs {
+  lists: PuddleInputs['lists'];
+  vectors: Record<string, readonly number[]>;
+  floats: Record<'u_wet' | 'u_pools' | 'u_drops' | 'u_wetTime', number>;
+}
+
 type Color = readonly [red: number, green: number, blue: number];
 
 type WeatherPasses = Record<'light' | 'picture' | 'rain' | 'clouds' | 'mist', GlPass>;
@@ -55,4 +62,4 @@ interface WeatherGl {
   whole: Layer | null;
 }
 
-export type { AirDrawing, AirFrame, Color, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
+export type { AirDrawing, AirFrame, Color, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer, WetInputs };

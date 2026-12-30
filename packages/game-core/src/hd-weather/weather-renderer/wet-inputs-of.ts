@@ -1,0 +1,17 @@
+/* @layer bridge-wasm @kind logic */
+import { puddles } from '../puddles';
+import type { WeatherState } from '../weather-now';
+import { weatherSeconds } from '../weather-now';
+import { DAMP } from './weather-renderer.constants';
+import type { WetInputs } from './weather-renderer.type';
+
+const wetInputsOf = (state: WeatherState): WetInputs => {
+  const { dark, wet, pools, rain, time } = state, found = puddles.of(state), { story, shower } = DAMP;
+  const dampOf = (ground: 'soil' | 'other'): number => Math.max(story[ground] * dark, shower[ground] * wet);
+  return {
+    lists: found.lists, vectors: { ...found.vectors, u_damp: [dampOf('other'), dampOf('soil')] },
+    floats: { u_wet: Math.max(dark, wet), u_pools: pools, u_drops: rain, u_wetTime: weatherSeconds(time) },
+  };
+};
+
+export { wetInputsOf };

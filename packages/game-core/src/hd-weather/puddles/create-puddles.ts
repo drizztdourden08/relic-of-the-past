@@ -9,8 +9,8 @@ import type { PuddleInputs, PuddlesNow } from './puddles.type';
 const createPuddles = (): { of: (state: WeatherState) => PuddleInputs } => {
   const now: PuddlesNow = { standing: null, area: -1, time: -1, next: null, found: NO_PUDDLES };
   return {
-    of: ({ area, rain, time }) => {
-      if (rain <= 0) return NO_PUDDLES;
+    of: ({ area, pools, time }) => {
+      if (pools <= 0) return NO_PUDDLES;
       if (time === now.time) return now.found;
       if (now.area !== area) Object.assign(now, { area, found: NO_PUDDLES });
       now.time = time;
