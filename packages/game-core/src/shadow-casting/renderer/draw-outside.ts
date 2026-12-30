@@ -13,6 +13,7 @@ import { drawLive } from './draw-live';
 import { drawPicture } from './draw-picture';
 import { drawSky } from './draw-sky';
 import { drawTints } from './draw-tints';
+import { drawWindows } from './draw-windows';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShownPlace } from './renderer.type';
 import { skyLight } from './sky-light';
@@ -22,7 +23,7 @@ const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   const hasGround = drawGround(renderer, inputs);
   for (const { slot } of shown) {
     bakeSky(renderer, slot, sun, 'light');
-    bakeLamps(renderer, slot);
+    bakeLamps(renderer, slot, frame.clock.hour);
   }
   const hasSky = drawSky(renderer, inputs);
   const flash = renderer.doors.sky.map((pass) => pass.flash?.(inputs) ?? null).find((found) => found !== null) ?? null;
@@ -32,6 +33,7 @@ const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   if (flash) drawFlash(renderer, frame, shown, flash);
   drawLive(renderer, frame, shown);
   drawPicture(renderer, frame, shown, { sun, mood, hasGround, hasSky, flash });
+  drawWindows(renderer, frame, shown, sun);
   drawGlow(renderer, inputs, frame.glows);
   for (const part of shown) drawDust(renderer, frame, { part, mood });
   drawAir(renderer, inputs);
