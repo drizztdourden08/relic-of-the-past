@@ -12,6 +12,10 @@ enum {
   kModuleFirstOutdoor = 0x08,
   kModuleLastOutdoor = 0x12,
   kModeWorldMap = 7,
+  kAreaSwordGrove = 0x80,
+  kSpritePedestal = 0x62,
+  kSpriteActive = 9,
+  kGrantSword = 1,
 };
 
 enum {
@@ -24,6 +28,7 @@ enum {
   kHeader_LinkX,
   kHeader_LinkY,
   kHeader_HasLamp,
+  kHeader_Pedestal,
   kHeader_Words,
 };
 
@@ -50,6 +55,17 @@ static bool ShowsOverlay(const Ppu *ppu) {
       && (ppu->screenEnabled[1] & kLayerOverlay) != 0;
 }
 
+// What stands on the pedestal of the sword's grove: 0 nothing, else one more than the step of its scene, and
+// kHdWeather_OtherItem with it when a seed laid something else than the sword there.
+static int32 PedestalOf(void) {
+  if (player_is_indoors || overworld_area_index != kAreaSwordGrove) return 0;
+  for (int k = 0; k < 16; k++) {
+    if (sprite_type[k] != kSpritePedestal || sprite_state[k] != kSpriteActive || sprite_subtype2[k] != 0) continue;
+    return (sprite_ai_state[k] + 1) | (GameHook_PeekNpcGrantItem(kGrantSword) < 0 ? 0 : kHdWeather_OtherItem);
+  }
+  return 0;
+}
+
 static void KeepScene(const Ppu *ppu, uint8 hidden) {
   s_header[kHeader_Hidden] = hidden;
   s_header[kHeader_Overlay] = BYTE(overlay_index);
@@ -60,6 +76,7 @@ static void KeepScene(const Ppu *ppu, uint8 hidden) {
   s_header[kHeader_LinkX] = link_x_coord;
   s_header[kHeader_LinkY] = link_y_coord;
   s_header[kHeader_HasLamp] = link_item_torch != 0;
+  s_header[kHeader_Pedestal] = PedestalOf();
 }
 
 void GameHook_HdWeatherBegin(Ppu *ppu) {

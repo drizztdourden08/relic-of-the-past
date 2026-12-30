@@ -18,6 +18,9 @@ enum {
   kHdWeather_Canopy = 4,
 };
 
+// Told with the step of the pedestal's scene: something else than the sword stands there.
+enum { kHdWeather_OtherItem = 16 };
+
 // Around the lines of a frame (ZeldaDrawPpuFrame).
 void GameHook_HdWeatherBegin(struct Ppu *ppu);
 void GameHook_HdWeatherEnd(struct Ppu *ppu);

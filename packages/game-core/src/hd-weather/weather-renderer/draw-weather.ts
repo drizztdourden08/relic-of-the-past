@@ -1,13 +1,17 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../../shadow-casting/gl-passes';
+import { drawGrove } from './draw-grove';
 import { drawMist } from './draw-mist';
 import { groundInputs } from './ground-inputs';
+import { grovePassesFor } from './grove-passes-for';
 import { pictureBelow } from './picture-below';
 import { stormInputs } from './storm-inputs';
 import { LIT_SHARE } from './weather-renderer.constants';
 import type { WeatherFrame, WeatherGl } from './weather-renderer.type';
 
 const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
+  const grove = grovePassesFor(drawing, frame.state.area);
+  if (frame.state.grove > 0 && grove) return drawGrove(drawing, grove, frame);
   const { gl, passes, mask, blank, own } = drawing, { state, world, drawnBox, goesOn, share, feet } = frame;
   const picture = pictureBelow(drawing, frame);
   const { box, floats, vectors } = stormInputs(frame);

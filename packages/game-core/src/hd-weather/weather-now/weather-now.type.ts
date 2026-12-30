@@ -10,6 +10,11 @@ interface WeatherState {
   clouds: number;
   mist: number;
   canopy: number;
+  grove: number;
+  gather: number;
+  relic: number;
+  gleam: number;
+  night: number;
   open: number;
   isDarkWorld: boolean;
   link: readonly [x: number, y: number];
@@ -26,6 +31,7 @@ interface WeatherNow {
   markWaves: (time: number) => void;
   hasWaves: (time: number) => boolean;
   setGentle: (isGentle: boolean) => void;
+  setHour: (hour: number | null) => void;
   markLit: (time: number, strength: number) => void;
   litShare: (time: number) => number;
   reset: () => void;
