@@ -16,8 +16,7 @@ enum { kSprites = 16,
        kState_Active = 9 };
 
 void ArcheryCount_FrameEnd(void) {
-  bool session = (enhanced_features4 & kSeedTables_Gate) != 0 || GrantSeamOpen();
-  if (!session || !player_is_indoors) return;
+  if (!SeedRuns() || !player_is_indoors) return;
   for (int k = 0; k < kSprites; k++) {
     bool host = sprite_state[k] == kState_Active && sprite_type[k] == kSprite_Archery && sprite_A[k] == 0;
     if (host) sprite_subtype[k] = link_num_arrows;
