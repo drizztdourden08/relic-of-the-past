@@ -32,6 +32,7 @@ export { ENTRANCE_ANY, OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '../../retro-sh
 export { DEFAULT_SETTINGS, enhancedAspectAllowed, hudStyleForPicture, mergeSettings, serializeToIni } from '../../settings';
 export { EMPTY_SHADOW_PROJECT } from '../../shadow-casting-types';
 export type * from '../../shadow-casting-types';
+export type * from '../../entity-light-types';
 export * from '../../hd-water';
 export * from '../../hd-weather';
 export * from '../../shadow-casting';

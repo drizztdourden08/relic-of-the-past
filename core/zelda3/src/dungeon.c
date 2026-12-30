@@ -2523,7 +2523,7 @@ void PrepareDungeonExitFromBossFight() {  // 80f945
   dung_savegame_state_bits |= 0x8000;
   Dungeon_FlagRoomData_Quadrants();
 
-  int j = FindInByteArray(kDungeonExit_From, BYTE(dungeon_room_index), countof(kDungeonExit_From));
+  int j = FindInByteArray(kDungeonExit_From, (uint8)GameHook_RoomInPlay(), countof(kDungeonExit_From));
   assert(j >= 0);
   BYTE(dungeon_room_index) = kDungeonExit_To[j];
   if (BYTE(dungeon_room_index) == 0x20) {
@@ -5652,10 +5652,11 @@ void ManipBlock_Something(Point16U *pt) {  // 81db41
 void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   BYTE(dung_secrets_unk1) = 0;
 
-  const uint8 *src_ptr = GbaAlttp_GetRoomSecrets(dungeon_room_index);
+  uint16 room = GameHook_RoomInPlay();
+  const uint8 *src_ptr = GbaAlttp_GetRoomSecrets(room);
   if (!src_ptr)
-    src_ptr = kDungeonSecrets + WORD(kDungeonSecrets[dungeon_room_index * 2]);
-  src_ptr = GameHook_RoomSecrets(dungeon_room_index, src_ptr);
+    src_ptr = kDungeonSecrets + WORD(kDungeonSecrets[room * 2]);
+  src_ptr = GameHook_RoomSecrets(room, src_ptr);
 
   int index = 0;
   for (;;) {
@@ -5676,7 +5677,7 @@ void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   if (data < 0x80) {
     if (data != 8) {
       uint16 mask = 1 << index;
-      uint16 *pr = &pots_revealed_in_room[GbaAlttp_PotsRevealedIndex(dungeon_room_index)];
+      uint16 *pr = &pots_revealed_in_room[GbaAlttp_PotsRevealedIndex(room)];
       if (*pr & mask)
         return;
       *pr |= mask;
@@ -5791,11 +5792,12 @@ uint8 OpenChestForItem(uint8 tile, int *chest_position) {  // 81eb66
   } else {
     const uint8 *chest_data;
     int i;
-    MemBlk chests = GbaAlttp_ChestTable(dungeon_room_index, (MemBlk){kDungeonRoomChests, kDungeonRoomChests_SIZE});
+    uint16 room = GameHook_RoomInPlay();
+    MemBlk chests = GbaAlttp_ChestTable(room, (MemBlk){kDungeonRoomChests, kDungeonRoomChests_SIZE});
     chest_data = chests.ptr;
     for (i = 0; i < chests.size; i += 3, chest_data += 3) {
       chest_room = *(uint16 *)chest_data;
-      if ((chest_room & 0x7fff) == dungeon_room_index && --chest_idx < 0) {
+      if ((chest_room & 0x7fff) == room && --chest_idx < 0) {
         data = chest_data[2];
         if (chest_room & 0x8000) {
           if (!(link_bigkey & kUpperBitmasks[cur_palace_index_x2 >> 1])) {
@@ -8122,11 +8124,11 @@ void AdjustQuadrantAndCamera_right() {  // 82b8bd
 
 void SetAndSaveVisitedQuadrantFlags() {  // 82b8cb
   dung_quadrants_visited |= kQuadrantVisitingFlags[(quadrant_fullsize_y << 2) + (quadrant_fullsize_x << 1) + link_quadrant_y + link_quadrant_x];
-  (*SaveDungInfoFor(dungeon_room_index)) |= dung_quadrants_visited;
+  (*SaveDungInfoFor(GameHook_RoomInPlay())) |= dung_quadrants_visited;
 }
 
 void SaveQuadrantsToSram() {  // 82b8e5
-  (*SaveDungInfoFor(dungeon_room_index)) |= dung_quadrants_visited;
+  (*SaveDungInfoFor(GameHook_RoomInPlay())) |= dung_quadrants_visited;
 }
 
 void AdjustQuadrantAndCamera_left() {  // 82b8f9
@@ -8156,11 +8158,12 @@ void Dungeon_FlagRoomData_Quadrants() {  // 82b929
 }
 
 void Dung_SaveDataForCurrentRoom() {  // 82b947
-  (*SaveDungInfoFor(dungeon_room_index)) =
+  uint16 room = GameHook_RoomInPlay();
+  (*SaveDungInfoFor(room)) =
     (dung_savegame_state_bits >> 4) |
     (dung_door_opened & 0xf000) |
     dung_quadrants_visited |
-    GameHook_SharedRoomFlags(dungeon_room_index);  // what a partner did here (shared_progress_room.c)
+    GameHook_SharedRoomFlags(room);  // what a partner did here (shared_progress_room.c)
 }
 
 void HandleEdgeTransition_AdjustCameraBoundaries(uint8 arg) {  // 82b9dc
@@ -8306,7 +8309,7 @@ void DungeonTransition_FindSubtileLanding() {  // 82c110
   SubtileTransitionCalculateLanding();
   GbaAlttp_LandInScrolledHalf();
   subsubmodule_index++;
-  (*SaveDungInfoFor(dungeon_room_index)) |= dung_quadrants_visited;
+  (*SaveDungInfoFor(GameHook_RoomInPlay())) |= dung_quadrants_visited;
 }
 
 void SubtileTransitionCalculateLanding() {  // 82c12c

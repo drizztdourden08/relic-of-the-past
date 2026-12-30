@@ -1,13 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowMood } from '../../shadow-casting-types';
-
-const between = (from: number, to: number, share: number): number => from + (to - from) * share;
-
-const blendColor = (from: string, to: string, share: number): string => {
-  const one = parseInt(from.slice(1), 16), other = parseInt(to.slice(1), 16);
-  const mixed = [16, 8, 0].map((shift) => Math.round(between((one >> shift) & 255, (other >> shift) & 255, share)));
-  return `#${mixed.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
-};
+import { between } from './between';
+import { blendColor } from './blend-color';
 
 const blendValue = (from: unknown, to: unknown, share: number): unknown => {
   if (typeof from === 'number' && typeof to === 'number') return between(from, to, share);

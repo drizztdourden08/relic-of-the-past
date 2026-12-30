@@ -1,4 +1,5 @@
 /* @layer shared-types @kind data */
+import { EMPTY_ENTITY_LIGHTS } from '../entity-light-types';
 import type { ShadowCastingProject } from './shadow-casting.type';
 
 const EMPTY_SHADOW_PROJECT: ShadowCastingProject = {
@@ -10,6 +11,7 @@ const EMPTY_SHADOW_PROJECT: ShadowCastingProject = {
   rules: [],
   cycles: { light: [], dark: [] },
   lights: [],
+  entities: EMPTY_ENTITY_LIGHTS,
   screens: {},
 };
 
