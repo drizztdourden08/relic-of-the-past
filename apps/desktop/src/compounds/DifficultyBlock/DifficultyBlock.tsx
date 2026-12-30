@@ -9,12 +9,12 @@ import type { DifficultyBlockProps } from './DifficultyBlock.type';
 import './DifficultyBlock.css';
 
 const descriptionOf = (key: string) => optionByKey.get(key)?.description ?? '';
-const multipleLabel = (value: number): string => COPY_MULTIPLIER_LABELS[asCopyMultiplier(value)];
 const DifficultyBlock = (props: DifficultyBlockProps) => {
   const t = useT();
   const text = useText();
   const { setting, tiers, onChange } = props;
   const heartLabel = (count: number): string => t('compounds:difficulty-block.hearts', { count });
+  const multipleLabel = (value: number): string => text(COPY_MULTIPLIER_LABELS[asCopyMultiplier(value)]);
   const readOnly = onChange === undefined;
 
   return (

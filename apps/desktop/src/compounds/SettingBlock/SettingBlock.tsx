@@ -12,7 +12,8 @@ const SettingBlock = (props: SettingBlockProps) => {
   const { block, setting, presets, onChange } = props;
   const t = useT();
   const text = useText();
-  const { label, help, common, places } = block;
+  const { label, help, places } = block;
+  const common = block.commonIdle?.(setting) === true ? undefined : block.common;
   const problem = block.problem?.(setting) ?? null;
 
   return (
@@ -27,7 +28,7 @@ const SettingBlock = (props: SettingBlockProps) => {
         {problem !== null && <Text className="setting-block__line" tone="danger">{text(problem)}</Text>}
       </Box>
       <Disclosure size="sm" summary={t('compounds:setting-block.details')} defaultOpen={places.length <= OPEN_PLACE_LIMIT}>
-        <PlaceFields block={block} setting={setting} onChange={onChange} />
+        {places.length > 0 && <PlaceFields block={block} setting={setting} onChange={onChange} />}
         {common !== undefined && (
           <FieldList
             fields={common}

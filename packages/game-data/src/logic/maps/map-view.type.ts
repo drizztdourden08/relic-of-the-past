@@ -1,5 +1,7 @@
 /* @layer shared-game @kind types */
-import type { MapCell, MapChest, MapDoor, MapHole, MapRows, MapStairs, MapWarp, MapWhirlpool, OutdoorEntrance, RevealRule } from '../../data';
+import type {
+  MapCell, MapChest, MapDoor, MapHole, MapRows, MapStairs, MapWarp, MapWhirlpool, OutdoorEntrance, RegionId, RevealRule,
+} from '../../data';
 
 type QuarterView = 'full' | 'shape' | 'none';
 
@@ -40,4 +42,12 @@ interface MapScreenView {
   whirlpools: readonly MapWhirlpool[];
 }
 
-export type { ChestView, DoorView, MapRoomView, MapScreenView, PlacedMark, QuarterView, QuarterViews };
+interface SpecialPlace {
+  screens: readonly number[];
+  from: number;
+  to: number;
+  tall: number;
+  regionId: RegionId | null;
+}
+
+export type { ChestView, DoorView, MapRoomView, MapScreenView, PlacedMark, QuarterView, QuarterViews, SpecialPlace };

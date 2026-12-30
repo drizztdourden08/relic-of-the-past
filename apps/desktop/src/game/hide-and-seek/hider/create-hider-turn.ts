@@ -7,8 +7,8 @@ import { ownPose } from '../own-pose';
 import { createDoneHold } from './create-done-hold';
 import { createHiderWork } from './create-hider-work';
 
-const createHiderTurn = (keeper: Keeper, { rules }: HideGame) => {
-  const work = createHiderWork(keeper, rules);
+const createHiderTurn = (keeper: Keeper, start: HideGame) => {
+  const work = createHiderWork(keeper, start);
   const isDoneHeld = createDoneHold();
 
   return {
@@ -19,7 +19,7 @@ const createHiderTurn = (keeper: Keeper, { rules }: HideGame) => {
       if (round.kind === 'seeking') work.seek(round, { game, pose, at });
       if (round.kind !== 'hiding') return;
       expectChord();
-      work.hide({ game, pose, at });
+      work.hide(round, { game, pose, at });
       if (isDoneHeld(at) && useHideStore.getState().fault === null) keeper.ask('hidden');
     },
     screenId: work.screenId,

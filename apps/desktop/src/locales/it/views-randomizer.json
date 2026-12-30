@@ -118,5 +118,7 @@
   "presets.add.other-part": "Questo preset riguarda un'altra parte delle opzioni.",
   "presets.preset": "Preset",
   "presets.own-setting": "La tua impostazione",
-  "presets.more": "Azioni dei preset"
+  "presets.more": "Azioni dei preset",
+  "tracker.trick.title": "Aperto solo con un trucco: {tricks}",
+  "tracker.badge.trick": "trucco"
 }

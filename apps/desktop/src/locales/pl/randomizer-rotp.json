@@ -246,5 +246,6 @@
   "minigame.name.digging": "Gra w kopanie",
   "minigame.name.archery": "Łucznictwo",
   "minigame.name.grove-ball": "Gra w piłkę, Nawiedzony zagajnik",
-  "minigame.name.grove-pots": "Gra w dzbany, Przygnębiający zagajnik"
+  "minigame.name.grove-pots": "Gra w dzbany, Przygnębiający zagajnik",
+  "group.tricks": "Sztuczki"
 }

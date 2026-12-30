@@ -435,5 +435,13 @@
   "notice.many.goals": "{count, plural, one {# Ziel erreicht} other {# Ziele erreicht}}",
   "notice.many.releases": "{count, plural, one {# Freigabe oder Einsammlung} other {# Freigaben und Einsammlungen}}",
   "notice.many.deaths": "{count, plural, one {# Tod} other {# Tode}}",
-  "notice.many.chats": "{count, plural, one {# Chatnachricht} other {# Chatnachrichten}}"
+  "notice.many.chats": "{count, plural, one {# Chatnachricht} other {# Chatnachrichten}}",
+  "lobby.failure.setup-unavailable": "Die Einrichtungsdaten konnten nicht abgerufen werden.",
+  "lobby.failure.setup-mismatch": "Die Einrichtungsdaten passen nicht zu ihrem Hash.",
+  "lobby.failure.setup-check": "Die Einrichtung konnte nicht geprüft werden.",
+  "lobby.failure.build-unanswered": "Der Server wollte diesen Build prüfen, und es wurde keine Antwort gesendet.",
+  "lobby.failure.sign-failed": "Eine Nachricht an die Lobby konnte nicht signiert werden.",
+  "export.seedText.description": "Der Seed des Profils, aus dem die vorab gewürfelten Werte stammen.",
+  "export.preRolled.description": "Werte und Welt, die die App für dieses Profil ausgewürfelt hat. Von der App geschrieben.",
+  "lobby.code.placeholder": "XXXX"
 }

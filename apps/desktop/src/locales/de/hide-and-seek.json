@@ -1,9 +1,9 @@
 {
   "title": "Verstecken",
   "open.note": "Einer versteckt sich, die anderen suchen mit einem Bild, das wächst. Deine Regeln gelten für alle.",
-  "open.no-game": "Starte zuerst dein Spiel. Dann kannst du hier mit den anderen spielen.",
-  "open.no-link": "Das Spielen mit anderen ist in dieser Version noch nicht fertig.",
   "open.of": "Spiel von {name}",
+  "lobby.wait": "Der Gastgeber öffnet das nächste Spiel.",
+  "lobby.again": "Noch einmal spielen",
   "tool.open": "Spiel öffnen",
   "tool.join": "Mitspielen",
   "tool.start": "Starten",

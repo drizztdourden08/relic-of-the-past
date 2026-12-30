@@ -3,12 +3,6 @@ import type { CopyMultiplier, CopyMultiplierSetting, DifficultySetting } from '.
 
 const COPY_MULTIPLIERS: readonly CopyMultiplier[] = [1, 2, 3];
 
-const COPY_MULTIPLIER_LABELS: Readonly<Record<CopyMultiplier, string>> = {
-  1: 'Normal',
-  2: 'Double',
-  3: 'Triple',
-};
-
 const DEFAULT_COPY_MULTIPLIER: CopyMultiplier = 1;
 
 const MAX_HEART_CAP = 20;
@@ -35,7 +29,6 @@ const DEFAULT_DIFFICULTY: DifficultySetting = {
 
 export {
   COPY_MULTIPLIERS,
-  COPY_MULTIPLIER_LABELS,
   DEFAULT_COPY_MULTIPLIER,
   DEFAULT_DIFFICULTY,
   DEFAULT_HEART_CAP,

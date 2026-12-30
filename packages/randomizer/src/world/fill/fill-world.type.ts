@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { LogicTrickId } from '../tricks/trick-logic.type';
 import type { ActToken } from '../events/event-gate.type';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
@@ -54,6 +55,7 @@ interface FillWorldOptions {
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
+  tricks?: readonly LogicTrickId[];
   minigames?: MinigameWorld;
   dungeonKeys?: DungeonKeySetting;
   startItems?: readonly ItemKey[];

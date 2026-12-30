@@ -13,7 +13,7 @@ const useWorldMapStore = create<WorldMapState>()((set) => ({
   dropCursor: () => set((now) => (now.cursor ? { cursor: null } : now)),
   standIn: (here) => set({ here }),
   showSide: (side) => set({ side }),
-  chooseLanding: (landing) => set({ landing, look: null, cursor: null, side: null }),
+  chooseLanding: (landing) => set({ landing, look: null, cursor: null }),
   reset: () => set({ look: null, cursor: null, side: null }),
 }));
 

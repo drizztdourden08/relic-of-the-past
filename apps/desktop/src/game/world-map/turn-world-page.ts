@@ -20,10 +20,10 @@ const pinAtCursor = (): void => {
 const turnWorldPage = (effect: HudWorldEffect): void => {
   if (effect.do === 'set-pin') return pinAtCursor();
   if (effect.do === 'other-world') return turnToOther();
-  const { landing, chooseLanding } = useWorldMapStore.getState();
+  const { landing, side, here, chooseLanding } = useWorldMapStore.getState();
   if (landing === null) return;
   if (effect.do === 'step-landing') return chooseLanding(nextLanding(landing, effect.by));
-  wasmHostBirdChoose(landing);
+  wasmHostBirdChoose(landing, side ?? here);
 };
 
 export { turnWorldPage };

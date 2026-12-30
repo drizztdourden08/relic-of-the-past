@@ -1,6 +1,5 @@
 /* @layer renderer-components @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { ABILITY_GRID } from '@app/compounds/PauseAbilitiesPanel/PauseAbilitiesPanel.constants';
 import type { DungeonItem, GearKey, GearSlot, SlotName } from './InventoryEditor.type';
 
 const ITEMS_TILES_WIDE = 21;
@@ -33,8 +32,7 @@ const CRYSTAL_SPOTS = [
 ];
 const CRYSTALS_FROM_PROGRESS = 3;
 
-const ABILITY_PANEL = { cols: 17, rows: 7, textTop: 2 / 3, textWidth: 16.7, textRows: 4, slotRow: 5, left: 2, width: 14 };
-const ABILITY_WORDS = ABILITY_GRID;
+const ABILITY_PANEL = { cols: 17, rows: 7, slotRow: 5, left: 2, width: 14 };
 const ABILITY_ORDER: readonly GearKey[] = ['boots', 'gloves', 'flippers', 'moonPearl'];
 const ABILITY_FLAG_LIFT = 0x80;
 const ABILITY_FLAG_READ_TALK = 0x60;
@@ -62,7 +60,7 @@ const NO_MARKS: ReadonlySet<number> = new Set();
 
 export {
   ABILITY_FLAG_LIFT, ABILITY_FLAG_PULL, ABILITY_FLAG_READ_TALK, ABILITY_FLAG_RUN, ABILITY_FLAG_SWIM, ABILITY_ORDER, ABILITY_PANEL,
-  ABILITY_WORDS, ALWAYS_WORN, BOOK_SLOT_INDEX, BOTTLE_SLOT_INDEX, CRYSTAL_SPOTS, CRYSTALS_FROM_PROGRESS, DUNGEON_BIT_TOP, DUNGEON_ITEMS,
+  ALWAYS_WORN, BOOK_SLOT_INDEX, BOTTLE_SLOT_INDEX, CRYSTAL_SPOTS, CRYSTALS_FROM_PROGRESS, DUNGEON_BIT_TOP, DUNGEON_ITEMS,
   EMPTY_BOTTLE, EMPTY_NAME, EQUIP_PANEL, GEAR, HEART_PIECE_COLUMN, HEART_PIECE_MAX, ITEM_GRID, ITEM_SLOT_COUNT, ITEMS_TILES_WIDE,
   NO_MARKS, PENDANT_SPOTS, PROGRESS_PANEL, SNES_TILE,
 };
