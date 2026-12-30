@@ -1,11 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightScene } from '../height-scene';
 import type { StandingCast } from '../renderer';
-import type { CastView, CoreCast } from './core-frame.type';
+import type { CastView, CoreCast, Standing } from './core-frame.type';
 import { DRAWN_OVER, HALF_STOREY_PX, LOW_PX, ROUND_SPRITES, STOREY_PX, STRETCH_PX, WORLD_CAST } from './core-frame.constants';
 import { howUpright } from './how-upright';
-import { layersOver, neverOnOf } from './layers-over';
+import { layersOver } from './layers-over';
 import { liftOf } from './lift-of';
+import { neverOnOf } from './never-on-of';
 
 const groundUnder = ({ width, height, surface }: LightScene, x: number, y: number): number => {
   const col = Math.min(width - 1, Math.max(0, Math.round(x))), row = Math.min(height - 1, Math.max(0, Math.round(y)));
@@ -26,11 +27,6 @@ const lowestOf = ({ height, bottom, ground }: CoreCast): number => {
 const feetOf = ({ height, bottom, ground }: CoreCast): number => (height === 0 && ground >= 0 ? Math.min(ground, bottom + 1) : bottom + 1);
 
 const storeyUnder = (ground: number): number => (ground < -HALF_STOREY_PX ? ground : Math.min(0, ground - STOREY_PX));
-
-interface Standing {
-  ground: number;
-  neverOn: number;
-}
 
 const inRoom = (cast: CoreCast, { mask }: CastView, covering: number, number: number): Standing => {
   const cover = layersOver(mask, cast, number);

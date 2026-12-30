@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { CastCover, CoreCast, CoreLightFrame } from './core-frame.type';
-import { FEET_ROWS, FEET_SHARE, FEWEST_COVERED, FLOOR_LAYERS, GROUND_LAYERS, LOOKS_BELOW, LOWER_LAYERS, PLAIN_LAYER, SPRITE_LAYER, VEIL_LAYER } from './core-frame.constants';
+import { FEET_ROWS, FEET_SHARE, FEWEST_COVERED, FLOOR_LAYERS, LOOKS_BELOW, SPRITE_LAYER } from './core-frame.constants';
 
 const layersOver = ({ data, width, height }: CoreLightFrame['mask'], { left, right, top, bottom, isUnder }: CoreCast, number: number): CastCover => {
   const layerAt = (x: number, y: number): number => data[(y * width + x) * 2] ?? SPRITE_LAYER;
@@ -26,10 +26,4 @@ const layersOver = ({ data, width, height }: CoreLightFrame['mask'], { left, rig
   };
 };
 
-const neverOnOf = ({ layers, floor }: CastCover, isLow: boolean): number => {
-  const isOnLower = (floor & LOWER_LAYERS) !== 0;
-  if ((layers & PLAIN_LAYER) !== 0 || (isOnLower && (isLow || (layers & GROUND_LAYERS) !== 0))) return layers | GROUND_LAYERS;
-  return isLow && (floor & GROUND_LAYERS) !== 0 ? layers | VEIL_LAYER : layers;
-};
-
-export { layersOver, neverOnOf };
+export { layersOver };

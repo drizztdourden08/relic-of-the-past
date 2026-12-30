@@ -59,6 +59,11 @@ interface CastCover {
   hasCoveredFeet: boolean;
 }
 
+interface Standing {
+  ground: number;
+  neverOn: number;
+}
+
 interface CastView {
   left: number;
   top: number;
@@ -66,4 +71,4 @@ interface CastView {
   mask: CoreLightFrame['mask'];
 }
 
-export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader };
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader, Standing };
