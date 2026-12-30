@@ -56,6 +56,8 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - Dungeons, caves and a few houses get lamps on their walls, drawn with the game's own lamp and its moving flame. They are only part of the light: walls, chests and secrets of the game stay where they are, and with the light off no lamp hangs there. A room the game keeps dark gets none.
 - A fireplace lights the room in front of it at night.
 - No light goes past the walls of a room. With **Hide Space Beyond Walls** on, that space is black in dungeons as well.
+- The game's small black oval is gone in rooms too. Whatever flies has a soft shadow apart from it, lower and softer the higher it is, and whatever crawls touches its shadow. Rings, chain links, balls and necks each have their own.
+- Whoever walks under a walkway leaves no shadow on top of it.
 - The middle of a room gets light thrown back from floor and walls, the corners stay darker, and everybody has a shadow.
 - How bright a kind of place is by day and at night stands under `rooms` in the light data file. A single room can have its own numbers there.
 
