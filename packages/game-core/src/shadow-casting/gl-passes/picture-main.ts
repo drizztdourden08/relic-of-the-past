@@ -97,6 +97,7 @@ void main() {
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
   vec2 past = max(vec2(0.0), max(low - area, area - high));
   bool isBeyond = max(past.x, past.y) > 0.0 && mask.r != 6u;
+  float edge = pastEdge(area, low, high);
   vec3 plain = art;
   if (isBeyond) {
     area = turnedBack(area, low, high);
@@ -128,11 +129,12 @@ void main() {
   if (mask.r != 5u) color += u_sunColor * shafts(area, frame) * max(0.0, 1.0 - topOf(color));
   if (IS_LIGHT) { o_color = vec4(g_light * 0.5, 1.0); return; }
   float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
-  color = graded(color, v_at) * seen * (isBeyond ? sunken(past) : 1.0);
+  color = graded(color, v_at) * seen * (isBeyond ? dimmed(farShare(past, low, high)) : 1.0);
   if (IS_SMALL) { o_color = vec4(color, 1.0); return; }
   float far = abs(v_at.y / u_frame.y - 0.52) * 2.0;
   float soft = smoothstep(0.62, 1.0, far) * u_air.z;
   color = mix(color, texture(u_soft, v_at / u_frame).rgb, soft);
+  if (edge > -STARTS_BEFORE && mask.r != 6u) color = blurred(v_at, color, edge);
   float room = max(0.0, 1.0 - topOf(color));
   color += texture(u_glow, v_at / u_frame).rgb * u_more.z * seen * room * room;
   o_color = vec4(mix(plain, color, u_strength), 1.0);
