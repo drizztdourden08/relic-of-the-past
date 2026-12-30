@@ -369,10 +369,9 @@
    "walls": [[431,1],[495,0]],
    "ways": [
     {"kind":"door","from":367,"walk":0,"to":"room:30","land":3887,"cost":19},
-    {"kind":"door","from":496,"walk":0,"to":"room:30","land":3887,"cost":20},
-    {"kind":"edge","from":431,"walk":0,"to":"room:46","land":495,"cost":4,"needs":["deed"]},
-    {"kind":"edge","from":495,"walk":0,"to":"room:46","land":431,"cost":4,"needs":["deed"]}
-   ]
+    {"kind":"door","from":496,"walk":0,"to":"room:30","land":3887,"cost":20}
+   ],
+   "moves": [[431,495,1],[495,431,1]]
   },
   "room:62": {
    "origin": [7168,1536],
