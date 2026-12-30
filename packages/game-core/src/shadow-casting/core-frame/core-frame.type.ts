@@ -45,6 +45,7 @@ interface CoreLightFrame {
   isMisty: boolean;
   hasPendant: boolean;
   isFresh: boolean;
+  isBlack: boolean;
   mainModule: number;
   submodule: number;
   area: number;

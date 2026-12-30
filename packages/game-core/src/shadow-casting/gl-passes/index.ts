@@ -2,6 +2,7 @@
 export { BEAM_FRAG } from './beam-frag';
 export { BLUR_FRAG } from './blur-frag';
 export { CAST_FRAG } from './cast-frag';
+export { COVER_FRAG } from './cover-frag';
 export { createPass } from './create-pass';
 export { DUST_FRAG, DUST_VERT } from './dust-shaders';
 export { fitFineLayer } from './fit-fine-layer';

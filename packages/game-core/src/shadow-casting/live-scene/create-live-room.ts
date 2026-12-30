@@ -1,32 +1,39 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowCastingProject } from '../../shadow-casting-types';
-import type { CoreLightFrame, CoreRoom } from '../core-frame';
+import type { CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
 import { roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
-import { DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE } from './live-scene.constants';
-import type { LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
+import { inAHurry } from './in-a-hurry';
+import { EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES } from './live-scene.constants';
+import type { Arrival, LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
+import { movedOn } from './moved-on';
 import { roomFrame } from './room-frame';
+import { roomScenes } from './room-scenes';
 import { roomSources } from './room-sources';
 import { sameRoom } from './same-room';
+import { tilesReady } from './tiles-ready';
 import { toward } from './toward';
 
-const isSettled = ({ mainModule, submodule }: CoreLightFrame): boolean => mainModule === PAUSE_MODULE || (mainModule === DUNGEON_MODULE && submodule === 0);
-
-const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom => {
+const createLiveRoom = (renderer: ShadowRenderer, { mixer, arrival }: { mixer: LightMixer; arrival: Arrival }): LiveRoom => {
   const now: RoomState = { ...EMPTY_ROOM };
 
-  const look = (room: CoreRoom, project: ShadowCastingProject): void => {
-    now.sinceLook += 1;
-    if (now.words && now.isDark === room.isDark && now.sinceLook < LOOK_EVERY_FRAMES) return;
-    now.sinceLook = 0;
-    const tiles = room.tiles();
-    if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
+  const build = (room: CoreRoom, project: ShadowCastingProject): void => {
+    const tiles = room.tiles(), sources = roomSources(project, room);
     now.words = tiles.words.slice();
+    now.colors = tiles.cgram.slice();
     now.isDark = room.isDark;
-    const sources = roomSources(project, room);
     now.added = sources.added;
     now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
+  };
+
+  const look = ({ core, project }: LiveFrame, room: CoreRoom): void => {
+    if (!tilesReady(now, core, room)) return;
+    const isNew = !now.words || now.isDark !== room.isDark;
+    now.sinceLook += 1;
+    if (!isNew && now.sinceLook < LOOK_EVERY_FRAMES) return;
+    now.sinceLook = 0;
+    if (isNew || !now.words || !sameRoom(now.words, room.tiles().words)) build(room, project);
   };
 
   const goOn = (step: RoomStep): void => {
@@ -36,20 +43,16 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
       return;
     }
     Object.assign(now, { ...made, coming: null, lampMark: 0 });
-    renderer.setScenes([made.scene]);
+    renderer.setScenes(roomScenes(now));
   };
 
-  const show = (frame: LiveFrame, room: CoreRoom, hour: number): boolean => {
-    if (!now.scene) return false;
-    renderer.render(roomFrame(frame, { room, hour, state: now, scene: now.scene, mixed: mixer.mix(frame) }));
-    return true;
-  };
-
-  const follow = ({ core, project }: LiveFrame, room: CoreRoom): void => {
-    if (!isSettled(core)) return;
-    if (now.index !== room.index) Object.assign(now, { ...EMPTY_ROOM, index: room.index, lastTime: now.lastTime });
-    if (now.coming) goOn(now.coming);
-    else look(room, project);
+  const follow = (frame: LiveFrame, room: CoreRoom): void => {
+    if (now.index !== room.index) movedOn(now, room.index, arrival);
+    if (!now.coming) look(frame, room);
+    inAHurry(arrival.isComing() || now.before !== null, () => {
+      if (now.coming) goOn(now.coming);
+      return now.coming !== null;
+    });
   };
 
   const ease = (isShown: boolean, time: number): void => {
@@ -62,10 +65,19 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
   return {
     rest: () => { Object.assign(now, EMPTY_ROOM); },
     draw: (frame, room, hour) => {
-      const { isFresh } = frame.core;
+      const { core, time, view } = frame;
       follow(frame, room);
-      ease(isFresh && now.scene !== null && now.index === room.index, frame.time);
-      return isFresh && now.strength > 0 && show(frame, room, hour);
+      const step = arrival.step(core, now.scene !== null, time);
+      if (step === 'covers') {
+        renderer.cover(view, core.mask);
+        return true;
+      }
+      const isReady = core.isFresh && (now.scene ?? now.before) !== null;
+      ease(isReady, time);
+      if (step === 'opens') now.strength = 1;
+      if (!isReady || now.strength === 0) return false;
+      renderer.render(roomFrame(frame, { room, hour, state: now, mixed: mixer.mix(frame) }));
+      return true;
     },
   };
 };

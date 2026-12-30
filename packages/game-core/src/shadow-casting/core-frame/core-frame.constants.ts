@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 const HEADER = {
-  mask: 0, width: 1, height: 2, cast: 4, castCount: 5, vram: 6, cgram: 7, groundTiles: 8, attributes: 9,
+  mask: 0, width: 1, height: 2, cast: 4, castCount: 5, vram: 6, cgram: 7, groundTiles: 8, attributes: 9, brightness: 10,
   stage: 11, overlay: 12, mainModule: 13, submodule: 14, area: 15, isBig: 16, isFresh: 17, pendants: 18,
   room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26,
 } as const;
@@ -27,12 +27,15 @@ const LYING_SPRITES: ReadonlySet<number> = new Set([
   0xd8, 0xd9, 0xda, 0xdb, 0xdc, 0xdd, 0xde, 0xdf, 0xe0, 0xe1, 0xe2, 0xe4, 0xe5, 0xe6, 0xe7, 0xea, 0xeb,
 ]);
 const DARKEST = 31;
+const BLACK_LIMIT = 2;
+const GROUND_COLORS = 0x80;
+const COLOR_SHIFTS = [0, 5, 10] as const;
 const STANDING_SHARE = 0.8;
 const LYING_SHARE = 0.3;
 const IN_WATER_SHARE = 0.4;
 
 export {
-  AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, DARKEST, FLAT_SPRITES, GROUND_TILE_WORDS, HEADER, HEADER_WORDS, IN_WATER_SHARE,
+  AREA_STRIDE, ATTRIBUTE_BYTES, BLACK_LIMIT, CAST_FIELDS, CGRAM_WORDS, COLOR_SHIFTS, DARKEST, FLAT_SPRITES, GROUND_COLORS, GROUND_TILE_WORDS, HEADER, HEADER_WORDS, IN_WATER_SHARE,
   LIGHT_SCENE_FLAGS, LYING_SHARE, LYING_SPRITES, MIST_OVERLAYS, RAIN_OVERLAY, ROOM_FLOORS, ROOM_LIGHT, SCREEN_TILES, SOLID_THROWN, STANDING_SHARE, STOREY_PX, STRETCH_PX, THROWN_CAST,
   VRAM_WORDS, WORLD_CAST,
 };

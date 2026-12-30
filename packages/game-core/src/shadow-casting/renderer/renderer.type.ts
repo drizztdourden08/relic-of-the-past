@@ -83,6 +83,7 @@ interface ShadowRenderer {
   setQuality: (quality: ShadowQuality) => void;
   resize: (width: number, height: number) => void;
   render: (frame: LightFrame) => void;
+  cover: (view: Pick<LightFrame, 'picture'> & { width: number; height: number }, mask: FrameMask) => void;
   clear: () => void;
   dispose: () => void;
 }
@@ -97,6 +98,7 @@ type Passes = {
   blur: GlPass;
   picture: GlPass;
   room: GlPass;
+  cover: GlPass;
   live: GlPass;
   beam: GlPass;
   lit: GlPass | null;

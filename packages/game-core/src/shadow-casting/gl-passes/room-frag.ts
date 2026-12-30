@@ -25,6 +25,7 @@ uniform sampler2D u_added;
 uniform float u_hasAdded;
 uniform float u_fire;
 uniform float u_hidesBeyond;
+uniform float u_isFirst;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
 uniform vec4 u_drawn;
@@ -97,7 +98,9 @@ void main() {
   vec3 game = artAt(u_picture, v_at), art = game;
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec2 area = v_at + u_view;
-  bool isUndrawn = any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw)) || any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size));
+  bool isElsewhere = any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size));
+  if (u_isFirst < 0.5 && isElsewhere) discard;
+  bool isUndrawn = isElsewhere || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
   if (mask.r == 4u || isUndrawn) {
     o_color = vec4(mask.r == 4u ? art : art * (1.0 - u_hidesBeyond * u_strength), 1.0);
     return;

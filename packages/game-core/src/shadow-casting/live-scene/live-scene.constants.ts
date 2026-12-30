@@ -3,7 +3,10 @@ import type { RoomBase } from '../../shadow-casting-types';
 import type { LightColor, RoomDay } from '../renderer/renderer.type';
 import type { RoomState } from './live-scene.type';
 
-const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b]);
+const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b, 0x0f, 0x10]);
+const SCROLL_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b]);
+const LONGEST_COVER_MS = 900;
+const HURRY_MS = 45;
 const PAUSE_MODULE = 0x0e;
 const FIRST_SCROLL_STEP = 1;
 const TILES_READY_STEP = 4;
@@ -22,7 +25,7 @@ const DUNGEON_MODULE = 0x07;
 const ROOM_GRID = 16;
 const PLAYED_MODULES: ReadonlySet<number> = new Set([0x07, 0x09, 0x0b]);
 const EMPTY_ROOM: RoomState = {
-  index: NO_AREA, words: null, scene: null, added: [], lampMark: 0, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
+  index: NO_AREA, words: null, seen: null, colors: null, before: null, scene: null, added: [], lampMark: 0, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
 };
 
 const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, nightAlone: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };
@@ -38,7 +41,7 @@ const NO_SUN: LightColor = [0, 0, 0];
 const NO_DAY: RoomDay = { way: [0, 1], rise: 1, soft: 0, sun: NO_SUN, sky: NO_SUN, pane: NO_SUN };
 
 export {
-  AREA_GRID, AREA_PX, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP, FULL_MOON, FULL_SUN, HOUR_STEPS,
-  KEPT_PLACES, LAST_SCROLL_STEP, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, NO_DAY, NO_ROOM_BASE, NO_SUN, PANE_TINT, PAUSE_MODULE,
-  PLAYED_MODULES, RAIN_LIFT, ROOM_GRID, SKY_TINT, STORY_HOUR, TILES_READY_STEP, WET_NIGHT_HOUR, WHITE_LIGHT,
+  AREA_GRID, AREA_PX, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP, FULL_MOON, FULL_SUN, HOUR_STEPS, HURRY_MS,
+  KEPT_PLACES, LAST_SCROLL_STEP, LIT_MODULES, LONGEST_COVER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, NO_DAY, NO_ROOM_BASE, NO_SUN, PANE_TINT, PAUSE_MODULE,
+  PLAYED_MODULES, RAIN_LIFT, ROOM_GRID, SCROLL_MODULES, SKY_TINT, STORY_HOUR, TILES_READY_STEP, WET_NIGHT_HOUR, WHITE_LIGHT,
 };

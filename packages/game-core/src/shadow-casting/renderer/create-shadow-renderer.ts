@@ -6,6 +6,7 @@ import { createDust } from './create-dust';
 import { createPasses } from './create-passes';
 import { createSlot } from './create-slot';
 import { disposeRenderer } from './dispose-renderer';
+import { drawCover } from './draw-cover';
 import { drawOutside } from './draw-outside';
 import { drawRoom } from './draw-room';
 import { NO_LAYERS, SLOT_COUNT } from './renderer.constants';
@@ -48,6 +49,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
       if (frame.room) drawRoom(renderer, frame, shown, frame.room);
       if (frame.mood) drawOutside(renderer, frame, shown, frame.mood);
     },
+    cover: (view, mask) => drawCover(renderer, view, mask),
     clear,
     dispose: () => disposeRenderer(renderer),
   };
