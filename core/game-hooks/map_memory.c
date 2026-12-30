@@ -3,8 +3,9 @@
 //
 // The game remembers which quarters of a room the player was in and which doors and chests are open.
 // It does not remember the outdoor screens he walked on, and three things of a room are gone once he
-// leaves: that a chest appeared, that a cracked floor was opened, that a dark room was lit. The map
-// draws none of them before the player saw them, so each is kept here as one bit.
+// leaves: that a chest appeared, that a cracked floor was opened, that a dark room was lit. Outside it
+// does not remember what lay under a bush, a small rock, a grave or a tree (map_places.c). The map draws
+// none of them before the player saw them, so each is kept here as one bit.
 //
 // Gate: kFeatures2_MapMemory. It reads the game's bytes after a frame and writes only its own span of
 // the save block (save_bytes.h), so with the bit clear every byte is the unmodified game's.
@@ -15,12 +16,14 @@
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
 #include "map_memory.h"
+#include "map_places.h"
 #include "save_bytes.h"
 
 enum {
   kSeen_Chest = 0,
   kSeen_Floor = 1,
   kSeen_Light = 2,
+  kSeen_Place = 3,
 };
 
 enum {
@@ -31,6 +34,7 @@ enum {
   kSpecialAreas = 0x80,
 };
 
+// |room| is a room, and for kSeen_Place the number of the place.
 typedef struct {
   uint8 kind;
   uint16 room;
@@ -96,6 +100,19 @@ static const MapSeen kMapSeen[] = {
   {kSeen_Light, 0x2fc},
   {kSeen_Chest, 0x287},
   {kSeen_Chest, 0x289},
+  {kSeen_Place, 118},
+  {kSeen_Place, 122},
+  {kSeen_Place, 124},
+  {kSeen_Place, 125},
+  {kSeen_Place, 127},
+  {kSeen_Place, 129},
+  {kSeen_Place, 133},
+  {kSeen_Place, kWarpPlace | 0x05},
+  {kSeen_Place, kWarpPlace | 0x10},
+  {kSeen_Place, kWarpPlace | 0x2f},
+  {kSeen_Place, kWarpPlace | 0x30},
+  {kSeen_Place, kWarpPlace | 0x33},
+  {kSeen_Place, kWarpPlace | 0x35},
 };
 
 _Static_assert(countof(kMapSeen) <= SRM_MAP_SEEN_COUNT * 8, "the map memory list outgrew its save bytes");
@@ -152,16 +169,22 @@ static bool ShownNow(uint8 kind) {
   return RoomIsLit();
 }
 
+static void RememberPlaces(void) {
+  for (int i = 0; i < countof(kMapSeen); i++)
+    if (kMapSeen[i].kind == kSeen_Place && !HasBit(map_seen, i) && MapPlace_IsOpenNow(kMapSeen[i].room)) SetBit(map_seen, i);
+}
+
 void MapMemory_FrameEnd(void) {
   if (!MapMemoryOn() || submodule_index != 0) return;
   if (main_module_index == MODULE_OVERWORLD || main_module_index == MODULE_OVERWORLD_SPECIAL_AREA) {
     int bit = ScreenBit(ScreenUnderPlayer());
     if (bit >= 0) SetBit(map_screens, bit);
+    RememberPlaces();
     return;
   }
   if (main_module_index != MODULE_DUNGEON) return;
   for (int i = 0; i < countof(kMapSeen); i++)
-    if (kMapSeen[i].room == GameHook_RoomInPlay() && !HasBit(map_seen, i) && ShownNow(kMapSeen[i].kind)) SetBit(map_seen, i);
+    if (kMapSeen[i].kind != kSeen_Place && kMapSeen[i].room == GameHook_RoomInPlay() && !HasBit(map_seen, i) && ShownNow(kMapSeen[i].kind)) SetBit(map_seen, i);
 }
 
 // ─── The snapshot the host reads ───

@@ -3,16 +3,14 @@ import { readPathCover, setPathView } from '@rotp/game-core';
 import type { EmscriptenModule, RibbonCover, ViewportInfo } from '@rotp/game-core';
 import { onCompletedChecksChanged, onInventoryChanged } from '@app/game/tracker';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
-import { confirmLeg } from './confirm-leg';
 import { createLegDrawing } from './create-leg-drawing';
+import { createLegTeller } from './create-leg-teller';
 import { createPathFinder } from './create-path-finder';
 import { createPlaceWatch } from './create-place-watch';
 import { dropWhenTaken } from './drop-when-taken';
-import { newsOf } from './news-of';
-import { FEET_DOWN, FEET_RIGHT } from './path-guide.constants';
-import type { PathGuide, PathReply } from './path-guide.type';
+import { FEET_DOWN, FEET_RIGHT, PATIENT_LOOKS } from './path-guide.constants';
+import type { PathGuide } from './path-guide.type';
 import { readStand } from './read-stand';
-import type { StandReading } from './read-stand.type';
 
 const feetOf = ({ linkX, linkY }: ViewportInfo) => ({ x: linkX + FEET_RIGHT, y: linkY + FEET_DOWN });
 
@@ -20,28 +18,19 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
   const finder = createPathFinder();
   const drawing = createLegDrawing();
   const watch = createPlaceWatch();
+  const teller = createLegTeller(core, drawing, watch);
   const store = usePathGuideStore;
   let asked = store.getState().asked;
   let isDue = false;
   let isBusy = false;
   let stopsAtHidden = true;
-
-  const showLeg = (reply: PathReply, { field }: StandReading): void => {
-    const leg = reply.kind === 'leg' ? confirmLeg(field, reply.leg) : null;
-    if (!leg) {
-      drawing.leave();
-      if (reply.kind === 'leg') watch.refuse();
-      store.getState().tell(reply.kind === 'leg' ? 'not-yet' : reply.kind);
-      return;
-    }
-    const { screens, lock, trick, landing } = leg;
-    store.getState().tell(newsOf(leg, stopsAtHidden), { screens, palace: lock?.palace ?? null, trick, landing });
-    drawing.show(leg, field.origin, stopsAtHidden);
-  };
+  let missed = 0;
 
   const look = async (target: string): Promise<void> => {
     const reading = readStand(core);
     isDue = reading === null && watch.wait();
+    missed = reading === null ? missed + 1 : 0;
+    if (missed >= PATIENT_LOOKS && !drawing.isShown()) store.getState().tell('no-stand');
     if (!reading) return;
     isBusy = true;
     const cover = readPathCover(core);
@@ -50,7 +39,7 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
     const reply = await finder.ask({ ...reading.order, target });
     isBusy = false;
     if (store.getState().target !== target) return;
-    if (place === watch.place()) showLeg(reply, reading);
+    if (place === watch.place()) teller.show(reply, reading, target, stopsAtHidden);
     else isDue = true;
   };
 
@@ -60,13 +49,14 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
 
   return {
     frame: ({ viewport, seconds, hidden }) => {
-      stopsAtHidden = hidden === 'say';
+      const didStop = stopsAtHidden;
+      stopsAtHidden = hidden !== 'show';
       dropWhenTaken();
       const { target, asked: now } = store.getState();
       const hasMoved = watch.look(viewport);
       if (hasMoved || target === null) drawing.leave();
       const isLost = drawing.move(feetOf(viewport), seconds);
-      isDue ||= [now !== asked, hasMoved, isLost, watch.hasLeftRefusal()].includes(true);
+      isDue ||= [now !== asked, hasMoved, isLost, didStop !== stopsAtHidden, teller.hasAppeared(target), watch.hasLeftRefusal()].includes(true);
       asked = now;
       if (target !== null && isDue && !isBusy && watch.isSettled()) void look(target);
       return drawing.shown();

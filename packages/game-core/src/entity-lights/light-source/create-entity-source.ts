@@ -60,11 +60,11 @@ const createEntitySource = (): LightSource => {
 
   return {
     kinds: () => known.own,
-    find: ({ core, project, time }) => {
+    find: ({ core, project, time, night }) => {
       learn(project);
       const frame = core.isFresh ? readLightParts(core.mask.height) : null;
       if (!frame) return { lights: [], glows: [] };
-      const source: SourceFrame = { core, entities: project.entities, kinds: known.kinds, frame, time };
+      const source: SourceFrame = { core, entities: project.entities, kinds: known.kinds, frame, time, night };
       for (const body of bodiesOf(source)) follow(body, source);
       burnOn(time);
       const shining = [...burnings].map(([key, burning]) => shineOf(key, burning, project.entities));

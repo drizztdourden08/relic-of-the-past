@@ -59,6 +59,8 @@ interface EntityLight {
   cast: EntityCast;
   types: readonly number[];
   states: readonly EntityState[];
+  isCarried?: boolean;
+  noticed?: readonly EntityState[];
   spot: EntitySpot;
   kind: string | null;
   own: EntityOwn;

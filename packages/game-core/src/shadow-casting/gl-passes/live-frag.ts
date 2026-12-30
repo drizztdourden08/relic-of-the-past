@@ -5,7 +5,7 @@ import { STANDS_AT } from './stands-at';
 
 const LIVE_FRAG = `#version 300 es
 precision highp float;
-#define MAX_LIGHTS 20
+#define MAX_LIGHTS 28
 in vec2 v_at;
 out vec4 o_live;
 uniform highp sampler2D u_surface;

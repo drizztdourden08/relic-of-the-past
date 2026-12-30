@@ -2,6 +2,7 @@
 import type { CheckId } from '@rotp/game-data';
 import { valueAt } from '../atlas';
 import { eventOpens } from './event-opens';
+import { PUSHED_GRAVE } from './hidden-way.constants';
 import type { NeedReader } from './need-met.type';
 import { ALONE, DEED, GUESS, HANDS, ITEM, NEED_PREFIX, ORNAMENT, RABBIT } from './route.constants';
 import type { Possessions } from './route.type';
@@ -24,6 +25,7 @@ const PREFIXED_NEEDS: Readonly<Record<string, NeedReader>> = {
 const WORD_NEEDS: Readonly<Record<string, (has: Possessions) => boolean>> = {
   '': () => true,
   [HANDS]: () => true,
+  [PUSHED_GRAVE]: () => true,
   [DEED]: ({ deeds }) => deeds === true,
   [GUESS]: ({ deeds }) => deeds === true,
   [ALONE]: ({ hasFollower }) => !hasFollower,

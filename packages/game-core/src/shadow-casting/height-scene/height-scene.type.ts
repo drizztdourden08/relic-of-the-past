@@ -73,6 +73,7 @@ interface SceneLamp {
   color: string;
   isWindow?: boolean;
   isDoor?: boolean;
+  top?: number;
   hours?: WindowHours;
 }
 
@@ -110,6 +111,11 @@ interface LightScene {
   windows: readonly SceneWindow[];
   glass: Uint8Array | null;
   added: Uint8Array | null;
+}
+
+interface DeckSpan {
+  from: number;
+  to: number;
 }
 
 interface SceneDraft {
@@ -163,6 +169,12 @@ interface GroundBase {
 
 type ObjectTint = readonly [red: number, green: number, blue: number];
 
+interface BuiltFrom {
+  objects: readonly FoundObject[];
+  base: GroundBase;
+  lamps: readonly SceneLamp[];
+}
+
 interface PartPlace {
   tint: ObjectTint;
   part: ShadowPart;
@@ -190,6 +202,18 @@ interface ColumnProfile {
   heightAt: (row: number) => number;
 }
 
+interface TierEdge {
+  far: number;
+  normalX: number;
+  normalY: number;
+}
+
+interface SteppedPoint {
+  height: number;
+  normalX: number;
+  normalY: number;
+}
+
 interface SurfacePoint {
   x: number;
   y: number;
@@ -202,6 +226,7 @@ interface SurfacePoint {
 type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
 
 export type {
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
+  BuiltFrom,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
 };

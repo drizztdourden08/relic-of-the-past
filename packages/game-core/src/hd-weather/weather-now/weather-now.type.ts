@@ -14,6 +14,7 @@ interface WeatherState {
   pools: number;
   soaks: number;
   clouds: number;
+  cover: number;
   dusk: number;
   mist: number;
   canopy: number;

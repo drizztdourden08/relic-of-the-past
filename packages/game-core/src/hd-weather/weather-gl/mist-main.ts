@@ -37,7 +37,7 @@ float lowVeil(vec2 world, vec2 area, float up) {
 }
 
 float softVeil(vec2 world, vec2 inside, vec2 area) {
-  float radius = WIDEST_BLUR * smoothstep(0.0, 44.0, distance(inside, area) * 0.5), sum = 0.0;
+  float radius = 6.0 * smoothstep(0.0, 44.0, distance(inside, area) * 0.5), sum = 0.0;
   for (int tap = 0; tap < 12; tap += 1) {
     float turn = float(tap) * 2.39996;
     vec2 off = vec2(cos(turn), sin(turn)) * radius * sqrt((float(tap) + 0.5) / 12.0), there = clamp(inside + off, vec2(0.0), u_land.zw - 1.0);

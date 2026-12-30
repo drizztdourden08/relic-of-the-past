@@ -31,7 +31,7 @@ const PathRibbon = ({ width, height }: PathRibbonProps) => {
   return (
     <Box ref={boxRef} className="game-layer__picture path-ribbon">
       <Canvas key={settings.pathLook} ref={canvasRef} className="path-ribbon__canvas" />
-      <PathNewsLine showsScreens={settings.pathScreens} />
+      <PathNewsLine showsScreens={settings.pathScreens} tellsHow={settings.pathHidden !== 'say'} />
     </Box>
   );
 };
