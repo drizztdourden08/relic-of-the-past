@@ -9,7 +9,11 @@ const waterSceneNow = (live: LiveWater, time: number): WaterScene | null => {
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport) return null;
   const { viewLeft, viewTop } = viewOrigin(viewport);
-  return live.follow({ project: useLightStudioStore.getState().project, core, colors, left: viewLeft, top: viewTop + FIRST_LINE, time });
+  const { blackLeft, blackTop, blackRight, blackBottom } = viewport, { width, height } = core.mask;
+  return live.follow({
+    project: useLightStudioStore.getState().project, core, colors, left: viewLeft, top: viewTop + FIRST_LINE, time,
+    drawnBox: [blackLeft, blackTop, width - blackRight, height - blackBottom],
+  });
 };
 
 export { waterSceneNow };
