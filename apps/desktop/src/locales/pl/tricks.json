@@ -154,5 +154,7 @@
   "houlihan.name": "Ukryta komnata rupii",
   "houlihan.how": "Wpadnij w dziurę z miejsca, którego gra nie zna, i wyląduj w ukrytej komnacie.",
   "surf-state.name": "Link bez perły",
-  "surf-state.how": "Pływaj jako królik w mrocznym jeziorze i strać tam ostatnie serce. Wróżka z butelki obudzi cię jako Linka. Kończy się to, gdy wyjdziesz z jaskini lub pałacu."
+  "surf-state.how": "Pływaj jako królik w mrocznym jeziorze i strać tam ostatnie serce. Wróżka z butelki obudzi cię jako Linka. Kończy się to, gdy wyjdziesz z jaskini lub pałacu.",
+  "edge-door.name": "Drzwi za krawędzią",
+  "edge-door.how": "Wbiegnij w klif i wyślizgnij się za dolną krawędź ekranu. Gra uzna, że stoisz u góry, więc przejdziesz przez tamte drzwi."
 }

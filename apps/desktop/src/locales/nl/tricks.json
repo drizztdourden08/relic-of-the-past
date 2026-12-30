@@ -154,5 +154,7 @@
   "houlihan.name": "Verborgen rupeekamer",
   "houlihan.how": "Val in een gat vanaf een plek die het spel niet kent en kom in de verborgen kamer.",
   "surf-state.name": "Link zonder parel",
-  "surf-state.how": "Zwem als konijn in het duistere meer en verlies daar je laatste hart. De fee uit je fles wekt je als Link. Het eindigt als je een grot of paleis verlaat."
+  "surf-state.how": "Zwem als konijn in het duistere meer en verlies daar je laatste hart. De fee uit je fles wekt je als Link. Het eindigt als je een grot of paleis verlaat.",
+  "edge-door.name": "Deur over de rand",
+  "edge-door.how": "Ren in een klif en glip over de onderrand van het scherm. Het spel denkt dat je bovenaan staat, dus je gaat daar door de deur."
 }

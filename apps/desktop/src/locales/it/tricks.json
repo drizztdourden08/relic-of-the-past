@@ -154,5 +154,7 @@
   "houlihan.name": "Stanza di rupie nascosta",
   "houlihan.how": "Cadi in un buco da un posto che il gioco non conosce e arrivi nella stanza nascosta.",
   "surf-state.name": "Link senza perla",
-  "surf-state.how": "Nuota da coniglio nel lago oscuro e fatti togliere lì l'ultimo cuore. La fata nella bottiglia ti risveglia come Link. Finisce quando esci da una grotta o da un palazzo."
+  "surf-state.how": "Nuota da coniglio nel lago oscuro e fatti togliere lì l'ultimo cuore. La fata nella bottiglia ti risveglia come Link. Finisce quando esci da una grotta o da un palazzo.",
+  "edge-door.name": "Porta oltre il bordo",
+  "edge-door.how": "Scatta contro una scogliera ed esci oltre il bordo inferiore dello schermo. Il gioco ti crede in cima e passi dalla porta che si trova lì."
 }

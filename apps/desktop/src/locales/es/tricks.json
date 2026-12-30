@@ -154,5 +154,7 @@
   "houlihan.name": "Sala de rupias oculta",
   "houlihan.how": "Cae por un agujero desde un lugar que el juego no conoce y llega a la sala oculta.",
   "surf-state.name": "Link sin perla",
-  "surf-state.how": "Nada como conejo en el lago oscuro y deja que te quiten allí el último corazón. El hada de la botella te despierta como Link. Termina al salir de una cueva o palacio."
+  "surf-state.how": "Nada como conejo en el lago oscuro y deja que te quiten allí el último corazón. El hada de la botella te despierta como Link. Termina al salir de una cueva o palacio.",
+  "edge-door.name": "Puerta por el borde",
+  "edge-door.how": "Corre contra un acantilado y sal por el borde inferior de la pantalla. El juego cree que estás arriba y entras por la puerta de allí."
 }

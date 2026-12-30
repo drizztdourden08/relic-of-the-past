@@ -154,5 +154,7 @@
   "houlihan.name": "Versteckter Rubinraum",
   "houlihan.how": "Fall von einer Stelle, die das Spiel nicht kennt, in ein Loch und lande im versteckten Raum.",
   "surf-state.name": "Link ohne Mondperle",
-  "surf-state.how": "Schwimm als Hase im dunklen See und lass dir dort das letzte Herz nehmen. Die Fee aus der Flasche weckt dich als Link. Es endet, wenn du eine Höhle oder einen Palast verlässt."
+  "surf-state.how": "Schwimm als Hase im dunklen See und lass dir dort das letzte Herz nehmen. Die Fee aus der Flasche weckt dich als Link. Es endet, wenn du eine Höhle oder einen Palast verlässt.",
+  "edge-door.name": "Tür über den Rand",
+  "edge-door.how": "Renn in eine Klippe und rutsch über den unteren Bildschirmrand hinaus. Das Spiel hält dich für oben und lässt dich durch die Tür dort gehen."
 }

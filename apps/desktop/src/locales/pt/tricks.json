@@ -154,5 +154,7 @@
   "houlihan.name": "Sala de rupias escondida",
   "houlihan.how": "Caia num buraco de um lugar que o jogo não conhece e chegue à sala escondida.",
   "surf-state.name": "Link sem pérola",
-  "surf-state.how": "Nade como coelho no lago escuro e perca lá o último coração. A fada da garrafa acorda você como Link. Acaba quando você sai de uma caverna ou palácio."
+  "surf-state.how": "Nade como coelho no lago escuro e perca lá o último coração. A fada da garrafa acorda você como Link. Acaba quando você sai de uma caverna ou palácio.",
+  "edge-door.name": "Porta pela borda",
+  "edge-door.how": "Corra contra um penhasco e escape pela borda de baixo da tela. O jogo acha que você está no alto, e você passa pela porta de lá."
 }
