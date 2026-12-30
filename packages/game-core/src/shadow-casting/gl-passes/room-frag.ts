@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind data */
+import { RECEIVE } from './receive';
+
 const ROOM_FRAG = `#version 300 es
 precision highp float;
 precision highp usampler2D;
@@ -22,7 +24,7 @@ uniform float u_strength;
 uniform float u_isDark;
 uniform float u_ambient;
 uniform vec3 u_away;
-const float GAIN = 1.0;
+const float GAIN = 1.2;
 const float KNEE = 1.35;
 const float BEND = 1.1;
 const float SPILL = 0.14;
@@ -35,8 +37,7 @@ vec3 artAt(sampler2D source, vec2 frame) {
   return texture(source, (floor(at) + 0.5 + between) / texels).rgb;
 }
 
-float topOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
-
+${RECEIVE}
 vec3 lampsAt(vec2 area, vec3 more) {
   float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
   return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more);
@@ -47,16 +48,18 @@ vec3 softly(vec3 light) {
 }
 
 vec3 burning(vec3 art, vec3 lamps) {
-  float grey = dot(art, vec3(0.3, 0.55, 0.15));
   vec3 light = softly(u_away + lamps * GAIN);
-  vec3 lit = art * light + grey * max(light - u_away, 0.0) * SPILL;
+  vec3 paint = mix(art, receive(art, light, lamps, 0.0), 0.6);
+  vec3 lit = paint * light + greyOf(art) * max(light - u_away, 0.0) * SPILL;
   vec3 more = max(lit - art, 0.0) * (1.0 - 0.72 * topOf(art));
   return min(art + more + min(lit - art, 0.0), 1.0);
 }
 
 vec3 inTheDark(vec3 plain, vec3 lamps) {
-  vec3 light = vec3(u_ambient) + (1.0 - exp(lamps * -4.2));
-  return min(plain * light * (1.0 + 0.1 * lamps), 1.0);
+  float most = topOf(lamps);
+  vec3 tint = mix(lamps / max(most, 0.001), vec3(1.0), 0.3);
+  vec3 light = vec3(u_ambient) + (1.0 - exp(most * -4.2)) * tint * 1.08;
+  return min(receive(plain, light, lamps, 0.0) * light, 1.0);
 }
 
 void main() {

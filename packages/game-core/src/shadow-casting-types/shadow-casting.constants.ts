@@ -9,6 +9,7 @@ const EMPTY_SHADOW_PROJECT: ShadowCastingProject = {
   objects: [],
   moods: [],
   rules: [],
+  cycles: { light: [], dark: [] },
   lights: [],
   entities: EMPTY_ENTITY_LIGHTS,
   screens: {},

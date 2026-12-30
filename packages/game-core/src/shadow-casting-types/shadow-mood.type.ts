@@ -40,6 +40,7 @@ interface MoodRule {
   stages: number[];
   isRaining: boolean | null;
   hasPendant: boolean | null;
+  keepsLight: boolean;
 }
 
 export type { MoodRule, ShadowMood };

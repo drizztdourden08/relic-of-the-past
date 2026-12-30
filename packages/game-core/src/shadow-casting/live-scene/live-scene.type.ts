@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
+import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
@@ -15,6 +15,7 @@ interface LiveView {
 }
 
 interface LiveFrame {
+  clock: ClockSetting;
   project: ShadowCastingProject;
   core: CoreLightFrame;
   view: LiveView;
@@ -24,7 +25,7 @@ interface LiveFrame {
 type LitWhere = 'none' | 'outside' | 'room';
 
 interface LiveRoom {
-  draw: (frame: LiveFrame, room: CoreRoom) => boolean;
+  draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
   rest: () => void;
 }
 
@@ -50,6 +51,7 @@ interface LiveState {
   strength: number;
   clearness: number;
   mood: ShadowMood | null;
+  hour: number;
   lastTime: number;
 }
 
