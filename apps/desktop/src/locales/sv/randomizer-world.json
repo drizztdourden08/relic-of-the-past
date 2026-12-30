@@ -800,5 +800,11 @@
   "block.thieves.preview.takes": "Varje gång faller {rupees} rupier, {bombs} bomber och {arrows} pilar ut.",
   "block.thieves.preview.original": "Varje gång faller sex enstaka rupier, bomber eller pilar ut, som i originalet.",
   "block.enemy-group.all": "Alla fiender",
-  "block.drops.all": "Alla paket"
+  "block.drops.all": "Alla paket",
+  "block.tricks.palaces": "I palatsen",
+  "block.tricks.palaces.help": "Gå genom en vägg till ett annat palats.",
+  "block.tricks.bunny": "Som kanin",
+  "block.tricks.bunny.help": "Gör allt som Link kan i Mörkrets värld utan Månpärlan.",
+  "block.tricks.japanese": "Bara japanska versionen",
+  "block.tricks.japanese.help": "Det som bara den första japanska versionen tillät. Fröet slår på det beteendet."
 }

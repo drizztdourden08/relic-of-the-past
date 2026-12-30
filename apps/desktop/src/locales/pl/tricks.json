@@ -60,7 +60,7 @@
   "fake-flippers.name": "Fałszywe płetwy",
   "fake-flippers.how": "Wejdź do głębokiej wody przy krawędzi ekranu i przepłyń ją, zanim skończy się plusk.",
   "fairy-water.name": "Wróżka nad wodą",
-  "fairy-water.how": "Daj się ożywić wróżce w głębokiej wodzie i płyń dalej bez płetw.",
+  "fairy-water.how": "Z ostatnim sercem wskocz do głębokiej wody w chwili wybuchu swojej bomby. Wróżka z butelki obudzi cię płynącego, bez płetw.",
   "spinspeed.name": "Prędkość wiru",
   "spinspeed.how": "Naciśnij A w klatce, w której puszczasz naładowany miecz, i dotknij schodów, aby zachować prędkość biegu.",
   "ow-boots-clip.name": "Przejście w klif",
@@ -152,5 +152,7 @@
   "statue-mirror.name": "Ciągnięcie powietrza",
   "statue-mirror.how": "Użyj lustra przy posągu, który można ciągnąć. Potem Link ciągnie powietrze.",
   "houlihan.name": "Ukryta komnata rupii",
-  "houlihan.how": "Wpadnij w dziurę z miejsca, którego gra nie zna, i wyląduj w ukrytej komnacie."
+  "houlihan.how": "Wpadnij w dziurę z miejsca, którego gra nie zna, i wyląduj w ukrytej komnacie.",
+  "surf-state.name": "Link bez perły",
+  "surf-state.how": "Pływaj jako królik w mrocznym jeziorze i strać tam ostatnie serce. Wróżka z butelki obudzi cię jako Linka. Kończy się to, gdy wyjdziesz z jaskini lub pałacu."
 }

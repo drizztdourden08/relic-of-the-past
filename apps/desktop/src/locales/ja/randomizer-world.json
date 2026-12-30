@@ -800,5 +800,11 @@
   "block.thieves.preview.takes": "毎回{rupees}ルピー、バクダン{bombs}個、矢{arrows}本を落とします。",
   "block.thieves.preview.original": "オリジナルと同じで、毎回ルピー、バクダン、矢のどれかが6個落ちます。",
   "block.enemy-group.all": "すべての敵",
-  "block.drops.all": "すべてのセット"
+  "block.drops.all": "すべてのセット",
+  "block.tricks.palaces": "神殿の中",
+  "block.tricks.palaces.help": "壁を抜けて別の神殿に出ます。",
+  "block.tricks.bunny": "ウサギの姿で",
+  "block.tricks.bunny.help": "ムーンパールなしで、闇の世界でもリンクとして動きます。",
+  "block.tricks.japanese": "日本版のみ",
+  "block.tricks.japanese.help": "最初の日本版だけで可能だった動きです。シードがその動作をオンにします。"
 }

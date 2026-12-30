@@ -800,5 +800,11 @@
   "block.thieves.preview.takes": "Each time they knock out {rupees} Rupees, {bombs} bombs and {arrows} arrows.",
   "block.thieves.preview.original": "Each time six single Rupees, bombs or arrows fall out, as in the original.",
   "block.enemy-group.all": "All enemies",
-  "block.drops.all": "All packs"
+  "block.drops.all": "All packs",
+  "block.tricks.palaces": "In the palaces",
+  "block.tricks.palaces.help": "Come through a wall into another palace.",
+  "block.tricks.bunny": "As a bunny",
+  "block.tricks.bunny.help": "Be Link in the Dark World without the Moon Pearl.",
+  "block.tricks.japanese": "Japanese version only",
+  "block.tricks.japanese.help": "What only the first Japanese version allowed. The seed turns that behaviour on."
 }

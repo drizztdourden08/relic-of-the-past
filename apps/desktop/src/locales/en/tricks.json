@@ -60,7 +60,7 @@
   "fake-flippers.name": "Fake Flippers",
   "fake-flippers.how": "Enter deep water beside a screen edge and swim over the edge before the splash ends.",
   "fairy-water.name": "Fairy over water",
-  "fairy-water.how": "Be revived by a fairy in deep water and swim on without the Flippers.",
+  "fairy-water.how": "With your last heart, jump into deep water just as your bomb goes off. The fairy in your bottle wakes you swimming, without the Flippers.",
   "spinspeed.name": "Spin speed",
   "spinspeed.how": "Press A on the frame you let a charged sword go, then touch a staircase to keep the dash speed.",
   "ow-boots-clip.name": "Boots clip on a cliff",
@@ -152,5 +152,7 @@
   "statue-mirror.name": "Pulling thin air",
   "statue-mirror.how": "Use the mirror beside a statue that can be pulled. Link then pulls nothing.",
   "houlihan.name": "Hidden rupee room",
-  "houlihan.how": "Fall into a hole from a place the game does not know and land in the hidden room."
+  "houlihan.how": "Fall into a hole from a place the game does not know and land in the hidden room.",
+  "surf-state.name": "Pearlless Link",
+  "surf-state.how": "Swim in the dark lake as a bunny, let your last heart be hit there, and the fairy in your bottle wakes you as Link. It ends when you leave a cave or palace."
 }
