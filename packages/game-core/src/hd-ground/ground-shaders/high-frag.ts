@@ -31,13 +31,13 @@ int tallTone(ivec2 world, ivec2 cell, ivec2 root) {
   int high = isEdge ? 4 + pick(cell, 25, 6) : 8 + pick(cell, 24, 4);
   float outwards = (fieldAt(root - ivec2(3, 0)).g - fieldAt(root + ivec2(3, 0)).g) * 5.0;
   float lean = clamp(away.x * 0.42, -3.4, 3.4) + (drift(root, 40.0, 26) - 0.5) * 3.0 + outwards;
-  vec2 sway = swayAt(root, cell, 1.0);
+  vec3 sway = swayAt(root, cell, 1.0);
   if (sway.y > 4.2 + 5.0 * chance(cell, 133)) return -1;
   vec3 blade = leaf(world, root, max(3, high - int(sway.y * 0.6)), 3, lean + sway.x);
   if (blade.x < 0.0) return -1;
   int tone = bladeTone(blade, isEdge);
   if (away.y > 3.0 || chance(clump, 27) < 0.28) tone = darker(tone);
-  if (sway.y > 1.5) tone = lighter(tone);
+  if (sway.y > 1.5 || (sway.z > 0.7 && chance(cell, 134) < 0.4)) tone = lighter(tone);
   return isEdge && tone == TH ? T0 : tone;
 }
 
