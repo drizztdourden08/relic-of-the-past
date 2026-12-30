@@ -1,13 +1,15 @@
 {
   "id": "gamecube",
-  "$comment": "The four face pictures share one scale, and the drawn part is smaller than on other pads, so one fill for all four gives them their real proportions.",
+  "$comment": "Every place is measured on a front picture of the controller, with the A button as the unit. The four face pictures share one scale, and the drawn part is smaller than on other pads, so one fill for all four gives them their real proportions. The D-pad stands under A. reach is where the group begins on the left, which is the side of L. drop lays a button of the top row lower: Z sits in front of R.",
   "fill": { "NORTH": 0.536, "WEST": 0.536, "EAST": 0.536, "SOUTH": 0.536 },
   "face": [
-    { "at": "NORTH", "x": 1.03, "y": 0, "way": [0, -1] },
-    { "at": "WEST", "x": -0.08, "y": 1.32, "way": [-1, 0] },
-    { "at": "EAST", "x": 2.28, "y": 1.03, "way": [1, 0] },
-    { "at": "SOUTH", "x": 1.14, "y": 1.755, "way": [0, 1] }
+    { "at": "NORTH", "x": 1.095, "y": 0, "way": [0, -1] },
+    { "at": "WEST", "x": 0, "y": 1.661, "way": [-1, 0] },
+    { "at": "EAST", "x": 2.609, "y": 1.131, "way": [1, 0] },
+    { "at": "SOUTH", "x": 1.312, "y": 1.805, "way": [0, 1] }
   ],
+  "dpadUnder": "SOUTH",
+  "reach": -1.1,
   "dpad": [
     { "at": "DPAD_UP", "x": 1, "y": 0.1, "size": 0.9 },
     { "at": "DPAD_LEFT", "x": 0.1, "y": 1, "size": 0.9 },
@@ -17,12 +19,14 @@
   "roomy": {
     "$comment": "The places for a layout that lays its items outside the buttons. way is the side an item goes to.",
     "face": [
-      { "at": "NORTH", "x": 0.96, "y": 0, "way": [0, -1] },
-      { "at": "WEST", "x": 0, "y": 1.94, "way": [-1, 0] },
-      { "at": "EAST", "x": 2.45, "y": 0.97, "way": [1, 0] },
-      { "at": "SOUTH", "x": 1.22, "y": 1.23, "way": [0, 1] }
-    ]
+      { "at": "NORTH", "x": 1.102, "y": 0, "way": [0, -1] },
+      { "at": "WEST", "x": 0, "y": 2.194, "way": [-1, 0] },
+      { "at": "EAST", "x": 3.013, "y": 1.171, "way": [1, 0] },
+      { "at": "SOUTH", "x": 1.521, "y": 1.461, "way": [0, 1] }
+    ],
+    "reach": -1.6
   },
   "top": { "left": ["LEFT_TRIGGER"], "right": ["RIGHT_SHOULDER", "RIGHT_TRIGGER"] },
+  "drop": { "RIGHT_SHOULDER": 0.3 },
   "more": ["START"]
 }

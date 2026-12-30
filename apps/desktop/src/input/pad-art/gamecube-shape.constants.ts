@@ -22,9 +22,9 @@ const GAMECUBE_SHAPE: PadShape = {
   box: { x: 34, y: -16, w: 332, h: 272 },
   tweaks: {
     'face.south': { nudge: { dx: 0, dy: -25.6 }, scale: BUTTON_SCALE },
-    'face.west': { nudge: { dx: 1.5, dy: 13.9 }, scale: BUTTON_SCALE },
-    'face.east': { nudge: { dx: -1.3, dy: -5.2 }, scale: BUTTON_SCALE },
-    'face.north': { nudge: { dx: -5.2, dy: 1.3 }, scale: BUTTON_SCALE },
+    'face.west': { nudge: { dx: -4.2, dy: 14.4 }, scale: BUTTON_SCALE },
+    'face.east': { nudge: { dx: 3.6, dy: -5.7 }, scale: BUTTON_SCALE },
+    'face.north': { nudge: { dx: -8.2, dy: -3 }, scale: BUTTON_SCALE },
   },
 };
 

@@ -8,6 +8,7 @@ import { carry } from './carry';
 import { choose } from './choose';
 import { endAssigning } from './end-assigning';
 import { leave } from './leave';
+import { openMap } from './open-map';
 import { pick } from './pick';
 import { place } from './place';
 import { stay } from './stay';
@@ -54,6 +55,7 @@ const HANDLERS: Handlers = {
   'step-panel': ({ by }, { moment }) => stay(stepPanel(moment, by)),
   choose: (_action, { moment }) => choose(moment),
   turn: ({ by }, { moment }) => turn(moment, by),
+  'show-map': (_action, step, from) => openMap(step, from, HANDLERS),
   'step-floor': ({ by }, { moment: { state } }) => ({ state, effect: { do: 'step-floor', by } }),
   'show-floor': (_action, { moment: { state, located } }) => (
     located?.entry ? { state, effect: { do: 'show-floor', floor: located.entry.id } } : stay(state)

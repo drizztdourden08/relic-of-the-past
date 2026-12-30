@@ -6,7 +6,7 @@ import type { Fields } from './with-parts.type';
 
 const idFieldsOf = (value: Fields): readonly string[] => {
   if (typeof value.kind === 'string') return ['id'];
-  if (value.type === 'link') return ['from', 'to'];
+  if (value.type === 'link') return ['from', 'to', 'hero'];
   return value.do === 'focus' ? ['to'] : [];
 };
 

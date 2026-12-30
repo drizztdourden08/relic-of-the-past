@@ -864,7 +864,7 @@
           "start": "@start",
           "presses": [
             {
-              "on": "map",
+              "on": "stick-right",
               "act": {
                 "do": "wear"
               },
@@ -3638,6 +3638,7 @@
       "duration": 150
     },
     "presses": [
+      {"on": "map", "when": "page_is_map == 0 and carrying == 0 and bird_asked == 0 and (map_ready == 1 or world_ready == 1)", "act": {"do": "show-map"}, "hint": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}},
       {
         "on": "pause",
         "when": "carrying == 0",
@@ -3877,6 +3878,17 @@
             {"kind": "element", "id": "map-hints-here", "element": {"type": "repeat", "list": {"from": "pages", "only": ["map"], "where": "active == 1", "max": 1}, "child": {"kind": "element", "id": "map-hints-row", "element": {"type": "part", "name": "map-hints"}, "visible": {"from": "data", "expr": "map_ready == 1"}}}},
             {"kind": "element", "id": "hint-trigger-left-each", "element": {"type": "part", "name": "hint", "with": {"press": "trigger-left"}}},
             {"kind": "element", "id": "hint-trigger-right-each", "element": {"type": "part", "name": "hint", "with": {"press": "trigger-right"}}},
+            {
+              "kind": "element",
+              "id": "hint-stick-each",
+              "element": {
+                "type": "part",
+                "name": "hint",
+                "with": {
+                  "press": "stick-right"
+                }
+              }
+            },
             {
               "kind": "element",
               "id": "hint-map-each",
@@ -4367,7 +4379,7 @@
             }
           },
           {
-            "on": "map",
+            "on": "stick-right",
             "act": {
               "do": "step-sort",
               "list": "tools"
