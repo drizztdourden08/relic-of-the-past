@@ -5,7 +5,7 @@ import { saveProof } from './save-proof';
 const endProof = async (): Promise<void> => {
   const { current } = liveProof;
   if (current === null) return;
-  clearInterval(current.timer);
+  current.timers.forEach(clearInterval);
   const saved = saveProof();
   liveProof.current = null;
   await saved;

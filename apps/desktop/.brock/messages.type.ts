@@ -8063,6 +8063,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:visibility.all': Record<never, never>;
     'race-lobby:visibility.finished': Record<never, never>;
     'race-lobby:visibility.end': Record<never, never>;
+    'race-lobby:visibility.hidden-note': Record<never, never>;
     'race-lobby:countdown.label': Record<never, never>;
     'race-lobby:countdown.seconds': { seconds: string | number };
     'race-lobby:late.label': Record<never, never>;
@@ -8261,6 +8262,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race:state.break': Record<never, never>;
     'race:state.finished': Record<never, never>;
     'race:state.given-up': Record<never, never>;
+    'race:proof.label': Record<never, never>;
+    'race:proof.confirmed': Record<never, never>;
+    'race:proof.different': { frame: string | number };
+    'race:proof.unchecked': Record<never, never>;
     'race:rules-kept.label': Record<never, never>;
     'race:rules-kept.yes': Record<never, never>;
     'race:rules-kept.no': Record<never, never>;
