@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { LocationKey, Placement, PhysicalPlan, ReceiptTextSources, SessionReceiptTexts } from '@rotp/randomizer';
-import { receiptCountsOf, receiptLineKey, isForeignItem, completedLocationKeys, buildPlanReceiptTexts, pondDemandLineKey } from '@rotp/randomizer';
+import { receiptCountsOf, receiptLineKey, isForeignItem, completedLocationKeys, buildPlanReceiptTexts, lockedDropsOf, pondDemandLineKey } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { setSessionReceiptMessages } from '../session-dialogue';
 import { piecesNeededOf } from '../seed-goal';
@@ -19,8 +19,8 @@ const ownLocations = (placement: Placement): Placement['locations'] =>
 const countsOf = (placement: Placement): ReceiptTextSources['countOf'] => {
   const { stats, ownItems, goal } = placement;
   return receiptCountsOf({
-    locations: ownLocations(placement), keyDropShuffle: stats.keyDropShuffle, completed: completedKeys(), ownItems,
-    gifts: giftsInSave(), triforceRequired: piecesNeededOf(goal),
+    locations: ownLocations(placement), silentDrops: lockedDropsOf(stats.keyDropShuffle, new Set(stats.keptLocations)),
+    completed: completedKeys(), ownItems, gifts: giftsInSave(), triforceRequired: piecesNeededOf(goal),
   });
 };
 

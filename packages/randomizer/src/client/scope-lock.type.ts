@@ -11,6 +11,7 @@ interface ScopeFlags {
   includeNpcChecks: boolean;
   shufflePrizes?: boolean;
   includeWorldItems: boolean;
+  keptLocations?: ReadonlySet<LocationKey>;
   npcLockedLocations?: ReadonlySet<LocationKey>;
   worldLockedLocations?: ReadonlySet<LocationKey>;
   capacityLockedLocations?: ReadonlySet<LocationKey>;

@@ -101,5 +101,5 @@
   "check.clock-behind": "時計より長くゲームが進んでいるか、時計が戻されています。",
   "allow.path": "チェックへの道",
   "allow.path.description": "トラッカーをクリックすると、チェックへの道がゲームに描かれます。",
-  "proof.uncertain": "確定できません。確認の仕組みが知らない呼び出しがゲームに届きました: {call}。"
+  "proof.uncertain": "確定できません。不明な呼び出し: {call}"
 }

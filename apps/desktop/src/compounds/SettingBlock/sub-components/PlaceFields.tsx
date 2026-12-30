@@ -8,9 +8,9 @@ import { withPlaceField } from '../behavior/with-place-field';
 import { withShared } from '../behavior/with-shared';
 import { FieldList } from './FieldList';
 import { PlacePicker } from './PlacePicker';
-import type { PlaceFieldsProps } from '../SettingBlock.type';
+import type { BlockPartProps } from '../SettingBlock.type';
 
-const PlaceFields = ({ block, setting, onChange }: PlaceFieldsProps) => {
+const PlaceFields = ({ block, setting, onChange }: BlockPartProps) => {
   const t = useT();
   const { places, fields } = block;
   const [picked, setPicked] = useState(places[0]?.id ?? SHARED_PLACE.id);

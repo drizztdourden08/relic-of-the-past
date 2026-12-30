@@ -6,7 +6,7 @@ import type { DungeonKeySetting } from './dungeon-keys.type';
 
 interface StartDungeonItemsInput {
   given: readonly ItemKey[] | undefined;
-  keyDropShuffle: boolean;
+  lockedDrops: ReadonlySet<LocationKey>;
   lockedScope: ReadonlySet<LocationKey>;
   dungeonItems: DungeonItemSetting;
   dungeonKeys: DungeonKeySetting;

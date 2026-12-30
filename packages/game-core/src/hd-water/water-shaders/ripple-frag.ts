@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind data */
+import { RAIN_LANDING, RAIN_PUSH } from '../../hd-weather/weather-gl/rain-landing';
+
 const RIPPLE_FRAG = `#version 300 es
 precision highp float;
 in vec2 v_at;
@@ -13,7 +15,8 @@ uniform float u_pushes;
 uniform vec4 u_push[24];
 const float CELL = 2.0;
 const vec2 CELLS = vec2(512.0, 256.0);
-
+uniform vec3 u_rain;
+${RAIN_LANDING}${RAIN_PUSH}
 float heightAt(vec2 cell) {
   vec2 inside = cell - u_before;
   if (any(lessThan(inside, vec2(0.0))) || any(greaterThanEqual(inside, CELLS))) return 0.0;
@@ -36,7 +39,8 @@ void main() {
       next += push.w * exp(-dot(way, way) * 1.6);
     }
   }
-  bool isArea = all(greaterThanEqual(area, vec2(0.0))) && all(lessThan(area, u_size));
+  if (u_rain.x > 0.0) next += rainPush(world, u_rain);
+  bool isArea =all(greaterThanEqual(area, vec2(0.0))) && all(lessThan(area, u_size));
   if (isArea && texture(u_field, area / u_size).r < 0.5) next *= 0.25;
   o_color = vec4(clamp(next, -1.5, 1.5), here.r, 0.0, 1.0);
 }
