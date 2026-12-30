@@ -496,5 +496,6 @@
   "settings-sections.label.grove-games": "Spiele auf der Lichtung",
   "option-tabs.presets": "Vorlagen",
   "option-tabs.preset-start": "Die Startwerte dieses Teils.",
-  "option-tabs.tricks": "Tricks"
+  "option-tabs.tricks": "Tricks",
+  "option-tabs.enemies": "Gegner"
 }

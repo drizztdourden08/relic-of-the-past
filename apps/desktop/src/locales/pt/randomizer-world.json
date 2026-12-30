@@ -697,5 +697,7 @@
   "block.thieves.preview.beatable": "Os ladrões podem ser vencidos. Têm {health} de vida.",
   "block.thieves.preview.unbeaten": "Nada fere um ladrão, como no original.",
   "block.thieves.preview.takes": "De cada vez caem {rupees} rupias, {bombs} bombas e {arrows} flechas.",
-  "block.thieves.preview.original": "De cada vez caem seis rupias, bombas ou flechas soltas, como no original."
+  "block.thieves.preview.original": "De cada vez caem seis rupias, bombas ou flechas soltas, como no original.",
+  "block.enemy-group.all": "Todos os inimigos",
+  "block.drops.all": "Todos os conjuntos"
 }

@@ -697,5 +697,7 @@
   "block.thieves.preview.beatable": "Les voleurs peuvent être vaincus. Ils ont {health} de santé.",
   "block.thieves.preview.unbeaten": "Rien ne blesse un voleur, comme dans l''original.",
   "block.thieves.preview.takes": "À chaque fois, vous perdez {rupees} rubis, {bombs} bombes et {arrows} flèches.",
-  "block.thieves.preview.original": "À chaque fois, six rubis, bombes ou flèches tombent, comme dans l''original."
+  "block.thieves.preview.original": "À chaque fois, six rubis, bombes ou flèches tombent, comme dans l''original.",
+  "block.enemy-group.all": "Tous les ennemis",
+  "block.drops.all": "Tous les lots"
 }

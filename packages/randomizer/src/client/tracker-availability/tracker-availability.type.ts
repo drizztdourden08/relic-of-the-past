@@ -15,6 +15,7 @@ interface TrackerReadingRequest {
   firedLocationKeys?: ReadonlySet<LocationKey>;
   darkRoomsNeedLight?: boolean;
   heldItemIds?: ReadonlySet<ItemId>;
+  hearts?: number;
   bigKeyDoors?: boolean;
   smallKeyDoors?: boolean;
 }

@@ -1,5 +1,6 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
+import { SHARED_PLACE } from '../setting-pattern';
 import type { SettingChoice, SettingPlace, SettingShares } from '../setting-pattern';
 import type { DropId, DropListId } from './drops.type';
 
@@ -13,6 +14,8 @@ const DROP_PLACES: readonly (SettingPlace & { id: DropListId })[] = [
   { id: 'rich', label: msg('randomizer-world:block.drops.rich') },
   { id: 'ground', label: msg('randomizer-world:block.drops.ground') },
 ];
+
+const ALL_DROPS: SettingPlace = { id: SHARED_PLACE.id, label: msg('randomizer-world:block.drops.all') };
 
 const DROP_CHOICES: readonly (SettingChoice & { value: DropId })[] = [
   { value: 'heart', label: msg('randomizer-world:block.bushes.content.heart') },
@@ -49,4 +52,4 @@ const DROPS_PER_LIST = 8;
 
 const DROP_WAY = { original: 'original', moved: 'moved', custom: 'custom' } as const;
 
-export { DROP_CHOICES, DROP_PLACES, DROP_WAY, DROPS_PER_LIST, ORIGINAL_LISTS, START_DROP_SHARES };
+export { ALL_DROPS, DROP_CHOICES, DROP_PLACES, DROP_WAY, DROPS_PER_LIST, ORIGINAL_LISTS, START_DROP_SHARES };

@@ -11,6 +11,7 @@ type TrackerSlice = {
   reported: readonly string[];
   leftOpen: readonly string[];
   bottleMarks: readonly string[];
+  hearts: number;
 };
 
 type SessionSlice = {

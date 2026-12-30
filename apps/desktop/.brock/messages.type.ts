@@ -3506,6 +3506,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:option-tabs.presets': Record<never, never>;
     'data-manager:option-tabs.preset-start': Record<never, never>;
     'data-manager:option-tabs.tricks': Record<never, never>;
+    'data-manager:option-tabs.enemies': Record<never, never>;
     'errors:rom.usRequired': Record<never, never>;
     'errors:rom.fontMissing': { languages: readonly string[] };
     'errors:rom.notFound': { file: string | number };
@@ -9134,6 +9135,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.thieves.preview.unbeaten': Record<never, never>;
     'randomizer-world:block.thieves.preview.takes': { rupees: string | number; bombs: string | number; arrows: string | number };
     'randomizer-world:block.thieves.preview.original': Record<never, never>;
+    'randomizer-world:block.enemy-group.all': Record<never, never>;
+    'randomizer-world:block.drops.all': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

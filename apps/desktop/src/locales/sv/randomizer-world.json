@@ -697,5 +697,7 @@
   "block.thieves.preview.beatable": "Tjuvar kan besegras. De har {health} i hälsa.",
   "block.thieves.preview.unbeaten": "Inget skadar en tjuv, som i originalet.",
   "block.thieves.preview.takes": "Varje gång faller {rupees} rupier, {bombs} bomber och {arrows} pilar ut.",
-  "block.thieves.preview.original": "Varje gång faller sex enstaka rupier, bomber eller pilar ut, som i originalet."
+  "block.thieves.preview.original": "Varje gång faller sex enstaka rupier, bomber eller pilar ut, som i originalet.",
+  "block.enemy-group.all": "Alla fiender",
+  "block.drops.all": "Alla paket"
 }

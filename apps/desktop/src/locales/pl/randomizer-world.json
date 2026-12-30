@@ -697,5 +697,7 @@
   "block.thieves.preview.beatable": "Złodziei można pokonać. Mają {health} zdrowia.",
   "block.thieves.preview.unbeaten": "Nic nie rani złodzieja, jak w oryginale.",
   "block.thieves.preview.takes": "Za każdym razem wypada {rupees} rupii, {bombs} bomb i {arrows} strzał.",
-  "block.thieves.preview.original": "Za każdym razem wypada sześć pojedynczych rupii, bomb lub strzał, jak w oryginale."
+  "block.thieves.preview.original": "Za każdym razem wypada sześć pojedynczych rupii, bomb lub strzał, jak w oryginale.",
+  "block.enemy-group.all": "Wszyscy wrogowie",
+  "block.drops.all": "Wszystkie zestawy"
 }

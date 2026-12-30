@@ -697,5 +697,7 @@
   "block.thieves.preview.beatable": "Thieves can be beaten. They have {health} health.",
   "block.thieves.preview.unbeaten": "Nothing hurts a thief, as in the original.",
   "block.thieves.preview.takes": "Each time they knock out {rupees} Rupees, {bombs} bombs and {arrows} arrows.",
-  "block.thieves.preview.original": "Each time six single Rupees, bombs or arrows fall out, as in the original."
+  "block.thieves.preview.original": "Each time six single Rupees, bombs or arrows fall out, as in the original.",
+  "block.enemy-group.all": "All enemies",
+  "block.drops.all": "All packs"
 }

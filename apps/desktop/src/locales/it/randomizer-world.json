@@ -697,5 +697,7 @@
   "block.thieves.preview.beatable": "I ladri si possono sconfiggere. Hanno {health} di salute.",
   "block.thieves.preview.unbeaten": "Niente ferisce un ladro, come nell''originale.",
   "block.thieves.preview.takes": "Ogni volta ti cadono {rupees} rupie, {bombs} bombe e {arrows} frecce.",
-  "block.thieves.preview.original": "Ogni volta cadono sei rupie, bombe o frecce singole, come nell''originale."
+  "block.thieves.preview.original": "Ogni volta cadono sei rupie, bombe o frecce singole, come nell''originale.",
+  "block.enemy-group.all": "Tutti i nemici",
+  "block.drops.all": "Tutti i gruppi"
 }

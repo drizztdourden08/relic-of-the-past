@@ -697,5 +697,7 @@
   "block.thieves.preview.beatable": "Los ladrones se pueden vencer. Tienen {health} de salud.",
   "block.thieves.preview.unbeaten": "Nada hiere a un ladrón, como en el original.",
   "block.thieves.preview.takes": "Cada vez se te caen {rupees} rupias, {bombs} bombas y {arrows} flechas.",
-  "block.thieves.preview.original": "Cada vez caen seis rupias, bombas o flechas sueltas, como en el original."
+  "block.thieves.preview.original": "Cada vez caen seis rupias, bombas o flechas sueltas, como en el original.",
+  "block.enemy-group.all": "Todos los enemigos",
+  "block.drops.all": "Todos los lotes"
 }
