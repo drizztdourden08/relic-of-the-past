@@ -43,7 +43,8 @@ void OpenStart_NewFile(uint8 *block) {
 }
 
 bool GameHook_MantleMoves(bool with_her) {
-  return with_her || (enhanced_features3 & kFeatures3_ItemOverrides) != 0;
+  if (with_her) return true;
+  return (enhanced_features3 & kFeatures3_ItemOverrides) && sram_progress_indicator >= kStageAfterRescue;
 }
 
 uint8 GameHook_StartAtMantle(uint8 vendored) {

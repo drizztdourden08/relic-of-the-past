@@ -24,5 +24,5 @@ uint8 GameHook_RoomDoorLock(uint16 room, uint8 direction, uint8 door_type) {
 }
 
 uint8 GameHook_DoorLock(int slot, uint8 door_type) {
-  return GameHook_RoomDoorLock(dungeon_room_index, dung_door_direction[slot] & kDoorDirectionMask, door_type);
+  return GameHook_RoomDoorLock(GameHook_RoomInPlay(), dung_door_direction[slot] & kDoorDirectionMask, door_type);
 }

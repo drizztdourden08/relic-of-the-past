@@ -5,6 +5,7 @@ import { cellNeeds } from './cell-needs';
 import { doorSteps } from './door-steps';
 import { edgeList } from './edge-list';
 import type { GraphParts, LinkPlace } from './graph-parts.type';
+import { landingNodes } from './landing-nodes';
 import { linkBorders } from './link-borders';
 import { linkMoves } from './link-moves';
 import { linkSteps } from './link-steps';
@@ -41,7 +42,7 @@ const buildAtlasGraph = (files: readonly AtlasFile[]): AtlasGraph => {
     needs: parts.needs.names,
     ...parts.edges.pack(place.length),
     mirror: mirrorOf(parts.grid, place.length, doorSteps(records, nodeAt)),
-    flights: files.flatMap(({ flights = [] }) => flights.map(({ place: id, cell: at }) => nodeAt(id, at))).filter((node) => node >= 0),
+    flights: landingNodes(files, nodeAt),
   };
 };
 

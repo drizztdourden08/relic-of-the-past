@@ -196,7 +196,7 @@ void SeedGoal_FrameEnd(void) {
     return;
   }
   // Ganon has fallen: the walk up to the Triforce is the game's own.
-  if (player_is_indoors && dungeon_room_index == kGanonRoom) {
+  if (player_is_indoors && GameHook_RoomInPlay() == kGanonRoom) {
     if (g_goal.wanted & kGoal_Ganon) GameHook_RecordEvent(kEvent_GameCompleted);
     return;
   }

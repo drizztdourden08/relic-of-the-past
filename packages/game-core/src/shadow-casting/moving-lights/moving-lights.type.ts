@@ -12,6 +12,7 @@ interface MovingLight {
   way: readonly [x: number, y: number] | null;
   share: number;
   carrier: number;
+  isItself: boolean;
 }
 
 interface LightSourceFrame {

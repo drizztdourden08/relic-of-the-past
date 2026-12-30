@@ -17,7 +17,9 @@ own game, and the light lies over it.
 - A roof has a bright side and a dark side, a tree is round, and corners are darker.
 - Link, people, enemies and the other players of a shared game cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
 - The shadows drawn into the original pictures go too: under trees and fences, beside houses, on the ground behind a cliff. With the light off they are back.
-- Windows glow, lamps light the ground in front of the door. Water lies flat and casts nothing.
+- At night the light comes through the gaps of a window, not from its frame, and lies on the ground in front of the house. Water lies flat and casts nothing.
+- Ground has levels: a cliff throws its shadow on the ground below it, and light from below does not climb up.
+- A tree has two shadows: a small dark one at each root and a soft pale one from the crown.
 - Link gives light when he carries a light for dark rooms, such as the Lamp: more ahead of him than behind, and it swings after him when he turns.
 - The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
@@ -75,6 +77,9 @@ Every object has one or more parts, and each part has a shape:
 
 The yellow handle, the slider and the side view all change the height of the front: how many pixels of the picture are wall. The rest is
 the top.
+
+**Air below** is for a part that hangs over the ground, such as a tree crown, the beam of a gate or the board of a sign. Light passes under
+it. Give the trunk or the posts a part of their own.
 
 - **Tiles** picks which tiles must match for the object to be found. Turn off a tile that differs from place to place, such as the grass
   next to a tree.

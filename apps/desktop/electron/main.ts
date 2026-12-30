@@ -14,11 +14,13 @@ import { ROTP_DATA_DOMAINS } from '../src/storage/data-domains.constants';
 import { installedFileGuard } from './storage/installed-file-guard';
 import { sanctuaryBugReport } from './sanctuary/bug-report';
 import { keepMuted } from './lifecycle/keep-muted';
+import { endProcess } from './lifecycle/end-in-time';
 import { onReady } from './lifecycle/on-ready';
 import { onWindow } from './lifecycle/on-window';
 import { LAUNCHER_UPDATES_ENV } from './main.constants';
 
 app.disableDomainBlockingFor3DAPIs();
+endProcess(app);
 keepMuted(app);
 
 const updater = createUpdaterMain({ offWhenEnv: LAUNCHER_UPDATES_ENV });

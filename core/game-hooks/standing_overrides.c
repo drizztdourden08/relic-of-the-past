@@ -43,7 +43,7 @@ static int g_standing_override_count = 0;
 // site only (the setters below record blind, the SyncGateWords latching contract).
 static const StandingOverride *FindStandingOverride(int k) {
   if (!(enhanced_features3 & kFeatures3_StandingOverrides)) return NULL;
-  uint16 area = player_is_indoors ? dungeon_room_index : (uint16)BYTE(overworld_screen_index);
+  uint16 area = player_is_indoors ? GameHook_RoomInPlay() : (uint16)BYTE(overworld_screen_index);
   for (int i = 0; i < g_standing_override_count; i++) {
     const StandingOverride *entry = &g_standing_overrides[i];
     if (entry->sprite != sprite_type[k]) continue;

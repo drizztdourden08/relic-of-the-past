@@ -237,5 +237,20 @@
   "objectName.mountain-tower": "Torre della montagna",
   "objectName.sword-pedestal": "Piedistallo della spada",
   "objectName.tent": "Tenda",
-  "objectName.bridge-pillar": "Pilastro del ponte"
+  "objectName.bridge-pillar": "Pilastro del ponte",
+  "entity.title": "Creature e colpi",
+  "entity.whole": "Forza di tutte le loro luci",
+  "entity.glowWhole": "Forza di tutti i loro bagliori",
+  "entity.who": "Chi dà la luce",
+  "entity.hint": "La modifica si vede subito nella partita.",
+  "entity.light": "Luce {number}",
+  "entity.effect": "Tipo di bagliore",
+  "entity.glow": "Forza del bagliore",
+  "entity.glowColor": "Colore del bagliore",
+  "entity.glowSize": "Grandezza del bagliore",
+  "glowEffect.soft": "Morbido",
+  "glowEffect.gem": "Gemma",
+  "glowEffect.fire": "Fuoco",
+  "glowEffect.frost": "Gelo",
+  "glowEffect.spark": "Scintille"
 }
