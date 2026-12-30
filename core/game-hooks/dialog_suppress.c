@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // ─── Message box ownership ───
 // Which box the player sees is decided once, when a message opens, and held until it closes.
@@ -20,10 +21,10 @@
 // withheld are painted then (dialog_show_native.c), and that same message's tear-down clears them.
 
 // Whether the decision for the message now open has been taken, and what it was.
-static bool g_decided;
-static bool g_hidden;
-static bool g_borderless;
-static bool g_hidden_for_host;
+static SESSION_MARK bool g_decided;
+static SESSION_MARK bool g_hidden;
+static SESSION_MARK bool g_borderless;
+static SESSION_MARK bool g_hidden_for_host;
 
 enum { kRenderState_Tilemap = 2,
        kRenderState_Characters = 3,

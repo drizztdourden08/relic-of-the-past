@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_dark_link_internal.h"
+#include "session_marks.h"
 
 #include <string.h>
 
@@ -29,7 +30,7 @@ enum {
 };
 
 static uint16 s_room_rows[kKeptColours];
-static bool s_room_rows_kept;
+static SESSION_MARK bool s_room_rows_kept;
 
 static void PutColours(int first, const void *colours, int count) {
   if (!s_room_rows_kept) {
