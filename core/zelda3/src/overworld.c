@@ -815,6 +815,8 @@ compare:
   return;
 after:
   y >>= 1;
+  if (GameHook_FadeWaitsForPotion(kOverworldAreaHeads[((current_area_of_player + kSwitchAreaTab3[y]) >> 1) & 0x3f]))
+    return;
   Dungeon_ResetTorchBackgroundAndPlayerInner();
   map16_load_src_off &= kSwitchAreaTab0[y];
   int pushed = ((current_area_of_player + kSwitchAreaTab3[y]) >> 1) & 0x3f;
