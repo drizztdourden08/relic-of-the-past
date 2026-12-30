@@ -17,6 +17,7 @@ enum {
   kPatience = 32,         // a change that lasts this long is no flash, and arrives twice as fast
   kQuietFrames = 12,      // no new jump for so long, and the picture may arrive
   kHalfHoldFrames = 30,   // a brighter mix with the layer behind waits this long before it shows
+  kNewSceneFrames = 40,   // a scene loads its own colours within this time, and they show at once
 };
 
 typedef struct DimState {
@@ -24,9 +25,10 @@ typedef struct DimState {
   bool held[kDimColors];
   uint8 wanted_added[kChannels], shown_added[kChannels], real_added[kChannels];
   bool shown_half, real_half;
-  int since_jump, half_wait, tick;
+  int since_jump, since_scene, half_wait, tick;
+  uint32 scene;
   uint8 frame;
-  bool is_ready, is_calming, is_drawn;
+  bool is_ready, is_calming, is_drawn, leaves_veil;
 } DimState;
 
 static DimState s_dim;
@@ -69,6 +71,7 @@ static void StartScene(Ppu *ppu) {
   TakeColors(ppu);
   s_dim.shown_half = ppu->halfColor;
   s_dim.half_wait = 0;
+  s_dim.leaves_veil = false;
 }
 
 // The rain mixes half and half with the ground; its lightning drops the half for a moment.
@@ -114,16 +117,36 @@ static bool Approach(void) {
   return arrived;
 }
 
+// The game is on its way to another place: a loader runs, or a step of the play module that scrolls or warps.
+static bool IsLoading(void) {
+  switch (main_module_index) {
+    case 0x05: case 0x06: case 0x08: case 0x0a: case 0x0f: case 0x10: case 0x11: return true;
+    case 0x07: case 0x09: case 0x0b: return submodule_index != 0;
+    default: return false;
+  }
+}
+
+// The colours of a new place are no flash. They belong to what is drawn from now on, and show at once.
+static bool IsNewScene(void) {
+  const uint32 scene = player_is_indoors << 16 | (player_is_indoors ? dungeon_room_index : overworld_screen_index);
+  s_dim.since_scene = scene == s_dim.scene && !IsLoading() ? s_dim.since_scene + 1 : 0;
+  s_dim.scene = scene;
+  return s_dim.since_scene < kNewSceneFrames;
+}
+
 static void Calm(Ppu *ppu) {
   s_dim.tick++;
   s_dim.since_jump++;
-  DimVeil_Of(ppu->cgram, s_dim.next);
-  if (FindJump(ppu)) {
+  // A warp loads its place behind the veil, so what comes after a veil is slowed like any other jump.
+  const bool is_veiled = DimVeil_Of(ppu->cgram, s_dim.next);
+  const bool is_new = IsNewScene() && !is_veiled && !s_dim.leaves_veil;
+  if (FindJump(ppu) && !is_new) {
     s_dim.is_calming = true;
     s_dim.since_jump = 0;
   }
+  s_dim.leaves_veil = is_veiled || (s_dim.leaves_veil && s_dim.is_calming);
   HoldHalf(ppu);
-  if (!s_dim.is_calming || (Approach() && s_dim.since_jump > kQuietFrames)) TakeColors(ppu);
+  if (is_new || !s_dim.is_calming || (Approach() && s_dim.since_jump > kQuietFrames)) TakeColors(ppu);
 }
 
 void GameHook_DimFlashesBegin(Ppu *ppu) {

@@ -11,7 +11,7 @@ enum { kDimColors = 256 };
 // Forgets the last scene: a fade counts only after the picture has shown the game's resting colours.
 void DimVeil_Reset(void);
 
-// Fills |out| with the colours to aim for, from the colours the game wants to show.
-void DimVeil_Of(const uint16 *wanted, uint16 *out);
+// Fills |out| with the colours to aim for, from the colours the game wants to show. True during a fade.
+bool DimVeil_Of(const uint16 *wanted, uint16 *out);
 
 #endif  // GAME_HOOKS_DIM_FLASHES_VEIL_H
