@@ -1393,6 +1393,13 @@ const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
   'item-202': 0x5251012C,
   'item-203': 0x5251012D,
   'item-204': 0x5251012E,
+  'item-205': 0x5251012F,
+  'item-206': 0x52510130,
+  'item-207': 0x52510131,
+  'item-208': 0x52510132,
+  'item-209': 0x52510133,
+  'item-210': 0x52510134,
+  'item-211': 0x52510135,
 };
 
 const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
@@ -1696,6 +1703,13 @@ const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
   0x5251012C: 'Key Ring (Ganons Tower)',
   0x5251012D: 'Skeleton Key',
   0x5251012E: 'Big Skeleton Key',
+  0x5251012F: 'Bomb Trap',
+  0x52510130: 'Pain Trap',
+  0x52510131: 'Bunny Trap',
+  0x52510132: 'Dizzy Trap',
+  0x52510133: 'Thief Trap',
+  0x52510134: 'Magic Trap',
+  0x52510135: 'Empty Bag Trap',
 };
 
 export { AP_ITEM_IDS, AP_ITEM_NAMES, AP_LOCATION_IDS, AP_LOCATION_NAMES };

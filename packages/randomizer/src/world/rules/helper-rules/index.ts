@@ -9,3 +9,4 @@ export { hearts } from './hearts';
 export { kill } from './kill';
 export { killStart } from './kill-start';
 export { magic } from './magic';
+export { mayBeHurtInCaves, mayBeHurtInDungeons } from './may-be-hurt.constants';

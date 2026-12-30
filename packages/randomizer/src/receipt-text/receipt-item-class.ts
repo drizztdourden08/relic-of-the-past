@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { upgradeItemOfName, progressiveCapacityFamilyOf } from '@rotp/game-data';
+import { isTrapItem, upgradeItemOfName, progressiveCapacityFamilyOf } from '@rotp/game-data';
 import { PROGRESSION_ITEMS, USEFUL_ITEMS } from '../world/pool/item-classes.constants';
 import { itemKeyOfName } from '../world/display-names/item-key-name';
 import { DUNGEON_ITEM_RE, PROGRESSIVE_PREFIX } from './receipt-text.constants';
@@ -30,6 +30,7 @@ const classifyReceiptItem = (itemName: string): ReceiptItemClass => {
   const upgrade = upgradeItemOfName(itemName);
   if (upgrade !== undefined) return { kind: 'capacity', family: upgrade.family, jump: upgrade.jump };
   if (GOOD_MONEY.has(itemName)) return { kind: 'money' };
+  if (isTrapItem(itemKeyOfName(itemName))) return { kind: 'trap' };
   if (isJunkName(itemName)) return { kind: 'junk' };
   return { kind: 'standard' };
 };
