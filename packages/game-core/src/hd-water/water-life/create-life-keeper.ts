@@ -4,6 +4,7 @@ import { bodiesOf } from './bodies-of';
 import { followBody } from './follow-body';
 import type { Followed } from './follow-body.type';
 import { footPushes } from './foot-pushes';
+import { createFroth } from './froth';
 import { lifeLists } from './life-lists';
 import { crownSplash, CROWNS, runOff } from './splashes';
 import { pushesOf } from './pushes-of';
@@ -14,7 +15,7 @@ import { PARTS, PUSH_LIMIT } from './water-life.constants';
 import type { Body, BodyPast, LifeFrame, LifeKeeper, Push, Splash, StampLayer } from './water-life.type';
 
 const createLifeKeeper = (): LifeKeeper => {
-  const pasts = new Map<string, BodyPast>();
+  const pasts = new Map<string, BodyPast>(), froth = createFroth();
   let splashes: Splash[] = [];
 
   const stampSplashes = (layer: StampLayer, { left, top, time }: LifeFrame): void => {
@@ -42,9 +43,10 @@ const createLifeKeeper = (): LifeKeeper => {
         if (body.isAtWater && !body.isFlat && !body.isWhirl) stampBody(stamps, body, past, time);
         if (!body.isWhirl) runOff(stamps, body, time - past.roseAt);
       }
+      const landed = froth.follow(frame, stamps);
       stampSplashes(stamps, frame);
       const list = new Float32Array(PUSH_LIMIT * PARTS);
-      list.set([...moved.flatMap(({ pushes }) => pushes), ...footPushes(frame)].slice(0, PUSH_LIMIT).flat());
+      list.set([...moved.flatMap(({ pushes }) => pushes), ...landed, ...footPushes(frame)].slice(0, PUSH_LIMIT).flat());
       return { stamps, ...lifeLists(bodies), pushes: list, ...wakesOf(moved) };
     },
   };

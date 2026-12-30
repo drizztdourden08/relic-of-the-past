@@ -16,7 +16,7 @@ void main() {
     if (there.r > 0.0 || there.b <= 0.0) continue;
     near = min(near, length(vec2(float(side), there.b * 255.0 * 0.9)));
   }
-  o_color = vec4(0.0, 0.0, 1.0 - near / REACH, 0.0);
+  o_color = vec4(0.0, here.g, 1.0 - near / REACH, here.a);
 }
 `;
 

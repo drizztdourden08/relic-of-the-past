@@ -75,15 +75,16 @@ void main() {
   area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);
-  float fall = isFalling ? 1.0 : 0.0;
+  Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, vec3(0.0));
+  if (isFalling) sheet = sheetAt(floor(area) + 0.5);
+  float fall = isFalling && !isPooled(sheet, floor(area.x + u_home.x)) ? 1.0 : 0.0;
   float edge = edgeShare(v_at);
   if (IS_RELIEF) {
     float share = pow(edge * (kind > 0u ? dimmedBy(entry, plain) : u_bright), 2.0);
     o_color = mix(reliefAt(area, share), vec4(0.5, 0.5, MIRROR * share, 0.0), fall);
     return;
   }
-  vec3 color = fall < 0.5 ? edged(funnels(calmed(mirrored(openWater(area, v_at, field), area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area);
-  color = spray(color, area, fall);
+  vec3 color = fall < 0.5 ? edged(funnels(calmed(mirrored(openWater(area, v_at, field), area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area, sheet);
   if (sunk >= 0.0 && stamp < 16u) color = throughWater(color, v_at, mask.g, sunk);
   if (isOver) color = stampTone(stamp);
   if (kind == 0u) { o_color = vec4(color * u_bright, 1.0); return; }

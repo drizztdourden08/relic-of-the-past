@@ -11,6 +11,13 @@ interface WaterKinds {
   tones: readonly number[];
 }
 
+interface FallFoot {
+  left: number;
+  right: number;
+  y: number;
+  isJet: boolean;
+}
+
 interface WaterGround {
   cols: number;
   rows: number;
@@ -23,7 +30,7 @@ interface WaterGround {
   solid: Uint8Array;
   heights: Uint8Array | null;
   things: Uint8Array;
-  feet: readonly (readonly [x: number, y: number])[];
+  feet: readonly FallFoot[];
   plane: WaterPlane;
   isRoom: boolean;
   flow: readonly [x: number, y: number];
@@ -38,4 +45,4 @@ interface WaterPlace {
   home: readonly [x: number, y: number];
 }
 
-export type { CellFacts, FallGround, WaterGround, WaterKinds, WaterLooks, WaterPlace, WaterPlane };
+export type { CellFacts, FallFoot, FallGround, WaterGround, WaterKinds, WaterLooks, WaterPlace, WaterPlane };
