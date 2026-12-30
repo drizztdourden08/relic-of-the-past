@@ -33,6 +33,8 @@ vec3 g_push = vec3(0.0);
 uniform vec4 u_bodies[16];
 uniform vec4 u_outlines[16];
 uniform vec4 u_whirls[4];
+uniform vec4 u_lights[8];
+uniform vec2 u_moon;
 const float DEPTH_STEPS = 7.0;
 uniform float u_room;
 

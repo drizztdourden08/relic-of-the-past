@@ -5,7 +5,7 @@ import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { destroyFBO } from '../../webgl/gl-helpers';
 import { ATLAS_SIDE, ENTRY_COUNT, TILES_ACROSS } from '../water-ground';
 import type { WaterGround } from '../water-ground';
-import { JOIN_ROUNDS } from './water-field.constants';
+import { JOIN_ROUNDS, NO_HEIGHTS } from './water-field.constants';
 import { nearestLayer } from './nearest-layer';
 import { numberTexture } from './number-texture';
 import { shareTexture } from './share-texture';
@@ -26,19 +26,21 @@ const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: Wate
     pass.run({ target, box, textures: { u_from: half.texture }, vectors: { u_step: [0, 1] } });
   };
   const solid = numberTexture(gl, { data: ground.solid, width: ground.cols, height: ground.rows });
-  const heights = nearestLayer(gl, width, height), mirror = nearestLayer(gl, width, height);
+  const heights = nearestLayer(gl, width, height), found = nearestLayer(gl, width, height), mirror = nearestLayer(gl, width, height);
+  const given = numberTexture(gl, ground.heights ? { data: ground.heights, width, height } : NO_HEIGHTS);
   passes.classes.run({ target: classes, box, textures: { u_words: words, u_atlas: atlas, u_kinds: kinds, u_natures: natures } });
   for (let round = 0; round < JOIN_ROUNDS; round += 1) {
     const [from, to] = round % 2 === 0 ? [classes, half] : [half, classes];
     passes.join.run({ target: to, box, textures: { u_from: from.texture } });
   }
-  passes.heights.run({ target: heights, box, textures: { u_from: classes.texture, u_words: words, u_atlas: atlas, u_solid: solid } });
-  passes.mirror.run({ target: mirror, box, textures: { u_from: classes.texture, u_heights: heights.texture } });
+  passes.heights.run({ target: heights, box, textures: { u_from: classes.texture, u_words: words, u_atlas: atlas, u_solid: solid, u_given: given }, floats: { u_isGiven: ground.heights ? 1 : 0 } });
+  passes.mirror.run({ target: found, box, textures: { u_from: classes.texture, u_heights: heights.texture } });
+  passes.fade.run({ target: mirror, box, textures: { u_from: found.texture, u_classes: classes.texture } });
   twice(passes.distance, distance);
   twice(passes.spread, spread);
   passes.field.run({ target: field, box, textures: { u_classes: classes.texture, u_distance: distance.texture, u_spread: spread.texture } });
-  for (const { framebuffer, texture } of [classes, half, distance, spread, heights]) if (framebuffer) destroyFBO(gl, { framebuffer, texture });
-  for (const texture of [words, atlas, natures, solid]) gl.deleteTexture(texture);
+  for (const { framebuffer, texture } of [classes, half, distance, spread, heights, found]) if (framebuffer) destroyFBO(gl, { framebuffer, texture });
+  for (const texture of [words, atlas, natures, solid, given]) gl.deleteTexture(texture);
   return { layer: field, mirror, kinds, open, width, height };
 };
 

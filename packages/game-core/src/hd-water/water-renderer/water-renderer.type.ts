@@ -20,6 +20,11 @@ interface WaterGl {
   fields: Map<WaterGround, WaterField>;
 }
 
+interface WaterGlow {
+  moon: readonly [x: number, share: number];
+  lights: Float32Array;
+}
+
 interface SurfaceDraw {
   scene: WaterScene;
   pass: GlPass;
@@ -28,6 +33,7 @@ interface SurfaceDraw {
   mask: WebGLTexture;
   isScreen: boolean;
   strength: number;
+  glow?: WaterGlow;
 }
 
 interface WaterRenderer {
@@ -37,4 +43,4 @@ interface WaterRenderer {
   dispose: () => void;
 }
 
-export type { SurfaceDraw, WaterEffects, WaterGl, WaterRenderer };
+export type { SurfaceDraw, WaterEffects, WaterGl, WaterGlow, WaterRenderer };

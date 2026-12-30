@@ -9,6 +9,7 @@ interface FieldPasses {
   field: GlPass;
   heights: GlPass;
   mirror: GlPass;
+  fade: GlPass;
 }
 
 interface WaterField {

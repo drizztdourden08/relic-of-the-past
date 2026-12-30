@@ -8,7 +8,9 @@ uniform sampler2D u_from;
 uniform usampler2D u_words;
 uniform usampler2D u_atlas;
 uniform usampler2D u_solid;
-const int TALLEST = 63;
+uniform usampler2D u_given;
+uniform float u_isGiven;
+const int TALLEST = 36;
 const int LOW_BANK = 5;
 
 uint entryAt(ivec2 at) {
@@ -35,7 +37,9 @@ void main() {
   }
   bool isLowBank = meetsWater && tall <= LOW_BANK;
   float height = isStanding || isLowBank ? float(tall) : 0.0;
-  o_color = vec4(height / 64.0, 0.0, float(entryAt(at)) / 255.0, 1.0);
+  if (u_isGiven > 0.5) height = max(float(texelFetch(u_given, at, 0).r), height);
+  if (texelFetch(u_from, at, 0).r > 0.9) height = 0.0;
+  o_color = vec4(height / 255.0, 0.0, float(entryAt(at)) / 255.0, 1.0);
 }
 `;
 

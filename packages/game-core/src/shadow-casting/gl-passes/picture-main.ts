@@ -57,6 +57,10 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   return color;
 }
 
+vec3 glitter(float share) {
+  return share > 0.5 ? vec3(1.0, 0.62, 0.26) * (share * 2.0 - 1.0) * 1.3 : u_sunColor * share * 3.2;
+}
+
 vec3 graded(vec3 color, vec2 frame) {
   color *= u_grade.z;
   float brightest = topOf(color);
@@ -103,6 +107,7 @@ void main() {
       spot.water *= 1.0 - paint.a;
     }
     color = shine(art, spot, area, frame);
+    if (paint.a > 0.0) color += glitter(texture(u_relief, frame / u_frame).a);
     vec2 past = max(low - area, area - high);
     color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));
   }

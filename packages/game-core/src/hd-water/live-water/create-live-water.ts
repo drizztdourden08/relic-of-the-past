@@ -5,8 +5,10 @@ import type { WaterPlace } from '../water-ground';
 import { createLifeKeeper } from '../water-life';
 import { ENTRY_PLANES } from './live-water.constants';
 import type { KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook } from './live-water.type';
+import { heightSteps } from './height-steps';
 import { placeNow } from './place-now';
 import { sameList } from './same-list';
+import { withHeights } from './with-heights';
 
 const isLoading = ({ mainModule, submodule, room }: CoreLightFrame): boolean =>
   !room && mainModule !== PAUSE_MODULE && submodule >= FIRST_SCROLL_STEP && submodule < TILES_READY_STEP;
@@ -18,7 +20,7 @@ const createLiveWater = (): LiveWater => {
   const keeper = createLifeKeeper();
   const now: { known: KnownPlace[]; sinceLook: number } = { known: [], sinceLook: 0 };
 
-  const look = (core: CoreLightFrame, { key, isRoom, home, read }: PlaceNow): void => {
+  const look = ({ core, project }: WaterLook, { key, isRoom, home, read }: PlaceNow): void => {
     const here = now.known.find((place) => place.key === key);
     now.sinceLook += 1;
     if (isLoading(core) || (here && now.sinceLook < LOOK_EVERY_FRAMES)) return;
@@ -26,7 +28,7 @@ const createLiveWater = (): LiveWater => {
     const found = read();
     if (!found || (here && isSame(core, here, found))) return;
     const { words, classes, grounds } = found;
-    now.known = [...now.known.filter((place) => place !== here).slice(-1), { key, isRoom, home, words, classes, grounds: grounds() }];
+    now.known = [...now.known.filter((place) => place !== here).slice(-1), { key, isRoom, home, words, classes, grounds: grounds(), nextHeights: heightSteps(core, project) }];
   };
 
   const places = ({ submodule }: CoreLightFrame, here: PlaceNow): WaterPlace[] => now.known.flatMap(({ key, isRoom, home, grounds }) => {
@@ -36,10 +38,12 @@ const createLiveWater = (): LiveWater => {
 
   return {
     rest: () => { now.known = []; },
-    follow: ({ core, colors, left, top, time }: WaterLook) => {
+    follow: (wanted: WaterLook) => {
+      const { core, colors, left, top, time } = wanted;
       const here = placeNow(core);
       if (!here || !core.isFresh || colors.entries.length !== core.mask.width * core.mask.height * ENTRY_PLANES) return null;
-      look(core, here);
+      look(wanted, here);
+      if (core.submodule === 0) now.known = now.known.map((place) => (place.key === here.key ? withHeights(place) : place));
       const shown = places(core, here);
       if (shown.length === 0) return null;
       const { data, width, height } = core.mask;

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { WaterGround, WaterPlace } from '../water-ground';
@@ -23,6 +24,7 @@ interface WaterScene {
 }
 
 interface WaterLook {
+  project: ShadowCastingProject | null;
   core: CoreLightFrame;
   colors: CoreColors;
   left: number;
@@ -34,6 +36,8 @@ interface LiveWater {
   follow: (look: WaterLook) => WaterScene | null;
   rest: () => void;
 }
+
+type HeightStep = () => Uint8Array | null;
 
 interface PlaceTiles {
   words: Uint16Array;
@@ -52,6 +56,7 @@ interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
   words: Uint16Array;
   classes: Uint8Array;
   grounds: readonly WaterGround[];
+  nextHeights: HeightStep | null;
 }
 
-export type { CoreColors, KnownPlace, LiveWater, PlaceNow, WaterLook, WaterScene };
+export type { CoreColors, HeightStep, KnownPlace, LiveWater, PlaceNow, WaterLook, WaterScene };

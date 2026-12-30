@@ -21,6 +21,7 @@ interface WaterGround {
   kinds: WaterKinds;
   depths: Uint8Array;
   solid: Uint8Array;
+  heights: Uint8Array | null;
   plane: WaterPlane;
   flow: readonly [x: number, y: number];
 }
