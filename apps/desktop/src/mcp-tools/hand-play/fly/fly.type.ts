@@ -1,11 +1,12 @@
 /* @layer renderer-app @kind types */
-import type { DevCore } from '@rotp/game-core';
+import type { DevCore, WorldMapSide } from '@rotp/game-core';
 import type { Pad } from '../hand-play.type';
 
 interface FlyRun {
   core: DevCore;
   pad: Pad;
   landing: number;
+  world: WorldMapSide;
   frames: number;
 }
 

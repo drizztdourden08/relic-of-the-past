@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Chiffres",
   "text-format-fields.label.pad": "remplissage",
   "text-stroke-fields.label.stroke": "Contour",
+  "text-stroke-fields.label.underline": "Soulignement",
   "text-stroke-fields.label.width": "épaisseur",
   "text-stroke-fields.label.colour": "couleur",
   "text-value-field.label.value": "valeur",

@@ -17,6 +17,7 @@ interface TrackerState {
   readonly checksRetakenListeners: Set<ChecksRetakenListener>;
   readonly eventStatusListeners: Set<EventStatusListener>;
   currentInventory: Set<ItemId>;
+  heartsHeld: number;
   currentCompletedChecks: Set<CheckId>;
   currentEventStatus: Map<CheckId, boolean>;
   unknownItems: UnknownItemEntry[];

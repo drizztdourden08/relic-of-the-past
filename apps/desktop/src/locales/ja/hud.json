@@ -26,7 +26,7 @@
   "variable.life-current.note": "8分の1単位：ハート1個は8。0からlife_maxまで。",
   "variable.life-max.note": "容量も8分の1単位。8～160（ハートの器20個で160）。",
   "variable.magic-current.note": "魔力の生の値。0～128、満タンのバー。",
-  "variable.magic-max.note": "現在は定数128。レイアウトが値を直接書かずに済むよう用意されています。",
+  "variable.magic-max.note": "魔力を手に入れたら128、それまでは0。0の間はバーを隠す。",
   "variable.notice-has-detail.note": "通知に 2 行目があるとき 1。",
   "variable.notice-has-picture.note": "通知に画像があるとき 1。",
   "variable.notice-kind.note": "1 アイテム、2 チェック、3 接続、4 場所。通知ごとに設定され、画面では 0 です。",
@@ -582,6 +582,8 @@
   "schema.controls.dpad-ground": "十字ボタンの後ろ",
   "schema.glyph.live": "押している向きを示す",
   "schema.glyph.live.note": "十字ボタン用です。使っているコントローラーのものを描き、押している向きが光ります。",
+  "schema.countdown.bare": "数字なし",
+  "schema.countdown.bare.note": "レイアウトの文字が秒数 countdown_seconds を独自の書体で表示する。",
   "variable.control-fill.note": "ボタンの絵が四角のどれだけを占めるか。0 から 1。",
   "variable.control-keys.note": "キーボードを使っているとき 1 です。",
   "variable.dpad-held.note": "十字ボタンで押している向きの合計です: 1 上、2 下、4 左、8 右。",
@@ -729,6 +731,8 @@
   "map.floor.water": "水",
   "map.floor.hidden": "隠し",
   "variable.map-floors-named.note": "ダンジョンの階が番号ではなく名前のとき 1。",
+  "variable.goal-have.note": "シードの目的がどこまで進んだか。",
+  "variable.goal-need.note": "シードの目的に必要な数。表示しないときは0。",
   "variable.boss.note": "コンパスを持っているとき、ボスのいる階なら 1。",
   "variable.map-alone.note": "マップの配信ページでは 1。後ろにメニューがないためです。"
 }

@@ -9,13 +9,13 @@ import type { TrackerStatusParams } from './tracker-statuses.type';
 
 const trackerStatuses = (params: TrackerStatusParams): Map<CheckId, CheckStatus> => {
   const {
-    placement, checks, inventory, completed,
+    placement, checks, inventory, hearts, completed,
     fired = new Set<LocationKey>(), darkRoomsNeedLight = true, bigKeyDoors = true, smallKeyDoors = true,
   } = params;
 
   const { statuses, reachableScreens } = trackerReading({
     placement, completedChecks: completed, checks, firedLocationKeys: fired, darkRoomsNeedLight,
-    heldItemIds: inventory, bigKeyDoors, smallKeyDoors,
+    heldItemIds: inventory, ...(hearts === undefined ? {} : { hearts }), bigKeyDoors, smallKeyDoors,
   });
   const fromRecords = computeRecordStatuses({
     inventory: grantedInventory({ placement, inventory, darkRoomsNeedLight, bigKeyDoors }),

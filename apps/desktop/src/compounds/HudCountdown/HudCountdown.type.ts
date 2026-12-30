@@ -8,6 +8,7 @@ interface HudCountdownProps {
   fractionLeft: number;
   scale: number;
   spritesBase: string;
+  bare?: boolean;
 }
 
 interface SliceLayout {

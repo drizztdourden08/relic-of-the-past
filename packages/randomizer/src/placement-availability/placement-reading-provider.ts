@@ -3,7 +3,7 @@ import { actTokensOf } from '../world/events/event-gates';
 import { assumedHeld } from './assumed-held';
 import { DARK_ROOMS_NEED_LIGHT } from './placement-reading.constants';
 import { placementWorldKey } from './placement-world-key';
-import { primeActTokens } from './prime-act-tokens';
+import { primeReading } from './prime-reading';
 import { worldFromPlacement } from './world-from-placement';
 import type { TrackerProvider } from '@drizztdourden08/brock-randomizer/tracker';
 import type { Placement } from '../world/fill/placement.type';
@@ -14,7 +14,7 @@ const placementReadingProvider: TrackerProvider<Placement> = {
   ),
   worldKey: placementWorldKey,
   assumedHeld,
-  prime: primeActTokens,
+  prime: primeReading,
 };
 
 export { placementReadingProvider };

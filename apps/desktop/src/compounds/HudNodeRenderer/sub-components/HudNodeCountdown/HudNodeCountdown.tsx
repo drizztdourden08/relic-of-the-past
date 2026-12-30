@@ -19,6 +19,7 @@ const HudNodeCountdown = (props: HudNodeCountdownProps) => {
         fractionLeft={countdown.fractionLeft}
         scale={scale}
         spritesBase={spritesBase}
+        bare={spec.bare}
       />
     </HudBox>
   );

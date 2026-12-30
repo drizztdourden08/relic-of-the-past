@@ -1,8 +1,10 @@
 {
-  "role.action": "Bouton action",
+  "role.action": "Action",
   "role.action.text": "Soulève, parle, ouvre et charge. Dans les menus, il prend et pose.",
-  "role.cancel": "Bouton retour",
-  "role.cancel.text": "Donne un coup d'épée. Dans les menus, il revient en arrière.",
+  "role.cancel": "Retour",
+  "role.cancel.text": "Revient en arrière dans les menus.",
+  "role.map": "Carte",
+  "role.map.text": "Ouvre la carte pendant la partie.",
   "rule.use": "Utiliser",
   "rule.toggle": "Utiliser, puis encore pour arrêter",
   "rule.burst": "Utiliser, puis encore pour le briser",

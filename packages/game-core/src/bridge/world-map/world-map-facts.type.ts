@@ -15,15 +15,17 @@ interface StoryMark {
   isNext: boolean;
 }
 
+type BirdLandings = Readonly<Record<OutdoorPlace['side'], readonly number[]>>;
+
 interface WorldMapFacts {
   hero: OutdoorPlace | null;
   mirror: OutdoorPlace | null;
   birdComes: boolean;
   birdPlaces: readonly { x: number; y: number }[];
-  birdSides: readonly OutdoorPlace['side'][];
+  landings: BirdLandings;
   swordGoal: OutdoorPlace | null;
   marksSide: OutdoorPlace['side'];
   marks: readonly StoryMark[];
 }
 
-export type { OutdoorPlace, StoryMark, WorldMapFacts };
+export type { BirdLandings, OutdoorPlace, StoryMark, WorldMapFacts };

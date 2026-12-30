@@ -38,6 +38,7 @@ const TextContent = (props: TextContentProps) => {
       />
 
       <TextStrokeFields spec={spec} onChange={onChange} scope={scope} insideRepeat={insideRepeat} />
+      <TextStrokeFields spec={spec} line="underline" onChange={onChange} scope={scope} insideRepeat={insideRepeat} />
 
       <Box className="hud-inspect__row">
         <ChoiceSlot
