@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { RoomLight } from '@rotp/game-data';
 import type { AreaTiles } from '../area-tiles';
-import { emptyDraft, groundHeights, packScene, withSlopes } from '../height-scene';
-import type { GroundBase } from '../height-scene';
+import { emptyDraft, faceSteps, groundHeights, packScene, withSlopes } from '../height-scene';
+import type { BaseStep, GroundBase } from '../height-scene';
 import { addedLamps } from './added-lamps';
 import { addedPicture } from './added-picture';
 import { amongPixels } from './among-pixels';
@@ -10,12 +10,14 @@ import { floorUnder } from './floor-under';
 import { flameLamps } from './flame-lamps';
 import { glassPixels } from './glass-pixels';
 import { hangWalks } from './hang-walks';
+import { keepWalls } from './keep-walls';
 import { markFires } from './mark-fires';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
 import { outsideCells } from './outside-cells';
 import { outsidePixels } from './outside-pixels';
 import { roomColorAt } from './room-color-at';
+import { roomFloors } from './room-floors';
 import { roomGlass } from './room-glass';
 import { roomLamps } from './room-lamps';
 import { roomLevels } from './room-levels';
@@ -25,12 +27,13 @@ import { roomOpenness } from './room-openness';
 import { roomWindows } from './room-windows';
 import { shownTiles } from './shown-tiles';
 import { surroundPixels } from './surround-pixels';
+import { underWalks } from './under-walks';
 import { withStanding } from './with-standing';
 
 const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
   const { tiles, shown, kinds, lights, added, fix } = work, surround = surroundPixels(tiles, fix.surround ?? []);
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
-  hangWalks(draft, work.room);
+  hangWalks(draft, levels);
   const outside = outsideCells(levels.isRoof, fix);
   markRoof(draft.sky, outside);
   outsidePixels(draft.sky, outside, shown.pictures);
@@ -45,14 +48,26 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
 };
 
+const faceStep = (work: RoomWork, levels: RoomLevels, { plain, step }: { plain: GroundBase; step: BaseStep }): RoomStep => () => {
+  const made = step();
+  if (typeof made === 'function') return faceStep(work, levels, { plain, step: made });
+  return packStep(work, levels, underWalks(withStanding(keepWalls(made, plain, levels), levels), levels));
+};
+
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
-  const floors = levels.tiles.map((level, cell) => (levels.isStanding[cell] === 1 && level !== null ? level - STANDING_HEIGHT : level));
-  const heights = groundHeights(ROOM_SIZE, floors);
-  return () => packStep(work, levels, withStanding(withSlopes(ROOM_SIZE, floors, heights), levels));
+  const { isStanding, isRoof, tiles } = levels;
+  const floors = tiles.map((level, cell) => (isStanding[cell] === 1 && typeof level === 'number' ? level - STANDING_HEIGHT : level));
+  const isFloor = (cell: number): boolean => typeof floors[cell] === 'number' && isRoof[cell] !== 1;
+  const level = floors.map((floor, cell) => (isFloor(cell) ? 0 : isRoof[cell] === 1 ? floor ?? null : null));
+  const flat = groundHeights(ROOM_SIZE, level);
+  return () => {
+    const plain = withSlopes(ROOM_SIZE, level, flat), step = faceSteps(ROOM_SIZE, withSlopes(ROOM_SIZE, floors, groundHeights(ROOM_SIZE, floors)));
+    return faceStep(work, levels, { plain, step });
+  };
 };
 
 const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => {
-  const levels = roomLevels(work.shown);
+  const levels = roomLevels(work.shown, roomFloors(work.room));
   const isKnown = known?.tiles.every((level, cell) => level === levels.tiles[cell]) ?? false;
   return known && isKnown ? packStep(work, levels, known) : heightStep(work, levels);
 };

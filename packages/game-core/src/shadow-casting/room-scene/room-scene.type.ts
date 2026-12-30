@@ -2,7 +2,7 @@
 import type { AddedLamp, RoomLight, RoomPaintedLight } from '@rotp/game-data';
 import type { LightKind, RoomFix } from '../../shadow-casting-types';
 import type { AreaTiles } from '../area-tiles';
-import type { GroundBase, LightScene } from '../height-scene';
+import type { GroundBase, LevelCell, LightScene } from '../height-scene';
 
 type PictureKind = 'wall' | 'standing' | 'floor';
 type GroundKind = PictureKind | 'black';
@@ -66,11 +66,29 @@ interface RoomWork {
   painted: RoomPaintedLight | null;
 }
 
+interface Ledge {
+  cell: number;
+  high: number;
+}
+
+interface SeenFloor {
+  level: number;
+  steps: number;
+}
+
+interface RoomFloors {
+  shown: (number | null)[];
+  below: (number | null)[];
+  isStair: boolean[];
+  isRail: boolean[];
+}
+
 interface RoomLevels {
   isStanding: Uint8Array;
   isWall: Uint8Array;
-  tiles: (number | null)[];
+  tiles: LevelCell[];
   isRoof: Uint8Array;
+  below: (number | null)[];
 }
 
 interface RoomScene {
@@ -83,5 +101,5 @@ type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' 
 type RoomStep = () => RoomStep | RoomScene;
 
 export type {
-  ColorAt, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, PictureKind, RoomFloor, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, StandingBase, TileColors, TilePixel,
+  ColorAt, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, Ledge, PictureKind, RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel,
 };

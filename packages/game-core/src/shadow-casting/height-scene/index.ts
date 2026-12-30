@@ -2,10 +2,11 @@
 export { blurHeights } from './blur-heights';
 export { buildLightScene } from './build-light-scene';
 export { emptyDraft } from './empty-draft';
+export { faceSteps } from './face-steps';
 export { groundHeights } from './ground-heights';
 export { hangDeck } from './hang-deck';
 export { PLAN_CHANNELS } from './height-scene.constants';
-export type { GroundBase, LampPicture, LightScene, SceneDraft, SceneLamp, SceneWindow } from './height-scene.type';
+export type { BaseStep, GroundBase, LampPicture, LevelCell, LightScene, SceneDraft, SceneLamp, SceneWindow } from './height-scene.type';
 export { openGround } from './open-ground';
 export { outlineHas } from './outline-has';
 export { packScene } from './pack-scene';
