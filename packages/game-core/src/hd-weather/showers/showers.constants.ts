@@ -4,9 +4,9 @@ import type { ShowerChance, ShowerState, Sky } from './showers.type';
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
 const SLOTS: Readonly<Record<Exclude<ShowerChance, 'off'>, { length: number; share: number }>> = {
-  rare: { length: 75 * MINUTE, share: 0.6 },
-  normal: { length: 32 * MINUTE, share: 0.72 },
-  often: { length: 14 * MINUTE, share: 0.85 },
+  rare: { length: 30 * MINUTE, share: 0.6 },
+  normal: { length: 18 * MINUTE, share: 0.72 },
+  often: { length: 10.2 * MINUTE, share: 0.85 },
 };
 const STORM_SHARE = 0.07;
 const LONG_SHARE = 0.22;
