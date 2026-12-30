@@ -46,7 +46,7 @@ const DEEPEST_WINDOW = 56;
 const WHITE = [1, 1, 1] as const;
 const WAYS: ReadonlyMap<RoomLightWay, readonly [number, number]> = new Map([['south', [0, 1]], ['north', [0, -1]], ['east', [1, 0]], ['west', [-1, 0]]]);
 const DAYLIGHT_SHARES: ReadonlyMap<RoomLightKind, number> = new Map([['window', 1], ['opening', 1.2], ['daylight', 1], ['door', 0.8]]);
-const HEARTH_FRONT = 26;
+const HEARTH_FRONT = 14;
 const LIVE_KINDS: ReadonlySet<RoomLightKind> = new Set(['torch', 'brazier', 'wall-lamp', 'bowl']);
 
 const FLAMES: ReadonlyMap<number, string> = new Map([[0x1c0, 'torch'], [0x1c2, 'brazier'], [0x1c6, 'wall-lamp'], [0x1c7, 'wall-lamp']]);
