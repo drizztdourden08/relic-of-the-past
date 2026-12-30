@@ -188,5 +188,6 @@
   "summary.radial": "radial",
   "summary.inset": "inset",
   "toolbar.map": "Map",
-  "toolbar.map.hint": "The ground around Link, or a floor of a dungeon."
+  "toolbar.map.hint": "The ground around Link, or a floor of a dungeon.",
+  "toolbar.clock": "Clock of the day"
 }

@@ -46,6 +46,7 @@ const menuNumbers = ({ game, cells }: MenuSource): HudMenuData['numbers'] => ({
   race_racers: game.race?.racers ?? 0,
   by_touch: flag(game.byTouch),
   second_by_hold: flag(game.holdsForSecond),
+  second_stick: game.byTouch ? 0 : game.secondStick,
   trigger_left_free: flag(game.freeTriggers.includes('trigger-left')),
   trigger_right_free: flag(game.freeTriggers.includes('trigger-right')),
   action_slot: slotOf(game, 'roles', ACTION_ROLE),

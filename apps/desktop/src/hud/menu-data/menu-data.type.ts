@@ -19,6 +19,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   sideSlots: readonly number[];
   freeTriggers: readonly HudMenuPress[];
   holdsForSecond: boolean;
+  secondStick: number;
   dungeonItems: readonly { sprite: string; owned: boolean }[];
   prizesShuffled: boolean;
   isTrueQuarter: boolean;

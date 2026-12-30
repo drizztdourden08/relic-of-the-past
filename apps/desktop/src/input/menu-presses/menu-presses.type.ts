@@ -22,12 +22,14 @@ interface HoldWatch {
   drop: () => void;
 }
 
+interface StickTilt { x: number; y: number }
+
 interface MenuReaderInput {
   onTap: MenuTapListener;
   onHeld?: MenuHeldListener;
-  onTilt?: (tilt: number) => void;
+  onTilt?: (tilt: StickTilt) => void;
   roleButtons?: boolean;
   holdsForSecond?: (use: ExtraVerbUse) => boolean;
 }
 
-export type { HoldWatch, MenuControl, MenuHeldListener, MenuReaderInput, MenuTap, MenuTapListener };
+export type { HoldWatch, MenuControl, MenuHeldListener, MenuReaderInput, MenuTap, MenuTapListener, StickTilt };

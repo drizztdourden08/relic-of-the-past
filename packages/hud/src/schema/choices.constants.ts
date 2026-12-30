@@ -29,6 +29,10 @@ const HUD_PRESSES = choicesOf<HudMenuPress>({
   'trigger-left': { key: 'hud:schema.press.trigger-left' },
   'trigger-right': { key: 'hud:schema.press.trigger-right' },
   'stick-right': { key: 'hud:schema.press.stick-right' },
+  'look-up': { key: 'hud:schema.press.look-up' },
+  'look-down': { key: 'hud:schema.press.look-down' },
+  'look-left': { key: 'hud:schema.press.look-left' },
+  'look-right': { key: 'hud:schema.press.look-right' },
 });
 
 const HUD_LISTS = choicesOf<HudListName>({

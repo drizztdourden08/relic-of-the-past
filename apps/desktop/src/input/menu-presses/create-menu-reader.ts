@@ -2,7 +2,8 @@
 import { isBindingDown, menuUse, schemeRuntime } from '@rotp/input-mapping';
 import { createHoldWatch } from './hold-second';
 import { menuControls } from './menu-controls';
-import { tellTilt } from './tell-tilt';
+import { NO_TILT } from './menu-presses.constants';
+import { stickTilt } from './stick-tilt';
 import type { ExtraVerbUse, MenuReader } from '@rotp/input-mapping';
 import type { MenuControl, MenuReaderInput } from './menu-presses.type';
 
@@ -21,6 +22,7 @@ const createMenuReader = (input: MenuReaderInput): MenuReader => {
   let holds = false;
 
   return ({ sample, lens, fresh, others }) => {
+    onTilt?.(lens ? stickTilt(sample) : NO_TILT);
     if (!lens) return onHeld?.([]);
     const use: ExtraVerbUse = { bindings: lens, scheme: schemeRuntime.assignments, others };
     const moved = !isSameUse(read, use);
@@ -43,7 +45,6 @@ const createMenuReader = (input: MenuReaderInput): MenuReader => {
       else onTap({ presses, slot });
     }
     watch.step(controls.some((control, i) => down[i] && isMap(control)), nowMs);
-    tellTilt(sample, onTilt);
   };
 };
 

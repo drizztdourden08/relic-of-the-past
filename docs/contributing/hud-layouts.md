@@ -186,6 +186,18 @@ each room, and the cursor, the mouse and a finger work as everywhere else. `step
 `step-zoom` turn the page. `mapPresses` of the menu says what the map button does in a dungeon; without it the
 game's own map opens. `map-sign` draws one sign alone, for a list beside the map.
 
+The page moves by hand too: the second stick, the keys I J K L, a drag of the mouse and one or two fingers. The
+presses `look-up`, `look-down`, `look-left` and `look-right` name those controls, so a layout can show them in its row of
+hints. `second_stick` is 1 on a controller with a second stick, 2 on a keyboard and 0 without one.
+
+### The clock of the day
+
+A `clock` shows the time of the lights. `look` is `sky` (a small window where the sun and the moon cross the sky), `disc`
+(a plate with sun and moon that turns under a mark) or `dial` (a thin ring with a dot at the present hour). Its colors are fields:
+`day`, `dusk`, `haze` (the upper sky at dawn and dusk), `night`, `sun`, `moon` and `line`. The frame and the plate behind it
+are the box style of the node. `day_clock` is 1 while there is a time of day and 0 while the lights are off or Vanilla Safe
+is on. `day_hour` is the hour from 0 to 23. The five layouts keep their clock in the part `day-clock`, beside the minimap.
+
 ### Hearts and bars from drawings
 
 A `shape` with `"look": "picture"` fills a drawing. `pictures.full` is the full one and `pictures.empty`

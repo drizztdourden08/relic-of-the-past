@@ -39,6 +39,7 @@ const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
   { name: 'carrying', note: { key: 'hud:variable.carrying.note' } },
   { name: 'takes_button', note: { key: 'hud:variable.takes-button.note' } },
   { name: 'by_touch', note: { key: 'hud:variable.by-touch.note' } },
+  { name: 'second_stick', note: { key: 'hud:variable.second-stick.note' } },
   { name: 'panels_open', note: { key: 'hud:variable.panels-open.note' } },
   { name: 'panel_focus', note: { key: 'hud:variable.panel-focus.note' } },
   { name: 'page_index', note: { key: 'hud:variable.page-index.note' } },
