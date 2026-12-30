@@ -20,6 +20,8 @@ bool DevWalkSim_Open(void) {
   if (!g_base) return false;
   memcpy(g_base, g_ram, kRamBytes);
   g_dirty = false;
+  // The table of the ground can be built on its first use, and memory taken in a calculation is lost at its end.
+  GetMap16toMap8Table();
   return Calculation_Open();
 }
 
