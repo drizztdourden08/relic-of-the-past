@@ -22,6 +22,7 @@ interface WaterGround {
   open: Uint8Array;
   kinds: WaterKinds;
   plane: WaterPlane;
+  flow: readonly [x: number, y: number];
 }
 
 export type { TileSource, WaterColors, WaterGround, WaterKinds, WaterPlane };

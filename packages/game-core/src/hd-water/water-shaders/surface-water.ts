@@ -15,7 +15,7 @@ float stoneAt(vec2 frame, vec2 bend, out int kind) {
 }
 
 vec3 openWater(vec2 area, vec2 frame, vec4 field) {
-  vec2 at = area + u_home;
+  vec2 at = area + u_home - u_flow * u_time;
   float open = texture(u_open, area / u_size).r;
   float high = swell(at, open);
   vec2 slope = vec2(swell(at + vec2(2.0, 0.0), open), swell(at + vec2(0.0, 2.0), open)) - high;

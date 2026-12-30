@@ -10,7 +10,7 @@ vec3 artAt(vec2 frame) {
 
 vec4 reliefAt(vec2 area) {
   float open = texture(u_open, area / u_size).r;
-  vec2 at = area + u_home;
+  vec2 at = area + u_home - u_flow * u_time;
   float high = swell(at, open);
   vec2 slope = vec2(swell(at + vec2(2.0, 0.0), open), swell(at + vec2(0.0, 2.0), open)) - high;
   return vec4(clamp(0.5 - slope * 1.6, 0.0, 1.0), 0.55, 1.0);

@@ -24,7 +24,7 @@ const drawSurface = (water: WaterGl, { scene, pass, target, picture, mask, isScr
         u_time: scene.time / 1000, u_zoom: target.width / width, u_bright: brightness, u_strength: strength,
         u_isFirst: isScreen && at === 0 ? 1 : 0, u_room: isRoom ? 1 : 0, u_veil: isVeil ? 1 : 0, u_mixed: veilShare,
       },
-      vectors: { u_view: [scene.left - home[0] + shift[0], scene.top - home[1] + shift[1]], u_home: home, u_frame: [width, height], u_size: [field.width, field.height] },
+      vectors: { u_view: [scene.left - home[0] + shift[0], scene.top - home[1] + shift[1]], u_home: home, u_flow: ground.flow, u_frame: [width, height], u_size: [field.width, field.height] },
       lists: { u_tones: waterTones(palette, ground.kinds.tones) },
     });
   }

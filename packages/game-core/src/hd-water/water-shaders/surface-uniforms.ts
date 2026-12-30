@@ -14,6 +14,7 @@ uniform sampler2D u_palette;
 uniform vec4 u_tones[5];
 uniform vec2 u_view;
 uniform vec2 u_home;
+uniform vec2 u_flow;
 uniform vec2 u_frame;
 uniform vec2 u_size;
 uniform float u_zoom;
