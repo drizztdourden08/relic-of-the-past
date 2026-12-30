@@ -20,7 +20,7 @@ const setTilesOf = ({ menuTilemaps, selectFileStripes, nameGrid }: ScreenPayload
   const wordAt = (kind: SetCell['kind']): number => top[columnOf(kind)] ?? BLANK_TILE;
   const near = columnOf('end');
   const first = top.findIndex((word, i) => i >= near && !isBlank(word));
-  const start = top.findLastIndex((word, i) => i < first && isBlank(word)) + 1;
+  const start = first - Math.max(0, top.slice(0, first).reverse().findIndex(isBlank));
   const stop = top.findIndex((word, i) => i > start && isBlank(word));
   return {
     digits: [0, 2, 4].map((i) => ({ top: lines[i]?.words[0] ?? BLANK_TILE, bottom: lines[i + 1]?.words[0] ?? BLANK_TILE })),
