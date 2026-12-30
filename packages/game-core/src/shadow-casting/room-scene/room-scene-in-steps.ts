@@ -21,6 +21,7 @@ import { markStandingFeet } from './mark-standing-feet';
 import { outsideCells } from './outside-cells';
 import { outsidePixels } from './outside-pixels';
 import { overhangShade } from './overhang-shade';
+import { reachGain } from './reach-gain';
 import { roomColorAt } from './room-color-at';
 import { roomFloors } from './room-floors';
 import { roomGlass } from './room-glass';
@@ -52,8 +53,8 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   markOverhangs(draft.feet, shade);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)];
-  const reaching = lampsOverLedges(lamps, levels), isReaching = reaching.some((lamp, at) => lamp !== lamps[at]);
-  const packed = packScene(draft, base, reaching), lift = floorLift(shade, levels) * (isReaching ? 1 - LEDGE_LAMP.dims : 1);
+  const reaching = lampsOverLedges(lamps, levels), gain = reachGain(lamps, reaching, levels);
+  const packed = packScene(draft, base, reaching), lift = floorLift(shade, levels) / (1 + LEDGE_LAMP.dims * gain);
   return { scene: { ...packed, lift, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
 };
 
