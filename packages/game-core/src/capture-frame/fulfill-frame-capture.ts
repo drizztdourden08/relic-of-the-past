@@ -1,13 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { captureState } from './capture-state';
-import { clearPending } from './clear-pending';
-import { encodeVia2dCopy } from './encode-via-2d-copy';
+import { keepPicture } from './keep-picture';
 
 const fulfillFrameCapture = (canvas: HTMLCanvasElement | null): void => {
-  if (!captureState.pending || !canvas?.width || !canvas.height) return;
-  const resolve = captureState.pending;
-  clearPending();
-  void encodeVia2dCopy(canvas).then(resolve);
+  if (captureState.pending && canvas?.width && canvas.height) captureState.base = keepPicture(canvas);
 };
 
 export { fulfillFrameCapture };

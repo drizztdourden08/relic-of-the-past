@@ -21,6 +21,7 @@ import { useHdWaterLoop } from './behavior/useHdWaterLoop';
 import { useHdWeatherLoop } from './behavior/useHdWeatherLoop';
 import { useShadowCastingLoop } from './behavior/useShadowCastingLoop';
 import { usePictureAlign } from './behavior/usePictureAlign';
+import { usePictureLayers } from './behavior/usePictureLayers';
 import { GameLayerCanvases } from './sub-components/GameLayerCanvases';
 import { GameLayerOverlays } from './sub-components/GameLayerOverlays';
 import { PictureLostOverlay } from './sub-components/PictureLostOverlay';
@@ -61,6 +62,7 @@ const GameLayer = (props: GameLayerProps) => {
   useShadowCastingLoop({ status, isWanted: hasLight, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, roomWaterRef });
   useHdWaterLoop({ status, isWanted: hasWater, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, roomWaterRef });
   useHdWeatherLoop({ status, isWanted: hasWeather, canvasKey: surfaceKey, canvasRef, fxCanvasRef, waterCanvasRef, weatherCanvasRef });
+  usePictureLayers({ waterCanvasRef, shadowCanvasRef, weatherCanvasRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);
   usePauseWhilePictureLost(isPictureLost);
