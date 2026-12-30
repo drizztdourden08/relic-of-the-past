@@ -7,6 +7,7 @@ const usage = {
   avoidWhen: [{ case: 'A short list of options that are not HUD layouts.', use: 'Select' }],
   rules: [
     'Pass every layout the player has. A group with no layout is left out.',
+    'A layout with a large version gets a switch beside the list, and the large version is no entry of its own.',
     'A HUD made from another one names that HUD and its author under its own name.',
   ],
   a11y: ['The label names the list for a screen reader.'],

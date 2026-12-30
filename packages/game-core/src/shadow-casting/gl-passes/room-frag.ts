@@ -69,6 +69,8 @@ vec3 softly(vec3 light) {
   return min(light, KNEE) + (1.0 - exp((KNEE - max(light, KNEE)) / BEND)) * BEND * 0.7;
 }
 
+float overhead(float roof) { return pow(1.0 - 0.68 * roof, 2.0); }
+
 float cornered(vec2 area) {
   float openness = texture(u_marks, clamp(area, vec2(0.5), u_size - 0.5) / u_size).r;
   return mix(u_corners, 1.0, smoothstep(0.38, 0.92, openness));
@@ -77,7 +79,7 @@ float cornered(vec2 area) {
 float shelter(vec2 area, vec2 frame) {
   vec4 room = texture(u_light, area / u_size), casts = texture(u_casts, frame / u_frame);
   float under = max(casts.r * SKY_CAST, casts.g * FEET_CAST);
-  return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * (1.0 - under);
+  return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * overhead(room.a) * (1.0 - under);
 }
 
 vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
@@ -136,7 +138,7 @@ void main() {
   if (u_isDark > 0.5) {
     color = inTheDark(artAt(u_plain, v_at), lampsAt(place, more) * open);
   } else {
-    float sheltered = isSprite ? 1.0 : mix(1.0, shelter(area, v_at), open);
+    float sheltered = isSprite ? overhead(texture(u_light, place / u_size).a) : mix(1.0, shelter(area, v_at), open);
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }

@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { EntityLight, EntityLights } from '../../entity-light-types';
 import type { LightKind } from '../../shadow-casting-types';
-import type { CoreLightFrame } from '../../shadow-casting';
+import type { CoreCast, CoreLightFrame } from '../../shadow-casting';
 import type { LightPart, LightParts } from '../light-parts';
 import type { FoundSpot } from '../spot-finding';
 
@@ -12,6 +12,12 @@ interface Body {
   carrier: number;
   ground: number;
   parts: readonly LightPart[];
+}
+
+interface WholeBody {
+  cast: CoreCast;
+  at: number;
+  own: readonly LightPart[];
 }
 
 interface Burning {
@@ -31,6 +37,12 @@ interface SourceFrame {
   kinds: ReadonlyMap<string, LightKind>;
   frame: LightParts;
   time: number;
+  night: number;
+}
+
+interface LightSwitches {
+  carriedLamps: boolean;
+  magicLight: boolean;
 }
 
 interface FlashGuard {
@@ -38,4 +50,4 @@ interface FlashGuard {
   forget: (key: string) => void;
 }
 
-export type { Body, Burning, FlashGuard, SourceFrame };
+export type { Body, Burning, FlashGuard, LightSwitches, SourceFrame, WholeBody };

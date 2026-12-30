@@ -1,3 +1,3 @@
 /* @layer bridge-wasm @kind barrel */
 export { createGlowPass } from './glow-pass';
-export { createEntitySource } from './light-source';
+export { createEntitySource, lightSwitches } from './light-source';

@@ -18,6 +18,7 @@ interface GraphicsSettings {
   overworldEdgeEffect: boolean;
   postProcessingShadows: boolean;
   hdWeather: boolean;
+  rainShowers: 'off' | 'rare' | 'normal' | 'often';
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;

@@ -105,6 +105,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   overworldEdgeEffect: true,
   postProcessingShadows: false,
   hdWeather: false,
+  rainShowers: 'normal',
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,

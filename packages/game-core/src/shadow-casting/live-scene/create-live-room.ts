@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
+import { carriedShare } from './carried-share';
 import { EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
 import type { Arrival, LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
 import { roomBuilder } from './room-builder';
@@ -33,7 +34,8 @@ const createLiveRoom = (renderer: ShadowRenderer, { mixer, arrival }: { mixer: L
       ease(isReady, time);
       if (step === 'opens') now.strength = 1;
       if (!isReady || now.strength === 0) return false;
-      renderer.render(roomFrame(frame, { room, hour, state: now, mixed: mixer.mix(frame) }));
+      const night = carriedShare(frame.project.rooms, room.index, hour);
+      renderer.render(roomFrame(frame, { room, hour, state: now, mixed: mixer.mix({ ...frame, night }) }));
       return true;
     },
   };

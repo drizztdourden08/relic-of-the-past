@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind types */
+import type { ShowerPlace } from '../showers/showers.type';
+
 type WeatherKind = 'rain' | 'mist' | 'canopy';
 
 interface Pedestal {
@@ -17,6 +19,10 @@ interface CoreWeather {
   hasLamp: boolean;
   pedestal: Pedestal;
   colors: number;
+  around: number;
+  place: ShowerPlace;
+  hasStoryWeather: boolean;
+  hasOwnBed: boolean;
 }
 
 export type { CoreWeather, WeatherKind };

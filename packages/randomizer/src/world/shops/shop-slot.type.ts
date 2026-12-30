@@ -17,7 +17,6 @@ interface ShopSlotFacts {
   price: number;
   subtype: number;
   roomId: number;
-  entrance: number | null;
   owArea: number | null;
   canonicalIndex: number;
 }
