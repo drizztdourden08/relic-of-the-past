@@ -15,4 +15,4 @@ interface TimeKeeper {
   write: (units: number) => void;
 }
 
-export type { GameTime, TimeKeeper, TimeStep };
+export type { GameTime, TimeKeeper };
