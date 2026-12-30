@@ -101,5 +101,5 @@
   "history": "Race {code}",
   "chip.rules-changed": "Rules changed",
   "check.clock-behind": "More game was played than the clock allows, or the clock was set back.",
-  "proof.uncertain": "Not certain. The game received a call that the check does not know: {call}."
+  "proof.uncertain": "Not certain. Unknown call: {call}"
 }

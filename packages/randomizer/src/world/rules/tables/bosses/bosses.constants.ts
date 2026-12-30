@@ -122,10 +122,4 @@ const BOSS_RULES: ReadonlyMap<ActorId, Rule> = new Map<ActorId, Rule>([
   ['actor-140', fightRuleOf(agahnimDefeat)],
 ]);
 
-const FINAL_TOWER_SUB_BOSSES = {
-  bottom: armosFight,
-  middle: lanmolasFight,
-  top: moldormFight,
-} as const;
-
-export { BOSS_RULES, FINAL_TOWER_SUB_BOSSES, ganonDefeat, lastFightTakesHammer };
+export { BOSS_RULES, ganonDefeat, lastFightTakesHammer };

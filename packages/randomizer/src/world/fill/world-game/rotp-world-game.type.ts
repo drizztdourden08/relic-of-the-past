@@ -7,6 +7,7 @@ import type { ShopPriceView } from '../../shops/shop-price.type';
 import type { DeliverableSets, GenerateRequest, PlacementSweep } from '../fill.type';
 import type { FillWorld } from '../fill-world.type';
 import type { Placement } from '../placement.type';
+import type { PrizePlan } from '../../dungeon-prizes';
 
 interface RotpPrep {
   deliverable: Required<DeliverableSets>;
@@ -17,6 +18,7 @@ interface RotpBuild extends FillBuild<RotpWorld> {
   fillWorld: FillWorld;
   shopPrices: ShopPriceView;
   shufflePrizes: boolean;
+  prizes: PrizePlan;
   deliverable: Required<DeliverableSets>;
 }
 

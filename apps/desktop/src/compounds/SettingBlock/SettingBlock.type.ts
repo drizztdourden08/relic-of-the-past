@@ -1,11 +1,13 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { BlockSetting, FieldValue, FieldValues, SettingBlock, SettingField, SettingFields } from '@rotp/randomizer';
 
 interface SettingBlockProps {
   block: SettingBlock;
   setting: BlockSetting;
   presets?: ReactNode;
+  refusal?: Text | null;
   onChange?: (next: BlockSetting) => void;
 }
 
@@ -22,7 +24,7 @@ interface FieldControlProps {
   onChange?: (value: FieldValue) => void;
 }
 
-interface PlaceFieldsProps {
+interface BlockPartProps {
   block: SettingBlock;
   setting: BlockSetting;
   onChange?: (next: BlockSetting) => void;
@@ -40,4 +42,4 @@ interface TickListProps {
   onChange?: (ticked: readonly string[]) => void;
 }
 
-export type { FieldControlProps, FieldListProps, PlaceFieldsProps, PlacePickerProps, SettingBlockProps, TickListProps };
+export type { BlockPartProps, FieldControlProps, FieldListProps, PlacePickerProps, SettingBlockProps, TickListProps };
