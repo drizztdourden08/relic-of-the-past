@@ -4,7 +4,7 @@ import { nodeQueue } from './node-queue';
 import { LAYERS } from './room-state.constants';
 import { NOT_REACHED } from './route.constants';
 import type { SearchTrail } from './search-run.type';
-import { spotAt } from './search-spot';
+import { spotAt } from './spot-at';
 
 const searchTrail = (count: number): SearchTrail => {
   const spots = count * LAYERS;

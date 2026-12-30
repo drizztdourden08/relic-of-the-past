@@ -14,7 +14,7 @@ const layoutNow = ({ layout: first }: AtlasPlace, { layout }: OpenTable, room: n
 const roomAllows = (graph: AtlasGraph, open: OpenTable, edge: number, { node, room }: SearchStep): boolean => {
   const here = valueAt(graph.place, node);
   const place = graph.places[here];
-  if (!place || place.layout === null) return true;
+  if (!place?.layout) return true;
   const layouts = layoutsOf(graph, valueAt(graph.passage, edge));
   const now = layoutNow(place, open, room);
   if (layouts) return now !== null && layouts.includes(now);

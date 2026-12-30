@@ -6,7 +6,7 @@ import { isLinkAfter } from './is-link-after';
 import { roomAfter } from './room-after';
 import { BY_MIRROR, ITEM, MIRROR_COST } from './route.constants';
 import type { SearchMove, SearchRun } from './search-run.type';
-import { spotOf } from './search-spot';
+import { spotOf } from './spot-of';
 
 const walking = ({ graph, open, reach }: SearchRun): SearchMove => (step) => {
   const { node, spot, spent } = step;

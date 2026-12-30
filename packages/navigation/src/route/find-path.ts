@@ -5,7 +5,7 @@ import { openTable } from './open-table';
 import { roomFound } from './room-found';
 import type { FoundPath, RouteQuery } from './route.type';
 import { searchMoves } from './search-moves';
-import { spotOf } from './search-spot';
+import { spotOf } from './spot-of';
 import { searchTrail } from './search-trail';
 
 const findPath = (graph: AtlasGraph, { from, targets, has }: RouteQuery): FoundPath | null => {
