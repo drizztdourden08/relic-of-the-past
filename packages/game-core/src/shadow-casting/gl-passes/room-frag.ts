@@ -115,7 +115,7 @@ float thingShade(vec2 area, float mark) {
 vec3 inTheDark(vec3 plain, vec3 lamps) {
   float most = topOf(lamps);
   vec3 tint = mix(lamps / max(most, 0.001), vec3(1.0), 0.3);
-  vec3 light = vec3(u_ambient) + (1.0 - exp(most * -4.2)) * tint * 1.08;
+  vec3 light = vec3(u_ambient) + (1.0 - u_ambient) * (1.0 - exp(most * -4.2)) * tint * 1.08;
   return min(receive(plain, lamps, 0.0) * light, 1.0);
 }
 
@@ -148,7 +148,7 @@ void main() {
     if (!isSprite && isThing(area)) beams *= BEAM_ON_THINGS;
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }
-  if (isBeyond && u_isDark < 0.5) color = art * (1.0 - u_hidesBeyond);
+  if (isBeyond) color = u_isDark > 0.5 ? min(game, color) : art * (1.0 - u_hidesBeyond);
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? plain : art;
   float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire;
   float shade = max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));
