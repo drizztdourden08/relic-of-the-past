@@ -24,6 +24,7 @@ uniform float u_hasGlass;
 uniform sampler2D u_added;
 uniform float u_hasAdded;
 uniform float u_fire;
+uniform float u_hidesBeyond;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
 uniform vec4 u_drawn;
@@ -115,7 +116,7 @@ void main() {
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
     color = litRoom(art, lampsAt(place, more) * open, beams, sheltered * cornered(place));
   }
-  if (isBeyond && u_isDark < 0.5) color = art;
+  if (isBeyond && u_isDark < 0.5) color = art * (1.0 - u_hidesBeyond);
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
   float fire = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g * u_fire;
   if (fire > 0.0) color = max(color, vec3(1.0, 0.62, 0.24) * fire * 1.5 * (0.9 + 0.07 * sin(u_time * 9.0 + area.x) + 0.05 * sin(u_time * 23.0)) + vec3(0.0, 0.25, 0.1) * fire * fire);

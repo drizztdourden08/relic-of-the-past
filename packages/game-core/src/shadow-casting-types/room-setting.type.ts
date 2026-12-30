@@ -19,6 +19,7 @@ interface LaidTiles {
 
 interface RoomFix {
   surround?: number[];
+  keepsSurround?: boolean;
 }
 
 interface AddedLamp extends LaidTiles {

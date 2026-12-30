@@ -48,6 +48,7 @@ interface RoomLook {
   corners: number;
   lamps: number;
   fire: number;
+  hidesBeyond: boolean;
   day: RoomDay;
   plain: PlainPicture | null;
 }

@@ -34079,7 +34079,10 @@
       }
     },
     "rooms": {
-      "32": {"surround": [111, 119]}
+      "32": {"surround": [111, 119]},
+      "261": {"keepsSurround": true},
+      "275": {"keepsSurround": true},
+      "282": {"keepsSurround": true}
     }
   }
 }

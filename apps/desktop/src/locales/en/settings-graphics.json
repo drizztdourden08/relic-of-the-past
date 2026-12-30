@@ -39,7 +39,7 @@
   "item-sheen.description": "Let items waiting in the world catch the light every second or so, so a pickup on the floor stands out from the scenery",
   "section.enhancements-indoor.title": "Indoor / Dungeons",
   "hide-space-beyond-walls.label": "Hide Space Beyond Walls",
-  "hide-space-beyond-walls.description": "Black out the space past the walls of a house, a cave or the sanctuary. The room itself and dungeons are untouched",
+  "hide-space-beyond-walls.description": "Black out the space past the walls of a house, a cave or the sanctuary. With Light and shadows on, dungeons too",
   "clear-old-room-enemies.label": "Clear Enemies Between Rooms",
   "clear-old-room-enemies.description": "When the next room uses other enemy pictures, the enemies of the room you leave disappear before the view scrolls. In the original game they can turn into scrambled blocks",
   "section.appearance.title": "Appearance",

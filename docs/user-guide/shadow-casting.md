@@ -50,7 +50,10 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - In a dark room Link's flame takes the place of the cone. It reaches about as far, with a soft edge, and everything beyond stays black. With
   the light off the cone is back.
 - The light never points out something the game hides, such as a hidden floor.
-- By day windows light a room. Their panes are bright and throw their own form on the floor: lattice, bars, arches, and coloured glass in its own colours. The light follows the hour and the weather, copper in the evening, grey in rain, a faint moon at night. Tables, pots and pillars stand in its way.
+- Windows light a room by the sun of the outside. Only a window on the sunny side throws its form on the floor: the right wall in the morning, the back wall around noon, the left wall in the evening, the front wall never. Every other window gives soft light. The moon does the same at night, fainter, and rain leaves only soft light.
+- Panes shine in the colour of the hour, and coloured glass throws its own colours. Tables, pots and pillars stand in the way of a beam.
+- Light the game painted on the floor in front of windows is taken away, so there is only one light.
+- No light goes past the walls of a room. With **Hide Space Beyond Walls** on, that space is black in dungeons as well.
 - The middle of a room gets light thrown back from floor and walls, the corners stay darker, and everybody has a shadow.
 - How bright a kind of place is by day and at night stands under `rooms` in the light data file. A single room can have its own numbers there.
 
