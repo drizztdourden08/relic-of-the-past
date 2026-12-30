@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind constants */
+import { HUD_NAME_KEYS } from '../name-key-choices.constants';
 import type { HudActionTable } from '../schema.type';
 
 const ACTION_TABLE: HudActionTable = {
@@ -127,6 +128,10 @@ const ACTION_TABLE: HudActionTable = {
   },
   letter: {
     label: { key: 'hud:schema.action.letter' }, note: { key: 'hud:schema.action.letter.note' }, fields: {},
+  },
+  'name-key': {
+    label: { key: 'hud:schema.action.name-key' }, note: { key: 'hud:schema.action.name-key.note' },
+    fields: { key: { type: 'choice', group: 'buttons', choices: HUD_NAME_KEYS, label: { key: 'hud:schema.action.key' } } },
   },
   save: {
     label: { key: 'hud:schema.action.save' },

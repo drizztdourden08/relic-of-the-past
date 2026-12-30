@@ -2,8 +2,9 @@
 import type { FileSelectLook } from '@rotp/features';
 import type { FileSelectFrame, NameGrid } from '@rotp/game-core';
 import type { HudMenuEntry } from '@rotp/hud';
+import type { KeyboardState } from './name-keyboard';
 
-type FilesPageId = 'files' | 'copy-from' | 'copy-to' | 'copy-question' | 'erase-from' | 'erase-question' | 'name' | 'start-from';
+type FilesPageId = 'files' | 'copy-from' | 'copy-to' | 'copy-question' | 'erase-from' | 'erase-question' | 'name' | 'keyboard' | 'start-from';
 
 type DrawnLook = Exclude<FileSelectLook, 'match' | 'original' | 'original-ja'>;
 
@@ -23,6 +24,7 @@ interface FilesView {
   grid: NameGrid | null;
   pictures: FilePictures;
   language: string | null;
+  keyboard?: KeyboardState;
 }
 
 interface LetterCell {

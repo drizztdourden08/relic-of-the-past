@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind barrel */
 export { letterOfWord } from './letter-of-word';
+export { lettersOfWords } from './letters-of-words';
 export { nameOfWords } from './name-of-words';
 export { wasmFileSelectPoint } from './wasm-file-select-point';
 export { wasmFileSelectPointLetter } from './wasm-file-select-point-letter';

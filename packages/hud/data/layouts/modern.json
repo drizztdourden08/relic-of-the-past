@@ -9494,16 +9494,16 @@
         "id": "name",
         "title": {
           "words": {
-            "en": "What is your name?",
-            "de": "Wie heißt du?",
-            "es": "¿Cómo te llamas?",
-            "fr": "Quel est ton nom ?",
-            "it": "Come ti chiami?",
-            "ja": "名前は？",
-            "nl": "Hoe heet je?",
-            "pl": "Jak masz na imię?",
-            "pt": "Qual é o seu nome?",
-            "sv": "Vad heter du?"
+            "en": "Choose a name",
+            "de": "Wähle einen Namen",
+            "es": "Elige un nombre",
+            "fr": "Choisis un nom",
+            "it": "Scegli un nome",
+            "ja": "名前を決める",
+            "nl": "Kies een naam",
+            "pl": "Wybierz imię",
+            "pt": "Escolha um nome",
+            "sv": "Välj ett namn"
           }
         },
         "root": {
@@ -9763,6 +9763,562 @@
           ]
         },
         "presses": []
+      },
+      {
+        "id": "keyboard",
+        "title": {
+          "words": {
+            "en": "Choose a name",
+            "de": "Wähle einen Namen",
+            "es": "Elige un nombre",
+            "fr": "Choisis un nom",
+            "it": "Scegli un nome",
+            "ja": "名前を決める",
+            "nl": "Kies een naam",
+            "pl": "Wybierz imię",
+            "pt": "Escolha um nome",
+            "sv": "Välj ett namn"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "keyboard-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "container",
+              "id": "key-name",
+              "direction": "row",
+              "align": "center",
+              "gap": {"x": 6},
+              "margin": {"top": 11},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "children": [
+                {"kind": "element", "id": "key-left", "element": {"type": "glyph", "press": "shoulder-left"}, "size": {"w": {"px": 9}, "h": {"px": 9}}},
+                {
+                  "kind": "container",
+                  "id": "key-boxes",
+                  "direction": "row",
+                  "gap": {"x": 4},
+                  "margin": {},
+                  "place": {"column": 1, "row": 1},
+                  "justifySelf": "center",
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "key-boxes-each",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "name-boxes", "max": 6},
+                        "child": {
+                          "kind": "container",
+                          "id": "key-box",
+                          "layout": "grid",
+                          "columns": ["fill"],
+                          "rows": ["fill"],
+                          "justifyItems": "start",
+                          "alignItems": "start",
+                          "size": {"w": {"px": 18}, "h": {"px": 20}},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "key-box-tile",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 0.6, "background": "$tile"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "key-box-lit",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "here == 1"},
+                              "style": {
+                                "border": {"width": 0.6, "color": "$accent"},
+                                "radius": 1.7,
+                                "background": "$glow-fill",
+                                "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+                              }
+                            },
+                            {
+                              "kind": "element",
+                              "id": "key-box-letter",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "sans", "size": 13, "weight": 500},
+                                "color": "$ink",
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "alignSelf": "center",
+                              "place": {"column": 1, "row": 1}
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {"kind": "element", "id": "key-right", "element": {"type": "glyph", "press": "shoulder-right"}, "size": {"w": {"px": 9}, "h": {"px": 9}}}
+              ]
+            },
+            {
+              "kind": "container",
+              "id": "keys",
+              "layout": "grid",
+              "columns": ["fill"],
+              "rows": ["fill"],
+              "justifyItems": "start",
+              "alignItems": "start",
+              "size": {
+                "w": {"px": {"from": "data", "expr": "max(letters_wide, 1) * min(23, (min(261.3, view_wide - 8) - 18) / max(letters_wide, 1))"}},
+                "h": {"px": {"from": "data", "expr": "max(letters_tall, 1) * min(19.4, 97 / max(letters_tall, 1))"}}
+              },
+              "margin": {"top": 36.5},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "keys-each",
+                  "element": {
+                    "type": "repeat",
+                    "list": {"from": "letters", "max": 128},
+                    "child": {
+                      "kind": "container",
+                      "id": "key-place",
+                      "layout": "grid",
+                      "columns": [
+                        {"px": {"from": "data", "expr": "letter_x * min(23, (min(261.3, view_wide - 8) - 18) / max(letters_wide, 1))"}},
+                        {"px": {"from": "data", "expr": "letter_wide * min(23, (min(261.3, view_wide - 8) - 18) / max(letters_wide, 1))"}}
+                      ],
+                      "rows": [
+                        {"px": {"from": "data", "expr": "letter_y * min(19.4, 97 / max(letters_tall, 1))"}},
+                        {"px": {"from": "data", "expr": "min(19.4, 97 / max(letters_tall, 1))"}}
+                      ],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": "fill", "h": "fill"},
+                      "place": {"column": 1, "row": 1},
+                      "children": [
+                        {
+                          "kind": "container",
+                          "id": "key",
+                          "layout": "grid",
+                          "columns": ["fill"],
+                          "rows": ["fill"],
+                          "justifyItems": "start",
+                          "alignItems": "start",
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 2, "row": 2},
+                          "padding": {"top": 0.8, "right": 0.8, "bottom": 0.8, "left": 0.8},
+                          "focus": {"start": "chosen == 1", "presses": [{"on": "confirm", "act": {"do": "name-key"}}]},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "key-tile",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 0.6, "background": "$tile"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "key-lit",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "focused == 1"},
+                              "style": {
+                                "border": {"width": 0.6, "color": "$accent"},
+                                "radius": 1.7,
+                                "background": "$glow-fill",
+                                "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+                              }
+                            },
+                            {
+                              "kind": "element",
+                              "id": "key-letter",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "sans", "size": 9.4, "weight": 500},
+                                "color": "$ink",
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 0"},
+                              "states": [{"if": "focused == 1", "color": "$accent"}, {"if": "letters_wide > 12", "scale": 0.7}]
+                            },
+                            {
+                              "kind": "container",
+                              "id": "key-shift",
+                              "layout": "grid",
+                              "columns": ["fill"],
+                              "rows": ["fill"],
+                              "justifyItems": "start",
+                              "alignItems": "start",
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 6"},
+                              "children": [
+                                {
+                                  "kind": "element",
+                                  "id": "key-shift-button",
+                                  "element": {"type": "glyph", "press": "face-top"},
+                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
+                                  "margin": {"left": 3.4},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "place": {"column": 1, "row": 1}
+                                },
+                                {
+                                  "kind": "container",
+                                  "id": "key-shift-face",
+                                  "layout": "grid",
+                                  "columns": ["fill"],
+                                  "rows": ["fill"],
+                                  "justifyItems": "start",
+                                  "alignItems": "start",
+                                  "size": {"w": "fill", "h": "fill"},
+                                  "place": {"column": 1, "row": 1},
+                                  "children": [
+                                    {
+                                      "kind": "element",
+                                      "id": "key-shift-off",
+                                      "element": {"type": "sprite", "file": "art/files/key-shift", "box": {"w": 16, "h": 16}, "outline": false},
+                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
+                                      "alignSelf": "center",
+                                      "justifySelf": "center",
+                                      "place": {"column": 1, "row": 1},
+                                      "visible": {"from": "data", "expr": "active == 0"}
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "id": "key-shift-on",
+                                      "element": {"type": "sprite", "file": "art/files/key-shift-on", "box": {"w": 16, "h": 16}, "outline": false},
+                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
+                                      "alignSelf": "center",
+                                      "justifySelf": "center",
+                                      "place": {"column": 1, "row": 1},
+                                      "visible": {"from": "data", "expr": "active == 1"}
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "id": "key-shift-held",
+                                      "element": {"type": "spacer"},
+                                      "size": {"w": {"px": 4.96}, "h": {"px": 0.9}},
+                                      "margin": {"bottom": 1.6},
+                                      "alignSelf": "end",
+                                      "justifySelf": "center",
+                                      "place": {"column": 1, "row": 1},
+                                      "visible": {"from": "data", "expr": "letter_page == 2"},
+                                      "states": [{"if": "focused == 1", "style": {"background": "$accent"}}],
+                                      "style": {"background": "$ink"}
+                                    }
+                                  ],
+                                  "margin": {"left": 11.0}
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "container",
+                              "id": "key-erase",
+                              "layout": "grid",
+                              "columns": ["fill"],
+                              "rows": ["fill"],
+                              "justifyItems": "start",
+                              "alignItems": "start",
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 8"},
+                              "children": [
+                                {
+                                  "kind": "element",
+                                  "id": "key-erase-button",
+                                  "element": {"type": "glyph", "press": "face-left"},
+                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
+                                  "margin": {"left": 3.4},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "place": {"column": 1, "row": 1}
+                                },
+                                {
+                                  "kind": "container",
+                                  "id": "key-erase-face",
+                                  "layout": "grid",
+                                  "columns": ["fill"],
+                                  "rows": ["fill"],
+                                  "justifyItems": "start",
+                                  "alignItems": "start",
+                                  "size": {"w": "fill", "h": "fill"},
+                                  "place": {"column": 1, "row": 1},
+                                  "children": [
+                                    {
+                                      "kind": "element",
+                                      "id": "key-erase-picture",
+                                      "element": {"type": "sprite", "file": "art/files/key-erase", "box": {"w": 16, "h": 16}, "outline": false},
+                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
+                                      "alignSelf": "center",
+                                      "justifySelf": "center",
+                                      "place": {"column": 1, "row": 1}
+                                    }
+                                  ],
+                                  "margin": {"left": 11.0}
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "container",
+                              "id": "key-numbers",
+                              "layout": "grid",
+                              "columns": ["fill"],
+                              "rows": ["fill"],
+                              "justifyItems": "start",
+                              "alignItems": "start",
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 7"},
+                              "children": [
+                                {
+                                  "kind": "element",
+                                  "id": "key-numbers-button",
+                                  "element": {"type": "glyph", "press": "map"},
+                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
+                                  "margin": {"left": 3.4},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "place": {"column": 1, "row": 1}
+                                },
+                                {
+                                  "kind": "element",
+                                  "id": "key-numbers-face",
+                                  "element": {
+                                    "type": "switch",
+                                    "cases": [
+                                      {
+                                        "when": "letter_page == 3",
+                                        "node": {
+                                          "kind": "element",
+                                          "id": "key-abc",
+                                          "element": {
+                                            "type": "text",
+                                            "value": "ABC",
+                                            "face": {"from": "font", "family": "sans", "size": 6.39, "weight": 500},
+                                            "color": "$ink",
+                                            "align": "center"
+                                          },
+                                          "size": {"w": "fill"},
+                                          "alignSelf": "center",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1},
+                                          "states": [{"if": "focused == 1", "color": "$accent"}]
+                                        }
+                                      }
+                                    ],
+                                    "otherwise": {
+                                      "kind": "element",
+                                      "id": "key-123",
+                                      "element": {
+                                        "type": "text",
+                                        "value": "123",
+                                        "face": {"from": "font", "family": "sans", "size": 6.39, "weight": 500},
+                                        "color": "$ink",
+                                        "align": "center"
+                                      },
+                                      "size": {"w": "fill"},
+                                      "alignSelf": "center",
+                                      "justifySelf": "center",
+                                      "place": {"column": 1, "row": 1},
+                                      "states": [{"if": "focused == 1", "color": "$accent"}]
+                                    }
+                                  },
+                                  "size": {"w": "fill"},
+                                  "alignSelf": "center",
+                                  "place": {"column": 1, "row": 1},
+                                  "margin": {"left": 11.0}
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "container",
+                              "id": "key-end",
+                              "layout": "grid",
+                              "columns": ["fill"],
+                              "rows": ["fill"],
+                              "justifyItems": "start",
+                              "alignItems": "start",
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 3"},
+                              "children": [
+                                {
+                                  "kind": "element",
+                                  "id": "key-end-button",
+                                  "element": {"type": "glyph", "press": "pause"},
+                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
+                                  "margin": {"left": 3.4},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "place": {"column": 1, "row": 1}
+                                },
+                                {
+                                  "kind": "element",
+                                  "id": "key-end-word",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "End",
+                                        "de": "Fertig",
+                                        "es": "Fin",
+                                        "fr": "Fin",
+                                        "it": "Fine",
+                                        "ja": "おわり",
+                                        "nl": "Klaar",
+                                        "pl": "Koniec",
+                                        "pt": "Fim",
+                                        "sv": "Klar"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "sans", "size": 7.52, "weight": 500},
+                                    "color": "$ink",
+                                    "align": "center"
+                                  },
+                                  "size": {"w": "fill"},
+                                  "alignSelf": "center",
+                                  "justifySelf": "center",
+                                  "place": {"column": 1, "row": 1},
+                                  "states": [{"if": "focused == 1", "color": "$accent"}],
+                                  "margin": {"left": 11.0}
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "id": "key-space",
+                              "element": {"type": "spacer"},
+                              "size": {"w": {"pct": 34}, "h": {"px": 0.9}},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "opacity": 0.75,
+                              "visible": {"from": "data", "expr": "letter_kind == 4"},
+                              "states": [{"if": "focused == 1", "style": {"background": "$accent"}}],
+                              "style": {"background": "$ink"}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "size": {"w": "fill", "h": "fill"},
+                  "place": {"column": 1, "row": 1}
+                }
+              ]
+            },
+            {
+              "kind": "container",
+              "id": "key-foot",
+              "direction": "row",
+              "align": "center",
+              "gap": {"x": 14},
+              "margin": {"top": 138.5},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "children": [
+                {
+                  "kind": "container",
+                  "id": "key-write",
+                  "direction": "row",
+                  "align": "center",
+                  "gap": {"x": 2.4},
+                  "children": [
+                    {"kind": "element", "id": "key-write-button", "element": {"type": "glyph", "press": "confirm"}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}},
+                    {
+                      "kind": "element",
+                      "id": "key-write-word",
+                      "element": {
+                        "type": "text",
+                        "value": {
+                          "words": {
+                            "en": "Write",
+                            "de": "Schreiben",
+                            "es": "Escribir",
+                            "fr": "Écrire",
+                            "it": "Scrivi",
+                            "ja": "書く",
+                            "nl": "Schrijven",
+                            "pl": "Pisz",
+                            "pt": "Escrever",
+                            "sv": "Skriv"
+                          }
+                        },
+                        "face": {"from": "font", "family": "sans", "size": 5.83, "weight": 500},
+                        "color": "$ink"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "container",
+                  "id": "key-back",
+                  "direction": "row",
+                  "align": "center",
+                  "gap": {"x": 2.4},
+                  "children": [
+                    {"kind": "element", "id": "key-back-button", "element": {"type": "glyph", "press": "cancel"}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}},
+                    {
+                      "kind": "element",
+                      "id": "key-back-word",
+                      "element": {
+                        "type": "text",
+                        "value": {
+                          "words": {
+                            "en": "Back",
+                            "de": "Zurück",
+                            "es": "Volver",
+                            "fr": "Retour",
+                            "it": "Indietro",
+                            "ja": "もどる",
+                            "nl": "Terug",
+                            "pl": "Wróć",
+                            "pt": "Voltar",
+                            "sv": "Tillbaka"
+                          }
+                        },
+                        "face": {"from": "font", "family": "sans", "size": 5.83, "weight": 500},
+                        "color": "$ink"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "presses": [
+          {"on": "face-top", "act": {"do": "name-key", "key": "shift"}},
+          {"on": "face-left", "act": {"do": "name-key", "key": "erase"}},
+          {"on": "map", "act": {"do": "name-key", "key": "numbers"}},
+          {"on": "shoulder-left", "act": {"do": "name-key", "key": "left"}},
+          {"on": "shoulder-right", "act": {"do": "name-key", "key": "right"}},
+          {"on": "pause", "act": {"do": "name-key", "key": "end"}},
+          {"on": "cancel", "act": {"do": "name-key", "key": "back"}}
+        ]
       },
       {
         "id": "start-from",

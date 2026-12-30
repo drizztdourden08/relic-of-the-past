@@ -7,6 +7,8 @@ type HudMenuPress =
   | 'face-top' | 'face-left' | 'shoulder-left' | 'shoulder-right' | 'trigger-left' | 'trigger-right' | 'stick-right'
   | 'look-up' | 'look-down' | 'look-left' | 'look-right';
 
+type HudNameKey = 'shift' | 'numbers' | 'erase' | 'space' | 'left' | 'right' | 'end' | 'back';
+
 type HudAction =
   | { do: 'page'; to: string }
   | { do: 'step-page'; by: 1 | -1; level?: number; wrap?: boolean }
@@ -37,6 +39,7 @@ type HudAction =
   | { do: 'fly' }
   | { do: 'file-line'; line: Value }
   | { do: 'letter' }
+  | { do: 'name-key'; key?: HudNameKey }
   | { do: 'save'; close?: boolean }
   | { do: 'save-quit' }
   | { do: 'options'; to?: string }
@@ -51,4 +54,4 @@ interface HudPress {
   hint?: HudWords;
 }
 
-export type { HudAction, HudMenuPress, HudPress };
+export type { HudAction, HudMenuPress, HudNameKey, HudPress };
