@@ -6,6 +6,7 @@
 //
 // It runs between two frames on a copy of WRAM that goes back afterwards, so nothing of the game changes.
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 #include "other_players.h"
 #include "src/load_gfx.h"
 #include "src/misc.h"
@@ -177,6 +178,7 @@ int WasmGetHeroPose(int kind, int step) {
   if (s_ram_copy == NULL) return 0;
   uint8 player_slots[sizeof(g_oam_player)], hide_debug[sizeof(g_link_hide_debug)];
   memcpy(s_ram_copy, g_ram, kRamBytes);
+  SessionMarks_Keep();
   memcpy(player_slots, g_oam_player, sizeof(player_slots));
   memcpy(hide_debug, g_link_hide_debug, sizeof(hide_debug));
   s_sword = link_sword_type;
@@ -187,5 +189,6 @@ int WasmGetHeroPose(int kind, int step) {
   memcpy(g_link_hide_debug, hide_debug, sizeof(hide_debug));
   memcpy(g_oam_player, player_slots, sizeof(player_slots));
   memcpy(g_ram, s_ram_copy, kRamBytes);
+  SessionMarks_PutBack();
   return (int)(uintptr_t)&s_picture;
 }

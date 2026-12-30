@@ -14,6 +14,7 @@
 #include "minigames/seed_tables.h"
 #include "save_bytes.h"
 #include "traps/seed_traps.h"
+#include "session_marks.h"
 
 enum { kNoTrap = -1,
        kCalmFrames = 24,
@@ -23,9 +24,9 @@ enum { kNoTrap = -1,
        kAncillas = 10 };
 
 static bool g_set;
-static int g_armed = kNoTrap;
-static bool g_from_room;  // the armed trap comes by delivery
-static int g_calm;
+static SESSION_MARK int g_armed = kNoTrap;
+static SESSION_MARK bool g_from_room;  // the armed trap comes by delivery
+static SESSION_MARK int g_calm;
 
 #define traps_waiting ((uint8 *)(g_ram + SRM_TRAPS_WAITING))
 // The trap whose receipt is up, its kind plus one: the refill it goes through comes at its end, and is empty.

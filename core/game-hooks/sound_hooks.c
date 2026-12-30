@@ -1,5 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "calculation.h"
+#include "session_marks.h"
 
 // ─── Sound Effect Claims ───
 //
@@ -47,7 +49,7 @@ bool GameHook_SoundClaimed(int channel, uint8 id) {
 
 // Set when the hook layer itself raises the ambient clear, cleared by the report that consumes it.
 // See GameHook_MarkSelfRaisedAmbientClear in game_hooks.h for why the two clears must not be confused.
-static bool s_self_raised_clear;
+static SESSION_MARK bool s_self_raised_clear;
 
 void GameHook_MarkSelfRaisedAmbientClear(void) {
   s_self_raised_clear = true;
@@ -58,7 +60,7 @@ void GameHook_MarkSelfRaisedAmbientClear(void) {
 // the chip to the host, since an instrument that changes what it measures is worse than none. Exported
 // so the one report that bypasses GameHook_Sound (the bed re-raised after a state load) can trace too.
 void GameHook_TraceSound(int channel, uint8 id, uint8 pan, bool claimed) {
-  if (!HostGate(kHostGate_SoundTrace))
+  if (Calculation_IsRunning() || !HostGate(kHostGate_SoundTrace))
     return;
   EM_ASM({
     if (typeof window !== 'undefined' && window.__onSoundTrace) {
@@ -82,7 +84,7 @@ bool GameHook_Sound(int channel, uint8 raw) {
   GameHook_TraceSound(channel, id, raw & 0xc0, claimed);
 
   // Off by default: makes zero host-calls until the host claims this channel's sounds.
-  if (!HostGate(kSoundChannelGate[channel]))
+  if (Calculation_IsRunning() || !HostGate(kSoundChannelGate[channel]))
     return false;
 
   // The ambient channel is STATEFUL on the host: a bed loops until something replaces it, so the id

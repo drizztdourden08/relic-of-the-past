@@ -21,6 +21,7 @@
 // Gate: kFeatures3_NpcOverrides, the same table that can make this substitution in the first
 // place. Off, the query is always false and the vendored expression runs byte-for-byte.
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // The one vanilla receive id whose receipt cleanup performs the unfreeze itself.
 #define BOSS_HEART_ITEM 0x3e
@@ -28,7 +29,7 @@
 // Armed by the substitution seam (npc_overrides.c) at the moment the grant is rolled, consumed
 // frames later by the receipt's own cleanup. The gap spans the hold-up animation and the
 // message box, which is why this is a flag and not a return value.
-static bool g_needs_unfreeze = false;
+static SESSION_MARK bool g_needs_unfreeze = false;
 
 void GameHook_MarkSubstitutedBossHeart(uint8 vanilla_item) {
   if (vanilla_item != BOSS_HEART_ITEM) return;

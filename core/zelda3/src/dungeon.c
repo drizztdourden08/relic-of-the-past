@@ -8044,7 +8044,6 @@ void Dungeon_AdjustForTeleportDoors(uint16 room, uint8 flag) {  // 82a37c
   room_bounds_y.b1 += (xx << 8);
   room_bounds_y.a0 += (xx << 8);
   room_bounds_y.b0 += (xx << 8);
-  GbaAlttp_ArmTeleportArrival(flag == 0xff);
 
   for (int i = 0; i < 20; i++)
     tagalong_y_hi[i] = link_y_coord >> 8;
@@ -8344,7 +8343,6 @@ void Dungeon_IntraRoomTrans_State5() {  // 82c170
   Link_HandleMovingAnimation_FullLongEntry();
   if (!DungeonTransition_MoveLinkOutDoor())
     return;
-  GbaAlttp_TeleportArrivalDone();
   if (byte_7E004E == 2 || byte_7E004E == 4)
     is_standing_in_doorway = 0;
   // todo: write to tiledetect_diag_state

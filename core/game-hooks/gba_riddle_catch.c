@@ -12,6 +12,7 @@
  * sprite's routines are chosen.
  */
 #include "gba_alttp_internal.h"
+#include "session_marks.h"
 
 #include "src/sprite.h"
 #include "src/variables.h"
@@ -28,7 +29,7 @@ enum {
 
 // Frames left before a sprite that was let go can be caught again. Not part of a save state:
 // it lasts under a second.
-static uint8 cooldown[kSpriteSlots];
+static SESSION_MARK uint8 cooldown[kSpriteSlots];
 
 static int CatchIndex(uint8 type) {
   MemBlk types = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRiddleQuest), kCatchTypesEntry);

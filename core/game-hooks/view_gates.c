@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "session_marks.h"
 
 // ─── Light-Cone Extra-Width Gate ───
 //
@@ -22,7 +23,7 @@
 // Instead of restating when the game does and doesn't clear the flag, latch the answer from the
 // last frame the player had control and hold it for the transition: a transition that began under
 // the mask stays collapsed until the next room settles, whatever the flag does in between.
-static bool s_cone_held;
+static SESSION_MARK bool s_cone_held;
 
 bool GameHook_LightConeSuppressesExtraWidth(void) {
   const bool live = hdr_dungeon_dark_with_lantern != 0 && TS_copy != 0;
@@ -240,7 +241,7 @@ bool GameHook_SpotlightCoversScreen(void) {
 // side: the whole picture jumped by the band's height the frame the crossing started. The room has not
 // moved, so its last real measure is held until the room is gone.
 static int s_room_view[4];
-static bool s_room_view_known;
+static SESSION_MARK bool s_room_view_known;
 
 void GameHook_NoteRoomView(int left, int right, int top, int bottom) {
   s_room_view[0] = left, s_room_view[1] = right, s_room_view[2] = top, s_room_view[3] = bottom;

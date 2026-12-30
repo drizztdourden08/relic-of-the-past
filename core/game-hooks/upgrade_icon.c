@@ -30,6 +30,7 @@
 #include "game_hooks_internal.h"
 #include "traps/seed_traps.h"
 #include "gba_alttp.h"
+#include "session_marks.h"
 #include "src/util.h"
 #include <stdlib.h>
 
@@ -58,8 +59,8 @@ static const uint8 kFamilyPresentation[ICON_FAMILY_COUNT] = {0x31, 0x44, 0x45, 0
 
 static uint8 g_icons[ICON_FILE_BYTES];
 static bool g_icons_loaded;
-static int g_armed_family = -1;  // the family of the grant resolving this frame
-static int g_live_family = -1;   // the family bound to the live hold-up receipt
+static SESSION_MARK int g_armed_family = -1;  // the family of the grant resolving this frame
+static SESSION_MARK int g_live_family = -1;   // the family bound to the live hold-up receipt
 
 static bool IconGate(void) {
   return g_icons_loaded && (enhanced_features3 & kFeatures3_CapacityProfile) != 0;

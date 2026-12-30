@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "calculation.h"
 
 // ─── Haptic Event Hooks ───
 // Emit haptic feedback events to the JS layer via EM_ASM.
@@ -13,7 +14,7 @@
 // window-guard and the __onHapticEvent contract are defined exactly once.
 static void EmitHaptic(int type, int arg) {
   // Opt-in gate: with haptics off, fire zero JS host-calls (no EM_ASM at all).
-  if (!(enhanced_features0 & kFeatures0_Haptics)) return;
+  if (Calculation_IsRunning() || !(enhanced_features0 & kFeatures0_Haptics)) return;
   EM_ASM({
     if (typeof window !== 'undefined' && window.__onHapticEvent) {
       window.__onHapticEvent($0, $1);

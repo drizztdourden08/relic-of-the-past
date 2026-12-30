@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "calculation.h"
 #include "cheat_inventory.h"
 
 // ─── Tracker Notifications ───
@@ -20,7 +21,7 @@ void GameHook_NotifyItemReceived(uint8 item_id, uint8 method) {
   // gate, kFeatures5_EventLedger, so it precedes the notification gate too.
   GameHook_EventReceipt(item_id, method);
   // Opt-in gate: with tracker notifications off, fire zero JS host-calls, same contract as haptics.
-  if (!(enhanced_features3 & kFeatures3_TrackerNotifications)) return;
+  if (Calculation_IsRunning() || !(enhanced_features3 & kFeatures3_TrackerNotifications)) return;
   EM_ASM({
     if (typeof window !== 'undefined' && window.__onItemReceived) {
       window.__onItemReceived($0, $1);
@@ -34,7 +35,7 @@ void GameHook_NotifyItemReceived(uint8 item_id, uint8 method) {
 // No separate gate: this only ever fires from inside a substitution whose own table
 // gate (npc/drop/standing overrides) was already open.
 void GameHook_NotifyOverrideFired(int fire_id) {
-  if (fire_id < 0) return;
+  if (fire_id < 0 || Calculation_IsRunning()) return;
   EM_ASM({
     if (typeof window !== 'undefined' && window.__onOverrideFired) {
       window.__onOverrideFired($0);

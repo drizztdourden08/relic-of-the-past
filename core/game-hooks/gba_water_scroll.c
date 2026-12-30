@@ -21,6 +21,7 @@
  * row holds the water as it looked over the channel's floor.
  */
 #include "gba_alttp_internal.h"
+#include "session_marks.h"
 
 #include <string.h>
 
@@ -56,10 +57,10 @@ static uint16 s_water_colours[kRowColours];
 static uint16 s_covering_colours[kRowColours];
 static uint16 s_lent_colours[kRowColours];
 static int8 s_shift_x, s_shift_y;
-static bool s_kept;
-static bool s_placed;
+static SESSION_MARK bool s_kept;
+static SESSION_MARK bool s_placed;
 static const uint16 *s_row_holds;
-static uint8 s_dissolve_left;
+static SESSION_MARK uint8 s_dissolve_left;
 
 static uint16 LendRow(uint16 word) {
   return (word & kRowMask) == kWaterRow << kRowShift ? (uint16)((word & ~kRowMask) | kLentRow << kRowShift) : word;

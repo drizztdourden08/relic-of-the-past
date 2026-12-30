@@ -13,11 +13,13 @@
 // The visit itself is session state. What was sold is in the save (SRM_TELLER), so a loaded file
 // brings its own count back.
 #include "game_hooks_internal.h"
+#include "calculation.h"
 #include "minigames/seed_tables.h"
 #include "pond_toss.h"
 #include "save_bytes.h"
 #include "shop_payment.h"
 #include "teller_visits.h"
+#include "session_marks.h"
 #include "src/sprite.h"
 
 enum {
@@ -42,11 +44,12 @@ enum { kReport_Asked = 0,
 // Zero ends the list. An area is stored plus one, so area 0 can take part.
 static uint8 g_area_plus_one[kTellers];
 static uint16 g_greeting;
-static int g_order_message = -1;  // the line the host ordered, not shown yet
-static bool g_order_gazes, g_order_reads, g_order_ends, g_order_heals;
-static uint16 g_waited;
+static SESSION_MARK int g_order_message = -1;  // the line the host ordered, not shown yet
+static SESSION_MARK bool g_order_gazes, g_order_reads, g_order_ends, g_order_heals;
+static SESSION_MARK uint16 g_waited;
 
 static void Report(int what, int value) {
+  if (Calculation_IsRunning()) return;
   EM_ASM({
     if (typeof window !== 'undefined' && window.__onTellerVisit) window.__onTellerVisit($0, $1); }, what, value);
 }

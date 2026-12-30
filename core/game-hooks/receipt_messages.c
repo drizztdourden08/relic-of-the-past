@@ -8,11 +8,12 @@
 // silently drop every arm made in the same burst); kFeatures3_ReceiptMessages is
 // enforced at the application site alone.
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // The armed one-shot: a dialogue message index, or -1 for none. Consumed by every
 // receipt that reaches the message seam, applied or not, so a stale arm can never leak
 // into a later unrelated receipt.
-static int g_next_receipt_msg = -1;
+static SESSION_MARK int g_next_receipt_msg = -1;
 // True once a receipt has been created for the armed one-shot (Link_ReceiveItem ran
 // after the arm). The arm belongs to THAT receipt from then on. A receipt does not
 // always reach the seam: the vendored flow skips it in five rooms (ancilla.c, the shop
@@ -21,7 +22,7 @@ static int g_next_receipt_msg = -1;
 // showed that receipt a line composed for another check. With it, a claimed arm is
 // stale the moment another grant starts: the next arm replaces it, and the next receive
 // with no arm of its own drops it.
-static bool g_receipt_msg_claimed = false;
+static SESSION_MARK bool g_receipt_msg_claimed = false;
 
 // One tier of a multi-tier upgrade family: blades 0x00-0x03 and the lone first blade
 // 0x49, shields 0x04-0x06, the lift gloves 0x1b/0x1c, the armors 0x22/0x23) or an
