@@ -17,7 +17,6 @@ enum {
   kLinkSlots = 12,
   kHidden = 0xf0,
   kArmosKnight = 0x53,
-  kRestingDiscSlot = 80,
 };
 
 static LightCast s_cast[kLightCast_Max];
@@ -82,13 +81,6 @@ static bool IsArmosDisc(const OamEnt *entry, const uint8 *owner) {
   return entry->charnum == 0xe4 && owner[0] == kReplaceCast_Sprite && owner[1] == kArmosKnight;
 }
 
-// While they stand still as statues, the game keeps their discs in slots of its own, two for each knight.
-static bool IsRestingDisc(const OamEnt *entry, int slot) {
-  const int knight = (slot - kRestingDiscSlot) >> 1;
-  return slot >= kRestingDiscSlot && knight < 16 && sprite_type[knight] == kArmosKnight && entry->charnum == 0xe4
-      && (entry->flags & 1);
-}
-
 static bool IsOval(const OamEnt *entry, const uint8 *owner) {
   return (entry->flags & 1) ? IsArmosDisc(entry, owner) : IsOvalCell(entry->charnum);
 }
@@ -149,10 +141,7 @@ void LightCast_Begin(Ppu *ppu) {
     const uint8 *owner = ReplaceWatch_Owner(slot);
     const bool nobody = owner[0] == 0xff;
     const bool is_link = g_oam_player[slot] || (nobody && slot >= link && slot < link + kLinkSlots);
-    if (nobody && !is_link) {
-      if ((g_light_scene_flags & kLightScene_HideOvals) && IsRestingDisc(entry, slot)) Hide(ppu, slot);
-      continue;
-    }
+    if (nobody && !is_link) continue;
     const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0) : NumberOf(owner[0], owner[1], owner[3]);
     if (IsOval(entry, owner)) {
       if (number != kLightCast_None) s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
