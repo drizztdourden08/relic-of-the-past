@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind data */
 const BODY_SHADOW = `
-const int SLICES = 10;
+const float FEWEST_SLICES = 6.0;
+const float MOST_SLICES = 32.0;
+const float SLICES_A_PIXEL = 2.0;
 
 float covered(vec2 at) {
   ivec2 cell = ivec2(floor(at));
@@ -33,9 +35,12 @@ float bodyShadow(vec3 at, float base) {
   float far = min(min(across.y, deep.y), (u_body.w * u_lamp.z - base) / climb);
   if (far < near) return 0.0;
   float best = 0.0;
-  for (int i = 0; i < SLICES; i += 1) {
-    float reach = mix(near, far, (float(i) + 0.5) / float(SLICES));
+  float passed = max(abs(u_sun.x), climb / u_lamp.z) * (far - near);
+  int slices = int(clamp(ceil(passed * SLICES_A_PIXEL), FEWEST_SLICES, MOST_SLICES));
+  for (int i = 0; i < slices; i += 1) {
+    float reach = mix(near, far, (float(i) + 0.5) / float(slices));
     best = max(best, slice(at.xy + u_sun.xy * reach, base + reach * climb, reach));
+    if (best > 0.99) break;
   }
   return best * (1.0 - smoothstep(90.0, 170.0, near));
 }
