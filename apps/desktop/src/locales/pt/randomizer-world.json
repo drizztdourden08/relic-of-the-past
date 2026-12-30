@@ -881,7 +881,7 @@
   "block.traps.take": "Quanto se perde",
   "block.traps.take.help": "A parte dos corações, rupias, magia, bombas ou flechas que você tem nesse momento.",
   "block.traps.look": "Que aparência tem uma armadilha",
-  "block.traps.look.help": "Na prateleira, no chão e sobre a sua cabeça. O texto sempre diz a verdade.",
+  "block.traps.look.help": "Na prateleira e no chão. Quando você pega, Link se assusta e mostra o que ela é de verdade.",
   "block.traps.look.itself": "Como uma armadilha: uma caveira",
   "block.traps.look.good": "Como um bom item",
   "block.traps.look.mixed": "Um pouco de cada",
