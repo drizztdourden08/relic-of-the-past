@@ -3,7 +3,7 @@ import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { LeafLand } from '../leaf-land';
 
-type LandClass = 'none' | 'crown' | 'shrub' | 'bush' | 'hedge' | 'grass' | 'thing';
+type LandClass = 'none' | 'crown' | 'shrub' | 'bush' | 'hedge' | 'grass' | 'standing';
 
 interface SeasonLand {
   area: number;
