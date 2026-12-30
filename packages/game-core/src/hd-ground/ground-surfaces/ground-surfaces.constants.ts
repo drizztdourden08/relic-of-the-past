@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 import type { GrowthInks, SurfaceLook } from './ground-surfaces.type';
+import surfaceTiles from './surface-tiles.json';
 
 const ROLE = { none: 0, face: 1, joint: 2, slab: 3, plank: 4, gap: 5, sand: 6, small: 7, smallJoint: 8, waterline: 9 } as const;
 const SURFACE = {
@@ -21,6 +22,7 @@ const SURFACE_LOOKS: ReadonlyMap<number, SurfaceLook> = new Map([
 const GROWTH_INKS: ReadonlyMap<number, GrowthInks> = new Map([
   [SURFACE.thicket, { ink: 0x4e, dark: 0x4d, color: 0x21e8 }], [SURFACE.paleThicket, { ink: 0x7c, dark: 0x7b, color: 0x3af5 }],
 ]);
+const KNOWN_TILES: ReadonlyMap<string, number> = new Map(Object.entries(surfaceTiles));
 const SAND_INK = { flat: 0x6c, crest: 0x6e } as const;
 const DRY_INK = { dark: 0x34, edge: 0x35, grass: 0x36, soil: 0x37 } as const;
 const LEAST_DRY_TILES = 4;
@@ -40,6 +42,6 @@ const PIXELS_PER_STONE_STEP = 90000;
 const STONE_PIXEL_WEIGHT = 4;
 
 export {
-  BANK_INKS, CALM_STONE, DRY_INK, FNV, GRASSY_SURFACES, GROWTH_INKS, LAND, LEAST_DRY_TILES, PIXELS_PER_LAND_STEP, PIXELS_PER_MARK_STEP, PIXELS_PER_STONE_STEP, ROLE,
+  BANK_INKS, CALM_STONE, DRY_INK, FNV, GRASSY_SURFACES, GROWTH_INKS, KNOWN_TILES, LAND, LEAST_DRY_TILES, PIXELS_PER_LAND_STEP, PIXELS_PER_MARK_STEP, PIXELS_PER_STONE_STEP, ROLE,
   SAND_INK, STONE_PIXEL_WEIGHT, SURFACE, SURFACE_BYTES, SURFACE_LOOKS, TILE_TURNS, UNKNOWN_LAND, WATERLINE_INK, WHOLE_STONE_PX,
 };

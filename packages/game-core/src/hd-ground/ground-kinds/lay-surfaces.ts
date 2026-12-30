@@ -7,7 +7,10 @@ import type { KindsDraft, KindsStep } from './ground-kinds.type';
 
 const inkLands = ({ palette, facts }: KindsDraft): Uint8Array => {
   const greens = new Set([palette[INK.grass], palette[INK.edge]]);
-  return Uint8Array.from(facts.isDry, (isDry, ink) => (isDry ? LAND.dry : greens.has(palette[ink]) ? LAND.green : UNKNOWN_LAND));
+  return Uint8Array.from(facts.isDry, (isDry, ink) => {
+    if (isDry) return LAND.dry;
+    return greens.has(palette[ink]) ? LAND.green : UNKNOWN_LAND;
+  });
 };
 
 const landReader = (draft: KindsDraft): ((at: number) => number) => {

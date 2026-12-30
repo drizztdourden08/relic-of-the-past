@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
 import { TONES_ACROSS } from '../ground-bake';
-import { INK } from '../ground-kinds';
 import { DRY_INK } from '../ground-surfaces';
 import type { SurfaceMap } from '../ground-surfaces';
 import { PAIRS_PER_ROW, TONES_PER_LAND, TONES_PER_PAIR } from './ground-renderer.constants';

@@ -84,6 +84,15 @@ interface SurfaceWanted extends Looks, Pick<LookRules, 'pairs' | 'parts'> {
   known: SurfaceMap | undefined;
 }
 
+interface TilePictures {
+  count: (...inks: number[]) => number;
+  hasBlades: boolean;
+  isTall: boolean;
+  isSoil: boolean;
+  isBush: boolean;
+  isRim: boolean;
+}
+
 type KindsStep = () => boolean;
 
-export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileLook, TileSort };
+export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileLook, TilePictures, TileSort };

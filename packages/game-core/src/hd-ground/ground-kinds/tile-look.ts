@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { DRY_INK, GROWTH_INKS, SURFACE, surfaceKind, surfaceMarks, surfaceOf } from '../ground-surfaces';
 import { EDGES, EDGES_DRY, INK, KIND, ROW_COLORS, SOILS, SOILS_DRY, WATER_ROW } from './ground-kinds.constants';
-import type { LookRules, PaletteFacts, TileLook, TileSort } from './ground-kinds.type';
+import type { LookRules, PaletteFacts, TileLook, TilePictures, TileSort } from './ground-kinds.type';
 import { pebbleKinds } from './pebble-kinds';
 
 const soilKind = (ink: number, sort: TileSort): number | null => {
@@ -17,19 +17,29 @@ const inkKind = (ink: number, sort: TileSort, { hasDry, isGrass, isShade }: Pale
   return soilKind(ink, sort) ?? (sort === 'bush' ? KIND.bush : KIND.solid);
 };
 
+const picturesOf = (entries: Uint8Array, hasDry: boolean, grass: number): TilePictures => {
+  const all = entries.length, count = (...inks: number[]): number => entries.reduce((sum, ink) => sum + (inks.includes(ink) ? 1 : 0), 0);
+  const hasBlades = count(INK.bladeLight) > 0, soil = count(...(hasDry ? SOILS_DRY : SOILS)), edge = count(...(hasDry ? EDGES_DRY : EDGES));
+  return {
+    count, hasBlades, isTall: hasBlades && count(INK.blade, INK.bladeGap, INK.bladeLight) === all, isSoil: soil > 0 && soil + edge + grass === all,
+    isBush: count(INK.line) > 0 && count(INK.blade) > 0 && count(INK.line, INK.blade, INK.bladeGap) === all, isRim: edge > 0 && soil > 0,
+  };
+};
+
+const sortOf = ({ isSoil, isBush }: TilePictures): TileSort => {
+  if (isSoil) return 'soil';
+  return isBush ? 'bush' : 'plain';
+};
+
 const tallKind = (ink: number): number => (ink === INK.bladeGap ? KIND.grass : KIND.tall);
 
 const tileLook = (entries: Uint8Array, { facts, palette, pairs, parts }: LookRules): TileLook => {
-  const all = entries.length, count = (...inks: number[]): number => entries.reduce((sum, ink) => sum + (inks.includes(ink) ? 1 : 0), 0);
-  const grass = entries.reduce((sum, ink) => sum + (facts.isGrass[ink] ?? 0), 0);
-  const hasBlades = count(INK.bladeLight) > 0, soil = count(...(facts.hasDry ? SOILS_DRY : SOILS)), edge = count(...(facts.hasDry ? EDGES_DRY : EDGES));
-  const isTall = hasBlades && count(INK.blade, INK.bladeGap, INK.bladeLight) === all, isSoil = soil > 0 && soil + edge + grass === all;
-  const isBush = count(INK.line) > 0 && count(INK.blade) > 0 && count(INK.line, INK.blade, INK.bladeGap) === all;
-  const other: TileSort = isBush ? 'bush' : 'plain', sort: TileSort = isSoil ? 'soil' : other;
+  const grass = entries.reduce((sum, ink) => sum + (facts.isGrass[ink] ?? 0), 0), isMeadow = grass === entries.length;
+  const pictures = picturesOf(entries, facts.hasDry, grass), sort = sortOf(pictures), { count, hasBlades, isTall, isSoil, isRim } = pictures;
   const surface = surfaceOf(entries, palette, parts), isWild = surface === SURFACE.forestFloor || GROWTH_INKS.has(surface);
   return {
-    surface, marks: surfaceMarks(entries, surface, pairs), entries, isSoil, isMeadow: grass === all, asPebble: pebbleKinds(entries, count),
-    isOpen: isWild || grass === all || hasBlades || (edge > 0 && soil > 0),
+    surface, marks: surfaceMarks(entries, surface, pairs), entries, isSoil, isMeadow, asPebble: pebbleKinds(entries, count),
+    isOpen: isWild || isMeadow || hasBlades || isRim,
     kinds: entries.map((ink) => surfaceKind(surface, ink, isTall ? tallKind(ink) : inkKind(ink, sort, facts))),
   };
 };
