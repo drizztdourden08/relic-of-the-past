@@ -19,8 +19,8 @@ uniform float u_zoom;
 uniform float u_time;
 uniform float u_strength;
 uniform float u_burns;
+uniform vec3 u_away;
 uniform vec4 u_cone;
-const vec3 AWAY = vec3(0.94, 0.95, 0.99);
 const vec3 CONE_TINT = vec3(1.0, 0.87, 0.66);
 const float GAIN = 0.85;
 const float SPILL = 0.14;
@@ -43,7 +43,7 @@ vec3 lampsAt(vec2 area, vec3 more) {
 
 vec3 burning(vec3 art, vec3 lamps) {
   float grey = dot(art, vec3(0.3, 0.55, 0.15));
-  vec3 lit = art * (AWAY + lamps * GAIN) + grey * lamps * SPILL;
+  vec3 lit = art * (u_away + lamps * GAIN) + grey * lamps * SPILL;
   vec3 more = max(lit - art, 0.0) * (1.0 - 0.72 * topOf(art));
   return min(art + more + min(lit - art, 0.0), 1.0);
 }

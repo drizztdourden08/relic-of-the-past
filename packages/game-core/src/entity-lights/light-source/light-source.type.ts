@@ -33,4 +33,9 @@ interface SourceFrame {
   time: number;
 }
 
-export type { Body, Burning, SourceFrame };
+interface FlashGuard {
+  limit: (kind: LightKind | undefined, key: string, time: number, isCalm: boolean) => number;
+  forget: (key: string) => void;
+}
+
+export type { Body, Burning, FlashGuard, SourceFrame };

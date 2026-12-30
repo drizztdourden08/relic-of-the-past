@@ -35,6 +35,7 @@ interface RoomCone {
 
 interface RoomLook {
   burns: boolean;
+  hasFlames: boolean;
   cone: RoomCone | null;
 }
 

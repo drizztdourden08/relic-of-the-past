@@ -1,11 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { LightKind } from '../../shadow-casting-types';
 import { CALM_SHARE, CROWDED_SHARE, FLASH_GAP_MS, LARGE_FLASH } from './light-source.constants';
-
-interface FlashGuard {
-  limit: (kind: LightKind | undefined, key: string, time: number, isCalm: boolean) => number;
-  forget: (key: string) => void;
-}
+import type { FlashGuard } from './light-source.type';
 
 const createFlashGuard = (): FlashGuard => {
   const limits = new Map<string, number>();

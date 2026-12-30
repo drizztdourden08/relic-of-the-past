@@ -57,9 +57,9 @@ void main() {
     bool isOwn = uint(look.x + 0.5) == mask.g && mask.r == 6u;
     float soft = pow(1.0 - away, 2.0), power = spot.w * effectOf(int(look.y + 0.5), way, look.z);
     float core = isOwn ? bright(art, tone.rgb) * (1.0 - smoothstep(0.55, 1.0, away)) : 0.0;
-    sum += tone.rgb * power * (soft * (isOwn ? 0.34 : 0.2 * seen) + core * 0.55);
+    sum += tone.rgb * power * (soft * (isOwn ? 0.52 : 0.34 * seen) + core * 0.45);
   }
-  vec3 room = 1.0 - 0.7 * art;
+  vec3 room = 1.0 - 0.55 * art;
   o_color = vec4(min(sum * room, vec3(0.75)) * u_strength, 0.0);
 }
 `;

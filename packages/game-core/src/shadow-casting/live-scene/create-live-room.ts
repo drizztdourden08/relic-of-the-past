@@ -54,7 +54,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     const corner = { left: view.left - home[0], top: view.top - home[1] };
     renderer.render({
       picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
-      mask: core.mask, mood: null, room: { burns, cone }, ...mixed, ...frameState(core), time, strength: now.strength,
+      mask: core.mask, mood: null, room: { burns, hasFlames, cone }, ...mixed, ...frameState(core), time, strength: now.strength,
       places: [{ ...corner, home, casts: standingCasts(core.casts, corner, scene) }],
     });
     return true;

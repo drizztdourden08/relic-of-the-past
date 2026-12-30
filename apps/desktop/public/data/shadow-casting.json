@@ -9236,8 +9236,8 @@
       "id": "gem-green",
       "name": "Green gem",
       "color": "#3dff6e",
-      "strength": 0.6,
-      "reach": 88,
+      "strength": 1,
+      "reach": 104,
       "height": 20,
       "flicker": {
         "amount": 0.06,
@@ -23154,8 +23154,8 @@
         "glow": {
           "effect": "gem",
           "color": "#4dff7a",
-          "strength": 1,
-          "spread": 11
+          "strength": 1.7,
+          "spread": 13
         }
       },
       {
