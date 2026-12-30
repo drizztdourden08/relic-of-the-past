@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "story_events.h"
+#include "session_marks.h"
 
 // ─── Overworld Special-Area Query ───
 
@@ -21,7 +22,7 @@ static bool IsKnownSpecialAreaRoomIndex(uint16 idx) {
 // flip. Latching on any positive signal and holding it for as long as main_module_index
 // stays MODULE_OVERWORLD_SPECIAL_AREA closes that gap instead of the widescreen view (and the
 // HUD/cheat gates) flashing back to collapsed for those few frames every single crossing.
-static bool s_stickySpecialArea = false;
+static SESSION_MARK bool s_stickySpecialArea = false;
 
 // The parameterized version a caller uses once it has already resolved a menu-overlay
 // remap (main_module_index==14, the real module sitting in saved_module_for_menu),

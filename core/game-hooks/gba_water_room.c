@@ -10,6 +10,7 @@
  * current means the vanilla sideways rapids must not also run.
  */
 #include "gba_alttp_internal.h"
+#include "session_marks.h"
 
 #include <string.h>
 
@@ -18,7 +19,7 @@
 
 enum { kAttrBytes = 0x1000 };
 
-static bool g_water_room;
+static SESSION_MARK bool g_water_room;
 
 void GbaAlttp_ResetWaterRoom(void) {
   g_water_room = false;

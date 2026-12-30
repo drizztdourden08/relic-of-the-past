@@ -32,7 +32,8 @@ uint8 OpenWorld_WantedByte(void);
 // doorway of its kind (open_world_doors.c). Call site: dungeon.c, RoomData_DrawObject_Door.
 uint8 GameHook_OpenDoorType(uint8 door_type);
 
-// Right after the game shut the dam: opens it again (open_world_doors.c). Call sites: overworld.c,
+// Right after the game shut the dam: opens it again, for the switch above and in a seed whose lever was
+// pulled (open_world_doors.c). Call sites: overworld.c,
 // Module09_LoadAuxGFX, and messaging.c, FluteMenu_LoadSelectedScreen.
 void GameHook_KeepDamOpen(void);
 
