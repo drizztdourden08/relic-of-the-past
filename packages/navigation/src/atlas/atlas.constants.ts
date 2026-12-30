@@ -18,7 +18,7 @@ const DOOR_STEP_DEPTH = 4;
 
 const STEPS = [[-1, 0], [1, 0], [0, -1], [0, 1]] as const;
 
-const BODY = [[0, 0], [0, 1], [-1, 0], [-1, 1]] as const;
+const BODY = [[0, 0], [0, 1], [1, 0], [1, 1]] as const;
 
 export {
   BODY, BORDER_COST, BORDER_REACH, CELL_MARK, CELL_PX, DOOR_STEP_DEPTH, JUMP_COST, LANDINGS, LIGHT_WORLD_AREAS, NO_PALACE, STEPS, STEP_COST, SWIM_COST,

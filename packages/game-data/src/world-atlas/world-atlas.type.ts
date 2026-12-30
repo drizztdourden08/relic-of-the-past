@@ -27,6 +27,7 @@ interface AtlasWay {
   needs?: readonly string[];
   entrance?: number;
   asLink?: boolean;
+  layouts?: readonly string[];
 }
 
 interface AtlasPlaceRecord {
@@ -42,6 +43,9 @@ interface AtlasPlaceRecord {
   things?: readonly AtlasThing[];
   asks?: readonly AtlasAsk[];
   borders?: readonly AtlasBorder[];
+  layout?: string;
+  shuts?: readonly AtlasCell[];
+  opens?: readonly AtlasCell[];
   ways: readonly AtlasWay[];
 }
 

@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { AtlasGraph } from '../atlas';
+import { coveredCells } from './covered-cells';
 import { needCost } from './need-cost';
 import { needMet } from './need-met';
 import type { OpenTable } from './open-table.type';
@@ -16,6 +17,8 @@ const openTable = ({ needs, places }: AtlasGraph, has: Possessions): OpenTable =
     rabbitPrice: priced((need) => rabbitMeets(need, has)),
     swims: has.items.has(ITEM.flippers),
     sees: has.sees,
+    layout: has.layout ?? null,
+    covered: coveredCells(has.layout ?? null),
     isRabbitIn: (place) => rabbit && (places[place]?.isDarkWorld === true || places[place]?.indoors === true),
   };
 };

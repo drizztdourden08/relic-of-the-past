@@ -3,8 +3,10 @@ import { valueAt } from '../atlas';
 import { edgePrice } from './edge-price';
 import { flying } from './flying';
 import { isLinkAfter } from './is-link-after';
+import { roomAfter } from './room-after';
 import { BY_MIRROR, ITEM, MIRROR_COST } from './route.constants';
 import type { SearchMove, SearchRun } from './search-run.type';
+import { spotOf } from './spot-of';
 
 const walking = ({ graph, open, reach }: SearchRun): SearchMove => (step) => {
   const { node, spot, spent } = step;
@@ -14,7 +16,8 @@ const walking = ({ graph, open, reach }: SearchRun): SearchMove => (step) => {
     if (price < 0) continue;
     const to = valueAt(graph.to, edge);
     const passage = valueAt(graph.passage, edge);
-    reach(isLinkAfter(graph, step, to, passage) ? to + graph.count : to, spent + price, spot, passage);
+    const after = { node: to, asLink: isLinkAfter(graph, step, to, passage), room: roomAfter(graph, step, to, passage) };
+    reach(spotOf(graph.count, after), spent + price, spot, passage);
   }
 };
 

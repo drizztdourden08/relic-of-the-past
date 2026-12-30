@@ -8,6 +8,9 @@ interface AtlasPlace extends Pick<AtlasPlaceRecord, 'origin' | 'span'> {
   palace: number | null;
   isDarkRoom: boolean;
   isDarkWorld: boolean;
+  layout: string | null;
+  shuts: ReadonlySet<AtlasCell>;
+  opens: ReadonlySet<AtlasCell>;
   nodes: Int32Array;
 }
 

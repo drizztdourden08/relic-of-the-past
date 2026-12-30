@@ -24,7 +24,11 @@ enum { kSaveBlock = 0xf000,
        kGroundTiles = 0x2000,
        kFlipX = 0x4000,
        kFlipY = 0x8000,
-       kOverHim = 0x2000 };
+       kOverHim = 0x2000,
+       kRoomObjects = 16,
+       kFirstOtherObject = 0x10,
+       kPushedBlock = 0xffff,
+       kTilePosition = 0x3fff };
 
 static bool g_path_view_on;
 static uint8 *g_cover;
@@ -78,6 +82,31 @@ int WasmPathBird(void) {
   bird[1] = OpenWorld_BirdPlacesFrom(true);
   bird[2] = Flight_HearsRabbit();
   return (int)(uintptr_t)bird;
+}
+
+static bool IsPushBlock(int object) {
+  uint16 state = dung_replacement_tile_state[object];
+  return dung_object_tilemap_pos[object] && (state < kFirstOtherObject || state == kPushedBlock);
+}
+
+static bool HolesTurned(void) {
+  static const uint8 kTurned[] = {2, 4, 7, 9, 11, 13, 15, 17};
+  for (size_t i = 0; i < sizeof(kTurned); i++)
+    if (dung_overlay_to_load == kTurned[i]) return true;
+  return false;
+}
+
+// What he changed in the room he stands in since he entered it: 1 when a star tile turned the holes,
+// how many push blocks there are, then the tile each of them lies on.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathLayout(void) {
+  static uint16 layout[2 + kRoomObjects];
+  if (!g_path_view_on || !player_is_indoors) return 0;
+  layout[0] = HolesTurned();
+  layout[1] = 0;
+  for (int i = 0; i < kRoomObjects; i++)
+    if (IsPushBlock(i)) layout[2 + layout[1]++] = (dung_object_tilemap_pos[i] & kTilePosition) >> 1;
+  return (int)(uintptr_t)layout;
 }
 
 static uint8 *RowOf(int tile_row, int tile_col, int y, int width) {
