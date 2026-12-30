@@ -2,7 +2,7 @@
 const LOGIC_TRICKS = [
   'hover', 'bomb-jump',
   'desert-clip', 'ow-boots-clip', 'spectacle-clip', 'floating-clip', 'bumper-clip', 'turtle-clip', 'dmd',
-  'hera-clips', 'bunny-revival', 'fairy-water',
+  'hera-clips', 'bunny-revival', 'ow-superbunny', 'fairy-water',
 ] as const;
 
 export { LOGIC_TRICKS };

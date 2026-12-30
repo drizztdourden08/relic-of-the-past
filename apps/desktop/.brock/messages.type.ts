@@ -9056,6 +9056,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.tricks.palaces.help': Record<never, never>;
     'randomizer-world:block.tricks.japanese': Record<never, never>;
     'randomizer-world:block.tricks.japanese.help': Record<never, never>;
+    'randomizer-world:block.tricks.bunny': Record<never, never>;
+    'randomizer-world:block.tricks.bunny.help': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

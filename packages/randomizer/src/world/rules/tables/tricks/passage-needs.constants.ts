@@ -31,6 +31,7 @@ const PASSAGE_NEEDS: Readonly<Record<string, Rule>> = {
   'Isolated Ledge Clip': BOOTS_AND_EVERY_KEY,
   'Dark Death Mountain Descent (West)': BOOTS_AS_LINK,
   'Dark Death Mountain Descent (East)': BOOTS_AS_LINK,
+  'Super Bunny Swim to Lake Hylia Island': allOf(hasItem(ITEM.magicMirror), hasItem(ITEM.flippers)),
   'Misery Mire Wall Clip to Tower of Hera': allOf(BOOTS_AS_LINK, bombs()),
 };
 

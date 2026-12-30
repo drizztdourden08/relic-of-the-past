@@ -616,7 +616,9 @@
   "block.tricks.preview.safe": "Original sécurisé est impossible avec des astuces, il est donc désactivé pour cette graine.",
   "block.tricks.problem.none": "Cochez au moins une astuce ou désactivez le groupe.",
   "block.tricks.palaces": "Dans les palais",
-  "block.tricks.palaces.help": "Traverser un mur vers un autre palais, ou se relever en Link dans le Monde des Ténèbres sans la Perle de Lune.",
+  "block.tricks.palaces.help": "Traverser un mur vers un autre palais.",
   "block.tricks.japanese": "Version japonaise seulement",
-  "block.tricks.japanese.help": "Ce que seule la première version japonaise permettait. La graine active ce comportement."
+  "block.tricks.japanese.help": "Ce que seule la première version japonaise permettait. La graine active ce comportement.",
+  "block.tricks.bunny": "En lapin",
+  "block.tricks.bunny.help": "Agir comme Link dans le Monde des Ténèbres sans la Perle de Lune."
 }

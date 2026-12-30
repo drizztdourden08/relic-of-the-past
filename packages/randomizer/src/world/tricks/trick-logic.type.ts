@@ -4,7 +4,7 @@ import type { LOGIC_TRICKS } from './logic-tricks.constants';
 
 type LogicTrickId = (typeof LOGIC_TRICKS)[number];
 
-type TrickGroupId = 'small' | 'overworld' | 'palaces' | 'japanese';
+type TrickGroupId = 'small' | 'overworld' | 'palaces' | 'bunny' | 'japanese';
 
 interface TrickLogicGroup {
   id: TrickGroupId;

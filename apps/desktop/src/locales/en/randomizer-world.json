@@ -616,7 +616,9 @@
   "block.tricks.preview.safe": "Vanilla Safe is not possible with tricks, so it is off for this seed.",
   "block.tricks.problem.none": "Tick at least one trick, or turn the group off.",
   "block.tricks.palaces": "In the palaces",
-  "block.tricks.palaces.help": "Come through a wall into another palace, or stand up as Link in the Dark World without the Moon Pearl.",
+  "block.tricks.palaces.help": "Come through a wall into another palace.",
   "block.tricks.japanese": "Japanese version only",
-  "block.tricks.japanese.help": "What only the first Japanese version allowed. The seed turns that behaviour on."
+  "block.tricks.japanese.help": "What only the first Japanese version allowed. The seed turns that behaviour on.",
+  "block.tricks.bunny": "As a bunny",
+  "block.tricks.bunny.help": "Be Link in the Dark World without the Moon Pearl."
 }

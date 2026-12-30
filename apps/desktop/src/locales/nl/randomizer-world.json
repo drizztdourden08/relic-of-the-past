@@ -616,7 +616,9 @@
   "block.tricks.preview.safe": "Origineel veilig kan niet samen met trucs en staat dus uit bij deze seed.",
   "block.tricks.problem.none": "Vink minstens één truc aan of zet de groep uit.",
   "block.tricks.palaces": "In de paleizen",
-  "block.tricks.palaces.help": "Door een muur naar een ander paleis, of in de Duistere Wereld opstaan als Link zonder de Maanparel.",
+  "block.tricks.palaces.help": "Door een muur naar een ander paleis.",
   "block.tricks.japanese": "Alleen Japanse versie",
-  "block.tricks.japanese.help": "Wat alleen de eerste Japanse versie toeliet. De seed zet dat gedrag aan."
+  "block.tricks.japanese.help": "Wat alleen de eerste Japanse versie toeliet. De seed zet dat gedrag aan.",
+  "block.tricks.bunny": "Als konijn",
+  "block.tricks.bunny.help": "In de Duistere Wereld doen wat Link kan, zonder de Maanparel."
 }
