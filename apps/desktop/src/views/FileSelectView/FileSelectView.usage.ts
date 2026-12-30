@@ -12,7 +12,7 @@ const usage = {
 
 const Overlay = () => <FileSelectView />;
 `,
-  propsHash: 'e3b0c44298fc1c14',
+  propsHash: '',
 } satisfies ComponentUsage;
 
 export { usage };

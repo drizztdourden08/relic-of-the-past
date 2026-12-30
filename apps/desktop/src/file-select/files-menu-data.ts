@@ -2,7 +2,8 @@
 import { NO_FILES_PAGE, NO_MAP_PAGE } from '@rotp/hud';
 import type { HudMenuData, Size } from '@rotp/hud';
 import { START_PLACES } from './file-select.constants';
-import { chosenFile, fileEntries } from './file-entries';
+import { chosenFile } from './chosen-file';
+import { fileEntries } from './file-entries';
 import { nameEntries } from './name-entries';
 import type { FilesView } from './file-select.type';
 

@@ -5,10 +5,7 @@ import type { FilesPageId } from './file-select.type';
 import { filesMenuData } from './files-menu-data';
 import { KEEP_CURSOR, NO_FILE, SAMPLE_FRAME, SAMPLE_HEARTS, SAMPLE_NAMES, SAMPLE_PICTURES } from './sample-files.constants';
 import { sampleNameGrid } from './sample-name-grid';
-
-const PAGES: ReadonlySet<string> = new Set<FilesPageId>([
-  'files', 'copy-from', 'copy-to', 'copy-question', 'erase-from', 'erase-question', 'name', 'start-from',
-]);
+import { PAGES } from './sample-files-data.constants';
 
 const isPage = (id: string | undefined): id is FilesPageId => id !== undefined && PAGES.has(id);
 

@@ -12,10 +12,7 @@ import { stripeBytes } from './stripe-bytes';
 import { stripesOf } from './stripes-of';
 import { titleStripes } from './title-stripes';
 import { withSetTiles } from './with-set-tiles';
-
-const COPY_ROW = 21;
-const ERASE_ROW = 25;
-const SOURCE = { title: 3, copy: 22, erase: 24 } as const;
+import { COPY_ROW, ERASE_ROW, SOURCE } from './compile-japanese-layout.constants';
 
 const compileJapaneseLayout = (source: JapaneseLayoutSource, screens: ScreenPayload | undefined): ScreenTable[] => {
   if (!screens || screens.nameGrid.length === 0) return [];

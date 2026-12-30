@@ -3,8 +3,7 @@ import { SELECT_FILE_TABLES } from '../screens/screens.constants';
 import type { SelectFileTable } from '../screens/screen-payload.type';
 import { JA_GFX_LAYOUT_MAP_BASE, JA_GFX_LAYOUT_STRIPES_BASE } from './japanese-graphics.constants';
 import type { JapaneseGraphicEntry, JapaneseLayoutSource } from './japanese-graphics.type';
-
-const MAPS = ['name', 'select', 'copy', 'erase'] as const;
+import { MAPS } from './japanese-layout-of-pack.constants';
 
 const japaneseLayoutOfPack = (entries: readonly JapaneseGraphicEntry[]): JapaneseLayoutSource | null => {
   const bytesOf = (id: number): Uint8Array | undefined => entries.find((entry) => entry.id === id)?.bytes;

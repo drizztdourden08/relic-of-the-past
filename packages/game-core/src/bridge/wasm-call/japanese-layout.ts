@@ -3,9 +3,7 @@ import type { ScreenTable } from '@rotp/asset-extraction';
 import { cTableIdOf } from '../../language-screens/c-table-id';
 import type { EmscriptenModule, JapaneseLayoutBanks } from '../../types';
 import { pushBytes } from './push-bytes';
-
-const SET_BANK = 0;
-const ENGLISH_BANK = 1;
+import { ENGLISH_BANK, SET_BANK } from './japanese-layout.constants';
 
 const pushBank = (mod: EmscriptenModule, tables: readonly ScreenTable[], bank: number): number[] => tables
   .filter(({ id, bytes }) => {

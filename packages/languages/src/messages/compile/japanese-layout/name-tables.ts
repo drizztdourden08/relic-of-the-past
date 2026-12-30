@@ -10,9 +10,7 @@ import {
   FIRST_TILE_COLUMN, FIRST_TILE_ROW, GRID_COLUMNS, IN_FRONT, JA_CELLS, JA_CONTROL_COLUMNS, JA_CONTROL_ROW, JA_ROWS, TITLE_MIDDLE, TITLE_ROOM, TITLE_ROW,
 } from './name-grid.constants';
 import { stripesOf } from './stripes-of';
-
-const TITLE_KANJI: ReadonlySet<number> = new Set([0x1043, 0x1063]);
-const SOURCE_TITLE_ROW = 5;
+import { SOURCE_TITLE_ROW, TITLE_KANJI } from './name-tables.constants';
 
 const cellLabel = ({ top, bottom }: Label, row: number, column: number): Stripe[] => {
   const x = FIRST_TILE_COLUMN + column * 2;

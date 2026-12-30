@@ -2,20 +2,14 @@
 import { nameOfWords } from '@rotp/game-core';
 import type { FileSelectFrame } from '@rotp/game-core';
 import type { HudMenuEntry } from '@rotp/hud';
+import { chosenFile } from './chosen-file';
 import type { FilesPageId, FilesView } from './file-select.type';
-
-const ASKING: ReadonlySet<FilesPageId> = new Set(['copy-question', 'erase-question']);
+import { ASKING } from './file-entries.constants';
 
 const lineOf = (page: FilesPageId, { source, lineFiles }: FileSelectFrame, k: number, isUsed: boolean): number => {
   if (page === 'files') return k;
   if (page === 'copy-from' || page === 'erase-from') return isUsed ? k : -1;
   return page === 'copy-to' && k !== source ? lineFiles.indexOf(k) : -1;
-};
-
-const chosenFile = (page: FilesPageId, { source, erased, named }: FileSelectFrame): number => {
-  if (page === 'copy-to' || page === 'copy-question') return source;
-  if (page === 'erase-question') return erased;
-  return page === 'name' ? named : -1;
 };
 
 const fileEntries = ({ page, frame, pictures, language }: FilesView): HudMenuEntry[] => {
@@ -41,4 +35,4 @@ const fileEntries = ({ page, frame, pictures, language }: FilesView): HudMenuEnt
   });
 };
 
-export { chosenFile, fileEntries };
+export { fileEntries };

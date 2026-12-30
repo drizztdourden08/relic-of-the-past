@@ -1,11 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { Stripe } from './japanese-layout.type';
-
-const HEADER_BYTES = 4;
-const VERTICAL = 0x80;
-const REPEATED = 0x40;
-const LENGTH_HIGH = 0x3f;
-const END = 0x80;
+import { END, HEADER_BYTES, LENGTH_HIGH, REPEATED, VERTICAL } from './stripes-of.constants';
 
 const stripesOf = (bytes: Uint8Array): Stripe[] => {
   const stripes: Stripe[] = [];

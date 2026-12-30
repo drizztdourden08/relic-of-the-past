@@ -1,8 +1,7 @@
 /* @layer shared-game @kind logic */
 import { BLANK_TILE, SCREEN_COLUMNS, SECOND_SCREEN, TEXT_MAP } from './japanese-layout.constants';
 import { stripesOf } from './stripes-of';
-
-const MAP_WORDS = SECOND_SCREEN * 2;
+import { MAP_WORDS } from './text-rows-of.constants';
 
 const textRowsOf = (bytes: Uint8Array): ((row: number, screen?: number) => number[]) => {
   const map = new Uint16Array(MAP_WORDS).fill(BLANK_TILE);

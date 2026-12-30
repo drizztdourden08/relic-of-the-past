@@ -10,12 +10,7 @@ import { openFrame } from './open-frame';
 import { stripesOf } from './stripes-of';
 import { titleStripes } from './title-stripes';
 import { withSetTiles } from './with-set-tiles';
-
-const ASK_ROW = 6;
-const OK_ROW = 22;
-const QUIT_ROW = 25;
-const SOURCE = { title: 3, from: 8, to: 10, ok: 22, quit: 24 } as const;
-const HEADER_STRIPES = 2;
+import { ASK_ROW, HEADER_STRIPES, OK_ROW, QUIT_ROW, SOURCE } from './copy-tables.constants';
 
 const framed = (label: Label, middle: number): Stripe[] => {
   const wide = Math.min(label.top.length, FRAME_ROOM);

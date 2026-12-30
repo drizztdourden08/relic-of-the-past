@@ -2,8 +2,7 @@
 import { BLANK_TILE, SCREEN_COLUMNS, TEXT_PALETTE } from './japanese-layout.constants';
 import type { Label, SetTiles, Stripe } from './japanese-layout.type';
 import { labelStripes } from './label-stripes';
-
-const ARROW_ROOM = 4;
+import { ARROW_ROOM } from './title-stripes.constants';
 
 const withArrows = ({ top, bottom }: Label, { back, forward }: SetTiles): Label => ({
   top: [back, BLANK_TILE, ...top, BLANK_TILE, forward],

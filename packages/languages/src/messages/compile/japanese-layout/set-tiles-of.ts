@@ -3,12 +3,10 @@ import type { ScreenPayload } from '@rotp/asset-extraction';
 import { gridCellsOf } from './grid-cells-of';
 import { BLANK_TILE, SCREEN_COLUMNS } from './japanese-layout.constants';
 import type { SetCell, SetTiles } from './japanese-layout.type';
-import { isBlank } from './label-at';
+import { isBlank } from './is-blank';
 import { stripesOf } from './stripes-of';
 import { textRowsOf } from './text-rows-of';
-
-const CONTROL_TILE_ROW = 22;
-const FIRST_COLUMN = 2;
+import { CONTROL_TILE_ROW, FIRST_COLUMN } from './set-tiles-of.constants';
 
 const setTilesOf = ({ menuTilemaps, selectFileStripes, nameGrid }: ScreenPayload): SetTiles => {
   const lines = stripesOf(selectFileStripes.nameStripes);

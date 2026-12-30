@@ -1,12 +1,9 @@
 /* @layer renderer-hud @kind logic */
 import { encodePlayerName } from '@rotp/game-core';
-import type { NameCell, NameCellKind, NameGrid } from '@rotp/game-core';
+import type { NameCell, NameGrid } from '@rotp/game-core';
 import { GRID_START } from './file-select.constants';
 import { SAMPLE_ROWS } from './sample-files.constants';
-
-const COLUMNS = 32;
-const LAST_ROW = SAMPLE_ROWS.length - 1;
-const CONTROLS: Readonly<Partial<Record<string, NameCellKind>>> = { '<': 'back', '>': 'forward', E: 'end' };
+import { COLUMNS, CONTROLS, LAST_ROW } from './sample-name-grid.constants';
 
 const cellAt = (row: number, column: number): NameCell => {
   const letter = SAMPLE_ROWS[row]?.[(column - GRID_START + COLUMNS) % COLUMNS] ?? ' ';

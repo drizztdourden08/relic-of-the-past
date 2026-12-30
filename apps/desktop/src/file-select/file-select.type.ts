@@ -1,8 +1,11 @@
 /* @layer renderer-hud @kind types */
+import type { FileSelectLook } from '@rotp/features';
 import type { FileSelectFrame, NameGrid } from '@rotp/game-core';
 import type { HudMenuEntry } from '@rotp/hud';
 
 type FilesPageId = 'files' | 'copy-from' | 'copy-to' | 'copy-question' | 'erase-from' | 'erase-question' | 'name' | 'start-from';
+
+type DrawnLook = Exclude<FileSelectLook, 'match' | 'original' | 'original-ja'>;
 
 interface FilePictures {
   files: readonly string[];
@@ -45,4 +48,4 @@ interface LetterPage {
   pages: number;
 }
 
-export type { FilePictures, FilesPageId, FilesView, LetterCell, LetterColumn, LetterPage, NameLists, PictureCut, TakenPictures };
+export type { DrawnLook, FilePictures, FilesPageId, FilesView, LetterCell, LetterColumn, LetterPage, NameLists, PictureCut, TakenPictures };
