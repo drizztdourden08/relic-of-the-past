@@ -202,6 +202,18 @@ interface ColumnProfile {
   heightAt: (row: number) => number;
 }
 
+interface TierEdge {
+  far: number;
+  normalX: number;
+  normalY: number;
+}
+
+interface SteppedPoint {
+  height: number;
+  normalX: number;
+  normalY: number;
+}
+
 interface SurfacePoint {
   x: number;
   y: number;
@@ -216,5 +228,5 @@ type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
 export type {
   BuiltFrom,
   AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
+  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
 };

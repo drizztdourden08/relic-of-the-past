@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 #include "gba_alttp.h"
 
 // ─── Indoor Room Collision Grid (room-addressable) ───
@@ -53,6 +54,7 @@ int WasmBuildRoomAttrGrid(int room_id) {
   // it. Enumerating those fields by hand is a losing game, so snapshot all of WRAM and
   // put it back. Every global here is a view into g_ram, so one memcpy covers the lot.
   memcpy(g_nav_room_ram_backup, g_ram, sizeof(g_ram));
+  SessionMarks_Keep();
 
   // Set target room
   dungeon_room_index = (uint16)room_id;
@@ -132,6 +134,7 @@ int WasmBuildRoomAttrGrid(int room_id) {
   memcpy(g_nav_room_grid, dung_bg2_attr_table, sizeof(g_nav_room_grid));
   memcpy(g_nav_room_tilemap, dung_bg2, sizeof(g_nav_room_tilemap));
   memcpy(g_ram, g_nav_room_ram_backup, sizeof(g_ram));
+  SessionMarks_PutBack();
 
   // Caller reads 64×64 from ptr, +0x1000 for the lower layer.
   return (int)g_nav_room_grid;

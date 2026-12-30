@@ -24,6 +24,7 @@
 #include "game_hooks_internal.h"
 #include "traps/seed_traps.h"
 #include "gba_alttp.h"
+#include "session_marks.h"
 
 #define BONUS_FAMILY_COUNT 4
 #define BONUS_PERCENT_MAX 100
@@ -47,11 +48,11 @@ static struct {
 
 // The ceiling captured before a climb (-1 = nothing captured), and the refill the pond
 // arithmetic would overwrite, put back so the bonus is the only goods handed over.
-static int g_before_max = -1;
+static SESSION_MARK int g_before_max = -1;
 static uint8 g_before_filler;
 
 // The receipt item a bonus is armed for (-1 = none) and its amount.
-static int g_pending_item = -1;
+static SESSION_MARK int g_pending_item = -1;
 static int g_pending_amount;
 
 static bool BonusGate(void) {

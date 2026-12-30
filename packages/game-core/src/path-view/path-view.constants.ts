@@ -7,7 +7,11 @@ const PATH_FIELD_EXPORTS = { field: 'WasmPathWalkField', grid: 'WasmPathWalkGrid
 
 const FORM_LINK = 2;
 
+const ROOM_CHESTS: readonly number[] = [0, 1, 2, 3, 4, 5];
+const TAG_BITS = 8;
+const TAG_MASK = 0xff;
+
 const LANDING_BITS: readonly number[] = Array.from({ length: 16 }, (_place, bit) => bit);
 const NO_BIRD: PathBird = { fromLight: [], fromDark: [], hearsRabbit: false };
 
-export { COVER_HEAD, FORM_LINK, LANDING_BITS, NO_BIRD, PATH_FIELD_EXPORTS, SAVE_BYTES };
+export { COVER_HEAD, FORM_LINK, LANDING_BITS, NO_BIRD, PATH_FIELD_EXPORTS, ROOM_CHESTS, SAVE_BYTES, TAG_BITS, TAG_MASK };

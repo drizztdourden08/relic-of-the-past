@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4AF, 0xF4E9-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4AF, 0xF4EA-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -222,6 +222,11 @@
 #define SRM_TRAP_SENT 0xF4E6
 #define SRM_TRAP_SENT_AT 0xF4E7
 
+// ─── 0xF4E9: companions.c, those who wait outside for the player ───
+// One bit per companion: the big bomb, the old man, the smith, the locksmith, the monkey, the locked
+// chest. Set when the player went in without one, cleared when that one is with him again. Zero outside a seed.
+#define SRM_COMPANIONS_WAIT 0xF4E9
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -296,8 +301,10 @@ _Static_assert(SRM_ONE_HIT_SECONDS >= SRM_FLIGHT_DARK_SEEN + 1,
                "the wait of the one hit overlaps the bytes of the flights");
 _Static_assert(SRM_TRAPS_WAITING >= SRM_ONE_HIT_SECONDS + 2 && SRM_TRAP_HELD >= SRM_TRAPS_WAITING + SRM_TRAPS_WAITING_COUNT && SRM_TRAP_SENT > SRM_TRAP_HELD && SRM_TRAP_SENT_AT > SRM_TRAP_SENT,
                "the waiting traps overlap the wait of the one hit or each other");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_TRAP_SENT_AT + 2,
-               "the Four Sword parts overlap the waiting traps");
+_Static_assert(SRM_COMPANIONS_WAIT >= SRM_TRAP_SENT_AT + 2,
+               "the waiting companions overlap the waiting traps");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_COMPANIONS_WAIT + 1,
+               "the Four Sword parts overlap the waiting companions");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,
