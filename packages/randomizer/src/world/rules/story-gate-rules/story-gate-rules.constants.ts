@@ -1,29 +1,25 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../item-ids';
 import { STORY_EVENT } from '../../events/story-events.constants';
+import { EASTERN_CLEARED } from '../../gate-events/gate-events.constants';
 import { compileRule } from '../rule-eval';
-import { FALSE, TRUE, has, option, optionSwitch, when } from '../rule-node-build';
-import { ALL_PENDANTS } from './story-gate-items.constants';
-import { ALL_LIGHT_WORLD_DUNGEONS, ICE_AND_MIRE, PEDESTAL_NODE } from './story-gate-nodes.constants';
+import { TRUE, has, option, optionSwitch, when } from '../rule-node-build';
+import { BARRIER_NODE } from './barrier-node.constants';
+import { CRYSTALS_AND_SMITHS, ICE_AND_MIRE, PEDESTAL_NODE } from './story-gate-nodes.constants';
 import { countGateNode } from './count-gate-node';
-import { pendantsNode } from './pendants-node';
 
 const pedestalRule = compileRule(PEDESTAL_NODE);
 
 const sahasrahlaRule = compileRule(when(
-  option('storyGates.sahasrahla', 'easternPalace'), has(ITEM.crystal1), has(ITEM.greenPendant),
+  option('storyGates.sahasrahla', 'easternPalace'), has(EASTERN_CLEARED), has(ITEM.greenPendant),
 ));
 
-const barrierRule = compileRule(optionSwitch('storyGates.barrier', [
-  ['pedestal', PEDESTAL_NODE],
-  ['pendants', pendantsNode(ALL_PENDANTS)],
-  ['lightWorldDungeons', ALL_LIGHT_WORLD_DUNGEONS],
-], FALSE));
+const barrierRule = compileRule(BARRIER_NODE);
 
 const bombShopRule = compileRule(optionSwitch('storyGates.bombShop', [
   ['iceAndMire', ICE_AND_MIRE],
   ['towerCount', countGateNode('tower')],
-], ICE_AND_MIRE));
+], CRYSTALS_AND_SMITHS));
 
 const towerRule = compileRule(countGateNode('tower'));
 

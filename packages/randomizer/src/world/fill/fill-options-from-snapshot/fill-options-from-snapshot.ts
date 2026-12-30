@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { entrancesOfSeed } from '../../entrances';
 import { medallionsOfSeed } from '../../medallions';
 import { minigameSettingsOf } from '../../minigames/settings';
 import { minigameWorldOf } from '../../minigames/world-part';
@@ -27,6 +28,7 @@ const fillOptionsFromSnapshot = (
     deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
     minigames: minigameWorldOf(seed, minigameSettingsOf(snapshot.values)),
     medallions: medallionsOfSeed(seed, snapshot.values),
+    entrances: entrancesOfSeed(seed, snapshot.values),
     startGear: startGearOfSeed(seed, snapshot.values, flags),
     sellers: sellerTermsOfSeed(seed, snapshot.values),
     universalKeys: universalKeysOfSeed(seed, snapshot.values),
