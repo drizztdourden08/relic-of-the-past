@@ -8,7 +8,7 @@ import { openHole } from './open-hole';
 import { ownerOf } from './owner-of';
 import { seedOf } from './seed-of';
 import { waySheet } from './way-sheet';
-import { DOOR_LAMP_SHARE, DOOR_MARGIN } from './windows.constants';
+import { DOOR_LAMP_SHARE, DOOR_LIGHT_FROM, DOOR_MARGIN } from './windows.constants';
 import type { LightSpot } from './windows.type';
 
 const doorSpots = (screenId: number, objects: readonly FoundObject[], area: AreaPixels): LightSpot[] => outdoorDoorsOf(screenId).flatMap((door): LightSpot[] => {
@@ -20,7 +20,7 @@ const doorSpots = (screenId: number, objects: readonly FoundObject[], area: Area
   return [{
     key, habit: kind.id === 'house' ? 'house' : 'steady', seed: seedOf(`${String(screenId)} ${key}`), ...at,
     core: doorBloom(doorSheet(kind, hole, size, at), hole, at.y), halo: waySheet(door, hole, size, at), hot: 0, hole, isDoor: true,
-    lamp: way ? null : { x, y: hole.bottom, top: hole.top, radius: kind.reach, strength: kind.strength * DOOR_LAMP_SHARE, color: kind.color },
+    lamp: way ? null : { x, y: hole.bottom, top: hole.bottom - DOOR_LIGHT_FROM, radius: kind.reach, strength: kind.strength * DOOR_LAMP_SHARE, color: kind.color },
   }];
 });
 

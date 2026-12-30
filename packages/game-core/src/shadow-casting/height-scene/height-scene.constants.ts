@@ -38,6 +38,7 @@ const SHORE_ENTRIES: ReadonlySet<number> = new Set([114, 115, 116, 118]);
 const ABYSS_ENTRIES: ReadonlySet<number> = new Set([49, 57]);
 const ABYSS_PX = 48;
 const WALL_INK: ReadonlySet<number> = new Set([33, 34, 49, 50, 65, 66]);
+const RUBBLE = { ink: new Set([122, 123, 124, 125]), hole: 121, below: 8, deep: 5 } as const;
 const WALL_INK_PX = 9;
 const CANOPY_GAP_PX = 14;
 const SKY_SHARE = 0.04;
@@ -54,6 +55,7 @@ const NEVER_ON_FACES = 0.0005;
 const TILE_WAYS: readonly (readonly [across: number, down: number])[] = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [1, -1], [-1, -1], [-1, 1]];
 
 const DOOR_LAMP = { before: 3, farthest: 9, lean: 0.35, height: 10 } as const;
+const WIDEST_NOTCH = 6;
 const NIBBLE = 4;
 const HEX = 16;
 
@@ -69,7 +71,7 @@ const FOOT_ROWS = 1;
 
 export {
   FEET_MARKS, FEET_SPREAD, FOOT_ROWS, FULLEST_ROUND, GROUNDED_RISE, LARGEST_FOOTED,
-  CANOPY_GAP_PX, DOOR_LAMP, NEVER_ON_FACES, RARE_GROUND, SKY_SHARE, WALL_INK, WALL_INK_PX,
+  CANOPY_GAP_PX, DOOR_LAMP, WIDEST_NOTCH, NEVER_ON_FACES, RARE_GROUND, SKY_SHARE, RUBBLE, WALL_INK, WALL_INK_PX,
   ABYSS_ENTRIES, ABYSS_PX, BROW_ENTRIES, BROW_PX, SHORE_ENTRIES, SHORE_CELLS, SOLID_ATTRIBUTES,
   CHANNEL_BITS, CHANNEL_MOST, CLIFF_LOOK, COMMON_GROUND, EASE_CELLS, FACE_NORMAL, FEWEST_GAPS, FOOT_SIDEWAYS, LEAF_SEAM_PX, LEAF_TINT, LOWEST_CLIFF, NO_CROWN, OUTLINE_SHARE,
   PANE_SHARE, PIXELS_A_STEP, PLAIN_TINT, TILE_WAYS, TINT_CHANNELS, VIVID_TINT, WIDEST_FACE,
