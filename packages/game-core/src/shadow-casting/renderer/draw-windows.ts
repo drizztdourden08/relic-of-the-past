@@ -6,7 +6,8 @@ import { paneShare } from './pane-share';
 import { patchSway } from './patch-sway';
 import { ON_BODY, WAY_POWER } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
-import type { LightFrame, LitPatch, ShownPlace, SunLight } from './renderer.type';
+import type { LightFrame, ShownPlace, SunLight } from './renderer.type';
+import type { LitPatch } from './window-light.type';
 import { windowPower } from './window-power';
 import { windowScissor } from './window-scissor';
 

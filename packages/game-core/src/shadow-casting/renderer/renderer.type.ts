@@ -1,9 +1,8 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowMood } from '../../shadow-casting-types';
-import type { FlameNow, Sway } from '../flame-sway';
+import type { FlameNow } from '../flame-sway';
 import type { GlPass, Layer } from '../gl-passes';
 import type { LampPicture, LightScene } from '../height-scene';
-import type { WindowPatch } from '../windows';
 import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow } from './frame-light.type';
 
 interface StandingCast {
@@ -209,19 +208,6 @@ interface PictureLight {
   flash: FrameFlash | null;
 }
 
-interface LitPatch {
-  part: ShownPlace;
-  patch: WindowPatch;
-  level: number;
-  sway: Sway;
-}
-
-interface WindowPower {
-  core: number;
-  halo: number;
-  glint: number;
-}
-
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
@@ -230,6 +216,6 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPatch, LitPlace, LiveLights, Passes, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver, WindowPower,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomDay, RoomLook,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

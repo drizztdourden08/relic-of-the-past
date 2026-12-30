@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { GLINT, WINDOW_POWER } from './renderer.constants';
-import type { LightFrame, WindowPower } from './renderer.type';
+import type { LightFrame } from './renderer.type';
+import type { WindowPower } from './window-light.type';
 
 const windowPower = ({ clock: { night }, weather, strength }: LightFrame): WindowPower => {
   const isWet = weather.isRaining || weather.isMisty;
