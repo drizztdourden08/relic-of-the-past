@@ -2,7 +2,7 @@
 import { wasmGetHeroPose } from '@rotp/game-core';
 import type { HeroPoseKind } from '@rotp/game-core';
 import type { HeroPicture } from './hero-picture.type';
-import { leftEdge } from './left-edge';
+import { pictureEdges } from './picture-edges';
 import { pieceSpots } from './piece-spots';
 
 const createHeroPictures = (): ((kind: HeroPoseKind, step: number) => HeroPicture | null) => {
@@ -13,7 +13,7 @@ const createHeroPictures = (): ((kind: HeroPoseKind, step: number) => HeroPictur
     if (ready) return ready;
     const pose = wasmGetHeroPose(kind, step);
     if (!pose) return null;
-    const picture = { side: pose.side, at: pose.at, colors: pose.colors, spots: pieceSpots(pose), left: leftEdge(pose) };
+    const picture = { side: pose.side, at: pose.at, colors: pose.colors, spots: pieceSpots(pose), ...pictureEdges(pose) };
     known.set(key, picture);
     return picture;
   };

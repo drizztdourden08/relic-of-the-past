@@ -22,24 +22,31 @@ enum {
   kEntries = 12,
   kHidden = 0xf0,
   kDown = 2,
-  kHeldFrames = 8,  // the sword is held out to the side, ready for the spin
-  kPlainSword = 1,  // drawn without the sparkle at the tip
+  kHeldFrames = 9,  // the stance the game stands in while the sword button is held for the spin
   kBowInHand = 16,
   kBowSteps = 3,
   kBodyRow = 7,
   kGearRow = 5,
   kRowColors = 16,
   kHandColor = 13,
-  kTrailColor = 10,  // of the gear row: the arc a swinging sword leaves behind
   kSheetBase = 0x8000,
   kLowSheet = 0x200,
   kLowSword = 0x180,
   kLowShield = 0xc0,
 };
 
-enum { kPose_Guard, kPose_Charge, kPose_Bow, kPose_Kinds };
+enum { kPose_Guard,
+       kPose_Charge,
+       kPose_Bow,
+       kPose_Kinds };
 
-enum { kPiece_None, kPiece_Head, kPiece_Mail, kPiece_Sword, kPiece_Shield, kPiece_Bow, kPiece_Hand };
+enum { kPiece_None,
+       kPiece_Head,
+       kPiece_Mail,
+       kPiece_Sword,
+       kPiece_Shield,
+       kPiece_Bow,
+       kPiece_Hand };
 
 static struct {
   uint8 colors[kSide * kSide * 4];
@@ -73,7 +80,6 @@ static void SetPose(int kind, int step) {
   if (kind == kPose_Charge) {
     button_mask_b_y = 0x80;
     button_b_frames = kHeldFrames;
-    link_sword_type = kPlainSword;
   } else if (kind == kPose_Bow) {
     link_item_in_hand = kBowInHand;
     player_handler_timer = (uint8)(step % kBowSteps);
@@ -131,11 +137,9 @@ static void PutTile(const OamEnt *oam, int chr, int left, int top) {
   for (int i = 0; i < 64; i++) {
     int x = oam->flags & 0x40 ? 7 - (i & 7) : i & 7, y = oam->flags & 0x80 ? 7 - (i >> 3) : i >> 3;
     int bit = 7 - x;
-    int color = (tile[y * 2] >> bit & 1) | (tile[y * 2 + 1] >> bit & 1) << 1 |
-                (tile[y * 2 + 16] >> bit & 1) << 2 | (tile[y * 2 + 17] >> bit & 1) << 3;
+    int color = (tile[y * 2] >> bit & 1) | (tile[y * 2 + 1] >> bit & 1) << 1 | (tile[y * 2 + 16] >> bit & 1) << 2 | (tile[y * 2 + 17] >> bit & 1) << 3;
     bool hand = row == kBodyRow && color == kHandColor;
-    bool trail = piece == kPiece_Sword && row == kGearRow && color == kTrailColor;
-    if (color && !trail) PutPixel(left + (i & 7), top + (i >> 3), colors[color], hand ? kPiece_Hand : piece);
+    if (color) PutPixel(left + (i & 7), top + (i >> 3), colors[color], hand ? kPiece_Hand : piece);
   }
 }
 

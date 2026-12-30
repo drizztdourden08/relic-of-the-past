@@ -21,10 +21,13 @@ const useSpotNow = ({ hero, piece }: HudLinkSpec, surface: DrawnSurface): HeroPo
   if (!picture || !spot) return null;
   const pixel = resolveValue(spec.zoom, dataScope) * placed.scale;
   const from = placed.rect.x + (POSE_ORIGIN.x - picture.at) * pixel;
+  const above = placed.rect.y + (POSE_ORIGIN.y - picture.at) * pixel;
   return {
     x: from + (spot.x + 0.5) * pixel,
+    y: above + (spot.y + 0.5) * pixel,
     left: from + picture.left * pixel,
-    y: placed.rect.y + (POSE_ORIGIN.y - picture.at + spot.y + 0.5) * pixel,
+    right: from + picture.right * pixel,
+    top: above + picture.top * pixel,
   };
 };
 
