@@ -38,7 +38,7 @@ const rasterSolid = (draft: SceneDraft, place: PartPlace): void => {
       for (let to = isWall ? y : Math.min(y, last + 1); to <= y; to += 1) {
         writeSurface(draft, place, { x: column.x, y: to, rise: height, footing, ...top });
       }
-      writePlan(draft, place, { x: column.x, y: footing }, height);
+      writePlan(draft, place, { x: column.x, y: footing, stands: Math.round(back + depth - 1) }, height);
       last = y;
     }
     front(last + 1, column.bottom, back + depth - 1);

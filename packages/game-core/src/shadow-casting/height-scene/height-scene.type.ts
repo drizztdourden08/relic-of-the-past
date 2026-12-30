@@ -127,6 +127,7 @@ interface SceneDraft {
   normalX: Float32Array;
   normalY: Float32Array;
   plan: Float32Array;
+  stands: Float32Array;
   hangFrom: Float32Array;
   hangTo: Float32Array;
   hangLeaves: Uint8Array;
