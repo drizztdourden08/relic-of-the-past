@@ -73,6 +73,7 @@ interface SceneLamp {
   color: string;
   isWindow?: boolean;
   isDoor?: boolean;
+  top?: number;
   hours?: WindowHours;
 }
 

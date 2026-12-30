@@ -20,7 +20,7 @@ const doorSpots = (screenId: number, objects: readonly FoundObject[], area: Area
   return [{
     key, habit: kind.id === 'house' ? 'house' : 'steady', seed: seedOf(`${String(screenId)} ${key}`), ...at,
     core: doorBloom(doorSheet(kind, hole, size, at), hole, at.y), halo: waySheet(door, hole, size, at), hot: 0, hole, isDoor: true,
-    lamp: way ? null : { x, y: hole.bottom, radius: kind.reach, strength: kind.strength * DOOR_LAMP_SHARE, color: kind.color },
+    lamp: way ? null : { x, y: hole.bottom, top: hole.top, radius: kind.reach, strength: kind.strength * DOOR_LAMP_SHARE, color: kind.color },
   }];
 });
 
