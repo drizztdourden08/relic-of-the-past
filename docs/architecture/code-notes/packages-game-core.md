@@ -906,13 +906,19 @@ token measures by its slot.
 
 ## packages/game-core/src/hd-ground/
 
-Grass, tall grass and dirt, drawn anew. `ground-kinds` tells on the processor what every pixel of an area is: grass, dirt, blade, edge, shade, a thing, a small detail. It reads colour numbers and whole tile pictures only, never a tile's attribute. What looks the same to the player is therefore treated the same, and a hidden hole or a loose tile cannot show itself. A pixel it does not know keeps the game's picture.
+Grass, tall grass, dirt, stone and sand, drawn anew. `ground-kinds` tells on the processor what every pixel of an area is: grass, dirt, blade, edge, shade, a thing, a small detail. It reads colour numbers and whole tile pictures only, never a tile's attribute. What looks the same to the player is therefore treated the same, and a hidden hole or a loose tile cannot show itself. A pixel it does not know keeps the game's picture.
 
 The work is cut into steps, run for two milliseconds a picture. When few tiles change (a cut bush, a lifted rock), only the tiles around them are told again, in the same picture.
 
-`ground-bake` turns the kinds into one texture per area on the graphics card. It holds the number of a tone for every game pixel, so the colours follow the palette of the moment. The passes run in the order of `BAKE_RULES`, each over the one before: sort, field, land, flat, tuft, high, foot. All chance comes from the world position, so nothing depends on the camera or on time.
+`ground-bake` turns the kinds into one texture per area on the graphics card. It holds the number of a tone for every game pixel, so the colours follow the palette of the moment. The passes run in the order of `BAKE_RULES`, each over the one before: sort, field, land, close, flat, tuft, sand, stone, high, foot, shore. A rule that names a part runs only while its setting is on (`hasGrass`, `hasStone`). All chance comes from the world position, so nothing depends on the camera or on time.
 
 `show-frag.ts` adds the difference between the new tone and the pixel's own palette colour to the drawn picture, times brightness and half mixing, like the water. It does so only where the pixel still shows the colour number it had when the texture was made. Fades, rain and mist stay, and a changed tile shows itself at once.
+
+`ground-surfaces` holds the other surfaces: paving, bridges, slabs, stepping stones, planks, sand, undergrowth, the altar. `surface-tiles.json` maps the picture of a tile, a number made of its 64 colour numbers with all mirrored forms alike, to a surface. No place and no attribute is read there either. Four bytes per pixel tell the shaders the role (face, joint, slab, plank, sand, water line), the pair of colours, the number of the stone and which land is beside it (green, dry, thicket). Undergrowth also checks its palette colour, because the same colour numbers mean something else in other areas.
+
+The tone texture has one row for the three kinds of land, 32 tones each, and three rows for pairs of colours, 8 tones each. It is made for every place, because two areas are on the picture while they slide.
+
+The tiles of the core are views of its memory. The steps run over several pictures, so `kindsInSteps` copies the pictures and the palette first.
 
 The painted shadows of the game are missing from the picture while Light and shadows is on. `shown-tiles.ts` reads the matching tiles.
 
