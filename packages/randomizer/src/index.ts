@@ -1,6 +1,7 @@
 /* @layer package @kind barrel */
 export * from './public-api/checked-access';
 export * from './public-api/delivery';
+export * from './public-api/goal';
 export * from './public-api/overrides';
 export * from './public-api/placement';
 export * from './public-api/seed-settings';

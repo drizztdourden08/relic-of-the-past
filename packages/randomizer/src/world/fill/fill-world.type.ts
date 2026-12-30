@@ -1,16 +1,8 @@
 /* @layer shared-game @kind types */
-import type { LogicTrickId } from '../tricks/trick-logic.type';
+import type { SeedParts } from '../seed-parts.type';
 import type { ActToken } from '../events/event-gate.type';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
-import type { BossSpots } from '../boss-spots/boss-spots.type';
-import type { DungeonKeySetting } from '../dungeon-keys/dungeon-keys.type';
-import type { ElsewhereDungeons } from '../elsewhere';
-import type { Flying } from '../flying';
-import type { SellerTermsView } from '../sellers';
-import type { EnemyNumbers } from '../enemy-numbers';
-import type { UniversalKeys } from '../universal-keys';
-import type { StartGear } from '../start-of-game';
 import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DungeonItemSetting } from '../dungeon-items/dungeon-item.type';
@@ -22,7 +14,6 @@ import type { CapacityBonusSetting } from '../capacity/bonus/capacity-bonus.type
 import type { DarkRoomSetting, ItemPowerSetting } from '@rotp/game-core';
 import type { StoryGateSetting } from '../story-gates/story-gate.type';
 import type { DifficultySetting } from '../difficulty/difficulty.type';
-import type { MinigameWorld } from '../minigames/world-part';
 import type { PondDemandView } from '../pond/pond-ask.type';
 import type { PondProfiles } from '../pond/pond-profiles.type';
 import type { ProgressiveModeSetting, ProgressiveSetting } from '../progressive/progressive.type';
@@ -30,7 +21,7 @@ import type { RetroBowSetting } from '../retro/retro.type';
 import type { ShopScope } from '../shops/shop-scope.type';
 import type { ShopPriceView } from '../shops/shop-price.type';
 
-interface FillWorldOptions {
+interface FillWorldOptions extends SeedParts {
   keyDropShuffle: boolean;
   includeNpcChecks?: boolean;
   includeWorldItems?: boolean;
@@ -57,18 +48,6 @@ interface FillWorldOptions {
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
-  tricks?: readonly LogicTrickId[];
-  minigames?: MinigameWorld;
-  dungeonKeys?: DungeonKeySetting;
-  startItems?: readonly ItemKey[];
-  openStart?: boolean;
-  startGear?: StartGear;
-  bossSpots?: BossSpots;
-  sellers?: SellerTermsView;
-  universalKeys?: UniversalKeys | undefined;
-  enemyNumbers?: EnemyNumbers | undefined;
-  elsewhere?: ElsewhereDungeons;
-  flying?: Flying;
   medallions: MedallionPair;
   pickBottle?: BottlePicker;
   pickWeapon?: WeaponPicker;

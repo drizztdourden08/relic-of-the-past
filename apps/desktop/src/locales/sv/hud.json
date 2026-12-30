@@ -731,6 +731,8 @@
   "map.floor.water": "Vatten",
   "map.floor.hidden": "Dolt",
   "variable.map-floors-named.note": "1 när grottans våningar har namn i stället för nummer.",
+  "variable.goal-have.note": "Hur långt du kommit med seedens mål.",
+  "variable.goal-need.note": "Hur mycket seedens mål kräver, 0 utan räknare.",
   "variable.boss.note": "1 för våningen med bossen, när du har kompassen.",
   "variable.map-alone.note": "1 på streamsidan för kartan, där ingen meny ligger bakom."
 }
