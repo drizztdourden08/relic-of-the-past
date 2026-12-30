@@ -7,12 +7,13 @@ import { createOriginalPainter } from './create-original-painter';
 import { createSwipeRibbon } from './create-swipe-ribbon';
 import { drawRun } from './draw-run';
 import { isRunOver } from './is-run-over';
+import { prepareRun } from './prepare-run';
 import { stepRun } from './step-run';
+import { wayIn } from './way-in';
 
 const createSwipeEngine = ({ original, ribbon, look, isStill }: { original: HTMLCanvasElement; ribbon: HTMLCanvasElement; look: RibbonLook; isStill: boolean }) => {
   const painter = createOriginalPainter(), line = createSwipeRibbon(ribbon, look);
-  let run: SwipeRun | null = null;
-  let before = 0, seconds = 0, resting = 0;
+  let run: SwipeRun | null = null, before = 0, seconds = 0, resting = 0;
 
   const hide = (): boolean => {
     original.hidden = true;
@@ -39,11 +40,7 @@ const createSwipeEngine = ({ original, ribbon, look, isStill }: { original: HTML
 
   return {
     prepare: (game: HTMLCanvasElement, viewport: ViewportInfo): void => {
-      if (run || usePictureSwipeStore.getState().isMoving) return;
-      painter.paint(original, game);
-      drawRun({ original, ribbon, look }, { run: { to: 'original', share: 0.5, frames: 0 }, line, viewport, isRight: true, seconds: 0 });
-      line?.clear();
-      painter.rest();
+      if (!run && !usePictureSwipeStore.getState().isMoving) prepareRun({ original, ribbon, look }, { painter, line, game, viewport });
     },
     frame: (game: HTMLCanvasElement, viewport: ViewportInfo, time: number): boolean => {
       const { target, isMoving } = usePictureSwipeStore.getState();
