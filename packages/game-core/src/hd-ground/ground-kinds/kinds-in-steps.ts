@@ -18,7 +18,7 @@ const draftInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround 
   return () => {
     const read = next();
     if (!read) return null;
-    const surface = openSurface({ pixels, looks: read.looks, pairs, parts, hasDry: read.facts.hasDry, known });
+    const surface = openSurface({ ...read, pixels, pairs, parts, known });
     return { ...read, around, cols, rows, width, height, surface, palette, kinds: new Uint8Array(pixels), entries: new Uint8Array(pixels) };
   };
 };

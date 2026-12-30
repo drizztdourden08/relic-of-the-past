@@ -70,6 +70,20 @@ interface LookRules {
   parts: GroundParts;
 }
 
+interface LooksWanted extends Pick<LookRules, 'pairs' | 'parts'> {
+  hasDry: boolean | null;
+}
+
+interface Looks {
+  looks: TileLook[];
+  facts: PaletteFacts;
+}
+
+interface SurfaceWanted extends Looks, Pick<LookRules, 'pairs' | 'parts'> {
+  pixels: number;
+  known: SurfaceMap | undefined;
+}
+
 type KindsStep = () => boolean;
 
-export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, LookRules, PaletteFacts, Spread, SpreadRules, TileLook, TileSort };
+export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileLook, TileSort };

@@ -3,22 +3,10 @@ import { tileReader } from '../../shadow-casting/area-tiles';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { PALETTE_ROW_MASK, PALETTE_SHIFT } from '../../shadow-casting/area-tiles/area-tiles.constants';
 import { hasDryLand } from '../ground-surfaces';
-import type { GroundParts, Pairs } from '../ground-surfaces';
 import { LOOKS_PER_STEP, ROW_COLORS } from './ground-kinds.constants';
-import type { LookRules, PaletteFacts, TileLook } from './ground-kinds.type';
+import type { LookRules, Looks, LooksWanted, TileLook } from './ground-kinds.type';
 import { paletteFacts } from './palette-facts';
 import { tileLook } from './tile-look';
-
-interface LooksWanted {
-  pairs: Pairs;
-  parts: GroundParts;
-  hasDry: boolean | null;
-}
-
-interface Looks {
-  looks: TileLook[];
-  facts: PaletteFacts;
-}
 
 const looksInSteps = (tiles: AreaTiles, { pairs, parts, hasDry }: LooksWanted): (() => Looks | null) => {
   const { cols, rows, stride, words, cgram: palette } = tiles;

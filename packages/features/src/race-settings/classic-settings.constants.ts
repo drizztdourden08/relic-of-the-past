@@ -86,6 +86,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   lightHour: 12,
   lightDayMinutes: 24,
   hdGround: false,
+  hdStone: false,
   hdWater: false,
   hideSpaceBeyondWalls: false,
   clearOldRoomEnemies: false,

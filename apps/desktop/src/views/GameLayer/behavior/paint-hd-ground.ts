@@ -7,16 +7,16 @@ import type { GroundFrame } from './useHdGround.type';
 import { wantsHdGround } from './wants-hd-ground';
 
 const paintHdGround = ({ renderer, live, picture }: GroundFrame): boolean => {
-  const isAsked = wantsHdGround();
-  armLightScene(GROUND_USER, isAsked ? 'recordWithEntries' : 'off');
-  if (!isAsked) {
+  const parts = wantsHdGround();
+  armLightScene(GROUND_USER, parts ? 'recordWithEntries' : 'off');
+  if (!parts) {
     live.rest();
     return false;
   }
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport || core.mask.width !== picture.width || core.mask.height !== picture.height) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport);
-  const scene = live.follow({ core, colors, left: viewLeft, top: viewTop + FIRST_GROUND_ROW });
+  const scene = live.follow({ core, colors, parts, left: viewLeft, top: viewTop + FIRST_GROUND_ROW });
   return scene !== null && renderer.render(picture, scene);
 };
 

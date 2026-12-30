@@ -1,13 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { KIND } from '../ground-kinds/ground-kinds.constants';
-import { GROWTH_INKS, ROLE, SURFACE, SURFACE_LOOKS } from './ground-surfaces.constants';
-
-const GRASSY: ReadonlySet<number> = new Set([SURFACE.sand, SURFACE.forestFloor]);
+import { GRASSY_SURFACES, GROWTH_INKS, ROLE, SURFACE, SURFACE_LOOKS } from './ground-surfaces.constants';
 
 const surfaceKind = (surface: number, ink: number, own: number): number => {
   const growth = GROWTH_INKS.get(surface), look = SURFACE_LOOKS.get(surface);
   if (surface === SURFACE.plainSand) return KIND.paved;
-  if (GRASSY.has(surface)) return KIND.grass;
+  if (GRASSY_SURFACES.has(surface)) return KIND.grass;
   if (growth) {
     if (ink === growth.dark && surface === SURFACE.thicket) return KIND.edge;
     return ink === growth.ink || ink === growth.dark ? KIND.grass : KIND.solid;

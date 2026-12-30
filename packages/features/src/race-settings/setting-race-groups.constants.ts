@@ -87,6 +87,7 @@ const SETTING_RACE_GROUPS = {
   lightHour: 'picture',
   lightDayMinutes: 'picture',
   hdGround: 'picture',
+  hdStone: 'picture',
   hdWater: 'picture',
   hideSpaceBeyondWalls: 'picture',
   clearOldRoomEnemies: 'picture',

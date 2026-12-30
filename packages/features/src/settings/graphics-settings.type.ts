@@ -23,6 +23,7 @@ interface GraphicsSettings {
   lightHour: number;
   lightDayMinutes: number;
   hdGround: boolean;
+  hdStone: boolean;
   hdWater: boolean;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;

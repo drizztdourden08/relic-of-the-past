@@ -1,11 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { DRY_INK, GROWTH_INKS, SURFACE, surfaceKind, surfaceMarks, surfaceOf } from '../ground-surfaces';
-import { INK, KIND, ROW_COLORS, WATER_ROW } from './ground-kinds.constants';
+import { EDGES, EDGES_DRY, INK, KIND, ROW_COLORS, SOILS, SOILS_DRY, WATER_ROW } from './ground-kinds.constants';
 import type { LookRules, PaletteFacts, TileLook, TileSort } from './ground-kinds.type';
 import { pebbleKinds } from './pebble-kinds';
-
-const SOILS = [INK.soil, INK.soilDark], SOILS_DRY = [...SOILS, DRY_INK.soil, DRY_INK.dark];
-const EDGES = [INK.edge], EDGES_DRY = [...EDGES, DRY_INK.edge];
 
 const soilKind = (ink: number, sort: TileSort): number | null => {
   if (sort === 'soil' && (ink === INK.soil || ink === INK.soilDark || ink === DRY_INK.soil || ink === DRY_INK.dark)) return KIND.dirt;
