@@ -2,6 +2,7 @@
 import { valueAt } from '../atlas';
 import type { AtlasGraph } from '../atlas';
 import type { OpenTable } from './open-table.type';
+import { roomAllows } from './room-allows';
 import { SHUT } from './route.constants';
 import type { SearchStep } from './search-run.type';
 import { turnsLink } from './turns-link';
@@ -12,7 +13,9 @@ const goesBlind = ({ places }: AtlasGraph, { sees }: OpenTable, here: number, th
 const drowns = (graph: AtlasGraph, { swims }: OpenTable, edge: number, isRabbit: boolean): boolean =>
   graph.swims[valueAt(graph.to, edge)] === 1 && (!swims || (isRabbit && !turnsLink(graph, valueAt(graph.passage, edge))));
 
-const edgePrice = (graph: AtlasGraph, open: OpenTable, edge: number, { node: from, asLink }: SearchStep): number => {
+const edgePrice = (graph: AtlasGraph, open: OpenTable, edge: number, step: SearchStep): number => {
+  if (!roomAllows(graph, open, edge, step)) return SHUT;
+  const { node: from, asLink } = step;
   const next = valueAt(graph.to, edge);
   const [here, there] = [valueAt(graph.place, from), valueAt(graph.place, next)];
   const isRabbit = !asLink && open.isRabbitIn(here);

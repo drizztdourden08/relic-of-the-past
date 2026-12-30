@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import { valueAt } from '../atlas';
 import { nodeQueue } from './node-queue';
+import { LAYERS } from './room-state.constants';
 import { NOT_REACHED } from './route.constants';
 import type { SearchTrail } from './search-run.type';
+import { spotAt } from './search-spot';
 
 const searchTrail = (count: number): SearchTrail => {
-  const spots = count * 2;
+  const spots = count * LAYERS;
   const cost = new Uint32Array(spots).fill(NOT_REACHED);
   const before = new Int32Array(spots).fill(-1);
   const by = new Int16Array(spots);
@@ -23,7 +25,7 @@ const searchTrail = (count: number): SearchTrail => {
       while (found && found[0] !== cost[found[1]]) found = queue.pop();
       if (!found) return null;
       const [spent, spot] = found;
-      return { spent, spot, node: spot % count, asLink: spot >= count };
+      return { spent, spot, ...spotAt(count, spot) };
     },
     traceBack: ({ spot: end, spent }) => {
       const trail: number[] = [];

@@ -26,6 +26,7 @@ interface Possessions {
   tricks?: ReadonlySet<string>;
   deeds?: boolean;
   asLink?: boolean;
+  layout?: string | null;
   bird?: BirdWays;
 }
 

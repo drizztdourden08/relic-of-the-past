@@ -5,7 +5,7 @@ import { CELL_MARK, NO_PALACE } from './atlas.constants';
 import { isDarkArea } from './is-dark-area';
 import type { PlaceNodes } from './read-places.type';
 
-const placeHead = (id: AtlasPlaceId, { origin, span, palace, dark, darkWorld }: AtlasPlaceRecord): AtlasPlace => {
+const placeHead = (id: AtlasPlaceId, { origin, span, palace, dark, darkWorld, layout = null, shuts }: AtlasPlaceRecord): AtlasPlace => {
   const [kind, number] = id.split(':');
   const index = Number(number);
   const indoors = kind === 'room';
@@ -14,6 +14,8 @@ const placeHead = (id: AtlasPlaceId, { origin, span, palace, dark, darkWorld }: 
     palace: palace === undefined || palace === NO_PALACE ? null : palace,
     isDarkRoom: dark === true,
     isDarkWorld: darkWorld === true || isDarkArea(id),
+    layout,
+    shuts: new Set(shuts),
     nodes: new Int32Array(span * span * 2).fill(-1),
   };
 };

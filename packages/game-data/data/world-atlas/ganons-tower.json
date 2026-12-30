@@ -311,8 +311,10 @@
     {"kind":"hole","from":3444,"walk":1,"to":"room:28","land":3573,"cost":39},
     {"kind":"edge","from":3444,"walk":1,"to":"room:140","land":3641,"cost":10},
     {"kind":"edge","from":3641,"walk":0,"to":"room:140","land":3444,"cost":10},
-    {"kind":"edge","from":2568,"walk":3,"to":"room:140","land":2572,"cost":40,"needs":["deed"]}
-   ]
+    {"kind":"edge","from":2568,"walk":3,"to":"room:140","land":2572,"cost":40,"needs":["deed"],"layouts":["2570|0","2572|0"]},
+    {"kind":"edge","from":2572,"walk":2,"to":"room:140","land":2568,"cost":40,"needs":["deed"],"layouts":["2572|0"]}
+   ],
+   "layout": "2570|0"
   },
   "room:28": {
    "origin": [6144,512],
@@ -590,8 +592,7 @@
     {"kind":"edge","from":1675,"walk":3,"to":"room:139","land":1682,"cost":40,"needs":["boots"]},
     {"kind":"edge","from":2375,"walk":1,"to":"room:139","land":3015,"cost":40,"needs":["boots"]},
     {"kind":"edge","from":1618,"walk":2,"to":"room:139","land":1674,"cost":40,"needs":["boots"]},
-    {"kind":"edge","from":679,"walk":1,"to":"room:139","land":1062,"cost":8,"needs":["peg","deed"]},
-    {"kind":"edge","from":1062,"walk":0,"to":"room:139","land":679,"cost":8,"needs":["peg","deed"]},
+    {"kind":"edge","from":679,"walk":1,"to":"room:139","land":1062,"cost":8,"needs":["peg","deed"],"layouts":["1072|0","1072|1","1070|0","1070|1","1074|0","1074|1","944|0","944|1","1200|0","1200|1"]},
     {"kind":"edge","from":1110,"walk":1,"to":"room:139","land":1557,"cost":40,"needs":["boots"]},
     {"kind":"edge","from":1801,"walk":1,"to":"room:139","land":2184,"cost":40,"needs":["boots"]},
     {"kind":"trick","from":1040,"walk":3,"to":"room:139","land":1047,"cost":20,"needs":["trick:hover","boots"]},
@@ -638,7 +639,8 @@
     {"kind":"hookshot","from":1046,"walk":2,"to":"room:139","land":1040,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1062,"walk":0,"to":"room:139","land":678,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1062,"walk":1,"to":"room:139","land":1446,"cost":14,"needs":["hookshot"]}
-   ]
+   ],
+   "layout": "1072|0"
   },
   "room:156": {
    "origin": [6144,4608],
@@ -1004,9 +1006,9 @@
     "                             .....",
     "                             .....",
     "                             .....",
-    "     .....................................................",
-    "     .....................................................",
-    "     .....................................................dddd",
+    "     ...................  ..................  ............",
+    "     ...................  ..................  ............",
+    "     ...................  ..................  ............dddd",
     "     ......             ...............     ..............",
     "     ......             ...............     ..............",
     "     ......             ...............     ..............",
@@ -1038,7 +1040,7 @@
     "     ............   ......                               .",
     "     ............   ......                   .......     .",
     "        .........   ...                      ..   ..     .",
-    "        ...............              ...     ..   ..     .dddd",
+    "        ...............              .       ..   ..     .dddd",
     "        ...............              ...     ..   ..     .",
     "     .....................           ...     .......     .",
     "     ....   ..............           ...                 .",
@@ -1063,11 +1065,18 @@
     {"kind":"door","from":3662,"walk":1,"to":"room:139","land":335,"cost":21,"needs":["door:123:0:26:shutter"]},
     {"kind":"warp","from":2608,"walk":1,"to":"room:157","land":3119,"cost":60,"needs":["deed"]},
     {"kind":"warp","from":3118,"walk":3,"to":"room:157","land":3120,"cost":20},
-    {"kind":"edge","from":2605,"walk":1,"to":"room:123","land":2989,"cost":8,"needs":["deed"]},
-    {"kind":"edge","from":2989,"walk":0,"to":"room:123","land":2605,"cost":8,"needs":["deed"]},
+    {"kind":"edge","from":2605,"walk":1,"to":"room:123","land":2989,"cost":8,"needs":["deed"],"layouts":["|0","|1"]},
     {"kind":"hookshot","from":3621,"walk":2,"to":"room:123","land":3673,"cost":14,"needs":["hookshot"]},
-    {"kind":"hookshot","from":3557,"walk":2,"to":"room:123","land":3673,"cost":14,"needs":["hookshot"]}
-   ]
+    {"kind":"hookshot","from":3557,"walk":2,"to":"room:123","land":3673,"cost":14,"needs":["hookshot"]},
+    {"kind":"edge","from":2758,"walk":0,"to":"room:123","land":2759,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":2759,"walk":0,"to":"room:123","land":2758,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":1047,"walk":0,"to":"room:123","land":1112,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":1112,"walk":0,"to":"room:123","land":1047,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":1067,"walk":0,"to":"room:123","land":1132,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":1132,"walk":0,"to":"room:123","land":1067,"cost":4,"needs":["guess"]}
+   ],
+   "layout": "|0",
+   "shuts": [861,862,863,864,865,922,923,924,925,926,927,928,929,930,931,932,933,942,943,944,945,986,987,988,989,990,991,992,993,994,995,996,997,1006,1007,1008,1009,1050,1051,1052,1053,1054,1055,1056,1057,1058,1059,1060,1061,1070,1071,1072,1073,1113,1114,1115,1116,1117,1118,1119,1120,1121,1122,1123,1124,1125,1133,1134,1135,1136,1137]
   },
   "room:124": {
    "origin": [6144,3584],
@@ -1142,7 +1151,13 @@
     {"kind":"door","from":3141,"walk":2,"to":"room:123","land":3131,"cost":21},
     {"kind":"door","from":3065,"walk":3,"to":"room:125","land":3077,"cost":23,"needs":["door:124:1:26:bombable"]},
     {"kind":"door","from":1711,"walk":1,"to":"room:124","land":1775,"cost":1,"needs":["door:124:0:26:blasted"]},
-    {"kind":"door","from":1775,"walk":0,"to":"room:124","land":1711,"cost":1,"needs":["door:124:0:26:blasted"]}
+    {"kind":"door","from":1775,"walk":0,"to":"room:124","land":1711,"cost":1,"needs":["door:124:0:26:blasted"]},
+    {"kind":"edge","from":1324,"walk":0,"to":"room:124","land":1388,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":1388,"walk":0,"to":"room:124","land":1324,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":1330,"walk":0,"to":"room:124","land":1394,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":1394,"walk":0,"to":"room:124","land":1330,"cost":4,"needs":["guess"]},
+    {"kind":"edge","from":2661,"walk":0,"to":"room:124","land":2649,"cost":12,"needs":["guess"]},
+    {"kind":"edge","from":2649,"walk":0,"to":"room:124","land":2661,"cost":12,"needs":["guess"]}
    ]
   },
   "room:91": {
@@ -1853,13 +1868,12 @@
     {"kind":"hookshot","from":2338,"walk":1,"to":"room:77","land":2850,"cost":60,"needs":["hookshot"]},
     {"kind":"hole","from":1038,"walk":1,"to":"room:166","land":1934,"cost":36},
     {"kind":"hole","from":2330,"walk":1,"to":"room:166","land":2458,"cost":36},
-    {"kind":"edge","from":3534,"walk":3,"to":"room:77","land":3538,"cost":40,"needs":["deed"]},
-    {"kind":"edge","from":3538,"walk":2,"to":"room:77","land":3534,"cost":40,"needs":["deed"]},
-    {"kind":"edge","from":3546,"walk":2,"to":"room:77","land":3542,"cost":40,"needs":["deed"]},
-    {"kind":"edge","from":3546,"walk":2,"to":"room:77","land":3534,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":3546,"walk":2,"to":"room:77","land":3542,"cost":40,"needs":["deed"],"layouts":["3536,3544,3668|0","3536,3542,3668|0"]},
+    {"kind":"edge","from":3542,"walk":3,"to":"room:77","land":3546,"cost":40,"needs":["deed"],"layouts":["3536,3542,3668|0"]},
     {"kind":"trick","from":2330,"walk":1,"to":"room:77","land":2906,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"trick","from":2906,"walk":0,"to":"room:77","land":2330,"cost":20,"needs":["trick:hover","boots"]}
-   ]
+   ],
+   "layout": "3536,3544,3668|0"
   },
   "room:166": {
    "origin": [3072,5120],

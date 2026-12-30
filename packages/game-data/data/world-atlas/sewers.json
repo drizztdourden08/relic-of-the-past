@@ -226,8 +226,10 @@
     {"kind":"door","from":1125,"walk":2,"to":"room:17","land":1049,"cost":22,"needs":["door:17:0:0:breakable"]},
     {"kind":"door","from":3173,"walk":2,"to":"room:17","land":3097,"cost":22,"needs":["door:17:1:0:breakable"]},
     {"kind":"door","from":3887,"walk":1,"to":"room:33","land":367,"cost":22,"needs":["door:17:2:0:small-key"]},
-    {"kind":"edge","from":939,"walk":0,"to":"room:17","land":813,"cost":40,"needs":["deed"]}
-   ]
+    {"kind":"edge","from":943,"walk":0,"to":"room:17","land":687,"cost":40,"needs":["deed"],"layouts":["815|0","687|0"]},
+    {"kind":"edge","from":687,"walk":1,"to":"room:17","land":943,"cost":40,"needs":["deed"],"layouts":["687|0"]}
+   ],
+   "layout": "815|0"
   },
   "room:34": {
    "origin": [1024,1024],
