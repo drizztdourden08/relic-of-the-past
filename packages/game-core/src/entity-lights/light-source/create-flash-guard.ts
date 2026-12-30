@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { LightKind } from '../../entity-light-types';
+import type { LightKind } from '../../shadow-casting-types';
 import { CALM_SHARE, CROWDED_SHARE, FLASH_GAP_MS, LARGE_FLASH } from './light-source.constants';
 
 interface FlashGuard {

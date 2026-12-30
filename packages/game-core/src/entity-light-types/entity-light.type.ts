@@ -1,5 +1,5 @@
 /* @layer shared-types @kind types */
-import type { LightKind } from './light-kind.type';
+import type { LightKind } from '../shadow-casting-types';
 
 type EntityCast = 'sprite' | 'ancilla' | 'garnish';
 

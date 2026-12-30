@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { createPass } from '../../shadow-casting/gl-passes';
 import type { PassTarget } from '../../shadow-casting/gl-passes';
-import type { SpriteGlow } from '../light-source';
+import type { EffectGlow } from '../light-source';
 import { glowLists } from './glow-lists';
 import { GLOW_FRAG } from './glow-frag';
 
@@ -11,7 +11,7 @@ interface GlowRun {
   mask: WebGLTexture;
   view: { width: number; height: number };
   time: number;
-  glows: readonly SpriteGlow[];
+  glows: readonly EffectGlow[];
 }
 
 interface GlowPass {

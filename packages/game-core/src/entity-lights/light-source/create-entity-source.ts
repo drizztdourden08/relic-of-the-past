@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { LightKind } from '../../entity-light-types';
+import type { LightKind } from '../../shadow-casting-types';
 import { wayOf } from '../entity-state';
 import { readLightParts } from '../light-parts';
 import { findSpot } from '../spot-finding';

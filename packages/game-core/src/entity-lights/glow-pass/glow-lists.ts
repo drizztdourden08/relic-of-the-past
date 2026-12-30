@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GlowEffect } from '../../entity-light-types';
-import type { SpriteGlow } from '../light-source';
+import type { EffectGlow } from '../light-source';
 
 const MOST = 16;
 const EFFECTS: Record<GlowEffect, number> = { soft: 0, gem: 1, fire: 2, frost: 3, spark: 4 };
@@ -13,7 +13,7 @@ const seedOf = (id: string): number => {
   return sum / 997;
 };
 
-const glowLists = (glows: readonly SpriteGlow[]): Record<'u_spot' | 'u_tone' | 'u_look', Float32Array> => {
+const glowLists = (glows: readonly EffectGlow[]): Record<'u_spot' | 'u_tone' | 'u_look', Float32Array> => {
   const spots = new Float32Array(MOST * 4), tones = new Float32Array(MOST * 4), looks = new Float32Array(MOST * 4);
   for (const [at, { id, x, y, radius, strength, color, carrier, effect }] of glows.slice(0, MOST).entries()) {
     spots.set([x, y, radius, strength], at * 4);

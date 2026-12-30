@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { EntityLightProject } from '../../entity-light-types';
-import type { Burning, MovingLight, SpriteGlow } from './light-source.type';
+import type { MovingLight } from '../../shadow-casting/moving-lights';
+import type { Burning, EffectGlow } from './light-source.type';
 
 const lightOf = (id: string, { light, spot, way, carrier, ground, share }: Burning, project: EntityLightProject): MovingLight | null => {
   if (light.kind === null) return null;
@@ -10,7 +11,7 @@ const lightOf = (id: string, { light, spot, way, carrier, ground, share }: Burni
   return { id, kind: light.kind, x, y: foot, lift: foot - y + light.spot.up, way, share: share * project.strength, carrier };
 };
 
-const glowOf = (id: string, { light, spot, carrier, share }: Burning, project: EntityLightProject): SpriteGlow | null => {
+const glowOf = (id: string, { light, spot, carrier, share }: Burning, project: EntityLightProject): EffectGlow | null => {
   const { glow } = light;
   if (!glow) return null;
   return {
@@ -19,7 +20,7 @@ const glowOf = (id: string, { light, spot, carrier, share }: Burning, project: E
   };
 };
 
-const shineOf = (id: string, burning: Burning, project: EntityLightProject): { light: MovingLight | null; glow: SpriteGlow | null } => ({
+const shineOf = (id: string, burning: Burning, project: EntityLightProject): { light: MovingLight | null; glow: EffectGlow | null } => ({
   light: lightOf(id, burning, project), glow: glowOf(id, burning, project),
 });
 
