@@ -2,6 +2,7 @@
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
 import { bushesOfSeed } from '../bushes';
+import { potsOfSeed } from '../pots';
 import { dropsOfSeed } from '../drops';
 import { enemyNumbersOfSeed } from '../enemy-numbers';
 import { thievesOfSeed } from '../thieves';
@@ -32,6 +33,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     hideMedallionSigns: hidesMedallionSigns(values) || undefined,
     openStart: startOfGame(values).openStart || undefined,
     bushes: bushesOfSeed(seed, values),
+    pots: potsOfSeed(seed, values),
     universalKeys: universalKeysOfSeed(seed, values),
     goal: goalOfSeed(seed, values),
     flying: flyingOfSeed(seed, values),

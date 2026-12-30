@@ -806,5 +806,20 @@
   "block.tricks.bunny": "Som kanin",
   "block.tricks.bunny.help": "Gör allt som Link kan i Mörkrets värld utan Månpärlan.",
   "block.tricks.japanese": "Bara japanska versionen",
-  "block.tricks.japanese.help": "Det som bara den första japanska versionen tillät. Fröet slår på det beteendet."
+  "block.tricks.japanese.help": "Det som bara den första japanska versionen tillät. Fröet slår på det beteendet.",
+  "block.pots": "Under krukor",
+  "block.pots.help": "Vad du hittar under en kruka. Hål stannar där de är.",
+  "block.pots.caves": "Grottor och hus",
+  "block.pots.content.full-magic": "Full magi",
+  "block.pots.keys": "Nycklar flyttar också",
+  "block.pots.keys.help": "En nyckel hamnar under en annan kruka i rummet som du når på samma sätt.",
+  "block.pots.switches": "Knappar flyttar också",
+  "block.pots.switches.help": "En golvknapp hamnar under en annan kruka i rummet som du når på samma sätt.",
+  "block.pots.preset.moved.help": "Samma fynd, under andra krukor i rummet.",
+  "block.pots.preset.search": "Sök under varje kruka",
+  "block.pots.preset.search.help": "Även nycklar och knappar byter kruka.",
+  "block.pots.preset.generous.help": "Varje kruka gömmer något bra.",
+  "block.pots.preset.bare": "Nästan tomma",
+  "block.pots.preset.bare.help": "De flesta krukor är tomma.",
+  "block.pots.preview": "{way, select, original {{place}: som i originalet.} moved {{place}: fynden i ett rum byter plats.} other {{place}: {nothing} % inget, resten är nyttigt.}}{moves, select, both { Nycklar och knappar också.} keys { Nycklar också.} switches { Knappar också.} other {}}"
 }
