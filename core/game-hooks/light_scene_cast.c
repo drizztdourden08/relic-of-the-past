@@ -16,6 +16,7 @@ enum {
   kOwners = kSlots + kOtherPlayers_Max,
   kLinkSlots = 12,
   kHidden = 0xf0,
+  kArmosKnight = 0x53,
 };
 
 static LightCast s_cast[kLightCast_Max];

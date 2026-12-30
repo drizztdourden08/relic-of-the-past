@@ -13,6 +13,7 @@ own game, and the light lies over it.
 - The sun casts long shadows. They start sharp at the foot of a tree or a wall and get softer with the distance.
 - A roof has a bright side and a dark side, a tree is round, and corners are darker.
 - Link, people, enemies and the other players of a shared game cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
+- The shadows drawn into the original pictures go too: under trees and fences, beside houses, on the ground behind a cliff. With the light off they are back.
 - Windows glow, lamps light the ground in front of the door, water sparkles.
 - The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
