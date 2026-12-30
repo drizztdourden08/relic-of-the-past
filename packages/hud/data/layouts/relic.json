@@ -3341,6 +3341,7 @@
     "remember": true,
     "playHud": "hide",
     "hideLink": true,
+    "roleButtons": true,
     "veil": {
       "paint": {
         "gradient": "linear",
