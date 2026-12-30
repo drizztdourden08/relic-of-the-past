@@ -806,5 +806,20 @@
   "block.tricks.bunny": "As a bunny",
   "block.tricks.bunny.help": "Be Link in the Dark World without the Moon Pearl.",
   "block.tricks.japanese": "Japanese version only",
-  "block.tricks.japanese.help": "What only the first Japanese version allowed. The seed turns that behaviour on."
+  "block.tricks.japanese.help": "What only the first Japanese version allowed. The seed turns that behaviour on.",
+  "block.pots": "Under pots",
+  "block.pots.help": "What you find under a pot. Holes stay where they are.",
+  "block.pots.caves": "Caves and houses",
+  "block.pots.content.full-magic": "Full magic",
+  "block.pots.keys": "Keys move too",
+  "block.pots.keys.help": "A key goes under another pot of the room that you reach the same way.",
+  "block.pots.switches": "Switches move too",
+  "block.pots.switches.help": "A floor switch goes under another pot of the room that you reach the same way.",
+  "block.pots.preset.moved.help": "The same finds, under other pots of the room.",
+  "block.pots.preset.search": "Search every pot",
+  "block.pots.preset.search.help": "Keys and switches change their pot too.",
+  "block.pots.preset.generous.help": "Every pot holds something good.",
+  "block.pots.preset.bare": "Bare",
+  "block.pots.preset.bare.help": "Most pots are empty.",
+  "block.pots.preview": "{way, select, original {{place}: as in the original.} moved {{place}: the finds of a room change places.} other {{place}: {nothing}% nothing, the rest something useful.}}{moves, select, both { Keys and switches move too.} keys { Keys move too.} switches { Switches move too.} other {}}"
 }

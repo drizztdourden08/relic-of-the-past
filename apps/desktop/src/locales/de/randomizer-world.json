@@ -806,5 +806,20 @@
   "block.tricks.bunny": "Als Hase",
   "block.tricks.bunny.help": "In der Schattenwelt ohne Mondperle wie Link handeln.",
   "block.tricks.japanese": "Nur japanische Fassung",
-  "block.tricks.japanese.help": "Was nur die erste japanische Fassung erlaubte. Der Seed schaltet dieses Verhalten ein."
+  "block.tricks.japanese.help": "Was nur die erste japanische Fassung erlaubte. Der Seed schaltet dieses Verhalten ein.",
+  "block.pots": "Unter Töpfen",
+  "block.pots.help": "Was du unter einem Topf findest. Löcher bleiben, wo sie sind.",
+  "block.pots.caves": "Höhlen und Häuser",
+  "block.pots.content.full-magic": "Volle Magie",
+  "block.pots.keys": "Schlüssel wandern mit",
+  "block.pots.keys.help": "Ein Schlüssel kommt unter einen anderen Topf des Raums, den du auf demselben Weg erreichst.",
+  "block.pots.switches": "Schalter wandern mit",
+  "block.pots.switches.help": "Ein Bodenschalter kommt unter einen anderen Topf des Raums, den du auf demselben Weg erreichst.",
+  "block.pots.preset.moved.help": "Dieselben Funde, unter anderen Töpfen im Raum.",
+  "block.pots.preset.search": "Jeden Topf absuchen",
+  "block.pots.preset.search.help": "Auch Schlüssel und Schalter wechseln den Topf.",
+  "block.pots.preset.generous.help": "In jedem Topf steckt etwas Gutes.",
+  "block.pots.preset.bare": "Karg",
+  "block.pots.preset.bare.help": "Die meisten Töpfe sind leer.",
+  "block.pots.preview": "{way, select, original {{place}: wie im Original.} moved {{place}: die Funde eines Raums tauschen die Plätze.} other {{place}: {nothing} % nichts, der Rest ist nützlich.}}{moves, select, both { Schlüssel und Schalter wandern mit.} keys { Schlüssel wandern mit.} switches { Schalter wandern mit.} other {}}"
 }

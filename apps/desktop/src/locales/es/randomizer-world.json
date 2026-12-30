@@ -806,5 +806,20 @@
   "block.tricks.bunny": "Como conejo",
   "block.tricks.bunny.help": "Actúa como Link en el Mundo Oscuro sin la Perla Lunar.",
   "block.tricks.japanese": "Solo versión japonesa",
-  "block.tricks.japanese.help": "Lo que solo permitía la primera versión japonesa. La semilla activa ese comportamiento."
+  "block.tricks.japanese.help": "Lo que solo permitía la primera versión japonesa. La semilla activa ese comportamiento.",
+  "block.pots": "Bajo las vasijas",
+  "block.pots.help": "Lo que encuentras bajo una vasija. Los agujeros se quedan en su sitio.",
+  "block.pots.caves": "Cuevas y casas",
+  "block.pots.content.full-magic": "Magia completa",
+  "block.pots.keys": "Las llaves también cambian",
+  "block.pots.keys.help": "Una llave pasa a otra vasija de la sala a la que llegas igual.",
+  "block.pots.switches": "Los interruptores también cambian",
+  "block.pots.switches.help": "Un interruptor del suelo pasa a otra vasija de la sala a la que llegas igual.",
+  "block.pots.preset.moved.help": "Los mismos hallazgos, en otras vasijas.",
+  "block.pots.preset.search": "Busca en cada vasija",
+  "block.pots.preset.search.help": "También cambian llaves e interruptores.",
+  "block.pots.preset.generous.help": "Cada vasija guarda algo bueno.",
+  "block.pots.preset.bare": "Casi vacías",
+  "block.pots.preset.bare.help": "La mayoría de las vasijas están vacías.",
+  "block.pots.preview": "{way, select, original {{place}: como en el original.} moved {{place}: los hallazgos de una sala cambian de sitio.} other {{place}: {nothing} % nada, el resto es útil.}}{moves, select, both { Las llaves y los interruptores también.} keys { Las llaves también.} switches { Los interruptores también.} other {}}"
 }
