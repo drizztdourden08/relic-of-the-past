@@ -118,7 +118,7 @@ describe('the offline baseline', { tags: ['critical'] }, () => {
 
   it('a pond gift with no check record is read by its own key', () => {
     const taken = new Set(['slot-pond-wishing-3']);
-    const isComplete = (entry: { checkId?: string }): boolean => entry.checkId !== undefined && taken.has(entry.checkId);
+    const isComplete = (entry: { key: string; checkId?: string }): boolean => entry.checkId !== undefined && taken.has(entry.checkId);
     expect(rebaselineEntries({ ...input, isComplete, isKnownReported: () => false }).toReport).toEqual(['slot-pond-wishing-3']);
   });
 
