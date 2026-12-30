@@ -9,5 +9,7 @@
   "pin.label": "Fäst rubrik",
   "pin.description": "Behåll sammanfattning och filter på plats",
   "closed.label": "När stängd",
-  "closed.description": "Fortsätt avisera medan spåraren är stängd"
+  "closed.description": "Fortsätt avisera medan spåraren är stängd",
+  "goal.all": "Mål",
+  "goal.some": "Mål, {count} av dessa"
 }

@@ -8,6 +8,7 @@ import { useRaceLobbyStore } from '@app/stores/race-lobby-store';
 import { checkRaceHere } from './check-race-here';
 import { NO_HOST_KEY } from './race-lobby.constants';
 import { endRace } from '@app/game/run';
+import { noteSeenMarks } from '@app/game/race-proof';
 import { keepPlaces } from './keep-places';
 import { linkConfig } from './link-config';
 import { saysFull } from './says-full';
@@ -39,6 +40,7 @@ const follow = (profileId: string) => (event: unknown, state: RaceLobbyState): v
   useRaceLobbyStore.setState({ profileId, state, isFull: isFull || saysFull(event) });
   keepToken(profileId, state);
   followRaceStart(before, state);
+  noteSeenMarks(state);
   settleLate(state);
   keepPlaces(state, live);
   if (before?.results == null && state.results !== null) void endRace(profileId, state.results.endedAt - (state.clock?.offset ?? 0));

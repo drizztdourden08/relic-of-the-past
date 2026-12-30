@@ -5,4 +5,4 @@ export { wasmHostBirdAsked } from './wasm-host-bird-asked';
 export { wasmHostBirdChoose } from './wasm-host-bird-choose';
 export { wasmHostBirdSetWanted } from './wasm-host-bird-set-wanted';
 export { wasmMapSetSwordGoal } from './wasm-map-set-sword-goal';
-export type { OutdoorPlace, StoryMark, WorldMapFacts } from './world-map-facts.type';
+export type { BirdLandings, OutdoorPlace, StoryMark, WorldMapFacts } from './world-map-facts.type';

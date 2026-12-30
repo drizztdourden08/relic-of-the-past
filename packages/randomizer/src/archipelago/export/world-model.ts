@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { UNCLE_LOCATION } from '../../world/pool/standard-escape';
 import { PRIZE_ITEMS } from '../../world/pool/prize-items.constants';
+import { goalEventOf } from '../../world/goal';
 import { isStartSpot } from '../../world/start-of-game';
 import { VANILLA_PRIZES } from '../../world/scope-tables';
 import { ruleOptionsOfWorld } from '../../world/rules/rule-options';
@@ -55,6 +56,8 @@ const worldModelOf = (input: WorldModelInput): WorldModel => {
     options,
     present: [...world.locationsByKey.keys()].filter((key) => !isStartSpot(key)),
     startGear: [...(world.options.startGear?.items ?? [])],
+    events: [...world.eventsByKey.keys()],
+    goalEvent: goalEventOf(world.options.goal),
     locked,
     prizes: { shuffle: shufflePrizes, vanilla: Object.fromEntries(VANILLA_PRIZES), items: [...pool.prizes] },
     ...items,

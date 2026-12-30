@@ -33,6 +33,7 @@
   "visibility.all": "Checks en plaats",
   "visibility.finished": "Wie klaar is",
   "visibility.end": "Niets tot het einde",
+  "visibility.hidden-note": "De controle door herhaling bewijst dan minder: de lobby geeft alleen de laatste vingerafdruk van elke run door.",
   "countdown.label": "Aftellen",
   "countdown.seconds": "{seconds} seconden",
   "late.label": "Laatkomers mogen meedoen",

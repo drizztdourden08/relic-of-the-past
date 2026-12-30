@@ -8,9 +8,10 @@ const closedNews = ({ workAt, lock }: PathLeg): PathNews => {
 };
 
 const newsOf = (leg: PathLeg, stopsAtHidden: boolean): PathNews => {
-  const { hiddenAt, workAt, hasWork } = leg;
+  const { hiddenAt, workAt, hasWork, trick } = leg;
   if (stopsAtHidden && hiddenAt !== null && hiddenAt <= (workAt ?? hiddenAt)) return 'hidden';
-  return hasWork ? closedNews(leg) : 'shown';
+  if (hasWork) return closedNews(leg);
+  return trick === null ? 'shown' : 'trick';
 };
 
 export { newsOf };

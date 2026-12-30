@@ -1,17 +1,21 @@
 /* @layer shared-game @kind logic */
 import { DUNGEON_DANGERS, PALACE_DANGERS } from '../tables/dungeon-dangers';
+import { FLYING_RULES } from '../flying-rules';
 import { PALACE_RULES } from '../tables/four-sword-palace';
+import { goalRulesOf } from '../goal-rules';
 import { trickRulesOf } from '../tables/tricks';
 import { RULE_TABLES } from './register.constants';
 import type { World } from '../../world.type';
 import type { RuleEntry } from '../rule-entry.type';
 
-const ruleTablesOf = ({ options }: World): readonly (readonly RuleEntry[])[] => [
+const ruleTablesOf = (world: World): readonly (readonly RuleEntry[])[] => [
   ...RULE_TABLES,
-  ...(options.fourSwordPalace === true ? [PALACE_RULES] : []),
-  ...(options.tricks === undefined ? [] : [trickRulesOf(options.tricks)]),
+  ...(world.options.fourSwordPalace === true ? [PALACE_RULES] : []),
+  ...(world.options.tricks === undefined ? [] : [trickRulesOf(world.options.tricks)]),
+  ...(world.options.flying === undefined ? [] : [FLYING_RULES]),
   DUNGEON_DANGERS,
-  ...(options.fourSwordPalace === true ? [PALACE_DANGERS] : []),
+  goalRulesOf(world),
+  ...(world.options.fourSwordPalace === true ? [PALACE_DANGERS] : []),
 ];
 
 export { ruleTablesOf };

@@ -10,6 +10,7 @@ export {
   getCurrentInventory,
   getCompletedChecks,
   getEventStatus,
+  getHeldHearts,
   onEventStatusChanged,
   pollInventoryState,
   pollRoomFlags,

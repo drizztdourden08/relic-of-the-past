@@ -1,10 +1,13 @@
 /* @layer renderer-stores @kind types */
+import type { LogicTrickId } from '@rotp/randomizer';
+
 type PathNews =
-  | 'none' | 'looking' | 'shown' | 'hidden' | 'work' | 'work-ahead' | 'key' | 'small-key' | 'big-key' | 'money' | 'not-yet' | 'unknown';
+  | 'none' | 'looking' | 'shown' | 'trick' | 'hidden' | 'work' | 'work-ahead' | 'key' | 'small-key' | 'big-key' | 'money' | 'not-yet' | 'unknown';
 
 interface PathNewsFacts {
   screens: number;
   palace: number | null;
+  trick: LogicTrickId | null;
 }
 
 interface PathGuideShown extends PathNewsFacts {

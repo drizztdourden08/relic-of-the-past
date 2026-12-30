@@ -33,6 +33,7 @@
   "visibility.all": "Checks and place",
   "visibility.finished": "Who has finished",
   "visibility.end": "Nothing until the end",
+  "visibility.hidden-note": "The replay check then proves less: the lobby passes on only the last fingerprint of each run.",
   "countdown.label": "Countdown",
   "countdown.seconds": "{seconds} seconds",
   "late.label": "Late players may join",

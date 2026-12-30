@@ -8,6 +8,7 @@ import { presetMenuGroups } from '../behavior/preset-menu-groups';
 import { usePresetShelf } from '../behavior/usePresetShelf';
 import { PresetDialogs } from './PresetDialogs';
 import type { PresetBarProps } from '../OptionPresets.type';
+import './PresetBar.css';
 
 const PresetBar = ({ scope, ready, values, onApply }: PresetBarProps) => {
   const t = useT();
@@ -25,7 +26,7 @@ const PresetBar = ({ scope, ready, values, onApply }: PresetBarProps) => {
 
   return (
     <Inline gap="sm" align="center">
-      <Text variant="caption">{label}</Text>
+      <Text variant="caption" className="preset-bar__label">{label}</Text>
       <Select size="sm" aria-label={label} value={picked.value} options={options} onChange={handlePick} />
       <DropdownMenu
         size="sm"

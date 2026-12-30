@@ -39,6 +39,8 @@ interface WrappedTextProps extends Omit<HudTextProps, 'room' | 'words'> {
   room: Size;
 }
 
+interface UnderlineRoom { scale: number; isWrapped: boolean }
+
 export type {
-  FontTextProps, HudTextProps, SpriteGlyphsProps, SpriteLinesProps, WrappedTextProps,
+  FontTextProps, HudTextProps, SpriteGlyphsProps, SpriteLinesProps, UnderlineRoom, WrappedTextProps,
 };

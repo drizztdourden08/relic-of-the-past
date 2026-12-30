@@ -4,6 +4,7 @@ import type { RunRecord } from '@rotp/run-record';
 import { isHostedRace } from '@rotp/race-lobby';
 import type { RaceSession } from '@rotp/race-lobby';
 import { peekInputManager } from '@app/input/input-manager/peek-input-manager';
+import { markNow } from '@app/game/race-proof';
 import { useRunStore } from '@app/stores/run-store';
 import type { Reporting } from './race-lobby.type';
 import { PROGRESS_EVERY_MS, REPORT_GAP_MS } from './race-lobby.constants';
@@ -25,8 +26,10 @@ const progressNow = ({ session: { report, state }, told }: Reporting): boolean =
   }
   if (isHostedRace(state)) return false;
   const values = raceProgressNow();
-  if (values[0] === told.done || !report.progress({ values })) return false;
-  [told.done] = values;
+  const mark = markNow();
+  if (values[0] === told.done && mark === told.mark) return false;
+  if (!report.progress({ values, ...(mark === null ? {} : { text: mark }) })) return false;
+  Object.assign(told, { done: values[0], mark });
   return true;
 };
 
@@ -64,7 +67,7 @@ const start = (profileId: string, session: RaceSession): void => {
   });
   current.reporting = {
     profileId, session,
-    told: { started: false, ended: false, paused: false, done: -1, sentAt: 0 },
+    told: { started: false, ended: false, paused: false, done: -1, mark: null, sentAt: 0 },
     stop: () => {
       clearInterval(timer);
       unfollow();

@@ -33,6 +33,7 @@
   "visibility.all": "Checki i miejsce",
   "visibility.finished": "Kto skończył",
   "visibility.end": "Nic do samego końca",
+  "visibility.hidden-note": "Sprawdzenie przez powtórkę dowodzi wtedy mniej: lobby przekazuje tylko ostatni odcisk każdej rozgrywki.",
   "countdown.label": "Odliczanie",
   "countdown.seconds": "{seconds} s",
   "late.label": "Można dołączyć później",

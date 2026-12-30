@@ -1,2 +1,3 @@
 /* @layer shared-input @kind barrel */
-export { withRoleButtons } from './with-role-buttons';
+export { menuUse } from './menu-use';
+export { roleBinding } from './role-binding';

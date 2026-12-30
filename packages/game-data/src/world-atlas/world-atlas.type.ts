@@ -7,7 +7,7 @@ type AtlasCell = number;
 type AtlasDirection = 0 | 1 | 2 | 3;
 
 type AtlasWayKind =
-  | 'door' | 'stairs' | 'hole' | 'entrance' | 'warp' | 'whirlpool' | 'border' | 'hookshot' | 'edge';
+  | 'door' | 'stairs' | 'hole' | 'entrance' | 'warp' | 'whirlpool' | 'border' | 'hookshot' | 'edge' | 'trick';
 
 type AtlasMove = readonly [from: AtlasCell, to: AtlasCell, cost: number];
 
@@ -44,9 +44,13 @@ interface AtlasPlaceRecord {
   ways: readonly AtlasWay[];
 }
 
-interface AtlasCheckRecord {
+interface AtlasSpots {
   place: AtlasPlaceId;
   cells: readonly AtlasCell[];
+}
+
+interface AtlasCheckRecord extends AtlasSpots {
+  door?: AtlasSpots;
 }
 
 interface AtlasFile {
@@ -56,5 +60,5 @@ interface AtlasFile {
 }
 
 export type {
-  AtlasBorder, AtlasCell, AtlasCheckRecord, AtlasFile, AtlasPlaceId, AtlasPlaceRecord, AtlasThing, AtlasWay, AtlasWayKind,
+  AtlasBorder, AtlasCell, AtlasCheckRecord, AtlasFile, AtlasPlaceId, AtlasPlaceRecord, AtlasSpots, AtlasThing, AtlasWay, AtlasWayKind,
 };

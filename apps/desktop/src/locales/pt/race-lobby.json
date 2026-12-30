@@ -33,6 +33,7 @@
   "visibility.all": "Checks e posição",
   "visibility.finished": "Quem terminou",
   "visibility.end": "Nada até o fim",
+  "visibility.hidden-note": "A verificação por repetição prova então menos: a sala só repassa a última impressão digital de cada partida.",
   "countdown.label": "Contagem",
   "countdown.seconds": "{seconds} segundos",
   "late.label": "Pode entrar atrasado",
