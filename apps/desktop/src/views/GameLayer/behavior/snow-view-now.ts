@@ -8,9 +8,9 @@ import { NOON } from './useSeasonSnow.constants';
 import type { SnowFrame } from './useSeasonSnow.type';
 import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 
-const snowViewNow = (setting: SeasonSetting, { picture, isLit, time }: SnowFrame): SnowView | null => {
+const snowViewNow = (setting: SeasonSetting, { isLit, time }: Pick<SnowFrame, 'isLit' | 'time'>): SnowView | null => {
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo(), { project } = useLightStudioStore.getState();
-  if (!core || !colors || !viewport || !project || core.mask.width !== picture.width || core.mask.height !== picture.height) return null;
+  if (!core || !colors || !viewport || !project) return null;
   const { viewLeft, viewTop } = viewOrigin(viewport);
   return {
     core, colors, project, setting, isLit, time, hour: useDayClockStore.getState().hour ?? NOON, shower: weatherNow.latest().snow, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,

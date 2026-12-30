@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind data */
 const SHOW_HEAD = `
+in vec2 v_at;
 uniform sampler2D u_picture;
 uniform sampler2D u_depth;
 uniform sampler2D u_look;
@@ -7,7 +8,6 @@ uniform usampler2D u_mask;
 uniform usampler2D u_entries;
 uniform sampler2D u_palette;
 uniform vec2 u_origin;
-uniform vec2 u_view;
 uniform vec2 u_home;
 uniform vec2 u_size;
 uniform vec4 u_bodies[64];

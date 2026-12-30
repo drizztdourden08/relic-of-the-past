@@ -52,10 +52,10 @@ vec3 underVeil(vec3 full, vec3 paint, ivec2 at) {
 }
 
 void main() {
-  ivec2 at = ivec2(gl_FragCoord.x, u_view.y - gl_FragCoord.y);
+  ivec2 at = ivec2(v_at);
   vec2 place = vec2(at) + u_origin;
   uvec2 mask = texelFetch(u_mask, at, 0).rg;
-  vec3 color = texelFetch(u_picture, at, 0).rgb;
+  vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
   o_color = vec4(color, 1.0);
   bool isInside = all(greaterThanEqual(place, vec2(0.0))) && all(lessThan(place, u_size));
   if (!isInside && u_isFirst < 0.5) discard;

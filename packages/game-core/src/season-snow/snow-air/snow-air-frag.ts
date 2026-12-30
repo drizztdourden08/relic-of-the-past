@@ -50,7 +50,7 @@ void main() {
   o_color = vec4(0.0);
   ivec2 cell = ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0));
   uint layer = texelFetch(u_mask, cell, 0).r;
-  vec4 art = texelFetch(u_picture, cell, 0);
+  vec4 art = texelFetch(u_picture, ivec2(clamp(v_at, vec2(0.0), u_frame - 0.01) * vec2(textureSize(u_picture, 0)) / u_frame), 0);
   int mark = int(round((1.0 - art.a) * 255.0));
   if (mark == 0 || layer == 4u || layer == 5u) return;
   vec3 seen = sqrt(clamp(art.rgb * art.rgb * texture(u_lit, v_at / u_frame).rgb * 2.0, 0.0, 1.0));
