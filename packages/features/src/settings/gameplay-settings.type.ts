@@ -4,7 +4,6 @@ interface GameplaySettings {
   prefillFileName: boolean;
   extendedLetters: boolean;
   namesInTrackers: boolean;
-  jaFileSelectStyle: boolean;
   turnWhileDashing: boolean;
   allowDiving: boolean;
   mirrorToDarkworld: boolean;

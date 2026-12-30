@@ -25,7 +25,7 @@ const MAP_MEMORY_AT = {
   rooms: ROOMS_AT, areaFlags: AREA_FLAGS_AT, screens: SCREENS_AT, seen: SCREENS_AT + SRM_MAP_SCREENS_COUNT,
 } as const;
 
-const SEEN_KINDS: readonly SeenKind[] = ['chest', 'floor', 'light'];
+const SEEN_KINDS: readonly SeenKind[] = ['chest', 'floor', 'light', 'place'];
 
 const SEEN_STRIDE = 3;
 

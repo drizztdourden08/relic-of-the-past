@@ -9,7 +9,7 @@ const roomPlaces = ({ core, view }: LiveFrame, { before, scene, index }: RoomSta
   const placeOf = (room: number, lit: LightScene): LightFrame['places'][number] => {
     const home = [(room % ROOM_GRID) * AREA_PX, Math.floor(room / ROOM_GRID) * AREA_PX] as const;
     const corner = { left: view.left - home[0], top: view.top - home[1] };
-    return { ...corner, home, casts: standingCasts(core.casts, { ...corner, isRoom: true }, lit) };
+    return { ...corner, home, casts: standingCasts(core.casts, { ...corner, isRoom: true, mask: core.mask }, lit) };
   };
   return [...(before ? [placeOf(before.index, before.scene)] : []), ...(scene ? [placeOf(index, scene)] : [])];
 };
