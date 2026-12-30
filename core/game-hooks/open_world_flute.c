@@ -26,6 +26,15 @@ bool GameHook_FluteIsHeard(bool vendored) {
   return vendored || (OpenWorld_On(kOpenWorld_DarkFlute) && IsOutside());
 }
 
+uint16 OpenWorld_BirdPlacesFrom(bool dark) {
+  if (Flight_On())
+    return Flight_OfferedFrom(dark);
+  uint16 own = (1 << kLandingSpots) - 1;
+  if (!dark)
+    return own;
+  return OpenWorld_On(kOpenWorld_DarkFlute) ? (uint16)(own << kLandingSpots) : 0;
+}
+
 uint16 GameHook_BirdLanding(int k, uint16 vendored) {
   if (k >= kLandingSpots)
     return vendored;

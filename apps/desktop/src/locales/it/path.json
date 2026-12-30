@@ -24,6 +24,7 @@
   "screens.label": "Numero di schermate",
   "screens.description": "Una piccola riga dice quante schermate mancano.",
   "news.screens": "{count, plural, one {Ancora # schermata} other {Ancora # schermate}}",
+  "news.fly": "Vola da qui: {place}",
   "news.not-yet": "Non puoi ancora arrivarci.",
   "news.hidden": "Qui è nascosto qualcosa.",
   "news.unknown": "Per questo controllo non si conosce una via.",

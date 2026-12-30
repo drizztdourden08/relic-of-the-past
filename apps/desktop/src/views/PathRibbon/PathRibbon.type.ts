@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { LogicTrickId } from '@rotp/randomizer';
+import type { PathNews, PathNewsFacts } from '@app/stores/path-guide-store';
 
 interface PathRibbonProps {
   width: number;
@@ -14,9 +15,19 @@ interface PathTrickProps {
   trick: LogicTrickId | null;
 }
 
+interface PathNewsRead extends Omit<PathNewsFacts, 'palace'> {
+  news: PathNews;
+  place: string;
+  isFresh: boolean;
+}
+
+interface PathFlyProps {
+  landing: number | null;
+}
+
 interface LayerWatch {
   look: (isShown: boolean) => boolean;
   stop: () => void;
 }
 
-export type { LayerWatch, PathNewsProps, PathRibbonProps, PathTrickProps };
+export type { LayerWatch, PathFlyProps, PathNewsProps, PathNewsRead, PathRibbonProps, PathTrickProps };

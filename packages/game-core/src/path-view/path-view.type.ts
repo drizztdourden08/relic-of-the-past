@@ -10,4 +10,10 @@ interface PathCameFrom {
   y: number;
 }
 
-export type { PathCameFrom, PathCover };
+interface PathBird {
+  fromLight: readonly number[];
+  fromDark: readonly number[];
+  hearsRabbit: boolean;
+}
+
+export type { PathBird, PathCameFrom, PathCover };

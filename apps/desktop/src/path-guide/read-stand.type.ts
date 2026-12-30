@@ -1,10 +1,10 @@
 /* @layer renderer-lib @kind types */
 import type { WalkField } from '@rotp/game-core';
+import type { Possessions } from '@rotp/navigation';
 import type { PathOrder } from './path-guide.type';
 
-interface PathHouse {
+interface PathHouse extends Required<Pick<Possessions, 'asLink' | 'bird'>> {
   palace: number | null;
-  asLink: boolean;
 }
 
 interface StandReading {
