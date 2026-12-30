@@ -3,7 +3,7 @@ import { isFrameId, layoutRootsOf, pagePathsOf, valueAt } from '../layout-roots'
 import { walkNodes } from '../node-edits';
 import { nodeTitle } from '../node-name';
 import { wordsAt } from '../words-text';
-import { EMPTY_REFS } from './layout-refs.constants';
+import { EMPTY_REFS, PAGED_PLACES } from './layout-refs.constants';
 import { placeOf } from './place-of';
 import type { HudContainer } from '@rotp/hud';
 import type { LayoutRef, LayoutRefs, LayoutRefsInput } from './layout-refs.type';
@@ -22,7 +22,7 @@ const pagesOf = ({ layout, say }: LayoutRefsInput): readonly LayoutRef[] =>
 const layoutRefsOf = (input: LayoutRefsInput): LayoutRefs => {
   const { layout, rootKey, place = placeOf(input.rootKey) } = input;
   const near = layoutRootsOf(layout).filter((root) =>
-    root.key === rootKey || (place === 'menu' && placeOf(root.key) === 'menu'));
+    root.key === rootKey || (PAGED_PLACES.has(place) && placeOf(root.key) === place));
   return {
     place,
     nodes: near.flatMap((root) => nodesOf(input, root.node)),
