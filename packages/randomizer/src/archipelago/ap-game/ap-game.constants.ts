@@ -5,7 +5,7 @@ const AP_ID_BASE = 0x52500000;
 
 const AP_ITEM_ID_OFFSET = 0x10000;
 
-const AP_WORLD_VERSION = '0.15.0';
+const AP_WORLD_VERSION = '0.16.0';
 
 const WORLD_MODULE_NAME = 'relic_of_the_past';
 

@@ -9,6 +9,7 @@
 // `-I ../game-hooks`), so the meaning of a value is defined once.
 
 // main_module_index values (the engine's top-level game mode).
+#define MODULE_PRE_OVERWORLD 8  // Module08_OverworldLoad: the overworld loads as Link leaves a room
 #define MODULE_PRE_DUNGEON 6   // Module_PreDungeon: entrance load, the room comes up under force blank
 #define MODULE_DUNGEON 7   // indoor gameplay (house / cave / palace)
 #define MODULE_OVERWORLD 9   // outdoor gameplay
