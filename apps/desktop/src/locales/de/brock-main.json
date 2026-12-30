@@ -31,5 +31,8 @@
   "folder.question": "Darf {name} den Ordner {folder} lesen und beschreiben?",
   "folder.allow": "Erlauben",
   "folder.deny": "Nicht jetzt",
-  "storage.export.pickFolder": "Ziel für den Exportordner wählen"
+  "storage.export.pickFolder": "Ziel für den Exportordner wählen",
+  "dialog.filter.all": "Alle Dateien",
+  "dialog.filter.files": "Dateien",
+  "storage.filter.zip": "ZIP-Archiv"
 }

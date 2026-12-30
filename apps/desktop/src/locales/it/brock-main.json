@@ -31,5 +31,8 @@
   "folder.question": "Consentire a {name} di leggere e scrivere nella cartella {folder}?",
   "folder.allow": "Consenti",
   "folder.deny": "Non ora",
-  "storage.export.pickFolder": "Scegli dove mettere la cartella di esportazione"
+  "storage.export.pickFolder": "Scegli dove mettere la cartella di esportazione",
+  "dialog.filter.all": "Tutti i file",
+  "dialog.filter.files": "File",
+  "storage.filter.zip": "Archivio ZIP"
 }
