@@ -32,10 +32,10 @@ vec3 fromShore(vec2 frame, vec4 shore) {
   float level = log2(max(1.0, float(textureSize(u_picture, 0).x) / u_frame.x * radius * 0.36));
   vec3 sum = vec3(0.0);
   float weight = 0.0;
-  for (int tap = 0; tap < 28; tap += 1) {
-    float turn = float(tap) * 2.39996, reach = max(radius, tap > 19 ? 14.0 : 0.0) * sqrt((float(tap) + 0.5) / 28.0);
-    vec2 there = clamp(home + vec2(cos(turn), sin(turn)) * reach, low + 0.5, high - 0.5);
-    float counts = isGround(there) ? (tap > 19 ? 0.002 : 1.0) : 0.00001;
+  for (int tap = 0; tap < 44; tap += 1) {
+    float turn = float(tap) * 2.39996, reach = max(radius, tap > 35 ? 14.0 : 0.0) * sqrt((float(tap) + 0.5) / 44.0);
+    vec2 there = clamp(home + vec2(cos(turn), sin(turn)) * reach + alongBorder(past, float(tap)), low + 0.5, high - 0.5);
+    float counts = isGround(there) ? (tap > 35 ? 0.002 : 1.0) : 0.00001;
     sum += textureLod(u_picture, there / u_frame, level).rgb * counts;
     weight += counts;
   }

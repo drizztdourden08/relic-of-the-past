@@ -4,6 +4,7 @@ const float DIMMEST = 0.6;
 const float WIDEST_BLUR = 30.0;
 const float DRIFT = 26.0;
 const float STRIP = 32.0;
+const float LONGEST_SMEAR = 66.0;
 
 float foldHash(vec2 at) {
   vec3 p = fract(vec3(at.xyx) * 0.1031);
@@ -31,6 +32,12 @@ float farShare(vec2 past, vec2 margin) {
 }
 
 float blurAt(float past) { return WIDEST_BLUR * smoothstep(-9.0, 90.0, past); }
+
+vec2 alongBorder(vec2 past, float tap) {
+  vec2 beside = past.yx / max(past.x + past.y, 0.01);
+  float far = max(past.x, past.y), step = fract((tap + 0.5) * 0.61803) * 2.0 - 1.0;
+  return beside * step * (0.35 + 0.65 * abs(step)) * LONGEST_SMEAR * smoothstep(3.0, 44.0, far);
+}
 
 float dimmed(float share) { return mix(1.0, DIMMEST, share * share * (3.0 - 2.0 * share)); }
 `;

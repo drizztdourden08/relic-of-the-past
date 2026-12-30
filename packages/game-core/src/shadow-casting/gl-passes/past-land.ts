@@ -59,13 +59,13 @@ float inBlur(uvec2 mask, float edge) {
   return isPlain ? 1.0 - smoothstep(-STARTS_BEFORE - 18.0, -STARTS_BEFORE, edge) : 1.0;
 }
 
-vec3 blurred(vec2 frame, vec3 sharp, float edge) {
+vec3 blurred(vec2 frame, vec3 sharp, float edge, vec2 past) {
   float radius = blurAt(edge);
   vec3 sum = vec3(0.0);
   float weight = 0.0;
-  for (int tap = 0; tap < 36; tap += 1) {
-    float turn = float(tap) * 2.39996, reach = radius * sqrt((float(tap) + 0.5) / 36.0);
-    vec4 there = texture(u_soft, clamp((frame + vec2(cos(turn), sin(turn)) * reach) / u_frame, 0.0, 1.0));
+  for (int tap = 0; tap < 48; tap += 1) {
+    float turn = float(tap) * 2.39996, reach = radius * sqrt((float(tap) + 0.5) / 48.0);
+    vec4 there = texture(u_soft, clamp((frame + vec2(cos(turn), sin(turn)) * reach + alongBorder(past, float(tap))) / u_frame, 0.0, 1.0));
     sum += there.rgb;
     weight += there.a;
   }
