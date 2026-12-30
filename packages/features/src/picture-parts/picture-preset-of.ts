@@ -4,9 +4,7 @@ import { PICTURE_PARTS } from './all-picture-parts.constants';
 import { isPicturePartOn } from './is-picture-part-on';
 import { GROUP_MASTERS, PART_GROUPS } from './picture-parts.constants';
 import type { PicturePreset } from './picture-parts.type';
-import { PRESET_MASTERS } from './picture-presets.constants';
-
-const PRESETS = Object.keys(PRESET_MASTERS) as PicturePreset[];
+import { PICTURE_PRESETS, PRESET_MASTERS } from './picture-presets.constants';
 
 const hasMastersOf = (settings: GraphicsSettings, preset: PicturePreset): boolean => {
   const masters = PRESET_MASTERS[preset];
@@ -16,7 +14,7 @@ const hasMastersOf = (settings: GraphicsSettings, preset: PicturePreset): boolea
 const picturePresetOf = (settings: GraphicsSettings): PicturePreset | null => {
   const isWhole = PICTURE_PARTS.every((part) => !settings[GROUP_MASTERS[PART_GROUPS[part]]] || isPicturePartOn(settings, part));
   const isDry = settings.hdWeather && settings.rainShowers === 'off';
-  return isWhole && !isDry ? PRESETS.find((preset) => hasMastersOf(settings, preset)) ?? null : null;
+  return isWhole && !isDry ? PICTURE_PRESETS.find((preset) => hasMastersOf(settings, preset)) ?? null : null;
 };
 
 export { picturePresetOf };

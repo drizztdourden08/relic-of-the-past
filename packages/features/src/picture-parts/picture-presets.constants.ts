@@ -5,4 +5,6 @@ const PRESET_MASTERS = {
   everything: { postProcessingShadows: true, hdWater: true, hdWeather: true, overworldEdgeEffect: true },
 } as const;
 
-export { PRESET_MASTERS };
+const PICTURE_PRESETS = Object.keys(PRESET_MASTERS) as (keyof typeof PRESET_MASTERS)[];
+
+export { PICTURE_PRESETS, PRESET_MASTERS };
