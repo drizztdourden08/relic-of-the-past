@@ -1,28 +1,22 @@
 /* @layer bridge-wasm @kind logic */
 import { valueAt } from '../atlas';
-import type { AtlasGraph } from '../atlas';
-import { BY_FLUTE, FIRST_SPECIAL_AREA, FLUTE_COST, ORIGINAL_BIRD } from './route.constants';
-import type { SearchMove, SearchRun, SearchStep } from './search-run.type';
+import { hearsHim } from './hears-him';
+import { BY_FLUTE, FLUTE_COST, ORIGINAL_BIRD } from './route.constants';
+import type { SearchMove, SearchRun } from './search-run.type';
 
-const isUnderSky = (graph: AtlasGraph, { node }: SearchStep): boolean => {
-  const place = graph.places[valueAt(graph.place, node)];
-  return place !== undefined && !place.indoors && place.index < FIRST_SPECIAL_AREA && graph.swims[node] !== 1;
-};
-
-const flying = ({ graph, open, has, reach }: SearchRun): SearchMove => {
-  const { fromLight, fromDark, hearsRabbit } = has.bird ?? ORIGINAL_BIRD;
-  const hasFlown = { light: false, dark: false };
+const flying = (run: SearchRun): SearchMove => {
+  const { graph, has, reach } = run;
+  const { fromLight, fromDark } = has.bird ?? ORIGINAL_BIRD;
+  const left = { light: fromLight, dark: fromDark };
   return (step) => {
-    const { node, spot, spent, asLink } = step;
-    const isDark = graph.places[valueAt(graph.place, node)]?.isDarkWorld === true;
-    const world = isDark ? 'dark' : 'light';
-    const isMute = !asLink && open.isRabbitIn(valueAt(graph.place, node)) && !hearsRabbit;
-    if (hasFlown[world] || isMute || !isUnderSky(graph, step)) return;
-    hasFlown[world] = true;
-    for (const landing of isDark ? fromDark : fromLight) {
+    const { node, spot, spent } = step;
+    const world = graph.places[valueAt(graph.place, node)]?.isDarkWorld === true ? 'dark' : 'light';
+    if (left[world].length === 0 || !hearsHim(run, step)) return;
+    for (const landing of left[world]) {
       const to = valueAt(graph.flights, landing, -1);
       if (to >= 0) reach(to, spent + FLUTE_COST, spot, BY_FLUTE - landing);
     }
+    left[world] = [];
   };
 };
 

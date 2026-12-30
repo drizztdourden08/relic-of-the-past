@@ -21,6 +21,11 @@ interface PathNewsRead extends Omit<PathNewsFacts, 'palace'> {
   isFresh: boolean;
 }
 
+interface PathShutProps {
+  news: Exclude<PathNews, 'none' | 'looking' | 'shown' | 'trick' | 'fly'>;
+  place: string;
+}
+
 interface PathFlyProps {
   landing: number | null;
 }
@@ -30,4 +35,4 @@ interface LayerWatch {
   stop: () => void;
 }
 
-export type { LayerWatch, PathFlyProps, PathNewsProps, PathNewsRead, PathRibbonProps, PathTrickProps };
+export type { LayerWatch, PathFlyProps, PathNewsProps, PathNewsRead, PathRibbonProps, PathShutProps, PathTrickProps };

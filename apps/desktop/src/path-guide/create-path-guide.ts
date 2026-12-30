@@ -66,7 +66,7 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
       const hasMoved = watch.look(viewport);
       if (hasMoved || target === null) drawing.leave();
       const isLost = drawing.move(feetOf(viewport), seconds);
-      isDue ||= now !== asked || hasMoved || isLost || watch.hasLeftRefusal();
+      isDue ||= [now !== asked, hasMoved, isLost, watch.hasLeftRefusal()].includes(true);
       asked = now;
       if (target !== null && isDue && !isBusy && watch.isSettled()) void look(target);
       return drawing.shown();
