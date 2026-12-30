@@ -117,7 +117,7 @@ numbers describe the button being drawn: `slot`, `filled`, `action`, `amount`, `
 the button stands (-1, 0 or 1). `cross` is 1 when the buttons of the group stand around an empty middle,
 which leaves room there for the letters. `pressed` works in a menu. `keys` is 1 on a keyboard, where the
 arrow keys are keys like the others and no D-pad. `fill` says how much of its square the button picture
-fills: 0.75 for most, 1 where the controller file says so.
+fills: 0.75 for most, another number where the controller file says so, and below 0.75 the picture is larger than its place.
 
 | Field | What it does |
 |-------|--------------|
