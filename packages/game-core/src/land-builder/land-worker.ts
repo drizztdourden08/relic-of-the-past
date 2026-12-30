@@ -1,7 +1,8 @@
-/* @layer renderer-lib @kind logic */
-import { landMoves, makeLand } from '@rotp/game-core/land-builder';
-import type { ShadowCastingProject } from '@rotp/game-core/shadow-casting-types';
+/* @layer bridge-wasm @kind logic */
+import type { ShadowCastingProject } from '../shadow-casting-types';
 import type { LandAnswer, LandSlip } from './land-builder.type';
+import { landMoves } from './land-moves';
+import { makeLand } from './make-land';
 
 const now: { project: ShadowCastingProject | null } = { project: null };
 

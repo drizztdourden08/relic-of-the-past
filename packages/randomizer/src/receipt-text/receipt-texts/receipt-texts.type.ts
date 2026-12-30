@@ -79,10 +79,18 @@ interface PondTexts {
   wishClosed: Lines;
 }
 
+interface FreeGiftTexts {
+  ask: Lines;
+  prompt: Lines;
+  yes: string;
+  award: Lines;
+}
+
 interface DemandTexts {
   amounts: Readonly<Record<ShopCountedCurrency, PluralForms>>;
   bottles: Readonly<Record<ShopBottleContent, PluralForms>>;
   pronoun: PluralForms | null;
+  free: FreeGiftTexts;
   itemAsk: Lines;
   itemPrompt: Lines;
   itemRefuse: Lines;

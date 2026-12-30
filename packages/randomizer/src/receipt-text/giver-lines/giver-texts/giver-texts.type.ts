@@ -5,6 +5,7 @@ interface GiverTexts {
   uncle: Speech;
   zoraGreets: Question;
   zoraPrice: Question;
+  zoraFree: Question;
   zoraSells: Speech;
   sickKid: Speech;
   oldMan: Speech;
@@ -12,6 +13,7 @@ interface GiverTexts {
   mazeStart: Speech;
   mazeRace: Speech;
   merchantOffers: Question;
+  merchantFree: Question;
   merchantSoldOut: Speech;
   smithsWelcome: Question;
   smithsAlone: Speech;

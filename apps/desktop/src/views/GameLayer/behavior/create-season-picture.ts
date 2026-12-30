@@ -1,6 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { armLightScene, createLiveSeason, createSeasonLands, createSeasonRenderer } from '@rotp/game-core';
-import { askSeasonWorker } from '@app/game/season-lands';
+import { armLightScene, askSeasonWorker, createLiveSeason, createSeasonLands, createSeasonRenderer } from '@rotp/game-core';
 import { SEASON_USER } from './useSeasons.constants';
 import type { SeasonPicture } from './useSeasons.type';
 
