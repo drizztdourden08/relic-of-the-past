@@ -5,7 +5,7 @@ import type { useTrackerFeed } from '@drizztdourden08/brock-randomizer/renderer'
 import type { TrackerReading } from '@drizztdourden08/brock-randomizer/tracker';
 import type { ViewMode } from '../../compounds/ChecksTracker';
 import type { runKindOfSession } from '../../game/randomizer-client';
-import type { PlacementView, SessionStoreState } from '../../game/randomizer-client';
+import type { NamedPlacementView, SessionStoreState } from '../../game/randomizer-client';
 
 interface TrackerDataOptions {
   initialGrouping?: GroupDimension[];
@@ -59,7 +59,7 @@ interface UntoldPrizesInputs {
 }
 
 interface TrackerRun {
-  placementView: PlacementView;
+  placementView: NamedPlacementView;
   run: RunContext;
 }
 

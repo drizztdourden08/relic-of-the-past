@@ -1,18 +1,21 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../gl-passes';
+import { windowLevel } from '../windows';
 import { colorOf } from './color-of';
-import { LAMP_LIMIT } from './renderer.constants';
+import { LAMP_LIMIT, LAMP_STEPS } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { SceneSlot } from './renderer.type';
 
-const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }: SceneSlot): void => {
-  if (!scene || baked.lamps) return;
+const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }: SceneSlot, hour: number): void => {
+  if (!scene) return;
   const { width, height } = scene;
   const lamps = scene.lamps.slice(0, LAMP_LIMIT);
+  const levels = lamps.map(({ hours }) => (hours ? Math.round(windowLevel(hours, hour) * LAMP_STEPS) / LAMP_STEPS : 1)), key = `lit ${levels.join()}`;
+  if (baked.lamps === key) return;
   const places = new Float32Array(LAMP_LIMIT * 4), colors = new Float32Array(LAMP_LIMIT * 4);
   for (const [at, lamp] of lamps.entries()) {
     places.set([lamp.x, lamp.y, lamp.height, lamp.isWindow ? -lamp.radius : lamp.radius], at * 4);
-    colors.set([...colorOf(lamp.color, 1), lamp.strength], at * 4);
+    colors.set([...colorOf(lamp.color, 1), lamp.strength * (levels[at] ?? 1)], at * 4);
   }
   layers.lamps = fitLayer(gl, layers.lamps, width, height);
   passes.lamps.run({
@@ -20,7 +23,7 @@ const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }:
     textures: { u_surface: textures.surface, u_plan: textures.plan },
     vectors: { u_size: [width, height] }, ints: { u_count: lamps.length }, lists: { u_lamps: places, u_colors: colors },
   });
-  baked.lamps = true;
+  baked.lamps = key;
 };
 
 export { bakeLamps };

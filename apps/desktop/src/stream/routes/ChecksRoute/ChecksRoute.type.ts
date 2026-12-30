@@ -6,6 +6,7 @@ interface FoundCheck {
   check: CheckRecord;
   item?: ItemId;
   foreignItem?: string;
+  picture?: string;
 }
 
 interface CountBarProps {

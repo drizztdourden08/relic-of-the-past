@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { isLayerHidden } from '../../hd-weather/core-weather';
+import { weatherNow } from '../../hd-weather/weather-now';
 import { createClock, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
@@ -21,7 +22,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const inside = createLiveRoom(renderer, mixer);
 
   const follow = ({ project, core, time }: LiveFrame): void => {
-    const isWanted = isLit(project, core);
+    const isWanted = weatherNow.at(time).grove === 0 && isLit(project, core);
     if (isCut(places.area(), core)) {
       state.strength = 0;
       places.clear();
