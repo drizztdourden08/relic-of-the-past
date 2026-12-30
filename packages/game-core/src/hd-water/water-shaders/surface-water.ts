@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const SURFACE_WATER = `
 struct Swell { float high; vec2 slope; float light; };
 

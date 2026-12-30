@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const CLASS_FRAG = `#version 300 es
 precision highp float;
 precision highp usampler2D;

@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind data */
+/* @layer bridge-wasm @kind constants */
 const CORE_WORDS = { data: 0, size: 1, colors: 2, brightness: 3, isVeilHalf: 4, shiftX: 5, shiftY: 6 } as const;
 const CORE_WORD_COUNT = 7;
 const ENTRY_PLANES = 2;

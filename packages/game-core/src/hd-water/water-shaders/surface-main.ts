@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const SURFACE_MAIN = `
 vec3 artAt(vec2 frame) {
   vec2 texels = vec2(textureSize(u_picture, 0));

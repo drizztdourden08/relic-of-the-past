@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const FIELD_FRAG = `#version 300 es
 precision highp float;
 in vec2 v_at;

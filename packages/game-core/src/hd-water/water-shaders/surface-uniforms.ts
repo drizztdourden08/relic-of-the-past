@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const SURFACE_UNIFORMS = `#version 300 es
 precision highp float;
 precision highp usampler2D;

@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const SURFACE_FALLS = `
 vec3 fallingWater(vec2 area) {
   vec2 at = area + u_home;

@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const SURFACE_WAVES = `
 float ridge(vec2 at) { return 1.0 - abs(noise(at) * 2.0 - 1.0); }
 

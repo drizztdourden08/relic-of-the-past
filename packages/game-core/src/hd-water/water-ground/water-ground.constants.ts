@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind data */
+/* @layer bridge-wasm @kind constants */
 import type { WaterLooks, WaterPlane } from './water-ground.type';
 
 const WATER_CLASS = { none: 0, dark: 1, deep: 2, foam: 3, shallow: 4 } as const;

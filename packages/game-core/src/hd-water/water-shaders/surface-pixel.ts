@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer bridge-wasm @kind data */
 const SURFACE_PIXEL = `
 float shoreOf(vec4 field) { return (field.r - 0.5) * 48.0; }
 
