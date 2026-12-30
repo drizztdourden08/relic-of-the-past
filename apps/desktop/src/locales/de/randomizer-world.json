@@ -925,7 +925,7 @@
   "block.traps.take": "Wie viel verloren geht",
   "block.traps.take.help": "Der Teil der Herzen, Rubine, Magie, Bomben oder Pfeile, die du gerade hast.",
   "block.traps.look": "Wie eine Falle aussieht",
-  "block.traps.look.help": "Im Regal, am Boden und über deinem Kopf. Der Text sagt immer die Wahrheit.",
+  "block.traps.look.help": "Im Regal und am Boden. Hast du sie, erschrickt Link und hält hoch, was es wirklich ist.",
   "block.traps.look.itself": "Wie eine Falle: ein Totenkopf",
   "block.traps.look.good": "Wie ein guter Gegenstand",
   "block.traps.look.mixed": "Mal so, mal so",

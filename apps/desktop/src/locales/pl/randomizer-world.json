@@ -925,7 +925,7 @@
   "block.traps.take": "Ile przepada",
   "block.traps.take.help": "Część serc, rupii, magii, bomb lub strzał, które masz w tej chwili.",
   "block.traps.look": "Jak wygląda pułapka",
-  "block.traps.look.help": "Na półce, na ziemi i nad głową. Tekst zawsze mówi prawdę.",
+  "block.traps.look.help": "Na półce i na ziemi. Gdy ją weźmiesz, Link się wzdryga i pokazuje, czym jest naprawdę.",
   "block.traps.look.itself": "Jak pułapka: czaszka",
   "block.traps.look.good": "Jak dobry przedmiot",
   "block.traps.look.mixed": "Raz tak, raz tak",
