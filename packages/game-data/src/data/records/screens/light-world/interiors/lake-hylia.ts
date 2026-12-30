@@ -58,7 +58,7 @@ const LW_INTERIORS_LAKE_HYLIA_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'light',
     interiorKind: 'fairy',
-    name: 'Capacity Upgrade',
+    name: 'Hylia Fairy',
     areaId: 'area-013',
     locationId: 'location-018',
     regionId: 'region-113',

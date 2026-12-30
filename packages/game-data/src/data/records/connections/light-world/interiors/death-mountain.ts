@@ -41,7 +41,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_CONNECTIONS: ConnectionRecord[] = [
     toConnectionId: 'connection-1310',
     kind: 'stairs',
     placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
-    canExit: true,
+    canExit: false,
     tags: ['tag-076'],
   },
   {
@@ -65,7 +65,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_CONNECTIONS: ConnectionRecord[] = [
   {
     id: 'connection-1307',
     screenId: 'screen-163',
-    toConnectionId: 'connection-333',
+    toConnectionId: 'connection-392',
     kind: 'entrance',
     placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
     canExit: true,
@@ -456,7 +456,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_CONNECTIONS: ConnectionRecord[] = [
   {
     id: 'connection-394',
     screenId: 'screen-198',
-    toConnectionId: 'connection-392',
+    toConnectionId: 'connection-333',
     kind: 'entrance',
     placement: {
       form: 'border',
@@ -474,7 +474,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_CONNECTIONS: ConnectionRecord[] = [
     toConnectionId: 'connection-393',
     kind: 'stairs',
     placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
-    canExit: false,
+    canExit: true,
     tags: [],
   },
 ];

@@ -17,6 +17,17 @@ type CaveDoorId =
   | 'dark-lake-hylia-ledge-spike-cave' | 'spike-cave' | 'dark-world-hammer-peg-cave' | 'fortune-teller-dark' | 'dark-lake-hylia-fairy'
   | 'dark-lake-hylia-ledge-fairy' | 'dark-desert-fairy' | 'dark-death-mountain-fairy' | 'bonk-fairy-dark';
 
-type EntranceId = DungeonDoorId | CaveDoorId;
+type ShopDoorId =
+  | 'kakariko-shop' | 'lake-hylia-shop' | 'capacity-upgrade' | 'waterfall-of-wishing' | 'dark-death-mountain-shop'
+  | 'village-of-outcasts-shop' | 'dark-lumberjack-shop' | 'dark-potion-shop' | 'dark-lake-hylia-shop' | 'red-shield-shop'
+  | 'pyramid-fairy';
+
+type PassageDoorId =
+  | 'elder-west' | 'elder-east' | 'brothers-west' | 'brothers-east' | 'return-west' | 'return-east'
+  | 'spectacle-west' | 'spectacle-east' | 'spectacle-top' | 'spiral-bottom' | 'spiral-top' | 'ascension-bottom'
+  | 'ascension-top' | 'paradox-bottom' | 'paradox-middle' | 'paradox-top' | 'bumper-bottom' | 'bumper-top'
+  | 'superbunny-bottom' | 'superbunny-top' | 'hookshot-front' | 'hookshot-back';
+
+type EntranceId = DungeonDoorId | CaveDoorId | ShopDoorId | PassageDoorId;
 
 export type { EntranceId };
