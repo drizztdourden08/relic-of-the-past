@@ -17,7 +17,7 @@
   "overworld-edge-effect.label": "Kanteffekt",
   "overworld-edge-effect.description": "Fyll svarta kanter med en suddig spegelbild och animerad uttoning i stället för ren svart",
   "light-and-shadows.label": "Ljus och skuggor",
-  "light-and-shadows.description": "Lägger solljus, långa skuggor och upplysta fönster över originalbilden. Än så länge är Hyrules slott, landet runt Links hus och några platser till klara; alla andra ser ut som förut",
+  "light-and-shadows.description": "Lägger solljus, långa skuggor och upplysta fönster över originalbilden",
   "hd-weather.label": "HD-väder",
   "hd-weather.description": "Byter ut spelets regn, dimma och trädkronor mot finare, med stänk, blixtar och vind. Moln lägger mjuka skuggor över landet. Fungerar med och utan Ljus och skuggor.",
   "rain-showers.label": "Regnskurar",

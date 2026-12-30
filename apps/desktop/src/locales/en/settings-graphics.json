@@ -17,7 +17,7 @@
   "overworld-edge-effect.label": "Edge Effect",
   "overworld-edge-effect.description": "Fill black borders with a blurred mirror reflection and animated decay effect instead of solid black",
   "light-and-shadows.label": "Light and shadows",
-  "light-and-shadows.description": "Put sunlight, long shadows and lit windows over the original picture. So far Hyrule Castle, the land around Link's house and a few more places are set up; every other place looks as before",
+  "light-and-shadows.description": "Put sunlight, long shadows and lit windows over the original picture",
   "hd-weather.label": "HD weather",
   "hd-weather.description": "Replaces the game's rain, mist and forest cover with finer ones, with splashes, lightning and wind. Clouds send soft shadows over the land. Works with or without Light and shadows.",
   "rain-showers.label": "Rain showers",

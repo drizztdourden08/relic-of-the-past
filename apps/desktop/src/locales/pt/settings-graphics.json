@@ -17,7 +17,7 @@
   "overworld-edge-effect.label": "Efeito de borda",
   "overworld-edge-effect.description": "Preenche as bordas pretas com um reflexo espelhado desfocado e efeito de esmaecimento animado, em vez de preto sólido",
   "light-and-shadows.label": "Luz e sombras",
-  "light-and-shadows.description": "Coloca luz do sol, sombras longas e janelas iluminadas sobre a imagem original. Por enquanto o castelo de Hyrule, os arredores da casa de Link e mais alguns lugares estão prontos; os outros continuam como antes",
+  "light-and-shadows.description": "Coloca luz do sol, sombras longas e janelas iluminadas sobre a imagem original",
   "hd-weather.label": "Clima em HD",
   "hd-weather.description": "Troca a chuva, a névoa e as copas das árvores do jogo por versões mais finas, com respingos, relâmpagos e vento. As nuvens lançam sombras suaves sobre a terra. Funciona com ou sem Luz e sombras.",
   "rain-showers.label": "Aguaceiros",
