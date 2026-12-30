@@ -12,6 +12,7 @@ import { drawGround } from './draw-ground';
 import { drawLive } from './draw-live';
 import { drawPicture } from './draw-picture';
 import { drawSky } from './draw-sky';
+import { drawTints } from './draw-tints';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShownPlace } from './renderer.type';
 import { skyLight } from './sky-light';
@@ -25,7 +26,9 @@ const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   }
   const hasSky = drawSky(renderer, inputs);
   const flash = renderer.doors.sky.map((pass) => pass.flash?.(inputs) ?? null).find((found) => found !== null) ?? null;
-  drawCasts(renderer, frame, shown, { light: { flat: sun.flat, share: 1, lamp: null }, isFlash: false });
+  const light = { flat: sun.flat, share: 1, lamp: null };
+  drawCasts(renderer, frame, shown, { light, isFlash: false });
+  drawTints(renderer, frame, shown, light);
   if (flash) drawFlash(renderer, frame, shown, flash);
   drawLive(renderer, frame, shown);
   drawPicture(renderer, frame, shown, { sun, mood, hasGround, hasSky, flash });

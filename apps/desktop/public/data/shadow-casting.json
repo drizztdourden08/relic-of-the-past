@@ -25718,7 +25718,8 @@
         "saturation": 1,
         "contrast": 1,
         "exposure": 1.08,
-        "vignette": 0.14
+        "vignette": 0.14,
+        "drain": 0
       },
       "air": {
         "shafts": 0.1,
@@ -25731,22 +25732,23 @@
     },
     {
       "id": "evening",
-      "name": "Late afternoon",
+      "name": "Golden hour",
       "lamps": 0.8,
       "sun": {
         "direction": 192,
         "elevation": 40,
-        "strength": 0.85,
-        "color": "#ffc28c",
+        "strength": 1.2,
+        "color": "#ff9c4c",
         "softness": 0.9
       },
       "colors": {
-        "shade": "#8c96d8",
-        "shadeStrength": 0.42,
+        "shade": "#9d8cc0",
+        "shadeStrength": 0.38,
         "saturation": 1,
         "contrast": 1,
         "exposure": 1.1,
-        "vignette": 0.42
+        "vignette": 0.36,
+        "drain": 0
       },
       "air": {
         "shafts": 0.16,
@@ -25774,7 +25776,8 @@
         "saturation": 0.9,
         "contrast": 1.05,
         "exposure": 1.55,
-        "vignette": 0.45
+        "vignette": 0.45,
+        "drain": 1
       },
       "air": {
         "shafts": 0,
@@ -25788,21 +25791,22 @@
     {
       "id": "dawn",
       "name": "Dawn after the rain",
-      "lamps": 0.55,
+      "lamps": 1,
       "sun": {
         "direction": 196,
         "elevation": 42,
-        "strength": 0.7,
-        "color": "#ffc4c0",
+        "strength": 0.6,
+        "color": "#ffc0a8",
         "softness": 1.2
       },
       "colors": {
-        "shade": "#a6a6f2",
-        "shadeStrength": 0.56,
+        "shade": "#a9a3d8",
+        "shadeStrength": 0.62,
         "saturation": 0.92,
         "contrast": 0.95,
-        "exposure": 1.14,
-        "vignette": 0.3
+        "exposure": 1.12,
+        "vignette": 0.3,
+        "drain": 0.35
       },
       "air": {
         "shafts": 0.24,
@@ -25814,51 +25818,53 @@
       }
     },
     {
-      "id": "moonlight",
-      "name": "Moonlight",
-      "lamps": 2.3,
+      "id": "morning",
+      "name": "Morning",
+      "lamps": 0.4,
       "sun": {
-        "direction": 212,
-        "elevation": 56,
-        "strength": 0.4,
-        "color": "#d6e2ff",
-        "softness": 0.7
+        "direction": 196,
+        "elevation": 42,
+        "strength": 1,
+        "color": "#ffc07e",
+        "softness": 1.2
       },
       "colors": {
-        "shade": "#6f8be0",
-        "shadeStrength": 0.36,
-        "saturation": 0.95,
-        "contrast": 1.04,
-        "exposure": 1.12,
-        "vignette": 0.4
+        "shade": "#9aa0d6",
+        "shadeStrength": 0.42,
+        "saturation": 0.92,
+        "contrast": 0.95,
+        "exposure": 1.08,
+        "vignette": 0.24,
+        "drain": 0
       },
       "air": {
-        "shafts": 0,
-        "clouds": 0.3,
-        "dust": 0,
-        "bloom": 0.9,
+        "shafts": 0.24,
+        "clouds": 0.15,
+        "dust": 0.35,
+        "bloom": 0.75,
         "depth": 1,
-        "sparkle": 0.8
+        "sparkle": 1.3
       }
     },
     {
       "id": "dusk",
       "name": "Dusk",
-      "lamps": 1.2,
+      "lamps": 1.3,
       "sun": {
         "direction": 192,
         "elevation": 34,
-        "strength": 0.4,
-        "color": "#ff9f86",
+        "strength": 0.5,
+        "color": "#ffae86",
         "softness": 1.1
       },
       "colors": {
-        "shade": "#8481d8",
-        "shadeStrength": 0.48,
+        "shade": "#a79ccf",
+        "shadeStrength": 0.66,
         "saturation": 1,
         "contrast": 1,
-        "exposure": 1.15,
-        "vignette": 0.42
+        "exposure": 1,
+        "vignette": 0.36,
+        "drain": 0.5
       },
       "air": {
         "shafts": 0.16,
@@ -25867,6 +25873,35 @@
         "bloom": 0.6,
         "depth": 1,
         "sparkle": 1.6
+      }
+    },
+    {
+      "id": "moonlight",
+      "name": "Moonlight",
+      "lamps": 2.3,
+      "sun": {
+        "direction": 212,
+        "elevation": 56,
+        "strength": 0.44,
+        "color": "#e8efff",
+        "softness": 0.7
+      },
+      "colors": {
+        "shade": "#8d9ccb",
+        "shadeStrength": 0.33,
+        "saturation": 0.95,
+        "contrast": 1.04,
+        "exposure": 1.08,
+        "vignette": 0.4,
+        "drain": 0.9
+      },
+      "air": {
+        "shafts": 0,
+        "clouds": 0.3,
+        "dust": 0,
+        "bloom": 0.9,
+        "depth": 1,
+        "sparkle": 0.8
       }
     },
     {
@@ -25886,7 +25921,8 @@
         "saturation": 0.94,
         "contrast": 1.05,
         "exposure": 1,
-        "vignette": 0.38
+        "vignette": 0.38,
+        "drain": 0
       },
       "air": {
         "shafts": 0.28,
@@ -25914,7 +25950,8 @@
         "saturation": 0.9,
         "contrast": 1.08,
         "exposure": 0.94,
-        "vignette": 0.42
+        "vignette": 0.42,
+        "drain": 0.6
       },
       "air": {
         "shafts": 0.14,
@@ -25942,7 +25979,8 @@
         "saturation": 0.9,
         "contrast": 1.06,
         "exposure": 0.98,
-        "vignette": 0.42
+        "vignette": 0.42,
+        "drain": 0.3
       },
       "air": {
         "shafts": 0.34,
@@ -26606,23 +26644,27 @@
         "mood": "moonlight"
       },
       {
-        "hour": 4.6,
+        "hour": 4.4,
         "mood": "moonlight"
       },
       {
-        "hour": 6.4,
+        "hour": 6,
         "mood": "dawn"
       },
       {
-        "hour": 8.2,
+        "hour": 7.3,
+        "mood": "morning"
+      },
+      {
+        "hour": 9.5,
         "mood": "day"
       },
       {
-        "hour": 16.5,
+        "hour": 16,
         "mood": "day"
       },
       {
-        "hour": 18.6,
+        "hour": 18.7,
         "mood": "evening"
       },
       {
@@ -26630,7 +26672,7 @@
         "mood": "dusk"
       },
       {
-        "hour": 21.6,
+        "hour": 21.8,
         "mood": "moonlight"
       }
     ],
