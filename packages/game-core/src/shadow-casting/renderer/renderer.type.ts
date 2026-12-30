@@ -16,6 +16,9 @@ interface StandingCast {
   top: number;
   upright: number;
   isUnder: boolean;
+  base: number;
+  lift: number;
+  isRound: boolean;
 }
 
 interface FrameMask {
