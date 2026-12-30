@@ -3839,6 +3839,7 @@ void Dungeon_LoadSprites() {  // 89c290
   sort_sprites_setting = *src++;
   for (int k = 0; *src != 0xff; src += 3)
     k = Dungeon_LoadSingleSprite(k, src) + 1;
+  GameHook_MoveEnemyKey();
 }
 
 void Sprite_ManuallySetDeathFlagUW(int k) {  // 89c2f5
@@ -3941,6 +3942,7 @@ void Overworld_LoadSprites() {  // 89c4ac
   sprcoll_y_base = ((overworld_area_index & 0x3f) >> 2 & 0xe) << 8;
   sprcoll_x_size = sprcoll_y_size = kOverworldAreaSprcollSizes[BYTE(overworld_area_index)] << 8;
   const uint8 *src = GetOverworldSpritePtr(overworld_area_index);
+  const uint8 *list = src;
   uint8 b;
 
   for (; (b = src[0]) != 0xff; src += 3) {
@@ -3948,12 +3950,12 @@ void Overworld_LoadSprites() {  // 89c4ac
       byte_7E0FFD++;
       continue;
     }
-    uint8 x = src[1], y = src[0];
+    uint8 x = src[1], y = src[0], type = GameHook_OutdoorEnemy((src - list) / 3, src[2]);
     GameHook_MazeSpritePlace(src[2], &x, &y);
     uint8 r2 = (y >> 4) << 2;
     uint8 r6 = (x >> 4) + r2;
     uint8 r5 = x & 0xf | y << 4;
-    sprite_where_in_overworld[r5 | r6 << 8] = src[2] + 1;
+    sprite_where_in_overworld[r5 | r6 << 8] = type + 1;
   }
   GameHook_GroveHostPlace();
 }
