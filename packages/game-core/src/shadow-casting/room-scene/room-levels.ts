@@ -8,8 +8,10 @@ import { roomGroups } from './room-groups';
 import { LARGEST_STANDING, LOWER_FLOOR, ROOF_HEIGHT, ROOM_CELLS, STANDING_HEIGHT } from './room-scene.constants';
 import type { RoomFloors, RoomLevels, ShownTiles } from './room-scene.type';
 import { wallDepths } from './wall-depths';
+import { withoutThinRails } from './without-thin-rails';
 
-const roomLevels = ({ pictures, kinds, isLower }: ShownTiles, floors: RoomFloors | null): RoomLevels => {
+const roomLevels = ({ pictures, kinds, isLower, covered }: ShownTiles, known: RoomFloors | null): RoomLevels => {
+  const floors = known && withoutThinRails(known, covered);
   const isRail = (cell: number): boolean => floors?.isRail[cell] === true;
   const isWall = Uint8Array.from(kinds, (kind, cell) => (kind === 'wall' && !isRail(cell) ? 1 : 0));
   const isStanding = Uint8Array.from(kinds, (kind) => (kind === 'standing' ? 1 : 0));

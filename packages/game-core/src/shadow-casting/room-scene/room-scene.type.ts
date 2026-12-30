@@ -8,6 +8,7 @@ type PictureKind = 'wall' | 'standing' | 'floor';
 type GroundKind = PictureKind | 'black';
 
 interface ShownTiles {
+  covered: Uint8Array;
   words: Uint16Array;
   pictures: string[];
   kinds: GroundKind[];
