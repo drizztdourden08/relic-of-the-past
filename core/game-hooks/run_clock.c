@@ -19,6 +19,7 @@
 // 1001 (the sword is out of the pedestal), two facts the game records by itself. Each code is
 // sent once per file entry; the host keeps a split it already has.
 #include "game_hooks_internal.h"
+#include "calculation.h"
 #include "run_clock.h"
 
 #define SLOT_BYTES 0x500
@@ -52,6 +53,7 @@ static uint32 s_hash;
 static uint8 s_seen[(kEventCount + 7) / 8];
 
 static void Emit(int kind, int a, int b) {
+  if (Calculation_IsRunning()) return;
   EM_ASM({ if (typeof window !== 'undefined' && window.__onRunEvent) window.__onRunEvent($0, $1, $2, $3); }, kind, a, b, (int)s_frames);
 }
 

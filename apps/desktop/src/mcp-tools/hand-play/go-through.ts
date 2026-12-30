@@ -6,6 +6,7 @@ import { boxStop } from './box-stop';
 import { buttonMask } from './direction-mask';
 import type { CrossOutcome, CrossRequest, CrossRun, CrossStop } from './go-through.type';
 import { HALT_STOPS } from './halt-stops.constants';
+import { holeMask } from './hole-mask';
 import { EDGE_ORIGIN, EXIT_CHUNK_FRAMES, EXIT_PASS_TILES, EXIT_STALL_FRAMES } from './hand-play.constants';
 import { isCarried } from './is-carried';
 import { laneMask } from './lane-mask';
@@ -40,7 +41,7 @@ const goThrough = async (request: CrossRequest): Promise<CrossOutcome> => {
   const run: CrossRun = { frames: 0, transitions: 0, still: 0 };
   for (;;) {
     const before = devTeleport.playState(core).world;
-    if (!(await pad.hold(mask | laneMask(request, before), EXIT_CHUNK_FRAMES))) return { reason: 'core-stopped', ...run };
+    if (!(await pad.hold(holeMask(request, before) ?? (mask | laneMask(request, before)), EXIT_CHUNK_FRAMES))) return { reason: 'core-stopped', ...run };
     run.frames += EXIT_CHUNK_FRAMES;
     let report = devTeleport.playState(core);
     if (report.code === TELEPORT_CODE.transition) {

@@ -13,6 +13,7 @@
 #include "snes/snes_regs.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "companions.h"
 
 const uint16 kOverworld_OffsetBaseX[64] = {
   0,     0, 0x400, 0x600, 0x600, 0xa00, 0xa00, 0xe00,
@@ -2417,7 +2418,7 @@ uint16 *BufferAndBuildMap16Stripes_X(uint16 *dst) {  // 82f3b9
     dst++;
     for (int j = 0; j < 16; j++) {
       int k = *tmp++;
-      assert(k < (int)(kMap16ToMap8_SIZE / (4 * sizeof(uint16))));
+      assert(k < GameHook_Map16Count(kMap16ToMap8_SIZE));
       const uint16 *s = map8 + k * 4;
       dst[0] = s[0];
       dst[33] = s[1];
@@ -2448,7 +2449,7 @@ uint16 *BufferAndBuildMap16Stripes_Y(uint16 *dst) {  // 82f482
     *dst++ = r0;
     for (int j = 0; j < 16; j++) {
       int k = *tmp++;
-      assert(k < (int)(kMap16ToMap8_SIZE / (4 * sizeof(uint16))));
+      assert(k < GameHook_Map16Count(kMap16ToMap8_SIZE));
       const uint16 *s = map8 + k * 4;
       dst[0] = s[0];
       dst[32] = s[2];
@@ -3291,7 +3292,7 @@ after:
     return;
 
   uint8 entrance = GameHook_EntranceBehind(lx);
-  if (!follower_dropped && (link_pose_for_item == 1 || !CanEnterWithTagalong(entrance - 1))) {
+  if (!follower_dropped && (link_pose_for_item == 1 || !GameHook_CompanyLetsIn(CanEnterWithTagalong(entrance - 1)))) {
     if (!big_key_door_message_triggered) {
       big_key_door_message_triggered = 1;
       dialogue_message_index = 5;

@@ -23,10 +23,11 @@ const createLegDrawing = (): LegDrawing => {
     show: (leg, origin, stopsAtHidden) => {
       ways = leaveWays(ways);
       const shape = legShape(leg, origin, stopsAtHidden);
-      if (!shape) return;
+      if (!shape) return false;
       const beyond = beyondShape(leg, origin);
       light = leg.isDark ? DARK_LIGHT : 1;
       ways = [...ways, drawnFrom(feet, shape), ...(beyond ? [drawnFrom(shape.points.at(-1) ?? feet, beyond)] : [])];
+      return true;
     },
     leave: () => {
       ways = leaveWays(ways);
@@ -42,6 +43,7 @@ const createLegDrawing = (): LegDrawing => {
       return isLost;
     },
     shown: () => ({ ways, light }),
+    isShown: () => ways.some(({ isLeaving }) => !isLeaving),
   };
 };
 
