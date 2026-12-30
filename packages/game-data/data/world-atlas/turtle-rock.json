@@ -76,7 +76,9 @@
     {"kind":"door","from":271,"walk":0,"to":"room:198","land":3855,"cost":12,"needs":["door:214:0:24:shutter"]},
     {"kind":"door","from":494,"walk":0,"to":"room:198","land":3887,"cost":20},
     {"kind":"edge","from":815,"walk":0,"to":"room:214","land":2351,"cost":60,"needs":["cane","deed"]},
-    {"kind":"edge","from":2351,"walk":0,"to":"room:214","land":815,"cost":60,"needs":["cane","deed"]}
+    {"kind":"edge","from":2351,"walk":0,"to":"room:214","land":815,"cost":60,"needs":["cane","deed"]},
+    {"kind":"trick","from":816,"walk":1,"to":"room:214","land":2416,"cost":20,"needs":["trick:hover","boots"]},
+    {"kind":"trick","from":2416,"walk":0,"to":"room:214","land":816,"cost":20,"needs":["trick:hover","boots"]}
    ]
   },
   "room:198": {
@@ -840,6 +842,8 @@
     {"kind":"door","from":3013,"walk":2,"to":"room:35","land":3131,"cost":21},
     {"kind":"door","from":3107,"walk":2,"to":"room:36","land":3099,"cost":17},
     {"kind":"door","from":3887,"walk":1,"to":"overworld:69","land":5999,"cost":12,"entrance":25},
+    {"kind":"trick","from":3051,"walk":1,"to":"room:36","land":3563,"cost":20,"needs":["trick:hover","boots"]},
+    {"kind":"trick","from":3563,"walk":0,"to":"room:36","land":3051,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"hookshot","from":3502,"walk":0,"to":"room:36","land":2990,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":3504,"walk":0,"to":"room:36","land":2992,"cost":14,"needs":["hookshot"]}
    ]
@@ -1473,7 +1477,8 @@
     {"kind":"stairs","from":3679,"walk":1,"to":"room:196","land":543,"cost":37},
     {"kind":"door","from":271,"walk":0,"to":"room:164","land":3663,"cost":12,"needs":["guess"]},
     {"kind":"edge","from":656,"walk":0,"to":"room:180","land":3472,"cost":60,"needs":["cane","deed"]},
-    {"kind":"edge","from":3472,"walk":0,"to":"room:180","land":656,"cost":60,"needs":["cane","deed"]}
+    {"kind":"edge","from":3472,"walk":0,"to":"room:180","land":656,"cost":60,"needs":["cane","deed"]},
+    {"kind":"trick","from":3533,"walk":0,"to":"room:180","land":589,"cost":20,"needs":["trick:hover","boots"]}
    ]
   },
   "room:164": {

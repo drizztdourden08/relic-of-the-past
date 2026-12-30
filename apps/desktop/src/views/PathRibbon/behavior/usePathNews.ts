@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useState } from 'react';
 import { dungeonForPalaceIndex } from '@rotp/game-data';
+import type { LogicTrickId } from '@rotp/randomizer';
 import { placeName } from '@app/game/record-text';
 import { NEWS_SECONDS, SECOND_MS } from '@app/path-guide';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
@@ -11,8 +12,8 @@ const palaceNameOf = (palace: number | null): string => {
   return dungeon ? placeName(dungeon) : '';
 };
 
-const usePathNews = (): { news: PathNews; screens: number; place: string; isFresh: boolean } => {
-  const { news, screens, palace, asked, target } = usePathGuideStore();
+const usePathNews = (): { news: PathNews; screens: number; place: string; trick: LogicTrickId | null; isFresh: boolean } => {
+  const { news, screens, palace, trick, asked, target } = usePathGuideStore();
   const [isFresh, setFresh] = useState(false);
 
   useEffect(() => {
@@ -21,7 +22,7 @@ const usePathNews = (): { news: PathNews; screens: number; place: string; isFres
     return () => clearTimeout(timer);
   }, [news, asked, target]);
 
-  return { news, screens, place: palaceNameOf(palace), isFresh };
+  return { news, screens, place: palaceNameOf(palace), trick, isFresh };
 };
 
 export { usePathNews };

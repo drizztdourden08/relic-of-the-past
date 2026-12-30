@@ -805,6 +805,7 @@
     {"kind":"door","from":3109,"walk":2,"to":"room:126","land":3097,"cost":21,"needs":["door:126:1:18:shutter"]},
     {"kind":"door","from":1083,"walk":3,"to":"room:127","land":1029,"cost":23},
     {"kind":"door","from":3632,"walk":1,"to":"room:142","land":367,"cost":12},
+    {"kind":"trick","from":3027,"walk":3,"to":"room:126","land":3033,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"hookshot","from":3033,"walk":2,"to":"room:126","land":3024,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":3161,"walk":2,"to":"room:126","land":3152,"cost":14,"needs":["hookshot"]}
    ]
