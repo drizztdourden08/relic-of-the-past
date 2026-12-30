@@ -39,6 +39,7 @@ void GameHook_ModuleFrameEnd(void) {
   CutSoldierHelmet_FrameEnd();
   // A dungeon that asks for no medallion in this seed stands open (medallion_gates.c).
   MedallionGates_FrameEnd();
+  MovedEntrances_FrameEnd();
   // The items a seed lets a new file begin with (start_items.c).
   StartItems_FrameEnd();
   DungeonItem_FrameEnd();

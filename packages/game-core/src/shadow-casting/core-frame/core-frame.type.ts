@@ -17,12 +17,19 @@ interface CoreCast {
   ground: number;
 }
 
+interface OriginalRoom {
+  data: Uint8Array;
+  width: number;
+  height: number;
+}
+
 interface CoreRoom {
   index: number;
   isDark: boolean;
   hasCone: boolean;
   hasTorches: boolean;
-  facing: number;
+  darkness: number;
+  original: OriginalRoom | null;
   tiles: () => AreaTiles;
 }
 
@@ -39,6 +46,8 @@ interface CoreLightFrame {
   submodule: number;
   area: number;
   room: CoreRoom | null;
+  facing: number;
+  hasLinkLight: boolean;
 }
 
 export type { CoreCast, CoreLightFrame, CoreRoom, HeaderReader };

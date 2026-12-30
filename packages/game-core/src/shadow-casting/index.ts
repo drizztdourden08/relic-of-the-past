@@ -9,5 +9,5 @@ export { createLiveScene, pickMood } from './live-scene';
 export type { LitWhere, LiveScene } from './live-scene';
 export { findObjects, tileKey } from './object-finding';
 export type { FoundObject } from './object-finding';
-export { createShadowRenderer } from './renderer';
+export { createShadowRenderer, STILL_FRAME } from './renderer';
 export type { LightFrame, ShadowQuality, ShadowRenderer, StandingCast } from './renderer';

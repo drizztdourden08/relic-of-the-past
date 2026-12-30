@@ -22,7 +22,6 @@ interface MoodAir {
   dust: number;
   bloom: number;
   depth: number;
-  rim: number;
   sparkle: number;
 }
 
@@ -40,6 +39,7 @@ interface MoodRule {
   stages: number[];
   isRaining: boolean | null;
   hasPendant: boolean | null;
+  keepsLight: boolean;
 }
 
 export type { MoodRule, ShadowMood };

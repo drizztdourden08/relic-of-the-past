@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind types */
-import type { ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
+import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { GroundBase, LightScene } from '../height-scene';
+import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer } from '../renderer';
 import type { RoomStep } from '../room-scene';
 
@@ -15,6 +16,7 @@ interface LiveView {
 }
 
 interface LiveFrame {
+  clock: ClockSetting;
   project: ShadowCastingProject;
   core: CoreLightFrame;
   view: LiveView;
@@ -24,7 +26,7 @@ interface LiveFrame {
 type LitWhere = 'none' | 'outside' | 'room';
 
 interface LiveRoom {
-  draw: (frame: LiveFrame, room: CoreRoom) => boolean;
+  draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
   rest: () => void;
 }
 
@@ -34,8 +36,9 @@ interface RoomState {
   scene: LightScene | null;
   base: GroundBase | null;
   coming: RoomStep | null;
-  hasCone: boolean;
+  isDark: boolean;
   sinceLook: number;
+  flames: number;
   strength: number;
   lastTime: number;
 }
@@ -49,6 +52,7 @@ interface LiveState {
   strength: number;
   clearness: number;
   mood: ShadowMood | null;
+  hour: number;
   lastTime: number;
 }
 
@@ -74,8 +78,22 @@ interface LivePlaces {
   clear: () => void;
 }
 
+interface RoomParts {
+  room: CoreRoom;
+  hour: number;
+  state: RoomState;
+  scene: LightScene;
+  mixed: MixedLights;
+}
+
+interface OutsideParts {
+  state: LiveState;
+  places: readonly LivePlace[];
+  mixed: MixedLights;
+}
+
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, RoomState, ShadowRenderer, Story,
+  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
 };

@@ -4,6 +4,7 @@ import { useText } from '@drizztdourden08/brock-react';
 import { BIG_KEY_DOORS, DARK_ROOMS_NEED_LIGHT, SMALL_KEY_DOORS, trickNamesLine, tricksAsked } from '@rotp/randomizer';
 import type { LocationKey } from '@rotp/randomizer';
 import type { CheckId, ItemId } from '@rotp/game-data';
+import { placementAsKnown } from '@app/game/moved-entrances';
 import { readTextIn } from '@app/shell/text-bridge';
 import { NO_TRICKS } from './use-tracker-data.constants';
 import type { AskedTricksInputs } from './use-tracker-data.type';
@@ -14,7 +15,7 @@ const useAskedTricks = (inputs: AskedTricksInputs): ReadonlyMap<string, string> 
   return useMemo(() => {
     if (placement?.tricks === undefined || !feed) return NO_TRICKS;
     const asked = tricksAsked({
-      placement,
+      placement: placementAsKnown(placement),
       checks,
       completedChecks: feed.completed as ReadonlySet<CheckId>,
       firedLocationKeys: feed.checked as ReadonlySet<LocationKey>,

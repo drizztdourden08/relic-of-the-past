@@ -616,6 +616,7 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 #include "teller_visits.h"
 #include "open_start.h"
 #include "bush_secrets.h"
+#include "moved_entrances.h"
 #include "pot_secrets.h"
 #include "tower_door.h"
 #include "enemies/enemy_numbers.h"

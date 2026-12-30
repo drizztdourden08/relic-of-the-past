@@ -14,7 +14,7 @@ const fullDeliverable = (sets: DeliverableSets): Required<DeliverableSets> => ({
 
 const preparePlacement = (request: GenerateRequest): RotpPrep => {
   const { seed, snapshot, deliverable: sets = {} } = request;
-  assertRollableTickSet(progressiveSettingFromSnapshot(snapshot));
+  assertRollableTickSet(progressiveSettingFromSnapshot(snapshot), snapshot.values);
   const deliverable = fullDeliverable(sets);
   return { deliverable, pondDemands: pondDemandsOfSnapshot(snapshot, seed, deliverable) };
 };

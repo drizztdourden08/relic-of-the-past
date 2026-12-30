@@ -13,7 +13,13 @@ const floorNoteOf = (
   if (capacityFamily.id === 'wallet') {
     return t('randomizer-rotp:capacity-row.floor-note.wallet', { label: walletFloor.label, need: walletFloor.need, floor });
   }
-  return t('randomizer-rotp:capacity-row.floor-note.projectiles', { hits: FINAL_FIGHT_SILVER_HITS, floor });
+  if (capacityFamily.id === 'projectiles') {
+    return t('randomizer-rotp:capacity-row.floor-note.projectiles', { hits: FINAL_FIGHT_SILVER_HITS, floor });
+  }
+  if (setting.max > floor) return undefined;
+  return capacityFamily.id === 'meter'
+    ? t('randomizer-rotp:capacity-row.floor-note.meter')
+    : t('randomizer-rotp:capacity-row.floor-note.explosives', { floor });
 };
 
 export { floorNoteOf };

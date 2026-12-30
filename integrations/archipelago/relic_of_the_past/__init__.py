@@ -87,16 +87,18 @@ class RotpWorld(World):
 
     def set_rules(self) -> None:
         compiler = RuleCompiler(self, self.model, self.primitives)
+        # A few rules depend on what lies behind a moved entrance: the player file brings those along.
+        changed = self.model["rules"]
         for exit_row in REGIONS["exits"]:
-            rule = compiler.compile(exit_row["rule"])
+            rule = compiler.compile(changed["exits"].get(exit_row["name"], exit_row["rule"]))
             compiler.exit_rules[exit_row["name"]] = rule
             self.get_entrance(exit_row["name"]).access_rule = rule
         for key, location in self.locations_by_key.items():
-            location.access_rule = compiler.compile(LOCATION_BY_KEY[key]["rule"])
+            location.access_rule = compiler.compile(changed["locations"].get(key, LOCATION_BY_KEY[key]["rule"]))
             location.item_rule = self._item_rule(key)
         for event_row in REGIONS["events"]:
             if event_row["key"] in self.events_by_key:
-                self.events_by_key[event_row["key"]].access_rule = compiler.compile(event_row["rule"])
+                self.events_by_key[event_row["key"]].access_rule = compiler.compile(changed["events"].get(event_row["key"], event_row["rule"]))
         goal = name_of_item(self.model["goalEvent"])
         self.multiworld.completion_condition[self.player] = lambda state: state.has(goal, self.player)
 

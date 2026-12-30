@@ -76,7 +76,8 @@
     {"kind":"door","from":3887,"walk":1,"to":"overworld:117","land":7511,"cost":12,"entrance":45},
     {"kind":"stairs","from":2447,"walk":0,"to":"room:30","land":2575,"cost":41,"needs":["door:14:0:18:small-key"]},
     {"kind":"door","from":2383,"walk":0,"to":"room:30","land":2575,"cost":40,"needs":["door:14:0:18:small-key"]},
-    {"kind":"door","from":3173,"walk":2,"to":"room:14","land":3097,"cost":27,"needs":["door:14:1:18:shutter"]}
+    {"kind":"door","from":3173,"walk":2,"to":"room:14","land":3097,"cost":27,"needs":["door:14:1:18:shutter"]},
+    {"kind":"trick","from":3887,"walk":3,"to":"room:14","land":3887,"cost":20,"needs":["rabbit","trick:bunny-revival"],"asLink":true}
    ]
   },
   "room:30": {

@@ -1,6 +1,9 @@
 /* @layer renderer-app @kind config */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
+import { asDayMinutes } from '@app/settings-controls/graphics/as-day-minutes';
+import { asHour } from '@app/settings-controls/graphics/as-hour';
+import { LIGHT_TIME_CHOICES } from '@app/settings-controls/graphics/light-time-choices.constants';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.graphics'), icon: 'palette', order: 2, keywords: ['graphics', 'renderer', 'filter', 'sprite', 'mode 7', 'rupees'] };
 
@@ -38,6 +41,9 @@ const sections: SectionDef[] = [
         items: [
           { key: 'overworldEdgeEffect', label: msg('settings-graphics:overworld-edge-effect.label'), description: msg('settings-graphics:overworld-edge-effect.description'), keywords: 'edge glow mirror blur voronoi overworld widescreen border' },
           { key: 'postProcessingShadows', label: msg('settings-graphics:light-and-shadows.label'), description: msg('settings-graphics:light-and-shadows.description'), keywords: 'light shadow shadows sun lamp window night rain dawn evening 2d hd' },
+          { key: 'lightTime', label: msg('settings-graphics:light-time.label'), description: msg('settings-graphics:light-time.description'), keywords: 'time day night clock sun moon light story fixed', control: { kind: 'choice', options: LIGHT_TIME_CHOICES } },
+          { key: 'lightDayMinutes', label: msg('settings-graphics:light-day-minutes.label'), description: msg('settings-graphics:light-day-minutes.description'), keywords: 'time day night length minutes speed sun moon light', control: { kind: 'range', min: 6, max: 90, step: 3, format: asDayMinutes } },
+          { key: 'lightHour', label: msg('settings-graphics:light-hour.label'), description: msg('settings-graphics:light-hour.description'), keywords: 'time hour clock fixed noon night dawn light', control: { kind: 'range', min: 0, max: 23.5, step: 0.5, format: asHour } },
         ],
       },
       {

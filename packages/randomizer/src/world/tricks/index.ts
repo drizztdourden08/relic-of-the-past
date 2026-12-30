@@ -2,4 +2,5 @@
 export { LOGIC_TRICKS } from './logic-tricks.constants';
 export { trickNamesLine } from './trick-names-line';
 export { tricksOf } from './tricks-of';
+export { tricksThatWork } from './tricks-that-work';
 export type { LogicTrickId } from './trick-logic.type';

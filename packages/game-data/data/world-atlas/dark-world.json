@@ -220,7 +220,9 @@
     {"kind":"border","from":272,"walk":0,"to":"overworld:109","land":3920,"cost":12},
     {"kind":"border","from":13564,"walk":3,"to":"overworld:127","land":2627,"cost":14},
     {"kind":"border","from":14460,"walk":3,"to":"overworld:127","land":3074,"cost":12},
-    {"kind":"border","from":274,"walk":0,"to":"overworld:109","land":3922,"cost":12}
+    {"kind":"border","from":274,"walk":0,"to":"overworld:109","land":3922,"cost":12},
+    {"kind":"trick","from":4077,"walk":2,"to":"overworld:53","land":5044,"cost":20,"needs":["rabbit","trick:ow-superbunny","mirror","swim"]},
+    {"kind":"trick","from":4077,"walk":1,"to":"overworld:117","land":4333,"cost":20,"needs":["rabbit","trick:surf-state","mirror","swim","fairy"],"asLink":true}
    ]
   },
   "overworld:107": {
