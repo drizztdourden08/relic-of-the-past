@@ -28523,18 +28523,32 @@
       "castsShadows": false
     },
     {
-      "id": "presence",
-      "name": "Somebody is there",
-      "color": "#ffffff",
-      "strength": 0.6,
-      "reach": 30,
-      "height": 12,
+      "id": "folk-lamp",
+      "name": "Lamp somebody carries",
+      "color": "#ffb060",
+      "strength": 1.3,
+      "reach": 82,
+      "height": 14,
       "flicker": {
-        "amount": 0.07,
-        "speed": 0.7
+        "amount": 0.08,
+        "speed": 1
+      },
+      "lean": 0.3,
+      "castsShadows": true
+    },
+    {
+      "id": "magic-body",
+      "name": "Magic creature",
+      "color": "#c9a8ff",
+      "strength": 0.9,
+      "reach": 66,
+      "height": 14,
+      "flicker": {
+        "amount": 0.12,
+        "speed": 0.8
       },
       "lean": 0,
-      "castsShadows": false
+      "castsShadows": true
     },
     {
       "id": "bubble",
@@ -33409,133 +33423,6 @@
         }
       },
       {
-        "id": "guard-lamp",
-        "target": "target-blue-soldier",
-        "cast": "sprite",
-        "types": [
-          65,
-          66,
-          67,
-          70,
-          72
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 3,
-            "to": 4
-          },
-          {
-            "field": "c",
-            "from": 0,
-            "to": 0
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 15,
-          "up": 0,
-          "isSplit": false
-        },
-        "kind": "guard-lamp",
-        "own": {
-          "color": null,
-          "reach": null
-        },
-        "share": 1,
-        "isItself": false,
-        "way": "looking",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": {
-          "effect": "soft",
-          "color": "#ffc67a",
-          "strength": 0.5,
-          "spread": 3
-        }
-      },
-      {
-        "id": "fierce-guard-lamp",
-        "target": "target-red-spear-soldier",
-        "cast": "sprite",
-        "types": [
-          68,
-          69
-        ],
-        "states": [
-          {
-            "field": "g",
-            "from": 16,
-            "to": 16
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 15,
-          "up": 0,
-          "isSplit": false
-        },
-        "kind": "guard-lamp",
-        "own": {
-          "color": null,
-          "reach": null
-        },
-        "share": 1,
-        "isItself": false,
-        "way": "looking",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": {
-          "effect": "soft",
-          "color": "#ffc67a",
-          "strength": 0.5,
-          "spread": 3
-        }
-      },
-      {
-        "id": "chain-guard-lamp",
-        "target": "target-ball-and-chain-trooper",
-        "cast": "sprite",
-        "types": [
-          106
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 1,
-            "to": 255
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 12,
-          "up": 0,
-          "isSplit": false
-        },
-        "kind": "guard-lamp",
-        "own": {
-          "color": null,
-          "reach": null
-        },
-        "share": 0.8,
-        "isItself": false,
-        "way": "looking",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": {
-          "effect": "soft",
-          "color": "#ffc67a",
-          "strength": 0.4,
-          "spread": 3
-        }
-      },
-      {
         "id": "enemy-bomb",
         "target": "target-enemy-bomb",
         "cast": "sprite",
@@ -34164,7 +34051,827 @@
         }
       },
       {
-        "id": "wizzrobe-here",
+        "id": "blue-guard-lamp",
+        "target": "target-blue-soldier",
+        "cast": "sprite",
+        "types": [
+          65
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f8d4a4",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "green-guard-lamp",
+        "target": "target-green-soldier",
+        "cast": "sprite",
+        "types": [
+          66
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f4cc80",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "red-guard-lamp",
+        "target": "target-red-spear-soldier",
+        "cast": "sprite",
+        "types": [
+          67,
+          72
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#ff9e62",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "archer-lamp",
+        "target": "target-blue-archer",
+        "cast": "sprite",
+        "types": [
+          70
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f8d4a4",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "hog-lamp",
+        "target": "target-assault-soldier",
+        "cast": "sprite",
+        "types": [
+          68,
+          69
+        ],
+        "states": [],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "g",
+            "from": 16,
+            "to": 16
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#ff9560",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "trooper-lamp",
+        "target": "target-ball-and-chain-trooper",
+        "cast": "sprite",
+        "types": [
+          106
+        ],
+        "states": [],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 12,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#ffbe5c",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "recruit-lamp",
+        "target": "target-recruit",
+        "cast": "sprite",
+        "types": [
+          75
+        ],
+        "states": [
+          {
+            "field": "c",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "noticed": [
+          {
+            "field": "behavior",
+            "from": 3,
+            "to": 4
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 15,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "guard-lamp",
+        "own": {
+          "color": "#f4cc80",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "looking",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#ffc67a",
+          "strength": 0.45,
+          "spread": 3
+        }
+      },
+      {
+        "id": "bush-guard-lamp",
+        "target": "target-bush-archer",
+        "cast": "sprite",
+        "types": [
+          71,
+          73
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e6cc7c",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "bomb-guard-lamp",
+        "target": "target-bomb-soldier",
+        "cast": "sprite",
+        "types": [
+          74
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ff9a5e",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "geldman-lamp",
+        "target": "target-geldman",
+        "cast": "sprite",
+        "types": [
+          76
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e6c17c",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "zazak-lamp-blue",
+        "target": "target-blue-zazak",
+        "cast": "sprite",
+        "types": [
+          165
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e8685a",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "zazak-lamp-red",
+        "target": "target-red-zazak",
+        "cast": "sprite",
+        "types": [
+          166
+        ],
+        "states": [
+          {
+            "field": "b",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ea5c48",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "stalfos-lamp",
+        "target": "target-stalfos",
+        "cast": "sprite",
+        "types": [
+          167
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e0e2ea",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "yellow-stalfos-lamp",
+        "target": "target-yellow-stalfos",
+        "cast": "sprite",
+        "types": [
+          133
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ece0b6",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "stalfos-knight-lamp",
+        "target": "target-stalfos-knight",
+        "cast": "sprite",
+        "types": [
+          145
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#dfe4f0",
+          "reach": null
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "gibdo-lamp",
+        "target": "target-gibdo",
+        "cast": "sprite",
+        "types": [
+          139
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#c0d488",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "green-eyegore-lamp",
+        "target": "target-green-eyegore",
+        "cast": "sprite",
+        "types": [
+          131
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e8cd78",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "red-eyegore-lamp",
+        "target": "target-red-eyegore",
+        "cast": "sprite",
+        "types": [
+          132
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#f2905e",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "lynel-lamp",
+        "target": "target-lynel",
+        "cast": "sprite",
+        "types": [
+          208
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ff8250",
+          "reach": null
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "hinox-lamp",
+        "target": "target-hinox",
+        "cast": "sprite",
+        "types": [
+          17
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#ff9a66",
+          "reach": null
+        },
+        "share": 1.1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "moblin-lamp",
+        "target": "target-moblin",
+        "cast": "sprite",
+        "types": [
+          18
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#f5a062",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "zora-lamp",
+        "target": "target-zora",
+        "cast": "sprite",
+        "types": [
+          86
+        ],
+        "states": [
+          {
+            "field": "behavior",
+            "from": 1,
+            "to": 255
+          }
+        ],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#98d2be",
+          "reach": null
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "thief-lamp",
+        "target": "target-thief",
+        "cast": "sprite",
+        "types": [
+          196
+        ],
+        "states": [],
+        "isCarried": true,
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 8,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "folk-lamp",
+        "own": {
+          "color": "#e2a45c",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "motion",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "wizzrobe-body",
         "target": "target-wizzrobe",
         "cast": "sprite",
         "types": [
@@ -34190,17 +34897,22 @@
           "up": 4,
           "isSplit": false
         },
-        "kind": "presence",
+        "kind": "magic-body",
         "own": {
-          "color": "#ffe3a0",
+          "color": "#c9a8ff",
           "reach": null
         },
-        "share": 0.8,
+        "share": 1,
         "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
-        "glow": null
+        "glow": {
+          "effect": "soft",
+          "color": "#c9a8ff",
+          "strength": 0.3,
+          "spread": 3
+        }
       },
       {
         "id": "wizzrobe-casting",
@@ -34229,92 +34941,29 @@
           "up": 8,
           "isSplit": false
         },
-        "kind": "presence",
+        "kind": "magic-body",
         "own": {
-          "color": "#ffe08a",
-          "reach": 46
+          "color": "#d6b8ff",
+          "reach": 92
         },
-        "share": 1.5,
+        "share": 0.9,
         "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
-        "glow": null
+        "glow": {
+          "effect": "soft",
+          "color": "#e2ccff",
+          "strength": 0.6,
+          "spread": 3
+        }
       },
       {
-        "id": "blue-zazak-here",
-        "target": "target-blue-zazak",
+        "id": "poe-body",
+        "target": "target-poe",
         "cast": "sprite",
         "types": [
-          165
-        ],
-        "states": [
-          {
-            "field": "b",
-            "from": 0,
-            "to": 0
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 8,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#e0503e",
-          "reach": null
-        },
-        "share": 0.9,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "red-zazak-here",
-        "target": "target-red-zazak",
-        "cast": "sprite",
-        "types": [
-          166
-        ],
-        "states": [
-          {
-            "field": "b",
-            "from": 0,
-            "to": 0
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 8,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#e0503e",
-          "reach": null
-        },
-        "share": 0.9,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "stalfos-here",
-        "target": "target-stalfos",
-        "cast": "sprite",
-        "types": [
-          167
+          25
         ],
         "states": [],
         "spot": {
@@ -34322,27 +34971,32 @@
           "colors": [],
           "tiles": [],
           "ahead": 0,
-          "up": 8,
+          "up": 4,
           "isSplit": false
         },
-        "kind": "presence",
+        "kind": "magic-body",
         "own": {
-          "color": "#bcd4ff",
+          "color": "#a9cdf5",
           "reach": null
         },
-        "share": 0.9,
+        "share": 0.8,
         "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
-        "glow": null
+        "glow": {
+          "effect": "soft",
+          "color": "#a9cdf5",
+          "strength": 0.3,
+          "spread": 3
+        }
       },
       {
-        "id": "yellow-stalfos-here",
-        "target": "target-yellow-stalfos",
+        "id": "gibo-body",
+        "target": "target-gibo",
         "cast": "sprite",
         "types": [
-          133
+          195
         ],
         "states": [],
         "spot": {
@@ -34350,260 +35004,12 @@
           "colors": [],
           "tiles": [],
           "ahead": 0,
-          "up": 8,
+          "up": 2,
           "isSplit": false
         },
-        "kind": "presence",
+        "kind": "magic-body",
         "own": {
-          "color": "#d6dcff",
-          "reach": null
-        },
-        "share": 0.9,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "stalfos-knight-here",
-        "target": "target-stalfos-knight",
-        "cast": "sprite",
-        "types": [
-          145
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 1,
-            "to": 255
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 10,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#bcd4ff",
-          "reach": 36
-        },
-        "share": 1.1,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "gibdo-here",
-        "target": "target-gibdo",
-        "cast": "sprite",
-        "types": [
-          139
-        ],
-        "states": [],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 8,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#9ad873",
-          "reach": null
-        },
-        "share": 0.9,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "green-eyegore-eye",
-        "target": "target-green-eyegore",
-        "cast": "sprite",
-        "types": [
-          131
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 1,
-            "to": 2
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 12,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#ffd84a",
-          "reach": 34
-        },
-        "share": 1.1,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "red-eyegore-eye",
-        "target": "target-red-eyegore",
-        "cast": "sprite",
-        "types": [
-          132
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 1,
-            "to": 2
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 12,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#ff8a4a",
-          "reach": 34
-        },
-        "share": 1.1,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "noticed",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "lynel-here",
-        "target": "target-lynel",
-        "cast": "sprite",
-        "types": [
-          208
-        ],
-        "states": [],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 10,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#ff7446",
-          "reach": 36
-        },
-        "share": 1,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "hinox-here",
-        "target": "target-hinox",
-        "cast": "sprite",
-        "types": [
-          17
-        ],
-        "states": [],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 10,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#ff9a5c",
-          "reach": 36
-        },
-        "share": 1,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "moblin-here",
-        "target": "target-moblin",
-        "cast": "sprite",
-        "types": [
-          18
-        ],
-        "states": [],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 8,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#ffa268",
-          "reach": null
-        },
-        "share": 0.9,
-        "isItself": false,
-        "way": "none",
-        "inTheDark": "shown",
-        "curve": null,
-        "glow": null
-      },
-      {
-        "id": "zora-here",
-        "target": "target-zora",
-        "cast": "sprite",
-        "types": [
-          86
-        ],
-        "states": [
-          {
-            "field": "behavior",
-            "from": 1,
-            "to": 255
-          }
-        ],
-        "spot": {
-          "rows": [],
-          "colors": [],
-          "tiles": [],
-          "ahead": 0,
-          "up": 6,
-          "isSplit": false
-        },
-        "kind": "presence",
-        "own": {
-          "color": "#7fd6cf",
+          "color": "#ff9ab0",
           "reach": null
         },
         "share": 0.8,
@@ -34614,11 +35020,11 @@
         "glow": null
       },
       {
-        "id": "thief-here",
-        "target": "target-thief",
+        "id": "stalfos-head-body",
+        "target": "target-stalfos-head",
         "cast": "sprite",
         "types": [
-          196
+          2
         ],
         "states": [],
         "spot": {
@@ -34626,15 +35032,104 @@
           "colors": [],
           "tiles": [],
           "ahead": 0,
-          "up": 8,
+          "up": 2,
           "isSplit": false
         },
-        "kind": "presence",
+        "kind": "magic-body",
         "own": {
-          "color": "#ffd9b0",
+          "color": "#c4dcff",
           "reach": null
         },
-        "share": 0.6,
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "green-stalfos-body",
+        "target": "target-green-stalfos",
+        "cast": "sprite",
+        "types": [
+          124
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 2,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#a8ecc8",
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "shown",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "agahnim-body",
+        "target": "target-agahnim",
+        "cast": "sprite",
+        "types": [
+          122
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 6,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#9ab4ff",
+          "reach": 84
+        },
+        "share": 1,
+        "isItself": false,
+        "way": "none",
+        "inTheDark": "noticed",
+        "curve": null,
+        "glow": {
+          "effect": "soft",
+          "color": "#9ab4ff",
+          "strength": 0.3,
+          "spread": 3
+        }
+      },
+      {
+        "id": "kholdstare-core",
+        "target": "target-kholdstare",
+        "cast": "sprite",
+        "types": [
+          162
+        ],
+        "states": [],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 4,
+          "isSplit": false
+        },
+        "kind": "magic-body",
+        "own": {
+          "color": "#bfe6ff",
+          "reach": 88
+        },
+        "share": 1.1,
         "isItself": false,
         "way": "none",
         "inTheDark": "shown",

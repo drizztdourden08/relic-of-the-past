@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
-import { createClock, storyHour } from '../day-cycle';
+import { createClock, nightShare, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
@@ -60,7 +60,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       const mood = moodNow(frame.project, frame.core, { mode: frame.clock.mode, hour: state.hour }) ?? state.mood;
       if (state.strength > 0 && mood) {
         state.mood = mood;
-        renderer.render(outsideFrame(frame, mood, { state, places: places.list(), mixed: mixer.mix(frame) }));
+        renderer.render(outsideFrame(frame, mood, { state, places: places.list(), mixed: mixer.mix({ ...frame, night: nightShare(state.shownHour ?? state.hour) }) }));
         return 'outside';
       }
       renderer.clear();
