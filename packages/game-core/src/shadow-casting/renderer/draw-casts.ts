@@ -11,7 +11,7 @@ const drawCasts = (renderer: Renderer, { view }: LightFrame, shown: readonly Sho
   gl.colorMask(!isFlash, !isFlash, isFlash, false);
   gl.enable(gl.BLEND);
   gl.blendEquation(gl.MAX);
-  for (const part of shown) for (const cast of part.place.casts) drawCast(renderer, { part, cast, light, view, target, isLamp: isFlash });
+  for (const part of shown) for (const cast of part.place.casts) drawCast(renderer, { part, cast, light, view, target, use: isFlash ? 'channel' : 'sun' });
   gl.colorMask(true, true, true, true);
   gl.disable(gl.BLEND);
   gl.blendEquation(gl.FUNC_ADD);

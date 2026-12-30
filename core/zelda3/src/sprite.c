@@ -1225,7 +1225,8 @@ void Sprite_ExecuteSingle(int k) {  // 8684e2
   if (GbaAlttp_RiddleCatch(k))
     return;
   GameHook_SpriteStaysOut(k);
-  GameHook_GuestStaysIn(k);
+  if (GameHook_GuestRests(k))
+    return;
   uint8 st = sprite_state[k];
   if (st != 0)
     Sprite_TimersAndOam(k);

@@ -7,9 +7,12 @@
 // until Link stands free, and starts one at a time: no trap goes off in a text box, a cutscene, a door,
 // the water or while an item is held up.
 //
-// What waits is session state and never saved. Leaving the file or clearing the gate ends every trap.
+// What waits belongs to the file it was received in: it lies in the save bytes (save_bytes.h), like the items
+// and the count of an online room. Loading a save brings back what that save still had to play out, and no
+// trap follows Link out of the save it came from.
 #include "game_hooks_internal.h"
 #include "minigames/seed_tables.h"
+#include "save_bytes.h"
 #include "traps/seed_traps.h"
 
 enum { kNoTrap = -1,
@@ -21,20 +24,35 @@ enum { kNoTrap = -1,
 
 static bool g_set;
 static int g_armed = kNoTrap;
-static bool g_unpaid;  // a trap's receipt is up: the refill it goes through comes at its end
-static uint8 g_waiting[kTrapKinds];
+static bool g_from_room;  // the armed trap comes by delivery
 static int g_calm;
+
+#define traps_waiting ((uint8 *)(g_ram + SRM_TRAPS_WAITING))
+// The trap whose receipt is up, its kind plus one: the refill it goes through comes at its end, and is empty.
+#define trap_held (*(uint8 *)(g_ram + SRM_TRAP_HELD))
+_Static_assert(SRM_TRAPS_WAITING_COUNT == kTrapKinds, "one waiting count per kind of trap");
 
 bool SeedTraps_Active(void) {
   return g_set && (enhanced_features4 & kSeedTables_Gate) != 0;
 }
 
-static void Forget(void) {
+// Ends what runs now. What waits stays with its file.
+static void Rest(void) {
   g_armed = kNoTrap;
-  g_unpaid = false;
+  g_from_room = false;
   g_calm = 0;
-  memset(g_waiting, 0, sizeof(g_waiting));
   TrapEffects_Stop();
+}
+
+static void TakeBackUncounted(void) {
+  int kind = TrapOnline_TakeBack();
+  if (kind != kNoTrap && traps_waiting[kind] > 0) traps_waiting[kind]--;
+}
+
+void SeedTraps_StateLoaded(void) {
+  Rest();
+  TakeBackUncounted();
+  TrapLook_StateLoaded(trap_held);
 }
 
 EMSCRIPTEN_KEEPALIVE
@@ -46,14 +64,14 @@ void WasmSetTraps(int bees, int seconds, int take) {
 EMSCRIPTEN_KEEPALIVE
 void WasmClearTraps(void) {
   g_set = false;
-  Forget();
+  Rest();
 }
 
 // The traps that wait for a calm moment, for a test and for the host.
 EMSCRIPTEN_KEEPALIVE
 int WasmTrapsWaiting(void) {
   int count = 0;
-  for (int i = 0; i < kTrapKinds; i++) count += g_waiting[i];
+  for (int i = 0; i < kTrapKinds; i++) count += traps_waiting[i];
   return count;
 }
 
@@ -64,14 +82,22 @@ uint8 SeedTraps_Resolve(uint8 item) {
   return kTrapReceipt;
 }
 
+void SeedTraps_Delivered(void) {
+  g_from_room = g_armed != kNoTrap;
+}
+
 bool SeedTraps_ReceiptPaysNothing(uint8 item) {
-  return g_unpaid && item == kTrapReceipt;
+  return trap_held != 0 && item == kTrapReceipt;
 }
 
 void SeedTraps_TilesDecoded(uint8 item) {
   if (g_armed == kNoTrap || item != kTrapReceipt) return;
-  if (g_waiting[g_armed] < kMostWaiting) g_waiting[g_armed]++;
-  g_unpaid = true;
+  if (g_from_room) {
+    TakeBackUncounted();
+    TrapOnline_Note(g_armed);
+  }
+  if (traps_waiting[g_armed] < kMostWaiting) traps_waiting[g_armed]++;
+  trap_held = (uint8)(g_armed + 1);
   TrapLook_Bind((uint8)(kTrapFirstId + g_armed));
   g_armed = kNoTrap;
 }
@@ -82,7 +108,7 @@ static bool InFile(void) {
 
 static int NextWaiting(void) {
   for (int i = 0; i < kTrapKinds; i++)
-    if (g_waiting[i]) return i;
+    if (traps_waiting[i]) return i;
   return kNoTrap;
 }
 
@@ -100,7 +126,7 @@ static void StartWaiting(void) {
   }
   if (++g_calm < kCalmFrames) return;
   g_calm = -kFramesBetween;
-  g_waiting[kind]--;
+  traps_waiting[kind]--;
   printf("[Randomizer] Trap %d goes off\n", kind);
   TrapEffects_Start((TrapKind)kind);
 }
@@ -109,10 +135,10 @@ void SeedTraps_FrameEnd(void) {
   TrapLook_FrameEnd();
   // A receipt that never appeared drops its trap: the item stays where it was.
   g_armed = kNoTrap;
-  if (g_unpaid && !ItemIsHeldUp()) g_unpaid = false;
+  g_from_room = false;
+  if (trap_held != 0 && !ItemIsHeldUp()) trap_held = 0;
   if (!SeedTraps_Active() || !InFile()) {
-    if (WasmTrapsWaiting() != 0) Forget();
-    TrapEffects_Stop();
+    Rest();
     return;
   }
   StartWaiting();

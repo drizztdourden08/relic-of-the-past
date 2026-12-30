@@ -24,6 +24,9 @@ enum { kEntry = 3,
        kLayerEffectByte = 4,
        kSquare = 256,
        kEdge = 24,
+       kQuarterTiles = 16,
+       kLinkMiddleX = 8,
+       kLinkMiddleY = 16,
        kFirstSheetRow = 0x40 };
 
 static uint8 g_list[kMostBytes];
@@ -107,9 +110,31 @@ static uint16 Held(uint16 at, int from) {
   return at - in + held;
 }
 
-void GameHook_GuestStaysIn(int k) {
-  if (sprite_state[k] != 9 || sprite_type[k] != 0x88 || !GameHook_IsGuestHere(kBoss_Mothula)) return;
+static bool IsPartOf(BossKind boss, uint8 type) {
+  const BossHome *home = BossArena_HomeOf(boss);
+  for (int i = 0; i < kTypesOfBoss; i++)
+    if (home->types[i] != 0 && type == home->types[i]) return true;
+  return false;
+}
+
+// The two round rooms are one open floor, so there is no half beside the fight.
+static bool LinkIsBeside(const BossArena *arena) {
+  if (arena->corner_x % kQuarterTiles != 0) return false;
+  int x = ((link_x_coord + kLinkMiddleX) & 0x1ff) / kSquare, y = ((link_y_coord + kLinkMiddleY) & 0x1ff) / kSquare;
+  return x != arena->corner_x / kQuarterTiles || y != arena->corner_y / kQuarterTiles;
+}
+
+// Some boss rooms share their number with a room Link walks through first. Blind follows the half Link is
+// in and Kholdstare drops his ice wherever Link is, so a guest rests until Link stands in its square.
+bool GameHook_GuestRests(int k) {
+  if (sprite_state[k] == 0 || !GameHook_GuestIsHere()) return false;
   const BossArena *arena = BossArena_Of(dungeon_room_index);
-  Sprite_SetX(k, Held(Sprite_GetX(k), arena->corner_x * 16));
-  Sprite_SetY(k, Held(Sprite_GetY(k), arena->corner_y * 16));
+  BossKind guest = BossArena_GuestIn(dungeon_room_index);
+  if (!IsPartOf(guest, sprite_type[k])) return false;
+  if (LinkIsBeside(arena)) return true;
+  if (guest == kBoss_Mothula && sprite_state[k] == 9) {
+    Sprite_SetX(k, Held(Sprite_GetX(k), arena->corner_x * 16));
+    Sprite_SetY(k, Held(Sprite_GetY(k), arena->corner_y * 16));
+  }
+  return false;
 }

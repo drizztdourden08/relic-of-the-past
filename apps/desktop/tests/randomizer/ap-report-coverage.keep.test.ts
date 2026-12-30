@@ -54,7 +54,7 @@ const {
 } = await import('@rotp/navigation');
 const { markCollected } = await import('@app/game/randomizer-client/online-collected');
 const {
-  probeDeliverableNpcLocations, probeDeliverablePondLocations, probeDeliverableWorldLocations, virtualCheckIdOf,
+  offChecksOf, probeDeliverableNpcLocations, probeDeliverablePondLocations, probeDeliverableWorldLocations, virtualCheckIdOf,
 } = await import('@rotp/randomizer');
 
 const SLOT = 1;
@@ -144,7 +144,9 @@ describe('every Archipelago location has a reporting path', { tags: ['standard']
 
       const counted = trackerCheckRecords(find('check', () => true), placement)
         .filter((check) => isCountedCheck(check));
-      expect(counted.length).toBe(keys.length);
+      const off = offChecksOf(placement);
+      expect(counted.length).toBe(keys.length - off.size);
+      expect(off.size > 0).toBe(Object.values(overrides).includes(false));
     });
   }
 });

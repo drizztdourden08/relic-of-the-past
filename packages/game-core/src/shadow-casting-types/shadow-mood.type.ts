@@ -14,6 +14,7 @@ interface MoodColors {
   contrast: number;
   exposure: number;
   vignette: number;
+  drain: number;
 }
 
 interface MoodAir {

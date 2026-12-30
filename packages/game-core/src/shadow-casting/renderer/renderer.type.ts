@@ -75,6 +75,7 @@ type Passes = {
   live: GlPass;
   lit: GlPass | null;
   tint: GlPass;
+  tintView: GlPass;
 };
 
 type SceneTextures = {
@@ -95,6 +96,7 @@ type BakedLayers = {
 
 type FrameLayers = {
   casts: Layer | null;
+  tints: Layer | null;
   shades: Layer | null;
   moreShades: Layer | null;
   live: Layer | null;
@@ -134,13 +136,15 @@ interface CastPair {
   light: CastLight;
 }
 
+type CastUse = 'sun' | 'channel' | 'tint';
+
 interface CastDraw {
   part: ShownPlace;
   cast: StandingCast;
   light: CastLight;
   view: { width: number; height: number };
   target: Layer;
-  isLamp: boolean;
+  use: CastUse;
 }
 
 interface LiveLights {
