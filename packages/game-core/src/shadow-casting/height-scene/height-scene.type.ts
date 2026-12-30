@@ -38,6 +38,13 @@ interface BrowRules {
   isOwn: boolean;
 }
 
+interface WallInk {
+  width: number;
+  entries: Uint8Array;
+  isGround: ArrayLike<number>;
+  cliffs: number[];
+}
+
 type FaceLooks = (at: number) => readonly [across: number, down: number];
 
 type NearestSearch = () => Nearest | null;
@@ -164,5 +171,5 @@ interface SurfacePoint {
 
 export type {
   AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint,
+  SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
 };

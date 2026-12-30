@@ -27,7 +27,7 @@ const cliffSides = ({ cols, rows, width, height }: AreaSize, tiles: readonly Lev
     low[cell] = Math.min(near, other);
     high[cell] = Math.max(near, other);
   }
-  return commonSides({ cols, rows, width, height }, tiles, outerSides({ low, high }, lone, { cols, isWall: (cell) => tiles[cell] === 'cliff' }));
+  return commonSides({ cols, rows, width, height }, tiles, outerSides({ low, high }, lone, { cols, walls: Uint8Array.from(tiles, (tile) => (tile === 'cliff' ? 1 : 0)) }));
 };
 
 export { cliffSides };
