@@ -9343,6 +9343,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.thieves.preview.original': Record<never, never>;
     'randomizer-world:block.enemy-group.all': Record<never, never>;
     'randomizer-world:block.drops.all': Record<never, never>;
+    'randomizer-world:block.tricks.palaces': Record<never, never>;
+    'randomizer-world:block.tricks.palaces.help': Record<never, never>;
+    'randomizer-world:block.tricks.bunny': Record<never, never>;
+    'randomizer-world:block.tricks.bunny.help': Record<never, never>;
+    'randomizer-world:block.tricks.japanese': Record<never, never>;
+    'randomizer-world:block.tricks.japanese.help': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;
@@ -13052,6 +13058,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'tricks:statue-mirror.how': Record<never, never>;
     'tricks:houlihan.name': Record<never, never>;
     'tricks:houlihan.how': Record<never, never>;
+    'tricks:surf-state.name': Record<never, never>;
+    'tricks:surf-state.how': Record<never, never>;
     'views-bug-report-recordings:title': Record<never, never>;
     'views-bug-report-recordings:showSent': Record<never, never>;
     'views-bug-report-recordings:empty.new': Record<never, never>;

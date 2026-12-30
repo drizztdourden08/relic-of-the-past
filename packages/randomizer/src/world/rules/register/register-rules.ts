@@ -2,6 +2,7 @@
 import { buildAlwaysAllowEntries } from '../tables/item-rules';
 import { registerBunnyRules } from '../bunny';
 import { registerMinigamePrices, registerMinigameSlots } from '../minigame-rules';
+import { registerPearllessRules } from '../pearlless-rules';
 import { registerPriceRules } from '../prices';
 import { registerPondDemandRules } from '../pond-demands';
 import { seedValuesOfWorld } from '../seed-values';
@@ -23,6 +24,7 @@ const registerRules = (world: World): RuleCoverageReport => {
   }
   registerMinigameSlots(world);
   registerBunnyRules(world);
+  registerPearllessRules(world);
   registerItemRules(world);
   for (const entry of buildAlwaysAllowEntries(world)) {
     if (!world.locationsByKey.has(entry.location)) continue;

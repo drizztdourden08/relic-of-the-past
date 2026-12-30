@@ -800,5 +800,11 @@
   "block.thieves.preview.takes": "Cada vez se te caen {rupees} rupias, {bombs} bombas y {arrows} flechas.",
   "block.thieves.preview.original": "Cada vez caen seis rupias, bombas o flechas sueltas, como en el original.",
   "block.enemy-group.all": "Todos los enemigos",
-  "block.drops.all": "Todos los lotes"
+  "block.drops.all": "Todos los lotes",
+  "block.tricks.palaces": "En los palacios",
+  "block.tricks.palaces.help": "Pasa por una pared a otro palacio.",
+  "block.tricks.bunny": "Como conejo",
+  "block.tricks.bunny.help": "Actúa como Link en el Mundo Oscuro sin la Perla Lunar.",
+  "block.tricks.japanese": "Solo versión japonesa",
+  "block.tricks.japanese.help": "Lo que solo permitía la primera versión japonesa. La semilla activa ese comportamiento."
 }

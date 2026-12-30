@@ -800,5 +800,11 @@
   "block.thieves.preview.takes": "Elke keer vallen er {rupees} Rupees, {bombs} bommen en {arrows} pijlen uit.",
   "block.thieves.preview.original": "Elke keer vallen er zes losse Rupees, bommen of pijlen uit, zoals in het origineel.",
   "block.enemy-group.all": "Alle vijanden",
-  "block.drops.all": "Alle pakketten"
+  "block.drops.all": "Alle pakketten",
+  "block.tricks.palaces": "In de paleizen",
+  "block.tricks.palaces.help": "Door een muur naar een ander paleis.",
+  "block.tricks.bunny": "Als konijn",
+  "block.tricks.bunny.help": "In de Duistere Wereld doen wat Link kan, zonder de Maanparel.",
+  "block.tricks.japanese": "Alleen Japanse versie",
+  "block.tricks.japanese.help": "Wat alleen de eerste Japanse versie toeliet. De seed zet dat gedrag aan."
 }

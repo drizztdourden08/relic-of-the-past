@@ -6,12 +6,6 @@
   margin: 0;
 }
 
-.key-cap[data-held] {
-  --c-surface: var(--c-primary);
-  --c-sunken: var(--c-primary);
-  --c-primary-text: var(--c-on-primary);
-}
-
 .key-block {
   --unit: var(--size-40);
 
