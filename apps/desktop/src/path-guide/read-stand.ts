@@ -28,11 +28,7 @@ const readStand = (core: EmscriptenModule): StandReading | null => {
   const index = map.isIndoors ? map.roomIndex : map.overworldAreaIndex;
   const spot = { floor: here.floor, row: here.row, column: here.col };
   const stand = { isIndoors: map.isIndoors, index, spot };
-<<<<<<< HEAD
-  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), has: possessionsNow(save, house), spots: potsNow.spots() } };
-=======
-  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), moves: atlasMovesNow(), has: possessionsNow(save, palace), spots: potsNow.spots() } };
->>>>>>> origin/master
+  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), moves: atlasMovesNow(), has: possessionsNow(save, house), spots: potsNow.spots() } };
 };
 
 export { readStand };
