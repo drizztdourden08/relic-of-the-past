@@ -617,6 +617,7 @@
   "root.streamer": "Vista streamer",
   "root.menu-shell": "Cornice del menu",
   "root.quick": "Menu rapido",
+  "root.files": "Scelta del file",
   "root.page": "Pagina del menu: {name}",
   "title.button": "Pulsante {name}",
   "title.button-icon": "Icona del pulsante {name}",

@@ -117,6 +117,8 @@
   "feature.languageScreens.message": "Elk scherm toont de eigen tekst van de taal, niet alleen de dialoog.",
   "feature.jaFileSelectStyle.label": "Japanse bestandskeuzestijl",
   "feature.jaFileSelectStyle.message": "De bestandskeuze gebruikt de Japanse indeling.",
+  "feature.hostFileSelect.label": "Getekende bestandskeuze",
+  "feature.hostFileSelect.message": "De bestandskeuze wordt getekend zoals je koos.",
   "feature.jaTitleScreen.label": "Japans titelscherm",
   "feature.jaTitleScreen.message": "De originele titel gebruikt de Japanse reeks.",
   "feature.prefillFileName.label": "Bestandsnaam vooraf invullen",

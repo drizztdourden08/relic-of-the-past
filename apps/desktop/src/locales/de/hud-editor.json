@@ -587,6 +587,7 @@
   "root.streamer": "Streamer-Ansicht",
   "root.menu-shell": "Menürahmen",
   "root.quick": "Schnellmenü",
+  "root.files": "Dateiauswahl",
   "root.page": "Menüseite: {name}",
   "title.button": "Taste {name}",
   "title.button-icon": "Symbol der Taste {name}",

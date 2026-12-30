@@ -587,6 +587,7 @@
   "root.streamer": "配信用の表示",
   "root.menu-shell": "メニューの枠",
   "root.quick": "クイックメニュー",
+  "root.files": "ファイル選択",
   "root.page": "メニューページ: {name}",
   "title.button": "{name}ボタン",
   "title.button-icon": "{name}ボタンのアイコン",

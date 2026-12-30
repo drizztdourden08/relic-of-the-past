@@ -12,6 +12,8 @@ const JUSTIFY_BY_ALIGN: Record<HudTextAlign, string> = {
 
 const DEFAULT_GAME_STROKE: HudTextStroke = { width: 1, color: 'var(--game-stroke)' };
 
+const EVEN_LETTER: CSSProperties = { display: 'inline-block', width: '0.5em', whiteSpace: 'pre' };
+
 const LINE_CSS: CSSProperties = { whiteSpace: 'nowrap', lineHeight: 1 };
 
 const WRAPPED_LINE_HEIGHT = 1.2;
@@ -23,4 +25,4 @@ const SNUG_RATIO = 0.999;
 
 const PLAIN_LETTERS = /^[ -~]*$/;
 
-export { DEFAULT_GAME_STROKE, FONT_VARS, JUSTIFY_BY_ALIGN, LINE_CSS, PLAIN_LETTERS, SNUG_RATIO, UNDERLINE_GAP, UNDERLINE_ROOM, WRAPPED_LINE_HEIGHT };
+export { DEFAULT_GAME_STROKE, EVEN_LETTER, FONT_VARS, JUSTIFY_BY_ALIGN, LINE_CSS, PLAIN_LETTERS, SNUG_RATIO, UNDERLINE_GAP, UNDERLINE_ROOM, WRAPPED_LINE_HEIGHT };

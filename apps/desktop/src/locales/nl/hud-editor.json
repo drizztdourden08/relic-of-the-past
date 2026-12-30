@@ -587,6 +587,7 @@
   "root.streamer": "Streamerweergave",
   "root.menu-shell": "Menukader",
   "root.quick": "Snelmenu",
+  "root.files": "Bestandskeuze",
   "root.page": "Menupagina: {name}",
   "title.button": "Knop {name}",
   "title.button-icon": "Pictogram van knop {name}",

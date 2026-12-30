@@ -89,7 +89,7 @@ const textSpec = (value: Record<string, unknown>, path: string, ctx: NodeContext
     ...(format && Object.keys(format).length ? { format } : {}),
     face,
     ...paintParts({ color, stroke, underline, align, tracking }),
-    ...readFields<Pick<HudTextSpec, 'letterCase' | 'slant' | 'wrap' | 'lines'>>(value, TEXT_FIELDS, { path, ctx }),
+    ...readFields<Pick<HudTextSpec, 'letterCase' | 'slant' | 'even' | 'wrap' | 'lines'>>(value, TEXT_FIELDS, { path, ctx }),
   };
 };
 

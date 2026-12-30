@@ -587,6 +587,7 @@
   "root.streamer": "Streamervy",
   "root.menu-shell": "Menyram",
   "root.quick": "Snabbmeny",
+  "root.files": "Filval",
   "root.page": "Menysida: {name}",
   "title.button": "Knapp {name}",
   "title.button-icon": "Ikon för knapp {name}",

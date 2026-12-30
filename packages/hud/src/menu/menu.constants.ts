@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind constants */
+import { FILES_ENTRY_NUMBERS } from '../data/variables/files-variables-table.constants';
 import { MAP_ENTRY_NUMBERS } from '../data/variables/map-page-variables-table.constants';
 import type { HudMenuPress, HudWords } from '../types/hud-interact';
 import type { HudMenuScope } from './menu-data.type';
@@ -8,6 +9,7 @@ const ENTRY_NUMBERS: HudMenuScope['numbers'] = {
   has_amount: 0, has_pair: 0, magic: 0, magic_drain: 0, action: 0, versions: 0, can_swap: 0,
   acquired: 0, name_order: 0, group_order: 0, custom_order: 0,
   ...MAP_ENTRY_NUMBERS,
+  ...FILES_ENTRY_NUMBERS,
 };
 
 const FOCUS_PREFIX = 'focus';

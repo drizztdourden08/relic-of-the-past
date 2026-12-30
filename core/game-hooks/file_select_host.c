@@ -27,6 +27,11 @@ enum {
   kButtonA = 1 << 8,
 };
 
+// The cursor and the files a question is about, under the names select_file.c gives these bytes for itself.
+#define selectfile_R16 g_ram[0xc8]
+#define selectfile_R18 WORD(g_ram[0xca])
+#define selectfile_R20 WORD(g_ram[0xcc])
+
 typedef struct FileView {
   uint16 name[kNameLetters];
   uint16 deaths;
@@ -37,7 +42,7 @@ typedef struct FileSelectView {
   uint8 module, submodule, brightness, cursor;
   uint8 source, target, line_file[2];
   uint8 erased, grid_column, grid_row, box;
-  uint8 named, start_places, start_choice, moving;
+  uint8 named, start_places, start_choice, tile_letters;
   FileView files[kFiles];
 } FileSelectView;
 
@@ -90,7 +95,7 @@ const uint8 *WasmGetFileSelect(void) {
   g_view.module = main_module_index;
   g_view.submodule = submodule_index;
   g_view.brightness = INIDISP_copy;
-  g_view.cursor = (uint8)selectfile_R16;
+  g_view.cursor = selectfile_R16;
   g_view.source = (uint8)(selectfile_R20 >> 1);
   g_view.target = (uint8)(selectfile_R18 >> 1);
   for (int i = 0, k = 0; k < kFiles; k++) {
@@ -101,10 +106,10 @@ const uint8 *WasmGetFileSelect(void) {
   g_view.grid_column = selectfile_var3;
   g_view.grid_row = selectfile_var5;
   g_view.box = selectfile_var4;
-  g_view.named = (uint8)selectfile_R16;
+  g_view.named = selectfile_R16;
   g_view.start_places = ThreePlaces() ? 3 : 2;
   g_view.start_choice = choice_in_multiselect_box;
-  g_view.moving = main_module_index == kModule_Name && (selectfile_var9 | selectfile_var11) != 0;
+  g_view.tile_letters = NameGridLatin_On();
   return (const uint8 *)&g_view;
 }
 

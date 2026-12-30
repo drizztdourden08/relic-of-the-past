@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export {
   HUD_ART, HUD_CONTROLLER_KINDS, HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
-  HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr,
+  HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, NO_FILES_PAGE, clampFinite, compileExpr,
   compileExprCacheSize, hasSecondStick, hasTriggers, hudChoiceName, hudChoiceVariables, hudClockScope, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
   isHudArt, isHudScopeExtra, isHudVariableName, resolveValue, rupeePicture, sampleControls, suggestVariableName,
 } from './data';
@@ -42,7 +42,7 @@ export {
   resolvePress, showPanel, touchTargetAt,
 } from './menu';
 export type {
-  FillWords, HudArrangement, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame,
+  FillWords, HudArrangement, HudEntryEffect, HudFilesEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame,
   HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView, HudPlainEffect, HudPressMatch,
   HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudTouchTarget, HudWordsReader, LayoutMenu, LayoutQuick, MenuEntries,
   MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick, ResolvePress, ResolveStates, WithPalette,

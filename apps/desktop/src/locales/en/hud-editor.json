@@ -587,6 +587,7 @@
   "root.streamer": "Streamer view",
   "root.menu-shell": "Menu frame",
   "root.quick": "Quick menu",
+  "root.files": "File select",
   "root.page": "Menu page: {name}",
   "title.button": "Button {name}",
   "title.button-icon": "Button {name} icon",

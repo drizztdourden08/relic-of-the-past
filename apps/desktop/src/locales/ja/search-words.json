@@ -136,7 +136,7 @@
   "setting.titleSword": "剣, マスターソード, テンパードソード, ゴールデンソード, タイトル, タイトル画面, オープニング, イントロ, Sword, title sword fighter master tempered golden progress",
   "setting.titleFollowsProgress": "進行状況, セーブデータ, 剣, 闇の世界, タイトル, タイトル画面, オープニング, イントロ, Follows Progress, title progress save sword tier dark world",
   "setting.langMenuScreens": "ファイル選択, 名前入力, コピー, 消す, メニュー, 言語, 翻訳, 日本語, ことば, File Select Screens, language file select name entry copy erase menu screens translation graphics",
-  "setting.jaFileSelectStyle": "日本版, ファイル選択, カセット, オープニング, スタイル, 言語, 翻訳, 日本語, ことば, Japanese file select style, japanese cartridge graphics intro hud copyright file select style",
+  "setting.fileSelectLook": "ファイル選択, セーブ, コピー, 消す, 名前, 見た目, 日本版, file select look",
   "setting.langPauseWords": "文字, 用語, 言語, 翻訳, 日本語, ことば, ポーズ, ポーズ画面, メニュー, 持ち物, HUD and Pause Words, language pause menu words text translation graphics",
   "setting.langMapLabels": "マップ, 地図, 階, フロア, 表記, 言語, 翻訳, 日本語, ことば, ダンジョン, 迷宮, Map Labels, language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "スタッフロール, エンディング, クレジット, 言語, 翻訳, 日本語, ことば, Ending and Credits, language ending credits captions translation graphics",

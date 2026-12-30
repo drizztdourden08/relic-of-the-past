@@ -25,6 +25,13 @@ export { toDialogueText } from '../../session-dialogue/dialogue-text';
 export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryBytes } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
+export {
+  letterOfWord, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmGetFileSelect, wasmGetFileSelectPicture,
+  wasmGetNameGrid,
+} from '../../bridge/file-select';
+export type {
+  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, SaveFileView,
+} from '../../bridge/file-select';
 export { wasmGetHeroPose } from '../../bridge/hero-pose';
 export type { HeroPoseKind, HeroPosePicture } from '../../bridge/hero-pose';
 export { wasmGetPlayerPose, wasmSetOtherPlayer, wasmSetOtherPlayerSheet, wasmSetPlayTogether } from '../../bridge/play-together';

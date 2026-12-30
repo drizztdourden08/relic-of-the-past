@@ -246,7 +246,7 @@
   "settings-sections.label.hud-style": "Style du HUD",
   "settings-sections.label.input-while-unfocused": "Manette active sans le focus",
   "settings-sections.label.item-sheen": "Reflet des objets",
-  "settings-sections.label.ja-file-select-style": "Style de sélection de fichier japonais",
+  "settings-sections.label.file-select-look": "Choix du fichier",
   "settings-sections.label.linear-filtering": "Filtrage linéaire",
   "settings-sections.label.link-sprite": "Sprite de Link",
   "settings-sections.label.sprite-replacement": "Packs de sprites",

@@ -617,6 +617,7 @@
   "root.streamer": "Vue de streaming",
   "root.menu-shell": "Cadre du menu",
   "root.quick": "Menu rapide",
+  "root.files": "Choix du fichier",
   "root.page": "Page du menu : {name}",
   "title.button": "Bouton {name}",
   "title.button-icon": "Icône du bouton {name}",

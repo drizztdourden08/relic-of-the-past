@@ -41,6 +41,7 @@ const sections: SectionDef[] = [
       { key: 'originalTitle', label: msg('settings-hud:original-title.label'), description: msg('settings-hud:original-title.description'), keywords: 'title screen original japanese us cartridge logo plate', control: { kind: 'choice', options: originalTitles } },
       { key: 'titleMotion', label: msg('settings-hud:title-motion.label'), description: msg('settings-hud:title-motion.description'), keywords: 'title motion parallax drift clouds still', control: { kind: 'choice', options: titleMotions } },
       { key: 'titleSword', label: msg('settings-hud:title-sword.label'), description: msg('settings-hud:title-sword.description'), hint: msg('settings-hud:title-sword.hint'), keywords: 'title sword fighter master tempered golden progress' },
+      { key: 'fileSelectLook', label: msg('settings-hud:file-select-look.label'), description: msg('settings-hud:file-select-look.description'), keywords: 'file select save copy erase name entry enhanced majora modern relic original japanese look menu' },
       { key: 'titleFollowsProgress', label: msg('settings-hud:title-follows-progress.label'), description: msg('settings-hud:title-follows-progress.description'), keywords: 'title progress save sword tier dark world' },
     ],
   },
@@ -49,7 +50,6 @@ const sections: SectionDef[] = [
     title: msg('settings-hud:section.hud-language.title'),
     items: [
       { key: 'langMenuScreens', label: msg('settings-hud:lang-menu-screens.label'), description: msg('settings-hud:lang-menu-screens.description'), keywords: 'language file select name entry copy erase menu screens translation graphics' },
-      { key: 'jaFileSelectStyle', label: msg('settings-hud:ja-file-select-style.label'), description: msg('settings-hud:ja-file-select-style.description'), keywords: 'japanese cartridge graphics intro hud copyright file select style' },
       { key: 'langPauseWords', label: msg('settings-hud:lang-pause-words.label'), description: msg('settings-hud:lang-pause-words.description'), keywords: 'language pause menu words text translation graphics' },
       { key: 'langMapLabels', label: msg('settings-hud:lang-map-labels.label'), description: msg('settings-hud:lang-map-labels.description'), keywords: 'language map dungeon floor labels translation graphics' },
       { key: 'langEndingCredits', label: msg('settings-hud:lang-ending-credits.label'), description: msg('settings-hud:lang-ending-credits.description'), keywords: 'language ending credits captions translation graphics' },
