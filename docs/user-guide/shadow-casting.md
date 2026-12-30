@@ -53,6 +53,8 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - Windows light a room by the sun of the outside. Only a window on the sunny side throws its form on the floor: the right wall in the morning, the back wall around noon, the left wall in the evening, the front wall never. Every other window gives soft light. The moon does the same at night, fainter, and rain leaves only soft light.
 - Panes shine in the colour of the hour, and coloured glass throws its own colours. Tables, pots and pillars stand in the way of a beam.
 - Light the game painted on the floor in front of windows is taken away, so there is only one light.
+- Dungeons, caves and a few houses get lamps on their walls, drawn with the game's own lamp and its moving flame. They are only part of the light: walls, chests and secrets of the game stay where they are, and with the light off no lamp hangs there. A room the game keeps dark gets none.
+- A fireplace lights the room in front of it at night.
 - No light goes past the walls of a room. With **Hide Space Beyond Walls** on, that space is black in dungeons as well.
 - The middle of a room gets light thrown back from floor and walls, the corners stay darker, and everybody has a shadow.
 - How bright a kind of place is by day and at night stands under `rooms` in the light data file. A single room can have its own numbers there.
