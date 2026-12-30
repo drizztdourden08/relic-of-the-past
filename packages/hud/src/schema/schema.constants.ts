@@ -2,6 +2,7 @@
 import { fieldsOf } from './fields-of';
 import { ACTION_TABLE } from './tables/action-table.constants';
 import { FLEX_TABLE, GRID_TABLE, RING_TABLE } from './tables/container-tables.constants';
+import { CLOCK_PART } from './tables/clock-part.constants';
 import { CONTROL_PARTS, RUPEE_RULE_TABLE } from './tables/control-parts.constants';
 import { FOCUS_TABLE, NEIGHBOUR_TABLE, PRESS_TABLE, STATE_TABLE } from './tables/focus-tables.constants';
 import { INPUT_TABLE } from './tables/input-table.constants';
@@ -23,7 +24,7 @@ import type {
   HudActionEntry, HudActionName, HudElementKind, HudElementTable, HudElementType, HudField, HudInputEntry, HudTableName,
 } from './schema.type';
 
-const ELEMENT_TABLE: HudElementTable = { ...PLAY_PARTS, ...CONTROL_PARTS, ...MAP_PART, ...MENU_PARTS };
+const ELEMENT_TABLE: HudElementTable = { ...PLAY_PARTS, ...CONTROL_PARTS, ...MAP_PART, ...CLOCK_PART, ...MENU_PARTS };
 
 const HUD_ELEMENT_KINDS: readonly HudElementKind[] = (Object.keys(ELEMENT_TABLE) as HudElementType[])
   .map((type) => ({ ...ELEMENT_TABLE[type], type, fields: fieldsOf(ELEMENT_TABLE[type].fields) }));

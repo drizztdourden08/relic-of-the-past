@@ -7,6 +7,7 @@ import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { createLitPicture } from './create-lit-picture';
 import { drawLitPicture } from './draw-lit-picture';
 import { keepPace } from './keep-pace';
+import { tellDayClock } from './tell-day-clock';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitPace, LitPicture, ShadowLoopParams } from './useShadowCastingLoop.type';
@@ -45,12 +46,14 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const pace = paceRef.current;
       if (!mayDraw(shadowCastingRef.current, pace, time) || !project || !picture) {
         arm('off');
+        tellDayClock(shadowCastingRef.current);
         lit.live.rest();
         fxCanvas.hidden = true;
         return;
       }
       if (armedRef.current === 'off') arm('recordAll');
       const where = drawLitPicture({ lit, project, picture, roomWater: roomWaterRef.current?.() ?? null, step: pace.step, time });
+      tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
       arm(where === 'outside' ? 'recordAllWithoutOvals' : 'recordAll');
       if (where !== 'none') keepPace(pace, time);

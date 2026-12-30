@@ -1,7 +1,8 @@
 /* @layer renderer-lib @kind logic */
 import { isBindingDown, menuUse, schemeRuntime } from '@rotp/input-mapping';
 import { menuControls } from './menu-controls';
-import { tellTilt } from './tell-tilt';
+import { NO_TILT } from './menu-presses.constants';
+import { stickTilt } from './stick-tilt';
 import type { ExtraVerbUse, MenuReader } from '@rotp/input-mapping';
 import type { MenuControl, MenuReaderInput } from './menu-presses.type';
 
@@ -15,6 +16,7 @@ const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuRe
   let held: boolean[] = [];
 
   return ({ sample, lens, fresh, others }) => {
+    onTilt?.(lens ? stickTilt(sample) : NO_TILT);
     if (!lens) return onHeld?.([]);
     const use: ExtraVerbUse = { bindings: lens, scheme: schemeRuntime.assignments, others };
     const moved = !isSameUse(read, use);
@@ -28,7 +30,6 @@ const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuRe
     onHeld?.(controls.filter((_, i) => down[i]).flatMap(({ presses }) => presses));
     const tapped = controls.filter((_, i) => down[i] && !before[i]);
     for (const { presses, slot } of tapped) onTap({ presses, slot });
-    tellTilt(sample, onTilt);
   };
 };
 

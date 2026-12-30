@@ -4,6 +4,7 @@ export { hasGeneratedId } from './has-generated-id';
 export { labelOf } from './label-of';
 export { newBar } from './new-bar';
 export { newButton } from './new-button';
+export { newClock } from './new-clock';
 export { newContainer } from './new-container';
 export { newControls } from './new-controls';
 export { newCountdown } from './new-countdown';
