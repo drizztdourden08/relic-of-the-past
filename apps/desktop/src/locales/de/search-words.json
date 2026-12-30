@@ -192,6 +192,7 @@
   "setting.overworldEdgeEffect": "Rand, leuchten, spiegeln, verwischen, Oberwelt, Breitbild, breit, 16:9, 21:9, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
   "setting.postProcessingShadows": "Licht, Schatten, Sonne, Lampe, Fenster, Nacht, Regen, Morgen, Abend, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
   "setting.hdWeather": "Regen, Gewitter, Blitz, Donner, Nebel, Wolken, Wald, Himmel, Wetter, Wind, HD weather, rain storm lightning thunder mist fog cloud clouds forest woods sky weather wind 2d hd",
+  "setting.rainShowers": "Regen, Schauer, Regenschauer, Gewitter, Donner, Pfütze, nass, Wetter, Zufall, oft, selten, Rain showers, rain shower showers storm thunder lightning puddle wet weather random often rare",
   "setting.lightTime": "Tageszeit, Tag, Nacht, Uhr, Sonne, Mond, Licht, Geschichte, fest, Time of day, time day night clock sun moon light story fixed",
   "setting.lightDayMinutes": "Tageszeit, Tag, Nacht, Länge, Minuten, Sonne, Mond, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "Uhrzeit, Stunde, Mittag, Nacht, Morgen, fest, Hour, time hour clock fixed noon night dawn light",

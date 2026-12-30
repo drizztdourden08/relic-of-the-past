@@ -31,6 +31,7 @@ const GRAPHICS_SECTION: SettingsSection = {
     { key: 'dimFlashes', label: msg('data-manager:settings-sections.label.dim-flashes') },
     { key: 'postProcessingShadows', label: msg('data-manager:settings-sections.label.post-processing-shadows') },
     { key: 'hdWeather', label: msg('data-manager:settings-sections.label.hd-weather') },
+    { key: 'rainShowers', label: msg('data-manager:settings-sections.label.rain-showers') },
     { key: 'lightTime', label: msg('data-manager:settings-sections.label.light-time') },
     { key: 'lightDayMinutes', label: msg('data-manager:settings-sections.label.light-day-minutes') },
     { key: 'lightHour', label: msg('data-manager:settings-sections.label.light-hour') },

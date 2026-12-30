@@ -119,6 +119,7 @@ const LIVE_SETTING_KEYS = [
   'overworldEdgeEffect',
   'postProcessingShadows',
   'hdWeather',
+  'rainShowers',
   'lightTime',
   'lightHour',
   'lightDayMinutes',

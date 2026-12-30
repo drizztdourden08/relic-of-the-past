@@ -3,6 +3,7 @@ import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
 import { createClock, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
+import { cloudedMood } from './clouded-mood';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
@@ -60,7 +61,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       const mood = moodNow(frame.project, frame.core, { mode: frame.clock.mode, hour: state.hour }) ?? state.mood;
       if (state.strength > 0 && mood) {
         state.mood = mood;
-        renderer.render(outsideFrame(frame, mood, { state, places: places.list(), mixed: mixer.mix(frame) }));
+        renderer.render(outsideFrame(frame, cloudedMood(mood, weatherNow.at(frame.time).gloom), { state, places: places.list(), mixed: mixer.mix(frame) }));
         return 'outside';
       }
       renderer.clear();

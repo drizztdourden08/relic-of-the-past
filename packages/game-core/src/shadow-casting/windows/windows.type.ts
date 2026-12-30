@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { OutdoorWindow, WindowGlow } from '@rotp/game-data';
+import type { WindowGlow } from '@rotp/game-data';
 
 type WindowHabit = 'house' | 'steady';
 
@@ -14,6 +14,7 @@ interface WindowPatch extends WindowHours {
   width: number;
   height: number;
   row: number;
+  isDoor: boolean;
 }
 
 interface SceneWindows {
@@ -21,11 +22,6 @@ interface SceneWindows {
   height: number;
   data: Uint8Array;
   patches: readonly WindowPatch[];
-}
-
-interface PlacedWindow extends WindowHours {
-  window: OutdoorWindow;
-  key: string;
 }
 
 interface LitPixels {
@@ -60,6 +56,39 @@ interface SheetSpot {
   hot: number;
 }
 
+interface PixelBox extends PatchSize {
+  x: number;
+  y: number;
+}
+
+interface OpenHole {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  pixels: { x: number; y: number }[];
+}
+
+interface SpotLamp {
+  x: number;
+  y: number;
+  radius: number;
+  strength: number;
+  color: string;
+}
+
+interface LightSpot extends WindowHours {
+  key: string;
+  x: number;
+  y: number;
+  core: LightSheet;
+  halo: LightSheet;
+  hot: number;
+  hole: OpenHole | null;
+  isDoor: boolean;
+  lamp: SpotLamp | null;
+}
+
 type Rgb = readonly [red: number, green: number, blue: number];
 
-export type { GlowRing, LightSheet, LitPixels, PlacedWindow, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };
+export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };

@@ -82,6 +82,7 @@ const SETTING_RACE_GROUPS = {
   overworldEdgeEffect: 'picture',
   postProcessingShadows: 'picture',
   hdWeather: 'picture',
+  rainShowers: 'picture',
   lightTime: 'picture',
   lightHour: 'picture',
   lightDayMinutes: 'picture',

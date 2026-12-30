@@ -12,6 +12,13 @@ enum {
   kModuleFirstOutdoor = 0x08,
   kModuleLastOutdoor = 0x12,
   kModeWorldMap = 7,
+  kModulePreDungeon = 0x06,
+  kModuleGameOver = 0x12,
+  kModuleAttract = 0x14,
+  kModuleSaveQuit = 0x17,
+  kModuleFirstDone = 0x19,
+  kPalaceNone = 0xff,
+  kAmbientIds = 0x3f,
   kAreaSwordGrove = 0x80,
   kSpritePedestal = 0x62,
   kSpriteActive = 9,
@@ -20,6 +27,12 @@ enum {
   kLandColorsEnd = 128,
   kFullColors = 256,
 };
+
+// Where Link is for the sound of a shower: under the sky, near a door, over a map, or anywhere the rain is not heard.
+enum { kPlace_Open,
+       kPlace_NearDoor,
+       kPlace_Map,
+       kPlace_Elsewhere };
 
 enum {
   kHeader_Hidden,
@@ -33,6 +46,9 @@ enum {
   kHeader_HasLamp,
   kHeader_Pedestal,
   kHeader_Colors,
+  kHeader_Around,
+  kHeader_Place,
+  kHeader_Ambient,
   kHeader_Words,
 };
 
@@ -57,6 +73,23 @@ static bool ShowsOverlay(const Ppu *ppu) {
   return !player_is_indoors && ppu->mode != kModeWorldMap
       && module >= kModuleFirstOutdoor && module <= kModuleLastOutdoor
       && (ppu->screenEnabled[1] & kLayerOverlay) != 0;
+}
+
+static bool IsPlayed(uint8 module) {
+  return module >= kModulePreDungeon && module < kModuleFirstDone && module != kModuleGameOver
+      && module != kModuleAttract && module != kModuleSaveQuit;
+}
+
+// The rooms of the opening that hear the rain: from the ground floor up, without its two silent ones. A dungeon hears it at its door only.
+static bool HearsOutside(void) {
+  if (sign8(dung_cur_floor) || dungeon_room_index == 2 || dungeon_room_index == 18) return false;
+  return BYTE(cur_palace_index_x2) == kPalaceNone || dungeon_room_index == kEntranceData_rooms[which_entrance];
+}
+
+static int32 PlaceOf(const Ppu *ppu) {
+  if (!IsPlayed(main_module_index)) return kPlace_Elsewhere;
+  if (player_is_indoors) return HearsOutside() ? kPlace_NearDoor : kPlace_Elsewhere;
+  return ppu->mode == kModeWorldMap ? kPlace_Map : kPlace_Open;
 }
 
 // What stands on the pedestal of the sword's grove: 0 nothing, else one more than the step of its scene, and
@@ -96,6 +129,9 @@ static void KeepScene(const Ppu *ppu, uint8 hidden) {
   s_header[kHeader_HasLamp] = link_item_torch != 0;
   s_header[kHeader_Pedestal] = PedestalOf();
   s_header[kHeader_Colors] = ColorsOf();
+  s_header[kHeader_Around] = overworld_area_index;
+  s_header[kHeader_Place] = PlaceOf(ppu);
+  s_header[kHeader_Ambient] = sound_effect_ambient_last & kAmbientIds;
 }
 
 void GameHook_HdWeatherBegin(Ppu *ppu) {

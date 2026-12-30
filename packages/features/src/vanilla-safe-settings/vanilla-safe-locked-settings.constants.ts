@@ -55,6 +55,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'hideSpaceBeyondWalls',
   'postProcessingShadows',
   'hdWeather',
+  'rainShowers',
   'lightTime',
   'lightHour',
   'lightDayMinutes',

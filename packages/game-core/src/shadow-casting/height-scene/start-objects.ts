@@ -3,6 +3,7 @@ import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-castin
 import type { AreaPixels } from '../area-tiles';
 import { emptyDraft } from './empty-draft';
 import { TINT_CHANNELS } from './height-scene.constants';
+import { hangBridges } from './hang-bridges';
 import type { ObjectWork } from './height-scene.type';
 import { markSky } from './mark-sky';
 import { screenGround } from './screen-ground';
@@ -13,6 +14,7 @@ const startObjects = (project: ShadowCastingProject, screen: ScreenShadowData, a
   const draft = emptyDraft(area.width, area.height);
   draft.tint = new Uint8Array(area.width * area.height * TINT_CHANNELS);
   markWater(draft, area);
+  hangBridges(draft, screen.bridges ?? []);
   markSky(draft, screen, project.skyColors, area);
   return { draft, objects: screenObjects(project, screen, area), ground: screenGround(project, screen), done: 0 };
 };
