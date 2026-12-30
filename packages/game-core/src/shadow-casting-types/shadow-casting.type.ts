@@ -1,4 +1,5 @@
 /* @layer shared-types @kind types */
+import type { LightKind } from './light-kind.type';
 import type { ObjectLamp, ShadowObject } from './shadow-object.type';
 import type { MoodRule, ShadowMood } from './shadow-mood.type';
 
@@ -38,6 +39,7 @@ interface ShadowCastingProject {
   objects: ShadowObject[];
   moods: ShadowMood[];
   rules: MoodRule[];
+  lights: LightKind[];
   screens: Record<number, ScreenShadowData>;
 }
 

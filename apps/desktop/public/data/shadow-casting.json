@@ -9091,6 +9091,148 @@
       }
     }
   ],
+  "lights": [
+    {
+      "id": "torch",
+      "name": "Torch",
+      "color": "#ffa452",
+      "strength": 1,
+      "reach": 150,
+      "height": 20,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "brazier",
+      "name": "Brazier",
+      "color": "#ffa452",
+      "strength": 1,
+      "reach": 160,
+      "height": 24,
+      "flicker": {
+        "amount": 0.06,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "wall-lamp",
+      "name": "Wall lamp",
+      "color": "#ffa452",
+      "strength": 0.8,
+      "reach": 120,
+      "height": 34,
+      "flicker": {
+        "amount": 0.05,
+        "speed": 1
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp of Link",
+      "color": "#ffb45e",
+      "strength": 1.1,
+      "reach": 150,
+      "height": 16,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1.1
+      },
+      "lean": 0.75,
+      "castsShadows": true
+    },
+    {
+      "id": "guard-lamp",
+      "name": "Lamp of a guard",
+      "color": "#ffb060",
+      "strength": 0.8,
+      "reach": 105,
+      "height": 16,
+      "flicker": {
+        "amount": 0.07,
+        "speed": 1
+      },
+      "lean": 0.7,
+      "castsShadows": true
+    },
+    {
+      "id": "fairy",
+      "name": "Fairy",
+      "color": "#ff9fc4",
+      "strength": 0.55,
+      "reach": 70,
+      "height": 14,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 1.6
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "fire-rod",
+      "name": "Fire",
+      "color": "#ff8a3c",
+      "strength": 1,
+      "reach": 110,
+      "height": 10,
+      "flicker": {
+        "amount": 0.16,
+        "speed": 1.8
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "ice-rod",
+      "name": "Ice",
+      "color": "#8fd4ff",
+      "strength": 0.7,
+      "reach": 90,
+      "height": 10,
+      "flicker": {
+        "amount": 0.04,
+        "speed": 0.8
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "blast",
+      "name": "Explosion",
+      "color": "#ffb870",
+      "strength": 1.8,
+      "reach": 170,
+      "height": 12,
+      "flicker": {
+        "amount": 0.1,
+        "speed": 2
+      },
+      "lean": 0,
+      "castsShadows": true
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "color": "#b9a2ff",
+      "strength": 0.6,
+      "reach": 80,
+      "height": 12,
+      "flicker": {
+        "amount": 0.08,
+        "speed": 1.4
+      },
+      "lean": 0,
+      "castsShadows": true
+    }
+  ],
   "rules": [
     {
       "mood": "night",
