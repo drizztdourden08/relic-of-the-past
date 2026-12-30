@@ -1,9 +1,13 @@
 /* @layer bridge-wasm @kind barrel */
+export { CLOSE_FRAG } from './close-frag';
 export { FLAT_FRAG } from './flat-frag';
 export { FOOT_FRAG } from './foot-frag';
 export { GROUND_FIELD_FRAG } from './field-frag';
 export { HIGH_FRAG } from './high-frag';
 export { LAND_FRAG } from './land-frag';
 export { SHOW_FRAG } from './show-frag';
+export { SAND_FRAG } from './sand-frag';
+export { SHORE_FRAG } from './shore-frag';
+export { STONE_FRAG } from './stone-frag';
 export { SORT_FRAG } from './sort-frag';
 export { TUFT_FRAG } from './tuft-frag';

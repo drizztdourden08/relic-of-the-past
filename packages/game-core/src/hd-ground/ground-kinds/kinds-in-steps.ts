@@ -1,20 +1,41 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../../shadow-casting/area-tiles';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import { createPairs } from '../ground-surfaces';
+import type { GroundParts } from '../ground-surfaces';
 import type { GroundKinds, KindsAround, KindsDraft, KindsStep } from './ground-kinds.type';
 import { joinLand } from './join-land';
 import { layLooks } from './lay-looks';
+import { laySurfaces } from './lay-surfaces';
+import { looksInSteps } from './looks-in-steps';
+import { openSurface } from './open-surface';
 import { partThings } from './part-things';
-import { readLooks } from './read-looks';
 
-const kindsInSteps = (tiles: AreaTiles, around: KindsAround | null = null): (() => GroundKinds | null) => {
-  const { cols, rows } = tiles, width = cols * TILE_PX, height = rows * TILE_PX;
-  const draft: KindsDraft = { around, cols, rows, width, height, looks: readLooks(tiles), kinds: new Uint8Array(width * height), entries: new Uint8Array(width * height) };
-  const makers = [layLooks, joinLand, partThings];
-  const now: { step: KindsStep | null } = { step: null };
+const draftInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround | null): (() => KindsDraft | null) => {
+  const { cols, rows, cgram: palette } = tiles, width = cols * TILE_PX, height = rows * TILE_PX, pixels = width * height;
+  const known = around?.ground.surface, pairs = known?.pairs ?? createPairs();
+  const next = looksInSteps(tiles, { pairs, parts, hasDry: known?.hasDry ?? null });
   return () => {
-    now.step ??= makers.shift()?.(draft) ?? null;
-    if (!now.step) return { width, height, kinds: draft.kinds, entries: draft.entries };
+    const read = next();
+    if (!read) return null;
+    const surface = openSurface({ pixels, looks: read.looks, pairs, parts, hasDry: read.facts.hasDry, known });
+    return { ...read, around, cols, rows, width, height, surface, palette, kinds: new Uint8Array(pixels), entries: new Uint8Array(pixels) };
+  };
+};
+
+const kindsInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround | null = null): (() => GroundKinds | null) => {
+  const nextDraft = draftInSteps(tiles, parts, around), makers = [layLooks, joinLand, partThings, laySurfaces];
+  const now: { draft: KindsDraft | null; step: KindsStep | null } = { draft: null, step: null };
+  return () => {
+    if (!now.draft) {
+      now.draft = nextDraft();
+      return null;
+    }
+    now.step ??= makers.shift()?.(now.draft) ?? null;
+    if (!now.step) {
+      const { width, height, kinds, entries, surface } = now.draft;
+      return { width, height, kinds, entries, surface };
+    }
     if (now.step()) now.step = null;
     return null;
   };

@@ -20,7 +20,7 @@ void main() {
   const ivec2 ROOM = ivec2(9, 7);
   ivec2 world = ivec2(v_at) + ivec2(u_home), here = cellOf(world, ROOM);
   vec4 field = fieldAt(world);
-  if (field.a > 0.0 || !isGreen(landAt(world)) || isRimAt(world, field.r)) discard;
+  if (field.a > 0.0 || isSandy(world) || !isGreen(landAt(world)) || isRimAt(world, field.r)) discard;
   for (int row = 1; row >= 0; row -= 1) {
     for (int col = -1; col <= 1; col += 1) {
       ivec2 cell = here + ivec2(col, row), root = cell * ROOM + ivec2(pick(cell, 44, 8), pick(cell, 45, 6));

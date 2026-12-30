@@ -2,6 +2,7 @@
 import type { CoreColors } from '../../hd-water/live-water/live-water.type';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
+import type { GroundParts } from '../ground-surfaces';
 import type { GroundPlace } from '../ground-bake';
 import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
@@ -15,6 +16,7 @@ interface GroundLook {
   core: CoreLightFrame;
   colors: CoreColors;
   ahead: GroundAhead | null;
+  parts: GroundParts;
   left: number;
   top: number;
 }

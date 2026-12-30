@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { GroundRenderer } from './ground-renderer.type';
 import { openGroundGl } from './open-ground-gl';
+import { placeTones } from './place-tones';
+import { tonesTexture } from './tones-texture';
 import { uploadScene } from './upload-scene';
 
 const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null => {
@@ -20,7 +22,8 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
       uploadScene(ground, picture, scene);
-      for (const [at, { place: { home }, bake }] of places.entries()) {
+      for (const [at, { place: { home, ground: own }, bake }] of places.entries()) {
+        tonesTexture(gl, placeTones(scene.colors.palette, own.surface), textures.tones);
         show.run({
           target: { framebuffer: null, width, height }, box: [0, 0, width, height], isFlipped: true,
           textures: {

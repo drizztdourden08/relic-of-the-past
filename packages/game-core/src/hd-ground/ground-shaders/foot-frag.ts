@@ -21,6 +21,7 @@ int beforeTone(ivec2 world, ivec2 root, ivec2 cell, int foot) {
   if ((isBush && foot > 2) || chance(cell, 101) > (isBush ? 0.2 : many * 0.7 + 0.32)) return -1;
   int high = isBush ? foot + pick(cell, 102, 2) : foot + 1 + pick(cell, 102, 3) + (many > 0.6 ? 1 : 0);
   float up = leaf(world, root, high, 1, lean).x;
+  if (up >= 0.0 && meadowAt(ivec2(v_at)) == DRY) return up > 0.6 ? G1 : up > 0.3 ? G2 : G3;
   if (up >= 0.0) return up > 0.75 ? LITE : up > 0.3 ? G0 : G2;
   return high > 3 && leaf(world, root + ivec2(1, 0), high - 2, 1, lean).x >= 0.0 ? G2 : -1;
 }
@@ -45,7 +46,7 @@ void main() {
       ivec2 root = world + ivec2(col, row), cell = ivec2(int(floor(float(root.x) / 3.0)), root.y / 5);
       if (root.x != cell.x * 3 + pick(cell, 104, 3)) continue;
       int kind = landAt(root);
-      if ((!isGreen(kind) && kind != SHADE) || fieldAt(root).a > 0.0) continue;
+      if ((!isGreen(kind) && kind != SHADE) || fieldAt(root).a > 0.0 || (meadowAt(toArea(root)) == DRY && chance(cell, 107) < 0.5)) continue;
       int foot = footAbove(toArea(root)), tone = foot > 0 ? beforeTone(world, root, cell, foot) : besideTone(world, root, cell);
       if (tone >= 0) { put(tone); return; }
     }

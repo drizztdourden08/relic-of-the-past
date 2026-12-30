@@ -5,8 +5,9 @@ import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { FIRST_SCROLL_STEP, NO_AREA, PAUSE_MODULE, TILES_READY_STEP } from '../../shadow-casting/live-scene/live-scene.constants';
 import type { GroundPlace } from '../ground-bake';
 import { kindsInSteps, patchKinds } from '../ground-kinds';
+import type { GroundParts } from '../ground-surfaces';
 import { changedCells } from './changed-cells';
-import { ENTRY_BYTES, KEPT_GROUNDS, LOOK_EVERY_PICTURES, STEP_BUDGET_MS } from './live-ground.constants';
+import { ALL_PARTS, ENTRY_BYTES, KEPT_GROUNDS, LOOK_EVERY_PICTURES, STEP_BUDGET_MS } from './live-ground.constants';
 import type { ComingGround, GroundAhead, GroundLook, KnownGround, LiveGround } from './live-ground.type';
 import { markOf } from './mark-of';
 import { shownTiles } from './shown-tiles';
@@ -17,12 +18,19 @@ const isLoading = ({ mainModule, submodule }: CoreLightFrame): boolean =>
 const canShow = ({ core, colors }: GroundLook): boolean =>
   !core.room && core.isFresh && core.area !== NO_AREA && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
+interface LiveState {
+  known: KnownGround[];
+  coming: ComingGround | null;
+  sinceLook: number;
+  parts: GroundParts;
+}
+
 const createLiveGround = (): LiveGround => {
-  const now: { known: KnownGround[]; coming: ComingGround | null; sinceLook: number } = { known: [], coming: null, sinceLook: 0 };
+  const now: LiveState = { known: [], coming: null, sinceLook: 0, parts: ALL_PARTS };
   const knownOf = (area: number): KnownGround | undefined => now.known.find(({ place }) => place.key === area);
 
   const build = (area: number, tiles: AreaTiles | null): void => {
-    if (tiles) now.coming = { area, mark: markOf(tiles), next: kindsInSteps(tiles) };
+    if (tiles) now.coming = { area, mark: markOf(tiles), next: kindsInSteps(tiles, now.parts) };
   };
 
   const compare = (here: KnownGround, tiles: AreaTiles): void => {
@@ -63,14 +71,23 @@ const createLiveGround = (): LiveGround => {
     return next ? [next.place] : [];
   };
 
+  const rest = (): void => {
+    now.known = [];
+    now.coming = null;
+  };
+
+  const take = (parts: GroundParts): void => {
+    if (parts.hasGrass === now.parts.hasGrass && parts.hasStone === now.parts.hasStone) return;
+    now.parts = parts;
+    rest();
+  };
+
   return {
-    rest: () => {
-      now.known = [];
-      now.coming = null;
-    },
+    rest,
     follow: (wanted) => {
       if (!canShow(wanted)) return null;
-      const { core, colors, ahead, left, top } = wanted;
+      const { core, colors, ahead, parts, left, top } = wanted;
+      take(parts);
       if (now.coming && now.coming.area !== core.area && now.coming.area !== ahead?.area) now.coming = null;
       if (now.coming) goOn(now.coming);
       else look(core);

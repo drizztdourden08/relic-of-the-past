@@ -23,12 +23,18 @@ const int D2 = 17;
 const int D3 = 18;
 uniform sampler2D u_field;
 uniform sampler2D u_land;
+uniform usampler2D u_surface;
+uniform float u_hasSand;
+const int DRY = 1;
 
 ivec2 toArea(ivec2 world) { return world - ivec2(u_home); }
 vec4 fieldAt(ivec2 world) { return texelFetch(u_field, inside(toArea(world)), 0); }
 int landAt(ivec2 world) { return int(texelFetch(u_land, inside(toArea(world)), 0).r * 255.0 + 0.5); }
 float slowAt(ivec2 world) { return texelFetch(u_land, inside(toArea(world)), 0).g; }
-void put(int tone) { o_color = vec4(float(tone + 1) / 255.0, 0.0, 0.0, 1.0); }
+uvec4 surfaceAt(ivec2 at) { return texelFetch(u_surface, inside(at), 0); }
+int meadowAt(ivec2 at) { return int(surfaceAt(at).a); }
+bool isSandy(ivec2 world) { return u_hasSand > 0.5 && meadowAt(toArea(world)) == DRY; }
+void put(int tone) { o_color = vec4(float(tone + 1 + 32 * meadowAt(ivec2(v_at))) / 255.0, 0.0, 0.0, 1.0); }
 int toneOf(float slow) { return slow > 0.585 ? LITE : slow < 0.4 ? G1 : G0; }
 bool isRimAt(ivec2 world, float soil) { return soil > 0.03 + drift(world, 6.0, 95) * 0.2; }
 

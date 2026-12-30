@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-const KIND = { none: 0, grass: 1, dirt: 2, tall: 3, solid: 4, edge: 5, shade: 6, detail: 7, bush: 9, ledge: 10 } as const;
+const KIND = { none: 0, grass: 1, dirt: 2, tall: 3, solid: 4, edge: 5, shade: 6, detail: 7, bush: 9, ledge: 10, paved: 12 } as const;
 const INK = {
   rockLine: 0x21, rockDark: 0x22, rock: 0x23, soilDark: 0x24, edge: 0x25, grass: 0x26, soil: 0x27,
   leafDark: 0x55, line: 0x61, blade: 0x65, bladeGap: 0x66, bladeLight: 0x67,
@@ -11,9 +11,11 @@ const WATER_ROW = 7;
 const PEBBLE_INK = { least: 3, most: 24 } as const;
 const PEBBLE_SIDES = 3;
 const SMALL_THING_PX = 36;
+const DOT = { first: 0x7a, last: 0x7c, most: 14 } as const;
 const PATCH_RIM = 2;
 const PATCH_AROUND = 8;
 const CELL_ROWS_PER_STEP = 16;
+const LOOKS_PER_STEP = 200;
 const PIXELS_PER_STEP = 24000;
 
-export { CELL_ROWS_PER_STEP, GROUND_INKS, INK, KIND, PATCH_AROUND, PATCH_RIM, PEBBLE_INK, PEBBLE_SIDES, PIXELS_PER_STEP, ROW_COLORS, SHADE_INKS, SMALL_THING_PX, WATER_ROW };
+export { CELL_ROWS_PER_STEP, DOT, GROUND_INKS, INK, KIND, LOOKS_PER_STEP, PATCH_AROUND, PATCH_RIM, PEBBLE_INK, PEBBLE_SIDES, PIXELS_PER_STEP, ROW_COLORS, SHADE_INKS, SMALL_THING_PX, WATER_ROW };

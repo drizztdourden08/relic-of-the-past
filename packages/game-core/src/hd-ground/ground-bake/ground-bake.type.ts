@@ -1,17 +1,19 @@
 /* @layer bridge-wasm @kind types */
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { CellBox, GroundKinds } from '../ground-kinds';
+import type { GroundParts } from '../ground-surfaces';
 
 type PixelBox = readonly [x: number, y: number, width: number, height: number];
 
-type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot';
-type LayerName = 'kind' | 'field' | 'land' | 'baked';
+type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot' | 'close' | 'sand' | 'stone' | 'shore';
+type LayerName = 'kind' | 'field' | 'land' | 'close' | 'baked';
 type GroundPasses = Record<PassName, GlPass>;
 
 interface BakeRule {
   pass: PassName;
   to: LayerName;
   reads: readonly LayerName[];
+  part?: keyof GroundParts;
 }
 
 interface GroundBake {
@@ -19,6 +21,9 @@ interface GroundBake {
   height: number;
   kinds: WebGLTexture;
   entries: WebGLTexture;
+  surface: WebGLTexture;
+  hasSand: boolean;
+  parts: GroundParts;
   layers: Record<LayerName, Layer>;
 }
 
