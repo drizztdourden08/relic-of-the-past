@@ -18,7 +18,8 @@ enum {
 };
 
 static const uint8 *Grid(void) {
-  return LanguageScreens_Len(kLangTbl_NameGrid, 0) == kCells ? LANG_PICK(uint8, kLangTbl_NameGrid, NULL) : NULL;
+  bool set_grid = LanguageScreens_PieceOn(kLangGfx_Menus) && g_language_screens.length[kLangTbl_NameGrid] == kCells;
+  return set_grid ? (const uint8 *)g_language_screens.table[kLangTbl_NameGrid] : NULL;
 }
 
 static bool Has(const uint8 *grid, uint8 cell) {
@@ -41,6 +42,10 @@ static void TypeLetter(uint8 tile) {
   NameFile_DrawSelectedCharacter(selectfile_var4, tile);
   if (++selectfile_var4 == kBoxes)
     selectfile_var4 = 0;
+}
+
+bool GameHook_NameLettersPlain(void) {
+  return NameGridLatin_On();
 }
 
 bool GameHook_NameFileTileCell(uint8 *cell) {
