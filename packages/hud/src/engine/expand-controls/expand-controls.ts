@@ -12,6 +12,7 @@ import { shrinkToRoom } from './shrink-to-room';
 import { topGroup } from './top-group';
 import type { HudControlsSpec } from '../../types/hud-controls';
 import type { HudContainer, HudElement } from '../../types/hud-node';
+import type { Size } from '../../layouts/geometry.type';
 import type { Scope } from '../engine.type';
 import type { ExpandState } from '../expand.type';
 import type { ControlsPass, ExpandNode } from './expand-controls.type';
@@ -22,15 +23,22 @@ const sideBySide = ({ id, suffix, metrics: { gap } }: ControlsPass, children: Hu
   }]
 );
 
+const sizeOf = ({ size }: HudContainer, scope: Scope): Size => ({ w: pxOf(size?.w, { scope }) ?? 0, h: pxOf(size?.h, { scope }) ?? 0 });
+
 const oneAboveTheOther = (
-  { id, suffix, metrics: { gap } }: ControlsPass, children: HudContainer[], scope: Scope,
+  { id, suffix, spec, metrics: { gap } }: ControlsPass, crosses: HudContainer[], scope: Scope,
 ): HudContainer[] => {
-  if (children.length < 2) return children;
-  const sides = children.map(({ size }) => ({ w: pxOf(size?.w, { scope }) ?? 0, h: pxOf(size?.h, { scope }) ?? 0 }));
-  const h = sides.reduce((sum, side) => sum + side.h + gap, -gap);
+  const [face, dpad] = crosses;
+  if (!face || !dpad) return crosses;
+  const { align = 'end' } = spec;
+  const above = sizeOf(face, scope);
+  const below = sizeOf(dpad, scope);
+  const inwards = (above.w - below.w) / 2;
+  const margin = { start: { left: inwards }, center: {}, end: { right: inwards } }[align];
   return [{
-    kind: 'container', id: `${id}.crosses${suffix}`, direction: 'column', align: 'center', gap: { x: 0, y: gap }, children,
-    size: { w: { px: Math.max(...sides.map(({ w }) => w)) }, h: { px: h } },
+    kind: 'container', id: `${id}.crosses${suffix}`, direction: 'column', align, gap: { x: 0, y: gap },
+    size: { w: { px: Math.max(above.w, below.w) }, h: { px: above.h + gap + below.h } },
+    children: [face, { ...dpad, margin }],
   }];
 };
 
