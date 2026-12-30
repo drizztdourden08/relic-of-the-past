@@ -7498,7 +7498,7 @@ void SpritePrep_PurpleChest(int k) {  // 868a59
 
 void SpritePrep_Smithy(int k) {  // 868a79
   sprite_ignore_projectile[k]++;
-  if (savegame_is_darkworld & 64) {
+  if (GameHook_WorldOfPlace(savegame_is_darkworld) & 64) {
     if (sram_progress_indicator_3 & 32 || follower_indicator != 0)
       sprite_state[k] = 0;
     else
