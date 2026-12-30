@@ -1,15 +1,20 @@
 /* @layer bridge-wasm @kind logic */
-import type { GroundLevel } from '../../shadow-casting-types';
+import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
+import { cliffSteps } from './cliff-steps';
 import { groundHeights } from './ground-heights';
 import { groundMemory } from './ground-memory';
 import type { GroundBase } from './height-scene.type';
 import { tileLevels } from './tile-levels';
 import { withSlopes } from './with-slopes';
 
-const groundBase = (area: AreaPixels, levels: readonly GroundLevel[], waterLevel: number): GroundBase => {
+const groundBase = (area: AreaPixels, { levels }: ScreenShadowData, { waterLevel, ground }: ShadowCastingProject): GroundBase => {
   const tiles = tileLevels(area, levels, waterLevel);
-  return groundMemory.find(levels, tiles) ?? groundMemory.keep(levels, withSlopes(area, tiles, groundHeights(area, tiles)));
+  const known = groundMemory.find(levels, tiles);
+  if (known) return known;
+  let made = cliffSteps(area, withSlopes(area, tiles, groundHeights(area, tiles)), new Set(ground))();
+  while (typeof made === 'function') made = made();
+  return groundMemory.keep(levels, made);
 };
 
 export { groundBase };

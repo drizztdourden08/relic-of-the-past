@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { castBox } from './cast-box';
-import { castFacing } from './cast-facing';
+import { THICKEST_BODY, THINNEST_BODY } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { CastDraw } from './renderer.type';
 
@@ -15,7 +15,8 @@ const drawCast = ({ passes, mask, picture }: Renderer, { part, cast, light, view
     textures: { u_surface: slot.textures.surface, u_mask: mask, u_picture: picture },
     vectors: {
       u_view: [place.left, place.top], u_size: [scene.width, scene.height], u_sun: flat,
-      u_foot: [cast.x, cast.foot, cast.ground, cast.halfWidth * 2], u_facing: castFacing(flat),
+      u_foot: [cast.x, cast.foot, cast.ground, cast.halfWidth],
+      u_girth: [cast.girth, Math.min(THICKEST_BODY, Math.max(THINNEST_BODY, cast.girth * 0.5)), cast.height],
       u_body: [cast.x - place.left - cast.halfWidth, cast.top - place.top, cast.halfWidth * 2, cast.foot - cast.top], u_frame: [view.width, view.height],
       u_lamp: [lamp?.height ?? 0, lamp?.away ?? 0, cast.upright],
     },

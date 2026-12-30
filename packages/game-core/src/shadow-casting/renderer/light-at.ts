@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { PLAN_CHANNELS } from '../height-scene';
 import type { LightScene } from '../height-scene';
 import { WAY_STEPS } from './renderer.constants';
 import type { PlacedLight } from './frame-light.type';
@@ -9,7 +10,7 @@ const isOpen = ({ plan, width, height }: LightScene, { x: fromX, foot, ground }:
     const share = step / WAY_STEPS;
     const x = Math.round(fromX + (light.x - fromX) * share), y = Math.round(foot + (light.y - foot) * share);
     if (x < 0 || y < 0 || x >= width || y >= height) continue;
-    if ((plan[(y * width + x) * 2] ?? 0) > ground + 8 + (light.height - ground) * share) return false;
+    if ((plan[(y * width + x) * PLAN_CHANNELS] ?? 0) > ground + 8 + (light.height - ground) * share) return false;
   }
   return true;
 };

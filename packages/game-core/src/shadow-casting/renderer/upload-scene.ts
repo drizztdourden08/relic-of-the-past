@@ -9,7 +9,7 @@ const uploadScene = (gl: WebGL2RenderingContext, { scene, textures, baked }: Sce
   gl.bindTexture(gl.TEXTURE_2D, textures.surface);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.FLOAT, surface);
   gl.bindTexture(gl.TEXTURE_2D, textures.plan);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, width, height, 0, gl.RG, gl.FLOAT, plan);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.FLOAT, plan);
   gl.bindTexture(gl.TEXTURE_2D, textures.marks);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, marks);
   gl.bindTexture(gl.TEXTURE_2D, textures.tint);

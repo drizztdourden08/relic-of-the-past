@@ -4,8 +4,9 @@ float open(vec3 from, vec3 to) {
   float lowest = 1.0;
   for (int i = 1; i < 18; i += 1) {
     vec3 at = mix(from, to, float(i) / 18.0);
-    float above = at.z + 1.0 - texture(u_plan, at.xy / u_size).r;
-    lowest = min(lowest, smoothstep(-4.0, 1.5, above));
+    vec4 there = texture(u_plan, at.xy / u_size);
+    float above = at.z + 1.0 - there.r, beside = max(at.z + 1.0 - there.b, there.g - at.z);
+    lowest = min(lowest, smoothstep(-4.0, 1.5, min(above, beside)));
   }
   return lowest;
 }
@@ -19,14 +20,18 @@ float underEaves(vec3 from, vec3 normal, vec3 lamp) {
   return 1.0 - smoothstep(0.3, 0.7, normal.z) * smoothstep(1.0, 5.0, from.z - lamp.z);
 }
 
+float ownWall(vec3 from, vec3 normal, vec3 lamp, float reach) {
+  return reach < 0.0 ? 0.94 * smoothstep(0.35, 0.75, normal.y) * step(from.y, lamp.y + 1.0) : 0.0;
+}
+
 float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
   vec3 toLamp = lamp - from;
-  float away = length(toLamp);
-  if (away >= reach) return 0.0;
-  float fall = 1.0 - away * away / (reach * reach);
+  float away = length(toLamp), wide = abs(reach);
+  if (away >= wide) return 0.0;
+  float fall = 1.0 - away * away / (wide * wide);
   float ahead = dot(normal, toLamp / max(away, 0.01));
   float facing = clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
-  return fall * fall * facing * underEaves(from, normal, lamp) * open(from, lamp);
+  return fall * fall * facing * underEaves(from, normal, lamp) * open(from, lamp) * (1.0 - ownWall(from, normal, lamp, reach));
 }
 `;
 

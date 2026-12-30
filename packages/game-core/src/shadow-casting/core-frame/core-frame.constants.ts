@@ -5,7 +5,7 @@ const HEADER = {
   room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26,
 } as const;
 const HEADER_WORDS = 27;
-const CAST_FIELDS = 10;
+const CAST_FIELDS = 11;
 const RAIN_OVERLAY = 0x9f;
 const MIST_OVERLAYS: ReadonlySet<number> = new Set([0x97, 0x9d]);
 const AREA_STRIDE = 128;

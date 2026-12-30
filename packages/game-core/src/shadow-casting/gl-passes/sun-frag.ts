@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind data */
+import { STANDS_AT } from './stands-at';
+
 const SUN_FRAG = `#version 300 es
 precision highp float;
 in vec2 v_at;
@@ -8,25 +10,41 @@ uniform highp sampler2D u_plan;
 uniform vec2 u_size;
 uniform vec3 u_sun;
 uniform float u_softness;
+uniform float u_highest;
 const int RAYS = 9;
 const int STEPS = 64;
 const int SIDES = 10;
+const float LEAF_VEIL = 0.55;
+const float CROWN_BLUR = 3.4;
+${STANDS_AT}
+struct Found { float open; float reach; float leaves; };
 
-vec2 planAt(vec2 at) { return texture(u_plan, at / u_size).rg; }
+vec4 planAt(vec2 at) { return texture(u_plan, at / u_size); }
 
-vec3 horizon(vec3 from, vec2 toSun, float start) {
-  vec3 best = vec3(-1e3, 0.0, 0.0);
+float hides(vec4 there, float from, float reach, float wide) {
+  float above = smoothstep(-wide, wide, (there.b - from - 0.8) / reach - u_sun.z);
+  float below = smoothstep(-wide, wide, u_sun.z - (there.g - from) / reach);
+  return above * below * smoothstep(0.5, 3.0, there.b - there.g);
+}
+
+Found toward(vec3 from, vec2 toSun, float start, float wide) {
+  vec3 ground = vec3(-1e3, 0.0, 0.0), crown = vec3(0.0);
   float reach = 1.2 + 0.9 * start;
   for (int i = 0; i < STEPS; i += 1) {
     vec2 at = from.xy + toSun * reach;
     if (any(lessThan(at, vec2(0.0))) || any(greaterThan(at, u_size))) break;
-    vec2 there = planAt(at);
+    vec4 there = planAt(at);
     float slope = (there.r - from.z - 0.8) / reach;
-    if (slope > best.x) best = vec3(slope, reach, there.g);
-    if (from.z + reach * u_sun.z > 190.0) break;
+    if (slope > ground.x) ground = vec3(slope, reach, there.a);
+    float veil = hides(there, from.z, reach, wide);
+    if (veil > crown.x) crown = vec3(veil, reach, there.a);
+    if (from.z + reach * u_sun.z > u_highest) break;
     reach += max(0.9, reach * 0.042);
   }
-  return best;
+  float shut = smoothstep(u_sun.z - wide, u_sun.z + wide, ground.x);
+  float veiled = crown.x * mix(1.0, LEAF_VEIL, crown.z);
+  bool isCrown = veiled > shut;
+  return Found((1.0 - shut) * (1.0 - veiled), isCrown ? crown.y * CROWN_BLUR : ground.y, isCrown ? crown.z : ground.z);
 }
 
 float corner(vec3 from, vec3 normal) {
@@ -53,21 +71,19 @@ void main() {
   vec4 surface = texelFetch(u_surface, ivec2(v_at), 0);
   float up = sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw)));
   vec3 normal = vec3(surface.zw, up);
-  float row = surface.x > 0.0 ? floor(v_at.y) + 0.5 : v_at.y;
-  vec3 from = vec3(v_at.x, row + surface.x, surface.y);
+  vec3 from = standsAt(vec2(v_at.x, surface.x > 0.0 ? floor(v_at.y) + 0.5 : v_at.y), surface);
   from.xy += normal.xy * 1.6;
   float lit = 0.0;
   float distance = 0.0;
   float leaves = 0.0;
+  float wide = 0.05 + 0.13 * u_softness;
   for (int ray = 0; ray < RAYS; ray += 1) {
     float turn = (float(ray) - float(RAYS - 1) * 0.5) * u_softness * 0.055;
     mat2 spin = mat2(cos(turn), sin(turn), -sin(turn), cos(turn));
-    vec3 found = horizon(from, spin * u_sun.xy, fract(float(ray) * 0.618 + dot(gl_FragCoord.xy, vec2(0.7548, 0.5698))));
-    float wide = 0.05 + 0.13 * u_softness;
-    float open = 1.0 - smoothstep(u_sun.z - wide, u_sun.z + wide, found.x);
-    lit += open;
-    distance += (1.0 - open) * found.y;
-    leaves += (1.0 - open) * found.z;
+    Found found = toward(from, spin * u_sun.xy, fract(float(ray) * 0.618 + dot(gl_FragCoord.xy, vec2(0.7548, 0.5698))), wide);
+    lit += found.open;
+    distance += (1.0 - found.open) * found.reach;
+    leaves += (1.0 - found.open) * found.leaves;
   }
   lit /= float(RAYS);
   o_light = vec4(lit, corner(from, normal), distance / float(RAYS) / 96.0, leaves / float(RAYS));

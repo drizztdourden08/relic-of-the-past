@@ -42,11 +42,12 @@ enum {
 // An owner is an OAM slot and 1; the other players follow behind the last slot.
 enum { kLightOwner_Others = 129 };
 
-// |ground| is the row the game's own oval says the character stands on, or -1 without an oval.
+// |ground| is the row the game's own oval says the character stands on, or -1 without an oval. The oval
+// is as wide as the character, without what it holds.
 typedef struct LightCast {
   int16 kind, id, slot, height;
   int16 left, right, top, bottom;
-  int16 ground, spare;
+  int16 ground, oval_left, oval_right;
 } LightCast;
 
 extern uint8 g_light_scene_flags;

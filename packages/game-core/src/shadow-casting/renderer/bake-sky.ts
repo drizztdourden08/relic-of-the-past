@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { fitLayer } from '../gl-passes';
+import { fitFineLayer, fitLayer } from '../gl-passes';
 import { LIGHT_SCALE } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { SceneSlot, SunLight } from './renderer.type';
@@ -16,7 +16,7 @@ const bakeSky = ({ gl, passes, quality }: Renderer, slot: SceneSlot, sun: SunLig
   passes.sun.run({
     target: raw, box,
     textures: { u_surface: textures.surface, u_plan: textures.plan },
-    vectors: { u_size: [width, height], u_sun: sun.flat }, floats: { u_softness: sun.softness },
+    vectors: { u_size: [width, height], u_sun: sun.flat }, floats: { u_softness: sun.softness, u_highest: scene.highest },
   });
   passes.soften.run({
     target, box,
@@ -24,7 +24,7 @@ const bakeSky = ({ gl, passes, quality }: Renderer, slot: SceneSlot, sun: SunLig
   });
   baked[into] = key;
   if (into === 'flash') return;
-  layers.shade = fitLayer(gl, layers.shade, width, height);
+  layers.shade = fitFineLayer(gl, layers.shade, width, height);
   passes.shade.run({
     target: layers.shade, box,
     textures: { u_plan: textures.plan }, vectors: { u_size: [width, height], u_sun: sun.flat },

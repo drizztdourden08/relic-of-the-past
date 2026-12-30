@@ -71,6 +71,7 @@
   "part.front": "Height of the front",
   "part.flatTop": "Flat part of the roof",
   "part.lift": "Height above the ground",
+  "part.gap": "Air below",
   "part.outline": "Edge",
   "part.material": "Made of",
   "shape.block": "Block",

@@ -10,6 +10,7 @@ interface StandingCast {
   foot: number;
   ground: number;
   halfWidth: number;
+  girth: number;
   height: number;
   top: number;
   upright: number;

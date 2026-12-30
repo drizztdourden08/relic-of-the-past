@@ -71,6 +71,7 @@
   "part.front": "前面の高さ",
   "part.flatTop": "屋根の平らな部分",
   "part.lift": "地面からの高さ",
+  "part.gap": "下のすき間",
   "part.outline": "ふち",
   "part.material": "素材",
   "shape.block": "箱",

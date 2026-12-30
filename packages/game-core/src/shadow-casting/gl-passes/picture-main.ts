@@ -41,7 +41,7 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   light = mix(light, min(light, vec3(1.0) / u_grade.z), ink);
   float over = max(0.0, topOf(light) * u_grade.z / CEILING - 1.0);
   vec3 color = paint * light / (1.0 + over * paleAround(frame, topOf(paint)));
-  color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + paint * 2.6);
+  color += vec3(1.0, 0.6, 0.24) * spot.glow * min(u_more.x, 2.0) * (0.3 + paint * 1.2);
   if (spot.water > 0.0) {
     vec2 cell = floor(area + u_home);
     float swell = noise(cell / vec2(26.0, 9.0) + vec2(u_time * 0.3, u_time * 0.42));

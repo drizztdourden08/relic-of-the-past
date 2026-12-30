@@ -8311,6 +8311,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race:history': { code: string | number };
     'race:chip.rules-changed': Record<never, never>;
     'race:check.clock-behind': Record<never, never>;
+    'race:proof.uncertain': { call: string | number };
     'randomizer-rotp:storyGate.countKind.choice.crystals': Record<never, never>;
     'randomizer-rotp:storyGate.countKind.choice.darkWorldDungeons': Record<never, never>;
     'randomizer-rotp:storyGate.pedestal.name': Record<never, never>;

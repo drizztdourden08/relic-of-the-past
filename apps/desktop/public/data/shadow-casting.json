@@ -176,7 +176,8 @@
           "front": 12,
           "rise": 34,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "gap": 12
         }
       ],
       "lamps": []

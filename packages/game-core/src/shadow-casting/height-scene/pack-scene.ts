@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
-import { FULL_MARK, MARK_CHANNELS, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
+import { FULL_MARK, MARK_CHANNELS, NO_CROWN, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
 
 const valueAt = (values: ArrayLike<number>, cell: number): number => values[cell] ?? 0;
 
@@ -11,7 +11,7 @@ const packSurface = (draft: SceneDraft, base: GroundBase): Float32Array => {
     const foot = valueAt(footing, cell), up = valueAt(rise, cell), at = cell * SURFACE_CHANNELS;
     const standing = foot > 0 ? Math.min(height - 1, Math.round(foot)) * width + (cell % width) : cell;
     const normals = foot > 0 ? draft : base;
-    surface[at] = up;
+    surface[at] = foot > 0 ? up : -valueAt(base.faces ?? [], cell);
     surface[at + 1] = valueAt(base.heights, standing) + up;
     surface[at + 2] = valueAt(normals.normalX, cell);
     surface[at + 3] = valueAt(normals.normalY, cell);
@@ -19,12 +19,15 @@ const packSurface = (draft: SceneDraft, base: GroundBase): Float32Array => {
   return surface;
 };
 
-const packPlan = (draft: SceneDraft, { heights }: GroundBase): Float32Array => {
+const packPlan = (draft: SceneDraft, { plan: ground }: GroundBase): Float32Array => {
   const cells = draft.width * draft.height;
   const plan = new Float32Array(cells * PLAN_CHANNELS);
   for (let cell = 0; cell < cells; cell += 1) {
-    plan[cell * PLAN_CHANNELS] = valueAt(heights, cell) + valueAt(draft.plan, cell);
-    plan[cell * PLAN_CHANNELS + 1] = valueAt(draft.planLeaves, cell) / FULL_MARK;
+    const level = valueAt(ground, cell), top = valueAt(draft.hangTo, cell), at = cell * PLAN_CHANNELS;
+    plan[at] = level + valueAt(draft.plan, cell);
+    plan[at + 1] = level + (top > 0 ? valueAt(draft.hangFrom, cell) : NO_CROWN);
+    plan[at + 2] = level + (top > 0 ? top : NO_CROWN);
+    plan[at + 3] = valueAt(draft.planLeaves, cell) / FULL_MARK;
   }
   return plan;
 };
@@ -40,12 +43,18 @@ const packMarks = ({ width, height, leaves, glow, water, sky }: SceneDraft): Uin
   return marks;
 };
 
+const highestOf = (plan: Float32Array): number => {
+  let highest = 0;
+  for (let at = 0; at < plan.length; at += PLAN_CHANNELS) highest = Math.max(highest, valueAt(plan, at), valueAt(plan, at + 2));
+  return highest;
+};
+
 const packScene = (draft: SceneDraft, base: GroundBase, lamps: SceneLamp[]): LightScene => {
-  const { width, height } = draft;
+  const { width, height } = draft, plan = packPlan(draft, base);
   const inside = (value: number, size: number): number => Math.min(size - 1, Math.max(0, Math.round(value)));
   const groundAt = ({ x, y }: SceneLamp): number => valueAt(base.heights, inside(y, height) * width + inside(x, width));
   return {
-    width, height, surface: packSurface(draft, base), plan: packPlan(draft, base), marks: packMarks(draft), tint: draft.tint,
+    width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), marks: packMarks(draft), tint: draft.tint,
     lamps: lamps.map((lamp) => ({ ...lamp, height: lamp.height + groundAt(lamp) })),
   };
 };

@@ -71,6 +71,7 @@
   "part.front": "Höhe der Vorderseite",
   "part.flatTop": "Flacher Teil des Dachs",
   "part.lift": "Höhe über dem Boden",
+  "part.gap": "Luft darunter",
   "part.outline": "Rand",
   "part.material": "Material",
   "shape.block": "Block",
