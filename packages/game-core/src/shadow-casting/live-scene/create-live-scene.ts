@@ -1,8 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowMood } from '../../shadow-casting-types';
+import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { framePlaces } from './frame-places';
+import { frameState } from './frame-state';
 import { isCut } from './is-cut';
 import { isLit } from './is-lit';
 import { FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
@@ -13,7 +15,8 @@ import { toward } from './toward';
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, lastTime: 0 };
   const places = createLivePlaces(renderer);
-  const inside = createLiveRoom(renderer);
+  const mixer = createLightMixer();
+  const inside = createLiveRoom(renderer, mixer);
 
   const fade = (isWanted: boolean, clearness: number, time: number): void => {
     const step = Math.min(LONGEST_STEP_MS, time - state.lastTime) * FADE_PER_MS;
@@ -38,7 +41,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     renderer.render({
       picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
       mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
-      places: framePlaces(places.list(), frame),
+      places: framePlaces(places.list(), frame), ...mixer.mix(frame), ...frameState(core),
     });
   };
 

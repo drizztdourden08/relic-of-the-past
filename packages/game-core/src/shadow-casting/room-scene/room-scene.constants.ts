@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 import { TILE_PX } from '../area-tiles';
-import type { FlameKind, PictureKind } from './room-scene.type';
+import type { PictureKind } from './room-scene.type';
 
 const ROOM_TILES = 64;
 const ROOM_CELLS = ROOM_TILES * ROOM_TILES;
@@ -28,16 +28,10 @@ const ROOF_MARK = 255;
 const ROOM_SIDE = ROOM_TILES * TILE_PX;
 const ROOM_SIZE = { cols: ROOM_TILES, rows: ROOM_TILES, width: ROOM_SIDE, height: ROOM_SIDE };
 
-const FLAMES: ReadonlyMap<number, FlameKind> = new Map([
-  [0x1c0, { height: 20, radius: 150, strength: 1 }],
-  [0x1c2, { height: 24, radius: 160, strength: 1 }],
-  [0x1c6, { height: 34, radius: 120, strength: 0.8 }],
-  [0x1c7, { height: 34, radius: 120, strength: 0.8 }],
-]);
-const FLAME_COLOR = '#ffa452';
+const FLAMES: ReadonlyMap<number, string> = new Map([[0x1c0, 'torch'], [0x1c2, 'brazier'], [0x1c6, 'wall-lamp'], [0x1c7, 'wall-lamp']]);
 
 export {
-  BLACK_PICTURE, DEEPEST_WALL, FILLER_SHARE, FLAMES, FLAME_COLOR, LARGEST_THING, LOWER_FLOOR, NOTHING, PALETTE_COLORS, PALETTE_MASK,
+  BLACK_PICTURE, DEEPEST_WALL, FILLER_SHARE, FLAMES, LARGEST_THING, LOWER_FLOOR, NOTHING, PALETTE_COLORS, PALETTE_MASK,
   PALETTE_SHIFT, ROOF_HEIGHT, ROOF_MARK, ROOM_CELLS, ROOM_SIDE, ROOM_SIZE, ROOM_TILES, THING_HEIGHT, THING_NATURES, TILE_NUMBER, WALL_NATURES,
   WALL_TILES, WIDEST_STAIR,
 };

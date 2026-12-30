@@ -8,8 +8,9 @@ uniform sampler2D u_picture;
 uniform usampler2D u_mask;
 uniform sampler2D u_marks;
 uniform sampler2D u_lamps;
-uniform sampler2D u_casts;
+uniform sampler2D u_live;
 uniform vec4 u_cast[49];
+uniform vec4 u_castLight[49];
 uniform vec4 u_drawn;
 uniform vec2 u_view;
 uniform vec2 u_frame;
@@ -34,9 +35,10 @@ vec3 artAt(vec2 frame) {
 
 float topOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
 
-vec3 lampsAt(vec2 area) {
+vec3 lampsAt(vec2 area, vec3 more) {
   float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
-  return (1.0 - exp(texture(u_lamps, area / u_size).rgb * -2.7)) * flicker;
+  vec3 sum = max(vec3(0.0), texture(u_lamps, area / u_size).rgb + more * 0.5);
+  return (1.0 - exp(sum * -2.7)) * flicker;
 }
 
 vec3 burning(vec3 art, vec3 lamps) {
@@ -63,15 +65,15 @@ void main() {
     return;
   }
   bool isSprite = mask.r == 6u && mask.g > 0u;
-  float shade = isSprite ? 0.0 : texture(u_casts, v_at / u_frame).r;
+  vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
   vec3 color = art;
   if (u_burns > 0.5) {
     vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;
     float open = isSprite ? 0.92 : 1.0 - texelFetch(u_marks, ivec2(area), 0).a;
-    color = burning(art, lampsAt(clamp(place, vec2(0.5), u_size - 0.5)) * open * (1.0 - 0.82 * shade));
+    color = burning(art, lampsAt(clamp(place, vec2(0.5), u_size - 0.5), more) * open);
   } else if (dot(u_cone.zw, u_cone.zw) > 0.5) {
     float share = inCone(v_at);
-    color = art * mix(vec3(1.0), CONE_TINT, share * 0.7) * (1.0 - 0.5 * shade * share);
+    color = art * mix(vec3(1.0), CONE_TINT, share * 0.7);
   }
   o_color = vec4(mix(art, color, u_strength), 1.0);
 }
