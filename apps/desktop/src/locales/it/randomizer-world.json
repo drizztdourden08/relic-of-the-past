@@ -865,7 +865,7 @@
   "block.traps.take": "Quanto si perde",
   "block.traps.take.help": "La parte di cuori, rupie, magia, bombe o frecce che hai in quel momento.",
   "block.traps.look": "Che aspetto ha una trappola",
-  "block.traps.look.help": "Su uno scaffale, a terra e sopra la tua testa. Il testo dice sempre la verità.",
+  "block.traps.look.help": "Su uno scaffale e a terra. Quando la prendi, Link sobbalza e mostra che cos''è davvero.",
   "block.traps.look.itself": "Come una trappola: un teschio",
   "block.traps.look.good": "Come un buon oggetto",
   "block.traps.look.mixed": "Un po'' di entrambi",

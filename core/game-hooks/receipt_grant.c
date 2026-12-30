@@ -7,6 +7,7 @@
 // or cutscene state.
 #include "game_hooks_internal.h"
 #include "src/player.h"
+#include "traps/seed_traps.h"
 
 // The same gameplay conditions WasmCanReceiveItem (cheats.c) reports, minus its
 // DeliveryQueries gate: these exports answer to their own bit instead.
@@ -59,6 +60,7 @@ int WasmGrantItemWithReceipt(int item_id) {
   // A delivery carries an already-assigned item, so the npc-override seam must not
   // re-substitute it (its table keys on vanilla ids, which an assigned id can collide with).
   GameHook_NpcOverrideBypassOnce();
+  SeedTraps_Delivered();
   Link_ReceiveItem(grant, 0);
   printf("[Randomizer] Receipt grant: item=0x%02x\n", item_id);
   return 1;

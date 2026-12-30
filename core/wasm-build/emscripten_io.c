@@ -23,6 +23,7 @@
 #include "src/spc_player.h"
 
 #include "game_hooks.h"
+#include "traps/seed_traps.h"
 #include "emscripten_internal.h"
 
 // Assets (canonical definitions; declared extern in assets.h)
@@ -184,6 +185,7 @@ void WasmLoadState(int slot) {
   // pause words of the selected one would name wrongly (LanguageScreensAssets_Apply refreshes them).
   LanguageScreensAssets_Apply(LanguageScreens_On());
   SelectLayout_ReopenAfterLoad();
+  SeedTraps_StateLoaded();
   printf("*** Load state: slot %d\n", slot);
 }
 
