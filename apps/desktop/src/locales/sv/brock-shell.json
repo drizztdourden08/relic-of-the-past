@@ -142,5 +142,7 @@
   "documents.no-profile": "Ögonblicksbilder för återställning kräver en aktiv profil",
   "number.min": "Min {value}",
   "number.max": "Max {value}",
-  "number.range": "{title}, {min} till {max}"
+  "number.range": "{title}, {min} till {max}",
+  "settings.saveFailed": "Inställningarna sparades inte: {error}.",
+  "settings.saveFailedUnknown": "Inställningarna sparades inte: okänt fel."
 }

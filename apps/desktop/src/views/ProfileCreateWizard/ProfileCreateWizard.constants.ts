@@ -11,6 +11,8 @@ const STEP_IDS = {
   review: 'review',
 } as const;
 
+const SLOT_UNTIL_START = 'Racer';
+
 const stepLabels = (t: I18n['t']) => ({
   profile: t('wizards:profile.steps.profile'),
   timer: t('wizards:profile.steps.timer'),
@@ -32,4 +34,4 @@ const PALACE_BLOCKS = {
   vanilla: msg('wizards:profile.palace.vanilla'),
 };
 
-export { PALACE_BLOCKS, PALACE_DESCRIPTION, presetOptions, STEP_IDS, stepLabels };
+export { SLOT_UNTIL_START, PALACE_BLOCKS, PALACE_DESCRIPTION, presetOptions, STEP_IDS, stepLabels };

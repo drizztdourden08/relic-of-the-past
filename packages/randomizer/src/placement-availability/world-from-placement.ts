@@ -16,6 +16,7 @@ const worldFromPlacement = (
   const darkRooms = darkRoomsNeedLight ? stats.darkRooms
     : { ...stats.darkRooms, requireLight: false };
   const { world } = buildFillWorld({
+    isFinished: true,
     keyDropShuffle: stats.keyDropShuffle,
     includeNpcChecks: stats.includeNpcChecks,
     includeWorldItems: stats.includeWorldItems,
@@ -49,6 +50,7 @@ const worldFromPlacement = (
     goal: placement.goal,
     enemyNumbers: placement.enemyNumbers,
     flying: placement.flying,
+    oneHit: placement.oneHit,
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {

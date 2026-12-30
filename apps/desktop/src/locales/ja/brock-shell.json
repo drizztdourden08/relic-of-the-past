@@ -142,5 +142,7 @@
   "documents.no-profile": "復元用スナップショットには有効なプロフィールが必要です",
   "number.min": "最小 {value}",
   "number.max": "最大 {value}",
-  "number.range": "{title}、{min}から{max}"
+  "number.range": "{title}、{min}から{max}",
+  "settings.saveFailed": "設定を保存できませんでした: {error}",
+  "settings.saveFailedUnknown": "設定を保存できませんでした: 不明なエラー"
 }
