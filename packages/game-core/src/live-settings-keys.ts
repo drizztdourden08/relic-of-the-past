@@ -118,6 +118,7 @@ const LIVE_SETTING_KEYS = [
   'oppositeDirections',
   'overworldEdgeEffect',
   'postProcessingShadows',
+  'hdWeather',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',
   'hudMode',

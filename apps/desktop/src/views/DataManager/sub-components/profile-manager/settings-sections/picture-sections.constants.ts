@@ -29,6 +29,7 @@ const GRAPHICS_SECTION: SettingsSection = {
     { key: 'linearFiltering', label: msg('data-manager:settings-sections.label.linear-filtering') },
     { key: 'dimFlashes', label: msg('data-manager:settings-sections.label.dim-flashes') },
     { key: 'postProcessingShadows', label: msg('data-manager:settings-sections.label.post-processing-shadows') },
+    { key: 'hdWeather', label: msg('data-manager:settings-sections.label.hd-weather') },
     { key: 'coloredRupees', label: msg('data-manager:settings-sections.label.colored-rupees') },
     { key: 'itemSheen', label: msg('data-manager:settings-sections.label.item-sheen') },
     { key: 'hideSpaceBeyondWalls', label: msg('data-manager:settings-sections.label.hide-space-beyond-walls') },

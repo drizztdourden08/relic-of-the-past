@@ -4,7 +4,7 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../GameLayer.constants';
 import type { GameLayerCanvasesProps } from './GameLayerCanvases.type';
 
 const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
-  const { canvasKey, running, canvasRef, fxCanvasRef, shadowCanvasRef } = props;
+  const { canvasKey, running, canvasRef, fxCanvasRef, shadowCanvasRef, weatherCanvasRef } = props;
   const fxHidden = running ? '' : ' game-layer__fx-canvas--hidden';
   const shadowHidden = running ? '' : ' game-layer__shadow-canvas--hidden';
 
@@ -31,6 +31,15 @@ const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
           key={`shadow-${canvasKey}`}
           ref={shadowCanvasRef}
           className={`game-layer__picture game-layer__shadow-canvas${shadowHidden}`}
+          width={CANVAS_WIDTH}
+          height={CANVAS_HEIGHT}
+        />
+      )}
+      {weatherCanvasRef && (
+        <Canvas
+          key={`weather-${canvasKey}`}
+          ref={weatherCanvasRef}
+          className={`game-layer__picture game-layer__shadow-canvas game-layer__weather-canvas${shadowHidden}`}
           width={CANVAS_WIDTH}
           height={CANVAS_HEIGHT}
         />

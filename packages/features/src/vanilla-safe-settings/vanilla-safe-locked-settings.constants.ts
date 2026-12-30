@@ -41,6 +41,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'noSpriteLimits',
   'hideSpaceBeyondWalls',
   'postProcessingShadows',
+  'hdWeather',
   'dialogSpeed',
   'dialogHoldSpeed',
   'dialogHoldToAccelerate',

@@ -38,6 +38,7 @@ const sections: SectionDef[] = [
         items: [
           { key: 'overworldEdgeEffect', label: msg('settings-graphics:overworld-edge-effect.label'), description: msg('settings-graphics:overworld-edge-effect.description'), keywords: 'edge glow mirror blur voronoi overworld widescreen border' },
           { key: 'postProcessingShadows', label: msg('settings-graphics:light-and-shadows.label'), description: msg('settings-graphics:light-and-shadows.description'), keywords: 'light shadow shadows sun lamp window night rain dawn evening 2d hd' },
+          { key: 'hdWeather', label: msg('settings-graphics:hd-weather.label'), description: msg('settings-graphics:hd-weather.description'), keywords: 'rain storm lightning thunder mist fog cloud clouds forest woods sky weather wind 2d hd' },
         ],
       },
       {

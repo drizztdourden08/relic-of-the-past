@@ -17,6 +17,7 @@ interface GraphicsSettings {
   renderIntoNotch: boolean;
   overworldEdgeEffect: boolean;
   postProcessingShadows: boolean;
+  hdWeather: boolean;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;
   coloredRupees: boolean;

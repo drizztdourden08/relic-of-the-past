@@ -19,6 +19,8 @@
   "overworld-edge-effect.description": "Fill black borders with a blurred mirror reflection and animated decay effect instead of solid black",
   "light-and-shadows.label": "Light and shadows",
   "light-and-shadows.description": "Put sunlight, long shadows and lit windows over the original picture. So far Hyrule Castle, the land around Link's house and a few more places are set up; every other place looks as before",
+  "hd-weather.label": "HD weather",
+  "hd-weather.description": "Replaces the game's rain, mist and forest cover with finer ones, with splashes, lightning and wind. Clouds send soft shadows over the land. Works with or without Light and shadows.",
   "section.enhancements-items.title": "Items in the World",
   "colored-rupees.label": "Colored Rupees",
   "colored-rupees.description": "Show rupees waiting in the world as plain colored gems, one color per value, instead of the picture with the amount written beside it",

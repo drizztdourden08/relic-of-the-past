@@ -32,6 +32,7 @@ export { ENTRANCE_ANY, OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '../../retro-sh
 export { DEFAULT_SETTINGS, enhancedAspectAllowed, hudStyleForPicture, mergeSettings, serializeToIni } from '../../settings';
 export { EMPTY_SHADOW_PROJECT } from '../../shadow-casting-types';
 export type * from '../../shadow-casting-types';
+export * from '../../hd-weather';
 export * from '../../shadow-casting';
 export { bgr555ToHex, bgr555ToRgba, hexToBgr555, isExactColor } from '../../snes-color';
 export { trickStanding } from '../../tricks';

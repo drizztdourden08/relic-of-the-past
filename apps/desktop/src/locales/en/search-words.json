@@ -198,6 +198,7 @@
   "setting.dimFlashes": "flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "edge glow mirror blur voronoi overworld widescreen border",
   "setting.postProcessingShadows": "light shadow shadows sun lamp window night rain dawn evening 2d hd",
+  "setting.hdWeather": "rain storm lightning thunder mist fog cloud clouds forest woods sky weather wind 2d hd",
   "setting.coloredRupees": "rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "hide space beyond walls backdrop background black indoor house cave sanctuary surround",

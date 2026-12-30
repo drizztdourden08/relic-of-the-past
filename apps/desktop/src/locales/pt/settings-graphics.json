@@ -19,6 +19,8 @@
   "overworld-edge-effect.description": "Preenche as bordas pretas com um reflexo espelhado desfocado e efeito de esmaecimento animado, em vez de preto sólido",
   "light-and-shadows.label": "Luz e sombras",
   "light-and-shadows.description": "Coloca luz do sol, sombras longas e janelas iluminadas sobre a imagem original. Por enquanto o castelo de Hyrule, os arredores da casa de Link e mais alguns lugares estão prontos; os outros continuam como antes",
+  "hd-weather.label": "Clima em HD",
+  "hd-weather.description": "Troca a chuva, a névoa e as copas das árvores do jogo por versões mais finas, com respingos, relâmpagos e vento. As nuvens lançam sombras suaves sobre a terra. Funciona com ou sem Luz e sombras.",
   "section.enhancements-items.title": "Itens no mundo",
   "colored-rupees.label": "Rupias coloridas",
   "colored-rupees.description": "Mostra as rupias no mundo como gemas coloridas simples, uma cor por valor, em vez da imagem com o valor escrito ao lado",

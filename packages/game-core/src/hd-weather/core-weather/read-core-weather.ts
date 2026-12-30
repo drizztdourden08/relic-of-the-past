@@ -1,0 +1,22 @@
+/* @layer bridge-wasm @kind logic */
+import { callPtr } from '../../bridge/wasm-call';
+import { FULL_BRIGHTNESS, HEADER, HEADER_WORDS } from './core-weather.constants';
+import type { CoreWeather } from './core-weather.type';
+import { kindsOf } from './kinds-of';
+
+const readCoreWeather = (): CoreWeather | null => callPtr<CoreWeather>('WasmHdWeatherFrame', (mod, pointer) => {
+  const heap = mod.HEAPU8;
+  const header = new Int32Array(heap.buffer, heap.byteOffset + pointer, HEADER_WORDS);
+  const at = (name: keyof typeof HEADER): number => header[HEADER[name]] ?? 0;
+  return {
+    hidden: kindsOf(at('hidden')),
+    area: at('area'),
+    stage: at('stage'),
+    clock: at('clock'),
+    brightness: at('brightness') / FULL_BRIGHTNESS,
+    link: [at('linkX'), at('linkY')],
+    hasLamp: at('hasLamp') !== 0,
+  };
+});
+
+export { readCoreWeather };
