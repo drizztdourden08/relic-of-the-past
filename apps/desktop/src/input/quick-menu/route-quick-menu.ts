@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { extraVerbBinding, holdUntilRelease, isBindingDown } from '@rotp/input-mapping';
+import { extraVerbBinding, hasOneItem, holdUntilRelease, isBindingDown } from '@rotp/input-mapping';
 import { cancelDown } from './cancel-down';
 import { playSteps } from './play-steps';
 import { PICK_VERBS, QUICK_STEPS, UNBOUND } from './quick-menu.constants';
@@ -42,7 +42,7 @@ const routeOpen = (frame: QuickMenuFrame, listener: QuickMenuListener, held: Inp
 
 const routeQuickMenu = (frame: QuickMenuFrame): QuickMenuPlay => {
   const { listener } = quickMenuState;
-  if (!listener) return 'free';
+  if (!listener || hasOneItem()) return 'free';
   const held = boundTo('quickMenu', frame);
   if (quickMenuState.open) return routeOpen(frame, listener, held);
   const down = isBindingDown(held, frame.sample);

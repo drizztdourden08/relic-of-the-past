@@ -1,6 +1,6 @@
 /* @layer shared-run @kind logic */
 import { callGroupOf } from '../calls/call-group-of';
-import { UNLOGGED_GROUPS } from '../calls/call-groups.constants';
+import { UNLOGGED_GROUPS } from '../calls/call-table.constants';
 import { readWords } from '../core/read-words';
 import { CHECK_WORDS, REPLAY, RUN_WORDS } from '../core/replay-counters.constants';
 import { createCallNotes } from './create-call-notes';

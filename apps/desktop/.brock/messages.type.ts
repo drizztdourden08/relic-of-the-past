@@ -3280,6 +3280,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.pack-replace-sfx': Record<never, never>;
     'data-manager:settings-sections.label.pixel-perfect': Record<never, never>;
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
+    'data-manager:settings-sections.label.hd-weather': Record<never, never>;
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
@@ -8309,6 +8310,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race:history': { code: string | number };
     'race:chip.rules-changed': Record<never, never>;
     'race:check.clock-behind': Record<never, never>;
+    'race:proof.uncertain': { call: string | number };
     'randomizer-rotp:storyGate.countKind.choice.crystals': Record<never, never>;
     'randomizer-rotp:storyGate.countKind.choice.darkWorldDungeons': Record<never, never>;
     'randomizer-rotp:storyGate.pedestal.name': Record<never, never>;
@@ -12138,6 +12140,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.dimFlashes': Record<never, never>;
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
     'search-words:setting.postProcessingShadows': Record<never, never>;
+    'search-words:setting.hdWeather': Record<never, never>;
     'search-words:setting.lightTime': Record<never, never>;
     'search-words:setting.lightDayMinutes': Record<never, never>;
     'search-words:setting.lightHour': Record<never, never>;
@@ -12543,6 +12546,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:overworld-edge-effect.description': Record<never, never>;
     'settings-graphics:light-and-shadows.label': Record<never, never>;
     'settings-graphics:light-and-shadows.description': Record<never, never>;
+    'settings-graphics:hd-weather.label': Record<never, never>;
+    'settings-graphics:hd-weather.description': Record<never, never>;
     'settings-graphics:light-time.label': Record<never, never>;
     'settings-graphics:light-time.description': Record<never, never>;
     'settings-graphics:light-time.moves': Record<never, never>;
@@ -14347,6 +14352,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:log.auto-start-online': { mode: string | number; slot: string | number };
     'views-randomizer:log.auto-start-seed': { mode: string | number; seed: string | number };
     'views-randomizer:log.reroll-failed': { message: string | number };
+    'views-randomizer:no-seed': Record<never, never>;
     'views-randomizer:presets.built-in': Record<never, never>;
     'views-randomizer:presets.own': Record<never, never>;
     'views-randomizer:presets.own.empty': Record<never, never>;
