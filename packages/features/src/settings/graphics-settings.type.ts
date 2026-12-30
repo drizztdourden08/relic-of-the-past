@@ -23,6 +23,7 @@ interface GraphicsSettings {
   lightHour: number;
   lightDayMinutes: number;
   seasons: 'off' | 'changing' | 'summer' | 'autumn' | 'winter' | 'spring';
+  seasonLeaves: boolean;
   hdGround: boolean;
   hdWater: boolean;
   hideSpaceBeyondWalls: boolean;

@@ -1,11 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { CHANGE_DAYS, SEASON_DAYS, YEAR } from './season-calendar.constants';
 import type { SeasonName } from './season-calendar.type';
-
-const softStep = (value: number): number => {
-  const part = Math.min(1, Math.max(0, value));
-  return part * part * (3 - 2 * part);
-};
+import { softStep } from './soft-step';
 
 const shareOfSeason = (name: SeasonName, day: number): number => {
   const year = SEASON_DAYS * YEAR.length, start = YEAR.indexOf(name) * SEASON_DAYS;

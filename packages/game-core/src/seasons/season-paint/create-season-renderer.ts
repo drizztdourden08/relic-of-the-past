@@ -13,9 +13,10 @@ import type { SeasonRenderer } from './season-paint.type';
 const createSeasonRenderer = (canvas: HTMLCanvasElement): SeasonRenderer | null => {
   const season = openSeasonGl(canvas);
   if (!season) return null;
-  const { gl, quad, paint } = season;
+  const { gl, quad, paint, leaves } = season;
   return {
-    render: (picture, { lands, shares, isDark, mask, colors, wind, seconds, left, top }) => {
+    render: (picture, scene) => {
+      const { lands, shares, isDark, mask, colors, wind, seconds, left, top } = scene;
       const { width, height } = mask;
       if (gl.isContextLost() || lands.length === 0) return false;
       if (canvas.width !== width) canvas.width = width;
@@ -38,11 +39,13 @@ const createSeasonRenderer = (canvas: HTMLCanvasElement): SeasonRenderer | null 
           vectors: { ...wind, u_view: [left - home[0], top - home[1]], u_home: home, u_size: [land.width, land.height], u_gain: gain, u_shade: shade },
         });
       }
+      leaves.draw({ ...scene, mask: season.mask, width, height, brightness: colors.brightness });
       return true;
     },
     dispose: () => {
       forgetMarks(season, []);
       paint.dispose();
+      leaves.dispose();
       for (const texture of [season.picture, season.mask, season.entries, season.palette]) gl.deleteTexture(texture);
       gl.deleteBuffer(quad);
     },

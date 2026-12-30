@@ -44,6 +44,8 @@
   "seasons.autumn": "Otoño",
   "seasons.winter": "Invierno",
   "seasons.spring": "Primavera",
+  "season-leaves.label": "Hojas y pétalos",
+  "season-leaves.description": "En otoño hay hojas alrededor de los árboles y en primavera, pétalos. El viento los lleva, y quien pasa corriendo, un golpe de espada o una bomba los levanta. Requiere Estaciones",
   "hd-ground.label": "Suelo HD",
   "hd-ground.description": "Dibuja de nuevo la hierba, la hierba alta y la tierra con los colores del juego, con bordes suaves y sin repeticiones. Los caminos y todo lo que hay en ellos siguen en su sitio. Funciona con y sin Luz y sombras.",
   "hd-water.label": "Agua HD",

@@ -5,8 +5,8 @@ import type { SeasonAnswer, SeasonSlip } from './season-lands.type';
 import SeasonWorker from './season-worker?worker';
 
 const askSeasonWorker = (): SeasonLandMaker => {
-  const now: { worker: Worker | null; isBroken: boolean; count: number } = { worker: null, isBroken: false, count: 0 };
-  const waiting = new Map<number, { order: SeasonOrder; resolve: (land: SeasonLand) => void }>();
+  const now: { worker: Worker | null; isBroken: boolean; count: number; sent: SeasonSlip['project'] } = { worker: null, isBroken: false, count: 0, sent: null };
+  const waiting = new Map<number, { order: SeasonOrder; resolve: (land: SeasonLand | null) => void }>();
 
   const giveUp = (): void => {
     now.isBroken = true;
@@ -34,7 +34,8 @@ const askSeasonWorker = (): SeasonLandMaker => {
     now.worker ??= start();
     now.count += 1;
     waiting.set(now.count, { order, resolve });
-    const slip: SeasonSlip = { ...order, id: now.count };
+    const slip: SeasonSlip = { ...order, id: now.count, project: order.project === now.sent ? null : order.project };
+    now.sent = order.project;
     now.worker.postMessage(slip);
   });
 };

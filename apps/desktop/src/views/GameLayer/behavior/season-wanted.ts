@@ -1,10 +1,11 @@
 /* @layer renderer-components @kind logic */
-import type { SeasonSetting } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import type { WantedSeason } from './useSeasons.type';
 
-const seasonWanted = (): SeasonSetting => {
+const seasonWanted = (): WantedSeason => {
   const settings = liveSettingsNow();
-  return !settings || settings.vanillaSafe ? 'off' : settings.seasons;
+  if (!settings || settings.vanillaSafe) return { setting: 'off', hasLeaves: false };
+  return { setting: settings.seasons, hasLeaves: settings.seasonLeaves };
 };
 
 export { seasonWanted };

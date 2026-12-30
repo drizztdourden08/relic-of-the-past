@@ -3286,6 +3286,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
     'data-manager:settings-sections.label.seasons': Record<never, never>;
+    'data-manager:settings-sections.label.season-leaves': Record<never, never>;
     'data-manager:settings-sections.label.hd-ground': Record<never, never>;
     'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
@@ -12823,6 +12824,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:seasons.autumn': Record<never, never>;
     'settings-graphics:seasons.winter': Record<never, never>;
     'settings-graphics:seasons.spring': Record<never, never>;
+    'settings-graphics:season-leaves.label': Record<never, never>;
+    'settings-graphics:season-leaves.description': Record<never, never>;
     'settings-graphics:hd-ground.label': Record<never, never>;
     'settings-graphics:hd-ground.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;
