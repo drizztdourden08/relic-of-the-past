@@ -10,6 +10,9 @@ enum {
   kSpaceGlyph = 0xff,
   kSheetVramJa = 0x7d00,
   kFaerieSpots = 5,
+  kHeroLeft = 12,
+  kHeroDown = 2,
+  kDeathsDown = 6,
 };
 
 // The Japanese byte length of every table the Japanese screens read. A table of another length is not
@@ -94,6 +97,13 @@ void GameHook_FileSelectFairy(uint8 *x, uint8 *y) {
     *y = s->y[spot];
     return;
   }
+}
+
+void GameHook_FileSelectHero(uint8 *x, uint8 *y, bool deaths) {
+  if (!LanguageJa_On())
+    return;
+  *x -= kHeroLeft;
+  *y += deaths ? kDeathsDown : kHeroDown;
 }
 
 uint16 GameHook_FileSelectSheetVram(uint16 orig) {

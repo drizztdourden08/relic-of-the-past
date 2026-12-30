@@ -47,6 +47,7 @@ void SelectFile_Func5_DrawOams(int k) {
   OamEnt *oam = oam_buf + kSelectFile_Draw_OamIdx[k] / 4;
   uint8 x = 0x34;
   uint8 y = kSelectFile_Draw_Y[k];
+  GameHook_FileSelectHero(&x, &y, false);
 
   uint8 sword = sram[kSrmOffs_Sword] - 1;
   uint8 swordchar = kSelectFile_Draw_SwordChar[sign8(sword) ? 0 : sword];
@@ -70,6 +71,7 @@ void SelectFile_Func6_DrawOams2(int k) {
   uint8 *sram = g_zenv.sram + 0x500 * k;
   uint8 x = 0x34;
   uint8 y = kSelectFile_Draw_Y[k];
+  GameHook_FileSelectHero(&x, &y, true);
 
   int died_ctr = WORD(sram[kSrmOffs_DiedCounter]);
   if (died_ctr == 0xffff)
