@@ -59,12 +59,12 @@ const HEX = 16;
 const FULLEST_ROUND = 0.98;
 const GROUNDED_RISE = 1.6;
 const FEET_BELOW = [1, 0.7, 0.3] as const;
-const FEET_ACROSS = [1, 0.6, 0.25] as const;
+const FEET_ACROSS = [1, 0.35] as const;
 const FEET_SPREAD = FEET_BELOW.flatMap((below, down) =>
   FEET_ACROSS.flatMap((share, aside) => [-aside, aside].map((across) => ({ across, down: down + 1, mark: Math.round(below * share * FULL_MARK) }))));
 const LARGEST_FOOTED = { cols: 6, rows: 8 } as const;
 const FEET_MARKS = 96;
-const FOOT_ROWS = 2;
+const FOOT_ROWS = 1;
 
 export {
   FEET_MARKS, FEET_SPREAD, FOOT_ROWS, FULLEST_ROUND, GROUNDED_RISE, LARGEST_FOOTED,

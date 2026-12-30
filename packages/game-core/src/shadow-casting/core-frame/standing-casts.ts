@@ -22,6 +22,8 @@ const lowestOf = ({ height, bottom, ground }: CoreCast): number => {
   return height === 0 && foot - bottom - 1 <= STRETCH_PX ? Math.min(foot, bottom + 1) : foot;
 };
 
+const feetOf = ({ height, bottom, ground }: CoreCast): number => (height === 0 && ground >= 0 ? Math.min(ground, bottom + 1) : bottom + 1);
+
 const storeyUnder = (ground: number): number => Math.min(0, ground - STOREY_PX);
 
 const standingCasts = (casts: readonly CoreCast[], view: { left: number; top: number; isRoom?: boolean }, scene: LightScene): StandingCast[] =>
@@ -33,7 +35,7 @@ const standingCasts = (casts: readonly CoreCast[], view: { left: number; top: nu
     const covering = groundUnder(scene, x, foot), isInWater = isWaterAt(scene, x, foot - 2);
     return [{
       number: at + 1, x, foot, isUnder, ground: isUnder ? storeyUnder(covering) : covering, halfWidth: Math.max(middle - left, right + 1 - middle), girth: (to - from + 1) / 2, lowest: view.top + lowestOf(cast), height, top: view.top + top,
-      upright: howUpright(cast, isInWater), base: view.top + bottom + 1, lift: liftOf(cast, isInWater), isRound: cast.kind === WORLD_CAST && ROUND_SPRITES.has(cast.id),
+      upright: howUpright(cast, isInWater), base: view.top + feetOf(cast), lift: liftOf(cast, isInWater), isRound: cast.kind === WORLD_CAST && ROUND_SPRITES.has(cast.id),
     }];
   });
 

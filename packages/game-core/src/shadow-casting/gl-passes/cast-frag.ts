@@ -35,7 +35,7 @@ ${LAND_PAST}
 ${BODY_SHADOW}
 float feetAt(vec2 at) {
   float down = at.y + u_view.y - u_base;
-  if (u_lift > 3.0 || down < -4.0 || down > 3.5) return 0.0;
+  if (u_lift > 3.0 || down < -4.0 || down > 3.5 || abs(at.x + u_view.x - u_foot.x) > u_girth.x + 1.5) return 0.0;
   float best = 0.0;
   for (int below = 1; below <= 3; below += 1) {
     for (int aside = -2; aside <= 2; aside += 1) {

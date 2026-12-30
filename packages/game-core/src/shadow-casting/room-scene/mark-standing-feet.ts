@@ -1,15 +1,25 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
-import { markFeet } from '../height-scene';
-import type { RoomLevels } from './room-scene.type';
-import { ROOM_SIDE, ROOM_TILES } from './room-scene.constants';
+import { baseField } from './base-field';
+import type { IsPixel, RoomLevels } from './room-scene.type';
+import { NEAR_CELLS, OWN_MARK, ROOM_CELLS, ROOM_SIDE, ROOM_TILES, SHADE_MARKS, SIDE_SHARE, UNDER_TOP } from './room-scene.constants';
+import { sideShade } from './side-shade';
+import { standingBases } from './standing-bases';
 
-const markStandingFeet = (feet: Uint8Array, { isStanding, isWall }: RoomLevels): void => {
-  for (const [cell, stands] of isStanding.entries()) {
-    const below = cell + ROOM_TILES;
-    if (stands === 0 || isStanding[below] !== 0 || isWall[below] !== 0) continue;
-    const left = (cell % ROOM_TILES) * TILE_PX, bottom = (Math.floor(cell / ROOM_TILES) + 1) * TILE_PX - 1;
-    for (let x = left; x < left + TILE_PX; x += 1) markFeet(feet, ROOM_SIDE, { x, bottom });
+const markStandingFeet = (feet: Uint8Array, { isStanding, isWall }: RoomLevels, isFloor: IsPixel): void => {
+  const base = baseField(standingBases(isStanding, isFloor));
+
+  const markPixel = (x: number, y: number, isThing: boolean): void => {
+    const at = y * ROOM_SIDE + x, isUnder = isThing && isFloor(x, y);
+    const side = isUnder ? UNDER_TOP : SIDE_SHARE * sideShade(isStanding, x + 0.5, y + 0.5);
+    const both = 1 - (1 - (base[at] ?? 0)) * (1 - side);
+    feet[at] = (isThing && !isUnder ? OWN_MARK : 0) + Math.round(both * SHADE_MARKS);
+  };
+
+  for (let cell = 0; cell < ROOM_CELLS; cell += 1) {
+    if (isWall[cell] === 1 || !NEAR_CELLS.some((way) => isStanding[cell + way] === 1)) continue;
+    const left = (cell % ROOM_TILES) * TILE_PX, top = Math.floor(cell / ROOM_TILES) * TILE_PX;
+    for (let y = top; y < top + TILE_PX; y += 1) for (let x = left; x < left + TILE_PX; x += 1) markPixel(x, y, isStanding[cell] === 1);
   }
 };
 

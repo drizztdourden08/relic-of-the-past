@@ -5,7 +5,6 @@ export { emptyDraft } from './empty-draft';
 export { groundHeights } from './ground-heights';
 export { PLAN_CHANNELS } from './height-scene.constants';
 export type { GroundBase, LampPicture, LightScene, SceneLamp, SceneWindow } from './height-scene.type';
-export { markFeet } from './mark-feet';
 export { openGround } from './open-ground';
 export { outlineHas } from './outline-has';
 export { packScene } from './pack-scene';
