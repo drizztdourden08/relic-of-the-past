@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
+import { arenasOfSeed } from '../boss-arenas';
 import { bushesOfSeed } from '../bushes';
 import { dropsOfSeed } from '../drops';
 import { enemyNumbersOfSeed } from '../enemy-numbers';
@@ -31,6 +32,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     groveGames: groveGamesOfSeed(seed, values),
     hideMedallionSigns: hidesMedallionSigns(values) || undefined,
     openStart: startOfGame(values).openStart || undefined,
+    bossArenas: arenasOfSeed(seed, values),
     bushes: bushesOfSeed(seed, values),
     universalKeys: universalKeysOfSeed(seed, values),
     goal: goalOfSeed(seed, values),

@@ -1225,6 +1225,7 @@ void Sprite_ExecuteSingle(int k) {  // 8684e2
   if (GbaAlttp_RiddleCatch(k))
     return;
   GameHook_SpriteStaysOut(k);
+  GameHook_GuestStaysIn(k);
   uint8 st = sprite_state[k];
   if (st != 0)
     Sprite_TimersAndOam(k);
@@ -2072,7 +2073,7 @@ bool Sprite_CheckTileProperty(int k, int j) {  // 86e73c
     uint8 type = sprite_type[k];
     if ((type == 0xd2 || type == 0x8a) && b == 9)
       return false;
-    if (type == 0x94 && !sprite_E[k] || type == 0xe3 || type == 0x8c || type == 0x9a || type == 0x81)
+    if (type == 0x94 && !sprite_E[k] || type == 0xe3 || (type == 0x8c && !GameHook_IsGuestHere(kBoss_Arrghus)) || type == 0x9a || type == 0x81)
       return (b != 8) && (b != 9);
   }
 
@@ -3834,6 +3835,7 @@ void Dungeon_LoadSprites() {  // 89c290
   const uint8 *src = GbaAlttp_GetRoomSprites(dungeon_room_index2);
   if (!src)
     src = kDungeonSprites + kDungeonSpriteOffs[dungeon_room_index2];
+  src = GameHook_ArenaSprites(dungeon_room_index2, src);
   byte_7E0FB1 = dungeon_room_index2 >> 3 & 0xfe;
   byte_7E0FB0 = (dungeon_room_index2 & 0xf) << 1;
   sort_sprites_setting = *src++;

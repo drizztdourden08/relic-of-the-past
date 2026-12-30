@@ -1,5 +1,6 @@
 /* @layer package @kind barrel */
 export type { GroveGames } from '../../world/grove';
+export { ARENA_BOSSES, BOSS_ARENAS } from '../../world/boss-arenas';
 export { BUSH_CONTENTS, BUSH_ENEMIES } from '../../world/bushes';
 export type { BushRules, SeedBushes } from '../../world/bushes';
 export { DROP_PLACES, DROPS_PER_LIST } from '../../world/drops';

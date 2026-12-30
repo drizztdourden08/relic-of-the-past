@@ -13,6 +13,7 @@ const seedKey = {
   sellsKeys: (shop: string): string => `sellsKeys:${shop}`,
   keyPrice: (shop: string): string => `keyPrice:${shop}`,
   sellerPrice: (seller: LocationKey): string => `sellerPrice:${seller}`,
+  arenaBoss: (arena: string): string => `arenaBoss:${arena}`,
   flying: (what: string): string => `flying:${what}`,
   pondPrice: (slot: LocationKey): string => `pondPrice:${slot}`,
   pondDemand: (rung: LocationKey): string => `pondDemand:${rung}`,
