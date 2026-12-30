@@ -617,6 +617,9 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 #include "open_start.h"
 #include "bush_secrets.h"
 #include "pot_secrets.h"
+#include "enemies/enemy_numbers.h"
+#include "enemies/enemy_drops.h"
+#include "enemies/thieves.h"
 
 // The patterns of the rooms with flying floor tiles.
 #include "flying_tiles.h"

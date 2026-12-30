@@ -33,6 +33,7 @@
   "visibility.all": "Checks und Platz",
   "visibility.finished": "Wer im Ziel ist",
   "visibility.end": "Nichts bis zum Ende",
+  "visibility.hidden-note": "Die Prüfung durch Wiederholung beweist dann weniger: Die Lobby gibt nur den letzten Fingerabdruck jedes Laufs weiter.",
   "countdown.label": "Countdown",
   "countdown.seconds": "{seconds} Sekunden",
   "late.label": "Späte Spieler dürfen beitreten",
