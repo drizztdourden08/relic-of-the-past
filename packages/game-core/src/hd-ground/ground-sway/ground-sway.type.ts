@@ -1,12 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { Mover } from '../ground-movers';
 
-interface GroundWind {
-  blow: number;
-  travel: number;
-  time: number;
-}
-
 interface PressStep {
   left: number;
   top: number;
@@ -19,4 +13,4 @@ interface Press {
   dispose: () => void;
 }
 
-export type { GroundWind, Press };
+export type { Press };

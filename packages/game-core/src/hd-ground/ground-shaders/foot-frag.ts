@@ -47,7 +47,7 @@ void main() {
       int kind = landAt(root);
       if ((!isGreen(kind) && kind != SHADE) || fieldAt(root).a > 0.0) continue;
       int foot = footAbove(toArea(root)), tone = foot > 0 ? beforeTone(world, root, cell, foot) : besideTone(world, root, cell);
-      if (tone >= 0) { put(tone); return; }
+      if (tone >= 0) { putRaised(tone); return; }
     }
   }
   discard;

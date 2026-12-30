@@ -4,7 +4,9 @@ import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { BakeKeeper, GroundBake, GroundPlace } from '../ground-bake';
 import type { Mover } from '../ground-movers';
-import type { GroundWind, Press } from '../ground-sway';
+import type { GroundShade } from '../ground-shade';
+import type { WindState } from '../../wind-now';
+import type { Press } from '../ground-sway';
 
 interface GroundScene {
   shown: readonly GroundPlace[];
@@ -16,8 +18,9 @@ interface GroundScene {
   time: number;
   movers: readonly Mover[];
   footRows: readonly number[];
-  wind: GroundWind;
+  wind: WindState;
   isStill: boolean;
+  shade: GroundShade;
 }
 
 interface ShownBake {

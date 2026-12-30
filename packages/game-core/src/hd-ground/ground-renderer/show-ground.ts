@@ -12,7 +12,7 @@ const showGround = ({ show, textures }: GroundGl, scene: GroundScene, bakes: rea
         u_entries: bake.entries, u_baked: bake.layers.baked.texture, u_under: bake.layers.under.texture, u_living: living ?? textures.picture,
       },
       floats: { u_isFirst: at === 0 ? 1 : 0, u_isLiving: living ? 1 : 0, u_bright: scene.colors.brightness, u_mixed: scene.colors.veilShare },
-      vectors: { u_view: [scene.left - home[0], scene.top - home[1]], u_size: [bake.width, bake.height] },
+      vectors: { u_view: [scene.left - home[0], scene.top - home[1]], u_size: [bake.width, bake.height], u_shade: [...scene.shade, 0] },
     });
   }
 };

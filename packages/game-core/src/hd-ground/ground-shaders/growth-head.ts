@@ -30,7 +30,13 @@ ivec2 toArea(ivec2 world) { return world - ivec2(u_home); }
 vec4 fieldAt(ivec2 world) { return texelFetch(u_field, inside(toArea(world)), 0); }
 int landAt(ivec2 world) { return int(texelFetch(u_land, inside(toArea(world)), 0).r * 255.0 + 0.5); }
 float slowAt(ivec2 world) { return texelFetch(u_land, inside(toArea(world)), 0).g; }
-void put(int tone) { o_color = u_isAside > 0.5 ? vec4(0.0, 0.0, float(tone + 1) / 255.0, 1.0) : vec4(float(tone + 1) / 255.0, 0.0, 0.0, 1.0); }
+void mark(int tone, float flatness) {
+  float own = float(tone + 1) / 255.0;
+  o_color = u_isAside > 0.5 ? vec4(0.0, 0.0, own, flatness) : vec4(own, 0.0, 0.0, flatness);
+}
+
+void put(int tone) { mark(tone, 1.0); }
+void putRaised(int tone) { mark(tone, 0.5); }
 int toneOf(float slow) { return slow > 0.585 ? LITE : slow < 0.4 ? G1 : G0; }
 bool isRimAt(ivec2 world, float soil) { return soil > 0.03 + drift(world, 6.0, 95) * 0.2; }
 

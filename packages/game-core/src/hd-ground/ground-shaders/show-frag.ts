@@ -17,6 +17,7 @@ uniform float u_isLiving;
 uniform float u_bright;
 uniform float u_mixed;
 uniform vec4 u_footRows[49];
+uniform vec4 u_shade;
 
 int byteOf(float part) { return int(part * 255.0 + 0.5); }
 vec3 toneAt(int tone) { return texelFetch(u_tones, ivec2(tone & 255, tone >> 8), 0).rgb; }
@@ -34,6 +35,24 @@ int toneOf(ivec2 at, ivec2 frame, uvec2 owner) {
   return living.r > 0.0 ? byteOf(living.r) : byteOf(still.r) + byteOf(still.g) * 256;
 }
 
+bool isRaised(ivec2 at, ivec2 frame) {
+  if (at != inside(at)) return false;
+  if (u_isLiving < 0.5) return texelFetch(u_baked, at, 0).a < 0.75;
+  vec4 still = texelFetch(u_under, at, 0);
+  return still.a < 0.75 || still.b > 0.0 || (frame == clamp(frame, ivec2(0), textureSize(u_living, 0) - 1) && texelFetch(u_living, frame, 0).r > 0.0);
+}
+
+bool isHighAt(ivec2 frame) {
+  return u_isLiving > 0.5 && frame == clamp(frame, ivec2(0), textureSize(u_living, 0) - 1) && texelFetch(u_living, frame, 0).b > 0.5;
+}
+
+float shadeAt(ivec2 at, ivec2 frame) {
+  ivec2 way = ivec2(u_shade.xy);
+  if (u_shade.z <= 0.0 || isRaised(at, frame)) return 1.0;
+  if (isRaised(at + way, frame + way)) return 1.0 - u_shade.z;
+  return isHighAt(frame + way * 2) ? 1.0 - u_shade.z * 0.55 : 1.0;
+}
+
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
   vec3 color = texelFetch(u_picture, frame, 0).rgb;
@@ -47,7 +66,8 @@ void main() {
   }
   vec3 before = texelFetch(u_palette, ivec2(int(shown), 0), 0).rgb;
   float share = distance(color, before * u_bright) > 0.03 ? u_mixed : 1.0;
-  o_color.rgb = clamp(color + (toneAt(tone - 1) - before) * u_bright * share, 0.0, 1.0);
+  vec3 after = toneAt(tone - 1) * (owner.r <= 2u ? shadeAt(at, frame) : 1.0);
+  o_color.rgb = clamp(color + (after - before) * u_bright * share, 0.0, 1.0);
 }
 `;
 
