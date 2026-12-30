@@ -7,6 +7,7 @@ import { layBones } from './lay-bones';
 import { layCapColumn } from './lay-cap';
 import { layPlateauColumn } from './lay-plateau';
 import { layTerraces } from './lay-terraces';
+import { leaveOpen } from './leave-open';
 import { ownThings } from './own-things';
 import { profileOfThing } from './profile-of-thing';
 import type { ThingWork } from './snow-things.type';
@@ -26,6 +27,7 @@ const dressThings = (draft: SnowDraft): void => {
   const work: ThingWork = { draft, owners: new Int16Array(draft.sorts.length).fill(-1), rules: thingRules(draft) };
   ownThings(work);
   for (const [number, found] of draft.found.entries()) dressThing(work, found, number);
+  for (const found of draft.found) leaveOpen(work, found);
 };
 
 export { dressThings };

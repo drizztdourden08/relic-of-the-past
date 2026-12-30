@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
+import { KIND, ROW_COLORS, WATER_ROW } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 import { cellPlace, tileOfCell } from './cell-place';
-import { CROWN, GAP_RISE, GRASS_INK, LEAST_UP, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, WATER_ATTRIBUTES } from './snow-land.constants';
+import { BLUER, CROWN, GAP_RISE, GRASS_INK, LEAST_UP, LIGHT_SHARES, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, WATER_ATTRIBUTES } from './snow-land.constants';
 import type { SnowDraft } from './snow-land.type';
 import { leanAt, riseAt } from './surface-at';
 import { clumpUp, flatUp, leafUp } from './up-share';
@@ -12,10 +12,15 @@ const THING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush, KIND.le
 
 const markAt = ({ scene }: SnowDraft, cell: number, channel: number): number => valueAt(scene.marks, cell * MARKS.channels + channel);
 
+const isWaterInk = ({ entries, palette }: SnowDraft, cell: number): boolean => {
+  const entry = valueAt(entries, cell), color = valueAt(palette, entry), [red, green, blue] = [color, color >> 5, color >> 10].map((value) => value & LIGHT_SHARES.full);
+  return Math.floor(entry / ROW_COLORS) === WATER_ROW || (entry > 0 && (blue ?? 0) > (red ?? 0) + BLUER.red && (blue ?? 0) > (green ?? 0) + BLUER.green);
+};
+
 const holdsNothing = (draft: SnowDraft, cell: number): boolean => {
   if (markAt(draft, cell, MARKS.water) > 0 || markAt(draft, cell, MARKS.sky) > 0) return true;
   const tile = tileOfCell(draft, cell);
-  return valueAt(draft.tiles.isHole, tile) > 0 || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
+  return valueAt(draft.tiles.isHole, tile) > 0 || (valueAt(draft.tiles.isByWater, tile) > 0 && isWaterInk(draft, cell)) || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
 };
 
 const isThing = ({ cover, kinds, attributes, tiles, ...sized }: SnowDraft, cell: number): boolean => {

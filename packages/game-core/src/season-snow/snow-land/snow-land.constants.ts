@@ -8,6 +8,7 @@ const MARKS = { channels: 4, leaves: 0, water: 2, sky: 3, isLeaf: 90 } as const;
 const PLAN = { channels: 4, crownTop: 2 } as const;
 const GRASS_INK = 0x26;
 const LIGHT_SHARES = { red: 0.3, green: 0.55, blue: 0.15, full: 31 } as const;
+const BLUER = { red: 6, green: 2 } as const;
 const HOLE = { darker: 0.09, pixels: 50 } as const;
 const FLOOR = { spread: 0.19, lightest: 0.15 } as const;
 const WATER_ATTRIBUTES: ReadonlySet<number> = new Set([0x08, 0x09]);
@@ -27,6 +28,6 @@ const WALL = { far: 14, rise: 3, fall: -1 } as const;
 const NEIGHBOURS: readonly (readonly [x: number, y: number])[] = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
 export {
-  CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EDGE, FLAT_UP, FLOOR, GAP_RISE, GRASS_INK, HOLD, HOLE, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS, NEIGHBOURS, PLAN, RISE_EDGE, SOIL,
+  BLUER, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EDGE, FLAT_UP, FLOOR, GAP_RISE, GRASS_INK, HOLD, HOLE, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS, NEIGHBOURS, PLAN, RISE_EDGE, SOIL,
   SOLID_ATTRIBUTES, SORT, SURFACE, WALL, WATER_ATTRIBUTES, WINDOW_SEEN,
 };

@@ -4,10 +4,20 @@ import type { SnowDraft } from '../snow-land.type';
 
 type ThingForm = 'cap' | 'plateau' | 'lying' | 'terrace';
 
+interface Opening {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  isRound: boolean;
+  darkest?: number;
+}
+
 interface ThingRules {
   lay: (cell: number, depth: number) => void;
   ground: (cell: number) => void;
   water: (cell: number) => void;
+  open: (cell: number) => void;
   isGround: (cell: number) => boolean;
 }
 
@@ -35,4 +45,4 @@ interface ThingColumn {
   x: number;
 }
 
-export type { ThingColumn, ThingForm, ThingProfile, ThingRules, ThingWork };
+export type { Opening, ThingColumn, ThingForm, ThingProfile, ThingRules, ThingWork };

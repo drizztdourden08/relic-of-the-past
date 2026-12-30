@@ -31,6 +31,7 @@ interface LandFacts {
 interface TileFacts {
   isHole: Uint8Array;
   isFloor: Uint8Array;
+  isByWater: Uint8Array;
 }
 
 interface SnowDraft extends LandFacts {

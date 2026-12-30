@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { gameTime } from '../../game-time';
+import { SWORD_GROVE } from '../../hd-weather/weather-now/weather-now.constants';
 import { createLandWatch, isUnderSky } from '../../seasons/land-watch';
 import type { SeasonLands } from '../../seasons/season-land';
 import type { CoreCast } from '../../shadow-casting/core-frame';
@@ -51,7 +52,7 @@ const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
     follow: (view) => {
       const { core, setting } = view;
       if (core.room) now.field = null;
-      if (!isUnderSky(view)) return null;
+      if (!isUnderSky(view) || core.area === SWORD_GROVE) return null;
       const day = snowDay(setting, gameTime.hours());
       if (!day.isNear && day.amount === 0) return null;
       if (watch.arrive(core)) now.field = null;

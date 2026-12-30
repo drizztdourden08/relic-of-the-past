@@ -11,6 +11,7 @@ const ashRules = ({ sorts, isGap, isTrimmed, veils }: SnowDraft): ThingRules => 
   isGround: (cell) => sorts[cell] === SORT.ground && !isGap[cell],
   ground: nothing,
   water: (cell) => { veils[cell] = 0; },
+  open: (cell) => { veils[cell] = 0; },
   lay: (cell, depth) => {
     if (depth > 0 && !sorts[cell]) isTrimmed[cell] = 1;
     veils[cell] = depth > 0 ? Math.min(VEIL.most, VEIL.least + depth * VEIL.perPixel) : VEIL.least;
@@ -22,6 +23,10 @@ const snowRules = ({ sorts, shares, own, scene, light }: SnowDraft): ThingRules 
   return {
     isGround: (cell) => sorts[cell] === SORT.ground,
     water: nothing,
+    open: (cell) => {
+      sorts[cell] = SORT.none;
+      own[cell] = -1;
+    },
     ground: (cell) => {
       if (sorts[cell] !== SORT.thing && !(sorts[cell] === SORT.none && isDry(cell) && valueAt(light, cell) > HOLE.darker)) return;
       sorts[cell] = SORT.ground;
