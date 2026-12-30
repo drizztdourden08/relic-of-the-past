@@ -79,6 +79,7 @@
   "shape.round": "丸い",
   "shape.upright": "細く立つ",
   "shape.flat": "平ら",
+  "shape.stepped": "段つき",
   "shapeHint.block": "前が壁で上が平ら。岩、壁、宝箱。",
   "shapeHint.roof": "前が壁で、後ろに屋根が上がります。",
   "shapeHint.round": "木の葉、しげみ、丸い石。",

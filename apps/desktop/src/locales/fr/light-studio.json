@@ -79,6 +79,7 @@
   "shape.round": "Rond",
   "shape.upright": "Mince et droit",
   "shape.flat": "Plat",
+  "shape.stepped": "À degrés",
   "shapeHint.block": "Une face et un dessus plat : rocher, mur, coffre.",
   "shapeHint.roof": "Un mur devant et un toit qui monte derrière.",
   "shapeHint.round": "Une couronne d'arbre, un buisson, une pierre ronde.",

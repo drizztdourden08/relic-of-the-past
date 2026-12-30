@@ -79,6 +79,7 @@
   "shape.round": "Rund",
   "shape.upright": "Tunn och stående",
   "shape.flat": "Platt",
+  "shape.stepped": "Trappad",
   "shapeHint.block": "En framsida och platt topp: klippa, mur, kista.",
   "shapeHint.roof": "En vägg framtill och ett tak som reser sig bakom.",
   "shapeHint.round": "En trädkrona, en buske, en rund sten.",

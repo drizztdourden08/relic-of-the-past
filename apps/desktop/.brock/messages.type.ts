@@ -7181,6 +7181,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:shape.block': Record<never, never>;
     'light-studio:shape.roof': Record<never, never>;
     'light-studio:shape.round': Record<never, never>;
+    'light-studio:shape.stepped': Record<never, never>;
     'light-studio:shape.upright': Record<never, never>;
     'light-studio:shape.flat': Record<never, never>;
     'light-studio:shapeHint.block': Record<never, never>;

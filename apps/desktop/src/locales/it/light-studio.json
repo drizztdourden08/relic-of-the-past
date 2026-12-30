@@ -79,6 +79,7 @@
   "shape.round": "Rotondo",
   "shape.upright": "Sottile e dritto",
   "shape.flat": "Piatto",
+  "shape.stepped": "A gradini",
   "shapeHint.block": "Una facciata e una cima piatta: roccia, muro, baule.",
   "shapeHint.roof": "Un muro davanti e un tetto che sale dietro.",
   "shapeHint.round": "Una chioma, un cespuglio, una pietra rotonda.",

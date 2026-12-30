@@ -79,6 +79,7 @@
   "shape.round": "Redondo",
   "shape.upright": "Fino y vertical",
   "shape.flat": "Plano",
+  "shape.stepped": "Escalonado",
   "shapeHint.block": "Un frente y una parte alta plana: roca, muro, cofre.",
   "shapeHint.roof": "Un muro delante y un tejado que sube detrás.",
   "shapeHint.round": "Una copa de árbol, un arbusto, una piedra redonda.",

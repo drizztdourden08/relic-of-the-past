@@ -79,6 +79,7 @@
   "shape.round": "Round",
   "shape.upright": "Thin and upright",
   "shape.flat": "Flat",
+  "shape.stepped": "Stepped",
   "shapeHint.block": "A wall in front, a flat top: a rock, a wall, a chest.",
   "shapeHint.roof": "A wall in front and a roof that rises behind it.",
   "shapeHint.round": "A tree crown, a bush, a round stone.",
