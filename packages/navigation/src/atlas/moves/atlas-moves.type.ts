@@ -25,4 +25,4 @@ interface DoorPair {
 
 type PairOf = (door: AtlasDoor) => DoorPair | undefined;
 
-export type { AtlasDoor, AtlasDoorMove, AtlasMoves, AtlasPlaces, DoorPair, PairOf };
+export type { AtlasDoorMove, AtlasMoves, AtlasPlaces, PairOf };

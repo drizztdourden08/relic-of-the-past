@@ -7,7 +7,7 @@ import { entranceGroupsOf } from './entrance-groups-of';
 import { MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
 import type { Rng } from '../../rng';
 import type { PartialOptionValues } from '../options.type';
-import type { EntranceDoor, EntranceSetting, MovedEntrance, SeedEntrances } from './entrances.type';
+import type { EntranceDoor, MovedEntrance, SeedEntrances } from './entrances.type';
 
 const mixed = (rng: Rng, doors: readonly EntranceDoor[]): MovedEntrance[] => {
   const places = rng.shuffle(doors);
@@ -18,7 +18,7 @@ const mixed = (rng: Rng, doors: readonly EntranceDoor[]): MovedEntrance[] => {
 };
 
 const entrancesOfSeed = (seed: string, values: PartialOptionValues): SeedEntrances | undefined => {
-  const setting = settingOfValues(ENTRANCE_BLOCK, values).common as EntranceSetting;
+  const setting = settingOfValues(ENTRANCE_BLOCK, values).common;
   if (setting.dungeons === 'original') return undefined;
   const rng = createRng(`${seed}:doors`);
   const groups = entranceGroupsOf(setting);
