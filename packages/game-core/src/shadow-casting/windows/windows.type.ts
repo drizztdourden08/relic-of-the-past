@@ -62,4 +62,4 @@ interface SheetSpot {
 
 type Rgb = readonly [red: number, green: number, blue: number];
 
-export type { GlowRing, LightSheet, LitPixels, PatchSize, PlacedWindow, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHabit, WindowHours, WindowPatch };
+export type { GlowRing, LightSheet, LitPixels, PlacedWindow, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };
