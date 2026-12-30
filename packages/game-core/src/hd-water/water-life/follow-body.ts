@@ -19,7 +19,8 @@ const followBody = (body: Body, known: BodyPast | undefined, frame: LifeFrame): 
   const across = here.x - past.x, down = here.foot - past.foot, far = Math.hypot(across, down), ticks = Math.max(0.5, (time - past.seen) / MOVE_MS);
   const speed = past.speed * 0.7 + far / ticks * 0.3;
   const way = far > 0.4 ? [across / far, down / far] as const : past.way;
-  return { splash, past: { ...here, height: cast.height, isAtWater, speed, way, seen: time, halfWidth: body.halfWidth, isWhirl: body.isWhirl, roseAt: splash && splash.kind !== 'fall' ? time : past.roseAt } };
+  const height = isAtWater ? cast.height : Math.max(cast.height, past.isAtWater ? 0 : past.height);
+  return { splash, past: { ...here, height, isAtWater, speed, way, seen: time, halfWidth: body.halfWidth, isWhirl: body.isWhirl, roseAt: splash && splash.kind !== 'fall' ? time : past.roseAt } };
 };
 
 export { followBody };

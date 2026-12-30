@@ -18,6 +18,7 @@ vec3 calmed(vec3 color, vec2 area, vec2 frame, vec4 field) {
   for (int number = 0; number < 16; number += 1) {
     vec4 body = u_bodies[number];
     if (body.z <= 0.0) break;
+    if (u_outlines[number].z > 2.0) continue;
     vec2 way = (frame - body.xy) * vec2(1.0, 2.0);
     if (abs(way.x) < 30.0 && abs(way.y) < 30.0) ring = max(ring, calmRing(length(way) - body.z * 0.9, body.w * 0.37, at));
   }

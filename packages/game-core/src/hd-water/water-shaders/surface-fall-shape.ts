@@ -10,22 +10,27 @@ uint entryBeside(vec2 area, float across) {
   return uint(round(texelFetch(u_mirror, there, 0).b * 255.0));
 }
 
+bool isWaterEntry(uint entry) {
+  return entry == 0u || entry / 16u == 7u || (texelFetch(u_kinds, ivec2(int(entry), 0), 0).r & 7u) > 0u;
+}
+
 bool isPlainWall(vec2 area, float across, float way) {
-  vec2 start = vec2(area.x, floor(area.y / 8.0) * 8.0 + 2.5);
+  float row = floor(area.y / 8.0) * 8.0;
   int same = 0;
-  for (int turn = 0; turn < 4; turn += 1) {
-    float far = across + way * float(turn * 4 + 1);
-    if (entryBeside(start, far) == entryBeside(start, far + way * 16.0)) same += 1;
+  for (int turn = 0; turn < 8; turn += 1) {
+    vec2 start = vec2(area.x, row + (turn < 4 ? 1.5 : 5.5));
+    float far = across + way * (float(turn % 4) * 4.0 + 1.0);
+    uint further = entryBeside(start, far + way * 16.0);
+    if (isWaterEntry(further) || entryBeside(start, far) == further) same += 1;
   }
-  return same > 2;
+  return same > 6;
 }
 
 vec3 rockAt(vec2 area, float left, float right) {
   bool isLeft = left < right;
   if (u_room > 0.5 && !isPlainWall(area, isLeft ? -left : right, isLeft ? -1.0 : 1.0)) isLeft = !isLeft;
-  uint entry = entryBeside(area, isLeft ? -2.0 * left - 1.0 : 2.0 * right + 1.0);
-  bool isWater = entry == 0u || (texelFetch(u_kinds, ivec2(int(entry), 0), 0).r & 7u) > 0u;
-  return isWater ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01) * mix(vec3(0.90, 0.93, 0.97), vec3(1.0), u_room);
+  uint entry = entryBeside(area, isLeft ? -left - 1.0 - mod(left, 16.0) : right + 1.0 + mod(right, 16.0));
+  return isWaterEntry(entry) ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01) * mix(vec3(0.90, 0.93, 0.97), vec3(1.0), u_room);
 }
 
 Sheet sheetAt(vec2 area) {
