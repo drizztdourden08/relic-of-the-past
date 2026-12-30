@@ -11,7 +11,7 @@ const drawWindows = ({ gl, passes, mask }: Renderer, frame: LightFrame, shown: r
   const drawPlace = ({ slot, scene: { windows }, place, share }: ShownPlace): void => {
     if (!windows) return;
     for (const patch of windows.patches) {
-      const level = windowLevel(patch, clock.hour) * share, scissor = windowScissor(patch, place, frame, target), shine = glint * share;
+      const lit = windowLevel(patch, clock.hour), level = lit * share, shine = glint * (1 - lit) * share, scissor = windowScissor(patch, place, frame, target);
       if (!scissor || level + shine <= 0) continue;
       passes.windows.run({
         target, isFlipped: true, scissor, box: [0, 0, view.width, view.height],

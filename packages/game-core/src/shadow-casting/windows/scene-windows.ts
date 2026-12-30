@@ -24,8 +24,8 @@ const sceneWindows = (placed: readonly PlacedWindow[], area: AreaPixels): SceneW
   for (const [at, { window, habit, seed }] of placed.entries()) {
     const sheet = sheets[at];
     if (!sheet) continue;
-    const isWarm = window.drawing.glow.some(({ color }) => color === 'warm');
-    writeSheet(data, width, { sheet: ringSum(sheet, CORE_RINGS), left: 0, top: row, hot: isWarm ? HOT : 0 });
+    const warmth = Math.max(0, ...window.drawing.glow.filter(({ color }) => color === 'warm').map(({ strength }) => strength));
+    writeSheet(data, width, { sheet: ringSum(sheet, CORE_RINGS), left: 0, top: row, hot: HOT * warmth });
     writeSheet(data, width, { sheet: ringSum(sheet, HALO_RINGS), left: width / 2, top: row, hot: 0 });
     patches.push({ habit, seed, x: window.left - SPREAD_PX, y: window.top - SPREAD_PX, width: sheet.width, height: sheet.height, row });
     row += sheet.height;
