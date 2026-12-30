@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 #include "src/nmi.h"
 
 enum { kRenderState_Characters = 3,
@@ -10,7 +11,7 @@ enum { kRenderState_Characters = 3,
        kBorderRowWords = 26,
        kBorderRows = kBorderMiddleRows + 2 };
 
-static bool g_words_queued;
+static SESSION_MARK bool g_words_queued;
 
 static void PaintBorder(void) {
   uint16 stripes[kBorderRows * kBorderRowWords + 1];

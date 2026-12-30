@@ -17,6 +17,7 @@
 #include "gba_sword_parts.h"
 
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 #include "src/variables.h"
 
 enum {
@@ -29,7 +30,7 @@ enum {
   kNoPart = -1,
 };
 
-static int8 s_held_part = kNoPart;
+static SESSION_MARK int8 s_held_part = kNoPart;
 
 uint8 GbaAlttp_SwordPartPresentation(void) {
   return kRefillReceipt;

@@ -2,7 +2,7 @@
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { GlPass, Layer } from '../gl-passes';
 import type { LampPicture, LightScene } from '../height-scene';
-import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow } from './frame-light.type';
+import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
 interface StandingCast {
   number: number;
@@ -43,6 +43,7 @@ interface RoomDay {
   sun: LightColor;
   sky: LightColor;
   pane: LightColor;
+  door: LightColor;
 }
 
 type WaterOver = (plain: PlainPicture) => TexImageSource | null;
@@ -83,6 +84,7 @@ type ShadowQuality = 'high' | 'low';
 
 interface ShadowRenderer {
   setScenes: (scenes: readonly LightScene[]) => void;
+  changeScene: (before: LightScene, now: LightScene, part: PixelPart) => void;
   setQuality: (quality: ShadowQuality) => void;
   resize: (width: number, height: number) => void;
   render: (frame: LightFrame) => void;

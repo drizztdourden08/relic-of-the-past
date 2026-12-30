@@ -15,6 +15,7 @@
 #include "host_bird_map.h"
 #include "host_menu_hooks.h"
 #include "flight/flight.h"
+#include "session_marks.h"
 
 enum {
   kState_FadeOut = 0,
@@ -29,7 +30,7 @@ enum {
 
 static bool g_wanted_bird;
 
-static int g_choice = kChoice_Open;
+static SESSION_MARK int g_choice = kChoice_Open;
 
 static bool BirdMapStands(void) {
   return main_module_index == MODULE_MENU && submodule_index == kSubmodule_BirdMap && overworld_map_state == kState_FadeOut;

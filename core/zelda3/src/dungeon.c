@@ -3643,7 +3643,7 @@ void RoomDraw_SinglePot(const uint16 *src, uint16 *dst, uint16 dsto) {  // 81b39
   replacement_tilemap_LL[i] = 0x0d1e;
   replacement_tilemap_UR[i] = 0x4d0e;
   replacement_tilemap_LR[i] = 0x4d1e;
-  if (savegame_is_darkworld)
+  if (GameHook_WorldOfPlace(savegame_is_darkworld))
     src = SrcPtr(0xe92);
   RoomDraw_Rightwards2x2(src, dst);
 }
@@ -4512,7 +4512,7 @@ void RoomTag_RoomTrigger_BlockDoor(int k) {  // 81c4e7
 void RoomTag_PrizeTriggerDoorDoor(int k) {  // 81c508
   if (GbaAlttp_RunPrizeDoorTag(k))
     return;
-  int t = savegame_is_darkworld ? link_has_crystals : link_which_pendants;
+  int t = GameHook_WorldOfPlace(savegame_is_darkworld) ? link_has_crystals : link_which_pendants;
   if (GameHook_DungeonPrizeTaken(t & kDungeonCrystalPendantBit[BYTE(cur_palace_index_x2) >> 1])) {
     dung_flag_trapdoors_down = 0;
     dung_cur_door_pos = 0;
@@ -4640,7 +4640,7 @@ void RoomTag_GetHeartForPrize(int k) {  // 81c709
   static const uint8 kBossFinishedFallingItem[15] = { 0, 0, 1, 2, 0, 6, 6, 6, 6, 6, 3, 6, 6, 6, 6 };
   if (!(dung_savegame_state_bits & 0x8000))
     return;
-  int t = savegame_is_darkworld ? link_has_crystals : link_which_pendants;
+  int t = GameHook_WorldOfPlace(savegame_is_darkworld) ? link_has_crystals : link_which_pendants;
   if (!GameHook_DungeonPrizeTaken(t & kDungeonCrystalPendantBit[BYTE(cur_palace_index_x2) >> 1])) {
     byte_7E04C2 = 128;
     if (Ancilla_SpawnFallingPrize(GameHook_FallingPrizeKind(kBossFinishedFallingItem[BYTE(cur_palace_index_x2) >> 1])) < 0)
@@ -8044,7 +8044,6 @@ void Dungeon_AdjustForTeleportDoors(uint16 room, uint8 flag) {  // 82a37c
   room_bounds_y.b1 += (xx << 8);
   room_bounds_y.a0 += (xx << 8);
   room_bounds_y.b0 += (xx << 8);
-  GbaAlttp_ArmTeleportArrival(flag == 0xff);
 
   for (int i = 0; i < 20; i++)
     tagalong_y_hi[i] = link_y_coord >> 8;
@@ -8344,7 +8343,6 @@ void Dungeon_IntraRoomTrans_State5() {  // 82c170
   Link_HandleMovingAnimation_FullLongEntry();
   if (!DungeonTransition_MoveLinkOutDoor())
     return;
-  GbaAlttp_TeleportArrivalDone();
   if (byte_7E004E == 2 || byte_7E004E == 4)
     is_standing_in_doorway = 0;
   // todo: write to tiledetect_diag_state
