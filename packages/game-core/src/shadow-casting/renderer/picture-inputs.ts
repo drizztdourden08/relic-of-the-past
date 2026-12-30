@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import { wetInputs } from '../../hd-weather/door-passes';
 import type { Layer } from '../gl-passes';
 import { castList } from './cast-list';
@@ -31,6 +32,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, 
     vectors: {
       ...wet.vectors,
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
+      u_parts: [lightSwitches.sunShadows ? 1 : 0, lightSwitches.feetLine ? 1 : 0],
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
       u_drawn: drawnOf(frame),
       u_view: [place.left, place.top], u_home: place.home, u_frame: [view.width, view.height], u_size: [scene.width, scene.height],

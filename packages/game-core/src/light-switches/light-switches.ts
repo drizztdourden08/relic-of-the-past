@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightSwitches } from './light-switches.type';
 
-const lightSwitches: LightSwitches = { carriedLamps: true, magicLight: true };
+const lightSwitches: LightSwitches = { carriedLamps: true, magicLight: true, sunShadows: true, feetLine: true, roomLight: true };
 
 export { lightSwitches };

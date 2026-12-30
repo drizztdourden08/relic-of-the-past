@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
 import { createClock, nightShare, storyHour } from '../day-cycle';
@@ -52,7 +53,8 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
       if (room) {
         leaveOutside();
-        if (inside.draw(frame, room, roomHour(frame, state.hour))) return 'room';
+        if (lightSwitches.roomLight && inside.draw(frame, room, roomHour(frame, state.hour))) return 'room';
+        if (!lightSwitches.roomLight) inside.rest();
         renderer.clear();
         return 'none';
       }

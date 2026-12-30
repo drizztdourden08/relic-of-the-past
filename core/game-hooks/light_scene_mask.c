@@ -47,7 +47,7 @@ void GameHook_LightSceneBegin(Ppu *ppu, int rows) {
   g_light_owner_line = s_owner_line;
   LightPlain_Begin(s_mask.width, s_mask.height);
   LightCast_Begin(ppu);
-  if (g_light_scene_flags & kLightScene_HideOvals) LightUnpaint_Begin(ppu);
+  if (g_light_scene_flags & kLightScene_HideOvals) LightUnpaint_Begin(ppu, !(g_light_scene_flags & kLightScene_KeepPainted));
 }
 
 void GameHook_LightSceneEnd(Ppu *ppu) {

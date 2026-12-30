@@ -38,6 +38,7 @@ uniform float u_strength;
 uniform float u_isDark;
 uniform float u_ambient;
 uniform float u_flames;
+uniform float u_feetLine;
 const float GAIN = 1.2;
 const float KNEE = 1.35;
 const float BEND = 1.1;
@@ -142,7 +143,7 @@ void main() {
   if (isBeyond && u_isDark < 0.5) color = art * (1.0 - u_hidesBeyond);
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
   float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire;
-  if (!isSprite && !isBeyond) color *= 1.0 - UNDER_FEET * max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));
+  if (!isSprite && !isBeyond) color *= 1.0 - UNDER_FEET * u_feetLine * max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));
   if (fire > 0.0) color = max(color, vec3(1.0, 0.62, 0.24) * fire * 1.5 * (0.9 + 0.07 * sin(u_time * 9.0 + area.x) + 0.05 * sin(u_time * 23.0)) + vec3(0.0, 0.25, 0.1) * fire * fire);
   if (u_hasGlass > 0.5 && !isBeyond) {
     vec3 halo = (textureLod(u_glass, area / u_size, 1.6).rgb * 0.6 + textureLod(u_glass, area / u_size, 2.8).rgb * 0.5) * u_pane;
