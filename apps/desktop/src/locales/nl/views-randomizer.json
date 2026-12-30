@@ -91,6 +91,7 @@
   "log.auto-start-online": "[Boot] Sessie {mode} voor dit profiel wordt automatisch gestart (slot {slot})",
   "log.auto-start-seed": "[Boot] Sessie {mode} voor dit profiel wordt automatisch gestart (seed {seed})",
   "log.reroll-failed": "Het genereren van de randomizer is mislukt: {message}",
+  "no-seed": "Uit deze instellingen komt geen seed. Maak er een paar minder streng of probeer een andere seed.",
   "presets.built-in": "Kant-en-klaar",
   "presets.own": "Jouw presets",
   "presets.own.empty": "Nog niets opgeslagen. Stel de opties naar wens in en sla ze hier op onder een naam.",

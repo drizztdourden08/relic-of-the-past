@@ -53,6 +53,7 @@ export type {
 } from './settings/touch-controls-settings.type';
 export type { MinimapSettings, MinimapSign, WorldMapPin } from './settings/hud-settings.type';
 export type { GameSettings } from './settings/settings.type';
+export { hudStylesOpen } from './settings/hud-styles-open';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
 export { extraDungeonOn } from './settings/extra-dungeon-on';
 export type { Trick, TrickGroup, TrickNeed, TrickSwitch } from './tricks/trick.type';
