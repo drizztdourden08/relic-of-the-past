@@ -8,10 +8,10 @@ const vec2 PALE_TAPS[8] = vec2[8](
 
 vec3 artAt(vec2 frame) {
   vec2 texels = vec2(textureSize(u_picture, 0));
-  vec2 at = (frame - u_from.xy) * texels / u_from.zw;
+  vec2 at = (frame - u_from.xy) * texels / u_from.zw - 0.5;
   float share = max(1.0, u_zoom * u_from.z / texels.x);
-  vec2 edge = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
-  return texture(u_picture, (floor(at) + edge) / texels).rgb;
+  vec2 between = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
+  return texture(u_picture, (floor(at) + 0.5 + between) / texels).rgb;
 }
 
 float topOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
@@ -48,7 +48,7 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
     float ripple = noise(cell / vec2(6.0, 1.6) + vec2(-u_time * 0.5, u_time * 0.8));
     float twinkle = hash(cell + floor(u_time * 5.0) * 7.0);
     color *= 0.82 + 0.3 * swell + 0.12 * ripple;
-    color += u_sunColor * u_more.y * smoothstep(0.62, 0.86, swell) * smoothstep(0.66, 0.9, ripple) * (0.25 + step(0.86, twinkle)) * spot.lit;
+    color += u_sunColor * u_more.y * smoothstep(0.7, 0.9, swell) * smoothstep(0.74, 0.94, ripple) * (0.1 + 0.7 * step(0.9, twinkle)) * smoothstep(0.6, 1.0, spot.lit) * spot.sky.rgb;
   }
   if (spot.mirror > 0.0) {
     float gleam = pow(max(0.0, dot(spot.normal, normalize(u_sun + vec3(0.0, 0.35, 1.0)))), 70.0);
