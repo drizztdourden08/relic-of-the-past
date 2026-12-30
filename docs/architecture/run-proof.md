@@ -33,7 +33,7 @@ The check does not believe the setup in the log. It builds the setup again from 
 
 - A hidden page of the app (`apps/desktop/src/race-setup`) runs the app's own start code a second time with the race and the player's own settings, against a core of its own, and records the calls. The page has its own module state, so the running game notices nothing. It can only read files, through the page that opened it.
 - The placement must have the hash the race names, otherwise the run is not checked.
-- The setup in the log must have the same last value in every slot (`setup/first-other-slot.ts`). A difference is a finding at frame 0.
+- The setup in the log must have the same last value in every slot (`setup/first-other-slot.ts`). A difference is a finding at frame 0. Lines of the settings file and bits of the gate words that the race leaves to the player do not count.
 - Settings the race leaves to the player may change during the run. `race-setup/free-bits.ts` tries every free switch and the choices in `own-choices.constants.ts`, and the bits they move count as free. A new choice that changes a word of the core has to be added there.
 - The first part must start without a save.
 - The setup of a part ends when the race runs and its items are placed. After a restart the game may run some frames before that.
@@ -62,7 +62,7 @@ An export that nobody listed falls into `play`: it is logged and played again, s
 
 ## What the check says
 
-`confirmed`, `different` or `unchecked`. A finding names the part and the frames.
+`confirmed`, `slow`, `different` or `unchecked`. `slow` means confirmed as well: the replay is the same, but the game fell below 85 percent of its speed for ten seconds. A weak or busy computer does that too, so it is only a remark. A finding names the part and the frames.
 
 | Finding | Meaning |
 |---|---|

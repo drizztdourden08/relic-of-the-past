@@ -81,6 +81,7 @@
   "state.given-up": "Abandonnée",
   "proof.label": "Relecture",
   "proof.confirmed": "Confirmée. Rejouée, la partie est identique.",
+  "proof.slow": "Confirmée. Rejouée, la partie est identique. Le jeu a tourné au ralenti pendant {percent} pour cent de la partie.",
   "proof.different": "Différente à partir de l'image {frame} quand elle est rejouée.",
   "proof.unchecked": "Non vérifiée.",
   "rules-kept.label": "Règles",

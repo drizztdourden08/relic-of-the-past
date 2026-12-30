@@ -81,6 +81,7 @@
   "state.given-up": "Avbrutet",
   "proof.label": "Repris",
   "proof.confirmed": "Bekräftad. När den spelas igen är den likadan.",
+  "proof.slow": "Bekräftad. När den spelas igen är den likadan. Spelet gick långsamt under {percent} procent av loppet.",
   "proof.different": "När den spelas igen skiljer den sig från bildruta {frame}.",
   "proof.unchecked": "Inte kontrollerad.",
   "rules-kept.label": "Regler",

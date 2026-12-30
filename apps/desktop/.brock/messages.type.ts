@@ -8264,6 +8264,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race:state.given-up': Record<never, never>;
     'race:proof.label': Record<never, never>;
     'race:proof.confirmed': Record<never, never>;
+    'race:proof.slow': { percent: string | number };
     'race:proof.different': { frame: string | number };
     'race:proof.unchecked': Record<never, never>;
     'race:rules-kept.label': Record<never, never>;

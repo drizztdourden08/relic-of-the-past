@@ -83,6 +83,7 @@
   "state.given-up": "Forfeited",
   "proof.label": "Replay",
   "proof.confirmed": "Confirmed. Played again, the run is the same.",
+  "proof.slow": "Confirmed. Played again, the run is the same. The game ran slowly for {percent} percent of it.",
   "proof.different": "Different from frame {frame} on when it is played again.",
   "proof.unchecked": "Not checked.",
   "rules-kept.label": "Rules",
