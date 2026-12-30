@@ -3,7 +3,8 @@ import type { LightSwitches } from '@rotp/game-core';
 import { partIsOn } from './part-is-on';
 
 const lightPartsNow = (): LightSwitches => ({
-  figureShadows: partIsOn('figureShadows'), litWindows: partIsOn('litWindows'), litDoorways: partIsOn('litDoorways'),
+  sunShadows: partIsOn('sunShadows'), figureShadows: partIsOn('figureShadows'), feetLine: partIsOn('feetLine'), roomLight: partIsOn('roomLight'),
+  litWindows: partIsOn('litWindows'), litDoorways: partIsOn('litDoorways'),
   roomWindows: partIsOn('roomWindows'), roomCorners: partIsOn('roomCorners'), addedLamps: partIsOn('addedLamps'),
   carriedLamps: partIsOn('carriedLamps'), magicLight: partIsOn('magicLight'), airLight: partIsOn('airLight'), cloudShades: partIsOn('cloudShadows'),
 });

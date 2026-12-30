@@ -9,10 +9,11 @@ import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { createLitPicture } from './create-lit-picture';
 import { drawLitPicture } from './draw-lit-picture';
 import { keepPace } from './keep-pace';
+import { litRecord } from './lit-record';
 import { tellDayClock } from './tell-day-clock';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
-import type { LitPace, LitPicture, ShadowLoopParams } from './useShadowCastingLoop.type';
+import type { LitPace, LitPicture, LitRecord, ShadowLoopParams } from './useShadowCastingLoop.type';
 
 const mayDraw = (pace: LitPace, time: number): boolean => {
   if (liveSettingsNow()?.vanillaSafe === true) return false;
@@ -24,7 +25,7 @@ const mayDraw = (pace: LitPace, time: number): boolean => {
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
   const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, roomWaterRef } = params;
   const litRef = useRef<LitPicture | null>(null);
-  const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals' | 'recordAllKeepingOvals'>('off');
+  const armedRef = useRef<LitRecord>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
@@ -64,8 +65,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const where = drawLitPicture({ lit, project, picture, roomWater: roomWaterRef.current, step: pace.step, time });
       tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
-      const drawn = lightSwitches.figureShadows ? 'recordAllWithoutOvals' : 'recordAllKeepingOvals';
-      arm(where === 'none' ? 'recordAll' : drawn);
+      arm(where === 'none' ? 'recordAll' : litRecord());
       if (where !== 'none') keepPace(pace, time);
     },
   });

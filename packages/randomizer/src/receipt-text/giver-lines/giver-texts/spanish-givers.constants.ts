@@ -20,6 +20,12 @@ const SPANISH_GIVERS: GiverTexts = {
     yes: 'Pagar {price} Rupias',
     no: 'Mejor no',
   },
+  zoraFree: {
+    ask: ['¡Uaj ja ja! Hoy no pido nada por esto: {item}.', 'Esto es gratis: {item}.'],
+    prompt: ['¿Qué haces?'],
+    yes: 'Aceptarlo',
+    no: 'Mejor no',
+  },
   zoraSells: [
     ['¡Uaj ja ja! Aquí tienes: {item}. Y te llevas un regalo.', 'Aquí tienes: {item}.'],
     ['Puedes usar los caminos mágicos del agua. Unen lagos y ríos.'],
@@ -40,6 +46,12 @@ const SPANISH_GIVERS: GiverTexts = {
   mazeRace: [['¡Lo lograste! ¡Felicidades! Este es tu premio: {item}.', '¡Felicidades! Es tuyo: {item}.']],
   merchantOffers: {
     ask: ['¡Acércate! Lo vendo por solo {price} Rupias: {item}.', 'Por {price} Rupias: {item}.'],
+    prompt: ['¿Te interesa?'],
+    yes: 'Me lo llevo',
+    no: 'No lo necesito',
+  },
+  merchantFree: {
+    ask: ['¡Acércate! Esto no te cuesta nada: {item}.', 'Esto es gratis: {item}.'],
     prompt: ['¿Te interesa?'],
     yes: 'Me lo llevo',
     no: 'No lo necesito',

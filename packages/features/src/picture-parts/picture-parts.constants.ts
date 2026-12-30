@@ -1,8 +1,11 @@
 /* @layer shared-features @kind constants */
 const PART_GROUPS = {
+  sunShadows: 'light',
   figureShadows: 'light',
+  feetLine: 'light',
   litWindows: 'light',
   litDoorways: 'light',
+  roomLight: 'light',
   roomWindows: 'light',
   roomCorners: 'light',
   addedLamps: 'light',

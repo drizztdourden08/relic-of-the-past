@@ -8,7 +8,7 @@
 #include "light_scene_plain.h"
 #include "sprite_replace_table.h"
 
-uint8 g_light_scene_flags;
+uint16 g_light_scene_flags;
 
 enum {
   kHeader_Mask,
@@ -96,7 +96,7 @@ void LightScene_KeepPlace(const Ppu *ppu) {
 // |flags| is a set of kLightScene_*; 0 ends the record and gives its memory back.
 EMSCRIPTEN_KEEPALIVE
 void WasmLightSceneArm(int flags) {
-  g_light_scene_flags = (uint8)flags;
+  g_light_scene_flags = (uint16)flags;
   ReplaceWatch_SetLight((flags & kLightScene_Record) != 0);
   if (!(flags & kLightScene_Record)) LightMask_Free();
   if ((flags & (kLightScene_Record | kLightScene_Entries)) != (kLightScene_Record | kLightScene_Entries)) LightEntries_Free();

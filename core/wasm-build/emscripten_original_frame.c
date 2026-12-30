@@ -37,7 +37,8 @@ int WasmRenderOriginalFrame(void) {
   size_t pitch = (size_t)(g_snes_width * render_scale) * kBytesPerPixel;
   if (!EnsureOriginalFrameBuffer(pitch * (size_t)(g_snes_height * render_scale))) return 0;
 
-  uint8 light = g_light_scene_flags, weather = HdWeather_Swap(0);
+  uint16 light = g_light_scene_flags;
+  uint8 weather = HdWeather_Swap(0);
   g_light_scene_flags = 0;
   ZeldaDrawPpuFrame(g_original_frame_buf, pitch, g_ppu_render_flags);
   g_light_scene_flags = light;

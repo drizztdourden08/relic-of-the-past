@@ -24,7 +24,7 @@ const lightAt = (scene: LightScene, cast: StandingCast, light: PlacedLight): num
   const x = light.x - cast.x, y = light.y - cast.foot;
   const away = Math.max(1, Math.hypot(x, y)), near = Math.max(1, away - NEAR_SIDE_PX);
   const share = near / reachToward(light, x, y, away), left = 1 - share * share;
-  return left > 0 && isOpen(scene, cast, light) ? left * left : 0;
+  return left > 0 && (light.carrier === cast.number || isOpen(scene, cast, light)) ? left * left : 0;
 };
 
 export { lightAt };

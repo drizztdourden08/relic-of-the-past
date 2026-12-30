@@ -1,4 +1,7 @@
 /* @layer renderer-app @kind constants */
-const PARTS_PREFIX = 'pictureParts.';
+import type { PicturePart } from '@rotp/features';
 
-export { PARTS_PREFIX };
+const PARTS_PREFIX = 'pictureParts.';
+const ROOM_PARTS: ReadonlySet<PicturePart> = new Set(['roomWindows', 'roomCorners', 'addedLamps']);
+
+export { PARTS_PREFIX, ROOM_PARTS };

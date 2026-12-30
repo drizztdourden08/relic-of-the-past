@@ -10,6 +10,9 @@ interface LightSwitches {
   airLight: boolean;
   cloudShades: boolean;
   roomCorners: boolean;
+  sunShadows: boolean;
+  feetLine: boolean;
+  roomLight: boolean;
 }
 
 export type { LightSwitches };

@@ -25,8 +25,10 @@ enum {
   kLightScene_Entries = 16,
   // Draws Link walking where he swims; the host hides what is under water.
   kLightScene_Wading = 32,
+  // The shadows painted into the ground's own pictures stay, for a light without shadows of the land.
+  kLightScene_KeepPainted = 64,
   // With HideOvals: the painted shadows go, the ovals stay, for a host that casts no shadows of characters.
-  kLightScene_KeepOvals = 64,
+  kLightScene_KeepOvals = 256,
 };
 
 enum {
@@ -54,7 +56,7 @@ typedef struct LightCast {
   int16 under;
 } LightCast;
 
-extern uint8 g_light_scene_flags;
+extern uint16 g_light_scene_flags;
 // The owner of each pixel of the sprite line being evaluated, or NULL while nothing is recorded.
 extern uint8 *g_light_owner_line;
 

@@ -12413,6 +12413,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.lightHour': Record<never, never>;
     'search-words:setting.hdWater': Record<never, never>;
     'search-words:setting.picturePreset': Record<never, never>;
+    'search-words:setting.pictureParts.sunShadows': Record<never, never>;
+    'search-words:setting.pictureParts.feetLine': Record<never, never>;
+    'search-words:setting.pictureParts.roomLight': Record<never, never>;
     'search-words:setting.pictureParts.figureShadows': Record<never, never>;
     'search-words:setting.pictureParts.litWindows': Record<never, never>;
     'search-words:setting.pictureParts.litDoorways': Record<never, never>;
@@ -13135,12 +13138,18 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:preset.original': Record<never, never>;
     'settings-improvements:preset.calm': Record<never, never>;
     'settings-improvements:preset.everything': Record<never, never>;
+    'settings-improvements:sun-shadows.label': Record<never, never>;
+    'settings-improvements:sun-shadows.description': Record<never, never>;
     'settings-improvements:figure-shadows.label': Record<never, never>;
     'settings-improvements:figure-shadows.description': Record<never, never>;
+    'settings-improvements:feet-line.label': Record<never, never>;
+    'settings-improvements:feet-line.description': Record<never, never>;
     'settings-improvements:lit-windows.label': Record<never, never>;
     'settings-improvements:lit-windows.description': Record<never, never>;
     'settings-improvements:lit-doorways.label': Record<never, never>;
     'settings-improvements:lit-doorways.description': Record<never, never>;
+    'settings-improvements:room-light.label': Record<never, never>;
+    'settings-improvements:room-light.description': Record<never, never>;
     'settings-improvements:room-windows.label': Record<never, never>;
     'settings-improvements:room-windows.description': Record<never, never>;
     'settings-improvements:room-corners.label': Record<never, never>;
