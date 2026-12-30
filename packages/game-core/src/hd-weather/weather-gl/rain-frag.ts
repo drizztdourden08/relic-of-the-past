@@ -25,7 +25,12 @@ float streaks(vec2 at, Fall fall) {
   return body * smoothstep(wide + fine * 0.5, wide - fine * 0.5, across) * (fall.thin / wide);
 }
 
-float splash(vec2 world) {
+float bareAt(vec3 art) {
+  float top = max(art.r, max(art.g, art.b));
+  return smoothstep(0.02, -0.06, (art.g - max(art.r, art.b)) / max(top, 0.05));
+}
+
+float splash(vec2 world, float bare) {
   const float CELL = 15.0;
   vec2 cell = floor(world / CELL);
   float beat = u_time / 0.4 + hash(cell + 3.0) * 7.0;
@@ -35,13 +40,16 @@ float splash(vec2 world) {
   vec2 off = world - cell * CELL - spot;
   if (layerAt(world - off - u_world) == 6u) return 0.0;
   float fine = 1.0 / u_zoom;
-  float ring = abs(length(off * vec2(1.0, 1.9)) - mix(0.5, 3.9, age));
-  float shown = smoothstep(0.5 + fine, 0.12, ring) * (1.0 - age) * (1.0 - age) * 0.8;
-  float hop = 5.4 * age * (1.0 - age) * 4.0;
-  vec2 one = off - vec2(1.0 + 2.6 * age, -hop * 0.6);
-  vec2 two = off - vec2(-0.8 - 2.2 * age, -hop * 0.45);
-  float drops = max(smoothstep(0.62, 0.22, length(one)), smoothstep(0.56, 0.2, length(two)));
-  return max(shown, drops * (1.0 - age));
+  float ring = abs(length(off * vec2(1.0, 1.9)) - mix(0.4, 3.6, age));
+  float shown = smoothstep(0.42 + fine, 0.1, ring) * (1.0 - age) * (1.0 - age) * mix(0.16, 0.8, bare);
+  float turned = (hash(cell + turn * 3.1) - 0.5) * 1.7;
+  float hop = min(1.0, age * 2.2);
+  vec2 tip = vec2(turned * 2.4, -3.4 + abs(turned) * 1.3) * hop;
+  float along = clamp(dot(off, tip) / max(dot(tip, tip), 0.01), 0.25, 1.0);
+  float jet = smoothstep(0.34 + fine, 0.08, length(off - tip * along)) * (1.0 - hop) * 1.5;
+  vec2 bead = vec2(-turned * 1.5, -2.2) * hop + vec2(0.0, 2.6 * hop * hop);
+  float drop = smoothstep(0.36 + fine, 0.1, length(off - bead)) * (1.0 - hop);
+  return max(shown, max(jet, drop));
 }
 
 void main() {
@@ -56,11 +64,11 @@ void main() {
   if (seen <= 0.0) return;
   vec2 world = v_at + u_world;
   float gust = 0.72 + 0.5 * noise((world - u_drift * 6.0) / vec2(120.0, 90.0));
-  float rain = 0.26 * streaks(world, Fall(vec2(8.0, 47.0), 290.0, 13.0, 0.3, 0.8, 11.0));
-  rain += 0.42 * streaks(world * 1.08, Fall(vec2(17.0, 83.0), 410.0, 24.0, 0.42, 0.72, 29.0));
+  float rain = 0.26 * streaks(world, Fall(vec2(8.0, 47.0), 290.0, 13.0, 0.3, 0.95, 11.0));
+  rain += 0.42 * streaks(world * 1.08, Fall(vec2(17.0, 83.0), 410.0, 24.0, 0.42, 0.86, 29.0));
   rain += 0.36 * streaks(world * 1.25, Fall(vec2(37.0, 170.0), 610.0, 46.0, 0.7, 0.62, 53.0));
   rain *= gust;
-  float drops = layer == 6u ? 0.0 : splash(world) * (layer == 2u ? 0.38 : 0.62);
+  float drops = layer == 6u ? 0.0 : splash(world, bareAt(texture(u_picture, v_at / u_frame).rgb)) * (layer == 2u ? 0.38 : 0.62);
   vec3 light = litAt(v_at);
   vec3 color = DROP_COLOR * (0.05 + light * 1.15);
   float veil = min(1.0, (rain + drops) * seen);

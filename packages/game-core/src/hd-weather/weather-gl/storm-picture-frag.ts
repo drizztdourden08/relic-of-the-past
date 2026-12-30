@@ -5,6 +5,7 @@ const STORM_PICTURE_FRAG = `${weatherHead(false)}
 uniform float u_shine;
 uniform float u_share;
 const float FIGURE_LIFT = 0.17;
+const vec3 STORM_GREY = vec3(0.92, 1.0, 1.12);
 
 vec3 artAt(vec2 frame) {
   vec2 texels = vec2(textureSize(u_picture, 0));
@@ -31,6 +32,8 @@ void main() {
   vec3 light = litAt(v_at);
   if (layer == 6u) light += FIGURE_LIFT * u_shine * (vec3(1.0) - min(light, vec3(1.0)));
   vec3 color = paint * light;
+  float dim = u_shine * (1.0 - smoothstep(0.3, 0.9, max(light.r, max(light.g, light.b))));
+  color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim);
   if (layer == 1u && u_shine > 0.0) {
     float wet = wetness(art, world) * u_shine;
     float ripple = noise(world / vec2(5.0, 1.7) + vec2(u_time * 0.9, u_time * 1.7));
