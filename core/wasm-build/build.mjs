@@ -24,7 +24,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'area_graphics', 'original_quirks', 'message_items',
+  'area_graphics', 'original_quirks', 'message_items', 'palace_way_out',
   'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
