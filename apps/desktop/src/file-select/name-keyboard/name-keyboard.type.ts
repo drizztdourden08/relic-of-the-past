@@ -3,8 +3,6 @@ type KeyboardSide = 'letters' | 'numbers';
 
 type ShiftState = 'off' | 'once' | 'held';
 
-type NameKeyId = 'shift' | 'numbers' | 'erase' | 'space' | 'left' | 'right' | 'end' | 'back';
-
 interface KeyboardState { side: KeyboardSide; shift: ShiftState; at: string | null; isTyped: boolean }
 
 interface NameKey {
@@ -21,4 +19,4 @@ interface NameKeyboard { keys: readonly NameKey[]; wide: number; tall: number; p
 
 type LetterWords = ReadonlyMap<string, number>;
 
-export type { KeyboardSide, KeyboardState, LetterWords, NameKey, NameKeyId, NameKeyboard, ShiftState };
+export type { KeyboardState, LetterWords, NameKey, NameKeyboard, ShiftState };
