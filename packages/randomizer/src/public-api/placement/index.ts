@@ -7,7 +7,7 @@ export { generateFromSnapshot } from '../../generate';
 export { buildNormalPlacement, normalPlayNeeds, normalPlayOpens, normalPlayOrder, normalWorldOptions } from '../../normal-placement';
 export { buildOptionsSnapshot, normalizeRandomizerOptions } from '../../options-snapshot';
 export {
-  BIG_KEY_DOORS, computePlacementAvailability, DARK_ROOMS_NEED_LIGHT, placementReadingProvider, SMALL_KEY_DOORS,
+  BIG_KEY_DOORS, computePlacementAvailability, DARK_ROOMS_NEED_LIGHT, heldHearts, placementReadingProvider, SMALL_KEY_DOORS,
 } from '../../placement-availability';
 export * from '../../placement-io';
 export type { PondDemandArm } from '../../pond-demands/pond-demands.type';

@@ -753,5 +753,7 @@
   "block.thieves.preview.beatable": "Diebe können besiegt werden. Sie haben {health} Leben.",
   "block.thieves.preview.unbeaten": "Nichts verletzt einen Dieb, wie im Original.",
   "block.thieves.preview.takes": "Jedes Mal fallen {rupees} Rubine, {bombs} Bomben und {arrows} Pfeile heraus.",
-  "block.thieves.preview.original": "Jedes Mal fallen sechs einzelne Rubine, Bomben oder Pfeile heraus, wie im Original."
+  "block.thieves.preview.original": "Jedes Mal fallen sechs einzelne Rubine, Bomben oder Pfeile heraus, wie im Original.",
+  "block.enemy-group.all": "Alle Gegner",
+  "block.drops.all": "Alle Pakete"
 }

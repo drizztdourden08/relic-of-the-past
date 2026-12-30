@@ -9,6 +9,7 @@ const trackerState: TrackerState = {
   checksRetakenListeners: new Set(),
   eventStatusListeners: new Set(),
   currentInventory: new Set(),
+  heartsHeld: 0,
   currentCompletedChecks: new Set(),
   currentEventStatus: new Map(),
   unknownItems: [],

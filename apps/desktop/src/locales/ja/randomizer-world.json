@@ -753,5 +753,7 @@
   "block.thieves.preview.beatable": "ドロボウは倒せます。体力は{health}です。",
   "block.thieves.preview.unbeaten": "オリジナルと同じで、ドロボウは倒せません。",
   "block.thieves.preview.takes": "毎回{rupees}ルピー、バクダン{bombs}個、矢{arrows}本を落とします。",
-  "block.thieves.preview.original": "オリジナルと同じで、毎回ルピー、バクダン、矢のどれかが6個落ちます。"
+  "block.thieves.preview.original": "オリジナルと同じで、毎回ルピー、バクダン、矢のどれかが6個落ちます。",
+  "block.enemy-group.all": "すべての敵",
+  "block.drops.all": "すべてのセット"
 }

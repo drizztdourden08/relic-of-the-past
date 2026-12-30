@@ -753,5 +753,7 @@
   "block.thieves.preview.beatable": "Dieven kunnen verslagen worden. Ze hebben {health} levens.",
   "block.thieves.preview.unbeaten": "Niets deert een dief, zoals in het origineel.",
   "block.thieves.preview.takes": "Elke keer vallen er {rupees} Rupees, {bombs} bommen en {arrows} pijlen uit.",
-  "block.thieves.preview.original": "Elke keer vallen er zes losse Rupees, bommen of pijlen uit, zoals in het origineel."
+  "block.thieves.preview.original": "Elke keer vallen er zes losse Rupees, bommen of pijlen uit, zoals in het origineel.",
+  "block.enemy-group.all": "Alle vijanden",
+  "block.drops.all": "Alle pakketten"
 }
