@@ -11,7 +11,10 @@ const tilesAt = (heap: Uint8Array, header: Int32Array, { tiles, withoutShadows, 
     words: words(tiles, AREA_STRIDE * AREA_STRIDE), vram: words(vram, VRAM_WORDS), cgram: words(cgram, CGRAM_WORDS),
     attributes: heap.subarray(attributes, attributes + ATTRIBUTE_BYTES),
     tileBase: header[HEADER.groundTiles] ?? 0,
-    withoutShadows: withoutShadows ? words(withoutShadows, GROUND_TILE_WORDS) : null,
+    get withoutShadows() {
+      const at = withoutShadows();
+      return at ? words(at, GROUND_TILE_WORDS) : null;
+    },
   };
 };
 
