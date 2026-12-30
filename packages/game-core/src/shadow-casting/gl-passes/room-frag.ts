@@ -89,23 +89,23 @@ vec3 inTheDark(vec3 plain, vec3 lamps) {
 }
 
 void main() {
-  vec3 art = artAt(u_picture, v_at);
+  vec3 game = artAt(u_picture, v_at), art = game;
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec2 area = v_at + u_view;
-  bool isOff = mask.r == 4u || mask.r == 5u || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
+  bool isOff = mask.r == 4u || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
   if (isOff || any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) {
-    vec3 sky = mask.r == 5u ? mix(vec3(1.0), min(vec3(1.0), u_pane * 1.1), u_strength) : vec3(1.0);
-    o_color = vec4(art * sky, 1.0);
+    o_color = vec4(art, 1.0);
     return;
   }
-  bool isSprite = mask.r == 6u && mask.g > 0u;
+  bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u;
   if (u_hasAdded > 0.5 && mask.r != 6u) {
     vec4 added = texelFetch(u_added, ivec2(area), 0);
     art = added.a > 0.9 ? added.rgb : max(vec3(0.0), art - added.rgb * step(0.3, added.a));
   }
   vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
   vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;
-  float open = isSprite ? 0.92 : 1.0 - texelFetch(u_marks, ivec2(area), 0).a;
+  bool isBeyond = !isSprite && (isGap || texelFetch(u_marks, ivec2(area), 0).a > 0.5);
+  float open = isSprite ? 0.92 : isBeyond ? 0.0 : 1.0;
   place = clamp(place, vec2(0.5), u_size - 0.5);
   vec3 color;
   if (u_isDark > 0.5) {
@@ -115,16 +115,17 @@ void main() {
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
     color = litRoom(art, lampsAt(place, more) * open, beams, sheltered * cornered(place));
   }
+  if (isBeyond && u_isDark < 0.5) color = art;
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
   float fire = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g * u_fire;
   if (fire > 0.0) color = max(color, vec3(1.0, 0.62, 0.24) * fire * 1.5 * (0.9 + 0.07 * sin(u_time * 9.0 + area.x) + 0.05 * sin(u_time * 23.0)) + vec3(0.0, 0.25, 0.1) * fire * fire);
-  if (u_hasGlass > 0.5) {
+  if (u_hasGlass > 0.5 && !isBeyond) {
     vec3 halo = (textureLod(u_glass, area / u_size, 1.6).rgb * 0.6 + textureLod(u_glass, area / u_size, 2.8).rgb * 0.5) * u_pane;
-    color += halo * halo * 0.55 * (1.0 - 0.6 * color);
+    color += halo * halo * 0.55 * (1.0 - 0.6 * color) * smoothstep(0.02, 0.12, topOf(art));
   }
   vec4 pane = u_hasGlass > 0.5 && !isSprite ? texelFetch(u_glass, ivec2(area), 0) : vec4(0.0);
   if (pane.a > 0.0) color = mix(color, min(vec3(1.0), pane.rgb / pane.a * u_pane), pane.a);
-  o_color = vec4(mix(art, color, u_strength), 1.0);
+  o_color = vec4(mix(game, color, u_strength), 1.0);
 }
 `;
 

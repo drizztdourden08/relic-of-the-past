@@ -12,6 +12,7 @@ import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-sce
 import { moodNow } from './mood-now';
 import { pickMood } from './pick-mood';
 import { outsideFrame } from './outside-frame';
+import { roomHour } from './room-hour';
 
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
@@ -49,7 +50,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
       if (room) {
         leaveOutside();
-        if (inside.draw(frame, room, state.hour)) return 'room';
+        if (inside.draw(frame, room, roomHour(frame, state.hour))) return 'room';
         renderer.clear();
         return 'none';
       }

@@ -43,8 +43,8 @@ const UNIT_BOX = [0, 0, 1, 1] as const;
 
 const CROSSING_MS = 260;
 const BEAM_REACH = { ahead: 150, behind: 60 };
-const BEAM_SIDE = 130;
-const SUN_FACES = { least: 0.5, more: 0.55, noon: 0.8, south: 0.35 };
+const BEAM_SIDE = 210;
+const SUN_FACES = { from: 0.12, full: 0.62, widest: 1.4, steepest: 1.1 };
 
 export {
   BEAM_REACH, BEAM_SIDE, CASTS_PER_BODY, CAST_DROP, CAST_LIMIT, CAST_SCALE, CHANNELS, CROSSING_MS, DEGREES, DUST_COUNT, FAINTEST_CAST,

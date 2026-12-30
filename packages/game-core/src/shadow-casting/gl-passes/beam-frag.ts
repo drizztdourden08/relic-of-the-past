@@ -20,7 +20,7 @@ uniform float u_hasGlass;
 uniform vec3 u_sunlight;
 uniform vec3 u_skylight;
 const float SILL = 26.0;
-const float SKY_REACH = 118.0;
+const float SKY_REACH = 150.0;
 const float FARTHEST = 150.0;
 ${STANDS_AT}
 ${LAMP_SHARE}

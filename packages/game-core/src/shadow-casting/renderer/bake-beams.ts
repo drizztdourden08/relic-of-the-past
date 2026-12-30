@@ -7,8 +7,14 @@ import type { LightColor, RoomDay, SceneSlot } from './renderer.type';
 
 const times = (color: LightColor, share: number, tint: LightColor = [1, 1, 1]): number[] => color.map((part, at) => part * share * (tint[at] ?? 1));
 
-const sunShare = ([across, down]: SceneWindow['faces'], { lean }: RoomDay): number =>
-  SUN_FACES.least + SUN_FACES.more * Math.max(0, across * lean + down * SUN_FACES.noon);
+const sunAt = ([across, down]: SceneWindow['faces'], { way, rise }: RoomDay): { share: number; lean: number; steep: number } => {
+  const into = way[0] * across + way[1] * down, along = across === 0 ? way[0] : way[1];
+  const part = Math.min(1, Math.max(0, (into - SUN_FACES.from) / (SUN_FACES.full - SUN_FACES.from))), deep = Math.max(into, SUN_FACES.from);
+  return {
+    share: part * part * (3 - 2 * part), lean: Math.max(-SUN_FACES.widest, Math.min(SUN_FACES.widest, along / deep)),
+    steep: Math.min(SUN_FACES.steepest, rise / deep),
+  };
+};
 
 const boxOf = ({ x, y, faces: [across, down], foot, halfWidth }: SceneWindow, size: number) => {
   const wide = halfWidth + BEAM_SIDE;
@@ -33,12 +39,12 @@ const bakeBeams = ({ gl, passes }: Renderer, { scene, textures, layers, baked }:
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
   for (const window of scene.windows) {
-    const { x, y, faces, foot, hasGlass, gain, color, share } = window;
+    const { x, y, faces, foot, hasGlass, gain, color, share } = window, sun = sunAt(faces, day);
     passes.beam.run({
       target, box: [0, 0, width, height], scissor: boxOf(window, width),
       textures: { u_surface: textures.surface, u_plan: textures.plan, u_glass: textures.glass },
-      vectors: { u_size: [width, height], u_face: faces, u_middle: [x, y], u_sunlight: times(day.sun, share * gain * sunShare(faces, day)), u_skylight: times(day.sky, share, color) },
-      floats: { u_foot: foot, u_lean: faces[0] === 0 ? day.lean : SUN_FACES.south, u_steep: day.steep, u_soft: day.soft, u_hasGlass: hasGlass ? 1 : 0 },
+      vectors: { u_size: [width, height], u_face: faces, u_middle: [x, y], u_sunlight: times(day.sun, share * gain * sun.share), u_skylight: times(day.sky, share, color) },
+      floats: { u_foot: foot, u_lean: sun.lean, u_steep: sun.steep, u_soft: day.soft, u_hasGlass: hasGlass && sun.share > 0 ? 1 : 0 },
     });
   }
   gl.disable(gl.BLEND);

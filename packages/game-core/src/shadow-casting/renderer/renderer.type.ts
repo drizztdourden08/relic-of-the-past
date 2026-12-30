@@ -33,8 +33,8 @@ interface LitPlace {
 type LightColor = readonly [red: number, green: number, blue: number];
 
 interface RoomDay {
-  lean: number;
-  steep: number;
+  way: readonly [across: number, down: number];
+  rise: number;
   soft: number;
   sun: LightColor;
   sky: LightColor;

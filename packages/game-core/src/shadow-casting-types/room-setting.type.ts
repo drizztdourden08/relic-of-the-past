@@ -9,17 +9,25 @@ interface RoomBase {
   lampsByDay: number;
   lamps: number;
   windows: number;
-  isLayerLight?: boolean;
 }
 
-interface AddedLamp {
+interface LaidTiles {
+  left: number;
+  top: number;
+  words: number[][];
+}
+
+interface RoomFix {
+  isLayerLight?: boolean;
+  surround?: number[];
+  laid?: LaidTiles[];
+}
+
+interface AddedLamp extends LaidTiles {
   room: string;
   kind: string;
   x: number;
   y: number;
-  left: number;
-  top: number;
-  words: number[][];
 }
 
 interface RoomSky {
@@ -34,10 +42,7 @@ interface RoomDaylight {
   sun: RoomSky;
   rain: RoomSky;
   moon: RoomSky & { inRain: number };
-  lean: number;
-  moonLean: number;
-  steep: number;
-  steepLow: number;
+  rise: number;
 }
 
 interface RoomSettings {
@@ -45,7 +50,7 @@ interface RoomSettings {
   showsAdded: boolean;
   added: AddedLamp[];
   places: Record<string, RoomBase>;
-  rooms: Record<string, Partial<RoomBase>>;
+  rooms: Record<string, Partial<RoomBase> & RoomFix>;
 }
 
-export type { AddedLamp, RoomBase, RoomDaylight, RoomSettings, RoomSky };
+export type { AddedLamp, LaidTiles, RoomBase, RoomDaylight, RoomFix, RoomSettings, RoomSky };

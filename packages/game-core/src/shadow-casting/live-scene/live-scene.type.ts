@@ -4,7 +4,6 @@ import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer } from '../renderer';
-import type { RoomDay } from '../renderer/renderer.type';
 import type { RoomStep } from '../room-scene';
 
 interface LiveView {
@@ -98,8 +97,6 @@ interface OutsideParts {
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
-type DayColors = Pick<RoomDay, 'sun' | 'sky' | 'pane' | 'soft'>;
-
 export type {
-  ComingPlace, DayColors, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
+  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, RoomParts, RoomState, ShadowRenderer, Story,
 };
