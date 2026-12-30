@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
-import { DUNGEON_MODULE, PAUSE_MODULE } from './live-scene.constants';
+import { DUNGEON_MODULE, PAUSE_MODULE, ROOM_MODULES } from './live-scene.constants';
 import type { RoomState } from './live-scene.type';
 import { sameRoom } from './same-room';
 
@@ -16,7 +16,7 @@ const tilesReady = (state: RoomState, core: CoreLightFrame, room: CoreRoom): boo
     if (state.before ?? state.seen) settle(state, room.tiles().cgram);
     return true;
   }
-  if (state.words || core.mainModule !== DUNGEON_MODULE) return false;
+  if (state.words || !ROOM_MODULES.has(core.mainModule)) return false;
   const { words } = room.tiles(), isSteady = state.seen !== null && sameRoom(state.seen, words);
   state.seen = words.slice();
   return isSteady && !(state.before?.words && sameRoom(state.before.words, words));

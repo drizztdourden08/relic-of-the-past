@@ -3,7 +3,7 @@ import type { RoomBase } from '../../shadow-casting-types';
 import type { LightColor, RoomDay } from '../renderer/renderer.type';
 import type { RoomState } from './live-scene.type';
 
-const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b, 0x0f, 0x10]);
+const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b, 0x0f, 0x10, 0x11]);
 const SCROLL_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b]);
 const LONGEST_COVER_MS = 2500;
 const HURRY_MS = 45;
@@ -25,6 +25,7 @@ const STORY_HOUR = 12;
 const RAIN_LIFT = 0.75;
 const NO_AREA = -1;
 const DUNGEON_MODULE = 0x07;
+const ROOM_MODULES: ReadonlySet<number> = new Set([DUNGEON_MODULE, 0x11]);
 const ROOM_GRID = 16;
 const PLAYED_MODULES: ReadonlySet<number> = new Set([0x07, 0x09, 0x0b]);
 const EMPTY_ROOM: RoomState = {
@@ -52,5 +53,5 @@ export {
   AREA_GRID, AREA_PX, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FULL_MOON,
   FULL_SUN, HOUR_STEPS, HURRY_MS, KEPT_PLACES, LIT_MODULES, LIT_STEPS, LOADING_STEPS, LONGEST_COVER_MS, LONGEST_STEP_MS,
   LOOK_EVERY_FRAMES, MOST_CARRIED, NO_AREA, NO_DAY, NO_ROOM_BASE, NO_SUN, OVERCAST_STEPS, PANE_TINT, PAUSE_MODULE, PLAYED_MODULES, RAIN_LIFT,
-  REBUILD_MS, ROOM_GRID, SCROLL_MODULES, SKY_TINT, STORY_HOUR, WET_MOON, WET_NIGHT_HOUR, WHITE_LIGHT,
+  REBUILD_MS, ROOM_GRID, ROOM_MODULES, SCROLL_MODULES, SKY_TINT, STORY_HOUR, WET_MOON, WET_NIGHT_HOUR, WHITE_LIGHT,
 };
