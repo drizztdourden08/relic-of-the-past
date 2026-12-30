@@ -4,6 +4,7 @@
 #include "seed_goal.h"
 #include "start_items.h"
 #include "map_memory.h"
+#include "minigames/archery_count.h"
 #include "one_hit.h"
 #include "run_clock.h"
 #include "shared_progress.h"
@@ -102,6 +103,8 @@ void GameHook_ModuleFrameEnd(void) {
   GameHook_ForeignIconFrameEnd();
   // A trap that waits, runs or is held up (traps/seed_traps.c).
   SeedTraps_FrameEnd();
+  // The archery host remembers what Link owns now, in a randomizer session (minigames/archery_count.c).
+  ArcheryCount_FrameEnd();
   // And for the quiver's picture under the retro bow (kFeatures3_RetroBow).
   GameHook_QuiverIconFrameEnd();
   // The glint over the held-up item (kFeatures3_ItemSheen), after every other repaint of

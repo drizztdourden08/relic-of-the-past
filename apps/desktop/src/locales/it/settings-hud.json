@@ -173,6 +173,8 @@
   "lang-map-labels.description": "Etichette della mappa del dungeon e dei piani nella lingua. Se disattivato, mostra la grafica US.",
   "lang-ending-credits.label": "Finale e titoli di coda",
   "lang-ending-credits.description": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US.",
+  "hud-large.label": "Grande e chiaro",
+  "hud-large.description": "Testo più grande e marcato su sfondo scuro. Per uno schermo piccolo o un video.",
   "hud-layout.label": "Layout",
   "hud-layout.description": "Il layout dell'HUD moderno mostrato dal gioco. Viene salvato con il profilo di controllo attivo.",
   "section.hud-maps.title": "Mappe",

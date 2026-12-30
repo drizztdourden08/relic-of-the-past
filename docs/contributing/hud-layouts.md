@@ -586,7 +586,10 @@ does not draw it. Do not migrate stored files for this.
 The published plan proposed three **per-family** presets (`switch-pro-2`,
 `snes-classic`, `minimal`), a `HudLayout.forGamepadTypes` field, and a pad being
 plugged in picking its own preset. The shipped presets are `default`, `relic`, `modern`,
-`modern-stream` and `compact`, all family-agnostic, and `HudLayout` has no `forGamepadTypes`. That
+`modern-stream` and `compact`, all family-agnostic, and `HudLayout` has no `forGamepadTypes`.
+`modern-stream` is the large version of `modern`: the lists show one entry, Modern, and the switch
+Large and clear beside it picks the file (`packages/hud/src/layouts/large-layouts`). The choice is the
+layout id itself, so there is no setting to store. A change to `modern.json` goes into both files. That
 was a decision, not an oversight:
 
 - **Glyph packs already follow the device family.** With `glyphPack: 'auto'`, the pad

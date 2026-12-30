@@ -446,7 +446,7 @@
   "glyph-pack.name.generic": "Générique",
   "glyph-pack.name.arrows": "Flèches",
   "layout.name.compact": "Compact",
-  "layout.name.modern-stream": "Modern pour le stream",
+  "layout.name.modern-large": "Modern, grand et lisible",
   "preset-bar.meta.built-in": "intégré",
   "preset-bar.meta.custom": "personnalisé",
   "editor-toolbar.text.into": "dans {target}",

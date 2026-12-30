@@ -173,6 +173,8 @@
   "lang-map-labels.description": "Libellés des cartes de donjon et des étages dans la langue. Désactivé, les graphismes US s'affichent.",
   "lang-ending-credits.label": "Fin et générique",
   "lang-ending-credits.description": "Légendes de fin et générique dans la langue. Désactivé, les graphismes US s'affichent.",
+  "hud-large.label": "Grand et lisible",
+  "hud-large.description": "Un texte plus grand et plus gras sur fond sombre. Pour un petit écran ou une vidéo.",
   "hud-layout.label": "Disposition",
   "hud-layout.description": "La disposition du HUD moderne affichée en jeu. Elle est enregistrée avec le profil de commandes actif.",
   "section.hud-maps.title": "Cartes",

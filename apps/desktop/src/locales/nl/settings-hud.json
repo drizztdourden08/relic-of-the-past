@@ -173,6 +173,8 @@
   "lang-map-labels.description": "Labels van de dungeonkaart en de verdiepingen in de taal. Uit toont de US-graphics.",
   "lang-ending-credits.label": "Einde en aftiteling",
   "lang-ending-credits.description": "Onderschriften van het einde en de aftiteling in de taal. Uit toont de US-graphics.",
+  "hud-large.label": "Groot en duidelijk",
+  "hud-large.description": "Grotere, vettere tekst op een donkere achtergrond. Voor een klein scherm of een video.",
   "hud-layout.label": "Indeling",
   "hud-layout.description": "De indeling van de moderne HUD in het spel. Die wordt bij het actieve besturingsprofiel bewaard.",
   "section.hud-maps.title": "Kaarten",

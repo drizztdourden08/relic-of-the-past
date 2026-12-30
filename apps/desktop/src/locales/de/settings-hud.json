@@ -173,6 +173,8 @@
   "lang-map-labels.description": "Beschriftungen der Dungeonkarte und der Etagen in der Sprache. Aus zeigt die US-Grafiken.",
   "lang-ending-credits.label": "Abspann und Credits",
   "lang-ending-credits.description": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken.",
+  "hud-large.label": "Groß und klar",
+  "hud-large.description": "Größere, kräftigere Schrift auf dunklem Grund. Für einen kleinen Bildschirm oder ein Video.",
   "hud-layout.label": "Layout",
   "hud-layout.description": "Das Layout des modernen HUDs im Spiel. Es wird mit dem aktiven Steuerungsprofil gespeichert.",
   "section.hud-maps.title": "Karten",

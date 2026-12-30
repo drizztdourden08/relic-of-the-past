@@ -25,7 +25,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   if (!part) return;
   if (plain) uploadPlain(renderer, plain, waterOver);
   uploadLamps(gl, part.slot, movedLamps);
-  bakeLamps(renderer, part.slot);
+  bakeLamps(renderer, part.slot, frame.clock.hour);
   bakeBeams(renderer, part.slot, day);
   bakeSky(renderer, part.slot, ROOM_SKY, 'light');
   drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });

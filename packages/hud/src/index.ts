@@ -28,7 +28,7 @@ export { engineSwitchPatch } from './layouts/convert-engine';
 export {
   BUILT_IN_LAYOUTS, COUNTDOWN_SIZE, DEFAULT_LAYOUT, FLAT_MAGIC_SIZE, HUD_EDGE_INSET, MAX_EXPANDED_NODES,
   PAUSE_LEGEND_HEIGHT, PAUSE_LEGEND_LEFT_RESERVE, VITALS_RESERVE, collectReflowWarnings, defaultLayoutIdFor,
-  editGridTracks, isOverlay, layoutById, loadLayout, streamerWidthOf, tryLoadLayout, unionOf, validateLayout,
+  editGridTracks, isLargeLayout, isOverlay, largeLayoutId, layoutById, loadLayout, plainLayoutId, streamerWidthOf, tryLoadLayout, unionOf, validateLayout,
   validateValue, worstCaseNodeCount,
 } from './layouts';
 export type { Rect, ReflowWarning, Size, TrackEdit } from './layouts';

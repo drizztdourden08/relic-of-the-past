@@ -5,11 +5,14 @@ import type { TouchControlsState } from './touch-controls-store.type';
 const useTouchControlsStore = create<TouchControlsState>()((set) => ({
   editing: false,
   menuOpen: false,
-  covered: false,
+  covers: 0,
   dressed: [],
   setEditing: (editing) => set({ editing }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
-  setCovered: (covered) => set({ covered }),
+  addCover: () => {
+    set(({ covers }) => ({ covers: covers + 1 }));
+    return () => set(({ covers }) => ({ covers: covers - 1 }));
+  },
   setDressed: (dressed) => set({ dressed }),
 }));
 

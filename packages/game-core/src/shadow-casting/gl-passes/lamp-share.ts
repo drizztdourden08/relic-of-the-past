@@ -11,6 +11,13 @@ float open(vec3 from, vec3 to) {
   return lowest;
 }
 
+float openTo(vec3 from, vec3 lamp, float reach) {
+  if (reach > 0.0) return open(from, lamp);
+  float sum = 0.0;
+  for (int at = -2; at <= 2; at += 1) sum += open(from, lamp + vec3(float(at) * 9.0, abs(float(at)) * 2.0, 0.0));
+  return sum * 0.2;
+}
+
 float reachAhead(vec2 fromLamp, vec2 way, float lean) {
   float ahead = 0.5 + 0.5 * dot(fromLamp / max(length(fromLamp), 0.01), way);
   return mix(1.0, 0.26 + 0.74 * smoothstep(0.15, 1.0, ahead), lean);
@@ -31,7 +38,7 @@ float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
   float fall = 1.0 - away * away / (wide * wide);
   float ahead = dot(normal, toLamp / max(away, 0.01));
   float facing = clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
-  return fall * fall * facing * underEaves(from, normal, lamp) * open(from, lamp) * (1.0 - ownWall(from, normal, lamp, reach));
+  return fall * fall * facing * underEaves(from, normal, lamp) * openTo(from, lamp, reach) * (1.0 - ownWall(from, normal, lamp, reach));
 }
 `;
 
