@@ -8,7 +8,7 @@ const OUTDOORS: readonly RegionId[] = [
 
 const CAVES: readonly RegionId[] = [
   'region-134', 'region-135', 'region-136', 'region-137', 'region-138', 'region-139', 'region-140', 'region-141', 'region-142',
-  'region-143', 'region-144', 'region-145', 'region-146', 'region-147', 'region-148', 'region-149', 'region-150', 'region-151',
+  'region-143', 'region-144', 'region-145', 'region-146', 'region-148', 'region-149', 'region-150', 'region-151',
 ];
 
 const PALACES: readonly RegionId[] = [
