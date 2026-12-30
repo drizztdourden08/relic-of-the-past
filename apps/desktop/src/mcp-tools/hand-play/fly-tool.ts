@@ -1,12 +1,13 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
-import { devTeleport, readBirdMap, readGameState } from '@rotp/game-core';
+import { readBirdMap, readGameState } from '@rotp/game-core';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { fly } from './fly/fly';
 import { LANDINGS, WORLD_OPTIONS, WRONG_LANDING } from './fly/fly.constants';
 import type { FlyRun } from './fly/fly.type';
+import { landingWorld } from './fly/landing-world';
 import { openReport } from './open-report';
 import { screenPlace } from './screen-place';
 import { withPad } from './with-pad';
@@ -32,8 +33,7 @@ const flyTool = defineMcpTool({
     const landing = toolArg.number(args.landing);
     if (landing === undefined || landing < 1 || landing > LANDINGS) return { ok: false, error: WRONG_LANDING };
     const from = screenPlace(readGameState(core));
-    const here = devTeleport.playState(core).darkWorld ? 'dark' : 'light';
-    const world = WORLD_OPTIONS.find(({ value }) => value === toolArg.text(args.world))?.value ?? here;
+    const world = landingWorld(core, args.world);
     const run: FlyRun = { core, pad, landing, world, frames: 0 };
     const stop = await fly(run);
     const to = screenPlace(readGameState(core));
