@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { FrameMask } from '../../shadow-casting/renderer';
-import type { LandEnd } from '../../land-end';
+import type { LandEnd, ShoreBox } from '../../land-end';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { GrovePasses } from '../grove';
 import type { Foot } from '../mist';
@@ -14,6 +14,7 @@ interface AirFrame {
   size: { width: number; height: number };
   drawnBox: readonly [left: number, top: number, right: number, bottom: number];
   goesOn: boolean;
+  shores?: readonly ShoreBox[];
 }
 
 interface WeatherFrame extends Omit<AirFrame, 'size'> {
