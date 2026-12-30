@@ -200,6 +200,7 @@ const DEFAULT_SETTINGS: GameSettings = {
 
   developerToolsEnabled: false,
   experimentalFeaturesEnabled: false,
+  inRace: false,
   devNavigationData: true,
   allowDebugLogging: false,
   trackerEnabled: true,

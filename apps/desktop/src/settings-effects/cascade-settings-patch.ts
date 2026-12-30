@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { experimentalFeaturesEnabled, hostDrawnHud, tallHud } from '@rotp/features';
+import { experimentalFeaturesEnabled, hostDrawnHud, hudStylesOpen, tallHud } from '@rotp/features';
 import { withAspectCascade } from '@app/settings-controls/display/with-aspect-cascade';
 import type { AppSettings } from '@app/settings.type';
 
@@ -17,14 +17,18 @@ const withChosenStyle = (patch: Partial<AppSettings>, settings: AppSettings): Pa
 
 const withTallHud = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => ({ ...patch, ...tallHud({ ...settings, ...patch }) });
 
+const withoutHudStyles = ({ hudStyle, hudStyleWaits }: AppSettings): Partial<AppSettings> => ({
+  ...(hudStyle === 'modern' ? { hudStyle: 'vanilla' } : {}),
+  ...(hudStyleWaits ? { hudStyleWaits: false } : {}),
+});
+
 const withoutExperiments = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => {
   const next = { ...settings, ...patch };
   if (experimentalFeaturesEnabled(next)) return patch;
   return {
     ...patch,
     ...(next.experimentalFeaturesEnabled ? { experimentalFeaturesEnabled: false } : {}),
-    ...(next.hudStyle === 'modern' ? { hudStyle: 'vanilla' } : {}),
-    ...(next.hudStyleWaits ? { hudStyleWaits: false } : {}),
+    ...(hudStylesOpen(next) ? {} : withoutHudStyles(next)),
     ...(next.extraDungeon ? { extraDungeon: false } : {}),
   };
 };

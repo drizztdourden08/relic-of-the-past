@@ -180,6 +180,7 @@ const SETTING_RACE_GROUPS = {
 
   developerToolsEnabled: 'off',
   experimentalFeaturesEnabled: 'off',
+  inRace: 'off',
   devNavigationData: 'off',
   allowDebugLogging: 'off',
   vanillaSafe: 'off',
