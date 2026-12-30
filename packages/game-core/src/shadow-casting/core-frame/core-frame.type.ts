@@ -53,4 +53,17 @@ interface CoreLightFrame {
   hasLinkLight: boolean;
 }
 
-export type { CoreCast, CoreLightFrame, CoreRoom, HeaderReader };
+interface CastCover {
+  layers: number;
+  floor: number;
+  hasCoveredFeet: boolean;
+}
+
+interface CastView {
+  left: number;
+  top: number;
+  isRoom?: boolean;
+  mask: CoreLightFrame['mask'];
+}
+
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader };

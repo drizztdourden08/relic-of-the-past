@@ -5,6 +5,7 @@ import { ListItemList, ListItemRow } from '@drizztdourden08/tessera/composites';
 import { creditText } from '@app/hud/hud-copy/credit-text';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { hudPackIdOfLayout } from '@rotp/packs';
+import { isLargeLayout, plainLayoutId } from '@rotp/hud';
 import type { HudLayout } from '@rotp/hud';
 import type { PresetBarProps } from './PresetBar.type';
 import { useT, useText } from '@drizztdourden08/brock-react';
@@ -26,12 +27,12 @@ const PresetBar = (props: PresetBarProps) => {
     <Box className="hud-editor-presets">
       <Text className="hud-editor__label">{t('hud-editor:preset-bar.text.start-from')}</Text>
       <ListItemList label={t('hud-editor:preset-bar.label.layouts')}>
-        {layouts.map((layout) => (
+        {layouts.filter(({ id }) => !isLargeLayout(id)).map((layout) => (
           <ListItemRow
             key={layout.id}
             name={layoutLabel(layout, t)}
             meta={metaOf(layout)}
-            selected={layout.id === draft.id}
+            selected={layout.id === plainLayoutId(draft.id)}
             onClick={busy ? undefined : () => onOpen(layout)}
             actionVisibility="always"
             action={layout.builtIn ? undefined : (

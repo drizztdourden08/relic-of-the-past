@@ -5372,7 +5372,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:glyph-pack.name.generic': Record<never, never>;
     'hud-editor:glyph-pack.name.arrows': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
-    'hud-editor:layout.name.modern-stream': Record<never, never>;
+    'hud-editor:layout.name.modern-large': Record<never, never>;
     'hud-editor:preset-bar.meta.built-in': Record<never, never>;
     'hud-editor:preset-bar.meta.custom': Record<never, never>;
     'hud-editor:editor-toolbar.text.into': { target: string | number };
@@ -12967,6 +12967,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:lang-map-labels.description': Record<never, never>;
     'settings-hud:lang-ending-credits.label': Record<never, never>;
     'settings-hud:lang-ending-credits.description': Record<never, never>;
+    'settings-hud:hud-large.label': Record<never, never>;
+    'settings-hud:hud-large.description': Record<never, never>;
     'settings-hud:hud-layout.label': Record<never, never>;
     'settings-hud:hud-layout.description': Record<never, never>;
     'settings-hud:section.hud-maps.title': Record<never, never>;

@@ -1,0 +1,6 @@
+/* @layer renderer-components @kind style */
+
+.hud-size-toggle {
+  flex: none;
+  white-space: nowrap;
+}
