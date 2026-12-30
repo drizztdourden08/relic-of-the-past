@@ -7192,6 +7192,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:color.contrast': Record<never, never>;
     'light-studio:color.exposure': Record<never, never>;
     'light-studio:color.vignette': Record<never, never>;
+    'light-studio:color.drain': Record<never, never>;
     'light-studio:air.clouds': Record<never, never>;
     'light-studio:air.shafts': Record<never, never>;
     'light-studio:air.dust': Record<never, never>;
