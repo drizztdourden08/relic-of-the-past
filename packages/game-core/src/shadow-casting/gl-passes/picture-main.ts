@@ -96,10 +96,12 @@ void main() {
   vec2 low = isGone ? vec2(0.0) : max(vec2(0.0), u_drawn.xy + u_view), high = isGone ? u_size : min(u_size, u_drawn.zw + u_view);
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
   vec2 past = max(vec2(0.0), max(low - area, area - high));
-  bool isBeyond = max(past.x, past.y) > 0.0 && mask.r != 6u;
-  float solid = u_gap > 0.0 ? (isBeyond && mask.r != 4u ? gapShare(area, past) : 0.0) : 1.0;
+  bool isOutside = max(past.x, past.y) > 0.0 && mask.r != 6u;
+  bool isOthers = isOutside && !isGone && mask.r != 5u && all(greaterThanEqual(frame, u_drawn.xy)) && all(lessThan(frame, u_drawn.zw));
+  bool isBeyond = isOutside && !isOthers;
+  float solid = u_gap > 0.0 ? (isBeyond ? gapShare(area, past) : 0.0) : 1.0;
   if (solid <= 0.0) discard;
-  float edge = isBeyond ? max(past.x, past.y) : isGone ? -1e3 : pastEdge(area, low, high);
+  float edge = isBeyond ? max(past.x, past.y) : isGone || isOthers ? -1e3 : pastEdge(area, low, high);
   if (isGone && mask.r != 6u) {
     art = landAt(clamp(area, vec2(0.5), u_size - 0.5));
     mask = uvec2(1u, 0u);
@@ -121,6 +123,7 @@ void main() {
   } else {
     Spot spot;
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
+    else if (isOthers) spot = openSpot(area, frame);
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), v_at);
     if (isBeyond) spot = withoutLamps(spot);
     spot.water = float(spot.water > 0.5) * (1.0 - paint.a);

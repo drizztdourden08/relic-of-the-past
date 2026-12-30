@@ -98,6 +98,10 @@ Spot groundSpot(vec2 area, vec2 frame) {
   return spot;
 }
 
+Spot openSpot(vec2 area, vec2 frame) {
+  return Spot(vec3(0.0, 0.0, 1.0), 1.0, 1.0, 0.0, 0.0, 0.0, vec3(0.0), skyAt(area, frame), 0.0, 0.0, 1.0, vec3(0.0));
+}
+
 Spot castSpot(vec2 area, vec2 frame, int number) {
   Spot spot;
   vec4 stand = u_cast[number];
