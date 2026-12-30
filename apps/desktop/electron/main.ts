@@ -16,12 +16,14 @@ import { sanctuaryBugReport } from './sanctuary/bug-report';
 import { keepMuted } from './lifecycle/keep-muted';
 import { endProcess } from './lifecycle/end-in-time';
 import { onReady } from './lifecycle/on-ready';
+import { restUnseenPainting } from './lifecycle/rest-unseen-painting';
 import { onWindow } from './lifecycle/on-window';
 import { LAUNCHER_UPDATES_ENV } from './main.constants';
 
 app.disableDomainBlockingFor3DAPIs();
 endProcess(app);
 keepMuted(app);
+restUnseenPainting(app);
 
 const updater = createUpdaterMain({ offWhenEnv: LAUNCHER_UPDATES_ENV });
 const modules = mainModules.map((module) => (module.id === updater.id ? updater : module));

@@ -33,7 +33,7 @@ const NEAR_SIDE_PX = 9;
 const CHANNELS = 4;
 const LIVE_LIMIT = 28;
 const HAND_STEPS = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1] as const;
-const HAND_BACK_PX = 1;
+const HAND_BACK_PX = 5;
 const HIGHEST_STEP = 10;
 const STAY_BONUS = 1.35;
 const SHADOW_FADE_MS = 180;
@@ -54,8 +54,8 @@ const NO_PASS: GlPass = { run: () => undefined, dispose: () => undefined };
 const UNIT_BOX = [0, 0, 1, 1] as const;
 
 const CROSSING_MS = 260;
-const BEAM_REACH = { ahead: 150, behind: 60 };
-const BEAM_SIDE = 210;
+const BEAM_REACH = { ahead: 200, behind: 60 };
+const BEAM_SIDE = 280;
 const SUN_FACES = { from: 0.12, full: 0.62, widest: 1.4, steepest: 1.1 };
 
 export {

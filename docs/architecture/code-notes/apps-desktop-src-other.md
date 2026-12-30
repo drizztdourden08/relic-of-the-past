@@ -291,5 +291,6 @@ Every app widget sets `padding: 'none'`. The widget body default adds its own pa
 - Only `ws://` addresses in the home network take this way. This computer, `wss://` and every public address keep the usual sockets and checks.
 - `takesPlain` is the one difference between the platforms. A desktop goes on unencrypted when the host speaks no TLS or gives no answer. A wrong or outdated certificate never goes on, and neither does a lobby that was proven once.
 - The room of Archipelago runs through the lobby's port and certificate (`/archipelia/room/<port>`). The room's own port stays unencrypted for old clients.
+- The lobby of the active profile is the race's, or the membership of a multiworld joined through Archipelia (`lobby-place-now.ts`). Brock's form for that takes `lobbySocketFor` and the sentence of `homeTrouble` through `ArchipeliaGame`.
 - Fingerprints live in memory only. A race profile drops its code when the server says that the lobby is gone (`forget-lobby-code.ts`).
 - `homeTrouble` holds the reason of the last attempt, because a socket can only report a close code.

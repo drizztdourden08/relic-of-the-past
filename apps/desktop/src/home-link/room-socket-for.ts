@@ -3,7 +3,7 @@ import { getPlatform } from '@drizztdourden08/brock-react';
 import { createBrowserSocket } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { CreateSocket } from '@drizztdourden08/brock-randomizer/archipelago';
 import { ROOM_PATH } from './home-link.constants';
-import type { HomePlace, HomeProblem } from './home-link.type';
+import type { HomeProblem, PlaceReader } from './home-link.type';
 import { homeTargetOf } from './home-target-of';
 import { homeTrouble } from './home-trouble';
 import { lateSocket } from './late-socket';
@@ -13,12 +13,13 @@ import { provenLine } from './proven-line';
 
 const mayStayPlain = (problem: HomeProblem | null): boolean => problem !== 'not-host' && problem !== 'expired';
 
-const roomSocketFor = (place: HomePlace | null): CreateSocket => (url) => {
+const roomSocketFor = (readPlace: PlaceReader): CreateSocket => (url) => {
   homeTrouble.set(null);
   const target = homeTargetOf(url);
   const port = getPlatform().homeLink;
   if (target === null || target.isOwnComputer || port === undefined) return createBrowserSocket(url);
   return lateSocket(async (events) => {
+    const place = await readPlace();
     const lobby = place === null ? null : homeTargetOf(place.server);
     const opened = place === null || lobby?.host !== target.host
       ? null

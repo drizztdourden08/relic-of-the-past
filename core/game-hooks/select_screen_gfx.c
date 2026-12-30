@@ -79,13 +79,20 @@ static void LoadPalette(bool ja) {
   palette_main_indoors = indoors;
 }
 
+// Whether VRAM holds the Japanese layout's sheets. A set that draws that layout with its own words
+// (ja_layout_words.h) loads nothing here while it runs the US layout, except once to put the US sheets back.
+static bool g_ja_sheets;
+
 void GameHook_FileSelectScreenGfx(void) {
   SelectLayout_Sync();
-  if (!SelectLayout_JapaneseFont())
+  bool font = SelectLayout_JapaneseFont();
+  if (!font && !JaLayoutWords_On() && !g_ja_sheets)
     return;
   bool ja = SelectLayout_Active() == kSelectLayout_Ja;
+  g_ja_sheets = ja;
   selectfile_var8 = 0;
-  ClearBg3();
+  if (font)
+    ClearBg3();
   LoadSheets(ja);
   LoadPalette(ja);
 }
@@ -113,6 +120,6 @@ int GameHook_FileSelectSplitLine(void) {
 // clearing the screen to its tilemap, so the US fill (SelectFile_Func1) would show through the kana.
 // Returns where the stream end goes: the empty stripe buffer for the Japanese layout, past the fill otherwise.
 uint16 *GameHook_NameFileBackdrop(void) {
-  bool ja = SelectLayout_JapaneseFont() && SelectLayout_ActiveOn(kSelectScreen_Name) == kSelectLayout_Ja;
+  bool ja = SelectLayout_ActiveOn(kSelectScreen_Name) == kSelectLayout_Ja;
   return ja ? (uint16 *)&g_ram[kStripeBuffer] : SelectFile_Func1();
 }

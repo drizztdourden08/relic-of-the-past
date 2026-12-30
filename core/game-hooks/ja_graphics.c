@@ -59,7 +59,7 @@ uint32 GameHook_ParityMask(int word) {
   if (word == 5) return kSharedProgress_Gate;
   if (word == 4)
     return kFluteDigSpot_Gate | kSeedTables_Gate | kTelepathicHints_Gate | kCutContent_All | kSpriteReplace_Gate | kRoomPatch_Gate;
-  return word == 2 ? kJaGfx_Title | kJaGfx_Intro | kJaGfx_Hud | kJaGfx_Copyright | kJaGfx_FileSelect | kLangGfx_Menus | kLangGfx_Pause | kLangGfx_Maps | kLangGfx_Ending | kFlyingTiles_Gate
+  return word == 2 ? kJaGfx_Title | kJaGfx_Intro | kFileSelectHost_Gate | kJaGfx_Copyright | kJaGfx_FileSelect | kLangGfx_Menus | kLangGfx_Pause | kLangGfx_Maps | kLangGfx_Ending | kFlyingTiles_Gate
                    : 0;
 }
 
