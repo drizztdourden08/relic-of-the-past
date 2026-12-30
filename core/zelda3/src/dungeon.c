@@ -2542,6 +2542,7 @@ void PrepareDungeonExitFromBossFight() {  // 80f945
     submodule_index = 0;
     subsubmodule_index = 0;
   } else if (BYTE(dungeon_room_index) == 0xd) {
+    savegame_is_darkworld = GameHook_WorldAfterAgahnim(savegame_is_darkworld);
     main_module_index = 24;
     submodule_index = 0;
     overworld_map_state = 0;

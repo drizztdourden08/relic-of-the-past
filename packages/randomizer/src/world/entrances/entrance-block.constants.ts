@@ -1,5 +1,6 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
+import { dungeonNameText } from '../display-names/dungeon-name-text';
 import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
 import { AMONG, DUNGEON_WAYS, NEVER_CHOICES } from './entrance-choices.constants';
 import { MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
@@ -27,7 +28,10 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
       kind: 'switch', label: msg('randomizer-world:block.entrances.worlds'), help: msg('randomizer-world:block.entrances.worlds.help'),
       start: false, shown: isMixed,
     },
-    never: { kind: 'ticks', label: msg('randomizer-world:block.entrances.never'), of: NEVER_CHOICES, start: [], shown: isMixed },
+    never: {
+      kind: 'ticks', label: msg('randomizer-world:block.entrances.never'), help: msg('randomizer-world:block.entrances.never.help', { get rock() { return dungeonNameText('dungeon-012'); } }),
+      of: NEVER_CHOICES, start: ['tower'], shown: isMixed,
+    },
   },
   presets: [
     ORIGINAL_PRESET,
