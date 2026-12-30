@@ -2,6 +2,7 @@
 import { groundLevelsOf } from '@rotp/game-data';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
+import { easeSteps } from './ease-steps';
 import { handLevels } from './hand-levels';
 import { SKY_LEVEL } from './height-scene.constants';
 import type { LevelCell } from './height-scene.type';
@@ -9,10 +10,10 @@ import type { LevelCell } from './height-scene.type';
 const tileLevels = (area: AreaPixels, { screenId, levels }: ScreenShadowData, waterLevel: number): LevelCell[] => {
   const ground = groundLevelsOf(screenId);
   if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
-  const out = ground.cells.map((cell): LevelCell => {
+  const out = easeSteps(area, ground.cells.map((cell): LevelCell => {
     if (cell === 'sky') return SKY_LEVEL;
     return typeof cell === 'number' ? cell - ground.base : cell;
-  });
+  }));
   const build = (cell: number, height: number | 'sky' | null): void => {
     const under = out[cell];
     out[cell] = typeof height === 'number' && typeof under === 'number' ? under + height : 'cliff';

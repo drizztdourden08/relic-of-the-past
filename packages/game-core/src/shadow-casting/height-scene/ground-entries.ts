@@ -4,11 +4,13 @@ import type { AreaPixels } from '../area-tiles';
 import { COMMON_GROUND, LOWEST_CLIFF } from './height-scene.constants';
 import type { CliffSides, LevelCell } from './height-scene.type';
 
-const groundEntries = ({ cols, width, entries }: AreaPixels, tiles: readonly LevelCell[], { low, high }: CliffSides, known: ReadonlySet<number>): Set<number> => {
-  const onGround = new Uint32Array(256), onFaces = new Uint32Array(256);
-  const count = (cell: number, into: Uint32Array): void => {
+const groundEntries = ({ cols, width, entries, palette, isInk }: AreaPixels, tiles: readonly LevelCell[], { low, high }: CliffSides, known: ReadonlySet<number>): Set<number> => {
+  const onGround = new Map<number, number>(), onFaces = new Map<number, number>();
+  const count = (cell: number, into: Map<number, number>): void => {
     const start = Math.floor(cell / cols) * TILE_PX * width + (cell % cols) * TILE_PX;
-    for (let row = 0; row < TILE_PX; row += 1) for (const entry of entries.subarray(start + row * width, start + row * width + TILE_PX)) into[entry] = (into[entry] ?? 0) + 1;
+    for (let row = start; row < start + TILE_PX * width; row += width) {
+      for (const entry of entries.subarray(row, row + TILE_PX)) into.set(palette[entry] ?? 0, (into.get(palette[entry] ?? 0) ?? 0) + 1);
+    }
   };
   const isInside = (cell: number): boolean => [cell - 1, cell + 1, cell - cols, cell + cols].every((next) => tiles[next] === 'cliff');
   let plain = 1, faces = 1;
@@ -21,9 +23,8 @@ const groundEntries = ({ cols, width, entries }: AreaPixels, tiles: readonly Lev
       faces += TILE_PX * TILE_PX;
     }
   }
-  const found = new Set(known);
-  for (const [entry, amount] of onGround.entries()) if (amount / plain > Math.max(COMMON_GROUND, (onFaces[entry] ?? 0) / faces)) found.add(entry);
-  return found;
+  const isGround = (color: number): boolean => (onGround.get(color) ?? 0) / plain > Math.max(COMMON_GROUND, (onFaces.get(color) ?? 0) / faces);
+  return new Set([...known, ...Array.from(palette.keys()).filter((entry) => entry > 0 && isInk[entry] !== 1 && isGround(palette[entry] ?? 0))]);
 };
 
 export { groundEntries };

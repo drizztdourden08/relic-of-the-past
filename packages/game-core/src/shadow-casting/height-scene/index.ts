@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { blurHeights } from './blur-heights';
 export { buildLightScene } from './build-light-scene';
 export { emptyDraft } from './empty-draft';
 export { groundHeights } from './ground-heights';

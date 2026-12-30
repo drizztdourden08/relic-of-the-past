@@ -21,7 +21,7 @@ float slice(vec2 at, float height, float far) {
   float soft = 0.7 + far * 0.06, blur = 0.3 + far * 0.05;
   float inside = 1.0 - smoothstep(deep - soft, deep + soft, abs(at.y - u_foot.y + FOOT_DEPTH));
   if (inside <= 0.0) return 0.0;
-  vec2 cell = vec2(at.x, u_foot.y - 0.5 - height / u_lamp.z) - u_view;
+  vec2 cell = vec2(at.x, min(u_foot.y - 0.5 - height / u_lamp.z, u_girth.w)) - u_view;
   return inside * (covered(cell) + covered(cell - vec2(blur, 0.0)) + covered(cell + vec2(blur, 0.0))) / 3.0;
 }
 

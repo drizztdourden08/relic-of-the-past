@@ -16,7 +16,7 @@ const drawCast = ({ passes, mask, picture }: Renderer, { part, cast, light, view
     vectors: {
       u_view: [place.left, place.top], u_size: [scene.width, scene.height], u_sun: flat,
       u_foot: [cast.x, cast.foot, cast.ground, cast.halfWidth],
-      u_girth: [cast.girth, Math.min(THICKEST_BODY, Math.max(THINNEST_BODY, cast.girth * 0.5)), cast.height],
+      u_girth: [cast.girth, Math.min(THICKEST_BODY, Math.max(THINNEST_BODY, cast.girth * 0.5)), cast.height, cast.lowest - 0.5],
       u_body: [cast.x - place.left - cast.halfWidth, cast.top - place.top, cast.halfWidth * 2, cast.foot - cast.top], u_frame: [view.width, view.height],
       u_lamp: [lamp?.height ?? 0, lamp?.away ?? 0, cast.upright],
     },

@@ -2,8 +2,8 @@
 const LAMP_SHARE = `
 float open(vec3 from, vec3 to) {
   float lowest = 1.0;
-  for (int i = 1; i < 18; i += 1) {
-    vec3 at = mix(from, to, float(i) / 18.0);
+  for (int i = 1; i < 30; i += 1) {
+    vec3 at = mix(from, to, float(i) / 30.0);
     vec4 there = texture(u_plan, at.xy / u_size);
     float above = at.z + 1.0 - there.r, beside = max(at.z + 1.0 - there.b, there.g - at.z);
     lowest = min(lowest, smoothstep(-4.0, 1.5, min(above, beside)));

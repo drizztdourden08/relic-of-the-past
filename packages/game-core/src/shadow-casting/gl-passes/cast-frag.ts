@@ -17,7 +17,7 @@ uniform vec2 u_view;
 uniform vec2 u_size;
 uniform vec3 u_sun;
 uniform vec4 u_foot;
-uniform vec3 u_girth;
+uniform vec4 u_girth;
 uniform uint u_cast;
 uniform float u_share;
 uniform float u_isLamp;

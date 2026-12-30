@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_WAYS, WIDEST_FACE } from './height-scene.constants';
-import type { CliffFaces, Nearest } from './height-scene.type';
+import type { CliffFaces, Nearest, NearestRules } from './height-scene.type';
 
-const nearestLevel = ({ levels, pixels }: CliffFaces, wanted: Float32Array, { width, sideways }: { width: number; sideways: number }): Nearest => {
+const nearestLevel = ({ levels, pixels }: CliffFaces, wanted: Float32Array, { width, sideways, fits }: NearestRules): Nearest => {
   const across = new Int16Array(levels.length), down = new Int16Array(levels.length), far = new Float32Array(levels.length).fill(Infinity);
   let edge: number[] = [];
   const offer = (at: number, x: number, y: number, into: number[]): void => {
@@ -13,7 +13,7 @@ const nearestLevel = ({ levels, pixels }: CliffFaces, wanted: Float32Array, { wi
     down[at] = y;
     into.push(at);
   };
-  for (const at of pixels) for (const [x, y] of TILE_WAYS) if (levels[at + y * width + x] === wanted[at]) offer(at, x, y, edge);
+  for (const at of pixels) for (const [x, y] of TILE_WAYS) if (fits(at + y * width + x, at)) offer(at, x, y, edge);
   while (edge.length > 0) {
     const next: number[] = [];
     for (const from of edge) {

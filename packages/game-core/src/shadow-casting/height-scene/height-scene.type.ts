@@ -3,7 +3,14 @@ import type { ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
 
-type LevelCell = number | null | 'cliff';
+type LevelCell = number | null | 'cliff' | 'eased';
+
+interface SeenLevel {
+  level: number;
+  steps: number;
+  across: number;
+  down: number;
+}
 
 interface CliffSides {
   low: Float32Array;
@@ -18,6 +25,12 @@ interface CliffFaces {
 }
 
 type FaceLooks = (at: number) => readonly [across: number, down: number];
+
+interface NearestRules {
+  width: number;
+  sideways: number;
+  fits: (ground: number, face: number) => boolean;
+}
 
 interface Nearest {
   across: Int16Array;
@@ -132,6 +145,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LevelCell, LightScene, Nearest, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneStep, SurfacePoint,
+  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LevelCell, LightScene, Nearest, NearestRules, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneLamp, SceneStep, SeenLevel, SurfacePoint,
 };
