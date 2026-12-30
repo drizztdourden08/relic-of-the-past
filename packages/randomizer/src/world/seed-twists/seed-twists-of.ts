@@ -2,10 +2,12 @@
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { entrancesOfSeed } from '../entrances';
 import { fourSwordPalaceOf } from '../four-sword-palace';
+import { arenasOfSeed } from '../boss-arenas';
 import { bushesOfSeed } from '../bushes';
 import { potsOfSeed } from '../pots';
 import { dropsOfSeed } from '../drops';
 import { enemyNumbersOfSeed } from '../enemy-numbers';
+import { enemiesOfSeed } from '../enemy-shuffle';
 import { thievesOfSeed } from '../thieves';
 import { flyingOfSeed } from '../flying';
 import { groveGamesOfSeed } from '../grove';
@@ -35,6 +37,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     groveGames: groveGamesOfSeed(seed, values),
     hideMedallionSigns: hidesMedallionSigns(values) || undefined,
     openStart: startOfGame(values).openStart || undefined,
+    bossArenas: arenasOfSeed(seed, values),
     bushes: bushesOfSeed(seed, values),
     entrances: entrancesOfSeed(seed, values),
     pots: potsOfSeed(seed, values),
@@ -45,6 +48,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     tellers: tellersOfSeed(seed, values),
     tricks: tricksOf(values),
     enemyNumbers: enemyNumbersOfSeed(seed, values),
+    enemies: enemiesOfSeed(seed, values),
     drops: dropsOfSeed(seed, values),
     thieves: thievesOfSeed(seed, values),
     oneHit: oneHitOfSeed(seed, values),

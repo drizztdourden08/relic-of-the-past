@@ -30,10 +30,12 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
     const leg = reply.kind === 'leg' ? confirmLeg(field, reply.leg) : null;
     if (!leg) {
       drawing.leave();
+      if (reply.kind === 'leg') watch.refuse();
       store.getState().tell(reply.kind === 'leg' ? 'not-yet' : reply.kind);
       return;
     }
-    store.getState().tell(newsOf(leg, stopsAtHidden), { screens: leg.screens, palace: leg.lock?.palace ?? null, trick: leg.trick });
+    const { screens, lock, trick, landing } = leg;
+    store.getState().tell(newsOf(leg, stopsAtHidden), { screens, palace: lock?.palace ?? null, trick, landing });
     drawing.show(leg, field.origin, stopsAtHidden);
   };
 
@@ -61,12 +63,11 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
       stopsAtHidden = hidden === 'say';
       dropWhenTaken();
       const { target, asked: now } = store.getState();
-      const isNew = now !== asked;
-      asked = now;
       const hasMoved = watch.look(viewport);
       if (hasMoved || target === null) drawing.leave();
       const isLost = drawing.move(feetOf(viewport), seconds);
-      isDue ||= isNew || hasMoved || isLost;
+      isDue ||= [now !== asked, hasMoved, isLost, watch.hasLeftRefusal()].includes(true);
+      asked = now;
       if (target !== null && isDue && !isBusy && watch.isSettled()) void look(target);
       return drawing.shown();
     },

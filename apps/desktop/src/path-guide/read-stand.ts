@@ -1,7 +1,8 @@
 /* @layer renderer-lib @kind logic */
-import { readPathAsLink, readPathCameFrom, readPathField, readPathSave } from '@rotp/game-core';
+import { readPathAsLink, readPathBird, readPathCameFrom, readPathField, readPathSave } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
 import type { GameUIState } from '@rotp/game-data';
+import { enemiesNow } from '@app/game/enemies';
 import { potsNow } from '@app/game/pots';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { atlasMovesNow } from './atlas-moves-now';
@@ -12,11 +13,11 @@ import type { PathHouse, StandReading } from './read-stand.type';
 import { seenRooms } from './seen-rooms';
 
 const houseOf = (core: EmscriptenModule, { isIndoors, palaceIndex }: GameUIState['map']): Pick<PathOrder, 'cameFrom'> & PathHouse => {
-  const asLink = readPathAsLink(core);
-  if (!isIndoors) return { cameFrom: null, palace: null, asLink };
+  const now = { asLink: readPathAsLink(core), bird: readPathBird(core) };
+  if (!isIndoors) return { cameFrom: null, palace: null, ...now };
   const palace = palaceIndex & NO_PALACE;
   const door = readPathCameFrom(core);
-  return { cameFrom: door?.area ?? null, palace: palace === NO_PALACE ? null : palace, asLink };
+  return { cameFrom: door?.area ?? null, palace: palace === NO_PALACE ? null : palace, ...now };
 };
 
 const readStand = (core: EmscriptenModule): StandReading | null => {
@@ -28,7 +29,8 @@ const readStand = (core: EmscriptenModule): StandReading | null => {
   const index = map.isIndoors ? map.roomIndex : map.overworldAreaIndex;
   const spot = { floor: here.floor, row: here.row, column: here.col };
   const stand = { isIndoors: map.isIndoors, index, spot };
-  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), moves: atlasMovesNow(), has: possessionsNow(save, house), spots: potsNow.spots() } };
+  const spots = { ...potsNow.spots(), ...enemiesNow.spots() };
+  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), moves: atlasMovesNow(), has: possessionsNow(save, house), spots } };
 };
 
 export { readStand };

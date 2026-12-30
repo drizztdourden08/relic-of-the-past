@@ -94,6 +94,7 @@ void main() {
     float sheltered = isSprite ? 1.0 : mix(1.0, shelter(area, v_at), open);
     color = burning(art, lampsAt(place, more) * open, sheltered);
   }
+  if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
   o_color = vec4(mix(art, color, u_strength), 1.0);
 }
 `;

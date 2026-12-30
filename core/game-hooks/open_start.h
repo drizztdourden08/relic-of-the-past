@@ -16,8 +16,9 @@ uint8 GameHook_StageAfterPassage(uint8 vendored);
 uint8 GameHook_StartAfterPassage(uint8 vendored);
 
 // Whether the ornament behind the throne gives way. The vendored game asks for the princess behind
-// Link, |with_her|; in a seed it gives way at any stage, because the way behind it can hold what he
-// needs and she may never walk with him.
+// Link, |with_her|; in a seed it also gives way without her once she is safe, because the way behind
+// it can hold what he needs. Before the rescue it stays firm, or the first key of the castle could be
+// spent in the sewers and her cell would stay shut.
 bool GameHook_MantleMoves(bool with_her);
 
 // The starting point pushing it sets, |vendored|, or the one the file has when he is there alone.

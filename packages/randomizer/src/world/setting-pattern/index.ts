@@ -4,6 +4,7 @@ export { drawRange } from './draws/draw-range';
 export { drawShare } from './draws/draw-share';
 export { drawTicked } from './draws/draw-ticked';
 export { fieldValueIs } from './field-value-is';
+export { isLedOff } from './is-led-off';
 export { isSameSetting } from './is-same-setting';
 export { rangeText } from './range-text';
 export { SHARED_PLACE } from './setting-pattern.constants';

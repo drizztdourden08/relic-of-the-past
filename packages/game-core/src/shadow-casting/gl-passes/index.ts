@@ -16,4 +16,5 @@ export { SHADE_HEIGHT_FRAG } from './shade-height-frag';
 export { SOFTEN_FRAG } from './soften-frag';
 export { SUN_FRAG } from './sun-frag';
 export { TINT_FRAG } from './tint-frag';
+export { TINT_VIEW_FRAG } from './tint-view-frag';
 export { uploadMask } from './upload-mask';

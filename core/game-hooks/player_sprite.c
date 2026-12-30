@@ -21,6 +21,7 @@ enum {
   kSheetBytes = kZspr_SheetBytes,
   kColorsPerOutfit = kZspr_ColorsPerOutfit,
   kSheetOutfits = kZspr_Outfits,
+  kBunnyOutfit = 3,
   kArmorAssetBytes = 150, // the stock armor/gloves asset, 5 outfits x 15 colors
   kBankColors = 16,       // the private bank mirrors one full sprite palette
   kGlovesBankIndex = 13,  // the gloves color lands at 0xFD, i.e. index 13 of the row
@@ -114,6 +115,11 @@ bool PlayerSprite_HasCustom(void) {
 
 const uint8 *PlayerSprite_StockTiles(void) {
   return g_have_stock ? g_stock_sheet : kLinkGraphics;
+}
+
+const uint16 *PlayerSprite_BunnyColors(void) {
+  const uint16 *outfits = g_has_custom && g_have_sheet_palette ? g_sheet_outfits : kPalette_ArmorAndGloves;
+  return outfits + kBunnyOutfit * kColorsPerOutfit;
 }
 
 bool PlayerSprite_Apply(const uint8 *data, size_t len, bool push_live) {

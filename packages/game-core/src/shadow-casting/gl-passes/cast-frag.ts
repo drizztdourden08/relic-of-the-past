@@ -6,6 +6,10 @@ in vec2 v_at;
 out vec4 o_shade;
 uniform highp sampler2D u_surface;
 uniform usampler2D u_mask;
+uniform sampler2D u_picture;
+uniform vec4 u_body;
+uniform vec2 u_frame;
+uniform float u_isTint;
 uniform vec2 u_view;
 uniform vec2 u_size;
 uniform vec3 u_sun;
@@ -28,6 +32,21 @@ float covered(vec2 at) {
   return texelFetch(u_mask, cell, 0).g == u_cast ? 1.0 : 0.0;
 }
 
+vec3 bodyColor() {
+  vec3 sum = vec3(0.0);
+  float count = 0.001;
+  for (int i = 0; i < 20; i += 1) {
+    vec2 at = u_body.xy + u_body.zw * (vec2(float(i % 4), float(i / 4)) + 0.5) / vec2(4.0, 5.0);
+    vec3 color = texture(u_picture, (floor(at) + 0.5) / u_frame).rgb;
+    float counts = covered(at) * step(0.25, max(color.r, max(color.g, color.b)));
+    sum += color * counts;
+    count += counts;
+  }
+  vec3 color = sum / count;
+  float most = max(color.r, max(color.g, color.b)), least = min(color.r, min(color.g, color.b));
+  return color * (0.14 + 0.4 * (most - least) / max(most, 0.01));
+}
+
 void main() {
   vec2 area = v_at + u_view;
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) discard;
@@ -44,6 +63,11 @@ void main() {
   float shade = 0.0;
   for (int i = 0; i < 9; i += 1) shade += covered(middle + TAPS[i] * blur);
   shade *= along < -0.5 ? 0.0 : (1.0 / 9.0) * (1.0 - smoothstep(90.0, 170.0, along));
+  if (u_isTint > 0.5) {
+    if (shade < 0.06) discard;
+    o_shade = vec4(bodyColor(), 1.0);
+    return;
+  }
   float touch = length((at.xy - u_foot.xy) / vec2(u_foot.w * 0.62, u_foot.w * 0.36));
   float contact = 0.85 * (1.0 - smoothstep(0.3, 1.05, touch)) * (1.0 - smoothstep(1.0, 5.0, max(0.0, abs(step) - 5.0)));
   o_shade = u_isWhole > 0.5 ? vec4(max(shade, contact * 0.7) * u_share) : vec4(shade * u_share, contact * u_share, 0.0, 1.0);

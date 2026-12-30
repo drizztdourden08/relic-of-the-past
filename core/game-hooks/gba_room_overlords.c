@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
+#include "enemies/boss_arenas.h"
 
 #include "src/overlord.h"
 #include "src/variables.h"
@@ -32,9 +33,10 @@ enum {
 };
 
 // Called with the type byte of a room list record that is an overlord. Returns it unchanged
-// outside this dungeon and for every type the cartridge did not move.
+// outside this dungeon and for every type the cartridge did not move. A boss a seed put into a room
+// brings a list of the engine, with the engine's numbers.
 uint8 GbaAlttp_RoomOverlordType(uint8 type) {
-  if (type < kCartridgeAddedPath || !GbaAlttp_IsBankRoom(dungeon_room_index2))
+  if (type < kCartridgeAddedPath || !GbaAlttp_IsBankRoom(dungeon_room_index2) || GameHook_GuestIsHere())
     return type;
   return type == kCartridgeAddedPath ? kAddedPath : type - 1;
 }

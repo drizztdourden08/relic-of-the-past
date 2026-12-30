@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { entrancesOfSeed } from '../../entrances';
+import { arenasOfSeed } from '../../boss-arenas';
 import { medallionsOfSeed } from '../../medallions';
 import { minigameSettingsOf } from '../../minigames/settings';
 import { minigameWorldOf } from '../../minigames/world-part';
@@ -15,6 +16,7 @@ import { startPickersOf } from './start-pickers-of';
 import { startGearOfSeed } from '../../start-gear';
 import { EMPTY_DELIVERABLE } from '../fill.constants';
 import { fillFlagsOf } from './fill-flags-of';
+import { keptLocationsOf } from './kept-locations-of';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
 import type { FillWorldOptions } from '../fill-world.type';
 import type { DeliverableSets, FillPickers } from '../fill.type';
@@ -25,6 +27,7 @@ const fillOptionsFromSnapshot = (
   const flags = fillFlagsOf(snapshot, seed);
   return {
     ...flags,
+    keptLocations: keptLocationsOf(seed, snapshot.values),
     deliverableNpcLocations: deliverable.npc ?? EMPTY_DELIVERABLE,
     deliverableWorldLocations: deliverable.world ?? EMPTY_DELIVERABLE,
     deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
@@ -41,6 +44,7 @@ const fillOptionsFromSnapshot = (
     flying: flyingOfSeed(seed, snapshot.values),
     oneHit: oneHitOfSeed(seed, snapshot.values),
     traps: trapsOfSeed(seed, snapshot.values),
+    bossArenas: arenasOfSeed(seed, snapshot.values),
     ...startPickersOf(snapshot.values, pickers),
   };
 };

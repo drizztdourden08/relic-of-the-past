@@ -3934,7 +3934,7 @@ void Link_PerformOpenChest() {  // 87b574
   bitfield_for_a_button = 0;
   int chest_position = -1;
   uint8 item = OpenChestForItem(index_of_interacting_tile, &chest_position);
-  item = GameHook_OverrideChestItem(dungeon_room_index, (uint8)index_of_interacting_tile - 0x58, item);
+  item = GameHook_OverrideChestItem(GameHook_RoomInPlay(), (uint8)index_of_interacting_tile - 0x58, item);
   if (sign8(item)) {
     item_receipt_method = 0;
     return;
