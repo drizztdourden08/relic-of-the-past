@@ -29,3 +29,4 @@ export type { PlacementView } from '../../placement-view';
 export { armedCheckIdsOfPlacement } from '../../plan-armed-checks';
 export { blockSaveCounters, countedLocations, liveSaveCounters } from '../../save-counters';
 export { GOAL_HAND_IN_LINE } from '../../goal-messages';
+export { seenItemAt } from '../../seen-item';

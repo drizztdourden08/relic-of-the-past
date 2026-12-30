@@ -44,7 +44,7 @@ static void TypeLetter(uint8 tile) {
     selectfile_var4 = 0;
 }
 
-bool GameHook_NameFileTileCell(uint8 *cell) {
+bool NameGridLatin_Letter(uint8 *cell) {
   if (!NameGridLatin_On())
     return false;
   switch (*cell) {
@@ -52,6 +52,13 @@ bool GameHook_NameFileTileCell(uint8 *cell) {
     case kTileBack: *cell = kUsBack; return false;
     case kTileForward: *cell = kUsForward; return false;
     case kTileEnd: *cell = kUsEnd; return false;
-    default: TypeLetter(*cell); return true;
+    default: return true;
   }
+}
+
+bool GameHook_NameFileTileCell(uint8 *cell) {
+  if (!NameGridLatin_Letter(cell))
+    return false;
+  TypeLetter(*cell);
+  return true;
 }

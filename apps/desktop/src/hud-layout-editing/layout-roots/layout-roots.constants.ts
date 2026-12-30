@@ -11,9 +11,11 @@ const ROOT_SLOTS: readonly RootSlot[] = [
   { path: ['streamer'], label: 'hud-editor:root.streamer' },
   { path: ['menu', 'shell'], label: 'hud-editor:root.menu-shell' },
   { path: ['quick', 'root'], label: 'hud-editor:root.quick' },
+  { path: ['files', 'shell'], label: 'hud-editor:root.files' },
 ];
 
 const PAGES_PATH: RootPath = ['menu', 'pages'];
+const FILES_PAGES_PATH: RootPath = ['files', 'pages'];
 const PAGE_LABEL: MessageKey = 'hud-editor:root.page';
 
 const PANELS_PATH: RootPath = ['menu', 'panels'];
@@ -27,6 +29,6 @@ const PAGE_FRAME_ID = '@page';
 const PART_GROUP_ID = 'group';
 
 export {
-  PAGES_PATH, PAGE_FRAME_ID, PAGE_LABEL, PANELS_PATH, PANEL_LABEL, PARTS_SLOT, PART_FRAME_ID, PART_GROUP_ID, PART_LABEL, PART_NODE_SLOT,
+  FILES_PAGES_PATH, PAGES_PATH, PAGE_FRAME_ID, PAGE_LABEL, PANELS_PATH, PANEL_LABEL, PARTS_SLOT, PART_FRAME_ID, PART_GROUP_ID, PART_LABEL, PART_NODE_SLOT,
   ROOT_SLOTS, ROOT_SUFFIX, SCREEN_KEY,
 };

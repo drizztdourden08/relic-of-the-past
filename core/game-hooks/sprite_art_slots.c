@@ -30,8 +30,12 @@
 // A STRIP is one row lent on its own, to a 16x8 picture that several sprites may share
 // (a shop price symbol, shop_symbols.c): it is keyed by the picture, not the sprite, so
 // two shelves charging arrows name one row. Blocks are claimed from the first block up,
-// strips from the last row down, so the two only meet when a room shows more than the
-// twenty tiles can hold.
+// strips from the bottom of the fourth block down, so the two only meet when a room shows
+// more than those sixteen tiles can hold.
+//
+// THE LAST BLOCK holds the game's own small and middle shadow ovals (tiles 0x38 and 0x28)
+// and the falling heart (0x29). Whatever draws those while the block is lent shows a piece
+// of an item, so blocks and strips both take it only when everything else is out.
 //
 // Gate: none of its own, and none needed, because nothing here runs unless one of the gated
 // substitution seams (shop, standing, drop, receive-crossing) drew a sprite this frame.
@@ -49,7 +53,7 @@
 #define ART_TILE_WORDS 16
 
 // Top-left charnum of each block, in the two rows the per-frame DMA never fills.
-static const uint8 kArtSlotChar[ART_SLOT_COUNT] = {0x26, 0x28, 0x2a, 0x2c, 0x2e};
+static const uint8 kArtSlotChar[ART_SLOT_COUNT] = {0x26, 0x2a, 0x2c, 0x2e, 0x28};
 
 enum { kArtRow_Free = 0,
        kArtRow_Block,
@@ -74,6 +78,19 @@ static uint8 ArtRowChar(int row) {
 // The 64 B of video memory holding tiles |charnum| and |charnum| + 1.
 static uint8 *ArtTileRow(uint8 charnum) {
   return (uint8 *)&g_zenv.vram[ART_VRAM_BASE + charnum * ART_TILE_WORDS];
+}
+
+bool GameHook_IsLentArtTile(uint8 charnum) {
+  for (int row = 0; row < ART_ROW_COUNT; row++) {
+    if (g_rows[row].holding && (charnum & ~1) == ArtRowChar(row)) return true;
+  }
+  return false;
+}
+
+// The |n|th row a strip tries: the fourth block's bottom row and up from there, the last block's two rows
+// at the end.
+static int StripRow(int n) {
+  return (2 * ART_ROW_COUNT - 3 - n) % ART_ROW_COUNT;
 }
 
 static bool RowIsBlockOf(int row, int k) {
@@ -117,7 +134,8 @@ uint8 GameHook_ClaimArtStrip(int id, const uint8 *tiles) {
   for (int row = 0; row < ART_ROW_COUNT; row++) {
     if (g_rows[row].use == kArtRow_Strip && g_rows[row].owner == id) return ArtRowChar(row);
   }
-  for (int row = ART_ROW_COUNT - 1; row >= 0; row--) {
+  for (int n = 0; n < ART_ROW_COUNT; n++) {
+    const int row = StripRow(n);
     if (g_rows[row].use != kArtRow_Free) continue;
     g_rows[row].use = kArtRow_Strip;
     g_rows[row].owner = id;

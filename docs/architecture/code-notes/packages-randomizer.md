@@ -2472,3 +2472,7 @@ Every location a placement names must appear in the physical plan as an entry or
 error; that gap once let shuffled dungeon prizes vanish between generation and the session.
 Shop slots reach the session through seams of their own (the hut and the bomb counter too),
 so every mode and both depths are pinned, and a shelf slot must never be an error row.
+
+## packages/randomizer/src/client/seen-item/
+
+What the eye sees at a location. A trap can wear the picture of another item, and the core picks which one from the kind of the trap and the place it lies in (`LookOf` in `core/game-hooks/traps/trap_look.c`). `seenItemAt` is the same sum, so the person who sells or gives the item, the maze and the tools name what lies there and not the trap. Change both together. The place is the room a shelf stands in, or the outdoor area with bit 10 set. A trap that shows its own face keeps its own name. The telepathic hints and the fortune tellers do not ask here: they tell the truth.
