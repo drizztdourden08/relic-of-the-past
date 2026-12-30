@@ -4,6 +4,7 @@ import { PAST_LAND } from './past-land';
 const PICTURE_MAIN = `
 const float CEILING = 0.9;
 const float UNDER_FEET = 0.82;
+const float WATER_CLEARS = 0.75;
 vec3 g_light = vec3(1.0);
 const vec2 PALE_TAPS[8] = vec2[8](
   vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0), vec2(2.0), vec2(-2.0, 2.0), vec2(2.0, -2.0), vec2(-2.0)
@@ -127,6 +128,8 @@ void main() {
       vec2 slope = (relief.rg - 0.5) * 2.0;
       spot.normal = normalize(mix(spot.normal, vec3(slope, sqrt(max(0.05, 1.0 - dot(slope, slope)))), paint.a));
       spot.mirror = relief.b * paint.a;
+      spot.lit = mix(spot.lit, 1.0, WATER_CLEARS * paint.a);
+      spot.corner = mix(spot.corner, 1.0, WATER_CLEARS * paint.a);
     }
     color = shine(art, spot, area, frame) * (1.0 - UNDER_FEET * spot.feet);
     if (isWet(mask.r) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
