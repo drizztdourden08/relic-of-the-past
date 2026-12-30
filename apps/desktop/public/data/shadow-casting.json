@@ -8999,7 +8999,6 @@
         "dust": 0.5,
         "bloom": 0.3,
         "depth": 0.75,
-        "rim": 0.8,
         "sparkle": 1.2
       }
     },
@@ -9028,7 +9027,6 @@
         "dust": 0.6,
         "bloom": 0.6,
         "depth": 1,
-        "rim": 1.2,
         "sparkle": 1.6
       }
     },
@@ -9057,7 +9055,6 @@
         "dust": 0,
         "bloom": 0.9,
         "depth": 1,
-        "rim": 0.8,
         "sparkle": 0.8
       }
     },
@@ -9086,7 +9083,6 @@
         "dust": 0.35,
         "bloom": 0.75,
         "depth": 1,
-        "rim": 0.9,
         "sparkle": 1.3
       }
     },
@@ -9115,7 +9111,6 @@
         "dust": 0,
         "bloom": 0.9,
         "depth": 1,
-        "rim": 0.8,
         "sparkle": 0.8
       }
     },
@@ -9144,7 +9139,6 @@
         "dust": 0.6,
         "bloom": 0.6,
         "depth": 1,
-        "rim": 1.2,
         "sparkle": 1.6
       }
     },
@@ -9173,7 +9167,6 @@
         "dust": 1.6,
         "bloom": 0.55,
         "depth": 0.8,
-        "rim": 1.3,
         "sparkle": 0.6
       }
     },
@@ -9202,7 +9195,6 @@
         "dust": 1.2,
         "bloom": 0.6,
         "depth": 0.85,
-        "rim": 1.4,
         "sparkle": 1
       }
     },
@@ -9231,7 +9223,6 @@
         "dust": 1.8,
         "bloom": 0.55,
         "depth": 0.85,
-        "rim": 1.2,
         "sparkle": 0.6
       }
     }

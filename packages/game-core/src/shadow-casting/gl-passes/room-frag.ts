@@ -12,6 +12,8 @@ uniform usampler2D u_mask;
 uniform sampler2D u_marks;
 uniform sampler2D u_lamps;
 uniform sampler2D u_live;
+uniform sampler2D u_light;
+uniform sampler2D u_casts;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
 uniform vec4 u_drawn;
@@ -23,6 +25,7 @@ uniform float u_time;
 uniform float u_strength;
 uniform float u_isDark;
 uniform float u_ambient;
+uniform float u_flames;
 const vec3 AWAY = vec3(0.76, 0.77, 0.83);
 const float GAIN = 1.2;
 const float KNEE = 1.35;
@@ -47,10 +50,18 @@ vec3 softly(vec3 light) {
   return min(light, KNEE) + (1.0 - exp((KNEE - max(light, KNEE)) / BEND)) * BEND * 0.7;
 }
 
-vec3 burning(vec3 art, vec3 lamps) {
-  vec3 light = softly(AWAY + lamps * GAIN);
+float shelter(vec2 area, vec2 frame) {
+  vec4 room = texture(u_light, area / u_size), casts = texture(u_casts, frame / u_frame);
+  float under = max(casts.r * 0.55, casts.g);
+  return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * (1.0 - 0.34 * under);
+}
+
+vec3 burning(vec3 art, vec3 lamps, float sheltered) {
+  vec3 away = mix(vec3(1.0), AWAY, u_flames) * sheltered;
+  vec3 light = softly(away + lamps * GAIN);
+  light = mix(light, min(light, vec3(1.0)), 1.0 - smoothstep(0.17, 0.25, topOf(art)));
   vec3 paint = mix(art, receive(art, light, lamps, 0.0), 0.6);
-  vec3 lit = paint * light + greyOf(art) * max(light - AWAY, 0.0) * SPILL;
+  vec3 lit = paint * light + greyOf(art) * max(light - away, 0.0) * SPILL;
   vec3 more = max(lit - art, 0.0) * (1.0 - 0.72 * topOf(art));
   return min(art + more + min(lit - art, 0.0), 1.0);
 }
@@ -80,7 +91,8 @@ void main() {
   if (u_isDark > 0.5) {
     color = inTheDark(artAt(u_plain, v_at), lampsAt(place, more) * open);
   } else {
-    color = burning(art, lampsAt(place, more) * open);
+    float sheltered = isSprite ? 1.0 : mix(1.0, shelter(area, v_at), open);
+    color = burning(art, lampsAt(place, more) * open, sheltered);
   }
   o_color = vec4(mix(art, color, u_strength), 1.0);
 }

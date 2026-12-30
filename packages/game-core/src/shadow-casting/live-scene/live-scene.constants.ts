@@ -18,7 +18,7 @@ const DUNGEON_MODULE = 0x07;
 const ROOM_GRID = 16;
 const PLAYED_MODULES: ReadonlySet<number> = new Set([0x07, 0x09, 0x0b]);
 const EMPTY_ROOM: RoomState = {
-  index: NO_AREA, words: null, scene: null, base: null, coming: null, isDark: false, sinceLook: 0, strength: 0, lastTime: 0,
+  index: NO_AREA, words: null, scene: null, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
 };
 
 export {

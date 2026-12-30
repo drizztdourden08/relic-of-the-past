@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-import type { FrameLayers, FrameMask, LightFrame, ShadowQuality } from './renderer.type';
+import type { FrameLayers, FrameMask, LightFrame, ShadowQuality, SunLight } from './renderer.type';
 
 const LIGHT_SCALE: Readonly<Record<ShadowQuality, number>> = { high: 2, low: 1 };
 const CAST_SCALE: Readonly<Record<ShadowQuality, number>> = { high: 3, low: 1 };
@@ -25,6 +25,7 @@ const SHADOW_LIGHTS: Readonly<Record<ShadowQuality, number>> = { high: 8, low: 4
 const LIVE_SCALE: Readonly<Record<ShadowQuality, number>> = { high: 2, low: 1 };
 const SKY_SCALE = 0.5;
 const FLASH_SOFTNESS = 0.3;
+const ROOM_SKY: SunLight = { flat: [-0.5, -0.866, 2.4], vector: [-0.19, -0.33, 0.92], softness: 2.4 };
 const DARKEST_NIGHT = 0.55;
 const FULL_DAY = 0.95;
 const LIT_SCALE = 0.5;
@@ -38,6 +39,6 @@ const UNIT_BOX = [0, 0, 1, 1] as const;
 
 export {
   CASTS_PER_BODY, CAST_DROP, CAST_LIMIT, CAST_SCALE, CHANNELS, DARKEST_NIGHT, DEGREES, DUST_COUNT, FAINTEST_CAST, FLASH_SOFTNESS, FULL_DAY, LAMP_LIMIT, LIGHT_SCALE,
-  LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, NO_LAYERS, NO_MASK, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, UNIT_BOX,
+  LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, NO_LAYERS, NO_MASK, ROOM_SKY, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, UNIT_BOX,
   WAY_STEPS, WIDEST_CAST_TURN,
 };

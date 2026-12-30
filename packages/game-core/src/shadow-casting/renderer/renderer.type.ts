@@ -30,6 +30,7 @@ interface LitPlace {
 
 interface RoomLook {
   ambient: number;
+  flames: number;
   plain: PlainPicture | null;
 }
 
