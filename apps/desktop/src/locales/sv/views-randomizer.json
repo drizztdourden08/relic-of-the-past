@@ -91,6 +91,7 @@
   "log.auto-start-online": "[Boot] Startar sessionen {mode} automatiskt för den här profilen (plats {slot})",
   "log.auto-start-seed": "[Boot] Startar sessionen {mode} automatiskt för den här profilen (seed {seed})",
   "log.reroll-failed": "Randomizer-genereringen misslyckades: {message}",
+  "no-seed": "Ingen seed kommer ur de här inställningarna. Gör några av dem mindre stränga eller prova en annan seed.",
   "presets.built-in": "Färdiga",
   "presets.own": "Dina förval",
   "presets.own.empty": "Inget sparat än. Ställ in alternativen som du vill ha dem och spara dem här under ett namn.",

@@ -71,9 +71,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'display:ratio.calculatedCapped': { w: string | number; h: string | number };
     'display:ratio.width': Record<never, never>;
     'display:ratio.height': Record<never, never>;
-    'display:ratio.error.whole': Record<never, never>;
-    'display:ratio.error.tall': { max: number };
-    'display:ratio.error.wide': { max: number };
     'brock-main:tray.show': { name: string | number };
     'brock-main:tray.quit': Record<never, never>;
     'brock-main:edit.menu': Record<never, never>;
@@ -85,8 +82,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:edit.selectAll': Record<never, never>;
     'brock-main:dialog.ok': Record<never, never>;
     'brock-main:dialog.cancel': Record<never, never>;
-    'brock-main:dialog.filter.all': Record<never, never>;
-    'brock-main:dialog.filter.files': Record<never, never>;
     'brock-main:boot.modules': Record<never, never>;
     'brock-main:boot.window': Record<never, never>;
     'brock-main:boot.interface': Record<never, never>;
@@ -109,7 +104,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:folder.allow': Record<never, never>;
     'brock-main:folder.deny': Record<never, never>;
     'brock-main:storage.export.pickFolder': Record<never, never>;
-    'brock-main:storage.filter.zip': Record<never, never>;
     'i18n:tab.label': Record<never, never>;
     'i18n:section.app.title': Record<never, never>;
     'i18n:section.profile.title': Record<never, never>;
@@ -2533,8 +2527,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-shell:profiles.never': Record<never, never>;
     'brock-shell:profiles.title.empty': Record<never, never>;
     'brock-shell:profiles.title.some': Record<never, never>;
-    'brock-shell:settings.saveFailed': { error: string | number };
-    'brock-shell:settings.saveFailedUnknown': Record<never, never>;
     'brock-shell:subtitle.activeProfile': Record<never, never>;
     'brock-shell:subtitle.notSaved': Record<never, never>;
     'brock-shell:subtitle.retry': Record<never, never>;
@@ -3280,6 +3272,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.pack-replace-sfx': Record<never, never>;
     'data-manager:settings-sections.label.pixel-perfect': Record<never, never>;
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
+    'data-manager:settings-sections.label.hd-weather': Record<never, never>;
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
@@ -12250,6 +12243,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.dimFlashes': Record<never, never>;
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
     'search-words:setting.postProcessingShadows': Record<never, never>;
+    'search-words:setting.hdWeather': Record<never, never>;
     'search-words:setting.lightTime': Record<never, never>;
     'search-words:setting.lightDayMinutes': Record<never, never>;
     'search-words:setting.lightHour': Record<never, never>;
@@ -12655,6 +12649,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:overworld-edge-effect.description': Record<never, never>;
     'settings-graphics:light-and-shadows.label': Record<never, never>;
     'settings-graphics:light-and-shadows.description': Record<never, never>;
+    'settings-graphics:hd-weather.label': Record<never, never>;
+    'settings-graphics:hd-weather.description': Record<never, never>;
     'settings-graphics:light-time.label': Record<never, never>;
     'settings-graphics:light-time.description': Record<never, never>;
     'settings-graphics:light-time.moves': Record<never, never>;
@@ -14461,6 +14457,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:log.auto-start-online': { mode: string | number; slot: string | number };
     'views-randomizer:log.auto-start-seed': { mode: string | number; seed: string | number };
     'views-randomizer:log.reroll-failed': { message: string | number };
+    'views-randomizer:no-seed': Record<never, never>;
     'views-randomizer:presets.built-in': Record<never, never>;
     'views-randomizer:presets.own': Record<never, never>;
     'views-randomizer:presets.own.empty': Record<never, never>;

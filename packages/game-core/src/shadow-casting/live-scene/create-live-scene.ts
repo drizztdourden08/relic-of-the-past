@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { isLayerHidden } from '../../hd-weather/core-weather';
 import { createClock } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
@@ -24,7 +25,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       places.clear();
     }
     if (isWanted) places.follow(project, core);
-    fadeLight(state, isWanted && places.list().length > 0, { clearness: core.isMisty ? project.mistStrength : 1, time });
+    fadeLight(state, isWanted && places.list().length > 0, { clearness: core.isMisty && !isLayerHidden() ? project.mistStrength : 1, time });
   };
 
   const leaveOutside = (): void => {

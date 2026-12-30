@@ -91,6 +91,7 @@
   "log.auto-start-online": "[Boot] Inicio automático de la sesión {mode} para este perfil (ranura {slot})",
   "log.auto-start-seed": "[Boot] Inicio automático de la sesión {mode} para este perfil (semilla {seed})",
   "log.reroll-failed": "Falló la generación del randomizer: {message}",
+  "no-seed": "Con estos ajustes no sale ninguna semilla. Haz algunos menos estrictos o prueba otra semilla.",
   "presets.built-in": "Ya preparados",
   "presets.own": "Tus ajustes guardados",
   "presets.own.empty": "Aún no hay nada guardado. Ajusta las opciones a tu gusto y guárdalas aquí con un nombre.",

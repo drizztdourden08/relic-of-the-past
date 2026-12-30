@@ -1,4 +1,6 @@
 /* @layer shared-run @kind types */
-type CallGroup = 'read' | 'pad' | 'quiet' | 'memory' | 'setup' | 'play' | 'never' | 'grant';
+type CallGroup = 'play' | 'setup' | 'own' | 'read' | 'quiet' | 'pad' | 'memory' | 'grant' | 'never' | 'test';
 
-export type { CallGroup };
+type SortedCall = CallGroup | 'unsorted';
+
+export type { CallGroup, SortedCall };
