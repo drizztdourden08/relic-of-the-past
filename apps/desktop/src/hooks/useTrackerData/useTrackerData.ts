@@ -20,7 +20,9 @@ import { useTrackerStatuses } from './useTrackerStatuses';
 import { countTrackerStats } from './count-tracker-stats';
 
 const useTrackerData = (options: TrackerDataOptions = {}) => {
-  const { initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null, gathersPlaces = false } = options;
+  const {
+    initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null, gathersPlaces = false, tellsPrizes = false,
+  } = options;
 
   const feed = useTrackerFeed();
   const eventStatus = useEventStatus();
@@ -48,7 +50,7 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
   const { checkRecords, effectiveCheckRecords, snapshot } = useTrackerStatuses({ placement, reading });
   const opened = useMemo(() => new Set([...snapshot].flatMap(([id, status]) => (status === 'completed' ? [id] : []))), [snapshot]);
   const { placementView, run: wholeRun } = useTrackerRun({
-    session: sessionState, runKind, checkRecords, inventory, completed, opened,
+    session: sessionState, runKind, checkRecords, inventory, completed, opened, tellsPrizes,
   });
 
   const tricks = useAskedTricks({ placement, feed, checks: effectiveCheckRecords, assumed });
