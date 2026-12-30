@@ -1,13 +1,14 @@
 /* @layer bridge-wasm @kind logic */
-import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import { claimOutlines } from './claim-outlines';
 import type { SceneDraft } from './height-scene.type';
 import { releaseGround } from './release-ground';
+import { softenLeaves } from './soften-leaves';
 
-const cleanEdges = (draft: SceneDraft, area: AreaPixels, { ground }: ShadowCastingProject): void => {
-  releaseGround(draft, area, new Set(ground));
+const cleanEdges = (draft: SceneDraft, area: AreaPixels, ground: ReadonlySet<number>): void => {
+  releaseGround(draft, area, ground);
   claimOutlines(draft, area);
+  softenLeaves(draft);
 };
 
 export { cleanEdges };
