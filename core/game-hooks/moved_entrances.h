@@ -14,9 +14,9 @@ void MovedEntrances_FrameEnd(void);
 // Before the overworld loads: Link comes out of the door that leads to the place he leaves.
 void GameHook_LeaveByMovedDoor(void);
 
-// The world bit after Agahnim's warp. The game flips it, which is wrong for a tower entered from the
-// Dark World: the warp always ends on the pyramid.
-uint8 GameHook_WorldAfterAgahnim(uint8 flipped);
+// The world bit after a fight with Agahnim, which always ends on the pyramid. The game flips it after the
+// first and leaves it after the second, right only while each tower stands in its own world.
+uint8 GameHook_WorldAfterAgahnim(uint8 vendored);
 
 // Where a place stands now. |place| is its entrance number.
 typedef struct {
@@ -37,8 +37,9 @@ bool MapMark_IsInOtherWorld(int mark);
 // Moves a mark to the door of its dungeon. Answers false and changes nothing when it did not move.
 bool MapMark_FindDoor(int mark, uint16 *x, uint16 *y, bool *dark);
 
-// The spot the game's own map is about to place: the mark asked for last stands at its door.
+// The game's own map asks for each mark before it draws it: whether to skip it, because its door is not
+// known or stands in the other world. The spot it places next is then the door of that mark.
+bool GameHook_MapMarkElsewhere(int mark);
 void GameHook_MapMarkSpot(uint16 *x, uint16 *y);
-void MapMark_IsNext(int mark);
 
 #endif  // MOVED_ENTRANCES_H

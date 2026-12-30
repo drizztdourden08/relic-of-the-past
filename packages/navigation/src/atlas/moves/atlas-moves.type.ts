@@ -23,6 +23,9 @@ interface DoorPair {
   back: AtlasWay;
 }
 
-type PairOf = (door: AtlasDoor) => DoorPair | undefined;
+interface DoorPairs {
+  of: (door: AtlasDoor) => DoorPair | undefined;
+  into: ReadonlyMap<AtlasPlaceId, readonly AtlasPlaceId[]>;
+}
 
-export type { AtlasDoorMove, AtlasMoves, AtlasPlaces, PairOf };
+export type { AtlasDoorMove, AtlasMoves, AtlasPlaces, DoorPairs };
