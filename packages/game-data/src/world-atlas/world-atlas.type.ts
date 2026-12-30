@@ -26,6 +26,7 @@ interface AtlasWay {
   cost: number;
   needs?: readonly string[];
   entrance?: number;
+  asLink?: boolean;
 }
 
 interface AtlasPlaceRecord {
