@@ -20,6 +20,7 @@ interface LaidTiles {
 interface RoomFix {
   surround?: number[];
   keepsSurround?: boolean;
+  inside?: [col: number, row: number, cols: number, rows: number][];
 }
 
 interface AddedLamp extends LaidTiles {
