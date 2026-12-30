@@ -3,30 +3,29 @@
 // one a trap wears comes from its kind and the place, so it does not change while Link looks at it and the
 // same kind wears something else elsewhere.
 //
-// A native look draws through the ordinary receipt of that item in the world. Over Link's head the receipt
-// is the magic refill (seed_traps.c), so the item's tiles, row and size are put over it as long as it is up.
+// That holds for the shelf and the ground, where a native look draws through the ordinary receipt of its item.
+// Once Link has the trap the receipt is the magic refill (seed_traps.c), and it shows what the trap is: he
+// starts (trap_start.c), then holds up its own picture (trap_reveal_art.c).
 #include "game_hooks_internal.h"
 #include "decode_slot.h"
-#include "src/load_gfx.h"
 #include "src/sprite.h"
 #include "traps/seed_traps.h"
+#include "traps/trap_reveal.h"
 
 enum { kLooks = 8,
        kSkullLook = 0xff,
        kNativeIds = 76,
        kSkullRow = 4,
-       kAnimatedRow = 5,
        kWideSize = 2,
        kNarrowDx = 4,
        kNarrowDy = 2,
        kHoldUpReceipt = 0x22,
+       kFramesPerDrawing = 4,
        kAncillas = 10 };
 
 static uint8 g_looks[kLooks] = {kSkullLook, kSkullLook, kSkullLook, kSkullLook, kSkullLook, kSkullLook, kSkullLook, kSkullLook};
 static bool g_bound;
-static uint8 g_held_row;
-static uint8 g_held_shape;
-static uint8 g_held_art[kTrapPictureBytes];
+static uint8 g_held_art[kTrapDrawings][kTrapPictureBytes];
 
 // Look |slot| of the list: the receipt id of an item, anything else is the skull.
 EMSCRIPTEN_KEEPALIVE
@@ -52,26 +51,23 @@ uint8 TrapLook_Of(uint8 item) {
 }
 
 void TrapLook_Bind(uint8 item) {
-  uint8 look = LookOf(item);
+  TrapKind kind = (TrapKind)(item - kTrapFirstId);
+  for (int step = 0; step < kTrapDrawings; step++) TrapReveal_Draw(kind, step, g_held_art[step]);
   g_bound = true;
-  if (look == kSkullLook) {
-    memcpy(g_held_art, TrapPicture_Skull(), sizeof(g_held_art));
-    memcpy(g_ram + DECODE_SLOT_ADDR, g_held_art, sizeof(g_held_art));
-    g_held_row = kSkullRow;
-    g_held_shape = kWideSize;
-    return;
-  }
-  DecodeAnimatedSpriteTile_variable(kReceiveItemGfx[look]);
-  memcpy(g_held_art, g_ram + DECODE_SLOT_ADDR, sizeof(g_held_art));
-  g_held_row = sign8(kWishPond2_OamFlags[look]) ? kAnimatedRow : kWishPond2_OamFlags[look];
-  g_held_shape = kReceiveItem_Tab1[look];
+  TrapStart_Begin();
+  memset(g_ram + DECODE_SLOT_ADDR, 0, kTrapPictureBytes);
+}
+
+static const uint8 *ShownArt(int k) {
+  static const uint8 kNothing[kTrapPictureBytes];
+  return TrapStart_Holds(k) ? kNothing : g_held_art[frame_counter / kFramesPerDrawing % kTrapDrawings];
 }
 
 void TrapLook_FrameEnd(void) {
   if (!g_bound) return;
   for (int k = 0; k < kAncillas; k++) {
     if (ancilla_type[k] != kHoldUpReceipt || ancilla_item_to_link[k] != kTrapReceipt) continue;
-    memcpy(g_ram + DECODE_SLOT_ADDR, g_held_art, sizeof(g_held_art));
+    memcpy(g_ram + DECODE_SLOT_ADDR, ShownArt(k), kTrapPictureBytes);
     return;
   }
   g_bound = false;
@@ -90,17 +86,17 @@ uint8 TrapLook_WorldShape(uint8 grant, uint8 native) {
 }
 
 uint8 TrapLook_HeldRow(uint8 item, uint8 native) {
-  return g_bound && item == kTrapReceipt ? g_held_row : native;
+  return g_bound && item == kTrapReceipt ? kSkullRow : native;
 }
 
 uint8 TrapLook_HeldShape(uint8 item, uint8 native) {
-  return g_bound && item == kTrapReceipt ? g_held_shape : native;
+  return g_bound && item == kTrapReceipt ? kWideSize : native;
 }
 
-// The refill is a narrow receipt: a wide look stands four pixels further left, and two higher when the
+// The refill is a narrow receipt: a wide picture stands four pixels further left, and two higher when the
 // item came out of a chest or a hand.
 void TrapLook_SpawnOffset(uint8 item, int *x, int *y) {
-  if (!g_bound || item != kTrapReceipt || g_held_shape == kReceiveItem_Tab1[item]) return;
+  if (!g_bound || item != kTrapReceipt) return;
   *x -= kNarrowDx;
   if (item_receipt_method == 1 || item_receipt_method == 2) *y -= kNarrowDy;
 }

@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_dark_link_internal.h"
+#include "traps/trap_reveal.h"
 
 #include <string.h>
 
@@ -53,8 +54,11 @@ static uint8 s_pose, s_frame;
 // The engine's player draw picks the pose from the player's state. While the boss is being
 // drawn the pose and frame are the boss's own.
 void GbaAlttp_LinkPose(uint8 *pose, uint8 *frame) {
-  if (!s_drawing)
+  if (!s_drawing) {
+    // The start he gives at a trap (traps/trap_start.c).
+    TrapStart_Pose(pose, frame);
     return;
+  }
   *pose = s_pose;
   *frame = s_frame;
 }
