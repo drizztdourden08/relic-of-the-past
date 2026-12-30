@@ -19156,10 +19156,10 @@
         {
           "id": "lamp-seal",
           "x": 160,
-          "y": 200,
-          "height": 30,
-          "radius": 96,
-          "strength": 0.9,
+          "y": 204,
+          "height": 26,
+          "radius": 130,
+          "strength": 1.4,
           "color": "#9fb4ff"
         }
       ],
@@ -23423,6 +23423,36 @@
       ]
     },
     {
+      "id": "dw-wall-4",
+      "name": "Village wall",
+      "cols": 2,
+      "rows": 2,
+      "tiles": [
+        "3wp732",
+        "16jwgcw",
+        "1e7bhax",
+        "38l0v2"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 8,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
       "id": "dw-wall-5",
       "name": "Village wall",
       "cols": 2,
@@ -23541,13 +23571,15 @@
       ]
     },
     {
-      "id": "dw-wall-10",
+      "id": "dw-wall-9",
       "name": "Village wall",
-      "cols": 1,
+      "cols": 2,
       "rows": 2,
       "tiles": [
-        "3wp732",
-        "1e7bhax"
+        "by05am",
+        "fvtt2o",
+        "by05am",
+        "fvtt2o"
       ],
       "outline": null,
       "lamps": [],
@@ -23556,20 +23588,20 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 8,
+          "width": 16,
           "height": 16,
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 8,
+          "front": 0,
           "rise": 0,
           "flatTop": 0,
-          "lift": 0
+          "lift": 8
         }
       ]
     },
     {
-      "id": "dw-wall-11",
+      "id": "dw-wall-10",
       "name": "Village wall",
       "cols": 2,
       "rows": 2,
@@ -23599,13 +23631,15 @@
       ]
     },
     {
-      "id": "dw-wall-15",
+      "id": "dw-wall-14",
       "name": "Village wall",
-      "cols": 1,
+      "cols": 2,
       "rows": 2,
       "tiles": [
         "by05am",
-        "by05am"
+        "fvtt2o",
+        "by05am",
+        "a30z4p"
       ],
       "outline": null,
       "lamps": [],
@@ -23614,7 +23648,7 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 8,
+          "width": 16,
           "height": 16,
           "shape": "block",
           "outline": "box",
@@ -23627,7 +23661,7 @@
       ]
     },
     {
-      "id": "dw-wall-16",
+      "id": "dw-wall-15",
       "name": "Village wall",
       "cols": 2,
       "rows": 2,
@@ -23657,7 +23691,7 @@
       ]
     },
     {
-      "id": "dw-wall-17",
+      "id": "dw-wall-16",
       "name": "Village wall",
       "cols": 2,
       "rows": 2,
@@ -23687,7 +23721,7 @@
       ]
     },
     {
-      "id": "dw-wall-18",
+      "id": "dw-wall-17",
       "name": "Village wall",
       "cols": 1,
       "rows": 2,
@@ -23715,12 +23749,14 @@
       ]
     },
     {
-      "id": "dw-wall-19",
+      "id": "dw-wall-18",
       "name": "Village wall",
-      "cols": 1,
+      "cols": 2,
       "rows": 2,
       "tiles": [
+        "by05am",
         "fvtt2o",
+        "nhl4il",
         "fvtt2o"
       ],
       "outline": null,
@@ -23730,7 +23766,7 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 8,
+          "width": 16,
           "height": 16,
           "shape": "block",
           "outline": "box",
@@ -39297,21 +39333,39 @@
       "ignored": [],
       "lamps": [
         {
-          "id": "lamp-tree-1",
+          "id": "lamp-tree-1-crown",
           "x": 304,
-          "y": 194,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 182,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ff8f9c"
         },
         {
-          "id": "lamp-tree-2",
+          "id": "lamp-tree-1-ground",
+          "x": 304,
+          "y": 216,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ff8f9c"
+        },
+        {
+          "id": "lamp-tree-2-crown",
           "x": 400,
-          "y": 194,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 182,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
+          "color": "#ff8f9c"
+        },
+        {
+          "id": "lamp-tree-2-ground",
+          "x": 400,
+          "y": 216,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
           "color": "#ff8f9c"
         }
       ],
@@ -39356,21 +39410,39 @@
       "ignored": [],
       "lamps": [
         {
-          "id": "lamp-tree-1",
+          "id": "lamp-tree-1-crown",
           "x": 384,
-          "y": 194,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 182,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ff8f9c"
         },
         {
-          "id": "lamp-tree-2",
+          "id": "lamp-tree-1-ground",
+          "x": 384,
+          "y": 216,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ff8f9c"
+        },
+        {
+          "id": "lamp-tree-2-crown",
           "x": 880,
-          "y": 850,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 838,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
+          "color": "#ff8f9c"
+        },
+        {
+          "id": "lamp-tree-2-ground",
+          "x": 880,
+          "y": 872,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
           "color": "#ff8f9c"
         }
       ],
@@ -39391,21 +39463,39 @@
       "ignored": [],
       "lamps": [
         {
-          "id": "lamp-tree-1",
+          "id": "lamp-tree-1-crown",
           "x": 384,
-          "y": 706,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 694,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#b08aff"
         },
         {
-          "id": "lamp-tree-2",
+          "id": "lamp-tree-1-ground",
+          "x": 384,
+          "y": 728,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#b08aff"
+        },
+        {
+          "id": "lamp-tree-2-crown",
           "x": 640,
-          "y": 706,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 694,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
+          "color": "#b08aff"
+        },
+        {
+          "id": "lamp-tree-2-ground",
+          "x": 640,
+          "y": 728,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
           "color": "#b08aff"
         },
         {
@@ -39413,8 +39503,8 @@
           "x": 504,
           "y": 124,
           "height": 20,
-          "radius": 110,
-          "strength": 0.75,
+          "radius": 130,
+          "strength": 1.2,
           "color": "#ffc46a"
         }
       ],
@@ -40647,75 +40737,147 @@
       "ignored": [],
       "lamps": [
         {
-          "id": "lamp-tree-1",
+          "id": "lamp-tree-1-crown",
           "x": 848,
-          "y": 786,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 774,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ffb83c"
         },
         {
-          "id": "lamp-tree-2",
+          "id": "lamp-tree-1-ground",
+          "x": 848,
+          "y": 808,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-2-crown",
           "x": 784,
-          "y": 802,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 790,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ffb83c"
         },
         {
-          "id": "lamp-tree-3",
+          "id": "lamp-tree-2-ground",
+          "x": 784,
+          "y": 824,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-3-crown",
           "x": 664,
-          "y": 834,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 822,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ffb83c"
         },
         {
-          "id": "lamp-tree-4",
+          "id": "lamp-tree-3-ground",
+          "x": 664,
+          "y": 856,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-4-crown",
           "x": 712,
-          "y": 834,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 822,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ffb83c"
         },
         {
-          "id": "lamp-tree-5",
+          "id": "lamp-tree-4-ground",
+          "x": 712,
+          "y": 856,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-5-crown",
           "x": 640,
-          "y": 882,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 870,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ffb83c"
         },
         {
-          "id": "lamp-tree-6",
+          "id": "lamp-tree-5-ground",
+          "x": 640,
+          "y": 904,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-6-crown",
           "x": 688,
-          "y": 882,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 870,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ffb83c"
         },
         {
-          "id": "lamp-tree-7",
+          "id": "lamp-tree-6-ground",
+          "x": 688,
+          "y": 904,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-7-crown",
           "x": 560,
-          "y": 914,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 902,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
           "color": "#ffb83c"
         },
         {
-          "id": "lamp-tree-8",
+          "id": "lamp-tree-7-ground",
+          "x": 560,
+          "y": 936,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-8-crown",
           "x": 664,
-          "y": 930,
-          "height": 22,
-          "radius": 74,
-          "strength": 0.7,
+          "y": 918,
+          "height": 84,
+          "radius": 96,
+          "strength": 1.5,
+          "color": "#ffb83c"
+        },
+        {
+          "id": "lamp-tree-8-ground",
+          "x": 664,
+          "y": 952,
+          "height": 14,
+          "radius": 76,
+          "strength": 1.3,
           "color": "#ffb83c"
         }
       ],
