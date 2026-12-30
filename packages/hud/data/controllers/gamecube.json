@@ -3,10 +3,10 @@
   "$comment": "The four face pictures share one scale, and the drawn part is smaller than on other pads, so one fill for all four gives them their real proportions.",
   "fill": { "NORTH": 0.536, "WEST": 0.536, "EAST": 0.536, "SOUTH": 0.536 },
   "face": [
-    { "at": "NORTH", "x": 0.95, "y": 0 },
-    { "at": "WEST", "x": 0.1, "y": 2.15 },
-    { "at": "EAST", "x": 2.35, "y": 0.95 },
-    { "at": "SOUTH", "x": 1.15, "y": 1.35 }
+    { "at": "NORTH", "x": 1.03, "y": 0, "way": [0, -1] },
+    { "at": "WEST", "x": 0, "y": 1.44, "way": [-1, 0] },
+    { "at": "EAST", "x": 2.28, "y": 1.03, "way": [1, 0] },
+    { "at": "SOUTH", "x": 1.14, "y": 1.755, "way": [0, 1] }
   ],
   "dpad": [
     { "at": "DPAD_UP", "x": 1, "y": 0.1, "size": 0.9 },
