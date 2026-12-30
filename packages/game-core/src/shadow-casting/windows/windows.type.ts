@@ -91,4 +91,4 @@ interface LightSpot extends WindowHours {
 
 type Rgb = readonly [red: number, green: number, blue: number];
 
-export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, SpotLamp, WindowHours, WindowPatch };
+export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };

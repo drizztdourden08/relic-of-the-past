@@ -1,14 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import type { OutdoorDoor } from '@rotp/game-data';
 import type { AreaPixels } from '../area-tiles';
-import { CHANNEL_MASK, COLOR_SHIFTS, DARK_HOLE, HOLE_BOX, WIDE_HOLE_BOX } from './windows.constants';
+import { CHANNEL_MASK, COLOR_SHIFTS, DARK_HOLE, FULL_CHANNEL, HOLE_BOX, WIDE_HOLE_BOX } from './windows.constants';
 import type { PixelBox } from './windows.type';
-
-const FULL = 255;
 
 const isHoleColor = (color: number, holes: readonly (readonly number[])[]): boolean => {
   const channels = COLOR_SHIFTS.map((shift) => (color >> shift) & CHANNEL_MASK);
-  return Math.max(...channels) <= DARK_HOLE || holes.some((hole) => channels.every((channel, at) => channel === Math.round(((hole[at] ?? 0) * CHANNEL_MASK) / FULL)));
+  return Math.max(...channels) <= DARK_HOLE || holes.some((hole) => channels.every((channel, at) => channel === Math.round(((hole[at] ?? 0) * CHANNEL_MASK) / FULL_CHANNEL)));
 };
 
 const holePixels = ({ kind, left, top }: OutdoorDoor, { entries, palette, width, height }: AreaPixels): { box: PixelBox; isHole: Uint8Array } => {
