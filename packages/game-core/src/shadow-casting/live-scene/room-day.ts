@@ -1,31 +1,31 @@
 /* @layer bridge-wasm @kind logic */
-import type { ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
+import type { RoomSky, ShadowCastingProject } from '../../shadow-casting-types';
 import { moodAtHour, nightShare } from '../day-cycle';
 import { colorOf } from '../renderer/color-of';
-import type { LightColor, RoomDay } from '../renderer/renderer.type';
-import { GREY_DAY, HALF_DAY, HOUR_STEPS, MOON_IN_ROOMS, NOON, ROOM_SUN } from './live-scene.constants';
+import type { RoomDay } from '../renderer/renderer.type';
 import type { DayColors } from './live-scene.type';
+import { FULL_SUN, HALF_DAY, HOUR_STEPS, NO_DAY, NOON } from './live-scene.constants';
 import { mixedColor } from './mixed-color';
 
-const clearDay = (mood: ShadowMood | null): DayColors => {
-  const { color, strength } = mood?.sun ?? { color: ROOM_SUN.color, strength: ROOM_SUN.full };
-  return {
-    sun: colorOf(color, ROOM_SUN.strength * Math.min(1, strength / ROOM_SUN.full)), sky: colorOf(ROOM_SUN.sky, ROOM_SUN.skyStrength),
-    pane: mixedColor(ROOM_SUN.pane, colorOf(color, 1), 0.5), soft: ROOM_SUN.soft,
-  };
+const colorsOf = ({ tint, beam, sky, pane, soft }: RoomSky): DayColors => ({ sun: colorOf(tint, beam), sky: colorOf(tint, sky), pane, soft });
+
+const clearDay = (sun: RoomSky, { moods, cycles }: ShadowCastingProject, hour: number): DayColors => {
+  const mood = moodAtHour(moods, cycles.light, hour), colors = colorsOf(sun);
+  if (!mood) return colors;
+  const { color, strength } = mood.sun;
+  return { ...colors, sun: colorOf(color, sun.beam * Math.min(1, strength / FULL_SUN)), pane: mixedColor(sun.pane, colorOf(color, 1), 0.5) };
 };
 
-const greyDay = (): DayColors => ({ sun: colorOf(GREY_DAY.color, GREY_DAY.beam), sky: colorOf(GREY_DAY.color, GREY_DAY.sky), pane: GREY_DAY.pane, soft: GREY_DAY.soft });
-
-const roomDay = ({ moods, cycles }: ShadowCastingProject, wholeHour: number, isRaining: boolean): RoomDay => {
+const roomDay = (project: ShadowCastingProject, wholeHour: number, isRaining: boolean): RoomDay => {
+  const { daylight } = project.rooms;
+  if (!daylight) return NO_DAY;
   const hour = Math.round(wholeHour * HOUR_STEPS) / HOUR_STEPS, night = nightShare(hour);
-  const { sun, sky, pane, soft } = isRaining ? greyDay() : clearDay(moodAtHour(moods, cycles.light, hour));
+  const day = isRaining ? colorsOf(daylight.rain) : clearDay(daylight.sun, project, hour);
+  const moon = colorsOf(isRaining ? { ...daylight.moon, beam: daylight.moon.inRain } : daylight.moon);
   const lean = Math.min(1, Math.max(-1, (hour - NOON) / HALF_DAY));
-  const moon = (strength: number): LightColor => colorOf(MOON_IN_ROOMS.color, strength);
   return {
-    lean: night > 0.5 ? MOON_IN_ROOMS.lean : lean * ROOM_SUN.lean, steep: ROOM_SUN.steep - (ROOM_SUN.steep - ROOM_SUN.low) * Math.abs(lean) * (1 - night), soft,
-    sun: mixedColor(sun, moon(isRaining ? MOON_IN_ROOMS.wet : MOON_IN_ROOMS.strength), night), sky: mixedColor(sky, moon(MOON_IN_ROOMS.sky), night),
-    pane: mixedColor(pane, MOON_IN_ROOMS.pane, night),
+    lean: night > 0.5 ? daylight.moonLean : lean * daylight.lean, steep: daylight.steep - (daylight.steep - daylight.steepLow) * Math.abs(lean) * (1 - night),
+    soft: day.soft, sun: mixedColor(day.sun, moon.sun, night), sky: mixedColor(day.sky, moon.sky, night), pane: mixedColor(day.pane, moon.pane, night),
   };
 };
 

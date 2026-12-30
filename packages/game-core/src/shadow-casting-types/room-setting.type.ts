@@ -21,11 +21,30 @@ interface AddedLamp {
   words: number[][];
 }
 
+interface RoomSky {
+  tint: string;
+  beam: number;
+  sky: number;
+  soft: number;
+  pane: [red: number, green: number, blue: number];
+}
+
+interface RoomDaylight {
+  sun: RoomSky;
+  rain: RoomSky;
+  moon: RoomSky & { inRain: number };
+  lean: number;
+  moonLean: number;
+  steep: number;
+  steepLow: number;
+}
+
 interface RoomSettings {
+  daylight: RoomDaylight | null;
   showsAdded: boolean;
   added: AddedLamp[];
   places: Record<string, RoomBase>;
   rooms: Record<string, Partial<RoomBase>>;
 }
 
-export type { AddedLamp, RoomBase, RoomSettings };
+export type { AddedLamp, RoomBase, RoomDaylight, RoomSettings, RoomSky };

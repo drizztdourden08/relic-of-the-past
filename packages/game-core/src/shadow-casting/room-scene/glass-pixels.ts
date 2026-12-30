@@ -9,11 +9,12 @@ const brightened = (color: GlassPixel['color']): GlassPixel['color'] => {
   return [color[0] * gain, color[1] * gain, color[2] * gain];
 };
 
+const bitsOf = (row: string): boolean[] => [...row].flatMap((digit) => [8, 4, 2, 1].map((bit) => (parseInt(digit, 16) & bit) > 0));
+
 const glassPixels = ({ drawing: { glow, width, height }, left, top, isMirrored, isFlipped }: RoomLight, colorAt: ColorAt): GlassPixel[] =>
   glow.flatMap(({ color, strength, rows }) => rows.flatMap((row, down) => {
     const fixed = color.startsWith('#') ? colorOf(color, FULL_CHANNEL) : GLASS_COLORS.get(color);
-    const bits = [...row].flatMap((digit) => [8, 4, 2, 1].map((bit) => (parseInt(digit, 16) & bit) > 0));
-    return bits.flatMap((isOn, across): GlassPixel[] => {
+    return bitsOf(row).flatMap((isOn, across): GlassPixel[] => {
       if (!isOn || across >= width) return [];
       const x = left + (isMirrored ? width - 1 - across : across), y = top + (isFlipped ? height - 1 - down : down);
       return [{ x, y, share: strength, color: fixed ?? brightened(colorAt(x, y)) }];

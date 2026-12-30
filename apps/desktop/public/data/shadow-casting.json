@@ -14854,6 +14854,46 @@
     ]
   },
   "rooms": {
+    "daylight": {
+      "sun": {
+        "tint": "#d6e6ff",
+        "beam": 3.2,
+        "sky": 0.55,
+        "soft": 0.045,
+        "pane": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rain": {
+        "tint": "#b4c2d4",
+        "beam": 0.9,
+        "sky": 0.5,
+        "soft": 0.3,
+        "pane": [
+          0.68,
+          0.74,
+          0.82
+        ]
+      },
+      "moon": {
+        "tint": "#8fb0ff",
+        "beam": 0.42,
+        "sky": 0.12,
+        "soft": 0.045,
+        "pane": [
+          0.33,
+          0.39,
+          0.52
+        ],
+        "inRain": 0.1
+      },
+      "lean": 0.85,
+      "moonLean": 0.4,
+      "steep": 0.8,
+      "steepLow": 0.42
+    },
     "showsAdded": false,
     "added": [
       {"room": "0f2", "kind": "torch", "x": 322, "y": 379, "left": 314, "top": 371, "words": [[3520, 19904], [3521, 19905]]},
@@ -14946,6 +14986,6 @@
         "windows": 1
       }
     },
-    "rooms": {}
+    "rooms": {"32": {"dayStrength": 0.95, "nightStrength": 0.42, "corners": 0.9}}
   }
 }

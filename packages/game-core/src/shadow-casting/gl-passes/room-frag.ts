@@ -94,7 +94,8 @@ void main() {
   vec2 area = v_at + u_view;
   bool isOff = mask.r == 4u || mask.r == 5u || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
   if (isOff || any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) {
-    o_color = vec4(art, 1.0);
+    vec3 sky = mask.r == 5u ? mix(vec3(1.0), min(vec3(1.0), u_pane * 1.1), u_strength) : vec3(1.0);
+    o_color = vec4(art * sky, 1.0);
     return;
   }
   bool isSprite = mask.r == 6u && mask.g > 0u;
