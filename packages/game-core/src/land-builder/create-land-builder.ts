@@ -3,40 +3,46 @@ import { adoptLand } from './adopt-land';
 import { copyTiles } from './copy-tiles';
 import { isSameOrder } from './is-same-order';
 import { KEPT_LANDS } from './land-builder.constants';
-import type { KnownLand, LandBuilder, LandMaker, LandOrder } from './land-builder.type';
+import type { KnownLand, LandBuilder, LandJob, LandMaker } from './land-builder.type';
 import { renewedLand } from './renewed-land';
+import { samePictures } from './same-pictures';
+import { stillPictures } from './still-pictures';
 
 const createLandBuilder = (make: LandMaker): LandBuilder => {
-  const now: { known: readonly KnownLand[]; working: LandOrder | null; waiting: LandOrder | null } = { known: [], working: null, waiting: null };
+  const now: { known: readonly KnownLand[]; working: LandJob | null; waiting: LandJob | null } = { known: [], working: null, waiting: null };
 
   const keep = (land: KnownLand): void => {
     now.known = [...now.known.filter(({ order }) => order.area !== land.order.area), land].slice(-KEPT_LANDS);
   };
 
-  const start = (order: LandOrder): void => {
-    now.working = order;
+  const start = (job: LandJob): void => {
+    now.working = job;
     const goOn = (): void => {
       const next = now.waiting;
       now.working = null;
       now.waiting = null;
       if (next) start(next);
     };
-    make(order).then((built) => { if (built) keep({ order, built: adoptLand(order, built) }); }).then(goOn, goOn);
+    make(job.order).then((built) => { if (built) keep({ ...job, built: adoptLand(job.order, built) }); }).then(goOn, goOn);
   };
 
   return {
     of: ({ isAhead = false, ...order }) => {
       if (!order.project.screens[order.area]) return null;
-      const found = now.known.find((land) => isSameOrder(land.order, order));
+      const found = now.known.find((land) => isSameOrder(land, order));
       if (found) {
         if (!isAhead) keep(found);
         return found.built;
       }
       if (isSameOrder(now.working, order) || isSameOrder(now.waiting, order) || (isAhead && now.working)) return null;
-      const copied = { ...order, tiles: copyTiles(order.tiles) };
-      if (now.working) now.waiting = copied;
-      else start(copied);
+      const job: LandJob = { order: { ...order, tiles: copyTiles(order.tiles) }, pictures: stillPictures(order.tiles) };
+      if (now.working) now.waiting = job;
+      else start(job);
       return null;
+    },
+    before: ({ area, project, tiles }) => {
+      const land = now.known.find(({ order }) => order.area === area && order.project === project && order.tiles.cols === tiles.cols);
+      return land && samePictures(land.pictures, tiles) ? { scene: land.built.scene, words: land.order.tiles.words } : null;
     },
     renew: (before, scene, words) => { now.known = now.known.map((land) => (land.built.scene === before ? renewedLand(land, scene, words) : land)); },
   };

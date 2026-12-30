@@ -8,8 +8,9 @@ import { cloudedMood } from './clouded-mood';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
-import { isCut } from './is-cut';
 import { isLit } from './is-lit';
+import { isSeen } from './is-seen';
+import { isSliding } from './is-sliding';
 import { PLAYED_MODULES } from './live-scene.constants';
 import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
@@ -24,13 +25,14 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
   const inside = createLiveRoom(renderer, mixer);
 
   const follow = ({ project, core, time }: LiveFrame): void => {
-    const isWanted = weatherNow.at(time).grove === 0 && isLit(project, core);
-    if (isCut(places.area(), core)) {
+    const isWanted = weatherNow.at(time).grove === 0 && isSeen(core);
+    if (isWanted) places.follow(project, core, time);
+    if (!places.isThere() && !isSliding(core)) {
       state.strength = 0;
       places.clear();
     }
-    if (isWanted) places.follow(project, core, time);
-    fadeLight(state, isWanted && places.list().length > 0, { clearness: core.isMisty && !isLayerHidden() ? project.mistStrength : 1, time });
+    const clearness = core.isMisty && !isLayerHidden() ? project.mistStrength : 1;
+    fadeLight(state, isWanted && isLit(project, core) && places.list().length > 0, { clearness, isDark: core.isDark, time });
   };
 
   const leaveOutside = (): void => {

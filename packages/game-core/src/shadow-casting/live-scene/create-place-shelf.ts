@@ -11,7 +11,7 @@ const createPlaceShelf = (renderer: ShadowRenderer): PlaceShelf => {
   return {
     shown: () => now.places,
     show,
-    arrive: (place) => show([...now.places.filter(({ area }) => area !== place.area).slice(-1), place]),
+    arrive: (place, isSliding) => show([...now.places.filter(({ area }) => isSliding && area !== place.area).slice(-1), place]),
     replace: (before, place) => { now.places = now.places.map((known) => (known === before ? place : known)); },
   };
 };

@@ -69,6 +69,7 @@ interface LivePlace {
   project: ShadowCastingProject;
   scene: LightScene;
   words: Uint16Array;
+  pictures: Uint16Array;
 }
 
 interface FreshTiles {
@@ -81,13 +82,14 @@ interface FreshTiles {
 interface PlaceShelf {
   shown: () => readonly LivePlace[];
   show: (places: readonly LivePlace[]) => void;
-  arrive: (place: LivePlace) => void;
+  arrive: (place: LivePlace, isSliding: boolean) => void;
   replace: (before: LivePlace, place: LivePlace) => void;
 }
 
 interface LivePlaces {
   list: () => readonly LivePlace[];
   area: () => number;
+  isThere: () => boolean;
   follow: (project: ShadowCastingProject, core: CoreLightFrame, time: number) => void;
   clear: () => void;
 }

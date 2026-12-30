@@ -19,8 +19,12 @@ interface LandWish extends LandOrder {
   isAhead?: boolean;
 }
 
-interface KnownLand {
+interface LandJob {
   order: LandOrder;
+  pictures: Uint16Array;
+}
+
+interface KnownLand extends LandJob {
   built: BuiltLand;
 }
 
@@ -28,7 +32,8 @@ type LandMaker = (order: LandOrder) => Promise<BuiltLand | null>;
 
 interface LandBuilder {
   of: (wish: LandWish) => BuiltLand | null;
+  before: (order: LandOrder) => { scene: LightScene; words: Uint16Array } | null;
   renew: (before: LightScene, scene: LightScene, words: Uint16Array) => void;
 }
 
-export type { BuiltLand, KnownLand, LandBuilder, LandMaker, LandOrder, LandWish };
+export type { BuiltLand, KnownLand, LandBuilder, LandJob, LandMaker, LandOrder, LandWish };

@@ -23,6 +23,7 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     isMisty: MIST_OVERLAYS.has(at('overlay')),
     hasPendant: at('pendants') !== 0,
     isFresh: at('isFresh') !== 0,
+    isDark: at('brightness') === 0,
     mainModule: at('mainModule'),
     submodule: at('submodule'),
     area: at('area'),
