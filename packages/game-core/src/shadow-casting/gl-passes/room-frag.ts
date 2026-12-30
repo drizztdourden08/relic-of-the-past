@@ -19,6 +19,7 @@ uniform sampler2D u_glass;
 uniform vec3 u_base;
 uniform vec3 u_pane;
 uniform float u_lampShare;
+uniform float u_corners;
 uniform float u_hasGlass;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
@@ -54,6 +55,11 @@ vec3 lampsAt(vec2 area, vec3 more) {
 
 vec3 softly(vec3 light) {
   return min(light, KNEE) + (1.0 - exp((KNEE - max(light, KNEE)) / BEND)) * BEND * 0.7;
+}
+
+float cornered(vec2 area) {
+  float openness = texture(u_marks, clamp(area, vec2(0.5), u_size - 0.5) / u_size).r;
+  return mix(u_corners, 1.0, smoothstep(0.38, 0.92, openness));
 }
 
 float shelter(vec2 area, vec2 frame) {
@@ -99,7 +105,7 @@ void main() {
   } else {
     float sheltered = isSprite ? 1.0 : mix(1.0, shelter(area, v_at), open);
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
-    color = litRoom(art, lampsAt(place, more) * open, beams, sheltered);
+    color = litRoom(art, lampsAt(place, more) * open, beams, sheltered * cornered(place));
   }
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
   vec4 pane = u_hasGlass > 0.5 && !isSprite ? texelFetch(u_glass, ivec2(area), 0) : vec4(0.0);

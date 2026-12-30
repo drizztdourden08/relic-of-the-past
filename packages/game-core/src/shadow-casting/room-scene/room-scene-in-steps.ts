@@ -12,6 +12,7 @@ import { roomLamps } from './room-lamps';
 import { roomLevels } from './room-levels';
 import { ROOM_SIDE, ROOM_SIZE, STANDING_HEIGHT } from './room-scene.constants';
 import type { GlassPixel, RoomLevels, RoomStep, RoomWork } from './room-scene.type';
+import { roomOpenness } from './room-openness';
 import { roomWindows } from './room-windows';
 import { shownTiles } from './shown-tiles';
 import { withStanding } from './with-standing';
@@ -19,6 +20,7 @@ import { withStanding } from './with-standing';
 const packStep = ({ tiles, shown, kinds, lights }: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
   markRoof(draft.sky, levels.isRoof);
+  draft.leaves.set(roomOpenness(levels.isWall));
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => glassPixels(light, colorAt);
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds)]);
   return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(lights.flatMap(pixelsOf)) }, base };

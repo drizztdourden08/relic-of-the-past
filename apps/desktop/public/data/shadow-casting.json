@@ -14842,50 +14842,62 @@
   "rooms": {
     "places": {
       "house": {
-        "day": "#e9ecff",
-        "dayStrength": 0.5,
+        "day": "#f4f2f4",
+        "dayStrength": 0.98,
         "night": "#ffc890",
-        "nightStrength": 0.42,
+        "nightStrength": 0.4,
+        "corners": 0.55,
+        "lampsByDay": 0.2,
         "lamps": 1,
         "windows": 1
       },
       "shop": {
-        "day": "#e9ecff",
-        "dayStrength": 0.56,
+        "day": "#f4f2f4",
+        "dayStrength": 1.0,
         "night": "#ffd09c",
-        "nightStrength": 0.5,
+        "nightStrength": 0.46,
+        "corners": 0.6,
+        "lampsByDay": 0.3,
         "lamps": 1,
         "windows": 1
       },
       "castle": {
-        "day": "#dfe4ff",
-        "dayStrength": 0.5,
+        "day": "#e6e9fb",
+        "dayStrength": 0.72,
         "night": "#b9bfe8",
-        "nightStrength": 0.38,
+        "nightStrength": 0.42,
+        "corners": 0.66,
+        "lampsByDay": 1,
         "lamps": 1,
         "windows": 1
       },
       "dungeon": {
         "day": "#dde2f6",
-        "dayStrength": 0.56,
+        "dayStrength": 0.62,
         "night": "#dde2f6",
-        "nightStrength": 0.56,
+        "nightStrength": 0.62,
+        "corners": 0.78,
+        "lampsByDay": 1,
         "lamps": 1,
         "windows": 1
       },
       "cave": {
         "day": "#dde2f6",
-        "dayStrength": 0.54,
+        "dayStrength": 0.58,
         "night": "#dde2f6",
-        "nightStrength": 0.5,
+        "nightStrength": 0.54,
+        "corners": 0.78,
+        "lampsByDay": 1,
         "lamps": 1,
         "windows": 1
       },
       "special": {
-        "day": "#e2e6ff",
-        "dayStrength": 0.44,
+        "day": "#e4e7fb",
+        "dayStrength": 0.58,
         "night": "#9fb0ee",
-        "nightStrength": 0.34,
+        "nightStrength": 0.36,
+        "corners": 0.7,
+        "lampsByDay": 1,
         "lamps": 1,
         "windows": 1
       }

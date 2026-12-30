@@ -4,9 +4,8 @@ import { moodAtHour, nightShare } from '../day-cycle';
 import { colorOf } from '../renderer/color-of';
 import type { LightColor, RoomDay } from '../renderer/renderer.type';
 import { GREY_DAY, HALF_DAY, HOUR_STEPS, MOON_IN_ROOMS, NOON, ROOM_SUN } from './live-scene.constants';
+import type { DayColors } from './live-scene.type';
 import { mixedColor } from './mixed-color';
-
-type DayColors = Pick<RoomDay, 'sun' | 'sky' | 'pane' | 'soft'>;
 
 const clearDay = (mood: ShadowMood | null): DayColors => {
   const { color, strength } = mood?.sun ?? { color: ROOM_SUN.color, strength: ROOM_SUN.full };

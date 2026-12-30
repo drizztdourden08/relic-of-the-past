@@ -4,6 +4,8 @@ interface RoomBase {
   dayStrength: number;
   night: string;
   nightStrength: number;
+  corners: number;
+  lampsByDay: number;
   lamps: number;
   windows: number;
 }

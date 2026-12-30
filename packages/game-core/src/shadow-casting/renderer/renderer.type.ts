@@ -45,6 +45,7 @@ interface RoomLook {
   ambient: number;
   flames: number;
   base: LightColor;
+  corners: number;
   lamps: number;
   day: RoomDay;
   plain: PlainPicture | null;

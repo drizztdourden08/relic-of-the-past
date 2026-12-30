@@ -10,12 +10,12 @@ import { roomBase } from './room-base';
 import { roomDay } from './room-day';
 
 const roomLook = ({ project, core }: LiveFrame, room: CoreRoom, { hour, flames }: { hour: number; flames: number }): RoomLook => {
-  const { day, dayStrength, night, nightStrength, lamps, windows } = roomBase(project.rooms, roomLightsOf(room.index)?.place, room.index);
-  const light = roomDay(project, hour, core.isRaining);
+  const { day, dayStrength, night, nightStrength, corners, lampsByDay, lamps, windows } = roomBase(project.rooms, roomLightsOf(room.index)?.place, room.index);
+  const darkness = nightShare(hour), light = roomDay(project, hour, core.isRaining);
   const scaled = ([red, green, blue]: LightColor): LightColor => [red * windows, green * windows, blue * windows];
   return {
-    ambient: 1 - room.darkness, flames, plain: room.original, lamps, day: { ...light, sun: scaled(light.sun), sky: scaled(light.sky) },
-    base: mixedColor(colorOf(day, dayStrength), colorOf(night, nightStrength), nightShare(hour)),
+    ambient: 1 - room.darkness, flames, plain: room.original, corners, lamps: lampsByDay * (1 - darkness) + lamps * darkness, day: { ...light, sun: scaled(light.sun), sky: scaled(light.sky) },
+    base: mixedColor(colorOf(day, dayStrength), colorOf(night, nightStrength), darkness),
   };
 };
 
