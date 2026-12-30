@@ -5,6 +5,7 @@ import { trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
 import { BIG_KEY_DOORS, DARK_ROOMS_NEED_LIGHT, SMALL_KEY_DOORS } from '@rotp/randomizer';
 import type { LocationKey, Placement } from '@rotp/randomizer';
 import type { LocationStatus, TrackerInput } from '@drizztdourden08/brock-randomizer/tracker';
+import { placementAsKnown } from '../../../game/moved-entrances';
 import { trackerLocationOf } from './rotp-tracker-location-of';
 import { STATUS_OF } from './rotp-tracker-statuses.constants';
 
@@ -23,7 +24,7 @@ const rosterOf = (placement: Placement): readonly CheckRecord[] => {
 
 const rotpStatuses = (input: TrackerInput<Placement>): ReadonlyMap<string, LocationStatus> => {
   const statuses = trackerStatuses({
-    placement: input.placement,
+    placement: placementAsKnown(input.placement),
     checks: rosterOf(input.placement),
     inventory: new Set(input.held as readonly ItemId[]),
     completed: input.completed as ReadonlySet<CheckId>,
