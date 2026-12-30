@@ -14,7 +14,7 @@ const paintHdGround = ({ renderer, live, picture }: GroundFrame): boolean => {
     return false;
   }
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
-  if (!core || !colors || !viewport || core.mask.width !== picture.width || core.mask.height !== picture.height) return false;
+  if (!core || !colors || !viewport || picture.width === 0 || picture.height === 0) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport);
   const scene = live.follow({ core, colors, left: viewLeft, top: viewTop + FIRST_GROUND_ROW });
   return scene !== null && renderer.render(picture, scene);

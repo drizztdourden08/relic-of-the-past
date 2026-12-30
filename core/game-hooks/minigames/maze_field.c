@@ -114,6 +114,11 @@ const uint16 *GameHook_Map16Table(const uint16 *vendored, uint32 bytes) {
   return g_table;
 }
 
+int GameHook_Map16Count(uint32 bytes) {
+  bool enlarged = MazeField_On() && g_table != NULL;
+  return (int)(enlarged ? g_table_tiles + kOwnTiles : bytes / (kTileWords * sizeof(uint16)));
+}
+
 static uint16 TileOf(uint16 value) {
   return value >= kOwnTileMark && value < kOwnTileMark + kOwnTiles ? (uint16)(g_table_tiles + value - kOwnTileMark) : value;
 }
