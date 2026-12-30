@@ -24,6 +24,7 @@
   "screens.label": "Aantal schermen",
   "screens.description": "Een kleine regel zegt hoeveel schermen er nog komen.",
   "news.screens": "{count, plural, one {Nog # scherm} other {Nog # schermen}}",
+  "news.fly": "Vlieg vanaf hier: {place}",
   "news.not-yet": "Je kunt daar nog niet komen.",
   "news.hidden": "Hier is iets verborgen.",
   "news.unknown": "Voor deze check is geen weg bekend.",
