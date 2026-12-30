@@ -8,7 +8,7 @@ const SPOT_REACH_PX = 12;
 const MOUSE_REACH_PX = 1;
 
 const ACTS_AT_ONCE: ReadonlySet<HudAction['do']> = new Set([
-  'choose', 'close', 'close-panel', 'options', 'page', 'save', 'save-quit', 'swap-picture',
+  'choose', 'close', 'close-panel', 'options', 'page', 'save', 'save-quit',
 ]);
 const ACTS_WHEN_HELD: ReadonlySet<HudAction['do']> = new Set(['assign', 'place']);
 const PICKS_UP: ReadonlySet<HudAction['do']> = new Set(['carry', 'pick']);

@@ -72,7 +72,6 @@ const HANDLERS: Handlers = {
   letter: (_action, { moment: { state, located } }) => letterUnder(state, located?.entry?.numbers),
   save: plain,
   'save-quit': plain,
-  'swap-picture': plain,
   options: ({ to }, { moment }) => ({ state: moment.state, effect: { do: 'options', to } }),
   close: (_action, { moment }) => leave(moment.state),
 };

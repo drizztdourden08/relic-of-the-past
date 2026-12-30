@@ -72,8 +72,6 @@
   "screen.title": "Vue du jeu",
   "menu.save-states": "États de sauvegarde",
   "menu.save-states-description": "Ouvrez les emplacements d'état de sauvegarde pendant la partie.",
-  "menu.original-picture": "Image originale",
-  "menu.original-picture-description": "Passer de l'image améliorée à l'image originale",
   "swipe.original": "Originale",
   "swipe.improved": "Améliorée",
   "swipe.nothing-on": "Aucune amélioration de l'image n'est activée",

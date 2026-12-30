@@ -34,7 +34,7 @@ void main() {
   float T = floor(u_time * 12.0) / 12.0 * u_move, light, s = v_side.z;
   if (v_side.x > 1.5) light = whirl(v_uv, T + 3.0, v_side.y);
   else { s = v_uv.x; light = ribbon(s, v_uv.y / mix(0.4, 1.0, smoothstep(u_total, u_total - 22.0, s)), T); light = max(light, sparks(s, v_uv.y, v_side.xy, T) * u_move);
-    if (u_trail != 0.0) { vec2 wound = braid(s, v_uv.y, u_time * u_move); edge = wound.y; light = max(wound.x, trail(s, v_uv.y, u_time * u_move) * (1.0 - edge)); } }
+    if (u_trail != 0.0) { vec2 wound = braid(s, v_uv.y, T); edge = wound.y; light = max(wound.x, trail(s, v_uv.y, T) * (1.0 - edge)); } }
   float keep = 1.0;
   float gone = u_from + (v_side.x > 1.5 ? -14.0 : 9.0) - s;
   keep *= gone < 0.0 ? smoothstep(0.0, 14.0, -gone) : 0.0;
@@ -43,8 +43,8 @@ void main() {
   float over = covered(v_at);
   keep *= mix(1.0, 0.22, over);
   light *= keep;
-  float level = floor(light * 3.6 + (dither(floor(v_at * u_grain)) - 0.5) * 0.85 + 0.42);
-  if (level < 2.0 && edge > 0.5 && dither(floor(v_at * u_grain)) < keep * 1.2) {
+  float level = floor(light * 3.6 + (dither(floor(v_at)) - 0.5) * 0.85 + 0.42);
+  if (level < 2.0 && edge > 0.5 && dither(floor(v_at)) < keep * 1.2) {
     float dark = 0.34 * u_strength * mix(1.0, u_light, 0.8);
     gl_FragColor = vec4(vec3(0.2, 0.11, 0.03) * dark, dark);
     return;

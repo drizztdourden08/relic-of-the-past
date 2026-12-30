@@ -31,13 +31,20 @@ const createSwipeEngine = ({ original, ribbon, look, isStill }: { original: HTML
   };
   const move = (viewport: ViewportInfo, now: SwipeRun, step: number): boolean => {
     const { target } = usePictureSwipeStore.getState();
-    run = isStill ? { ...now, share: target === now.to ? 1 : 0 } : stepRun(now, target, step);
+    run = isStill ? { ...now, share: target === now.to ? 1 : 0 } : stepRun(now, target, wayIn(step));
     if (isRunOver(run, target)) return end();
     drawRun({ original, ribbon, look }, { run, line, viewport, isRight: target === run.to, seconds });
     return true;
   };
 
   return {
+    prepare: (game: HTMLCanvasElement, viewport: ViewportInfo): void => {
+      if (run || usePictureSwipeStore.getState().isMoving) return;
+      painter.paint(original, game);
+      drawRun({ original, ribbon, look }, { run: { to: 'original', share: 0.5, frames: 0 }, line, viewport, isRight: true, seconds: 0 });
+      line?.clear();
+      painter.rest();
+    },
     frame: (game: HTMLCanvasElement, viewport: ViewportInfo, time: number): boolean => {
       const { target, isMoving } = usePictureSwipeStore.getState();
       const step = before > 0 ? Math.min(LONGEST_STEP_SECONDS, (time - before) / 1000) : 0;

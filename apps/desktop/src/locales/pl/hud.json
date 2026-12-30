@@ -252,8 +252,6 @@
   "schema.action.save": "Zapisz",
   "schema.action.save-close": "i graj dalej",
   "schema.action.save-quit": "Zapisz i wyjdź",
-  "schema.action.swap-picture": "Pokaż oryginalny obraz",
-  "schema.action.swap-picture.note": "Przełącza między ulepszonym a oryginalnym obrazem. Ponowne naciśnięcie wraca.",
   "schema.action.options": "Otwórz ustawienia",
   "schema.action.close": "Zamknij menu",
   "variable.owned.note": "1, gdy masz ten wpis.",

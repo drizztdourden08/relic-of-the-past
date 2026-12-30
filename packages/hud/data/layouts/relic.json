@@ -5511,7 +5511,7 @@
                     "with": {
                       "start": "1",
                       "act": {"do": "close"},
-                      "aboutTop": 105,
+                      "aboutTop": 97,
                       "words": {
                         "en": "Continue", "de": "Weiter", "es": "Continuar", "fr": "Continuer", "it": "Continua",
                         "ja": "つづける", "nl": "Verder", "pl": "Dalej", "pt": "Continuar", "sv": "Fortsätt"
@@ -5523,33 +5523,7 @@
                       }
                     }
                   },
-                  "margin": {"top": 40},
-                  "place": {"column": 1, "row": 1}
-                },
-                {
-                  "kind": "element",
-                  "id": "file-picture",
-                  "element": {
-                    "type": "part",
-                    "name": "choice",
-                    "with": {
-                      "act": {"do": "swap-picture", "close": true},
-                      "aboutTop": 81,
-                      "words": {
-                        "en": "Original picture", "de": "Originalbild", "es": "Imagen original", "fr": "Image originale",
-                        "it": "Immagine originale", "ja": "オリジナル画面", "nl": "Origineel beeld", "pl": "Oryginalny obraz",
-                        "pt": "Imagem original", "sv": "Originalbild"
-                      },
-                      "text": {
-                        "en": "Shows the game as it was, or improved again.", "de": "Zeigt das Spiel wie früher oder wieder verbessert.",
-                        "es": "Muestra el juego como era, o mejorado de nuevo.", "fr": "Montre le jeu d'origine, ou amélioré à nouveau.",
-                        "it": "Mostra il gioco com'era, o di nuovo migliorato.", "ja": "元の画面と改良した画面を切り替える。",
-                        "nl": "Toont het spel zoals het was, of weer verbeterd.", "pl": "Pokazuje grę jak dawniej albo znów ulepszoną.",
-                        "pt": "Mostra o jogo como era, ou melhorado de novo.", "sv": "Visar spelet som det var, eller förbättrat igen."
-                      }
-                    }
-                  },
-                  "margin": {"top": 64},
+                  "margin": {"top": 48},
                   "place": {"column": 1, "row": 1}
                 },
                 {
@@ -5560,7 +5534,7 @@
                     "name": "choice",
                     "with": {
                       "act": {"do": "save-quit"},
-                      "aboutTop": 57,
+                      "aboutTop": 62,
                       "words": {
                         "en": "Save and quit", "de": "Speichern und beenden", "es": "Guardar y salir", "fr": "Sauver et quitter",
                         "it": "Salva ed esci", "ja": "セーブして終わる", "nl": "Opslaan en stoppen", "pl": "Zapisz i wyjdź",
@@ -5575,7 +5549,7 @@
                       }
                     }
                   },
-                  "margin": {"top": 88},
+                  "margin": {"top": 83},
                   "place": {"column": 1, "row": 1}
                 },
 {"kind": "container", "id": "main-buttons", "$comment": "The buttons with a job of their own: action, cancel and the map.", "direction": "row", "gap": {"x": 3}, "align": "center", "margin": {"top": 111}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "slot_count >= 1"}, "children": [{"kind": "element", "id": "role-each", "element": {"type": "repeat", "list": {"from": "roles"}, "child": {"kind": "container", "id": "role", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "center", "size": {"w": {"px": 56}, "h": {"px": 16}}, "focus": {"presses": [{"on": "slot-any", "act": {"do": "assign"}, "hint": {"words": {"en": "Press the button you want", "de": "Drücke die gewünschte Taste", "es": "Pulsa el botón que quieras", "fr": "Appuyez sur le bouton voulu", "it": "Premi il tasto che vuoi", "ja": "使いたいボタンを押す", "nl": "Druk op de knop die je wilt", "pl": "Naciśnij wybrany przycisk", "pt": "Aperte o botão que quiser", "sv": "Tryck på knappen du vill ha"}}}]}, "children": [{"kind": "element", "id": "role-paper", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "opacity": 0, "style": {"background": "rgba(232, 220, 192, 0.16)", "border": {"width": 0.8, "color": "$paper-line"}, "radius": 3}, "states": [{"if": "focused == 1", "opacity": 1}]}, {"kind": "container", "id": "role-face", "direction": "row", "gap": {"x": 3}, "align": "center", "margin": {"left": 4}, "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "role-button", "element": {"type": "switch", "cases": [{"when": "index == 1", "node": {"kind": "element", "id": "role-button-cancel", "element": {"type": "glyph", "press": "cancel"}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}}}, {"when": "index == 2", "node": {"kind": "element", "id": "role-button-map", "element": {"type": "glyph", "press": "map"}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}}}], "otherwise": {"kind": "element", "id": "role-button-action", "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}}}}, {"kind": "element", "id": "role-name", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "sans", "size": 5.6, "weight": 500}, "color": "$cream", "slant": true, "align": "start"}, "max": {"w": 39}}]}]}}}]}

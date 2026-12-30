@@ -252,8 +252,6 @@
   "schema.action.save": "Salvar",
   "schema.action.save-close": "e continuar jogando",
   "schema.action.save-quit": "Salvar e sair",
-  "schema.action.swap-picture": "Mostrar a imagem original",
-  "schema.action.swap-picture.note": "Alterna entre a imagem melhorada e a original. Apertar de novo volta.",
   "schema.action.options": "Abrir as configurações",
   "schema.action.close": "Fechar o menu",
   "variable.owned.note": "1 quando você tem esta entrada.",

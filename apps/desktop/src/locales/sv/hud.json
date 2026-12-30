@@ -252,8 +252,6 @@
   "schema.action.save": "Spara",
   "schema.action.save-close": "och spela vidare",
   "schema.action.save-quit": "Spara och avsluta",
-  "schema.action.swap-picture": "Visa originalbilden",
-  "schema.action.swap-picture.note": "Växlar mellan den förbättrade bilden och originalet. Ett tryck till går tillbaka.",
   "schema.action.options": "Öppna inställningarna",
   "schema.action.close": "Stäng menyn",
   "variable.owned.note": "1 när du äger den här posten.",

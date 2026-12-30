@@ -5,6 +5,7 @@ import { asDayMinutes } from '@app/settings-controls/graphics/as-day-minutes';
 import { asHour } from '@app/settings-controls/graphics/as-hour';
 import { LIGHT_TIME_CHOICES } from '@app/settings-controls/graphics/light-time-choices.constants';
 import { RAIN_SHOWER_CHOICES } from '@app/settings-controls/graphics/rain-shower-choices.constants';
+import { asSwipeTime } from '@app/settings-controls/original-picture/as-swipe-time';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.graphics'), icon: 'palette', order: 2, keywords: ['graphics', 'renderer', 'filter', 'sprite', 'mode 7', 'rupees'] };
 
@@ -48,6 +49,15 @@ const sections: SectionDef[] = [
           { key: 'lightDayMinutes', label: msg('settings-graphics:light-day-minutes.label'), description: msg('settings-graphics:light-day-minutes.description'), keywords: 'time day night length minutes speed sun moon light', control: { kind: 'range', min: 6, max: 90, step: 3, format: asDayMinutes } },
           { key: 'lightHour', label: msg('settings-graphics:light-hour.label'), description: msg('settings-graphics:light-hour.description'), keywords: 'time hour clock fixed noon night dawn light', control: { kind: 'range', min: 0, max: 23.5, step: 0.5, format: asHour } },
           { key: 'hdWater', label: msg('settings-graphics:hd-water.label'), description: msg('settings-graphics:hd-water.description'), keywords: 'water lake river sea fall falls waterfall swamp waves hd shader' },
+        ],
+      },
+      {
+        id: 'enhancements-original',
+        title: msg('settings-graphics:section.enhancements-original.title'),
+        items: [
+          { key: 'pictureSwipe', label: msg('settings-graphics:picture-swipe.label'), description: msg('settings-graphics:picture-swipe.description'), keywords: 'original vanilla compare swipe before after effects off' },
+          { key: 'pictureSwipeSeconds', label: msg('settings-graphics:picture-swipe-seconds.label'), description: msg('settings-graphics:picture-swipe-seconds.description'), keywords: 'swipe time speed seconds original', control: { kind: 'range', min: 0, max: 4, step: 0.2, format: asSwipeTime } },
+          { key: 'pictureSwipeKey', label: msg('settings-graphics:picture-swipe-key.label'), description: msg('settings-graphics:picture-swipe-key.description'), keywords: 'key button shortcut original swipe' },
         ],
       },
       {

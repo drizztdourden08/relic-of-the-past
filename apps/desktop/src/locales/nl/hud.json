@@ -252,8 +252,6 @@
   "schema.action.save": "Opslaan",
   "schema.action.save-close": "en verder spelen",
   "schema.action.save-quit": "Opslaan en stoppen",
-  "schema.action.swap-picture": "Het originele beeld tonen",
-  "schema.action.swap-picture.note": "Wisselt tussen het verbeterde en het originele beeld. Nog een keer drukken gaat terug.",
   "schema.action.options": "De instellingen openen",
   "schema.action.close": "Het menu sluiten",
   "variable.owned.note": "1 als je dit item hebt.",

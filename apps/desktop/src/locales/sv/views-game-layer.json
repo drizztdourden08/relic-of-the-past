@@ -72,8 +72,6 @@
   "screen.title": "Spelvy",
   "menu.save-states": "Sparade tillstånd",
   "menu.save-states-description": "Öppna platserna för sparade tillstånd medan spelet körs.",
-  "menu.original-picture": "Originalbild",
-  "menu.original-picture-description": "Växla mellan den förbättrade bilden och originalet",
   "swipe.original": "Original",
   "swipe.improved": "Förbättrad",
   "swipe.nothing-on": "Ingen bildförbättring är på",
