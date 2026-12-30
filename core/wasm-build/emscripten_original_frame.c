@@ -30,18 +30,23 @@ static bool EnsureOriginalFrameBuffer(size_t size) {
   return g_original_frame_buf != NULL;
 }
 
-// Buffer pointer in the layout of the drawn picture with tight rows. The effects are as before when this returns.
+// The effects are as before when this returns.
+void DrawOriginalPicture(uint8 *pixels, size_t pitch) {
+  uint8 light = g_light_scene_flags, weather = HdWeather_Swap(0);
+  g_light_scene_flags = 0;
+  ZeldaDrawPpuFrame(pixels, pitch, g_ppu_render_flags);
+  g_light_scene_flags = light;
+  HdWeather_Swap(weather);
+}
+
+// Buffer pointer in the layout of the drawn picture with tight rows.
 EMSCRIPTEN_KEEPALIVE
 int WasmRenderOriginalFrame(void) {
   int render_scale = PpuGetCurrentRenderScale(g_zenv.ppu, g_ppu_render_flags);
   size_t pitch = (size_t)(g_snes_width * render_scale) * kBytesPerPixel;
   if (!EnsureOriginalFrameBuffer(pitch * (size_t)(g_snes_height * render_scale))) return 0;
 
-  uint8 light = g_light_scene_flags, weather = HdWeather_Swap(0);
-  g_light_scene_flags = 0;
-  ZeldaDrawPpuFrame(g_original_frame_buf, pitch, g_ppu_render_flags);
-  g_light_scene_flags = light;
-  HdWeather_Swap(weather);
+  DrawOriginalPicture(g_original_frame_buf, pitch);
   return (int)(uintptr_t)g_original_frame_buf;
 }
 
