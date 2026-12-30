@@ -12,6 +12,16 @@ These are the Enhancements group in Settings.
 
 **HD ground:** a toggle, off by default. It draws grass, tall grass and dirt anew from the game's own pixels and colours: patches and tufts in the meadow, single blades in the tall grass, grain and small stones in the dirt, and leaves that grow over the edge of a path or before the foot of a rock. No picture repeats, and paths, bushes and everything else stay where the game has them. It works outdoors in both worlds, with and without Light and shadows. Sand, paving and dry land keep the game's picture.
 
+**Seasons:** off by default. Trees, bushes, hedges and grass outdoors take the colours of the time of year, and the whole picture leans a little toward it. In autumn every tree gets its own mix of gold, orange, red and rust, always the same one; in spring some bloom in pink or white and small flowers stand in the grass. The Dark World has its own colours for both.
+
+| Choice | What it does |
+|---|---|
+| Off | The game's own colours |
+| Changing | Summer, autumn, winter and spring in turn, five days of the game each. The change from one to the next takes about a day |
+| Summer, Autumn, Winter, Spring | The same season all the time. Summer is the game's own look |
+
+**Length of a day** says how long a day of the game takes. The day and the hour are kept in the save file, so the year goes on where it stood, and a save state brings back its own time. Nothing in the game itself changes with the season.
+
 **HD water:** a toggle, off by default. It draws lakes, rivers, falls and the water of rooms as one moving surface in the game's own colours. Deep and shallow water, shores and currents stay where the game has them, and it works with and without Light and shadows. The surface stands still when the system asks for less motion.
 
 ## Indoor / Dungeons

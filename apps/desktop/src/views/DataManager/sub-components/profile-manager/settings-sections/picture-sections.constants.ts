@@ -35,6 +35,7 @@ const GRAPHICS_SECTION: SettingsSection = {
     { key: 'lightTime', label: msg('data-manager:settings-sections.label.light-time') },
     { key: 'lightDayMinutes', label: msg('data-manager:settings-sections.label.light-day-minutes') },
     { key: 'lightHour', label: msg('data-manager:settings-sections.label.light-hour') },
+    { key: 'seasons', label: msg('data-manager:settings-sections.label.seasons') },
     { key: 'hdGround', label: msg('data-manager:settings-sections.label.hd-ground') },
     { key: 'hdWater', label: msg('data-manager:settings-sections.label.hd-water') },
     { key: 'coloredRupees', label: msg('data-manager:settings-sections.label.colored-rupees') },

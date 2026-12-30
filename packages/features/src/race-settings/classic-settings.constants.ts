@@ -85,6 +85,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   lightTime: 'story',
   lightHour: 12,
   lightDayMinutes: 24,
+  seasons: 'off',
   hdGround: false,
   hdWater: false,
   hideSpaceBeyondWalls: false,
