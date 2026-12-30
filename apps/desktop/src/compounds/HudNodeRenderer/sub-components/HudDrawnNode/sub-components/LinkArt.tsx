@@ -7,7 +7,7 @@ import { lineColor } from '../behavior/line-color';
 import { leaderPoints } from '../behavior/leader-points';
 import { linkPoints } from '../behavior/link-points';
 import { usePieceSpot } from '../behavior/usePieceSpot';
-import { LINE_FADE } from './LinkArt.constants';
+import { CLEAR_OF_HERO, LINE_FADE } from './LinkArt.constants';
 
 const LinkArt = ({ spec, placed, surface }: PartProps<'link'>) => {
   const { nodes, scale, dataScope, content } = surface;
@@ -17,7 +17,7 @@ const LinkArt = ({ spec, placed, surface }: PartProps<'link'>) => {
   if (!from || !to) return null;
   const { x, y } = placed.rect;
   const points = spec.slot === undefined
-    ? linkPoints(from.rect, spot ? { ...spot, w: 0, h: 0 } : to.rect, spec.bend)
+    ? linkPoints(from.rect, spot ? { ...spot, w: 0, h: 0 } : to.rect, spec.bend, spot ? spot.left - CLEAR_OF_HERO : undefined)
     : leaderPoints({ placed, nodes, pad: to, controller: content.controller, dataScope });
   if (points.length === 0) return null;
 

@@ -8,6 +8,7 @@ interface HeroPicture {
   at: number;
   colors: Uint8ClampedArray<ArrayBuffer>;
   spots: Partial<Record<HudHeroPiece, HeroSpot>>;
+  left: number;
 }
 
 export type { HeroPicture, HeroSpot };

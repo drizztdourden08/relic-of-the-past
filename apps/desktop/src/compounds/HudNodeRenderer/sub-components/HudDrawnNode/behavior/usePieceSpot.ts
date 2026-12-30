@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { placedById, resolveValue } from '@rotp/hud';
 import type { HudHeroPoseRule, HudLinkSpec } from '@rotp/hud';
 import { POSE_ORIGIN } from '../../../../PauseHeroPortrait';
-import type { DrawnSurface, LinePoint } from '../HudDrawnNode.type';
+import type { DrawnSurface } from '../HudDrawnNode.type';
 import { equippedPicture } from './equipped-picture';
-import type { PieceSpot } from './piece-spot.type';
+import type { HeroPoint, PieceSpot } from './piece-spot.type';
 import { useHeroMoment } from './useHeroMoment';
 
 const NO_POSES: readonly HudHeroPoseRule[] = [];
 
-const useSpotNow = ({ hero, piece }: HudLinkSpec, surface: DrawnSurface): LinePoint | null => {
+const useSpotNow = ({ hero, piece }: HudLinkSpec, surface: DrawnSurface): HeroPoint | null => {
   const { nodes, menu, dataScope } = surface;
   const placed = hero === undefined ? undefined : placedById(nodes, hero);
   const spec = placed?.node.kind === 'element' && placed.node.element.type === 'hero' ? placed.node.element : null;
@@ -20,8 +20,10 @@ const useSpotNow = ({ hero, piece }: HudLinkSpec, surface: DrawnSurface): LinePo
   const spot = picture?.spots[piece];
   if (!picture || !spot) return null;
   const pixel = resolveValue(spec.zoom, dataScope) * placed.scale;
+  const from = placed.rect.x + (POSE_ORIGIN.x - picture.at) * pixel;
   return {
-    x: placed.rect.x + (POSE_ORIGIN.x - picture.at + spot.x + 0.5) * pixel,
+    x: from + (spot.x + 0.5) * pixel,
+    left: from + picture.left * pixel,
     y: placed.rect.y + (POSE_ORIGIN.y - picture.at + spot.y + 0.5) * pixel,
   };
 };

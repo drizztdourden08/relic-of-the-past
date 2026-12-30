@@ -171,7 +171,7 @@
             "id": "box",
             "direction": "row",
             "gap": {
-              "x": 4,
+              "x": 3,
               "y": 0
             },
             "align": "center",
@@ -3553,7 +3553,7 @@
                   "id": "hints",
                   "direction": "row",
                   "gap": {
-                    "x": 12,
+                    "x": 8,
                     "y": 0
                   },
                   "align": "center",
@@ -3577,7 +3577,7 @@
                       "align": "center",
                       "visible": {
                         "from": "data",
-                        "expr": "has_focus == 1"
+                        "expr": "has_focus == 1 and second_by_hold == 0"
                       },
                       "children": [
                         {
