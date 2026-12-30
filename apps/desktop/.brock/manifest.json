@@ -1,6 +1,6 @@
 {
   "brock": "0.135.1",
-  "generatedAt": "2026-12-30T19:44:41.595Z",
+  "generatedAt": "2026-12-30T20:06:27.046Z",
   "modules": [
     {
       "id": "updater",
@@ -50,7 +50,7 @@
     {
       "id": "i18n",
       "package": "@drizztdourden08/brock-i18n",
-      "version": "0.135.0"
+      "version": "0.135.1"
     }
   ]
 }
