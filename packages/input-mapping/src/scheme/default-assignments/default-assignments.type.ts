@@ -1,5 +1,5 @@
 /* @layer shared-input @kind types */
-import type { ButtonMapping, ModernBindings, SlotAssignment, SnesButton } from '@rotp/game-data';
+import type { ButtonMapping, ModernBindings, SlotAssignment, SlotIndex, SnesButton } from '@rotp/game-data';
 
 interface DefaultSource {
   bindings: ModernBindings;
@@ -12,4 +12,6 @@ interface DefaultRole {
   assignment: SlotAssignment;
 }
 
-export type { DefaultRole, DefaultSource };
+type HeldAssignments = Readonly<Record<SlotIndex, SlotAssignment>>;
+
+export type { DefaultRole, DefaultSource, HeldAssignments };

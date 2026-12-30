@@ -4,9 +4,11 @@
 #include "seed_goal.h"
 #include "start_items.h"
 #include "map_memory.h"
+#include "one_hit.h"
 #include "run_clock.h"
 #include "shared_progress.h"
 #include "sprite_art_slots.h"
+#include "traps/seed_traps.h"
 
 // ─── Transition Settled Events ───
 //
@@ -45,6 +47,8 @@ void GameHook_ModuleFrameEnd(void) {
   DungeonItem_FrameEnd();
   // What wins the seed (seed_goal.c).
   SeedGoal_FrameEnd();
+  // The seconds before one hit ends it (one_hit.c).
+  OneHit_FrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is
   // rasterised, so anything that needs to EDIT what the module produced belongs here and not at a
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its
@@ -94,6 +98,8 @@ void GameHook_ModuleFrameEnd(void) {
   GameHook_ForeignItemFrameEnd();
   // And for that item's game icon over the hold-up (kFeatures5_ApOnline).
   GameHook_ForeignIconFrameEnd();
+  // A trap that waits, runs or is held up (traps/seed_traps.c).
+  SeedTraps_FrameEnd();
   // And for the quiver's picture under the retro bow (kFeatures3_RetroBow).
   GameHook_QuiverIconFrameEnd();
   // The glint over the held-up item (kFeatures3_ItemSheen), after every other repaint of

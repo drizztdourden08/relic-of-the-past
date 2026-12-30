@@ -5,7 +5,7 @@ import {
   allOf, anyOf, canCollect, canReach, hasItem,
 } from '../../combinators';
 import {
-  arrows, bombs, canBombOrBonk, canLiftRocks, canRetrieveTablet, hasBeamSword, hearts, kill, magic,
+  arrows, bombs, canBombOrBonk, canLiftRocks, canRetrieveTablet, hasBeamSword, hearts, mayBeHurtInCaves, kill, magic,
 } from '../../helper-rules';
 import { compileRule } from '../../rule-eval';
 import { countGroup } from '../../rule-node-build';
@@ -82,7 +82,7 @@ const GLOBAL_MISC_RULES: readonly RuleEntry[] = [
           hasItem(ITEM.caneOfByrna),
           anyOf(
             magic(12),
-            anyOf(hasItem(ITEM.pegasusBoots), hearts(4)),
+            allOf(mayBeHurtInCaves, anyOf(hasItem(ITEM.pegasusBoots), hearts(4))),
           ),
         ),
       ),

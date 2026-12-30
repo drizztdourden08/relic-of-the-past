@@ -8,8 +8,10 @@ import type { Flying } from './flying';
 import type { GoalPieces, SeedGoal } from './goal';
 import type { ItemKey } from './item-ids';
 import type { MinigameWorld } from './minigames/world-part';
+import type { OneHit } from './one-hit';
 import type { SellerTermsView } from './sellers';
 import type { StartGear } from './start-of-game';
+import type { SeedTraps } from './traps';
 import type { LogicTrickId } from './tricks/trick-logic.type';
 import type { UniversalKeys } from './universal-keys';
 
@@ -28,6 +30,8 @@ interface SeedParts {
   enemyNumbers?: EnemyNumbers | undefined;
   elsewhere?: ElsewhereDungeons | undefined;
   flying?: Flying | undefined;
+  oneHit?: OneHit | undefined;
+  traps?: SeedTraps | undefined;
   tricks?: readonly LogicTrickId[];
 }
 

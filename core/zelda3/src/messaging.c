@@ -711,7 +711,7 @@ void GameOver_SplatAndFade() {  // 89f3de
   MOSAIC_copy = 3;
 
   for (int i = 0; i != 4; i++) {
-    if (link_bottle_info[i] == 6) {
+    if (link_bottle_info[i] == 6 && !GameHook_OneHitKeepsFairy()) {
       link_bottle_info[i] = 2;
       some_menu_ctr = 12;
       load_chr_halfslot_even_odd = 15;

@@ -85,6 +85,7 @@ const SETTING_RACE_GROUPS = {
   lightTime: 'picture',
   lightHour: 'picture',
   lightDayMinutes: 'picture',
+  hdWater: 'picture',
   hideSpaceBeyondWalls: 'picture',
   clearOldRoomEnemies: 'picture',
   coloredRupees: 'picture',
@@ -179,6 +180,7 @@ const SETTING_RACE_GROUPS = {
 
   developerToolsEnabled: 'off',
   experimentalFeaturesEnabled: 'off',
+  inRace: 'off',
   devNavigationData: 'off',
   allowDebugLogging: 'off',
   vanillaSafe: 'off',

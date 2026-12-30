@@ -91,6 +91,7 @@
   "log.auto-start-online": "[Boot] Iniciando automaticamente a sessão {mode} para este perfil (slot {slot})",
   "log.auto-start-seed": "[Boot] Iniciando automaticamente a sessão {mode} para este perfil (seed {seed})",
   "log.reroll-failed": "A geração do randomizador falhou: {message}",
+  "no-seed": "Nenhuma seed sai destas configurações. Afrouxe algumas delas ou tente outra seed.",
   "presets.built-in": "Já prontos",
   "presets.own": "Seus presets",
   "presets.own.empty": "Nada salvo ainda. Ajuste as opções como quiser e salve-as aqui com um nome.",
