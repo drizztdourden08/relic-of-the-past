@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { lightSwitches } from '../../light-switches';
+import { swayShare } from './sway-share';
 import { wetInputs } from '../../hd-weather/door-passes';
 import type { Layer } from '../gl-passes';
 import { castList } from './cast-list';
@@ -28,7 +29,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, 
   const { colors, air } = mood, wet = wetInputs(time);
   return {
     textures: layerTextures(renderer, slot),
-    floats: { u_time: time / 1000, u_sway: frame.flame.amount > 0 ? 1 : 0, u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, ...wet.floats },
+    floats: { u_time: time / 1000, u_sway: swayShare(frame), u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, ...wet.floats },
     vectors: {
       ...wet.vectors,
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
