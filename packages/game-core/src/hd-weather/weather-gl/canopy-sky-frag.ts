@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind data */
 import { CANOPY_LIGHT } from './canopy-light';
-import { weatherHead } from './weather-head';
+import { WEATHER_HEAD } from './weather-head';
 
-const CANOPY_SKY_FRAG = `${weatherHead(true)}${CANOPY_LIGHT}
+const CANOPY_SKY_FRAG = `${WEATHER_HEAD}${CANOPY_LIGHT}
 uniform sampler2D u_marks;
 uniform vec2 u_area;
 uniform vec2 u_size;

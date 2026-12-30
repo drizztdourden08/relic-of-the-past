@@ -6,4 +6,4 @@ interface Wind {
   drift: Push;
 }
 
-export type { Push, Wind };
+export type { Wind };

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-type Color = readonly [red: number, green: number, blue: number];
+import type { Color } from './weather-renderer.type';
 
 const NIGHT_COLOR: Color = [0.26, 0.33, 0.44];
 const DARK_WORLD_NIGHT: Color = [0.35, 0.3, 0.43];

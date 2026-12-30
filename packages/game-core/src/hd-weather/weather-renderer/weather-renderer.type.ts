@@ -26,13 +26,9 @@ interface WeatherRenderer {
   dispose: () => void;
 }
 
-interface WeatherPasses {
-  light: GlPass;
-  picture: GlPass;
-  rain: GlPass;
-  clouds: GlPass;
-  mist: GlPass;
-}
+type Color = readonly [red: number, green: number, blue: number];
+
+type WeatherPasses = Record<'light' | 'picture' | 'rain' | 'clouds' | 'mist', GlPass>;
 
 interface WeatherGl {
   gl: WebGL2RenderingContext;
@@ -44,4 +40,4 @@ interface WeatherGl {
   lit: Layer | null;
 }
 
-export type { AirDrawing, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
+export type { AirDrawing, Color,WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };

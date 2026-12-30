@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind data */
 import { CLOUD_SHADE } from './cloud-shade';
-import { weatherHead } from './weather-head';
+import { WEATHER_HEAD } from './weather-head';
 
-const CLOUD_VEIL_FRAG = `${weatherHead(true)}${CLOUD_SHADE}
+const CLOUD_VEIL_FRAG = `${WEATHER_HEAD}${CLOUD_SHADE}
 uniform float u_share;
 
 void main() {

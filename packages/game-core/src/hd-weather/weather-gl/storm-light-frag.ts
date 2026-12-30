@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind data */
 import { CANOPY_LIGHT } from './canopy-light';
-import { weatherHead } from './weather-head';
+import { WEATHER_HEAD } from './weather-head';
 
-const STORM_LIGHT_FRAG = `${weatherHead(false)}${CANOPY_LIGHT}
+const STORM_LIGHT_FRAG = `${WEATHER_HEAD}${CANOPY_LIGHT}
 uniform vec3 u_night;
 uniform vec3 u_lampColor;
 uniform vec4 u_lamp;

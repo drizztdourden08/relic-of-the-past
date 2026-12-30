@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind data */
-import { weatherHead } from './weather-head';
+import { LIT_ROOTED } from './lit-at';
+import { WEATHER_HEAD } from './weather-head';
 import { WET_POOLS } from './wet-pools';
 
-const STORM_PICTURE_FRAG = `${weatherHead(false)}${WET_POOLS}
+const STORM_PICTURE_FRAG = `${WEATHER_HEAD}${LIT_ROOTED}${WET_POOLS}
 uniform float u_shine;
 uniform float u_share;
 const float FIGURE_LIFT = 0.17;
