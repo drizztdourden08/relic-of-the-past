@@ -12,7 +12,7 @@ void main() {
   o_color = vec4(0.0);
   uint layer = layerAt(v_at);
   if (isBare(layer)) return;
-  float seen = seenAt(v_at / u_frame);
+  float seen = u_goesOn > 0.5 && isPast(v_at) ? u_open : seenAt(v_at / u_frame);
   if (seen <= 0.0) return;
   vec3 light = litAt(v_at);
   float bright = max(light.r, max(light.g, light.b));

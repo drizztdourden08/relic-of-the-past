@@ -21,6 +21,7 @@ interface WaterScene {
   colors: CoreColors;
   life: WaterLife;
   drawnBox: DrawnBox;
+  goesOn: boolean;
   left: number;
   top: number;
   time: number;
@@ -31,6 +32,7 @@ interface WaterLook {
   core: CoreLightFrame;
   colors: CoreColors;
   drawnBox: DrawnBox;
+  goesOn: boolean;
   left: number;
   top: number;
   time: number;

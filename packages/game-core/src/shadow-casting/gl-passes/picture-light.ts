@@ -23,13 +23,17 @@ float play(vec2 area, float leaves) {
   return 1.0 + wide * 0.16 + gust * 0.14 + fine * mix(0.10, 0.42, leaves);
 }
 
+vec2 beside(vec2 neighbour) { return u_air.w > 0.5 ? smoothstep(vec2(0.0), vec2(60.0), neighbour) : vec2(1.0); }
+
 float stays(vec2 area) {
   vec2 away = -normalize(u_sun.xy);
   vec2 far = u_size - area;
   vec2 ahead = vec2(away.x > 0.0 ? far.x : area.x, away.y > 0.0 ? far.y : area.y);
   vec2 behind = u_size - ahead;
   vec2 alongside = 1.0 - smoothstep(vec2(0.1), vec2(0.5), abs(away));
-  vec2 share = max(1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead), (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside);
+  vec2 before = beside(-u_view - u_drawn.xy), after = beside(u_drawn.zw + u_view - u_size);
+  vec2 aheadBeside = mix(before, after, greaterThan(away, vec2(0.0))), behindBeside = mix(after, before, greaterThan(away, vec2(0.0)));
+  vec2 share = max((1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead)) * aheadBeside, (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside * behindBeside);
   return (1.0 - share.x) * (1.0 - share.y);
 }
 
@@ -61,17 +65,15 @@ vec4 leafLight(vec2 area, vec4 here) {
 }
 
 vec4 skyAt(vec2 area, vec2 frame) {
-  return u_doors.y > 0.5 ? texture(u_sky, frame / u_frame) : vec4(vec3(clouds(area)), 1.0);
+  return u_doors.y > 0.5 ? texture(u_sky, frame / u_frame) : vec4(vec3(clouds(frame + u_view)), 1.0);
 }
-
-float g_hasCasts = 1.0;
 
 Spot groundSpot(vec2 area, vec2 frame) {
   Spot spot;
   vec4 surface = texelFetch(u_surface, ivec2(area), 0);
   vec4 marks = texelFetch(u_marks, ivec2(area), 0);
   vec4 light = leafLight(area, surface);
-  vec4 casts = texture(u_casts, frame / u_frame) * g_hasCasts;
+  vec4 casts = texture(u_casts, frame / u_frame);
   spot.normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
   spot.lit = mix(1.0, light.r, stays(area)) * (1.0 - casts.r) * (1.0 - 0.8 * casts.g);
   spot.corner = light.g * (1.0 - casts.g);
@@ -82,7 +84,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
   spot.sky = skyAt(area, frame);
   spot.flashLit = topOf(u_flash) > 0.0 ? texture(u_flashLight, ownLight(area, surface) / u_size).r * (1.0 - casts.b) : 1.0;
-  vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, frame / u_frame).rgb;
+  vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, (area - u_view) / u_frame).rgb;
   spot.passed = passed * (1.0 - spot.lit);
   spot.mirror = 0.0;
   if (marks.a > 0.5) {
