@@ -66,7 +66,7 @@ vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
   vec3 light = softly(u_base * sheltered + beams + lamps * GAIN);
   light = mix(light, min(light, vec3(1.0)), 1.0 - smoothstep(0.17, 0.25, topOf(art)));
   vec3 paint = mix(art, receive(art, lamps, 0.0), 0.3);
-  vec3 lit = paint * paint * light + greyOf(art) * max(light - u_base, 0.0) * SPILL + beams * GLANCE;
+  vec3 lit = paint * paint * light + greyOf(art) * max(light - u_base, 0.0) * SPILL + beams * GLANCE * smoothstep(0.02, 0.12, topOf(art));
   float most = topOf(lit);
   if (most > 0.8) lit *= (0.8 + 0.2 * (1.0 - exp((0.8 - most) / 0.2))) / most;
   return sqrt(max(lit, 0.0));

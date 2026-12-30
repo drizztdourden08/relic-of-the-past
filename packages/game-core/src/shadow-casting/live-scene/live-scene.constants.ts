@@ -28,7 +28,7 @@ const NOON = 12.4;
 const HALF_DAY = 6.4;
 const ROOM_SUN = { color: '#fff4d6', strength: 3.2, full: 0.84, lean: 0.85, steep: 0.8, low: 0.42, soft: 0.045, sky: '#d6e6ff', skyStrength: 0.55, pane: [1, 1, 1] } as const;
 const GREY_DAY = { color: '#b4c2d4', beam: 0.9, sky: 0.5, soft: 0.3, pane: [0.68, 0.74, 0.82] } as const;
-const MOON_IN_ROOMS = { color: '#8fb0ff', strength: 0.75, wet: 0.15, sky: 0.12, lean: 0.4, pane: [0.3, 0.4, 0.62] } as const;
+const MOON_IN_ROOMS = { color: '#8fb0ff', strength: 0.42, wet: 0.1, sky: 0.12, lean: 0.4, pane: [0.3, 0.4, 0.62] } as const;
 
 export {
   AREA_GRID, AREA_PX, DARK_WORLD_BIT, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP, GREY_DAY, HALF_DAY, HOUR_STEPS, MOON_IN_ROOMS, NO_ROOM_BASE, NOON, ROOM_SUN,
