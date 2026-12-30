@@ -145,6 +145,7 @@ interface FrontSpot {
 
 interface BirdMap {
   selected: number;
+  world: WorldName;
   selecting: boolean;
 }
 

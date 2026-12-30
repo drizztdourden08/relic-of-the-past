@@ -105,6 +105,7 @@ export { planConfirm } from './logic/pause/plan-confirm';
 export { settleAssigning } from './logic/pause/settle-assigning';
 export { SHARED_SLOT } from './logic/pause/shared-slot.constants';
 export { slotHolding } from './logic/pause/slot-holding';
+export { placeCancel } from './logic/pause/place-cancel';
 export { takeOffAssignment } from './logic/pause/take-off-assignment';
 export { areaOfLocation } from './logic/queries/area-locations/area-of-location';
 export { locationsInArea } from './logic/queries/area-locations/locations-in-area';
@@ -195,6 +196,5 @@ export { allRoomPatches, getRoomPatch } from './data/room-patches';
 export type { DoorPiece, RoomPatchId, RoomPatchRecord } from './data/room-patches';
 export { allSpriteTargets, getSpriteTarget, paletteSpan } from './data/sprite-targets';
 export type {
-  AnimationStep, CastCondition, ItemPicture, PosePart, SceneName, SpriteTargetId, SpriteTargetKind, SpriteTargetRecord, TargetAnimation,
-  TargetCast, TargetCell, TargetItem, TargetPalette, TargetPose,
+  AnimationStep, CastCondition, ItemPicture, PosePart, SceneName, SpriteTargetId, SpriteTargetKind, SpriteTargetRecord, TargetAnimation, TargetCast, TargetCell, TargetItem, TargetPalette, TargetPose,
 } from './data/sprite-targets';

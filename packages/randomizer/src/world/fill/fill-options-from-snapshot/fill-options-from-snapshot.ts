@@ -3,6 +3,7 @@ import { medallionsOfSeed } from '../../medallions';
 import { minigameSettingsOf } from '../../minigames/settings';
 import { minigameWorldOf } from '../../minigames/world-part';
 import { sellerTermsOfSeed } from '../../sellers';
+import { flyingOfSeed } from '../../flying';
 import { elsewhereOfSeed } from '../../elsewhere';
 import { enemyNumbersOfSeed } from '../../enemy-numbers';
 import { universalKeysOfSeed } from '../../universal-keys';
@@ -30,6 +31,7 @@ const fillOptionsFromSnapshot = (
     universalKeys: universalKeysOfSeed(seed, snapshot.values),
     enemyNumbers: enemyNumbersOfSeed(seed, snapshot.values),
     elsewhere: elsewhereOfSeed(seed, snapshot.values),
+    flying: flyingOfSeed(seed, snapshot.values),
     ...startPickersOf(snapshot.values, pickers),
   };
 };

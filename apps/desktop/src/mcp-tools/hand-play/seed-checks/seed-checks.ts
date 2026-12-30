@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
 import type { DevCore } from '@rotp/game-core';
 import { all } from '@rotp/game-data';
-import { getCurrentInventory, readCompletedChecks, trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
+import { getCurrentInventory, getHeldHearts, readCompletedChecks, trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
 import { countedLocations, liveSaveCounters } from '@rotp/randomizer';
 import type { Placement } from '@rotp/randomizer';
 import { firedLocations } from '@app/game/randomizer-client';
@@ -23,6 +23,7 @@ const seedChecks = (core: DevCore, placement: Placement): SeedCheck[] | null => 
     placement,
     checks: records,
     inventory: getCurrentInventory(),
+    hearts: getHeldHearts(),
     completed,
     fired: new Set([...firedLocations(), ...countedLocations(liveSaveCounters(core), placement)]),
   });

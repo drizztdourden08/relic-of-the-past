@@ -4,12 +4,12 @@
   "builtIn": true,
   "$comment": "The game art, kept small: flat hearts and magic top left with no box, the counts in one row bottom left, the buttons top right.",
   "palette": {
-    "panel": "rgba(0, 0, 0, 0.86)",
+    "panel": "rgba(0, 0, 0, 0.64)",
     "veil": "#000000",
     "focus": "#00d800",
     "worn": "#00d800",
     "picked": "#00d800",
-    "missing": "#8a8684",
+    "missing": "#45423f",
     "text": "#f8f8f8",
     "text-stroke": "rgba(0, 0, 0, 0.6)",
     "name": "#f8d048",
@@ -2105,7 +2105,7 @@
                 },
                 "states": [
                   {
-                    "if": "side == 1 and carrying == 0 and takes_button == 0",
+                    "if": "side == 1 and carrying == 0",
                     "opacity": 0.5
                   }
                 ]
@@ -2301,7 +2301,7 @@
           },
           {
             "kind": "container",
-            "id": "magic",
+            "id": "magic", "visible": {"from": "data", "expr": "magic_max > 0"},
             "$comment": "The outer columns are the empty dots beside a heart frame, so the bar ends where the first and the tenth frame end.",
             "layout": "grid",
             "columns": [
@@ -3532,7 +3532,6 @@
       {
         "on": "shoulder-left",
         "when": "carrying == 0 and bird_asked == 0",
-        "yields": true,
         "act": {
           "do": "step-page",
           "by": -1,
@@ -3542,7 +3541,6 @@
       {
         "on": "shoulder-right",
         "when": "carrying == 0 and bird_asked == 0",
-        "yields": true,
         "act": {
           "do": "step-page",
           "by": 1,
@@ -3647,35 +3645,6 @@
           "align": "center",
           "children": [
             {
-              "kind": "element",
-              "id": "tabs-left",
-              "$comment": "The page button. While the cursor is on something that goes on a button, that button is taken and the edge of the row turns the page.",
-              "element": {
-                "type": "switch",
-                "cases": [
-                  {
-                    "when": "takes_button == 1 and carrying == 0 and by_touch == 0",
-                    "node": {
-                      "kind": "element",
-                      "id": "tabs-left-edge",
-                      "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
-                      "element": {
-                        "type": "glyph",
-                        "press": "left",
-                        "tap": "shoulder-left"
-                      },
-                      "size": {
-                        "w": {
-                          "px": 10.5
-                        },
-                        "h": {
-                          "px": 10.5
-                        }
-                      }
-                    }
-                  }
-                ],
-                "otherwise": {
                   "kind": "element",
                   "id": "tabs-left-button",
                   "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
@@ -3691,9 +3660,7 @@
                       "px": 10.5
                     }
                   }
-                }
-              }
-            },
+                },
             {
               "kind": "element",
               "id": "tabs-each",
@@ -3707,7 +3674,7 @@
                   "id": "tab",
                   "direction": "column",
                   "padding": {
-                    "top": 3.4,
+                    "top": 3.4, "bottom": 3.4,
                     "left": 2,
                     "right": 2
                   },
@@ -3716,82 +3683,12 @@
                   },
                   "align": "center",
                   "children": [
-                    {
-                      "kind": "element",
-                      "id": "tab-word",
-                      "element": {
-                        "type": "text",
-                        "value": "{item.name}",
-                        "face": {
-                          "from": "font",
-                          "family": "game",
-                          "size": 16
-                        },
-                        "color": "$text",
-                        "stroke": {
-                          "width": 0.6,
-                          "color": "$text-stroke"
-                        }
-                      },
-                      "scale": 0.56
-                    },
-                    {
-                      "kind": "element",
-                      "id": "tab-line",
-                      "element": {
-                        "type": "spacer"
-                      },
-                      "size": {
-                        "w": "fill",
-                        "h": {
-                          "px": 1.4
-                        }
-                      },
-                      "opacity": 0,
-                      "style": {
-                        "background": "$focus"
-                      },
-                      "states": [
-                        {
-                          "if": "active",
-                          "opacity": 1
-                        }
-                      ]
-                    }
-                  ]
+                    {"kind": "element", "id": "tab-word", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}, "underline": {"width": {"from": "data", "expr": "active == 1 ? 2.5 : 0"}, "color": "$focus"}}, "scale": 0.56}
+]
                 }
               }
             },
             {
-              "kind": "element",
-              "id": "tabs-right",
-              "$comment": "The page button. While the cursor is on something that goes on a button, that button is taken and the edge of the row turns the page.",
-              "element": {
-                "type": "switch",
-                "cases": [
-                  {
-                    "when": "takes_button == 1 and carrying == 0 and by_touch == 0",
-                    "node": {
-                      "kind": "element",
-                      "id": "tabs-right-edge",
-                      "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
-                      "element": {
-                        "type": "glyph",
-                        "press": "right",
-                        "tap": "shoulder-right"
-                      },
-                      "size": {
-                        "w": {
-                          "px": 10.5
-                        },
-                        "h": {
-                          "px": 10.5
-                        }
-                      }
-                    }
-                  }
-                ],
-                "otherwise": {
                   "kind": "element",
                   "id": "tabs-right-button",
                   "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
@@ -3808,8 +3705,6 @@
                     }
                   }
                 }
-              }
-            }
           ],
           "place": {
             "column": 1,
@@ -4812,7 +4707,7 @@
                     {
                       "kind": "container",
                       "id": "roles-row",
-                      "$comment": "The two buttons that keep a fixed job, in play and in the menu: action and cancel.",
+                      "$comment": "The buttons with a job of their own: action, cancel and the map.",
                       "direction": "row",
                       "gap": {
                         "x": 2
@@ -4865,7 +4760,7 @@
                               "alignItems": "center",
                               "size": {
                                 "w": {
-                                  "px": 56.5
+                                  "px": 37
                                 },
                                 "h": {
                                   "px": 13
@@ -4882,7 +4777,7 @@
                                         "expr": "action == 1 ? cancel_slot : action_slot"
                                       }
                                     },
-                                    "when": "action_slot > 0 and cancel_slot > 0",
+                                    "when": "index < 2 and action_slot > 0 and cancel_slot > 0",
                                     "hint": {
                                       "words": {
                                         "en": "Swap the two",
@@ -4962,7 +4857,7 @@
                                   },
                                   "align": "center",
                                   "margin": {
-                                    "left": 3
+                                    "left": 2
                                   },
                                   "place": {
                                     "column": 1,
@@ -4972,21 +4867,13 @@
                                     {
                                       "kind": "element",
                                       "id": "role-button",
-                                      "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.4, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.5, "blur": 0.9, "color": "#000000", "opacity": 0.65 }] },
                                       "element": {
-                                        "type": "glyph",
-                                        "slot": {
-                                          "from": "data",
-                                          "expr": "slot"
-                                        }
-                                      },
-                                      "size": {
-                                        "w": {
-                                          "px": 8
-                                        },
-                                        "h": {
-                                          "px": 8
-                                        }
+                                        "type": "switch",
+                                        "cases": [
+                                          {"when": "index == 1", "node": {"kind": "element", "id": "role-button-cancel", "element": {"type": "glyph", "press": "cancel"}, "size": {"w": {"px": 8}, "h": {"px": 8}}}},
+                                          {"when": "index == 2", "node": {"kind": "element", "id": "role-button-map", "element": {"type": "glyph", "press": "map"}, "size": {"w": {"px": 8}, "h": {"px": 8}}}}
+                                        ],
+                                        "otherwise": {"kind": "element", "id": "role-button-action", "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}}, "size": {"w": {"px": 8}, "h": {"px": 8}}}
                                       }
                                     },
                                     {
@@ -5008,7 +4895,7 @@
                                       },
                                       "scale": 0.4,
                                       "max": {
-                                        "w": 41
+                                        "w": 25
                                       }
                                     }
                                   ]

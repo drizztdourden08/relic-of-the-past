@@ -12,6 +12,7 @@ const optionTabLabels = (t: I18n['t']): Readonly<Record<OptionTabId, string>> =>
   dungeon: t('data-manager:option-tabs.dungeon'),
   capacity: t('data-manager:option-tabs.capacity'),
   pond: t('data-manager:option-tabs.pond'),
+  enemies: t('data-manager:option-tabs.enemies'),
   minigames: t('data-manager:option-tabs.minigames'),
   tricks: t('data-manager:option-tabs.tricks'),
 });

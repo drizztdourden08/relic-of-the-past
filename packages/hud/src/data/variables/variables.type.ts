@@ -16,6 +16,7 @@ interface HudVitalsSource {
   healthCapacity: number;
   magic: number;
   halfMagic: boolean;
+  hasMagic?: boolean;
   armor: number;
   extraArmorPct?: number;
   arrows: number;

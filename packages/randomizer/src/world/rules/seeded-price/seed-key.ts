@@ -9,6 +9,7 @@ const seedKey = {
   sellsKeys: (shop: string): string => `sellsKeys:${shop}`,
   keyPrice: (shop: string): string => `keyPrice:${shop}`,
   sellerPrice: (seller: LocationKey): string => `sellerPrice:${seller}`,
+  flying: (what: string): string => `flying:${what}`,
   pondPrice: (slot: LocationKey): string => `pondPrice:${slot}`,
   pondDemand: (rung: LocationKey): string => `pondDemand:${rung}`,
   pondGated: (rung: LocationKey): string => `pondGated:${rung}`,
