@@ -19,12 +19,14 @@ uniform vec2 u_view;
 uniform vec2 u_home;
 uniform vec2 u_flow;
 uniform vec2 u_frame;
+uniform vec4 u_drawn;
 uniform vec2 u_size;
 uniform float u_zoom;
 uniform float u_time;
 uniform float u_bright;
 uniform float u_strength;
 uniform float u_isFirst;
+uniform float u_isScreen;
 uniform float u_veil;
 uniform float u_mixed;
 uniform float u_hasRipples;
@@ -39,6 +41,8 @@ const float DEPTH_STEPS = 7.0;
 uniform float u_room;
 
 const float GRAIN = 2.0;
+const float EDGE_PX = 20.0;
+const float MIRROR = 0.05;
 const float RIPPLE_CELL = 2.0;
 const vec2 RIPPLE_CELLS = vec2(512.0, 256.0);
 vec3 tone(int kind) { return u_tones[kind].rgb; }
