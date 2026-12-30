@@ -11,13 +11,26 @@ float clumpAt(vec2 at, float air, float rhythm, float down) {
   return big * 0.62 + middle * 0.38 + surge - down * 0.34 * torn;
 }
 
+float clumpsAt(vec2 at, float air, Sheet sheet) {
+  float wide = smoothstep(9.0, 22.0, sheet.side + abs(sheet.across));
+  float first = clumpAt(at, air, sheet.rhythm, sheet.down);
+  float second = clumpAt(at + vec2(37.0, 0.0), air * 0.94, fract(sheet.rhythm + 0.41), sheet.down);
+  return max(first, second - mix(0.16, 0.035, wide));
+}
+
+float veilAt(vec2 at, float air, float own) {
+  float slow = air - u_time * 0.74, bent = at.x + 2.4 * noise(vec2(slow * 2.2, own));
+  float broad = noise(vec2(bent / 7.0 + own, slow * 3.2)), narrow = noise(vec2(bent / 2.8 + own + 9.0, slow * 6.5));
+  float band = noise(vec2(at.x / 24.0 + own, slow * 5.0));
+  return broad * 0.42 + narrow * 0.30 + band * 0.28;
+}
+
 vec3 bodyOf(vec2 at, Sheet sheet) {
   float air = airTime(sheet.top), down = sheet.down;
-  float here = clumpAt(at, air, sheet.rhythm, down);
-  float lit = here - clumpAt(at + vec2(1.6, 0.0), air, sheet.rhythm, down) + 0.7 * (here - clumpAt(at, airTime(sheet.top + 2.0), sheet.rhythm, down));
-  float slow = air - u_time * 0.72, own = sheet.rhythm * 40.0;
-  float veil = noise(vec2(at.x / 9.0 + own, slow * 2.6)) * 0.55 + noise(vec2(at.x / 3.4 + own + 2.0 * noise(vec2(slow * 3.0, own)), slow * 6.0)) * 0.45;
-  vec3 back = mix(sheet.rock, fallTone(0.2 + 4.2 * veil), 0.62 + 0.28 * smoothstep(0.0, 7.0, sheet.side) - 0.14 * down);
+  float here = clumpsAt(at, air, sheet);
+  float lit = here - clumpsAt(at + vec2(1.6, 0.0), air, sheet) + 0.7 * (here - clumpsAt(at, airTime(sheet.top + 2.0), sheet));
+  float veil = smoothstep(0.24, 0.74, veilAt(at, air, sheet.rhythm * 40.0));
+  vec3 back = mix(sheet.rock, fallTone(0.3 + 3.9 * veil), 0.62 + 0.28 * smoothstep(0.0, 7.0, sheet.side) - 0.14 * down);
   float body = here - 0.325 - 0.03 * down;
   if (body < 0.0) return back;
   float level = 2.6 + body * 7.6 + lit * 8.0 - 0.5 * down;

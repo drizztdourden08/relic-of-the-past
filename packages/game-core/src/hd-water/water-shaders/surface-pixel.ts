@@ -17,7 +17,8 @@ vec3 colorOf(uint entry) { return texelFetch(u_palette, ivec2(int(entry), 0), 0)
 
 uint waterAt(ivec2 cell, uint layer, vec3 plain) {
   uvec2 entry = texelFetch(u_entries, cell, 0).rg;
-  if (layer < 1u || layer > (u_room > 0.5 ? 3u : 2u)) return 0u;
+  if (layer == 0u) return u_veil > 0.5 ? entry.g : 0u;
+  if (layer > (u_room > 0.5 ? 3u : 2u)) return 0u;
   if (u_veil < 0.5 || layer == 3u) return entry.r;
   bool isMixed = distance(plain, colorOf(entry.r)) > 0.03;
   return isMixed ? entry.g : 0u;
@@ -31,7 +32,7 @@ uint kindOf(uint entry, bool isWet) {
 }
 
 float shareOf(uint layer, uint entry, vec3 plain) {
-  if (layer == 3u) return 1.0;
+  if (layer == 3u || layer == 0u) return 1.0;
   if (u_veil > 0.0) return u_mixed;
   return distance(plain, colorOf(entry)) > 0.03 ? u_mixed : 1.0;
 }
