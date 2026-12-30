@@ -112,6 +112,11 @@ interface LightScene {
   added: Uint8Array | null;
 }
 
+interface DeckSpan {
+  from: number;
+  to: number;
+}
+
 interface SceneDraft {
   width: number;
   height: number;
@@ -214,6 +219,6 @@ interface SurfacePoint {
 type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
 
 export type {
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
 };
