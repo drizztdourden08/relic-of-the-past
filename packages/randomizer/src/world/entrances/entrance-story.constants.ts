@@ -1,10 +1,10 @@
 /* @layer shared-game @kind constants */
-import { ENTRANCE_DOORS } from './entrance-doors.constants';
+import { DUNGEON_DOORS } from './dungeon-doors.constants';
 import type { EntranceId } from './entrances.type';
 
-const DARK_DOORS: ReadonlySet<EntranceId> = new Set(ENTRANCE_DOORS.filter(({ world }) => world === 'dark').map(({ id }) => id));
+const DARK_DOORS: ReadonlySet<EntranceId> = new Set(DUNGEON_DOORS.filter(({ world }) => world === 'dark').map(({ id }) => id));
 
-const DOOR_EXITS: ReadonlySet<string> = new Set(ENTRANCE_DOORS.flatMap(({ way, back }) => [way, back]));
+const DOOR_EXITS: ReadonlySet<string> = new Set(DUNGEON_DOORS.flatMap(({ way, back }) => [way, back]));
 
 const DOORS_OF_THE_RESCUE: ReadonlySet<EntranceId> = new Set<EntranceId>(['castle-south', 'castle-west', 'castle-east', 'sanctuary']);
 

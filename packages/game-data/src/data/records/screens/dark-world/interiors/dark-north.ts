@@ -24,7 +24,7 @@ const DW_INTERIORS_DARK_NORTH_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'dark',
     interiorKind: 'hint',
-    name: 'Dark Sanctuary Hint',
+    name: 'Storyteller at the Dark Sanctuary',
     areaId: 'area-006',
     locationId: 'location-007',
     regionId: 'region-152',
