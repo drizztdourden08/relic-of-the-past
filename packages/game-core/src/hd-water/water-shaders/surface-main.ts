@@ -56,11 +56,12 @@ ivec2 floorCell(ivec2 cell, uint layer) {
   return isAlike ? there : cell;
 }
 
+uint mainEntry(ivec2 cell) { return texelFetch(u_entries, clamp(cell, ivec2(0), ivec2(u_frame) - 1), 0).r; }
+
 vec3 floorUnder(ivec2 cell) {
-  int last = int(u_frame.x) - 1;
-  uint left = texelFetch(u_entries, ivec2(max(cell.x - 32, 0), cell.y), 0).r, right = texelFetch(u_entries, ivec2(min(cell.x + 32, last), cell.y), 0).r;
-  bool isNarrow = left > 0u && right > 0u && left / 16u != 7u && right / 16u != 7u;
-  return isNarrow ? colorOf(left) : tone(2) * u_bright;
+  uint left = mainEntry(cell - ivec2(16, 0)), right = mainEntry(cell + ivec2(16, 0));
+  if (left > 0u && left / 16u != 7u) return colorOf(left);
+  return right > 0u && right / 16u != 7u ? colorOf(right) : tone(2) * u_bright;
 }
 
 bool wallAgain(vec2 area, uint layer) {
@@ -78,17 +79,19 @@ void main() {
   vec2 area = v_at + u_view;
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
-  bool isWet = texelFetch(u_field, ivec2(area), 0).r > 0.5;
+  float wet = texelFetch(u_field, ivec2(area), 0).r;
+  bool isWet = wet > 0.5;
   uint found = stampAt(cell);
   if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
-  uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
+  uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, wet);
   vec4 runs = mask.r < 4u ? texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) : vec4(0.0);
   bool isFalling = runs.r > 0.0;
-  Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, vec3(0.0));
+  Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 99.0, vec3(0.0));
   if (isFalling) sheet = sheetAt(floor(area) + 0.5);
+  if (isFalling && u_room < 0.5) sheet.inner = sheet.side - sheetEdge(sheet);
   bool isPool = !isFalling || isPooled(sheet, floor(area.x + u_home.x));
   if (isFalling && !isWet) {
-    if (IS_RELIEF || mask.r == 0u || mask.r == 3u || isPool || sheet.side < sheetEdge(sheet)) { leave(); return; }
+    if (IS_RELIEF || mask.r == 0u || mask.r == 3u || isPool || sheet.inner < 0.0 || edgeShare(v_at) < 0.99) { leave(); return; }
     kind = 1u;
     sheet.rock = colorOf(entry) / max(u_bright, 0.01);
   }
@@ -120,8 +123,9 @@ void main() {
     ivec2 there = floorCell(cell, mask.r);
     plain = texelFetch(u_picture, there * textureSize(u_picture, 0) / ivec2(u_frame), 0).rgb;
     entry = waterAt(there, mask.r, plain);
-    uint below = texelFetch(u_entries, there, 0).r;
-    if (below / 16u == 7u) plain += (floorUnder(there) - colorOf(below)) * (1.0 - u_mixed);
+    uint below = mainEntry(there);
+    bool isOldWater = texelFetch(u_open, clamp((ivec2(area) + there - cell) / 8, ivec2(0), textureSize(u_open, 0) - 1), 0).r < 0.5;
+    if (isOldWater && below / 16u == 7u) plain += (floorUnder(there) - colorOf(below)) * (1.0 - u_mixed);
   }
   vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(mask.r, entry, plain);
   o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength * mix(1.0, edge, u_isScreen)), edge);

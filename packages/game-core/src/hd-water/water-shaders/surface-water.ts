@@ -12,7 +12,7 @@ float bankOf(vec4 field) {
 
 vec3 openWater(vec2 area, vec2 frame, vec4 field) {
   vec2 at = area + u_home - u_flow * u_time;
-  float open = texture(u_open, area / u_size).r, shore = shoreOf(field), bank = bankOf(field);
+  float open = u_room > 0.5 ? 1.0 : texture(u_open, area / u_size).r, shore = shoreOf(field), bank = bankOf(field);
   Swell wave;
   float web;
   if (u_room > 0.5) { Pool pool = driftingPool(area); wave = swellIn(pool); web = pool.web; }
