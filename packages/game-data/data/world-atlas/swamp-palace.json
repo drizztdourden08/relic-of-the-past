@@ -506,8 +506,8 @@
    "ways": [
     {"kind":"door","from":2319,"walk":0,"to":"room:38","land":1615,"cost":10,"needs":["door:38:1:10:shutter"]},
     {"kind":"door","from":2351,"walk":0,"to":"room:38","land":1647,"cost":10,"needs":["door:38:2:10:shutter"]},
-    {"kind":"door","from":1871,"walk":1,"to":"room:38","land":2511,"cost":10,"needs":["door:38:1:10:shutter"]},
-    {"kind":"door","from":1903,"walk":1,"to":"room:38","land":2543,"cost":10,"needs":["door:38:2:10:shutter"]},
+    {"kind":"door","from":1871,"walk":1,"to":"room:38","land":2511,"cost":10,"needs":["door:38:1:10:one-sided"]},
+    {"kind":"door","from":1903,"walk":1,"to":"room:38","land":2543,"cost":10,"needs":["door:38:2:10:one-sided"]},
     {"kind":"stairs","from":423,"walk":0,"to":"room:118","land":551,"cost":41},
     {"kind":"stairs","from":437,"walk":0,"to":"room:118","land":565,"cost":41},
     {"kind":"stairs","from":2487,"walk":0,"to":"room:118","land":2615,"cost":41},
@@ -1170,7 +1170,8 @@
    "things": [["deed",0,16,21,2,2],["deed",0,16,37,2,2],["deed",0,40,21,2,2],["hands",0,51,29,8,2]],
    "ways": [
     {"kind":"stairs","from":2447,"walk":0,"to":"room:52","land":2575,"cost":43},
-    {"kind":"hole","from":1107,"walk":2,"to":"room:52","land":1105,"cost":35}
+    {"kind":"hole","from":1107,"walk":2,"to":"room:52","land":1105,"cost":35},
+    {"kind":"hole","from":1127,"walk":3,"to":"room:52","land":1129,"cost":36}
    ]
   },
   "room:6": {
