@@ -37,7 +37,7 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
     const leg = found && keepSecret(found, secret);
     if (!leg) {
       drawing.leave();
-      if (reply.kind === 'leg') watch.refuse();
+      watch.refuse();
       store.getState().tell(reply.kind === 'leg' ? 'not-yet' : reply.kind);
       return;
     }
