@@ -464,6 +464,8 @@
   "block.entrances.worlds.help": "光の世界の扉が闇の世界の場所につながることがあり、その逆もあります。",
   "block.entrances.never": "動かさない",
   "block.entrances.never.help": "スタンダード開始では、城と聖域は必ず動きません。{rock}は正面の扉だけが加わります。",
+  "block.entrances.group.light": "光の世界: {count, plural, =0 {どの扉も動きます} other {#か所は動きません}}",
+  "block.entrances.group.dark": "闇の世界: {count, plural, =0 {どの扉も動きます} other {#か所は動きません}}",
   "block.entrances.stay": "動かさないどうくつと家",
   "block.entrances.preset.dungeons": "ダンジョン",
   "block.entrances.preset.dungeons.help": "ダンジョンの扉が、世界ごとに場所を入れ替えます。",

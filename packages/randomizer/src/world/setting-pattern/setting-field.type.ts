@@ -50,10 +50,17 @@ interface SwitchField extends FieldBase {
   start: boolean;
 }
 
+interface TickGroup {
+  id: string;
+  of: readonly string[];
+  label: (ticked: number) => Text;
+}
+
 interface TicksField extends FieldBase {
   kind: 'ticks';
   of: readonly SettingChoice[];
   start: readonly string[];
+  groups?: readonly TickGroup[];
 }
 
 interface SharesField extends FieldBase {
@@ -78,5 +85,5 @@ type ValuesOfFields<F extends SettingFields> = { readonly [K in keyof F]: ValueO
 
 export type {
   FieldValue, FieldValues, NumberField, PickField, RangeField, SettingChoice, SettingField, SettingFields,
-  SettingRange, SettingShares, SharesField, SwitchField, TicksField, ValuesOfFields,
+  SettingRange, SettingShares, SharesField, SwitchField, TickGroup, TicksField, ValuesOfFields,
 };

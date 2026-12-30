@@ -464,6 +464,8 @@
   "block.entrances.worlds.help": "Una puerta del Mundo de la Luz puede llevar a un lugar del Mundo Oscuro, y al revés.",
   "block.entrances.never": "No se mueven nunca",
   "block.entrances.never.help": "Con el inicio estándar, el castillo y el Santuario se quedan siempre. De {rock} solo participa la puerta delantera.",
+  "block.entrances.group.light": "Mundo de la Luz: {count, plural, =0 {todas las puertas pueden moverse} one {# se queda en su sitio} other {# se quedan en su sitio}}",
+  "block.entrances.group.dark": "Mundo Oscuro: {count, plural, =0 {todas las puertas pueden moverse} one {# se queda en su sitio} other {# se quedan en su sitio}}",
   "block.entrances.stay": "Cuevas y casas que no se mueven nunca",
   "block.entrances.preset.dungeons": "Mazmorras",
   "block.entrances.preset.dungeons.help": "Las puertas de las mazmorras cambian de lugar, cada mundo por su lado.",

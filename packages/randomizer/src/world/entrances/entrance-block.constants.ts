@@ -2,7 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { dungeonNameText } from '../display-names/dungeon-name-text';
 import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
-import { AMONG, DOOR_WAYS, NEVER_CHOICES, STAY_CHOICES } from './entrance-choices.constants';
+import { AMONG, DOOR_WAYS, NEVER_CHOICES, NEVER_GROUPS, STAY_CHOICES, STAY_GROUPS } from './entrance-choices.constants';
 import { MOVE_STEP, WHOLE_SHARE } from './entrance-draw.constants';
 import { entrancePreview } from './entrance-preview';
 import { entranceProblem } from './entrance-problem';
@@ -38,10 +38,10 @@ const ENTRANCE_BLOCK: SettingBlock<Record<never, never>, EntranceFields> = {
     },
     never: {
       kind: 'ticks', label: msg('randomizer-world:block.entrances.never'), help: msg('randomizer-world:block.entrances.never.help', { get rock() { return dungeonNameText('dungeon-012'); } }),
-      of: NEVER_CHOICES, start: ['tower'], shown: moveDungeons,
+      of: NEVER_CHOICES, groups: NEVER_GROUPS, start: ['tower'], shown: moveDungeons,
     },
     stay: {
-      kind: 'ticks', label: msg('randomizer-world:block.entrances.stay'), of: STAY_CHOICES, start: [], shown: moveCaves,
+      kind: 'ticks', label: msg('randomizer-world:block.entrances.stay'), of: STAY_CHOICES, groups: STAY_GROUPS, start: [], shown: moveCaves,
     },
   },
   presets: [

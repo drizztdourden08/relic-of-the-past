@@ -464,6 +464,8 @@
   "block.entrances.worlds.help": "Una porta del Mondo della Luce può portare in un luogo del Mondo Oscuro, e viceversa.",
   "block.entrances.never": "Non si spostano mai",
   "block.entrances.never.help": "Con l'inizio standard il castello e il Santuario restano comunque al loro posto. Di {rock} partecipa solo la porta davanti.",
+  "block.entrances.group.light": "Mondo della Luce: {count, plural, =0 {ogni porta può spostarsi} one {# resta al suo posto} other {# restano al loro posto}}",
+  "block.entrances.group.dark": "Mondo Oscuro: {count, plural, =0 {ogni porta può spostarsi} one {# resta al suo posto} other {# restano al loro posto}}",
   "block.entrances.stay": "Grotte e case che non si spostano mai",
   "block.entrances.preset.dungeons": "Dungeon",
   "block.entrances.preset.dungeons.help": "Le porte dei dungeon si scambiano di posto, ogni mondo per conto suo.",

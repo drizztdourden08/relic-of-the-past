@@ -514,6 +514,8 @@
   "block.entrances.worlds.help": "A door of the Light World can lead to a place of the Dark World, and the other way round.",
   "block.entrances.never": "Never move",
   "block.entrances.never.help": "In a Standard start the castle and the Sanctuary stay in any case. Of {rock} only the front door takes part.",
+  "block.entrances.group.light": "Light World: {count, plural, =0 {every door may move} one {# stays where it is} other {# stay where they are}}",
+  "block.entrances.group.dark": "Dark World: {count, plural, =0 {every door may move} one {# stays where it is} other {# stay where they are}}",
   "block.entrances.stay": "Caves and houses that never move",
   "block.entrances.preset.dungeons": "Dungeons",
   "block.entrances.preset.dungeons.help": "The doors of the dungeons change places, each world for itself.",

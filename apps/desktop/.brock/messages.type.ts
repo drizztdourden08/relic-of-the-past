@@ -9094,6 +9094,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.worlds.help': Record<never, never>;
     'randomizer-world:block.entrances.never': Record<never, never>;
     'randomizer-world:block.entrances.never.help': { rock: string | number };
+    'randomizer-world:block.entrances.group.light': { count: number };
+    'randomizer-world:block.entrances.group.dark': { count: number };
     'randomizer-world:block.entrances.stay': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons.help': Record<never, never>;
