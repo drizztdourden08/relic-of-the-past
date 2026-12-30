@@ -24,6 +24,8 @@ These are the Enhancements group in Settings.
 
 A wind goes with it. Its strength and direction change with every hour of the game, mostly a little, and most hours are calm. It comes in waves that run over the land: flowers nod and leaves stir in the crowns. Every file has its own wind, and it is the same after loading.
 
+**Leaves and petals:** on by default, and shown when Seasons is on. In autumn leaves lie round the trees and along walls and hedges, in spring petals lie under the trees in bloom. The wind carries them, and Link, everybody else who runs past, a swing of the sword and a bomb blow them about. They are only a picture: nobody slips, and nothing hides under them. On a slow device fewer of them are drawn.
+
 **HD water:** a toggle, off by default. It draws lakes, rivers, falls and the water of rooms as one moving surface in the game's own colours. Deep and shallow water, shores and currents stay where the game has them, and it works with and without Light and shadows. The surface stands still when the system asks for less motion.
 
 ## Indoor / Dungeons

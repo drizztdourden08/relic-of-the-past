@@ -19,7 +19,8 @@ import { spotFinder } from './spot-finder';
 import { strayLeaves } from './stray-leaves';
 
 const packed = (spots: readonly LeafSpot[]): Float32Array => {
-  const kept = spots.slice(0, MOST_LEAVES), out = new Float32Array(kept.length * SPOT_PARTS);
+  const share = Math.min(1, MOST_LEAVES / spots.length), kept = spots.filter((_, at) => Math.floor((at + 1) * share) > Math.floor(at * share));
+  const out = new Float32Array(kept.length * SPOT_PARTS);
   kept.forEach((spot, at) => out.set(spot, at * SPOT_PARTS));
   return out;
 };
