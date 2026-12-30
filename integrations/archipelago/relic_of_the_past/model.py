@@ -16,6 +16,7 @@ from .packed import unpack_options
 MODEL_KEYS = (
     "options", "present", "locked", "prizes", "pool", "dungeonItems", "locationDungeon",
     "classes", "readings", "seedValues", "tiers", "primitives", "forbidden", "localItems", "nonLocalItems", "fillerItem", "startGear",
+    "passages", "rules",
 )
 
 

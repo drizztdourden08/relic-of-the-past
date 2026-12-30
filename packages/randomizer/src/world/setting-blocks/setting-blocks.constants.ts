@@ -1,6 +1,7 @@
 /* @layer shared-game @kind constants */
 import { BOSS_SPOT_BLOCK } from '../boss-spots/boss-spot-block.constants';
 import { DUNGEON_KEY_BLOCK } from '../dungeon-keys/dungeon-key-block.constants';
+import { ENTRANCE_BLOCK } from '../entrances/entrance-block.constants';
 import { GROVE_BLOCKS } from '../grove';
 import { MEDALLION_BLOCK } from '../medallions/medallion-block.constants';
 import { MINIGAME_BLOCKS } from '../minigames/blocks';
@@ -17,7 +18,7 @@ import type { SettingBlock } from '../setting-pattern';
 import type { OptionSeed } from '../options.type';
 
 const SETTING_BLOCKS: readonly SettingBlock[] = [
-  START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
+  START_BLOCK, GEAR_BLOCK, ENTRANCE_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
   TELLER_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK,
 ];
 

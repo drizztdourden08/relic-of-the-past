@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4BF, 0xF4D4-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4AF, 0xF4D4-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -169,6 +169,11 @@
 // One when this file has them. Written together with the items, zero outside such a seed.
 #define SRM_START_ITEMS_GIVEN 0xF4A0
 
+// ─── 0xF4B0-0xF4BF: moved_entrances.c, the moved doors Link has used ───
+// One bit per entrance number of the game's own table. Zero outside a seed that moves entrances.
+#define SRM_DOORS_USED 0xF4B0
+#define SRM_DOORS_USED_COUNT 16
+
 // ─── 0xF4C0-0xF4C7: grove/grove_save.c, the two games in the clearing of the flute boy ───
 // The Light World's game first in each. SRM_GROVE_WON: a word per game, bits 0-9 the items of the seed
 // handed over, bits 10-14 the most rounds won in a row, bit 15 the first win already rewarded.
@@ -245,7 +250,9 @@ _Static_assert(SRM_MINIGAME_ITEMS_GIVEN >= SRM_ARCHERY_GOALS_REACHED + 1,
                "minigame items given overlap the archery goals");
 _Static_assert(SRM_START_ITEMS_GIVEN >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
                "the start items overlap the minigame items given");
-_Static_assert(SRM_GROVE_WON >= SRM_START_ITEMS_GIVEN + 1,
+_Static_assert(SRM_DOORS_USED >= SRM_START_ITEMS_GIVEN + 1,
+               "the used doors overlap the starting items");
+_Static_assert(SRM_GROVE_WON >= SRM_DOORS_USED + SRM_DOORS_USED_COUNT,
                "the games in the grove overlap the start items");
 _Static_assert(SRM_GROVE_TRIES >= SRM_GROVE_WON + SRM_GROVE_WON_COUNT && SRM_GROVE_RESULTS_READ >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,
                "the bytes of the games in the grove overlap each other");

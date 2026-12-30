@@ -5,7 +5,7 @@ const BIRD_PLACES = 8;
 
 const PLACE_BYTES = 6;
 
-const MARK_BYTES = 7;
+const MARK_BYTES = 8;
 
 const MOST_MARKS = 7;
 
@@ -19,7 +19,7 @@ const SWORD_AT = BIRD_WORLDS_AT + 1;
 
 const MARKS_AT = SWORD_AT + PLACE_BYTES;
 
-const WORLD_FACT_BYTES = MARKS_AT + 2 + MOST_MARKS * MARK_BYTES;
+const WORLD_FACT_BYTES = MARKS_AT + 1 + MOST_MARKS * MARK_BYTES;
 
 const SIGN_OF_CODE: readonly WorldSignName[] = ['spot', 'pendant-green', 'pendant-red', 'pendant-blue', 'crystal', 'sword', 'tower'];
 

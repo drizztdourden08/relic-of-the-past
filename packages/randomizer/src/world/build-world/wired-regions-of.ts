@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { shopLocationsByRegion } from '../shops/shop-slots';
+import { movedPassagesOf } from '../entrances';
 import { markWorldZones } from '../world-zones';
 import { worldEventsOf } from '../events/world-events';
 import { regionRecords } from '../world-from-records';
@@ -22,6 +23,7 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
   const shopLocations = shops === undefined
     ? new Map<RegionId, readonly LocationKey[]>()
     : shopLocationsByRegion(shops);
+  const moved = movedPassagesOf(options.entrances);
   const regions = new Map<RegionId, Region>();
   for (const record of regionRecords()) {
     const locations = regionLocationKeys(record.id)
@@ -38,7 +40,7 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
       ...(PASSAGES_BY_SOURCE.get(record.id) ?? []),
       ...palacePassagesOf(options, record.id),
       ...trickPassagesOf(options.tricks, record.id),
-    ].map((row) => ({ name: row.exit, source: record.id, target: row.to }));
+    ].map((row) => ({ name: row.exit, source: record.id, target: moved.get(row.exit) ?? row.to }));
     regions.set(record.id, {
       id: record.id,
       name: record.name,

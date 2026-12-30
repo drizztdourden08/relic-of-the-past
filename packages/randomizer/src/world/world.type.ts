@@ -14,6 +14,7 @@ import type { ElsewhereDungeons } from './elsewhere';
 import type { SellerTermsView } from './sellers';
 import type { UniversalKeys } from './universal-keys';
 import type { StartGear } from './start-of-game';
+import type { SeedEntrances } from './entrances';
 import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
 import type { AccessibilityMode } from './accessibility/accessibility.type';
@@ -74,6 +75,7 @@ interface WorldOptions {
   elsewhere?: ElsewhereDungeons | undefined;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
+  entrances?: SeedEntrances | undefined;
   tricks?: readonly LogicTrickId[];
 }
 

@@ -3,14 +3,14 @@
 // marks of the story, the mirror's way back and the places the bird flies to.
 //
 // The rules are WorldMap_HandleSprites' (messaging.c): a mark belongs to the story stage, a done prize
-// has none, and nothing shows once the hole of the pyramid is open. The prize shuffle speaks through the
-// same two hooks the game's map asks (map_prize_marks.c), and a shuffled prize is a plain spot until the
-// player holds the map of its dungeon. The positions are a copy of the game's tables, which are private to
-// messaging.c.
+// has none, and nothing shows once the hole of the pyramid is open. Shuffled prizes and moved entrances
+// speak through the hooks of map_prize_marks.c and map_moved_marks.c. The positions are a copy of the
+// game's tables, which are private to messaging.c.
 //
 // Gate: kFeatures2_MapMemory, the switch of the host's maps. Reads only.
 #include "game_hooks_internal.h"
 #include "host_bird_map.h"
+#include "moved_entrances.h"
 #include "story_events.h"
 
 enum {
@@ -82,6 +82,9 @@ static const uint16 kBirdY[kBirdPlaces] = {0x35b, 0x598, 0x7c0, 0xb20, 0xb50, 0x
 static const uint8 kNumberOfMark[kMarkCount] = {1, 3, 7, 4, 6, 5, 2};
 static const uint8 kPendantOrder[kMarkCount] = {1, 3, 2, 4, 5, 6, 7};
 
+static const uint8 kPendantBit[3] = {4, 1, 2};
+static const uint8 kCrystalBit[kMarkCount] = {2, 0x40, 8, 0x20, 1, 4, 0x10};
+
 static StageMark MarkOf(int stage, int mark) {
   static const StageMark none = {kNowhere, 0, 0};
   if (mark == 0) return kFirstMark[stage];
@@ -89,8 +92,10 @@ static StageMark MarkOf(int stage, int mark) {
   return stage == kStage_Crystals ? kMoreCrystals[mark - 1] : none;
 }
 
-static bool MarkDone(int mark) {
-  return (mark < 3 && OverworldMap_CheckForPendant(mark)) || OverworldMap_CheckForCrystal(mark);
+static bool MarkDone(int stage, int mark) {
+  if (MapMark_IsUnknown(mark)) return true;
+  if (stage == kStage_Pendants && mark < 3) return MapMark_IsDone(mark, (link_which_pendants & kPendantBit[mark]) != 0);
+  return stage == kStage_Crystals && MapMark_IsDone(mark, (link_has_crystals & kCrystalBit[mark]) != 0);
 }
 
 static uint8 SignOf(uint8 tile, uint8 flags) {
@@ -109,7 +114,7 @@ static int OrderOf(int stage, int mark) {
 }
 
 static bool MarkStands(int stage, int mark) {
-  return MarkOf(stage, mark).x < kNowhere && !MarkDone(mark);
+  return MarkOf(stage, mark).x < kNowhere && !MarkDone(stage, mark);
 }
 
 static int NextMark(int stage) {
@@ -122,13 +127,14 @@ static int NextMark(int stage) {
 static void PutMarks(BufW *b) {
   int stage = savegame_map_icons_indicator;
   bool shows = stage < kStageCount && !(save_ow_event_info[kPyramidArea] & kPyramidOpen);
-  BufW_U8(b, stage >= kStage_FirstDark);
   int count_at = b->at;
   BufW_U8(b, 0);
   int next = shows ? NextMark(stage) : -1;
   for (int i = 0; shows && i < kMarkCount; i++) {
     if (!MarkStands(stage, i)) continue;
     StageMark mark = MarkOf(stage, i);
+    bool dark = stage >= kStage_FirstDark;
+    MapMark_FindDoor(i, &mark.x, &mark.y, &dark);
     int sprite = kFirstMarkSprite - i;
     uint8 flags = (uint8)mark.picture, tile = mark.picture >> 8;
     uint8 big = 0;
@@ -140,6 +146,7 @@ static void PutMarks(BufW *b) {
     BufW_U8(b, sign);
     BufW_U8(b, sign == kSign_Crystal ? kNumberOfMark[kFirstMarkSprite - sprite] : 0);
     BufW_U8(b, i == next);
+    BufW_U8(b, dark);
   }
 }
 
@@ -169,11 +176,11 @@ static bool BirdCalls(void) {
 
 // Layout, little endian: the hero's place (u8 known, u8 dark, u16 x, u16 y), the mirror's way back in the
 // same form, u8 the bird comes, 8 places (u16 x, u16 y), u8 the worlds he may land in
-// (1 light, 2 dark), the sword's place while it wins the seed, u8 the marks are in the dark world, u8 count and per
-// mark u16 x, u16 y, u8 sign, u8 number or 0, u8 next. 0 while the gate is clear.
+// (1 light, 2 dark), the sword's place while it wins the seed, u8 count and per mark u16 x, u16 y,
+// u8 sign, u8 number or 0, u8 next, u8 in the dark world. 0 while the gate is clear.
 EMSCRIPTEN_KEEPALIVE
 int WasmWorldMapFacts(void) {
-  static uint8 buf[12 + 1 + kBirdPlaces * 4 + 1 + 6 + 2 + kMarkCount * 7];
+  static uint8 buf[12 + 1 + kBirdPlaces * 4 + 1 + 6 + 1 + kMarkCount * 8];
   if (!(enhanced_features2 & kFeatures2_MapMemory)) return 0;
   BufW b = BufW_Init(buf);
   PutHero(&b);

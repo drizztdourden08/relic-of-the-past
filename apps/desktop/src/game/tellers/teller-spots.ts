@@ -2,6 +2,7 @@
 import { all } from '@rotp/game-data';
 import { trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
 import { createRng, firedLocations, isForeignItem, isMajorForTellers } from '@rotp/randomizer';
+import { placementAsKnown } from '../moved-entrances';
 import { getCompletedChecks, getCurrentInventory } from '../tracker';
 import type { TellerRound, TellerSpot } from './tellers.type';
 
@@ -9,7 +10,7 @@ const tellerSpots = ({ placement, plan }: TellerRound): readonly TellerSpot[] =>
   const isMajor = isMajorForTellers(plan, placement.stats.capacity);
   const checks = trackerCheckRecords(all('check'), placement);
   const statuses = trackerStatuses({
-    placement, checks, inventory: getCurrentInventory(), completed: getCompletedChecks(), fired: firedLocations(),
+    placement: placementAsKnown(placement), checks, inventory: getCurrentInventory(), completed: getCompletedChecks(), fired: firedLocations(),
   });
   const inOrder = createRng(`${placement.seed}:teller-order`).shuffle(all('check').map(({ id }) => id));
   return inOrder.flatMap((check): TellerSpot[] => {

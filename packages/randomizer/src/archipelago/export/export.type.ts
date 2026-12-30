@@ -33,6 +33,12 @@ interface PrimitiveData {
 }
 
 
+interface RuleChanges {
+  exits: Record<string, RuleNode>;
+  locations: Record<string, RuleNode>;
+  events: Record<string, RuleNode>;
+}
+
 interface WorldModel {
   options: Record<string, OptionValue>;
   present: string[];
@@ -51,6 +57,8 @@ interface WorldModel {
   nonLocalItems: string[];
   fillerItem: string;
   startGear: string[];
+  passages: Record<string, string>;
+  rules: RuleChanges;
 }
 
 interface WorldModelInput {
@@ -77,5 +85,5 @@ interface Readings {
 type HelperNode = Extract<RuleNode, { op: 'helper' }>;
 
 export type {
-  CapacityFamilyData, HelperNode, ItemClass, ItemHalf, ItemHalfInput, PrimitiveData, Readings, WorldModel, WorldModelInput,
+  CapacityFamilyData, HelperNode, ItemClass, ItemHalf, ItemHalfInput, PrimitiveData, Readings, RuleChanges, WorldModel, WorldModelInput,
 };

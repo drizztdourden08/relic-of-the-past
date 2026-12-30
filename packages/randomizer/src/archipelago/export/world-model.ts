@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { UNCLE_LOCATION } from '../../world/pool/standard-escape';
 import { PRIZE_ITEMS } from '../../world/pool/prize-items.constants';
+import { movedPassagesOf } from '../../world/entrances';
 import { isStartSpot } from '../../world/start-of-game';
 import { VANILLA_PRIZES } from '../../world/scope-tables';
 import { ruleOptionsOfWorld } from '../../world/rules/rule-options';
@@ -8,6 +9,7 @@ import { progressiveSettingOf, progressiveTierMapOf } from '../../world/progress
 import { specializeNode } from './specialize-node';
 import { rotpReadItemsOf } from '../brock-adapter';
 import { primitiveDataOf } from './primitive-data';
+import { ruleChangesOf } from './rule-changes-of';
 import { itemHalfOf } from './model-items';
 import type { FillWorld } from '../../world/fill/fill-world.type';
 import type { LocationKey } from '../../world/location-key';
@@ -63,6 +65,8 @@ const worldModelOf = (input: WorldModelInput): WorldModel => {
     seedValues: Object.fromEntries(world.seedValues),
     tiers: Object.fromEntries(progressiveTierMapOf(progressiveSettingOf(world))),
     primitives,
+    passages: Object.fromEntries(movedPassagesOf(world.options.entrances)),
+    rules: ruleChangesOf(world),
   };
 };
 

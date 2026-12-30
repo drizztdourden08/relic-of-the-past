@@ -9,6 +9,7 @@ import type { ElsewhereDungeons } from '../elsewhere';
 import type { SellerTermsView } from '../sellers';
 import type { UniversalKeys } from '../universal-keys';
 import type { StartGear } from '../start-of-game';
+import type { SeedEntrances } from '../entrances';
 import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DungeonItemSetting } from '../dungeon-items/dungeon-item.type';
@@ -66,6 +67,7 @@ interface FillWorldOptions {
   universalKeys?: UniversalKeys | undefined;
   elsewhere?: ElsewhereDungeons;
   medallions: MedallionPair;
+  entrances?: SeedEntrances | undefined;
   pickBottle?: BottlePicker;
   pickWeapon?: WeaponPicker;
   pickFiller?: FillerPicker;

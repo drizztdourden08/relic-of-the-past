@@ -13,6 +13,7 @@ interface StoryMark {
   sign: WorldSignName;
   number: number | null;
   isNext: boolean;
+  side: OutdoorPlace['side'];
 }
 
 interface WorldMapFacts {
@@ -22,7 +23,6 @@ interface WorldMapFacts {
   birdPlaces: readonly { x: number; y: number }[];
   birdSides: readonly OutdoorPlace['side'][];
   swordGoal: OutdoorPlace | null;
-  marksSide: OutdoorPlace['side'];
   marks: readonly StoryMark[];
 }
 
