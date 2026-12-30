@@ -2,6 +2,7 @@
 import type { BrowserWindow } from 'electron';
 import { registerDevicePermissions } from '../input';
 import { askBeforeUnload } from './ask-before-unload';
+import { closeInTime } from './end-in-time';
 import { keepSavedFullscreen } from './keep-saved-fullscreen';
 
 const forwardDumpLayersConsole = (win: BrowserWindow): void => {
@@ -15,6 +16,7 @@ const onWindow = (win: BrowserWindow): void => {
   forwardDumpLayersConsole(win);
   registerDevicePermissions(win);
   askBeforeUnload(win);
+  closeInTime(win);
   keepSavedFullscreen(win, process.argv);
 };
 

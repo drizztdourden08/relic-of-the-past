@@ -4,6 +4,7 @@ import type { BrowserWindow } from 'electron';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { rotpAutomationFlags } from '../automation/rotp-automation-flags';
 import { mainText } from '../lib/main-text';
+import { closeLimit } from './end-in-time';
 
 const leaves = (win: BrowserWindow): boolean => {
   if (rotpAutomationFlags.isHeadlessLaunch()) return true;
@@ -21,7 +22,10 @@ const leaves = (win: BrowserWindow): boolean => {
 
 const askBeforeUnload = (win: BrowserWindow): void => {
   win.webContents.on('will-prevent-unload', (event) => {
-    if (leaves(win)) event.preventDefault();
+    closeLimit.lift(win);
+    if (!leaves(win)) return;
+    event.preventDefault();
+    closeLimit.set(win);
   });
 };
 
