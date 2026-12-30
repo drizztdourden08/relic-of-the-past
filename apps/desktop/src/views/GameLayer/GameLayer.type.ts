@@ -6,7 +6,6 @@ interface GameLayerProps {
   stretch?: boolean;
   pixelPerfect?: boolean;
   edgeEffect?: boolean;
-  shadowCasting?: boolean;
 }
 
 interface BufferSize {

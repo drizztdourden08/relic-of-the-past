@@ -10,6 +10,7 @@ interface DoorInputs {
   places: readonly ShownPlace[];
   view: { width: number; height: number };
   drawnBox: readonly [left: number, top: number, right: number, bottom: number];
+  goesOn: boolean;
   time: number;
   strength: number;
   quality: ShadowQuality;

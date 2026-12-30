@@ -284,3 +284,12 @@ repeated on the next profile switch. The manual buttons keep their own path.
 ## apps/desktop/src/widgets/
 
 Every app widget sets `padding: 'none'`. The widget body default adds its own padding around views that already pad themselves, which narrowed the content by about 20 px and truncated rows that fit before.
+
+## apps/desktop/src/home-link/
+
+- A host in the home network makes its certificate itself, so nobody vouches for it. The lobby code does: the host answers `/archipelia/home` with an HMAC over its fingerprint, keyed by a slow hash of the code (`home-proof-of.ts`). The app compares it with the fingerprint it saw. The code is sent only after that, over a new connection that takes this one certificate.
+- Only `ws://` addresses in the home network take this way. This computer, `wss://` and every public address keep the usual sockets and checks.
+- `takesPlain` is the one difference between the platforms. A desktop goes on unencrypted when the host speaks no TLS or gives no answer. A wrong or outdated certificate never goes on, and neither does a lobby that was proven once.
+- The room of Archipelago runs through the lobby's port and certificate (`/archipelia/room/<port>`). The room's own port stays unencrypted for old clients.
+- Fingerprints live in memory only. A race profile drops its code when the server says that the lobby is gone (`forget-lobby-code.ts`).
+- `homeTrouble` holds the reason of the last attempt, because a socket can only report a close code.

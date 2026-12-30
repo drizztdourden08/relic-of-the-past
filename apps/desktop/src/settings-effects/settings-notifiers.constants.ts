@@ -19,7 +19,6 @@ const SETTINGS_NOTIFIERS: readonly SettingsNotifier[] = [
     run: (next, deps) => deps.onSaveSlotSettingsChange?.(next.enhancedSaveSlotShortcut, next.saveHoldDuration),
   },
   { keys: ['overworldEdgeEffect'], run: (next, deps) => deps.onEdgeEffectChange?.(next.overworldEdgeEffect) },
-  { keys: ['postProcessingShadows'], run: (next, deps) => deps.onShadowCastingChange?.(next.postProcessingShadows) },
   { keys: ['pixelPerfect'], run: (next, deps) => deps.onPixelPerfectChange?.(next.pixelPerfect) },
 ];
 

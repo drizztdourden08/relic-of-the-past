@@ -30,15 +30,19 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
+type WaterOver = (plain: PlainPicture) => TexImageSource | null;
+
 interface RoomLook {
   ambient: number;
   flames: number;
   plain: PlainPicture | null;
+  waterOver: WaterOver | null;
 }
 
 interface LightFrame {
   picture: TexImageSource;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
+  goesOn?: boolean;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
   view: { width: number; height: number };
   places: readonly LitPlace[];
@@ -119,12 +123,16 @@ interface SceneSlot {
   textures: SceneTextures;
   layers: BakedLayers;
   baked: { light: string; flash: string; lamps: boolean };
+  shownFrom: number | null;
+  goneFrom: number | null;
 }
 
 interface ShownPlace {
   slot: SceneSlot;
   scene: LightScene;
   place: LitPlace;
+  share: number;
+  isGone: boolean;
 }
 
 interface CastLight {
@@ -145,7 +153,7 @@ interface CastDraw {
   part: ShownPlace;
   cast: StandingCast;
   light: CastLight;
-  view: { width: number; height: number };
+  frame: LightFrame;
   target: Layer;
   use: CastUse;
 }
@@ -179,5 +187,5 @@ interface Dust {
 
 export type {
   CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { armLightScene, createLiveScene, createShadowRenderer } from '@rotp/game-core';
+import { tellDayClock } from './tell-day-clock';
 import type { LitPicture } from './useShadowCastingLoop.type';
 
 const createLitPicture = (canvas: HTMLCanvasElement): LitPicture | null => {
@@ -10,6 +11,7 @@ const createLitPicture = (canvas: HTMLCanvasElement): LitPicture | null => {
     live: createLiveScene(renderer),
     dispose: () => {
       armLightScene('picture', 'off');
+      tellDayClock(false);
       renderer.dispose();
     },
   };

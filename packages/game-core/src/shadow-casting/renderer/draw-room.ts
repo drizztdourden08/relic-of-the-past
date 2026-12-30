@@ -7,18 +7,19 @@ import { doorInputs } from './door-inputs';
 import { drawCasts } from './draw-casts';
 import { drawGlow } from './draw-glow';
 import { drawLive } from './draw-live';
+import { drawnOf } from './drawn-of';
 import { ROOM_SKY } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, RoomLook, ShownPlace } from './renderer.type';
 import { uploadPlain } from './upload-plain';
 
-const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain }: RoomLook): void => {
+const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain, waterOver }: RoomLook): void => {
   const { gl, layers, passes, picture, mask } = renderer;
   const { view, time, strength } = frame;
   const { width, height } = view;
   const part = shown.at(-1);
   if (!part) return;
-  if (plain) uploadPlain(renderer, plain);
+  if (plain) uploadPlain(renderer, plain, waterOver?.(plain) ?? null);
   bakeLamps(renderer, part.slot);
   bakeSky(renderer, part.slot, ROOM_SKY, 'light');
   drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });
@@ -36,7 +37,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
     floats: { u_time: time / 1000, u_strength: strength, u_zoom: target.width / width, u_isDark: plain ? 1 : 0, u_ambient: ambient, u_flames: flames },
     vectors: {
       u_view: [place.left, place.top], u_frame: [width, height], u_size: [scene.width, scene.height],
-      u_drawn: frame.drawnBox ?? [0, 0, width, height],
+      u_drawn: drawnOf(frame),
     },
     lists: { u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
   });

@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind constants */
-import type { HudMenuPress } from '@rotp/hud';
+import type { HudControllerKind, HudMenuPress } from '@rotp/hud';
 import type { InputBinding } from '@rotp/game-data';
 import type { CoreVerb, ExtraVerb } from '@rotp/input-mapping';
 import type { StickTilt } from './menu-presses.type';
@@ -15,6 +15,7 @@ const CORE_PRESSES: readonly (readonly [HudMenuPress, CoreVerb])[] = [
 const EXTRA_PRESSES: readonly (readonly [HudMenuPress, ExtraVerb])[] = [
   ['face-top', 'faceTop'], ['face-left', 'faceLeft'],
   ['trigger-left', 'triggerLeft'], ['trigger-right', 'triggerRight'],
+  ['stick-right', 'quickMenu'],
 ];
 
 const MOVE_PRESSES: readonly HudMenuPress[] = ['up', 'down', 'left', 'right'];
@@ -44,7 +45,11 @@ const STICK_REST = 0.25;
 
 const NO_TILT: StickTilt = { x: 0, y: 0 };
 
+const HOLD_MS = 400;
+
+const NO_STICK_PRESS: ReadonlySet<HudControllerKind> = new Set<HudControllerKind>(['gamecube', 'snes']);
+
 export {
-  CORE_PRESSES, EXTRA_PRESSES, FIXED_PRESSES, LOOK_PRESSES, NO_BINDING, NO_TILT, RIGHT_STICK_X, RIGHT_STICK_Y, SECOND_STICK, SIDE_PRESSES, STICK_REST,
-  TRIGGER_POSITIONS,
+  CORE_PRESSES, EXTRA_PRESSES, FIXED_PRESSES, HOLD_MS, LOOK_PRESSES, NO_BINDING, NO_STICK_PRESS, NO_TILT, RIGHT_STICK_X, RIGHT_STICK_Y,
+  SECOND_STICK, SIDE_PRESSES, STICK_REST, TRIGGER_POSITIONS,
 };

@@ -7,6 +7,7 @@ import { LIT_SCALE } from './renderer.constants';
 import { placeScissor } from './place-scissor';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, PictureLight, ShownPlace } from './renderer.type';
+import { setCrossing } from './set-crossing';
 
 const drawPicture = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], light: PictureLight): void => {
   const { gl, layers, passes } = renderer;
@@ -18,11 +19,13 @@ const drawPicture = (renderer: Renderer, frame: LightFrame, shown: readonly Show
     for (const [at, { part, inputs }] of parts.entries()) {
       const scissor = at === 0 ? undefined : placeScissor(part, frame, to, isFlipped);
       if (scissor === null) continue;
+      setCrossing(gl, at === 0 ? 1 : part.share);
       pass.run({
         ...inputs, target: to, isFlipped, scissor, box: [0, 0, width, height],
         floats: { ...inputs.floats, u_zoom: to.width / width }, textures: { ...inputs.textures, ...textures },
       });
     }
+    setCrossing(gl, 1);
   };
   draw(passes.small, small, false, {});
   if (passes.lit) draw(passes.lit, layers.lit = fitLayer(gl, layers.lit, Math.round(width * LIT_SCALE), Math.round(height * LIT_SCALE)), false, {});

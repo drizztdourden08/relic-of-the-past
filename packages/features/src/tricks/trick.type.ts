@@ -6,8 +6,8 @@ type TrickGroup = 'movement' | 'clips' | 'items' | 'bunny' | 'dungeons' | 'camer
 type TrickNeed =
   | 'any-item' | 'bees' | 'blue-potion' | 'bombs' | 'bombs-or-boots' | 'boomerang' | 'boomerang-or-hookshot'
   | 'boots' | 'cape' | 'ether' | 'fairy' | 'fire-rod' | 'flippers' | 'flute' | 'hammer' | 'hookshot' | 'ice-rod'
-  | 'key' | 'medallion' | 'mire-big-key' | 'mirror' | 'mushroom' | 'no-pearl' | 'potion' | 'red-shield' | 'rod'
-  | 'somaria' | 'super-bomb' | 'sword';
+  | 'key' | 'lamp-or-fire-rod' | 'medallion' | 'mire-big-key' | 'mirror' | 'mushroom' | 'no-pearl' | 'potion'
+  | 'red-shield' | 'rod' | 'somaria' | 'super-bomb' | 'sword';
 
 type TrickSwitch = (typeof ORIGINAL_QUIRK_KEYS)[number] | 'oppositeDirections';
 

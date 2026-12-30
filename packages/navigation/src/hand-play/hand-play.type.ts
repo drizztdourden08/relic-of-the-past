@@ -48,6 +48,7 @@ interface HandExit extends HandStand {
   inTheWay: readonly WayBlocker[];
   opens: string | null;
   sameRoom: boolean;
+  isMoved?: true;
 }
 
 interface OutdoorView {

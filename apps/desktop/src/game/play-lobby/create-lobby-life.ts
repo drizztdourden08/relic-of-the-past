@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import type { PlaySession } from '@drizztdourden08/brock-randomizer/archipelago';
+import { provenHosts } from '@app/home-link';
 import { usePlayLobbyStore } from '@app/stores/play-lobby-store';
 import { failureText } from './failure-text';
 import { createLobbyLine } from './create-lobby-line';
@@ -15,6 +16,7 @@ const createLobbyLife = ({ play, placeId, start, refusalOf }: LifeSetup) => {
   const leave = (): void => {
     if (!line.isLive() && usePlayLobbyStore.getState().play !== play) return;
     line.close(true);
+    provenHosts.forget(usePlayLobbyStore.getState().server);
     void saved.forget();
     showLobby.only({});
   };
@@ -31,7 +33,9 @@ const createLobbyLife = ({ play, placeId, start, refusalOf }: LifeSetup) => {
     showLobby.session(session);
     if (isOver || forgetToken) void saved.forget();
     else if (token !== null && token !== place.token) void saved.keep(Object.assign(place, { token }));
-    if (isOver) line.close(false);
+    if (!isOver) return;
+    provenHosts.forget(place.server);
+    line.close(false);
   };
 
   const connect = (place: LobbyPlace): Promise<boolean> => {

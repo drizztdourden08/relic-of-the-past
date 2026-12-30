@@ -35,6 +35,7 @@ uniform float u_zoom;
 uniform float u_time;
 uniform float u_dusk;
 uniform float u_strength;
+uniform float u_isGone;
 uniform vec3 u_sun;
 uniform vec3 u_sunColor;
 uniform vec3 u_shadeColor;

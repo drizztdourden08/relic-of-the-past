@@ -29,6 +29,7 @@ uniform float u_bright;
 uniform float u_strength;
 uniform float u_isFirst;
 uniform float u_isScreen;
+uniform float u_goesOn;
 uniform float u_veil;
 uniform float u_mixed;
 uniform float u_hasRipples;

@@ -40,7 +40,10 @@ interface HudControllerMap {
   face: readonly HudControlSpot[];
   dpad: readonly HudControlSpot[];
   more: readonly string[];
-  roomy?: { face: readonly HudControlSpot[] };
+  dpadUnder?: string;
+  reach?: number;
+  drop?: Readonly<Partial<Record<string, number>>>;
+  roomy?: { face: readonly HudControlSpot[]; reach?: number };
   fill?: Readonly<Partial<Record<string, number>>>;
   keys?: readonly (readonly string[])[];
   pitch?: number;

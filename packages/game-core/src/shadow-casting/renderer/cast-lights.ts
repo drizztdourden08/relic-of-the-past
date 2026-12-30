@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { colorOnCast } from './color-on-cast';
 import { lightAt } from './light-at';
 import { placeLights } from './place-lights';
 import { CAST_LIMIT } from './renderer.constants';
@@ -13,7 +14,7 @@ const castLights = (part: ShownPlace, moving: readonly FrameLight[]): Float32Arr
     for (const light of lights) {
       const share = lightAt(part.scene, cast, light);
       if (light.isItself && light.carrier === cast.number) sum[3] = 1;
-      for (const [at, value] of light.color.entries()) sum[at] = (sum[at] ?? 0) + value * share;
+      for (const [at, value] of colorOnCast(light, cast.number).entries()) sum[at] = (sum[at] ?? 0) + value * share;
     }
     list.set(sum, cast.number * 4);
   }
