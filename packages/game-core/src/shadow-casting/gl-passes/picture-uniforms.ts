@@ -27,6 +27,8 @@ uniform vec3 u_flash;
 uniform vec3 u_flashWay;
 uniform vec4 u_from;
 uniform vec4 u_drawn;
+uniform vec4 u_other;
+uniform float u_gap;
 uniform vec2 u_view;
 uniform vec2 u_home;
 uniform vec2 u_frame;

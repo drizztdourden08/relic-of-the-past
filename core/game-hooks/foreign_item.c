@@ -28,6 +28,7 @@
 // made, so each id reaches exactly the code it reached before this file existed.
 #include "game_hooks_internal.h"
 #include "seed_goal.h"
+#include "session_marks.h"
 
 #define FOREIGN_ITEM_ID 0xFE
 // The icon ids, in the free span above the prize ids (dungeon_item_ids.h leaves 0x82-0xBF free).
@@ -40,7 +41,7 @@
 // The magic refill receipt, paid only through the payout seam.
 #define FOREIGN_PRESENTATION 0x45
 
-static bool g_armed = false;
+static SESSION_MARK bool g_armed = false;
 
 static bool ForeignGate(void) {
   return (enhanced_features5 & kFeatures5_ApOnline) != 0;

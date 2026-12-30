@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind constants */
 const WEAPONS: Readonly<Record<string, number>> = {
-  'boomerang': 0, 'arrow': 6, 'hookshot': 7, 'bomb': 8, 'silver arrow': 9, 'powder': 10, 'fire rod': 11, 'ice rod': 12,
+  'boomerang': 0, 'hammer': 3, 'arrow': 6, 'hookshot': 7, 'bomb': 8, 'silver arrow': 9, 'powder': 10, 'fire rod': 11, 'ice rod': 12,
   'bombos': 13, 'ether': 14, 'quake': 15,
 };
 

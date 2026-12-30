@@ -96,8 +96,12 @@ void main() {
   vec2 low = isGone ? vec2(0.0) : max(vec2(0.0), u_drawn.xy + u_view), high = isGone ? u_size : min(u_size, u_drawn.zw + u_view);
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
   vec2 past = max(vec2(0.0), max(low - area, area - high));
-  bool isBeyond = max(past.x, past.y) > 0.0 && mask.r != 6u;
-  float edge = isBeyond ? max(past.x, past.y) : isGone ? -1e3 : pastEdge(area, low, high);
+  bool isOutside = max(past.x, past.y) > 0.0 && mask.r != 6u;
+  bool isOthers = isOutside && !isGone && mask.r != 5u && all(greaterThanEqual(frame, u_drawn.xy)) && all(lessThan(frame, u_drawn.zw));
+  bool isBeyond = isOutside && !isOthers;
+  float solid = u_gap > 0.0 ? (isBeyond ? gapShare(area, past) : 0.0) : 1.0;
+  if (solid <= 0.0) discard;
+  float edge = isBeyond ? max(past.x, past.y) : isGone || isOthers ? -1e3 : pastEdge(area, low, high);
   if (isGone && mask.r != 6u) {
     art = landAt(clamp(area, vec2(0.5), u_size - 0.5));
     mask = uvec2(1u, 0u);
@@ -121,6 +125,7 @@ void main() {
   } else {
     Spot spot;
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
+    else if (isOthers) spot = openSpot(area, frame);
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), v_at);
     if (isBeyond) spot = withoutLamps(spot);
     spot.water = float(spot.water > 0.5) * (1.0 - paint.a);
@@ -136,18 +141,18 @@ void main() {
     if (paint.a > 0.0) color += glitter(texture(u_relief, wet / u_frame).a);
   }
   if (mask.r != 5u) color += u_sunColor * shafts(v_at + u_view, v_at) * max(0.0, 1.0 - topOf(color));
-  if (IS_LIGHT) { o_color = vec4(g_light * 0.5, 1.0); return; }
+  if (IS_LIGHT) { o_color = vec4(g_light * 0.5, solid); return; }
   float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
   color = graded(color, v_at) * seen * (isBeyond ? dimmed(farShare(past, max(low - u_view, u_view + u_frame - high))) : 1.0);
   float kept = inBlur(mask, edge);
-  if (IS_SMALL) { o_color = vec4(color, 1.0) * kept; return; }
+  if (IS_SMALL) { o_color = u_gap > 0.0 ? vec4(color, solid) : vec4(color, 1.0) * kept; return; }
   float far = abs(v_at.y / u_frame.y - 0.52) * 2.0;
   float soft = smoothstep(0.62, 1.0, far) * u_air.z * kept;
   color = mix(color, texture(u_soft, v_at / u_frame).rgb, soft);
-  if (edge > -STARTS_BEFORE && mask.r != 6u) color = blurred(v_at, color, edge);
+  if (edge > -STARTS_BEFORE && mask.r != 6u) color = blurred(v_at, color, edge, past);
   float room = max(0.0, 1.0 - topOf(color));
   color += texture(u_glow, v_at / u_frame).rgb * u_more.z * seen * room * room;
-  o_color = vec4(mix(plain, color, u_strength), 1.0);
+  o_color = vec4(mix(plain, color, u_strength), solid);
 }
 `;
 

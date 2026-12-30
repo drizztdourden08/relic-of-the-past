@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { LandPlace } from '../../land-end';
 import type { AreaTiles } from '../area-tiles';
 import type { FrameMask } from '../renderer';
 import type { HEADER } from './core-frame.constants';
@@ -48,6 +49,7 @@ interface CoreLightFrame {
   mainModule: number;
   submodule: number;
   area: number;
+  lands: readonly LandPlace[];
   room: CoreRoom | null;
   facing: number;
   hasLinkLight: boolean;

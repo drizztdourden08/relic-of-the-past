@@ -68,6 +68,11 @@ interface ShadowPicks {
   lastTime: number;
 }
 
+interface GapInputs {
+  floats: Record<string, number>;
+  vectors: Record<string, readonly number[]>;
+}
+
 interface PixelPart {
   x: number;
   y: number;
@@ -76,6 +81,6 @@ interface PixelPart {
 }
 
 export type {
-  PixelPart,
+  GapInputs, PixelPart,
   FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
 };
