@@ -38,7 +38,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   draft.leaves.set(roomOpenness(levels.isWall));
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => glassPixels(light, colorAt);
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
-  const floor = floorUnder(tiles, shown);
+  const floor = floorUnder(tiles, shown, levels.isStanding);
   markStandingFeet(draft.feet, levels, amongPixels(floor));
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
