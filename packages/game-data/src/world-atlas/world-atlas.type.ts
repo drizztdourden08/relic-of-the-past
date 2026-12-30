@@ -7,7 +7,7 @@ type AtlasCell = number;
 type AtlasDirection = 0 | 1 | 2 | 3;
 
 type AtlasWayKind =
-  | 'door' | 'stairs' | 'hole' | 'entrance' | 'warp' | 'whirlpool' | 'border' | 'hookshot' | 'edge';
+  | 'door' | 'stairs' | 'hole' | 'entrance' | 'warp' | 'whirlpool' | 'border' | 'hookshot' | 'edge' | 'trick';
 
 type AtlasMove = readonly [from: AtlasCell, to: AtlasCell, cost: number];
 

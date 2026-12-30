@@ -45,7 +45,7 @@
   "msu-manager.new-msu-pack": "Novo pacote MSU",
   "msu-manager.packs": "Pacotes MSU",
   "msu-manager.select-pack": "Selecione um pacote de música para editar seus slots, camadas e sons",
-  "option-tabs.capacity": "Melhorias de capacidade",
+  "option-tabs.capacity": "Capacidade",
   "option-tabs.dungeon": "Masmorra",
   "option-tabs.goal": "Objetivo",
   "option-tabs.items": "Itens",
@@ -407,8 +407,8 @@
   "names-packs.package": "Empacotar nomes",
   "names-packs.none": "Ainda não há pacotes de nomes. Os pacotes de nomes estão no Hookshop.",
   "names-packs.meta": "{languages} · {count, plural, one {# nome} other {# nomes}}",
-  "names-packs.delete-title": "Eliminar pacote de nomes",
-  "names-packs.delete-message": "Eliminar \"{name}\"? Os perfis que o usam voltam aos seus próprios nomes.",
+  "names-packs.delete-title": "Excluir pacote de nomes",
+  "names-packs.delete-message": "Excluir \"{name}\"? Os perfis que o usam voltam aos seus próprios nomes.",
   "names-packs.from-patch": "Nomes de um patch",
   "names-packs.import": "Importar um pacote de nomes",
   "names-packs.in-use": "Em uso",
@@ -417,8 +417,8 @@
   "names-packs.replace": "Substituir",
   "names-packs.keep-both": "Manter os dois",
   "names-packs.cancel": "Cancelar",
-  "names-packs.error.not-a-pack": "Este ficheiro não é um pacote de nomes. Escolha um ficheiro que termine em .rnames.",
-  "names-packs.error.damaged": "Este pacote de nomes está danificado. Descarregue-o de novo ou peça uma nova cópia ao autor.",
+  "names-packs.error.not-a-pack": "Este arquivo não é um pacote de nomes. Escolha um arquivo que termine em .rnames.",
+  "names-packs.error.damaged": "Este pacote de nomes está danificado. Baixe-o de novo ou peça uma nova cópia ao autor.",
   "names-packs.error.too-large": "Este pacote de nomes é demasiado grande. Peça um mais pequeno ao autor.",
   "names-packs.error.newer": "Este pacote de nomes é para uma versão mais recente da aplicação. Atualize-a e tente de novo.",
   "names-packs.error.mistake": "Este pacote de nomes tem um erro em \"{place}\". Corrija-o aí ou peça ao autor.",
@@ -496,5 +496,6 @@
   "settings-sections.label.grove-games": "Jogos na clareira",
   "option-tabs.presets": "Presets",
   "option-tabs.preset-start": "Os valores iniciais desta parte.",
-  "option-tabs.tricks": "Truques"
+  "option-tabs.tricks": "Truques",
+  "option-tabs.enemies": "Inimigos"
 }

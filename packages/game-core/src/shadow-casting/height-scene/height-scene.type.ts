@@ -1,5 +1,8 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowPart } from '../../shadow-casting-types';
+import type { AreaPixels } from '../area-tiles';
+
+type AreaSize = Pick<AreaPixels, 'cols' | 'rows' | 'width' | 'height'>;
 
 interface SceneLamp {
   x: number;
@@ -81,4 +84,4 @@ interface SurfacePoint {
   normalY: number;
 }
 
-export type { ColumnProfile, DrawnObjects, GroundBase, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };
+export type { AreaSize, ColumnProfile, DrawnObjects, GroundBase, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };

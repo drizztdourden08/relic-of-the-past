@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { buildAlwaysAllowEntries, buildItemRuleEntries } from '../tables/item-rules';
+import { buildAlwaysAllowEntries } from '../tables/item-rules';
 import { registerBunnyRules } from '../bunny';
 import { registerMinigamePrices, registerMinigameSlots } from '../minigame-rules';
 import { registerPearllessRules } from '../pearlless-rules';
@@ -9,6 +9,7 @@ import { seedValuesOfWorld } from '../seed-values';
 import { applyEntry } from './apply-entry';
 import { closeCoverage } from './close-coverage';
 import { openShopSlots } from './open-shop-slots';
+import { registerItemRules } from './register-item-rules';
 import { ruleTablesOf } from './rule-tables-of';
 import type { World } from '../../world.type';
 import type { RuleCoverageReport } from '../rules.type';
@@ -24,10 +25,7 @@ const registerRules = (world: World): RuleCoverageReport => {
   registerMinigameSlots(world);
   registerBunnyRules(world);
   registerPearllessRules(world);
-  for (const entry of buildItemRuleEntries(world)) {
-    if (!world.locationsByKey.has(entry.location)) continue;
-    world.itemRules.set(entry.location, entry.allowed);
-  }
+  registerItemRules(world);
   for (const entry of buildAlwaysAllowEntries(world)) {
     if (!world.locationsByKey.has(entry.location)) continue;
     world.alwaysAllow.set(entry.location, entry.rule);

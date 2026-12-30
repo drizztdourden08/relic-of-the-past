@@ -9,5 +9,7 @@
   "pin.label": "Fijar cabecera",
   "pin.description": "Mantiene el resumen y los filtros en su sitio",
   "closed.label": "Con el tracker cerrado",
-  "closed.description": "Sigue notificando mientras este tracker está cerrado"
+  "closed.description": "Sigue notificando mientras este tracker está cerrado",
+  "goal.all": "Objetivo",
+  "goal.some": "Objetivo, bastan {count}"
 }

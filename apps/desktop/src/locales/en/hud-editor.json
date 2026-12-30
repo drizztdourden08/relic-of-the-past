@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Digits",
   "text-format-fields.label.pad": "pad",
   "text-stroke-fields.label.stroke": "Stroke",
+  "text-stroke-fields.label.underline": "Underline",
   "text-stroke-fields.label.width": "width",
   "text-stroke-fields.label.colour": "color",
   "text-value-field.label.value": "value",

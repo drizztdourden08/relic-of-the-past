@@ -9,7 +9,7 @@ readings and seed values the rules read) arrives in the player file under
 from BaseClasses import Item
 from worlds.AutoWorld import WebWorld, World
 
-from .data import GAME, GOAL_EVENT, REGIONS, WORLD_VERSION
+from .data import GAME, REGIONS, WORLD_VERSION
 from .dungeon_fill import prefill
 from .hints import telepathic_hints
 from .items import ITEM_NAME_TO_ID, KEY_BY_NAME, RotpItem, make_event_item, make_item, name_of_item
@@ -95,8 +95,9 @@ class RotpWorld(World):
             location.access_rule = compiler.compile(LOCATION_BY_KEY[key]["rule"])
             location.item_rule = self._item_rule(key)
         for event_row in REGIONS["events"]:
-            self.events_by_key[event_row["key"]].access_rule = compiler.compile(event_row["rule"])
-        goal = name_of_item(GOAL_EVENT)
+            if event_row["key"] in self.events_by_key:
+                self.events_by_key[event_row["key"]].access_rule = compiler.compile(event_row["rule"])
+        goal = name_of_item(self.model["goalEvent"])
         self.multiworld.completion_condition[self.player] = lambda state: state.has(goal, self.player)
 
     def _item_rule(self, key: str):

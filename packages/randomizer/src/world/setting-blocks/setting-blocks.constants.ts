@@ -7,8 +7,14 @@ import { MINIGAME_BLOCKS } from '../minigames/blocks';
 import { SELLER_BLOCK } from '../sellers/seller-block.constants';
 import { TRICK_BLOCK } from '../tricks/trick-block.constants';
 import { BUSH_BLOCK } from '../bushes/bush-block.constants';
+import { DROP_BLOCK } from '../drops/drop-block.constants';
+import { HARM_BLOCK } from '../enemy-numbers/blocks/harm-block.constants';
+import { HEALTH_BLOCK } from '../enemy-numbers/blocks/health-block.constants';
+import { THIEF_BLOCK } from '../thieves/thief-block.constants';
+import { FLYING_BLOCK } from '../flying/flying-block.constants';
 import { GEAR_BLOCK } from '../start-gear/gear-block.constants';
 import { START_BLOCK } from '../start-of-game/start-block.constants';
+import { GOAL_BLOCK } from '../goal/goal-block.constants';
 import { TELLER_BLOCK } from '../tellers/teller-block.constants';
 import { ELSEWHERE_BLOCK } from '../elsewhere/elsewhere-block.constants';
 import { UNIVERSAL_KEY_BLOCK } from '../universal-keys/universal-key-block.constants';
@@ -17,8 +23,8 @@ import type { SettingBlock } from '../setting-pattern';
 import type { OptionSeed } from '../options.type';
 
 const SETTING_BLOCKS: readonly SettingBlock[] = [
-  START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
-  TELLER_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK,
+  GOAL_BLOCK, START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK,
+  SELLER_BLOCK, TELLER_BLOCK, FLYING_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK, HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK,
 ];
 
 const SETTING_BLOCK_SEEDS: readonly OptionSeed[] = SETTING_BLOCKS.flatMap(settingSeedsOf);

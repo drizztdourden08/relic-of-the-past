@@ -79,7 +79,7 @@
               {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 6.6, "high": "#a48e74", "mid": "#826e5a", "low": "#5c4c3e", "step": "#42362c", "unseen": "#2e2620", "mark": "#f6ebc8", "markEdge": "#1c1110", "hero": "#ffd96a", "glow": "#f0d28a", "door": "#f6ebc8", "key": "#e9b949", "bigKey": "#ffce3a", "slat": "#9aa09c"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1, "right": 1, "top": 1, "bottom": 1}, "place": {"column": 1, "row": 1}, "style": {"radius": {"from": "data", "expr": "minimap_shape == 2 ? 3.5 : 100"}}}
             ]
           },
-          {"kind": "container", "id": "minimap-place", "direction": "column", "align": "center", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}, "h": {"px": 14}}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "children": [{"kind": "element", "id": "minimap-place-name", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "sans", "size": 6, "weight": 600}, "color": "$cream", "stroke": {"width": 1, "color": "#1c1110"}, "align": "center", "wrap": true, "lines": 2}, "size": {"w": "fill"}}]}
+          {"kind": "container", "id": "minimap-place", "direction": "column", "align": "center", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}}, "min": {"h": 10}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "children": [{"kind": "element", "id": "minimap-place-name", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "sans", "size": 6, "weight": 600}, "color": "$cream", "stroke": {"width": 1, "color": "#1c1110"}, "align": "center", "wrap": true, "lines": 2}, "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}}}]}
         ]
       }
     },
@@ -133,12 +133,12 @@
       "inputs": {
         "focus": {"kind": "setting"},
         "lit": {"kind": "expression", "default": "0"},
-        "picture": {"kind": "value", "default": 19.92}
+        "picture": {"kind": "value", "default": 19.92}, "faint": {"kind": "value", "default": 0}
       },
       "node": {
         "kind": "container",
         "id": "thing",
-        "$comment": "One place of the grid with what lies in it. Not found yet: the place stays empty.",
+        "$comment": "One place of the grid with what lies in it. Not found yet: only a faint shape.",
         "layout": "grid",
         "columns": ["fill"],
         "rows": ["fill"],
@@ -160,8 +160,7 @@
             "place": {"column": 1, "row": 1},
             "justifySelf": "center",
             "alignSelf": "center",
-            "visible": {"from": "data", "expr": "owned == 1"},
-            "states": [{"if": "picked == 1", "opacity": 0.25}]
+            "states": [{"if": "owned == 0", "opacity": "@faint", "style": {"tint": {"color": "$cream-dim", "mode": "replace"}}}, {"if": "picked == 1", "opacity": 0.25}]
           },
           {
             "kind": "element",
@@ -198,7 +197,7 @@
           "type": "part",
           "name": "thing",
           "with": {
-            "lit": "slot > 0",
+            "faint": 0.3, "lit": "slot > 0",
             "focus": {
               "start": "@start",
               "presses": [
@@ -1060,6 +1059,7 @@
         }
       }
     },
+    "item-hint": {"inputs": {"press": {"kind": "press"}}, "node": {"kind": "element", "id": "item-hint", "element": {"type": "repeat", "list": {"from": "hints", "only": ["@press"], "max": 1}, "child": {"kind": "container", "id": "line", "direction": "column", "gap": {"y": 0.2}, "align": "end", "size": {"w": "fill"}, "children": [{"kind": "element", "id": "button", "element": {"type": "glyph", "press": "@press"}, "size": {"w": {"px": 7.6}, "h": {"px": 7.6}}}, {"kind": "element", "id": "word", "element": {"type": "part", "name": "slanted", "with": {"value": "{item.name}", "faceSize": 4.8, "align": "end", "lines": {"from": "data", "expr": "carrying == 1 ? 2 : 1"}}}, "size": {"w": "fill"}, "margin": {"right": 0.95}}]}}}},
     "tab-beside": {
       "inputs": {"where": {"kind": "expression"}, "align": {"kind": "setting"}},
       "node": {
@@ -1298,7 +1298,7 @@
         "children": [
           {
             "kind": "container",
-            "id": "magic",
+            "id": "magic", "visible": {"from": "data", "expr": "magic_max > 0"},
             "layout": "grid",
             "columns": [{"px": 16}],
             "rows": [{"px": 16}],
@@ -2317,6 +2317,59 @@
               }
             ],
             "visible": {"from": "data", "expr": "key_current != 255"}
+          },
+          {
+            "kind": "container",
+            "id": "goal-row",
+            "$comment": "What the goal of a seed counts, only while there is one.",
+            "direction": "row",
+            "align": "center",
+            "gap": {"x": 3, "y": 0},
+            "children": [
+              {
+                "kind": "element",
+                "id": "goal-icon",
+                "element": {
+                  "type": "part",
+                  "name": "count-icon",
+                  "with": {"file": "art/goal/piece", "w": 9.2, "h": 9.2}
+                }
+              },
+              {
+                "kind": "element",
+                "id": "goal-count",
+                "element": {
+                  "type": "text",
+                  "value": {"from": "data", "expr": "goal_have"},
+                  "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                  "color": "$cream",
+                  "stroke": {"width": 0.9, "color": "#1c1110"}
+                }
+              },
+              {
+                "kind": "element",
+                "id": "goal-of",
+                "element": {
+                  "type": "text",
+                  "value": "/",
+                  "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                  "color": "$cream",
+                  "stroke": {"width": 0.9, "color": "#1c1110"}
+                }
+              },
+              {
+                "kind": "element",
+                "id": "goal-need",
+                "element": {
+                  "type": "text",
+                  "value": {"from": "data", "expr": "goal_need"},
+                  "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                  "color": "$cream",
+                  "stroke": {"width": 0.9, "color": "#1c1110"}
+                }
+              }
+            ],
+            "visible": {"from": "data", "expr": "goal_need > 0"}
           }
         ],
         "visible": {"from": "data", "expr": "streamer == 0"}
@@ -2334,17 +2387,9 @@
       },
       {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 1, "top": 32}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 1"}},
       {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 79, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
-      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 17}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
-      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": 4}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
-      {
-        "kind": "element",
-        "id": "countdown",
-        "element": {"type": "countdown"},
-        "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3},
-        "alignSelf": "end",
-        "justifySelf": "center",
-        "margin": {"bottom": 12}
-      }
+      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 15}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
+      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": 2}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
+      {"kind": "container", "id": "countdown", "$comment": "The smooth clock with the seconds in the letters of this HUD.", "layout": "grid", "columns": ["auto"], "rows": ["auto"], "justifyItems": "center", "alignItems": "center", "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "alignSelf": "end", "justifySelf": "center", "margin": {"bottom": 12}, "children": [{"kind": "element", "id": "countdown-clock", "element": {"type": "countdown", "variant": "smooth", "bare": true}, "place": {"column": 1, "row": 1}}, {"kind": "element", "id": "countdown-number", "element": {"type": "text", "value": {"from": "data", "expr": "countdown_seconds"}, "face": {"from": "font", "family": "sans", "size": 14, "weight": 700}, "color": "$cream", "stroke": {"width": 1.6, "color": "#1c1110"}, "align": "center"}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "countdown_active == 1"}}]}
     ]
   },
   "notices": {
@@ -3843,7 +3888,7 @@
                               "style": {"background": "$blue-low", "border": {"width": 0.4, "color": "$blue-line"}, "radius": 1.4},
                               "visible": {
                                 "from": "data",
-                                "expr": "carrying == 0 and focus_owned == 1 and ((focus_slot > 0 and focus_tier == 0) or (focus_worn == 1 and focus_tier > 0))"
+                                "expr": "carrying == 0 and page_index != 2 and focus_owned == 1 and ((focus_slot > 0 and focus_tier == 0) or (focus_worn == 1 and focus_tier > 0))"
                               },
                               "children": [
                                 {
@@ -3881,7 +3926,7 @@
                           "gap": {"x": 3},
                           "align": "center",
                           "size": {"w": "fill", "h": {"px": 8.8}},
-                          "visible": {"from": "data", "expr": "carrying == 0 and focus_owned == 1"},
+                          "visible": {"from": "data", "expr": "carrying == 0 and page_index != 2 and focus_owned == 1"},
                           "children": [
                             {
                               "kind": "element",
@@ -4045,7 +4090,7 @@
                       "follows": "cursor",
                       "visible": {
                         "from": "data",
-                        "expr": "focus_on_map == 0 and (has_focus == 1 and (focus_count > 0 or page_index == 0) and not (carrying == 1 and focus_count == 1))"
+                        "expr": "focus_on_map == 0 and page_index != 2 and (has_focus == 1 and (focus_count > 0 or page_index == 0) and not (carrying == 1 and focus_count == 1))"
                       },
                       "transition": {"properties": ["position"], "duration": 110, "easing": "ease-out"},
                       "children": [
@@ -4323,31 +4368,8 @@
                 }
               ]
             },
-            {
-              "kind": "container",
-              "id": "hints",
-              "$comment": "What the buttons do now, under the categories.",
-              "direction": "column",
-              "gap": {"y": 0.6},
-              "align": "end",
-              "justify": "end",
-              "size": {"w": {"px": 29.4}, "h": {"px": 52}},
-              "margin": {"left": 3.8, "top": 164},
-              "place": {"column": 1, "row": 1},
-              "transition": {
-                "properties": ["opacity"],
-                "duration": 170,
-                "enter": {"properties": ["opacity"], "duration": 240}
-              },
-              "children": [
-                {"kind": "element", "id": "hint-confirm", "element": {"type": "part", "name": "rail-hint", "with": {"press": "confirm"}}},
-                {"kind": "element", "id": "hint-map", "element": {"type": "part", "name": "rail-hint", "with": {"press": "map"}}},
-                {"kind": "element", "id": "hint-top", "element": {"type": "part", "name": "rail-hint", "with": {"press": "face-top"}}},
-                {"kind": "element", "id": "hint-left", "element": {"type": "part", "name": "rail-hint", "with": {"press": "face-left"}}},
-                {"kind": "element", "id": "hint-pause", "element": {"type": "part", "name": "rail-hint", "with": {"press": "pause"}}},
-                {"kind": "element", "id": "hint-cancel", "element": {"type": "part", "name": "rail-hint", "with": {"press": "cancel"}}}
-              ]
-            }
+            {"kind": "element", "id": "hints-each", "$comment": "What the buttons do now, under the categories. The items have their own below.", "element": {"type": "repeat", "list": {"from": "pages", "level": 1, "only": ["quest", "map", "dungeon", "swords", "shields", "mails", "worn", "file"], "where": "active == 1", "max": 1}, "child": {"kind": "container", "id": "hints", "$comment": "What the buttons do now, under the categories.", "direction": "column", "gap": {"y": 0.6}, "align": "end", "justify": "end", "size": {"w": {"px": 29.4}, "h": {"px": 52}}, "margin": {"left": 3.8, "top": 164}, "place": {"column": 1, "row": 1}, "transition": {"properties": ["opacity"], "duration": 170, "enter": {"properties": ["opacity"], "duration": 240}}, "children": [{"kind": "element", "id": "hint-confirm", "element": {"type": "part", "name": "rail-hint", "with": {"press": "confirm"}}}, {"kind": "element", "id": "hint-map", "element": {"type": "part", "name": "rail-hint", "with": {"press": "map"}}}, {"kind": "element", "id": "hint-top", "element": {"type": "part", "name": "rail-hint", "with": {"press": "face-top"}}}, {"kind": "element", "id": "hint-left", "element": {"type": "part", "name": "rail-hint", "with": {"press": "face-left"}}}, {"kind": "element", "id": "hint-pause", "element": {"type": "part", "name": "rail-hint", "with": {"press": "pause"}}}, {"kind": "element", "id": "hint-cancel", "element": {"type": "part", "name": "rail-hint", "with": {"press": "cancel"}}}]}}, "place": {"column": 1, "row": 1}},
+{"kind": "element", "id": "item-hints-each", "element": {"type": "repeat", "list": {"from": "pages", "level": 1, "only": ["items"], "where": "active == 1", "max": 1}, "child": {"kind": "container", "id": "item-hints", "$comment": "Each word stands under its button, and both end where the category squares end.", "direction": "column", "gap": {"y": 2}, "align": "end", "justify": "end", "size": {"w": {"px": 23.6}, "h": {"px": 74}}, "margin": {"left": 3.1, "top": 140}, "place": {"column": 1, "row": 1}, "transition": {"properties": ["opacity"], "duration": 170, "enter": {"properties": ["opacity"], "duration": 240}}, "children": [{"kind": "element", "id": "item-hint-confirm", "element": {"type": "part", "name": "item-hint", "with": {"press": "confirm"}}}, {"kind": "element", "id": "item-hint-map", "element": {"type": "part", "name": "item-hint", "with": {"press": "map"}}}, {"kind": "element", "id": "item-hint-top", "element": {"type": "part", "name": "item-hint", "with": {"press": "face-top"}}}, {"kind": "element", "id": "item-hint-left", "element": {"type": "part", "name": "item-hint", "with": {"press": "face-left"}}}, {"kind": "element", "id": "item-hint-pause", "element": {"type": "part", "name": "item-hint", "with": {"press": "pause"}}}, {"kind": "element", "id": "item-hint-cancel", "element": {"type": "part", "name": "item-hint", "with": {"press": "cancel"}}}]}}, "place": {"column": 1, "row": 1}}
           ]
         },
         {
@@ -5241,7 +5263,8 @@
                   },
                   "margin": {"top": 83},
                   "place": {"column": 1, "row": 1}
-                }
+                },
+{"kind": "container", "id": "main-buttons", "$comment": "The buttons with a job of their own: action, cancel and the map.", "direction": "row", "gap": {"x": 3}, "align": "center", "margin": {"top": 111}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "slot_count >= 1"}, "children": [{"kind": "element", "id": "role-each", "element": {"type": "repeat", "list": {"from": "roles"}, "child": {"kind": "container", "id": "role", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "center", "size": {"w": {"px": 56}, "h": {"px": 16}}, "focus": {"presses": [{"on": "slot-any", "act": {"do": "assign"}, "hint": {"words": {"en": "Press the button you want", "de": "Drücke die gewünschte Taste", "es": "Pulsa el botón que quieras", "fr": "Appuyez sur le bouton voulu", "it": "Premi il tasto che vuoi", "ja": "使いたいボタンを押す", "nl": "Druk op de knop die je wilt", "pl": "Naciśnij wybrany przycisk", "pt": "Aperte o botão que quiser", "sv": "Tryck på knappen du vill ha"}}}]}, "children": [{"kind": "element", "id": "role-paper", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "opacity": 0, "style": {"background": "rgba(232, 220, 192, 0.16)", "border": {"width": 0.8, "color": "$paper-line"}, "radius": 3}, "states": [{"if": "focused == 1", "opacity": 1}]}, {"kind": "container", "id": "role-face", "direction": "row", "gap": {"x": 3}, "align": "center", "margin": {"left": 4}, "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "role-button", "element": {"type": "switch", "cases": [{"when": "index == 1", "node": {"kind": "element", "id": "role-button-cancel", "element": {"type": "glyph", "press": "cancel"}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}}}, {"when": "index == 2", "node": {"kind": "element", "id": "role-button-map", "element": {"type": "glyph", "press": "map"}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}}}], "otherwise": {"kind": "element", "id": "role-button-action", "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}}, "size": {"w": {"px": 8.4}, "h": {"px": 8.4}}}}}, {"kind": "element", "id": "role-name", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "sans", "size": 5.6, "weight": 500}, "color": "$cream", "slant": true, "align": "start"}, "max": {"w": 39}}]}]}}}]}
               ]
             }
           }

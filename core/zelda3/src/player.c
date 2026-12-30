@@ -2092,7 +2092,7 @@ void Link_HandleYItem() {  // 879b0e
 
   uint8 item = current_item_y;
 
-  if (link_is_bunny_mirror && (item != 11 && item != 20))
+  if (link_is_bunny_mirror && (item != 11 && item != 20) && !GameHook_RabbitCallsBird(item))
     return;
 
   if (is_archer_or_shovel_game && !link_is_bunny_mirror) {
@@ -6779,7 +6779,9 @@ void DiggingGameGuy_AttemptPrizeSpawn() {  // 9dfd5c
   uint8 item_to_spawn;
   switch (j) {
   case 0: case 1: case 2: case 3:
-    item_to_spawn = kDiggingGameGuy_Items[j];
+    item_to_spawn = GameHook_GroundFind(kDiggingGameGuy_Items[j]);
+    if (!item_to_spawn)
+      return;
     break;
   case 4:
     if (beamos_x_hi[0] || beamos_x_hi[1] < 25 || GetRandomNumber() & 3)

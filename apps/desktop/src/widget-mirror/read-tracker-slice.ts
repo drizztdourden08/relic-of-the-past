@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { getCompletedChecks, getCurrentInventory, getEventStatus } from '@app/game/tracker';
+import { getCompletedChecks, getCurrentInventory, getEventStatus, getHeldHearts } from '@app/game/tracker';
 import { firedLocations, getSessionState } from '@app/game/randomizer-client';
 import { useBottleMarksStore } from '@app/stores/bottle-marks-store';
 import { useLeftOpenStore } from '@app/stores/left-open-store';
@@ -16,6 +16,7 @@ const readTrackerSlice = (): TrackerSlice => {
     reported: [...new Set([...reported, ...firedLocations()])],
     leftOpen: [...useLeftOpenStore.getState().checkIds],
     bottleMarks: useBottleMarksStore.getState().marks,
+    hearts: getHeldHearts(),
   };
 };
 

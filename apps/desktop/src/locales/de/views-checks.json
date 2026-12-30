@@ -9,5 +9,7 @@
   "pin.label": "Kopfzeile fixieren",
   "pin.description": "Zusammenfassung und Filter bleiben an Ort und Stelle",
   "closed.label": "Wenn geschlossen",
-  "closed.description": "Weiter benachrichtigen, auch wenn dieser Tracker geschlossen ist"
+  "closed.description": "Weiter benachrichtigen, auch wenn dieser Tracker geschlossen ist",
+  "goal.all": "Ziel",
+  "goal.some": "Ziel, {count} davon genügen"
 }

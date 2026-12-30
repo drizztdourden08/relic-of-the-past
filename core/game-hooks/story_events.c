@@ -14,6 +14,7 @@
 // branches on them: a host gate would be invisible to a save state and desynchronise a replay.
 #include "game_hooks_internal.h"
 #include "events/event_ids.h"
+#include "seed_goal.h"
 
 // ─── The blade drawn from its pedestal ──────────────────────────────────────────────────────────
 // MasterSword_Main sets bit 0x40 of the pedestal screen's overworld event byte in the same breath as
@@ -129,7 +130,7 @@ bool GameHook_StoryGate(StoryGate gate, bool vanilla) {
     case kGate_Ganon: {
       uint32 count = Field(kFeatures5_GanonCountMask, kFeatures5_GanonCountShift);
       bool kind = Bit(kFeatures5_GanonCountKind);
-      return (count || kind) ? (vanilla && CountMet(count, kind)) : vanilla;
+      return SeedGoal_GanonMayFall((count || kind) ? (vanilla && CountMet(count, kind)) : vanilla);
     }
     case kGate_HeraMusic: return Bit(kFeatures5_HeraMusic) ? BossKilled(PALACE_HERA) : vanilla;
     case kGate_Vane: return Bit(kFeatures5_VaneScene) ? (save_ow_event_info[0x18] & 0x20) != 0 : vanilla;
