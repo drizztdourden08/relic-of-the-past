@@ -4,7 +4,7 @@ import { Box, Grid, Pressable, Text } from '@drizztdourden08/tessera/primitives'
 import { useCardArrows } from '@app/compounds/FlyingTilesPicker';
 import { CARD_MIN_WIDTH } from './PictureCards.constants';
 import type { PictureCardsProps } from './PictureCards.type';
-import './PictureCards.css';
+import '@app/compounds/FlyingTilesPicker/FlyingTilesPicker.css';
 
 const PictureCards = <T extends string>(props: PictureCardsProps<T>) => {
   const { label, cards, chosen, disabled = false, onPick } = props;
@@ -16,7 +16,7 @@ const PictureCards = <T extends string>(props: PictureCardsProps<T>) => {
         {cards.map((card) => (
           <Pressable
             key={card.value}
-            className="picture-cards__card"
+            className="flying-tiles-picker__card"
             role="radio"
             aria-checked={card.value === chosen}
             aria-label={card.label}
@@ -26,7 +26,7 @@ const PictureCards = <T extends string>(props: PictureCardsProps<T>) => {
             onClick={() => onPick(card.value)}
           >
             {card.picture}
-            <Text as="span" className="picture-cards__name">{card.label}</Text>
+            <Text as="span" className="flying-tiles-picker__name">{card.label}</Text>
           </Pressable>
         ))}
       </Grid>
