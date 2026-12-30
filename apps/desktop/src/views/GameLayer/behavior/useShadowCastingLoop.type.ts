@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
-import type { LiveScene, ShadowCastingProject, ShadowQuality, ShadowRenderer } from '@rotp/game-core';
+import type { LiveScene, ShadowCastingProject, ShadowQuality, ShadowRenderer, SwordFrame } from '@rotp/game-core';
 import type { RoomWater, RoomWaterRef } from './useHdWater.type';
 
 interface ShadowLoopParams {
@@ -13,9 +13,15 @@ interface ShadowLoopParams {
   roomWaterRef: RoomWaterRef;
 }
 
+interface SwordWatch {
+  now: () => SwordFrame | null;
+  rest: () => void;
+}
+
 interface LitPicture {
   renderer: ShadowRenderer;
   live: LiveScene;
+  sword: SwordWatch;
   dispose: () => void;
 }
 
@@ -43,4 +49,4 @@ interface PictureStep {
   longestSide: number;
 }
 
-export type { LitFrame, LitPace, LitPicture, PictureStep, ShadowLoopParams };
+export type { LitFrame, LitPace, LitPicture, PictureStep, ShadowLoopParams, SwordWatch };

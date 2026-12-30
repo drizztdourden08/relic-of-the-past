@@ -30,7 +30,7 @@ interface LiveFrame {
   project: ShadowCastingProject;
   core: CoreLightFrame;
   view: LiveView;
-  sword?: SwordFrame;
+  sword?: SwordFrame | null;
   blade?: BladeNow | null;
   time: number;
 }
@@ -127,4 +127,5 @@ type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
   ComingPlace, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
+  SwordFrame,
 };
