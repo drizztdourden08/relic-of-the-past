@@ -26,7 +26,7 @@ void main() {
   float drops = layer == 6u ? 0.0 : splash(v_at + u_world) * (layer == 2u ? 0.34 : 0.7);
   if (HAS_HEIGHTS && u_eaves > 0.0) drops = max(drops, 0.8 * eaveDrops(v_at));
   float veil = min(1.0, (rain + drops) * seen);
-  vec3 color = DROP_COLOR * (0.1 + light * 1.9);
+  vec3 color = DROP_COLOR * (0.1 + 0.62 * (1.0 - exp(-2.6 * light)));
   o_color = vec4(sqrt(min(color, vec3(1.0))) * veil, veil * 0.5) * u_share;
 }
 `;

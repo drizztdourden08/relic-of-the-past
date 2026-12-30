@@ -5,8 +5,8 @@ import { weatherHead } from './weather-head';
 const CANOPY_SKY_FRAG = `${weatherHead(true)}${CANOPY_LIGHT}
 void main() {
   float spots = canopySpots(v_at);
-  vec3 sun = mix(vec3(0.05, 0.1, 0.05), vec3(1.0, 0.98, 0.9), spots);
-  o_color = mix(vec4(1.0), vec4(sun, 0.5 + 0.2 * spots), u_canopy);
+  vec3 sun = mix(vec3(0.1, 0.16, 0.1), vec3(1.0, 0.98, 0.9), spots);
+  o_color = mix(vec4(1.0), vec4(sun, 0.68 + 0.2 * spots), u_canopy);
 }
 `;
 

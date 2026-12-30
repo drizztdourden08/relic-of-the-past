@@ -19,7 +19,7 @@ float bareAt(vec3 color) {
   return smoothstep(0.1, -0.04, (color.g - max(color.r, color.b)) / max(top, 0.04));
 }
 float gleamAt(vec2 world, vec2 ripple, float time) {
-  return smoothstep(0.55, 0.88, wetNoise(world / vec2(5.0, 1.5) + ripple + vec2(time * 0.7, time * 1.3)));
+  return smoothstep(0.55, 0.88, wetNoise(world / vec2(3.6, 0.95) + ripple + vec2(time * 0.7, time * 1.3)));
 }
 `;
 
