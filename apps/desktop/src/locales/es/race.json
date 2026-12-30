@@ -39,7 +39,7 @@
   "line.enhanced": "Mejorado",
   "line.own": "A elección de cada jugador",
   "line.own-layout": "Diseño propio",
-  "line.games-own": "La del juego",
+  "line.games-own": "Del juego",
   "line.changed": "{count, plural, one {{base}, # cambio} other {{base}, # cambios}}",
   "line.packs": "{count, plural, one {# paquete} other {# paquetes}}",
   "own.description": "Así se puede cambiar en cualquier momento, también durante la carrera.",
