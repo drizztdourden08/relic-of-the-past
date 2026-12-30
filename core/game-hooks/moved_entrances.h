@@ -14,10 +14,6 @@ void MovedEntrances_FrameEnd(void);
 // Before the overworld loads: Link comes out of the door that leads to the place he leaves.
 void GameHook_LeaveByMovedDoor(void);
 
-// The game shuts the big door of Agahnim's tower for good once he is beaten. When another place lies
-// behind it, that place would be lost, so the door keeps opening.
-bool GameHook_TowerDoorOpens(void);
-
 // The world bit after Agahnim's warp. The game flips it, which is wrong for a tower entered from the
 // Dark World: the warp always ends on the pyramid.
 uint8 GameHook_WorldAfterAgahnim(uint8 flipped);

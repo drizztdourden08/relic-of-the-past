@@ -23,7 +23,6 @@ enum {
   kDoors = 128,
   kDarkWorldBit = 0x40,
   kNoPlace = 0xff,
-  kTowerDoor = 0x24,
 };
 
 static uint8 g_place_of_door[kDoors];
@@ -111,10 +110,6 @@ MovedPlace MovedEntrances_Find(uint8 place) {
     }
   }
   return found;
-}
-
-bool GameHook_TowerDoorOpens(void) {
-  return Armed() && g_place_of_door[kTowerDoor] != kNoPlace;
 }
 
 uint8 GameHook_WorldAfterAgahnim(uint8 flipped) {
