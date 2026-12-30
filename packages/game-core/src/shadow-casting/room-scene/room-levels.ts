@@ -10,7 +10,7 @@ import type { RoomFloors, RoomLevels, ShownTiles } from './room-scene.type';
 import { wallDepths } from './wall-depths';
 import { withoutThinRails } from './without-thin-rails';
 
-const roomLevels = ({ pictures, kinds, isLower, covered }: ShownTiles, known: RoomFloors | null): RoomLevels => {
+const roomLevels = ({ pictures, kinds, isLower, covered, isBasin }: ShownTiles, known: RoomFloors | null): RoomLevels => {
   const floors = known && withoutThinRails(known, covered);
   const isRail = (cell: number): boolean => floors?.isRail[cell] === true;
   const isWall = Uint8Array.from(kinds, (kind, cell) => (kind === 'wall' && !isRail(cell) ? 1 : 0));
@@ -30,7 +30,7 @@ const roomLevels = ({ pictures, kinds, isLower, covered }: ShownTiles, known: Ro
     return floors.shown[cell] ?? nearestFloor(floors, cell);
   };
   const levels: RoomLevels = {
-    isRoof, isStanding, isWall, below: floors?.below ?? [], ledges: [],
+    isRoof, isStanding, isWall, isBasin, below: floors?.below ?? [], ledges: [],
     tiles: Array.from({ length: ROOM_CELLS }, (_, cell) => {
       if (isWall[cell]) return isRoof[cell] ? ROOF_HEIGHT : null;
       if (kinds[cell] === 'black') return null;

@@ -20,6 +20,7 @@
 // the original only thanks him (story_events.c GameHook_StumpState).
 #include "game_hooks_internal.h"
 #include "cheat_inventory.h"
+#include "session_marks.h"
 
 // link_sword_type while the smiths work: they have the sword, so there is no tier to keep.
 #define SWORD_AT_THE_SMITHS 255
@@ -36,7 +37,7 @@ static const uint8 kKeptSlots[] = {
 };
 
 static uint8 g_held[countof(kKeptSlots)];
-static bool g_armed;
+static SESSION_MARK bool g_armed;
 
 void GiftKeepTier_Before(bool assigned) {
   bool console = CheatGate(kFeatures3_CheatItemGrant);

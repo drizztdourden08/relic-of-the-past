@@ -8,6 +8,7 @@ type PictureKind = 'wall' | 'standing' | 'floor';
 type GroundKind = PictureKind | 'black';
 
 interface ShownTiles {
+  isBasin: Uint8Array;
   covered: Uint8Array;
   words: Uint16Array;
   pictures: string[];
@@ -99,6 +100,7 @@ interface RoomLevels {
   isRoof: Uint8Array;
   below: (number | null)[];
   ledges: readonly Ledge[];
+  isBasin: Uint8Array;
 }
 
 interface RoomScene {
