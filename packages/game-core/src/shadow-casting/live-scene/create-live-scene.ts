@@ -2,6 +2,7 @@
 import { lightSwitches } from '../../light-switches';
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
+import type { CoreRoom } from '../core-frame';
 import { createClock, nightShare, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
@@ -11,7 +12,7 @@ import { fadeLight } from './fade-light';
 import { isCut } from './is-cut';
 import { isLit } from './is-lit';
 import { PLAYED_MODULES } from './live-scene.constants';
-import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
+import type { LitWhere, LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
 import { pickMood } from './pick-mood';
 import { outsideFrame } from './outside-frame';
@@ -38,6 +39,14 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     places.clear();
   };
 
+  const drawInside = (frame: LiveFrame, room: CoreRoom): LitWhere => {
+    leaveOutside();
+    if (!lightSwitches.roomLight) inside.rest();
+    else if (inside.draw(frame, room, roomHour(frame, state.hour))) return 'room';
+    renderer.clear();
+    return 'none';
+  };
+
   return {
     hour: () => state.shownHour,
     rest: () => {
@@ -51,13 +60,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
       const { cycles } = frame.project;
       state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
-      if (room) {
-        leaveOutside();
-        if (lightSwitches.roomLight && inside.draw(frame, room, roomHour(frame, state.hour))) return 'room';
-        if (!lightSwitches.roomLight) inside.rest();
-        renderer.clear();
-        return 'none';
-      }
+      if (room) return drawInside(frame, room);
       inside.rest();
       follow(frame);
       const mood = moodNow(frame.project, frame.core, { mode: frame.clock.mode, hour: state.hour }) ?? state.mood;
