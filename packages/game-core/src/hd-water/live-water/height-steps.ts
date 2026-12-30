@@ -11,11 +11,12 @@ const heightSteps = ({ area, room, tiles }: CoreLightFrame, project: ShadowCasti
   const screen = room ? undefined : project?.screens[area], found = screen?.isFinished ? tiles() : null;
   if (!project || !screen || !found) return null;
   const pixels = readAreaPixels(found);
-  const now: { next: (() => LightScene | null) | null; scene: LightScene | null } = { next: null, scene: null };
+  const now: { next: (() => LightScene | null) | null; heights: HeightStep | null } = { next: null, heights: null };
   return () => {
-    if (now.scene) return aboveWater(now.scene, pixels);
-    if (now.next) now.scene = now.next();
-    else now.next = sceneInSteps(project, screen, pixels);
+    if (now.heights) return now.heights();
+    now.next ??= sceneInSteps(project, screen, pixels);
+    const scene = now.next();
+    if (scene) now.heights = aboveWater(scene, pixels);
     return null;
   };
 };
