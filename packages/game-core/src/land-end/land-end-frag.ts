@@ -28,7 +28,7 @@ void main() {
     vec2 beside = home + BESIDE[at];
     if (all(greaterThan(beside, low)) && all(lessThan(beside, high)) && isGround(beside)) home = beside;
   }
-  float radius = WIDEST_BLUR * smoothstep(0.0, 44.0, max(past.x, past.y));
+  float radius = blurAt(max(past.x, past.y));
   float level = log2(max(1.0, float(textureSize(u_picture, 0).x) / u_frame.x * radius * 0.36));
   vec3 sum = vec3(0.0);
   float weight = 0.0;

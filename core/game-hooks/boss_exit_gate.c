@@ -27,11 +27,12 @@
 // Gate: kFeatures3_NpcOverrides, the same table that can make this substitution in the first
 // place. Off, the query is always false and the vendored expression runs byte-for-byte.
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // The vanilla receive id of the receipt now in flight. Overwritten at every pass through the
 // substitution seam, so a stale value can never outlive its own receipt (the arm-once flag
 // this replaced could, whenever a substituted id happened to be exempt itself).
-static uint8 g_receipt_vanilla_id = 0;
+static SESSION_MARK uint8 g_receipt_vanilla_id = 0;
 
 // Three of the four ids the vendored cleanup excludes from the boss exit: the ones handed
 // over where a dungeon exit has no meaning at all.

@@ -13,6 +13,7 @@ import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShadowRenderer } from './renderer.type';
 import { setScenes } from './set-scenes';
 import { shownPlaces } from './shown-places';
+import { uploadPart } from './upload-part';
 import { uploadFrame } from './upload-frame';
 
 const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null => {
@@ -36,6 +37,10 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   };
   return {
     setScenes: (scenes) => setScenes(renderer, scenes),
+    changeScene: (before, now, part) => {
+      const slot = renderer.slots.find(({ scene }) => scene === before);
+      if (slot) uploadPart(gl, Object.assign(slot, { scene: now }), now, part);
+    },
     setQuality: (quality) => { renderer.quality = quality; },
     resize: (width, height) => {
       if (canvas.width !== width) canvas.width = width;
