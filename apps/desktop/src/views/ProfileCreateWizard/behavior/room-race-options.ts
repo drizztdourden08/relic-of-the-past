@@ -1,25 +1,15 @@
 /* @layer renderer-components @kind logic */
-import type { CreateProfileOptions, ProfileRandomizerConfig } from '@app/profiles/types';
+import type { CreateProfileOptions } from '@app/profiles/types';
 import { namesOf } from '@app/race-online';
-import type { RaceOnlineDraft } from '@app/race-online';
 import type { ProfileWizardValues } from '../ProfileCreateWizard.type';
+import { onlineRaceConfig } from './online-race-config';
 import { raceCreateOptions } from './race-create-options';
 import { withRace } from './with-race';
-
-const connected = (randomizer: ProfileRandomizerConfig, { server, playerName, password }: RaceOnlineDraft): ProfileRandomizerConfig => ({
-  ...randomizer,
-  mode: 'online',
-  slotName: playerName.trim(),
-  deathLink: false,
-  trackOtherPlayers: true,
-  ...(server.trim() === '' ? {} : { serverUrl: server.trim() }),
-  ...(password === '' ? {} : { password }),
-});
 
 const roomRaceOptions = async (values: ProfileWizardValues, opts: CreateProfileOptions): Promise<CreateProfileOptions> => {
   const { online, race: { namePacks, spritePacks } } = values;
   if (opts.randomizer === undefined) return raceCreateOptions(values, opts);
-  const randomizer = connected(opts.randomizer, online);
+  const randomizer = onlineRaceConfig(opts.randomizer, { slotName: online.playerName.trim(), serverUrl: online.server.trim(), password: online.password });
   const { role, form, players, search } = online;
   if (role === 'guest' && search.kind === 'found') {
     const { race, seed = online.playerName } = search;

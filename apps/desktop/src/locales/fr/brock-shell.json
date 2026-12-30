@@ -142,5 +142,7 @@
   "documents.no-profile": "Les instantanés de récupération nécessitent un profil actif",
   "number.min": "Min. {value}",
   "number.max": "Max. {value}",
-  "number.range": "{title}, de {min} à {max}"
+  "number.range": "{title}, de {min} à {max}",
+  "settings.saveFailed": "Réglages non enregistrés : {error}.",
+  "settings.saveFailedUnknown": "Réglages non enregistrés : erreur inconnue."
 }

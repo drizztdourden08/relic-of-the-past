@@ -3,7 +3,8 @@ import type { CheckId } from '@rotp/game-data';
 import { valueAt } from '../atlas';
 import { eventOpens } from './event-opens';
 import type { NeedReader } from './need-met.type';
-import { NEED_PREFIX } from './route.constants';
+import { ALONE, DEED, GUESS, HANDS, ITEM, NEED_PREFIX, ORNAMENT, RABBIT } from './route.constants';
+import type { Possessions } from './route.type';
 
 const PREFIXED_NEEDS: Readonly<Record<string, NeedReader>> = {
   [NEED_PREFIX.event]: eventOpens,
@@ -20,4 +21,14 @@ const PREFIXED_NEEDS: Readonly<Record<string, NeedReader>> = {
   [NEED_PREFIX.trick]: (id, { tricks }) => tricks?.has(id) === true,
 };
 
-export { PREFIXED_NEEDS };
+const WORD_NEEDS: Readonly<Record<string, (has: Possessions) => boolean>> = {
+  '': () => true,
+  [HANDS]: () => true,
+  [DEED]: ({ deeds }) => deeds === true,
+  [GUESS]: ({ deeds }) => deeds === true,
+  [ALONE]: ({ hasFollower }) => !hasFollower,
+  [ORNAMENT]: ({ movesOrnament }) => movesOrnament === true,
+  [RABBIT]: ({ items }) => !items.has(ITEM.pearl),
+};
+
+export { PREFIXED_NEEDS, WORD_NEEDS };

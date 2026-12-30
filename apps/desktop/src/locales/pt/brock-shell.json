@@ -142,5 +142,7 @@
   "documents.no-profile": "Os instantâneos de recuperação precisam de um perfil ativo",
   "number.min": "Mín. {value}",
   "number.max": "Máx. {value}",
-  "number.range": "{title}, de {min} a {max}"
+  "number.range": "{title}, de {min} a {max}",
+  "settings.saveFailed": "Configurações não salvas: {error}.",
+  "settings.saveFailedUnknown": "Configurações não salvas: erro desconhecido."
 }

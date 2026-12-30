@@ -121,6 +121,7 @@ const LIVE_SETTING_KEYS = [
   'lightTime',
   'lightHour',
   'lightDayMinutes',
+  'hdWater',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',
   'hudMode',

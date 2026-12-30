@@ -28,6 +28,8 @@
   "light-day-minutes.description": "Wie viele Spielminuten ein ganzer Tag mit Nacht dauert. Nur bei laufender Zeit",
   "light-hour.label": "Uhrzeit",
   "light-hour.description": "Die Tageszeit, die bleibt. Nur bei fester Zeit",
+  "hd-water.label": "HD-Wasser",
+  "hd-water.description": "Zeichnet Seen, Flüsse und Wasserfälle als eine bewegte Fläche in den Farben des Spiels. Tiefes und flaches Wasser bleiben, wo sie sind. Geht mit und ohne Licht und Schatten.",
   "section.enhancements-items.title": "Gegenstände in der Welt",
   "colored-rupees.label": "Farbige Rubine",
   "colored-rupees.description": "Zeigt in der Welt liegende Rubine als einfache farbige Edelsteine, eine Farbe pro Wert, statt des Bildes mit daneben geschriebenem Betrag",

@@ -31,5 +31,8 @@
   "folder.question": "Autoriser {name} à lire et écrire dans le dossier {folder} ?",
   "folder.allow": "Autoriser",
   "folder.deny": "Pas maintenant",
-  "storage.export.pickFolder": "Choisissez où placer le dossier d'export"
+  "storage.export.pickFolder": "Choisissez où placer le dossier d'export",
+  "dialog.filter.all": "Tous les fichiers",
+  "dialog.filter.files": "Fichiers",
+  "storage.filter.zip": "Archive ZIP"
 }
