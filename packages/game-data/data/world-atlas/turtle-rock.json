@@ -766,6 +766,8 @@
     {"kind":"door","from":3013,"walk":2,"to":"room:35","land":3131,"cost":21},
     {"kind":"door","from":3107,"walk":2,"to":"room:36","land":3099,"cost":17},
     {"kind":"door","from":3887,"walk":1,"to":"overworld:69","land":5999,"cost":12,"entrance":25},
+    {"kind":"edge","from":3503,"walk":0,"to":"room:36","land":3055,"cost":9,"needs":["cane"]},
+    {"kind":"edge","from":3055,"walk":1,"to":"room:36","land":3503,"cost":9,"needs":["cane"]},
     {"kind":"trick","from":3051,"walk":1,"to":"room:36","land":3563,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"trick","from":3563,"walk":0,"to":"room:36","land":3051,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"hookshot","from":3502,"walk":0,"to":"room:36","land":2990,"cost":14,"needs":["hookshot"]},

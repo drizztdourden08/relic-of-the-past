@@ -12,7 +12,7 @@ export { reachableTopOf } from '../../world/capacity/reachable-top';
 export { darkRoomSettingOfValues } from '../../world/dark-rooms/dark-room-from-snapshot';
 export { DARK_ROOM_LIGHT_ITEMS, DEFAULT_DARK_ROOM_SETTING } from '../../world/dark-rooms/dark-room-lights.constants';
 export { DARK_ROOM_OPTION_KEYS, darkRoomLightKeyOf, isDarkRoomOptionKey } from '../../world/dark-rooms/dark-room-option-keys';
-export { DARK_ROOM_LIGHT_FIELDS, DARK_ROOM_REQUIRED_KEY, forcedDarkRoomLightReasons } from '../../world/dark-rooms';
+export { DARK_ROOM_LIGHT_FIELDS, DARK_ROOM_REQUIRED_KEY, forcedDarkRoomLightReasons, seesInDark } from '../../world/dark-rooms';
 export { defaultDifficulty, difficultyOfValues, difficultyValuesOf } from '../../world/difficulty/difficulty-from-snapshot';
 export { DIFFICULTY_OPTION_KEYS, HEART_CAP_KEY, difficultyCopiesKeyOf, isDifficultyOptionKey } from '../../world/difficulty/difficulty-option-keys';
 export { COPY_MULTIPLIERS, COPY_MULTIPLIER_LABELS, MAX_HEART_CAP, STARTING_HEARTS, asCopyMultiplier } from '../../world/difficulty/difficulty';
