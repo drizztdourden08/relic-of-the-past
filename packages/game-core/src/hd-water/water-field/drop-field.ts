@@ -1,0 +1,10 @@
+/* @layer bridge-wasm @kind logic */
+import { destroyFBO } from '../../webgl/gl-helpers';
+import type { WaterField } from './water-field.type';
+
+const dropField = (gl: WebGL2RenderingContext, { layer, kinds }: WaterField): void => {
+  if (layer.framebuffer) destroyFBO(gl, { framebuffer: layer.framebuffer, texture: layer.texture });
+  gl.deleteTexture(kinds);
+};
+
+export { dropField };

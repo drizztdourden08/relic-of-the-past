@@ -1,0 +1,33 @@
+/* @layer bridge-wasm @kind logic */
+import { fitLayer } from '../../shadow-casting/gl-passes';
+import type { Box, GlPass, Layer } from '../../shadow-casting/gl-passes';
+import { TILE_PX } from '../../shadow-casting/area-tiles';
+import { destroyFBO } from '../../webgl/gl-helpers';
+import { ATLAS_SIDE, ENTRY_COUNT, TILES_ACROSS } from '../water-ground';
+import type { WaterGround } from '../water-ground';
+import { numberTexture } from './number-texture';
+import type { FieldPasses, WaterField } from './water-field.type';
+
+const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: WaterGround): WaterField => {
+  const width = ground.cols * TILE_PX, height = ground.rows * TILE_PX;
+  const box: Box = [0, 0, width, height];
+  const layer = (): Layer => fitLayer(gl, null, width, height);
+  const words = numberTexture(gl, { data: ground.words, width: ground.cols, height: ground.rows });
+  const atlas = numberTexture(gl, { data: ground.atlas, width: ATLAS_SIDE, height: ATLAS_SIDE });
+  const falls = numberTexture(gl, { data: ground.falls, width: TILES_ACROSS, height: TILES_ACROSS });
+  const kinds = numberTexture(gl, { data: ground.kinds.classes, width: ENTRY_COUNT, height: 1 });
+  const classes = layer(), half = layer(), distance = layer(), spread = layer(), field = layer();
+  const twice = (pass: GlPass, target: Layer): void => {
+    pass.run({ target: half, box, textures: { u_from: classes.texture }, vectors: { u_step: [1, 0] } });
+    pass.run({ target, box, textures: { u_from: half.texture }, vectors: { u_step: [0, 1] } });
+  };
+  passes.classes.run({ target: classes, box, textures: { u_words: words, u_atlas: atlas, u_kinds: kinds, u_falls: falls } });
+  twice(passes.distance, distance);
+  twice(passes.spread, spread);
+  passes.field.run({ target: field, box, textures: { u_classes: classes.texture, u_distance: distance.texture, u_spread: spread.texture } });
+  for (const { framebuffer, texture } of [classes, half, distance, spread]) if (framebuffer) destroyFBO(gl, { framebuffer, texture });
+  for (const texture of [words, atlas, falls]) gl.deleteTexture(texture);
+  return { layer: field, kinds, width, height };
+};
+
+export { bakeField };
