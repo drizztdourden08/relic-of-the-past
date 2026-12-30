@@ -252,8 +252,6 @@
   "schema.action.save": "セーブ",
   "schema.action.save-close": "そのまま続ける",
   "schema.action.save-quit": "セーブして終わる",
-  "schema.action.swap-picture": "元の画面を表示",
-  "schema.action.swap-picture.note": "改良した画面と元の画面を切り替えます。もう一度押すと戻ります。",
   "schema.action.options": "設定を開く",
   "schema.action.close": "メニューを閉じる",
   "variable.owned.note": "この項目を持っていれば1。",

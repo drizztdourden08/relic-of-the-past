@@ -3252,32 +3252,6 @@
                     },
                     {
                       "kind": "element",
-                      "id": "swap-picture",
-                      "element": {
-                        "type": "part",
-                        "name": "choice",
-                        "with": {
-                          "act": {
-                            "do": "swap-picture",
-                            "close": true
-                          },
-                          "words": {
-                            "en": "Original picture",
-                            "de": "Originalbild",
-                            "es": "Imagen original",
-                            "fr": "Image originale",
-                            "it": "Immagine originale",
-                            "ja": "オリジナル画面",
-                            "nl": "Origineel beeld",
-                            "pl": "Oryginalny obraz",
-                            "pt": "Imagem original",
-                            "sv": "Originalbild"
-                          }
-                        }
-                      }
-                    },
-                    {
-                      "kind": "element",
                       "id": "save-quit",
                       "element": {
                         "type": "part",

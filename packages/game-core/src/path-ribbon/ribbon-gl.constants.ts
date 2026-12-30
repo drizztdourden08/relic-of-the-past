@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 const RIBBON_UNIFORMS = [
-  'view', 'cover', 'coverAt', 'coverSide', 'hud', 'hudAt', 'layers', 'hasLayers', 'deep', 'pale', 'time', 'from', 'ahead', 'total', 'grow', 'fade', 'strength', 'light', 'move', 'grain', 'trail',
+  'view', 'cover', 'coverAt', 'coverSide', 'hud', 'hudAt', 'layers', 'hasLayers', 'deep', 'pale', 'time', 'from', 'ahead', 'total', 'grow', 'fade', 'strength', 'light', 'move', 'trail',
 ] as const;
 
 const FLOAT_BYTES = 4;

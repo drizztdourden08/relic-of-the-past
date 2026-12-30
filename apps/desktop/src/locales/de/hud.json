@@ -252,8 +252,6 @@
   "schema.action.save": "Speichern",
   "schema.action.save-close": "und weiterspielen",
   "schema.action.save-quit": "Speichern und beenden",
-  "schema.action.swap-picture": "Das Originalbild zeigen",
-  "schema.action.swap-picture.note": "Wechselt zwischen dem verbesserten und dem ursprünglichen Bild. Noch einmal drücken wechselt zurück.",
   "schema.action.options": "Einstellungen öffnen",
   "schema.action.close": "Menü schließen",
   "variable.owned.note": "1, wenn du diesen Eintrag besitzt.",

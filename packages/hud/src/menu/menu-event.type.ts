@@ -17,7 +17,7 @@ type HudQuickEvent =
 
 type HudEntryEffect = 'pick' | 'use' | 'refused';
 
-type HudPlainEffect = 'save' | 'save-quit' | 'swap-picture' | 'close';
+type HudPlainEffect = 'save' | 'save-quit' | 'close';
 
 type HudMapEffect =
   | { do: 'step-floor' | 'step-zoom'; by: 1 | -1 }

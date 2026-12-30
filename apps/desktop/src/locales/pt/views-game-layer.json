@@ -72,8 +72,6 @@
   "screen.title": "Tela do jogo",
   "menu.save-states": "Estados salvos",
   "menu.save-states-description": "Abra os slots de estados salvos durante o jogo.",
-  "menu.original-picture": "Imagem original",
-  "menu.original-picture-description": "Alternar entre a imagem melhorada e a original",
   "swipe.original": "Original",
   "swipe.improved": "Melhorada",
   "swipe.nothing-on": "Nenhuma melhoria de imagem está ativada",

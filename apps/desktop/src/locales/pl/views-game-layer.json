@@ -72,8 +72,6 @@
   "screen.title": "Widok gry",
   "menu.save-states": "Stany zapisu",
   "menu.save-states-description": "Otwórz sloty stanów zapisu podczas gry.",
-  "menu.original-picture": "Oryginalny obraz",
-  "menu.original-picture-description": "Przełączanie między ulepszonym a oryginalnym obrazem",
   "swipe.original": "Oryginalny",
   "swipe.improved": "Ulepszony",
   "swipe.nothing-on": "Żadne ulepszenie obrazu nie jest włączone",

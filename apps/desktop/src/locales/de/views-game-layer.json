@@ -72,8 +72,6 @@
   "screen.title": "Spielansicht",
   "menu.save-states": "Spielstände",
   "menu.save-states-description": "Öffne die Spielstand-Plätze, während das Spiel läuft.",
-  "menu.original-picture": "Originalbild",
-  "menu.original-picture-description": "Zwischen dem verbesserten und dem ursprünglichen Bild wechseln",
   "swipe.original": "Original",
   "swipe.improved": "Verbessert",
   "swipe.nothing-on": "Keine Bildverbesserung ist an",

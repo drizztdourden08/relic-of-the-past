@@ -72,8 +72,6 @@
   "screen.title": "Vista del juego",
   "menu.save-states": "Estados guardados",
   "menu.save-states-description": "Abre las ranuras de estados guardados mientras juegas.",
-  "menu.original-picture": "Imagen original",
-  "menu.original-picture-description": "Cambiar entre la imagen mejorada y la original",
   "swipe.original": "Original",
   "swipe.improved": "Mejorada",
   "swipe.nothing-on": "Ninguna mejora de imagen está activada",

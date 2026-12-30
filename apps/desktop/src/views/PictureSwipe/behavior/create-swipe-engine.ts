@@ -31,7 +31,7 @@ const createSwipeEngine = ({ original, ribbon, look, isStill }: { original: HTML
   };
   const move = (viewport: ViewportInfo, now: SwipeRun, step: number): boolean => {
     const { target } = usePictureSwipeStore.getState();
-    run = isStill ? { ...now, share: target === now.to ? 1 : 0 } : stepRun(now, target, step);
+    run = isStill ? { ...now, share: target === now.to ? 1 : 0 } : stepRun(now, target, wayIn(step));
     if (isRunOver(run, target)) return end();
     drawRun({ original, ribbon, look }, { run, line, viewport, isRight: target === run.to, seconds });
     return true;

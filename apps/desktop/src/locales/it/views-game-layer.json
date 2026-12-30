@@ -72,8 +72,6 @@
   "screen.title": "Vista di gioco",
   "menu.save-states": "Stati di salvataggio",
   "menu.save-states-description": "Apri gli slot degli stati di salvataggio durante il gioco.",
-  "menu.original-picture": "Immagine originale",
-  "menu.original-picture-description": "Passa dall'immagine migliorata a quella originale",
   "swipe.original": "Originale",
   "swipe.improved": "Migliorata",
   "swipe.nothing-on": "Nessun miglioramento dell'immagine è attivo",

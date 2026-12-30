@@ -1,0 +1,7 @@
+/* @layer renderer-app @kind style */
+
+.swipe-key-row {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+}

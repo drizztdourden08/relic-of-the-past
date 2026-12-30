@@ -72,8 +72,6 @@
   "screen.title": "Game view",
   "menu.save-states": "Save States",
   "menu.save-states-description": "Open the save state slots while the game runs.",
-  "menu.original-picture": "Original picture",
-  "menu.original-picture-description": "Swipe between the improved picture and the original one",
   "swipe.original": "Original",
   "swipe.improved": "Improved",
   "swipe.nothing-on": "No picture improvement is on",

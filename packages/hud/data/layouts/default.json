@@ -6178,8 +6178,8 @@
                   "px": 108
                 },
                 "h": {
-                      "px": 57
-                    }
+                  "px": 40
+                }
               },
               "justifySelf": "end",
               "alignSelf": "start",
@@ -6229,33 +6229,6 @@
                             "pl": "Dalej",
                             "pt": "Continuar",
                             "sv": "Fortsätt"
-                          }
-                        }
-                      }
-                    },
-                    {
-                      "kind": "element",
-                      "id": "swap-picture",
-                      "element": {
-                        "type": "part",
-                        "name": "action",
-                        "with": {
-                          "start": null,
-                          "act": {
-                            "do": "swap-picture",
-                            "close": true
-                          },
-                          "words": {
-                            "en": "Original picture",
-                            "de": "Originalbild",
-                            "es": "Imagen original",
-                            "fr": "Image originale",
-                            "it": "Immagine originale",
-                            "ja": "オリジナル画面",
-                            "nl": "Origineel beeld",
-                            "pl": "Oryginalny obraz",
-                            "pt": "Imagem original",
-                            "sv": "Originalbild"
                           }
                         }
                       }

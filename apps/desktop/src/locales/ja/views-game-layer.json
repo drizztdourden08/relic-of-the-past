@@ -72,8 +72,6 @@
   "screen.title": "ゲーム画面",
   "menu.save-states": "ステートセーブ",
   "menu.save-states-description": "ゲーム中にステートセーブのスロットを開きます。",
-  "menu.original-picture": "オリジナル画面",
-  "menu.original-picture-description": "改良した画面と元の画面を切り替えます",
   "swipe.original": "オリジナル",
   "swipe.improved": "改良",
   "swipe.nothing-on": "画面の改良はすべてオフです",
