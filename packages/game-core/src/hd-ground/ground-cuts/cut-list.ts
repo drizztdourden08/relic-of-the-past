@@ -1,8 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { MOST_CUTS } from './ground-cuts.constants';
+import { MOST_CUTS, PARTS } from './ground-cuts.constants';
 import type { Cut } from './ground-cuts.type';
-
-const PARTS = 4;
 
 const cutList = (cuts: readonly Cut[], time: number): Float32Array => {
   const list = new Float32Array(MOST_CUTS * PARTS);
