@@ -9,7 +9,7 @@ const usage = {
   a11y: ['The word is a status. When less motion is asked for, the picture changes at once.'],
   tree: { path: ['something over the page', 'a dialog with its own layout'], rule: 'The original picture beside the improved one.' },
   example: `import { PictureSwipe } from '@app/views/PictureSwipe';\nimport type { PictureSwipeProps } from '@app/views/PictureSwipe/PictureSwipe.type';\n\nconst Shown = ({ gameCanvasRef }: PictureSwipeProps) => <PictureSwipe gameCanvasRef={gameCanvasRef} width={512} height={448} />;\n`,
-  propsHash: '0000000000000000',
+  propsHash: '166de2546529b168',
 } satisfies ComponentUsage;
 
 export { usage };

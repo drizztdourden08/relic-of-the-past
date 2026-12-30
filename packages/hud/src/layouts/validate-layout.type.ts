@@ -17,7 +17,7 @@ interface LayoutHeader {
   reveal: HudClusterReveal | undefined;
 }
 
-interface LayoutRoots extends Pick<HudLayout, 'notices' | 'streamer' | 'menu' | 'quick'> {
+interface LayoutRoots extends Pick<HudLayout, 'notices' | 'streamer' | 'menu' | 'quick' | 'files'> {
   screen: HudContainer | null;
 }
 

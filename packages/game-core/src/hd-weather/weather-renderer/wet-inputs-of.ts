@@ -6,7 +6,7 @@ import { DAMP } from './weather-renderer.constants';
 import type { WetInputs } from './weather-renderer.type';
 
 const wetInputsOf = (state: WeatherState): WetInputs => {
-  const { dark, wet, pools, rain, time } = state, found = puddles.of(state), { story, shower } = DAMP;
+  const { wet, pools, rain, soaks, time } = state, dark = state.dark * soaks, found = puddles.of(state), { story, shower } = DAMP;
   const dampOf = (ground: 'soil' | 'other'): number => Math.max(story[ground] * dark, shower[ground] * wet);
   return {
     lists: found.lists, vectors: { ...found.vectors, u_damp: [dampOf('other'), dampOf('soil')] },

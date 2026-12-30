@@ -21,7 +21,11 @@ uniform vec3 u_sunlight;
 uniform vec3 u_skylight;
 const float SILL = 26.0;
 const float SKY_REACH = 150.0;
-const float FARTHEST = 150.0;
+const float FADES_FROM = 56.0;
+const float FARTHEST = 200.0;
+const float SOFTER = 0.7;
+const float SOFT_END = 7.0;
+const float STEEPEST = 1.25;
 ${STANDS_AT}
 ${LAMP_SHARE}
 vec3 paneAt(vec2 ground, float height, out vec3 pane, out float into) {
@@ -32,7 +36,11 @@ vec3 paneAt(vec2 ground, float height, out vec3 pane, out float into) {
   vec2 at = along * side + u_face * (u_foot - up);
   pane = vec3(along * side + u_face * (u_foot + 2.0), max(up, 2.0));
   if (into <= 0.0 || into > FARTHEST) return vec3(0.0);
-  vec3 through = textureLod(u_glass, at / u_size, log2(1.0 + (4.0 + into) * u_soft)).rgb;
+  float far = smoothstep(FADES_FROM, FARTHEST, into);
+  float lod = log2(1.0 + (4.0 + into) * u_soft * (1.0 + SOFTER * far));
+  vec2 end = u_face * SOFT_END * smoothstep(40.0, 110.0, into) / u_size;
+  vec3 through = textureLod(u_glass, at / u_size, lod).rgb * 0.5;
+  through = (through + (textureLod(u_glass, at / u_size - end, lod).rgb + textureLod(u_glass, at / u_size + end, lod).rgb) * 0.25) * (1.0 - far);
   float grey = dot(through, vec3(0.3, 0.55, 0.15));
   return max(vec3(0.0), mix(vec3(grey), through, 1.7));
 }
@@ -46,11 +54,11 @@ void main() {
   if (u_hasGlass > 0.5) {
     beam = paneAt(from.xy, from.z, pane, into);
     vec3 way = normalize(vec3(-u_face - abs(u_face.yx) * u_lean, u_steep));
-    if (max(beam.r, max(beam.g, beam.b)) > 0.004) beam *= clamp(dot(normal, way) / way.z, 0.0, 1.5) * open(from, pane);
+    if (max(beam.r, max(beam.g, beam.b)) > 0.004) beam *= clamp(dot(normal, way) / way.z, 0.0, STEEPEST) * open(from, pane);
     for (int step = 1; step <= 7; step += 1) {
       float height = float(step) * 5.0;
       vec3 there;
-      haze += paneAt(v_at + vec2(0.0, height), height, there, into) * smoothstep(FARTHEST, 20.0, into);
+      haze += paneAt(v_at + vec2(0.0, height), height, there, into) * smoothstep(150.0, 20.0, into);
     }
   }
   vec3 sill = vec3(abs(u_face.yx) * u_middle + u_face * (u_foot + 1.0), SILL);

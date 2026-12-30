@@ -117,6 +117,8 @@
   "feature.languageScreens.message": "Każdy ekran pokazuje własny tekst języka, nie tylko dialog.",
   "feature.jaFileSelectStyle.label": "Styl japońskiego wyboru pliku",
   "feature.jaFileSelectStyle.message": "Wybór pliku używa japońskiego układu.",
+  "feature.hostFileSelect.label": "Rysowany wybór pliku",
+  "feature.hostFileSelect.message": "Wybór pliku ma wybrany wygląd.",
   "feature.jaTitleScreen.label": "Japoński ekran tytułowy",
   "feature.jaTitleScreen.message": "Oryginalny tytuł używa japońskiej sekwencji.",
   "feature.prefillFileName.label": "Wstępnie wypełnij nazwę pliku",

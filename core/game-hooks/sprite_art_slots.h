@@ -32,6 +32,10 @@ void GameHook_CommitSpriteArtBytes(int k, const uint8 *art);
 // caller draws nothing (charnum 0 is never a lent row).
 uint8 GameHook_ClaimArtStrip(int id, const uint8 *tiles);
 
+// True while the tile |charnum| of the first sprite page shows a lent picture and not the
+// game's own tile, so nobody takes the picture for what the game keeps there.
+bool GameHook_IsLentArtTile(uint8 charnum);
+
 // Frame end: every committed row goes to its tiles, every released one gets the tiles
 // it borrowed put back, and the claims are dropped for the next frame.
 void GameHook_SpriteArtFrameEnd(void);

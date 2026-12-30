@@ -8,6 +8,7 @@ import { carry } from './carry';
 import { choose } from './choose';
 import { endAssigning } from './end-assigning';
 import { leave } from './leave';
+import { letterUnder } from './letter-under';
 import { openMap } from './open-map';
 import { pick } from './pick';
 import { place } from './place';
@@ -65,6 +66,10 @@ const HANDLERS: Handlers = {
   'other-world': (_action, { moment: { state } }) => ({ state, effect: { do: 'other-world' } }),
   'step-landing': ({ by }, { moment: { state } }) => ({ state, effect: { do: 'step-landing', by } }),
   fly: (_action, { moment: { state } }) => ({ state, effect: { do: 'fly' } }),
+  'file-line': ({ line }, { moment: { state } }, { scope }) => (
+    { state, effect: { do: 'file-line', line: resolveValue(line, scope.numbers) } }
+  ),
+  letter: (_action, { moment: { state, located } }) => letterUnder(state, located?.entry?.numbers),
   save: plain,
   'save-quit': plain,
   'swap-picture': plain,

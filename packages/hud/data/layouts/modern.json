@@ -25,6 +25,280 @@
     "glow-out-strong": "rgba(245, 238, 140, 0.55)"
   },
   "parts": {
+    "files-rows": {
+      "$comment": "The three files, on every page in the same place. The line under the cursor and the files a question is about are marked.",
+      "node": {
+        "kind": "container",
+        "id": "files-rows",
+        "direction": "column",
+        "gap": {"y": 2.05},
+        "size": {"w": "fill"},
+        "children": [
+          {
+            "kind": "element",
+            "id": "files-rows-each",
+            "element": {
+              "type": "repeat",
+              "list": {"from": "save-files", "max": 3},
+              "child": {
+                "kind": "container",
+                "id": "file-row",
+                "layout": "grid",
+                "columns": ["fill"],
+                "rows": ["fill"],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {"w": "fill", "h": {"px": 30.3}},
+                "focus": {
+                  "when": "active == 1",
+                  "start": "here == 1",
+                  "presses": [{"on": "confirm", "act": {"do": "file-line", "line": {"from": "data", "expr": "focus_file_line"}}}]
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "chosen-file-lit",
+                    "element": {"type": "spacer"},
+                    "size": {"w": "fill", "h": "fill"},
+                    "place": {"column": 1, "row": 1},
+                    "visible": {"from": "data", "expr": "chosen == 1 and here == 0"},
+                    "style": {
+                      "border": {"width": 0.6, "color": "$accent"},
+                      "radius": 1.7,
+                      "background": "$glow-fill",
+                      "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+                    },
+                    "opacity": 0.5
+                  },
+                  {
+                    "kind": "element",
+                    "id": "file-tile",
+                    "element": {"type": "spacer"},
+                    "size": {"w": "fill", "h": "fill"},
+                    "place": {"column": 1, "row": 1},
+                    "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 0.6, "background": "$tile"}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "file-lit",
+                    "element": {"type": "spacer"},
+                    "size": {"w": "fill", "h": "fill"},
+                    "place": {"column": 1, "row": 1},
+                    "visible": {"from": "data", "expr": "here == 1 or target == 1"},
+                    "style": {
+                      "border": {"width": 0.6, "color": "$accent"},
+                      "radius": 1.7,
+                      "background": "$glow-fill",
+                      "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+                    }
+                  },
+                  {
+                    "kind": "container",
+                    "id": "file-row-in",
+                    "layout": "grid",
+                    "columns": ["fill"],
+                    "rows": ["fill"],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "size": {"w": "fill", "h": "fill"},
+                    "place": {"column": 1, "row": 1},
+                    "states": [{"if": "owned == 0 or (active == 0 and chosen == 0 and target == 0)", "opacity": 0.45}],
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "file-hero",
+                        "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}, "box": {"w": 32, "h": 32}, "outline": false},
+                        "size": {"w": {"px": 26.55}, "h": {"px": 26.55}},
+                        "margin": {"left": 6.2, "top": 2.9},
+                        "place": {"column": 1, "row": 1},
+                        "visible": {"from": "data", "expr": "owned == 1"}
+                      },
+                      {
+                        "kind": "element",
+                        "id": "file-number",
+                        "element": {
+                          "type": "text",
+                          "value": {"from": "data", "expr": "file_number"},
+                          "face": {"from": "font", "family": "sans", "size": 10.8, "weight": 500},
+                          "color": "$ink-soft"
+                        },
+                        "margin": {"left": 39, "top": 8.8},
+                        "place": {"column": 1, "row": 1}
+                      },
+                      {
+                        "kind": "element",
+                        "id": "file-name",
+                        "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "sans", "size": 10.8, "weight": 500}, "color": "$ink"},
+                        "margin": {"left": 52.7, "top": 8.8},
+                        "place": {"column": 1, "row": 1},
+                        "visible": {"from": "data", "expr": "owned == 1 and view_wide >= 290"},
+                        "states": [{"if": "here == 1 or chosen == 1 or target == 1", "color": "$accent"}]
+                      },
+                      {
+                        "kind": "element",
+                        "id": "file-name-narrow",
+                        "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "sans", "size": 10.8, "weight": 500}, "color": "$ink"},
+                        "margin": {"left": 52.7, "top": 2.8000000000000007},
+                        "place": {"column": 1, "row": 1},
+                        "visible": {"from": "data", "expr": "owned == 1 and view_wide < 290"},
+                        "states": [{"if": "here == 1 or chosen == 1 or target == 1", "color": "$accent"}]
+                      },
+                      {
+                        "kind": "element",
+                        "id": "file-hearts",
+                        "element": {"type": "part", "name": "files-hearts"},
+                        "margin": {"right": 6.6},
+                        "justifySelf": "end",
+                        "alignSelf": "center",
+                        "place": {"column": 1, "row": 1},
+                        "visible": {"from": "data", "expr": "owned == 1 and view_wide >= 290"}
+                      },
+                      {
+                        "kind": "element",
+                        "id": "file-hearts-narrow",
+                        "element": {"type": "part", "name": "files-hearts"},
+                        "scale": 0.75,
+                        "size": {"w": {"px": 68.77}},
+                        "margin": {"left": 52.7, "top": 15},
+                        "place": {"column": 1, "row": 1},
+                        "visible": {"from": "data", "expr": "owned == 1 and view_wide < 290"}
+                      },
+                      {
+                        "kind": "element",
+                        "id": "file-deaths",
+                        "element": {
+                          "type": "text",
+                          "value": {"from": "data", "expr": "amount"},
+                          "face": {"from": "font", "family": "sans", "size": 5, "weight": 500},
+                          "color": "$ink-soft"
+                        },
+                        "margin": {"left": 28.2, "top": 22.9},
+                        "place": {"column": 1, "row": 1},
+                        "visible": {"from": "data", "expr": "owned == 1 and has_amount == 1"}
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "files-line": {
+      "$comment": "One line of words under the files.",
+      "inputs": {"words": {"kind": "text"}, "line": {"kind": "value"}},
+      "node": {
+        "kind": "container",
+        "id": "files-line",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": "fill", "h": {"px": 16.5}},
+        "focus": {"start": "cursor_line == @line", "presses": [{"on": "confirm", "act": {"do": "file-line", "line": "@line"}}]},
+        "children": [
+          {
+            "kind": "element",
+            "id": "line-lit",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": "fill"},
+            "place": {"column": 1, "row": 1},
+            "margin": {"right": 100},
+            "visible": {"from": "data", "expr": "cursor_line == @line"},
+            "style": {
+              "border": {"width": 0.6, "color": "$accent"},
+              "radius": 1.7,
+              "background": "$glow-fill",
+              "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+            }
+          },
+          {
+            "kind": "element",
+            "id": "files-line-words",
+            "element": {"type": "text", "value": "@words", "face": {"from": "font", "family": "sans", "size": 10.4, "weight": 500}, "color": "$ink"},
+            "alignSelf": "center",
+            "justifySelf": "start",
+            "margin": {"left": 7.1},
+            "place": {"column": 1, "row": 1},
+            "states": [{"if": "cursor_line == @line", "color": "$accent"}]
+          }
+        ]
+      }
+    },
+    "files-hearts": {
+      "$comment": "The hearts of one file, ten to a row.",
+      "node": {
+        "kind": "container",
+        "id": "files-hearts",
+        "direction": "row",
+        "wrap": true,
+        "gap": {"x": 0, "y": 0},
+        "size": {"w": {"px": 91.3}},
+        "children": [
+          {
+            "kind": "element",
+            "id": "files-hearts-each",
+            "element": {
+              "type": "repeat",
+              "count": 20,
+              "child": {
+                "kind": "container",
+                "id": "files-heart",
+                "layout": "grid",
+                "columns": ["fill"],
+                "rows": ["fill"],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {"w": {"px": 9.13}, "h": {"px": 9.13}},
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "files-heart-shell",
+                    "element": {
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "file_hearts > 10",
+                          "node": {
+                            "kind": "element",
+                            "id": "files-heart-gold",
+                            "element": {"type": "sprite", "file": "art/modern/shell-gold"},
+                            "size": {"w": {"px": 9.13}, "h": {"px": 9.13}}
+                          }
+                        }
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "files-heart-clear",
+                        "element": {"type": "sprite", "file": "art/modern/shell-clear"},
+                        "size": {"w": {"px": 9.13}, "h": {"px": 9.13}}
+                      }
+                    },
+                    "place": {"column": 1, "row": 1}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "files-heart-shape",
+                    "element": {
+                      "type": "shape",
+                      "shape": "heart",
+                      "look": "picture",
+                      "fill": 1,
+                      "pictures": {"full": "art/modern/heart", "empty": "art/modern/heart-empty", "from": 0.1883, "to": 0.8117}
+                    },
+                    "size": {"w": "fill", "h": "fill"},
+                    "place": {"column": 1, "row": 1}
+                  }
+                ],
+                "visible": {"from": "data", "expr": "index < file_hearts"}
+              }
+            }
+          }
+        ]
+      }
+    },
     "map-hints": {
       "$comment": "How the map moves: the second stick, or four keys, and the two buttons that zoom.",
       "node": {
@@ -8543,5 +8817,1164 @@
       "opacity": 0.72
     },
     "playHud": "keep"
+  },
+  "files": {
+    "$comment": "The file select. The card, the thin lines, the soft glow and the letters of the menu. The game keeps the cursor and the files; the fairy flies to the line under it.",
+    "start": "files",
+    "presses": [],
+    "veil": {"paint": {"gradient": "linear", "angle": 180, "stops": [{"at": 0, "color": "#0c1626"}, {"at": 0.55, "color": "#070d18"}, {"at": 1, "color": "#050911"}]}},
+    "enter": {"properties": ["opacity"], "duration": 220},
+    "exit": {"properties": ["opacity"], "duration": 180},
+    "shell": {
+      "kind": "container",
+      "id": "files-shell",
+      "layout": "grid",
+      "columns": ["fill"],
+      "rows": ["fill"],
+      "justifyItems": "start",
+      "alignItems": "start",
+      "size": {"w": {"pct": 100}, "h": {"pct": 100}},
+      "children": [
+        {
+          "kind": "element",
+          "id": "files-sky",
+          "element": {"type": "spacer"},
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "style": {"picture": {"file": "art/modern/files-sky"}}
+        },
+        {
+          "kind": "container",
+          "id": "files-stage",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": {"px": 224}},
+          "place": {"column": 1, "row": 1},
+          "alignSelf": "center",
+          "children": [
+            {
+              "kind": "element",
+              "id": "files-triforce",
+              "element": {"type": "sprite", "file": "art/modern/triforce"},
+              "size": {"w": {"px": 13.3}, "h": {"px": 11.6}},
+              "margin": {"top": 10.8},
+              "justifySelf": "center",
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "files-rule",
+              "element": {"type": "spacer"},
+              "size": {"w": {"px": 78.8}, "h": {"px": 0.4}},
+              "place": {"column": 1, "row": 1},
+              "margin": {"top": 46.9},
+              "justifySelf": "center",
+              "style": {
+                "background": {
+                  "gradient": "linear",
+                  "angle": 90,
+                  "stops": [
+                    {"at": 0, "color": "rgba(233, 234, 231, 0)"},
+                    {"at": 0.2, "color": "$line-soft"},
+                    {"at": 0.8, "color": "$line-soft"},
+                    {"at": 1, "color": "rgba(233, 234, 231, 0)"}
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "id": "files-title",
+              "element": {
+                "type": "switch",
+                "cases": [
+                  {
+                    "when": "target_owned == 1",
+                    "node": {
+                      "kind": "element",
+                      "id": "files-title-over",
+                      "element": {
+                        "type": "text",
+                        "value": {
+                          "words": {
+                            "en": "Replace {target.name} with {file.name}?",
+                            "de": "{target.name} durch {file.name} ersetzen?",
+                            "es": "¿Cambiar a {target.name} por {file.name}?",
+                            "fr": "Remplacer {target.name} par {file.name} ?",
+                            "it": "Sostituire {target.name} con {file.name}?",
+                            "ja": "{target.name}を{file.name}で上書きする？",
+                            "nl": "{target.name} vervangen door {file.name}?",
+                            "pl": "Zastąpić: {target.name} przez {file.name}?",
+                            "pt": "Trocar {target.name} por {file.name}?",
+                            "sv": "Ersätt {target.name} med {file.name}?"
+                          }
+                        },
+                        "face": {"from": "font", "family": "sans", "size": 12.9, "weight": 500},
+                        "color": "$ink",
+                        "align": "center"
+                      },
+                      "size": {"w": "fill"},
+                      "place": {"column": 1, "row": 1},
+                      "margin": {"left": 14, "right": 14, "top": 28.6}
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "kind": "element",
+                  "id": "files-title-words",
+                  "element": {"type": "text", "value": "{page.title}", "face": {"from": "font", "family": "sans", "size": 12.9, "weight": 500}, "color": "$ink", "align": "center"},
+                  "size": {"w": "fill"},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"left": 14, "right": 14, "top": 28.6}
+                }
+              },
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "container",
+              "id": "files-frame",
+              "layout": "grid",
+              "columns": ["fill"],
+              "rows": ["fill"],
+              "justifyItems": "start",
+              "alignItems": "start",
+              "size": {"w": {"px": {"from": "data", "expr": "min(261.3, view_wide - 8)"}}, "h": {"px": 153.9}},
+              "margin": {"top": 57.7},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "files-card",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": "fill"},
+                  "place": {"column": 1, "row": 1},
+                  "style": {"background": "rgba(214, 230, 255, 0.045)", "border": {"width": 0.4, "color": "$card-rim"}, "radius": 4.6}
+                },
+                {"kind": "element", "id": "files-outlet", "element": {"type": "page"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "container",
+          "id": "files-fairy",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0) + 42.4"}}, "h": {"px": 60}},
+          "follows": "cursor",
+          "place": {"column": 1, "row": 1},
+          "visible": {"from": "data", "expr": "letters_wide == 0"},
+          "transition": {"properties": ["position"], "duration": 260, "easing": "ease-in-out"},
+          "children": [
+            {
+              "kind": "element",
+              "id": "fairy-glow",
+              "element": {"type": "spacer"},
+              "size": {"w": {"px": 50}, "h": {"px": 50}},
+              "margin": {"left": -16.7, "top": 3.4},
+              "style": {"background": {"gradient": "radial", "stops": [{"at": 0, "color": "rgba(245, 238, 140, 0.28)"}, {"at": 0.66, "color": "rgba(0, 0, 0, 0)"}]}},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "fairy-dust",
+              "element": {"type": "sprite", "file": "art/files/dust-gold", "box": {"w": 24, "h": 36}, "outline": false},
+              "size": {"w": {"px": 19}, "h": {"px": 28.5}},
+              "margin": {"left": -9.5, "top": 31.0},
+              "opacity": 0.9,
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "fairy-up",
+              "element": {"type": "sprite", "file": {"from": "data", "name": "fairy.up"}, "box": {"w": 32, "h": 32}, "outline": false},
+              "size": {"w": {"px": 33.2}, "h": {"px": 33.2}},
+              "margin": {"left": 0, "top": 20.1},
+              "animation": [
+                {
+                  "property": "opacity",
+                  "keyframes": [{"at": 0, "value": 1}, {"at": 0.499, "value": 1}, {"at": 0.5, "value": 0}, {"at": 1, "value": 0}],
+                  "duration": 266,
+                  "loop": "loop"
+                },
+                {"property": "y", "keyframes": [{"at": 0, "value": -1.2}, {"at": 1, "value": 1.2}], "duration": 1100, "loop": "ping-pong", "easing": "ease-in-out"}
+              ],
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "fairy-down",
+              "element": {"type": "sprite", "file": {"from": "data", "name": "fairy.down"}, "box": {"w": 32, "h": 32}, "outline": false},
+              "size": {"w": {"px": 33.2}, "h": {"px": 33.2}},
+              "margin": {"left": 0, "top": 20.1},
+              "animation": [
+                {
+                  "property": "opacity",
+                  "keyframes": [{"at": 0, "value": 0}, {"at": 0.499, "value": 0}, {"at": 0.5, "value": 1}, {"at": 1, "value": 1}],
+                  "duration": 266,
+                  "loop": "loop"
+                },
+                {"property": "y", "keyframes": [{"at": 0, "value": -1.2}, {"at": 1, "value": 1.2}], "duration": 1100, "loop": "ping-pong", "easing": "ease-in-out"}
+              ],
+              "place": {"column": 1, "row": 1}
+            }
+          ]
+        }
+      ]
+    },
+    "pages": [
+      {
+        "id": "files",
+        "title": {
+          "words": {
+            "en": "Player Select",
+            "de": "Spieler wählen",
+            "es": "Elegir jugador",
+            "fr": "Choix du joueur",
+            "it": "Scegli giocatore",
+            "ja": "プレイヤーを選ぶ",
+            "nl": "Speler kiezen",
+            "pl": "Wybór gracza",
+            "pt": "Escolher jogador",
+            "sv": "Välj spelare"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "files-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "element",
+              "id": "files-rows",
+              "element": {"type": "part", "name": "files-rows"},
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}},
+              "margin": {"left": 29, "top": 5},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "copy-line",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Copy player",
+                      "de": "Spieler kopieren",
+                      "es": "Copiar jugador",
+                      "fr": "Copier un joueur",
+                      "it": "Copia giocatore",
+                      "ja": "プレイヤーをコピー",
+                      "nl": "Speler kopiëren",
+                      "pl": "Kopiuj gracza",
+                      "pt": "Copiar jogador",
+                      "sv": "Kopiera spelare"
+                    }
+                  },
+                  "line": 3
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 107.7},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "erase-line",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Erase player",
+                      "de": "Spieler löschen",
+                      "es": "Borrar jugador",
+                      "fr": "Effacer un joueur",
+                      "it": "Cancella giocatore",
+                      "ja": "プレイヤーを消す",
+                      "nl": "Speler wissen",
+                      "pl": "Usuń gracza",
+                      "pt": "Apagar jogador",
+                      "sv": "Radera spelare"
+                    }
+                  },
+                  "line": 4
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 126.8},
+              "place": {"column": 1, "row": 1}
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "copy-from",
+        "title": {
+          "words": {
+            "en": "Copy which player?",
+            "de": "Welchen Spieler kopieren?",
+            "es": "¿Qué jugador copiar?",
+            "fr": "Copier quel joueur ?",
+            "it": "Quale giocatore copiare?",
+            "ja": "どれをコピーする？",
+            "nl": "Welke speler kopiëren?",
+            "pl": "Którego gracza kopiować?",
+            "pt": "Copiar qual jogador?",
+            "sv": "Kopiera vilken spelare?"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "copy-from-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "element",
+              "id": "copy-from-rows",
+              "element": {"type": "part", "name": "files-rows"},
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}},
+              "margin": {"left": 29, "top": 5},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "copy-from-back",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Back",
+                      "de": "Zurück",
+                      "es": "Volver",
+                      "fr": "Retour",
+                      "it": "Indietro",
+                      "ja": "もどる",
+                      "nl": "Terug",
+                      "pl": "Wróć",
+                      "pt": "Voltar",
+                      "sv": "Tillbaka"
+                    }
+                  },
+                  "line": 3
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 107.7},
+              "place": {"column": 1, "row": 1}
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "copy-to",
+        "title": {
+          "words": {
+            "en": "Copy {file.name} to where?",
+            "de": "{file.name} wohin kopieren?",
+            "es": "¿Adónde copiar a {file.name}?",
+            "fr": "Copier {file.name} vers où ?",
+            "it": "Dove copiare {file.name}?",
+            "ja": "{file.name}をどこにコピーする？",
+            "nl": "Waarheen {file.name} kopiëren?",
+            "pl": "Dokąd skopiować: {file.name}?",
+            "pt": "Copiar {file.name} para onde?",
+            "sv": "Vart ska {file.name} kopieras?"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "copy-to-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "element",
+              "id": "copy-to-rows",
+              "element": {"type": "part", "name": "files-rows"},
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}},
+              "margin": {"left": 29, "top": 5},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "copy-to-back",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Back",
+                      "de": "Zurück",
+                      "es": "Volver",
+                      "fr": "Retour",
+                      "it": "Indietro",
+                      "ja": "もどる",
+                      "nl": "Terug",
+                      "pl": "Wróć",
+                      "pt": "Voltar",
+                      "sv": "Tillbaka"
+                    }
+                  },
+                  "line": 2
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 107.7},
+              "place": {"column": 1, "row": 1}
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "copy-question",
+        "title": {
+          "words": {
+            "en": "Copy {file.name} to {file_target}?",
+            "de": "{file.name} nach {file_target} kopieren?",
+            "es": "¿Copiar a {file.name} en {file_target}?",
+            "fr": "Copier {file.name} vers {file_target} ?",
+            "it": "Copiare {file.name} in {file_target}?",
+            "ja": "{file.name}を{file_target}にコピーする？",
+            "nl": "{file.name} naar {file_target} kopiëren?",
+            "pl": "Skopiować: {file.name} do {file_target}?",
+            "pt": "Copiar {file.name} para {file_target}?",
+            "sv": "Kopiera {file.name} till {file_target}?"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "copy-question-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "element",
+              "id": "copy-ask-rows",
+              "element": {"type": "part", "name": "files-rows"},
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}},
+              "margin": {"left": 29, "top": 5},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "copy-yes",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Copy",
+                      "de": "Kopieren",
+                      "es": "Copiar",
+                      "fr": "Copier",
+                      "it": "Copia",
+                      "ja": "コピーする",
+                      "nl": "Kopiëren",
+                      "pl": "Kopiuj",
+                      "pt": "Copiar",
+                      "sv": "Kopiera"
+                    }
+                  },
+                  "line": 0
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 107.7},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "copy-no",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Back",
+                      "de": "Zurück",
+                      "es": "Volver",
+                      "fr": "Retour",
+                      "it": "Indietro",
+                      "ja": "もどる",
+                      "nl": "Terug",
+                      "pl": "Wróć",
+                      "pt": "Voltar",
+                      "sv": "Tillbaka"
+                    }
+                  },
+                  "line": 1
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 126.8},
+              "place": {"column": 1, "row": 1}
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "erase-from",
+        "title": {
+          "words": {
+            "en": "Erase which player?",
+            "de": "Welchen Spieler löschen?",
+            "es": "¿Qué jugador borrar?",
+            "fr": "Effacer quel joueur ?",
+            "it": "Quale giocatore cancellare?",
+            "ja": "どれを消す？",
+            "nl": "Welke speler wissen?",
+            "pl": "Którego gracza usunąć?",
+            "pt": "Apagar qual jogador?",
+            "sv": "Radera vilken spelare?"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "erase-from-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "element",
+              "id": "erase-from-rows",
+              "element": {"type": "part", "name": "files-rows"},
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}},
+              "margin": {"left": 29, "top": 5},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "erase-from-back",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Back",
+                      "de": "Zurück",
+                      "es": "Volver",
+                      "fr": "Retour",
+                      "it": "Indietro",
+                      "ja": "もどる",
+                      "nl": "Terug",
+                      "pl": "Wróć",
+                      "pt": "Voltar",
+                      "sv": "Tillbaka"
+                    }
+                  },
+                  "line": 3
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 107.7},
+              "place": {"column": 1, "row": 1}
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "erase-question",
+        "title": {
+          "words": {
+            "en": "Erase {file.name}?",
+            "de": "{file.name} löschen?",
+            "es": "¿Borrar a {file.name}?",
+            "fr": "Effacer {file.name} ?",
+            "it": "Cancellare {file.name}?",
+            "ja": "{file.name}を消す？",
+            "nl": "{file.name} wissen?",
+            "pl": "Usunąć: {file.name}?",
+            "pt": "Apagar {file.name}?",
+            "sv": "Radera {file.name}?"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "erase-question-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "element",
+              "id": "erase-ask-rows",
+              "element": {"type": "part", "name": "files-rows"},
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}},
+              "margin": {"left": 29, "top": 5},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "erase-yes",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Erase",
+                      "de": "Löschen",
+                      "es": "Borrar",
+                      "fr": "Effacer",
+                      "it": "Cancella",
+                      "ja": "消す",
+                      "nl": "Wissen",
+                      "pl": "Usuń",
+                      "pt": "Apagar",
+                      "sv": "Radera"
+                    }
+                  },
+                  "line": 0
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 107.7},
+              "place": {"column": 1, "row": 1}
+            },
+            {
+              "kind": "element",
+              "id": "erase-no",
+              "element": {
+                "type": "part",
+                "name": "files-line",
+                "with": {
+                  "words": {
+                    "words": {
+                      "en": "Keep",
+                      "de": "Behalten",
+                      "es": "Conservar",
+                      "fr": "Garder",
+                      "it": "Tieni",
+                      "ja": "消さない",
+                      "nl": "Behouden",
+                      "pl": "Zostaw",
+                      "pt": "Manter",
+                      "sv": "Behåll"
+                    }
+                  },
+                  "line": 1
+                }
+              },
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}, "h": {"px": 16.5}},
+              "margin": {"left": 29, "top": 126.8},
+              "place": {"column": 1, "row": 1}
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "name",
+        "title": {
+          "words": {
+            "en": "What is your name?",
+            "de": "Wie heißt du?",
+            "es": "¿Cómo te llamas?",
+            "fr": "Quel est ton nom ?",
+            "it": "Come ti chiami?",
+            "ja": "名前は？",
+            "nl": "Hoe heet je?",
+            "pl": "Jak masz na imię?",
+            "pt": "Qual é o seu nome?",
+            "sv": "Vad heter du?"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "name-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "container",
+              "id": "name-boxes",
+              "direction": "row",
+              "gap": {"x": 4},
+              "margin": {"top": 12},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "name-boxes-each",
+                  "element": {
+                    "type": "repeat",
+                    "list": {"from": "name-boxes", "max": 6},
+                    "child": {
+                      "kind": "container",
+                      "id": "name-box",
+                      "layout": "grid",
+                      "columns": ["fill"],
+                      "rows": ["fill"],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": {"px": 18}, "h": {"px": 20}},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "name-box-tile",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 1, "row": 1},
+                          "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 0.6, "background": "$tile"}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "name-box-lit",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 1, "row": 1},
+                          "visible": {"from": "data", "expr": "here == 1"},
+                          "style": {
+                            "border": {"width": 0.6, "color": "$accent"},
+                            "radius": 1.7,
+                            "background": "$glow-fill",
+                            "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+                          }
+                        },
+                        {
+                          "kind": "element",
+                          "id": "name-box-letter",
+                          "element": {
+                            "type": "text",
+                            "value": "{item.name}",
+                            "face": {"from": "font", "family": "sans", "size": 13, "weight": 500},
+                            "color": "$ink",
+                            "align": "center"
+                          },
+                          "size": {"w": "fill"},
+                          "alignSelf": "center",
+                          "place": {"column": 1, "row": 1}
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "container",
+              "id": "letters",
+              "layout": "grid",
+              "columns": ["fill"],
+              "rows": ["fill"],
+              "justifyItems": "start",
+              "alignItems": "start",
+              "size": {"w": {"px": {"from": "data", "expr": "max(letters_wide, 1) * min(9.1, (min(261.3, view_wide - 8) - 16) / max(letters_wide, 1))"}}, "h": {"px": 72}},
+              "margin": {"top": 47},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "letters-each",
+                  "element": {
+                    "type": "repeat",
+                    "list": {"from": "letters", "max": 128},
+                    "child": {
+                      "kind": "container",
+                      "id": "letter-place",
+                      "layout": "grid",
+                      "columns": [
+                        {"px": {"from": "data", "expr": "letter_x * min(9.1, (min(261.3, view_wide - 8) - 16) / max(letters_wide, 1))"}},
+                        {"px": {"from": "data", "expr": "letter_wide * min(9.1, (min(261.3, view_wide - 8) - 16) / max(letters_wide, 1))"}}
+                      ],
+                      "rows": [{"px": {"from": "data", "expr": "letter_y * 18"}}, {"px": 18}],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": "fill", "h": "fill"},
+                      "place": {"column": 1, "row": 1},
+                      "children": [
+                        {
+                          "kind": "container",
+                          "id": "letter",
+                          "layout": "grid",
+                          "columns": ["fill"],
+                          "rows": ["fill"],
+                          "justifyItems": "start",
+                          "alignItems": "start",
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 2, "row": 2},
+                          "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "letter"}}]},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "letter-lit",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "here == 1"},
+                              "style": {
+                                "border": {"width": 0.6, "color": "$accent"},
+                                "radius": 1.7,
+                                "background": "$glow-fill",
+                                "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+                              }
+                            },
+                            {
+                              "kind": "element",
+                              "id": "letter-face",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "sans", "size": 10.4, "weight": 500},
+                                "color": "$ink",
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 0"},
+                              "states": [{"if": "here == 1", "color": "$accent"}]
+                            },
+                            {
+                              "kind": "element",
+                              "id": "letter-back",
+                              "element": {"type": "sprite", "file": "art/files/step-back", "box": {"w": 24, "h": 16}, "outline": false},
+                              "size": {"w": {"px": 7}, "h": {"px": 4.67}},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 1"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "letter-forward",
+                              "element": {"type": "sprite", "file": "art/files/step-on", "box": {"w": 24, "h": 16}, "outline": false},
+                              "size": {"w": {"px": 7}, "h": {"px": 4.67}},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 2"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "letter-end",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "End",
+                                    "de": "Fertig",
+                                    "es": "Fin",
+                                    "fr": "Fin",
+                                    "it": "Fine",
+                                    "ja": "おわり",
+                                    "nl": "Klaar",
+                                    "pl": "Koniec",
+                                    "pt": "Fim",
+                                    "sv": "Klar"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "sans", "size": 7.49, "weight": 500},
+                                "color": "$ink",
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 3"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "letter-blank",
+                              "element": {"type": "spacer"},
+                              "size": {"w": {"px": 5}, "h": {"px": 0.8}},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "style": {"background": "$ink"},
+                              "opacity": 0.5,
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 4 and here == 1"}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "size": {"w": "fill", "h": "fill"},
+                  "place": {"column": 1, "row": 1}
+                }
+              ]
+            },
+            {
+              "kind": "container",
+              "id": "letter-pages",
+              "direction": "row",
+              "gap": {"x": 3},
+              "margin": {"top": 124},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "visible": {"from": "data", "expr": "letter_pages > 1"},
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "letter-pages-each",
+                  "element": {
+                    "type": "repeat",
+                    "count": 4,
+                    "child": {
+                      "kind": "element",
+                      "id": "letter-page-dot",
+                      "element": {"type": "spacer"},
+                      "visible": {"from": "data", "expr": "index < letter_pages"},
+                      "size": {"w": {"px": 3}, "h": {"px": 3}},
+                      "style": {"background": "$ink", "radius": 1.5},
+                      "states": [{"if": "index != letter_page", "opacity": 0.35}]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "start-from",
+        "title": {
+          "words": {
+            "en": "Where to start?",
+            "de": "Wo beginnen?",
+            "es": "¿Dónde empezar?",
+            "fr": "Où commencer ?",
+            "it": "Dove iniziare?",
+            "ja": "どこから始める？",
+            "nl": "Waar beginnen?",
+            "pl": "Gdzie zacząć?",
+            "pt": "Onde começar?",
+            "sv": "Var vill du börja?"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "start-from-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "container",
+              "id": "start-places",
+              "direction": "column",
+              "gap": {"y": 2.05},
+              "size": {"w": {"px": {"from": "data", "expr": "min(227.3, view_wide - 42.0)"}}},
+              "margin": {"left": 29, "top": 5},
+              "place": {"column": 1, "row": 1},
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "start-places-each",
+                  "element": {
+                    "type": "repeat",
+                    "list": {"from": "start-places", "max": 3},
+                    "child": {
+                      "kind": "container",
+                      "id": "start-place",
+                      "layout": "grid",
+                      "columns": ["fill"],
+                      "rows": ["fill"],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": "fill", "h": {"px": 30.3}},
+                      "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "file-line", "line": {"from": "data", "expr": "focus_file_line"}}}]},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "file-tile",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 1, "row": 1},
+                          "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 0.6, "background": "$tile"}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "file-lit",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 1, "row": 1},
+                          "visible": {"from": "data", "expr": "here == 1"},
+                          "style": {
+                            "border": {"width": 0.6, "color": "$accent"},
+                            "radius": 1.7,
+                            "background": "$glow-fill",
+                            "shadow": [{"x": 0, "y": 0, "blur": 5.8, "spread": 0.4, "color": "$glow-in", "inset": true}, {"x": 0, "y": 0, "blur": 4.1, "color": "$glow-out"}]
+                          }
+                        },
+                        {
+                          "kind": "element",
+                          "id": "start-place-words",
+                          "element": {
+                            "type": "switch",
+                            "cases": [
+                              {
+                                "when": "index == 0",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "start-house",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "Link's house",
+                                        "de": "Links Haus",
+                                        "es": "Casa de Link",
+                                        "fr": "Maison de Link",
+                                        "it": "Casa di Link",
+                                        "ja": "リンクの家",
+                                        "nl": "Links huis",
+                                        "pl": "Dom Linka",
+                                        "pt": "Casa de Link",
+                                        "sv": "Links hus"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "sans", "size": 10.8, "weight": 500},
+                                    "color": "$ink"
+                                  },
+                                  "margin": {"left": 14},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "states": [{"if": "here == 1", "color": "$accent"}],
+                                  "place": {"column": 1, "row": 1}
+                                }
+                              },
+                              {
+                                "when": "index == 1",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "start-sanctuary",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "Sanctuary",
+                                        "de": "Kathedrale",
+                                        "es": "Santuario",
+                                        "fr": "Sanctuaire",
+                                        "it": "Santuario",
+                                        "ja": "教会",
+                                        "nl": "Kerk",
+                                        "pl": "Sanktuarium",
+                                        "pt": "Santuário",
+                                        "sv": "Helgedomen"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "sans", "size": 10.8, "weight": 500},
+                                    "color": "$ink"
+                                  },
+                                  "margin": {"left": 14},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "states": [{"if": "here == 1", "color": "$accent"}],
+                                  "place": {"column": 1, "row": 1}
+                                }
+                              }
+                            ],
+                            "otherwise": {
+                              "kind": "element",
+                              "id": "start-mountain",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "Mountain cave",
+                                    "de": "Berghöhle",
+                                    "es": "Cueva de la montaña",
+                                    "fr": "Grotte de la montagne",
+                                    "it": "Grotta della montagna",
+                                    "ja": "山のどうくつ",
+                                    "nl": "Berggrot",
+                                    "pl": "Górska jaskinia",
+                                    "pt": "Caverna da montanha",
+                                    "sv": "Berggrottan"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "sans", "size": 10.8, "weight": 500},
+                                "color": "$ink"
+                              },
+                              "margin": {"left": 14},
+                              "alignSelf": "center",
+                              "justifySelf": "start",
+                              "states": [{"if": "here == 1", "color": "$accent"}],
+                              "place": {"column": 1, "row": 1}
+                            }
+                          },
+                          "place": {"column": 1, "row": 1}
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "presses": []
+      }
+    ]
   }
 }

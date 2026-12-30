@@ -32,6 +32,8 @@ void GameHook_ModuleFrameEnd(void) {
   // whose baked side columns are padding. No-op everywhere else.
   GbaAlttp_PinCameraBounds();
   JaGraphics_FrameEnd();
+  // The host's own file select (file_select_host.c).
+  FileSelectHost_FrameEnd();
   // A set's extra HUD tiles while the item menu is open (kLangGfx_Pause, language_screens_hud_extra.c).
   LanguageScreens_HudExtraTilesFrameEnd();
   // The Four Sword's panel in the item menu inside the extra dungeon (gba_menu_parts.c).

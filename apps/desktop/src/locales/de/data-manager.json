@@ -246,7 +246,7 @@
   "settings-sections.label.hud-style": "HUD-Stil",
   "settings-sections.label.input-while-unfocused": "Controller-Eingabe ohne Fokus",
   "settings-sections.label.item-sheen": "Gegenstandsglanz",
-  "settings-sections.label.ja-file-select-style": "Japanischer Dateiauswahlstil",
+  "settings-sections.label.file-select-look": "Dateiauswahl",
   "settings-sections.label.linear-filtering": "Lineare Filterung",
   "settings-sections.label.link-sprite": "Link-Sprite",
   "settings-sections.label.sprite-replacement": "Sprite-Pakete",

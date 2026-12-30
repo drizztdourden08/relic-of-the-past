@@ -43,10 +43,18 @@ void leave() {
   o_color = vec4(artAt(v_at), 1.0);
 }
 
+void asGame(vec2 area, uint layer, uint stamp, uint kind) {
+  bool isStripped = layer == 6u && stamp >= 16u;
+  bool isOver = (stamp & 7u) > 0u && (kind > 0u || isStripped || (layer == 6u && (stamp & 8u) > 0u));
+  if (u_veil > 0.5 || !(isStripped || isOver)) { leave(); return; }
+  if (IS_RELIEF) { o_color = vec4(0.5, 0.5, 0.0, 0.0); return; }
+  o_color = vec4(isOver ? stampTone(stamp) * u_bright : groundUnder(area), 1.0);
+}
+
 void soak(vec2 area, uint layer) {
   float away = -shoreOf(texture(u_field, area / u_size));
   float reach = 2.2 + 0.9 * sin(u_time * 0.9 + noise((area + u_home) / 26.0) * 9.0);
-  if (IS_RELIEF || layer != 1u || u_veil > 0.5 || away <= 0.0 || away > reach) { leave(); return; }
+  if (IS_RELIEF || u_still < 0.5 || layer != 1u || u_veil > 0.5 || away <= 0.0 || away > reach) { leave(); return; }
   o_color = vec4(artAt(v_at) * mix(vec3(0.70, 0.78, 0.86), vec3(1.0), inSteps(away / reach, 0.0)), 1.0);
 }
 
@@ -65,7 +73,7 @@ vec3 floorUnder(ivec2 cell) {
 }
 
 bool wallAgain(vec2 area, uint layer) {
-  if (IS_RELIEF || u_room < 0.5 || layer > 3u) return false;
+  if (IS_RELIEF || u_falling < 0.5 || u_room < 0.5 || layer > 3u) return false;
   vec4 runs = texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) * 255.0;
   if (runs.r > 0.0 || runs.g <= 0.0) return false;
   o_color = vec4(rockAt(area, runs.g - 0.5, runs.a - 0.5) * u_bright, 1.0);
@@ -86,6 +94,7 @@ void main() {
   uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, wet);
   vec4 runs = mask.r < 4u ? texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) : vec4(0.0);
   bool isFalling = runs.r > 0.0;
+  if ((isWet || isFalling) && (isFalling ? u_falling : u_still) < 0.5) { asGame(area, mask.r, stamp, kind); return; }
   Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 99.0, vec3(0.0));
   if (isFalling) sheet = sheetAt(floor(area) + 0.5);
   if (isFalling && u_room < 0.5) sheet.inner = sheet.side - sheetEdge(sheet);
