@@ -27,6 +27,7 @@ const EMPTY_ROOM: RoomState = {
 
 const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, nightAlone: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };
 const HOUR_STEPS = 20;
+const WET_MOON = 0.6;
 const FULL_SUN = 0.84;
 const FULL_MOON = 0.4;
 const PANE_TINT = 0.5;
@@ -35,12 +36,12 @@ const DRY_STAGE = 2;
 const WET_NIGHT_HOUR = 0;
 const WHITE_LIGHT: LightColor = [1, 1, 1];
 const NO_SUN: LightColor = [0, 0, 0];
-const NO_DAY: RoomDay = { way: [0, 1], rise: 1, soft: 0, sun: NO_SUN, sky: NO_SUN, pane: NO_SUN };
+const NO_DAY: RoomDay = { way: [0, 1], rise: 1, soft: 0, sun: NO_SUN, sky: NO_SUN, pane: NO_SUN, door: NO_SUN };
 const CLOUDED = { sun: 0.9, spread: 0.2, grey: '#9aa6b4', tint: 0.6, saturation: 0.82 } as const;
 const OVERCAST_STEPS = 16;
 
 export {
   AREA_GRID, AREA_PX, CLOUDED, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FIRST_SCROLL_STEP, FULL_MOON, FULL_SUN, HOUR_STEPS,
   KEPT_PLACES, LAST_SCROLL_STEP, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, NO_DAY, NO_ROOM_BASE, NO_SUN, OVERCAST_STEPS, PANE_TINT, PAUSE_MODULE,
-  PLAYED_MODULES, RAIN_LIFT, ROOM_GRID, SKY_TINT, STORY_HOUR, TILES_READY_STEP, WET_NIGHT_HOUR, WHITE_LIGHT,
+  PLAYED_MODULES, RAIN_LIFT, ROOM_GRID, SKY_TINT, STORY_HOUR, TILES_READY_STEP, WET_MOON, WET_NIGHT_HOUR, WHITE_LIGHT,
 };

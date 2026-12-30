@@ -43,6 +43,7 @@ interface RoomDay {
   sun: LightColor;
   sky: LightColor;
   pane: LightColor;
+  door: LightColor;
 }
 
 type WaterOver = (plain: PlainPicture) => TexImageSource | null;

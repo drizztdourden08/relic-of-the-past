@@ -9,6 +9,7 @@
 #include "light_parts.h"
 #include "light_scene.h"
 #include "light_scene_bodies.h"
+#include "light_scene_price.h"
 #include "other_players.h"
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
@@ -181,6 +182,7 @@ void LightCast_Begin(Ppu *ppu) {
     const bool nobody = owner[0] == 0xff;
     const bool is_link = g_oam_player[slot] || (nobody && slot >= link && slot < link + kLinkSlots);
     if (nobody && !is_link) continue;
+    if (!is_link && LightPrice_Is(owner, entry->y)) continue;
     const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0, kLightBody_Whole) : NumberOf(owner[0], owner[1], owner[3], LightBodies_Of(slot));
     if (number != kLightCast_None && LightBodies_Height(slot) >= 0) s_cast[number - 1].height = (int16)LightBodies_Height(slot);
     if (IsOval(entry, owner)) {
