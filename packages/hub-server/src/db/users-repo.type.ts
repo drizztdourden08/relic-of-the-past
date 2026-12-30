@@ -1,7 +1,7 @@
 /* @layer hub-core @kind types */
 import type { HubUser } from '@rotp/hub-contracts';
 
-type SignUpProfile = { handle: string; avatarUrl: string | null };
+type SignUpProfile = { displayName: string | null; avatarUrl: string | null };
 type UserSummary = { userId: string; displayName: string };
 type StoredUser = Omit<HubUser, 'groupIds' | 'roleGroupIds' | 'sites'> &
   Partial<Pick<HubUser, 'groupIds' | 'roleGroupIds' | 'sites'>>;
