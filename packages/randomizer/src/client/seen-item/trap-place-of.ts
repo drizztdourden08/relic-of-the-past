@@ -12,7 +12,7 @@ const trapPlaceOf = (location: LocationKey): number => {
   if (checkId === undefined) return 0;
   const { gameId, screenId } = getCheck(checkId);
   if (gameId.owScreen !== undefined) return OUTDOORS | gameId.owScreen;
-  const screen = gameScreenIdOf(getScreen(screenId));
+  const screen = screenId === undefined ? null : gameScreenIdOf(getScreen(screenId));
   if (screen === null) return 0;
   return screen.kind === 'overworld' ? OUTDOORS | screen.screen : screen.room;
 };
