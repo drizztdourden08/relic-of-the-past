@@ -2,10 +2,11 @@
 import { cameFrom, devGates, devMemory, readGameState, readLiveTiles, readWalkField, readWhirlpools } from '@rotp/game-core';
 import type { DevCore, TeleportReport } from '@rotp/game-core';
 import { screenIdForGameId } from '@rotp/game-data';
-import { areaQuarters, readHandArea } from '@rotp/navigation';
+import { areaQuarters, movedExit, readHandArea } from '@rotp/navigation';
 import type { ScreenQuarter } from './area/area.type';
 import { areaView } from './area/area-view';
 import { roomFacts } from './area/room-facts';
+import { doorMovesNow } from './door-moves-now';
 import { ENTRANCE_RAM, LARGE_AREA_PX, NO_FLOOD, NO_NAVIGATION_DATA, SPECIAL_AREAS_FROM } from './hand-play.constants';
 import type { LiveScreen } from './hand-play.type';
 import { openReport } from './open-report';
@@ -38,7 +39,7 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
   const { indoors, index, world } = report;
   const room = indoors && home.tiles ? roomFacts(core, home.tiles, home.origin) : null;
   const { screenId, screenName } = readGameState(core);
-  const { start, ground, screens, obstacles, isBarred } = readHandArea({
+  const { start, ground, screens: asBuilt, obstacles, isBarred } = readHandArea({
     indoors,
     index,
     world,
@@ -52,6 +53,8 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
     view: areaView(core, tiled, field.origin, indoors),
     outdoorsOf: (screenIndex) => outdoorView(core, report, tiled.find((quarter) => quarter.screenIndex === screenIndex)?.tiles),
   });
+  const moves = doorMovesNow();
+  const screens = asBuilt.map((built) => ({ ...built, exits: built.exits.map((exit) => movedExit(exit, { indoors, index }, moves)) }));
   const [screen] = screens;
   if (!screen) throw new Error(NO_FLOOD);
   const quarters = screens.map((quarter, at) => ({

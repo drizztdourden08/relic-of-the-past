@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind constants */
 import { choicesOf } from './choices-of';
 import type {
-  HudBarSpec, HudBlend, HudCorner, HudFrameArt, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress,
+  HudBarSpec, HudBlend, HudCorner, HudFrameArt, HudHeroPiece, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress,
   HudNoticeAnchor, HudNoticeStack, HudQuickMenu, HudScroll,
 } from '../types';
 
@@ -28,6 +28,7 @@ const HUD_PRESSES = choicesOf<HudMenuPress>({
   'shoulder-right': { key: 'hud:schema.press.shoulder-right' },
   'trigger-left': { key: 'hud:schema.press.trigger-left' },
   'trigger-right': { key: 'hud:schema.press.trigger-right' },
+  'stick-right': { key: 'hud:schema.press.stick-right' },
   'look-up': { key: 'hud:schema.press.look-up' },
   'look-down': { key: 'hud:schema.press.look-down' },
   'look-left': { key: 'hud:schema.press.look-left' },
@@ -66,6 +67,17 @@ const HUD_POSES = choicesOf<HudHeroPose>({
   swing: { key: 'hud:schema.pose.swing' },
   use: { key: 'hud:schema.pose.use' },
   walk: { key: 'hud:schema.pose.walk' },
+  guard: { key: 'hud:schema.pose.guard' },
+  charge: { key: 'hud:schema.pose.charge' },
+  bow: { key: 'hud:schema.pose.bow' },
+});
+
+const HUD_HERO_PIECES = choicesOf<HudHeroPiece>({
+  sword: { key: 'hud:schema.piece.sword' },
+  shield: { key: 'hud:schema.piece.shield' },
+  mail: { key: 'hud:schema.piece.mail' },
+  gloves: { key: 'hud:schema.piece.gloves' },
+  bow: { key: 'hud:schema.piece.bow' },
 });
 
 const HUD_HERO_PLACES = choicesOf<HudHeroSpec['place']>({
@@ -140,6 +152,6 @@ const HUD_NOTICE_STACKS = choicesOf<HudNoticeStack>({
 });
 
 export {
-  HUD_BAR_WAYS, HUD_BLENDS, HUD_CORNERS, HUD_FRAMES, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS,
+  HUD_BAR_WAYS, HUD_BLENDS, HUD_CORNERS, HUD_FRAMES, HUD_GAME_SPEEDS, HUD_HERO_PIECES, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS,
   HUD_NOTICE_ANCHORS, HUD_NOTICE_STACKS, HUD_POSES, HUD_PRESSES, HUD_RELEASES, HUD_SCROLLS, HUD_SIDES,
 };

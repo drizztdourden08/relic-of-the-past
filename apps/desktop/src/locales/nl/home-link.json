@@ -1,0 +1,7 @@
+{
+  "not-host": "Dit is niet de host van deze lobby.",
+  "expired": "Het certificaat van de host is verlopen, of een klok loopt verkeerd. Start Archipelia bij de host opnieuw.",
+  "old-host": "De host heeft een nieuwere versie van Archipelia nodig.",
+  "no-code": "Thuis kan een telefoon alleen met de code in een lobby komen.",
+  "plain-room": "Deze kamer is niet versleuteld. Thuis kan een telefoon alleen via de lobby van zijn race in een kamer komen."
+}

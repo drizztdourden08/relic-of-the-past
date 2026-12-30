@@ -1,0 +1,7 @@
+{
+  "not-host": "Este no es el anfitrión de esta sala.",
+  "expired": "El certificado del anfitrión ha caducado o un reloj va mal. Reinicia Archipelia en el equipo del anfitrión.",
+  "old-host": "El anfitrión necesita una versión más nueva de Archipelia.",
+  "no-code": "En casa, un teléfono solo puede entrar en una sala con su código.",
+  "plain-room": "Esta partida no está cifrada. En casa, un teléfono solo puede entrar a través de la sala de su carrera."
+}

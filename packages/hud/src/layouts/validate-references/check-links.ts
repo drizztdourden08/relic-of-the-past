@@ -41,6 +41,7 @@ const checkLinks = (record: Record<string, unknown>, site: ReferenceSite): void 
   if (record.type === 'link') {
     checkNode(record.from, `${path}.from`, site);
     checkNode(record.to, `${path}.to`, site);
+    checkNode(record.hero, `${path}.hero`, site);
   }
   if (isRecord(record.neighbours)) {
     Object.entries(record.neighbours).forEach(([side, id]) => checkNode(id, `${path}.neighbours.${side}`, site));

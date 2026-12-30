@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { LAND_PAST } from '../../land-end/land-past';
 import { BODY_SHADOW } from './body-shadow';
 import { STANDS_AT } from './stands-at';
 
@@ -25,6 +26,7 @@ uniform float u_isWhole;
 uniform vec3 u_lamp;
 const float FOOT_DEPTH = 1.5;
 ${STANDS_AT}
+${LAND_PAST}
 ${BODY_SHADOW}
 vec3 bodyColor() {
   vec3 sum = vec3(0.0);
@@ -42,9 +44,9 @@ vec3 bodyColor() {
 }
 
 void main() {
-  vec2 area = v_at + u_view;
-  if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) discard;
-  vec3 at = standsAt(area, texelFetch(u_surface, ivec2(area), 0));
+  vec2 area = v_at + u_view, land = folded(area, u_size);
+  if (distance(area, land) > 0.6 && !isPast(v_at)) discard;
+  vec3 at = standsAt(land, texelFetch(u_surface, ivec2(land), 0)) + vec3(area - land, 0.0);
   float step = at.z - u_foot.z;
   float shade = bodyShadow(at, sign(step) * max(0.0, abs(step) - 7.0));
   if (u_isTint > 0.5) {

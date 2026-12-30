@@ -3,6 +3,8 @@ import type { Paint, Value } from '../hud-value';
 
 interface HudPageOutletSpec { type: 'page'; level?: number }
 
+type HudHeroPiece = 'sword' | 'shield' | 'mail' | 'gloves' | 'bow';
+
 interface HudLinkSpec {
   type: 'link';
   from: string;
@@ -12,6 +14,9 @@ interface HudLinkSpec {
   bend?: 'straight' | 'elbow';
   dot?: Value;
   slot?: Value;
+  hero?: string;
+  piece?: HudHeroPiece;
+  faint?: Value;
 }
 
 interface HudControllerSpec {
@@ -32,7 +37,7 @@ interface HudBarSpec {
   gap?: Value;
 }
 
-type HudHeroPose = 'stand' | 'swing' | 'use' | 'walk';
+type HudHeroPose = 'stand' | 'swing' | 'use' | 'walk' | 'guard' | 'charge' | 'bow';
 
 interface HudHeroPoseRule { when?: string; pose: HudHeroPose; time?: Value; step?: Value }
 
@@ -48,5 +53,5 @@ interface HudHeroSpec {
 interface HudSnapshotSpec { type: 'snapshot'; dim?: Value }
 
 export type {
-  HudBarSpec, HudControllerSpec, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudPageOutletSpec, HudSnapshotSpec,
+  HudBarSpec, HudControllerSpec, HudHeroPiece, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudPageOutletSpec, HudSnapshotSpec,
 };

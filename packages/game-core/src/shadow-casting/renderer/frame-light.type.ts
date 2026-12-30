@@ -13,6 +13,7 @@ interface FrameLight {
   castsShadows: boolean;
   carrier: number;
   isItself: boolean;
+  isPlain: boolean;
 }
 
 interface SpriteGlow {

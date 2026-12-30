@@ -18,7 +18,8 @@
     "@rotp/asset-extraction": "workspace:*",
     "@rotp/features": "workspace:*",
     "@rotp/game-core": "workspace:*",
-    "@rotp/game-data": "workspace:*"
+    "@rotp/game-data": "workspace:*",
+    "fflate": "catalog:"
   },
   "devDependencies": {
     "jszip": "^3.10.1"

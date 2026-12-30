@@ -6,7 +6,8 @@ import type { RaceLobbyState, RaceSession } from '@rotp/race-lobby';
 import type { RacePlaceTokens } from '@app/ipc/race-keys-contract.type';
 import { useRaceLobbyStore } from '@app/stores/race-lobby-store';
 import { checkRaceHere } from './check-race-here';
-import { NO_HOST_KEY } from './race-lobby.constants';
+import { forgetLobbyCode } from './forget-lobby-code';
+import { LOBBY_GONE, NO_HOST_KEY } from './race-lobby.constants';
 import { endRace } from '@app/game/run';
 import { noteSeenMarks } from '@app/game/race-proof';
 import { keepPlaces } from './keep-places';
@@ -39,6 +40,7 @@ const follow = (profileId: string) => (event: unknown, state: RaceLobbyState): v
   const { state: before, isFull } = useRaceLobbyStore.getState();
   useRaceLobbyStore.setState({ profileId, state, isFull: isFull || saysFull(event) });
   keepToken(profileId, state);
+  forgetLobbyCode(profileId, state);
   followRaceStart(before, state);
   noteSeenMarks(state);
   settleLate(state);
@@ -71,7 +73,11 @@ const connect = async ({ id, race, raceLobby, romFile }: Profile): Promise<void>
   disconnect();
   if (race === undefined || raceLobby === undefined) return;
   live.profileId = id;
-  const { role, choices } = raceLobby;
+  const { role, choices, code } = raceLobby;
+  if (code === '') {
+    useRaceLobbyStore.setState({ profileId: id, state: LOBBY_GONE });
+    return;
+  }
   const place = await readPlace(id);
   if (role === 'host' && place === null) {
     showLostKey(id);
@@ -81,7 +87,7 @@ const connect = async ({ id, race, raceLobby, romFile }: Profile): Promise<void>
   const identity = await raceSignerOf(id);
   if (live.profileId !== id) return;
   Object.assign(live, { place, late: choices.late, places: choices.places });
-  open(id, raceLobbyPort.join(config, { identity, checkSetup: checkRaceHere(romFile), answerBuild: hostBuildAnswer() }));
+  open(id, raceLobbyPort.join(config, { code, identity, checkSetup: checkRaceHere(romFile), answerBuild: hostBuildAnswer() }));
 };
 
 const raceLobbyLink = { connect, disconnect, session: (): RaceSession | null => live.session };

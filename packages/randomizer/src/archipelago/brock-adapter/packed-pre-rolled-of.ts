@@ -5,10 +5,10 @@ import { gzipText } from './gzip-text';
 import type { PackedPreRolled } from './packed-pre-rolled.type';
 import { playerPreRolledOf } from './player-pre-rolled-of';
 
-const packedPreRolledOf = async (input: PlayerFileInput & { seedText: string }): Promise<PackedPreRolled> => {
+const packedPreRolledOf = (input: PlayerFileInput & { seedText: string }): PackedPreRolled => {
   const { options, seedText } = input;
   const block = { ...playerPreRolledOf(input, options), seed: seedText, accessibility: accessibilityFromSnapshot(options) };
-  return { packed: await gzipText(JSON.stringify(block)) };
+  return { packed: gzipText(JSON.stringify(block)) };
 };
 
 export { packedPreRolledOf };

@@ -1,0 +1,7 @@
+{
+  "not-host": "Ce n'est pas l'hôte de ce salon.",
+  "expired": "Le certificat de l'hôte a expiré, ou une horloge est fausse. Redémarre Archipelia chez l'hôte.",
+  "old-host": "L'hôte a besoin d'une version plus récente d'Archipelia.",
+  "no-code": "À la maison, un téléphone ne peut rejoindre un salon qu'avec son code.",
+  "plain-room": "Cette partie n'est pas chiffrée. À la maison, un téléphone ne peut la rejoindre que par le salon de sa course."
+}

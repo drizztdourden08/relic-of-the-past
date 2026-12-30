@@ -20,7 +20,7 @@ const placeLights = ({ scene, place }: ShownPlace, moving: readonly FrameLight[]
     const [red = 0, green = 0, blue = 0] = colorOf(color, strength);
     return {
       id: `fixed-${at}`, x, y, height, reach: radius, color: [red, green, blue], way: [0, 0], lean: 0, castsShadows: true, carrier: 0,
-      isItself: false, isFixed: true, isWindow,
+      isItself: false, isPlain: false, isFixed: true, isWindow,
     };
   }),
 ];

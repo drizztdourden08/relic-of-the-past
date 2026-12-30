@@ -5,6 +5,7 @@ import type { AreaTiles } from '../area-tiles';
 import type { CoreLightFrame } from '../core-frame';
 import { sceneInSteps } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
+import { createCrossing } from './create-crossing';
 import { FIRST_SCROLL_STEP, KEPT_PLACES, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE, TILES_READY_STEP } from './live-scene.constants';
 import type { ComingPlace, LivePlace, LivePlaces } from './live-scene.type';
 import { sameWords } from './same-words';
@@ -14,6 +15,8 @@ const isLoading = ({ mainModule, submodule }: CoreLightFrame): boolean =>
 
 const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
   const now: { places: LivePlace[]; kept: LivePlace[]; coming: ComingPlace | null; sinceLook: number } = { places: [], kept: [], coming: null, sinceLook: 0 };
+
+  const crossing = createCrossing();
 
   const show = (places: LivePlace[]): void => {
     now.places = places;
@@ -55,12 +58,12 @@ const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
   return {
     list: () => now.places,
     area: () => now.places.at(-1)?.area ?? NO_AREA,
-    follow: (project, core) => {
+    follow: (project, core, time) => {
       if (now.coming && now.coming.area !== core.area) now.coming = null;
       if (now.coming) goOn(now.coming);
       else if (!isLoading(core)) look(project, core);
-      const here = now.places.at(-1);
-      if (now.places.length > 1 && core.submodule === 0 && here?.area === core.area) show([here]);
+      const here = now.places.at(-1), isSettled = now.places.length > 1 && core.submodule === 0 && here?.area === core.area;
+      if (crossing.isOver(isSettled, time) && here) show([here]);
     },
     clear: () => {
       now.coming = null;
