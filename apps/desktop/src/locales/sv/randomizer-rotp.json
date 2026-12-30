@@ -118,6 +118,8 @@
   "free-sequence.sum": "summan {sum} är inte spannet {span}",
   "capacity-row.floor-note.wallet": "{label} kan kräva {need} på en gång, så slutmaxet går inte under {floor}",
   "capacity-row.floor-note.projectiles": "Slutet kräver {hits} silverskott i följd, så slutmaxet går inte under {floor}",
+  "capacity-row.floor-note.explosives": "Vissa väggar kräver en bomb, så slutmaxet går inte under {floor}",
+  "capacity-row.floor-note.meter": "Vissa platser kräver magi, så slutmaxet går inte under den vanliga mätaren",
   "impact.locUpgrades": "{loc} plats. · {upgrades, plural, one {# uppgradering} other {# uppgraderingar}}",
   "impact.locItems": "{loc} plats. · {items} föremål",
   "impact.note.unused": "används inte",

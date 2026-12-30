@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { NO_MASK } from './renderer.constants';
-import type { LightFrame, Renderer } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
+import type { LightFrame } from './renderer.type';
 
 const uploadFrame = ({ gl, picture, mask }: Renderer, frame: LightFrame): void => {
   gl.activeTexture(gl.TEXTURE0);

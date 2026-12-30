@@ -57,5 +57,8 @@
   "ratio.calculated": "Calculé : {w}:{h}",
   "ratio.calculatedCapped": "Calculé : {w}:{h} (réduit par la limite de l'application)",
   "ratio.width": "Largeur du format",
-  "ratio.height": "Hauteur du format"
+  "ratio.height": "Hauteur du format",
+  "ratio.error.whole": "Utilisez des nombres entiers à partir de 1",
+  "ratio.error.tall": "Trop haut (maximum {max, number}:1 en portrait)",
+  "ratio.error.wide": "Trop large (maximum {max, number}:1)"
 }

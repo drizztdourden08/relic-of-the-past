@@ -411,7 +411,7 @@ void MirrorWarp_BuildDewavingHDMATable() {  // 80ff2f
 void TakeDamageFromPit() {  // 81ffd9
   link_visibility_status = 12;
   submodule_index = player_is_indoors ? 20 : 42;
-  link_health_current -= 8;
+  link_health_current -= GameHook_OneHitFall(8);
   if (link_health_current >= 0xa8)
     link_health_current = 0;
 }
@@ -423,6 +423,7 @@ void Module08_OverworldLoad() {  // 8283bf
 void PreOverworld_LoadProperties() {  // 8283c7
   CGWSEL_copy = 0x82;
   dung_unk6 = 0;
+  GameHook_LeaveByMovedDoor();
   AdjustLinkBunnyStatus();
   if (main_module_index == 8)
     LoadOverworldFromDungeon();
@@ -3287,14 +3288,15 @@ after:
   if (lx < 0)
     return;
 
-  if (!follower_dropped && (link_pose_for_item == 1 || !CanEnterWithTagalong(kOverworld_Entrance_Id[lx] - 1))) {
+  uint8 entrance = GameHook_EntranceBehind(kOverworld_Entrance_Id[lx]);
+  if (!follower_dropped && (link_pose_for_item == 1 || !CanEnterWithTagalong(entrance - 1))) {
     if (!big_key_door_message_triggered) {
       big_key_door_message_triggered = 1;
       dialogue_message_index = 5;
       Main_ShowTextMessage();
     }
   } else {
-    which_entrance = kOverworld_Entrance_Id[lx];
+    which_entrance = entrance;
     link_auxiliary_state = 0;
     link_incapacitated_timer = 0;
     main_module_index = 15;

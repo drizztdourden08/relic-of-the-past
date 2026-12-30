@@ -3,6 +3,7 @@ import type { I18n, Text } from '@drizztdourden08/brock-core/i18n';
 import type { WizardApi } from '@drizztdourden08/tessera/composites';
 import type { ProfileWizardStepDef } from '@drizztdourden08/brock-react';
 import type { RaceSetup } from '@rotp/run-record';
+import type { OpenLobbyInput } from '@app/game/race-lobby';
 import type { RacePlaceTokens } from '@app/ipc/race-keys-contract.type';
 import type { CreateProfileOptions, CreateProfileResult } from '@app/profiles/types';
 import type { ProfilePresetId } from '@app/views/DataManager/sub-components/profile-manager/profile-presets';
@@ -63,6 +64,11 @@ interface CreateContext {
   onCreateProfile: (opts: CreateProfileOptions) => Promise<CreateProfileResult>;
 }
 
+interface HostedRace {
+  made: CreateProfileOptions & { race: RaceSetup };
+  hosted: OpenLobbyInput['hosted'];
+}
+
 type OnlineOptions = { ok: true; opts: CreateProfileOptions; place: RacePlaceTokens | null } | { ok: false; text: Text };
 
 interface ProfileCreateWizardProps {
@@ -81,6 +87,6 @@ interface UseProfileWizardParams extends Pick<ProfileCreateWizardProps, 'readyRo
 }
 
 export type {
-  CreateContext, OnlineOptions, PalaceFacts, PalaceOffer, ProfileCreateWizardProps, ProfileWizardApi, ProfileWizardValues, RomLanguages, StepContext,
+  CreateContext, HostedRace, OnlineOptions, PalaceFacts, PalaceOffer, ProfileCreateWizardProps, ProfileWizardApi, ProfileWizardValues, RomLanguages, StepContext,
   TextLanguageContext, UpdateValues, UseProfileWizardParams,
 };

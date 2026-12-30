@@ -31,5 +31,8 @@
   "folder.question": "Permitir que {name} leia e grave na pasta {folder}?",
   "folder.allow": "Permitir",
   "folder.deny": "Agora não",
-  "storage.export.pickFolder": "Escolha onde fica a pasta de exportação"
+  "storage.export.pickFolder": "Escolha onde fica a pasta de exportação",
+  "dialog.filter.all": "Todos os arquivos",
+  "dialog.filter.files": "Arquivos",
+  "storage.filter.zip": "Arquivo ZIP"
 }

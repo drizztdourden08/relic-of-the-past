@@ -187,5 +187,12 @@
   "item-201.name": "Sleutelbos (Schildpadrots)",
   "item-202.name": "Sleutelbos (Ganons Toren)",
   "item-203.name": "Loper",
-  "item-204.name": "Grote loper"
+  "item-204.name": "Grote loper",
+  "item-205.name": "Bomval",
+  "item-206.name": "Pijnval",
+  "item-207.name": "Konijnenval",
+  "item-208.name": "Duizelval",
+  "item-209.name": "Dievenval",
+  "item-210.name": "Magieval",
+  "item-211.name": "Lege-tasval"
 }

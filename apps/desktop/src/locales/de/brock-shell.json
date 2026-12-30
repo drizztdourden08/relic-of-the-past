@@ -142,5 +142,7 @@
   "documents.no-profile": "Momentaufnahmen zur Wiederherstellung brauchen ein aktives Profil",
   "number.min": "Min. {value}",
   "number.max": "Max. {value}",
-  "number.range": "{title}, {min} bis {max}"
+  "number.range": "{title}, {min} bis {max}",
+  "settings.saveFailed": "Einstellungen nicht gespeichert: {error}.",
+  "settings.saveFailedUnknown": "Einstellungen nicht gespeichert: unbekannter Fehler."
 }

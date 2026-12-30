@@ -37,6 +37,8 @@ The data folder, the manifest and the build output are generated and gitignored.
 | Which items stay in the player's own world ("Own World" keys, maps and compasses) | the player file, `pre_rolled.world.localItems`; the package adds them to Archipelago's own local items |
 | Which items must lie in another player's world ("Different World" keys, maps and compasses) | the player file, `pre_rolled.world.nonLocalItems`; the package adds them to Archipelago's own non-local items |
 | The gear a player begins with | the player file, `pre_rolled.world.startGear`; the package hands it over as Archipelago's own start inventory |
+| Where a moved entrance leads | the player file, `pre_rolled.world.passages`: the passages with another end. A passage keeps its name and its rule |
+| The rules that depend on what lies behind a moved entrance (the bunny ones) | the player file, `pre_rolled.world.rules`, in place of the tree the package has. Both are empty while every door leads where it always did |
 | Pond demands, shelf prices, capacity profile (for the client) | the player file, `pre_rolled` |
 | The rules of a race | the player file, `pre_rolled.race`, handed back unchanged in the slot data as `preRolled.race` |
 | The plan of the telepathic hints (spots, awkward places, hinted items, filler order) | the player file, `pre_rolled.hints`, only while `hints` is on |
@@ -116,6 +118,8 @@ and the goal is the event `game.json` names as `goalEvent`.
 `classification` is what the pool calls the item under the default options. The world model's
 `classes` restates the class of every item one profile uses; an item a rule reads is at least
 `progression_skip_balancing`, because Archipelago only counts advancement items while it sweeps.
+The traps of a seed have the class `trap` there. They take the place of filler, and
+`fillerItem` never names one, so an item Archipelago adds by itself is not a trap.
 
 ### rules.json
 

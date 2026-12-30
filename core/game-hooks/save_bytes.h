@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4BF, 0xF4D4-0xF4D7, 0xF4DB-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4AF, 0xF4D4-0xF4D7, 0xF4DB-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -171,6 +171,11 @@
 // The pieces of the Triforce the file holds, in a seed whose goal asks for them (seed_goal.c).
 #define SRM_GOAL_PIECES 0xF4A1
 
+// ─── 0xF4B0-0xF4BF: moved_entrances.c, the moved doors Link has used ───
+// One bit per entrance number of the game's own table. Zero outside a seed that moves entrances.
+#define SRM_DOORS_USED 0xF4B0
+#define SRM_DOORS_USED_COUNT 16
+
 // ─── 0xF4C0-0xF4C7: grove/grove_save.c, the two games in the clearing of the flute boy ───
 // The Light World's game first in each. SRM_GROVE_WON: a word per game, bits 0-9 the items of the seed
 // handed over, bits 10-14 the most rounds won in a row, bit 15 the first win already rewarded.
@@ -195,6 +200,10 @@
 #define SRM_FLIGHT_BEEN 0xF4D8
 #define SRM_FLIGHT_BEEN_COUNT 2
 #define SRM_FLIGHT_DARK_SEEN 0xF4DA
+
+// ─── 0xF4DB-0xF4DC: one_hit.c, the seconds a seed's one hit has waited ───
+// Counted only while the seed waits for a number of minutes, and only in play. Zero in every other file.
+#define SRM_ONE_HIT_SECONDS 0xF4DB
 
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
@@ -254,7 +263,9 @@ _Static_assert(SRM_MINIGAME_ITEMS_GIVEN >= SRM_ARCHERY_GOALS_REACHED + 1,
                "minigame items given overlap the archery goals");
 _Static_assert(SRM_START_ITEMS_GIVEN >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
                "the start items overlap the minigame items given");
-_Static_assert(SRM_GROVE_WON >= SRM_START_ITEMS_GIVEN + 1,
+_Static_assert(SRM_DOORS_USED >= SRM_START_ITEMS_GIVEN + 1,
+               "the used doors overlap the starting items");
+_Static_assert(SRM_GROVE_WON >= SRM_DOORS_USED + SRM_DOORS_USED_COUNT,
                "the games in the grove overlap the start items");
 _Static_assert(SRM_GROVE_TRIES >= SRM_GROVE_WON + SRM_GROVE_WON_COUNT && SRM_GROVE_RESULTS_READ >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,
                "the bytes of the games in the grove overlap each other");
@@ -262,8 +273,10 @@ _Static_assert(SRM_TELLER >= SRM_GROVE_RESULTS_READ + SRM_GROVE_RESULTS_READ_COU
                "what the fortune tellers sold overlaps the games in the grove");
 _Static_assert(SRM_FLIGHT_BEEN >= SRM_TELLER + SRM_TELLER_COUNT && SRM_FLIGHT_DARK_SEEN >= SRM_FLIGHT_BEEN + SRM_FLIGHT_BEEN_COUNT,
                "the bytes of the flights overlap what the fortune tellers sold or each other");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_FLIGHT_DARK_SEEN + 1,
-               "the Four Sword parts overlap the bytes of the flights");
+_Static_assert(SRM_ONE_HIT_SECONDS >= SRM_FLIGHT_DARK_SEEN + 1,
+               "the wait of the one hit overlaps the bytes of the flights");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_ONE_HIT_SECONDS + 2,
+               "the Four Sword parts overlap the wait of the one hit");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

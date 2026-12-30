@@ -142,5 +142,7 @@
   "documents.no-profile": "Le istantanee di recupero richiedono un profilo attivo",
   "number.min": "Min. {value}",
   "number.max": "Max. {value}",
-  "number.range": "{title}, da {min} a {max}"
+  "number.range": "{title}, da {min} a {max}",
+  "settings.saveFailed": "Impostazioni non salvate: {error}.",
+  "settings.saveFailedUnknown": "Impostazioni non salvate: errore sconosciuto."
 }
