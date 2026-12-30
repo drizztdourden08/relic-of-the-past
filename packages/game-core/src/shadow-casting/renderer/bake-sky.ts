@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { fitFineLayer, fitLayer } from '../gl-passes';
-import { LIGHT_SCALE } from './renderer.constants';
+import { BEYOND_PX, LIGHT_SCALE } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { SceneSlot, SunLight } from './renderer.type';
 
@@ -16,7 +16,7 @@ const bakeSky = ({ gl, passes, quality }: Renderer, slot: SceneSlot, sun: SunLig
   passes.sun.run({
     target: raw, box,
     textures: { u_surface: textures.surface, u_plan: textures.plan },
-    vectors: { u_size: [width, height], u_sun: sun.flat }, floats: { u_softness: sun.softness, u_highest: scene.highest },
+    vectors: { u_size: [width, height], u_sun: sun.flat }, floats: { u_softness: sun.softness, u_highest: scene.highest, u_beyond: scene.land ? BEYOND_PX : 0 },
   });
   passes.soften.run({
     target, box,

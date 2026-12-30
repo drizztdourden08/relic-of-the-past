@@ -26,6 +26,7 @@ interface GroundLevel {
 interface ScreenShadowData {
   screenId: number;
   isFinished: boolean;
+  ground?: number[];
   levels: GroundLevel[];
   placed: PlacedObject[];
   ignored: string[];

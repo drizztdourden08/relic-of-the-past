@@ -2,9 +2,11 @@
 import { TILE_PX } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
 import { groundEntries } from './ground-entries';
-import { LOWEST_CLIFF } from './height-scene.constants';
+import { ABYSS_ENTRIES, ABYSS_PX, BROW_ENTRIES, BROW_PX, LOWEST_CLIFF, SHORE_ENTRIES } from './height-scene.constants';
 import type { CliffFaces, CliffSides, LevelCell } from './height-scene.type';
+import { spreadBrow } from './spread-brow';
 import { spreadGround } from './spread-ground';
+import { spreadWall } from './spread-wall';
 import { stairCells } from './stair-cells';
 
 const cliffGround = (area: AreaPixels, tiles: readonly LevelCell[], sides: CliffSides, always: ReadonlySet<number>): CliffFaces => {
@@ -34,7 +36,13 @@ const cliffGround = (area: AreaPixels, tiles: readonly LevelCell[], sides: Cliff
     else layPlain(cell, tile);
     if (isPost(cell)) eachRow(cell, (from, to) => isGround.fill(0, from, to));
   }
+  spreadWall({ levels, lows, highs }, { width, entries, isGround, cliffs });
   spreadGround(levels, width, cliffs, isGround);
+  const spread = (known: ReadonlySet<number>, wanted: Float32Array, isOwn = false): void =>
+    spreadBrow(levels, { width, cliffs, isBrow: entries.map((entry) => (known.has(entry) ? 1 : 0)), wanted, isOwn, reach: isOwn ? ABYSS_PX : BROW_PX });
+  spread(BROW_ENTRIES, highs);
+  spread(SHORE_ENTRIES, lows);
+  spread(ABYSS_ENTRIES, lows, true);
   return { levels, lows, highs, pixels: Int32Array.from(cliffs.filter((at) => Number.isNaN(levels[at] ?? 0))) };
 };
 
