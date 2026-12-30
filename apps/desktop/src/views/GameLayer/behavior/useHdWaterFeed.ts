@@ -20,7 +20,7 @@ const useHdWaterFeed = ({ status, isWanted, canvasKey }: WaterFeedParams): void 
       if (armed === record) return;
       armed = record;
       armLightScene('water', record);
-      if (record === 'off') live.rest();
+      if (record === 'off' && !effectsRest()) live.rest();
     };
     const follow = (time: number): void => {
       frame = requestAnimationFrame(follow);
