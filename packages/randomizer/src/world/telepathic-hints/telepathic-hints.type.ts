@@ -49,7 +49,6 @@ interface HintDraw {
 
 interface AwkwardSources {
   minigames: readonly LocationKey[];
-  /** The places that keep their own item: nothing worth telling lies there. */
   settled: Pick<ReadonlyMap<LocationKey, unknown>, 'has'>;
 }
 

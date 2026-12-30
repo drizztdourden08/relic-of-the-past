@@ -7,9 +7,8 @@ import type { ScopeFlags } from './scope-lock.type';
 const isLockedVanilla = (location: LocationKey, flags: ScopeFlags): boolean =>
   (!flags.shufflePrizes && PRIZE_LOCATIONS.has(location))
   || (!flags.keyDropShuffle && KEY_DROP_LOCATIONS.has(location))
-  || flags.keptLocations?.has(location) === true
   || isScopeLocked(location, flags)
-  || flags.capacityLockedLocations?.has(location) === true
+  || [flags.keptLocations, flags.capacityLockedLocations].some((locked) => locked?.has(location) === true)
   || flags.pondLockedItems?.has(location) === true;
 
 export { isLockedVanilla };

@@ -4,7 +4,6 @@ import { optionText } from '../../options/option-text';
 import { stuckPlacesOf } from './stuck-places-of';
 import type { GenerateRequest } from '../fill.type';
 
-/** The dungeons whose prize cannot be reached: the ones the player settled, or all of them when none of those is among them. */
 const stuckDungeonsOf = (request: GenerateRequest): string => {
   const stuck = new Set(stuckPlacesOf(request));
   if (stuck.size === 0) return '';

@@ -9,7 +9,6 @@ import { PRIZE_DRAWS } from './stuck-choices.constants';
 import type { LocationKey } from '../../location-key';
 import type { GenerateRequest } from '../fill.type';
 
-/** The places that stay out of reach with everything else in hand, when no order of the prizes left to the seed avoids it. */
 const stuckPlacesOf = ({ seed, snapshot, deliverable = {} }: GenerateRequest): readonly LocationKey[] => {
   const plan = prizePlanOf(snapshot.values);
   if (plan.fixed.size === 0) return [];

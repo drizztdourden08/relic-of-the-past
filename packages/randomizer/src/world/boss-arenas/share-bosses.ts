@@ -2,13 +2,8 @@
 import { itemAt } from '../../checked-access';
 import type { Rng } from '../../rng';
 import { fitsArena } from './fits-arena';
-import type { ArenaId, BossArena, BossId } from './boss-arenas.type';
-
-interface BossShare {
-  arenas: readonly BossArena[];
-  joins: readonly BossId[];
-  once: boolean;
-}
+import type { ArenaId, BossId } from './boss-arenas.type';
+import type { BossShare } from './share-bosses.type';
 
 const bagOf = (rng: Rng, { arenas, joins, once }: BossShare): BossId[] => {
   if (!once) return [];
@@ -23,7 +18,7 @@ const shareBosses = (rng: Rng, share: BossShare): ReadonlyMap<ArenaId, BossId> =
   const choosiest = arenas
     .map((arena) => ({ arena, fits: joins.filter((boss) => fitsArena(arena, boss)) }))
     .filter(({ fits }) => fits.length > 0)
-    .toSorted((a, b) => a.fits.length - b.fits.length);
+    .sort((a, b) => a.fits.length - b.fits.length);
   return new Map(choosiest.map(({ arena, fits }) => {
     const at = bag.findIndex((boss) => fits.includes(boss));
     const [drawn = itemAt(fits, rng.int(fits.length))] = at < 0 ? [] : bag.splice(at, 1);
