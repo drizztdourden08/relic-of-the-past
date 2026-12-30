@@ -2,8 +2,9 @@
 import type { LightScene } from '../height-scene';
 import type { StandingCast } from '../renderer';
 import type { CoreCast } from './core-frame.type';
-import { STOREY_PX, STRETCH_PX } from './core-frame.constants';
+import { ROUND_SPRITES, STOREY_PX, STRETCH_PX, WORLD_CAST } from './core-frame.constants';
 import { howUpright } from './how-upright';
+import { liftOf } from './lift-of';
 
 const groundUnder = ({ width, height, surface }: LightScene, x: number, y: number): number => {
   const col = Math.min(width - 1, Math.max(0, Math.round(x))), row = Math.min(height - 1, Math.max(0, Math.round(y)));
@@ -29,10 +30,10 @@ const standingCasts = (casts: readonly CoreCast[], view: { left: number; top: nu
     if (right < left) return [];
     const hasOval = ovalRight > ovalLeft, from = hasOval ? ovalLeft : left, to = hasOval ? ovalRight : right;
     const isUnder = view.isRoom === true && cast.isUnder, middle = (from + to + 1) / 2, x = view.left + middle, foot = view.top + (ground >= 0 ? ground : bottom + 1 + height);
-    const covering = groundUnder(scene, x, foot);
+    const covering = groundUnder(scene, x, foot), isInWater = isWaterAt(scene, x, foot - 2);
     return [{
       number: at + 1, x, foot, isUnder, ground: isUnder ? storeyUnder(covering) : covering, halfWidth: Math.max(middle - left, right + 1 - middle), girth: (to - from + 1) / 2, lowest: view.top + lowestOf(cast), height, top: view.top + top,
-      upright: howUpright(cast, isWaterAt(scene, x, foot - 2)),
+      upright: howUpright(cast, isInWater), base: view.top + bottom + 1, lift: liftOf(cast, isInWater), isRound: cast.kind === WORLD_CAST && ROUND_SPRITES.has(cast.id),
     }];
   });
 

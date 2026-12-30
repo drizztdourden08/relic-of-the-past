@@ -123,6 +123,7 @@ interface SceneDraft {
   planLeaves: Uint8Array;
   tint: Uint8Array | null;
   glow: Uint8Array;
+  feet: Uint8Array;
   sky: Uint8Array;
   water: Uint8Array;
 }

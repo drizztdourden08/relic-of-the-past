@@ -1007,7 +1007,7 @@
           "rise": 2,
           "flatTop": 0,
           "lift": 4,
-          "gap": 4
+          "gap": 0
         },
         {
           "id": "part-2",
@@ -5096,8 +5096,8 @@
           "front": 0,
           "rise": 5,
           "flatTop": 0,
-          "lift": 7,
-          "gap": 7
+          "lift": 5,
+          "gap": 0
         },
         {
           "id": "part-2",
@@ -15445,8 +15445,8 @@
           "front": 0,
           "rise": 2,
           "flatTop": 0,
-          "lift": 4,
-          "gap": 4
+          "lift": 3,
+          "gap": 0
         },
         {
           "id": "part-2",

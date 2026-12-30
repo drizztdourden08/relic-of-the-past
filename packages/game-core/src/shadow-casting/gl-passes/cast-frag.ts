@@ -24,11 +24,28 @@ uniform float u_share;
 uniform float u_isLamp;
 uniform float u_isWhole;
 uniform float u_isUnder;
+uniform float u_base;
+uniform float u_lift;
 uniform vec3 u_lamp;
-const float FOOT_DEPTH = 1.5;
+uniform float u_depth;
+const float FEET_BELOW[3] = float[3](1.0, 0.55, 0.2);
+const float FEET_ACROSS[3] = float[3](1.0, 0.6, 0.25);
 ${STANDS_AT}
 ${LAND_PAST}
 ${BODY_SHADOW}
+float feetAt(vec2 at) {
+  float down = at.y + u_view.y - u_base;
+  if (u_lift > 3.0 || down < -4.0 || down > 3.5) return 0.0;
+  float best = 0.0;
+  for (int below = 1; below <= 3; below += 1) {
+    for (int aside = -2; aside <= 2; aside += 1) {
+      float share = FEET_BELOW[below - 1] * FEET_ACROSS[abs(aside)];
+      best = max(best, share * covered(at + vec2(float(aside), -float(below))));
+    }
+  }
+  return best * (1.0 - smoothstep(0.5, 3.0, u_lift));
+}
+
 vec3 bodyColor() {
   vec3 sum = vec3(0.0);
   float count = 0.001;
@@ -57,7 +74,7 @@ void main() {
     return;
   }
   float touch = 0.8 * bodyTouch(at.xy, step);
-  o_shade = u_isWhole > 0.5 ? vec4(max(shade, touch * 0.7) * u_share) : vec4(shade * u_share, touch * u_share, 0.0, 1.0);
+  o_shade = u_isWhole > 0.5 ? vec4(max(shade, touch * 0.7) * u_share) : vec4(shade * u_share, touch * u_share, 0.0, feetAt(v_at));
 }
 `;
 

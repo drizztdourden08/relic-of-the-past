@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { FEET } from './feet';
 import { RECEIVE } from './receive';
 
 const ROOM_FRAG = `#version 300 es
@@ -42,6 +43,7 @@ const float KNEE = 1.35;
 const float BEND = 1.1;
 const float SPILL = 0.05;
 const float GLANCE = 0.035;
+const float UNDER_FEET = 0.45;
 const float SKY_CAST = 0.42;
 const float FEET_CAST = 0.62;
 const float MOON_ON_WHITE = 0.45;
@@ -55,6 +57,7 @@ vec3 artAt(sampler2D source, vec2 frame) {
 }
 
 ${RECEIVE}
+${FEET}
 vec3 lampsAt(vec2 area, vec3 more) {
   float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
   return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more) * u_lampShare;
@@ -122,7 +125,8 @@ void main() {
   }
   if (isBeyond && u_isDark < 0.5) color = art * (1.0 - u_hidesBeyond);
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
-  float fire = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g * u_fire;
+  float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire;
+  if (!isSprite && !isBeyond) color *= 1.0 - UNDER_FEET * feetOf(marked, texture(u_casts, v_at / u_frame).a);
   if (fire > 0.0) color = max(color, vec3(1.0, 0.62, 0.24) * fire * 1.5 * (0.9 + 0.07 * sin(u_time * 9.0 + area.x) + 0.05 * sin(u_time * 23.0)) + vec3(0.0, 0.25, 0.1) * fire * fire);
   if (u_hasGlass > 0.5 && !isBeyond) {
     vec3 halo = (textureLod(u_glass, area / u_size, 1.6).rgb * 0.6 + textureLod(u_glass, area / u_size, 2.8).rgb * 0.5) * u_pane;
