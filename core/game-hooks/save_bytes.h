@@ -146,7 +146,8 @@
 
 // ─── 0xF476-0xF481: map_memory.c, things a room has shown ───
 // One bit per entry of kMapSeen: a chest that appeared, a cracked floor that was opened, a dark room
-// that was lit. The same gate. Zero on a vanilla file.
+// that was lit, a place outside that lay under a bush, a rock, a grave or a tree. The same gate. Zero on
+// a vanilla file.
 #define SRM_MAP_SEEN 0xF476
 #define SRM_MAP_SEEN_COUNT 12
 

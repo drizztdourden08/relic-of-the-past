@@ -7825,6 +7825,13 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:news.work-ahead': Record<never, never>;
     'path:price': { price: string | number };
     'path:news.hidden': Record<never, never>;
+    'path:news.hidden.bomb': Record<never, never>;
+    'path:news.hidden.break': Record<never, never>;
+    'path:news.hidden.run': Record<never, never>;
+    'path:news.hidden.lift': Record<never, never>;
+    'path:news.hidden.push': Record<never, never>;
+    'path:news.hidden.hammer': Record<never, never>;
+    'path:news.hidden.burn': Record<never, never>;
     'path:news.unknown': Record<never, never>;
     'play-lobby:title': Record<never, never>;
     'play-lobby:way.open': Record<never, never>;
