@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useRef } from 'react';
-import { armLightScene } from '@rotp/game-core';
+import { armLightScene, lightSwitches } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { lightPartsNow } from '@app/game/picture-parts';
 import { effectsRest } from '@app/game/picture-swap';
 import { loadLightProject } from '@app/light-project';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
@@ -23,7 +24,7 @@ const mayDraw = (pace: LitPace, time: number): boolean => {
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
   const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, roomWaterRef } = params;
   const litRef = useRef<LitPicture | null>(null);
-  const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals'>('off');
+  const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals' | 'recordAllKeepingOvals'>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
@@ -58,11 +59,13 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         fxCanvas.hidden = true;
         return;
       }
+      Object.assign(lightSwitches, lightPartsNow());
       if (armedRef.current === 'off') arm('recordAll');
       const where = drawLitPicture({ lit, project, picture, roomWater: roomWaterRef.current, step: pace.step, time });
       tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
-      arm(where === 'none' ? 'recordAll' : 'recordAllWithoutOvals');
+      const drawn = lightSwitches.figureShadows ? 'recordAllWithoutOvals' : 'recordAllKeepingOvals';
+      arm(where === 'none' ? 'recordAll' : drawn);
       if (where !== 'none') keepPace(pace, time);
     },
   });

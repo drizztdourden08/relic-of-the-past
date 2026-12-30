@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
-import { ALL_WATER, armLightScene, createLiveWater, waterFeed } from '@rotp/game-core';
+import { armLightScene, createLiveWater, waterFeed } from '@rotp/game-core';
+import { waterPartsNow } from '@app/game/picture-parts';
 import { effectsRest } from '@app/game/picture-swap';
 import { loadLightProject } from '@app/light-project';
 import { LESS_MOTION_QUERY, STILL_TIME } from './useHdWater.constants';
@@ -23,7 +24,7 @@ const useHdWaterFeed = ({ status, isWanted, canvasKey }: WaterFeedParams): void 
     };
     const follow = (time: number): void => {
       frame = requestAnimationFrame(follow);
-      const parts = ALL_WATER;
+      const parts = waterPartsNow();
       arm(wantsHdWater() && !effectsRest() ? waterRecord(parts, waterFeed.scene) : 'off');
       waterFeed.scene = armed === 'off' ? null : waterSceneNow(live, parts, stillness.matches ? STILL_TIME : time);
     };

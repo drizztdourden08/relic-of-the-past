@@ -116,6 +116,10 @@ Works out the technical side of a music pack from the pack itself. Each pack sha
 
 `resolveMsuPlayback` reads `isDeluxe` off the pack's own track numbers when it has them: a layered pack reports as `msul` but can still hold the extended slots, and dropping the remap would silence them.
 
+## packages/features/src/picture-parts/
+
+The single switches of the picture improvements. A part that came after a profile was saved is missing in it and counts as on. The preset Original turns only the groups off and keeps the parts, so turning a group on again brings the player's own choice back; the other two presets set all parts on. Three things have no part because a setting of theirs already has an off value: rain showers, the time of day and the soft edge of the map. The kinds of story weather (rain, fog, treetops) hand the game's own overlay back when off.
+
 ## packages/features/src/resolve-features/resolve-features.ts
 
 `resolveFeatures` prunes a requested set to a consistent one: a feature stays on only while every id in its `requires` is on. It runs to a fixpoint, since turning one off can invalidate a dependent. Ids with no registry entry pass through untouched, so a newer id never breaks an older registry. `autoDisabled` records what was pruned and which requirements were missing, so the UI can explain the change.

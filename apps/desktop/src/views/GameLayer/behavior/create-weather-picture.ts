@@ -12,7 +12,7 @@ const createWeatherPicture = (canvas: HTMLCanvasElement): WeatherPicture | null 
     sound,
     dispose: () => {
       sound.stop();
-      armHdWeather([]);
+      armHdWeather(null);
       weatherNow.reset();
       armLightScene(WEATHER_USER, 'off');
       renderer.dispose();

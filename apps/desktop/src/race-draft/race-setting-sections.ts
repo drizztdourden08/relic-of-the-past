@@ -8,11 +8,12 @@ import gameplay from '@app/screens/game/gameplay/gameplay.settings';
 import hud from '@app/screens/game/gameplay/hud.settings';
 import camera from '@app/screens/game/video/camera.settings';
 import graphics from '@app/screens/game/video/graphics.settings';
+import improvements from '@app/screens/game/video/improvements.settings';
 import picture from '@app/screens/game/video/picture.settings';
 import { withOwnRows } from '@app/settings-controls/own-row-sections';
 import { DRAWN_ELSEWHERE } from './race-setting-sections.constants';
 
-const allSections = (): SectionDef[] => [picture, camera, graphics, gameplay, hud, audio, bugFixes].flatMap((page) => (typeof page === 'function' ? page() : page));
+const allSections = (): SectionDef[] => [picture, improvements, camera, graphics, gameplay, hud, audio, bugFixes].flatMap((page) => (typeof page === 'function' ? page() : page));
 
 const itemsOf = (items: readonly SettingItemDef[] | undefined, group: RaceGroup): SettingItemDef[] =>
   (items ?? []).filter(({ key }) => key !== DRAWN_ELSEWHERE && raceGroupOf(key) === group);

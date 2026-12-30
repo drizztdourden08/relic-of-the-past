@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
-import { DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS, PATH_DEFAULTS } from '@rotp/features';
+import { ALL_PICTURE_PARTS, DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS, PATH_DEFAULTS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
@@ -109,6 +109,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightHour: 12,
   lightDayMinutes: 24,
   hdWater: false,
+  pictureParts: ALL_PICTURE_PARTS,
   pictureSwipeSeconds: 1.6,
   hideSpaceBeyondWalls: true,
   clearOldRoomEnemies: false,
