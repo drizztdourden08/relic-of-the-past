@@ -226,6 +226,7 @@
   "controls.function.fullscreen": "Vollbild",
   "controls.function.turbo": "Turbo",
   "controls.function.takeSplit": "Zwischenzeit nehmen",
+  "controls.function.originalPicture": "Originalbild",
   "controls.function.profileNext": "Nächstes Eingabeprofil",
   "controls.function.profilePrev": "Vorheriges Eingabeprofil",
   "controls.function.toggleDebugCapture": "Debug-Aufnahme umschalten",

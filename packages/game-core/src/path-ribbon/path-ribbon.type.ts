@@ -41,6 +41,11 @@ interface RibbonLayers {
   height: number;
 }
 
+interface RibbonBlownUp {
+  grain: number;
+  trail: -1 | 1;
+}
+
 interface RibbonFrame {
   view: { left: number; top: number; width: number; height: number };
   black: { left: number; top: number; right: number; bottom: number };
@@ -51,6 +56,7 @@ interface RibbonFrame {
   strength: number;
   light: number;
   moves: boolean;
+  blownUp?: RibbonBlownUp;
 }
 
 interface RibbonRenderer {

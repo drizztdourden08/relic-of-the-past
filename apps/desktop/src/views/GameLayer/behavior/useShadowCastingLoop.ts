@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { armLightScene } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { effectsRest } from '@app/game/picture-swap';
 import { loadLightProject } from '@app/light-project';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { createLitPicture } from './create-lit-picture';
@@ -42,6 +43,11 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         if (armedRef.current !== state) armLightScene('picture', state);
         armedRef.current = state;
       };
+      if (effectsRest()) {
+        arm('off');
+        fxCanvas.hidden = true;
+        return;
+      }
       const { project } = useLightStudioStore.getState();
       const picture = fxCanvasRef.current;
       const pace = paceRef.current;

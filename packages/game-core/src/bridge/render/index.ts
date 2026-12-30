@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind barrel */
 export { wasmGetViewportInfo } from './wasm-get-viewport-info';
+export { wasmFreeOriginalFrame } from './wasm-free-original-frame';
+export { wasmOriginalFrame } from './wasm-original-frame';
 export { wasmRebuildPicture } from './wasm-rebuild-picture';
 export { wasmRenderCleanFrame } from './wasm-render-clean-frame';
 export { wasmRenderPieceFrame } from './wasm-render-piece-frame';

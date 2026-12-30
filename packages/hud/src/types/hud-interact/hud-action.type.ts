@@ -37,6 +37,7 @@ type HudAction =
   | { do: 'fly' }
   | { do: 'save'; close?: boolean }
   | { do: 'save-quit' }
+  | { do: 'swap-picture'; close?: boolean }
   | { do: 'options'; to?: string }
   | { do: 'close' };
 

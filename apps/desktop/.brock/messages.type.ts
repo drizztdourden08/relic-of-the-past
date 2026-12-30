@@ -3761,6 +3761,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:controls.function.fullscreen': Record<never, never>;
     'features:controls.function.turbo': Record<never, never>;
     'features:controls.function.takeSplit': Record<never, never>;
+    'features:controls.function.originalPicture': Record<never, never>;
     'features:controls.function.profileNext': Record<never, never>;
     'features:controls.function.profilePrev': Record<never, never>;
     'features:controls.function.toggleDebugCapture': Record<never, never>;
@@ -6161,6 +6162,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.action.save': Record<never, never>;
     'hud:schema.action.save-close': Record<never, never>;
     'hud:schema.action.save-quit': Record<never, never>;
+    'hud:schema.action.swap-picture': Record<never, never>;
+    'hud:schema.action.swap-picture.note': Record<never, never>;
     'hud:schema.action.options': Record<never, never>;
     'hud:schema.action.close': Record<never, never>;
     'hud:variable.owned.note': Record<never, never>;
@@ -14086,6 +14089,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:screen.title': Record<never, never>;
     'views-game-layer:menu.save-states': Record<never, never>;
     'views-game-layer:menu.save-states-description': Record<never, never>;
+    'views-game-layer:menu.original-picture': Record<never, never>;
+    'views-game-layer:menu.original-picture-description': Record<never, never>;
+    'views-game-layer:swipe.original': Record<never, never>;
+    'views-game-layer:swipe.improved': Record<never, never>;
+    'views-game-layer:swipe.nothing-on': Record<never, never>;
     'views-game-layer:title-bar.frame-rate': Record<never, never>;
     'views-game-layer:title-bar.refresh-rate-hint': Record<never, never>;
     'views-game-layer:title-bar.refresh-rate-status': Record<never, never>;

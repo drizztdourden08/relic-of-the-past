@@ -1,0 +1,54 @@
+/* @layer core-wasm-build @kind native */
+// The current picture as the game itself draws it, while the host draws light, water and weather over the
+// other one. Those effects have the core leave things out of the drawn picture (light_scene.h, hd_weather.h):
+// the oval shadows, the painted shade, the rain, the mist and the forest cover. For this one draw they are
+// back, and the record the host reads stays the one of the drawn picture. Nothing runs until the host asks.
+
+#include <stdint.h>
+#include <stdlib.h>
+#include <emscripten.h>
+
+#include "snes/ppu.h"
+
+#include "src/types.h"
+#include "src/zelda_rtl.h"
+#include "hd_weather.h"
+#include "light_scene.h"
+
+#include "emscripten_internal.h"
+
+enum { kBytesPerPixel = 4 };
+
+static uint8 *g_original_frame_buf = NULL;
+static size_t g_original_frame_size = 0;
+
+static bool EnsureOriginalFrameBuffer(size_t size) {
+  if (size == g_original_frame_size) return true;
+  free(g_original_frame_buf);
+  g_original_frame_buf = (uint8 *)calloc(size, 1);
+  g_original_frame_size = g_original_frame_buf ? size : 0;
+  return g_original_frame_buf != NULL;
+}
+
+// Buffer pointer in the layout of the drawn picture with tight rows. The effects are as before when this returns.
+EMSCRIPTEN_KEEPALIVE
+int WasmRenderOriginalFrame(void) {
+  int render_scale = PpuGetCurrentRenderScale(g_zenv.ppu, g_ppu_render_flags);
+  size_t pitch = (size_t)(g_snes_width * render_scale) * kBytesPerPixel;
+  if (!EnsureOriginalFrameBuffer(pitch * (size_t)(g_snes_height * render_scale))) return 0;
+
+  uint8 light = g_light_scene_flags, weather = HdWeather_Swap(0);
+  g_light_scene_flags = 0;
+  ZeldaDrawPpuFrame(g_original_frame_buf, pitch, g_ppu_render_flags);
+  g_light_scene_flags = light;
+  HdWeather_Swap(weather);
+  return (int)(uintptr_t)g_original_frame_buf;
+}
+
+// Gives the picture's memory back, once the host shows no original beside the improved one.
+EMSCRIPTEN_KEEPALIVE
+void WasmFreeOriginalFrame(void) {
+  free(g_original_frame_buf);
+  g_original_frame_buf = NULL;
+  g_original_frame_size = 0;
+}

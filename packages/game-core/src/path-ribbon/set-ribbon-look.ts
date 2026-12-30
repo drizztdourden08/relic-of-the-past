@@ -20,6 +20,8 @@ const setRibbonLook = (gl: WebGLRenderingContext, at: RibbonUniforms, look: Ribb
   gl.uniform1f(at.strength, frame.strength * LOOK_STRENGTH[look]);
   gl.uniform1f(at.light, frame.light);
   gl.uniform1f(at.move, frame.moves ? 1 : 0);
+  gl.uniform1f(at.grain, frame.blownUp?.grain ?? 1);
+  gl.uniform1f(at.trail, frame.blownUp?.trail ?? 0);
 };
 
 export { setRibbonLook };

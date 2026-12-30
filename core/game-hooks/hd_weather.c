@@ -114,6 +114,12 @@ void GameHook_HdWeatherEnd(Ppu *ppu) {
   ppu->screenEnabled[1] = s_kept_screens;
 }
 
+uint8 HdWeather_Swap(uint8 kinds) {
+  uint8 before = s_armed;
+  s_armed = kinds;
+  return before;
+}
+
 // |kinds| is a set of kHdWeather_*; 0 gives every layer back to the game.
 EMSCRIPTEN_KEEPALIVE
 void WasmHdWeatherArm(int kinds) {

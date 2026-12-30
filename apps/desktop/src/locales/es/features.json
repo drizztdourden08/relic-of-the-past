@@ -226,6 +226,7 @@
   "controls.function.fullscreen": "Pantalla completa",
   "controls.function.turbo": "Turbo",
   "controls.function.takeSplit": "Marcar parcial",
+  "controls.function.originalPicture": "Imagen original",
   "controls.function.profileNext": "Perfil de entrada siguiente",
   "controls.function.profilePrev": "Perfil de entrada anterior",
   "controls.function.toggleDebugCapture": "Alternar captura de depuración",

@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind data */
 import { RIBBON_MASKS_FRAG } from './ribbon-masks-frag';
+import { RIBBON_TRAIL_FRAG } from './ribbon-trail-frag';
 
 const RIBBON_SOFT_FRAG = `${RIBBON_MASKS_FRAG}
 uniform vec3 u_deep; uniform vec3 u_pale;
 uniform float u_time, u_from, u_ahead, u_total, u_grow, u_fade, u_strength, u_light, u_move;
 float hash(float n) { return fract(sin(n * 91.3458) * 47453.5453); }
 float soft(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash(i), hash(i + 1.0), f); }
+${RIBBON_TRAIL_FRAG}
 float bell(float d, float w) { d /= w; return exp(-d * d); }
 // the ribbon: a veil, three thin strands that cross, and light that runs towards the goal
 float ribbon(float s, float t, float T) {
@@ -47,7 +49,7 @@ void main() {
   } else {
     s = v_uv.x;
     float close = smoothstep(u_total, u_total - 26.0, s);
-    light = ribbon(s, v_uv.y / mix(0.35, 1.0, close), T) + sparks(s, v_uv.y, v_side.xy, T) * u_move;
+    light = ribbon(s, v_uv.y / mix(0.35, 1.0, close), T) + sparks(s, v_uv.y, v_side.xy, T) * u_move + trail(s, v_uv.y, T);
     light *= 1.0 - smoothstep(11.0, 14.0, abs(v_uv.y));
   }
   float gone = u_from + (v_side.x > 1.5 ? -14.0 : 9.0) - s;                                     // behind him it breaks up into dust

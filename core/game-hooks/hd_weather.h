@@ -24,6 +24,10 @@ enum { kHdWeather_OtherItem = 16 };
 // Whether the last drawing of the pedestal showed another item than the blade (world_item_draws.c).
 bool GameHook_PedestalShowsItem(void);
 
+// Sets what the host draws itself for the next draw and returns what it was. Unlike the arming it keeps the
+// record of the last picture (emscripten_original_frame.c).
+uint8 HdWeather_Swap(uint8 kinds);
+
 // Around the lines of a frame (ZeldaDrawPpuFrame).
 void GameHook_HdWeatherBegin(struct Ppu *ppu);
 void GameHook_HdWeatherEnd(struct Ppu *ppu);

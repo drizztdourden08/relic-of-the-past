@@ -133,6 +133,10 @@ const ACTION_TABLE: HudActionTable = {
       },
     },
   },
+  'swap-picture': {
+    label: { key: 'hud:schema.action.swap-picture' }, note: { key: 'hud:schema.action.swap-picture.note' },
+    fields: { close: { type: 'flag', group: 'buttons', label: { key: 'hud:schema.action.save-close' } } },
+  },
   close: { label: { key: 'hud:schema.action.close' }, fields: {} },
 };
 

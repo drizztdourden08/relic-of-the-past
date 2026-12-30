@@ -67,6 +67,7 @@ const HANDLERS: Handlers = {
   fly: (_action, { moment: { state } }) => ({ state, effect: { do: 'fly' } }),
   save: plain,
   'save-quit': plain,
+  'swap-picture': plain,
   options: ({ to }, { moment }) => ({ state: moment.state, effect: { do: 'options', to } }),
   close: (_action, { moment }) => leave(moment.state),
 };

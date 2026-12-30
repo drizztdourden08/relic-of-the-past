@@ -252,6 +252,8 @@
   "schema.action.save": "Save",
   "schema.action.save-close": "and go on playing",
   "schema.action.save-quit": "Save and quit",
+  "schema.action.swap-picture": "Show the original picture",
+  "schema.action.swap-picture.note": "Swipes between the improved picture and the original one. Pressing again goes back.",
   "schema.action.options": "Open the settings",
   "schema.action.close": "Close the menu",
   "variable.owned.note": "1 when you own this entry.",

@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind data */
 import { RIBBON_MASKS_FRAG } from './ribbon-masks-frag';
+import { RIBBON_TRAIL_FRAG } from './ribbon-trail-frag';
 
 const RIBBON_PIXEL_FRAG = `${RIBBON_MASKS_FRAG}
 uniform vec3 u_deep; uniform vec3 u_pale;
 uniform float u_time, u_from, u_ahead, u_total, u_grow, u_fade, u_strength, u_light, u_move;
 float hash(float n) { return fract(sin(n * 91.3458) * 47453.5453); }
 float soft(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash(i), hash(i + 1.0), f); }
+${RIBBON_TRAIL_FRAG}
 float dither(vec2 p) { vec2 q = mod(p, 4.0); float b = mod(q.x + 2.0 * mod(q.x + q.y, 2.0), 4.0) + 4.0 * mod(floor(q.y / 2.0) + 2.0 * mod(floor(q.x / 2.0) + floor(q.y / 2.0), 2.0), 4.0); return (b + 0.5) / 16.0; }
 float edge = 0.0;
 float ribbon(float s, float t, float T) {
@@ -31,7 +33,7 @@ void main() {
   if (underHud(v_at) > 0.5) discard;
   float T = floor(u_time * 12.0) / 12.0 * u_move, light, s = v_side.z;
   if (v_side.x > 1.5) light = whirl(v_uv, T + 3.0, v_side.y);
-  else { s = v_uv.x; light = ribbon(s, v_uv.y / mix(0.4, 1.0, smoothstep(u_total, u_total - 22.0, s)), T); light = max(light, sparks(s, v_uv.y, v_side.xy, T) * u_move); }
+  else { s = v_uv.x; light = ribbon(s, v_uv.y / mix(0.4, 1.0, smoothstep(u_total, u_total - 22.0, s)), T); light = max(light, sparks(s, v_uv.y, v_side.xy, T) * u_move); light = max(light, trail(s, v_uv.y, u_time * u_move)); }
   float keep = 1.0;
   float gone = u_from + (v_side.x > 1.5 ? -14.0 : 9.0) - s;
   keep *= gone < 0.0 ? smoothstep(0.0, 14.0, -gone) : 0.0;
@@ -40,8 +42,8 @@ void main() {
   float over = covered(v_at);
   keep *= mix(1.0, 0.22, over);
   light *= keep;
-  float level = floor(light * 3.6 + (dither(floor(v_at)) - 0.5) * 0.85 + 0.42);
-  if (level < 2.0 && edge > 0.5 && dither(floor(v_at)) < keep * 1.2) {
+  float level = floor(light * 3.6 + (dither(floor(v_at * u_grain)) - 0.5) * 0.85 + 0.42);
+  if (level < 2.0 && edge > 0.5 && dither(floor(v_at * u_grain)) < keep * 1.2) {
     float dark = 0.34 * u_strength * mix(1.0, u_light, 0.8);
     gl_FragColor = vec4(vec3(0.2, 0.11, 0.03) * dark, dark);
     return;

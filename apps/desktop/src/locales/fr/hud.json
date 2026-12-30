@@ -252,6 +252,8 @@
   "schema.action.save": "Sauvegarder",
   "schema.action.save-close": "et continuer à jouer",
   "schema.action.save-quit": "Sauvegarder et quitter",
+  "schema.action.swap-picture": "Montrer l'image originale",
+  "schema.action.swap-picture.note": "Passe de l'image améliorée à l'image originale. Un nouvel appui revient en arrière.",
   "schema.action.options": "Ouvrir les réglages",
   "schema.action.close": "Fermer le menu",
   "variable.owned.note": "1 quand vous possédez cette entrée.",

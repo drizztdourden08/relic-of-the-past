@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { armHdWeather, armLightScene, weatherNow } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { effectsRest } from '@app/game/picture-swap';
 import { useDayClockStore } from '@app/stores/day-clock-store';
 import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
@@ -43,8 +44,13 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
         armHdWeather(isOn ? DRAWN_LAYERS : []);
         armLightScene(WEATHER_USER, isOn ? 'record' : 'off');
         armedRef.current = isOn;
-        if (!isOn) weatherNow.reset();
+        if (!isOn && !effectsRest()) weatherNow.reset();
       };
+      if (effectsRest()) {
+        arm(false);
+        fxCanvas.hidden = true;
+        return;
+      }
       const pace = paceRef.current, step = PICTURE_STEPS[pace.step], picture = pictureBelow(waterCanvasRef.current, fxCanvasRef.current);
       if (!isAsked() || !step || !picture) {
         if (isAsked()) keepPace(pace, time);

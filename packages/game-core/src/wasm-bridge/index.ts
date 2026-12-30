@@ -27,7 +27,7 @@ export {
   wasmHostSetActiveItem, wasmHostSetGear,
 } from '../bridge/host-menu';
 export {
-  wasmGetViewportInfo, wasmRebuildPicture, wasmRenderCleanFrame, wasmRenderPieceFrame, wasmSetExtendedAspect, wasmStreamBareFrame, wasmStreamCleanFrame, wasmStreamFrame,
+  wasmFreeOriginalFrame, wasmGetViewportInfo, wasmOriginalFrame, wasmRebuildPicture, wasmRenderCleanFrame, wasmRenderPieceFrame, wasmSetExtendedAspect, wasmStreamBareFrame, wasmStreamCleanFrame, wasmStreamFrame,
 } from '../bridge/render';
 export { wasmGetGameUIState, wasmSetUIOverlayMode, wasmGetUIOverlayMode, wasmGetMenuState } from '../bridge/ui-state';
 export {

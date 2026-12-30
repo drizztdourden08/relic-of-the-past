@@ -1,0 +1,15 @@
+/* @layer renderer-app @kind data */
+import type { ComponentUsage } from '@drizztdourden08/tessera';
+
+const usage = {
+  job: 'The game as it was drawn originally, laid over the improved picture, with the ribbon that carries the border from left to right.',
+  useWhen: ['Once, inside the game layer, over the canvases of light, water and weather and under the HUD.'],
+  avoidWhen: [{ case: 'A way to a check over the picture.', use: 'PathRibbon' }],
+  rules: ['Pass the canvas the game draws on and the size of the picture in pixels.', 'swapPicture() starts and turns the swipe; this view only draws it.'],
+  a11y: ['The word is a status. When less motion is asked for, the picture changes at once.'],
+  tree: { path: ['something over the page', 'a dialog with its own layout'], rule: 'The original picture beside the improved one.' },
+  example: `import { PictureSwipe } from '@app/views/PictureSwipe';\n\nconst Shown = ({ gameCanvasRef }) => <PictureSwipe gameCanvasRef={gameCanvasRef} width={512} height={448} />;\n`,
+  propsHash: '0000000000000000',
+} satisfies ComponentUsage;
+
+export { usage };
