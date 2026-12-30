@@ -47,6 +47,7 @@ interface CheckCardProps {
   status: CheckStatus;
   item?: ItemId;
   foreignItem?: string;
+  picture?: string;
   now?: boolean;
   leftOpen?: boolean;
   tricks?: string;

@@ -1,12 +1,14 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Button, Text } from '@drizztdourden08/tessera/primitives';
+import { useCoverTouchControls } from '@app/hooks/useCoverTouchControls';
 import type { PictureLostOverlayProps } from './PictureLostOverlay.type';
 import './PictureLostOverlay.css';
 
 const PictureLostOverlay = (props: PictureLostOverlayProps) => {
   const { onReload } = props;
   const t = useT();
+  useCoverTouchControls();
 
   return (
     <Box className="picture-lost-overlay" role="alert">

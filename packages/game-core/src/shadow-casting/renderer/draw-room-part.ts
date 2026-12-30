@@ -17,7 +17,7 @@ const drawRoomPart = (renderer: Renderer, frame: LightFrame, part: ShownPlace, {
   const { ambient, flames, plain, base, corners, lamps: lampShare, fire, hidesBeyond, day } = look;
   const { gl, layers, passes, picture, mask } = renderer;
   const { time, strength, view: { width, height } } = frame;
-  bakeLamps(renderer, part.slot);
+  bakeLamps(renderer, part.slot, frame.clock.hour);
   bakeBeams(renderer, part.slot, day);
   bakeSky(renderer, part.slot, ROOM_SKY, 'light');
   drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });

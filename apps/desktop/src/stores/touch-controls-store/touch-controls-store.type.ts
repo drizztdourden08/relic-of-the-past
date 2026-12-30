@@ -2,11 +2,11 @@
 interface TouchControlsState {
   editing: boolean;
   menuOpen: boolean;
-  covered: boolean;
+  covers: number;
   dressed: readonly string[];
   setEditing: (editing: boolean) => void;
   setMenuOpen: (open: boolean) => void;
-  setCovered: (covered: boolean) => void;
+  addCover: () => () => void;
   setDressed: (dressed: readonly string[]) => void;
 }
 

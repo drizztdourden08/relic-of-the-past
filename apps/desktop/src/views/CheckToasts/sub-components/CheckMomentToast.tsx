@@ -13,6 +13,7 @@ const CheckMomentToast = ({ moment, run }: CheckMomentToastProps) => {
       <CheckCard
         check={check} status="completed" item={shownItemOf({ check, run, receipt: paid })}
         foreignItem={run.foreignItems?.get(check.id)}
+        picture={run.itemPictures?.get(check.id)}
       />
       {inGameLanguage(() => momentLines(moment)).map((line) => <Text key={line} className="check-toast__more">{line}</Text>)}
     </Box>

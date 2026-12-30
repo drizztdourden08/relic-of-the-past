@@ -1,6 +1,7 @@
 /* @layer renderer-views @kind view */
 import { useT } from '@drizztdourden08/brock-react';
 import { Wizard } from '@drizztdourden08/tessera/composites';
+import { FormFrame } from '@app/compounds/FormFrame';
 import { useWizardLayout } from '@app/hooks/useWizardLayout';
 import type { RomCreateWizardProps } from './RomCreateWizard.type';
 import { useRomWizard } from './behavior/useRomWizard';
@@ -13,9 +14,11 @@ const RomCreateWizard = (props: RomCreateWizardProps) => {
   const { wizard, progress } = useRomWizard(props);
 
   return (
-    <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:rom.title')} {...layout} onExit={onCancel}>
-      <StepBody wizard={wizard} extraction={extraction} progress={progress} onKindChange={onKindChange} />
-    </Wizard>
+    <FormFrame stepId={wizard.current.id}>
+      <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:rom.title')} {...layout} onExit={onCancel}>
+        <StepBody wizard={wizard} extraction={extraction} progress={progress} onKindChange={onKindChange} />
+      </Wizard>
+    </FormFrame>
   );
 };
 

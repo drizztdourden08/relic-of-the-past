@@ -2,6 +2,7 @@
 import { createLandEnd } from '../../land-end';
 import { openCanvas } from '../../shadow-casting/gl-passes';
 import { createTexture, destroyFBO } from '../../webgl/gl-helpers';
+import { disposeGrove } from '../grove';
 import { createGroundTexture } from '../rain-ground';
 import { createWoodsTextures } from '../woods';
 import { createWeatherPasses } from './create-weather-passes';
@@ -12,7 +13,8 @@ import { drawWeather } from './draw-weather';
 import { uploadWeather } from './upload-weather';
 import type { WeatherGl, WeatherRenderer } from './weather-renderer.type';
 
-const disposeOf = ({ gl, quad, passes, picture, mask, blank, ground, own, lit, whole, landEnd }: WeatherGl): void => {
+const disposeOf = ({ gl, quad, passes, grove, picture, mask, blank, ground, own, lit, whole, landEnd }: WeatherGl): void => {
+  disposeGrove(grove.passes);
   ground.dispose();
   own.dispose();
   for (const pass of Object.values(passes)) pass.dispose();
@@ -29,7 +31,7 @@ const createWeatherRenderer = (canvas: HTMLCanvasElement): WeatherRenderer | nul
   const passes = createWeatherPasses(gl, quad), landEnd = createLandEnd(gl, quad);
   if (!passes || !landEnd) return null;
   const drawing: WeatherGl = {
-    gl, quad, passes, picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), blank: createTexture(gl),
+    gl, quad, passes, grove: { isAsked: false, passes: null }, picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), blank: createTexture(gl),
     ground: createGroundTexture(gl), own: createWoodsTextures(gl), lit: null, landEnd, whole: null,
   };
   return {

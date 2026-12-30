@@ -20,3 +20,4 @@ export { SUN_FRAG } from './sun-frag';
 export { TINT_FRAG } from './tint-frag';
 export { TINT_VIEW_FRAG } from './tint-view-frag';
 export { uploadMask } from './upload-mask';
+export { WINDOWS_FRAG } from './windows-frag';

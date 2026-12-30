@@ -1,9 +1,9 @@
 /* @layer renderer-hud @kind component */
 import { useMemo } from 'react';
+import { useCoverTouchControls } from '@app/hooks/useCoverTouchControls';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { menuShowsSnapshot } from './behavior/menu-shows-snapshot';
 import { useBirdPage } from './behavior/useBirdPage';
-import { useCoversTouch } from './behavior/useCoversTouch';
 import { useGameSnapshot } from './behavior/useGameSnapshot';
 import { useMapWanted } from './behavior/useMapWanted';
 import { useMenuFade } from './behavior/useMenuFade';
@@ -26,7 +26,7 @@ const LayoutMenuView = (props: LayoutMenuViewProps) => {
   const wanted = useMemo(() => menuShowsSnapshot(menu), [menu]);
   const { url, taken } = useGameSnapshot({ wanted, drawn, session });
   usePlayerShown(!menu.hideLink || (wanted && !taken));
-  useCoversTouch(open);
+  useCoverTouchControls(open);
   useMapWanted(menu);
 
   if (!drawn) return null;

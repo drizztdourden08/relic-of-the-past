@@ -16,6 +16,9 @@ interface StandingCast {
   top: number;
   upright: number;
   isUnder: boolean;
+  base: number;
+  lift: number;
+  isRound: boolean;
 }
 
 interface FrameMask {
@@ -104,6 +107,7 @@ type Passes = {
   lit: GlPass | null;
   tint: GlPass;
   tintView: GlPass;
+  windows: GlPass;
 };
 
 type SceneTextures = {
@@ -114,6 +118,7 @@ type SceneTextures = {
   glass: WebGLTexture;
   added: WebGLTexture;
   tint: WebGLTexture;
+  windows: WebGLTexture;
 };
 
 type BakedLayers = {
@@ -147,7 +152,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { light: string; flash: string; lamps: boolean; beams: string };
+  baked: { light: string; flash: string; lamps: string; beams: string };
   shownFrom: number | null;
   goneFrom: number | null;
 }
@@ -203,6 +208,12 @@ interface PictureLight {
   flash: FrameFlash | null;
 }
 
+interface WindowPower {
+  core: number;
+  halo: number;
+  glint: number;
+}
+
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
@@ -212,5 +223,5 @@ interface Dust {
 
 export type {
   CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver, WindowPower,
 };

@@ -11,7 +11,7 @@ const DARK_WORLD_BIT = 0x40;
 const NO_AREA = -1;
 const TIME_ROUND_MS = 3_600_000;
 const NO_WEATHER: WeatherState = {
-  time: -1, area: NO_AREA, rain: 0, clouds: 0, mist: 0, canopy: 0, open: 0, isDarkWorld: false, link: [0, 0], hasLamp: false, trail: [], wind: STILL, storm: NEW_STORM, flash: NO_FLASH,
+  time: -1, area: NO_AREA, rain: 0, clouds: 0, mist: 0, canopy: 0, grove: 0, gather: 0, relic: 0, gleam: 0, night: 0, colors: 0, open: 0, isDarkWorld: false, link: [0, 0], hasLamp: false, trail: [], wind: STILL, storm: NEW_STORM, flash: NO_FLASH,
 };
 
 export { CLOUD_FADE_PER_MS, DARK_WORLD_BIT, FADE_PER_MS, FIRST_SPECIAL_AREA, LONGEST_STEP_MS, NO_AREA, NO_WEATHER, TIME_ROUND_MS };

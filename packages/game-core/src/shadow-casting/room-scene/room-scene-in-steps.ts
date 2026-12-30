@@ -9,6 +9,7 @@ import { flameLamps } from './flame-lamps';
 import { glassPixels } from './glass-pixels';
 import { markFires } from './mark-fires';
 import { markRoof } from './mark-roof';
+import { markStandingFeet } from './mark-standing-feet';
 import { outsideCells } from './outside-cells';
 import { outsidePixels } from './outside-pixels';
 import { roomColorAt } from './room-color-at';
@@ -33,6 +34,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   draft.leaves.set(roomOpenness(levels.isWall));
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => glassPixels(light, colorAt);
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
+  markStandingFeet(draft.feet, levels, () => false);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
   return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, surround) }, base };
