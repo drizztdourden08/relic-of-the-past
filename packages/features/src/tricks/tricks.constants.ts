@@ -40,7 +40,6 @@ const TRICKS: readonly Trick[] = [
   { id: 'super-jump', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
   { id: 'screenwrap', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
   { id: 'hera-boot-clip', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
-  { id: 'eastern-clip', group: 'clips', needs: ['boots'], removedBy: ['dashBufferingSlopeFlagFix'], requires: null },
   { id: 'item-dash', group: 'items', needs: ['boots', 'any-item'], removedBy: [], requires: 'jaDashItems' },
   { id: 'item-door', group: 'items', needs: ['any-item'], removedBy: [], requires: 'oppositeDirections' },
   { id: 'fake-powder', group: 'items', needs: ['somaria', 'mushroom'], removedBy: ['somariaNoMagicPowderFix'], requires: null },

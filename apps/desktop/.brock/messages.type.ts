@@ -13366,8 +13366,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'tricks:screenwrap.how': Record<never, never>;
     'tricks:hera-boot-clip.name': Record<never, never>;
     'tricks:hera-boot-clip.how': Record<never, never>;
-    'tricks:eastern-clip.name': Record<never, never>;
-    'tricks:eastern-clip.how': Record<never, never>;
     'tricks:ancilla-toss.name': Record<never, never>;
     'tricks:ancilla-toss.how': Record<never, never>;
     'tricks:somaria-refund.name': Record<never, never>;
