@@ -14,7 +14,7 @@ const findWork = (graph: AtlasGraph, { has, ...query }: RouteQuery, seenRooms: r
   if (answer.kind === 'not-yet') return { kind: 'not-yet' };
   const works = answer.route.legs.map((leg) => legWork(graph, leg, has));
   const needs = works.flatMap((work) => work.needs);
-  const [lack, lock] = [lackOf(needs), lockOf(needs)];
+  const [lack, lock] = [lackOf(needs), lockOf(needs, has)];
   if (lack === 'money' || lack === 'not-yet') return { kind: lack };
   if (lack === 'key' && (lock === null || !seenRooms.includes(lock.room))) return { kind: lack };
   const leg = legOf(graph, answer.route, has);

@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { readPathAsLink, readPathBird, readPathCameFrom, readPathField, readPathSave } from '@rotp/game-core';
+import { readPathAsLink, readPathBird, readPathCameFrom, readPathField, readPathLayout, readPathSave } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
 import type { GameUIState } from '@rotp/game-data';
 import { enemiesNow } from '@app/game/enemies';
@@ -13,7 +13,7 @@ import type { PathHouse, StandReading } from './read-stand.type';
 import { seenRooms } from './seen-rooms';
 
 const houseOf = (core: EmscriptenModule, { isIndoors, palaceIndex }: GameUIState['map']): Pick<PathOrder, 'cameFrom'> & PathHouse => {
-  const now = { asLink: readPathAsLink(core), bird: readPathBird(core) };
+  const now = { asLink: readPathAsLink(core), bird: readPathBird(core), layout: readPathLayout(core) };
   if (!isIndoors) return { cameFrom: null, palace: null, ...now };
   const palace = palaceIndex & NO_PALACE;
   const door = readPathCameFrom(core);
