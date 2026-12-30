@@ -15,6 +15,7 @@ import { scopeFlagsOfStats } from './plan-scope-flags';
 import type { ReceiptTextSources } from './receipt-plan-messages.type';
 import { isLockedVanilla } from './scope-lock';
 import type { ScopeFlags } from './scope-lock';
+import { seenItemsOf } from './seen-item';
 
 const givesAnotherItem = (location: LocationKey, placement: Placement, flags: ScopeFlags): boolean => {
   const item = placement.locations[location];
@@ -30,14 +31,15 @@ const vanillaPriceOf = (location: LocationKey): number =>
 const appendGiverLines = (placement: Placement, lines: ReceiptLine[], receiptSources: ReceiptTextSources): PlanHintLine[] => {
   const { voice = ENGLISH_VOICE, shownPlayerOf, foreignItemOf } = receiptSources;
   const flags = scopeFlagsOfStats(placement.stats);
-  const sources: HintLineSources = { items: placement.locations, voice, shownPlayerOf };
   return GIVER_LINES
     .filter(({ location, beforeSale }) => givesAnotherItem(location, placement, flags)
       || (beforeSale === true && placement.sellers?.[location] !== undefined))
     .map(({ messageId, location, says, room, beforeSale }) => {
       const terms = placement.sellers?.[location];
+      const items = seenItemsOf(placement, location);
+      const sources: HintLineSources = { items, voice, shownPlayerOf };
       const name = itemTextAt(location, sources, foreignItemOf);
-      const told = beforeSale === true ? sellerItemText(terms?.says ?? 'names', placement.locations[location], name, voice) : name;
+      const told = beforeSale === true ? sellerItemText(terms?.says ?? 'names', items[location], name, voice) : name;
       lines.push(giverLineOf(says, { item: told, price: String(terms?.price ?? vanillaPriceOf(location)) }, voice));
       return { vanillaId: messageId, index: lines.length - 1, room };
     });

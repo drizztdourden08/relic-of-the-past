@@ -29,12 +29,28 @@ enum {
   kEmptyTile = 0x7f,
 };
 
-static const uint8 *Grid(void) {
-  return (const uint8 *)g_language_screens.table[kLangTbl_NameGrid];
+static uint8 RawCell(int row, int col) {
+  return LANG_PICK(uint8, kLangTbl_NameGrid, NULL)[(row * kRowStride + col) & kCellMask];
 }
 
+// The cell as a kana grid holds it. With another language's letters (ja_layout_words.h) the four control
+// cells take the kana grid's numbers, and a letter stays its tile number, which is none of them.
 static uint8 CellAt(int row, int col) {
-  return Grid()[(row * kRowStride + col) & kCellMask];
+  uint8 cell = RawCell(row, col);
+  if (!JaLayoutWords_On())
+    return cell;
+  switch (cell) {
+    case kJaWordsCell_None: return kNameCellNone;
+    case kJaWordsCell_Back: return kNameCellBack;
+    case kJaWordsCell_Forward: return kNameCellForward;
+    case kJaWordsCell_End: return kNameCellEnd;
+    default: return kNameCellLatin;
+  }
+}
+
+static uint16 WordAt(int row, int col) {
+  uint8 cell = RawCell(row, col);
+  return JaLayoutWords_On() ? cell : NameGrid_KanaWord(cell);
 }
 
 static uint8 BarY(void) {
@@ -90,5 +106,6 @@ bool GameHook_NameFileJapanese(void) {
   NameGrid_DrawSprites((uint8)(kCursorX0 + selectfile_var4 * kCursorStep), kCursorY);
   if (selectfile_var9 | selectfile_var11)
     return true;
-  return NameGrid_HandleInput(CellAt(selectfile_var5, selectfile_var3), kBoxVram, kBoxStep);
+  uint16 word = WordAt(selectfile_var5, selectfile_var3);
+  return NameGrid_HandleInput(CellAt(selectfile_var5, selectfile_var3), word, kBoxVram, kBoxStep);
 }

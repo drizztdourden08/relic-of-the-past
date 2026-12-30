@@ -15,6 +15,7 @@ export { isHudVariableName } from './is-hud-variable-name';
 export { suggestVariableName } from './suggest-variable-name';
 export { HUD_CONTROL_VARIABLES } from './control-variables-table.constants';
 export { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
+export { NO_FILES_PAGE } from './files-variables-table.constants';
 export { NO_MAP_PAGE } from './map-page-variables-table.constants';
 export { HUD_MENU_VARIABLES } from './menu-variables-table.constants';
 export { HUD_ENTRY_TEXTS, HUD_MENU_TEXTS, HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS } from './texts-table.constants';
