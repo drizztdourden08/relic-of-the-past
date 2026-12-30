@@ -28,6 +28,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
   return {
     cells: leg.cells.map((cell) => spotOf(cell, place.span)),
     ...legMarks(graph, leg, has),
+    isGoalHidden: false,
     workAt: null,
     hasWork: false,
     lock: null,

@@ -8,6 +8,7 @@ interface PathRibbonProps {
 }
 
 interface PathNewsProps {
+  tellsHow: boolean;
   showsScreens: boolean;
 }
 
@@ -18,13 +19,14 @@ interface PathTrickProps {
 interface PathNewsRead extends Omit<PathNewsFacts, 'palace'> {
   news: PathNews;
   place: string;
-  isFresh: boolean;
+  stays: boolean;
 }
 
 interface PathShutProps {
   news: Exclude<PathNews, 'none' | 'looking' | 'shown' | 'trick' | 'fly'>;
   place: string;
   hiddenBy: PathNewsFacts['hiddenBy'];
+  tellsHow: boolean;
 }
 
 interface PathFlyProps {

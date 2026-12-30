@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { readPathCover, setPathView } from '@rotp/game-core';
 import type { EmscriptenModule, RibbonCover, ViewportInfo } from '@rotp/game-core';
+import type { HiddenWay } from '@rotp/navigation';
 import { onCompletedChecksChanged, onInventoryChanged } from '@app/game/tracker';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
 import { confirmLeg } from './confirm-leg';
@@ -8,8 +9,10 @@ import { createLegDrawing } from './create-leg-drawing';
 import { createPathFinder } from './create-path-finder';
 import { createPlaceWatch } from './create-place-watch';
 import { dropWhenTaken } from './drop-when-taken';
+import { goalSecret } from './goal-secret';
+import { keepSecret } from './keep-secret';
 import { newsOf } from './news-of';
-import { FEET_DOWN, FEET_RIGHT } from './path-guide.constants';
+import { FEET_DOWN, FEET_RIGHT, PATIENT_LOOKS } from './path-guide.constants';
 import type { PathGuide, PathReply } from './path-guide.type';
 import { readStand } from './read-stand';
 import type { StandReading } from './read-stand.type';
@@ -25,9 +28,13 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
   let isDue = false;
   let isBusy = false;
   let stopsAtHidden = true;
+  let secret: HiddenWay | null = null;
+  let missed = 0;
 
-  const showLeg = (reply: PathReply, { field }: StandReading): void => {
-    const leg = reply.kind === 'leg' ? confirmLeg(field, reply.leg) : null;
+  const showLeg = (reply: PathReply, { field }: StandReading, target: string): void => {
+    const found = reply.kind === 'leg' ? confirmLeg(field, reply.leg) : null;
+    secret = goalSecret(core, target);
+    const leg = found && keepSecret(found, secret);
     if (!leg) {
       drawing.leave();
       if (reply.kind === 'leg') watch.refuse();
@@ -35,13 +42,15 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
       return;
     }
     const { screens, lock, trick, landing, hiddenBy } = leg;
-    store.getState().tell(newsOf(leg, stopsAtHidden), { screens, palace: lock?.palace ?? null, trick, landing, hiddenBy });
-    drawing.show(leg, field.origin, stopsAtHidden);
+    const hasWay = drawing.show(leg, field.origin, stopsAtHidden);
+    store.getState().tell(newsOf(leg, stopsAtHidden), { screens, palace: lock?.palace ?? null, trick, landing, hiddenBy, hasWay });
   };
 
   const look = async (target: string): Promise<void> => {
     const reading = readStand(core);
     isDue = reading === null && watch.wait();
+    missed = reading === null ? missed + 1 : 0;
+    if (missed >= PATIENT_LOOKS && !drawing.isShown()) store.getState().tell('no-stand');
     if (!reading) return;
     isBusy = true;
     const cover = readPathCover(core);
@@ -50,7 +59,7 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
     const reply = await finder.ask({ ...reading.order, target });
     isBusy = false;
     if (store.getState().target !== target) return;
-    if (place === watch.place()) showLeg(reply, reading);
+    if (place === watch.place()) showLeg(reply, reading, target);
     else isDue = true;
   };
 
@@ -60,13 +69,15 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
 
   return {
     frame: ({ viewport, seconds, hidden }) => {
-      stopsAtHidden = hidden === 'say';
+      const didStop = stopsAtHidden;
+      stopsAtHidden = hidden !== 'show';
       dropWhenTaken();
       const { target, asked: now } = store.getState();
       const hasMoved = watch.look(viewport);
       if (hasMoved || target === null) drawing.leave();
       const isLost = drawing.move(feetOf(viewport), seconds);
-      isDue ||= [now !== asked, hasMoved, isLost, watch.hasLeftRefusal()].includes(true);
+      const hasAppeared = target !== null && watch.isTurn() && watch.isSettled() && goalSecret(core, target) !== secret;
+      isDue ||= [now !== asked, hasMoved, isLost, didStop !== stopsAtHidden, hasAppeared, watch.hasLeftRefusal()].includes(true);
       asked = now;
       if (target !== null && isDue && !isBusy && watch.isSettled()) void look(target);
       return drawing.shown();

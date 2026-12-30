@@ -16,4 +16,9 @@ interface PathBird {
   hearsRabbit: boolean;
 }
 
-export type { PathBird, PathCameFrom, PathCover };
+interface PathRoomSecret {
+  chests: ReadonlySet<number>;
+  tags: readonly number[];
+}
+
+export type { PathBird, PathCameFrom, PathCover, PathRoomSecret };

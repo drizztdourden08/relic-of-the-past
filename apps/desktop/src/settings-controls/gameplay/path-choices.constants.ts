@@ -16,6 +16,7 @@ const PATH_COLOUR_CHOICES = [
 
 const PATH_HIDDEN_CHOICES = [
   { value: 'say', label: msg('path:hidden.say') },
+  { value: 'hint', label: msg('path:hidden.hint') },
   { value: 'show', label: msg('path:hidden.show') },
 ];
 

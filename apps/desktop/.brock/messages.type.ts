@@ -7775,6 +7775,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:hidden.label': Record<never, never>;
     'path:hidden.description': Record<never, never>;
     'path:hidden.say': Record<never, never>;
+    'path:hidden.hint': Record<never, never>;
     'path:hidden.show': Record<never, never>;
     'path:screens.label': Record<never, never>;
     'path:screens.description': Record<never, never>;
@@ -7796,6 +7797,17 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:news.hidden.push': Record<never, never>;
     'path:news.hidden.hammer': Record<never, never>;
     'path:news.hidden.burn': Record<never, never>;
+    'path:news.hidden.defeat': Record<never, never>;
+    'path:news.hidden.switch': Record<never, never>;
+    'path:news.hidden.torches': Record<never, never>;
+    'path:news.hidden.block': Record<never, never>;
+    'path:news.hidden.boss': Record<never, never>;
+    'path:news.hidden.pot': Record<never, never>;
+    'path:news.hidden.enemy': Record<never, never>;
+    'path:news.hidden.dig': Record<never, never>;
+    'path:news.hidden.throw': Record<never, never>;
+    'path:news.here': Record<never, never>;
+    'path:news.no-stand': Record<never, never>;
     'path:news.unknown': Record<never, never>;
     'play-lobby:title': Record<never, never>;
     'play-lobby:way.open': Record<never, never>;

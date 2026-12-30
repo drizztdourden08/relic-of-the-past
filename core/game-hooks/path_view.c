@@ -8,6 +8,7 @@
 #include "game_hooks_internal.h"
 #include "dev_teleport.h"
 #include "dev_walk.h"
+#include "path_view.h"
 #include <stdlib.h>
 
 enum { kSaveBlock = 0xf000,
@@ -35,6 +36,8 @@ static uint8 *g_cover;
 
 EMSCRIPTEN_KEEPALIVE
 void WasmSetPathView(int on) { g_path_view_on = on != 0; }
+
+bool PathView_IsOn(void) { return g_path_view_on; }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmPathWalkField(void) { return g_path_view_on ? (int)(uintptr_t)DevWalkField_Build() : 0; }

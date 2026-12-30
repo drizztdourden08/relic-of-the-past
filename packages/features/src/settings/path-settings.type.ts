@@ -3,7 +3,7 @@ type PathLook = 'pixels' | 'soft';
 
 type PathColour = 'gold' | 'green' | 'blue' | 'violet' | 'hud';
 
-type PathHidden = 'say' | 'show';
+type PathHidden = 'say' | 'hint' | 'show';
 
 interface PathSettings {
   pathOnClick: boolean;

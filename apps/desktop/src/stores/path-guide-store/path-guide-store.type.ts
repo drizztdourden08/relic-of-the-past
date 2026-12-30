@@ -3,7 +3,7 @@ import type { HiddenWay } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
 
 type PathNews =
-  | 'none' | 'looking' | 'shown' | 'trick' | 'fly' | 'hidden' | 'work' | 'work-ahead' | 'key' | 'small-key' | 'big-key' | 'money' | 'not-yet' | 'unknown';
+  | 'none' | 'looking' | 'shown' | 'trick' | 'fly' | 'hidden' | 'work' | 'work-ahead' | 'key' | 'small-key' | 'big-key' | 'money' | 'not-yet' | 'here' | 'no-stand' | 'unknown';
 
 interface PathNewsFacts {
   screens: number;
@@ -11,6 +11,7 @@ interface PathNewsFacts {
   trick: LogicTrickId | null;
   landing: number | null;
   hiddenBy: HiddenWay | null;
+  hasWay: boolean;
 }
 
 interface PathGuideShown extends PathNewsFacts {
