@@ -5,7 +5,6 @@ import { emptyDraft, faceSteps, groundHeights, packScene, withSlopes } from '../
 import type { BaseStep, GroundBase } from '../height-scene';
 import { addedLamps } from './added-lamps';
 import { addedPicture } from './added-picture';
-import { amongPixels } from './among-pixels';
 import { doorPixels } from './door-pixels';
 import { floorUnder } from './floor-under';
 import { flameLamps } from './flame-lamps';
@@ -45,8 +44,8 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   draft.leaves.set(roomOpenness(levels.isWall));
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, colorAt)];
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
-  const floor = floorUnder(tiles, shown);
-  markStandingFeet(draft.feet, levels, amongPixels(floor));
+  const floor = floorUnder(tiles, shown, levels.isStanding);
+  markStandingFeet(draft.feet, levels, floor);
   const shade = overhangShade(levels);
   markOverhangs(draft.water, shade, draft.feet);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
