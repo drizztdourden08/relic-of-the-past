@@ -3,7 +3,7 @@ import type { CheckSpot } from '@rotp/randomizer';
 import type { AtlasCheckRecord } from '@rotp/game-data/world-atlas';
 import type { PathHidden } from '@rotp/features';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
-import type { AtlasGraph, Possessions, RouteLock } from '@rotp/navigation';
+import type { AtlasGraph, AtlasMoves, Possessions, RouteLock } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
 
 interface PathAsk {
@@ -30,6 +30,7 @@ interface PathOrder {
   stand: PathStand;
   cameFrom: number | null;
   seenRooms: readonly number[];
+  moves: AtlasMoves;
   has: Omit<Possessions, 'cameFrom'>;
   spots: Readonly<Record<string, CheckSpot>>;
 }
@@ -67,6 +68,10 @@ interface PathReplySlip {
 interface PathAtlas {
   graph: AtlasGraph;
   checks: Readonly<Record<string, AtlasCheckRecord>>;
+}
+
+interface WorkerAtlas extends Pick<PathAtlas, 'checks'> {
+  graphOf: (moves: AtlasMoves) => AtlasGraph;
 }
 
 interface LegShape {
@@ -113,5 +118,5 @@ interface PathFinder {
 
 export type {
   DrawnWay, IsWalked, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
-  PathReplySlip, PathSpot, PathStand, PlaceWatch,
+  PathReplySlip, PathSpot, PathStand, PlaceWatch, WorkerAtlas,
 };

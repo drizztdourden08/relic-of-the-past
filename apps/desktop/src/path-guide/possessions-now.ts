@@ -2,7 +2,7 @@
 import type { CheckId } from '@rotp/game-data';
 import { getEventStatus, possessionsOfSave } from '@rotp/navigation';
 import { isSeedArmed, tricksThatWork } from '@rotp/randomizer';
-import { getSessionState } from '@app/game/randomizer-client';
+import { getSessionState } from '@app/game/randomizer-client/session-store/get-session-state';
 import { getCompletedChecks, getCurrentInventory } from '@app/game/tracker';
 import { activeTricks } from '@app/randomizer/options/active-tricks';
 import { LAMP } from './path-guide.constants';
