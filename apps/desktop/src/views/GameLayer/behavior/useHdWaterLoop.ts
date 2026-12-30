@@ -6,11 +6,12 @@ import { drawHdWater } from './draw-hd-water';
 import { keepPace } from './keep-pace';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import type { WaterLoopParams } from './useHdWater.type';
+import { waterOfRoom } from './water-of-room';
 import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitPace } from './useShadowCastingLoop.type';
 
 const useHdWaterLoop = (params: WaterLoopParams): void => {
-  const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef } = params;
+  const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, roomWaterRef } = params;
   const rendererRef = useRef<WaterRenderer | null>(null);
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
@@ -20,10 +21,21 @@ const useHdWaterLoop = (params: WaterLoopParams): void => {
     gameCanvasRef: canvasRef,
     fxCanvasRef: waterCanvasRef,
     rendererRef,
-    createRenderer: createWaterRenderer,
+    createRenderer: (canvas) => {
+      const made = createWaterRenderer(canvas);
+      return made && {
+        ...made,
+        dispose: () => {
+          roomWaterRef.current = null;
+          made.dispose();
+        },
+      };
+    },
     onFrame: ({ renderer, fxCanvas, time }) => {
       const pace = paceRef.current, isLit = shadowCanvasRef.current?.hidden === false;
-      const isDrawn = drawHdWater({ renderer, canvas: fxCanvas, picture: fxCanvasRef.current, isLit, step: pace.step });
+      const draw = { renderer, canvas: fxCanvas, picture: fxCanvasRef.current, step: pace.step };
+      roomWaterRef.current = () => waterOfRoom(draw);
+      const isDrawn = drawHdWater({ ...draw, isLit });
       const isResting = waterFeed.scene !== null && pace.step >= PICTURE_STEPS.length;
       if (isDrawn || isResting) keepPace(pace, time);
     },

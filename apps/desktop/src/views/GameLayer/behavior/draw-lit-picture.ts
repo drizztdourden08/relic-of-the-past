@@ -6,7 +6,7 @@ import { litSize } from './lit-size';
 import { PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitFrame } from './useShadowCastingLoop.type';
 
-const drawLitPicture = ({ lit, project, picture, step, time }: LitFrame): LitWhere => {
+const drawLitPicture = ({ lit, project, picture, roomWater, step, time }: LitFrame): LitWhere => {
   const core = readCoreLight();
   const viewport = wasmGetViewportInfo();
   const pictureStep = PICTURE_STEPS[step];
@@ -20,7 +20,7 @@ const drawLitPicture = ({ lit, project, picture, step, time }: LitFrame): LitWhe
   return lit.live.draw({
     project, core, time,
     view: {
-      picture, left: viewLeft, top: viewTop, width: across, height: down,
+      picture: roomWater ?? picture, left: viewLeft, top: viewTop, width: across, height: down,
       drawnBox: [blackLeft, blackTop, across - blackRight, down - blackBottom],
     },
   });

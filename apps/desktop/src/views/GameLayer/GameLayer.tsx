@@ -33,6 +33,7 @@ const GameLayer = (props: GameLayerProps) => {
   const fxCanvasRef = useRef<HTMLCanvasElement>(null);
   const shadowCanvasRef = useRef<HTMLCanvasElement>(null);
   const waterCanvasRef = useRef<HTMLCanvasElement>(null);
+  const roomWaterRef = useRef<(() => HTMLCanvasElement | null) | null>(null);
   const glowRendererRef = useRef<EdgeGlowRenderer | null>(null);
   const shadowCastingRef = useRef(shadowCasting);
   shadowCastingRef.current = shadowCasting;
@@ -52,8 +53,8 @@ const GameLayer = (props: GameLayerProps) => {
 
   useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
   useHdWaterFeed({ status, canvasKey: surfaceKey });
-  useShadowCastingLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef });
-  useHdWaterLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef });
+  useShadowCastingLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef, roomWaterRef });
+  useHdWaterLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, roomWaterRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);
   usePauseWhilePictureLost(isPictureLost);

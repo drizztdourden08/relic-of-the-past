@@ -2,6 +2,8 @@
 import type React from 'react';
 import type { WaterRenderer } from '@rotp/game-core';
 
+type RoomWaterRef = React.RefObject<(() => HTMLCanvasElement | null) | null>;
+
 interface WaterFeedParams {
   status: string;
   canvasKey: number;
@@ -12,6 +14,7 @@ interface WaterLoopParams extends WaterFeedParams {
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   waterCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  roomWaterRef: RoomWaterRef;
 }
 
 interface WaterDraw {
@@ -22,4 +25,4 @@ interface WaterDraw {
   step: number;
 }
 
-export type { WaterDraw, WaterFeedParams, WaterLoopParams };
+export type { RoomWaterRef, WaterDraw, WaterFeedParams, WaterLoopParams };
