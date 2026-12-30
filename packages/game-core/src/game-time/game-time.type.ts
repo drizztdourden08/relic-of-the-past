@@ -8,11 +8,13 @@ interface TimeStep {
 interface GameTime {
   tick: (step: TimeStep) => number;
   hours: () => number;
+  seed: () => number;
 }
 
 interface TimeKeeper {
   read: () => number | null;
   write: (units: number) => void;
+  seed: () => number;
 }
 
 export type { GameTime, TimeKeeper, TimeStep };

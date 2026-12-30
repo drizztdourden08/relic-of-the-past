@@ -2,6 +2,7 @@
 import type { CoreColors } from '../../hd-water/live-water/live-water.type';
 import type { GlPass } from '../../shadow-casting/gl-passes';
 import type { FrameMask } from '../../shadow-casting/renderer';
+import type { WindUniforms } from '../../wind-now';
 import type { SeasonShares } from '../season-calendar';
 import type { SeasonLand } from '../season-land';
 
@@ -11,6 +12,8 @@ interface SeasonScene {
   isDark: boolean;
   mask: FrameMask;
   colors: CoreColors;
+  wind: WindUniforms;
+  seconds: number;
   left: number;
   top: number;
 }

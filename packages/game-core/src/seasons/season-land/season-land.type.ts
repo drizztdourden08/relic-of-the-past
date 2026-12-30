@@ -15,6 +15,7 @@ interface LandDraft {
   home: readonly [x: number, y: number];
   width: number;
   height: number;
+  entries: Uint8Array;
   marks: Uint8Array;
 }
 

@@ -4,6 +4,7 @@ import { nextLands } from '../../next-land';
 import { HOURS } from '../../shadow-casting/day-cycle/day-cycle.constants';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
 import { LANDS_AHEAD, NO_AREA, PLAYED_MODULES } from '../../shadow-casting/live-scene/live-scene.constants';
+import { windNow } from '../../wind-now';
 import { seasonAt } from '../season-calendar';
 import { DARK_WORLD_BIT } from '../season-land';
 import type { SeasonLands } from '../season-land';
@@ -53,9 +54,10 @@ const createLiveSeason = (lands: SeasonLands): LiveSeason => {
       const { autumn, winter, spring } = seasonAt(setting, hours / HOURS);
       if (autumn + winter + spring === 0) return null;
       look(view);
+      windNow.step({ time, mainModule: core.mainModule, middle: [left + core.mask.width / 2, top + core.mask.height / 2] });
       return {
         lands: shownAreas(core).flatMap((area) => lands.find(area) ?? []), shares: { autumn, winter, spring },
-        isDark: (core.area & DARK_WORLD_BIT) !== 0, mask: core.mask, colors, left, top,
+        isDark: (core.area & DARK_WORLD_BIT) !== 0, mask: core.mask, colors, wind: windNow.uniforms(), seconds: time / 1000, left, top,
       };
     },
   };

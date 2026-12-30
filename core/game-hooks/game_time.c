@@ -8,6 +8,20 @@
 // calendar and never in Vanilla Safe, so every other file keeps its zeros.
 #include "game_hooks_internal.h"
 #include "save_bytes.h"
+#include "src/load_gfx.h"
+
+#define NAME_BYTES 12
+#define FNV_OFFSET 2166136261u
+#define FNV_PRIME 16777619u
+
+// A number of the file's own, from the name it was given: it never changes while the file lives, so the
+// wind the host draws from it blows the same after every load.
+EMSCRIPTEN_KEEPALIVE
+uint32 WasmGetGameTimeSeed(void) {
+  uint32 hash = FNV_OFFSET;
+  for (int i = 0; i < NAME_BYTES; i++) hash = (hash ^ g_ram[SAVE_BLOCK_BASE + kSrmOffs_Name + i]) * FNV_PRIME;
+  return hash;
+}
 
 EMSCRIPTEN_KEEPALIVE
 uint32 WasmGetGameTime(void) {

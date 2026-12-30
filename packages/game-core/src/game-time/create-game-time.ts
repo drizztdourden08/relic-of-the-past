@@ -2,7 +2,7 @@
 import { DAY_HOURS, FIRST_HOURS, LONGEST_STEP_MS, MINUTE_MS, UNITS_AN_HOUR, WRITE_EVERY_UNITS } from './game-time.constants';
 import type { GameTime, TimeKeeper } from './game-time.type';
 
-const createGameTime = ({ read, write }: TimeKeeper): GameTime => {
+const createGameTime = ({ read, write, seed }: TimeKeeper): GameTime => {
   const now = { hours: FIRST_HOURS, kept: -1, time: -1 };
 
   const takeOver = (): void => {
@@ -20,6 +20,7 @@ const createGameTime = ({ read, write }: TimeKeeper): GameTime => {
   };
 
   return {
+    seed,
     hours: () => now.hours,
     tick: ({ time, dayMinutes, isPlaying }) => {
       if (time === now.time) return now.hours;

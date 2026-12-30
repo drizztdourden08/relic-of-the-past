@@ -17,7 +17,7 @@ vec3 withFlowers(Spot spot, vec3 color) {
   if (!spot.isOpen || u_spring <= 0.0) return color;
   const ivec2 ROOM = ivec2(8, 7);
   ivec2 cell = ivec2(floor(vec2(spot.world) / vec2(ROOM)));
-  ivec2 away = spot.world - (cell * ROOM + ivec2(2 + int(chance(cell, 71) * 4.0), 2 + int(chance(cell, 72) * 3.0)));
+  ivec2 away = spot.world - stirred(cell * ROOM, cell, 1.0) - (cell * ROOM + ivec2(2 + int(chance(cell, 71) * 4.0), 2 + int(chance(cell, 72) * 3.0)));
   bool isThere = chance(cell, 74) < smoothstep(0.55, 0.82, drift(cell * ROOM, 38.0, 73)) * 0.42 * u_spring;
   int reach = chance(cell, 76) < 0.45 ? 0 : 1;
   if (!isThere || abs(away.x) + abs(away.y) > reach || (away.y == 1 && chance(cell, 77) < 0.4)) return color;

@@ -15,7 +15,7 @@ const createSeasonRenderer = (canvas: HTMLCanvasElement): SeasonRenderer | null 
   if (!season) return null;
   const { gl, quad, paint } = season;
   return {
-    render: (picture, { lands, shares, isDark, mask, colors, left, top }) => {
+    render: (picture, { lands, shares, isDark, mask, colors, wind, seconds, left, top }) => {
       const { width, height } = mask;
       if (gl.isContextLost() || lands.length === 0) return false;
       if (canvas.width !== width) canvas.width = width;
@@ -33,9 +33,9 @@ const createSeasonRenderer = (canvas: HTMLCanvasElement): SeasonRenderer | null 
           textures: { u_marks: marksTexture(season, land), u_picture: season.picture, u_mask: season.mask, u_entries: season.entries, u_palette: season.palette },
           floats: {
             u_isFirst: at === 0 ? 1 : 0, u_isDark: isDark ? 1 : 0, u_bright: colors.brightness, u_veil: colors.veilShare,
-            u_autumn: shares.autumn, u_spring: shares.spring, u_saturation: saturation,
+            u_autumn: shares.autumn, u_spring: shares.spring, u_saturation: saturation, u_seconds: seconds,
           },
-          vectors: { u_view: [left - home[0], top - home[1]], u_home: home, u_size: [land.width, land.height], u_gain: gain, u_shade: shade },
+          vectors: { ...wind, u_view: [left - home[0], top - home[1]], u_home: home, u_size: [land.width, land.height], u_gain: gain, u_shade: shade },
         });
       }
       return true;
