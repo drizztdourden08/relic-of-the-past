@@ -34,6 +34,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   };
 
   return {
+    hour: () => state.hour,
     rest: () => {
       inside.rest();
       if (state.strength === 0 && places.list().length === 0) return;

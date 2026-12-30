@@ -45,6 +45,7 @@ interface RoomState {
 
 interface LiveScene {
   draw: (frame: LiveFrame) => LitWhere;
+  hour: () => number;
   rest: () => void;
 }
 

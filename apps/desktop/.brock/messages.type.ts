@@ -71,6 +71,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'display:ratio.calculatedCapped': { w: string | number; h: string | number };
     'display:ratio.width': Record<never, never>;
     'display:ratio.height': Record<never, never>;
+    'display:ratio.error.whole': Record<never, never>;
+    'display:ratio.error.tall': { max: number };
+    'display:ratio.error.wide': { max: number };
     'brock-main:tray.show': { name: string | number };
     'brock-main:tray.quit': Record<never, never>;
     'brock-main:edit.menu': Record<never, never>;
@@ -82,6 +85,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:edit.selectAll': Record<never, never>;
     'brock-main:dialog.ok': Record<never, never>;
     'brock-main:dialog.cancel': Record<never, never>;
+    'brock-main:dialog.filter.all': Record<never, never>;
+    'brock-main:dialog.filter.files': Record<never, never>;
     'brock-main:boot.modules': Record<never, never>;
     'brock-main:boot.window': Record<never, never>;
     'brock-main:boot.interface': Record<never, never>;
@@ -104,6 +109,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:folder.allow': Record<never, never>;
     'brock-main:folder.deny': Record<never, never>;
     'brock-main:storage.export.pickFolder': Record<never, never>;
+    'brock-main:storage.filter.zip': Record<never, never>;
     'i18n:tab.label': Record<never, never>;
     'i18n:section.app.title': Record<never, never>;
     'i18n:section.profile.title': Record<never, never>;
@@ -2527,6 +2533,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-shell:profiles.never': Record<never, never>;
     'brock-shell:profiles.title.empty': Record<never, never>;
     'brock-shell:profiles.title.some': Record<never, never>;
+    'brock-shell:settings.saveFailed': { error: string | number };
+    'brock-shell:settings.saveFailedUnknown': Record<never, never>;
     'brock-shell:subtitle.activeProfile': Record<never, never>;
     'brock-shell:subtitle.notSaved': Record<never, never>;
     'brock-shell:subtitle.retry': Record<never, never>;
@@ -4911,6 +4919,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editing:summary.inset': Record<never, never>;
     'hud-editing:toolbar.map': Record<never, never>;
     'hud-editing:toolbar.map.hint': Record<never, never>;
+    'hud-editing:toolbar.clock': Record<never, never>;
     'hud-editor:animation-group.label.property': Record<never, never>;
     'hud-editor:animation-group.label.duration-ms': Record<never, never>;
     'hud-editor:animation-group.label.delay-ms': Record<never, never>;
@@ -6630,6 +6639,26 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.goal-need.note': Record<never, never>;
     'hud:variable.boss.note': Record<never, never>;
     'hud:variable.map-alone.note': Record<never, never>;
+    'hud:schema.part.clock': Record<never, never>;
+    'hud:schema.part.clock.note': Record<never, never>;
+    'hud:schema.clock.look': Record<never, never>;
+    'hud:schema.clock.look.sky': Record<never, never>;
+    'hud:schema.clock.look.disc': Record<never, never>;
+    'hud:schema.clock.look.dial': Record<never, never>;
+    'hud:schema.clock.day': Record<never, never>;
+    'hud:schema.clock.dusk': Record<never, never>;
+    'hud:schema.clock.night': Record<never, never>;
+    'hud:schema.clock.sun': Record<never, never>;
+    'hud:schema.clock.moon': Record<never, never>;
+    'hud:schema.clock.line': Record<never, never>;
+    'hud:schema.clock.line.note': Record<never, never>;
+    'hud:variable.day-clock.note': Record<never, never>;
+    'hud:variable.day-hour.note': Record<never, never>;
+    'hud:schema.press.look-up': Record<never, never>;
+    'hud:schema.press.look-down': Record<never, never>;
+    'hud:schema.press.look-left': Record<never, never>;
+    'hud:schema.press.look-right': Record<never, never>;
+    'hud:variable.second-stick.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;
@@ -8302,6 +8331,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race:history': { code: string | number };
     'race:chip.rules-changed': Record<never, never>;
     'race:check.clock-behind': Record<never, never>;
+    'race:proof.uncertain': { call: string | number };
     'randomizer-rotp:storyGate.countKind.choice.crystals': Record<never, never>;
     'randomizer-rotp:storyGate.countKind.choice.darkWorldDungeons': Record<never, never>;
     'randomizer-rotp:storyGate.pedestal.name': Record<never, never>;

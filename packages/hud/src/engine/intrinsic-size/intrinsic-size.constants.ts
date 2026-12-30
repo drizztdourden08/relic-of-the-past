@@ -18,6 +18,7 @@ const FIXED_SIZES: Readonly<Record<FixedSizeType, Size>> = {
   button: TILE_SIZE,
   spacer: EMPTY_SIZE,
   countdown: COUNTDOWN_SIZE,
+  clock: TILE_SIZE,
   repeat: EMPTY_SIZE,
   switch: EMPTY_SIZE,
   page: EMPTY_SIZE,

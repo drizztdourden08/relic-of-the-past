@@ -2,6 +2,7 @@
 export { createMenuReader } from './create-menu-reader';
 export { freeTriggers } from './free-triggers';
 export { EXTRA_PRESSES } from './menu-presses.constants';
-export type { MenuHeldListener, MenuTap, MenuTapListener } from './menu-presses.type';
+export type { MenuHeldListener, MenuTap, MenuTapListener, StickTilt } from './menu-presses.type';
 export { pressBindings } from './press-bindings';
+export { secondStick } from './second-stick';
 export { sideSlots } from './side-slots';

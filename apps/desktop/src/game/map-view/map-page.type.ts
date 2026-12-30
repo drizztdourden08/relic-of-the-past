@@ -21,7 +21,12 @@ interface FloorPlan {
   box: MapBox;
 }
 
-interface PageWish { room: number | null; zoom: number }
+interface PageWish { room: number | null; centre?: number | null; look?: CellPoint | null; zoom: number }
+
+interface PageMoves {
+  moveBy: (x: number, y: number) => void;
+  zoomBy: (factor: number, at?: CellPoint) => void;
+}
 
 interface PagePlace { room: number; entrance: number }
 
@@ -30,6 +35,7 @@ interface MapPage {
   numbers: HudMenuData['numbers'];
   texts: HudMenuData['texts'];
   view: HudMapView | null;
+  moves?: PageMoves;
 }
 
 interface PageWords {
@@ -48,4 +54,4 @@ interface PageInput {
   mapNow: () => MapState;
 }
 
-export type { FloorPlan, FloorRoom, MapPage, PageInput, PagePlace, PageWish, PageWords };
+export type { FloorPlan, FloorRoom, MapPage, PageInput, PageMoves, PagePlace, PageWish, PageWords };

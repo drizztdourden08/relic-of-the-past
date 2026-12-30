@@ -123,11 +123,22 @@
         ]
       }
     },
+    "day-clock": {
+      "node": {
+        "$comment": "The time of day: the sun and the moon cross a small sky in the frame of this HUD. Not there while day and night are off.",
+        "kind": "container", "id": "day-clock", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 32}, "h": {"px": 19}}, "visible": {"from": "data", "expr": "day_clock == 1"},
+        "children": [
+          {"kind": "element", "id": "day-clock-sky", "element": {"type": "clock", "look": "sky", "day": "#58a8f0", "dusk": "#f08038", "night": "#181848", "sun": "#f8d838", "moon": "#f0f0d8", "line": "#183818"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "margin": {"left": 3, "right": 3, "top": 3, "bottom": 3}},
+          {"kind": "element", "id": "day-clock-frame", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"frame": {"art": "grey"}}}
+        ]
+      }
+    },
     "minimap": {
       "node": {
         "$comment": "The land around Link, with the name of the place under it. The settings of the minimap set its size, shape, strength and zoom.",
         "kind": "container", "id": "minimap", "direction": "column", "align": "center", "gap": {"x": 0, "y": 2.6}, "opacity": {"from": "data", "expr": "minimap_strength / 100"},
         "children": [
+          {"kind": "element", "id": "minimap-clock", "element": {"type": "part", "name": "day-clock"}, "margin": {"bottom": -4}},
           {
             "kind": "container", "id": "minimap-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}, "h": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}},
             "children": [
@@ -3323,6 +3334,7 @@
       {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 79, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
       {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 15}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
       {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": 2}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
+      {"kind": "element", "id": "day-clock-alone", "element": {"type": "part", "name": "day-clock"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 3, "bottom": 3}, "visible": {"from": "data", "expr": "minimap == 0 and day_clock == 1"}},
       {
         "kind": "element",
         "id": "countdown",

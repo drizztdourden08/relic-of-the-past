@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind barrel */
 export { hudChoiceName } from './hud-choice-name';
 export { hudChoiceVariables } from './hud-choice-variables';
+export { hudClockScope } from './hud-clock-scope';
 export { hudControlScope } from './hud-control-scope';
 export { hudDataScope } from './hud-data-scope';
 export { hudMapScope } from './hud-map-scope';

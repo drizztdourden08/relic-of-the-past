@@ -1,11 +1,12 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { hudDataScope } from '@rotp/hud';
+import { hudClockScope, hudDataScope } from '@rotp/hud';
 import { getSpritesBase } from '@rotp/game-data';
 import { useSampleMap } from '@app/game/map-view';
 import { buildSlotContent } from '@app/hud/slot-content';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
+import { sampleHour } from './sample-hour';
 import { samplePadOf } from './sample-pads';
 import { SAMPLE_COUNTDOWN, sampleSlotAssignments, sampleSlots, sampleVitals } from './sample-state';
 import { HEALTH_PER_HEART, MINIMAP_OF_THE_HUD, SAMPLE_GOAL } from './sample-state.constants';
@@ -52,6 +53,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
           fractionLeft: SAMPLE_COUNTDOWN.fractionLeft,
         },
         map: { around: maps?.around ?? null, floor: maps?.page.view ?? null },
+        hourNow: sampleHour,
       },
       mapPage: maps?.page ?? null,
       filledSlots: content.filledSlots,
@@ -62,6 +64,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
           active: true, seconds: SAMPLE_COUNTDOWN.remaining, frames: SAMPLE_COUNTDOWN.frames,
         }),
         minimap: MINIMAP_OF_THE_HUD,
+        ...hudClockScope(sampleHour()),
         ...SAMPLE_GOAL,
         ...content.scope,
         ...values,

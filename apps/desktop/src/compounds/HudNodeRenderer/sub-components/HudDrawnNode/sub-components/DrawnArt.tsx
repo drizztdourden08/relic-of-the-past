@@ -2,6 +2,7 @@
 import { HudNodeArt } from '../../HudNodeArt';
 import type { DrawnPartProps } from '../HudDrawnNode.type';
 import { BarArt } from './BarArt';
+import { ClockArt } from './ClockArt';
 import { ControllerArt } from './ControllerArt';
 import { HeroArt } from './HeroArt';
 import { LinkArt } from './LinkArt';
@@ -21,6 +22,7 @@ const DrawnArt = ({ placed, surface }: DrawnPartProps) => {
   if (spec.type === 'controller') return <ControllerArt {...part} spec={spec} />;
   if (spec.type === 'map') return <MapArt {...part} spec={spec} />;
   if (spec.type === 'map-sign') return <MapSignArt {...part} spec={spec} />;
+  if (spec.type === 'clock') return <ClockArt {...part} spec={spec} />;
   if (spec.type === 'snapshot') return <SnapshotArt {...part} spec={spec} />;
 
   const { scale, content, spritesBase, dataScope, words, menu } = surface;

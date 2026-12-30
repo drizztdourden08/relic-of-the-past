@@ -132,6 +132,12 @@
         ]
       }
     },
+    "day-clock": {
+      "node": {
+        "$comment": "The time of day: a thin ring, bright by day and dim by night, with a dot for now. Not there while day and night are off.",
+        "kind": "element", "id": "day-clock", "element": {"type": "clock", "look": "dial", "day": "#ffffff", "dusk": "#f5ee8c", "night": "rgba(255, 255, 255, 0.34)", "sun": "#f5ee8c", "moon": "#dfe6f2", "line": "#f5ee8c"}, "size": {"w": {"px": 18}, "h": {"px": 18}}, "style": {"background": "rgba(10, 16, 13, 0.9)", "radius": 100, "shadow": [{"x": 0, "y": 0.8, "blur": 3, "color": "#000000", "opacity": 0.6}]}, "visible": {"from": "data", "expr": "day_clock == 1"}
+      }
+    },
     "minimap": {
       "node": {
         "$comment": "The land around Link, with the name of the place under it. The settings of the minimap set its size, shape, strength and zoom.",
@@ -141,7 +147,8 @@
             "kind": "container", "id": "minimap-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}, "h": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}},
             "children": [
               {"kind": "element", "id": "minimap-plate", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "rgba(10, 16, 13, 0.86)", "border": {"width": 1.2, "color": "#ffffff"}, "radius": {"from": "data", "expr": "minimap_shape == 2 ? 3.5 : 100"}, "shadow": [{"x": 0, "y": 0.8, "blur": 4, "color": "#000000", "opacity": 0.6}]}},
-              {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 7.6, "high": "#a8a8a8", "mid": "#787878", "low": "#545454", "step": "#3c3c3c", "unseen": "#242424", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#fff07a", "glow": "#f5ee8c", "door": "#ffffff", "key": "#e9b949", "bigKey": "#ffce3a", "slat": "#9aa09c"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1.2, "right": 1.2, "top": 1.2, "bottom": 1.2}, "place": {"column": 1, "row": 1}, "style": {"radius": {"from": "data", "expr": "minimap_shape == 2 ? 3.5 : 100"}}}
+              {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 7.6, "high": "#a8a8a8", "mid": "#787878", "low": "#545454", "step": "#3c3c3c", "unseen": "#242424", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#fff07a", "glow": "#f5ee8c", "door": "#ffffff", "key": "#e9b949", "bigKey": "#ffce3a", "slat": "#9aa09c"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1.2, "right": 1.2, "top": 1.2, "bottom": 1.2}, "place": {"column": 1, "row": 1}, "style": {"radius": {"from": "data", "expr": "minimap_shape == 2 ? 3.5 : 100"}}},
+              {"kind": "element", "id": "minimap-clock", "element": {"type": "part", "name": "day-clock"}, "place": {"column": 1, "row": 1}, "margin": {"left": -5, "top": -5}}
             ]
           },
           {"kind": "container", "id": "minimap-place", "direction": "column", "align": "center", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}}, "min": {"h": 13}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "children": [{"kind": "element", "id": "minimap-place-name", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "sans", "size": 7.8, "weight": 600}, "color": "#ffffff", "stroke": {"width": 1, "color": "#000000"}, "align": "center", "wrap": true, "lines": 2}, "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}}}]}
@@ -2951,6 +2958,7 @@
       {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 105, "top": 9}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
       {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 3, "bottom": 19}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
       {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 3, "bottom": 2}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
+      {"kind": "element", "id": "day-clock-alone", "element": {"type": "part", "name": "day-clock"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 3, "bottom": 3}, "visible": {"from": "data", "expr": "minimap == 0 and day_clock == 1"}},
       {"kind": "container", "id": "countdown", "$comment": "The smooth clock with the seconds in the letters of this HUD.", "layout": "grid", "columns": ["auto"], "rows": ["auto"], "justifyItems": "center", "alignItems": "center", "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "alignSelf": "end", "justifySelf": "center", "margin": {"bottom": 15.6}, "children": [{"kind": "element", "id": "countdown-clock", "element": {"type": "countdown", "variant": "smooth", "bare": true}, "place": {"column": 1, "row": 1}}, {"kind": "element", "id": "countdown-number", "element": {"type": "text", "value": {"from": "data", "expr": "countdown_seconds"}, "face": {"from": "font", "family": "sans", "size": 17, "weight": 800}, "color": "#ffffff", "stroke": {"width": 1.6, "color": "#000000"}, "align": "center"}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "countdown_active == 1"}}]}
     ]
   },
