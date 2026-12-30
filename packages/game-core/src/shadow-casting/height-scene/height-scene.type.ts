@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
+import type { FoundObject } from '../object-finding';
 
 type AreaSize = Pick<AreaPixels, 'cols' | 'rows' | 'width' | 'height'>;
 
@@ -38,6 +39,15 @@ interface SceneDraft {
   sky: Uint8Array;
   water: Uint8Array;
 }
+
+interface ObjectWork {
+  draft: SceneDraft;
+  objects: FoundObject[];
+  ground: ReadonlySet<number>;
+  done: number;
+}
+
+type SceneStep = () => SceneStep | LightScene;
 
 interface DrawnObjects {
   draft: SceneDraft;
@@ -89,4 +99,7 @@ interface SurfacePoint {
   normalY: number;
 }
 
-export type { AreaSize, ColumnProfile, DrawnObjects, GroundBase, LightScene, ObjectTint, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };
+export type {
+  AreaSize, ColumnProfile, DrawnObjects, GroundBase, LightScene, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneLamp, SceneStep, SurfacePoint,
+};
