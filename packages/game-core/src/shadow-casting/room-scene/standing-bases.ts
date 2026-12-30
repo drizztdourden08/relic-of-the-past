@@ -22,8 +22,10 @@ const standingBases = (isStanding: Uint8Array, { isFloor, isOpen }: FloorBeside)
         open = null;
         continue;
       }
-      if (open?.bottom !== bottom) bases.push(open = { left: x, right: x, top: bottom - BASE_DEPTH, bottom });
-      open.right = x + 1;
+      const base: StandingBase = open && open.bottom === bottom ? open : { left: x, right: x, top: bottom - BASE_DEPTH, bottom };
+      if (base !== open) bases.push(base);
+      base.right = x + 1;
+      open = base;
     }
   }
   return bases;
