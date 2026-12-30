@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { Trail } from '../mist';
+import type { ShowerChance, ShowerPlace, ShowerState } from '../showers';
 import type { Flash, StormClock } from '../storm';
 import type { Wind } from '../wind';
 
@@ -7,6 +8,10 @@ interface WeatherState {
   time: number;
   area: number;
   rain: number;
+  dark: number;
+  gloom: number;
+  wet: number;
+  pools: number;
   clouds: number;
   mist: number;
   canopy: number;
@@ -24,12 +29,16 @@ interface WeatherState {
   wind: Wind;
   storm: StormClock;
   flash: Flash;
+  shower: ShowerState;
+  place: ShowerPlace;
+  hasOwnBed: boolean;
 }
 
 interface NextFrame {
   time: number;
   isGentle: boolean;
   hour: number | null;
+  chance: ShowerChance;
 }
 
 interface WeatherNow {
@@ -39,9 +48,12 @@ interface WeatherNow {
   hasWaves: (time: number) => boolean;
   setGentle: (isGentle: boolean) => void;
   setHour: (hour: number | null) => void;
+  setShowers: (chance: ShowerChance) => void;
   markLit: (time: number, strength: number) => void;
   litShare: (time: number) => number;
   reset: () => void;
 }
 
-export type { NextFrame, WeatherNow, WeatherState };
+type WeatherWish = Omit<NextFrame, 'time'>;
+
+export type { NextFrame, WeatherNow, WeatherState, WeatherWish };
