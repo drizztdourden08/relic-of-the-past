@@ -121,5 +121,6 @@
   "presets.own-setting": "Your own setting",
   "presets.more": "Preset actions",
   "tracker.trick.title": "Open only with a trick: {tricks}",
-  "tracker.badge.trick": "trick"
+  "tracker.badge.trick": "trick",
+  "spoiler.locked": "This seed keeps its spoiler log closed until you reach the goal."
 }

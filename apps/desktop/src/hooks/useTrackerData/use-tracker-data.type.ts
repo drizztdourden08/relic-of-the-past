@@ -3,6 +3,7 @@ import type { CheckId, CheckRecord, CheckStatus, GroupDimension, ItemId, RunCont
 import type { Placement } from '@rotp/randomizer';
 import type { useTrackerFeed } from '@drizztdourden08/brock-randomizer/renderer';
 import type { TrackerReading } from '@drizztdourden08/brock-randomizer/tracker';
+import type { TrackerTelling } from '../useTrackerTells';
 import type { ViewMode } from '../../compounds/ChecksTracker';
 import type { runKindOfSession } from '../../game/randomizer-client';
 import type { NamedPlacementView, SessionStoreState } from '../../game/randomizer-client';
@@ -12,7 +13,7 @@ interface TrackerDataOptions {
   initialViewMode?: ViewMode;
   prefKey?: string;
   gathersPlaces?: boolean;
-  tellsPrizes?: boolean;
+  tellsAll?: boolean;
 }
 
 interface TrackerStats {
@@ -49,7 +50,14 @@ interface TrackerRunInputs {
   inventory: ReadonlySet<ItemId>;
   completed: ReadonlySet<CheckId>;
   opened: ReadonlySet<CheckId>;
-  tellsPrizes: boolean;
+  tellsAll: boolean;
+}
+
+interface RunFactsInputs {
+  placement: Placement | null;
+  opened: ReadonlySet<string>;
+  untold: ReadonlySet<string>;
+  isStreaming: boolean;
 }
 
 interface UntoldPrizesInputs {
@@ -59,12 +67,14 @@ interface UntoldPrizesInputs {
 }
 
 interface TrackerRun {
+  telling: TrackerTelling;
   placementView: NamedPlacementView;
   run: RunContext;
 }
 
 export type {
   AskedTricksInputs,
+  RunFactsInputs,
   RunKind,
   TrackerDataOptions,
   TrackerRun,

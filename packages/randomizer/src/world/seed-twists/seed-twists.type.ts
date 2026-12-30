@@ -16,6 +16,7 @@ import type { SeedTellers } from '../tellers';
 import type { SeedThieves } from '../thieves';
 import type { OneHit } from '../one-hit';
 import type { SeedTraps } from '../traps';
+import type { TrackerTells } from '../tracker-tells';
 import type { UniversalKeys } from '../universal-keys';
 
 interface SeedTwists {
@@ -42,6 +43,7 @@ interface SeedTwists {
   drops?: SeedDrops;
   thieves?: SeedThieves;
   flying?: Flying;
+  trackerTells?: TrackerTells;
 }
 
 export type { SeedTwists };

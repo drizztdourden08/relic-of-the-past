@@ -8,7 +8,7 @@ import './TrackerSummary.css';
 
 const TrackerSummary = (props: TrackerSummaryProps) => {
   const t = useT();
-  const { completed, reachable, blocked, total } = props;
+  const { completed, reachable, blocked, total, hidesReach = false } = props;
   const counts: Record<StatusKey, number> = { completed, reachable, blocked, total };
   const pct = total > 0 ? Math.floor((completed / total) * 100) : 0;
 
@@ -25,7 +25,7 @@ const TrackerSummary = (props: TrackerSummaryProps) => {
         formatValue={() => `${pct}%`}
       />
       <Box className="tracker-summary__stats">
-        {summaryStats(t).map(({ key, label }) => (
+        {summaryStats(t).filter(({ key }) => !hidesReach || key !== 'reachable').map(({ key, label }) => (
           <Box key={key} className={`tracker-summary__stat tracker-summary__stat--${key}`} title={statusLabels(t)[key]}>
             <CheckStatusIcon status={key} />
             <Text className="tracker-summary__stat-value">{counts[key]}</Text>

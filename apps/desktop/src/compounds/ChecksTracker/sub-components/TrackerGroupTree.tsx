@@ -36,7 +36,7 @@ const TrackerGroupTree = (props: TrackerGroupTreeProps) => {
 
   const root = useMemo(() => treeNodeOf(node, {
     labelOf: ({ key, label }) => text(groupValueText(dimensionOf(key), label)),
-    metaOf: ({ stats }) => <GroupCounts stats={stats} short={short} />,
+    metaOf: ({ stats }) => <GroupCounts stats={stats} short={short} hidesReach={run?.hidesPlaces} />,
     rowsOf: (checks) => checkRowsOf(checkEntriesOf(checks, run, viewMode !== 'compact'), perRow),
   }), [node, text, run, viewMode, perRow, short]);
   const renderItem = useCallback(

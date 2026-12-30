@@ -11,5 +11,11 @@
   "closed.label": "Przy zamknięciu",
   "closed.description": "Powiadamiaj dalej, gdy ten tracker jest zamknięty",
   "goal.all": "Cel",
-  "goal.some": "Cel, wystarczy {count}"
+  "goal.some": "Cel, wystarczy {count}",
+  "tells.label": "Ukryj nieodkryte przedmioty",
+  "tells.description": "Pokazuje przedmiot, gdy gra już o nim powiedziała.",
+  "tells.revealed": "Ujawnione: znalezione, widziane na ziemi lub na półce, zdradzone przez wskazówkę, wróżbitę lub osobę, pokazane przez kompas albo podane jako wskazówka w pokoju Archipelago.",
+  "tells.locked": "Ustala to ten seed: {level}.",
+  "tells.level.label": "Co pozostaje widoczne",
+  "tells.level.description": "Ile tracker mówi, gdy ukrywa. Seed może ustalić najwyższy poziom."
 }

@@ -11,5 +11,11 @@
   "closed.label": "閉じている間",
   "closed.description": "このトラッカーを閉じていても通知を続けます",
   "goal.all": "目的",
-  "goal.some": "目的（このうち{count}つ）"
+  "goal.some": "目的（このうち{count}つ）",
+  "tells.label": "未発見のアイテムを隠す",
+  "tells.description": "ゲームで知ったアイテムだけを表示します。",
+  "tells.revealed": "明らかになったもの：見つけた、落ちているのや棚にあるのを見た、ヒントや占い師や人から聞いた、コンパスが示した、Archipelagoのルームでヒントが出た。",
+  "tells.locked": "このシードの設定：{level}。",
+  "tells.level.label": "表示しておくもの",
+  "tells.level.description": "隠している間にトラッカーが教える範囲です。シードが上限を決めることがあります。"
 }

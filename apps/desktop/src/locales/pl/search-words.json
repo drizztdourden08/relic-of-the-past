@@ -249,5 +249,7 @@
   "setting.pathStrength": "droga, ścieżka, trasa, przewodnik, wstęga światła, siła, jasny, słaby, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "droga, ścieżka, trasa, przewodnik, wstęga światła, ruch, nieruchomy, animacja, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "droga, ścieżka, trasa, przewodnik, wstęga światła, ukryte, sekret, ściana, bomba, kamień, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "droga, ścieżka, trasa, przewodnik, wstęga światła, ekrany, liczba, odległość, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "droga, ścieżka, trasa, przewodnik, wstęga światła, ekrany, liczba, odległość, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "tracker, checki, ukryj, nieodkryte, przedmioty, wskazówki, ujawnione, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "tracker, checki, poziom, nazwy, rodzaj, miejsca, ile, tracker checks level names kinds places counts"
 }

@@ -11,5 +11,11 @@
   "closed.label": "Als gesloten",
   "closed.description": "Blijf melden terwijl deze tracker gesloten is",
   "goal.all": "Doel",
-  "goal.some": "Doel, {count} hiervan"
+  "goal.some": "Doel, {count} hiervan",
+  "tells.label": "Onontdekte voorwerpen verbergen",
+  "tells.description": "Toont een voorwerp zodra het spel je erover heeft verteld.",
+  "tells.revealed": "Onthuld: gevonden, zien liggen of op een plank gezien, verteld door een hint, een waarzegger of een persoon, getoond door een kompas of als hint gegeven in de Archipelago-kamer.",
+  "tells.locked": "Deze seed bepaalt het: {level}.",
+  "tells.level.label": "Wat zichtbaar blijft",
+  "tells.level.description": "Hoeveel de tracker vertelt terwijl hij verbergt. Een seed kan het maximum bepalen."
 }

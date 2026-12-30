@@ -254,6 +254,16 @@ int GameHook_PeekNpcGrantRaw(uint8 vanilla_item) {
   return -1;
 }
 
+// The completion id of the entry the two peeks above answer from, or -1.
+int GameHook_PeekNpcGrantFireId(uint8 vanilla_item) {
+  if (!(enhanced_features3 & kFeatures3_NpcOverrides)) return -1;
+  for (int i = 0; i < g_npc_override_count; i++) {
+    if (g_npc_overrides[i].vanilla_item == vanilla_item && EntryMatchesHere(&g_npc_overrides[i], false))
+      return g_npc_overrides[i].fire_id;
+  }
+  return -1;
+}
+
 int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item) {
   if (!(enhanced_features3 & kFeatures3_NpcOverrides)) return -1;
   for (int i = 0; i < g_npc_override_count; i++) {

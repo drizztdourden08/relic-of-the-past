@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 import { VANILLA_MEDALLIONS } from '../../world/item-groups';
 import { ITEM } from '../../world/item-ids';
+import { pendantPrizesOf } from './pendant-prizes-of';
 import { sageTestOf } from './sage-test-of';
 import {
   DESERT_PRIZE, EASTERN_CHEST, EASTERN_PRIZE, FLUTE_SPOT, HERA_CHEST, ICE_ROD_CAVE, KING_ZORA, LIBRARY, PALACE_OF_DARKNESS_PRIZE,
@@ -35,7 +36,7 @@ const GUIDE_RULES: readonly GuideRule[] = [
     says: (placement) => (countsCrystals(placement) && placement.stats.storyGates.tower.count === VANILLA_TOWER_COUNT
       ? undefined : 'maidenTower'),
   },
-  { messageId: 51, says: sageTestOf },
+  { messageId: 51, says: sageTestOf, tells: pendantPrizesOf },
   { messageId: 56, says: sageThanks },
   { messageId: 57, says: sageThanks },
   { messageId: 53, style: 'telepathy', says: unlessAt(PALACE_OF_DARKNESS_PRIZE, TOLD.crystals, 'sageDarkWorld') },

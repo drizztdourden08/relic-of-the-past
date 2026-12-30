@@ -32,7 +32,7 @@ const readStreamTracker = (): TrackerSlice => {
     taken: areas.reduce((sum, area) => sum + area.taken, 0),
     total: locations.length,
     areas: isOpen('checks') ? areas : [],
-    cards: inOrder.slice(-KEPT_ROWS).flatMap((id) => {
+    cards: run.hidesPlaces === true ? [] : inOrder.slice(-KEPT_ROWS).flatMap((id) => {
       const known = byId.get(id);
       return known === undefined ? [] : [checkCardNow(getCheck(known), run)];
     }),

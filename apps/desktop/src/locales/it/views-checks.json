@@ -11,5 +11,11 @@
   "closed.label": "Da chiuso",
   "closed.description": "Continua a notificare mentre questo tracker è chiuso",
   "goal.all": "Obiettivo",
-  "goal.some": "Obiettivo, ne bastano {count}"
+  "goal.some": "Obiettivo, ne bastano {count}",
+  "tells.label": "Nascondi gli oggetti non scoperti",
+  "tells.description": "Mostra un oggetto quando il gioco te ne ha parlato.",
+  "tells.revealed": "Rivelato: trovato, visto a terra o su uno scaffale, detto da un indizio, da un indovino o da una persona, mostrato da una bussola o indicato nella stanza Archipelago.",
+  "tells.locked": "Lo stabilisce questo seed: {level}.",
+  "tells.level.label": "Cosa resta visibile",
+  "tells.level.description": "Quanto dice il tracker mentre nasconde. Un seed può fissare il massimo."
 }

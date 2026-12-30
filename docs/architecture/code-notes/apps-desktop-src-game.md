@@ -884,6 +884,14 @@ the fallback for any grant without a pre-rendered line.
 
 - Detailed JSONL sink for a simulator run. `append` is fire and forget: each entry is stringified and pushed to the electron log handler, but writes are serialized through a single promise chain so bursts never interleave lines. `write` is the SimEvent typed alias the runner drives.
 
+## apps/desktop/src/game/told/
+
+- What the game has told the player about the items of the seed, and how much of it a view may show. Every view that names an item of a check asks here: the tracker and its own window, the notes, the stream pages and the spoiler panel.
+- The facts come from the game itself. `seen_items.c` reports an item when its picture is drawn in view, `telepathic_hints.c` reports a line of the seed when a text box loads it, and the fortune tellers report what they sold. The hints of an Archipelago room are read from the server's storage on every connect, so a hint given while the app was closed counts too.
+- `useToldStore` holds the facts, and `toldMemory` keeps them per profile and seed outside the save. A player who loads an older state still knows what he was told.
+- Locations the seed leaves as in the original game are told from the start.
+- `toldRun` applies the level to the run of the tracker. A trap that was only seen shows the item it looked like.
+
 ## apps/desktop/src/game/sram-sync/
 
 - Periodic persistence of SRAM from WASM MEMFS to disk, every 5 seconds, skipped when the bytes did not change.

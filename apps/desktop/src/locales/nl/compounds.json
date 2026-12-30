@@ -306,5 +306,8 @@
   "sprite-picker.group": "Spritegroep",
   "setting-block.details": "Details",
   "setting-block.place": "Plek",
-  "setting-block.shared": "Eén instelling voor alle plekken"
+  "setting-block.shared": "Eén instelling voor alle plekken",
+  "tracker.kind.important": "Iets belangrijks",
+  "tracker.kind.useful": "Iets nuttigs",
+  "tracker.kind.other": "Iets anders"
 }

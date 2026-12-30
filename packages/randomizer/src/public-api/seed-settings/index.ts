@@ -17,6 +17,8 @@ export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
 export { ONE_HIT_PLACES } from '../../world/one-hit';
 export type { OneHit } from '../../world/one-hit';
 export type { SeedTraps } from '../../world/traps';
+export { TELLS_EVERYTHING, TRACKER_TELLS, TRACKER_TELLS_HELP, TRACKER_TELLS_LABELS, leastTelling } from '../../world/tracker-tells';
+export type { TrackerTells } from '../../world/tracker-tells';
 export { KEY_SHOPS } from '../../world/universal-keys';
 export type { UniversalKeys } from '../../world/universal-keys';
 export type { SellerTermsView } from '../../world/sellers';

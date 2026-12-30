@@ -8,6 +8,7 @@ import { useStickyHeader } from '../behavior/useStickyHeader';
 import {
   CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF, VIEW_MODE_DEFAULT, VIEW_MODE_PREF, viewOptions,
 } from '../ChecksWidget.constants';
+import { TellsRows } from './TellsRows';
 import { notifyWhenClosedHint, pinHeaderHint } from './ChecksWidgetSettings.constants';
 
 const ChecksWidgetSettings = () => {
@@ -22,6 +23,7 @@ const ChecksWidgetSettings = () => {
       <ControlMenuRow label={t('views-checks:view.label')}>
         <SegmentedControl<ViewMode> value={viewMode} options={viewOptions(t)} onChange={setViewMode} />
       </ControlMenuRow>
+      <TellsRows />
       <ControlMenuRow label={t('views-checks:pin.label')} hint={pinHeaderHint(t)}>
         <Toggle checked={sticky} onChange={setSticky} />
       </ControlMenuRow>

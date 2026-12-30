@@ -249,5 +249,7 @@
   "setting.pathStrength": "chemin, route, guide, ruban de lumière, intensité, éclat, faible, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "chemin, route, guide, ruban de lumière, mouvement, immobile, animation, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "chemin, route, guide, ruban de lumière, caché, secret, mur, bombe, rocher, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "chemin, route, guide, ruban de lumière, écrans, nombre, distance, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "chemin, route, guide, ruban de lumière, écrans, nombre, distance, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "suivi, checks, cacher, objets, non découverts, indices, révélé, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "suivi, checks, niveau, noms, genre, lieux, nombre, tracker checks level names kinds places counts"
 }

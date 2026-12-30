@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
-import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, PlaceCount, RunContext, SharedPlaceKey } from '@rotp/game-data';
+import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, PlaceCount, RunContext, SharedPlaceKey, ToldKind } from '@rotp/game-data';
 import type { TrackerPath } from './behavior/tracker-path.type';
 
 type ViewMode = 'compact' | 'detailed' | 'visual';
@@ -48,6 +48,7 @@ interface CheckCardProps {
   item?: ItemId;
   foreignItem?: string;
   picture?: string;
+  kind?: ToldKind;
   now?: boolean;
   leftOpen?: boolean;
   tricks?: string;
@@ -124,6 +125,7 @@ interface TrackerCheckRowProps {
   detailed?: boolean;
   item?: ItemId;
   foreignItem?: string;
+  kind?: ToldKind;
   now?: boolean;
   leftOpen?: boolean;
   tricks?: string;
@@ -165,6 +167,7 @@ interface TrackerShape {
 interface GroupCountsProps {
   stats: GroupNode['stats'];
   short: boolean;
+  hidesReach?: boolean;
 }
 
 interface GroupNodeLook {
@@ -178,6 +181,7 @@ interface TrackerSummaryProps {
   reachable: number;
   blocked: number;
   total: number;
+  hidesReach?: boolean;
 }
 
 export type {

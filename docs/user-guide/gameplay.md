@@ -26,6 +26,15 @@ The **Gameplay** tab gathers the original PC-port toggles alongside this app's o
 - **Advanced Item Selection:** a toggle (default off). When on, you cycle through equipped items with the L and R shoulder buttons.
 - **Limit to First 4 Items:** a toggle (default off, available when advanced selection is on). When on, cycling is restricted to the first four item slots.
 
+## Tracker
+
+These two settings are also in the header and the menu of the tracker. They apply to a seed; the original game keeps its full list.
+
+- **Hide Undiscovered Items:** a toggle (default on). When on, the tracker shows an item once the game has told you about it: you found it, saw it lying in the open or on a shelf, or heard of it from a hint, a fortune teller, a person, a compass or the Archipelago room. When off, it shows what lies in every check.
+- **What Stays Visible:** how much the tracker tells while it hides (default What was revealed). Only the kind names found items and marks the rest as important, useful or something else. Only the places lists the checks without items. Only how many shows a count for each area.
+
+A seed can set the most the tracker may tell, with the option What the Tracker tells. The switch is then locked, and the spoiler log stays closed until you reach the goal. You can still choose to see less.
+
 ## Movement
 
 - **Turn While Dashing:** a toggle (default off). When on, you can change direction during a Pegasus Boots dash.

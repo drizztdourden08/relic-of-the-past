@@ -173,6 +173,8 @@ const LIVE_SETTING_KEYS = [
   'pathMoves',
   'pathHidden',
   'pathScreens',
+  'trackerHides',
+  'trackerHidesTo',
   ...CUT_CONTENT_KEYS,
   ORIGINAL_QUIRKS_MASTER,
   ...ORIGINAL_QUIRK_KEYS,

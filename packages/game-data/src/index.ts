@@ -117,7 +117,7 @@ export { shownItemOf } from './logic/queries/check-contents/shown-item-of';
 export { shownItemsOf } from './logic/queries/check-contents/shown-items-of';
 export { buildGroupTree } from './logic/queries/check-grouping/build-group-tree';
 export { CHECK_FACET_DEFS, GROUP_DIMENSIONS, SPHERE_DIMENSION } from './logic/queries/check-grouping/check-grouping.constants';
-export type { FilterState, GroupDimension, GroupDimensionDef, GroupNode, ItemFilter, RunContext, ShowMode, StatusFilter } from './logic/queries/check-grouping/check-grouping.type';
+export type { FilterState, GroupDimension, GroupDimensionDef, GroupNode, ItemFilter, RunContext, ShowMode, StatusFilter, ToldKind } from './logic/queries/check-grouping/check-grouping.type';
 export { filterChecks } from './logic/queries/check-grouping/filter-checks';
 export { isListedRow } from './logic/queries/check-grouping/is-listed-row';
 export { smallKeyDoorsOf } from './logic/queries/check-grouping/small-key-doors-of';

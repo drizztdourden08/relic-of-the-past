@@ -50,6 +50,7 @@ bool GameHook_DrawSpriteAsGrant(int k, int grant, int x_adj, int y_adj);
 // being picked up (standing_overrides.c, used by gba_altar_sword.c): the assigned id of sprite
 // |k| or -1, its picture moved by the two offsets, and its grant alone.
 int GameHook_StandingOverrideItem(int k);
+int GameHook_PeekNpcGrantFireId(uint8 vanilla_item);
 bool GameHook_DrawStandingOverrideAt(int k, int x_adj, int y_adj);
 bool GameHook_OverrideAltarGrant(int k);
 

@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "群れ",
   "block.enemies.preset.packs.help": "部屋ごとに新しい一種類の敵でいっぱいになります。",
   "block.enemies.preset.heavy": "手ごわい敵",
-  "block.enemies.preset.heavy.help": "兵士と大きな敵が中心で、カギの持ち主も変わります。"
+  "block.enemies.preset.heavy.help": "兵士と大きな敵が中心で、カギの持ち主も変わります。",
+  "block.tracker": "トラッカーが教えること",
+  "block.tracker.help": "このシードでトラッカーが見せてよい範囲です。プレイヤーはこれより少なくだけできます。",
+  "block.tracker.tells": "トラッカーが教えること",
+  "block.tracker.tells.everything": "すべて",
+  "block.tracker.tells.revealed": "明らかになったもの",
+  "block.tracker.tells.kinds": "種類だけ",
+  "block.tracker.tells.places": "場所だけ",
+  "block.tracker.tells.counts": "数だけ",
+  "block.tracker.tells.everything.help": "プレイヤーが決めます。すべてのアイテムを表示できます。",
+  "block.tracker.tells.revealed.help": "見つけたもの、見たもの、教えてもらったものを名前と絵で表示します。",
+  "block.tracker.tells.kinds.help": "見つけたものは名前で表示します。見たものと教えてもらったものは、重要、便利、その他だけを示します。",
+  "block.tracker.tells.places.help": "チェックと、開いているか済んだかだけです。アイテムは表示しません。",
+  "block.tracker.tells.counts.help": "エリアごとの残りの数だけです。名前も、今行けるかどうかも表示しません。",
+  "block.tracker.preview.locked": "目標を達成するまで、ネタバレログは開きません。"
 }

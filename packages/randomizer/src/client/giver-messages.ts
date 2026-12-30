@@ -11,6 +11,7 @@ import type { LocationKey } from '../world/location-key';
 import { checkIdOfLocation } from '../world/location-record';
 import { itemTextAt } from './item-text-at';
 import type { PlanHintLine } from './hint-messages.type';
+import { toldByGiver } from './told-by-giver';
 import { scopeFlagsOfStats } from './plan-scope-flags';
 import type { ReceiptTextSources } from './receipt-plan-messages.type';
 import { isLockedVanilla } from './scope-lock';
@@ -34,12 +35,13 @@ const appendGiverLines = (placement: Placement, lines: ReceiptLine[], receiptSou
   return GIVER_LINES
     .filter(({ location, beforeSale }) => givesAnotherItem(location, placement, flags)
       || (beforeSale === true && placement.sellers?.[location] !== undefined))
-    .map(({ messageId, location, says, room, beforeSale }) => {
+    .map((line) => {
+      const { messageId, location, says, room, beforeSale } = line;
       const terms = placement.sellers?.[location];
       const name = itemTextAt(location, sources, foreignItemOf);
       const told = beforeSale === true ? sellerItemText(terms?.says ?? 'names', placement.locations[location], name, voice) : name;
       lines.push(giverLineOf(says, { item: told, price: String(terms?.price ?? vanillaPriceOf(location)) }, voice));
-      return { vanillaId: messageId, index: lines.length - 1, room };
+      return { vanillaId: messageId, index: lines.length - 1, room, tells: toldByGiver(line, terms?.says) };
     });
 };
 

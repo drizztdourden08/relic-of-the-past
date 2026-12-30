@@ -306,5 +306,8 @@
   "sprite-picker.group": "Grupo de sprites",
   "setting-block.details": "Detalles",
   "setting-block.place": "Lugar",
-  "setting-block.shared": "Un solo ajuste para todos los lugares"
+  "setting-block.shared": "Un solo ajuste para todos los lugares",
+  "tracker.kind.important": "Algo importante",
+  "tracker.kind.useful": "Algo útil",
+  "tracker.kind.other": "Otra cosa"
 }

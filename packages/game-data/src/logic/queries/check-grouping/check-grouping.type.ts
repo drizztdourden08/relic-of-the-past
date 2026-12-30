@@ -7,6 +7,8 @@ import type { PlaceCounts } from '../shared-place';
 
 type GroupDimension = 'world' | 'area' | 'location' | 'dungeon' | 'screen' | 'type' | 'content' | 'sphere';
 
+type ToldKind = 'important' | 'useful' | 'other';
+
 interface RunContext {
   kind?: RunKind;
   placedItems?: ReadonlyMap<string, ItemId>;
@@ -16,6 +18,9 @@ interface RunContext {
   liveItems?: ReadonlyMap<string, ItemId>;
   hidesClosed?: boolean;
   untold?: ReadonlySet<string>;
+  itemKinds?: ReadonlyMap<string, ToldKind>;
+  hidesItems?: boolean;
+  hidesPlaces?: boolean;
   leftOpen?: ReadonlySet<string>;
   tricks?: ReadonlyMap<string, string>;
   places?: PlaceCounts;
@@ -81,4 +86,5 @@ export type {
   ItemFilter,
   ShowMode,
   StatusFilter,
+  ToldKind,
 };

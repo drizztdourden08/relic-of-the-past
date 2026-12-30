@@ -1,5 +1,6 @@
 /* @layer shared-game @kind constants */
 import type { GiverLine } from './giver-line.type';
+import type { GiverTextKey } from './giver-texts/giver-texts.type';
 
 const GIVER_LINES: readonly GiverLine[] = [
   { messageId: 14, location: 'check-017', says: 'uncle' },
@@ -27,4 +28,8 @@ const GIVER_LINES: readonly GiverLine[] = [
   { messageId: 280, location: 'big-bomb-shop-shelf_center-slot_1', says: 'bombShopWithSuperBomb' },
 ];
 
-export { GIVER_LINES };
+const NAMELESS_GIVER_LINES: ReadonlySet<GiverTextKey> = new Set([
+  'zoraGreets', 'merchantSoldOut', 'smithsWelcome', 'smithsAlone', 'smithsTogether', 'smithsAskAgain', 'bombShop', 'bombShopWithSuperBomb',
+]);
+
+export { GIVER_LINES, NAMELESS_GIVER_LINES };

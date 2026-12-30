@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "Rudel",
   "block.enemies.preset.packs.help": "Jeder Raum ist voll von einer neuen Art.",
   "block.enemies.preset.heavy": "Schwere Gesellschaft",
-  "block.enemies.preset.heavy.help": "Meist Soldaten und große Gegner, und die Schlüssel wechseln den Träger."
+  "block.enemies.preset.heavy.help": "Meist Soldaten und große Gegner, und die Schlüssel wechseln den Träger.",
+  "block.tracker": "Was der Tracker verrät",
+  "block.tracker.help": "Wie viel dieser Seed den Tracker sagen lässt. Der Spieler kann nur weniger wählen.",
+  "block.tracker.tells": "Der Tracker verrät",
+  "block.tracker.tells.everything": "Alles",
+  "block.tracker.tells.revealed": "Was enthüllt wurde",
+  "block.tracker.tells.kinds": "Nur die Art",
+  "block.tracker.tells.places": "Nur die Orte",
+  "block.tracker.tells.counts": "Nur wie viele",
+  "block.tracker.tells.everything.help": "Der Spieler entscheidet. Alle Gegenstände lassen sich zeigen.",
+  "block.tracker.tells.revealed.help": "Gegenstände, die du gefunden, gesehen oder erfahren hast, mit Name und Bild.",
+  "block.tracker.tells.kinds.help": "Gefundenes mit Namen. Gesehenes und Erfahrenes nur als wichtig, nützlich oder anderes.",
+  "block.tracker.tells.places.help": "Die Checks und ob sie offen oder erledigt sind, nie ein Gegenstand.",
+  "block.tracker.tells.counts.help": "Wie viele Checks in jedem Gebiet übrig sind. Keine Namen und nicht, was erreichbar ist.",
+  "block.tracker.preview.locked": "Das Spoiler-Log bleibt zu, bis das Ziel erreicht ist."
 }

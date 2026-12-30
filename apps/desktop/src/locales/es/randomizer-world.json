@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "Manadas",
   "block.enemies.preset.packs.help": "Cada sala está llena de un tipo nuevo.",
   "block.enemies.preset.heavy": "Compañía pesada",
-  "block.enemies.preset.heavy.help": "Sobre todo soldados y enemigos grandes, y las llaves cambian de portador."
+  "block.enemies.preset.heavy.help": "Sobre todo soldados y enemigos grandes, y las llaves cambian de portador.",
+  "block.tracker": "Lo que dice el tracker",
+  "block.tracker.help": "Cuánto deja decir esta seed al tracker. El jugador solo puede elegir menos.",
+  "block.tracker.tells": "El tracker dice",
+  "block.tracker.tells.everything": "Todo",
+  "block.tracker.tells.revealed": "Lo que se ha revelado",
+  "block.tracker.tells.kinds": "Solo el tipo",
+  "block.tracker.tells.places": "Solo los lugares",
+  "block.tracker.tells.counts": "Solo cuántos",
+  "block.tracker.tells.everything.help": "El jugador decide. Se pueden mostrar todos los objetos.",
+  "block.tracker.tells.revealed.help": "Los objetos que encontraste, viste o te contaron, con nombre e imagen.",
+  "block.tracker.tells.kinds.help": "Lo encontrado con su nombre. Lo que viste o te contaron, solo como importante, útil u otro.",
+  "block.tracker.tells.places.help": "Los checks y si están abiertos o hechos, nunca un objeto.",
+  "block.tracker.tells.counts.help": "Cuántos checks quedan en cada zona. Sin nombres y sin decir qué está a tu alcance.",
+  "block.tracker.preview.locked": "El registro de spoilers sigue cerrado hasta alcanzar el objetivo."
 }

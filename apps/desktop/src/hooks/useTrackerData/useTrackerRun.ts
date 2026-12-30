@@ -1,23 +1,25 @@
 /* @layer renderer-lib @kind hook */
 import { useMemo } from 'react';
-import { useProfilesStore, useText } from '@drizztdourden08/brock-react';
+import { useText } from '@drizztdourden08/brock-react';
 import { liveChestItems } from '@rotp/game-data';
 import type { RunContext } from '@rotp/game-data';
+import { TELLS_EVERYTHING, leastTelling } from '@rotp/randomizer';
+import { toldRun } from '@app/game/told';
 import { namedPlacementView } from '../../game/randomizer-client';
 import type { NamedPlacementView } from '../../game/randomizer-client';
 import { useGameUIStore } from '../../stores/game-ui-store';
 import { useLeftOpenStore } from '../../stores/left-open-store';
 import { useStreamerMode } from '../useStreamerMode';
-import { closedKept } from './closed-kept';
-import { hideUnopened } from './hide-unopened';
+import { useTrackerTells } from '../useTrackerTells';
 import { prizesKept } from './prizes-kept';
 import { shownCheckTexts } from './shown-check-texts';
 import { untoldPrizesOf } from './untold-prizes-of';
+import { useRunFacts } from './useRunFacts';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
 import { NO_CHECKS } from './use-tracker-data.constants';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
-  const { session, runKind, checkRecords, inventory, completed, opened, tellsPrizes } = inputs;
+  const { session, runKind, checkRecords, inventory, completed, opened, tellsAll } = inputs;
   const { placement } = session;
   const streaming = useStreamerMode();
   const foreignOwners = streaming ? undefined : session.foreignOwners;
@@ -33,20 +35,22 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
   );
   const compasses = useGameUIStore((state) => state.dungeonProgress.compasses);
   const untold = useMemo(
-    () => (tellsPrizes ? NO_CHECKS : untoldPrizesOf({ placement, compasses, opened })), [tellsPrizes, placement, compasses, opened],
+    () => (tellsAll ? NO_CHECKS : untoldPrizesOf({ placement, compasses, opened })), [tellsAll, placement, compasses, opened],
   );
-  const isRace = useProfilesStore((s) => s.active?.race !== undefined);
+  const telling = useTrackerTells(placement);
+  const tells = tellsAll ? TELLS_EVERYTHING : leastTelling([telling.tells, streaming ? 'revealed' : TELLS_EVERYTHING]);
+  const facts = useRunFacts({ placement, opened, untold, isStreaming: streaming });
   const run: RunContext = useMemo(() => {
     if (!placement) return { kind: runKind, liveItems, shownTexts: shownCheckTexts };
-    if (streaming && !isRace) return { ...hideUnopened(placementView, opened), leftOpen, shownTexts: shownCheckTexts };
-    return prizesKept(closedKept({
+    const whole = prizesKept({
       kind: runKind, placedItems: placementView.itemByCheck,
       foreignItems: placementView.foreignByCheck, itemPictures: placementView.pictureByCheck, spheres: placementView.sphereByCheck,
       leftOpen, shownTexts: shownCheckTexts,
-    }, isRace ? opened : null), untold);
-  }, [placement, runKind, placementView, liveItems, streaming, isRace, opened, leftOpen, untold]);
+    }, untold);
+    return toldRun(whole, tells, facts);
+  }, [placement, runKind, placementView, liveItems, leftOpen, untold, tells, facts]);
 
-  return { placementView, run };
+  return { placementView, run, telling };
 };
 
 export { useTrackerRun };

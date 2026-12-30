@@ -32,7 +32,7 @@ const readStreamToasts = (): StreamNotice[] => {
   if (shown.length === 0) return [];
   const run = shownRun();
   return inGameLanguage(() => [
-    ...inShownOrder(checks, shown).map((entry) => checkToast(entry, run)),
+    ...(run.hidesPlaces === true ? [] : inShownOrder(checks, shown)).map((entry) => checkToast(entry, run)),
     ...inShownOrder(notices, shown).filter(({ notice }) => !HIDDEN_NOTICE_KINDS.has(notice.kind)).map(shownNotice),
   ]);
 };

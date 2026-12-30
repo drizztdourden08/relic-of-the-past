@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Os trackers, as notificações e o menu de pausa mostram os nomes dos pacotes de nomes deste perfil, quando existe um nome no idioma da aplicação. Desligado mostra os nomes habituais.",
   "section.extra-games.title": "Jogos novos",
   "grove-games.label": "Jogos na clareira",
-  "grove-games.description": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo Sombrio. Em uma seed, as opções do randomizer decidem."
+  "grove-games.description": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo Sombrio. Em uma seed, as opções do randomizer decidem.",
+  "tracker-hides.label": "Esconder itens não descobertos",
+  "tracker-hides.description": "O rastreador mostra um item quando o jogo já falou dele. Desativado, mostra o que há em cada check de uma seed.",
+  "tracker-hides-to.label": "O que continua visível",
+  "tracker-hides-to.description": "Quanto o rastreador diz enquanto esconde itens não descobertos."
 }

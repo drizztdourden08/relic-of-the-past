@@ -11,5 +11,11 @@
   "closed.label": "Une fois fermé",
   "closed.description": "Continuer à notifier quand ce suivi est fermé",
   "goal.all": "But",
-  "goal.some": "But, {count} au choix"
+  "goal.some": "But, {count} au choix",
+  "tells.label": "Cacher les objets non découverts",
+  "tells.description": "Montre un objet dès que le jeu vous en a parlé.",
+  "tells.revealed": "Révélé : trouvé, vu au sol ou sur une étagère, annoncé par un indice, un voyant ou un personnage, montré par une boussole ou donné dans la salle Archipelago.",
+  "tells.locked": "Cette seed le fixe : {level}.",
+  "tells.level.label": "Ce qui reste visible",
+  "tells.level.description": "Ce que le suivi dit pendant qu'il cache. Une seed peut fixer le maximum."
 }

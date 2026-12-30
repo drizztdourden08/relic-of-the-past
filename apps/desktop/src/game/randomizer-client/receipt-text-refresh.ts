@@ -75,8 +75,8 @@ const startSessionReceiptTexts = (
       return { askMessageId: idOf(at?.ask), refuseMessageId: idOf(at?.refuse), awardMessageId: idOf(at?.award) };
     },
     minigamePriceMessagesOf: minigameMessagesOf(first.minigameLines, idOrNative),
-    hintMessages: messageIds === null ? [] : first.hintLines.map(({ vanillaId, index, room }) =>
-      ({ vanillaId, messageId: itemAt(messageIds, index), room })),
+    hintMessages: messageIds === null ? [] : first.hintLines.map(({ vanillaId, index, room, tells }) =>
+      ({ vanillaId, messageId: itemAt(messageIds, index), room, tells })),
     stop,
   };
 };

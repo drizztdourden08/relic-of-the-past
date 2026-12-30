@@ -11,7 +11,7 @@ const countedNames = (names: readonly string[]): string =>
   }).join(', ');
 
 const gatheredItemsOf = ({ gifts }: GatheredChecks, run: RunContext | undefined): DisplayItem => {
-  const items = gifts.map(({ check, item }) => displayItemOf(item, run?.foreignItems?.get(check.id)));
+  const items = gifts.map(({ check, item }) => displayItemOf(item, run?.foreignItems?.get(check.id), run?.itemKinds?.get(check.id)));
   const names = items.flatMap(({ name }) => (name === undefined ? [] : [name]));
   return { shownId: items.find(({ shownId }) => shownId !== undefined)?.shownId, name: names.length === 0 ? undefined : countedNames(names) };
 };

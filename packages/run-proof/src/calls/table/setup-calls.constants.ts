@@ -9,7 +9,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmClearMinigamePrices', 'WasmClearMovedEntrances', 'WasmClearNpcGrantOverrides', 'WasmClearPlayerSprite', 'WasmClearPondDemands',
   'WasmClearPondPlan', 'WasmClearProgressiveTiers', 'WasmClearQuiverIcon', 'WasmClearRetroBow', 'WasmClearRetroShelves', 'WasmClearRoomPatches',
   'WasmClearScriptedGrantOverrides', 'WasmClearSeedGoal', 'WasmClearSeedPots', 'WasmClearSessionDialogue', 'WasmClearShopSlotOverrides',
-  'WasmClearSpriteReplaceTable', 'WasmClearStandingOverrides', 'WasmClearStartItems', 'WasmClearTelepathicHints', 'WasmClearTraps',
+  'WasmClearSeenItems', 'WasmClearSpriteReplaceTable', 'WasmClearStandingOverrides', 'WasmClearStartItems', 'WasmClearTelepathicHints', 'WasmClearTraps',
   'WasmClearUpgradeIcons', 'WasmClearWalletJumpTable', 'WasmClearWishPondPlan', 'WasmMoveEntrance', 'WasmSetArchery', 'WasmSetArcheryGoal',
   'WasmSetArcheryPay', 'WasmSetArenaBoss', 'WasmSetBatGrantOverride', 'WasmSetBushAmbush', 'WasmSetBushRules', 'WasmSetBushSeed',
   'WasmSetBushShare', 'WasmSetCapacityBonus', 'WasmSetCapacityFixedLine', 'WasmSetCapacityGrantOverride', 'WasmSetCapacityPlanJump',

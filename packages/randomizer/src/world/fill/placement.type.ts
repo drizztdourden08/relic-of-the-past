@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { ToldKind } from '@rotp/game-data';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
 import type { StartGear } from '../start-of-game';
@@ -59,6 +60,7 @@ interface Placement extends SeedTwists {
   startItems?: readonly ItemKey[];
   startGear?: StartGear;
   telepathicHints?: readonly TelepathicHint[];
+  foreignKinds?: Readonly<Partial<Record<LocationKey, ToldKind>>>;
   spheres: PlacementSphere[];
   stats: PlacementStats;
 }

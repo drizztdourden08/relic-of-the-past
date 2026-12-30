@@ -249,5 +249,7 @@
   "setting.pathStrength": "väg, stig, rutt, guide, ljusband, styrka, ljus, svag, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "väg, stig, rutt, guide, ljusband, rörelse, stilla, animation, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "väg, stig, rutt, guide, ljusband, dold, hemlig, vägg, bomb, sten, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "väg, stig, rutt, guide, ljusband, skärmar, antal, avstånd, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "väg, stig, rutt, guide, ljusband, skärmar, antal, avstånd, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "spårare, kontroller, dölj, oupptäckta, föremål, tips, avslöjat, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "spårare, kontroller, nivå, namn, slag, platser, hur många, tracker checks level names kinds places counts"
 }

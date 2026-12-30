@@ -9,7 +9,7 @@ import { CLOSED_PANELS } from '../../compounds/ChecksTracker';
 import { useWidgetPref } from '@drizztdourden08/brock-react';
 import type { TrackerDataOptions } from './use-tracker-data.type';
 import {
-  DEFAULT_GROUPING, EMPTY_FILTER, NO_COMPLETED, NO_GROUPS, NO_ITEMS,
+  AREAS_ONLY, DEFAULT_GROUPING, EMPTY_FILTER, NO_COMPLETED, NO_GROUPS, NO_ITEMS,
 } from './use-tracker-data.constants';
 import { assumedIdsOf } from './assumed-ids-of';
 import { useAskedTricks } from './useAskedTricks';
@@ -19,10 +19,11 @@ import { useSessionState } from './useSessionState';
 import { useTrackerRun } from './useTrackerRun';
 import { useTrackerStatuses } from './useTrackerStatuses';
 import { countTrackerStats } from './count-tracker-stats';
+import { withoutReach } from './without-reach';
 
 const useTrackerData = (options: TrackerDataOptions = {}) => {
   const {
-    initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null, gathersPlaces = false, tellsPrizes = false,
+    initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null, gathersPlaces = false, tellsAll = false,
   } = options;
 
   const feed = useTrackerFeed();
@@ -49,12 +50,16 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
   const inventory = useMemo(() => (feed ? new Set(feed.held as readonly ItemId[]) : NO_ITEMS), [feed]);
   const completed = (feed?.completed ?? NO_COMPLETED) as ReadonlySet<CheckId>;
 
-  const { checkRecords, effectiveCheckRecords, snapshot } = useTrackerStatuses({ placement, reading });
-  const opened = useMemo(() => new Set([...snapshot].flatMap(([id, status]) => (status === 'completed' ? [id] : []))), [snapshot]);
-  const { placementView, run: wholeRun } = useTrackerRun({
-    session: sessionState, runKind, checkRecords, inventory, completed, opened, tellsPrizes,
+  const { checkRecords, effectiveCheckRecords, snapshot: wholeSnapshot } = useTrackerStatuses({ placement, reading });
+  const opened = useMemo(() => new Set([...wholeSnapshot].flatMap(([id, status]) => (status === 'completed' ? [id] : []))), [wholeSnapshot]);
+  const { placementView, run: wholeRun, telling } = useTrackerRun({
+    session: sessionState, runKind, checkRecords, inventory, completed, opened, tellsAll,
   });
 
+  const hidesPlaces = wholeRun.hidesPlaces === true;
+  const snapshot = useMemo(() => (hidesPlaces ? withoutReach(wholeSnapshot) : wholeSnapshot), [hidesPlaces, wholeSnapshot]);
+  const usedFilter = hidesPlaces ? EMPTY_FILTER : filter;
+  const usedGrouping = hidesPlaces ? AREAS_ONLY : grouping;
   const tricks = useAskedTricks({ placement, feed, checks: effectiveCheckRecords, assumed });
   const run: RunContext = useMemo(
     () => ({ ...wholeRun, tricks, ...(gathersPlaces ? { places: placeCountsOf(effectiveCheckRecords, snapshot) } : {}) }),
@@ -62,17 +67,17 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
   );
 
   const stats = useMemo(
-    () => countTrackerStats(effectiveCheckRecords, filter, run, snapshot),
-    [snapshot, effectiveCheckRecords, filter, run],
+    () => countTrackerStats(effectiveCheckRecords, usedFilter, run, snapshot),
+    [snapshot, effectiveCheckRecords, usedFilter, run],
   );
 
   const filteredChecks = useMemo(
-    () => filterChecks(effectiveCheckRecords, filter, snapshot, run),
-    [effectiveCheckRecords, filter, snapshot, run],
+    () => filterChecks(effectiveCheckRecords, usedFilter, snapshot, run),
+    [effectiveCheckRecords, usedFilter, snapshot, run],
   );
   const groupTree = useMemo(
-    () => buildGroupTree(filteredChecks, snapshot, grouping, run),
-    [filteredChecks, snapshot, grouping, run],
+    () => buildGroupTree(filteredChecks, snapshot, usedGrouping, run),
+    [filteredChecks, snapshot, usedGrouping, run],
   );
 
   return {
@@ -82,7 +87,7 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
     panels, setPanels,
     expandedGroups, toggleGroup,
     snapshot, stats, groupTree, eventStatus,
-    placement, placementView, run, runKind,
+    placement, placementView, run, runKind, telling,
   };
 };
 

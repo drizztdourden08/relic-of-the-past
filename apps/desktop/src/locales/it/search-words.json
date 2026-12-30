@@ -249,5 +249,7 @@
   "setting.pathStrength": "via, percorso, guida, nastro di luce, intensità, luminoso, tenue, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "via, percorso, guida, nastro di luce, movimento, fermo, animazione, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "via, percorso, guida, nastro di luce, nascosto, segreto, muro, bomba, roccia, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "via, percorso, guida, nastro di luce, schermate, numero, distanza, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "via, percorso, guida, nastro di luce, schermate, numero, distanza, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "tracker, check, nascondere, oggetti, non scoperti, indizi, rivelato, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "tracker, check, livello, nomi, tipo, luoghi, quanti, tracker checks level names kinds places counts"
 }

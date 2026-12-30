@@ -249,5 +249,7 @@
   "setting.pathStrength": "道, ルート, 案内, 光の帯, 明るさ, 濃い, 薄い, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "道, ルート, 案内, 光の帯, 動き, 静止, アニメーション, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "道, ルート, 案内, 光の帯, 隠し, 秘密, 壁, 爆弾, 岩, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "道, ルート, 案内, 光の帯, 画面, 数, 距離, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "道, ルート, 案内, 光の帯, 画面, 数, 距離, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "トラッカー, チェック, 隠す, 未発見, アイテム, ヒント, シード, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "トラッカー, チェック, 名前, 種類, 場所, 数, tracker checks level names kinds places counts"
 }

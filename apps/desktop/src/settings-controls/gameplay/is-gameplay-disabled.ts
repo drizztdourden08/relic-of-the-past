@@ -11,6 +11,7 @@ const isGameplaySettingDisabled = (key: string, settings: GameSettings): boolean
   if (key === 'turboSpeed') return !settings.turboEnabled;
   if (PATH_LOOK_KEYS.has(key)) return !settings.pathOnClick;
   if (RUN_RULE_KEYS.has(key)) return !settings.runTimerEnabled;
+  if (key === 'trackerHidesTo') return !settings.trackerHides;
   if (key === 'mapOnSelect') return controlSchemeOf(settings) === 'modern';
   return false;
 };

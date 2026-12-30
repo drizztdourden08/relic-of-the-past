@@ -11,6 +11,8 @@ import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useLeftOpenStore } from '@app/stores/left-open-store';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
 import type { PathGuideShown } from '@app/stores/path-guide-store';
+import { useToldStore } from '@app/stores/told-store';
+import type { ToldFacts } from '@app/stores/told-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
 import { readNamesSlice } from './read-names-slice';
 import { readSessionSlice } from './read-session-slice';
@@ -43,6 +45,9 @@ const shareGameWithWidgets = (): void => {
   shareWithWidgets(usePathGuideStore, {
     kind: MIRROR_SLICE.path,
     pick: ({ target, news, screens, palace, trick, landing }): PathGuideShown => ({ target, news, screens, palace, trick, landing }),
+  });
+  shareWithWidgets(useToldStore, {
+    kind: MIRROR_SLICE.told, pick: ({ named, kinds, looks, isFinished }): ToldFacts => ({ named, kinds, looks, isFinished }),
   });
 };
 

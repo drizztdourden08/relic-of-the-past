@@ -121,5 +121,6 @@
   "presets.own-setting": "自分の設定",
   "presets.more": "プリセットの操作",
   "tracker.trick.title": "テクニックを使えば開きます：{tricks}",
-  "tracker.badge.trick": "テクニック"
+  "tracker.badge.trick": "テクニック",
+  "spoiler.locked": "このシードのネタバレログは、目標を達成するまで開きません。"
 }

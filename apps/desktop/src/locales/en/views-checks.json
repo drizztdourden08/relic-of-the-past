@@ -11,5 +11,11 @@
   "closed.label": "While closed",
   "closed.description": "Keep notifying while this tracker is closed",
   "goal.all": "Goal",
-  "goal.some": "Goal, any {count} of these"
+  "goal.some": "Goal, any {count} of these",
+  "tells.label": "Hide undiscovered items",
+  "tells.description": "Shows an item once the game has told you about it.",
+  "tells.revealed": "Revealed: found, seen lying in the open or on a shelf, told by a hint, a fortune teller or a person, shown by a compass, or hinted in the Archipelago room.",
+  "tells.locked": "This seed sets it: {level}.",
+  "tells.level.label": "What stays visible",
+  "tells.level.description": "How much the tracker tells while it hides. A seed can set the most it may tell."
 }

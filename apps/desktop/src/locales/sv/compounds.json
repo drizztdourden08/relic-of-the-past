@@ -306,5 +306,8 @@
   "sprite-picker.group": "Spritegrupp",
   "setting-block.details": "Detaljer",
   "setting-block.place": "Plats",
-  "setting-block.shared": "En inställning för alla platser"
+  "setting-block.shared": "En inställning för alla platser",
+  "tracker.kind.important": "Något viktigt",
+  "tracker.kind.useful": "Något användbart",
+  "tracker.kind.other": "Något annat"
 }

@@ -11,5 +11,11 @@
   "closed.label": "När stängd",
   "closed.description": "Fortsätt avisera medan spåraren är stängd",
   "goal.all": "Mål",
-  "goal.some": "Mål, {count} av dessa"
+  "goal.some": "Mål, {count} av dessa",
+  "tells.label": "Dölj oupptäckta föremål",
+  "tells.description": "Visar ett föremål när spelet har berättat om det.",
+  "tells.revealed": "Avslöjat: hittat, sett ligga framme eller på en hylla, berättat av ett tips, en spåman eller en person, visat av en kompass eller tipsat i Archipelago-rummet.",
+  "tells.locked": "Seeden bestämmer: {level}.",
+  "tells.level.label": "Det som syns",
+  "tells.level.description": "Hur mycket spåraren berättar medan den döljer. En seed kan bestämma det högsta."
 }

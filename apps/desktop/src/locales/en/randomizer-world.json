@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "Packs",
   "block.enemies.preset.packs.help": "Each room is full of one new kind.",
   "block.enemies.preset.heavy": "Heavy company",
-  "block.enemies.preset.heavy.help": "Mostly soldiers and large enemies, and the keys change hands."
+  "block.enemies.preset.heavy.help": "Mostly soldiers and large enemies, and the keys change hands.",
+  "block.tracker": "What the Tracker tells",
+  "block.tracker.help": "How much this seed lets the tracker say. The player can only choose less.",
+  "block.tracker.tells": "The tracker tells",
+  "block.tracker.tells.everything": "Everything",
+  "block.tracker.tells.revealed": "What was revealed",
+  "block.tracker.tells.kinds": "Only the kind",
+  "block.tracker.tells.places": "Only the places",
+  "block.tracker.tells.counts": "Only how many",
+  "block.tracker.tells.everything.help": "The player decides. All items can be shown.",
+  "block.tracker.tells.revealed.help": "Items you found, saw or were told about, with name and picture.",
+  "block.tracker.tells.kinds.help": "Found items by name. What you saw or were told about only as important, useful or other.",
+  "block.tracker.tells.places.help": "The checks and whether they are open or done, never an item.",
+  "block.tracker.tells.counts.help": "How many checks are left in each area. No names, and not what you can reach.",
+  "block.tracker.preview.locked": "The spoiler log stays closed until the goal is reached."
 }

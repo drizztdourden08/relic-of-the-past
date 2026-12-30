@@ -20,6 +20,7 @@
 // entry armed for this spot, and every seam returns false so the vendored handler runs its
 // original code byte-for-byte.
 #include "game_hooks_internal.h"
+#include "seen_items.h"
 #include "shop_table.h"
 #include "src/sprite.h"
 #include "src/sprite_main.h"
@@ -110,6 +111,13 @@ static const ShopSlotOverride *ShopEntryForSprite(int k, uint8 subtype, bool *ha
   return NULL;
 }
 
+// Draws the shelf and tells the host that its good was seen. False when the item has no art.
+static bool ShowShelf(int k, const ShopSlotOverride *entry) {
+  if (!GameHook_DrawShopShelf(k, entry->new_item, entry->currency, entry->amount)) return false;
+  SeenItems_Note(k, entry->new_item, entry->fire_id);
+  return true;
+}
+
 static bool ShopGateOpen(void) {
   return (enhanced_features3 & kFeatures3_ShopOverrides) != 0;
 }
@@ -131,7 +139,7 @@ bool GameHook_OverrideShopItem(int k) {
   const ShopSlotOverride *entry = ShopEntryForSprite(k, subtype, &handled);
   if (entry == NULL) return handled;
 
-  if (!GameHook_DrawShopShelf(k, entry->new_item, entry->currency, entry->amount))
+  if (!ShowShelf(k, entry))
     SpriteDraw_ShopItem(k);
   if (Sprite_ReturnIfInactive(k)) return true;
   Sprite_BehaveAsBarrier(k);
@@ -160,7 +168,7 @@ bool GameHook_OverrideShopCauldron(int k) {
   const ShopSlotOverride *entry = ShopEntryForSprite(k, subtype, &handled);
   if (entry == NULL) return handled;
 
-  if (!GameHook_DrawShopShelf(k, entry->new_item, entry->currency, entry->amount))
+  if (!ShowShelf(k, entry))
     DrawVanillaCauldron(k, subtype);
   if (Sprite_ReturnIfInactive(k)) return true;
   Sprite_BehaveAsBarrier(k);
@@ -184,7 +192,7 @@ bool GameHook_OverrideShopBombSlot(int k) {
   const ShopSlotOverride *entry = ShopEntryForSprite(k, subtype, &handled);
   if (entry == NULL) return handled;
 
-  if (!GameHook_DrawShopShelf(k, entry->new_item, entry->currency, entry->amount))
+  if (!ShowShelf(k, entry))
     BombShopEntity_Draw(k);
   if (Sprite_ReturnIfInactive(k)) return true;
   Sprite_BehaveAsBarrier(k);

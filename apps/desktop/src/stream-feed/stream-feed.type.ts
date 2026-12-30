@@ -2,6 +2,7 @@
 import type { SharedStore } from '@drizztdourden08/brock-react';
 import type { RunContext } from '@rotp/game-data';
 import type { RunRecord, SeedCardFacts } from '@rotp/run-record';
+import type { TrackerTells } from '@rotp/randomizer';
 import type { Demand, SliceKind, StreamSlices, StreamViewsSettings, TrackerArea } from '@rotp/stream-views';
 import type { getSessionState } from '@app/game/randomizer-client';
 import type { CardFace } from '@app/views/RunCardDialog/RunCardDialog.type';
@@ -81,6 +82,7 @@ interface CardParts {
 interface HeldRun {
   state: ReturnType<typeof getSessionState> | null;
   streaming: boolean;
+  tells: TrackerTells;
   run: RunContext;
 }
 

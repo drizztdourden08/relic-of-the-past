@@ -3,6 +3,8 @@ import { subscribeWidgetSlice } from '@drizztdourden08/brock-react';
 import { registerSessionFactory } from '@drizztdourden08/brock-randomizer/session';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
 import type { PathGuideShown } from '@app/stores/path-guide-store';
+import { useToldStore } from '@app/stores/told-store';
+import type { ToldFacts } from '@app/stores/told-store';
 import { applyNamesSlice } from './apply-names-slice';
 import { applySessionSlice } from './apply-session-slice';
 import { applySpriteSlice } from './apply-sprite-slice';
@@ -26,6 +28,7 @@ const prepareWidgetWindow = (): void => {
   subscribeWidgetSlice(MIRROR_SLICE.session, applySessionSlice);
   subscribeWidgetSlice(MIRROR_SLICE.tracker, applyTrackerSlice);
   subscribeWidgetSlice(MIRROR_SLICE.path, (shown: PathGuideShown) => usePathGuideStore.setState(shown));
+  subscribeWidgetSlice(MIRROR_SLICE.told, (told: ToldFacts) => useToldStore.setState(told));
 };
 
 export { prepareWidgetWindow };

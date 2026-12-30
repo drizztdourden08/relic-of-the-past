@@ -11,5 +11,11 @@
   "closed.label": "Quando fechado",
   "closed.description": "Continuar notificando com este rastreador fechado",
   "goal.all": "Objetivo",
-  "goal.some": "Objetivo, bastam {count}"
+  "goal.some": "Objetivo, bastam {count}",
+  "tells.label": "Esconder itens não descobertos",
+  "tells.description": "Mostra um item quando o jogo já falou dele.",
+  "tells.revealed": "Revelado: encontrado, visto no chão ou numa prateleira, contado por uma dica, um vidente ou uma pessoa, mostrado por uma bússola ou dado como dica na sala Archipelago.",
+  "tells.locked": "Esta seed define: {level}.",
+  "tells.level.label": "O que continua visível",
+  "tells.level.description": "Quanto o rastreador diz enquanto esconde. Uma seed pode definir o máximo."
 }

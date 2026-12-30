@@ -12,6 +12,7 @@
 // enforced inside the peek. Peek says nothing armed -> the caller draws vanilla art.
 #include "game_hooks_internal.h"
 #include "hd_weather.h"
+#include "seen_items.h"
 
 // The id handed to the shared receipt draw. The peek answers with the presentation item,
 // which is the right picture for a native or progressive grant. A capacity family has no
@@ -29,7 +30,10 @@ static int DrawGrantOf(uint8 vanilla_item) {
 }
 
 bool GameHook_DrawWorldItemOverride(int k, uint8 vanilla_item) {
-  return GameHook_DrawSpriteAsGrant(k, DrawGrantOf(vanilla_item), 0, 0);
+  int grant = DrawGrantOf(vanilla_item);
+  if (!GameHook_DrawSpriteAsGrant(k, grant, 0, 0)) return false;
+  SeenItems_Note(k, grant, GameHook_PeekNpcGrantFireId(vanilla_item));
+  return true;
 }
 
 // The blade this draw replaces is six 8x8 tiles at x-8/x+0 and y-8/y+0/y+8
@@ -50,7 +54,9 @@ bool GameHook_PedestalShowsItem(void) { return s_pedestal_shows_item; }
 
 bool GameHook_DrawPedestalItemOverride(int k) {
   // Vanilla grant id at this pedestal is 1 (the receive-path id its script passes).
-  s_pedestal_shows_item = GameHook_DrawSpriteAsGrant(k, DrawGrantOf(1), BLADE_AXIS_DX - RECEIPT_ART_SIDE / 2,
+  int grant = DrawGrantOf(1);
+  s_pedestal_shows_item = GameHook_DrawSpriteAsGrant(k, grant, BLADE_AXIS_DX - RECEIPT_ART_SIDE / 2,
                                                      BLADE_ART_Y + (BLADE_ART_HEIGHT - RECEIPT_ART_SIDE) / 2);
+  if (s_pedestal_shows_item) SeenItems_Note(k, grant, GameHook_PeekNpcGrantFireId(1));
   return s_pedestal_shows_item;
 }

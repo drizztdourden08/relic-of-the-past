@@ -16,7 +16,7 @@ const appendMazeLines = (
   const item = itemTextAt(MAZE_LOCATION, { items: locations, voice, shownPlayerOf }, foreignItemOf);
   const seconds = String(mazeOfSeed(seed, maze).clockSteps - 1);
   lines.push(giverLineOf('mazeStart', { item, seconds }, voice));
-  return [{ vanillaId: MAZE_START_MESSAGE, index: lines.length - 1 }];
+  return [{ vanillaId: MAZE_START_MESSAGE, index: lines.length - 1, tells: { locations: [MAZE_LOCATION], as: 'name' } }];
 };
 
 export { appendMazeLines };

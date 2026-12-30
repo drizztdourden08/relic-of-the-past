@@ -16,12 +16,12 @@ import { TrickPill } from './TrickPill';
 import { SwapBadge } from './SwapBadge';
 import './CheckCard.css';
 
-const CheckCard = ({ check, status, item, foreignItem, picture, now, leftOpen, tricks, tailAt, path }: CheckCardProps) => {
+const CheckCard = ({ check, status, item, foreignItem, picture, kind, now, leftOpen, tricks, tailAt, path }: CheckCardProps) => {
   const t = useT();
   const isEvent = check.kind === 'event';
   const text = useText();
   const place = readTextIn(text, () => checkName(check));
-  const { shownId, name } = readTextIn(text, () => displayItemOf(item, foreignItem));
+  const { shownId, name } = readTextIn(text, () => displayItemOf(item, foreignItem, kind));
   const sprite = cardSpriteOf(isEvent, shownId, foreignItem === undefined ? undefined : picture);
 
   return (

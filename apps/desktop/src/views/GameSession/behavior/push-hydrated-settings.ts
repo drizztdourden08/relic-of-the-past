@@ -5,6 +5,7 @@ import { syncControlSettings } from '@app/stores/control-scheme-store';
 import { syncHudStore } from '@app/settings-effects/sync-hud-store';
 import { syncDialogStore } from '@app/settings-effects/sync-dialog-store';
 import { syncTitleStore } from '@app/settings-effects/sync-title-store';
+import { syncTrackerTells } from '@app/settings-effects/sync-tracker-tells';
 import type { SettingsBridgeDeps } from '@app/settings-effects/settings-effects.type';
 import type { AppSettings } from '@app/settings.type';
 
@@ -12,6 +13,7 @@ const pushHydratedSettings = (merged: AppSettings, callbacks: SettingsBridgeDeps
   syncHudStore(merged);
   syncDialogStore(merged);
   syncTitleStore(merged);
+  syncTrackerTells(merged);
   syncControlSettings(merged);
   callbacks.onWindowModeChange?.(merged.windowMode);
   callbacks.onConstraintSettingsChange?.(merged.viewportConstraint, merged.aspectRatio);
