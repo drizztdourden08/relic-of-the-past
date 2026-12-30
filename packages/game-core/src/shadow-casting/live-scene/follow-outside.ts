@@ -12,7 +12,8 @@ const clearnessOf = (project: ShadowCastingProject, core: CoreLightFrame): numbe
 
 const followOutside = ({ renderer, arrival, places, state }: Outside, frame: LiveFrame): boolean => {
   const { project, core, time } = frame, isWanted = weatherNow.at(time).grove === 0 && isLit(project, core);
-  if (isCut(places.area(), core)) {
+  const isLeft = core.isBlack && places.list().length > 0 && places.area() !== core.area;
+  if (isLeft || isCut(places.area(), core)) {
     arrival.start();
     state.strength = 0;
     places.clear();

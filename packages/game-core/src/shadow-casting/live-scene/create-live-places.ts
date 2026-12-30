@@ -4,13 +4,13 @@ import type { CoreLightFrame } from '../core-frame';
 import type { ShadowRenderer } from '../renderer';
 import { comingPlace } from './coming-place';
 import { createCrossing } from './create-crossing';
-import { FIRST_SCROLL_STEP, KEPT_PLACES, LOOK_EVERY_FRAMES, NO_AREA, SCROLL_MODULES, TILES_READY_STEP } from './live-scene.constants';
+import { KEPT_PLACES, LOADING_STEPS, LOOK_EVERY_FRAMES, NO_AREA, SCROLL_MODULES } from './live-scene.constants';
 import { inAHurry } from './in-a-hurry';
 import type { ComingPlace, LivePlace, LivePlaces } from './live-scene.type';
 import { sameWords } from './same-words';
 
 const isLoading = ({ mainModule, submodule }: CoreLightFrame): boolean =>
-  SCROLL_MODULES.has(mainModule) && submodule >= FIRST_SCROLL_STEP && submodule < TILES_READY_STEP;
+  SCROLL_MODULES.has(mainModule) && LOADING_STEPS.has(submodule);
 
 const createLivePlaces = (renderer: ShadowRenderer): LivePlaces => {
   const now: { places: LivePlace[]; kept: LivePlace[]; coming: ComingPlace | null; sinceLook: number } = { places: [], kept: [], coming: null, sinceLook: 0 };
