@@ -111,6 +111,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hdGround: false,
   hdStone: false,
   hdWater: false,
+  pictureSwipeSeconds: 1.6,
   hideSpaceBeyondWalls: true,
   clearOldRoomEnemies: false,
 

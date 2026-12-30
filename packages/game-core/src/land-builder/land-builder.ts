@@ -1,6 +1,6 @@
-/* @layer renderer-lib @kind state */
-import { createLandBuilder } from '@rotp/game-core/land-builder';
+/* @layer bridge-wasm @kind state */
 import { askLandWorker } from './ask-land-worker';
+import { createLandBuilder } from './create-land-builder';
 
 const landBuilder = createLandBuilder(askLandWorker());
 

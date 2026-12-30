@@ -126,6 +126,12 @@ const DUTCH_TEXTS: TranslatedTexts = {
       bee: { one: 'een bij in een fles', other: '{count} bijen in flessen' },
     },
     pronoun: null,
+    free: {
+      ask: ['Het water bewaart een geschenk voor je. Dit is gratis.', 'Dit geschenk is gratis.'],
+      prompt: ['Neem je het aan?'],
+      yes: 'Ik neem het aan',
+      award: ['Dit geschenk is voor jou.'],
+    },
     itemAsk: [
       'Het water bewaart een geschenk voor je. Laat me eerst dit zien: {item}. Je krijgt het meteen terug.',
       'Het water bewaart een geschenk voor je. Laat me eerst dit zien: {item}.',

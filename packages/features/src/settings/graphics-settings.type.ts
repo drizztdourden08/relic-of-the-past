@@ -25,6 +25,7 @@ interface GraphicsSettings {
   hdGround: boolean;
   hdStone: boolean;
   hdWater: boolean;
+  pictureSwipeSeconds: number;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;
   coloredRupees: boolean;

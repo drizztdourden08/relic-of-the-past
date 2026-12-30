@@ -39,12 +39,12 @@ const bakeBeams = ({ gl, passes }: Renderer, { scene, textures, layers, baked }:
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
   for (const window of scene.windows) {
-    const { x, y, faces, foot, hasGlass, gain, color, share } = window, sun = sunAt(faces, day);
+    const { x, y, faces, foot, doorway, hasGlass, gain, color, share } = window, sun = sunAt(faces, day);
     passes.beam.run({
       target, box: [0, 0, width, height], scissor: boxOf(window, width),
       textures: { u_surface: textures.surface, u_plan: textures.plan, u_glass: textures.glass },
-      vectors: { u_size: [width, height], u_face: faces, u_middle: [x, y], u_sunlight: times(day.sun, share * gain * sun.share), u_skylight: times(day.sky, share, color) },
-      floats: { u_foot: foot, u_lean: sun.lean, u_steep: sun.steep, u_soft: day.soft, u_hasGlass: hasGlass && sun.share > 0 ? 1 : 0 },
+      vectors: { u_size: [width, height], u_face: faces, u_middle: [x, y], u_sunlight: times(day.sun, share * gain * sun.share), u_skylight: times(day.sky, share, color), u_doorlight: [...day.door] },
+      floats: { u_foot: foot, u_doorway: doorway, u_lean: sun.lean, u_steep: sun.steep, u_soft: day.soft, u_hasGlass: hasGlass && sun.share > 0 ? 1 : 0 },
     });
   }
   gl.disable(gl.BLEND);
