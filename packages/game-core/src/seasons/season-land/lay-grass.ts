@@ -11,8 +11,8 @@ const layGrass = ({ width, height, marks }: LandDraft, { kinds }: GroundKinds): 
   for (let cell = 0; cell < width * height; cell += 1) {
     const at = cell * MARK_CHANNELS, kind = kinds[cell] ?? 0;
     if (marks[at] !== LAND_CLASS.none || kind === KIND.none) continue;
-    const isGreen = GREEN_KINDS.has(kind), isThing = STANDING_KINDS.has(kind);
-    if (isThing) marks[at] = LAND_CLASS.thing;
+    const isGreen = GREEN_KINDS.has(kind), isStanding = STANDING_KINDS.has(kind);
+    if (isStanding) marks[at] = LAND_CLASS.standing;
     else if (isGreen || isNearGreen(cell % width, Math.floor(cell / width))) marks[at] = LAND_CLASS.grass;
     if (kind === KIND.grass) marks[at + 1] = OPEN_GRASS;
   }

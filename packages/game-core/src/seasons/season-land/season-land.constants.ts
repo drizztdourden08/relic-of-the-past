@@ -2,7 +2,7 @@
 import { INK, KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 import type { LandClass } from './season-land.type';
 
-const LAND_CLASS: Record<LandClass, number> = { none: 0, crown: 1, shrub: 2, bush: 3, hedge: 4, grass: 5, thing: 6 };
+const LAND_CLASS: Record<LandClass, number> = { none: 0, crown: 1, shrub: 2, bush: 3, hedge: 4, grass: 5, standing: 6 };
 const HEDGE_PARTS: ReadonlySet<string> = new Set([
   'object-46', 'object-47', 'object-48', 'object-49', 'object-50', 'object-51', 'object-52', 'object-53', 'object-54', 'object-55', 'object-56', 'object-57', 'object-58',
 ]);
