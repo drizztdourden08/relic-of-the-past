@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind data */
-import { GROUND_KIND } from './ground-kind';
 import { LIT_ROOTED } from './lit-at';
 import { WEATHER_HEAD } from './weather-head';
 import { WET_POOLS, WET_SOIL } from './wet-pools';
 
-const STORM_PICTURE_FRAG = `${WEATHER_HEAD}${LIT_ROOTED}${GROUND_KIND}${WET_POOLS}
+const STORM_PICTURE_FRAG = `${WEATHER_HEAD}${LIT_ROOTED}${WET_POOLS}
 uniform float u_shine;
+uniform float u_gloom;
+uniform sampler2D u_standing;
+uniform vec4 u_land;
 uniform float u_share;
 const float FIGURE_LIFT = 0.17;
 const vec3 STORM_GREY = vec3(0.92, 1.0, 1.12);
@@ -19,11 +21,13 @@ vec3 artAt(vec2 frame) {
 }
 
 vec3 artNear(vec2 frame) { return texture(u_picture, frame / u_frame).rgb; }
-float isFlat(vec2 world) {
-  uint middle = groundKind(world), above = groundKind(world - vec2(0.0, 6.0)), below = groundKind(world + vec2(0.0, 6.0));
-  return middle + above + below == 0u ? 1.0 : 0.0;
-}
 ${WET_SOIL}
+float groundShare(vec2 world) {
+  vec2 at = world - u_land.xy;
+  if (u_land.z <= 0.0 || any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, u_land.zw))) return 1.0;
+  return texelFetch(u_standing, ivec2(at), 0).r > 0.0 ? 0.0 : 1.0;
+}
+
 void main() {
   vec3 art = artAt(v_at);
   uint layer = layerAt(v_at);
@@ -34,11 +38,9 @@ void main() {
   if (layer == 6u) light += FIGURE_LIFT * u_shine * (vec3(1.0) - min(light, vec3(1.0)));
   vec3 color = paint * light;
   float dim = u_shine * (1.0 - smoothstep(0.3, 0.9, max(light.r, max(light.g, light.b))));
-  color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim);
-  if (u_shine > 0.0 && (layer == 1u || (layer == 2u && groundKind(world) == 0u))) {
-    float soil = soilAt(v_at);
-    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.006, 0.008, 0.011), world, soil * u_shine * isFlat(world));
-  }
+  color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim + 0.2 * u_gloom);
+  if (u_wet > 0.0 && layer != 6u) color = damped(color, soilAt(v_at), max(u_shine, groundShare(world)));
+  if (layer != 6u) color = withPuddle(color, light, world);
   o_color = vec4(sqrt(color), 1.0) * u_share;
 }
 `;

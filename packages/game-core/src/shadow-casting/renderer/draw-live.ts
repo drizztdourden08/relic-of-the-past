@@ -26,7 +26,7 @@ const drawLive = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   for (const [at, part] of shown.entries()) {
     const picks = renderer.picks[at];
     if (!picks) continue;
-    const live = liveLights(part, frame.lights, { quality, picks, step: fadeStep(picks, frame.time) });
+    const live = liveLights(part, frame.lights, { quality, picks, step: fadeStep(picks, frame.time), hour: frame.clock.hour });
     drawShades(renderer, frame, part, live.pairs);
     const scissor = at === 0 ? undefined : placeScissor(part, frame, target, false);
     if (scissor === null || !layers.shades || !layers.moreShades) continue;

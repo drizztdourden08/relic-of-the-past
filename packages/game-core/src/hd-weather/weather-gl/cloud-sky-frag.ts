@@ -3,9 +3,11 @@ import { CLOUD_SHADE } from './cloud-shade';
 import { WEATHER_HEAD } from './weather-head';
 
 const CLOUD_SKY_FRAG = `${WEATHER_HEAD}${CLOUD_SHADE}
+const float GRADED = 1.6;
+
 void main() {
-  float shade = cloudShade(v_at + u_world);
-  o_color = vec4(vec3(1.0 - 0.24 * shade), 1.0 - 0.08 * shade);
+  float left = 1.0 - GRADED * u_deep * cloudShade(v_at + u_world);
+  o_color = vec4(left * left);
 }
 `;
 
