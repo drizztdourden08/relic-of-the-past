@@ -18,6 +18,7 @@ interface Body {
   foot: number;
   halfWidth: number;
   depth: Depth;
+  isBlue: boolean;
   isWhirl: boolean;
   isFlat: boolean;
   isAtWater: boolean;

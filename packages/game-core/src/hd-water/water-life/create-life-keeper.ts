@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { blueCasts } from './blue-casts';
 import { bodiesOf } from './bodies-of';
 import { followBody } from './follow-body';
 import { lifeLists } from './life-lists';
@@ -30,7 +31,7 @@ const createLifeKeeper = (): LifeKeeper => {
 
   return {
     follow: (frame) => {
-      const { width, height, time } = frame, bodies = bodiesOf(frame);
+      const { width, height, time } = frame, bodies = bodiesOf(frame, blueCasts(frame));
       const stamps: StampLayer = { data: new Uint8Array(width * height), width, height };
       const pushes: Push[] = [];
       stripSplashes(frame, bodies, stamps);
