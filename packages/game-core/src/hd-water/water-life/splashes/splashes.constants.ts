@@ -17,7 +17,6 @@ const WALK_MS = 105;
 const WALK_DROPS = [[1, -1, 'white'], [2, -2, 'foam'], [1, -3, 'foam'], [3, 0, 'light'], [2, 1, 'foam']] as const;
 const SWIM_MS = 120;
 const SWIM_PHASES = 3;
-const WAKE_STEPS = 4;
 const FALL = [
   { grow: 0, gaps: 0b000000000000, crown: 3, drops: 0 },
   { grow: 1, gaps: 0b000000000000, crown: 7, drops: 9 },
@@ -33,8 +32,18 @@ const OUT = [
   { grow: 4, gaps: 0b101010101010, crown: 0, drops: 0 },
 ] as const;
 const OUT_MS = 90;
+const RISE = [
+  { grow: 0, gaps: 0b000000000000, crown: 3, drops: 4 },
+  { grow: 1, gaps: 0b000100000100, crown: 5, drops: 8 },
+  { grow: 2, gaps: 0b010010001001, crown: 3, drops: 10 },
+  { grow: 4, gaps: 0b101001010010, crown: 0, drops: 5 },
+  { grow: 5, gaps: 0b110110101101, crown: 0, drops: 0 },
+] as const;
+const RISE_MS = 80;
+const CROWNS = { fall: { looks: FALL, ms: FALL_MS }, out: { looks: OUT, ms: OUT_MS }, rise: { looks: RISE, ms: RISE_MS } } as const;
+const DRIP_COLUMNS = [-0.55, 0.3, -1, 0.75, -0.15, 1] as const;
 const CROWN = [-1, -0.62, -0.2, 0.24, 0.66, 1] as const;
 
 export {
-  CROWN, FALL, FALL_MS, FLATNESS, OUT, OUT_MS, SECTORS, STAND, STAND_MS, SWIM_MS, SWIM_PHASES, WAKE_STEPS, WALK, WALK_DROPS, WALK_MS,
+  CROWN, CROWNS, DRIP_COLUMNS, FLATNESS, SECTORS, STAND, STAND_MS, SWIM_MS, SWIM_PHASES, WALK, WALK_DROPS, WALK_MS,
 };

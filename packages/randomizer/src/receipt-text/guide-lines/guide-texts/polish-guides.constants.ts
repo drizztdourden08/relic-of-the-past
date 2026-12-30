@@ -65,12 +65,12 @@ const POLISH_GUIDES: GuideTexts = {
     ['Jeśli jesteś Bohaterem o Mądrości, Odwadze i Mocy, to, co śpi w lesie, będzie twoje.'],
   ],
   aginahTrials: [['Próby dodały ci sił. W twoich żyłach musi płynąć krew Bohatera...']],
-  pedestalAwaits: [['Idź do Zagubionego Lasu. To, co spoczywa w piedestale, czeka na Bohatera.']],
+  pedestalAwaits: [['Idź do Zaginionego Lasu. To, co spoczywa w piedestale, czeka na Bohatera.']],
   pedestalStone: [
     ['W przeddzień Kataklizmu Bohater zdobywa symbole cnoty.'],
     ['To, co śpi w tym kamieniu, wtedy wydobędzie, wierny rodowi Rycerzy.'],
   ],
-  lastPendant: [['To ostatni z trzech Wisiorów. Coś czeka na ciebie w Zagubionym Lesie.']],
+  lastPendant: [['To ostatni z trzech Wisiorów. Coś czeka na ciebie w Zaginionym Lesie.']],
   villageLegend: {
     ask: ['Hylianie ukryli w tej krainie wiele skarbów. Jeden z nich śpi głęboko w lesie...'],
     prompt: ['Rozumiesz?'],

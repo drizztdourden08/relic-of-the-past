@@ -8,7 +8,7 @@ const ripplesOf = ({ ripples }: WaterGl, { places, left, top, time, life }: Wate
   const home = places[0]?.home;
   if (!ripples || !field || !home) return null;
   weatherNow.markWaves(time);
-  return ripples.step({ left, top, time, home, field, pushes: life.pushes, rain: weatherNow.latest().rain });
+  return ripples.step({ left, top, time, home, field, pushes: life.pushes, wakes: life.wakes, ways: life.ways, rain: weatherNow.latest().rain });
 };
 
 export { ripplesOf };

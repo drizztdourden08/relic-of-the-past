@@ -52,7 +52,7 @@
   "feature.duckWingFrame.label": "Fluiteend klappert volledig",
   "feature.duckWingFrame.message": "De eend die de fluit roept toont het vleugelbeeld dat het origineel overslaat.",
   "feature.bullyFriendSad.label": "De vriend van de pestkop kijkt gekwetst",
-  "feature.bullyFriendSad.message": "De vriend van de pestkop in de Duistere Wereld toont zijn ongebruikte droevige gezichten als hij wordt geschopt. Vereist een geïmporteerde Japanse ROM.",
+  "feature.bullyFriendSad.message": "De vriend van de pestkop in de Donkere Wereld toont zijn ongebruikte droevige gezichten als hij wordt geschopt. Vereist een geïmporteerde Japanse ROM.",
   "feature.soldierHelmets.label": "Tweede helm voor soldaten",
   "feature.soldierHelmets.message": "Sommige soldaten van de Lichte Wereld met zwaard, boog of speer dragen de ongebruikte helm met hoorns. Wie hem krijgt is willekeurig, en een soldaat houdt de zijne.",
   "feature.cannonTroopers.label": "Kanonsoldaten in de Kasteeltoren",
@@ -243,5 +243,5 @@
   "feature.langEndingCredits.label": "Einde en aftiteling",
   "feature.langEndingCredits.message": "Onderschriften van het einde en de aftiteling in de taal. Uit toont de US-graphics.",
   "feature.groveGames.label": "Spellen op de open plek",
-  "feature.groveGames.message": "Twee nieuwe spellen waar de fluitjongen zat, zodra de fluit ontwaakt is: zijn vader heeft een bal voor je in de Lichte Wereld, en de pestkop verstopt zijn vriend in de Duistere Wereld. In een seed beslissen de randomizer-opties."
+  "feature.groveGames.message": "Twee nieuwe spellen waar de fluitjongen zat, zodra de fluit ontwaakt is: zijn vader heeft een bal voor je in de Lichte Wereld, en de pestkop verstopt zijn vriend in de Donkere Wereld. In een seed beslissen de randomizer-opties."
 }

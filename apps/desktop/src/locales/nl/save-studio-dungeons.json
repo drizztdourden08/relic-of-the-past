@@ -1,11 +1,11 @@
 {
-  "tab.label": "Kerkers",
+  "tab.label": "Dungeons",
   "toolbar.complete-up-to": "Voltooien tot en met...",
   "toolbar.maps-compasses": "Alle kaarten en kompassen",
   "toolbar.big-keys": "Alle grote sleutels",
-  "toolbar.reset-all": "Alle kerkers terugzetten",
+  "toolbar.reset-all": "Alle dungeons terugzetten",
   "filter.all": "Alle",
-  "column.dungeon": "Kerker",
+  "column.dungeon": "Dungeon",
   "column.small-keys": "Kleine sleutels",
   "column.big-key": "Grote sleutel",
   "column.map": "Kaart",
@@ -13,7 +13,7 @@
   "column.boss": "Baas",
   "column.prize": "Beloning",
   "column.checks": "Checks",
-  "column.actions": "Hele kerker",
+  "column.actions": "Hele dungeon",
   "cell.none": "geen",
   "cell.of": "van {total}",
   "cell.count": "{done} van {total}",
@@ -21,11 +21,11 @@
   "row.reset": "Terugzetten",
   "change.complete": "{dungeon} voltooien",
   "change.reset": "{dungeon} terugzetten",
-  "change.complete-up-to": "Kerkers voltooien tot en met {dungeon}",
+  "change.complete-up-to": "Dungeons voltooien tot en met {dungeon}",
   "change.maps-compasses": "Alle kaarten en kompassen",
   "change.big-keys": "Alle grote sleutels",
-  "change.reset-all": "Alle kerkers terugzetten",
+  "change.reset-all": "Alle dungeons terugzetten",
   "change.boss-on": "{dungeon}: baas verslagen",
   "change.boss-off": "{dungeon}: baas niet verslagen",
-  "warning.prize-without-boss": "{field} is in bezit terwijl de baas van de kerker nog leeft"
+  "warning.prize-without-boss": "{field} is in bezit terwijl de baas van de dungeon nog leeft"
 }

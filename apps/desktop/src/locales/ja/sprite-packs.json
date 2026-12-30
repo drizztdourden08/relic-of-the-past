@@ -20,6 +20,6 @@
   "refusal.missing-pose": "このスプライトは描き直されていますが、次のポーズがゲームの元の絵のままです：{detail}",
   "bxel.no-art": "このスプライトのゲームの絵を読み込めなかったため、Bxelに送るものがありません。",
   "bxel.not-opened": "Bxelを開けませんでした。Bxelをインストールしてから、もう一度お試しください。",
-  "building.sanctuary-doorway": "聖域の出入り口",
-  "read-game-sprites":"ゲームのスプライトを読み込み中"
+  "building.sanctuary-doorway": "教会の出入り口",
+  "read-game-sprites": "ゲームのスプライトを読み込み中"
 }

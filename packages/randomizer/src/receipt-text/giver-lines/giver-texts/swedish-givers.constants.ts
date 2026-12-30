@@ -66,7 +66,7 @@ const SWEDISH_GIVERS: GiverTexts = {
   smithsDone: [['Arbetet är klart: {item}! Här, ta emot!', 'Klart: {item}!']],
   generousGuy: [['Ta det här, men säg det inte till någon: {item}. Det stannar mellan oss!', 'Ta det här: {item}. Det stannar mellan oss!']],
   capeSign: [['Den som bär Manteln får det här av mig: {item}.', 'Till den som bär Manteln: {item}.']],
-  tablet: [['Håll upp Mästarsvärdet så får du det här: {item}.', 'Håll upp Mästarsvärdet: {item}.']],
+  tablet: [['Håll upp Mästersvärdet så får du det här: {item}.', 'Håll upp Mästersvärdet: {item}.']],
   bombShop: [['Färska varor på disken! Köp något, herrn, är ni snäll!']],
   bombShopWithSuperBomb: [
     ['Färska varor på disken! Köp något, herrn, är ni snäll!'],

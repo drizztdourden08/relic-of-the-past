@@ -1,11 +1,11 @@
 /* @layer bridge-wasm @kind logic */
-import type { StampAt } from '../water-life.type';
+import type { SplashKind, StampAt } from '../water-life.type';
 import { put } from './put';
 import { ring } from './ring';
-import { CROWN, FALL, FLATNESS, OUT } from './splashes.constants';
+import { CROWN, CROWNS, FLATNESS } from './splashes.constants';
 
-const crownSplash = (stamp: StampAt, kind: 'fall' | 'out'): void => {
-  const look = (kind === 'fall' ? FALL : OUT)[stamp.phase];
+const crownSplash = (stamp: StampAt, kind: SplashKind): void => {
+  const look = CROWNS[kind].looks[stamp.phase];
   if (!look) return;
   const { layer, x, y, radius } = stamp, wide = radius + look.grow;
   ring(stamp, { grow: look.grow, gaps: look.gaps, front: look.crown > 0 ? 'white' : 'foam', back: 'light' });

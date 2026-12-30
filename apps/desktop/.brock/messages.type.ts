@@ -8603,6 +8603,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:minigame.name.grove-ball': Record<never, never>;
     'randomizer-rotp:minigame.name.grove-pots': Record<never, never>;
     'randomizer-rotp:group.tricks': Record<never, never>;
+    'randomizer-rotp:arena.boss-number': { number: string | number };
+    'randomizer-rotp:arena.place': { place: string | number; boss: string | number };
+    'randomizer-rotp:arena.beaten': { place: string | number };
+    'randomizer-rotp:arena.beaten-note': { place: string | number; note: string | number };
+    'randomizer-rotp:arena.pedestal': { place: string | number; boss: string | number };
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;
@@ -15397,6 +15402,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.profile.profile-name': Record<never, never>;
     'wizards:profile.profile.rom': Record<never, never>;
     'wizards:profile.profile.select-rom': Record<never, never>;
+    'wizards:profile.review.stay-shut.any': Record<never, never>;
+    'wizards:profile.review.stay-shut.chests': { count: string | number };
+    'wizards:profile.review.stay-shut.label': Record<never, never>;
     'wizards:profile.rows.language': Record<never, never>;
     'wizards:profile.rows.msu': Record<never, never>;
     'wizards:profile.rows.name': Record<never, never>;

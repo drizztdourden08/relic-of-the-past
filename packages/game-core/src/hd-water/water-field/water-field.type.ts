@@ -10,6 +10,8 @@ interface FieldPasses {
   heights: GlPass;
   mirror: GlPass;
   fade: GlPass;
+  falls: GlPass;
+  pools: GlPass;
 }
 
 interface WaterField {
@@ -17,6 +19,8 @@ interface WaterField {
   kinds: WebGLTexture;
   mirror: Layer;
   open: WebGLTexture;
+  things: WebGLTexture;
+  falls: Layer;
   width: number;
   height: number;
 }
