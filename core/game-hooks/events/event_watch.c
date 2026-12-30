@@ -73,7 +73,7 @@ static void RecordAreaBoxes(void) {
 
 static void RecordEntrance(void) {
   uint8 entrance = which_entrance;
-  uint8 from = (uint8)overworld_screen_index_exit;
+  uint8 from = GameHook_AreaOfPlace((uint8)overworld_screen_index_exit);
   for (size_t i = 0; i < sizeof(kEntranceEvents) / sizeof(kEntranceEvents[0]); i++) {
     const EntranceEvent *e = &kEntranceEvents[i];
     if (e->entrance != entrance) continue;

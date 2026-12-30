@@ -6,7 +6,7 @@ import { skyPassOf } from './sky-pass-of';
 
 const makeStormSky = skyPassOf({
   frag: STORM_SKY_FRAG,
-  isShown: ({ rain }) => rain > 0,
+  isShown: ({ rain, flash }) => rain > 0 || flash.strength > 0,
   extrasOf: ({ rain }) => ({ floats: { u_dark: rain }, vectors: { u_through: STORM_THROUGH } }),
   flash: ({ time }) => {
     const { strength } = weatherNow.at(time).flash;

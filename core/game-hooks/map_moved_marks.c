@@ -11,6 +11,7 @@
 #include "moved_entrances.h"
 
 enum {
+  kStage_Hut = 2,
   kStage_Pendants = 3,
   kStage_CastleTower = 5,
   kStage_Crystals = 7,
@@ -19,14 +20,16 @@ enum {
   kPendantMarks = 3,
   kCrystalMarks = 7,
   kNoMark = -1,
-  kCastleTowerEntrance = 0x24,
-  kLastTowerEntrance = 0x37,
+  kHutDoor = 68,
+  kCastleTowerDoor = 35,
+  kLastTowerDoor = 54,
   kHalfPicture = 4,
 };
 
-// The entrance each mark stands for, in the order of the marks: of a dungeon with several, the one to its boss.
-static const uint8 kPendantEntrance[kPendantMarks] = {0x08, 0x33, 0x0c};
-static const uint8 kCrystalEntrance[kCrystalMarks] = {0x26, 0x2b, 0x35, 0x34, 0x27, 0x2d, 0x25};
+// The door each mark stands for (door_spots.h), in the order of the marks. Of a dungeon with several it
+// is the one to its boss.
+static const uint8 kPendantDoor[kPendantMarks] = {7, 50, 11};
+static const uint8 kCrystalDoor[kCrystalMarks] = {37, 42, 52, 51, 38, 44, 36};
 
 // The mark the game's map asked for and the frame it did. It places a mark in the frame it asks, or not
 // at all when the picture blinks, so an older answer must not reach the next sprite.
@@ -37,10 +40,11 @@ static MovedPlace PlaceOfMark(int mark) {
   MovedPlace none = {0};
   int stage = savegame_map_icons_indicator;
   if (mark < 0) return none;
-  if (stage == kStage_Pendants && mark < kPendantMarks) return MovedEntrances_Find(kPendantEntrance[mark]);
-  if (stage == kStage_CastleTower && mark == 0) return MovedEntrances_Find(kCastleTowerEntrance);
-  if (stage == kStage_LastTower && mark == 0) return MovedEntrances_Find(kLastTowerEntrance);
-  if (stage == kStage_Crystals && mark < kCrystalMarks) return MovedEntrances_Find(kCrystalEntrance[mark]);
+  if (stage == kStage_Hut && mark == 0) return MovedEntrances_Find(kHutDoor);
+  if (stage == kStage_Pendants && mark < kPendantMarks) return MovedEntrances_Find(kPendantDoor[mark]);
+  if (stage == kStage_CastleTower && mark == 0) return MovedEntrances_Find(kCastleTowerDoor);
+  if (stage == kStage_LastTower && mark == 0) return MovedEntrances_Find(kLastTowerDoor);
+  if (stage == kStage_Crystals && mark < kCrystalMarks) return MovedEntrances_Find(kCrystalDoor[mark]);
   return none;
 }
 

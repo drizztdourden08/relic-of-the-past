@@ -18,7 +18,7 @@ void main() {
   float bright = max(light.r, max(light.g, light.b));
   float rain = rainFall(v_at) * (0.72 + 0.9 * smoothstep(0.08, 0.7, bright));
   float drops = layer == 6u ? 0.0 : splash(v_at + u_world) * (layer == 2u ? 0.34 : 0.7);
-  if (HAS_HEIGHTS && u_eaves > 0.0) drops = max(drops, 0.8 * eaveDrops(v_at));
+  if (u_eaves > 0.0) drops = max(drops, 0.8 * roofDrops(v_at));
   float veil = min(1.0, (rain + drops) * seen);
   vec3 color = DROP_COLOR * (0.1 + 0.62 * (1.0 - exp(-2.6 * light)));
   o_color = vec4(sqrt(min(color, vec3(1.0))) * veil, veil * 0.5) * u_share;

@@ -8,6 +8,7 @@ interface RippleStep {
   home: readonly [x: number, y: number];
   field: WaterField;
   pushes: Float32Array;
+  rain: number;
 }
 
 interface Ripples {
