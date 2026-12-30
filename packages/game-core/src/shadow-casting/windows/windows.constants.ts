@@ -7,6 +7,7 @@ const DOOR_INSIDE = { back: 0.26, room: 0.9, roomFull: 0.75, floor: 0.35, floorF
 const DOOR_WAY = { share: 1.8, fade: 1.2, softSide: 2.5 } as const;
 const DOOR_STEP = { share: 0.7, fade: 1.6, softSide: 7, wider: 6, length: 16 } as const;
 const DOOR_BLOOM = { rings: [{ reach: 3, share: 0.3 }, { reach: 7, share: 0.35 }], lintel: 0.55 } as const;
+const DOOR_LIGHT_FROM = 7;
 const DOOR_MARGIN = 20;
 const DOOR_LAMP_SHARE = 0.9;
 const DARK_HOLE = 6;
@@ -32,6 +33,6 @@ const COLOR_SHIFTS = [0, 5, 10] as const;
 const HASH = { start: 0x811c9dc5, prime: 0x01000193, range: 0x100000000 } as const;
 
 export {
-  DARK_HOLE, DOOR_BLOOM, DOOR_INSIDE, DOOR_LAMP_SHARE, DOOR_MARGIN, DOOR_STEP, DOOR_WAY, HOLE_BOX, THIN_HOLE, WIDE_HOLE, WIDE_HOLE_BOX,
+  DARK_HOLE, DOOR_BLOOM, DOOR_INSIDE, DOOR_LAMP_SHARE, DOOR_LIGHT_FROM, DOOR_MARGIN, DOOR_STEP, DOOR_WAY, HOLE_BOX, THIN_HOLE, WIDE_HOLE, WIDE_HOLE_BOX,
   CHANNEL_MASK, FULL_CHANNEL, COLOR_SHIFTS, CORE_RINGS, DAY, FULL_PIXELS, HALO_RINGS, HASH, HEX, HOT, HOUSE, LEAST_SHARE, NIBBLE, NOON, SHEET_CHANNELS, SKY, SPREAD_PX, STEADY, SWITCH_HOURS, WARM,
 };

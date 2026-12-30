@@ -73,7 +73,14 @@ interface GapInputs {
   vectors: Record<string, readonly number[]>;
 }
 
+interface PixelPart {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export type {
-  GapInputs,
+  GapInputs, PixelPart,
   FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
 };

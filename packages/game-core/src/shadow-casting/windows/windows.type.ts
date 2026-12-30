@@ -72,6 +72,7 @@ interface OpenHole {
 interface SpotLamp {
   x: number;
   y: number;
+  top: number;
   radius: number;
   strength: number;
   color: string;
@@ -89,6 +90,8 @@ interface LightSpot extends WindowHours {
   lamp: SpotLamp | null;
 }
 
+type PaneSheets = Pick<LightSpot, 'core' | 'halo'>;
+
 type Rgb = readonly [red: number, green: number, blue: number];
 
-export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };
+export type { GlowRing, LightSheet, LightSpot, LitPixels, OpenHole, PaneSheets, PatchSize, PixelBox, Rgb, SceneWindows, SheetLine, SheetSpot, WindowHours, WindowPatch };
