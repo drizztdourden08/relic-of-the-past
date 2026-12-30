@@ -1,12 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowMood } from '../../shadow-casting-types';
 import { colorOf } from './color-of';
+import { drawnOf } from './drawn-of';
 import { DUST_COUNT } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShownPlace } from './renderer.type';
 
-const drawDust = ({ gl, dust }: Renderer, { view, time, strength }: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
-  const { slot, scene, place: here } = part;
+const drawDust = ({ gl, dust }: Renderer, frame: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
+  const { view, time, strength } = frame, { slot, scene, place: here } = part;
   const { light } = slot.layers;
   const amount = mood.air.dust * strength;
   if (amount <= 0 || !light) return;
@@ -18,6 +19,7 @@ const drawDust = ({ gl, dust }: Renderer, { view, time, strength }: LightFrame, 
   gl.uniform2f(at('u_view'), here.left, here.top);
   gl.uniform2f(at('u_home'), ...here.home);
   gl.uniform2f(at('u_frame'), view.width, view.height);
+  gl.uniform4f(at('u_drawn'), ...drawnOf(frame));
   gl.uniform2f(at('u_size'), scene.width, scene.height);
   gl.uniform1f(at('u_time'), time / 1000);
   gl.uniform1f(at('u_amount'), amount);

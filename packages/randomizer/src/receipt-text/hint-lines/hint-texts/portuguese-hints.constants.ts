@@ -27,7 +27,7 @@ const PORTUGUESE_HINTS: HintTexts = {
     ['Uma galinha nunca esquece um rosto. Siga em frente.'],
     ['Esta parede é mais velha que o castelo, e está melhor.'],
     ['Você leu tudo? Abrir um baú era mais rápido.'],
-    ['Um herói treinou aqui. Os vasos não resistiram.'],
+    ['Um herói treinou aqui. Os potes não resistiram.'],
     ['Sente-se um pouco. O labirinto espera por você.'],
     ['Um mapa ajuda mais quando alguém olha para ele.'],
     ['Velhos heróis escreveram seus nomes aqui. A chuva os levou.'],

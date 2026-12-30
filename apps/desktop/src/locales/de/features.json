@@ -89,7 +89,7 @@
   "feature.carryMoreRupees.message": "Erlaubt, mehr Rubine zu tragen (bis 9999). Ändert die Grenzen der Wirtschaft; für Original-Parität aus lassen.",
   "feature.capacityProfile.label": "Randomizer-Kapazitätsprofil",
   "feature.capacityProfile.message": "Von einem Randomizer-Profil gesetzt: Eine neue Datei beginnt bei den gewählten Kapazitätsstufen, und Teich und Geldbörse enden bei den gewählten Maxima. Ändert Speicherbytes und Wirtschaftsgrenzen, daher entfernt Original-sicher es.",
-  "feature.prizeShuffle.label": "Randomizer-Mischen der Dungeon-Preise",
+  "feature.prizeShuffle.label": "Randomizer-Mischen der Dungeon-Belohnungen",
   "feature.prizeShuffle.message": "Von einem Randomizer-Profil gesetzt, dessen Dungeon-Belohnungen gemischt sind: Ein Boss kann jeden Gegenstand übergeben, und Amulette und Kristalle werden wie alles andere platziert. Ändert Speicherbytes und Dungeon-Fortschritt, daher entfernt Original-sicher es.",
   "feature.dungeonItemGrants.label": "Randomizer-Vergabe von Dungeon-Gegenständen",
   "feature.dungeonItemGrants.message": "Von einem Randomizer-Profil gesetzt, dessen Schlüssel, Karten oder Kompasse ihre Dungeons verlassen dürfen: Einer, der woanders gefunden wird, zählt trotzdem für seinen Dungeon. Ändert Speicherbytes, daher entfernt Original-sicher es.",

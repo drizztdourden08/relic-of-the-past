@@ -68,6 +68,8 @@ static uint8 NumberOf(int kind, int id, int slot) {
     .top = 0x7fff,
     .bottom = -1,
     .ground = -1,
+    .oval_left = 0x7fff,
+    .oval_right = -1,
   };
   return (uint8)++s_count;
 }
@@ -98,6 +100,22 @@ static int OvalRow(const Ppu *ppu, int slot) {
       return entry->y + high + row + ppu->extraTopBottom + ppu->cameraLockShiftY;
   }
   return -1;
+}
+
+// The first column of the oval in the picture.
+static int OvalLeft(const Ppu *ppu, int slot) {
+  const int ninth = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2)) & 1;
+  int x = (ppu->oam[slot * 2] & 0xff) + ninth * 256;
+  if (ppu->extraLeftRight) x += (int8_t)ppu->oamHighX[slot] * 512;
+  else if (x >= 256) x -= 512;
+  return x + ppu->extraLeftRight + ppu->cameraLockShiftX;
+}
+
+// The large ovals come in two halves, so an oval grows by each part.
+static void GrowOval(uint8 number, int left, int width) {
+  LightCast *c = &s_cast[number - 1];
+  if (left < c->oval_left) c->oval_left = (int16)left;
+  if (left + width - 1 > c->oval_right) c->oval_right = (int16)(left + width - 1);
 }
 
 static void Hide(Ppu *ppu, int slot) {
@@ -145,7 +163,11 @@ void LightCast_Begin(Ppu *ppu) {
     if (nobody && !is_link) continue;
     const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0) : NumberOf(owner[0], owner[1], owner[3]);
     if (IsOval(entry, owner)) {
-      if (number != kLightCast_None) s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
+      if (number != kLightCast_None) {
+        const int size = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2 + 1)) & 1 ? 16 : 8;
+        s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
+        GrowOval(number, OvalLeft(ppu, slot), size);
+      }
       if (g_light_scene_flags & kLightScene_HideOvals) Hide(ppu, slot);
       continue;
     }

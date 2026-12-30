@@ -19,7 +19,7 @@
   "needs.count": "{n} parmi {group}",
   "needs.pendants": "{n, plural, one {# pendentif} other {# pendentifs}}",
   "needs.crystals": "{n, plural, one {# cristal} other {# cristaux}}",
-  "needs.bottles": "{n, plural, one {# bouteille} other {# bouteilles}}",
+  "needs.bottles": "{n, plural, one {# flacon} other {# flacons}}",
   "needs.left": "Reste à faire : {needs}",
   "needs.or": "{left} ou {right}",
   "change.fill": "Remplir les prérequis de {name}",

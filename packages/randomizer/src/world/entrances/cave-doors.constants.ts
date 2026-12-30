@@ -1,7 +1,7 @@
 /* @layer shared-game @kind constants */
-import type { CaveDoor } from './entrances.type';
+import type { HouseDoor } from './entrances.type';
 
-const CAVE_DOORS: readonly CaveDoor[] = [
+const CAVE_DOORS: readonly HouseDoor[] = [
   { id: 'lost-woods-gamble', kind: 'cave', world: 'light', screenId: 'screen-215', way: 'Lost Woods Gamble', spot: 59, entrance: 0x3c, room: 0x100, area: 0x00 },
   { id: 'snitch-lady-east', kind: 'cave', world: 'light', screenId: 'screen-207', way: 'Snitch Lady (East)', spot: 61, entrance: 0x3e, room: 0x101, area: 0x18 },
   { id: 'snitch-lady-west', kind: 'cave', world: 'light', screenId: 'screen-208', way: 'Snitch Lady (West)', spot: 62, entrance: 0x3f, room: 0x101, area: 0x18 },

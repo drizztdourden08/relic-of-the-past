@@ -1,6 +1,7 @@
 /* @layer shared-types @kind types */
 import type { OptimizeProgress } from '@rotp/msu';
 import type { LanSighting } from '@drizztdourden08/brock-randomizer/archipelago';
+import type { HomeSocketEvent } from './home-link-contract.type';
 import type { StreamViewsEventContract } from './stream-views-contract.type';
 
 interface EventContract extends StreamViewsEventContract {
@@ -8,6 +9,7 @@ interface EventContract extends StreamViewsEventContract {
   'assets:marked': () => void;
   'lan:sighting': (sighting: LanSighting) => void;
   'documents:failed': () => void;
+  'homeLink:event': (event: HomeSocketEvent) => void;
   'bxel:saved': (folder: string, fileName: string) => void;
 }
 

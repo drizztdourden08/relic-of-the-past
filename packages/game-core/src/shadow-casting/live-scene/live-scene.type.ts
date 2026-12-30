@@ -13,6 +13,7 @@ interface LiveView {
   width: number;
   height: number;
   drawnBox: readonly [left: number, top: number, right: number, bottom: number];
+  goesOn: boolean;
 }
 
 interface LiveFrame {
@@ -76,7 +77,7 @@ interface ComingPlace {
 interface LivePlaces {
   list: () => readonly LivePlace[];
   area: () => number;
-  follow: (project: ShadowCastingProject, core: CoreLightFrame) => void;
+  follow: (project: ShadowCastingProject, core: CoreLightFrame, time: number) => void;
   clear: () => void;
 }
 

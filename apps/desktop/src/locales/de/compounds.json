@@ -125,7 +125,7 @@
   "pool-fill-bar.items.description": "Gegenstände, die das Mischen platziert und die weder Kapazitätserweiterung noch Füller sind",
   "pool-fill-bar.items.label": "Gegenstände im Pool",
   "pool-fill-bar.prizes.description": "Die zehn Bossbelohnungs-Slots, aus ihrem eigenen festen Pool vorplatziert",
-  "pool-fill-bar.prizes.label": "Preise",
+  "pool-fill-bar.prizes.label": "Belohnungen",
   "pool-fill-bar.total": "gesamt {total}",
   "pool-fill-bar.total-title": "Jeder Ort, den dieser Seed erzeugt",
   "pool-fill-bar.unavailable": "Pool nicht verfügbar",

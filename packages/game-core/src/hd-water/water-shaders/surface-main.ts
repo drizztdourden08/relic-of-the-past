@@ -90,8 +90,9 @@ void main() {
   if (isFalling) sheet = sheetAt(floor(area) + 0.5);
   if (isFalling && u_room < 0.5) sheet.inner = sheet.side - sheetEdge(sheet);
   bool isPool = !isFalling || isPooled(sheet, floor(area.x + u_home.x));
+  float edge = u_goesOn > 0.5 ? 1.0 : edgeShare(v_at);
   if (isFalling && !isWet) {
-    if (IS_RELIEF || mask.r == 0u || mask.r == 3u || isPool || sheet.inner < 0.0 || edgeShare(v_at) < 0.99) { leave(); return; }
+    if (IS_RELIEF || mask.r == 0u || mask.r == 3u || isPool || sheet.inner < 0.0 || edge < 0.99) { leave(); return; }
     kind = 1u;
     sheet.rock = colorOf(entry) / max(u_bright, 0.01);
   }
@@ -109,7 +110,6 @@ void main() {
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);
   float fall = isPool ? 0.0 : 1.0;
-  float edge = edgeShare(v_at);
   if (IS_RELIEF) {
     float share = pow(edge * (kind > 0u ? dimmedBy(entry, plain) : u_bright), 2.0);
     o_color = mix(reliefAt(area, share), vec4(0.5, 0.5, MIRROR * share, 0.0), fall);

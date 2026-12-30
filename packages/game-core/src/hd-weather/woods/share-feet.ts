@@ -1,19 +1,24 @@
 /* @layer bridge-wasm @kind logic */
-import { HIGHEST_RISE } from './woods.constants';
+import { liftLimits } from './lift-limits';
+import { HALF_STEPS, SHARE_ROUNDS } from './woods.constants';
 
 const shareFeet = (rise: Uint8Array, width: number): Uint8Array => {
-  const out = rise.slice();
-  for (let start = 0; start < out.length; start += width) {
-    for (const step of [1, -1]) {
-      let kept = 0;
-      for (let place = 0; place < width; place += 1) {
-        const at = start + (step === 1 ? place : width - 1 - place), own = out[at] ?? 0;
-        kept = own === 0 ? 0 : Math.max(own, kept - (place & 1));
-        out[at] = Math.min(HIGHEST_RISE, kept);
-      }
+  const last = rise.length - 1, limits = liftLimits(rise, width);
+  const lift = (at: number, from: number, loss: number): void => {
+    const own = rise[at] ?? 0, kept = Math.min(limits[at] ?? 0, (rise[from] ?? 0) - loss);
+    if (own !== 0 && kept > own) rise[at] = kept;
+  };
+  for (let round = 0; round < SHARE_ROUNDS; round += 1) {
+    for (let at = 0; at <= last; at += 1) {
+      lift(at, at - width, HALF_STEPS);
+      if (at % width !== 0) lift(at, at - 1, 1);
+    }
+    for (let at = last; at >= 0; at -= 1) {
+      lift(at, at + width, HALF_STEPS);
+      if (at % width !== width - 1) lift(at, at + 1, 1);
     }
   }
-  return out;
+  return rise.map((half) => half / HALF_STEPS);
 };
 
 export { shareFeet };

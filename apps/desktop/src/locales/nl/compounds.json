@@ -124,7 +124,7 @@
   "pool-fill-bar.fixed.label": "vast",
   "pool-fill-bar.items.description": "Items die de shuffle plaatst en die geen capaciteitsupgrade of opvulling zijn",
   "pool-fill-bar.items.label": "items in pool",
-  "pool-fill-bar.prizes.description": "De tien beloningsslots van eindbazen, vooraf geplaatst uit hun eigen vaste pool",
+  "pool-fill-bar.prizes.description": "De tien beloningsslots van bazen, vooraf geplaatst uit hun eigen vaste pool",
   "pool-fill-bar.prizes.label": "prijzen",
   "pool-fill-bar.total": "totaal {total}",
   "pool-fill-bar.total-title": "Elke locatie die deze seed genereert",

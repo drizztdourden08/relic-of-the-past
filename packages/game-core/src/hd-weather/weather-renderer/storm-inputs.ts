@@ -4,9 +4,9 @@ import { rainVectors } from './rain-vectors';
 import { CANOPY_SHADE, DARK_WORLD_NIGHT, LAMP_COLOR, LAMP_REACH, NIGHT_COLOR, THICKNESS } from './weather-renderer.constants';
 import type { WeatherFrame } from './weather-renderer.type';
 
-const stormInputs = ({ state, mask, world, share }: WeatherFrame) => {
-  const { box, floats, vectors } = rainVectors(state, world, mask);
-  const [x, y, strength] = carriedLamp(state, world);
+const stormInputs = ({ state, mask, share, ...air }: WeatherFrame) => {
+  const { box, floats, vectors } = rainVectors(state, { ...air, size: mask });
+  const [x, y, strength] = carriedLamp(state, air.world);
   return {
     box,
     floats: {

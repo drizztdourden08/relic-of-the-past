@@ -23,6 +23,7 @@ interface RoomWork {
 }
 
 interface RoomLevels {
+  isStanding: Uint8Array;
   tiles: (number | null)[];
   isRoof: Uint8Array;
 }

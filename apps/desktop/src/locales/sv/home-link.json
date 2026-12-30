@@ -1,0 +1,7 @@
+{
+  "not-host": "Det här är inte värden för den här lobbyn.",
+  "expired": "Värdens certifikat har gått ut, eller så går en klocka fel. Starta om Archipelia hos värden.",
+  "old-host": "Värden behöver en nyare version av Archipelia.",
+  "no-code": "Hemma kan en telefon bara gå med i en lobby med dess kod.",
+  "plain-room": "Det här rummet är inte krypterat. Hemma kan en telefon bara gå med via lobbyn för sitt lopp."
+}

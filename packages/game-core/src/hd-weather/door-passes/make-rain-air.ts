@@ -5,7 +5,7 @@ import { createGroundTexture } from '../rain-ground';
 import { rainFrag } from '../weather-gl';
 import { weatherNow } from '../weather-now';
 import { groundInputs, rainVectors } from '../weather-renderer';
-import { worldOf } from './world-of';
+import { airOf } from './air-of';
 
 const makeRainAir: MakePass<AirPass> = (gl, quad) => {
   const pass = createPass(gl, quad, rainFrag(true)), ground = createGroundTexture(gl);
@@ -14,7 +14,7 @@ const makeRainAir: MakePass<AirPass> = (gl, quad) => {
     isNeeded: ({ time }) => weatherNow.at(time).rain > 0,
     draw: (inputs) => {
       const { view, time, strength, picture, mask, lit, quality } = inputs, state = weatherNow.at(time);
-      const { box, floats, vectors } = rainVectors(state, worldOf(inputs), view), below = groundInputs(ground, state);
+      const { box, floats, vectors } = rainVectors(state, airOf(inputs)), below = groundInputs(ground, state);
       const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
       const shown = inputs.places.at(-1);
       if (!shown) return;

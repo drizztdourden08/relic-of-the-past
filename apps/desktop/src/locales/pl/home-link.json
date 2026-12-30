@@ -1,0 +1,7 @@
+{
+  "not-host": "To nie jest gospodarz tego lobby.",
+  "expired": "Certyfikat gospodarza wygasł albo któryś zegar źle chodzi. Uruchom ponownie Archipelię u gospodarza.",
+  "old-host": "Gospodarz potrzebuje nowszej wersji programu Archipelia.",
+  "no-code": "W domu telefon może dołączyć do lobby tylko z jego kodem.",
+  "plain-room": "Ten pokój nie jest szyfrowany. W domu telefon może dołączyć tylko przez lobby swojego wyścigu."
+}
