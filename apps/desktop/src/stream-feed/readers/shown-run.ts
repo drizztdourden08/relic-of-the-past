@@ -13,7 +13,7 @@ const shownRun = (): HeldRun['run'] => {
   const view = namedPlacementView(state.placement, streaming ? undefined : state.foreignOwners, gameI18n.text);
   held.state = state;
   held.streaming = streaming;
-  held.run = { kind: runKindOfSession(state), placedItems: view.itemByCheck, foreignItems: view.foreignByCheck };
+  held.run = { kind: runKindOfSession(state), placedItems: view.itemByCheck, foreignItems: view.foreignByCheck, itemPictures: view.pictureByCheck };
   return held.run;
 };
 

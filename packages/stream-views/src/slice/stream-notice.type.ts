@@ -3,7 +3,7 @@ import type { HudNoticeValues } from '@rotp/hud';
 
 interface StreamNoticePart { text: string; tone?: string }
 
-interface StreamCard { checkId: string; item: string | null; foreignItem: string | null }
+interface StreamCard { checkId: string; item: string | null; foreignItem: string | null; picture: string | null }
 
 interface StreamNotice {
   id: string;

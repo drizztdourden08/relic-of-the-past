@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
-export type { PlacementView } from '@rotp/randomizer';
+export type { NamedPlacementView } from './named-placement-view.type';
 export {
   clearPendingBoot, getPendingBoot, getSessionState, registerRotpFactories, resetSession, setOnlineAllowed, stopActive, subscribeSessionStore,
 } from './session-store';
