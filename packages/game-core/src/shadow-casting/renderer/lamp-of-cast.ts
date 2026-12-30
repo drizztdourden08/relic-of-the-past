@@ -1,11 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import type { LightScene } from '../height-scene';
+import type { LightScene, SceneLamp } from '../height-scene';
 import { FAINTEST_CAST, LONGEST_CAST_SLOPE, SHORTEST_CAST_SLOPE, WAY_STEPS } from './renderer.constants';
 import type { CastLight, RoomCone, ShownPlace, StandingCast } from './renderer.type';
 
-type Lamp = LightScene['lamps'][number];
-
-const isOpen = ({ plan, width, height }: LightScene, cast: StandingCast, lamp: Lamp): boolean => {
+const isOpen = ({ plan, width, height }: LightScene, cast: StandingCast, lamp: SceneLamp): boolean => {
   for (let step = 1; step < WAY_STEPS; step += 1) {
     const share = step / WAY_STEPS;
     const x = Math.round(cast.x + (lamp.x - cast.x) * share), y = Math.round(cast.foot + (lamp.y - cast.foot) * share);
@@ -15,7 +13,7 @@ const isOpen = ({ plan, width, height }: LightScene, cast: StandingCast, lamp: L
   return true;
 };
 
-const lightFrom = (cast: StandingCast, lamp: Lamp): CastLight => {
+const lightFrom = (cast: StandingCast, lamp: SceneLamp): CastLight => {
   const x = lamp.x - cast.x, y = lamp.y - cast.foot;
   const away = Math.max(1, Math.hypot(x, y));
   const near = Math.max(0, 1 - away / lamp.radius);
@@ -24,7 +22,7 @@ const lightFrom = (cast: StandingCast, lamp: Lamp): CastLight => {
 };
 
 const lampOfCast = (cone: RoomCone | null) => (cast: StandingCast, { scene, place }: ShownPlace): CastLight | null => {
-  const hand: Lamp[] = cone ? [{ x: cone.x + place.left, y: cone.y + place.top, height: 14, radius: 120, strength: 1, color: '' }] : [];
+  const hand: SceneLamp[] = cone ? [{ x: cone.x + place.left, y: cone.y + place.top, height: 14, radius: 120, strength: 1, color: '' }] : [];
   let best: CastLight | null = null;
   for (const lamp of [...scene.lamps, ...hand]) {
     const light = lightFrom(cast, lamp);

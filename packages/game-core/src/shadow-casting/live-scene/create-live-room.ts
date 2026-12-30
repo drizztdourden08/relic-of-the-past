@@ -4,17 +4,17 @@ import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import { hasFlame, roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
 import { lampCone } from './lamp-cone';
-import { AREA_PX, DUNGEON_MODULE, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE, ROOM_GRID } from './live-scene.constants';
+import {
+  AREA_PX, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE, ROOM_GRID,
+} from './live-scene.constants';
 import type { LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
 import { sameRoom } from './same-room';
 import { toward } from './toward';
 
-const EMPTY: RoomState = { index: NO_AREA, words: null, scene: null, base: null, coming: null, hasCone: false, sinceLook: 0, strength: 0, lastTime: 0 };
-
 const isSettled = ({ mainModule, submodule }: CoreLightFrame): boolean => mainModule === PAUSE_MODULE || (mainModule === DUNGEON_MODULE && submodule === 0);
 
 const createLiveRoom = (renderer: ShadowRenderer): LiveRoom => {
-  const now: RoomState = { ...EMPTY };
+  const now: RoomState = { ...EMPTY_ROOM };
 
   const look = (room: CoreRoom): void => {
     now.sinceLook += 1;
@@ -54,11 +54,11 @@ const createLiveRoom = (renderer: ShadowRenderer): LiveRoom => {
   };
 
   return {
-    rest: () => { Object.assign(now, EMPTY); },
+    rest: () => { Object.assign(now, EMPTY_ROOM); },
     draw: (frame, room) => {
       const { core, time } = frame;
       if (isSettled(core)) {
-        if (now.index !== room.index) Object.assign(now, { ...EMPTY, index: room.index, lastTime: now.lastTime });
+        if (now.index !== room.index) Object.assign(now, { ...EMPTY_ROOM, index: room.index, lastTime: now.lastTime });
         if (now.coming) goOn(now.coming);
         else look(room);
       }
