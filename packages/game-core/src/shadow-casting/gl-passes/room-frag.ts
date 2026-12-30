@@ -101,7 +101,7 @@ void main() {
   bool isSprite = mask.r == 6u && mask.g > 0u;
   if (u_hasAdded > 0.5 && mask.r != 6u) {
     vec4 added = texelFetch(u_added, ivec2(area), 0);
-    art = mix(art, added.rgb, added.a);
+    art = added.a > 0.9 ? added.rgb : max(vec3(0.0), art - added.rgb * step(0.3, added.a));
   }
   vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
   vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;

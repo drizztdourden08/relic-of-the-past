@@ -20,7 +20,8 @@ import { roomWindows } from './room-windows';
 import { shownTiles } from './shown-tiles';
 import { withStanding } from './with-standing';
 
-const packStep = ({ tiles, shown, kinds, lights, added }: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
+const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
+  const { tiles, shown, kinds, lights, added } = work;
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
   markRoof(draft.sky, levels.isRoof);
   draft.leaves.set(roomOpenness(levels.isWall));
@@ -28,7 +29,7 @@ const packStep = ({ tiles, shown, kinds, lights, added }: RoomWork, levels: Room
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
-  return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(tiles, added) }, base };
+  return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work) }, base };
 };
 
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
@@ -43,7 +44,7 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
   return known && isKnown ? packStep(work, levels, known) : heightStep(work, levels);
 };
 
-const roomSceneInSteps = (tiles: AreaTiles, sources: Pick<RoomWork, 'kinds' | 'lights' | 'added'>, known: GroundBase | null): RoomStep =>
+const roomSceneInSteps = (tiles: AreaTiles, sources: Pick<RoomWork, 'kinds' | 'lights' | 'added' | 'isLayerLight'>, known: GroundBase | null): RoomStep =>
   () => levelStep({ tiles, shown: shownTiles(tiles), ...sources }, known);
 
 export { roomSceneInSteps };

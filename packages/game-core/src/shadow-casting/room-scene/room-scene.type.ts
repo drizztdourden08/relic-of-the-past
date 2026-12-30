@@ -19,6 +19,12 @@ interface FloorBorder {
   length: number;
 }
 
+interface TilePixel {
+  x: number;
+  y: number;
+  color: readonly [red: number, green: number, blue: number];
+}
+
 interface GlassPixel {
   x: number;
   y: number;
@@ -34,6 +40,7 @@ interface RoomWork {
   kinds: readonly LightKind[];
   lights: readonly RoomLight[];
   added: readonly AddedLamp[];
+  isLayerLight: boolean;
 }
 
 interface RoomLevels {
@@ -50,4 +57,4 @@ interface RoomScene {
 
 type RoomStep = () => RoomStep | RoomScene;
 
-export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomStep, RoomWork, ShownTiles };
+export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomStep, RoomWork, ShownTiles, TilePixel };

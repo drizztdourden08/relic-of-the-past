@@ -14986,6 +14986,6 @@
         "windows": 1
       }
     },
-    "rooms": {"32": {"dayStrength": 0.95, "nightStrength": 0.42, "corners": 0.9}}
+    "rooms": {"32": {"dayStrength": 0.95, "nightStrength": 0.42, "corners": 0.9}, "100": {"isLayerLight": true}, "101": {"isLayerLight": true}, "281": {"isLayerLight": true}}
   }
 }

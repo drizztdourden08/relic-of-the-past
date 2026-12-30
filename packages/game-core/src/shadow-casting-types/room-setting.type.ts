@@ -9,6 +9,7 @@ interface RoomBase {
   lampsByDay: number;
   lamps: number;
   windows: number;
+  isLayerLight?: boolean;
 }
 
 interface AddedLamp {
