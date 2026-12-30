@@ -22,7 +22,7 @@ void main() {
       if (height * STRETCH + 0.5 < float(up)) continue;
       bool isStep = height * STRETCH - float(up) > 4.0 || (up - bank < 3 && height > 4.0);
       int turned = isStep ? bank * 2 : up;
-      if (isStep && (float(bank) > height || at.y - turned < 0 || texelFetch(u_from, ivec2(at.x, at.y - turned), 0).r > 0.9)) break;
+      if (isStep && (float(bank) > height || at.y - turned < 0 || texelFetch(u_from, ivec2(at.x, at.y - turned), 0).r > 0.9)) continue;
       far = float(turned);
       tall = isStep ? float(bank) : height;
     }
