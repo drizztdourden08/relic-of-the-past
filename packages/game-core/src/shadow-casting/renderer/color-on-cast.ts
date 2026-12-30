@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { FrameLight } from './frame-light.type';
-import { LINK_LIGHT_ID, OWN_LAMP_SHARE } from './renderer.constants';
+import { OWN_LAMP_SHARE, PLAIN_LIGHT_SHARE } from './renderer.constants';
 
-const colorOnCast = ({ id, carrier, color }: FrameLight, cast: number): FrameLight['color'] => {
-  if (carrier !== cast || id === LINK_LIGHT_ID) return color;
-  const plain = Math.max(...color) * OWN_LAMP_SHARE;
+const colorOnCast = ({ carrier, isPlain, color }: FrameLight, cast: number): FrameLight['color'] => {
+  if (!isPlain) return color;
+  const plain = Math.max(...color) * (carrier === cast ? OWN_LAMP_SHARE : PLAIN_LIGHT_SHARE);
   return [plain, plain, plain];
 };
 
