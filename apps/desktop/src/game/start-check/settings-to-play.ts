@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import type { SettingsStore } from '@drizztdourden08/brock-react';
+import { toast } from '@drizztdourden08/tessera/composites';
 import type { GameSettings } from '@rotp/features';
 import { raceSettingsForStart } from '@app/game/race';
 import { waitsForRoom } from '@app/game/hosted-room';
@@ -8,12 +9,13 @@ import type { AppSettings } from '@app/settings.type';
 import { readConfig } from '@app/storage/profile-store';
 import { askExperimental } from './ask-experimental';
 import { needsExperimental } from './needs-experimental';
-import { EXPERIMENTAL_ON, LOBBY_WAITS } from './start-check.constants';
+import { EXPERIMENTAL_ON, LOBBY_WAITS, NOT_STARTED_TOAST_ID } from './start-check.constants';
 import { tellNotStarted } from './tell-not-started';
 import { turnOnExperimental } from './turn-on-experimental';
 
 const settingsToPlay = async (profile: Profile, store: SettingsStore<AppSettings>): Promise<GameSettings | null> => {
   const { id, name, randomizer } = profile;
+  toast.dismiss(NOT_STARTED_TOAST_ID);
   if (randomizer?.mode === 'archipelia' && !waitsForRoom(profile)) {
     tellNotStarted(LOBBY_WAITS);
     return null;

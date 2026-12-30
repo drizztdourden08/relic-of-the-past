@@ -6,7 +6,7 @@
   "switchProfile.title": "Zatrzymać grę i przełączyć?",
   "switchProfile.message": "\"{running}\" nadal działa. Gra zatrzyma się tak samo jak po użyciu przycisku Zatrzymaj, a potem otworzy się \"{next}\".",
   "switchProfile.confirm": "Zatrzymaj i przełącz",
-  "needsExperimental.title": "Włączyć funkcje eksperymentalne?",
+  "needsExperimental.title": "Funkcje eksperymentalne",
   "needsExperimental.message": "\"{name}\" działa online przez Archipelago, a to wymaga funkcji eksperymentalnych. Tryb deweloperski i funkcje eksperymentalne zostaną włączone dla tego profilu, a potem gra się uruchomi. Możesz je znowu wyłączyć w sekcji Współtworzenie.",
   "needsExperimental.confirm": "Włącz i graj",
   "notStarted.message": "Gra się nie uruchomiła. Powód: {reason}",

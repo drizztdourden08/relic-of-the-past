@@ -6,7 +6,7 @@
   "switchProfile.title": "Stoppa spelet och byta?",
   "switchProfile.message": "\"{running}\" körs fortfarande. Spelet stoppas på samma sätt som med knappen Stoppa, sedan öppnas \"{next}\".",
   "switchProfile.confirm": "Stoppa och byt",
-  "needsExperimental.title": "Slå på experimentella funktioner?",
+  "needsExperimental.title": "Experimentella funktioner",
   "needsExperimental.message": "\"{name}\" spelas online via Archipelago, och det kräver experimentella funktioner. Utvecklarläget och de experimentella funktionerna slås på för den här profilen, sedan startar spelet. Du kan stänga av dem igen under Bidra.",
   "needsExperimental.confirm": "Slå på och spela",
   "notStarted.message": "Spelet startade inte. Orsak: {reason}",

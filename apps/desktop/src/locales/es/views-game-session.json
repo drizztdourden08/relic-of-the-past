@@ -6,7 +6,7 @@
   "switchProfile.title": "¿Detener el juego y cambiar?",
   "switchProfile.message": "\"{running}\" sigue en marcha. El juego se detiene igual que con el botón Detener y después se abre \"{next}\".",
   "switchProfile.confirm": "Detener y cambiar",
-  "needsExperimental.title": "¿Activar las funciones experimentales?",
+  "needsExperimental.title": "Funciones experimentales",
   "needsExperimental.message": "\"{name}\" se juega en línea con Archipelago, y eso necesita las funciones experimentales. El modo desarrollador y las funciones experimentales se activan para este perfil y después empieza el juego. Puedes desactivarlos de nuevo en Contribuir.",
   "needsExperimental.confirm": "Activar y jugar",
   "notStarted.message": "El juego no ha empezado. Motivo: {reason}",

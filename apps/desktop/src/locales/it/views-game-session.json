@@ -6,7 +6,7 @@
   "switchProfile.title": "Fermare il gioco e cambiare?",
   "switchProfile.message": "\"{running}\" è ancora in corso. Il gioco si ferma come con il pulsante Ferma, poi si apre \"{next}\".",
   "switchProfile.confirm": "Ferma e cambia",
-  "needsExperimental.title": "Attivare le funzioni sperimentali?",
+  "needsExperimental.title": "Funzioni sperimentali",
   "needsExperimental.message": "\"{name}\" si gioca online con Archipelago, e per questo servono le funzioni sperimentali. La modalità sviluppatore e le funzioni sperimentali vengono attivate per questo profilo, poi il gioco parte. Puoi disattivarle di nuovo in Contribuire.",
   "needsExperimental.confirm": "Attiva e gioca",
   "notStarted.message": "Il gioco non è partito. Motivo: {reason}",

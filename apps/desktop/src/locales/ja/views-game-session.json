@@ -6,7 +6,7 @@
   "switchProfile.title": "ゲームを停止して切り替えますか？",
   "switchProfile.message": "「{running}」はまだ動いています。停止ボタンと同じ方法でゲームを停止してから、「{next}」を開きます。",
   "switchProfile.confirm": "停止して切り替え",
-  "needsExperimental.title": "試験的機能をオンにしますか？",
+  "needsExperimental.title": "試験的機能",
   "needsExperimental.message": "「{name}」はArchipelagoでオンラインプレイするため、試験的機能が必要です。このプロファイルの開発者モードと試験的機能をオンにしてから、ゲームを始めます。あとで「協力」の設定からオフにできます。",
   "needsExperimental.confirm": "オンにしてプレイ",
   "notStarted.message": "ゲームを開始できませんでした。理由: {reason}",

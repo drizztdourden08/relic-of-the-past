@@ -6,7 +6,7 @@
   "switchProfile.title": "Het spel stoppen en wisselen?",
   "switchProfile.message": "\"{running}\" loopt nog. Het spel stopt net als met de knop Stoppen, daarna wordt \"{next}\" geopend.",
   "switchProfile.confirm": "Stoppen en wisselen",
-  "needsExperimental.title": "Experimentele functies inschakelen?",
+  "needsExperimental.title": "Experimentele functies",
   "needsExperimental.message": "\"{name}\" speelt online via Archipelago en daarvoor zijn experimentele functies nodig. De ontwikkelaarsmodus en experimentele functies worden voor dit profiel ingeschakeld, daarna start het spel. Onder Bijdragen kun je ze weer uitzetten.",
   "needsExperimental.confirm": "Inschakelen en spelen",
   "notStarted.message": "Het spel is niet gestart. Reden: {reason}",
