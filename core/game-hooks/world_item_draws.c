@@ -11,6 +11,7 @@
 // the granted one, and the gate (kFeatures3_NpcOverrides, stripped by Vanilla Safe) is
 // enforced inside the peek. Peek says nothing armed -> the caller draws vanilla art.
 #include "game_hooks_internal.h"
+#include "hd_weather.h"
 
 // The id handed to the shared receipt draw. The peek answers with the presentation item,
 // which is the right picture for a native or progressive grant. A capacity family has no
@@ -43,8 +44,13 @@ bool GameHook_DrawWorldItemOverride(int k, uint8 vanilla_item) {
 #define BLADE_ART_HEIGHT 24
 #define RECEIPT_ART_SIDE 16
 
+static bool s_pedestal_shows_item;
+
+bool GameHook_PedestalShowsItem(void) { return s_pedestal_shows_item; }
+
 bool GameHook_DrawPedestalItemOverride(int k) {
   // Vanilla grant id at this pedestal is 1 (the receive-path id its script passes).
-  return GameHook_DrawSpriteAsGrant(k, DrawGrantOf(1), BLADE_AXIS_DX - RECEIPT_ART_SIDE / 2,
-                                    BLADE_ART_Y + (BLADE_ART_HEIGHT - RECEIPT_ART_SIDE) / 2);
+  s_pedestal_shows_item = GameHook_DrawSpriteAsGrant(k, DrawGrantOf(1), BLADE_AXIS_DX - RECEIPT_ART_SIDE / 2,
+                                                     BLADE_ART_Y + (BLADE_ART_HEIGHT - RECEIPT_ART_SIDE) / 2);
+  return s_pedestal_shows_item;
 }

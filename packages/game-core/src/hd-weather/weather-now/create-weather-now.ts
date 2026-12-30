@@ -6,7 +6,7 @@ import type { WeatherNow, WeatherState, WeatherWish } from './weather-now.type';
 
 const createWeatherNow = (): WeatherNow => {
   const now: { state: WeatherState; wish: WeatherWish; lit: { time: number; strength: number }; waveTime: number } =
-    { state: NO_WEATHER, wish: { isGentle: false, chance: 'off' }, lit: { time: -1, strength: 0 }, waveTime: -1 };
+    { state: NO_WEATHER, wish: { isGentle: false, hour: null, chance: 'off' }, lit: { time: -1, strength: 0 }, waveTime: -1 };
   return {
     latest: () => now.state,
     markWaves: (time) => { now.waveTime = time; },
@@ -18,6 +18,7 @@ const createWeatherNow = (): WeatherNow => {
       return now.state;
     },
     setGentle: (isGentle) => { now.wish.isGentle = isGentle; },
+    setHour: (hour) => { now.wish.hour = hour; },
     setShowers: (chance) => { now.wish.chance = chance; },
     markLit: (time, strength) => { now.lit = { time, strength }; },
     litShare: (time) => (now.lit.time === time ? now.lit.strength : 0),

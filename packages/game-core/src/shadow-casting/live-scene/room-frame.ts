@@ -10,7 +10,7 @@ const roomFrame = ({ core, view, time }: LiveFrame, { room, hour, state, scene, 
   const corner = { left: view.left - home[0], top: view.top - home[1] };
   return {
     picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox, mask: core.mask, mood: null,
-    room: { ambient: 1 - room.darkness, flames: state.flames, plain: room.original }, time, strength: state.strength,
+    room: { ambient: 1 - room.darkness, flames: state.flames, plain: room.original, waterOver: view.waterOver }, time, strength: state.strength,
     places: [{ ...corner, home, casts: standingCasts(core.casts, corner, scene) }], ...mixed, ...frameState(core, hour),
   };
 };

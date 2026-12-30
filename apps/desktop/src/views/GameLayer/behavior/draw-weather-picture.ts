@@ -8,8 +8,8 @@ import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 
 const drawWeatherPicture = ({ weather, picture, longestSide, time }: WeatherPictureFrame): boolean => {
   const state = weatherNow.at(time), share = 1 - weatherNow.litShare(time);
-  const { rain, gloom, wet, pools, clouds, mist, canopy, flash } = state;
-  if (rain + gloom + wet + pools + clouds + mist + canopy + flash.strength <= 0 || share <= 0) return false;
+  const { rain, gloom, wet, pools, clouds, mist, canopy, grove, flash } = state;
+  if (rain + gloom + wet + pools + clouds + mist + canopy + grove + flash.strength <= 0 || share <= 0) return false;
   const light = readCoreLight(), viewport = wasmGetViewportInfo();
   if (!light?.isFresh || !viewport) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport);

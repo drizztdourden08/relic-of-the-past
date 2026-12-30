@@ -3,7 +3,8 @@ const SURFACE_FALL_SHAPE = `
 const float LIP_SPEED = 24.0;
 const float PULL = 170.0;
 const float LONG_WAY = 56.0;
-struct Sheet { float top; float foot; float side; float across; float down; float rhythm; vec3 rock; };
+const float SKIRT = 4.0;
+struct Sheet { float top; float foot; float side; float across; float down; float rhythm; float inner; vec3 rock; };
 
 uint entryBeside(vec2 area, float across) {
   ivec2 there = clamp(ivec2(floor(area + vec2(across, 0.0))), ivec2(0), ivec2(u_size) - 1);
@@ -31,19 +32,25 @@ vec3 rockAt(vec2 area, float left, float right) {
   if (u_room > 0.5 && !isPlainWall(area, isLeft ? -left : right, isLeft ? -1.0 : 1.0)) isLeft = !isLeft;
   uint entry = entryBeside(area, isLeft ? -left - 1.0 - mod(left, 16.0) : right + 1.0 + mod(right, 16.0));
   bool isWet = entry == 0u || (texelFetch(u_kinds, ivec2(int(entry), 0), 0).r & 7u) > 0u;
-  return isWet ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01) * mix(vec3(0.90, 0.93, 0.97), vec3(1.0), u_room);
+  return isWet ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01);
 }
 
 Sheet sheetAt(vec2 area) {
   vec4 run = texelFetch(u_falls, ivec2(area), 0) * 255.0;
   vec2 part = fract(area);
-  float top = run.r - 1.0 + part.y, left = run.b - 1.0 + part.x, right = run.a - part.x;
+  float top = run.r - 1.0 + part.y, left = run.b - SKIRT - 1.0 + part.x, right = run.a - SKIRT - part.x;
   float middle = floor((area.x + u_home.x + (right - left) * 0.5) / 8.0 + 0.5);
-  return Sheet(top, run.g - part.y, min(left, right), (left - right) * 0.5, smoothstep(0.0, LONG_WAY, top), hash(vec2(middle, 3.0)), rockAt(area, left, right));
+  return Sheet(top, run.g - part.y, min(left, right), (left - right) * 0.5, smoothstep(0.0, LONG_WAY, top), hash(vec2(middle, 3.0)), 99.0, rockAt(area, left, right));
 }
 
 float airTime(float top) {
   return (sqrt(LIP_SPEED * LIP_SPEED + 2.0 * PULL * max(top, 0.0)) - LIP_SPEED) / PULL;
+}
+
+float sheetEdge(Sheet sheet) {
+  float row = sheet.across > 0.0 ? 3.0 : 11.0, fallen = airTime(sheet.top) - u_time * (0.88 + 0.24 * sheet.rhythm);
+  float wide = noise(vec2(row + sheet.rhythm * 31.0, fallen * 4.2)), fine = noise(vec2(row * 2.0 + 5.0, fallen * 15.0));
+  return -(0.3 + 3.4 * wide * smoothstep(0.0, 9.0, sheet.top) + 1.2 * (fine - 0.4));
 }
 
 vec3 fallTone(float level) {

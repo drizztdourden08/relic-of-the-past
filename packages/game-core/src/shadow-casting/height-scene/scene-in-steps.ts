@@ -17,7 +17,7 @@ import { withSlopes } from './with-slopes';
 
 const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): (() => LightScene | null) => {
   const edges = (work: ObjectWork, base: GroundBase): SceneStep => () => {
-    cleanEdges(work.draft, area, project);
+    cleanEdges(work.draft, area, work.ground);
     return () => {
       const land = areaColors(area, area.palette);
       return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen)), land });

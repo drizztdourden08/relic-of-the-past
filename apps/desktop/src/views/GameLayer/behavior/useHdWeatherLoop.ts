@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { armHdWeather, armLightScene, weatherNow } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { useDayClockStore } from '@app/stores/day-clock-store';
 import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
 import { keepPace } from './keep-pace';
@@ -56,6 +57,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
       arm(true);
       weatherNow.setGentle(isGentle());
       weatherNow.setShowers(liveSettingsNow()?.rainShowers ?? 'off');
+      weatherNow.setHour(useDayClockStore.getState().hour);
       const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time });
       fxCanvas.hidden = !isDrawn;
       weather.sound.follow(rainVolumes(liveSettingsNow()));

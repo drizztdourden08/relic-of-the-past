@@ -19,6 +19,13 @@ enum {
   kModuleFirstDone = 0x19,
   kPalaceNone = 0xff,
   kAmbientIds = 0x3f,
+  kAreaSwordGrove = 0x80,
+  kSpritePedestal = 0x62,
+  kSpriteActive = 9,
+  kStepWhiteFlash = 43,
+  kFirstLandColor = 32,
+  kLandColorsEnd = 128,
+  kFullColors = 256,
 };
 
 // Where Link is for the sound of a shower: under the sky, near a door, over a map, or anywhere the rain is not heard.
@@ -37,6 +44,8 @@ enum {
   kHeader_LinkX,
   kHeader_LinkY,
   kHeader_HasLamp,
+  kHeader_Pedestal,
+  kHeader_Colors,
   kHeader_Around,
   kHeader_Place,
   kHeader_Ambient,
@@ -83,6 +92,31 @@ static int32 PlaceOf(const Ppu *ppu) {
   return ppu->mode == kModeWorldMap ? kPlace_Map : kPlace_Open;
 }
 
+// What stands on the pedestal of the sword's grove: 0 nothing, else one more than the step of its scene, and
+// kHdWeather_OtherItem with it when a seed laid something else than the sword there.
+static int32 PedestalOf(void) {
+  if (player_is_indoors || overworld_area_index != kAreaSwordGrove) return 0;
+  for (int k = 0; k < 16; k++) {
+    if (sprite_type[k] != kSpritePedestal || sprite_state[k] != kSpriteActive || sprite_subtype2[k] != 0) continue;
+    return (sprite_ai_state[k] + 1) | (GameHook_PedestalShowsItem() ? kHdWeather_OtherItem : 0);
+  }
+  return 0;
+}
+
+static int Channels(uint16 color) { return (color & 31) + (color >> 5 & 31) + (color >> 10 & 31); }
+
+// How much of its colors the grove shows, of kFullColors. The game fades this area in and out through the
+// colors and leaves the brightness alone. The white flash of the sword's scene is no fade.
+static int32 ColorsOf(void) {
+  if (player_is_indoors || overworld_area_index != kAreaSwordGrove || submodule_index == kStepWhiteFlash) return kFullColors;
+  int shown = 0, whole = 0;
+  for (int i = kFirstLandColor; i < kLandColorsEnd; i++) {
+    shown += Channels(main_palette_buffer[i]);
+    whole += Channels(aux_palette_buffer[i]);
+  }
+  return whole == 0 || shown >= whole ? kFullColors : shown * kFullColors / whole;
+}
+
 static void KeepScene(const Ppu *ppu, uint8 hidden) {
   s_header[kHeader_Hidden] = hidden;
   s_header[kHeader_Overlay] = BYTE(overlay_index);
@@ -93,6 +127,8 @@ static void KeepScene(const Ppu *ppu, uint8 hidden) {
   s_header[kHeader_LinkX] = link_x_coord;
   s_header[kHeader_LinkY] = link_y_coord;
   s_header[kHeader_HasLamp] = link_item_torch != 0;
+  s_header[kHeader_Pedestal] = PedestalOf();
+  s_header[kHeader_Colors] = ColorsOf();
   s_header[kHeader_Around] = overworld_area_index;
   s_header[kHeader_Place] = PlaceOf(ppu);
   s_header[kHeader_Ambient] = sound_effect_ambient_last & kAmbientIds;

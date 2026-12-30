@@ -12,6 +12,8 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
+import org.json.JSONObject;
+
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
@@ -60,7 +62,9 @@ public class SecretStorePlugin extends Plugin {
         final String kept = secrets().getString(call.getString("name", ""), null);
         final JSObject answer = new JSObject();
         answer.put("stored", kept != null);
-        answer.put("value", kept == null ? null : opened(kept));
+        final String value = kept == null ? null : opened(kept);
+        // Without NULL the answer has no value at all, and the page waits for null.
+        answer.put("value", value == null ? JSONObject.NULL : value);
         call.resolve(answer);
     }
 

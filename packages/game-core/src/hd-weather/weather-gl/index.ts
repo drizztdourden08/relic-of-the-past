@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { WEATHER_HEAD } from './weather-head';
 export { mistFrag } from './mist-frag';
 export { rainFrag } from './rain-frag';
 export { STORM_LIGHT_FRAG } from './storm-light-frag';

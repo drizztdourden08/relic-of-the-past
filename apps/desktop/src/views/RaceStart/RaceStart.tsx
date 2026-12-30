@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { useProfilesStore } from '@drizztdourden08/brock-react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { raceCode } from '@rotp/run-record';
+import { useCoverTouchControls } from '@app/hooks/useCoverTouchControls';
 import { useRaceStore } from '@app/stores/race-store';
 import { SceneBackdrop } from '@app/views/SceneBackdrop';
 import { racesWithOthers } from './behavior/races-with-others';
@@ -15,7 +16,9 @@ const RaceStart = () => {
   const profile = useProfilesStore((s) => s.active);
   const race = profile?.race;
   const code = useMemo(() => (race === undefined ? '' : raceCode(race)), [race]);
-  if (race === undefined || (phase !== 'ready' && phase !== 'countdown')) return null;
+  const isUp = race !== undefined && (phase === 'ready' || phase === 'countdown');
+  useCoverTouchControls(isUp);
+  if (!isUp) return null;
 
   return (
     <Box className="race-start">

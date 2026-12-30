@@ -15,6 +15,12 @@ interface WeatherState {
   clouds: number;
   mist: number;
   canopy: number;
+  grove: number;
+  gather: number;
+  relic: number;
+  gleam: number;
+  night: number;
+  colors: number;
   open: number;
   isDarkWorld: boolean;
   link: readonly [x: number, y: number];
@@ -28,21 +34,26 @@ interface WeatherState {
   hasOwnBed: boolean;
 }
 
+interface NextFrame {
+  time: number;
+  isGentle: boolean;
+  hour: number | null;
+  chance: ShowerChance;
+}
+
 interface WeatherNow {
   at: (time: number) => WeatherState;
   latest: () => WeatherState;
   markWaves: (time: number) => void;
   hasWaves: (time: number) => boolean;
   setGentle: (isGentle: boolean) => void;
+  setHour: (hour: number | null) => void;
   setShowers: (chance: ShowerChance) => void;
   markLit: (time: number, strength: number) => void;
   litShare: (time: number) => number;
   reset: () => void;
 }
 
-interface WeatherWish {
-  isGentle: boolean;
-  chance: ShowerChance;
-}
+type WeatherWish = Omit<NextFrame, 'time'>;
 
-export type { WeatherNow, WeatherState, WeatherWish };
+export type { NextFrame, WeatherNow, WeatherState, WeatherWish };
