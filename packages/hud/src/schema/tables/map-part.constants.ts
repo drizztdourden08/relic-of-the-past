@@ -2,6 +2,11 @@
 import { HUD_MAP_SIGHTS, HUD_MAP_SIGNS } from '../control-choices.constants';
 import type { HudElementTable } from '../schema.type';
 
+const SIGN_PAINT: Pick<HudElementTable['map']['fields'], 'mark' | 'markEdge'> = {
+  mark: { type: 'paint', group: 'content', required: true, default: '#ffffff', label: { key: 'hud:schema.map.mark' } },
+  markEdge: { type: 'paint', group: 'content', required: true, default: '#0c130f', label: { key: 'hud:schema.map.mark-edge' } },
+};
+
 const MAP_PART: Pick<HudElementTable, 'map' | 'map-sign'> = {
   map: {
     family: 'art',
@@ -33,10 +38,7 @@ const MAP_PART: Pick<HudElementTable, 'map' | 'map-sign'> = {
       },
       edge: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.edge' } },
       focus: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.focus' } },
-      mark: { type: 'paint', group: 'content', required: true, default: '#ffffff', label: { key: 'hud:schema.map.mark' } },
-      markEdge: {
-        type: 'paint', group: 'content', required: true, default: '#0c130f', label: { key: 'hud:schema.map.mark-edge' },
-      },
+      ...SIGN_PAINT,
       hero: { type: 'paint', group: 'content', required: true, default: '#ffe03a', label: { key: 'hud:schema.map.hero' } },
       grid: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.grid' }, note: { key: 'hud:schema.map.grid.note' } },
       glow: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.glow' } },
@@ -55,10 +57,7 @@ const MAP_PART: Pick<HudElementTable, 'map' | 'map-sign'> = {
         type: 'choice', group: 'content', required: true, choices: HUD_MAP_SIGNS, default: 'chest',
         label: { key: 'hud:schema.map-sign.sign' },
       },
-      mark: { type: 'paint', group: 'content', required: true, default: '#ffffff', label: { key: 'hud:schema.map.mark' } },
-      markEdge: {
-        type: 'paint', group: 'content', required: true, default: '#0c130f', label: { key: 'hud:schema.map.mark-edge' },
-      },
+      ...SIGN_PAINT,
     },
   },
 };
