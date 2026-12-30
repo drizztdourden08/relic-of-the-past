@@ -7,10 +7,9 @@ import { RAIN_MAIN } from './rain-main';
 import { ROOF_DROPS, WITHOUT_HEIGHTS } from './roof-drops';
 import { SPLASH } from './splash';
 import { WEATHER_HEAD } from './weather-head';
-import { WET_POOLS } from './wet-pools';
 
 const rainFrag = (isWithLight: boolean): string => [
-  WEATHER_HEAD, isWithLight ? LIT_LINEAR : LIT_ROOTED, 'uniform float u_share;', 'uniform float u_eaves;', WET_POOLS, GROUND_KIND,
+  WEATHER_HEAD, isWithLight ? LIT_LINEAR : LIT_ROOTED, 'uniform float u_share;', 'uniform float u_eaves;', GROUND_KIND,
   isWithLight ? ROOF_DROPS : WITHOUT_HEIGHTS, RAIN_LANDING, RAIN_FALL, SPLASH, RAIN_MAIN,
 ].join('\n');
 

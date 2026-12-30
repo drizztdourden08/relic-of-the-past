@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../../shadow-casting/gl-passes';
+import { puddles } from '../puddles';
 import { drawMist } from './draw-mist';
 import { groundInputs } from './ground-inputs';
 import { pictureBelow } from './picture-below';
@@ -14,13 +15,13 @@ const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
   const { width, height } = frame.mask;
   const lit = drawing.lit = fitLayer(gl, drawing.lit, Math.round(width * LIT_SHARE), Math.round(height * LIT_SHARE));
   const screen = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
-  const below = groundInputs(drawing.ground, state);
+  const below = groundInputs(drawing.ground, state), pools = puddles.of(state);
   const shared = { box, vectors: { ...vectors, ...below.vectors }, floats: { ...floats, ...below.floats, u_zoom: screen.width / width } };
   passes.light.run({
     ...shared, target: lit, vectors, textures: { u_picture: picture, u_mask: mask, u_lit: blank }, floats: { ...shared.floats, u_canopy: state.canopy },
   });
   const textures = { u_picture: picture, u_mask: mask, u_lit: lit.texture, ...below.textures };
-  passes.picture.run({ ...shared, target: screen, isFlipped: true, textures });
+  passes.picture.run({ ...shared, target: screen, isFlipped: true, textures, vectors: { ...shared.vectors, ...pools.vectors }, lists: pools.lists });
   drawMist(passes.mist, state, { gl, world, drawnBox, goesOn, size: frame.mask, share, mask, lit: lit.texture, own, feet });
   if (state.rain <= 0) return;
   gl.enable(gl.BLEND);

@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind data */
 const WET_POOLS = `
+uniform vec4 u_puddles[12];
+uniform vec4 u_puddleRooms;
 float wetHash(vec2 at) {
   vec3 p = fract(vec3(at.xyx) * 0.1031);
   p += dot(p, p.yzx + 33.33);
@@ -11,6 +13,12 @@ float wetNoise(vec2 at) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(wetHash(cell), wetHash(cell + vec2(1.0, 0.0)), f.x), mix(wetHash(cell + vec2(0.0, 1.0)), wetHash(cell + vec2(1.0)), f.x), f.y);
 }
+bool hasPuddle(vec2 room) {
+  vec2 at = room - u_puddleRooms.xy;
+  if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, u_puddleRooms.zw))) return false;
+  int number = int(at.y * u_puddleRooms.z + at.x), word = number / 24;
+  return ((uint(u_puddles[word / 4][word % 4]) >> uint(number % 24)) & 1u) == 1u;
+}
 float puddleAt(vec2 world) {
   const vec2 ROOM = vec2(40.0, 28.0);
   vec2 cell = floor(world / ROOM);
@@ -18,7 +26,7 @@ float puddleAt(vec2 world) {
   for (int down = -1; down <= 1; down += 1) {
     for (int over = -1; over <= 1; over += 1) {
       vec2 beside = cell + vec2(float(over), float(down));
-      if (wetHash(beside + vec2(7.0, 2.0)) > 0.17) continue;
+      if (!hasPuddle(beside)) continue;
       vec2 middle = (beside + 0.2 + 0.6 * vec2(wetHash(beside + vec2(0.0, 5.0)), wetHash(beside + vec2(3.0, 0.0)))) * ROOM;
       float size = wetHash(beside + vec2(11.0, 1.0)), wide = 2.6 + 13.0 * size * size * size, flatness = 0.4 + 0.18 * wetHash(beside + vec2(1.0, 9.0));
       nearest = min(nearest, (length((world - middle) / vec2(wide, wide * flatness)) - 1.0) * wide * 0.65);

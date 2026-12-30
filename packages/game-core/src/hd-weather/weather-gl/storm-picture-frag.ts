@@ -1,10 +1,9 @@
 /* @layer bridge-wasm @kind data */
-import { GROUND_KIND } from './ground-kind';
 import { LIT_ROOTED } from './lit-at';
 import { WEATHER_HEAD } from './weather-head';
 import { WET_POOLS, WET_SOIL } from './wet-pools';
 
-const STORM_PICTURE_FRAG = `${WEATHER_HEAD}${LIT_ROOTED}${GROUND_KIND}${WET_POOLS}
+const STORM_PICTURE_FRAG = `${WEATHER_HEAD}${LIT_ROOTED}${WET_POOLS}
 uniform float u_shine;
 uniform float u_share;
 const float FIGURE_LIFT = 0.17;
@@ -19,14 +18,6 @@ vec3 artAt(vec2 frame) {
 }
 
 vec3 artNear(vec2 frame) { return texture(u_picture, frame / u_frame).rgb; }
-float openCell(vec2 world) { return onLand(world) && groundKind(world) == 0u ? 1.0 : 0.0; }
-float openAround(vec2 world) {
-  vec2 cell = floor(world / 8.0 - 0.5) * 8.0 + 4.0, between = (world - cell) / 8.0;
-  float upper = mix(openCell(cell), openCell(cell + vec2(8.0, 0.0)), between.x);
-  float lower = mix(openCell(cell + vec2(0.0, 8.0)), openCell(cell + 8.0), between.x);
-  return smoothstep(0.5, 1.0, mix(upper, lower, between.y));
-}
-float flatness(vec2 world) { return min(openAround(world), min(openAround(world - vec2(0.0, 6.0)), openAround(world + vec2(0.0, 6.0)))); }
 ${WET_SOIL}
 void main() {
   vec3 art = artAt(v_at);
@@ -41,7 +32,7 @@ void main() {
   color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim);
   if (u_shine > 0.0 && layer != 6u) {
     float soil = soilAt(v_at);
-    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.006, 0.008, 0.011), world, soil * u_shine * flatness(world));
+    color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.006, 0.008, 0.011), world, u_shine);
   }
   o_color = vec4(sqrt(color), 1.0) * u_share;
 }
