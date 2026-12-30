@@ -1,6 +1,6 @@
 /* @layer core-wasm-build @kind build */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -8,6 +8,7 @@ const here = import.meta.dirname;
 const zelda3 = resolve(here, '..', 'zelda3');
 const hooks = resolve(here, '..', 'game-hooks');
 const outputDir = resolve(here, '..', '..', 'apps', 'desktop', 'public', 'wasm');
+const callTables = 'packages/run-proof/src/calls/table';
 
 const z = (...p) => join(zelda3, ...p);
 const h = (...p) => join(hooks, ...p);
@@ -107,6 +108,30 @@ const emflags = [
   "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS','HEAPU8']",
 ];
 
+const callsWithoutGroup = () => {
+  const folder = resolve(here, '..', '..', callTables);
+  const tables = readdirSync(folder).map((name) => readFileSync(join(folder, name), 'utf8')).join('\n');
+  const glue = readFileSync(join(outputDir, 'zelda3.js'), 'utf8');
+  const calls = new Set([...glue.matchAll(/\b_(Wasm[A-Z]\w*)/g)].map(([, name]) => name));
+  return [...calls].filter((name) => !tables.includes(`'${name}'`)).sort();
+};
+
+const checkRaceCalls = () => {
+  const missing = callsWithoutGroup();
+  if (missing.length === 0) return;
+  const text = [
+    `The check of a race does not know: ${missing.join(', ')}.`,
+    `Name each one in the file of its group in ${callTables}/ (read-calls when it changes nothing in the game).`,
+    'The groups stand in docs/architecture/run-proof.md. Until then a race that uses the call ends as "Not certain".',
+  ].join('\n');
+  if (!process.env.CI) {
+    console.warn(`\nWARNING. ${text}\nGitHub refuses it.`);
+    return;
+  }
+  console.error(`\n${text}`);
+  process.exit(1);
+};
+
 const run = () => {
   if (!existsSync(outputDir)) mkdirSync(outputDir, { recursive: true });
 
@@ -156,6 +181,7 @@ const run = () => {
     console.error('\nSave state layout probe FAILED. The format id was not refreshed.');
     process.exit(probe.status ?? 1);
   }
+  checkRaceCalls();
 };
 
 run();

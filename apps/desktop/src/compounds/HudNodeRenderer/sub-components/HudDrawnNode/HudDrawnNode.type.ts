@@ -37,6 +37,8 @@ interface ClipBoxProps {
 
 interface DrawnPartProps { placed: PlacedNode; surface: DrawnSurface }
 
+interface ArtBoxProps extends DrawnPartProps { children: ReactNode }
+
 interface PicturePlateProps extends DrawnPartProps { look: Pick<HudBoxStyle, 'background' | 'picture' | 'texture'> }
 
 interface PartProps<T extends HudElementSpec['type']> extends DrawnPartProps { spec: Extract<HudElementSpec, { type: T }> }
@@ -54,4 +56,4 @@ interface LinePoint { x: number; y: number }
 
 type Toward = NonNullable<HudBarSpec['toward']>;
 
-export type { ClipBoxProps, DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, MapInsideProps, PartProps, PicturePlateProps, Toward };
+export type { ArtBoxProps, ClipBoxProps, DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, MapInsideProps, PartProps, PicturePlateProps, Toward };
