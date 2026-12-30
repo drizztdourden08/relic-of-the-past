@@ -16,6 +16,7 @@ const int T1 = 9;
 const int T2 = 10;
 const int T3 = 11;
 const int TH = 12;
+const int T4 = 13;
 const int DL = 14;
 const int D0 = 15;
 const int D1 = 16;
@@ -23,12 +24,13 @@ const int D2 = 17;
 const int D3 = 18;
 uniform sampler2D u_field;
 uniform sampler2D u_land;
+uniform float u_isAside;
 
 ivec2 toArea(ivec2 world) { return world - ivec2(u_home); }
 vec4 fieldAt(ivec2 world) { return texelFetch(u_field, inside(toArea(world)), 0); }
 int landAt(ivec2 world) { return int(texelFetch(u_land, inside(toArea(world)), 0).r * 255.0 + 0.5); }
 float slowAt(ivec2 world) { return texelFetch(u_land, inside(toArea(world)), 0).g; }
-void put(int tone) { o_color = vec4(float(tone + 1) / 255.0, 0.0, 0.0, 1.0); }
+void put(int tone) { o_color = u_isAside > 0.5 ? vec4(0.0, 0.0, float(tone + 1) / 255.0, 1.0) : vec4(float(tone + 1) / 255.0, 0.0, 0.0, 1.0); }
 int toneOf(float slow) { return slow > 0.585 ? LITE : slow < 0.4 ? G1 : G0; }
 bool isRimAt(ivec2 world, float soil) { return soil > 0.03 + drift(world, 6.0, 95) * 0.2; }
 

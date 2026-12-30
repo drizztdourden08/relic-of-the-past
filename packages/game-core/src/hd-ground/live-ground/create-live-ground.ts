@@ -5,8 +5,10 @@ import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { FIRST_SCROLL_STEP, NO_AREA, PAUSE_MODULE, TILES_READY_STEP } from '../../shadow-casting/live-scene/live-scene.constants';
 import type { GroundPlace } from '../ground-bake';
 import { kindsInSteps, patchKinds } from '../ground-kinds';
+import { createFollowMovers, footOf } from '../ground-movers';
+import { nextWind } from '../ground-sway';
 import { changedCells } from './changed-cells';
-import { ENTRY_BYTES, KEPT_GROUNDS, LOOK_EVERY_PICTURES, STEP_BUDGET_MS } from './live-ground.constants';
+import { ENTRY_BYTES, KEPT_GROUNDS, LOOK_EVERY_PICTURES, NO_WIND, STEP_BUDGET_MS } from './live-ground.constants';
 import type { ComingGround, GroundAhead, GroundLook, KnownGround, LiveGround } from './live-ground.type';
 import { markOf } from './mark-of';
 import { shownTiles } from './shown-tiles';
@@ -19,6 +21,8 @@ const canShow = ({ core, colors }: GroundLook): boolean =>
 
 const createLiveGround = (): LiveGround => {
   const now: { known: KnownGround[]; coming: ComingGround | null; sinceLook: number } = { known: [], coming: null, sinceLook: 0 };
+  const moversAt = createFollowMovers();
+  let wind = NO_WIND;
   const knownOf = (area: number): KnownGround | undefined => now.known.find(({ place }) => place.key === area);
 
   const build = (area: number, tiles: AreaTiles | null): void => {
@@ -70,12 +74,16 @@ const createLiveGround = (): LiveGround => {
     },
     follow: (wanted) => {
       if (!canShow(wanted)) return null;
-      const { core, colors, ahead, left, top } = wanted;
+      const { core, colors, ahead, weather, isStill, left, top, time } = wanted;
       if (now.coming && now.coming.area !== core.area && now.coming.area !== ahead?.area) now.coming = null;
       if (now.coming) goOn(now.coming);
       else look(core);
       const shown = now.known.map(({ place }) => place).filter(({ key }) => key === core.area || core.submodule !== 0);
-      return { shown, ahead: knownOf(core.area) ? placesAhead(ahead) : [], mask: core.mask, colors, left, top };
+      wind = nextWind(wind, core.isRaining ? { ...weather, rain: 1 } : weather, time);
+      return {
+        shown, ahead: knownOf(core.area) ? placesAhead(ahead) : [], mask: core.mask, colors, left, top, time, wind, isStill,
+        movers: moversAt({ casts: core.casts, left, top, time }), footRows: core.casts.map(footOf),
+      };
     },
   };
 };

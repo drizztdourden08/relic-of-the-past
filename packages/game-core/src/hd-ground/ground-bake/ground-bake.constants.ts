@@ -10,6 +10,8 @@ const BAKE_RULES: readonly BakeRule[] = [
   { pass: 'tuft', to: 'baked', reads: GROWTH_READS },
   { pass: 'high', to: 'baked', reads: GROWTH_READS },
   { pass: 'foot', to: 'baked', reads: GROWTH_READS },
+  { pass: 'flat', to: 'under', reads: GROWTH_READS },
+  { pass: 'foot', to: 'under', reads: GROWTH_READS, isAside: true },
 ];
 const BAND_ROWS = 256;
 const BANDS_PER_PICTURE = 2;

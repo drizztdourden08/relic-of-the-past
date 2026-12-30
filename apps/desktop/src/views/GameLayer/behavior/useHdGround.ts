@@ -13,7 +13,7 @@ const useHdGround = ({ status, isWanted, canvasKey, canvasRef, fxCanvasRef, grou
     const ground = groundRef.current, canvas = groundCanvasRef.current, picture = fxCanvasRef.current;
     if (!ground || !canvas || !picture) return picture;
     if (shownRef.current.time !== time) {
-      const isDrawn = paintHdGround({ ...ground, picture });
+      const isDrawn = paintHdGround({ ...ground, picture, time });
       canvas.hidden = !isDrawn;
       shownRef.current = { time, canvas: isDrawn ? canvas : picture };
     }

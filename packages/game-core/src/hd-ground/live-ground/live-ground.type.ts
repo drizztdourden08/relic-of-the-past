@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { CoreColors } from '../../hd-water/live-water/live-water.type';
+import type { WeatherState } from '../../hd-weather/weather-now/weather-now.type';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { GroundPlace } from '../ground-bake';
@@ -15,8 +16,11 @@ interface GroundLook {
   core: CoreLightFrame;
   colors: CoreColors;
   ahead: GroundAhead | null;
+  weather: Pick<WeatherState, 'rain' | 'gloom'>;
+  isStill: boolean;
   left: number;
   top: number;
+  time: number;
 }
 
 interface TileMark {
