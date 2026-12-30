@@ -48,6 +48,6 @@ interface SeedEnemies {
 }
 
 export type {
-  Drawn, EnemyCast, EnemyKeyMove, EnemyKind, EnemyRoomDraw, EnemyShareGroup, EnemyShuffleCommon, EnemyShuffleFields,
-  EnemyShuffleShared, EnemySpot, EnemySwap, SeedEnemies,
+  Drawn, EnemyCast, EnemyKind, EnemyRoomDraw, EnemyShareGroup, EnemyShuffleCommon, EnemyShuffleFields,
+  EnemyShuffleShared, EnemySpot, SeedEnemies,
 };

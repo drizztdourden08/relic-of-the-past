@@ -1,6 +1,4 @@
 /* @layer shared-game @kind types */
-type EnemyGround = 0 | 1 | 2;
-
 interface EnemyKindFacts {
   health: number;
   safe?: boolean;
@@ -8,7 +6,14 @@ interface EnemyKindFacts {
   wide?: boolean;
 }
 
-type EnemyPlace = readonly [entry: number, type: number, x: number, y: number, floor: number, ground: EnemyGround];
+interface EnemyPlace {
+  entry: number;
+  type: number;
+  x: number;
+  y: number;
+  floor?: number;
+  ground?: number;
+}
 
 interface EnemyRoom {
   set: number;
@@ -25,4 +30,4 @@ interface EnemyPlaces {
   outdoors: Readonly<Record<string, EnemyRoom>>;
 }
 
-export type { EnemyGround, EnemyKindFacts, EnemyPlace, EnemyPlaces, EnemyRoom };
+export type { EnemyPlace, EnemyPlaces, EnemyRoom };
