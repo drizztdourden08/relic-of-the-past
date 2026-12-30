@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { STARTING_HEARTS } from '../../difficulty';
+import { STARTING_HEARTS } from '../../difficulty/difficulty';
 import { TRUE, helper, seedIs, seedRef, when } from '../rule-node-build';
 import { fightKey } from './fight-keys';
 import type { RuleNode } from '../rule-node.type';

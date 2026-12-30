@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { STARTING_HEARTS } from '../difficulty';
+import { STARTING_HEARTS } from '../difficulty/difficulty';
 import { ORIGINAL_PERCENT } from './enemy-groups.constants';
 import { USUAL_HIT } from './hearts-asked.constants';
 import type { EnemyGroupId, EnemyNumbers, HeartsAsked } from './enemy-numbers.type';

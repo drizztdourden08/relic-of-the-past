@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { STARTING_HEARTS } from '../difficulty';
+import { STARTING_HEARTS } from '../difficulty/difficulty';
 import type { EnemyNumbers } from './enemy-numbers.type';
 
 const asksHearts = (numbers: EnemyNumbers | undefined): boolean =>

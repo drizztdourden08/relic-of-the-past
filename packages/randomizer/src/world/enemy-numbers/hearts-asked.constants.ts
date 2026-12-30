@@ -1,5 +1,5 @@
 /* @layer shared-game @kind constants */
-import { MAX_HEART_CAP, STARTING_HEARTS } from '../difficulty';
+import { MAX_HEART_CAP, STARTING_HEARTS } from '../difficulty/difficulty';
 import type { EnemyGroupId, UsualHit } from './enemy-numbers.type';
 
 const USUAL_HIT: Readonly<Record<EnemyGroupId, UsualHit>> = {

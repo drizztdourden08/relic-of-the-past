@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { bossSpotsOf } from '../boss-spots/boss-spots-of';
-import { STARTING_HEARTS, heartCapOfValues } from '../difficulty';
+import { STARTING_HEARTS } from '../difficulty/difficulty';
+import { heartCapOfValues } from '../difficulty/difficulty-from-snapshot';
 import { ROOM_SHARE } from './hearts-asked.constants';
 import type { PartialOptionValues } from '../options.type';
 

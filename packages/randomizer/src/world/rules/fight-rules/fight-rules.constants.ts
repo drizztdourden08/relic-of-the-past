@@ -22,4 +22,4 @@ const HEART_PLACES: readonly HeartPlace[] = ['light', 'dark', 'bosses'];
 
 const LIMITED_KINDS: readonly LimitedKind[] = ['magic', 'arrows', 'bombs'];
 
-export { FOE_COUNTS, FOE_USUAL, HEART_PLACES, LIMITED_KINDS, USUAL_NEEDS };
+export { FOE_USUAL, HEART_PLACES, LIMITED_KINDS, USUAL_NEEDS };

@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { ORIGINAL_PERCENT } from '../../enemy-numbers';
-import { STARTING_HEARTS } from '../../difficulty';
+import { STARTING_HEARTS } from '../../difficulty/difficulty';
 import { HEART_PLACES, LIMITED_KINDS, USUAL_NEEDS, fightKey } from '../fight-rules';
 import type { World } from '../../world.type';
 import type { SeedTable } from '../rules.type';
