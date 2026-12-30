@@ -37,6 +37,10 @@ The order the id tables were first numbered in: natural key order, so rung 10 so
 
 Every location the world can declare under any option. The widest world is built once (key drops on, every pond rung present, every shelf slot opened at the deepest restock), and each seed row of the collection and every shelf key at every depth are added on top, so a row an option would hide still counts. A story event is no location, so none is here.
 
+## packages/randomizer/src/archipelago/brock-adapter/gzip-text.ts
+
+The gzip header carries no time stamp (`mtime: 0`), so the same block gives the same text each time. A lobby takes 256 KB for a player file and the plain one is larger, so the file for a lobby holds this packed text (`lobbyYamlOf` in the app). The file the app saves stays plain.
+
 ## packages/randomizer/src/archipelago/player-yaml/render-player-yaml.ts
 
 The player file, written by the Archipelia client kit (`buildPlayerYaml`) from the option catalog as its schema. Archipelago reads the word `random` in a player file as its own keyword: roll any value of the option. In this app `random` is a real choice of some rows (a progressive family's any-order mode, the shop shuffle's random mode), the value the pre-roll was built for. Written as the word, the generator would roll a different value and the package would refuse the file for disagreeing with its pre-roll. So the kit writes such a choice as its numeric id, which Archipelago stores as is and the package reads back as the same app value (`options.py` `app_value_of`). Every other value passes through.

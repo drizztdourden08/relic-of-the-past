@@ -1459,3 +1459,7 @@ the player can stand on.
 - Gated entrance ids are entrances the flood touched but the player cannot take: every transition onto them is gated by a tile requirement the loadout does not meet, such as stairs buried under a rock, whose proximity trigger fires from beside it while the way in stays sealed. Table read crossings carry no gate of their own, so without this the run walks through the rock.
 - `usableCrossings` is the one plausibility pass over a collected screen, so the simulator, the recommendations and anything else reading the facade see the same set. The facade emits every crossing the game's tables describe; this decides which of them the player could walk.
 - `takeableCrossing`: a border bundle answers to the filters that built it, never to `available`. One item gated tile anywhere along the run puts that item on the whole bundle's requirements, so judging it that way deletes a crossing whose other tiles are plain floor. Everything else asks for its own cheapest approach and can be judged directly.
+
+## packages/navigation/src/hand-play/moved/
+
+The exit of a door that the seed leads elsewhere, for the test tools. Outside, the target is the place the door leads to. Inside, it is the spot before the door that leads here: the room that belongs to that door in the original leads out there, so its own table names the right quarter of a large area. A room whose way out the game remembers from the way in (`usesCachedEntrance`) needs nothing, because the remembered area is the one of the real door.

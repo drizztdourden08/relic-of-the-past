@@ -11,7 +11,6 @@ const targetBehind = ({ id }: HandExit, { indoors, index }: ExitGround, moves: r
     const move = moves.find(({ door }) => door.area === index && doorExitId(door) === id);
     return move ? insideTarget(move.leadsTo) : null;
   }
-  // The game remembers the way out of these rooms, so their exit is right already.
   if (usesCachedEntrance(index)) return null;
   const move = moves.find(({ leadsTo }) => leadsTo.room === index && doorExitId(leadsTo) === id);
   return move ? outsideTarget(move.door) : null;
