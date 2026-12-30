@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import type { RibbonPoint, RibbonWhirl } from '@rotp/game-core';
-import { EXIT_PX, WALK_STEPS } from './path-guide.constants';
+import { EXIT_PX, LEAST_CELLS, WALK_STEPS } from './path-guide.constants';
 import type { LegShape, PathLeg } from './path-guide.type';
 import { pointOf } from './point-of';
 
@@ -19,12 +19,14 @@ const legShape = (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean): Le
   const isCut = cut !== null;
   const points = leg.cells.slice(0, cut ?? leg.cells.length).map((spot) => pointOf(spot, origin));
   const last = points.at(-1);
-  if (!last || points.length < 2) return null;
+  if (!last) return null;
+  const drawn = isCut ? points : [...points, ...throughDoor(last, leg)];
+  if (drawn.length < LEAST_CELLS) return null;
   const jumps: RibbonWhirl[] = leg.jumps
     .flatMap((at) => points[at] ?? [])
     .map((point) => ({ ...point, isQuiet: false }));
   const end: RibbonWhirl = { ...last, isQuiet: isCut || leg.end !== 'jump' };
-  return { points: isCut ? points : [...points, ...throughDoor(last, leg)], whirls: [...jumps, end] };
+  return { points: drawn, whirls: [...jumps, end] };
 };
 
 export { legShape };

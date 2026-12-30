@@ -23,6 +23,7 @@
 #include "src/spc_player.h"
 
 #include "game_hooks.h"
+#include "session_marks.h"
 #include "traps/seed_traps.h"
 #include "emscripten_internal.h"
 
@@ -167,6 +168,8 @@ void WasmSaveState(int slot) {
 EMSCRIPTEN_KEEPALIVE
 void WasmLoadState(int slot) {
   SaveLoadSlot(kSaveLoad_Load, slot);
+  // What was under way before the load does not belong to the game that begins now.
+  SessionMarks_Reset();
   // Save states carry a baked overworld tilemap. Reconcile only the optional
   // GBA entrance after restoring WRAM; the vanilla Pyramid event remains intact.
   if (GbaAlttp_IsAvailable() && !player_is_indoors && BYTE(overworld_screen_index) == 0x5b)

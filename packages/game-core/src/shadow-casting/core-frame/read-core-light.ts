@@ -4,13 +4,13 @@ import { AREA_STRIDE, ATTRIBUTE_BYTES, CGRAM_WORDS, GROUND_TILE_WORDS, HEADER, H
 import type { CoreLightFrame } from './core-frame.type';
 import type { AreaTiles } from '../area-tiles';
 import { isBlackPicture } from './is-black-picture';
+import { landsOf } from './lands-of';
 import { readCasts } from './read-casts';
 import { readCoreRoom } from './read-core-room';
 
 const readTiles = (header: Int32Array): AreaTiles | null => callWhenRunning<AreaTiles | null>(null, (mod) => {
   const pointer = mod.ccall('WasmLightSceneTiles', 'number', [], []);
   if (!pointer) return null;
-  const withoutShadows = mod.ccall('WasmLightTilesWithoutShadows', 'number', [], []);
   const heap = mod.HEAPU8;
   const words = (at: number, count: number): Uint16Array => new Uint16Array(heap.buffer, heap.byteOffset + at, count);
   const side = header[HEADER.isBig] ? SCREEN_TILES * 2 : SCREEN_TILES;
@@ -22,7 +22,10 @@ const readTiles = (header: Int32Array): AreaTiles | null => callWhenRunning<Area
     cgram: words(header[HEADER.cgram] ?? 0, CGRAM_WORDS),
     attributes: heap.subarray(attributes, attributes + ATTRIBUTE_BYTES),
     tileBase: header[HEADER.groundTiles] ?? 0,
-    withoutShadows: withoutShadows ? words(withoutShadows, GROUND_TILE_WORDS) : null,
+    get withoutShadows() {
+      const without = mod.ccall('WasmLightTilesWithoutShadows', 'number', [], []);
+      return without ? words(without, GROUND_TILE_WORDS) : null;
+    },
   };
 });
 
@@ -44,6 +47,7 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     mainModule: at('mainModule'),
     submodule: at('submodule'),
     area: at('area'),
+    lands: landsOf(at),
     room: readCoreRoom(heap, at),
     facing: at('facing'),
     hasLinkLight: at('linkLight') !== 0,
