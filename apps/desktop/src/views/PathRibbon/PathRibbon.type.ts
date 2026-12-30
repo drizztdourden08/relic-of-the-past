@@ -24,6 +24,7 @@ interface PathNewsRead extends Omit<PathNewsFacts, 'palace'> {
 interface PathShutProps {
   news: Exclude<PathNews, 'none' | 'looking' | 'shown' | 'trick' | 'fly'>;
   place: string;
+  hiddenBy: PathNewsFacts['hiddenBy'];
 }
 
 interface PathFlyProps {

@@ -1,0 +1,4 @@
+/* @layer renderer-hud @kind style */
+.file-select-view {
+  background: var(--file-select-ground);
+}

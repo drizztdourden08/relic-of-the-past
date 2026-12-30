@@ -4,6 +4,7 @@ import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { FIRST_SCROLL_STEP, LOOK_EVERY_FRAMES, PAUSE_MODULE, TILES_READY_STEP } from '../../shadow-casting/live-scene/live-scene.constants';
 import type { WaterPlace } from '../water-ground';
 import { createLifeKeeper } from '../water-life';
+import { shownWater } from '../water-parts';
 import { ENTRY_PLANES } from './live-water.constants';
 import type { KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook } from './live-water.type';
 import { heightSteps } from './height-steps';
@@ -40,16 +41,16 @@ const createLiveWater = (): LiveWater => {
   return {
     rest: () => { now.known = []; },
     follow: (wanted: WaterLook) => {
-      const { core, colors, drawnBox, goesOn, left, top, time } = wanted;
+      const { core, colors, drawnBox, goesOn, left, parts, top, time } = wanted;
       const here = placeNow(core);
       if (!here || !core.isFresh || colors.entries.length !== core.mask.width * core.mask.height * ENTRY_PLANES) return null;
       look(wanted, here);
       if (core.submodule === 0) now.known = now.known.map((place) => (place.key === here.key ? withHeights(place) : place));
-      const shown = places(core, here);
-      if (shown.length === 0) return null;
+      const found = places(core, here), shown = shownWater(parts, here.isRoom);
+      if (found.length === 0 || !Object.values(shown).includes(true)) return null;
       const { data, width, height } = core.mask;
-      const life = keeper.follow({ casts: core.casts, mask: data, entries: colors.entries, width, height, places: shown, left, top, time });
-      return { places: shown, mask: core.mask, colors, life, drawnBox, goesOn: goesOn && !here.isRoom, shores: here.isRoom ? [] : shoresInView(core.lands, [left, top]), left, top, time };
+      const life = keeper.follow({ casts: core.casts, mask: data, entries: colors.entries, width, height, places: found, shown, left, top, time });
+      return { places: found, mask: core.mask, colors, life, shown, drawnBox, goesOn: goesOn && !here.isRoom, shores: here.isRoom ? [] : shoresInView(core.lands, [left, top]), left, top, time };
     },
   };
 };

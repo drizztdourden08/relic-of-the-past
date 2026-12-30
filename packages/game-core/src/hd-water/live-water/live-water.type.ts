@@ -5,6 +5,7 @@ import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { WaterGround, WaterPlace } from '../water-ground';
 import type { WaterLife } from '../water-life';
+import type { ShownWater, WaterParts } from '../water-parts';
 
 interface CoreColors {
   entries: Uint8Array;
@@ -21,6 +22,7 @@ interface WaterScene {
   mask: FrameMask;
   colors: CoreColors;
   life: WaterLife;
+  shown: ShownWater;
   drawnBox: DrawnBox;
   goesOn: boolean;
   shores: readonly ShoreBox[];
@@ -32,6 +34,7 @@ interface WaterScene {
 interface WaterLook {
   project: ShadowCastingProject | null;
   core: CoreLightFrame;
+  parts: WaterParts;
   colors: CoreColors;
   drawnBox: DrawnBox;
   goesOn: boolean;
