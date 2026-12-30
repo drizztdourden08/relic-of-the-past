@@ -81,6 +81,7 @@
   "state.given-up": "棄権",
   "proof.label": "再生チェック",
   "proof.confirmed": "確認済み。もう一度再生しても同じ結果です。",
+  "proof.slow": "確認済み。もう一度再生しても同じ結果です。プレイの{percent}パーセントでゲームの動作が遅くなっていました。",
   "proof.different": "もう一度再生すると、フレーム{frame}から違います。",
   "proof.unchecked": "未確認。",
   "rules-kept.label": "ルール",

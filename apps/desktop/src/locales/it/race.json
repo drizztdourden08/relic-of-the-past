@@ -81,6 +81,7 @@
   "state.given-up": "Abbandonata",
   "proof.label": "Ripetizione",
   "proof.confirmed": "Confermata. Rigiocata, la partita è uguale.",
+  "proof.slow": "Confermata. Rigiocata, la partita è uguale. Il gioco è andato lento per il {percent} per cento della partita.",
   "proof.different": "Rigiocata, è diversa dal fotogramma {frame} in poi.",
   "proof.unchecked": "Non controllata.",
   "rules-kept.label": "Regole",

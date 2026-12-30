@@ -6,7 +6,8 @@ import { clearTelepathicHints } from './clear-telepathic-hints';
 import { ANY_ROOM } from './telepathic-hints.constants';
 import type { HintMessageArm } from '@rotp/randomizer';
 
-const armTelepathicHints = (hints: readonly HintMessageArm[]): void => {
+const armTelepathicHints = (lines: readonly HintMessageArm[]): void => {
+  const hints = lines.filter(({ vanillaId }) => vanillaId >= 0);
   clearTelepathicHints();
   if (hints.length === 0) return;
   const mod = getModule();

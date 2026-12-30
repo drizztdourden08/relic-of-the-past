@@ -5,6 +5,7 @@ import { DEFAULT_GAME_STROKE, FONT_VARS, LINE_CSS } from '../HudText.constants';
 import type { FontTextProps } from '../HudText.type';
 import { textColor } from '../behavior/text-color';
 import { strokeCss } from '../behavior/stroke-css';
+import { underlineCss } from '../behavior/underline-css';
 import { wrapCss } from '../behavior/wrap-css';
 
 const FontText = (props: FontTextProps) => {
@@ -25,6 +26,7 @@ const FontText = (props: FontTextProps) => {
         letterSpacing: spec.tracking !== undefined ? spec.tracking * scale : undefined,
         ...(breaks ? { ...wrapCss(spec.align, lines), ...breaks } : LINE_CSS),
         ...(stroke ? strokeCss(stroke, scope, scale) : {}),
+        ...(spec.underline ? underlineCss(spec.underline, scope, { scale, isWrapped: breaks !== undefined }) : {}),
       }}
     >
       {text}

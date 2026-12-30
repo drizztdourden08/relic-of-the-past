@@ -20,6 +20,7 @@ export { readPlacedSprites } from './live-sprites/read-placed-sprites';
 export type { LiveSprite, PlacedSprite } from './live-sprites/live-sprites.type';
 export { overworldScreenOf } from './overworld-screen-of';
 export { readBirdMap } from './read-bird-map';
+export { readLandings } from './read-landings';
 export { readGameState } from './read-game-state';
 export { readLiveTiles } from './read-live-tiles';
 export { readPitRoom } from './read-pit-room';

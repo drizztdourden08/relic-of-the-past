@@ -9,13 +9,14 @@ const isVariantChoice = (value: unknown): value is HudCountdownVariantChoice =>
   typeof value === 'string' && (COUNTDOWN_VARIANTS as readonly string[]).includes(value);
 
 const countdownSpec = (value: Record<string, unknown>, path: string, issues: Issues): HudCountdownSpec | null => {
-  checkKeys(value, ['type', 'variant'], path, issues);
-  if (value.variant === undefined) return { type: 'countdown' };
+  checkKeys(value, ['type', 'variant', 'bare'], path, issues);
+  const bare = value.bare === true ? { bare: true } : {};
+  if (value.variant === undefined) return { type: 'countdown', ...bare };
   if (!isVariantChoice(value.variant)) {
     issues.push({ path: `${path}.variant`, message: ISSUE.oneOfGot(COUNTDOWN_VARIANTS, value.variant) });
     return null;
   }
-  return { type: 'countdown', variant: value.variant };
+  return { type: 'countdown', variant: value.variant, ...bare };
 };
 
 export { countdownSpec };

@@ -45,7 +45,7 @@ const turnState = (core: DevCore): Record<string, unknown> => {
     rupees: statusValue(core, 'rupees'),
     dialogue: dialogueOpen,
     ...(held ? { heldBy: held } : {}),
-    ...(birdMap ? { birdMap: birdMap.selected } : {}),
+    ...(birdMap ? { birdMap: `${birdMap.world} ${birdMap.selected}` } : {}),
     ...(boss ? { boss: { name: boss.boss, phase: boss.phase, phases: boss.phases, hitsLeft: boss.hitsLeft, note: boss.note } } : {}),
     sprites: spritesNear(core, link),
     exits: exitsNear(core, link),
