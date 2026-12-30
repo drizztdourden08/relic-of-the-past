@@ -17,6 +17,11 @@ type CaveDoorId =
   | 'dark-lake-hylia-ledge-spike-cave' | 'spike-cave' | 'dark-world-hammer-peg-cave' | 'fortune-teller-dark' | 'dark-lake-hylia-fairy'
   | 'dark-lake-hylia-ledge-fairy' | 'dark-desert-fairy' | 'dark-death-mountain-fairy' | 'bonk-fairy-dark';
 
-type EntranceId = DungeonDoorId | CaveDoorId;
+type ShopDoorId =
+  | 'kakariko-shop' | 'lake-hylia-shop' | 'capacity-upgrade' | 'waterfall-of-wishing' | 'dark-death-mountain-shop'
+  | 'village-of-outcasts-shop' | 'dark-lumberjack-shop' | 'dark-potion-shop' | 'dark-lake-hylia-shop' | 'red-shield-shop'
+  | 'pyramid-fairy';
+
+type EntranceId = DungeonDoorId | CaveDoorId | ShopDoorId;
 
 export type { EntranceId };

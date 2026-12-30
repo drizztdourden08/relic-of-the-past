@@ -9117,6 +9117,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.dungeons': Record<never, never>;
     'randomizer-world:block.entrances.caves': Record<never, never>;
     'randomizer-world:block.entrances.caves.help': Record<never, never>;
+    'randomizer-world:block.entrances.shops': Record<never, never>;
+    'randomizer-world:block.entrances.shops.help': Record<never, never>;
     'randomizer-world:block.entrances.move': Record<never, never>;
     'randomizer-world:block.entrances.move.help': Record<never, never>;
     'randomizer-world:block.entrances.worlds': Record<never, never>;
@@ -9126,6 +9128,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.group.light': { count: number };
     'randomizer-world:block.entrances.group.dark': { count: number };
     'randomizer-world:block.entrances.stay': Record<never, never>;
+    'randomizer-world:block.entrances.keep': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons.help': Record<never, never>;
     'randomizer-world:block.entrances.preset.both-worlds': Record<never, never>;
@@ -9139,6 +9142,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.preview.span': { from: string | number; to: string | number };
     'randomizer-world:block.entrances.preview.caves.count': { count: number };
     'randomizer-world:block.entrances.preview.caves.span': { from: string | number; to: string | number };
+    'randomizer-world:block.entrances.preview.shops.count': { count: number };
+    'randomizer-world:block.entrances.preview.shops.span': { from: string | number; to: string | number };
     'randomizer-world:block.entrances.preview.mixed': Record<never, never>;
     'randomizer-world:block.entrances.preview.apart': Record<never, never>;
     'randomizer-world:block.entrances.problem.none': Record<never, never>;

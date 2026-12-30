@@ -8,8 +8,10 @@ const DOOR_EXITS: ReadonlySet<string> = new Set(DUNGEON_DOORS.flatMap(({ way, ba
 
 const DOORS_OF_THE_RESCUE: ReadonlySet<EntranceId> = new Set<EntranceId>(['castle-south', 'castle-west', 'castle-east', 'sanctuary']);
 
+const FIRST_KEY_SHOP: EntranceId = 'kakariko-shop';
+
 const PLACES_WITHOUT_A_PRIZE: ReadonlySet<EntranceId> = new Set<EntranceId>(['tower', 'castle-tower', 'castle-south', 'castle-west', 'castle-east']);
 
 const TOWER_DOOR = 'Ganons Tower';
 
-export { DARK_DOORS, DOOR_EXITS, DOORS_OF_THE_RESCUE, PLACES_WITHOUT_A_PRIZE, TOWER_DOOR };
+export { DARK_DOORS, DOOR_EXITS, DOORS_OF_THE_RESCUE, FIRST_KEY_SHOP, PLACES_WITHOUT_A_PRIZE, TOWER_DOOR };

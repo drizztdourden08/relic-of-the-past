@@ -19,12 +19,12 @@ interface DungeonDoor extends DoorParts {
   back: string;
 }
 
-interface CaveDoor extends DoorParts {
-  kind: 'cave';
+interface HouseDoor extends DoorParts {
+  kind: 'cave' | 'shop';
   screenId: ScreenId;
 }
 
-type EntranceDoor = DungeonDoor | CaveDoor;
+type EntranceDoor = DungeonDoor | HouseDoor;
 
 type EntranceGroups = readonly (readonly EntranceDoor[])[];
 
@@ -37,11 +37,12 @@ interface MovedEntrance {
 type SeedEntrances = readonly MovedEntrance[];
 
 type EntranceFields = {
-  dungeons: PickField; caves: PickField; move: RangeField; worlds: SwitchField; never: TicksField; stay: TicksField;
+  dungeons: PickField; caves: PickField; shops: PickField; move: RangeField; worlds: SwitchField;
+  never: TicksField; stay: TicksField; keep: TicksField;
 };
 
 type EntranceSetting = ValuesOfFields<EntranceFields>;
 
 export type {
-  CaveDoor, DungeonDoor, EntranceDoor, EntranceFields, EntranceGroups, EntranceId, EntranceSetting, MovedEntrance, SeedEntrances,
+  DungeonDoor, EntranceDoor, EntranceFields, EntranceGroups, EntranceId, EntranceSetting, HouseDoor, MovedEntrance, SeedEntrances,
 };
