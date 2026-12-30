@@ -1,0 +1,18 @@
+/* @layer bridge-wasm @kind logic */
+import { screenQuad } from '../../hd-water/water-renderer/screen-quad';
+import { createPass } from '../../shadow-casting/gl-passes';
+import { createTexture } from '../../webgl/gl-helpers';
+import { createBakeKeeper, createGroundPasses } from '../ground-bake';
+import { SHOW_FRAG } from '../ground-shaders';
+import type { GroundGl } from './ground-renderer.type';
+
+const openGroundGl = (canvas: HTMLCanvasElement): GroundGl | null => {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+  if (!gl) return null;
+  const quad = screenQuad(gl), passes = createGroundPasses(gl, quad), show = createPass(gl, quad, SHOW_FRAG);
+  if (!passes || !show) return null;
+  const plain = (): WebGLTexture => createTexture(gl, gl.NEAREST);
+  return { gl, quad, show, keeper: createBakeKeeper(gl, passes), textures: { picture: plain(), mask: plain(), entries: plain(), palette: plain(), tones: plain() } };
+};
+
+export { openGroundGl };

@@ -1,0 +1,51 @@
+/* @layer bridge-wasm @kind types */
+import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
+import type { CellBox, GroundKinds } from '../ground-kinds';
+
+type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot';
+type LayerName = 'kind' | 'field' | 'land' | 'baked';
+type GroundPasses = Record<PassName, GlPass>;
+
+interface BakeRule {
+  pass: PassName;
+  to: LayerName;
+  reads: readonly LayerName[];
+}
+
+interface GroundBake {
+  width: number;
+  height: number;
+  kinds: WebGLTexture;
+  entries: WebGLTexture;
+  layers: Record<LayerName, Layer>;
+}
+
+interface BakeWork {
+  gl: WebGL2RenderingContext;
+  passes: GroundPasses;
+  bake: GroundBake;
+  home: readonly [x: number, y: number];
+}
+
+interface GroundPlace {
+  key: number;
+  home: readonly [x: number, y: number];
+  ground: GroundKinds;
+  version: number;
+  changed: CellBox | null;
+}
+
+interface KeptBake {
+  ground: GroundKinds;
+  version: number;
+  bake: GroundBake;
+  goOn: (() => boolean) | null;
+}
+
+interface BakeKeeper {
+  prepare: (places: readonly GroundPlace[]) => void;
+  shown: (place: GroundPlace) => GroundBake | null;
+  dispose: () => void;
+}
+
+export type { BakeKeeper, BakeRule, BakeWork, GroundBake, GroundPasses, GroundPlace, KeptBake, LayerName, PassName };

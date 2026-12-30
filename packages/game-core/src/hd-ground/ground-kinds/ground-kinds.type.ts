@@ -1,0 +1,57 @@
+/* @layer bridge-wasm @kind types */
+interface PaletteFacts {
+  isGrass: Uint8Array;
+  isShade: Uint8Array;
+}
+
+interface TileLook {
+  entries: Uint8Array;
+  kinds: Uint8Array;
+  asPebble: Uint8Array | null;
+  isSoil: boolean;
+  isOpen: boolean;
+  isMeadow: boolean;
+}
+
+interface GroundKinds {
+  width: number;
+  height: number;
+  kinds: Uint8Array;
+  entries: Uint8Array;
+}
+
+interface CellBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+interface KindsAround {
+  ground: GroundKinds;
+  box: CellBox;
+}
+
+interface KindsDraft extends GroundKinds {
+  around: KindsAround | null;
+  cols: number;
+  rows: number;
+  looks: readonly TileLook[];
+}
+
+interface SpreadRules {
+  draft: KindsDraft;
+  joins: Uint8Array;
+  isWide: boolean;
+}
+
+interface Spread {
+  reached: Uint8Array;
+  add: (at: number) => void;
+  goOn: (budget: number) => boolean;
+  pieceFrom: (start: number) => Int32Array;
+}
+
+type KindsStep = () => boolean;
+
+export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, PaletteFacts, Spread, SpreadRules, TileLook };
