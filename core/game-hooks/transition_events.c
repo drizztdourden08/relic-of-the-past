@@ -56,6 +56,8 @@ void GameHook_ModuleFrameEnd(void) {
   // Retires the room's hand spawners once a hand is defeated; a no-op while its gate bit is clear.
   WallmasterGate_FrameEnd();
   FlyingTiles_FrameEnd();
+  // Where the player has been, for a seed whose bird only returns there (flight/flight_rules.c).
+  Flight_Remember();
 
   const uint8 mod = main_module_index;
   const uint8 sub = submodule_index;

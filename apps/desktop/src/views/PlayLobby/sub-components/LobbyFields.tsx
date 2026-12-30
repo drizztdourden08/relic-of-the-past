@@ -13,7 +13,7 @@ const LobbyFields = ({ draft, onChange }: LobbyFieldsProps) => {
   return (
     <Grid columns={2} gap="md">
       <Field label={t('race-lobby:server.label')}>
-        <TextInput spellCheck={false} placeholder={t('race-lobby:server.placeholder')} value={server} onChange={(e) => onChange({ server: e.target.value })} />
+        <TextInput spellCheck={false} placeholder={t(way === 'open' ? 'play-lobby:server.here' : 'play-lobby:server.example')} value={server} onChange={(e) => onChange({ server: e.target.value })} />
       </Field>
       {servers.length > 0 && (
         <Field label={t('race-lobby:server.found')}>

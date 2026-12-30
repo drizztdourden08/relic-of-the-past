@@ -2,6 +2,8 @@
 import { wasmMapSetSwordGoal } from '@rotp/game-core';
 import { clear as clearDeliveryQueue } from '../delivery-queue';
 import { disarmReceiptGates } from '../receipt-grants';
+import { endProof } from '../race-proof/end-proof';
+import { raceIsRecorded } from '../race-proof/race-is-recorded';
 import { clearItemOverrides } from '../randomizer';
 import { clearNpcGrantOverrides } from '../npc-grant-overrides';
 import { clearDropOverrides } from '../drop-overrides';
@@ -24,6 +26,7 @@ import { stopLocationPolling } from './location-poller';
 import { receiptVoiceState } from './receipt-voice';
 
 const disarmSession = (): void => {
+  if (raceIsRecorded()) void endProof();
   stopLocationPolling();
   disarmFireReporting();
   clearItemOverrides();

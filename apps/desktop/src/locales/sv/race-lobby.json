@@ -33,6 +33,7 @@
   "visibility.all": "Checkar och plats",
   "visibility.finished": "Vem som är klar",
   "visibility.end": "Inget förrän slutet",
+  "visibility.hidden-note": "Kontrollen genom repris bevisar då mindre: lobbyn skickar bara vidare det sista fingeravtrycket av varje lopp.",
   "countdown.label": "Nedräkning",
   "countdown.seconds": "{seconds} sekunder",
   "late.label": "Sena spelare får gå med",

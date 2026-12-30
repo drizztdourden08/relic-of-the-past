@@ -2,6 +2,7 @@
 import { applyRunEvent, isLocked, recoverRun } from '@rotp/run-record';
 import type { RunRecord } from '@rotp/run-record';
 import { useRunStore } from '../../stores/run-store';
+import { noteRaceProof } from './note-race-proof';
 import { persistRun } from './persist-run';
 import { runJobNow } from './run-job-now';
 import { storedRaceRun } from './stored-race-run';
@@ -14,6 +15,7 @@ const endLive = (at: number): void => runJobNow(async () => {
   if (run?.setup.race === undefined || isLocked(run)) return;
   useRunStore.setState({ run: ended(run, at) });
   await persistRun();
+  void noteRaceProof();
 });
 
 const endRace = async (profileId: string, at: number): Promise<void> => {

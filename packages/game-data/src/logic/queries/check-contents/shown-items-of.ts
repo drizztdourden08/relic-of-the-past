@@ -6,7 +6,8 @@ import type { ShownItemsParams } from './check-contents.type';
 const recordedItemOf = (id: string, run?: RunContext): ItemId | undefined =>
   run?.placedItems?.get(id) ?? run?.liveItems?.get(id);
 
-const isUnknown = (run?: RunContext): boolean => run?.kind === 'online' || run?.hidesClosed === true;
+const isUnknown = (id: string, run?: RunContext): boolean =>
+  run?.kind === 'online' || run?.hidesClosed === true || run?.untold?.has(id) === true;
 
 const shownItemsOf = (params: ShownItemsParams): (ItemId | undefined)[] => {
   const { check, run, override, receipt, expand = false } = params;
@@ -14,7 +15,7 @@ const shownItemsOf = (params: ShownItemsParams): (ItemId | undefined)[] => {
   const recorded = recordedItemOf(check.id, run);
   if (recorded !== undefined) return [recorded];
   if (receipt !== undefined) return [receipt];
-  if (isUnknown(run)) return [undefined];
+  if (isUnknown(check.id, run)) return [undefined];
   if (expand && check.vanillaItemIds.length > 1) return [...check.vanillaItemIds];
   return [check.vanillaItemIds[0]];
 };

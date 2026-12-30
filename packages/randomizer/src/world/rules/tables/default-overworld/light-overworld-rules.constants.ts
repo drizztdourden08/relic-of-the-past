@@ -7,9 +7,8 @@ import {
   bombs, canLiftHeavyRocks, canLiftRocks,
 } from '../../helper-rules';
 import { STORY_EVENT, actGate, storyEvent } from '../../../events';
+import { canCallTheBird, landsInLight } from '../../flying-rules';
 import type { RuleEntry } from '../../rule-entry.type';
-
-const CAN_CALL_THE_BIRD = anyOf(storyEvent(STORY_EVENT.weathervaneOpened), hasItem(ITEM.activatedFlute));
 
 const LIGHT_OVERWORLD_RULES: readonly RuleEntry[] = [
   { kind: 'exit', target: 'Light World Bomb Hut', mode: 'set', rule: bombs() },
@@ -34,11 +33,11 @@ const LIGHT_OVERWORLD_RULES: readonly RuleEntry[] = [
   { kind: 'exit', target: '50 Rupee Cave', mode: 'set', rule: canLiftRocks },
   { kind: 'exit', target: 'Death Mountain Entrance Rock', mode: 'set', rule: canLiftRocks },
   { kind: 'exit', target: 'Bumper Cave Entrance Mirror Spot', mode: 'set', rule: hasItem(ITEM.magicMirror) },
-  { kind: 'exit', target: 'Flute Spot 1', mode: 'set', rule: CAN_CALL_THE_BIRD },
+  { kind: 'exit', target: 'Flute Spot 1', mode: 'set', rule: canCallTheBird(landsInLight(1)) },
   { kind: 'exit', target: 'Lake Hylia Central Island Teleporter', mode: 'set', rule: canLiftHeavyRocks },
   {
     kind: 'exit', target: 'Dark Desert Teleporter', mode: 'set',
-    rule: allOf(CAN_CALL_THE_BIRD, canLiftHeavyRocks),
+    rule: allOf(canCallTheBird(landsInLight(6)), canLiftHeavyRocks),
   },
   {
     kind: 'exit', target: 'East Hyrule Teleporter', mode: 'set',

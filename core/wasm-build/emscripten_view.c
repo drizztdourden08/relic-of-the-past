@@ -86,16 +86,17 @@ static void ResizeDisplay(void) {
 
 // Live ratio change (a phone turning over): takes the extra columns and rows per side the ratio works
 // out to (computed in TypeScript the way config.c's ExtendedAspectRatio parser does), and re-sizes the
-// view without restarting the core. Runs between frames, so the next draw uses the new size throughout.
+// view without restarting the core. A core without a window (the check of a race) takes the size and
+// has nothing to resize. Runs between frames, so the next draw uses the new size throughout.
 EMSCRIPTEN_KEEPALIVE
 void WasmSetExtendedAspect(int extra_cols, int extra_rows) {
-  if (g_zenv.ppu == NULL || g_window == NULL)
+  if (g_zenv.ppu == NULL)
     return;
   g_config.extended_aspect_ratio = (uint16)UintMin((uint32)(extra_cols < 0 ? 0 : extra_cols), 0xffff);
   g_config.extended_aspect_ratio_vertical = (uint16)UintMin((uint32)(extra_rows < 0 ? 0 : extra_rows), 0xffff);
   int old_w = g_snes_width, old_h = g_snes_height;
   ApplyExtendedView();
-  if (g_snes_width != old_w || g_snes_height != old_h)
+  if (g_window != NULL && (g_snes_width != old_w || g_snes_height != old_h))
     ResizeDisplay();
 }
 

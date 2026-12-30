@@ -1,11 +1,11 @@
 /* @layer renderer-components @kind component */
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { PauseBorderBox } from '@app/primitives/PauseBorderBox';
-import { PauseLabel } from '@app/primitives/PauseLabel';
 import { PauseButtonLabel } from '@app/composites/PauseButtonLabel';
 import { ITEM_GRID, ITEM_SLOT_COUNT, SNES_TILE } from '../InventoryEditor.constants';
 import { shownValueOf } from '../behavior/shown-value-of';
 import { useSlotClick } from '../behavior/useSlotClick';
+import { EditorHeading } from './EditorHeading';
 import { ItemGridCell } from './ItemGridCell';
 import type { ItemGridEditorProps } from '../InventoryEditor.type';
 
@@ -58,7 +58,7 @@ const ItemGridEditor = (props: ItemGridEditorProps) => {
         </Box>
       </PauseBorderBox>
       <Box className="inventory-editor__label" style={{ left: tile * ITEM_GRID.left }}>
-        <PauseLabel name="item" tiles={2} scale={scale} spritesBase={spritesBase} />
+        <EditorHeading name="item" tiles={2} cols={ITEM_GRID.cols - ITEM_GRID.left} scale={scale} spritesBase={spritesBase} />
       </Box>
     </Box>
   );

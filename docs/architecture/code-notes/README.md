@@ -28,6 +28,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [packages/randomizer](packages-randomizer.md) | 405 |
 | [packages/roms](packages-roms.md) | 7 |
 | [packages/race-lobby](packages-race-lobby.md) | 6 |
+| [packages/run-proof](packages-run-proof.md) | 7 |
 | [packages/run-record](packages-run-record.md) | 5 |
 
 ## Desktop app

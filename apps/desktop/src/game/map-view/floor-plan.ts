@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { mapRoomView } from '@rotp/game-data';
 import type { DungeonMap } from '@rotp/game-data';
+import { bossSpot } from './boss-spot';
 import { drawnBox } from './drawn-box';
 import { roomCorner } from './room-corner';
 import { usedCells } from './used-cells';
@@ -17,7 +18,9 @@ const floorPlan = (map: DungeonMap, floor: number, facts: MapFacts): FloorPlan =
     const box = drawnBox(view.rows, corner);
     return box ? [{ id, room, view, corner, box }] : [];
   });
-  return { map, facts, floor, rooms, box: usedCells(rooms.map(({ corner }) => corner)) };
+  const boss = bossSpot(map, facts);
+  const corners = rooms.map(({ corner }) => corner);
+  return { map, facts, floor, rooms, boss, box: usedCells(boss?.floor === floor ? [...corners, boss.corner] : corners) };
 };
 
 export { floorPlan };

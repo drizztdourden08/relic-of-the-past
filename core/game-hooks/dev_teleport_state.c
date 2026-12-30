@@ -17,8 +17,9 @@ enum { kWaitCap = 3600 };
 static uint8 g_result[40];
 static int g_frames, g_reason, g_suggest_x, g_suggest_y;
 
+// A round in the open world needs them too: it reads where Link is and puts a hider back.
 bool DevTeleport_Gate(void) {
-  return (g_wanted_gate_words[0] & kFeatures0_DeveloperTools) != 0;
+  return (g_wanted_gate_words[0] & kFeatures0_DeveloperTools) != 0 || OpenWorld_On(kOpenWorld_All);
 }
 
 // Modules that end by themselves in normal play: file load, the room and area loaders,

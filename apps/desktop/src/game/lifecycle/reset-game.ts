@@ -8,6 +8,7 @@ import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, d
 import { deliveryQueue } from '../delivery-queue';
 import { hideLobby } from '../hide-lobby';
 import { forgetRound } from '../prepared-round/forget-round';
+import { endProof } from '../race-proof';
 import { raceHold } from '../race/race-hold';
 import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
@@ -42,6 +43,7 @@ const stopSessionServices = (): void => {
 };
 
 const resetGame = async (): Promise<void> => {
+  await endProof();
   await saveBeforeQuit();
   countRunReset();
   await stopRunClock();

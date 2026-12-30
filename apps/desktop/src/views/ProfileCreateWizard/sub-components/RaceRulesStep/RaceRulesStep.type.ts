@@ -41,4 +41,11 @@ interface PackChoice {
   name: string;
 }
 
-export type { GroupEditorProps, GroupPacksProps, LayoutChoiceProps, PackChecksProps, PackChoice, RaceEditorProps, RaceRuleDialogProps, RaceRulesStepProps };
+interface WidgetChange {
+  offered: readonly string[];
+  held: readonly string[];
+  id: string;
+  isOn: boolean;
+}
+
+export type { GroupEditorProps, GroupPacksProps, LayoutChoiceProps, PackChecksProps, PackChoice, RaceEditorProps, RaceRuleDialogProps, RaceRulesStepProps, WidgetChange };

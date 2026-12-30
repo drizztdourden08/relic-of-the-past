@@ -6,7 +6,7 @@ import { LOGIC_TRICKS } from '../../world/tricks';
 import { MINIGAME_PLACES } from '../../world/minigames/places';
 import { minigameWorldOf } from '../../world/minigames/world-part';
 import { WIDEST_GOAL } from '../../world/goal';
-import { WIDEST_SHOP_SCOPE } from './widest-world.constants';
+import { WIDEST_FLYING, WIDEST_SHOP_SCOPE } from './widest-world.constants';
 import type { WorldOptions } from '../../world/world.type';
 
 const widestWorldOptions = (): WorldOptions => ({
@@ -17,6 +17,7 @@ const widestWorldOptions = (): WorldOptions => ({
   shops: WIDEST_SHOP_SCOPE,
   fourSwordPalace: true,
   goal: WIDEST_GOAL,
+  flying: WIDEST_FLYING,
   tricks: LOGIC_TRICKS,
   minigames: { ...minigameWorldOf(''), present: MINIGAME_PLACES.flatMap(({ locations }) => locations) },
 });

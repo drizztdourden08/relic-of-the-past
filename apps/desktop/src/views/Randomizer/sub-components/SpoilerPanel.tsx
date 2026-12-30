@@ -15,7 +15,7 @@ const SpoilerPanel = () => {
   const {
     viewMode, setViewMode, grouping, setGrouping, filter, setFilter,
     snapshot, stats, groupTree, run, placement, placementView,
-  } = useTrackerData({ initialGrouping: ['sphere'], initialViewMode: 'detailed' });
+  } = useTrackerData({ initialGrouping: ['sphere'], initialViewMode: 'detailed', tellsPrizes: true });
 
   const unplacedNotice = useMemo(() => {
     const { unmatchedLocations, unmatchedItems } = placementView;

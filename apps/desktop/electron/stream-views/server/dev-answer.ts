@@ -1,13 +1,15 @@
 /* @layer electron-main @kind logic */
 import type { IncomingMessage } from 'http';
 import { SPRITES_PATH_PREFIX, routeByPath, sceneIdOfPath } from '@rotp/stream-views';
-import { DEV_PAGE_BASE, DEV_PAGE_PATH, META_POLICY, SCRIPT_TYPE, STYLE_TYPE } from './server.constants';
+import { DEV_PAGE_BASE, DEV_PAGE_PATH, META_POLICY, SCRIPT_TYPE, SPRITE_FILE, STYLE_TYPE } from './server.constants';
 import type { Answer, DevRequest } from './server.type';
 
 const forPage = (html: string): string => html.replace(META_POLICY, '').replace('<head>', `<head>${DEV_PAGE_BASE}`);
 
-const isOwnPath = (path: string): boolean =>
-  path.startsWith(SPRITES_PATH_PREFIX) || routeByPath(path) !== null || sceneIdOfPath(path) !== null;
+const isSprite = (path: string): boolean =>
+  path.startsWith(SPRITES_PATH_PREFIX) && SPRITE_FILE.test(path.slice(SPRITES_PATH_PREFIX.length));
+
+const isOwnPath = (path: string): boolean => isSprite(path) || routeByPath(path) !== null || sceneIdOfPath(path) !== null;
 
 const acceptOf = (request: IncomingMessage, page: boolean): string => {
   if (page) return 'text/html';

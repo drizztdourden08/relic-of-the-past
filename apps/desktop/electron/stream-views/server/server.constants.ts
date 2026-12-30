@@ -43,7 +43,7 @@ const PAGE_FILE = 'stream/index.html';
 
 const SOUND_PAGE_FILE = 'stream-sound/index.html';
 
-const STATIC_PREFIXES = ['/assets/', '/buttons/', '/stream/', '/stream-sound/'] as const;
+const STATIC_PREFIXES = ['/assets/', '/buttons/', '/hud-art/', '/stream/', '/stream-sound/'] as const;
 
 const DEV_PAGE_PATH = '/stream/index.html';
 

@@ -158,7 +158,7 @@ static inline bool TrackerQueryGate(void) {
 }
 
 static inline bool NavQueryGate(void) {
-  return (enhanced_features3 & kFeatures3_NavigationQueries) != 0;
+  return (enhanced_features3 & kFeatures3_NavigationQueries) != 0 || OpenWorld_On(kOpenWorld_All);
 }
 
 static inline bool RenderQueryGate(void) {

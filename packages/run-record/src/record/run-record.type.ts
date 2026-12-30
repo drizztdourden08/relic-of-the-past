@@ -79,6 +79,13 @@ interface RunCounts {
   stateLoads: number;
 }
 
+interface RunProof {
+  state: 'confirmed' | 'different' | 'unchecked';
+  frame: number | null;
+  reason: string | null;
+  marks: number;
+}
+
 interface RunRecord {
   v: 1;
   id: string;
@@ -95,6 +102,7 @@ interface RunRecord {
   savedSplits: string[];
   log: RunLogEntry[];
   code: string | null;
+  proof?: RunProof;
 }
 
 interface OpenRunInput {
@@ -111,6 +119,6 @@ interface StateStampRun {
 }
 
 export type {
-  OpenRunInput, RunBuild, RunCounts, RunEventId, RunLogEntry, RunMark, RunRace, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot,
+  OpenRunInput, RunBuild, RunCounts, RunEventId, RunLogEntry, RunMark, RunProof, RunRace, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot,
   RunStatus, SplitDef, SplitTime, StateStampRun,
 };
