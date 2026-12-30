@@ -1,51 +1,51 @@
 {
-  "brock": "0.135.0",
-  "generatedAt": "2026-12-30T17:30:20.134Z",
+  "brock": "0.135.1",
+  "generatedAt": "2026-12-30T19:44:41.595Z",
   "modules": [
     {
       "id": "updater",
       "package": "@drizztdourden08/brock-updater",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "secrets",
       "package": "@drizztdourden08/brock-secrets",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "display",
       "package": "@drizztdourden08/brock-display",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "tools",
       "package": "@drizztdourden08/brock-tools",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "catalog",
       "package": "@drizztdourden08/brock-catalog",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "port-kit",
       "package": "@drizztdourden08/brock-port-kit",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "input",
       "package": "@drizztdourden08/brock-input",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "mcp",
       "package": "@drizztdourden08/brock-mcp",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "randomizer",
       "package": "@drizztdourden08/brock-randomizer",
-      "version": "0.135.0"
+      "version": "0.135.1"
     },
     {
       "id": "i18n",
