@@ -9,6 +9,7 @@ import type { SeedPots } from '../pots';
 import type { SeedGoal } from '../goal';
 import type { SeedDrops } from '../drops';
 import type { EnemyNumbers } from '../enemy-numbers';
+import type { SeedEnemies } from '../enemy-shuffle';
 import type { SellerTermsView } from '../sellers';
 import type { Flying } from '../flying';
 import type { SeedTellers } from '../tellers';
@@ -36,6 +37,7 @@ interface SeedTwists {
   oneHit?: OneHit;
   traps?: SeedTraps;
   enemyNumbers?: EnemyNumbers;
+  enemies?: SeedEnemies;
   drops?: SeedDrops;
   thieves?: SeedThieves;
   flying?: Flying;

@@ -2,6 +2,7 @@
 import { readPathAsLink, readPathCameFrom, readPathField, readPathSave } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
 import type { GameUIState } from '@rotp/game-data';
+import { enemiesNow } from '@app/game/enemies';
 import { potsNow } from '@app/game/pots';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { atlasMovesNow } from './atlas-moves-now';
@@ -28,7 +29,8 @@ const readStand = (core: EmscriptenModule): StandReading | null => {
   const index = map.isIndoors ? map.roomIndex : map.overworldAreaIndex;
   const spot = { floor: here.floor, row: here.row, column: here.col };
   const stand = { isIndoors: map.isIndoors, index, spot };
-  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), moves: atlasMovesNow(), has: possessionsNow(save, house), spots: potsNow.spots() } };
+  const spots = { ...potsNow.spots(), ...enemiesNow.spots() };
+  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), moves: atlasMovesNow(), has: possessionsNow(save, house), spots } };
 };
 
 export { readStand };

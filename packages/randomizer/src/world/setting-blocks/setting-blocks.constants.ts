@@ -16,6 +16,7 @@ import { POT_BLOCK } from '../pots/pot-block.constants';
 import { DROP_BLOCK } from '../drops/drop-block.constants';
 import { HARM_BLOCK } from '../enemy-numbers/blocks/harm-block.constants';
 import { HEALTH_BLOCK } from '../enemy-numbers/blocks/health-block.constants';
+import { ENEMY_SHUFFLE_BLOCK } from '../enemy-shuffle/enemy-shuffle-block.constants';
 import { ONE_HIT_BLOCK } from '../one-hit/one-hit-block.constants';
 import { TRAP_BLOCK } from '../traps/trap-block.constants';
 import { THIEF_BLOCK } from '../thieves/thief-block.constants';
@@ -33,7 +34,7 @@ import type { OptionSeed } from '../options.type';
 const SETTING_BLOCKS: readonly SettingBlock[] = [
   GOAL_BLOCK, START_BLOCK, GEAR_BLOCK, ENTRANCE_BLOCK, ...CHECK_SCOPES.map(({ block }) => block), PRIZE_BLOCK, FLUTE_BLOCK, BUSH_BLOCK, POT_BLOCK,
   DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK, TELLER_BLOCK, FLYING_BLOCK,
-  ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK, HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK, ARENA_BLOCK,
+  ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK, ENEMY_SHUFFLE_BLOCK, HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK, ARENA_BLOCK,
   ONE_HIT_BLOCK, TRAP_BLOCK,
 ];
 
