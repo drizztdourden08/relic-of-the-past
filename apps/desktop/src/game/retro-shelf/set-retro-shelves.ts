@@ -3,7 +3,7 @@ import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { RetroShelfStock } from '@rotp/randomizer';
 import { resolveLocalItemId, RETRO_QUIVER_ITEM } from '@rotp/randomizer';
 import { log } from '../../log-bus';
-import { getModule, ENTRANCE_ANY, OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '@rotp/game-core';
+import { getModule, OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '@rotp/game-core';
 
 const setRetroShelves = (shelves: readonly RetroShelfStock[]): void => {
   if (shelves.length === 0) return;
@@ -20,7 +20,7 @@ const setRetroShelves = (shelves: readonly RetroShelfStock[]): void => {
       continue;
     }
     mod.ccall('WasmSetRetroShelf', null, Array.from({ length: RETRO_SHELF_ARG_COUNT }, () => 'number'), [
-      shelf.roomId, shelf.entrance ?? ENTRANCE_ANY, shelf.owArea ?? OW_AREA_ANY, shelf.subtype,
+      shelf.roomId, shelf.owArea ?? OW_AREA_ANY, shelf.subtype,
       quiverPrice, refillId, refillPrice,
     ]);
     logSeedSecret(`[Randomizer] Retro shelf armed: room 0x${shelf.roomId.toString(16)} `

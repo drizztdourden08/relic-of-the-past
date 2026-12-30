@@ -28,7 +28,6 @@
 #include "src/sprite_main.h"
 
 #define MAX_RETRO_SHELVES 8
-#define RETRO_SHELF_ENTRANCE_ANY (-1)
 #define RETRO_SHELF_OW_AREA_ANY (-1)
 
 // The receipt the quiver arrives as: a single arrow, which is what makes the counter
@@ -42,7 +41,6 @@
 typedef struct {
   uint8 armed;
   uint16 room_id;
-  int16 entrance;      // RETRO_SHELF_ENTRANCE_ANY when the room alone names the shop
   int16 ow_area;       // RETRO_SHELF_OW_AREA_ANY when no door of its own reaches it
   uint8 subtype;       // the shelf sprite's own subtype
   uint16 quiver_price; // 0 for a shelf that only ever sells the refill
@@ -53,12 +51,11 @@ typedef struct {
 static RetroShelf g_retro_shelves[MAX_RETRO_SHELVES];
 static int g_retro_shelf_count = 0;
 
-// Whether this entry names the shelf the game is drawing right now: the same three
+// Whether this entry names the shelf the game is drawing right now: the same
 // narrowing fields the armed-shop table keys on (shop_table.c), in the same order.
 static bool ShelfMatches(const RetroShelf *entry, uint8 subtype) {
   if (!entry->armed || entry->subtype != subtype) return false;
   if (entry->room_id != GameHook_RoomInPlay()) return false;
-  if (entry->entrance >= 0 && (uint8)entry->entrance != which_entrance) return false;
   return entry->ow_area < 0 || entry->ow_area == GameHook_AreaOfPlace(BYTE(overworld_area_index_exit));
 }
 
@@ -115,7 +112,7 @@ bool GameHook_RetroShopItem(int k) {
 // Record-only setter, the shared contract: the gate latches a frame after the host
 // writes it, so it is enforced at the seam above and never here.
 EMSCRIPTEN_KEEPALIVE
-void WasmSetRetroShelf(int room_id, int entrance, int ow_area, int subtype, int quiver_price,
+void WasmSetRetroShelf(int room_id, int ow_area, int subtype, int quiver_price,
                        int refill_item, int refill_price) {
   if (g_retro_shelf_count >= MAX_RETRO_SHELVES) {
     printf("[Randomizer] Retro shelf table full, ignoring room 0x%03x sub %d\n", room_id, subtype);
@@ -124,15 +121,14 @@ void WasmSetRetroShelf(int room_id, int entrance, int ow_area, int subtype, int 
   g_retro_shelves[g_retro_shelf_count++] = (RetroShelf){
     1,
     (uint16)room_id,
-    (int16)entrance,
     (int16)ow_area,
     (uint8)subtype,
     (uint16)quiver_price,
     (uint8)refill_item,
     (uint16)refill_price,
   };
-  printf("[Randomizer] Armed retro shelf: room=0x%03x ent=%d area=%d sub=%d quiver=%d refill=0x%02x at %d\n",
-         room_id, entrance, ow_area, subtype, quiver_price, refill_item, refill_price);
+  printf("[Randomizer] Armed retro shelf: room=0x%03x area=%d sub=%d quiver=%d refill=0x%02x at %d\n",
+         room_id, ow_area, subtype, quiver_price, refill_item, refill_price);
 }
 
 EMSCRIPTEN_KEEPALIVE
