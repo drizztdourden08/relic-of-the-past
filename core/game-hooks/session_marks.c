@@ -37,12 +37,3 @@ void SessionMarks_PutBack(void) {
 void SessionMarks_FrameEnd(int module, int module_before) {
   if (module != module_before && module <= kLastModuleBeforePlay) SessionMarks_Reset();
 }
-
-// How many marks' bytes differ from their first value, for a test.
-EMSCRIPTEN_KEEPALIVE
-int WasmDevSessionMarksMoved(void) {
-  if (!(enhanced_features0 & kFeatures0_DeveloperTools) || !g_first) return -1;
-  int moved = 0;
-  for (size_t i = 0; i < Size(); i++) moved += __start_session_marks[i] != g_first[i];
-  return moved;
-}
