@@ -12,6 +12,7 @@ export { BUILT_IN_LAYOUTS, DEFAULT_LAYOUT, layoutById } from './built-in-layouts
 export { editGridTracks } from './grid-track-edits';
 export type { TrackEdit } from './grid-track-edits';
 export { defaultLayoutIdFor } from './device-layout';
+export { isLargeLayout, largeLayoutId, plainLayoutId } from './large-layouts';
 export { loadLayout, tryLoadLayout } from './load-layout';
 export { MAX_EXPANDED_NODES } from '../data/expand-limits.constants';
 export { worstCaseNodeCount } from './validate-expand-budget';

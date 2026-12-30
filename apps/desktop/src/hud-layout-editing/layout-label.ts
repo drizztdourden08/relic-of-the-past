@@ -5,7 +5,7 @@ import type { Translate } from './translate.type';
 const layoutLabel = (layout: HudLayout, t: Translate): string => {
   if (!layout.builtIn) return layout.name;
   if (layout.id === 'compact') return t('hud-editor:layout.name.compact');
-  if (layout.id === 'modern-stream') return t('hud-editor:layout.name.modern-stream');
+  if (layout.id === 'modern-stream') return t('hud-editor:layout.name.modern-large');
   return layout.name;
 };
 

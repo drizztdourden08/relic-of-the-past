@@ -1,8 +1,8 @@
 {
   "id": "modern-stream",
-  "name": "Modern Stream",
+  "name": "Modern Large",
   "builtIn": true,
-  "$comment": "The Modern layout for a small stream picture: the same screens with larger, heavier text, solid white lines and dark plates behind everything. The play screen is drawn 1.3 times as large. Heart outline colours by armor percentage are those of Modern. Screen sizes are in game pixels, 224 high.",
+  "$comment": "The large version of Modern, for a small screen or a video. It is no HUD of its own in the lists: the switch Large and clear beside Modern picks it. The same screens with larger, heavier text, solid white lines and dark plates behind everything. The play screen is drawn 1.3 times as large. Heart outline colours by armor percentage are those of Modern. Screen sizes are in game pixels, 224 high.",
   "palette": {
     "veil": "#000000",
     "missing": "#343a35",

@@ -47,7 +47,7 @@ const QUIVER_RECEIPT = 0x43;
 const SEED = 'parity-t12';
 const WORD_5 = /^WasmSetGateWord\(\[5,(\d+)\]\)$/;
 const NAMED_FOREIGN_LINE = /\[(?:"(?:[^"\\]|\\.)*",)*"Sent to Zelda!"\]/g;
-const FOREIGN_ARMS = [/^WasmSetPondPrize\(\[\d+,254,/, /^WasmArmWishPondPlan\(\[\d+,\d+,254,/, /^WasmSetShopSlotOverride\(\[(?:-?\d+,){9}254,/];
+const FOREIGN_ARMS = [/^WasmSetPondPrize\(\[\d+,254,/, /^WasmArmWishPondPlan\(\[\d+,\d+,254,/, /^WasmSetShopSlotOverride\(\[(?:-?\d+,){8}254,/];
 
 export { CASES, FOREIGN_ARMS, NAMED_FOREIGN_LINE, OTHER_SLOT, QUIVER_RECEIPT, SEED, WORD_5 };
 export type { ParityCase };
