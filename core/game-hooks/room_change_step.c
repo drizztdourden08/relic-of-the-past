@@ -20,9 +20,9 @@ static void FinishRoomChangeStep(void) {
 
 void GameHook_RoomChangeStep(void) {
   switch (subsubmodule_index) {
-  case 0: ResetTransitionPropsAndAdvance_ResetInterface(); break;
-  case 1: ApplyPaletteFilter_bounce(); break;
-  case 2: Dungeon_HandleTranslucencyAndPalette(); break;
-  case 3: FinishRoomChangeStep(); break;
+    case 0: ResetTransitionPropsAndAdvance_ResetInterface(); break;
+    case 1: ApplyPaletteFilter_bounce(); break;
+    case 2: Dungeon_HandleTranslucencyAndPalette(); break;
+    case 3: FinishRoomChangeStep(); break;
   }
 }
