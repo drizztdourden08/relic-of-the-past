@@ -731,6 +731,8 @@
   "map.floor.water": "Water",
   "map.floor.hidden": "Geheim",
   "variable.map-floors-named.note": "1 als de verdiepingen van de kerker namen hebben in plaats van nummers.",
+  "variable.goal-have.note": "Hoe ver je bent met het doel van de seed.",
+  "variable.goal-need.note": "Hoeveel het doel van de seed vraagt, 0 zonder teller.",
   "variable.boss.note": "1 voor de verdieping met de baas, zodra je het kompas hebt.",
   "variable.map-alone.note": "1 op de streampagina van de kaart, waar geen menu achter ligt."
 }

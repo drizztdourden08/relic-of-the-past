@@ -21,6 +21,7 @@ const INITIAL_GAME_UI_STATE: GameUIState = {
   saveMenu: { cursorPosition: 0, sourceModule: 0, progressIndicator: 0, fileNumber: 0 },
   hostMenu: { holding: false, activeItem: 0 },
   fourSword: { isInside: false, parts: 0, basket: 0 },
+  goal: { pieces: 0, bosses: 0, met: 0, have: 0, need: 0 },
 };
 
 export { INITIAL_GAME_UI_STATE };

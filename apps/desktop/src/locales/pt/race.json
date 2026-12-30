@@ -81,6 +81,7 @@
   "state.given-up": "Abandonada",
   "proof.label": "Repetição",
   "proof.confirmed": "Confirmada. Jogada de novo, a partida é igual.",
+  "proof.slow": "Confirmada. Jogada de novo, a partida é igual. O jogo rodou devagar em {percent} por cento dela.",
   "proof.different": "Jogada de novo, é diferente a partir do quadro {frame}.",
   "proof.unchecked": "Não verificada.",
   "rules-kept.label": "Regras",

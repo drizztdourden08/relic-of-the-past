@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect, useState } from 'react';
 import type { DpadGlyph } from '@rotp/input-mapping';
-import { glyphUrlOf } from '@app/hud-layout-editing/glyph-art/glyph-url-of';
+import { dpadUrlOf } from './dpad-url-of';
 import { knownArmPicture, loadArmPicture } from '@app/hud/dpad-picture';
 import type { DpadPictures } from '@app/hud/dpad-picture';
 
@@ -11,7 +11,7 @@ const useDpadPictures = ({ rest, arms }: DpadGlyph): DpadPictures | null => {
   useEffect(() => {
     const cancel = new AbortController();
     const load = [rest, ...Object.values(arms)].flatMap((source) => {
-      const url = glyphUrlOf(source);
+      const url = dpadUrlOf(source);
       return url !== undefined && knownArmPicture(url) === undefined ? [loadArmPicture(url)] : [];
     });
     if (load.length === 0) return undefined;
@@ -22,7 +22,7 @@ const useDpadPictures = ({ rest, arms }: DpadGlyph): DpadPictures | null => {
   }, [arms, rest]);
 
   const known = (source: DpadGlyph['rest']) => {
-    const url = glyphUrlOf(source);
+    const url = dpadUrlOf(source);
     return url === undefined ? null : knownArmPicture(url);
   };
   const drawn = Object.entries(arms).map(([arm, source]) => [arm, known(source)] as const);

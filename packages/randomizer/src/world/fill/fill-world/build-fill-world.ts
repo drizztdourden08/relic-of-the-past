@@ -20,8 +20,8 @@ import type { FillWorld, FillWorldOptions } from '../fill-world.type';
 const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
-    pondDemands, unlitEscapeExempt, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, minigames,
-    openStart, startGear, actTokens, pickBottle, pickWeapon, pickFiller,
+    pondDemands, unlitEscapeExempt, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, goal, goalPieces,
+    minigames, openStart, startGear, actTokens, pickBottle, pickWeapon, pickFiller,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -37,8 +37,8 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const startItems = startDungeonItemsOf({ given: options.startItems, keyDropShuffle, lockedScope, dungeonItems, dungeonKeys, fourSwordPalace });
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
-    storyGates, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, minigames, dungeonKeys,
-    startItems, openStart, startGear,
+    storyGates, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, goal, goalPieces,
+    minigames, dungeonKeys, startItems, openStart, startGear,
     ...(actTokens === undefined ? {} : { actTokens }),
     progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
     ...(pondDemands === undefined ? {} : { pondDemands }),
@@ -58,9 +58,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
       dungeonItems, accessibility, difficulty,
     },
   };
-  const pool = buildItemPool(poolView, { scope: lockedScope, capacity: lockedCapacity }, {
-    pickBottle, pickWeapon, pickFiller,
-  });
+  const pool = buildItemPool(poolView, { scope: lockedScope, capacity: lockedCapacity }, { pickBottle, pickWeapon, pickFiller });
   const lockedVanilla = lockedVanillaOf({
     world, keyDropShuffle, lockedScope, lockedPondGrants: pondSlots.locked, lockedCapacity, bossSpots,
   });
@@ -68,9 +66,8 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const { locationDungeon, itemDungeon } = dungeonOwnershipOf(world);
   return {
     world, keyDropShuffle, includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
-    shops, shopPrices,
-    ponds, pondSlotsFollowMode, pondLocations, darkRooms, storyGates, progressiveTiers, progressiveModes, itemPower, retroBow,
-    dungeonItems, accessibility, difficulty,
+    shops, shopPrices, ponds, pondSlotsFollowMode, pondLocations, darkRooms, storyGates,
+    progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility, difficulty,
     capacityCounts: capacityPoolCountsOf(
       capacity, checkSpotCount(capacity, pondLocations, lockedCapacity, lockedScope)),
     pool, lockedVanilla, locationDungeon, itemDungeon,

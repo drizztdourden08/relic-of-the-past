@@ -731,6 +731,8 @@
   "map.floor.water": "Agua",
   "map.floor.hidden": "Oculto",
   "variable.map-floors-named.note": "1 cuando los pisos de la mazmorra tienen nombre en vez de número.",
+  "variable.goal-have.note": "Cuánto llevas del objetivo de la semilla.",
+  "variable.goal-need.note": "Cuánto pide el objetivo de la semilla, 0 sin contador.",
   "variable.boss.note": "1 para el piso del jefe, cuando tienes la brújula.",
   "variable.map-alone.note": "1 en la página de directo del mapa, donde no hay ningún menú detrás."
 }

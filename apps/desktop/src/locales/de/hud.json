@@ -731,6 +731,8 @@
   "map.floor.water": "Wasser",
   "map.floor.hidden": "Geheim",
   "variable.map-floors-named.note": "1, wenn die Stockwerke des Dungeons Namen statt Nummern haben.",
+  "variable.goal-have.note": "Wie weit du mit dem Ziel des Seeds bist.",
+  "variable.goal-need.note": "Wie viel das Ziel des Seeds verlangt, 0 ohne Zähler.",
   "variable.boss.note": "1 für das Stockwerk mit dem Boss, sobald du den Kompass hast.",
   "variable.map-alone.note": "1 auf der Stream-Seite der Karte, wo kein Menü dahinter liegt."
 }
