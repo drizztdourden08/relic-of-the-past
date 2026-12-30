@@ -6,7 +6,6 @@ import type { WorldPin } from '../HudWorldMap.type';
 const drawWorldPins = (ctx: CanvasRenderingContext2D, pins: readonly WorldPin[], sight: WorldMapSight, size: number): void => {
   const { width, height } = ctx.canvas;
   const scale = height / sight.tall;
-  ctx.clearRect(0, 0, width, height);
   pins.forEach(({ x, y, colour }) => {
     const [left, top] = [width / 2 + (x - sight.x) * scale, height / 2 + (y - sight.y) * scale];
     ctx.beginPath();

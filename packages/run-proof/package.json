@@ -1,0 +1,12 @@
+{
+  "name": "@rotp/run-proof",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The proof of a race: a log of what decided the run, and the check that plays it again in a second core.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  }
+}

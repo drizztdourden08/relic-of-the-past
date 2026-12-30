@@ -6615,6 +6615,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:map.floor.water': Record<never, never>;
     'hud:map.floor.hidden': Record<never, never>;
     'hud:variable.map-floors-named.note': Record<never, never>;
+    'hud:variable.boss.note': Record<never, never>;
+    'hud:variable.map-alone.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;
@@ -7137,10 +7139,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:groundMode.brush': Record<never, never>;
     'light-studio:groundMode.fill': Record<never, never>;
     'light-studio:groundMode.slope': Record<never, never>;
+    'light-studio:groundMode.sky': Record<never, never>;
     'light-studio:groundMode.erase': Record<never, never>;
     'light-studio:groundHint.brush': Record<never, never>;
     'light-studio:groundHint.fill': Record<never, never>;
     'light-studio:groundHint.slope': Record<never, never>;
+    'light-studio:groundHint.sky': Record<never, never>;
     'light-studio:groundHint.erase': Record<never, never>;
     'light-studio:lamp.title': Record<never, never>;
     'light-studio:lamp.number': { number: string | number };
@@ -7153,6 +7157,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:lamp.height': Record<never, never>;
     'light-studio:mood.title': Record<never, never>;
     'light-studio:mood.whole': Record<never, never>;
+    'light-studio:mood.mist': Record<never, never>;
     'light-studio:mood.direction': Record<never, never>;
     'light-studio:mood.elevation': Record<never, never>;
     'light-studio:mood.strength': Record<never, never>;
@@ -7623,6 +7628,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'play-lobby:game-first': Record<never, never>;
     'play-lobby:locked': Record<never, never>;
     'play-lobby:unsupported': Record<never, never>;
+    'play-lobby:server.example': Record<never, never>;
+    'play-lobby:young': Record<never, never>;
+    'play-lobby:server.here': Record<never, never>;
     'play-together:title': Record<never, never>;
     'play-together:note': Record<never, never>;
     'play-together:game-of': { name: string | number };
@@ -8434,6 +8442,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:choice.items': Record<never, never>;
     'randomizer-world:choice.minimal': Record<never, never>;
     'randomizer-world:choice.normal': Record<never, never>;
+    'randomizer-world:choice.double': Record<never, never>;
+    'randomizer-world:choice.triple': Record<never, never>;
     'randomizer-world:choice.off': Record<never, never>;
     'randomizer-world:choice.on': Record<never, never>;
     'randomizer-world:choice.order.progressive': Record<never, never>;

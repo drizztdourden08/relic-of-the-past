@@ -1328,6 +1328,9 @@ void WorldMap_HandleSprites() {  // 8abf66
       WorldMap_AddSprite(15, 2, kOverworldMap_Table4[frame_counter >> 1 & 3], 0x6a, pt.x, pt.y);
   }
 
+  if (!is_in_dark_world && GameHook_MapSwordGoal(&link_x_coord_spexit, &link_y_coord_spexit) && WorldMap_CalculateOamCoordinates(&pt))
+    WorldMap_AddSprite(7, 2, 0x34, 0x62, pt.x, pt.y);
+
   if (save_ow_event_info[0x5b] & 0x20 || (((savegame_map_icons_indicator >= 6) ^ is_in_dark_world) & 1))
     goto out;
 
@@ -1525,7 +1528,7 @@ static bool WorldMap_CalculateOamCoordinates(Point16U *pt) {  // 8ac39f
 
 static void WorldMap_AddSprite(int spr, uint8 big, uint8 flags, uint8 ch, uint16 x, uint16 y) {  // 8ac51c
   int number = spr;
-  if (GameHook_MapMarkIsNumber(&number, &flags, &ch, !(frame_counter & 0x10) && ch == 100)) {
+  if (GameHook_MapMarkIsNumber(&number, &big, &flags, &ch, !(frame_counter & 0x10) && ch == 100)) {
     assert(number >= 8);
     ch = kOverworldMapData[number - 8];
     flags = 0x32;

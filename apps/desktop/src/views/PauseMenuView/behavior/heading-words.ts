@@ -3,7 +3,7 @@ import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { defaultPauseNames } from '@rotp/languages';
 import type { PauseLabelKey } from '@rotp/languages';
 import type { PauseHeadingWords } from '../../../composites/PauseHeading';
-import { HEADING_MESSAGES } from '../PauseMenuView.constants';
+import { HEADING_MESSAGES } from '../../../composites/PauseHeading';
 import type { LocalizedNames } from '../PauseMenuView.type';
 import { sameWord } from './same-word';
 

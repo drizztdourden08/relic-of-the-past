@@ -12,6 +12,11 @@
   "dialog.cancel": "キャンセル",
   "boot.modules": "モジュールを起動中",
   "boot.window": "ウィンドウを復元中",
+  "boot.interface": "画面を読み込み中",
+  "boot.stuck": "画面から{seconds}秒間応答がなく、止まっているようです",
+  "boot.processGone": "画面のプロセスが停止しました（{reason}）",
+  "boot.notLoaded": "{url}を読み込めませんでした：{description}（{code}）",
+  "boot.interfaceFailed": "画面を読み込めませんでした：{error}",
   "splash.starting": "起動中",
   "splash.loading": "読み込み中",
   "splash.retry": "再試行",
@@ -21,5 +26,10 @@
   "splash.failed": "{label}に失敗しました",
   "storage.os.win32": "Windows（AppData）",
   "storage.os.darwin": "macOS（Application Support）",
-  "storage.os.linux": "Linux（~/.config）"
+  "storage.os.linux": "Linux（~/.config）",
+  "folder.title": "フォルダーへのアクセスを許可",
+  "folder.question": "{name}によるフォルダー{folder}の読み書きを許可しますか？",
+  "folder.allow": "許可",
+  "folder.deny": "今はしない",
+  "storage.export.pickFolder": "エクスポートフォルダーの保存先を選択"
 }

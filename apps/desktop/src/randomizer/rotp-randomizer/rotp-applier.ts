@@ -8,6 +8,7 @@ import { suppressSink } from '@app/game/randomizer-client/location-poller';
 import { loadReceiptVoice } from '@app/game/randomizer-client/receipt-voice';
 import { noteRoomPlacement } from '@app/game/randomizer-client/room-record';
 import { armSessionFromPlacement } from '@app/game/randomizer-client/session-start';
+import { noteArmed } from '@app/game/race-proof/note-armed';
 import { disarmSession } from '@app/game/randomizer-client/session-stop';
 import { armedSeedOf } from './armed-seed-of';
 import { rotpApForeignHooks } from './rotp-ap-foreign';
@@ -18,6 +19,7 @@ const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
     const foreign = await rotpApForeignHooks(placement, ctx);
     const voice = await loadReceiptVoice(ctx.tag);
     const armed = await armSessionFromPlacement(placement, ctx.tag, { reporter: ctx, voice, ...foreign });
+    noteArmed();
     if (!armed.ok) {
       return { ok: false, refusal: `${armed.plan.errors.length} plan errors`, counts: { ...armed.plan.counts } };
     }

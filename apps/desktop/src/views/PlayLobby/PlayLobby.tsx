@@ -20,6 +20,7 @@ const PlayLobby = ({ screen, note, children, ...doors }: LobbyFormProps) => {
   return (
     <Stack gap="lg">
       <Text as="p" tone="faint">{note}</Text>
+      <Callout tone="info">{t('play-lobby:young')}</Callout>
       {failure !== null && <Callout tone="warning">{text(failure)}</Callout>}
       <SegmentedControl<LobbyDraft['way']>
         label={t('play-lobby:title')}

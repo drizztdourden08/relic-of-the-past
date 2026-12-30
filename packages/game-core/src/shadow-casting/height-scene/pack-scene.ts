@@ -29,13 +29,13 @@ const packPlan = (draft: SceneDraft, { heights }: GroundBase): Float32Array => {
   return plan;
 };
 
-const packMarks = ({ width, height, leaves, glow, water, footing }: SceneDraft): Uint8Array => {
+const packMarks = ({ width, height, leaves, glow, water, sky }: SceneDraft): Uint8Array => {
   const marks = new Uint8Array(width * height * MARK_CHANNELS);
   for (let cell = 0, at = 0; cell < width * height; cell += 1, at += MARK_CHANNELS) {
     marks[at] = valueAt(leaves, cell);
     marks[at + 1] = valueAt(glow, cell);
     marks[at + 2] = valueAt(water, cell);
-    marks[at + 3] = valueAt(footing, cell) > 0 ? FULL_MARK : 0;
+    marks[at + 3] = valueAt(sky, cell);
   }
   return marks;
 };

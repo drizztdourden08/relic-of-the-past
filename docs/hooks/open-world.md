@@ -30,3 +30,7 @@ With the byte at 0 every hook hands back what the game gave it.
 ## When a switch takes effect
 
 Doors, floors and blocks are read while a room loads, so the room on the screen keeps its own until it loads again. The other switches work from the next frame.
+
+## What a round may read
+
+The reads and the teleport of the developer tools (`dev_teleport_state.c`, `DevTeleport_Gate`) and the navigation reads (`NavQueryGate`) are also open while any switch of the open world is on. A round needs them to see where Link stands and to put a hider back, and its players have Developer Tools off. Under Vanilla Safe the byte is 0, so nothing opens.

@@ -30,6 +30,7 @@ interface SceneDraft {
   leaves: Uint8Array;
   planLeaves: Uint8Array;
   glow: Uint8Array;
+  sky: Uint8Array;
   water: Uint8Array;
 }
 

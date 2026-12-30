@@ -4,12 +4,13 @@ import { dungeonForPalaceIndex } from '@rotp/game-data';
 import type { LogicTrickId } from '@rotp/randomizer';
 import { placeName } from '@app/game/record-text';
 import { NEWS_SECONDS, SECOND_MS } from '@app/path-guide';
+import { inGameLanguage } from '@app/shell/game-locale';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
 import type { PathNews } from '@app/stores/path-guide-store';
 
 const palaceNameOf = (palace: number | null): string => {
   const dungeon = palace === null ? undefined : dungeonForPalaceIndex(palace);
-  return dungeon ? placeName(dungeon) : '';
+  return dungeon ? inGameLanguage(() => placeName(dungeon)) : '';
 };
 
 const usePathNews = (): { news: PathNews; screens: number; place: string; trick: LogicTrickId | null; isFresh: boolean } => {
