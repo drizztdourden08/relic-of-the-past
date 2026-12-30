@@ -5,7 +5,7 @@ import { readAreaPixels, TILE_PX } from '../../shadow-casting/area-tiles';
 import type { AreaPixels, AreaTiles } from '../../shadow-casting/area-tiles';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { screenObjects } from '../../shadow-casting/height-scene';
-import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
+import type { ScreenShadowData } from '../../shadow-casting-types';
 import { growingObjects } from './growing-objects';
 import { layGrass } from './lay-grass';
 import { layObject } from './lay-object';
@@ -19,7 +19,7 @@ const allKinds = (tiles: AreaTiles): GroundKinds => {
   return kinds;
 };
 
-const marksOf = (area: number, pixels: AreaPixels, tiles: AreaTiles, project: ShadowCastingProject, screen: ScreenShadowData): Uint8Array => {
+const marksOf = ({ area, tiles, project }: SeasonOrder, pixels: AreaPixels, screen: ScreenShadowData): Uint8Array => {
   const width = tiles.cols * TILE_PX, height = tiles.rows * TILE_PX, kinds = allKinds(tiles);
   const draft: LandDraft = { home: areaHome(area), width, height, entries: kinds.entries, marks: new Uint8Array(width * height * MARK_CHANNELS) };
   for (const found of screenObjects({ ...project, objects: [...growingObjects(project.objects)] }, screen, pixels)) layObject(draft, found);
@@ -27,11 +27,11 @@ const marksOf = (area: number, pixels: AreaPixels, tiles: AreaTiles, project: Sh
   return draft.marks;
 };
 
-const makeSeasonLand = ({ area, tiles, project }: SeasonOrder): SeasonLand | null => {
-  const screen = project.screens[area];
+const makeSeasonLand = (order: SeasonOrder): SeasonLand | null => {
+  const { area, tiles, project } = order, screen = project.screens[area];
   if (!screen) return null;
   const pixels = readAreaPixels(tiles), { width, height } = pixels;
-  return { area, width, height, marks: marksOf(area, pixels, tiles, project, screen) };
+  return { area, width, height, marks: marksOf(order, pixels, screen) };
 };
 
 export { makeSeasonLand };
