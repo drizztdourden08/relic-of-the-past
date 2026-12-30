@@ -1,38 +1,28 @@
 /* @layer bridge-wasm @kind logic */
-import { TILE_PX } from '../area-tiles';
 import { faceLooks } from './face-looks';
 import { FACE_NORMAL } from './height-scene.constants';
 import type { AreaSize, CliffFaces, GroundBase, Nearest } from './height-scene.type';
-import { nearSlopes } from './near-slopes';
-import { slopeHeights } from './slope-heights';
+import { layGround } from './lay-ground';
 
 const raiseCliffs = (area: AreaSize, base: GroundBase, cliffs: CliffFaces, { foot, brink, cells }: { foot: Nearest; brink: Nearest; cells: Float32Array }): GroundBase => {
-  const { levels, lows, highs, pixels } = cliffs;
-  const { cols, width } = area, slopes = nearSlopes(area, base.tiles), slopeAt = slopeHeights(area, cells);
-  const heights = base.heights.slice(), normalX = base.normalX.slice(), normalY = base.normalY.slice();
-  const faces = new Float32Array(heights.length);
-  for (let at = 0; at < heights.length; at += 1) {
-    const level = levels[at] ?? NaN;
-    if (Number.isNaN(level)) continue;
-    const isSlope = !Number.isFinite(level) || slopes[Math.floor(at / width / TILE_PX) * cols + Math.floor((at % width) / TILE_PX)] === 1;
-    const slope = isSlope ? slopeAt(at) : NaN;
-    if (isSlope && Number.isNaN(slope)) continue;
-    heights[at] = isSlope ? slope : level;
-    normalX[at] = 0;
-    normalY[at] = 0;
-  }
-  const plan = heights.slice(), lookAt = faceLooks(area, cliffs, foot);
-  for (const at of pixels) {
-    const away = foot.far[at] ?? Infinity, above = brink.far[at] ?? Infinity, low = lows[at] ?? 0, high = highs[at] ?? 0;
+  const laid = { heights: base.heights.slice(), normalX: base.normalX.slice(), normalY: base.normalY.slice() };
+  layGround(area, base.tiles, cliffs.levels, { cells, laid });
+  const plan = laid.heights.slice(), faces = new Float32Array(plan.length), lookAt = faceLooks(area, cliffs, foot);
+  const shareOf = (at: number, away: number): number => {
+    const above = brink.far[at] ?? Infinity;
+    return above === Infinity ? 1 : away / (away + above);
+  };
+  for (const at of cliffs.pixels) {
+    const away = foot.far[at] ?? Infinity, low = cliffs.lows[at] ?? 0, high = cliffs.highs[at] ?? 0;
     if (away === Infinity) continue;
     const [across, down] = lookAt(at);
-    heights[at] = low + (high - low) * (above === Infinity ? 1 : away / (away + above));
+    laid.heights[at] = low + (high - low) * shareOf(at, away);
     plan[at] = high;
     faces[at] = away;
-    normalX[at] = across * FACE_NORMAL;
-    normalY[at] = down * FACE_NORMAL;
+    laid.normalX[at] = across * FACE_NORMAL;
+    laid.normalY[at] = down * FACE_NORMAL;
   }
-  return { ...base, heights, plan, faces, normalX, normalY };
+  return { ...base, ...laid, plan, faces };
 };
 
 export { raiseCliffs };

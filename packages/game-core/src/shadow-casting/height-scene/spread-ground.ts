@@ -18,18 +18,19 @@ const spreadGround = (levels: Float32Array, width: number, cliffs: readonly numb
     }
     return slope;
   };
-  const round = (from: readonly number[], isWanted: (at: number) => boolean): number[] => {
-    const found: number[] = [], values: number[] = [], next: number[] = [];
+  const find = (from: readonly number[], isWanted: (at: number) => boolean): Map<number, number> => {
+    const found = new Map<number, number>();
     for (const at of from) {
       if (!Number.isNaN(levels[at] ?? 0) || !isWanted(at)) continue;
       const level = levelBeside(at);
-      if (Number.isNaN(level)) continue;
-      found.push(at);
-      values.push(level);
+      if (!Number.isNaN(level)) found.set(at, level);
     }
-    for (const [index, at] of found.entries()) {
-      if (!Number.isNaN(levels[at] ?? 0)) continue;
-      levels[at] = values[index] ?? 0;
+    return found;
+  };
+  const round = (from: readonly number[], isWanted: (at: number) => boolean): number[] => {
+    const next: number[] = [];
+    for (const [at, level] of find(from, isWanted)) {
+      levels[at] = level;
       for (const way of ways) next.push(at + way);
     }
     return next;

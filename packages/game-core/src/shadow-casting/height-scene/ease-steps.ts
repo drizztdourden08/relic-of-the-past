@@ -16,14 +16,15 @@ const easeSteps = ({ cols, attributes }: AreaPixels, tiles: readonly LevelCell[]
   };
   const steps = tiles.flatMap((_, cell) => ((cell % cols < cols - 1 && isStep(cell, cell + 1)) || isStep(cell, cell + cols) ? [cell] : []));
   const out = tiles.slice();
-  for (const cell of steps) {
+  const ease = (cell: number): void => {
     for (let down = -EASE_CELLS; down <= EASE_CELLS; down += 1) {
       for (let across = -EASE_CELLS; across <= EASE_CELLS; across += 1) {
         const near = cell + down * cols + across;
         if (Math.floor(near / cols) === Math.floor(cell / cols) + down && plainAt(near) !== null) out[near] = 'eased';
       }
     }
-  }
+  };
+  for (const cell of steps) ease(cell);
   return out;
 };
 
