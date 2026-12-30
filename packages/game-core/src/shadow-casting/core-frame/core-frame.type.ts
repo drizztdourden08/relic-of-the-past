@@ -17,6 +17,7 @@ interface CoreCast {
   ground: number;
   ovalLeft: number;
   ovalRight: number;
+  isUnder: boolean;
 }
 
 interface OriginalRoom {

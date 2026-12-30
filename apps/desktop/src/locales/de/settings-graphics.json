@@ -39,7 +39,7 @@
   "item-sheen.description": "Lässt in der Welt liegende Gegenstände etwa jede Sekunde im Licht aufblitzen, damit sie sich vom Hintergrund abheben",
   "section.enhancements-indoor.title": "Innenräume / Dungeons",
   "hide-space-beyond-walls.label": "Raum hinter Wänden ausblenden",
-  "hide-space-beyond-walls.description": "Verdunkelt den Raum hinter den Wänden eines Hauses, einer Höhle oder des Heiligtums. Der Raum selbst und Dungeons bleiben unberührt",
+  "hide-space-beyond-walls.description": "Verdunkelt den Raum hinter den Wänden eines Hauses, einer Höhle oder des Heiligtums. Mit Licht und Schatten auch in Dungeons",
   "clear-old-room-enemies.label": "Gegner beim Raumwechsel entfernen",
   "clear-old-room-enemies.description": "Nutzt der nächste Raum andere Gegnerbilder, verschwinden die Gegner des verlassenen Raums, bevor das Bild scrollt. Im Originalspiel können sie zu wirren Blöcken werden",
   "section.appearance.title": "Aussehen",

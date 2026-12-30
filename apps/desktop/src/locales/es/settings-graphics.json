@@ -39,7 +39,7 @@
   "item-sheen.description": "Hace que los objetos del mundo reflejen la luz cada segundo o así, para que lo que hay en el suelo destaque del paisaje",
   "section.enhancements-indoor.title": "Interiores y mazmorras",
   "hide-space-beyond-walls.label": "Ocultar el espacio tras las paredes",
-  "hide-space-beyond-walls.description": "Oscurece el espacio más allá de las paredes de una casa, una cueva o el santuario. La sala en sí y las mazmorras no cambian",
+  "hide-space-beyond-walls.description": "Oscurece el espacio más allá de las paredes de una casa, una cueva o el santuario. Con Luz y sombras también en las mazmorras",
   "clear-old-room-enemies.label": "Quitar enemigos entre salas",
   "clear-old-room-enemies.description": "Cuando la sala siguiente usa otras imágenes de enemigos, los de la sala que dejas desaparecen antes de que la vista se desplace. En el juego original pueden convertirse en bloques revueltos",
   "section.appearance.title": "Apariencia",
