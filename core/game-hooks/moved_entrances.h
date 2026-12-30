@@ -5,8 +5,8 @@
 
 #include "src/types.h"
 
-// The entrance behind a door of the overworld. |door| is the number the game's own table gives it.
-uint8 GameHook_EntranceBehind(uint8 door);
+// The entrance behind a door of the overworld. |spot| is its row in the game's own table of doors.
+uint8 GameHook_EntranceBehind(int spot);
 
 // Frame end (GameHook_ModuleFrameEnd): the door Link went through is a door he knows from now on.
 void MovedEntrances_FrameEnd(void);
@@ -14,11 +14,16 @@ void MovedEntrances_FrameEnd(void);
 // Before the overworld loads: Link comes out of the door that leads to the place he leaves.
 void GameHook_LeaveByMovedDoor(void);
 
+// The area, or the world bit, of the place Link is in: where its own door stands, not the one he used.
+// |vendored| is what the game asks and what holds while the door he used leads where it always did.
+uint8 GameHook_AreaOfPlace(uint8 vendored);
+uint8 GameHook_WorldOfPlace(uint8 vendored);
+
 // The world bit after a fight with Agahnim, which always ends on the pyramid. The game flips it after the
 // first and leaves it after the second, right only while each tower stands in its own world.
 uint8 GameHook_WorldAfterAgahnim(uint8 vendored);
 
-// Where a place stands now. |place| is its entrance number.
+// Where a place stands now. |place| is the spot of its own door (door_spots.h).
 typedef struct {
   bool moved;   // another door leads to it
   bool known;   // Link has gone through that door

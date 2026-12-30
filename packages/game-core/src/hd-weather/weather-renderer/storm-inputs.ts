@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { carriedLamp } from './carried-lamp';
 import { rainVectors } from './rain-vectors';
-import { CANOPY_SHADE, DARK_WORLD_NIGHT, LAMP_COLOR, LAMP_REACH, NIGHT_COLOR } from './weather-renderer.constants';
+import { CANOPY_SHADE, DARK_WORLD_NIGHT, LAMP_COLOR, LAMP_REACH, NIGHT_COLOR, THICKNESS } from './weather-renderer.constants';
 import type { WeatherFrame } from './weather-renderer.type';
 
 const stormInputs = ({ state, mask, world, share }: WeatherFrame) => {
@@ -9,7 +9,9 @@ const stormInputs = ({ state, mask, world, share }: WeatherFrame) => {
   const [x, y, strength] = carriedLamp(state, world);
   return {
     box,
-    floats: { ...floats, u_dark: state.rain, u_shine: state.rain, u_canopy: state.canopy, u_mist: state.mist, u_share: share },
+    floats: {
+      ...floats, u_dark: state.rain, u_shine: state.rain, u_mist: state.mist, u_thick: state.isDarkWorld ? THICKNESS.dark : THICKNESS.light, u_share: share,
+    },
     vectors: {
       ...vectors,
       u_flash: [state.flash.strength, 0, 0, state.flash.side],

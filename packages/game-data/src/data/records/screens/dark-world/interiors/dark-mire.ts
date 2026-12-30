@@ -29,7 +29,7 @@ const DW_INTERIORS_DARK_MIRE_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'dark',
     interiorKind: 'hint',
-    name: 'Dark Desert Hint',
+    name: 'Storyteller in the Dark Desert',
     areaId: 'area-005',
     locationId: 'location-020',
     regionId: 'region-155',

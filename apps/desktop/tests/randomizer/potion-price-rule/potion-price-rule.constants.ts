@@ -8,12 +8,8 @@ import { scopeWith } from './scope-with';
 
 const BASE: Omit<RandomizerOptionChoices, 'shops' | 'shopPrices'> = {
   ...NEUTRAL_CHOICES,
-  keyDropShuffle: true,
   deathLink: false,
-  includeNpcChecks: false,
-  includeWorldItems: false,
-  shufflePrizes: false,
-  fluteDigSpot: false,
+  settingBlocks: { include_npc_checks: false, include_world_items: false, dungeon_prize_shuffle: false },
   hints: 'off',
   fourSwordPalace: false,
   capacityEnabled: true,

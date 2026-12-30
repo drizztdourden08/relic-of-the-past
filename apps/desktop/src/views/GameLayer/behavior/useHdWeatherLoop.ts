@@ -41,6 +41,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
         armHdWeather(isOn ? DRAWN_LAYERS : []);
         armLightScene(WEATHER_USER, isOn ? 'record' : 'off');
         armedRef.current = isOn;
+        if (!isOn) weatherNow.reset();
       };
       const pace = paceRef.current, step = PICTURE_STEPS[pace.step], picture = pictureBelow(waterCanvasRef.current, fxCanvasRef.current);
       if (!isAsked() || !step || !picture) {

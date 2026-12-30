@@ -3340,7 +3340,7 @@ void Sprite_53_ArmosKnight(int k) {  // 85a036
       }
     }
     sprite_state[k] = 0;
-    if (Sprite_CheckIfScreenIsClear()) {
+    if (Sprite_CheckIfScreenIsClear() && !GbaAlttp_BossWinMarksRoom()) {
       SpriteSpawnInfo info;
       int j = Sprite_SpawnDynamically(k, 0xea, &info);
       assert(j >= 0);
@@ -3538,7 +3538,7 @@ lbl_a:
   case 5:
     if (!sprite_delay_main[k]) {
       sprite_state[k] = 0;
-      if (Sprite_CheckIfScreenIsClear()) {
+      if (Sprite_CheckIfScreenIsClear() && !GbaAlttp_BossWinMarksRoom()) {
         SpriteSpawnInfo info;
         int j = Sprite_SpawnDynamically(k, 0xEA, &info);
         assert(j >= 0);
@@ -12897,7 +12897,7 @@ void Sprite_FortuneTeller(int k) {  // 8dc762
     FortuneTeller_Draw(k);
     if (Sprite_ReturnIfInactive(k))
       return;
-    FortuneTeller_LightOrDarkWorld(k, savegame_is_darkworld >> 6 & 1);
+    FortuneTeller_LightOrDarkWorld(k, GameHook_WorldOfPlace(savegame_is_darkworld) >> 6 & 1);
     break;
   case 1: // dwarf solidity
     if (Sprite_ReturnIfInactive(k))
@@ -12959,7 +12959,7 @@ void FortuneTeller_Draw(int k) {  // 8dcb01
     { 4, -40, 0x4068, 2},
     {-4, -40, 0x0068, 2},
   };
-  int j = (savegame_is_darkworld >> 6 & 1) * 2 + sprite_graphics[k];
+  int j = (GameHook_WorldOfPlace(savegame_is_darkworld) >> 6 & 1) * 2 + sprite_graphics[k];
   Sprite_DrawMultiple(k, &kFortuneTeller_Dmd[j * 3], 3, NULL);
 }
 
@@ -15466,7 +15466,7 @@ void Swamola_Draw(int k) {  // 9d9f64
 }
 
 void SpritePrep_Blind_PrepareBattle(int k) {  // 9da081
-  if (follower_indicator != 6 && dung_savegame_state_bits & 0x2000) {
+  if (GameHook_IsGuestHere(kBoss_Blind) || (follower_indicator != 6 && dung_savegame_state_bits & 0x2000)) {
     sprite_delay_aux2[k] = 96;
     sprite_C[k] = 1;
     sprite_D[k] = 2;
@@ -22603,7 +22603,8 @@ void Sprite_88_Mothula(int k) {  // 9ebe7e
   Mothula_Main(k);
   if (Sprite_ReturnIfInactive(k))
     return;
-  Mothula_HandleSpikes(k);
+  if (!GameHook_IsGuestHere(kBoss_Mothula))
+    Mothula_HandleSpikes(k);
 }
 
 void Mothula_Main(int k) {  // 9ebe88

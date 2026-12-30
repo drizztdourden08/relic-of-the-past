@@ -10,6 +10,7 @@ interface RippleStep {
   pushes: Float32Array;
   wakes: Float32Array;
   ways: Float32Array;
+  rain: number;
 }
 
 interface Ripples {
