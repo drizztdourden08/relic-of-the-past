@@ -1,0 +1,30 @@
+/* @layer shared-run @kind constants */
+const SETUP_CALLS: readonly string[] = [
+  'WasmAddEnemyPlace', 'WasmAddSeedPot', 'WasmAddStartItem', 'WasmAddTelepathicHint', 'WasmApplyCurrencySymbolsFile', 'WasmApplyForeignIconsFile',
+  'WasmApplyGearIconsFile', 'WasmApplyLanguageScreens', 'WasmApplyPlayerSpriteFile', 'WasmApplyQuiverIconFile', 'WasmApplyUpgradeIconsFile',
+  'WasmArmPondDemand', 'WasmArmWishPondPlan', 'WasmClearArchery', 'WasmClearCapacityBonus', 'WasmClearCapacityFixedLines', 'WasmClearCapacityPlan',
+  'WasmClearCapacityProfile', 'WasmClearCurrencySymbols', 'WasmClearDropOverrides', 'WasmClearEnemyPlaces', 'WasmClearExtraGlyphs',
+  'WasmClearFluteDigSpot', 'WasmClearForeignIcons', 'WasmClearGearIcons', 'WasmClearGroveRules', 'WasmClearItemOverrides',
+  'WasmClearJapaneseGraphics', 'WasmClearLanguageScreens', 'WasmClearLetterBank', 'WasmClearMazeField', 'WasmClearMinigameLists',
+  'WasmClearMinigamePrices', 'WasmClearMovedEntrances', 'WasmClearNpcGrantOverrides', 'WasmClearPlayerSprite', 'WasmClearPondDemands',
+  'WasmClearPondPlan', 'WasmClearProgressiveTiers', 'WasmClearQuiverIcon', 'WasmClearRetroBow', 'WasmClearRetroShelves', 'WasmClearRoomPatches',
+  'WasmClearScriptedGrantOverrides', 'WasmClearSeedGoal', 'WasmClearSeedPots', 'WasmClearSessionDialogue', 'WasmClearShopSlotOverrides',
+  'WasmClearSpriteReplaceTable', 'WasmClearStandingOverrides', 'WasmClearStartItems', 'WasmClearTelepathicHints', 'WasmClearTraps',
+  'WasmClearUpgradeIcons', 'WasmClearWalletJumpTable', 'WasmClearWishPondPlan', 'WasmMoveEntrance', 'WasmSetArchery', 'WasmSetArcheryGoal',
+  'WasmSetArcheryPay', 'WasmSetArenaBoss', 'WasmSetBatGrantOverride', 'WasmSetBushAmbush', 'WasmSetBushRules', 'WasmSetBushSeed',
+  'WasmSetBushShare', 'WasmSetCapacityBonus', 'WasmSetCapacityFixedLine', 'WasmSetCapacityGrantOverride', 'WasmSetCapacityPlanJump',
+  'WasmSetCapacityProfile', 'WasmSetChestSlotOverride', 'WasmSetDeluxeEntrances', 'WasmSetDialogPacing', 'WasmSetDigSeconds', 'WasmSetDrop',
+  'WasmSetDropChance', 'WasmSetDropOverride', 'WasmSetEnemyHarm', 'WasmSetEnemyHealth', 'WasmSetEnemyKeyHolder', 'WasmSetExtraDungeonEnabled',
+  'WasmSetFeatures', 'WasmSetFeatures1', 'WasmSetFeatures2', 'WasmSetFlight', 'WasmSetFluteDigSpot', 'WasmSetFlyingTiles', 'WasmSetGateWord',
+  'WasmSetGroveBallRules', 'WasmSetGroveGames', 'WasmSetGrovePotRules', 'WasmSetGrovePrizeEvery', 'WasmSetHarmRules', 'WasmSetHostGateWord',
+  'WasmSetJapaneseGraphic', 'WasmSetMazeFinds', 'WasmSetMazeMoves', 'WasmSetMazeRace', 'WasmSetMazeTiles', 'WasmSetMedallionGates',
+  'WasmSetMinigameChests', 'WasmSetMinigameItem', 'WasmSetMinigameList', 'WasmSetMinigamePrices', 'WasmSetMinigamePrizeOverride',
+  'WasmSetNpcGrantOverride', 'WasmSetNpcGrantSpriteOverride', 'WasmSetOneHit', 'WasmSetOpenStart', 'WasmSetOpenWorld', 'WasmSetOriginalQuirks',
+  'WasmSetPalaceGateOpen', 'WasmSetPlayTogether', 'WasmSetPondAwardMessage', 'WasmSetPondClosedMessage', 'WasmSetPondDemandLines',
+  'WasmSetPondPrize', 'WasmSetPondThrow', 'WasmSetProgressiveIndependent', 'WasmSetProgressiveTiers', 'WasmSetRetroBow', 'WasmSetRetroShelf',
+  'WasmSetRoomPatches', 'WasmSetRunClock', 'WasmSetSeedGoal', 'WasmSetSellerPrices', 'WasmSetShopDigitTile', 'WasmSetShopSlotOverride',
+  'WasmSetSpriteReplaceTable', 'WasmSetStandingOverride', 'WasmSetStartAmmo', 'WasmSetStartRupees', 'WasmSetTellers', 'WasmSetThiefTakes',
+  'WasmSetThieves', 'WasmSetTraps', 'WasmSetUniversalKeys', 'WasmSetWalletJumpTable', 'WasmSetWishPondLines', 'WasmStartGroveRules',
+];
+
+export { SETUP_CALLS };

@@ -100,5 +100,6 @@
   "chip.rules-changed": "Zasady zmienione",
   "check.clock-behind": "Rozegrano więcej, niż pozwala zegar, albo cofnięto zegar.",
   "allow.path": "Droga do kontroli",
-  "allow.path.description": "Kliknięcie w trackerze rysuje w grze drogę do kontroli."
+  "allow.path.description": "Kliknięcie w trackerze rysuje w grze drogę do kontroli.",
+  "proof.uncertain": "Nie jest pewne. Gra otrzymała wywołanie, którego sprawdzenie nie zna: {call}."
 }

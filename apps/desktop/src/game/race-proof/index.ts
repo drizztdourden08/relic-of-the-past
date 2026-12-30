@@ -6,3 +6,4 @@ export { markNow } from './marks/mark-now';
 export { noteSeenMarks } from './marks/note-seen-marks';
 export { proofFiles } from './proof-files';
 export { saveProof } from './save-proof';
+export { tellUnsortedCalls } from './tell-unsorted-calls';
