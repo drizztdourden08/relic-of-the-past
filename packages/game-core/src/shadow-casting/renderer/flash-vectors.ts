@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { colorOf } from './color-of';
 import { DEGREES } from './renderer.constants';
-import type { FrameFlash } from './renderer.type';
+import type { FrameFlash } from './frame-light.type';
 
 const flashVectors = (flash: FrameFlash | null): Record<string, readonly number[]> => {
   if (!flash) return { u_flash: [0, 0, 0], u_flashWay: [0, 0, 1] };

@@ -34,7 +34,7 @@ interface RoomState {
   scene: LightScene | null;
   base: GroundBase | null;
   coming: RoomStep | null;
-  hasCone: boolean;
+  isDark: boolean;
   sinceLook: number;
   strength: number;
   lastTime: number;

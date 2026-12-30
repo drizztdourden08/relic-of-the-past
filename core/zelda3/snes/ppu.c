@@ -1219,6 +1219,15 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
+  uint8 *plain = GameHook_LightScenePlainRow(ppu, y);
+  if (plain != NULL) {
+    for (uint32 i = kPpuExtraLeftRight - ppu->extraLeftRight, end = i + 256 + ppu->extraLeftRight * 2; i < end; i++, plain += 4) {
+      const uint32 color = PpuLineColor(ppu, 0, i, others);
+      plain[0] = ppu->brightnessMult[color & 0x1f];
+      plain[1] = ppu->brightnessMult[(color >> 5) & 0x1f];
+      plain[2] = ppu->brightnessMult[(color >> 10) & 0x1f];
+    }
+  }
 
   // Layer probe: for one chosen physical row, record the priority byte that painted each column. A pixel in
   // an extra band can come from any layer, and which one it is decides where the fix belongs; the priority

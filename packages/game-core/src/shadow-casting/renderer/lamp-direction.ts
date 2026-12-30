@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { LONGEST_CAST_SLOPE, SHORTEST_CAST_SLOPE } from './renderer.constants';
-import type { CastLight, PlacedLight, StandingCast } from './renderer.type';
+import type { PlacedLight } from './frame-light.type';
+import type { CastLight, StandingCast } from './renderer.type';
 
 const lampDirection = (cast: StandingCast, light: PlacedLight): CastLight['flat'] => {
   const x = light.x - cast.x, y = light.y - cast.foot;

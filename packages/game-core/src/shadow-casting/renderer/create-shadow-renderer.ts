@@ -27,8 +27,9 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   const renderer: Renderer = {
     gl, quad, dust, passes, doors, quality: 'high',
     slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)),
-    picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST),
+    picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), plain: createTexture(gl),
     layers: { ...NO_LAYERS },
+    picks: Array.from({ length: SLOT_COUNT }, () => ({ lights: new Set<string>(), pairs: new Map<string, number>(), lastTime: 0 })),
   };
   const clear = (): void => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);

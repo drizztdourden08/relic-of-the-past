@@ -7,13 +7,15 @@ import { drawGlow } from './draw-glow';
 import { drawLive } from './draw-live';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, RoomLook, ShownPlace } from './renderer.type';
+import { uploadPlain } from './upload-plain';
 
-const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { burns, cone }: RoomLook): void => {
+const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, plain }: RoomLook): void => {
   const { gl, layers, passes, picture, mask } = renderer;
   const { view, time, strength } = frame;
   const { width, height } = view;
   const part = shown.at(-1);
   if (!part) return;
+  if (plain) uploadPlain(renderer, plain);
   bakeLamps(renderer, part.slot);
   drawLive(renderer, frame, [part]);
   const { slot, scene, place } = part;
@@ -21,11 +23,11 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
   passes.room.run({
     target, isFlipped: true, box: [0, 0, width, height],
-    textures: { u_picture: picture, u_mask: mask, u_marks: slot.textures.marks, u_lamps: slot.layers.lamps.texture, u_live: layers.live.texture },
-    floats: { u_time: time / 1000, u_strength: strength, u_zoom: target.width / width, u_burns: burns ? 1 : 0 },
+    textures: { u_picture: picture, u_plain: renderer.plain, u_mask: mask, u_marks: slot.textures.marks, u_lamps: slot.layers.lamps.texture, u_live: layers.live.texture },
+    floats: { u_time: time / 1000, u_strength: strength, u_zoom: target.width / width, u_isDark: plain ? 1 : 0, u_ambient: ambient },
     vectors: {
       u_view: [place.left, place.top], u_frame: [width, height], u_size: [scene.width, scene.height],
-      u_drawn: frame.drawnBox ?? [0, 0, width, height], u_cone: cone ? [cone.x, cone.y, ...cone.way] : [0, 0, 0, 0],
+      u_drawn: frame.drawnBox ?? [0, 0, width, height],
     },
     lists: { u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
   });
