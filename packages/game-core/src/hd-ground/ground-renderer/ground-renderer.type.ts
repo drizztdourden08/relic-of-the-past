@@ -28,6 +28,16 @@ interface ShownBake {
   bake: GroundBake;
 }
 
+interface PictureSize {
+  width: number;
+  height: number;
+}
+
+interface ShownLayers {
+  bakes: readonly ShownBake[];
+  living: WebGLTexture | null;
+}
+
 interface Living {
   tuft: GlPass;
   high: GlPass;
@@ -59,4 +69,4 @@ interface GroundRenderer {
 
 type FiveBitColor = readonly [red: number, green: number, blue: number];
 
-export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene, Living, ShownBake };
+export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };
