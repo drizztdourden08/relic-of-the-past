@@ -27,7 +27,7 @@ const packPlan = (draft: SceneDraft, { plan: ground }: GroundBase): Float32Array
     plan[at] = level + valueAt(draft.plan, cell);
     plan[at + 1] = level + (top > 0 ? valueAt(draft.hangFrom, cell) : NO_CROWN);
     plan[at + 2] = level + (top > 0 ? top : NO_CROWN);
-    plan[at + 3] = valueAt(draft.planLeaves, cell) / FULL_MARK;
+    plan[at + 3] = valueAt(top > 0 ? draft.hangLeaves : draft.planLeaves, cell) / FULL_MARK;
   }
   return plan;
 };

@@ -56,6 +56,7 @@ interface SceneDraft {
   plan: Float32Array;
   hangFrom: Float32Array;
   hangTo: Float32Array;
+  hangLeaves: Uint8Array;
   leaves: Uint8Array;
   planLeaves: Uint8Array;
   tint: Uint8Array | null;

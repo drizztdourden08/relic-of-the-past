@@ -14,8 +14,8 @@ uniform float u_highest;
 const int RAYS = 9;
 const int STEPS = 64;
 const int SIDES = 10;
-const float LEAF_VEIL = 0.55;
-const float CROWN_BLUR = 3.4;
+const vec2 LEAF_VEIL = vec2(0.85, 0.5);
+const vec2 CROWN_BLUR = vec2(1.6, 6.5);
 ${STANDS_AT}
 struct Found { float open; float reach; float leaves; };
 
@@ -42,9 +42,10 @@ Found toward(vec3 from, vec2 toSun, float start, float wide) {
     reach += max(0.9, reach * 0.042);
   }
   float shut = smoothstep(u_sun.z - wide, u_sun.z + wide, ground.x);
-  float veiled = crown.x * mix(1.0, LEAF_VEIL, crown.z);
+  float high = smoothstep(10.0, 24.0, crown.y * u_sun.z);
+  float veiled = crown.x * mix(1.0, mix(LEAF_VEIL.x, LEAF_VEIL.y, high), crown.z);
   bool isCrown = veiled > shut;
-  return Found((1.0 - shut) * (1.0 - veiled), isCrown ? crown.y * CROWN_BLUR : ground.y, isCrown ? crown.z : ground.z);
+  return Found((1.0 - shut) * (1.0 - veiled), isCrown ? crown.y * mix(CROWN_BLUR.x, CROWN_BLUR.y, high * crown.z) : ground.y, isCrown ? crown.z : ground.z);
 }
 
 float corner(vec3 from, vec3 normal) {

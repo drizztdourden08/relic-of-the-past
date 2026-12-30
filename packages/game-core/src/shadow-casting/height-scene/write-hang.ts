@@ -10,7 +10,7 @@ const writeHang = (draft: SceneDraft, place: PartPlace, at: { x: number; y: numb
   if (to <= (draft.hangTo[cell] ?? 0)) return;
   draft.hangFrom[cell] = from;
   draft.hangTo[cell] = to;
-  draft.planLeaves[cell] = place.part.material === 'leaves' ? FULL_MARK : 0;
+  draft.hangLeaves[cell] = place.part.material === 'leaves' ? FULL_MARK : 0;
   writeTint(draft, place, cell);
 };
 
