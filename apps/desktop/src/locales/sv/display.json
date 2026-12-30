@@ -57,5 +57,8 @@
   "ratio.calculated": "Beräknat: {w}:{h}",
   "ratio.calculatedCapped": "Beräknat: {w}:{h} (begränsat av appen)",
   "ratio.width": "Bildförhållandets bredd",
-  "ratio.height": "Bildförhållandets höjd"
+  "ratio.height": "Bildförhållandets höjd",
+  "ratio.error.whole": "Använd heltal från 1 och uppåt",
+  "ratio.error.tall": "För högt (högst {max, number}:1 på höjden)",
+  "ratio.error.wide": "För brett (högst {max, number}:1)"
 }
