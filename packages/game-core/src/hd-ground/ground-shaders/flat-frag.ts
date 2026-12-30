@@ -33,7 +33,7 @@ void main() {
   ivec2 at = ivec2(v_at), world = at + ivec2(u_home);
   int kind = landAt(world);
   vec4 field = fieldAt(world);
-  o_color = vec4(0.0);
+  o_color = vec4(0.0, 0.0, 0.0, kind == DETAIL ? 0.5 : 1.0);
   if (field.a > 0.0 || isBare(kind) || kind == SHADE) return;
   bool isDrift = isSandy(world);
   int tone = field.r > 0.02 && field.r < 0.98 && !isDrift ? seamTone(world) : -1;
@@ -46,7 +46,8 @@ void main() {
   }
   if (!isDrift && isRimAt(world, field.r)) { put(isRimAt(world, field.r - 0.06) ? G3 : G2); return; }
   if (kind != BROW) tone = crumbTone(world);
-  put(tone < 0 ? meadowTone(world) : tone);
+  if (tone >= 0) { putRaised(tone); return; }
+  put(meadowTone(world));
 }
 `;
 

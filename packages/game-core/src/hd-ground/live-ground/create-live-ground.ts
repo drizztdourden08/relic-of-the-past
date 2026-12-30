@@ -4,6 +4,8 @@ import type { NextLand } from '../../next-land';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
 import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
+import { shadeAt } from '../ground-shade';
+import { createGroundLife } from './create-ground-life';
 import { createGroundStore } from './create-ground-store';
 import { ENTRY_BYTES, LOOK_EVERY_PICTURES } from './live-ground.constants';
 import type { GroundLook, LiveGround } from './live-ground.type';
@@ -13,7 +15,7 @@ const canShow = ({ core, colors }: GroundLook): boolean =>
   !core.room && core.isFresh && core.area !== NO_AREA && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const createLiveGround = (): LiveGround => {
-  const store = createGroundStore(), now: { ahead: readonly NextLand[]; sinceLook: number; sinceAhead: number } = { ahead: [], sinceLook: 0, sinceAhead: 0 };
+  const lifeAt = createGroundLife(), store = createGroundStore(), now: { ahead: readonly NextLand[]; sinceLook: number; sinceAhead: number } = { ahead: [], sinceLook: 0, sinceAhead: 0 };
 
   const look = (core: CoreLightFrame): void => {
     const here = store.find(core.area);
@@ -38,7 +40,7 @@ const createLiveGround = (): LiveGround => {
     rest: store.clear,
     follow: (wanted) => {
       if (!canShow(wanted)) return null;
-      const { core, colors, parts, left, top } = wanted, ahead = now.ahead.map(({ area }) => area);
+      const { core, colors, parts, project, hour, isStill, left, top, time } = wanted, ahead = now.ahead.map(({ area }) => area);
       store.take(parts);
       store.keep([core.area, ...ahead]);
       if (store.isBuilding()) store.goOn();
@@ -47,7 +49,7 @@ const createLiveGround = (): LiveGround => {
       const places = store.places();
       return {
         shown: places.filter(({ key }) => key === core.area || core.submodule !== 0),
-        ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top,
+        ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top, time, isStill, ...lifeAt(wanted), shade: shadeAt(project, core.area, hour),
       };
     },
   };

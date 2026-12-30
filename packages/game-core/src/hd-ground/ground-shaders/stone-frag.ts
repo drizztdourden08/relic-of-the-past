@@ -69,8 +69,8 @@ void main() {
   int tone = close.r > 0.01 || close.g > 0.0 || !isStone ? strandTone(world, role >= SMALL && isStone ? 0.1 : isWood(at) ? 1.7 : 1.0) : -1;
   if (tone < 0 && !isStone) discard;
   if (tone < 0) tone = grownTone(world, role, close, isCalm);
-  if (tone >= 0) put(tone);
-  else mark(int(own.g), stoneLevel(world, role, stone, isCalm));
+  if (tone >= 0) putRaised(tone);
+  else markPair(int(own.g), stoneLevel(world, role, stone, isCalm));
 }
 `;
 

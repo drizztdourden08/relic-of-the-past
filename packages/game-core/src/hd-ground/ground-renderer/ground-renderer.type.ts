@@ -1,8 +1,13 @@
 /* @layer bridge-wasm @kind types */
 import type { CoreColors } from '../../hd-water/live-water/live-water.type';
-import type { GlPass } from '../../shadow-casting/gl-passes';
+import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { FrameMask } from '../../shadow-casting/renderer';
-import type { BakeKeeper, GroundPlace } from '../ground-bake';
+import type { BakeKeeper, GroundBake, GroundPlace } from '../ground-bake';
+import type { Mover } from '../ground-movers';
+import type { SurfaceMap } from '../ground-surfaces';
+import type { GroundShade } from '../ground-shade';
+import type { WindState } from '../../wind-now';
+import type { Press } from '../ground-sway';
 
 interface GroundScene {
   shown: readonly GroundPlace[];
@@ -11,6 +16,25 @@ interface GroundScene {
   colors: CoreColors;
   left: number;
   top: number;
+  time: number;
+  movers: readonly Mover[];
+  footRows: readonly number[];
+  wind: WindState;
+  isStill: boolean;
+  shade: GroundShade;
+}
+
+interface ShownBake {
+  home: GroundPlace['home'];
+  surface: SurfaceMap;
+  bake: GroundBake;
+}
+
+interface Living {
+  tuft: GlPass;
+  high: GlPass;
+  press: Press;
+  layer: Layer | null;
 }
 
 interface GroundTextures {
@@ -26,6 +50,7 @@ interface GroundGl {
   quad: WebGLBuffer;
   show: GlPass;
   keeper: BakeKeeper;
+  living: Living | null;
   textures: GroundTextures;
 }
 
@@ -36,4 +61,4 @@ interface GroundRenderer {
 
 type FiveBitColor = readonly [red: number, green: number, blue: number];
 
-export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene };
+export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene, Living, ShownBake };

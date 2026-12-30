@@ -37,7 +37,7 @@ void main() {
   int tone = reedTone(world);
   if (tone < 0) tone = pebbleTone(world);
   if (tone < 0) discard;
-  put(tone);
+  putRaised(tone);
 }
 `;
 

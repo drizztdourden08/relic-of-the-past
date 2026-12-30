@@ -16,7 +16,7 @@ uniform sampler2D u_close;
 vec4 closeAt(ivec2 at) { return texelFetch(u_close, inside(at), 0); }
 int roleAt(ivec2 at) { return int(surfaceAt(at).r); }
 bool isPaved(ivec2 world) { return kindAt(toArea(world)) == PAVED; }
-void mark(int pair, int level) { o_color = vec4(float(1 + (pair % 31) * 8 + level) / 255.0, float(1 + pair / 31) / 255.0, 0.0, 1.0); }
+void markPair(int pair, int level) { o_color = vec4(float(1 + (pair % 31) * 8 + level) / 255.0, float(1 + pair / 31) / 255.0, 0.0, 1.0); }
 `;
 
 export { SURFACE_HEAD };

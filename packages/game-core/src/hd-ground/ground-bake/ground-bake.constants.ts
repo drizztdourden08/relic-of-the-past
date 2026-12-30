@@ -15,6 +15,11 @@ const BAKE_RULES: readonly BakeRule[] = [
   { pass: 'high', to: 'baked', reads: GROWTH_READS, part: 'hasGrass' },
   { pass: 'foot', to: 'baked', reads: GROWTH_READS, part: 'hasGrass' },
   { pass: 'shore', to: 'baked', reads: SURFACE_READS, part: 'hasGrass' },
+  { pass: 'flat', to: 'under', reads: GROWTH_READS, part: 'hasGrass' },
+  { pass: 'sand', to: 'under', reads: SURFACE_READS, part: 'hasStone' },
+  { pass: 'stone', to: 'under', reads: SURFACE_READS, part: 'hasStone' },
+  { pass: 'foot', to: 'under', reads: GROWTH_READS, part: 'hasGrass', isAside: true },
+  { pass: 'shore', to: 'under', reads: SURFACE_READS, part: 'hasGrass' },
 ];
 const BAND_ROWS = 256;
 const BANDS_PER_PICTURE = 2;

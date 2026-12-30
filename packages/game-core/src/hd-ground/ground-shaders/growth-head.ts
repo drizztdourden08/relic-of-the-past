@@ -16,6 +16,7 @@ const int T1 = 9;
 const int T2 = 10;
 const int T3 = 11;
 const int TH = 12;
+const int T4 = 13;
 const int DL = 14;
 const int D0 = 15;
 const int D1 = 16;
@@ -25,6 +26,8 @@ uniform sampler2D u_field;
 uniform sampler2D u_land;
 uniform usampler2D u_surface;
 uniform float u_hasSand;
+uniform float u_isAside;
+uniform vec2 u_shift;
 const int DRY = 1;
 
 ivec2 toArea(ivec2 world) { return world - ivec2(u_home); }
@@ -34,7 +37,15 @@ float slowAt(ivec2 world) { return texelFetch(u_land, inside(toArea(world)), 0).
 uvec4 surfaceAt(ivec2 at) { return texelFetch(u_surface, inside(at), 0); }
 int meadowAt(ivec2 at) { return int(surfaceAt(at).a); }
 bool isSandy(ivec2 world) { return u_hasSand > 0.5 && meadowAt(toArea(world)) == DRY; }
-void put(int tone) { o_color = vec4(float(tone + 1 + 32 * meadowAt(ivec2(v_at))) / 255.0, 0.0, 0.0, 1.0); }
+float byteFor(int tone) { return float(tone + 1 + 32 * meadowAt(ivec2(v_at) + ivec2(u_shift))) / 255.0; }
+
+void mark(int tone, float flatness) {
+  float own = byteFor(tone);
+  o_color = u_isAside > 0.5 ? vec4(0.0, 0.0, own, flatness) : vec4(own, 0.0, 0.0, flatness);
+}
+
+void put(int tone) { mark(tone, 1.0); }
+void putRaised(int tone) { mark(tone, 0.5); }
 int toneOf(float slow) { return slow > 0.585 ? LITE : slow < 0.4 ? G1 : G0; }
 bool isRimAt(ivec2 world, float soil) { return soil > 0.03 + drift(world, 6.0, 95) * 0.2; }
 
