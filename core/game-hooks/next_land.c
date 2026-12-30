@@ -14,6 +14,7 @@
 enum {
   kAreasAcross = 8,
   kWorldBit = 0x40,
+  kStageAfterRain = 2,
   kSpecialAreas = 0x80,
   kVramWords = 0x8000,
   kCgramWords = 256,
@@ -25,8 +26,15 @@ enum {
 };
 
 // Addresses of the next area's tiles, its tiles without painted shadows, tile memory and colors, and its size.
-enum { kNext_Tiles, kNext_WithoutShadows, kNext_Vram, kNext_Cgram, kNext_IsBig, kNext_Words };
-enum { kList_Count, kList_Areas, kList_Words = kList_Areas + kSides };
+enum { kNext_Tiles,
+       kNext_WithoutShadows,
+       kNext_Vram,
+       kNext_Cgram,
+       kNext_IsBig,
+       kNext_Words };
+enum { kList_Count,
+       kList_Areas,
+       kList_Words = kList_Areas + kSides };
 
 static int32 s_list[kList_Words];
 static uint8 s_ram[sizeof(g_ram)];
@@ -77,8 +85,10 @@ int WasmNextLands(void) {
   const int screen = (link_y_coord >> 9 & 7) * kAreasAcross + (link_x_coord >> 9 & 7);
   const int x = link_x_coord & 0x1ff, y = link_y_coord & 0x1ff;
   Side sides[kSides] = {
-    {y, AreaBeside(screen, 0, -1)}, {0x1ff - y, AreaBeside(screen, 0, 1)},
-    {x, AreaBeside(screen, -1, 0)}, {0x1ff - x, AreaBeside(screen, 1, 0)},
+    {y, AreaBeside(screen, 0, -1)},
+    {0x1ff - y, AreaBeside(screen, 0, 1)},
+    {x, AreaBeside(screen, -1, 0)},
+    {0x1ff - x, AreaBeside(screen, 1, 0)},
   };
   const uint8 toward[kSides] = {8, 4, 2, 1};
   for (int i = 0; i < kSides; i++)
@@ -102,6 +112,7 @@ static void DrawArea(int area) {
   Overworld_CopyPalettesToCache();
   Module09_LoadAuxGFX();
   SomeTileMapChange();
+  if (sram_progress_indicator >= kStageAfterRain) Overworld_SetFixedColAndScroll();
 }
 
 static void KeepColors(const Ppu *ppu) {
