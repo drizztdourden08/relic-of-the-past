@@ -58,7 +58,7 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
 }
 
 vec3 glitter(float share) {
-  return share > 0.5 ? vec3(1.0, 0.62, 0.26) * (share * 2.0 - 1.0) * 1.3 : u_sunColor * share * 3.2;
+  return share > 0.5 ? vec3(1.0, 0.62, 0.26) * (share * 2.0 - 1.0) * 0.9 : u_sunColor * share * 1.5;
 }
 
 vec3 graded(vec3 color, vec2 frame) {
@@ -86,7 +86,7 @@ void main() {
   if (any(lessThan(frame, u_from.xy)) || any(greaterThan(frame, u_from.xy + u_from.zw))) { o_color = vec4(0.0); return; }
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec3 art = artAt(frame);
-  vec4 paint = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u) ? texture(u_paint, frame / u_frame) : vec4(0.0);
+  vec4 paint = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u || mask.r == 6u) ? texture(u_paint, frame / u_frame) : vec4(0.0);
   art = mix(art, paint.rgb, paint.a);
   vec2 area = frame + u_view;
   bool isHud = mask.r == 4u;
@@ -97,7 +97,7 @@ void main() {
     color = art * art * u_shadeColor;
   } else {
     Spot spot;
-    if (mask.r == 6u && mask.g > 0u) spot = castSpot(area, frame, int(mask.g));
+    if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), frame);
     if (paint.a > 0.0) {
       vec4 relief = texture(u_relief, frame / u_frame);

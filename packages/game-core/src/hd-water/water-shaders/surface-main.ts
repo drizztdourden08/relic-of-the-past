@@ -13,8 +13,8 @@ float sparkle(vec2 at, float share) {
 }
 
 float glitterAt(vec2 at, vec2 frame) {
-  float away = abs(frame.x + 5.0 * sin(at.y / 9.0 + u_time * 0.7) - u_moon.x) / (9.0 + frame.y * 0.09);
-  float moon = u_moon.y * sparkle(at, 0.72 * max(0.0, 1.0 - away));
+  float away = abs(frame.x + 5.0 * sin(at.y / 9.0 + u_time * 0.7) - u_moon.x) / (6.0 + frame.y * 0.06);
+  float moon = u_moon.y * sparkle(at, 0.5 * max(0.0, 1.0 - away)) * smoothstep(8.0, 60.0, frame.y);
   for (int number = 0; number < 8; number += 1) {
     vec4 light = u_lights[number];
     if (light.z <= 0.0) break;
@@ -28,7 +28,7 @@ float glitterAt(vec2 at, vec2 frame) {
 
 vec4 reliefAt(vec2 area) {
   Swell wave = swellOf(area + u_home - u_flow * u_time, texture(u_open, area / u_size).r);
-  return vec4(clamp(0.5 - wave.slope * 1.6, 0.0, 1.0), 0.55, glitterAt(area + u_home, v_at));
+  return vec4(clamp(0.5 - wave.slope * 0.45, 0.0, 1.0), 0.05, glitterAt(area + u_home, v_at));
 }
 
 vec3 groundUnder(vec2 area) {
@@ -71,7 +71,7 @@ void main() {
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);
   float fall = smoothstep(0.35, 0.65, field.a);
-  if (IS_RELIEF) { o_color = mix(reliefAt(area), vec4(0.5, 0.5, 0.15, 0.0), fall); return; }
+  if (IS_RELIEF) { o_color = mix(reliefAt(area), vec4(0.5, 0.5, 0.05, 0.0), fall); return; }
   vec3 color = fall < 0.5 ? edged(funnels(mirrored(openWater(area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area);
   color = spray(color, area, fall);
   if (sunk >= 0.0 && stamp < 16u) color = throughWater(color, v_at, mask.g, sunk);
