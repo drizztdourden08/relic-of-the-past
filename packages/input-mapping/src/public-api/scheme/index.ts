@@ -12,6 +12,7 @@ export { schemeRuntime } from '../../runtime/scheme-runtime/scheme-runtime-state
 export type { MenuReader, MenuReading, SchemeRuntime } from '../../runtime/scheme-runtime/scheme-runtime.type';
 export { hasOneItem } from '../../runtime/scheme-runtime/has-one-item';
 export { setOneItem } from '../../runtime/scheme-runtime/set-one-item';
+export { withOneItem } from '../../scheme/default-assignments';
 export { setControlScheme } from '../../runtime/scheme-runtime/set-control-scheme';
 export { setMenuSinkCapturing } from '../../runtime/scheme-runtime/set-menu-sink-capturing';
 export { setMenuSinkOpen } from '../../runtime/scheme-runtime/set-menu-sink-open';

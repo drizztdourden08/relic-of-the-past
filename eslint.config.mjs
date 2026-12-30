@@ -151,7 +151,7 @@ const rotpExtension = {
         'packages/game-core/src/webgl/gl-helpers/{create-shader,create-program}.ts',
         'packages/game-core/src/edge-glow/renderer.ts',
         'packages/input-mapping/src/runtime/haptic-bridge/start-debug-log.ts',
-        'packages/input-mapping/src/runtime/scheme-runtime/publish-bindings.ts',
+        'packages/input-mapping/src/runtime/scheme-runtime/rebuild-scheme-bindings.ts',
       ],
     },
     configs: [ONE_SOURCE_FACADE, SOUND_PAGE, SOUND_WORKLETS],
