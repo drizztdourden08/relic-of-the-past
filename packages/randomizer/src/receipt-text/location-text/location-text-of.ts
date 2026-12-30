@@ -36,7 +36,9 @@ const shopText = (key: LocationKey, voice: NamedVoice): string | undefined => {
 };
 
 const locationTextOf = (key: LocationKey, voice: ReceiptVoice = ENGLISH_VOICE): string => {
-  const { nameOf, texts: { names } } = voice;
+  const { nameOf, ownPlace, texts: { names } } = voice;
+  const own = ownPlace?.(key);
+  if (own !== undefined) return own;
   if (nameOf === undefined || names === undefined) {
     return voice.renamed?.(key) ?? shownEnglishText(key, voice) ?? englishName(locationDisplayName(key));
   }
