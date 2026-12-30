@@ -4,6 +4,7 @@
 #include "light_scene.h"
 #include "light_scene_mask.h"
 #include "light_scene_plain.h"
+#include "light_unpaint.h"
 #include <stdlib.h>
 
 uint8 *g_light_owner_line;
@@ -45,6 +46,7 @@ void GameHook_LightSceneBegin(Ppu *ppu, int rows) {
   g_light_owner_line = s_owner_line;
   LightPlain_Begin(s_mask.width, s_mask.height);
   LightCast_Begin(ppu);
+  if (g_light_scene_flags & kLightScene_HideOvals) LightUnpaint_Begin(ppu);
 }
 
 void GameHook_LightSceneEnd(Ppu *ppu) {
@@ -52,6 +54,7 @@ void GameHook_LightSceneEnd(Ppu *ppu) {
   s_recording = false;
   g_light_owner_line = NULL;
   LightPlain_End(ppu);
+  LightUnpaint_End(ppu);
   LightCast_End(ppu);
 }
 

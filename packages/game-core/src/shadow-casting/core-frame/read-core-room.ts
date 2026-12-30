@@ -16,7 +16,7 @@ const readCoreRoom = (heap: Uint8Array, at: HeaderReader): CoreRoom | null => {
       words: words(at('roomTiles'), SCREEN_TILES * SCREEN_TILES * ROOM_FLOORS),
       vram: words(at('vram'), VRAM_WORDS), cgram: words(at('cgram'), CGRAM_WORDS),
       attributes: heap.subarray(at('roomAttributes'), at('roomAttributes') + ATTRIBUTE_BYTES),
-      tileBase: at('groundTiles'),
+      tileBase: at('groundTiles'), withoutShadows: null,
     }),
   };
 };

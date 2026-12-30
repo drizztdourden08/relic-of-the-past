@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr, callWhenRunning } from '../../bridge/wasm-call';
-import { AREA_STRIDE, ATTRIBUTE_BYTES, CGRAM_WORDS, HEADER, HEADER_WORDS, MIST_OVERLAYS, RAIN_OVERLAY, SCREEN_TILES, VRAM_WORDS } from './core-frame.constants';
+import { AREA_STRIDE, ATTRIBUTE_BYTES, CGRAM_WORDS, GROUND_TILE_WORDS, HEADER, HEADER_WORDS, MIST_OVERLAYS, RAIN_OVERLAY, SCREEN_TILES, VRAM_WORDS } from './core-frame.constants';
 import type { CoreLightFrame } from './core-frame.type';
 import type { AreaTiles } from '../area-tiles';
 import { readCasts } from './read-casts';
@@ -9,6 +9,7 @@ import { readCoreRoom } from './read-core-room';
 const readTiles = (header: Int32Array): AreaTiles | null => callWhenRunning<AreaTiles | null>(null, (mod) => {
   const pointer = mod.ccall('WasmLightSceneTiles', 'number', [], []);
   if (!pointer) return null;
+  const withoutShadows = mod.ccall('WasmLightTilesWithoutShadows', 'number', [], []);
   const heap = mod.HEAPU8;
   const words = (at: number, count: number): Uint16Array => new Uint16Array(heap.buffer, heap.byteOffset + at, count);
   const side = header[HEADER.isBig] ? SCREEN_TILES * 2 : SCREEN_TILES;
@@ -20,6 +21,7 @@ const readTiles = (header: Int32Array): AreaTiles | null => callWhenRunning<Area
     cgram: words(header[HEADER.cgram] ?? 0, CGRAM_WORDS),
     attributes: heap.subarray(attributes, attributes + ATTRIBUTE_BYTES),
     tileBase: header[HEADER.groundTiles] ?? 0,
+    withoutShadows: withoutShadows ? words(withoutShadows, GROUND_TILE_WORDS) : null,
   };
 });
 
