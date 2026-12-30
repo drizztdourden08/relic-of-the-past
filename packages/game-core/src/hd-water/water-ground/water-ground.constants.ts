@@ -35,7 +35,7 @@ const WALL_ROWS = 3;
 const THING_CELLS = 16;
 const MARKED = 255;
 const CURRENT_TILE = 0x1b0;
-const CURRENT_SPEED = 18;
+const CURRENT_SPEED = 30;
 const WATER_PLANES: readonly WaterPlane[] = ['ground', 'veil'];
 
 export {

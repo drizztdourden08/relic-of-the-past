@@ -3,6 +3,7 @@ const SURFACE_FALL_SHAPE = `
 const float LIP_SPEED = 24.0;
 const float PULL = 170.0;
 const float LONG_WAY = 56.0;
+const float SKIRT = 4.0;
 struct Sheet { float top; float foot; float side; float across; float down; float rhythm; vec3 rock; };
 
 uint entryBeside(vec2 area, float across) {
@@ -31,13 +32,13 @@ vec3 rockAt(vec2 area, float left, float right) {
   if (u_room > 0.5 && !isPlainWall(area, isLeft ? -left : right, isLeft ? -1.0 : 1.0)) isLeft = !isLeft;
   uint entry = entryBeside(area, isLeft ? -left - 1.0 - mod(left, 16.0) : right + 1.0 + mod(right, 16.0));
   bool isWet = entry == 0u || (texelFetch(u_kinds, ivec2(int(entry), 0), 0).r & 7u) > 0u;
-  return isWet ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01) * mix(vec3(0.90, 0.93, 0.97), vec3(1.0), u_room);
+  return isWet ? tone(1) * 0.55 : colorOf(entry) / max(u_bright, 0.01);
 }
 
 Sheet sheetAt(vec2 area) {
   vec4 run = texelFetch(u_falls, ivec2(area), 0) * 255.0;
   vec2 part = fract(area);
-  float top = run.r - 1.0 + part.y, left = run.b - 1.0 + part.x, right = run.a - part.x;
+  float top = run.r - 1.0 + part.y, left = run.b - SKIRT - 1.0 + part.x, right = run.a - SKIRT - part.x;
   float middle = floor((area.x + u_home.x + (right - left) * 0.5) / 8.0 + 0.5);
   return Sheet(top, run.g - part.y, min(left, right), (left - right) * 0.5, smoothstep(0.0, LONG_WAY, top), hash(vec2(middle, 3.0)), rockAt(area, left, right));
 }
