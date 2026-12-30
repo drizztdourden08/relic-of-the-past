@@ -9,7 +9,7 @@ import type { WeatherFrame, WeatherGl } from './weather-renderer.type';
 
 const drawGrove = (drawing: WeatherGl, passes: GrovePasses, frame: WeatherFrame): void => {
   const { gl, picture, mask } = drawing, { state, share, mask: size, ...place } = frame;
-  const beside = pictureBelow(drawing, frame), { air, look } = groveInputs(state);
+  const beside = pictureBelow(drawing, frame), { air, look } = groveInputs(state, state.open);
   const { box, floats, vectors } = rainVectors(state, { ...place, size });
   const lit = drawing.lit = fitLayer(gl, drawing.lit, Math.round(size.width * LIT_SHARE), Math.round(size.height * LIT_SHARE));
   const screen = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };

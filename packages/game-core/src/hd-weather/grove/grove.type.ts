@@ -12,6 +12,7 @@ interface GroveNow {
   relic: number;
   gleam: number;
   night: number;
+  colors: number;
 }
 
 interface GroveStep {

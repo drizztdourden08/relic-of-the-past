@@ -34,7 +34,7 @@ const SHAFT_LISTS = {
   u_shafts: Float32Array.from(SHAFTS.flatMap(([x, y, halfWidth, strength]) => [x, y, halfWidth, strength])),
   u_ways: Float32Array.from(SHAFTS.flatMap(([, , , , phase, pace, pull]) => [phase, pace, pull, 0])),
 };
-const NO_GROVE: GroveNow = { grove: 0, gather: 0, relic: 0, gleam: 0, night: 0 };
+const NO_GROVE: GroveNow = { grove: 0, gather: 0, relic: 0, gleam: 0, night: 0, colors: 0 };
 
 export {
   FIRST_SCENE_STEP, GATHER_PER_MS, GENTLE_GATHER, GROVE_AREA, NO_GROVE, RELIC_PER_MS, SHAFT_LISTS, SLANT, SPREAD_PER_MS, SWORD_PLACE, WOODS_AREA,

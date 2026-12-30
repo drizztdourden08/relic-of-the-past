@@ -16,6 +16,7 @@ interface CoreWeather {
   link: readonly [x: number, y: number];
   hasLamp: boolean;
   pedestal: Pedestal;
+  colors: number;
 }
 
 export type { CoreWeather, Pedestal, WeatherKind };

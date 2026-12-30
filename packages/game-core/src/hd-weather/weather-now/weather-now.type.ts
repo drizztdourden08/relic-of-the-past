@@ -15,6 +15,7 @@ interface WeatherState {
   relic: number;
   gleam: number;
   night: number;
+  colors: number;
   open: number;
   isDarkWorld: boolean;
   link: readonly [x: number, y: number];
