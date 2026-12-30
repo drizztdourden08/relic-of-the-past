@@ -2,7 +2,7 @@
 import type { HudLayout, HudPart, HudWords } from '@rotp/hud';
 import type { Translate } from '../translate.type';
 
-type LayoutPlace = 'screen' | 'notices' | 'streamer' | 'menu' | 'quick';
+type LayoutPlace = 'screen' | 'notices' | 'streamer' | 'menu' | 'quick' | 'files';
 
 interface LayoutRef { id: string; name: string }
 
