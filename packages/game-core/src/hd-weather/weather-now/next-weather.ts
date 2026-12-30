@@ -7,13 +7,7 @@ import { blowOn } from '../wind';
 import { cloudShare } from './cloud-share';
 import { layerShare } from './layer-share';
 import { DARK_WORLD_BIT, LONGEST_STEP_MS, NO_AREA } from './weather-now.constants';
-import type { WeatherState } from './weather-now.type';
-
-interface NextFrame {
-  time: number;
-  isGentle: boolean;
-  hour: number | null;
-}
+import type { NextFrame, WeatherState } from './weather-now.type';
 
 const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, hour }: NextFrame): WeatherState => {
   const { area, brightness, clock, hasLamp, hidden, link } = core;

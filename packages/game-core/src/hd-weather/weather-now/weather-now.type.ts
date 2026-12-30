@@ -25,6 +25,12 @@ interface WeatherState {
   flash: Flash;
 }
 
+interface NextFrame {
+  time: number;
+  isGentle: boolean;
+  hour: number | null;
+}
+
 interface WeatherNow {
   at: (time: number) => WeatherState;
   latest: () => WeatherState;
@@ -37,4 +43,4 @@ interface WeatherNow {
   reset: () => void;
 }
 
-export type { WeatherNow, WeatherState };
+export type { NextFrame, WeatherNow, WeatherState };

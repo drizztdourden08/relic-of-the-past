@@ -11,7 +11,10 @@ import type { WeatherFrame, WeatherGl } from './weather-renderer.type';
 
 const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
   const grove = grovePassesFor(drawing, frame.state.area);
-  if (frame.state.grove > 0 && grove) return drawGrove(drawing, grove, frame);
+  if (frame.state.grove > 0 && grove) {
+    drawGrove(drawing, grove, frame);
+    return;
+  }
   const { gl, passes, mask, blank, own } = drawing, { state, world, drawnBox, goesOn, share, feet } = frame;
   const picture = pictureBelow(drawing, frame);
   const { box, floats, vectors } = stormInputs(frame);
