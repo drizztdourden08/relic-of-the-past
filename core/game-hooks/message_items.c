@@ -17,11 +17,8 @@ enum {
   kPalace_None = 0xff,
 };
 
-// The same switch as the other places where the game stops for good (dead_end_guard.c). Off, the item runs as
-// on the cartridge.
 static bool MessageIsOpen(void) {
-  bool guarded = (enhanced_features2 & kFeatures2_SkipDungeonUpdateAfterModuleExit) != 0;
-  return guarded && main_module_index == kModule_Message;
+  return main_module_index == kModule_Message;
 }
 
 bool GameHook_PotionWaitsForMessage(uint8 content) {
