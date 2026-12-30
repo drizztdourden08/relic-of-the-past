@@ -6,14 +6,15 @@ import type { CoreLightFrame } from '../core-frame';
 import { fadeLight } from './fade-light';
 import { isCut } from './is-cut';
 import { isLit } from './is-lit';
-import type { LiveFrame, Outside } from './live-scene.type';
+import type { LiveFrame, LivePlaces, Outside } from './live-scene.type';
 
 const clearnessOf = (project: ShadowCastingProject, core: CoreLightFrame): number => (core.isMisty && !isLayerHidden() ? project.mistStrength : 1);
 
+const isLeft = (places: LivePlaces, { isBlack, area }: CoreLightFrame): boolean => isBlack && places.list().length > 0 && places.area() !== area;
+
 const followOutside = ({ renderer, arrival, places, state }: Outside, frame: LiveFrame): boolean => {
   const { project, core, time } = frame, isWanted = weatherNow.at(time).grove === 0 && isLit(project, core);
-  const isLeft = core.isBlack && places.list().length > 0 && places.area() !== core.area;
-  if (isLeft || isCut(places.area(), core)) {
+  if (isLeft(places, core) || isCut(places.area(), core)) {
     arrival.start();
     state.strength = 0;
     places.clear();
