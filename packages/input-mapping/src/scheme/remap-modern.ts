@@ -18,6 +18,7 @@ const remapModern = (pressed: FunctionMask, scheme: ModernScheme, ownsItem: Owns
     if (!assignment) continue;
     if (assignment.kind === 'sword') mask |= BIT.B;
     if (assignment.kind === 'action') mask |= BIT.A;
+    if (assignment.kind === 'map') mask |= BIT.X;
     if (assignment.kind === 'item') {
       if (!ownsItem(assignment.hudItem)) continue;
       mask |= BIT.Y;

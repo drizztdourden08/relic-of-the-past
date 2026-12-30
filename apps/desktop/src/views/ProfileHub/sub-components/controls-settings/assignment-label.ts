@@ -7,6 +7,8 @@ const assignmentLabel = (assignment: SlotAssignment | undefined, t: I18n['t']): 
   switch (assignment.kind) {
     case 'sword': return t('profiles:controls.assignment.sword');
     case 'action': return t('profiles:controls.assignment.action');
+    case 'cancel': return t('profiles:controls.assignment.cancel');
+    case 'map': return t('profiles:controls.assignment.map');
     case 'item': return t('profiles:controls.assignment.item');
     case 'none': return t('profiles:controls.assignment.none');
   }

@@ -1,6 +1,8 @@
 {
   "controls.absent.note": "Guardado para slots que este perfil não tem mais. Eles voltam se você adicionar os slots de novo.",
   "controls.assignment.action": "Ação",
+  "controls.assignment.cancel": "Voltar",
+  "controls.assignment.map": "Mapa",
   "controls.assignment.item": "Item",
   "controls.assignment.none": "Sem atribuição",
   "controls.assignment.sword": "Espada",

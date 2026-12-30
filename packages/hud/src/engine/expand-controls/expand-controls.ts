@@ -22,6 +22,18 @@ const sideBySide = ({ id, suffix, metrics: { gap } }: ControlsPass, children: Hu
   }]
 );
 
+const oneAboveTheOther = (
+  { id, suffix, metrics: { gap } }: ControlsPass, children: HudContainer[], scope: Scope,
+): HudContainer[] => {
+  if (children.length < 2) return children;
+  const sides = children.map(({ size }) => ({ w: pxOf(size?.w, { scope }) ?? 0, h: pxOf(size?.h, { scope }) ?? 0 }));
+  const h = sides.reduce((sum, side) => sum + side.h + gap, -gap);
+  return [{
+    kind: 'container', id: `${id}.crosses${suffix}`, direction: 'column', align: 'center', gap: { x: 0, y: gap }, children,
+    size: { w: { px: Math.max(...sides.map(({ w }) => w)) }, h: { px: h } },
+  }];
+};
+
 const widthOf = (groups: readonly HudContainer[], gap: number, scope: Scope): number => (
   groups.reduce((sum, { size }) => sum + gap + (pxOf(size?.w, { scope }) ?? 0), -gap)
 );
@@ -43,7 +55,7 @@ const expandControls = (
   const isPad = spec.arrange === 'pad';
   const { gap, rowGap, room } = pass.metrics;
   const across = widthOf(isPad ? [...dpad, ...face] : face, gap, scope);
-  const main = isPad ? sideBySide(pass, [...dpad, ...face]) : [...face, ...dpad];
+  const main = isPad ? sideBySide(pass, [...dpad, ...face]) : oneAboveTheOther(pass, [...face, ...dpad], scope);
   const children = [...topGroup(pass, groups.top, across), ...main, ...moreGroup(pass, groups.more)];
   const between = isPad ? rowGap : gap;
   const shrink = shrinkToRoom(children, between, room, scope);

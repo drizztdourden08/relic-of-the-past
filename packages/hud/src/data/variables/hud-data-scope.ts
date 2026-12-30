@@ -14,7 +14,7 @@ const hudDataScope = (
   life_current: vitals.healthCurrent,
   life_max: vitals.healthCapacity,
   magic_current: vitals.magic,
-  magic_max: FULL_MAGIC,
+  magic_max: vitals.hasMagic === false ? 0 : FULL_MAGIC,
   half_magic: flag(vitals.halfMagic),
   armor: vitals.armor,
   armor_percent: armorPercent(vitals.armor, vitals.extraArmorPct),

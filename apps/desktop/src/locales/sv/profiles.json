@@ -1,6 +1,8 @@
 {
   "controls.absent.note": "Sparas för platser som den här profilen inte längre har. De kommer tillbaka om du lägger till platserna igen.",
   "controls.assignment.action": "Handling",
+  "controls.assignment.cancel": "Tillbaka",
+  "controls.assignment.map": "Karta",
   "controls.assignment.item": "Föremål",
   "controls.assignment.none": "Ej tilldelad",
   "controls.assignment.sword": "Svärd",

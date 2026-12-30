@@ -4,7 +4,9 @@ import type { HudMenuData, HudMenuEntry } from '@rotp/hud';
 import { translateKeyLabel } from '@app/input/key-label';
 import { hudItemOf } from './hud-item-of';
 import type { MenuSource } from './menu-data.type';
+import { MAP_RECORD } from './menu-data.constants';
 import { EMPTY } from './slot-entries.constants';
+import { spriteOf } from './sprite-of';
 
 const itemHeld = (hudItem: number, lists: HudMenuData['lists']): HudMenuEntry | undefined => {
   const same = [...(lists.items ?? []), ...(lists.medallions ?? []), ...(lists.bottles ?? [])]
@@ -23,6 +25,12 @@ const heldBy = (
     return { numbers: { owned: 1, action: 1 }, texts: { ...EMPTY.texts, name: i18n.t('profiles:controls.assignment.action') } };
   }
   if (target.kind === 'sword') return lists.gear?.find(({ id }) => id === 'sword') ?? EMPTY;
+  if (target.kind === 'cancel') {
+    return { numbers: { owned: 1 }, texts: { ...EMPTY.texts, name: i18n.t('profiles:controls.assignment.cancel') } };
+  }
+  if (target.kind === 'map') {
+    return { numbers: { owned: 1 }, texts: { ...EMPTY.texts, name: i18n.t('profiles:controls.assignment.map'), picture: spriteOf(MAP_RECORD) } };
+  }
   return itemHeld(target.hudItem, lists) ?? EMPTY;
 };
 

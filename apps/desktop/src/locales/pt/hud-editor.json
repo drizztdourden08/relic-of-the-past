@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Dígitos",
   "text-format-fields.label.pad": "preenchimento",
   "text-stroke-fields.label.stroke": "Contorno",
+  "text-stroke-fields.label.underline": "Sublinhado",
   "text-stroke-fields.label.width": "largura",
   "text-stroke-fields.label.colour": "cor",
   "text-value-field.label.value": "valor",

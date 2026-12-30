@@ -5,7 +5,10 @@ const usage = {
   job: 'The countdown timer of the HUD, in the pixel or the smooth pie style.',
   useWhen: ['Inside the HUD, while a timed event runs.'],
   avoidWhen: [{ case: 'A progress bar in a screen.', use: 'ProgressBar' }],
-  rules: ['Pass the total, the time left and the fraction left from the countdown store.'],
+  rules: [
+    'Pass the total, the time left and the fraction left from the countdown store.',
+    'Set bare when a text of the layout shows the seconds.',
+  ],
   a11y: ['It is decoration over the game picture.'],
   buildingBlock: true,
   example: `import type { ComponentProps } from 'react';

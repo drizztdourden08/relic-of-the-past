@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind logic */
 import type { PlacedNode } from '../engine/engine.type';
 import type { Rect } from '../layouts/geometry.type';
-import { BADGE_SHARE, INSIDE_SHARE } from './touch-pad.constants';
+import { BADGE_SHARE, INSIDE_SHARE, WORD_SHARE } from './touch-pad.constants';
 import type { Corner, Spot } from './touch-pad.type';
 
 const isInside = ({ x, y, w, h }: Rect, middle: Spot, reach: number): boolean => (
@@ -11,7 +11,7 @@ const isInside = ({ x, y, w, h }: Rect, middle: Spot, reach: number): boolean =>
 const cornerFor = ({ node }: PlacedNode): Corner => {
   if (node.kind !== 'element' || node.element.type !== 'text') return { side: -1, room: BADGE_SHARE };
   const { value } = node.element;
-  return typeof value === 'object' && 'words' in value ? { side: 0, room: 2 } : { side: 1, room: 1 };
+  return typeof value === 'object' && 'words' in value ? { side: 0, room: WORD_SHARE } : { side: 1, room: 1 };
 };
 
 const keptInside = (nodes: readonly PlacedNode[], middle: Spot, reach: number): PlacedNode[] => nodes.map((placed) => {

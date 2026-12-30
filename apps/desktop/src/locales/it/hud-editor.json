@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "Cifre",
   "text-format-fields.label.pad": "riempi",
   "text-stroke-fields.label.stroke": "Tratto",
+  "text-stroke-fields.label.underline": "Sottolineatura",
   "text-stroke-fields.label.width": "spessore",
   "text-stroke-fields.label.colour": "colore",
   "text-value-field.label.value": "valore",
