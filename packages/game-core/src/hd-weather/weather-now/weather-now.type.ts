@@ -12,6 +12,7 @@ interface WeatherState {
   gloom: number;
   wet: number;
   pools: number;
+  soaks: number;
   clouds: number;
   cover: number;
   dusk: number;
@@ -36,11 +37,18 @@ interface WeatherState {
   hasOwnBed: boolean;
 }
 
+interface WeatherParts {
+  showers: boolean;
+  wetGround: boolean;
+  lightning: boolean;
+}
+
 interface NextFrame {
   time: number;
   isGentle: boolean;
   hour: number | null;
   chance: ShowerChance;
+  parts: WeatherParts;
 }
 
 interface WeatherNow {
@@ -51,6 +59,7 @@ interface WeatherNow {
   setGentle: (isGentle: boolean) => void;
   setHour: (hour: number | null) => void;
   setShowers: (chance: ShowerChance) => void;
+  setParts: (parts: Partial<WeatherParts>) => void;
   markLit: (time: number, strength: number) => void;
   litShare: (time: number) => number;
   reset: () => void;
@@ -58,4 +67,4 @@ interface WeatherNow {
 
 type WeatherWish = Omit<NextFrame, 'time'>;
 
-export type { NextFrame, WeatherNow, WeatherState, WeatherWish };
+export type { NextFrame, WeatherNow, WeatherParts, WeatherState, WeatherWish };

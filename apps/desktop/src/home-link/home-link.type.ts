@@ -10,6 +10,8 @@ interface HomePlace {
   code: string;
 }
 
+type PlaceReader = () => Promise<HomePlace | null>;
+
 type HomeProblem = 'not-host' | 'expired' | 'old-host' | 'no-code' | 'plain-room';
 
 type HomeProof = { ok: true; fingerprint: string } | { ok: false; reason: Exclude<HomeProblem, 'plain-room'> | 'silent' };
@@ -39,4 +41,4 @@ interface HomeProofs {
   proofs: string[];
 }
 
-export type { HomePlace, HomeProblem, HomeProof, HomeProofs, HomeTarget, Line, LineEvents, LineOpener, LineResult, ProvenLineInput };
+export type { HomePlace, HomeProblem, HomeProof, HomeProofs, HomeTarget, Line, LineEvents, LineOpener, LineResult, PlaceReader, ProvenLineInput };
