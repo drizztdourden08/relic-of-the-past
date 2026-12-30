@@ -1,22 +1,17 @@
 /* @layer bridge-wasm @kind logic */
 import { CALM } from '../flame-sway';
 import type { Sway } from '../flame-sway';
-import { PLAN_CHANNELS } from '../height-scene';
-import type { LightScene } from '../height-scene';
 import { windowLevel } from '../windows';
 import { colorOf } from './color-of';
+import { groundAt } from './ground-at';
+import { handPlace } from './hand-place';
 import { LAMP_LIMIT } from './renderer.constants';
 import type { FrameLight, PlacedLight } from './frame-light.type';
 import type { ShownPlace } from './renderer.type';
 
-const groundAt = ({ plan, width, height }: LightScene, x: number, y: number): number => {
-  const col = Math.min(width - 1, Math.max(0, Math.round(x))), row = Math.min(height - 1, Math.max(0, Math.round(y)));
-  return plan[(row * width + col) * PLAN_CHANNELS] ?? 0;
-};
-
 const placeLights = ({ scene, place }: ShownPlace, moving: readonly FrameLight[], hour: number, sways: readonly Sway[] = []): PlacedLight[] => [
   ...moving.map((light): PlacedLight => {
-    const x = light.x + place.left, y = light.y + place.top;
+    const [x, y] = handPlace(scene, place.casts, { ...light, x: light.x + place.left, y: light.y + place.top });
     return { ...light, x, y, height: groundAt(scene, x, y) + light.height, isFixed: false, isWindow: false };
   }),
   ...scene.lamps.slice(0, LAMP_LIMIT).map(({ x, y, height, radius, strength, color, hours, isWindow = false }, at): PlacedLight => {

@@ -18,6 +18,7 @@ interface MovingLight {
 }
 
 interface LightSourceFrame {
+  night: number;
   core: CoreLightFrame;
   project: ShadowCastingProject;
   flame: FlameNow;

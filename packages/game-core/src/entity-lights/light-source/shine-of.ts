@@ -12,7 +12,7 @@ const lightOf = (id: string, { light, spot, way, carrier, ground, share }: Burni
   const ahead = light.spot.ahead;
   const x = spot.x + (way?.[0] ?? 0) * ahead, y = spot.y + (way?.[1] ?? 0) * ahead;
   const foot = Math.max(ground + (way?.[1] ?? 0) * ahead, y);
-  return { id, kind, x, y: foot, lift: foot - y + light.spot.up, way, share: share * entities.strength, carrier, isItself: light.isItself, isPlain: light.kind === GUARD_LAMP };
+  return { id, kind, x, y: foot, lift: foot - y + light.spot.up, way, share: share * entities.strength, carrier, isItself: light.isItself, isPlain: light.isCarried === true || light.kind === GUARD_LAMP };
 };
 
 const glowOf = (id: string, { light, spot, way, carrier, share }: Burning, entities: EntityLights): SpriteGlow | null => {
