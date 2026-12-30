@@ -16,8 +16,8 @@ const cornerFor = ({ node }: PlacedNode): Corner => {
 
 const keptInside = (nodes: readonly PlacedNode[], middle: Spot, reach: number): PlacedNode[] => nodes.map((placed) => {
   const { rect, scale, node } = placed;
-  if (node.kind === 'container' || isInside(rect, middle, reach)) return placed;
   const { side, room } = cornerFor(placed);
+  if (node.kind === 'container' || (side !== 0 && isInside(rect, middle, reach))) return placed;
   const by = Math.min(1, (reach * room) / rect.w);
   const w = rect.w * by;
   const h = rect.h * by;
