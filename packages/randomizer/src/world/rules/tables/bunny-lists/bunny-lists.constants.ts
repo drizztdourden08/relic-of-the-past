@@ -1,5 +1,6 @@
 /* @layer shared-game @kind constants */
-import type { CheckId } from '@rotp/game-data';
+import type { CheckId, RegionId } from '@rotp/game-data';
+import { REGION } from '../../../region-ids.constants';
 
 const BUNNY_ACCESSIBLE_LOCATIONS: ReadonlySet<CheckId> = new Set<CheckId>([
   'check-017',
@@ -27,4 +28,6 @@ const BUNNY_ACCESSIBLE_LOCATIONS: ReadonlySet<CheckId> = new Set<CheckId>([
   'check-059',
 ]);
 
-export { BUNNY_ACCESSIBLE_LOCATIONS };
+const NO_RABBIT_CROSSES: readonly RegionId[] = [REGION.desertPalaceOuter];
+
+export { BUNNY_ACCESSIBLE_LOCATIONS, NO_RABBIT_CROSSES };

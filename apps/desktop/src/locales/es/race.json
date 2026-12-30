@@ -100,5 +100,6 @@
   "chip.rules-changed": "Reglas cambiadas",
   "check.clock-behind": "Se jugó más de lo que permite el reloj, o se atrasó el reloj.",
   "allow.path": "El camino a un check",
-  "allow.path.description": "Un clic en el rastreador dibuja en el juego el camino a un check."
+  "allow.path.description": "Un clic en el rastreador dibuja en el juego el camino a un check.",
+  "proof.uncertain": "No es seguro. El juego recibió una llamada que la comprobación no conoce: {call}."
 }

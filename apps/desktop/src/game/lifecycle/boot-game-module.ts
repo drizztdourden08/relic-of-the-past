@@ -7,7 +7,7 @@ import { LocalizedError } from '../../storage/localized-error';
 import { coreConfigIni } from '../core-config-ini';
 import { LINK_SPRITE_FILE } from '../port';
 import { loadGlueScript } from '../wasm-warmup';
-import { beginProof, proofFiles } from '../race-proof';
+import { beginProof, proofFiles, tellUnsortedCalls } from '../race-proof';
 import { gameCoreLog } from './game-core-log';
 import { isGameModule } from './is-game-module';
 import { rotpCore } from './rotp-core';
@@ -37,6 +37,7 @@ const bootGameModule = async (
   if (status === 'idle') return null;
   const mod = rotpCore.module();
   if (status !== 'running' || !isGameModule(mod)) throw error ? new Error(error) : new LocalizedError(msg('views-game-layer:crash.coreNotStarted'));
+  if (import.meta.env.DEV) tellUnsortedCalls(mod);
   beginProof({ module: mod, assets: assetData, config, save: sramData, files: extraFiles });
   return mod;
 };

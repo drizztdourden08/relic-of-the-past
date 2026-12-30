@@ -26,9 +26,11 @@ float glitterAt(vec2 at, vec2 frame) {
   return moon * 0.5;
 }
 
-vec4 reliefAt(vec2 area) {
+float dimmed(float glow, float share) { return glow > 0.5 ? 0.5 + (glow - 0.5) * share : glow * share; }
+
+vec4 reliefAt(vec2 area, float share) {
   Swell wave = swellOf(area + u_home - u_flow * u_time, texture(u_open, area / u_size).r);
-  return vec4(clamp(0.5 - wave.slope * 0.45, 0.0, 1.0), 0.05, glitterAt(area + u_home, v_at));
+  return vec4(clamp(0.5 - wave.slope * 0.45, 0.0, 1.0), MIRROR * share, dimmed(glitterAt(area + u_home, v_at), share));
 }
 
 vec3 groundUnder(vec2 area) {
@@ -71,14 +73,19 @@ void main() {
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);
   float fall = smoothstep(0.35, 0.65, field.a);
-  if (IS_RELIEF) { o_color = mix(reliefAt(area), vec4(0.5, 0.5, 0.05, 0.0), fall); return; }
+  float edge = edgeShare(v_at);
+  if (IS_RELIEF) {
+    float share = pow(edge * (kind > 0u ? dimmedBy(entry, plain) : u_bright), 2.0);
+    o_color = mix(reliefAt(area, share), vec4(0.5, 0.5, MIRROR * share, 0.0), fall);
+    return;
+  }
   vec3 color = fall < 0.5 ? edged(funnels(mirrored(openWater(area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area);
   color = spray(color, area, fall);
   if (sunk >= 0.0 && stamp < 16u) color = throughWater(color, v_at, mask.g, sunk);
   if (isOver) color = stampTone(stamp);
   if (kind == 0u) { o_color = vec4(color * u_bright, 1.0); return; }
   vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(mask.r, entry, plain);
-  o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength), 1.0);
+  o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength * mix(1.0, edge, u_isScreen)), edge);
 }
 `;
 

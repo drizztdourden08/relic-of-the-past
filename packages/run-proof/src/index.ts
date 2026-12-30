@@ -1,4 +1,5 @@
 /* @layer shared-run @kind barrel */
+export { unsortedExports } from './calls/unsorted-exports';
 export { checkProof } from './check/check-proof';
 export type { ProofFinding, ProofResult, ProofState } from './check/proof-result.type';
 export type { ProofCore } from './core/proof-core.type';

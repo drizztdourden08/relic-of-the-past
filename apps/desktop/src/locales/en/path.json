@@ -24,6 +24,7 @@
   "screens.label": "Number of Screens",
   "screens.description": "A small line says how many screens lie ahead.",
   "news.screens": "{count, plural, one {# screen ahead} other {# screens ahead}}",
+  "news.fly": "Fly from here: {place}",
   "news.not-yet": "You cannot get there yet.",
   "news.money": "You need more Rupees to get there.",
   "news.key": "You need a key first.",

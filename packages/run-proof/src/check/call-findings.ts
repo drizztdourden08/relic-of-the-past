@@ -1,5 +1,5 @@
 /* @layer shared-run @kind logic */
-import type { CallGroup } from '../calls/call-group.type';
+import type { SortedCall } from '../calls/call-group.type';
 import { callGroupOf } from '../calls/call-group-of';
 import { createBlobStore } from '../log/create-blob-store';
 import type { ProofPart } from '../log/proof-log.type';
@@ -11,7 +11,7 @@ import type { ProofFinding } from './proof-result.type';
 const callFindings = (part: ProofPart, index: number, setup: RaceSetupCalls | null): ProofFinding[] => {
   const reader = createCallReader(setup?.free ?? [], createBlobStore([]));
   const last = new Map<string, string>();
-  const isForbidden = (group: CallGroup): boolean => group === 'never' || (group === 'grant' && setup !== null);
+  const isForbidden = (group: SortedCall): boolean => group === 'never' || (group === 'grant' && setup !== null);
   const first = part.startedAt === null ? Infinity : part.setupCalls;
   return part.calls.flatMap((call, order): ProofFinding[] => {
     const group = callGroupOf(call.name);
