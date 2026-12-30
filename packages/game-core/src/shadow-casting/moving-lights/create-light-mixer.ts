@@ -30,8 +30,8 @@ const createLightMixer = (sources = LIGHT_SOURCES): LightMixer => {
     clear: () => kept.clear(),
     mix: (frame) => {
       const { project, time } = frame;
-      const kinds = new Map(project.lights.map((kind) => [kind.id, kind]));
-      const found = sources.map((source) => source(frame));
+      const kinds = new Map([...sources.flatMap((source) => source.kinds()), ...project.lights].map((kind) => [kind.id, kind]));
+      const found = sources.map((source) => source.find(frame));
       const lights = found.flatMap((one) => one.lights), wanted = strongest(lights, kinds, frame);
       const step = Math.min(LONGEST_MIX_STEP_MS, Math.max(0, time - lastTime)) / LIGHT_FADE_MS;
       lastTime = time;

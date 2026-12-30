@@ -2,6 +2,8 @@
 import { bakeLamps } from './bake-lamps';
 import { castLights } from './cast-lights';
 import { castList } from './cast-list';
+import { doorInputs } from './door-inputs';
+import { drawGlow } from './draw-glow';
 import { drawLive } from './draw-live';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, RoomLook, ShownPlace } from './renderer.type';
@@ -27,6 +29,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
     },
     lists: { u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
   });
+  drawGlow(renderer, doorInputs(renderer, frame, [part]), frame.glows);
 };
 
 export { drawRoom };

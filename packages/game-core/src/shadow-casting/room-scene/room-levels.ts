@@ -2,18 +2,18 @@
 import { joinedFloors } from './joined-floors';
 import { roofTiles } from './roof-tiles';
 import { roomGroups } from './room-groups';
-import { LARGEST_THING, LOWER_FLOOR, ROOF_HEIGHT, ROOM_CELLS, THING_HEIGHT } from './room-scene.constants';
+import { LARGEST_STANDING, LOWER_FLOOR, ROOF_HEIGHT, ROOM_CELLS, STANDING_HEIGHT } from './room-scene.constants';
 import type { RoomLevels, ShownTiles } from './room-scene.type';
 import { wallDepths } from './wall-depths';
 
 const roomLevels = ({ pictures, kinds, isLower }: ShownTiles): RoomLevels => {
   const isWall = Uint8Array.from(kinds, (kind) => (kind === 'wall' ? 1 : 0));
-  const isThing = Uint8Array.from(kinds, (kind) => (kind === 'thing' ? 1 : 0));
+  const isStanding = Uint8Array.from(kinds, (kind) => (kind === 'standing' ? 1 : 0));
   for (const group of roomGroups((cell) => isWall[cell] === 1)) {
-    if (group.length > LARGEST_THING) continue;
+    if (group.length > LARGEST_STANDING) continue;
     for (const cell of group) {
       isWall[cell] = 0;
-      isThing[cell] = 1;
+      isStanding[cell] = 1;
     }
   }
   const isRoof = roofTiles(pictures, wallDepths(isWall));
@@ -24,7 +24,7 @@ const roomLevels = ({ pictures, kinds, isLower }: ShownTiles): RoomLevels => {
     tiles: Array.from({ length: ROOM_CELLS }, (_, cell) => {
       if (isWall[cell]) return isRoof[cell] ? ROOF_HEIGHT : null;
       if (kinds[cell] === 'black') return null;
-      return floorAt(cell) + (isThing[cell] ? THING_HEIGHT : 0);
+      return floorAt(cell) + (isStanding[cell] ? STANDING_HEIGHT : 0);
     }),
   };
 };

@@ -19,7 +19,6 @@ const SHORTEST_CAST_SLOPE = 1.5;
 const WAY_STEPS = 14;
 const CHANNELS = 4;
 const LIVE_LIMIT = 20;
-const GLOW_LIMIT = 16;
 const FADE_SHARE = 0.25;
 const CASTS_PER_BODY: Readonly<Record<ShadowQuality, number>> = { high: 3, low: 2 };
 const SHADOW_LIGHTS: Readonly<Record<ShadowQuality, number>> = { high: 8, low: 4 };
@@ -30,12 +29,12 @@ const NO_MASK: FrameMask = { data: new Uint8Array(4), width: 1, height: 1 };
 const DEGREES = Math.PI / 180;
 
 const STILL_FRAME: Pick<LightFrame, 'lights' | 'glows' | 'weather' | 'clock'> = {
-  lights: [], glows: [], weather: { area: -1, isRaining: false, isMisty: false }, clock: { hour: 12, night: 0 },
+  lights: [], glows: [], weather: { area: -1, isRaining: false, isMisty: false, isUndimmed: false }, clock: { hour: 12, night: 0 },
 };
 const UNIT_BOX = [0, 0, 1, 1] as const;
 
 export {
-  CASTS_PER_BODY, CAST_LIMIT, CAST_REACH, CAST_SCALE, CHANNELS, DEGREES, DUST_COUNT, FADE_SHARE, FAINTEST_CAST, GLOW_LIMIT, LAMP_LIMIT, LIGHT_SCALE,
+  CASTS_PER_BODY, CAST_LIMIT, CAST_REACH, CAST_SCALE, CHANNELS, DEGREES, DUST_COUNT, FADE_SHARE, FAINTEST_CAST, LAMP_LIMIT, LIGHT_SCALE,
   LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST_SLOPE, NO_LAYERS, NO_MASK, SHADOW_LIGHTS, SHORTEST_CAST_SLOPE, SKY_SCALE, SLOT_COUNT, STILL_FRAME, UNIT_BOX,
   WAY_STEPS, WIDEST_CAST_TURN,
 };

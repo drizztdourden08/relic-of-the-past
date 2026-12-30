@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { ShadowCastingProject } from '../../shadow-casting-types';
+import type { LightKind, ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame } from '../core-frame';
 import type { FrameLight, SpriteGlow } from '../renderer';
 
@@ -25,7 +25,10 @@ interface FoundLights {
   glows: readonly SpriteGlow[];
 }
 
-type LightSource = (frame: LightSourceFrame) => FoundLights;
+interface LightSource {
+  kinds: () => readonly LightKind[];
+  find: (frame: LightSourceFrame) => FoundLights;
+}
 
 interface KeptLight {
   light: MovingLight;

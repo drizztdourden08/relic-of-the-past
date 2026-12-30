@@ -6,7 +6,7 @@ const disposeRenderer = ({ gl, quad, dust, passes, doors, slots, picture, mask, 
   gl.deleteBuffer(quad);
   gl.deleteBuffer(dust.seeds);
   gl.deleteProgram(dust.program);
-  for (const pass of [...Object.values(passes), ...doors.ground, ...doors.sky, ...doors.air]) pass?.dispose();
+  for (const pass of [...Object.values(passes), ...doors.ground, ...doors.sky, ...doors.glow, ...doors.air]) pass?.dispose();
   for (const texture of [...slots.flatMap(({ textures }) => Object.values(textures)), picture, mask]) gl.deleteTexture(texture);
   for (const layer of [layers, ...slots.map((slot) => slot.layers)].flatMap((own): (Layer | null)[] => Object.values(own))) {
     if (!layer) continue;
