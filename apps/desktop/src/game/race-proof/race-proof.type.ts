@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind types */
 import type { EmscriptenModule } from '@rotp/game-core';
-import type { PartRecorder, ProofCore, ProofLog, ProofResult } from '@rotp/run-proof';
+import type { PartRecorder, ProofCore, ProofLog, ProofResult, RaceSetupCalls } from '@rotp/run-proof';
 
 interface ProofBootInput {
   module: EmscriptenModule;
@@ -16,11 +16,14 @@ interface LiveProof {
   recorder: PartRecorder;
   assets: Uint8Array;
   isArmed: boolean;
-  timer: ReturnType<typeof setInterval>;
+  mark: string | null;
+  timers: ReturnType<typeof setInterval>[];
 }
 
 interface ProofJob {
   log: ProofLog;
+  here: Pick<ProofLog, 'race' | 'core' | 'assets'>;
+  setups: (RaceSetupCalls | null)[];
   assets: Uint8Array;
   glue: string;
   core: WebAssembly.Module;

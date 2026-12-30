@@ -38,6 +38,7 @@ interface ToldReports {
   ended: boolean;
   paused: boolean;
   done: number;
+  mark: string | null;
   sentAt: number;
 }
 

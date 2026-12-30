@@ -16,3 +16,11 @@ Facts about `packages/run-proof` that the code cannot say on its own. The whole 
 ## packages/run-proof/src/check/slow-spans.ts
 
 - A check in which the game was paused does not count, and neither does the time before the start.
+
+## packages/run-proof/src/marks/log-up-to.ts
+
+- The head of the log is written field by field. The hash covers the text of the head, and a log that was saved and read again holds its fields in another order.
+
+## packages/run-proof/src/setup/setup-values.ts
+
+- The gate words are written again and again while the setup runs, and how often depends on timing. Only their last value counts. `WasmHostMenuSetTakeover` is sent when the interface draws its menu, not by the setup, so it is left out.
