@@ -17,4 +17,4 @@ interface TimeKeeper {
   seed: () => number;
 }
 
-export type { GameTime, TimeKeeper, TimeStep };
+export type { GameTime, TimeKeeper };
