@@ -8,6 +8,8 @@ import { goalOfSeed, goalPiecesOfSeed } from '../../goal';
 import { flyingOfSeed } from '../../flying';
 import { elsewhereOfSeed } from '../../elsewhere';
 import { enemyNumbersOfSeed } from '../../enemy-numbers';
+import { oneHitOfSeed } from '../../one-hit';
+import { trapsOfSeed } from '../../traps';
 import { universalKeysOfSeed } from '../../universal-keys';
 import { startPickersOf } from './start-pickers-of';
 import { startGearOfSeed } from '../../start-gear';
@@ -39,6 +41,8 @@ const fillOptionsFromSnapshot = (
     goal: goalOfSeed(seed, snapshot.values),
     goalPieces: goalPiecesOfSeed(seed, snapshot.values),
     flying: flyingOfSeed(seed, snapshot.values),
+    oneHit: oneHitOfSeed(seed, snapshot.values),
+    traps: trapsOfSeed(seed, snapshot.values),
     ...startPickersOf(snapshot.values, pickers),
   };
 };

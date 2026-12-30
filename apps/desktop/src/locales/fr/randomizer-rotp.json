@@ -118,6 +118,8 @@
   "free-sequence.sum": "la somme {sum} n'est pas l'étendue {span}",
   "capacity-row.floor-note.wallet": "{label} peut demander {need} d'un coup, donc le maximum final ne descend pas sous {floor}",
   "capacity-row.floor-note.projectiles": "La fin demande {hits} tirs d'argent d'affilée, donc le maximum final ne descend pas sous {floor}",
+  "capacity-row.floor-note.explosives": "Certains murs demandent une bombe, donc le maximum final ne descend pas sous {floor}",
+  "capacity-row.floor-note.meter": "Certains lieux demandent de la magie, donc le maximum final ne descend pas sous la jauge normale",
   "impact.locUpgrades": "{loc} empl. · {upgrades, plural, one {# amélioration} other {# améliorations}}",
   "impact.locItems": "{loc} empl. · {items} objets",
   "impact.note.unused": "non utilisé",

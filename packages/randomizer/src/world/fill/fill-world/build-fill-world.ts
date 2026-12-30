@@ -2,7 +2,6 @@
 import { buildWorld } from '../../build-world';
 import { NO_LOCATIONS, lockedDropsOf } from '../../scope-tables';
 import { registerRules } from '../../rules/register';
-import { buildItemPool } from '../../pool/build-item-pool';
 import { capacityPoolCountsOf } from '../../capacity/family-plan';
 import { pondPrizeLocations, presentPondSlots } from '../../pond/pond-spots';
 import { pondVanillaSlotsOf } from '../../pond/pond-vanilla-slots';
@@ -15,6 +14,7 @@ import { lockedScopeLocationsOf } from './locked-scope-locations-of';
 import { keptInWorld } from './kept-in-world';
 import { lockedVanillaOf } from './locked-vanilla-of';
 import { placeFixedItems } from './place-fixed-items';
+import { poolOfWorld } from './pool-of-world';
 import { pruneAlwaysAllow } from './prune-always-allow';
 import type { World } from '../../world.type';
 import type { FillWorld, FillWorldOptions } from '../fill-world.type';
@@ -23,7 +23,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
     pondDemands, unlitEscapeExempt, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, goal, goalPieces,
-    minigames, openStart, startGear, entrances, actTokens, pickBottle, pickWeapon, pickFiller, keptLocations = NO_LOCATIONS,
+    oneHit, traps, minigames, openStart, startGear, entrances, actTokens, keptLocations = NO_LOCATIONS,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -41,7 +41,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
     storyGates, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, goal, goalPieces,
-    minigames, dungeonKeys, startItems, openStart, startGear, entrances,
+    oneHit, traps, minigames, dungeonKeys, startItems, openStart, startGear, entrances,
     ...(actTokens === undefined ? {} : { actTokens }),
     progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
     ...(pondDemands === undefined ? {} : { pondDemands }),
@@ -61,7 +61,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
       dungeonItems, accessibility, difficulty,
     },
   };
-  const pool = buildItemPool(poolView, { scope: lockedScope, capacity: lockedCapacity }, { pickBottle, pickWeapon, pickFiller });
+  const pool = poolOfWorld(poolView, { scope: lockedScope, capacity: lockedCapacity }, options);
   const lockedVanilla = lockedVanillaOf({
     world, lockedDrops, lockedScope, lockedPondGrants: pondSlots.locked, lockedCapacity, bossSpots,
   });

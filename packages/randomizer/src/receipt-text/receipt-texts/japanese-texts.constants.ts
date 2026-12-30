@@ -26,6 +26,7 @@ const JAPANESE_TEXTS: TranslatedTexts = {
     ],
     junk: ['{item}だ。 運は ときに きびしい。', '運は ときに きびしい。'],
     money: ['{item}だ。 サイフが うるおった!', 'サイフが うるおった!'],
+    trap: ['わなだった! {item}だ。', 'わなだった!'],
     progressive: ['{item}が まえより 強く なった!', 'そうびが 強く なった!'],
     sentItem: '{player}に {item}を おくった!',
     sentAlone: '{player}に おくった!',

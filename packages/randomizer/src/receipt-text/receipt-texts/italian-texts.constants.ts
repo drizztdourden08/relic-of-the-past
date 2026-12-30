@@ -19,6 +19,7 @@ const ITALIAN_TEXTS: TranslatedTexts = {
     ],
     junk: ['{item}. La sorte sa essere crudele.'],
     money: ['{item}. Una bella somma per la borsa.'],
+    trap: ['Era una trappola! {item}.'],
     progressive: ['{item}: meglio di prima.'],
     sentItem: 'Inviato a {player}: {item}!',
     sentAlone: 'Inviato a {player}!',

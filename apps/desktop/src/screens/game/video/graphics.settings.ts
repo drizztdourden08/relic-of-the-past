@@ -44,6 +44,7 @@ const sections: SectionDef[] = [
           { key: 'lightTime', label: msg('settings-graphics:light-time.label'), description: msg('settings-graphics:light-time.description'), keywords: 'time day night clock sun moon light story fixed', control: { kind: 'choice', options: LIGHT_TIME_CHOICES } },
           { key: 'lightDayMinutes', label: msg('settings-graphics:light-day-minutes.label'), description: msg('settings-graphics:light-day-minutes.description'), keywords: 'time day night length minutes speed sun moon light', control: { kind: 'range', min: 6, max: 90, step: 3, format: asDayMinutes } },
           { key: 'lightHour', label: msg('settings-graphics:light-hour.label'), description: msg('settings-graphics:light-hour.description'), keywords: 'time hour clock fixed noon night dawn light', control: { kind: 'range', min: 0, max: 23.5, step: 0.5, format: asHour } },
+          { key: 'hdWater', label: msg('settings-graphics:hd-water.label'), description: msg('settings-graphics:hd-water.description'), keywords: 'water lake river sea fall falls waterfall swamp waves hd shader' },
         ],
       },
       {

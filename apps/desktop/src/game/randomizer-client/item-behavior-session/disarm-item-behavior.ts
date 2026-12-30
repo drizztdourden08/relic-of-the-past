@@ -9,6 +9,8 @@ import { armMovedEntrances } from '../../moved-entrances';
 import { armPots } from '../../pots';
 import { armEnemies } from '../../enemies';
 import { armFlying } from '../../flying';
+import { armOneHit } from '../../one-hit';
+import { armTraps } from '../../traps';
 import { armOpenStart } from '../../open-start';
 import { armSellerPrices } from '../../seller-prices';
 import { armStartItems } from '../../start-items';
@@ -37,6 +39,8 @@ const disarmItemBehavior = (): void => {
   armPots(undefined);
   armEnemies({});
   armFlying();
+  armOneHit();
+  armTraps();
   armStartItems({});
   armUniversalKeys();
   armSeedGoal();

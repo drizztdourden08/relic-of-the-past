@@ -187,5 +187,12 @@
   "item-201.name": "Key Ring (Turtle Rock)",
   "item-202.name": "Key Ring (Ganon's Tower)",
   "item-203.name": "Skeleton Key",
-  "item-204.name": "Big Skeleton Key"
+  "item-204.name": "Big Skeleton Key",
+  "item-205.name": "Bomb Trap",
+  "item-206.name": "Pain Trap",
+  "item-207.name": "Bunny Trap",
+  "item-208.name": "Dizzy Trap",
+  "item-209.name": "Thief Trap",
+  "item-210.name": "Magic Trap",
+  "item-211.name": "Empty Bag Trap"
 }

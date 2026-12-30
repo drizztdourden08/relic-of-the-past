@@ -142,5 +142,7 @@
   "documents.no-profile": "Las instantáneas de recuperación necesitan un perfil activo",
   "number.min": "Mín. {value}",
   "number.max": "Máx. {value}",
-  "number.range": "{title}, de {min} a {max}"
+  "number.range": "{title}, de {min} a {max}",
+  "settings.saveFailed": "No se guardaron los ajustes: {error}.",
+  "settings.saveFailedUnknown": "No se guardaron los ajustes: error desconocido."
 }

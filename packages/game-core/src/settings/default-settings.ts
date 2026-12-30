@@ -107,6 +107,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,
+  hdWater: false,
   hideSpaceBeyondWalls: true,
   clearOldRoomEnemies: false,
 

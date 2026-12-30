@@ -6,7 +6,7 @@ import type { FillWorld } from '../../world/fill/fill-world.type';
 import type { LocationKey } from '../../world/location-key';
 import type { PrizePlan } from '../../world/dungeon-prizes';
 
-type ItemClass = 'progression' | 'progression_skip_balancing' | 'useful' | 'filler';
+type ItemClass = 'progression' | 'progression_skip_balancing' | 'useful' | 'filler' | 'trap';
 
 interface CapacityFamilyData {
   mode: string;

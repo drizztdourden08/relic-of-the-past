@@ -31,5 +31,8 @@
   "folder.question": "{name}によるフォルダー{folder}の読み書きを許可しますか？",
   "folder.allow": "許可",
   "folder.deny": "今はしない",
-  "storage.export.pickFolder": "エクスポートフォルダーの保存先を選択"
+  "storage.export.pickFolder": "エクスポートフォルダーの保存先を選択",
+  "dialog.filter.all": "すべてのファイル",
+  "dialog.filter.files": "ファイル",
+  "storage.filter.zip": "ZIPアーカイブ"
 }

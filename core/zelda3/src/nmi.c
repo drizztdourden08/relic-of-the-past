@@ -509,7 +509,7 @@ void NMI_ReadJoypads(uint16 joypad_input) {  // 8083d1
   for (int i = 0; i < 16; i++, both >>= 1)
     reversed = reversed * 2 + (both & 1);
   uint8 r0 = reversed;
-  uint8 r1 = reversed >> 8;
+  uint8 r1 = GameHook_TrapPad(reversed >> 8);
 
   joypad1L_last = r0;
   filtered_joypad_L = (r0 ^ joypad1L_last2) & r0;

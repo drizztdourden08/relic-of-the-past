@@ -187,5 +187,12 @@
   "item-201.name": "Trousseau (Rocher Tortue)",
   "item-202.name": "Trousseau (Tour de Ganon)",
   "item-203.name": "Clé squelette",
-  "item-204.name": "Grande clé squelette"
+  "item-204.name": "Grande clé squelette",
+  "item-205.name": "Piège à bombe",
+  "item-206.name": "Piège de douleur",
+  "item-207.name": "Piège du lapin",
+  "item-208.name": "Piège du vertige",
+  "item-209.name": "Piège du voleur",
+  "item-210.name": "Piège de magie",
+  "item-211.name": "Piège du sac vide"
 }
