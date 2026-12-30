@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { Layer } from '../gl-passes';
-import type { FrameClock, FrameFlash, FrameWeather, ShadowQuality, ShownPlace } from '../renderer';
+import type { FrameClock, FrameFlash, FrameWeather, ShadowQuality, ShownPlace, SpriteGlow } from '../renderer';
 
 interface DoorInputs {
   gl: WebGL2RenderingContext;
@@ -40,12 +40,18 @@ interface AirPass {
   dispose: () => void;
 }
 
+interface GlowPass {
+  draw: (inputs: DoorInputs, glows: readonly SpriteGlow[]) => void;
+  dispose: () => void;
+}
+
 type MakePass<T> = (gl: WebGL2RenderingContext, quad: WebGLBuffer) => T | null;
 
 interface Doors {
   ground: readonly GroundPass[];
   sky: readonly SkyPass[];
+  glow: readonly GlowPass[];
   air: readonly AirPass[];
 }
 
-export type { AirPass, DoorInputs, Doors, GroundPass, LitDoorInputs, MakePass, SkyPass };
+export type { AirPass, DoorInputs, Doors, GlowPass, GroundPass, LitDoorInputs, MakePass, SkyPass };

@@ -3,8 +3,6 @@ import { castList } from './cast-list';
 import { castLights } from './cast-lights';
 import { colorOf } from './color-of';
 import { flashVectors } from './flash-vectors';
-import { glowLists } from './glow-lists';
-import { GLOW_LIMIT } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, PictureLight, SceneSlot, ShownPlace } from './renderer.type';
 
@@ -24,7 +22,6 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, pla
   return {
     textures: layerTextures(renderer, slot),
     floats: { u_time: time / 1000, u_strength: strength },
-    ints: { u_glowCount: Math.min(GLOW_LIMIT, frame.glows.length) },
     vectors: {
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
@@ -34,7 +31,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, pla
       u_grade: [colors.saturation, colors.contrast, colors.exposure, colors.vignette],
       u_air: [air.shafts, air.clouds, air.depth, air.rim], u_more: [mood.lamps, air.sparkle, air.bloom, air.dust],
     },
-    lists: { u_cast: castList(place), u_castLight: castLights({ slot, scene, place }, frame.lights), ...glowLists(frame.glows) },
+    lists: { u_cast: castList(place), u_castLight: castLights({ slot, scene, place }, frame.lights) },
   };
 };
 

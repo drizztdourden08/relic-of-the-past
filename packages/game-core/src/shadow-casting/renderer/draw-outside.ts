@@ -6,6 +6,7 @@ import { doorInputs } from './door-inputs';
 import { drawAir } from './draw-air';
 import { drawCasts } from './draw-casts';
 import { drawDust } from './draw-dust';
+import { drawGlow } from './draw-glow';
 import { drawGround } from './draw-ground';
 import { drawLive } from './draw-live';
 import { drawPicture } from './draw-picture';
@@ -26,6 +27,7 @@ const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   drawCasts(renderer, frame, shown, { flat: sun.flat, share: 1 });
   drawLive(renderer, frame, shown);
   drawPicture(renderer, frame, shown, { sun, mood, hasGround, hasSky, flash });
+  drawGlow(renderer, inputs, frame.glows);
   for (const part of shown) drawDust(renderer, frame, { part, mood });
   drawAir(renderer, inputs);
 };

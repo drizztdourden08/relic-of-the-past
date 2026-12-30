@@ -50,6 +50,8 @@ interface FrameLight {
   carrier: number;
 }
 
+type GlowEffect = 'soft' | 'gem' | 'fire' | 'frost' | 'spark';
+
 interface SpriteGlow {
   id: string;
   carrier: number;
@@ -58,6 +60,7 @@ interface SpriteGlow {
   radius: number;
   color: string;
   strength: number;
+  effect: GlowEffect;
 }
 
 interface LightFrame {
@@ -81,6 +84,7 @@ interface FrameWeather {
   area: number;
   isRaining: boolean;
   isMisty: boolean;
+  isUndimmed: boolean;
 }
 
 interface FrameClock {
@@ -228,7 +232,7 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameClock, FrameFlash, FrameLayers, FrameLight, FrameMask, FrameWeather, LightFrame, LitPlace, LiveLights,
+  CastDraw, CastLight, CastPair, Dust, FrameClock, FrameFlash, FrameLayers, FrameLight, FrameMask, FrameWeather, GlowEffect, LightFrame, LitPlace, LiveLights,
   Passes, PictureLight, PlacedLight, ReachedLight, RoomCone, RoomLook, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, SpriteGlow, StandingCast,
   SunLight,
 };
