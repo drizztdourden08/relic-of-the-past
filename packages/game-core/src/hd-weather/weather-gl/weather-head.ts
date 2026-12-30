@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { LAND_FOLD } from '../../land-end/land-fold';
-import { LAND_GAP } from '../../land-end/land-past';
+import { LAND_GAP } from '../../land-end/land-gap';
 
 const WEATHER_HEAD = `#version 300 es
 precision highp float;

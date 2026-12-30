@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { LAND_FOLD } from './land-fold';
-import { LAND_GAP } from './land-past';
+import { LAND_GAP } from './land-gap';
 import { SHORE_FOLD } from './shore-fold';
 
 const LAND_END_FRAG = `#version 300 es

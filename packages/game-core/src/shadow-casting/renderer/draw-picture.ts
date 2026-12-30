@@ -3,13 +3,14 @@ import { fitLayer } from '../gl-passes';
 import type { GlPass, PassRun, PassTarget } from '../gl-passes';
 import { drawSoft } from './draw-soft';
 import type { GapInputs } from './frame-light.type';
-import { gapInputs, NO_GAP } from './gap-inputs';
+import { gapInputs } from './gap-inputs';
 import { pictureInputs } from './picture-inputs';
-import { LIT_SCALE } from './renderer.constants';
+import { LIT_SCALE, NO_GAP } from './renderer.constants';
 import { placeScissor } from './place-scissor';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, PictureLight, ShownPlace } from './renderer.type';
-import { setCrossing, setGapBlend } from './set-crossing';
+import { setCrossing } from './set-crossing';
+import { setGapBlend } from './set-gap-blend';
 
 const drawPicture = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], light: PictureLight): void => {
   const { gl, layers, passes } = renderer;
