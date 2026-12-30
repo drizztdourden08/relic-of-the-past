@@ -20,7 +20,6 @@ interface DisplayInit {
   aspectRatio: GameSettings['aspectRatio'];
   displayPerfInTitle: boolean;
   overworldEdgeEffect: boolean;
-  postProcessingShadows: boolean;
   pixelPerfect: boolean;
 }
 

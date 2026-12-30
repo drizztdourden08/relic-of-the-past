@@ -10,7 +10,6 @@ interface ShadowLoopParams {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
-  shadowCastingRef: React.RefObject<boolean>;
   roomWaterRef: RoomWaterRef;
 }
 

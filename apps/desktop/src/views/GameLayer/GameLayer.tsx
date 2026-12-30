@@ -30,7 +30,7 @@ import type { GameLayerProps } from './GameLayer.type';
 const GameLayer = (props: GameLayerProps) => {
   const t = useT();
   const text = useText();
-  const { assetData, configIni, profileId, stretch, pixelPerfect = false, edgeEffect = true, shadowCasting = false } = props;
+  const { assetData, configIni, profileId, stretch, pixelPerfect = false, edgeEffect = true } = props;
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fxCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -39,8 +39,6 @@ const GameLayer = (props: GameLayerProps) => {
   const roomWaterRef = useRef<(() => HTMLCanvasElement | null) | null>(null);
   const weatherCanvasRef = useRef<HTMLCanvasElement>(null);
   const glowRendererRef = useRef<EdgeGlowRenderer | null>(null);
-  const shadowCastingRef = useRef(shadowCasting);
-  shadowCastingRef.current = shadowCasting;
   const edgeEffectRef = useRef(edgeEffect);
   edgeEffectRef.current = edgeEffect;
   const { hasLight, hasWater, hasWeather } = effectsWanted(useSettings<AppSettings>().settings);
@@ -59,7 +57,7 @@ const GameLayer = (props: GameLayerProps) => {
 
   useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
   useHdWaterFeed({ status, isWanted: hasWater, canvasKey: surfaceKey });
-  useShadowCastingLoop({ status, isWanted: hasLight, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef, roomWaterRef });
+  useShadowCastingLoop({ status, isWanted: hasLight, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, roomWaterRef });
   useHdWaterLoop({ status, isWanted: hasWater, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, roomWaterRef });
   useHdWeatherLoop({ status, isWanted: hasWeather, canvasKey: surfaceKey, canvasRef, fxCanvasRef, waterCanvasRef, weatherCanvasRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
