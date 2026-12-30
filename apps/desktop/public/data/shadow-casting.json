@@ -34792,8 +34792,7 @@
         "target": "target-fireball",
         "cast": "sprite",
         "types": [
-          85,
-          86
+          85
         ],
         "states": [],
         "spot": {
