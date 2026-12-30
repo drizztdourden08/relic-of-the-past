@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind data */
-import { makeRainAir } from '../../hd-weather/door-passes';
+import { makeMistAir, makeRainAir } from '../../hd-weather/door-passes';
 import type { AirPass, MakePass } from './doors.type';
 
-const AIR_PASSES: readonly MakePass<AirPass>[] = [makeRainAir];
+const AIR_PASSES: readonly MakePass<AirPass>[] = [makeMistAir, makeRainAir];
 
 export { AIR_PASSES };

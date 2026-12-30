@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { isLayerHidden } from '../../hd-weather/core-weather';
 import type { ShadowMood } from '../../shadow-casting-types';
 import { createLightMixer } from '../moving-lights';
 import { createLivePlaces } from './create-live-places';
@@ -32,7 +33,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       places.clear();
     }
     if (isWanted) places.follow(project, core);
-    fade(isWanted && places.list().length > 0, core.isMisty ? project.mistStrength : 1, time);
+    fade(isWanted && places.list().length > 0, core.isMisty && !isLayerHidden() ? project.mistStrength : 1, time);
   };
 
   const show = (mood: ShadowMood, frame: LiveFrame): void => {

@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
+import { changesPicture } from './changes-picture';
 import type { WeatherFrame, WeatherGl } from './weather-renderer.type';
 
 const uploadWeather = ({ gl, picture, mask }: WeatherGl, frame: WeatherFrame): void => {
   gl.activeTexture(gl.TEXTURE0);
-  if (frame.state.rain > 0) {
+  if (changesPicture(frame.state)) {
     gl.bindTexture(gl.TEXTURE_2D, picture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, frame.picture);
   }

@@ -3,6 +3,7 @@ import { QUAD_STRIP } from '../../shadow-casting/gl-passes';
 import { createTexture, destroyFBO } from '../../webgl/gl-helpers';
 import { createWeatherPasses } from './create-weather-passes';
 import { clearScreen } from './clear-screen';
+import { changesPicture } from './changes-picture';
 import { drawClouds } from './draw-clouds';
 import { drawWeather } from './draw-weather';
 import { uploadWeather } from './upload-weather';
@@ -35,7 +36,7 @@ const createWeatherRenderer = (canvas: HTMLCanvasElement): WeatherRenderer | nul
       if (gl.isContextLost()) return;
       uploadWeather(drawing, frame);
       clearScreen(gl);
-      if (frame.state.rain > 0) drawWeather(drawing, frame);
+      if (changesPicture(frame.state)) drawWeather(drawing, frame);
       drawClouds(drawing, frame);
     },
     dispose: () => disposeOf(drawing),

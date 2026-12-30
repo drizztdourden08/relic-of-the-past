@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../../shadow-casting/gl-passes';
+import { drawMist } from './draw-mist';
 import { stormInputs } from './storm-inputs';
 import { LIT_SHARE } from './weather-renderer.constants';
 import type { WeatherFrame, WeatherGl } from './weather-renderer.type';
@@ -14,6 +15,7 @@ const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
   passes.light.run({ ...shared, target: lit, textures: { u_picture: picture, u_mask: mask, u_lit: blank } });
   const textures = { u_picture: picture, u_mask: mask, u_lit: lit.texture };
   passes.picture.run({ ...shared, target: screen, isFlipped: true, textures });
+  drawMist(passes.mist, frame.state, { gl, world: frame.world, size: frame.mask, share: frame.share, mask, lit: lit.texture });
   if (frame.state.rain <= 0) return;
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

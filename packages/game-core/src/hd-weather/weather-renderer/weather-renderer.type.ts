@@ -11,6 +11,15 @@ interface WeatherFrame {
   share: number;
 }
 
+interface AirDrawing {
+  gl: WebGL2RenderingContext;
+  world: readonly [x: number, y: number];
+  size: { width: number; height: number };
+  share: number;
+  mask: WebGLTexture;
+  lit: WebGLTexture;
+}
+
 interface WeatherRenderer {
   resize: (width: number, height: number) => void;
   render: (frame: WeatherFrame) => void;
@@ -22,6 +31,7 @@ interface WeatherPasses {
   picture: GlPass;
   rain: GlPass;
   clouds: GlPass;
+  mist: GlPass;
 }
 
 interface WeatherGl {
@@ -34,4 +44,4 @@ interface WeatherGl {
   lit: Layer | null;
 }
 
-export type { WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };
+export type { AirDrawing, WeatherFrame, WeatherGl, WeatherPasses, WeatherRenderer };

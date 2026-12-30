@@ -6,7 +6,7 @@ import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
 import { keepPace } from './keep-pace';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
-import { LESS_MOTION_QUERY, WEATHER_USER } from './useHdWeatherLoop.constants';
+import { DRAWN_LAYERS, LESS_MOTION_QUERY, WEATHER_USER } from './useHdWeatherLoop.constants';
 import type { HdWeatherLoopParams, WeatherPicture } from './useHdWeatherLoop.type';
 import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitPace } from './useShadowCastingLoop.type';
@@ -35,7 +35,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
     onFrame: ({ renderer: weather, fxCanvas, time }) => {
       const arm = (isOn: boolean): void => {
         if (armedRef.current === isOn) return;
-        armHdWeather(isOn ? ['rain'] : []);
+        armHdWeather(isOn ? DRAWN_LAYERS : []);
         armLightScene(WEATHER_USER, isOn ? 'record' : 'off');
         armedRef.current = isOn;
       };
