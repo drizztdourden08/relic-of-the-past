@@ -293,18 +293,28 @@
       "outline": null,
       "parts": [
         {
-          "id": "p0",
+          "id": "part-1",
           "x": 0,
           "y": 0,
           "width": 16,
           "height": 16,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 0,
-          "rise": 8,
+          "front": 2,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 8,
+              "height": 8,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
         }
       ],
       "lamps": []
@@ -649,13 +659,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 7,
-          "rise": 0,
+          "front": 2,
+          "rise": 2,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 22,
+              "cut": 8,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -689,15 +709,121 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 32,
-          "height": 32,
-          "shape": "round",
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
           "front": 2,
-          "rise": 16,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-2",
+          "x": 17,
+          "y": 0,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-3",
+          "x": 0,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-4",
+          "x": 17,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-5",
+          "x": 8,
+          "y": 8,
+          "width": 16,
+          "height": 16,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 4,
+          "rise": 4,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 8,
+              "height": 8,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
         }
       ]
     },
@@ -1115,13 +1241,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 13,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 6,
+              "y": 6,
+              "width": 20,
+              "height": 20,
+              "cut": 4,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -1646,13 +1782,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
           "front": 3,
-          "rise": 13,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 6,
+              "y": 6,
+              "width": 20,
+              "height": 20,
+              "cut": 4,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -5900,16 +6046,34 @@
         {
           "id": "part-1",
           "x": 0,
-          "y": 0,
+          "y": 8,
           "width": 48,
-          "height": 56,
-          "shape": "round",
+          "height": 48,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 18,
+          "front": 5,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 9,
+              "y": 7,
+              "width": 30,
+              "height": 24,
+              "cut": 9,
+              "rise": 5
+            },
+            {
+              "x": 17,
+              "y": 10,
+              "width": 13,
+              "height": 12,
+              "cut": 4,
+              "rise": 4
+            }
+          ]
         }
       ]
     },
@@ -8140,13 +8304,31 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "round",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 4,
-          "rise": 14,
+          "front": 5,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 24,
+              "height": 16,
+              "cut": 7,
+              "rise": 4
+            },
+            {
+              "x": 10,
+              "y": 1,
+              "width": 12,
+              "height": 9,
+              "cut": 4,
+              "rise": 4
+            }
+          ]
         }
       ]
     },
@@ -14987,13 +15169,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 7,
-          "rise": 0,
+          "front": 2,
+          "rise": 2,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 22,
+              "cut": 8,
+              "rise": 5
+            }
+          ]
         }
       ]
     },
@@ -15060,15 +15252,121 @@
           "id": "part-1",
           "x": 0,
           "y": 0,
-          "width": 32,
-          "height": 32,
-          "shape": "round",
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 3,
-          "rise": 13,
+          "front": 2,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-2",
+          "x": 17,
+          "y": 0,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-3",
+          "x": 0,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-4",
+          "x": 17,
+          "y": 17,
+          "width": 15,
+          "height": 15,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 2,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 7,
+              "height": 7,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
+        },
+        {
+          "id": "part-5",
+          "x": 8,
+          "y": 8,
+          "width": 16,
+          "height": 16,
+          "shape": "stepped",
+          "outline": "pixels",
+          "material": "solid",
+          "front": 4,
+          "rise": 4,
+          "flatTop": 0,
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 3,
+              "width": 8,
+              "height": 8,
+              "cut": 2,
+              "rise": 3
+            }
+          ]
         }
       ]
     },
@@ -15137,13 +15435,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 0,
+          "front": 3,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 24,
+              "cut": 5,
+              "rise": 3
+            }
+          ]
         }
       ]
     },
@@ -15742,16 +16050,34 @@
         {
           "id": "part-1",
           "x": 0,
-          "y": 0,
+          "y": 8,
           "width": 48,
-          "height": 56,
-          "shape": "round",
+          "height": 48,
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 18,
+          "front": 5,
+          "rise": 5,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 9,
+              "y": 7,
+              "width": 30,
+              "height": 24,
+              "cut": 9,
+              "rise": 5
+            },
+            {
+              "x": 17,
+              "y": 10,
+              "width": 13,
+              "height": 12,
+              "cut": 4,
+              "rise": 4
+            }
+          ]
         }
       ]
     },
@@ -25523,13 +25849,23 @@
           "y": 0,
           "width": 32,
           "height": 32,
-          "shape": "block",
+          "shape": "stepped",
           "outline": "pixels",
           "material": "solid",
-          "front": 8,
-          "rise": 0,
+          "front": 3,
+          "rise": 3,
           "flatTop": 0,
-          "lift": 0
+          "lift": 0,
+          "tiers": [
+            {
+              "x": 4,
+              "y": 4,
+              "width": 24,
+              "height": 24,
+              "cut": 5,
+              "rise": 3
+            }
+          ]
         }
       ]
     },

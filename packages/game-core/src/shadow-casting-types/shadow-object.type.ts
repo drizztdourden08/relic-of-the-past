@@ -1,7 +1,16 @@
 /* @layer shared-types @kind types */
-type PartShape = 'block' | 'roof' | 'round' | 'upright' | 'flat';
+type PartShape = 'block' | 'roof' | 'round' | 'upright' | 'flat' | 'stepped';
 type PartOutline = 'pixels' | 'box' | 'oval';
 type PartMaterial = 'solid' | 'leaves' | 'water' | 'glow';
+
+interface PartTier {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  cut: number;
+  rise: number;
+}
 
 interface ShadowPart {
   id: string;
@@ -17,6 +26,7 @@ interface ShadowPart {
   flatTop: number;
   lift: number;
   gap?: number;
+  tiers?: PartTier[];
   above?: number;
 }
 
@@ -41,4 +51,4 @@ interface ShadowObject {
   lamps: ObjectLamp[];
 }
 
-export type { ObjectLamp, PartMaterial, PartOutline, PartShape, ShadowObject, ShadowPart };
+export type { ObjectLamp, PartMaterial, PartOutline, PartShape, PartTier, ShadowObject, ShadowPart };
