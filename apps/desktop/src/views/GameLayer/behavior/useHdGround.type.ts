@@ -1,9 +1,10 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
-import type { GroundRenderer, LiveGround } from '@rotp/game-core';
+import type { GroundRenderer, GroundScene, LiveGround, PlainPicture } from '@rotp/game-core';
 import type { LitPace } from './useShadowCastingLoop.type';
 
 type PictureNow = (time: number) => HTMLCanvasElement | null;
+type PlainNow = (plain: PlainPicture) => HTMLCanvasElement | null;
 
 interface GroundParams {
   status: string;
@@ -30,6 +31,12 @@ interface GroundFrame extends Omit<GroundPicture, 'dispose' | 'pace'> {
 interface ShownPicture {
   time: number;
   canvas: HTMLCanvasElement | null;
+  scene: GroundScene | null;
 }
 
-export type { GroundFrame, GroundParams, GroundPicture, PictureNow, ShownPicture };
+interface HdGround {
+  pictureNow: PictureNow;
+  plainNow: PlainNow;
+}
+
+export type { GroundFrame, GroundParams, GroundPicture, HdGround, PictureNow, PlainNow, ShownPicture };

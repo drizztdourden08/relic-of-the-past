@@ -6,7 +6,7 @@ import { PRESS_CELL_PX, PRESS_COLS, PRESS_ROWS } from '../ground-sway';
 import type { GroundGl, GroundScene, ShownBake } from './ground-renderer.type';
 
 const drawLiving = ({ gl, living }: GroundGl, scene: GroundScene, bakes: readonly ShownBake[]): WebGLTexture | null => {
-  const grown = bakes.filter(({ bake }) => bake.parts.hasGrass);
+  const grown = bakes.filter(({ bake }) => bake.parts.hasGrass && !bake.isRoom);
   if (!living || scene.isStill || grown.length === 0) return null;
   const { left, top, time, movers, wind } = scene, { width, height } = scene.mask;
   const press = living.press.step({ left, top, time, movers });

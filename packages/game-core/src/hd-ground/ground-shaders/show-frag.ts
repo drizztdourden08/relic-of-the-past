@@ -16,6 +16,7 @@ uniform float u_isFirst;
 uniform float u_isLiving;
 uniform float u_bright;
 uniform float u_mixed;
+uniform float u_isRoom;
 uniform vec4 u_footRows[49];
 uniform vec4 u_shade;
 
@@ -53,6 +54,8 @@ float shadeAt(ivec2 at, ivec2 frame) {
   return isHighAt(frame + way * 2) ? 1.0 - u_shade.z * 0.55 : 1.0;
 }
 
+float mostOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
+
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
   vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
@@ -66,6 +69,7 @@ void main() {
   }
   vec3 before = texelFetch(u_palette, ivec2(int(shown), 0), 0).rgb;
   float share = distance(color, before * u_bright) > 0.03 ? u_mixed : 1.0;
+  if (u_isRoom > 0.5) share *= clamp(mostOf(color) / max(mostOf(before * u_bright), 0.004), 0.0, 1.0);
   vec3 after = toneAt(tone - 1) * (owner.r <= 2u ? shadeAt(at, frame) : 1.0);
   o_color.rgb = clamp(color + (after - before) * u_bright * share, 0.0, 1.0);
 }

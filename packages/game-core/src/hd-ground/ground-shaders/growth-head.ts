@@ -26,6 +26,7 @@ uniform sampler2D u_field;
 uniform sampler2D u_land;
 uniform usampler2D u_surface;
 uniform float u_hasSand;
+uniform float u_isRoom;
 uniform float u_isAside;
 uniform vec2 u_shift;
 const int DRY = 1;

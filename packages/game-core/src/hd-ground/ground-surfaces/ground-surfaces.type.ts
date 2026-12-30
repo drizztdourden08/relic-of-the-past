@@ -23,6 +23,14 @@ interface GroundParts {
   hasStone: boolean;
 }
 
+interface FloorLand {
+  slot: number;
+  row: number;
+  isSand: boolean;
+  base: number;
+  inks: readonly number[];
+}
+
 interface SurfaceMap {
   bytes: Uint8Array;
   pairs: Pairs;
@@ -30,6 +38,7 @@ interface SurfaceMap {
   hasDry: boolean;
   hasSand: boolean;
   growth: GrowthInks | null;
+  floors: readonly FloorLand[] | null;
 }
 
 interface SurfaceDraft {
@@ -42,4 +51,4 @@ interface SurfaceDraft {
 
 type SurfaceStep = () => boolean;
 
-export type { GrowthInks, GroundParts, InkPair, Pairs, SurfaceDraft, SurfaceLook, SurfaceMap, SurfaceStep };
+export type { FloorLand, GrowthInks, GroundParts, InkPair, Pairs, SurfaceDraft, SurfaceLook, SurfaceMap, SurfaceStep };
