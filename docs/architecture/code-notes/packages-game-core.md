@@ -878,6 +878,7 @@ token measures by its slot.
 
 - The armed state of every gate a randomizer session opens and closes, one record instead of a dozen module level booleans. `SessionGate` names each gate the way its setter is spelled.
 - They share one contract: the host arms a gate when it has something for the core to apply (a table with entries, a profile, a plan, a live session) and disarms it when that goes away, then pushes features word 3 again so the bit latches into WRAM.
+- The bit reaches the core one frame after the host asked for it, and a session arms its item tables in the same tick. So an item table of the core works in one of two ways. It records what it is given and checks the item at the pick-up (chests, drops, standing items, givers, shops). Or it checks the item when it is armed, and then asks `GameHook_ForeignSentinelRequested` beside `GameHook_IsVirtualGrantId` (fairy ponds, minigames). With the second question alone, the item of another player is refused and the whole table stays empty.
 - Nothing here decides what a gate means. packages/game-core/src/live-settings-flags maps each one to its features.h bit and strips every one of them under Vanilla Safe.
 - Kept out of packages/game-core/src/live-settings-flags because each gate arrived there as its own `let` plus its own setter, and twelve copies of the same two lines pushed that file past its size policy.
 

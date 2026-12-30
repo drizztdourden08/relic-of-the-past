@@ -80,7 +80,8 @@ int WasmSetMinigameList(int game, const uint8 *bytes, int len, int tail) {
 EMSCRIPTEN_KEEPALIVE
 int WasmSetMinigameItem(int game, int number, int new_item, int msg, int fire_id) {
   if (game < 0 || game >= kMinigames || number < 0 || number >= kMinigame_MaxItems) return 0;
-  if (new_item >= kResult_Ids && !GameHook_IsVirtualGrantId(new_item)) return 0;
+  // The item of another player is asked on the requested gate: the latched one follows a frame later.
+  if (new_item >= kResult_Ids && !GameHook_IsVirtualGrantId(new_item) && !GameHook_ForeignSentinelRequested(new_item)) return 0;
   g_items[game][number] = (MinigameItem){true, (uint8)new_item, (int16)msg, (int16)fire_id};
   return 1;
 }

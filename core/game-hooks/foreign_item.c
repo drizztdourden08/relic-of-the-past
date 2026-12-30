@@ -59,6 +59,8 @@ bool GameHook_IsForeignGrantId(uint8 item) {
 
 // A setter that validates at arm time reads the host's requested word: the latched one only
 // follows a frame later, and the session raises the gate in the same tick it arms the plan.
+// Every setter that checks an item id must ask this beside GameHook_IsVirtualGrantId, or it refuses
+// the item of another player at the start (wish_pond_plan.c, minigames/minigame_lists.c).
 bool GameHook_ForeignSentinelRequested(uint8 item) {
   return IsForeignId(item) && (g_wanted_gate_words[5] & kFeatures5_ApOnline) != 0;
 }
