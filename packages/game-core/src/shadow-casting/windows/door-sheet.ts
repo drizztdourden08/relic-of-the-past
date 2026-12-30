@@ -10,10 +10,10 @@ const between = (from: number, to: number, value: number): number => {
 };
 
 const lightAt = (down: number, aside: number): number => {
-  const { back, room, floor, floorFrom, floorSoft, frame, narrow } = DOOR_INSIDE;
+  const { back, room, roomFull, floor, floorFrom, floorSoft, frame, narrow } = DOOR_INSIDE;
   const inside = between(0, frame, aside), toBack = Math.min(1, Math.max(0, (1 - down) / (1 - floorFrom)));
   const ground = between(floorFrom, floorFrom + floorSoft, down) * between(toBack * narrow, toBack * narrow + 0.12, aside);
-  return back + (room * between(0, 0.95, down) + floor * ground) * inside;
+  return back + (room * between(0, roomFull, down) + floor * ground) * inside;
 };
 
 const doorSheet = ({ color, strength }: DoorKind, { left, top, right, bottom, pixels }: OpenHole, size: PatchSize, at: { x: number; y: number }): LightSheet => {
