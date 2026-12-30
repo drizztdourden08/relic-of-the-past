@@ -11,6 +11,7 @@ import { floorUnder } from './floor-under';
 import { flameLamps } from './flame-lamps';
 import { glassPixels } from './glass-pixels';
 import { hangWalks } from './hang-walks';
+import { keepDoorways } from './keep-doorways';
 import { markFires } from './mark-fires';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
@@ -35,6 +36,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   const outside = outsideCells(levels.isRoof, fix);
   markRoof(draft.sky, outside);
   outsidePixels(draft.sky, outside, shown.pictures);
+  keepDoorways(draft.sky, lights);
   for (const pixel of surround) draft.sky[pixel] = ROOF_MARK;
   draft.leaves.set(roomOpenness(levels.isWall));
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, colorAt)];
