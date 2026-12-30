@@ -1,4 +1,5 @@
 /* @layer renderer-lib @kind types */
+import type { CheckSpot } from '@rotp/randomizer';
 import type { AtlasCheckRecord } from '@rotp/game-data/world-atlas';
 import type { PathHidden } from '@rotp/features';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
@@ -30,6 +31,7 @@ interface PathOrder {
   cameFrom: number | null;
   seenRooms: readonly number[];
   has: Omit<Possessions, 'cameFrom'>;
+  spots: Readonly<Record<string, CheckSpot>>;
 }
 
 interface PathOrderSlip extends PathOrder {

@@ -17,6 +17,7 @@
 // when follower 4 is with him or a death is pending; both are held back for the load.
 #include "game_hooks_internal.h"
 #include "dev_teleport.h"
+#include "gba_alttp.h"
 #include "src/player.h"
 #include "src/tagalong.h"
 #include "src/load_gfx.h"
@@ -123,7 +124,7 @@ int WasmDevTeleportRoom(int room, int entrance, int x, int y, int facing, int fl
   int state = DevTeleport_Begin();
   if (state != kDevTp_Ok) return DevTeleport_Report(state);
   bool same = player_is_indoors && dungeon_room_index == room && !(flags & kDevTpFlag_Reload);
-  if (room < 0 || room >= kRoomCount || facing > 3) return DevTeleport_Report(kDevTp_BadArgument);
+  if (room < 0 || (room >= kRoomCount && !GbaAlttp_IsBankRoom((uint16)room)) || facing > 3) return DevTeleport_Report(kDevTp_BadArgument);
   if (!same) {
     int first = WasmDevEntranceRoom(entrance);
     if (first < 0 || ((first ^ room) & 0xff00)) return DevTeleport_Report(kDevTp_BadArgument);
