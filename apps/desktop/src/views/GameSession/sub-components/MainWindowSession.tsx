@@ -15,6 +15,7 @@ import { GameSessionOverlays } from './GameSessionOverlays';
 import { useGameLocale } from '../behavior/useGameLocale';
 import { useGameSessionValue } from '../behavior/useGameSessionValue';
 import { useMarkedRebuilds } from '../behavior/useMarkedRebuilds';
+import { useHostedRoom } from '@app/shell/useHostedRoom';
 import { useRaceLobbyLink } from '@app/shell/useRaceLobbyLink';
 import { useRaceRoomLink } from '@app/shell/useRaceRoomLink';
 import type { GameSessionProps } from '../GameSession.type';
@@ -28,6 +29,7 @@ const MainWindowSession = (props: GameSessionProps) => {
   useMarkedRebuilds();
   useLeaveGuard();
   useRaceLobbyLink();
+  useHostedRoom();
   useRaceRoomLink();
   useBuildInfoAtStart();
   const value = useGameSessionValue();

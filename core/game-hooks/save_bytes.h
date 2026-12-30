@@ -201,6 +201,10 @@
 #define SRM_FLIGHT_BEEN_COUNT 2
 #define SRM_FLIGHT_DARK_SEEN 0xF4DA
 
+// ─── 0xF4DB-0xF4DC: one_hit.c, the seconds a seed's one hit has waited ───
+// Counted only while the seed waits for a number of minutes, and only in play. Zero in every other file.
+#define SRM_ONE_HIT_SECONDS 0xF4DB
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -269,8 +273,10 @@ _Static_assert(SRM_TELLER >= SRM_GROVE_RESULTS_READ + SRM_GROVE_RESULTS_READ_COU
                "what the fortune tellers sold overlaps the games in the grove");
 _Static_assert(SRM_FLIGHT_BEEN >= SRM_TELLER + SRM_TELLER_COUNT && SRM_FLIGHT_DARK_SEEN >= SRM_FLIGHT_BEEN + SRM_FLIGHT_BEEN_COUNT,
                "the bytes of the flights overlap what the fortune tellers sold or each other");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_FLIGHT_DARK_SEEN + 1,
-               "the Four Sword parts overlap the bytes of the flights");
+_Static_assert(SRM_ONE_HIT_SECONDS >= SRM_FLIGHT_DARK_SEEN + 1,
+               "the wait of the one hit overlaps the bytes of the flights");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_ONE_HIT_SECONDS + 2,
+               "the Four Sword parts overlap the wait of the one hit");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

@@ -2,7 +2,7 @@
 import { ITEM } from '../../../item-ids';
 import { allOf, anyOf, either, hasBigKey, hasItem, hasKeys, placedAt } from '../../combinators';
 import {
-  arrows, bombs, canActivateCrystalSwitch, hasFireSource, hasSword, hearts,
+  arrows, bombs, canActivateCrystalSwitch, hasFireSource, hasSword, hearts, mayBeHurtInDungeons,
 } from '../../helper-rules';
 import { actGate } from '../../../events';
 import { dungeonBossDefeat } from '../bosses';
@@ -36,7 +36,7 @@ const MIRE_RULES: readonly RuleEntry[] = [
   {
     kind: 'location', target: 'check-212', mode: 'set',
     rule: anyOf(
-      hearts(4),
+      allOf(mayBeHurtInDungeons, hearts(4)),
       hasItem(ITEM.caneOfByrna),
       hasItem(ITEM.cape),
     ),
