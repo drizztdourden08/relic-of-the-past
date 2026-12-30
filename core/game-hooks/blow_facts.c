@@ -11,7 +11,14 @@
 #define BUTTON_HELD 0x80
 #define LAST_SWING_FRAME 8
 
-enum { kBlow_LinkX, kBlow_LinkY, kBlow_Facing, kBlow_Sword, kBlow_SwingFrame, kBlow_IsSpinning, kBlow_Bombs, kBlow_BombWords = 3 };
+enum { kBlow_LinkX,
+       kBlow_LinkY,
+       kBlow_Facing,
+       kBlow_Sword,
+       kBlow_SwingFrame,
+       kBlow_IsSpinning,
+       kBlow_Bombs,
+       kBlow_BombWords = 3 };
 
 static int s_facts[kBlow_Bombs + ANCILLA_SLOTS * kBlow_BombWords];
 
