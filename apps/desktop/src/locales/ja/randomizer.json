@@ -435,5 +435,13 @@
   "notice.many.goals": "ゴール達成{count, plural, other {#}}件",
   "notice.many.releases": "リリースとコレクト{count, plural, other {#}}件",
   "notice.many.deaths": "死亡{count, plural, other {#}}回",
-  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件"
+  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件",
+  "lobby.failure.setup-unavailable": "設定データを取得できませんでした。",
+  "lobby.failure.setup-mismatch": "設定データがハッシュと一致しません。",
+  "lobby.failure.setup-check": "設定を確認できませんでした。",
+  "lobby.failure.build-unanswered": "サーバーがこのビルドの確認を求めましたが、応答が送られませんでした。",
+  "lobby.failure.sign-failed": "ロビーへのメッセージに署名できませんでした。",
+  "export.seedText.description": "事前に決めた値のもとになったプロフィールのシード。",
+  "export.preRolled.description": "アプリがこのプロフィールのために決めた値とワールド。アプリが書き込みます。",
+  "lobby.code.placeholder": "XXXX"
 }

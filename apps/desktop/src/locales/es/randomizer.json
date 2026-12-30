@@ -435,5 +435,13 @@
   "notice.many.goals": "{count, plural, one {# objetivo completado} other {# objetivos completados}}",
   "notice.many.releases": "{count, plural, one {# liberación o recogida} other {# liberaciones y recogidas}}",
   "notice.many.deaths": "{count, plural, one {# muerte} other {# muertes}}",
-  "notice.many.chats": "{count, plural, one {# mensaje de chat} other {# mensajes de chat}}"
+  "notice.many.chats": "{count, plural, one {# mensaje de chat} other {# mensajes de chat}}",
+  "lobby.failure.setup-unavailable": "No se pudieron obtener los datos de configuración.",
+  "lobby.failure.setup-mismatch": "Los datos de configuración no coinciden con su hash.",
+  "lobby.failure.setup-check": "No se pudo comprobar la configuración.",
+  "lobby.failure.build-unanswered": "El servidor pidió comprobar esta compilación y no se envió respuesta.",
+  "lobby.failure.sign-failed": "No se pudo firmar un mensaje para la sala.",
+  "export.seedText.description": "La seed del perfil de la que salieron los valores sorteados de antemano.",
+  "export.preRolled.description": "Los valores y el mundo que la aplicación sorteó para este perfil. Los escribe la aplicación.",
+  "lobby.code.placeholder": "XXXX"
 }

@@ -2,13 +2,14 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Button, Card, Flex, Select, Slider } from '@drizztdourden08/tessera/primitives';
 import type { TouchEmit } from '@rotp/features';
+import { emitName } from '@app/input/emit-name';
 import {
+  ALL_EMITS,
   BUTTON_HEIGHT_RANGE,
   BUTTON_RADIUS_RANGE,
   BUTTON_SCALE_RANGE,
   BUTTON_WIDTH_RANGE,
 } from '../../TouchLayoutEditor.constants';
-import { EMIT_OPTIONS } from './TouchButtonCard.constants';
 import './TouchButtonCard.css';
 import type { TouchButtonCardProps } from './TouchButtonCard.type';
 
@@ -23,7 +24,7 @@ const TouchButtonCard = (props: TouchButtonCardProps) => {
         <Select
           size="sm"
           aria-label={t('views-touch-controls:button.sends')}
-          options={EMIT_OPTIONS}
+          options={ALL_EMITS.map((emit) => ({ value: emit, label: emitName(emit, t) }))}
           value={button.emit}
           onChange={(value) => onEmit(value as TouchEmit)}
         />

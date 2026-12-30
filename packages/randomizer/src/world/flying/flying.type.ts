@@ -32,4 +32,4 @@ interface Flying {
   dark: FlyingPlaces;
 }
 
-export type { Flying, FlyingCommon, FlyingFields, FlyingPlaces, FlyingSetting, FlyingWorld };
+export type { Flying, FlyingCommon, FlyingFields, FlyingSetting, FlyingWorld };

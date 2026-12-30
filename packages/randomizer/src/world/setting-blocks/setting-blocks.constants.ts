@@ -5,6 +5,7 @@ import { GROVE_BLOCKS } from '../grove';
 import { MEDALLION_BLOCK } from '../medallions/medallion-block.constants';
 import { MINIGAME_BLOCKS } from '../minigames/blocks';
 import { SELLER_BLOCK } from '../sellers/seller-block.constants';
+import { TRICK_BLOCK } from '../tricks/trick-block.constants';
 import { BUSH_BLOCK } from '../bushes/bush-block.constants';
 import { FLYING_BLOCK } from '../flying/flying-block.constants';
 import { GEAR_BLOCK } from '../start-gear/gear-block.constants';
@@ -18,7 +19,7 @@ import type { OptionSeed } from '../options.type';
 
 const SETTING_BLOCKS: readonly SettingBlock[] = [
   START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
-  TELLER_BLOCK, FLYING_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS,
+  TELLER_BLOCK, FLYING_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK,
 ];
 
 const SETTING_BLOCK_SEEDS: readonly OptionSeed[] = SETTING_BLOCKS.flatMap(settingSeedsOf);

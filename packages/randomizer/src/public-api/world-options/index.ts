@@ -50,7 +50,6 @@ export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../wo
 export { priceLabelOf } from '../../world/shops/shop-price-native';
 export { BUSH_CONTENTS, BUSH_ENEMIES } from '../../world/bushes';
 export type { BushRules, SeedBushes } from '../../world/bushes';
-export type { Flying } from '../../world/flying';
 export { NEW_SEED_VALUES, NO_START_GEAR } from '../../world/start-of-game';
 export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
 export { KEY_SHOPS } from '../../world/universal-keys';
@@ -61,6 +60,8 @@ export type { SeedTellers, Teller, TellerChoice, TellerHelp, TellerOffer, Teller
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';
 export type { BuiltInPreset } from '../../world/option-presets';
+export { trickNamesLine, tricksOf } from '../../world/tricks';
+export type { LogicTrickId } from '../../world/tricks';
 export { SETTING_BLOCKS, SETTING_BLOCK_KEYS } from '../../world/setting-blocks';
 export { SHARED_PLACE, balancedShares, fieldValueIs, isSameSetting, settingKeysOf, settingOfPlace, settingOfPreset, settingOfValues, valuesOfSetting } from '../../world/setting-pattern';
 export type { BlockSetting, FieldValue, FieldValues, NumberField, RangeField, SettingBlock, SettingField, SettingFields } from '../../world/setting-pattern';

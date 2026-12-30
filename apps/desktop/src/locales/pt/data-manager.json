@@ -495,5 +495,6 @@
   "lobby.seats-free": "{free} de {total} vagas livres",
   "settings-sections.label.grove-games": "Jogos na clareira",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "Os valores iniciais desta parte."
+  "option-tabs.preset-start": "Os valores iniciais desta parte.",
+  "option-tabs.tricks": "Truques"
 }

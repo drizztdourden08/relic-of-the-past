@@ -11,6 +11,9 @@ import { crystalsOf } from './crystals-of';
 import { retroNeed } from './retro-need';
 import type { RuleOptionKey } from '../rule-node.type';
 import type { OptionReader } from '../rules.type';
+import type { LogicTrickId } from '../../tricks/trick-logic.type';
+
+const asksFor = (trick: LogicTrickId): OptionReader => (world) => world.options.tricks?.includes(trick) === true;
 
 const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'storyGates.pedestal': (world) => storyGatesOf(world).pedestal,
@@ -48,6 +51,15 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'start.open': (world) => world.options.openStart === true,
   'medallions.mire': (world) => world.options.medallions.mire,
   'medallions.turtleRock': (world) => world.options.medallions.turtleRock,
+  'tricks.hover': asksFor('hover'),
+  'tricks.bomb-jump': asksFor('bomb-jump'),
+  'tricks.desert-clip': asksFor('desert-clip'),
+  'tricks.ow-boots-clip': asksFor('ow-boots-clip'),
+  'tricks.spectacle-clip': asksFor('spectacle-clip'),
+  'tricks.floating-clip': asksFor('floating-clip'),
+  'tricks.bumper-clip': asksFor('bumper-clip'),
+  'tricks.turtle-clip': asksFor('turtle-clip'),
+  'tricks.dmd': asksFor('dmd'),
 };
 
 const RULE_OPTION_KEYS = Object.keys(RULE_OPTIONS) as RuleOptionKey[];

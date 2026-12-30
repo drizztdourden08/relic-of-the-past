@@ -11,6 +11,7 @@ import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
 import { startOfGame } from '../start-of-game';
 import { tellersOfSeed } from '../tellers';
+import { tricksOf } from '../tricks';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
 
@@ -31,6 +32,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     flying: flyingOfSeed(seed, values),
     sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
     tellers: tellersOfSeed(seed, values),
+    tricks: tricksOf(values),
   };
   return Object.fromEntries(Object.entries(twists).filter(isSet));
 };

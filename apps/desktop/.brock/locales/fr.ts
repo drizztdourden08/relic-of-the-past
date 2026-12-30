@@ -24,6 +24,7 @@ import app_fr_input from '../../src/locales/fr/input.json';
 import app_fr_language_editor from '../../src/locales/fr/language-editor.json';
 import app_fr_language_names from '../../src/locales/fr/language-names.json';
 import app_fr_light_studio from '../../src/locales/fr/light-studio.json';
+import app_fr_mcp from '../../src/locales/fr/mcp.json';
 import app_fr_msu_studio from '../../src/locales/fr/msu-studio.json';
 import app_fr_msu from '../../src/locales/fr/msu.json';
 import app_fr_nav_labels from '../../src/locales/fr/nav-labels.json';
@@ -128,6 +129,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'language-editor', kind: 'app', messages: app_fr_language_editor },
   { locale: 'fr', namespace: 'language-names', kind: 'app', messages: app_fr_language_names },
   { locale: 'fr', namespace: 'light-studio', kind: 'app', messages: app_fr_light_studio },
+  { locale: 'fr', namespace: 'mcp', kind: 'app', messages: app_fr_mcp },
   { locale: 'fr', namespace: 'msu-studio', kind: 'app', messages: app_fr_msu_studio },
   { locale: 'fr', namespace: 'msu', kind: 'app', messages: app_fr_msu },
   { locale: 'fr', namespace: 'nav-labels', kind: 'app', messages: app_fr_nav_labels },
