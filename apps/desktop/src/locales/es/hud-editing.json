@@ -188,5 +188,6 @@
   "summary.radial": "radial",
   "summary.inset": "interior",
   "toolbar.map": "Mapa",
-  "toolbar.map.hint": "El suelo alrededor de Link o un piso de una mazmorra."
+  "toolbar.map.hint": "El suelo alrededor de Link o un piso de una mazmorra.",
+  "toolbar.clock": "Reloj del día"
 }

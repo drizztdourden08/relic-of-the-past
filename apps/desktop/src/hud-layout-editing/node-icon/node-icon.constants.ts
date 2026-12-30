@@ -20,6 +20,7 @@ import repeatIcon from '@iconify-icons/lucide/repeat';
 import rowsIcon from '@iconify-icons/lucide/rows';
 import splineIcon from '@iconify-icons/lucide/spline';
 import squareDotIcon from '@iconify-icons/lucide/square-dot';
+import sunMoonIcon from '@iconify-icons/lucide/sun-moon';
 import timerIcon from '@iconify-icons/lucide/timer';
 import typeIcon from '@iconify-icons/lucide/type';
 import type { IconifyIcon } from '@iconify/types';
@@ -50,6 +51,7 @@ const NODE_ICONS: Readonly<Record<string, IconifyIcon>> = {
   rupee: gemIcon,
   map: mapIcon,
   'map-sign': mapIcon,
+  clock: sunMoonIcon,
   part: puzzleIcon,
 };
 

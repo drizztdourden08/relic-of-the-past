@@ -1,3 +1,4 @@
 /* @layer shared-game-data @kind barrel */
 export { groundLevelsOf } from './ground-levels-of';
-export type { GroundCell, GroundLevels } from './ground-levels.type';
+export { roomGroundLevelsOf } from './room-ground-levels-of';
+export type { GroundCell, GroundLevels, RoomGroundCell, RoomGroundLevels } from './ground-levels.type';

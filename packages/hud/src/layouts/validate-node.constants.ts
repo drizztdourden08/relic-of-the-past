@@ -32,6 +32,7 @@ const SPEC_READERS: Readonly<Record<HudElementType, NodeSpecReader>> = {
   rupee: menuPartSpec('rupee'),
   map: menuPartSpec('map'),
   'map-sign': menuPartSpec('map-sign'),
+  clock: menuPartSpec('clock'),
   part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
 };
 

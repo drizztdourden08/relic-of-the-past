@@ -1,8 +1,9 @@
 /* @layer shared-game-data @kind constants */
-import type { GroundLevelFile } from './ground-levels.type';
+import type { GroundLevelFile, RoomGroundFile } from './ground-levels.type';
 
 const GROUND_LEVEL_FILES = import.meta.glob<GroundLevelFile>('../../../data/ground-levels.json', { eager: true, import: 'default' });
+const ROOM_GROUND_FILES = import.meta.glob<RoomGroundFile>('../../../data/room-ground-levels.json', { eager: true, import: 'default' });
 const LEVEL_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const LEVEL_RUN = /([a-z]+)(\d+)/g;
 
-export { GROUND_LEVEL_FILES, LEVEL_LETTERS, LEVEL_RUN };
+export { GROUND_LEVEL_FILES, LEVEL_LETTERS, LEVEL_RUN, ROOM_GROUND_FILES };

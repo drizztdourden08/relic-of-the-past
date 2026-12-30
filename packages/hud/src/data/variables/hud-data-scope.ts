@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { armorPercent } from '../armor-percent';
+import { hudClockScope } from './hud-clock-scope';
 import { hudMapScope } from './hud-map-scope';
 import { NOTHING_OWNED } from './owned-variables-table.constants';
 import { NOTHING_ON_SLOTS } from './slot-variables-table.constants';
@@ -42,6 +43,7 @@ const hudDataScope = (
   notice_has_picture: 0,
   streamer: streamer ? 1 : 0,
   button_size: USUAL_BUTTON_SIZE,
+  ...hudClockScope(),
   ...hudMapScope(),
   ...NOTHING_OWNED,
   ...NOTHING_ON_SLOTS,

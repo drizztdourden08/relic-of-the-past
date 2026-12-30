@@ -36,6 +36,8 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'notice_has_picture', note: { key: 'hud:variable.notice-has-picture.note' } },
   { name: 'streamer', note: { key: 'hud:variable.streamer.note' } },
   { name: 'button_size', note: { key: 'hud:variable.button-size.note' } },
+  { name: 'day_clock', note: { key: 'hud:variable.day-clock.note' } },
+  { name: 'day_hour', note: { key: 'hud:variable.day-hour.note' } },
   ...MAP_VARIABLES,
   ...OWNED_VARIABLES,
   ...SLOT_VARIABLES,
