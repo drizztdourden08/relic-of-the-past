@@ -1,3 +1,4 @@
 /* @layer bridge-wasm @kind barrel */
 export { createWaterRenderer } from './create-water-renderer';
-export type { WaterFrame, WaterPlace, WaterRenderer } from './water-renderer.type';
+export { waterGroundPass } from './water-ground-pass';
+export type { WaterRenderer } from './water-renderer.type';

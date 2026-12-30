@@ -18,6 +18,8 @@ enum {
   kLightScene_HideOvals = 2,
   // Names the room Link is in, too. Without it a room is reported as no place at all.
   kLightScene_Rooms = 4,
+  // Keeps the color number of every pixel, too (light_scene_entries.h).
+  kLightScene_Entries = 8,
 };
 
 enum {

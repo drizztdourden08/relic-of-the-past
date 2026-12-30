@@ -81,6 +81,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   linearFiltering: false,
   overworldEdgeEffect: false,
   postProcessingShadows: false,
+  hdWater: false,
   hideSpaceBeyondWalls: false,
   clearOldRoomEnemies: false,
   coloredRupees: false,

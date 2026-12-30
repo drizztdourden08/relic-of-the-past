@@ -19,6 +19,8 @@
   "overworld-edge-effect.description": "Wypełnia czarne ramki rozmytym odbiciem lustrzanym i animowanym zanikaniem zamiast jednolitej czerni",
   "light-and-shadows.label": "Światło i cienie",
   "light-and-shadows.description": "Nakłada na oryginalny obraz światło słońca, długie cienie i oświetlone okna. Na razie gotowe są zamek Hyrule, okolice domu Linka i kilka innych miejsc; pozostałe wyglądają jak wcześniej",
+  "hd-water.label": "Woda HD",
+  "hd-water.description": "Rysuje jeziora, rzeki i wodospady jako jedną ruchomą powierzchnię w kolorach gry. Głęboka i płytka woda pozostają na swoich miejscach. Działa z opcją Światło i cienie i bez niej.",
   "section.enhancements-items.title": "Przedmioty w świecie",
   "colored-rupees.label": "Kolorowe rupie",
   "colored-rupees.description": "Pokazuje rupie leżące w świecie jako zwykłe kolorowe klejnoty, jeden kolor na wartość, zamiast obrazka z kwotą obok",

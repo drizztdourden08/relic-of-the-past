@@ -15,7 +15,7 @@ const CGRAM_WORDS = 0x100;
 const ATTRIBUTE_BYTES = 0x200;
 const ROOM_FLOORS = 2;
 const ROOM_LIGHT = { isDark: 1, hasCone: 2, hasTorches: 4 } as const;
-const LIGHT_SCENE_FLAGS = { off: 0, record: 1, recordWithoutOvals: 3, recordAll: 5, recordAllWithoutOvals: 7 } as const;
+const LIGHT_SCENE_FLAGS = { off: 0, record: 1, recordWithoutOvals: 3, recordAll: 5, recordAllWithoutOvals: 7, recordAllWithEntries: 13 } as const;
 
 export {
   AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, HEADER, HEADER_WORDS, LIGHT_SCENE_FLAGS, MIST_OVERLAYS, RAIN_OVERLAY,

@@ -2,6 +2,7 @@
 // The mask of the light picture, written line by line while the frame is drawn (light_scene_mask.h).
 #include "game_hooks_internal.h"
 #include "light_scene.h"
+#include "light_scene_entries.h"
 #include "light_scene_mask.h"
 #include <stdlib.h>
 
@@ -78,6 +79,7 @@ void GameHook_LightSceneLine(const Ppu *ppu, int y) {
   if (row < 0 || row >= s_mask.height) return;
   const int first = kPpuExtraLeftRight - ppu->extraLeftRight;
   const PpuZbufType *z = ppu->bgBuffers[0].data + first;
+  LightEntries_Line(&s_mask, z, row);
   uint8 *out = s_mask.data + (size_t)row * s_mask.width * 2;
   for (int x = 0; x < s_mask.width; x++, out += 2) {
     const uint8 cast = LightCast_OfSlot(s_owner_line[first + x] - 1);

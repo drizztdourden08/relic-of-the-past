@@ -104,6 +104,7 @@ const DEFAULT_SETTINGS: GameSettings = {
 
   overworldEdgeEffect: true,
   postProcessingShadows: false,
+  hdWater: false,
   hideSpaceBeyondWalls: true,
   clearOldRoomEnemies: false,
 

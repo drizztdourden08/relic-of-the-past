@@ -1,43 +1,32 @@
 /* @layer bridge-wasm @kind types */
-import type { GlPass } from '../../shadow-casting/gl-passes';
-import type { FrameMask } from '../../shadow-casting/renderer';
+import type { GlPass, PassTarget } from '../../shadow-casting/gl-passes';
+import type { WaterScene } from '../live-water';
 import type { FieldPasses, WaterField } from '../water-field';
 import type { WaterGround } from '../water-ground';
 
-interface WaterPlace {
-  field: WaterField;
-  home: readonly [x: number, y: number];
+interface WaterGl {
+  gl: WebGL2RenderingContext;
+  bakes: FieldPasses;
+  surface: GlPass;
+  relief: GlPass;
+  entries: WebGLTexture;
+  fields: Map<WaterGround, WaterField>;
 }
 
-interface WaterFrame {
-  picture: TexImageSource;
-  mask: FrameMask;
-  entries: Uint8Array;
-  tones: Float32Array;
-  place: WaterPlace;
-  left: number;
-  top: number;
-  time: number;
-  brightness: number;
+interface SurfaceDraw {
+  scene: WaterScene;
+  pass: GlPass;
+  target: PassTarget;
+  picture: WebGLTexture;
+  mask: WebGLTexture;
+  isScreen: boolean;
   strength: number;
 }
 
 interface WaterRenderer {
-  bake: (ground: WaterGround) => WaterField;
-  drop: (field: WaterField) => void;
   resize: (width: number, height: number) => void;
-  render: (frame: WaterFrame) => void;
+  render: (picture: TexImageSource, scene: WaterScene) => void;
   dispose: () => void;
 }
 
-interface WaterGl {
-  gl: WebGL2RenderingContext;
-  quad: WebGLBuffer;
-  bakes: FieldPasses;
-  surface: GlPass;
-  picture: WebGLTexture;
-  mask: WebGLTexture;
-  entries: WebGLTexture;
-}
-
-export type { WaterFrame, WaterGl, WaterPlace, WaterRenderer };
+export type { SurfaceDraw, WaterGl, WaterRenderer };

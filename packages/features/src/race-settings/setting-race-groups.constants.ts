@@ -82,6 +82,7 @@ const SETTING_RACE_GROUPS = {
   linearFiltering: 'picture',
   overworldEdgeEffect: 'picture',
   postProcessingShadows: 'picture',
+  hdWater: 'picture',
   hideSpaceBeyondWalls: 'picture',
   clearOldRoomEnemies: 'picture',
   coloredRupees: 'picture',

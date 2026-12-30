@@ -19,6 +19,7 @@ uniform float u_zoom;
 uniform float u_time;
 uniform float u_bright;
 uniform float u_strength;
+uniform float u_isFirst;
 
 const float GRAIN = 2.0;
 vec3 tone(int kind) { return u_tones[kind].rgb; }

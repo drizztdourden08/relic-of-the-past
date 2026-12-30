@@ -19,6 +19,8 @@
   "overworld-edge-effect.description": "Rellena los bordes negros con un reflejo especular difuminado y un efecto de desvanecimiento animado en vez de negro liso",
   "light-and-shadows.label": "Luz y sombras",
   "light-and-shadows.description": "Pone luz del sol, sombras largas y ventanas iluminadas sobre la imagen original. Por ahora están preparados el castillo de Hyrule, los alrededores de la casa de Link y algunos lugares más; los demás se ven como antes",
+  "hd-water.label": "Agua HD",
+  "hd-water.description": "Dibuja lagos, ríos y cascadas como una sola superficie en movimiento, con los colores del juego. El agua honda y la poco profunda siguen en su sitio. Funciona con y sin Luz y sombras.",
   "section.enhancements-items.title": "Objetos en el mundo",
   "colored-rupees.label": "Rupias de colores",
   "colored-rupees.description": "Muestra las rupias del mundo como gemas de un solo color, un color por valor, en vez de la imagen con la cantidad escrita al lado",

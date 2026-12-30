@@ -3272,6 +3272,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.pack-replace-sfx': Record<never, never>;
     'data-manager:settings-sections.label.pixel-perfect': Record<never, never>;
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
+    'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
     'data-manager:settings-sections.label.reset-msu-at-title': Record<never, never>;
     'data-manager:settings-sections.label.resume-msu': Record<never, never>;
@@ -11885,6 +11886,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.dimFlashes': Record<never, never>;
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
     'search-words:setting.postProcessingShadows': Record<never, never>;
+    'search-words:setting.hdWater': Record<never, never>;
     'search-words:setting.coloredRupees': Record<never, never>;
     'search-words:setting.itemSheen': Record<never, never>;
     'search-words:setting.hideSpaceBeyondWalls': Record<never, never>;
@@ -12286,6 +12288,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:overworld-edge-effect.description': Record<never, never>;
     'settings-graphics:light-and-shadows.label': Record<never, never>;
     'settings-graphics:light-and-shadows.description': Record<never, never>;
+    'settings-graphics:hd-water.label': Record<never, never>;
+    'settings-graphics:hd-water.description': Record<never, never>;
     'settings-graphics:section.enhancements-items.title': Record<never, never>;
     'settings-graphics:colored-rupees.label': Record<never, never>;
     'settings-graphics:colored-rupees.description': Record<never, never>;
