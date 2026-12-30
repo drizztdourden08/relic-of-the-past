@@ -33,6 +33,17 @@ float shareOf(uint layer, uint entry, vec3 plain) {
   return distance(plain, colorOf(entry)) > 0.03 ? u_mixed : 1.0;
 }
 
+float dimmedBy(uint entry, vec3 plain) {
+  const vec3 weights = vec3(0.3, 0.55, 0.15);
+  return u_bright * clamp(dot(plain, weights) / max(dot(colorOf(entry), weights), 0.01), 0.0, 1.0);
+}
+
+float edgeShare(vec2 frame) {
+  vec2 low = mix(vec2(EDGE_PX), frame - u_drawn.xy, vec2(greaterThan(u_drawn.xy, vec2(0.0))));
+  vec2 high = mix(vec2(EDGE_PX), u_drawn.zw - frame, vec2(lessThan(u_drawn.zw, u_frame)));
+  return smoothstep(0.0, EDGE_PX, min(min(low.x, low.y), min(high.x, high.y)));
+}
+
 float sunkAt(vec2 frame, uint number) {
   if (number == 0u) return -1.0;
   for (int at = 0; at < 16; at += 1) {
