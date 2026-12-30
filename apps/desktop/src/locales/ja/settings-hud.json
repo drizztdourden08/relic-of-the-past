@@ -166,6 +166,8 @@
   "lang-map-labels.description": "ダンジョンマップと階数の表示が言語に合います。オフにすると米国版の画像になります。",
   "lang-ending-credits.label": "エンディングとスタッフロール",
   "lang-ending-credits.description": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。",
+  "hud-large.label": "大きく見やすく",
+  "hud-large.description": "文字を大きく太くし、暗い背景を付けます。小さい画面や動画向けです。",
   "hud-layout.label": "レイアウト",
   "hud-layout.description": "ゲームに表示されるモダンステータス表示のレイアウトです。使用中の操作プロフィールに保存されます。",
   "section.hud-maps.title": "地図",
