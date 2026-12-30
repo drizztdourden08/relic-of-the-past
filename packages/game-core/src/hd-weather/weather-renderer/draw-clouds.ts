@@ -3,9 +3,9 @@ import { cloudFloats } from './cloud-floats';
 import { rainVectors } from './rain-vectors';
 import type { WeatherFrame, WeatherGl } from './weather-renderer.type';
 
-const drawClouds = ({ gl, passes, mask }: WeatherGl, { state, world, mask: size, share }: WeatherFrame): void => {
+const drawClouds = ({ gl, passes, mask }: WeatherGl, { state, mask: size, share, ...air }: WeatherFrame): void => {
   if (state.clouds <= 0) return;
-  const { box, floats, vectors } = rainVectors(state, world, size);
+  const { box, floats, vectors } = rainVectors(state, { ...air, size });
   const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

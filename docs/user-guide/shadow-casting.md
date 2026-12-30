@@ -21,7 +21,7 @@ own game, and the light lies over it.
 - Ground has levels: a cliff throws its shadow on the ground below it, and light from below does not climb up.
 - A tree has two shadows: a small dark one at each root and a soft pale one from the crown.
 - Link gives light when he carries a light for dark rooms, such as the Lamp: more ahead of him than behind, and it swings after him when he turns.
-- At the end of an area the ground goes on beside it and sinks into the dark, so no edge shows on a wide screen.
+- At the end of an area the ground goes on beside it in the same light, softer and a little darker with distance, so no edge shows on a wide screen. People stay sharp up to the border.
 - The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
 Between two finished areas the light goes on while the picture scrolls. On the way to an area without light it fades.

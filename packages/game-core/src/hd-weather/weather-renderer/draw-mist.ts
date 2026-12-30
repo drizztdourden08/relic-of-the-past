@@ -6,10 +6,10 @@ import { mistInputs } from './mist-inputs';
 import { rainVectors } from './rain-vectors';
 import type { AirDrawing } from './weather-renderer.type';
 
-const drawMist = (pass: GlPass, state: WeatherState, { gl, world, size, share, mask, lit, own, feet }: AirDrawing): void => {
+const drawMist = (pass: GlPass, state: WeatherState, { gl, share, mask, lit, own, feet, ...air }: AirDrawing): void => {
   const standing = state.mist > 0 ? woods.standing(state.area, state.time) : null;
   if (!standing) return;
-  const { box, floats, vectors } = rainVectors(state, world, size), mist = mistInputs(state, feet), { textures, land } = own.standing(standing);
+  const { box, floats, vectors } = rainVectors(state, air), mist = mistInputs(state, feet), { textures, land } = own.standing(standing);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   pass.run({

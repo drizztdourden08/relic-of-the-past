@@ -13,7 +13,7 @@ const setScenes = (renderer: Renderer, scenes: readonly LightScene[]): void => {
       if (known) return [known];
       const slot = free.shift();
       if (!slot) return [];
-      slot.scene = scene;
+      Object.assign(slot, { scene, shownFrom: null, goneFrom: null });
       uploadScene(gl, slot);
       return [slot];
     }),
