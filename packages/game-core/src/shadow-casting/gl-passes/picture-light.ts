@@ -26,13 +26,14 @@ float play(vec2 area, float leaves) {
 
 vec2 beside(vec2 neighbour) { return u_air.w > 0.5 ? smoothstep(vec2(0.0), vec2(60.0), neighbour) : vec2(1.0); }
 
-float stays(vec2 area) {
+float stays(vec2 area, float leaves) {
+  vec4 meets = u_meets * (1.0 - leaves);
   vec2 away = -normalize(u_sun.xy);
   vec2 far = u_size - area;
   vec2 ahead = vec2(away.x > 0.0 ? far.x : area.x, away.y > 0.0 ? far.y : area.y);
   vec2 behind = u_size - ahead;
   vec2 alongside = 1.0 - smoothstep(vec2(0.1), vec2(0.5), abs(away));
-  vec2 before = beside(-u_view - u_drawn.xy), after = beside(u_drawn.zw + u_view - u_size);
+  vec2 before = beside(-u_view - u_drawn.xy) * (1.0 - meets.xy), after = beside(u_drawn.zw + u_view - u_size) * (1.0 - meets.zw);
   vec2 aheadBeside = mix(before, after, greaterThan(away, vec2(0.0))), behindBeside = mix(after, before, greaterThan(away, vec2(0.0)));
   vec2 share = max((1.0 - smoothstep(vec2(4.0), vec2(40.0), ahead)) * aheadBeside, (1.0 - smoothstep(vec2(4.0), vec2(40.0), behind)) * alongside * behindBeside);
   return (1.0 - share.x) * (1.0 - share.y);
@@ -76,7 +77,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
   vec4 light = leafLight(area, surface);
   vec4 casts = texture(u_casts, frame / u_frame);
   spot.normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
-  spot.lit = mix(1.0, light.r, stays(area)) * (1.0 - casts.r) * (1.0 - 0.8 * casts.g);
+  spot.lit = mix(1.0, light.r, stays(area, marks.r)) * (1.0 - casts.r) * (1.0 - 0.8 * casts.g);
   spot.corner = light.g * (1.0 - casts.g);
   spot.leaves = marks.r;
   spot.glow = glowOf(marks.g);
@@ -108,7 +109,7 @@ Spot castSpot(vec2 area, vec2 frame, int number) {
   float shadeHeight = (shade.r - shade.g) * 255.0;
   spot.normal = normalize(vec3(clamp((area.x - stand.x) / max(stand.w, 1.0), -1.0, 1.0) * 0.75, 0.45, 0.8));
   spot.lit = shade.r < 0.001 ? 1.0 : smoothstep(shadeHeight - 3.0, shadeHeight + 4.0, up + 1.0);
-  spot.lit = mix(1.0, spot.lit, stays(vec2(area.x, foot)));
+  spot.lit = mix(1.0, spot.lit, stays(vec2(area.x, foot), 0.0));
   spot.corner = mix(0.82, 1.0, smoothstep(0.0, 7.0, up)) * mix(1.0, texture(u_light, there).g, 0.6);
   spot.leaves = 0.0;
   spot.glow = 0.0;

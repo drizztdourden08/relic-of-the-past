@@ -92,6 +92,7 @@ interface ShadowRenderer {
 
 type Passes = {
   sun: GlPass;
+  seam: GlPass;
   soften: GlPass;
   shade: GlPass;
   lamps: GlPass;
@@ -122,6 +123,8 @@ type SceneTextures = {
 type BakedLayers = {
   raw: Layer | null;
   light: Layer | null;
+  seam: Layer | null;
+  shape: Layer | null;
   flash: Layer | null;
   shade: Layer | null;
   tint: Layer | null;
@@ -150,7 +153,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { light: string; flash: string; lamps: string; beams: string };
+  baked: { light: string; seam: string; flash: string; lamps: string; beams: string };
   shownFrom: number | null;
   goneFrom: number | null;
 }

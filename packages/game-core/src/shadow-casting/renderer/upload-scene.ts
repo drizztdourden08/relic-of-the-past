@@ -31,6 +31,7 @@ const uploadScene = (gl: WebGL2RenderingContext, { scene, textures, baked }: Sce
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, added);
   }
   baked.light = '';
+  baked.seam = '';
   baked.flash = '';
   baked.lamps = '';
   baked.beams = '';

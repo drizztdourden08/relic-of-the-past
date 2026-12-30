@@ -4,6 +4,7 @@ import type { GlPass, PassRun, PassTarget } from '../gl-passes';
 import { drawSoft } from './draw-soft';
 import type { GapInputs } from './frame-light.type';
 import { gapInputs } from './gap-inputs';
+import { meetingSides } from './meeting-sides';
 import { pictureInputs } from './picture-inputs';
 import { LIT_SCALE, NO_GAP } from './renderer.constants';
 import { placeScissor } from './place-scissor';
@@ -17,7 +18,10 @@ const drawPicture = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   const { width, height } = frame.view;
   const small = layers.small = fitLayer(gl, layers.small, Math.round(width), Math.round(height));
   const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
-  const parts = shown.map((part) => ({ part, inputs: pictureInputs(renderer, frame, part, light) }));
+  const parts = shown.map((part) => {
+    const inputs = pictureInputs(renderer, frame, part, light);
+    return { part, inputs: { ...inputs, vectors: { ...inputs.vectors, u_meets: meetingSides(part, shown.find((other) => other !== part)) } } };
+  });
   const [first, second] = parts, isCrossing = frame.goesOn === true && first?.part.isGone === false && second?.part.isGone === false;
   const draw = (pass: GlPass, to: PassTarget, isFlipped: boolean, textures: Record<string, WebGLTexture>): void => {
     const run = ({ inputs }: (typeof parts)[number], gap: GapInputs, scissor?: PassRun['scissor']): void => pass.run({
