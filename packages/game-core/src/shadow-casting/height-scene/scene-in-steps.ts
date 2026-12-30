@@ -31,7 +31,7 @@ const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, a
     return typeof made === 'function' ? cliffs(made) : begin(groundMemory.keep(screen.levels, made));
   };
   const ground: SceneStep = () => {
-    const tiles = tileLevels(area, screen.levels, project.waterLevel), known = groundMemory.find(screen.levels, tiles);
+    const tiles = tileLevels(area, screen, project.waterLevel), known = groundMemory.find(screen.levels, tiles);
     if (known) return begin(known);
     const heights = groundHeights(area, tiles);
     return () => {

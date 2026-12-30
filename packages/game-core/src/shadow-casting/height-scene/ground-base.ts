@@ -8,8 +8,8 @@ import type { GroundBase } from './height-scene.type';
 import { tileLevels } from './tile-levels';
 import { withSlopes } from './with-slopes';
 
-const groundBase = (area: AreaPixels, { levels }: ScreenShadowData, { waterLevel, ground }: ShadowCastingProject): GroundBase => {
-  const tiles = tileLevels(area, levels, waterLevel);
+const groundBase = (area: AreaPixels, screen: ScreenShadowData, { waterLevel, ground }: ShadowCastingProject): GroundBase => {
+  const tiles = tileLevels(area, screen, waterLevel), { levels } = screen;
   const known = groundMemory.find(levels, tiles);
   if (known) return known;
   let made = cliffSteps(area, withSlopes(area, tiles, groundHeights(area, tiles)), new Set(ground))();

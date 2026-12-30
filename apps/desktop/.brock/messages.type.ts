@@ -7128,6 +7128,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:part.front': Record<never, never>;
     'light-studio:part.flatTop': Record<never, never>;
     'light-studio:part.lift': Record<never, never>;
+    'light-studio:part.gap': Record<never, never>;
     'light-studio:part.outline': Record<never, never>;
     'light-studio:part.material': Record<never, never>;
     'light-studio:shape.block': Record<never, never>;

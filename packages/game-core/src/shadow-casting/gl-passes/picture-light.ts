@@ -35,7 +35,7 @@ float stays(vec2 area) {
 
 bool isApart(vec4 here, vec2 cell) {
   vec4 there = texelFetch(u_surface, clamp(ivec2(cell), ivec2(0), ivec2(u_size) - 1), 0);
-  return abs(there.x - here.x) > 2.0 || distance(there.zw, here.zw) > 0.5;
+  return abs(there.x - here.x) > 2.0 || distance(there.zw, here.zw) > 0.3;
 }
 
 vec2 ownLight(vec2 area, vec4 here) {

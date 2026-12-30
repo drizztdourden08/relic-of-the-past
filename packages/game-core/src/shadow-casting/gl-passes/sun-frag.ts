@@ -14,6 +14,7 @@ uniform float u_highest;
 const int RAYS = 9;
 const int STEPS = 64;
 const int SIDES = 10;
+const float FACE_CORNER = 0.9;
 const vec2 LEAF_VEIL = vec2(0.85, 0.5);
 const vec2 CROWN_BLUR = vec2(1.6, 6.5);
 ${STANDS_AT}
@@ -68,12 +69,17 @@ float corner(vec3 from, vec3 normal) {
   return 1.0 - closed / max(weight, 0.001);
 }
 
+float turnedTo(vec2 look) { return smoothstep(-0.32, 0.32, dot(look / max(length(look), 0.01), u_sun.xy)); }
+
 void main() {
   vec4 surface = texelFetch(u_surface, ivec2(v_at), 0);
   float up = sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw)));
   vec3 normal = vec3(surface.zw, up);
   vec3 from = standsAt(vec2(v_at.x, surface.x > 0.0 ? floor(v_at.y) + 0.5 : v_at.y), surface);
   from.xy += normal.xy * 1.6;
+  bool isFace = surface.x < 0.0;
+  if (isFace) from.z = planAt(v_at).r + 1.0;
+  float wall = 1.0 - smoothstep(0.26, 0.5, up);
   float lit = 0.0;
   float distance = 0.0;
   float leaves = 0.0;
@@ -86,8 +92,8 @@ void main() {
     distance += (1.0 - found.open) * found.reach;
     leaves += (1.0 - found.open) * found.leaves;
   }
-  lit /= float(RAYS);
-  o_light = vec4(lit, corner(from, normal), distance / float(RAYS) / 96.0, leaves / float(RAYS));
+  lit = lit / float(RAYS) * mix(1.0, turnedTo(normal.xy), wall);
+  o_light = vec4(lit, isFace ? FACE_CORNER : corner(from, normal), distance / float(RAYS) / 96.0, leaves / float(RAYS));
 }
 `;
 

@@ -1,20 +1,25 @@
 /* @layer bridge-wasm @kind logic */
-import type { GroundLevel } from '../../shadow-casting-types';
-import { DEEP_WATER_ATTRIBUTE, isCliffAttribute } from '../area-tiles';
+import { groundLevelsOf } from '@rotp/game-data';
+import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
+import { handLevels } from './hand-levels';
 import { SKY_LEVEL } from './height-scene.constants';
 import type { LevelCell } from './height-scene.type';
-import { levelShallows } from './level-shallows';
 
-const tileLevels = (area: AreaPixels, levels: readonly GroundLevel[], waterLevel: number): LevelCell[] => {
-  const out = Array.from(area.attributes, (attribute): LevelCell => {
-    if (attribute === DEEP_WATER_ATTRIBUTE) return waterLevel;
-    return isCliffAttribute(attribute) ? 'cliff' : 0;
+const tileLevels = (area: AreaPixels, { screenId, levels }: ScreenShadowData, waterLevel: number): LevelCell[] => {
+  const ground = groundLevelsOf(screenId);
+  if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
+  const out = ground.cells.map((cell): LevelCell => {
+    if (cell === 'sky') return SKY_LEVEL;
+    return typeof cell === 'number' ? cell - ground.base : cell;
   });
+  const build = (cell: number, height: number | 'sky' | null): void => {
+    const under = out[cell];
+    out[cell] = typeof height === 'number' && typeof under === 'number' ? under + height : 'cliff';
+  };
   for (const { level, runs } of levels) {
-    for (const [row, from, to] of runs) out.fill(level === 'sky' ? SKY_LEVEL : level, row * area.cols + from, row * area.cols + to + 1);
+    for (const [row, from, to] of runs) for (let col = from; col <= to; col += 1) build(row * area.cols + col, level);
   }
-  levelShallows(out, area);
   return out;
 };
 

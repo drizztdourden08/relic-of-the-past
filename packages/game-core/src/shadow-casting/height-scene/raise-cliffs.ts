@@ -1,8 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { FACE_NORMAL, FOOT_PX } from './height-scene.constants';
-import type { CliffFaces, GroundBase, Nearest } from './height-scene.type';
+import { faceLooks } from './face-looks';
+import { FACE_NORMAL } from './height-scene.constants';
+import type { AreaSize, CliffFaces, GroundBase, Nearest } from './height-scene.type';
 
-const raiseCliffs = (base: GroundBase, { levels, lows, highs, pixels }: CliffFaces, { foot, brink }: { foot: Nearest; brink: Nearest }): GroundBase => {
+const raiseCliffs = (area: AreaSize, base: GroundBase, cliffs: CliffFaces, { foot, brink }: { foot: Nearest; brink: Nearest }): GroundBase => {
+  const { levels, lows, highs, pixels } = cliffs;
   const heights = base.heights.slice(), normalX = base.normalX.slice(), normalY = base.normalY.slice();
   const faces = new Float32Array(heights.length);
   for (let at = 0; at < heights.length; at += 1) {
@@ -12,15 +14,16 @@ const raiseCliffs = (base: GroundBase, { levels, lows, highs, pixels }: CliffFac
     normalX[at] = 0;
     normalY[at] = 0;
   }
-  const plan = heights.slice();
+  const plan = heights.slice(), lookAt = faceLooks(area, cliffs, foot);
   for (const at of pixels) {
-    const away = foot.far[at] ?? Infinity, above = brink.far[at] ?? Infinity, low = lows[at] ?? 0, drop = (highs[at] ?? 0) - low;
+    const away = foot.far[at] ?? Infinity, above = brink.far[at] ?? Infinity, low = lows[at] ?? 0, high = highs[at] ?? 0;
     if (away === Infinity) continue;
-    heights[at] = low + drop * (above === Infinity ? 1 : away / (away + above));
-    plan[at] = low + drop * Math.min(1, Math.max(0, (away - 1) / FOOT_PX));
+    const [across, down] = lookAt(at);
+    heights[at] = low + (high - low) * (above === Infinity ? 1 : away / (away + above));
+    plan[at] = high;
     faces[at] = away;
-    normalX[at] = ((foot.across[at] ?? 0) / away) * FACE_NORMAL;
-    normalY[at] = ((foot.down[at] ?? 0) / away) * FACE_NORMAL;
+    normalX[at] = across * FACE_NORMAL;
+    normalY[at] = down * FACE_NORMAL;
   }
   return { ...base, heights, plan, faces, normalX, normalY };
 };

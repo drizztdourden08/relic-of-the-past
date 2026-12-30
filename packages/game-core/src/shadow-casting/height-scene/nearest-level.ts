@@ -2,13 +2,13 @@
 import { TILE_WAYS, WIDEST_FACE } from './height-scene.constants';
 import type { CliffFaces, Nearest } from './height-scene.type';
 
-const nearestLevel = ({ levels, pixels }: CliffFaces, wanted: Float32Array, width: number): Nearest => {
+const nearestLevel = ({ levels, pixels }: CliffFaces, wanted: Float32Array, { width, sideways }: { width: number; sideways: number }): Nearest => {
   const across = new Int16Array(levels.length), down = new Int16Array(levels.length), far = new Float32Array(levels.length).fill(Infinity);
   let edge: number[] = [];
   const offer = (at: number, x: number, y: number, into: number[]): void => {
-    const away = Math.sqrt(x * x + y * y);
-    if (away > WIDEST_FACE || away >= (far[at] ?? 0) - 0.01) return;
-    far[at] = away;
+    const wide = x * sideways, tall = y > 0 ? y : y * sideways, cost = Math.sqrt(wide * wide + tall * tall);
+    if (cost > WIDEST_FACE || cost >= (far[at] ?? 0) - 0.01) return;
+    far[at] = cost;
     across[at] = x;
     down[at] = y;
     into.push(at);
@@ -25,6 +25,7 @@ const nearestLevel = ({ levels, pixels }: CliffFaces, wanted: Float32Array, widt
     }
     edge = next;
   }
+  for (const at of pixels) if (far[at] !== Infinity) far[at] = Math.hypot(across[at] ?? 0, down[at] ?? 0);
   return { across, down, far };
 };
 

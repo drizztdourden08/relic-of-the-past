@@ -17,6 +17,8 @@ interface CliffFaces {
   pixels: Int32Array;
 }
 
+type FaceLooks = (at: number) => readonly [across: number, down: number];
+
 interface Nearest {
   across: Int16Array;
   down: Int16Array;
@@ -130,6 +132,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, GroundBase, LevelCell, LightScene, Nearest, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LevelCell, LightScene, Nearest, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneStep, SurfacePoint,
 };
