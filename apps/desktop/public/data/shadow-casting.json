@@ -1449,7 +1449,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 11,
+          "rise": 5,
           "flatTop": 0,
           "lift": 13,
           "gap": 13
@@ -1481,6 +1481,21 @@
           "rise": 6,
           "flatTop": 0,
           "lift": 0
+        },
+        {
+          "id": "part-4",
+          "x": 16,
+          "y": 25,
+          "width": 48,
+          "height": 14,
+          "shape": "flat",
+          "outline": "box",
+          "material": "solid",
+          "front": 0,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "gap": 13
         }
       ]
     },
@@ -16452,7 +16467,7 @@
           "outline": "pixels",
           "material": "solid",
           "front": 0,
-          "rise": 11,
+          "rise": 5,
           "flatTop": 0,
           "lift": 13,
           "gap": 13
@@ -16484,6 +16499,21 @@
           "rise": 6,
           "flatTop": 0,
           "lift": 0
+        },
+        {
+          "id": "part-4",
+          "x": 16,
+          "y": 25,
+          "width": 48,
+          "height": 14,
+          "shape": "flat",
+          "outline": "box",
+          "material": "solid",
+          "front": 0,
+          "rise": 3,
+          "flatTop": 0,
+          "lift": 0,
+          "gap": 13
         }
       ]
     },
