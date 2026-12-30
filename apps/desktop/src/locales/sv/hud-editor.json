@@ -634,6 +634,7 @@
   "screens.hint.notices": "Korta meddelanden, som ett nytt föremål",
   "screens.hint.streamer": "En panel för den som tittar på en stream",
   "screens.hint.quick": "Öppen medan en knapp hålls in",
+  "screens.hint.files": "Öppnas efter titeln",
   "screens.hint.menu": "Syns runt varje sida",
   "screens.hint.panel": "Glider över menyn eller öppnas bredvid markören",
   "screens.new-page": "Ny sida",

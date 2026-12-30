@@ -157,7 +157,9 @@
                         "kind": "element",
                         "id": "file-hearts-narrow",
                         "element": {"type": "part", "name": "files-hearts"},
-                        "margin": {"left": 52.7, "top": 15.100000000000001},
+                        "scale": 0.75,
+                        "size": {"w": {"px": 68.77}},
+                        "margin": {"left": 52.7, "top": 15},
                         "place": {"column": 1, "row": 1},
                         "visible": {"from": "data", "expr": "owned == 1 and view_wide < 290"}
                       },
@@ -9717,7 +9719,7 @@
                               "style": {"background": "$ink"},
                               "opacity": 0.5,
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 4"}
+                              "visible": {"from": "data", "expr": "letter_kind == 4 and here == 1"}
                             }
                           ]
                         }
@@ -9817,11 +9819,18 @@
                       "children": [
                         {
                           "kind": "element",
-                          "id": "line-lit",
+                          "id": "file-tile",
                           "element": {"type": "spacer"},
                           "size": {"w": "fill", "h": "fill"},
                           "place": {"column": 1, "row": 1},
-                          "margin": {"right": 100},
+                          "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 0.6, "background": "$tile"}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "file-lit",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 1, "row": 1},
                           "visible": {"from": "data", "expr": "here == 1"},
                           "style": {
                             "border": {"width": 0.6, "color": "$accent"},

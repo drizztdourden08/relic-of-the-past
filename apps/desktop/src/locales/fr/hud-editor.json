@@ -664,6 +664,7 @@
   "screens.hint.notices": "Messages courts, comme un nouvel objet",
   "screens.hint.streamer": "Un panneau pour les spectateurs d'un stream",
   "screens.hint.quick": "S'ouvre tant qu'un bouton est maintenu",
+  "screens.hint.files": "S'ouvre après le titre",
   "screens.hint.menu": "Reste à l'écran autour de chaque page",
   "screens.hint.panel": "Glisse par-dessus le menu ou s'ouvre à côté du curseur",
   "screens.new-page": "Nouvelle page",

@@ -165,6 +165,8 @@
                         "kind": "element",
                         "id": "file-hearts-narrow",
                         "element": {"type": "part", "name": "files-hearts"},
+                        "scale": 1,
+                        "size": {"w": {"px": 70.6}},
                         "margin": {"left": 49, "top": 14.7},
                         "place": {"column": 1, "row": 1},
                         "visible": {"from": "data", "expr": "owned == 1 and view_wide < 290"}
@@ -6308,7 +6310,6 @@
                             "value": "{item.name}",
                             "face": {"from": "font", "family": "title", "size": 12.5, "weight": 700},
                             "color": "$cream",
-                            "letterCase": "small-caps",
                             "tracking": 0.4,
                             "align": "center"
                           },
@@ -6384,7 +6385,6 @@
                                 "value": "{item.name}",
                                 "face": {"from": "font", "family": "title", "size": 9.6, "weight": 700},
                                 "color": "$cream",
-                                "letterCase": "small-caps",
                                 "tracking": 0.4,
                                 "align": "center"
                               },
@@ -6456,7 +6456,7 @@
                               "style": {"background": "$cream"},
                               "opacity": 0.5,
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 4"}
+                              "visible": {"from": "data", "expr": "letter_kind == 4 and here == 1"}
                             }
                           ]
                         }
@@ -6554,16 +6554,16 @@
                       "size": {"w": "fill", "h": {"px": 28.2}},
                       "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "file-line", "line": {"from": "data", "expr": "focus_file_line"}}}]},
                       "children": [
-                        {"kind": "element", "id": "line-well", "element": {"type": "part", "name": "well"}, "size": {"w": {"px": 97.5}, "h": "fill"}},
+                        {"kind": "element", "id": "file-well", "element": {"type": "part", "name": "well"}},
                         {
                           "kind": "element",
-                          "id": "line-card",
+                          "id": "file-card",
                           "element": {"type": "spacer"},
-                          "size": {"w": {"px": 100.5}, "h": {"px": 18.8}},
+                          "size": {"w": "fill", "h": "fill"},
                           "place": {"column": 1, "row": 1},
-                          "margin": {"left": -1.5, "top": -1.5},
+                          "margin": {"left": -1.9, "right": -1.9, "top": -1.9, "bottom": -1.9},
                           "visible": {"from": "data", "expr": "here == 1"},
-                          "style": {"picture": {"file": "art/relic/card", "zoom": 0.62}, "shadow": [{"x": 0, "y": 1.2, "blur": 2.4, "color": "rgba(0, 0, 0, 0.7)"}]}
+                          "style": {"picture": {"file": "art/relic/card", "zoom": 0.78}, "shadow": [{"x": 0, "y": 1.5, "blur": 2.9, "color": "rgba(0, 0, 0, 0.75)"}]}
                         },
                         {
                           "kind": "element",

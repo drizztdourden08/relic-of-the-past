@@ -264,6 +264,29 @@ its `"tap": "shoulder-left"` turns the page.
 An app-drawn HUD shows from 16:10 on, which is 384 by 240 SNES pixels. A narrower picture gets the
 Original HUD until it is wide again. The preview of the editor has a 16:10 shape to check a layout.
 
+### The file select
+
+`files` is a second menu document of a layout: the three files, copy, erase, the name entry and the question where
+to start. It has a `shell`, `pages` and `enter` and `exit` like `menu`. The page ids are fixed: `files`, `copy-from`,
+`copy-to`, `copy-question`, `erase-from`, `erase-question`, `name` and `start-from`.
+
+The game's own file select runs underneath and stays the only truth. It holds the cursor, the letters and the
+files, and the app never writes into a save. So a page does not move a cursor of its own:
+
+- `"start": "here == 1"` puts the cursor on the entry the game points at, `"start": "cursor_line == 3"` on a line.
+- `{"do": "file-line", "line": 3}` moves the game's cursor to that line and presses its button. Lines count from 0 the
+  way the game counts them. `{"do": "letter"}` does the same with a letter of the name entry.
+
+The list `save-files` holds the files, `letters` the visible page of the letter grid of the language, `name-boxes` the name
+so far and `start-places` the places to start from. A part with `"follows": "cursor"` is the fairy. `view_wide` is the
+width of the picture, so a layout can put the hearts under the name on an upright phone.
+
+`art/game/scales`, `art/game/title-plate` and `art/game/frame` are pieces of the original screen. The app cuts them out of the
+running game (`apps/desktop/src/file-select/ground-pieces.ts`) and shows plain drawings of our own where no game runs.
+
+The setting File select chooses the look. Enhanced lives in the file of Compact. A layout without `files` shows the one it
+is based on. The core side is `core/game-hooks/file_select_host.c`.
+
 ### Rupee
 
 The `rupee` element is a rupee whose colour follows the size of the wallet. It is green

@@ -9,7 +9,7 @@ export type {
   HudCountdownSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,
 } from './data';
 export {
-  TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, entryAt, expand, fillWords,
+  TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, entryAt, evenAdvance, expand, fillWords,
   gateTruthy, gridCellRects, intrinsicSize, layoutHud, layoutHudBands, measureBox, placedById, resolveStates,
   resolveTextContent, rowCountOf, sampleAnimation, sampleKeyframes, snapGameFontSize, stemForSpriteChar,
   textIntrinsicSize, withPalette, textLineHeight, wrapText,

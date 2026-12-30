@@ -634,6 +634,7 @@
   "screens.hint.notices": "Kurze Meldungen, etwa ein neuer Gegenstand",
   "screens.hint.streamer": "Eine Leiste für Zuschauer eines Streams",
   "screens.hint.quick": "Offen, solange eine Taste gehalten wird",
+  "screens.hint.files": "Öffnet sich nach dem Titel",
   "screens.hint.menu": "Bleibt um jede Seite herum sichtbar",
   "screens.hint.panel": "Gleitet über das Menü oder öffnet sich neben dem Cursor",
   "screens.new-page": "Neue Seite",

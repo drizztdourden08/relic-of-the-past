@@ -3,11 +3,10 @@ import { wasmGetFileSelectPicture } from '@rotp/game-core';
 import type { FileSelectFrame, FileSelectPictureKind } from '@rotp/game-core';
 import { registerGameArt } from '@app/hud/game-art';
 import { FILE_KINDS, MODULE, NO_PICTURES, PICTURE_SETTLES, READY_AT } from './file-select.constants';
-import type { FilePictures } from './file-select.type';
+import type { TakenPictures } from './file-select.type';
 import { groundPieces } from './ground-pieces';
+import { sampleArt } from './sample-art';
 import { pictureToUrl } from './picture-to-url';
-
-interface TakenPictures { pictures: FilePictures; revision: number }
 
 const createFilePictures = (): { read: (frame: FileSelectFrame) => TakenPictures } => {
   let taken: TakenPictures = { pictures: NO_PICTURES, revision: 0 };
@@ -22,10 +21,9 @@ const createFilePictures = (): { read: (frame: FileSelectFrame) => TakenPictures
   const take = (): void => {
     const ground = wasmGetFileSelectPicture('ground');
     if (ground) registerGameArt(groundPieces(ground));
-    taken = {
-      pictures: { files: FILE_KINDS.map(urlOf), fairyUp: urlOf('fairy-up'), fairyDown: urlOf('fairy-down') },
-      revision: taken.revision + 1,
-    };
+    const pictures = { files: FILE_KINDS.map(urlOf), fairyUp: urlOf('fairy-up'), fairyDown: urlOf('fairy-down') };
+    registerGameArt(sampleArt(pictures));
+    taken = { pictures, revision: taken.revision + 1 };
   };
 
   return {

@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { capitalizeSetting } from './capitalize-setting';
+import { fileSelectLookName } from './file-select-look-name';
 import type { SettingsSection } from './settings-sections.type';
 
 const DISPLAY_SECTION: SettingsSection = {

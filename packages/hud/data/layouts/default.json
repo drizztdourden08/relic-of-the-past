@@ -122,7 +122,7 @@
                           "color": "$text",
                           "stroke": {"width": 0.8, "color": "rgba(0, 0, 0, 0.75)"}
                         },
-                        "margin": {"left": 56.8, "top": 2.1999999999999993},
+                        "margin": {"left": 56.8, "top": 0.2},
                         "place": {"column": 1, "row": 1},
                         "visible": {"from": "data", "expr": "owned == 1 and view_wide < 290"},
                         "states": [{"if": "here == 1 or chosen == 1 or target == 1", "color": "$name"}]
@@ -141,7 +141,9 @@
                         "kind": "element",
                         "id": "file-hearts-narrow",
                         "element": {"type": "part", "name": "files-hearts"},
-                        "margin": {"left": 56.8, "top": 17.0},
+                        "scale": 0.7,
+                        "size": {"w": {"px": 67.08}},
+                        "margin": {"left": 56.8, "top": 17},
                         "place": {"column": 1, "row": 1},
                         "visible": {"from": "data", "expr": "owned == 1 and view_wide < 290"}
                       },
@@ -6323,60 +6325,90 @@
           "children": [
             {
               "kind": "container",
-              "id": "files-title-panel",
+              "id": "files-title-place",
               "layout": "grid",
               "columns": ["fill"],
               "rows": ["fill"],
               "justifyItems": "start",
               "alignItems": "start",
-              "size": {"w": {"px": {"from": "data", "expr": "max(126.9, min(204, view_wide - 60) * (file_asked > 0))"}}, "h": {"px": 29.9}},
-              "margin": {"left": 49.8, "top": 16.6},
+              "size": {"w": {"px": {"from": "data", "expr": "min(298.7, view_wide - 8)"}}, "h": {"px": 50}},
+              "justifySelf": "center",
               "place": {"column": 1, "row": 1},
               "children": [
                 {
-                  "kind": "element",
-                  "id": "files-title-ground",
-                  "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": "fill"},
+                  "kind": "container",
+                  "id": "files-title-panel",
+                  "layout": "grid",
+                  "columns": ["fill"],
+                  "rows": ["fill"],
+                  "justifyItems": "start",
+                  "alignItems": "start",
+                  "size": {"w": {"px": {"from": "data", "expr": "max(126.9, min(204, view_wide - 60) * (file_asked > 0))"}}, "h": {"px": 29.9}},
+                  "margin": {"top": 16.6},
                   "place": {"column": 1, "row": 1},
-                  "margin": {"left": 3.3, "right": 3.3, "top": 3.3, "bottom": 3.3},
-                  "style": {"background": "rgba(0, 0, 0, 0.6)"}
-                },
-                {
-                  "kind": "element",
-                  "id": "files-title-border",
-                  "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1},
-                  "style": {"frame": {"art": "yellow"}}
-                },
-                {
-                  "kind": "element",
-                  "id": "files-title",
-                  "element": {
-                    "type": "switch",
-                    "cases": [
-                      {
-                        "when": "target_owned == 1",
-                        "node": {
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "files-title-ground",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": "fill"},
+                      "place": {"column": 1, "row": 1},
+                      "margin": {"left": 3.3, "right": 3.3, "top": 3.3, "bottom": 3.3},
+                      "style": {"background": "rgba(0, 0, 0, 0.6)"}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "files-title-border",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": "fill"},
+                      "place": {"column": 1, "row": 1},
+                      "style": {"frame": {"art": "yellow"}}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "files-title",
+                      "element": {
+                        "type": "switch",
+                        "cases": [
+                          {
+                            "when": "target_owned == 1",
+                            "node": {
+                              "kind": "element",
+                              "id": "files-title-over",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "Replace {target.name} with {file.name}?",
+                                    "de": "{target.name} durch {file.name} ersetzen?",
+                                    "es": "¿Cambiar a {target.name} por {file.name}?",
+                                    "fr": "Remplacer {target.name} par {file.name} ?",
+                                    "it": "Sostituire {target.name} con {file.name}?",
+                                    "ja": "{target.name}を{file.name}で上書きする？",
+                                    "nl": "{target.name} vervangen door {file.name}?",
+                                    "pl": "Zastąpić: {target.name} przez {file.name}?",
+                                    "pt": "Trocar {target.name} por {file.name}?",
+                                    "sv": "Ersätt {target.name} med {file.name}?"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "game", "size": 13.3},
+                                "stroke": {"width": 0.8, "color": "rgba(0, 0, 0, 0.75)"},
+                                "color": "$name",
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "margin": {"left": 8, "right": 8},
+                              "alignSelf": "center"
+                            }
+                          }
+                        ],
+                        "otherwise": {
                           "kind": "element",
-                          "id": "files-title-over",
+                          "id": "files-title-words",
                           "element": {
                             "type": "text",
-                            "value": {
-                              "words": {
-                                "en": "Replace {target.name} with {file.name}?",
-                                "de": "{target.name} durch {file.name} ersetzen?",
-                                "es": "¿Cambiar a {target.name} por {file.name}?",
-                                "fr": "Remplacer {target.name} par {file.name} ?",
-                                "it": "Sostituire {target.name} con {file.name}?",
-                                "ja": "{target.name}を{file.name}で上書きする？",
-                                "nl": "{target.name} vervangen door {file.name}?",
-                                "pl": "Zastąpić: {target.name} przez {file.name}?",
-                                "pt": "Trocar {target.name} por {file.name}?",
-                                "sv": "Ersätt {target.name} med {file.name}?"
-                              }
-                            },
+                            "value": "{page.title}",
                             "face": {"from": "font", "family": "game", "size": 13.3},
                             "stroke": {"width": 0.8, "color": "rgba(0, 0, 0, 0.75)"},
                             "color": "$name",
@@ -6387,26 +6419,10 @@
                           "margin": {"left": 8, "right": 8},
                           "alignSelf": "center"
                         }
-                      }
-                    ],
-                    "otherwise": {
-                      "kind": "element",
-                      "id": "files-title-words",
-                      "element": {
-                        "type": "text",
-                        "value": "{page.title}",
-                        "face": {"from": "font", "family": "game", "size": 13.3},
-                        "stroke": {"width": 0.8, "color": "rgba(0, 0, 0, 0.75)"},
-                        "color": "$name",
-                        "align": "center"
                       },
-                      "size": {"w": "fill"},
-                      "place": {"column": 1, "row": 1},
-                      "margin": {"left": 8, "right": 8},
-                      "alignSelf": "center"
+                      "place": {"column": 1, "row": 1}
                     }
-                  },
-                  "place": {"column": 1, "row": 1}
+                  ]
                 }
               ]
             },
@@ -7134,7 +7150,8 @@
                             "face": {"from": "font", "family": "game", "size": 16},
                             "color": "$name",
                             "stroke": {"width": 0.8, "color": "rgba(0, 0, 0, 0.75)"},
-                            "align": "center"
+                            "align": "center",
+                            "even": true
                           },
                           "size": {"w": "fill"},
                           "alignSelf": "center",
@@ -7209,14 +7226,15 @@
                                 "face": {"from": "font", "family": "game", "size": 13.3},
                                 "color": "$text",
                                 "stroke": {"width": 0.8, "color": "rgba(0, 0, 0, 0.75)"},
-                                "align": "center"
+                                "align": "center",
+                                "even": true
                               },
                               "size": {"w": "fill"},
                               "alignSelf": "center",
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
                               "visible": {"from": "data", "expr": "letter_kind == 0"},
-                              "states": [{"if": "here == 1", "color": "$name"}]
+                              "states": [{"if": "here == 1", "color": "$name"}, {"if": "letters_wide > 28", "scale": 0.6}]
                             },
                             {
                               "kind": "element",
@@ -7278,7 +7296,7 @@
                               "style": {"background": "$text"},
                               "opacity": 0.5,
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 4"}
+                              "visible": {"from": "data", "expr": "letter_kind == 4 and here == 1"}
                             }
                           ]
                         }
@@ -7378,7 +7396,7 @@
                       "children": [
                         {
                           "kind": "element",
-                          "id": "line-mark",
+                          "id": "file-mark",
                           "element": {"type": "part", "name": "files-mark"},
                           "place": {"column": 1, "row": 1},
                           "size": {"w": "fill", "h": "fill"},

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 224" width="796" height="448">
+  <defs><pattern id="s" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#3d6148"/><path d="M0 5Q4 10 8 5Q12 10 16 5M0 13Q4 18 8 13Q12 18 16 13" fill="none" stroke="#5b8264"/></pattern></defs>
+  <rect width="398" height="224" fill="#000"/>
+  <rect x="71" width="256" height="224" fill="url(#s)"/>
+  <path d="M87 15H248V47H87Z" fill="#c89858"/><rect x="102" y="23" width="131" height="16" fill="#08100e"/>
+  <path d="M87 55H311V215H87Z" fill="#c89858"/><rect x="92" y="60" width="214" height="150" fill="#000"/>
+  <rect x="110" y="28" width="96" height="6" fill="#f8f8f8"/>
+  <rect x="150" y="72" width="8" height="8" fill="#f8f8f8"/><rect x="166" y="72" width="30" height="8" fill="#f8f8f8"/><path d="M118 66h12v16h-12z" fill="#3f9a3f"/><rect x="220" y="68" width="6" height="6" fill="#d81818"/><rect x="228" y="68" width="6" height="6" fill="#d81818"/><rect x="236" y="68" width="6" height="6" fill="#d81818"/><rect x="244" y="68" width="6" height="6" fill="#d81818"/><rect x="252" y="68" width="6" height="6" fill="#d81818"/><rect x="260" y="68" width="6" height="6" fill="#d81818"/><rect x="268" y="68" width="6" height="6" fill="#d81818"/><rect x="276" y="68" width="6" height="6" fill="#d81818"/><rect x="284" y="68" width="6" height="6" fill="#d81818"/><rect x="292" y="68" width="6" height="6" fill="#d81818"/><rect x="220" y="76" width="6" height="6" fill="#d81818"/><rect x="228" y="76" width="6" height="6" fill="#d81818"/><rect x="236" y="76" width="6" height="6" fill="#d81818"/><rect x="244" y="76" width="6" height="6" fill="#d81818"/><rect x="252" y="76" width="6" height="6" fill="#d81818"/><rect x="260" y="76" width="6" height="6" fill="#d81818"/><rect x="268" y="76" width="6" height="6" fill="#d81818"/><rect x="276" y="76" width="6" height="6" fill="#d81818"/><rect x="284" y="76" width="6" height="6" fill="#d81818"/><rect x="292" y="76" width="6" height="6" fill="#d81818"/>
+  <rect x="150" y="104" width="8" height="8" fill="#f8f8f8"/><rect x="166" y="104" width="30" height="8" fill="#f8f8f8"/><path d="M118 98h12v16h-12z" fill="#3f9a3f"/><rect x="220" y="100" width="6" height="6" fill="#d81818"/><rect x="228" y="100" width="6" height="6" fill="#d81818"/><rect x="236" y="100" width="6" height="6" fill="#d81818"/>
+  <rect x="150" y="136" width="8" height="8" fill="#f8f8f8"/>
+  <rect x="118" y="172" width="80" height="6" fill="#f8f8f8"/><rect x="118" y="188" width="86" height="6" fill="#f8f8f8"/>
+</svg>

@@ -12,7 +12,7 @@ const JUSTIFY_BY_ALIGN: Record<HudTextAlign, string> = {
 
 const DEFAULT_GAME_STROKE: HudTextStroke = { width: 1, color: 'var(--game-stroke)' };
 
-const EVEN_LETTER: CSSProperties = { display: 'inline-block', width: '0.5em', whiteSpace: 'pre' };
+const EVEN_LETTER: CSSProperties = { display: 'inline-block', whiteSpace: 'pre' };
 
 const LINE_CSS: CSSProperties = { whiteSpace: 'nowrap', lineHeight: 1 };
 

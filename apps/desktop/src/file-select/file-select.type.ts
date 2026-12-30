@@ -10,6 +10,8 @@ interface FilePictures {
   fairyDown: string;
 }
 
+interface TakenPictures { pictures: FilePictures; revision: number }
+
 interface FilesView {
   page: FilesPageId;
   frame: FileSelectFrame;
@@ -31,7 +33,7 @@ interface LetterCell {
 
 interface PictureCut { x: number; y: number; w: number; h: number; keepsBlack: boolean }
 
-interface LetterColumn { column: number; x: number }
+interface LetterColumn { column: number; x: number; wide: number }
 
 interface NameLists { letters: HudMenuEntry[]; boxes: HudMenuEntry[]; numbers: Record<string, number> }
 
@@ -43,4 +45,4 @@ interface LetterPage {
   pages: number;
 }
 
-export type { FilePictures, FilesPageId, FilesView, LetterCell, LetterColumn, LetterPage, NameLists, PictureCut };
+export type { FilePictures, FilesPageId, FilesView, LetterCell, LetterColumn, LetterPage, NameLists, PictureCut, TakenPictures };

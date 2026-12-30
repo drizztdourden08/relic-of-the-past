@@ -127,7 +127,9 @@
                         "kind": "element",
                         "id": "file-hearts-narrow",
                         "element": {"type": "part", "name": "files-hearts"},
-                        "margin": {"left": 58, "top": 20.1},
+                        "scale": 0.8,
+                        "size": {"w": {"px": 66.7}},
+                        "margin": {"left": 58, "top": 18.5},
                         "place": {"column": 1, "row": 1},
                         "visible": {"from": "data", "expr": "owned == 1 and view_wide < 290"}
                       },
@@ -3397,59 +3399,91 @@
           "children": [
             {
               "kind": "container",
-              "id": "files-title-plate",
+              "id": "files-title-place",
               "layout": "grid",
               "columns": ["fill"],
               "rows": ["fill"],
               "justifyItems": "start",
               "alignItems": "start",
-              "size": {"w": {"px": 167}, "h": {"px": 33.2}},
-              "margin": {"left": 23, "top": 7.6},
+              "size": {"w": {"px": {"from": "data", "expr": "min(350.5, view_wide - 8)"}}, "h": {"px": 50}},
+              "justifySelf": "center",
               "place": {"column": 1, "row": 1},
               "children": [
                 {
-                  "kind": "element",
-                  "id": "files-title-wood",
-                  "element": {"type": "sprite", "file": "art/game/title-plate", "outline": false},
+                  "kind": "container",
+                  "id": "files-title-plate",
+                  "layout": "grid",
+                  "columns": ["fill"],
+                  "rows": ["fill"],
+                  "justifyItems": "start",
+                  "alignItems": "start",
                   "size": {"w": {"px": 167}, "h": {"px": 33.2}},
-                  "place": {"column": 1, "row": 1}
-                },
-                {
-                  "kind": "element",
-                  "id": "files-title-black",
-                  "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": "fill"},
+                  "margin": {"top": 7.6},
                   "place": {"column": 1, "row": 1},
-                  "margin": {"left": 15.6, "right": 15.6, "top": 7.5, "bottom": 7.5},
-                  "style": {"background": "#08100e"}
-                },
-                {
-                  "kind": "element",
-                  "id": "files-title",
-                  "element": {
-                    "type": "switch",
-                    "cases": [
-                      {
-                        "when": "target_owned == 1",
-                        "node": {
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "files-title-wood",
+                      "element": {"type": "sprite", "file": "art/game/title-plate", "outline": false},
+                      "size": {"w": {"px": 167}, "h": {"px": 33.2}},
+                      "place": {"column": 1, "row": 1}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "files-title-black",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": "fill"},
+                      "place": {"column": 1, "row": 1},
+                      "margin": {"left": 15.6, "right": 15.6, "top": 7.5, "bottom": 7.5},
+                      "style": {"background": "#08100e"}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "files-title",
+                      "element": {
+                        "type": "switch",
+                        "cases": [
+                          {
+                            "when": "target_owned == 1",
+                            "node": {
+                              "kind": "element",
+                              "id": "files-title-over",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "Replace {target.name} with {file.name}?",
+                                    "de": "{target.name} durch {file.name} ersetzen?",
+                                    "es": "¿Cambiar a {target.name} por {file.name}?",
+                                    "fr": "Remplacer {target.name} par {file.name} ?",
+                                    "it": "Sostituire {target.name} con {file.name}?",
+                                    "ja": "{target.name}を{file.name}で上書きする？",
+                                    "nl": "{target.name} vervangen door {file.name}?",
+                                    "pl": "Zastąpić: {target.name} przez {file.name}?",
+                                    "pt": "Trocar {target.name} por {file.name}?",
+                                    "sv": "Ersätt {target.name} med {file.name}?"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "game", "size": 16},
+                                "stroke": {"width": 1.05, "color": "#000073"},
+                                "even": true,
+                                "letterCase": "upper",
+                                "color": "#f8f8f8",
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "margin": {"left": 18, "right": 18},
+                              "alignSelf": "center"
+                            }
+                          }
+                        ],
+                        "otherwise": {
                           "kind": "element",
-                          "id": "files-title-over",
+                          "id": "files-title-words",
                           "element": {
                             "type": "text",
-                            "value": {
-                              "words": {
-                                "en": "Replace {target.name} with {file.name}?",
-                                "de": "{target.name} durch {file.name} ersetzen?",
-                                "es": "¿Cambiar a {target.name} por {file.name}?",
-                                "fr": "Remplacer {target.name} par {file.name} ?",
-                                "it": "Sostituire {target.name} con {file.name}?",
-                                "ja": "{target.name}を{file.name}で上書きする？",
-                                "nl": "{target.name} vervangen door {file.name}?",
-                                "pl": "Zastąpić: {target.name} przez {file.name}?",
-                                "pt": "Trocar {target.name} por {file.name}?",
-                                "sv": "Ersätt {target.name} med {file.name}?"
-                              }
-                            },
+                            "value": "{page.title}",
                             "face": {"from": "font", "family": "game", "size": 16},
                             "stroke": {"width": 1.05, "color": "#000073"},
                             "even": true,
@@ -3462,28 +3496,10 @@
                           "margin": {"left": 18, "right": 18},
                           "alignSelf": "center"
                         }
-                      }
-                    ],
-                    "otherwise": {
-                      "kind": "element",
-                      "id": "files-title-words",
-                      "element": {
-                        "type": "text",
-                        "value": "{page.title}",
-                        "face": {"from": "font", "family": "game", "size": 16},
-                        "stroke": {"width": 1.05, "color": "#000073"},
-                        "even": true,
-                        "letterCase": "upper",
-                        "color": "#f8f8f8",
-                        "align": "center"
                       },
-                      "size": {"w": "fill"},
-                      "place": {"column": 1, "row": 1},
-                      "margin": {"left": 18, "right": 18},
-                      "alignSelf": "center"
+                      "place": {"column": 1, "row": 1}
                     }
-                  },
-                  "place": {"column": 1, "row": 1}
+                  ]
                 }
               ]
             },
@@ -4249,7 +4265,8 @@
                               "alignSelf": "center",
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 0"}
+                              "visible": {"from": "data", "expr": "letter_kind == 0"},
+                              "states": [{"if": "letters_wide > 28", "scale": 0.7}]
                             },
                             {
                               "kind": "element",
@@ -4312,7 +4329,7 @@
                               "style": {"background": "#f8f8f8"},
                               "opacity": 0.5,
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 4"}
+                              "visible": {"from": "data", "expr": "letter_kind == 4 and here == 1"}
                             }
                           ]
                         }

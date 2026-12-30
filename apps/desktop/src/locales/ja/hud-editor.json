@@ -634,6 +634,7 @@
   "screens.hint.notices": "新しいアイテムなどの短い通知",
   "screens.hint.streamer": "配信の視聴者向けのパネル",
   "screens.hint.quick": "ボタンを押している間だけ開く",
+  "screens.hint.files": "タイトルのあとに開く",
   "screens.hint.menu": "どのページでも周りに表示",
   "screens.hint.panel": "メニューの上に出るか、カーソルの横に開きます",
   "screens.new-page": "新しいページ",

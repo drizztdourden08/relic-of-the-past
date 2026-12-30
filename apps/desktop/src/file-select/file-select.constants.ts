@@ -9,6 +9,10 @@ const READY_AT = { files: 5, copyFrom: 3, copyTo: 4, copyQuestion: 5, eraseFrom:
 const GRID_START = 26;
 const PAGE_ROWS = 4;
 const GAP_WIDTH = 1;
+const SPACE_WIDTH = 0.5;
+
+const NOTHING: readonly NameCellKind[] = ['none'];
+const SPACES: readonly NameCellKind[] = ['none', 'blank'];
 
 const LETTER_KIND: Readonly<Record<NameCellKind, number>> = { letter: 0, back: 1, forward: 2, end: 3, blank: 4, none: 5 };
 
@@ -21,5 +25,6 @@ const NO_PICTURES: FilePictures = { files: ['', '', ''], fairyUp: '', fairyDown:
 const START_PLACES: readonly string[] = ['house', 'sanctuary', 'mountain'];
 
 export {
-  FILE_KINDS, GAP_WIDTH, GRID_START, LETTER_KIND, MODULE, NO_PICTURES, PAGE_ROWS, PICTURE_SETTLES, READY_AT, START_PLACES,
+  FILE_KINDS, GAP_WIDTH, GRID_START, LETTER_KIND, MODULE, NOTHING, NO_PICTURES, PAGE_ROWS, PICTURE_SETTLES, READY_AT, SPACES,
+  SPACE_WIDTH, START_PLACES,
 };
