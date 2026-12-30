@@ -7970,6 +7970,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:visibility.all': Record<never, never>;
     'race-lobby:visibility.finished': Record<never, never>;
     'race-lobby:visibility.end': Record<never, never>;
+    'race-lobby:visibility.hidden-note': Record<never, never>;
     'race-lobby:countdown.label': Record<never, never>;
     'race-lobby:countdown.seconds': { seconds: string | number };
     'race-lobby:late.label': Record<never, never>;
