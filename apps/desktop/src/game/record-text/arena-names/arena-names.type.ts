@@ -18,4 +18,4 @@ interface ArenaRoom {
   order?: number;
 }
 
-export type { ArenaId, ArenaName, ArenaNameForm, ArenaRoom };
+export type { ArenaId, ArenaName, ArenaRoom };
