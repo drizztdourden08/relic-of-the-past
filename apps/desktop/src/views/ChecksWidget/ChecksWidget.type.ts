@@ -10,7 +10,7 @@ interface TellsChoice {
   level: TrackerHidesTo;
   levels: readonly TrackerHidesTo[];
   onHides: (hides: boolean) => void;
-  onLevel: (level: TrackerHidesTo) => void;
+  onLevel: (level: string) => void;
 }
 
 export type { TellsChoice };

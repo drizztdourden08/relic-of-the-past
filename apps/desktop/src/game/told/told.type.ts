@@ -43,4 +43,4 @@ interface RoomHintsState {
 
 type SeedLines = readonly HintMessageArm[];
 
-export type { KeptTold, RoomHint, RoomHintsState, RunFacts, SeedLines, TellingLimits, ToldRound, ToldRoundState };
+export type { KeptTold, RoomHint, RoomHintsState, RunFacts, SeedLines, TellingLimits, ToldRoundState };

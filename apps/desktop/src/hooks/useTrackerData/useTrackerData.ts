@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind hook */
 import { useCallback, useMemo } from 'react';
-import { buildGroupTree, filterChecks, placeCountsOf } from '@rotp/game-data';
+import { placeCountsOf } from '@rotp/game-data';
 import type { CheckId, FilterState, GroupDimension, ItemId, RunContext } from '@rotp/game-data';
 import { useTrackerFeed, useTrackerReading } from '@drizztdourden08/brock-randomizer/renderer';
 import { runKindOfSession } from '../../game/randomizer-client';
@@ -9,16 +9,16 @@ import { CLOSED_PANELS } from '../../compounds/ChecksTracker';
 import { useWidgetPref } from '@drizztdourden08/brock-react';
 import type { TrackerDataOptions } from './use-tracker-data.type';
 import {
-  AREAS_ONLY, DEFAULT_GROUPING, EMPTY_FILTER, NO_COMPLETED, NO_GROUPS, NO_ITEMS,
+  DEFAULT_GROUPING, EMPTY_FILTER, NO_COMPLETED, NO_GROUPS, NO_ITEMS,
 } from './use-tracker-data.constants';
 import { assumedIdsOf } from './assumed-ids-of';
 import { useAskedTricks } from './useAskedTricks';
 import { useEventStatus } from './useEventStatus';
 import { useKnownDoors } from './useKnownDoors';
+import { useShownTree } from './useShownTree';
 import { useSessionState } from './useSessionState';
 import { useTrackerRun } from './useTrackerRun';
 import { useTrackerStatuses } from './useTrackerStatuses';
-import { countTrackerStats } from './count-tracker-stats';
 import { withoutReach } from './without-reach';
 
 const useTrackerData = (options: TrackerDataOptions = {}) => {
@@ -58,27 +58,13 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
 
   const hidesPlaces = wholeRun.hidesPlaces === true;
   const snapshot = useMemo(() => (hidesPlaces ? withoutReach(wholeSnapshot) : wholeSnapshot), [hidesPlaces, wholeSnapshot]);
-  const usedFilter = hidesPlaces ? EMPTY_FILTER : filter;
-  const usedGrouping = hidesPlaces ? AREAS_ONLY : grouping;
   const tricks = useAskedTricks({ placement, feed, checks: effectiveCheckRecords, assumed });
   const run: RunContext = useMemo(
     () => ({ ...wholeRun, tricks, ...(gathersPlaces ? { places: placeCountsOf(effectiveCheckRecords, snapshot) } : {}) }),
     [gathersPlaces, wholeRun, tricks, effectiveCheckRecords, snapshot],
   );
 
-  const stats = useMemo(
-    () => countTrackerStats(effectiveCheckRecords, usedFilter, run, snapshot),
-    [snapshot, effectiveCheckRecords, usedFilter, run],
-  );
-
-  const filteredChecks = useMemo(
-    () => filterChecks(effectiveCheckRecords, usedFilter, snapshot, run),
-    [effectiveCheckRecords, usedFilter, snapshot, run],
-  );
-  const groupTree = useMemo(
-    () => buildGroupTree(filteredChecks, snapshot, usedGrouping, run),
-    [filteredChecks, snapshot, usedGrouping, run],
-  );
+  const { stats, groupTree } = useShownTree({ checks: effectiveCheckRecords, snapshot, run, filter, grouping });
 
   return {
     viewMode, setViewMode,

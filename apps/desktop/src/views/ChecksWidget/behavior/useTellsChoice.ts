@@ -22,7 +22,10 @@ const useTellsChoice = (): TellsChoice | null => {
     level: levels.find((each) => each === tells) ?? settings.trackerHidesTo,
     levels,
     onHides: (trackerHides) => patch({ trackerHides }),
-    onLevel: (trackerHidesTo) => patch({ trackerHides: true, trackerHidesTo }),
+    onLevel: (chosen) => {
+      const trackerHidesTo = levels.find((level) => level === chosen);
+      if (trackerHidesTo !== undefined) patch({ trackerHides: true, trackerHidesTo });
+    },
   };
 };
 

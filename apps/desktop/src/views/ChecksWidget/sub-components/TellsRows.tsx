@@ -2,7 +2,7 @@
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { Select, Toggle } from '@drizztdourden08/tessera/primitives';
 import { ControlMenuRow } from '@drizztdourden08/tessera/composites';
-import { TRACKER_TELLS_LABELS } from '@rotp/randomizer';
+import { TRACKER_TELLS_HELP, TRACKER_TELLS_LABELS } from '@rotp/randomizer';
 import { useTellsChoice } from '../behavior/useTellsChoice';
 import { levelHint, tellsHint } from './ChecksWidgetSettings.constants';
 
@@ -12,7 +12,9 @@ const TellsRows = () => {
   const choice = useTellsChoice();
   if (choice === null) return null;
   const { isLocked, hides, level, levels, onHides, onLevel } = choice;
-  const options = levels.map((value) => ({ value, label: text(TRACKER_TELLS_LABELS[value]) }));
+  const options = levels.map((value) => ({
+    value, label: text(TRACKER_TELLS_LABELS[value]), description: text(TRACKER_TELLS_HELP[value]),
+  }));
 
   return (
     <>

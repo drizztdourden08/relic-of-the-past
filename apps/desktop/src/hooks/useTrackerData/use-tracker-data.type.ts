@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind types */
-import type { CheckId, CheckRecord, CheckStatus, GroupDimension, ItemId, RunContext } from '@rotp/game-data';
+import type { CheckId, CheckRecord, CheckStatus, FilterState, GroupDimension, GroupNode, ItemId, RunContext } from '@rotp/game-data';
 import type { Placement } from '@rotp/randomizer';
 import type { useTrackerFeed } from '@drizztdourden08/brock-randomizer/renderer';
 import type { TrackerReading } from '@drizztdourden08/brock-randomizer/tracker';
@@ -60,6 +60,19 @@ interface RunFactsInputs {
   isStreaming: boolean;
 }
 
+interface ShownTreeInputs {
+  checks: CheckRecord[];
+  snapshot: ReadonlyMap<CheckId, CheckStatus>;
+  run: RunContext;
+  filter: FilterState;
+  grouping: GroupDimension[];
+}
+
+interface ShownTree {
+  stats: TrackerStats;
+  groupTree: GroupNode;
+}
+
 interface UntoldPrizesInputs {
   placement: Placement | null;
   compasses: number;
@@ -75,6 +88,8 @@ interface TrackerRun {
 export type {
   AskedTricksInputs,
   RunFactsInputs,
+  ShownTree,
+  ShownTreeInputs,
   RunKind,
   TrackerDataOptions,
   TrackerRun,

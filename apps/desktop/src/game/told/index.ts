@@ -5,7 +5,6 @@ export { itemsHidden } from './items-hidden';
 export { ownTellsOf } from './own-tells-of';
 export { startTelling } from './start-telling';
 export { stopTelling } from './stop-telling';
-export { tellLine } from './tell-line';
 export { tellsAllowed } from './tells-allowed';
 export { tellsNow } from './tells-now';
 export { toldRun } from './told-run';
