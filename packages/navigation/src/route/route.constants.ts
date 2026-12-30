@@ -17,6 +17,7 @@ const ITEM = {
   cape: 'item-026',
   cane: 'item-022',
   sword: 'item-074',
+  fairy: 'item-062',
 } as const;
 
 const BARRIER_BROKEN = 'check-314';
@@ -42,6 +43,7 @@ const ITEM_NEEDS: Readonly<Record<string, Requirement>> = {
   'bombs-or-boots': { anyOf: [has(ITEM.bombs), has(ITEM.boots)] },
   'bomb-throw': has(ITEM.bombs),
   'sword': { anyOf: [has(ITEM.sword), ...BEAM_SWORDS.map(has)] },
+  'fairy': has(ITEM.fairy),
 };
 
 const HANDS = 'hands';
@@ -49,6 +51,7 @@ const DEED = 'deed';
 const GUESS = 'guess';
 const ALONE = 'alone';
 const ORNAMENT = 'ornament';
+const RABBIT = 'rabbit';
 
 const NEED_PREFIX = {
   door: 'door:',
@@ -98,5 +101,5 @@ const BOMBED_FLOOR = 'bombs';
 
 export {
   ALONE, BIG_KEY, BOMBED_FLOOR, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLOOR_GAP, FLUTE_COST, GUESS, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
-  NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, ONE_SIDED, ORNAMENT, RABBIT_PREFIXES, SHUT, SMALL_KEY, TRICK_COST, WALL_BREAKERS,
+  NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, ONE_SIDED, ORNAMENT, RABBIT, RABBIT_PREFIXES, SHUT, SMALL_KEY, TRICK_COST, WALL_BREAKERS,
 };

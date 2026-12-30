@@ -1,6 +1,6 @@
 /* @layer renderer-hooks @kind hook */
 import { useEffect } from 'react';
-import { createShadowRenderer } from '@rotp/game-core';
+import { createShadowRenderer, STILL_FRAME } from '@rotp/game-core';
 import type { ShadowRenderer } from '@rotp/game-core';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { drawStageMarks } from './draw-stage-marks';
@@ -15,6 +15,7 @@ const drawLight = (renderer: ShadowRenderer, model: StudioModel, size: { width: 
   const { width, height } = model.shot.pixels;
   renderer.resize(size.width, size.height);
   renderer.render({
+    ...STILL_FRAME,
     picture: model.shot.picture, pictureBox: [-view.left, -view.top, width, height],
     view: { width: size.width / view.zoom, height: size.height / view.zoom },
     places: [{ left: view.left, top: view.top, home: [0, 0], casts: [] }], mask: null, mood: workLight(model.mood), time, strength: model.project.strength,

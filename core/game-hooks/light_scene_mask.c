@@ -3,6 +3,7 @@
 #include "game_hooks_internal.h"
 #include "light_scene.h"
 #include "light_scene_mask.h"
+#include "light_scene_plain.h"
 #include "light_unpaint.h"
 #include <stdlib.h>
 
@@ -18,6 +19,7 @@ void LightMask_Free(void) {
   free(s_mask.data);
   s_mask.data = NULL;
   s_mask.width = s_mask.height = 0;
+  LightPlain_Free();
 }
 
 static bool Fit(int width, int height) {
@@ -42,6 +44,7 @@ void GameHook_LightSceneBegin(Ppu *ppu, int rows) {
   memset(s_mask.data, 0, (size_t)s_mask.width * s_mask.height * 2);
   s_mask.serial++;
   g_light_owner_line = s_owner_line;
+  LightPlain_Begin(s_mask.width, s_mask.height);
   LightCast_Begin(ppu);
   if (g_light_scene_flags & kLightScene_HideOvals) LightUnpaint_Begin(ppu);
 }
@@ -50,6 +53,7 @@ void GameHook_LightSceneEnd(Ppu *ppu) {
   if (!s_recording) return;
   s_recording = false;
   g_light_owner_line = NULL;
+  LightPlain_End(ppu);
   LightUnpaint_End(ppu);
   LightCast_End(ppu);
 }

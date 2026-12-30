@@ -2,7 +2,8 @@
 import type { ShadowMood } from '../../shadow-casting-types';
 import { colorOf } from './color-of';
 import { DUST_COUNT } from './renderer.constants';
-import type { LightFrame, Renderer, ShownPlace } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
+import type { LightFrame, ShownPlace } from './renderer.type';
 
 const drawDust = ({ gl, dust }: Renderer, { view, time, strength }: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
   const { slot, scene, place: here } = part;
