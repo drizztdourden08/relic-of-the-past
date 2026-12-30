@@ -34,7 +34,7 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
   const placed = annotateScreen(state.screenId ?? '', location, screen.reachable).items;
   const rowOf = (check: CheckRecord, apName: string | null): object => {
     const { shop, pond } = checkSale(core, check);
-    const opened = shop ? shop.item === null : rungs.opened.has(check.id) || (done?.has(check.id) ?? null);
+    const opened = shop ? shop.soldOut : rungs.opened.has(check.id) || (done?.has(check.id) ?? null);
     const spot = spotReport(spotOf(core, check, live, placed), live, opened === true);
     return {
       checkId: check.id,
@@ -45,7 +45,7 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
       ...spot,
       position: shop?.position ?? spot.position,
       ...(shop ? { shop } : {}),
-      ...(pond ? { pond } : {}),
+      ...(pond ? { pond: opened === true ? pond : { ...pond, item: null } } : {}),
     };
   };
   const here = all('check').filter((check) => {

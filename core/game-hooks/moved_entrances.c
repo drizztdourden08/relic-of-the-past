@@ -163,6 +163,18 @@ uint8 GameHook_AreaOfPlace(uint8 vendored) {
   return place == door ? vendored : DoorSpot_Area(place);
 }
 
+// The outdoor screen the place's own door stands on, or -1 while Link is in it by that door. A plain read
+// for the host, which names a room that several places share by it.
+EMSCRIPTEN_KEEPALIVE
+int WasmGetScreenOfPlace(void) {
+  if (!Armed() || !player_is_indoors) return -1;
+  int door = DoorSpot_CameBy(), place = door == kNoSpot ? kNoSpot : PlaceBehind(door);
+  if (place == door || DoorSpot_Room(place) != dungeon_room_index) return -1;
+  uint16 x, y;
+  DoorSpot_Place(place, &x, &y);
+  return (DoorSpot_Area(place) & kDarkWorldBit) | (y >> 9 & 7) << 3 | (x >> 9 & 7);
+}
+
 uint8 GameHook_WorldOfPlace(uint8 vendored) {
   return GameHook_AreaOfPlace(vendored) & kDarkWorldBit;
 }

@@ -6,6 +6,7 @@ interface ShopOffer {
   side: string;
   sold: number;
   steps: number;
+  soldOut: boolean;
   item: string | null;
   price: string | null;
   position: Point | null;

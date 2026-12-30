@@ -34,6 +34,7 @@ const goThroughExitTool = defineMcpTool({
     + 'frame-limit, time-limit, core-stopped, still-loading, link-dead, not-in-play) and matched. matched is true when '
     + 'the screen reached is the expected one; for an exit inside the same room (sameRoom) it is true when Link '
     + 'went through it. A false matched is a failed call. direction overrides the pad direction; frames is the limit, 600 by default. '
+    + 'Before a hole he is steered into it, also across, so walk is only its rough side there. '
     + 'A hop off a ledge and a fall into a hole are waited for, so a hole answers after the landing in the room below. '
     + 'On the far side he takes the few steps out of the doorway or off the stair, and steppedOut is the point he reached; '
     + 'null means he stood free already. '

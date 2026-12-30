@@ -15,7 +15,7 @@ const statusSetTool = defineMcpTool({
   destructive: true,
   args: {
     name: { type: 'string', label: 'status name' },
-    value: { type: 'string', label: 'new value, decimal or 0x hex; 0 or 1 for a one-bit status' },
+    value: { type: 'string', label: 'new value as text, such as "24" or "0x18"; "0" or "1" for a one-bit status' },
     raw: { type: 'boolean', label: 'write the byte itself and skip the game-side setter', optional: true },
   },
   run: (args) => runDevTool((core) => {

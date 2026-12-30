@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GridPos, WalkNode } from '@rotp/game-core';
-import { DOOR_STATES } from '../hand-play.constants';
+import { DOOR_STATES, HOLE_ORIGIN } from '../hand-play.constants';
 import type { HandExit, HandExitState, HandStand } from '../hand-play.type';
 import type { WayBlocker } from '../obstacles/obstacles.type';
 import { tilePixel } from '../tile-pixel';
@@ -56,6 +56,7 @@ const toHandExit = (source: ExitSource, pass: ExitPass): HandExit => {
     tile,
     position: tilePixel(ground.origin, { row: base.row + tile.row, col: base.col + tile.col }),
     ...stand,
+    reachable: stand.reachable && (approach !== null || origin !== HOLE_ORIGIN),
     target: source.target,
     state,
     requirements: [...new Set(inTheWay.flatMap(({ needs, has }) => (needs && has !== true ? [needs] : [])))],

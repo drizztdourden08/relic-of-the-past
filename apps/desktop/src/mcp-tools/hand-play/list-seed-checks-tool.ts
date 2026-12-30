@@ -15,7 +15,8 @@ const listSeedChecksTool = defineMcpTool({
   description: 'Lists the checks of the seed over the whole world, by area, as this save has them. state is opened, open-now (the '
     + 'logic of the seed says Link can reach it with what he has) or closed. show picks left (not opened yet, the '
     + 'default), open-now, opened, shops or all; area keeps the areas whose name has that text. counts always covers the whole '
-    + 'seed. Every good of a shop shelf is a check of its own and carries shelf: place (1 is sold first), item and price (null until it has lain on the shelf), bought, '
+    + 'seed. Every good of a shop shelf is a check of its own and carries shelf: place (1 is sold first), item and price (null until Link has seen the shelf with '
+    + 'it, in this run of the app; a disguised trap goes by what it looks like until it is bought), bought, '
     + 'onSale (it lies on the shelf now) and shelfCheck, the shelf it belongs to. '
     + 'The item behind any other check is not told. rotp_list_items gives the checks of the screen with their places.',
   readOnly: true,

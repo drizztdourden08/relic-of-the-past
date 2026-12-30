@@ -13,6 +13,7 @@ const pressWatch = (core: DevCore): (() => WatchLook) => {
   let known = start.code;
 
   const stopOf = (report: TeleportReport): PressStop | null => {
+    if (report.code === TELEPORT_CODE.linkDead && known === report.code) return null;
     const halt = HALT_STOPS[report.code];
     if (halt) return halt;
     if (screenKey(report) !== key) return 'screen-changed';

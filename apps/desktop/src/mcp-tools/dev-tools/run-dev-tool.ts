@@ -3,6 +3,7 @@ import type { McpData, McpReplyEnvelope } from '@drizztdourden08/brock-mcp';
 import { devTeleport, getModule, isCoreReady, readGameState, TELEPORT_CODE } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
 import { heldBy } from '../hand-play/held-by';
+import { shownShelves } from '../hand-play/shelves/shown-shelves';
 import { CORE_NOT_RUNNING } from './dev-tools.constants';
 import type { DevToolResult } from './dev-tools.type';
 
@@ -13,6 +14,14 @@ const stateOf = (core: DevCore): unknown => {
     return { ...readGameState(core), heldBy: heldBy(core) };
   } catch (error) {
     return { error: messageOf(error) };
+  }
+};
+
+const lookAtShelves = (core: DevCore): void => {
+  try {
+    shownShelves.look(core);
+  } catch {
+    return;
   }
 };
 
@@ -32,7 +41,9 @@ const runDevTool = async <Result extends DevToolResult>(
   const { code, advice } = devTeleport.playState(core);
   if (code === TELEPORT_CODE.gateClosed) return { text: advice, isError: true };
   try {
+    lookAtShelves(core);
     const result = await work(core);
+    lookAtShelves(core);
     const data = toData({ ...result, state: stateFor(core) });
     return result.ok ? { data } : { text: errorText(result), data, isError: true };
   } catch (error) {
