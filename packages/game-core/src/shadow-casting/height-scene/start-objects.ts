@@ -12,7 +12,7 @@ const startObjects = (project: ShadowCastingProject, screen: ScreenShadowData, a
   const draft = emptyDraft(area.width, area.height);
   draft.tint = new Uint8Array(area.width * area.height * TINT_CHANNELS);
   markWater(draft, area);
-  markSky(draft, screen.levels, project.skyColors, area);
+  markSky(draft, screen, project.skyColors, area);
   return { draft, objects: screenObjects(project, screen, area), ground: new Set(project.ground), done: 0 };
 };
 

@@ -1,12 +1,14 @@
 /* @layer bridge-wasm @kind logic */
 import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
+import { areaColors } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
 import { cleanEdges } from './clean-edges';
+import { cliffSteps } from './cliff-steps';
 import { drawMoreObjects } from './draw-more-objects';
 import { groundHeights } from './ground-heights';
 import { groundMemory } from './ground-memory';
 import { OBJECTS_A_STEP } from './height-scene.constants';
-import type { GroundBase, LightScene, ObjectWork, SceneStep } from './height-scene.type';
+import type { BaseStep, GroundBase, LightScene, ObjectWork, SceneStep } from './height-scene.type';
 import { packScene } from './pack-scene';
 import { sceneLamps } from './scene-lamps';
 import { startObjects } from './start-objects';
@@ -16,16 +18,26 @@ import { withSlopes } from './with-slopes';
 const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): (() => LightScene | null) => {
   const edges = (work: ObjectWork, base: GroundBase): SceneStep => () => {
     cleanEdges(work.draft, area, project);
-    return () => packScene(work.draft, base, sceneLamps(work.objects, screen));
+    return () => {
+      const land = areaColors(area, area.palette);
+      return () => ({ ...packScene(work.draft, base, sceneLamps(work.objects, screen)), land });
+    };
   };
   const objects = (work: ObjectWork, base: GroundBase): SceneStep => () =>
     drawMoreObjects(work, area, OBJECTS_A_STEP) ? edges(work, base) : objects(work, base);
   const begin = (base: GroundBase): SceneStep => () => objects(startObjects(project, screen, area), base);
+  const cliffs = (step: BaseStep): SceneStep => () => {
+    const made = step();
+    return typeof made === 'function' ? cliffs(made) : begin(groundMemory.keep(screen.levels, made));
+  };
   const ground: SceneStep = () => {
-    const tiles = tileLevels(area, screen.levels, project.waterLevel), known = groundMemory.find(screen.levels, tiles);
+    const tiles = tileLevels(area, screen, project.waterLevel), known = groundMemory.find(screen.levels, tiles);
     if (known) return begin(known);
     const heights = groundHeights(area, tiles);
-    return () => begin(groundMemory.keep(screen.levels, withSlopes(area, tiles, heights)));
+    return () => {
+      const base = withSlopes(area, tiles, heights);
+      return cliffs(cliffSteps(area, base, new Set(project.ground)));
+    };
   };
 
   let step = ground;

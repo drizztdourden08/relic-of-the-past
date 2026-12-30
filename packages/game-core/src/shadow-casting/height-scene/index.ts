@@ -1,7 +1,9 @@
 /* @layer bridge-wasm @kind barrel */
+export { blurHeights } from './blur-heights';
 export { buildLightScene } from './build-light-scene';
 export { emptyDraft } from './empty-draft';
 export { groundHeights } from './ground-heights';
+export { PLAN_CHANNELS } from './height-scene.constants';
 export type { GroundBase, LightScene, SceneLamp } from './height-scene.type';
 export { openGround } from './open-ground';
 export { outlineHas } from './outline-has';
