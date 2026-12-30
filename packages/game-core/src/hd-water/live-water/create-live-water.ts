@@ -22,17 +22,19 @@ const createLiveWater = (builder: LandBuilder): LiveWater => {
   const keeper = createLifeKeeper(), ahead = createWaterAhead(builder);
   const now: { known: KnownPlace[]; sinceLook: number } = { known: [], sinceLook: 0 };
 
-  const look = ({ core, project }: WaterLook, { key, isRoom, home, read }: PlaceNow): void => {
-    const here = now.known.find((place) => place.key === key);
+  const madeOf = ({ key, isRoom, home }: PlaceNow, found: PlaceTiles, here: KnownPlace | undefined): KnownPlace =>
+    ahead.take(key, found) ?? { key, isRoom, home, words: found.words, classes: found.classes, grounds: keepHeights(found.grounds(), here), hasHeights: false };
+
+  const look = ({ core, project }: WaterLook, place: PlaceNow): void => {
+    const here = now.known.find(({ key }) => key === place.key);
     now.sinceLook += 1;
     if (isWaterLoading(core) || (here && now.sinceLook < LOOK_EVERY_FRAMES)) return;
     now.sinceLook = 0;
-    const found = read();
-    const isKnown = here && found && isSame(core, here, found);
-    if (!found || (isKnown && here.hasHeights)) return;
-    const fresh = (): KnownPlace => ({ key, isRoom, home, words: found.words, classes: found.classes, grounds: keepHeights(found.grounds(), here), hasHeights: false });
-    const made = isKnown ? here : ahead.take(key, found) ?? fresh();
-    now.known = [...now.known.filter((place) => place !== here).slice(-1), withHeights(made, found.tiles, { project, builder })];
+    const found = place.read();
+    if (!found) return;
+    const known = here && isSame(core, here, found) ? here : null;
+    if (known?.hasHeights) return;
+    now.known = [...now.known.filter((other) => other !== here).slice(-1), withHeights(known ?? madeOf(place, found, here), found.tiles, { project, builder })];
   };
 
   const places = ({ submodule }: CoreLightFrame, here: PlaceNow): WaterPlace[] => now.known.flatMap(({ key, isRoom, home, grounds }) => {
