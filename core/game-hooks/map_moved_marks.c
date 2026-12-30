@@ -12,11 +12,15 @@
 
 enum {
   kStage_Pendants = 3,
+  kStage_CastleTower = 5,
   kStage_Crystals = 7,
+  kStage_LastTower = 8,
   kStage_FirstDark = 6,
   kPendantMarks = 3,
   kCrystalMarks = 7,
   kNoMark = -1,
+  kCastleTowerEntrance = 0x24,
+  kLastTowerEntrance = 0x37,
   kHalfPicture = 4,
 };
 
@@ -34,6 +38,8 @@ static MovedPlace PlaceOfMark(int mark) {
   int stage = savegame_map_icons_indicator;
   if (mark < 0) return none;
   if (stage == kStage_Pendants && mark < kPendantMarks) return MovedEntrances_Find(kPendantEntrance[mark]);
+  if (stage == kStage_CastleTower && mark == 0) return MovedEntrances_Find(kCastleTowerEntrance);
+  if (stage == kStage_LastTower && mark == 0) return MovedEntrances_Find(kLastTowerEntrance);
   if (stage == kStage_Crystals && mark < kCrystalMarks) return MovedEntrances_Find(kCrystalEntrance[mark]);
   return none;
 }
@@ -57,9 +63,11 @@ bool MapMark_FindDoor(int mark, uint16 *x, uint16 *y, bool *dark) {
   return true;
 }
 
-void MapMark_IsNext(int mark) {
-  g_next_mark = mark;
+bool GameHook_MapMarkElsewhere(int mark) {
+  bool skipped = MapMark_IsUnknown(mark) || MapMark_IsInOtherWorld(mark);
+  g_next_mark = skipped ? kNoMark : mark;
   g_next_frame = frame_counter;
+  return skipped;
 }
 
 void GameHook_MapMarkSpot(uint16 *x, uint16 *y) {

@@ -9,6 +9,7 @@ const LW_DESERT_PALACE_REGIONS: RegionRecord[] = [
     type: 'dungeon',
     name: 'Desert Palace Main (Outer)',
     dungeonId: 'dungeon-004',
+    bunnyImpassable: true,
   },
   {
     id: 'region-165',

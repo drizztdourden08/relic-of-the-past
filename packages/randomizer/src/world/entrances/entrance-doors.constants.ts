@@ -18,6 +18,12 @@ const ENTRANCE_DOORS: readonly EntranceDoor[] = [
   { id: 'thieves', world: 'dark', dungeonId: 'dungeon-009', way: 'Thieves Town', back: 'Thieves Town Exit', entrance: 0x34, room: 0xdb, area: 0x58 },
   { id: 'ice', world: 'dark', dungeonId: 'dungeon-010', way: 'Ice Palace', back: 'Ice Palace Exit', entrance: 0x2d, room: 0x0e, area: 0x75 },
   { id: 'mire', world: 'dark', dungeonId: 'dungeon-011', way: 'Misery Mire', back: 'Misery Mire Exit', entrance: 0x27, room: 0x98, area: 0x70 },
+  { id: 'turtle-front', world: 'dark', dungeonId: 'dungeon-012', way: 'Turtle Rock', back: 'Turtle Rock Exit (Front)', entrance: 0x35, room: 0xd6, area: 0x47 },
+  { id: 'castle-south', world: 'light', dungeonId: 'dungeon-001', way: 'Hyrule Castle Entrance (South)', back: 'Hyrule Castle Exit (South)', entrance: 0x04, room: 0x61, area: 0x1b },
+  { id: 'castle-west', world: 'light', dungeonId: 'dungeon-001', way: 'Hyrule Castle Entrance (West)', back: 'Hyrule Castle Exit (West)', entrance: 0x03, room: 0x60, area: 0x1b },
+  { id: 'castle-east', world: 'light', dungeonId: 'dungeon-001', way: 'Hyrule Castle Entrance (East)', back: 'Hyrule Castle Exit (East)', entrance: 0x05, room: 0x62, area: 0x1b },
+  { id: 'sanctuary', world: 'light', dungeonId: 'dungeon-001', way: 'Sanctuary', back: 'Sanctuary Exit', entrance: 0x02, room: 0x12, area: 0x13 },
+  { id: 'tower', world: 'dark', dungeonId: 'dungeon-013', way: 'Ganons Tower', back: 'Ganons Tower Exit', entrance: 0x37, room: 0x0c, area: 0x43 },
 ];
 
 export { ENTRANCE_DOORS };

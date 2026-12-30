@@ -128,6 +128,6 @@ MovedPlace MovedEntrances_Find(uint8 place) {
   return found;
 }
 
-uint8 GameHook_WorldAfterAgahnim(uint8 flipped) {
-  return Armed() ? kDarkWorldBit : flipped;
+uint8 GameHook_WorldAfterAgahnim(uint8 vendored) {
+  return Armed() ? kDarkWorldBit : vendored;
 }

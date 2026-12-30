@@ -2,11 +2,9 @@
 import type { RegionId } from '@rotp/game-data';
 import { REGION } from '../region-ids.constants';
 import { REGION_GRAPH } from '../rules/tables/region-graph.constants';
-import { ENTRANCE_DOORS } from './entrance-doors.constants';
+import { DOOR_EXITS } from './entrance-story.constants';
 import { movedPassagesOf } from './moved-passages-of';
 import type { SeedEntrances } from './entrances.type';
-
-const DOOR_EXITS = new Set(ENTRANCE_DOORS.flatMap(({ way, back }) => [way, back]));
 
 const reachesEveryDoor = (entrances: SeedEntrances): boolean => {
   const moved = movedPassagesOf(entrances);

@@ -1555,7 +1555,7 @@ bool OverworldMap_CheckForPendant(int k) {  // 8ac5a9
 }
 
 bool OverworldMap_CheckForCrystal(int k) {  // 8ac5c6
-  return (savegame_map_icons_indicator == 7) && GameHook_MapMarkDone(k, (link_has_crystals & kCrystalBitMask[k]) != 0);
+  return GameHook_MapMarkElsewhere(k) || (savegame_map_icons_indicator == 7) && GameHook_MapMarkDone(k, (link_has_crystals & kCrystalBitMask[k]) != 0);
 }
 
 void Module0E_03_DungeonMap() {  // 8ae0b0
