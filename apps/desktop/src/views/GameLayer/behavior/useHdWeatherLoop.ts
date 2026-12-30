@@ -48,6 +48,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
         if (!isOn && !effectsRest()) weatherNow.reset();
       };
       if (effectsRest()) {
+        weather.sound.stop();
         arm(false);
         fxCanvas.hidden = true;
         return;

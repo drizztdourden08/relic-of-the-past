@@ -33,7 +33,8 @@ void main() {
   if (underHud(v_at) > 0.5) discard;
   float T = floor(u_time * 12.0) / 12.0 * u_move, light, s = v_side.z;
   if (v_side.x > 1.5) light = whirl(v_uv, T + 3.0, v_side.y);
-  else { s = v_uv.x; light = ribbon(s, v_uv.y / mix(0.4, 1.0, smoothstep(u_total, u_total - 22.0, s)), T); light = max(light, sparks(s, v_uv.y, v_side.xy, T) * u_move); light = max(light, trail(s, v_uv.y, u_time * u_move)); }
+  else { s = v_uv.x; light = ribbon(s, v_uv.y / mix(0.4, 1.0, smoothstep(u_total, u_total - 22.0, s)), T); light = max(light, sparks(s, v_uv.y, v_side.xy, T) * u_move);
+    if (u_trail != 0.0) { vec2 wound = braid(s, v_uv.y, u_time * u_move); edge = wound.y; light = max(wound.x, trail(s, v_uv.y, u_time * u_move) * (1.0 - edge)); } }
   float keep = 1.0;
   float gone = u_from + (v_side.x > 1.5 ? -14.0 : 9.0) - s;
   keep *= gone < 0.0 ? smoothstep(0.0, 14.0, -gone) : 0.0;

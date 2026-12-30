@@ -1,9 +1,22 @@
 /* @layer bridge-wasm @kind data */
 const RIBBON_TRAIL_FRAG = `
 uniform float u_grain, u_trail;
+vec2 braid(float s, float t, float T) {
+  vec2 found = vec2(0.0);
+  float nearest = -1.0;
+  for (int nth = 0; nth < 3; nth++) {
+    float n = float(nth), turn = s * 0.2 - T * 2.6 + n * 2.0944, near = 0.5 + 0.5 * cos(turn), wide = mix(0.5, 1.0, near);
+    float away = abs(t - 3.4 * sin(turn) - 0.7 * sin(s * 0.09 + T));
+    if (away > wide + 0.4 || near < nearest) continue;
+    nearest = near;
+    float run = 0.6 + 0.4 * soft(s * 0.35 - T * 4.0 + n * 9.0);
+    found = away > wide ? vec2(0.0, 1.0) : vec2((away < wide * 0.42 ? 1.0 : 0.6) * mix(0.5, 1.0, near) * run, 0.0);
+  }
+  return found;
+}
 float trail(float s, float t, float T) {
   if (u_trail == 0.0) return 0.0;
-  float away = t * sign(u_trail), light = 0.62 * exp(-t * t / 7.0);
+  float away = t * sign(u_trail), light = 0.3 * exp(-t * t / 9.0);
   if (away <= 0.0) return light;
   float row = floor(s / 1.7);
   for (int nth = 0; nth < 3; nth++) {

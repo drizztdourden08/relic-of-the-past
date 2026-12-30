@@ -7155,7 +7155,7 @@
                     },
                     {
                       "kind": "element",
-                      "id": "system-picture",
+                      "id": "system-swap-picture",
                       "element": {
                         "type": "part",
                         "name": "system-choice",

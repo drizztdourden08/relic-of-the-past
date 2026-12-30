@@ -5,9 +5,8 @@ import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { useGameState } from './behavior/useGameState';
 import type { EdgeGlowRenderer } from '@rotp/game-core';
 import type { AppSettings } from '@app/settings.type';
-import { usePictureSwipeStore } from '@app/stores/picture-swipe-store';
 import { useCanvasFit } from '../../hooks/useCanvasFit';
-import { PictureSwipe } from '../PictureSwipe';
+import { useEdgeEffectRef } from './behavior/useEdgeEffectRef';
 import { effectsWanted } from './behavior/effects-wanted';
 import { useCanvasDisplaySize } from './behavior/useCanvasDisplaySize';
 import { useCanvasBufferSize } from './behavior/useCanvasBufferSize';
@@ -42,8 +41,7 @@ const GameLayer = (props: GameLayerProps) => {
   const roomWaterRef = useRef<RoomWater | null>(null);
   const weatherCanvasRef = useRef<HTMLCanvasElement>(null);
   const glowRendererRef = useRef<EdgeGlowRenderer | null>(null);
-  const edgeEffectRef = useRef(edgeEffect);
-  edgeEffectRef.current = edgeEffect && !usePictureSwipeStore((state) => state.hasRest);
+  const edgeEffectRef = useEdgeEffectRef(edgeEffect);
   const { hasLight, hasWater, hasWeather } = effectsWanted(useSettings<AppSettings>().settings);
   const effectsKey = `${hasLight}-${hasWater}-${hasWeather}`;
   const { status, error, start } = useGameState();
@@ -84,9 +82,9 @@ const GameLayer = (props: GameLayerProps) => {
         waterCanvasRef={hasWater ? waterCanvasRef : undefined}
         weatherCanvasRef={hasWeather ? weatherCanvasRef : undefined}
       />
-      {status === 'running' && <PictureSwipe key={`swipe-${surfaceKey}`} gameCanvasRef={canvasRef} width={fitSize.width} height={fitSize.height} />}
       <GameLayerOverlays
         status={status}
+        gameCanvasRef={canvasRef}
         width={fitSize.width}
         height={fitSize.height}
         profileId={profileId}

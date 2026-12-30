@@ -1,25 +1,22 @@
 /* @layer renderer-components @kind logic */
 import { wasmFreeOriginalFrame, wasmOriginalFrame, wasmStreamFrame } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
-import { toCanvasOrder } from '@app/stream/feed/to-canvas-order';
 import type { OriginalPainter } from '../PictureSwipe.type';
+import { putPixels } from './put-pixels';
 
 const createOriginalPainter = (): OriginalPainter => {
   const source = document.createElement('canvas');
   let shown = 0;
   return {
-    paint: (canvas, game) => {
-      const drawn = wasmStreamFrame();
-      const isSized = canvas.width === game.width && canvas.height === game.height;
-      if (!drawn) return shown > 0;
-      if (drawn.serial === shown && isSized) return true;
+    paint: (canvas, { width, height }) => {
+      const drawn = wasmStreamFrame(), isSized = canvas.width === width && canvas.height === height;
+      if (!drawn || (drawn.serial === shown && isSized)) return shown > 0;
       const original = wasmOriginalFrame(drawn), context = canvas.getContext('2d', { alpha: false });
       if (!original || !context) return shown > 0;
-      if (!isSized) [canvas.width, canvas.height] = [game.width, game.height];
-      if (source.width !== original.width || source.height !== original.height) [source.width, source.height] = [original.width, original.height];
-      source.getContext('2d')?.putImageData(new ImageData(toCanvasOrder(original.data.slice()), original.width, original.height), 0, 0);
+      if (!isSized) [canvas.width, canvas.height] = [width, height];
+      putPixels(source, original);
       context.imageSmoothingEnabled = liveSettingsNow()?.linearFiltering === true;
-      context.drawImage(source, 0, 0, canvas.width, canvas.height);
+      context.drawImage(source, 0, 0, width, height);
       shown = drawn.serial;
       return true;
     },

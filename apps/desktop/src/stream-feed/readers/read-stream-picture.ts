@@ -2,6 +2,7 @@
 import { DEFAULT_SETTINGS } from '@rotp/game-core';
 import type { StreamSlices } from '@rotp/stream-views';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { effectsRest } from '@app/game/picture-swap';
 import { useGameFitStore } from '@app/stores/game-fit-store';
 import { GAME_CANVAS_ID } from '../stream-feed.constants';
 
@@ -20,7 +21,7 @@ const readStreamPicture = (): StreamSlices['picture'] => {
     stretch: settings.viewportConstraint !== 'none',
     pixelPerfect: settings.pixelPerfect,
     filtering: settings.linearFiltering ? 'linear' : 'nearest',
-    edgeEffect: settings.overworldEdgeEffect,
+    edgeEffect: settings.overworldEdgeEffect && !effectsRest(),
     align: settings.pictureAlign,
   };
 };

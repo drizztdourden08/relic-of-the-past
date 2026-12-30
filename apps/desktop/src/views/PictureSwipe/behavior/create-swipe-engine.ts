@@ -1,19 +1,17 @@
 /* @layer renderer-components @kind logic */
 import type { RibbonLook, ViewportInfo } from '@rotp/game-core';
 import { usePictureSwipeStore } from '@app/stores/picture-swipe-store';
-import type { SwipeRibbon, SwipeRun } from '../PictureSwipe.type';
+import type { SwipeRun } from '../PictureSwipe.type';
 import { FRAMES_TO_REST, LONGEST_STEP_SECONDS } from '../PictureSwipe.constants';
 import { createOriginalPainter } from './create-original-painter';
 import { createSwipeRibbon } from './create-swipe-ribbon';
-import { edgeAt } from './edge-at';
-import { fitSwipeRibbon } from './fit-swipe-ribbon';
+import { drawRun } from './draw-run';
 import { isRunOver } from './is-run-over';
-import { showSide } from './show-side';
 import { stepRun } from './step-run';
 
 const createSwipeEngine = ({ original, ribbon, look, isStill }: { original: HTMLCanvasElement; ribbon: HTMLCanvasElement; look: RibbonLook; isStill: boolean }) => {
-  const painter = createOriginalPainter();
-  let line: SwipeRibbon | null = null, run: SwipeRun | null = null;
+  const painter = createOriginalPainter(), line = createSwipeRibbon(ribbon, look);
+  let run: SwipeRun | null = null;
   let before = 0, seconds = 0, resting = 0;
 
   const hide = (): boolean => {
@@ -35,10 +33,7 @@ const createSwipeEngine = ({ original, ribbon, look, isStill }: { original: HTML
     const { target } = usePictureSwipeStore.getState();
     run = isStill ? { ...now, share: target === now.to ? 1 : 0 } : stepRun(now, target, step);
     if (isRunOver(run, target)) return end();
-    const view = { width: viewport.snesWidth, height: viewport.snesHeight }, edge = edgeAt(run.share, view.width);
-    showSide(original, run, edge / view.width);
-    fitSwipeRibbon(ribbon, look, viewport);
-    line?.draw({ edge, isRight: target === run.to, view, seconds });
+    drawRun({ original, ribbon, look }, { run, line, viewport, isRight: target === run.to, seconds });
     return true;
   };
 
@@ -51,7 +46,6 @@ const createSwipeEngine = ({ original, ribbon, look, isStill }: { original: HTML
       if (isMoving && !run) {
         run = { to: target, share: 0, frames: 0 };
         resting = 0;
-        line ??= createSwipeRibbon(ribbon, look);
         ribbon.hidden = false;
       }
       const isPainted = painter.paint(original, game);

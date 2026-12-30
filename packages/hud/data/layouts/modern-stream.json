@@ -1362,7 +1362,7 @@
           "kind": "setting"
         }
       },
-      "node": {"kind": "element", "id": "system-choice", "element": {"type": "text", "value": {"words": "@words"}, "face": {"from": "font", "family": "sans", "size": 13, "weight": 700}, "color": "$ink", "wrap": true, "underline": {"width": {"from": "data", "expr": "focused == 1 ? 1.2 : 0"}, "color": "$accent"}}, "focus": {"start": "@start", "presses": [{"on": "confirm", "act": "@act", "hint": {"words": {"en": "Choose", "de": "Auswählen", "es": "Elegir", "fr": "Choisir", "it": "Scegli", "ja": "決定", "nl": "Kiezen", "pl": "Wybierz", "pt": "Escolher", "sv": "Välj"}}}]}, "states": [{"if": "focused == 1", "color": "$accent"}], "size": {"w": {"px": 104}}}
+      "node": {"kind": "element", "id": "system-choice", "element": {"type": "text", "value": {"words": "@words"}, "face": {"from": "font", "family": "sans", "size": 13, "weight": 700}, "color": "$ink", "wrap": true, "underline": {"width": {"from": "data", "expr": "focused == 1 ? 1.2 : 0"}, "color": "$accent"}}, "focus": {"start": "@start", "presses": [{"on": "confirm", "act": "@act", "hint": {"words": {"en": "Choose", "de": "Auswählen", "es": "Elegir", "fr": "Choisir", "it": "Scegli", "ja": "決定", "nl": "Kiezen", "pl": "Wybierz", "pt": "Escolher", "sv": "Välj"}}}]}, "states": [{"if": "focused == 1", "color": "$accent"}], "size": {"w": {"px": 128}}}
     },
     "heart-pieces": {"inputs": {"file": {"kind": "picture"}}, "node": {"kind": "element", "id": "heart-pieces", "element": {"type": "sprite", "file": "@file"}, "size": {"w": {"px": 25}, "h": {"px": 25}}}},
     "tab": {
@@ -7053,7 +7053,7 @@
                   "direction": "column",
                   "gap": {
                     "x": 0,
-                    "y": 13.1
+                    "y": 10
                   },
                   "children": [
                     {
@@ -7134,7 +7134,7 @@
                     },
                     {
                       "kind": "element",
-                      "id": "system-picture",
+                      "id": "system-swap-picture",
                       "element": {
                         "type": "part",
                         "name": "system-choice",
@@ -7186,7 +7186,7 @@
                   ],
                   "size": {
                     "w": {
-                      "px": 104
+                      "px": 128
                     }
                   }
                 },

@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind logic */
-import { RIBBON_REACH_PX } from '../PictureSwipe.constants';
+import { LEAN, RIBBON_REACH_PX } from '../PictureSwipe.constants';
 
-const edgeAt = (share: number, width: number): number => {
-  const eased = share * share * (3 - 2 * share);
-  return Math.round(eased * (width + 2 * RIBBON_REACH_PX)) - RIBBON_REACH_PX;
+const edgeAt = (share: number, { width, height }: { width: number; height: number }): number => {
+  const eased = share * share * (3 - 2 * share), beyond = RIBBON_REACH_PX + (LEAN * height) / 2;
+  return eased * (width + 2 * beyond) - beyond;
 };
 
 export { edgeAt };

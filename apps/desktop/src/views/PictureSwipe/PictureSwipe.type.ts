@@ -32,4 +32,4 @@ interface OriginalPainter {
   rest: () => void;
 }
 
-export type { OriginalPainter, PictureSwipeProps, SwipeRibbon, SwipeRibbonFrame, SwipeRun };
+export type { OriginalPainter, PictureSwipeProps, SwipeRibbon, SwipeRun };

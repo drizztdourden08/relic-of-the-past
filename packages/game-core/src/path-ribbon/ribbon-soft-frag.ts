@@ -49,7 +49,8 @@ void main() {
   } else {
     s = v_uv.x;
     float close = smoothstep(u_total, u_total - 26.0, s);
-    light = ribbon(s, v_uv.y / mix(0.35, 1.0, close), T) + sparks(s, v_uv.y, v_side.xy, T) * u_move + trail(s, v_uv.y, T);
+    light = ribbon(s, v_uv.y / mix(0.35, 1.0, close), T) + sparks(s, v_uv.y, v_side.xy, T) * u_move;
+    if (u_trail != 0.0) light = braid(s, v_uv.y, T).x * 1.1 + trail(s, v_uv.y, T) + bell(v_uv.y, 4.5) * 0.16;
     light *= 1.0 - smoothstep(11.0, 14.0, abs(v_uv.y));
   }
   float gone = u_from + (v_side.x > 1.5 ? -14.0 : 9.0) - s;                                     // behind him it breaks up into dust
