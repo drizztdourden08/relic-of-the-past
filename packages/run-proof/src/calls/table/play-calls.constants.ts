@@ -7,6 +7,7 @@ const PLAY_CALLS: readonly string[] = [
   'WasmSetLanguageScreenTable', 'WasmSetLanguageTilemapFont', 'WasmSetNextReceiptMessage', 'WasmSetOtherPlayer', 'WasmSetOtherPlayerSheet',
   'WasmSetPpuRenderFlags', 'WasmSetSoundClaim', 'WasmSetTellerByte', 'WasmSetTrapLook', 'WasmSetUIOverlayMode', 'WasmTellerEnds', 'WasmTellerReads',
   'WasmTellerSays', 'WasmTellerTakes', 'writeFile',
+  'WasmSetJapaneseLayoutTable',
 ];
 
 export { PLAY_CALLS };

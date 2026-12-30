@@ -116,7 +116,7 @@ vec3 inTheDark(vec3 plain, vec3 lamps) {
   float most = topOf(lamps);
   vec3 tint = mix(lamps / max(most, 0.001), vec3(1.0), 0.3);
   vec3 light = vec3(u_ambient) + (1.0 - u_ambient) * (1.0 - exp(most * -4.2)) * tint * 1.08;
-  return min(receive(plain, lamps, 0.0) * light, 1.0);
+  return min(mix(plain, receive(plain, lamps, 0.0), 1.0 - u_ambient) * light, 1.0);
 }
 
 void main() {
