@@ -800,5 +800,11 @@
   "block.thieves.preview.takes": "Za każdym razem wypada {rupees} rupii, {bombs} bomb i {arrows} strzał.",
   "block.thieves.preview.original": "Za każdym razem wypada sześć pojedynczych rupii, bomb lub strzał, jak w oryginale.",
   "block.enemy-group.all": "Wszyscy wrogowie",
-  "block.drops.all": "Wszystkie zestawy"
+  "block.drops.all": "Wszystkie zestawy",
+  "block.tricks.palaces": "W pałacach",
+  "block.tricks.palaces.help": "Przejdź przez ścianę do innego pałacu.",
+  "block.tricks.bunny": "Jako królik",
+  "block.tricks.bunny.help": "Działaj jak Link w Mrocznym Świecie bez Księżycowej Perły.",
+  "block.tricks.japanese": "Tylko wersja japońska",
+  "block.tricks.japanese.help": "To, na co pozwalała tylko pierwsza wersja japońska. Seed włącza to zachowanie."
 }

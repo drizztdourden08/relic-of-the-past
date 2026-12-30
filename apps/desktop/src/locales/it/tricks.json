@@ -60,7 +60,7 @@
   "fake-flippers.name": "Pinne finte",
   "fake-flippers.how": "Entra nell'acqua profonda vicino al bordo dello schermo e superalo prima che finisca lo spruzzo.",
   "fairy-water.name": "Fata sull'acqua",
-  "fairy-water.how": "Fatti rianimare da una fata nell'acqua profonda e continua a nuotare senza le pinne.",
+  "fairy-water.how": "Con l'ultimo cuore, salta nell'acqua profonda proprio mentre esplode la tua bomba. La fata nella bottiglia ti risveglia mentre nuoti, senza le pinne.",
   "spinspeed.name": "Velocità del giro",
   "spinspeed.how": "Premi A nel fotogramma in cui lasci la spada carica, poi tocca una scala per tenere la velocità di corsa.",
   "ow-boots-clip.name": "Passaggio nella scogliera",
@@ -152,5 +152,7 @@
   "statue-mirror.name": "Tirare l'aria",
   "statue-mirror.how": "Usa lo specchio accanto a una statua che si può tirare. Poi Link tira il nulla.",
   "houlihan.name": "Stanza di rupie nascosta",
-  "houlihan.how": "Cadi in un buco da un posto che il gioco non conosce e arrivi nella stanza nascosta."
+  "houlihan.how": "Cadi in un buco da un posto che il gioco non conosce e arrivi nella stanza nascosta.",
+  "surf-state.name": "Link senza perla",
+  "surf-state.how": "Nuota da coniglio nel lago oscuro e fatti togliere lì l'ultimo cuore. La fata nella bottiglia ti risveglia come Link. Finisce quando esci da una grotta o da un palazzo."
 }
