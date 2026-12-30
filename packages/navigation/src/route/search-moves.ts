@@ -2,21 +2,19 @@
 import { valueAt } from '../atlas';
 import { edgePrice } from './edge-price';
 import { flying } from './flying';
+import { isLinkAfter } from './is-link-after';
 import { BY_MIRROR, ITEM, MIRROR_COST } from './route.constants';
 import type { SearchMove, SearchRun } from './search-run.type';
-import { staysLink } from './stays-link';
-import { turnsLink } from './turns-link';
 
 const walking = ({ graph, open, reach }: SearchRun): SearchMove => (step) => {
-  const { node, spot, spent, asLink } = step;
+  const { node, spot, spent } = step;
   const end = valueAt(graph.first, node + 1);
   for (let edge = valueAt(graph.first, node); edge < end; edge += 1) {
     const price = edgePrice(graph, open, edge, step);
     if (price < 0) continue;
     const to = valueAt(graph.to, edge);
     const passage = valueAt(graph.passage, edge);
-    const isLinkThere = asLink ? staysLink(graph, node, to) : turnsLink(graph, passage);
-    reach(isLinkThere ? to + graph.count : to, spent + price, spot, passage);
+    reach(isLinkAfter(graph, step, to, passage) ? to + graph.count : to, spent + price, spot, passage);
   }
 };
 

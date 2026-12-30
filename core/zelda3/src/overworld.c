@@ -3290,7 +3290,7 @@ after:
   if (lx < 0)
     return;
 
-  uint8 entrance = GameHook_EntranceBehind(kOverworld_Entrance_Id[lx]);
+  uint8 entrance = GameHook_EntranceBehind(lx);
   if (!follower_dropped && (link_pose_for_item == 1 || !CanEnterWithTagalong(entrance - 1))) {
     if (!big_key_door_message_triggered) {
       big_key_door_message_triggered = 1;

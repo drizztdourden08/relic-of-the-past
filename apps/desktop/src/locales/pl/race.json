@@ -53,7 +53,7 @@
   "allow.pause": "Pauza zatrzymuje zegar",
   "allow.pause.description": "Zegar stoi też, gdy aplikacja jest zamknięta.",
   "widgets.label": "Dozwolone widżety",
-  "widgets.description": "Widżet Lokacje ukrywa przedmiot, dopóki lokacja nie zostanie otwarta.",
+  "widgets.description": "Widżet Kontrole ukrywa przedmiot kontroli, dopóki nie zostanie otwarta.",
   "widgets.short": "Widżety",
   "done": "Gotowe",
   "code.label": "Kod wyścigu, taki sam dla wszystkich",
@@ -101,5 +101,5 @@
   "check.clock-behind": "Rozegrano więcej, niż pozwala zegar, albo cofnięto zegar.",
   "allow.path": "Droga do kontroli",
   "allow.path.description": "Kliknięcie w trackerze rysuje w grze drogę do kontroli.",
-  "proof.uncertain": "Nie jest pewne. Gra otrzymała wywołanie, którego sprawdzenie nie zna: {call}."
+  "proof.uncertain": "Nie jest pewne. Nieznane wywołanie: {call}"
 }

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
+import { PLAN_CHANNELS } from '../height-scene';
 import type { LightScene } from '../height-scene';
-import { WAY_STEPS } from './renderer.constants';
+import { NEAR_SIDE_PX, WAY_STEPS } from './renderer.constants';
 import type { PlacedLight } from './frame-light.type';
 import type { StandingCast } from './renderer.type';
 
@@ -9,7 +10,7 @@ const isOpen = ({ plan, width, height }: LightScene, { x: fromX, foot, ground }:
     const share = step / WAY_STEPS;
     const x = Math.round(fromX + (light.x - fromX) * share), y = Math.round(foot + (light.y - foot) * share);
     if (x < 0 || y < 0 || x >= width || y >= height) continue;
-    if ((plan[(y * width + x) * 2] ?? 0) > ground + 8 + (light.height - ground) * share) return false;
+    if ((plan[(y * width + x) * PLAN_CHANNELS] ?? 0) > ground + 8 + (light.height - ground) * share) return false;
   }
   return true;
 };
@@ -21,9 +22,9 @@ const reachToward = ({ way, lean, reach }: PlacedLight, x: number, y: number, aw
 
 const lightAt = (scene: LightScene, cast: StandingCast, light: PlacedLight): number => {
   const x = light.x - cast.x, y = light.y - cast.foot;
-  const away = Math.max(1, Math.hypot(x, y));
-  const share = away / reachToward(light, x, y, away), near = 1 - share * share;
-  return near > 0 && isOpen(scene, cast, light) ? near * near : 0;
+  const away = Math.max(1, Math.hypot(x, y)), near = Math.max(1, away - NEAR_SIDE_PX);
+  const share = near / reachToward(light, x, y, away), left = 1 - share * share;
+  return left > 0 && isOpen(scene, cast, light) ? left * left : 0;
 };
 
 export { lightAt };

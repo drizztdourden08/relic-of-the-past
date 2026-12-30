@@ -5,4 +5,6 @@ interface SkyPlace {
   share: number;
 }
 
-export type { SkyPlace };
+interface SkyWay { isDay: boolean; way: number }
+
+export type { SkyPlace, SkyWay };

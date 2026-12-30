@@ -27,7 +27,7 @@ const rasterRound = (draft: SceneDraft, place: PartPlace): void => {
     for (let y = Math.ceil(centerY - deep * chord); y <= centerY + deep * chord; y += 1) {
       const along = (y - centerY) / deep;
       const height = middle + up * Math.sqrt(Math.max(0, chord * chord - along * along));
-      writePlan(draft, place, { x, y }, height);
+      writePlan(draft, place, { x, y, under: 2 * middle - height }, height);
     }
   }
 };

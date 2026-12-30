@@ -9,7 +9,7 @@ const LW_INTERIORS_SOUTH_HYRULE_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'light',
     interiorKind: 'cave',
-    name: 'Cave 45',
+    name: 'Cave South of the Haunted Grove',
     areaId: 'area-016',
     locationId: 'location-025',
     regionId: 'region-099',

@@ -9,6 +9,7 @@ import { shopSlotLocationOf } from '../../world/shops/shop-slots';
 import { ENGLISH_VOICE, englishName, fillText } from '../receipt-voice';
 import { checkText } from './check-text';
 import { MINIGAME_NAME_PREFIX, POND_NAME_PREFIX } from './location-text.constants';
+import { shownEnglishText } from './shown-english-text';
 import type { LocationKey } from '../../world/location-key';
 import type { ReceiptVoice } from '../receipt-voice';
 import type { NamedVoice } from './location-text.type';
@@ -34,11 +35,17 @@ const shopText = (key: LocationKey, voice: NamedVoice): string | undefined => {
   return restock === undefined ? place : fillText(restock, { place });
 };
 
+const englishText = (key: LocationKey, voice: ReceiptVoice): string =>
+  voice.renamed?.(key) ?? shownEnglishText(key, voice) ?? englishName(locationDisplayName(key));
+
+const namedText = (key: LocationKey, named: NamedVoice): string =>
+  shopText(key, named) ?? minigameText(key, named) ?? (isSlotKey(key) ? pondText(key, named) : checkText(getCheck(key), named));
+
 const locationTextOf = (key: LocationKey, voice: ReceiptVoice = ENGLISH_VOICE): string => {
-  const { nameOf, texts: { names } } = voice;
-  if (nameOf === undefined || names === undefined) return voice.renamed?.(key) ?? englishName(locationDisplayName(key));
-  const named = { names, nameOf };
-  return shopText(key, named) ?? minigameText(key, named) ?? (isSlotKey(key) ? pondText(key, named) : checkText(getCheck(key), named));
+  const { nameOf, ownPlace, texts: { names } } = voice;
+  const own = ownPlace?.(key);
+  if (own !== undefined) return own;
+  return nameOf === undefined || names === undefined ? englishText(key, voice) : namedText(key, { names, nameOf });
 };
 
 export { locationTextOf };

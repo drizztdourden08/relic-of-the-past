@@ -244,10 +244,15 @@
   "group.minigames": "Minispel",
   "minigame.name.chest": "Kistspelet, De utstöttas by",
   "minigame.name.kakariko": "Kistspelet, Kakariko",
-  "minigame.name.lost-woods": "Kistspelet, De förlorade skogarna",
+  "minigame.name.lost-woods": "Kistspelet, Vilsna skogen",
   "minigame.name.digging": "Grävspelet",
   "minigame.name.archery": "Bågskytte",
   "minigame.name.grove-ball": "Bollspelet, Hemsökt lund",
   "minigame.name.grove-pots": "Krukspelet, Deprimerande lund",
-  "group.tricks": "Trick"
+  "group.tricks": "Trick",
+  "arena.boss-number": "Boss {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: bossen besegrad",
+  "arena.beaten-note": "{place}: bossen besegrad ({note})",
+  "arena.pedestal": "{place} - Piedestal ({boss})"
 }

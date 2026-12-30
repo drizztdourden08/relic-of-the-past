@@ -16,7 +16,7 @@ const openTable = ({ needs, places }: AtlasGraph, has: Possessions): OpenTable =
     rabbitPrice: priced((need) => rabbitMeets(need, has)),
     swims: has.items.has(ITEM.flippers),
     sees: has.sees,
-    isRabbitIn: (place) => rabbit && places[place]?.isDarkWorld === true,
+    isRabbitIn: (place) => rabbit && (places[place]?.isDarkWorld === true || places[place]?.indoors === true),
   };
 };
 

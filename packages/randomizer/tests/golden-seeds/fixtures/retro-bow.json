@@ -1097,7 +1097,6 @@
       "locations": [
         "check-213",
         "check-214",
-        "check-248",
         "check-253",
         "check-255",
         "check-256",
@@ -1112,16 +1111,22 @@
         "check-241",
         "check-242",
         "check-264",
+        "check-248",
+        "check-254",
+        "check-258",
+        "check-259",
+        "check-260",
+        "check-265"
+      ]
+    },
+    {
+      "index": 27,
+      "locations": [
         "check-247",
         "check-249",
         "check-250",
         "check-251",
         "check-252",
-        "check-254",
-        "check-258",
-        "check-259",
-        "check-260",
-        "check-265",
         "check-261"
       ]
     }
@@ -1420,6 +1425,6 @@
       "seed": "golden-retro"
     },
     "locationCount": 315,
-    "sphereCount": 27
+    "sphereCount": 28
   }
 }

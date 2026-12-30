@@ -19,7 +19,7 @@ void main() {
     vec2 at = v_at + vec2(cos(turn), sin(turn)) * reach * sqrt((float(tap) + 0.5) / float(TAPS));
     if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, u_size))) continue;
     vec4 there = texelFetch(u_surface, ivec2(at), 0);
-    float share = step(abs(there.x - here.x), 2.5) * step(distance(there.zw, here.zw), 0.5);
+    float share = step(abs(there.x - here.x), 2.5) * step(distance(there.zw, here.zw), 0.3);
     sum += texture(u_source, at / u_size) * share;
     weight += share;
   }

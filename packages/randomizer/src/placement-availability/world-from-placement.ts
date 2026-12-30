@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { buildFillWorld } from '../world/fill/fill-world';
+import { PLAIN_DUNGEON_KEYS } from '../world/dungeon-keys';
 import { minigameWorldOf } from '../world/minigames/world-part';
 import { placementPondSpots } from './placement-pond-spots';
 import type { World } from '../world/world.type';
@@ -20,6 +21,7 @@ const worldFromPlacement = (
     keyDropShuffle: stats.keyDropShuffle,
     includeNpcChecks: stats.includeNpcChecks,
     includeWorldItems: stats.includeWorldItems,
+    keptLocations: new Set(stats.keptLocations),
     capacity: stats.capacity,
     capacityProgressive: stats.capacityProgressive,
     capacityBonus: stats.capacityBonus,
@@ -47,10 +49,12 @@ const worldFromPlacement = (
     tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     universalKeys: placement.universalKeys,
+    dungeonKeys: { ...PLAIN_DUNGEON_KEYS, bigSkeleton: placement.bigSkeleton === true },
     goal: placement.goal,
     enemyNumbers: placement.enemyNumbers,
     flying: placement.flying,
     oneHit: placement.oneHit,
+    bossArenas: placement.bossArenas,
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {

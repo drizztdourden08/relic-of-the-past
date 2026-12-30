@@ -54,6 +54,7 @@ interface PlainPicture {
 
 interface PlacedLight extends FrameLight {
   isFixed: boolean;
+  isWindow: boolean;
 }
 
 interface ReachedLight {

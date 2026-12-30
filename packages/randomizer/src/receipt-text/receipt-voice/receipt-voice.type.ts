@@ -9,6 +9,7 @@ type DrawsText = (text: string) => boolean;
 interface VoiceSources {
   nameOf: RecordNameOf;
   renamed?: RecordNameOf;
+  ownPlace?: RecordNameOf;
   draws?: DrawsText;
 }
 
@@ -17,6 +18,8 @@ interface ReceiptVoice {
   texts: ReceiptTexts;
   nameOf?: RecordNameOf;
   renamed?: RecordNameOf;
+  shown?: RecordNameOf;
+  ownPlace?: RecordNameOf;
   draws?: DrawsText;
   spell?: (text: string) => string;
 }

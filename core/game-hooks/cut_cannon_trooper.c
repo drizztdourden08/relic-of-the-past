@@ -204,13 +204,14 @@ void GameHook_CannonTrooper(int k) {
   kStates[sprite_ai_state[k]](k);
 }
 
-// The sprite a room's list entry loads as: |type| itself, or the Cannon Trooper at one of his posts.
+// The sprite a room's list entry loads as: the Cannon Trooper at one of his posts, else the enemy the
+// seed puts there, else |type| itself.
 // Call site: Dungeon_LoadSingleSprite.
 uint8 GameHook_TowerPostSprite(int k, uint8 type) {
   if (!PostsManned())
-    return type;
+    return EnemyPlaces_InRoom(k, type);
   for (size_t i = 0; i < countof(kPosts); i++)
     if (kPosts[i].room == dungeon_room_index2 && kPosts[i].slot == k && kPosts[i].soldier == type)
       return kTrooperType;
-  return type;
+  return EnemyPlaces_InRoom(k, type);
 }

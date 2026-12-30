@@ -63,6 +63,7 @@ interface HudNodeContent {
   countdown?: HudCountdownContent;
   controller?: HudControllerContent;
   map?: HudMapContent;
+  hourNow?: () => number | null;
 }
 
 interface HudNodeRendererProps {

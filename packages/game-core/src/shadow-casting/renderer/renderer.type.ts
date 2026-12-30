@@ -10,6 +10,8 @@ interface StandingCast {
   foot: number;
   ground: number;
   halfWidth: number;
+  girth: number;
+  lowest: number;
   height: number;
   top: number;
   upright: number;
@@ -82,6 +84,7 @@ type SceneTextures = {
   surface: WebGLTexture;
   plan: WebGLTexture;
   marks: WebGLTexture;
+  marksAndLand: WebGLTexture;
   tint: WebGLTexture;
 };
 

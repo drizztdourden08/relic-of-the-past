@@ -1,13 +1,17 @@
 /* @layer shared-game @kind logic */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
-import { entranceGroupsOf } from './entrance-groups-of';
+import { caveGroupsOf } from './cave-groups-of';
+import { dungeonGroupsOf } from './dungeon-groups-of';
+import { shopGroupsOf } from './shop-groups-of';
 import type { BlockSetting } from '../setting-pattern';
-import type { EntranceSetting } from './entrances.type';
+import type { EntranceGroups, EntranceSetting } from './entrances.type';
+
+const isStuck = (groups: EntranceGroups): boolean => groups.length > 0 && groups.every((group) => group.length < 2);
 
 const entranceProblem = ({ common }: BlockSetting): Text | null => {
   const setting = common as EntranceSetting;
-  if (setting.dungeons === 'original' || entranceGroupsOf(setting).some((group) => group.length > 1)) return null;
+  if (![dungeonGroupsOf(setting), caveGroupsOf(setting), shopGroupsOf(setting)].some(isStuck)) return null;
   return msg('randomizer-world:block.entrances.problem.none');
 };
 

@@ -53,7 +53,7 @@
   "allow.pause": "Una pausa ferma il tempo",
   "allow.pause.description": "Il tempo si ferma anche quando l'app è chiusa.",
   "widgets.label": "Widget permessi",
-  "widgets.description": "Checks nasconde l'oggetto di un check finché non viene aperto.",
+  "widgets.description": "Il widget Controlli nasconde l'oggetto di un controllo finché non viene aperto.",
   "widgets.short": "Widget",
   "done": "Fatto",
   "code.label": "Codice gara, uguale per tutti",
@@ -101,5 +101,5 @@
   "check.clock-behind": "Si è giocato più di quanto il tempo permetta, o l'orologio è stato riportato indietro.",
   "allow.path": "La via verso un controllo",
   "allow.path.description": "Un clic nel tracker disegna nel gioco la via verso un controllo.",
-  "proof.uncertain": "Non certo. Il gioco ha ricevuto una chiamata che il controllo non conosce: {call}."
+  "proof.uncertain": "Non certo. Chiamata sconosciuta: {call}"
 }

@@ -85,6 +85,8 @@ export { pairLinksScreens } from './connections/pair-join';
 export { pendingPartnerId, pendingPartnerScreenId } from './connections/pending-partner';
 export { POT_SECRET, potRooms } from './pots';
 export type { PotRecord, PotRoom } from './pots';
+export { groundLevelsOf, roomGroundLevelsOf } from './ground-levels';
+export type { GroundCell, GroundLevels, RoomGroundCell, RoomGroundLevels } from './ground-levels';
 export {
   DUNGEON_MAP_KEYS, MAP_FLOOR_ROOMS, MAP_SCREEN_CELLS, dungeonMapKeyOf, loadDungeonMap, loadInteriorMaps,
   loadWorldMap, mapSignAt, worldMapKeyOf,

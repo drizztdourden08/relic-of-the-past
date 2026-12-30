@@ -59,7 +59,7 @@ static bool ShelfMatches(const RetroShelf *entry, uint8 subtype) {
   if (!entry->armed || entry->subtype != subtype) return false;
   if (entry->room_id != GameHook_RoomInPlay()) return false;
   if (entry->entrance >= 0 && (uint8)entry->entrance != which_entrance) return false;
-  return entry->ow_area < 0 || (uint16)entry->ow_area == overworld_area_index_exit;
+  return entry->ow_area < 0 || entry->ow_area == GameHook_AreaOfPlace(BYTE(overworld_area_index_exit));
 }
 
 static const RetroShelf *FindShelf(uint8 subtype) {

@@ -40,7 +40,7 @@ const LW_INTERIORS_CENTRAL_HYRULE_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'light',
     interiorKind: 'fairy',
-    name: 'Bonk Fairy (Light)',
+    name: 'Fairies Under the Rocks (Light)',
     areaId: 'area-001',
     locationId: 'location-002',
     regionId: 'region-077',

@@ -39,6 +39,7 @@ const PartPanel = ({ picked }: PartPanelProps) => {
           <SliderRow label={t('light-studio:part.flatTop')} value={part.flatTop} min={0} max={0.95} step={0.05} onChange={(flatTop) => set({ flatTop }, 'flatTop')} />
         )}
         {isTall && <SliderRow label={t('light-studio:part.lift')} value={part.lift} min={0} max={LONGEST_FRONT} onChange={(lift) => set({ lift }, 'lift')} />}
+        {isTall && <SliderRow label={t('light-studio:part.gap')} value={part.gap ?? 0} min={0} max={LONGEST_FRONT} onChange={(gap) => set({ gap }, 'gap')} />}
         <SegmentedControl
           size="sm" label={t('light-studio:part.outline')} value={part.outline}
           options={PART_OUTLINES.map((outline) => ({ value: outline, label: t(`light-studio:outline.${outline}`) }))}

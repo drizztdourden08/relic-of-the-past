@@ -9,7 +9,7 @@ const DW_INTERIORS_VILLAGE_OF_OUTCASTS_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'dark',
     interiorKind: 'cave',
-    name: 'Dark World Hammer Peg Cave',
+    name: 'Cave Under the Pegs',
     areaId: 'area-017',
     locationId: 'location-031',
     regionId: 'region-146',

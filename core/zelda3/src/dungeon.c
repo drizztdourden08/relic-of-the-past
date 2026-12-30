@@ -2690,6 +2690,7 @@ void Dungeon_LoadRoom() {  // 81873a
   } while (i != 0x120);
 
   dung_load_ptr_offs = 0x120;
+  GameHook_ShellCells();
 }
 
 /* Full row-pointer init for a draw outside the stream path (the baked-room door pass):
@@ -3750,6 +3751,7 @@ void Dungeon_LoadHeader() {  // 81b564
   dung_hdr_tag[0] = hdr_ptr[5];
   dung_hdr_tag[1] = hdr_ptr[6];
   GbaAlttp_FilterRoomTags(&dung_hdr_tag[0], &dung_hdr_tag[1]);
+  GameHook_ArenaHeader();
   dung_hdr_hole_teleporter_plane = hdr_ptr[7] & 3;
   dung_hdr_staircase_plane[0] = (hdr_ptr[7] >> 2) & 3;
   dung_hdr_staircase_plane[1] = (hdr_ptr[7] >> 4) & 3;

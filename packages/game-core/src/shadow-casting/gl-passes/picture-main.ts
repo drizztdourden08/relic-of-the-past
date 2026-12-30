@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind data */
+import { PAST_LAND } from './past-land';
+
 const PICTURE_MAIN = `
 const float CEILING = 0.9;
 vec3 g_light = vec3(1.0);
@@ -41,7 +43,7 @@ vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   light = mix(light, min(light, vec3(1.0) / u_grade.z), ink);
   float over = max(0.0, topOf(light) * u_grade.z / CEILING - 1.0);
   vec3 color = paint * light / (1.0 + over * paleAround(frame, topOf(paint)));
-  color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + paint * 2.6);
+  color += vec3(1.0, 0.6, 0.24) * spot.glow * min(u_more.x, 2.0) * (0.3 + paint * 1.2);
   if (spot.water > 0.0) {
     vec2 cell = floor(area + u_home);
     float swell = noise(cell / vec2(26.0, 9.0) + vec2(u_time * 0.3, u_time * 0.42));
@@ -81,6 +83,7 @@ float shafts(vec2 area, vec2 frame) {
   return smoothstep(0.42, 0.95, beam) * fall * fall * u_air.x;
 }
 
+${PAST_LAND}
 void main() {
   vec2 frame = v_at;
   if (any(lessThan(frame, u_from.xy)) || any(greaterThan(frame, u_from.xy + u_from.zw))) { o_color = vec4(0.0); return; }
@@ -92,6 +95,17 @@ void main() {
   bool isHud = mask.r == 4u;
   vec2 low = max(vec2(0.0), u_drawn.xy + u_view), high = min(u_size, u_drawn.zw + u_view);
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
+  vec2 past = max(vec2(0.0), max(low - area, area - high));
+  bool isBeyond = max(past.x, past.y) > 0.0 && mask.r != 6u;
+  vec3 plain = art;
+  if (isBeyond) {
+    area = turnedBack(area, low, high);
+    frame = area - u_view;
+    art = artOfLand(area);
+    mask = uvec2(1u, 0u);
+    paint = vec4(0.0);
+    g_hasCasts = 0.0;
+  }
   vec3 color;
   if (mask.r == 5u) {
     color = art * art * u_shadeColor;
@@ -107,23 +121,21 @@ void main() {
       spot.mirror = relief.b * paint.a;
     }
     color = shine(art, spot, area, frame);
-    if (u_wet > 0.0 && mask.r == 1u && spot.water < 0.5 && paint.a < 0.5) color = wetShine(color, art * art, max(vec3(0.0), g_light - spot.lamps * u_more.x), area);
+    if (isWet(mask.r, area) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
     if (paint.a > 0.0) color += glitter(texture(u_relief, frame / u_frame).a);
-    vec2 past = max(low - area, area - high);
-    color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));
   }
   if (mask.r != 5u) color += u_sunColor * shafts(area, frame) * max(0.0, 1.0 - topOf(color));
   if (IS_LIGHT) { o_color = vec4(g_light * 0.5, 1.0); return; }
   float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
-  color = graded(color, frame) * seen;
+  color = graded(color, v_at) * seen * (isBeyond ? sunken(past) : 1.0);
   if (IS_SMALL) { o_color = vec4(color, 1.0); return; }
-  float far = abs(frame.y / u_frame.y - 0.52) * 2.0;
+  float far = abs(v_at.y / u_frame.y - 0.52) * 2.0;
   float soft = smoothstep(0.62, 1.0, far) * u_air.z;
-  color = mix(color, texture(u_soft, frame / u_frame).rgb, soft);
+  color = mix(color, texture(u_soft, v_at / u_frame).rgb, soft);
   float room = max(0.0, 1.0 - topOf(color));
-  color += texture(u_glow, frame / u_frame).rgb * u_more.z * seen * room * room;
-  o_color = vec4(mix(art, color, u_strength), 1.0);
+  color += texture(u_glow, v_at / u_frame).rgb * u_more.z * seen * room * room;
+  o_color = vec4(mix(plain, color, u_strength), 1.0);
 }
 `;
 

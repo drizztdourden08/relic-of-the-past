@@ -1225,6 +1225,8 @@ void Sprite_ExecuteSingle(int k) {  // 8684e2
   if (GbaAlttp_RiddleCatch(k))
     return;
   GameHook_SpriteStaysOut(k);
+  if (GameHook_GuestRests(k))
+    return;
   uint8 st = sprite_state[k];
   if (st != 0)
     Sprite_TimersAndOam(k);
@@ -2072,7 +2074,7 @@ bool Sprite_CheckTileProperty(int k, int j) {  // 86e73c
     uint8 type = sprite_type[k];
     if ((type == 0xd2 || type == 0x8a) && b == 9)
       return false;
-    if (type == 0x94 && !sprite_E[k] || type == 0xe3 || type == 0x8c || type == 0x9a || type == 0x81)
+    if (type == 0x94 && !sprite_E[k] || type == 0xe3 || (type == 0x8c && !GameHook_IsGuestHere(kBoss_Arrghus)) || type == 0x9a || type == 0x81)
       return (b != 8) && (b != 9);
   }
 
@@ -3834,11 +3836,13 @@ void Dungeon_LoadSprites() {  // 89c290
   const uint8 *src = GbaAlttp_GetRoomSprites(dungeon_room_index2);
   if (!src)
     src = kDungeonSprites + kDungeonSpriteOffs[dungeon_room_index2];
+  src = GameHook_ArenaSprites(dungeon_room_index2, src);
   byte_7E0FB1 = dungeon_room_index2 >> 3 & 0xfe;
   byte_7E0FB0 = (dungeon_room_index2 & 0xf) << 1;
   sort_sprites_setting = *src++;
   for (int k = 0; *src != 0xff; src += 3)
     k = Dungeon_LoadSingleSprite(k, src) + 1;
+  GameHook_MoveEnemyKey();
 }
 
 void Sprite_ManuallySetDeathFlagUW(int k) {  // 89c2f5
@@ -3941,6 +3945,7 @@ void Overworld_LoadSprites() {  // 89c4ac
   sprcoll_y_base = ((overworld_area_index & 0x3f) >> 2 & 0xe) << 8;
   sprcoll_x_size = sprcoll_y_size = kOverworldAreaSprcollSizes[BYTE(overworld_area_index)] << 8;
   const uint8 *src = GetOverworldSpritePtr(overworld_area_index);
+  const uint8 *list = src;
   uint8 b;
 
   for (; (b = src[0]) != 0xff; src += 3) {
@@ -3948,12 +3953,12 @@ void Overworld_LoadSprites() {  // 89c4ac
       byte_7E0FFD++;
       continue;
     }
-    uint8 x = src[1], y = src[0];
+    uint8 x = src[1], y = src[0], type = GameHook_OutdoorEnemy((src - list) / 3, src[2]);
     GameHook_MazeSpritePlace(src[2], &x, &y);
     uint8 r2 = (y >> 4) << 2;
     uint8 r6 = (x >> 4) + r2;
     uint8 r5 = x & 0xf | y << 4;
-    sprite_where_in_overworld[r5 | r6 << 8] = src[2] + 1;
+    sprite_where_in_overworld[r5 | r6 << 8] = type + 1;
   }
   GameHook_GroveHostPlace();
 }

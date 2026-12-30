@@ -203,7 +203,7 @@
   "settings-sections.label.auto-save-interval-seconds": "オートセーブの間隔",
   "settings-sections.label.auto-save-max-entries": "保持するオートセーブ数",
   "settings-sections.label.auto-skip-dialog": "会話を自動スキップ",
-  "settings-sections.label.break-pots-with-sword": "剣で壺を壊す",
+  "settings-sections.label.break-pots-with-sword": "剣でツボを壊す",
   "settings-sections.label.camera-lock-to-viewport": "カメラを画面に固定",
   "settings-sections.label.cancel-bird-travel": "鳥の移動をキャンセル",
   "settings-sections.label.carry-more-rupees": "ルピーをより多く所持",

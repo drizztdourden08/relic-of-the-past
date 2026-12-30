@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { shufflePrizesFromSnapshot } from '../../world/fill/fill-options-from-snapshot';
+import { prizePlanOf } from '../../world/dungeon-prizes';
 import { worldModelOf } from '../export/world-model';
 import type { FillWorld } from '../../world/fill/fill-world.type';
 import type { RandomizerOptionsSnapshot } from '../../world/options.type';
@@ -10,7 +10,7 @@ const preRolledOfFillWorld = (fillWorld: FillWorld, snapshot: RandomizerOptionsS
   shopPrices: fillWorld.shopPrices,
   capacity: fillWorld.capacity,
   world: worldModelOf({
-    fillWorld, options: { ...snapshot.values }, shufflePrizes: shufflePrizesFromSnapshot(snapshot),
+    fillWorld, options: { ...snapshot.values }, prizes: prizePlanOf(snapshot.values),
   }),
 });
 

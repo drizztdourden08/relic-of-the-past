@@ -41,6 +41,10 @@ const CLAIMS: ReadonlyArray<readonly [string, string]> = [
   ['SRM_GROVE_RESULTS_READ', 'SRM_GROVE_RESULTS_READ_COUNT'],
   ['SRM_FLIGHT_BEEN', 'SRM_FLIGHT_BEEN_COUNT'],
   ['SRM_FLIGHT_DARK_SEEN', ''],
+  ['SRM_TRAPS_WAITING', 'SRM_TRAPS_WAITING_COUNT'],
+  ['SRM_TRAP_HELD', ''],
+  ['SRM_TRAP_SENT', ''],
+  ['SRM_TRAP_SENT_AT', ''],
   ['SRM_FOUR_SWORD_PARTS', ''],
   ['SRM_PALACE_DONE', ''],
 ];

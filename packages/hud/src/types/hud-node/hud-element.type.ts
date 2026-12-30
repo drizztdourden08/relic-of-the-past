@@ -1,6 +1,7 @@
 /* @layer shared-types @kind types */
 import type { SdlAxisName, SdlButtonName } from '@rotp/game-data';
 import type { HudButtonSpec } from '../hud-button';
+import type { HudClockSpec } from '../hud-clock';
 import type { HudControlsSpec } from '../hud-controls';
 import type { HudCountdownSpec } from '../hud-countdown';
 import type {
@@ -44,6 +45,7 @@ type HudElementSpec =
   | HudButtonSpec
   | HudShapeSpec
   | HudCountdownSpec
+  | HudClockSpec
   | HudRepeatSpec
   | HudSwitchSpec
   | HudPageOutletSpec

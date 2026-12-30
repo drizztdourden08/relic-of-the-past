@@ -165,7 +165,7 @@
   "toolbar.page": "Zone de page",
   "toolbar.page.hint": "La page ouverte s'affiche ici. Un cadre de menu en a besoin.",
   "toolbar.list": "Liste d'objets",
-  "toolbar.list.hint": "Une boîte par objet. Choisissez une autre liste, comme les bouteilles, dans le panneau.",
+  "toolbar.list.hint": "Une boîte par objet. Choisissez une autre liste, comme les flacons, dans le panneau.",
   "toolbar.hints": "Aides de boutons",
   "toolbar.hints.hint": "Montre chaque bouton actif à cet instant, avec son texte.",
   "toolbar.focus-name": "Nom sous le curseur",
@@ -188,5 +188,6 @@
   "summary.radial": "radial",
   "summary.inset": "interne",
   "toolbar.map": "Carte",
-  "toolbar.map.hint": "Le sol autour de Link, ou un étage d'un donjon."
+  "toolbar.map.hint": "Le sol autour de Link, ou un étage d'un donjon.",
+  "toolbar.clock": "Horloge du jour"
 }

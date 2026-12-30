@@ -11,6 +11,13 @@ interface WaterKinds {
   tones: readonly number[];
 }
 
+interface FallFoot {
+  left: number;
+  right: number;
+  y: number;
+  isJet: boolean;
+}
+
 interface WaterGround {
   cols: number;
   rows: number;
@@ -22,9 +29,15 @@ interface WaterGround {
   depths: Uint8Array;
   solid: Uint8Array;
   heights: Uint8Array | null;
+  things: Uint8Array;
+  feet: readonly FallFoot[];
   plane: WaterPlane;
+  isRoom: boolean;
   flow: readonly [x: number, y: number];
 }
+
+type CellFacts = Pick<WaterGround, 'depths' | 'solid' | 'heights' | 'natures' | 'things' | 'feet'>;
+type FallGround = Pick<WaterGround, 'words' | 'natures' | 'cols' | 'depths'>;
 
 interface WaterPlace {
   isRoom: boolean;
@@ -32,4 +45,4 @@ interface WaterPlace {
   home: readonly [x: number, y: number];
 }
 
-export type { WaterGround, WaterKinds, WaterLooks, WaterPlace, WaterPlane };
+export type { CellFacts, FallFoot, FallGround, WaterGround, WaterKinds, WaterLooks, WaterPlace, WaterPlane };

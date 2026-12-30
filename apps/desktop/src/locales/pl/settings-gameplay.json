@@ -93,7 +93,7 @@
   "flying-tile-design.option.lamp": "Lampa",
   "flying-tile-design.option.boots": "Buty Pegaza",
   "flying-tile-design.option.key": "Duży klucz",
-  "flying-tile-design.option.pendant": "Wisiorek",
+  "flying-tile-design.option.pendant": "Wisior",
   "flying-tile-design.option.ether": "Medalion Eter",
   "flying-tile-design.option.ocarina": "Okaryna",
   "flying-tile-design.option.fairy": "Wróżka",
@@ -196,5 +196,5 @@
   "names-in-trackers.description": "Trackery, powiadomienia i menu pauzy pokazują nazwy z pakietów nazw tego profilu, gdy nazwa istnieje w języku aplikacji. Wyłączone pokazuje zwykłe nazwy.",
   "section.extra-games.title": "Nowe gry",
   "grove-games.label": "Gry na polanie",
-  "grove-games.description": "Dwie nowe gry tam, gdzie siedział chłopiec z fletem, gdy flet się przebudzi: jego ojciec ma dla ciebie piłkę w Świecie Światła, a łobuz chowa przyjaciela w Mrocznym Świecie. W seedzie decydują opcje randomizera."
+  "grove-games.description": "Dwie nowe gry tam, gdzie siedział chłopiec z fletem, gdy flet się przebudzi: jego ojciec ma dla ciebie piłkę w Jasnym Świecie, a łobuz chowa przyjaciela w Mrocznym Świecie. W seedzie decydują opcje randomizera."
 }

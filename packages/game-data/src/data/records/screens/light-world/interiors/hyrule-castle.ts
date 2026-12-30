@@ -83,7 +83,7 @@ const LW_INTERIORS_HYRULE_CASTLE_SCREENS: ScreenRecord[] = [
     kind: 'interior',
     world: 'light',
     interiorKind: 'cave',
-    name: 'Bonk Rock Cave',
+    name: 'Cave by the Sanctuary',
     areaId: 'area-011',
     locationId: 'location-023',
     regionId: 'region-109',

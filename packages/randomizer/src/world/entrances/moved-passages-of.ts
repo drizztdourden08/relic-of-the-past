@@ -20,8 +20,9 @@ const doorOf = (id: EntranceId) => {
 const movedPassagesOf = (entrances: SeedEntrances | undefined): ReadonlyMap<string, RegionId> =>
   new Map((entrances ?? []).flatMap(({ door, leadsTo, isUnknown }) => {
     const [from, place] = [doorOf(door), doorOf(leadsTo)];
-    if (isUnknown === true) return [[from.way, rowOf(from.way).from], [place.back, rowOf(place.back).from]] as const;
-    return [[from.way, rowOf(place.way).to], [place.back, rowOf(from.back).to]] as const;
+    const wayIn = [from.way, isUnknown === true ? rowOf(from.way).from : rowOf(place.way).to] as const;
+    if (from.kind !== 'dungeon' || place.kind !== 'dungeon') return [wayIn];
+    return [wayIn, [place.back, isUnknown === true ? rowOf(place.back).from : rowOf(from.back).to] as const];
   }));
 
 export { movedPassagesOf };

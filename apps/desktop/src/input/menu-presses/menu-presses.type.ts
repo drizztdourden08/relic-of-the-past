@@ -15,11 +15,13 @@ type MenuTapListener = (tap: MenuTap) => void;
 
 type MenuHeldListener = (presses: readonly HudMenuPress[]) => void;
 
+interface StickTilt { x: number; y: number }
+
 interface MenuReaderInput {
   onTap: MenuTapListener;
   onHeld?: MenuHeldListener;
-  onTilt?: (tilt: number) => void;
+  onTilt?: (tilt: StickTilt) => void;
   roleButtons?: boolean;
 }
 
-export type { MenuControl, MenuHeldListener, MenuReaderInput, MenuTap, MenuTapListener };
+export type { MenuControl, MenuHeldListener, MenuReaderInput, MenuTap, MenuTapListener, StickTilt };

@@ -14,7 +14,7 @@ const placementStatsOf = (input: PlacementStatsInput): PlacementStats => {
   const {
     world, keyDropShuffle, includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
     capacityCounts, shops, ponds, pondSlotsFollowMode, pondLocations, darkRooms, storyGates, progressiveTiers,
-    progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
+    progressiveModes, itemPower, retroBow, dungeonItems, accessibility, keptLocations,
   } = fillWorld;
   const fairySpots = presentCapacitySpots(capacity);
   return {
@@ -23,6 +23,7 @@ const placementStatsOf = (input: PlacementStatsInput): PlacementStats => {
     includeNpcChecks,
     includeWorldItems,
     shufflePrizes,
+    ...(keptLocations.size === 0 ? {} : { keptLocations: [...keptLocations] }),
     capacity,
     capacityProgressive,
     capacityBonus,

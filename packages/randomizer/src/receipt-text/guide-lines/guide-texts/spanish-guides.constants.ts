@@ -35,14 +35,14 @@ const SPANISH_GUIDES: GuideTexts = {
   ],
   sageDarkWorld: [
     ['Soy yo, Sahasrahla. Te hablo a través del vacío por telepatía.'],
-    ['Este lugar era la Tierra Dorada, pero un poder maligno la volvió el Mundo de las Tinieblas.'],
+    ['Este lugar era la Tierra Dorada, pero un poder maligno la volvió el Mundo Oscuro.'],
     ['Para salvar el Mundo de la Luz, recupera el Poder Dorado y rescata a las siete doncellas.'],
     ['Están en mazmorras llenas de monstruos y trampas. Búscalas en los dos mundos.'],
     ['Solo puedo confiar en ti. Cumple el deseo de este viejo, por favor.'],
   ],
   sagePearl: [
     ['Pero siento que estás indefenso. Antes de seguir, encuentra esto: {item}.'],
-    ['Te protege de la magia del Mundo de las Tinieblas para que conserves tu figura.'],
+    ['Te protege de la magia del Mundo Oscuro para que conserves tu figura.'],
   ],
   sageCave: [['Hay algo escondido en este lugar: {place}. Ve a buscarlo.']],
   tileTreasure: [
@@ -51,7 +51,7 @@ const SPANISH_GUIDES: GuideTexts = {
   ],
   tilePearl: [
     ['Soy yo, Sahasrahla el anciano. ¿Tienes esto: {item}? Si no, sigue buscando.'],
-    ['Quien lo lleva conserva su figura en el Mundo de las Tinieblas. No lo olvides.'],
+    ['Quien lo lleva conserva su figura en el Mundo Oscuro. No lo olvides.'],
   ],
   tileZelda: [['¿Puedes oírme? Soy yo, Zelda. Sé que haces todo lo posible, pero date prisa...']],
   aginahBook: [
@@ -78,7 +78,7 @@ const SPANISH_GUIDES: GuideTexts = {
     no: 'Para nada',
   },
   oldManPearl: [
-    ['El mago ha engañado al Rey y ahora quiere abrir el camino al Mundo de las Tinieblas.'],
+    ['El mago ha engañado al Rey y ahora quiere abrir el camino al Mundo Oscuro.'],
     ['Para cumplir tu misión necesitas esto: {item}. Si no lo tienes, sigue buscando.'],
     ['Ahora solo puedo aliviar tu cansancio... Vuelve cuando quieras.'],
   ],

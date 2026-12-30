@@ -10,6 +10,7 @@ import type { World } from '../../world.type';
 interface LockedScopeInput {
   includeNpcChecks: boolean;
   includeWorldItems: boolean;
+  keptLocations: ReadonlySet<LocationKey>;
   capacity: CapacityProfile;
   deliverableNpcLocations?: ReadonlySet<LocationKey>;
   deliverableWorldLocations?: ReadonlySet<LocationKey>;
@@ -19,7 +20,7 @@ interface LockedScopeInput {
 
 interface LockedVanillaInput {
   world: World;
-  keyDropShuffle: boolean;
+  lockedDrops: ReadonlySet<LocationKey>;
   lockedScope: ReadonlySet<LocationKey>;
   lockedPondGrants: ReadonlyMap<LocationKey, ItemKey>;
   lockedCapacity: ReadonlySet<LocationKey>;

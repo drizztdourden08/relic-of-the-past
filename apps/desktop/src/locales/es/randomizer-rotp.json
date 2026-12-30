@@ -163,7 +163,7 @@
   "check-kind.boss": "Jefe",
   "check-kind.prize": "Premio",
   "check-kind.key-drop": "Llave soltada",
-  "check-kind.pot-item": "Objeto de jarrón",
+  "check-kind.pot-item": "Objeto de vasija",
   "check-kind.dig": "Punto de excavación",
   "check-kind.bonk": "Objeto de Bonk",
   "check-kind.event": "Evento",
@@ -249,5 +249,10 @@
   "minigame.name.archery": "Tiro con arco",
   "minigame.name.grove-ball": "Juego de pelota, Arboleda encantada",
   "minigame.name.grove-pots": "Juego de vasijas, Arboleda deprimente",
-  "group.tricks": "Trucos"
+  "group.tricks": "Trucos",
+  "arena.boss-number": "Jefe {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: jefe derrotado",
+  "arena.beaten-note": "{place}: jefe derrotado ({note})",
+  "arena.pedestal": "{place} - Pedestal ({boss})"
 }

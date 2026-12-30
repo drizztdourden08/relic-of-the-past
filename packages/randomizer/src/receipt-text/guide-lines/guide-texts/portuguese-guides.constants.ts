@@ -35,14 +35,14 @@ const PORTUGUESE_GUIDES: GuideTexts = {
   ],
   sageDarkWorld: [
     ['Sou eu, Sahasrahla. Falo com você através do vazio por telepatia.'],
-    ['Este lugar era a Terra Dourada, mas um poder maligno fez dele o Mundo das Trevas.'],
+    ['Este lugar era a Terra Dourada, mas um poder maligno fez dele o Mundo Sombrio.'],
     ['Para salvar o Mundo da Luz, recupere o Poder Dourado e resgate as sete donzelas.'],
     ['Elas estão em masmorras cheias de monstros e armadilhas. Procure nos dois mundos.'],
     ['Só posso contar com você. Por favor, realize o desejo deste velho.'],
   ],
   sagePearl: [
     ['Mas sinto que você está indefeso. Antes de seguir em frente, encontre isto: {item}.'],
-    ['Isso protege você da magia do Mundo das Trevas, para que mantenha a sua forma.'],
+    ['Isso protege você da magia do Mundo Sombrio, para que mantenha a sua forma.'],
   ],
   sageCave: [['Há algo escondido neste lugar: {place}. Vá buscar.']],
   tileTreasure: [
@@ -51,7 +51,7 @@ const PORTUGUESE_GUIDES: GuideTexts = {
   ],
   tilePearl: [
     ['Sou eu, Sahasrahla, o ancião. Você tem isto: {item}? Se não, continue procurando.'],
-    ['Quem o carrega mantém a sua forma no Mundo das Trevas. Não esqueça.'],
+    ['Quem o carrega mantém a sua forma no Mundo Sombrio. Não esqueça.'],
   ],
   tileZelda: [['Consegue me ouvir? Sou eu, Zelda. Sei que você faz o melhor que pode, mas venha depressa...']],
   aginahBook: [
@@ -65,12 +65,12 @@ const PORTUGUESE_GUIDES: GuideTexts = {
     ['Se você é mesmo o Herói, o que dorme na floresta será seu.'],
   ],
   aginahTrials: [['As provações deixaram você mais forte. O sangue do Herói deve correr em suas veias...']],
-  pedestalAwaits: [['Agora vá ao Bosque Perdido. Algo repousa no pedestal e espera o verdadeiro Herói.']],
+  pedestalAwaits: [['Agora vá à Floresta Perdida. Algo repousa no pedestal e espera o verdadeiro Herói.']],
   pedestalStone: [
     ['Na véspera do Cataclismo o Herói conquista os símbolos da virtude.'],
     ['O que dorme nesta pedra ele tomará, fiel à linhagem dos Cavaleiros.'],
   ],
-  lastPendant: [['Este é o último dos três Pingentes. Algo espera por você no Bosque Perdido.']],
+  lastPendant: [['Este é o último dos três Pingentes. Algo espera por você na Floresta Perdida.']],
   villageLegend: {
     ask: ['Os Hylia esconderam muitos tesouros nesta terra. Um deles dorme na floresta...'],
     prompt: ['Você entende?'],
@@ -78,7 +78,7 @@ const PORTUGUESE_GUIDES: GuideTexts = {
     no: 'Nem um pouco',
   },
   oldManPearl: [
-    ['O mago enganou o Rei e agora tenta abrir o caminho para o Mundo das Trevas.'],
+    ['O mago enganou o Rei e agora tenta abrir o caminho para o Mundo Sombrio.'],
     ['Para a sua missão você precisa disto: {item}. Se não o tem, procure.'],
     ['Agora só posso aliviar o seu cansaço... Volte quando quiser.'],
   ],

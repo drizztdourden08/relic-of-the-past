@@ -3,6 +3,48 @@ import type { ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
 
+type LevelCell = number | null | 'cliff' | 'eased';
+
+interface SeenLevel {
+  level: number;
+  steps: number;
+  across: number;
+  down: number;
+}
+
+interface StairCells {
+  isStair: (cell: number) => boolean;
+  isPost: (cell: number) => boolean;
+}
+
+interface CliffSides {
+  low: Float32Array;
+  high: Float32Array;
+}
+
+interface CliffFaces {
+  levels: Float32Array;
+  lows: Float32Array;
+  highs: Float32Array;
+  pixels: Int32Array;
+}
+
+type FaceLooks = (at: number) => readonly [across: number, down: number];
+
+type NearestSearch = () => Nearest | null;
+
+interface NearestRules {
+  width: number;
+  sideways: number;
+  fits: (ground: number, face: number) => boolean;
+}
+
+interface Nearest {
+  across: Int16Array;
+  down: Int16Array;
+  far: Float32Array;
+}
+
 type AreaSize = Pick<AreaPixels, 'cols' | 'rows' | 'width' | 'height'>;
 
 interface SceneLamp {
@@ -12,6 +54,7 @@ interface SceneLamp {
   radius: number;
   strength: number;
   color: string;
+  isWindow?: boolean;
 }
 
 interface LightScene {
@@ -22,6 +65,8 @@ interface LightScene {
   marks: Uint8Array;
   tint: Uint8Array | null;
   lamps: SceneLamp[];
+  highest: number;
+  land: Uint8ClampedArray | null;
 }
 
 interface SceneDraft {
@@ -32,6 +77,9 @@ interface SceneDraft {
   normalX: Float32Array;
   normalY: Float32Array;
   plan: Float32Array;
+  hangFrom: Float32Array;
+  hangTo: Float32Array;
+  hangLeaves: Uint8Array;
   leaves: Uint8Array;
   planLeaves: Uint8Array;
   tint: Uint8Array | null;
@@ -47,6 +95,8 @@ interface ObjectWork {
   done: number;
 }
 
+type BaseStep = () => BaseStep | GroundBase;
+
 type SceneStep = () => SceneStep | LightScene;
 
 interface DrawnObjects {
@@ -54,9 +104,13 @@ interface DrawnObjects {
   lamps: SceneLamp[];
 }
 
+type LaidGround = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'>;
+
 interface GroundBase {
-  tiles: (number | null)[];
+  tiles: LevelCell[];
   heights: Float32Array;
+  plan: Float32Array;
+  faces: Float32Array | null;
   normalX: Float32Array;
   normalY: Float32Array;
 }
@@ -100,6 +154,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, ColumnProfile, DrawnObjects, GroundBase, LightScene, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneStep, SurfacePoint,
+  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint,
 };

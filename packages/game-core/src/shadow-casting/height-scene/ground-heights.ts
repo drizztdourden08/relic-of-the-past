@@ -1,11 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
 import { blurHeights } from './blur-heights';
-import type { AreaSize } from './height-scene.type';
+import type { AreaSize, LevelCell } from './height-scene.type';
 import { SLOPE_BLUR_PX } from './height-scene.constants';
 import { smoothSlopes } from './smooth-slopes';
 
-const groundHeights = (area: AreaSize, levels: readonly (number | null)[]): Float32Array => {
+const groundHeights = (area: AreaSize, levels: readonly LevelCell[]): Float32Array => {
   const { cols, rows, width, height } = area;
   const tiles = smoothSlopes(levels, cols, rows);
   const at = (col: number, row: number): number =>
