@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind barrel */
 export { areaColors } from './area-colors';
-export { DEEP_WATER_ATTRIBUTE, TILE_PX } from './area-tiles.constants';
+export { DEEP_WATER_ATTRIBUTE, SHALLOW_WATER_ATTRIBUTE, TILE_PX } from './area-tiles.constants';
 export type { AreaPixels, AreaTiles } from './area-tiles.type';
 export { isCliffAttribute } from './is-cliff-attribute';
 export { isStandingAttribute } from './is-standing-attribute';
+export { isWaterAttribute } from './is-water-attribute';
 export { readAreaPixels } from './read-area-pixels';
 export { tileReader } from './tile-reader';

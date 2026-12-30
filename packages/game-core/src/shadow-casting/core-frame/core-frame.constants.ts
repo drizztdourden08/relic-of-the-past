@@ -16,8 +16,17 @@ const ATTRIBUTE_BYTES = 0x200;
 const ROOM_FLOORS = 2;
 const ROOM_LIGHT = { isDark: 1, hasCone: 2, hasTorches: 4 } as const;
 const LIGHT_SCENE_FLAGS = { off: 0, record: 1, recordWithoutOvals: 3, recordAll: 5, recordAllWithoutOvals: 7 } as const;
+const WORLD_CAST = 0;
+const THROWN_CAST = 5;
+const SPLASH = 0x15;
+const FLAT_SPRITES: ReadonlySet<number> = new Set([0x6c, 0xba]);
+const LYING_SPRITES: ReadonlySet<number> = new Set([
+  0xd8, 0xd9, 0xda, 0xdb, 0xdc, 0xdd, 0xde, 0xdf, 0xe0, 0xe1, 0xe2, 0xe4, 0xe5, 0xe6, 0xe7, 0xea, 0xeb,
+]);
+const LYING_SHARE = 0.35;
+const IN_WATER_SHARE = 0.5;
 
 export {
-  AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, HEADER, HEADER_WORDS, LIGHT_SCENE_FLAGS, MIST_OVERLAYS, RAIN_OVERLAY,
-  ROOM_FLOORS, ROOM_LIGHT, SCREEN_TILES, VRAM_WORDS,
+  AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, FLAT_SPRITES, HEADER, HEADER_WORDS, IN_WATER_SHARE, LIGHT_SCENE_FLAGS, LYING_SHARE,
+  LYING_SPRITES, MIST_OVERLAYS, RAIN_OVERLAY, ROOM_FLOORS, ROOM_LIGHT, SCREEN_TILES, SPLASH, THROWN_CAST, VRAM_WORDS, WORLD_CAST,
 };
