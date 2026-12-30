@@ -9085,11 +9085,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.help': Record<never, never>;
     'randomizer-world:block.entrances.way.among': Record<never, never>;
     'randomizer-world:block.entrances.place': { dungeon: string | number; part: 'desert-south' | 'desert-west' | 'desert-east' | 'desert-north' | 'skull-front' | 'skull-middle-east' | 'skull-middle-west' | 'skull-back' | 'castle-south' | 'castle-west' | 'castle-east' | (string & {}) };
+    'randomizer-world:block.entrances.mouth': { cave: 'elder' | 'brothers' | 'bumper' | 'return' | 'spectacle' | 'spiral' | 'ascension' | 'superbunny' | 'paradox' | (string & {}); side: 'west' | 'east' | 'top' | 'middle' | 'bottom' | 'front' | (string & {}) };
     'randomizer-world:block.entrances.dungeons': Record<never, never>;
     'randomizer-world:block.entrances.caves': Record<never, never>;
     'randomizer-world:block.entrances.caves.help': Record<never, never>;
     'randomizer-world:block.entrances.shops': Record<never, never>;
     'randomizer-world:block.entrances.shops.help': Record<never, never>;
+    'randomizer-world:block.entrances.passages': Record<never, never>;
+    'randomizer-world:block.entrances.passages.help': { rock: string | number };
     'randomizer-world:block.entrances.move': Record<never, never>;
     'randomizer-world:block.entrances.move.help': Record<never, never>;
     'randomizer-world:block.entrances.worlds': Record<never, never>;
@@ -9100,6 +9103,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.group.dark': { count: number };
     'randomizer-world:block.entrances.stay': Record<never, never>;
     'randomizer-world:block.entrances.keep': Record<never, never>;
+    'randomizer-world:block.entrances.hold': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons.help': Record<never, never>;
     'randomizer-world:block.entrances.preset.both-worlds': Record<never, never>;
@@ -9108,6 +9112,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.preset.caves.help': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons-and-caves': Record<never, never>;
     'randomizer-world:block.entrances.preset.dungeons-and-caves.help': Record<never, never>;
+    'randomizer-world:block.entrances.preset.everything': Record<never, never>;
+    'randomizer-world:block.entrances.preset.everything.help': Record<never, never>;
     'randomizer-world:block.entrances.preview.original': Record<never, never>;
     'randomizer-world:block.entrances.preview.count': { count: number };
     'randomizer-world:block.entrances.preview.span': { from: string | number; to: string | number };
@@ -9115,6 +9121,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.entrances.preview.caves.span': { from: string | number; to: string | number };
     'randomizer-world:block.entrances.preview.shops.count': { count: number };
     'randomizer-world:block.entrances.preview.shops.span': { from: string | number; to: string | number };
+    'randomizer-world:block.entrances.preview.passages.count': { count: number };
+    'randomizer-world:block.entrances.preview.passages.span': { from: string | number; to: string | number };
     'randomizer-world:block.entrances.preview.mixed': Record<never, never>;
     'randomizer-world:block.entrances.preview.apart': Record<never, never>;
     'randomizer-world:block.entrances.problem.none': Record<never, never>;

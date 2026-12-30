@@ -455,7 +455,7 @@
   "block.entrances.help": "Vilken plats som ligger bakom en dörr utomhus. Den som går ut igen står framför dörren han kom in genom.",
   "block.entrances.way.among": "Sinsemellan",
   "block.entrances.place": "{part, select, desert-south {{dungeon}, söder} desert-west {{dungeon}, väster} desert-east {{dungeon}, öster} desert-north {{dungeon}, norr} skull-front {{dungeon}, framsidan} skull-middle-east {{dungeon}, mitten, öster} skull-middle-west {{dungeon}, mitten, väster} skull-back {{dungeon}, baksidan} castle-south {{dungeon}, söder} castle-west {{dungeon}, väster} castle-east {{dungeon}, öster} other {{dungeon}}}",
-  "block.entrances.mouth": "{cave, select, elder {De äldstas hus} brothers {De två brödernas hus} bumper {Studsgrottan} return {Dödsbergets återvändsgrotta} spectacle {Glasögonklippans grotta} spiral {Spiralgrottan} ascension {Fenas uppstigningsgrotta} superbunny {Superkaningrottan} paradox {Paradoxgrottan} other {Hakpilsgrottan}}, {side, select, west {väst} east {öst} top {uppe} middle {mitten} bottom {nere} peak {toppen} front {fram} other {bak}}",
+  "block.entrances.mouth": "{cave, select, elder {De äldstas hus} brothers {De två brödernas hus} bumper {Studsgrottan} return {Dödsbergets återvändsgrotta} spectacle {Glasögonklippans grotta} spiral {Spiralgrottan} ascension {Fenas uppstigningsgrotta} superbunny {Superkaningrottan} paradox {Paradoxgrottan} other {Hakpilsgrottan}}, {side, select, west {väst} east {öst} top {uppe} middle {mitten} bottom {nere} front {fram} other {bak}}",
   "block.entrances.dungeons": "Fängelsehålor",
   "block.entrances.caves": "Grottor och hus",
   "block.entrances.caves.help": "Grottor och hus med en dörr, även de helande feerna. Platser bakom ett hål och Links hus behåller sina dörrar.",

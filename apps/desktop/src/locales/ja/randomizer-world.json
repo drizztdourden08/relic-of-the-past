@@ -455,7 +455,7 @@
   "block.entrances.help": "外の扉の先にどの場所があるか。外へ出ると、入ってきた扉の前に立ちます。",
   "block.entrances.way.among": "同じ種類どうしで",
   "block.entrances.place": "{part, select, desert-south {{dungeon}（南）} desert-west {{dungeon}（西）} desert-east {{dungeon}（東）} desert-north {{dungeon}（北）} skull-front {{dungeon}（手前）} skull-middle-east {{dungeon}（中央・東）} skull-middle-west {{dungeon}（中央・西）} skull-back {{dungeon}（奥）} castle-south {{dungeon}（南）} castle-west {{dungeon}（西）} castle-east {{dungeon}（東）} other {{dungeon}}}",
-  "block.entrances.mouth": "{cave, select, elder {長老の家} brothers {二人の兄弟の家} bumper {バンパーの洞窟} return {デスマウンテンの帰還の洞窟} spectacle {メガネ岩の洞窟} spiral {らせんの洞窟} ascension {妖精の昇り洞窟} superbunny {スーパーウサギの洞窟} paradox {パラドックスの洞窟} other {フックショットの洞窟}}（{side, select, west {西} east {東} top {上} middle {中} bottom {下} peak {頂上} front {手前} other {奥}}）",
+  "block.entrances.mouth": "{cave, select, elder {長老の家} brothers {二人の兄弟の家} bumper {バンパーの洞窟} return {デスマウンテンの帰還の洞窟} spectacle {メガネ岩の洞窟} spiral {らせんの洞窟} ascension {妖精の昇り洞窟} superbunny {スーパーウサギの洞窟} paradox {パラドックスの洞窟} other {フックショットの洞窟}}（{side, select, west {西} east {東} top {上} middle {中} bottom {下} front {手前} other {奥}}）",
   "block.entrances.dungeons": "ダンジョン",
   "block.entrances.caves": "どうくつと家",
   "block.entrances.caves.help": "扉が一つのどうくつと家。回復の妖精も入ります。穴の先の場所とリンクの家の扉は変わりません。",

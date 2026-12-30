@@ -24,7 +24,7 @@ type ShopDoorId =
 
 type PassageDoorId =
   | 'elder-west' | 'elder-east' | 'brothers-west' | 'brothers-east' | 'return-west' | 'return-east'
-  | 'spectacle-bottom' | 'spectacle-top' | 'spectacle-peak' | 'spiral-bottom' | 'spiral-top' | 'ascension-bottom'
+  | 'spectacle-west' | 'spectacle-east' | 'spectacle-top' | 'spiral-bottom' | 'spiral-top' | 'ascension-bottom'
   | 'ascension-top' | 'paradox-bottom' | 'paradox-middle' | 'paradox-top' | 'bumper-bottom' | 'bumper-top'
   | 'superbunny-bottom' | 'superbunny-top' | 'hookshot-front' | 'hookshot-back';
 

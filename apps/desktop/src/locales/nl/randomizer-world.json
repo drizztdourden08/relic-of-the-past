@@ -455,7 +455,7 @@
   "block.entrances.help": "Welke plek achter een deur buiten ligt. Wie weer naar buiten loopt, staat voor de deur waardoor hij binnenkwam.",
   "block.entrances.way.among": "Onderling",
   "block.entrances.place": "{part, select, desert-south {{dungeon}, zuid} desert-west {{dungeon}, west} desert-east {{dungeon}, oost} desert-north {{dungeon}, noord} skull-front {{dungeon}, voorkant} skull-middle-east {{dungeon}, midden, oost} skull-middle-west {{dungeon}, midden, west} skull-back {{dungeon}, achterkant} castle-south {{dungeon}, zuid} castle-west {{dungeon}, west} castle-east {{dungeon}, oost} other {{dungeon}}}",
-  "block.entrances.mouth": "{cave, select, elder {Huis van de Oudste} brothers {Huis van de twee broers} bumper {Bumpergrot} return {Terugkeergrot van de Dodenberg} spectacle {Brilrotsgrot} spiral {Spiraalgrot} ascension {Feeënopstijggrot} superbunny {Superkonijnengrot} paradox {Paradoxgrot} other {Enterhaakgrot}}, {side, select, west {west} east {oost} top {boven} middle {midden} bottom {onder} peak {top} front {voor} other {achter}}",
+  "block.entrances.mouth": "{cave, select, elder {Huis van de Oudste} brothers {Huis van de twee broers} bumper {Bumpergrot} return {Terugkeergrot van de Dodenberg} spectacle {Brilrotsgrot} spiral {Spiraalgrot} ascension {Feeënopstijggrot} superbunny {Superkonijnengrot} paradox {Paradoxgrot} other {Enterhaakgrot}}, {side, select, west {west} east {oost} top {boven} middle {midden} bottom {onder} front {voor} other {achter}}",
   "block.entrances.dungeons": "Kerkers",
   "block.entrances.caves": "Grotten en huizen",
   "block.entrances.caves.help": "Grotten en huizen met één deur, ook de genezende feeën. Plekken achter een gat en Links huis houden hun deuren.",

@@ -455,7 +455,7 @@
   "block.entrances.help": "Welcher Ort hinter einer Tür im Freien liegt. Wer wieder hinausgeht, steht vor der Tür, durch die er kam.",
   "block.entrances.way.among": "Untereinander",
   "block.entrances.place": "{part, select, desert-south {{dungeon}, Süden} desert-west {{dungeon}, Westen} desert-east {{dungeon}, Osten} desert-north {{dungeon}, Norden} skull-front {{dungeon}, vorn} skull-middle-east {{dungeon}, Mitte, Osten} skull-middle-west {{dungeon}, Mitte, Westen} skull-back {{dungeon}, hinten} castle-south {{dungeon}, Süden} castle-west {{dungeon}, Westen} castle-east {{dungeon}, Osten} other {{dungeon}}}",
-  "block.entrances.mouth": "{cave, select, elder {Haus des Ältesten} brothers {Haus der zwei Brüder} bumper {Prellbock-Höhle} return {Rückkehrhöhle des Todesbergs} spectacle {Brillenfelsen-Höhle} spiral {Spiralhöhle} ascension {Feenaufstiegshöhle} superbunny {Superhasen-Höhle} paradox {Paradoxon-Höhle} other {Enterhakenhöhle}}, {side, select, west {Westen} east {Osten} top {oben} middle {Mitte} bottom {unten} peak {Gipfel} front {vorn} other {hinten}}",
+  "block.entrances.mouth": "{cave, select, elder {Haus des Ältesten} brothers {Haus der zwei Brüder} bumper {Prellbock-Höhle} return {Rückkehrhöhle des Todesbergs} spectacle {Brillenfelsen-Höhle} spiral {Spiralhöhle} ascension {Feenaufstiegshöhle} superbunny {Superhasen-Höhle} paradox {Paradoxon-Höhle} other {Enterhakenhöhle}}, {side, select, west {Westen} east {Osten} top {oben} middle {Mitte} bottom {unten} front {vorn} other {hinten}}",
   "block.entrances.dungeons": "Dungeons",
   "block.entrances.caves": "Höhlen und Häuser",
   "block.entrances.caves.help": "Höhlen und Häuser mit einer Tür, auch die Heilfeen. Orte hinter einem Loch und Links Haus behalten ihre Türen.",

@@ -4,7 +4,7 @@ import type {
 } from '@drizztdourden08/brock-randomizer/world';
 import type { CheckId, RegionId } from '@rotp/game-data';
 import type { LocationKey } from '../location-key.type';
-import type { World } from '../world.type';
+import type { Rule, World } from '../world.type';
 import type { RuleTargetKind } from './rule-entry.type';
 import type { RuleNode, RuleOptionKey, RuleOptionValue } from './rule-node.type';
 
@@ -48,7 +48,9 @@ interface WorldRulesView {
   options: Record<RuleOptionKey, RuleOptionValue>;
 }
 
+type PlainRules = ReadonlyMap<string, Rule>;
+
 export type {
-  CoverageCount, EventRuleView, ExitRuleView, OptionReader, PricedEntry, RuleCoverageReport,
+  CoverageCount, EventRuleView, ExitRuleView, OptionReader, PlainRules, PricedEntry, RuleCoverageReport,
   SeedTable, WorldRulesView,
 };

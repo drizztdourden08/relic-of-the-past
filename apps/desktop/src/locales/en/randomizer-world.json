@@ -505,7 +505,7 @@
   "block.entrances.help": "Which place lies behind a door outside. Whoever walks out again stands before the door he came in by.",
   "block.entrances.way.among": "Among themselves",
   "block.entrances.place": "{part, select, desert-south {{dungeon}, south} desert-west {{dungeon}, west} desert-east {{dungeon}, east} desert-north {{dungeon}, north} skull-front {{dungeon}, front} skull-middle-east {{dungeon}, middle, east} skull-middle-west {{dungeon}, middle, west} skull-back {{dungeon}, back} castle-south {{dungeon}, south} castle-west {{dungeon}, west} castle-east {{dungeon}, east} other {{dungeon}}}",
-  "block.entrances.mouth": "{cave, select, elder {Elder's House} brothers {Two Brothers' House} bumper {Bumper Cave} return {Death Mountain Return Cave} spectacle {Spectacle Rock Cave} spiral {Spiral Cave} ascension {Fairy Ascension Cave} superbunny {Superbunny Cave} paradox {Paradox Cave} other {Hookshot Cave}}, {side, select, west {west} east {east} top {top} middle {middle} bottom {bottom} peak {peak} front {front} other {back}}",
+  "block.entrances.mouth": "{cave, select, elder {Elder's House} brothers {Two Brothers' House} bumper {Bumper Cave} return {Death Mountain Return Cave} spectacle {Spectacle Rock Cave} spiral {Spiral Cave} ascension {Fairy Ascension Cave} superbunny {Superbunny Cave} paradox {Paradox Cave} other {Hookshot Cave}}, {side, select, west {west} east {east} top {top} middle {middle} bottom {bottom} front {front} other {back}}",
   "block.entrances.dungeons": "Dungeons",
   "block.entrances.caves": "Caves and houses",
   "block.entrances.caves.help": "Caves and houses with one door, healer fairies too. Places behind a hole and Link's House keep their doors.",

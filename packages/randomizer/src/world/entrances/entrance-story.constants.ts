@@ -10,6 +10,11 @@ const DOORS_OF_THE_RESCUE: ReadonlySet<EntranceId> = new Set<EntranceId>(['castl
 
 const PLACES_WITHOUT_A_PRIZE: ReadonlySet<EntranceId> = new Set<EntranceId>(['tower', 'castle-tower', 'castle-south', 'castle-west', 'castle-east']);
 
+const NOBODY_PASSES: ReadonlySet<string> = new Set([
+  'Superbunny Cave Exit (Bottom)', 'Paradox Cave Bomb Jump', 'Paradox Cave Push Block Reverse', 'Old Man Cave Exit (West)',
+  'Skull Woods First Section Bomb Jump',
+]);
+
 const TOWER_DOOR = 'Ganons Tower';
 
-export { DARK_DOORS, DOOR_EXITS, DOORS_OF_THE_RESCUE, PLACES_WITHOUT_A_PRIZE, TOWER_DOOR };
+export { DARK_DOORS, DOOR_EXITS, DOORS_OF_THE_RESCUE, NOBODY_PASSES, PLACES_WITHOUT_A_PRIZE, TOWER_DOOR };

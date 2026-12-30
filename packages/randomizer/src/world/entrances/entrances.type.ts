@@ -27,7 +27,7 @@ interface HouseDoor extends DoorParts {
 interface PassageDoor extends DoorParts {
   kind: 'passage';
   cave: 'elder' | 'brothers' | 'return' | 'spectacle' | 'spiral' | 'ascension' | 'paradox' | 'bumper' | 'superbunny' | 'hookshot';
-  side: 'west' | 'east' | 'top' | 'middle' | 'bottom' | 'peak' | 'front' | 'back';
+  side: 'west' | 'east' | 'top' | 'middle' | 'bottom' | 'front' | 'back';
   back: string;
 }
 
