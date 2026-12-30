@@ -1518,7 +1518,7 @@ What the final fight asks of the bow, read off the core. The evidence, all in th
 - With the switch on, each group says which of its checks take part: all of them, a share the seed picks, the ones ticked in `own`, or none.
 - `keptChecksOfSeed` returns the checks that stay original. Each group draws from its own stream, so the main stream of a seed does not move.
 - A kept check is locked to its own item in the world, exactly as when the whole switch is off. The rules keep their shape, and Archipelago gets it as a locked location.
-- `placement.stats.keptLocations` holds the kept checks that are really locked. A pond or a minigame that gives a check another use wins. The field is absent when nothing is kept.
+- `placement.stats.keptLocations` holds the kept checks that are locked. A pond or a minigame that gives a check another use wins. The field is absent when nothing is kept.
 
 ## packages/randomizer/src/world/dungeon-prizes/
 
