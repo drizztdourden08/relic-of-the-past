@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "companions.h"
 #include "gba_alttp.h"
 #include "seed_goal.h"
 #include "start_items.h"
@@ -85,6 +86,8 @@ void GameHook_ModuleFrameEnd(void) {
   // the load of a file leaves unfinished (session_marks.c).
   RoomChangeEnd_FrameEnd();
   SessionMarks_FrameEnd(mod, prev_module);
+  // Those who follow the player in a seed and wait outside a door (companions.c).
+  Companions_FrameEnd(prev_module);
 
   // Close the frame for the dialog presence latch: a message is up when the engine ran during it.
   DialogPresence_FrameEnd();
