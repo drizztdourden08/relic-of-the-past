@@ -40,6 +40,7 @@ interface WeatherParts {
   showers: boolean;
   wetGround: boolean;
   lightning: boolean;
+  groveRays: boolean;
 }
 
 interface NextFrame {
