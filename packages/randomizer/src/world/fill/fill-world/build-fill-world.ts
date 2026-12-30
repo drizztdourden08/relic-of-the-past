@@ -23,7 +23,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
     pondDemands, unlitEscapeExempt, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, goal, goalPieces,
-    oneHit, traps, minigames, openStart, startGear, entrances, actTokens, keptLocations = NO_LOCATIONS,
+    oneHit, traps, minigames, bossArenas, openStart, startGear, entrances, actTokens, keptLocations = NO_LOCATIONS,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -41,7 +41,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
     storyGates, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, goal, goalPieces,
-    oneHit, traps, minigames, dungeonKeys, startItems, openStart, startGear, entrances,
+    oneHit, traps, minigames, bossArenas, dungeonKeys, startItems, openStart, startGear, entrances,
     ...(actTokens === undefined ? {} : { actTokens }),
     progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
     ...(pondDemands === undefined ? {} : { pondDemands }),

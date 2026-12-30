@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { entrancesOfSeed } from '../../entrances';
+import { arenasOfSeed } from '../../boss-arenas';
 import { medallionsOfSeed } from '../../medallions';
 import { minigameSettingsOf } from '../../minigames/settings';
 import { minigameWorldOf } from '../../minigames/world-part';
@@ -43,6 +44,7 @@ const fillOptionsFromSnapshot = (
     flying: flyingOfSeed(seed, snapshot.values),
     oneHit: oneHitOfSeed(seed, snapshot.values),
     traps: trapsOfSeed(seed, snapshot.values),
+    bossArenas: arenasOfSeed(seed, snapshot.values),
     ...startPickersOf(snapshot.values, pickers),
   };
 };

@@ -2,6 +2,7 @@
 import type { LogicTrickId } from '../tricks/trick-logic.type';
 import type { GroveGames } from '../grove';
 import type { MinigameSettings } from '../minigames/settings';
+import type { SeedArenas } from '../boss-arenas';
 import type { SeedBushes } from '../bushes';
 import type { SeedEntrances } from '../entrances';
 import type { SeedPots } from '../pots';
@@ -23,6 +24,7 @@ interface SeedTwists {
   minigames?: MinigameSettings;
   hideMedallionSigns?: boolean;
   openStart?: boolean;
+  bossArenas?: SeedArenas;
   bushes?: SeedBushes;
   entrances?: SeedEntrances;
   pots?: SeedPots;

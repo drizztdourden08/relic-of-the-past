@@ -52,6 +52,7 @@ const worldFromPlacement = (
     enemyNumbers: placement.enemyNumbers,
     flying: placement.flying,
     oneHit: placement.oneHit,
+    bossArenas: placement.bossArenas,
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {

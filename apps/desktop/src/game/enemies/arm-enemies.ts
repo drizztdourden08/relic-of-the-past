@@ -3,6 +3,7 @@ import { getModule } from '@rotp/game-core';
 import type { SeedDrops } from '@rotp/randomizer';
 import { DROPS_PER_LIST, DROP_PLACES, ENEMY_GROUPS, ORIGINAL_PERCENT } from '@rotp/randomizer';
 import { setSeedTableActive } from '../item-power';
+import { armBossArenas } from './arm-boss-arenas';
 import { AS_IN_GAME, DROP_SPRITE } from './enemies.constants';
 import type { EnemyTwists } from './enemies.type';
 
@@ -39,7 +40,9 @@ const armEnemies = (twists: EnemyTwists): void => {
   armNumbers(twists);
   armDrops(twists.drops);
   armThieves(twists);
-  setSeedTableActive('enemies', twists.enemyNumbers !== undefined || twists.drops !== undefined || twists.thieves !== undefined);
+  armBossArenas(twists);
+  const { bossArenas, drops, enemyNumbers, thieves } = twists;
+  setSeedTableActive('enemies', [bossArenas, drops, enemyNumbers, thieves].some((each) => each !== undefined));
 };
 
 export { armEnemies };

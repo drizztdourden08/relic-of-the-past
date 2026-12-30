@@ -1,4 +1,5 @@
 /* @layer shared-game @kind constants */
+import { ARENA_BLOCK } from '../boss-arenas/arena-block.constants';
 import { BOSS_SPOT_BLOCK } from '../boss-spots/boss-spot-block.constants';
 import { CHECK_SCOPES } from '../check-scopes';
 import { PRIZE_BLOCK } from '../dungeon-prizes';
@@ -32,7 +33,7 @@ import type { OptionSeed } from '../options.type';
 const SETTING_BLOCKS: readonly SettingBlock[] = [
   GOAL_BLOCK, START_BLOCK, GEAR_BLOCK, ENTRANCE_BLOCK, ...CHECK_SCOPES.map(({ block }) => block), PRIZE_BLOCK, FLUTE_BLOCK, BUSH_BLOCK, POT_BLOCK,
   DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK, TELLER_BLOCK, FLYING_BLOCK,
-  ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK, HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK,
+  ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK, HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK, ARENA_BLOCK,
   ONE_HIT_BLOCK, TRAP_BLOCK,
 ];
 
