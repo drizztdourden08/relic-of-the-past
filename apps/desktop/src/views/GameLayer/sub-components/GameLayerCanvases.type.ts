@@ -13,4 +13,6 @@ interface GameLayerCanvasesProps {
   weatherCanvasRef?: React.RefObject<HTMLCanvasElement | null>;
 }
 
-export type { GameLayerCanvasesProps };
+type EffectCanvases = Required<Pick<GameLayerCanvasesProps, 'shadowCanvasRef' | 'groundCanvasRef' | 'seasonCanvasRef' | 'waterCanvasRef' | 'weatherCanvasRef'>>;
+
+export type { EffectCanvases, GameLayerCanvasesProps };
