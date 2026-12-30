@@ -15,7 +15,7 @@ import { roomGlass } from './room-glass';
 import { roomLamps } from './room-lamps';
 import { roomLevels } from './room-levels';
 import { ROOF_MARK, ROOM_SIDE, ROOM_SIZE, STANDING_HEIGHT } from './room-scene.constants';
-import type { GlassPixel, RoomLevels, RoomStep, RoomWork } from './room-scene.type';
+import type { GlassPixel, RoomLevels, RoomSources, RoomStep, RoomWork } from './room-scene.type';
 import { roomOpenness } from './room-openness';
 import { roomWindows } from './room-windows';
 import { shownTiles } from './shown-tiles';
@@ -48,7 +48,7 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
   return known && isKnown ? packStep(work, levels, known) : heightStep(work, levels);
 };
 
-const roomSceneInSteps = (tiles: AreaTiles, sources: Pick<RoomWork, 'kinds' | 'lights' | 'added' | 'fix'>, known: GroundBase | null): RoomStep =>
+const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep =>
   () => levelStep({ tiles, shown: shownTiles(tiles), ...sources }, known);
 
 export { roomSceneInSteps };

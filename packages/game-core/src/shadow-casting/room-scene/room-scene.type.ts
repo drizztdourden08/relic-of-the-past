@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { RoomLight } from '@rotp/game-data';
+import type { RoomLight, RoomPaintedLight } from '@rotp/game-data';
 import type { AddedLamp, LightKind, RoomFix } from '../../shadow-casting-types';
 import type { AreaTiles } from '../area-tiles';
 import type { GroundBase, LightScene } from '../height-scene';
@@ -41,6 +41,7 @@ interface RoomWork {
   lights: readonly RoomLight[];
   added: readonly AddedLamp[];
   fix: RoomFix;
+  painted: RoomPaintedLight | null;
 }
 
 interface RoomLevels {
@@ -55,6 +56,8 @@ interface RoomScene {
   base: GroundBase;
 }
 
+type RoomSources = Pick<RoomWork, 'kinds' | 'lights' | 'added' | 'fix' | 'painted'>;
+
 type RoomStep = () => RoomStep | RoomScene;
 
-export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomStep, RoomWork, ShownTiles, TilePixel };
+export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, TilePixel };

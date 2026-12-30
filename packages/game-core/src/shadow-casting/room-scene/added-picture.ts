@@ -17,12 +17,11 @@ const layTiles = (out: Uint8Array, tiles: AreaTiles, laid: readonly LaidTiles[])
   }
 };
 
-const addedPicture = ({ tiles, added, fix: { isLayerLight = false, laid = [] } }: RoomWork, surround: readonly number[]): Uint8Array | null => {
-  if (added.length + laid.length + surround.length === 0 && !isLayerLight) return null;
+const addedPicture = ({ tiles, added, painted }: RoomWork, surround: readonly number[]): Uint8Array | null => {
+  if (added.length + surround.length === 0 && !painted) return null;
   const out = new Uint8Array(ROOM_SIDE * ROOM_SIDE * GLASS_CHANNELS);
-  if (isLayerLight) paintedLight(out, tiles);
+  if (painted) paintedLight(out, tiles, painted);
   for (const pixel of surround) out.set(BLACK_PIXEL, pixel * GLASS_CHANNELS);
-  layTiles(out, tiles, laid);
   layTiles(out, tiles, added);
   return out;
 };

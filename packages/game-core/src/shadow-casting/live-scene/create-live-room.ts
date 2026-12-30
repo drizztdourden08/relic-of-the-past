@@ -1,14 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import { roomLightsOf } from '@rotp/game-data';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
 import { roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
-import { addedIn } from './added-in';
 import { DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE } from './live-scene.constants';
 import type { LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
 import { roomFrame } from './room-frame';
+import { roomSources } from './room-sources';
 import { sameRoom } from './same-room';
 import { toward } from './toward';
 
@@ -17,7 +16,7 @@ const isSettled = ({ mainModule, submodule }: CoreLightFrame): boolean => mainMo
 const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom => {
   const now: RoomState = { ...EMPTY_ROOM };
 
-  const look = (room: CoreRoom, { lights: kinds, rooms }: ShadowCastingProject): void => {
+  const look = (room: CoreRoom, project: ShadowCastingProject): void => {
     now.sinceLook += 1;
     if (now.words && now.isDark === room.isDark && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;
@@ -25,7 +24,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
     now.words = tiles.words.slice();
     now.isDark = room.isDark;
-    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, { kinds, lights: roomLightsOf(room.index)?.lights ?? [], added: addedIn(rooms, room.index), fix: rooms.rooms[room.index] ?? {} }, now.base);
+    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, roomSources(project, room.index), now.base);
   };
 
   const goOn = (step: RoomStep): void => {
