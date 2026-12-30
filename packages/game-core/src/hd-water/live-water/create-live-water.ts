@@ -39,7 +39,7 @@ const createLiveWater = (): LiveWater => {
   return {
     rest: () => { now.known = []; },
     follow: (wanted: WaterLook) => {
-      const { core, colors, left, top, time } = wanted;
+      const { core, colors, drawnBox, left, top, time } = wanted;
       const here = placeNow(core);
       if (!here || !core.isFresh || colors.entries.length !== core.mask.width * core.mask.height * ENTRY_PLANES) return null;
       look(wanted, here);
@@ -48,7 +48,7 @@ const createLiveWater = (): LiveWater => {
       if (shown.length === 0) return null;
       const { data, width, height } = core.mask;
       const life = keeper.follow({ casts: core.casts, mask: data, entries: colors.entries, width, height, places: shown, left, top, time });
-      return { places: shown, mask: core.mask, colors, life, left, top, time };
+      return { places: shown, mask: core.mask, colors, life, drawnBox, left, top, time };
     },
   };
 };
