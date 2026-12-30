@@ -161,7 +161,7 @@ void MapMemory_FrameEnd(void) {
   }
   if (main_module_index != MODULE_DUNGEON) return;
   for (int i = 0; i < countof(kMapSeen); i++)
-    if (kMapSeen[i].room == dungeon_room_index && !HasBit(map_seen, i) && ShownNow(kMapSeen[i].kind)) SetBit(map_seen, i);
+    if (kMapSeen[i].room == GameHook_RoomInPlay() && !HasBit(map_seen, i) && ShownNow(kMapSeen[i].kind)) SetBit(map_seen, i);
 }
 
 // ─── The snapshot the host reads ───
