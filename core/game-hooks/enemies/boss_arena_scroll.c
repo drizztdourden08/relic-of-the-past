@@ -69,7 +69,8 @@ void BossArena_Scroll(void) {
     GbaAlttp_ApplyDungeonPalette();
     return;
   }
-  uint16 shell_room = BringsShell(here) ? dungeon_room_index : BringsShell(before) ? dungeon_room_index_prev : 0;
+  uint16 shell_room = BringsShell(here) ? dungeon_room_index : BringsShell(before) ? dungeon_room_index_prev
+                                                                                   : 0;
   LoadColours(shell_room ? BossArena_Of(shell_room)->free_row : 0);
   if (BringsShell(here))
     GameHook_ShellTiles();

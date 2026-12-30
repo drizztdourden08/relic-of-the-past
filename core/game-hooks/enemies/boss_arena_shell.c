@@ -45,7 +45,9 @@ static const Shell kIce = {{39, 29}, 11, 8, 5, 0x1dfa};
 static const Shell kBody = {{41, 22}, 11, 6, 4, 0x1e9a};
 
 // Characters no boss room uses, with the doors shut or open.
-static const struct { uint8 first, count; } kFree[kFreeRuns] = {{0xcc, 14}, {0xe4, 8}, {0xf0, 12}, {0x0a, 15}};
+static const struct {
+  uint8 first, count;
+} kFree[kFreeRuns] = {{0xcc, 14}, {0xe4, 8}, {0xf0, 12}, {0x0a, 15}};
 
 static uint8 g_to[kShellChars];  // the place of a shell character, 0 for one the shell does not use
 static uint8 g_sheets[2 * kSheetBytes];
@@ -53,7 +55,8 @@ static uint8 g_sheets[2 * kSheetBytes];
 static const Shell *ShellHere(void) {
   if (!player_is_indoors) return NULL;
   BossKind guest = BossArena_GuestIn(dungeon_room_index);
-  return guest == kBoss_Kholdstare ? &kIce : guest == kBoss_Trinexx ? &kBody : NULL;
+  return guest == kBoss_Kholdstare ? &kIce : guest == kBoss_Trinexx ? &kBody
+                                                                    : NULL;
 }
 
 int GameHook_ShellColours(void) {

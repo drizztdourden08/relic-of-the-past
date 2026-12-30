@@ -102,7 +102,8 @@ static uint16 Held(uint16 at, int from) {
   int in = (at & 0x1ff) - from;
   // A distance of more than half a room is a wrap past the room's edge, so it is the near side.
   if (in > 0x180) in -= 0x200;
-  int held = in < kEdge ? kEdge : in > kSquare - kEdge ? kSquare - kEdge : in;
+  int held = in < kEdge ? kEdge : in > kSquare - kEdge ? kSquare - kEdge
+                                                       : in;
   return at - in + held;
 }
 
