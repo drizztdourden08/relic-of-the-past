@@ -70,7 +70,7 @@ void GameHook_BossHeartSpawned(int k) {
   if (!LedgerOn()) return;
   int palace = BYTE(cur_palace_index_x2) >> 1;
   if (palace == 13) {
-    switch (dungeon_room_index) {
+    switch (GameHook_RoomInPlay()) {
       case 0x1C: GameHook_RecordEvent(kEvent_RematchKilled_Armos); break;
       case 0x6C: GameHook_RecordEvent(kEvent_RematchKilled_Lanmolas); break;
       case 0x4D: GameHook_RecordEvent(kEvent_RematchKilled_Moldorm); break;

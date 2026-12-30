@@ -104,23 +104,23 @@ static void RecordLevels(void) {
   if (which_starting_point == SHELF_PUSHED_START) GameHook_RecordEvent(kEvent_ShelfPushed);
   if (link_item_bombs != 0) GameHook_RecordEvent(kEvent_BombsFirstHeld);
   // One of Aginah's five lines is on screen, in his cave: he was spoken to.
-  if (player_is_indoors && dungeon_room_index == AGINAH_ROOM && main_module_index == MODULE_MESSAGING
+  if (player_is_indoors && GameHook_RoomInPlay() == AGINAH_ROOM && main_module_index == MODULE_MESSAGING
       && submodule_index == SUBMODULE_DIALOGUE && dialogue_message_index >= AGINAH_FIRST_LINE
       && dialogue_message_index <= AGINAH_LAST_LINE)
     GameHook_RecordEvent(kEvent_AginahTalked);
   if (!player_is_indoors && main_module_index == MODULE_MESSAGING && submodule_index == SUBMODULE_DIALOGUE
       && (dialogue_message_index == KAKARIKO_KID_HINT_LINE || dialogue_message_index == KAKARIKO_KID_LATER_LINE))
     GameHook_RecordEvent(kEvent_KakarikoKidHint);
-  if (player_is_indoors && dungeon_room_index == AGAHNIM_ALTAR_ROOM && (dung_savegame_state_bits & ALTAR_SCENE_DONE_BIT))
+  if (player_is_indoors && GameHook_RoomInPlay() == AGAHNIM_ALTAR_ROOM && (dung_savegame_state_bits & ALTAR_SCENE_DONE_BIT))
     GameHook_RecordEvent(kEvent_AgahnimAltar);
   // The heart-container hook records every other boss; Agahnim's fights have none to spawn.
   if (save_dung_info[AGAHNIM_TOWER_BOSS_ROOM] & BOSS_BEATEN_BIT) GameHook_RecordEvent(kEvent_BossKilled_AgahnimTower);
   if (save_dung_info[GANONS_TOWER_BOSS_ROOM] & BOSS_BEATEN_BIT) GameHook_RecordEvent(kEvent_BossKilled_GanonsTower);
   // The dam's own bit is erased by the next overworld load, so the pull is kept here.
-  if (player_is_indoors && dungeon_room_index == DAM_ROOM && (dung_savegame_state_bits & DAM_LEVER_PULLED_BIT))
+  if (player_is_indoors && GameHook_RoomInPlay() == DAM_ROOM && (dung_savegame_state_bits & DAM_LEVER_PULLED_BIT))
     GameHook_RecordEvent(kEvent_FloodgatePulled);
   // Past the water in the Hookshot Fairy's cave: read from where the player stands inside the room.
-  if (player_is_indoors && dungeon_room_index == HOOKSHOT_FAIRY_ROOM && (link_x_coord & 0x1ff) >= ROOM_EAST_COLUMN_X
+  if (player_is_indoors && GameHook_RoomInPlay() == HOOKSHOT_FAIRY_ROOM && (link_x_coord & 0x1ff) >= ROOM_EAST_COLUMN_X
       && (link_y_coord & 0x1ff) < HOOKSHOT_FAIRY_FAR_SIDE_Y)
     GameHook_RecordEvent(kEvent_HookshotFairyFarSide);
   // The prayer is said outdoors, in front of the statues on the desert screen.

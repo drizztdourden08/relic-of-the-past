@@ -7,9 +7,12 @@ const closedNews = ({ workAt, lock }: PathLeg): PathNews => {
   return workAt === null ? 'work-ahead' : 'work';
 };
 
+const fliesFirst = ({ landing, workAt, lock }: PathLeg): boolean => landing !== null && workAt === null && lock === null;
+
 const newsOf = (leg: PathLeg, stopsAtHidden: boolean): PathNews => {
   const { hiddenAt, workAt, hasWork, trick } = leg;
   if (stopsAtHidden && hiddenAt !== null && hiddenAt <= (workAt ?? hiddenAt)) return 'hidden';
+  if (fliesFirst(leg)) return 'fly';
   if (hasWork) return closedNews(leg);
   return trick === null ? 'shown' : 'trick';
 };

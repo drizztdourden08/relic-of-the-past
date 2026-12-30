@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { valueAt } from '../atlas';
 import { edgePrice } from './edge-price';
-import { BY_FLUTE, BY_MIRROR, FLUTE_COST, ITEM, MIRROR_COST } from './route.constants';
+import { flying } from './flying';
+import { BY_MIRROR, ITEM, MIRROR_COST } from './route.constants';
 import type { SearchMove, SearchRun } from './search-run.type';
 import { staysLink } from './stays-link';
 import { turnsLink } from './turns-link';
@@ -22,16 +23,6 @@ const walking = ({ graph, open, reach }: SearchRun): SearchMove => (step) => {
 const mirroring = ({ graph, open, reach }: SearchRun): SearchMove => ({ node, spot, spent }) => {
   const twin = valueAt(graph.mirror, node, -1);
   if (twin >= 0 && valueAt(open.price, valueAt(graph.need, twin), -1) >= 0) reach(twin, spent + MIRROR_COST, spot, BY_MIRROR);
-};
-
-const flying = ({ graph, reach }: SearchRun): SearchMove => {
-  let isGrounded = true;
-  return ({ node, spot, spent }) => {
-    const place = graph.places[valueAt(graph.place, node)];
-    if (!isGrounded || !place || place.indoors || place.isDarkWorld || graph.swims[node]) return;
-    isGrounded = false;
-    for (const landing of graph.flights) reach(landing, spent + FLUTE_COST, spot, BY_FLUTE);
-  };
 };
 
 const searchMoves = (run: SearchRun): readonly SearchMove[] => [

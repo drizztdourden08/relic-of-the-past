@@ -2,23 +2,37 @@
 import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import { cleanEdges } from './clean-edges';
-import { drawObjects } from './draw-objects';
-import { groundBase } from './ground-base';
-import type { DrawnObjects, GroundBase, LightScene } from './height-scene.type';
+import { drawMoreObjects } from './draw-more-objects';
+import { groundHeights } from './ground-heights';
+import { groundMemory } from './ground-memory';
+import { OBJECTS_A_STEP } from './height-scene.constants';
+import type { GroundBase, LightScene, ObjectWork, SceneStep } from './height-scene.type';
 import { packScene } from './pack-scene';
+import { sceneLamps } from './scene-lamps';
+import { startObjects } from './start-objects';
+import { tileLevels } from './tile-levels';
+import { withSlopes } from './with-slopes';
 
 const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): (() => LightScene | null) => {
-  const made: { base: GroundBase | null; drawn: DrawnObjects | null; isClean: boolean } = { base: null, drawn: null, isClean: false };
-  const goOn = (): void => {
-    if (made.drawn) {
-      cleanEdges(made.drawn.draft, area, project);
-      made.isClean = true;
-    } else if (made.base) made.drawn = drawObjects(project, screen, area);
-    else made.base = groundBase(area, screen.levels, project.waterLevel);
+  const edges = (work: ObjectWork, base: GroundBase): SceneStep => () => {
+    cleanEdges(work.draft, area, project);
+    return () => packScene(work.draft, base, sceneLamps(work.objects, screen));
   };
+  const objects = (work: ObjectWork, base: GroundBase): SceneStep => () =>
+    drawMoreObjects(work, area, OBJECTS_A_STEP) ? edges(work, base) : objects(work, base);
+  const begin = (base: GroundBase): SceneStep => () => objects(startObjects(project, screen, area), base);
+  const ground: SceneStep = () => {
+    const tiles = tileLevels(area, screen.levels, project.waterLevel), known = groundMemory.find(screen.levels, tiles);
+    if (known) return begin(known);
+    const heights = groundHeights(area, tiles);
+    return () => begin(groundMemory.keep(screen.levels, withSlopes(area, tiles, heights)));
+  };
+
+  let step = ground;
   return () => {
-    if (made.base && made.drawn && made.isClean) return packScene(made.drawn.draft, made.base, made.drawn.lamps);
-    goOn();
+    const made = step();
+    if (typeof made !== 'function') return made;
+    step = made;
     return null;
   };
 };
