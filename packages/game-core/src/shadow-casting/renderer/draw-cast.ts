@@ -1,5 +1,4 @@
 /* @layer bridge-wasm @kind logic */
-import type { Layer } from '../gl-passes';
 import { castBox } from './cast-box';
 import { castFacing } from './cast-facing';
 import type { Renderer } from './renderer-state.type';

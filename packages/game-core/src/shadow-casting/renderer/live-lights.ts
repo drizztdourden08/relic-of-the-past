@@ -3,7 +3,7 @@ import type { FrameLight, ReachedLight, ShadowPicks } from './frame-light.type';
 import { lampDirection } from './lamp-direction';
 import { placeLights } from './place-lights';
 import { reachedLights } from './reached-lights';
-import { CASTS_PER_BODY, SHADOW_FADE_MS, SHADOW_LIGHTS } from './renderer.constants';
+import { CASTS_PER_BODY, SHADOW_LIGHTS } from './renderer.constants';
 import type { CastPair, LiveLights, ShadowQuality, ShownPlace } from './renderer.type';
 import { strongestIds } from './strongest-ids';
 
