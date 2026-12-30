@@ -17,5 +17,6 @@
   "tells.revealed": "Révélé : trouvé, vu au sol ou sur une étagère, annoncé par un indice, un voyant ou un personnage, montré par une boussole ou donné dans la salle Archipelago.",
   "tells.locked": "Cette seed le fixe : {level}.",
   "tells.level.label": "Ce qui reste visible",
-  "tells.level.description": "Ce que le suivi dit pendant qu'il cache. Une seed peut fixer le maximum."
+  "tells.level.description": "Ce que le suivi dit pendant qu'il cache. Une seed peut fixer le maximum.",
+  "tells.all": "Montre ce que contient chaque check."
 }

@@ -22,6 +22,7 @@ const TRACKER_TELLS_BLOCK: SettingBlock<SettingFields, TrackerTellsFields> = {
       start: TELLS_EVERYTHING,
     },
   },
+  commonIdle: () => true,
   presets: TRACKER_TELLS.map((tells) => ({
     id: tells, label: TRACKER_TELLS_LABELS[tells], help: TRACKER_TELLS_HELP[tells], common: { tells },
   })),

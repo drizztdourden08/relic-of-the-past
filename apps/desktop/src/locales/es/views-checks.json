@@ -17,5 +17,6 @@
   "tells.revealed": "Revelado: encontrado, visto en el suelo o en un estante, contado por una pista, un adivino o una persona, mostrado por una brújula o dado como pista en la sala de Archipelago.",
   "tells.locked": "Esta seed lo fija: {level}.",
   "tells.level.label": "Lo que sigue visible",
-  "tells.level.description": "Cuánto dice el tracker mientras oculta. Una seed puede fijar el máximo."
+  "tells.level.description": "Cuánto dice el tracker mientras oculta. Una seed puede fijar el máximo.",
+  "tells.all": "Muestra lo que hay en cada check."
 }

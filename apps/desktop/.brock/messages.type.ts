@@ -13802,6 +13802,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-checks:tells.locked': { level: string | number };
     'views-checks:tells.level.label': Record<never, never>;
     'views-checks:tells.level.description': Record<never, never>;
+    'views-checks:tells.all': Record<never, never>;
     'views-data-home:sections.title': Record<never, never>;
     'views-data-home:storage.title': Record<never, never>;
     'views-data-home:library.label': Record<never, never>;

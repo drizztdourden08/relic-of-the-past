@@ -17,5 +17,6 @@
   "tells.revealed": "Revelado: encontrado, visto no chão ou numa prateleira, contado por uma dica, um vidente ou uma pessoa, mostrado por uma bússola ou dado como dica na sala Archipelago.",
   "tells.locked": "Esta seed define: {level}.",
   "tells.level.label": "O que continua visível",
-  "tells.level.description": "Quanto o rastreador diz enquanto esconde. Uma seed pode definir o máximo."
+  "tells.level.description": "Quanto o rastreador diz enquanto esconde. Uma seed pode definir o máximo.",
+  "tells.all": "Mostra o que há em cada check."
 }

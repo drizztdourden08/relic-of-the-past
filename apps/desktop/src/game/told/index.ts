@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { allowedNow } from './allowed-now';
 export { checkOfLocation } from './check-of-location';
 export { hidesItems } from './hides-items';
 export { itemsHidden } from './items-hidden';

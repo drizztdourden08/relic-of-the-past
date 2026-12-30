@@ -17,5 +17,6 @@
   "tells.revealed": "Rivelato: trovato, visto a terra o su uno scaffale, detto da un indizio, da un indovino o da una persona, mostrato da una bussola o indicato nella stanza Archipelago.",
   "tells.locked": "Lo stabilisce questo seed: {level}.",
   "tells.level.label": "Cosa resta visibile",
-  "tells.level.description": "Quanto dice il tracker mentre nasconde. Un seed può fissare il massimo."
+  "tells.level.description": "Quanto dice il tracker mentre nasconde. Un seed può fissare il massimo.",
+  "tells.all": "Mostra cosa c'è in ogni check."
 }

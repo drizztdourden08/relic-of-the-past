@@ -17,5 +17,6 @@
   "tells.revealed": "Ujawnione: znalezione, widziane na ziemi lub na półce, zdradzone przez wskazówkę, wróżbitę lub osobę, pokazane przez kompas albo podane jako wskazówka w pokoju Archipelago.",
   "tells.locked": "Ustala to ten seed: {level}.",
   "tells.level.label": "Co pozostaje widoczne",
-  "tells.level.description": "Ile tracker mówi, gdy ukrywa. Seed może ustalić najwyższy poziom."
+  "tells.level.description": "Ile tracker mówi, gdy ukrywa. Seed może ustalić najwyższy poziom.",
+  "tells.all": "Pokazuje zawartość każdego checku."
 }

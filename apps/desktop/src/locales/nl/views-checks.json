@@ -17,5 +17,6 @@
   "tells.revealed": "Onthuld: gevonden, zien liggen of op een plank gezien, verteld door een hint, een waarzegger of een persoon, getoond door een kompas of als hint gegeven in de Archipelago-kamer.",
   "tells.locked": "Deze seed bepaalt het: {level}.",
   "tells.level.label": "Wat zichtbaar blijft",
-  "tells.level.description": "Hoeveel de tracker vertelt terwijl hij verbergt. Een seed kan het maximum bepalen."
+  "tells.level.description": "Hoeveel de tracker vertelt terwijl hij verbergt. Een seed kan het maximum bepalen.",
+  "tells.all": "Toont wat er in elke check ligt."
 }
