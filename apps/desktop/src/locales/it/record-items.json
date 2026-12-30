@@ -187,5 +187,12 @@
   "item-201.name": "Mazzo di chiavi (Roccia Tartaruga)",
   "item-202.name": "Mazzo di chiavi (Torre di Ganon)",
   "item-203.name": "Chiave scheletro",
-  "item-204.name": "Chiave scheletro grande"
+  "item-204.name": "Chiave scheletro grande",
+  "item-205.name": "Trappola bomba",
+  "item-206.name": "Trappola del dolore",
+  "item-207.name": "Trappola del coniglio",
+  "item-208.name": "Trappola del capogiro",
+  "item-209.name": "Trappola del ladro",
+  "item-210.name": "Trappola della magia",
+  "item-211.name": "Trappola della borsa vuota"
 }

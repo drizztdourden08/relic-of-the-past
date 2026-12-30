@@ -1,4 +1,6 @@
 /* @layer shared-game @kind logic */
+import { isTrapItem } from '@rotp/game-data';
+import { REPLACEMENT_FILLER } from '../../world/pool/balance-filler.constants';
 import { USEFUL_ITEMS } from '../../world/pool/item-classes.constants';
 import { isProgressionUnder } from '../../world/pool/progression-class';
 import { familyOfDungeonItem, modeOfDungeonItem, staysInOwnDungeon } from '../../world/dungeon-items/dungeon-item-modes';
@@ -31,10 +33,10 @@ const dungeonItemsOf = (fillWorld: FillWorld): WorldModel['dungeonItems'] => {
 };
 
 const commonestFiller = (filler: readonly string[]): string => {
-  const counts = Object.entries(countsOf(filler)).sort(([a, left], [b, right]) => right - left || a.localeCompare(b));
-  const [top] = counts;
-  if (top === undefined) throw new Error('pool carries no filler');
-  return top[0];
+  if (filler.length === 0) throw new Error('pool carries no filler');
+  const counts = Object.entries(countsOf(filler.filter((item) => !isTrapItem(item))))
+    .sort(([a, left], [b, right]) => right - left || a.localeCompare(b));
+  return counts[0]?.[0] ?? REPLACEMENT_FILLER;
 };
 
 const forbiddenOf = (
@@ -58,6 +60,7 @@ const itemHalfOf = (input: ItemHalfInput): ItemHalf => {
   const classOf = (item: string): ItemClass => {
     if (fixedProgression.has(item) || isProgression(item as ItemKey)) return 'progression';
     if (read.has(item)) return 'progression_skip_balancing';
+    if (isTrapItem(item)) return 'trap';
     return USEFUL_ITEMS.has(item as ItemKey) ? 'useful' : 'filler';
   };
   const every = new Set<string>([

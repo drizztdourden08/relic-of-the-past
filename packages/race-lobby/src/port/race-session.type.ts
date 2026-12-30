@@ -1,8 +1,9 @@
 /* @layer packages @kind types */
 import type {
-  BuildChallenge, ClientInfo, LobbyRef, PlayLobbyPhase, PlayStateMember, Progress, RaceResults, SharedSetup, StandingRow, StandingsVisibility,
+  BuildChallenge, ClientInfo, LobbyRef, LobbyRoom, PlayLobbyPhase, PlayStateMember, Progress, RaceResults, SharedSetup, StandingRow, StandingsVisibility,
 } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
+import type { HostedStart } from '../hosted/hosted-room.type';
 
 interface RaceSigner {
   publicKey: string;
@@ -25,7 +26,7 @@ interface RaceLobbyState {
   token: string | null;
   memberId: string | null;
   isHost: boolean;
-  lobby: { id: string; name: string } | null;
+  lobby: { id: string; name: string; room: LobbyRoom } | null;
   phase: PlayLobbyPhase | null;
   members: PlayStateMember[];
   lateJoin: boolean;
@@ -33,6 +34,10 @@ interface RaceLobbyState {
   setupCheck: RaceSetupCheck;
   clock: { offset: number; roundTrip: number } | null;
   start: { at: number; localAt: number; countdownMs: number; visibility: StandingsVisibility } | null;
+  progress: { step: string; fraction: number } | null;
+  generationFailure: { message: string } | null;
+  started: HostedStart | null;
+  room: { address: string | null } | null;
   standings: StandingRow[];
   results: RaceResults | null;
   problem: RaceProblem | null;
@@ -49,6 +54,7 @@ interface RaceJoinConfig {
   displayName: string;
   game: { id: string; version: string };
   buildCode: string;
+  archipelago?: { version: string };
   token?: string | null;
   setupData?: Uint8Array;
 }

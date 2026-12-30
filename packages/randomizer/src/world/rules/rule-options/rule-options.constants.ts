@@ -9,6 +9,7 @@ import { storyGatesOf } from './story-gates-of';
 import { darkRoomsOf } from './dark-rooms-of';
 import { crystalsOf } from './crystals-of';
 import { retroNeed } from './retro-need';
+import { sparesFromHarm } from '../../one-hit';
 import type { RuleOptionKey } from '../rule-node.type';
 import type { OptionReader } from '../rules.type';
 import type { LogicTrickId } from '../../tricks/trick-logic.type';
@@ -20,6 +21,7 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'storyGates.sahasrahla': (world) => storyGatesOf(world).sahasrahla,
   'storyGates.barrier': (world) => storyGatesOf(world).barrier,
   'storyGates.bombShop': (world) => storyGatesOf(world).bombShop,
+  'storyGates.bombShopAsksSmiths': (world) => storyGatesOf(world).bombShopAsksSmiths,
   'storyGates.pyramidHole': (world) => storyGatesOf(world).pyramidHole,
   'storyGates.tower.kind': (world) => storyGatesOf(world).tower.kind,
   'storyGates.tower.count': (world) => storyGatesOf(world).tower.count,
@@ -49,6 +51,8 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'retroBow.shotWalletNeed': (world) => retroNeed(world, retroShotWalletNeed),
   'retroBow.walletNeed': (world) => retroNeed(world, retroWalletNeed),
   'start.open': (world) => world.options.openStart === true,
+  'oneHit.caves': (world) => sparesFromHarm.inCaves(world.options.oneHit),
+  'oneHit.dungeons': (world) => sparesFromHarm.inDungeons(world.options.oneHit),
   'medallions.mire': (world) => world.options.medallions.mire,
   'medallions.turtleRock': (world) => world.options.medallions.turtleRock,
   'tricks.hover': asksFor('hover'),

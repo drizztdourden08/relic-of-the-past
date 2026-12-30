@@ -57,5 +57,8 @@
   "ratio.calculated": "Obliczono: {w}:{h}",
   "ratio.calculatedCapped": "Obliczono: {w}:{h} (przycięte przez limit aplikacji)",
   "ratio.width": "Szerokość proporcji",
-  "ratio.height": "Wysokość proporcji"
+  "ratio.height": "Wysokość proporcji",
+  "ratio.error.whole": "Użyj liczb całkowitych od 1 wzwyż",
+  "ratio.error.tall": "Za wysoki (najwyżej {max, number}:1 w pionie)",
+  "ratio.error.wide": "Za szeroki (najwyżej {max, number}:1)"
 }

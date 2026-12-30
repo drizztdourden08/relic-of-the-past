@@ -8,6 +8,7 @@ import type { LogicTrickId } from '../tricks/trick-logic.type';
 
 type RuleOptionKey =
   | 'storyGates.pedestal' | 'storyGates.sahasrahla' | 'storyGates.barrier' | 'storyGates.bombShop'
+  | 'storyGates.bombShopAsksSmiths'
   | 'storyGates.pyramidHole' | 'storyGates.tower.kind' | 'storyGates.tower.count'
   | 'storyGates.tower.crystals' | 'storyGates.ganon.kind' | 'storyGates.ganon.count'
   | 'storyGates.ganon.crystals'
@@ -18,7 +19,7 @@ type RuleOptionKey =
   | 'itemPower.hammerLastFight' | 'itemPower.hammerTowerSeal'
   | 'progressive.swordless' | 'dungeonItems.keyFamilyPinned'
   | 'retroBow.enabled' | 'retroBow.quiverInPool' | 'retroBow.shotWalletNeed' | 'retroBow.walletNeed'
-  | 'start.open' | 'medallions.mire' | 'medallions.turtleRock'
+  | 'start.open' | 'oneHit.caves' | 'oneHit.dungeons' | 'medallions.mire' | 'medallions.turtleRock'
   | `tricks.${LogicTrickId}`;
 
 type RuleCount = WorldRuleCount<RotpKeys>;

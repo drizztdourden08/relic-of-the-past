@@ -57,5 +57,8 @@
   "ratio.calculated": "Berechnet: {w}:{h}",
   "ratio.calculatedCapped": "Berechnet: {w}:{h} (durch die Grenze der App gekürzt)",
   "ratio.width": "Breite des Seitenverhältnisses",
-  "ratio.height": "Höhe des Seitenverhältnisses"
+  "ratio.height": "Höhe des Seitenverhältnisses",
+  "ratio.error.whole": "Nimm ganze Zahlen ab 1",
+  "ratio.error.tall": "Zu hoch (höchstens {max, number}:1 im Hochformat)",
+  "ratio.error.wide": "Zu breit (höchstens {max, number}:1)"
 }
