@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { shoresInView } from '../../land-end';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { FIRST_SCROLL_STEP, LOOK_EVERY_FRAMES, PAUSE_MODULE, TILES_READY_STEP } from '../../shadow-casting/live-scene/live-scene.constants';
 import type { WaterPlace } from '../water-ground';
@@ -48,7 +49,7 @@ const createLiveWater = (): LiveWater => {
       if (shown.length === 0) return null;
       const { data, width, height } = core.mask;
       const life = keeper.follow({ casts: core.casts, mask: data, entries: colors.entries, width, height, places: shown, left, top, time });
-      return { places: shown, mask: core.mask, colors, life, drawnBox, goesOn: goesOn && !here.isRoom, left, top, time };
+      return { places: shown, mask: core.mask, colors, life, drawnBox, goesOn: goesOn && !here.isRoom, shores: here.isRoom ? [] : shoresInView(core.lands, [left, top]), left, top, time };
     },
   };
 };

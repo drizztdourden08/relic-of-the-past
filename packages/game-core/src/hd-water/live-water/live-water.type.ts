@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { ShoreBox } from '../../land-end';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
@@ -22,6 +23,7 @@ interface WaterScene {
   life: WaterLife;
   drawnBox: DrawnBox;
   goesOn: boolean;
+  shores: readonly ShoreBox[];
   left: number;
   top: number;
   time: number;

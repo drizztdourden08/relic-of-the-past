@@ -2,9 +2,11 @@
 const HEADER = {
   mask: 0, width: 1, height: 2, cast: 4, castCount: 5, vram: 6, cgram: 7, groundTiles: 8, attributes: 9,
   stage: 11, overlay: 12, mainModule: 13, submodule: 14, area: 15, isBig: 16, isFresh: 17, pendants: 18,
-  room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26,
+  room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26, fromArea: 27, isFromBig: 28,
 } as const;
-const HEADER_WORDS = 27;
+const HEADER_WORDS = 29;
+const SCREEN_PX = 512;
+const FIRST_SPECIAL_AREA = 0x80;
 const CAST_FIELDS = 12;
 const STRETCH_PX = 6;
 const STOREY_PX = 18;
@@ -37,6 +39,7 @@ const LYING_SHARE = 0.3;
 const IN_WATER_SHARE = 0.4;
 
 export {
+  FIRST_SPECIAL_AREA, SCREEN_PX,
   AIRBORNE_SPRITES, AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, DARKEST, FLAT_SPRITES, GROUND_TILE_WORDS, HEADER, HEADER_WORDS, IN_THE_AIR, IN_WATER_SHARE,
   LIGHT_SCENE_FLAGS, LYING_SHARE, LYING_SPRITES, MIST_OVERLAYS, RAIN_OVERLAY, ROOM_FLOORS, ROOM_LIGHT, ROUND_SPRITES, SCREEN_TILES, SOLID_THROWN, STANDING_SHARE, STOREY_PX, STRETCH_PX, THROWN_CAST,
   VRAM_WORDS, WORLD_CAST,

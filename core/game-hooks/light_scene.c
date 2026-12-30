@@ -38,6 +38,8 @@ enum {
   kHeader_Plain,
   kHeader_Darkness,
   kHeader_LinkLight,
+  kHeader_FromArea,
+  kHeader_IsFromBig,
   kHeader_Words,
 };
 
@@ -54,6 +56,13 @@ enum {
 };
 
 static int32 s_header[kHeader_Words];
+
+// The area Link stood in when the last screen change began. The picture of the change shows both.
+static void KeepFromArea(void) {
+  if (submodule_index != 0) return;
+  s_header[kHeader_FromArea] = player_is_indoors ? -1 : overworld_area_index;
+  s_header[kHeader_IsFromBig] = BYTE(overworld_area_is_big) != 0;
+}
 
 static int RoomLight(void) {
   if (!dung_want_lights_out) return 0;
@@ -81,6 +90,7 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Facing] = link_direction_facing >> 1;
   s_header[kHeader_Darkness] = dung_want_lights_out ? overworld_fixed_color_plusminus : 0;
   s_header[kHeader_LinkLight] = GameHook_CarriesDarkRoomLight();
+  KeepFromArea();
 }
 
 // |flags| is a set of kLightScene_*; 0 ends the record and gives its memory back.

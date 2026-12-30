@@ -9,4 +9,9 @@ const setCrossing = (gl: WebGL2RenderingContext, share: number): void => {
   gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
 };
 
-export { setCrossing };
+const setGapBlend = (gl: WebGL2RenderingContext): void => {
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+};
+
+export { setCrossing, setGapBlend };

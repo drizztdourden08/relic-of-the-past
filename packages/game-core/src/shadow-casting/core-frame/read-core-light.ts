@@ -3,6 +3,7 @@ import { callPtr, callWhenRunning } from '../../bridge/wasm-call';
 import { AREA_STRIDE, ATTRIBUTE_BYTES, CGRAM_WORDS, GROUND_TILE_WORDS, HEADER, HEADER_WORDS, MIST_OVERLAYS, RAIN_OVERLAY, SCREEN_TILES, VRAM_WORDS } from './core-frame.constants';
 import type { CoreLightFrame } from './core-frame.type';
 import type { AreaTiles } from '../area-tiles';
+import { landsOf } from './lands-of';
 import { readCasts } from './read-casts';
 import { readCoreRoom } from './read-core-room';
 
@@ -42,6 +43,7 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     mainModule: at('mainModule'),
     submodule: at('submodule'),
     area: at('area'),
+    lands: landsOf(at),
     room: readCoreRoom(heap, at),
     facing: at('facing'),
     hasLinkLight: at('linkLight') !== 0,

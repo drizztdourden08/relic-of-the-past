@@ -68,6 +68,12 @@ interface ShadowPicks {
   lastTime: number;
 }
 
+interface GapInputs {
+  floats: Record<string, number>;
+  vectors: Record<string, readonly number[]>;
+}
+
 export type {
+  GapInputs,
   FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
 };

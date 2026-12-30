@@ -42,6 +42,12 @@ Spot withoutLamps(Spot spot) {
   return spot;
 }
 
+float gapShare(vec2 area, vec2 past) {
+  vec2 away = max(vec2(0.0), max(u_other.xy - area, area - u_other.zw));
+  float own = 1.0 / (dot(past, past) + 9.0), other = 1.0 / (dot(away, away) + 9.0);
+  return max(away.x, away.y) > 0.0 ? u_gap * own / (own + other) : 0.0;
+}
+
 float pastEdge(vec2 area, vec2 low, vec2 high) {
   vec2 before = mix(vec2(-1e3), low - area, greaterThan(u_drawn.xy, vec2(0.5)));
   vec2 after = mix(vec2(-1e3), area - high, lessThan(u_drawn.zw, u_frame - 0.5));

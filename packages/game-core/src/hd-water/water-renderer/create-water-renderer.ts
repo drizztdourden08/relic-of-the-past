@@ -32,10 +32,10 @@ const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null =>
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8UI, scene.mask.width, scene.mask.height, 0, gl.RG_INTEGER, gl.UNSIGNED_BYTE, scene.mask.data);
       const screen = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
       const surface = { scene, pass: water.surface, picture: drawn, mask, isScreen: true, strength: 1 };
-      if (!landEnd || !scene.goesOn || !isPastShown({ drawnBox: scene.drawnBox, size: scene.mask })) { drawSurface(water, { ...surface, target: screen }); return; }
+      if (!landEnd || !scene.goesOn || !isPastShown({ drawnBox: scene.drawnBox, size: scene.mask, shores: scene.shores })) { drawSurface(water, { ...surface, target: screen }); return; }
       whole = fitLayer(gl, whole, screen.width, screen.height);
       drawSurface(water, { ...surface, target: whole });
-      landEnd.draw({ picture: whole.texture, mask, size: scene.mask, world: [scene.left, scene.top], drawnBox: scene.drawnBox, target: screen });
+      landEnd.draw({ picture: whole.texture, mask, size: scene.mask, world: [scene.left, scene.top], drawnBox: scene.drawnBox, shores: scene.shores, target: screen });
     },
     dispose: () => {
       closeWaterGl(water);
