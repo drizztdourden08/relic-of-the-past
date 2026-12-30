@@ -24,6 +24,7 @@
   "screens.label": "Liczba ekranów",
   "screens.description": "Mała linijka mówi, ile ekranów jest jeszcze przed tobą.",
   "news.screens": "{count, plural, one {Jeszcze # ekran} few {Jeszcze # ekrany} many {Jeszcze # ekranów} other {Jeszcze # ekranu}}",
+  "news.fly": "Leć stąd: {place}",
   "news.not-yet": "Jeszcze nie możesz tam dotrzeć.",
   "news.hidden": "Coś jest tu ukryte.",
   "news.unknown": "Nie znamy drogi do tej kontroli.",

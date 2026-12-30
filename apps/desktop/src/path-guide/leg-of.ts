@@ -32,6 +32,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
     hasWork: false,
     lock: null,
     trick: trickOf(leg) as LogicTrickId | null,
+    landing: leg.exit?.landing ?? null,
     beyond: beyondTrick(graph, legs, has).map((cell) => spotOf(cell, place.span)),
     jumps: leg.jumps,
     end: endOf(leg),

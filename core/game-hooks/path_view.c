@@ -68,6 +68,18 @@ int WasmPathForm(void) {
   return link_is_bunny_mirror ? 1 : 2;
 }
 
+// Where the bird takes him, a word for each world he may stand in: the Light World, then the Dark World
+// (OpenWorld_BirdPlacesFrom). The third says whether a rabbit may call it.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathBird(void) {
+  static uint16 bird[3];
+  if (!g_path_view_on) return 0;
+  bird[0] = OpenWorld_BirdPlacesFrom(false);
+  bird[1] = OpenWorld_BirdPlacesFrom(true);
+  bird[2] = Flight_HearsRabbit();
+  return (int)(uintptr_t)bird;
+}
+
 static uint8 *RowOf(int tile_row, int tile_col, int y, int width) {
   return g_cover + kHead + (tile_row * kTile + y) * width + tile_col * kTile;
 }
