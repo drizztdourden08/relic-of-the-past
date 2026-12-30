@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { FULLEST_ROUND } from './height-scene.constants';
+import { FULLEST_ROUND, GROUNDED_RISE } from './height-scene.constants';
 import type { PartColumn, PartPlace, SceneDraft } from './height-scene.type';
 import { partColumns } from './part-columns';
 import { writePlan } from './write-plan';
@@ -7,7 +7,7 @@ import { writeSurface } from './write-surface';
 
 const rasterGrounded = (draft: SceneDraft, place: PartPlace): void => {
   const { part, x: left } = place;
-  const wide = part.width / 2, tall = part.height / 2, top = part.front + part.rise;
+  const wide = part.width / 2, tall = part.height / 2, top = (part.front + part.rise) * GROUNDED_RISE;
   const up = Math.min(tall * FULLEST_ROUND, ((Math.sqrt(1 + (4 * top) / tall) - 1) * tall) / 2);
   const deep = Math.sqrt(tall * tall - up * up), tilt = Math.atan2(up, deep);
 

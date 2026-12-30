@@ -28,7 +28,7 @@ uniform float u_base;
 uniform float u_lift;
 uniform vec3 u_lamp;
 uniform float u_depth;
-const float FEET_BELOW[3] = float[3](1.0, 0.55, 0.2);
+const float FEET_BELOW[3] = float[3](1.0, 0.7, 0.3);
 const float FEET_ACROSS[3] = float[3](1.0, 0.6, 0.25);
 ${STANDS_AT}
 ${LAND_PAST}

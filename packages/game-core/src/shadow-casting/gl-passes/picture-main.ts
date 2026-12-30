@@ -3,7 +3,7 @@ import { PAST_LAND } from './past-land';
 
 const PICTURE_MAIN = `
 const float CEILING = 0.9;
-const float UNDER_FEET = 0.68;
+const float UNDER_FEET = 0.82;
 vec3 g_light = vec3(1.0);
 const vec2 PALE_TAPS[8] = vec2[8](
   vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0), vec2(2.0), vec2(-2.0, 2.0), vec2(2.0, -2.0), vec2(-2.0)
