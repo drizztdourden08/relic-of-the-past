@@ -1,0 +1,18 @@
+<!-- @layer docs @kind doc -->
+# Code notes: packages/run-proof
+
+Facts about `packages/run-proof` that the code cannot say on its own. The whole flow is in [run-proof.md](../run-proof.md).
+
+## packages/run-proof/src/record/create-part-recorder.ts
+
+- The recorder replaces `ccall` and `FS.writeFile` of the running core. It must be in place before the first call of the setup.
+- A number that is the address of memory the app holds from `malloc` is logged with the bytes behind it. The check lends the same bytes to its own core and frees them after the call.
+- Two tables are written straight into fixed memory of the core before their call. Their address is the same in every core of the same file, so the log keeps address and bytes.
+
+## packages/run-proof/src/check/replay-part.ts
+
+- After every check the replay writes its save file and keeps a hash of it. The next part has to begin with one of these saves.
+
+## packages/run-proof/src/check/slow-spans.ts
+
+- A check in which the game was paused does not count, and neither does the time before the start.
