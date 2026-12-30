@@ -1,13 +1,12 @@
 /* @layer renderer-lib @kind logic */
-import type { AtlasCheckRecord } from '@rotp/game-data/world-atlas';
 import { checkNodes } from '@rotp/navigation';
 import type { AtlasGraph } from '@rotp/navigation';
-import type { CheckSpot } from '@rotp/randomizer';
 import { cellsBeside } from './cells-beside';
+import type { CheckAim } from './check-targets.type';
 
-const checkTargets = (graph: AtlasGraph, record: AtlasCheckRecord, spot: CheckSpot | undefined): number[] => {
-  const beside = spot === undefined ? [] : checkNodes(graph, { place: `room:${spot.room}`, cells: cellsBeside(spot) });
-  return beside.length > 0 ? beside : checkNodes(graph, record);
+const checkTargets = (graph: AtlasGraph, { record, spot, here, has }: CheckAim): number[] => {
+  const beside = spot === undefined ? [] : checkNodes(graph, { place: `room:${spot.room}`, cells: cellsBeside(spot) }, here, has);
+  return beside.length > 0 ? beside : checkNodes(graph, record, here, has);
 };
 
 export { checkTargets };

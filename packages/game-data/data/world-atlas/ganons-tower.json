@@ -780,7 +780,7 @@
     {"kind":"warp","from":971,"walk":2,"to":"room:123","land":1032,"cost":21},
     {"kind":"door","from":3075,"walk":2,"to":"room:156","land":3129,"cost":22},
     {"kind":"hookshot","from":1557,"walk":0,"to":"room:157","land":1302,"cost":12,"needs":["hookshot"]},
-    {"kind":"edge","from":1160,"walk":3,"to":"room:157","land":1290,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1159,"walk":3,"to":"room:157","land":1354,"cost":40,"needs":["deed"]},
     {"kind":"edge","from":1548,"walk":0,"to":"room:157","land":1550,"cost":4,"needs":["guess"]},
     {"kind":"edge","from":1550,"walk":0,"to":"room:157","land":1548,"cost":4,"needs":["guess"]},
     {"kind":"edge","from":1457,"walk":0,"to":"room:157","land":1460,"cost":4,"needs":["guess"]},

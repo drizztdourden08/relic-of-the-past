@@ -5,13 +5,20 @@ import { blankPart } from './blank-part';
 import type { CheckInput } from './check-proof.type';
 import { frameInRun } from './frame-in-run';
 import { partFindings } from './part-findings';
-import type { ProofFinding, ProofResult, ProofState } from './proof-result.type';
+import type { FindingKind, ProofFinding, ProofResult, ProofState } from './proof-result.type';
 import { replayPart } from './replay-part';
+import { slowPercentOf } from './slow-percent-of';
 import { UNKNOWN_KINDS } from './unknown-kinds.constants';
 
 const stateOf = (findings: readonly ProofFinding[]): ProofState => {
-  if (findings.length === 0) return 'confirmed';
-  return findings.every(({ kind }) => UNKNOWN_KINDS.has(kind)) ? 'unchecked' : 'different';
+  const wrong = findings.filter(({ kind }) => kind !== 'slow');
+  if (wrong.length === 0) return findings.length === 0 ? 'confirmed' : 'slow';
+  return wrong.every(({ kind }) => UNKNOWN_KINDS.has(kind)) ? 'unchecked' : 'different';
+};
+
+const isReasonFor = (state: ProofState, kind: FindingKind): boolean => {
+  if (kind === 'slow' || state === 'slow') return state === 'slow';
+  return state !== 'different' || !UNKNOWN_KINDS.has(kind);
 };
 
 const headFindings = ({ log, here }: CheckInput): ProofFinding[] =>
@@ -36,8 +43,8 @@ const checkProof = async (input: CheckInput): Promise<ProofResult> => {
   findings.push(...marks.findings);
   findings.sort((a, b) => a.part - b.part || a.to - b.to);
   const state = stateOf(findings);
-  const first = findings.find(({ kind }) => state !== 'different' || !UNKNOWN_KINDS.has(kind)) ?? null;
-  return { ...totals, marks: marks.count, state, findings, first, frame: first === null ? totals.frames : frameInRun(log.parts, first), tookMs: now() - from };
+  const first = findings.find(({ kind }) => isReasonFor(state, kind)) ?? null;
+  return { ...totals, marks: marks.count, slowPercent: slowPercentOf(findings, totals.frames), state, findings, first, frame: first === null ? totals.frames : frameInRun(log.parts, first), tookMs: now() - from };
 };
 
 export { checkProof };
