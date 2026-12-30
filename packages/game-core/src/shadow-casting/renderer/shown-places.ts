@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { LightFrame, Renderer, ShownPlace } from './renderer.type';
+import type { Renderer } from './renderer-state.type';
+import type { LightFrame, ShownPlace } from './renderer.type';
 
 const shownPlaces = ({ slots }: Renderer, { places }: LightFrame): ShownPlace[] =>
   places.flatMap((place, at) => {

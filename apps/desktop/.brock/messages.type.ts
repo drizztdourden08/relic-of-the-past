@@ -3272,6 +3272,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.pack-replace-sfx': Record<never, never>;
     'data-manager:settings-sections.label.pixel-perfect': Record<never, never>;
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
+    'data-manager:settings-sections.label.light-time': Record<never, never>;
+    'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
+    'data-manager:settings-sections.label.light-hour': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
     'data-manager:settings-sections.label.reset-msu-at-title': Record<never, never>;
     'data-manager:settings-sections.label.resume-msu': Record<never, never>;
@@ -7179,7 +7182,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:color.contrast': Record<never, never>;
     'light-studio:color.exposure': Record<never, never>;
     'light-studio:color.vignette': Record<never, never>;
-    'light-studio:air.rim': Record<never, never>;
     'light-studio:air.clouds': Record<never, never>;
     'light-studio:air.shafts': Record<never, never>;
     'light-studio:air.dust': Record<never, never>;
@@ -12039,6 +12041,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.dimFlashes': Record<never, never>;
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
     'search-words:setting.postProcessingShadows': Record<never, never>;
+    'search-words:setting.lightTime': Record<never, never>;
+    'search-words:setting.lightDayMinutes': Record<never, never>;
+    'search-words:setting.lightHour': Record<never, never>;
     'search-words:setting.coloredRupees': Record<never, never>;
     'search-words:setting.itemSheen': Record<never, never>;
     'search-words:setting.hideSpaceBeyondWalls': Record<never, never>;
@@ -12440,6 +12445,15 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:overworld-edge-effect.description': Record<never, never>;
     'settings-graphics:light-and-shadows.label': Record<never, never>;
     'settings-graphics:light-and-shadows.description': Record<never, never>;
+    'settings-graphics:light-time.label': Record<never, never>;
+    'settings-graphics:light-time.description': Record<never, never>;
+    'settings-graphics:light-time.moves': Record<never, never>;
+    'settings-graphics:light-time.story': Record<never, never>;
+    'settings-graphics:light-time.fixed': Record<never, never>;
+    'settings-graphics:light-day-minutes.label': Record<never, never>;
+    'settings-graphics:light-day-minutes.description': Record<never, never>;
+    'settings-graphics:light-hour.label': Record<never, never>;
+    'settings-graphics:light-hour.description': Record<never, never>;
     'settings-graphics:section.enhancements-items.title': Record<never, never>;
     'settings-graphics:colored-rupees.label': Record<never, never>;
     'settings-graphics:colored-rupees.description': Record<never, never>;

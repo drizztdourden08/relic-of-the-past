@@ -12,6 +12,7 @@ const emptyDraft = (width: number, height: number): SceneDraft => {
     plan: new Float32Array(cells),
     leaves: new Uint8Array(cells),
     planLeaves: new Uint8Array(cells),
+    tint: null,
     glow: new Uint8Array(cells),
     sky: new Uint8Array(cells),
     water: new Uint8Array(cells),

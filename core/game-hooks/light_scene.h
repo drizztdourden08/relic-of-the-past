@@ -19,6 +19,8 @@ enum {
   kLightScene_HideOvals = 2,
   // Names the room Link is in, too. Without it a room is reported as no place at all.
   kLightScene_Rooms = 4,
+  // Keeps a dark room as it is painted, before the game darkens it (light_scene_plain.h).
+  kLightScene_Plain = 8,
 };
 
 enum {
@@ -53,6 +55,8 @@ void GameHook_LightSceneEnd(struct Ppu *ppu);
 // Before a line's sprites are evaluated, and after its main screen is composed.
 void GameHook_LightSceneSprites(void);
 void GameHook_LightSceneLine(const struct Ppu *ppu, int y);
+// Where the line's colors go before any color math, four bytes a pixel, or NULL when nobody keeps them.
+uint8 *GameHook_LightScenePlainRow(const struct Ppu *ppu, int y);
 
 // Notes the place, the story and the brightness of the frame about to be drawn (light_scene.c).
 void LightScene_KeepPlace(const struct Ppu *ppu);

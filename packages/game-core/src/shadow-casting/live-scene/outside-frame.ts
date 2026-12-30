@@ -1,0 +1,17 @@
+/* @layer bridge-wasm @kind logic */
+import type { ShadowMood } from '../../shadow-casting-types';
+import type { LightFrame } from '../renderer';
+import { framePlaces } from './frame-places';
+import { frameState } from './frame-state';
+import type { LiveFrame, OutsideParts } from './live-scene.type';
+
+const outsideFrame = (frame: LiveFrame, mood: ShadowMood, { state, places, mixed }: OutsideParts): LightFrame => {
+  const { project, core, view, time } = frame;
+  return {
+    picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
+    mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
+    places: framePlaces(places, frame), ...mixed, ...frameState(core, state.hour),
+  };
+};
+
+export { outsideFrame };
