@@ -18,7 +18,7 @@ const HEAP = { many: 230, from: 18, wide: 34, crowded: 0.5, slant: 0.55, up: 5, 
 const PETAL_RING = { many: 130, from: 16, wide: 46, slant: 0.66, up: 4 } as const;
 const WET_SHARE = 0.18;
 const DRIFT = { rows: [{ away: -1, share: 0.16 }, { away: -2, share: 0.11 }, { away: -4, share: 0.04 }, { away: 2, share: 0.06 }], cellX: 4, cellY: 5, turn: 91, gain: 1.7, less: 0.35, reach: 260 } as const;
-const STRAY = { perPx: 1 / 90, open: 0.05, beside: 0.34, corner: 0.6 } as const;
+const STRAY = { perPx: 1 / 90, shares: [0.05, 0.34, 0.6] } as const;
 const BESIDE: readonly (readonly [across: number, down: number])[] = [[4, 0], [-4, 0], [0, -4], [7, 0], [0, -7], [0, 5]];
 const MOST_LEAVES = 14000;
 

@@ -18,6 +18,7 @@ const BYTE = 255;
 const HEX = 16;
 const BODY_PARTS = 4;
 const FEET = 64;
+const RADIANS = Math.PI / 180;
 const HIDDEN_SUN = { hour: 10.5, night: 0.2, lowest: 12 } as const;
 
-export { BODY_PARTS, BYTE, CELL_STEPS, DRAWN_ROWS, FEET, HEX, HIDDEN_SUN, TONES };
+export { BODY_PARTS, BYTE, CELL_STEPS, DRAWN_ROWS, FEET, HEX, HIDDEN_SUN, RADIANS, TONES };

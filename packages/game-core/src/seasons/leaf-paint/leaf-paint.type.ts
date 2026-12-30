@@ -35,4 +35,16 @@ interface LandTextures {
   over: WebGLTexture;
 }
 
-export type { LandTextures, LeafFrame, LeafPass, LeafPatch };
+type LeafUniform =
+  | 'u_view' | 'u_frame' | 'u_home' | 'u_sun' | 'u_isShade' | 'u_lying' | 'u_seconds' | 'u_bright' | 'u_tones' | 'u_feet' | 'u_mask' | 'u_foot' | 'u_over'
+  | 'u_windWay' | 'u_windMiddle' | 'u_windPhase' | 'u_windSize';
+
+interface LeafProgram {
+  gl: WebGL2RenderingContext;
+  program: WebGLProgram;
+  vertices: WebGLVertexArrayObject;
+  buffers: readonly [places: WebGLBuffer, looks: WebGLBuffer];
+  at: (name: LeafUniform) => WebGLUniformLocation | null;
+}
+
+export type { LandTextures, LeafFrame, LeafPass, LeafPatch, LeafProgram, LeafUniform };

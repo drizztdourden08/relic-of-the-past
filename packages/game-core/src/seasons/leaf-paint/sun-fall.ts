@@ -1,10 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { skyPlace } from '../../shadow-casting/day-cycle/sky-place';
 import { SUNRISE, SUNSET } from '../../shadow-casting/day-cycle/day-cycle.constants';
-import { HIDDEN_SUN } from './leaf-paint.constants';
+import { HIDDEN_SUN, RADIANS } from './leaf-paint.constants';
 import type { LeafFrame } from './leaf-paint.type';
-
-const RADIANS = Math.PI / 180;
 
 const sunFall = (hour: number | null): LeafFrame['sun'] => {
   const now = hour ?? HIDDEN_SUN.hour, { direction, elevation, share } = skyPlace(now), isDay = now >= SUNRISE && now < SUNSET;

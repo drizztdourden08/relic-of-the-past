@@ -5,8 +5,9 @@ import type { LeafLand } from '../leaf-land';
 import { createAir } from '../season-air';
 import { addBody } from './add-body';
 import { fallFromTrees } from './fall-from-trees';
-import { BLOWING, KICK, LEFT_OUT, LOW_AIR, LOW_PX, MOST_BODIES, PLACE_PARTS, SEEN_MARGIN, SPEED_PARTS, STILL_SPEED, STREAM, WAKE_AT } from './leaf-bodies.constants';
+import { BLOWING, LEFT_OUT, LOW_AIR, LOW_PX, MOST_BODIES, PLACE_PARTS, SEEN_MARGIN, SPEED_PARTS, STILL_SPEED, STILL_WIND, STREAM, WAKE_AT } from './leaf-bodies.constants';
 import type { BodyStore, LeafBodies, LeafBody, LeafStep, Push } from './leaf-bodies.type';
+import { knockBody } from './knock-body';
 import { loadBody } from './load-body';
 import { moveBody } from './move-body';
 import { pushBody } from './push-body';
@@ -24,17 +25,13 @@ const createLeafBodies = (first: LeafLand, home: readonly [x: number, y: number]
   for (let at = 0; at < spots.length; at += SPOT_PARTS) addBody(store, { x: spots[at] ?? 0, y: spots[at + 1] ?? 0, z: 0, tone: spots[at + 2] ?? 0, drawing: spots[at + 3] ?? 0 }, dice);
 
   const feel = (slot: number): void => {
-    const { peak, strength } = windNow.now(), x = body.x + home[0], y = body.y + home[1], stirred = air.at(x, y, body.z, slot, body.phase / (Math.PI * 2));
-    const wind = peak > BLOWING || store.resting[slot] === 0 ? windNow.at(x, y) : null, low = body.z < LOW_PX ? LOW_AIR : 1;
-    push.x = stirred.x + (wind?.x ?? 0) * low;
-    push.y = stirred.y + (wind?.y ?? 0) * low;
-    push.up = stirred.up + (wind && strength > STREAM.from ? wind.wave * (strength - STREAM.from) * STREAM.lift : 0);
+    const { peak, strength } = windNow.now(), { z, phase } = body, x = body.x + home[0], y = body.y + home[1];
+    const stirred = air.at({ x, y, z }, slot, phase / (Math.PI * 2)), wind = peak > BLOWING || store.resting[slot] === 0 ? windNow.at(x, y) : STILL_WIND, low = z < LOW_PX ? LOW_AIR : 1;
+    push.x = stirred.x + wind.x * low;
+    push.y = stirred.y + wind.y * low;
+    push.up = stirred.up + wind.wave * Math.max(0, strength - STREAM.from) * STREAM.lift;
     push.isHit = stirred.kick > 0;
-    if (!push.isHit) return;
-    const force = (): number => stirred.kick * (KICK.least + dice.next() * KICK.more) / body.mass;
-    body.across = body.across * KICK.kept + stirred.kickX * force();
-    body.down = body.down * KICK.kept + stirred.kickY * force();
-    body.up = Math.max(body.up, (KICK.up + dice.next() * KICK.upMore) * stirred.kick);
+    if (push.isHit) knockBody(body, stirred, dice);
   };
 
   const staysDown = (): boolean =>

@@ -22,6 +22,7 @@ const WALL_STEP = 0.35;
 const FACE_SLIDE = { base: 0.05, across: 0.0012, down: 0.0008 } as const;
 const KICK = { kept: 0.4, least: 0.7, more: 0.7, up: 0.45, upMore: 0.75 } as const;
 const TUMBLE = { flying: 0.3, lying: 0.16, from: 0.06 } as const;
+const STILL_WIND = { x: 0, y: 0, wave: 0 } as const;
 const STREAM = { from: 5, lift: 0.012 } as const;
 const BLOWING = 0.2;
 const SEEN_MARGIN = 48;
@@ -34,5 +35,5 @@ const LEFT_OUT = 0.61803;
 
 export {
   BLOWING, BOUNCE, DRAG, EDGE_VIEW, FACE_SLIDE, FALL_DRAG, FALLING, FLUTTER, FRICTION, GRAVITY, GRIP, HOP, KICK, LEFT_OUT, LOOK, LOW_AIR, LOW_PX, MAKE, MASS, MOST_BODIES, PLACE_PARTS,
-  SEEN_MARGIN, SPEED_PARTS, STILL_SPEED, STREAM, TUMBLE, WAKE_AT, WALL_STEP, WATER_FRICTION,
+  SEEN_MARGIN, SPEED_PARTS, STILL_SPEED, STILL_WIND, STREAM, TUMBLE, WAKE_AT, WALL_STEP, WATER_FRICTION,
 };

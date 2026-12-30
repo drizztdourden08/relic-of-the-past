@@ -51,7 +51,7 @@ interface LeafBodies {
   step: (step: LeafStep) => void;
 }
 
-interface NewLeaf {
+interface LaidLeaf {
   x: number;
   y: number;
   z: number;
@@ -59,4 +59,4 @@ interface NewLeaf {
   drawing: number;
 }
 
-export type { BodyStore, LeafBodies, LeafBody, LeafDice, LeafStep, NewLeaf, Push, SeenBox };
+export type { BodyStore, LeafBodies, LeafBody, LeafDice, LaidLeaf, LeafStep, Push };
