@@ -51,8 +51,7 @@ uint8 GameHook_OpenDoorType(uint8 door_type) {
 // altogether, and the seed counts on a lever that was pulled once. So a seed keeps it: the event of the lever
 // is in the file, and as long as it is, the dam opens again right after it was shut.
 static bool SeedKeepsDamOpen(void) {
-  bool seed = (enhanced_features4 & kSeedTables_Gate) != 0 || GrantSeamOpen();
-  return seed && GameHook_HasEvent(kEvent_FloodgatePulled);
+  return SeedRuns() && GameHook_HasEvent(kEvent_FloodgatePulled);
 }
 
 void GameHook_KeepDamOpen(void) {
