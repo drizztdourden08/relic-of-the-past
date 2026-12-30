@@ -78,6 +78,14 @@ interface LiveWish {
   sways: readonly Sway[];
 }
 
+interface PixelPart {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export type {
+  PixelPart,
   FrameClock, FrameFlash, FrameLight, FrameWeather, LiveWish, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
 };

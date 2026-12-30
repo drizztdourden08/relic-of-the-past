@@ -74,6 +74,7 @@ interface SceneLamp {
   isWindow?: boolean;
   isDoor?: boolean;
   isFire?: boolean;
+  top?: number;
   hours?: WindowHours;
 }
 
@@ -169,6 +170,12 @@ interface GroundBase {
 
 type ObjectTint = readonly [red: number, green: number, blue: number];
 
+interface BuiltFrom {
+  objects: readonly FoundObject[];
+  base: GroundBase;
+  lamps: readonly SceneLamp[];
+}
+
 interface PartPlace {
   tint: ObjectTint;
   part: ShadowPart;
@@ -208,6 +215,7 @@ interface SurfacePoint {
 type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
 
 export type {
+  BuiltFrom,
   AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
 };
