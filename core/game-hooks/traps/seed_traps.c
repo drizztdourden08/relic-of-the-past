@@ -24,6 +24,7 @@ enum { kNoTrap = -1,
 
 static bool g_set;
 static int g_armed = kNoTrap;
+static bool g_from_room;  // the armed trap comes by delivery
 static int g_calm;
 
 #define traps_waiting ((uint8 *)(g_ram + SRM_TRAPS_WAITING))
@@ -38,12 +39,19 @@ bool SeedTraps_Active(void) {
 // Ends what runs now. What waits stays with its file.
 static void Rest(void) {
   g_armed = kNoTrap;
+  g_from_room = false;
   g_calm = 0;
   TrapEffects_Stop();
 }
 
+static void TakeBackUncounted(void) {
+  int kind = TrapOnline_TakeBack();
+  if (kind != kNoTrap && traps_waiting[kind] > 0) traps_waiting[kind]--;
+}
+
 void SeedTraps_StateLoaded(void) {
   Rest();
+  TakeBackUncounted();
   TrapLook_StateLoaded(trap_held);
 }
 
@@ -74,12 +82,20 @@ uint8 SeedTraps_Resolve(uint8 item) {
   return kTrapReceipt;
 }
 
+void SeedTraps_Delivered(void) {
+  g_from_room = g_armed != kNoTrap;
+}
+
 bool SeedTraps_ReceiptPaysNothing(uint8 item) {
   return trap_held != 0 && item == kTrapReceipt;
 }
 
 void SeedTraps_TilesDecoded(uint8 item) {
   if (g_armed == kNoTrap || item != kTrapReceipt) return;
+  if (g_from_room) {
+    TakeBackUncounted();
+    TrapOnline_Note(g_armed);
+  }
   if (traps_waiting[g_armed] < kMostWaiting) traps_waiting[g_armed]++;
   trap_held = (uint8)(g_armed + 1);
   TrapLook_Bind((uint8)(kTrapFirstId + g_armed));
@@ -119,6 +135,7 @@ void SeedTraps_FrameEnd(void) {
   TrapLook_FrameEnd();
   // A receipt that never appeared drops its trap: the item stays where it was.
   g_armed = kNoTrap;
+  g_from_room = false;
   if (trap_held != 0 && !ItemIsHeldUp()) trap_held = 0;
   if (!SeedTraps_Active() || !InFile()) {
     Rest();

@@ -34,6 +34,8 @@ bool SeedTraps_Active(void);
 
 // The receipt a trap goes through, and the trap it then waits as. Composes into GameHook_ResolveGrantItem.
 uint8 SeedTraps_Resolve(uint8 item);
+// The receipt about to come up is one the host delivers.
+void SeedTraps_Delivered(void);
 // True while |item| is the receipt of a trap: its goods are then zero.
 bool SeedTraps_ReceiptPaysNothing(uint8 item);
 // The hold-up receipt of |item| just decoded its tiles.
@@ -41,6 +43,12 @@ void SeedTraps_TilesDecoded(uint8 item);
 void SeedTraps_FrameEnd(void);
 // A save state just replaced the game: what ran before it ends, what it had waiting waits again.
 void SeedTraps_StateLoaded(void);
+
+// ─── trap_online.c ───
+// Trap |kind| of a room just came, before the host counted it.
+void TrapOnline_Note(int kind);
+// The kind of the trap this file has and the room will send again, or -1. Forgets it.
+int TrapOnline_TakeBack(void);
 
 // ─── trap_effects.c ───
 void TrapEffects_Set(int bees, int seconds, int take);
