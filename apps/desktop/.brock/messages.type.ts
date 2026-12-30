@@ -71,6 +71,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'display:ratio.calculatedCapped': { w: string | number; h: string | number };
     'display:ratio.width': Record<never, never>;
     'display:ratio.height': Record<never, never>;
+    'display:ratio.error.whole': Record<never, never>;
+    'display:ratio.error.tall': { max: number };
+    'display:ratio.error.wide': { max: number };
     'brock-main:tray.show': { name: string | number };
     'brock-main:tray.quit': Record<never, never>;
     'brock-main:edit.menu': Record<never, never>;
@@ -82,6 +85,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:edit.selectAll': Record<never, never>;
     'brock-main:dialog.ok': Record<never, never>;
     'brock-main:dialog.cancel': Record<never, never>;
+    'brock-main:dialog.filter.all': Record<never, never>;
+    'brock-main:dialog.filter.files': Record<never, never>;
     'brock-main:boot.modules': Record<never, never>;
     'brock-main:boot.window': Record<never, never>;
     'brock-main:boot.interface': Record<never, never>;
@@ -104,6 +109,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:folder.allow': Record<never, never>;
     'brock-main:folder.deny': Record<never, never>;
     'brock-main:storage.export.pickFolder': Record<never, never>;
+    'brock-main:storage.filter.zip': Record<never, never>;
     'i18n:tab.label': Record<never, never>;
     'i18n:section.app.title': Record<never, never>;
     'i18n:section.profile.title': Record<never, never>;
@@ -2527,6 +2533,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-shell:profiles.never': Record<never, never>;
     'brock-shell:profiles.title.empty': Record<never, never>;
     'brock-shell:profiles.title.some': Record<never, never>;
+    'brock-shell:settings.saveFailed': { error: string | number };
+    'brock-shell:settings.saveFailedUnknown': Record<never, never>;
     'brock-shell:subtitle.activeProfile': Record<never, never>;
     'brock-shell:subtitle.notSaved': Record<never, never>;
     'brock-shell:subtitle.retry': Record<never, never>;
