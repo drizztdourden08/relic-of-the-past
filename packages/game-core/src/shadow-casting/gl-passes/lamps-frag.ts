@@ -13,6 +13,7 @@ uniform vec2 u_size;
 uniform int u_count;
 uniform vec4 u_lamps[MAX_LAMPS];
 uniform vec4 u_colors[MAX_LAMPS];
+uniform vec4 u_tops[MAX_LAMPS];
 
 ${STANDS_AT}
 ${LAMP_SHARE}
@@ -23,7 +24,8 @@ void main() {
   from.xy += normal.xy * 1.6;
   vec3 sum = vec3(0.0);
   for (int i = 0; i < u_count; i += 1) {
-    sum += u_colors[i].rgb * u_colors[i].a * lampShare(from, normal, u_lamps[i].xyz, u_lamps[i].w);
+    if (v_at.y < u_tops[i].x) continue;
+    sum += smoothstep(0.0, u_tops[i].y, v_at.y - u_tops[i].x) * u_colors[i].rgb * u_colors[i].a * lampShare(from, normal, u_lamps[i].xyz, u_lamps[i].w);
   }
   o_lamps = vec4(sum * 0.5, 1.0);
 }
