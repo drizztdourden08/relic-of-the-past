@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 const LOOK_EVERY_PICTURES = 3;
 const STEP_BUDGET_MS = 2;
-const KEPT_GROUNDS = 3;
+const KEPT_GROUNDS = 1;
 const MOST_PATCHED_CELLS = 256;
 const ENTRY_BYTES = 2;
 

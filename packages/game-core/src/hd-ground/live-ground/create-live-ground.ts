@@ -1,81 +1,53 @@
 /* @layer bridge-wasm @kind logic */
-import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import { nextLands } from '../../next-land';
+import type { NextLand } from '../../next-land';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
-import { areaHome } from '../../shadow-casting/live-scene/area-home';
-import { FIRST_SCROLL_STEP, NO_AREA, PAUSE_MODULE, TILES_READY_STEP } from '../../shadow-casting/live-scene/live-scene.constants';
-import type { GroundPlace } from '../ground-bake';
-import { kindsInSteps, patchKinds } from '../ground-kinds';
-import { changedCells } from './changed-cells';
-import { ENTRY_BYTES, KEPT_GROUNDS, LOOK_EVERY_PICTURES, STEP_BUDGET_MS } from './live-ground.constants';
-import type { ComingGround, GroundAhead, GroundLook, KnownGround, LiveGround } from './live-ground.type';
-import { markOf } from './mark-of';
+import { isLoading } from '../../shadow-casting/live-scene/is-loading';
+import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
+import { createGroundStore } from './create-ground-store';
+import { ENTRY_BYTES, LOOK_EVERY_PICTURES } from './live-ground.constants';
+import type { GroundLook, LiveGround } from './live-ground.type';
 import { shownTiles } from './shown-tiles';
-
-const isLoading = ({ mainModule, submodule }: CoreLightFrame): boolean =>
-  mainModule !== PAUSE_MODULE && submodule >= FIRST_SCROLL_STEP && submodule < TILES_READY_STEP;
 
 const canShow = ({ core, colors }: GroundLook): boolean =>
   !core.room && core.isFresh && core.area !== NO_AREA && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const createLiveGround = (): LiveGround => {
-  const now: { known: KnownGround[]; coming: ComingGround | null; sinceLook: number } = { known: [], coming: null, sinceLook: 0 };
-  const knownOf = (area: number): KnownGround | undefined => now.known.find(({ place }) => place.key === area);
-
-  const build = (area: number, tiles: AreaTiles | null): void => {
-    if (tiles) now.coming = { area, mark: markOf(tiles), next: kindsInSteps(tiles) };
-  };
-
-  const compare = (here: KnownGround, tiles: AreaTiles): void => {
-    const mark = markOf(tiles), { key, ground, version } = here.place;
-    const changed = mark.inks === here.mark.inks ? changedCells(here.mark.words, mark.words, tiles.cols) : 'all';
-    if (changed === 'none') return;
-    if (changed === 'all') {
-      build(key, tiles);
-      return;
-    }
-    here.mark = mark;
-    here.place = { ...here.place, version: version + 1, changed: patchKinds(ground, tiles, changed) };
-  };
-
-  const goOn = ({ area, mark, next }: ComingGround): void => {
-    const end = performance.now() + STEP_BUDGET_MS;
-    let ground = next();
-    while (!ground && performance.now() < end) ground = next();
-    if (!ground) return;
-    const place = { key: area, home: areaHome(area), ground, version: 0, changed: null };
-    now.known = [...now.known.filter((known) => known.place.key !== area), { place, mark }].slice(-KEPT_GROUNDS);
-    now.coming = null;
-  };
+  const store = createGroundStore(), now: { ahead: readonly NextLand[]; sinceLook: number; sinceAhead: number } = { ahead: [], sinceLook: 0, sinceAhead: 0 };
 
   const look = (core: CoreLightFrame): void => {
-    const here = knownOf(core.area);
+    const here = store.find(core.area);
     now.sinceLook += 1;
     if (isLoading(core) || (here && now.sinceLook < LOOK_EVERY_PICTURES)) return;
     now.sinceLook = 0;
     const tiles = shownTiles(core.tiles());
-    if (here && tiles) compare(here, tiles);
-    else build(core.area, tiles);
+    if (here && tiles) store.compare(here, tiles);
+    else if (tiles) store.build(core.area, tiles);
   };
 
-  const placesAhead = (ahead: GroundAhead | null): GroundPlace[] => {
-    const next = ahead ? knownOf(ahead.area) : undefined;
-    if (ahead && !next && !now.coming) build(ahead.area, shownTiles(ahead.tiles()));
-    return next ? [next.place] : [];
+  const lookAhead = (core: CoreLightFrame): void => {
+    if (core.submodule !== 0 || store.isBuilding() || !store.find(core.area)) return;
+    now.sinceAhead = (now.sinceAhead + 1) % LOOK_AHEAD_FRAMES;
+    if (now.sinceAhead !== 0) return;
+    now.ahead = nextLands(core).slice(0, LANDS_AHEAD);
+    const land = now.ahead.find(({ area }) => !store.find(area)), tiles = shownTiles(land?.tiles() ?? null);
+    if (land && tiles) store.build(land.area, tiles);
   };
 
   return {
-    rest: () => {
-      now.known = [];
-      now.coming = null;
-    },
+    rest: store.clear,
     follow: (wanted) => {
       if (!canShow(wanted)) return null;
-      const { core, colors, ahead, left, top } = wanted;
-      if (now.coming && now.coming.area !== core.area && now.coming.area !== ahead?.area) now.coming = null;
-      if (now.coming) goOn(now.coming);
+      const { core, colors, left, top } = wanted, ahead = now.ahead.map(({ area }) => area);
+      store.keep([core.area, ...ahead]);
+      if (store.isBuilding()) store.goOn();
       else look(core);
-      const shown = now.known.map(({ place }) => place).filter(({ key }) => key === core.area || core.submodule !== 0);
-      return { shown, ahead: knownOf(core.area) ? placesAhead(ahead) : [], mask: core.mask, colors, left, top };
+      lookAhead(core);
+      const places = store.places();
+      return {
+        shown: places.filter(({ key }) => key === core.area || core.submodule !== 0),
+        ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top,
+      };
     },
   };
 };
