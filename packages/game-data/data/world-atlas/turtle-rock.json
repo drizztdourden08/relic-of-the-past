@@ -1472,10 +1472,9 @@
    ],
    "moves": [[462,399,1],[399,462,1],[399,464,1],[335,462,1],[335,464,1],[464,399,1],[271,462,1],[271,464,1]],
    "things": [["hands",0,56,22,2,4]],
-   "asks": [["door:180:0:24:big-key",[271,335,399]]],
    "ways": [
     {"kind":"stairs","from":3679,"walk":1,"to":"room:196","land":543,"cost":37},
-    {"kind":"door","from":271,"walk":0,"to":"room:164","land":3663,"cost":12,"needs":["guess"]},
+    {"kind":"door","from":271,"walk":0,"to":"room:164","land":3663,"cost":12,"needs":["door:180:0:24:big-key"]},
     {"kind":"edge","from":656,"walk":0,"to":"room:180","land":3472,"cost":60,"needs":["cane","deed"]},
     {"kind":"edge","from":3472,"walk":0,"to":"room:180","land":656,"cost":60,"needs":["cane","deed"]},
     {"kind":"trick","from":3533,"walk":0,"to":"room:180","land":589,"cost":20,"needs":["trick:hover","boots"]}
