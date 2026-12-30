@@ -178,3 +178,9 @@ A store install link the browser opened lands on the Hookshop tab whatever page 
 ## apps/desktop/src/views/GameSession/behavior/useNavigationOverlayFollowsWidget.ts
 
 The navigation overlay on the game belongs to the navigation widget: removing the widget from the layout clears the flood and everything drawn from it. A page opening over the game (Home) only hides the widget, the layout still holds it, and the overlay is kept for the way back.
+
+## apps/desktop/src/views/GameSession/behavior/start-check
+
+Every way to start the game (Play, Reset, the start option, a launch flag) runs through `useLoadProfileForGame`, so a start that cannot happen says so there, in one place. A profile that is online and not a race in an Archipelago room needs Experimental Features: `settingsToPlay` asks before anything is loaded, turns on Developer Mode with it (the second setting does nothing without the first) and the start goes on. Every other refusal is told by `tellNotStarted`, which stays on screen until it is closed.
+
+The setting goes through the settings store when the store holds this profile, because the store would write its own copy over a direct change of the file a moment later. Otherwise the file is changed.

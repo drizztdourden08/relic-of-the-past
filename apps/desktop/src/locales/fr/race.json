@@ -10,6 +10,7 @@
   "play.normal.description": "Jouez à votre rythme.",
   "play.online.description": "Une partie de randomizer sur un serveur Archipelago.",
   "play.archipelia.description": "Une partie de randomizer entre amis dans un salon Archipelia.",
+  "play.needs-experimental": "Nécessite les fonctions expérimentales. L'application peut les activer quand vous appuyez sur Jouer.",
   "play.race.description": "Contre la montre, avec des règles que personne ne peut changer après le départ.",
   "items.label": "Objets",
   "items.randomizer": "Randomizer",

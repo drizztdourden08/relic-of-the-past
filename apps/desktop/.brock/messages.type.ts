@@ -8284,6 +8284,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race:play.normal.description': Record<never, never>;
     'race:play.online.description': Record<never, never>;
     'race:play.archipelia.description': Record<never, never>;
+    'race:play.needs-experimental': Record<never, never>;
     'race:play.race.description': Record<never, never>;
     'race:items.label': Record<never, never>;
     'race:items.randomizer': Record<never, never>;
@@ -14164,6 +14165,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:switchProfile.title': Record<never, never>;
     'views-game-session:switchProfile.message': { running: string | number; next: string | number };
     'views-game-session:switchProfile.confirm': Record<never, never>;
+    'views-game-session:needsExperimental.title': Record<never, never>;
+    'views-game-session:needsExperimental.message': { name: string | number };
+    'views-game-session:needsExperimental.confirm': Record<never, never>;
+    'views-game-session:notStarted.message': { reason: string | number };
+    'views-game-session:notStarted.lobbyWaits': Record<never, never>;
+    'views-game-session:notStarted.noGameFiles': Record<never, never>;
     'views-game-session:deleteRom.title': Record<never, never>;
     'views-game-session:deleteRom.message': { romFile: string | number };
     'views-game-session:deleteRom.confirm': Record<never, never>;

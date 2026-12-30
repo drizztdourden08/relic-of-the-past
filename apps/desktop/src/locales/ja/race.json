@@ -10,6 +10,7 @@
   "play.normal.description": "自分のペースで遊びます。",
   "play.online.description": "Archipelagoサーバーで遊ぶランダマイザーです。",
   "play.archipelia.description": "Archipeliaのロビーで友達と遊ぶランダマイザーです。",
+  "play.needs-experimental": "試験的機能が必要です。プレイを押したときに、アプリがオンにできます。",
   "play.race.description": "タイムを競います。ルールはスタート後に誰も変更できません。",
   "items.label": "アイテム",
   "items.randomizer": "ランダマイザー",

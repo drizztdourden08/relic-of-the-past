@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useShowFlagsStore, useT } from '@drizztdourden08/brock-react';
-import { Field, SegmentedControl, Stack, TextInput } from '@drizztdourden08/tessera/primitives';
+import { Callout, Field, SegmentedControl, Stack, TextInput } from '@drizztdourden08/tessera/primitives';
 import { wizardFactsOf } from '@app/randomizer/wizard/wizard-facts-of';
 import { play } from '../../behavior/play';
 import { playOptions } from './PlayStep.constants';
@@ -16,6 +16,7 @@ const PlayStep = ({ values, update }: PlayStepProps) => {
   const { enabled, seed } = wizardFactsOf(values);
   const kind = play.kindOf(values);
   const isRace = kind === 'race';
+  const needsExperimental = !experimental && (kind === 'archipelia' || kind === 'online');
   const isGuest = play.roleOf(values) === 'guest';
 
   const handleKind = (next: PlayKind): void => {
@@ -29,6 +30,7 @@ const PlayStep = ({ values, update }: PlayStepProps) => {
   return (
     <Stack gap="md">
       <SegmentedControl label={t('race:wizard.step.play')} description={t(`race:play.${kind}.description`)} value={kind} options={playOptions(t, experimental)} onChange={handleKind} />
+      {needsExperimental && <Callout tone="info">{t('race:play.needs-experimental')}</Callout>}
       {isRace && <RaceCompany values={values} update={update} />}
       {play.choosesItems(values) && <PlayedItems values={values} update={update} />}
       {enabled && !isRace && (

@@ -1,29 +1,26 @@
 /* @layer renderer-appshell @kind hook */
 import { useCallback } from 'react';
+import { useSettingsStore } from '@drizztdourden08/brock-react';
 import { log } from '@app/log-bus';
-import { textOf } from '@app/shell/text-bridge';
 import { resetGame, setAutoSaveConfig } from '@app/game';
 import { serializeToIni } from '@rotp/game-core';
-import { waitsForRoom } from '@app/game/hosted-room';
-import { mayPlayOnline } from '@app/game/race/may-play-online';
-import { raceSettingsForStart, raceTamper, withRacePacks } from '@app/game/race';
+import type { AppSettings } from '@app/settings.type';
+import { raceTamper, withRacePacks } from '@app/game/race';
 import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
 import { loadSpritePacks } from '@app/game/sprite-packs';
-import { gateRandomizerBoot } from '@drizztdourden08/brock-randomizer/renderer';
-import { resetSession, setOnlineAllowed } from '@app/game/randomizer-client';
-import { DEFAULT_SLOT_NAME } from '@rotp/randomizer';
-import { onlineSlotName } from '@app/randomizer/rotp-randomizer/online-slot-name-slot';
-import { OPEN_GATE } from './open-gate.constants';
+import { resetSession } from '@app/game/randomizer-client';
 import type { LoadProfileForGameDeps } from './useProfileManagement.type';
 import { ensureProfileAssets } from './ensure-profile-assets';
 import { loadInputProfile } from './load-input-profile';
 import { loadPlayerSprite } from './load-player-sprite';
 import { loadProfileText } from './load-profile-text';
 import { loadJapaneseGraphics } from './load-japanese-graphics';
+import { NO_GAME_FILES, passesStartGate, settingsToPlay, tellNotStarted } from './start-check';
 
-const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile }: LoadProfileForGameDeps) =>
-  useCallback(async (staleProfile: Profile) => {
+const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile }: LoadProfileForGameDeps) => {
+  const store = useSettingsStore<AppSettings>();
+  return useCallback(async (staleProfile: Profile) => {
     onGameClear();
     await resetGame();
 
@@ -32,11 +29,10 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     if (changed) raceTamper.note(profile.id);
 
     setActiveProfile(staleProfile);
+    const settings = await settingsToPlay(profile, store);
+    if (settings === null) return;
     setLoadingProfile(profile.name);
     log.app(`Loading profile: ${profile.name} (${profile.romFile})`);
-
-    const savedSettings = await profileStore.readConfig(profile.id);
-    const settings = await raceSettingsForStart(profile, savedSettings);
 
     await loadInputProfile(profile.id, settings);
     await loadMsuPack(profile, settings);
@@ -55,6 +51,7 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
 
     const cached = await ensureProfileAssets(profile.romFile);
     if (!cached) {
+      tellNotStarted(NO_GAME_FILES);
       setLoadingProfile(null);
       return;
     }
@@ -63,15 +60,9 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
 
     resetSession();
 
-    if (profile.randomizer) {
-      setOnlineAllowed(mayPlayOnline(settings, profile.race));
-      onlineSlotName.current = profile.randomizer.slotName ?? DEFAULT_SLOT_NAME;
-      const gate = waitsForRoom(profile) ? OPEN_GATE : await gateRandomizerBoot(profile.id, profile.randomizer);
-      if (!gate.ok) {
-        log.error(textOf(gate.detail));
-        setLoadingProfile(null);
-        return;
-      }
+    if (!(await passesStartGate(profile, settings))) {
+      setLoadingProfile(null);
+      return;
     }
 
     onProfileLoaded({
@@ -82,6 +73,7 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     await profileStore.setLastProfile(profile.id);
     await profileStore.updateLastPlayed(profile.id);
     setLoadingProfile(null);
-  }, [onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile]);
+  }, [onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile, store]);
+};
 
 export { useLoadProfileForGame };
