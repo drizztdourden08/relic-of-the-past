@@ -2,13 +2,9 @@
 import { useEffect } from 'react';
 import { useTouchControlsStore } from '@app/stores/touch-controls-store';
 
-const useCoverTouchControls = (isCovering: boolean): void => {
-  const setCovered = useTouchControlsStore((s) => s.setCovered);
-  useEffect(() => {
-    if (!isCovering) return undefined;
-    setCovered(true);
-    return () => setCovered(false);
-  }, [isCovering, setCovered]);
+const useCoverTouchControls = (isCovering = true): void => {
+  const addCover = useTouchControlsStore((s) => s.addCover);
+  useEffect(() => (isCovering ? addCover() : undefined), [addCover, isCovering]);
 };
 
 export { useCoverTouchControls };
