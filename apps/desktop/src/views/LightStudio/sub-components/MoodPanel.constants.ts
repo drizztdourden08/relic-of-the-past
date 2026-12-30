@@ -5,6 +5,7 @@ import type { ShadowMood } from '@rotp/game-core';
 
 const COLOR_SLIDERS: readonly { key: Exclude<keyof ShadowMood['colors'], 'shade'>; max: number }[] = [
   { key: 'shadeStrength', max: 1.5 }, { key: 'saturation', max: 2 }, { key: 'contrast', max: 2 }, { key: 'exposure', max: 2 }, { key: 'vignette', max: 1 },
+  { key: 'drain', max: 1 },
 ];
 const AIR_SLIDERS: readonly { key: keyof ShadowMood['air']; max: number }[] = [
   { key: 'clouds', max: 1 }, { key: 'shafts', max: 1 }, { key: 'dust', max: 2 },
