@@ -13,13 +13,13 @@ import type { Renderer } from './renderer-state.type';
 import type { LightFrame, RoomLook, ShownPlace } from './renderer.type';
 import { uploadPlain } from './upload-plain';
 
-const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain }: RoomLook): void => {
+const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain, waterOver }: RoomLook): void => {
   const { gl, layers, passes, picture, mask } = renderer;
   const { view, time, strength } = frame;
   const { width, height } = view;
   const part = shown.at(-1);
   if (!part) return;
-  if (plain) uploadPlain(renderer, plain);
+  if (plain) uploadPlain(renderer, plain, waterOver?.(plain) ?? null);
   bakeLamps(renderer, part.slot);
   bakeSky(renderer, part.slot, ROOM_SKY, 'light');
   drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });

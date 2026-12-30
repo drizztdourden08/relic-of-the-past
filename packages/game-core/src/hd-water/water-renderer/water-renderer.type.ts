@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { GlPass, PassTarget } from '../../shadow-casting/gl-passes';
+import type { PlainPicture } from '../../shadow-casting/renderer';
 import type { PassRun } from '../../shadow-casting/gl-passes/gl-pass.type';
 import type { WaterScene } from '../live-water';
 import type { FieldPasses, WaterField } from '../water-field';
@@ -49,7 +50,7 @@ type SurfaceInputs = Pick<PassRun, 'textures' | 'floats' | 'vectors' | 'lists'>;
 interface WaterRenderer {
   setEffects: (effects: WaterEffects) => void;
   resize: (width: number, height: number) => void;
-  render: (picture: TexImageSource, scene: WaterScene) => void;
+  render: (picture: HTMLCanvasElement | PlainPicture, scene: WaterScene) => void;
   dispose: () => void;
 }
 

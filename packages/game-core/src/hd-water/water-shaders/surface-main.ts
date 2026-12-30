@@ -50,6 +50,20 @@ void soak(vec2 area, uint layer) {
   o_color = vec4(artAt(v_at) * mix(vec3(0.70, 0.78, 0.86), vec3(1.0), inSteps(away / reach, 0.0)), 1.0);
 }
 
+ivec2 floorCell(ivec2 cell, uint layer) {
+  ivec2 there = clamp(cell + ivec2(round(g_wave.slope * 9.0)), ivec2(0), ivec2(u_frame) - 1);
+  bool isAlike = texelFetch(u_mask, there, 0).r == layer && (texelFetch(u_entries, there, 0).g > 0u) == (texelFetch(u_entries, cell, 0).g > 0u);
+  return isAlike ? there : cell;
+}
+
+uint mainEntry(ivec2 cell) { return texelFetch(u_entries, clamp(cell, ivec2(0), ivec2(u_frame) - 1), 0).r; }
+
+vec3 floorUnder(ivec2 cell) {
+  uint left = mainEntry(cell - ivec2(16, 0)), right = mainEntry(cell + ivec2(16, 0));
+  if (left > 0u && left / 16u != 7u) return colorOf(left);
+  return right > 0u && right / 16u != 7u ? colorOf(right) : tone(2) * u_bright;
+}
+
 bool wallAgain(vec2 area, uint layer) {
   if (IS_RELIEF || u_room < 0.5 || layer > 3u) return false;
   vec4 runs = texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) * 255.0;
@@ -65,13 +79,24 @@ void main() {
   vec2 area = v_at + u_view;
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
-  bool isWet = texelFetch(u_field, ivec2(area), 0).r > 0.5;
+  float wet = texelFetch(u_field, ivec2(area), 0).r;
+  bool isWet = wet > 0.5;
   uint found = stampAt(cell);
   if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
-  uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
-  vec4 runs = isWet && mask.r < 4u ? texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) : vec4(0.0);
+  uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, wet);
+  vec4 runs = mask.r < 4u ? texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) : vec4(0.0);
   bool isFalling = runs.r > 0.0;
-  if ((isFalling || (runs.b > 0.66 && u_room > 0.5)) && kind == 0u && entry > 0u) kind = 1u;
+  Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 99.0, vec3(0.0));
+  if (isFalling) sheet = sheetAt(floor(area) + 0.5);
+  if (isFalling && u_room < 0.5) sheet.inner = sheet.side - sheetEdge(sheet);
+  bool isPool = !isFalling || isPooled(sheet, floor(area.x + u_home.x));
+  float edge = u_goesOn > 0.5 ? 1.0 : edgeShare(v_at);
+  if (isFalling && !isWet) {
+    if (IS_RELIEF || mask.r == 0u || mask.r == 3u || isPool || sheet.inner < 0.0 || edge < 0.99) { leave(); return; }
+    kind = 1u;
+    sheet.rock = colorOf(entry) / max(u_bright, 0.01);
+  }
+  if ((isFalling || (isWet && runs.b > 0.66 && u_room > 0.5)) && kind == 0u && entry > 0u) kind = 1u;
   if (!isWet && entry > 0u && wallAgain(area, mask.r)) return;
   float sunk = isWet && mask.r == 6u ? sunkAt(v_at, mask.g) : -1.0;
   bool isStripped = mask.r == 6u && (stamp >= 16u || sunk >= 0.0), isStamped = (stamp & 7u) > 0u;
@@ -84,10 +109,7 @@ void main() {
   area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);
-  Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, vec3(0.0));
-  if (isFalling) sheet = sheetAt(floor(area) + 0.5);
-  float fall = isFalling && !isPooled(sheet, floor(area.x + u_home.x)) ? 1.0 : 0.0;
-  float edge = u_goesOn > 0.5 ? 1.0 : edgeShare(v_at);
+  float fall = isPool ? 0.0 : 1.0;
   if (IS_RELIEF) {
     float share = pow(edge * (kind > 0u ? dimmedBy(entry, plain) : u_bright), 2.0);
     o_color = mix(reliefAt(area, share), vec4(0.5, 0.5, MIRROR * share, 0.0), fall);
@@ -97,6 +119,14 @@ void main() {
   if (sunk >= 0.0 && stamp < 16u) color = throughWater(color, v_at, mask.g, sunk);
   if (isOver) color = stampTone(stamp);
   if (kind == 0u) { o_color = vec4(color * u_bright, 1.0); return; }
+  if (u_veil > 0.5 && mask.r < 4u && isPool) {
+    ivec2 there = floorCell(cell, mask.r);
+    plain = texelFetch(u_picture, there * textureSize(u_picture, 0) / ivec2(u_frame), 0).rgb;
+    entry = waterAt(there, mask.r, plain);
+    uint below = mainEntry(there);
+    bool isOldWater = texelFetch(u_open, clamp((ivec2(area) + there - cell) / 8, ivec2(0), textureSize(u_open, 0) - 1), 0).r < 0.5;
+    if (isOldWater && below / 16u == 7u) plain += (floorUnder(there) - colorOf(below)) * (1.0 - u_mixed);
+  }
   vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(mask.r, entry, plain);
   o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength * mix(1.0, edge, u_isScreen)), edge);
 }

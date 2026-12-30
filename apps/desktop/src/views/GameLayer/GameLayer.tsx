@@ -25,6 +25,7 @@ import { GameLayerCanvases } from './sub-components/GameLayerCanvases';
 import { GameLayerOverlays } from './sub-components/GameLayerOverlays';
 import { PictureLostOverlay } from './sub-components/PictureLostOverlay';
 import './GameLayer.css';
+import type { RoomWater } from './behavior/useHdWater.type';
 import type { GameLayerProps } from './GameLayer.type';
 
 const GameLayer = (props: GameLayerProps) => {
@@ -36,7 +37,7 @@ const GameLayer = (props: GameLayerProps) => {
   const fxCanvasRef = useRef<HTMLCanvasElement>(null);
   const shadowCanvasRef = useRef<HTMLCanvasElement>(null);
   const waterCanvasRef = useRef<HTMLCanvasElement>(null);
-  const roomWaterRef = useRef<(() => HTMLCanvasElement | null) | null>(null);
+  const roomWaterRef = useRef<RoomWater | null>(null);
   const weatherCanvasRef = useRef<HTMLCanvasElement>(null);
   const glowRendererRef = useRef<EdgeGlowRenderer | null>(null);
   const edgeEffectRef = useRef(edgeEffect);
