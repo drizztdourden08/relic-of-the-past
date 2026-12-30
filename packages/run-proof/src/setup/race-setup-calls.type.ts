@@ -8,6 +8,7 @@ interface RaceSetupCalls {
   calls: ProofCall[];
   blobs: Uint8Array[];
   free: FreeBits;
+  freeLines: readonly string[];
 }
 
 export type { FreeBits, RaceSetupCalls };
