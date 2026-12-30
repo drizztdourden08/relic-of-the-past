@@ -19,6 +19,7 @@ interface LightScene {
   surface: Float32Array;
   plan: Float32Array;
   marks: Uint8Array;
+  tint: Uint8Array | null;
   lamps: SceneLamp[];
 }
 
@@ -32,6 +33,7 @@ interface SceneDraft {
   plan: Float32Array;
   leaves: Uint8Array;
   planLeaves: Uint8Array;
+  tint: Uint8Array | null;
   glow: Uint8Array;
   sky: Uint8Array;
   water: Uint8Array;
@@ -49,7 +51,10 @@ interface GroundBase {
   normalY: Float32Array;
 }
 
+type ObjectTint = readonly [red: number, green: number, blue: number];
+
 interface PartPlace {
+  tint: ObjectTint;
   part: ShadowPart;
   x: number;
   y: number;
@@ -84,4 +89,4 @@ interface SurfacePoint {
   normalY: number;
 }
 
-export type { AreaSize, ColumnProfile, DrawnObjects, GroundBase, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };
+export type { AreaSize, ColumnProfile, DrawnObjects, GroundBase, LightScene, ObjectTint, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };

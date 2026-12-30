@@ -5,15 +5,17 @@ import { unread } from '../../compare/probe-reading';
 import type { Probe, SetProbe } from '../../compare/probe.type';
 import type { ScreenObservations } from '../../detection-types';
 import { hexLabel } from '../hex-label';
-import { ROOM_CHESTS_SOURCE } from './check.constants';
+import { LEFTOVER_CHEST_ROWS, ROOM_CHESTS_SOURCE } from './check.constants';
 import type { RoomChest } from './room-chest.type';
 import { roomIdOf } from './room-id-of';
+
+const liveKey = (item: RoomChest): string => `${item.roomId}:${item.chest.chestIndex}`;
 
 const readLive = (observations: ScreenObservations, screenId: ScreenId | null): Probe<readonly RoomChest[]> => {
   const { chests } = observations;
   const roomId = roomIdOf(observations);
   if (!chests || roomId == null || !screenId) return unread();
-  return { known: true, value: chests.map(chest => ({ roomId, chest })) };
+  return { known: true, value: chests.map(chest => ({ roomId, chest })).filter(item => !LEFTOVER_CHEST_ROWS.has(liveKey(item))) };
 };
 
 const readDataset = (observations: ScreenObservations): readonly CheckRecord[] => {
@@ -21,8 +23,6 @@ const readDataset = (observations: ScreenObservations): readonly CheckRecord[] =
   if (roomId == null) return [];
   return find('check', check => check.gameId.roomId === roomId && check.gameId.chestIndex != null);
 };
-
-const liveKey = (item: RoomChest): string => `${item.roomId}:${item.chest.chestIndex}`;
 
 const datasetKey = (record: CheckRecord): string => `${record.gameId.roomId}:${record.gameId.chestIndex}`;
 

@@ -37,6 +37,7 @@ interface RoomState {
   coming: RoomStep | null;
   isDark: boolean;
   sinceLook: number;
+  flames: number;
   strength: number;
   lastTime: number;
 }

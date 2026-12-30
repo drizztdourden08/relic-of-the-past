@@ -73,7 +73,7 @@ static uint8 NumberOf(int kind, int id, int slot) {
 
 // The ovals the game draws under a character. The first page of the sprite tiles always holds them: 0x6c is
 // half of the large one, 0x28 half of the middle one and 0x38 the small one. On the second page the same
-// numbers are parts of pictures: the point of a soldier's sword, an arrow, Ganon.
+// numbers are parts of pictures: the point of a soldier's sword or the head of an arrow.
 static bool IsOvalCell(uint8 cell) { return cell == 0x6c || cell == 0x28 || cell == 0x38; }
 
 // The Armos Knights bring a disc of their own, in two halves of the second page.

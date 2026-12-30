@@ -18,6 +18,7 @@ interface AreaPixels {
   height: number;
   entries: Uint8Array;
   isInk: Uint8Array;
+  palette: Uint16Array;
   hashes: Uint32Array;
   attributes: Uint8Array;
 }

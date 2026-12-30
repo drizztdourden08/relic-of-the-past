@@ -8999,7 +8999,6 @@
         "dust": 0.5,
         "bloom": 0.3,
         "depth": 0.75,
-        "rim": 0.8,
         "sparkle": 1.2
       }
     },
@@ -9028,7 +9027,6 @@
         "dust": 0.6,
         "bloom": 0.6,
         "depth": 1,
-        "rim": 1.2,
         "sparkle": 1.6
       }
     },
@@ -9057,7 +9055,6 @@
         "dust": 0,
         "bloom": 0.9,
         "depth": 1,
-        "rim": 0.8,
         "sparkle": 0.8
       }
     },
@@ -9086,14 +9083,13 @@
         "dust": 0.35,
         "bloom": 0.75,
         "depth": 1,
-        "rim": 0.9,
         "sparkle": 1.3
       }
     },
     {
       "id": "moonlight",
       "name": "Moonlight",
-      "lamps": 1.5,
+      "lamps": 2.3,
       "sun": {
         "direction": 212,
         "elevation": 56,
@@ -9103,10 +9099,10 @@
       },
       "colors": {
         "shade": "#6f8be0",
-        "shadeStrength": 0.42,
+        "shadeStrength": 0.36,
         "saturation": 0.95,
         "contrast": 1.04,
-        "exposure": 1.35,
+        "exposure": 1.12,
         "vignette": 0.4
       },
       "air": {
@@ -9115,7 +9111,6 @@
         "dust": 0,
         "bloom": 0.9,
         "depth": 1,
-        "rim": 0.8,
         "sparkle": 0.8
       }
     },
@@ -9144,7 +9139,6 @@
         "dust": 0.6,
         "bloom": 0.6,
         "depth": 1,
-        "rim": 1.2,
         "sparkle": 1.6
       }
     },
@@ -9173,7 +9167,6 @@
         "dust": 1.6,
         "bloom": 0.55,
         "depth": 0.8,
-        "rim": 1.3,
         "sparkle": 0.6
       }
     },
@@ -9202,7 +9195,6 @@
         "dust": 1.2,
         "bloom": 0.6,
         "depth": 0.85,
-        "rim": 1.4,
         "sparkle": 1
       }
     },
@@ -9231,7 +9223,6 @@
         "dust": 1.8,
         "bloom": 0.55,
         "depth": 0.85,
-        "rim": 1.2,
         "sparkle": 0.6
       }
     }
@@ -9424,19 +9415,19 @@
         "mood": "day"
       },
       {
-        "hour": 16,
+        "hour": 16.5,
         "mood": "day"
       },
       {
-        "hour": 18.2,
+        "hour": 18.6,
         "mood": "evening"
       },
       {
-        "hour": 19.6,
+        "hour": 20,
         "mood": "dusk"
       },
       {
-        "hour": 21.2,
+        "hour": 21.6,
         "mood": "moonlight"
       }
     ],

@@ -471,29 +471,6 @@ const DW_GANONS_TOWER_CHECKS: CheckRecord[] = [
     tags: ['tag-083'],
     review: { status: 'accepted', source: 'person', at: '2026-08-26T03:06:52.923Z' },
   },
-  {
-    id: 'check-657',
-    gameId: { roomId: 5, chestIndex: 0 },
-    kind: 'chest',
-    screenId: 'screen-318',
-    regionId: 'region-228',
-    dungeonId: 'dungeon-013',
-    name: 'Wizzrobes Room',
-    vanillaItemIds: ['item-041'],
-    scope: 'fixed',
-  },
-  {
-    id: 'check-658',
-    gameId: { roomId: 91, chestIndex: 0 },
-    kind: 'chest',
-    screenId: 'screen-374',
-    regionId: 'region-228',
-    dungeonId: 'dungeon-013',
-    name: 'Gauntlet Room 3',
-    vanillaItemIds: ['item-037'],
-    tags: ['tag-083'],
-    scope: 'fixed',
-  },
 ];
 
 export { DW_GANONS_TOWER_CHECKS };

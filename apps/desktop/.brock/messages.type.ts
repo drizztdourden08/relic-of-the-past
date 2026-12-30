@@ -7183,7 +7183,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:color.contrast': Record<never, never>;
     'light-studio:color.exposure': Record<never, never>;
     'light-studio:color.vignette': Record<never, never>;
-    'light-studio:air.rim': Record<never, never>;
     'light-studio:air.clouds': Record<never, never>;
     'light-studio:air.shafts': Record<never, never>;
     'light-studio:air.dust': Record<never, never>;
@@ -9353,6 +9352,21 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.tricks.bunny.help': Record<never, never>;
     'randomizer-world:block.tricks.japanese': Record<never, never>;
     'randomizer-world:block.tricks.japanese.help': Record<never, never>;
+    'randomizer-world:block.pots': Record<never, never>;
+    'randomizer-world:block.pots.help': Record<never, never>;
+    'randomizer-world:block.pots.caves': Record<never, never>;
+    'randomizer-world:block.pots.content.full-magic': Record<never, never>;
+    'randomizer-world:block.pots.keys': Record<never, never>;
+    'randomizer-world:block.pots.keys.help': Record<never, never>;
+    'randomizer-world:block.pots.switches': Record<never, never>;
+    'randomizer-world:block.pots.switches.help': Record<never, never>;
+    'randomizer-world:block.pots.preset.moved.help': Record<never, never>;
+    'randomizer-world:block.pots.preset.search': Record<never, never>;
+    'randomizer-world:block.pots.preset.search.help': Record<never, never>;
+    'randomizer-world:block.pots.preset.generous.help': Record<never, never>;
+    'randomizer-world:block.pots.preset.bare': Record<never, never>;
+    'randomizer-world:block.pots.preset.bare.help': Record<never, never>;
+    'randomizer-world:block.pots.preview': { place: string | number; nothing: string | number; way: 'original' | 'moved' | (string & {}); moves: 'both' | 'keys' | 'switches' | (string & {}) };
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;
@@ -9948,8 +9962,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-654.name': Record<never, never>;
     'record-checks:check-655.name': Record<never, never>;
     'record-checks:check-656.name': Record<never, never>;
-    'record-checks:check-657.name': Record<never, never>;
-    'record-checks:check-658.name': Record<never, never>;
     'record-checks:check-659.name': Record<never, never>;
     'record-checks:check-660.name': Record<never, never>;
     'record-checks:check-661.name': Record<never, never>;
