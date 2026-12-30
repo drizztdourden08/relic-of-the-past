@@ -166,6 +166,8 @@
   "lang-map-labels.description": "Etiketter på fängelsehålans karta och våningarna på språket. Av visar USA-grafiken.",
   "lang-ending-credits.label": "Slut och eftertexter",
   "lang-ending-credits.description": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken.",
+  "hud-large.label": "Stor och tydlig",
+  "hud-large.description": "Större och fetare text på mörk bakgrund. För en liten skärm eller en video.",
   "hud-layout.label": "Layout",
   "hud-layout.description": "Layouten för den moderna HUD:en som spelet visar. Den sparas med den aktiva kontrollprofilen.",
   "section.hud-maps.title": "Kartor",
