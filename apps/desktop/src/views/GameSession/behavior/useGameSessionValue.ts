@@ -54,7 +54,6 @@ const useGameSessionValue = (): GameSessionValue => {
       onDisplayPerfChange: display.handleDisplayPerfChange,
       onSaveSlotSettingsChange: saveState.handleSaveSlotSettingsChange,
       onEdgeEffectChange: display.handleEdgeEffectChange,
-      onShadowCastingChange: display.handleShadowCastingChange,
       onPixelPerfectChange: display.handlePixelPerfectChange,
     },
   });

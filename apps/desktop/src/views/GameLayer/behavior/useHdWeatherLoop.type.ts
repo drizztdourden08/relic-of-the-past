@@ -4,6 +4,7 @@ import type { WeatherRenderer } from '@rotp/game-core';
 
 interface HdWeatherLoopParams {
   status: string;
+  isWanted: boolean;
   canvasKey: number;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;

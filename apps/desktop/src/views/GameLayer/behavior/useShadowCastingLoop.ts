@@ -12,21 +12,22 @@ import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitPace, LitPicture, ShadowLoopParams } from './useShadowCastingLoop.type';
 
-const mayDraw = (isOn: boolean, pace: LitPace, time: number): boolean => {
-  if (!isOn || liveSettingsNow()?.vanillaSafe === true) return false;
+const mayDraw = (pace: LitPace, time: number): boolean => {
+  if (liveSettingsNow()?.vanillaSafe === true) return false;
   const isResting = pace.step >= PICTURE_STEPS.length;
   if (isResting) keepPace(pace, time);
   return !isResting;
 };
 
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
-  const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef, roomWaterRef } = params;
+  const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, roomWaterRef } = params;
   const litRef = useRef<LitPicture | null>(null);
   const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals'>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
     status,
+    isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
     fxCanvasRef: shadowCanvasRef,
@@ -44,9 +45,9 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const { project } = useLightStudioStore.getState();
       const picture = fxCanvasRef.current;
       const pace = paceRef.current;
-      if (!mayDraw(shadowCastingRef.current, pace, time) || !project || !picture) {
+      if (!mayDraw(pace, time) || !project || !picture) {
         arm('off');
-        tellDayClock(shadowCastingRef.current);
+        tellDayClock(true);
         lit.live.rest();
         fxCanvas.hidden = true;
         return;
