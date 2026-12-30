@@ -22,7 +22,7 @@ const DUNGEON_MODULE = 0x07;
 const ROOM_GRID = 16;
 const PLAYED_MODULES: ReadonlySet<number> = new Set([0x07, 0x09, 0x0b]);
 const EMPTY_ROOM: RoomState = {
-  index: NO_AREA, words: null, scene: null, added: [], lampMark: 0, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
+  index: NO_AREA, words: null, scene: null, added: [], lampMark: 0, hasLamps: true, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
 };
 
 const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, nightAlone: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };

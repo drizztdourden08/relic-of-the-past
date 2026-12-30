@@ -25,6 +25,8 @@ enum {
   kLightScene_Entries = 16,
   // Draws Link walking where he swims; the host hides what is under water.
   kLightScene_Wading = 32,
+  // With HideOvals: the painted shadows go, the ovals stay, for a host that casts no shadows of characters.
+  kLightScene_KeepOvals = 64,
 };
 
 enum {

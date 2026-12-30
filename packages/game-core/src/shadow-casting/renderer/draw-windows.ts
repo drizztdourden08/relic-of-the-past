@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import type { WindowPatch } from '../windows';
 import { windowLevel } from '../windows';
 import { ON_BODY, WAY_POWER } from './renderer.constants';
@@ -24,7 +25,7 @@ const drawWindows = ({ gl, passes, mask }: Renderer, frame: LightFrame, shown: r
     });
   };
   const patchesOf = (part: ShownPlace): { part: ShownPlace; patch: WindowPatch; level: number }[] =>
-    (part.scene.panes?.patches ?? []).map((patch) => ({ part, patch, level: windowLevel(patch, clock.hour) }));
+    (part.scene.panes?.patches ?? []).filter(({ isDoor }) => (isDoor ? lightSwitches.litDoorways : lightSwitches.litWindows)).map((patch) => ({ part, patch, level: windowLevel(patch, clock.hour) }));
   const lit = shown.filter(({ isGone }) => !isGone).flatMap(patchesOf);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.DST_COLOR, gl.ONE);

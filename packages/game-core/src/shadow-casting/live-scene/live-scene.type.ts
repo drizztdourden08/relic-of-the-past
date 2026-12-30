@@ -39,6 +39,7 @@ interface RoomState {
   scene: LightScene | null;
   added: readonly AddedLamp[];
   lampMark: number;
+  hasLamps: boolean;
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;

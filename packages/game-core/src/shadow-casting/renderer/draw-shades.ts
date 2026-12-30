@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import { drawCast } from './draw-cast';
 import { CHANNELS } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
@@ -11,7 +12,7 @@ const drawShades = (renderer: Renderer, frame: LightFrame, part: ShownPlace, pai
   layers.moreShades = shadeLayer(renderer, layers.moreShades, frame.view);
   gl.enable(gl.BLEND);
   gl.blendEquation(gl.MAX);
-  for (const { cast, channel, light } of pairs) {
+  for (const { cast, channel, light } of lightSwitches.figureShadows ? pairs : []) {
     const own = channel % CHANNELS;
     gl.colorMask(own === 0, own === 1, own === 2, own === 3);
     drawCast(renderer, { part, cast, light, frame, target: channel < CHANNELS ? layers.shades : layers.moreShades, use: 'channel' });

@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { fitLayer } from '../gl-passes';
-import { windowLevel } from '../windows';
 import { colorOf } from './color-of';
+import { lampLevel } from './lamp-level';
 import { LAMP_LIMIT, LAMP_STEPS } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { SceneSlot } from './renderer.type';
@@ -10,7 +10,7 @@ const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }:
   if (!scene) return;
   const { width, height } = scene;
   const lamps = scene.lamps.slice(0, LAMP_LIMIT);
-  const levels = lamps.map(({ hours }) => (hours ? Math.round(windowLevel(hours, hour) * LAMP_STEPS) / LAMP_STEPS : 1)), key = `lit ${levels.join()}`;
+  const levels = lamps.map((lamp) => Math.round(lampLevel(lamp, hour) * LAMP_STEPS) / LAMP_STEPS), key = `lit ${levels.join()}`;
   if (baked.lamps === key) return;
   const places = new Float32Array(LAMP_LIMIT * 4), colors = new Float32Array(LAMP_LIMIT * 4);
   for (const [at, lamp] of lamps.entries()) {
