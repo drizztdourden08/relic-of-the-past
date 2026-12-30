@@ -59,6 +59,10 @@ static int AddGuest(int at, const BossHome *home, const BossArena *arena) {
   return at;
 }
 
+static bool FillsTheRoom(BossKind boss) {
+  return boss == kBoss_Arrghus || boss == kBoss_Kholdstare || boss == kBoss_Vitreous || boss == kBoss_Trinexx;
+}
+
 const uint8 *GameHook_ArenaSprites(uint16 room, const uint8 *vendored) {
   BossKind guest = BossArena_GuestIn(room);
   if (guest == kBoss_None) return vendored;
@@ -69,8 +73,9 @@ const uint8 *GameHook_ArenaSprites(uint16 room, const uint8 *vendored) {
   memset(sprite_die_action, 0, 16);
   g_list[0] = vendored[0];
   int at = AddGuest(1, BossArena_HomeOf(guest), arena);
-  // Of the room's other sprites only the fairies stay: their picture is there with any set of sheets.
-  for (const uint8 *src = vendored + 1; *src != kListEnd; src += kEntry)
+  // Of the room's other sprites only the fairies stay: their picture is there with any set of sheets. The
+  // four bosses that fill the 16 places by themselves do without them, so a part always finds a place.
+  for (const uint8 *src = vendored + 1; *src != kListEnd && !FillsTheRoom(guest); src += kEntry)
     if (!BelongsTo(usual, src) && src[2] == kFairy) at = Add(at, src);
   g_list[at] = kListEnd;
   return g_list;
