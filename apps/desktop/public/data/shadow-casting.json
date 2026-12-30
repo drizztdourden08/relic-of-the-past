@@ -4999,7 +4999,24 @@
         "kr5fg7",
         "11lej6r"
       ],
-      "outline": null,
+      "outline": [
+        "07e0",
+        "0ff0",
+        "1ff8",
+        "1ff8",
+        "3ffc",
+        "3ffc",
+        "7ffe",
+        "7ffe",
+        "7ffe",
+        "7ffe",
+        "7ffe",
+        "3ffc",
+        "3ffc",
+        "1ff8",
+        "0ff0",
+        "0000"
+      ],
       "lamps": [],
       "parts": [
         {
