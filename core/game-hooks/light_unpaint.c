@@ -22,6 +22,8 @@ typedef struct Undo {
 static uint16 s_seen[kTiles][kTileWords];
 // The row of kUnpaintTiles and one for the picture in s_seen, or 0 for a tile without a shadow.
 static uint8 s_row[kTiles];
+static uint8 s_area;
+static bool s_is_new_area;
 static Undo s_undo[kUndo_Max];
 static int s_undo_count;
 static uint16 s_without[kGroundTiles * kTileWords];
@@ -38,10 +40,12 @@ static uint32 HashOf(const uint16 *words) {
   return hash;
 }
 
+static bool IsHere(const UnpaintTile *tile) { return tile->area == 0 || tile->area == s_area; }
+
 static uint8 RowOf(const uint16 *words, int groups) {
   const uint32 hash = HashOf(words);
   for (int i = 0; i < kUnpaintTiles_Count; i++)
-    if (kUnpaintTiles[i].hash == hash && (kUnpaintTiles[i].group & groups)) return (uint8)(i + 1);
+    if (kUnpaintTiles[i].hash == hash && (kUnpaintTiles[i].group & groups) && IsHere(&kUnpaintTiles[i])) return (uint8)(i + 1);
   return 0;
 }
 
@@ -56,9 +60,12 @@ static void Unpaint(uint16 *words, uint16 address, const UnpaintTile *tile) {
   Undo *undo = &s_undo[s_undo_count++];
   undo->address = address;
   memcpy(undo->words, words, sizeof(undo->words));
-  for (int y = 0; y < 8; y++) {
-    words[y] = Repaint(words[y], tile->rows[y], tile->color);
-    words[y + 8] = Repaint(words[y + 8], tile->rows[y], tile->color >> 2);
+  const UnpaintTile *end = kUnpaintTiles + kUnpaintTiles_Count;
+  for (const UnpaintTile *row = tile; row < end && row->hash == tile->hash; row++) {
+    for (int y = 0; y < 8; y++) {
+      words[y] = Repaint(words[y], row->rows[y], row->color);
+      words[y + 8] = Repaint(words[y + 8], row->rows[y], row->color >> 2);
+    }
   }
 }
 
@@ -69,7 +76,7 @@ static void UnpaintAll(Ppu *ppu, int first, int count, int start, int groups) {
     const uint16 address = (uint16)((start + i * kTileWords) & kVramMask);
     uint16 *words = &ppu->vram[address];
     const int tile = first + i;
-    if (memcmp(s_seen[tile], words, sizeof(s_seen[tile])) != 0) {
+    if (s_is_new_area || memcmp(s_seen[tile], words, sizeof(s_seen[tile])) != 0) {
       memcpy(s_seen[tile], words, sizeof(s_seen[tile]));
       s_row[tile] = RowOf(words, groups);
     }
@@ -83,6 +90,9 @@ static void UnpaintAll(Ppu *ppu, int first, int count, int start, int groups) {
 // for something else, so the ground is looked at outdoors only.
 void LightUnpaint_Begin(Ppu *ppu) {
   s_undo_count = 0;
+  const uint8 area = BYTE(overworld_area_index);
+  s_is_new_area = area != s_area;
+  s_area = area;
   if (!player_is_indoors) UnpaintAll(ppu, 0, kGroundTiles, ppu->bgLayer[1].tileAdr, kUnpaint_All & ~kUnpaint_Sprites);
   UnpaintAll(ppu, kGroundTiles, kSpriteTiles, ppu->objTileAdr2, kUnpaint_All & kUnpaint_Sprites);
 }
