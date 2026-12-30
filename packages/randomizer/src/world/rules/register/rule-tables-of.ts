@@ -4,12 +4,14 @@ import { FLYING_RULES } from '../flying-rules';
 import { PALACE_RULES } from '../tables/four-sword-palace';
 import { goalRulesOf } from '../goal-rules';
 import { trickRulesOf } from '../tables/tricks';
+import { weathervaneRulesOf } from '../weathervane-rules';
 import { RULE_TABLES } from './register.constants';
 import type { World } from '../../world.type';
 import type { RuleEntry } from '../rule-entry.type';
 
 const ruleTablesOf = (world: World): readonly (readonly RuleEntry[])[] => [
   ...RULE_TABLES,
+  weathervaneRulesOf(world),
   ...(world.options.fourSwordPalace === true ? [PALACE_RULES] : []),
   ...(world.options.tricks === undefined ? [] : [trickRulesOf(world.options.tricks)]),
   ...(world.options.flying === undefined ? [] : [FLYING_RULES]),

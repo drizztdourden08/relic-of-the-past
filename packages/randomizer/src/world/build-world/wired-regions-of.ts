@@ -47,7 +47,7 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
       name: record.name,
       type: record.type,
       locations,
-      events: [...worldEventsOf(record.id), ...goalEventsOfRegion(options.goal, record.id)],
+      events: [...worldEventsOf(record.id, options), ...goalEventsOfRegion(options.goal, record.id)],
       exits,
       entrances: [],
       isLightWorld: false,

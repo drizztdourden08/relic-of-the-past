@@ -1,7 +1,6 @@
 /* @layer shared-game @kind logic */
 import { buildWorld } from '../../build-world';
 import { registerRules } from '../../rules/register';
-import { buildItemPool } from '../../pool/build-item-pool';
 import { capacityPoolCountsOf } from '../../capacity/family-plan';
 import { pondPrizeLocations, presentPondSlots } from '../../pond/pond-spots';
 import { pondVanillaSlotsOf } from '../../pond/pond-vanilla-slots';
@@ -13,6 +12,7 @@ import { lockedCapacityOf } from './locked-capacity-of';
 import { lockedScopeLocationsOf } from './locked-scope-locations-of';
 import { lockedVanillaOf } from './locked-vanilla-of';
 import { placeFixedItems } from './place-fixed-items';
+import { poolOfWorld } from './pool-of-world';
 import { pruneAlwaysAllow } from './prune-always-allow';
 import type { World } from '../../world.type';
 import type { FillWorld, FillWorldOptions } from '../fill-world.type';
@@ -21,7 +21,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
     pondDemands, unlitEscapeExempt, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, goal, goalPieces,
-    minigames, openStart, startGear, actTokens, pickBottle, pickWeapon, pickFiller,
+    minigames, openStart, startGear, actTokens,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -58,7 +58,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
       dungeonItems, accessibility, difficulty,
     },
   };
-  const pool = buildItemPool(poolView, { scope: lockedScope, capacity: lockedCapacity }, { pickBottle, pickWeapon, pickFiller });
+  const pool = poolOfWorld(poolView, { scope: lockedScope, capacity: lockedCapacity }, options);
   const lockedVanilla = lockedVanillaOf({
     world, keyDropShuffle, lockedScope, lockedPondGrants: pondSlots.locked, lockedCapacity, bossSpots,
   });
