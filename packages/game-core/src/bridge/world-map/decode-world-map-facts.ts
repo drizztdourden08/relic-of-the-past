@@ -20,6 +20,7 @@ const markAt = (bytes: Uint8Array, at: number): StoryMark => {
     sign: SIGN_OF_CODE[bytes[at + 4] ?? 0] ?? 'spot',
     number: number > 0 ? number : null,
     isNext: bytes[at + 6] === 1,
+    side: sideOf(bytes[at + 7]),
   };
 };
 
@@ -33,8 +34,7 @@ const decodeWorldMapFacts = (bytes: Uint8Array): WorldMapFacts => ({
   }),
   landings: landingsOfMask(wordAt(bytes, OFFERS_AT)),
   swordGoal: placeAt(bytes, SWORD_AT),
-  marksSide: sideOf(bytes[MARKS_AT]),
-  marks: Array.from({ length: bytes[MARKS_AT + 1] ?? 0 }, (_, mark) => markAt(bytes, MARKS_AT + 2 + mark * MARK_BYTES)),
+  marks: Array.from({ length: bytes[MARKS_AT] ?? 0 }, (_, mark) => markAt(bytes, MARKS_AT + 1 + mark * MARK_BYTES)),
 });
 
 export { decodeWorldMapFacts };

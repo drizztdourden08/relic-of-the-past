@@ -2,23 +2,23 @@
 import {
   BLUR_FRAG, CAST_FRAG, createPass, LAMPS_FRAG, LIVE_FRAG, pictureFrag, ROOM_FRAG, SHADE_HEIGHT_FRAG, SOFTEN_FRAG, SUN_FRAG, TINT_FRAG,
 } from '../gl-passes';
+import type { GlPass } from '../gl-passes';
+import { NO_PASS } from './renderer.constants';
 import type { Passes } from './renderer.type';
 
 const createPasses = (gl: WebGL2RenderingContext, quad: WebGLBuffer, hasAir: boolean): Passes | null => {
-  const sun = createPass(gl, quad, SUN_FRAG);
-  const soften = createPass(gl, quad, SOFTEN_FRAG);
-  const shade = createPass(gl, quad, SHADE_HEIGHT_FRAG);
-  const lamps = createPass(gl, quad, LAMPS_FRAG);
-  const tint = createPass(gl, quad, TINT_FRAG);
-  const cast = createPass(gl, quad, CAST_FRAG);
-  const small = createPass(gl, quad, pictureFrag('small'));
-  const blur = createPass(gl, quad, BLUR_FRAG);
-  const picture = createPass(gl, quad, pictureFrag('final'));
-  const room = createPass(gl, quad, ROOM_FRAG);
-  const lit = hasAir ? createPass(gl, quad, pictureFrag('light')) : null;
-  const live = createPass(gl, quad, LIVE_FRAG);
-  if (!sun || !soften || !shade || !lamps || !cast || !live || !tint) return null;
-  return small && blur && picture && room ? { sun, soften, shade, lamps, cast, small, blur, picture, room, live, lit, tint } : null;
+  const failed: string[] = [];
+  const make = (frag: string): GlPass => {
+    const pass = createPass(gl, quad, frag);
+    if (!pass) failed.push(frag);
+    return pass ?? NO_PASS;
+  };
+  const passes: Passes = {
+    sun: make(SUN_FRAG), soften: make(SOFTEN_FRAG), shade: make(SHADE_HEIGHT_FRAG), lamps: make(LAMPS_FRAG), tint: make(TINT_FRAG), cast: make(CAST_FRAG),
+    small: make(pictureFrag('small')), blur: make(BLUR_FRAG), picture: make(pictureFrag('final')), room: make(ROOM_FRAG), live: make(LIVE_FRAG),
+    lit: hasAir ? make(pictureFrag('light')) : null,
+  };
+  return failed.length === 0 ? passes : null;
 };
 
 export { createPasses };

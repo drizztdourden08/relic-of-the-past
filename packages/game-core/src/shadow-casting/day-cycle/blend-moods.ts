@@ -9,14 +9,16 @@ const blendColor = (from: string, to: string, share: number): string => {
   return `#${mixed.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
 };
 
+const blendValue = (from: unknown, to: unknown, share: number): unknown => {
+  if (typeof from === 'number' && typeof to === 'number') return between(from, to, share);
+  return typeof from === 'string' && typeof to === 'string' ? blendColor(from, to, share) : from;
+};
+
 const blendParts = <T extends object>(from: T, to: T, share: number): T => {
   const other = new Map<string, unknown>(Object.entries(to));
-  const mixed = Object.entries(from).map(([name, value]: [string, unknown]) => {
-    const next = other.get(name);
-    if (typeof value === 'number' && typeof next === 'number') return [name, between(value, next, share)];
-    return [name, typeof value === 'string' && typeof next === 'string' ? blendColor(value, next, share) : value];
-  });
-  return { ...from, ...Object.fromEntries(mixed) };
+  const mixed: Record<string, unknown> = {};
+  for (const [name, value] of new Map<string, unknown>(Object.entries(from))) mixed[name] = blendValue(value, other.get(name), share);
+  return { ...from, ...mixed };
 };
 
 const blendMoods = (from: ShadowMood, to: ShadowMood, share: number): ShadowMood => ({

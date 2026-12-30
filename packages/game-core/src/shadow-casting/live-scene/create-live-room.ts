@@ -1,15 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowCastingProject } from '../../shadow-casting-types';
-import { standingCasts } from '../core-frame';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
 import { roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
-import { frameState } from './frame-state';
-import {
-  AREA_PX, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE, ROOM_GRID,
-} from './live-scene.constants';
+import { DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE } from './live-scene.constants';
 import type { LiveFrame, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
+import { roomFrame } from './room-frame';
 import { sameRoom } from './same-room';
 import { toward } from './toward';
 
@@ -40,34 +37,32 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
   };
 
   const show = (frame: LiveFrame, room: CoreRoom, hour: number): boolean => {
-    const { core, view, time } = frame;
-    const { scene, index } = now;
-    if (!scene) return false;
-    const mixed = mixer.mix(frame);
-    const home = [(index % ROOM_GRID) * AREA_PX, Math.floor(index / ROOM_GRID) * AREA_PX] as const;
-    const corner = { left: view.left - home[0], top: view.top - home[1] };
-    renderer.render({
-      picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
-      mask: core.mask, mood: null, room: { ambient: 1 - room.darkness, flames: now.flames, plain: room.original }, ...mixed, ...frameState(core, hour), time, strength: now.strength,
-      places: [{ ...corner, home, casts: standingCasts(core.casts, corner, scene) }],
-    });
+    if (!now.scene) return false;
+    renderer.render(roomFrame(frame, { room, hour, state: now, scene: now.scene, mixed: mixer.mix(frame) }));
     return true;
+  };
+
+  const follow = ({ core, project }: LiveFrame, room: CoreRoom): void => {
+    if (!isSettled(core)) return;
+    if (now.index !== room.index) Object.assign(now, { ...EMPTY_ROOM, index: room.index, lastTime: now.lastTime });
+    if (now.coming) goOn(now.coming);
+    else look(room, project);
+  };
+
+  const ease = (isShown: boolean, time: number): void => {
+    const step = Math.min(LONGEST_STEP_MS, time - now.lastTime) * FADE_PER_MS;
+    now.lastTime = time;
+    now.flames = toward(now.flames, (now.scene?.lamps.length ?? 0) > 0 ? 1 : 0, step);
+    now.strength = toward(now.strength, isShown ? 1 : 0, step);
   };
 
   return {
     rest: () => { Object.assign(now, EMPTY_ROOM); },
     draw: (frame, room, hour) => {
-      const { core, time } = frame;
-      if (isSettled(core)) {
-        if (now.index !== room.index) Object.assign(now, { ...EMPTY_ROOM, index: room.index, lastTime: now.lastTime });
-        if (now.coming) goOn(now.coming);
-        else look(room, frame.project);
-      }
-      const step = Math.min(LONGEST_STEP_MS, time - now.lastTime) * FADE_PER_MS;
-      now.lastTime = time;
-      now.flames = toward(now.flames, now.scene && now.scene.lamps.length > 0 ? 1 : 0, step);
-      now.strength = toward(now.strength, core.isFresh && now.scene && now.index === room.index ? 1 : 0, step);
-      return core.isFresh && now.strength > 0 && show(frame, room, hour);
+      const { isFresh } = frame.core;
+      follow(frame, room);
+      ease(isFresh && now.scene !== null && now.index === room.index, frame.time);
+      return isFresh && now.strength > 0 && show(frame, room, hour);
     },
   };
 };

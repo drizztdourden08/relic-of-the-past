@@ -13,6 +13,7 @@ interface StoryMark {
   sign: WorldSignName;
   number: number | null;
   isNext: boolean;
+  side: OutdoorPlace['side'];
 }
 
 type BirdLandings = Readonly<Record<OutdoorPlace['side'], readonly number[]>>;
@@ -24,7 +25,6 @@ interface WorldMapFacts {
   birdPlaces: readonly { x: number; y: number }[];
   landings: BirdLandings;
   swordGoal: OutdoorPlace | null;
-  marksSide: OutdoorPlace['side'];
   marks: readonly StoryMark[];
 }
 
