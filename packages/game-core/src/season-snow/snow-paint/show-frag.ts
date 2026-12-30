@@ -15,9 +15,23 @@ Laid groundLaid(ivec2 at, vec2 world, uint layer, vec3 color) {
   return laid;
 }
 
+bool isTallNear(ivec2 at) {
+  for (int step = 0; step < 4; step += 1) if (int(lookAt(at + ivec2(step * 3 - 4, step % 2 * 2)).r + 0.5) == TALL) return true;
+  return false;
+}
+
+Laid tuftLaid(ivec2 at, float foot) {
+  int ink = int(texelFetch(u_entries, at, 0).r) - TUFT_INK;
+  if (ink < 0 || ink > 2 || float(at.y) < foot - TUFT_ROWS || !isTallNear(at)) return bare();
+  if (ink == 2) return Laid(stalkColor(2), 1.0, 0.0, true);
+  return snowLaid(ink + 1, toneColor(ink + 1));
+}
+
 Laid bodyLaid(ivec2 at, vec2 world, int number, vec3 color) {
   vec4 body = u_bodies[clamp(number, 0, 63)];
   if (body.x < NOWHERE) return bare();
+  Laid tuft = tuftLaid(at, body.x);
+  if (tuft.isLaid) return tuft;
   Laid sunk = sunkLaid(float(at.y) + 1.0, body.y + (drift(vec2(world.x, 3.0), 3.0, 61) - 0.5) * 1.1);
   if (sunk.isLaid) return sunk;
   return coverLaid(at, world, snowAt(at), true, body.x, color);

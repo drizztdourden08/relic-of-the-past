@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreCast } from '../../shadow-casting/core-frame';
 import type { Body } from '../snow-field';
-import { FEET, FORGET_PICTURES, LANDED_PICTURES, MOVES, NOT_SUNK, SINK } from './snow-sink.constants';
+import { FEET, FORGET_PICTURES, LANDED_PICTURES, MOVES, NOT_SUNK, SINK, SINK_STRENGTH } from './snow-sink.constants';
 
 interface Standing {
   x: number;
@@ -59,7 +59,7 @@ const createSink = (): ((frame: SinkFrame) => number[]) => {
     return casts.map((cast) => {
       const body = byKey.get(keyOf(cast));
       if (!body || body.gait === 'fly') return NOT_SUNK;
-      const sunk = sinkOf(body, depthAt), foot = cast.kind === LINK_KIND ? body.y : Math.min(top + cast.bottom + 1, body.y + SINK.foot);
+      const sunk = sinkOf(body, depthAt) * SINK_STRENGTH, foot = cast.kind === LINK_KIND ? body.y : Math.min(top + cast.bottom + 1, body.y + SINK.foot);
       return sunk < SINK.least ? NOT_SUNK : foot - sunk;
     });
   };
