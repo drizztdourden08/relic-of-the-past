@@ -9,10 +9,17 @@ const EDGE_KEY = 1.5;
 const END_KEY = 2.5;
 const NUMBERS_KEY = 2;
 
-const FRESH_KEYBOARD: KeyboardState = { side: 'letters', shift: 'once' };
+const FRESH_KEYBOARD: KeyboardState = { side: 'letters', shift: 'once', at: null, isTyped: false };
+
+const NEXT_SHIFT: Readonly<Record<ShiftState, ShiftState>> = { off: 'once', once: 'held', held: 'off' };
+
+const BOX_KEY = /^box-(\d)$/;
+
+const BLANK_WORD = 0xa9;
 
 const SHIFT_PAGES: Readonly<Record<ShiftState, number>> = { off: 0, once: 1, held: 2 };
 const NUMBERS_PAGE = 3;
+const KANA_MARK = 'あ';
 
 const DIGITS = '1234567890';
 
@@ -31,6 +38,6 @@ const SIGNS_AT = 6;
 const PLAIN_LETTERS: ReadonlySet<string> = new Set('abcdefghijklmnopqrstuvwxyz');
 
 export {
-  DIGITS, EDGE_KEY, END_KEY, FRESH_KEYBOARD, KEYBOARD_WIDTH, KEY_KIND, LETTER_ROWS, NUMBERS_KEY, NUMBERS_PAGE, PAD_KEY, PAD_ROWS,
-  PLAIN_LETTERS, QWERTY, SHIFT_PAGES, SIGNS_AT, SIGN_COLUMNS,
+  BLANK_WORD, BOX_KEY, DIGITS, EDGE_KEY, END_KEY, FRESH_KEYBOARD, KANA_MARK, KEYBOARD_WIDTH, KEY_KIND, LETTER_ROWS, NEXT_SHIFT, NUMBERS_KEY,
+  NUMBERS_PAGE, PAD_KEY, PAD_ROWS, PLAIN_LETTERS, QWERTY, SHIFT_PAGES, SIGNS_AT, SIGN_COLUMNS,
 };

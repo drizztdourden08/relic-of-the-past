@@ -24,7 +24,7 @@ const syncStoresForPatch = (patch: Partial<GameSettings>, next: GameSettings): v
   if (touchesTitleStore(patch)) {
     syncTitleStore(next);
   }
-  if ('fileSelectLook' in patch || 'vanillaSafe' in patch) syncFileSelectStore(next);
+  if ('fileSelectLook' in patch || 'nameKeyboard' in patch || 'vanillaSafe' in patch) syncFileSelectStore(next);
 
   if (CONTROL_STORE_KEYS.some((k) => k in patch)) syncControlSettings(next);
 };

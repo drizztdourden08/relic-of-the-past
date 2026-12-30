@@ -92,6 +92,7 @@ const SETTING_RACE_GROUPS = {
   coloredRupees: 'picture',
   itemSheen: 'picture',
   fileSelectLook: 'picture',
+  nameKeyboard: 'picture',
   titleScreen: 'picture',
   originalTitle: 'picture',
   titleMotion: 'picture',

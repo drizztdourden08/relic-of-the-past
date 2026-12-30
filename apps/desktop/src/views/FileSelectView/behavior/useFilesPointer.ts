@@ -24,7 +24,7 @@ const useFilesPointer = (input: FilesPointerInput): { reacts: boolean; handlers:
     };
     const act = (id: string | null, presses: boolean): void => {
       const effect = id === null ? null : live.current.effectAt(id);
-      if (effect) pointAt(effect, presses);
+      if (effect) pointAt(effect, presses, live.current.onNameKey);
     };
     return {
       onPointerMove: (event) => {
@@ -37,7 +37,7 @@ const useFilesPointer = (input: FilesPointerInput): { reacts: boolean; handlers:
         if (event.button !== 0) return;
         const id = idUnder(event);
         const effect = id === null ? null : live.current.effectAt(id);
-        act(id, event.pointerType !== 'touch' || effect?.do === 'letter' || id === live.current.focus);
+        act(id, event.pointerType !== 'touch' || (effect !== null && effect.do !== 'file-line') || id === live.current.focus);
       },
       onPointerLeave: () => setReacts(false),
       onContextMenu: (event) => event.preventDefault(),

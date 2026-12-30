@@ -136,7 +136,6 @@ const sections: SectionDef[] = [
       { key: 'skipIntroOnKeypress', label: msg('settings-gameplay:skip-intro-on-keypress.label'), description: msg('settings-gameplay:skip-intro-on-keypress.description'), keywords: 'intro skip key press' },
       { key: 'showMaxItemsInYellow', label: msg('settings-gameplay:show-max-items-in-yellow.label'), description: msg('settings-gameplay:show-max-items-in-yellow.description'), keywords: 'max yellow rupees bombs arrows' },
       { key: 'carryMoreRupees', label: msg('settings-gameplay:carry-more-rupees.label'), description: msg('settings-gameplay:carry-more-rupees.description'), keywords: 'rupees wallet money' },
-      { key: 'prefillFileName', label: msg('settings-gameplay:prefill-file-name.label'), description: msg('settings-gameplay:prefill-file-name.description'), keywords: 'name file link new save naming end default' },
       { key: 'archeryNeedsBow', label: msg('settings-gameplay:archery-needs-bow.label'), description: msg('settings-gameplay:archery-needs-bow.description'), keywords: 'archery shooting gallery target bow arrow minigame game refund fee rupees' },
       { key: 'mapOnSelect', label: msg('settings-gameplay:map-on-select.label'), description: msg('settings-gameplay:map-on-select.description'), keywords: 'map select button shortcut' },
       { key: 'itemSwitchLR', label: msg('settings-gameplay:item-switch-lr.label'), description: msg('settings-gameplay:item-switch-lr.description'), keywords: 'item switch cycle shoulder buttons l r previous next quick swap', visible: itemSwitchOffered },

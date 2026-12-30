@@ -1,10 +1,10 @@
 /* @layer renderer-hud @kind hook */
 import { useCallback, useMemo } from 'react';
 import { FRESH_MENU, layoutMenu, menuScope, reduceMenu } from '@rotp/hud';
-import type { HudFilesEffect, HudMenuState } from '@rotp/hud';
+import type { HudFilesEffect, HudMenuPress, HudMenuState } from '@rotp/hud';
 import { filesMenuData } from '@app/file-select';
 import { NO_SCOPE } from '../FileSelectView.constants';
-import type { FilesEngine, FilesEngineInput } from '../FileSelectView.type';
+import type { FilesEngine, FilesEngineInput, FilesStep } from '../FileSelectView.type';
 import { isFilesEffect } from './is-files-effect';
 
 const useFilesEngine = ({ files, view, size, ctx }: FilesEngineInput): FilesEngine => {
@@ -24,7 +24,14 @@ const useFilesEngine = ({ files, view, size, ctx }: FilesEngineInput): FilesEngi
     return effect && isFilesEffect(effect) ? effect : null;
   }, [drawn, files, input, state]);
 
-  return { placed: drawn.placed, focus: drawn.view.focused, numbers, input, effectAt };
+  const press = useCallback((on: HudMenuPress): FilesStep | null => {
+    const { state: next, effect } = reduceMenu(state, { kind: 'press', on }, drawn.view);
+    if (effect) return isFilesEffect(effect) ? { effect, isMove: false } : null;
+    const { effect: under } = reduceMenu(next, { kind: 'press', on: 'confirm' }, layoutMenu(files, next, input).view);
+    return under && isFilesEffect(under) ? { effect: under, isMove: true } : null;
+  }, [drawn, files, input, state]);
+
+  return { placed: drawn.placed, focus: drawn.view.focused, numbers, input, effectAt, press };
 };
 
 export { useFilesEngine };

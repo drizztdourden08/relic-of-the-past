@@ -6593,6 +6593,15 @@
                           "alignItems": "start",
                           "size": {"w": {"px": 17}, "h": {"px": 19}},
                           "children": [
+                            {
+                              "kind": "element",
+                              "id": "key-box-on-card",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "focused == 1"},
+                              "style": {"background": "$cream", "radius": 1.6, "shadow": [{"x": 0, "y": 0.6, "blur": 1.6, "color": "rgba(0, 0, 0, 0.6)"}]}
+                            },
                             {"kind": "element", "id": "key-box-well", "element": {"type": "part", "name": "well"}},
                             {
                               "kind": "element",
@@ -6618,7 +6627,8 @@
                               "alignSelf": "center",
                               "place": {"column": 1, "row": 1}
                             }
-                          ]
+                          ],
+                          "focus": {"start": "chosen == 1", "presses": [{"on": "confirm", "act": {"do": "name-key"}}]}
                         }
                       }
                     }
@@ -6705,7 +6715,7 @@
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
                               "visible": {"from": "data", "expr": "letter_kind == 0"},
-                              "states": [{"if": "focused == 1", "color": "$ink"}, {"if": "letters_wide > 12", "scale": 0.7}]
+                              "states": [{"if": "focused == 1", "color": "$ink"}]
                             },
                             {
                               "kind": "container",
@@ -6737,7 +6747,8 @@
                                   "rows": ["fill"],
                                   "justifyItems": "start",
                                   "alignItems": "start",
-                                  "size": {"w": "fill", "h": "fill"},
+                                  "size": {"w": "fill", "h": {"px": 8}},
+                                  "alignSelf": "center",
                                   "place": {"column": 1, "row": 1},
                                   "children": [
                                     {
@@ -6785,7 +6796,7 @@
                                       "id": "key-shift-held",
                                       "element": {"type": "spacer"},
                                       "size": {"w": {"px": 4.96}, "h": {"px": 0.9}},
-                                      "margin": {"bottom": 1.6},
+                                      "margin": {"bottom": -1.6},
                                       "alignSelf": "end",
                                       "justifySelf": "center",
                                       "place": {"column": 1, "row": 1},
@@ -6828,7 +6839,8 @@
                                   "rows": ["fill"],
                                   "justifyItems": "start",
                                   "alignItems": "start",
-                                  "size": {"w": "fill", "h": "fill"},
+                                  "size": {"w": "fill", "h": {"px": 8}},
+                                  "alignSelf": "center",
                                   "place": {"column": 1, "row": 1},
                                   "children": [
                                     {

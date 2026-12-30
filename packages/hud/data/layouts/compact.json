@@ -4440,6 +4440,15 @@
                           "children": [
                             {
                               "kind": "element",
+                              "id": "key-box-on-lit",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "focused == 1"},
+                              "style": {"background": "rgba(248, 224, 136, 0.28)"}
+                            },
+                            {
+                              "kind": "element",
                               "id": "key-box-line",
                               "element": {"type": "spacer"},
                               "size": {"w": "fill", "h": "fill"},
@@ -4471,7 +4480,8 @@
                               "alignSelf": "center",
                               "place": {"column": 1, "row": 1}
                             }
-                          ]
+                          ],
+                          "focus": {"start": "chosen == 1", "presses": [{"on": "confirm", "act": {"do": "name-key"}}]}
                         }
                       }
                     }
@@ -4534,20 +4544,12 @@
                           "children": [
                             {
                               "kind": "element",
-                              "id": "key-ground",
-                              "element": {"type": "spacer"},
-                              "size": {"w": "fill", "h": "fill"},
-                              "place": {"column": 1, "row": 1},
-                              "style": {"border": {"width": 0.8, "color": "rgba(232, 184, 112, 0.4)"}}
-                            },
-                            {
-                              "kind": "element",
                               "id": "key-lit",
                               "element": {"type": "spacer"},
                               "size": {"w": "fill", "h": "fill"},
                               "place": {"column": 1, "row": 1},
                               "visible": {"from": "data", "expr": "focused == 1"},
-                              "style": {"background": "rgba(248, 224, 136, 0.28)", "border": {"width": 1, "color": "#e8b870"}}
+                              "style": {"background": "rgba(248, 224, 136, 0.28)"}
                             },
                             {
                               "kind": "element",
@@ -4565,8 +4567,7 @@
                               "alignSelf": "center",
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 0"},
-                              "states": [{"if": "letters_wide > 12", "scale": 0.7}]
+                              "visible": {"from": "data", "expr": "letter_kind == 0"}
                             },
                             {
                               "kind": "container",
@@ -4581,61 +4582,67 @@
                               "visible": {"from": "data", "expr": "letter_kind == 6"},
                               "children": [
                                 {
-                                  "kind": "element",
-                                  "id": "key-shift-button",
-                                  "element": {"type": "glyph", "press": "face-top"},
-                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
-                                  "margin": {"left": 5},
-                                  "alignSelf": "center",
-                                  "justifySelf": "start",
-                                  "place": {"column": 1, "row": 1}
-                                },
-                                {
                                   "kind": "container",
-                                  "id": "key-shift-face",
-                                  "layout": "grid",
-                                  "columns": ["fill"],
-                                  "rows": ["fill"],
-                                  "justifyItems": "start",
-                                  "alignItems": "start",
-                                  "size": {"w": "fill", "h": "fill"},
+                                  "id": "key-shift-pair",
+                                  "direction": "row",
+                                  "align": "center",
+                                  "gap": {"x": 3.4},
+                                  "alignSelf": "center",
+                                  "justifySelf": "center",
                                   "place": {"column": 1, "row": 1},
                                   "children": [
                                     {
                                       "kind": "element",
-                                      "id": "key-shift-off",
-                                      "element": {"type": "sprite", "file": "art/files/key-shift", "box": {"w": 16, "h": 16}, "outline": false},
-                                      "size": {"w": {"px": 9}, "h": {"px": 9}},
-                                      "alignSelf": "center",
-                                      "justifySelf": "center",
-                                      "place": {"column": 1, "row": 1},
-                                      "visible": {"from": "data", "expr": "active == 0"}
+                                      "id": "key-shift-button",
+                                      "element": {"type": "glyph", "press": "face-top"},
+                                      "size": {"w": {"px": 7.4}, "h": {"px": 7.4}}
                                     },
                                     {
-                                      "kind": "element",
-                                      "id": "key-shift-on",
-                                      "element": {"type": "sprite", "file": "art/files/key-shift-on", "box": {"w": 16, "h": 16}, "outline": false},
-                                      "size": {"w": {"px": 9}, "h": {"px": 9}},
-                                      "alignSelf": "center",
-                                      "justifySelf": "center",
-                                      "place": {"column": 1, "row": 1},
-                                      "visible": {"from": "data", "expr": "active == 1"}
-                                    },
-                                    {
-                                      "kind": "element",
-                                      "id": "key-shift-held",
-                                      "element": {"type": "spacer"},
-                                      "size": {"w": {"px": 5.58}, "h": {"px": 0.9}},
-                                      "margin": {"bottom": 1.6},
-                                      "alignSelf": "end",
-                                      "justifySelf": "center",
-                                      "place": {"column": 1, "row": 1},
-                                      "visible": {"from": "data", "expr": "letter_page == 2"},
-                                      "states": [{"if": "focused == 1", "style": {"background": "#f8f8f8"}}],
-                                      "style": {"background": "#f8f8f8"}
+                                      "kind": "container",
+                                      "id": "key-shift-face",
+                                      "layout": "grid",
+                                      "columns": ["fill"],
+                                      "rows": ["fill"],
+                                      "justifyItems": "start",
+                                      "alignItems": "start",
+                                      "size": {"w": {"px": 17}, "h": {"px": 9}},
+                                      "children": [
+                                        {
+                                          "kind": "element",
+                                          "id": "key-shift-off",
+                                          "element": {"type": "sprite", "file": "art/files/key-shift", "box": {"w": 16, "h": 16}, "outline": false},
+                                          "size": {"w": {"px": 9}, "h": {"px": 9}},
+                                          "alignSelf": "center",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1},
+                                          "visible": {"from": "data", "expr": "active == 0"}
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "id": "key-shift-on",
+                                          "element": {"type": "sprite", "file": "art/files/key-shift-on", "box": {"w": 16, "h": 16}, "outline": false},
+                                          "size": {"w": {"px": 9}, "h": {"px": 9}},
+                                          "alignSelf": "center",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1},
+                                          "visible": {"from": "data", "expr": "active == 1"}
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "id": "key-shift-held",
+                                          "element": {"type": "spacer"},
+                                          "size": {"w": {"px": 5.58}, "h": {"px": 0.9}},
+                                          "margin": {"bottom": -1.6},
+                                          "alignSelf": "end",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1},
+                                          "visible": {"from": "data", "expr": "letter_page == 2"},
+                                          "states": [{"if": "focused == 1", "style": {"background": "#f8f8f8"}}],
+                                          "style": {"background": "#f8f8f8"}
+                                        }
+                                      ]
                                     }
-                                  ],
-                                  "margin": {"left": 12.6}
+                                  ]
                                 }
                               ]
                             },
@@ -4652,37 +4659,43 @@
                               "visible": {"from": "data", "expr": "letter_kind == 8"},
                               "children": [
                                 {
-                                  "kind": "element",
-                                  "id": "key-erase-button",
-                                  "element": {"type": "glyph", "press": "face-left"},
-                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
-                                  "margin": {"left": 5},
-                                  "alignSelf": "center",
-                                  "justifySelf": "start",
-                                  "place": {"column": 1, "row": 1}
-                                },
-                                {
                                   "kind": "container",
-                                  "id": "key-erase-face",
-                                  "layout": "grid",
-                                  "columns": ["fill"],
-                                  "rows": ["fill"],
-                                  "justifyItems": "start",
-                                  "alignItems": "start",
-                                  "size": {"w": "fill", "h": "fill"},
+                                  "id": "key-erase-pair",
+                                  "direction": "row",
+                                  "align": "center",
+                                  "gap": {"x": 3.4},
+                                  "alignSelf": "center",
+                                  "justifySelf": "center",
                                   "place": {"column": 1, "row": 1},
                                   "children": [
                                     {
                                       "kind": "element",
-                                      "id": "key-erase-picture",
-                                      "element": {"type": "sprite", "file": "art/files/key-erase", "box": {"w": 16, "h": 16}, "outline": false},
-                                      "size": {"w": {"px": 9}, "h": {"px": 9}},
-                                      "alignSelf": "center",
-                                      "justifySelf": "center",
-                                      "place": {"column": 1, "row": 1}
+                                      "id": "key-erase-button",
+                                      "element": {"type": "glyph", "press": "face-left"},
+                                      "size": {"w": {"px": 7.4}, "h": {"px": 7.4}}
+                                    },
+                                    {
+                                      "kind": "container",
+                                      "id": "key-erase-face",
+                                      "layout": "grid",
+                                      "columns": ["fill"],
+                                      "rows": ["fill"],
+                                      "justifyItems": "start",
+                                      "alignItems": "start",
+                                      "size": {"w": {"px": 10}, "h": {"px": 9}},
+                                      "children": [
+                                        {
+                                          "kind": "element",
+                                          "id": "key-erase-picture",
+                                          "element": {"type": "sprite", "file": "art/files/key-erase", "box": {"w": 16, "h": 16}, "outline": false},
+                                          "size": {"w": {"px": 9}, "h": {"px": 9}},
+                                          "alignSelf": "center",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1}
+                                        }
+                                      ]
                                     }
-                                  ],
-                                  "margin": {"left": 12.6}
+                                  ]
                                 }
                               ]
                             },
@@ -4699,29 +4712,54 @@
                               "visible": {"from": "data", "expr": "letter_kind == 7"},
                               "children": [
                                 {
-                                  "kind": "element",
-                                  "id": "key-numbers-button",
-                                  "element": {"type": "glyph", "press": "map"},
-                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
-                                  "margin": {"left": 5},
+                                  "kind": "container",
+                                  "id": "key-numbers-pair",
+                                  "direction": "row",
+                                  "align": "center",
+                                  "gap": {"x": 3.4},
                                   "alignSelf": "center",
-                                  "justifySelf": "start",
-                                  "place": {"column": 1, "row": 1}
-                                },
-                                {
-                                  "kind": "element",
-                                  "id": "key-numbers-face",
-                                  "element": {
-                                    "type": "switch",
-                                    "cases": [
-                                      {
-                                        "when": "letter_page == 3",
-                                        "node": {
+                                  "justifySelf": "center",
+                                  "place": {"column": 1, "row": 1},
+                                  "children": [
+                                    {
+                                      "kind": "element",
+                                      "id": "key-numbers-button",
+                                      "element": {"type": "glyph", "press": "map"},
+                                      "size": {"w": {"px": 7.4}, "h": {"px": 7.4}}
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "id": "key-numbers-face",
+                                      "element": {
+                                        "type": "switch",
+                                        "cases": [
+                                          {
+                                            "when": "letter_page == 3",
+                                            "node": {
+                                              "kind": "element",
+                                              "id": "key-abc",
+                                              "element": {
+                                                "type": "text",
+                                                "value": "ABC",
+                                                "face": {"from": "font", "family": "game", "size": 9.52},
+                                                "color": "#f8f8f8",
+                                                "stroke": {"width": 1.05, "color": "#000073"},
+                                                "even": true,
+                                                "align": "center"
+                                              },
+                                              "size": {"w": "fill"},
+                                              "alignSelf": "center",
+                                              "justifySelf": "center",
+                                              "place": {"column": 1, "row": 1}
+                                            }
+                                          }
+                                        ],
+                                        "otherwise": {
                                           "kind": "element",
-                                          "id": "key-abc",
+                                          "id": "key-123",
                                           "element": {
                                             "type": "text",
-                                            "value": "ABC",
+                                            "value": "123",
                                             "face": {"from": "font", "family": "game", "size": 9.52},
                                             "color": "#f8f8f8",
                                             "stroke": {"width": 1.05, "color": "#000073"},
@@ -4733,30 +4771,10 @@
                                           "justifySelf": "center",
                                           "place": {"column": 1, "row": 1}
                                         }
-                                      }
-                                    ],
-                                    "otherwise": {
-                                      "kind": "element",
-                                      "id": "key-123",
-                                      "element": {
-                                        "type": "text",
-                                        "value": "123",
-                                        "face": {"from": "font", "family": "game", "size": 9.52},
-                                        "color": "#f8f8f8",
-                                        "stroke": {"width": 1.05, "color": "#000073"},
-                                        "even": true,
-                                        "align": "center"
                                       },
-                                      "size": {"w": "fill"},
-                                      "alignSelf": "center",
-                                      "justifySelf": "center",
-                                      "place": {"column": 1, "row": 1}
+                                      "size": {"w": {"px": 26}}
                                     }
-                                  },
-                                  "size": {"w": "fill"},
-                                  "alignSelf": "center",
-                                  "place": {"column": 1, "row": 1},
-                                  "margin": {"left": 12.6}
+                                  ]
                                 }
                               ]
                             },
@@ -4773,45 +4791,49 @@
                               "visible": {"from": "data", "expr": "letter_kind == 3"},
                               "children": [
                                 {
-                                  "kind": "element",
-                                  "id": "key-end-button",
-                                  "element": {"type": "glyph", "press": "pause"},
-                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
-                                  "margin": {"left": 5},
-                                  "alignSelf": "center",
-                                  "justifySelf": "start",
-                                  "place": {"column": 1, "row": 1}
-                                },
-                                {
-                                  "kind": "element",
-                                  "id": "key-end-word",
-                                  "element": {
-                                    "type": "text",
-                                    "value": {
-                                      "words": {
-                                        "en": "End",
-                                        "de": "Fertig",
-                                        "es": "Fin",
-                                        "fr": "Fin",
-                                        "it": "Fine",
-                                        "ja": "おわり",
-                                        "nl": "Klaar",
-                                        "pl": "Koniec",
-                                        "pt": "Fim",
-                                        "sv": "Klar"
-                                      }
-                                    },
-                                    "face": {"from": "font", "family": "game", "size": 11.2},
-                                    "color": "#f8f8f8",
-                                    "stroke": {"width": 1.05, "color": "#000073"},
-                                    "even": true,
-                                    "align": "center"
-                                  },
-                                  "size": {"w": "fill"},
+                                  "kind": "container",
+                                  "id": "key-end-pair",
+                                  "direction": "row",
+                                  "align": "center",
+                                  "gap": {"x": 3.4},
                                   "alignSelf": "center",
                                   "justifySelf": "center",
                                   "place": {"column": 1, "row": 1},
-                                  "margin": {"left": 12.6}
+                                  "children": [
+                                    {
+                                      "kind": "element",
+                                      "id": "key-end-button",
+                                      "element": {"type": "glyph", "press": "pause"},
+                                      "size": {"w": {"px": 7.4}, "h": {"px": 7.4}}
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "id": "key-end-word",
+                                      "element": {
+                                        "type": "text",
+                                        "value": {
+                                          "words": {
+                                            "en": "End",
+                                            "de": "Fertig",
+                                            "es": "Fin",
+                                            "fr": "Fin",
+                                            "it": "Fine",
+                                            "ja": "おわり",
+                                            "nl": "Klaar",
+                                            "pl": "Koniec",
+                                            "pt": "Fim",
+                                            "sv": "Klar"
+                                          }
+                                        },
+                                        "face": {"from": "font", "family": "game", "size": 11.2},
+                                        "color": "#f8f8f8",
+                                        "stroke": {"width": 1.05, "color": "#000073"},
+                                        "even": true,
+                                        "align": "center"
+                                      },
+                                      "size": {"w": {"px": 34}}
+                                    }
+                                  ]
                                 }
                               ]
                             },

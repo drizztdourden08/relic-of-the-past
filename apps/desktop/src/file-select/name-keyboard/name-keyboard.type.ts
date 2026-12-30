@@ -5,7 +5,7 @@ type ShiftState = 'off' | 'once' | 'held';
 
 type NameKeyId = 'shift' | 'numbers' | 'erase' | 'space' | 'left' | 'right' | 'end' | 'back';
 
-interface KeyboardState { side: KeyboardSide; shift: ShiftState }
+interface KeyboardState { side: KeyboardSide; shift: ShiftState; at: string | null; isTyped: boolean }
 
 interface NameKey {
   id: string;
@@ -17,7 +17,7 @@ interface NameKey {
   isOn: boolean;
 }
 
-interface NameKeyboard { keys: readonly NameKey[]; wide: number; tall: number }
+interface NameKeyboard { keys: readonly NameKey[]; wide: number; tall: number; page: number }
 
 type LetterWords = ReadonlyMap<string, number>;
 
