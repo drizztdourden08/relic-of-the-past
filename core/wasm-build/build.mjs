@@ -38,7 +38,7 @@ const hookSrcs = [
   'upgrade_grants', 'progressive_grants', 'scripted_grants', 'pond_plan', 'pond_toss_draw', 'pond_gem_tiles', 'pond_probes', 'wish_pond_plan', 'wish_pond_visit', 'pond_demands', 'pond_toss_queue', 'pond_demand_items', 'pond_demand_toss', 'pond_demand_visit',
   'capacity_profile', 'wallet_grants',
   'capacity_progressive', 'capacity_fixed_lines', 'capacity_probes', 'upgrade_icon', 'upgrade_bonus', 'gear_icon',
-  'prize_grants', 'prize_probes', 'boss_receipt_gate', 'boss_exit_gate', 'prize_presentation', 'crystal_scene', 'map_prize_marks', 'fairy_proximity',
+  'prize_grants', 'prize_probes', 'boss_receipt_gate', 'boss_exit_gate', 'prize_presentation', 'crystal_scene', 'map_prize_marks', 'map_moved_marks', 'fairy_proximity',
   'dungeon_item_grants', 'key_bundles', 'universal_keys', 'seed_goal', 'seed_goal_picture', 'start_items', 'start_gear', 'start_gear_tiers', 'dungeon_item_probes', 'two_lock_doors', 'sprite_replace_probe',
   'player_sprite', 'player_sprite_map', 'transition_events', 'state_queries_combat', 'state_queries_oam',
   'state_queries_pose', 'zspr', 'other_players', 'other_players_pose', 'other_players_block', 'other_players_sheets', 'other_players_palette', 'other_players_line', 'shared_progress', 'shared_progress_values', 'shared_progress_room', 'shared_progress_draw', 'shared_progress_area', 'shared_progress_pickups',
