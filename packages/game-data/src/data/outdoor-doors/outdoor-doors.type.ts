@@ -4,6 +4,7 @@ interface DoorKind {
   color: `#${string}`;
   strength: number;
   reach: number;
+  thin?: boolean;
   holes?: [red: number, green: number, blue: number][];
 }
 

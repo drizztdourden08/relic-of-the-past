@@ -73,7 +73,6 @@ interface OpenHole {
 interface SpotLamp {
   x: number;
   y: number;
-  height: number;
   radius: number;
   strength: number;
   color: string;

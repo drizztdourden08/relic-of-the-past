@@ -1,11 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import { HOLE_CORE } from './windows.constants';
-
-const thickOnly = (isHole: Uint8Array, width: number): Uint8Array => {
+const thickOnly = (isHole: Uint8Array, width: number, core: number): Uint8Array => {
   const thick = new Uint8Array(isHole.length), rows = isHole.length / width;
-  const block = (cell: number): number[] => Array.from({ length: HOLE_CORE * HOLE_CORE }, (_, at) => cell + Math.floor(at / HOLE_CORE) * width + (at % HOLE_CORE));
-  for (let row = 0; row + HOLE_CORE <= rows; row += 1) {
-    for (let col = 0; col + HOLE_CORE <= width; col += 1) {
+  const block = (cell: number): number[] => Array.from({ length: core * core }, (_, at) => cell + Math.floor(at / core) * width + (at % core));
+  for (let row = 0; row + core <= rows; row += 1) {
+    for (let col = 0; col + core <= width; col += 1) {
       const cells = block(row * width + col);
       if (cells.every((cell) => isHole[cell] === 1)) for (const cell of cells) thick[cell] = 1;
     }
@@ -13,8 +11,8 @@ const thickOnly = (isHole: Uint8Array, width: number): Uint8Array => {
   return thick;
 };
 
-const widestHole = (isHole: Uint8Array, width: number): number[] => {
-  const left = thickOnly(isHole, width);
+const widestHole = (isHole: Uint8Array, width: number, core: number): number[] => {
+  const left = thickOnly(isHole, width, core);
   let widest: number[] = [];
   for (const first of left.keys()) {
     if (left[first] !== 1) continue;

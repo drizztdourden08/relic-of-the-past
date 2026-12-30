@@ -11,7 +11,7 @@ const sceneLamps = (objects: readonly FoundObject[], screen: ScreenShadowData, s
     ...lamp, isWindow: true, hours: hoursOf.get(key), x: x + (isMirrored ? object.cols * TILE_PX - lamp.x : lamp.x), y: y + lamp.y,
   })));
   const byPlace = new Map(ofBuildings.map((lamp) => [`${String(lamp.x)},${String(lamp.y)}`, lamp]));
-  const ofDoors = spots.flatMap(({ habit, seed, lamp }): SceneLamp[] => (lamp ? [{ ...lamp, isWindow: true, hours: { habit, seed } }] : []));
+  const ofDoors = spots.flatMap(({ habit, seed, lamp }): SceneLamp[] => (lamp ? [{ ...lamp, height: 0, isWindow: true, isDoor: true, hours: { habit, seed } }] : []));
   return [...screen.lamps, ...byPlace.values(), ...ofDoors];
 };
 
