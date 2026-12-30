@@ -1,4 +1,6 @@
 /* @layer shared-game-data @kind types */
+import type { WindowGlow, WindowTiles } from '../outdoor-windows';
+
 type RoomLightKind =
   | 'wall-lamp' | 'torch' | 'brazier' | 'bowl' | 'shell' | 'eyes' | 'window' | 'opening' | 'daylight' | 'door' | 'furnace' | 'lava'
   | 'crystal' | 'star';
@@ -7,14 +9,15 @@ type RoomLightWay = 'south' | 'north' | 'east' | 'west' | 'up';
 
 type RoomPlace = 'house' | 'shop' | 'castle' | 'dungeon' | 'cave' | 'special';
 
-interface RoomLightDrawing {
+interface RoomLightDrawing extends Partial<WindowTiles> {
   id: string;
   kind: RoomLightKind;
   width: number;
   height: number;
   center: [x: number, y: number];
   above: number;
-  glow: [x: number, y: number][];
+  glow: WindowGlow[];
+  isOpen?: boolean;
 }
 
 type RoomLightRow = [drawing: number, x: number, y: number, faces: RoomLightWay, turn: number, isLower: number];
