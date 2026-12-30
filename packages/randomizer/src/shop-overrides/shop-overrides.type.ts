@@ -2,7 +2,6 @@
 interface ShopSlotTarget {
   slotIndex: number;
   roomId: number;
-  entrance: number;
   owArea: number;
   subtype: number;
   depthIndex: number;

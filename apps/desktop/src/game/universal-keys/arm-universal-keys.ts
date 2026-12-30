@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { ENTRANCE_ANY, OW_AREA_ANY, getModule } from '@rotp/game-core';
+import { OW_AREA_ANY, getModule } from '@rotp/game-core';
 import { UNIVERSAL_KEY } from '@rotp/game-data';
 import { CANONICAL_SLOTS, KEY_SHOPS, itemKeyName, resolveLocalItemId } from '@rotp/randomizer';
 import type { UniversalKeys } from '@rotp/randomizer';
@@ -19,9 +19,9 @@ const armUniversalKeys = (keys?: UniversalKeys): void => {
     const index = KEY_SHOPS.find(({ id }) => id === shop)?.slot;
     const slot = CANONICAL_SLOTS.find(({ canonicalIndex }) => canonicalIndex === index);
     if (slot === undefined) continue;
-    const { canonicalIndex, roomId, entrance, owArea, subtype } = slot;
+    const { canonicalIndex, roomId, owArea, subtype } = slot;
     setShopSlotOverride({
-      slotIndex: canonicalIndex, roomId, entrance: entrance ?? ENTRANCE_ANY, owArea: owArea ?? OW_AREA_ANY, subtype,
+      slotIndex: canonicalIndex, roomId, owArea: owArea ?? OW_AREA_ANY, subtype,
       depthIndex: 0, depth: ENDLESS_DEPTH, currency: RUPEES, amount: price,
     }, keyId);
   }

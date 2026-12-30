@@ -13,14 +13,13 @@ static ShopSlotOverride g_shop_overrides[MAX_SHOP_OVERRIDES];
 static int g_shop_override_count = 0;
 
 // Whether this entry names the spot the game is drawing right now. The three shop fields
-// narrow in order (room, then the entrance walked through, then the overworld area that
-// entrance was taken from) and each may be "any" for a shop the earlier fields already
-// pin down on their own. In a seed that moves doors the area is the one of the shop's own door, so the
-// shelves stay with the shop.
+// narrow in order: the room, then the overworld area Link came in from, "any" for a shop that is alone in
+// its room. In a seed that moves doors the area is the one of the shop's own door, so the shelves stay with
+// the shop. The entrance he used is no part of the key: a cave with several mouths leads to its shop from
+// each of them.
 static bool EntryKeyMatches(const ShopSlotOverride *entry, uint8 subtype) {
   if (!entry->armed || entry->subtype != subtype) return false;
   if (entry->room_id != GameHook_RoomInPlay()) return false;
-  if (entry->entrance >= 0 && (uint8)entry->entrance != which_entrance) return false;
   return entry->ow_area < 0 || entry->ow_area == GameHook_AreaOfPlace(BYTE(overworld_area_index_exit));
 }
 
@@ -54,7 +53,7 @@ bool ShopSlotSoldOut(const ShopSlotOverride *entry) {
 // Record-only setter, the shared contract: gates latch a frame after the host writes
 // them, so they are enforced at the application site, never here.
 EMSCRIPTEN_KEEPALIVE
-void WasmSetShopSlotOverride(int slot_index, int room_id, int entrance, int ow_area, int subtype,
+void WasmSetShopSlotOverride(int slot_index, int room_id, int ow_area, int subtype,
                              int depth_index, int depth, int currency, int amount,
                              int new_item, int msg, int fire_id) {
   if (g_shop_override_count >= MAX_SHOP_OVERRIDES) {
@@ -69,7 +68,6 @@ void WasmSetShopSlotOverride(int slot_index, int room_id, int entrance, int ow_a
     1,
     (uint8)slot_index,
     (uint16)room_id,
-    (int16)entrance,
     (int16)ow_area,
     (uint8)subtype,
     (uint8)depth_index,
@@ -80,8 +78,8 @@ void WasmSetShopSlotOverride(int slot_index, int room_id, int entrance, int ow_a
     (int16)msg,
     (int16)fire_id,
   };
-  printf("[Randomizer] Armed shop slot override: room=0x%03x ent=%d area=%d sub=%d step=%d/%d -> 0x%02x\n",
-         room_id, entrance, ow_area, subtype, depth_index + 1, depth, new_item);
+  printf("[Randomizer] Armed shop slot override: room=0x%03x area=%d sub=%d step=%d/%d -> 0x%02x\n",
+         room_id, ow_area, subtype, depth_index + 1, depth, new_item);
 }
 
 EMSCRIPTEN_KEEPALIVE
