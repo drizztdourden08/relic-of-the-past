@@ -5,11 +5,13 @@ import type { AreaPixels } from '../area-tiles';
 import { bridgeCells } from './bridge-cells';
 import { easeShores } from './ease-shores';
 import { easeSteps } from './ease-steps';
+import { fullBrims } from './full-brims';
 import { handLevels } from './hand-levels';
 import { SKY_LEVEL } from './height-scene.constants';
 import type { LevelCell } from './height-scene.type';
 import { levelWaters } from './level-waters';
 import { liftShores } from './lift-shores';
+import { steepFalls } from './steep-falls';
 
 const tileLevels = (area: AreaPixels, { screenId, levels, bridges = [] }: ScreenShadowData, waterLevel: number): LevelCell[] => {
   const ground = groundLevelsOf(screenId);
@@ -19,7 +21,7 @@ const tileLevels = (area: AreaPixels, { screenId, levels, bridges = [] }: Screen
     if (cell === 'sky') return SKY_LEVEL;
     return typeof cell === 'number' ? cell - ground.base : cell;
   });
-  const open = known.map((cell, at) => (isDeck.has(at) ? null : cell));
+  const open = steepFalls(fullBrims(known, area), area).map((cell, at) => (isDeck.has(at) ? null : cell));
   const out = easeShores(area, easeSteps(area, liftShores(levelWaters(open, area), area)));
   for (const deck of decks) out[deck] = known[deck] ?? null;
   const isBuilt = new Set<number>();
