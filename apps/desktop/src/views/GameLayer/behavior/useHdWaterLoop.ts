@@ -35,7 +35,7 @@ const useHdWaterLoop = (params: WaterLoopParams): void => {
     onFrame: ({ renderer, fxCanvas, time }) => {
       const pace = paceRef.current, isLit = shadowCanvasRef.current?.hidden === false;
       const draw = { renderer, canvas: fxCanvas, picture: fxCanvasRef.current, step: pace.step };
-      roomWaterRef.current = () => waterOfRoom(draw);
+      roomWaterRef.current = (plain) => waterOfRoom({ ...draw, plain });
       const isDrawn = drawHdWater({ ...draw, isLit });
       const isResting = waterFeed.scene !== null && pace.step >= PICTURE_STEPS.length;
       if (isDrawn || isResting) keepPace(pace, time);

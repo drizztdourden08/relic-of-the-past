@@ -30,7 +30,7 @@ vec3 bodyOf(vec2 at, Sheet sheet) {
   float here = clumpsAt(at, air, sheet);
   float lit = here - clumpsAt(at + vec2(1.6, 0.0), air, sheet) + 0.7 * (here - clumpsAt(at, airTime(sheet.top + 2.0), sheet));
   float veil = smoothstep(0.24, 0.74, veilAt(at, air, sheet.rhythm * 40.0));
-  vec3 back = mix(sheet.rock, fallTone(0.3 + 3.9 * veil), 0.62 + 0.28 * smoothstep(0.0, 7.0, sheet.side) - 0.14 * down);
+  vec3 back = mix(sheet.rock, fallTone(0.3 + 3.9 * veil), min(sheet.inner, sheet.side + 2.0) < 3.0 ? 1.0 : 0.62 + 0.28 * smoothstep(0.0, 7.0, sheet.side) - 0.14 * down);
   float body = here - 0.325 - 0.03 * down;
   if (body < 0.0) return back;
   float level = 2.6 + body * 7.6 + lit * 8.0 - 0.5 * down;
