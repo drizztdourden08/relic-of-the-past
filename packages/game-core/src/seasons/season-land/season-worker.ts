@@ -1,7 +1,7 @@
-/* @layer renderer-lib @kind logic */
-import { makeSeasonLand } from '@rotp/game-core/season-land';
-import type { SeasonLand, SeasonOrder } from '@rotp/game-core/season-land';
-import type { WorkerAnswer, WorkerSlip } from '../worker-maker';
+/* @layer bridge-wasm @kind logic */
+import type { WorkerAnswer, WorkerSlip } from '../../worker-maker';
+import { makeSeasonLand } from './make-season-land';
+import type { SeasonLand, SeasonOrder } from './season-land.type';
 
 const now: { project: WorkerSlip<SeasonOrder>['project'] } = { project: null };
 

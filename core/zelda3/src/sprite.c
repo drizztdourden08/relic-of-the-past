@@ -1128,7 +1128,7 @@ void Sprite_Main() {  // 868328
     ancilla_floor[4] = 0;
     Sprite_ProximityActivation();
   }
-  is_in_dark_world = (savegame_is_darkworld != 0);
+  is_in_dark_world = (GameHook_WorldOfPlace(savegame_is_darkworld) != 0);
   if (submodule_index == 0)
     drag_player_x = drag_player_y = 0;
   Oam_ResetRegionBases();
