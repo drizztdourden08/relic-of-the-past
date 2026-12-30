@@ -3281,6 +3281,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.pixel-perfect': Record<never, never>;
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
     'data-manager:settings-sections.label.hd-weather': Record<never, never>;
+    'data-manager:settings-sections.label.rain-showers': Record<never, never>;
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
@@ -5372,7 +5373,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:glyph-pack.name.generic': Record<never, never>;
     'hud-editor:glyph-pack.name.arrows': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
-    'hud-editor:layout.name.modern-stream': Record<never, never>;
+    'hud-editor:layout.name.modern-large': Record<never, never>;
     'hud-editor:preset-bar.meta.built-in': Record<never, never>;
     'hud-editor:preset-bar.meta.custom': Record<never, never>;
     'hud-editor:editor-toolbar.text.into': { target: string | number };
@@ -12346,6 +12347,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
     'search-words:setting.postProcessingShadows': Record<never, never>;
     'search-words:setting.hdWeather': Record<never, never>;
+    'search-words:setting.rainShowers': Record<never, never>;
     'search-words:setting.lightTime': Record<never, never>;
     'search-words:setting.lightDayMinutes': Record<never, never>;
     'search-words:setting.lightHour': Record<never, never>;
@@ -12753,6 +12755,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:light-and-shadows.description': Record<never, never>;
     'settings-graphics:hd-weather.label': Record<never, never>;
     'settings-graphics:hd-weather.description': Record<never, never>;
+    'settings-graphics:rain-showers.label': Record<never, never>;
+    'settings-graphics:rain-showers.description': Record<never, never>;
+    'settings-graphics:rain-showers.off': Record<never, never>;
+    'settings-graphics:rain-showers.rare': Record<never, never>;
+    'settings-graphics:rain-showers.normal': Record<never, never>;
+    'settings-graphics:rain-showers.often': Record<never, never>;
     'settings-graphics:light-time.label': Record<never, never>;
     'settings-graphics:light-time.description': Record<never, never>;
     'settings-graphics:light-time.moves': Record<never, never>;
@@ -12967,6 +12975,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:lang-map-labels.description': Record<never, never>;
     'settings-hud:lang-ending-credits.label': Record<never, never>;
     'settings-hud:lang-ending-credits.description': Record<never, never>;
+    'settings-hud:hud-large.label': Record<never, never>;
+    'settings-hud:hud-large.description': Record<never, never>;
     'settings-hud:hud-layout.label': Record<never, never>;
     'settings-hud:hud-layout.description': Record<never, never>;
     'settings-hud:section.hud-maps.title': Record<never, never>;

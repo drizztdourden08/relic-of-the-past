@@ -4,7 +4,7 @@ import { TILE_PX, tileReader } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
 import { floorCells } from './floor-cells';
 import { floorPicture } from './floor-picture';
-import { LEFT_PIXEL, ROOM_TILES } from './room-scene.constants';
+import { BARE_WALLS, LEFT_PIXEL, ROOM_TILES } from './room-scene.constants';
 import type { RoomFloor, ShownTiles, TilePixel } from './room-scene.type';
 import { screenColor } from './screen-color';
 
@@ -20,9 +20,11 @@ const floorUnder = (tiles: AreaTiles, shown: ShownTiles): TilePixel[] => {
       return [{ x: (cell % ROOM_TILES) * TILE_PX + x, y: Math.floor(cell / ROOM_TILES) * TILE_PX + y, color: screenColor(Number(color)) }];
     });
   };
+  const { attributes } = tiles;
+  const isAtWall = (cell: number): boolean => BARE_WALLS.has(attributes[(words[cell + ROOM_TILES] ?? 0) % attributes.length] ?? 0);
   return Array.from(words).flatMap((word, cell) => {
     const rows = furnitureShadeOf(tileOf(word).hash);
-    return rows ? pixelsOf(cell, rows) : [];
+    return rows && !isAtWall(cell) ? pixelsOf(cell, rows) : [];
   });
 };
 

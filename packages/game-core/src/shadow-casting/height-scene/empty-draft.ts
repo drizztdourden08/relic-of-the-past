@@ -13,6 +13,7 @@ const emptyDraft = (width: number, height: number): SceneDraft => {
     hangFrom: new Float32Array(cells),
     hangTo: new Float32Array(cells),
     hangLeaves: new Uint8Array(cells),
+    hangAbove: new Float32Array(cells).fill(NaN),
     leaves: new Uint8Array(cells),
     planLeaves: new Uint8Array(cells),
     tint: null,

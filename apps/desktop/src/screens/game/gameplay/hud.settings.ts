@@ -62,7 +62,7 @@ const sections: SectionDef[] = [
       { key: 'hudMode', label: msg('settings-hud:hud-mode.label'), description: msg('settings-hud:hud-mode.description'), hint: msg('settings-hud:hud-mode.hint'), keywords: 'hud mode original enhanced overlay', control: { kind: 'choice', options: drawChoices } },
       { key: 'hudEnhancedParts', label: msg('settings-hud:hud-enhanced-parts.label'), description: msg('settings-hud:hud-enhanced-parts.description'), keywords: 'hud parts main pause enhanced toggle', control: { kind: 'multi', options: enhancedParts } },
       { key: 'hudStyle', label: msg('settings-hud:hud-style.label'), description: msg('settings-hud:hud-style.description'), keywords: 'hud style original modern theme sprites widescreen pause menu control scheme slots' },
-      { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom', visible: hudLayoutOffered },
+      { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom large clear big bold text small screen video stream', visible: hudLayoutOffered },
       { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'hud streamer mode stream hide hides player names server address room code seed spoiler save panel privacy' },
       { key: 'hudRatio', label: msg('settings-hud:hud-ratio.label'), description: msg('settings-hud:hud-ratio.description'), keywords: 'hud ratio aspect match widescreen' },
     ],

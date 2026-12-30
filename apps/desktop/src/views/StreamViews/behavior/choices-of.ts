@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { SelectOption } from '@drizztdourden08/tessera/primitives';
 import type { OptionValue, RouteOption } from '@rotp/stream-views';
+import { isLargeLayout } from '@rotp/hud';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { KEYBOARD_KEY } from '@app/input-display';
 import { ACTIVE_DEVICE, COLOR_PRESETS, LAYOUT_ID_SHAPE } from '../StreamViews.constants';
@@ -21,7 +22,7 @@ const colorChoices = (current: OptionValue, { t }: ChoiceContext): SelectOption[
 
 const layoutChoices = ({ t, layouts }: ChoiceContext): SelectOption[] => [
   { value: '', label: t('stream-views:option.layout.app') },
-  ...layouts.filter(({ id }) => LAYOUT_ID_SHAPE.test(id)).map((layout) => ({ value: layout.id, label: layoutLabel(layout, t) })),
+  ...layouts.filter(({ id }) => LAYOUT_ID_SHAPE.test(id) && !isLargeLayout(id)).map((layout) => ({ value: layout.id, label: layoutLabel(layout, t) })),
 ];
 
 const deviceChoices = (current: OptionValue, { t, pads }: ChoiceContext): SelectOption[] => {

@@ -9,6 +9,7 @@ import { amongPixels } from './among-pixels';
 import { floorUnder } from './floor-under';
 import { flameLamps } from './flame-lamps';
 import { glassPixels } from './glass-pixels';
+import { hangWalks } from './hang-walks';
 import { markFires } from './mark-fires';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
@@ -29,6 +30,7 @@ import { withStanding } from './with-standing';
 const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
   const { tiles, shown, kinds, lights, added, fix } = work, surround = surroundPixels(tiles, fix.surround ?? []);
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
+  hangWalks(draft, work.room);
   const outside = outsideCells(levels.isRoof, fix);
   markRoof(draft.sky, outside);
   outsidePixels(draft.sky, outside, shown.pictures);

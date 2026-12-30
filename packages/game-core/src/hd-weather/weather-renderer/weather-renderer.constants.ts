@@ -7,6 +7,10 @@ const MIST_COLOR: Color = [0.44, 0.52, 0.5];
 const DARK_WORLD_MIST: Color = [0.42, 0.41, 0.38];
 const THICKNESS = { dark: 1, light: 0.36 } as const;
 const CANOPY_SHADE: Color = [0.27, 0.34, 0.28];
+const GLOOM_COLOR: Color = [0.6, 0.66, 0.74];
+const CLOUD_DEEP = { day: 0.22, night: 0.15, underLeaves: 0.7 } as const;
+const CLOUD_GROWTH = { thicker: 1.25, wider: 4 } as const;
+const DAMP = { story: { soil: 0.42, other: 0.14 }, shower: { soil: 0.24, other: 0.13 } } as const;
 const LAMP_COLOR: Color = [0.5, 0.31, 0.13];
 const LAMP_REACH = 78;
 const LINK_MIDDLE = { x: 8, y: 14 } as const;
@@ -14,5 +18,5 @@ const LAMP_FLICKER = { least: 0.9, share: 0.1, perMs: 1 / 90 } as const;
 const LIT_SHARE = 2;
 
 export {
-  CANOPY_SHADE, DARK_WORLD_MIST, DARK_WORLD_NIGHT, LAMP_COLOR, LAMP_FLICKER, LAMP_REACH, LINK_MIDDLE, LIT_SHARE, MIST_COLOR, NIGHT_COLOR, THICKNESS,
+  CANOPY_SHADE, CLOUD_DEEP, CLOUD_GROWTH, DAMP, DARK_WORLD_MIST, DARK_WORLD_NIGHT, GLOOM_COLOR, LAMP_COLOR, LAMP_FLICKER, LAMP_REACH, LINK_MIDDLE, LIT_SHARE, MIST_COLOR, NIGHT_COLOR, THICKNESS,
 };
