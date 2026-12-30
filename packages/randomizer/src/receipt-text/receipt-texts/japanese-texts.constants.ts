@@ -95,6 +95,12 @@ const JAPANESE_TEXTS: TranslatedTexts = {
       bee: { other: 'ハチの ビン{count}本' },
     },
     pronoun: null,
+    free: {
+      ask: ['おくりものが あります。 これは ただです。', 'これは ただです。'],
+      prompt: ['うけとりますか?'],
+      yes: 'うけとる',
+      award: ['この おくりものを どうぞ。'],
+    },
     itemAsk: [
       'おくりものが あります。 まず {item}を 見せて ください。 すぐに おかえしします。',
       'まず {item}を 見せて ください。 すぐに おかえしします。',

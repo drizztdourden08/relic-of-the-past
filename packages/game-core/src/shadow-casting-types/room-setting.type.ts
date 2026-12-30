@@ -21,6 +21,7 @@ interface RoomSky {
   tint: string;
   beam: number;
   sky: number;
+  door: number;
   soft: number;
   pane: [red: number, green: number, blue: number];
 }

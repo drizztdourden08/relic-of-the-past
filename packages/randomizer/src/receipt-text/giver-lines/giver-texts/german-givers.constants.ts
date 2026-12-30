@@ -20,6 +20,12 @@ const GERMAN_GIVERS: GiverTexts = {
     yes: '{price} Rubine zahlen',
     no: 'Doch nicht',
   },
+  zoraFree: {
+    ask: ['Wah ha ha! Heute verlange ich nichts dafür: {item}.', 'Das ist umsonst: {item}.'],
+    prompt: ['Was machst du?'],
+    yes: 'Annehmen',
+    no: 'Doch nicht',
+  },
   zoraSells: [
     ['Wah ha ha! Bitte sehr: {item}. Dazu bekommst du noch etwas gratis.', 'Bitte sehr: {item}.'],
     ['Du darfst die magischen Wasserwege nutzen. Sie verbinden Seen und Flüsse.'],
@@ -40,6 +46,12 @@ const GERMAN_GIVERS: GiverTexts = {
   mazeRace: [['Geschafft! Glückwunsch! Das hier gehört jetzt dir: {item}!', 'Geschafft! Für dich: {item}!']],
   merchantOffers: {
     ask: ['Nur herbei! Heute für lächerliche {price} Rubine: {item}!', 'Für {price} Rubine: {item}!'],
+    prompt: ['Interesse?'],
+    yes: 'Ich nehme es',
+    no: 'Brauche ich nicht',
+  },
+  merchantFree: {
+    ask: ['Nur herbei! Das hier kostet nichts: {item}!', 'Das ist umsonst: {item}!'],
     prompt: ['Interesse?'],
     yes: 'Ich nehme es',
     no: 'Brauche ich nicht',

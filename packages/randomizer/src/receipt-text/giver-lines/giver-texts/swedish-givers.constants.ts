@@ -20,6 +20,12 @@ const SWEDISH_GIVERS: GiverTexts = {
     yes: 'Betala {price} rupier',
     no: 'Nej, det räcker',
   },
+  zoraFree: {
+    ask: ['Wah ha ha! I dag begär jag inget för detta: {item}.', 'Detta är gratis: {item}.'],
+    prompt: ['Vad gör du?'],
+    yes: 'Ta emot det',
+    no: 'Nej, det räcker',
+  },
   zoraSells: [
     ['Wah ha ha! Varsågod: {item}. Och du får något gratis på köpet.', 'Varsågod: {item}.'],
     ['Du får använda de magiska vattenvägarna. De binder ihop sjöar och floder.'],
@@ -40,6 +46,12 @@ const SWEDISH_GIVERS: GiverTexts = {
   mazeRace: [['Du klarade det! Grattis! Här är ditt pris: {item}!', 'Grattis! Till dig: {item}!']],
   merchantOffers: {
     ask: ['Kom och titta! Till salu för bara {price} rupier: {item}!', 'För {price} rupier: {item}!'],
+    prompt: ['Intresserad?'],
+    yes: 'Jag tar det',
+    no: 'Behövs inte',
+  },
+  merchantFree: {
+    ask: ['Kom och titta! Detta kostar ingenting: {item}!', 'Detta är gratis: {item}!'],
     prompt: ['Intresserad?'],
     yes: 'Jag tar det',
     no: 'Behövs inte',
