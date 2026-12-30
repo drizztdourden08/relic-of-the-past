@@ -2,6 +2,7 @@
 import type { ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
+import type { PlacedWindow, SceneWindows, WindowHours } from '../windows';
 
 type LevelCell = number | null | 'cliff' | 'eased';
 
@@ -71,6 +72,27 @@ interface SceneLamp {
   strength: number;
   color: string;
   isWindow?: boolean;
+  hours?: WindowHours;
+}
+
+interface SceneWindow {
+  x: number;
+  y: number;
+  faces: readonly [across: number, down: number];
+  foot: number;
+  halfWidth: number;
+  hasGlass: boolean;
+  gain: number;
+  color: readonly [red: number, green: number, blue: number];
+  share: number;
+}
+
+interface LampPicture {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  data: Uint8Array;
 }
 
 interface LightScene {
@@ -83,6 +105,10 @@ interface LightScene {
   lamps: SceneLamp[];
   highest: number;
   land: Uint8ClampedArray | null;
+  panes: SceneWindows | null;
+  windows: readonly SceneWindow[];
+  glass: Uint8Array | null;
+  added: Uint8Array | null;
 }
 
 interface SceneDraft {
@@ -118,6 +144,7 @@ type SceneStep = () => SceneStep | LightScene;
 interface DrawnObjects {
   draft: SceneDraft;
   lamps: SceneLamp[];
+  placed: PlacedWindow[];
 }
 
 type LaidGround = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'>;
@@ -170,6 +197,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint, WallInk,
 };

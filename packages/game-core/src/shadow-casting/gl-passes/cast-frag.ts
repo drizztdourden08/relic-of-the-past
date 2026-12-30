@@ -23,6 +23,7 @@ uniform uint u_cast;
 uniform float u_share;
 uniform float u_isLamp;
 uniform float u_isWhole;
+uniform float u_isUnder;
 uniform vec3 u_lamp;
 const float FOOT_DEPTH = 1.5;
 ${STANDS_AT}
@@ -48,6 +49,7 @@ void main() {
   if (distance(area, land) > 0.6 && !isPast(v_at)) discard;
   vec3 at = standsAt(land, texelFetch(u_surface, ivec2(land), 0)) + vec3(area - land, 0.0);
   float step = at.z - u_foot.z;
+  if (u_isUnder > 0.5 && step > 6.0) discard;
   float shade = bodyShadow(at, sign(step) * max(0.0, abs(step) - 7.0));
   if (u_isTint > 0.5) {
     if (shade < 0.06) discard;

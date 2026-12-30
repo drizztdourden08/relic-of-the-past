@@ -92,6 +92,6 @@ void GameHook_LightSceneLine(const Ppu *ppu, int y) {
     const uint8 cast = LightCast_OfSlot(s_owner_line[first + x] - 1);
     out[0] = LayerOf(z[x]);
     out[1] = cast;
-    if (cast != kLightCast_None) LightCast_Grow(cast, x, row);
+    if (cast != kLightCast_None) LightCast_Grow(cast, x, row, out[0] == kLightLayer_Ground || out[0] == kLightLayer_GroundOver);
   }
 }

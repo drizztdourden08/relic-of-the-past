@@ -20,7 +20,7 @@ const roomLevels = ({ pictures, kinds, isLower }: ShownTiles): RoomLevels => {
   const lower = joinedFloors(kinds, isLower);
   const floorAt = (cell: number): number => (lower[cell] ? LOWER_FLOOR : 0);
   return {
-    isRoof, isStanding,
+    isRoof, isStanding, isWall,
     tiles: Array.from({ length: ROOM_CELLS }, (_, cell) => {
       if (isWall[cell]) return isRoof[cell] ? ROOF_HEIGHT : null;
       if (kinds[cell] === 'black') return null;

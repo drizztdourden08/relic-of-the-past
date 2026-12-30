@@ -1,8 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { Renderer } from './renderer-state.type';
 import type { PlainPicture } from './frame-light.type';
+import type { WaterOver } from './renderer.type';
 
-const uploadPlain = ({ gl, plain }: Renderer, { data, width, height }: PlainPicture, painted: TexImageSource | null): void => {
+const uploadPlain = ({ gl, plain }: Renderer, room: PlainPicture, waterOver: WaterOver | null): void => {
+  const { data, width, height } = room, painted = waterOver?.(room) ?? null;
   gl.activeTexture(gl.TEXTURE0);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.bindTexture(gl.TEXTURE_2D, plain);

@@ -8,6 +8,7 @@
 #include "game_hooks_internal.h"
 #include "light_parts.h"
 #include "light_scene.h"
+#include "light_scene_bodies.h"
 #include "other_players.h"
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
@@ -18,9 +19,18 @@ enum {
   kLinkSlots = 12,
   kHidden = 0xf0,
   kArmosKnight = 0x53,
+  kPixelShare = 64,
 };
 
+typedef struct CastFeet {
+  int pixels, covered;
+} CastFeet;
+
 static LightCast s_cast[kLightCast_Max];
+static uint8 s_cast_body[kLightCast_Max];
+// How many pixels of the lowest rows there are and how many the picture covers. Each row counts twice as
+// much as the one above it.
+static CastFeet s_feet[kLightCast_Max];
 static int s_count;
 static uint8 s_of_slot[kOwners];
 static uint16 s_hidden_word[kSlots];
@@ -37,8 +47,15 @@ uint8 LightCast_OfSlot(int slot) {
   return slot < 0 || slot >= kOwners ? kLightCast_None : s_of_slot[slot];
 }
 
-void LightCast_Grow(uint8 cast, int x, int y) {
+void LightCast_Grow(uint8 cast, int x, int y, bool is_covered) {
   LightCast *c = &s_cast[cast - 1];
+  CastFeet *feet = &s_feet[cast - 1];
+  if (y > c->bottom) {
+    feet->pixels /= 2;
+    feet->covered /= 2;
+  }
+  feet->pixels += kPixelShare;
+  if (is_covered) feet->covered += kPixelShare;
   if (x < c->left) c->left = (int16)x;
   if (x > c->right) c->right = (int16)x;
   if (y < c->top) c->top = (int16)y;
@@ -54,10 +71,12 @@ static int HeightOf(int kind, int slot) {
   return 0;
 }
 
-static uint8 NumberOf(int kind, int id, int slot) {
+static uint8 NumberOf(int kind, int id, int slot, uint8 body) {
   for (int i = 0; i < s_count; i++)
-    if (s_cast[i].kind == kind && s_cast[i].slot == slot) return (uint8)(i + 1);
+    if (s_cast[i].kind == kind && s_cast[i].slot == slot && s_cast_body[i] == body) return (uint8)(i + 1);
   if (s_count == kLightCast_Max) return kLightCast_None;
+  s_cast_body[s_count] = body;
+  s_feet[s_count] = (CastFeet){0, 0};
   s_cast[s_count] = (LightCast){
     .kind = (int16)kind,
     .id = (int16)id,
@@ -141,7 +160,7 @@ static void AddOthers(const Ppu *ppu) {
   if (!g_other_players_in_frame) return;
   OtherSprite *sprite = OtherLine_All();
   for (int i = OtherLine_Count(); i > 0; i--, sprite++) {
-    const uint8 number = NumberOf(kLightCast_Other, sprite->player, sprite->player);
+    const uint8 number = NumberOf(kLightCast_Other, sprite->player, sprite->player, kLightBody_Whole);
     if (number == kLightCast_None) continue;
     s_of_slot[kSlots + sprite->player] = number;
     s_cast[number - 1].height = (int16)JumpHeight(sprite->height);
@@ -155,13 +174,15 @@ void LightCast_Begin(Ppu *ppu) {
   const int link = sort_sprites_offset_into_oam_buffer >> 2;
   s_count = s_hidden_count = 0;
   memset(s_of_slot, kLightCast_None, sizeof(s_of_slot));
+  LightBodies_Begin(ppu);
   for (int slot = 0; slot < kSlots; slot++) {
     const OamEnt *entry = (const OamEnt *)&ppu->oam[slot * 2];
     const uint8 *owner = ReplaceWatch_Owner(slot);
     const bool nobody = owner[0] == 0xff;
     const bool is_link = g_oam_player[slot] || (nobody && slot >= link && slot < link + kLinkSlots);
     if (nobody && !is_link) continue;
-    const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0) : NumberOf(owner[0], owner[1], owner[3]);
+    const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0, kLightBody_Whole) : NumberOf(owner[0], owner[1], owner[3], LightBodies_Of(slot));
+    if (number != kLightCast_None && LightBodies_Height(slot) >= 0) s_cast[number - 1].height = (int16)LightBodies_Height(slot);
     if (IsOval(entry, owner)) {
       if (number != kLightCast_None) {
         const int size = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2 + 1)) & 1 ? 16 : 8;
@@ -178,6 +199,7 @@ void LightCast_Begin(Ppu *ppu) {
 }
 
 void LightCast_End(Ppu *ppu) {
+  for (int i = 0; i < s_count; i++) s_cast[i].under = s_feet[i].covered * 2 > s_feet[i].pixels;
   for (int i = 0; i < s_hidden_count; i++) {
     ppu->oam[s_hidden[i] * 2] = s_hidden_word[i];
     ppu->oamHighY[s_hidden[i]] = s_hidden_high[i];

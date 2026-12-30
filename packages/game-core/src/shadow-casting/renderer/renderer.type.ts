@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { GlPass, Layer } from '../gl-passes';
-import type { LightScene } from '../height-scene';
+import type { LampPicture, LightScene } from '../height-scene';
 import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow } from './frame-light.type';
 
 interface StandingCast {
@@ -15,6 +15,7 @@ interface StandingCast {
   height: number;
   top: number;
   upright: number;
+  isUnder: boolean;
 }
 
 interface FrameMask {
@@ -30,13 +31,31 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
+type LightColor = readonly [red: number, green: number, blue: number];
+
+interface RoomDay {
+  way: readonly [across: number, down: number];
+  rise: number;
+  soft: number;
+  sun: LightColor;
+  sky: LightColor;
+  pane: LightColor;
+}
+
 type WaterOver = (plain: PlainPicture) => TexImageSource | null;
 
 interface RoomLook {
   ambient: number;
   flames: number;
+  base: LightColor;
+  corners: number;
+  lamps: number;
+  fire: number;
+  hidesBeyond: boolean;
+  day: RoomDay;
   plain: PlainPicture | null;
   waterOver: WaterOver | null;
+  movedLamps: readonly LampPicture[];
 }
 
 interface LightFrame {
@@ -79,9 +98,11 @@ type Passes = {
   picture: GlPass;
   room: GlPass;
   live: GlPass;
+  beam: GlPass;
   lit: GlPass | null;
   tint: GlPass;
   tintView: GlPass;
+  windows: GlPass;
 };
 
 type SceneTextures = {
@@ -89,7 +110,10 @@ type SceneTextures = {
   plan: WebGLTexture;
   marks: WebGLTexture;
   marksAndLand: WebGLTexture;
+  glass: WebGLTexture;
+  added: WebGLTexture;
   tint: WebGLTexture;
+  windows: WebGLTexture;
 };
 
 type BakedLayers = {
@@ -99,6 +123,7 @@ type BakedLayers = {
   shade: Layer | null;
   tint: Layer | null;
   lamps: Layer | null;
+  beams: Layer | null;
 };
 
 type FrameLayers = {
@@ -122,7 +147,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { light: string; flash: string; lamps: boolean };
+  baked: { light: string; flash: string; lamps: string; beams: string };
   shownFrom: number | null;
   goneFrom: number | null;
 }
@@ -178,6 +203,12 @@ interface PictureLight {
   flash: FrameFlash | null;
 }
 
+interface WindowPower {
+  core: number;
+  halo: number;
+  glint: number;
+}
+
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
@@ -186,6 +217,6 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomDay, RoomLook,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver, WindowPower,
 };

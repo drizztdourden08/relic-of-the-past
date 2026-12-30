@@ -45,7 +45,7 @@
   "item-sheen.description": "Laat items in de wereld ongeveer elke seconde het licht vangen, zodat een voorwerp op de grond opvalt tegen de omgeving",
   "section.enhancements-indoor.title": "Binnen / Dungeons",
   "hide-space-beyond-walls.label": "Ruimte achter muren verbergen",
-  "hide-space-beyond-walls.description": "Maak de ruimte voorbij de muren van een huis, een grot of het heiligdom zwart. De kamer zelf en dungeons blijven onaangeroerd",
+  "hide-space-beyond-walls.description": "Maak de ruimte voorbij de muren van een huis, een grot of het heiligdom zwart. Met Licht en schaduw ook in dungeons",
   "clear-old-room-enemies.label": "Vijanden tussen kamers wissen",
   "clear-old-room-enemies.description": "Als de volgende kamer andere vijandplaatjes gebruikt, verdwijnen de vijanden van de kamer die je verlaat voordat het beeld scrolt. In het originele spel kunnen ze veranderen in verhaspelde blokken",
   "section.appearance.title": "Uiterlijk",
