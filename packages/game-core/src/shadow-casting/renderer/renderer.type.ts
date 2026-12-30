@@ -11,6 +11,7 @@ interface StandingCast {
   halfWidth: number;
   height: number;
   top: number;
+  upright: number;
 }
 
 interface FrameMask {
