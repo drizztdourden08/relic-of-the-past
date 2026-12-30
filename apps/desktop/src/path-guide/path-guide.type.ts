@@ -49,6 +49,7 @@ interface PathLeg {
   hasWork: boolean;
   lock: RouteLock | null;
   trick: LogicTrickId | null;
+  landing: number | null;
   beyond: readonly PathSpot[];
   jumps: readonly number[];
   end: PathEnd;
@@ -102,6 +103,8 @@ interface LegDrawing {
 interface PlaceWatch {
   look: (viewport: ViewportInfo) => boolean;
   wait: () => true;
+  refuse: () => void;
+  hasLeftRefusal: () => boolean;
   place: () => string;
   isSettled: () => boolean;
 }

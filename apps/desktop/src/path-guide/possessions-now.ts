@@ -17,7 +17,7 @@ const doneNow = (): Set<CheckId> => {
   return done;
 };
 
-const possessionsNow = (save: Uint8Array, { palace, asLink }: PathHouse): PathOrder['has'] => {
+const possessionsNow = (save: Uint8Array, { palace, ...now }: PathHouse): PathOrder['has'] => {
   const items = new Set(getCurrentInventory());
   const isSeed = isSeedArmed();
   const seed = getSessionState().placement ?? {};
@@ -27,7 +27,7 @@ const possessionsNow = (save: Uint8Array, { palace, asLink }: PathHouse): PathOr
     sees: items.has(LAMP),
     movesOrnament: isSeed,
     tricks: new Set(isSeed ? tricksThatWork(activeTricks(), seed) : []),
-    asLink,
+    ...now,
     ...possessionsOfSave(save, palace),
   };
 };

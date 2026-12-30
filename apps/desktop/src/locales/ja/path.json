@@ -24,6 +24,7 @@
   "screens.label": "画面の数",
   "screens.description": "あと何画面あるかを小さく表示します。",
   "news.screens": "{count, plural, other {あと#画面}}",
+  "news.fly": "ここから鳥で飛びます：{place}",
   "news.not-yet": "まだそこへは行けません。",
   "news.hidden": "ここに何かが隠されています。",
   "news.unknown": "このチェックへの道は分かっていません。",

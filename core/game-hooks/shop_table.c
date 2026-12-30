@@ -18,7 +18,7 @@ static int g_shop_override_count = 0;
 // pin down on their own.
 static bool EntryKeyMatches(const ShopSlotOverride *entry, uint8 subtype) {
   if (!entry->armed || entry->subtype != subtype) return false;
-  if (entry->room_id != dungeon_room_index) return false;
+  if (entry->room_id != GameHook_RoomInPlay()) return false;
   if (entry->entrance >= 0 && (uint8)entry->entrance != which_entrance) return false;
   return entry->ow_area < 0 || (uint16)entry->ow_area == overworld_area_index_exit;
 }

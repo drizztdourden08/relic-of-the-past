@@ -50,10 +50,19 @@ uint8 TrapLook_Of(uint8 item) {
   return look == kSkullLook ? (uint8)kTrapReceipt : look;
 }
 
-void TrapLook_Bind(uint8 item) {
-  TrapKind kind = (TrapKind)(item - kTrapFirstId);
+static void DrawHeld(TrapKind kind) {
   for (int step = 0; step < kTrapDrawings; step++) TrapReveal_Draw(kind, step, g_held_art[step]);
   g_bound = true;
+}
+
+void TrapLook_StateLoaded(uint8 held) {
+  TrapStart_End();
+  g_bound = false;
+  if (held >= 1 && held <= kTrapKinds) DrawHeld((TrapKind)(held - 1));
+}
+
+void TrapLook_Bind(uint8 item) {
+  DrawHeld((TrapKind)(item - kTrapFirstId));
   TrapStart_Begin();
   memset(g_ram + DECODE_SLOT_ADDR, 0, kTrapPictureBytes);
 }

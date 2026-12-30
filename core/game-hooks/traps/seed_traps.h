@@ -39,6 +39,8 @@ bool SeedTraps_ReceiptPaysNothing(uint8 item);
 // The hold-up receipt of |item| just decoded its tiles.
 void SeedTraps_TilesDecoded(uint8 item);
 void SeedTraps_FrameEnd(void);
+// A save state just replaced the game: what ran before it ends, what it had waiting waits again.
+void SeedTraps_StateLoaded(void);
 
 // ─── trap_effects.c ───
 void TrapEffects_Set(int bees, int seconds, int take);
@@ -55,6 +57,8 @@ uint8 GameHook_TrapPad(uint8 pad);
 uint8 TrapLook_Of(uint8 item);
 void TrapLook_Bind(uint8 item);
 void TrapLook_FrameEnd(void);
+// A save state was loaded with the receipt of trap |held| up (its kind plus one), 0 for none.
+void TrapLook_StateLoaded(uint8 held);
 void TrapLook_WriteWorldArt(uint8 grant);
 uint8 TrapLook_WorldRow(uint8 grant, uint8 native);
 uint8 TrapLook_WorldShape(uint8 grant, uint8 native);

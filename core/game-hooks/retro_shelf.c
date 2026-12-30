@@ -57,7 +57,7 @@ static int g_retro_shelf_count = 0;
 // narrowing fields the armed-shop table keys on (shop_table.c), in the same order.
 static bool ShelfMatches(const RetroShelf *entry, uint8 subtype) {
   if (!entry->armed || entry->subtype != subtype) return false;
-  if (entry->room_id != dungeon_room_index) return false;
+  if (entry->room_id != GameHook_RoomInPlay()) return false;
   if (entry->entrance >= 0 && (uint8)entry->entrance != which_entrance) return false;
   return entry->ow_area < 0 || (uint16)entry->ow_area == overworld_area_index_exit;
 }
