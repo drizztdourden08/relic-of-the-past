@@ -60,6 +60,7 @@ interface EntityLight {
   types: readonly number[];
   states: readonly EntityState[];
   isCarried?: boolean;
+  isSteady?: boolean;
   noticed?: readonly EntityState[];
   spot: EntitySpot;
   kind: string | null;

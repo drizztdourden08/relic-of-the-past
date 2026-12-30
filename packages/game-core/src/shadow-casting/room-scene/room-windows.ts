@@ -2,6 +2,7 @@
 import type { RoomLight } from '@rotp/game-data';
 import { TILE_PX } from '../area-tiles';
 import type { SceneWindow } from '../height-scene';
+import { doorwayWidth } from './doorway-width';
 import { DAYLIGHT_SHARES, DEEPEST_WINDOW, PANE_GAIN, ROOM_TILES, WAYS, WHITE } from './room-scene.constants';
 import type { GlassPixel, RoomLevels } from './room-scene.type';
 
@@ -19,13 +20,16 @@ const gainOf = (pixels: readonly GlassPixel[]): number => {
 const roomWindows = (lights: readonly RoomLight[], { isWall }: RoomLevels, pixelsOf: (light: RoomLight) => readonly GlassPixel[]): SceneWindow[] => lights.flatMap((light) => {
   const share = DAYLIGHT_SHARES.get(light.kind), faces = WAYS.get(light.faces);
   if (share === undefined || !faces) return [];
-  const [across, down] = faces, { x, y, drawing } = light, pixels = pixelsOf(light);
+  const [across, down] = faces, { x, y, drawing } = light, pixels = pixelsOf(light), hasGlass = pixels.length > 0 && light.kind !== 'door';
   const isWallAt = (away: number): boolean =>
     isWall[Math.floor((y + down * away) / TILE_PX) * ROOM_TILES + Math.floor((x + across * away) / TILE_PX)] === 1;
   let away = 0;
   while (away < DEEPEST_WINDOW && isWallAt(away)) away += 1;
   const foot = x * across + y * down + away;
-  return [{ x, y, faces, foot, halfWidth: (across === 0 ? drawing.width : drawing.height) / 2, hasGlass: pixels.length > 0, gain: gainOf(pixels), color: colorOfGlass(pixels), share }];
+  return [{
+    x, y, faces, foot, halfWidth: (across === 0 ? drawing.width : drawing.height) / 2, doorway: doorwayWidth(light, pixels), hasGlass, gain: hasGlass ? gainOf(pixels) : 1,
+    color: colorOfGlass(pixels), share,
+  }];
 });
 
 export { roomWindows };
