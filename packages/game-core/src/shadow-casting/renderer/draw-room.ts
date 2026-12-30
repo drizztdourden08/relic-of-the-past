@@ -20,7 +20,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   const part = shown.at(-1);
   if (!part) return;
   if (plain) uploadPlain(renderer, plain, waterOver?.(plain) ?? null);
-  bakeLamps(renderer, part.slot);
+  bakeLamps(renderer, part.slot, frame.clock.hour);
   bakeSky(renderer, part.slot, ROOM_SKY, 'light');
   drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });
   drawLive(renderer, frame, [part]);
