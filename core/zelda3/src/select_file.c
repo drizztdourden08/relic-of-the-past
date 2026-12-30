@@ -854,6 +854,7 @@ void NameFile_DoTheNaming() {  // 8cda4d
 
     sound_effect_1 = 0x2b;
     uint8 t = kNamePlayer_Tab3[selectfile_var3 + selectfile_var5 * 0x20];
+    if (GameHook_NameFileTileCell(&t)) return;
     if (t == 0x5a) {
       if (!selectfile_var4)
         selectfile_var4 = 5;

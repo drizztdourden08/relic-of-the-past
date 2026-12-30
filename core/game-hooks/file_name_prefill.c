@@ -109,6 +109,8 @@ static uint8 LetterTile(int k) {
 static int LatinEndCell(void) {
   int cells;
   const int8 *grid = HostGrid(&cells);
+  if (NameGridLatin_On())
+    return NameGridLatin_EndCell();
   for (int i = 0; grid != NULL && i < cells; i++) {
     if ((uint8)grid[i] == kGridEnd)
       return i;
