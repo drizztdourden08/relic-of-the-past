@@ -19,6 +19,8 @@
   "overworld-edge-effect.description": "Remplit les bordures noires par un reflet miroir flouté avec un effet de fondu animé, au lieu du noir uni",
   "light-and-shadows.label": "Lumière et ombres",
   "light-and-shadows.description": "Ajoute la lumière du soleil, de longues ombres et des fenêtres éclairées sur l'image d'origine. Pour l'instant, le château d'Hyrule, les environs de la maison de Link et quelques autres lieux sont prêts ; les autres ne changent pas",
+  "hd-weather.label": "Météo HD",
+  "hd-weather.description": "Remplace la pluie, la brume et le feuillage du jeu par des versions plus fines, avec éclaboussures, éclairs et vent. Les nuages posent des ombres douces sur le paysage. Fonctionne avec ou sans Lumière et ombres.",
   "light-time.label": "Moment de la journée",
   "light-time.description": "Comment la lumière change pendant le jeu. Le soleil et la lune traversent le ciel et s'arrêtent dans les menus et les textes. La nuit de pluie du début garde toujours sa propre lumière",
   "light-time.moves": "Avance",

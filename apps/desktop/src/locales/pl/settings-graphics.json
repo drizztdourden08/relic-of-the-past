@@ -19,6 +19,8 @@
   "overworld-edge-effect.description": "Wypełnia czarne ramki rozmytym odbiciem lustrzanym i animowanym zanikaniem zamiast jednolitej czerni",
   "light-and-shadows.label": "Światło i cienie",
   "light-and-shadows.description": "Nakłada na oryginalny obraz światło słońca, długie cienie i oświetlone okna. Na razie gotowe są zamek Hyrule, okolice domu Linka i kilka innych miejsc; pozostałe wyglądają jak wcześniej",
+  "hd-weather.label": "Pogoda HD",
+  "hd-weather.description": "Zastępuje deszcz, mgłę i korony drzew z gry dokładniejszymi, z rozbryzgami, błyskawicami i wiatrem. Chmury rzucają miękkie cienie na krainę. Działa z opcją Światło i cienie i bez niej.",
   "light-time.label": "Pora dnia",
   "light-time.description": "Jak zmienia się światło podczas gry. Słońce i księżyc wędrują po niebie i zatrzymują się w menu i tekstach. Deszczowa noc na początku zawsze zachowuje własne światło",
   "light-time.moves": "Płynie",

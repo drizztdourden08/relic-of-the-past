@@ -1,2 +1,2 @@
 /* @layer shared-game @kind barrel */
-export { BUNNY_ACCESSIBLE_LOCATIONS } from './bunny-lists.constants';
+export { BUNNY_ACCESSIBLE_LOCATIONS, NO_RABBIT_CROSSES } from './bunny-lists.constants';

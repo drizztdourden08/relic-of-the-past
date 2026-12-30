@@ -82,6 +82,7 @@ const SETTING_RACE_GROUPS = {
   linearFiltering: 'picture',
   overworldEdgeEffect: 'picture',
   postProcessingShadows: 'picture',
+  hdWeather: 'picture',
   lightTime: 'picture',
   lightHour: 'picture',
   lightDayMinutes: 'picture',
@@ -180,6 +181,7 @@ const SETTING_RACE_GROUPS = {
 
   developerToolsEnabled: 'off',
   experimentalFeaturesEnabled: 'off',
+  inRace: 'off',
   devNavigationData: 'off',
   allowDebugLogging: 'off',
   vanillaSafe: 'off',

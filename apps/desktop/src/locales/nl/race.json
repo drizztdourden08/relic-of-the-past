@@ -100,5 +100,6 @@
   "chip.rules-changed": "Regels gewijzigd",
   "check.clock-behind": "Er is meer gespeeld dan de klok toelaat, of de klok is teruggezet.",
   "allow.path": "De weg naar een check",
-  "allow.path.description": "Een klik in de tracker tekent in het spel de weg naar een check."
+  "allow.path.description": "Een klik in de tracker tekent in het spel de weg naar een check.",
+  "proof.uncertain": "Niet zeker. Het spel kreeg een aanroep die de controle niet kent: {call}."
 }

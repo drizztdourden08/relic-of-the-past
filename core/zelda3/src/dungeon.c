@@ -2542,6 +2542,7 @@ void PrepareDungeonExitFromBossFight() {  // 80f945
     submodule_index = 0;
     subsubmodule_index = 0;
   } else if (BYTE(dungeon_room_index) == 0xd) {
+    savegame_is_darkworld = GameHook_WorldAfterAgahnim(savegame_is_darkworld);
     main_module_index = 24;
     submodule_index = 0;
     overworld_map_state = 0;
@@ -7973,6 +7974,8 @@ void Dungeon_LoadSongBankIfNeeded() {  // 829bd7
 }
 
 void Mirror_SaveRoomData() {  // 82a1b1
+  if (GameHook_RoomNoLongerPlays())
+    return;
   if (cur_palace_index_x2 == 0xff) {
     sound_effect_1 = 60;
     return;

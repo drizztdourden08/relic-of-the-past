@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { createTexture } from '../../webgl/gl-helpers';
 import { openDoors } from '../doors';
-import { QUAD_STRIP } from '../gl-passes';
+import { openCanvas } from '../gl-passes';
 import { createDust } from './create-dust';
 import { createPasses } from './create-passes';
 import { createSlot } from './create-slot';
@@ -16,11 +16,9 @@ import { shownPlaces } from './shown-places';
 import { uploadFrame } from './upload-frame';
 
 const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null => {
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false });
-  if (!gl) return null;
-  const quad = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, quad);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(QUAD_STRIP), gl.STATIC_DRAW);
+  const opened = openCanvas(canvas);
+  if (!opened) return null;
+  const { gl, quad } = opened;
   const doors = openDoors(gl, quad);
   const passes = createPasses(gl, quad, doors.air.length > 0), dust = createDust(gl);
   if (!passes || !dust) return null;
