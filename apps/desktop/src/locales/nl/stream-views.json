@@ -101,7 +101,7 @@
   "option.areas": "Per gebied",
   "option.columns": "Kolommen",
   "route.minimap": "Minikaart",
-  "route.map": "Kerkerkaart",
+  "route.map": "Dungeonkaart",
   "note.minimap": "Leeg zolang de minikaart uit staat.",
-  "note.map": "Leeg buiten kerkers."
+  "note.map": "Leeg buiten dungeons."
 }

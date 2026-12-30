@@ -53,7 +53,7 @@
   "allow.pause": "Pauza zatrzymuje zegar",
   "allow.pause.description": "Zegar stoi też, gdy aplikacja jest zamknięta.",
   "widgets.label": "Dozwolone widżety",
-  "widgets.description": "Widżet Lokacje ukrywa przedmiot, dopóki lokacja nie zostanie otwarta.",
+  "widgets.description": "Widżet Kontrole ukrywa przedmiot kontroli, dopóki nie zostanie otwarta.",
   "widgets.short": "Widżety",
   "done": "Gotowe",
   "code.label": "Kod wyścigu, taki sam dla wszystkich",

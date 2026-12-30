@@ -90,7 +90,7 @@
   "feature.capacityProfile.label": "ランダマイザーの容量プロフィール",
   "feature.capacityProfile.message": "ランダマイズ済みプロフィールが設定します。新規ファイルは選んだ容量の段階から始まり、泉と財布は選んだ最大値で止まります。セーブのバイトと経済の上限が変わるため、オリジナルセーフでは取り除かれます。",
   "feature.prizeShuffle.label": "ランダマイザーのダンジョン報酬シャッフル",
-  "feature.prizeShuffle.message": "ダンジョンの報酬がシャッフルされるランダマイズ済みプロフィールが設定します。ボスがどんなアイテムでも渡し、ペンダントとクリスタルは他のものと同じように配置されます。セーブのバイトとダンジョンの進行が変わるため、オリジナルセーフでは取り除かれます。",
+  "feature.prizeShuffle.message": "ダンジョンの報酬がシャッフルされるランダマイズ済みプロフィールが設定します。ボスがどんなアイテムでも渡し、紋章とクリスタルは他のものと同じように配置されます。セーブのバイトとダンジョンの進行が変わるため、オリジナルセーフでは取り除かれます。",
   "feature.dungeonItemGrants.label": "ランダマイザーのダンジョンアイテム付与",
   "feature.dungeonItemGrants.message": "カギ、マップ、コンパスがダンジョンの外に出る可能性のあるランダマイズ済みプロフィールが設定します。別の場所で見つけたものも、所属するダンジョンのものとして数えられます。セーブのバイトが変わるため、オリジナルセーフでは取り除かれます。",
   "feature.retroBow.label": "ランダマイザーのレトロ弓",
@@ -189,8 +189,8 @@
   "feature.permabunnyRestorePaletteOnRevive.message": "永続ウサギとして復活したとき、崩れたパレットではなく正しいウサギの色に戻します。",
   "feature.fixDeathCounterOvercount.label": "死亡カウンターの過剰カウント",
   "feature.fixDeathCounterOvercount.message": "ゲームオーバー画面で「セーブしないで続ける」を選んだときは、死亡を数えないようにします。",
-  "feature.fixResumeMosaicSanctuaryWarp.label": "モザイク中の再開による聖域ワープ",
-  "feature.fixResumeMosaicSanctuaryWarp.message": "モザイク中（例：感電中）にセーブして終了すると、誤って聖域から再開される問題を修正します。",
+  "feature.fixResumeMosaicSanctuaryWarp.label": "モザイク中の再開による教会ワープ",
+  "feature.fixResumeMosaicSanctuaryWarp.message": "モザイク中（例：感電中）にセーブして終了すると、誤って教会から再開される問題を修正します。",
   "feature.fixPermabunnyDeathPalette.label": "永続ウサギの死亡パレット",
   "feature.fixPermabunnyDeathPalette.message": "永続ウサギとして死んだとき、死亡アニメーション中にリンクがウサギの色になる問題を修正します。",
   "feature.skipRoomTagsDuringStaircaseTransition.label": "階段移動中の部屋タグ",
@@ -243,5 +243,5 @@
   "feature.langEndingCredits.label": "エンディングとスタッフロール",
   "feature.langEndingCredits.message": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。",
   "feature.groveGames.label": "森の広場のゲーム",
-  "feature.groveGames.message": "笛の少年がいた場所の新しいゲーム2つです。笛が目ざめると遊べます。光の世界では父親とのボール遊び、闇の世界ではいじめっ子が隠した友だちさがしです。シードではランダマイザーの設定で決まります。"
+  "feature.groveGames.message": "オカリナの少年がいた場所の新しいゲーム2つです。オカリナが目ざめると遊べます。光の世界では父親とのボール遊び、闇の世界ではいじめっ子が隠した友だちさがしです。シードではランダマイザーの設定で決まります。"
 }

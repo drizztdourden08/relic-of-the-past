@@ -53,7 +53,7 @@
   "allow.pause": "Una pausa ferma il tempo",
   "allow.pause.description": "Il tempo si ferma anche quando l'app è chiusa.",
   "widgets.label": "Widget permessi",
-  "widgets.description": "Checks nasconde l'oggetto di un check finché non viene aperto.",
+  "widgets.description": "Il widget Controlli nasconde l'oggetto di un controllo finché non viene aperto.",
   "widgets.short": "Widget",
   "done": "Fatto",
   "code.label": "Codice gara, uguale per tutti",
