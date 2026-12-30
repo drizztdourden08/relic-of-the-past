@@ -11,6 +11,7 @@
 #include "light_scene_bodies.h"
 #include "light_scene_price.h"
 #include "other_players.h"
+#include "sprite_art_slots.h"
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
 
@@ -96,7 +97,8 @@ static uint8 NumberOf(int kind, int id, int slot, uint8 body) {
 
 // The ovals the game draws under a character. The first page of the sprite tiles always holds them: 0x6c is
 // half of the large one, 0x28 half of the middle one and 0x38 the small one. On the second page the same
-// numbers are parts of pictures: the point of a soldier's sword or the head of an arrow.
+// numbers are parts of pictures: the point of a soldier's sword or the head of an arrow. A tile lent to an
+// item of the seed (sprite_art_slots.c) shows that item for as long.
 static bool IsOvalCell(uint8 cell) { return cell == 0x6c || cell == 0x28 || cell == 0x38; }
 
 // The Armos Knights bring a disc of their own, in two halves of the second page.
@@ -105,7 +107,7 @@ static bool IsArmosDisc(const OamEnt *entry, const uint8 *owner) {
 }
 
 static bool IsOval(const OamEnt *entry, const uint8 *owner) {
-  return (entry->flags & 1) ? IsArmosDisc(entry, owner) : IsOvalCell(entry->charnum);
+  return (entry->flags & 1) ? IsArmosDisc(entry, owner) : IsOvalCell(entry->charnum) && !GameHook_IsLentArtTile(entry->charnum);
 }
 
 // The lowest row of the oval with a pixel in it, in rows of the picture.
