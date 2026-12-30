@@ -6,5 +6,6 @@ export { readPathCameFrom } from './read-path-came-from';
 export { readPathCover } from './read-path-cover';
 export { readPathField } from './read-path-field';
 export { readPathHud } from './read-path-hud';
+export { readPathLayout } from './read-path-layout';
 export { readPathSave } from './read-path-save';
 export { setPathView } from './set-path-view';

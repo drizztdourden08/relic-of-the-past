@@ -22,7 +22,7 @@ const drawLitPicture = ({ lit, project, picture, roomWater, step, time }: LitFra
   return lit.live.draw({
     project, core, time, clock: clockNow(),
     view: {
-      picture: roomWater ?? picture, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, width: across, height: down,
+      picture: roomWater?.() ?? picture, waterOver: roomWater, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, width: across, height: down,
       drawnBox: [blackLeft, blackTop, across - blackRight, down - blackBottom], goesOn: landGoesOn(),
     },
   });

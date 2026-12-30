@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind constants */
+import type { RoomLightKind, RoomLightWay } from '@rotp/game-data';
 import { TILE_PX } from '../area-tiles';
 import type { PictureKind } from './room-scene.type';
 
@@ -16,6 +17,7 @@ const WALL_NATURES: ReadonlySet<number> = new Set([
 ]);
 const STANDING_NATURES: ReadonlySet<number> = new Set([0x27, 0x50, 0x51, 0x52, 0x53, 0x55, 0x56, 0x57, 0x63]);
 
+const MARK_FACTOR = 0x01000193;
 const STANDING_HEIGHT = 11;
 const STANDING_SOFT_PX = 1;
 const LARGEST_STANDING = 40;
@@ -27,12 +29,30 @@ const DEEPEST_WALL = 255;
 const WIDEST_STAIR = 4;
 const ROOF_MARK = 255;
 const ROOM_SIDE = ROOM_TILES * TILE_PX;
+const PIXEL_WAYS = [1, -1, ROOM_SIDE, -ROOM_SIDE];
 const ROOM_SIZE = { cols: ROOM_TILES, rows: ROOM_TILES, width: ROOM_SIDE, height: ROOM_SIDE };
+
+const GLASS_CHANNELS = 4;
+const GLASS_COLORS: ReadonlyMap<string, readonly [number, number, number]> = new Map([['sky', [255, 255, 255]], ['warm', [255, 190, 104]]]);
+const GLASS_GAIN = { most: 2.6, goal: 235 };
+const DIMMEST_GLASS = 40;
+const FIVE_BITS = 31;
+const FULL_CHANNEL = 255;
+const OPEN_REACH = 7;
+const PAINTED_MARK = 128;
+const BLACK_PIXEL = [0, 0, 0, FULL_CHANNEL] as const;
+const PANE_GAIN = { goal: 0.62, most: 2.6 };
+const DEEPEST_WINDOW = 56;
+const WHITE = [1, 1, 1] as const;
+const WAYS: ReadonlyMap<RoomLightWay, readonly [number, number]> = new Map([['south', [0, 1]], ['north', [0, -1]], ['east', [1, 0]], ['west', [-1, 0]]]);
+const DAYLIGHT_SHARES: ReadonlyMap<RoomLightKind, number> = new Map([['window', 1], ['opening', 1.2], ['daylight', 1], ['door', 0.8]]);
+const HEARTH_FRONT = 14;
+const LIVE_KINDS: ReadonlySet<RoomLightKind> = new Set(['torch', 'brazier', 'wall-lamp', 'bowl']);
 
 const FLAMES: ReadonlyMap<number, string> = new Map([[0x1c0, 'torch'], [0x1c2, 'brazier'], [0x1c6, 'wall-lamp'], [0x1c7, 'wall-lamp']]);
 
 export {
-  BLACK_PICTURE, DEEPEST_WALL, FILLER_SHARE, FLAMES, LARGEST_STANDING, LOWER_FLOOR, NOTHING, PALETTE_COLORS, PALETTE_MASK,
+  BLACK_PICTURE, BLACK_PIXEL, DAYLIGHT_SHARES, DEEPEST_WALL, DEEPEST_WINDOW, DIMMEST_GLASS, FILLER_SHARE, FIVE_BITS, FULL_CHANNEL, FLAMES, GLASS_CHANNELS, GLASS_COLORS, GLASS_GAIN, HEARTH_FRONT, LARGEST_STANDING, LIVE_KINDS, LOWER_FLOOR, MARK_FACTOR, NOTHING, OPEN_REACH, PAINTED_MARK, PALETTE_COLORS, PANE_GAIN, PIXEL_WAYS, PALETTE_MASK,
   PALETTE_SHIFT, ROOF_HEIGHT, ROOF_MARK, ROOM_CELLS, ROOM_SIDE, ROOM_SIZE, ROOM_TILES, STANDING_HEIGHT, STANDING_NATURES, STANDING_SOFT_PX, TILE_NUMBER,
-  WALL_NATURES, WALL_TILES, WIDEST_STAIR,
+  WALL_NATURES, WALL_TILES, WAYS, WHITE, WIDEST_STAIR,
 };

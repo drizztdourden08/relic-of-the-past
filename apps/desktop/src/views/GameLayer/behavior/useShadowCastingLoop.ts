@@ -53,10 +53,10 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         return;
       }
       if (armedRef.current === 'off') arm('recordAll');
-      const where = drawLitPicture({ lit, project, picture, roomWater: roomWaterRef.current?.() ?? null, step: pace.step, time });
+      const where = drawLitPicture({ lit, project, picture, roomWater: roomWaterRef.current, step: pace.step, time });
       tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
-      arm(where === 'outside' ? 'recordAllWithoutOvals' : 'recordAll');
+      arm(where === 'none' ? 'recordAll' : 'recordAllWithoutOvals');
       if (where !== 'none') keepPace(pace, time);
     },
   });

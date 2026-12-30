@@ -39,7 +39,7 @@
   "item-sheen.description": "Pozwala przedmiotom leżącym w świecie łapać światło mniej więcej co sekundę, by wyróżniały się na tle otoczenia",
   "section.enhancements-indoor.title": "Wnętrza / lochy",
   "hide-space-beyond-walls.label": "Ukryj przestrzeń za ścianami",
-  "hide-space-beyond-walls.description": "Zaciemnia przestrzeń za ścianami domu, jaskini lub sanktuarium. Sam pokój i lochy pozostają bez zmian",
+  "hide-space-beyond-walls.description": "Zaciemnia przestrzeń za ścianami domu, jaskini lub sanktuarium. Gdy opcja Światło i cienie jest włączona, także w lochach",
   "clear-old-room-enemies.label": "Usuwaj wrogów między salami",
   "clear-old-room-enemies.description": "Gdy następna sala używa innych obrazków wrogów, wrogowie z opuszczanej sali znikają, zanim widok się przewinie. W oryginalnej grze mogą zmienić się w pomieszane bloki",
   "section.appearance.title": "Wygląd",

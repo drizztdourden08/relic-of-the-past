@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
 import type { LiveScene, ShadowCastingProject, ShadowQuality, ShadowRenderer } from '@rotp/game-core';
-import type { RoomWaterRef } from './useHdWater.type';
+import type { RoomWater, RoomWaterRef } from './useHdWater.type';
 
 interface ShadowLoopParams {
   status: string;
@@ -33,7 +33,7 @@ interface LitFrame {
   lit: LitPicture;
   project: ShadowCastingProject;
   picture: HTMLCanvasElement;
-  roomWater: HTMLCanvasElement | null;
+  roomWater: RoomWater | null;
   step: number;
   time: number;
 }

@@ -15,7 +15,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@drizztdourden08/brock-core": "^0.134.2",
+    "@drizztdourden08/brock-core": "^0.134.3",
     "@rotp/asset-extraction": "workspace:*"
   }
 }

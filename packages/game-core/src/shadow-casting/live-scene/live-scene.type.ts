@@ -1,13 +1,15 @@
 /* @layer bridge-wasm @kind types */
+import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
-import type { ShadowRenderer } from '../renderer';
+import type { ShadowRenderer, WaterOver } from '../renderer';
 import type { RoomStep } from '../room-scene';
 
 interface LiveView {
   picture: HTMLCanvasElement;
+  waterOver: WaterOver | null;
   left: number;
   top: number;
   width: number;
@@ -35,6 +37,8 @@ interface RoomState {
   index: number;
   words: Uint16Array | null;
   scene: LightScene | null;
+  added: readonly AddedLamp[];
+  lampMark: number;
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;
