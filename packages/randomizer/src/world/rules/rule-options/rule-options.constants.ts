@@ -21,6 +21,7 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'storyGates.sahasrahla': (world) => storyGatesOf(world).sahasrahla,
   'storyGates.barrier': (world) => storyGatesOf(world).barrier,
   'storyGates.bombShop': (world) => storyGatesOf(world).bombShop,
+  'storyGates.bombShopAsksSmiths': (world) => storyGatesOf(world).bombShopAsksSmiths,
   'storyGates.pyramidHole': (world) => storyGatesOf(world).pyramidHole,
   'storyGates.tower.kind': (world) => storyGatesOf(world).tower.kind,
   'storyGates.tower.count': (world) => storyGatesOf(world).tower.count,

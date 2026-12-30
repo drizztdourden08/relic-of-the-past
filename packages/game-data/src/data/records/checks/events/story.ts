@@ -74,7 +74,7 @@ const STORY_EVENTS: EventSpec[] = [
   { n: 40, name: 'Stumpy at rest', group: 'story', gameId: { bufferIndex: P.indicator3, mask: 0x08 },
     requirements: { anyOf: [{ itemId: 'item-021' }, { itemId: 'item-075' }] } },
   { n: 41, name: 'Big Bomb bought', group: 'story', gameId: { eventBit: E.followerBigBomb }, now: { followerEq: 13 },
-    requirements: { allOf: [{ itemId: 'item-116' }, { itemId: 'item-117' }] } },
+    requirements: { allOf: [{ itemId: 'item-116' }, { itemId: 'item-117' }, { checkId: 'check-336' }] } },
   { n: 42, name: 'Pyramid Fairy wall blown up', group: 'story', gameId: { owScreen: 0x5b, mask: 0x02 }, requirements: { checkId: 'check-341' } },
   { n: 43, name: 'Skull Woods back entrance burned', group: 'story', gameId: { owScreen: 0x40, mask: 0x20 }, requirements: { itemId: 'item-008' } },
   { n: 44, name: 'Misery Mire opened', group: 'story', gameId: { owScreen: 0x70, mask: 0x20 },
