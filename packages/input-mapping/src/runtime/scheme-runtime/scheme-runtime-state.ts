@@ -8,6 +8,8 @@ const noMenuListener = (): void => undefined;
 const schemeRuntime: SchemeRuntime = {
   scheme: 'classic',
   bindings: null,
+  everyBinding: null,
+  hasOneItem: false,
   core: null,
   mappings: NO_MAPPINGS,
   assignments: { assignments: {} },

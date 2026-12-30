@@ -2,7 +2,7 @@
 import type { DeviceEntry } from '@drizztdourden08/brock-input';
 import type { InputProfile } from '../../controls/devices/devices.type';
 import { resolveCoreBindings, resolveModernBindings } from '../resolve-bindings';
-import { bindingsListeners } from './bindings-listeners';
+import { publishBindings } from './publish-bindings';
 import { reseedEdges } from './reseed-edges';
 import { NO_MAPPINGS } from './scheme-runtime.constants';
 import { schemeRuntime } from './scheme-runtime-state';
@@ -16,14 +16,12 @@ const rebuildSchemeBindings = (profile: InputProfile | null, devices: readonly D
   if (coreMoved) schemeRuntime.core = nextCore;
   const next = resolveModernBindings(profile, devices);
   const mappings = profile?.mappings ?? NO_MAPPINGS;
-  const bindingsMoved = !sameResolution(schemeRuntime.bindings, next);
+  const bindingsMoved = !sameResolution(schemeRuntime.everyBinding, next);
   if (bindingsMoved || coreMoved) reseedEdges();
   if (!bindingsMoved && sameResolution(schemeRuntime.mappings, mappings)) return;
-  schemeRuntime.bindings = next;
+  schemeRuntime.everyBinding = next;
   schemeRuntime.mappings = mappings;
-  for (const listener of bindingsListeners) {
-    try { listener(next); } catch (e: unknown) { console.error('[controls] bindings listener failed', e); }
-  }
+  publishBindings();
 };
 
 export { rebuildSchemeBindings };

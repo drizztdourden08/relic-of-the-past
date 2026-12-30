@@ -31,6 +31,8 @@ interface ReleaseHold {
 interface SchemeRuntime {
   scheme: ControlSchemeId;
   bindings: ModernBindings | null;
+  everyBinding: ModernBindings | null;
+  hasOneItem: boolean;
   core: CoreBindings | null;
   mappings: readonly ButtonMapping[];
   assignments: ModernScheme;

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings, RaceSettingRules } from '@rotp/features';
-import { hostDrawnHud, lockedSettingsOf, tallHud } from '@rotp/features';
+import { hostDrawnHud, hudStylesOpen, lockedSettingsOf, tallHud } from '@rotp/features';
 import { DEFAULT_SETTINGS } from './default-settings';
 
 const forceOverlayForHostDrawnStyle = (merged: GameSettings): void => {
@@ -10,13 +10,15 @@ const forceOverlayForHostDrawnStyle = (merged: GameSettings): void => {
 };
 
 const mergeSettings = (partial: Partial<GameSettings>, race?: RaceSettingRules): GameSettings => {
-  const merged = { ...DEFAULT_SETTINGS, ...partial };
+  const merged = { ...DEFAULT_SETTINGS, ...partial, inRace: race !== undefined };
 
   if (!merged.developerToolsEnabled) merged.experimentalFeaturesEnabled = false;
   if (!merged.experimentalFeaturesEnabled) {
+    merged.extraDungeon = false;
+  }
+  if (!hudStylesOpen(merged)) {
     if (merged.hudStyle === 'modern') merged.hudStyle = 'vanilla';
     merged.hudStyleWaits = false;
-    merged.extraDungeon = false;
   }
 
   Object.assign(merged, tallHud(merged));
