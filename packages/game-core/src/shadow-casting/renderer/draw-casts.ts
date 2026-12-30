@@ -8,7 +8,7 @@ const drawCasts = (renderer: Renderer, frame: LightFrame, shown: readonly ShownP
   const { gl, layers } = renderer;
   const target = isFlash && layers.casts ? layers.casts : shadeLayer(renderer, layers.casts, frame.view);
   layers.casts = target;
-  gl.colorMask(!isFlash, !isFlash, isFlash, false);
+  gl.colorMask(!isFlash, !isFlash, isFlash, !isFlash);
   gl.enable(gl.BLEND);
   gl.blendEquation(gl.MAX);
   for (const part of shown) for (const cast of part.place.casts) drawCast(renderer, { part, cast, light, frame, target, use: isFlash ? 'channel' : 'sun' });

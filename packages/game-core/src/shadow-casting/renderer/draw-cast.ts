@@ -2,7 +2,7 @@
 import { castBox } from './cast-box';
 import { castSwitches } from './cast-switches';
 import { drawnOf } from './drawn-of';
-import { THICKEST_BODY, THINNEST_BODY } from './renderer.constants';
+import { BODY_DEPTH, THICKEST_BODY, THINNEST_BODY } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { CastDraw } from './renderer.type';
 
@@ -18,7 +18,7 @@ const drawCast = ({ passes, mask, picture }: Renderer, { part, cast, light, fram
     vectors: {
       u_view: [place.left, place.top], u_size: [scene.width, scene.height], u_sun: flat,
       u_foot: [cast.x, cast.foot, cast.ground, cast.halfWidth],
-      u_girth: [cast.girth, Math.min(THICKEST_BODY, Math.max(THINNEST_BODY, cast.girth * 0.5)), cast.height, cast.lowest - 0.5],
+      u_girth: [cast.girth, Math.min(THICKEST_BODY, Math.max(THINNEST_BODY, cast.girth * BODY_DEPTH)), cast.height, cast.lowest - 0.5],
       u_body: [cast.x - place.left - cast.halfWidth, cast.top - place.top, cast.halfWidth * 2, cast.foot - cast.top], u_frame: [view.width, view.height], u_drawn: drawnOf(frame),
       u_lamp: [lamp?.height ?? 0, lamp?.away ?? 0, cast.upright],
     },

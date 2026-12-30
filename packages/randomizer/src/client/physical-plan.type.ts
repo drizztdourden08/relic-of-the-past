@@ -37,7 +37,6 @@ interface PlanScriptedOverride {
 interface PlanShopOverride {
   slotIndex: number;
   roomId: number;
-  entrance: number;
   owArea: number;
   subtype: number;
   depthIndex: number;

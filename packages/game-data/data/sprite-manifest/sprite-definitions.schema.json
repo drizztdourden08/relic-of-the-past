@@ -209,7 +209,7 @@
             "currency-rupee", "currency-arrow", "currency-bomb", "currency-heart",
             "currency-red-potion", "currency-green-potion", "currency-blue-potion",
             "currency-fairy", "currency-bee",
-            "pool-archipelago", "wallet"
+            "pool-archipelago", "triforce-piece", "wallet"
           ],
           "description": "One of the app's own drawings, used whole as the sprite."
         }
