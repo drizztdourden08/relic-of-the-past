@@ -1,13 +1,8 @@
 /* @layer bridge-wasm @kind logic */
+import type { ShadowMood } from '../../shadow-casting-types';
+import { castList } from './cast-list';
 import { colorOf } from './color-of';
-import { CAST_LIMIT } from './renderer.constants';
-import type { LightFrame, LitPlace, Renderer, SceneSlot, ShownPlace, SunLight } from './renderer.type';
-
-const castList = ({ casts }: LitPlace): Float32Array => {
-  const list = new Float32Array((CAST_LIMIT + 1) * 4);
-  for (const { number, x, foot, ground, halfWidth } of casts) list.set([x, foot, ground, halfWidth], number * 4);
-  return list;
-};
+import type { LightFrame, Renderer, SceneSlot, ShownPlace, SunLight } from './renderer.type';
 
 const layerTextures = ({ picture, mask, layers: { casts } }: Renderer, { textures, layers }: SceneSlot): Record<string, WebGLTexture> => {
   const { light, lamps, shade } = layers;
@@ -18,8 +13,8 @@ const layerTextures = ({ picture, mask, layers: { casts } }: Renderer, { texture
   };
 };
 
-const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, place }: ShownPlace, sun: SunLight) => {
-  const { view, mood, time, strength } = frame;
+const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, place }: ShownPlace, { sun, mood }: { sun: SunLight; mood: ShadowMood }) => {
+  const { view, time, strength } = frame;
   const { colors, air } = mood;
   return {
     textures: layerTextures(renderer, slot),

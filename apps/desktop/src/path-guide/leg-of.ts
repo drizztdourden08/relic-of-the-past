@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
-import { legMarks } from '@rotp/navigation';
+import { legMarks, trickOf } from '@rotp/navigation';
 import type { AtlasGraph, Possessions, Route, RouteLeg } from '@rotp/navigation';
+import type { LogicTrickId } from '@rotp/randomizer';
 import { DOOR_KINDS, DOOR_NEED } from './path-guide.constants';
 import type { PathEnd, PathLeg, PathSpot } from './path-guide.type';
 
@@ -27,6 +28,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
     workAt: null,
     hasWork: false,
     lock: null,
+    trick: trickOf(leg) as LogicTrickId | null,
     jumps: leg.jumps,
     end: endOf(leg),
     atDoor: isAtDoor(leg),

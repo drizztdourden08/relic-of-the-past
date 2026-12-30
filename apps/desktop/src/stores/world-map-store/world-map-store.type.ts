@@ -1,5 +1,5 @@
 /* @layer renderer-stores @kind types */
-import type { WorldMapSide } from '@rotp/game-core';
+import type { BirdLandings, WorldMapSide } from '@rotp/game-core';
 
 interface MapSpot { x: number; y: number }
 
@@ -9,13 +9,17 @@ interface WorldMapState {
   side: WorldMapSide | null;
   here: WorldMapSide;
   landing: number | null;
+  landings: BirdLandings;
   lookAt: (look: MapSpot) => void;
   steerTo: (cursor: MapSpot) => void;
   dropCursor: () => void;
   standIn: (here: WorldMapSide) => void;
   showSide: (side: WorldMapSide | null) => void;
-  chooseLanding: (landing: number | null) => void;
+  askLanding: (landings: BirdLandings, here: WorldMapSide) => void;
+  chooseLanding: (landing: number | null, side?: WorldMapSide | null) => void;
   reset: () => void;
 }
 
-export type { WorldMapState };
+type AskedLanding = Pick<WorldMapState, 'landing' | 'landings' | 'side' | 'here' | 'look' | 'cursor'>;
+
+export type { AskedLanding, WorldMapState };

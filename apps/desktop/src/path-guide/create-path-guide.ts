@@ -33,7 +33,7 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
       store.getState().tell(reply.kind === 'leg' ? 'not-yet' : reply.kind);
       return;
     }
-    store.getState().tell(newsOf(leg, stopsAtHidden), { screens: leg.screens, palace: leg.lock?.palace ?? null });
+    store.getState().tell(newsOf(leg, stopsAtHidden), { screens: leg.screens, palace: leg.lock?.palace ?? null, trick: leg.trick });
     drawing.show(leg, field.origin, stopsAtHidden);
   };
 

@@ -6,6 +6,7 @@ interface TrackerStatusParams {
   placement: Placement;
   checks: readonly CheckRecord[];
   inventory: ReadonlySet<ItemId>;
+  hearts?: number | undefined;
   completed: ReadonlySet<CheckId>;
   fired?: ReadonlySet<LocationKey>;
   darkRoomsNeedLight?: boolean;

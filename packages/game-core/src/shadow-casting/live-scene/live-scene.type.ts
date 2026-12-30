@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
-import type { CoreLightFrame } from '../core-frame';
-import type { LightScene } from '../height-scene';
+import type { CoreLightFrame, CoreRoom } from '../core-frame';
+import type { GroundBase, LightScene } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
+import type { RoomStep } from '../room-scene';
 
 interface LiveView {
   picture: HTMLCanvasElement;
@@ -20,8 +21,27 @@ interface LiveFrame {
   time: number;
 }
 
+type LitWhere = 'none' | 'outside' | 'room';
+
+interface LiveRoom {
+  draw: (frame: LiveFrame, room: CoreRoom) => boolean;
+  rest: () => void;
+}
+
+interface RoomState {
+  index: number;
+  words: Uint16Array | null;
+  scene: LightScene | null;
+  base: GroundBase | null;
+  coming: RoomStep | null;
+  hasCone: boolean;
+  sinceLook: number;
+  strength: number;
+  lastTime: number;
+}
+
 interface LiveScene {
-  draw: (frame: LiveFrame) => boolean;
+  draw: (frame: LiveFrame) => LitWhere;
   rest: () => void;
 }
 
@@ -56,4 +76,6 @@ interface LivePlaces {
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
-export type { ComingPlace, LiveFrame, LivePlace, LivePlaces, LiveScene, LiveState, ShadowRenderer, Story };
+export type {
+  ComingPlace, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, RoomState, ShadowRenderer, Story,
+};

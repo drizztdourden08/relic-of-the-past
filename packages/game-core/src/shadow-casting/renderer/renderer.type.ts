@@ -26,6 +26,17 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
+interface RoomCone {
+  x: number;
+  y: number;
+  way: readonly [x: number, y: number];
+}
+
+interface RoomLook {
+  burns: boolean;
+  cone: RoomCone | null;
+}
+
 interface LightFrame {
   picture: TexImageSource;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
@@ -33,7 +44,8 @@ interface LightFrame {
   view: { width: number; height: number };
   places: readonly LitPlace[];
   mask: FrameMask | null;
-  mood: ShadowMood;
+  mood: ShadowMood | null;
+  room?: RoomLook;
   time: number;
   strength: number;
 }
@@ -58,6 +70,7 @@ type Passes = {
   small: GlPass;
   blur: GlPass;
   picture: GlPass;
+  room: GlPass;
 };
 
 type SceneTextures = {
@@ -95,6 +108,13 @@ interface ShownPlace {
   place: LitPlace;
 }
 
+interface CastLight {
+  flat: readonly [number, number, number];
+  share: number;
+}
+
+type LightOfCast = (cast: StandingCast, part: ShownPlace) => CastLight | null;
+
 interface SunLight {
   flat: readonly [number, number, number];
   vector: readonly [number, number, number];
@@ -121,5 +141,5 @@ interface Renderer {
 }
 
 export type {
-  Dust, FrameLayers, FrameMask, LightFrame, LitPlace, Passes, Renderer, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
+  CastLight, Dust, FrameLayers, FrameMask, LightFrame, LightOfCast, LitPlace, Passes, Renderer, RoomCone, RoomLook, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
 };

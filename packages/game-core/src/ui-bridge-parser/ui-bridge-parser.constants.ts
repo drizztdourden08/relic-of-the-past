@@ -131,6 +131,11 @@ const UI_BUFFER = {
   swordParts: 139,
   riddleBasket: 140,
   linkFacing: 141,
+  goalPieces: 142,
+  goalBosses: 143,
+  goalMet: 144,
+  goalHave: 145,
+  goalNeed: 146,
 } as const;
 
 export {

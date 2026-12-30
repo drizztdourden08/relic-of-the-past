@@ -17,6 +17,8 @@ struct Ppu;
 enum {
   kLightScene_Record = 1,
   kLightScene_HideOvals = 2,
+  // Names the room Link is in, too. Without it a room is reported as no place at all.
+  kLightScene_Rooms = 4,
 };
 
 enum {

@@ -24,4 +24,3 @@ OPTIONS = _load("options.json")
 
 GAME: str = GAME_DATA["game"]
 WORLD_VERSION: str = GAME_DATA["worldVersion"]
-GOAL_EVENT: str = GAME_DATA["goalEvent"]
