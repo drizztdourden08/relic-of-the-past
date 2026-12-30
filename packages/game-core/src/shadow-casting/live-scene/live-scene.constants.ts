@@ -36,7 +36,7 @@ const WET_NIGHT_HOUR = 0;
 const WHITE_LIGHT: LightColor = [1, 1, 1];
 const NO_SUN: LightColor = [0, 0, 0];
 const NO_DAY: RoomDay = { way: [0, 1], rise: 1, soft: 0, sun: NO_SUN, sky: NO_SUN, pane: NO_SUN };
-const CLOUDED = { sun: 0.9, spread: 0.2, color: '#9aa6b4', tint: 0.6, saturation: 0.82 } as const;
+const CLOUDED = { sun: 0.9, spread: 0.2, grey: '#9aa6b4', tint: 0.6, saturation: 0.82 } as const;
 const OVERCAST_STEPS = 16;
 
 export {

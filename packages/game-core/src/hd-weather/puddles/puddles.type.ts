@@ -50,4 +50,4 @@ interface PuddlesNow {
   found: PuddleInputs;
 }
 
-export type { Cover, Land, PlacedPuddle, Puddle, PuddleDraft, PuddleInputs, PuddlesNow, PuddlesShown };
+export type { Cover, Land, Puddle, PuddleDraft, PuddleInputs, PuddlesNow, PuddlesShown };

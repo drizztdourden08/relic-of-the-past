@@ -10,7 +10,7 @@ const cloudedMood = (mood: ShadowMood, gloom: number): ShadowMood => {
     ...mood,
     sun: { ...sun, strength: sun.strength - lost },
     colors: {
-      ...colors, shadeStrength: colors.shadeStrength + lost * CLOUDED.spread, shade: blendColor(colors.shade, CLOUDED.color, gloom * CLOUDED.tint),
+      ...colors, shadeStrength: colors.shadeStrength + lost * CLOUDED.spread, shade: blendColor(colors.shade, CLOUDED.grey, gloom * CLOUDED.tint),
       saturation: colors.saturation * between(1, CLOUDED.saturation, gloom),
     },
     air: { ...air, shafts: air.shafts * left, sparkle: air.sparkle * left, dust: air.dust * left },

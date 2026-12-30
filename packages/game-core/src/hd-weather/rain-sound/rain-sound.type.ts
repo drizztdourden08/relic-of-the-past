@@ -21,4 +21,4 @@ interface RainSound {
   stop: () => void;
 }
 
-export type { Bed, BedNodes, RainNodes, RainSound, RainVolumes };
+export type { Bed, BedNodes, RainNodes, RainSound };
