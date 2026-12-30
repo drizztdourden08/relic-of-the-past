@@ -4666,6 +4666,7 @@
     {"kind":"hookshot","from":1071,"walk":1,"to":"room:235","land":1711,"cost":12,"needs":["hookshot"]},
     {"kind":"door","from":3694,"walk":1,"to":"overworld:74","land":951,"cost":17,"entrance":23},
     {"kind":"hole","from":1711,"walk":0,"to":"room:251","land":1583,"cost":36},
+    {"kind":"hookshot","from":1071,"walk":1,"to":"room:235","land":1711,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1072,"walk":1,"to":"room:235","land":1712,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1069,"walk":1,"to":"room:235","land":1709,"cost":14,"needs":["hookshot"]}
    ]
@@ -5608,11 +5609,20 @@
     {"kind":"trick","from":1750,"walk":0,"to":"room:60","land":1174,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"trick","from":1868,"walk":0,"to":"room:60","land":1164,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"trick","from":2400,"walk":0,"to":"room:60","land":1696,"cost":20,"needs":["trick:hover","boots"]},
+    {"kind":"hookshot","from":2670,"walk":2,"to":"room:60","land":2658,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2542,"walk":2,"to":"room:60","land":2530,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":2414,"walk":2,"to":"room:60","land":2404,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":1646,"walk":2,"to":"room:60","land":1634,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1518,"walk":2,"to":"room:60","land":1506,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":2720,"walk":1,"to":"room:60","land":3232,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2337,"walk":0,"to":"room:60","land":1697,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":2400,"walk":2,"to":"room:60","land":2392,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2534,"walk":3,"to":"room:60","land":2542,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2406,"walk":3,"to":"room:60","land":2414,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":1696,"walk":2,"to":"room:60","land":1686,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":3232,"walk":0,"to":"room:60","land":2720,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":1812,"walk":2,"to":"room:60","land":1804,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":1804,"walk":0,"to":"room:60","land":1164,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2316,"walk":3,"to":"room:60","land":2324,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1110,"walk":3,"to":"room:60","land":1120,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2452,"walk":2,"to":"room:60","land":2444,"cost":14,"needs":["hookshot"]}

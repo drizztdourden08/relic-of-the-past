@@ -75,6 +75,8 @@
     {"kind":"hookshot","from":2530,"walk":3,"to":"room:152","land":2538,"cost":12,"needs":["hookshot"]},
     {"kind":"stairs","from":2481,"walk":0,"to":"room:210","land":2609,"cost":41},
     {"kind":"edge","from":2594,"walk":3,"to":"room:152","land":2602,"cost":40,"needs":["boots"]},
+    {"kind":"hookshot","from":2530,"walk":3,"to":"room:152","land":2538,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":2594,"walk":3,"to":"room:152","land":2602,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2602,"walk":2,"to":"room:152","land":2594,"cost":14,"needs":["hookshot"]}
    ]
   },

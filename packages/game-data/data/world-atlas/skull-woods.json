@@ -175,7 +175,10 @@
     {"kind":"trick","from":2629,"walk":1,"to":"room:88","land":3077,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"trick","from":3077,"walk":0,"to":"room:88","land":2629,"cost":20,"needs":["trick:hover","boots"]},
     {"kind":"trick","from":3013,"walk":0,"to":"room:88","land":2565,"cost":20,"needs":["trick:bomb-jump","bomb-throw"]},
+    {"kind":"hookshot","from":2672,"walk":3,"to":"room:88","land":2678,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":2672,"walk":3,"to":"room:88","land":2678,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2631,"walk":1,"to":"room:88","land":3335,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":2629,"walk":1,"to":"room:88","land":3333,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2648,"walk":1,"to":"room:88","land":3352,"cost":14,"needs":["hookshot"]}
    ]
   },

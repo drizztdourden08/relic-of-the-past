@@ -423,6 +423,7 @@
     {"kind":"hookshot","from":864,"walk":1,"to":"room:54","land":1632,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":861,"walk":1,"to":"room:54","land":1629,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2927,"walk":0,"to":"room:54","land":2159,"cost":14,"needs":["hookshot"]},
+    {"kind":"hookshot","from":2892,"walk":0,"to":"room:54","land":2124,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2011,"walk":2,"to":"room:54","land":1999,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":2017,"walk":3,"to":"room:54","land":2029,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1633,"walk":0,"to":"room:54","land":865,"cost":14,"needs":["hookshot"]},
