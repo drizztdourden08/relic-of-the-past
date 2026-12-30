@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind data */
 const LAMPS_FRAG = `#version 300 es
 precision highp float;
-#define MAX_LAMPS 24
+#define MAX_LAMPS 40
 in vec2 v_at;
 out vec4 o_lamps;
 uniform highp sampler2D u_surface;

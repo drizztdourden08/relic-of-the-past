@@ -21,7 +21,7 @@ const mayDraw = (isOn: boolean, pace: LitPace, time: number): boolean => {
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
   const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef } = params;
   const litRef = useRef<LitPicture | null>(null);
-  const armedRef = useRef<'off' | 'record' | 'recordWithoutOvals'>('off');
+  const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals'>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
@@ -49,11 +49,11 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         fxCanvas.hidden = true;
         return;
       }
-      if (armedRef.current === 'off') arm('record');
-      const isDrawn = drawLitPicture({ lit, project, picture, step: pace.step, time });
-      fxCanvas.hidden = !isDrawn;
-      arm(isDrawn ? 'recordWithoutOvals' : 'record');
-      if (isDrawn) keepPace(pace, time);
+      if (armedRef.current === 'off') arm('recordAll');
+      const where = drawLitPicture({ lit, project, picture, step: pace.step, time });
+      fxCanvas.hidden = where === 'none';
+      arm(where === 'outside' ? 'recordAllWithoutOvals' : 'recordAll');
+      if (where !== 'none') keepPace(pace, time);
     },
   });
 };
