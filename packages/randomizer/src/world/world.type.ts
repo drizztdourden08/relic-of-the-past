@@ -13,6 +13,7 @@ import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
 import type { ElsewhereDungeons } from './elsewhere';
 import type { SellerTermsView } from './sellers';
 import type { EnemyNumbers } from './enemy-numbers';
+import type { Flying } from './flying';
 import type { UniversalKeys } from './universal-keys';
 import type { StartGear } from './start-of-game';
 import type { MedallionPair } from './medallions/medallion-pair.type';
@@ -74,6 +75,7 @@ interface WorldOptions {
   universalKeys?: UniversalKeys | undefined;
   enemyNumbers?: EnemyNumbers | undefined;
   elsewhere?: ElsewhereDungeons | undefined;
+  flying?: Flying | undefined;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
   tricks?: readonly LogicTrickId[];

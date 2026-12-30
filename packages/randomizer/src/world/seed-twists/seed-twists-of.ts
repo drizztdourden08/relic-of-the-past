@@ -5,6 +5,7 @@ import { bushesOfSeed } from '../bushes';
 import { dropsOfSeed } from '../drops';
 import { enemyNumbersOfSeed } from '../enemy-numbers';
 import { thievesOfSeed } from '../thieves';
+import { flyingOfSeed } from '../flying';
 import { groveGamesOfSeed } from '../grove';
 import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
@@ -31,6 +32,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     openStart: startOfGame(values).openStart || undefined,
     bushes: bushesOfSeed(seed, values),
     universalKeys: universalKeysOfSeed(seed, values),
+    flying: flyingOfSeed(seed, values),
     sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
     tellers: tellersOfSeed(seed, values),
     tricks: tricksOf(values),

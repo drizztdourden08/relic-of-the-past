@@ -6,6 +6,7 @@ import type { LocationKey } from '../location-key';
 import type { BossSpots } from '../boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from '../dungeon-keys/dungeon-keys.type';
 import type { ElsewhereDungeons } from '../elsewhere';
+import type { Flying } from '../flying';
 import type { SellerTermsView } from '../sellers';
 import type { EnemyNumbers } from '../enemy-numbers';
 import type { UniversalKeys } from '../universal-keys';
@@ -67,6 +68,7 @@ interface FillWorldOptions {
   universalKeys?: UniversalKeys | undefined;
   enemyNumbers?: EnemyNumbers | undefined;
   elsewhere?: ElsewhereDungeons;
+  flying?: Flying;
   medallions: MedallionPair;
   pickBottle?: BottlePicker;
   pickWeapon?: WeaponPicker;
