@@ -22,6 +22,8 @@ These are the Enhancements group in Settings.
 
 **Length of a day** says how long a day of the game takes. The day and the hour are kept in the save file, so the year goes on where it stood, and a save state brings back its own time. Nothing in the game itself changes with the season.
 
+A wind goes with it. Its strength and direction change with every hour of the game, mostly a little, and most hours are calm. It comes in waves that run over the land: flowers nod and leaves stir in the crowns. Every file has its own wind, and it is the same after loading.
+
 **HD water:** a toggle, off by default. It draws lakes, rivers, falls and the water of rooms as one moving surface in the game's own colours. Deep and shallow water, shores and currents stay where the game has them, and it works with and without Light and shadows. The surface stands still when the system asks for less motion.
 
 ## Indoor / Dungeons
