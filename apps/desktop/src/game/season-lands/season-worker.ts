@@ -1,11 +1,12 @@
 /* @layer renderer-lib @kind logic */
 import { landMoves, makeSeasonLand } from '@rotp/game-core/season-land';
-import type { SeasonAnswer, SeasonSlip } from './season-lands.type';
+import type { SeasonLand, SeasonOrder } from '@rotp/game-core/season-land';
+import type { WorkerAnswer, WorkerSlip } from '../worker-maker';
 
-const now: { project: SeasonSlip['project'] } = { project: null };
+const now: { project: WorkerSlip<SeasonOrder>['project'] } = { project: null };
 
-addEventListener('message', ({ data: { id, project, ...order } }: MessageEvent<SeasonSlip>) => {
+addEventListener('message', ({ data: { id, project, ...order } }: MessageEvent<WorkerSlip<SeasonOrder>>) => {
   now.project = project ?? now.project;
-  const answer: SeasonAnswer = { id, land: now.project && makeSeasonLand({ ...order, project: now.project }) };
-  postMessage(answer, { transfer: answer.land ? landMoves(answer.land) : [] });
+  const built = now.project && makeSeasonLand({ ...order, project: now.project }), answer: WorkerAnswer<SeasonLand> = { id, built };
+  postMessage(answer, { transfer: built ? landMoves(built) : [] });
 });
