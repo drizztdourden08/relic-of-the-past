@@ -1,9 +1,10 @@
 /* @layer renderer-hud @kind types */
-import type { CSSProperties, HTMLAttributes } from 'react';
+import type { CSSProperties } from 'react';
 import type {
   HudElementSpec, HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuPress, HudMenuState, HudMenuView, PlacedNode, Size,
 } from '@rotp/hud';
-import type { MenuHeldListener, MenuTap, MenuTapListener } from '@app/input/menu-presses';
+import type { MapPage } from '@app/game/map-view';
+import type { MenuHeldListener, MenuTap, MenuTapListener, StickTilt } from '@app/input/menu-presses';
 import type { MenuGame } from '@app/hud/menu-data';
 import type { HudWorldView } from '../../compounds/HudWorldMap';
 import type { HudMenuHero } from '../../compounds/HudNodeRenderer';
@@ -39,10 +40,10 @@ interface GameSnapshot {
 interface TapRelay {
   onTap: MenuTapListener;
   onHeld: MenuHeldListener;
-  onTilt: (tilt: number) => void;
+  onTilt: (tilt: StickTilt) => void;
   heldNow: () => readonly HudMenuPress[];
+  tiltNow: () => StickTilt;
   listen: (listener: ((tap: MenuTap) => void) | null) => void;
-  zoomWith: (zoomer: ((factor: number) => void) | null) => void;
 }
 
 interface MenuSessionProps {
@@ -54,10 +55,19 @@ interface MenuSessionProps {
   snapshot: string | null;
 }
 
-interface WorldPanInput {
+type WayPresses = Readonly<Record<'up' | 'down' | 'left' | 'right', HudMenuPress>>;
+
+interface MapGrip {
+  tall: number;
+  steerBy?: (x: number, y: number) => void;
+  moveBy: (x: number, y: number) => void;
+  zoomBy: (factor: number) => void;
+}
+
+interface MapPanInput extends Pick<MenuEngine, 'placed' | 'zoomWay'> {
   open: boolean;
   relay: TapRelay;
-  placed: readonly PlacedNode[];
+  page: MapPage | null;
   world: HudWorldView | null;
 }
 
@@ -82,12 +92,11 @@ interface MenuEngine {
   focus: string | null;
   numbers: Record<string, number>;
   canPress: (on: HudMenuPress) => boolean;
+  zoomWay: (held: readonly HudMenuPress[]) => number;
   send: (eventOf: MenuEventOf) => void;
 }
 
-type ZoomHandlers = Pick<HTMLAttributes<HTMLElement>, 'onWheel' | 'onTouchMove' | 'onTouchEnd'>;
-
 export type {
-  ElementTest, GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade,
-  MenuFadeInput, MenuFeed, MenuSessionProps, TapRelay, WorldPanInput, ZoomHandlers,
+  ElementTest, GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MapGrip, MapPanInput, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade,
+  MenuFadeInput, MenuFeed, MenuSessionProps, TapRelay, WayPresses,
 };

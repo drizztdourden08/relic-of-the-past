@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { choicesOf } from './choices-of';
-import type { HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec, HudMapSight, HudMapSignName } from '../types';
+import type { HudClockLook, HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec, HudMapSight, HudMapSignName } from '../types';
 
 const HUD_CONTROL_GROUPS = choicesOf<HudControlsGroup>({
   face: { key: 'hud:schema.controls.group.face' },
@@ -46,4 +46,12 @@ const HUD_MAP_SIGNS = choicesOf<HudMapSignName>({
   boss: { key: 'hud:schema.map.sign.boss' },
 });
 
-export { HUD_CONTROL_ALIGNS, HUD_CONTROL_ARRANGES, HUD_CONTROL_GROUPS, HUD_CONTROL_HIDES, HUD_MAP_SIGHTS, HUD_MAP_SIGNS };
+const HUD_CLOCK_LOOKS = choicesOf<HudClockLook>({
+  sky: { key: 'hud:schema.clock.look.sky' },
+  disc: { key: 'hud:schema.clock.look.disc' },
+  dial: { key: 'hud:schema.clock.look.dial' },
+});
+
+export {
+  HUD_CLOCK_LOOKS, HUD_CONTROL_ALIGNS, HUD_CONTROL_ARRANGES, HUD_CONTROL_GROUPS, HUD_CONTROL_HIDES, HUD_MAP_SIGHTS, HUD_MAP_SIGNS,
+};

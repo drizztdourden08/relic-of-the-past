@@ -242,12 +242,17 @@
   "notice.many.deaths": "{count, plural, one {# morte} other {# mortes}}",
   "notice.many.chats": "{count, plural, one {# mensagem de chat} other {# mensagens de chat}}",
   "group.minigames": "Minijogos",
-  "minigame.name.chest": "Jogo dos baús, Vila dos Excluídos",
+  "minigame.name.chest": "Jogo dos baús, Vila dos Párias",
   "minigame.name.kakariko": "Jogo dos baús, Kakariko",
-  "minigame.name.lost-woods": "Jogo dos baús, Bosque Perdido",
+  "minigame.name.lost-woods": "Jogo dos baús, Floresta Perdida",
   "minigame.name.digging": "Jogo de cavar",
   "minigame.name.archery": "Arco e flecha",
   "minigame.name.grove-ball": "Jogo da bola, Bosque assombrado",
   "minigame.name.grove-pots": "Jogo dos potes, Bosque deprimente",
-  "group.tricks": "Truques"
+  "group.tricks": "Truques",
+  "arena.boss-number": "Chefe {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place}: chefe derrotado",
+  "arena.beaten-note": "{place}: chefe derrotado ({note})",
+  "arena.pedestal": "{place} - Pedestal ({boss})"
 }

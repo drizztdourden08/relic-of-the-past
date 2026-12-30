@@ -35,12 +35,16 @@ interface BodyPast {
   way: readonly [x: number, y: number];
   seen: number;
   halfWidth: number;
+  isWhirl: boolean;
+  roseAt: number;
 }
 
 type Push = readonly [x: number, y: number, radius: number, amount: number];
 
+type SplashKind = 'fall' | 'out' | 'rise';
+
 interface Splash {
-  kind: 'fall' | 'out';
+  kind: SplashKind;
   x: number;
   foot: number;
   radius: number;
@@ -65,6 +69,8 @@ interface WaterLife {
   outlines: Float32Array;
   whirls: Float32Array;
   pushes: Float32Array;
+  wakes: Float32Array;
+  ways: Float32Array;
 }
 
 interface LifeKeeper {
@@ -80,4 +86,4 @@ interface StampAt {
   way: readonly [x: number, y: number];
 }
 
-export type { Body, BodyPast, Depth, LifeFrame, LifeKeeper, Push, Splash, StampAt, StampLayer, WaterLife };
+export type { Body, BodyPast, Depth, LifeFrame, LifeKeeper, Push, Splash, SplashKind, StampAt, StampLayer, WaterLife };

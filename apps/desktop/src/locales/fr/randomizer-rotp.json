@@ -242,12 +242,17 @@
   "notice.many.deaths": "{count, plural, one {# mort} other {# morts}}",
   "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}",
   "group.minigames": "Mini-jeux",
-  "minigame.name.chest": "Jeu des coffres, village des Hors-la-loi",
+  "minigame.name.chest": "Jeu des coffres, Village des Hors-la-loi",
   "minigame.name.kakariko": "Jeu des coffres, Cocorico",
-  "minigame.name.lost-woods": "Jeu des coffres, Bois perdus",
+  "minigame.name.lost-woods": "Jeu des coffres, Bois Perdus",
   "minigame.name.digging": "Jeu de creusage",
   "minigame.name.archery": "Tir à l'arc",
   "minigame.name.grove-ball": "Jeu de ballon, Bosquet hanté",
   "minigame.name.grove-pots": "Jeu des pots, Bosquet déprimant",
-  "group.tricks": "Astuces"
+  "group.tricks": "Astuces",
+  "arena.boss-number": "Boss {number}",
+  "arena.place": "{place} ({boss})",
+  "arena.beaten": "{place} : boss vaincu",
+  "arena.beaten-note": "{place} : boss vaincu ({note})",
+  "arena.pedestal": "{place} - Piédestal ({boss})"
 }

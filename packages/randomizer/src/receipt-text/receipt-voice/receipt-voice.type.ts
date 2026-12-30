@@ -17,6 +17,7 @@ interface ReceiptVoice {
   texts: ReceiptTexts;
   nameOf?: RecordNameOf;
   renamed?: RecordNameOf;
+  shown?: RecordNameOf;
   draws?: DrawsText;
   spell?: (text: string) => string;
 }

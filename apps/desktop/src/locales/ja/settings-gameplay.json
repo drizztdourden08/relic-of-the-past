@@ -84,7 +84,7 @@
   "flying-tile-design.option.crest": "ハイラルの紋章",
   "flying-tile-design.option.sword": "マスターソード",
   "flying-tile-design.option.shield": "ハイリアの盾",
-  "flying-tile-design.option.heart": "ハートの器",
+  "flying-tile-design.option.heart": "ハートのうつわ",
   "flying-tile-design.option.rupees": "ルピー",
   "flying-tile-design.option.bow": "弓矢",
   "flying-tile-design.option.boomerang": "ブーメラン",
@@ -92,8 +92,8 @@
   "flying-tile-design.option.mirror": "魔法の鏡",
   "flying-tile-design.option.lamp": "ランプ",
   "flying-tile-design.option.boots": "ペガサスのブーツ",
-  "flying-tile-design.option.key": "ボスカギ",
-  "flying-tile-design.option.pendant": "紋章のペンダント",
+  "flying-tile-design.option.key": "大きなカギ",
+  "flying-tile-design.option.pendant": "紋章",
   "flying-tile-design.option.ether": "エーテルのメダル",
   "flying-tile-design.option.ocarina": "オカリナ",
   "flying-tile-design.option.fairy": "妖精",
@@ -196,5 +196,5 @@
   "names-in-trackers.description": "アプリの言語に名前がある場合、トラッカー、通知、ポーズメニューにこのプロフィールの名前パックの名前を表示します。オフでは通常の名前を表示します。",
   "section.extra-games.title": "新しいゲーム",
   "grove-games.label": "森の広場のゲーム",
-  "grove-games.description": "笛の少年がいた場所の新しいゲーム2つです。笛が目ざめると遊べます。光の世界では父親とのボール遊び、闇の世界ではいじめっ子が隠した友だちさがしです。シードではランダマイザーの設定で決まります。"
+  "grove-games.description": "オカリナの少年がいた場所の新しいゲーム2つです。オカリナが目ざめると遊べます。光の世界では父親とのボール遊び、闇の世界ではいじめっ子が隠した友だちさがしです。シードではランダマイザーの設定で決まります。"
 }

@@ -334,6 +334,22 @@
       "extract": { "method": "hud-tiles", "tiles": [13643, 13644, 13645, 13646] }
     },
     {
+      "file": "room-chest",
+      "label": "Treasure Chest",
+      "category": "hud-item",
+      "extract": {
+        "method": "bg-tile", "sheets": [0, 1, 16, 6, 14, 31, 24, 15], "tiles": [6625, 23009, 6641, 23025], "paletteSet": "dungeon", "palette": 0
+      }
+    },
+    {
+      "file": "room-chest-open",
+      "label": "Treasure Chest (Open)",
+      "category": "hud-item",
+      "extract": {
+        "method": "bg-tile", "sheets": [0, 1, 16, 6, 14, 31, 24, 15], "tiles": [6626, 23010, 6642, 23026], "paletteSet": "dungeon", "palette": 0
+      }
+    },
+    {
       "file": "hud-heart-piece-0",
       "label": "Heart Piece (0/4)",
       "category": "hud-item",

@@ -13,6 +13,7 @@ import { leaveFor } from './leave-for';
 import { menuMemory } from './menu-memory';
 import { openMenuState } from './open-menu-state';
 import { performEffect } from './perform-effect';
+import { zoomOf } from './zoom-of';
 
 const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine => {
   const { game, data } = feed;
@@ -31,7 +32,8 @@ const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine =
     try {
       const { placed, view } = layoutMenu(menu, state, input);
       const canPress = (on: HudMenuPress): boolean => on === 'pause' || resolvePress(on, state, view) !== null;
-      return { placed, focus: view.focused, numbers: { ...menuScope(state, view).numbers }, canPress, failure: null };
+      const zoomWay = (presses: readonly HudMenuPress[]): number => zoomOf(presses, (on) => resolvePress(on, state, view)?.press.act);
+      return { placed, focus: view.focused, numbers: { ...menuScope(state, view).numbers }, canPress, zoomWay, failure: null };
     } catch (e: unknown) {
       return { ...NOTHING_DRAWN, failure: errorText(e) };
     }
@@ -58,8 +60,8 @@ const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine =
     }
   }, [menu]);
 
-  const { placed, focus, numbers, canPress } = drawn;
-  return { placed, focus, numbers, canPress, send };
+  const { placed, focus, numbers, canPress, zoomWay } = drawn;
+  return { placed, focus, numbers, canPress, zoomWay, send };
 };
 
 export { useMenuEngine };

@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind component */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useMapPage } from '@app/game/map-view';
 import { useWorldPage } from '@app/game/world-map';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
@@ -8,10 +8,11 @@ import { useHudDrawing } from '../../../HudLayoutView/behavior/useHudDrawing';
 import { useHudViewport } from '../../../HudLayoutView/behavior/useHudViewport';
 import { HudSessionBox } from '../../../HudLayoutView/sub-components/HudSessionBox';
 import { eventOfTap } from '../../behavior/event-of-tap';
-import { mapZoomHandlers } from '../../behavior/map-zoom-handlers';
 import { stayingNodes } from '../../behavior/staying-nodes';
+import { useMapHands } from '../../behavior/useMapHands';
 import { useMapOpening } from '../../behavior/useMapOpening';
 import { useMapPageFocus } from '../../behavior/useMapPageFocus';
+import { useMapPan } from '../../behavior/useMapPan';
 import { useMenuEngine } from '../../behavior/useMenuEngine';
 import { useMenuEscape } from '../../behavior/useMenuEscape';
 import { useMenuFeed } from '../../behavior/useMenuFeed';
@@ -19,7 +20,6 @@ import { useMenuPointer } from '../../behavior/useMenuPointer';
 import { useTouchTargets } from '../../behavior/useTouchTargets';
 import { usePressedSlot } from '../../behavior/usePressedSlot';
 import { useSessionDrawing } from '../../behavior/useSessionDrawing';
-import { useWorldPan } from '../../behavior/useWorldPan';
 import type { MenuSessionProps } from '../../LayoutMenuView.type';
 import { DragPicture } from '../DragPicture';
 import { TouchTargets } from '../TouchTargets';
@@ -39,11 +39,11 @@ const MenuSession = (props: MenuSessionProps) => {
   const engine = useMenuEngine({ menu, feed, size: view, ctx });
   const { placed, focus, numbers, send } = engine;
   const { spots, nodes: onButtons } = useTouchTargets(viewport, hud);
-  const [zoomHandlers] = useState(mapZoomHandlers);
   const { drag, reacts, showsButtons, handlers } = useMenuPointer({ ...engine, menu, open, scale, spots, containerRef });
   useMenuEscape(open, send);
-  useMapPageFocus(focus);
-  useWorldPan({ open, placed, relay, world: world?.view ?? null });
+  const { handlers: mapHandlers, isByMouse, noteTap } = useMapHands({ placed, scale, containerRef, page, handlers });
+  useMapPageFocus(focus, isByMouse);
+  useMapPan({ ...engine, open, relay, page, world: world?.view ?? null });
   useMapOpening(menu, page !== null || world !== null, send);
   const drawing = useSessionDrawing({ menu, hero, snapshot, focus });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
@@ -60,10 +60,11 @@ const MenuSession = (props: MenuSessionProps) => {
     if (!open) return;
     relay.listen((tap) => {
       notePress(tap);
+      noteTap();
       send(eventOfTap(tap));
     });
     return () => relay.listen(null);
-  }, [notePress, open, relay, send]);
+  }, [notePress, noteTap, open, relay, send]);
 
   return (
     <HudSessionBox
@@ -72,7 +73,7 @@ const MenuSession = (props: MenuSessionProps) => {
       reacts={reacts}
       fade={fade}
       spills={showsButtons}
-      handlers={page ? { ...handlers, ...zoomHandlers } : handlers}
+      handlers={page ? mapHandlers : handlers}
     >
       <HudNodeRenderer nodes={nodes} {...art} content={content} dataScope={dataScope} menu={drawing} />
       {showsButtons && (

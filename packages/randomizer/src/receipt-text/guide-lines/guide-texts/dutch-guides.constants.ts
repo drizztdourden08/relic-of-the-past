@@ -11,7 +11,7 @@ const DUTCH_GUIDES: GuideTexts = {
   maidenTower: [
     ['Bedankt dat je zo ver bent gekomen om mij te redden. Jij bent echt de Held uit de legende.'],
     ['Ganon wacht in zijn toren. Hij wil door de poort tussen de twee werelden.'],
-    ['Is hij eenmaal in de Lichtwereld, dan houdt niemand hem tegen. In deze wereld kun je hem nog vinden.'],
+    ['Is hij eenmaal in de Lichte Wereld, dan houdt niemand hem tegen. In deze wereld kun je hem nog vinden.'],
     ['Doe wat de barrière vraagt en ga naar deze plek: {tower}. Wij breken haar met onze kracht.'],
   ],
   sageTest: [
@@ -35,14 +35,14 @@ const DUTCH_GUIDES: GuideTexts = {
   ],
   sageDarkWorld: [
     ['Ik ben het, Sahasrahla. Ik spreek door telepathie over de leegte heen met je.'],
-    ['Deze plek was het Gouden Land, maar boze macht maakte er de Duistere Wereld van.'],
-    ['Om de Lichtwereld te redden moet je de Gouden Kracht terugwinnen en de zeven meisjes bevrijden.'],
-    ['Ze zitten in kerkers vol monsters en vallen. Zoek in beide werelden naar hen.'],
+    ['Deze plek was het Gouden Land, maar boze macht maakte er de Donkere Wereld van.'],
+    ['Om de Lichte Wereld te redden moet je de Gouden Kracht terugwinnen en de zeven meisjes bevrijden.'],
+    ['Ze zitten in dungeons vol monsters en vallen. Zoek in beide werelden naar hen.'],
     ['Ik kan alleen op jou rekenen. Laat de wens van een oude man uitkomen.'],
   ],
   sagePearl: [
     ['Maar ik voel hoe hulpeloos je bent. Zoek eerst dit, voor je verder gaat: {item}.'],
-    ['Het beschermt je tegen de magie van de Duistere Wereld, zodat je je gedaante houdt.'],
+    ['Het beschermt je tegen de magie van de Donkere Wereld, zodat je je gedaante houdt.'],
   ],
   sageCave: [['Op deze plek ligt iets verstopt: {place}. Ga het halen.']],
   tileTreasure: [
@@ -51,7 +51,7 @@ const DUTCH_GUIDES: GuideTexts = {
   ],
   tilePearl: [
     ['Ik ben het, Sahasrahla de oudste. Heb je dit: {item}? Zo niet, ga het dan zoeken.'],
-    ['Wie het draagt, houdt zijn gedaante in de Duistere Wereld. Vergeet het niet.'],
+    ['Wie het draagt, houdt zijn gedaante in de Donkere Wereld. Vergeet het niet.'],
   ],
   tileZelda: [['Kun je mij horen? Ik ben het, Zelda. Ik weet dat je je best doet, maar haast je alsjeblieft...']],
   aginahBook: [
@@ -65,12 +65,12 @@ const DUTCH_GUIDES: GuideTexts = {
     ['Ben jij de Held met Wijsheid, Moed en Kracht, dan is wat in het bos slaapt van jou.'],
   ],
   aginahTrials: [['Je beproevingen maakten je sterk. In jou moet het bloed van de Held stromen...']],
-  pedestalAwaits: [['Ga nu naar het Verloren Woud. In de sokkel daar rust iets dat op de ware Held wacht.']],
+  pedestalAwaits: [['Ga nu naar de Verloren Bossen. In de sokkel daar rust iets dat op de ware Held wacht.']],
   pedestalStone: [
     ['Aan de vooravond van de Ramp wint de Held de tekens van deugd.'],
     ['Wat in deze steen slaapt, haalt hij er dan uit, trouw aan het geslacht van de Ridders.'],
   ],
-  lastPendant: [['Dit is de laatste van de drie Hangers. In het Verloren Woud wacht iets op je.']],
+  lastPendant: [['Dit is de laatste van de drie Hangers. In de Verloren Bossen wacht iets op je.']],
   villageLegend: {
     ask: ['De Hylia verstopten veel schatten in dit land. Een ervan slaapt diep in het bos...'],
     prompt: ['Begrijp je dat?'],
@@ -78,7 +78,7 @@ const DUTCH_GUIDES: GuideTexts = {
     no: 'Helemaal niet',
   },
   oldManPearl: [
-    ['De tovenaar bedroog de Koning. Nu wil hij de weg naar de Duistere Wereld openen.'],
+    ['De tovenaar bedroog de Koning. Nu wil hij de weg naar de Donkere Wereld openen.'],
     ['Voor je taak heb je dit nodig: {item}. Heb je het niet, ga het dan zoeken.'],
     ['Ik kan nu alleen je vermoeidheid verlichten... Kom gerust terug.'],
   ],

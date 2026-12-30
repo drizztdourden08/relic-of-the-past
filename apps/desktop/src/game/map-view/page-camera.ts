@@ -9,11 +9,10 @@ const held = (wish: number, from: number, size: number, zoom: number): number =>
   return Math.min(from + size - half, Math.max(from + half, wish));
 };
 
-const pageCamera = ({ box, rooms }: FloorPlan, { room, zoom }: PageWish): MapCamera => {
-  const at = rooms.find(({ id }) => id === room)?.box ?? box;
-  return {
-    x: held(middle(at.x, at.w), box.x, box.w, zoom), y: held(middle(at.y, at.h), box.y, box.h, zoom), zoom,
-  };
+const pageCamera = ({ box, rooms }: Pick<FloorPlan, 'box' | 'rooms'>, { room, centre = room, look, zoom }: PageWish): MapCamera => {
+  const at = rooms.find(({ id }) => id === centre)?.box ?? box;
+  const { x, y } = look ?? { x: middle(at.x, at.w), y: middle(at.y, at.h) };
+  return { x: held(x, box.x, box.w, zoom), y: held(y, box.y, box.h, zoom), zoom };
 };
 
 export { pageCamera };

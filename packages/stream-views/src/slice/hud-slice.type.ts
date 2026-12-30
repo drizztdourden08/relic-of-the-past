@@ -13,6 +13,7 @@ interface StreamHudControls {
 interface StreamHudValues {
   game: GameUIState;
   countdown: CountdownTrack;
+  dayHour: number | null;
   controls: StreamHudControls;
   extraArmorPct: number;
 }

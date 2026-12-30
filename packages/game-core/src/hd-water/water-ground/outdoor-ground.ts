@@ -13,8 +13,8 @@ const outdoorGround = (tiles: AreaTiles, kinds: WaterKinds): WaterGround | null 
   const { cols, rows, attributes } = tiles, words = areaWords(tiles);
   if (!hasOutdoorWater(tiles, words)) return null;
   return {
-    cols, rows, words, plane: 'ground', flow: [0, 0], kinds,
-    atlas: tileAtlas(tiles, words), natures: outdoorNatures(), open: openWater(wetCells(words, attributes), cols), ...cellFacts(words, attributes),
+    cols, rows, words, plane: 'ground', isRoom: false, flow: [0, 0], kinds,
+    atlas: tileAtlas(tiles, words), open: openWater(wetCells(words, attributes), cols), ...cellFacts(words, attributes, outdoorNatures(), cols),
   };
 };
 

@@ -50,6 +50,14 @@ void soak(vec2 area, uint layer) {
   o_color = vec4(artAt(v_at) * mix(vec3(0.70, 0.78, 0.86), vec3(1.0), inSteps(away / reach, 0.0)), 1.0);
 }
 
+bool wallAgain(vec2 area, uint layer) {
+  if (IS_RELIEF || u_room < 0.5 || layer > 3u) return false;
+  vec4 runs = texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) * 255.0;
+  if (runs.r > 0.0 || runs.g <= 0.0) return false;
+  o_color = vec4(rockAt(area, runs.g - 0.5, runs.a - 0.5) * u_bright, 1.0);
+  return true;
+}
+
 void main() {
   ivec2 cell = ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0));
   vec3 plain = texture(u_picture, (vec2(cell) + 0.5) / u_frame).rgb;
@@ -61,6 +69,10 @@ void main() {
   uint found = stampAt(cell);
   if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
   uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
+  vec4 runs = isWet && mask.r < 4u ? texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) : vec4(0.0);
+  bool isFalling = runs.r > 0.0;
+  if ((isFalling || (runs.b > 0.66 && u_room > 0.5)) && kind == 0u && entry > 0u) kind = 1u;
+  if (!isWet && entry > 0u && wallAgain(area, mask.r)) return;
   float sunk = isWet && mask.r == 6u ? sunkAt(v_at, mask.g) : -1.0;
   bool isStripped = mask.r == 6u && (stamp >= 16u || sunk >= 0.0), isStamped = (stamp & 7u) > 0u;
   bool isOver = isStamped && (kind > 0u || isStripped || (mask.r == 6u && (stamp & 8u) > 0u));
@@ -72,15 +84,16 @@ void main() {
   area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);
-  float fall = smoothstep(0.35, 0.65, field.a);
+  Sheet sheet = Sheet(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, vec3(0.0));
+  if (isFalling) sheet = sheetAt(floor(area) + 0.5);
+  float fall = isFalling && !isPooled(sheet, floor(area.x + u_home.x)) ? 1.0 : 0.0;
   float edge = edgeShare(v_at);
   if (IS_RELIEF) {
     float share = pow(edge * (kind > 0u ? dimmedBy(entry, plain) : u_bright), 2.0);
     o_color = mix(reliefAt(area, share), vec4(0.5, 0.5, MIRROR * share, 0.0), fall);
     return;
   }
-  vec3 color = fall < 0.5 ? edged(funnels(mirrored(openWater(area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area);
-  color = spray(color, area, fall);
+  vec3 color = fall < 0.5 ? edged(funnels(calmed(mirrored(openWater(area, v_at, field), area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area, sheet);
   if (sunk >= 0.0 && stamp < 16u) color = throughWater(color, v_at, mask.g, sunk);
   if (isOver) color = stampTone(stamp);
   if (kind == 0u) { o_color = vec4(color * u_bright, 1.0); return; }

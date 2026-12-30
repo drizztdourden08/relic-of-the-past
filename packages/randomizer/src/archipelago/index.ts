@@ -3,6 +3,7 @@ export {
   AP_GAME, AP_ID_BASE, AP_ITEM_ID_OFFSET, AP_WORLD_VERSION, DEFAULT_AP_VERSION, SUPPORTED_AP_VERSIONS, WORLD_MODULE_NAME,
 } from './ap-game';
 export { AP_ITEM_IDS, AP_ITEM_NAMES, AP_LOCATION_IDS, AP_LOCATION_NAMES } from './ap-ids.constants';
+export { apNameOfCheck } from './ap-name-of-check';
 export { apItemUniverse } from './ap-item-universe';
 export { apLocationUniverse } from './ap-location-universe';
 export { setExportOptionMessages } from '../world/options';

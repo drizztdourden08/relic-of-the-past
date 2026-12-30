@@ -53,7 +53,7 @@
   "allow.pause": "En paus stoppar klockan",
   "allow.pause.description": "Klockan står också still när appen är stängd.",
   "widgets.label": "Tillåtna widgetar",
-  "widgets.description": "Checks döljer föremålet i en check tills den öppnas.",
+  "widgets.description": "Widgeten Kontroller döljer föremålet i en kontroll tills den öppnas.",
   "widgets.short": "Widgetar",
   "done": "Klar",
   "code.label": "Loppkod, samma för alla",

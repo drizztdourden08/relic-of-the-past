@@ -2,7 +2,7 @@
 export {
   HUD_ART, HUD_CONTROLLER_KINDS, HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
   HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr,
-  compileExprCacheSize, hasTriggers, hudChoiceName, hudChoiceVariables, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
+  compileExprCacheSize, hasSecondStick, hasTriggers, hudChoiceName, hudChoiceVariables, hudClockScope, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor,
   isHudArt, isHudScopeExtra, isHudVariableName, resolveValue, rupeePicture, sampleControls, suggestVariableName,
 } from './data';
 export type {
@@ -66,7 +66,7 @@ export type { HudTouchPad, HudTouchSpot } from './touch-pad';
 export type {
   Edges, Extent, GradientStop, HudAction, HudAlignSelf, HudAnimatableProperty, HudAnimation, HudAnimationKeyframe, HudAnimationLoop,
   HudBarSpec, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudButtonBind, HudButtonFace, HudButtonSpec, HudButtonState,
-  HudButtonVerb, HudClusterReveal, HudContainer, HudCountdownSpec, HudCountdownVariantChoice, HudDataPicture, HudEasing, HudElement,
+  HudButtonVerb, HudClockLook, HudClockSpec, HudClusterReveal, HudContainer, HudCountdownSpec, HudCountdownVariantChoice, HudDataPicture, HudEasing, HudElement,
   HudElementSpec, HudEnterExitProperty, HudEnterExitTransition, HudFlexContainer, HudFocus, HudFocusNeighbours, HudFontFamily, HudCorner,
   HudFrame, HudFrameArt, HudGlyphPosition, HudGridContainer, HudGridJustifyItems, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudInputKind,
   HudInputValue, HudLayout, HudLinkSpec, HudList, HudListName, HudListSort, HudMenu, HudMenuPress, HudMenuVeil, HudNamedEasing, HudNode,
