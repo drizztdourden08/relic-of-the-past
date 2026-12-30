@@ -5,6 +5,7 @@ import { followBody } from './follow-body';
 import type { Followed } from './follow-body.type';
 import { footPushes } from './foot-pushes';
 import { createFroth } from './froth';
+import { isNewSplash } from './is-new-splash';
 import { lifeLists } from './life-lists';
 import { crownSplash, CROWNS, runOff } from './splashes';
 import { pushesOf } from './pushes-of';
@@ -29,8 +30,9 @@ const createLifeKeeper = (): LifeKeeper => {
   const follow = (frame: LifeFrame, body: Body): Pick<Followed, 'past'> & { body: Body; pushes: Push[] } => {
     const before = pasts.get(body.key), { past, splash } = followBody(body, before, frame);
     pasts.set(body.key, past);
-    if (splash) splashes.push(splash);
-    return { body, past, pushes: pushesOf({ body, before, past, splash }) };
+    const fresh = splash && isNewSplash(splash, splashes) ? splash : null;
+    if (fresh) splashes.push(fresh);
+    return { body, past, pushes: pushesOf({ body, before, past, splash: fresh }) };
   };
 
   return {
