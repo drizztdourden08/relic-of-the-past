@@ -1,5 +1,5 @@
 /* @layer shared-game @kind types */
-import type { LogicTrickId } from './tricks/trick-logic.type';
+import type { SeedParts } from './seed-parts.type';
 import type {
   ItemRule as WorldItemRule, SeedValue, World as BaseWorld,
 } from '@drizztdourden08/brock-randomizer/world';
@@ -7,16 +7,6 @@ import type { CheckId, RegionId } from '@rotp/game-data';
 import type { WorldDungeon, WorldEvent, WorldLocation, Region } from './region.type';
 import type { ItemKey } from './item-ids';
 import type { LocationKey } from './location-key.type';
-import type { MinigameWorld } from './minigames/world-part';
-import type { BossSpots } from './boss-spots/boss-spots.type';
-import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
-import type { ElsewhereDungeons } from './elsewhere';
-import type { SellerTermsView } from './sellers';
-import type { EnemyNumbers } from './enemy-numbers';
-import type { Flying } from './flying';
-import type { UniversalKeys } from './universal-keys';
-import type { StartGear } from './start-of-game';
-import type { SeedEntrances } from './entrances';
 import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
 import type { AccessibilityMode } from './accessibility/accessibility.type';
@@ -41,7 +31,7 @@ type ItemRule = WorldItemRule<RotpKeys>;
 
 type AlwaysAllowRule = (state: CollectionState, item: ItemKey) => boolean;
 
-interface WorldOptions {
+interface WorldOptions extends SeedParts {
   keyDropShuffle: boolean;
   includeNpcChecks?: boolean;
   includeWorldItems?: boolean;
@@ -64,23 +54,10 @@ interface WorldOptions {
   itemPower?: ItemPowerSetting;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
-  minigames?: MinigameWorld;
   dungeonItems?: DungeonItemSetting;
-  dungeonKeys?: DungeonKeySetting;
-  startItems?: readonly ItemKey[];
   accessibility?: AccessibilityMode;
-  openStart?: boolean;
-  startGear?: StartGear;
-  bossSpots?: BossSpots;
-  sellers?: SellerTermsView;
-  universalKeys?: UniversalKeys | undefined;
-  enemyNumbers?: EnemyNumbers | undefined;
-  elsewhere?: ElsewhereDungeons | undefined;
-  flying?: Flying | undefined;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
-  entrances?: SeedEntrances | undefined;
-  tricks?: readonly LogicTrickId[];
 }
 
 interface RotpWorld extends BaseWorld<RotpKeys> {

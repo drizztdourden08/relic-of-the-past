@@ -13,6 +13,7 @@ import { armMinigameTables } from '../minigames';
 import { armMedallionGates } from '../medallion-gates';
 import { armBushes } from '../bushes';
 import { armMovedEntrances } from '../moved-entrances';
+import { armPots } from '../pots';
 import { armEnemies } from '../enemies';
 import { armFlying } from '../flying';
 import { armOpenStart } from '../open-start';
@@ -31,6 +32,7 @@ import { armPondSession } from './arm-pond-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-behavior-session';
 import { allocateFireId, armFireReporting } from './override-fire-registry';
+import { armSeedGoal } from '../seed-goal';
 import { armUniversalKeys } from '../universal-keys';
 import { armWishPondSession } from './wish-pond-session';
 import { armPondDemandSession } from './pond-demand-session';
@@ -67,6 +69,7 @@ const armSessionFromPlacement = async (
   }
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
+  armSeedGoal(placement.goal, receiptTexts.hintMessages);
   armMazeRace(placement);
   armMedallionGates(placement);
   armGroveGames(placement.groveGames);
@@ -75,6 +78,7 @@ const armSessionFromPlacement = async (
   armOpenStart(placement.openStart);
   armBushes(placement.bushes);
   armMovedEntrances(placement.entrances);
+  armPots(placement.pots);
   armEnemies(placement);
   armFlying(placement.flying);
   armReceiptGates();

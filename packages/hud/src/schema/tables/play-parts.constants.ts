@@ -27,6 +27,7 @@ const TEXT_PART: HudElementTable['text'] = {
     face: customField({ key: 'hud-editor:text-face-fields.label.face' }, true),
     color: customField({ key: 'hud-editor:text-content.label.colour' }),
     stroke: customField({ key: 'hud-editor:text-stroke-fields.label.stroke' }),
+    underline: customField({ key: 'hud-editor:text-stroke-fields.label.underline' }),
     align: customField({ key: 'hud-editor:text-content.label.align' }),
     tracking: customField({ key: 'hud-editor:text-content.label.tracking' }),
     letterCase: {
@@ -111,7 +112,12 @@ const PLAY_PARTS: Pick<
   countdown: {
     family: 'art',
     label: { key: 'hud-editing:toolbar.countdown' },
-    fields: { variant: customField({ key: 'hud-editor:countdown-content.label.pie' }) },
+    fields: {
+      variant: customField({ key: 'hud-editor:countdown-content.label.pie' }),
+      bare: {
+        type: 'flag', group: 'content', label: { key: 'hud:schema.countdown.bare' }, note: { key: 'hud:schema.countdown.bare.note' },
+      },
+    },
   },
   repeat: {
     family: 'logic',

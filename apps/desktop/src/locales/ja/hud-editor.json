@@ -163,6 +163,7 @@
   "text-format-fields.aria.digits": "桁数",
   "text-format-fields.label.pad": "ゼロ埋め",
   "text-stroke-fields.label.stroke": "縁取り",
+  "text-stroke-fields.label.underline": "下線",
   "text-stroke-fields.label.width": "太さ",
   "text-stroke-fields.label.colour": "色",
   "text-value-field.label.value": "値",

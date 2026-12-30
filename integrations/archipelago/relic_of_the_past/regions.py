@@ -32,6 +32,8 @@ def create_regions(world, model: dict) -> tuple:
         by_key[row["key"]] = location
     events = {}
     for row in REGIONS["events"]:
+        if row["key"] not in model["events"]:
+            continue
         region = regions[row["region"]]
         location = RotpLocation(player, row["name"], None, region)
         region.locations.append(location)

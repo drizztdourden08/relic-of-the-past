@@ -168,6 +168,8 @@
 // ─── 0xF4A0: start_items.c, the items a seed lets a new file begin with ───
 // One when this file has them. Written together with the items, zero outside such a seed.
 #define SRM_START_ITEMS_GIVEN 0xF4A0
+// The pieces of the Triforce the file holds, in a seed whose goal asks for them (seed_goal.c).
+#define SRM_GOAL_PIECES 0xF4A1
 
 // ─── 0xF4B0-0xF4BF: moved_entrances.c, the moved doors Link has used ───
 // One bit per entrance number of the game's own table. Zero outside a seed that moves entrances.

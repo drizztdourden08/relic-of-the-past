@@ -46,6 +46,7 @@ const worldFromPlacement = (
     tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     universalKeys: placement.universalKeys,
+    goal: placement.goal,
     enemyNumbers: placement.enemyNumbers,
     flying: placement.flying,
     deliverableCapacityLocations: placementPondSpots(placement),

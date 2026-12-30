@@ -1,8 +1,10 @@
 {
-  "role.action": "アクションボタン",
+  "role.action": "アクション",
   "role.action.text": "持ち上げる、話す、開ける、ダッシュ。メニューでは持って置く。",
-  "role.cancel": "戻るボタン",
-  "role.cancel.text": "剣を振る。メニューでは戻る。",
+  "role.cancel": "戻る",
+  "role.cancel.text": "メニューで戻る。",
+  "role.map": "地図",
+  "role.map.text": "プレイ中に地図を開く。",
   "rule.use": "使う",
   "rule.toggle": "使う。もう一度使うと止まる",
   "rule.burst": "使う。もう一度使うとはじける",

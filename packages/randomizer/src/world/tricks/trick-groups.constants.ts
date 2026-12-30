@@ -7,6 +7,9 @@ const TRICK_LOGIC_GROUPS: readonly TrickLogicGroup[] = [
     id: 'overworld',
     tricks: ['desert-clip', 'ow-boots-clip', 'spectacle-clip', 'floating-clip', 'bumper-clip', 'turtle-clip', 'dmd'],
   },
+  { id: 'palaces', tricks: ['hera-clips'] },
+  { id: 'bunny', tricks: ['bunny-revival', 'ow-superbunny', 'surf-state'] },
+  { id: 'japanese', tricks: ['fairy-water'] },
 ];
 
 export { TRICK_LOGIC_GROUPS };

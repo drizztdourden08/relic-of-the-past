@@ -4,6 +4,7 @@ import { allOf } from '../../combinators';
 import { compileRule } from '../../rule-eval';
 import { option } from '../../rule-node-build';
 import { PASSAGE_NEEDS } from './passage-needs.constants';
+import { TRICK_LIMITS } from './trick-limits.constants';
 import { TRICK_WAYS } from './trick-ways.constants';
 import type { LogicTrickId } from '../../../tricks/trick-logic.type';
 import type { Rule } from '../../../world.type';
@@ -22,6 +23,8 @@ const trickRulesOf = (tricks: readonly LogicTrickId[]): readonly RuleEntry[] => 
     ({ kind: 'exit', target: exit, mode: 'set', rule: whenAsked(trick, passageRule(exit)) })),
   ...TRICK_WAYS.filter(({ trick }) => tricks.includes(trick)).map(({ trick, kind, target, needs }): RuleEntry =>
     ({ kind, target, mode: 'or', rule: whenAsked(trick, needs) })),
+  ...TRICK_LIMITS.filter(({ trick }) => tricks.includes(trick)).map(({ target, mode, rule }): RuleEntry =>
+    ({ kind: 'location', target, mode, rule })),
 ];
 
 export { trickRulesOf };

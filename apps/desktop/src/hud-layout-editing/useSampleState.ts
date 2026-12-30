@@ -8,7 +8,7 @@ import { buildSlotContent } from '@app/hud/slot-content';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { samplePadOf } from './sample-pads';
 import { SAMPLE_COUNTDOWN, sampleSlotAssignments, sampleSlots, sampleVitals } from './sample-state';
-import { HEALTH_PER_HEART, MINIMAP_OF_THE_HUD } from './sample-state.constants';
+import { HEALTH_PER_HEART, MINIMAP_OF_THE_HUD, SAMPLE_GOAL } from './sample-state.constants';
 import type { EditorSampleState, SampleStateArgs } from './sample-state.type';
 
 const useSampleState = (args: SampleStateArgs): EditorSampleState => {
@@ -62,6 +62,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
           active: true, seconds: SAMPLE_COUNTDOWN.remaining, frames: SAMPLE_COUNTDOWN.frames,
         }),
         minimap: MINIMAP_OF_THE_HUD,
+        ...SAMPLE_GOAL,
         ...content.scope,
         ...values,
       },

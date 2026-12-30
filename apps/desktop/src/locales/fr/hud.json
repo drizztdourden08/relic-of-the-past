@@ -26,7 +26,7 @@
   "variable.life-current.note": "En huitièmes : un cœur vaut 8. De 0 à life_max.",
   "variable.life-max.note": "Capacité, aussi en huitièmes. 8-160 (20 conteneurs = 160).",
   "variable.magic-current.note": "Puissance magique brute. 0-128, jauge pleine.",
-  "variable.magic-max.note": "Constante de 128 pour l'instant ; présente pour qu'une disposition ne la fige jamais.",
+  "variable.magic-max.note": "128 dès que le joueur a de la magie, 0 avant. Masquez la barre tant qu'elle vaut 0.",
   "variable.notice-has-detail.note": "1 quand la notification a une deuxième ligne.",
   "variable.notice-has-picture.note": "1 quand la notification a une image.",
   "variable.notice-kind.note": "1 objet, 2 check, 3 connexion, 4 lieu. Réglé pour chaque notification ; 0 à l'écran.",
@@ -582,6 +582,8 @@
   "schema.controls.dpad-ground": "Derrière la croix",
   "schema.glyph.live": "Montre les directions tenues",
   "schema.glyph.live.note": "Pour la croix : dessine celle de la manette utilisée, et une direction tenue s'allume.",
+  "schema.countdown.bare": "Sans son nombre",
+  "schema.countdown.bare.note": "Un texte de la disposition montre les secondes, countdown_seconds, dans sa propre police.",
   "variable.control-fill.note": "La part de son carré que remplit l'image du bouton, de 0 à 1.",
   "variable.control-keys.note": "1 si le joueur utilise un clavier.",
   "variable.dpad-held.note": "Les directions tenues de la croix, additionnées : 1 haut, 2 bas, 4 gauche, 8 droite.",
@@ -729,6 +731,8 @@
   "map.floor.water": "Eau",
   "map.floor.hidden": "Caché",
   "variable.map-floors-named.note": "1 quand les étages du donjon ont un nom au lieu d'un numéro.",
+  "variable.goal-have.note": "Où tu en es avec le but de la seed.",
+  "variable.goal-need.note": "Combien le but de la seed demande, 0 sans compteur.",
   "variable.boss.note": "1 pour l'étage du boss, dès que vous avez la boussole.",
   "variable.map-alone.note": "1 sur la page de stream de la carte, où aucun menu n'est derrière."
 }

@@ -48,6 +48,7 @@ const TRICKS: readonly Trick[] = [
   { id: 'lonk', group: 'bunny', needs: ['no-pearl'], removedBy: [], requires: 'jaSuperBunny' },
   { id: 'ow-superbunny', group: 'bunny', needs: ['mirror', 'flippers', 'no-pearl'], removedBy: [], requires: null },
   { id: 'bunny-revival', group: 'bunny', needs: ['no-pearl'], removedBy: ['linkInitGlitchStateReset'], requires: null },
+  { id: 'surf-state', group: 'bunny', needs: ['mirror', 'flippers', 'fairy', 'no-pearl'], removedBy: [], requires: null },
   { id: 'surfing-bunny', group: 'bunny', needs: ['flippers', 'no-pearl'], removedBy: [], requires: null },
   { id: 'eg-arm', group: 'dungeons', needs: [], removedBy: ['pitLandingExplorationGlitchFix'], requires: null },
   { id: 'eg-save-quit', group: 'dungeons', needs: [], removedBy: ['linkInitGlitchStateReset'], requires: null },

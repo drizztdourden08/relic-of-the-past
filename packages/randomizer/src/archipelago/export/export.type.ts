@@ -57,6 +57,8 @@ interface WorldModel {
   nonLocalItems: string[];
   fillerItem: string;
   startGear: string[];
+  events: string[];
+  goalEvent: string;
   passages: Record<string, string>;
   rules: RuleChanges;
 }

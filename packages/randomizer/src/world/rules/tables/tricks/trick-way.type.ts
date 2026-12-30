@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { CheckId } from '@rotp/game-data';
 import type { LogicTrickId } from '../../../tricks/trick-logic.type';
 import type { Rule } from '../../../world.type';
 
@@ -9,4 +10,11 @@ interface TrickWay {
   needs: Rule;
 }
 
-export type { TrickWay };
+interface TrickLimit {
+  trick: LogicTrickId;
+  target: CheckId;
+  mode: 'set' | 'add';
+  rule: Rule;
+}
+
+export type { TrickLimit, TrickWay };

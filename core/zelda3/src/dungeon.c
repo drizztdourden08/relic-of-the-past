@@ -5654,6 +5654,7 @@ void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   const uint8 *src_ptr = GbaAlttp_GetRoomSecrets(dungeon_room_index);
   if (!src_ptr)
     src_ptr = kDungeonSecrets + WORD(kDungeonSecrets[dungeon_room_index * 2]);
+  src_ptr = GameHook_RoomSecrets(dungeon_room_index, src_ptr);
 
   int index = 0;
   for (;;) {

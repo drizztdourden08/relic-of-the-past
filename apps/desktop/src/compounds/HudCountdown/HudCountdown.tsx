@@ -9,7 +9,7 @@ import type { HudCountdownProps } from './HudCountdown.type';
 import './HudCountdown.css';
 
 const HudCountdown = (props: HudCountdownProps) => {
-  const { variant, total, remaining, fractionLeft, scale, spritesBase } = props;
+  const { variant, total, remaining, fractionLeft, scale, spritesBase, bare = false } = props;
 
   const { sliceCount, slicesLeft } = resolveSlices(total, remaining, fractionLeft);
   const { size } = countdownBox(variant, scale);
@@ -20,9 +20,11 @@ const HudCountdown = (props: HudCountdownProps) => {
       {variant === 'pixel'
         ? <HudPixelPie sliceCount={sliceCount} slicesLeft={slicesLeft} scale={scale} />
         : <HudPie sliceCount={sliceCount} slicesLeft={slicesLeft} size={size} />}
-      <HudBox className="hud-countdown__number">
-        <HudNumber value={shown} digits={shown >= 10 ? 2 : 1} scale={scale} spritesBase={spritesBase} />
-      </HudBox>
+      {!bare && (
+        <HudBox className="hud-countdown__number">
+          <HudNumber value={shown} digits={shown >= 10 ? 2 : 1} scale={scale} spritesBase={spritesBase} />
+        </HudBox>
+      )}
     </HudBox>
   );
 };

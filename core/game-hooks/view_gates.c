@@ -166,19 +166,26 @@ static int StandingSceneModule(void) {
 //
 // Each is read as the scene underneath, the same way the game-over sequence is. The camera, the scroll
 // bounds and the loaded map are untouched throughout, so the ordinary branch measures them correctly.
+enum { kTriforceScene_LoadsRoom = 2 };
+
 static bool InterruptedSceneGate(void) {
   return (enhanced_features0 & kFeatures0_WidescreenVisualFixes)
       && !(hdr_dungeon_dark_with_lantern && TS_copy);
 }
 
+// The first steps of the triforce scene still fade out the place the player stood in. The room that follows
+// gets no margins: it is one screen wide and its scene puts the picture at the left edge of the map, while its
+// camera bounds begin one screen further right. Read as a special area, the view looked past the map and
+// filled the room with the colour of missing tiles.
+static bool FadesToTriforceRoom(void) {
+  return subsubmodule_index < kTriforceScene_LoadsRoom;
+}
+
 int GameHook_InterruptedSceneModule(int effectiveModule) {
   if (!InterruptedSceneGate())
     return effectiveModule;
-  // The triforce room is a special area, not a room or an overworld screen, so it is handed to the module
-  // that already knows those: if the latch there does not recognise the location, the caller falls through
-  // to no budget exactly as it does today.
   if (effectiveModule == MODULE_TRIFORCE_SCENE)
-    return MODULE_OVERWORLD_SPECIAL_AREA;
+    return FadesToTriforceRoom() ? StandingSceneModule() : effectiveModule;
   if (effectiveModule != MODULE_BOSS_VICTORY_PENDANT && effectiveModule != MODULE_BOSS_VICTORY_CRYSTAL
       && effectiveModule != MODULE_SAVE_AND_QUIT && effectiveModule != MODULE_MIRROR_WARP
       && effectiveModule != MODULE_GANON_EMERGES)
@@ -193,7 +200,7 @@ bool GameHook_InterruptedSceneCoversScreen(void) {
           || main_module_index == MODULE_SAVE_AND_QUIT
           || main_module_index == MODULE_MIRROR_WARP
           || main_module_index == MODULE_GANON_EMERGES
-          || main_module_index == MODULE_TRIFORCE_SCENE);
+          || (main_module_index == MODULE_TRIFORCE_SCENE && FadesToTriforceRoom()));
 }
 
 // ─── Spotlight Transition View Gate ───

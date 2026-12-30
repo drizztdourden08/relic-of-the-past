@@ -17,6 +17,11 @@ Facts about `packages/game-data` that the code cannot say on its own. Each headi
   not be pinned down, its name states how it was derived.
 - The file is JSON, typed where it is read (`msu-track-names.constants.ts`).
 
+## packages/game-data/data/pots.json
+
+- Every pot by place and room: map position (floor, row and column as the game writes them), secret number, group. No group: a common find. A group of 1 or more: pots a key or a switch of the same number may change with. A group of -1 is no pot, or a pot over a hole, and stays as it is.
+- Positions and secret numbers were read from the running core, the groups were walked there with the game's own movement code.
+
 ## packages/game-data/src/controls/bindings/bindings.type.ts
 
 - `DeviceFamily` selects the controller icon set.
