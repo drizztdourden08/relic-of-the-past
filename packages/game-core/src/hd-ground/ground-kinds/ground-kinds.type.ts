@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind types */
+type TileSort = 'tall' | 'soil' | 'bush' | 'plain';
+
 interface PaletteFacts {
   isGrass: Uint8Array;
   isShade: Uint8Array;
@@ -54,4 +56,4 @@ interface Spread {
 
 type KindsStep = () => boolean;
 
-export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, PaletteFacts, Spread, SpreadRules, TileLook };
+export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, PaletteFacts, Spread, SpreadRules, TileLook, TileSort };

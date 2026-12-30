@@ -1,7 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { BakeRule, BakeWork } from './ground-bake.type';
-
-type PixelBox = readonly [x: number, y: number, width: number, height: number];
+import type { BakeRule, BakeWork, PixelBox } from './ground-bake.type';
 
 const runRule = ({ passes, bake, home }: BakeWork, { pass, to, reads }: BakeRule, scissor: PixelBox): void => {
   const { width, height, kinds, layers } = bake;

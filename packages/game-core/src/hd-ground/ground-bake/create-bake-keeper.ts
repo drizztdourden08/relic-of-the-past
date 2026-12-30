@@ -35,11 +35,12 @@ const createBakeKeeper = (gl: WebGL2RenderingContext, passes: GroundPasses): Bak
     return true;
   };
 
+  const isFor = (work: KeptBake | undefined, { ground, version }: GroundPlace): work is KeptBake => work?.ground === ground && work.version === version;
+
   const follow = (place: GroundPlace): boolean => {
-    const { key, ground, version } = place, own = kept.get(key);
-    if (own?.ground === ground && own.version === version) return false;
-    if (own && patch(own, place)) return false;
-    const known = coming.get(key), work = known?.ground === ground && known.version === version ? known : begin(place);
+    const { key } = place, own = kept.get(key), known = coming.get(key);
+    if (isFor(own, place) || (own && patch(own, place))) return false;
+    const work = isFor(known, place) ? known : begin(place);
     if (work.goOn?.()) finish(key, work);
     return true;
   };

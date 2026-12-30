@@ -16,11 +16,11 @@ const seedBig = (draft: KindsDraft, spread: Spread, solid: Uint8Array): void => 
 };
 
 const partThings = (draft: KindsDraft): KindsStep => {
-  const { kinds } = draft, solid = kindSet(KIND.thing, KIND.bush), spread = createSpread({ draft, joins: solid, isWide: true });
+  const { kinds } = draft, solid = kindSet(KIND.solid, KIND.bush), spread = createSpread({ draft, joins: solid, isWide: true });
   let isSeeded = false;
   const markSmall = (): void => {
     for (let at = 0; at < kinds.length; at += 1) {
-      if (kinds[at] !== KIND.thing || spread.reached[at]) continue;
+      if (kinds[at] !== KIND.solid || spread.reached[at]) continue;
       const piece = spread.pieceFrom(at);
       if (piece.length <= SMALL_THING_PX) for (const own of piece) kinds[own] = KIND.detail;
     }

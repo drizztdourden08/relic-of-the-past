@@ -16,17 +16,12 @@ import { usePauseWhenAway } from './behavior/usePauseWhenAway';
 import { usePauseWhilePictureLost } from './behavior/usePauseWhilePictureLost';
 import { usePictureRecovery } from './behavior/usePictureRecovery';
 import { usePublishFitSize } from './behavior/usePublishFitSize';
-import { useHdGround } from './behavior/useHdGround';
-import { useHdWaterFeed } from './behavior/useHdWaterFeed';
-import { useHdWaterLoop } from './behavior/useHdWaterLoop';
-import { useHdWeatherLoop } from './behavior/useHdWeatherLoop';
-import { useShadowCastingLoop } from './behavior/useShadowCastingLoop';
 import { usePictureAlign } from './behavior/usePictureAlign';
+import { usePictureEffects } from './behavior/usePictureEffects';
 import { GameLayerCanvases } from './sub-components/GameLayerCanvases';
 import { GameLayerOverlays } from './sub-components/GameLayerOverlays';
 import { PictureLostOverlay } from './sub-components/PictureLostOverlay';
 import './GameLayer.css';
-import type { RoomWater } from './behavior/useHdWater.type';
 import type { GameLayerProps } from './GameLayer.type';
 
 const GameLayer = (props: GameLayerProps) => {
@@ -39,12 +34,11 @@ const GameLayer = (props: GameLayerProps) => {
   const shadowCanvasRef = useRef<HTMLCanvasElement>(null);
   const groundCanvasRef = useRef<HTMLCanvasElement>(null);
   const waterCanvasRef = useRef<HTMLCanvasElement>(null);
-  const roomWaterRef = useRef<RoomWater | null>(null);
   const weatherCanvasRef = useRef<HTMLCanvasElement>(null);
   const glowRendererRef = useRef<EdgeGlowRenderer | null>(null);
   const edgeEffectRef = useRef(edgeEffect);
   edgeEffectRef.current = edgeEffect;
-  const { hasLight, hasGround, hasWater, hasWeather } = effectsWanted(useSettings<AppSettings>().settings);
+  const effects = effectsWanted(useSettings<AppSettings>().settings), { hasLight, hasGround, hasWater, hasWeather } = effects;
   const effectsKey = `${hasLight}-${hasGround}-${hasWater}-${hasWeather}`;
   const { status, error, start } = useGameState();
   const [canvasKey, setCanvasKey] = useState(0);
@@ -59,11 +53,7 @@ const GameLayer = (props: GameLayerProps) => {
   usePublishFitSize(fitSize);
 
   useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
-  const pictureNow = useHdGround({ status, isWanted: hasGround, canvasKey: surfaceKey, canvasRef, fxCanvasRef, groundCanvasRef });
-  useHdWaterFeed({ status, isWanted: hasWater, canvasKey: surfaceKey });
-  useShadowCastingLoop({ status, isWanted: hasLight, canvasKey: surfaceKey, canvasRef, pictureNow, shadowCanvasRef, roomWaterRef });
-  useHdWaterLoop({ status, isWanted: hasWater, canvasKey: surfaceKey, canvasRef, pictureNow, shadowCanvasRef, waterCanvasRef, roomWaterRef });
-  useHdWeatherLoop({ status, isWanted: hasWeather, canvasKey: surfaceKey, canvasRef, pictureNow, waterCanvasRef, weatherCanvasRef });
+  usePictureEffects({ ...effects, status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, waterCanvasRef, weatherCanvasRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);
   usePauseWhilePictureLost(isPictureLost);

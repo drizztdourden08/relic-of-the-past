@@ -26,26 +26,16 @@ const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
         width={CANVAS_WIDTH}
         height={CANVAS_HEIGHT}
       />
-      {groundCanvasRef && (
+      {[{ name: 'ground', ref: groundCanvasRef }, { name: 'water', ref: waterCanvasRef }].map(({ name, ref }) => ref && (
         <Canvas
-          key={`ground-${canvasKey}`}
-          ref={groundCanvasRef}
-          className={`game-layer__picture game-layer__shadow-canvas${shadowHidden}`}
+          key={`${name}-${canvasKey}`}
+          ref={ref}
+          className={`game-layer__picture game-layer__shadow-canvas game-layer__${name}-canvas${shadowHidden}`}
           width={CANVAS_WIDTH}
           height={CANVAS_HEIGHT}
           hidden
         />
-      )}
-      {waterCanvasRef && (
-        <Canvas
-          key={`water-${canvasKey}`}
-          ref={waterCanvasRef}
-          className={`game-layer__picture game-layer__shadow-canvas game-layer__water-canvas${shadowHidden}`}
-          width={CANVAS_WIDTH}
-          height={CANVAS_HEIGHT}
-          hidden
-        />
-      )}
+      ))}
       {shadowCanvasRef && (
         <Canvas
           key={`shadow-${canvasKey}`}

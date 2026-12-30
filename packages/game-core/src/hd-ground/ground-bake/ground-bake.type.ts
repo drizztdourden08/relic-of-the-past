@@ -2,6 +2,8 @@
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { CellBox, GroundKinds } from '../ground-kinds';
 
+type PixelBox = readonly [x: number, y: number, width: number, height: number];
+
 type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot';
 type LayerName = 'kind' | 'field' | 'land' | 'baked';
 type GroundPasses = Record<PassName, GlPass>;
@@ -48,4 +50,4 @@ interface BakeKeeper {
   dispose: () => void;
 }
 
-export type { BakeKeeper, BakeRule, BakeWork, GroundBake, GroundPasses, GroundPlace, KeptBake, LayerName, PassName };
+export type { BakeKeeper, BakeRule, BakeWork, GroundBake, GroundPasses, GroundPlace, KeptBake, PassName, PixelBox };

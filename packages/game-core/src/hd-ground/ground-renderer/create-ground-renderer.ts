@@ -36,7 +36,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
     dispose: () => {
       keeper.dispose();
       show.dispose();
-      for (const texture of Object.values(textures)) gl.deleteTexture(texture);
+      for (const texture of [textures.picture, textures.mask, textures.entries, textures.palette, textures.tones]) gl.deleteTexture(texture);
       gl.deleteBuffer(quad);
     },
   };
