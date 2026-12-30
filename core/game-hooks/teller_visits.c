@@ -99,8 +99,9 @@ static void FollowOrder(int k) {
 }
 
 // Two tellers share one room and one entrance, so the area Link came from tells them apart. It is the
-// one the game keeps for the way out; the live area index is zero indoors.
-static uint8 AreaOutside(void) { return BYTE(overworld_area_index_exit); }
+// one the game keeps for the way out; the live area index is zero indoors. In a seed that moves doors it
+// is the area of their own door.
+static uint8 AreaOutside(void) { return GameHook_AreaOfPlace(BYTE(overworld_area_index_exit)); }
 
 bool GameHook_TellerVisit(int k) {
   bool in_visit = sprite_ai_state[k] >= kStep_First;
