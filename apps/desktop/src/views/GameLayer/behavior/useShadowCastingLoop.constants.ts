@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind constants */
+import type { ClockSetting } from '@rotp/game-core';
 import type { PictureStep } from './useShadowCastingLoop.type';
 
 const PICTURE_STEPS: readonly PictureStep[] = [
@@ -11,5 +12,6 @@ const PACE_FRAMES = 90;
 const SLOW_FRAME_MS = 24;
 const SLOW_SHARE = 0.5;
 const FIRST_PATIENCE = 5;
+const STORY_CLOCK: ClockSetting = { mode: 'story', hour: 12, dayMinutes: 24 };
 
-export { FIRST_PATIENCE, PACE_FRAMES, PICTURE_STEPS, SLOW_FRAME_MS, SLOW_SHARE };
+export { FIRST_PATIENCE, PACE_FRAMES, PICTURE_STEPS, SLOW_FRAME_MS, SLOW_SHARE, STORY_CLOCK };

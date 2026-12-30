@@ -17,6 +17,9 @@ interface GraphicsSettings {
   renderIntoNotch: boolean;
   overworldEdgeEffect: boolean;
   postProcessingShadows: boolean;
+  lightTime: 'moves' | 'story' | 'fixed';
+  lightHour: number;
+  lightDayMinutes: number;
   hdWater: boolean;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;

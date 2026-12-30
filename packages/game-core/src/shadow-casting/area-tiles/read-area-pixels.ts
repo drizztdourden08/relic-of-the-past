@@ -11,6 +11,7 @@ const readAreaPixels = (area: AreaTiles): AreaPixels => {
     cols, rows, width, height: rows * TILE_PX,
     entries: new Uint8Array(width * rows * TILE_PX),
     isInk: inkEntries(area.cgram),
+    palette: area.cgram.slice(),
     hashes: new Uint32Array(cols * rows),
     attributes: new Uint8Array(cols * rows),
   };

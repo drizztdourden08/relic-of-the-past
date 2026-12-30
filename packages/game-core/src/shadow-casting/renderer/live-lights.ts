@@ -3,7 +3,7 @@ import type { FrameLight, ReachedLight, ShadowPicks } from './frame-light.type';
 import { lampDirection } from './lamp-direction';
 import { placeLights } from './place-lights';
 import { reachedLights } from './reached-lights';
-import { CASTS_PER_BODY, SHADOW_FADE_MS, SHADOW_LIGHTS } from './renderer.constants';
+import { CASTS_PER_BODY, SHADOW_LIGHTS } from './renderer.constants';
 import type { CastPair, LiveLights, ShadowQuality, ShownPlace } from './renderer.type';
 import { strongestIds } from './strongest-ids';
 
@@ -26,7 +26,7 @@ const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, 
       const share = Math.min(1, Math.max(0, (picks.pairs.get(key) ?? 0) + (isWanted ? step : -step)));
       if (share === 0) return [];
       fades.set(key, share);
-      return channel < 0 ? [] : [{ cast, channel, light: { flat: lampDirection(cast, light), share } }];
+      return channel < 0 ? [] : [{ cast, channel, light: lampDirection(cast, light, share) }];
     });
   });
   picks.pairs = fades;

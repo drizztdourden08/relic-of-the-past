@@ -30,6 +30,7 @@ interface LitPlace {
 
 interface RoomLook {
   ambient: number;
+  flames: number;
   plain: PlainPicture | null;
 }
 
@@ -73,18 +74,22 @@ type Passes = {
   room: GlPass;
   live: GlPass;
   lit: GlPass | null;
+  tint: GlPass;
 };
 
 type SceneTextures = {
   surface: WebGLTexture;
   plan: WebGLTexture;
   marks: WebGLTexture;
+  tint: WebGLTexture;
 };
 
 type BakedLayers = {
   raw: Layer | null;
   light: Layer | null;
+  flash: Layer | null;
   shade: Layer | null;
+  tint: Layer | null;
   lamps: Layer | null;
 };
 
@@ -108,7 +113,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { sun: string; lamps: boolean };
+  baked: { light: string; flash: string; lamps: boolean };
 }
 
 interface ShownPlace {
@@ -120,6 +125,7 @@ interface ShownPlace {
 interface CastLight {
   flat: readonly [number, number, number];
   share: number;
+  lamp: { height: number; away: number; reach: number } | null;
 }
 
 interface CastPair {
