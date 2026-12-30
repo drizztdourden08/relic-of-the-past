@@ -2,6 +2,7 @@
 import type { EntityLight } from '../../entity-light-types';
 import type { CoreCast } from '../../shadow-casting';
 import type { LightPart } from '../light-parts';
+import { isAsked } from '../spot-finding';
 import { garnishBodies } from './garnish-bodies';
 import { CAST_KINDS } from './light-source.constants';
 import type { Body, SourceFrame } from './light-source.type';
@@ -20,16 +21,21 @@ const groundOf = ({ ground, bottom, height }: CoreCast): number => (ground >= 0 
 
 const isOf = ({ cast, types }: EntityLight, { kind, id }: CoreCast): boolean => cast === CAST_KINDS[kind] && types.includes(id);
 
-const bodiesOf = ({ core, project, frame }: SourceFrame): Body[] => {
+const splitBody = (body: Body): Body[] => {
+  if (!body.light.spot.isSplit) return [body];
+  return body.parts.filter((part) => isAsked(body.light.spot, part)).map((part, at) => ({ ...body, key: `${body.key}-${at}`, parts: [part] }));
+};
+
+const bodiesOf = ({ core, entities, frame }: SourceFrame): Body[] => {
   const parts = partsByCast(frame.parts);
   const drawn = core.casts.flatMap((cast, at) => {
     const own = parts.get(at + 1);
     if (!own) return [];
-    return project.entities.filter((light) => isOf(light, cast)).map((light) => ({
+    return entities.list.filter((light) => isOf(light, cast)).map((light) => ({
       key: `${light.cast}-${cast.slot}-${light.id}`, light, slot: cast.slot, carrier: at + 1, ground: groundOf(cast), parts: own,
     }));
   });
-  return [...drawn, ...garnishBodies(project.entities, frame, parts.get(0) ?? [])];
+  return [...drawn, ...garnishBodies(entities.list, frame, parts.get(0) ?? [])].flatMap(splitBody);
 };
 
 export { bodiesOf };

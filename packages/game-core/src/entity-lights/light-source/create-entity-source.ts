@@ -1,67 +1,71 @@
 /* @layer bridge-wasm @kind logic */
-import type { LightKind } from '../../shadow-casting-types';
+import type { LightKind, ShadowCastingProject } from '../../shadow-casting-types';
+import type { LightSource } from '../../shadow-casting/moving-lights';
 import { wayOf } from '../entity-state';
 import { readLightParts } from '../light-parts';
 import { findSpot } from '../spot-finding';
 import { bodiesOf } from './bodies-of';
 import { createFlashGuard } from './create-flash-guard';
-import { FAINTEST, HOLD_MS, LONGEST_STEP_MS, MOST_GLOWS, MOST_LIGHTS } from './light-source.constants';
-import type { Body, Burning, EntitySource, SourceFrame, SourceLights } from './light-source.type';
+import { entityKinds } from './entity-kinds';
+import { FAINTEST, HOLD_MS, LONGEST_STEP_MS, MOST_GLOWS } from './light-source.constants';
+import type { Body, Burning, SourceFrame } from './light-source.type';
+import { ownKindId } from './own-kind-id';
 import { shineOf } from './shine-of';
 import { stepShare } from './step-share';
 import { wantOf } from './want-of';
 
-const createEntitySource = (): EntitySource => {
+const createEntitySource = (): LightSource => {
   const burnings = new Map<string, Burning>();
   const guard = createFlashGuard();
+  const known = { project: null as ShadowCastingProject | null, own: [] as LightKind[], kinds: new Map<string, LightKind>() };
   let lastTime = 0;
 
-  const follow = (body: Body, source: SourceFrame, kinds: ReadonlyMap<string, LightKind>): void => {
-    const { key, light, slot, carrier, ground, parts } = body;
-    const known = burnings.get(key), { frame, time } = source;
-    const want = wantOf(body, source);
-    if (want === 0 && !known) return;
-    const spot = want > 0 ? findSpot(frame.vram, parts, light.spot) : null;
-    if (!spot) {
-      if (known) known.want = known.lastSeen + HOLD_MS < time || want === 0 ? 0 : known.want;
-      return;
-    }
-    const limit = guard.limit(kinds.get(light.kind ?? ''), key, time, frame.hasCalmFlashes);
-    burnings.set(key, { light, spot, way: wayOf(light, frame.memory, slot), carrier, ground, share: known?.share ?? 0, want: want * limit, lastSeen: time });
+  const learn = (project: ShadowCastingProject): void => {
+    if (known.project === project) return;
+    const own = entityKinds(project);
+    Object.assign(known, { project, own, kinds: new Map([...project.lights, ...own].map((kind) => [kind.id, kind])) });
   };
 
-  const goOut = (time: number): void => {
+  const follow = (body: Body, source: SourceFrame): void => {
+    const { key, light, slot, carrier, ground, parts } = body;
+    const burning = burnings.get(key), { frame, time, kinds } = source;
+    const want = wantOf(body, source);
+    if (want === 0) {
+      if (burning) burning.want = 0;
+      return;
+    }
+    const spot = findSpot(frame.vram, parts, light.spot);
+    if (!spot) return;
+    const limit = guard.limit(kinds.get(ownKindId(light) ?? ''), key, time, frame.hasCalmFlashes);
+    burnings.set(key, { light, spot, way: wayOf(light, frame.memory, slot), carrier, ground, share: burning?.share ?? 0, want: want * limit, lastSeen: time });
+  };
+
+  const burnOn = (time: number): void => {
+    const elapsed = Math.min(LONGEST_STEP_MS, Math.max(0, time - lastTime));
+    lastTime = time;
     for (const [key, burning] of burnings) {
       if (burning.lastSeen + HOLD_MS < time) burning.want = 0;
+      burning.share = stepShare(burning.share, burning.want, elapsed);
       if (burning.want > 0 || burning.share > FAINTEST) continue;
       burnings.delete(key);
       guard.forget(key);
     }
   };
 
-  const rest = (): void => {
-    for (const key of burnings.keys()) guard.forget(key);
-    burnings.clear();
-  };
-
   return {
-    rest,
-    read: (core, project, time) => {
-      const shining: SourceLights = { lights: [], glows: [] };
+    kinds: () => known.own,
+    find: ({ core, project, time }) => {
+      learn(project);
       const frame = core.isFresh ? readLightParts(core.mask.height) : null;
-      if (!frame) return shining;
-      const kinds = new Map(project.kinds.map((kind) => [kind.id, kind]));
-      for (const body of bodiesOf({ core, project, frame, time })) follow(body, { core, project, frame, time }, kinds);
-      const elapsed = Math.min(LONGEST_STEP_MS, Math.max(0, time - lastTime));
-      lastTime = time;
-      goOut(time);
-      for (const [key, burning] of burnings) {
-        burning.share = stepShare(burning.share, burning.want, elapsed);
-        const { light, glow } = shineOf(key, burning, project);
-        if (light && shining.lights.length < MOST_LIGHTS) shining.lights.push(light);
-        if (glow && shining.glows.length < MOST_GLOWS) shining.glows.push(glow);
-      }
-      return shining;
+      if (!frame) return { lights: [], glows: [] };
+      const source: SourceFrame = { core, entities: project.entities, kinds: known.kinds, frame, time };
+      for (const body of bodiesOf(source)) follow(body, source);
+      burnOn(time);
+      const shining = [...burnings].map(([key, burning]) => shineOf(key, burning, project.entities));
+      return {
+        lights: shining.flatMap(({ light }) => light ?? []),
+        glows: shining.flatMap(({ glow }) => glow ?? []).sort((one, other) => other.strength - one.strength).slice(0, MOST_GLOWS),
+      };
     },
   };
 };

@@ -1,19 +1,9 @@
 /* @layer bridge-wasm @kind types */
-import type { EntityLight, EntityLightProject, GlowEffect } from '../../entity-light-types';
+import type { EntityLight, EntityLights } from '../../entity-light-types';
+import type { LightKind } from '../../shadow-casting-types';
 import type { CoreLightFrame } from '../../shadow-casting';
-import type { MovingLight } from '../../shadow-casting/moving-lights';
-import type { SpriteGlow } from '../../shadow-casting/renderer';
 import type { LightPart, LightParts } from '../light-parts';
 import type { FoundSpot } from '../spot-finding';
-
-interface EffectGlow extends SpriteGlow {
-  effect: GlowEffect;
-}
-
-interface SourceLights {
-  lights: MovingLight[];
-  glows: EffectGlow[];
-}
 
 interface Body {
   key: string;
@@ -37,14 +27,10 @@ interface Burning {
 
 interface SourceFrame {
   core: CoreLightFrame;
-  project: EntityLightProject;
+  entities: EntityLights;
+  kinds: ReadonlyMap<string, LightKind>;
   frame: LightParts;
   time: number;
 }
 
-interface EntitySource {
-  read: (core: CoreLightFrame, project: EntityLightProject, time: number) => SourceLights;
-  rest: () => void;
-}
-
-export type { Body, Burning, EffectGlow, EntitySource, SourceFrame, SourceLights };
+export type { Body, Burning, SourceFrame };

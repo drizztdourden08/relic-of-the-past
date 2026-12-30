@@ -236,5 +236,20 @@
   "objectName.mountain-tower": "山の塔",
   "objectName.sword-pedestal": "剣の台座",
   "objectName.tent": "テント",
-  "objectName.bridge-pillar": "橋の柱"
+  "objectName.bridge-pillar": "橋の柱",
+  "entity.title": "いきものと飛び道具",
+  "entity.whole": "すべての光の強さ",
+  "entity.glowWhole": "すべての輝きの強さ",
+  "entity.who": "光るもの",
+  "entity.hint": "変更はすぐにゲームに反映されます。",
+  "entity.light": "光 {number}",
+  "entity.effect": "輝きの種類",
+  "entity.glow": "輝きの強さ",
+  "entity.glowColor": "輝きの色",
+  "entity.glowSize": "輝きの大きさ",
+  "glowEffect.soft": "やわらかい",
+  "glowEffect.gem": "宝石",
+  "glowEffect.fire": "炎",
+  "glowEffect.frost": "霜",
+  "glowEffect.spark": "火花"
 }

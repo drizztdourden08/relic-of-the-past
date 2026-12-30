@@ -35,6 +35,7 @@ interface RoomState {
   base: GroundBase | null;
   coming: RoomStep | null;
   hasCone: boolean;
+  isCarried: boolean;
   sinceLook: number;
   strength: number;
   lastTime: number;

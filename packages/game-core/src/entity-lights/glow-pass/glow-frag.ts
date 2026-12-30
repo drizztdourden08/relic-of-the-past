@@ -10,7 +10,9 @@ uniform vec4 u_spot[16];
 uniform vec4 u_tone[16];
 uniform vec4 u_look[16];
 uniform vec2 u_frame;
+uniform vec4 u_drawn;
 uniform float u_time;
+uniform float u_strength;
 uniform int u_count;
 
 float noise(vec2 at) {
@@ -42,9 +44,11 @@ float effectOf(int effect, vec2 way, float seed) {
 }
 
 void main() {
+  if (any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw))) discard;
   uvec2 mask = maskAt(v_at);
-  if (mask.r != 6u && mask.r != 1u && mask.r != 0u) discard;
+  if (mask.r != 6u && mask.r != 1u && mask.r != 2u) discard;
   vec3 art = texture(u_picture, v_at / u_frame).rgb, sum = vec3(0.0);
+  float seen = smoothstep(0.02, 0.12, max(art.r, max(art.g, art.b)));
   for (int at = 0; at < u_count; at += 1) {
     vec4 spot = u_spot[at], tone = u_tone[at], look = u_look[at];
     vec2 way = v_at - spot.xy;
@@ -53,10 +57,10 @@ void main() {
     bool isOwn = uint(look.x + 0.5) == mask.g && mask.r == 6u;
     float soft = pow(1.0 - away, 2.0), power = spot.w * effectOf(int(look.y + 0.5), way, look.z);
     float core = isOwn ? bright(art, tone.rgb) * (1.0 - smoothstep(0.55, 1.0, away)) : 0.0;
-    sum += tone.rgb * power * (soft * (isOwn ? 0.34 : 0.2) + core * 0.55);
+    sum += tone.rgb * power * (soft * (isOwn ? 0.34 : 0.2 * seen) + core * 0.55);
   }
   vec3 room = 1.0 - 0.7 * art;
-  o_color = vec4(min(sum * room, vec3(0.75)), 0.0);
+  o_color = vec4(min(sum * room, vec3(0.75)) * u_strength, 0.0);
 }
 `;
 

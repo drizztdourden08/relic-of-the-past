@@ -236,5 +236,20 @@
   "objectName.mountain-tower": "Bergstorn",
   "objectName.sword-pedestal": "Svärdspiedestal",
   "objectName.tent": "Tält",
-  "objectName.bridge-pillar": "Bropelare"
+  "objectName.bridge-pillar": "Bropelare",
+  "entity.title": "Varelser och skott",
+  "entity.whole": "Styrka på allt deras ljus",
+  "entity.glowWhole": "Styrka på allt deras sken",
+  "entity.who": "Vem som ger ljuset",
+  "entity.hint": "Ändringen syns direkt i spelet som körs.",
+  "entity.light": "Ljus {number}",
+  "entity.effect": "Slags sken",
+  "entity.glow": "Skenets styrka",
+  "entity.glowColor": "Skenets färg",
+  "entity.glowSize": "Skenets storlek",
+  "glowEffect.soft": "Mjukt",
+  "glowEffect.gem": "Ädelsten",
+  "glowEffect.fire": "Eld",
+  "glowEffect.frost": "Frost",
+  "glowEffect.spark": "Gnistor"
 }

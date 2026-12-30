@@ -2,10 +2,8 @@
 import type { EntitySpot } from '../../entity-light-types';
 import type { LightPart } from '../light-parts';
 import { eachDot } from './each-dot';
+import { isAsked } from './is-asked';
 import type { FoundSpot } from './spot-finding.type';
-
-const isAsked = ({ rows, tiles }: EntitySpot, part: LightPart): boolean =>
-  (rows.length === 0 || rows.includes(part.row)) && (tiles.length === 0 || tiles.some(([first, last]) => part.tile >= first && part.tile <= last));
 
 const findSpot = (vram: Uint16Array, parts: readonly LightPart[], spot: EntitySpot): FoundSpot | null => {
   const colors = new Set(spot.colors);

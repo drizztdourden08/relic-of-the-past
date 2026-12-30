@@ -21,7 +21,7 @@ const LINK_KIND = 16;
 const HAND_AHEAD_PX = 5;
 const HAND_UP_PX = 7;
 const EMPTY_ROOM: RoomState = {
-  index: NO_AREA, words: null, scene: null, base: null, coming: null, hasCone: false, sinceLook: 0, strength: 0, lastTime: 0,
+  index: NO_AREA, words: null, scene: null, base: null, coming: null, hasCone: false, isCarried: false, sinceLook: 0, strength: 0, lastTime: 0,
 };
 const NOON: FrameClock = { hour: 12, night: 0 };
 const FACING_WAYS = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;

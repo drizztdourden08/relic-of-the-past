@@ -1,5 +1,4 @@
 /* @layer shared-types @kind types */
-import type { LightKind } from '../shadow-casting-types';
 
 type EntityCast = 'sprite' | 'ancilla' | 'garnish';
 
@@ -27,6 +26,7 @@ interface EntitySpot {
   tiles: readonly TileRange[];
   ahead: number;
   up: number;
+  isSplit: boolean;
 }
 
 type GlowEffect = 'soft' | 'gem' | 'fire' | 'frost' | 'spark';
@@ -48,6 +48,11 @@ type InTheDark = 'shown' | 'noticed' | 'always';
 
 type LightWay = 'none' | 'facing' | 'motion';
 
+interface EntityOwn {
+  color: string | null;
+  reach: number | null;
+}
+
 interface EntityLight {
   id: string;
   target: string;
@@ -56,6 +61,7 @@ interface EntityLight {
   states: readonly EntityState[];
   spot: EntitySpot;
   kind: string | null;
+  own: EntityOwn;
   share: number;
   way: LightWay;
   inTheDark: InTheDark;
@@ -63,15 +69,13 @@ interface EntityLight {
   glow: EntityGlow | null;
 }
 
-interface EntityLightProject {
-  version: 1;
+interface EntityLights {
   strength: number;
   glowStrength: number;
-  kinds: LightKind[];
-  entities: EntityLight[];
+  list: EntityLight[];
 }
 
 export type {
-  AncillaField, EntityCast, EntityCurve, EntityField, EntityGlow, EntityLight, EntityLightProject, EntitySpot, EntityState,
+  AncillaField, EntityCast, EntityCurve, EntityField, EntityGlow, EntityLight, EntityLights, EntityOwn, EntitySpot, EntityState,
   GarnishField, GlowEffect, InTheDark, LightWay, SpriteField, TileRange,
 };
