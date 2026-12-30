@@ -3,17 +3,18 @@ import type { ShadowMood } from '../../shadow-casting-types';
 import { standingCasts } from '../core-frame';
 import { areaHome } from './area-home';
 import { createLivePlaces } from './create-live-places';
+import { createLiveRoom } from './create-live-room';
 import { isCut } from './is-cut';
 import { isLit } from './is-lit';
 import { FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
 import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { pickMood } from './pick-mood';
-
-const toward = (value: number, goal: number, step: number): number => (value < goal ? Math.min(goal, value + step) : Math.max(goal, value - step));
+import { toward } from './toward';
 
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, lastTime: 0 };
   const places = createLivePlaces(renderer);
+  const inside = createLiveRoom(renderer);
 
   const fade = (isWanted: boolean, clearness: number, time: number): void => {
     const step = Math.min(LONGEST_STEP_MS, time - state.lastTime) * FADE_PER_MS;
@@ -45,22 +46,35 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     });
   };
 
+  const leaveOutside = (): void => {
+    state.strength = 0;
+    places.clear();
+  };
+
   return {
     rest: () => {
+      inside.rest();
       if (state.strength === 0 && places.list().length === 0) return;
-      state.strength = 0;
-      places.clear();
+      leaveOutside();
       renderer.clear();
     },
     draw: (frame) => {
+      const { room } = frame.core;
+      if (room) {
+        leaveOutside();
+        if (inside.draw(frame, room)) return 'room';
+        renderer.clear();
+        return 'none';
+      }
+      inside.rest();
       follow(frame);
       const mood = pickMood(frame.project, frame.core) ?? state.mood;
       if (state.strength > 0 && mood) {
         show(mood, frame);
-        return true;
+        return 'outside';
       }
       renderer.clear();
-      return false;
+      return 'none';
     },
   };
 };

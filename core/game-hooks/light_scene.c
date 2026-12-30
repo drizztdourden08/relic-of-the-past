@@ -27,10 +27,37 @@ enum {
   kHeader_IsBig,
   kHeader_IsFresh,
   kHeader_Pendants,
+  kHeader_Room,
+  kHeader_RoomLight,
+  kHeader_Facing,
+  kHeader_RoomTiles,
+  kHeader_RoomAttributes,
   kHeader_Words,
 };
 
+enum {
+  kModuleDungeon = 7,
+  kModuleInterface = 14,
+};
+
+// What the game itself does about the light of a room.
+enum {
+  kRoomLight_Dark = 1,
+  kRoomLight_LampCone = 2,
+  kRoomLight_Torches = 4,
+};
+
 static int32 s_header[kHeader_Words];
+
+static int RoomLight(void) {
+  if (!dung_want_lights_out) return 0;
+  return kRoomLight_Dark | (hdr_dungeon_dark_with_lantern ? kRoomLight_LampCone : 0) | (dung_num_lit_torches ? kRoomLight_Torches : 0);
+}
+
+static bool NamesRoom(void) {
+  return (g_light_scene_flags & kLightScene_Rooms) && player_is_indoors
+      && (main_module_index == kModuleDungeon || main_module_index == kModuleInterface);
+}
 
 // Where and when the drawn picture is. Kept with the frame, because a loaded state changes the memory a
 // moment before the first picture of it is drawn.
@@ -43,6 +70,9 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Area] = player_is_indoors ? -1 : overworld_area_index;
   s_header[kHeader_IsBig] = BYTE(overworld_area_is_big) != 0;
   s_header[kHeader_Pendants] = link_which_pendants;
+  s_header[kHeader_Room] = NamesRoom() ? dungeon_room_index : -1;
+  s_header[kHeader_RoomLight] = RoomLight();
+  s_header[kHeader_Facing] = link_direction_facing >> 1;
 }
 
 // |flags| is a set of kLightScene_*; 0 ends the record and gives its memory back.
@@ -71,6 +101,11 @@ int WasmLightSceneFrame(void) {
   s_header[kHeader_Cgram] = (int32)(uintptr_t)ppu->cgram;
   s_header[kHeader_GroundTiles] = ppu->bgLayer[1].tileAdr;
   s_header[kHeader_Attributes] = (int32)(uintptr_t)GetMap8toTileAttr();
+  // Both floors of a room, 64 x 64 tilemap words each, and what each tile picture is made of. The game sets
+  // some places apart from their picture (a wall that can be bombed); those are not told, so the light
+  // cannot show them either.
+  s_header[kHeader_RoomTiles] = (int32)(uintptr_t)dung_bg2;
+  s_header[kHeader_RoomAttributes] = (int32)(uintptr_t)attributes_for_tile;
   s_header[kHeader_IsFresh] = mask->fresh && mask->data != NULL;
   return (int)(uintptr_t)s_header;
 }
