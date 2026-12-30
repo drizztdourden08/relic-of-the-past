@@ -166,6 +166,8 @@
   "lang-map-labels.description": "Rótulos do mapa da masmorra e dos andares no idioma. Desativado mostra os gráficos dos EUA.",
   "lang-ending-credits.label": "Final e créditos",
   "lang-ending-credits.description": "Legendas do final e créditos no idioma. Desativado mostra os gráficos dos EUA.",
+  "hud-large.label": "Grande e nítido",
+  "hud-large.description": "Texto maior e mais grosso sobre fundo escuro. Para uma tela pequena ou um vídeo.",
   "hud-layout.label": "Layout",
   "hud-layout.description": "O layout do HUD moderno que o jogo mostra. Fica salvo com o perfil de controle ativo.",
   "section.hud-maps.title": "Mapas",

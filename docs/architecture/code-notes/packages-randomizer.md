@@ -819,10 +819,10 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 ## packages/randomizer/src/client/shop-override-key.ts
 
-- The in-core substitution key of a shop-slot location comes off the slot's own check record (`gameId.shopSeam`): the shelf's room, the entrance and overworld area that tell apart a room several doors share, and the shelf sprite's own subtype, which is unique inside any one shop. Together those name one shelf in the running game.
+- The in-core substitution key of a shop-slot location comes off the slot's own check record (`gameId.shopSeam`): the shelf's room, the overworld area that tells apart a room several shops share, and the shelf sprite's own subtype, which is unique inside any one shop. Together those name one shelf in the running game.
 - A restock past the first has no record of its own, because the unmodified game has no such spot; it takes the first one's seam and its own depth index.
 - The depth pair rides along so the core knows which purchase of the slot this entry is, and when the slot runs out.
-- ENTRANCE_ANY and OW_AREA_ANY (-1) are the core's "match anything" values, for a shop the earlier fields already name.
+- OW_AREA_ANY (-1) is the core's "match anything" value, for a shop that is alone in its room. The entrance Link used is no part of the key, because a cave with several mouths reaches its shop from each of them.
 - A rolled price replaces the shelf's own; with nothing rolled the shelf keeps charging the rupees the unmodified game charges.
 - A price with no native form (packages/randomizer/src/world/shops/shop-price-native) cannot be sent, so the shelf gets no override. Only an item price is shaped that way, and no shelf can roll one, so this is the shape of the refusal, not a case that runs.
 

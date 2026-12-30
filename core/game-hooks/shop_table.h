@@ -9,8 +9,9 @@
 // apart is where the player walked in from: Dungeon_LoadEntrance saves the overworld
 // area into `overworld_area_index_exit` before it zeroes the screen index, and that value
 // stands for the whole indoor visit. So an entry is keyed by
-// (room, entrance, overworld area, subtype), any of the three shop fields being
-// "match anything" for a shop the earlier fields already name on their own.
+// (room, overworld area, subtype), the area being "match anything" for a shop that is alone
+// in its room. The entrance is left out, because a cave with several mouths reaches its shop
+// from each of them.
 //
 // PERSISTENCE WITHOUT A SAVE-STATE CHANGE. How many items a slot has already sold has to
 // survive a save and a reload, and no saveload struct may grow (the layout probe is
@@ -25,7 +26,6 @@
 #include "src/types.h"
 #include "save_bytes.h"
 
-#define SHOP_ENTRANCE_ANY (-1)
 #define SHOP_OW_AREA_ANY (-1)
 #define SHOP_SLOT_COUNT SRM_SHOP_SOLD_COUNT
 
@@ -33,7 +33,6 @@ typedef struct {
   uint8 armed;
   uint8 slot_index;   // canonical slot id, and the index of its sold counter
   uint16 room_id;
-  int16 entrance;     // SHOP_ENTRANCE_ANY when the room alone identifies the shop
   int16 ow_area;      // SHOP_OW_AREA_ANY when no door of its own reaches the shop
   uint8 subtype;      // the selling sprite's own subtype
   uint8 depth_index;  // which purchase of the slot this entry is

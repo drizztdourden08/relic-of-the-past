@@ -17,6 +17,7 @@ const NoticeContent = ({ notice }: NoticeContentProps) => {
         status="completed"
         item={(card.item ?? undefined) as ItemId | undefined}
         foreignItem={card.foreignItem ?? undefined}
+        picture={card.picture ?? undefined}
       />
       {more.map((line) => <Text key={line} className="check-toast__more">{line}</Text>)}
     </Box>

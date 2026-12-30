@@ -5,9 +5,9 @@ import type { LastChecksProps } from '../ChecksRoute.type';
 
 const LastChecks = ({ found }: LastChecksProps) => (
   <Box className="stream-checks__last">
-    {found.map(({ check, item, foreignItem }) => (
+    {found.map(({ check, item, foreignItem, picture }) => (
       <Box key={check.id} className="check-toast">
-        <CheckCard check={check} status="completed" item={item} foreignItem={foreignItem} />
+        <CheckCard check={check} status="completed" item={item} foreignItem={foreignItem} picture={picture} />
       </Box>
     ))}
   </Box>

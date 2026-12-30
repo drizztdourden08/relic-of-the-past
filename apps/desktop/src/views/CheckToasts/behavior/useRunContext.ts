@@ -14,7 +14,7 @@ const useRunContext = (): RunContext => {
   useEffect(() => subscribeSessionStore(setSessionState), []);
   return useMemo(() => {
     const view = namedPlacementView(sessionState.placement, streaming ? undefined : sessionState.foreignOwners, text);
-    return { kind: runKindOfSession(sessionState), placedItems: view.itemByCheck, foreignItems: view.foreignByCheck };
+    return { kind: runKindOfSession(sessionState), placedItems: view.itemByCheck, foreignItems: view.foreignByCheck, itemPictures: view.pictureByCheck };
   }, [sessionState, streaming, text]);
 };
 

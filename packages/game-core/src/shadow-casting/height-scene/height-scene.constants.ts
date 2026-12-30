@@ -58,7 +58,18 @@ const TILE_WAYS: readonly (readonly [across: number, down: number])[] = [[0, 1],
 const NIBBLE = 4;
 const HEX = 16;
 
+const FULLEST_ROUND = 0.98;
+const GROUNDED_RISE = 1.6;
+const FEET_BELOW = [1, 0.7, 0.3] as const;
+const FEET_ACROSS = [1, 0.35] as const;
+const FEET_SPREAD = FEET_BELOW.flatMap((below, down) =>
+  FEET_ACROSS.flatMap((share, aside) => [-aside, aside].map((across) => ({ across, down: down + 1, mark: Math.round(below * share * FULL_MARK) }))));
+const LARGEST_FOOTED = { cols: 6, rows: 8 } as const;
+const FEET_MARKS = 96;
+const FOOT_ROWS = 1;
+
 export {
+  FEET_MARKS, FEET_SPREAD, FOOT_ROWS, FULLEST_ROUND, GROUNDED_RISE, LARGEST_FOOTED,
   CANOPY_GAP_PX, NEVER_ON_FACES, RARE_GROUND, SKY_SHARE, WALL_INK, WALL_INK_PX,
   ABYSS_ENTRIES, ABYSS_PX, BROW_ENTRIES, BROW_PX, SHORE_ENTRIES, SHORE_CELLS, SOLID_ATTRIBUTES,
   CHANNEL_BITS, CHANNEL_MOST, CLIFF_LOOK, COMMON_GROUND, EASE_CELLS, FACE_NORMAL, FEWEST_GAPS, FOOT_SIDEWAYS, LEAF_SEAM_PX, LEAF_TINT, LOWEST_CLIFF, NO_CROWN, OUTLINE_SHARE,

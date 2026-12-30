@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
-import { FULL_MARK, MARK_CHANNELS, NO_CROWN, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
+import { FEET_MARKS, FULL_MARK, MARK_CHANNELS, NO_CROWN, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
 
 const valueAt = (values: ArrayLike<number>, cell: number): number => values[cell] ?? 0;
 
@@ -38,11 +38,18 @@ const packPlan = (draft: SceneDraft, { plan: ground, heights }: GroundBase): Flo
   return plan;
 };
 
-const packMarks = ({ width, height, leaves, glow, water, sky }: SceneDraft): Uint8Array => {
+const glowOrFeet = ({ glow, feet, footing }: SceneDraft, cell: number): number => {
+  const shine = valueAt(glow, cell);
+  if (shine > 0) return FEET_MARKS + 1 + Math.round((shine * (FULL_MARK - FEET_MARKS - 1)) / FULL_MARK);
+  return valueAt(footing, cell) > 0 ? 0 : Math.round((valueAt(feet, cell) * FEET_MARKS) / FULL_MARK);
+};
+
+const packMarks = (draft: SceneDraft): Uint8Array => {
+  const { width, height, leaves, water, sky } = draft;
   const marks = new Uint8Array(width * height * MARK_CHANNELS);
   for (let cell = 0, at = 0; cell < width * height; cell += 1, at += MARK_CHANNELS) {
     marks[at] = valueAt(leaves, cell);
-    marks[at + 1] = valueAt(glow, cell);
+    marks[at + 1] = glowOrFeet(draft, cell);
     marks[at + 2] = valueAt(water, cell);
     marks[at + 3] = valueAt(sky, cell);
   }
@@ -60,7 +67,7 @@ const packScene = (draft: SceneDraft, base: GroundBase, lamps: SceneLamp[]): Lig
   const inside = (value: number, size: number): number => Math.min(size - 1, Math.max(0, Math.round(value)));
   const groundAt = ({ x, y }: SceneLamp): number => valueAt(base.heights, inside(y, height) * width + inside(x, width));
   return {
-    width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), land: null, marks: packMarks(draft), tint: draft.tint, windows: [], glass: null, added: null,
+    width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), land: null, marks: packMarks(draft), tint: draft.tint, panes: null, windows: [], glass: null, added: null,
     lamps: lamps.map((lamp) => ({ ...lamp, height: lamp.height + groundAt(lamp) })),
   };
 };

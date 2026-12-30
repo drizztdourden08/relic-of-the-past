@@ -729,7 +729,7 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 
 - JS side arming for the in core stock change a retro seed with vanilla shops needs (core/game-hooks/retro_shelf.c). The quiver's shelf sells the quiver until it is owned and a refill after; every other arrow shelf sells the refill, each at its own vanilla price. A shuffled scope puts the quiver in the item pool instead and arms nothing here.
 - The write only records. The gate it answers to is the retro gate, which apps/desktop/src/game/retro-bow opens alongside the costs, so a shelf can never be stocked without the bow that needs it.
-- ENTRANCE_ANY and OW_AREA_ANY are the core's "match anything" values, for a shop the earlier fields already name.
+- OW_AREA_ANY is the core's "match anything" value, for a shop that is alone in its room.
 
 ## apps/desktop/src/game/save-studio-build/
 

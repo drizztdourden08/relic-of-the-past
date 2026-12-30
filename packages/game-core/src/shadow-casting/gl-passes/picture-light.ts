@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind data */
-const PICTURE_LIGHT = `
-struct Spot { vec3 normal; float lit; float corner; float leaves; float glow; float water; vec3 lamps; vec4 sky; float mirror; float flashLit; vec3 passed; };
+import { FEET } from './feet';
+
+const PICTURE_LIGHT = `${FEET}struct Spot { vec3 normal; float lit; float corner; float leaves; float glow; float water; vec3 lamps; vec4 sky; float mirror; float feet; float flashLit; vec3 passed; };
 
 float clouds(vec2 area) {
   vec2 at = (area + u_home) / 150.0 + vec2(u_time * 0.022, u_time * 0.009);
@@ -78,7 +79,8 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.lit = mix(1.0, light.r, stays(area)) * (1.0 - casts.r) * (1.0 - 0.8 * casts.g);
   spot.corner = light.g * (1.0 - casts.g);
   spot.leaves = marks.r;
-  spot.glow = marks.g;
+  spot.glow = glowOf(marks.g);
+  spot.feet = feetOf(marks.g, casts.a);
   spot.water = marks.b;
   spot.lit = mix(spot.lit, 1.0, 0.3 * marks.r);
   spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
@@ -91,6 +93,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
     spot.normal = vec3(0.0, 0.0, 1.0);
     spot.lit = 1.0;
     spot.corner = 1.0;
+    spot.feet = 0.0;
   }
   return spot;
 }
@@ -109,6 +112,7 @@ Spot castSpot(vec2 area, vec2 frame, int number) {
   spot.corner = mix(0.82, 1.0, smoothstep(0.0, 7.0, up)) * mix(1.0, texture(u_light, there).g, 0.6);
   spot.leaves = 0.0;
   spot.glow = 0.0;
+  spot.feet = 0.0;
   spot.water = 0.0;
   spot.lamps = texture(u_lamps, there).rgb * 2.0 + u_castLight[number].rgb;
   spot.sky = skyAt(vec2(area.x, foot), vec2(frame.x, foot - u_view.y));
