@@ -6,6 +6,7 @@ import { HoldRing } from '@app/compounds/HoldRing';
 import { TouchButton } from '@app/compounds/TouchButton';
 import { TouchDpad } from '@app/compounds/TouchDpad';
 import { TouchStick } from '@app/compounds/TouchStick';
+import { emitName } from '@app/input/emit-name';
 import { useTouchControlsStore } from '@app/stores/touch-controls-store';
 import type { TouchPlayLayerProps } from './TouchPlayLayer.type';
 
@@ -22,7 +23,7 @@ const TouchPlayLayer = (props: TouchPlayLayerProps) => {
       {layout.buttons.map((button) => (
         <TouchButton
           key={button.id}
-          label={button.label}
+          label={emitName(button.emit, t)}
           form={button}
           sizePx={size * button.scale}
           center={toPx(button.at, box)}

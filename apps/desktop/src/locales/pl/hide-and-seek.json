@@ -1,9 +1,9 @@
 {
   "title": "Chowany",
   "open.note": "Jeden gracz się chowa, reszta szuka z pomocą rosnącego obrazu. Twoje zasady obowiązują wszystkich.",
-  "open.no-game": "Najpierw uruchom grę. Potem zagrasz tu z innymi.",
-  "open.no-link": "Gra z innymi nie jest jeszcze gotowa w tej wersji.",
   "open.of": "Gra gracza {name}",
+  "lobby.wait": "Gospodarz otwiera następną grę.",
+  "lobby.again": "Zagraj ponownie",
   "tool.open": "Otwórz grę",
   "tool.join": "Dołącz",
   "tool.start": "Start",

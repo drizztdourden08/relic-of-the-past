@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { createWorldMapPainter } from '@rotp/game-core';
 import type { WorldMapSight } from '@rotp/game-core';
+import { createNameLayer } from './create-name-layer';
 import { createWorldWater } from './create-world-water';
 import { easedWorldSight } from './eased-world-sight';
 import { paintStillWorld } from './paint-still-world';
@@ -20,6 +21,7 @@ const useWorldPainter = ({ land, signs, hover }: WorldSurfaces, props: HudWorldM
     const painter = createWorldMapPainter(canvas, { pictures, quality });
     const water = createWorldWater(() => latest.current.view);
     painter?.setEffect(water.effect);
+    const paintNames = createNameLayer();
     const plain = painter ? null : canvas.getContext('2d');
     const run: { id: number; at: number; start: number; sight: WorldMapSight | null } = { id: 0, at: 0, start: performance.now(), sight: null };
     const tick = (now: number): void => {
@@ -31,7 +33,7 @@ const useWorldPainter = ({ land, signs, hover }: WorldSurfaces, props: HudWorldM
       const time = Math.max(0, now - run.start) / 1000;
       painter?.paint({ sight: run.sight, side: view.side, time, hidden: view.hidden });
       if (plain) paintStillWorld(plain, water.plainPicture(view.pictures[view.side], time), run.sight);
-      paintWorldSigns(over, latest.current, { sight: run.sight, now, hover: hover.current });
+      paintWorldSigns(over, latest.current, { sight: run.sight, now, hover: hover.current, paintNames });
     };
     tick(performance.now());
     return () => {

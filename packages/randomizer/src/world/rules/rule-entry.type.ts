@@ -5,7 +5,7 @@ import type { AlwaysAllowRule, Rule } from '../world.type';
 
 type RuleTargetKind = 'exit' | 'location' | 'event';
 
-type RuleMode = 'set' | 'add';
+type RuleMode = 'set' | 'add' | 'or';
 
 interface RuleEntry {
   kind: RuleTargetKind;

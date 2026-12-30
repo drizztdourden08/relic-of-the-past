@@ -15,6 +15,7 @@ const GROUP_TAB: Readonly<Partial<Record<OptionDef['group'], OptionTabId>>> = {
   items: 'items',
   shops: 'shops',
   minigames: 'minigames',
+  tricks: 'tricks',
 };
 
 export { GROUP_TAB, OPTION_TAB_RULES };

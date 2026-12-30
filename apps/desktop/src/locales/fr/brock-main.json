@@ -12,6 +12,11 @@
   "dialog.cancel": "Annuler",
   "boot.modules": "Démarrage des modules",
   "boot.window": "Restauration de la fenêtre",
+  "boot.interface": "Chargement de l'interface",
+  "boot.stuck": "L'interface n'a rien envoyé depuis {seconds} s et semble bloquée",
+  "boot.processGone": "Le processus de l'interface s'est arrêté ({reason})",
+  "boot.notLoaded": "{url} ne s'est pas chargé : {description} ({code})",
+  "boot.interfaceFailed": "Impossible de charger l'interface : {error}",
   "splash.starting": "Démarrage",
   "splash.loading": "Chargement",
   "splash.retry": "Réessayer",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} a échoué",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Autoriser l'accès au dossier",
+  "folder.question": "Autoriser {name} à lire et écrire dans le dossier {folder} ?",
+  "folder.allow": "Autoriser",
+  "folder.deny": "Pas maintenant",
+  "storage.export.pickFolder": "Choisissez où placer le dossier d'export"
 }

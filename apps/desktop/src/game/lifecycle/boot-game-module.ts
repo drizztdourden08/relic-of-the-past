@@ -7,6 +7,7 @@ import { LocalizedError } from '../../storage/localized-error';
 import { coreConfigIni } from '../core-config-ini';
 import { LINK_SPRITE_FILE } from '../port';
 import { loadGlueScript } from '../wasm-warmup';
+import { beginProof, proofFiles } from '../race-proof';
 import { gameCoreLog } from './game-core-log';
 import { isGameModule } from './is-game-module';
 import { rotpCore } from './rotp-core';
@@ -21,12 +22,14 @@ const bootGameModule = async (
   await restoreLostContext(canvas);
   const linkSprite = lifecycleState.pendingLinkSprite;
   log.wasm(`Writing assets to virtual FS (${(assetData.byteLength / 1024).toFixed(0)} KB)`);
+  const config = coreConfigIni(configIni);
+  const extraFiles = { ...(linkSprite ? { [LINK_SPRITE_FILE]: linkSprite } : {}), ...proofFiles() };
   await rotpCore.start({
     assets: assetData,
     canvas,
-    config: coreConfigIni(configIni),
+    config,
     sram: sramData,
-    extraFiles: linkSprite ? { [LINK_SPRITE_FILE]: linkSprite } : {},
+    extraFiles,
     log: gameCoreLog,
   });
   lifecycleState.pendingLinkSprite = null;
@@ -34,6 +37,7 @@ const bootGameModule = async (
   if (status === 'idle') return null;
   const mod = rotpCore.module();
   if (status !== 'running' || !isGameModule(mod)) throw error ? new Error(error) : new LocalizedError(msg('views-game-layer:crash.coreNotStarted'));
+  beginProof({ module: mod, assets: assetData, config, save: sramData, files: extraFiles });
   return mod;
 };
 

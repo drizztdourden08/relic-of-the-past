@@ -10,6 +10,7 @@ const OPTION_GROUPS: readonly OptionGroup[] = [
   { id: 'items', label: msg('randomizer-rotp:group.items') },
   { id: 'shops', label: msg('randomizer-rotp:group.shops') },
   { id: 'minigames', label: msg('randomizer-rotp:group.minigames') },
+  { id: 'tricks', label: msg('randomizer-rotp:group.tricks') },
   { id: 'enemies', label: msg('randomizer-rotp:group.enemies') },
   { id: 'session', label: msg('randomizer-rotp:group.session') },
   { id: 'other', label: msg('randomizer-rotp:group.other') },

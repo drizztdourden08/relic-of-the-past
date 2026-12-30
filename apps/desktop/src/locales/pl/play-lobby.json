@@ -1,0 +1,18 @@
+{
+  "title": "Poczekalnia",
+  "way.open": "Utwórz poczekalnię",
+  "way.join": "Dołącz z kodem",
+  "status.connecting": "Łączenie",
+  "status.joined": "Połączono. Podaj ten kod innym.",
+  "status.reconnecting": "Utracono połączenie. Kolejna próba.",
+  "leave": "Opuść poczekalnię",
+  "name-taken": "Inny gracz w tej poczekalni ma to imię.",
+  "open-refused": "Ten serwer nie otworzy ci poczekalni. Działa na tym komputerze? Użyj wtedy 127.0.0.1:38290.",
+  "join": "Dołącz",
+  "game-first": "Najpierw uruchom grę. Potem zagrasz tu z innymi.",
+  "locked": "Gra trwa i nikogo teraz nie przyjmuje. Spróbuj później.",
+  "unsupported": "Ten serwer nie obsługuje jeszcze tej gry.",
+  "server.example": "192.168.1.20:38290",
+  "young": "Nowe i jeszcze młode: gdy coś pójdzie źle, opuść poczekalnię i utwórz nową. Wszyscy potrzebują tej samej wersji aplikacji.",
+  "server.here": "127.0.0.1:38290"
+}

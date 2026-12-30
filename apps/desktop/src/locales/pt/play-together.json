@@ -1,0 +1,14 @@
+{
+  "title": "Jogar juntos",
+  "note": "Você vê os outros no seu jogo. O anfitrião escolhe o que vocês dividem.",
+  "game-of": "Jogo de {name}",
+  "players": "Jogadores",
+  "share.label": "O que vocês dividem",
+  "share.everything": "Tudo",
+  "share.items": "Itens",
+  "share.see": "Nada",
+  "share.everything.description": "Itens, corações, chaves, portas, história e rupias valem para todos.",
+  "share.items.description": "Itens e corações valem para todos. Cada um abre as próprias portas.",
+  "share.see.description": "Vocês só se veem.",
+  "other-world": "Os outros jogam com outra distribuição de itens. Todos precisam da mesma semente."
+}

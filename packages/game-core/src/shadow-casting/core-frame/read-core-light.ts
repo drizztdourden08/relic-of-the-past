@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr, callWhenRunning } from '../../bridge/wasm-call';
-import { AREA_STRIDE, ATTRIBUTE_BYTES, CGRAM_WORDS, HEADER, HEADER_WORDS, RAIN_OVERLAY, SCREEN_TILES, VRAM_WORDS } from './core-frame.constants';
+import { AREA_STRIDE, ATTRIBUTE_BYTES, CGRAM_WORDS, HEADER, HEADER_WORDS, MIST_OVERLAYS, RAIN_OVERLAY, SCREEN_TILES, VRAM_WORDS } from './core-frame.constants';
 import type { CoreLightFrame } from './core-frame.type';
 import type { AreaTiles } from '../area-tiles';
 import { readCasts } from './read-casts';
@@ -33,6 +33,7 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     tiles: () => readTiles(header),
     stage: at('stage'),
     isRaining: at('overlay') === RAIN_OVERLAY,
+    isMisty: MIST_OVERLAYS.has(at('overlay')),
     hasPendant: at('pendants') !== 0,
     isFresh: at('isFresh') !== 0,
     mainModule: at('mainModule'),

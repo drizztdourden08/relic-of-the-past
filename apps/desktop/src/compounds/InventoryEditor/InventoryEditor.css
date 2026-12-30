@@ -39,7 +39,6 @@
 .inventory-editor__corner,
 .inventory-editor__at,
 .inventory-editor__grid,
-.inventory-editor__words,
 .inventory-editor__passives,
 .inventory-editor__rule,
 .inventory-editor__toggle {
@@ -71,18 +70,6 @@
 .inventory-editor__pixel {
   display: block;
   image-rendering: pixelated;
-}
-
-.inventory-editor__words {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-}
-
-.inventory-editor__word {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
 }
 
 .inventory-editor__passives {

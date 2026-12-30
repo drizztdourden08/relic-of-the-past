@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { PauseAbilityId, PauseAbilityWords } from '../../../compounds/PauseAbilitiesPanel';
-import { ABILITY_MESSAGES } from '../PauseMenuView.constants';
+import { ABILITY_MESSAGES } from '../../../compounds/PauseAbilitiesPanel';
 import type { LocalizedNames } from '../PauseMenuView.type';
 import { sameWord } from './same-word';
 
