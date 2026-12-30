@@ -61,8 +61,9 @@ void main() {
   uint found = stampAt(cell);
   if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
   uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
-  bool isFalling = isWet && (mask.r == 1u || mask.r == 2u || mask.r == 3u) && texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0).r > 0.0;
-  if (isFalling && kind == 0u && entry > 0u) kind = 1u;
+  vec4 runs = isWet && mask.r > 0u && mask.r < 4u ? texelFetch(u_falls, min(ivec2(area), textureSize(u_falls, 0) - 1), 0) : vec4(0.0);
+  bool isFalling = runs.r > 0.0;
+  if ((isFalling || (runs.b > 0.8 && u_room > 0.5)) && kind == 0u && entry > 0u) kind = 1u;
   float sunk = isWet && mask.r == 6u ? sunkAt(v_at, mask.g) : -1.0;
   bool isStripped = mask.r == 6u && (stamp >= 16u || sunk >= 0.0), isStamped = (stamp & 7u) > 0u;
   bool isOver = isStamped && (kind > 0u || isStripped || (mask.r == 6u && (stamp & 8u) > 0u));

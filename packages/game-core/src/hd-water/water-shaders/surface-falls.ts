@@ -60,13 +60,13 @@ vec3 spray(vec3 color, vec2 area, float fall) {
   float near = texture(u_falls, area / u_size).b;
   if (near <= 0.0) return color;
   vec2 at = area + u_home;
-  float away = (1.0 - near) * 44.0, drift = away - u_time * 9.0;
+  float away = (1.0 - near) * 44.0;
   float churn = noise(vec2(at.x / 4.4, at.y / 3.0 + u_time * 0.7)) * 0.55 + noise(vec2(at.x / 2.0 + u_time * 0.5, at.y / 1.7 - u_time * 1.1)) * 0.45;
-  float lace = abs(noise(vec2(at.x / 6.0, at.y / 4.0) + vec2(0.3 * u_time, drift * 0.05)) - 0.5) * 2.0;
-  vec3 misty = mix(color, whiteOf(0.05), 0.42 * inSteps(smoothstep(0.35, 1.0, near), churn - 0.5));
-  if (away < 5.0 + 6.0 * churn) return foamAt(at, 4.4 - 0.12 * away);
-  bool isLace = lace < 0.24 * smoothstep(0.25, 0.8, near) || churn > 1.12 - 0.42 * near;
-  return isLace ? mix(misty, tone(3), 0.85) : misty;
+  vec3 misty = mix(color, whiteOf(0.05), 0.40 * inSteps(smoothstep(0.42, 1.0, near), churn - 0.5));
+  if (away < 4.0 + 6.0 * churn) return foamAt(at, 4.4 - 0.12 * away);
+  float patches = noise(vec2(at.x / 6.5 + u_time * 0.12, at.y / 3.4 - u_time * 0.55)) * 0.7 + churn * 0.3;
+  if (patches > 1.12 - 0.62 * near) return mix(misty, tone(3), 0.8);
+  return patches > 1.05 - 0.62 * near ? mix(misty, tone(4), 0.6) : misty;
 }
 `;
 
