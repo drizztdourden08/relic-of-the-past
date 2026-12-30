@@ -15,4 +15,4 @@ type MapHandlers = PointerHandlers & Pick<HTMLAttributes<HTMLElement>, 'onWheel'
 
 interface MapHands { handlers: MapHandlers; isByMouse: () => boolean; noteTap: () => void }
 
-export type { MapFrame, MapHands, MapHandlers, MapHandsInput };
+export type { MapFrame, MapHands, MapHandsInput };

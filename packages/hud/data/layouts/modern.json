@@ -123,7 +123,7 @@
     },
     "day-clock": {
       "node": {
-        "$comment": "The time of day: a thin ring, bright by day and dim by night, with a dot for now. Not there while day and night are off.",
+        "$comment": "The time of day: a thin ring, bright by day and dim by night, with a dot at the present hour. Not there while day and night are off.",
         "kind": "element", "id": "day-clock", "element": {"type": "clock", "look": "dial", "day": "#ffffff", "dusk": "#f5ee8c", "night": "rgba(255, 255, 255, 0.34)", "sun": "#f5ee8c", "moon": "#dfe6f2", "line": "#f5ee8c"}, "size": {"w": {"px": 15}, "h": {"px": 15}}, "style": {"background": "rgba(10, 16, 13, 0.9)", "radius": 100, "shadow": [{"x": 0, "y": 0.8, "blur": 3, "color": "#000000", "opacity": 0.6}]}, "visible": {"from": "data", "expr": "day_clock == 1"}
       }
     },

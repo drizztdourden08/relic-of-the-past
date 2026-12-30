@@ -16,4 +16,4 @@ interface MapPageState {
   reset: () => void;
 }
 
-export type { MapPageState, MapSpot };
+export type { MapPageState };

@@ -1,27 +1,13 @@
 /* @layer renderer-hud @kind logic */
 import type { MouseEvent } from 'react';
 import { createWorldGestures } from '@app/compounds/HudWorldMap';
-import type { WorldControls } from '@app/compounds/HudWorldMap';
 import type { MapHands, MapHandsInput } from './map-hands.type';
+import { mapControls } from './map-controls';
 import { mapFrame } from './map-frame';
 
 const createMapHands = (inputNow: () => MapHandsInput): MapHands => {
   const hand = { isMouse: false, hasTapped: false };
-  const controlsNow = (): WorldControls => {
-    const input = inputNow();
-    const frame = mapFrame(input);
-    const moves = input.page?.moves;
-    return {
-      moveBy: (across, down) => { if (frame) moves?.moveBy(across * frame.step, down * frame.step); },
-      zoomBy: (factor, across, down) => {
-        if (!frame) return;
-        const { w, h, step, camera } = frame;
-        moves?.zoomBy(factor, { x: camera.x + (across - w / 2) * step, y: camera.y + (down - h / 2) * step });
-      },
-      press: () => { hand.hasTapped = true; },
-    };
-  };
-  const gestures = createWorldGestures(controlsNow);
+  const gestures = createWorldGestures(() => mapControls(inputNow(), () => { hand.hasTapped = true; }));
   const touching = new Set<number>();
 
   const spotOf = ({ clientX, clientY }: MouseEvent): { x: number; y: number; isOver: boolean } => {
