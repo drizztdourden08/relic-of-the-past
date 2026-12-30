@@ -1,5 +1,5 @@
 {
-  "title": "Picture improvements",
+  "title": "Improvements",
   "section.all": "All together",
   "section.light": "Light",
   "section.water": "Water",
@@ -51,5 +51,5 @@
   "lightning.label": "Lightning",
   "lightning.description": "Thunderstorms light up the land",
   "grove-rays.label": "Rays in the grove",
-  "grove-rays.description": "Light falls through the trees onto the pedestal"
+  "grove-rays.description": "Dim light, sunbeams and glowing specks around the pedestal"
 }

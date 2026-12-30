@@ -1,5 +1,5 @@
 {
-  "title": "Beeldverbeteringen",
+  "title": "Verbeteringen",
   "section.all": "Alles samen",
   "section.light": "Licht",
   "section.water": "Water",
@@ -51,5 +51,5 @@
   "lightning.label": "Bliksem",
   "lightning.description": "Onweer verlicht het land",
   "grove-rays.label": "Stralen in het bosje",
-  "grove-rays.description": "Licht valt door de bomen op de sokkel"
+  "grove-rays.description": "Gedempt licht, zonnestralen en gloeiende stipjes rond de sokkel"
 }

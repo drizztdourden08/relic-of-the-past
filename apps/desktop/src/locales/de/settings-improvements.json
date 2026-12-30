@@ -1,5 +1,5 @@
 {
-  "title": "Bildverbesserungen",
+  "title": "Verbesserungen",
   "section.all": "Alles zusammen",
   "section.light": "Licht",
   "section.water": "Wasser",
@@ -51,5 +51,5 @@
   "lightning.label": "Blitze",
   "lightning.description": "Gewitter erhellen das Land",
   "grove-rays.label": "Strahlen im Hain",
-  "grove-rays.description": "Licht fällt durch die Bäume auf den Sockel"
+  "grove-rays.description": "Gedämpftes Licht, Sonnenstrahlen und leuchtende Punkte um den Sockel"
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Ulepszenia obrazu",
+  "title": "Ulepszenia",
   "section.all": "Wszystko razem",
   "section.light": "Światło",
   "section.water": "Woda",
@@ -51,5 +51,5 @@
   "lightning.label": "Błyskawice",
   "lightning.description": "Burze rozświetlają krainę",
   "grove-rays.label": "Promienie w zagajniku",
-  "grove-rays.description": "Światło pada przez drzewa na cokół"
+  "grove-rays.description": "Przyćmione światło, promienie i świecące punkciki wokół cokołu"
 }

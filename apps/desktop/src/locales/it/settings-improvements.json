@@ -1,5 +1,5 @@
 {
-  "title": "Miglioramenti dell'immagine",
+  "title": "Miglioramenti",
   "section.all": "Tutto insieme",
   "section.light": "Luce",
   "section.water": "Acqua",
@@ -51,5 +51,5 @@
   "lightning.label": "Fulmini",
   "lightning.description": "I temporali illuminano la terra",
   "grove-rays.label": "Raggi nel boschetto",
-  "grove-rays.description": "La luce cade tra gli alberi sul piedistallo"
+  "grove-rays.description": "Luce soffusa, raggi di sole e puntini luminosi intorno al piedistallo"
 }

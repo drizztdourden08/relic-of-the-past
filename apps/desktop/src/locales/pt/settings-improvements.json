@@ -1,5 +1,5 @@
 {
-  "title": "Melhorias da imagem",
+  "title": "Melhorias",
   "section.all": "Tudo junto",
   "section.light": "Luz",
   "section.water": "Água",
@@ -51,5 +51,5 @@
   "lightning.label": "Relâmpagos",
   "lightning.description": "As tempestades iluminam a terra",
   "grove-rays.label": "Raios no bosque",
-  "grove-rays.description": "A luz cai entre as árvores sobre o pedestal"
+  "grove-rays.description": "Luz suave, raios de sol e pontinhos brilhantes ao redor do pedestal"
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Améliorations de l'image",
+  "title": "Améliorations",
   "section.all": "Tout ensemble",
   "section.light": "Lumière",
   "section.water": "Eau",
@@ -51,5 +51,5 @@
   "lightning.label": "Éclairs",
   "lightning.description": "Les orages illuminent le pays",
   "grove-rays.label": "Rayons dans le bosquet",
-  "grove-rays.description": "La lumière tombe entre les arbres sur le piédestal"
+  "grove-rays.description": "Une lumière tamisée, des rayons et des points lumineux autour du piédestal"
 }

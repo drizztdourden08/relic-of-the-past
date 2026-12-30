@@ -1,5 +1,5 @@
 {
-  "title": "Bildförbättringar",
+  "title": "Förbättringar",
   "section.all": "Allt tillsammans",
   "section.light": "Ljus",
   "section.water": "Vatten",
@@ -51,5 +51,5 @@
   "lightning.label": "Blixtar",
   "lightning.description": "Åskväder lyser upp landet",
   "grove-rays.label": "Strålar i lunden",
-  "grove-rays.description": "Ljus faller mellan träden på sockeln"
+  "grove-rays.description": "Dämpat ljus, solstrålar och lysande prickar runt sockeln"
 }
