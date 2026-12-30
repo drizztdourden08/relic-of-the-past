@@ -5,3 +5,5 @@ export { cloudFloats } from './cloud-floats';
 export { drawMist } from './draw-mist';
 export { groundInputs } from './ground-inputs';
 export { rainVectors } from './rain-vectors';
+export { wetInputsOf } from './wet-inputs-of';
+export type { WetInputs } from './weather-renderer.type';

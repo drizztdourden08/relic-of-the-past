@@ -28,7 +28,7 @@ export { toWasmVolume } from '../../live-settings/to-wasm-volume';
 export { allowedRatio, extraViewFor, rendersExtended, rendersWide } from '../../ratio-capability';
 export { clearRetroBow } from '../../retro-bow/clear-retro-bow';
 export { clearRetroShelves } from '../../retro-shelf/clear-retro-shelves';
-export { ENTRANCE_ANY, OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '../../retro-shelf/retro-shelf.constants';
+export { OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '../../retro-shelf/retro-shelf.constants';
 export { DEFAULT_SETTINGS, enhancedAspectAllowed, hudStyleForPicture, mergeSettings, serializeToIni } from '../../settings';
 export { EMPTY_SHADOW_PROJECT } from '../../shadow-casting-types';
 export type * from '../../shadow-casting-types';

@@ -17,6 +17,7 @@ interface ShadowPart {
   flatTop: number;
   lift: number;
   gap?: number;
+  above?: number;
 }
 
 interface ObjectLamp {
