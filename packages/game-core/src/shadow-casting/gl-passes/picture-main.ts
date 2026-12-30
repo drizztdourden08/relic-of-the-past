@@ -107,6 +107,7 @@ void main() {
       spot.water *= 1.0 - paint.a;
     }
     color = shine(art, spot, area, frame);
+    if (mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
     if (paint.a > 0.0) color += glitter(texture(u_relief, frame / u_frame).a);
     vec2 past = max(low - area, area - high);
     color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));

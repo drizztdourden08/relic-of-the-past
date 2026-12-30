@@ -63,6 +63,7 @@ interface EntityLight {
   kind: string | null;
   own: EntityOwn;
   share: number;
+  isItself: boolean;
   way: LightWay;
   inTheDark: InTheDark;
   curve: EntityCurve | null;

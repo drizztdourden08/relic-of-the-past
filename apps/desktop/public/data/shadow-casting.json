@@ -9373,13 +9373,13 @@
       "name": "Lamp of a guard",
       "color": "#ffa848",
       "strength": 1,
-      "reach": 118,
+      "reach": 132,
       "height": 14,
       "flicker": {
         "amount": 0.05,
         "speed": 1
       },
-      "lean": 0.88,
+      "lean": 1,
       "castsShadows": true
     },
     {
@@ -9707,7 +9707,7 @@
     {
       "id": "sword-beam",
       "name": "Sword beam",
-      "color": "#a8c8ff",
+      "color": "#dfe2f2",
       "strength": 0.55,
       "reach": 56,
       "height": 8,
@@ -9806,7 +9806,7 @@
       "id": "crystal",
       "name": "Crystal",
       "color": "#9fc4ff",
-      "strength": 0.65,
+      "strength": 0.9,
       "reach": 84,
       "height": 16,
       "flicker": {
@@ -16561,7 +16561,13 @@
       "screenId": 27,
       "isFinished": true,
       "placed": [
-        { "id": "hedge-680-448", "object": "object-23", "x": 680, "y": 448, "isMirrored": false }
+        {
+          "id": "hedge-680-448",
+          "object": "object-23",
+          "x": 680,
+          "y": 448,
+          "isMirrored": false
+        }
       ],
       "ignored": [],
       "lamps": [],
@@ -23355,6 +23361,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -23389,6 +23396,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -23435,6 +23443,7 @@
           "reach": null
         },
         "share": 1.2,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -23480,6 +23489,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -23518,6 +23528,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -23559,6 +23570,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -23591,6 +23603,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -23633,6 +23646,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -23659,19 +23673,20 @@
           "up": 0,
           "isSplit": false
         },
-        "kind": "fire-rod",
+        "kind": "fire-small",
         "own": {
           "color": null,
           "reach": null
         },
-        "share": 1,
+        "share": 0.7,
+        "isItself": true,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
         "glow": {
           "effect": "fire",
-          "color": "#ff8a3a",
-          "strength": 0.7,
+          "color": "#ff7a2a",
+          "strength": 0.35,
           "spread": 8
         }
       },
@@ -23701,6 +23716,7 @@
           "reach": null
         },
         "share": 0.9,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -23754,6 +23770,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -23807,6 +23824,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -23839,6 +23857,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -23871,6 +23890,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -23903,6 +23923,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -23935,6 +23956,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -23962,6 +23984,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -23995,6 +24018,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -24042,6 +24066,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "looking",
         "inTheDark": "noticed",
         "curve": null,
@@ -24081,6 +24106,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "looking",
         "inTheDark": "noticed",
         "curve": null,
@@ -24119,6 +24145,7 @@
           "reach": null
         },
         "share": 0.8,
+        "isItself": false,
         "way": "looking",
         "inTheDark": "noticed",
         "curve": null,
@@ -24157,6 +24184,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": {
@@ -24223,6 +24251,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24271,6 +24300,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24331,6 +24361,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -24369,6 +24400,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -24401,6 +24433,7 @@
           "reach": null
         },
         "share": 0.35,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -24445,6 +24478,7 @@
           "reach": null
         },
         "share": 0.5,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -24486,6 +24520,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -24524,6 +24559,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24562,6 +24598,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24600,6 +24637,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -24630,6 +24668,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24668,6 +24707,7 @@
           "reach": null
         },
         "share": 0.6,
+        "isItself": true,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24700,6 +24740,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24732,6 +24773,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -24765,6 +24807,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -24797,6 +24840,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -24836,6 +24880,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -24874,6 +24919,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -24922,6 +24968,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "noticed",
         "curve": null,
@@ -24965,6 +25012,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -25001,6 +25049,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -25045,6 +25094,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -25084,6 +25134,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -25121,6 +25172,7 @@
           "reach": null
         },
         "share": 0.7,
+        "isItself": true,
         "way": "none",
         "inTheDark": "noticed",
         "curve": null,
@@ -25164,6 +25216,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25198,6 +25251,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -25239,6 +25293,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -25271,6 +25326,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25309,6 +25365,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -25348,6 +25405,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25384,6 +25442,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "shown",
         "curve": null,
@@ -25419,6 +25478,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25451,6 +25511,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25483,6 +25544,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25517,6 +25579,7 @@
           "reach": null
         },
         "share": 0.8,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25549,6 +25612,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "always",
         "curve": null,
@@ -25581,6 +25645,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "always",
         "curve": null,
@@ -25613,6 +25678,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": {
@@ -25660,6 +25726,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": {
@@ -25709,6 +25776,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": {
@@ -25762,6 +25830,7 @@
           "reach": null
         },
         "share": 0.6,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25794,6 +25863,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25826,6 +25896,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "always",
         "curve": null,
@@ -25858,6 +25929,7 @@
           "reach": null
         },
         "share": 0.6,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25885,6 +25957,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25917,6 +25990,7 @@
           "reach": null
         },
         "share": 0.5,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25945,6 +26019,7 @@
           "reach": null
         },
         "share": 0.8,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -25977,6 +26052,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26009,6 +26085,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26041,6 +26118,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26073,6 +26151,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26105,6 +26184,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26137,6 +26217,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "motion",
         "inTheDark": "always",
         "curve": null,
@@ -26169,6 +26250,7 @@
           "reach": null
         },
         "share": 0.45,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26201,6 +26283,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26234,6 +26317,7 @@
           "reach": null
         },
         "share": 0.5,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26266,6 +26350,7 @@
           "reach": null
         },
         "share": 0.8,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26298,6 +26383,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26330,10 +26416,50 @@
           "reach": null
         },
         "share": 0.6,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
         "glow": null
+      },
+      {
+        "id": "fallen-crystal",
+        "target": "target-maiden",
+        "cast": "ancilla",
+        "types": [
+          41
+        ],
+        "states": [
+          {
+            "field": "phase",
+            "from": 32,
+            "to": 32
+          }
+        ],
+        "spot": {
+          "rows": [],
+          "colors": [],
+          "tiles": [],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "crystal",
+        "own": {
+          "color": null,
+          "reach": null
+        },
+        "share": 0.8,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": {
+          "effect": "gem",
+          "color": "#b4ccff",
+          "strength": 0.55,
+          "spread": 9
+        }
       },
       {
         "id": "rising-crystal",
@@ -26357,6 +26483,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26389,6 +26516,7 @@
           "reach": null
         },
         "share": 1,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,
@@ -26421,6 +26549,7 @@
           "reach": null
         },
         "share": 0.35,
+        "isItself": false,
         "way": "none",
         "inTheDark": "always",
         "curve": null,

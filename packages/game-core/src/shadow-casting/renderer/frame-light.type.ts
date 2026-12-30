@@ -12,6 +12,7 @@ interface FrameLight {
   lean: number;
   castsShadows: boolean;
   carrier: number;
+  isItself: boolean;
 }
 
 interface SpriteGlow {
