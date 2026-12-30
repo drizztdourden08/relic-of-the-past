@@ -19,4 +19,4 @@ interface CoreWeather {
   colors: number;
 }
 
-export type { CoreWeather, Pedestal, WeatherKind };
+export type { CoreWeather, WeatherKind };
