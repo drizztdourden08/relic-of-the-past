@@ -12,6 +12,7 @@ import { flameLamps } from './flame-lamps';
 import { glassPixels } from './glass-pixels';
 import { hangWalks } from './hang-walks';
 import { keepDoorways } from './keep-doorways';
+import { levelDoorways } from './level-doorways';
 import { markFires } from './mark-fires';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
@@ -51,7 +52,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
   const floors = levels.tiles.map((level, cell) => (levels.isStanding[cell] === 1 && level !== null ? level - STANDING_HEIGHT : level));
   const heights = groundHeights(ROOM_SIZE, floors);
-  return () => packStep(work, levels, withStanding(withSlopes(ROOM_SIZE, floors, heights), levels));
+  return () => packStep(work, levels, levelDoorways(withStanding(withSlopes(ROOM_SIZE, floors, heights), levels), work.lights, roomColorAt(work.tiles)));
 };
 
 const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => {
