@@ -32,6 +32,11 @@ float pastEdge(vec2 area, vec2 low, vec2 high) {
   return max(max(before.x, before.y), max(after.x, after.y));
 }
 
+float inBlur(uvec2 mask, float edge) {
+  bool isPlain = mask.r == 6u && (mask.g == 0u || u_castLight[int(mask.g)].a <= 0.5);
+  return isPlain ? 1.0 - smoothstep(-STARTS_BEFORE - 18.0, -STARTS_BEFORE, edge) : 1.0;
+}
+
 float dimmed(float share) { return mix(1.0, DIMMEST, share * share * (3.0 - 2.0 * share)); }
 
 vec3 blurred(vec2 frame, vec3 sharp, float edge) {

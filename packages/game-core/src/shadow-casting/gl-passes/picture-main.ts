@@ -130,9 +130,10 @@ void main() {
   if (IS_LIGHT) { o_color = vec4(g_light * 0.5, 1.0); return; }
   float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
   color = graded(color, v_at) * seen * (isBeyond ? dimmed(farShare(past, low, high)) : 1.0);
-  if (IS_SMALL) { o_color = vec4(color, 1.0); return; }
+  float kept = inBlur(mask, edge);
+  if (IS_SMALL) { o_color = vec4(color, 1.0) * kept; return; }
   float far = abs(v_at.y / u_frame.y - 0.52) * 2.0;
-  float soft = smoothstep(0.62, 1.0, far) * u_air.z;
+  float soft = smoothstep(0.62, 1.0, far) * u_air.z * kept;
   color = mix(color, texture(u_soft, v_at / u_frame).rgb, soft);
   if (edge > -STARTS_BEFORE && mask.r != 6u) color = blurred(v_at, color, edge);
   float room = max(0.0, 1.0 - topOf(color));
