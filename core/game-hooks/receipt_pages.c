@@ -22,6 +22,7 @@
 // State is hook statics, never WRAM; the joined text itself lives in the WRAM text buffer
 // like any loaded message.
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // The loaded buffer is at most this long (Text_Initialize_initModuleStateLoop clears 0x7e0 bytes).
 enum { kTextBufferBytes = 0x7e0 };
@@ -51,10 +52,10 @@ enum { kVisibleRows = 3 };
 uint32 Text_DecodeCmd(uint8 a, const uint8 *src);
 
 // The line the receipt shows, and the detail page that follows it; -1 when nothing is chained.
-static int g_head_msg = -1;
-static int g_detail_msg = -1;
+static SESSION_MARK int g_head_msg = -1;
+static SESSION_MARK int g_detail_msg = -1;
 // True when the detail is an ordinary line to be laid out as a page while it is appended.
-static bool g_detail_as_page = false;
+static SESSION_MARK bool g_detail_as_page = false;
 
 static uint8 CmdOf(uint32 packed) { return (packed >> 1) & 0x1f; }
 static int LengthOf(uint32 packed) { return 1 + (int)(packed & 1); }

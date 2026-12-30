@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 
 // ─── Dialog presence ───
 // Whether a message is on screen, told from the engine itself instead of from which module runs it.
@@ -17,10 +18,10 @@
 enum { kModule_GameOver = 18,
        kModule_Attract = 20 };
 
-static bool g_rendered_now;
-static bool g_rendered_last;
+static SESSION_MARK bool g_rendered_now;
+static SESSION_MARK bool g_rendered_last;
 // The module that loaded the current message, when it is one of the two that keep words up unrun.
-static uint8 g_held_module;
+static SESSION_MARK uint8 g_held_module;
 
 void DialogPresence_MarkRendered(void) {
   g_rendered_now = true;
