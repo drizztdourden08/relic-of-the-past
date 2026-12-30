@@ -23,4 +23,4 @@ Facts about `packages/run-proof` that the code cannot say on its own. The whole 
 
 ## packages/run-proof/src/setup/setup-values.ts
 
-- The gate words are written again and again while the setup runs, and how often depends on timing. Only their last value counts. `WasmHostMenuSetTakeover` and `WasmHostMenuShowPlayer` are sent when the interface draws its menu, not by the setup, so they are left out.
+- The gate words are written again and again while the setup runs, and how often depends on timing. Only their last value counts. `DRAWN_NAMES` are sent when the interface draws its menu, its maps or its light, not by the setup, so they are left out.
