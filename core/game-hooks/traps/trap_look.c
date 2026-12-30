@@ -3,6 +3,9 @@
 // one a trap wears comes from its kind and the place, so it does not change while Link looks at it and the
 // same kind wears something else elsewhere.
 //
+// The texts name what is seen, so packages/randomizer/src/client/seen-item/ does the sum of LookOf again:
+// change both together.
+//
 // That holds for the shelf and the ground, where a native look draws through the ordinary receipt of its item.
 // Once Link has the trap the receipt is the magic refill (seed_traps.c), and it shows what the trap is: he
 // starts (trap_start.c), then holds up its own picture (trap_reveal_art.c).

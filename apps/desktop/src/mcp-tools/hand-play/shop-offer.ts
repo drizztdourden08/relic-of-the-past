@@ -1,11 +1,11 @@
 /* @layer renderer-app @kind logic */
 import type { DevCore } from '@rotp/game-core';
 import type { CheckRecord } from '@rotp/game-data';
-import { ALL_SHOP_SLOT_LOCATIONS, itemKeyName, priceLabelOf } from '@rotp/randomizer';
+import { ALL_SHOP_SLOT_LOCATIONS, itemKeyName, priceLabelOf, seenItemAt } from '@rotp/randomizer';
 import type { Placement } from '@rotp/randomizer';
 import type { ShopOffer } from './check-sale.type';
 import { isShelfInView } from './shelves/is-shelf-in-view';
-import { shelfItemName } from './shelves/shelf-item-name';
+import { seenName } from './shelves/seen-name';
 import { shelfPosition } from './shelves/shelf-position';
 import { shownShelves } from './shelves/shown-shelves';
 
@@ -16,10 +16,10 @@ const goodsOf = (check: CheckRecord, placement: Placement | null, sold: number):
   const rupees = priceLabelOf({ currency: 'rupees', amount: check.price ?? 0 });
   if (rows.length === 0) return { steps: 0, item: vanilla === undefined ? null : itemKeyName(vanilla), price: rupees };
   const row = rows.find(({ depthIndex }) => depthIndex === sold);
-  const item = row && placement?.locations[row.key];
-  if (!row || !placement || item === undefined) return { steps: rows.length, item: null, price: null };
-  const price = placement.shopPrices[row.key];
-  return { steps: rows.length, item: shelfItemName(item, check.id, placement), price: price ? priceLabelOf(price) : rupees };
+  const item = row && placement ? seenItemAt(row.key, placement) : undefined;
+  if (!row || item === undefined) return { steps: rows.length, item: null, price: null };
+  const price = placement?.shopPrices[row.key];
+  return { steps: rows.length, item: seenName(item), price: price ? priceLabelOf(price) : rupees };
 };
 
 const shopOffer = (core: DevCore, check: CheckRecord, placement: Placement | null): ShopOffer | null => {
