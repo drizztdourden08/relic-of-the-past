@@ -50,7 +50,7 @@ export { getCompiledModule } from '../../wasm-warmup/get-compiled-module';
 export { loadGlueScript } from '../../wasm-warmup/load-glue-script';
 export { warmupState } from '../../wasm-warmup/warmup-state';
 export type { ByteProgress, WarmPhase, WarmReport } from '../../wasm-warmup/wasm-warmup.type';
-export { wasmGetRunFrames, wasmGetRunSlot, wasmGetRunSlotHash, wasmRunClockResync, wasmSetRunClock } from '../../wasm-bridge';
+export { isExtraDungeonAvailable, wasmGetRunFrames, wasmGetRunSlot, wasmGetRunSlotHash, wasmRunClockResync, wasmSetRunClock } from '../../wasm-bridge';
 export { readWorldMap } from '../../world-map';
 export type { WorldMapPicture, WorldMapSide } from '../../world-map';
 export { createWorldMapPainter } from '../../world-map-painter';

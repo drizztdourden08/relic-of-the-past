@@ -21,7 +21,8 @@ const setMinigames = (mod: EmscriptenModule, { lists, items, prices, archery }: 
   for (const item of items) if (!setItem(mod, item)) setItem(mod, { ...item, newItem: STAND_IN_ITEM, messageId: -1 });
   for (const { game, tail, prices: rounds } of prices) pushBytes(mod, 'WasmSetMinigamePrices', encodeMinigamePrices(rounds), { table: game, tail });
   if (archery !== undefined) setArchery(mod, archery);
-  return lists.map((list) => setList(mod, list)).some(Boolean);
+  const taken = lists.filter((list) => setList(mod, list));
+  return lists.length === 0 || taken.length > 0;
 };
 
 export { setMinigames };

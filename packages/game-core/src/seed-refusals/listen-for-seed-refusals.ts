@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { SEED_TABLES } from './seed-refusals.constants';
-import type { SeedTable } from './seed-refusals.type';
+import type { SeedPart } from './seed-refusals.type';
 
-const listenForSeedRefusals = (onRefused: (table: SeedTable) => void): (() => void) => {
+const listenForSeedRefusals = (onRefused: (table: SeedPart) => void): (() => void) => {
   Object.assign(window, {
     __onSeedTableRefused: (index: number): void => {
       const table = SEED_TABLES[index];

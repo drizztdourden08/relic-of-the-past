@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { listenForSeedRefusals } from '@rotp/game-core';
-import type { SeedTable } from '@rotp/game-core';
+import type { SeedPart } from '@rotp/game-core';
 
-const refused = new Set<SeedTable>();
+const refused = new Set<SeedPart>();
 const watching: { stop: (() => void) | null } = { stop: null };
 
 const seedRefusals = {
@@ -11,8 +11,8 @@ const seedRefusals = {
     watching.stop?.();
     watching.stop = listenForSeedRefusals((table) => refused.add(table));
   },
-  note: (table: SeedTable): void => { refused.add(table); },
-  end: (): readonly SeedTable[] => {
+  note: (table: SeedPart): void => { refused.add(table); },
+  end: (): readonly SeedPart[] => {
     watching.stop?.();
     watching.stop = null;
     return [...refused];

@@ -13,7 +13,7 @@
 #include "save_bytes.h"
 #include "start_items.h"
 
-enum { kMostStartItems = 128 };
+enum { kMostStartItems = 512 };
 
 #define srm_start_items_given (*(uint8 *)(g_ram + SRM_START_ITEMS_GIVEN))
 

@@ -1,9 +1,9 @@
 /* @layer bridge-wasm @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { SeedTable } from '@rotp/game-core';
+import type { SeedPart } from '@rotp/game-core';
 
-const TABLE_NAMES: Readonly<Record<SeedTable, Message>> = {
+const TABLE_NAMES: Readonly<Record<SeedPart, Message>> = {
   items: msg('views-game-session:seedRefused.table.items'),
   shops: msg('views-game-session:seedRefused.table.shops'),
   ponds: msg('views-game-session:seedRefused.table.ponds'),
