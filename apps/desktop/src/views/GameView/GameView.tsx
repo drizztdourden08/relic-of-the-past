@@ -29,7 +29,6 @@ const GameView = () => {
           stretch={display.viewportConstraint !== 'none' && !panel}
           edgeEffect={display.overworldEdgeEffect}
           pixelPerfect={display.pixelPerfect}
-          shadowCasting={display.postProcessingShadows}
         />
         {panel && <HudStreamerPanel layout={layout} panel={panel} onWidth={onWidth} />}
         <SaveStateOverlay

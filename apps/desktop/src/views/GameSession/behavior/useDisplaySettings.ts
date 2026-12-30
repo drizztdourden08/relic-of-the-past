@@ -15,7 +15,6 @@ const useDisplaySettings = (params: { isGameRunning: boolean }) => {
   const [aspectRatio, setAspectRatio] = useState<GameSettings['aspectRatio']>('4:3');
   const [showFps, setShowFps] = useState(false);
   const [overworldEdgeEffect, setOverworldEdgeEffect] = useState(true);
-  const [postProcessingShadows, setPostProcessingShadows] = useState(false);
   const [pixelPerfect, setPixelPerfect] = useState(false);
   const isFullscreen = useFullscreenState(win);
 
@@ -32,7 +31,6 @@ const useDisplaySettings = (params: { isGameRunning: boolean }) => {
     setAspectRatio(settings.aspectRatio);
     setShowFps(settings.displayPerfInTitle);
     setOverworldEdgeEffect(settings.overworldEdgeEffect);
-    setPostProcessingShadows(settings.postProcessingShadows);
     setPixelPerfect(settings.pixelPerfect);
   }, []);
 
@@ -43,13 +41,11 @@ const useDisplaySettings = (params: { isGameRunning: boolean }) => {
     aspectRatio,
     showFps,
     overworldEdgeEffect,
-    postProcessingShadows,
     pixelPerfect,
     handleWindowModeChange: setWindowMode,
     handleConstraintSettingsChange,
     handleDisplayPerfChange: setShowFps,
     handleEdgeEffectChange: setOverworldEdgeEffect,
-    handleShadowCastingChange: setPostProcessingShadows,
     handlePixelPerfectChange: setPixelPerfect,
     initFromSettings,
   };

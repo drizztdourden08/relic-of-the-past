@@ -1,12 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-interface BrowRules {
-  width: number;
-  cliffs: readonly number[];
-  isBrow: Uint8Array;
-  wanted: Float32Array;
-  reach: number;
-  isOwn: boolean;
-}
+import type { BrowRules } from './height-scene.type';
 
 const spreadBrow = (levels: Float32Array, { width, cliffs, isBrow, wanted, reach, isOwn }: BrowRules): void => {
   const ways = [1, -1, width, -width];

@@ -4,6 +4,7 @@ import type React from 'react';
 interface PictureRecoveryParams {
   status: string;
   canvasKey: number;
+  effectsKey: string;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;

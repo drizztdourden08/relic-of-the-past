@@ -15,7 +15,6 @@ const applyLoadedProfile = (data: LoadedProfile, targets: LoadedProfileTargets):
     aspectRatio: data.settings.aspectRatio,
     displayPerfInTitle: data.settings.displayPerfInTitle,
     overworldEdgeEffect: data.settings.overworldEdgeEffect,
-    postProcessingShadows: data.settings.postProcessingShadows,
     pixelPerfect: data.settings.pixelPerfect,
   });
   saveState.initFromSettings(data.settings.enhancedSaveSlotShortcut, data.settings.saveHoldDuration);

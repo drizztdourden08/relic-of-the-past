@@ -30,6 +30,15 @@ interface CliffFaces {
   pixels: Int32Array;
 }
 
+interface BrowRules {
+  width: number;
+  cliffs: readonly number[];
+  isBrow: Uint8Array;
+  wanted: Float32Array;
+  reach: number;
+  isOwn: boolean;
+}
+
 type FaceLooks = (at: number) => readonly [across: number, down: number];
 
 type NearestSearch = () => Nearest | null;
@@ -158,6 +167,6 @@ interface SurfacePoint {
 }
 
 export type {
-  AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint,
 };

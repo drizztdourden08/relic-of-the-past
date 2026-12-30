@@ -17,7 +17,6 @@ const pushHydratedSettings = (merged: AppSettings, callbacks: SettingsBridgeDeps
   callbacks.onConstraintSettingsChange?.(merged.viewportConstraint, merged.aspectRatio);
   callbacks.onDisplayPerfChange?.(merged.displayPerfInTitle);
   callbacks.onEdgeEffectChange?.(merged.overworldEdgeEffect);
-  callbacks.onShadowCastingChange?.(merged.postProcessingShadows);
   callbacks.onPixelPerfectChange?.(merged.pixelPerfect);
   getInputManager().setFunctionMappings(merged.functionMappings ?? DEFAULT_FUNCTION_MAPPINGS);
   pushLiveSettings(merged);
