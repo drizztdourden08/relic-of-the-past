@@ -2,6 +2,9 @@
 export { CLASS_FRAG } from './class-frag';
 export { DISTANCE_FRAG } from './distance-frag';
 export { FIELD_FRAG } from './field-frag';
+export { HEIGHT_FRAG } from './height-frag';
 export { JOIN_FRAG } from './join-frag';
+export { MIRROR_FRAG } from './mirror-frag';
+export { RIPPLE_FRAG } from './ripple-frag';
 export { SPREAD_FRAG } from './spread-frag';
 export { surfaceFrag } from './surface-frag';

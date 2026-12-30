@@ -2,6 +2,14 @@
 const SURFACE_PIXEL = `
 float shoreOf(vec4 field) { return (field.r - 0.5) * 48.0; }
 
+float rippleAt(vec2 at) { return texture(u_ripples, at / (RIPPLE_CELL * RIPPLE_CELLS)).r; }
+
+vec3 pushAt(vec2 at) {
+  if (u_hasRipples < 0.5) return vec3(0.0);
+  float here = rippleAt(at);
+  return vec3(here, rippleAt(at + vec2(2.0, 0.0)) - here, rippleAt(at + vec2(0.0, 2.0)) - here);
+}
+
 vec3 colorOf(uint entry) { return texelFetch(u_palette, ivec2(int(entry), 0), 0).rgb * u_bright; }
 
 uint waterAt(ivec2 cell, uint layer, vec3 plain) {
@@ -25,15 +33,25 @@ float shareOf(uint layer, uint entry, vec3 plain) {
   return distance(plain, colorOf(entry)) > 0.03 ? u_mixed : 1.0;
 }
 
-float splashAt(ivec2 cell, uint number) {
-  uint entry = texelFetch(u_entries, cell, 0).r;
-  bool isMine = number == 0u;
-  for (int at = 0; at < 16 && !isMine; at += 1) isMine = u_feet[at].z > 0.0 && uint(u_feet[at].w) == number;
-  if (!isMine) return 0.0;
-  if (entry == 0xa1u) return 1.5;
-  if (entry == 0xa6u) return 0.95;
-  if (entry == 0xa7u) return 0.55;
-  return entry == 0xa2u ? 0.14 : 0.0;
+float sunkAt(vec2 frame, uint number) {
+  if (number == 0u) return -1.0;
+  for (int at = 0; at < 16; at += 1) {
+    vec4 body = u_bodies[at];
+    if (body.z <= 0.0) break;
+    if (uint(body.w) != number || u_outlines[at].w <= 0.0) continue;
+    float line = body.y + round((noise(vec2(frame.x / 5.0, u_time * 1.6)) - 0.5) * 2.4 * GRAIN) / GRAIN;
+    return frame.y - line;
+  }
+  return -1.0;
+}
+
+uint stampAt(ivec2 cell) { return texelFetch(u_stamps, cell, 0).r; }
+
+vec3 stampTone(uint stamp) {
+  uint kind = stamp & 7u;
+  if (kind == 1u) return mix(tone(1), tone(2), 0.4);
+  if (kind == 2u) return mix(tone(4), tone(3), 0.45);
+  return kind == 3u ? mix(tone(3), vec3(1.0), 0.18) : mix(tone(3), vec3(1.0), 0.72);
 }
 `;
 

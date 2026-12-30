@@ -7,11 +7,14 @@ interface FieldPasses {
   distance: GlPass;
   spread: GlPass;
   field: GlPass;
+  heights: GlPass;
+  mirror: GlPass;
 }
 
 interface WaterField {
   layer: Layer;
   kinds: WebGLTexture;
+  mirror: Layer;
   open: WebGLTexture;
   width: number;
   height: number;

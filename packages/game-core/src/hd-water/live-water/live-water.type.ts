@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind types */
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
-import type { WaterGround } from '../water-ground';
+import type { WaterGround, WaterPlace } from '../water-ground';
+import type { WaterLife } from '../water-life';
 
 interface CoreColors {
   entries: Uint8Array;
@@ -11,17 +12,11 @@ interface CoreColors {
   veilShift: readonly [x: number, y: number];
 }
 
-interface WaterPlace {
-  isRoom: boolean;
-  ground: WaterGround;
-  home: readonly [x: number, y: number];
-}
-
 interface WaterScene {
   places: readonly WaterPlace[];
   mask: FrameMask;
   colors: CoreColors;
-  feet: Float32Array;
+  life: WaterLife;
   left: number;
   top: number;
   time: number;
@@ -59,4 +54,4 @@ interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
   grounds: readonly WaterGround[];
 }
 
-export type { CoreColors, KnownPlace, LiveWater, PlaceNow, WaterLook, WaterPlace, WaterScene };
+export type { CoreColors, KnownPlace, LiveWater, PlaceNow, WaterLook, WaterScene };

@@ -2,7 +2,10 @@
 import type { GlPass, PassTarget } from '../../shadow-casting/gl-passes';
 import type { WaterScene } from '../live-water';
 import type { FieldPasses, WaterField } from '../water-field';
+import type { Ripples } from '../water-ripples';
 import type { WaterGround } from '../water-ground';
+
+type WaterEffects = 'all' | 'mirrors' | 'plain';
 
 interface WaterGl {
   gl: WebGL2RenderingContext;
@@ -11,6 +14,9 @@ interface WaterGl {
   relief: GlPass;
   entries: WebGLTexture;
   palette: WebGLTexture;
+  stamps: WebGLTexture;
+  ripples: Ripples | null;
+  effects: WaterEffects;
   fields: Map<WaterGround, WaterField>;
 }
 
@@ -25,9 +31,10 @@ interface SurfaceDraw {
 }
 
 interface WaterRenderer {
+  setEffects: (effects: WaterEffects) => void;
   resize: (width: number, height: number) => void;
   render: (picture: TexImageSource, scene: WaterScene) => void;
   dispose: () => void;
 }
 
-export type { SurfaceDraw, WaterGl, WaterRenderer };
+export type { SurfaceDraw, WaterEffects, WaterGl, WaterRenderer };

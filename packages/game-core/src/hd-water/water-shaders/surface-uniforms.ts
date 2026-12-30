@@ -11,6 +11,9 @@ uniform usampler2D u_kinds;
 uniform sampler2D u_field;
 uniform sampler2D u_open;
 uniform sampler2D u_palette;
+uniform sampler2D u_mirror;
+uniform usampler2D u_stamps;
+uniform sampler2D u_ripples;
 uniform vec4 u_tones[5];
 uniform vec2 u_view;
 uniform vec2 u_home;
@@ -24,11 +27,18 @@ uniform float u_strength;
 uniform float u_isFirst;
 uniform float u_veil;
 uniform float u_mixed;
-uniform vec4 u_feet[16];
+uniform float u_hasRipples;
+uniform float u_hasMirror;
+vec3 g_push = vec3(0.0);
+uniform vec4 u_bodies[16];
+uniform vec4 u_outlines[16];
+uniform vec4 u_whirls[4];
 const float DEPTH_STEPS = 7.0;
 uniform float u_room;
 
 const float GRAIN = 2.0;
+const float RIPPLE_CELL = 2.0;
+const vec2 RIPPLE_CELLS = vec2(512.0, 256.0);
 vec3 tone(int kind) { return u_tones[kind].rgb; }
 float hash(vec2 at) {
   vec3 p = fract(vec3(at.xyx) * 0.1031);

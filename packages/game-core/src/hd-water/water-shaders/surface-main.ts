@@ -33,25 +33,25 @@ void main() {
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
   bool isWet = texelFetch(u_field, ivec2(area), 0).r > 0.5;
-  float splash = isWet && mask.r == 6u ? splashAt(cell, mask.g) : 0.0;
-  uint entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
-  if (kind == 0u && splash == 0.0) {
+  uint stamp = isWet ? stampAt(cell) : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, isWet);
+  float sunk = isWet && mask.r == 6u ? sunkAt(v_at, mask.g) : -1.0;
+  bool isStripped = mask.r == 6u && (stamp >= 16u || sunk >= 0.0), isStamped = (stamp & 7u) > 0u;
+  bool isOver = isStamped && (kind > 0u || isStripped || (mask.r == 6u && (stamp & 8u) > 0u));
+  if (kind == 0u && !isStripped && !isOver) {
     if (mask.r == 1u || mask.r == 2u) soak(area, mask.r);
     else leave();
     return;
   }
   area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
+  g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);
   float fall = smoothstep(0.35, 0.65, field.a);
   if (IS_RELIEF) { o_color = mix(reliefAt(area), vec4(0.5, 0.5, 0.15, 1.0), fall); return; }
-  vec3 color = fallingWater(area);
-  if (fall < 0.5) color = edged(ringed(mirrored(openWater(area, v_at, field), area, v_at, area + u_home), v_at), area, field);
+  vec3 color = fall < 0.5 ? edged(funnels(mirrored(openWater(area, v_at, field), area, v_at, field), v_at), area, field) : fallingWater(area);
   color = spray(color, area, fall);
-  if (splash > 0.0) {
-    vec3 lit = mix(mix(color, tone(3), min(splash, 1.0)), vec3(1.0), max(splash - 1.0, 0.0));
-    o_color = vec4(lit * u_bright, 1.0);
-    return;
-  }
+  if (sunk >= 0.0 && stamp < 16u) color = throughWater(color, v_at, mask.g, sunk);
+  if (isOver) color = stampTone(stamp);
+  if (kind == 0u) { o_color = vec4(color * u_bright, 1.0); return; }
   vec3 shown = plain + (color * u_bright - colorOf(entry)) * shareOf(mask.r, entry, plain);
   o_color = vec4(mix(plain, clamp(shown, 0.0, 1.0), u_strength), 1.0);
 }

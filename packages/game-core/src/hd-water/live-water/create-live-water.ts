@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { FIRST_SCROLL_STEP, LOOK_EVERY_FRAMES, PAUSE_MODULE, TILES_READY_STEP } from '../../shadow-casting/live-scene/live-scene.constants';
-import { feetOf } from './feet-of';
+import type { WaterPlace } from '../water-ground';
+import { createLifeKeeper } from '../water-life';
 import { ENTRY_PLANES } from './live-water.constants';
-import type { KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook, WaterPlace } from './live-water.type';
+import type { KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook } from './live-water.type';
 import { placeNow } from './place-now';
 import { sameList } from './same-list';
 
@@ -14,6 +15,7 @@ const isSame = ({ submodule }: CoreLightFrame, here: KnownPlace, { words, classe
   sameList(here.words, words) && (submodule !== 0 || sameList(here.classes, classes));
 
 const createLiveWater = (): LiveWater => {
+  const keeper = createLifeKeeper();
   const now: { known: KnownPlace[]; sinceLook: number } = { known: [], sinceLook: 0 };
 
   const look = (core: CoreLightFrame, { key, isRoom, home, read }: PlaceNow): void => {
@@ -39,7 +41,10 @@ const createLiveWater = (): LiveWater => {
       if (!here || !core.isFresh || colors.entries.length !== core.mask.width * core.mask.height * ENTRY_PLANES) return null;
       look(core, here);
       const shown = places(core, here);
-      return shown.length > 0 ? { places: shown, mask: core.mask, colors, feet: feetOf(core), left, top, time } : null;
+      if (shown.length === 0) return null;
+      const { data, width, height } = core.mask;
+      const life = keeper.follow({ casts: core.casts, mask: data, entries: colors.entries, width, height, places: shown, left, top, time });
+      return { places: shown, mask: core.mask, colors, life, left, top, time };
     },
   };
 };

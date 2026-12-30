@@ -10,9 +10,10 @@ const waterGroundPass = (gl: WebGL2RenderingContext, quad: WebGLBuffer): GroundP
   if (!water) return null;
   return {
     isNeeded: () => waterFeed.scene !== null,
-    draw: ({ picture, mask }, { paint, relief }) => {
+    draw: ({ picture, mask, quality }, { paint, relief }) => {
       const { scene } = waterFeed;
       if (!scene) return;
+      water.effects = quality === 'high' ? 'all' : 'mirrors';
       const shared = { scene, picture, mask, isScreen: false, strength: 1 };
       drawSurface(water, { ...shared, pass: water.surface, target: paint });
       drawSurface(water, { ...shared, pass: water.relief, target: relief });

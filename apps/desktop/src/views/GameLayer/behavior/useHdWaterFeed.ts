@@ -14,7 +14,7 @@ const useHdWaterFeed = ({ status, canvasKey }: WaterFeedParams): void => {
     const arm = (isOn: boolean): void => {
       if (isArmed === isOn) return;
       isArmed = isOn;
-      armLightScene('water', isOn ? 'recordAllWithEntries' : 'off');
+      armLightScene('water', isOn ? 'recordAllWading' : 'off');
       if (!isOn) live.rest();
     };
     const follow = (time: number): void => {

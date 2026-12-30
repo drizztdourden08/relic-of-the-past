@@ -19,8 +19,16 @@ interface WaterGround {
   natures: Uint8Array;
   open: Uint8Array;
   kinds: WaterKinds;
+  depths: Uint8Array;
+  solid: Uint8Array;
   plane: WaterPlane;
   flow: readonly [x: number, y: number];
 }
 
-export type { WaterGround, WaterKinds, WaterLooks, WaterPlane };
+interface WaterPlace {
+  isRoom: boolean;
+  ground: WaterGround;
+  home: readonly [x: number, y: number];
+}
+
+export type { WaterGround, WaterKinds, WaterLooks, WaterPlace, WaterPlane };

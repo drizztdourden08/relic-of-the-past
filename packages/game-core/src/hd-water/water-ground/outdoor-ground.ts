@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { areaWords } from './area-words';
+import { cellFacts } from './cell-facts';
 import { hasOutdoorWater } from './has-outdoor-water';
 import { openWater } from './open-water';
 import { outdoorNatures } from './outdoor-natures';
@@ -13,7 +14,7 @@ const outdoorGround = (tiles: AreaTiles, kinds: WaterKinds): WaterGround | null 
   if (!hasOutdoorWater(tiles, words)) return null;
   return {
     cols, rows, words, plane: 'ground', flow: [0, 0], kinds,
-    atlas: tileAtlas(tiles, words), natures: outdoorNatures(), open: openWater(wetCells(words, attributes), cols),
+    atlas: tileAtlas(tiles, words), natures: outdoorNatures(), open: openWater(wetCells(words, attributes), cols), ...cellFacts(words, attributes),
   };
 };
 

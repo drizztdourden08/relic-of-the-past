@@ -4,7 +4,8 @@ struct Swell { float high; vec2 slope; float light; };
 
 Swell swellOf(vec2 at, float open) {
   float high = swell(at, open);
-  vec2 slope = vec2(swell(at + vec2(2.0, 0.0), open), swell(at + vec2(0.0, 2.0), open)) - high;
+  vec2 slope = vec2(swell(at + vec2(2.0, 0.0), open), swell(at + vec2(0.0, 2.0), open)) - high + g_push.yz * 1.5;
+  high = clamp(high + g_push.x * 0.4, 0.0, 1.0);
   return Swell(high, slope, clamp(dot(slope, vec2(-2.2, -5.4)), -1.0, 1.0));
 }
 
@@ -35,7 +36,7 @@ vec3 openWater(vec2 area, vec2 frame, vec4 field) {
   float open = texture(u_open, area / u_size).r, shore = shoreOf(field), bank = bankOf(field);
   Swell wave = swellOf(at, open);
   vec2 bend = wave.slope * 7.0;
-  float wobble = (wave.high - 0.5) * 1.6 + (hash(floor(at * GRAIN)) - 0.5) * 0.16;
+  float wobble = (wave.high - 0.5) * 1.6;
   float shallow = inSteps(smoothstep(0.06, 0.94, texture(u_field, (area + bend) / u_size).g), wobble);
   float under = bank * (1.0 - smoothstep(mix(5.0, 2.0, u_room), mix(20.0, 9.0, u_room), shore));
   float value = 2.45 + wave.light * mix(3.6, 2.9, open) + (wave.high - 0.5) * 3.4;
@@ -48,7 +49,9 @@ vec3 openWater(vec2 area, vec2 frame, vec4 field) {
   vec3 shade = stepped(tone(1) * 0.9, tone(1), mix(tone(1), tone(2), 0.35), mix(tone(1), tone(2), 0.7), floor(value));
   color = mix(color, shade, inSteps(under, wobble * under));
   float lines = step(mix(0.90, 0.86, u_room), net(at)) * mix(mix(0.10, 0.30, shallow), 0.42 + 0.3 * u_veil, u_room);
-  return mix(color, tone(3), lines * (1.0 - under));
+  color = mix(color, tone(3), lines * (1.0 - under));
+  float crest = step(0.12, g_push.x) * 0.4 + step(0.26, g_push.x) * 0.45;
+  return mix(color, tone(3), crest);
 }
 `;
 

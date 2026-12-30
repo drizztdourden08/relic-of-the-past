@@ -16,6 +16,7 @@ const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null =>
   if (!water) return null;
   const drawn = createTexture(gl), mask = createTexture(gl, gl.NEAREST);
   return {
+    setEffects: (effects) => { water.effects = effects; },
     resize: (width, height) => {
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
