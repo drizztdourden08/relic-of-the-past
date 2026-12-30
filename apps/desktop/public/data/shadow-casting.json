@@ -14025,32 +14025,32 @@
         "12pdrn3",
         null,
         "pbekje",
-        "1cmjfkc",
-        "19i4gpa",
+        null,
+        null,
         "xlrzzs",
         null,
         null,
         "1tardkg",
-        "fcmh42",
-        "13qz5hg",
+        null,
+        null,
         "1mp7yim",
         null,
         null,
         "1lchjhb",
-        "gjk6yz",
-        "1iocqgb",
+        null,
+        null,
         "thfnbj",
         null,
         null,
         "1kglnjv",
-        "1o1ikbt",
-        "t4skgp",
+        null,
+        null,
         "1gxigsr",
         null,
         null,
         "1emdwry",
-        "1v99i65",
-        "1p1uep",
+        null,
+        null,
         "14tnus4",
         null
       ],
@@ -23840,36 +23840,6 @@
       ]
     },
     {
-      "id": "dw-wall-4",
-      "name": "Village wall",
-      "cols": 2,
-      "rows": 2,
-      "tiles": [
-        "3wp732",
-        "16jwgcw",
-        "1e7bhax",
-        "38l0v2"
-      ],
-      "outline": null,
-      "lamps": [],
-      "parts": [
-        {
-          "id": "part-1",
-          "x": 0,
-          "y": 0,
-          "width": 16,
-          "height": 16,
-          "shape": "block",
-          "outline": "box",
-          "material": "solid",
-          "front": 8,
-          "rise": 0,
-          "flatTop": 0,
-          "lift": 0
-        }
-      ]
-    },
-    {
       "id": "dw-wall-5",
       "name": "Village wall",
       "cols": 2,
@@ -24020,6 +23990,34 @@
     {
       "id": "dw-wall-10",
       "name": "Village wall",
+      "cols": 1,
+      "rows": 2,
+      "tiles": [
+        "3wp732",
+        "1e7bhax"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 16,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 8,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "dw-wall-11",
+      "name": "Village wall",
       "cols": 2,
       "rows": 2,
       "tiles": [
@@ -24048,7 +24046,7 @@
       ]
     },
     {
-      "id": "dw-wall-14",
+      "id": "dw-wall-15",
       "name": "Village wall",
       "cols": 2,
       "rows": 2,
@@ -24078,7 +24076,7 @@
       ]
     },
     {
-      "id": "dw-wall-15",
+      "id": "dw-wall-16",
       "name": "Village wall",
       "cols": 2,
       "rows": 2,
@@ -24108,7 +24106,7 @@
       ]
     },
     {
-      "id": "dw-wall-16",
+      "id": "dw-wall-17",
       "name": "Village wall",
       "cols": 2,
       "rows": 2,
@@ -24138,7 +24136,7 @@
       ]
     },
     {
-      "id": "dw-wall-17",
+      "id": "dw-wall-18",
       "name": "Village wall",
       "cols": 1,
       "rows": 2,
@@ -24166,7 +24164,7 @@
       ]
     },
     {
-      "id": "dw-wall-18",
+      "id": "dw-wall-19",
       "name": "Village wall",
       "cols": 2,
       "rows": 2,
