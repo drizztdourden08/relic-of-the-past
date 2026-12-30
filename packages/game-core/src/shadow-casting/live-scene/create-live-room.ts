@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { roomLightsOf } from '@rotp/game-data';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
@@ -15,7 +16,7 @@ const isSettled = ({ mainModule, submodule }: CoreLightFrame): boolean => mainMo
 const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom => {
   const now: RoomState = { ...EMPTY_ROOM };
 
-  const look = (room: CoreRoom, { lights }: ShadowCastingProject): void => {
+  const look = (room: CoreRoom, { lights: kinds }: ShadowCastingProject): void => {
     now.sinceLook += 1;
     if (now.words && now.isDark === room.isDark && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;
@@ -23,7 +24,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
     now.words = tiles.words.slice();
     now.isDark = room.isDark;
-    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, lights, now.base);
+    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, { kinds, lights: roomLightsOf(room.index)?.lights ?? [] }, now.base);
   };
 
   const goOn = (step: RoomStep): void => {

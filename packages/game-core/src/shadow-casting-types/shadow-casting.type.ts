@@ -3,6 +3,7 @@ import type { EntityLights } from '../entity-light-types';
 import type { DayCycles } from './day-cycle.type';
 import type { LightKind } from './light-kind.type';
 import type { ObjectLamp, ShadowObject } from './shadow-object.type';
+import type { RoomSettings } from './room-setting.type';
 import type { MoodRule, ShadowMood } from './shadow-mood.type';
 
 interface PlacedObject {
@@ -45,6 +46,7 @@ interface ShadowCastingProject {
   lights: LightKind[];
   entities: EntityLights;
   screens: Record<number, ScreenShadowData>;
+  rooms: RoomSettings;
 }
 
 export type { GroundLevel, LevelValue, PlacedObject, ScreenShadowData, ShadowCastingProject, TileRun };

@@ -14838,5 +14838,58 @@
         "glow": null
       }
     ]
+  },
+  "rooms": {
+    "places": {
+      "house": {
+        "day": "#e9ecff",
+        "dayStrength": 0.5,
+        "night": "#ffc890",
+        "nightStrength": 0.42,
+        "lamps": 1,
+        "windows": 1
+      },
+      "shop": {
+        "day": "#e9ecff",
+        "dayStrength": 0.56,
+        "night": "#ffd09c",
+        "nightStrength": 0.5,
+        "lamps": 1,
+        "windows": 1
+      },
+      "castle": {
+        "day": "#dfe4ff",
+        "dayStrength": 0.5,
+        "night": "#b9bfe8",
+        "nightStrength": 0.38,
+        "lamps": 1,
+        "windows": 1
+      },
+      "dungeon": {
+        "day": "#dde2f6",
+        "dayStrength": 0.56,
+        "night": "#dde2f6",
+        "nightStrength": 0.56,
+        "lamps": 1,
+        "windows": 1
+      },
+      "cave": {
+        "day": "#dde2f6",
+        "dayStrength": 0.54,
+        "night": "#dde2f6",
+        "nightStrength": 0.5,
+        "lamps": 1,
+        "windows": 1
+      },
+      "special": {
+        "day": "#e2e6ff",
+        "dayStrength": 0.44,
+        "night": "#9fb0ee",
+        "nightStrength": 0.34,
+        "lamps": 1,
+        "windows": 1
+      }
+    },
+    "rooms": {}
   }
 }

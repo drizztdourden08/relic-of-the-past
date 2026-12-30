@@ -1,0 +1,63 @@
+/* @layer bridge-wasm @kind data */
+import { LAMP_SHARE } from './lamp-share';
+import { STANDS_AT } from './stands-at';
+
+const BEAM_FRAG = `#version 300 es
+precision highp float;
+in vec2 v_at;
+out vec4 o_beam;
+uniform highp sampler2D u_surface;
+uniform highp sampler2D u_plan;
+uniform sampler2D u_glass;
+uniform vec2 u_size;
+uniform vec2 u_face;
+uniform vec2 u_middle;
+uniform float u_foot;
+uniform float u_lean;
+uniform float u_steep;
+uniform float u_soft;
+uniform float u_hasGlass;
+uniform vec3 u_sunlight;
+uniform vec3 u_skylight;
+const float SILL = 26.0;
+const float SKY_REACH = 118.0;
+const float FARTHEST = 150.0;
+${STANDS_AT}
+${LAMP_SHARE}
+vec3 paneAt(vec2 ground, float height, out vec3 pane, out float into) {
+  vec2 along = abs(u_face.yx);
+  into = dot(ground, u_face) - u_foot;
+  float up = max(0.0, height) + into * u_steep;
+  float side = dot(ground, along) - u_lean * into;
+  vec2 at = along * side + u_face * (u_foot - up);
+  pane = vec3(along * side + u_face * (u_foot + 2.0), max(up, 2.0));
+  if (into <= 0.0 || into > FARTHEST) return vec3(0.0);
+  vec3 through = textureLod(u_glass, at / u_size, log2(1.0 + (4.0 + into) * u_soft)).rgb;
+  float grey = dot(through, vec3(0.3, 0.55, 0.15));
+  return max(vec3(0.0), mix(vec3(grey), through, 1.7));
+}
+
+void main() {
+  vec4 surface = texelFetch(u_surface, ivec2(v_at), 0);
+  vec3 normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
+  vec3 from = standsAt(v_at, surface), pane;
+  float into;
+  vec3 beam = vec3(0.0), haze = vec3(0.0);
+  if (u_hasGlass > 0.5) {
+    beam = paneAt(from.xy, from.z, pane, into);
+    vec3 way = normalize(vec3(-u_face - abs(u_face.yx) * u_lean, u_steep));
+    if (max(beam.r, max(beam.g, beam.b)) > 0.004) beam *= clamp(dot(normal, way) / way.z, 0.0, 1.5) * open(from, pane);
+    for (int step = 1; step <= 7; step += 1) {
+      float height = float(step) * 5.0;
+      vec3 there;
+      haze += paneAt(v_at + vec2(0.0, height), height, there, into) * smoothstep(FARTHEST, 20.0, into);
+    }
+  }
+  vec3 sill = vec3(abs(u_face.yx) * u_middle + u_face * (u_foot + 1.0), SILL);
+  vec3 lifted = from + vec3(normal.xy * 1.6, 0.0);
+  float sky = lampShare(lifted, normal, sill, SKY_REACH);
+  o_beam = vec4(beam * u_sunlight + haze / 7.0 * u_sunlight * 0.2 + u_skylight * sky, 1.0);
+}
+`;
+
+export { BEAM_FRAG };

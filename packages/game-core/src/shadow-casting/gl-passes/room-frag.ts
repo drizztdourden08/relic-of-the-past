@@ -14,6 +14,12 @@ uniform sampler2D u_lamps;
 uniform sampler2D u_live;
 uniform sampler2D u_light;
 uniform sampler2D u_casts;
+uniform sampler2D u_beams;
+uniform sampler2D u_glass;
+uniform vec3 u_base;
+uniform vec3 u_pane;
+uniform float u_lampShare;
+uniform float u_hasGlass;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
 uniform vec4 u_drawn;
@@ -26,11 +32,11 @@ uniform float u_strength;
 uniform float u_isDark;
 uniform float u_ambient;
 uniform float u_flames;
-const vec3 AWAY = vec3(0.76, 0.77, 0.83);
 const float GAIN = 1.2;
 const float KNEE = 1.35;
 const float BEND = 1.1;
-const float SPILL = 0.14;
+const float SPILL = 0.05;
+const float GLANCE = 0.035;
 
 vec3 artAt(sampler2D source, vec2 frame) {
   vec2 texels = vec2(textureSize(source, 0));
@@ -43,7 +49,7 @@ vec3 artAt(sampler2D source, vec2 frame) {
 ${RECEIVE}
 vec3 lampsAt(vec2 area, vec3 more) {
   float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
-  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more);
+  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more) * u_lampShare;
 }
 
 vec3 softly(vec3 light) {
@@ -56,14 +62,14 @@ float shelter(vec2 area, vec2 frame) {
   return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * (1.0 - 0.34 * under);
 }
 
-vec3 burning(vec3 art, vec3 lamps, float sheltered) {
-  vec3 away = mix(vec3(1.0), AWAY, u_flames) * sheltered;
-  vec3 light = softly(away + lamps * GAIN);
+vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
+  vec3 light = softly(u_base * sheltered + beams + lamps * GAIN);
   light = mix(light, min(light, vec3(1.0)), 1.0 - smoothstep(0.17, 0.25, topOf(art)));
   vec3 paint = mix(art, receive(art, lamps, 0.0), 0.3);
-  vec3 lit = paint * light + greyOf(art) * max(light - away, 0.0) * SPILL;
-  vec3 more = max(lit - art, 0.0) * (1.0 - 0.72 * topOf(art));
-  return min(art + more + min(lit - art, 0.0), 1.0);
+  vec3 lit = paint * paint * light + greyOf(art) * max(light - u_base, 0.0) * SPILL + beams * GLANCE;
+  float most = topOf(lit);
+  if (most > 0.8) lit *= (0.8 + 0.2 * (1.0 - exp((0.8 - most) / 0.2))) / most;
+  return sqrt(max(lit, 0.0));
 }
 
 vec3 inTheDark(vec3 plain, vec3 lamps) {
@@ -92,9 +98,12 @@ void main() {
     color = inTheDark(artAt(u_plain, v_at), lampsAt(place, more) * open);
   } else {
     float sheltered = isSprite ? 1.0 : mix(1.0, shelter(area, v_at), open);
-    color = burning(art, lampsAt(place, more) * open, sheltered);
+    vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
+    color = litRoom(art, lampsAt(place, more) * open, beams, sheltered);
   }
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
+  vec4 pane = u_hasGlass > 0.5 && !isSprite ? texelFetch(u_glass, ivec2(area), 0) : vec4(0.0);
+  if (pane.a > 0.0) color = mix(color, min(vec3(1.0), pane.rgb / pane.a * u_pane), pane.a);
   o_color = vec4(mix(art, color, u_strength), 1.0);
 }
 `;

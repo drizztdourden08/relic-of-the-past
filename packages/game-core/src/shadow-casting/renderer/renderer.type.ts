@@ -30,9 +30,23 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
+type LightColor = readonly [red: number, green: number, blue: number];
+
+interface RoomDay {
+  lean: number;
+  steep: number;
+  soft: number;
+  sun: LightColor;
+  sky: LightColor;
+  pane: LightColor;
+}
+
 interface RoomLook {
   ambient: number;
   flames: number;
+  base: LightColor;
+  lamps: number;
+  day: RoomDay;
   plain: PlainPicture | null;
 }
 
@@ -76,6 +90,7 @@ type Passes = {
   picture: GlPass;
   room: GlPass;
   live: GlPass;
+  beam: GlPass;
   lit: GlPass | null;
   tint: GlPass;
   tintView: GlPass;
@@ -86,6 +101,7 @@ type SceneTextures = {
   plan: WebGLTexture;
   marks: WebGLTexture;
   marksAndLand: WebGLTexture;
+  glass: WebGLTexture;
   tint: WebGLTexture;
 };
 
@@ -96,6 +112,7 @@ type BakedLayers = {
   shade: Layer | null;
   tint: Layer | null;
   lamps: Layer | null;
+  beams: Layer | null;
 };
 
 type FrameLayers = {
@@ -119,7 +136,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { light: string; flash: string; lamps: boolean };
+  baked: { light: string; flash: string; lamps: boolean; beams: string };
   shownFrom: number | null;
   goneFrom: number | null;
 }
@@ -183,6 +200,6 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomLook,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomDay, RoomLook,
   SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
 };

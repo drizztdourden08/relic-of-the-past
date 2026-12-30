@@ -1,0 +1,48 @@
+/* @layer bridge-wasm @kind logic */
+import { fitFineLayer } from '../gl-passes';
+import type { SceneWindow } from '../height-scene';
+import { BEAM_REACH, BEAM_SIDE, SUN_FACES } from './renderer.constants';
+import type { Renderer } from './renderer-state.type';
+import type { LightColor, RoomDay, SceneSlot } from './renderer.type';
+
+const times = (color: LightColor, share: number, tint: LightColor = [1, 1, 1]): number[] => color.map((part, at) => part * share * (tint[at] ?? 1));
+
+const sunShare = ([across, down]: SceneWindow['faces'], { lean }: RoomDay): number =>
+  SUN_FACES.least + SUN_FACES.more * Math.max(0, across * lean + down * SUN_FACES.noon);
+
+const boxOf = ({ x, y, faces: [across, down], foot, halfWidth }: SceneWindow, size: number) => {
+  const wide = halfWidth + BEAM_SIDE;
+  const near = foot - BEAM_REACH.behind, far = foot + BEAM_REACH.ahead;
+  const along = across === 0 ? x : y, sign = across + down;
+  const [from, to] = [sign * near, sign * far].sort((one, other) => one - other);
+  const cut = (value: number): number => Math.min(size, Math.max(0, Math.round(value)));
+  const [left, right] = across === 0 ? [along - wide, along + wide] : [from ?? 0, to ?? 0];
+  const [top, bottom] = across === 0 ? [from ?? 0, to ?? 0] : [along - wide, along + wide];
+  return [cut(left), cut(top), Math.max(0, cut(right) - cut(left)), Math.max(0, cut(bottom) - cut(top))] as const;
+};
+
+const bakeBeams = ({ gl, passes }: Renderer, { scene, textures, layers, baked }: SceneSlot, day: RoomDay): void => {
+  if (!scene) return;
+  const key = Object.values(day).join();
+  if (baked.beams === key) return;
+  const { width, height } = scene;
+  const target = layers.beams = fitFineLayer(gl, layers.beams, width, height);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
+  gl.clearColor(0, 0, 0, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE);
+  for (const window of scene.windows) {
+    const { x, y, faces, foot, hasGlass, gain, color, share } = window;
+    passes.beam.run({
+      target, box: [0, 0, width, height], scissor: boxOf(window, width),
+      textures: { u_surface: textures.surface, u_plan: textures.plan, u_glass: textures.glass },
+      vectors: { u_size: [width, height], u_face: faces, u_middle: [x, y], u_sunlight: times(day.sun, share * gain * sunShare(faces, day)), u_skylight: times(day.sky, share, color) },
+      floats: { u_foot: foot, u_lean: faces[0] === 0 ? day.lean : SUN_FACES.south, u_steep: day.steep, u_soft: day.soft, u_hasGlass: hasGlass ? 1 : 0 },
+    });
+  }
+  gl.disable(gl.BLEND);
+  baked.beams = key;
+};
+
+export { bakeBeams };

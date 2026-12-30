@@ -57,6 +57,18 @@ interface SceneLamp {
   isWindow?: boolean;
 }
 
+interface SceneWindow {
+  x: number;
+  y: number;
+  faces: readonly [across: number, down: number];
+  foot: number;
+  halfWidth: number;
+  hasGlass: boolean;
+  gain: number;
+  color: readonly [red: number, green: number, blue: number];
+  share: number;
+}
+
 interface LightScene {
   width: number;
   height: number;
@@ -67,6 +79,8 @@ interface LightScene {
   lamps: SceneLamp[];
   highest: number;
   land: Uint8ClampedArray | null;
+  windows: readonly SceneWindow[];
+  glass: Uint8Array | null;
 }
 
 interface SceneDraft {
@@ -155,5 +169,5 @@ interface SurfacePoint {
 
 export type {
   AreaSize, BaseStep, CliffFaces, CliffSides, ColumnProfile, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LightScene, Nearest, NearestRules, NearestSearch, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneStep, SeenLevel, StairCells, SurfacePoint,
+  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SurfacePoint,
 };

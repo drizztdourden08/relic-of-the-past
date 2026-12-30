@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind constants */
+import type { RoomLightKind, RoomLightWay } from '@rotp/game-data';
 import { TILE_PX } from '../area-tiles';
 import type { PictureKind } from './room-scene.type';
 
@@ -29,10 +30,23 @@ const ROOF_MARK = 255;
 const ROOM_SIDE = ROOM_TILES * TILE_PX;
 const ROOM_SIZE = { cols: ROOM_TILES, rows: ROOM_TILES, width: ROOM_SIDE, height: ROOM_SIDE };
 
+const GLASS_CHANNELS = 4;
+const GLASS_COLORS: ReadonlyMap<string, readonly [number, number, number]> = new Map([['sky', [255, 255, 255]], ['warm', [255, 190, 104]]]);
+const GLASS_GAIN = { most: 2.6, goal: 235 };
+const DIMMEST_GLASS = 40;
+const FIVE_BITS = 31;
+const FULL_CHANNEL = 255;
+const PANE_GAIN = { goal: 0.62, most: 2.6 };
+const DEEPEST_WINDOW = 56;
+const WHITE = [1, 1, 1] as const;
+const WAYS: ReadonlyMap<RoomLightWay, readonly [number, number]> = new Map([['south', [0, 1]], ['north', [0, -1]], ['east', [1, 0]], ['west', [-1, 0]]]);
+const DAYLIGHT_SHARES: ReadonlyMap<RoomLightKind, number> = new Map([['window', 1], ['opening', 1.2], ['daylight', 1], ['door', 0.8]]);
+const LIVE_KINDS: ReadonlySet<RoomLightKind> = new Set(['torch', 'brazier', 'wall-lamp', 'bowl']);
+
 const FLAMES: ReadonlyMap<number, string> = new Map([[0x1c0, 'torch'], [0x1c2, 'brazier'], [0x1c6, 'wall-lamp'], [0x1c7, 'wall-lamp']]);
 
 export {
-  BLACK_PICTURE, DEEPEST_WALL, FILLER_SHARE, FLAMES, LARGEST_STANDING, LOWER_FLOOR, NOTHING, PALETTE_COLORS, PALETTE_MASK,
+  BLACK_PICTURE, DAYLIGHT_SHARES, DEEPEST_WALL, DEEPEST_WINDOW, DIMMEST_GLASS, FILLER_SHARE, FIVE_BITS, FULL_CHANNEL, FLAMES, GLASS_CHANNELS, GLASS_COLORS, GLASS_GAIN, LARGEST_STANDING, LIVE_KINDS, LOWER_FLOOR, NOTHING, PALETTE_COLORS, PANE_GAIN, PALETTE_MASK,
   PALETTE_SHIFT, ROOF_HEIGHT, ROOF_MARK, ROOM_CELLS, ROOM_SIDE, ROOM_SIZE, ROOM_TILES, STANDING_HEIGHT, STANDING_NATURES, STANDING_SOFT_PX, TILE_NUMBER,
-  WALL_NATURES, WALL_TILES, WIDEST_STAIR,
+  WALL_NATURES, WALL_TILES, WAYS, WHITE, WIDEST_STAIR,
 };
