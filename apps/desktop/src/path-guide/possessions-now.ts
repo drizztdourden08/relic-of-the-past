@@ -5,7 +5,7 @@ import { isSeedArmed, tricksThatWork } from '@rotp/randomizer';
 import { getSessionState } from '@app/game/randomizer-client/session-store/get-session-state';
 import { getCompletedChecks, getCurrentInventory } from '@app/game/tracker';
 import { activeTricks } from '@app/randomizer/options/active-tricks';
-import { LAMP } from './path-guide.constants';
+import { LAMP, STAGE_AFTER_RESCUE } from './path-guide.constants';
 import type { PathOrder } from './path-guide.type';
 import type { PathHouse } from './read-stand.type';
 
@@ -21,14 +21,15 @@ const possessionsNow = (save: Uint8Array, { palace, asLink }: PathHouse): PathOr
   const items = new Set(getCurrentInventory());
   const isSeed = isSeedArmed();
   const seed = getSessionState().placement ?? {};
+  const saved = possessionsOfSave(save, palace);
   return {
     items,
     done: doneNow(),
     sees: items.has(LAMP),
-    movesOrnament: isSeed,
+    movesOrnament: isSeed && (saved.stage >= STAGE_AFTER_RESCUE || saved.hasFollower),
     tricks: new Set(isSeed ? tricksThatWork(activeTricks(), seed) : []),
     asLink,
-    ...possessionsOfSave(save, palace),
+    ...saved,
   };
 };
 
