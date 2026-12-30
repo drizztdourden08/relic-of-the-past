@@ -10,7 +10,7 @@ const LAMP_COLOR: Color = [0.5, 0.31, 0.13];
 const LAMP_REACH = 78;
 const LINK_MIDDLE = { x: 8, y: 14 } as const;
 const LAMP_FLICKER = { least: 0.9, share: 0.1, perMs: 1 / 90 } as const;
-const LIT_SHARE = 0.5;
+const LIT_SHARE = 2;
 const TIME_ROUND_MS = 3_600_000;
 
 export {

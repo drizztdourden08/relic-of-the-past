@@ -30,7 +30,9 @@ void main() {
   if (layer == 1u && u_shine > 0.0) {
     float wet = bareAt(art) * mix(0.3, 1.0, poolAt(world)) * u_shine;
     vec2 ripple = vec2(noise(world / vec2(3.0, 1.6) + u_time * 1.9), noise(world / vec2(3.4, 1.8) - u_time * 1.6)) - 0.5;
-    color = color * (1.0 - 0.28 * wet) + light * wet * (0.02 + 0.13 * gleamAt(world, ripple, u_time)) * vec3(0.85, 0.95, 1.1);
+    float broken = smoothstep(0.32, 0.68, wetNoise(world / vec2(2.4, 1.5) + vec2(-u_time * 1.4, u_time * 2.3)));
+    float gleam = gleamAt(world, ripple, u_time) * (0.35 + 0.65 * broken);
+    color = color * (1.0 - 0.26 * wet) + min(light, vec3(0.6)) * wet * (0.02 + 0.06 * gleam) * vec3(0.92, 0.96, 1.04);
   }
   o_color = vec4(sqrt(color), 1.0) * u_share;
 }

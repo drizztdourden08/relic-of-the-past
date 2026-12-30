@@ -3,29 +3,38 @@ const CANOPY_LIGHT = `
 uniform float u_canopy;
 const float CROWN_LAG = 0.22;
 
-float leafEdge(vec2 at) {
+float leafGroup(vec2 crown) {
+  float field = noise(crown / vec2(58.0, 44.0) + 4.0) * 0.68 + noise(crown / vec2(21.0, 17.0) + 1.0) * 0.32;
+  return smoothstep(0.53, 0.76, field);
+}
+
+float leafSpots(vec2 crown, float size, float salt) {
+  vec2 at = crown / size;
   vec2 cell = floor(at);
-  float near = 9.0;
+  float most = 0.0;
   for (int down = -1; down <= 1; down += 1) {
     for (int over = -1; over <= 1; over += 1) {
       vec2 beside = cell + vec2(float(over), float(down));
-      vec2 leaf = beside + vec2(hash(beside), hash(beside.yx + 5.0)) - at;
-      float turn = hash(beside + 9.0) * 6.283;
-      leaf = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * leaf;
-      near = min(near, length(leaf * vec2(1.0, 2.1)));
+      vec2 middle = beside + vec2(hash(beside + vec2(salt, 0.0)), hash(beside.yx + vec2(salt + 5.0, 0.0)));
+      float group = leafGroup(middle * size);
+      if (group < 0.12) continue;
+      float turn = hash(beside + vec2(9.0 + salt, 3.0)) * 6.283;
+      vec2 off = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * (at - middle);
+      float reach = 0.75 * group * (0.7 + 0.6 * hash(beside + vec2(21.0, salt)));
+      float along = off.x / reach;
+      float inside = 0.42 * reach * max(0.0, 1.0 - along * along) - abs(off.y);
+      most = max(most, smoothstep(0.0, 0.7 / size, inside));
     }
   }
-  return near;
+  return most;
 }
 
 float canopySpots(vec2 frame) {
   vec2 crown = frame + u_world * (1.0 - CROWN_LAG);
   vec2 sway = vec2(noise(crown / 90.0 + u_time * 0.16), noise(crown.yx / 90.0 - u_time * 0.13)) - 0.5;
-  float gap = noise(crown / vec2(62.0, 48.0) + 4.0) * 0.66 + noise(crown / vec2(26.0, 21.0) + 1.0) * 0.34;
-  float leaves = leafEdge((crown + sway * 9.0 + u_drift * 0.06) / 8.5);
-  float small = leafEdge((crown - sway * 7.0) / 5.0 + 31.0);
-  float open = (gap - 0.63) * 5.0 + (leaves - 0.45) * 1.2 + (small - 0.42) * 0.7;
-  return smoothstep(0.0, 0.2, open) * (0.86 + 0.14 * noise(crown / 20.0 + u_time * 0.4));
+  float near = leafSpots(crown + sway * 11.0, 9.0, 0.0);
+  float far = leafSpots(crown - sway * 9.0, 5.5, 31.0);
+  return max(max(near, 0.85 * far), 0.24 * leafGroup(crown));
 }
 `;
 
