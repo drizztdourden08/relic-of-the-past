@@ -8,7 +8,7 @@ const WORLD_SCHEMA = 'rotp-world-v1';
 
 const PRIZES_PHASE: FillPhase<RotpBuild> = {
   id: 'prizes',
-  run: (build, rng) => placePrizes(build.fillWorld, build.shufflePrizes, rng),
+  run: (build, rng) => placePrizes(build.fillWorld, build.prizes, rng),
 };
 
 const DUNGEON_PREFILL_PHASE: FillPhase<RotpBuild> = {

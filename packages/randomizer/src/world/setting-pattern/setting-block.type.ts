@@ -32,6 +32,7 @@ interface SettingBlock<P extends SettingFields = SettingFields, C extends Settin
   used?: (values: PartialOptionValues) => boolean;
   fields: P;
   common?: C;
+  lead?: string;
   commonIdle?: (setting: BlockSetting) => boolean;
   presets: readonly SettingPreset[];
   preview: (setting: BlockSetting) => readonly Text[];

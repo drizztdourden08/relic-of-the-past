@@ -101,5 +101,5 @@
   "check.clock-behind": "Il y a eu plus de jeu que le chrono ne le permet, ou l'horloge a été reculée.",
   "allow.path": "Le chemin vers un check",
   "allow.path.description": "Un clic dans le suivi dessine dans le jeu le chemin vers un check.",
-  "proof.uncertain": "Pas certain. Le jeu a reçu un appel que la vérification ne connaît pas : {call}."
+  "proof.uncertain": "Pas certain. Appel inconnu : {call}"
 }
