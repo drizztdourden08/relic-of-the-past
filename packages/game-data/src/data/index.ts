@@ -88,6 +88,7 @@ export type { PotRecord, PotRoom } from './pots';
 export { groundLevelsOf, roomGroundLevelsOf } from './ground-levels';
 export type { GroundCell, GroundLevels, RoomGroundCell, RoomGroundLevels } from './ground-levels';
 export { addedLampsOf } from './added-lamps';
+export { furnitureShadeOf } from './furniture-shade';
 export type { AddedLamp } from './added-lamps';
 export { outdoorWindowsOf } from './outdoor-windows';
 export type { OutdoorWindow, OutdoorWindowDrawing, WindowGlow, WindowGlowColor, WindowTiles } from './outdoor-windows';

@@ -32,6 +32,17 @@ interface GlassPixel {
   share: number;
 }
 
+interface RoomFloor {
+  pictures: readonly string[];
+  isFloor: Uint8Array;
+  colorsOf: (cell: number) => string[];
+}
+
+interface FloorColors {
+  row: ReadonlySet<string>;
+  near: ReadonlySet<string>;
+}
+
 type TileColors = (word: number) => TilePixel[];
 type ColorAt = (x: number, y: number) => GlassPixel['color'];
 
@@ -61,4 +72,4 @@ type RoomSources = Pick<RoomWork, 'kinds' | 'lights' | 'added' | 'fix' | 'painte
 
 type RoomStep = () => RoomStep | RoomScene;
 
-export type { ColorAt, FloorBorder, GlassPixel, GroundKind, PictureKind, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, TileColors };
+export type { ColorAt, FloorBorder, FloorColors, GlassPixel, GroundKind, PictureKind, RoomFloor, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, TileColors, TilePixel };
