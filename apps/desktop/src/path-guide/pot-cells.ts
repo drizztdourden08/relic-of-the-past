@@ -1,12 +1,11 @@
 /* @layer renderer-lib @kind logic */
 import { getCheck } from '@rotp/game-data';
-import type { CheckId } from '@rotp/game-data';
 import { keyPotOf } from '@rotp/randomizer';
 import { getSessionState } from '@app/game/randomizer-client';
 import { BESIDE_POT, FLOOR_CELLS, ROW_CELLS } from './pot-cells.constants';
 
 const potCells = (target: string): number[] => {
-  const { kind, gameId } = getCheck(target as CheckId);
+  const { kind, gameId } = getCheck(target);
   if (kind !== 'keyDrop' || gameId.roomId === undefined) return [];
   const pot = keyPotOf(getSessionState().placement?.pots, gameId.roomId);
   if (pot === null) return [];

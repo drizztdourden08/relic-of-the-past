@@ -30,4 +30,4 @@ interface RoomFinds {
   finds: readonly PotFind[];
 }
 
-export type { PotCommon, PotFields, PotFind, PotRules, PotSecretKind, PotSetting, RoomFinds, SeedPots };
+export type { PotCommon, PotFields, PotFind, PotRules, PotSetting, RoomFinds, SeedPots };
