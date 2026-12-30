@@ -3,7 +3,7 @@ import { getItem, spriteFilename } from '@rotp/game-data';
 import type { ModernSlot } from '@rotp/game-data';
 import type { HudControllerKind } from '@rotp/hud';
 import type { MenuGame } from '@app/hud/menu-data';
-import { freeTriggers } from '@app/input/menu-presses';
+import { freeTriggers, secondStick } from '@app/input/menu-presses';
 import { INITIAL_GAME_UI_STATE } from '@app/stores/game-ui-store/game-ui-store.constants';
 import { DUNGEON_RECORDS } from '@app/views/EnhancedPauseView/EnhancedPauseView.constants';
 import type { EditorPreview } from '../preview';
@@ -45,6 +45,7 @@ const sampleMenuGame = (
     slots,
     sideSlots: slots.filter(({ position }) => position && SIDE_POSITIONS.includes(position)).map(({ index }) => index),
     freeTriggers: freeOn(kind, slots),
+    secondStick: secondStick(kind),
     dungeonItems: dungeonItemsOf(!isEmptyHanded),
     prizesShuffled: false,
     isTrueQuarter: false,

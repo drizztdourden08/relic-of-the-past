@@ -188,5 +188,6 @@
   "summary.radial": "radiaal",
   "summary.inset": "inwendig",
   "toolbar.map": "Kaart",
-  "toolbar.map.hint": "De grond rond Link, of een verdieping van een dungeon."
+  "toolbar.map.hint": "De grond rond Link, of een verdieping van een dungeon.",
+  "toolbar.clock": "Dagklok"
 }

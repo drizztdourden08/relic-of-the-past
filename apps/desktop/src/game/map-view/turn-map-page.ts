@@ -12,7 +12,7 @@ const turnMapPage = (effect: HudMapEffect): void => {
   const { zoom, shown: { floor, floors }, showFloor, zoomTo } = useMapPageStore.getState();
   if (effect.do === 'show-floor') return showFloor(Number(effect.floor.slice(FLOOR_ENTRY.length)));
   if (effect.do === 'step-zoom') return zoomTo(stepped(zoom, effect.by));
-  const next = floors[floors.indexOf(floor) + effect.by];
+  const next = floors[(floors.indexOf(floor) + effect.by + floors.length) % floors.length];
   return next === undefined ? undefined : showFloor(next);
 };
 

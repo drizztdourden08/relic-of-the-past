@@ -45,10 +45,12 @@ interface RoomState {
 
 interface LiveScene {
   draw: (frame: LiveFrame) => LitWhere;
+  hour: () => number | null;
   rest: () => void;
 }
 
 interface LiveState {
+  shownHour: number | null;
   strength: number;
   clearness: number;
   mood: ShadowMood | null;

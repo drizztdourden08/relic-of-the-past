@@ -188,5 +188,6 @@
   "summary.radial": "radiell",
   "summary.inset": "inåt",
   "toolbar.map": "Karta",
-  "toolbar.map.hint": "Marken runt Link, eller en våning i en fängelsehåla."
+  "toolbar.map.hint": "Marken runt Link, eller en våning i en fängelsehåla.",
+  "toolbar.clock": "Dygnsklocka"
 }

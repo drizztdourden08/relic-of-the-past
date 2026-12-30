@@ -1,39 +1,34 @@
 /* @layer bridge-wasm @kind data */
 const CANOPY_LIGHT = `
 uniform float u_canopy;
-const float CROWN_LAG = 0.22;
 
-float leafGroup(vec2 crown) {
-  float field = noise(crown / vec2(46.0, 36.0) + 4.0) * 0.66 + noise(crown / vec2(18.0, 15.0) + 1.0) * 0.34;
-  return smoothstep(0.47, 0.78, field);
-}
-
-float insideLeaf(vec2 crown, float size, float salt) {
-  vec2 at = crown / size;
-  vec2 cell = floor(at);
-  float most = -9.0;
+float crownMass(vec2 world) {
+  const vec2 ROOM = vec2(92.0, 78.0);
+  vec2 cell = floor(world / ROOM);
+  float mass = 0.0;
   for (int down = -1; down <= 1; down += 1) {
     for (int over = -1; over <= 1; over += 1) {
       vec2 beside = cell + vec2(float(over), float(down));
-      vec2 middle = beside + vec2(hash(beside + vec2(salt, 0.0)), hash(beside.yx + vec2(salt + 5.0, 0.0)));
-      float turn = hash(beside + vec2(9.0 + salt, 3.0)) * 6.283;
-      vec2 off = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * (at - middle);
-      float reach = 0.5 + 0.35 * hash(beside + vec2(21.0, salt));
-      float along = off.x / reach;
-      most = max(most, (0.42 * reach * max(0.0, 1.0 - along * along) - abs(off.y)) * size);
+      vec3 own = vec3(hash(beside + vec2(3.0, 11.0)), hash(beside + vec2(17.0, 5.0)), hash(beside + vec2(29.0, 2.0)));
+      if (own.z < 0.27) continue;
+      vec2 swing = vec2(2.8, 1.9) * sin(u_time * (vec2(0.6, 0.5) + 0.4 * own.xz) + own.yx * 6.283);
+      vec2 off = world - (beside + 0.5 + 0.56 * (own.xy - 0.5)) * ROOM - swing;
+      float reach = 39.0 + 20.0 * hash(beside + vec2(41.0, 7.0));
+      mass += exp(clamp(reach - length(off * vec2(1.0, 1.1)), -60.0, 60.0) / 6.5);
     }
   }
-  return most;
+  return 6.5 * log(max(mass, 0.00001));
 }
 
-float canopySpots(vec2 frame) {
-  vec2 crown = frame + u_world * (1.0 - CROWN_LAG);
-  float group = leafGroup(crown);
-  if (group < 0.04) return 0.0;
-  vec2 sway = vec2(noise(crown / 90.0 + u_time * 0.16), noise(crown.yx / 90.0 - u_time * 0.13)) - 0.5;
-  float leaf = max(insideLeaf(crown + sway * 11.0, 9.0, 0.0), insideLeaf(crown - sway * 9.0, 5.5, 31.0));
-  float grown = leaf - 1.8 + 3.7 * group;
-  return smoothstep(-0.5, 0.9, grown) * (0.42 + 0.58 * smoothstep(0.2, 0.85, group)) * smoothstep(0.04, 0.2, group);
+vec2 canopyRoof(vec2 world) {
+  vec2 leaves = world + (vec2(noise(world / 60.0 + vec2(u_time * 0.21, 0.0)), noise(world.yx / 60.0 - vec2(u_time * 0.17, 0.0))) - 0.5) * vec2(3.2, 2.4);
+  float under = crownMass(world) + 13.0 * (noise(leaves / vec2(17.0, 15.0) + vec2(5.0, 0.0)) - 0.5)
+    + 11.0 * (noise(leaves / vec2(7.3, 6.6) + vec2(0.0, 7.0)) - 0.5) + 7.0 * (noise(leaves / vec2(3.4, 3.1) + vec2(2.0, 0.0)) - 0.5);
+  float open = (1.0 - smoothstep(-2.6, 2.8, under)) * (0.84 + 0.16 * smoothstep(2.0, 20.0, -under));
+  float rim = smoothstep(1.0, 5.0, under) * (1.0 - smoothstep(13.0, 32.0, under));
+  float chink = noise(leaves / vec2(5.6, 5.0) + vec2(31.0, 3.0)) * 0.62 + noise(leaves / vec2(2.7, 2.5) + vec2(9.0, 0.0)) * 0.38;
+  float speck = smoothstep(0.57, 0.7, chink) * smoothstep(0.42, 0.62, noise(leaves / vec2(23.0, 20.0) + vec2(8.0, 2.0))) * rim * 0.72;
+  return vec2(max(open, speck), smoothstep(6.0, 45.0, under));
 }
 `;
 
