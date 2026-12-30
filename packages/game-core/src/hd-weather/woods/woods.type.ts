@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind types */
+import type { AreaPixels } from '../../shadow-casting/area-tiles';
+
 interface Shelter {
   cols: number;
   rows: number;
@@ -12,6 +14,14 @@ interface Standing {
   rise: Uint8Array;
   colors: Uint8ClampedArray<ArrayBuffer>;
   shelter: Shelter;
+}
+
+interface StandingDraft {
+  pixels: AreaPixels | null;
+  open: Uint8Array | null;
+  ground: Uint8Array | null;
+  rise: Uint8Array | null;
+  colors: Uint8ClampedArray<ArrayBuffer> | null;
 }
 
 type InSteps<T> = () => T | null;
@@ -33,4 +43,4 @@ interface WoodsTextures {
   dispose: () => void;
 }
 
-export type { Growing, InSteps, Shelter, Standing, Woods, WoodsTextures };
+export type { Growing, InSteps, Shelter, Standing, StandingDraft, Woods, WoodsTextures };

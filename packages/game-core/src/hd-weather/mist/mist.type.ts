@@ -12,4 +12,4 @@ interface Foot {
   row: number;
 }
 
-export type { Foot, Trail, TrailPoint };
+export type { Foot, Trail };

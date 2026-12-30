@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { areaColors, readAreaPixels } from '../../shadow-casting/area-tiles';
-import type { AreaPixels, AreaTiles } from '../../shadow-casting/area-tiles';
+import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { floodGround } from './flood-ground';
 import { groundEntries } from './ground-entries';
@@ -9,15 +9,7 @@ import { openPixels } from './open-pixels';
 import { risesOf } from './rises-of';
 import { shareFeet } from './share-feet';
 import { shelterOf } from './shelter-of';
-import type { InSteps, Standing } from './woods.type';
-
-interface StandingDraft {
-  pixels: AreaPixels | null;
-  open: Uint8Array | null;
-  ground: Uint8Array | null;
-  rise: Uint8Array | null;
-  colors: Uint8ClampedArray<ArrayBuffer> | null;
-}
+import type { InSteps, Standing, StandingDraft } from './woods.type';
 
 const goOn = (made: StandingDraft, tiles: AreaTiles): void => {
   if (made.pixels && made.rise) made.colors = areaColors(made.pixels, made.pixels.palette);
