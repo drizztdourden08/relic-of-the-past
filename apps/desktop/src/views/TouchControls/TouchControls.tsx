@@ -16,7 +16,7 @@ const TouchControls = () => {
   const inputPaused = useInputPaused();
   const touchProfileActive = useTouchProfileActive();
   const editing = useTouchControlsStore((s) => s.editing);
-  const covered = useTouchControlsStore((s) => s.covered);
+  const covered = useTouchControlsStore((s) => s.covers > 0);
   const inCredits = useGameUIStore((s) => s.mode === 'credits');
   const isCovered = screenOpen || inputPaused || covered || inCredits;
 
