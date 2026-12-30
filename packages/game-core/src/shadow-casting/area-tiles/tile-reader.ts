@@ -3,13 +3,13 @@ import type { AreaTiles, KnownTile } from './area-tiles.type';
 import { decodeTile } from './decode-tile';
 import { tileHash } from './tile-hash';
 
-const tileReader = ({ vram, tileBase }: AreaTiles): (word: number) => KnownTile => {
+const tileReader = ({ vram, tileBase, withoutShadows }: AreaTiles): (word: number) => KnownTile => {
   const seen = new Map<number, KnownTile>();
   return (word) => {
     const known = seen.get(word);
     if (known) return known;
-    const pixels = decodeTile(vram, tileBase, word);
-    const tile = { pixels, hash: tileHash(pixels) };
+    const drawn = decodeTile(vram, tileBase, word);
+    const tile = { pixels: withoutShadows ? decodeTile(withoutShadows, 0, word) : drawn, hash: tileHash(drawn) };
     seen.set(word, tile);
     return tile;
   };
