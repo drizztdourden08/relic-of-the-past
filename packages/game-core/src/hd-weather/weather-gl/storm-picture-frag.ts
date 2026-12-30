@@ -35,7 +35,7 @@ void main() {
   vec3 color = paint * light;
   float dim = u_shine * (1.0 - smoothstep(0.3, 0.9, max(light.r, max(light.g, light.b))));
   color = mix(color, dot(color, vec3(0.3, 0.55, 0.15)) * STORM_GREY, (layer == 6u ? 0.12 : 0.34) * dim);
-  if (layer == 1u && u_shine > 0.0) {
+  if (u_shine > 0.0 && (layer == 1u || (layer == 2u && groundKind(world) == 0u))) {
     float soil = soilAt(v_at);
     color = withPuddle(damped(color, soil, u_shine), min(light, vec3(0.6)) * vec3(0.006, 0.008, 0.011), world, soil * u_shine * isFlat(world));
   }

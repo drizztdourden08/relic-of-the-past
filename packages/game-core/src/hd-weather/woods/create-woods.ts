@@ -5,15 +5,13 @@ import { standingInSteps } from './standing-in-steps';
 import type { Growing, Standing, Woods } from './woods.type';
 
 const createWoods = (): Woods => {
-  const now: { growing: Growing<Standing>; time: number } = { growing: { area: -1, next: null, found: null, sinceLook: 0 }, time: -1 };
+  const now: { growing: Growing<Standing>; time: number } = { growing: { land: '', next: null, found: null, sinceLook: 0, looks: 0 }, time: -1 };
   return {
     standing: (area, time) => {
       if (time === now.time) return now.growing.found;
       now.time = time;
-      return grow(now.growing, area, () => {
-        const tiles = readCoreLight()?.tiles() ?? null;
-        return tiles && standingInSteps(tiles, area);
-      });
+      const tiles = readCoreLight()?.tiles() ?? null;
+      return tiles ? grow(now.growing, `${area}:${tiles.cols}`, () => standingInSteps(tiles, area)) : now.growing.found;
     },
   };
 };

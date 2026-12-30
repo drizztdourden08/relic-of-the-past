@@ -107,7 +107,7 @@ void main() {
       spot.mirror = relief.b * paint.a;
     }
     color = shine(art, spot, area, frame);
-    if (u_wet > 0.0 && mask.r == 1u && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
+    if (isWet(mask.r, area) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
     if (mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
     if (paint.a > 0.0) color += glitter(texture(u_relief, frame / u_frame).a);
     vec2 past = max(low - area, area - high);

@@ -17,10 +17,11 @@ interface Standing {
 type InSteps<T> = () => T | null;
 
 interface Growing<T> {
-  area: number;
+  land: string;
   next: InSteps<T> | null;
   found: T | null;
   sinceLook: number;
+  looks: number;
 }
 
 interface Woods {

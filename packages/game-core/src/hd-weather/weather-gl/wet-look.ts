@@ -12,6 +12,8 @@ vec3 lampsBeside(vec2 area) {
 
 vec4 groundAt(vec2 area) { return texelFetch(u_surface, ivec2(clamp(area, vec2(0.0), u_size - 1.0)), 0); }
 
+bool isWet(uint layer, vec2 area) { return u_wet > 0.0 && (layer == 1u || (layer == 2u && groundAt(area).x < 0.5)); }
+
 float levelness(vec2 area) {
   vec4 here = groundAt(area);
   if (here.x > 0.5) return 0.0;

@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreWeather } from '../core-weather';
 import { nextTrail } from '../mist';
-import { flashOf, nextStormClock, NO_FLASH } from '../storm';
+import { flashOf, mountainFlash, nextStormClock } from '../storm';
 import { blowOn } from '../wind';
 import { cloudShare } from './cloud-share';
 import { layerShare } from './layer-share';
@@ -21,7 +21,7 @@ const nextWeather = (before: WeatherState, core: CoreWeather, frame: { time: num
     open: brightness,
     isDarkWorld: area !== NO_AREA && (area & DARK_WORLD_BIT) !== 0,
     wind: blowOn(before.wind, rain, { time, passed }),
-    flash: hidden.has('rain') ? flashOf(storm, isGentle) : NO_FLASH,
+    flash: hidden.has('rain') ? flashOf(storm, isGentle) : mountainFlash(storm, area, isGentle),
   };
 };
 
