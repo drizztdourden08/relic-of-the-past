@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "dim_flashes.h"
 #include "light_scene.h"
 #include "light_scene_entries.h"
 #include <stdlib.h>
@@ -74,7 +75,7 @@ int WasmLightSceneEntries(void) {
   const Ppu *ppu = g_zenv.ppu;
   s_header[kEntries_Data] = (int32)(uintptr_t)s_entries;
   s_header[kEntries_Size] = s_size;
-  s_header[kEntries_Colors] = (int32)(uintptr_t)ppu->cgram;
+  s_header[kEntries_Colors] = (int32)(uintptr_t)DimFlashes_ShownColors(ppu);
   s_header[kEntries_Brightness] = ppu->forcedBlank ? 0 : ppu->brightness;
   s_header[kEntries_IsVeilHalf] = ppu->halfColor;
   s_header[kEntries_ShiftX] = Shift(ppu->bgLayer[0].hScroll, ppu->bgLayer[1].hScroll);
