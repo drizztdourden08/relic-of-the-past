@@ -38,6 +38,12 @@ const blockersOf = (
   return obstacles(goals.map(({ row, col }): GridPos => ({ row: base.row + row, col: base.col + col }))) ?? [];
 };
 
+const lackedItems = (inTheWay: readonly WayBlocker[]): string[] =>
+  [...new Set(inTheWay.flatMap(({ needs, has }) => (needs && has !== true ? [needs] : [])))];
+
+const isReached = ({ reachable }: HandStand, approach: ExitApproach | null, origin: ExitSource['origin']): boolean =>
+  reachable && (approach !== null || origin !== HOLE_ORIGIN);
+
 const toHandExit = (source: ExitSource, pass: ExitPass): HandExit => {
   const { id, kind, origin, side, label, tile, sameRoom } = source;
   const { base, ground } = pass;
@@ -56,10 +62,10 @@ const toHandExit = (source: ExitSource, pass: ExitPass): HandExit => {
     tile,
     position: tilePixel(ground.origin, { row: base.row + tile.row, col: base.col + tile.col }),
     ...stand,
-    reachable: stand.reachable && (approach !== null || origin !== HOLE_ORIGIN),
+    reachable: isReached(stand, approach, origin),
     target: source.target,
     state,
-    requirements: [...new Set(inTheWay.flatMap(({ needs, has }) => (needs && has !== true ? [needs] : [])))],
+    requirements: lackedItems(inTheWay),
     inTheWay,
     opens: approach ? null : source.opens ?? null,
     sameRoom,

@@ -17,11 +17,12 @@ const stateOf = (core: DevCore): unknown => {
   }
 };
 
-const lookAtShelves = (core: DevCore): void => {
+const lookAtShelves = (core: DevCore): boolean => {
   try {
     shownShelves.look(core);
+    return true;
   } catch {
-    return;
+    return false;
   }
 };
 
