@@ -32,7 +32,8 @@ const createEntitySource = (): LightSource => {
     const { key, light, slot, carrier, ground } = body;
     const { frame, time, kinds } = source, before = burnings.get(key) ?? NOT_YET;
     const way = turnTo(before.way, wayOf(light, frame.memory, slot), time - (before.lastSeen ?? time));
-    const limit = guard.limit(kinds.get(ownKindId(light) ?? ''), key, time, frame.hasCalmFlashes);
+    const isSteady = light.isCarried === true || light.isSteady === true;
+    const limit = isSteady ? 1 : guard.limit(kinds.get(ownKindId(light) ?? ''), key, time, frame.hasCalmFlashes);
     burnings.set(key, { light, spot, way, carrier, ground, share: before.share, want: want * limit, lastSeen: time });
   };
 

@@ -66,7 +66,7 @@ const highestOf = (plan: Float32Array): number => {
 const packScene = (draft: SceneDraft, base: GroundBase, lamps: SceneLamp[]): LightScene => {
   const { width, height } = draft, plan = packPlan(draft, base);
   return {
-    width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), land: null, marks: packMarks(draft), tint: draft.tint, panes: null, windows: [], glass: null, added: null,
+    width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), land: null, marks: packMarks(draft), tint: draft.tint, panes: null, windows: [], glass: null, added: null, lift: 1,
     lamps: packLamps(lamps, draft, base),
   };
 };

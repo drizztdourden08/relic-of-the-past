@@ -6,6 +6,7 @@ import type { BaseStep, GroundBase } from '../height-scene';
 import { addedLamps } from './added-lamps';
 import { addedPicture } from './added-picture';
 import { amongPixels } from './among-pixels';
+import { doorPixels } from './door-pixels';
 import { floorUnder } from './floor-under';
 import { flameLamps } from './flame-lamps';
 import { floorLift } from './floor-lift';
@@ -42,7 +43,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   outsidePixels(draft.sky, outside, shown.pictures);
   for (const pixel of surround) draft.sky[pixel] = ROOF_MARK;
   draft.leaves.set(roomOpenness(levels.isWall));
-  const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => glassPixels(light, colorAt);
+  const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, colorAt)];
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
   const floor = floorUnder(tiles, shown);
   markStandingFeet(draft.feet, levels, amongPixels(floor));
@@ -63,7 +64,10 @@ const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
   const { isStanding, isRoof, tiles } = levels;
   const floors = tiles.map((level, cell) => (isStanding[cell] === 1 && typeof level === 'number' ? level - STANDING_HEIGHT : level));
   const isFloor = (cell: number): boolean => typeof floors[cell] === 'number' && isRoof[cell] !== 1;
-  const level = floors.map((floor, cell) => (isFloor(cell) ? 0 : isRoof[cell] === 1 ? floor ?? null : null));
+  const level = floors.map((floor, cell) => {
+    if (isFloor(cell)) return 0;
+    return isRoof[cell] === 1 ? floor ?? null : null;
+  });
   const flat = groundHeights(ROOM_SIZE, level);
   return () => {
     const plain = withSlopes(ROOM_SIZE, level, flat), step = faceSteps(ROOM_SIZE, withSlopes(ROOM_SIZE, floors, groundHeights(ROOM_SIZE, floors)));

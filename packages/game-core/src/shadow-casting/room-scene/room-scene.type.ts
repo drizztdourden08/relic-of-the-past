@@ -75,6 +75,13 @@ interface CornerLook {
   share: number;
 }
 
+interface KeptPixel {
+  height: number;
+  normalX: number;
+  normalY: number;
+  faces: number | null;
+}
+
 interface Ledge {
   cell: number;
   low: number;
@@ -113,5 +120,5 @@ type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' 
 type RoomStep = () => RoomStep | RoomScene;
 
 export type {
-  ColorAt, CornerLook, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, Ledge, PictureKind, RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel,
+  ColorAt, CornerLook, FloorBorder, KeptPixel, FloorColors, GlassPixel, GroundKind, IsPixel, Ledge, PictureKind, RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel,
 };

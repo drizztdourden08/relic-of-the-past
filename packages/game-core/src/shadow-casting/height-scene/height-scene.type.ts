@@ -83,6 +83,7 @@ interface SceneWindow {
   faces: readonly [across: number, down: number];
   foot: number;
   halfWidth: number;
+  doorway: number;
   hasGlass: boolean;
   gain: number;
   color: readonly [red: number, green: number, blue: number];
@@ -111,7 +112,7 @@ interface LightScene {
   windows: readonly SceneWindow[];
   glass: Uint8Array | null;
   added: Uint8Array | null;
-  lift?: number;
+  lift: number;
 }
 
 interface DeckSpan {
