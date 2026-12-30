@@ -10,7 +10,6 @@ import { createPlaceWatch } from './create-place-watch';
 import { dropWhenTaken } from './drop-when-taken';
 import { newsOf } from './news-of';
 import { FEET_DOWN, FEET_RIGHT } from './path-guide.constants';
-import { potCells } from './pot-cells';
 import type { PathGuide, PathReply } from './path-guide.type';
 import { readStand } from './read-stand';
 import type { StandReading } from './read-stand.type';
@@ -46,7 +45,7 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
     const cover = readPathCover(core);
     setCover(cover && { ...cover, origin: reading.field.origin });
     const place = watch.place();
-    const reply = await finder.ask({ ...reading.order, target, cells: potCells(target) });
+    const reply = await finder.ask({ ...reading.order, target });
     isBusy = false;
     if (store.getState().target !== target) return;
     if (place === watch.place()) showLeg(reply, reading);

@@ -1,5 +1,5 @@
 /* @layer shared-game @kind barrel */
-export { keyPotOf } from './key-pot-of';
 export { potFindsOf } from './pot-finds-of';
+export { potSpotsOf } from './pot-spots-of';
 export { potsOfSeed } from './pots-of-seed';
-export type { SeedPots } from './pots.type';
+export type { CheckSpot, SeedPots } from './pots.type';

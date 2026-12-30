@@ -25,9 +25,16 @@ interface PotFind {
   secret: number;
 }
 
+interface CheckSpot {
+  room: number;
+  x: number;
+  y: number;
+  floor: 0 | 1;
+}
+
 interface RoomFinds {
   room: number;
   finds: readonly PotFind[];
 }
 
-export type { PotCommon, PotFields, PotFind, PotRules, PotSetting, RoomFinds, SeedPots };
+export type { CheckSpot, PotCommon, PotFields, PotFind, PotRules, PotSetting, RoomFinds, SeedPots };
