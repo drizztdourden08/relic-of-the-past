@@ -12,6 +12,7 @@ uniform float u_row;
 uniform float u_core;
 uniform float u_halo;
 uniform float u_glint;
+uniform float u_onBody;
 uniform vec2 u_way;
 uniform float u_time;
 
@@ -19,7 +20,7 @@ void main() {
   uint kind = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).r;
   vec2 inside = v_at - u_patch.xy;
   if (kind == 4u || any(lessThan(inside, vec2(0.5))) || any(greaterThan(inside, u_patch.zw - 0.5))) { o_color = vec4(0.0); return; }
-  float behind = kind == 6u ? 0.35 : 1.0;
+  float behind = kind == 6u ? u_onBody : 1.0;
   vec4 core = texture(u_windows, (inside + vec2(0.0, u_row)) / u_sheet);
   vec3 halo = texture(u_windows, (inside + vec2(u_sheet.x * 0.5, u_row)) / u_sheet).rgb;
   float band = sin(dot(inside, u_way) * 0.22 + u_time * 0.35);
