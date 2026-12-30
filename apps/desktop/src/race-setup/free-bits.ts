@@ -1,17 +1,14 @@
 /* @layer renderer-lib @kind logic */
 import { isRaceLockedSetting } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
-import { liveSettingsNow } from '@rotp/game-core';
-import { activeRace } from '../race/active-race';
-import { WIDE_RATIO } from './race-proof.constants';
+import type { FreeBits } from '@rotp/run-proof';
+import type { RaceSetup } from '@rotp/run-record';
+import { FULL_RATIO } from './race-setup.constants';
 import { settingWords } from './setting-words';
 
-const freeBits = (): [slot: string, bits: number][] => {
-  const settings = liveSettingsNow();
-  const race = activeRace();
-  if (settings === null || race === undefined) return [];
+const freeBits = (settings: GameSettings, race: RaceSetup): FreeBits => {
   const free = Object.entries(settings).filter(([key, value]) => typeof value === 'boolean' && !isRaceLockedSetting(key, race)).map(([key]) => key);
-  const ratio: Partial<GameSettings> = isRaceLockedSetting('aspectRatio', race) ? {} : { aspectRatio: WIDE_RATIO };
+  const ratio: Partial<GameSettings> = isRaceLockedSetting('aspectRatio', race) ? {} : { aspectRatio: FULL_RATIO };
   const withAll = (on: boolean): GameSettings => {
     const flipped: Partial<GameSettings> = Object.fromEntries(free.map((key) => [key, on]));
     return { ...settings, ...flipped, ...(on ? ratio : {}) };

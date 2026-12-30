@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_boss.h"
 #include "gba_boss_blind_internal.h"
+#include "enemies/enemy_numbers.h"
 
 #include "src/variables.h"
 #include "src/misc.h"
@@ -101,7 +102,8 @@ void GbaBlind_CountHit(int k) {
   sprite_health[k] = kRoundHealth;
   sprite_give_damage[k] = 0;
   sprite_delay_aux4[k] = kBlindHitGuardTime;
-  if (++sprite_z_subpos[k] >= kHitsPerRound) {
+  sprite_z_subpos[k] += GameHook_BlowTaken(k, 1);
+  if (sprite_z_subpos[k] >= kHitsPerRound) {
     StartRound(k);
     return;
   }

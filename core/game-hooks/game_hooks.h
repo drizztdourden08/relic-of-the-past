@@ -617,6 +617,9 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 #include "open_start.h"
 #include "bush_secrets.h"
 #include "moved_entrances.h"
+#include "enemies/enemy_numbers.h"
+#include "enemies/enemy_drops.h"
+#include "enemies/thieves.h"
 
 // The patterns of the rooms with flying floor tiles.
 #include "flying_tiles.h"
@@ -1058,5 +1061,8 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 
 // ─── The two games in the clearing of the flute boy (grove/) ───
 #include "grove/grove.h"
+
+// ─── The bird in both worlds, as a seed wants it (flight/) ───
+#include "flight/flight.h"
 
 #endif // GAME_HOOKS_H

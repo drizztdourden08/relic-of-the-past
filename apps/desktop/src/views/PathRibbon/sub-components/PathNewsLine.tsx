@@ -3,10 +3,12 @@ import { useT } from '@drizztdourden08/brock-react';
 import { Text } from '@drizztdourden08/tessera/primitives';
 import { usePathNews } from '../behavior/usePathNews';
 import type { PathNewsProps } from '../PathRibbon.type';
+import { PathTrickLine } from './PathTrickLine';
 
 const PathNewsLine = ({ showsScreens }: PathNewsProps) => {
   const t = useT();
-  const { news, screens, place, isFresh } = usePathNews();
+  const { news, screens, place, trick, isFresh } = usePathNews();
+  if (news === 'trick') return <PathTrickLine trick={trick} />;
   if (news === 'shown') {
     return showsScreens && screens > 0 ? <Text className="path-ribbon__news">{t('path:news.screens', { count: screens })}</Text> : null;
   }

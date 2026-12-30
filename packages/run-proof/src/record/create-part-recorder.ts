@@ -6,7 +6,7 @@ import { CHECK_WORDS, REPLAY, RUN_WORDS } from '../core/replay-counters.constant
 import { createCallNotes } from './create-call-notes';
 import type { CallLogger, PartRecorder, PartRecorderInput } from './part-recorder.type';
 
-const createPartRecorder = ({ core, boot, store }: PartRecorderInput): PartRecorder => {
+const createPartRecorder = ({ core, boot, store, own }: PartRecorderInput): PartRecorder => {
   const raw: CallLogger = core.ccall.bind(core);
   const write = core.FS.writeFile.bind(core.FS);
   const ask = (what: number): number => Number(raw('WasmReplayGet', 'number', ['number'], [what]));
@@ -29,8 +29,9 @@ const createPartRecorder = ({ core, boot, store }: PartRecorderInput): PartRecor
     start: () => { state.startedAt ??= ask(REPLAY.ticks); },
     isStarted: () => state.startedAt !== null,
     settle: () => { state.setupCalls ??= notes.calls.length; },
+    isSettled: () => state.setupCalls !== null,
     read: () => ({
-      startedAt: state.startedAt, setupCalls: state.setupCalls ?? notes.calls.length, boot, blobs: [...store.blobs], calls: [...notes.calls], pauses: [...pauses], free: [],
+      startedAt: state.startedAt, setupCalls: state.setupCalls ?? notes.calls.length, boot, blobs: [...store.blobs], calls: [...notes.calls], pauses: [...pauses], own,
       runs: readWords(core, ask(REPLAY.runs), ask(REPLAY.runCount) * RUN_WORDS),
       checks: readWords(core, ask(REPLAY.checks), ask(REPLAY.checkCount) * CHECK_WORDS),
     }),

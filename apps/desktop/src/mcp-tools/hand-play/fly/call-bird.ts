@@ -13,7 +13,7 @@ import { waitForFlight } from './wait-for-flight';
 
 const callBird = async (run: FlyRun): Promise<FlyStep> => {
   const { core, pad } = run;
-  const refusal = flyRefusal(core, devTeleport.playState(core)) ?? await selectItem(core, pad, FLUTE);
+  const refusal = flyRefusal(run, devTeleport.playState(core)) ?? await selectItem(core, pad, FLUTE);
   if (refusal) return { error: refusal };
   const isIdle = (): boolean => (devMemory.read(core, 'ram', Y_ITEM_RAM) & Y_ITEM_BUSY) === 0;
   const stillPlays = await waitForFlight(run, isIdle, FLUTE_FRAMES, NO_BIRD);

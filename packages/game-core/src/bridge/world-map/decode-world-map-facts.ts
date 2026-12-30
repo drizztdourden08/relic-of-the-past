@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
+import { landingsOfMask } from './landings-of-mask';
 import {
-  BIRD_AT, BIRD_PLACES, BIRD_WORLDS_AT, DARK_BIT, LIGHT_BIT, MARK_BYTES, MARKS_AT, MIRROR_AT, SIGN_OF_CODE, SWORD_AT,
+  BIRD_AT, BIRD_PLACES, MARK_BYTES, MARKS_AT, MIRROR_AT, OFFERS_AT, SIGN_OF_CODE, SWORD_AT,
 } from './world-map-facts.constants';
 import type { OutdoorPlace, StoryMark, WorldMapFacts } from './world-map-facts.type';
 
@@ -23,10 +24,6 @@ const markAt = (bytes: Uint8Array, at: number): StoryMark => {
   };
 };
 
-const sidesOf = (bits: number): OutdoorPlace['side'][] => [
-  ...(bits & LIGHT_BIT ? ['light' as const] : []), ...(bits & DARK_BIT ? ['dark' as const] : []),
-];
-
 const decodeWorldMapFacts = (bytes: Uint8Array): WorldMapFacts => ({
   hero: placeAt(bytes, 0),
   mirror: placeAt(bytes, MIRROR_AT),
@@ -35,7 +32,7 @@ const decodeWorldMapFacts = (bytes: Uint8Array): WorldMapFacts => ({
     const at = BIRD_AT + 1 + place * 4;
     return { x: wordAt(bytes, at), y: wordAt(bytes, at + 2) };
   }),
-  birdSides: sidesOf(bytes[BIRD_WORLDS_AT] ?? 0),
+  landings: landingsOfMask(wordAt(bytes, OFFERS_AT)),
   swordGoal: placeAt(bytes, SWORD_AT),
   marks: Array.from({ length: bytes[MARKS_AT] ?? 0 }, (_, mark) => markAt(bytes, MARKS_AT + 1 + mark * MARK_BYTES)),
 });

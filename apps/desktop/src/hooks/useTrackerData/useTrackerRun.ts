@@ -5,15 +5,19 @@ import { liveChestItems } from '@rotp/game-data';
 import type { RunContext } from '@rotp/game-data';
 import { namedPlacementView } from '../../game/randomizer-client';
 import type { PlacementView } from '../../game/randomizer-client';
+import { useGameUIStore } from '../../stores/game-ui-store';
 import { useLeftOpenStore } from '../../stores/left-open-store';
 import { useStreamerMode } from '../useStreamerMode';
 import { closedKept } from './closed-kept';
 import { hideUnopened } from './hide-unopened';
+import { prizesKept } from './prizes-kept';
 import { shownCheckTexts } from './shown-check-texts';
+import { untoldPrizesOf } from './untold-prizes-of';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
+import { NO_CHECKS } from './use-tracker-data.constants';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
-  const { session, runKind, checkRecords, inventory, completed, opened } = inputs;
+  const { session, runKind, checkRecords, inventory, completed, opened, tellsPrizes } = inputs;
   const { placement } = session;
   const streaming = useStreamerMode();
   const foreignOwners = streaming ? undefined : session.foreignOwners;
@@ -27,16 +31,20 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
     () => (runKind === 'normal' ? liveChestItems(checkRecords, inventory, completed) : undefined),
     [runKind, checkRecords, inventory, completed],
   );
+  const compasses = useGameUIStore((state) => state.dungeonProgress.compasses);
+  const untold = useMemo(
+    () => (tellsPrizes ? NO_CHECKS : untoldPrizesOf({ placement, compasses, opened })), [tellsPrizes, placement, compasses, opened],
+  );
   const isRace = useProfilesStore((s) => s.active?.race !== undefined);
   const run: RunContext = useMemo(() => {
     if (!placement) return { kind: runKind, liveItems, shownTexts: shownCheckTexts };
     if (streaming && !isRace) return { ...hideUnopened(placementView, opened), leftOpen, shownTexts: shownCheckTexts };
-    return closedKept({
+    return prizesKept(closedKept({
       kind: runKind, placedItems: placementView.itemByCheck,
       foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
       leftOpen, shownTexts: shownCheckTexts,
-    }, isRace ? opened : null);
-  }, [placement, runKind, placementView, liveItems, streaming, isRace, opened, leftOpen]);
+    }, isRace ? opened : null), untold);
+  }, [placement, runKind, placementView, liveItems, streaming, isRace, opened, leftOpen, untold]);
 
   return { placementView, run };
 };

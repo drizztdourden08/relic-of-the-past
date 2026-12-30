@@ -5,6 +5,7 @@ import { markWorldZones } from '../world-zones';
 import { worldEventsOf } from '../events/world-events';
 import { regionRecords } from '../world-from-records';
 import { palaceKeepsLocation, palacePassagesOf } from '../four-sword-palace';
+import { flyingPassagesOf } from '../flying';
 import { minigameKeepsLocation, minigameSlotsOfRegion } from '../minigames/world-part';
 import { trickPassagesOf } from '../tricks/trick-passages-of';
 import { startSpotsOfRegion } from '../start-of-game';
@@ -40,6 +41,7 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
       ...(PASSAGES_BY_SOURCE.get(record.id) ?? []),
       ...palacePassagesOf(options, record.id),
       ...trickPassagesOf(options.tricks, record.id),
+      ...flyingPassagesOf(options, record.id),
     ].map((row) => ({ name: row.exit, source: record.id, target: moved.get(row.exit) ?? row.to }));
     regions.set(record.id, {
       id: record.id,
