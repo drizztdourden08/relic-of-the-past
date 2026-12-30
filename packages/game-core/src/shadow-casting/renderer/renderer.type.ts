@@ -2,6 +2,7 @@
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { GlPass, Layer } from '../gl-passes';
 import type { LightScene } from '../height-scene';
+import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow } from './frame-light.type';
 
 interface StandingCast {
   number: number;
@@ -27,41 +28,9 @@ interface LitPlace {
   casts: readonly StandingCast[];
 }
 
-interface RoomCone {
-  x: number;
-  y: number;
-  way: readonly [x: number, y: number];
-}
-
 interface RoomLook {
-  burns: boolean;
-  cone: RoomCone | null;
-}
-
-interface FrameLight {
-  id: string;
-  x: number;
-  y: number;
-  height: number;
-  reach: number;
-  color: readonly [red: number, green: number, blue: number];
-  way: readonly [x: number, y: number];
-  lean: number;
-  castsShadows: boolean;
-  carrier: number;
-}
-
-type GlowEffect = 'soft' | 'gem' | 'fire' | 'frost' | 'spark';
-
-interface SpriteGlow {
-  id: string;
-  carrier: number;
-  x: number;
-  y: number;
-  radius: number;
-  color: string;
-  strength: number;
-  effect: GlowEffect;
+  ambient: number;
+  plain: PlainPicture | null;
 }
 
 interface LightFrame {
@@ -79,18 +48,6 @@ interface LightFrame {
   clock: FrameClock;
   time: number;
   strength: number;
-}
-
-interface FrameWeather {
-  area: number;
-  isRaining: boolean;
-  isMisty: boolean;
-  isUndimmed: boolean;
-}
-
-interface FrameClock {
-  hour: number;
-  night: number;
 }
 
 type ShadowQuality = 'high' | 'low';
@@ -165,19 +122,6 @@ interface CastLight {
   share: number;
 }
 
-interface PlacedLight {
-  x: number;
-  y: number;
-  height: number;
-  reach: number;
-  color: readonly [red: number, green: number, blue: number];
-  way: readonly [x: number, y: number];
-  lean: number;
-  castsShadows: boolean;
-  carrier: number;
-  isFixed: boolean;
-}
-
 interface CastPair {
   cast: StandingCast;
   channel: number;
@@ -193,11 +137,6 @@ interface CastDraw {
   isLamp: boolean;
 }
 
-interface ReachedLight {
-  light: PlacedLight;
-  weight: number;
-}
-
 interface LiveLights {
   lights: readonly PlacedLight[];
   channels: readonly number[];
@@ -208,13 +147,6 @@ interface SunLight {
   flat: readonly [number, number, number];
   vector: readonly [number, number, number];
   softness: number;
-}
-
-interface FrameFlash {
-  color: string;
-  strength: number;
-  direction: number;
-  elevation: number;
 }
 
 interface PictureLight {
@@ -233,7 +165,6 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameClock, FrameFlash, FrameLayers, FrameLight, FrameMask, FrameWeather, GlowEffect, LightFrame, LitPlace, LiveLights,
-  Passes, PictureLight, PlacedLight, ReachedLight, RoomCone, RoomLook, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, SpriteGlow, StandingCast,
-  SunLight,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomLook,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
 };

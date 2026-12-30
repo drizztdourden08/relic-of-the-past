@@ -9096,7 +9096,7 @@
       "id": "torch",
       "name": "Torch",
       "color": "#ffa452",
-      "strength": 1,
+      "strength": 0.7,
       "reach": 150,
       "height": 20,
       "flicker": {
@@ -9110,7 +9110,7 @@
       "id": "brazier",
       "name": "Brazier",
       "color": "#ffa452",
-      "strength": 1,
+      "strength": 0.7,
       "reach": 160,
       "height": 24,
       "flicker": {
@@ -9124,8 +9124,8 @@
       "id": "wall-lamp",
       "name": "Wall lamp",
       "color": "#ffa452",
-      "strength": 0.8,
-      "reach": 120,
+      "strength": 0.55,
+      "reach": 115,
       "height": 34,
       "flicker": {
         "amount": 0.05,
@@ -9137,15 +9137,15 @@
     {
       "id": "lamp",
       "name": "Lamp of Link",
-      "color": "#ffb45e",
-      "strength": 1.1,
-      "reach": 150,
+      "color": "#ffbd6e",
+      "strength": 0.9,
+      "reach": 92,
       "height": 16,
       "flicker": {
         "amount": 0.08,
         "speed": 1.1
       },
-      "lean": 0.75,
+      "lean": 0.9,
       "castsShadows": true
     },
     {

@@ -5,6 +5,7 @@ precision highp usampler2D;
 in vec2 v_at;
 out vec4 o_color;
 uniform sampler2D u_picture;
+uniform sampler2D u_plain;
 uniform usampler2D u_mask;
 uniform sampler2D u_marks;
 uniform sampler2D u_lamps;
@@ -18,45 +19,48 @@ uniform vec2 u_size;
 uniform float u_zoom;
 uniform float u_time;
 uniform float u_strength;
-uniform float u_burns;
-uniform vec4 u_cone;
-const vec3 AWAY = vec3(0.94, 0.95, 0.99);
-const vec3 CONE_TINT = vec3(1.0, 0.87, 0.66);
-const float GAIN = 0.85;
+uniform float u_isDark;
+uniform float u_ambient;
+const vec3 AWAY = vec3(0.8, 0.81, 0.87);
+const float GAIN = 1.0;
+const float KNEE = 1.35;
+const float BEND = 1.1;
 const float SPILL = 0.14;
 
-vec3 artAt(vec2 frame) {
-  vec2 texels = vec2(textureSize(u_picture, 0));
+vec3 artAt(sampler2D source, vec2 frame) {
+  vec2 texels = vec2(textureSize(source, 0));
   vec2 at = frame * texels / u_frame - 0.5;
   float share = max(1.0, u_zoom * u_frame.x / texels.x);
   vec2 between = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
-  return texture(u_picture, (floor(at) + 0.5 + between) / texels).rgb;
+  return texture(source, (floor(at) + 0.5 + between) / texels).rgb;
 }
 
 float topOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
 
 vec3 lampsAt(vec2 area, vec3 more) {
   float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
-  vec3 sum = max(vec3(0.0), texture(u_lamps, area / u_size).rgb + more * 0.5);
-  return (1.0 - exp(sum * -2.7)) * flicker;
+  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more);
+}
+
+vec3 softly(vec3 light) {
+  return min(light, KNEE) + (1.0 - exp((KNEE - max(light, KNEE)) / BEND)) * BEND * 0.7;
 }
 
 vec3 burning(vec3 art, vec3 lamps) {
   float grey = dot(art, vec3(0.3, 0.55, 0.15));
-  vec3 lit = art * (AWAY + lamps * GAIN) + grey * lamps * SPILL;
+  vec3 light = softly(AWAY + lamps * GAIN);
+  vec3 lit = art * light + grey * max(light - AWAY, 0.0) * SPILL;
   vec3 more = max(lit - art, 0.0) * (1.0 - 0.72 * topOf(art));
   return min(art + more + min(lit - art, 0.0), 1.0);
 }
 
-float inCone(vec2 frame) {
-  vec2 way = frame - u_cone.xy;
-  float away = length(way);
-  float ahead = dot(way / max(away, 0.01), u_cone.zw);
-  return max(1.0 - smoothstep(8.0, 24.0, away), smoothstep(0.35, 0.75, ahead) * (1.0 - smoothstep(70.0, 135.0, away)));
+vec3 inTheDark(vec3 plain, vec3 lamps) {
+  vec3 light = vec3(u_ambient) + (1.0 - exp(lamps * -4.2));
+  return min(plain * light * (1.0 + 0.1 * lamps), 1.0);
 }
 
 void main() {
-  vec3 art = artAt(v_at);
+  vec3 art = artAt(u_picture, v_at);
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec2 area = v_at + u_view;
   bool isOff = mask.r == 4u || mask.r == 5u || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));
@@ -66,14 +70,14 @@ void main() {
   }
   bool isSprite = mask.r == 6u && mask.g > 0u;
   vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
-  vec3 color = art;
-  if (u_burns > 0.5) {
-    vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;
-    float open = isSprite ? 0.92 : 1.0 - texelFetch(u_marks, ivec2(area), 0).a;
-    color = burning(art, lampsAt(clamp(place, vec2(0.5), u_size - 0.5), more) * open);
-  } else if (dot(u_cone.zw, u_cone.zw) > 0.5) {
-    float share = inCone(v_at);
-    color = art * mix(vec3(1.0), CONE_TINT, share * 0.7);
+  vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;
+  float open = isSprite ? 0.92 : 1.0 - texelFetch(u_marks, ivec2(area), 0).a;
+  place = clamp(place, vec2(0.5), u_size - 0.5);
+  vec3 color;
+  if (u_isDark > 0.5) {
+    color = inTheDark(artAt(u_plain, v_at), lampsAt(place, more) * open);
+  } else {
+    color = burning(art, lampsAt(place, more) * open);
   }
   o_color = vec4(mix(art, color, u_strength), 1.0);
 }

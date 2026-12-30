@@ -14,7 +14,8 @@ const frameLight = ({ light, fade }: KeptLight, kind: LightKind, time: number): 
   way: light.way ?? [0, 0], lean: light.way ? kind.lean : 0, castsShadows: kind.castsShadows, carrier: light.carrier,
 });
 
-const createLightMixer = (sources = LIGHT_SOURCES): LightMixer => {
+const createLightMixer = (makers = LIGHT_SOURCES): LightMixer => {
+  const sources = makers.map((make) => make());
   const kept = new Map<string, KeptLight>();
   let lastTime = 0;
 
