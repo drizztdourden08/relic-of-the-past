@@ -806,6 +806,7 @@ void NameFile_DoTheNaming() {  // 8cda4d
     0x59, 0x59, 0x5a, 0x44, 0x59, 0x6f, 0x6f, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x5a,
   };
 #define kNamePlayer_Tab3 LANG_PICK(int8, kLangTbl_NameGrid, kNamePlayer_Tab3)
+  GameHook_NameFileNoteGrid(kNamePlayer_Tab3);
   for (;;) {
     int j = selectfile_var9;
     if (j == 0) {

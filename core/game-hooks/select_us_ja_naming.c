@@ -38,7 +38,7 @@ static uint8 BarY(void) {
 static uint8 g_turn_hold;
 
 // The page rows are redrawn with the next upload; one is asked for when nothing else is on its way.
-static void TurnPage(void) {
+void SelectUsJaName_ShowPage(void) {
   selectfile_var7 = BarY();
   g_turn_hold = kTurnHoldFrames;
   SelectUsJaName_TurnPage();
@@ -67,7 +67,7 @@ static void InputY(void) {
   int page = selectfile_var5 / kRowsShown;
   selectfile_var5 = (uint8)v;
   if (v / kRowsShown != page)
-    TurnPage();
+    SelectUsJaName_ShowPage();
   selectfile_var11++;
   selectfile_arr2[1] = a;
 }
