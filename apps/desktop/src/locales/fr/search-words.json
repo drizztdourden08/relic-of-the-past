@@ -191,6 +191,7 @@
   "setting.dimFlashes": "éclairs, épilepsie, photosensible, accessibilité, réduire, Dim Flashes, flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "bord, lueur, miroir, flou, carte extérieure, grand écran, écran large, panoramique, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
   "setting.postProcessingShadows": "lumière, ombre, soleil, lampe, fenêtre, nuit, pluie, aube, soir, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
+  "setting.hdWeather": "pluie, orage, éclair, tonnerre, brume, nuages, forêt, ciel, météo, vent, HD weather, rain storm lightning thunder mist fog cloud clouds forest woods sky weather wind 2d hd",
   "setting.lightTime": "heure, jour, nuit, horloge, soleil, lune, lumière, histoire, fixe, Time of day, time day night clock sun moon light story fixed",
   "setting.lightDayMinutes": "jour, nuit, durée, minutes, soleil, lune, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "heure, midi, nuit, aube, fixe, Hour, time hour clock fixed noon night dawn light",
