@@ -13,6 +13,7 @@
 #include "src/assets.h"
 #include "src/load_gfx.h"
 #include "traps/trap_reveal.h"
+#include "zspr.h"
 
 enum { kSide = DECODE_SLOT_SIDE,
        kTile3bpp = 24,
@@ -24,7 +25,6 @@ enum { kSide = DECODE_SLOT_SIDE,
        kMostLayers = 3,
        kColours = 16,
        kRow4 = 3 * 15,
-       kRabbitRow = 3 * 15,
        kRabbitTile = 810,
        kDark = 5 };
 
@@ -137,8 +137,9 @@ static uint8 NearestInRow4(uint16 colour) {
 }
 
 static void DrawRabbit(void) {
+  const uint16 *colours = PlayerSprite_BunnyColors();
   uint8 ramp[kColours] = {0};
-  for (int i = 1; i < kColours; i++) ramp[i] = NearestInRow4(kPalette_ArmorAndGloves[kRabbitRow + i - 1]);
+  for (int i = 1; i < kColours; i++) ramp[i] = NearestInRow4(colours[i - 1]);
   for (int y = 0; y < kSide; y++) {
     for (int x = 0; x < kSide; x++) {
       const uint8 *at = kLinkGraphics + (kRabbitTile + (y >> 3) * kSheetCols + (x >> 3)) * kTile4bpp;

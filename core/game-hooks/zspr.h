@@ -27,4 +27,7 @@ bool Zspr_Parse(const uint8 *data, size_t len, ZsprSheet *out);
 // The game's own player tiles, also while a custom sheet stands in their place (player_sprite.c).
 const uint8 *PlayerSprite_StockTiles(void);
 
+// The fifteen colors the player's sheet draws the rabbit with: the custom sheet's own, or the game's.
+const uint16 *PlayerSprite_BunnyColors(void);
+
 #endif  // GAME_HOOKS_ZSPR_H
