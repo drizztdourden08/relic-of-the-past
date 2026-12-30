@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind data */
+import { MIST_LIMIT } from './mist-limit';
+
 const MIST_MAIN = `
 uniform float u_share;
 uniform float u_mist;
@@ -10,10 +12,10 @@ uniform vec4 u_land;
 uniform vec4 u_feet[49];
 uniform vec4 u_trail[6];
 const float THICKEST = 0.62;
-
+${MIST_LIMIT}
 float aboveFoot(vec2 frame, vec2 area, uvec2 mask) {
   if (mask.r == 6u && mask.g > 0u) return max(0.0, u_feet[int(min(mask.g, 48u))].x - frame.y) * 1.3;
-  return texelFetch(u_standing, ivec2(clamp(area, vec2(0.0), u_land.zw - 1.0)), 0).r * 255.0;
+  return texelFetch(u_standing, ivec2(area), 0).r * 255.0;
 }
 
 float parting(vec2 foot) {
@@ -25,23 +27,31 @@ float parting(vec2 foot) {
   return open;
 }
 
-void main() {
-  o_color = vec4(0.0);
-  uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
-  vec2 world = v_at + u_world, area = world - u_land.xy;
-  if (isBare(mask.r) || any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_land.zw))) return;
-  float up = aboveFoot(v_at, area, mask);
-  float low = 1.0 - smoothstep(3.0, 15.0, up);
-  if (low <= 0.0) return;
+float lowVeil(vec2 world, vec2 area, float up) {
   vec2 foot = vec2(world.x, world.y + up), at = foot - u_drift * 0.55;
   float field = noise(at / vec2(86.0, 30.0)) * 0.5 + noise(at / vec2(37.0, 14.0) + vec2(4.0, u_time * 0.05)) * 0.32
     + noise(at / vec2(15.0, 6.5) + vec2(9.0, -u_time * 0.08)) * 0.18;
-  float shelter = texture(u_shelter, clamp(area / u_land.zw, 0.0, 1.0)).r;
+  float shelter = texture(u_shelter, area / u_land.zw).r;
   float bank = 0.36 + 0.5 * noise(foot / vec2(240.0, 150.0) + 17.0) + 0.6 * smoothstep(0.12, 0.6, shelter);
-  float veil = min(THICKEST, (0.14 + 0.62 * smoothstep(0.34, 0.72, field)) * bank) * low * parting(foot) * u_thick * u_mist * u_open * u_share;
-  vec3 color = sqrt(min(vec3(1.0), u_mistColor * (0.3 + litAt(v_at) * 0.8))) * (0.88 + 0.12 * noise(foot / vec2(19.0, 8.0)));
-  float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0;
-  o_color = vec4(color * veil + grain * step(0.01, veil), veil);
+  return min(THICKEST, (0.14 + 0.62 * smoothstep(0.34, 0.72, field)) * bank) * (1.0 - smoothstep(3.0, 15.0, up)) * parting(foot) * u_thick;
+}
+
+void main() {
+  o_color = vec4(0.0);
+  uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
+  vec2 world = v_at + u_world, area = world - u_land.xy, inside = insideLand(area);
+  bool isOutside = distance(area, inside) > 0.01, isBeyond = isOutside && isBlackSide(v_at.x);
+  if (mask.r == 4u || (isOutside && !isBeyond)) return;
+  float past = distance(area, inside) * 0.5, wall = limitVeil(area, past, isBeyond);
+  float veil = lowVeil(world, inside, aboveFoot(v_at, inside, mask));
+  veil = 1.0 - (1.0 - veil) * (1.0 - wall * (mask.r == 6u ? 0.4 : 1.0));
+  vec3 lit = litAt(clamp(v_at + inside - area, vec2(1.0), u_frame - 1.0));
+  vec3 color = sqrt(min(vec3(1.0), u_mistColor * (0.3 + lit * 0.8))) * (0.88 + 0.12 * noise(world / vec2(19.0, 8.0)));
+  color = mix(color, DEEP_MIST, deepness(past, wall));
+  float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0, whole = u_mist * u_open * u_share;
+  if (!isBeyond) { o_color = vec4(color * veil + grain * step(0.01, veil), veil) * whole; return; }
+  vec3 land = texelFetch(u_landColors, ivec2(inside), 0).rgb;
+  o_color = vec4(mix(sqrt(land * land * lit * (1.0 - 0.45 * smoothstep(0.0, 95.0, past))), color, veil) + grain, 1.0) * whole;
 }
 `;
 

@@ -18,7 +18,7 @@ float puddleAt(vec2 world) {
   for (int down = -1; down <= 1; down += 1) {
     for (int over = -1; over <= 1; over += 1) {
       vec2 beside = cell + vec2(float(over), float(down));
-      if (wetHash(beside + vec2(7.0, 2.0)) > 0.36) continue;
+      if (wetHash(beside + vec2(7.0, 2.0)) > 0.17) continue;
       vec2 middle = (beside + 0.2 + 0.6 * vec2(wetHash(beside + vec2(0.0, 5.0)), wetHash(beside + vec2(3.0, 0.0)))) * ROOM;
       float size = wetHash(beside + vec2(11.0, 1.0)), wide = 2.6 + 13.0 * size * size * size, flatness = 0.4 + 0.18 * wetHash(beside + vec2(1.0, 9.0));
       nearest = min(nearest, (length((world - middle) / vec2(wide, wide * flatness)) - 1.0) * wide * 0.65);
@@ -26,7 +26,6 @@ float puddleAt(vec2 world) {
   }
   return nearest + 4.2 * (wetNoise(world / vec2(7.0, 4.8) + 3.0) - 0.5) + 1.6 * (wetNoise(world / vec2(2.8, 2.1) + 9.0) - 0.5);
 }
-float poolAt(vec2 world) { return 1.0 - smoothstep(-1.6, 1.0, puddleAt(world)); }
 float bareAt(vec3 color) {
   float top = max(color.r, max(color.g, color.b));
   return 1.0 - smoothstep(-0.04, 0.1, (color.g - max(color.r, color.b)) / max(top, 0.04));
@@ -47,7 +46,7 @@ vec3 withPuddle(vec3 damp, vec3 mirrored, vec2 world, float share) {
   if (share <= 0.0) return damp;
   float edge = puddleAt(world), pool = (1.0 - smoothstep(-1.6, 1.0, edge)) * share;
   float rim = (1.0 - smoothstep(0.0, 5.0, edge)) * share * (1.0 - pool);
-  return mix(damp * (1.0 - 0.3 * rim), damp * 0.56 + mirrored, pool);
+  return mix(damp * (1.0 - 0.3 * rim), damp * 0.5 + mirrored, pool);
 }
 `;
 

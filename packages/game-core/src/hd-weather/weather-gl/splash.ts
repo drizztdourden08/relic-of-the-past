@@ -28,8 +28,7 @@ float splash(vec2 world) {
   vec2 hop = hopOf(off, age, (landHash(cell + turn * 3.1) - 0.5) * 1.7, fine);
   float drops = max(hop.x, hop.y) * 0.8;
   if (kind == WATER) return u_waves > 0.5 ? drops : max(drops, ringsOf(off, age, fine));
-  bool isPuddle = poolAt(home) > 0.6 && poolAt(world) > 0.3 && bareAt(texture(u_picture, frame / u_frame).rgb) > 0.6;
-  return isPuddle ? max(drops, ringsOf(off, age, fine)) : drops;
+  return drops;
 }
 `;
 

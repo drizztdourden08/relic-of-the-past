@@ -5,7 +5,7 @@ import { WEATHER_HEAD } from './weather-head';
 const CLOUD_SKY_FRAG = `${WEATHER_HEAD}${CLOUD_SHADE}
 void main() {
   float shade = cloudShade(v_at + u_world);
-  o_color = vec4(vec3(1.0 - 0.61 * shade), 1.0 - 0.11 * shade);
+  o_color = vec4(vec3(1.0 - 0.24 * shade), 1.0 - 0.08 * shade);
 }
 `;
 

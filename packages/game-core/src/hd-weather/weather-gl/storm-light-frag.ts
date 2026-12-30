@@ -20,8 +20,8 @@ void main() {
   vec3 light = mix(vec3(1.0), u_night * (0.78 + 0.44 * bank), u_dark);
   light *= mix(1.0, 1.0 - 0.3 * u_thick, u_mist);
   if (u_canopy > 0.0) {
-    vec2 wood = canopySpots(v_at);
-    light *= mix(vec3(1.0), mix(u_crownShade * (1.0 - 0.32 * wood.y), vec3(1.08, 1.04, 0.92), wood.x), u_canopy);
+    vec2 roof = canopyRoof(world);
+    light *= mix(vec3(1.0), mix(u_crownShade, vec3(1.08, 1.03, 0.9), roof.x) * (1.0 - 0.2 * roof.y), u_canopy);
   }
   vec2 off = v_at / u_frame - 0.5;
   light *= 1.0 - 0.34 * u_dark * smoothstep(0.1, 0.62, dot(off, off) * 1.6);
