@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // Takes the painted shadows out of the tile memory for the draw of one frame (light_unpaint.h).
 #include "game_hooks_internal.h"
+#include "light_scene.h"
 #include "light_unpaint.h"
 
 enum {
@@ -23,6 +24,7 @@ static uint16 s_seen[kTiles][kTileWords];
 static uint8 s_row[kTiles];
 static Undo s_undo[kUndo_Max];
 static int s_undo_count;
+static uint16 s_without[kGroundTiles * kTileWords];
 
 static uint32 HashOf(const uint16 *words) {
   uint32 hash = 0x811c9dc5;
@@ -90,4 +92,17 @@ void LightUnpaint_End(Ppu *ppu) {
     const Undo *undo = &s_undo[--s_undo_count];
     memcpy(&ppu->vram[undo->address], undo->words, sizeof(undo->words));
   }
+}
+
+// The outdoor ground tiles as the light draws them, so that the host does not take a painted shadow for a part
+// of the tree above it. The host still knows a tile by its original picture. 0 while nothing is recorded.
+EMSCRIPTEN_KEEPALIVE
+int WasmLightTilesWithoutShadows(void) {
+  if (!(g_light_scene_flags & kLightScene_Record) || player_is_indoors) return 0;
+  Ppu *ppu = g_zenv.ppu;
+  LightUnpaint_Begin(ppu);
+  for (int i = 0; i < kGroundTiles * kTileWords; i++)
+    s_without[i] = ppu->vram[(ppu->bgLayer[1].tileAdr + i) & kVramMask];
+  LightUnpaint_End(ppu);
+  return (int)(uintptr_t)s_without;
 }
