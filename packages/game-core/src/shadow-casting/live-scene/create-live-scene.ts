@@ -3,6 +3,7 @@ import { lightSwitches } from '../../light-switches';
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
 import type { CoreRoom } from '../core-frame';
+import { createBladeKeeper } from '../../sword-glow';
 import { createClock, nightShare, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
@@ -22,7 +23,7 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer);
   const mixer = createLightMixer(), clock = createClock();
-  const inside = createLiveRoom(renderer, mixer);
+  const inside = createLiveRoom(renderer, mixer), blades = createBladeKeeper();
 
   const follow = ({ project, core, time }: LiveFrame): void => {
     const isWanted = weatherNow.at(time).grove === 0 && isLit(project, core);
@@ -37,6 +38,12 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const leaveOutside = (): void => {
     state.strength = 0;
     places.clear();
+  };
+
+  const bladeNow = ({ sword, core, view, time }: LiveFrame): LiveFrame['blade'] => {
+    if (sword && lightSwitches.swordGlow) return blades.follow({ core, colors: sword.colors, world: [view.left, view.top], time, night: nightShare(state.shownHour ?? state.hour), wish: sword.wish });
+    blades.clear();
+    return null;
   };
 
   const drawInside = (frame: LiveFrame, room: CoreRoom): LitWhere => {
@@ -55,8 +62,8 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       leaveOutside();
       renderer.clear();
     },
-    draw: (frame) => {
-      const { room, mainModule } = frame.core;
+    draw: (asked) => {
+      const { room, mainModule } = asked.core, frame = { ...asked, blade: bladeNow(asked) };
       state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
       const { cycles } = frame.project;
       state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;

@@ -4,6 +4,7 @@ import { bakeLamps } from './bake-lamps';
 import { bakeSky } from './bake-sky';
 import { doorInputs } from './door-inputs';
 import { drawAir } from './draw-air';
+import { drawBlade } from './draw-blade';
 import { drawCasts } from './draw-casts';
 import { drawDust } from './draw-dust';
 import { drawFlash } from './draw-flash';
@@ -35,6 +36,7 @@ const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   drawPicture(renderer, frame, shown, { sun, mood, hasGround, hasSky, flash });
   drawWindows(renderer, frame, shown, sun);
   drawGlow(renderer, inputs, frame.glows);
+  drawBlade(renderer, frame);
   for (const part of shown) drawDust(renderer, frame, { part, mood });
   drawAir(renderer, inputs);
 };

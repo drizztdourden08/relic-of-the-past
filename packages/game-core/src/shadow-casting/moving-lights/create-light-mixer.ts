@@ -38,7 +38,7 @@ const createLightMixer = (makers = LIGHT_SOURCES): LightMixer => {
       lastTime = time;
       for (const light of lights) if (wanted.has(light.id) || kept.has(light.id)) kept.set(light.id, { light, fade: kept.get(light.id)?.fade ?? 0 });
       for (const [id, entry] of kept) {
-        entry.fade = Math.min(1, Math.max(0, entry.fade + (wanted.has(id) ? step : -step)));
+        entry.fade = Math.min(1, Math.max(0, entry.fade + (wanted.has(id) ? step * (entry.light.quickness ?? 1) : -step)));
         if (entry.fade === 0 && !wanted.has(id)) kept.delete(id);
       }
       return {

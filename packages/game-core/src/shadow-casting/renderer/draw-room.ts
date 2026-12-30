@@ -6,6 +6,7 @@ import { bakeSky } from './bake-sky';
 import { castLights } from './cast-lights';
 import { castList } from './cast-list';
 import { doorInputs } from './door-inputs';
+import { drawBlade } from './draw-blade';
 import { drawCasts } from './draw-casts';
 import { drawGlow } from './draw-glow';
 import { drawLive } from './draw-live';
@@ -49,6 +50,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
     lists: { u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
   });
   drawGlow(renderer, doorInputs(renderer, frame, [part]), frame.glows);
+  drawBlade(renderer, frame);
 };
 
 export { drawRoom };
