@@ -14,7 +14,7 @@ const layerTextures = ({ picture, mask, layers: { casts, tints, live, paint, rel
   const { light, flash, lamps, shade } = layers;
   if (!light || !lamps || !shade || !casts || !live) return {};
   return {
-    u_picture: picture, u_mask: mask, u_surface: textures.surface, u_marks: textures.marks,
+    u_picture: picture, u_mask: mask, u_surface: textures.surface, u_marks: textures.marksAndLand,
     u_light: light.texture, u_lamps: lamps.texture, u_shade: shade.texture, u_casts: casts.texture, u_live: live.texture,
     u_paint: textureOf(paint, picture), u_relief: textureOf(relief, picture), u_sky: textureOf(sky, picture),
     u_flashLight: textureOf(flash, picture), u_tint: textureOf(tints, picture),

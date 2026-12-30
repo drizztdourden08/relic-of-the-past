@@ -71,6 +71,7 @@
   "part.front": "Hauteur de la face avant",
   "part.flatTop": "Partie plate du toit",
   "part.lift": "Hauteur au-dessus du sol",
+  "part.gap": "Vide en dessous",
   "part.outline": "Bord",
   "part.material": "Matière",
   "shape.block": "Bloc",

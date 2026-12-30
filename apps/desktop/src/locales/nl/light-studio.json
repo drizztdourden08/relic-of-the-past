@@ -71,6 +71,7 @@
   "part.front": "Hoogte van de voorkant",
   "part.flatTop": "Vlak deel van het dak",
   "part.lift": "Hoogte boven de grond",
+  "part.gap": "Lucht eronder",
   "part.outline": "Rand",
   "part.material": "Materiaal",
   "shape.block": "Blok",
