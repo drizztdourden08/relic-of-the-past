@@ -1,6 +1,7 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { ORIGINAL_PRESET, WAY, WAY_LABEL } from '../setting-blocks/setting-words.constants';
+import { FIND_WAY_FIELD, findSharesField } from '../finds';
+import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
 import { POT_CONTENTS, START_SHARES } from './pot-choices.constants';
 import { POT_PLACES } from './pot-places.constants';
 import { potPreview } from './pot-preview';
@@ -15,15 +16,8 @@ const POT_BLOCK: SettingBlock<PotFields, PotCommon> = {
   sharedStart: true,
   places: POT_PLACES,
   fields: {
-    way: {
-      kind: 'pick', label: WAY_LABEL,
-      of: [WAY.original, { value: 'moved', label: msg('randomizer-world:block.bushes.way.moved') }, WAY.custom],
-      start: 'original',
-    },
-    contents: {
-      kind: 'shares', label: msg('randomizer-world:block.bushes.contents'), of: POT_CONTENTS, start: START_SHARES,
-      shown: ({ way }) => way === 'custom',
-    },
+    way: FIND_WAY_FIELD,
+    contents: findSharesField(POT_CONTENTS, START_SHARES),
     keys: {
       kind: 'switch', label: msg('randomizer-world:block.pots.keys'), help: msg('randomizer-world:block.pots.keys.help'), start: false,
       shown: ({ way }) => way !== 'original',

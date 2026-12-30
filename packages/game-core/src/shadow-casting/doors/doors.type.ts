@@ -54,4 +54,4 @@ interface Doors {
   air: readonly AirPass[];
 }
 
-export type { AirPass, DoorInputs, Doors, GlowPass, GroundPass, LitDoorInputs, MakePass, SkyPass };
+export type { AirPass, DoorInputs, Doors, GlowPass, GroundPass, MakePass, SkyPass };

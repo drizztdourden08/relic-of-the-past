@@ -50,17 +50,7 @@ interface PlainPicture {
   height: number;
 }
 
-interface PlacedLight {
-  id: string;
-  x: number;
-  y: number;
-  height: number;
-  reach: number;
-  color: readonly [red: number, green: number, blue: number];
-  way: readonly [x: number, y: number];
-  lean: number;
-  castsShadows: boolean;
-  carrier: number;
+interface PlacedLight extends FrameLight {
   isFixed: boolean;
 }
 

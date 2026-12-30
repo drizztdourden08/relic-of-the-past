@@ -60,7 +60,7 @@ vec3 burning(vec3 art, vec3 lamps, float sheltered) {
   vec3 away = mix(vec3(1.0), AWAY, u_flames) * sheltered;
   vec3 light = softly(away + lamps * GAIN);
   light = mix(light, min(light, vec3(1.0)), 1.0 - smoothstep(0.17, 0.25, topOf(art)));
-  vec3 paint = mix(art, receive(art, light, lamps, 0.0), 0.6);
+  vec3 paint = mix(art, receive(art, lamps, 0.0), 0.3);
   vec3 lit = paint * light + greyOf(art) * max(light - away, 0.0) * SPILL;
   vec3 more = max(lit - art, 0.0) * (1.0 - 0.72 * topOf(art));
   return min(art + more + min(lit - art, 0.0), 1.0);
@@ -70,7 +70,7 @@ vec3 inTheDark(vec3 plain, vec3 lamps) {
   float most = topOf(lamps);
   vec3 tint = mix(lamps / max(most, 0.001), vec3(1.0), 0.3);
   vec3 light = vec3(u_ambient) + (1.0 - exp(most * -4.2)) * tint * 1.08;
-  return min(receive(plain, light, lamps, 0.0) * light, 1.0);
+  return min(receive(plain, lamps, 0.0) * light, 1.0);
 }
 
 void main() {

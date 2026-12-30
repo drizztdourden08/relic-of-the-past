@@ -24,7 +24,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'area_graphics', 'original_quirks', 'message_items',
+  'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step',
   'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
@@ -38,7 +38,7 @@ const hookSrcs = [
   'upgrade_grants', 'progressive_grants', 'scripted_grants', 'pond_plan', 'pond_toss_draw', 'pond_gem_tiles', 'pond_probes', 'wish_pond_plan', 'wish_pond_visit', 'pond_demands', 'pond_toss_queue', 'pond_demand_items', 'pond_demand_toss', 'pond_demand_visit',
   'capacity_profile', 'wallet_grants',
   'capacity_progressive', 'capacity_fixed_lines', 'capacity_probes', 'upgrade_icon', 'upgrade_bonus', 'gear_icon',
-  'prize_grants', 'prize_probes', 'boss_receipt_gate', 'boss_exit_gate', 'prize_presentation', 'crystal_scene', 'map_prize_marks', 'fairy_proximity',
+  'prize_grants', 'prize_probes', 'boss_receipt_gate', 'boss_exit_gate', 'prize_presentation', 'crystal_scene', 'map_prize_marks', 'map_moved_marks', 'fairy_proximity',
   'dungeon_item_grants', 'key_bundles', 'universal_keys', 'seed_goal', 'seed_goal_picture', 'start_items', 'start_gear', 'start_gear_tiers', 'dungeon_item_probes', 'two_lock_doors', 'sprite_replace_probe',
   'player_sprite', 'player_sprite_map', 'transition_events', 'state_queries_combat', 'state_queries_oam',
   'state_queries_pose', 'zspr', 'other_players', 'other_players_pose', 'other_players_block', 'other_players_sheets', 'other_players_palette', 'other_players_line', 'shared_progress', 'shared_progress_values', 'shared_progress_room', 'shared_progress_draw', 'shared_progress_area', 'shared_progress_pickups',
@@ -48,7 +48,7 @@ const hookSrcs = [
   'host_gates', 'hud_override', 'dialog_pacing', 'dialog_mirror', 'dialog_measure', 'dialog_presence', 'dialog_suppress', 'dialog_show_native', 'dialog_hook_state', 'dialog_glyphs', 'dialog_highlight', 'dialog_highlight_draw', 'dialog_extra_glyphs', 'dialog_letter_bank', 'dialog_wide_glyphs', 'running_man', 'music_hooks', 'sound_hooks',
   'view_gates', 'attract_view', 'spotlight_growth', 'attract_sprites', 'iris_wide', 'hide_space_beyond_walls', 'fixed_picture_edges',
   'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry', 'mirror_wave_view', 'world_range_rows', 'entrance_fade_view', 'world_map_view', 'south_rows', 'scroll_both_areas',
-  'wallmaster_gate', 'walk_speed', 'turn_dash_end', 'bunny_receipt', 'flute_dig_spot', 'minigames/maze_field', 'minigames/maze_race', 'minigames/minigame_lists', 'minigames/minigame_prices', 'minigames/demand_payment', 'minigames/chest_games', 'minigames/digging_list', 'minigames/archery_goals', 'medallion_gates', 'medallion_signs', 'room_sprite_clear', 'telepathic_hints', 'seller_prices', 'teller_visits', 'open_start', 'bush_secrets', 'pot_secrets', 'tower_door', 'enemies/enemy_groups', 'enemies/enemy_numbers', 'enemies/enemy_harm', 'enemies/enemy_drops', 'enemies/thieves', 'flying_tiles', 'flying_tiles_table', 'flying_tiles_place', 'flying_tiles_floor',
+  'wallmaster_gate', 'walk_speed', 'turn_dash_end', 'bunny_receipt', 'flute_dig_spot', 'minigames/maze_field', 'minigames/maze_race', 'minigames/minigame_lists', 'minigames/minigame_prices', 'minigames/demand_payment', 'minigames/chest_games', 'minigames/digging_list', 'minigames/archery_goals', 'medallion_gates', 'medallion_signs', 'room_sprite_clear', 'telepathic_hints', 'seller_prices', 'teller_visits', 'open_start', 'bush_secrets', 'moved_entrances', 'pot_secrets', 'tower_door', 'enemies/enemy_groups', 'enemies/enemy_numbers', 'enemies/enemy_harm', 'enemies/enemy_drops', 'enemies/thieves', 'flying_tiles', 'flying_tiles_table', 'flying_tiles_place', 'flying_tiles_floor',
   'grove/grove_gate', 'grove/grove_host', 'grove/grove_talk', 'grove/grove_save', 'grove/grove_rules', 'grove/grove_items', 'grove/grove_math', 'grove/grove_stage', 'grove/grove_art', 'grove/grove_camera', 'grove/grove_ring', 'grove/grove_ball', 'grove/grove_ball_move', 'grove/grove_ball_hits', 'grove/grove_ball_draw', 'grove/grove_pots', 'grove/grove_pots_mix', 'grove/grove_pots_draw',
   'flight/flight_rules', 'flight/flight_landing', 'flight/flight_map',
   'open_world', 'open_world_doors', 'open_world_floors', 'open_world_sprites', 'open_world_harm', 'open_world_flute',
