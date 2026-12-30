@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "No sul do bosque.",
   "block.flute.preview": "{way, select, all {Em qualquer parte do bosque, em um de {count} quadrados.} other {Em um de {count} quadrados: {parts}.}}",
   "block.flute.preview.original": "No quadrado original.",
-  "block.flute.problem": "Marque pelo menos uma parte do bosque, senão a seed escolhe entre todas."
+  "block.flute.problem": "Marque pelo menos uma parte do bosque, senão a seed escolhe entre todas.",
+  "block.prizes.problem.stuck": "Assim não dá para terminar o jogo. Prêmio inalcançável: {dungeons}. Ele é necessário para chegar lá. Escolha outro nesse lugar ou inclua mais checks.",
+  "block.scope.way.chosen": "Sua própria lista"
 }

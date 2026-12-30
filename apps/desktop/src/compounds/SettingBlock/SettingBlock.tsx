@@ -9,10 +9,10 @@ import type { SettingBlockProps } from './SettingBlock.type';
 import './SettingBlock.css';
 
 const SettingBlock = (props: SettingBlockProps) => {
-  const { block, setting, presets, onChange } = props;
+  const { block, setting, presets, refusal = null, onChange } = props;
   const text = useText();
   const { label, help } = block;
-  const problem = block.problem?.(setting) ?? null;
+  const problem = refusal ?? block.problem?.(setting) ?? null;
 
   return (
     <OptionGroup title={text(label)} tone="live" className="setting-block">

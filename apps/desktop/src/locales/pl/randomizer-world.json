@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "Na południu zagajnika.",
   "block.flute.preview": "{way, select, all {Gdziekolwiek w zagajniku, liczba możliwych pól: {count}.} other {Liczba możliwych pól: {count}. {parts}.}}",
   "block.flute.preview.original": "Na swoim pierwotnym polu.",
-  "block.flute.problem": "Zaznacz co najmniej jedną część zagajnika, inaczej seed wybierze ze wszystkich."
+  "block.flute.problem": "Zaznacz co najmniej jedną część zagajnika, inaczej seed wybierze ze wszystkich.",
+  "block.prizes.problem.stuck": "Tak nie da się ukończyć gry. Nieosiągalna nagroda: {dungeons}. Jest potrzebna, żeby tam dotrzeć. Wybierz tam inną albo włącz więcej kontroli.",
+  "block.scope.way.chosen": "Twoja lista"
 }

@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "林の南。",
   "block.flute.preview": "{way, select, all {林の中のどこか、{count}マスのうちの1つ。} other {{count}マスのうちの1つ: {parts}。}}",
   "block.flute.preview.original": "元のマスにあります。",
-  "block.flute.problem": "少なくとも1か所を選んでください。選ばないと、シードが林全体から選びます。"
+  "block.flute.problem": "少なくとも1か所を選んでください。選ばないと、シードが林全体から選びます。",
+  "block.prizes.problem.stuck": "このままではクリアできません。手に入らない報酬: {dungeons}。そこへ行くためにその報酬が必要です。別の報酬を選ぶか、チェックを増やしてください。",
+  "block.scope.way.chosen": "自分のリスト"
 }

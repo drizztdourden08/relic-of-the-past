@@ -6,7 +6,7 @@ import type { SettingChoice } from '../setting-pattern';
 const SCOPE_WAYS: readonly SettingChoice[] = [
   { value: 'all', label: msg('randomizer-world:block.scope.way.all') },
   WAY.bySeed,
-  WAY.chosen,
+  { value: 'chosen', label: msg('randomizer-world:block.scope.way.chosen') },
   WAY.original,
 ];
 

@@ -1,10 +1,10 @@
 /* @layer shared-game @kind logic */
-import { EAST_FROM, MIDDLE_COLUMN_FROM, MIDDLE_ROW_FROM, SOUTH_FROM } from './flute-dig-spot.constants';
+import { itemAt } from '../../checked-access';
+import { GROVE_COLUMNS, GROVE_ROWS } from './flute-dig-spot.constants';
+import type { GroveBand } from './flute-dig-spot.type';
 
-const grovePartOf = (row: number, column: number): string => {
-  const height = row < MIDDLE_ROW_FROM ? 'north' : row < SOUTH_FROM ? 'middle' : 'south';
-  const width = column < MIDDLE_COLUMN_FROM ? 'west' : column < EAST_FROM ? 'middle' : 'east';
-  return `${height}-${width}`;
-};
+const bandOf = (bands: readonly GroveBand[], at: number): string => (bands.find(({ from }) => at >= from) ?? itemAt(bands, 0)).name;
+
+const grovePartOf = (row: number, column: number): string => `${bandOf(GROVE_ROWS, row)}-${bandOf(GROVE_COLUMNS, column)}`;
 
 export { grovePartOf };

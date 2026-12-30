@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "A sud del boschetto.",
   "block.flute.preview": "{way, select, all {Ovunque nel boschetto, su una di {count} caselle.} other {Su una di {count} caselle: {parts}.}}",
   "block.flute.preview.original": "Nella sua casella originale.",
-  "block.flute.problem": "Seleziona almeno una zona del boschetto, altrimenti il seed sceglie tra tutte."
+  "block.flute.problem": "Seleziona almeno una zona del boschetto, altrimenti il seed sceglie tra tutte.",
+  "block.prizes.problem.stuck": "Così il gioco non si può finire. Premio irraggiungibile: {dungeons}. Serve proprio per arrivarci. Scegline un altro lì, oppure includi più controlli.",
+  "block.scope.way.chosen": "La tua lista"
 }

@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "I södra delen av lunden.",
   "block.flute.preview": "{way, select, all {Var som helst i lunden, på en av {count} rutor.} other {På en av {count} rutor: {parts}.}}",
   "block.flute.preview.original": "På sin ursprungliga ruta.",
-  "block.flute.problem": "Bocka för minst en del av lunden, annars väljer seeden bland alla."
+  "block.flute.problem": "Bocka för minst en del av lunden, annars väljer seeden bland alla.",
+  "block.prizes.problem.stuck": "Så här går spelet inte att klara. Pris som inte går att nå: {dungeons}. Det behövs för att komma dit. Välj ett annat där eller ta med fler kontroller.",
+  "block.scope.way.chosen": "Din egen lista"
 }

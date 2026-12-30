@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "Im Süden des Hains.",
   "block.flute.preview": "{way, select, all {Irgendwo im Hain, auf einem von {count} Feldern.} other {Auf einem von {count} Feldern: {parts}.}}",
   "block.flute.preview.original": "Auf seinem ursprünglichen Feld.",
-  "block.flute.problem": "Kreuze mindestens einen Teil des Hains an, sonst wählt der Seed aus allen."
+  "block.flute.problem": "Kreuze mindestens einen Teil des Hains an, sonst wählt der Seed aus allen.",
+  "block.prizes.problem.stuck": "So lässt sich das Spiel nicht beenden. Unerreichbare Belohnung: {dungeons}. Sie wird gebraucht, um dorthin zu kommen. Wähle dort eine andere, oder lass mehr Checks mitspielen.",
+  "block.scope.way.chosen": "Eigene Liste"
 }

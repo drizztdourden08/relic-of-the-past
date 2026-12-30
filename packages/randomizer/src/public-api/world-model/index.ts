@@ -13,6 +13,8 @@ export { fillFlagsOf, fillOptionsFromSnapshot } from '../../world/fill/fill-opti
 export type { DeliverableSets } from '../../world/fill/fill-options-from-snapshot';
 export { buildFillWorld } from '../../world/fill/fill-world';
 export { generatePlacement } from '../../world/fill/generate';
+export { stuckDungeonsOf } from '../../world/fill/stuck-choices';
+export { PRIZE_BLOCK } from '../../world/dungeon-prizes';
 export type { Placement } from '../../world/fill/placement.type';
 export { pondDemandsOfSnapshot } from '../../world/fill/pond-demands-of-snapshot';
 export { rollPrices } from '../../world/fill/roll-placement-prices';

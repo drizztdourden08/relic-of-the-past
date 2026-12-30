@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "In het zuiden van het bos.",
   "block.flute.preview": "{way, select, all {Ergens in het bos, op een van {count} tegels.} other {Op een van {count} tegels: {parts}.}}",
   "block.flute.preview.original": "Op de oorspronkelijke tegel.",
-  "block.flute.problem": "Vink minstens een deel van het bos aan, anders kiest de seed uit alle delen."
+  "block.flute.problem": "Vink minstens een deel van het bos aan, anders kiest de seed uit alle delen.",
+  "block.prizes.problem.stuck": "Zo is het spel niet uit te spelen. Onbereikbare prijs: {dungeons}. Die is nodig om er te komen. Kies daar een andere prijs of laat meer checks meedoen.",
+  "block.scope.way.chosen": "Je eigen lijst"
 }

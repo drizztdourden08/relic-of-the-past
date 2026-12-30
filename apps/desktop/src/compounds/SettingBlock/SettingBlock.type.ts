@@ -1,11 +1,13 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { BlockSetting, FieldValue, FieldValues, SettingBlock, SettingField, SettingFields } from '@rotp/randomizer';
 
 interface SettingBlockProps {
   block: SettingBlock;
   setting: BlockSetting;
   presets?: ReactNode;
+  refusal?: Text | null;
   onChange?: (next: BlockSetting) => void;
 }
 

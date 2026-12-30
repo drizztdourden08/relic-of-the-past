@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "In the south of the grove.",
   "block.flute.preview": "{way, select, all {Anywhere in the grove, on one of {count} tiles.} other {On one of {count} tiles: {parts}.}}",
   "block.flute.preview.original": "On its original tile.",
-  "block.flute.problem": "Tick at least one part of the grove, or the seed picks from all of them."
+  "block.flute.problem": "Tick at least one part of the grove, or the seed picks from all of them.",
+  "block.prizes.problem.stuck": "This cannot be finished. Unreachable prize: {dungeons}. It is needed to get there. Choose another prize there, or let more checks take part.",
+  "block.scope.way.chosen": "Your own list"
 }

@@ -9192,6 +9192,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.flute.preview': { count: string | number; parts: string | number; way: 'all' | (string & {}) };
     'randomizer-world:block.flute.preview.original': Record<never, never>;
     'randomizer-world:block.flute.problem': Record<never, never>;
+    'randomizer-world:block.prizes.problem.stuck': { dungeons: string | number };
+    'randomizer-world:block.scope.way.chosen': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

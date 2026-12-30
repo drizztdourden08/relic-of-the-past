@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "En el sur de la arboleda.",
   "block.flute.preview": "{way, select, all {En cualquier parte de la arboleda, en una de {count} casillas.} other {En una de {count} casillas: {parts}.}}",
   "block.flute.preview.original": "En su casilla original.",
-  "block.flute.problem": "Marca al menos una parte de la arboleda, o la semilla elegirá entre todas."
+  "block.flute.problem": "Marca al menos una parte de la arboleda, o la semilla elegirá entre todas.",
+  "block.prizes.problem.stuck": "Así no se puede terminar el juego. Premio inalcanzable: {dungeons}. Hace falta para llegar hasta allí. Elige otro premio en ese lugar o incluye más checks.",
+  "block.scope.way.chosen": "Tu propia lista"
 }

@@ -1,10 +1,9 @@
 /* @layer shared-game @kind constants */
-import type { DigTileRow } from './flute-dig-spot.type';
+import type { DigTileRow, GroveBand } from './flute-dig-spot.type';
 
-const MIDDLE_ROW_FROM = 14;
-const SOUTH_FROM = 21;
-const MIDDLE_COLUMN_FROM = 12;
-const EAST_FROM = 20;
+const GROVE_ROWS: readonly GroveBand[] = [{ name: 'south', from: 21 }, { name: 'middle', from: 14 }, { name: 'north', from: 0 }];
+
+const GROVE_COLUMNS: readonly GroveBand[] = [{ name: 'east', from: 20 }, { name: 'middle', from: 12 }, { name: 'west', from: 0 }];
 
 const DIG_TILE_ROWS: readonly DigTileRow[] = [
   { row: 5, runs: [[14, 15]] },
@@ -35,4 +34,4 @@ const DIG_TILE_ROWS: readonly DigTileRow[] = [
 const MAP_ROW_BYTES = 128;
 const MAP_TILE_BYTES = 2;
 
-export { DIG_TILE_ROWS, EAST_FROM, MAP_ROW_BYTES, MAP_TILE_BYTES, MIDDLE_COLUMN_FROM, MIDDLE_ROW_FROM, SOUTH_FROM };
+export { DIG_TILE_ROWS, GROVE_COLUMNS, GROVE_ROWS, MAP_ROW_BYTES, MAP_TILE_BYTES };

@@ -755,5 +755,7 @@
   "block.flute.preset.far.help": "Au sud du bosquet.",
   "block.flute.preview": "{way, select, all {N''importe où dans le bosquet, sur une case parmi {count}.} other {Sur une case parmi {count} : {parts}.}}",
   "block.flute.preview.original": "Sur sa case d'origine.",
-  "block.flute.problem": "Cochez au moins une partie du bosquet, sinon la seed choisit parmi toutes."
+  "block.flute.problem": "Cochez au moins une partie du bosquet, sinon la seed choisit parmi toutes.",
+  "block.prizes.problem.stuck": "Le jeu ne peut pas être fini ainsi. Récompense hors d''atteinte : {dungeons}. Il la faut pour y arriver. Choisissez-en une autre à cet endroit, ou incluez plus de checks.",
+  "block.scope.way.chosen": "Votre propre liste"
 }
