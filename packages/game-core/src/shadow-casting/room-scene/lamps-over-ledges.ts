@@ -16,7 +16,7 @@ const lampsOverLedges = (lamps: readonly SceneLamp[], { tiles, isRoof, isStandin
     const own = Math.max(...levelsNear(lamp, LAMP_FLOOR_TILES)), lowest = Math.min(...levelsNear(lamp, lamp.radius / TILE_PX));
     const drop = Math.min(1, Math.max(0, (own - lowest) / -LOWER_FLOOR));
     if (!Number.isFinite(own) || drop === 0) return lamp;
-    return { ...lamp, height: lamp.height + drop * LEDGE_LAMP.higher, radius: lamp.radius * (1 + drop * LEDGE_LAMP.farther) };
+    return { ...lamp, height: lamp.height + drop * LEDGE_LAMP.higher, radius: lamp.radius * (1 + drop * LEDGE_LAMP.farther), strength: lamp.strength * (1 + drop * LEDGE_LAMP.stronger) };
   });
 };
 

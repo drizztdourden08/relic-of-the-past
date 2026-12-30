@@ -25,7 +25,7 @@ import { roomFloors } from './room-floors';
 import { roomGlass } from './room-glass';
 import { roomLamps } from './room-lamps';
 import { roomLevels } from './room-levels';
-import { ROOF_MARK, ROOM_SIDE, ROOM_SIZE, STANDING_HEIGHT } from './room-scene.constants';
+import { LEDGE_LAMP, ROOF_MARK, ROOM_SIDE, ROOM_SIZE, STANDING_HEIGHT } from './room-scene.constants';
 import type { GlassPixel, RoomLevels, RoomSources, RoomStep, RoomWork } from './room-scene.type';
 import { roomOpenness } from './room-openness';
 import { roomWindows } from './room-windows';
@@ -51,8 +51,9 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   markOverhangs(draft.feet, shade);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)];
-  const packed = packScene(draft, base, lampsOverLedges(lamps, levels));
-  return { scene: { ...packed, lift: floorLift(shade, levels), windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
+  const reaching = lampsOverLedges(lamps, levels), isReaching = reaching.some((lamp, at) => lamp !== lamps[at]);
+  const packed = packScene(draft, base, reaching), lift = floorLift(shade, levels) * (isReaching ? 1 - LEDGE_LAMP.dims : 1);
+  return { scene: { ...packed, lift, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
 };
 
 const faceStep = (work: RoomWork, levels: RoomLevels, { plain, step }: { plain: GroundBase; step: BaseStep }): RoomStep => () => {
