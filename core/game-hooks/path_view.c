@@ -8,6 +8,7 @@
 #include "game_hooks_internal.h"
 #include "dev_teleport.h"
 #include "dev_walk.h"
+#include "path_view.h"
 #include <stdlib.h>
 
 enum { kSaveBlock = 0xf000,
@@ -35,6 +36,8 @@ static uint8 *g_cover;
 
 EMSCRIPTEN_KEEPALIVE
 void WasmSetPathView(int on) { g_path_view_on = on != 0; }
+
+bool PathView_IsOn(void) { return g_path_view_on; }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmPathWalkField(void) { return g_path_view_on ? (int)(uintptr_t)DevWalkField_Build() : 0; }
@@ -133,10 +136,11 @@ static void CoverRoom(void) {
 }
 
 static void CoverArea(int side) {
+  const uint16 *map8 = GetMap16toMap8Table();
   int tiles = side / kTile;
   for (int row = 0; row < tiles; row++) {
     for (int col = 0; col < tiles; col++) {
-      const uint16 *block = kMap16ToMap8 + dung_bg2[(row >> 1) * kMapBlocks + (col >> 1)] * 4;
+      const uint16 *block = map8 + dung_bg2[(row >> 1) * kMapBlocks + (col >> 1)] * 4;
       CoverTile(block[(row & 1) * 2 + (col & 1)], row, col, side);
     }
   }

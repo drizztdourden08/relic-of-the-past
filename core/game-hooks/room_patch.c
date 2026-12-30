@@ -17,6 +17,7 @@
 // Gate: kRoomPatch_Gate in kRam_Features4, off by default, stripped by Vanilla Safe. With the gate
 // clear or no table loaded the hook returns at its first line.
 #include "game_hooks_internal.h"
+#include "session_marks.h"
 #include "gba_alttp.h"
 #include "room_patch.h"
 
@@ -72,10 +73,12 @@ void GameHook_RoomPatchUpload(uint16 quarter_cell) {
   if (!(enhanced_features4 & kRoomPatch_Gate) || s_count == 0) return;
   if (GbaAlttp_IsBankRoom(dungeon_room_index) || !RoomHasPiece(dungeon_room_index)) return;
   memcpy(s_ram_backup, g_ram, sizeof(g_ram));
+  SessionMarks_Keep();
   DrawPieces(dungeon_room_index);
   for (int row = 0; row < kQuarterCells; row++)
     memcpy(&s_quarter[row * kQuarterCells], &dung_bg2[quarter_cell + row * kRowCells], kQuarterCells * sizeof(uint16));
   memcpy(g_ram, s_ram_backup, sizeof(g_ram));
+  SessionMarks_PutBack();
   memcpy(&uvram_screen, s_quarter, sizeof(s_quarter));
   s_uploads++;
 }
