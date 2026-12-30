@@ -28,6 +28,7 @@ const RaceOthersStep = ({ values, update }: PlayStepProps) => {
       />
       <SegmentedControl<LobbyChoices['visibility']>
         label={t('race-lobby:visibility.label')}
+        description={choices.visibility === 'all' ? undefined : t('race-lobby:visibility.hidden-note')}
         value={choices.visibility}
         options={VISIBILITIES.map((value) => ({ value, label: t(`race-lobby:visibility.${value}`) }))}
         onChange={(visibility) => change({ visibility })}

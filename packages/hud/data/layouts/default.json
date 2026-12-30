@@ -2848,6 +2848,139 @@
               "from": "data",
               "expr": "key_current != 255"
             }
+          },
+          {
+            "kind": "container",
+            "id": "goal-row",
+            "$comment": "What the goal of a seed counts, only while there is one.",
+            "direction": "row",
+            "align": "center",
+            "children": [
+              {
+                "kind": "container",
+                "id": "goal-gutter",
+                "size": {
+                  "w": {
+                    "px": 12
+                  },
+                  "h": {
+                    "px": 8
+                  }
+                },
+                "layout": "grid",
+                "columns": [
+                  "auto"
+                ],
+                "rows": [
+                  "auto"
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "goal-icon",
+                    "margin": {
+                      "left": 5
+                    },
+                    "element": {
+                      "type": "sprite",
+                      "file": "art/goal/piece-dots",
+                      "box": {
+                        "w": 8,
+                        "h": 8
+                      }
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "element",
+                "id": "goal-gap",
+                "size": {
+                  "w": {
+                    "px": 3
+                  },
+                  "h": {
+                    "px": 8
+                  }
+                },
+                "element": {
+                  "type": "spacer"
+                }
+              },
+              {
+                "kind": "element",
+                "id": "goal-count",
+                "element": {
+                  "type": "text",
+                  "value": {
+                    "from": "data",
+                    "expr": "goal_have"
+                  },
+                  "face": {
+                    "from": "font",
+                    "family": "game",
+                    "size": 16
+                  },
+                  "color": "#f8f8f8",
+                  "stroke": {
+                    "width": 1.4,
+                    "color": "#000000"
+                  }
+                },
+                "scale": 0.6
+              },
+              {
+                "kind": "element",
+                "id": "goal-of",
+                "element": {
+                  "type": "text",
+                  "value": "/",
+                  "face": {
+                    "from": "font",
+                    "family": "game",
+                    "size": 16
+                  },
+                  "color": "#f8f8f8",
+                  "stroke": {
+                    "width": 1.4,
+                    "color": "#000000"
+                  }
+                },
+                "scale": 0.6
+              },
+              {
+                "kind": "element",
+                "id": "goal-need",
+                "element": {
+                  "type": "text",
+                  "value": {
+                    "from": "data",
+                    "expr": "goal_need"
+                  },
+                  "face": {
+                    "from": "font",
+                    "family": "game",
+                    "size": 16
+                  },
+                  "color": "#f8f8f8",
+                  "stroke": {
+                    "width": 1.4,
+                    "color": "#000000"
+                  }
+                },
+                "scale": 0.6
+              }
+            ],
+            "visible": {
+              "from": "data",
+              "expr": "goal_need > 0"
+            }
           }
         ]
       },

@@ -9,5 +9,7 @@
   "pin.label": "Pin header",
   "pin.description": "Keep the summary and filters in place",
   "closed.label": "While closed",
-  "closed.description": "Keep notifying while this tracker is closed"
+  "closed.description": "Keep notifying while this tracker is closed",
+  "goal.all": "Goal",
+  "goal.some": "Goal, any {count} of these"
 }

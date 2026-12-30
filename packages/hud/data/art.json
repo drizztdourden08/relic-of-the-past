@@ -2,6 +2,8 @@
   "art/plain/frame": { "w": 48, "h": 48, "edges": [10, 10, 10, 10] },
   "art/plain/ribbon": { "w": 60, "h": 16, "edges": [0, 9, 0, 9] },
   "art/plain/weave": { "w": 12, "h": 12 },
+  "art/goal/piece": { "w": 48, "h": 48 },
+  "art/goal/piece-dots": { "w": 16, "h": 16, "ext": "png" },
   "art/majora/heart": { "w": 32, "h": 32, "ext": "png" },
   "art/majora/heart-empty": { "w": 32, "h": 32, "ext": "png" },
   "art/majora/frame-white": { "w": 32, "h": 32, "ext": "png" },

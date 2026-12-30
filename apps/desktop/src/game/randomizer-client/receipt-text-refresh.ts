@@ -3,6 +3,7 @@ import type { LocationKey, Placement, PhysicalPlan, ReceiptTextSources, SessionR
 import { receiptCountsOf, receiptLineKey, isForeignItem, completedLocationKeys, buildPlanReceiptTexts, pondDemandLineKey } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { setSessionReceiptMessages } from '../session-dialogue';
+import { piecesNeededOf } from '../seed-goal';
 import { getCompletedChecks } from '../tracker';
 import { followCounts } from './follow-counts';
 import { minigameMessagesOf } from './minigame-messages-of';
@@ -15,16 +16,18 @@ const completedKeys = (): Set<LocationKey> => completedLocationKeys(getCompleted
 const ownLocations = (placement: Placement): Placement['locations'] =>
   Object.fromEntries(Object.entries(placement.locations).filter(([, item]) => !isForeignItem(item)));
 
+const countsOf = (placement: Placement): ReceiptTextSources['countOf'] => {
+  const { stats, ownItems, goal } = placement;
+  return receiptCountsOf({
+    locations: ownLocations(placement), keyDropShuffle: stats.keyDropShuffle, completed: completedKeys(), ownItems,
+    gifts: giftsInSave(), triforceRequired: piecesNeededOf(goal),
+  });
+};
+
 const startSessionReceiptTexts = (
   plan: PhysicalPlan, placement: Placement, tag: string, sources: Omit<ReceiptTextSources, 'countOf'>,
 ): SessionReceiptTexts => {
-  const { stats, ownItems } = placement;
-  const locations = ownLocations(placement);
-  const textsNow = () => buildPlanReceiptTexts(plan, placement, {
-    ...sources, countOf: receiptCountsOf({
-      locations, keyDropShuffle: stats.keyDropShuffle, completed: completedKeys(), ownItems, gifts: giftsInSave(),
-    }),
-  });
+  const textsNow = () => buildPlanReceiptTexts(plan, placement, { ...sources, countOf: countsOf(placement) });
   const first = textsNow();
   const messageIds = setSessionReceiptMessages(first.lines);
   let lastKeys = first.lines.map(receiptLineKey);

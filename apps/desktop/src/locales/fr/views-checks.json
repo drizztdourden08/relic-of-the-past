@@ -9,5 +9,7 @@
   "pin.label": "Épingler l'en-tête",
   "pin.description": "Garde le résumé et les filtres en place",
   "closed.label": "Une fois fermé",
-  "closed.description": "Continuer à notifier quand ce suivi est fermé"
+  "closed.description": "Continuer à notifier quand ce suivi est fermé",
+  "goal.all": "But",
+  "goal.some": "But, {count} au choix"
 }

@@ -51,7 +51,7 @@
   "world.follower-floor": "Piso do acompanhante",
   "world.follower-dropped": "Acompanhante deixado para trás",
   "file.name": "Nome, carácter {n}",
-  "file.marker": "Marca do ficheiro",
+  "file.marker": "Marca do arquivo",
   "file.checksum": "Soma de verificação",
   "hook.substitution-taken": "Ofertas substituídas recolhidas, byte {n}",
   "hook.wallet-ladder": "Nível da carteira",
@@ -63,7 +63,7 @@
   "hook.mushroom-behind-powder": "Cogumelo guardado atrás do pó mágico",
   "hook.sword-at-smiths": "Espada guardada pelos ferreiros",
   "hook.shop-sold": "Vendas da loja, lugar {n}",
-  "hook.event-ledger": "Registo de eventos, byte {n}",
+  "hook.event-ledger": "Registro de eventos, byte {n}",
   "hook.ap-received-index": "Itens recebidos online",
   "hook.ap-room-hash": "Identidade da sala online, byte {n}",
   "group.inventory": "Itens",
@@ -73,7 +73,7 @@
   "group.progress": "Progresso",
   "group.world": "Mundo",
   "group.hook": "Relic of the Past",
-  "group.managed": "Ficheiro",
+  "group.managed": "Arquivo",
   "owner.game": "O jogo",
   "owner.hook": "Relic of the Past"
 }

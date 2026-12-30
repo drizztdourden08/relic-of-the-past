@@ -699,7 +699,7 @@
   "enter-exit.from.top": "haut",
   "enter-exit.from.bottom": "bas",
   "enter-exit.distance": "distance de glissement",
-  "enter-exit.distance.hint": "Laisse vide pour qu'il glisse hors de l'écran.",
+  "enter-exit.distance.hint": "Laissez vide pour qu'il glisse hors de l'écran.",
   "field.set": "Définir",
   "field.clear": "Effacer",
   "field.not-set": "non défini",

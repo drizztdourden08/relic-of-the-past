@@ -51,6 +51,8 @@ interface WorldModel {
   nonLocalItems: string[];
   fillerItem: string;
   startGear: string[];
+  events: string[];
+  goalEvent: string;
 }
 
 interface WorldModelInput {

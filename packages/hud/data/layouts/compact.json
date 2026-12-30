@@ -1930,6 +1930,35 @@
                     "element": {"type": "part", "name": "number", "with": {"of": "key_current"}}
                   }
                 ]
+              },
+              {
+                "kind": "container",
+                "id": "goal-row",
+                "$comment": "What the goal of a seed counts, only while there is one.",
+                "direction": "row",
+                "gap": {"x": 1},
+                "align": "center",
+                "visible": {"from": "data", "expr": "goal_need > 0"},
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "goal-icon",
+                    "element": {"type": "sprite", "file": "art/goal/piece-dots", "box": {"w": 8, "h": 8}},
+                    "size": {"w": {"px": 7}, "h": {"px": 7}},
+                    "style": {"shadow": [{"x": 0, "y": 0.5, "blur": 0.7, "color": "#000000", "opacity": 0.6}]}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "goal-count",
+                    "element": {"type": "part", "name": "number", "with": {"of": "goal_have"}}
+                  },
+                  {"kind":"element","id":"goal-of","element":{"type":"text","value":"/","face":{"from":"font","family":"game","size":16},"color":"$text","stroke":{"width":1.2,"color":"$text-stroke"}},"scale":0.5},
+                  {
+                    "kind": "element",
+                    "id": "goal-need",
+                    "element": {"type": "part", "name": "number", "with": {"of": "goal_need"}}
+                  }
+                ]
               }
             ]
           }

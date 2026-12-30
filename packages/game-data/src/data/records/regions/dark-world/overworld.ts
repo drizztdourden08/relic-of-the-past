@@ -162,6 +162,12 @@ const DW_OVERWORLD_REGIONS: RegionRecord[] = [
     type: 'dark',
     name: 'Dark Death Mountain Bunny Descent Area',
   },
+  {
+    id: 'region-246',
+    world: 'dark',
+    type: 'dark',
+    name: 'On the Back of the Bird (Dark World)',
+  },
 ];
 
 export { DW_OVERWORLD_REGIONS };
