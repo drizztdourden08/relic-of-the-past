@@ -47,6 +47,7 @@ interface RoomLook {
   base: LightColor;
   corners: number;
   lamps: number;
+  fire: number;
   day: RoomDay;
   plain: PlainPicture | null;
 }
@@ -103,6 +104,7 @@ type SceneTextures = {
   marks: WebGLTexture;
   marksAndLand: WebGLTexture;
   glass: WebGLTexture;
+  added: WebGLTexture;
   tint: WebGLTexture;
 };
 

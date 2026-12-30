@@ -22,7 +22,7 @@ const EMPTY_ROOM: RoomState = {
   index: NO_AREA, words: null, scene: null, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
 };
 
-const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };
+const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, nightAlone: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };
 const HOUR_STEPS = 10;
 const NOON = 12.4;
 const HALF_DAY = 6.4;

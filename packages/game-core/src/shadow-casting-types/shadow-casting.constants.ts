@@ -13,7 +13,7 @@ const EMPTY_SHADOW_PROJECT: ShadowCastingProject = {
   lights: [],
   entities: EMPTY_ENTITY_LIGHTS,
   screens: {},
-  rooms: { places: {}, rooms: {} },
+  rooms: { showsAdded: false, added: [], places: {}, rooms: {} },
 };
 
 export { EMPTY_SHADOW_PROJECT };

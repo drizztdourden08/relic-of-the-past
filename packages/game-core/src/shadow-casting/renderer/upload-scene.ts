@@ -3,7 +3,7 @@ import type { SceneSlot } from './renderer.type';
 
 const uploadScene = (gl: WebGL2RenderingContext, { scene, textures, baked }: SceneSlot): void => {
   if (!scene) return;
-  const { width, height, surface, plan, marks, tint, land, glass } = scene;
+  const { width, height, surface, plan, marks, tint, land, glass, added } = scene;
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, textures.surface);
@@ -23,6 +23,10 @@ const uploadScene = (gl: WebGL2RenderingContext, { scene, textures, baked }: Sce
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, glass);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  }
+  if (added) {
+    gl.bindTexture(gl.TEXTURE_2D, textures.added);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, added);
   }
   baked.light = '';
   baked.flash = '';

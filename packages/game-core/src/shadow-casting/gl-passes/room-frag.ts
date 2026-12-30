@@ -21,6 +21,9 @@ uniform vec3 u_pane;
 uniform float u_lampShare;
 uniform float u_corners;
 uniform float u_hasGlass;
+uniform sampler2D u_added;
+uniform float u_hasAdded;
+uniform float u_fire;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
 uniform vec4 u_drawn;
@@ -95,6 +98,10 @@ void main() {
     return;
   }
   bool isSprite = mask.r == 6u && mask.g > 0u;
+  if (u_hasAdded > 0.5 && mask.r != 6u) {
+    vec4 added = texelFetch(u_added, ivec2(area), 0);
+    art = mix(art, added.rgb, added.a);
+  }
   vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
   vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;
   float open = isSprite ? 0.92 : 1.0 - texelFetch(u_marks, ivec2(area), 0).a;
@@ -108,6 +115,8 @@ void main() {
     color = litRoom(art, lampsAt(place, more) * open, beams, sheltered * cornered(place));
   }
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? artAt(u_plain, v_at) : art;
+  float fire = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g * u_fire;
+  if (fire > 0.0) color = max(color, vec3(1.0, 0.62, 0.24) * fire * 1.5 * (0.9 + 0.07 * sin(u_time * 9.0 + area.x) + 0.05 * sin(u_time * 23.0)) + vec3(0.0, 0.25, 0.1) * fire * fire);
   if (u_hasGlass > 0.5) {
     vec3 halo = (textureLod(u_glass, area / u_size, 1.6).rgb * 0.6 + textureLod(u_glass, area / u_size, 2.8).rgb * 0.5) * u_pane;
     color += halo * halo * 0.55 * (1.0 - 0.6 * color);

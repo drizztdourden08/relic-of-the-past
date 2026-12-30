@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { RoomLight } from '@rotp/game-data';
-import type { LightKind } from '../../shadow-casting-types';
+import type { AddedLamp, LightKind } from '../../shadow-casting-types';
 import type { AreaTiles } from '../area-tiles';
 import type { GroundBase, LightScene } from '../height-scene';
 
@@ -33,6 +33,7 @@ interface RoomWork {
   shown: ShownTiles;
   kinds: readonly LightKind[];
   lights: readonly RoomLight[];
+  added: readonly AddedLamp[];
 }
 
 interface RoomLevels {

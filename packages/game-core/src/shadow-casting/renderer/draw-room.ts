@@ -14,7 +14,9 @@ import type { Renderer } from './renderer-state.type';
 import type { LightFrame, RoomLook, ShownPlace } from './renderer.type';
 import { uploadPlain } from './upload-plain';
 
-const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain, base, corners, lamps: lampShare, day }: RoomLook): void => {
+const on = (part: object | null): number => (part ? 1 : 0);
+
+const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { ambient, flames, plain, base, corners, lamps: lampShare, fire, day }: RoomLook): void => {
   const { gl, layers, passes, picture, mask } = renderer;
   const { view, time, strength } = frame;
   const { width, height } = view;
@@ -34,9 +36,9 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
     target, isFlipped: true, box: [0, 0, width, height],
     textures: {
       u_picture: picture, u_plain: renderer.plain, u_mask: mask, u_marks: slot.textures.marks, u_lamps: lamps.texture, u_live: layers.live.texture,
-      u_light: light.texture, u_casts: layers.casts.texture, u_beams: beams.texture, u_glass: slot.textures.glass,
+      u_light: light.texture, u_casts: layers.casts.texture, u_beams: beams.texture, u_glass: slot.textures.glass, u_added: slot.textures.added,
     },
-    floats: { u_time: time / 1000, u_strength: strength, u_zoom: target.width / width, u_isDark: plain ? 1 : 0, u_ambient: ambient, u_flames: flames, u_lampShare: lampShare, u_corners: corners, u_hasGlass: scene.glass ? 1 : 0 },
+    floats: { u_time: time / 1000, u_strength: strength, u_zoom: target.width / width, u_isDark: on(plain), u_ambient: ambient, u_flames: flames, u_lampShare: lampShare, u_corners: corners, u_hasGlass: on(scene.glass), u_hasAdded: on(scene.added), u_fire: fire },
     vectors: {
       u_view: [place.left, place.top], u_frame: [width, height], u_size: [scene.width, scene.height],
       u_drawn: drawnOf(frame), u_base: base, u_pane: day.pane,

@@ -81,6 +81,7 @@ interface LightScene {
   land: Uint8ClampedArray | null;
   windows: readonly SceneWindow[];
   glass: Uint8Array | null;
+  added: Uint8Array | null;
 }
 
 interface SceneDraft {
