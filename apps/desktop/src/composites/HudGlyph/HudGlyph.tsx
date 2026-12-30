@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind component */
-import { publicAsset } from '@app/public-asset/public-asset';
+import { buttonPictureUrl } from '@app/input/tessera-pictures';
 import { customGlyphUrl } from '@app/hud/custom-glyph-store';
 import { HudImage } from '../../primitives/HudImage';
 import { GLYPH_SIZE } from './HudGlyph.constants';
@@ -8,7 +8,7 @@ import type { HudGlyphProps } from './HudGlyph.type';
 const HudGlyph = (props: HudGlyphProps) => {
   const { source, scale, size = GLYPH_SIZE } = props;
 
-  const src = source.kind === 'built-in' ? publicAsset(source.assetPath) : customGlyphUrl(source.fileKey);
+  const src = source.kind === 'built-in' ? buttonPictureUrl(source.assetPath) : customGlyphUrl(source.fileKey);
   if (!src) return null;
 
   const px = size * scale;
