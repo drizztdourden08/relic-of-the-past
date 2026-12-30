@@ -1,6 +1,8 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "calculation.h"
 #include "gba_alttp.h"
+#include "session_marks.h"
 // APUI00 and the APU write helpers: handing music back writes the control port directly.
 #include "snes/snes_regs.h"
 
@@ -21,13 +23,14 @@
 // exception is a death or save-quit respawn, when that door is wherever the player happened to die.
 // A respawn names a ROOM (the starting-point table), so the spawn hook below resolves it to that
 // room's own entrance and holds it here until the player next uses a real door.
-static int s_spawn_entrance = -1;
+static SESSION_MARK int s_spawn_entrance = -1;
 
 static int EffectiveEntrance(void) {
   return s_spawn_entrance >= 0 ? s_spawn_entrance : which_entrance;
 }
 
 void GameHook_MusicCtrl(uint8 music_ctrl) {
+  if (Calculation_IsRunning()) return;
   // Diagnostics first, and independent of who owns music: the debugger wants every control write,
   // including the ones the chip is about to play itself. Reports whether the host owns music so
   // the feed can say which player this write went to. Zero host-calls while the gate is off.

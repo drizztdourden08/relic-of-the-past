@@ -46,6 +46,7 @@ interface PathLeg {
   free: number;
   hiddenAt: number | null;
   hiddenBy: HiddenWay | null;
+  isGoalHidden: boolean;
   workAt: number | null;
   hasWork: boolean;
   lock: RouteLock | null;
@@ -95,15 +96,17 @@ interface PathShown {
 }
 
 interface LegDrawing {
-  show: (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean) => void;
+  show: (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean) => boolean;
   leave: () => void;
   move: (feet: RibbonPoint, seconds: number) => boolean;
   shown: () => PathShown;
+  isShown: () => boolean;
 }
 
 interface PlaceWatch {
   look: (viewport: ViewportInfo) => boolean;
   wait: () => true;
+  isTurn: () => boolean;
   refuse: () => void;
   hasLeftRefusal: () => boolean;
   place: () => string;
