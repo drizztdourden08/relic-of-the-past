@@ -3,7 +3,7 @@ import { TELLS_EVERYTHING, leastTelling } from '@rotp/randomizer';
 import type { TrackerTells } from '@rotp/randomizer';
 import { useToldStore } from '@app/stores/told-store';
 import { activeRace } from '../race/active-race';
-import { getSessionState } from '../randomizer-client';
+import { getSessionState } from '../randomizer-client/session-store/get-session-state';
 import { tellsAllowed } from './tells-allowed';
 
 const tellsNow = (): TrackerTells => {
