@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 import type { FoundLights } from './moving-lights.type';
 
-const MOVING_LIMIT = 16;
+const MOVING_LIMIT = 18;
 const STAY_SHARE = 1.3;
 const LIGHT_FADE_MS = 200;
 const LONGEST_MIX_STEP_MS = 100;
