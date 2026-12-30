@@ -1,13 +1,14 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightKind, ShadowCastingProject } from '../../shadow-casting-types';
-import type { LightSource } from '../../shadow-casting/moving-lights';
+import type { LightSource } from '../../shadow-casting/moving-lights/moving-lights.type';
 import { wayOf } from '../entity-state';
 import { readLightParts } from '../light-parts';
 import { findSpot } from '../spot-finding';
+import type { FoundSpot } from '../spot-finding';
 import { bodiesOf } from './bodies-of';
 import { createFlashGuard } from './create-flash-guard';
 import { entityKinds } from './entity-kinds';
-import { FAINTEST, HOLD_MS, LONGEST_STEP_MS, MOST_GLOWS } from './light-source.constants';
+import { FAINTEST, HOLD_MS, LONGEST_STEP_MS, MOST_GLOWS, NOT_YET } from './light-source.constants';
 import type { Body, Burning, SourceFrame } from './light-source.type';
 import { ownKindId } from './own-kind-id';
 import { shineOf } from './shine-of';
@@ -27,19 +28,22 @@ const createEntitySource = (): LightSource => {
     Object.assign(known, { project, own, kinds: new Map([...project.lights, ...own].map((kind) => [kind.id, kind])) });
   };
 
+  const keepOn = (body: Body, source: SourceFrame, want: number, spot: FoundSpot): void => {
+    const { key, light, slot, carrier, ground } = body;
+    const { frame, time, kinds } = source, before = burnings.get(key) ?? NOT_YET;
+    const way = turnTo(before.way, wayOf(light, frame.memory, slot), time - (before.lastSeen ?? time));
+    const limit = guard.limit(kinds.get(ownKindId(light) ?? ''), key, time, frame.hasCalmFlashes);
+    burnings.set(key, { light, spot, way, carrier, ground, share: before.share, want: want * limit, lastSeen: time });
+  };
+
   const follow = (body: Body, source: SourceFrame): void => {
-    const { key, light, slot, carrier, ground, parts } = body;
-    const burning = burnings.get(key), { frame, time, kinds } = source;
-    const want = wantOf(body, source);
+    const want = wantOf(body, source), burning = burnings.get(body.key);
     if (want === 0) {
       if (burning) burning.want = 0;
       return;
     }
-    const spot = findSpot(frame.vram, parts, light.spot);
-    if (!spot) return;
-    const limit = guard.limit(kinds.get(ownKindId(light) ?? ''), key, time, frame.hasCalmFlashes);
-    const way = turnTo(burning?.way ?? null, wayOf(light, frame.memory, slot), time - (burning?.lastSeen ?? time));
-    burnings.set(key, { light, spot, way, carrier, ground, share: burning?.share ?? 0, want: want * limit, lastSeen: time });
+    const spot = findSpot(source.frame.vram, body.parts, body.light.spot);
+    if (spot) keepOn(body, source, want, spot);
   };
 
   const burnOn = (time: number): void => {

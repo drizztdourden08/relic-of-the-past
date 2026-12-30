@@ -76,6 +76,5 @@ interface EntityLights {
 }
 
 export type {
-  AncillaField, EntityCast, EntityCurve, EntityField, EntityGlow, EntityLight, EntityLights, EntityOwn, EntitySpot, EntityState,
-  GarnishField, GlowEffect, InTheDark, LightWay, SpriteField,
+  AncillaField, EntityCast, EntityField, EntityLight, EntityLights, EntitySpot, GarnishField, GlowEffect, SpriteField,
 };

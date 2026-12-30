@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { EntityLights } from '../../entity-light-types';
-import type { MovingLight } from '../../shadow-casting/moving-lights';
+import type { MovingLight } from '../../shadow-casting/moving-lights/moving-lights.type';
 import type { SpriteGlow } from '../../shadow-casting/renderer';
 import { WIDEST_HAND_PX } from './light-source.constants';
 import type { Burning } from './light-source.type';
