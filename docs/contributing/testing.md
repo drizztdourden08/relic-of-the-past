@@ -75,7 +75,7 @@ Five more flags let a run play the game, reach a multiworld and report what happ
 - Without it: the active profile when that already is an online profile; otherwise the profile called after the slot; otherwise one created with the slot's name.
 - A created profile shares the ROM, language and sound pack of the profile the launch started on, has Developer Tools and Experimental Features on, and is selected for the launch. Its options come from the server: the launch connects once as the slot (and leaves), reads the Connected packet's `slot_data`, and stores that as the profile's options, seed and Death Link setting. A server that is unreachable, refuses the slot or holds slot data from another world version stops the launch with the reason in the app log.
 
-The slot data RotP reads (`parseSlotData`): `worldVersion` (must equal the app's), `seed`, `options` (a flat map of option name to string, number or boolean), `medallions` (`mire`, `turtleRock`), `deathLink` and `preRolled`. Every name in `options` is a key of the option catalog (`packages/randomizer/src/world/options/`); a name missing from the slot data keeps its baseline value. The keys:
+The slot data RotP reads (`parseSlotData`): `worldVersion` (the app's, or an older one listed as playing the same), `seed`, `options` (a flat map of option name to string, number or boolean), `medallions` (`mire`, `turtleRock`), `deathLink` and `preRolled`. Every name in `options` is a key of the option catalog (`packages/randomizer/src/world/options/`); a name missing from the slot data keeps its baseline value. The keys:
 
 ```text
 accessibility big_key_shuffle compass_shuffle dark_room_light_required death_link
