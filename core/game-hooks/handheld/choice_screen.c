@@ -4,6 +4,8 @@
 //
 // The answer is kept in the last byte the options have in recorded memory. The game clears that memory
 // when it starts, so it asks once a start.
+//
+// The app says whether the question may come: never in a race, since it moves everything after it.
 #include "handheld.h"
 #include "saving.h"
 #include "start_question.h"
@@ -29,10 +31,14 @@ bool ChoiceScreen_IsAsking(void) {
   return g_ram[kRam_Asked] == kAsked_Now;
 }
 
+static bool MayAsk(void) {
+  return !Calculation_IsRunning() && EM_ASM_INT({ return typeof window != 'undefined' && window.__mayAskHowToPlay && window.__mayAskHowToPlay() ? 1 : 0; });
+}
+
 bool GameHook_AsksHowToPlay(void) {
   if (!Handheld(kHandheld_ChoiceScreen) || g_ram[kRam_Asked] || submodule_index != kFirstTitleStep)
     return false;
-  if (!DialogueLineExists(kSaveMenuLine_Choice))
+  if (!DialogueLineExists(kSaveMenuLine_Choice) || !MayAsk())
     return false;
   g_ram[kRam_Asked] = kAsked_Now;
   StartQuestion_Open(kSaveMenuLine_Choice);
