@@ -9,6 +9,7 @@ import { addedLamps } from './added-lamps';
 import { addedPicture } from './added-picture';
 import { doorPixels } from './door-pixels';
 import { floorUnder } from './floor-under';
+import { fireGlow } from './fire-glow';
 import { flameLamps } from './flame-lamps';
 import { forgeLamps } from './forge-lamps';
 import { glassPixels } from './glass-pixels';
@@ -54,7 +55,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   const figures = findFigures(tiles, shown.words, levels.isStanding);
   markStandingFeet(draft.feet, { ...levels, isStanding: withoutFigures(levels.isStanding, figures) }, floor);
   markFigures(draft.feet, figures);
-  markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
+  markFires(draft.glow, fireGlow(lights.filter(isFire), pixelsOf));
   const packed = packScene(draft, shapeFigures(base, levels, figures), [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds), ...addedLamps(added, kinds)]);
   return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
 };

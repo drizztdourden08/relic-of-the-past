@@ -74,6 +74,7 @@ interface SceneLamp {
   isWindow?: boolean;
   isDoor?: boolean;
   isFire?: boolean;
+  coals?: string;
   top?: number;
   hours?: WindowHours;
 }

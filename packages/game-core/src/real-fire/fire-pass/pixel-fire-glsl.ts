@@ -9,7 +9,17 @@ const PIXEL_FIRE_GLSL = `float tongue(vec2 at, float middle, float wide, float t
   return 1.0 - abs(at.x - middle - bend) / max(side, 0.35) - up * 0.18;
 }
 
+float underPot(vec2 at, float size) {
+  float best = -1.0;
+  for (int one = -2; one <= 2; one += 1) {
+    float own = v_root.w + float(one) * 0.23, tall = v_shape.y * size * (1.0 - 0.16 * abs(float(one))) * (0.62 + 0.6 * noise(vec2(own * 47.0, u_time * 2.1)));
+    best = max(best, tongue(at, float(one) * 2.7, 2.3, tall, own));
+  }
+  return best;
+}
+
 float heatOf(vec2 at, float size) {
+  if (depthOf() == 1.0) return underPot(at, size);
   float seed = v_root.w, wide = v_shape.x * (0.45 + 0.55 * size), tall = v_shape.y * size * u_tall * (0.94 + 0.12 * mod(v_warm.w, 10.0));
   if (wide < 3.5) return tongue(at, 0.0, wide, tall * (0.86 + 0.28 * noise(vec2(seed * 53.0, u_time * 2.3))), seed);
   float best = tongue(at, 0.0, wide * 0.74, tall * (0.8 + 0.3 * noise(vec2(seed * 53.0, u_time * 1.9))), seed);
@@ -18,6 +28,7 @@ float heatOf(vec2 at, float size) {
 }
 
 float coreAt(vec2 at, float size) {
+  if (depthOf() == 1.0) return -1.0;
   float wide = v_shape.x * (0.45 + 0.55 * size), tall = v_shape.y * size * u_tall;
   float flick = noise(vec2(v_root.w * 71.0, u_time * 3.3));
   return tongue(at - vec2((flick - 0.5) * wide * 0.3, 0.6), 0.0, wide * 0.5, tall * (0.3 + 0.24 * flick), v_root.w + 0.13);
@@ -47,7 +58,7 @@ float smokeAt(vec2 at, float size) {
 vec4 fireColor(float heat, float core, float up) {
   vec3 hot = v_hot.rgb, white = mix(hot, vec3(1.0), 0.74), inner = min(hot * vec3(1.2, 1.16, 1.0), 1.0);
   vec3 middle = min(vec3(hot.r * 1.17, hot.g * 0.72, hot.b * 0.45), 1.0), outer = vec3(hot.r * 0.95, hot.g * 0.36, hot.b * 0.34);
-  float thin = 1.0 - 0.45 * smoothstep(0.35, 1.0, up);
+  float thin = 1.0 - (depthOf() == 1.0 ? 0.15 : 0.45) * smoothstep(0.35, 1.0, up);
   if (heat > 0.3 && core > 0.12) return vec4(white, 1.0) * 0.96;
   if (heat > 0.42) return vec4(inner, 1.0) * 0.88 * thin;
   if (heat > 0.19) return vec4(middle, 1.0) * 0.7 * thin;

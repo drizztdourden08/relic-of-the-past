@@ -1,0 +1,35 @@
+/* @layer bridge-wasm @kind data */
+const COAL_FIRE_GLSL = `bool isCoal(vec3 art) { return art.r > 0.3 && art.g < art.r * 0.82 && art.b < art.r * 0.5; }
+
+vec4 coalBed(vec2 cell, vec3 art, vec2 at) {
+  if (abs(at.x) > v_shape.x || abs(at.y) > v_shape.y || !isCoal(art)) return vec4(0.0);
+  float live = noise(cell * 0.31 + vec2(v_root.w * 30.0, u_time * 0.32)), warm = 0.4 * v_hot.w + 0.6 * live;
+  float level = floor(smoothstep(0.22, 0.78, warm) * 4.0 + 0.5) / 4.0;
+  vec3 tone = mix(art * vec3(0.84, 0.6, 0.5), min(art * vec3(1.12, 1.24, 1.1) + vec3(0.05, 0.05, 0.0), 1.0), level);
+  return vec4(tone, 1.0) * (0.66 + 0.2 * level);
+}
+
+vec4 coalSparks(vec2 at) {
+  if (v_bed.x < 0.0) return vec4(0.0);
+  vec4 all = vec4(0.0);
+  for (int one = 0; one < 3; one += 1) {
+    float own = v_bed.y * 57.0 + float(one) * 3.3;
+    if (one > 0 && hash(vec2(own, 2.0)) < 0.45) continue;
+    float age = clamp(v_bed.x * (1.0 + 0.5 * hash(vec2(own, 5.0))), 0.0, 1.0), rise = 1.0 - (1.0 - age) * (1.0 - age);
+    vec2 spark = vec2((hash(vec2(own, 1.0)) - 0.5) * 11.0 + (hash(vec2(own, 3.0)) - 0.5) * 9.0 * age + sin(age * 9.0 + own) * 0.8, hash(vec2(own, 4.0)) * 16.0 - 11.0 + rise * (11.0 + 8.0 * hash(vec2(own, 6.0))));
+    vec4 tone = vec4(mix(min(v_hot.rgb * 1.2, 1.0), v_hot.rgb * vec3(1.0, 0.4, 0.2), age), 1.0) * (1.0 - age * age);
+    float away = length(at - spark);
+    all = max(all, tone * (u_modern > 0.5 ? 1.0 - smoothstep(0.3, 0.62, away) : (isSame(floor(at), floor(spark)) ? 1.0 : 0.0)));
+  }
+  return all;
+}
+
+vec4 coalFire(vec2 at, vec2 cell, vec3 art, float size) {
+  vec4 spark = coalSparks(at), bed = coalBed(cell, art, local(cell - v_root.xy));
+  float halo = exp(-dot(at / vec2(9.0, 16.0), at / vec2(9.0, 16.0)) * 1.3) * 0.13 * (0.6 + 0.4 * v_hot.w);
+  vec4 glow = vec4(v_hot.rgb * vec3(1.0, 0.36, 0.18) * (u_modern > 0.5 ? halo : floor(halo * 40.0) / 40.0), 0.0);
+  return (spark + (bed + glow * (1.0 - bed.a)) * (1.0 - spark.a)) * size;
+}
+`;
+
+export { COAL_FIRE_GLSL };

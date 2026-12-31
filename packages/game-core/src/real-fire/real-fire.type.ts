@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
 type FireTone = readonly [red: number, green: number, blue: number];
 type FireBox = readonly [left: number, top: number, right: number, bottom: number];
-type FireCover = 'none' | 'grate' | 'wood';
+type FireCover = 'none' | 'pot' | 'wood' | 'coals' | 'cage';
 type FireWay = 'up' | 'right' | 'down' | 'left';
 
 interface FireShape {

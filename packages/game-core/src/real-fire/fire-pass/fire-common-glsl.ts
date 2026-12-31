@@ -31,9 +31,7 @@ float noise(vec2 at) {
   return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), part.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), part.x), part.y);
 }
 
-float turmoil(vec2 at) {
-  return noise(at) * 0.55 + noise(at * 2.03 + 7.1) * 0.29 + noise(at * 4.11 + 19.7) * 0.16;
-}
+bool isSame(vec2 one, vec2 other) { return all(equal(one, other)); }
 
 float depthOf() { return floor(v_shape.z / 2.0); }
 
@@ -63,9 +61,15 @@ bool isHidden(vec2 area) {
   return mask.r == 6u && (mask.g == 0u || u_cast[int(mask.g)].y > v_shape.w);
 }
 
+bool isPot(vec2 cell) {
+  vec2 at = local(cell - v_root.xy);
+  return length((at - vec2(0.0, 7.6)) / vec2(6.1, 6.0)) < 1.0 || at.y > 6.2;
+}
+
 bool isInFront(vec2 at, vec2 area, vec3 art) {
   float light = max(art.r, max(art.g, art.b));
-  if (depthOf() == 1.0) return light > 0.25;
+  if (depthOf() == 1.0) return light > 0.25 || isPot(area);
+  if (depthOf() == 4.0) return light > 0.45 && at.y < 17.3;
   return depthOf() == 2.0 && art.r > art.g * 1.05 && light > 0.36 && at.y < 3.5 + 4.0 * hash(vec2(floor(area.x), v_root.w));
 }
 
@@ -73,11 +77,12 @@ bool isInBed(vec2 area) { return area.x > v_bed.x && area.x < v_bed.z && area.y 
 
 vec4 emberAt(vec2 at, vec2 area, vec3 art, float size) {
   bool isWood = depthOf() == 2.0;
+  if (depthOf() == 1.0 && isPot(floor(area) + 0.5)) return vec4(v_hot.rgb * vec3(1.0, 0.46, 0.24), 0.7) * (at.y < 5.0 ? 0.42 * (1.0 - at.y / 5.0) : 0.0) * size;
   float near = 1.0 - smoothstep(0.0, isWood ? 9.5 : 14.0, length(at * vec2(1.25, 0.9)));
   float live = noise(area * 0.9 + vec2(v_root.w * 40.0, u_time * 0.7)), glow = near * (0.45 + 0.75 * live);
   float light = max(art.r, max(art.g, art.b));
   if (isWood && light > 0.36) glow *= 0.5;
-  if (depthOf() == 1.0) glow *= light > 0.25 ? 0.22 : 0.8;
+  if (depthOf() == 1.0) glow *= light > 0.25 ? 0.3 : 1.0 - smoothstep(1.5, 4.0, at.y);
   vec3 tone = mix(v_hot.rgb * vec3(0.95, 0.3, 0.2), v_hot.rgb * vec3(1.15, 0.82, 0.5), smoothstep(0.35, 0.95, glow));
   return vec4(tone, 0.85) * clamp(glow, 0.0, 1.0) * size;
 }
