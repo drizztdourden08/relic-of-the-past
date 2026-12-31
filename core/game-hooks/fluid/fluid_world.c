@@ -91,6 +91,7 @@ static void AskHostToKeepPlace(int place) {
 
 // |x| and |y|: how far the new place lies from the old one, so that the player stands still in the picture.
 static void TellHostOfArrival(int x, int y) {
+  Fluid_ViewArrived();
   EM_ASM({ if (Module.fluidHost) Module.fluidHost.arrived($0, $1, $2); }, Fluid_PlaceNow(), x, y);
 }
 
