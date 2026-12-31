@@ -27,7 +27,7 @@ const giveRooms = (module: EmscriptenModule, { rooms, taken }: GivenRooms): void
   lightRooms.added = lightRoomsOf(rooms);
   unseen.forEach((people) => { log.app(unseenText(people), 'warn'); });
   const inPlay = new Set(rooms.map(({ number }) => number));
-  const entrances = Object.entries(taken).filter(([, number]) => inPlay.has(number)).map(([key, number]) => [key, entranceOf(firstEntrance, number)]);
+  const entrances = Object.entries(taken).filter(([, number]) => inPlay.has(number)).map(([key, number]): [string, number] => [key, entranceOf(firstEntrance, number)]);
   Object.assign(heldTables, { given, indexes: tables.map(({ index }) => index), entrances: Object.fromEntries(entrances) });
 };
 

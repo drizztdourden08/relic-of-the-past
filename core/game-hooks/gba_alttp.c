@@ -15,8 +15,18 @@ uint32 g_gba_alttp_asset_sizes[kGbaAlttpAssetCount];
 static bool g_extra_dungeon_enabled;
 static const uint16 kNoDoors[] = {0xffff};
 
+// Set when the host turns the dungeon off while the player is inside. Its rooms come from here only, so
+// the next door would lead into a room of the original game. It goes off once he is out.
+static bool g_off_waits;
+
 void GbaAlttp_SetExtraDungeonEnabled(bool enabled) {
-  g_extra_dungeon_enabled = enabled;
+  g_off_waits = !enabled && GbaAlttp_IsPalaceActive();
+  if (!g_off_waits) g_extra_dungeon_enabled = enabled;
+}
+
+void GbaAlttp_SettleExtraDungeon(void) {
+  if (!g_off_waits || GbaAlttp_IsPalaceActive()) return;
+  g_off_waits = g_extra_dungeon_enabled = false;
 }
 
 bool GbaAlttp_IsExtraDungeonEnabled(void) {

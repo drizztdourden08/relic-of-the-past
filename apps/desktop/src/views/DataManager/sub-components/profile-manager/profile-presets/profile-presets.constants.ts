@@ -21,7 +21,7 @@ const ENHANCED_CONFIG_OVERRIDES: Partial<GameSettings> = {
   pixelPerfect: true,
   turnWhileDashing: true,
   collectItemsWithSword: true,
-  breakPotsWithSword: true,
+  breakPotsWithSword: ['master', 'tempered', 'golden'],
   skipIntroOnKeypress: true,
   showMaxItemsInYellow: true,
   moreActiveBombs: true,

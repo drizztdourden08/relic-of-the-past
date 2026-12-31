@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { brightnessOf, coloursOf } from '@rotp/mods';
 import { useModsStore } from '@app/stores/mods-store';
-import { COLOUR_TOKENS, DARK_TEXT_FROM, ON_COLOUR_TOKENS } from './useModColours.constants';
+import { COLOUR_TOKENS, DARK_TEXT_FROM, ON_COLOUR_TOKENS } from './mod-colours.constants';
 
 const useModColours = (): void => {
   const { found, running } = useModsStore();

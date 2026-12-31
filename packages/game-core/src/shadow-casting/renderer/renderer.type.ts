@@ -23,6 +23,13 @@ interface StandingCast {
   isRound: boolean;
 }
 
+interface LampSpot {
+  x: number;
+  y: number;
+  isCovered: boolean;
+  body: StandingCast | undefined;
+}
+
 type FrameMask = PlainPicture;
 
 interface LitPlace {
@@ -55,6 +62,7 @@ interface RoomLook {
   lamps: number;
   fire: number;
   hidesBeyond: boolean;
+  isClosing: boolean;
   day: RoomDay;
   plain: PlainPicture | null;
   waterOver: WaterOver | null;
@@ -78,6 +86,7 @@ interface LightFrame {
   blade?: FrameBlade | null;
   weather: FrameWeather;
   clock: FrameClock;
+  dim?: { isIris: boolean; bright: number };
   flame: FlameNow;
   drift?: readonly [x: number, y: number];
   time: number;
@@ -202,11 +211,11 @@ interface PictureLight {
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
-  place: number;
+  place: () => number;
   at: (name: string) => WebGLUniformLocation | null;
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
   SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

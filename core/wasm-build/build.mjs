@@ -73,11 +73,12 @@ const hookSrcs = [
   'gba_dark_link', 'gba_dark_link_aim', 'gba_dark_link_entry', 'gba_dark_link_moves', 'gba_dark_link_phases',
   'gba_dark_link_attacks', 'gba_dark_link_charge', 'gba_dark_link_strike', 'gba_dark_link_draw', 'gba_dark_link_scene',
   'gba_dark_link_colours', 'gba_dark_link_swords', 'gba_dark_link_intro',
-  'gba_room_object_replay', 'gba_room_tags', 'gba_arrow_pots', 'gba_hurt_pits', 'gba_push_blocks', 'gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
+  'gba_room_object_replay', 'gba_room_tags', 'gba_hurt_pits', 'gba_push_blocks', 'gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own', 'gba_staff_roll',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'game_time', 'blow_facts', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_blades', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'next_land', 'light_scene_plain', 'light_scene_price', 'shown_area', 'light_unpaint', 'light_unpaint_map', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
+  ...readdirSync(h('handheld')).filter((name) => name.endsWith('.c')).map((name) => `handheld/${name.slice(0, -2)}`),
 ].map((f) => h(`${f}.c`));
 
 const emMain = [

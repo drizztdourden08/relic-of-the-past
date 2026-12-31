@@ -6,6 +6,7 @@ import { PALACE_RULES } from '../tables/four-sword-palace';
 import { goalRulesOf } from '../goal-rules';
 import { gateEventRulesOf } from '../story-gate-rules';
 import { trickRulesOf } from '../tables/tricks';
+import { mazeRulesOf } from '../maze-rules';
 import { weathervaneRulesOf } from '../weathervane-rules';
 import { RULE_TABLES } from './register.constants';
 import type { World } from '../../world.type';
@@ -17,6 +18,7 @@ const ruleTablesOf = (world: World): readonly (readonly RuleEntry[])[] => [
   weathervaneRulesOf(world),
   ...(world.options.fourSwordPalace === true ? [PALACE_RULES] : []),
   ...(world.options.tricks === undefined ? [] : [trickRulesOf(world.options.tricks)]),
+  mazeRulesOf(world),
   ...(world.options.flying === undefined ? [] : [FLYING_RULES]),
   DUNGEON_DANGERS,
   goalRulesOf(world),

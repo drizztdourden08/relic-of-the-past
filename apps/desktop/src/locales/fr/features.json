@@ -76,7 +76,7 @@
   "feature.collectItemsWithSword.label": "Ramasser avec l'épée",
   "feature.collectItemsWithSword.message": "Permet de ramasser les objets (rubis, munitions, etc.) en les frappant de l'épée. Change le déroulement des combats : laissez désactivé pour la parité vanilla.",
   "feature.breakPotsWithSword.label": "Briser les pots à l'épée",
-  "feature.breakPotsWithSword.message": "Permet de briser les pots à l'épée pour en récupérer le contenu, au lieu de les examiner. Accélère la collecte : laissez désactivé pour la parité vanilla.",
+  "feature.breakPotsWithSword.message": "Les épées cochées brisent les pots quand vous les frappez.",
   "feature.moreActiveBombs.label": "Plus de bombes actives",
   "feature.moreActiveBombs.message": "Augmente la limite de bombes pour que davantage puissent exploser en même temps. Absent du jeu d'origine : laissez désactivé pour la parité vanilla.",
   "feature.disableLowHealthBeep.label": "Désactiver le bip de peu de cœurs",

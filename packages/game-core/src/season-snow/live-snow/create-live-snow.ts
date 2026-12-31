@@ -20,7 +20,7 @@ const footOf = ({ ground, bottom, height }: CoreCast): number => {
   return ground >= 0 && ground - bottom <= high + OVAL_REACH ? ground : bottom + high;
 };
 
-const rainOver = ({ core, rain }: SnowView): number => (core.isRaining ? 1 : rain);
+const rainOver = ({ core, rain }: SnowView): number => (core.hasRainLayer ? 1 : rain);
 
 const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
   const watch = createLandWatch(lands), ticksAt = createTicks(), now: { field: CoverFieldNow | null } = { field: null };

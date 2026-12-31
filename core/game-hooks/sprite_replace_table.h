@@ -113,5 +113,9 @@ void ReplaceWatch_FrameEnd(void);
 // |slot| in the last frame, the first one 0xff where nobody did.
 void ReplaceWatch_SetLight(bool on);
 const uint8 *ReplaceWatch_Owner(int slot);
+// A draw that makes several figures names each entry's: |number| from 1, |height| above the ground. The light
+// takes everything else one sprite drew for one body. FigureOf is 0 for an entry nobody named.
+void ReplaceWatch_Figure(const OamEnt *entry, uint8 number, uint8 height);
+uint8 ReplaceWatch_FigureOf(int slot, int *height);
 
 #endif  // GAME_HOOKS_SPRITE_REPLACE_TABLE_H

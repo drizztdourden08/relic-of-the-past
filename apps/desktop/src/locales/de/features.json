@@ -76,7 +76,7 @@
   "feature.collectItemsWithSword.label": "Gegenstände mit Schwert einsammeln",
   "feature.collectItemsWithSword.message": "Erlaubt, Gegenstände (Rubine, Munition usw.) durch Schlagen mit dem Schwert einzusammeln. Ändert den Kampfablauf; für Original-Parität aus lassen.",
   "feature.breakPotsWithSword.label": "Krüge mit Schwert zerschlagen",
-  "feature.breakPotsWithSword.message": "Erlaubt, Krüge mit dem Schwert zu zerschlagen und ihren Inhalt zu bekommen, statt sie zu untersuchen. Beschleunigt das Einsammeln; für Original-Parität aus lassen.",
+  "feature.breakPotsWithSword.message": "Die gewählten Schwerter zerschlagen Krüge mit einem Hieb.",
   "feature.moreActiveBombs.label": "Mehr aktive Bomben",
   "feature.moreActiveBombs.message": "Erhöht das Bombenlimit, damit mehr Bomben gleichzeitig explodieren können. Nicht im Originalspiel; für Original-Parität aus lassen.",
   "feature.disableLowHealthBeep.label": "Piepton bei wenig Herzen aus",

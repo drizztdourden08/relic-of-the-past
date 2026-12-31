@@ -5,10 +5,12 @@ import type { PathHidden } from '@rotp/features';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
 import type { AtlasGraph, AtlasMoves, HiddenWay, Possessions, RouteLock } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
+import type { PathStep } from '@app/stores/path-guide-store';
 
 interface PathAsk {
   target: string;
   isOpen: boolean;
+  tricks: string;
 }
 
 interface PathSpot {
@@ -55,6 +57,7 @@ interface PathLeg {
   beyond: readonly PathSpot[];
   jumps: readonly number[];
   end: PathEnd;
+  step: PathStep | null;
   atDoor: boolean;
   walk: number | null;
   screens: number;
@@ -103,6 +106,14 @@ interface LegDrawing {
   isShown: () => boolean;
 }
 
+interface ArrivalGoal { key: string; point: RibbonPoint }
+
+interface Arrival {
+  aim: (goal: ArrivalGoal | null, isSaid: boolean) => void;
+  forget: () => void;
+  reaches: (feet: RibbonPoint, seconds: number) => boolean;
+}
+
 interface PlaceWatch {
   look: (viewport: ViewportInfo) => boolean;
   wait: () => true;
@@ -124,6 +135,6 @@ interface PathFinder {
 }
 
 export type {
-  DrawnWay, IsWalked, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
+  Arrival, ArrivalGoal, DrawnWay, IsWalked, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
   PathReplySlip, PathSpot, PathStand, PlaceWatch, WorkerAtlas,
 };

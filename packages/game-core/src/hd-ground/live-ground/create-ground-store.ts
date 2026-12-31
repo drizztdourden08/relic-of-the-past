@@ -5,11 +5,11 @@ import type { GroundParts } from '../ground-surfaces';
 import { roomInSteps } from '../room-floors';
 import { changedCells } from './changed-cells';
 import { isMarked } from './is-marked';
-import { ALL_PARTS, KEPT_GROUNDS, STEP_BUDGET_MS } from './live-ground.constants';
+import { ALL_PARTS, KEPT_GROUNDS, PART_NAMES, STEP_BUDGET_MS } from './live-ground.constants';
 import type { BuildLand, ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
 
-const isOtherParts = (one: GroundParts, other: GroundParts): boolean => one.hasGrass !== other.hasGrass || one.hasStone !== other.hasStone || one.hasWalls !== other.hasWalls;
+const isOtherParts = (one: GroundParts, other: GroundParts): boolean => PART_NAMES.some((name) => one[name] !== other[name]);
 
 const createGroundStore = (): GroundStore => {
   const now: { known: KnownGround[]; coming: ComingGround | null; parts: GroundParts } = { known: [], coming: null, parts: ALL_PARTS };

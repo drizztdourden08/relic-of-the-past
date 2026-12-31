@@ -16,7 +16,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetCapacityProfile', 'WasmSetChestSlotOverride', 'WasmSetDeluxeEntrances', 'WasmSetDialogPacing', 'WasmSetDigSeconds', 'WasmSetDrop',
   'WasmSetDropChance', 'WasmSetDropOverride', 'WasmSetEnemyHarm', 'WasmSetEnemyHealth', 'WasmSetEnemyKeyHolder', 'WasmSetExtraDungeonEnabled',
   'WasmSetFeatures', 'WasmSetFeatures1', 'WasmSetFeatures2', 'WasmSetFlight', 'WasmSetFluteDigSpot', 'WasmSetFlyingTiles', 'WasmSetGateWord',
-  'WasmSetGroveBallRules', 'WasmSetGroveGames', 'WasmSetGrovePotRules', 'WasmSetGrovePrizeEvery', 'WasmSetHarmRules', 'WasmSetHostGateWord',
+  'WasmSetGroveBallRules', 'WasmSetGroveGames', 'WasmSetGrovePotRules', 'WasmSetGrovePrizeEvery', 'WasmSetHandheldOption', 'WasmSetHarmRules', 'WasmSetHostGateWord',
   'WasmSetJapaneseGraphic', 'WasmSetMazeFinds', 'WasmSetMazeMoves', 'WasmSetMazeRace', 'WasmSetMazeTiles', 'WasmSetMedallionGates',
   'WasmSetMinigameChests', 'WasmSetMinigameItem', 'WasmSetMinigameList', 'WasmSetMinigamePrices', 'WasmSetMinigamePrizeOverride',
   'WasmSetModHooks', 'WasmSetModAnswers', 'WasmSetModEnemies', 'WasmSetModItems', 'WasmSetModLines', 'WasmSetModPeople', 'WasmSetModRooms', 'WasmSetModSprite', 'WasmSetModTable',

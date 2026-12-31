@@ -5617,11 +5617,8 @@ uint8 ThievesAttic_DrawLightenedHole(uint16 pos6, uint16 a, Point16U *pt) {  // 
 }
 
 uint8 HandleItemTileAction_Dungeon(uint16 x, uint16 y) {  // 81dabb
-  if (!(link_item_in_hand & 2) && !GbaAlttp_SwordBreaksPots()) {
-    if (!(enhanced_features0 & kFeatures0_BreakPotsWithSword) ||
-        button_b_frames == 0 || link_sword_type == 1)
-      return 0;
-  }
+  if (!(link_item_in_hand & 2) && !GameHook_SwordBreaksPots())
+    return 0;
   uint16 pos = (y & 0x1f8) * 8 + x + (link_is_on_lower_level ? 0x1000 : 0);
   uint16 tile = dung_bg2_attr_table[pos];
   if ((tile & 0xf0) == 0x70) {

@@ -9,5 +9,7 @@ export { saveRandomizerState } from './save-randomizer-state';
 export { loadRandomizerState } from './load-randomizer-state';
 export { saveRoomState } from './save-room-state';
 export { loadRoomState } from './load-room-state';
+export { saveRoomGreeting } from './save-room-greeting';
+export { loadRoomGreeting } from './load-room-greeting';
 export { readInputProfiles } from './read-input-profiles';
 export { writeInputProfiles } from './write-input-profiles';

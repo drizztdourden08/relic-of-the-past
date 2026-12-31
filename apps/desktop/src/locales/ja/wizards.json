@@ -111,7 +111,6 @@
   "profile.palace.label": "フォーソードの神殿",
   "profile.palace.description": "GBA版の追加ダンジョンを加えます。",
   "profile.palace.no-rom": "追加ダンジョンを加えるにはGBAのROMを取り込んでください。",
-  "profile.palace.no-experimental": "追加ダンジョンを加えるには実験的機能をオンにしてください。",
   "profile.palace.vanilla": "バニラのプリセットでは追加ダンジョンはオフのままです。",
   "profile.preset.enhanced": "拡張",
   "profile.preset.vanilla": "オリジナル",

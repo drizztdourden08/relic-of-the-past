@@ -5,6 +5,7 @@ import { STANDS_AT } from './stands-at';
 const LAMPS_FRAG = `#version 300 es
 precision highp float;
 #define MAX_LAMPS 40
+#define TORCH_STEPS 90
 in vec2 v_at;
 out vec4 o_lamps;
 uniform highp sampler2D u_surface;

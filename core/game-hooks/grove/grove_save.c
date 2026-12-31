@@ -7,6 +7,7 @@ enum {
   kBestShift = 10,       // above the bits of the seed's items (minigame_lists.c)
   kMostRounds = 31,
   kFirstWin = 1 << 15,
+  kPlainWallet = 999,
 };
 
 static uint16 *Won(bool dark) { return (uint16 *)(g_ram + SRM_GROVE_WON + dark * 2); }
@@ -29,3 +30,8 @@ void Grove_CountTry(bool dark) { g_ram[SRM_GROVE_TRIES + dark]++; }
 
 // The counter runs up to it, and stops at what the wallet holds (hud.c).
 void Grove_Pay(int rupees) { link_rupees_goal += rupees; }
+
+int Grove_MostWon(int stake) {
+  int most = GameHook_WalletMax(enhanced_features0 & kFeatures0_CarryMoreRupees ? kGrove_MostRupees : kPlainWallet);
+  return most > stake ? most : stake;
+}

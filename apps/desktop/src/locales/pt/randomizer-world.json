@@ -38,7 +38,7 @@
   "desc.death_link": "Morrer manda também todos os outros da sessão para a morte.",
   "desc.dungeon_prize_shuffle": "Os pingentes e os cristais passam de uma masmorra para outra.",
   "desc.flute_dig_spot": "A seed escolhe o quadrado do Bosque assombrado onde a pá desenterra o item. Desativado, ele fica no quadrado original.",
-  "desc.four_sword_palace": "Adiciona à seed a masmorra extra da versão de GBA e seus cinco locais. Requer uma ROM de GBA importada e a opção Masmorra extra.",
+  "desc.four_sword_palace": "Adiciona à seed a masmorra extra da versão de GBA e seus locais. Requer uma ROM de GBA importada.",
   "desc.heart_cap": "Os corações que um limite mais baixo retira da seed voltam como rupias para pegar.",
   "desc.hints": "Os ladrilhos telepáticos e os contadores de histórias do Mundo Sombrio dizem a você onde estão os itens. Ativado mistura frases sem dica, Completo dá só dicas.",
   "desc.include_npc_checks": "As recompensas de personagens, chefes e eventos da história entram na mistura.",

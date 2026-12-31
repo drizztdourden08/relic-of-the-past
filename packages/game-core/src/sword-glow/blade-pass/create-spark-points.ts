@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { createProgram } from '../../webgl/gl-helpers';
+import { createProgram, onNeed } from '../../webgl/gl-helpers';
 import { PASS_LABEL, SPARK_FLOATS, STAR_MARK } from './blade-pass.constants';
 import type { SparkDraw } from './blade-pass.type';
 import { SPARK_FRAG, SPARK_VERT } from './spark-shaders';
@@ -14,11 +14,12 @@ const createSparkPoints = (gl: WebGL2RenderingContext): { draw: (draw: SparkDraw
   if (!program) return null;
   const buffer = gl.createBuffer();
   const at = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
-  const places = { spark: gl.getAttribLocation(program, 'a_spark'), frame: at('u_frame'), pixel: at('u_pixel'), edge: at('u_edge'), shine: at('u_shine'), power: at('u_power') };
+  const known = onNeed(() => ({ spark: gl.getAttribLocation(program, 'a_spark'), frame: at('u_frame'), pixel: at('u_pixel'), edge: at('u_edge'), shine: at('u_shine'), power: at('u_power') }));
   return {
     draw: (draw) => {
       const { sparks, look, power, view } = draw;
       if (sparks.length === 0) return;
+      const places = known.get();
       gl.useProgram(program);
       gl.uniform2f(places.frame, view.width, view.height);
       gl.uniform1f(places.pixel, gl.drawingBufferWidth / view.width);

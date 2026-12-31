@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useT, useText } from '@drizztdourden08/brock-react';
 import type { ControlsGame } from '@drizztdourden08/brock-input/renderer';
-import { controlSchemeOf, experimentalFeaturesEnabled } from '@rotp/features';
+import { controlSchemeOf } from '@rotp/features';
 import { DISABLED_SETTING_MESSAGES } from '@app/settings-controls/disabled-setting-messages.constants';
 import { isMobileHost } from '@app/platform/is-mobile-host';
 import { buildControlsTabs } from './build-controls-tabs';
@@ -22,17 +22,16 @@ const useControlsGame = ({ settings, onChange }: UseControlsArgs): ControlsGame 
   const text = useText();
   const cheatsOffMessage = text(DISABLED_SETTING_MESSAGES.cheatsEnabled ?? '');
   const scheme = controlSchemeOf(settings);
-  const experimental = experimentalFeaturesEnabled(settings);
   const { touchControls: touch } = settings;
   const t = useT();
   const mobile = isMobileHost();
   const assignments = settings.modernScheme.assignments;
   const functions = useMemo(() => effectiveFunctionMappings(settings.functionMappings), [settings.functionMappings]);
-  const clashes = useStoredClashes(settings, experimental && scheme === 'modern');
+  const clashes = useStoredClashes(settings, scheme === 'modern');
   const { verbs, extraVerbs } = useExtraVerbs(settings, functions);
 
   return useMemo(() => ({
-    tabs: buildControlsTabs({ settings, scheme, experimental, touch, mobile, assignments, functions, clashes, extraVerbs, onChange, cheatsOffMessage, t, text }),
+    tabs: buildControlsTabs({ settings, scheme, touch, mobile, assignments, functions, clashes, extraVerbs, onChange, cheatsOffMessage, t, text }),
     verbs,
     labels: controlsLabels(t),
     keyboardDefaults: KEYBOARD_DEFAULTS,
@@ -41,7 +40,7 @@ const useControlsGame = ({ settings, onChange }: UseControlsArgs): ControlsGame 
     listenerExtra: mobile ? touchListenerExtra(t, text) : undefined,
     listenerFullscreen: mobile ? touchListenerFullscreen : undefined,
     extraDevices: mobile ? touchExtraDevices(t) : undefined,
-  }), [settings, scheme, experimental, touch, mobile, assignments, functions, clashes, extraVerbs, verbs, onChange, cheatsOffMessage, t]);
+  }), [settings, scheme, touch, mobile, assignments, functions, clashes, extraVerbs, verbs, onChange, cheatsOffMessage, t]);
 };
 
 export { useControlsGame };

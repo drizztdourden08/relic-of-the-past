@@ -12,7 +12,7 @@ import app_ja_errors from '../../src/locales/ja/errors.json';
 import app_ja_features from '../../src/locales/ja/features.json';
 import app_ja_game_labels from '../../src/locales/ja/game-labels.json';
 import app_ja_game_states from '../../src/locales/ja/game-states.json';
-import app_ja_gba_differences from '../../src/locales/ja/gba-differences.json';
+import app_ja_gba from '../../src/locales/ja/gba.json';
 import app_ja_hide_and_seek from '../../src/locales/ja/hide-and-seek.json';
 import app_ja_home_link from '../../src/locales/ja/home-link.json';
 import app_ja_hub_contracts from '../../src/locales/ja/hub-contracts.json';
@@ -121,7 +121,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'features', kind: 'app', messages: app_ja_features },
   { locale: 'ja', namespace: 'game-labels', kind: 'app', messages: app_ja_game_labels },
   { locale: 'ja', namespace: 'game-states', kind: 'app', messages: app_ja_game_states },
-  { locale: 'ja', namespace: 'gba-differences', kind: 'app', messages: app_ja_gba_differences },
+  { locale: 'ja', namespace: 'gba', kind: 'app', messages: app_ja_gba },
   { locale: 'ja', namespace: 'hide-and-seek', kind: 'app', messages: app_ja_hide_and_seek },
   { locale: 'ja', namespace: 'home-link', kind: 'app', messages: app_ja_home_link },
   { locale: 'ja', namespace: 'hub-contracts', kind: 'app', messages: app_ja_hub_contracts },

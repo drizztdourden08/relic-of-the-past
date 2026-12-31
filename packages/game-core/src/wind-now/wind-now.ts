@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { isPicturePartOn } from '@rotp/features';
 import { gameTime } from '../game-time';
 import { weatherNow } from '../hd-weather/weather-now';
 import { liveSettingsNow } from '../live-settings/live-settings-now';
@@ -12,9 +13,9 @@ const wind = createWind();
 const windNow = {
   ...wind,
   step: ({ time, middle, mainModule }: WindStep): WindAir => {
-    const { lightDayMinutes } = liveSettingsNow() ?? DEFAULT_SETTINGS, { rain, gloom } = weatherNow.latest();
-    const hours = gameTime.tick({ time, dayMinutes: lightDayMinutes, isPlaying: PLAYED_MODULES.has(mainModule) });
-    const air = wind.next({ hours, time, middle, shower: Math.max(rain, gloom), seed: gameTime.seed() });
+    const settings = liveSettingsNow() ?? DEFAULT_SETTINGS, { rain, gloom } = weatherNow.latest();
+    const hours = gameTime.tick({ time, dayMinutes: settings.lightDayMinutes, isPlaying: PLAYED_MODULES.has(mainModule) });
+    const air = wind.next({ hours, time, middle, shower: Math.max(rain, gloom), seed: gameTime.seed(), isSteady: !isPicturePartOn(settings, 'wind') });
     weatherNow.setAir(air);
     return air;
   },
