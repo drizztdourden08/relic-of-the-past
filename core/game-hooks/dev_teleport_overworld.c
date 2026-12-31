@@ -85,7 +85,7 @@ static int LoadArea(int screen) {
   main_module_index = kModulePreOverworld;
   submodule_index = 0;
   subsubmodule_index = 0;
-  int code = DevTeleport_RunUntilPlay(kLoadCap);
+  int code = DevTeleport_RunLoad(kLoadCap);
   // The game goes on noting the quarters Link sees under the room he left. The word of kDoorwayRoom
   // would lie past the rooms, on the event byte of the first area.
   dungeon_room_index = left_room < kSavedRooms ? left_room : kHomeRoom;
@@ -109,7 +109,7 @@ static int LoadSpecial(const SpecialEntry *e) {
   submodule_index = kSubmoduleSpecialEntry;
   subsubmodule_index = 0;
   main_module_index = MODULE_OVERWORLD_SPECIAL_AREA;
-  return DevTeleport_RunUntilPlay(kLoadCap);
+  return DevTeleport_RunLoad(kLoadCap);
 }
 
 static bool IsOnArea(int screen) {

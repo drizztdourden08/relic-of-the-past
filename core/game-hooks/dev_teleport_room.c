@@ -63,7 +63,7 @@ static int LoadEntrance(int entrance, int flags) {
     follower_indicator = follower;
     Follower_Initialize();
   }
-  return DevTeleport_RunUntilPlay(kLoadCap);
+  return DevTeleport_RunLoad(kLoadCap);
 }
 
 // What Module_PreDungeon does after it loaded the palettes: the fixed colour of a lit or
@@ -99,7 +99,7 @@ static int WarpTo(int room) {
   BYTE(dungeon_room_index_prev) = (uint8)dungeon_room_index;
   BYTE(dungeon_room_index) = (uint8)room;
   HandleLayerOfDestination();
-  int code = DevTeleport_RunUntilPlay(kLoadCap);
+  int code = DevTeleport_RunLoad(kLoadCap);
   if (code != kDevTp_Ok) return code;
   Dungeon_LoadPalettes();
   if (link_is_bunny) LoadGearPalettes_bunny();

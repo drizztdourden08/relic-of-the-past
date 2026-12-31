@@ -1,6 +1,15 @@
 /* @layer renderer-stores @kind types */
 import type { MinimapSettings, WorldMapPin } from '@rotp/features';
 
+/** What the GBA options change on the HUD and the item menu in the game's own look. */
+interface OriginalHudLook {
+  itemByHearts: boolean;
+  noLifeWord: boolean;
+  tightMenu: boolean;
+  brackets: boolean;
+  bottlesApart: boolean;
+}
+
 interface HudSettings {
   mode: 'original' | 'enhanced';
   style: 'vanilla' | 'modern';
@@ -16,6 +25,7 @@ interface HudSettings {
   buttonSize: number;
   showMaxInYellow: boolean;
   pauseWords: boolean;
+  originalLook: OriginalHudLook;
   minimap: MinimapSettings;
   hasOwnMaps: boolean;
   movesMapWater: boolean;
@@ -27,4 +37,4 @@ interface HudSettingsStore extends HudSettings {
   setHudSettings: (patch: Partial<HudSettings>) => void;
 }
 
-export type { HudSettingsStore };
+export type { HudSettingsStore, OriginalHudLook };
