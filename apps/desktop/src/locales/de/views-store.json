@@ -43,5 +43,8 @@
   "kind.names": "Namenspaket",
   "unavailable": "Der Hookshop ist in dieser Version der App nicht verfügbar.",
   "kind.hud": "HUD-Paket",
-  "kind.sprites": "Sprite-Paket"
+  "kind.sprites": "Sprite-Paket",
+  "review.waiting": "{count, plural, one {# Paket wartet auf eine Prüfung} other {# Pakete warten auf eine Prüfung}}",
+  "review.open": "Zu den Prüfungen",
+  "review.count": "{count} zu prüfen"
 }

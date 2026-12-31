@@ -6,6 +6,7 @@ import { GameSessionContext } from '@app/contexts/game-session-context';
 import { useLiveAspect } from '@app/hooks/useLiveAspect';
 import { useLeaveGuard } from '@app/language-editor/behavior/persistence/useLeaveGuard';
 import type { AppSettings } from '@app/settings.type';
+import { usePackReviewNotice } from '@app/pack-reviews';
 import { useOrientationLock } from '@app/hooks/useOrientationLock';
 import { isMobileHost } from '@app/platform/is-mobile-host';
 import { gameI18n } from '@app/shell/game-locale';
@@ -34,6 +35,7 @@ const MainWindowSession = (props: GameSessionProps) => {
   useBuildInfoAtStart();
   const value = useGameSessionValue();
   useGameLocale(value.profileMgmt.activeProfile?.language);
+  usePackReviewNotice(value.profileMgmt.loadingProfile !== null);
   return (
     <GameSessionContext.Provider value={value}>
       {children}
