@@ -2,13 +2,12 @@
 import type { EntityLights } from '../../entity-light-types';
 import type { MovingLight } from '../../shadow-casting/moving-lights/moving-lights.type';
 import type { SpriteGlow } from '../../shadow-casting/renderer';
-import { faintKindId } from './faint-kind-id';
+import { kindIdIn } from './kind-id-in';
 import { GUARD_LAMP, WIDEST_HAND_PX } from './light-source.constants';
 import type { Burning, ShineIn } from './light-source.type';
-import { ownKindId } from './own-kind-id';
 
 const lightOf = (id: string, { light, spot, way, carrier, ground, share }: Burning, { entities, isDark }: ShineIn): MovingLight | null => {
-  const kind = (isDark ? faintKindId(light) : null) ?? ownKindId(light);
+  const kind = kindIdIn(light, isDark);
   if (kind === null) return null;
   const ahead = light.spot.ahead;
   const x = spot.x + (way?.[0] ?? 0) * ahead, y = spot.y + (way?.[1] ?? 0) * ahead;
