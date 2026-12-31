@@ -32,6 +32,7 @@
 #include "run_clock.h"
 #include "save_bytes.h"
 #include "wallet_cheat.h"
+#include "mods/mod_hooks.h"
 
 #define srm_wallet_ladder_index (*(uint8 *)(g_ram + SRM_WALLET_LADDER_INDEX))
 #define srm_empty_rung(family) (*(uint8 *)(g_ram + SRM_EMPTY_RUNG + (family)))
@@ -175,7 +176,7 @@ int GameHook_CapacityMax(int kind, int level) {
 // Custom meter under the gate stands on the empty rung, where no use is payable, or the lamp burns at
 // a true quarter (cut_quarter_magic.c).
 uint8 GameHook_MagicCost(uint8 item, uint8 cost) {
-  if (!FamilyCustom(kFamily_Meter) || FamilyRung(kFamily_Meter) != 0) return CutQuarterMagic_Cost(item, cost);
+  if (!FamilyCustom(kFamily_Meter) || FamilyRung(kFamily_Meter) != 0) return Mods_MagicCost(item, CutQuarterMagic_Cost(item, cost));
   return MAGIC_COST_UNPAYABLE;
 }
 

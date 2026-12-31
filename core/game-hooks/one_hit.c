@@ -11,6 +11,7 @@
 #include "game_hooks_internal.h"
 #include "enemies/enemy_numbers.h"
 #include "minigames/seed_tables.h"
+#include "mods/mod_hooks.h"
 #include "one_hit.h"
 #include "save_bytes.h"
 #include "session_marks.h"
@@ -85,6 +86,7 @@ uint8 GameHook_OneHitDamage(uint8 dmg) {
 }
 
 uint8 GameHook_OneHitFall(uint8 dmg) {
+  dmg = Mods_Fall(dmg);
   return (g_seed.rules & kRule_FallCounts) ? AllThatIsLeft(dmg) : dmg;
 }
 

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import { fitLayer } from '../gl-passes';
 import { clearLayer } from './clear-layer';
 import { drawCast } from './draw-cast';
@@ -21,7 +22,7 @@ const drawTints = (renderer: Renderer, frame: LightFrame, shown: readonly ShownP
   }
   gl.enable(gl.BLEND);
   gl.blendEquation(gl.MAX);
-  for (const part of shown) for (const cast of part.place.casts) drawCast(renderer, { part, cast, light, frame, target, use: 'tint' });
+  for (const part of lightSwitches.figureShadows ? shown : []) for (const cast of part.place.casts) drawCast(renderer, { part, cast, light, frame, target, use: 'tint' });
   gl.disable(gl.BLEND);
   gl.blendEquation(gl.FUNC_ADD);
 };

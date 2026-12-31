@@ -32,7 +32,7 @@ const TEXT_FIELDS = [
 const MAP_FIELDS = [
   'overworldMapState', 'dungeonFloor', 'dungeonIdx', 'roomIndex', 'currentFloor', 'dungeonInitState',
   'overworldScreenIndex', 'isIndoors', 'isDarkWorld', 'overworldAreaIndex', 'whichEntrance', 'linkLayer', 'linkX', 'linkY',
-  'linkFacing',
+  'linkFacing', 'doorArea', 'isLargeArea',
 ] as const satisfies readonly (keyof MapState)[];
 
 const FLOOR_INDICATOR_FIELDS = ['timer', 'isVisible'] as const satisfies readonly (keyof FloorIndicatorState)[];

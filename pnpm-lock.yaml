@@ -952,6 +952,8 @@ importers:
         specifier: workspace:*
         version: link:../roms
 
+  packages/mod-rules: {}
+
   packages/mods:
     dependencies:
       '@drizztdourden08/brock-core':
