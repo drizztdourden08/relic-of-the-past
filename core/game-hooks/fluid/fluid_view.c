@@ -137,7 +137,11 @@ static void KeepToCameraRange(BgLayer *bg) {
   }
 }
 
+// The tilted map of the world covers the whole screen, and its marks stand on it and not in the land.
+static bool IsMapShown(void) { return main_module_index == MODULE_MENU && (BGMODE_copy & 7) == 7; }
+
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
+  if (IsMapShown()) return;
   bool land = module == MODULE_OVERWORLD || (module == kModule_SpecialArea && s_known);
   if (!Fluid_MovesView() || !(land || module == MODULE_DUNGEON) || !(s_known || Fluid_SeesBeyond())) return;
   if (!land && !Fluid_LayRoom()) return;
