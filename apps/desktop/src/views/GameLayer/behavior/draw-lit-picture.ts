@@ -16,11 +16,12 @@ const drawLitPicture = ({ lit, project, picture, isClean, roomWater, step, time 
   const { viewLeft, viewTop } = viewOrigin(viewport);
   const { blackLeft, blackTop, blackRight, blackBottom } = viewport;
   const { width: across, height: down } = core.mask;
+  if (across === 0 || down === 0) return 'none';
   const { width, height } = litSize(picture, pictureStep.longestSide);
   lit.renderer.resize(width, height);
   lit.renderer.setQuality(pictureStep.quality);
   return lit.live.draw({
-    project, core, time, clock: clockNow(),
+    project, core, time, clock: clockNow(), sword: lit.sword.now(),
     view: {
       picture: roomWater?.() ?? picture, isClean, waterOver: roomWater, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, width: across, height: down,
       drawnBox: [blackLeft, blackTop, across - blackRight, down - blackBottom], goesOn: landGoesOn(),
