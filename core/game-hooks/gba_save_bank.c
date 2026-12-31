@@ -72,16 +72,6 @@ void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on) {
   palace_file_flags = on ? (palace_file_flags | flag) : (palace_file_flags & ~flag);
 }
 
-int GbaAlttp_PalaceFileField(int shift) {
-  return GbaAlttp_IsBankRoom(kBankFirstRoom) ? (palace_file_flags >> shift) & kGbaPalaceFieldMask : 0;
-}
-
-void GbaAlttp_SetPalaceFileField(int shift, int value) {
-  if (!GbaAlttp_IsBankRoom(kBankFirstRoom))
-    return;
-  palace_file_flags = (uint16)((palace_file_flags & ~(kGbaPalaceFieldMask << shift)) | (value & kGbaPalaceFieldMask) << shift);
-}
-
 uint16 *SaveDungInfoFor(int room) {
   // Gated on the same predicate as every bank behaviour: with the dungeon absent or disabled,
   // every id - including glitched out-of-range ones - indexes the original array exactly as

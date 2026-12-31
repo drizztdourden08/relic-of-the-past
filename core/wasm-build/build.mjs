@@ -67,7 +67,7 @@ const hookSrcs = [
   'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_dark_mask_room', 'gba_room_objects', 'gba_vertical_door', 'gba_room_fade',
   'gba_boss', 'gba_boss_music', 'gba_boss_helmasaur', 'gba_boss_helmasaur_eye', 'gba_boss_mothula', 'gba_boss_mothula_circle', 'gba_boss_mothula_bees', 'gba_boss_mothula_draw',
   'gba_boss_arrghus', 'gba_boss_arrghus_swim', 'gba_boss_arrghi', 'gba_boss_blind', 'gba_boss_blind_intro', 'gba_boss_blind_rounds', 'gba_boss_blind_head',
-  'gba_person', 'gba_quest_rooms', 'gba_lumberjack', 'gba_lumberjack_record', 'gba_riddle_catch', 'gba_quest_receipt', 'gba_hurricane_spin', 'gba_hurricane_move', 'gba_carvings', 'gba_basket_panel',
+  'gba_person', 'gba_quest_rooms', 'gba_lumberjack', 'gba_lumberjack_record', 'gba_riddle_catch', 'gba_quest_receipt', 'gba_carvings', 'gba_basket_panel',
   'gba_hosted_sprites', 'gba_like_like', 'gba_sound_ids', 'gba_room_sprite_palettes', 'gba_room_overlords',
   'gba_shield_shop', 'gba_mirror_shelf', 'gba_entrance_palace', 'gba_tones', 'gba_side_chambers', 'gba_dungeon_items',
   'gba_dark_link', 'gba_dark_link_aim', 'gba_dark_link_entry', 'gba_dark_link_moves', 'gba_dark_link_phases',

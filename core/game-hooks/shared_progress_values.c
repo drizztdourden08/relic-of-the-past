@@ -3,7 +3,7 @@
 // the ammunition mixed in, a refill still on its way to its counter. Read here as one number each, and written
 // back the way the receipt of that item writes it, so the host's table can merge plain numbers.
 #include "game_hooks_internal.h"
-#include "gba_alttp.h"
+#include "handheld/riddle_file.h"
 #include "mushroom_held.h"
 #include "num_util.h"
 #include "shared_progress.h"
@@ -77,7 +77,7 @@ void SharedValues_Read(uint8 *out) {
   for (int i = 0; i < kRungs; i++) out[kAt_Rungs + i] = (uint8)GameHook_CapacityRungOf(i);
   out[kAt_HeartPieces] = (uint8)HeartPieces();
   out[kAt_Bottles] = (uint8)Bottles();
-  out[kAt_Riddle] = (uint8)GbaAlttp_PalaceFileField(kGbaPalaceFieldRiddle);
+  out[kAt_Riddle] = (uint8)RiddleFile_Current();
   out[kAt_Bombs] = WithRefill(0, link_item_bombs, link_bomb_filler, link_bomb_upgrades);
   out[kAt_Arrows] = WithRefill(1, link_num_arrows, link_arrow_filler, link_arrow_upgrades);
   PutU16(out, kAt_Rupees, (uint16)Rupees());
@@ -150,5 +150,5 @@ void SharedValues_Write(uint8 kind, uint8 value, int at) {
   if (at == kAt_Mushroom) SetMushroom(value != 0);
   if (at == kAt_Powder && value) SetPouch(kSlot_Powder, kReceive_Powder);
   if (at == kAt_Shovel && value && link_item_flute == 0) link_item_flute = kFlute_Shovel;
-  if (at == kAt_Riddle) GbaAlttp_SetPalaceFileField(kGbaPalaceFieldRiddle, value);
+  if (at == kAt_Riddle) RiddleFile_SetCurrent(value);
 }

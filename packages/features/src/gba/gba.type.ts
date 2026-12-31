@@ -41,8 +41,15 @@ interface GbaEntry {
   isBuilt: boolean;
 }
 
+interface GbaCompanion {
+  id: string;
+  value: GbaValue;
+  brings: string;
+  as: GbaValue;
+}
+
 type GbaPreset = 'original' | 'cartridge' | 'everything';
 
 export type {
-  GbaControl, GbaEntry, GbaGroup, GbaHome, GbaNeed, GbaPreset, GbaSeedRole, GbaSettings, GbaStore, GbaValue, GbaValues, SharedGbaKey,
+  GbaCompanion, GbaControl, GbaEntry, GbaGroup, GbaHome, GbaNeed, GbaPreset, GbaSeedRole, GbaSettings, GbaStore, GbaValue, GbaValues, SharedGbaKey,
 };
