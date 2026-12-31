@@ -28,6 +28,7 @@ const APP_CHANNELS = defineChannels({
   hubMe: invoke<RotpInvoke['hub:me']>()('hub:me'),
   submitSanctuaryReport: invoke<RotpInvoke['sanctuary:submitReport']>()('sanctuary:submitReport'),
   storeDuplicate: invoke<RotpInvoke['store:duplicate']>()('store:duplicate'),
+  packReviews: invoke<RotpInvoke['store:packReviews']>()('store:packReviews'),
   startLanDiscovery: invoke<RotpInvoke['lan:discovery:start']>()('lan:discovery:start'),
   stopLanDiscovery: invoke<RotpInvoke['lan:discovery:stop']>()('lan:discovery:stop'),
   getFirewallStatus: invoke<RotpInvoke['lan:firewall:status']>()('lan:firewall:status'),

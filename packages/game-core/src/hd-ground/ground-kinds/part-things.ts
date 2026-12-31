@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { createSpread } from './create-spread';
 import { eachInTile } from './each-in-tile';
-import { KIND, PIXELS_PER_STEP, SMALL_THING_PX } from './ground-kinds.constants';
+import { SURFACE } from '../ground-surfaces';
+import { DOT, KIND, PIXELS_PER_STEP, SMALL_THING_PX } from './ground-kinds.constants';
 import type { KindsDraft, KindsStep, Spread } from './ground-kinds.type';
 import { kindSet } from './kind-set';
 import { addKnownRim } from './known-rim';
@@ -17,12 +18,14 @@ const seedBig = (draft: KindsDraft, spread: Spread, solid: Uint8Array): void => 
 
 const partThings = (draft: KindsDraft): KindsStep => {
   const { kinds } = draft, solid = kindSet(KIND.solid, KIND.bush), spread = createSpread({ draft, joins: solid, isWide: true });
-  let isSeeded = false;
+  const hasDots = draft.looks.some((look) => look.surface === SURFACE.forestFloor);
+  const isDot = (piece: Int32Array): boolean => hasDots && piece.length <= DOT.most && piece.every((at) => (draft.entries[at] ?? 0) >= DOT.first && (draft.entries[at] ?? 0) <= DOT.last);
+  let isSeeded = false, isSpread = false;
   const markSmall = (): void => {
     for (let at = 0; at < kinds.length; at += 1) {
       if (kinds[at] !== KIND.solid || spread.reached[at]) continue;
       const piece = spread.pieceFrom(at);
-      if (piece.length <= SMALL_THING_PX) for (const own of piece) kinds[own] = KIND.detail;
+      if (piece.length <= SMALL_THING_PX) for (const own of piece) kinds[own] = isDot(piece) ? KIND.grass : KIND.detail;
     }
   };
   return () => {
@@ -32,9 +35,12 @@ const partThings = (draft: KindsDraft): KindsStep => {
       isSeeded = true;
       return false;
     }
-    const isDone = spread.goOn(PIXELS_PER_STEP);
-    if (isDone) markSmall();
-    return isDone;
+    if (isSpread) {
+      markSmall();
+      return true;
+    }
+    isSpread = spread.goOn(PIXELS_PER_STEP);
+    return false;
   };
 };
 
