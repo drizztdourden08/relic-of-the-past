@@ -57,6 +57,8 @@
   "ground-floors.description": "Böden in Häusern, Höhlen und Dungeons",
   "ground-walls.label": "Wände und Klippen",
   "ground-walls.description": "Klippen, Höhlenwände und Dungeonmauern, mit etwas Moos unter dem Gras",
+  "ground-spikes.label": "Bodenstacheln und Gleitfallen",
+  "ground-spikes.description": "Stacheln kommen aus dem Boden des Raums, Fallen sind aus Stahl und Messing, mit Funken an der Wand",
   "water-open.label": "Seen und Flüsse",
   "water-open.description": "Wellen, Ringe und Spiegelbilder im Freien",
   "water-falls.label": "Wasserfälle",

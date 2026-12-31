@@ -21,6 +21,7 @@ enum {
   kUpgrade_FirstArrows = 0x58,
   kUpgrade_FirstMagic = 0x60,
   kUpgrade_Last = 0x61,
+  kFamily_Wallet = 3,
   kFullHeart = 8,
   kMostHealth = 0xa0,
   kBottleCount = 4,
@@ -111,7 +112,12 @@ static void GiveHeart(void) {
   link_health_current += kFullHeart;
 }
 
+// The wallet has a ladder of its own, so the climb of the stepped families never moves it.
 static void Climb(int family, int rungs) {
+  if (family == kFamily_Wallet) {
+    GameHook_WalletLadderClimb(rungs);
+    return;
+  }
   while (rungs-- > 0 && GameHook_CapacityClimb(family)) {}
 }
 

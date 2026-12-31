@@ -57,6 +57,8 @@
   "ground-floors.description": "Podłogi domów, jaskiń i lochów",
   "ground-walls.label": "Ściany i klify",
   "ground-walls.description": "Klify, ściany jaskiń i mury lochów, z odrobiną mchu pod trawą",
+  "ground-spikes.label": "Kolce w podłodze i ruchome pułapki",
+  "ground-spikes.description": "Kolce wychodzą z podłogi pomieszczenia, pułapki są ze stali i mosiądzu, z iskrami przy ścianie",
   "water-open.label": "Jeziora i rzeki",
   "water-open.description": "Fale, kręgi i odbicia na zewnątrz",
   "water-falls.label": "Wodospady",

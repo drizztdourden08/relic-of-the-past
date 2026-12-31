@@ -34,6 +34,8 @@ const APP_CHANNELS = defineChannels({
   getFirewallStatus: invoke<RotpInvoke['lan:firewall:status']>()('lan:firewall:status'),
   allowFirewall: invoke<RotpInvoke['lan:firewall:allow']>()('lan:firewall:allow'),
   takeFailedDocuments: invoke<RotpInvoke['documents:takeFailed']>()('documents:takeFailed'),
+  takeOpenedMods: invoke<RotpInvoke['documents:takeOpenedMods']>()('documents:takeOpenedMods'),
+  fetchForMod: invoke<RotpInvoke['mods:fetch']>()('mods:fetch'),
   openInBxel: invoke<RotpInvoke['bxel:open']>()('bxel:open'),
   stopBxel: invoke<RotpInvoke['bxel:stop']>()('bxel:stop'),
   capturePlayView: invoke<RotpInvoke['playView:capture']>()('playView:capture'),
@@ -53,6 +55,7 @@ const APP_CHANNELS = defineChannels({
   onLanSighting: event<RotpEvent['lan:sighting']>()('lan:sighting'),
   onHomeSocket: event<RotpEvent['homeLink:event']>()('homeLink:event'),
   onDocumentFailed: event<RotpEvent['documents:failed']>()('documents:failed'),
+  onModOpened: event<RotpEvent['documents:modOpened']>()('documents:modOpened'),
   onBxelSaved: event<RotpEvent['bxel:saved']>()('bxel:saved'),
 });
 

@@ -5,6 +5,7 @@ import type { ArrivalRing } from '../arrival-ring';
 
 interface SessionPool {
   plannedLines: ReceiptLine[];
+  modLines: ReceiptLine[];
   arrivals: ArrivalRing;
   active: ActiveDialogue | null;
   baseId: number | null;

@@ -34,6 +34,8 @@
   "runRefused.stateLoad": "Die Lauf-Regeln dieses Profils erlauben das Laden eines Zustands nicht.",
   "runRefused.turbo": "Die Lauf-Regeln dieses Profils erlauben Turbo nicht.",
   "runRefused.seedMissing": "Der Seed des Raums ist nicht aktiv, deshalb wird nichts gespeichert.",
+  "missingItems.handedBack": "Zurückgegeben aus Checks, die du früher geöffnet hast: {items}.",
+  "missingItems.smallKeys": "Früher geöffnete Checks enthielten kleine Schlüssel, die dieser Spielstand nicht zeigt. Orte: {places}.",
   "seedRefused.message": "Das Spiel hat einen Teil dieses Seeds nicht angenommen: {tables}. Dort können Checks fehlen. Erstelle einen neuen Seed und melde diesen.",
   "seedRefused.whole": "Das Spiel hat diesen Seed nicht angenommen und läuft ohne ihn. Erstelle einen neuen Seed und melde diesen.",
   "seedRefused.table.items": "Gegenstände",

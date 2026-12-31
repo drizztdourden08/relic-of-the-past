@@ -965,12 +965,76 @@ importers:
       '@drizztdourden08/brock-core':
         specifier: ^0.137.1
         version: 0.137.1
+      '@rotp/asset-extraction':
+        specifier: workspace:*
+        version: link:../asset-extraction
+      '@rotp/game-core':
+        specifier: workspace:*
+        version: link:../game-core
+      '@rotp/game-data':
+        specifier: workspace:*
+        version: link:../game-data
+      '@rotp/hub-contracts':
+        specifier: workspace:*
+        version: link:../hub-contracts
+      '@rotp/hud':
+        specifier: workspace:*
+        version: link:../hud
+      '@rotp/languages':
+        specifier: workspace:*
+        version: link:../languages
       '@rotp/mod-rules':
         specifier: workspace:*
         version: link:../mod-rules
+      '@rotp/msu':
+        specifier: workspace:*
+        version: link:../msu
+      '@rotp/packs':
+        specifier: workspace:*
+        version: link:../packs
+      '@rotp/roms':
+        specifier: workspace:*
+        version: link:../roms
       zod:
         specifier: 'catalog:'
         version: 3.25.76
+
+  packages/mods-cli:
+    dependencies:
+      '@rotp/asset-extraction':
+        specifier: workspace:*
+        version: link:../asset-extraction
+      '@rotp/game-data':
+        specifier: workspace:*
+        version: link:../game-data
+      '@rotp/hud':
+        specifier: workspace:*
+        version: link:../hud
+      '@rotp/languages':
+        specifier: workspace:*
+        version: link:../languages
+      '@rotp/mod-rules':
+        specifier: workspace:*
+        version: link:../mod-rules
+      '@rotp/mods':
+        specifier: workspace:*
+        version: link:../mods
+      zod:
+        specifier: 'catalog:'
+        version: 3.25.76
+    devDependencies:
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.25.12
+      jszip:
+        specifier: ^3.10.1
+        version: 3.10.1
+      quickjs-wasi:
+        specifier: 3.10.0
+        version: 3.10.0
+      tsx:
+        specifier: ^4.23.12
+        version: 4.23.12
 
   packages/msu:
     dependencies:

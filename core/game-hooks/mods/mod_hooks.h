@@ -28,7 +28,10 @@ enum {
   kModHook_Sprite = 1u << 11, // whether a mod moves a sprite itself; about: its slot, and its type times 256
   kModHook_Saved = 1u << 12,  // told as the game stores its file; about: the place of the file
   kModHook_Opened = 1u << 13, // told as a stored file comes into play
-  kModHook_All = (1u << 14) - 1,
+  kModHook_Song = 1u << 14,   // the song that begins now, wherever it comes from
+  kModHook_Sound = 1u << 15,  // a sound the game asks for; about: its channel (sound_hooks.h)
+  kModHook_Shop = 1u << 16,   // what a shop asks; about: the type of its sprite times 256, plus the good
+  kModHook_All = (1u << 17) - 1,
 };
 
 // The two ends of the time in which mods may answer: the frame takes over what the host asked for, and
@@ -38,6 +41,9 @@ void Mods_Close(void);
 
 // Whether a mod may answer |hook| now. Never while the core only tries something out (calculation.h).
 bool Mods_Wants(uint32 hook);
+
+// The same for the songs and sounds, which the game hands to its chip after the frame has ended.
+bool Mods_WantsAtChip(uint32 hook);
 
 // Whether a mod asked for sprites of |type|.
 bool Mods_WantsSprite(uint8 type);
@@ -67,6 +73,9 @@ uint16 Mods_Price(int seller, uint16 price);
 uint8 Mods_WalkSpeed(uint8 vel);
 uint8 Mods_EntranceMusic(int entrance, uint8 song);
 uint8 Mods_MagicCost(uint8 item, uint8 cost);
+uint8 Mods_Song(uint8 song);
+uint8 Mods_Sound(int channel, uint8 raw);
+int Mods_ShopPrice(int k, int price);
 uint8 Mods_ChestItem(uint16 room, int chest, uint8 item);
 
 // True when a mod moved and drew sprite |k| itself, so the game leaves it alone for this frame.

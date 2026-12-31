@@ -13,6 +13,7 @@
 #include "misc.h"
 #include "player_oam.h"
 #include "game_hooks.h"
+#include "mods/missing_room.h"
 #include "shared_progress.h"
 #include "tagalong.h"
 #include "messaging.h"
@@ -2282,7 +2283,7 @@ const uint8 *GetDefaultRoomLayout(int i) {
 }
 
 const uint8 *GetDungeonRoomLayout(int i) {
-  return kDungeonRoom + kDungeonRoomOffs[i];
+  return kDungeonRoom + kDungeonRoomOffs[GameHook_LaidOutRoom(i)];
 }
 
 // The 2x2 block the Ceiling object (subtype 1, index 0) paints: the void past a room's walls. Read by
