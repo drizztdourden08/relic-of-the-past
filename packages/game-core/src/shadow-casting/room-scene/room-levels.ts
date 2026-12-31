@@ -15,7 +15,7 @@ import { withoutThinRails } from './without-thin-rails';
 
 const roomLevels = ({ pictures, kinds, isLower, covered, isBasin }: ShownTiles, known: RoomFloors | null): RoomLevels => {
   const floors = known && withoutThinRails(known, covered);
-  const isRail = (cell: number): boolean => floors?.isRail[cell] === true;
+  const isRail = (cell: number): boolean => known?.isRail[cell] === true;
   const { isWall, isStanding } = wallCells(kinds, isRail);
   const isRoof = roofTiles(pictures, wallDepths(isWall)), openings = openingCells(isRoof);
   for (const cell of openings.flat()) isRoof[cell] = 0;
