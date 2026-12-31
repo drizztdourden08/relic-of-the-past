@@ -16,6 +16,7 @@ import { useMsulOpen } from './useMsulOpen';
 import { useOpenHubOnStart } from './useOpenHubOnStart';
 import { useProfileManagement } from './useProfileManagement';
 import { useRandomizerRuntime } from './useRandomizerRuntime';
+import { useRoomTrouble } from './useRoomTrouble';
 import { useRunRefusalToast } from './useRunRefusalToast';
 import { useSaveOverlay } from './useSaveOverlay';
 import { useSaveStateSettings } from './useSaveStateSettings';
@@ -65,6 +66,7 @@ const useGameSessionValue = (): GameSessionValue => {
   useMsulOpen();
   useFailedDocuments();
   useRunRefusalToast();
+  useRoomTrouble(game.stop);
   useStoreLinks();
   useOpenHubOnStart(profileId);
   useShellBridges(game.isRunning);
