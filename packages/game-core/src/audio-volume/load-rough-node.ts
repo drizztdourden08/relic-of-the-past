@@ -10,7 +10,7 @@ const loadRoughNode = async (): Promise<void> => {
   try {
     await context.audioWorklet.addModule(roughModuleUrl);
   } catch (error) {
-    console.warn('[Sound] The rough sound could not be loaded, packs keep their own', error);
+    volumeState.onRoughFailure?.(error);
     return;
   }
   if (volumeState.packInputNode !== packInputNode || volumeState.roughNode) return;

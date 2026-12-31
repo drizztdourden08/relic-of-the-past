@@ -57,4 +57,4 @@ export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';
 export { compareSpriteSheets } from './sprite-sheet-identity';
 export { extractMenuWordsRecord } from './menu-words-source';
 export { extractTitleRecord } from './title-source';
-export { extractEasternSymbol, extractWitchHelper } from './changed-picture-source';
+export { extractEasternSymbol, extractWitchAssistant } from './changed-picture-source';

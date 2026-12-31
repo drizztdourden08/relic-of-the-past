@@ -9,6 +9,7 @@ const volumeState = {
   roughNode: null as AudioWorkletNode | null,
   roughModuleUrl: '',
   isRoughWanted: false,
+  onRoughFailure: null as ((error: unknown) => void) | null,
   pendingVolume: null as number | null,
   lastRequestedVolume: DEFAULT_VOLUME,
   pendingPollId: null as ReturnType<typeof setInterval> | null,

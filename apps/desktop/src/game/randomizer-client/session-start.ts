@@ -59,6 +59,11 @@ const refuseSession = (plan: PhysicalPlan, tag: string): SessionArmResult => {
   return { ok: false, plan };
 };
 
+const tellReceiptTexts = (isComposed: boolean, tag: string): void => {
+  if (isComposed) log.randomizer(`${tag} Receipt text: contextual message lines composed and armed, following the tracker`);
+  else log.randomizer(`${tag} Receipt text: session dialogue unavailable, baked class templates in use`, 'warn');
+};
+
 const armSessionFromPlacement = async (
   given: Placement, tag: string, hooks: SessionStartHooks,
 ): Promise<SessionArmResult> => {
@@ -78,11 +83,7 @@ const armSessionFromPlacement = async (
   seedArenasNow.set(placement.bossArenas);
   const receiptTexts = startSessionReceiptTexts(plan, placement, tag, { foreignItemOf, shownPlayerOf, voice });
   const { messageIdOf } = receiptTexts;
-  if (receiptTexts.composed) {
-    log.randomizer(`${tag} Receipt text: contextual message lines composed and armed, following the tracker`);
-  } else {
-    log.randomizer(`${tag} Receipt text: session dialogue unavailable, baked class templates in use`, 'warn');
-  }
+  tellReceiptTexts(receiptTexts.composed, tag);
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
   armSeedGoal(placement.goal, receiptTexts.hintMessages);

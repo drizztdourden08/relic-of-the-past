@@ -1,6 +1,7 @@
 /* @layer shared-asset-extraction @kind logic */
 import type { GbaRomReader } from '../../../rom/gba-rom';
-import { renderShout, renderTone } from './render-tone';
+import { renderShout } from './render-shout';
+import { renderTone } from './render-tone';
 import { toneRecord } from './tone-record';
 import { MENU_SOUNDS, SHOUTS, SOUND_BYTES, SOUND_TABLE } from './tone-source.constants';
 

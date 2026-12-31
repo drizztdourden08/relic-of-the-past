@@ -7,7 +7,7 @@ import {
   EXTRA_SHEET_COLUMNS, EXTRA_SPRITE_SHEET, PACKED_TILE_BYTES, WITCH_HELPER_COLUMNS, WITCH_HELPER_FIRST_TILE, WITCH_HELPER_ROWS,
 } from './changed-picture-source.constants';
 
-const extractWitchHelper = (rom: GbaRomReader): Buffer => {
+const extractWitchAssistant = (rom: GbaRomReader): Buffer => {
   const sheet = decompressGbaLz77(rom, gbaAddressToOffset(EXTRA_SPRITE_SHEET)).data;
   return Buffer.concat(Array.from({ length: WITCH_HELPER_ROWS }, (_, row) => {
     const first = (WITCH_HELPER_FIRST_TILE + row * EXTRA_SHEET_COLUMNS) * PACKED_TILE_BYTES;
@@ -15,4 +15,4 @@ const extractWitchHelper = (rom: GbaRomReader): Buffer => {
   }));
 };
 
-export { extractWitchHelper };
+export { extractWitchAssistant };
