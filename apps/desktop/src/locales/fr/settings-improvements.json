@@ -33,6 +33,8 @@
   "carried-lamps.description": "Les gens et les ennemis éclairent leur chemin avec leur lampe",
   "magic-light.label": "Lumière magique",
   "magic-light.description": "La magie et les créatures brillantes éclairent",
+  "dark-world-colors.label": "Couleurs du Monde des Ténèbres",
+  "dark-world-colors.description": "Des jours bruns, un soleil violet et des soirs roses. Sinon, il a la lumière du Monde de la Lumière",
   "air-light.label": "Rayons et poussière",
   "air-light.description": "Des rayons, de la poussière et un halo doux autour des zones claires",
   "water-open.label": "Lacs et rivières",

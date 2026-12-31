@@ -33,6 +33,8 @@
   "carried-lamps.description": "人や敵がランプで足元を照らします",
   "magic-light.label": "魔法の光",
   "magic-light.description": "魔法や光る生き物が周りを照らします",
+  "dark-world-colors.label": "闇の世界の色",
+  "dark-world-colors.description": "茶色の昼、紫の太陽、ばら色の夕方。オフなら光の世界と同じ光です",
   "air-light.label": "日ざしとほこり",
   "air-light.description": "光の筋、漂うほこり、明るい所のやわらかな輝き",
   "water-open.label": "湖と川",

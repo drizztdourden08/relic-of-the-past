@@ -13,6 +13,7 @@ interface LightSwitches {
   sunShadows: boolean;
   feetLine: boolean;
   roomLight: boolean;
+  darkWorldColors: boolean;
 }
 
 export type { LightSwitches };

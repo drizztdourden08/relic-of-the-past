@@ -3288,6 +3288,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
+    'data-manager:settings-sections.label.seasons': Record<never, never>;
+    'data-manager:settings-sections.label.season-leaves': Record<never, never>;
     'data-manager:settings-sections.label.hd-ground': Record<never, never>;
     'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
@@ -12444,6 +12446,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.pictureParts.addedLamps': Record<never, never>;
     'search-words:setting.pictureParts.carriedLamps': Record<never, never>;
     'search-words:setting.pictureParts.magicLight': Record<never, never>;
+    'search-words:setting.pictureParts.darkWorldColors': Record<never, never>;
     'search-words:setting.pictureParts.airLight': Record<never, never>;
     'search-words:setting.pictureParts.waterOpen': Record<never, never>;
     'search-words:setting.pictureParts.waterFalls': Record<never, never>;
@@ -12883,6 +12886,16 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:light-day-minutes.description': Record<never, never>;
     'settings-graphics:light-hour.label': Record<never, never>;
     'settings-graphics:light-hour.description': Record<never, never>;
+    'settings-graphics:seasons.label': Record<never, never>;
+    'settings-graphics:seasons.description': Record<never, never>;
+    'settings-graphics:seasons.off': Record<never, never>;
+    'settings-graphics:seasons.changing': Record<never, never>;
+    'settings-graphics:seasons.summer': Record<never, never>;
+    'settings-graphics:seasons.autumn': Record<never, never>;
+    'settings-graphics:seasons.winter': Record<never, never>;
+    'settings-graphics:seasons.spring': Record<never, never>;
+    'settings-graphics:season-leaves.label': Record<never, never>;
+    'settings-graphics:season-leaves.description': Record<never, never>;
     'settings-graphics:hd-ground.label': Record<never, never>;
     'settings-graphics:hd-ground.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;
@@ -13189,6 +13202,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:carried-lamps.description': Record<never, never>;
     'settings-improvements:magic-light.label': Record<never, never>;
     'settings-improvements:magic-light.description': Record<never, never>;
+    'settings-improvements:dark-world-colors.label': Record<never, never>;
+    'settings-improvements:dark-world-colors.description': Record<never, never>;
     'settings-improvements:air-light.label': Record<never, never>;
     'settings-improvements:air-light.description': Record<never, never>;
     'settings-improvements:water-open.label': Record<never, never>;

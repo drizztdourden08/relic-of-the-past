@@ -1,7 +1,4 @@
 /* @layer bridge-wasm @kind barrel */
-export { createWind } from './create-wind';
 export { WIND_GLSL } from './wind-glsl';
-export { windHours } from './wind-hours';
-export { WIND_SEED } from './wind-now.constants';
-export type { WindState } from './wind-now.type';
-export { windVectors } from './wind-vectors';
+export { windNow } from './wind-now';
+export type { WindAir, WindHere, WindStep, WindUniforms } from './wind-now.type';

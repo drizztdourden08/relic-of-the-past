@@ -108,6 +108,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,
+  seasons: 'off',
+  seasonLeaves: true,
   hdGround: false,
   hdWater: false,
   pictureParts: ALL_PICTURE_PARTS,

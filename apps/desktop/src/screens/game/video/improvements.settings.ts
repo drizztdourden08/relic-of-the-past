@@ -5,6 +5,7 @@ import { asDayMinutes } from '@app/settings-controls/graphics/as-day-minutes';
 import { asHour } from '@app/settings-controls/graphics/as-hour';
 import { LIGHT_TIME_CHOICES } from '@app/settings-controls/graphics/light-time-choices.constants';
 import { RAIN_SHOWER_CHOICES } from '@app/settings-controls/graphics/rain-shower-choices.constants';
+import { SEASON_CHOICES } from '@app/settings-controls/graphics/season-choices.constants';
 import { asSwipeTime } from '@app/settings-controls/original-picture/as-swipe-time';
 
 const meta: ScreenMeta = { title: msg('settings-improvements:title'), icon: 'sparkles', order: 2, keywords: ['improvements', 'effects', 'light', 'shadows', 'water', 'weather', 'original'] };
@@ -39,6 +40,7 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.addedLamps', label: msg('settings-improvements:added-lamps.label'), description: msg('settings-improvements:added-lamps.description'), keywords: 'lamp lamps torch room indoors' },
       { key: 'pictureParts.carriedLamps', label: msg('settings-improvements:carried-lamps.label'), description: msg('settings-improvements:carried-lamps.description'), keywords: 'lamp lantern guard people enemy carry' },
       { key: 'pictureParts.magicLight', label: msg('settings-improvements:magic-light.label'), description: msg('settings-improvements:magic-light.description'), keywords: 'magic fire rod glow creature light' },
+      { key: 'pictureParts.darkWorldColors', label: msg('settings-improvements:dark-world-colors.label'), description: msg('settings-improvements:dark-world-colors.description'), keywords: 'dark world colours colors violet sun light' },
       { key: 'pictureParts.airLight', label: msg('settings-improvements:air-light.label'), description: msg('settings-improvements:air-light.description'), keywords: 'sunbeam beam dust glow bloom air' },
     ],
   },
@@ -74,6 +76,14 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.wetGround', label: msg('settings-improvements:wet-ground.label'), description: msg('settings-improvements:wet-ground.description'), keywords: 'wet ground puddle puddles rain' },
       { key: 'pictureParts.lightning', label: msg('settings-improvements:lightning.label'), description: msg('settings-improvements:lightning.description'), keywords: 'lightning thunder storm flash' },
       { key: 'pictureParts.groveRays', label: msg('settings-improvements:grove-rays.label'), description: msg('settings-improvements:grove-rays.description'), keywords: 'grove rays pedestal light trees' },
+    ],
+  },
+  {
+    id: 'improvements-seasons',
+    title: msg('settings-graphics:seasons.label'),
+    items: [
+      { key: 'seasons', label: msg('settings-graphics:seasons.label'), description: msg('settings-graphics:seasons.description'), keywords: 'season seasons summer autumn fall winter spring leaves blossom year calendar trees grass colors', control: { kind: 'choice', options: SEASON_CHOICES } },
+      { key: 'seasonLeaves', label: msg('settings-graphics:season-leaves.label'), description: msg('settings-graphics:season-leaves.description'), keywords: 'leaves leaf petals blossom wind autumn fall spring seasons ground physics' },
     ],
   },
   {

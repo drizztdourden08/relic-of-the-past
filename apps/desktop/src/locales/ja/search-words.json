@@ -209,6 +209,7 @@
   "setting.pictureParts.addedLamps": "ランプ たいまつ 部屋, lamp lamps torch room indoors",
   "setting.pictureParts.carriedLamps": "ランプ 兵士 敵 持つ, lamp lantern guard people enemy carry",
   "setting.pictureParts.magicLight": "魔法 ファイアロッド 光 生き物, magic fire rod glow creature light",
+  "setting.pictureParts.darkWorldColors": "闇の世界 色 紫 太陽 光, dark world colours colors violet sun light",
   "setting.pictureParts.airLight": "日ざし ほこり 輝き 空気, sunbeam beam dust glow bloom air",
   "setting.pictureParts.waterOpen": "湖 川 海 波 反射, lake river sea waves ripples mirror reflection",
   "setting.pictureParts.waterFalls": "滝 しぶき 泡, waterfall fall spray foam",

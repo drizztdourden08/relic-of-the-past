@@ -13,7 +13,7 @@ const hasImprovements = (settings: GameSettings): boolean => {
   if (settings.vanillaSafe) return false;
   const viewport = wasmGetViewportInfo();
   const isWide = viewport !== null && viewport.extraLeftRight + viewport.extraTopBottom > 0;
-  return settings.postProcessingShadows || settings.hdGround || hasPartOf(settings, 'water') || hasPartOf(settings, 'weather') || (settings.overworldEdgeEffect && isWide);
+  return settings.postProcessingShadows || settings.hdGround || settings.seasons !== 'off' || hasPartOf(settings, 'water') || hasPartOf(settings, 'weather') || (settings.overworldEdgeEffect && isWide);
 };
 
 export { hasImprovements };

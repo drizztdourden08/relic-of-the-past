@@ -50,7 +50,7 @@ void main() {
   for (int row = 3; row >= 0; row -= 1) {
     for (int col = SPREAD; col >= -SPREAD; col -= 1) {
       ivec2 cell = here + ivec2(col, row), root = cell * ROOM + ivec2(pick(cell, 20, 3) + (cell.y & 1) * 2, pick(cell, 21, 3));
-      if (root.y < world.y || !isRooted(cell, root)) continue;
+      if (root.y < world.y || !isRooted(cell, root) || !mayCover(world, root)) continue;
       int tone = tallTone(world, cell, root);
       if (tone >= 0) { grow(tone, root.y - world.y); return; }
     }
