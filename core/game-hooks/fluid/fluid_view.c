@@ -8,7 +8,7 @@
 
 enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
        kGlidePixels = 5, kBaseWidth = 256, kBaseHeight = 224, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
-       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16, kModule_SpecialArea = 11, kPictureWidth = 256, kPictureHeight = 224 };
+       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16, kModule_SpecialArea = 11, kPictureWidth = 256, kPictureHeight = 224, kFirstPacked = 0x80 };
 
 static int s_x, s_y, s_closed_count;
 static bool s_known;
@@ -61,7 +61,17 @@ static int Follow(int at, int feet, int low, int high) {
 
 void Fluid_ViewSet(int x, int y) { s_x = x, s_y = y, s_known = true; }
 
-void Fluid_ViewPlace(int *x, int *y) { *x = s_known ? s_x : BG2HOFS_copy2, *y = s_known ? s_y : BG2VOFS_copy2; }
+void Fluid_ViewPlace(int *x, int *y) {
+  if (s_known) *x = s_x, *y = s_y;
+  else Fluid_RestingPlace(x, y);
+}
+
+// A change moves the picture from where it stands now.
+void Fluid_ViewHold(void) {
+  int x, y;
+  Fluid_ViewPlace(&x, &y);
+  Fluid_ViewSet(x, y);
+}
 
 bool Fluid_ViewIsKnown(void) { return s_known; }
 
@@ -105,8 +115,10 @@ void Fluid_ViewArrived(void) { s_place = Fluid_PlaceNow(); }
 static void SettleOnCamera(void) {
   if (!s_known || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
   bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD || main_module_index == kModule_SpecialArea;
-  Fluid_ViewSet(Settle(s_x, BG2HOFS_copy2), Settle(s_y, BG2VOFS_copy2));
-  if (!played || hdr_dungeon_dark_with_lantern || (s_x == BG2HOFS_copy2 && s_y == BG2VOFS_copy2)) s_known = false;
+  int x, y;
+  Fluid_RestingPlace(&x, &y);
+  Fluid_ViewSet(Settle(s_x, x), Settle(s_y, y));
+  if (!played || hdr_dungeon_dark_with_lantern || (s_x == x && s_y == y)) s_known = false;
 }
 
 void Fluid_ViewFollow(void) {
@@ -138,10 +150,12 @@ static void KeepToCameraRange(BgLayer *bg) {
 }
 
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
+  const bool rests = submodule_index == 0 || module == kModule_SpecialArea || main_module_index == MODULE_MENU;
+  if (Fluid_MovesView() && !s_known && rests && (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) Fluid_LockToPicture(left, right, top, bottom);
   bool land = module == MODULE_OVERWORLD || (module == kModule_SpecialArea && s_known);
   if (!Fluid_MovesView() || !(land || module == MODULE_DUNGEON) || !(s_known || Fluid_SeesBeyond())) return;
   if (!land && !Fluid_LayRoom()) return;
-  if (module == kModule_SpecialArea) KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
+  if (!player_is_indoors && overworld_screen_index >= kFirstPacked) KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
   int x, y;
   Fluid_ViewPlace(&x, &y);
   g_zenv.ppu->shiftsUpperLayer = true;

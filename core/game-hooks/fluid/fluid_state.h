@@ -29,6 +29,10 @@ void Fluid_SightForget(void);
 void Fluid_SoundForget(void);
 void Fluid_BirdForget(void);
 
+// fluid_lock.c
+void Fluid_RestingPlace(int *x, int *y);
+void Fluid_LockToPicture(int *left, int *right, int *top, int *bottom);
+
 // fluid_border.c
 bool Fluid_BorderBegins(void);
 void Fluid_BorderCrossed(void);
@@ -49,6 +53,7 @@ void Fluid_PassFrames(int frames);  // the sleeping copy's part of them
 // fluid_view.c
 bool Fluid_BorderIsOpen(int from, int to);
 void Fluid_ViewPlace(int *x, int *y);  // top left corner of the 256 x 224 picture in the world: the player's own view, or the game's
+void Fluid_ViewHold(void);
 void Fluid_ViewSet(int x, int y);
 bool Fluid_MovesView(void);
 bool Fluid_ViewIsKnown(void);

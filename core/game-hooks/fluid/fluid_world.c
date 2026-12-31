@@ -67,7 +67,7 @@ static void RunHiddenChange(void) {
 // A change that leaves the old place as a cover over the new one. |run| says how far the two lie apart.
 static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   int x = 0, y = 0;
-  if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
+  Fluid_ViewHold();
   Fluid_NoteLeaving(Fluid_PlaceBefore());
   Fluid_AskHostToKeep(Fluid_PlaceBefore());
   s_hidden = true;
@@ -84,7 +84,7 @@ static void RunHiddenCover(bool (*run)(int *x, int *y)) {
 static void RunHiddenRoom(void) {
   int x = 0, y = 0;
   bool changes = submodule_index == 2;
-  if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
+  Fluid_ViewHold();
   if (changes) {
     Fluid_NoteLeaving(Fluid_PlaceBefore());
     Fluid_AskHostToKeep(Fluid_PlaceBefore());

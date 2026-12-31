@@ -6,6 +6,7 @@ import type { PictureNow, Sleeper, TrueCore } from './places.type';
 import { nextSide } from './next-side';
 import { SIDE_STATE, SPARE_COPIES } from './room-sides.constants';
 import type { BesideRoom, RoomSides, ShownRoom } from './room-sides.type';
+import { roomsInState } from './rooms-in-state';
 import { sidesNow } from './sides-now';
 
 const moved = ({ place, sleeper, x, y, part }: ShownRoom, right: number, down: number): ShownRoom => ({ place, sleeper, x: x + right, y: y + down, part: { ...part, x: part.x + right, y: part.y + down }, share: 1 });
@@ -22,11 +23,6 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
     if (room) free(room);
     beside.delete(side);
   };
-
-  const shownBeside = (): readonly ShownRoom[] => sidesNow(core).flatMap(({ state, part, share }, side) => {
-    const room = beside.get(side);
-    return room && isThere(room) && state === SIDE_STATE.shown ? [{ ...room, part, share }] : [];
-  });
 
   const load = (side: number, picture: PictureNow, covering: number | null): boolean => {
     const needed = covering === null ? held() : [...held(), covering], sleeper = sleepers.copy(-1 - side, needed, picture.frame);
@@ -69,12 +65,9 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
       forget(next);
       return load(next, picture, covering);
     },
-    covered: () => sidesNow(core).flatMap(({ state }, side) => {
-      const room = beside.get(side);
-      return room && isThere(room) && state === SIDE_STATE.held ? [room] : [];
-    }),
+    covered: () => roomsInState(core, beside, SIDE_STATE.held),
     shown: () => {
-      now.seen = [...now.further, ...shownBeside()];
+      now.seen = [...now.further, ...roomsInState(core, beside, SIDE_STATE.shown)];
       return now.seen;
     },
   };
