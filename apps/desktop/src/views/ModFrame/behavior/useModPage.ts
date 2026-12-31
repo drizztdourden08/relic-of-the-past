@@ -5,8 +5,10 @@ import { log } from '@app/log-bus';
 import { bootOf } from '@app/mods/box/boot-of';
 import type { BoxLine, FromBox } from '@app/mods/box/box.type';
 import { openLine } from '@app/mods/box/open-line';
+import { watchPulse } from '@app/mods/box/watch-pulse';
 import { MOD_PAGE_ACTION, MOD_SENT_SLICE } from '@app/mods/run/mod-relay.constants';
 import { modPageId } from '@app/mods/run/mod-page-id';
+import { stopFor } from '@app/mods/run/stop-for';
 import type { ModFrameProps } from '../ModFrame.type';
 
 const useModPage = ({ mod, page }: ModFrameProps) => {
@@ -24,7 +26,13 @@ const useModPage = ({ mod, page }: ModFrameProps) => {
 
   const connect = useCallback(() => {
     line.current?.close();
-    line.current = frame.current === null ? null : openLine(frame.current, bootOf(mod, 'page', mod.pages[page.id] ?? ''), hear);
+    if (frame.current === null) return;
+    const pulse = watchPulse(() => line.current?.tell({ kind: 'ping' }), () => stopFor(mod.id, { kind: 'silent' }));
+    const opened = openLine(frame.current, bootOf(mod, 'page', mod.pages[page.id] ?? ''), (message) => {
+      pulse.heard();
+      hear(message);
+    });
+    line.current = { tell: opened.tell, close: () => { pulse.stop(); opened.close(); } };
   }, [mod, page.id, hear]);
 
   useEffect(() => {

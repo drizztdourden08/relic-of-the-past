@@ -13,7 +13,7 @@ const ModFrame = (props: ModFrameProps) => {
   const language = useModsStore((state) => state.language);
   const { frame, connect } = useModPage(props);
 
-  return <WebFrame key={language} ref={frame} className="mod-frame" sandbox={BOX_SANDBOX} src={boxAddress()} title={modText(mod.texts, language, page.title)} onLoad={connect} />;
+  return <WebFrame key={language} ref={frame} className="mod-frame" sandbox={BOX_SANDBOX} src={boxAddress(mod.id)} title={modText(mod.texts, language, page.title)} onLoad={connect} />;
 };
 
 export { ModFrame };

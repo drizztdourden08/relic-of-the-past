@@ -2,8 +2,9 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VfCMhZzHiw/H3OsFcn92wjlab25x/ltXZTcTnWlfid8=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A7CdOJ/cNTGLO0hwYlhMvBF0ldsia0ES8zTFSu3LSdw=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
 <style>
+html { color-scheme: dark; accent-color: var(--c-primary); }
 html, body { height: 100%; }
 body { margin: 0; padding: var(--space-md); box-sizing: border-box; background: var(--c-surface); color: var(--c-text); font: var(--text-base)/1.5 var(--font-sans); overflow: auto; }
 h1, h2, h3 { font-family: var(--font-title); margin: 0 0 var(--space-sm); font-weight: 600; }
@@ -57,7 +58,7 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
       addEventListener('unhandledrejection', (event) => fault(event.reason));
       port.onmessage = ({ data: note }) => hear[note.kind]?.(note);
       try {
-        const { default: start } = await import(data.address);
+        const { start } = await import(data.address);
         await start(app);
         atStart = false;
         port.postMessage({ ready: true });
@@ -81,14 +82,15 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
       send: (value) => port.postMessage({ sent: value }),
     };
     port.onmessage = ({ data: note }) => {
-      if (note.kind !== 'page') return;
+      if (note.kind === 'ping') port.postMessage({ pong: true });
+      if (note.kind !== 'page' || note.value === undefined) return;
       latest = note.value;
       ears.forEach((run) => run(latest));
     };
     addEventListener('keydown', (event) => { if (event.key === 'Escape' && !event.defaultPrevented) port.postMessage({ escape: true }); });
     addEventListener('error', (event) => port.postMessage({ fault: errorText(event.error ?? event.message), atStart: false }));
     try {
-      const { default: draw } = await import(addressOf(data.code));
+      const { draw } = await import(addressOf(data.code));
       await draw(page);
       port.postMessage({ ready: true });
     } catch (error) { port.postMessage({ fault: errorText(error), atStart: true }); }

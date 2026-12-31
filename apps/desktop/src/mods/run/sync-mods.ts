@@ -1,15 +1,9 @@
 /* @layer renderer-app @kind logic */
-import type { FoundMod } from '@rotp/mods';
 import { log } from '@app/log-bus';
 import { runningMods } from './running-mods';
 import { startMod } from './start-mod';
 import { stopMod } from './stop-mod';
-
-interface WantedMods {
-  profileId: string | null;
-  mods: readonly FoundMod[];
-  runsCode: boolean;
-}
+import type { WantedMods } from './sync-mods.type';
 
 let queue: Promise<void> = Promise.resolve();
 

@@ -23,4 +23,4 @@ const start = async (app) => {
   show();
 };
 
-export default start;
+export { start };

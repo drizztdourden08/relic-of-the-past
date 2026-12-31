@@ -3,7 +3,7 @@ import type { ModStop } from '@app/stores/mods-store';
 import type { BoxBoot, BoxNote } from './box.type';
 
 interface AppBoxInput {
-  name: string;
+  modId: string;
   boot: BoxBoot;
   answer: (method: string, args: readonly unknown[]) => Promise<unknown>;
   onStop: (stop: ModStop) => void;

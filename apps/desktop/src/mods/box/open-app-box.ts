@@ -3,12 +3,13 @@ import { boxAddress } from './box-address';
 import { BOX_SANDBOX } from './box.constants';
 import type { BoxCall, BoxLine, FromBox } from './box.type';
 import type { AppBox, AppBoxInput } from './open-app-box.type';
+import { firstLine } from './first-line';
 import { openLine } from './open-line';
 import { watchPulse } from './watch-pulse';
 
 const errorText = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-const openAppBox = ({ name, boot, answer, onStop, onFault }: AppBoxInput): AppBox => {
+const openAppBox = ({ modId, boot, answer, onStop, onFault }: AppBoxInput): AppBox => {
   const frame = document.createElement('iframe');
   let line: BoxLine | null = null;
 
@@ -34,7 +35,7 @@ const openAppBox = ({ name, boot, answer, onStop, onFault }: AppBoxInput): AppBo
     onFault(detail);
     if (!atStart) return;
     close();
-    onStop({ kind: 'fault', detail });
+    onStop({ kind: 'fault', detail: firstLine(detail) });
   };
 
   const hear = (message: FromBox): void => {
@@ -44,9 +45,8 @@ const openAppBox = ({ name, boot, answer, onStop, onFault }: AppBoxInput): AppBo
   };
 
   frame.setAttribute('sandbox', BOX_SANDBOX);
-  frame.title = name;
   frame.hidden = true;
-  frame.src = boxAddress();
+  frame.src = boxAddress(modId);
   frame.addEventListener('load', () => { line = openLine(frame, boot, hear); }, { once: true });
   document.body.append(frame);
   return { tell: (note) => line?.tell(note), close };

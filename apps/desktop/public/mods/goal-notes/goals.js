@@ -1,13 +1,15 @@
 /* @layer renderer-app @kind logic */
-const element = (tag, fields = {}, children = []) => {
-  const { style = '', ...rest } = fields;
-  const node = Object.assign(document.createElement(tag), rest);
-  node.style.cssText = style;
-  node.append(...children);
-  return node;
-};
-
 const draw = (page) => {
+  const sheet = page.root.ownerDocument;
+
+  const element = (tag, fields = {}, children = []) => {
+    const { style = '', ...rest } = fields;
+    const node = Object.assign(sheet.createElement(tag), rest);
+    node.style.cssText = style;
+    node.append(...children);
+    return node;
+  };
+
   const list = element('ul', { style: 'list-style:none;padding:0;margin:var(--space-md) 0;display:grid;gap:var(--space-sm)' });
   const input = element('input', { placeholder: page.text('placeholder'), ariaLabel: page.text('placeholder'), style: 'flex:1;min-width:0' });
   const add = element('button', { className: 'primary', textContent: page.text('add') });
@@ -36,4 +38,4 @@ const draw = (page) => {
   });
 };
 
-export default draw;
+export { draw };
