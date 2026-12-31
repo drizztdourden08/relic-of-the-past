@@ -1,11 +1,10 @@
 /* @layer shared-asset-extraction @kind logic */
 import {
-  extractBasketPanel, extractCarvings, extractHurricaneSpin, extractLumberjack, extractNameCards, extractPalaceNameCard,
+  extractBasketPanel, extractCarvings, extractLumberjack, extractNameCards, extractPalaceNameCard,
   extractQuestRooms, extractRiddleQuest,
 } from '../../sources/gba-alttp';
 import { serializeCarvings } from '../serialize-carvings';
 import { serializeGatekeeper } from '../serialize-gatekeeper';
-import { serializeHurricaneSpin } from '../serialize-hurricane-spin';
 import { serializeLumberjack } from '../serialize-lumberjack';
 import { serializeQuestRoom } from '../serialize-quest-room';
 import { wordsToBuffer } from '../words-to-buffer';
@@ -39,8 +38,6 @@ const questBuilders = (context: SupplementContext): SupplementBuilders => {
         lumberjack.basketPicture,
       ]);
     },
-    kGbaAlttpHurricaneSpin: () =>
-      assets.addUint8('kGbaAlttpHurricaneSpin', serializeHurricaneSpin(extractHurricaneSpin(rom))),
     kGbaAlttpCarvings: () => assets.addPacked('kGbaAlttpCarvings', serializeCarvings(extractCarvings(rom))),
     kGbaAlttpBasketPanel: () => {
       const { colours, pictures } = extractBasketPanel(rom);

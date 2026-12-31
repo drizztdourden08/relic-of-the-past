@@ -19,6 +19,7 @@
 #include "snes/snes_regs.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "handheld/new_items.h"
 
 static void KillAgahnim_LoadMusic();
 static void KillAghanim_Init();
@@ -731,6 +732,7 @@ void AncillaAdd_ItemReceipt(uint8 ain, uint8 yin, int chest_pos) {  // 8985e8
   }
 
   GameHook_MushroomSlotReceipt((uint8)j);
+  GameHook_NewItemFills((uint8)j);
   uint8 v = kValueToGiveItemTo[j];
   uint8 *p = GameHook_ReceiptTargetByte(j, &g_ram[kMemoryLocationToGiveItemTo[j]]);
   if (!sign8(v))

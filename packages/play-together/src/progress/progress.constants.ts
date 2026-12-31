@@ -61,6 +61,7 @@ const RULES: readonly ProgressRule[] = [
   { first: 0x43f, last: 0x456, merge: 'either', group: 'story' },
   { first: 0x45d, last: 0x462, merge: 'highest', group: 'items', most: 4 },
   { first: 0x463, last: 0x463, merge: 'either', group: 'items' },
+  { first: 0x4ea, last: 0x4ea, merge: 'either', group: 'items' },
   { first: 0x4fc, last: 0x4fc, merge: 'either', group: 'items' },
   { first: 0x4fd, last: 0x4fd, merge: 'either', group: 'doors' },
   { first: PLACE.bank, last: PLACE.bankFlags - 1, merge: 'either', group: 'doors' },
@@ -87,7 +88,8 @@ const OWN_BITS: Readonly<Record<number, number>> = {
   [PLACE.overworld + 0x7b]: 0x20,
   [0x28 * 2 + 1]: 0x01,
   [0x10b * 2]: 0x80,
-  [PLACE.bankFlags]: 0xfc,
+  [0x4ea]: 0xef,
+  [PLACE.bankFlags]: 0xfe,
 };
 
 const SWORD_AWAY = 0xff;

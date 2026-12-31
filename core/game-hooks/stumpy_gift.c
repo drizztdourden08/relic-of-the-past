@@ -12,11 +12,12 @@
 // that follow the gift still play. Gate down or nothing armed: both hooks return the
 // original expressions verbatim.
 #include "game_hooks_internal.h"
+#include "handheld/keep_both.h"
 
 #define STUMPY_VANILLA_ITEM 0x13
 
 uint8 GameHook_StumpyFluteSlot(void) {
-  if (!GameHook_GiftOverrideArmed(STUMPY_VANILLA_ITEM)) return link_item_flute;
+  if (!GameHook_GiftOverrideArmed(STUMPY_VANILLA_ITEM)) return GameHook_FluteOwned();
   if (!GameHook_SubstitutedGiftTaken(STUMPY_VANILLA_ITEM)) return 0;
   return link_item_flute >= 1 ? link_item_flute : 1;
 }

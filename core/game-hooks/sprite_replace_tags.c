@@ -11,6 +11,7 @@
 #include "sprite_replace_table.h"
 #include "snes/ppu.h"
 #include "mods/mod_hooks.h"
+#include "handheld/look_parts.h"
 
 enum {
   kOamSlots = 128,
@@ -87,7 +88,9 @@ void GameHook_ReplaceRunSprite(int k, void (*run)(int k)) {
   if (Mods_TakesSprite(k)) return;
   bool watched = ReplaceWatch_Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k], k);
   bool tagged = Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k]);
+  LookWatch_OpenSprite(k);
   run(k);
+  LookWatch_Close();
   if (tagged) Close();
   if (watched) ReplaceWatch_Close();
 }
@@ -95,7 +98,9 @@ void GameHook_ReplaceRunSprite(int k, void (*run)(int k)) {
 void GameHook_ReplaceRun(int kind, int id, void (*run)(void)) {
   bool watched = ReplaceWatch_Open(kind, id, 0xff, 0);
   bool tagged = Open(kind, id, 0xff);
+  if (kind == kReplaceCast_Follower) LookWatch_OpenFollower();
   run();
+  LookWatch_Close();
   if (tagged) Close();
   if (watched) ReplaceWatch_Close();
 }
@@ -127,6 +132,7 @@ void SpriteReplace_TagItem(int item, const OamEnt *from, const OamEnt *to) {
 
 void GameHook_ReplaceFrameEnd(void) {
   ReplaceWatch_FrameEnd();
+  LookWatch_FrameEnd();
   if (!s_frame_touched && s_tagged) ClearTags();
   s_frame_touched = false;
 }

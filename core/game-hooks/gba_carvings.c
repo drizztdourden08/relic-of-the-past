@@ -18,6 +18,7 @@
  * wood's colours into that half and the wooden tiles are written with those colour numbers.
  */
 #include "gba_alttp_internal.h"
+#include "handheld/riddle_file.h"
 
 #include <string.h>
 
@@ -154,7 +155,7 @@ bool GbaAlttpCarvingsPrep(int k) {
   const uint8 *record = CarvingsHere();
   if (record == NULL)
     return false;
-  int riddle = GbaAlttp_PalaceFileField(kGbaPalaceFieldRiddle);
+  int riddle = RiddleFile_Current();
   for (int which = kCarvingCount - 1; which >= 0; which--) {
     if (riddle > record[kAboveRiddles + which])
       Stand(k, record, which);

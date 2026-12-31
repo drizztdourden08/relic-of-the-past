@@ -7,6 +7,7 @@
 #include "ancilla.h"
 #include "player.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "misc.h"
 #include "messaging.h"
 #include "player_oam.h"
@@ -14,6 +15,8 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "companions.h"
+#include "handheld/ground_finds.h"
+#include "handheld/tool_reach.h"
 
 const uint16 kOverworld_OffsetBaseX[64] = {
   0,     0, 0x400, 0x600, 0x600, 0xa00, 0xa00, 0xe00,
@@ -709,6 +712,7 @@ void ResetAncillaAndCutscene() {  // 829e6e
 
 void Module09_Overworld() {  // 82a475
   kOverworldSubmodules[submodule_index]();
+  GameHook_SparklingRock();
 
   int bg2x = BG2HOFS_copy2;
   int bg2y = BG2VOFS_copy2;
@@ -2000,6 +2004,7 @@ void FluteMenu_LoadTransport() {  // 82ec39
   num_memorized_tiles = 0;
   int k = birdtravel_var1[0];
   WORD(birdtravel_var1[0]) <<= 1;
+  if (GameHook_LandAtNinth(k)) return;  // handheld/ninth_landing.c
   Overworld_LoadBirdTravelPos(k);
 }
 
@@ -2123,6 +2128,7 @@ void Overworld_HandleOverlaysAndBombDoors() {  // 82ef29
   }
   GbaAlttp_ApplyPyramidEntrance();
   GameHook_MazeFieldApply(dung_bg2, overworld_screen_index);
+  GameHook_AreaMayHaveSparkle();
 }
 
 void TriggerAndFinishMapLoadStripe_Y(int n) {  // 82ef7a
@@ -3227,7 +3233,7 @@ void Overworld_GetPitDestination() {  // 9bb860
     if (--i < 0) {
       savegame_is_darkworld = 0;
       // Chris Houlihan's room
-      which_entrance = 130;
+      which_entrance = GameHook_UnknownFall(130);
       byte_7E010F = 0;
       return;
     }
@@ -3315,6 +3321,7 @@ uint16 Overworld_ToolAndTileInteraction(uint16 x, uint16 y) {  // 9bbd82
   uint16 pos = ((y - overworld_offset_base_y) & overworld_offset_mask_y) * 8 +
     ((x - overworld_offset_base_x) & overworld_offset_mask_x);
   uint16 attr = overworld_tileattr[pos >> 1], yv;
+  if (GameHook_ToolBreaksTile(&attr, x, y)) return attr;
 
   if (!(link_item_in_hand & 2)) {
     if (!(link_item_in_hand & 0x40)) {

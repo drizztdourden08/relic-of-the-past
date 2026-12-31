@@ -8,6 +8,7 @@
 #include "load_gfx.h"
 #include "game_hooks.h"
 #include "handheld/sounds.h"
+#include "handheld/world.h"
 #include "dungeon.h"
 #include "overworld.h"
 #include "variables.h"
@@ -998,7 +999,7 @@ void FluteMenu_HandleSelection() {  // 8ab78b
     birdtravel_var1[0]++;
     sound_effect_2 = 32;
   }
-  birdtravel_var1[0] = birdtravel_var1[0] & 7;
+  birdtravel_var1[0] = GameHook_TurnLanding(birdtravel_var1[0]);
   if (frame_counter & 0x10 && GameHook_FlightShowsPlayer() && WorldMap_CalculateOamCoordinates(&pt)) {
     WorldMap_ShiftMarkerForWideView(&pt);
     WorldMap_AddSprite(16, 2, 0x3e, 0, pt.x - 4, pt.y - 4);
@@ -1022,6 +1023,7 @@ void FluteMenu_HandleSelection() {  // 8ab78b
   }
   link_x_coord_spexit = xbak;
   link_y_coord_spexit = ybak;
+  GameHook_DrawNinthLanding((MapMarks){WorldMap_CalculateOamCoordinates, WorldMap_ShiftMarkerForWideView, WorldMap_AddSprite});
 }
 
 void FluteMenu_LoadSelectedScreen() {  // 8ab8c5

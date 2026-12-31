@@ -16,7 +16,7 @@ const USUAL_SIGN: Readonly<Record<Exclude<WorldMarkKind, 'hero'>, WorldSignName>
 
 const FIRST_NUMBER = 1;
 
-const LAST_NUMBER = 8;
+const LAST_NUMBER = 9;
 
 const QUARTER_TURN = 90;
 

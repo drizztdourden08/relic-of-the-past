@@ -7,10 +7,13 @@
 #include "hud.h"
 #include "dungeon.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "player.h"
 #include "misc.h"
 #include "gba_alttp.h"
 #include "companions.h"
+#include "handheld/keep_both.h"
+#include "handheld/looks.h"
 
 #define byte_7FFE01 (*(uint8*)(g_ram+0x1FE01))
 static const int8 kSpriteKeese_Tab2[16] = {0, 8, 11, 14, 16, 14, 11, 8, 0, -8, -11, -14, -16, -14, -11, -8};
@@ -4182,6 +4185,7 @@ void Sprite_4C_Geldman(int k) {  // 85b8b3
   if (Sprite_ReturnIfRecoiling(k))
     return;
   sprite_ignore_projectile[k] = 1;
+  if (GameHook_SandManIsEager(k)) return;  // handheld/desert_enemies.c
   switch (sprite_ai_state[k]) {
   case 0:  // return
     if (!sprite_delay_main[k]) {
@@ -7650,7 +7654,7 @@ void SpritePrep_HauntedGroveAnimal(int k) {  // 868bab
 }
 
 void SpritePrep_HauntedGroveOstritch(int k) {  // 868bb2
-  if (link_item_flute >= 2)
+  if (GameHook_FluteOwned() >= 2)
     sprite_state[k] = 0;
   sprite_ignore_projectile[k]++;
 }
@@ -8088,7 +8092,7 @@ void SpritePrep_FluteKid(int k) {  // 869075
     sprite_x_lo[k] += 8;
     sprite_y_lo[k] -= 8;
   } else {
-    if (link_item_flute >= 2)
+    if (GameHook_FluteOwned() >= 2)
       sprite_state[k] = 0;
     else
       sprite_x_lo[k] += 7;
@@ -9907,7 +9911,7 @@ void FluteKid_Human(int k) {  // 86af51
   sprite_graphics[k] = frame_counter >> 5 & 1;
   switch (sprite_ai_state[k]) {
   case 0:  // wait
-    if (link_item_flute >= 2 || FluteBoy_CheckIfPlayerClose(k)) {
+    if (GameHook_FluteOwned() >= 2 || FluteBoy_CheckIfPlayerClose(k)) {
       sprite_ai_state[k] = 1;
       sprite_D[k]++;
       byte_7E0FDD++;
@@ -11403,10 +11407,10 @@ void Sprite_1D_FluteQuest(int k) {  // 86c2e5
   if (Sprite_ReturnIfInactive(k))
     return;
   if (BYTE(overworld_screen_index) == 0x18) {
-    if (link_item_flute == 3)
+    if (GameHook_FluteOwned() == 3)
       sprite_state[k] = 0;
   } else {
-    if (link_item_flute & 2)
+    if (GameHook_FluteOwned() & 2)
       sprite_state[k] = 0;
   }
 }
@@ -11651,7 +11655,7 @@ void WishPond2_Draw(int k) {  // 86c4b5
   if (f == 0xff)
     f = 5;
   sprite_oam_flags[k] = (f & 7) * 2;
-  Sprite_DrawMultiple(k, &kWishPond2_Dmd[(kReceiveItem_Tab1[g] >> 1) * 4], 4, NULL);
+  Sprite_DrawMultiple(k, GameHook_FountainFloats(&kWishPond2_Dmd[(kReceiveItem_Tab1[g] >> 1) * 4]), 4, NULL);
 }
 
 void FaerieQueen_Draw(int k) {  // 86cb26
@@ -12758,7 +12762,7 @@ void Sprite_FluteDad(int k) {  // 8dc343
   if (sprite_ai_state[k]) {
     Sprite_ShowSolicitedMessage(k, 0xa3);
     sprite_graphics[k] = 2;
-  } else if (link_item_flute < 2) {
+  } else if (GameHook_FluteOwned() < 2) {
     Sprite_ShowSolicitedMessage(k, 0xa1);
   } else if (!(Sprite_ShowSolicitedMessage(k, 0xa4) & 0x100) &&
              hud_cur_item == kHudItem_Flute && (joypad1H_last&0x40) && Sprite_CheckDamageToLink_same_layer(k)) {
@@ -13958,7 +13962,7 @@ void Sprite_D4_Landmine(int k) {  // 9d8099
   if (!Landmine_CheckDetonationFromHammer(k)) {
     if (!sprite_delay_main[k]) {
       sprite_oam_flags[k] = 4;
-      if (Sprite_CheckDamageToLink(k))
+      if (!GameHook_DashPassesMine() && Sprite_CheckDamageToLink(k))
         sprite_delay_main[k] = 8;
       return;
     }
@@ -19099,6 +19103,7 @@ void TalkingTree_Mouth(int k) {  // 9df956
   if (Sprite_ReturnIfInactive(k))
     return;
   sprite_flags4[k] = 0;
+  if (GameHook_TreeSpeaksFirst(k)) return;  // handheld/trees_speak_first.c
   switch(sprite_ai_state[k]) {
   case 0:
     sprite_graphics[k] = 0;
@@ -23068,6 +23073,7 @@ void YellowStalfos_DrawHead(int k, PrepOamCoordsRet *info) {  // 9ec69a
 }
 
 void SpritePrep_Eyegore(int k) {  // 9ec700
+  if (GameHook_EyegoreIsReal()) return;  // handheld/mimic_cave_eyegores.c
   uint8 t = BYTE(dungeon_room_index2);
   if (t == 12 || t == 27 || t == 75 || t == 107) {
     sprite_B[k]++;

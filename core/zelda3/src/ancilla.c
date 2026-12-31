@@ -8,12 +8,16 @@
 #include "tile_detect.h"
 #include "game_hooks.h"
 #include "handheld/sounds.h"
+#include "handheld/world.h"
 #include "gba_alttp.h"
 #include "player.h"
 #include "misc.h"
 #include "dungeon.h"
 #include "sprite_main.h"
 #include "assets.h"
+#include "handheld/enemy_reach.h"
+#include "handheld/looks.h"
+#include "handheld/shovel.h"
 
 static const uint8 kAncilla_Pflags[68] = {
   0,    8,  0xc, 0x10, 0x10,    4, 0x10, 0x18,    8,    8,    8,    0, 0x14, 0, 0x10, 0x28,
@@ -2000,6 +2004,7 @@ void DoorDebris_Draw(int k) {  // 88a091
   Point16U pt;
   Ancilla_PrepAdjustedOamCoord(k, &pt);
   OamEnt *oam = GetOamCurPtr();
+  if (GameHook_WallDustStaysAway()) return;
   int y = door_debris_y[k] - BG2VOFS_copy2;
   int x = door_debris_x[k] - BG2HOFS_copy2;
   int j = ancilla_arr25[k] + door_debris_direction[k] * 4;
@@ -2421,6 +2426,7 @@ void Ancilla17_ShovelDirt(int k) {  // 88a9a9
   int j = b + ((link_direction_facing == 4) ? 0 : 2);
   pt.x += kShovelDirt_XY[j * 2 + 1];
   pt.y += kShovelDirt_XY[j * 2 + 0];
+  GameHook_ShovelDirtAt(b, &pt);
   for (int i = 0; i < 2; i++) {
     Ancilla_SetOam(oam, pt.x + i * 8, pt.y, kShovelDirt_Char[b] + i, 4 | HIBYTE(oam_priority_value), 0);
     oam = Ancilla_AllocateOamFromCustomRegion(oam + 1);
@@ -5321,6 +5327,7 @@ void Ancilla2F_LampFlame(int k) {  // 88ec13
       oam++;
     }
   } while (++j & 3);
+  GameHook_LampFlameBurns(k);
 }
 
 void Ancilla41_WaterfallSplash(int k) {  // 88ecaf
@@ -7267,7 +7274,7 @@ bool Bomb_CheckUndersideSpriteStatus(int k, Point16U *out_pt, uint8 *out_r10) { 
     return true;
 
   uint8 r10 = 0;
-  if (ancilla_tile_attr[k] == 9) {
+  if (ancilla_tile_attr[k] == 9 && !GameHook_BombLiesDry()) {
     if (sign8(--ancilla_arr22[k])) {
       ancilla_arr22[k] = 3;
       if (++ancilla_arr23[k] == 3)
