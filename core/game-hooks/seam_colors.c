@@ -3,6 +3,7 @@
 #include "game_hooks_internal.h"
 #include "seam_colors.h"
 #include "seam_pieces.h"
+#include "seam_veil.h"
 #include "shown_area.h"
 #include "src/load_gfx.h"
 
@@ -31,8 +32,8 @@ typedef struct SeamColor {
 } SeamColor;
 
 static const SeamColor kSeamColors[] = {
-  {0x02, 0x03, 1536, 216, 512, 0x00be, 0},      {0x42, 0x43, 1536, 256, 512, 0x00be, 0},
-  {0x0a, 0x03, 1536, 512, 1024, 0x00fe, 0x46},  {0x4a, 0x43, 1536, 512, 1024, 0x00fe, 0x0e},
+  {0x02, 0x03, 1536, 216, 512, 0x009e, 0},      {0x42, 0x43, 1536, 256, 512, 0x009e, 0},
+  {0x0a, 0x03, 1536, 512, 1024, 0x009e, 0x06},  {0x4a, 0x43, 1536, 512, 1024, 0x009e, 0x0e},
   {0x05, 0x0f, 3584, 512, 976, 0x001e, 0},      {0x45, 0x4f, 3584, 512, 976, 0x009e, 0},
 };
 
@@ -129,6 +130,7 @@ static void MoveLine(const Ppu *ppu, const ShownSeam *shown, int left, int along
 }
 
 void GameHook_SeamColorLine(const Ppu *ppu, int y, uint8 *pixels, int red) {
+  if (red != 0) SeamVeil_Line(ppu, y, pixels);
   if (!s_is_near) return;
   int left, top;
   SeamColors_Corner(ppu, &left, &top);
