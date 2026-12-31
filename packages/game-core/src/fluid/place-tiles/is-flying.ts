@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { placeSources } from './place-sources';
+import { landsToCome } from './lands-to-come';
 
-const isFlying = (): boolean => placeSources.ahead().length > 0;
+const isFlying = (): boolean => landsToCome().length > 0;
 
 export { isFlying };

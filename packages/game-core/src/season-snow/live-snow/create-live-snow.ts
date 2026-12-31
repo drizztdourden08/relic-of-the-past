@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { isPreparing } from '../../fluid/place-tiles';
 import { gameTime } from '../../game-time';
 import { SWORD_GROVE } from '../../hd-weather/weather-now/weather-now.constants';
 import { createLandWatch, isUnderSky } from '../../seasons/land-watch';
@@ -54,11 +55,13 @@ const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
     follow: (view) => {
       const { core } = view, hours = gameTime.hours(), setting = seasonGate.pass(view.setting, core, hours);
       if (core.room) fields.clear();
-      if (!isUnderSky(view) || core.area === SWORD_GROVE) return null;
+      const isEarly = isPreparing();
+      if ((!isEarly && !isUnderSky(view)) || core.area === SWORD_GROVE) return null;
       const day = snowDay(setting, hours);
       if (!day.isNear && day.amount === 0) return null;
-      if (watch.arrive(core) && !watch.isJoined(core)) fields.clear();
+      if (!isEarly && watch.arrive(core) && !watch.isJoined(core)) fields.clear();
       watch.look(view);
+      if (isEarly) return null;
       for (const area of fields.keys()) if (!lands.find(area)) fields.delete(area);
       if (day.amount < LEAST_AMOUNT && day.firstFall === 0) return null;
       moveField(view, day.amount);

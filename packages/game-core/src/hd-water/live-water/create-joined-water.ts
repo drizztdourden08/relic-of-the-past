@@ -58,6 +58,7 @@ const createJoinedWater = (): JoinedWater => {
   return {
     isShown: () => now.window !== null,
     rest,
+    prepare: (core) => look(core, landsAround(SEEN_BESIDE.near + BESIDE_WINDOW)),
     follow: ({ core, left, top }: WaterLook) => {
       const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
       layersReady.set('water', (area) => known.has(area));

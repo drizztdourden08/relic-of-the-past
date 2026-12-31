@@ -2,7 +2,7 @@
 import type { LandBuilder, LandOrder } from '../../land-builder';
 import { landLimits, samePictures } from '../../land-builder';
 import { copyTiles } from '../../land-builder/copy-tiles';
-import { areaTilesNow, besideTiles, isFlying, landsAround, layersReady } from '../../fluid/place-tiles';
+import { areaTilesNow, besideTiles, isFlying, isPreparing, landsAround, layersReady } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
@@ -111,7 +111,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
       look(project, core, beside);
       const wanted = [core.area, ...beside].sort((one, other) => one - other);
       forgetFar(wanted);
-      if (isComplete(core.area, time)) lay(view, wanted);
+      if (!isPreparing() && isComplete(core.area, time)) lay(view, wanted);
     },
     frame: (frame) => (now.window && now.scene ? [joinedFrame(frame, now.window, now.scene, now.laid)] : []),
     clear,

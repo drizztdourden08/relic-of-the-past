@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { joinsLands } from '../../fluid/place-tiles';
+import { isPreparing, joinsLands } from '../../fluid/place-tiles';
 import { nextLands } from '../../next-land';
 import type { NextLand } from '../../next-land';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
@@ -59,6 +59,10 @@ const createLiveGround = (): LiveGround => {
     isLeftAlone: () => LEFT_ALONE.has(now.area),
     follow: (wanted) => {
       now.area = outdoorsAt(wanted.core);
+      if (isPreparing()) {
+        joined.prepare(wanted);
+        return null;
+      }
       const { core, colors, parts, hasShades, project, hour, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
       if (!land) return null;
       if (!land.isRoom && joinsLands(core.mainModule, joined.isShown())) return joinedScene(wanted);
