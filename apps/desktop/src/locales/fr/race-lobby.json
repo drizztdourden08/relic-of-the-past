@@ -91,7 +91,7 @@
   "refusal.unreadable": "Les données de la course sont arrivées incomplètes.",
   "refusal.rules": "Les règles de cette course ne vont pas avec cette app.",
   "refusal.rom": "Cette course a été créée avec une autre ROM.",
-  "refusal.palace": "Cette course contient le Palais de l'Épée de Quatre. Importez d'abord une ROM GBA sous Données, ROM.",
+  "refusal.palace": "Cette course utilise des parties de la cartouche GBA. Importez d'abord une ROM GBA sous Données, ROM.",
   "refusal.packs": "Il manque ces packs : {packs}. Prenez-les sur le Hookshop.",
   "refusal.seed": "Cette app place d'autres objets que la course.",
   "failure.auth-failed": "Le serveur a refusé votre clé de course.",
