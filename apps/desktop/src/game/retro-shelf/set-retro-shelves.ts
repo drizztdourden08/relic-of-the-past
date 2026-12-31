@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { RetroShelfStock } from '@rotp/randomizer';
-import { resolveLocalItemId, RETRO_QUIVER_ITEM } from '@rotp/randomizer';
+import { itemKeyName, resolveLocalItemId, RETRO_QUIVER_ITEM } from '@rotp/randomizer';
+import { seedRefusals } from '../seed-refusals';
 import { log } from '../../log-bus';
 import { getModule, OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '@rotp/game-core';
 
@@ -14,9 +15,10 @@ const setRetroShelves = (shelves: readonly RetroShelfStock[]): void => {
   }
   for (const shelf of shelves) {
     const { role, refillItem, refillPrice, quiverPrice } = shelf;
-    const refillId = resolveLocalItemId(refillItem);
+    const refillId = resolveLocalItemId(itemKeyName(refillItem));
     if (refillId === undefined) {
       log.error(`[Randomizer] Retro shelf refused: refill "${refillItem}" is unresolvable`);
+      seedRefusals.note('shops');
       continue;
     }
     mod.ccall('WasmSetRetroShelf', null, Array.from({ length: RETRO_SHELF_ARG_COUNT }, () => 'number'), [

@@ -121,5 +121,6 @@
   "presets.own-setting": "Własne ustawienie",
   "presets.more": "Działania presetów",
   "tracker.trick.title": "Otwarte tylko dzięki sztuczce: {tricks}",
-  "tracker.badge.trick": "sztuczka"
+  "tracker.badge.trick": "sztuczka",
+  "spoiler.locked": "Ten seed trzyma dziennik spoilerów zamknięty, dopóki nie osiągniesz celu."
 }

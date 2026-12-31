@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind hook */
 import { useCallback, useMemo } from 'react';
-import { buildGroupTree, filterChecks, placeCountsOf } from '@rotp/game-data';
+import { placeCountsOf } from '@rotp/game-data';
 import type { CheckId, FilterState, GroupDimension, ItemId, RunContext } from '@rotp/game-data';
 import { useTrackerFeed, useTrackerReading } from '@drizztdourden08/brock-randomizer/renderer';
 import { runKindOfSession } from '../../game/randomizer-client';
@@ -15,14 +15,15 @@ import { assumedIdsOf } from './assumed-ids-of';
 import { useAskedTricks } from './useAskedTricks';
 import { useEventStatus } from './useEventStatus';
 import { useKnownDoors } from './useKnownDoors';
+import { useShownTree } from './useShownTree';
 import { useSessionState } from './useSessionState';
 import { useTrackerRun } from './useTrackerRun';
 import { useTrackerStatuses } from './useTrackerStatuses';
-import { countTrackerStats } from './count-tracker-stats';
+import { withoutReach } from './without-reach';
 
 const useTrackerData = (options: TrackerDataOptions = {}) => {
   const {
-    initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null, gathersPlaces = false, tellsPrizes = false,
+    initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null, gathersPlaces = false, tellsAll = false,
   } = options;
 
   const feed = useTrackerFeed();
@@ -49,31 +50,21 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
   const inventory = useMemo(() => (feed ? new Set(feed.held as readonly ItemId[]) : NO_ITEMS), [feed]);
   const completed = (feed?.completed ?? NO_COMPLETED) as ReadonlySet<CheckId>;
 
-  const { checkRecords, effectiveCheckRecords, snapshot } = useTrackerStatuses({ placement, reading });
-  const opened = useMemo(() => new Set([...snapshot].flatMap(([id, status]) => (status === 'completed' ? [id] : []))), [snapshot]);
-  const { placementView, run: wholeRun } = useTrackerRun({
-    session: sessionState, runKind, checkRecords, inventory, completed, opened, tellsPrizes,
+  const { checkRecords, effectiveCheckRecords, snapshot: wholeSnapshot } = useTrackerStatuses({ placement, reading });
+  const opened = useMemo(() => new Set([...wholeSnapshot].flatMap(([id, status]) => (status === 'completed' ? [id] : []))), [wholeSnapshot]);
+  const { placementView, run: wholeRun, telling } = useTrackerRun({
+    session: sessionState, runKind, checkRecords, inventory, completed, opened, tellsAll,
   });
 
+  const hidesPlaces = wholeRun.hidesPlaces === true;
+  const snapshot = useMemo(() => (hidesPlaces ? withoutReach(wholeSnapshot) : wholeSnapshot), [hidesPlaces, wholeSnapshot]);
   const tricks = useAskedTricks({ placement, feed, checks: effectiveCheckRecords, assumed });
   const run: RunContext = useMemo(
     () => ({ ...wholeRun, tricks, ...(gathersPlaces ? { places: placeCountsOf(effectiveCheckRecords, snapshot) } : {}) }),
     [gathersPlaces, wholeRun, tricks, effectiveCheckRecords, snapshot],
   );
 
-  const stats = useMemo(
-    () => countTrackerStats(effectiveCheckRecords, filter, run, snapshot),
-    [snapshot, effectiveCheckRecords, filter, run],
-  );
-
-  const filteredChecks = useMemo(
-    () => filterChecks(effectiveCheckRecords, filter, snapshot, run),
-    [effectiveCheckRecords, filter, snapshot, run],
-  );
-  const groupTree = useMemo(
-    () => buildGroupTree(filteredChecks, snapshot, grouping, run),
-    [filteredChecks, snapshot, grouping, run],
-  );
+  const { stats, groupTree } = useShownTree({ checks: effectiveCheckRecords, snapshot, run, filter, grouping });
 
   return {
     viewMode, setViewMode,
@@ -82,7 +73,7 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
     panels, setPanels,
     expandedGroups, toggleGroup,
     snapshot, stats, groupTree, eventStatus,
-    placement, placementView, run, runKind,
+    placement, placementView, run, runKind, telling,
   };
 };
 

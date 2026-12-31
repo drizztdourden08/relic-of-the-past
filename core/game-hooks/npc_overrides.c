@@ -19,6 +19,7 @@
 // Chest receipts need neither: they set item_receipt_method 1 and are excluded here,
 // having substituted upstream at the chest seam (GameHook_OverrideChestItem).
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "save_bytes.h"
 #include "cheat_inventory.h"
 #include "events/event_ids.h"
@@ -255,6 +256,16 @@ int GameHook_PeekNpcGrantRaw(uint8 vanilla_item) {
   return -1;
 }
 
+// The completion id of the entry the two peeks above answer from, or -1.
+int GameHook_PeekNpcGrantFireId(uint8 vanilla_item) {
+  if (!(enhanced_features3 & kFeatures3_NpcOverrides)) return -1;
+  for (int i = 0; i < g_npc_override_count; i++) {
+    if (g_npc_overrides[i].vanilla_item == vanilla_item && EntryMatchesHere(&g_npc_overrides[i], false))
+      return g_npc_overrides[i].fire_id;
+  }
+  return -1;
+}
+
 int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item) {
   if (!(enhanced_features3 & kFeatures3_NpcOverrides)) return -1;
   for (int i = 0; i < g_npc_override_count; i++) {
@@ -280,6 +291,7 @@ static void RecordNpcOverride(uint16 room, uint8 vanilla_item, uint8 sprite,
   }
   if (g_npc_override_count >= MAX_NPC_OVERRIDES) {
     printf("[Randomizer] Npc override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   g_npc_overrides[g_npc_override_count].room_id = room;

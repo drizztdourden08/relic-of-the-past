@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind types */
+import type { AreaTiles } from '../../shadow-casting/area-tiles';
+
 type TileSort = 'tall' | 'soil' | 'bush' | 'plain';
 
 interface PaletteFacts {
@@ -7,6 +9,7 @@ interface PaletteFacts {
 }
 
 interface TileLook {
+  hash: number;
   entries: Uint8Array;
   kinds: Uint8Array;
   asPebble: Uint8Array | null;
@@ -20,6 +23,7 @@ interface GroundKinds {
   height: number;
   kinds: Uint8Array;
   entries: Uint8Array;
+  clean: Uint8Array;
 }
 
 interface CellBox {
@@ -39,6 +43,7 @@ interface KindsDraft extends GroundKinds {
   cols: number;
   rows: number;
   looks: readonly TileLook[];
+  tiles: AreaTiles;
 }
 
 interface SpreadRules {

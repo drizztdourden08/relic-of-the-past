@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
 import type { GroundRenderer, LiveGround } from '@rotp/game-core';
+import type { LitPace } from './useShadowCastingLoop.type';
 
 type PictureNow = (time: number) => HTMLCanvasElement | null;
 
@@ -16,11 +17,14 @@ interface GroundParams {
 interface GroundPicture {
   renderer: GroundRenderer;
   live: LiveGround;
+  pace: LitPace;
   dispose: () => void;
 }
 
-interface GroundFrame extends Omit<GroundPicture, 'dispose'> {
+interface GroundFrame extends Omit<GroundPicture, 'dispose' | 'pace'> {
   picture: HTMLCanvasElement;
+  pace: LitPace;
+  time: number;
 }
 
 interface ShownPicture {

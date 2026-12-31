@@ -5,6 +5,7 @@ import { flyingTileDesignShown } from '@app/settings-controls/gameplay/flying-ti
 import { flyingTileSetShown } from '@app/settings-controls/gameplay/flying-tile-set-shown';
 import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
 import { PATH_COLOUR_CHOICES, PATH_HIDDEN_CHOICES, PATH_LOOK_CHOICES } from '@app/settings-controls/gameplay/path-choices.constants';
+import { TRACKER_LEVEL_CHOICES } from '@app/settings-controls/gameplay/tracker-choices.constants';
 import { asCount, asMinutes, asPercent, asSeconds } from '@app/settings-controls/gameplay/setting-formats.constants';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.gameplay'), icon: 'gamepad-2', order: 1, keywords: ['gameplay', 'auto save', 'turbo', 'dialog', 'cheats', 'vanilla safe'] };
@@ -64,6 +65,10 @@ const sections: SectionDef[] = [
     { key: 'pathMoves', label: msg('path:moves.label'), description: msg('path:moves.description'), keywords: 'path way route ribbon moving still motion animation' },
     { key: 'pathHidden', label: msg('path:hidden.label'), description: msg('path:hidden.description'), keywords: 'path way route ribbon hidden secret bomb wall rock', control: { kind: 'choice', options: PATH_HIDDEN_CHOICES } },
     { key: 'pathScreens', label: msg('path:screens.label'), description: msg('path:screens.description'), keywords: 'path way route screens count distance' },
+  ] },
+  { id: 'tracker', title: msg('settings-gameplay:section.tracker.title'), items: [
+    { key: 'trackerHides', label: msg('settings-gameplay:tracker-hides.label'), description: msg('settings-gameplay:tracker-hides.description'), keywords: 'tracker checks hide undiscovered items spoiler hints revealed randomizer' },
+    { key: 'trackerHidesTo', label: msg('settings-gameplay:tracker-hides-to.label'), description: msg('settings-gameplay:tracker-hides-to.description'), keywords: 'tracker checks level names kinds places counts', control: { kind: 'choice', options: TRACKER_LEVEL_CHOICES } },
   ] },
   {
     id: 'movement',
