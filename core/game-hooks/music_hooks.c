@@ -2,6 +2,7 @@
 #include "game_hooks_internal.h"
 #include "calculation.h"
 #include "gba_alttp.h"
+#include "mods/mod_hooks.h"
 #include "session_marks.h"
 // APUI00 and the APU write helpers: handing music back writes the control port directly.
 #include "snes/snes_regs.h"
@@ -169,7 +170,7 @@ int GameHook_MusicIsPlayingRemapped(uint8 track) {
     return -1; }, track, main_module_index, EffectiveEntrance(), BYTE(overworld_area_index));
 }
 
-uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla) {
+static uint8 SongBehindDoor(int entrance, uint8 vanilla) {
   // A real door supersedes any spawn override, because the door IS the entrance from here on.
   s_spawn_entrance = -1;
   vanilla = GbaAlttp_EntranceMusic(entrance, vanilla);
@@ -184,6 +185,10 @@ uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla) {
   if (sram_progress_indicator < kProgress_StormOver)
     return 0xf2;
   return 16;
+}
+
+uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla) {
+  return Mods_EntranceMusic(entrance, SongBehindDoor(entrance, vanilla));
 }
 
 // ─── The bed after a state load ───

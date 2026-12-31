@@ -1,0 +1,63 @@
+/* @layer core-game-hooks @kind native */
+// The places in the game where the rules of a mod may answer (mod_gate.c, mod_hooks.c).
+//
+// The host says with one bit per place what the active mods ask for. The word is taken over at the start
+// of a frame, before the pad is read, and is 0 under Vanilla Safe whatever the host asked for. With no mod
+// every place costs one comparison and the game gets its own value back.
+//
+// The word is a plain variable and no byte of the game's memory: a state or a save made with mods is the
+// same block as one made without them.
+#ifndef GAME_HOOKS_MODS_MOD_HOOKS_H
+#define GAME_HOOKS_MODS_MOD_HOOKS_H
+
+#include "src/types.h"
+
+// Frozen: the host names the places by these bits.
+enum {
+  kModHook_Frame = 1u << 0,   // told once a frame, after the game's own work and before the picture
+  kModHook_Pad = 1u << 1,     // the buttons of the frame
+  kModHook_Hurt = 1u << 2,    // what a touch or a shot takes from the player
+  kModHook_Fall = 1u << 3,    // what a fall takes from him
+  kModHook_Harm = 1u << 4,    // what a blow takes from a sprite; about: its type
+  kModHook_Drop = 1u << 5,    // what a defeated enemy leaves; about: the place in the packs
+  kModHook_Price = 1u << 6,   // what a seller asks; about: the seller (seller_prices.h)
+  kModHook_Walk = 1u << 7,    // the pace on foot
+  kModHook_Music = 1u << 8,   // the song behind a door; about: the entrance
+  kModHook_Magic = 1u << 9,   // what an item takes from the meter; about: its row in the cost table
+  kModHook_Chest = 1u << 10,  // what a chest holds; about: the room, times 8, plus the chest
+  kModHook_Sprite = 1u << 11, // whether a mod moves a sprite itself; about: its slot, and its type times 256
+  kModHook_All = (1u << 12) - 1,
+};
+
+// The two ends of the time in which mods may answer: the frame takes over what the host asked for, and
+// after its end nobody is asked, so a question of the host between two frames gets the game's own value.
+void Mods_Open(void);
+void Mods_Close(void);
+
+// Whether a mod may answer |hook| now. Never while the core only tries something out (calculation.h).
+bool Mods_Wants(uint32 hook);
+
+// Whether a mod asked for sprites of |type|.
+bool Mods_WantsSprite(uint8 type);
+
+// The host's answer to |hook|, which is |value| when nobody changes it.
+int Mods_Ask(uint32 hook, int value, int about);
+
+// The first and the last of a frame. The first gives back the buttons the frame runs with.
+int Mods_FrameStart(int inputs);
+void Mods_FrameEnd(void);
+
+uint8 Mods_Hurt(uint8 dmg);
+uint8 Mods_Fall(uint8 dmg);
+uint8 Mods_Harm(int k, uint8 dmg);
+uint8 Mods_Drop(uint8 at, uint8 drop);
+uint16 Mods_Price(int seller, uint16 price);
+uint8 Mods_WalkSpeed(uint8 vel);
+uint8 Mods_EntranceMusic(int entrance, uint8 song);
+uint8 Mods_MagicCost(uint8 item, uint8 cost);
+uint8 Mods_ChestItem(uint16 room, int chest, uint8 item);
+
+// True when a mod moved and drew sprite |k| itself, so the game leaves it alone for this frame.
+bool Mods_TakesSprite(int k);
+
+#endif  // GAME_HOOKS_MODS_MOD_HOOKS_H

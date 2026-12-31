@@ -10,6 +10,7 @@
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
 #include "snes/ppu.h"
+#include "mods/mod_hooks.h"
 
 enum {
   kOamSlots = 128,
@@ -83,6 +84,7 @@ static void Close(void) {
 }
 
 void GameHook_ReplaceRunSprite(int k, void (*run)(int k)) {
+  if (Mods_TakesSprite(k)) return;
   bool watched = ReplaceWatch_Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k], k);
   bool tagged = Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k]);
   run(k);

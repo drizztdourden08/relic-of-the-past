@@ -1,0 +1,46 @@
+/* @layer packages @kind logic */
+import type { RULE_HOOKS } from './hooks.constants';
+
+type RuleHook = (typeof RULE_HOOKS)[number];
+
+type RuleSettings = Readonly<Record<string, string | number | boolean>>;
+
+interface RulesBoxInput {
+  module: WebAssembly.Module;
+  code: string;
+  seed: number;
+  settings: RuleSettings;
+  note?: string;
+}
+
+interface BoxInside {
+  gameAt: number;
+  exchangeAt: number;
+  run: () => void;
+  read: (name: string) => string;
+  give: (name: string, text: string) => void;
+}
+
+interface SharedMemory { game: Uint8Array; exchange: Int32Array }
+
+interface RuleWishes { hooks: RuleHook[]; sprites: number[] }
+
+interface RuleCall { hook: RuleHook; value: number; about: number; frame: number; game: Uint8Array }
+
+interface RuleMessage { name: string; value: unknown }
+
+type RuleStop = 'steps' | 'fault';
+
+type RuleAnswer =
+  | { ok: true; value: number; told: readonly RuleMessage[] }
+  | { ok: false; why: RuleStop; text: string };
+
+interface RulesBox {
+  hooks: readonly RuleHook[];
+  sprites: readonly number[];
+  run: (call: RuleCall) => RuleAnswer;
+  steps: () => number;
+  note: () => string;
+}
+
+export type { BoxInside, RuleAnswer, RuleHook, RuleMessage, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes, SharedMemory };
