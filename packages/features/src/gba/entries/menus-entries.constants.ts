@@ -12,7 +12,7 @@ const GBA_MENUS_ENTRIES: readonly GbaEntry[] = [
   { id: 'tightMenu', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 60, isBuilt: false },
   { id: 'bracketCursor', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 61, isBuilt: false },
   { id: 'bottlesApart', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 62, isBuilt: false },
-  { id: 'fewerButtons', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 63, isBuilt: false },
+  { id: 'fewerButtons', group: 'menus', needs: 'nothing', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 63, isBuilt: true },
 ];
 
 export { GBA_MENUS_ENTRIES };

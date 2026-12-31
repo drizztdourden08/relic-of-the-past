@@ -22,6 +22,7 @@
 // SUBSTITUTION stays gated at its application site (receipt_messages.c).
 #include <stdlib.h>
 #include "game_hooks_internal.h"
+#include "handheld/text.h"
 #include "src/util.h"
 
 static const char kSessionDialoguePath[] = "session_dialogue.bin";
@@ -64,6 +65,10 @@ int WasmLoadSessionDialogue(void) {
   int lines = DialogueLineCount(blob);
   printf("[Randomizer] Session dialogue adopted: %d lines (%d bytes)\n", lines, (int)length);
   return lines;
+}
+
+MemBlk SessionDialogue_Baked(void) {
+  return g_session_dialogue != NULL ? g_baked_dialogue : g_zenv.dialogue_blk;
 }
 
 // Restore the baked dialogue blob and drop the session copy.

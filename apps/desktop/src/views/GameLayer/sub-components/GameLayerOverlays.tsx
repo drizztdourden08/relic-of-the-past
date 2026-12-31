@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useSettings } from '@drizztdourden08/brock-react';
 import type { AppSettings } from '@app/settings.type';
+import { useHandheldSleep } from '../behavior/useHandheldSleep';
 import { useProfileSwitcher } from '../behavior/useProfileSwitcher';
 import { useWayShown } from '../behavior/useWayShown';
 import { CheckToasts } from '../../CheckToasts';
@@ -11,6 +12,7 @@ import type { GameLayerOverlaysProps } from './GameLayerOverlays.type';
 import { NavigationOverlay } from './NavigationOverlay';
 import { PauseLayer } from './PauseLayer';
 import { ProfileSwitcherOverlay } from './ProfileSwitcherOverlay';
+import { SleepCover } from './SleepCover';
 
 const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
   const { status, gameCanvasRef, width, height, profileId } = props;
@@ -18,6 +20,7 @@ const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
   const profileSwitcher = useProfileSwitcher(running);
   const { settings } = useSettings<AppSettings>();
   const showsWay = useWayShown(settings);
+  const isAsleep = useHandheldSleep(running);
 
   return (
     <>
@@ -36,6 +39,7 @@ const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
       {running && <NavigationOverlay width={width} height={height} gameRunning={running} />}
       {running && <GameOverlay width={width} height={height} profileId={profileId} />}
       {running && <CheckToasts width={width} height={height} />}
+      {isAsleep && <SleepCover />}
     </>
   );
 };

@@ -13,6 +13,7 @@
  * extra dungeon, which may have to name another price.
  */
 #include "gba_alttp_internal.h"
+#include "handheld/text.h"
 
 #include "src/variables.h"
 
@@ -35,6 +36,7 @@ static MemBlk ActiveMessages(void) {
 }
 
 void GbaAlttp_ServeDialogueText(MemBlk *text) {
+  SecondText_Serve(text);
   if (!GbaAlttp_IsAvailable() || !GbaAlttp_IsExtraDungeonEnabled())
     return;
   if (!(dialogue_message_index & kCartridgeLineBit)) {

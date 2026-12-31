@@ -15,6 +15,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "game_hooks.h"
+#include "handheld/pad.h"
 #include "light_scene.h"
 #include "hd_weather.h"
 #include "dim_flashes.h"
@@ -1595,7 +1596,7 @@ bool ZeldaRunFrame(int inputs) {
     run_what = (is_nmi_thread_active && IncrementCrystalCountdown(&g_ram[kRam_CrystalRotateCounter], virq_trigger)) ? 3 : 1;
   }
 
-  ZeldaRunFrameInternal(inputs, run_what);
+  if (!HandheldPad_Sleeps(&inputs)) ZeldaRunFrameInternal(inputs, run_what);
 
   ZeldaPushApuState();
 

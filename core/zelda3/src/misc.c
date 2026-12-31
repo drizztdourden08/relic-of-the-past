@@ -1,5 +1,6 @@
 #include "misc.h"
 #include "game_hooks.h"
+#include "handheld/story.h"
 #include "variables.h"
 #include "hud.h"
 #include "dungeon.h"
@@ -544,6 +545,7 @@ int Dungeon_PrepOverlayDma_watergate(int dst, uint16 r8, uint16 r6, int loops) {
 }
 
 void Module05_LoadFile() {  // 828136
+  if (StoryAtStart_Begins()) return;
   EnableForceBlank();
   overworld_map_state = 0;
   dung_unk6 = 0;

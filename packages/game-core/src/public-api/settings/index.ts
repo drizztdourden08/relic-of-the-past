@@ -2,7 +2,7 @@
 export { SLOT, activeStates } from '../../active-states';
 export type { ActiveState, StateSnapshot } from '../../active-states';
 export { ASPECT_LIMITS, aspectRatioValue } from '../../aspect-ratio';
-export { getMasterAudioTarget, initMasterVolume, resetMasterVolume, resumeAudio, routeMasterOutput, setMasterVolume, suspendAudio } from '../../audio-volume';
+export { getMasterAudioTarget, hushMaster, initMasterVolume, resetMasterVolume, resumeAudio, routeMasterOutput, setMasterVolume, suspendAudio } from '../../audio-volume';
 export type { MasterAudioTarget, MasterTap } from '../../audio-volume';
 export { DEFAULT_ZELDA3_INI } from '../../config.constants';
 export { darkRoomLightWordOf } from '../../dark-room-lights';
@@ -12,6 +12,7 @@ export { ENHANCED_FALLBACK_EVENT, ENHANCED_FALLBACK_TOAST_ID, requestEnhancedFal
 export { pushFlyingTiles } from '../../flying-tiles';
 export { getFps } from '../../fps';
 export { gbaSlotBytes, pushGbaOptions, seedGbaState } from '../../gba-options';
+export { listenForHandheldSleep } from '../../handheld-sleep';
 export { closeHostMenu, initHostMenu, reassertActiveItem, reassertAfterSaveLoad, reassertHostMenu, reconcileHostMenu, saveAndQuitHostMenu, saveHostMenu, setActiveItem, setGear, setMapWanted, setTakeover, showPlayer, wantedActiveItem } from '../../host-menu';
 export { wasmHostMapAsked } from '../../bridge/host-menu';
 export { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildOriginalQuirks, buildPpuFlags, cheatsPermitted,setAutoSkipDialogOverride, setCapacityProfileActive, setDeveloperToolsOverride, setDropOverridesActive, setDungeonItemGrantsActive, setGearArtActive, setItemOverridesActive, setNpcOverridesActive, setPondPlanActive, setPrizeShuffleActive, setReceiptGrantsActive, setRetroBowActive, setScriptedGrantsActive, setShopOverridesActive, setStandingOverridesActive } from '../../live-settings-flags';
