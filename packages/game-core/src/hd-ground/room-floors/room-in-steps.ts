@@ -27,7 +27,10 @@ const roomTiles = (tiles: AreaTiles, { hasSpikes }: GroundParts): SpikeFree => {
 };
 
 const withSpikes = (entries: Uint8Array, inks: Uint8Array, width: number): Uint8Array =>
-  entries.map((entry, at) => inks[Math.floor(at / width / TILE_PX) * ROOM_COLS + Math.floor((at % width) / TILE_PX)] || entry);
+  entries.map((entry, at) => {
+    const ink = inks[Math.floor(at / width / TILE_PX) * ROOM_COLS + Math.floor((at % width) / TILE_PX)] ?? 0;
+    return ink > 0 ? ink : entry;
+  });
 
 const roomInSteps = (tiles: AreaTiles, parts: GroundParts): (() => GroundKinds | null) => {
   const { tiles: own, inks: spikes } = roomTiles(tiles, parts);

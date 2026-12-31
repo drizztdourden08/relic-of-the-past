@@ -31,9 +31,14 @@ interface FloorLayer {
   cols: number;
 }
 
+interface LiftedSpikes {
+  inks: Uint8Array;
+  isOnSliding: (cell: number) => boolean;
+}
+
 interface BeatWanted {
   tiles: AreaTiles;
   time: number;
 }
 
-export type { BeatWanted, FloorLayer, FloorPattern, SpikeFree, SpikeLamp, SpikeScene, TileBox };
+export type { BeatWanted, FloorLayer, FloorPattern, LiftedSpikes, SpikeFree, SpikeLamp, SpikeScene, TileBox };

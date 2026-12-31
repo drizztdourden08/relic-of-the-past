@@ -2,8 +2,7 @@
 import { ATTRIBUTE_MASK, FLOOR_ATTRIBUTE, LEAST_WINDOWS, MOST_FLOORS, PATTERN_TILES } from './ground-spikes.constants';
 import type { FloorLayer, FloorPattern, TileBox } from './ground-spikes.type';
 import { isInBox } from './is-in-box';
-
-const spotOf = (cell: number, cols: number): number => (Math.floor(cell / cols) % PATTERN_TILES) * PATTERN_TILES + ((cell % cols) % PATTERN_TILES);
+import { spotOf } from './spot-of';
 
 const mostOf = (counts: ReadonlyMap<number, number> | undefined): number => [...(counts ?? [])].reduce((most, one) => (one[1] > most[1] ? one : most), [0, 0])[0];
 
@@ -41,4 +40,4 @@ const floorPatterns = ({ words, attributes, cols }: FloorLayer, box: TileBox): F
   return found;
 };
 
-export { floorPatterns, spotOf };
+export { floorPatterns };
