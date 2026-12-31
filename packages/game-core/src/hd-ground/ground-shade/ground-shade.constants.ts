@@ -1,5 +1,4 @@
 /* @layer bridge-wasm @kind constants */
-
 const DAY_SHADE = 0.14;
 const NIGHT_LOSS = 0.45;
 const LEAST_PART = 0.38;
