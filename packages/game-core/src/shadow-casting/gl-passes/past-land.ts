@@ -13,8 +13,7 @@ bool isGround(vec2 frame) {
   return layer == 1u || layer == 2u;
 }
 
-vec3 artOfLand(vec2 area) {
-  if (isGround(area - u_view)) return artAt(area - u_view);
+vec3 drawnShare(vec2 area) {
   vec3 shown = vec3(0.02), known = vec3(0.02);
   for (int at = 1; at < 5; at += 1) {
     vec2 there = clamp(area + vec2(0.0, BESIDE[at]), vec2(0.5), u_size - 0.5);
@@ -22,7 +21,19 @@ vec3 artOfLand(vec2 area) {
     shown += artAt(there - u_view);
     known += landAt(there);
   }
-  return landAt(area) * clamp(shown / known, 0.2, 1.4);
+  return clamp(shown / known, 0.2, 1.4);
+}
+
+vec3 groundLaid(vec3 art, vec2 area) {
+  vec4 land = texelFetch(u_marks, ivec2(area.x, area.y + u_size.y), 0);
+  if (land.a > 0.75) return art;
+  vec3 share = drawnShare(area);
+  return land.rgb * (topOf(abs(share - 1.0)) < 0.12 ? vec3(1.0) : min(share, 1.0));
+}
+
+vec3 artOfLand(vec2 area) {
+  if (isGround(area - u_view)) return groundLaid(artAt(area - u_view), area);
+  return landAt(area) * drawnShare(area);
 }
 
 vec2 waterPlace(vec2 area, vec2 low, vec2 high) {
