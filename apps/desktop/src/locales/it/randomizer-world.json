@@ -460,7 +460,7 @@
   "block.entrances.caves": "Grotte e case",
   "block.entrances.caves.help": "Grotte e case con una sola porta, anche le fate curative. I luoghi dietro un buco e la casa di Link tengono le loro porte.",
   "block.entrances.shops": "Negozi e stagni",
-  "block.entrances.shops.help": "Otto negozi e i tre stagni con le fate che danno qualcosa. Ciò che vendono o danno resta con loro. Il negozio di pozioni e quello della grande bomba tengono le loro porte.",
+  "block.entrances.shops.help": "Otto negozi e i tre stagni con le fate che danno qualcosa. Ciò che vendono o danno resta con loro. Il negozio di pozioni e quello della grande bomba tengono le loro porte, e così il negozio di api e fate della seconda cartuccia.",
   "block.entrances.passages": "Grotte con più porte",
   "block.entrances.passages.help": "La Casa dell'Anziano, la casa dei due fratelli, la Grotta del Bumper e quasi tutte le grotte del Monte della Morte. Sono vie da un luogo all'altro, e nessun luogo resta mai isolato. La grotta e la casa del Vecchio e le porte sul retro di {rock} tengono le loro porte.",
   "block.entrances.move": "Porte che partecipano",
