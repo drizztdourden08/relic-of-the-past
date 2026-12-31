@@ -227,8 +227,10 @@ interface SurfacePoint {
 
 type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
 
+type LaidLip = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'> & { faces: Float32Array };
+
 export type {
   BuiltFrom,
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LaidLip, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
 };
