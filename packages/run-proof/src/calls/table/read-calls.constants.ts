@@ -11,7 +11,7 @@ const READ_CALLS: readonly string[] = [
   'WasmGetEventBytes', 'WasmGetExitScreenMap', 'WasmGetExtraDungeonAvailable', 'WasmGetFallHoles', 'WasmGetFeatures', 'WasmGetFeatures1',
   'WasmGetFeatures2', 'WasmGetFps', 'WasmGetFramesRun', 'WasmGetGameUIState', 'WasmGetGateWord', 'WasmGetHostGateWord', 'WasmGetIndoorAttrTable',
   'WasmGetIndoorUncleBlockers', 'WasmGetInventoryState', 'WasmGetLastRoomTilemap', 'WasmGetLayerProbe', 'WasmGetLinkIsOnLowerLevel',
-  'WasmGetLiveRoomFlags', 'WasmGetLiveSprites', 'WasmGetMenuState', 'WasmGetNavigationBlockers', 'WasmGetOamRing', 'WasmGetOamRingBuffer',
+  'WasmGetLiveRoomFlags', 'WasmGetLiveSprites', 'WasmGetMenuState', 'WasmGetModHooks', 'WasmGetModRam', 'WasmGetNavigationBlockers', 'WasmGetOamRing', 'WasmGetOamRingBuffer',
   'WasmGetOamSnapshot', 'WasmGetOpenWorld', 'WasmGetOriginalQuirks', 'WasmGetOverworldEntrances', 'WasmGetOverworldFlags',
   'WasmGetOverworldGuardSpawns', 'WasmGetOverworldSpriteSpawns', 'WasmGetPalaceGateOpen', 'WasmGetPalaceRoomFlags', 'WasmGetPaused',
   'WasmGetPendingSteps', 'WasmGetPieceFrameHeight', 'WasmGetPieceFrameWidth', 'WasmGetPlayerPose', 'WasmGetPlayerStateInfo', 'WasmGetPoseRing',
