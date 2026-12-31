@@ -31,6 +31,7 @@ const githubProvider: OAuthProvider = {
     return {
       subject: String(user.id),
       handle: user.login,
+      displayName: user.login,
       email: await primaryEmail(accessToken, user.email ?? null),
       avatarUrl: user.avatar_url ?? null,
     };
