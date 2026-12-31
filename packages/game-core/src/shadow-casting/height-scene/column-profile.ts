@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowPart } from '../../shadow-casting-types';
+import { edgeRow } from './edge-row';
 import { MIN_DEPTH, STEEPEST_ROOF } from './height-scene.constants';
 import type { ColumnProfile, PartColumn } from './height-scene.type';
 
@@ -11,16 +12,20 @@ const roofShare = (part: ShadowPart, column: PartColumn, row: number, depth: num
   return Math.min(1, Math.max(0, Math.min(sideways, along)) / half);
 };
 
+const wantedFront = (part: ShadowPart, { x, bottom }: PartColumn, tall: number): number => {
+  if (part.edge) return bottom + 1 - part.y - Math.round(edgeRow(part.edge, x - part.x));
+  return part.shape === 'upright' ? tall - Math.max(MIN_DEPTH, part.rise) : part.front;
+};
+
 const columnProfile = (part: ShadowPart, column: PartColumn): ColumnProfile => {
   const tall = column.bottom - column.top + 1;
-  const wanted = part.shape === 'upright' ? tall - Math.max(MIN_DEPTH, part.rise) : part.front;
-  const front = Math.max(0, Math.min(wanted, tall - MIN_DEPTH));
+  const front = Math.max(0, Math.min(wantedFront(part, column, tall), tall - MIN_DEPTH));
   const depth = tall - front;
-  const rise = part.shape === 'roof' ? part.rise : 0;
+  const rise = part.shape === 'roof' ? part.rise : 0, eave = part.lift + (part.isEven ? part.front : front);
   return {
-    back: column.top + front + part.lift,
+    back: column.top + eave,
     depth,
-    heightAt: (row) => part.lift + front + (rise ? rise * roofShare(part, column, row, depth) : 0),
+    heightAt: (row) => eave + (rise ? rise * roofShare(part, column, row, depth) : 0),
   };
 };
 

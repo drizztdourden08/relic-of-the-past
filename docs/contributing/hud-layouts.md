@@ -268,7 +268,7 @@ Original HUD until it is wide again. The preview of the editor has a 16:10 shape
 
 `files` is a second menu document of a layout: the three files, copy, erase, the name entry and the question where
 to start. It has a `shell`, `pages` and `enter` and `exit` like `menu`. The page ids are fixed: `files`, `copy-from`,
-`copy-to`, `copy-question`, `erase-from`, `erase-question`, `name` and `start-from`.
+`copy-to`, `copy-question`, `erase-from`, `erase-question`, `name`, `keyboard` and `start-from`.
 
 The game's own file select runs underneath and stays the only truth. It holds the cursor, the letters and the
 files, and the app never writes into a save. So a page does not move a cursor of its own:
@@ -276,6 +276,14 @@ files, and the app never writes into a save. So a page does not move a cursor of
 - `"start": "here == 1"` puts the cursor on the entry the game points at, `"start": "cursor_line == 3"` on a line.
 - `{"do": "file-line", "line": 3}` moves the game's cursor to that line and presses its button. Lines count from 0 the
   way the game counts them. `{"do": "letter"}` does the same with a letter of the name entry.
+
+`name` is the letter grid of the game, `keyboard` the name entry of the app's own keyboard. The setting Name keyboard picks
+one, and a layout without the page `keyboard` keeps `name`. On `keyboard` the list `letters` holds the keys, with `letter_kind`
+telling what a key does and `letter_page` which side is up. The page moves its own cursor there, and one action does it all:
+
+- `{"do": "name-key"}` presses the key under the cursor. `{"do": "name-key", "key": "erase"}` does what that key does, so a
+  button of the pad can do it too: `shift`, `numbers`, `erase`, `space`, `left`, `right`, `end` and `back`.
+- The game writes the name. It takes a letter only when its own grid holds it, so every name fits into a save.
 
 The list `save-files` holds the files, `letters` the visible page of the letter grid of the language, `name-boxes` the name
 so far and `start-places` the places to start from. A part with `"follows": "cursor"` is the fairy. `view_wide` is the

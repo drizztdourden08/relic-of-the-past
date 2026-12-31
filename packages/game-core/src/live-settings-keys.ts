@@ -83,6 +83,7 @@ const LIVE_SETTING_KEYS = [
   'dialogTextureScatter',
   'dialogGroundColor',
   'fileSelectLook',
+  'nameKeyboard',
   'titleScreen',
   'originalTitle',
   'titleMotion',

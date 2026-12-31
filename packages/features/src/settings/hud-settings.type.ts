@@ -22,6 +22,8 @@ interface MinimapSettings {
 
 interface WorldMapPin { side: 'light' | 'dark'; x: number; y: number }
 
+type NameKeyboardKind = 'modern' | 'classic';
+
 type FileSelectLook = 'match' | 'enhanced' | 'majora' | 'modern' | 'relic' | 'original' | 'original-ja';
 
 interface HudSettings extends MinimapSettings {
@@ -45,6 +47,7 @@ interface HudSettings extends MinimapSettings {
   worldMapPins: WorldMapPin[];
   mapMemory: boolean;
   fileSelectLook: FileSelectLook;
+  nameKeyboard: NameKeyboardKind;
   titleScreen: 'original' | 'reimagined';
   originalTitle: 'us' | 'ja';
   titleMotion: 'still' | 'drifting';
@@ -56,4 +59,4 @@ interface HudSettings extends MinimapSettings {
   langEndingCredits: boolean;
 }
 
-export type { FileSelectLook, HudSettings, MinimapSettings, MinimapSign, WorldMapPin };
+export type { FileSelectLook, HudSettings, MinimapSettings, MinimapSign, NameKeyboardKind, WorldMapPin };

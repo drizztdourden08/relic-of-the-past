@@ -24,4 +24,4 @@ type NamedMods = Omit<ProofMods, 'list' | 'files'> & { list: readonly NamedMod[]
 
 type PlayedMods = NamedMods & Pick<ProofMods, 'files'>;
 
-export type { NamedMod, NamedMods, PlayedMods, ProofMod, ProofModFile, ProofMods };
+export type { NamedMod, NamedMods, PlayedMods, ProofModFile, ProofMods };
