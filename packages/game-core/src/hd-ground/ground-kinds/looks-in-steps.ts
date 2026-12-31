@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { tileReader } from '../../shadow-casting/area-tiles';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
-import { PALETTE_ROW_MASK, PALETTE_SHIFT } from '../../shadow-casting/area-tiles/area-tiles.constants';
+import { BEHIND_BIT, PALETTE_ROW_MASK, PALETTE_SHIFT } from '../../shadow-casting/area-tiles/area-tiles.constants';
 import { hasDryLand } from '../ground-surfaces';
 import { correctedPictures } from './corrected-pictures';
 import { LOOKS_PER_STEP, ROW_COLORS, WORD_SPAN } from './ground-kinds.constants';
+import { groundBehind, withGround } from './ground-behind';
 import type { LookRules, Looks, LooksWanted, TileLook } from './ground-kinds.type';
 import { paletteFacts } from './palette-facts';
 import { tileLook } from './tile-look';
@@ -16,12 +17,17 @@ const looksInSteps = (tiles: AreaTiles, { pairs, parts, hasDry }: LooksWanted): 
   const inks = new Map<number, Uint8Array>(), hashes = new Map<number, number>(), known = new Map<number, TileLook>(), waiting = [...new Set(cells)];
   let rules: LookRules | null = null, done = 0;
 
+  const layGround = (looks: TileLook[], cell: number, picture: Uint8Array): void => {
+    const own = looks[cell], beside = [1, -1, 2, -2, cols, -cols].flatMap((step) => looks[cell + step] ?? []), ground = groundBehind(picture, [...beside, ...known.values()]);
+    if (own && ground) looks[cell] = withGround(own, picture, ground);
+  };
+
   const readRules = (): LookRules => {
     const tileOf = tileReader(tiles);
     for (const word of waiting) {
       const row = ((word >> PALETTE_SHIFT) & PALETTE_ROW_MASK) * ROW_COLORS, picture = Math.floor(word / WORD_SPAN) - 1;
       const { pixels, hash } = tileOf(word % WORD_SPAN);
-      inks.set(word, picture < 0 ? pixels.map((pixel) => (pixel ? row + pixel : 0)) : pictures.inksOf(picture));
+      inks.set(word, picture < 0 ? pixels.map((pixel) => (pixel ? row + pixel : 0)) : pictures.pictureOf(picture).map((ink) => ink & ~BEHIND_BIT));
       hashes.set(word, hash);
     }
     const facts = paletteFacts(palette, hasDry ?? hasDryLand(cells.flatMap((word) => inks.get(word) ?? []), parts));
@@ -38,9 +44,13 @@ const looksInSteps = (tiles: AreaTiles, { pairs, parts, hasDry }: LooksWanted): 
       rules = readRules();
       return null;
     }
-    if (done >= waiting.length) return { facts: rules.facts, looks: cells.flatMap((word) => known.get(word) ?? []) };
-    readSome(rules);
-    return null;
+    if (done < waiting.length) {
+      readSome(rules);
+      return null;
+    }
+    const looks = cells.flatMap((word) => known.get(word) ?? []);
+    for (const [cell, picture] of pictures.places) layGround(looks, cell, pictures.pictureOf(picture));
+    return { facts: rules.facts, looks };
   };
 };
 

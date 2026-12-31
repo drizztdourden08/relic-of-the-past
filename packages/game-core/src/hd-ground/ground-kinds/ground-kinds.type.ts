@@ -24,6 +24,7 @@ interface TileLook {
   surface: number;
   marks: Uint8Array | null;
   entries: Uint8Array;
+  clean: Uint8Array;
   kinds: Uint8Array;
   asPebble: Uint8Array | null;
   isSoil: boolean;
@@ -42,7 +43,7 @@ interface GroundKinds {
 
 interface CorrectedPictures {
   places: readonly (readonly [cell: number, picture: number])[];
-  inksOf: (picture: number) => Uint8Array;
+  pictureOf: (picture: number) => Uint8Array;
 }
 
 interface CellBox {
