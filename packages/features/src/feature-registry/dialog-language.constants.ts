@@ -110,7 +110,7 @@ const DIALOG_LANGUAGE_FEATURES: FeatureDef[] = [
     origin: 'relic',
     flag: 'kFeatures0_PrefillFileName',
     bit: 2147483648,
-    default: false,
+    default: true,
     requires: [],
     affectsVanillaParity: true,
     live: true,

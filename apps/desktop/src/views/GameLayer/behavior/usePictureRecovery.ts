@@ -5,7 +5,7 @@ import { log } from '@app/log-bus';
 import type { PictureRecoveryParams } from './usePictureRecovery.type';
 
 const usePictureRecovery = (params: PictureRecoveryParams) => {
-  const { status, canvasKey, effectsKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, waterCanvasRef, weatherCanvasRef } = params;
+  const { status, canvasKey, effectsKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, waterCanvasRef, weatherCanvasRef } = params;
   const [pictureKey, setPictureKey] = useState(0);
   const [isPictureLost, setPictureLost] = useState(false);
   const drawnKeyRef = useRef(pictureKey);
@@ -25,7 +25,8 @@ const usePictureRecovery = (params: PictureRecoveryParams) => {
       setPictureLost(false);
       return;
     }
-    const canvases = [gameCanvas, fxCanvasRef.current, shadowCanvasRef.current, groundCanvasRef.current, waterCanvasRef.current, weatherCanvasRef.current].filter((canvas) => canvas !== null);
+    const layers = [fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, waterCanvasRef, weatherCanvasRef];
+    const canvases = [gameCanvas, ...layers.map((layer) => layer.current)].filter((canvas) => canvas !== null);
     const stopWatching = watchPictureLoss(canvases, recovery.lost);
     if (drawnKeyRef.current === pictureKey) {
       if (pictureIsLost(gameCanvas)) recovery.lost();

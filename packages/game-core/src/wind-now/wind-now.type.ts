@@ -6,22 +6,41 @@ interface WindClock {
   time: number;
   shower: number;
   middle: Pair;
+  seed: number;
 }
 
-interface WindState {
+interface WindAir {
   strength: number;
   angle: number;
   way: Pair;
   peak: number;
-  length: number;
-  phases: readonly [main: number, second: number, third: number];
-  middle: Pair;
-  time: number;
+  wave: number;
+}
+
+interface WindHere {
+  x: number;
+  y: number;
+  wave: number;
+}
+
+interface WindUniforms extends Record<string, readonly number[]> {
+  u_windWay: Pair;
+  u_windMiddle: Pair;
+  u_windPhase: readonly [main: number, second: number, third: number];
+  u_windSize: readonly [length: number, peak: number, strength: number];
 }
 
 interface Wind {
-  next: (clock: WindClock) => WindState;
-  now: () => WindState;
+  now: () => WindAir;
+  next: (clock: WindClock) => WindAir;
+  at: (x: number, y: number) => WindHere;
+  uniforms: () => WindUniforms;
 }
 
-export type { Pair, Wind, WindClock, WindState };
+interface WindStep {
+  time: number;
+  middle: Pair;
+  mainModule: number;
+}
+
+export type { Pair, Wind, WindAir, WindClock, WindHere, WindStep, WindUniforms };
