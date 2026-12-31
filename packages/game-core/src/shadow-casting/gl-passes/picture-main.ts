@@ -87,6 +87,13 @@ float shafts(vec2 area, vec2 frame) {
 }
 
 ${PAST_LAND}
+bool isInCircle(vec2 frame) {
+  if (u_isIris < 0.5) return true;
+  vec3 near = artAt(frame);
+  for (int side = -3; side <= 3; side += 6) near = max(near, max(artAt(frame + vec2(side, 0)), artAt(frame + vec2(0, side))));
+  return topOf(near) > 0.02;
+}
+
 const float OFF_BORDER = 0.01;
 
 void main() {
@@ -120,7 +127,7 @@ void main() {
     wet = u_doors.x > 0.5 ? waterPlace(area, low, high) : vec2(-1.0);
   }
   vec3 drawn = art;
-  if (!isBeyond && !isOthers && !isGone && mask.r < 3u) art = groundLaid(art, area);
+  if (!isBeyond && !isOthers && !isGone && mask.r < 3u && isInCircle(frame)) art = groundLaid(art, area);
   vec4 paint = wet.x >= 0.0 ? texture(u_paint, wet / u_frame) : vec4(0.0);
   art = mix(art, paint.rgb, paint.a);
   vec3 plain = mix(drawn, paint.rgb, paint.a);

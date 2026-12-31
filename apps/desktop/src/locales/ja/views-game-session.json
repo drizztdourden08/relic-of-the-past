@@ -34,6 +34,8 @@
   "runRefused.stateLoad": "このプロファイルのランのルールでは、ステートを読み込めません。",
   "runRefused.turbo": "このプロファイルのランのルールでは、ターボを使えません。",
   "runRefused.seedMissing": "ルームのシードが有効でないため、何も保存されません。",
+  "missingItems.handedBack": "以前に開けたチェックから返されました：{items}",
+  "missingItems.smallKeys": "以前に開けたチェックに、このセーブにはない小さなカギが入っていました。場所：{places}",
   "seedRefused.message": "ゲームがこのシードの一部を受け付けませんでした：{tables}。そこではチェックが欠けることがあります。新しいシードを作り、このシードを報告してください。",
   "seedRefused.whole": "ゲームがこのシードを受け付けなかったため、シードなしで動いています。新しいシードを作り、このシードを報告してください。",
   "seedRefused.table.items": "アイテム",

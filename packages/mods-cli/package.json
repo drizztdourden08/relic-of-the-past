@@ -1,0 +1,30 @@
+{
+  "name": "@rotp/mods-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The command line tool for people who make mods: a new mod, the checks, the packed file and the guide.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsx src/build/run-build.ts",
+    "verify": "tsx src/verify/run-verify.ts"
+  },
+  "dependencies": {
+    "@rotp/asset-extraction": "workspace:*",
+    "@rotp/game-data": "workspace:*",
+    "@rotp/hud": "workspace:*",
+    "@rotp/languages": "workspace:*",
+    "@rotp/mod-rules": "workspace:*",
+    "@rotp/mods": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "esbuild": "catalog:",
+    "jszip": "^3.10.1",
+    "quickjs-wasi": "3.10.0",
+    "tsx": "^4.23.12"
+  }
+}

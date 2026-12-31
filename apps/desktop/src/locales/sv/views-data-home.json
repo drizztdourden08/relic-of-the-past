@@ -8,6 +8,7 @@
   "library.roms.description": "Importera en ROM och extrahera dess resurser.",
   "library.sprites.title": "Sprites",
   "library.sprites.description": "Bläddra bland extraherade HUD-, föremåls- och menybilder.",
+  "mods.description": "Installera, uppdatera, ordna och ta bort moddar.",
   "studios.label": "Studior",
   "studios.characters.title": "Karaktärsstudio",
   "studios.characters.description": "Importera, skapa och redigera spelarsprites.",
@@ -44,5 +45,7 @@
   "domain-description.msu": "MSU-1-musikpaket och MSU-studions arbetsfiler.",
   "domain-description.logs": "Session- och konsolloggar samt felsökningsinspelningar.",
   "domain.mods": "Moddar",
-  "domain-description.mods": "Moddarna du har lagt till, en mapp var."
+  "domain-description.mods": "Moddarna du har lagt till, en mapp var.",
+  "domain.mod-files": "Moddfiler",
+  "domain-description.mod-files": "Filerna för dina installerade moddar, med de två tidigare versionerna."
 }

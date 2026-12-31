@@ -16,7 +16,7 @@ A race has one log, `race-proof.bin` in the profile's folder, zipped. Each start
 | Buttons | one word per tick: buttons, frames in the tick, whether music plays; equal ticks are counted |
 | Checks | every 60 ticks: a 32 bit hash of the work memory and the save memory, the frame, the real time since the last one |
 | Own settings | the player's settings file at the start; the race overrides every setting it fixes |
-| Mods | the checksum of the engine that runs their rules, and per mod its version, the text of its rules, the places they may answer in and its settings; also what the rules remember for the save files that were there at the start |
+| Mods | the checksum of the engine that runs their rules, and per mod its version, the text of its rules, the places they may answer in, its settings and the numbers of its own lines of text; also what the rules remember for the save files that were there at the start |
 | Marks | the hashes the lobby sent back during the race, with the server's time, for this player and the others |
 
 The hash leaves out byte 0x128, which only the drawing clears and no wide or normal picture reads.

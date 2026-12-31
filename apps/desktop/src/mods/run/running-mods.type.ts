@@ -4,6 +4,7 @@ import type { AppBox } from '../box/open-app-box.type';
 
 interface RunningMod {
   profileId: string;
+  version: string;
   record: ModRecord;
   box: AppBox | null;
 }

@@ -13,6 +13,7 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./drawn-letters": "./src/session-dialogue/drawn-letters/index.ts",
     "./snes-color": "./src/snes-color/index.ts",
     "./mem-file-store": "./src/mem-file-store/index.ts",
     "./save-paths": "./src/save-paths/index.ts",
@@ -20,8 +21,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@drizztdourden08/brock-core": "^0.136.0",
-    "@drizztdourden08/brock-display": "^0.136.0",
+    "@drizztdourden08/brock-core": "^0.137.1",
+    "@drizztdourden08/brock-display": "^0.137.1",
     "@rotp/asset-extraction": "workspace:*",
     "@rotp/features": "workspace:*",
     "@rotp/game-data": "workspace:*",

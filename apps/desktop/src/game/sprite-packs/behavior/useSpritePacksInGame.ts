@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useProfilesStore, useSettingsStore } from '@drizztdourden08/brock-react';
 import { getModule } from '@rotp/game-core';
 import type { AppSettings } from '@app/settings.type';
+import { useModSpritePacks } from '@app/mods/content/useModSpritePacks';
 import { useSpritePacksStore } from '@app/stores/sprite-packs-store';
 import { prepareGameSprites } from '../prepare-game-sprites';
 import { pushGameSprites } from '../push-game-sprites';
@@ -18,7 +19,7 @@ const useSpritePacksInGame = (isRunning: boolean): void => {
   const hydrated = store((s) => s.hydrated);
   const allowed = store((s) => spritePacksAllowed(s.settings));
   const romFile = useProfilesStore((s) => s.active?.romFile ?? '');
-  const packsKey = useProfilesStore((s) => (s.active?.spritePacks ?? NO_PACK_IDS).join('\n'));
+  const packsKey = useModSpritePacks();
   const revision = useSpritePacksStore((s) => s.revision);
   useInstalledSpriteChanges();
 

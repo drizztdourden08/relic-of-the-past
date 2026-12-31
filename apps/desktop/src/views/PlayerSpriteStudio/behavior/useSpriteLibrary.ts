@@ -2,6 +2,7 @@
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { useState, useEffect, useCallback } from 'react';
 import { listLinkSprites, importLinkSprite } from '@app/storage/link-sprites-store';
+import { isModPack } from '@rotp/mods';
 import { spriteStem, renderThumbnail, isRspName } from '@rotp/packs';
 import { deleteSprite } from '@app/game/player-sheet/delete-sprite';
 import { loadSheet } from '@app/game/player-sheet/load-sheet';
@@ -26,7 +27,7 @@ const useSpriteLibrary = () => {
       const sheet = await loadSheet(name, stock?.original);
       return {
         name,
-        label: spriteStem(name),
+        label: isModPack(name) ? sheet?.meta.name ?? spriteStem(name) : spriteStem(name),
         container: isRspName(name) ? 'rsp' as const : 'zspr' as const,
         preview: sheet ? renderThumbnail(sheet) : null,
       };
