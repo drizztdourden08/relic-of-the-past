@@ -23,6 +23,7 @@ interface LandDraft {
 }
 
 interface SeasonOrder {
+  besideCount?: number;
   beside?: readonly LandBeside[];
   area: number;
   tiles: AreaTiles;
