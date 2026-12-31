@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { enclosedLedges } from './enclosed-ledges';
 import { joinedFloors } from './joined-floors';
 import { ledgeCells } from './ledge-cells';
 import { ledgeRims } from './ledge-rims';
@@ -35,6 +36,7 @@ const roomLevels = ({ pictures, kinds, isLower, covered, isBasin }: ShownTiles, 
   const ledges = floors ? ledgeCells(levels) : [], rims = ledgeRims(ledges, levels);
   for (const { cell } of ledges) levels.tiles[cell] = 'cliff';
   for (const [cell, high] of rims) levels.tiles[cell] = high;
+  for (const { cell, high } of enclosedLedges(ledges, levels.tiles)) levels.tiles[cell] = high;
   return { ...levels, ledges };
 };
 

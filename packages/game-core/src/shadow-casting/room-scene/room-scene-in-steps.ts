@@ -75,7 +75,8 @@ const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
   });
   const flat = groundHeights(ROOM_SIZE, level);
   return () => {
-    const plain = withSlopes(ROOM_SIZE, level, flat), step = faceSteps(ROOM_SIZE, withSlopes(ROOM_SIZE, floors, groundHeights(ROOM_SIZE, floors)));
+    const plain = withSlopes(ROOM_SIZE, level, flat), walked = floors.map((floor, cell) => (isRoof[cell] === 1 ? null : floor));
+    const step = faceSteps(ROOM_SIZE, withSlopes(ROOM_SIZE, floors, groundHeights(ROOM_SIZE, floors)), walked);
     return faceStep(work, levels, { plain, step });
   };
 };
