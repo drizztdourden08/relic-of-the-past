@@ -70,6 +70,9 @@ void SdlRenderer_Resize(void);
 bool SdlRenderer_Rebuild(bool software);
 bool SdlRenderer_IsReady(void);
 void DrawGameFrame(void);
+// Keeps what the drawn picture was armed for, and draws a paused game again when that has changed (emscripten_still_frame.c).
+void StillFrame_NoteDrawn(void);
+void StillFrame_DrawIfChanged(void);
 void SDLCALL AudioCallback(void *userdata, Uint8 *stream, int len);
 void HandleInput(int keyCode, bool pressed);
 void HandleCommand(int keyCode);

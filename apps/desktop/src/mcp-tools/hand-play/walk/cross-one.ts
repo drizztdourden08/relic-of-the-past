@@ -30,6 +30,7 @@ const land = async (run: WalkRun): Promise<LegStop | null> => {
     if (report.code === TELEPORT_CODE.dialogOrMenu) return boxStop(run.core);
     if (report.code !== TELEPORT_CODE.ok) return 'not-in-play';
     if (!linkAir.isOffGround(run.core)) return null;
+    if (run.pad.isOutOfTime()) return 'time-limit';
     if (!(await run.pad.hold(0, CROSS_HOLD_FRAMES))) return 'core-stopped';
     run.frames += CROSS_HOLD_FRAMES;
   }

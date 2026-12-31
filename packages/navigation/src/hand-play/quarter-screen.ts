@@ -5,6 +5,7 @@ import { borderSources } from './exits/border-sources';
 import { doorSources } from './exits/door-sources';
 import type { ExitPass } from './exits/exits.type';
 import { hasPendingEvent } from './exits/has-pending-event';
+import { openingSources } from './exits/opening-sources';
 import { outdoorSources } from './exits/outdoor-sources';
 import { pitSources } from './exits/pit-sources';
 import { specialSources } from './exits/special-sources';
@@ -18,7 +19,7 @@ import type { QuarterSpot } from './quarter-screen.type';
 
 const exitsOf = (pass: ExitPass): HandExit[] => {
   const sources = pass.indoors
-    ? [...tableSources(pass), ...doorSources(pass), ...borderSources(pass), ...warpSources(pass), ...pitSources(pass)]
+    ? [...tableSources(pass), ...doorSources(pass), ...borderSources(pass), ...openingSources(pass), ...warpSources(pass), ...pitSources(pass)]
     : [...outdoorSources(pass), ...(pass.screenIndex < SPECIAL_AREAS_FROM ? borderSources(pass) : []), ...warpSources(pass), ...whirlpoolSources(pass), ...specialSources(pass)];
   const exits = new Map<string, HandExit>();
   for (const source of sources) {
