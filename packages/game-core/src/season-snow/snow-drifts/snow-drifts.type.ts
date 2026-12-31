@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { FieldState } from '../snow-field';
+import type { createDrifts } from './create-drifts';
 
 interface Powder {
   x: number;
@@ -44,4 +45,41 @@ interface Dent {
   throws: number;
 }
 
-export type { Dent, DriftState, Plough, Powder, Tread };
+type Drifts = ReturnType<typeof createDrifts>;
+
+interface PloughBlade {
+  plough: Plough;
+  speed: number;
+  aheadX: number;
+  aheadY: number;
+  nose: number;
+  tail: number;
+  each: number;
+}
+
+interface Print {
+  x: number;
+  y: number;
+  halfWidth: number;
+  halfDepth: number;
+  press: number;
+}
+
+interface Burst {
+  x: number;
+  y: number;
+  many: number;
+  across?: number;
+  down?: number;
+  up: number;
+  spread: number;
+}
+
+interface SettlePlace {
+  x: number;
+  y: number;
+  reach: number;
+  flat: number;
+}
+
+export type { Burst, Dent, DriftState, Drifts, Plough, PloughBlade, Powder, Print, SettlePlace, Tread };

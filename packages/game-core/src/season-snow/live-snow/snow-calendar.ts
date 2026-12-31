@@ -1,16 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { HOURS } from '../../shadow-casting/day-cycle/day-cycle.constants';
 import { seasonAt } from '../../seasons/season-calendar';
-import type { SeasonSetting, SeasonShares } from '../../seasons/season-calendar';
+import type { SeasonSetting } from '../../seasons/season-calendar';
 import { SEASON_DAYS } from '../../seasons/season-calendar/season-calendar.constants';
+import { HOURS } from '../../shadow-casting/day-cycle/day-cycle.constants';
 import { FIRST_FALL, GROWS_HOURS, MELTS_HOURS } from './live-snow.constants';
-
-interface SnowDay {
-  shares: SeasonShares;
-  amount: number;
-  firstFall: number;
-  isNear: boolean;
-}
+import type { SnowDay } from './live-snow.type';
 
 const snowDay = (setting: SeasonSetting, hours: number): SnowDay => {
   const { name, way, ...shares } = seasonAt(setting, hours / HOURS), since = way * SEASON_DAYS * HOURS, isNear = shares.winter > 0;
@@ -23,4 +17,3 @@ const snowDay = (setting: SeasonSetting, hours: number): SnowDay => {
 };
 
 export { snowDay };
-export type { SnowDay };

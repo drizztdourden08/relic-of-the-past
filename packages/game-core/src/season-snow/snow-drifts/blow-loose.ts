@@ -3,7 +3,9 @@ import { isOpenAt, touchField } from '../snow-field';
 import type { FieldStep } from '../snow-field';
 import { LOOSE } from './snow-drifts.constants';
 import type { DriftState } from './snow-drifts.type';
-import { addPile, massAt, pileAt } from './snow-mass';
+import { addPile } from './add-pile';
+import { massAt } from './mass-at';
+import { pileAt } from './pile-at';
 
 const liftedAt = (state: DriftState, cell: number, wind: number): number => {
   const pile = pileAt(state, cell), isStrong = wind > LOOSE.strong;
@@ -21,7 +23,7 @@ const blowLoose = (state: DriftState, { view, windAt }: FieldStep): void => {
     const mass = liftedAt(state, cell, wind);
     if (mass < LOOSE.least) continue;
     addPile(state, cell, -mass);
-    touchField(field, x, y, x + 1, y + 1);
+    touchField(field, { left: x, top: y, right: x + 1, bottom: y + 1 });
     powder.push({ x, y, z: LOOSE.start + dice() * LOOSE.startMore, across: air.x * LOOSE.along, down: air.y * LOOSE.along, up: LOOSE.up + dice() * LOOSE.upMore * wind, size: 1, life: LOOSE.life, mass });
   }
 };

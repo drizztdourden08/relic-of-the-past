@@ -3,13 +3,11 @@ import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 import { driftNoise } from './drift-noise';
 import { hillAt } from './hill-at';
 import { COVERED, DRIFT, EAVES, GROUND, LEE } from './snow-depth.constants';
-import { PLAN, SOIL, SURFACE, WALL } from './snow-land.constants';
+import { PAVED_KINDS, PLAN, SOIL, SURFACE, WALL } from './snow-land.constants';
 import type { CellPlace, SnowDraft } from './snow-land.type';
 import { softStep } from './soft-step';
-import { riseAt } from './surface-at';
+import { riseAt } from './rise-at';
 import { valueAt } from './value-at';
-
-const PAVED_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.none, KIND.shade]);
 
 const soilOf = (kind: number): number => {
   if (kind === KIND.tall) return SOIL.tall;

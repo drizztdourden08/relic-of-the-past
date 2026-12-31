@@ -2,7 +2,8 @@
 import type { FoundObject } from '../../../shadow-casting/object-finding';
 import { driftNoise } from '../drift-noise';
 import { valueAt } from '../value-at';
-import { boxOfThing, cellInside } from './box-of-thing';
+import { boxOfThing } from './box-of-thing';
+import { cellInside } from './cell-inside';
 import { BONE } from './snow-things.constants';
 import type { ThingWork } from './snow-things.type';
 

@@ -5,7 +5,7 @@ import { HOLD } from '../snow-land';
 import { valueAt } from '../snow-land/value-at';
 import { FLOAT, PUSH, ROLL } from './ash-field.constants';
 import type { AshState, Push, Speck } from './ash-field.type';
-import { layAsh } from './ash-mass';
+import { layAsh } from './lay-ash';
 import { isSheltered } from './is-sheltered';
 
 const pushSpeck = (speck: Speck, pushes: readonly Push[]): void => {

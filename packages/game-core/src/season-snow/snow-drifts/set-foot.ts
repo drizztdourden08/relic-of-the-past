@@ -5,7 +5,7 @@ import { FAST, SOFT_STEP, SOLE, SPRAY } from './snow-drifts.constants';
 import type { DriftState, Tread } from './snow-drifts.type';
 import { throwPowder } from './throw-powder';
 
-const spraySnow = (state: DriftState, x: number, y: number, aheadX: number, aheadY: number): void => {
+const spraySnow = (state: DriftState, { x, y }: { x: number; y: number }, aheadX: number, aheadY: number): void => {
   for (const side of [-1, 1]) {
     throwPowder(state, {
       x: x - aheadX * SPRAY.back - aheadY * SPRAY.side * side, y: y - aheadY * SPRAY.back + aheadX * SPRAY.sideDown * side, many: SPRAY.many,
@@ -24,7 +24,7 @@ const setFoot = (state: DriftState, { x, y, weight, across, down }: Body, tread:
   }
   const size = Math.min(SOLE.mostSize, SOLE.size + weight * SOLE.sizeWeight);
   pressPrint(state, { x: footX, y: footY, halfWidth: (SOLE.wide + Math.abs(aheadX) * SOLE.long) * size, halfDepth: (SOLE.deep + Math.abs(aheadY) * SOLE.long) * size, press: SOLE.press });
-  if (Math.hypot(across, down) > FAST) spraySnow(state, footX, footY, aheadX, aheadY);
+  if (Math.hypot(across, down) > FAST) spraySnow(state, { x: footX, y: footY }, aheadX, aheadY);
   else if (state.dice() < SOFT_STEP.chance) throwPowder(state, { x: footX, y: footY, many: 1, up: SOFT_STEP.up, spread: SOFT_STEP.spread });
 };
 

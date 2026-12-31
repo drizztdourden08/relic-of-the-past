@@ -1,4 +1,7 @@
 /* @layer bridge-wasm @kind constants */
+import { FULL_TURN } from '../snow-field';
+import type { Swing } from '../snow-field';
+
 const DICE_START = 31;
 const FRAMES = 60;
 const FIRST_AMOUNT = 0.05;
@@ -12,9 +15,10 @@ const PUSH = { speed: 0.3, reach: 9, flat: 1.4, high: 22, share: 0.035 } as cons
 const BANG = { halfWidth: 34, halfDepth: 26, share: 1, many: 150, ring: 2.6, up: 1.5, wide: 10 } as const;
 const BLADE = { down: 7, wide: 1.1, deep: 0.85, share: 0.55, reach: 0.8, flat: 0.75, many: 6, across: 1.5, downward: 1.1, up: 0.7, spread: 0.3, wander: 2 } as const;
 const LANDING = { wide: 1.7, deep: 2, share: 0.85, many: 34, ring: 1.15, up: 0.8, start: 0.8 } as const;
-const STEP = {
-  slow: 0.15, fast: 2.6, wide: 4.5, deep: 3, fastWide: 0.75, walkWide: 0.45, fastDeep: 0.7, walkDeep: 0.4, mostShare: 0.8, fastShare: 0.16, walkShare: 0.1, every: 3, behind: 1.5,
-  fastMany: 9, walkMany: 2, fastCarry: 0.22, walkCarry: 0.12, fastUp: 1.7, walkUp: 0.38, fastSpread: 0.8, walkSpread: 0.26, fastStart: 6, walkStart: 4,
+const STEP = { slow: 0.15, fast: 2.6, wide: 4.5, deep: 3, mostShare: 0.8, every: 3, behind: 1.5 } as const;
+const PACE = {
+  fast: { wide: 0.75, deep: 0.7, share: 0.16, many: 9, carry: 0.22, up: 1.7, spread: 0.8, start: 6 },
+  walk: { wide: 0.45, deep: 0.4, share: 0.1, many: 2, carry: 0.12, up: 0.38, spread: 0.26, start: 4 },
 } as const;
 const WIND = { looks: 70, least: 0.42, from: 0.38, chance: 0.9, halfWidth: 3.2, halfDepth: 2.2, mostShare: 0.5, share: 0.22, leastMass: 0.3, many: 2, wide: 3, deep: 2, z: 0.6, along: 0.5, up: 0.12, upMore: 0.16, radius: 1.8, age: 4, hot: 0.02 } as const;
 const FLOAT = {
@@ -27,4 +31,6 @@ const CLOUD = {
 } as const;
 const CLOUD_COLOR = { day: [104, 97, 100], night: [66, 59, 78] } as const;
 
-export { ASIDE, BANG, BLADE, CLOUD, CLOUD_COLOR, DICE_START, FIRST_AMOUNT, FLOAT, FRAMES, LANDING, LAY, LIFT, PUFF, PUSH, ROLL, SHELTER, STEP, WIND };
+const WHOLE: Swing = { angle: 0, arc: FULL_TURN };
+
+export { ASIDE, BANG, BLADE, CLOUD, CLOUD_COLOR, DICE_START, FIRST_AMOUNT, FLOAT, FRAMES, LANDING, LAY, LIFT, PACE, PUFF, PUSH, ROLL, SHELTER, STEP, WHOLE, WIND };

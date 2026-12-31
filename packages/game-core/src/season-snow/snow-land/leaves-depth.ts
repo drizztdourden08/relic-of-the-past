@@ -3,7 +3,7 @@ import { driftNoise } from './drift-noise';
 import { LEAVES } from './snow-depth.constants';
 import type { CellPlace, SnowDraft } from './snow-land.type';
 import { softStep } from './soft-step';
-import { riseAt } from './surface-at';
+import { riseAt } from './rise-at';
 import { valueAt } from './value-at';
 
 const leavesDepth = ({ scene, shares, edges }: SnowDraft, { cell, worldX, worldY }: CellPlace): number => {

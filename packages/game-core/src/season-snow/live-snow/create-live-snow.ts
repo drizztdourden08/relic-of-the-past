@@ -8,12 +8,10 @@ import { PLAYED_MODULES } from '../../shadow-casting/live-scene/live-scene.const
 import { coverOf } from '../snow-land';
 import type { SnowLand } from '../snow-land';
 import { createCoverField } from './create-cover-field';
-import type { CoverFieldNow } from './create-cover-field';
+import type { CoverFieldNow, LiveSnow, SnowDay, SnowShown, SnowView } from './live-snow.type';
 import { createTicks } from './create-ticks';
 import { LEAST_AMOUNT, OVAL_REACH, STILL_FALL } from './live-snow.constants';
-import type { LiveSnow, SnowShown, SnowView } from './live-snow.type';
 import { snowDay } from './snow-calendar';
-import type { SnowDay } from './snow-calendar';
 import { sunWay } from './sun-way';
 
 const footOf = ({ ground, bottom, height }: CoreCast): number => {

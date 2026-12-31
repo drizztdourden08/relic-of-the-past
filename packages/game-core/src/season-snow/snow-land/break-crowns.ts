@@ -3,7 +3,7 @@ import { driftNoise } from './drift-noise';
 import { CROWN, CROWN_BREAK, MARKS, SORT } from './snow-land.constants';
 import type { SnowDraft } from './snow-land.type';
 import { softStep } from './soft-step';
-import { riseAt } from './surface-at';
+import { riseAt } from './rise-at';
 import { valueAt } from './value-at';
 
 const isCrown = ({ scene, sorts }: SnowDraft, cell: number): boolean =>

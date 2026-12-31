@@ -41,6 +41,20 @@ interface Ember {
   isSmoking: boolean;
 }
 
+interface Glow {
+  x: number;
+  y: number;
+  rings: readonly (readonly [reach: number, share: number])[];
+  strength: number;
+}
+
+interface Dot {
+  x: number;
+  y: number;
+  shape: number;
+  style: string;
+}
+
 interface FallFrame {
   pen: CanvasRenderingContext2D;
   zoom: number;
@@ -59,4 +73,18 @@ interface SnowFall {
   draw: (scene: SnowFallScene | null, zoom: number) => boolean;
 }
 
-export type { Ember, FallFrame, Flake, Shade, SnowFall, SnowFallScene };
+interface CloudCells {
+  thick: Float32Array;
+  rows: Float32Array;
+  shades: Float32Array;
+}
+
+interface FlakeSky {
+  flakes: Flake[];
+  embers: Ember[];
+  dice: () => number;
+}
+
+type FlakePlace = 'out' | 'landed' | 'hidden' | 'seen';
+
+export type { CloudCells, Dot, Ember, FallFrame, Flake, FlakePlace, FlakeSky, Glow, Shade, SnowFall, SnowFallScene };

@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { FieldState } from '../snow-field';
+import type { createAsh } from './create-ash';
 
 interface Speck {
   x: number;
@@ -53,4 +54,6 @@ interface Push {
   reach: number;
 }
 
-export type { AshState, Patch, Puff, Push, Speck };
+type AshField = ReturnType<typeof createAsh>;
+
+export type { AshField, AshState, Patch, Puff, Push, Speck };

@@ -8,10 +8,9 @@ import { castLights } from './cast-lights';
 import { colorOf } from './color-of';
 import { drawnOf } from './drawn-of';
 import { flashVectors } from './flash-vectors';
+import { LAND_FEET_GO } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, PictureLight, SceneSlot, ShownPlace } from './renderer.type';
-
-const LAND_FEET_GO = 2.5;
 
 const textureOf = (layer: Layer | null, other: WebGLTexture): WebGLTexture => layer?.texture ?? other;
 

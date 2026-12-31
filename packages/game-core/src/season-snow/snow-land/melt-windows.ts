@@ -1,10 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { SceneWindows } from '../../shadow-casting/windows';
-import { NEIGHBOURS, SORT, WINDOW_SEEN } from './snow-land.constants';
+import { NEIGHBOURS, SORT, WINDOW_CHANNELS, WINDOW_SEEN } from './snow-land.constants';
 import type { SnowDraft } from './snow-land.type';
 import { valueAt } from './value-at';
-
-const WINDOW_CHANNELS = 4;
 
 const meltAt = ({ width, height, sorts, shares }: SnowDraft, x: number, y: number): void => {
   const cell = y * width + x;

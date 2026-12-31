@@ -1,16 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import { FIELD_CHANNELS, FULL_TURN, isOpenAt, touchField } from '../snow-field';
 import { PRINT } from './snow-drifts.constants';
-import type { DriftState } from './snow-drifts.type';
-import { addPile, massAt, packedAt, putSnow, takeSnow } from './snow-mass';
-
-interface Print {
-  x: number;
-  y: number;
-  halfWidth: number;
-  halfDepth: number;
-  press: number;
-}
+import type { DriftState, Print } from './snow-drifts.type';
+import { addPile } from './add-pile';
+import { massAt } from './mass-at';
+import { packedAt } from './packed-at';
+import { putSnow } from './put-snow';
+import { takeSnow } from './take-snow';
 
 const pressPrint = (state: DriftState, { x: midX, y: midY, halfWidth, halfDepth, press }: Print): void => {
   const { land, field, dice } = state;
@@ -24,7 +20,9 @@ const pressPrint = (state: DriftState, { x: midX, y: midY, halfWidth, halfDepth,
       field.data[cell * FIELD_CHANNELS] = Math.max(packed, Math.min(PRINT.most, packed + (1 - packed) * share));
     }
   }
-  touchField(field, Math.floor(midX - halfWidth) - PRINT.touch, Math.floor(midY - halfDepth) - PRINT.touch, Math.ceil(midX + halfWidth) + PRINT.touch + 1, Math.ceil(midY + halfDepth) + PRINT.touch + 1);
+  touchField(field, {
+    left: Math.floor(midX - halfWidth) - PRINT.touch, top: Math.floor(midY - halfDepth) - PRINT.touch, right: Math.ceil(midX + halfWidth) + PRINT.touch + 1, bottom: Math.ceil(midY + halfDepth) + PRINT.touch + 1,
+  });
 };
 
 export { pressPrint };

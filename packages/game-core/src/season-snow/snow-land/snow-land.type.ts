@@ -57,4 +57,12 @@ interface CellPlace {
   worldY: number;
 }
 
-export type { CellPlace, CoverKind, LandFacts, SnowDraft, SnowLand, TileFacts };
+type SizedLand = Pick<LandFacts, 'width' | 'cols' | 'home'>;
+
+interface Facing {
+  down: number;
+  up: number;
+  rise: number;
+}
+
+export type { CellPlace, CoverKind, Facing, LandFacts, SizedLand, SnowDraft, SnowLand, TileFacts };

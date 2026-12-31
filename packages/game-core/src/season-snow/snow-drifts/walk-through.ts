@@ -4,17 +4,9 @@ import { ploughSnow } from './plough-snow';
 import { pressPrint } from './press-print';
 import { ringWall } from './ring-wall';
 import { setFoot } from './set-foot';
-import { settleSnow } from './settle-snow';
 import { FAST, FIRST_PRINT, LANDING, LOST_PX, MOVES, SOLE, STRIDE, WAY } from './snow-drifts.constants';
-import type { DriftState, Tread } from './snow-drifts.type';
+import type { DriftState, SettlePlace, Tread } from './snow-drifts.type';
 import { throwPowder } from './throw-powder';
-
-interface SettlePlace {
-  x: number;
-  y: number;
-  reach: number;
-  flat: number;
-}
 
 const treadOf = (state: DriftState, body: Body): Tread => {
   const { key, x, y, height, weight, halfWidth, halfDepth } = body, known = state.treads.get(key);
@@ -46,12 +38,8 @@ const strideOf = (weight: number, isFast: boolean): number => {
   return isFast ? STRIDE.fast : STRIDE.plain + weight * STRIDE.weight;
 };
 
-const walkThrough = (state: DriftState, body: Body): SettlePlace | null => {
-  const { x, y, across, down, height, gait, landed, weight } = body;
-  if (gait === 'fly') return null;
-  const tread = treadOf(state, body), speed = Math.hypot(across, down), isFast = speed > FAST, isMoving = speed > MOVES;
-  if (landed > 0 && (gait === 'hop' || landed > LANDING.high)) return landOn(state, body, tread);
-  if (height > 0 || gait === 'hop' || gait === 'still') return null;
+const stepOn = (state: DriftState, body: Body, tread: Tread): SettlePlace | null => {
+  const { x, y, across, down, gait, weight } = body, speed = Math.hypot(across, down), isFast = speed > FAST, isMoving = speed > MOVES;
   if (isMoving) {
     tread.way = Math.atan2(down, across);
     clearWay(state, body, isFast);
@@ -63,5 +51,12 @@ const walkThrough = (state: DriftState, body: Body): SettlePlace | null => {
   return isMoving ? { x, y, reach: WAY.settle, flat: WAY.flat } : null;
 };
 
+const walkThrough = (state: DriftState, body: Body): SettlePlace | null => {
+  const { height, gait, landed } = body, isHop = gait === 'hop';
+  if (gait === 'fly') return null;
+  const tread = treadOf(state, body);
+  if (landed > 0 && (isHop || landed > LANDING.high)) return landOn(state, body, tread);
+  return height > 0 || isHop || gait === 'still' ? null : stepOn(state, body, tread);
+};
+
 export { walkThrough };
-export type { SettlePlace };

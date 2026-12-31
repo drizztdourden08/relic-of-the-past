@@ -45,4 +45,11 @@ interface ThingColumn {
   x: number;
 }
 
-export type { Opening, ThingColumn, ThingForm, ThingProfile, ThingRules, ThingWork };
+interface CapLine {
+  round: number;
+  bottom: number;
+  thick: number;
+  tall: number;
+}
+
+export type { CapLine, Opening, ThingColumn, ThingForm, ThingProfile, ThingRules, ThingWork };

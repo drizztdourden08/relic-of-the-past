@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { EDGE, NEIGHBOURS, SORT, WALL } from './snow-land.constants';
 import type { SnowDraft } from './snow-land.type';
-import { riseAt } from './surface-at';
+import { riseAt } from './rise-at';
 import { wayTo } from './way-to';
 
 const isEdge = ({ width, height, sorts, scene }: SnowDraft, cell: number): boolean => {

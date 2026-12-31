@@ -3,7 +3,7 @@ import { isOpenAt } from '../snow-field';
 import type { FieldStep } from '../snow-field';
 import { WIND } from './ash-field.constants';
 import type { AshState } from './ash-field.type';
-import { liftAsh } from './ash-mass';
+import { liftAsh } from './lift-ash';
 import { isSheltered } from './is-sheltered';
 
 const blowAsh = (state: AshState, { view, windAt }: FieldStep): void => {

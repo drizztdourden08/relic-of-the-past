@@ -4,7 +4,7 @@ import { hillAt } from './hill-at';
 import { LOW_TOP, ROOF, ROOF_TOP } from './snow-depth.constants';
 import type { CellPlace, SnowDraft } from './snow-land.type';
 import { softStep } from './soft-step';
-import { riseAt } from './surface-at';
+import { riseAt } from './rise-at';
 import { valueAt } from './value-at';
 
 const rowsToFront = ({ width, height, sorts }: SnowDraft, { cell, y }: CellPlace): number => {

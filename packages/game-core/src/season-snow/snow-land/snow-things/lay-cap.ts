@@ -2,17 +2,10 @@
 import { driftNoise } from '../drift-noise';
 import { softStep } from '../soft-step';
 import { valueAt } from '../value-at';
-import { cellInside } from './box-of-thing';
+import { cellInside } from './cell-inside';
 import { layLedge } from './lay-ledge';
 import { CAP, DEEPEST_ON, ROUND, WANDER } from './snow-things.constants';
-import type { ThingColumn } from './snow-things.type';
-
-interface CapLine {
-  round: number;
-  bottom: number;
-  thick: number;
-  tall: number;
-}
+import type { CapLine, ThingColumn } from './snow-things.type';
 
 const capLine = ({ work: { draft }, found, profile, x }: ThingColumn): CapLine => {
   const { left, right, high, low, tops, evened } = profile, half = Math.max(1, (right - left + 1) / 2), tall = low - high + 1, aside = (x - (left + right) / 2) / half;

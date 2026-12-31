@@ -5,13 +5,7 @@ import { flakePlace } from './flake-place';
 import { moveFlake } from './move-flake';
 import { newFlake } from './new-flake';
 import { EMBERS, FILM_CELLS, FULL_FALL, GLOW, SHARES, TONES } from './snow-fall.constants';
-import type { Ember, FallFrame, Flake } from './snow-fall.type';
-
-interface FlakeSky {
-  flakes: Flake[];
-  embers: Ember[];
-  dice: () => number;
-}
+import type { FallFrame, Flake, FlakeSky } from './snow-fall.type';
 
 const styleOf = ({ scene: { cover }, night }: FallFrame, { tone, shape, z }: Flake): string => {
   const share = (shape === 1 ? SHARES.small : SHARES.large) * Math.min(1, (z + 2) / SHARES.nearGround);
@@ -24,12 +18,12 @@ const styleOf = ({ scene: { cover }, night }: FallFrame, { tone, shape, z }: Fla
 const drawFlake = (frame: FallFrame, flake: Flake): void => {
   const { zoom, left, top, seconds, night } = frame, x = Math.round((flake.x - left) * zoom), y = Math.round((flake.y - flake.z - top) * zoom);
   if (!flake.isHot) {
-    drawShape(frame, x, y, flake.shape, styleOf(frame, flake));
+    drawShape(frame, { x, y, shape: flake.shape, style: styleOf(frame, flake) });
     return;
   }
   const heat = 0.7 + 0.3 * Math.sin(seconds * 11 + flake.turn * 3);
-  drawGlow(frame, x, y, GLOW, heat * (0.35 + 0.65 * night));
-  drawShape(frame, x, y, 1, `rgba(255,${Math.round(150 * heat)},${Math.round(60 * heat)},1)`);
+  drawGlow(frame, { x, y, rings: GLOW, strength: heat * (0.35 + 0.65 * night) });
+  drawShape(frame, { x, y, shape: 1, style: `rgba(255,${Math.round(150 * heat)},${Math.round(60 * heat)},1)` });
 };
 
 const leaveEmber = ({ embers, dice }: FlakeSky, { isHot, x, y, z }: Flake): void => {
@@ -52,4 +46,3 @@ const drawFlakes = (frame: FallFrame, sky: FlakeSky): void => {
 };
 
 export { drawFlakes };
-export type { FlakeSky };

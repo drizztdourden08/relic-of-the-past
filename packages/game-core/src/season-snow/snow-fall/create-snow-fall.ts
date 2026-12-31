@@ -6,10 +6,9 @@ import { createDice } from '../snow-field';
 import { createAshCloud } from './create-ash-cloud';
 import { drawEmbers } from './draw-embers';
 import { drawFlakes } from './draw-flakes';
-import type { FlakeSky } from './draw-flakes';
+import type { FallFrame, FlakeSky, SnowFall, SnowFallScene } from './snow-fall.type';
 import { drawPowder } from './draw-powder';
 import { DICE_START, FRAME_MS, MOST_STEPS } from './snow-fall.constants';
-import type { FallFrame, SnowFall, SnowFallScene } from './snow-fall.type';
 
 const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
   const pen = canvas.getContext('2d'), drawCloud = createAshCloud(), sky: FlakeSky = { flakes: [], embers: [], dice: createDice(DICE_START) }, now = { area: -1, time: -1 };

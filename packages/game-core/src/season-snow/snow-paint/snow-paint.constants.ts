@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 import type { CoverKind } from '../snow-land';
-
-type Tone = readonly [red: number, green: number, blue: number];
+import type { Tone } from './snow-paint.type';
 
 const TONES: Record<CoverKind, readonly Tone[]> = {
   snow: [[253, 252, 250], [234, 241, 250], [214, 227, 245], [186, 205, 233], [152, 175, 214], [118, 141, 188], [90, 109, 158]],

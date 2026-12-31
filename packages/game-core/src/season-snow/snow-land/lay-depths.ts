@@ -8,7 +8,7 @@ import { raisedDepth } from './raised-depth';
 import { LATE, THING_DEPTH } from './snow-depth.constants';
 import { HOLD, SORT } from './snow-land.constants';
 import type { CellPlace, SnowDraft } from './snow-land.type';
-import { riseAt } from './surface-at';
+import { riseAt } from './rise-at';
 import { valueAt } from './value-at';
 
 const naturalDepth = (draft: SnowDraft, place: CellPlace): number => {

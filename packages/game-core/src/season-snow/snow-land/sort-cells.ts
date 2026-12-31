@@ -1,14 +1,16 @@
 /* @layer bridge-wasm @kind logic */
 import { KIND, ROW_COLORS, WATER_ROW } from '../../hd-ground/ground-kinds/ground-kinds.constants';
-import { cellPlace, tileOfCell } from './cell-place';
-import { BLUER, CROWN, GAP_RISE, GRASS_INK, LEAST_UP, LIGHT_SHARES, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, WATER_ATTRIBUTES } from './snow-land.constants';
-import type { CellPlace, SnowDraft } from './snow-land.type';
-import { leanAt, riseAt } from './surface-at';
-import { clumpUp, flatUp, leafUp, wildUp } from './up-share';
-import type { Facing } from './up-share';
+import { cellPlace } from './cell-place';
+import { tileOfCell } from './tile-of-cell';
+import { BLUER, CROWN, GAP_RISE, GRASS_INK, LEAST_UP, LIGHT_SHARES, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, THING_KINDS, WATER_ATTRIBUTES } from './snow-land.constants';
+import { leanAt } from './lean-at';
+import { riseAt } from './rise-at';
+import { clumpUp } from './clump-up';
+import { flatUp } from './flat-up';
+import { leafUp } from './leaf-up';
+import { wildUp } from './wild-up';
+import type { CellPlace, Facing, SnowDraft } from './snow-land.type';
 import { valueAt } from './value-at';
-
-const THING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush, KIND.ledge]);
 
 const markAt = ({ scene }: SnowDraft, cell: number, channel: number): number => valueAt(scene.marks, cell * MARKS.channels + channel);
 
@@ -31,7 +33,7 @@ const isThing = ({ cover, kinds, attributes, tiles, ...sized }: SnowDraft, cell:
 const flatSort = (draft: SnowDraft, cell: number, rise: number): number => {
   if (rise > RISE_EDGE) return SORT.raised;
   if (rise < -RISE_EDGE) return SORT.none;
-  return isThing(draft, cell) ? SORT.thing : SORT.ground;
+  return isThing(draft, cell) ? SORT.standing : SORT.ground;
 };
 
 const isPlainGround = ({ kinds, entries, palette }: SnowDraft, cell: number): boolean => {

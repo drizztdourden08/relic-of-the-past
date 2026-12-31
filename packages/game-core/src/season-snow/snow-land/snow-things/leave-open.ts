@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { FoundObject } from '../../../shadow-casting/object-finding';
 import { valueAt } from '../value-at';
-import { cellInside } from './box-of-thing';
+import { cellInside } from './cell-inside';
 import { OPENINGS } from './snow-things.constants';
 import type { ThingWork } from './snow-things.type';
 

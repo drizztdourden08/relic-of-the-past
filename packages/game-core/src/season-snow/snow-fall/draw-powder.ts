@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { isShownAt } from './layer-at';
+import { isShownAt } from './is-shown-at';
 import { SHARES, TONES } from './snow-fall.constants';
 import type { FallFrame } from './snow-fall.type';
 

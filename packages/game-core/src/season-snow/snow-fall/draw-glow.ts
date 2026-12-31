@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import type { FallFrame } from './snow-fall.type';
+import type { FallFrame, Glow } from './snow-fall.type';
 
-const drawGlow = ({ pen, zoom }: FallFrame, x: number, y: number, rings: readonly (readonly [reach: number, share: number])[], strength: number): void => {
+const drawGlow = ({ pen, zoom }: FallFrame, { x, y, rings, strength }: Glow): void => {
   pen.globalCompositeOperation = 'lighter';
   for (const [reach, share] of rings) {
     pen.fillStyle = `rgba(255,96,24,${(share * strength).toFixed(3)})`;

@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import type { FoundObject } from '../../../shadow-casting/object-finding';
-import { riseAt } from '../surface-at';
+import { riseAt } from '../rise-at';
 import { valueAt } from '../value-at';
-import { boxOfThing, cellInside } from './box-of-thing';
+import { boxOfThing } from './box-of-thing';
+import { cellInside } from './cell-inside';
 import { EVEN } from './snow-things.constants';
 import type { ThingProfile, ThingWork } from './snow-things.type';
 

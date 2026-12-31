@@ -5,7 +5,7 @@ import { SLOPE, VEIL_DEPTH, VEIL_SORT, VEIL_SWEPT, VEIL_WALL, VEIL_WIDE } from '
 import { HOLD, LOOK, SORT } from './snow-land.constants';
 import type { CellPlace, SnowDraft } from './snow-land.type';
 import { softStep } from './soft-step';
-import { leanAt } from './surface-at';
+import { leanAt } from './lean-at';
 import { valueAt } from './value-at';
 
 const plainVeil = ({ worldX, worldY }: CellPlace): number => {

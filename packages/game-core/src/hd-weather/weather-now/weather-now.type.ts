@@ -45,6 +45,12 @@ interface WeatherParts {
   groveRays: boolean;
 }
 
+interface SkyWish {
+  dark: number;
+  isSoaked: boolean;
+  cold: number;
+}
+
 interface NextFrame {
   time: number;
   isGentle: boolean;
@@ -71,4 +77,4 @@ interface WeatherNow {
 
 type WeatherWish = Omit<NextFrame, 'time'>;
 
-export type { NextFrame, WeatherNow, WeatherParts, WeatherState, WeatherWish };
+export type { NextFrame, SkyWish, WeatherNow, WeatherParts, WeatherState, WeatherWish };

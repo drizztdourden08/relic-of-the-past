@@ -28,7 +28,7 @@ const snowRules = ({ sorts, shares, own, scene, light }: SnowDraft): ThingRules 
       own[cell] = -1;
     },
     ground: (cell) => {
-      if (sorts[cell] !== SORT.thing && !(sorts[cell] === SORT.none && isDry(cell) && valueAt(light, cell) > HOLE.darker)) return;
+      if (sorts[cell] !== SORT.standing && !(sorts[cell] === SORT.none && isDry(cell) && valueAt(light, cell) > HOLE.darker)) return;
       sorts[cell] = SORT.ground;
       shares[cell] = 1;
     },

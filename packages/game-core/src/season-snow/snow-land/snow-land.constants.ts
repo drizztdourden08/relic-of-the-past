@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind constants */
-const SORT = { none: 0, ground: 1, raised: 2, leaves: 3, thing: 4 } as const;
+import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
+
+const SORT = { none: 0, ground: 1, raised: 2, leaves: 3, standing: 4 } as const;
 const SOIL = { meadow: 0, dirt: 1, paved: 2, tall: 3 } as const;
 const SURFACE = { channels: 4, rise: 0, height: 1, across: 2, down: 3 } as const;
 const HOLD = { channels: 4, depth: 0, order: 1, late: 2, sort: 3 } as const;
@@ -28,7 +30,15 @@ const EDGE = { far: 9, step: 5 } as const;
 const WALL = { far: 14, rise: 3, fall: -1 } as const;
 const NEIGHBOURS: readonly (readonly [x: number, y: number])[] = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
+const AROUND = [-1, 0, 1] as const;
+
+const PAVED_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.none, KIND.shade]);
+
+const WINDOW_CHANNELS = 4;
+
+const THING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush, KIND.ledge]);
+
 export {
-  BLUER, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EDGE, FLAT_UP, FLOOR, GAP_RISE, GRASS_INK, HOLD, HOLE, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS, NEIGHBOURS, PLAN, RISE_EDGE, SOIL,
-  SOLID_ATTRIBUTES, SORT, SURFACE, WALL, WATER_ATTRIBUTES, WILD, WINDOW_SEEN,
+  AROUND, BLUER, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EDGE, FLAT_UP, FLOOR, GAP_RISE, GRASS_INK, HOLD, HOLE, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS,
+  NEIGHBOURS, PAVED_KINDS, PLAN, RISE_EDGE, SOIL, SOLID_ATTRIBUTES, SORT, SURFACE, THING_KINDS, WALL, WATER_ATTRIBUTES, WILD, WINDOW_CHANNELS, WINDOW_SEEN,
 };

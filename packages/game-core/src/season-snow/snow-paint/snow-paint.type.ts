@@ -6,6 +6,8 @@ import type { SeasonShares } from '../../seasons/season-calendar';
 import type { CoverField } from '../snow-field';
 import type { CoverKind, SnowLand } from '../snow-land';
 
+type Tone = readonly [red: number, green: number, blue: number];
+
 interface ShownCover {
   land: SnowLand;
   field: CoverField | null;
@@ -51,4 +53,4 @@ interface SnowRenderer {
   dispose: () => void;
 }
 
-export type { LandTextures, ShownCover, SnowGl, SnowRenderer, SnowScene };
+export type { LandTextures, ShownCover, SnowGl, SnowRenderer, SnowScene, Tone };

@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { Body, FieldStep } from '../snow-field';
-import { BANG, BLADE, FRAMES, LANDING, STEP } from './ash-field.constants';
-import { liftAsh } from './ash-mass';
+import { BANG, BLADE, FRAMES, LANDING, PACE, STEP } from './ash-field.constants';
+import { liftAsh } from './lift-ash';
 import type { AshState } from './ash-field.type';
 import { puffAsh } from './puff-ash';
 
@@ -11,16 +11,14 @@ const landOn = (state: AshState, { x, y, halfWidth, halfDepth, weight }: Body): 
 };
 
 const runThrough = (state: AshState, { key, x, y, across, down, halfWidth, halfDepth }: Body): void => {
-  const speed = Math.hypot(across, down), isFast = speed > STEP.fast;
+  const speed = Math.hypot(across, down), isFast = speed > STEP.fast, pace = isFast ? PACE.fast : PACE.walk, isDue = isFast || Math.floor(state.seconds * FRAMES) % STEP.every === 0;
   if (speed < STEP.slow) return;
-  const share = Math.min(STEP.mostShare, speed * (isFast ? STEP.fastShare : STEP.walkShare));
-  const patch = { x, y, share, halfWidth: STEP.wide + halfWidth * (isFast ? STEP.fastWide : STEP.walkWide), halfDepth: STEP.deep + halfDepth * (isFast ? STEP.fastDeep : STEP.walkDeep) };
-  const mass = liftAsh(state, patch) + (state.carried.get(key) ?? 0), isDue = isFast || Math.floor(state.seconds * FRAMES) % STEP.every === 0, carry = isFast ? STEP.fastCarry : STEP.walkCarry;
+  const patch = { x, y, share: Math.min(STEP.mostShare, speed * pace.share), halfWidth: STEP.wide + halfWidth * pace.wide, halfDepth: STEP.deep + halfDepth * pace.deep };
+  const mass = liftAsh(state, patch) + (state.carried.get(key) ?? 0);
   state.carried.set(key, isDue ? 0 : mass);
   if (!isDue) return;
   puffAsh(state, {
-    x: x - across * STEP.behind, y: y - down, mass, many: isFast ? STEP.fastMany : STEP.walkMany, across: across * carry, down: down * carry,
-    up: isFast ? STEP.fastUp : STEP.walkUp, spread: isFast ? STEP.fastSpread : STEP.walkSpread, wide: isFast ? STEP.fastStart : STEP.walkStart,
+    x: x - across * STEP.behind, y: y - down, mass, many: pace.many, across: across * pace.carry, down: down * pace.carry, up: pace.up, spread: pace.spread, wide: pace.start,
   });
 };
 

@@ -6,6 +6,7 @@ const FRAME_MS = 1000 / 60;
 const MOST_STEPS = 4;
 const FULL_FALL = 340;
 const FILM_CELLS = 384 * 224;
+const MASK_CHANNELS = 2;
 const LAYER = { hud: 4, gap: 5, body: 6 } as const;
 const SHAPES: readonly (readonly (readonly [x: number, y: number, width: number, height: number])[])[] = [
   [], [[0, 0, 1, 1]], [[0, 0, 2, 2]], [[1, 0, 1, 3], [0, 1, 3, 1]], [[0, 0, 2, 1]], [[0, 0, 2, 1], [1, 1, 2, 1]],
@@ -24,4 +25,9 @@ const SPECK_GLOW = [[5, 0.06], [3, 0.12], [2, 0.2]] as const;
 const SHARES = { small: 0.72, large: 0.92, nearGround: 5, powder: 0.9 } as const;
 const TONES = { snow: [246, 249, 255] as Shade, snowNight: [22, 16, 0] as Shade, ash: [118, 110, 114] as Shade, ashDim: 0.5, ashLeast: 0.45, ashMore: 0.55 };
 
-export { ASH_FLAKE, ASH_SHAPES, BORN, DICE_START, EMBERS, FILM_CELLS, FRAME_MS, FULL_FALL, GLOW, LANDS, LAYER, MOST_STEPS, OUT, SHAPES, SHARES, SMOKE, SNOW_FLAKE, SPECK_GLOW, TONES, WIND };
+const PIXEL_BYTES = 4;
+
+export {
+  ASH_FLAKE, ASH_SHAPES, BORN, DICE_START, EMBERS, FILM_CELLS, FRAME_MS, FULL_FALL, GLOW, LANDS, LAYER, MASK_CHANNELS, MOST_STEPS, OUT, PIXEL_BYTES, SHAPES, SHARES,
+  SMOKE, SNOW_FLAKE, SPECK_GLOW, TONES, WIND,
+};

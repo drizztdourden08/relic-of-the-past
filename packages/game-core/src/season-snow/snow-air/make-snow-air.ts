@@ -3,9 +3,7 @@ import type { AirPass, MakePass } from '../../shadow-casting/doors/doors.type';
 import { createPass } from '../../shadow-casting/gl-passes';
 import { snowNow } from '../snow-now';
 import { SNOW_AIR_FRAG } from './snow-air-frag';
-
-const EMBER = { day: 0.25, night: 0.75 } as const;
-const TIME_ROUND = 3600;
+import { EMBER, TIME_ROUND } from './snow-air.constants';
 
 const makeSnowAir: MakePass<AirPass> = (gl, quad) => {
   const pass = createPass(gl, quad, SNOW_AIR_FRAG);

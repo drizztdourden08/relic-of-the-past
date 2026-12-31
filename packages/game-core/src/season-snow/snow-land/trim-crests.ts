@@ -7,7 +7,7 @@ const trimCrests = ({ width, height, sorts, isTrimmed }: SnowDraft): void => {
     let run = 0;
     for (let y = 0; y < height; y += 1) {
       const cell = y * width + x;
-      run = sorts[cell] === SORT.thing ? run + 1 : 0;
+      run = sorts[cell] === SORT.standing ? run + 1 : 0;
       if (run <= CREST_ROWS) continue;
       sorts[cell] = SORT.none;
       isTrimmed[cell] = 1;

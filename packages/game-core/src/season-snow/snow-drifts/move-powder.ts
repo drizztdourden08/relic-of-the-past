@@ -3,7 +3,7 @@ import { isOpenAt, touchField } from '../snow-field';
 import type { FieldStep } from '../snow-field';
 import { LOOSE, POWDER } from './snow-drifts.constants';
 import type { DriftState, Powder } from './snow-drifts.type';
-import { putSnow } from './snow-mass';
+import { putSnow } from './put-snow';
 
 const carry = (speck: Powder, { windAt }: FieldStep): void => {
   const air = windAt(speck.x, speck.y);
@@ -20,7 +20,8 @@ const fall = (speck: Powder): void => {
 
 const layBack = (state: DriftState, { x, y, across, down, mass }: Powder): void => {
   putSnow(state, { x, y, mass }, { x: x - across * LOOSE.before, y: y - down * LOOSE.before });
-  touchField(state.field, Math.floor(x) - LOOSE.touch, Math.floor(y) - LOOSE.touch, Math.floor(x) + LOOSE.touch + 1, Math.floor(y) + LOOSE.touch + 1);
+  const col = Math.floor(x), row = Math.floor(y);
+  touchField(state.field, { left: col - LOOSE.touch, top: row - LOOSE.touch, right: col + LOOSE.touch + 1, bottom: row + LOOSE.touch + 1 });
 };
 
 const movePowder = (state: DriftState, step: FieldStep): void => {

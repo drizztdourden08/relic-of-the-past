@@ -1,17 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { FULL_TURN } from '../snow-field';
 import { POWDER } from './snow-drifts.constants';
-import type { DriftState } from './snow-drifts.type';
-
-interface Burst {
-  x: number;
-  y: number;
-  many: number;
-  across?: number;
-  down?: number;
-  up: number;
-  spread: number;
-}
+import type { Burst, DriftState } from './snow-drifts.type';
 
 const throwPowder = ({ dice, powder }: DriftState, { x, y, many, across = 0, down = 0, up, spread }: Burst): void => {
   for (let count = 0; count < many; count += 1) {

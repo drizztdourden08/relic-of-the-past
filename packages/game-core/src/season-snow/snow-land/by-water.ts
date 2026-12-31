@@ -1,8 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { WATER_ATTRIBUTES } from './snow-land.constants';
+import { AROUND, WATER_ATTRIBUTES } from './snow-land.constants';
 import { valueAt } from './value-at';
-
-const AROUND = [-1, 0, 1] as const;
 
 const byWater = (attributes: Uint8Array, cols: number, count: number): Uint8Array => {
   const isWater = (tile: number, across: number, down: number): boolean => {

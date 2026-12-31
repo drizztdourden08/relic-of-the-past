@@ -2,7 +2,10 @@
 import { isOpenAt } from '../snow-field';
 import { SETTLE, SLANT } from './snow-drifts.constants';
 import type { DriftState } from './snow-drifts.type';
-import { addPile, loosen, massAt, pileAt } from './snow-mass';
+import { addPile } from './add-pile';
+import { loosen } from './loosen';
+import { massAt } from './mass-at';
+import { pileAt } from './pile-at';
 
 const flow = (state: DriftState, first: number, second: number, steep: number): void => {
   const one = massAt(state, first), two = massAt(state, second), [high, low] = one > two ? [first, second] : [second, first], step = Math.abs(one - two), pile = pileAt(state, high);

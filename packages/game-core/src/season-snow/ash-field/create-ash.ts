@@ -25,7 +25,4 @@ const createAsh = (land: SnowLand) => {
   };
 };
 
-type AshField = ReturnType<typeof createAsh>;
-
 export { createAsh };
-export type { AshField };

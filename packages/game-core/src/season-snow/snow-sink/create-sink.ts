@@ -1,26 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreCast } from '../../shadow-casting/core-frame';
 import type { Body } from '../snow-field';
-import { FEET, FORGET_PICTURES, LANDED_PICTURES, MOVES, NOT_SUNK, SINK, SINK_STRENGTH } from './snow-sink.constants';
-
-interface Standing {
-  x: number;
-  y: number;
-  idle: number;
-  sunk: number;
-  way: number;
-  landed: number;
-  seen: number;
-}
-
-interface SinkFrame {
-  casts: readonly CoreCast[];
-  bodies: readonly Body[];
-  top: number;
-  depthAt: (x: number, y: number) => number;
-}
-
-const LINK_KIND = 16;
+import { FEET, FORGET_PICTURES, LANDED_PICTURES, LINK_KIND, MOVES, NOT_SUNK, SINK, SINK_STRENGTH } from './snow-sink.constants';
+import type { SinkFrame, Standing } from './snow-sink.type';
 
 const keyOf = ({ kind, id, slot }: CoreCast): string => `${String(kind)}-${String(id)}-${String(slot)}`;
 

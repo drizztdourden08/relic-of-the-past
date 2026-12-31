@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { drawGlow } from './draw-glow';
 import { drawShape } from './draw-shape';
-import { isShownAt, layerAt } from './layer-at';
+import { layerAt } from './layer-at';
+import { isShownAt } from './is-shown-at';
 import { EMBERS, GLOW, LAYER, SMOKE } from './snow-fall.constants';
 import type { Ember, FallFrame } from './snow-fall.type';
 
@@ -22,8 +23,8 @@ const drawEmbers = (frame: FallFrame, embers: Ember[]): void => {
     if (ember.left <= 0 || !isShownAt(frame, x, y) || layerAt(frame, x, y) === LAYER.body) continue;
     if (ember.isSmoking && night < SMOKE.night) drawSmoke(frame, ember, x, y);
     const heat = Math.min(1, (ember.left / ember.full) * EMBERS.bright) * (0.75 + 0.25 * Math.sin(seconds * EMBERS.beatSpeed + ember.x));
-    drawGlow(frame, x * zoom, y * zoom, GLOW, heat * (0.35 + 0.65 * night));
-    drawShape(frame, x * zoom, y * zoom, 1, `rgba(255,${Math.round(90 + 90 * heat)},${Math.round(30 + 40 * heat)},${heat.toFixed(2)})`);
+    drawGlow(frame, { x: x * zoom, y: y * zoom, rings: GLOW, strength: heat * (0.35 + 0.65 * night) });
+    drawShape(frame, { x: x * zoom, y: y * zoom, shape: 1, style: `rgba(255,${Math.round(90 + 90 * heat)},${Math.round(30 + 40 * heat)},${heat.toFixed(2)})` });
   }
   embers.splice(0, embers.length, ...embers.filter((ember) => ember.left > 0));
 };

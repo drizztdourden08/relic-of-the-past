@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
 import { createStir } from '../../seasons/season-movers';
-import type { CoreCast } from '../../shadow-casting/core-frame';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { windNow } from '../../wind-now';
 import { createAsh } from '../ash-field';
@@ -12,13 +11,7 @@ import type { Body, FieldStep } from '../snow-field';
 import type { SnowLand } from '../snow-land';
 import { createSink } from '../snow-sink';
 import { DEPTH_GROWS, MOST_TICKS } from './live-snow.constants';
-
-interface FieldMoment {
-  casts: readonly CoreCast[];
-  view: { left: number; top: number; width: number; height: number };
-  amount: number;
-  ticks: number;
-}
+import type { FieldMoment } from './live-snow.type';
 
 const bodiesBefore = (bodies: readonly Body[], ticks: number): readonly Body[] =>
   (ticks === 0 ? bodies : bodies.map((body) => ({ ...body, x: body.x - body.across * ticks, y: body.y - body.down * ticks, landed: 0 })));
@@ -50,7 +43,4 @@ const createCoverField = (land: SnowLand) => {
   };
 };
 
-type CoverFieldNow = ReturnType<typeof createCoverField>;
-
 export { createCoverField };
-export type { CoverFieldNow };

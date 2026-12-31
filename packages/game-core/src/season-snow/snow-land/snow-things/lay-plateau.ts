@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { riseAt } from '../surface-at';
+import { riseAt } from '../rise-at';
 import { valueAt } from '../value-at';
-import { cellInside } from './box-of-thing';
+import { cellInside } from './cell-inside';
 import { layLedge } from './lay-ledge';
 import { PLATEAU } from './snow-things.constants';
 import type { ThingColumn } from './snow-things.type';

@@ -2,7 +2,8 @@
 import { RIM_SHADE, ROOF, SLOPE, SLOPE_SHADE } from './snow-depth.constants';
 import { SORT } from './snow-land.constants';
 import type { SnowDraft } from './snow-land.type';
-import { leanAt, riseAt } from './surface-at';
+import { leanAt } from './lean-at';
+import { riseAt } from './rise-at';
 
 const leanShade = (across: number, down: number): number => {
   if (Math.hypot(across, down) <= SLOPE.lean) return 0;

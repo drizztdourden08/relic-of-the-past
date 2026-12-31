@@ -1,4 +1,7 @@
 /* @layer bridge-wasm @kind constants */
+import { FULL_TURN } from '../snow-field';
+import type { Swing } from '../snow-field';
+
 const DICE_START = 99;
 const SLANT = 1.35;
 const SETTLE = { steep: 1.45, highest: 9, spill: 0.2, rounds: 2, flow: 0.24, blend: 0.05, freshSteep: 2.6, freshLoose: 0.25, cleared: -1, least: 0.05, moved: 0.1, blendFrom: 0.15, blendTo: 0.05, fill: 0.4, mostFill: 0.5 } as const;
@@ -22,6 +25,9 @@ const FIRST_PRINT = { wide: 0.8, deep: 0.7, press: 0.8 } as const;
 const WAY = { settle: 24, flat: 0.8, slideWide: 0.8, slideShare: 0.6, slideThrow: 0.4, smallWide: 2.2, smallShare: 0.07, wide: 4.8, wideWeight: 1.6, fastWider: 1, fastShare: 0.78, share: 0.4, shareWeight: 0.09, fastThrow: 5, throwWeight: 0.5, mostWeight: 2.2, foot: 1.5 } as const;
 const LOOSE = { looks: 90, wind: 0.55, chanceFrom: 0.5, chance: 0.8, strong: 1.1, leastPile: 0.5, share: 0.3, surface: 0.15, mostShare: 0.5, least: 0.05, start: 0.6, startMore: 1.5, along: 0.6, up: 0.25, upMore: 0.2, life: 200, pull: 0.08, carried: 0.9, fall: 0.012, before: 9, touch: 14 } as const;
 
+const WHOLE: Swing = { angle: 0, arc: FULL_TURN };
+
 export {
-  BANG, BLADE, DICE_START, FAST, FIRST_AMOUNT, FIRST_PRINT, LANDING, LOOSE, LOST_PX, MOVES, PLOUGH, POWDER, PRINT, PUT, RING, SETTLE, SLANT, SOFT_STEP, SOLE, SPRAY, STRIDE, WAY,
+  BANG, BLADE, DICE_START, FAST, FIRST_AMOUNT, FIRST_PRINT, LANDING, LOOSE, LOST_PX, MOVES, PLOUGH, POWDER, PRINT, PUT, RING, SETTLE, SLANT, SOFT_STEP, SOLE, SPRAY,
+  STRIDE, WAY, WHOLE,
 };

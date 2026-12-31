@@ -1,27 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import { HOLD } from '../snow-land';
-import { FIELD_CHANNELS, isOpenAt, PILE } from '../snow-field';
+import { isOpenAt } from '../snow-field';
 import type { FieldState } from '../snow-field';
-import { valueAt } from '../snow-land/value-at';
+import { addPile } from './add-pile';
+import { loosen } from './loosen';
 import { PUT } from './snow-drifts.constants';
-
-const pileAt = ({ field }: FieldState, cell: number): number => valueAt(field.data, cell * FIELD_CHANNELS + PILE);
-
-const addPile = ({ field }: FieldState, cell: number, mass: number): void => { field.data[cell * FIELD_CHANNELS + PILE] = valueAt(field.data, cell * FIELD_CHANNELS + PILE) + mass; };
-
-const freshAt = ({ land, amount }: FieldState, cell: number): number => valueAt(land.hold, cell * HOLD.channels) * amount;
-
-const massAt = (state: FieldState, cell: number): number => Math.max(0, freshAt(state, cell) + pileAt(state, cell));
-
-const packedAt = ({ field }: FieldState, cell: number): number => valueAt(field.data, cell * FIELD_CHANNELS);
-
-const loosen = ({ field }: FieldState, cell: number, share: number): void => { field.data[cell * FIELD_CHANNELS] = valueAt(field.data, cell * FIELD_CHANNELS) * Math.max(0, 1 - share); };
-
-const takeSnow = (state: FieldState, cell: number, share: number): number => {
-  const mass = massAt(state, cell) * Math.min(1, share);
-  addPile(state, cell, -mass);
-  return mass;
-};
 
 const freePlace = ({ land }: FieldState, x: number, y: number, from: { x: number; y: number }): readonly [x: number, y: number] | null => {
   let across = x, down = y;
@@ -48,4 +30,4 @@ const putSnow = (state: FieldState, { x, y, mass }: { x: number; y: number; mass
   return open.length > 0;
 };
 
-export { addPile, freshAt, loosen, massAt, packedAt, pileAt, putSnow, takeSnow };
+export { putSnow };

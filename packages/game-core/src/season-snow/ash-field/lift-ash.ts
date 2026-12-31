@@ -1,13 +1,11 @@
 /* @layer bridge-wasm @kind logic */
-import { FIELD_CHANNELS, FULL_TURN, isInArc, isOpenAt, PILE, touchField } from '../snow-field';
+import { FIELD_CHANNELS, FULL_TURN, PILE, isInArc, isOpenAt, touchField } from '../snow-field';
 import type { Swing } from '../snow-field';
 import { HOLD } from '../snow-land';
 import { valueAt } from '../snow-land/value-at';
-import { LAY, LIFT } from './ash-field.constants';
-import type { AshState, Patch, Speck } from './ash-field.type';
+import { LIFT, WHOLE } from './ash-field.constants';
+import type { AshState, Patch } from './ash-field.type';
 import { cellHash } from './cell-hash';
-
-const WHOLE: Swing = { angle: 0, arc: FULL_TURN };
 
 const restingAt = ({ land, field, amount }: AshState, cell: number): number =>
   valueAt(land.hold, cell * HOLD.channels) * amount * (1 - valueAt(field.data, cell * FIELD_CHANNELS)) + valueAt(field.data, cell * FIELD_CHANNELS + PILE);
@@ -30,22 +28,8 @@ const liftAsh = (state: AshState, { x: midX, y: midY, halfWidth, halfDepth, shar
       sum += takeAsh(state, y * land.width + x, share * Math.min(1, (1 - far) * LIFT.soft) * (LIFT.least + LIFT.wander * cellHash(x, y)));
     }
   }
-  touchField(field, left, top, right, bottom);
+  touchField(field, { left, top, right, bottom });
   return sum;
 };
 
-const layAsh = ({ land, field }: AshState, { x: midX, y: midY, radius, mass }: Speck): void => {
-  const reach = Math.max(LAY.least, radius * LAY.spread), flat = reach * LAY.flat, cells: (readonly [cell: number, share: number])[] = [];
-  const left = Math.max(0, Math.floor(midX - reach)), right = Math.min(land.width, Math.ceil(midX + reach) + 1), top = Math.max(0, Math.floor(midY - flat)), bottom = Math.min(land.height, Math.ceil(midY + flat) + 1);
-  for (let y = top; y < bottom; y += 1) {
-    for (let x = left; x < right; x += 1) {
-      const share = 1 - Math.hypot((x + 0.5 - midX) / reach, (y + 0.5 - midY) / flat);
-      if (share > 0 && isOpenAt(land, x, y)) cells.push([y * land.width + x, share]);
-    }
-  }
-  const sum = cells.reduce((all, [, share]) => all + share, 0);
-  for (const [cell, share] of cells) field.data[cell * FIELD_CHANNELS + PILE] = Math.min(LAY.most, valueAt(field.data, cell * FIELD_CHANNELS + PILE) + (mass * share) / sum);
-  if (cells.length > 0) touchField(field, left, top, right, bottom);
-};
-
-export { layAsh, liftAsh };
+export { liftAsh };

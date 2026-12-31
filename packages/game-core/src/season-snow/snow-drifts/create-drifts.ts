@@ -7,11 +7,11 @@ import { movePowder } from './move-powder';
 import { ringWall } from './ring-wall';
 import { settleSnow } from './settle-snow';
 import { BANG, BLADE, DICE_START, FIRST_AMOUNT, WAY } from './snow-drifts.constants';
-import type { DriftState } from './snow-drifts.type';
-import { massAt, packedAt } from './snow-mass';
+import { massAt } from './mass-at';
+import { packedAt } from './packed-at';
 import { throwPowder } from './throw-powder';
 import { walkThrough } from './walk-through';
-import type { SettlePlace } from './walk-through';
+import type { DriftState, SettlePlace } from './snow-drifts.type';
 
 const swing = (state: DriftState, { blade }: FieldStep): SettlePlace[] => {
   if (!blade) return [];
@@ -51,7 +51,4 @@ const createDrifts = (land: SnowLand) => {
   };
 };
 
-type Drifts = ReturnType<typeof createDrifts>;
-
 export { createDrifts };
-export type { Drifts };
