@@ -1209,7 +1209,7 @@ static FORCEINLINE const uint32 *PpuUnderRow(const Ppu *ppu, uint y) {
   int row = (int)y - 1 + ppu->extraTopBottom;
   if (ppu->underPixels == NULL || row < 0 || row >= ppu->underHeight)
     return NULL;
-  return ppu->underPixels + (size_t)row * ppu->underWidth + ppu->extraLeftRight - kPpuExtraLeftRight;
+  return GameHook_FluidUnderRow(ppu, ppu->underPixels + (size_t)row * ppu->underWidth + ppu->extraLeftRight - kPpuExtraLeftRight);
 }
 
 static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool others) {
