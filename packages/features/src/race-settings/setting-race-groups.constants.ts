@@ -238,6 +238,7 @@ const SETTING_RACE_GROUPS = {
   saveHoldDuration: 'own',
   haptics: 'own',
   pictureSwipeSeconds: 'own',
+  pictureParts: 'own',
   hapticsEnabled: 'own',
   inputWhileUnfocused: 'own',
   touchControls: 'own',

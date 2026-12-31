@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-const mostSeen = (colors: readonly string[]): string | undefined => {
-  const counts = new Map<string, number>();
-  for (const color of colors) counts.set(color, (counts.get(color) ?? 0) + 1);
+const mostSeen = <Value>(values: readonly Value[]): Value | undefined => {
+  const counts = new Map<Value, number>();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
   return [...counts].sort(([, one], [, other]) => other - one)[0]?.[0];
 };
 

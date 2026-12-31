@@ -17,7 +17,7 @@ const usePictureEffects = (params: PictureEffectsParams): void => {
   const seasonNow = useSeasons({ ...shared, isWanted: hasSeasons, pictureNow: groundNow, seasonCanvasRef });
   const pictureNow = useSeasonSnow({ ...shared, isWanted: hasSeasons, pictureNow: seasonNow, shadowCanvasRef, snowCanvasRef, snowfallCanvasRef });
   useHdWaterFeed({ status, canvasKey, isWanted: hasWater });
-  useShadowCastingLoop({ ...shared, isWanted: hasLight, pictureNow, plainNow, groundCanvasRef, shadowCanvasRef, roomWaterRef });
+  useShadowCastingLoop({ ...shared, isWanted: hasLight, pictureNow, plainNow, fxCanvasRef, shadowCanvasRef, roomWaterRef });
   useHdWaterLoop({ ...shared, isWanted: hasWater, pictureNow, shadowCanvasRef, waterCanvasRef, roomWaterRef });
   useHdWeatherLoop({ ...shared, isWanted: hasWeather, pictureNow, waterCanvasRef, weatherCanvasRef });
 };
