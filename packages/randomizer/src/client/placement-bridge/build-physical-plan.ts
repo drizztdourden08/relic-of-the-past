@@ -8,7 +8,6 @@ import type { PhysicalPlan, PlanEntry, PlanError } from '../physical-plan.type';
 const isPlanError = (row: PlanEntry | PlanError): row is PlanError =>
   'reason' in row;
 
-// In an online room the server hands an own item over when it hears of the check.
 const buildPhysicalPlan = (placement: Placement, isOnline = false): PhysicalPlan => {
   const flags = { ...scopeFlagsOfStats(placement.stats), shopPrices: placement.shopPrices, isOnline };
   const entries: PlanEntry[] = [];

@@ -20,6 +20,7 @@ interface ScopeFlags {
   pondPrizeLocations?: readonly LocationKey[];
   wishPondRungs?: ReadonlyMap<LocationKey, WishPondRungKey>;
   pondPrizeSlots?: ReadonlySet<LocationKey>;
+  isOnline?: boolean;
 }
 
 export type { ScopeFlags };
