@@ -9,6 +9,7 @@ import { choose } from './choose';
 import { endAssigning } from './end-assigning';
 import { leave } from './leave';
 import { letterUnder } from './letter-under';
+import { nameKey } from './name-key';
 import { openMap } from './open-map';
 import { pick } from './pick';
 import { place } from './place';
@@ -70,6 +71,7 @@ const HANDLERS: Handlers = {
     { state, effect: { do: 'file-line', line: resolveValue(line, scope.numbers) } }
   ),
   letter: (_action, { moment: { state, located } }) => letterUnder(state, located?.entry?.numbers),
+  'name-key': ({ key }, { moment: { state, located } }) => nameKey(state, key ?? located?.entry?.id),
   save: plain,
   'save-quit': plain,
   options: ({ to }, { moment }) => ({ state: moment.state, effect: { do: 'options', to } }),

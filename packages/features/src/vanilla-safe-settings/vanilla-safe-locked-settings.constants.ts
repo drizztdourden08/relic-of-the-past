@@ -11,6 +11,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'extraDungeon',
   'overworldEdgeEffect',
   'fileSelectLook',
+  'nameKeyboard',
   'titleScreen',
   'originalTitle',
   'titleMotion',

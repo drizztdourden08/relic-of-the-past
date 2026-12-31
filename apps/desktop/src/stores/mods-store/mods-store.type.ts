@@ -5,7 +5,13 @@ type ModStop = { kind: 'fault' | 'unknown-page'; detail: string } | { kind: 'sil
 
 type ModValues = Readonly<Record<string, ModValue>>;
 
+interface AskedMods {
+  profileId: string;
+  ids: readonly string[];
+}
+
 interface ModsState {
+  asked: AskedMods | null;
   read: boolean;
   language: string;
   found: readonly ReadMod[];
@@ -18,4 +24,4 @@ interface ModsState {
   sent: Readonly<Record<string, unknown>>;
 }
 
-export type { ModStop, ModsState, ModValues };
+export type { AskedMods, ModStop, ModsState, ModValues };

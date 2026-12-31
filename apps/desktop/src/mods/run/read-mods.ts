@@ -7,8 +7,8 @@ import { markSpritePacksChanged } from '@app/stores/sprite-packs-store';
 
 let last: Promise<void> = Promise.resolve();
 
-const withContent = async (one: ReadMod): Promise<{ one: ReadMod; content: ModContent | null }> => {
-  if (!one.ok) return { one, content: null };
+const withContent = async (one: ReadMod, prepares: boolean): Promise<{ one: ReadMod; content: ModContent | null }> => {
+  if (!one.ok || !prepares) return { one, content: null };
   try {
     return { one, content: await prepareContent(platformFiles(), one.mod) };
   } catch (error) {
@@ -16,10 +16,10 @@ const withContent = async (one: ReadMod): Promise<{ one: ReadMod; content: ModCo
   }
 };
 
-const readAll = async (): Promise<void> => {
+const readAll = async (prepares: boolean): Promise<void> => {
   const files = platformFiles();
   const read: Awaited<ReturnType<typeof withContent>>[] = [];
-  for (const one of await listMods(files)) read.push(await withContent(one));
+  for (const one of await listMods(files)) read.push(await withContent(one, prepares));
   const about = await Promise.all(read.map(async ({ one }) => [one.id, await aboutMod.read(files, one.id)] as const));
   const contents = Object.fromEntries(read.flatMap(({ one, content }) => (content === null ? [] : [[one.id, content]])));
   const before = useModsStore.getState().contents;
@@ -33,8 +33,8 @@ const readAll = async (): Promise<void> => {
   if (changed) markSpritePacksChanged();
 };
 
-const readMods = (): Promise<void> => {
-  last = last.catch(() => undefined).then(readAll);
+const readMods = ({ prepares = true } = {}): Promise<void> => {
+  last = last.catch(() => undefined).then(() => readAll(prepares));
   return last;
 };
 

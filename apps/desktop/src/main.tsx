@@ -26,7 +26,7 @@ import { installAppShim } from './platform/api-shim';
 import { installPictureRepair } from './sprites/repair-pictures';
 import { installWidgetMirror } from './widget-mirror';
 import { linkStreamerMode } from './randomizer/streamer/link-streamer-mode';
-import { closeRunBeforeQuit } from './game/run';
+import { beforeQuit } from './shell/before-quit';
 import { rotpShellModule } from './shell/rotp-shell-module';
 import { rotpControllersModule } from './controller-report/rotp-controllers-module';
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
@@ -87,7 +87,7 @@ const App = () => {
       developerTools={DEVELOPER_TOOLS}
       screenTree={app.screenTree}
       modules={app.modules}
-      onBeforeQuit={closeRunBeforeQuit}
+      onBeforeQuit={beforeQuit}
       bootTasks={rendererBootTasks}
       widgets={widgets}
       widgetLayout={appWidgetLayout}

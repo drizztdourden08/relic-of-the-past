@@ -1,7 +1,9 @@
 /* @layer bridge-wasm @kind types */
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 
-type TileSort = 'tall' | 'soil' | 'bush' | 'plain';
+type TileSort = 'cut' | 'tall' | 'soil' | 'bush' | 'plain';
+
+type InkCount = (...inks: number[]) => number;
 
 interface PaletteFacts {
   isGrass: Uint8Array;
@@ -61,4 +63,4 @@ interface Spread {
 
 type KindsStep = () => boolean;
 
-export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, PaletteFacts, Spread, SpreadRules, TileLook, TileSort };
+export type { CellBox, GroundKinds, InkCount, KindsAround, KindsDraft, KindsStep, PaletteFacts, Spread, SpreadRules, TileLook, TileSort };

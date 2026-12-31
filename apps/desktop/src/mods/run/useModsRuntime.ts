@@ -1,39 +1,35 @@
 /* @layer renderer-app @kind hook */
 import { useEffect } from 'react';
-import { useLocale, useProfilesStore, useSettings, useWindowKind } from '@drizztdourden08/brock-react';
-import type { AppSettings } from '@app/settings.type';
+import { useLocale, useWindowKind } from '@drizztdourden08/brock-react';
 import { useModsStore } from '@app/stores/mods-store';
-import { modsOffReason } from './mods-off-reason';
+import { useModRules } from '../rules/useModRules';
+import { useModsStart } from '../start/useModsStart';
 import { readMods } from './read-mods';
 import { syncMods } from './sync-mods';
-import { useModRules } from '../rules/useModRules';
+import { useAskedMods } from './useAskedMods';
 import { useSentToWindows } from './useSentToWindows';
-import { wantedMods } from './wanted-mods';
-import { useModsStart } from '../start/useModsStart';
 
 const useModsRuntime = (): void => {
-  const { settings } = useSettings<AppSettings>();
-  const profile = useProfilesStore((state) => state.active);
   const { locale } = useLocale();
-  const { kind } = useWindowKind();
-  const { read, found, about, stops, crashed } = useModsStore();
-  const off = modsOffReason(profile, settings, crashed !== null) !== null;
-  const profileId = profile?.id ?? null;
-  const on = profile?.mods;
+  const main = useWindowKind().kind === 'main';
+  const allowed = useAskedMods(main);
+  const { read, found } = useModsStore();
+  const wanted = allowed !== null;
+  const checked = useModsStart({ main, off: !wanted, read });
+  const asked = checked ? allowed : null;
 
   useSentToWindows();
-  useModRules(kind === 'main');
+  useModRules(main);
 
   useEffect(() => { useModsStore.setState({ language: locale.slice(0, 2) }); }, [locale]);
 
-  useEffect(() => { if (!off && !read) void readMods(); }, [off, read]);
-
-  const checked = useModsStart({ main: kind === 'main', off, read });
+  useEffect(() => { if (wanted && !read) void readMods({ prepares: main }); }, [main, wanted, read]);
 
   useEffect(() => {
-    const runs = checked && !off;
-    void syncMods({ profileId: runs ? profileId : null, mods: runs ? wantedMods({ found, about, stops }, on ?? []) : [], runsCode: kind === 'main' });
-  }, [checked, off, profileId, found, about, on, stops, kind]);
+    if (main) useModsStore.setState({ asked });
+    const mods = (asked?.ids ?? []).flatMap((id) => found.flatMap((one) => (one.ok && one.id === id ? [one.mod] : [])));
+    void syncMods({ profileId: asked?.profileId ?? null, mods, runsCode: main });
+  }, [main, asked, found]);
 };
 
 export { useModsRuntime };
