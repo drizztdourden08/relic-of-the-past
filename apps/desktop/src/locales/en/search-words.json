@@ -227,6 +227,7 @@
   "setting.pictureParts.groundStone": "ground stone paving cobble bridge slab brick planks sand desert dune",
   "setting.pictureParts.groundFloors": "floor floors room house cave dungeon boards tiles indoors",
   "setting.pictureParts.groundWalls": "wall walls cliff cliffs rock cave dungeon masonry moss ledge border",
+  "setting.pictureParts.groundSpikes": "spike spikes trap traps blade sliding sparks floor steel brass",
   "setting.pictureParts.waterOpen": "lake river sea waves ripples mirror reflection",
   "setting.pictureParts.waterFalls": "waterfall fall spray foam",
   "setting.pictureParts.waterPools": "pool canal water indoors cave dungeon",

@@ -59,6 +59,7 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.groundStone', label: msg('settings-improvements:ground-stone.label'), description: msg('settings-improvements:ground-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune' },
       { key: 'pictureParts.groundFloors', label: msg('settings-improvements:ground-floors.label'), description: msg('settings-improvements:ground-floors.description'), keywords: 'floor floors room house cave dungeon boards tiles indoors' },
       { key: 'pictureParts.groundWalls', label: msg('settings-improvements:ground-walls.label'), description: msg('settings-improvements:ground-walls.description'), keywords: 'wall walls cliff cliffs rock cave dungeon masonry moss ledge border' },
+      { key: 'pictureParts.groundSpikes', label: msg('settings-improvements:ground-spikes.label'), description: msg('settings-improvements:ground-spikes.description'), keywords: 'spike spikes trap traps blade sliding sparks floor steel brass' },
     ],
   },
   {
