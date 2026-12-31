@@ -32,8 +32,8 @@ typedef struct KindLook {
 } KindLook;
 
 static const KindLook kLooks[] = {
-  [kSmoke_Gone] = {8, 11, 0.60f, 0.38f},
-  [kSmoke_Back] = {9, 11, 0.62f, 0.38f},
+  [kSmoke_Gone] = {8, 11, 0.50f, 0.37f},
+  [kSmoke_Back] = {9, 11, 0.52f, 0.37f},
   [kSmoke_Grow] = {5, 9, 0.36f, 0.37f},
 };
 

@@ -115,12 +115,15 @@ static int FloorPriority(int floor) {
   return kPriority[floor & 3];
 }
 
-// In front of every figure where the cloud is nearer than Link, and right behind him where he is nearer. So it always
-// hides the figure it is there for, which the game keeps on the same side of him.
+// Figures stand in the OAM where the game puts them, and a cloud goes in front of its own: before all of them, or right
+// behind Link when the figure is close above him, or before those of the lower floor where the game sorts by floors.
+// The rules are those of Sprite_TimersAndOam and Oam_AllocateDeferToPlayer.
 static int PlaceInOrder(const SmokeWish *wish) {
-  const int height = FloorPriority(wish->floor) - FloorPriority(link_is_on_lower_level);
-  const int nearer = height != 0 ? height : (int16)(wish->y - (link_y_coord + 24));
-  return nearer > 0 ? 0 : ((sort_sprites_offset_into_oam_buffer >> 2) + kLinkEntries) * kEntryWords;
+  enum { kLowerFloorWords = 0x140 / 2 };
+  const int right = (int16)(wish->x - 8 - link_x_coord), below = (int16)(wish->y - 16 - link_y_coord);
+  const bool is_close = wish->floor == link_is_on_lower_level && right > -16 && right <= 16 && below > -32 && below <= 8;
+  if (is_close) return ((sort_sprites_offset_into_oam_buffer >> 2) + kLinkEntries) * kEntryWords;
+  return sort_sprites_setting && wish->floor ? kLowerFloorWords : 0;
 }
 
 void Smoke_HandOver(const Ppu *ppu) {
