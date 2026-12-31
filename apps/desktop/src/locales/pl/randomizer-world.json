@@ -165,6 +165,7 @@
   "wallet.reason": "{label} może zażądać {need} naraz",
   "wallet.shots": "płatne strzały",
   "shop.arrows-off": "Wyłączone, gdy łuk retro jest włączony: nie ma strzał, którymi można zapłacić",
+  "shop.fairies-off": "Wyłączone, gdy nie można łapać wróżek: nie ma wróżki, którą można zapłacić",
   "progressive.required.bow": "Progresywny łuk, \"Srebrny łuk\" jest odznaczony: ostatnia walka wymaga srebrnych strzał i nic innego jej nie zakończy.",
   "progressive.required.glove": "Progresywna rękawica, \"Rękawica tytana\" jest odznaczona: podnoszenie ciężarów to jedyna droga do kilku miejsc, do których seed musi mieć dostęp.",
   "progressive.required.ocarina": "Flet jest odznaczony na obu stopniach: tylko ptak zaniesie Linka na południowy zachód Mrocznego Świata.",

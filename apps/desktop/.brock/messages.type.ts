@@ -8881,6 +8881,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:wallet.reason': { label: string | number; need: string | number };
     'randomizer-world:wallet.shots': Record<never, never>;
     'randomizer-world:shop.arrows-off': Record<never, never>;
+    'randomizer-world:shop.fairies-off': Record<never, never>;
     'randomizer-world:progressive.required.bow': Record<never, never>;
     'randomizer-world:progressive.required.glove': Record<never, never>;
     'randomizer-world:progressive.required.ocarina': Record<never, never>;

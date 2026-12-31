@@ -165,6 +165,7 @@
   "wallet.reason": "{label} pode pedir {need} de uma só vez",
   "wallet.shots": "os disparos pagos",
   "shop.arrows-off": "Desativado enquanto o arco retrô estiver ativado: não há flechas para pagar",
+  "shop.fairies-off": "Desativado enquanto não for possível apanhar fadas: não há fadas para pagar",
   "progressive.required.bow": "Arco progressivo, \"Arco de prata\" está desmarcado: a luta final pede flechas de prata, e nada mais pode encerrá-la.",
   "progressive.required.glove": "Luva progressiva, \"Luva de titã\" está desmarcada: erguer o que é pesado é a única entrada para vários lugares que a seed precisa alcançar.",
   "progressive.required.ocarina": "A flauta está desmarcada nos dois níveis: só o pássaro leva Link ao sudoeste do Mundo Sombrio.",

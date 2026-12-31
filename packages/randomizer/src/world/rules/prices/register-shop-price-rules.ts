@@ -2,7 +2,8 @@
 import { shopSlotLocationOf } from '../../shops/shop-slots';
 import { selfLockRuleOf } from '../../shops/shop-self-lock';
 import { compileRule } from '../rule-eval';
-import { seedKey, seededPriceNode } from '../seeded-price';
+import { payNode } from '../bottled-finds';
+import { seedKey } from '../seeded-price';
 import { allOf } from '../combinators';
 import type { World } from '../../world.type';
 
@@ -14,7 +15,7 @@ const registerShopPriceRules = (world: World): void => {
     const existing = world.locationRules.get(key);
     if (existing === undefined) throw new Error(`shelf slot left unruled: ${key}`);
     const price = rolled?.[key] ?? { currency: 'rupees' as const, amount: row.slot.price };
-    world.locationRules.set(key, allOf(existing, compileRule(seededPriceNode(seedKey.shopPrice(key), world.options.pricesAskHeld))));
+    world.locationRules.set(key, allOf(existing, compileRule(payNode(world, seedKey.shopPrice(key), price))));
     const selfLock = selfLockRuleOf(price);
     if (selfLock === undefined) continue;
     const allowed = world.getItemRule(key);

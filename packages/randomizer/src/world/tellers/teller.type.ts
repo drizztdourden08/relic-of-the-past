@@ -51,6 +51,12 @@ interface TellerAsk {
   pay: TellerPay;
   range: SettingRange;
   shows: readonly ItemId[];
+  bottles: readonly ShopBottleContent[];
+}
+
+interface TellerRefusals {
+  pays: ReadonlySet<TellerPay>;
+  bottles: ReadonlySet<ShopBottleContent>;
 }
 
 interface TellerOffer {
@@ -77,5 +83,5 @@ interface SeedTellers {
 
 export type {
   SeedTellers, Teller, TellerAsk, TellerChoice, TellerCommon, TellerFields, TellerHelp, TellerOffer, TellerPay, TellerPrice,
-  TellerSetting, TellerStay,
+  TellerRefusals, TellerSetting, TellerStay,
 };
