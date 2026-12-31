@@ -10,6 +10,7 @@
 #include "src/sprite_main.h"
 #include "minigame_lists.h"
 #include "minigame_play.h"
+#include "handheld/shovel.h"
 
 enum {
   kArea_Digging = 0x68,
@@ -76,6 +77,7 @@ static void ThrowOut(uint8 type, uint8 result) {
   sprite_delay_aux4[j] = 48;
   Sprite_SetX(j, (link_x_coord + (right ? 19 : 0)) & ~0xf);
   Sprite_SetY(j, (link_y_coord + 22) & ~0xf);
+  GameHook_ShovelThrows(j);
   sprite_floor[j] = 0;
   if (type == kSprite_MainPrize) dug_result(j) = result;
   // Without this the sprite is a whole hive.

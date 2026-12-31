@@ -14,7 +14,7 @@
  * stands that many rows below the shot: thirteen in the room of column 13. The palace plays it as
  * its cartridge does. Everywhere else the pot the shot meets breaks.
  */
-#include "handheld.h"
+#include "tool_reach.h"
 
 #include "gba_alttp_internal.h"
 #include "src/ancilla.h"
@@ -34,6 +34,7 @@ enum {
   kMiddle = 8,
   kShotTip = 12,  // from the middle of a shot to the tile it is about to meet
   kInRoom = 0x1f8,
+  kHand_Powder = 0x40,
 };
 
 static const int8 kTipX[4] = {8, 8, 0, 16};
@@ -65,7 +66,10 @@ bool ItemReach_BreakPot(ReachTool tool, uint16 x, uint16 y) {
   return BreakPotInCell(CellAt((x & kInRoom) >> 3, y));
 }
 
+// The Powder falls on the tile before Link and asks for that tile the way a sword does.
 bool GameHook_SwordBreaksPots(void) {
+  if (link_item_in_hand & kHand_Powder)
+    return (ItemReach_Of(kTool_Powder) & kReach_Pot) != 0;
   bool is_swung = GbaAlttp_IsBakedRoomActive() || button_b_frames != 0;
   return is_swung && (ItemReach_Of(kTool_Sword) & kReach_Pot) != 0;
 }
@@ -82,15 +86,23 @@ void GameHook_ShotReaches(ReachTool tool, int k) {
     if (ItemReach_Of(tool) & kReach_Pot) BreakPotInCell(CellAt(x >> 3, y));
     return;
   }
-  ItemReach_BreakPot(tool, x + TipOf(ancilla_x_vel[k]), y + TipOf(ancilla_y_vel[k]));
+  if (player_is_indoors)
+    ItemReach_BreakPot(tool, x + TipOf(ancilla_x_vel[k]), y + TipOf(ancilla_y_vel[k]));
+  else if (!ancilla_objprio[k])
+    ItemReach_BreakTile(tool, x, y);
 }
 
 void GameHook_ShotBlocked(ReachTool tool) {
   static const int8 kFrontX[4] = {8, 8, -4, 20};
   static const int8 kFrontY[4] = {4, 28, 16, 16};
   int dir = link_direction_facing >> 1;
-  if (!GbaAlttp_IsBakedRoomActive())
-    ItemReach_BreakPot(tool, link_x_coord + kFrontX[dir], link_y_coord + kFrontY[dir]);
+  uint16 x = link_x_coord + kFrontX[dir], y = link_y_coord + kFrontY[dir];
+  if (GbaAlttp_IsBakedRoomActive())
+    return;
+  if (player_is_indoors)
+    ItemReach_BreakPot(tool, x, y);
+  else
+    ItemReach_BreakTile(tool, x, y);
 }
 
 bool GameHook_ArrowReaches(int k) {

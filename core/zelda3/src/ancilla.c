@@ -13,6 +13,8 @@
 #include "dungeon.h"
 #include "sprite_main.h"
 #include "assets.h"
+#include "handheld/enemy_reach.h"
+#include "handheld/shovel.h"
 
 static const uint8 kAncilla_Pflags[68] = {
   0,    8,  0xc, 0x10, 0x10,    4, 0x10, 0x18,    8,    8,    8,    0, 0x14, 0, 0x10, 0x28,
@@ -2419,6 +2421,7 @@ void Ancilla17_ShovelDirt(int k) {  // 88a9a9
   int j = b + ((link_direction_facing == 4) ? 0 : 2);
   pt.x += kShovelDirt_XY[j * 2 + 1];
   pt.y += kShovelDirt_XY[j * 2 + 0];
+  GameHook_ShovelDirtAt(b, &pt);
   for (int i = 0; i < 2; i++) {
     Ancilla_SetOam(oam, pt.x + i * 8, pt.y, kShovelDirt_Char[b] + i, 4 | HIBYTE(oam_priority_value), 0);
     oam = Ancilla_AllocateOamFromCustomRegion(oam + 1);
@@ -5318,6 +5321,7 @@ void Ancilla2F_LampFlame(int k) {  // 88ec13
       oam++;
     }
   } while (++j & 3);
+  GameHook_LampFlameBurns(k);
 }
 
 void Ancilla41_WaterfallSplash(int k) {  // 88ecaf
