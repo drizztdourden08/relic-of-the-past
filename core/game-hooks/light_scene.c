@@ -6,6 +6,7 @@
 #include "light_scene_entries.h"
 #include "light_scene_mask.h"
 #include "light_scene_plain.h"
+#include "shown_area.h"
 #include "sprite_replace_table.h"
 
 uint8 g_light_scene_flags;
@@ -60,7 +61,7 @@ static int32 s_header[kHeader_Words];
 // The area Link stood in when the last screen change began. The picture of the change shows both.
 static void KeepFromArea(void) {
   if (submodule_index != 0) return;
-  s_header[kHeader_FromArea] = player_is_indoors ? -1 : overworld_area_index;
+  s_header[kHeader_FromArea] = ShownArea();
   s_header[kHeader_IsFromBig] = BYTE(overworld_area_is_big) != 0;
 }
 
@@ -82,7 +83,7 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Overlay] = overlay_index;
   s_header[kHeader_Module] = main_module_index;
   s_header[kHeader_Submodule] = submodule_index;
-  s_header[kHeader_Area] = player_is_indoors ? -1 : overworld_area_index;
+  s_header[kHeader_Area] = ShownArea();
   s_header[kHeader_IsBig] = BYTE(overworld_area_is_big) != 0;
   s_header[kHeader_Pendants] = link_which_pendants;
   s_header[kHeader_Room] = NamesRoom() ? dungeon_room_index : -1;
