@@ -99,7 +99,7 @@ const LIVE_KINDS: ReadonlySet<RoomLightKind> = new Set(['torch', 'brazier', 'wal
 
 const FLAMES: ReadonlyMap<number, string> = new Map([[0x1c0, 'torch'], [0x1c2, 'brazier'], [0x1c6, 'wall-lamp'], [0x1c7, 'wall-lamp']]);
 
-const LEDGE_LAMP = { higher: 10, farther: 0.7, few: 2, dims: 0.9 } as const;
+const LEDGE_LAMP = { higher: 10, farther: 0.7, few: 2, fills: 2.5, dims: 0.6 } as const;
 const LAMP_FLOOR_TILES = 6;
 
 export {

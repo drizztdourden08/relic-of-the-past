@@ -1,13 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
 import type { SceneLamp } from '../height-scene';
-import { ROOM_TILES } from './room-scene.constants';
+import { LEDGE_LAMP, ROOM_TILES } from './room-scene.constants';
 import type { RoomLevels } from './room-scene.type';
 
-const lightAt = (lamps: readonly SceneLamp[], x: number, y: number): number => lamps.reduce((sum, lamp) => {
+const lightAt = (lamps: readonly SceneLamp[], x: number, y: number): number => 1 - Math.exp(-LEDGE_LAMP.fills * lamps.reduce((sum, lamp) => {
   const fall = Math.max(0, 1 - ((lamp.x - x) ** 2 + (lamp.y - y) ** 2) / lamp.radius ** 2);
   return sum + lamp.strength * fall * fall;
-}, 0);
+}, 0));
 
 const reachGain = (before: readonly SceneLamp[], after: readonly SceneLamp[], { tiles, isRoof }: RoomLevels): number => {
   let gain = 0, cells = 0;
