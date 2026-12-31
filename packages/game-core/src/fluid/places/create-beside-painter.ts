@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { fluidNow } from '../fluid-now';
+import type { RoomBeside } from '../room-beside.type';
 import { shareForLayers } from '../share-for-layers';
 import { areaRect } from './area-rect';
 import type { BesideParts, BesidePainter } from './create-beside-painter.type';
@@ -7,9 +8,10 @@ import { layUnder } from './lay-under';
 import { liveSource } from './live-source';
 import { overlap } from './overlap';
 import { paintSleeper } from './paint-sleeper';
-import { PIXEL, ROOM_PLACES } from './places.constants';
-import type { Frame, PictureNow } from './places.type';
+import { NOTHING, PIXEL, ROOM_PLACES } from './places.constants';
+import type { Frame, PictureNow, Rect } from './places.type';
 import { raised } from './raised';
+import type { BesideRoom } from './room-sides.type';
 
 const createBesidePainter = ({ core, pictures, flags, sleepers, neighbours, sides }: BesideParts): BesidePainter => {
   const drawLand = (place: number, picture: PictureNow, frame: Frame): void => {
@@ -25,7 +27,8 @@ const createBesidePainter = ({ core, pictures, flags, sleepers, neighbours, side
       const cut = overlap(picture.rect, raised(room.part));
       return cut === null ? [] : [{ ...room, cut }];
     });
-    fluidNow.rooms = inView.map(({ place, sleeper, x, y, part, share }) => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y], part, share: shareForLayers(share) }));
+    const besideOf = ({ place, sleeper, x, y }: BesideRoom, part: Rect, share: number): RoomBeside => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y], part, share });
+    fluidNow.rooms = [...inView.map((room) => besideOf(room, room.part, shareForLayers(room.share))), ...sides.covered().map((room) => besideOf(room, NOTHING, 0))];
     for (const { sleeper, x, y, cut } of inView) {
       paintSleeper(sleeper, picture, { x, y, flags: flags() });
       layUnder({ core, source: liveSource(sleeper.core, sleeper.pixels, picture.rect), picture: picture.rect, part: cut, ...frame });
