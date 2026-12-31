@@ -1,6 +1,6 @@
 /* @layer packages @kind types */
 import type { z } from 'zod';
-import type { dropsSchema, enemiesSchema, pricesSchema } from './table-schemas';
+import type { dropsSchema, enemiesSchema, pricesSchema } from './table-schemas.constants';
 import type { TABLE_NAMES } from './mod-tables.constants';
 
 type TableName = (typeof TABLE_NAMES)[number];

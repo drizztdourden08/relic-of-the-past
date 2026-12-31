@@ -6,7 +6,7 @@ interface ThingsOfMod<T> {
 }
 
 interface NumberedThings<T> {
-  placed: readonly { id: string; name: string; thing: T; key: string; number: number }[];
+  placed: readonly { id: string; name: string; entry: T; key: string; number: number }[];
   numbers: Readonly<Record<string, Readonly<Record<string, number>>>>;
 }
 

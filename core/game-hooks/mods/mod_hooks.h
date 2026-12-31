@@ -32,9 +32,12 @@ enum {
   kModHook_Sound = 1u << 15,  // a sound the game asks for; about: its channel (sound_hooks.h)
   kModHook_Shop = 1u << 16,   // what a shop asks; about: the type of its sprite times 256, plus the good
   kModHook_Talk = 1u << 17,   // the line a person of a mod says now; about: its number
-  kModHook_Found = 1u << 18,  // told as the player gets an item of a mod; its number
+  kModHook_Found = 1u << 18,  // told as the player gets an item of a mod; kModItem_First plus its number
   kModHook_All = (1u << 19) - 1,
 };
+
+// Above every number of the game, so an item of a mod is never taken for one of its items.
+enum { kModItem_First = 0x100 };
 
 // The two ends of the time in which mods may answer: the frame takes over what the host asked for, and
 // after its end nobody is asked, so a question of the host between two frames gets the game's own value.
@@ -72,12 +75,20 @@ uint8 Mods_Fall(uint8 dmg);
 uint8 Mods_Harm(int k, uint8 dmg);
 uint8 Mods_Drop(uint8 at, uint8 drop);
 uint16 Mods_Price(int seller, uint16 price);
+
+// The price |seller| names in his line. He stays with it until he names one again.
+uint16 Mods_NamePrice(int seller, uint16 price);
+
 uint8 Mods_WalkSpeed(uint8 vel);
 uint8 Mods_EntranceMusic(int entrance, uint8 song);
 uint8 Mods_MagicCost(uint8 item, uint8 cost);
 uint8 Mods_Song(uint8 song);
 uint8 Mods_Sound(int channel, uint8 raw);
 int Mods_ShopPrice(int k, int price);
+
+// The same for a good known by the type of its sprite times 256, plus its number.
+int Mods_GoodPrice(int good, int price);
+
 int Mods_Talk(int person, int line);
 void Mods_Found(int item);
 uint8 Mods_ChestItem(uint16 room, int chest, uint8 item);

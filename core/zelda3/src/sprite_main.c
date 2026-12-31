@@ -11,6 +11,7 @@
 #include "misc.h"
 #include "gba_alttp.h"
 #include "companions.h"
+#include "mods/mod_cauldrons.h"
 #include "mods/mod_people.h"
 #include "mods/mod_shop.h"
 
@@ -6810,6 +6811,7 @@ void MagicShopAssistant_SpawnRedCauldron(int k) {  // 85f5f0
 
 void Sprite_E9_PotionShop(int k) {  // 85f633
   if (GameHook_OverrideShopCauldron(k)) return;
+  if (GameHook_RunModCauldron(k)) return;
   switch(sprite_subtype2[k]) {
   case 0: Sprite_MagicShopAssistant_Main(k); return;
   case 1: Sprite_BagOfPowder(k); return;

@@ -8,7 +8,7 @@
 // Whether a mod has given the core any of them. Never under Vanilla Safe.
 bool ModItems_Any(void);
 
-// Hands number |number| to the player, for a rule.
+// Hands an item to the player, for a rule: |number| is kModItem_First plus its number.
 void ModItems_Give(int number);
 
 // What an opened chest hands over: the receipt that stands in for an item of a mod, or |item| itself.

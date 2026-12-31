@@ -28,7 +28,7 @@ What you do not write stays as it is in the game. The level `"content"` is enoug
 { "red-potion": 80, "heart": 5 }
 ```
 
-The names are {{list prices}}. The last two are the sellers without a shelf. Other shops have no name here. A rule on the event `shop` reaches the shelf of the bomb shop too.
+The names are {{list prices}}. The last two are the sellers without a shelf. These two and the clerk of the bomb shop only speak their price, and they say the new one.
 
 **`tables/drops.json`** changes what is in the packs of prizes that enemies leave behind:
 

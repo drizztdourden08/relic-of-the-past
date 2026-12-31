@@ -5,11 +5,12 @@
 // end goes in, the options below see the loaded text and may write another one or add to it: the
 // wanted sign's caption (cut_wanted_sign.c) and the Japanese layout of the Hylian tablets
 // (cut_hylian_glyphs.c). The hosts of the grove take the zeros in front of a number out here too
-// (grove/grove_talk.c). Each one tests its own gate and its own message, and hands the end back
+// (grove/grove_talk.c), and a price a mod changed is spoken last (mods/mod_spoken_prices.c). Each one tests its own gate and its own message, and hands the end back
 // unmoved when it does not apply, so with every option off the buffer is the vendored one.
 #include "game_hooks_internal.h"
 #include "cut_content.h"
 #include "grove/grove.h"
+#include "mods/mod_spoken_prices.h"
 
 enum {
   kEuEncodingFlag = 1,
@@ -31,5 +32,5 @@ uint8 CutText_CommandByte(uint8 cmd) {
 // stops. Returns where it stops now.
 uint8 *GameHook_CutContentText(uint8 *end) {
   end = Grove_LoadedText(CutHylian_Layout(end));
-  return CutWantedSign_Caption(end);
+  return Mods_SpeakPrices(CutWantedSign_Caption(end));
 }
