@@ -8,10 +8,7 @@ import { readTitleMap } from './read-title-map';
 import {
   FIRST_LOGO_ROW, LOGO_ROWS, MAP_SIDE, TILE_BYTES, TITLE_ENGLISH_TILE, TITLE_ENGLISH_TILES, TITLE_TILES,
 } from './title-source.constants';
-
-const TILE_MASK = 0x3ff;
-const COLOUR_ROW_SHIFT = 12;
-const SECOND_ROW = 0x8000;
+import { COLOUR_ROW_SHIFT, SECOND_ROW, TILE_MASK } from './read-title-logo.constants';
 
 const readLogoSheet = (rom: GbaRomReader): Buffer => {
   const sheet = Buffer.from(decompressGbaLz77(rom, gbaAddressToOffset(TITLE_TILES)).data);

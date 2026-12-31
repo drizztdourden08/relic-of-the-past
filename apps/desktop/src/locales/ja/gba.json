@@ -174,7 +174,7 @@
   "bracketCursor.label": "かっこのカーソル",
   "bracketCursor.description": "オリジナルのアイテムメニューで、緑のかっこがアイテムを示します。",
   "bottlesApart.label": "あきビンを1本ずつ",
-  "bottlesApart.description": "オリジナルのアイテムメニューにビンが4本出ます。ほかのHUDではいつもそうです。",
+  "bottlesApart.description": "オリジナルのアイテムメニューにビンが4本出ます。",
   "fewerButtons.label": "携帯機のボタン",
   "fewerButtons.description": "2つのボタンとLRですべて操作します。Rで走る、持ち上げる、話す。Lで地図を開きます。",
   "secondCartridgeText.label": "2本目のカートリッジの英語テキスト",

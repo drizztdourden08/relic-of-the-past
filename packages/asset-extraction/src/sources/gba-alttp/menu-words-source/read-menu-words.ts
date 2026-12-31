@@ -4,8 +4,7 @@ import {
   ACTION_LIST, ACTION_PLACES, ACTION_WORDS, HEADING_LISTS, HEADING_WORDS, LIFT_MARK, LIFT_MARKS, NAME_TABLES, NAME_WORDS, TILE_MASK,
 } from './menu-words-source.constants';
 import type { MenuLanguage } from './menu-words-source.type';
-
-const POINTER_BYTES = 4;
+import { POINTER_BYTES } from './read-menu-words.constants';
 
 const readMenuWords = (rom: GbaRomReader, { index, items, actions }: MenuLanguage): number[] => {
   const tilesAt = (address: number, count: number): number[] => {

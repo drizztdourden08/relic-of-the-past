@@ -13,6 +13,7 @@ interface PauseEquipmentPanelProps {
   palaceIndex: number;
   basket?: number;
   headings?: PauseHeadingWords;
+  headingOnFrame?: boolean;
   scale: number;
   spritesBase: string;
   className?: string;
@@ -31,6 +32,7 @@ interface EquipFooterProps {
   hasCompass: boolean;
   hasBigKey: boolean;
   headingWord?: string;
+  hidesHeading?: boolean;
   scale: number;
   spritesBase: string;
 }

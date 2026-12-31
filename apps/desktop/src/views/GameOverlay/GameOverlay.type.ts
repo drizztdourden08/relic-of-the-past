@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 interface GameOverlayProps {
   width: number;
   height: number;
-  /** The whole frame of the game, for what stands at a place of the world. */
   frameSize: { width: number; height: number };
   profileId?: string;
 }

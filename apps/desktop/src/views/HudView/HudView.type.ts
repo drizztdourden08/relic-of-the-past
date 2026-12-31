@@ -31,8 +31,19 @@ interface BoxedItem {
   itemValue: number;
 }
 
+interface HudItemProps {
+  data: HudData;
+  scale: number;
+  spritesBase: string;
+}
+
+interface HudHeartsProps extends HudItemProps {
+  heartMode: 'original' | 'smooth';
+}
+
 interface HudLeftClusterProps {
   data: HudData;
+  showItem: boolean;
   magicMode: 'original' | 'accurate';
   showCounts: boolean;
   showMaxInYellow: boolean;
@@ -40,4 +51,4 @@ interface HudLeftClusterProps {
   spritesBase: string;
 }
 
-export type { BoxedItem, HudCountsProps, HudLeftClusterProps, HudScale, HudScaleParams, HudViewProps };
+export type { BoxedItem, HudCountsProps, HudHeartsProps, HudItemProps, HudLeftClusterProps, HudScale, HudScaleParams, HudViewProps };

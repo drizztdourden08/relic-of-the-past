@@ -1,8 +1,7 @@
 /* @layer shared-asset-extraction @kind logic */
 import { convertGbaSheetToSnes4bpp } from '../../../graphics/gba-native';
 import { SHEET_WIDE, TILE_BYTES } from './title-source.constants';
-
-const QUARTERS: readonly (readonly [number, number])[] = [[0, 0], [1, 0], [0, 1], [1, 1]];
+import { QUARTERS } from './read-title-pieces.constants';
 
 const readTitlePieces = (sheet: Uint8Array, { row, column, pieces }: { row: number; column: number; pieces: number }): Buffer[] =>
   Array.from({ length: pieces }, (_, piece) => QUARTERS.map(([x, y]) => {

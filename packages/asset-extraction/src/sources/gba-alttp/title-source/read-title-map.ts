@@ -3,9 +3,7 @@ import { decompressGbaLz77 } from '../../../compression/gba-lz77';
 import { gbaAddressToOffset } from '../../../rom/gba-rom';
 import type { GbaRomReader } from '../../../rom/gba-rom';
 import { END_OF_PATCH, TITLE_ENGLISH_MAP, TITLE_LOGO_MAP, TITLE_MAP_IN_VRAM } from './title-source.constants';
-
-const PATCH_HEAD = 4;
-const PATCH_LIMIT = 0x100;
+import { PATCH_HEAD, PATCH_LIMIT } from './read-title-map.constants';
 
 const readTitleMap = (rom: GbaRomReader): Buffer => {
   const map = Buffer.from(decompressGbaLz77(rom, gbaAddressToOffset(TITLE_LOGO_MAP)).data);
