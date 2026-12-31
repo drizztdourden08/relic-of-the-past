@@ -1,8 +1,9 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
 import { forgetBuilds } from '@rotp/game-core';
-import { openArrival, watchArrival } from './effect-arrival';
+import { openArrival } from './open-arrival';
 import { openingTurn } from './opening-turn';
+import { watchArrival } from './watch-arrival';
 import type { CanvasOverlayLoopConfig, Disposable } from './useCanvasOverlayLoop.type';
 
 const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopConfig<R>): void => {
