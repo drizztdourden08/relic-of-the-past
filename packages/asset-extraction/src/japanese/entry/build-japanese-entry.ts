@@ -1,5 +1,6 @@
 /* @layer shared-asset-extraction @kind logic */
 import { packArrays } from '../../asset-builder/pack-arrays';
+import { withBeeShopLines } from '../../text/data/bee-shop-lines/with-bee-shop-lines';
 import { groveLines } from '../../text/data/grove-lines/grove-lines';
 import { palaceLines } from '../../text/data/palace-lines/palace-lines';
 import { plainQuarterMagicLines } from '../../text/data/quarter-magic-lines/plain-quarter-magic-lines';
@@ -15,7 +16,8 @@ const buildJapaneseEntry = (params: JapaneseEntryParams): JapanesePackedEntry =>
   if (texts.length !== US_MESSAGE_COUNT) {
     throw new Error(`buildJapaneseEntry: expected ${US_MESSAGE_COUNT} dialogue lines for "${code}", got ${texts.length}`);
   }
-  const dialogue = [...texts, ...JAPANESE_RANDOMIZER_TEMPLATES, ...quarterMagic, ...groveLines('ja'), ...palaceLines('ja'), ...riddleLines('ja')]
+  const added = [...JAPANESE_RANDOMIZER_TEMPLATES, ...quarterMagic, ...groveLines('ja'), ...palaceLines('ja'), ...riddleLines('ja')];
+  const dialogue = [...texts, ...withBeeShopLines(added, 'ja')]
     .map((text) => Buffer.from(encodeForCore(text)));
   return {
     code,

@@ -86,6 +86,7 @@ export { extractLangEntry } from './text/build-language-entry/extract-lang-entry
 export { kFontTypes } from './text/data/font-data';
 export { GLYPH_RAMP } from './text/data/glyph-ramp';
 export { usesNewFormat } from './text/data/language-data/uses-new-format';
+export { withBeeShopLines } from './text/data/bee-shop-lines/with-bee-shop-lines';
 export { groveLines } from './text/data/grove-lines/grove-lines';
 export { palaceLines } from './text/data/palace-lines/palace-lines';
 export { riddleLines } from './text/data/riddle-lines/riddle-lines';

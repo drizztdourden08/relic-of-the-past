@@ -14,6 +14,7 @@
 #include "sprite_main.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "handheld/bee_shop.h"
 #include "handheld/outdoor_like_likes.h"
 #include "game_hooks.h"
 
@@ -3963,6 +3964,7 @@ void Overworld_LoadSprites() {  // 89c4ac
   }
   GameHook_GroveHostPlace();
   GameHook_OutdoorLikeLikesPlace();
+  GameHook_BeeShopVillage();
 }
 
 void Sprite_ActivateAllProxima() {  // 89c55e

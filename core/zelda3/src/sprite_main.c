@@ -10,6 +10,7 @@
 #include "player.h"
 #include "misc.h"
 #include "gba_alttp.h"
+#include "handheld/bee_shop.h"
 #include "handheld/changed_pictures.h"
 #include "companions.h"
 
@@ -7683,6 +7684,7 @@ void SpritePrep_Shopkeeper(int k) {  // 868bf1
   sprite_oam_flags[k] |= 12;
   sprite_flags3[k] |= 16;
   static const uint8 kShopKeeperWhere[13] = {0xf, 0x10, 0, 6, 0x18, 0x12, 0x1e, 0xff, 0x1f, 0x23, 0x24, 0x25, 0x27};
+  if (GameHook_StockBeeShop(k)) return;
   uint8 room = BYTE(dungeon_room_index);
   int j = FindInByteArray(kShopKeeperWhere, room, 13);
   switch (j) {
@@ -25087,6 +25089,7 @@ void Sprite_BB_Shopkeeper(int k) {  // 9eeeef
   if (GameHook_OverrideShopItem(k)) return;
   if (GameHook_RetroShopItem(k)) return;
   if (GbaAlttp_RunShopItem(k)) return;
+  if (GameHook_RunBeeShelf(k)) return;
   switch (sprite_subtype2[k]) {
   case 0: Shopkeeper_StandardClerk(k); break;
   case 1: ChestGameGuy(k); break;
@@ -25120,7 +25123,7 @@ void Shopkeeper_StandardClerk(int k) {  // 9eef12
     sprite_graphics[k] = frame_counter >> 4 & 1;
   }
   Sprite_BehaveAsBarrier(k);
-  int msg = GameHook_WorldOfPlace(savegame_is_darkworld) == 0 ? 0x165 : 0x15f;
+  int msg = GameHook_ClerkLine(k, GameHook_WorldOfPlace(savegame_is_darkworld) == 0 ? 0x165 : 0x15f);
   Sprite_ShowSolicitedMessage(k, msg);
   if (sprite_ai_state[k] == 0 && (uint16)(cur_sprite_y + 0x60) >= link_y_coord) {
     Sprite_ShowMessageUnconditional(msg);
