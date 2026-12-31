@@ -55,6 +55,7 @@
   "finding.text-file": "Este arquivo precisa conter nomes e textos.",
   "finding.text-language": "O aplicativo não tem o idioma {detail}.",
   "finding.text-not-listed": "mod.json não lista o idioma {detail}.",
+  "finding.line-unused": "Nenhuma regra cita a linha {detail}.",
   "music.file": "O pacote não tem o arquivo de som {detail}.",
   "music.sound": "{detail} não é um arquivo de som.",
   "music.track": "O jogo não tem a música {detail}.",
@@ -65,6 +66,8 @@
   "key.page": "mod.json não tem a página {detail}.",
   "key.message": "Nenhuma regra envia a mensagem {detail}.",
   "key.text": "texts/en.json não tem o texto {detail}.",
+  "key.line": "lines/en.json não tem a linha {detail}.",
+  "key.room": "O mod não tem uma sala nova {detail}.",
   "finding.palette-fault": "A paleta {detail} de {target} precisa ser uma lista de 15 cores.",
   "finding.spawn-refused": "O jogo se recusa a colocar o sprite {detail}."
 }

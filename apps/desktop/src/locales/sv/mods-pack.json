@@ -55,6 +55,7 @@
   "finding.text-file": "Den här filen måste innehålla namn och texter.",
   "finding.text-language": "Appen har inte språket {detail}.",
   "finding.text-not-listed": "mod.json nämner inte språket {detail}.",
+  "finding.line-unused": "Ingen regel nämner repliken {detail}.",
   "music.file": "Paketet har ingen ljudfil {detail}.",
   "music.sound": "{detail} är inte en ljudfil.",
   "music.track": "Spelet har ingen låt {detail}.",
@@ -65,6 +66,8 @@
   "key.page": "mod.json har ingen sida {detail}.",
   "key.message": "Ingen regel skickar meddelandet {detail}.",
   "key.text": "texts/en.json har ingen text {detail}.",
+  "key.line": "lines/en.json har ingen replik {detail}.",
+  "key.room": "Modden har inget nytt rum {detail}.",
   "finding.palette-fault": "Paletten {detail} för {target} måste vara en lista med 15 färger.",
   "finding.spawn-refused": "Spelet vägrar att sätta ut spriten {detail}."
 }

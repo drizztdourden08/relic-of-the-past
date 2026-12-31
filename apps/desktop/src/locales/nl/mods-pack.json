@@ -55,6 +55,7 @@
   "finding.text-file": "Dit bestand moet namen en teksten bevatten.",
   "finding.text-language": "De app heeft geen taal {detail}.",
   "finding.text-not-listed": "mod.json noemt de taal {detail} niet.",
+  "finding.line-unused": "Geen regel noemt de regel tekst {detail}.",
   "music.file": "Het pakket heeft geen geluidsbestand {detail}.",
   "music.sound": "{detail} is geen geluidsbestand.",
   "music.track": "Het spel heeft geen nummer {detail}.",
@@ -65,6 +66,8 @@
   "key.page": "mod.json heeft geen pagina {detail}.",
   "key.message": "Geen regel stuurt het bericht {detail}.",
   "key.text": "texts/en.json heeft geen tekst {detail}.",
+  "key.line": "lines/en.json heeft geen regel tekst {detail}.",
+  "key.room": "De mod heeft geen nieuwe kamer {detail}.",
   "finding.palette-fault": "Het palet {detail} van {target} moet een lijst van 15 kleuren zijn.",
   "finding.spawn-refused": "Het spel weigert de sprite {detail} neer te zetten."
 }

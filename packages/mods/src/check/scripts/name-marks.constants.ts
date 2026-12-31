@@ -15,6 +15,8 @@ const PAGE_NAME_MARKS: readonly NameMark[] = [{ pattern: new RegExp(String.raw`\
 
 const RULE_NAME_MARKS: readonly NameMark[] = [
   { pattern: /(?<![\w.$])settings\s*\.\s*()([A-Za-z]\w*)/g, what: 'setting' },
+  { pattern: new RegExp(String.raw`\bgame\s*\.\s*(?:say|line)\s*${TEXT_MARK}`, 'g'), what: 'line' },
+  { pattern: new RegExp(String.raw`\bgame\s*\.\s*(?:enter|isIn)\s*${TEXT_MARK}`, 'g'), what: 'room' },
   { pattern: /(?<![\w.$])settings\s*\[\s*(['"`])([^'"`$\n]+)\1/g, what: 'setting' },
 ];
 

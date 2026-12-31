@@ -17,7 +17,7 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
   },
   room: {
     when: 'After the player arrived at another room or outdoor area. Not for the first place after a load or after the mod starts: read `game.room` or `game.area` in `frame` for that.',
-    value: 'the new place: the number of the room indoors, 0x10000 plus the number of the area outdoors', about: 'the place before, written the same way', answer: NO_ANSWER,
+    value: 'the new place: the number of the room indoors, 0x128 and up for the new rooms of mods, 0x10000 plus the number of the area outdoors', about: 'the place before, written the same way', answer: NO_ANSWER,
     example: `defineRules({
   room: ({ memory, tell }, place) => {
     memory.places = (memory.places ?? 0) + 1;

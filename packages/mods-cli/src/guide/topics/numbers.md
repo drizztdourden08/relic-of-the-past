@@ -11,6 +11,8 @@ For `game.give`, and the numbers in the events `item` and `chest`. The things th
 
 {{numbers items}}
 
+Bombs and arrows over the space the player has are lost, see "Places in memory". A seed or a setting of the app can give other space than the numbers there. Rupees and hearts over the limit are lost too.
+
 ## Drops
 
 For the event `drop`.
@@ -126,6 +128,6 @@ For `ram.read` and `ram.write`. Two bytes stand with the low one first, so read 
 
 The places above are safe to read at any time. Write to them only while `game.inPlay` is true. The check does not look at that. There are many more places, and a wrong write can end the game or spoil a save, so keep a copy of a save while you try.
 
-## Rooms, songs and lines
+## Rooms and songs
 
-A room has a number from 0 to 0x127, an entrance from 0 to 0x84, a song from 1 to 31. `rotp-mod list songs` names them. To learn the number of a room, send `game.room` to `app.js` with `tell` and write it with `app.log`.
+A room has a number from 0 to 0x127, and 0x128 and up are new rooms of mods. An entrance has a number from 0 to 0x84, a song one from 1 to 31. `rotp-mod list songs` names them. To learn the number of a room, send `game.room` to `app.js` with `tell` and write it with `app.log`.

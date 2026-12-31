@@ -4,6 +4,7 @@ import { ModReadError } from '../read/mod-read-error';
 import { readModFile } from '../read/read-mod-file';
 import type { ModFiles } from '../read/read-mod.type';
 import { modRoomSchema } from './mod-room-schema';
+import { fileOfRoom } from './file-of-room';
 import type { ModRoom, ModRooms } from './mod-room.type';
 import { ROOM_FILE_BYTES } from './mod-rooms.constants';
 import { roomProblem } from './room-problem';
@@ -23,7 +24,7 @@ const roomIn = (file: string, text: string): ModRoom => {
 
 const readModRooms = async (files: ModFiles, id: string, names: readonly string[]): Promise<ModRooms> => {
   const read = async (name: string): Promise<[string, ModRoom]> => {
-    const file = `rooms/${name}.json`;
+    const file = fileOfRoom(name);
     return [name, roomIn(file, await readModFile(files, id, file, ROOM_FILE_BYTES))];
   };
   return Object.fromEntries(await Promise.all(names.map(read)));

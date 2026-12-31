@@ -17,7 +17,7 @@ Three small changes of the game: half the harm, a gift of rupees for every tenth
   "api": "0.1",
   "adds": {},
   "rules": "rules.js",
-  "access": [{ "kind": "game.rules", "hooks": ["hurt", "killed", "frame", "shop", "price"] }]
+  "access": [{ "kind": "game.rules", "hooks": ["hurt", "fall", "killed", "frame", "shop", "price"] }]
 }
 ```
 
@@ -28,6 +28,7 @@ const ENEMIES_FOR_A_GIFT = 10;
 
 defineRules({
   hurt: (_, loss) => Math.ceil(loss / 2),
+  fall: (_, loss) => Math.ceil(loss / 2),
 
   killed: ({ memory }, type) => {
     if (type === THROWN_THING) return;

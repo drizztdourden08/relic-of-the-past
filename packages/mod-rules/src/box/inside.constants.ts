@@ -78,6 +78,7 @@ const facts = freeze({
   spawn: (type, x, y) => { move(${MOVE.spawn}, type, x, y); },
   openDoor: (door) => { move(${MOVE.openDoor}, door); },
   enter: (room) => { move(${MOVE.enter}, numberOf(rooms, 'room', room)); },
+  isIn: (room) => { const entrance = numberOf(rooms, 'room', room); return game[0x1b] !== 0 && game[0x10e] === entrance; },
 });
 const random = () => {
   chance ^= chance << 13;

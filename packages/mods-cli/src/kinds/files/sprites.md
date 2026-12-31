@@ -1,7 +1,7 @@
 <!-- @layer packages @kind doc -->
 # Kind: sprites
 
-Other colours for one enemy. The folder `packs/sprites.rspr` becomes one pack when the mod is packed.
+Red clothes for one enemy. The folder `packs/sprites.rspr` becomes one pack when the mod is packed.
 
 ```json mod.json
 {
@@ -37,9 +37,9 @@ Other colours for one enemy. The folder `packs/sprites.rspr` becomes one pack wh
       "cells": [],
       "palettes": {
         "row5": [
-          "#2a0505", "#380707", "#450808", "#530a0a", "#610c0c",
-          "#6f0d0d", "#7d0f0f", "#8b1111", "#991212", "#a71414",
-          "#b51616", "#c21717", "#d01919", "#de1b1b", "#ec1c1c"
+          "#ffffff", "#f0c040", "#a85820", "#f0a068", "#282828",
+          "#f05050", "#a01820", "#000000", "#ffffff", "#f0c040",
+          "#a85820", "#f0a068", "#282828", "#f05050", "#a01820"
         ]
       }
     }
