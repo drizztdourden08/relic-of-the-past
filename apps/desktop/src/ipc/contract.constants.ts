@@ -34,6 +34,7 @@ const APP_CHANNELS = defineChannels({
   allowFirewall: invoke<RotpInvoke['lan:firewall:allow']>()('lan:firewall:allow'),
   takeFailedDocuments: invoke<RotpInvoke['documents:takeFailed']>()('documents:takeFailed'),
   takeOpenedMods: invoke<RotpInvoke['documents:takeOpenedMods']>()('documents:takeOpenedMods'),
+  fetchForMod: invoke<RotpInvoke['mods:fetch']>()('mods:fetch'),
   openInBxel: invoke<RotpInvoke['bxel:open']>()('bxel:open'),
   stopBxel: invoke<RotpInvoke['bxel:stop']>()('bxel:stop'),
   capturePlayView: invoke<RotpInvoke['playView:capture']>()('playView:capture'),

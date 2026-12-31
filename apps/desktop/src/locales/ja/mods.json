@@ -49,7 +49,6 @@
   "ask.from-file": "ファイルからのMODです。誰も中身を確認していません。自己責任で使ってください。",
   "ask.from-folder": "modsフォルダーにあるMODです。誰も中身を確認していません。自己責任で使ってください。",
   "touch.rules": "プレイ中にゲームを変更します",
-  "touch.rules.new": "新規: プレイ中にゲームを変更します",
   "adds.sprites": "スプライト",
   "adds.music": "音楽",
   "adds.names": "名前",
@@ -93,5 +92,10 @@
   "offer.character": "キャラクターが含まれています。グラフィックの設定で選べます。",
   "offer.take": "使う",
   "problem.too-dark": "色が暗すぎて読めません: {detail}",
-  "adds.hud-parts": "{count, plural, other {HUDの部品#個}}"
+  "adds.hud-parts": "{count, plural, other {HUDの部品#個}}",
+  "touch.net": "インターネットに接続します。接続先は{hosts, list}だけです。理由: {why}",
+  "touch.net-any": "インターネットのどこにでも接続します。知っている内容を誰にでも送れます。理由: {why}",
+  "touch.new": "新規: {what}",
+  "level.online.note": "コードは閉じた場所で動きます。ファイルとアカウントには触れません。",
+  "ask.agree": "どこにでも接続することを許可する"
 }

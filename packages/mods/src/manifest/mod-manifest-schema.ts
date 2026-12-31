@@ -2,7 +2,7 @@
 import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
 import {
-  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_HUD_FILE_RE, MOD_HUD_SPOTS, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
+  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_HOST_RE, MOD_HUD_FILE_RE, MOD_HUD_SPOTS, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
   MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VALUE_RE, MOD_VERSION_RE,
 } from './mod-manifest.constants';
 
@@ -59,6 +59,8 @@ const need = z.strictObject({ id: z.string().regex(MOD_ID_RE), version: z.string
 
 const access = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('game.rules'), hooks: z.array(z.enum(RULE_HOOKS)).min(1) }),
+  z.strictObject({ kind: z.literal('net'), hosts: z.array(z.string().regex(MOD_HOST_RE)).min(1).max(MOD_LIST_LIMITS.hosts), why: short }),
+  z.strictObject({ kind: z.literal('net.any'), why: short }),
 ]);
 
 const modManifestSchema = z.strictObject({

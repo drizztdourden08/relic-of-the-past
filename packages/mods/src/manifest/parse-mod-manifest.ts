@@ -35,10 +35,10 @@ const wrongStart = ({ adds }: ModManifest): ModProblem | null => {
 };
 
 const rulesWithoutAccess = ({ rules, access }: ModManifest): ModProblem | null =>
-  ((rules !== undefined) === (access.length > 0) ? null : { kind: 'bad-field', field: 'access', detail: 'game.rules' });
+  ((rules !== undefined) === access.some(({ kind }) => kind === 'game.rules') ? null : { kind: 'bad-field', field: 'access', detail: 'game.rules' });
 
-const codeInContent = ({ level, app, rules, adds }: ModManifest): ModProblem | null =>
-  (level === 'content' && (app !== undefined || rules !== undefined || adds.pages.length > 0 || adds.actions.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
+const codeInContent = ({ level, access, app, rules, adds }: ModManifest): ModProblem | null =>
+  (level === 'content' && (access.length > 0 || app !== undefined || rules !== undefined || adds.pages.length > 0 || adds.actions.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
 
 const problemIn = (manifest: ModManifest): ModProblem | null => repeatIn(manifest) ?? wrongStart(manifest) ?? wrongAction(manifest) ?? tooDark(manifest) ?? wrongValue(manifest) ?? codeInContent(manifest) ?? rulesWithoutAccess(manifest);
 

@@ -49,7 +49,6 @@
   "ask.from-file": "Hij komt uit een bestand. Niemand heeft hem gecontroleerd en je gebruikt hem op eigen risico.",
   "ask.from-folder": "Hij staat in de map mods. Niemand heeft hem gecontroleerd en je gebruikt hem op eigen risico.",
   "touch.rules": "Verandert je spel terwijl je speelt",
-  "touch.rules.new": "Nieuw: verandert je spel terwijl je speelt",
   "adds.sprites": "sprites",
   "adds.music": "muziek",
   "adds.names": "namen",
@@ -93,5 +92,10 @@
   "offer.character": "Hij brengt een personage mee. Je vindt het in de grafische instellingen.",
   "offer.take": "Gebruiken",
   "problem.too-dark": "Een kleur is te donker om te lezen: {detail}",
-  "adds.hud-parts": "{count, plural, one {# HUD-onderdeel} other {# HUD-onderdelen}}"
+  "adds.hud-parts": "{count, plural, one {# HUD-onderdeel} other {# HUD-onderdelen}}",
+  "touch.net": "Gaat online, alleen naar {hosts, list}. Waarom: {why}",
+  "touch.net-any": "Gaat overal online. Hij kan wat hij weet naar iedereen sturen. Waarom: {why}",
+  "touch.new": "Nieuw: {what}",
+  "level.online.note": "Zijn code draait in een gesloten ruimte: geen bestanden, geen account.",
+  "ask.agree": "Toestaan dat hij overal online gaat"
 }

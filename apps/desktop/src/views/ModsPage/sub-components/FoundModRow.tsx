@@ -11,7 +11,7 @@ const FoundModRow = (props: FoundModRowProps) => {
   const t = useT();
   const text = useText();
   const { turn, notes, buttons, removing, remove, stay } = useModRowActions(props);
-  const { name, author, version, level, description } = manifest;
+  const { name, author, version, level, description, access } = manifest;
   const parts = addsParts(manifest).map(text);
 
   return (
@@ -20,7 +20,7 @@ const FoundModRow = (props: FoundModRowProps) => {
         name={name}
         byline={t('mods:by', { author, version })}
         level={t(`mods:level.${level}`)}
-        levelNote={t(`mods:level.${level}.note`)}
+        levelNote={access.some(({ kind }) => kind !== 'game.rules') ? t('mods:level.online.note') : t(`mods:level.${level}.note`)}
         description={description}
         adds={parts.length === 0 ? null : t('mods:adds', { parts })}
         place={place === null || count < 2 ? null : t('mods:place', { place, count })}

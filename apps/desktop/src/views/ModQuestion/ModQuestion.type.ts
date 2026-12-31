@@ -19,6 +19,7 @@ interface ShownQuestion {
   level: string;
   source: string;
   facts: readonly string[];
+  risk: string | null;
   warnings: readonly string[];
   confirm: string;
 }

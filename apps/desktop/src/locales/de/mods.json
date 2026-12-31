@@ -49,7 +49,6 @@
   "ask.from-file": "Er kommt aus einer Datei. Niemand hat ihn geprüft, und du nutzt ihn auf eigene Gefahr.",
   "ask.from-folder": "Er liegt im Ordner mods. Niemand hat ihn geprüft, und du nutzt ihn auf eigene Gefahr.",
   "touch.rules": "Ändert dein Spiel, während du spielst",
-  "touch.rules.new": "Neu: ändert dein Spiel, während du spielst",
   "adds.sprites": "Sprites",
   "adds.music": "Musik",
   "adds.names": "Namen",
@@ -93,5 +92,10 @@
   "offer.character": "Er bringt eine Figur mit. Du findest sie in den Grafikeinstellungen.",
   "offer.take": "Benutzen",
   "problem.too-dark": "Eine Farbe ist zu dunkel zum Lesen: {detail}",
-  "adds.hud-parts": "{count, plural, one {# HUD-Teil} other {# HUD-Teile}}"
+  "adds.hud-parts": "{count, plural, one {# HUD-Teil} other {# HUD-Teile}}",
+  "touch.net": "Geht online, nur zu {hosts, list}. Warum: {why}",
+  "touch.net-any": "Geht überall online. Er kann alles, was er weiß, an jeden senden. Warum: {why}",
+  "touch.new": "Neu: {what}",
+  "level.online.note": "Sein Code läuft in einem geschlossenen Bereich: keine Dateien, kein Konto.",
+  "ask.agree": "Erlauben, dass er überall online geht"
 }

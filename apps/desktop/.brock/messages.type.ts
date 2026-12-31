@@ -7478,6 +7478,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:adds': { parts: readonly string[] };
     'mods:adds.settings': { count: number };
     'mods:adds.pages': { count: number };
+    'mods:adds.actions': { count: number };
     'mods:on': Record<never, never>;
     'mods:off.vanilla-safe': Record<never, never>;
     'mods:off.race': Record<never, never>;
@@ -7512,7 +7513,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:ask.from-file': Record<never, never>;
     'mods:ask.from-folder': Record<never, never>;
     'mods:touch.rules': Record<never, never>;
-    'mods:touch.rules.new': Record<never, never>;
     'mods:adds.sprites': Record<never, never>;
     'mods:adds.music': Record<never, never>;
     'mods:adds.names': Record<never, never>;
@@ -7546,6 +7546,22 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:problem.bad-content': { detail: string | number };
     'mods:touch.sprite-packs': Record<never, never>;
     'mods:show-sprites': Record<never, never>;
+    'mods:adds.hud': Record<never, never>;
+    'mods:adds.language': Record<never, never>;
+    'mods:adds.character': Record<never, never>;
+    'mods:adds.colours': Record<never, never>;
+    'mods:clash.colours': { count: number };
+    'mods:offer.hud': Record<never, never>;
+    'mods:offer.language': Record<never, never>;
+    'mods:offer.character': Record<never, never>;
+    'mods:offer.take': Record<never, never>;
+    'mods:problem.too-dark': { detail: string | number };
+    'mods:adds.hud-parts': { count: number };
+    'mods:touch.net': { hosts: readonly string[]; why: string | number };
+    'mods:touch.net-any': { why: string | number };
+    'mods:touch.new': { what: string | number };
+    'mods:level.online.note': Record<never, never>;
+    'mods:ask.agree': Record<never, never>;
     'msu-studio:studio.title': Record<never, never>;
     'msu-studio:studio.details.title': Record<never, never>;
     'msu-studio:studio.tabs.music': Record<never, never>;

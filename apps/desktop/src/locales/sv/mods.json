@@ -49,7 +49,6 @@
   "ask.from-file": "Den kommer från en fil. Ingen har granskat den, och du använder den på egen risk.",
   "ask.from-folder": "Den ligger i mappen mods. Ingen har granskat den, och du använder den på egen risk.",
   "touch.rules": "Ändrar ditt spel medan du spelar",
-  "touch.rules.new": "Nytt: ändrar ditt spel medan du spelar",
   "adds.sprites": "sprites",
   "adds.music": "musik",
   "adds.names": "namn",
@@ -93,5 +92,10 @@
   "offer.character": "Den har med en figur. Du hittar den i grafikinställningarna.",
   "offer.take": "Använd",
   "problem.too-dark": "En färg är för mörk för att läsa: {detail}",
-  "adds.hud-parts": "{count, plural, one {# HUD-del} other {# HUD-delar}}"
+  "adds.hud-parts": "{count, plural, one {# HUD-del} other {# HUD-delar}}",
+  "touch.net": "Går online, bara till {hosts, list}. Varför: {why}",
+  "touch.net-any": "Går online var som helst. Den kan skicka det den vet till vem som helst. Varför: {why}",
+  "touch.new": "Nytt: {what}",
+  "level.online.note": "Dess kod körs i en stängd miljö: inga filer, inget konto.",
+  "ask.agree": "Tillåt att den går online var som helst"
 }

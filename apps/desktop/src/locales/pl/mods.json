@@ -49,7 +49,6 @@
   "ask.from-file": "Pochodzi z pliku. Nikt go nie sprawdził, używasz go na własne ryzyko.",
   "ask.from-folder": "Leży w folderze mods. Nikt go nie sprawdził, używasz go na własne ryzyko.",
   "touch.rules": "Zmienia grę podczas grania",
-  "touch.rules.new": "Nowość: zmienia grę podczas grania",
   "adds.sprites": "sprite'y",
   "adds.music": "muzykę",
   "adds.names": "nazwy",
@@ -93,5 +92,10 @@
   "offer.character": "Zawiera postać. Znajdziesz ją w ustawieniach grafiki.",
   "offer.take": "Użyj",
   "problem.too-dark": "Kolor jest zbyt ciemny, aby go czytać: {detail}",
-  "adds.hud-parts": "{count, plural, one {# element HUD} few {# elementy HUD} many {# elementów HUD} other {# elementu HUD}}"
+  "adds.hud-parts": "{count, plural, one {# element HUD} few {# elementy HUD} many {# elementów HUD} other {# elementu HUD}}",
+  "touch.net": "Łączy się z internetem, tylko z: {hosts, list}. Dlaczego: {why}",
+  "touch.net-any": "Łączy się z dowolnym miejscem w internecie. Może wysłać to, co wie, komukolwiek. Dlaczego: {why}",
+  "touch.new": "Nowość: {what}",
+  "level.online.note": "Jego kod działa w zamkniętym miejscu: bez plików, bez konta.",
+  "ask.agree": "Pozwól łączyć się z dowolnym miejscem"
 }

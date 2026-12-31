@@ -19,3 +19,4 @@ export type {
 export type { InputScriptFile, TestArgs } from './test-args.type';
 export type { EventLogEntry } from './event-log-entry.type';
 export type { PlayViewRequest, PlayViewShot } from './play-view-contract.type';
+export type { ModFetched, ModRequest, ModResponse } from './mods-contract.type';

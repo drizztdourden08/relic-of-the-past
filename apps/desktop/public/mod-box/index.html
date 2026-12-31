@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d8usXfyFbLU225bGeD9Gts/GUQxzk8wRbs96MqOSnmw=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y4lm4+a22Q4HqFd0A8rwHLC7OXSzs+3g+E7QcjjiJ50=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
 <style>
 html { color-scheme: dark; accent-color: var(--c-primary); }
 html, body { height: 100%; }
@@ -54,6 +54,11 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
         store: { get: (key) => ask('store.get', key), set: (key, value) => ask('store.set', key, value) },
         pages: { send: (page, value) => ask('pages.send', page, value), on: (page, run) => listen('page', page, run), open: (page) => ask('pages.open', page) },
         rules: { on: (name, run) => listen('rules', name, run) },
+        net: { fetch: async (address, options) => {
+          const { body, ...answer } = await ask('net.fetch', address, options);
+          const text = () => new TextDecoder().decode(body);
+          return { ...answer, ok: answer.status >= 200 && answer.status < 300, bytes: body, text, json: () => JSON.parse(text()) };
+        } },
         hud: { set: (name, value) => ask('hud.set', name, value) },
         actions: { on: (id, run) => listen('action', id, run) },
         notify: (text) => ask('notify', text),

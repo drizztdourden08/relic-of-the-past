@@ -49,7 +49,6 @@
   "ask.from-file": "It comes from a file. Nobody has checked it, and you use it at your own risk.",
   "ask.from-folder": "It lies in the mods folder. Nobody has checked it, and you use it at your own risk.",
   "touch.rules": "Changes your game while you play",
-  "touch.rules.new": "New: changes your game while you play",
   "adds.sprites": "sprites",
   "adds.music": "music",
   "adds.names": "names",
@@ -93,5 +92,10 @@
   "offer.character": "It brings a character. You find it in the graphics settings.",
   "offer.take": "Use it",
   "problem.too-dark": "A colour is too dark to read on: {detail}",
-  "adds.hud-parts": "{count, plural, one {# piece of the HUD} other {# pieces of the HUD}}"
+  "adds.hud-parts": "{count, plural, one {# piece of the HUD} other {# pieces of the HUD}}",
+  "touch.net": "Goes online, only to {hosts, list}. Why: {why}",
+  "touch.net-any": "Goes online anywhere. It can send what it knows to anybody. Why: {why}",
+  "touch.new": "New: {what}",
+  "level.online.note": "Its code runs in a closed box: no files, no account.",
+  "ask.agree": "Allow it to go online anywhere"
 }

@@ -5,6 +5,7 @@ import { log } from '@app/log-bus';
 import { useModsStore } from '@app/stores/mods-store';
 import { LOG_MAX, NOTICE_EVERY_MS, NOTICE_MAX, STORE_MAX_BYTES } from './answer-app.constants';
 import type { Method } from './answer-app.type';
+import { fetchFromApp } from './fetch-from-app';
 import { modPageId } from './mod-page-id';
 import { openModPage } from './open-mod-page';
 import { runningMods } from './running-mods';
@@ -47,6 +48,7 @@ const answerApp = (mod: FoundMod): ((method: string, args: readonly unknown[]) =
     ['pages.send', (pageId, value) => send(nameIn(pageId), value)],
     ['pages.open', (pageId) => openModPage(mod, nameIn(pageId))],
     ['hud.set', (name, value) => setHudValue(mod, nameIn(name), value)],
+    ['net.fetch', (address, options) => fetchFromApp(id, address, options)],
     ['notify', (text) => notify(String(text))],
     ['log', (text) => log.app(`[${id}] ${String(text).slice(0, LOG_MAX)}`)],
   ]);

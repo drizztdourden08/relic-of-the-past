@@ -49,7 +49,6 @@
   "ask.from-file": "Ele vem de um arquivo. Ninguém o verificou, e você o usa por sua conta e risco.",
   "ask.from-folder": "Ele está na pasta mods. Ninguém o verificou, e você o usa por sua conta e risco.",
   "touch.rules": "Muda o seu jogo enquanto você joga",
-  "touch.rules.new": "Novo: muda o seu jogo enquanto você joga",
   "adds.sprites": "sprites",
   "adds.music": "música",
   "adds.names": "nomes",
@@ -93,5 +92,10 @@
   "offer.character": "Ele traz um personagem. Você o encontra nas configurações gráficas.",
   "offer.take": "Usar",
   "problem.too-dark": "Uma cor é escura demais para ler: {detail}",
-  "adds.hud-parts": "{count, plural, one {# parte do HUD} other {# partes do HUD}}"
+  "adds.hud-parts": "{count, plural, one {# parte do HUD} other {# partes do HUD}}",
+  "touch.net": "Fica online, só com {hosts, list}. Por quê: {why}",
+  "touch.net-any": "Fica online em qualquer lugar. Ele pode enviar o que sabe a qualquer pessoa. Por quê: {why}",
+  "touch.new": "Novo: {what}",
+  "level.online.note": "O código dele roda em um espaço fechado: sem arquivos, sem conta.",
+  "ask.agree": "Permitir que ele fique online em qualquer lugar"
 }
