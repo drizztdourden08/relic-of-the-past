@@ -4,6 +4,7 @@
 #define FLUID_STATE_H
 
 #include "fluid_world.h"
+#include "smoke.h"
 
 enum { kFluid_AreaPixels = 512, kFluid_WorldPixels = 4096, kFluid_FeetX = 8, kFluid_FeetY = 16, kFluid_Sprites = 16,
        kFluid_OutdoorBlocks = 0x1000, kFluid_RoomPlace = 0x1000 };
@@ -51,16 +52,34 @@ typedef struct {
   FluidLeftSprite sprites[kFluid_Sprites];
   uint8 was_there[0x200];
   uint16 cut_pos[128], cut_word[128];
+  int drop_count;
+  uint16 drop_x[kFluid_Sprites], drop_y[kFluid_Sprites];  // what lay on the ground for a while only
 } FluidLeftPlace;
 
 void Fluid_NoteLeaving(uint16 place);
 FluidLeftPlace *Fluid_LeftPlace(uint16 place);
 void Fluid_HomeOf(uint16 block, int *x, int *y);
 bool Fluid_WalkHome(const FluidLeftSprite *s, int frames, int *x, int *y);  // true once it is home
+bool Fluid_IsPassingDrop(int k);  // something to pick up that does not lie there for good
 
 // fluid_return.c
 void Fluid_NoteArrival(uint16 place);
 void Fluid_ReturnFrame(void);
+bool Fluid_IsAway(int k);  // not back yet: for the player it is not in the place
+
+// fluid_regrow.c
+void Fluid_CutAgain(const FluidLeftPlace *p);
+bool Fluid_RegrowFrame(const FluidLeftPlace *p, uint32 back_at);
+
+// fluid_body.c
+typedef struct {
+  uint16 x, y;  // the middle of the feet
+  uint8 width, height;
+} FluidBody;
+
+FluidBody Fluid_UsualBody(int x, int y);           // for a sprite at |x|, |y| that has not drawn yet
+FluidBody Fluid_DrawnBody(int k, bool hide);       // right after sprite |k| has drawn; |hide| takes the drawing back
+int Fluid_Puff(int kind, int floor, const FluidBody *body);
 
 // fluid_cover.c
 void Fluid_CoverStart(int x, int y, int frames);  // the new place opens around this point of the world

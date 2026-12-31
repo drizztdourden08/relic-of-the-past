@@ -10,7 +10,8 @@
 #include "../dev_teleport.h"
 #include "fluid_state.h"
 
-enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2 };
+enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2,
+       kLastBlinks = 0x27 };
 
 static int s_sleep, s_walked;
 
@@ -67,6 +68,9 @@ bool GameHook_FluidSleeps(void) {
 static void FallAsleep(int kind) {
   s_sleep = kind;
   s_walked = 0;
+  // In the original a drop is gone with the change. Here it blinks out as one does whose time is over.
+  for (int k = 0; k < kFluid_Sprites; k++)
+    if (Fluid_IsPassingDrop(k)) sprite_stunned[k] = (uint8)FluidMin(sprite_stunned[k], kLastBlinks);
   main_module_index = player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
   submodule_index = subsubmodule_index = 0;
   follower_indicator = 0;
@@ -107,6 +111,7 @@ int WasmFluidSleepFrame(int x, int y, int frames, uint8 *pixels, int pitch, int 
   if (s_sleep == kSleep_No) return 0;
   Fluid_ViewSet(x, y);
   s_walked += frames;
+  Smoke_Tick(frames);
   if (frames) ZeldaRunFrame(0);
   if (pixels != NULL) ZeldaDrawPpuFrame(pixels, (size_t)pitch, (uint32)flags);
   return 1;

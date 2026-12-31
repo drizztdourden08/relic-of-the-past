@@ -6,7 +6,7 @@
 #include "src/sprite.h"
 #include "fluid_state.h"
 
-enum { kMostPlaces = 8, kStateAlive = 9, kFramesPerPixel = 1 };
+enum { kMostPlaces = 8, kStateAlive = 9, kFramesPerPixel = 1, kFirstDrop = 0xd8, kLastDrop = 0xe6 };
 
 static FluidLeftPlace s_places[kMostPlaces];
 
@@ -44,10 +44,15 @@ bool Fluid_WalkHome(const FluidLeftSprite *s, int frames, int *x, int *y) {
   return *x == home_x && *y == home_y;
 }
 
+bool Fluid_IsPassingDrop(int k) {
+  return sprite_state[k] == kStateAlive && sprite_type[k] >= kFirstDrop && sprite_type[k] <= kLastDrop && sprite_stunned[k] != 0;
+}
+
 static void NoteSprites(FluidLeftPlace *p) {
-  p->count = 0;
+  p->count = p->drop_count = 0;
   for (int k = 0; k < kFluid_Sprites; k++) {
-    if (sprite_state[k] < kStateAlive || sprite_N_word[k] >= kFluid_OutdoorBlocks) continue;
+    if (Fluid_IsPassingDrop(k)) p->drop_x[p->drop_count] = Sprite_GetX(k), p->drop_y[p->drop_count++] = Sprite_GetY(k);
+    if (sprite_state[k] < kStateAlive || sprite_N_word[k] >= kFluid_OutdoorBlocks || Fluid_IsAway(k)) continue;
     p->sprites[p->count++] = (FluidLeftSprite){ .block = sprite_N_word[k], .x = Sprite_GetX(k), .y = Sprite_GetY(k), .type = sprite_type[k] };
   }
   memcpy(p->was_there, overworld_sprite_was_loaded, sizeof(p->was_there));

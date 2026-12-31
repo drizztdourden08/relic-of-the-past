@@ -103,8 +103,8 @@ bool GameHook_FluidBorder(void) {
   }
   int next = Fluid_AreaAt((int16)(link_x_coord + kFluid_FeetX), (int16)(link_y_coord + kFluid_FeetY));
   if (next >= 0 && Fluid_BorderIsOpen(Fluid_AreaNow(), next)) {
-    AskHostToKeepPlace(overworld_screen_index);
     Fluid_NoteLeaving(overworld_screen_index);
+    AskHostToKeepPlace(overworld_screen_index);
     KeepPose();
     s_crossing = true;
   }
@@ -137,12 +137,14 @@ static void RunHiddenChange(void) {
 static void RunHiddenDoor(void) {
   int x = 0, y = 0;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
+  if (!player_is_indoors) Fluid_NoteLeaving(overworld_screen_index);
   AskHostToKeepPlace(Fluid_PlaceNow());
   s_hidden = true;
   bool through = Fluid_RunDoor(&x, &y);
   s_hidden = false;
   Fluid_SoundAfterChange();
   if (!through) return;
+  Fluid_NoteArrival(Fluid_PlaceNow());
   Fluid_ViewMove(x, y);
   TellHostOfArrival(x, y);
 }
@@ -174,6 +176,7 @@ void GameHook_FluidAfterFrame(void) {
   TakeSwitches();
   if (!s_parts) return;
   s_shown_frames++;
+  Smoke_Tick(1);
   Fluid_NoteRoomView();
   // A blow holds the player in his area: the game's own test then sends him back a step and changes nothing.
   if (submodule_index == 0) s_crossing = false;
