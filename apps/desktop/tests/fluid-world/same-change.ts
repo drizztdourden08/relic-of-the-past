@@ -1,6 +1,4 @@
 /* @layer test @kind helper */
-// Trial for plans/fluid-world.html: the game's own walk over an area border beside the fluid one, from the same
-// moment, compared byte by byte. A throwaway test calls it with the path of a built core.
 import { SNES_BUTTON_BITS } from '@rotp/game-data';
 import { AREA, inPlay, lateCore, memoryOf, standAt } from './trial-core';
 import type { Core } from '../story-events/core-harness/core';
@@ -14,7 +12,6 @@ const LONGEST = 400;
 
 type Border = { name: string; from: Spot; button: 'Right' | 'Left' | 'Down'; axis: number; past: number };
 
-// `past` is the world position just beyond the border, where the fluid crossing is decided.
 const BORDERS: readonly Border[] = [
   { name: '2c to 2d', from: { area: 0x2c, x: 482, y: 384 }, button: 'Right', axis: PLAYER_X, past: 2559 },
   { name: '2d to 2c', from: { area: 0x2d, x: 10, y: 384 }, button: 'Left', axis: PLAYER_X, past: 2545 },
@@ -44,7 +41,7 @@ const compare = (original: Core, fluid: Core, { name, from, button, axis, past }
   for (let i = 1; i < walked; i += 1) fluid.call('WasmFluidFrame', mask);
   fluid.set16(axis, past);
   fluid.call('WasmFluidFrame', mask);
-  const hidden = fluid.call('WasmFluidCross');
+  const hidden = fluid.call('WasmFluidHiddenFrames');
 
   const before = memoryOf(original);
   const after = memoryOf(fluid);

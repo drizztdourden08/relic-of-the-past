@@ -6571,6 +6571,7 @@ void LoadOWMusicIfNeeded() {  // 82854c
 }
 
 void Module07_Dungeon() {  // 8287a2
+  if (GameHook_FluidSleeps() || GameHook_FluidWalksIn()) return;
   Dungeon_HandleLayerEffect();
   kDungeonSubmodules[submodule_index]();
 

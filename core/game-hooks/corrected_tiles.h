@@ -14,10 +14,12 @@ struct Ppu;
 
 enum {
   kCorrected_Rows = 46,
+  // The rows of the table, then the tiles laid together for the border of the area (seam_pieces.h).
+  kCorrected_AllRows = kCorrected_Rows + 96,
   kCorrected_Side = 8,
   kCorrected_Pixels = kCorrected_Side * kCorrected_Side,
   kCorrected_TileWords = 16,
-  kCorrected_MaxPlaces = 512,
+  kCorrected_MaxPlaces = 1600,
   // Set on a composed pixel that belongs to the ground behind the object, beside its color number.
   kCorrected_Behind = 0x80,
 };
@@ -35,6 +37,8 @@ int CorrectedTiles_Find(uint16 word, const TilesAround *around);
 // The word that names the object: its palette row, its priority and, for a whole tile, its number.
 uint16 CorrectedTiles_Word(int row);
 bool CorrectedTiles_IsWhole(int row);
+// The color number of one pixel of a word, as the tile stands in the picture.
+uint8 CorrectedTiles_Pixel(const uint16 *pictures, uint16 word, int x, int y);
 // Whether some row is laid together from the ground tile |number|.
 bool CorrectedTiles_IsSource(int number);
 // The color numbers 0 to 15 of a row, as the tile stands in the picture, from the ground's tile pictures.
@@ -45,11 +49,12 @@ void CorrectedTiles_Compose(int row, const uint16 *pictures, uint8 *out);
 typedef struct CorrectedArea {
   int32 record[4];
   uint16 places[kCorrected_MaxPlaces * 2];
-  uint8 drawn[kCorrected_Rows * kCorrected_Pixels], bare[kCorrected_Rows * kCorrected_Pixels];
+  uint8 drawn[kCorrected_AllRows * kCorrected_Pixels], bare[kCorrected_AllRows * kCorrected_Pixels];
 } CorrectedArea;
 
-// |bare| are the same pictures without painted shadows, or NULL. The address of the record, 0 with the option off.
-int CorrectedArea_Read(CorrectedArea *area, const uint16 *tiles, const uint16 *pictures, const uint16 *bare);
+// |bare| are the same pictures without painted shadows, or NULL. The address of the record, 0 with nothing to correct.
+// |tiles| gets the finished words of the area's border.
+int CorrectedArea_Read(CorrectedArea *area, uint16 *tiles, const uint16 *pictures, const uint16 *bare);
 
 // Around the lines of a frame, inside the light's own pair, whose tile memory without painted shade they read.
 void GameHook_CorrectedTilesBegin(struct Ppu *ppu);

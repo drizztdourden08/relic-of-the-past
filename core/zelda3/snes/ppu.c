@@ -9,7 +9,10 @@
 #include "src/types.h"
 #include "cut_content.h"
 #include "light_scene.h"
+#include "fluid/fluid_world.h"
 #include "other_players.h"
+#include "seam_colors.h"
+#include "seam_mist.h"
 
 // A plain inline leaves the compiler free to keep one copy; these exist once per constant they are called with.
 #define ALWAYSINLINE inline __attribute__((always_inline))
@@ -240,6 +243,7 @@ void ppu_runLine(Ppu *ppu, int line) {
     // evaluate sprites
     ClearBackdrop(&ppu->objBuffer);
     GameHook_LightSceneSprites();
+    GameHook_FluidCoverSprites();
     ppu->lineHasSprites = !ppu->forcedBlank && ppu_evaluateSprites(ppu, sl - 1);
 
     // Outside the visible band (top OR bottom extra beyond the loaded content) → black bar row.
@@ -408,7 +412,7 @@ static void PpuDrawBackground_4bpp(Ppu *ppu, uint y, bool sub, uint layer, PpuZb
   // desyncs them ("rolling tiles"). Applied BEFORE the tilemap address so it also drives the stock 2-screen
   // fetch, which keeps the non-scrolling axis locked during scroll transitions (useWorld is off then). 0 =
   // no lock. Only BG2 (the overworld layer) is shifted; BG1 and the BG3 HUD (2bpp) are never touched.
-  if (layer == 1) y -= ppu->cameraLockShiftY;
+  if (layer == 1 || (layer == 0 && ppu->shiftsUpperLayer)) y -= ppu->cameraLockShiftY;
   int sc_offs = bglayer->tilemapAdr + (((y >> 3) & 0x1f) << 5);
   if ((y & 0x100) && bglayer->tilemapHigher)
     sc_offs += bglayer->tilemapWider ? 0x800 : 0x400;
@@ -431,7 +435,7 @@ static void PpuDrawBackground_4bpp(Ppu *ppu, uint y, bool sub, uint layer, PpuZb
     if (win.bits & (1 << windex))
       continue;  // layer is disabled for this window part
     uint x = win.edges[windex] + bglayer->hScroll;
-    if (layer == 1) x -= ppu->cameraLockShiftX;  // camera lock (BG2 only): shift sample coord — world + stock paths
+    if (layer == 1 || (layer == 0 && ppu->shiftsUpperLayer)) x -= ppu->cameraLockShiftX;  // camera lock (BG2 only): shift sample coord — world + stock paths
     int edgeCol = (win.edges[windex] - (int)(x & 7)) >> 3;  // screen tile column, stepped with the fetch below
     uint w = win.edges[windex + 1] - win.edges[windex];
     PpuZbufType *dstz = ppu->bgBuffers[sub].data + win.edges[windex] + kPpuExtraLeftRight;
@@ -656,7 +660,7 @@ static void PpuDrawBackground_4bpp_mosaic(Ppu *ppu, uint y, bool sub, uint layer
   // sprites, which stayed on the locked coordinates.
   const int edgeLine = MOSAIC_START(ppu, y);  // the screen row this block of lines starts on
   y = edgeLine + bglayer->vScroll;
-  if (layer == 1) y -= ppu->cameraLockShiftY;
+  if (layer == 1 || (layer == 0 && ppu->shiftsUpperLayer)) y -= ppu->cameraLockShiftY;
   // Fixed picture: the block that fills the space around it, and the screen row this line's tiles start on.
   const uint16 *edge = PpuEdgeTilesFor(ppu, layer);
   const int edgeRow = (edgeLine - (int)(y & 7)) >> 3;
@@ -680,7 +684,7 @@ static void PpuDrawBackground_4bpp_mosaic(Ppu *ppu, uint y, bool sub, uint layer
     PpuZbufType *dstz = ppu->bgBuffers[sub].data + sx + kPpuExtraLeftRight;
     PpuZbufType *dstz_end = ppu->bgBuffers[sub].data + win.edges[windex + 1] + kPpuExtraLeftRight;
     uint x = sx + bglayer->hScroll;
-    if (layer == 1) x -= ppu->cameraLockShiftX;
+    if (layer == 1 || (layer == 0 && ppu->shiftsUpperLayer)) x -= ppu->cameraLockShiftX;
     int edgeCol = (sx - (int)(x & 7)) >> 3;  // screen tile column, stepped with the fetch below
     const uint16 *tp, *tp_last, *tp_next;
     if (useWorld) {
@@ -1201,6 +1205,14 @@ static ALWAYSINLINE uint32 PpuLineColor(const Ppu *ppu, int sub, uint32 i, const
   return ppu->cgram[ZbufToCgram(z)];
 }
 
+// The host's picture under this row (core/game-hooks/fluid/fluid_under.c), indexed like the line buffers, or NULL.
+static FORCEINLINE const uint32 *PpuUnderRow(const Ppu *ppu, uint y) {
+  int row = (int)y - 1 + ppu->extraTopBottom;
+  if (ppu->underPixels == NULL || row < 0 || row >= ppu->underHeight)
+    return NULL;
+  return ppu->underPixels + (size_t)row * ppu->underWidth + ppu->extraLeftRight - kPpuExtraLeftRight;
+}
+
 static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool others) {
   if (ppu->forcedBlank) {
     uint8 *dst = &ppu->renderBuffer[(y - 1 + (int)ppu->extraTopBottom) * ppu->renderPitch];
@@ -1219,6 +1231,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
+  GameHook_SeamMistLine(ppu, y);
   uint8 *plain = GameHook_LightScenePlainRow(ppu, y);
   if (plain != NULL) {
     for (uint32 i = kPpuExtraLeftRight - ppu->extraLeftRight, end = i + 256 + ppu->extraLeftRight * 2; i < end; i++, plain += 4) {
@@ -1227,6 +1240,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
       plain[1] = ppu->brightnessMult[(color >> 5) & 0x1f];
       plain[2] = ppu->brightnessMult[(color >> 10) & 0x1f];
     }
+    GameHook_SeamColorLine(ppu, y, GameHook_LightScenePlainRow(ppu, y), 0);
   }
 
   // Layer probe: for one chosen physical row, record the priority byte that painted each column. A pixel in
@@ -1266,6 +1280,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   dst += (ppu->extraLeftRight - ppu->extraLeftCur);
 
+  const uint32 *under = PpuUnderRow(ppu, y);
   uint32 windex = 0;
   do {
     uint32 left = cwin.edges[windex] + kPpuExtraLeftRight, right = cwin.edges[windex + 1] + kPpuExtraLeftRight;
@@ -1281,7 +1296,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
           uint8 layer = ZBUF_LAYER(ppu->bgBuffers[0].data[i]);
           uint8 cidx = ppu->bgBuffers[0].data[i] & 0xff;
           if (layer == 5 && cidx != 0) {  // the gap sentinel: a no-data gap, or a room's fill past its walls
-            dst[0] = 0;
+            dst[0] = under ? under[i] : 0;
           } else {
             uint32 color = PpuLineColor(ppu, 0, i, others);
             dst[0] = ppu->brightnessMult[color & clip_color_mask] << 16 |
@@ -1307,7 +1322,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
         uint8 main_layer = ZBUF_LAYER(ppu->bgBuffers[0].data[i]);
         uint8 cidx2 = ppu->bgBuffers[0].data[i] & 0xff;
         if ((ppu->renderFlags & kPpuRenderFlags_BlackBackdrop) && main_layer == 5 && cidx2 != 0) {  // the gap sentinel
-          dst[0] = 0;
+          dst[0] = under ? under[i] : 0;
         } else {
           uint32 color = PpuLineColor(ppu, 0, i, others), color2;
           uint32 r = color & clip_color_mask;
@@ -1346,6 +1361,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
   if (ppu->extraLeftRight - ppu->extraRightCur != 0)
     memset(dst_org + (256 + ppu->extraLeftRight * 2 - (ppu->extraLeftRight - ppu->extraRightCur)), 0,
         sizeof(uint32) * (ppu->extraLeftRight - ppu->extraRightCur));
+  GameHook_SeamColorLine(ppu, y, (uint8 *)dst_org, 2);
 }
 
 static NOINLINE void PpuDrawWholeLineOthers(Ppu *ppu, uint y) {
@@ -1357,6 +1373,7 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
     PpuDrawWholeLineOthers(ppu, y);
   else
     PpuDrawWholeLineWith(ppu, y, false);
+  GameHook_FluidCoverLine((uint32 *)&ppu->renderBuffer[(y - 1 + (int)ppu->extraTopBottom) * ppu->renderPitch], ppu->bgBuffers[0].data, (int)y - 1 + ppu->extraTopBottom);
 }
 
 static void ppu_handlePixel(Ppu* ppu, int x, int y) {
@@ -1685,7 +1702,7 @@ static ALWAYSINLINE bool ppu_evaluateSpritesWith(Ppu* ppu, int line, const bool 
   int spritesLeft = 32 + 1, tilesLeft = 34 + 1;
   uint8 spriteSizes[2] = { kSpriteSizes[ppu->objSize][0], kSpriteSizes[ppu->objSize][1] };
   int extra_left_right = ppu->extraLeftRight;
-  bool tall_view = ppu->extraTopBottom != 0;
+  bool tall_view = ppu->extraTopBottom != 0 || ppu->farView;
   if (ppu->renderFlags & kPpuRenderFlags_NoSpriteLimits)
     spritesLeft = tilesLeft = 1024;
   int tilesLeftOrg = tilesLeft;
@@ -1732,7 +1749,7 @@ next_span:
     }
     // in y-range, get the x location, using the high bit as well
     int x = (ppu->oam[index] & 0xff) + (highOam & 1) * 256;   // stock 9-bit screen X (0..511)
-    if (extra_left_right != 0) {
+    if (extra_left_right != 0 || ppu->farView) {
       // Wide view: place at the TRUE X. oamHighX carries the signed bits above the 9th, so a sprite sits
       // anywhere across a >512px view with no ±512 fold (the fold would otherwise draw a 512px-away ghost).
       x += (int)(int8_t)ppu->oamHighX[index >> 1] * 512;

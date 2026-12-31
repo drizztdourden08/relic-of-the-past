@@ -34,6 +34,8 @@ void LightEntries_Free(void) {
   s_size = 0;
 }
 
+uint8 *LightEntries_Data(void) { return s_entries; }
+
 static bool Fit(int size) {
   if (s_entries != NULL && s_size == size) return true;
   LightEntries_Free();

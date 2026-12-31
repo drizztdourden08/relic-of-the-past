@@ -1,0 +1,121 @@
+/* @layer core-game-hooks @kind native */
+// The view that follows the player over the borders. The game's own camera stays inside its area, because the
+// enemies wake by it. The picture is drawn from another corner: the rest position the game gives the player in
+// the open, without the stop at the area's edge. It stops where the next area does not fit the picture and at
+// the end of the world.
+#include "../game_hooks_internal.h"
+#include "fluid_state.h"
+
+enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
+       kGlidePixels = 5, kBaseWidth = 256, kBaseHeight = 224, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
+       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024 };
+
+static int s_x, s_y, s_closed_count;
+static bool s_known;
+static uint16 s_closed[kMostClosed];
+
+static uint16 PairOf(int a, int b, bool dark) {
+  a &= 0x3f, b &= 0x3f;
+  return (uint16)((a < b ? a << 8 | b : b << 8 | a) | (dark ? kDarkPair : 0));
+}
+
+bool Fluid_BorderIsOpen(int from, int to) {
+  uint16 pair = PairOf(from, to, savegame_is_darkworld != 0);
+  for (int i = 0; i < s_closed_count; i++)
+    if (s_closed[i] == pair) return false;
+  return true;
+}
+
+// Names one border over which nothing is shown. A first area below 0 forgets all of them.
+EMSCRIPTEN_KEEPALIVE
+void WasmFluidCloseBorder(int from, int to, int dark) {
+  if (from < 0) s_closed_count = 0;
+  else if (s_closed_count < kMostClosed) s_closed[s_closed_count++] = PairOf(from, to, dark != 0);
+}
+
+static bool ClosedAt(int x, int y) {
+  int head = Fluid_AreaAt(x, y), own = Fluid_AreaNow();
+  return head < 0 || (head != own && !Fluid_BorderIsOpen(own, head));
+}
+
+static bool EdgeClosed(int x0, int y0, int x1, int y1) {
+  for (int i = 0; i <= kEdgePoints; i++)
+    if (ClosedAt(x0 + (x1 - x0) * i / kEdgePoints, y0 + (y1 - y0) * i / kEdgePoints)) return true;
+  return false;
+}
+
+static void KeepInOpenLand(int *x, int *y) {
+  FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
+  int wide = g_zenv.ppu->extraLeftRight, tall = g_zenv.ppu->extraTopBottom;
+  int left = clampi(*x, a.x, a.x + a.w - 1), right = clampi(*x + kBaseWidth, a.x, a.x + a.w - 1);
+  int top = clampi(*y, a.y, a.y + a.h - 1), bottom = clampi(*y + kBaseHeight, a.y, a.y + a.h - 1);
+  if (*x - wide < a.x && EdgeClosed(a.x - 1, top, a.x - 1, bottom)) *x = a.x + wide;
+  else if (*x + kBaseWidth + wide > a.x + a.w && EdgeClosed(a.x + a.w, top, a.x + a.w, bottom)) *x = a.x + a.w - kBaseWidth - wide;
+  if (*y - tall < a.y && EdgeClosed(left, a.y - 1, right, a.y - 1)) *y = a.y + tall;
+  else if (*y + kBaseHeight + tall > a.y + a.h && EdgeClosed(left, a.y + a.h, right, a.y + a.h)) *y = a.y + a.h - kBaseHeight - tall;
+}
+
+static int Follow(int at, int feet, int low, int high) {
+  return feet - at < low ? feet - low : feet - at > high ? feet - high : at;
+}
+
+void Fluid_ViewSet(int x, int y) { s_x = x, s_y = y, s_known = true; }
+
+void Fluid_ViewPlace(int *x, int *y) { *x = s_x, *y = s_y; }
+
+bool Fluid_ViewIsKnown(void) { return s_known; }
+
+void Fluid_ViewMove(int x, int y) {
+  if (!s_known) return;
+  Fluid_ViewSet(s_x + x, s_y + y);
+}
+
+// The parts that ever draw a place from another corner than the game's camera.
+bool Fluid_MovesView(void) { return Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
+
+static void FollowOverLand(void) {
+  if (!s_known) s_x = BG2HOFS_copy2, s_y = BG2VOFS_copy2;
+  int x = Follow(s_x, link_x_coord + kFeetX, kRestLeft, kRestRight);
+  int y = Follow(s_y, link_y_coord + kFeetY, kRestTop, kRestBottom);
+  KeepInOpenLand(&x, &y);
+  if (!s_known || abs(x - s_x) > kSnapPixels || abs(y - s_y) > kSnapPixels) Fluid_ViewSet(x, y);
+  else Fluid_ViewSet(clampi(x, s_x - kGlidePixels, s_x + kGlidePixels), clampi(y, s_y - kGlidePixels, s_y + kGlidePixels));
+}
+
+static int Settle(int at, int goal) {
+  int way = goal - at, step = FluidMax(1, abs(way) / kSettleShare);
+  return clampi(goal, at - step, at + step);
+}
+
+// After a change of place the view comes to rest where the game's camera stands, and is the game's own again.
+static void SettleOnCamera(void) {
+  if (!s_known || Fluid_IsWalkingIn()) return;
+  bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD;
+  Fluid_ViewSet(Settle(s_x, BG2HOFS_copy2), Settle(s_y, BG2VOFS_copy2));
+  if (!played || hdr_dungeon_dark_with_lantern || (s_x == BG2HOFS_copy2 && s_y == BG2VOFS_copy2)) s_known = false;
+}
+
+void Fluid_ViewFollow(void) {
+  if (main_module_index == MODULE_MENU) return;
+  if (Fluid_OutdoorsInPlay()) FollowOverLand();
+  else SettleOnCamera();
+}
+
+int GameHook_FluidShiftBudget(bool vertical, int budget) {
+  if (!Fluid_MovesView()) return budget;
+  return FluidMax(budget, vertical ? kLeastBudgetY : kLeastBudgetX);
+}
+
+int GameHook_FluidMostShift(int budget) { return Fluid_MovesView() ? kMostShift : budget; }
+
+void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
+  bool land = module == MODULE_OVERWORLD && overworld_screen_index < 0x80;
+  if (!Fluid_MovesView() || !s_known || !(land || module == MODULE_DUNGEON)) return;
+  if (!land && !Fluid_LayRoom()) return;
+  g_zenv.ppu->shiftsUpperLayer = true;
+  g_zenv.ppu->cameraLockShiftX = (int)(int16)(BG2HOFS_copy2 - s_x);
+  g_zenv.ppu->cameraLockShiftY = (int)(int16)(BG2VOFS_copy2 - s_y);
+  g_zenv.ppu->renderFlags |= kPpuRenderFlags_BlackBackdrop;
+  *left = *right = g_zenv.ppu->extraLeftRight;
+  *top = *bottom = kLeastBudgetY;
+}

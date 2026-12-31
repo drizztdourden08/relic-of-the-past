@@ -1,0 +1,37 @@
+# The fluid world
+
+The game without any transition: a place that is left stays in the picture, the next one is there before Link enters it. Six parts can be switched, one bit each (`kFluid_*` in `core/game-hooks/fluid/fluid_world.h`): land, doors, rooms, stairs, bird, special places. All are off under Vanilla Safe and in a race.
+
+## The change runs between two pictures
+
+The game's own code for a change of place stays as it is. When a change begins, its frames run at once, without a picture and without the player's input (`RunHiddenChange`, `RunHiddenDoor`, `RunHiddenRoom`). Afterwards the memory is byte for byte what the original has at the end of the same change, apart from where Link stands at a border and from the list of sprites to draw. Sound orders of those frames are kept and given out afterwards, because the queue of the sound chip holds 16.
+
+## The sleeping places
+
+A second instance of the core is made from the same compiled module with empty imports (`packages/game-core/src/fluid/second-core`). The whole memory of the true core is copied into it, up to the end `WasmFluidMemoryEnd` names, and the free memory behind that takes its pictures. It has the same state, settings and seed then, and nothing it does reaches the player: its calls to the page answer 0.
+
+- A place that was left lives on in a copy. Its enemies walk home (`WasmFluidSleepHere`).
+- A neighbour that was never entered is loaded in a copy by the game's own loader (`WasmFluidSleepInArea`). Everything in it sleeps.
+- The nearest neighbours have a copy each. Those further away are pictures of a whole area, drawn once and kept (`land-pictures`). The oldest are given up above a limit, and all of them when the story or the world changes.
+
+In play one thing is made ready for each shown picture. After a load up to eight are, behind the first picture.
+
+## One picture
+
+The sleeping places are laid into a buffer of the true core (`WasmFluidUnder`), and the PPU takes a pixel from it wherever the loaded place has no ground. HUD, Link and every figure stand above it. The light's mask, colour entries and figures are merged the same way (`WasmFluidLightPlace`), so whoever reads the frame sees one place: stream page, capture, widgets.
+
+The second byte of a pixel in the light's mask names a figure by its place in the list. Figures of several pictures are numbered on (`shift-names`, `Fluid_MergeLight`).
+
+Behind a door the old place is a cover over the new one (`fluid_cover.c`). It opens around Link and sinks into black.
+
+## The view
+
+The game's camera stays clamped to the area, because enemies wake by it. The drawn view follows Link freely and is only a shift of what is drawn (`fluid_view.c`). Sprites are kept as far beside the original picture as the widest shift needs.
+
+## The rule for enemies
+
+A place starts anew when Link enters it, as in the original. What he killed or drove off returns after the 103 frames two crossings take in the original, counted from the moment he left.
+
+## Places by number
+
+An outdoor area has its own number, a room its number plus `0x1000`. `shownLands()` lists the areas in the picture, the one in play first, and `fluidParts()` the parts that are on.
