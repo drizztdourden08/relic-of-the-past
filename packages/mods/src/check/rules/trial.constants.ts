@@ -11,7 +11,7 @@ const GAME_BYTES = 0x20000;
 
 const IN_PLAY = [[0x20, 120], [0x22, 120], [0xf360, 50], [0xf362, 50], [0xf36c, 24]] as const;
 
-const IN_OWN_ROOM = [...IN_PLAY, [0x1b, 1], [0xa0, 0x28], [0xa1, 1], [0x10e, TRIAL_ENTRANCE], [0xf36d, 24]] as const;
+const IN_OWN_ROOM = [...IN_PLAY, [0x1b, 1], [0xa0, 0x29], [0xa1, 1], [0x10e, TRIAL_ENTRANCE], [0xf36d, 24]] as const;
 
 const TRIAL_PLACES: readonly (readonly (readonly [at: number, value: number])[])[] = [
   [...IN_PLAY, [0x10, 7], [0x1b, 1], [0xa0, 4], [0xf36d, 24]],

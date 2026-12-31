@@ -7524,6 +7524,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:finding.text-language': { detail: string | number };
     'mods-pack:finding.text-not-listed': { detail: string | number };
     'mods-pack:finding.line-unused': { detail: string | number };
+    'mods-pack:finding.off-floor': { detail: string | number };
     'mods-pack:music.file': { detail: string | number };
     'mods-pack:music.sound': { detail: string | number };
     'mods-pack:music.track': { detail: string | number };

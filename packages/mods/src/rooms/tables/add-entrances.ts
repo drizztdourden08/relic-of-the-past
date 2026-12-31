@@ -10,7 +10,7 @@ const addEntrances = (tables: RoomTables): void => {
   ENTRANCE_TABLES.forEach((name) => {
     const width = tables[name].length / count;
     const first = [...tables[name].slice(0, width)];
-    appendTo(tables, name, Array.from({ length: ROOM_NUMBERS.count }, () => first).flat());
+    appendTo(tables, name, Array.from({ length: ROOM_NUMBERS.count + 1 }, () => first).flat());
   });
 };
 

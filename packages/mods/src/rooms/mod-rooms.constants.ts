@@ -1,6 +1,9 @@
 /* @layer packages @kind constants */
-const ROOM_NUMBERS = { first: 0x128, count: 24 } as const;
-const GAME_ROOMS = 0x128;
+import { ROOM_SPLIT } from './room-split.constants';
+
+const { first, last } = ROOM_SPLIT.mods.rooms;
+const ROOM_NUMBERS = { first, count: last - first + 1 } as const;
+const GAME_ROOMS = ROOM_SPLIT.game.rooms.last + 1;
 const HEX_NUMBER = /^0x[0-9a-f]{1,3}$/;
 const ROOM_FILE_BYTES = 256 * 1024;
 

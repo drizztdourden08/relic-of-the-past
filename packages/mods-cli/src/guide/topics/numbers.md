@@ -130,4 +130,4 @@ The places above are safe to read at any time. Write to them only while `game.in
 
 ## Rooms and songs
 
-A room has a number from 0 to 0x127, and 0x128 and up are new rooms of mods. An entrance has a number from 0 to 0x84, a song one from 1 to 31. `rotp-mod list songs` names them. To learn the number of a room, send `game.room` to `app.js` with `tell` and write it with `app.log`.
+A room has a number from 0 to 0x127. 0x128 is a shop the app can add, and 0x129 to 0x13f are new rooms of mods. An entrance has a number from 0 to 0x85, a song one from 1 to 31. `rotp-mod list songs` names them. To learn the number of a room, send `game.room` to `app.js` with `tell` and write it with `app.log`.

@@ -1,10 +1,13 @@
 /* @layer packages @kind constants */
 import { GAME_MEMORY_BYTES, MOST_MEMORY_BYTES, MOST_MOVES, MOST_NOTE_BYTES, MOST_TOLD, MOST_WAITING, MOST_WRITES, STEPS_PER_FRAME, STEPS_TO_LOAD } from '@rotp/mod-rules/reference';
 import {
-  HEAVY_STEPS, MOD_APP_LIMITS, MOD_LINES_BYTES, MOD_LIST_LIMITS, MOD_NET_LIMITS, MOD_SCRIPT_BYTES, MOD_TEXT_BYTES, MOD_TEXT_LIMITS, MOST_ITEMS, MOST_LETTERS, MOST_LINES, MOST_PAGES, MOST_PEOPLE, PICTURE_BYTES, RMOD_LIMITS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS,
+  HEAVY_STEPS, MOD_APP_LIMITS, MOD_LINES_BYTES, MOD_LIST_LIMITS, MOD_NET_LIMITS, MOD_SCRIPT_BYTES, MOD_TEXT_BYTES, MOD_TEXT_LIMITS, MOST_ITEMS, MOST_LETTERS, MOST_LINES, MOST_PAGES, MOST_PEOPLE, PICTURE_BYTES, RMOD_LIMITS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS, ROOM_SPLIT,
 } from '@rotp/mods/reference';
+import { hexOf } from '../../reference/hex-of';
 
 const MEGABYTE = 1024 * 1024;
+
+const span = ({ first, last }: { first: number; last: number }): string => `${hexOf(first)} to ${hexOf(last)}`;
 
 const mb = (bytes: number): string => `${bytes / MEGABYTE} MB`;
 
@@ -38,6 +41,8 @@ const LIMITS: ReadonlyMap<string, readonly [about: string, limit: string]> = new
   ['room-file', ['A file of a room', `${ROOM_FILE_BYTES / 1024} KB`]],
   ['room-parts', ['In one room', `${ROOM_LIMITS.objects} objects, ${ROOM_LIMITS.chests} chests and ${ROOM_LIMITS.people} people, together with those the room has already`]],
   ['new-rooms', ['New rooms of all mods of a profile together', `${ROOM_NUMBERS.count}`]],
+  ['room-numbers', ['The numbers of new rooms', `${span(ROOM_SPLIT.mods.rooms)}. ${hexOf(ROOM_SPLIT.beeShop.room)} belongs to a shop the app can add`]],
+  ['new-entrances', ['The entrances of new rooms', `${span(ROOM_SPLIT.mods.entrances)} without ${hexOf(ROOM_SPLIT.beeShop.entrance)}, which belongs to the same shop`]],
   ['people', ['People and enemies of all mods of a profile together', `${MOST_PEOPLE}`]],
   ['items', ['Items of all mods of a profile together', `${MOST_ITEMS}`]],
   ['short', ['Names, labels and reasons', `${MOD_TEXT_LIMITS.short} letters`]],

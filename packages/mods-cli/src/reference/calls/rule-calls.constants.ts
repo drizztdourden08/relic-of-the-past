@@ -8,7 +8,7 @@ const RULE_CALLS: CallEntries<(typeof RULE_CALL_NAMES)[number]> = {
   'game.inPlay': { signature: 'readonly inPlay: boolean;', about: 'true while the player is in a room or outdoors and no load, menu or text box is open.' },
   'game.free': { signature: 'readonly free: boolean;', about: 'true while the player can act: in play, with nothing lifted over the head, no item shown, and no scene. A drawn sword does not matter. The moves `give`, `say`, `spawn`, `openDoor`, `enter` and `place` only work then.' },
   'game.indoors': { signature: 'readonly indoors: boolean;', about: 'true in a room, a cave or a house.' },
-  'game.room': { signature: 'readonly room: number;', about: 'The number of the room, 0 to 0x127. 0x128 and up are the new rooms of mods, and which one is which differs between profiles: ask `isIn`. Good only while `indoors` is true.' },
+  'game.room': { signature: 'readonly room: number;', about: 'The number of the room, 0 to 0x127. 0x129 to 0x13f are the new rooms of mods, and which one is which differs between profiles: ask `isIn`. Good only while `indoors` is true.' },
   'game.area': { signature: 'readonly area: number;', about: 'The number of the outdoor area, 0 to 0x3f in the light world, 0x40 to 0x7f in the dark world. Good only while `indoors` is false.' },
   'game.x': { signature: 'readonly x: number;', about: 'Where the player stands from the left, in pixels of the world.' },
   'game.y': { signature: 'readonly y: number;', about: 'Where the player stands from the top, in pixels of the world.' },
