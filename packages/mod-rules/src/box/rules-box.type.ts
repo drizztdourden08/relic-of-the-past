@@ -44,7 +44,7 @@ type RuleStop = 'steps' | 'fault';
 
 type RuleAnswer =
   | { ok: true; value: number; told: readonly RuleMessage[]; moves: readonly RuleMove[] }
-  | { ok: false; why: RuleStop; text: string };
+  | { ok: false; why: RuleStop; text: string; line: number | null };
 
 interface RulesBox {
   hooks: readonly RuleHook[];

@@ -1,7 +1,7 @@
 /* @layer packages @kind logic */
 import type { ModProblem } from '../manifest/mod-problem.type';
 import type { ModRoom, PersonInRoom } from './mod-room.type';
-import { LIKE_ROOMS, PEOPLE_BOUND_TO_THEIR_SCENE, ROOM_LIMITS } from './mod-rooms.constants';
+import { LIKE_ROOMS, PEOPLE_BOUND_TO_THEIR_SCENE, ROOM_LIMITS, SELLER } from './mod-rooms.constants';
 import { boxOf } from './objects/box-of';
 import { shapeOf } from './objects/shape-of';
 
@@ -16,10 +16,12 @@ const objectProblem = (file: string, { object, at, size }: ModRoom['objects'][nu
   return isInside ? null : { kind: 'room-outside', file, object: hexOf(object), at: at.join(', ') };
 };
 
-const personProblem = (file: string, one: PersonInRoom, known: readonly string[]): ModProblem | null => {
+const isRefused = (type: number, isNew: boolean): boolean => PEOPLE_BOUND_TO_THEIR_SCENE.has(type) || (isNew && type === SELLER);
+
+const personProblem = (file: string, one: PersonInRoom, { isNew, known }: { isNew: boolean; known: readonly string[] }): ModProblem | null => {
   const { at } = one;
   if ('person' in one && !known.includes(one.person)) return { kind: 'bad-room', file, detail: `people ${one.person}` };
-  if ('type' in one && PEOPLE_BOUND_TO_THEIR_SCENE.has(one.type)) return { kind: 'room-person', file, type: hexOf(one.type) };
+  if ('type' in one && isRefused(one.type, isNew)) return { kind: 'room-person', file, type: hexOf(one.type) };
   return at.every((tile) => tile % 2 === 0) ? null : { kind: 'bad-room', file, detail: `people ${at.join(', ')}` };
 };
 
@@ -35,6 +37,6 @@ const firstOf = <T>(list: readonly T[], look: (one: T) => ModProblem | null): Mo
 const roomProblem = (file: string, room: ModRoom, people: readonly string[] = []): ModProblem | null =>
   startProblem(file, room)
   ?? firstOf(room.objects, (one) => objectProblem(file, one))
-  ?? firstOf(room.people ?? [], (one) => personProblem(file, one, people));
+  ?? firstOf(room.people ?? [], (one) => personProblem(file, one, { isNew: room.like !== undefined, known: people }));
 
 export { roomProblem };

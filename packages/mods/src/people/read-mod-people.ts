@@ -6,10 +6,12 @@ import { readModBytes } from '../read/read-mod-bytes';
 import { readModFile } from '../read/read-mod-file';
 import type { ModFiles, ModLines } from '../read/read-mod.type';
 import { BASE_LANGUAGE } from '../text/mod-text.constants';
+import { fileOfPerson } from './file-of-person';
 import type { ModPeople, ModPerson, PersonFile } from './mod-person.type';
 import { MOST_COLOURS, MOST_FRAMES, PERSON_FILE_BYTES, PERSON_HEIGHTS, PERSON_WIDTH, PICTURE_BYTES, WAYS_IN_FILE } from './mod-people.constants';
 import { personPicture } from './person-picture';
 import { personSchema } from './person-schema';
+import { pictureOfPerson } from './picture-of-person';
 
 const personIn = (file: string, text: string, lines: ModLines): PersonFile => {
   const json = jsonOf(text);
@@ -36,7 +38,7 @@ const pictureIn = async (file: string, bytes: Uint8Array, person: PersonFile): P
 
 const readModPeople = async (files: ModFiles, id: string, { names, lines }: { names: readonly string[]; lines: ModLines }): Promise<ModPeople> => {
   const read = async (name: string): Promise<[string, ModPerson]> => {
-    const file = `people/${name}.json`, image = `people/${name}.png`;
+    const file = fileOfPerson(name), image = pictureOfPerson(name);
     const person = personIn(file, await readModFile(files, id, file, PERSON_FILE_BYTES), lines);
     return [name, { ...person, picture: await pictureIn(image, await readModBytes(files, id, image, PICTURE_BYTES), person) }];
   };

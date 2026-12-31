@@ -16,7 +16,9 @@
   "adds.settings": "{count, plural, one {# Einstellung} other {# Einstellungen}}",
   "adds.pages": "{count, plural, one {# Seite} other {# Seiten}}",
   "adds.actions": "{count, plural, one {# Befehl} other {# Befehle}}",
-  "on": "Für dieses Profil an",
+  "on": "{name}, an für dieses Profil",
+  "asks": "Braucht deine Aufmerksamkeit",
+  "move": "{name} verschieben",
   "off.vanilla-safe": "\"Original-sicher\" ist an, also sind alle Mods aus.",
   "off.race": "Dieses Profil spielt ein Rennen, also sind alle Mods aus.",
   "off.started-without": "Die App wurde ohne Mods gestartet.",
@@ -77,7 +79,8 @@
   "next-start": "Seine Musik und Namen ändern sich, wenn das Spiel neu startet.",
   "sprites-off": "Sprite-Pakete sind in den Einstellungen aus, also siehst du seine Sprites nicht.",
   "asks-more": "Er verlangt mehr, als du erlaubt hast. Schalte ihn ein, um zu lesen, was.",
-  "place": "Platz {place} von {count}. Der unterste Mod hat das letzte Wort.",
+  "order": "Der unterste Mod hat das letzte Wort.",
+  "place": "{name}: Platz {place} von {count}.",
   "off.crashed": "Die App ist letztes Mal nicht richtig gestartet, also sind vorerst alle Mods aus.",
   "crashed.new": "Neu seit dem letzten guten Start und jetzt aus: {names, list}.",
   "crashed.go": "Die anderen einschalten",
@@ -112,7 +115,7 @@
   "problem.room-outside": "{file}: Das Objekt {object} bei {at} ragt aus dem Raum.",
   "problem.room-person": "{file}: Die Figur {type} geht nur in der Szene, für die sie gemacht ist.",
   "adds.rooms": "{count, plural, one {# Raum} other {# Räume}}",
-  "room-gone": "Die Mod mit diesem Raum ist weg. Du bist wieder an deinem Startpunkt.",
+  "room-gone": "Der Mod mit diesem Raum ist weg. Du bist wieder an deinem Startpunkt.",
   "rooms-rest": "Geänderte Räume ruhen, solange du einen Seed spielst.",
-  "rooms-full": "Das Spiel hat Platz für 24 Räume aus Mods, und alle sind vergeben. Entferne zuerst eine Mod mit Räumen."
+  "rooms-full": "Das Spiel hat Platz für 24 Räume aus Mods, und alle sind vergeben. Entferne zuerst einen Mod mit Räumen."
 }

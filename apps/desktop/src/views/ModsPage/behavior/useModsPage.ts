@@ -57,7 +57,7 @@ const useModsPage = () => {
   const openFolder = api === null ? null : () => void api.revealDataDomain(MODS_DOMAIN);
 
   return {
-    rows, count: on.length, broken: found.flatMap((one) => (one.ok ? [] : [one])), off: modsOffReason(profile, settings, crashed !== null), crashed,
+    rows, broken: found.flatMap((one) => (one.ok ? [] : [one])), off: modsOffReason(profile, settings, crashed !== null), crashed,
     swapNext, take, drop, lookAgain, addExample, startOthers, openFolder,
   };
 };

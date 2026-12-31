@@ -971,6 +971,9 @@ importers:
       '@rotp/game-core':
         specifier: workspace:*
         version: link:../game-core
+      '@rotp/game-data':
+        specifier: workspace:*
+        version: link:../game-data
       '@rotp/hub-contracts':
         specifier: workspace:*
         version: link:../hub-contracts
@@ -995,6 +998,46 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 3.25.76
+
+  packages/mods-cli:
+    dependencies:
+      '@rotp/asset-extraction':
+        specifier: workspace:*
+        version: link:../asset-extraction
+      '@rotp/game-data':
+        specifier: workspace:*
+        version: link:../game-data
+      '@rotp/hud':
+        specifier: workspace:*
+        version: link:../hud
+      '@rotp/languages':
+        specifier: workspace:*
+        version: link:../languages
+      '@rotp/mod-rules':
+        specifier: workspace:*
+        version: link:../mod-rules
+      '@rotp/mods':
+        specifier: workspace:*
+        version: link:../mods
+      '@rotp/packs':
+        specifier: workspace:*
+        version: link:../packs
+      zod:
+        specifier: 'catalog:'
+        version: 3.25.76
+    devDependencies:
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.25.12
+      jszip:
+        specifier: ^3.10.1
+        version: 3.10.1
+      quickjs-wasi:
+        specifier: 3.10.0
+        version: 3.10.0
+      tsx:
+        specifier: ^4.23.12
+        version: 4.23.12
 
   packages/msu:
     dependencies:

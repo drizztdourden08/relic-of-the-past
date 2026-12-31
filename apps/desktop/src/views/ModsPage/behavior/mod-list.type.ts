@@ -21,6 +21,7 @@ interface RowFacts {
 interface RowNote {
   tone: 'info' | 'warning' | 'danger';
   text: string;
+  asks?: boolean;
   swapWith?: string;
   showsSprites?: boolean;
   offers?: ModPack;

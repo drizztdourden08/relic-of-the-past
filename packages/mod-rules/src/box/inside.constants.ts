@@ -81,6 +81,7 @@ const facts = freeze({
   place: (person, x, y) => { move(${MOVE.person}, numberOf(people, 'person', person), x, y); },
   nameOf: (number) => [...people].find(([, one]) => one === number)?.[0],
   enter: (room) => { move(${MOVE.enter}, numberOf(rooms, 'room', room)); },
+  isIn: (room) => { const entrance = numberOf(rooms, 'room', room); return game[0x1b] !== 0 && game[0x10e] === entrance; },
 });
 const random = () => {
   chance ^= chance << 13;
@@ -137,4 +138,4 @@ return {
 };
 })()`;
 
-export { INSIDE };
+export { INSIDE, MOST_TOLD };
