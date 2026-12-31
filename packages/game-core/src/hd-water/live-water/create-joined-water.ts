@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { areaTilesNow, isLandLoading, landsAround, layersReady } from '../../fluid/place-tiles';
+import { samePictures } from '../../land-builder';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { rectShared, SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
@@ -12,11 +13,11 @@ import type { WaterPlace } from '../water-ground';
 import { BESIDE_WINDOW, FIRST_WATER_COLOR, LOOK_EVERY, WATER_COLORS_END } from './live-water.constants';
 import type { JoinedWater, JoinedWaterState, WaterLook } from './live-water.type';
 
-const isSameArea = ({ words, palette, cols, rows }: WaterArea, tiles: AreaTiles): boolean => {
+const isSameArea = ({ words, pictures, palette, cols, rows }: WaterArea, tiles: AreaTiles): boolean => {
   if (cols !== tiles.cols) return false;
   for (let entry = FIRST_WATER_COLOR; entry < WATER_COLORS_END; entry += 1) if (palette[entry] !== tiles.cgram[entry]) return false;
   for (let row = 0; row < rows; row += 1) for (let col = 0; col < cols; col += 1) if (words[row * cols + col] !== tiles.words[row * tiles.stride + col]) return false;
-  return true;
+  return samePictures(pictures, tiles);
 };
 
 const isWithin = ({ home: [left, top], cols, rows }: WaterArea, window: Rect): boolean => rectShared(window, { left, top, right: left + cols * TILE_PX, bottom: top + rows * TILE_PX }) !== null;
@@ -60,7 +61,7 @@ const createJoinedWater = (): JoinedWater => {
     rest,
     prepare: (core) => look(core, landsAround(SEEN_BESIDE.water + BESIDE_WINDOW)),
     follow: ({ core, left, top }: WaterLook) => {
-      const beside = landsAround(SEEN_BESIDE.water + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      const beside = landsAround(SEEN_BESIDE.water + BESIDE_WINDOW), wanted = [core.area, ...beside].sort((one, other) => one - other);
       layersReady.set('water', (area) => known.has(area));
       look(core, beside);
       now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'water', now.window);

@@ -1,4 +1,5 @@
 /* @layer shared-game-data @kind barrel */
+export { borderCellsOf } from './border-cells-of';
 export { groundLevelsOf } from './ground-levels-of';
 export { groundNowOf } from './ground-now-of';
 export { joinedLevelsOf } from './joined-levels-of';

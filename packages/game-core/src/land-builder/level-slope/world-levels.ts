@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { levelMeetsOf } from '@rotp/game-data';
 import type { BorderFit } from '@rotp/game-data';
-import { joinedLevelsOf } from '@rotp/game-data/light-data';
+import { borderCellsOf, joinedLevelsOf } from '@rotp/game-data/light-data';
 import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { AREAS_IN_WORLD, MOST_STEP, WORLD_TILES } from './level-slope.constants';
@@ -34,11 +34,27 @@ const openBorder = ({ levels, toRight, toBelow }: WorldLevels, fit: BorderFit): 
   }
 };
 
+const joinOpened = ({ levels, toRight, toBelow }: WorldLevels, area: number): void => {
+  const size = joinedLevelsOf(area)?.size ?? 0, [left, top] = areaHome(area);
+  const join = (links: Float32Array, at: number, step: number): void => {
+    const rise = (levels[at + step] ?? NaN) - (levels[at] ?? NaN);
+    if (Math.abs(rise) <= MOST_STEP) links[at] = rise;
+  };
+  for (const cell of borderCellsOf(area).open) {
+    const col = left / TILE_PX + (cell % size), at = (top / TILE_PX + Math.floor(cell / size)) * WORLD_TILES + col;
+    if (col < WORLD_TILES - 1) join(toRight, at, 1);
+    if (col > 0) join(toRight, at - 1, 1);
+    join(toBelow, at, WORLD_TILES);
+    join(toBelow, at - WORLD_TILES, WORLD_TILES);
+  }
+};
+
 const worldLevels = (first: number): WorldLevels => {
   const closed = (): Float32Array => new Float32Array(WORLD_TILES * WORLD_TILES).fill(NaN), world: WorldLevels = { levels: closed(), toRight: closed(), toBelow: closed() };
   const areas = Array.from({ length: AREAS_IN_WORLD }, (_, at) => first + at);
   for (const area of areas) layArea(world, area);
   for (const area of areas) for (const fit of levelMeetsOf(area)) if (fit.from === area) openBorder(world, fit);
+  for (const area of areas) joinOpened(world, area);
   return world;
 };
 
