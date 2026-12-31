@@ -47,6 +47,10 @@ enum {
 enum {
   kModuleDungeon = 7,
   kModuleInterface = 14,
+  // The black circle that closes as Link leaves; the room is still the one he stands in.
+  kModuleCircle = 15,
+  // The fall through a hole outdoors; the room below is loaded before Link lands in it.
+  kModuleFall = 17,
 };
 
 // What the game itself does about the light of a room.
@@ -90,7 +94,8 @@ static int RoomLight(void) {
 
 static bool NamesRoom(void) {
   return (g_light_scene_flags & kLightScene_Rooms) && player_is_indoors
-      && (main_module_index == kModuleDungeon || main_module_index == kModuleInterface);
+      && (main_module_index == kModuleDungeon || main_module_index == kModuleInterface
+          || main_module_index == kModuleCircle || main_module_index == kModuleFall);
 }
 
 // Where and when the drawn picture is. Kept with the frame, because a loaded state changes the memory a
