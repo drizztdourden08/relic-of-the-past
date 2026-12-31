@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { SMALL, TALL, TILE_PX, WALL } from '../real-fire.constants';
+import { SMALL, TALL, WALL } from '../real-fire.constants';
 import type { FlameTile } from '../real-fire.type';
 import { BESIDE_TILE, BOWL_TILE, BOX_TILE, WALL_TILE } from './tile-fires.constants';
 import type { FoundFire } from './tile-fires.type';
