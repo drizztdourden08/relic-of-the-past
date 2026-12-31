@@ -227,6 +227,22 @@
 // chest. Set when the player went in without one, cleared when that one is with him again. Zero outside a seed.
 #define SRM_COMPANIONS_WAIT 0xF4E9
 
+// ─── 0xF4EA-0xF4EB: the riddles of the second cartridge and the sword technique ───
+// SRM_RIDDLES: bits 0-3, the riddle that is asked (0 none yet, 11 all solved); bit 4, Link knows the
+// technique. SRM_RIDDLE_BASKET: 0 no basket, 1 an empty one, 2 and up the catch in it. Zero while the
+// options are off.
+#define SRM_RIDDLES 0xF4EA
+#define SRM_RIDDLE_BASKET 0xF4EB
+
+// ─── 0xF4EC-0xF4F1: the place a normal save was made at, for the option that goes on there ───
+// All zero: no such place, the start menu is the original one.
+#define SRM_SAVED_PLACE 0xF4EC
+#define SRM_SAVED_PLACE_COUNT 6
+
+// ─── 0xF4F2: the option that plays the harp of the Great Fairy once ───
+// 1 once it was heard on this file.
+#define SRM_HARP_HEARD 0xF4F2
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -303,8 +319,14 @@ _Static_assert(SRM_TRAPS_WAITING >= SRM_ONE_HIT_SECONDS + 2 && SRM_TRAP_HELD >= 
                "the waiting traps overlap the wait of the one hit or each other");
 _Static_assert(SRM_COMPANIONS_WAIT >= SRM_TRAP_SENT_AT + 2,
                "the waiting companions overlap the waiting traps");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_COMPANIONS_WAIT + 1,
-               "the Four Sword parts overlap the waiting companions");
+_Static_assert(SRM_RIDDLES >= SRM_COMPANIONS_WAIT + 1 && SRM_RIDDLE_BASKET >= SRM_RIDDLES + 1,
+               "the riddles overlap the waiting companions or each other");
+_Static_assert(SRM_SAVED_PLACE >= SRM_RIDDLE_BASKET + 1,
+               "the saved place overlaps the riddles");
+_Static_assert(SRM_HARP_HEARD >= SRM_SAVED_PLACE + SRM_SAVED_PLACE_COUNT,
+               "the heard harp overlaps the saved place");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_HARP_HEARD + 1,
+               "the Four Sword parts overlap the heard harp");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

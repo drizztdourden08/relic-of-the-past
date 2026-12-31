@@ -45,6 +45,10 @@ const CLAIMS: ReadonlyArray<readonly [string, string]> = [
   ['SRM_TRAP_HELD', ''],
   ['SRM_TRAP_SENT', ''],
   ['SRM_TRAP_SENT_AT', ''],
+  ['SRM_RIDDLES', ''],
+  ['SRM_RIDDLE_BASKET', ''],
+  ['SRM_SAVED_PLACE', 'SRM_SAVED_PLACE_COUNT'],
+  ['SRM_HARP_HEARD', ''],
   ['SRM_FOUR_SWORD_PARTS', ''],
   ['SRM_PALACE_DONE', ''],
 ];
