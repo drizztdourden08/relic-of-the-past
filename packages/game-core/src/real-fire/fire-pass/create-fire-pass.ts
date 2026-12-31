@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { createProgram } from '../../webgl/gl-helpers';
+import { createProgram, onNeed } from '../../webgl/gl-helpers';
 import type { FlameNow } from '../../shadow-casting/flame-sway';
 import { createFireCorners } from './create-fire-corners';
 import type { FireDraw, FirePass } from './create-fire-pass.type';
@@ -13,7 +13,7 @@ const paceOf = ({ amount }: FlameNow): number => (amount > 0 && amount < 1 ? CAL
 const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
   const program = createProgram(gl, FIRE_VERT, FIRE_FRAG, PASS_LABEL);
   if (!program) return null;
-  const { list, corners, shape } = createFireCorners(gl, program);
+  const lines = onNeed(() => createFireCorners(gl, program));
   const place = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
 
   const fill = ({ flame, picture, mask, casts, corner: from, view, drawn, strength, air, isModern }: FireDraw): void => {
@@ -39,6 +39,7 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
     draw: (draw) => {
       const data = fireList(draw.fires, draw.flame);
       if (data.length === 0) return;
+      const { list, shape } = lines.get();
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       gl.useProgram(program);
@@ -53,10 +54,12 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
       gl.bindVertexArray(null);
     },
     dispose: () => {
+      const made = lines.known();
       gl.deleteProgram(program);
-      gl.deleteBuffer(list);
-      gl.deleteBuffer(corners);
-      gl.deleteVertexArray(shape);
+      if (!made) return;
+      gl.deleteBuffer(made.list);
+      gl.deleteBuffer(made.corners);
+      gl.deleteVertexArray(made.shape);
     },
   };
 };

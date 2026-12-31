@@ -53,6 +53,7 @@
   "controller.switchProfile": "Eingabeprofil wechseln",
   "picture.lost.title": "Das Bild ist verloren gegangen",
   "picture.lost.message": "Der Grafiktreiber wurde neu gestartet und das Bild kam nicht zurück. Das Spiel ist pausiert und nichts geht verloren.",
+  "picture.effectOff": "Diese Bildverbesserung ließ sich auf deiner Grafikkarte nicht starten: {effect}. Das Spiel läuft ohne sie weiter.",
   "picture.lost.reload": "Bild neu laden",
   "notice.dismiss": "Schließen",
   "streamer.chat": "Neue Chatnachricht",

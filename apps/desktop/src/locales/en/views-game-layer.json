@@ -53,6 +53,7 @@
   "controller.switchProfile": "Switch input profile",
   "picture.lost.title": "The picture was lost",
   "picture.lost.message": "The graphics driver restarted and the picture did not come back. The game is paused and nothing is lost.",
+  "picture.effectOff": "This picture improvement could not start on your graphics card: {effect}. The game goes on without it.",
   "picture.lost.reload": "Reload the picture",
   "notice.dismiss": "Dismiss",
   "streamer.chat": "New chat message",

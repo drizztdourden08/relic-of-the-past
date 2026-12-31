@@ -53,6 +53,7 @@
   "controller.switchProfile": "Byt inmatningsprofil",
   "picture.lost.title": "Bilden försvann",
   "picture.lost.message": "Grafikdrivrutinen startades om och bilden kom inte tillbaka. Spelet är pausat och inget har gått förlorat.",
+  "picture.effectOff": "Den här bildförbättringen kunde inte startas på ditt grafikkort: {effect}. Spelet fortsätter utan den.",
   "picture.lost.reload": "Ladda om bilden",
   "notice.dismiss": "Stäng",
   "streamer.chat": "Nytt chattmeddelande",
