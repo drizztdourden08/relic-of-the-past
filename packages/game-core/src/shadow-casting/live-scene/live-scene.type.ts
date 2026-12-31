@@ -109,6 +109,7 @@ interface LiveState {
 }
 
 interface LivePlace {
+  beside?: number;
   area: number;
   project: ShadowCastingProject;
   scene: LightScene;

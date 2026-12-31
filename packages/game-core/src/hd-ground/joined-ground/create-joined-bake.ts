@@ -46,13 +46,13 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
     for (const [texture, isWide] of [[bake.kinds, false], [bake.entries, false], [bake.clean, false], [bake.surface, true]] as const) emptyNumbers(gl, { width: bake.width, height: bake.height, isWide }, texture);
   };
 
-  const opened = ({ window, parts }: JoinedGround): GroundBake | null => {
+  const opened = ({ window, parts, isRoom = false }: JoinedGround): GroundBake | null => {
     const settings = parts[0]?.ground.surface.parts, { bake, window: before } = now, width = window.right - window.left, height = window.bottom - window.top;
     if (!settings) return null;
     const overlap = before && rectShared(before, window);
     if (bake && before && overlap && bake.width === width && bake.height === height) return bake;
     drop();
-    now.bake = openJoinedBake(gl, window, settings);
+    now.bake = openJoinedBake(gl, window, settings, isRoom);
     return now.bake;
   };
 

@@ -12,13 +12,13 @@ import { uploadScene } from './upload-scene';
 const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null => {
   const ground = openGroundGl(canvas);
   if (!ground) return null;
-  const { gl, quad, show, keeper, joined, textures } = ground;
+  const { gl, quad, show, keeper, joined, joinedRooms, textures } = ground;
   const fit = (width: number, height: number): void => {
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
   };
   const renderJoined = (picture: HTMLCanvasElement | PlainPicture, scene: GroundScene, land: JoinedGround): boolean => {
-    const bake = joined.follow(land), surface = land.parts[0]?.ground.surface, { width, height } = 'data' in picture ? canvas : picture;
+    const bake = (land.isRoom ? joinedRooms : joined).follow(land), surface = land.parts[0]?.ground.surface, { width, height } = 'data' in picture ? canvas : picture;
     if (!bake || !surface) return false;
     fit(width, height);
     uploadScene(ground, picture, scene);
@@ -44,6 +44,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
     },
     dispose: () => {
       joined.dispose();
+      joinedRooms.dispose();
       keeper.dispose();
       if (ground.living) closeLiving(gl, ground.living);
       show.dispose();
