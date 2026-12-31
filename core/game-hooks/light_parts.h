@@ -24,6 +24,16 @@ typedef struct LightPart {
   uint8 cast, size, row, flip;
 } LightPart;
 
+// One entry of the sprite list as the game wrote it: |high| holds its size and ninth bit, |wide| the bits of
+// the column above them, |look| tile and flags.
+typedef struct LightEntry {
+  uint8 low_x, low_y, high, wide;
+  uint16 look;
+} LightEntry;
+
+// The piece an entry draws from OAM slot |slot|. It has no cast yet.
+LightPart LightParts_Of(const struct Ppu *ppu, int slot, LightEntry entry);
+
 // Between the numbers of the cast and the draw of the frame (light_scene_cast.c).
 void LightParts_Keep(const struct Ppu *ppu);
 

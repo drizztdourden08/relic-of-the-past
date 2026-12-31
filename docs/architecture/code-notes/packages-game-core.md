@@ -966,6 +966,12 @@ A pale surface keeps the drawing on it. Its light is held back by the brightest 
 
 A scroll to an area without light keeps the old one in the picture, so its light may fade there. A loaded state, a step indoors or a change of world is another picture at once, and the light ends with it (`is-cut.ts`).
 
+## packages/game-core/src/shadow-casting/core-frame/
+
+- `isHidden` is the player while the game leaves out his body and keeps his shadow: under the Magic Cape, and in every other picture of the flicker after a hit. The core draws him into the mask alone (core/game-hooks/light_hidden.c), so his pixels have his number while the layer stays that of the ground. His shadow, his lamp and the grass around his feet go on.
+- Whoever takes colors from the pixels of a figure has to leave him out: the reflection in the water and the tint a body throws on the ground do.
+- Where the game takes his shadow away too, between two places for example, there is no player in the list.
+
 ## packages/game-core/src/shadow-casting/room-scene/
 
 Builds the height scene of a room without any hand work. A tile is judged by its picture (`attributes_for_tile`), never by the collision of its place: the game sets some places apart from their picture, such as a wall that can be bombed or a floor that is not there, and a light that followed the collision would point them out. `groundKinds` makes this a rule: two places with the same picture get the same kind of ground, whatever their tile numbers say. Ground that shows only black, such as a pit or a floor that is still hidden, has no height of its own. Two floors that touch without a wall between them get one height, unless the border is as narrow as a stair, so the light draws no edge where the picture has none. The tile of the upper floor counts where it has a pixel, else the one of the lower floor, which lies 18 px deeper. Walls rise over three tiles from the floor to the roof, and the roof takes no light. A small solid group in the room is a thing, 11 px high.

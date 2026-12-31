@@ -49,7 +49,7 @@ const createLifeKeeper = (): LifeKeeper => {
       stampSplashes(stamps, frame);
       const list = new Float32Array(PUSH_LIMIT * PARTS);
       list.set([...moved.flatMap(({ pushes }) => pushes), ...landed, ...footPushes(frame)].slice(0, PUSH_LIMIT).flat());
-      return { stamps, ...lifeLists(bodies, shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
+      return { stamps, ...lifeLists(bodies.filter(({ cast }) => !cast.isHidden), shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
     },
   };
 };
