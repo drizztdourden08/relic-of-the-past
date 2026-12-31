@@ -19,7 +19,8 @@ const googleProvider: OAuthProvider = {
     const user = await getJson<GoogleUser>(USERINFO, accessToken);
     return {
       subject: user.sub,
-      handle: user.email ?? user.name ?? user.sub,
+      handle: user.email ?? user.sub,
+      displayName: null,
       email: user.email ?? null,
       avatarUrl: user.picture ?? null,
     };
