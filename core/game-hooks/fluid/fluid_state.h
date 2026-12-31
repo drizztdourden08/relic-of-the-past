@@ -79,6 +79,7 @@ bool Fluid_IsAway(int k);             // not back yet: for the player it is not 
 
 // fluid_ground.c
 void Fluid_NoteWholeGround(void);  // right after the game has loaded a place
+void Fluid_WatchGround(void);
 void Fluid_NoteCuts(FluidLeftPlace *p);
 void Fluid_RefreshCuts(FluidLeftPlace *p);  // after a new load: what is whole now, and what was changed for good
 void Fluid_LayCut(const FluidCut *cut, bool is_whole);

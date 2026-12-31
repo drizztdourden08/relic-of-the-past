@@ -32,6 +32,13 @@ void Fluid_NoteWholeGround(void) {
   memcpy(s_kinds, dung_bg2_attr_table, sizeof(s_kinds));
 }
 
+// A place the player reached another way, or stood in when the switch was turned on.
+void Fluid_WatchGround(void) {
+  if (s_known && s_place == Fluid_PlaceNow()) return;
+  if (submodule_index != 0 || (main_module_index != MODULE_DUNGEON && main_module_index != MODULE_OVERWORLD)) return;
+  if (player_is_indoors || num_memorized_tiles == 0) Fluid_NoteWholeGround();
+}
+
 // Doors the player has opened: they are no changed ground.
 static bool IsDoor(uint16 word) {
   static const uint16 kDoors[][2] = {{0xda4, 0xdbd}, {0xdcd, 0xdde}, {0x918, 0x91b}, {0xe21, 0xe24}};
