@@ -20,7 +20,7 @@ const missingNow = (plan: PhysicalPlan): MissingNow | null => {
   const opened = openedOwnItems(mod, placement, isOnline ? plan : null);
   const others = otherItems(placement, isOnline);
   return {
-    items: missingKeptItems({ opened, others }, save.holdings),
+    items: missingKeptItems({ opened, others, capacity: placement.stats.capacity }, save.holdings),
     keyDungeons: placement.universalKeys === undefined ? missingSmallKeys(save.dungeons, opened) : [],
   };
 };

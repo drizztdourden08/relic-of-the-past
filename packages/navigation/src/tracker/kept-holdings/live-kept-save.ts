@@ -1,6 +1,4 @@
 /* @layer bridge-wasm @kind logic */
-import { SRM_GEAR_OWNED, blockOffsetOf } from '@rotp/game-core';
-import { itemAt } from '../../checked-access';
 import { heapDungeonSave } from '../dungeon-notices';
 import { isSettledPlay } from '../flag-polling';
 import type { WasmModule } from '../flag-polling';
@@ -15,8 +13,8 @@ const liveKeptSave = (mod: WasmModule): KeptSave | null => {
   const block = pointerOf(mod, 'WasmGetRoomFlags');
   const inventory = pointerOf(mod, 'WasmGetInventoryState');
   if (!heap || inventory === 0 || !isSettledPlay(heap, block, pointerOf(mod, 'WasmGetOverworldFlags'))) return null;
-  const ownedTier = (kind: number): number => itemAt(heap, block + blockOffsetOf(SRM_GEAR_OWNED) + kind);
-  return { holdings: keptHoldingsOf(parseInventoryBuffer(heap, inventory), ownedTier), dungeons: heapDungeonSave(heap, block) };
+  const dungeons = heapDungeonSave(heap, block);
+  return { holdings: keptHoldingsOf(parseInventoryBuffer(heap, inventory), dungeons.byteAt), dungeons };
 };
 
 export { liveKeptSave };
