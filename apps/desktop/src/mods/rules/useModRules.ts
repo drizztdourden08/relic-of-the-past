@@ -7,6 +7,7 @@ import { useModsStore } from '@app/stores/mods-store';
 import { memoryOfRules } from './memory-of-rules';
 import { rulesNow } from './rules-now';
 import type { WantedRules } from './rules.type';
+import { savedMemory } from './saved-memory';
 import { startRules } from './start-rules';
 import { syncRules } from './sync-rules';
 import { wantedRules } from './wanted-rules';
@@ -30,7 +31,7 @@ const useModRules = (runsCode: boolean): void => {
     return subscribeGameState(({ status }) => {
       if (status !== 'running') return;
       rulesNow.running = null;
-      startRules(wantedNow(), () => null).catch(report);
+      savedMemory.load().then(() => startRules(wantedNow(), () => null)).catch(report);
     });
   }, [runsCode]);
 };

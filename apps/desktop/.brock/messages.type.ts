@@ -15507,6 +15507,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'widgets:timer.chip.turbo': Record<never, never>;
     'widgets:timer.chip.no-cheats': Record<never, never>;
     'widgets:timer.chip.cheats': Record<never, never>;
+    'widgets:timer.chip.mods': Record<never, never>;
     'widgets:timer.chip.started-late': Record<never, never>;
     'widgets:timer.chip.save-edited': Record<never, never>;
     'widgets:timer.chip.crash': Record<never, never>;

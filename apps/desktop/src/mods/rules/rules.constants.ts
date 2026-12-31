@@ -1,4 +1,5 @@
-/* @layer renderer-other @kind logic */
+/* @layer renderer-app @kind constants */
 const RULES_SEED = 0;
+const FILES_REMEMBERED = 12;
 
-export { RULES_SEED };
+export { FILES_REMEMBERED, RULES_SEED };

@@ -26,7 +26,9 @@ enum {
   kModHook_Magic = 1u << 9,   // what an item takes from the meter; about: its row in the cost table
   kModHook_Chest = 1u << 10,  // what a chest holds; about: the room, times 8, plus the chest
   kModHook_Sprite = 1u << 11, // whether a mod moves a sprite itself; about: its slot, and its type times 256
-  kModHook_All = (1u << 12) - 1,
+  kModHook_Saved = 1u << 12,  // told as the game stores its file; about: the place of the file
+  kModHook_Opened = 1u << 13, // told as a stored file comes into play
+  kModHook_All = (1u << 14) - 1,
 };
 
 // The two ends of the time in which mods may answer: the frame takes over what the host asked for, and
@@ -46,6 +48,10 @@ int Mods_Ask(uint32 hook, int value, int about);
 // The first and the last of a frame. The first gives back the buttons the frame runs with.
 int Mods_FrameStart(int inputs);
 void Mods_FrameEnd(void);
+
+// The file of the game is stored, or a stored one is in the game's memory now (gba_save_bank.c).
+void Mods_FileSaved(int sram_offset);
+void Mods_FileOpened(int sram_offset);
 
 // Carries out what the rules asked for in this frame (mod_moves.c).
 void Mods_RunMoves(void);

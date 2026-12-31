@@ -4,8 +4,7 @@ import { rulesNow } from './rules-now';
 
 const memoryOfRules = (): StateStampMods | null => {
   const { running } = rulesNow;
-  if (running === null || running.order.length === 0) return null;
-  return running.dispatcher.memory();
+  return running === null || running.dispatcher.wanted() === 0 ? null : running.dispatcher.memory();
 };
 
 export { memoryOfRules };

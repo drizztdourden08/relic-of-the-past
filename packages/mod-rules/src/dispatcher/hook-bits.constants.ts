@@ -14,6 +14,8 @@ const HOOK_BITS: Readonly<Record<(typeof CORE_HOOKS)[number], number>> = {
   magic: 1 << 9,
   chest: 1 << 10,
   sprite: 1 << 11,
+  saved: 1 << 12,
+  opened: 1 << 13,
 };
 
 export { HOOK_BITS };

@@ -1,11 +1,7 @@
-/* @layer renderer-other @kind logic */
+/* @layer renderer-app @kind logic */
 import type { StateStampMods } from '@rotp/game-core';
 import { rulesNow } from './rules-now';
-import { startRules } from './start-rules';
 
-const restoreRules = (kept: StateStampMods | null): void => {
-  const { running } = rulesNow;
-  if (running !== null) void startRules([...running.wanted], () => kept);
-};
+const restoreRules = (kept: StateStampMods | null): void => { rulesNow.running?.dispatcher.restore(kept); };
 
 export { restoreRules };

@@ -1,6 +1,6 @@
 /* @layer renderer-other @kind logic */
 import type { StateStampMods } from '@rotp/game-core';
-import type { ActiveRules, CountedEngine, HookDispatcher, RuleHook, RuleMove, RuleSettings } from '@rotp/mod-rules';
+import type { CountedEngine, HookDispatcher, RuleHook, RuleMove, RuleSettings } from '@rotp/mod-rules';
 import type { ReadMod } from '@rotp/mods';
 import type { ModValues } from '@app/stores/mods-store';
 
@@ -28,7 +28,6 @@ interface RulesInput {
 
 interface RunningRules {
   wanted: readonly WantedRules[];
-  order: readonly ActiveRules[];
   dispatcher: HookDispatcher;
 }
 

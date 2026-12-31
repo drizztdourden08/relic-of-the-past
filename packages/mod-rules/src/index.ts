@@ -5,5 +5,5 @@ export { createHookDispatcher } from './dispatcher/create-hook-dispatcher';
 export { prepareEngine } from './engine/prepare-engine';
 export { RuleError } from './engine/rule-error';
 export type { RuleHook, RuleMessage, RuleMove, RuleSettings, RulesBox } from './box/rules-box.type';
-export type { ActiveRules, HookDispatcher, RuleFault, RulesMemory } from './dispatcher/hook-dispatcher.type';
+export type { HookDispatcher, RuleFault, RulesMemory, RulesSource } from './dispatcher/hook-dispatcher.type';
 export type { CountedEngine } from './engine/engine.type';

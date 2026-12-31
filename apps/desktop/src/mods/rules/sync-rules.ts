@@ -1,4 +1,4 @@
-/* @layer renderer-other @kind logic */
+/* @layer renderer-app @kind logic */
 import { memoryOfRules } from './memory-of-rules';
 import { rulesNow } from './rules-now';
 import type { WantedRules } from './rules.type';
@@ -12,11 +12,7 @@ const syncRules = async (wanted: readonly WantedRules[]): Promise<void> => {
     return;
   }
   if (running === null) return;
-  running.order.forEach(({ modId, box }) => {
-    const now = wanted.find(({ id }) => id === modId);
-    const before = running.wanted.find(({ id }) => id === modId);
-    if (now !== undefined && now.settings !== before?.settings) box.change(now.settings);
-  });
+  wanted.filter(({ settings }, at) => settings !== running.wanted[at]?.settings).forEach(({ id, settings }) => { running.dispatcher.change(id, settings); });
   rulesNow.running = { ...running, wanted };
 };
 

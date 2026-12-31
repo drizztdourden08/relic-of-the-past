@@ -5,7 +5,7 @@ import { log } from '@app/log-bus';
 import type { RunningRules } from './rules.type';
 
 const connectRules = (module: EmscriptenModule, running: RunningRules | null): void => {
-  if (running === null || running.order.length === 0) {
+  if (running === null || running.dispatcher.wanted() === 0) {
     disconnectModHooks(module);
     return;
   }
