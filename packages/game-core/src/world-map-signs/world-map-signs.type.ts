@@ -2,7 +2,8 @@
 type WorldSignName =
   | 'pendant-green' | 'pendant-red' | 'pendant-blue' | 'crystal' | 'sword' | 'tower' | 'mirror' | 'spot'
   | 'bird-sits' | 'bird-up' | 'bird-level' | 'bird-down'
-  | 'number-1' | 'number-2' | 'number-3' | 'number-4' | 'number-5' | 'number-6' | 'number-7' | 'number-8';
+  | 'number-1' | 'number-2' | 'number-3' | 'number-4' | 'number-5' | 'number-6' | 'number-7' | 'number-8'
+  | 'number-9';
 
 interface SignPicture {
   size: number;

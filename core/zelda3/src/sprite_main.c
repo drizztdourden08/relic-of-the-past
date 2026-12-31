@@ -7,6 +7,7 @@
 #include "hud.h"
 #include "dungeon.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "player.h"
 #include "misc.h"
 #include "gba_alttp.h"
@@ -4184,6 +4185,7 @@ void Sprite_4C_Geldman(int k) {  // 85b8b3
   if (Sprite_ReturnIfRecoiling(k))
     return;
   sprite_ignore_projectile[k] = 1;
+  if (GameHook_SandManIsEager(k)) return;  // handheld/desert_enemies.c
   switch (sprite_ai_state[k]) {
   case 0:  // return
     if (!sprite_delay_main[k]) {
@@ -13960,7 +13962,7 @@ void Sprite_D4_Landmine(int k) {  // 9d8099
   if (!Landmine_CheckDetonationFromHammer(k)) {
     if (!sprite_delay_main[k]) {
       sprite_oam_flags[k] = 4;
-      if (Sprite_CheckDamageToLink(k))
+      if (!GameHook_DashPassesMine() && Sprite_CheckDamageToLink(k))
         sprite_delay_main[k] = 8;
       return;
     }
@@ -19101,6 +19103,7 @@ void TalkingTree_Mouth(int k) {  // 9df956
   if (Sprite_ReturnIfInactive(k))
     return;
   sprite_flags4[k] = 0;
+  if (GameHook_TreeSpeaksFirst(k)) return;  // handheld/trees_speak_first.c
   switch(sprite_ai_state[k]) {
   case 0:
     sprite_graphics[k] = 0;
@@ -23070,6 +23073,7 @@ void YellowStalfos_DrawHead(int k, PrepOamCoordsRet *info) {  // 9ec69a
 }
 
 void SpritePrep_Eyegore(int k) {  // 9ec700
+  if (GameHook_EyegoreIsReal()) return;  // handheld/mimic_cave_eyegores.c
   uint8 t = BYTE(dungeon_room_index2);
   if (t == 12 || t == 27 || t == 75 || t == 107) {
     sprite_B[k]++;

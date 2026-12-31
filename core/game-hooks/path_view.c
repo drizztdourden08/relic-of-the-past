@@ -9,6 +9,7 @@
 #include "dev_teleport.h"
 #include "dev_walk.h"
 #include "path_view.h"
+#include "handheld/world.h"
 #include <stdlib.h>
 
 enum { kSaveBlock = 0xf000,
@@ -76,14 +77,16 @@ int WasmPathForm(void) {
 }
 
 // Where the bird takes him, a word for each world he may stand in: the Light World, then the Dark World
-// (OpenWorld_BirdPlacesFrom). The third says whether a rabbit may call it.
+// (OpenWorld_BirdPlacesFrom). The third says whether a rabbit may call it, the fourth whether the bird of
+// the Light World knows the ninth place.
 EMSCRIPTEN_KEEPALIVE
 int WasmPathBird(void) {
-  static uint16 bird[3];
+  static uint16 bird[4];
   if (!g_path_view_on) return 0;
   bird[0] = OpenWorld_BirdPlacesFrom(false);
   bird[1] = OpenWorld_BirdPlacesFrom(true);
   bird[2] = Flight_HearsRabbit();
+  bird[3] = NinthLanding_Open();
   return (int)(uintptr_t)bird;
 }
 
