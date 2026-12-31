@@ -13,7 +13,7 @@ const palaceNameOf = (palace: number | null): string => {
 };
 
 const usePathNews = (): PathNewsRead => {
-  const { news, screens, palace, trick, landing, hiddenBy, step, hasWay, asked, target } = usePathGuideStore();
+  const { news, screens, palace, trick, landing, hiddenBy, step, hasWay, asked, target, tricks } = usePathGuideStore();
   const [isFresh, setFresh] = useState(false);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ const usePathNews = (): PathNewsRead => {
 
   const stays = isFresh || (target !== null && !hasWay);
   const shown = news === 'step' && !stays ? 'shown' : news;
-  return { news: shown, screens, place: palaceNameOf(palace), trick, landing, hiddenBy, step, hasWay, stays };
+  return { news: shown, tricks, screens, place: palaceNameOf(palace), trick, landing, hiddenBy, step, hasWay, stays };
 };
 
 export { usePathNews };

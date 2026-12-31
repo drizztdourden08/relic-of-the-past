@@ -15,8 +15,11 @@ const changedIn = (now: ReadonlyMap<string, Rule>, original: ReadonlyMap<string,
 };
 
 const ruleChangesOf = (world: World): RuleChanges => {
-  if (world.options.entrances === undefined) return { exits: {}, locations: {}, events: {} };
-  const original = buildWorld({ ...world.options, entrances: undefined });
+  const { entrances, minigames } = world.options;
+  if (entrances === undefined && minigames?.mazeFindWaits !== true) return { exits: {}, locations: {}, events: {} };
+  const original = buildWorld({
+    ...world.options, entrances: undefined, ...(minigames === undefined ? {} : { minigames: { ...minigames, mazeFindWaits: false } }),
+  });
   registerRules(original);
   return {
     exits: changedIn(world.rules, original.rules),

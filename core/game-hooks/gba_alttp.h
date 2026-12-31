@@ -14,6 +14,8 @@ extern uint32 g_gba_alttp_asset_sizes[kGbaAlttpAssetCount];
 // who owns the second cartridge but leaves the option off still gets an untouched
 // overworld, not a hole in it.
 void GbaAlttp_SetExtraDungeonEnabled(bool enabled);
+// Once a frame: turns the dungeon off when that waited for the player to leave it.
+void GbaAlttp_SettleExtraDungeon(void);
 bool GbaAlttp_IsExtraDungeonEnabled(void);
 
 bool GbaAlttp_IsAvailable(void);

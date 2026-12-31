@@ -1,8 +1,10 @@
 /* @layer renderer-components @kind logic */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
-import { checkLoadable } from '@rotp/game-core';
-import { nav } from '@drizztdourden08/brock-react';
+import { checkLoadable, isCoreReady } from '@rotp/game-core';
+import { nav, useProfilesStore } from '@drizztdourden08/brock-react';
 import { toast } from '@drizztdourden08/tessera/composites';
+import { palaceAtStart, palaceNow, palaceStateProblem } from '@app/game/seed-palace';
+import { textOf } from '@app/shell/text-bridge';
 import { ensureGameRunning } from './ensure-game-running';
 import { TOAST_DURATION_MS } from './home-tab.constants';
 
@@ -17,8 +19,15 @@ const refusalOf = (buffer: ArrayBuffer | null, t: I18n['t']): string | null => {
   return t('profiles:home.load.stale', { reason });
 };
 
+const palaceRefusalOf = async (buffer: ArrayBuffer): Promise<string | null> => {
+  const { active } = useProfilesStore.getState();
+  const palace = isCoreReady() ? palaceNow() : active && await palaceAtStart(active);
+  const problem = palace ? palaceStateProblem(buffer, palace) : null;
+  return problem === null ? null : textOf(problem);
+};
+
 const startForLoad = async (buffer: ArrayBuffer | null, isGameRunning: boolean, onStartGame: () => void, t: I18n['t']): Promise<boolean> => {
-  const refusal = refusalOf(buffer, t);
+  const refusal = refusalOf(buffer, t) ?? (buffer && await palaceRefusalOf(buffer));
   if (refusal === null) {
     const ready = await ensureGameRunning(isGameRunning, onStartGame);
     if (ready) nav.close();

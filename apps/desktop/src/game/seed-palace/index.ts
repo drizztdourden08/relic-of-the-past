@@ -1,5 +1,10 @@
 /* @layer bridge-wasm @kind barrel */
 export { palaceFilesMissing } from './palace-files-missing';
+export { palaceAtStart } from './palace-at-start';
+export { palaceNow } from './palace-now';
 export { palaceStartProblem } from './palace-start-problem';
+export { palaceStateProblem } from './palace-state-problem';
+export { refusesPalaceState } from './refuses-palace-state';
 export { seedHoldsPalace } from './seed-holds-palace';
 export { PALACE_FILES_MISSING } from './seed-palace.constants';
+export { tellPalaceLeftOut } from './tell-palace-left-out';

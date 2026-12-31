@@ -27,6 +27,7 @@
   "news.screens": "{count, plural, one {Ancora # schermata} other {Ancora # schermate}}",
   "news.fly": "Vola da qui: {place}",
   "news.not-yet": "Non puoi ancora arrivarci.",
+  "news.needs-trick": "Serve un trucco: {tricks}",
   "news.hidden": "Qui c'è ancora qualcosa di nascosto.",
   "news.hidden.bomb": "Qui è nascosto qualcosa. Una bomba lo apre.",
   "news.hidden.break": "Qui è nascosto qualcosa. Lo apre una bomba, o una carica di corsa.",
