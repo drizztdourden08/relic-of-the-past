@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind constants */
+import type { ShadowMood } from '../../shadow-casting-types';
 import { NO_FLAME } from '../flame-sway';
 import type { GlPass } from '../gl-passes';
 import type { FrameLayers, FrameMask, LightFrame, ShadowQuality, SunLight } from './renderer.type';
@@ -58,6 +59,7 @@ const STILL_FRAME: Pick<LightFrame, 'lights' | 'glows' | 'weather' | 'clock' | '
 };
 const NO_PASS: GlPass = { run: () => undefined, dispose: () => undefined };
 const UNIT_BOX = [0, 0, 1, 1] as const;
+const NO_AIR: ShadowMood['air'] = { shafts: 0, clouds: 0, dust: 0, bloom: 0, depth: 0, sparkle: 0 };
 
 const CROSSING_MS = 260;
 const BEAM_REACH = { ahead: 200, behind: 60 };
@@ -69,7 +71,7 @@ const NO_GAP = { floats: { u_gap: 0 }, vectors: { u_other: [0, 0, 0, 0] } } as c
 export {
   HAND_BACK_PX, HAND_DOWN_PX, HAND_STEPS, HIGHEST_STEP,
   BEAM_REACH, BEAM_SIDE, BEYOND_PX, BODY_DEPTH, CASTS_PER_BODY, CAST_DROP, CAST_LIMIT, CAST_SCALE, CHANNELS, CROSSING_MS, DEGREES, DUST_COUNT, FAINTEST_CAST,
-  FLASH_SOFTNESS, FOOT_DEPTH, GLINT, LAMP_LIMIT, LAMP_STEPS, LIGHT_SCALE, LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, LONG_SHOWN, NEAR_SIDE_PX, NO_GAP, SEAM_STEPS, NO_LAYERS, NO_MASK, NO_PASS,
+  FLASH_SOFTNESS, FOOT_DEPTH, GLINT, LAMP_LIMIT, LAMP_STEPS, LIGHT_SCALE, LIT_SCALE, LIVE_LIMIT, LIVE_SCALE, LONGEST_CAST, LONG_SHOWN, NEAR_SIDE_PX, NO_AIR, NO_GAP, SEAM_STEPS, NO_LAYERS, NO_MASK, NO_PASS,
   DOORSTEP_PX, FIRE_LIMIT, NO_TOP, ON_BODY, OWN_LAMP_SHARE, PLAIN_LIGHT_SHARE, ROOM_SKY, SHADOW_FADE_MS, SHADOW_LIGHTS, SKY_SCALE, SLOT_COUNT, STAY_BONUS, STILL_FRAME, SUN_FACES, TOP_SOFTNESS, UNIT_BOX, WAY_POWER, WINDOW_POWER,
   THICKEST_BODY, THINNEST_BODY, WAY_STEPS,
 };

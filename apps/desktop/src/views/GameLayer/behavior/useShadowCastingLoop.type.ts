@@ -10,10 +10,12 @@ interface ShadowLoopParams {
   canvasKey: number;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   pictureNow: PictureNow;
-  groundCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   roomWaterRef: RoomWaterRef;
 }
+
+type LitRecord = 'off' | 'recordAll' | 'recordAllWithoutOvals' | 'recordAllWithPainted' | 'recordAllKeepingOvals';
 
 interface SwordWatch {
   now: () => SwordFrame | null;
@@ -58,4 +60,4 @@ interface PictureStep {
   longestSide: number;
 }
 
-export type { FireWatch, LitFrame, LitPace, LitPicture, PictureStep, ShadowLoopParams, SwordWatch };
+export type { FireWatch, LitFrame, LitPace, LitPicture, LitRecord, PictureStep, ShadowLoopParams, SwordWatch };

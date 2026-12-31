@@ -45,6 +45,7 @@ interface WeatherParts {
   wetGround: boolean;
   lightning: boolean;
   groveRays: boolean;
+  clouds: boolean;
 }
 
 interface SkyWish {

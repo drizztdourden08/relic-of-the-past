@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreRoom } from '../core-frame';
 import { roomSceneInSteps } from '../room-scene';
@@ -15,19 +16,24 @@ import { roomSources } from './room-sources';
 import { sameRoom } from './same-room';
 import { tilesReady } from './tiles-ready';
 
+const hasNewParts = ({ hasLamps, hasFire }: RoomState): boolean => hasLamps !== lightSwitches.addedLamps || hasFire !== lightSwitches.realFire;
+
 const roomBuilder = (now: RoomState, renderer: ShadowRenderer, arrival: Arrival): ((frame: LiveFrame, room: CoreRoom) => void) => {
   const build = (room: CoreRoom, project: ShadowCastingProject): void => {
     const tiles = room.tiles(), sources = roomSources(project, room);
     now.words = tiles.words.slice();
     now.colors = tiles.cgram.slice();
     now.isDark = room.isDark;
+    now.hasLamps = lightSwitches.addedLamps;
+    now.hasFire = lightSwitches.realFire;
+    now.burnt = null;
     now.added = sources.added;
     now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
   };
 
   const look = ({ core, project }: LiveFrame, room: CoreRoom): void => {
     if (!tilesReady(now, core, room)) return;
-    const isNew = !now.words || now.isDark !== room.isDark;
+    const isNew = !now.words || now.isDark !== room.isDark || hasNewParts(now);
     now.sinceLook += 1;
     if (!isNew && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;

@@ -29,6 +29,8 @@ enum {
   kLightScene_KeepPainted = 64,
   // Leaves out the grass drawn over Link's feet; the host draws the blades in front of him (light_blades.h).
   kLightScene_Blades = 128,
+  // With HideOvals: the painted shadows go, the ovals stay, for a host that casts no shadows of characters.
+  kLightScene_KeepOvals = 256,
   // The host draws the fires that stand somewhere, so the game's own flames there go.
   kLightScene_OwnFire = 512,
 };

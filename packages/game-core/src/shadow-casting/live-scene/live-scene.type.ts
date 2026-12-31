@@ -78,6 +78,8 @@ interface RoomState {
   burnt: Uint16Array | null;
   embers: readonly Ember[];
   lampMark: number;
+  hasLamps: boolean;
+  hasFire: boolean;
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;
