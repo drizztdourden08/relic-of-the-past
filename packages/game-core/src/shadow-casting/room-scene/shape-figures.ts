@@ -12,10 +12,11 @@ const shapeFigures = (base: GroundBase, { tiles, isStanding }: RoomLevels, figur
   const heights = base.heights.slice();
   for (const { cell, parts, width, tall } of figures) {
     const start = Math.floor(cell / ROOM_TILES) * TILE_PX * ROOM_SIDE + (cell % ROOM_TILES) * TILE_PX, partHeights = [0, PLATE_HEIGHT, tall];
-    const raised = isStanding[cell] === 1 ? STANDING_HEIGHT : 0, floor = (tiles[cell] ?? raised) - raised;
+    const raised = isStanding[cell] === 1 ? STANDING_HEIGHT : 0, floor = (Number(tiles[cell]) || raised) - raised;
     for (const [at, part] of parts.entries()) heights[start + Math.floor(at / width) * ROOM_SIDE + (at % width)] = floor + (partHeights[part] ?? 0);
   }
-  return { ...base, heights, plan: blurHeights(heights, ROOM_SIDE, ROOM_SIDE, STANDING_SOFT_PX) };
+  const change = blurHeights(heights.map((height, at) => height - (base.heights[at] ?? 0)), ROOM_SIDE, ROOM_SIDE, STANDING_SOFT_PX);
+  return { ...base, heights, plan: base.plan.map((height, at) => height + (change[at] ?? 0)) };
 };
 
 export { shapeFigures };
