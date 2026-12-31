@@ -1318,6 +1318,7 @@ The changes of the GBA version a seed can hold, as one setting block (`gba`). Ev
 - With the riddles on, the shuffle of the enemies leaves Buzzblobs, Crabs and Zols where they are, or an answer could be missing from the world.
 - "Palace for heroes only" counts only in a seed that holds the palace. The entrance then opens after Ganon, for 20 Rupees.
 - The other cave of the mimics and the closed hidden room change no rule: a green Eyegore falls to every weapon a mimic falls to while its eye is open, and no place and no hint of a seed lies in the hidden room.
+- The bee shop brings three shelves (`check-666` to `check-668`, slots 31 to 33). They have no switch of their own among the shops: they are open whenever the shop is, and the shop settings treat them like any other open shelf. `STANDARD_SLOTS` are the 31 shelves with a switch, `CANONICAL_SLOTS` all 34. Their sold counters lie at 0xF4F3, because the span at 0xF420 is full.
 - The riddles and the bee shop need the player's own second cartridge. The rest needs none.
 
 ## packages/randomizer/src/world/minigames/

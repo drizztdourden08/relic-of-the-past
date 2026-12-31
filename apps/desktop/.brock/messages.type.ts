@@ -10440,6 +10440,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-663.name': Record<never, never>;
     'record-checks:check-664.name': Record<never, never>;
     'record-checks:check-665.name': Record<never, never>;
+    'record-checks:check-666.name': Record<never, never>;
+    'record-checks:check-667.name': Record<never, never>;
+    'record-checks:check-668.name': Record<never, never>;
     'record-items:item-001.name': Record<never, never>;
     'record-items:item-002.name': Record<never, never>;
     'record-items:item-003.name': Record<never, never>;
@@ -10945,6 +10948,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-places:region-244.name': Record<never, never>;
     'record-places:region-245.name': Record<never, never>;
     'record-places:region-246.name': Record<never, never>;
+    'record-places:region-247.name': Record<never, never>;
     'record-screens:screen-001.name': Record<never, never>;
     'record-screens:screen-002.name': Record<never, never>;
     'record-screens:screen-003.name': Record<never, never>;
