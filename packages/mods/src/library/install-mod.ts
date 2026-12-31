@@ -1,15 +1,13 @@
 /* @layer packages @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
-import { RMOD_EXTENSION } from '../archive/rmod.constants';
 import type { OpenedRmod } from '../archive/rmod.type';
 import { aboutMod } from './about-mod';
 import { accessKeysOf } from './access-keys-of';
+import { archiveOf } from './archive-of';
 import { modFilesPath } from './mod-files-path';
 import { EARLIER_KEPT } from './mod-library.constants';
 import type { KeptVersion } from './mod-library.type';
 import { unpackMod } from './unpack-mod';
-
-const archiveOf = (id: string, version: string): string => modFilesPath(id, `${version}.${RMOD_EXTENSION}`);
 
 const installMod = async (files: FileStore, opened: OpenedRmod): Promise<void> => {
   const { mod: { id, manifest }, sha256, bytes } = opened;
@@ -23,4 +21,4 @@ const installMod = async (files: FileStore, opened: OpenedRmod): Promise<void> =
   for (const { version } of all.slice(EARLIER_KEPT + 1)) await files.remove(archiveOf(id, version)).catch(() => undefined);
 };
 
-export { archiveOf, installMod };
+export { installMod };

@@ -73,7 +73,7 @@
   "sprites-off": "Sprite packs are turned off in the settings, so you do not see its sprites.",
   "asks-more": "It asks for more than you allowed. Turn it on to read what.",
   "place": "Place {place} of {count}. The lowest mod has the last word.",
-  "off.crashed": "The app did not start well last time, so all mods are off for now.",
+  "off.crashed": "The app did not start well last time, so all mods are off.",
   "crashed.new": "New since the last good start, and turned off: {names, list}.",
   "crashed.go": "Turn on the others",
   "problem.not-a-mod": "This is not a mod.",

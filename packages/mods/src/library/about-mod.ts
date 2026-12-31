@@ -1,10 +1,9 @@
 /* @layer packages @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
+import { NOTHING_KNOWN } from './about-mod.constants';
 import { ABOUT_FILE } from './mod-library.constants';
 import type { ModAbout } from './mod-library.type';
 import { modFilesPath } from './mod-files-path';
-
-const NOTHING_KNOWN: ModAbout = { granted: [], kept: [] };
 
 const aboutMod = {
   read: async (files: Pick<FileStore, 'readText'>, id: string): Promise<ModAbout> => {

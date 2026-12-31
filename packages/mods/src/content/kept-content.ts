@@ -2,9 +2,8 @@
 import type { FileStore } from '@drizztdourden08/brock-core';
 import { modFilesPath } from '../library/mod-files-path';
 import { CONTENT_FILE } from './mod-content.constants';
+import { NO_CONTENT } from './kept-content.constants';
 import type { ModContent } from './mod-content.type';
-
-const NO_CONTENT: ModContent = { key: '', packs: [], claims: [] };
 
 const keptContent = async (files: Pick<FileStore, 'readText'>, modId: string): Promise<ModContent> => {
   const text = await files.readText(modFilesPath(modId, CONTENT_FILE)).catch(() => null);

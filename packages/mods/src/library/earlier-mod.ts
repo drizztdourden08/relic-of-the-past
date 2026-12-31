@@ -5,7 +5,7 @@ import { readRmod } from '../archive/read-rmod';
 import type { OpenedRmod } from '../archive/rmod.type';
 import { ModReadError } from '../read/mod-read-error';
 import { aboutMod } from './about-mod';
-import { archiveOf } from './install-mod';
+import { archiveOf } from './archive-of';
 
 const earlierMod = async (files: FileStore, id: string, version: string): Promise<OpenedRmod> => {
   const wanted = (await aboutMod.read(files, id)).kept.find((one) => one.version === version);

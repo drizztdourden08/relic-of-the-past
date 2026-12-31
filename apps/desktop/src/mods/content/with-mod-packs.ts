@@ -1,15 +1,16 @@
 /* @layer renderer-app @kind logic */
 import type { Profile } from '@app/profiles/types';
-import type { AppSettings } from '@app/settings.type';
 import { updateProfile } from '@app/storage/profile-store';
 import { useModsStore } from '@app/stores/mods-store';
+import type { ModsSettings } from '../run/mods-off-reason.type';
 import { readMods } from '../run/read-mods';
 import { checkStart } from '../start/check-start';
 import { startWatch } from '../start/start-watch';
-import { joinedPacks, modPackIds } from './joined-packs';
+import { joinedPacks } from './joined-packs';
 import { modContentsNow } from './mod-contents-now';
+import { modPackIds } from './mod-pack-ids';
 
-const withModPacks = async (profile: Profile, settings: AppSettings): Promise<Profile> => {
+const withModPacks = async (profile: Profile, settings: ModsSettings): Promise<Profile> => {
   if (profile.mods === undefined && profile.modNamePacks === undefined) return profile;
   if (!useModsStore.getState().read) await readMods();
   await checkStart(profile);

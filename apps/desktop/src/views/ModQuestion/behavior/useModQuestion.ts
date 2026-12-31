@@ -2,8 +2,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { toast, useProfilesStore, useSettings, useText } from '@drizztdourden08/brock-react';
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { modQuestions, useModQuestions } from '@app/mods/install/mod-questions';
+import { modQuestions } from '@app/mods/install/mod-questions';
 import { sayYes } from '@app/mods/install/say-yes';
+import { useModQuestions } from '@app/mods/install/useModQuestions';
 import type { AppSettings } from '@app/settings.type';
 import { useModsStore } from '@app/stores/mods-store';
 import { shownQuestion } from './shown-question';

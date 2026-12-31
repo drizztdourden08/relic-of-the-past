@@ -14,7 +14,7 @@ const sayYes = async ({ mod, opened }: ModQuestion): Promise<void> => {
   } else {
     await putInPlace(opened);
   }
-  if (mod.manifest.adds.content.some(({ kind }) => kind === 'sprites')) await showSpritePacks();
+  if (mod.manifest.adds.content.some(({ kind }) => kind === 'sprites')) showSpritePacks();
   await setModOn(mod.id, true);
 };
 

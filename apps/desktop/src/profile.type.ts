@@ -11,6 +11,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     namePacks?: string[];
     spritePacks?: string[];
     mods?: string[];
+    modNamePacks?: string[];
     race?: RaceSetup;
     raceLobby?: ProfileRaceLobby;
     raceRoom?: ProfileRaceRoom;
@@ -32,6 +33,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     namePacks?: string[] | null;
     spritePacks?: string[] | null;
     mods?: string[] | null;
+    modNamePacks?: string[] | null;
     raceLobby?: ProfileRaceLobby;
   }
 }

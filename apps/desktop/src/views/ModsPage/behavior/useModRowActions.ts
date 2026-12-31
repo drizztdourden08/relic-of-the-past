@@ -11,7 +11,7 @@ import type { FoundModRowProps } from '../ModsPage.type';
 import type { RowNote } from './mod-list.type';
 
 const actionOf = (id: string, { swapWith, showsSprites }: RowNote, t: ReturnType<typeof useT>): ModRowNote['action'] => {
-  if (showsSprites === true) return { label: t('mods:show-sprites'), run: () => void showSpritePacks() };
+  if (showsSprites === true) return { label: t('mods:show-sprites'), run: showSpritePacks };
   return swapWith === undefined ? null : { label: t('mods:swap'), run: () => void swapMods(id, swapWith) };
 };
 
@@ -23,14 +23,14 @@ const useModRowActions = ({ mod: { id, manifest: { name } }, place, count, notes
     toast(t('mods:install-failed', { name, reason: error instanceof Error ? error.message : String(error) }), { variant: 'danger' });
   }, [name, t]);
 
-  const buttons = useMemo((): ModRowButton[] => [
-    ...(place === null || count < 2 ? [] : [
+  const buttons = useMemo((): ModRowButton[] => {
+    const order: ModRowButton[] = place === null || count < 2 ? [] : [
       { id: 'up', label: t('mods:earlier'), icon: 'arrow-up', disabled: place === 1, run: () => onSwapNext(id, -1) },
       { id: 'down', label: t('mods:later'), icon: 'arrow-down', disabled: place === count, run: () => onSwapNext(id, 1) },
-    ]),
-    ...earlier.map(({ version }) => ({ id: version, label: t('mods:back-to', { version }), icon: 'history', run: () => { goBackMod(id, version).catch(fail); } })),
-    { id: 'remove', label: t('mods:remove'), icon: 'trash-2', run: () => setRemoving(true) },
-  ], [count, earlier, fail, id, onSwapNext, place, t]);
+    ];
+    const versions = earlier.map(({ version }): ModRowButton => ({ id: version, label: t('mods:back-to', { version }), icon: 'history', run: () => { goBackMod(id, version).catch(fail); } }));
+    return [...order, ...versions, { id: 'remove', label: t('mods:remove'), icon: 'trash-2', run: () => setRemoving(true) }];
+  }, [count, earlier, fail, id, onSwapNext, place, t]);
 
   const shownNotes = useMemo(() => notes.map((note) => ({ tone: note.tone, text: note.text, action: actionOf(id, note, t) })), [id, notes, t]);
 
