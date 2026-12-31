@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { wasmStreamBareFrame, wasmStreamFrame } from '@rotp/game-core';
+import { wasmFreeOriginalFrame, wasmStreamBareFrame, wasmStreamFrame } from '@rotp/game-core';
 import type { StreamPicture } from '@rotp/game-core';
 import { BINARY_KIND } from '@rotp/stream-views';
 import type { PictureKind } from '@rotp/stream-views';
@@ -8,6 +8,7 @@ import { NO_FRAMES } from '../stream-feed.constants';
 import type { FeedPort, FrameTap, FrameWish, Stop } from '../stream-feed.type';
 import { glowFrameNow } from './glow-frame-now';
 import { createFramePacker } from './create-frame-packer';
+import { wholeFrame } from './whole-frame';
 
 const createFrameTap = (port: FeedPort): FrameTap => {
   const state: { stop: Stop | null; wish: FrameWish; serial: number; glowSerial: number } = {
@@ -22,15 +23,16 @@ const createFrameTap = (port: FeedPort): FrameTap => {
     const glow = glowFrameNow();
     if (glow === null || glow.serial === state.glowSerial) return;
     state.glowSerial = glow.serial;
-    post(BINARY_KIND.clean, glow);
+    post(BINARY_KIND.clean, wholeFrame(glow, true));
   };
   const onBeat = (): void => {
     const drawn = wasmStreamFrame();
     if (drawn === null || drawn.serial === state.serial) return;
     state.serial = drawn.serial;
     postGlow();
-    if (state.wish.frames) post(BINARY_KIND.frame, drawn);
-    if (state.wish.bare) post(BINARY_KIND.bare, wasmStreamBareFrame(drawn));
+    const picture = wholeFrame(drawn);
+    if (state.wish.frames) post(BINARY_KIND.frame, picture);
+    if (state.wish.bare) post(BINARY_KIND.bare, wasmStreamBareFrame(picture));
   };
   return {
     watch: ({ frames, bare }) => {
@@ -40,6 +42,7 @@ const createFrameTap = (port: FeedPort): FrameTap => {
       state.serial = 0;
       state.glowSerial = 0;
       state.stop = frames || bare ? streamPulse.beat(onBeat) : null;
+      if (state.stop === null) wasmFreeOriginalFrame();
     },
   };
 };

@@ -53,7 +53,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   renderIntoNotch: true,
 
   autoSkipDialog: false,
-  prefillFileName: false,
+  prefillFileName: true,
   extendedLetters: true,
   namesInTrackers: false,
   langMenuScreens: true,
@@ -171,6 +171,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
 
   fileSelectLook: 'match',
+  nameKeyboard: 'modern',
   titleScreen: 'reimagined',
   originalTitle: 'us',
   titleMotion: 'drifting',

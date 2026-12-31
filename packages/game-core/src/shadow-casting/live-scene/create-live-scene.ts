@@ -7,6 +7,7 @@ import type { CoreRoom } from '../core-frame';
 import { createClock, nightShare, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
+import { createArrival } from './create-arrival';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
@@ -24,7 +25,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer, builder);
   const mixer = createLightMixer(), clock = createClock();
-  const inside = createLiveRoom(renderer, mixer);
+  const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() });
 
   const follow = ({ project, core, time }: LiveFrame): void => {
     const isWanted = weatherNow.at(time).grove === 0 && isSeen(core);
