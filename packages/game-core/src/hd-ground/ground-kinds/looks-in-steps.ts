@@ -5,10 +5,11 @@ import { BEHIND_BIT, PALETTE_ROW_MASK, PALETTE_SHIFT } from '../../shadow-castin
 import { hasDryLand } from '../ground-surfaces';
 import { correctedPictures } from './corrected-pictures';
 import { LOOKS_PER_STEP, ROW_COLORS, WORD_SPAN } from './ground-kinds.constants';
-import { groundBehind, withGround } from './ground-behind';
+import { groundBehind } from './ground-behind';
 import type { LookRules, Looks, LooksWanted, TileLook } from './ground-kinds.type';
 import { paletteFacts } from './palette-facts';
 import { tileLook } from './tile-look';
+import { withGround } from './with-ground';
 
 const looksInSteps = (tiles: AreaTiles, { pairs, parts, hasDry }: LooksWanted): (() => Looks | null) => {
   const { cols, rows, stride, words, cgram: palette } = tiles;

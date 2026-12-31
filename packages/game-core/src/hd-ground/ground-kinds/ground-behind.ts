@@ -1,10 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { BEHIND_BIT } from '../../shadow-casting/area-tiles/area-tiles.constants';
-import { SURFACE_BYTES } from '../ground-surfaces';
 import { CLIFF_ROW, FRINGE_INK, FRINGE_INKS_IN_TREE, GRASS_INK, INKS_PER_ROW, LIP_INK, LIP_INK_IN_TREE } from './ground-kinds.constants';
 import type { TileLook } from './ground-kinds.type';
-
-const isBehind = (ink: number): boolean => (ink & BEHIND_BIT) !== 0;
+import { isBehind } from './is-behind';
 
 const isSameInk = (own: number, ground: number): boolean => {
   const ink = own % INKS_PER_ROW, wanted = ground % INKS_PER_ROW;
@@ -21,11 +19,4 @@ const groundBehind = (picture: Uint8Array, looks: Iterable<TileLook>): TileLook 
   return null;
 };
 
-const withGround = (own: TileLook, picture: Uint8Array, ground: TileLook): TileLook => {
-  const pick = (mine: Uint8Array, other: Uint8Array): Uint8Array => mine.map((value, at) => (isBehind(picture[at] ?? 0) ? other[at] ?? 0 : value));
-  const nothing = new Uint8Array(picture.length * SURFACE_BYTES), marks = (own.marks ?? nothing).slice();
-  for (const [at, ink] of picture.entries()) if (isBehind(ink)) marks.set((ground.marks ?? nothing).subarray(at * SURFACE_BYTES, (at + 1) * SURFACE_BYTES), at * SURFACE_BYTES);
-  return { ...own, marks, kinds: pick(own.kinds, ground.kinds), clean: pick(own.entries, ground.entries) };
-};
-
-export { groundBehind, withGround };
+export { groundBehind };
