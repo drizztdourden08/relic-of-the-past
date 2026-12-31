@@ -59,5 +59,7 @@
   "sprite.hint": "スプライトはデータ > キャラクタースタジオで管理します。すぐに反映されます。",
   "sprite.loading": "スプライトを読み込み中...",
   "disabled.language-graphics": "この言語のROMのインポートが必要です",
-  "hud.layout.edit": "レイアウトを編集"
+  "hud.layout.edit": "レイアウトを編集",
+  "disabled.second-cartridge": "GBAのROMの取り込みが必要です",
+  "disabled.gba-seed": "シードの設定で決まっています"
 }

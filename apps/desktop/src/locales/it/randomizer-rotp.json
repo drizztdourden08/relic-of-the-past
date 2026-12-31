@@ -259,7 +259,7 @@
   "palace.files-missing": "Questo seed include il Palazzo della Spada Quadrupla e i suoi file mancano. Importa una ROM GBA in Dati, ROM.",
   "palace.vanilla-safe": "Questo seed include il Palazzo della Spada Quadrupla e in questo profilo Originale sicuro è attivo. Disattiva Originale sicuro.",
   "palace.state.files-missing": "Questo salvataggio è stato fatto nel Palazzo della Spada Quadrupla e i suoi file mancano. Importa una ROM GBA in Dati, ROM, poi caricalo di nuovo.",
-  "palace.state.off": "Questo salvataggio è stato fatto nel Palazzo della Spada Quadrupla e il palazzo è disattivato in questo profilo. Attiva Dungeon extra nella pagina GBA delle impostazioni, poi caricalo di nuovo.",
+  "palace.state.off": "Questo salvataggio è stato fatto nel Palazzo della Spada Quadrupla e il palazzo è disattivato in questo profilo. Attivalo nella pagina GBA delle impostazioni, poi carica di nuovo il salvataggio.",
   "palace.state.vanilla-safe": "Questo salvataggio è stato fatto nel Palazzo della Spada Quadrupla e in questo profilo Originale sicuro è attivo. Disattiva Originale sicuro, poi caricalo di nuovo.",
   "palace.file.files-missing": "Mancano i file del Palazzo della Spada Quadrupla. Il gioco parte senza il palazzo e i tuoi progressi lì restano salvati. Importa una ROM GBA in Dati, ROM."
 }

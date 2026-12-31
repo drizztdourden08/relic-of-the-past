@@ -59,5 +59,7 @@
   "sprite.hint": "Gerencie sprites em Dados > Estúdio de personagens. Vale na hora.",
   "sprite.loading": "Carregando sprites...",
   "disabled.language-graphics": "Requer uma ROM neste idioma importada",
-  "hud.layout.edit": "Editar layouts"
+  "hud.layout.edit": "Editar layouts",
+  "disabled.second-cartridge": "Requer uma ROM de GBA importada",
+  "disabled.gba-seed": "Definido pelas opções da seed"
 }

@@ -3,7 +3,7 @@
   "developer-tools-enabled.label": "Modo desenvolvedor",
   "developer-tools-enabled.description": "Ativa as ferramentas de desenvolvedor.",
   "experimental-features-enabled.label": "Recursos experimentais",
-  "experimental-features-enabled.description": "Ativa recursos inacabados: o Editor de layout do HUD, as configurações de GBA e o jogo online do Archipelago. Desligar isto também desliga a masmorra extra.",
+  "experimental-features-enabled.description": "Ativa recursos inacabados: o Editor de layout do HUD e o jogo online do Archipelago.",
   "experimental-features-enabled.hint": "Requer Modo desenvolvedor.",
   "dev-navigation-data.label": "Dados de navegação",
   "dev-navigation-data.description": "Dados de salas, grade e sprites para o widget Local e navegação, o preenchimento por inundação e o simulador.",

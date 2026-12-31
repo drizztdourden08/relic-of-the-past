@@ -8,7 +8,7 @@ interface GameplaySettings {
   allowDiving: boolean;
   mirrorToDarkworld: boolean;
   collectItemsWithSword: boolean;
-  breakPotsWithSword: boolean;
+  breakPotsWithSword: readonly string[];
   disableLowHealthBeep: boolean;
   skipIntroOnKeypress: boolean;
   disableTelepathy: boolean;

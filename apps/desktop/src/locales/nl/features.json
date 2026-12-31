@@ -76,7 +76,7 @@
   "feature.collectItemsWithSword.label": "Items rapen met zwaard",
   "feature.collectItemsWithSword.message": "Laat je items (rupees, munitie enzovoort) rapen door ze met je zwaard te raken. Verandert de gevechtsflow, dus laat uit voor vanilla-pariteit.",
   "feature.breakPotsWithSword.label": "Potten breken met zwaard",
-  "feature.breakPotsWithSword.message": "Laat je potten kapotslaan en de inhoud pakken, in plaats van ze te bekijken. Versnelt het verzamelen van items, dus laat uit voor vanilla-pariteit.",
+  "feature.breakPotsWithSword.message": "De aangevinkte zwaarden breken potten als je ze slaat.",
   "feature.moreActiveBombs.label": "Meer actieve bommen",
   "feature.moreActiveBombs.message": "Verhoogt de bomlimiet zodat meer bommen tegelijk kunnen ontploffen. Niet in het originele spel, dus laat uit voor vanilla-pariteit.",
   "feature.disableLowHealthBeep.label": "Piep bij weinig leven uit",

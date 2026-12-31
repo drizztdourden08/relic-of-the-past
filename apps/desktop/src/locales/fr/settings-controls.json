@@ -59,5 +59,7 @@
   "sprite.hint": "Gérez les sprites dans Données > Studio de personnages. S'applique immédiatement.",
   "sprite.loading": "Chargement des sprites...",
   "disabled.language-graphics": "Nécessite l'importation d'une ROM dans cette langue",
-  "hud.layout.edit": "Modifier les dispositions"
+  "hud.layout.edit": "Modifier les dispositions",
+  "disabled.second-cartridge": "Demande une ROM GBA importée",
+  "disabled.gba-seed": "Fixé par les options de la seed"
 }

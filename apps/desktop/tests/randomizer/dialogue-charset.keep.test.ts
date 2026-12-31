@@ -1,8 +1,10 @@
 /* @layer tests @kind test */
 import { describe, expect, it } from 'vitest';
-import { compressStrings, kLanguages, kFontTypes } from '@rotp/asset-extraction';
-import { GLYPH_SLOTS, alphabetChars, dialogueCharsetOf, displayAlphabetOf, extraGlyphSlots, extraSlotOfToken, readableText, EXTRA_GLYPHS, extraGlyphTiles } from '@rotp/game-data';
-import { primary, secondary } from '@rotp/randomizer';
+import {
+  compressStrings, drawsJapaneseText, encodableTemplates, kLanguages, kFontTypes, randomizerTemplateTexts,
+} from '@rotp/asset-extraction';
+import { GLYPH_SLOTS, alphabetChars, bakedLetterTable, dialogueCharsetOf, displayAlphabetOf, extraGlyphSlots, extraSlotOfToken, readableText, EXTRA_GLYPHS, extraGlyphTiles } from '@rotp/game-data';
+import { primary, secondary, seedTextsOf } from '@rotp/randomizer';
 import { stripHighlight, toDialogueText, compressMarkedStrings } from '@rotp/game-core';
 import type { DialogueCharset } from '@rotp/game-data';
 import { required } from '@rotp/asset-extraction/testing';
@@ -172,5 +174,25 @@ describe('the extra glyphs are drawn as the font draws its own', { tags: ['criti
     expect(tiles[bodyPlane]).toBe(0b01111000);
     expect(tiles[edgePlane]).toBe(0b10000100);
     expect([...tiles.subarray(0, 16)].every((byte) => byte === 0)).toBe(true);
+  });
+});
+
+describe('the texts this project adds', { tags: ['critical'] }, () => {
+  const latin = ['de', 'fr', 'es', 'it', 'nl', 'pl', 'pt', 'sv'] as const;
+  const bare = (text: string): string => text.replace(/\{[a-zA-Z]+\}|[[\]]/g, '');
+
+  it('uses only signs the Japanese font has in the texts of a seed', () => {
+    expect(seedTextsOf('ja').filter((text) => !drawsJapaneseText(bare(text)))).toEqual([]);
+  });
+
+  it.each(latin)('uses only signs the font has or can be given in the texts of a seed in %s', (language) => {
+    const { texts, letters } = bakedLetterTable(seedTextsOf(language).map(bare), 'us');
+    const drawn = new Set([...alphabetChars(alphabetOf('us')), ...EXTRA_GLYPHS.map(({ char }) => char), ...letters]);
+    expect(texts.filter((text) => [...text].some((ch) => !drawn.has(ch)))).toEqual([]);
+  });
+
+  it.each(latin)('bakes every added line in %s and none of them in English', (language) => {
+    const { texts, glyphs } = bakedLetterTable(randomizerTemplateTexts(language), 'us');
+    expect(encodableTemplates(texts, 'us', glyphs)).toEqual(texts);
   });
 });
