@@ -26,6 +26,8 @@ The hardware shows a background from its second line on: the first row of a pict
 
 Behind a door the old place is a cover over the new one (`fluid_cover.c`). It opens around Link and sinks into black.
 
+With light, drawn ground or a season on, a canvas above all layers does this instead (`lit-cover`). It keeps the last finished picture and lets that one give way, so the land outside keeps its light and the first pictures of a new place stay hidden. The core hands it a share and an offset for every pixel (`WasmFluidCoverShares`). The black over what Link has not seen is laid on there too, after light and walls.
+
 ## The view
 
 The game's camera stays clamped to the area, because enemies wake by it. The drawn view follows Link freely and is only a shift of what is drawn (`fluid_view.c`). Sprites are kept as far beside the original picture as the widest shift needs.
@@ -33,6 +35,8 @@ The game's camera stays clamped to the area, because enemies wake by it. The dra
 ## What Link has not seen
 
 Inside a building the next room and the other half of a divided room are black until Link can see through the way there (`fluid_sight.c`). The sight is a straight line over the room's own walking kinds, so it ends at walls, shut doors and cracked walls, and a hidden way shows nothing before the game has opened it. Then the black goes from all of it within 20 frames (`fluid_veil.c`), and it stays uncovered as long as any of it is in the picture. A copy walks through that door by the game's own rules to load the room (`WasmFluidSleepInRoom`).
+
+A room behind an open door he is close to is loaded before he sees it and stays black. `roomsBeside()` names it with a share of 0, so the layers can prepare it.
 
 ## Stairs
 

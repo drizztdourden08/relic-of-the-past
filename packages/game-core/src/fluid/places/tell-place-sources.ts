@@ -13,6 +13,7 @@ const tellPlaceSources = ({ core, sleepers, isOpen }: PlacesParts, neighbours: N
     return { left: x, top: y, right: x + width, bottom: y + height };
   };
   placeSources.ahead = () => flight.lands();
+  placeSources.soon = () => flight.soon();
   placeSources.around = (by) => neighbours.around(pictureNow(core), by);
 };
 

@@ -18,6 +18,7 @@ static inline int FluidMin(int a, int b) { return a < b ? a : b; }
 static inline int FluidMax(int a, int b) { return a > b ? a : b; }
 
 // What each part keeps between two frames belongs to one run of the game. All of it goes when another begins.
+void Fluid_BorderForget(void);
 void Fluid_LeftForget(void);
 void Fluid_ReturnForget(void);
 void Fluid_CoverForget(void);
@@ -28,7 +29,16 @@ void Fluid_SightForget(void);
 void Fluid_SoundForget(void);
 void Fluid_BirdForget(void);
 
+// fluid_lock.c
+void Fluid_RestingPlace(int *x, int *y);
+void Fluid_LockToPicture(int *left, int *right, int *top, int *bottom);
+
+// fluid_border.c
+bool Fluid_BorderBegins(void);
+void Fluid_BorderCrossed(void);
+
 // fluid_world.c
+void Fluid_AskHostToKeep(int place);  // before anything of the place changes
 FluidRect Fluid_AreaRect(int head);
 uint16 Fluid_PlaceNow(void);      // an area by its number, a room by its number and kFluid_RoomPlace
 int Fluid_AreaNow(void);         // head of the loaded area without its world bit
@@ -43,6 +53,7 @@ void Fluid_PassFrames(int frames);  // the sleeping copy's part of them
 // fluid_view.c
 bool Fluid_BorderIsOpen(int from, int to);
 void Fluid_ViewPlace(int *x, int *y);  // top left corner of the 256 x 224 picture in the world: the player's own view, or the game's
+void Fluid_ViewHold(void);
 void Fluid_ViewSet(int x, int y);
 bool Fluid_MovesView(void);
 bool Fluid_ViewIsKnown(void);

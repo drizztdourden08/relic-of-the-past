@@ -16,6 +16,7 @@
 #include "../flight/flight.h"
 #include "fluid_bird_draw.h"
 #include "fluid_state.h"
+#include "oam_by_sprite.h"
 
 enum { kState_Choose = 5, kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kInTheAir = 0x20, kMountainPlace = 0,
        kMostEntries = 480, kFullLight = 15, kHurry = 4, kLandingCap = 400, kHudLayer = 4, kBirdKind = 0x27,
@@ -107,7 +108,9 @@ static void FlyOn(void) {
   if (s_frames % kCallFrames == 0) sound_effect_2 = kCall;
   TM_copy &= ~kHudLayer;
   StandCameraOn(at);
+  OamBySprite_Set(true);
   Sprite_Main();
+  OamBySprite_Set(false);
   BirdDraw_Frame();
   s_frames++;
   s_at += (filtered_joypad_H | filtered_joypad_L | joypad1H_last | joypad1L_last) & 0xc0 ? kHurry : 1;
