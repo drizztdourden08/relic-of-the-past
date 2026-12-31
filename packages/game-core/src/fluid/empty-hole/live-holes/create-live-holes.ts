@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { isIris } from '../../../shadow-casting/live-scene/is-iris';
 import { ROOM_PIXELS } from '../hole-mask';
 import { holeMoodOf } from '../hole-moods';
 import { createRoomKeeper } from './create-room-keeper';
@@ -12,8 +13,9 @@ const createLiveHoles = (): LiveHoles => {
   const keeper = createRoomKeeper();
   return {
     follow: (look) => {
-      const { core: { isFresh, mask, room }, colors: { brightness, palette }, left, top, time, drawnBox, quarters, below } = look;
-      if (!room || !isFresh || keepsGameBlack(room)) return null;
+      const { core, colors: { brightness, palette }, left, top, time, drawnBox, quarters, below } = look;
+      const { isFresh, mask, room } = core;
+      if (!room || !isFresh || isIris(core) || keepsGameBlack(room)) return null;
       const known = keeper.roomNow(room), { holes, index } = known;
       const corner = [left - (index % ROOM_GRID) * ROOM_PIXELS, top - Math.floor(index / ROOM_GRID) * ROOM_PIXELS] as const;
       known.pictures = Math.min(PICTURES_TO_SHOW, known.pictures + 1);
