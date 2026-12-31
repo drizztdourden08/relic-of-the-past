@@ -18,5 +18,6 @@ export type { HudPackSummary, InstalledGlyphSet, InstalledHudPack } from './stor
 export { importHudPack } from './store/import-hud-pack';
 export { listHudPacks } from './store/list-hud-packs';
 export { removeHudPack } from './store/remove-hud-pack';
+export { saveHudPack } from './store/save-hud-pack';
 export { repointHudLayout } from './store/repoint-hud-layout';
 export { slugHudPackId } from './store/slug-hud-pack-id';

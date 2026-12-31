@@ -82,5 +82,15 @@
   "problem.bad-file": "Un mod no puede contener este tipo de archivo: {detail}",
   "problem.bad-content": "No se puede leer un paquete del mod. {detail}",
   "touch.sprite-packs": "Activa los paquetes de sprites en los ajustes",
-  "show-sprites": "Activar los paquetes de sprites"
+  "show-sprites": "Activar los paquetes de sprites",
+  "adds.hud": "un HUD",
+  "adds.language": "un idioma",
+  "adds.character": "un personaje",
+  "adds.colours": "colores para la aplicación",
+  "clash.colours": "{count, plural, one {# color} other {# colores}}",
+  "offer.hud": "Trae un HUD. Lo encuentras en los ajustes del HUD.",
+  "offer.language": "Trae un idioma. Cambia cuando el juego vuelve a empezar.",
+  "offer.character": "Trae un personaje. Lo encuentras en los ajustes de gráficos.",
+  "offer.take": "Usarlo",
+  "problem.too-dark": "Un color es demasiado oscuro para leer: {detail}"
 }

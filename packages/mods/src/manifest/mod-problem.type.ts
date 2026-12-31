@@ -8,6 +8,7 @@ type ModProblem =
   | { kind: 'wrong-folder'; detail: string }
   | { kind: 'missing-file'; detail: string }
   | { kind: 'too-large'; detail: string }
+  | { kind: 'too-dark'; detail: string }
   | { kind: 'not-a-mod' }
   | { kind: 'damaged'; detail: string }
   | { kind: 'bad-file'; detail: string }

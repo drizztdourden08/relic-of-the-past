@@ -82,5 +82,15 @@
   "problem.bad-file": "Een mod mag dit soort bestand niet bevatten: {detail}",
   "problem.bad-content": "Een pakket in de mod is niet leesbaar. {detail}",
   "touch.sprite-packs": "Zet spritepakketten aan in de instellingen",
-  "show-sprites": "Spritepakketten aanzetten"
+  "show-sprites": "Spritepakketten aanzetten",
+  "adds.hud": "een HUD",
+  "adds.language": "een taal",
+  "adds.character": "een personage",
+  "adds.colours": "kleuren voor de app",
+  "clash.colours": "{count, plural, one {# kleur} other {# kleuren}}",
+  "offer.hud": "Hij brengt een HUD mee. Je vindt hem in de HUD-instellingen.",
+  "offer.language": "Hij brengt een taal mee. Die verandert als het spel opnieuw start.",
+  "offer.character": "Hij brengt een personage mee. Je vindt het in de grafische instellingen.",
+  "offer.take": "Gebruiken",
+  "problem.too-dark": "Een kleur is te donker om te lezen: {detail}"
 }

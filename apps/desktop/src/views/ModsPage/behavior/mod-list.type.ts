@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
-import type { Clash, FoundMod } from '@rotp/mods';
+import type { Clash, FoundMod, ModPack } from '@rotp/mods';
 import type { ModsState } from '@app/stores/mods-store';
 
 interface ListedMod {
@@ -22,6 +22,7 @@ interface RowNote {
   text: string;
   swapWith?: string;
   showsSprites?: boolean;
+  offers?: ModPack;
 }
 
 export type { ListedMod, RowFacts, RowNote };

@@ -82,5 +82,15 @@
   "problem.bad-file": "Diese Art von Datei darf ein Mod nicht enthalten: {detail}",
   "problem.bad-content": "Ein Paket im Mod ist nicht lesbar. {detail}",
   "touch.sprite-packs": "Schaltet Sprite-Pakete in den Einstellungen ein",
-  "show-sprites": "Sprite-Pakete einschalten"
+  "show-sprites": "Sprite-Pakete einschalten",
+  "adds.hud": "ein HUD",
+  "adds.language": "eine Sprache",
+  "adds.character": "eine Figur",
+  "adds.colours": "Farben für die App",
+  "clash.colours": "{count, plural, one {# Farbe} other {# Farben}}",
+  "offer.hud": "Er bringt ein HUD mit. Du findest es in den HUD-Einstellungen.",
+  "offer.language": "Er bringt eine Sprache mit. Sie wechselt, wenn das Spiel neu startet.",
+  "offer.character": "Er bringt eine Figur mit. Du findest sie in den Grafikeinstellungen.",
+  "offer.take": "Benutzen",
+  "problem.too-dark": "Eine Farbe ist zu dunkel zum Lesen: {detail}"
 }

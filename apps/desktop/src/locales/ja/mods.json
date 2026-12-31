@@ -82,5 +82,15 @@
   "problem.bad-file": "MODに入れられない種類のファイルです: {detail}",
   "problem.bad-content": "MODの中のパックを読み込めません。{detail}",
   "touch.sprite-packs": "設定でスプライトパックをオンにします",
-  "show-sprites": "スプライトパックをオンにする"
+  "show-sprites": "スプライトパックをオンにする",
+  "adds.hud": "HUD",
+  "adds.language": "言語",
+  "adds.character": "キャラクター",
+  "adds.colours": "アプリの色",
+  "clash.colours": "{count, plural, other {色#個}}",
+  "offer.hud": "HUDが含まれています。HUDの設定で選べます。",
+  "offer.language": "言語が含まれています。ゲームを次に始めたときに変わります。",
+  "offer.character": "キャラクターが含まれています。グラフィックの設定で選べます。",
+  "offer.take": "使う",
+  "problem.too-dark": "色が暗すぎて読めません: {detail}"
 }

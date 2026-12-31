@@ -10,6 +10,7 @@ interface Clash {
   sprites: number;
   rooms: number;
   names: number;
+  colours: number;
   music: boolean;
 }
 

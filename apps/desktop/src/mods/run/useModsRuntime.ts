@@ -2,7 +2,9 @@
 import { useEffect } from 'react';
 import { useLocale, useWindowKind } from '@drizztdourden08/brock-react';
 import { useModsStore } from '@app/stores/mods-store';
+import { useModPacks } from '../content/useModPacks';
 import { useModRules } from '../rules/useModRules';
+import { useModColours } from '../shell/useModColours';
 import { useModsStart } from '../start/useModsStart';
 import { readMods } from './read-mods';
 import { syncMods } from './sync-mods';
@@ -20,6 +22,8 @@ const useModsRuntime = (): void => {
 
   useSentToWindows();
   useModRules(main);
+  useModPacks(main);
+  useModColours();
 
   useEffect(() => { useModsStore.setState({ language: locale.slice(0, 2) }); }, [locale]);
 

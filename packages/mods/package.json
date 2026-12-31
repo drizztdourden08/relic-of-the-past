@@ -16,6 +16,7 @@
     "@rotp/mod-rules": "workspace:*",
     "@rotp/msu": "workspace:*",
     "@rotp/packs": "workspace:*",
+    "@rotp/roms": "workspace:*",
     "zod": "catalog:"
   }
 }

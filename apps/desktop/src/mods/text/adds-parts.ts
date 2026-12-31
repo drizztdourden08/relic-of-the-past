@@ -12,6 +12,10 @@ const addsParts = ({ adds }: FoundMod['manifest']): Text[] => {
     ...(has('sprites') ? [msg('mods:adds.sprites')] : []),
     ...(has('music') ? [msg('mods:adds.music')] : []),
     ...(has('names') ? [msg('mods:adds.names')] : []),
+    ...(has('hud') ? [msg('mods:adds.hud')] : []),
+    ...(has('language') ? [msg('mods:adds.language')] : []),
+    ...(has('character') ? [msg('mods:adds.character')] : []),
+    ...(Object.keys(adds.colours).length > 0 ? [msg('mods:adds.colours')] : []),
   ];
 };
 

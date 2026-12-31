@@ -10,7 +10,7 @@ import { useModsPage } from './behavior/useModsPage';
 const ModsPage = () => {
   const t = useT();
   const text = useText();
-  const { rows, count, broken, off, crashed, swapNext, drop, lookAgain, addExample, startOthers, openFolder } = useModsPage();
+  const { rows, count, broken, off, crashed, swapNext, take, drop, lookAgain, addExample, startOthers, openFolder } = useModsPage();
 
   return (
     <Stack gap="md">
@@ -24,7 +24,7 @@ const ModsPage = () => {
       {off !== null && off !== 'crashed' && <Callout tone="info">{t(`mods:off.${off}`)}</Callout>}
       {off === 'crashed' && crashed !== null && <CrashNotice fresh={crashed} onStart={startOthers} />}
       {rows.length === 0 && broken.length === 0 && <EmptyState title={t('mods:empty')} message={t('mods:empty.hint')} />}
-      {rows.map((row) => <FoundModRow key={row.mod.id} {...row} count={count} disabled={off !== null} onSwapNext={swapNext} />)}
+      {rows.map((row) => <FoundModRow key={row.mod.id} {...row} count={count} disabled={off !== null} onSwapNext={swapNext} onTake={take} />)}
       {broken.map(({ id, problem }) => <Callout key={id} tone="warning" title={id}>{text(problemText(problem))}</Callout>)}
     </Stack>
   );

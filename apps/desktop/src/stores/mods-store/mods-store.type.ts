@@ -17,6 +17,7 @@ interface ModsState {
   found: readonly ReadMod[];
   about: Readonly<Record<string, ModAbout>>;
   contents: Readonly<Record<string, ModContent>>;
+  packsOn: readonly string[];
   crashed: readonly string[] | null;
   running: readonly string[];
   stops: Readonly<Record<string, ModStop>>;

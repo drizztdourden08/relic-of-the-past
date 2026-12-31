@@ -5,19 +5,12 @@ import { ModReadError } from '../read/mod-read-error';
 import { MODS_DIR } from '../read/read-mod.constants';
 import type { FoundMod } from '../read/read-mod.type';
 import { CLAIMS_IN } from './claims-in.constants';
+import { contentKey } from './content-key';
 import { dropContent } from './drop-content';
 import { keptContent } from './kept-content';
 import { CONTENT_FILE, MOD_PACK_MARK } from './mod-content.constants';
 import type { ModContent, ModPack } from './mod-content.type';
 import { PUT_PACK } from './put-pack.constants';
-
-const keyOf = async (files: FileStore, { id, manifest }: FoundMod): Promise<string> => {
-  const parts = await Promise.all(manifest.adds.content.map(async ({ file }) => {
-    const stat = await files.stat(`${MODS_DIR}/${id}/${file}`).catch(() => null);
-    return `${file} ${stat?.bytes ?? 0} ${stat?.mtimeMs ?? 0}`;
-  }));
-  return [manifest.version, ...parts].join('\n');
-};
 
 const putAll = async (files: FileStore, { id, manifest }: FoundMod): Promise<Omit<ModContent, 'key'>> => {
   const packs: ModPack[] = [];
@@ -34,7 +27,7 @@ const putAll = async (files: FileStore, { id, manifest }: FoundMod): Promise<Omi
 const prepareContent = async (files: FileStore, mod: FoundMod): Promise<ModContent> => {
   const { id, manifest: { adds } } = mod;
   const kept = await keptContent(files, id);
-  const key = await keyOf(files, mod);
+  const key = await contentKey(files, mod);
   if (kept.key === key || (adds.content.length === 0 && kept.packs.length === 0)) return kept;
   await dropContent(files, id);
   const content: ModContent = { key, ...await putAll(files, mod) };

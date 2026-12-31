@@ -12,6 +12,9 @@ const MOD_PACK_RE = {
   sprites: /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.rspr$/,
   music: /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.msul$/,
   names: /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.rnames$/,
+  hud: /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.rhud$/,
+  language: /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.rlang$/,
+  character: /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.rsp$/,
 } as const;
 const MOD_FILE_RE = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.js$/;
 
@@ -21,9 +24,10 @@ const MOD_LIST_LIMITS = { settings: 60, pages: 20, actions: 30, options: 20, acc
 const MOD_LEVELS = ['content', 'boxed'] as const;
 const MOD_PLACES = ['page', 'window'] as const;
 const MOD_ACTION_PLACES = ['menu', 'title-bar'] as const;
+const MOD_COLOUR_RE = /^#[0-9a-f]{6}$/;
 const MOD_ICON_RE = /^[a-z][a-z0-9-]{0,39}$/;
 
 export {
-  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE, MOD_LEVELS, MOD_LIST_LIMITS,
+  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE, MOD_LEVELS, MOD_LIST_LIMITS,
   MOD_MANIFEST_FILE, MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
 };

@@ -2,7 +2,7 @@
 import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
 import {
-  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
+  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
   MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
 } from './mod-manifest.constants';
 
@@ -41,7 +41,14 @@ const content = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('sprites'), file: z.string().regex(MOD_PACK_RE.sprites) }),
   z.strictObject({ kind: z.literal('music'), file: z.string().regex(MOD_PACK_RE.music) }),
   z.strictObject({ kind: z.literal('names'), file: z.string().regex(MOD_PACK_RE.names) }),
+  z.strictObject({ kind: z.literal('hud'), file: z.string().regex(MOD_PACK_RE.hud) }),
+  z.strictObject({ kind: z.literal('language'), file: z.string().regex(MOD_PACK_RE.language) }),
+  z.strictObject({ kind: z.literal('character'), file: z.string().regex(MOD_PACK_RE.character) }),
 ]);
+
+const colour = z.string().toLowerCase().regex(MOD_COLOUR_RE).optional();
+
+const colours = z.strictObject({ primary: colour, secondary: colour, tertiary: colour, 'gradient-from': colour, 'gradient-to': colour });
 
 const need = z.strictObject({ id: z.string().regex(MOD_ID_RE), version: z.string().regex(MOD_VERSION_RE) });
 
@@ -65,6 +72,7 @@ const modManifestSchema = z.strictObject({
     pages: z.array(page).max(MOD_LIST_LIMITS.pages).default([]),
     actions: z.array(action).max(MOD_LIST_LIMITS.actions).default([]),
     content: z.array(content).max(MOD_LIST_LIMITS.content).default([]),
+    colours: colours.default({}),
   }),
   app: file.optional(),
   rules: file.optional(),

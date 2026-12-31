@@ -2,7 +2,10 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { hostApi, useProfilesStore, useSettings, useText } from '@drizztdourden08/brock-react';
 import { clashesOf } from '@rotp/mods';
+import type { ModPack } from '@rotp/mods';
 import type { AppSettings } from '@app/settings.type';
+import { useHudLayoutSetting } from '@app/hud-layout-editing/useHudLayoutSetting';
+import { takePack } from '@app/mods/content/take-pack';
 import { askForFile } from '@app/mods/install/ask-for-file';
 import { swapMods } from '@app/mods/order/swap-mods';
 import { addExampleMod } from '@app/mods/run/add-example-mod';
@@ -42,6 +45,8 @@ const useModsPage = () => {
   const drop = useCallback((files: File[]) => {
     void (async () => { for (const file of files) await askForFile(file.name, new Uint8Array(await file.arrayBuffer()), text); })();
   }, [text]);
+  const { inUse: { choose } } = useHudLayoutSetting();
+  const take = useCallback((pack: ModPack) => void takePack(pack, choose), [choose]);
   const lookAgain = useCallback(() => void readMods(), []);
   const addExample = useCallback(() => void addExampleMod().then(readMods), []);
   const startOthers = useCallback(() => { void startWatch.begin(on).then(() => useModsStore.setState({ crashed: null })); }, [on]);
@@ -50,7 +55,7 @@ const useModsPage = () => {
 
   return {
     rows, count: on.length, broken: found.flatMap((one) => (one.ok ? [] : [one])), off: modsOffReason(profile, settings, crashed !== null), crashed,
-    swapNext, drop, lookAgain, addExample, startOthers, openFolder,
+    swapNext, take, drop, lookAgain, addExample, startOthers, openFolder,
   };
 };
 

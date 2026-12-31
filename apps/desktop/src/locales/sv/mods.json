@@ -82,5 +82,15 @@
   "problem.bad-file": "En modd får inte innehålla den här typen av fil: {detail}",
   "problem.bad-content": "Ett paket i modden går inte att läsa. {detail}",
   "touch.sprite-packs": "Slår på spritepaket i inställningarna",
-  "show-sprites": "Slå på spritepaket"
+  "show-sprites": "Slå på spritepaket",
+  "adds.hud": "en HUD",
+  "adds.language": "ett språk",
+  "adds.character": "en figur",
+  "adds.colours": "färger för appen",
+  "clash.colours": "{count, plural, one {# färg} other {# färger}}",
+  "offer.hud": "Den har med en HUD. Du hittar den i HUD-inställningarna.",
+  "offer.language": "Den har med ett språk. Det ändras när spelet startar igen.",
+  "offer.character": "Den har med en figur. Du hittar den i grafikinställningarna.",
+  "offer.take": "Använd",
+  "problem.too-dark": "En färg är för mörk för att läsa: {detail}"
 }

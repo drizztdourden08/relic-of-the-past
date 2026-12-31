@@ -82,5 +82,15 @@
   "problem.bad-file": "A mod may not hold this kind of file: {detail}",
   "problem.bad-content": "A pack in the mod cannot be read. {detail}",
   "touch.sprite-packs": "Turns on sprite packs in the settings",
-  "show-sprites": "Turn on sprite packs"
+  "show-sprites": "Turn on sprite packs",
+  "adds.hud": "a HUD",
+  "adds.language": "a language",
+  "adds.character": "a character",
+  "adds.colours": "colours for the app",
+  "clash.colours": "{count, plural, one {# colour} other {# colours}}",
+  "offer.hud": "It brings a HUD. You find it in the HUD settings.",
+  "offer.language": "It brings a language. It changes when the game starts again.",
+  "offer.character": "It brings a character. You find it in the graphics settings.",
+  "offer.take": "Use it",
+  "problem.too-dark": "A colour is too dark to read on: {detail}"
 }

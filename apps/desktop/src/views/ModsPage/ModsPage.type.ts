@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
-import type { FoundMod, KeptVersion } from '@rotp/mods';
+import type { useT } from '@drizztdourden08/brock-react';
+import type { FoundMod, KeptVersion, ModPack } from '@rotp/mods';
 import type { RowNote } from './behavior/mod-list.type';
 
 interface FoundModRowProps {
@@ -10,6 +11,13 @@ interface FoundModRowProps {
   earlier: readonly KeptVersion[];
   disabled: boolean;
   onSwapNext: (id: string, step: -1 | 1) => void;
+  onTake: (pack: ModPack) => void;
+}
+
+interface RowTools {
+  id: string;
+  t: ReturnType<typeof useT>;
+  onTake: (pack: ModPack) => void;
 }
 
 interface CrashNoticeProps {
@@ -23,4 +31,4 @@ interface RemoveModDialogProps {
   onCancel: () => void;
 }
 
-export type { CrashNoticeProps, FoundModRowProps, RemoveModDialogProps };
+export type { CrashNoticeProps, FoundModRowProps, RemoveModDialogProps, RowTools };

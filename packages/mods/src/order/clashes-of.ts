@@ -7,7 +7,7 @@ const sharedBy = (winner: Claimant, loser: Claimant): Clash | null => {
   const shared = winner.claims.filter((claim) => theirs.has(claim));
   if (shared.length === 0) return null;
   const count = (mark: string): number => shared.filter((claim) => claim.startsWith(mark)).length;
-  return { winner: winner.id, loser: loser.id, sprites: count('sprite:'), rooms: count('room:'), names: count('name:'), music: shared.includes(MUSIC_CLAIM) };
+  return { winner: winner.id, loser: loser.id, sprites: count('sprite:'), rooms: count('room:'), names: count('name:'), colours: count('colour:'), music: shared.includes(MUSIC_CLAIM) };
 };
 
 const clashesOf = (ordered: readonly Claimant[]): Clash[] =>

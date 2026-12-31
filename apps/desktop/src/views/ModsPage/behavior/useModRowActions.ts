@@ -7,15 +7,16 @@ import { goBackMod } from '@app/mods/install/go-back-mod';
 import { takeAwayMod } from '@app/mods/install/take-away-mod';
 import { turnMod } from '@app/mods/install/turn-mod';
 import { swapMods } from '@app/mods/order/swap-mods';
-import type { FoundModRowProps } from '../ModsPage.type';
+import type { FoundModRowProps, RowTools } from '../ModsPage.type';
 import type { RowNote } from './mod-list.type';
 
-const actionOf = (id: string, { swapWith, showsSprites }: RowNote, t: ReturnType<typeof useT>): ModRowNote['action'] => {
+const actionOf = ({ id, t, onTake }: RowTools, { swapWith, showsSprites, offers }: RowNote): ModRowNote['action'] => {
+  if (offers !== undefined) return { label: t('mods:offer.take'), run: () => onTake(offers) };
   if (showsSprites === true) return { label: t('mods:show-sprites'), run: showSpritePacks };
   return swapWith === undefined ? null : { label: t('mods:swap'), run: () => void swapMods(id, swapWith) };
 };
 
-const useModRowActions = ({ mod: { id, manifest: { name } }, place, count, notes, earlier, onSwapNext }: FoundModRowProps) => {
+const useModRowActions = ({ mod: { id, manifest: { name } }, place, count, notes, earlier, onSwapNext, onTake }: FoundModRowProps) => {
   const t = useT();
   const [removing, setRemoving] = useState(false);
 
@@ -32,7 +33,7 @@ const useModRowActions = ({ mod: { id, manifest: { name } }, place, count, notes
     return [...order, ...versions, { id: 'remove', label: t('mods:remove'), icon: 'trash-2', run: () => setRemoving(true) }];
   }, [count, earlier, fail, id, onSwapNext, place, t]);
 
-  const shownNotes = useMemo(() => notes.map((note) => ({ tone: note.tone, text: note.text, action: actionOf(id, note, t) })), [id, notes, t]);
+  const shownNotes = useMemo(() => notes.map((note) => ({ tone: note.tone, text: note.text, action: actionOf({ id, t, onTake }, note) })), [id, notes, onTake, t]);
 
   const turn = useCallback((next: boolean) => void turnMod(id, next), [id]);
   const stay = useCallback(() => setRemoving(false), []);

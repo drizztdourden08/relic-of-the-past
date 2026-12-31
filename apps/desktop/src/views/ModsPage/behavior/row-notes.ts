@@ -4,6 +4,7 @@ import { asksMore, missingNeeds } from '@rotp/mods';
 import type { Clash } from '@rotp/mods';
 import { clashText } from '@app/mods/text/clash-text';
 import type { RowFacts, RowNote } from './mod-list.type';
+import { OFFER_NAMES } from './row-notes.constants';
 import { stopText } from './stop-text';
 
 const nameIn = ({ state }: RowFacts, id: string): string => {
@@ -39,7 +40,11 @@ const rowNotes = (facts: RowFacts): RowNote[] => {
     ...(has('sprites') && !spritesShown ? [{ tone: 'warning' as const, text: text(msg('mods:sprites-off')), showsSprites: true }] : []),
   ];
   const later: RowNote[] = has('music') || has('names') ? [{ tone: 'info', text: text(msg('mods:next-start')) }] : [];
-  return [...needNotes(facts), ...plain, ...clashes.filter(({ winner, loser }) => winner === id || loser === id).map((clash) => clashNote(facts, clash)), ...later];
+  const offers = (state.contents[id]?.packs ?? []).flatMap((pack): RowNote[] => {
+    const name = OFFER_NAMES[pack.kind];
+    return name === undefined ? [] : [{ tone: 'info', text: text(msg(`mods:offer.${name}`)), offers: pack }];
+  });
+  return [...needNotes(facts), ...plain, ...offers, ...clashes.filter(({ winner, loser }) => winner === id || loser === id).map((clash) => clashNote(facts, clash)), ...later];
 };
 
 export { rowNotes };

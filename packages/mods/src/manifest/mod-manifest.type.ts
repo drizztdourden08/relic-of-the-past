@@ -10,10 +10,12 @@ type ModPage = ModManifest['adds']['pages'][number];
 
 type ModAction = ModManifest['adds']['actions'][number];
 
+type ModColours = ModManifest['adds']['colours'];
+
 type ModContentFile = ModManifest['adds']['content'][number];
 
 type ModNeed = ModManifest['needs'][number];
 
 type ModValue = ModSetting['initial'];
 
-export type { ModAction, ModContentFile, ModManifest, ModNeed, ModPage, ModSetting, ModValue };
+export type { ModAction, ModColours, ModContentFile, ModManifest, ModNeed, ModPage, ModSetting, ModValue };
