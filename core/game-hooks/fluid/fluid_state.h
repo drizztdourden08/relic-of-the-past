@@ -7,7 +7,8 @@
 #include "smoke.h"
 
 enum { kFluid_AreaPixels = 512, kFluid_WorldPixels = 4096, kFluid_FeetX = 8, kFluid_FeetY = 16, kFluid_Sprites = 16,
-       kFluid_OutdoorBlocks = 0x1000, kFluid_RoomPlace = 0x1000 };
+       kFluid_OutdoorBlocks = 0x1000, kFluid_RoomPlace = 0x1000, kFluid_Cuts = 128,
+       kFluid_TwoCrossings = 103 };  // frames a way over a border and back takes in the original
 
 typedef struct {
   int x, y, w, h;
@@ -24,6 +25,7 @@ int Fluid_AreaAt(int x, int y);  // head of the area that holds a point of the w
 bool Fluid_OutdoorsInPlay(void);
 bool Fluid_IsHidden(void);       // true while the frames of a change run between two pictures
 uint32 Fluid_ShownFrames(void);  // frames of the game a player has seen
+void Fluid_PassFrames(int frames);  // the sleeping copy's part of them
 
 // fluid_view.c
 bool Fluid_BorderIsOpen(int from, int to);
@@ -32,6 +34,7 @@ void Fluid_ViewSet(int x, int y);
 bool Fluid_MovesView(void);
 bool Fluid_ViewIsKnown(void);
 void Fluid_ViewFollow(void);
+void Fluid_ViewGlide(int from_x, int from_y, float share);  // from a corner to where the game's camera stands
 void Fluid_ViewMove(int x, int y);  // the picture stays, the world under it is another one
 
 // fluid_sleep.c
@@ -39,37 +42,52 @@ bool Fluid_IsSleeping(void);
 
 // fluid_left.c: what stood where when the player left a place, and the walk home of what lived there
 typedef struct {
-  uint16 block;  // its starting place in the game's own numbers
-  uint16 x, y;   // where it was
+  uint16 block;  // its starting place outdoors in the game's own numbers, its number in the room indoors
+  uint16 x, y, home_x, home_y;
   uint8 type;
 } FluidLeftSprite;
+
+// Ground that is changed for a while: one block of an area, or the four tiles of a pot, in the order of the room.
+typedef struct {
+  uint16 at, cut[4], whole[4];
+  uint8 cut_kind[4], whole_kind[4];
+} FluidCut;
 
 typedef struct {
   bool known;
   uint16 place;
-  uint32 left_at;
-  int count, cut_count;
+  uint32 left_at, settles_at;  // from |settles_at| on everything is as the game loads it
+  int count, cut_count, drop_count;
   FluidLeftSprite sprites[kFluid_Sprites];
   uint8 was_there[0x200];
-  uint16 cut_pos[128], cut_word[128];
-  int drop_count;
+  FluidCut cuts[kFluid_Cuts];
   uint16 drop_x[kFluid_Sprites], drop_y[kFluid_Sprites];  // what lay on the ground for a while only
 } FluidLeftPlace;
 
 void Fluid_NoteLeaving(uint16 place);
 FluidLeftPlace *Fluid_LeftPlace(uint16 place);
-void Fluid_HomeOf(uint16 block, int *x, int *y);
+uint16 Fluid_BlockOf(int k);  // 0xffff for what does not belong to the place
 bool Fluid_WalkHome(const FluidLeftSprite *s, int frames, int *x, int *y);  // true once it is home
 bool Fluid_IsPassingDrop(int k);  // something to pick up that does not lie there for good
 
 // fluid_return.c
-void Fluid_NoteArrival(uint16 place);
+void Fluid_NoteArrival(void);
 void Fluid_ReturnFrame(void);
-bool Fluid_IsAway(int k);  // not back yet: for the player it is not in the place
+void Fluid_SleepBegin(uint16 place);  // the sleeping copy: everything goes home, and what is missing comes back
+bool Fluid_SleepFrame(void);          // true while its enemies are on their way
+bool Fluid_IsAway(int k);             // not back yet: for the player it is not in the place
+
+// fluid_ground.c
+void Fluid_NoteWholeGround(void);  // right after the game has loaded a place
+void Fluid_NoteCuts(FluidLeftPlace *p);
+void Fluid_RefreshCuts(FluidLeftPlace *p);  // after a new load: what is whole now, and what was changed for good
+void Fluid_LayCut(const FluidCut *cut, bool is_whole);
+bool Fluid_CutIsNear(const FluidCut *cut);
+void Fluid_CutCorner(const FluidCut *cut, int *x, int *y);
 
 // fluid_regrow.c
-void Fluid_CutAgain(const FluidLeftPlace *p);
-bool Fluid_RegrowFrame(const FluidLeftPlace *p, uint32 back_at);
+void Fluid_RegrowBegin(const FluidLeftPlace *p, bool is_whole_now);
+bool Fluid_RegrowFrame(const FluidLeftPlace *p);
 
 // fluid_body.c
 typedef struct {
@@ -77,12 +95,18 @@ typedef struct {
   uint8 width, height;
 } FluidBody;
 
-FluidBody Fluid_UsualBody(int x, int y);           // for a sprite at |x|, |y| that has not drawn yet
-FluidBody Fluid_DrawnBody(int k, bool hide);       // right after sprite |k| has drawn; |hide| takes the drawing back
+FluidBody Fluid_UsualBody(int x, int y);      // for a sprite at |x|, |y| that has not drawn yet
+FluidBody Fluid_DrawnBody(int k, bool hide);  // right after sprite |k| has drawn; |hide| takes the drawing back
 int Fluid_Puff(int kind, int floor, const FluidBody *body);
 
 // fluid_cover.c
-void Fluid_CoverStart(int x, int y, int frames);  // the new place opens around this point of the world
+typedef struct {
+  int x, y;           // the new place opens around this point of the world
+  int delay, frames;  // how long the old one stays whole, and how long it takes to give way
+  int zoom;           // by how many percent the old one grows (or shrinks) meanwhile
+} FluidCover;
+
+void Fluid_CoverStart(const FluidCover *cover);
 bool Fluid_IsCovered(void);
 
 // fluid_door.c
@@ -94,7 +118,20 @@ bool Fluid_RoomBegins(void);
 void Fluid_RunRoom(int *shift_x, int *shift_y);
 bool Fluid_IsWalkingIn(void);
 
+// fluid_stairs.c
+bool Fluid_StairsBegin(void);
+bool Fluid_RunStairs(int *shift_x, int *shift_y);
+bool Fluid_IsClimbing(void);
+bool Fluid_ClimbFrame(void);     // the true core's frame while the player is on the stairs
+void Fluid_ClimbOnOldFloor(void);  // the same in the sleeping copy of the floor he comes from
+
 // fluid_player.c
+enum { kFluid_PoseBytes = 0x50 };
+typedef struct {
+  uint8 bytes[kFluid_PoseBytes], floor;
+} FluidPose;
+void Fluid_KeepPose(FluidPose *pose);
+void Fluid_DrawPose(const FluidPose *pose);  // draws the player as he stood then
 void Fluid_HidePlayer(bool hidden);
 
 // fluid_room_view.c

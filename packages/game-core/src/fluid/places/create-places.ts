@@ -5,6 +5,7 @@ import { copyPart } from './copy-part';
 import { createNeighbours } from './create-neighbours';
 import type { PlacesOptions } from './create-places.type';
 import { createSleepers } from './create-sleepers';
+import { handOverClimb } from './hand-over-climb';
 import { handOverGround } from './hand-over-ground';
 import { layUnder } from './lay-under';
 import { liveSource } from './live-source';
@@ -25,6 +26,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
       now.cover = null;
       return;
     }
+    handOverClimb(core, sleeper.core);
     paintSleeper(sleeper, picture, { x, y, flags: flags() });
     const toAt = core.call('WasmFluidCover', rect.width, rect.height);
     copyPart({ from: liveSource(sleeper.core, sleeper.pixels, rect).pixels, fromRect: rect, to: core.bytes(), toAt, toRect: rect, part: rect, unit: PIXEL });
@@ -72,7 +74,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const arrived = (place: number, x: number, y: number): void => {
     sleepers.release(place);
-    now.cover = now.left !== null && (x !== 0 || y !== 0) ? { sleeper: now.left, x, y } : null;
+    now.cover = now.left !== null && pictureNow(core).isCovered ? { sleeper: now.left, x, y } : null;
     neighbours.roomBefore(place >= ROOM_PLACES && now.cover === null ? now.left?.place ?? null : null);
     now.left = null;
     now.isNew = now.cover !== null;

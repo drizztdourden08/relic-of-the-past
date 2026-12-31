@@ -70,6 +70,11 @@ void Fluid_ViewMove(int x, int y) {
   Fluid_ViewSet(s_x + x, s_y + y);
 }
 
+void Fluid_ViewGlide(int from_x, int from_y, float t) {
+  t = t * t * (3 - 2 * t);
+  Fluid_ViewSet(from_x + (int)(((int)BG2HOFS_copy2 - from_x) * t), from_y + (int)(((int)BG2VOFS_copy2 - from_y) * t));
+}
+
 // The parts that ever draw a place from another corner than the game's camera.
 bool Fluid_MovesView(void) { return Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
 
@@ -89,7 +94,7 @@ static int Settle(int at, int goal) {
 
 // After a change of place the view comes to rest where the game's camera stands, and is the game's own again.
 static void SettleOnCamera(void) {
-  if (!s_known || Fluid_IsWalkingIn()) return;
+  if (!s_known || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
   bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD;
   Fluid_ViewSet(Settle(s_x, BG2HOFS_copy2), Settle(s_y, BG2VOFS_copy2));
   if (!played || hdr_dungeon_dark_with_lantern || (s_x == BG2HOFS_copy2 && s_y == BG2VOFS_copy2)) s_known = false;
