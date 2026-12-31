@@ -11,7 +11,7 @@ const GBA_MENUS_ENTRIES: readonly GbaEntry[] = [
   { id: 'showMaxItemsInYellow', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { shared: 'showMaxItemsInYellow' }, slot: null, isBuilt: true },
   { id: 'tightMenu', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 60, isBuilt: true },
   { id: 'bracketCursor', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 61, isBuilt: true },
-  { id: 'bottlesApart', group: 'menus', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 62, isBuilt: true },
+  { id: 'bottlesApart', group: 'menus', needs: 'nothing', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 62, isBuilt: true },
   { id: 'fewerButtons', group: 'menus', needs: 'nothing', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 63, isBuilt: true },
 ];
 
