@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
-import { AP_WORLD_VERSION } from './ap-game';
 import { MALFORMED_SLOT_DATA } from './archipelago.constants';
+import { PLAYABLE_WORLDS } from './playable-worlds.constants';
 import { isRecord, parseMedallions, parseOptions, parsePreRolled, parseTelepathicHints } from './slot-data-fields';
 import type { ParsedSlotData } from './slot-data.type';
 import { worldVersionMessage } from './world-version-message';
@@ -9,7 +9,7 @@ const parseSlotData = (raw: unknown): ParsedSlotData => {
   if (!isRecord(raw)) return MALFORMED_SLOT_DATA;
   const { worldVersion, deathLink } = raw;
   if (typeof worldVersion !== 'string') return MALFORMED_SLOT_DATA;
-  if (worldVersion !== AP_WORLD_VERSION) return { kind: 'version', message: worldVersionMessage(worldVersion) };
+  if (!PLAYABLE_WORLDS.has(worldVersion)) return { kind: 'version', message: worldVersionMessage(worldVersion) };
   const options = parseOptions(raw.options);
   const medallions = parseMedallions(raw.medallions);
   if (options === null || medallions === null) return MALFORMED_SLOT_DATA;

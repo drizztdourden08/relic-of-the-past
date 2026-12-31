@@ -12,7 +12,16 @@
 enum {
   kBeeShop_Room = 0x128,
   kBeeShop_Entrance = 0x88,
+  kBeeShop_Door = 0x144e,  // the block of the door in the village's map: row 40, column 39
+  kBeeShop_Village = 0x58,
+  kNoRoom = 0xffff,
 };
+
+/** What the navigation and the teleport read of an entrance. */
+typedef struct BeeShopEntrance {
+  uint16 room, x, y;
+  uint8 starting_bg;
+} BeeShopEntrance;
 
 // ─── The place (bee_shop_place.c) ───
 
@@ -38,6 +47,15 @@ uint8 GameHook_BeeShopDoor(uint16 pos);
 
 /** Builds the house in the village's map. Call site: Overworld_HandleOverlaysAndBombDoors (overworld.c). */
 void GameHook_BeeShopHouse(uint16 *map, uint16 screen);
+
+/** The same in the map of one quarter of an area, for the navigation. |map| is 64 blocks wide. Call
+ *  site: WasmBuildOverworldAttrGrid (state_queries_grids.c). */
+void BeeShop_HouseInQuarter(uint16 *map, int quarter);
+
+/** How many entrances there are when the tables hold |count|, and one of them. An entrance between the
+ *  tables and the shop leads to kNoRoom. Call sites: state_queries_tables.c, dev_teleport_room.c. */
+int BeeShop_EntranceCount(int count);
+BeeShopEntrance BeeShop_EntranceAt(int entrance, int count);
 
 /** The creature that stands where the house is steps aside. Call site: Overworld_LoadSprites (sprite.c). */
 void GameHook_BeeShopVillage(void);
