@@ -1314,6 +1314,7 @@ The numbers the setting is built from, each read off something real.
 The changes of the GBA version a seed can hold, as one setting block (`gba`). Everything is off at the start, and a seed with everything off is the same as before this folder existed. `gbaOfSeed` answers what the seed holds, `gbaValuesOf` turns that into the values the core gets for its options (`packages/features/src/gba/`).
 
 - The Hurricane Spin has five answers. With `pool` it is an item of its own (`item-212`), and the core gets the value `riddles`, because only that value reads the bit in the save. `riddles` without the riddles is refused by the preview and leaves the seed without the technique.
+- A switch counts only when its part of the game is built (`isBuilt` in the list of the GBA options). Until then the setting is hidden, and a value from elsewhere, a preset or a player file, changes nothing.
 - The riddles are ten places in the house of the lumberjack (`slot-riddle-1` to `slot-riddle-10`). The seed draws which of them hold an item. When the last one teaches the technique, it holds none.
 - With the riddles on, the shuffle of the enemies leaves Buzzblobs, Crabs and Zols where they are, or an answer could be missing from the world.
 - "Palace for heroes only" counts only in a seed that holds the palace. The entrance then opens after Ganon, for 20 Rupees.

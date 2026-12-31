@@ -5,13 +5,14 @@ import { GBA_KEY } from './gba-keys.constants';
 import { gbaPreview } from './gba-preview';
 import { gbaProblem } from './gba-problem';
 import { gbaText } from './gba-texts';
+import { isGbaBuilt } from './is-gba-built';
 import { RIDDLE_COUNT, TECHNIQUE_OFF } from './gba.constants';
 import type { SettingBlock, SwitchField } from '../setting-pattern';
 import type { GbaCommon, GbaFields } from './gba.type';
 import type { GbaTextKey } from './gba-texts.type';
 
-const switchOf = (label: GbaTextKey, help: GbaTextKey): SwitchField =>
-  ({ kind: 'switch', label: gbaText(label), help: gbaText(help), start: false });
+const switchOf = (label: GbaTextKey, help: GbaTextKey, entry: string): SwitchField =>
+  ({ kind: 'switch', label: gbaText(label), help: gbaText(help), start: false, shown: () => isGbaBuilt(entry) });
 
 const GBA_BLOCK: SettingBlock<GbaFields, GbaCommon> = {
   key: GBA_KEY,
@@ -32,17 +33,17 @@ const GBA_BLOCK: SettingBlock<GbaFields, GbaCommon> = {
       ],
       start: TECHNIQUE_OFF,
     },
-    riddles: switchOf('riddles', 'riddles.help'),
+    riddles: switchOf('riddles', 'riddles.help', 'lumberjackRiddles'),
     riddle_items: {
       kind: 'number', label: gbaText('riddle_items'), help: gbaText('riddle_items.help'),
       min: 0, max: RIDDLE_COUNT, start: RIDDLE_COUNT, shown: ({ riddles }) => riddles === true,
     },
-    bee_shop: switchOf('bee_shop', 'bee_shop.help'),
-    hammer_rocks: switchOf('hammer_rocks', 'hammer_rocks.help'),
-    mimic_eyegores: switchOf('mimic_eyegores', 'mimic_eyegores.help'),
-    ice_puzzle: switchOf('ice_puzzle', 'ice_puzzle.help'),
-    hidden_room_closed: switchOf('hidden_room_closed', 'hidden_room_closed.help'),
-    palace_heroes: switchOf('palace_heroes', 'palace_heroes.help'),
+    bee_shop: switchOf('bee_shop', 'bee_shop.help', 'beeShop'),
+    hammer_rocks: switchOf('hammer_rocks', 'hammer_rocks.help', 'hammerBreaksRocks'),
+    mimic_eyegores: switchOf('mimic_eyegores', 'mimic_eyegores.help', 'mimicCaveEyegores'),
+    ice_puzzle: switchOf('ice_puzzle', 'ice_puzzle.help', 'icePuzzle'),
+    hidden_room_closed: switchOf('hidden_room_closed', 'hidden_room_closed.help', 'closedHiddenRoom'),
+    palace_heroes: switchOf('palace_heroes', 'palace_heroes.help', 'palaceHeroesOnly'),
   },
   presets: [
     ORIGINAL_PRESET,
