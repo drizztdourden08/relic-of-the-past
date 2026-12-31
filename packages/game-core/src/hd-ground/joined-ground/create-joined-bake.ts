@@ -6,7 +6,7 @@ import type { GroundBake, GroundPasses } from '../ground-bake';
 import type { JoinedBake, JoinedState } from './create-joined-bake.type';
 import { isAllLaid } from './is-all-laid';
 import { jobsOver } from './jobs-over';
-import { JOB_PIXELS_PER_PICTURE, STEPS_PER_PICTURE } from './joined-ground.constants';
+import { IDLE_PICTURES, JOB_PIXELS_PER_PICTURE, STEPS_PER_PICTURE } from './joined-ground.constants';
 import type { JoinedGround } from './joined-ground.type';
 import { layParts } from './lay-parts';
 import { moveSteps } from './move-steps';
@@ -19,7 +19,7 @@ const fits = ({ width, height }: GroundBake, before: Rect | null, window: Rect):
   before !== null && rectShared(before, window) !== null && width === window.right - window.left && height === window.bottom - window.top;
 
 const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): JoinedBake => {
-  const now: JoinedState = { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, other: null, ahead: null };
+  const now: JoinedState = { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, other: null, ahead: null, idle: 0 };
 
   const run = (budget: number): void => { runJobs({ gl, passes }, now, budget); };
 
@@ -63,8 +63,20 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
     now.jobs = [...jobsOver(now.bake, wholeOf(now.bake))];
   };
 
+  const dropOther = (): void => {
+    if (now.other) dropBake(gl, now.other);
+    Object.assign(now, { other: null, ahead: null });
+  };
+
   return {
+    rest: (keepsFirst) => {
+      now.idle += 1;
+      if (now.idle !== IDLE_PICTURES) return;
+      if (keepsFirst) dropOther();
+      else drop();
+    },
     follow: (joined) => {
+      now.idle = 0;
       open(joined);
       if (joined.parts.length === 0 || !now.bake || !now.window) return null;
       if (joined.window !== now.window && isMoved(now.bake, now.window, joined)) moveTo(now.bake, now.window, joined.window);

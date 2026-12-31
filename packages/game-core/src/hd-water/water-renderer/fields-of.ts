@@ -5,7 +5,7 @@ import type { WaterGround } from '../water-ground';
 import { KEPT_FIELDS } from './water-renderer.constants';
 import type { WaterGl } from './water-renderer.type';
 
-const fieldsOf = ({ gl, bakes, fields }: WaterGl, grounds: readonly WaterGround[]): WaterField[] => {
+const fieldsOf = ({ gl, bakes, fields, joined }: WaterGl, grounds: readonly WaterGround[]): WaterField[] => {
   const shown = grounds.map((ground) => {
     const field = fields.get(ground) ?? bakeField(gl, bakes, ground);
     fields.delete(ground);
@@ -14,7 +14,7 @@ const fieldsOf = ({ gl, bakes, fields }: WaterGl, grounds: readonly WaterGround[
   });
   const inUse = new Set(grounds);
   for (const [ground, field] of fields) {
-    if (fields.size <= KEPT_FIELDS) break;
+    if (fields.size <= (joined.standing && inUse.has(joined.standing.ground) ? inUse.size : KEPT_FIELDS)) break;
     if (inUse.has(ground)) continue;
     dropField(gl, field);
     fields.delete(ground);

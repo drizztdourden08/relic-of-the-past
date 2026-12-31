@@ -39,6 +39,7 @@ interface JoinedSlot extends SceneSlot {
   spares: Map<string, Layer[]>;
   ahead: { window: Rect; copies: Map<Layer, LayerCopy> } | null;
   stamps: WeakMap<Layer, number>;
+  idle: number;
   panes: Map<LightScene, WebGLTexture>;
 }
 
