@@ -1,9 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { rectHolds, rectMoved, rectShared, rectsWithout } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
-import { dropBake } from '../ground-bake';
 import type { GroundBake, GroundPasses } from '../ground-bake';
 import type { JoinedBake, JoinedState } from './create-joined-bake.type';
+import { dropBakes } from './drop-bakes';
 import { isAllLaid } from './is-all-laid';
 import { jobsOver } from './jobs-over';
 import { IDLE_PICTURES, JOB_PIXELS_PER_PICTURE, STEPS_PER_PICTURE } from './joined-ground.constants';
@@ -23,10 +23,7 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
 
   const run = (budget: number): void => { runJobs({ gl, passes }, now, budget); };
 
-  const drop = (): void => {
-    for (const bake of [now.bake, now.other]) if (bake) dropBake(gl, bake);
-    Object.assign(now, { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, other: null, ahead: null });
-  };
+  const drop = (keepsFirst: boolean): void => { dropBakes(gl, now, keepsFirst); };
 
   const isMoved = (bake: GroundBake, before: Rect, joined: JoinedGround): boolean => {
     const isUrgent = !rectHolds(before, joined.seen);
@@ -57,23 +54,16 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
   const open = ({ window, parts, isRoom = false }: JoinedGround): void => {
     const [first] = parts;
     if (!first || (now.bake && fits(now.bake, now.window, window))) return;
-    drop();
+    drop(false);
     now.bake = openJoinedBake(gl, window, first.ground.surface.parts, isRoom);
     now.window = window;
     now.jobs = [...jobsOver(now.bake, wholeOf(now.bake))];
   };
 
-  const dropOther = (): void => {
-    if (now.other) dropBake(gl, now.other);
-    Object.assign(now, { other: null, ahead: null });
-  };
-
   return {
     rest: (keepsFirst) => {
       now.idle += 1;
-      if (now.idle !== IDLE_PICTURES) return;
-      if (keepsFirst) dropOther();
-      else drop();
+      if (now.idle === IDLE_PICTURES) drop(keepsFirst);
     },
     follow: (joined) => {
       now.idle = 0;
@@ -87,7 +77,7 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
       now.isWhole ||= now.jobs.length === 0;
       return now.isWhole ? { bake, window } : null;
     },
-    dispose: drop,
+    dispose: () => { drop(false); },
   };
 };
 
