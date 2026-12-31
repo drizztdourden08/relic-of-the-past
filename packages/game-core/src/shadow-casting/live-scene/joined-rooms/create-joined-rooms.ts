@@ -12,6 +12,7 @@ import { FADE_PER_MS } from '../live-scene.constants';
 import type { Arrival } from '../live-scene.type';
 import { roomLook } from '../room-look';
 import { toward } from '../toward';
+import { createPlainMerger } from './create-plain-merger';
 import { followRooms } from './follow-rooms';
 import { joinedRoomsScene } from './joined-rooms-scene';
 import { ROOMS_PX } from './joined-rooms.constants';
@@ -21,7 +22,7 @@ import { roomFiresNow } from './room-fires-now';
 import { seenRooms } from './seen-rooms';
 
 const createJoinedRooms = (renderer: ShadowRenderer, arrival: Arrival): JoinedRooms => {
-  const keepers = new Map<number, RoomKeeper>(), now: RoomsNow = { rooms: [], window: null, scene: null, mark: '', laid: [] };
+  const keepers = new Map<number, RoomKeeper>(), now: RoomsNow = { rooms: [], window: null, scene: null, mark: '', laid: [] }, mergePlain = createPlainMerger();
 
   const lay = (rooms: readonly LitRoom[], window: Rect): LightScene => {
     const scene = joinedRoomsScene(window, rooms), laid = rooms.flatMap(({ keeper }) => keeper.state.scene ?? []);
@@ -58,8 +59,9 @@ const createJoinedRooms = (renderer: ShadowRenderer, arrival: Arrival): JoinedRo
       const bright = Math.max(0.01, played.look.lamps), seen: Rect = { left: view.left, top: view.top, right: view.left + view.width, bottom: view.top + view.height };
       const window = windowOver(seen, 'near', now.window, ROOMS_PX), corner = { left: view.left - window.left, top: view.top - window.top };
       const lit = all.filter(({ keeper }) => keeper.state.scene !== null), scene = lay(lit.map(({ look, ...one }) => ({ ...one, lampShare: look.lamps / bright, daylight: look.daylight })), window);
+      const plain = mergePlain(lit, core.mask, seen);
       const rooms = lit.map(({ look, ...one }): JoinedRoom => ({
-        look: { ...look, lamps: played.look.lamps, day: played.look.openDay, waterOver: one.seen.isPlayed ? view.waterOver : null, movedLamps: lampsInWindow(one, window) },
+        look: { ...look, plain: look.plain && plain, lamps: played.look.lamps, day: played.look.openDay, waterOver: view.waterOver, movedLamps: lampsInWindow(one, window) },
         rect: one.seen.part, lift: one.keeper.state.scene?.lift ?? 1,
       }));
       const embers = lit.flatMap(({ keeper }) => emberLights(keeper.state, frame));
