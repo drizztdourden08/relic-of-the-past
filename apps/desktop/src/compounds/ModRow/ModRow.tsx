@@ -1,27 +1,37 @@
 /* @layer renderer-components @kind component */
-import { Button, Callout, Card, Flex, Icon, Stack, Tag, Text, Toggle } from '@drizztdourden08/tessera/primitives';
+import { Disclosure, Flex, Icon, Stack, Tag, Text, Toggle } from '@drizztdourden08/tessera/primitives';
 import type { ModRowProps } from './ModRow.type';
+import { ModRowDetails } from './sub-components/ModRowDetails';
+import { ModRowNotes } from './sub-components/ModRowNotes';
+import './ModRow.css';
 
 const ModRow = (props: ModRowProps) => {
-  const { name, byline, level, levelNote, description, adds, place, notes, on, disabled, onChange, switchLabel, buttons } = props;
+  const { name, byline, level, levelNote, description, adds, notes, on, disabled, onChange, switchLabel, asksLabel, buttons, handle } = props;
+  const asking = notes.filter(({ asks }) => asks);
+
   return (
-    <Card title={name} subtitle={byline} actions={<Tag>{level}</Tag>}>
-      <Stack gap="sm">
-        {description !== '' && <Text as="p">{description}</Text>}
-        {adds !== null && <Text as="p" variant="caption">{adds}</Text>}
-        <Text as="p" variant="caption">{levelNote}</Text>
-        {place !== null && <Text as="p" variant="caption">{place}</Text>}
-        {notes.map(({ tone, text, action }) => (
-          <Callout key={text} tone={tone} action={action === null ? undefined : <Button size="sm" variant="secondary" onClick={action.run}>{action.label}</Button>}>{text}</Callout>
-        ))}
-        <Flex gap="sm" wrap align="center">
-          <Toggle checked={on} disabled={disabled} onChange={onChange} label={switchLabel} />
-          {buttons.map(({ id, label, icon, run, disabled: still }) => (
-            <Button key={id} size="sm" variant="secondary" icon={<Icon name={icon} />} disabled={still} onClick={run}>{label}</Button>
-          ))}
+    <Stack gap="xs" className="mod-row">
+      <Flex gap="sm" align="start">
+        <Flex gap="sm" align="center" className="mod-row__lead">
+          {handle}
+          <Toggle checked={on} disabled={disabled} onChange={onChange} aria-label={switchLabel} />
         </Flex>
-      </Stack>
-    </Card>
+        <Disclosure
+          className="mod-row__more"
+          wrapEnd
+          summary={<Flex gap="sm" align="baseline" wrap><Text>{name}</Text><Text variant="caption">{byline}</Text></Flex>}
+          end={(
+            <Flex gap="sm" align="center">
+              {asking.length > 0 && <Icon name="triangle-alert" role="img" aria-label={asksLabel} />}
+              <Tag>{level}</Tag>
+            </Flex>
+          )}
+        >
+          <ModRowDetails levelNote={levelNote} description={description} adds={adds} notes={notes.filter(({ asks }) => !asks)} buttons={buttons} />
+        </Disclosure>
+      </Flex>
+      <ModRowNotes notes={asking} />
+    </Stack>
   );
 };
 

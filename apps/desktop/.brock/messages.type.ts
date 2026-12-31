@@ -7552,7 +7552,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:adds.settings': { count: number };
     'mods:adds.pages': { count: number };
     'mods:adds.actions': { count: number };
-    'mods:on': Record<never, never>;
+    'mods:on': { name: string | number };
+    'mods:asks': Record<never, never>;
+    'mods:move': { name: string | number };
     'mods:off.vanilla-safe': Record<never, never>;
     'mods:off.race': Record<never, never>;
     'mods:off.started-without': Record<never, never>;
@@ -7609,7 +7611,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:next-start': Record<never, never>;
     'mods:sprites-off': Record<never, never>;
     'mods:asks-more': Record<never, never>;
-    'mods:place': { place: string | number; count: string | number };
+    'mods:order': Record<never, never>;
+    'mods:place': { name: string | number; place: string | number; count: string | number };
     'mods:off.crashed': Record<never, never>;
     'mods:crashed.new': { names: readonly string[] };
     'mods:crashed.go': Record<never, never>;
