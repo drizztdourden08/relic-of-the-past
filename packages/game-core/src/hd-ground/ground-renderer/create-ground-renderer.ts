@@ -1,6 +1,9 @@
 /* @layer bridge-wasm @kind logic */
+import { closeLiving } from './close-living';
+import { drawLiving } from './draw-living';
 import type { GroundRenderer } from './ground-renderer.type';
 import { openGroundGl } from './open-ground-gl';
+import { showGround } from './show-ground';
 import { uploadScene } from './upload-scene';
 
 const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null => {
@@ -9,32 +12,23 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
   const { gl, quad, show, keeper, textures } = ground;
   return {
     render: (picture, scene) => {
-      const { width, height } = picture, { mask } = scene;
+      const { width, height } = picture;
       if (gl.isContextLost()) return false;
       keeper.prepare([...scene.shown, ...scene.ahead]);
-      const places = scene.shown.flatMap((place) => {
+      const bakes = scene.shown.flatMap((place) => {
         const bake = keeper.shown(place);
-        return bake ? [{ place, bake }] : [];
+        return bake ? [{ home: place.home, bake }] : [];
       });
-      if (places.length === 0) return false;
+      if (bakes.length === 0) return false;
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
       uploadScene(ground, picture, scene);
-      for (const [at, { place: { home }, bake }] of places.entries()) {
-        show.run({
-          target: { framebuffer: null, width, height }, box: [0, 0, mask.width, mask.height], isFlipped: true,
-          textures: {
-            u_picture: textures.picture, u_mask: textures.mask, u_shown: textures.entries, u_tones: textures.tones, u_palette: textures.palette,
-            u_entries: bake.entries, u_baked: bake.layers.baked.texture,
-          },
-          floats: { u_isFirst: at === 0 ? 1 : 0, u_bright: scene.colors.brightness, u_mixed: scene.colors.veilShare },
-          vectors: { u_view: [scene.left - home[0], scene.top - home[1]], u_size: [bake.width, bake.height] },
-        });
-      }
+      showGround(ground, scene, { width, height }, { bakes, living: drawLiving(ground, scene, bakes) });
       return true;
     },
     dispose: () => {
       keeper.dispose();
+      if (ground.living) closeLiving(gl, ground.living);
       show.dispose();
       for (const texture of [textures.picture, textures.mask, textures.entries, textures.palette, textures.tones]) gl.deleteTexture(texture);
       gl.deleteBuffer(quad);

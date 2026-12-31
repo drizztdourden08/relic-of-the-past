@@ -10,7 +10,7 @@ These are the Enhancements group in Settings.
 
 **Shadow Casting:** a toggle, off by default. It adds heightmap-based dynamic shadows and lighting over the overworld. See [Shadow Casting](shadow-casting.md) for the editor and the full detail.
 
-**HD ground:** a toggle, off by default. It draws grass, tall grass and dirt anew from the game's own pixels and colours: patches and tufts in the meadow, single blades in the tall grass, grain and small stones in the dirt, and leaves that grow over the edge of a path or before the foot of a rock. No picture repeats, and paths, bushes and everything else stay where the game has them. It works outdoors in both worlds, with and without Light and shadows. Sand, paving and dry land keep the game's picture.
+**HD ground:** a toggle, off by default. It draws grass, tall grass and dirt anew from the game's own pixels and colours: patches and tufts in the meadow, single blades in the tall grass, grain and small stones in the dirt, and leaves that grow over the edge of a path or before the foot of a rock. The wind goes through the grass, stronger in the rain, and tall grass gives way to whoever walks through it. No picture repeats, and paths, bushes and everything else stay where the game has them. It works outdoors in both worlds, with and without Light and shadows. Sand, paving and dry land keep the game's picture.
 
 **Seasons:** off by default. Trees, bushes, hedges and grass outdoors take the colours of the time of year, and the whole picture leans a little toward it. In autumn every tree gets its own mix of gold, orange, red and rust, always the same one; in spring some bloom in pink or white and small flowers stand in the grass. The Dark World has its own colours for both.
 

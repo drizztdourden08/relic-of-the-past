@@ -916,6 +916,8 @@ The work is cut into steps, run for two milliseconds a picture. When few tiles c
 
 The painted shadows of the game are missing from the picture while Light and shadows is on. `shown-tiles.ts` reads the matching tiles.
 
+The blades of tall grass and the tufts are drawn again for every picture, on whole game pixels (`draw-living.ts`), so they can move. The wind is a slow pattern that travels over the world, stronger with rain. `ground-sway` keeps a field like the ripples of the water: two layers in turn, fixed to the world, one step per sixtieth of a second. Each cell is a spring that whoever walks there pushes aside and that swings back. A blade that grows nearer to the viewer than somebody's feet covers them. The core leaves out the game's own picture of grass over Link's feet for as long (`light_blades.c`). Where a system asks for less motion, and on a slow machine, the still picture stays.
+
 In the app the ground is painted before anything else reads the picture: `useHdGround` gives the loops of light, water and weather one function that returns the picture of the moment, drawn once per picture.
 
 ## packages/game-core/src/hd-water/
