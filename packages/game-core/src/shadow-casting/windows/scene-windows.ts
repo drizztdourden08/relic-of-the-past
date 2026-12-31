@@ -17,10 +17,10 @@ const sceneWindows = (spots: readonly LightSpot[]): SceneWindows | null => {
   const width = Math.max(...spots.map(({ core }) => core.width)) * 2, height = spots.reduce((sum, { core }) => sum + core.height, 0);
   const data = new Uint8Array(width * height * SHEET_CHANNELS), patches: WindowPatch[] = [];
   let row = 0;
-  for (const { habit, seed, x, y, hot, core, halo, isDoor } of spots) {
+  for (const { habit, seed, x, y, hot, core, halo, isDoor, isFire } of spots) {
     writeSheet(data, width, { sheet: core, left: 0, top: row, hot });
     writeSheet(data, width, { sheet: halo, left: width / 2, top: row, hot: 0 });
-    patches.push({ habit, seed, x, y, width: core.width, height: core.height, row, isDoor });
+    patches.push({ habit, seed, x, y, width: core.width, height: core.height, row, isDoor, isFire });
     row += core.height;
   }
   return { width, height, data, patches };

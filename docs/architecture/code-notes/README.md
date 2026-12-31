@@ -59,7 +59,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [apps/desktop/src/primitives](apps-desktop-src-primitives.md) | 16 |
 | [apps/desktop/src/settings-controls](apps-desktop-src-settings-controls.md) | 24 |
 | [apps/desktop/src/storage](apps-desktop-src-storage.md) | 16 |
-| [apps/desktop/src/stores](apps-desktop-src-stores.md) | 24 |
+| [apps/desktop/src/stores](apps-desktop-src-stores.md) | 26 |
 | [apps/desktop/src/theme](apps-desktop-src-theme.md) | 15 |
 | [apps/desktop/src/title](apps-desktop-src-title.md) | 17 |
 | [apps/desktop/src/views/CheatsWidget](apps-desktop-src-views-cheats-widget.md) | 38 |

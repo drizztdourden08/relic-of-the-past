@@ -10,6 +10,7 @@ interface GeneralSettings {
   turboSpeed: number;
   pauseWhenAway: boolean;
   notifyCheckFound: boolean;
+  notifyPackReview: boolean;
   runTimerEnabled: boolean;
   runSaveStatesAllowed: boolean;
   runLoadPenaltySeconds: number;
