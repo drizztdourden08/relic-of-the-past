@@ -9,7 +9,8 @@
 #include "gba_alttp_internal.h"
 #include "src/variables.h"
 
-enum { kGoldenSword = 4, kSwordAway = 0xff };
+enum { kGoldenSword = 4,
+       kSwordAway = 0xff };
 
 typedef enum ReachWhen {
   kWhen_On,             // the option is not 0
