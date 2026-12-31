@@ -20,6 +20,7 @@ const paintHdGround = ({ renderer, live, picture, pace, time }: GroundFrame): Gr
     core, colors, parts: wish.parts, hasShades: wish.hasShades, isStill, time, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,
     project: useLightStudioStore.getState().project, hour: useDayClockStore.getState().hour,
   });
+  if (!scene) renderer.prepare(live.coming());
   if (!scene || !renderer.render(picture, scene)) return null;
   keepPace(pace, time);
   return scene;

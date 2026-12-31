@@ -38,6 +38,8 @@ interface CoreRoom {
   tiles: () => AreaTiles;
 }
 
+type FrameCircle = readonly [x: number, y: number, halfWidth: number, halfHeight: number];
+
 interface CoreLightFrame {
   mask: FrameMask;
   casts: CoreCast[];
@@ -59,6 +61,7 @@ interface CoreLightFrame {
   room: CoreRoom | null;
   facing: number;
   hasLinkLight: boolean;
+  circle: FrameCircle | null;
 }
 
 interface CastCover {
@@ -88,4 +91,4 @@ interface TileAddresses {
   isBig: boolean;
 }
 
-export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader, Standing, TileAddresses };
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, FrameCircle, HeaderReader, Standing, TileAddresses };

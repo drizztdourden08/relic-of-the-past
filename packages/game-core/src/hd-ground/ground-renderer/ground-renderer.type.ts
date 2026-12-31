@@ -35,6 +35,17 @@ interface ShownBake {
   home: GroundPlace['home'];
   surface: SurfaceMap;
   bake: GroundBake;
+  share: number;
+}
+
+interface Arrival {
+  isLate: boolean;
+  since: number | null;
+}
+
+interface Arrivals {
+  share: (key: number, now: { isReady: boolean; isSeen: boolean; time: number }) => number;
+  keep: (keys: readonly number[]) => void;
 }
 
 interface PictureSize {
@@ -76,6 +87,7 @@ interface GroundGl {
   quad: WebGLBuffer;
   show: GlPass;
   spikes: GlPass;
+  veil: GlPass;
   blades: BladePasses;
   keeper: BakeKeeper;
   living: Living | null;
@@ -83,6 +95,7 @@ interface GroundGl {
 }
 
 interface GroundRenderer {
+  prepare: (places: readonly GroundPlace[]) => void;
   render: (picture: HTMLCanvasElement | PlainPicture, scene: GroundScene) => boolean;
   dispose: () => void;
 }
@@ -91,4 +104,4 @@ type FiveBitColor = readonly [red: number, green: number, blue: number];
 type FloorInk = 'ground' | 'low' | 'high' | 'black';
 type ToneMix = readonly [tone: number, from: FloorInk, to: FloorInk, share: number];
 
-export type { BladePasses, FiveBitColor, FloorInk, ToneMix, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };
+export type { Arrival, Arrivals, BladePasses, FiveBitColor, FloorInk, ToneMix, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };

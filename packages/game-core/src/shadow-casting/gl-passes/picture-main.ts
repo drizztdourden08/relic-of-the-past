@@ -93,6 +93,11 @@ bool isInCircle(vec2 frame) {
   return topOf(near) > 0.02;
 }
 
+bool isPastCircle(vec2 frame) {
+  vec2 away = (frame - u_circle.xy) / max(u_circle.zw, 1.0);
+  return u_circle.z > 0.0 && dot(away, away) > 1.0;
+}
+
 const float OFF_BORDER = 0.01;
 
 void main() {
@@ -118,7 +123,7 @@ void main() {
     mask = uvec2(1u, 0u);
     wet = vec2(-1.0);
   } else if (isBeyond) {
-    if (u_air.w < 0.5) { o_color = vec4(vec3(0.0), 1.0); return; }
+    if (u_air.w < 0.5 || isPastCircle(v_at)) { o_color = vec4(vec3(0.0), 1.0); return; }
     area = turnedBack(area, low, high);
     frame = area - u_view;
     art = artOfLand(area);
@@ -163,7 +168,7 @@ void main() {
   float far = abs(v_at.y / u_frame.y - 0.52) * 2.0;
   float soft = smoothstep(0.62, 1.0, far) * u_air.z * kept;
   color = mix(color, texture(u_soft, v_at / u_frame).rgb, soft);
-  if (edge > -STARTS_BEFORE && mask.r != 6u) color = blurred(v_at, color, edge, past);
+  if (edge > -STARTS_BEFORE && mask.r != 6u && !isPastCircle(v_at)) color = blurred(v_at, color, edge, past);
   float room = max(0.0, 1.0 - topOf(color));
   color += texture(u_glow, v_at / u_frame).rgb * u_more.z * seen * room * room;
   o_color = vec4(mix(plain, color, u_strength), solid);

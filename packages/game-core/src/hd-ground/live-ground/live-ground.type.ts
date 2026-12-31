@@ -59,16 +59,23 @@ interface GroundStore {
   find: (area: number) => KnownGround | undefined;
   places: () => GroundPlace[];
   keep: (wanted: readonly number[]) => void;
-  goOn: () => void;
+  goOn: (budgetMs: number) => void;
   compare: (here: KnownGround, land: BuildLand) => readonly CutSpot[];
   clear: () => void;
   take: (parts: GroundParts) => void;
 }
 
+interface GroundAhead {
+  keys: () => readonly number[];
+  look: (core: CoreLightFrame) => void;
+  forget: () => void;
+}
+
 interface LiveGround {
+  coming: () => readonly GroundPlace[];
   isLeftAlone: () => boolean;
   follow: (look: GroundLook) => GroundScene | null;
   rest: () => void;
 }
 
-export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, GroundWish, KnownGround, LandNow, LiveGround, TileMark };
+export type { BuildLand, ComingGround, GroundAhead, GroundLife, GroundLook, GroundStore, GroundWish, KnownGround, LandNow, LiveGround, TileMark };
