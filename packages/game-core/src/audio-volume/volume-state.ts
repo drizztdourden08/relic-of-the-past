@@ -5,6 +5,10 @@ import type { MasterTap } from './audio-volume.type';
 const volumeState = {
   gainNode: null as GainNode | null,
   packGainNode: null as GainNode | null,
+  packInputNode: null as GainNode | null,
+  roughNode: null as AudioWorkletNode | null,
+  roughModuleUrl: '',
+  isRoughWanted: false,
   pendingVolume: null as number | null,
   lastRequestedVolume: DEFAULT_VOLUME,
   pendingPollId: null as ReturnType<typeof setInterval> | null,
