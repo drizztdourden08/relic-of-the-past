@@ -10,6 +10,7 @@ import { restoreMusicPosition } from '../msu-save-glue';
 import { noteStateLoaded, stateLoadRefused } from '../run';
 import { stampToLoad } from '../state-buffers/stamp-to-load';
 import { resumeDialogAfterLoad } from '../state-dialog';
+import { restoreRules } from '@app/mods/rules/restore-rules';
 
 const loadSlot = async (slot: number): Promise<boolean> => {
   log.app(`[LoadState] loadState(${slot}) called`);
@@ -51,6 +52,7 @@ const loadSlot = async (slot: number): Promise<boolean> => {
 
     reassertLiveFlagsAfterLoad();
     resumeDialogAfterLoad(mod, stamp);
+    restoreRules(stamp.mods);
     notifyStateLoaded();
     reassertAfterSaveLoad();
     markStateLoaded();

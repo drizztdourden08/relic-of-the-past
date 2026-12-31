@@ -22,6 +22,7 @@
   "off.experimental": "Activa las funciones experimentales para usar mods.",
   "stop.fault": "Detenido, su código falló: {detail}",
   "stop.silent": "Detenido, no respondió durante 10 segundos.",
+  "stop.too-slow": "Detenido, sus reglas tardaron demasiado.",
   "problem.no-manifest": "Falta mod.json.",
   "problem.not-json": "Un archivo no es un JSON válido: {detail}",
   "problem.newer": "Hecho para una versión más nueva de la aplicación: {detail}",

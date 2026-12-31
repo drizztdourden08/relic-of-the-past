@@ -40,6 +40,7 @@ export { MSU_SIDECAR_SUFFIX, kindDir, msuSidecarPath, saveStem } from '../../sav
 export type { SaveKind } from '../../save-paths';
 export { CURRENT_STATE_FORMAT, appendStamp, checkLoadable, readSnapshotBytes, readStamp, stateRoom, stripStamp } from '../../save-state';
 export type { StateStamp } from '../../save-state';
+export type { StateStampMods } from '../../save-state/save-state.type';
 export { memfsSavePath } from '../../save-states/memfs-save-path';
 export type { AutoSaveInfo, NormalSaveInfo, QuickSaveSlotInfo } from '../../save-types';
 export { captureStateBuffer } from '../../state-buffers/capture-state-buffer';
@@ -47,6 +48,7 @@ export { SCRATCH_SLOT } from '../../state-buffers/state-buffers.constants';
 export { unlinkScratchFile } from '../../state-buffers/unlink-scratch-file';
 export { withDialogState } from '../../state-dialog/with-dialog-state';
 export { markStateLoaded, onStateLoaded, wasStateJustLoaded } from '../../state-load-signal';
+export { modMemorySource } from '../../state-stamp/mod-memory-source';
 export { stampAtCapture } from '../../state-stamp/stamp-at-capture';
 export { stateStampState } from '../../state-stamp/state-stamp-state';
 export { STAMP_VERSION, UNKNOWN_APP_VERSION } from '../../state-stamp/state-stamp.constants';
