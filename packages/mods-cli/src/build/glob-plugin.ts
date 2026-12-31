@@ -2,12 +2,12 @@
 import { globSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { Plugin } from 'esbuild';
-
-const GLOB_RE = /import\.meta\.glob(?:<[^;()]*?>)?\(\s*'([^']+)'\s*,?\s*(\{[^}]*\})?\s*,?\s*\)/g;
+import { GLOB_RE } from './glob-plugin.constants';
 
 const importsIn = (source: string, folder: string): string => {
   const head: string[] = [];
-  const body = source.replace(GLOB_RE, (_whole, pattern: string, options = '') => {
+  const body = source.replace(GLOB_RE, (_whole: string, pattern: string, given: string | undefined) => {
+    const options = given ?? '';
     const isEager = options.includes('eager: true');
     const isDefault = options.includes("import: 'default'");
     const ending = options.includes("'?raw'") ? '?raw' : '';

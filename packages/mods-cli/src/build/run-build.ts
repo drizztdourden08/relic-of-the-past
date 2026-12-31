@@ -1,7 +1,5 @@
 /* @layer packages @kind logic */
-import { resolve } from 'node:path';
 import { buildTool } from './build-tool';
+import { OUT, ROOT } from './root.constants';
 
-const ROOT = resolve(import.meta.dirname, '../../../..');
-
-await buildTool(ROOT, resolve(ROOT, 'build/mods-cli'));
+await buildTool(ROOT, OUT);

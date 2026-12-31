@@ -1,7 +1,5 @@
 /* @layer packages @kind constants */
-import type { NameKind } from '../mod-finding.type';
-
-interface NameMark { pattern: RegExp; what: NameKind }
+import type { NameMark } from './name-marks.type';
 
 const TEXT_MARK = String.raw`\(\s*(['"\`])([^'"\`$\n]+)\1`;
 
@@ -20,7 +18,9 @@ const RULE_NAME_MARKS: readonly NameMark[] = [
   { pattern: /(?<![\w.$])settings\s*\[\s*(['"`])([^'"`$\n]+)\1/g, what: 'setting' },
 ];
 
+const SPAWN_RE = /\bgame\s*\.\s*spawn\s*\(\s*(0x[0-9a-fA-F]+|\d+)\s*,/g;
+
 const callsPattern = (names: string): RegExp => new RegExp(String.raw`(?<![\w.$'"\`-])(${names})\s*\.\s*([A-Za-z]\w*)(?:\s*\.\s*([A-Za-z]\w*))?`, 'g');
 
-export { APP_NAME_MARKS, PAGE_NAME_MARKS, RULE_NAME_MARKS, callsPattern };
+export { APP_NAME_MARKS, PAGE_NAME_MARKS, RULE_NAME_MARKS, SPAWN_RE, callsPattern };
 export type { NameMark };

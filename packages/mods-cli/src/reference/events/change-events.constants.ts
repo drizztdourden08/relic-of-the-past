@@ -37,8 +37,8 @@ defineRules({
 });`,
   },
   drop: {
-    when: 'When a defeated enemy leaves something behind.',
-    value: 'the type of the thing, see the table of drops', about: 'the place in the list the game took it from', answer: 'another type, 0xd8 to 0xe3',
+    when: 'When a defeated enemy leaves something behind, about half a second after `killed`, when its last picture is gone. An enemy that leaves nothing does not call it, and neither does one that always leaves the same thing, such as a key. So this event changes what is left, it cannot make every enemy leave something, and it cannot make one leave nothing. See "Every enemy leaves a heart" in the topic "Numbers of the game" for that.',
+    value: 'the type of the thing, see the table of drops', about: 'the place in the list the game took it from. It does not say which enemy it was', answer: 'another type, 0xd8 to 0xe3',
     example: `defineRules({
   drop: ({ random }, thing) => (random() < 0.25 ? 0xe3 : thing),
 });`,

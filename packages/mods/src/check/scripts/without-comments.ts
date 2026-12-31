@@ -1,5 +1,5 @@
 /* @layer packages @kind logic */
-const PARTS_RE = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`/g;
+import { PARTS_RE } from './without-comments.constants';
 
 const withoutComments = (code: string): string =>
   code.replace(PARTS_RE, (part) => (part.startsWith('/') ? part.replace(/[^\n]/g, ' ') : part));

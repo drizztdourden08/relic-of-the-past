@@ -2,13 +2,12 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { languagePack } from './language-pack';
-import { run } from './try-tool';
+import { runTool } from './run-tool';
 import type { WaitingMod } from './waiting-mod.type';
-
-const KINDS_RE = /kinds: (.+)$/m;
+import { KINDS_RE } from './made-mods.constants';
 
 const madeMods = async (tool: string, place: string, examples: string): Promise<WaitingMod[]> => {
-  const { stdout } = await run(process.execPath, [tool, '--help']);
+  const { stdout } = await runTool(tool, ['--help']);
   const kinds = KINDS_RE.exec(stdout)?.[1]?.split(', ') ?? [];
   if (kinds.length === 0) throw new Error('The help names no kinds of mods.');
   const language = join(place, 'trial.rlang');
@@ -17,7 +16,7 @@ const madeMods = async (tool: string, place: string, examples: string): Promise<
   return Promise.all(kinds.map(async (kind) => {
     const folder = join(place, `kind-${kind}`);
     const pack = packs[kind];
-    await run(process.execPath, [tool, 'new', folder, '--from', kind, ...(pack === undefined ? [] : ['--pack', pack])]);
+    await runTool(tool, ['new', folder, '--from', kind, ...(pack === undefined ? [] : ['--pack', pack])]);
     return { name: `kind-${kind}`, folder, expected: [], isWhole: true };
   }));
 };

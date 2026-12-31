@@ -21,6 +21,17 @@ fi`,
   { name: 'Build the Archipelago world packages', shell: 'bash', run: 'pnpm run ensure-apworld' },
 ];
 
+const buildModTool: WorkflowStep = { name: 'Build the command line tool for mods', shell: 'bash', run: 'pnpm --filter @rotp/mods-cli build' };
+
+const tryModTool: WorkflowStep = { name: 'Make, check and pack mods with it', shell: 'bash', run: 'pnpm --filter @rotp/mods-cli verify' };
+
+const shipModTool: WorkflowStep = {
+  name: 'Ship the command line tool for mods',
+  platforms: ['linux'],
+  shell: 'bash',
+  run: 'cp build/mods-cli/rotp-mod.zip build/mods-cli/rotp-mod.zip.sha256 build/mods-cli/rotp-mod.zip.sigstore.json upload/',
+};
+
 const releaseInputSteps: WorkflowStep[] = [
   { name: 'Check the save state format is registered', jobs: 'build-windows', shell: 'bash', run: 'node tooling/state-format/check-state-format.mjs' },
   {
@@ -148,18 +159,22 @@ export default defineBrockConfig({
     steps: {
       ci: {
         beforeBuild: wasmCoreSteps,
-        beforeTest: [{ name: 'Analyze every file type', jobs: 'quality', run: 'node tooling/analyze/analyze.mjs --ci' }],
+        beforeTest: [
+          { name: 'Analyze every file type', jobs: 'quality', run: 'node tooling/analyze/analyze.mjs --ci' },
+          { ...buildModTool, jobs: 'quality' },
+          { ...tryModTool, jobs: 'quality' },
+        ],
       },
       release: {
         prepare: [
           { name: 'Check the save state format', run: 'node tooling/state-format/check-state-format.mjs' },
           { name: 'Analyze every file type', run: 'node tooling/analyze/analyze.mjs --ci' },
         ],
-        beforePackage: [...wasmCoreSteps, ...releaseInputSteps, macosBuildMemory],
-        afterPackage: [publishStateFormat, shipArchipelagoBuilds, ...listOfficialBuilds],
+        beforePackage: [...wasmCoreSteps, ...releaseInputSteps, ...[buildModTool, tryModTool].map((step): WorkflowStep => ({ ...step, platforms: ['windows', 'macos', 'linux'] })), macosBuildMemory],
+        afterPackage: [publishStateFormat, shipArchipelagoBuilds, shipModTool, ...listOfficialBuilds],
       },
     },
-    attest: { stage: 'beforePackage', paths: ['build/archipelago/*.apworld', 'build/archipelago/archipelia.json', 'build/archipelago/archipelia.world.json'], perFile: true },
+    attest: { stage: 'beforePackage', paths: ['build/archipelago/*.apworld', 'build/archipelago/archipelia.json', 'build/archipelago/archipelia.world.json', 'build/mods-cli/rotp-mod.zip'], perFile: true },
     afterAttest: [bundleWorldProof],
   },
 });

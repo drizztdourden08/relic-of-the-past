@@ -201,11 +201,19 @@ jobs:
         shell: bash
         run: "node tooling/vault/check-dataset.mjs"
 
+      - name: "Build the command line tool for mods"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli build"
+
+      - name: "Make, check and pack mods with it"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli verify"
+
       - name: "List the release files to attest"
         id: brock-attest-files
         shell: node {0}
         env:
-          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json"
+          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json\nbuild/mods-cli/rotp-mod.zip"
         run: |
           const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
           const { join, sep } = require('node:path');
@@ -491,6 +499,14 @@ jobs:
         shell: bash
         run: "node tooling/vault/check-dataset.mjs"
 
+      - name: "Build the command line tool for mods"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli build"
+
+      - name: "Make, check and pack mods with it"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli verify"
+
       - name: "Raise the memory limit of the macOS build"
         shell: bash
         run: "echo \"npm_config_node_options=--max-old-space-size=4096\" >> \"$GITHUB_ENV\""
@@ -499,7 +515,7 @@ jobs:
         id: brock-attest-files
         shell: node {0}
         env:
-          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json"
+          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json\nbuild/mods-cli/rotp-mod.zip"
         run: |
           const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
           const { join, sep } = require('node:path');
@@ -803,11 +819,19 @@ jobs:
         shell: bash
         run: "node tooling/vault/check-dataset.mjs"
 
+      - name: "Build the command line tool for mods"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli build"
+
+      - name: "Make, check and pack mods with it"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli verify"
+
       - name: "List the release files to attest"
         id: brock-attest-files
         shell: node {0}
         env:
-          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json"
+          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json\nbuild/mods-cli/rotp-mod.zip"
         run: |
           const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
           const { join, sep } = require('node:path');
@@ -1006,6 +1030,10 @@ jobs:
       - name: "Ship the Archipelago world packages"
         shell: bash
         run: "cp build/archipelago/* upload/"
+
+      - name: "Ship the command line tool for mods"
+        shell: bash
+        run: "cp build/mods-cli/rotp-mod.zip build/mods-cli/rotp-mod.zip.sha256 build/mods-cli/rotp-mod.zip.sigstore.json upload/"
 
       - name: "List the official Linux builds"
         shell: bash

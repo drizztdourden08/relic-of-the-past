@@ -3,11 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { openRulesBox, prepareEngine } from '@rotp/mod-rules';
 import { GAME_MEMORY_BYTES } from '@rotp/mod-rules/reference';
-
-const PROBE = `defineRules({ frame: (context) => {
-  const names = Object.keys(context).flatMap((name) => ['game', 'ram'].includes(name) ? Object.keys(context[name]).map((inner) => name + '.' + inner) : [name]);
-  context.tell('names', names);
-} });`;
+import { PROBE } from './rule-calls-now.constants';
 
 const ruleCallsNow = async (): Promise<string[]> => {
   const file = createRequire(import.meta.url).resolve('quickjs-wasi/quickjs.wasm');

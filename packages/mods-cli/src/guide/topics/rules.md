@@ -36,7 +36,7 @@ Every rule is called as `rule(context, value, about)`:
 
 Plain JavaScript of the year 2023: `Math`, `JSON`, `Map`, `Set`, texts, lists, typed lists, `BigInt`, regular expressions. The script is no module: no `import`, no `export`.
 
-There is no `Date`, no clock, no `setTimeout`, no `fetch`, no `console`, no `document`, no `Intl`, no `eval`. Nothing waits: a rule answers at once. For a pause, count frames. 60 frames are one second.
+There is no `Date`, no clock, no `setTimeout`, no `fetch`, no `console`, no `document`, no `Intl`, no `eval`. Nothing waits: a rule answers at once. For a pause, count frames. 60 frames are one second at the usual speed. No event comes while the game is paused.
 
 ## Memory that stays
 
@@ -44,7 +44,7 @@ A **file** is one of the three games the player keeps in the original menu, stor
 
 A plain variable at the top of the script lives until the player loads a save or a state, then the script begins again from the top. Only `memory` comes back with the save:
 
-- Everything the mod has to know later goes into `memory`: counters, flags, what the player got.
+- Everything the mod has to know after a load goes into `memory`: counters, flags, what the player got. What only matters for the next second, such as the frames since the last message, may stand in a plain variable.
 - On the title screen it is `{}`, and the event `frame` runs there too. So look at `game.inPlay` before you count.
 - It begins as `{}` for a new file, for a file that was never saved with this mod, and when the mod is turned on for the first time. Write `memory.count = (memory.count ?? 0) + 1`.
 - It belongs to the moment. When the player loads an old state, the old `memory` comes back with it. So something "once in a save" can happen again after an older save is loaded. For a gift that is right, because the gift went back too. There is no number that names a save.

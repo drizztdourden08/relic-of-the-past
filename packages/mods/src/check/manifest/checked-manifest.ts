@@ -9,8 +9,7 @@ import type { ModFileMap, ModFinding } from '../mod-finding.type';
 import type { CheckedManifest } from './checked-manifest.type';
 import { ruleFindings } from './rule-findings';
 import { shapeFindings } from './shape-findings';
-
-const FIELD_OF_LATER = { 'full-access': 'level', newer: 'api' } as const;
+import { FIELD_OF_LATER } from './checked-manifest.constants';
 
 const refused = (finding: Omit<ModFinding, 'file' | 'level'>): CheckedManifest =>
   ({ manifest: null, lines: new Map(), findings: [{ level: 'error', file: MOD_MANIFEST_FILE, ...finding }] });

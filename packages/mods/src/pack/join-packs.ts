@@ -3,8 +3,7 @@ import { zipEntries } from '@rotp/roms';
 import { jsonFindings } from '../check/json/json-findings';
 import type { ModFileMap } from '../check/mod-finding.type';
 import type { JoinedPacks } from './join-packs.type';
-
-const PACK_FOLDER_RE = /^((?:[^/]+\/)*[^/]+\.(?:rspr|msul|rnames|rhud|rlang|rsp))\/(.+)$/;
+import { PACK_FOLDER_RE } from './join-packs.constants';
 
 const joinPacks = async (files: ModFileMap): Promise<JoinedPacks> => {
   const plain = new Map<string, Uint8Array>();

@@ -14,9 +14,12 @@ const listLimits = ({ _def: { minLength, maxLength } }: z.ZodArray<z.ZodTypeAny>
 
 const limitsOf = (schema: z.ZodTypeAny): string[] => {
   if (schema instanceof z.ZodString) return textLimits(schema);
-  if (schema instanceof z.ZodArray) return [...listLimits(schema), ...limitsOf(schema.element)];
+  if (schema instanceof z.ZodArray) {
+    const list = schema as z.ZodArray<z.ZodTypeAny>;
+    return [...listLimits(list), ...limitsOf(list.element)];
+  }
   if (schema instanceof z.ZodNumber) return schema.minValue === 0 ? ['above 0'] : [];
-  return schema instanceof z.ZodRecord ? limitsOf(schema.keySchema).map((limit) => `each name ${limit}`) : [];
+  return schema instanceof z.ZodRecord ? limitsOf(schema.keySchema as z.ZodTypeAny).map((limit) => `each name ${limit}`) : [];
 };
 
 export { limitsOf };

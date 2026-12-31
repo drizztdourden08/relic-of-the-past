@@ -23,6 +23,7 @@ const SAMPLES: { readonly [K in ProblemKind]: Extract<FindingProblem, { kind: K 
   'bad-content': { kind: 'bad-content', detail: 'This names pack cannot be used. values.en.bow.base: empty' },
   'bad-picture': { kind: 'bad-picture', detail: 'png' },
   'unknown-target': { kind: 'unknown-target', detail: 'target-nobody' },
+  'palette-fault': { kind: 'palette-fault', target: 'target-green-soldier', detail: 'row5' },
   'music-fault': { kind: 'music-fault', what: 'file', detail: 'tune.ogg' },
   'script-syntax': { kind: 'script-syntax', detail: "SyntaxError: expecting ';'" },
   'script-import': { kind: 'script-import', detail: './help.js' },
@@ -38,6 +39,7 @@ const SAMPLES: { readonly [K in ProblemKind]: Extract<FindingProblem, { kind: K 
   'rules-unknown': { kind: 'rules-unknown', detail: 'hurtt' },
   'rules-not-asked': { kind: 'rules-not-asked', detail: 'hurt' },
   'rules-not-there': { kind: 'rules-not-there', detail: 'hurt' },
+  'spawn-refused': { kind: 'spawn-refused', detail: '0x54' },
   'rules-no-sprites': { kind: 'rules-no-sprites' },
   'rules-stop': { kind: 'rules-stop', hook: 'frame', detail: "TypeError: cannot read property 'x' of undefined" },
   'rules-heavy': { kind: 'rules-heavy', steps: 42_000, most: 30_000 },
@@ -48,4 +50,14 @@ const SAMPLES: { readonly [K in ProblemKind]: Extract<FindingProblem, { kind: K 
   'text-not-listed': { kind: 'text-not-listed', detail: 'de' },
 };
 
-export { SAMPLES };
+const MORE_SAMPLES: readonly FindingProblem[] = [
+  { kind: 'unknown-key', what: 'setting', detail: 'spede' },
+  { kind: 'unknown-key', what: 'value', detail: 'my_cuont' },
+  { kind: 'unknown-key', what: 'message', detail: 'defeatd' },
+  { kind: 'unknown-key', what: 'text', detail: 'titel' },
+  { kind: 'music-fault', what: 'sound', detail: 'tune.ogg' },
+  { kind: 'music-fault', what: 'track', detail: '199' },
+  { kind: 'music-fault', what: 'mode', detail: 'lop' },
+];
+
+export { MORE_SAMPLES, SAMPLES };

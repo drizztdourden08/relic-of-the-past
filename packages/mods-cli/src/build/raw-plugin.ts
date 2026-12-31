@@ -2,8 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Plugin } from 'esbuild';
-
-const RAW = '?raw';
+import { RAW } from './raw-plugin.constants';
 
 const rawPlugin: Plugin = {
   name: 'raw-files',

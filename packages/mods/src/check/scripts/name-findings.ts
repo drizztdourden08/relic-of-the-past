@@ -1,5 +1,5 @@
 /* @layer packages @kind logic */
-import { RULE_CALL_NAMES } from '@rotp/mod-rules/reference';
+import { REFUSED_SPRITES, RULE_CALL_NAMES } from '@rotp/mod-rules/reference';
 import { MOD_APP_CALLS, MOD_PAGE_CALLS } from '../../limits/known-calls.constants';
 import { BASE_LANGUAGE } from '../../text/mod-text.constants';
 import type { CheckInput } from '../check-input.type';
@@ -7,13 +7,12 @@ import { textIn } from '../json/text-in';
 import type { ModFinding, NameKind } from '../mod-finding.type';
 import { textsIn } from '../texts/texts-in';
 import { marksIn } from './marks-in';
-import { APP_NAME_MARKS, PAGE_NAME_MARKS, RULE_NAME_MARKS, callsPattern } from './name-marks.constants';
+import { APP_NAME_MARKS, PAGE_NAME_MARKS, RULE_NAME_MARKS, SPAWN_RE, callsPattern } from './name-marks.constants';
 import type { NameMark } from './name-marks.constants';
 import { readScripts } from './read-scripts';
 import type { ReadScript } from './read-scripts.type';
 import { withoutComments } from './without-comments';
-
-type Knows = Readonly<Record<NameKind, (name: string) => boolean>>;
+import type { Knows } from './name-findings.type';
 
 const knownIn = (input: CheckInput, rules: string): Knows => {
   const { manifest: { adds } } = input;
@@ -49,7 +48,8 @@ const nameFindings = (input: CheckInput): ModFinding[] => {
     : [...unknownNames(script, PAGE_NAME_MARKS, knows), ...unknownCalls(script, 'page', MOD_PAGE_CALLS)]));
   if (file === undefined) return own;
   const script: ReadScript = { file, kind: 'app', code: rules };
-  return [...own, ...unknownNames(script, RULE_NAME_MARKS, knows), ...unknownCalls(script, 'game', ruleNames('game')), ...unknownCalls(script, 'ram', ruleNames('ram'))];
+  const refused = marksIn(script, SPAWN_RE, 'warning', ([, type = '']) => (REFUSED_SPRITES.includes(Number(type)) ? { kind: 'spawn-refused', detail: type } : null));
+  return [...own, ...refused, ...unknownNames(script, RULE_NAME_MARKS, knows), ...unknownCalls(script, 'game', ruleNames('game')), ...unknownCalls(script, 'ram', ruleNames('ram'))];
 };
 
 export { nameFindings };

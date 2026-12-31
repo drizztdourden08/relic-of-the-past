@@ -1,8 +1,7 @@
 /* @layer packages @kind constants */
 import type { FindingProblem } from '@rotp/mods';
 import type { Said } from './said.type';
-
-type JsonReason = Extract<FindingProblem, { kind: 'json-syntax' }>['reason'];
+import type { JsonReason } from './json-said.type';
 
 const JSON_SAID: Readonly<Record<JsonReason, Said>> = {
   comma: { wrong: 'A comma or a closing bracket is missing at the end of this line.', write: '"," before the next entry, or the "}" or "]" that closes the list.' },

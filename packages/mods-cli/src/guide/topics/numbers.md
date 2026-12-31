@@ -88,13 +88,47 @@ defineRules({
 
 `before` may be a plain variable here, because nothing is lost when it begins again.
 
+**Every enemy leaves a heart.** `killed` comes first, then the enemy fades, then it leaves something or nothing. So wait until its place among the sprites is empty, or holds a drop:
+
+```js
+const HEART = 0xd8;
+const FIRST_DROP = 0xd8;
+const LAST_DROP = 0xe3;
+const THROWN_THING = 0xec;
+const dying = new Map();
+
+const wordAt = (ram, low, high) => ram.read(low) | (ram.read(high) << 8);
+
+defineRules({
+  killed: ({ ram }, type, at) => {
+    if (type === THROWN_THING) return;
+    dying.set(at, { x: wordAt(ram, 0xd10 + at, 0xd30 + at), y: wordAt(ram, 0xd00 + at, 0xd20 + at) });
+  },
+  drop: () => HEART,
+  frame: ({ game, ram }) => {
+    for (const [at, { x, y }] of dying) {
+      const state = ram.read(0xdd0 + at);
+      const type = ram.read(0xe20 + at);
+      const isDrop = state === 9 && type >= FIRST_DROP && type <= LAST_DROP;
+      if (state === 6 || state === 7) continue;
+      if (state === 0 && !game.free) continue;
+      dying.delete(at);
+      if (state === 0 && !isDrop) game.spawn(HEART, x, y);
+    }
+  },
+  room: () => dying.clear(),
+});
+```
+
+**Rupees without a scene.** `game.give` stops the player for its scene. For small sums write the number: `ram.write(0xf360, Math.min(game.rupees + 5, 999), 2)`.
+
 ## Places in memory
 
 For `ram.read` and `ram.write`. Two bytes stand with the low one first, so read them with `ram.read(at, 2)`.
 
 {{numbers places}}
 
-The places above are safe to read at any time. Write only while `game.inPlay` is true. There are many more places, and a wrong write can end the game or spoil a save, so keep a copy of a save while you try.
+The places above are safe to read at any time. Write to them only while `game.inPlay` is true. The check does not look at that. There are many more places, and a wrong write can end the game or spoil a save, so keep a copy of a save while you try.
 
 ## Rooms, songs and lines
 

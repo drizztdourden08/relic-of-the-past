@@ -1,8 +1,7 @@
 /* @layer packages @kind logic */
 import { globSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-
-const PACKAGE_RE = /^(.*node_modules[\\/](?:@[^\\/]+[\\/])?[^\\/]+)[\\/]/;
+import { PACKAGE_RE } from './licences-text.constants';
 
 const licencesText = (root: string, bundled: readonly string[]): string => {
   const folders = new Set(bundled.flatMap((file) => PACKAGE_RE.exec(resolve(file))?.[1] ?? []));

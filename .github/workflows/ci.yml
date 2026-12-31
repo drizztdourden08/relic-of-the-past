@@ -79,6 +79,14 @@ jobs:
       - name: "Analyze every file type"
         run: "node tooling/analyze/analyze.mjs --ci"
 
+      - name: "Build the command line tool for mods"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli build"
+
+      - name: "Make, check and pack mods with it"
+        shell: bash
+        run: "pnpm --filter @rotp/mods-cli verify"
+
       - name: Release note
         run: pnpm --dir "$APP_DIR" exec brock release-notes check
 

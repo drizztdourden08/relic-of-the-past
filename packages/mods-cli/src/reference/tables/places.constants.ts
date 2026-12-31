@@ -1,5 +1,5 @@
 /* @layer packages @kind constants */
-interface Place { at: string; bytes: string; holds: string }
+import type { Place } from './places.type';
 
 const PLACES: readonly Place[] = [
   { at: '0x10', bytes: '1', holds: 'what the game does: 7 indoors, 9 outdoors, other numbers are menus, loads and scenes' },
@@ -19,7 +19,7 @@ const PLACES: readonly Place[] = [
   { at: '0xf35a', bytes: '1', holds: 'shield level, 0 to 3' },
   { at: '0xf35b', bytes: '1', holds: 'mail level, 0 to 2' },
   { at: '0xf35c to 0xf35f', bytes: '1 each', holds: 'the four bottles: 0 or 1 not there, 2 empty, 3 red, 4 green, 5 blue potion, 6 fairy, 7 bee, 8 good bee' },
-  { at: '0xf360', bytes: '2', holds: 'rupees. The number on the screen counts up to it' },
+  { at: '0xf360', bytes: '2', holds: 'rupees, 999 at most, or 9999 with a setting of the app. The number on the screen counts up to it' },
   { at: '0xf36c', bytes: '1', holds: 'the most health, in eighths of a heart' },
   { at: '0xf36d', bytes: '1', holds: 'health, in eighths of a heart' },
   { at: '0xf36e', bytes: '1', holds: 'magic, 0 to 128' },
@@ -29,9 +29,9 @@ const PLACES: readonly Place[] = [
 ];
 
 const SPRITE_PLACES: readonly Place[] = [
-  { at: '0xd00', bytes: '1', holds: 'place from the top, low byte' },
+  { at: '0xd00', bytes: '1', holds: 'place from the top in pixels of the world, the same as `game.y`, low byte' },
   { at: '0xd20', bytes: '1', holds: 'place from the top, high byte' },
-  { at: '0xd10', bytes: '1', holds: 'place from the left, low byte' },
+  { at: '0xd10', bytes: '1', holds: 'place from the left in pixels of the world, the same as `game.x`, low byte' },
   { at: '0xd30', bytes: '1', holds: 'place from the left, high byte' },
   { at: '0xd40', bytes: '1', holds: 'speed down, signed, sixteenths of a pixel for each frame' },
   { at: '0xd50', bytes: '1', holds: 'speed to the right, signed, the same unit' },

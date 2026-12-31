@@ -1,7 +1,6 @@
 /* @layer packages @kind logic */
 import type { CallEntries } from './calls/call-entry.type';
-
-const STEP = '  ';
+import { STEP } from './interface-text.constants';
 
 const plain = (text: string): string => text.replaceAll('*/', '* /');
 

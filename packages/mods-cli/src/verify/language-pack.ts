@@ -1,7 +1,6 @@
 /* @layer packages @kind logic */
 import JSZip from 'jszip';
-
-const HEADER = { id: 'trial', name: 'Trial', base: 'us', origin: 'custom', version: 1, format: 3 };
+import { HEADER } from './language-pack.constants';
 
 const languagePack = (): Promise<Uint8Array> => {
   const zip = new JSZip();

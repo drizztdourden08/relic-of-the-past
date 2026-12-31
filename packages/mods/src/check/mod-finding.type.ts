@@ -16,6 +16,8 @@ type FindingProblem =
   | { kind: 'bad-picture'; detail: string }
   | { kind: 'unknown-page'; detail: string }
   | { kind: 'unknown-target'; detail: string }
+  | { kind: 'palette-fault'; target: string; detail: string }
+  | { kind: 'spawn-refused'; detail: string }
   | { kind: 'music-fault'; what: MusicFault; detail: string }
   | { kind: 'script-syntax'; detail: string }
   | { kind: 'script-import'; detail: string }
