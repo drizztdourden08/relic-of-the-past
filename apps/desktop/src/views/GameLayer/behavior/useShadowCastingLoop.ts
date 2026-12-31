@@ -10,6 +10,7 @@ import { createLitPicture } from './create-lit-picture';
 import { drawLitPicture } from './draw-lit-picture';
 import { keepPace } from './keep-pace';
 import { litRecord } from './lit-record';
+import { roomPicture } from './room-picture';
 import { tellDayClock } from './tell-day-clock';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
@@ -23,13 +24,14 @@ const mayDraw = (pace: LitPace, time: number): boolean => {
 };
 
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
-  const { status, isWanted, canvasKey, canvasRef, pictureNow, fxCanvasRef, shadowCanvasRef, roomWaterRef } = params;
+  const { status, isWanted, canvasKey, canvasRef, pictureNow, plainNow, fxCanvasRef, shadowCanvasRef, roomWaterRef } = params;
   const litRef = useRef<LitPicture | null>(null);
   const armedRef = useRef<LitRecord>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
     status,
+    effect: 'light',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
@@ -66,7 +68,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       }
       Object.assign(lightSwitches, lightPartsNow());
       if (armedRef.current === 'off') arm('recordAll');
-      const where = drawLitPicture({ lit, project, picture, isClean: picture !== fxCanvasRef.current, roomWater: roomWaterRef.current, step: pace.step, time });
+      const where = drawLitPicture({ lit, project, picture, isClean: picture !== fxCanvasRef.current, roomWater: roomPicture(roomWaterRef.current, plainNow), step: pace.step, time });
       tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
       lit.fire.after(where);

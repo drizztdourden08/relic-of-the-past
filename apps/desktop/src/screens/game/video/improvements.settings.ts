@@ -4,6 +4,7 @@ import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { asDayMinutes } from '@app/settings-controls/graphics/as-day-minutes';
 import { asHour } from '@app/settings-controls/graphics/as-hour';
 import { LIGHT_TIME_CHOICES } from '@app/settings-controls/graphics/light-time-choices.constants';
+import { FLAME_STYLE_CHOICES } from '@app/settings-controls/graphics/flame-style-choices.constants';
 import { RAIN_SHOWER_CHOICES } from '@app/settings-controls/graphics/rain-shower-choices.constants';
 import { SEASON_CHOICES } from '@app/settings-controls/graphics/season-choices.constants';
 import { asSwipeTime } from '@app/settings-controls/original-picture/as-swipe-time';
@@ -41,6 +42,8 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.carriedLamps', label: msg('settings-improvements:carried-lamps.label'), description: msg('settings-improvements:carried-lamps.description'), keywords: 'lamp lantern guard people enemy carry' },
       { key: 'pictureParts.magicLight', label: msg('settings-improvements:magic-light.label'), description: msg('settings-improvements:magic-light.description'), keywords: 'magic fire rod glow creature light' },
       { key: 'pictureParts.swordGlow', label: msg('settings-improvements:sword-glow.label'), description: msg('settings-improvements:sword-glow.description'), keywords: 'sword master tempered golden blade glow shine sparks light' },
+      { key: 'pictureParts.realFire', label: msg('settings-improvements:real-fire.label'), description: msg('settings-improvements:real-fire.description'), keywords: 'fire flame torch hearth forge camp sparks smoke' },
+      { key: 'flameStyle', label: msg('settings-improvements:flame-style.label'), description: msg('settings-improvements:flame-style.description'), keywords: 'fire flame style pixel art modern realistic smooth', control: { kind: 'choice', options: FLAME_STYLE_CHOICES } },
       { key: 'pictureParts.darkWorldColors', label: msg('settings-improvements:dark-world-colors.label'), description: msg('settings-improvements:dark-world-colors.description'), keywords: 'dark world colours colors violet sun light' },
       { key: 'pictureParts.airLight', label: msg('settings-improvements:air-light.label'), description: msg('settings-improvements:air-light.description'), keywords: 'sunbeam beam dust glow bloom air' },
     ],
@@ -49,8 +52,13 @@ const sections: SectionDef[] = [
     id: 'improvements-ground',
     title: msg('settings-improvements:section.ground'),
     items: [
-      { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground grass tall meadow dirt path earth soil hd shader' },
-      { key: 'hdStone', label: msg('settings-graphics:hd-stone.label'), description: msg('settings-graphics:hd-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune hd shader' },
+      { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground floor grass stone sand wall cliff earth hd shader' },
+      { key: 'pictureParts.groundGrass', label: msg('settings-improvements:ground-grass.label'), description: msg('settings-improvements:ground-grass.description'), keywords: 'ground grass tall meadow dirt path earth soil flowers' },
+      { key: 'pictureParts.groundMoves', label: msg('settings-improvements:ground-moves.label'), description: msg('settings-improvements:ground-moves.description'), keywords: 'tall grass sway wind move cut walk' },
+      { key: 'pictureParts.groundShades', label: msg('settings-improvements:ground-shades.label'), description: msg('settings-improvements:ground-shades.description'), keywords: 'grass blades small shadow shade ground' },
+      { key: 'pictureParts.groundStone', label: msg('settings-improvements:ground-stone.label'), description: msg('settings-improvements:ground-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune' },
+      { key: 'pictureParts.groundFloors', label: msg('settings-improvements:ground-floors.label'), description: msg('settings-improvements:ground-floors.description'), keywords: 'floor floors room house cave dungeon boards tiles indoors' },
+      { key: 'pictureParts.groundWalls', label: msg('settings-improvements:ground-walls.label'), description: msg('settings-improvements:ground-walls.description'), keywords: 'wall walls cliff cliffs rock cave dungeon masonry moss ledge border' },
     ],
   },
   {
@@ -85,7 +93,10 @@ const sections: SectionDef[] = [
     title: msg('settings-graphics:seasons.label'),
     items: [
       { key: 'seasons', label: msg('settings-graphics:seasons.label'), description: msg('settings-graphics:seasons.description'), keywords: 'season seasons summer autumn fall winter spring leaves blossom year calendar trees grass colors', control: { kind: 'choice', options: SEASON_CHOICES } },
-      { key: 'seasonLeaves', label: msg('settings-graphics:season-leaves.label'), description: msg('settings-graphics:season-leaves.description'), keywords: 'leaves leaf petals blossom wind autumn fall spring seasons ground physics' },
+      { key: 'pictureParts.leaves', label: msg('settings-improvements:leaves.label'), description: msg('settings-improvements:leaves.description'), keywords: 'leaves leaf petals blossom autumn fall spring ground' },
+      { key: 'pictureParts.winter', label: msg('settings-improvements:winter.label'), description: msg('settings-improvements:winter.description'), keywords: 'winter snow footprints flakes cold' },
+      { key: 'pictureParts.darkWinter', label: msg('settings-improvements:dark-winter.label'), description: msg('settings-improvements:dark-winter.description'), keywords: 'winter ash cinder dark world' },
+      { key: 'pictureParts.wind', label: msg('settings-improvements:wind.label'), description: msg('settings-improvements:wind.description'), keywords: 'wind breeze gust grass clouds rain' },
     ],
   },
   {

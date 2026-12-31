@@ -25,7 +25,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'mods/mod_gate', 'mods/mod_hooks', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
+  'mods/mod_gate', 'mods/mod_hooks', 'mods/mod_moves', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'corrected_tiles', 'corrected_tiles_draw', 'corrected_tiles_area', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
   'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',

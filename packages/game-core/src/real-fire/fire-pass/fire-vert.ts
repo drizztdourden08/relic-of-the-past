@@ -6,7 +6,7 @@ in vec4 a_root;
 in vec4 a_shape;
 in vec4 a_bed;
 in vec4 a_hot;
-in vec4 a_warm;
+in vec4 a_slot;
 uniform vec2 u_view;
 uniform vec2 u_frame;
 out vec2 v_at;
@@ -15,7 +15,7 @@ flat out vec4 v_box;
 flat out vec4 v_shape;
 flat out vec4 v_bed;
 flat out vec4 v_hot;
-flat out vec4 v_warm;
+flat out vec4 v_slot;
 
 void main() {
   v_at = mix(a_box.xy, a_box.zw, a_corner);
@@ -24,7 +24,7 @@ void main() {
   v_shape = a_shape;
   v_bed = a_bed;
   v_hot = a_hot;
-  v_warm = a_warm;
+  v_slot = a_slot;
   gl_Position = vec4((v_at - u_view) / u_frame * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
 }
 `;

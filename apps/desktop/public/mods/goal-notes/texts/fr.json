@@ -1,0 +1,9 @@
+{
+  "goals": "Objectifs",
+  "show-done.label": "Montrer les objectifs atteints",
+  "show-done.text": "Les objectifs cochés restent dans la liste.",
+  "placeholder": "Un nouvel objectif",
+  "add": "Ajouter",
+  "remove": "Retirer",
+  "empty": "Rien à faire pour l'instant."
+}

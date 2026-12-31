@@ -1,10 +1,11 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo, useRef, useState } from 'react';
 import type { HTMLAttributes, PointerEvent } from 'react';
-import { touchTargetAt } from '@rotp/hud';
-import { FINGER_REACH, LINE_KINDS } from '../FileSelectView.constants';
+import { FINGER_REACH } from '../FileSelectView.constants';
 import type { FilesPointerInput } from '../FileSelectView.type';
-import { pointAt } from './point-at';
+import { actOnLine } from './act-on-line';
+import { fingerOnLine } from './finger-on-line';
+import { lineAt } from './line-at';
 
 const useFilesPointer = (input: FilesPointerInput): { reacts: boolean; handlers: HTMLAttributes<HTMLElement> } => {
   const live = useRef(input);
@@ -12,32 +13,21 @@ const useFilesPointer = (input: FilesPointerInput): { reacts: boolean; handlers:
   const [reacts, setReacts] = useState(false);
 
   const handlers = useMemo((): HTMLAttributes<HTMLElement> => {
-    const idUnder = ({ clientX, clientY, currentTarget, pointerType }: PointerEvent<HTMLElement>): string | null => {
-      const { files, placed, scale, open } = live.current;
-      if (!open) return null;
-      const box = currentTarget.getBoundingClientRect();
-      const reach = pointerType === 'touch' ? FINGER_REACH : 0;
-      const target = touchTargetAt({
-        menu: files, placed, point: { x: (clientX - box.left) / scale, y: (clientY - box.top) / scale }, kinds: LINE_KINDS, reach,
-      });
-      return target?.kind === 'node' ? target.at : null;
-    };
-    const act = (id: string | null, presses: boolean): void => {
-      const effect = id === null ? null : live.current.effectAt(id);
-      if (effect) pointAt(effect, presses, live.current.onNameKey);
-    };
+    const idUnder = (event: PointerEvent<HTMLElement>): string | null => (
+      lineAt(live.current, event.currentTarget.getBoundingClientRect(), event, event.pointerType === 'touch' ? FINGER_REACH : 0)
+    );
     return {
       onPointerMove: (event) => {
         if (event.pointerType === 'touch' || (event.movementX === 0 && event.movementY === 0)) return;
         const id = idUnder(event);
         setReacts(id !== null);
-        if (id !== live.current.focus) act(id, false);
+        if (id !== live.current.focus) actOnLine(live.current, id, false);
       },
       onPointerUp: (event) => {
         if (event.button !== 0) return;
         const id = idUnder(event);
-        const effect = id === null ? null : live.current.effectAt(id);
-        act(id, event.pointerType !== 'touch' || (effect !== null && effect.do !== 'file-line') || id === live.current.focus);
+        if (event.pointerType === 'touch') fingerOnLine(live.current, id);
+        else actOnLine(live.current, id, true);
       },
       onPointerLeave: () => setReacts(false),
       onContextMenu: (event) => event.preventDefault(),

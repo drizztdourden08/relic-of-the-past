@@ -21,6 +21,16 @@ interface Pairs {
 interface GroundParts {
   hasGrass: boolean;
   hasStone: boolean;
+  hasFloors: boolean;
+  hasWalls: boolean;
+}
+
+interface FloorLand {
+  slot: number;
+  row: number;
+  isSand: boolean;
+  base: number;
+  inks: readonly number[];
 }
 
 interface SurfaceMap {
@@ -30,6 +40,7 @@ interface SurfaceMap {
   hasDry: boolean;
   hasSand: boolean;
   growth: GrowthInks | null;
+  floors: readonly FloorLand[] | null;
 }
 
 interface SurfaceDraft {
@@ -42,4 +53,10 @@ interface SurfaceDraft {
 
 type SurfaceStep = () => boolean;
 
-export type { GrowthInks, GroundParts, InkPair, Pairs, SurfaceDraft, SurfaceLook, SurfaceMap, SurfaceStep };
+interface FloodRules extends Pick<SurfaceDraft, 'width' | 'bytes'> {
+  isWanted: (role: number) => boolean;
+  mayPass: (from: number, to: number, role: number) => boolean;
+  onPiece: (piece: Int32Array, role: number) => void;
+}
+
+export type { FloodRules, FloorLand, GrowthInks, GroundParts, InkPair, Pairs, SurfaceDraft, SurfaceLook, SurfaceMap, SurfaceStep };

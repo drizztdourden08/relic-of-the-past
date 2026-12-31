@@ -1,0 +1,32 @@
+/* @layer renderer-app @kind hook */
+import { useEffect } from 'react';
+import { useLocale, useWindowKind } from '@drizztdourden08/brock-react';
+import { useModsStore } from '@app/stores/mods-store';
+import { readMods } from './read-mods';
+import { syncMods } from './sync-mods';
+import { useModRules } from '../rules/useModRules';
+import { useAskedMods } from './useAskedMods';
+import { useSentToWindows } from './useSentToWindows';
+
+const useModsRuntime = (): void => {
+  const { locale } = useLocale();
+  const main = useWindowKind().kind === 'main';
+  const asked = useAskedMods(main);
+  const { read, found } = useModsStore();
+  const wanted = asked !== null;
+
+  useSentToWindows();
+  useModRules(main);
+
+  useEffect(() => { useModsStore.setState({ language: locale.slice(0, 2) }); }, [locale]);
+
+  useEffect(() => { if (wanted && !read) void readMods(); }, [wanted, read]);
+
+  useEffect(() => {
+    if (main) useModsStore.setState({ asked });
+    const mods = (asked?.ids ?? []).flatMap((id) => found.flatMap((one) => (one.ok && one.id === id ? [one.mod] : [])));
+    void syncMods({ profileId: asked?.profileId ?? null, mods, runsCode: main });
+  }, [main, asked, found]);
+};
+
+export { useModsRuntime };

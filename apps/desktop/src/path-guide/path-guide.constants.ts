@@ -1,4 +1,5 @@
 /* @layer renderer-lib @kind constants */
+import type { PathStep } from '@app/stores/path-guide-store';
 import type { PathReply } from './path-guide.type';
 
 const PATH_ACTION = 'rotp-path-to-check';
@@ -23,6 +24,12 @@ const DOOR_NEED = 'door:';
 const OUTWARD: ReadonlySet<string> = new Set(['door', 'room', 'leave']);
 const DOOR_KINDS:ReadonlySet<string> = new Set(['door', 'stairs', 'entrance', 'border', 'edge']);
 
+const STEP_KINDS: readonly PathStep[] = ['whirlpool', 'warp', 'hole', 'hookshot', 'mirror'];
+
+const USED_STEPS: ReadonlySet<PathStep> = new Set<PathStep>(['hookshot', 'mirror']);
+const ARRIVED_PX = 12;
+const ARRIVED_SECONDS = 0.5;
+
 const GROW_PX_PER_SECOND = 420;
 const GROW_START = 24;
 const FADE_SECONDS = 0.55;
@@ -46,7 +53,7 @@ const HUD_FRAMES = 6;
 const GAME_FRAMES = 60;
 
 export {
-  CELL_LIFT, CELL_PX, DARK_LIGHT, DOOR_CELLS, DOOR_KINDS, DOOR_NEED, EXIT_PX, FADE_SECONDS, FEET_DOWN, FEET_RIGHT, GAME_FRAMES, GROW_PX_PER_SECOND, GROW_START, HUD_FRAMES,
+  ARRIVED_PX, ARRIVED_SECONDS, CELL_LIFT, CELL_PX, DARK_LIGHT, DOOR_CELLS, DOOR_KINDS, DOOR_NEED, EXIT_PX, FADE_SECONDS, FEET_DOWN, FEET_RIGHT, GAME_FRAMES, GROW_PX_PER_SECOND, GROW_START, HUD_FRAMES,
   LEAST_CELLS, LONGEST_STEP, LOOK_AGAIN_FRAMES, NEAR_CELLS, NEWS_SECONDS, NO_PALACE, NO_PATH_KNOWN, OUTWARD, PATH_ACTION, PATIENT_LOOKS, PERCENT, RETRY_PX, ROOM_COUNT, ROOM_SEEN_BITS, SECOND_MS, SETTLE_FRAMES, SKIP_PX,
-  STAGE_AFTER_RESCUE, STRAY_PX, STRAY_SECONDS, WAIT_FRAMES, WALK_STEPS, WORK_CELLS,
+  STAGE_AFTER_RESCUE, STEP_KINDS, STRAY_PX, STRAY_SECONDS, USED_STEPS, WAIT_FRAMES, WALK_STEPS, WORK_CELLS,
 };

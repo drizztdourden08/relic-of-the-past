@@ -80,11 +80,14 @@ bool wallAgain(vec2 area, uint layer) {
   return true;
 }
 
+const float OFF_BORDER = 0.01;
+
 void main() {
-  ivec2 cell = ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0));
+  vec2 frame = v_at - OFF_BORDER;
+  ivec2 cell = ivec2(clamp(frame, vec2(0.0), u_frame - 1.0));
   vec3 plain = texture(u_picture, (vec2(cell) + 0.5) / u_frame).rgb;
   uvec2 mask = texelFetch(u_mask, cell, 0).rg;
-  vec2 area = v_at + u_view;
+  vec2 area = frame + u_view;
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
   float wet = texelFetch(u_field, ivec2(area), 0).r;

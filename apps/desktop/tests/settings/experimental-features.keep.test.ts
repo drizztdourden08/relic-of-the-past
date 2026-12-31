@@ -20,21 +20,24 @@ describe('experimental feature gate', { tags: ['critical'] }, () => {
   });
 
   it('turns unfinished game settings off when the toggle is switched off', () => {
-    const current = settings({ developerToolsEnabled: true, experimentalFeaturesEnabled: true, hudStyle: 'modern', extraDungeon: true });
+    const current = settings({ developerToolsEnabled: true, experimentalFeaturesEnabled: true, extraDungeon: true });
     expect(transformSettingsPatch({ experimentalFeaturesEnabled: false }, current)).toMatchObject({
       experimentalFeaturesEnabled: false,
-      hudStyle: 'vanilla',
       extraDungeon: false,
     });
   });
 
-  it('normalises old profile settings and rejects a direct Modern HUD patch', () => {
-    const old = mergeSettings({ developerToolsEnabled: false, experimentalFeaturesEnabled: true, hudStyle: 'modern', extraDungeon: true });
-    expect(old).toMatchObject({ experimentalFeaturesEnabled: false, hudStyle: 'vanilla', extraDungeon: false });
-    expect(transformSettingsPatch({ hudStyle: 'modern', extraDungeon: true }, settings())).toMatchObject({
-      hudStyle: 'vanilla',
-      extraDungeon: false,
-    });
+  it('normalises old profile settings', () => {
+    const old = mergeSettings({ developerToolsEnabled: false, experimentalFeaturesEnabled: true, extraDungeon: true });
+    expect(old).toMatchObject({ experimentalFeaturesEnabled: false, extraDungeon: false });
+    expect(transformSettingsPatch({ extraDungeon: true }, settings())).toMatchObject({ extraDungeon: false });
+  });
+
+  it('leaves the Modern HUD alone while the toggle is off', () => {
+    const current = settings({ developerToolsEnabled: true, experimentalFeaturesEnabled: true, hudStyle: 'modern' });
+    expect(transformSettingsPatch({ experimentalFeaturesEnabled: false }, current)).not.toHaveProperty('hudStyle');
+    expect(mergeSettings({ hudStyle: 'modern' }).hudStyle).toBe('modern');
+    expect(transformSettingsPatch({ hudStyle: 'modern' }, settings())).toMatchObject({ hudStyle: 'modern', hudMode: 'enhanced' });
   });
 
   it('keeps new randomizer profiles local while Experimental Features is off', () => {

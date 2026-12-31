@@ -50,6 +50,7 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
     turbo: t('widgets:timer.chip.turbo'),
     'no-cheats': t('widgets:timer.chip.no-cheats'),
     cheats: t('widgets:timer.chip.cheats'),
+    mods: t('widgets:timer.chip.mods'),
     'started-late': t('widgets:timer.chip.started-late'),
     'save-edited': t('widgets:timer.chip.save-edited'),
     crash: t('widgets:timer.chip.crash'),

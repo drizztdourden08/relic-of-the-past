@@ -11,7 +11,6 @@ import { drawWeatherPicture } from './draw-weather-picture';
 import { flameNow } from './flame-now';
 import { keepPace } from './keep-pace';
 import { rainVolumes } from './rain-volumes';
-import { stepWind } from './step-wind';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { LESS_MOTION_QUERY, WEATHER_USER } from './useHdWeatherLoop.constants';
 import type { HdWeatherLoopParams, WeatherPicture } from './useHdWeatherLoop.type';
@@ -36,6 +35,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
 
   useCanvasOverlayLoop<WeatherPicture>({
     status,
+    effect: 'weather',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
@@ -72,7 +72,6 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
       weatherNow.setShowers(liveSettingsNow()?.rainShowers ?? 'off');
       weatherNow.setParts(weatherPartsNow());
       weatherNow.setHour(useDayClockStore.getState().hour);
-      stepWind(time);
       const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time });
       fxCanvas.hidden = !isDrawn;
       weather.sound.follow(rainVolumes(liveSettingsNow()));

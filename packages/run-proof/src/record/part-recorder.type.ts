@@ -1,6 +1,7 @@
 /* @layer shared-run @kind types */
 import type { ProofCore } from '../core/proof-core.type';
 import type { BlobStore } from '../log/blob-store.type';
+import type { PlayedMods } from '../log/proof-mods.type';
 import type { ProofBoot, ProofCall, ProofPart } from '../log/proof-log.type';
 
 interface PartRecorderInput {
@@ -15,6 +16,7 @@ interface PartRecorder {
   isStarted: () => boolean;
   settle: () => void;
   isSettled: () => boolean;
+  mods: (played: PlayedMods) => void;
   read: () => ProofPart;
 }
 

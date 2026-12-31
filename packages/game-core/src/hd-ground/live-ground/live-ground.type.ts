@@ -9,10 +9,15 @@ import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
 import type { GroundParts } from '../ground-surfaces';
 
-interface GroundLook {
+interface GroundWish {
+  parts: GroundParts;
+  isMoving: boolean;
+  hasShades: boolean;
+}
+
+interface GroundLook extends Omit<GroundWish, 'isMoving'> {
   core: CoreLightFrame;
   colors: CoreColors;
-  parts: GroundParts;
   project: ShadowCastingProject | null;
   hour: number | null;
   isStill: boolean;
@@ -28,25 +33,34 @@ interface TileMark {
   inks: string;
 }
 
+interface LandNow {
+  key: number;
+  isRoom: boolean;
+  home: readonly [x: number, y: number];
+  tiles: () => AreaTiles | null;
+}
+
+type BuildLand = Omit<LandNow, 'tiles'> & { tiles: AreaTiles };
+
 interface KnownGround {
   place: GroundPlace;
   mark: TileMark;
 }
 
 interface ComingGround {
-  area: number;
+  land: Omit<BuildLand, 'tiles'>;
   mark: TileMark;
   next: () => GroundKinds | null;
 }
 
 interface GroundStore {
-  build: (area: number, tiles: AreaTiles) => void;
+  build: (land: BuildLand) => void;
   isBuilding: () => boolean;
   find: (area: number) => KnownGround | undefined;
   places: () => GroundPlace[];
   keep: (wanted: readonly number[]) => void;
   goOn: () => void;
-  compare: (here: KnownGround, tiles: AreaTiles) => readonly CutSpot[];
+  compare: (here: KnownGround, land: BuildLand) => readonly CutSpot[];
   clear: () => void;
   take: (parts: GroundParts) => void;
 }
@@ -57,4 +71,4 @@ interface LiveGround {
   rest: () => void;
 }
 
-export type { ComingGround, GroundLife, GroundLook, GroundStore, KnownGround, LiveGround, TileMark };
+export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, GroundWish, KnownGround, LandNow, LiveGround, TileMark };

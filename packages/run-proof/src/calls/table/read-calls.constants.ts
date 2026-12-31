@@ -11,7 +11,7 @@ const READ_CALLS: readonly string[] = [
   'WasmGetEventBytes', 'WasmGetExitScreenMap', 'WasmGetExtraDungeonAvailable', 'WasmGetFallHoles', 'WasmGetFeatures', 'WasmGetFeatures1',
   'WasmGetFeatures2', 'WasmGetFps', 'WasmGetFramesRun', 'WasmGetGameUIState', 'WasmGetGateWord', 'WasmGetHostGateWord', 'WasmGetIndoorAttrTable',
   'WasmGetIndoorUncleBlockers', 'WasmGetInventoryState', 'WasmGetLastRoomTilemap', 'WasmGetLayerProbe', 'WasmGetLinkIsOnLowerLevel',
-  'WasmGetLiveRoomFlags', 'WasmGetLiveSprites', 'WasmGetMenuState', 'WasmGetModHooks', 'WasmGetModRam', 'WasmGetNavigationBlockers', 'WasmGetOamRing', 'WasmGetOamRingBuffer',
+  'WasmGetLiveRoomFlags', 'WasmGetLiveSprites', 'WasmGetMenuState', 'WasmGetModHooks', 'WasmGetModMoves', 'WasmGetModRam', 'WasmGetNavigationBlockers', 'WasmGetOamRing', 'WasmGetOamRingBuffer',
   'WasmGetOamSnapshot', 'WasmGetOpenWorld', 'WasmGetOriginalQuirks', 'WasmGetOverworldEntrances', 'WasmGetOverworldFlags',
   'WasmGetOverworldGuardSpawns', 'WasmGetOverworldSpriteSpawns', 'WasmGetPalaceGateOpen', 'WasmGetPalaceRoomFlags', 'WasmGetPaused',
   'WasmGetPendingSteps', 'WasmGetPieceFrameHeight', 'WasmGetPieceFrameWidth', 'WasmGetPlayerPose', 'WasmGetPlayerStateInfo', 'WasmGetPoseRing',
@@ -24,14 +24,14 @@ const READ_CALLS: readonly string[] = [
   'WasmGetTitleHidden', 'WasmGetTitlePalette', 'WasmGetTitlePoly', 'WasmGetToggleFloorPositions', 'WasmGetTurboFactorPercent',
   'WasmGetUIOverlayMode', 'WasmGetViewportInfo', 'WasmGetVsync', 'WasmHdWeatherArm', 'WasmHdWeatherFrame', 'WasmHostBirdAsked', 'WasmHostGearOwned',
   'WasmHostMapAsked', 'WasmHostMenuIsHolding', 'WasmLetterBankSlots', 'WasmLetterBankTable', 'WasmLightParts', 'WasmLightSceneArm',
-  'WasmLightSceneEntries', 'WasmLightSceneFrame', 'WasmLightSceneTiles', 'WasmLightTilesWithoutShadows', 'WasmMapLivePits', 'WasmMapMemory',
+  'WasmLightSceneEntries', 'WasmLightSceneFrame', 'WasmLightSceneTiles', 'WasmLightTilesCorrected', 'WasmLightTilesWithoutShadows', 'WasmMapLivePits', 'WasmMapMemory',
   'WasmMinigameItemsGiven', 'WasmMinigameResultsRead', 'WasmMovedDoorUsed', 'WasmOneHitCounts', 'WasmPathBird', 'WasmPathCameFrom', 'WasmPathCover', 'WasmPathForm',
   'WasmPathHud', 'WasmPathSave', 'WasmPathWalkField', 'WasmPathWalkGrid', 'WasmPondThrowsTaken', 'WasmProbeRoomPatch', 'WasmProbeSpriteReplace',
   'WasmReadSharedProgress', 'WasmRenderBareFrame', 'WasmRenderCleanFrame', 'WasmRenderOriginalFrame', 'WasmRenderPieceFrame', 'WasmReplayGet', 'WasmSetLayerProbeRow',
   'WasmSetPathView', 'WasmSharedDoorTwin', 'WasmSoundPreviewBank', 'WasmSoundPreviewBuffer', 'WasmSoundPreviewMaxFrames', 'WasmSoundPreviewRate',
   'WasmSoundPreviewReady', 'WasmStreamFrameInfo', 'WasmTellerSees', 'WasmTrapsWaiting', 'WasmWishPondThrowsTaken', 'WasmWorldMapFacts',
   'WasmGetFileSelect', 'WasmGetFileSelectPicture', 'WasmGetHeroPose', 'WasmGetNameGrid', 'WasmPathHasSprite', 'WasmPathLayout',
-  'WasmPathRoomSecret', 'WasmBlowFacts', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
+  'WasmPathRoomSecret', 'WasmBlowFacts', 'WasmCorrectsSprites', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
 ];
 
 export { READ_CALLS };

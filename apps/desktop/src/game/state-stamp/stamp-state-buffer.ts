@@ -25,7 +25,7 @@ const stampStateBuffer = async (data: ArrayBuffer): Promise<ArrayBuffer> => {
   const produced = readSnapshotBytes(data);
   if (produced !== CURRENT_STATE_FORMAT.totalBytes) reportDriftOncePerSession(produced);
 
-  const dialog = readStamp(data)?.dialog;
+  const { dialog, mods } = readStamp(data) ?? {};
   const run = runStamp();
   return appendStamp(data, {
     v: STAMP_VERSION,
@@ -34,6 +34,7 @@ const stampStateBuffer = async (data: ArrayBuffer): Promise<ArrayBuffer> => {
     at: Date.now(),
     ...(dialog ? { dialog } : {}),
     ...(run ? { run } : {}),
+    ...(mods ? { mods } : {}),
   });
 };
 

@@ -16,7 +16,7 @@ const buildRandomizerFacts = (
   return [
     { label: t('profiles:home.facts.seed'), value: seed, title: seed, mono: true },
     { label: t('profiles:home.facts.connection'), value: randomizer.mode === 'online' ? t('profiles:home.facts.archipelago') : t('profiles:home.facts.local') },
-    { label: t('profiles:home.facts.session'), value: sessionStatusLabel },
+    { label: t('profiles:home.facts.session'), value: sessionStatusLabel, title: sessionStatusLabel },
   ];
 };
 

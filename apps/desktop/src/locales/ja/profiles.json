@@ -197,6 +197,7 @@
   "home.saves.title": "セーブ",
   "home.session.active": "アクティブ",
   "home.session.error": "エラー",
+  "home.session.error-why": "エラー：{reason}",
   "home.session.idle": "待機中",
   "home.session.not-started": "未開始",
   "home.session.reconnecting": "再接続中...",
