@@ -14,7 +14,7 @@ import { createLiveLeaves } from './create-live-leaves';
 import type { LiveSeason } from './live-season.type';
 
 const createLiveSeason = (lands: SeasonLands): LiveSeason => {
-  const watch = createLandWatch(lands), leaves = createLiveLeaves();
+  const watch = createLandWatch('season', lands), leaves = createLiveLeaves();
   return {
     rest: () => {
       watch.rest();

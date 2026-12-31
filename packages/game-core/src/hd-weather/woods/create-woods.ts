@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { isFlying } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import { readCoreLight } from '../../shadow-casting/core-frame';
 import { createJoinedWoods } from './create-joined-woods';
@@ -13,7 +14,7 @@ const createWoods = (): Woods => {
     standing: (area, time) => {
       if (time === now.time) return now.growing.found;
       now.time = time;
-      if (shownLands().length > 0) {
+      if (shownLands().length > 0 || isFlying()) {
         now.growing.found = joined.follow(area);
         now.isJoined = true;
         return now.growing.found;

@@ -36,7 +36,7 @@ export type * from '../../shadow-casting-types';
 export type * from '../../entity-light-types';
 export * from '../../hd-ground';
 export * from '../../hd-water';
-export { landBuilder } from '../../land-builder';
+export { helperCount, landBuilder, landLimits } from '../../land-builder';
 export * from '../../hd-weather';
 export * from '../../light-switches';
 export { isGlowingSword, readSword } from '../../sword-glow';

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { areaTilesNow, placeSources } from '../../fluid/place-tiles';
+import { areaTilesNow, landsAround, placeSources } from '../../fluid/place-tiles';
 import { readCoreLight } from '../../shadow-casting/core-frame';
 import { SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
@@ -44,7 +44,7 @@ const createJoinedPuddles = (): JoinedPuddles => {
       Object.assign(now, { work: null, window: null, shown: NO_PUDDLES, since: null });
     },
     follow: (area: number, time: number): PuddlesShown => {
-      const view = placeSources.view(), all = [area, ...placeSources.around(SEEN_BESIDE.near + BESIDE_WINDOW)];
+      const view = placeSources.view(), all = [area, ...landsAround(SEEN_BESIDE.near + BESIDE_WINDOW)];
       woods.standing(area, time);
       goOn(all);
       const window = view ? windowOver(view, 'near', now.window) : now.window;

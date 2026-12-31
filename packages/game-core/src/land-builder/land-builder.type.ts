@@ -44,6 +44,7 @@ interface LandColumn {
 type LandMaker = (order: LandOrder) => Promise<BuiltLand | null>;
 
 interface LandBuilder {
+  atOnce: () => number;
   of: (wish: LandOrder & { isAhead?: boolean }) => BuiltLand | null;
   before: (order: LandOrder) => { scene: LightScene; words: Uint16Array } | null;
   renew: (before: LightScene, scene: LightScene, words: Uint16Array) => void;
