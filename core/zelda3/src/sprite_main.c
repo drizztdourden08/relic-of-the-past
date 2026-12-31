@@ -12,6 +12,7 @@
 #include "gba_alttp.h"
 #include "companions.h"
 #include "handheld/keep_both.h"
+#include "handheld/looks.h"
 
 #define byte_7FFE01 (*(uint8*)(g_ram+0x1FE01))
 static const int8 kSpriteKeese_Tab2[16] = {0, 8, 11, 14, 16, 14, 11, 8, 0, -8, -11, -14, -16, -14, -11, -8};
@@ -11652,7 +11653,7 @@ void WishPond2_Draw(int k) {  // 86c4b5
   if (f == 0xff)
     f = 5;
   sprite_oam_flags[k] = (f & 7) * 2;
-  Sprite_DrawMultiple(k, &kWishPond2_Dmd[(kReceiveItem_Tab1[g] >> 1) * 4], 4, NULL);
+  Sprite_DrawMultiple(k, GameHook_FountainFloats(&kWishPond2_Dmd[(kReceiveItem_Tab1[g] >> 1) * 4]), 4, NULL);
 }
 
 void FaerieQueen_Draw(int k) {  // 86cb26

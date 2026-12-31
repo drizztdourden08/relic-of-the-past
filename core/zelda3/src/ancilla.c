@@ -14,6 +14,7 @@
 #include "sprite_main.h"
 #include "assets.h"
 #include "handheld/enemy_reach.h"
+#include "handheld/looks.h"
 #include "handheld/shovel.h"
 
 static const uint8 kAncilla_Pflags[68] = {
@@ -2000,6 +2001,7 @@ void DoorDebris_Draw(int k) {  // 88a091
   Point16U pt;
   Ancilla_PrepAdjustedOamCoord(k, &pt);
   OamEnt *oam = GetOamCurPtr();
+  if (GameHook_WallDustStaysAway()) return;
   int y = door_debris_y[k] - BG2VOFS_copy2;
   int x = door_debris_x[k] - BG2HOFS_copy2;
   int j = ancilla_arr25[k] + door_debris_direction[k] * 4;
