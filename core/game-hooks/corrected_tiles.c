@@ -3,6 +3,7 @@
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
 #include "corrected_tiles_table.h"
+#include "seam_pieces.h"
 #include "shown_area.h"
 
 enum {
@@ -25,6 +26,7 @@ enum {
 };
 
 _Static_assert(countof(kCorrectedRows) == kCorrected_Rows, "the table and its count");
+_Static_assert(kCorrected_AllRows == kCorrected_Rows + kSeam_MaxLaid, "the rows of the table and of the borders");
 
 // A color of the cliff in the palette row of the trees. The grass is the open backdrop in both, and the fringe of the
 // grass has the green of the tree's shade, or in the Dark World a color of its own.
@@ -59,17 +61,17 @@ int CorrectedTiles_Find(uint16 word, const TilesAround *around) {
   return -1;
 }
 
-uint16 CorrectedTiles_Word(int row) { return kCorrectedRows[row].object; }
+uint16 CorrectedTiles_Word(int row) { return row < kCorrected_Rows ? kCorrectedRows[row].object : SeamLaid_Word(row - kCorrected_Rows); }
 
-bool CorrectedTiles_IsWhole(int row) { return kCorrectedRows[row].ground == 0; }
+bool CorrectedTiles_IsWhole(int row) { return row < kCorrected_Rows && kCorrectedRows[row].ground == 0; }
 
 bool CorrectedTiles_IsSource(int number) {
   for (int i = 0; i < kCorrected_Rows; i++)
     if ((kCorrectedRows[i].object & kNumberMask) == number || (kCorrectedRows[i].ground & kNumberMask) == number) return true;
-  return false;
+  return SeamLaid_IsSource(number);
 }
 
-static uint8 PixelOf(const uint16 *pictures, uint16 word, int x, int y) {
+uint8 CorrectedTiles_Pixel(const uint16 *pictures, uint16 word, int x, int y) {
   const uint16 *tile = pictures + (word & kNumberMask) * kCorrected_TileWords;
   const int bit = word & kMirrorX ? x : 7 - x, line = word & kMirrorY ? 7 - y : y;
   const uint16 low = tile[line], high = tile[line + 8];
@@ -93,7 +95,7 @@ static void LayRootTip(const CorrectedRow *row, const uint16 *pictures, uint8 *o
       const int x = mirrored ? kCorrected_Side - 1 - step : step;
       uint8 *pixel = &out[y * kCorrected_Side + x];
       is_root |= *pixel == outline;
-      if (!is_root) *pixel = PixelOf(pictures, row->ground, x, y) | kCorrected_Behind;
+      if (!is_root) *pixel = CorrectedTiles_Pixel(pictures, row->ground, x, y) | kCorrected_Behind;
     }
   }
 }
@@ -102,16 +104,20 @@ static void LayOnGround(const CorrectedRow *row, const uint16 *pictures, uint8 *
   const int number = row->object & kNumberMask;
   const bool has_shade = number >= kRoot_First && number <= kRoot_Last;
   for (int i = 0; i < kCorrected_Pixels; i++) {
-    const uint8 ground = PixelOf(pictures, row->ground, i % kCorrected_Side, i / kCorrected_Side) & 7;
+    const uint8 ground = CorrectedTiles_Pixel(pictures, row->ground, i % kCorrected_Side, i / kCorrected_Side) & 7;
     if (out[i] == 0) out[i] = InTree(ground) | kCorrected_Behind;
     else if (has_shade && out[i] == kColor_TreeShade && ground == kColor_Edge) out[i] = kColor_EdgeInTree | kCorrected_Behind;
   }
 }
 
 void CorrectedTiles_Compose(int index, const uint16 *pictures, uint8 *out) {
+  if (index >= kCorrected_Rows) {
+    SeamLaid_Compose(index - kCorrected_Rows, pictures, out);
+    return;
+  }
   const CorrectedRow *row = &kCorrectedRows[index];
   for (int i = 0; i < kCorrected_Pixels; i++)
-    out[i] = PixelOf(pictures, row->object, i % kCorrected_Side, i / kCorrected_Side);
+    out[i] = CorrectedTiles_Pixel(pictures, row->object, i % kCorrected_Side, i / kCorrected_Side);
   if (row->ground == 0) return;
   if ((row->object & kNumberMask) == kEdgeWithRoot) LayRootTip(row, pictures, out);
   else LayOnGround(row, pictures, out);

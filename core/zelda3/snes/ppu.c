@@ -11,6 +11,8 @@
 #include "light_scene.h"
 #include "fluid/fluid_world.h"
 #include "other_players.h"
+#include "seam_colors.h"
+#include "seam_mist.h"
 
 // A plain inline leaves the compiler free to keep one copy; these exist once per constant they are called with.
 #define ALWAYSINLINE inline __attribute__((always_inline))
@@ -1229,6 +1231,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
+  GameHook_SeamMistLine(ppu, y);
   uint8 *plain = GameHook_LightScenePlainRow(ppu, y);
   if (plain != NULL) {
     for (uint32 i = kPpuExtraLeftRight - ppu->extraLeftRight, end = i + 256 + ppu->extraLeftRight * 2; i < end; i++, plain += 4) {
@@ -1237,6 +1240,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
       plain[1] = ppu->brightnessMult[(color >> 5) & 0x1f];
       plain[2] = ppu->brightnessMult[(color >> 10) & 0x1f];
     }
+    GameHook_SeamColorLine(ppu, y, GameHook_LightScenePlainRow(ppu, y), 0);
   }
 
   // Layer probe: for one chosen physical row, record the priority byte that painted each column. A pixel in
@@ -1357,6 +1361,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
   if (ppu->extraLeftRight - ppu->extraRightCur != 0)
     memset(dst_org + (256 + ppu->extraLeftRight * 2 - (ppu->extraLeftRight - ppu->extraRightCur)), 0,
         sizeof(uint32) * (ppu->extraLeftRight - ppu->extraRightCur));
+  GameHook_SeamColorLine(ppu, y, (uint8 *)dst_org, 2);
 }
 
 static NOINLINE void PpuDrawWholeLineOthers(Ppu *ppu, uint y) {
