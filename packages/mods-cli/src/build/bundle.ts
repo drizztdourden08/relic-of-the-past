@@ -6,7 +6,7 @@ import type { BundleFacts } from './bundle.type';
 
 const NODE_REQUIRE = "import { createRequire as rotpCreateRequire } from 'node:module';\nconst require = rotpCreateRequire(import.meta.url);";
 
-const bundle = async (entry: string, outfile: string, { version, hudMessages, refusedSprites }: BundleFacts): Promise<string[]> => {
+const bundle = async (entry: string, outfile: string, { version, hudMessages, iconNames, refusedSprites }: BundleFacts): Promise<string[]> => {
   const { metafile } = await build({
     metafile: true,
     entryPoints: [entry],
@@ -19,7 +19,7 @@ const bundle = async (entry: string, outfile: string, { version, hudMessages, re
     legalComments: 'none',
     logLevel: 'warning',
     loader: { '.svg': 'text', '.wasm': 'binary' },
-    define: { ROTP_APP_VERSION: JSON.stringify(version), ROTP_HUD_MESSAGES: JSON.stringify(hudMessages), ROTP_REFUSED_SPRITES: JSON.stringify(refusedSprites) },
+    define: { ROTP_APP_VERSION: JSON.stringify(version), ROTP_HUD_MESSAGES: JSON.stringify(hudMessages), ROTP_ICON_NAMES: JSON.stringify(iconNames), ROTP_REFUSED_SPRITES: JSON.stringify(refusedSprites) },
     banner: { js: NODE_REQUIRE },
     plugins: [rawPlugin, globPlugin],
   });

@@ -40,6 +40,8 @@ There is no `Date`, no clock, no `setTimeout`, no `fetch`, no `console`, no `doc
 
 ## Memory that stays
 
+A **file** is one of the three games the player keeps in the original menu, stored when the game saves. A **save state** is a picture of one moment that the player stores and loads in the app. This guide says **save** for both.
+
 A plain variable at the top of the script lives until the player loads a save or a state, then the script begins again from the top. Only `memory` comes back with the save:
 
 - Everything the mod has to know later goes into `memory`: counters, flags, what the player got.

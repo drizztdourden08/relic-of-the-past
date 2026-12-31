@@ -5,7 +5,7 @@ A web page of your own inside the app.
 
 {{fields adds.pages}}
 
-The app adds a section with the name of the mod, and each `"page"` stands in it. Each `"window"` stands in the list of windows, and it can lie beside the running game. `app.pages.open('<id>')` and a command with `opens` open either.
+The app adds a section with the name of the mod, and each `"page"` stands in it. Each `"window"` stands in the list of windows, and it can lie beside the running game. `app.pages.open('<id>')` and a command with `opens` open either. A page lies in the menu of the app, over the game. For something to watch while playing take a window.
 
 The script exports a function `draw`:
 

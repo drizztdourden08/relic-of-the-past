@@ -8,7 +8,7 @@ rotp-mod new <folder> [--from <kind>] [--id <id>] [--name "<name>"] [--author "<
 rotp-mod check <folder or .rmod> [--json]
 rotp-mod pack <folder> [--out <file>]
 rotp-mod guide [topic] [--all]
-rotp-mod list <names | sprites | hud-values | hud-pictures>
+rotp-mod list <names | sprites | icons | hud-values | hud-pictures>
 rotp-mod --help
 rotp-mod --version
 ```
@@ -31,7 +31,7 @@ warning rules.js:7
 
 An `error` means that the app would refuse the mod or stop it at its start. A `warning` is something that works, but hardly as you meant it. 
 
-The check also tries the rules, without a real game. For {{trial-frames}} frames it calls every event you ask for once in each frame, with one usual value. A third of the frames is indoors with full health of three hearts, a third outdoors with half a heart, a third in a menu. It does so with the first values of your settings, and again with other values of each setting. The rest of the memory is empty, so there is no sprite in play. A branch that needs a certain room, item or count is not run.
+The check also tries the rules, without a real game. For {{trial-frames}} frames it calls every event you ask for once in each frame, with one usual value. The frames are divided into four places: indoors with full health of three hearts, indoors with half a heart, outdoors with full health, and a menu. It does so with the first values of your settings, and again with other values of each setting. The rest of the memory is empty, so there is no sprite in play. A branch that needs something else, such as a certain room, a number of enemies, or half a heart outdoors, is not run. A silent check does not prove such a branch.
 
 It finds these wrong names when they are written out in quotes or after a dot: a setting, a value of the HUD, a page, a message between `rules.js` and `app.js`, a key of the texts, and a call of `app`, `page`, `game` or `ram` that does not exist. A name that your code puts together, or a call through a variable with another name, is not found.
 

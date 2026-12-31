@@ -35,7 +35,7 @@ const SPRITE_PLACES: readonly Place[] = [
   { at: '0xd30', bytes: '1', holds: 'place from the left, high byte' },
   { at: '0xd40', bytes: '1', holds: 'speed down, signed, sixteenths of a pixel for each frame' },
   { at: '0xd50', bytes: '1', holds: 'speed to the right, signed, the same unit' },
-  { at: '0xdd0', bytes: '1', holds: 'state: 0 the place is empty, 9 in play, 11 frozen, 6 and 7 being defeated' },
+  { at: '0xdd0', bytes: '1', holds: 'state: 0 the place is empty, 1 falls into a pit, 3 sinks in deep water, 6 and 7 being defeated, 9 in play, 10 carried by the player, 11 frozen' },
   { at: '0xe20', bytes: '1', holds: 'type' },
   { at: '0xe50', bytes: '1', holds: 'health, in points' },
   { at: '0xf20', bytes: '1', holds: 'floor: 1 lower, 0 upper' },

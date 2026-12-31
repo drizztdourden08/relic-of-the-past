@@ -23,14 +23,14 @@ defineRules({
 });`,
   },
   fall: {
-    when: 'When a fall into a pit or deep water takes health from the player. The game does not say which of the two it was.',
-    value: 'the health it takes, in eighths of a heart', about: 'always 0', answer: 'the health to take, 0 up to the health the player has',
+    when: 'When the player falls into a pit that takes health. A pit that leads to another room or to the floor below takes none and does not call it, and neither does deep water. The player is still in the room of the pit, so `game.room` is that room.',
+    value: 'the health it takes, in eighths of a heart. In the original game always 8, also when less is left', about: 'always 0', answer: 'the health to take, 0 up to the health the player has',
     example: `defineRules({
   fall: () => 0,
 });`,
   },
   harm: {
-    when: 'When a blow of the player hits a sprite.',
+    when: 'When a sprite takes harm from the player: from the sword, an arrow, a bomb, a rod, a thrown thing or anything else.',
     value: 'the health it takes from the sprite, in points', about: 'the type of the sprite', answer: 'the points to take, 0 to 248',
     example: `defineRules({
   harm: (_, points, type) => (type === 0x41 ? points * 2 : points),
@@ -44,10 +44,10 @@ defineRules({
 });`,
   },
   walk: {
-    when: 'In every frame in which the player walks on foot.',
-    value: 'the pace in sixteenths of a pixel for each frame. 24 is the usual one, 16 on a slant', about: 'always 0', answer: 'the pace, 0 to 48',
+    when: 'In every frame in which the player walks or carries something. Not while running, swimming, standing on a stair or in a doorway, wading through shallow water or high grass, or when something pushes the player.',
+    value: 'the pace in sixteenths of a pixel for each frame. 24 is the usual one, 16 on a slant', about: 'always 0', answer: 'the pace, 0 to 48. It is cut to a whole number, so round it yourself: `Math.round(pace * 1.2)`',
     example: `defineRules({
-  walk: ({ settings }, pace) => (settings.fast ? pace * 1.5 : pace),
+  walk: ({ settings }, pace) => (settings.fast ? Math.round(pace * 1.2) : pace),
 });`,
   },
   magic: {

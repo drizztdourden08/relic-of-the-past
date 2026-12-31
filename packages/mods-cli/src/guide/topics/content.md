@@ -34,7 +34,7 @@ The folder `packs/names.rnames/` holds one file, `names.json`:
 | `declares` | `[]` |
 | `values` | for each language key an object. Its keys are names of the game from `rotp-mod list names`. Each value is `{ "base": "..." }` |
 
-`base` has 64 letters at most. `"grammar": { "gender": "m", "number": "sg" }` helps sentences in German and French: `m`, `f` or `n`, `sg` or `pl`. `grammar` may be left out or hold one of the two, and a name for several things, such as boots, takes `"pl"`. Leave out every name you do not change. A name or a language that is not in the pack keeps the usual names.
+`base` has 64 letters at most. `"grammar": { "gender": "m", "number": "sg" }` helps sentences in German and French: `m`, `f` or `n`, `sg` or `pl`. English looks only at the number. `grammar` may be left out or hold one of the two, and what is left out stays as it was for the usual name. So give it when the new word has another gender or number. and a name for several things, such as boots, takes `"pl"`. Leave out every name you do not change. A name or a language that is not in the pack keeps the usual names.
 
 ## Inside a sprites pack
 
@@ -47,7 +47,7 @@ The folder `packs/sprites.rspr/` holds `sprites.json`:
 | `replacements` | list of `{ "target", "cells", "palettes" }` |
 | `roomPatches`, `previews` | `[]` |
 
-`target` is a sprite from `rotp-mod list sprites`. For other colours alone, `cells` is `[]`, and `palettes` holds for each palette name of that sprite a list of 15 colours, dark to light in the order of the game. The list names the palettes of each sprite.
+`target` is a sprite from `rotp-mod list sprites`. For other colours alone, `cells` is `[]`, and `palettes` holds for each palette name of that sprite a list of exactly 15 colours. They stand for the colours 1 to 15 of the sprite in the order of the game, which is not from dark to light. The tool does not know the colours of the game: open the sprite in the Sprite Studio of the app to see which is which. Only this sprite changes, not others with the same palette. The player sees it while "Sprite packs" is on in the settings, and the app asks for that at the install.
 
 ## Inside a music pack
 

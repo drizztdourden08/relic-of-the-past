@@ -27,17 +27,19 @@ A page with a list of notes. `app.js` keeps the notes, the page draws them, and 
 /** @param {ModApp} app */
 export const start = async (app) => {
   let notes = [];
+  const loaded = app.store.get('notes').then((kept) => { notes = kept ?? []; });
 
   const show = () => app.pages.send('notes', notes);
 
   app.pages.on('notes', async ({ add, remove }) => {
+    await loaded;
     if (add !== undefined) notes = [...notes, add];
     if (remove !== undefined) notes = notes.filter((_, at) => at !== remove);
     await app.store.set('notes', notes);
     await show();
   });
 
-  notes = (await app.store.get('notes')) ?? [];
+  await loaded;
   await show();
 };
 ```

@@ -13,7 +13,7 @@ rotp-mod check <folder or .rmod>        find faults, with file and line
 rotp-mod pack <folder> [--out <file>]   check, then write the .rmod file
 rotp-mod guide [topic]                  the topics, or one of them
     --all                the whole guide as one text
-rotp-mod list <list>                    names you can use: names, sprites, hud-values, hud-pictures
+rotp-mod list <list>                    names you can use: names, sprites, icons, hud-values, hud-pictures
 rotp-mod --help, rotp-mod --version
 
 Exit codes: 0 good, 1 faults found, 2 the command was written wrongly.`;

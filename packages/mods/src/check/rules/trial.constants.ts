@@ -9,7 +9,8 @@ const IN_PLAY = [[0x20, 120], [0x22, 120], [0xf360, 50], [0xf362, 50], [0xf36c, 
 
 const TRIAL_PLACES: readonly (readonly (readonly [at: number, value: number])[])[] = [
   [...IN_PLAY, [0x10, 7], [0x1b, 1], [0xa0, 4], [0xf36d, 24]],
-  [...IN_PLAY, [0x10, 9], [0x1b, 0], [0x8a, 3], [0xf36d, 4]],
+  [...IN_PLAY, [0x10, 7], [0x1b, 1], [0xa0, 4], [0xf36d, 4]],
+  [...IN_PLAY, [0x10, 9], [0x1b, 0], [0x8a, 3], [0xf36d, 24]],
   [...IN_PLAY, [0x10, 14], [0x1b, 1], [0xa0, 5], [0xf36d, 12]],
 ];
 

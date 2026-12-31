@@ -5,7 +5,7 @@ Rows of your own in the settings of the app.
 
 {{fields adds.settings}}
 
-The settings pages: {{list settings-pages}}.
+The settings pages: {{list settings-pages}}. `gameplay` fits when no other does.
 
 The rows of a mod stand together on that page, under the name of the mod. The player changes them there, and every profile keeps its own values.
 

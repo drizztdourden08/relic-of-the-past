@@ -27,7 +27,9 @@ A sprite is anything that moves by itself: enemies, people, things to pick up. I
 
 The type 0xec is a pot, a bush or a stone the player throws.
 
-To learn a type, write a mod with the event `killed` or the rule below, and read the log.
+`rotp-mod list sprites` prints the sprites with their types and palettes, for example `target-green-soldier` with the type 0x42. A sprite without a type is a part of a scene or belongs to the player.
+
+To see which types are in play, write them to the log:
 
 ```js
 defineRules({
