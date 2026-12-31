@@ -62,5 +62,13 @@
   "lightning.label": "Blixtar",
   "lightning.description": "Åskväder lyser upp landet",
   "grove-rays.label": "Strålar i lunden",
-  "grove-rays.description": "Dämpat ljus, solstrålar och lysande prickar runt sockeln"
+  "grove-rays.description": "Dämpat ljus, solstrålar och lysande prickar runt sockeln",
+  "leaves.label": "Löv och kronblad",
+  "leaves.description": "På hösten ligger löv runt träden, på våren kronblad. Vinden, löpare, svärdet och bomber virvlar upp dem",
+  "winter.label": "Snö",
+  "winter.description": "På vintern faller snö som ligger kvar på mark, tak och träd, och alla lämnar spår i den",
+  "dark-winter.label": "Mörka världens aska",
+  "dark-winter.description": "På vintern faller mörk aska i Mörka världen och virvlar upp vid varje steg",
+  "wind.label": "Växlande vind",
+  "wind.description": "Styrka och riktning ändras varje timme, och vindbyar drar genom gräs, löv, regn, moln och snö. Av: en lätt bris förblir alltid densamma"
 }

@@ -62,5 +62,13 @@
   "lightning.label": "Fulmini",
   "lightning.description": "I temporali illuminano la terra",
   "grove-rays.label": "Raggi nel boschetto",
-  "grove-rays.description": "Luce soffusa, raggi di sole e puntini luminosi intorno al piedistallo"
+  "grove-rays.description": "Luce soffusa, raggi di sole e puntini luminosi intorno al piedistallo",
+  "leaves.label": "Foglie e petali",
+  "leaves.description": "In autunno ci sono foglie attorno agli alberi, in primavera petali. Il vento, chi corre, la spada e le bombe li sollevano",
+  "winter.label": "Neve",
+  "winter.description": "In inverno la neve cade e copre terreno, tetti e alberi, e tutti vi lasciano impronte",
+  "dark-winter.label": "Cenere del Mondo Oscuro",
+  "dark-winter.description": "In inverno nel Mondo Oscuro cade cenere scura, che si solleva a ogni passo",
+  "wind.label": "Vento variabile",
+  "wind.description": "Forza e direzione cambiano ogni ora, e le raffiche attraversano erba, foglie, pioggia, nuvole e neve. Se disattivato, una brezza leggera resta sempre uguale"
 }

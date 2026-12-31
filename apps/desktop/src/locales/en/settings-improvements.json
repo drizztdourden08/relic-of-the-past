@@ -62,5 +62,13 @@
   "lightning.label": "Lightning",
   "lightning.description": "Thunderstorms light up the land",
   "grove-rays.label": "Rays in the grove",
-  "grove-rays.description": "Dim light, sunbeams and glowing specks around the pedestal"
+  "grove-rays.description": "Dim light, sunbeams and glowing specks around the pedestal",
+  "leaves.label": "Leaves and petals",
+  "leaves.description": "Leaves lie round the trees in autumn, petals in spring. The wind, runners, the sword and bombs blow them about",
+  "winter.label": "Snow",
+  "winter.description": "In winter snow falls and lies on the ground, roofs and trees, and everybody leaves tracks in it",
+  "dark-winter.label": "Ash of the Dark World",
+  "dark-winter.description": "In winter dark ash falls in the Dark World and swirls up under every step",
+  "wind.label": "Changing wind",
+  "wind.description": "Strength and direction change every hour, and gusts run through grass, leaves, rain, clouds and snow. Off, a light breeze always stays the same"
 }

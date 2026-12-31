@@ -84,7 +84,10 @@ const sections: SectionDef[] = [
     title: msg('settings-graphics:seasons.label'),
     items: [
       { key: 'seasons', label: msg('settings-graphics:seasons.label'), description: msg('settings-graphics:seasons.description'), keywords: 'season seasons summer autumn fall winter spring leaves blossom year calendar trees grass colors', control: { kind: 'choice', options: SEASON_CHOICES } },
-      { key: 'seasonLeaves', label: msg('settings-graphics:season-leaves.label'), description: msg('settings-graphics:season-leaves.description'), keywords: 'leaves leaf petals blossom wind autumn fall spring seasons ground physics' },
+      { key: 'pictureParts.leaves', label: msg('settings-improvements:leaves.label'), description: msg('settings-improvements:leaves.description'), keywords: 'leaves leaf petals blossom autumn fall spring ground' },
+      { key: 'pictureParts.winter', label: msg('settings-improvements:winter.label'), description: msg('settings-improvements:winter.description'), keywords: 'winter snow footprints flakes cold' },
+      { key: 'pictureParts.darkWinter', label: msg('settings-improvements:dark-winter.label'), description: msg('settings-improvements:dark-winter.description'), keywords: 'winter ash cinder dark world' },
+      { key: 'pictureParts.wind', label: msg('settings-improvements:wind.label'), description: msg('settings-improvements:wind.description'), keywords: 'wind breeze gust grass clouds rain' },
     ],
   },
   {

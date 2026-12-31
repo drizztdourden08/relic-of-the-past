@@ -22,9 +22,9 @@ These are the Enhancements group in Settings.
 
 **Length of a day** says how long a day of the game takes. The day and the hour are kept in the save file, so the year goes on where it stood, and a save state brings back its own time. The opening of the story, up to the end of the storm, always looks like summer, whatever is chosen; the calendar starts when it is over. Nothing in the game itself changes with the season.
 
-A wind goes with it. Its strength and direction change with every hour of the game, mostly a little, and most hours are calm. It comes in waves that run over the land: flowers nod and leaves stir in the crowns. Every file has its own wind, and it is the same after loading.
+A wind goes with it. Its strength and direction change with every hour of the game, mostly a little, and most hours are calm. It comes in waves that run over the land: flowers nod and leaves stir in the crowns. Every file has its own wind, and it is the same after loading. With **Changing wind** off, a light breeze always stays the same.
 
-**Leaves and petals:** on by default, and shown when Seasons is on. In autumn leaves lie round the trees and along walls and hedges, in spring petals lie under the trees in bloom. The wind carries them, and Link, everybody else who runs past, a swing of the sword and a bomb blow them about. They are only a picture: nobody slips, and nothing hides under them. On a slow device fewer of them are drawn.
+**Leaves and petals:** on by default, and shown when Seasons is on. **Snow** and **Ash of the Dark World** have a switch each as well; without it winter keeps its colours and showers stay rain. In autumn leaves lie round the trees and along walls and hedges, in spring petals lie under the trees in bloom. The wind carries them, and Link, everybody else who runs past, a swing of the sword and a bomb blow them about. They are only a picture: nobody slips, and nothing hides under them. On a slow device fewer of them are drawn.
 
 **HD water:** a toggle, off by default. It draws lakes, rivers, falls and the water of rooms as one moving surface in the game's own colours. Deep and shallow water, shores and currents stay where the game has them, and it works with and without Light and shadows. The surface stands still when the system asks for less motion.
 

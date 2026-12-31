@@ -62,5 +62,13 @@
   "lightning.label": "稲妻",
   "lightning.description": "雷雨が大地を照らします",
   "grove-rays.label": "森の光の筋",
-  "grove-rays.description": "台座のまわりのほの暗い光、日の筋、光る粒です"
+  "grove-rays.description": "台座のまわりのほの暗い光、日の筋、光る粒です",
+  "leaves.label": "落ち葉と花びら",
+  "leaves.description": "秋は木のまわりに落ち葉が、春は花びらが積もります。風、走る者、剣、バクダンで舞い上がります",
+  "winter.label": "雪",
+  "winter.description": "冬は雪が降り、地面や屋根や木に積もって、歩いた跡が残ります",
+  "dark-winter.label": "闇の世界の灰",
+  "dark-winter.description": "冬は闇の世界に暗い灰が降り、歩くたびに舞い上がります",
+  "wind.label": "変わる風",
+  "wind.description": "強さと向きが1時間ごとに変わり、草、落ち葉、雨、雲、雪を突風が通りぬけます。オフでは、いつも同じそよ風が吹きます"
 }

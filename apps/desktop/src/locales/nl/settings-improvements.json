@@ -62,5 +62,13 @@
   "lightning.label": "Bliksem",
   "lightning.description": "Onweer verlicht het land",
   "grove-rays.label": "Stralen in het bosje",
-  "grove-rays.description": "Gedempt licht, zonnestralen en gloeiende stipjes rond de sokkel"
+  "grove-rays.description": "Gedempt licht, zonnestralen en gloeiende stipjes rond de sokkel",
+  "leaves.label": "Bladeren en bloesem",
+  "leaves.description": "In de herfst liggen er bladeren rond de bomen, in de lente bloemblaadjes. Wind, renners, zwaard en bommen laten ze opwaaien",
+  "winter.label": "Sneeuw",
+  "winter.description": "In de winter valt er sneeuw, die op grond, daken en bomen blijft liggen, en iedereen laat er sporen in achter",
+  "dark-winter.label": "As van de Donkere Wereld",
+  "dark-winter.description": "In de winter valt er donkere as in de Donkere Wereld, die bij elke stap opwaait",
+  "wind.label": "Wisselende wind",
+  "wind.description": "Kracht en richting veranderen elk uur, en vlagen gaan door gras, bladeren, regen, wolken en sneeuw. Uit: een lichte bries blijft altijd gelijk"
 }
