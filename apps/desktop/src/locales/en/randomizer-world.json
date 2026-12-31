@@ -510,7 +510,7 @@
   "block.entrances.caves": "Caves and houses",
   "block.entrances.caves.help": "Caves and houses with one door, healer fairies too. Places behind a hole and Link's House keep their doors.",
   "block.entrances.shops": "Shops and ponds",
-  "block.entrances.shops.help": "Eight shops and the three ponds with fairies that give something. What they sell or give stays with them. The Potion Shop and the Big Bomb Shop keep their doors.",
+  "block.entrances.shops.help": "Eight shops and the three ponds with fairies that give something. What they sell or give stays with them. The Potion Shop and the Big Bomb Shop keep their doors, and so does the bee and fairy shop of the second cartridge.",
   "block.entrances.passages": "Caves with several doors",
   "block.entrances.passages.help": "The Elder's House, the Two Brothers' House, the Bumper Cave and most caves of Death Mountain. They are ways from one place to another, and no place is ever cut off. The Old Man's cave and house and the back doors of {rock} keep their doors.",
   "block.entrances.move": "Doors that take part",

@@ -18,6 +18,7 @@
 #include "game_hooks_internal.h"
 #include "dev_teleport.h"
 #include "gba_alttp.h"
+#include "handheld/bee_shop.h"
 #include "src/player.h"
 #include "src/tagalong.h"
 #include "src/load_gfx.h"
@@ -27,8 +28,20 @@ enum { kLoadCap = 900,
        kSubmoduleWarp = 21,
        kFollowerStartsAtHome = 4 };
 
-static int EntranceCount(void) {
+static int TableRows(void) {
   return (int)(kEntranceData_rooms_SIZE / sizeof(uint16));
+}
+
+static int EntranceCount(void) {
+  return BeeShop_EntranceCount(TableRows());
+}
+
+static BeeShopEntrance EntranceAt(int entrance) {
+  return BeeShop_EntranceAt(entrance, TableRows());
+}
+
+static bool IsRoom(int room) {
+  return (room >= 0 && room < kRoomCount) || GbaAlttp_IsBankRoom((uint16)room) || (room == kBeeShop_Room && BeeShop_IsOpen());
 }
 
 static int LoadEntrance(int entrance, int flags) {
@@ -71,7 +84,7 @@ static void ApplyRoomLighting(void) {
 static void ApplyArrivalLayer(int room) {
   uint8 bg = 0;
   for (int i = EntranceCount() - 1; i >= 0; i--)
-    if (kEntranceData_rooms[i] == room) bg = kEntranceData_startingBg[i];
+    if (EntranceAt(i).room == room) bg = EntranceAt(i).starting_bg;
   link_is_on_lower_level = bg >> 4;
   link_is_on_lower_level_mirror = bg & 0xf;
 }
@@ -99,7 +112,8 @@ static int WarpTo(int room) {
 EMSCRIPTEN_KEEPALIVE
 int WasmDevEntranceRoom(int entrance) {
   if (!DevTeleport_Gate() || entrance < 0 || entrance >= EntranceCount()) return -1;
-  return kEntranceData_rooms[entrance];
+  uint16 room = EntranceAt(entrance).room;
+  return room == kNoRoom ? -1 : room;
 }
 
 // The |nth| entrance (from 0) that loads |room|, or -1 when the room has fewer.
@@ -107,7 +121,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmDevEntranceForRoom(int room, int nth) {
   if (!DevTeleport_Gate() || nth < 0) return -1;
   for (int i = 0, n = EntranceCount(); i < n; i++)
-    if (kEntranceData_rooms[i] == room && nth-- == 0) return i;
+    if (EntranceAt(i).room == room && nth-- == 0) return i;
   return -1;
 }
 
@@ -124,7 +138,7 @@ int WasmDevTeleportRoom(int room, int entrance, int x, int y, int facing, int fl
   int state = DevTeleport_Begin();
   if (state != kDevTp_Ok) return DevTeleport_Report(state);
   bool same = player_is_indoors && dungeon_room_index == room && !(flags & kDevTpFlag_Reload);
-  if (room < 0 || (room >= kRoomCount && !GbaAlttp_IsBankRoom((uint16)room)) || facing > 3) return DevTeleport_Report(kDevTp_BadArgument);
+  if (!IsRoom(room) || facing > 3) return DevTeleport_Report(kDevTp_BadArgument);
   if (!same) {
     int first = WasmDevEntranceRoom(entrance);
     if (first < 0 || ((first ^ room) & 0xff00)) return DevTeleport_Report(kDevTp_BadArgument);

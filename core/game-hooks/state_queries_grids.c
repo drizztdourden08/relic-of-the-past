@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "handheld/bee_shop.h"
 
 static uint8 g_overworld_guard_spawns_buf[1 + 16 * 4];
 
@@ -68,6 +69,7 @@ int WasmBuildOverworldAttrGrid(int screen_idx) {
   map16_decode_last = 0xffff;
   Overworld_DecompressAndDrawOneQuadrant(nav_map16_buf, screen_idx);
   GameHook_MazeFieldApply(nav_map16_buf, screen_idx);
+  BeeShop_HouseInQuarter(nav_map16_buf, screen_idx);
 
   WriteAttrsOfMap16(nav_map16_buf);
 

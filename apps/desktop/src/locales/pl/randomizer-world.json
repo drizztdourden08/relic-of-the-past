@@ -460,7 +460,7 @@
   "block.entrances.caves": "Jaskinie i domy",
   "block.entrances.caves.help": "Jaskinie i domy z jednymi drzwiami, także wróżki uzdrowicielki. Miejsca za dziurą i dom Linka zachowują swoje drzwi.",
   "block.entrances.shops": "Sklepy i stawy",
-  "block.entrances.shops.help": "Osiem sklepów i trzy stawy z wróżkami, które coś dają. To, co sprzedają lub dają, zostaje przy nich. Sklep z miksturami i sklep z wielką bombą zachowują swoje drzwi.",
+  "block.entrances.shops.help": "Osiem sklepów i trzy stawy z wróżkami, które coś dają. To, co sprzedają lub dają, zostaje przy nich. Sklep z miksturami i sklep z wielką bombą zachowują swoje drzwi, tak samo sklep z pszczołami i wróżkami z drugiego kartridża.",
   "block.entrances.passages": "Jaskinie z kilkoma drzwiami",
   "block.entrances.passages.help": "Dom Starszego, dom dwóch braci, Jaskinia Odbijaczy i większość jaskiń Góry Śmierci. Są drogami z jednego miejsca do drugiego i żadne miejsce nigdy nie zostaje odcięte. Jaskinia i dom Starca oraz tylne drzwi miejsca {rock} zostają bez zmian.",
   "block.entrances.move": "Drzwi, które biorą udział",

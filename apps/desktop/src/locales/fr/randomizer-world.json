@@ -460,7 +460,7 @@
   "block.entrances.caves": "Grottes et maisons",
   "block.entrances.caves.help": "Grottes et maisons à une seule porte, fées guérisseuses comprises. Les lieux derrière un trou et la maison de Link gardent leurs portes.",
   "block.entrances.shops": "Boutiques et bassins",
-  "block.entrances.shops.help": "Huit boutiques et les trois bassins dont la fée donne quelque chose. Ce qu'ils vendent ou donnent reste avec eux. La boutique de potions et celle de la grosse bombe gardent leurs portes.",
+  "block.entrances.shops.help": "Huit boutiques et les trois bassins dont la fée donne quelque chose. Ce qu'ils vendent ou donnent reste avec eux. La boutique de potions et celle de la grosse bombe gardent leurs portes, tout comme la boutique d'abeilles et de fées de la seconde cartouche.",
   "block.entrances.passages": "Grottes à plusieurs portes",
   "block.entrances.passages.help": "La maison de l'Ancien, la maison des deux frères, la grotte des Bumpers et la plupart des grottes de la Montagne de la Mort. Ce sont des passages d'un lieu à un autre, et aucun lieu n'est jamais coupé du reste. La grotte et la maison du Vieil Homme et les portes arrière de {rock} gardent leurs portes.",
   "block.entrances.move": "Portes qui participent",

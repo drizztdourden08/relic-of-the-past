@@ -460,7 +460,7 @@
   "block.entrances.caves": "Cuevas y casas",
   "block.entrances.caves.help": "Cuevas y casas con una sola puerta, también las hadas curativas. Los lugares tras un agujero y la casa de Link conservan sus puertas.",
   "block.entrances.shops": "Tiendas y estanques",
-  "block.entrances.shops.help": "Ocho tiendas y los tres estanques con hadas que dan algo. Lo que venden o dan se queda con ellos. La tienda de pociones y la de la gran bomba conservan sus puertas.",
+  "block.entrances.shops.help": "Ocho tiendas y los tres estanques con hadas que dan algo. Lo que venden o dan se queda con ellos. La tienda de pociones y la de la gran bomba conservan sus puertas, y también la tienda de abejas y hadas del segundo cartucho.",
   "block.entrances.passages": "Cuevas con varias puertas",
   "block.entrances.passages.help": "La Casa del Anciano, la casa de los dos hermanos, la Cueva del Bumper y la mayoría de las cuevas de la Montaña de la Muerte. Son caminos de un lugar a otro, y ningún lugar queda nunca aislado. La cueva y la casa del Viejo y las puertas traseras de {rock} conservan sus puertas.",
   "block.entrances.move": "Puertas que participan",

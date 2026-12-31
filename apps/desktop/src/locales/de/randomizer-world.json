@@ -460,7 +460,7 @@
   "block.entrances.caves": "Höhlen und Häuser",
   "block.entrances.caves.help": "Höhlen und Häuser mit einer Tür, auch die Heilfeen. Orte hinter einem Loch und Links Haus behalten ihre Türen.",
   "block.entrances.shops": "Läden und Teiche",
-  "block.entrances.shops.help": "Acht Läden und die drei Teiche mit Feen, die etwas geben. Was sie verkaufen oder geben, bleibt bei ihnen. Der Tränkeladen und der Laden mit der großen Bombe behalten ihre Türen.",
+  "block.entrances.shops.help": "Acht Läden und die drei Teiche mit Feen, die etwas geben. Was sie verkaufen oder geben, bleibt bei ihnen. Der Tränkeladen und der Laden mit der großen Bombe behalten ihre Türen, ebenso der Laden für Bienen und Feen des zweiten Moduls.",
   "block.entrances.passages": "Höhlen mit mehreren Türen",
   "block.entrances.passages.help": "Das Haus des Ältesten, das Haus der zwei Brüder, die Prellbock-Höhle und die meisten Höhlen am Todesberg. Sie sind Wege von einem Ort zum anderen, und kein Ort wird je abgeschnitten. Höhle und Haus des Alten Mannes und die hinteren Türen von {rock} bleiben, wo sie sind.",
   "block.entrances.move": "Türen, die mitmachen",

@@ -460,7 +460,7 @@
   "block.entrances.caves": "どうくつと家",
   "block.entrances.caves.help": "扉が一つのどうくつと家。回復の妖精も入ります。穴の先の場所とリンクの家の扉は変わりません。",
   "block.entrances.shops": "店と泉",
-  "block.entrances.shops.help": "八つの店と、何かをくれる妖精の泉三つ。売り物やもらえる物は、その店や泉についていきます。薬の店と大きな爆弾の店の扉は変わりません。",
+  "block.entrances.shops.help": "八つの店と、何かをくれる妖精の泉三つ。売り物やもらえる物は、その店や泉についていきます。薬の店と大きな爆弾の店の扉は変わりません。2本目のカートリッジのハチと妖精の店も同じです。",
   "block.entrances.passages": "扉がいくつもある洞窟",
   "block.entrances.passages.help": "長老の家、二人の兄弟の家、バンパーの洞窟、デスマウンテンのほとんどの洞窟。場所と場所をつなぐ道で、行けなくなる場所はありません。老人の洞窟と家、{rock}の裏の扉は変わりません。",
   "block.entrances.move": "入れ替えに加わる扉",

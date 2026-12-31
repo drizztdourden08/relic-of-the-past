@@ -3,17 +3,20 @@
 
 #include "gba_alttp_internal.h"
 #include "handheld.h"
+#include "src/assets.h"
 #include "src/dungeon.h"
 #include "src/variables.h"
 
 enum {
-  kVillage = 0x58,
   kMapColumns = 64,
   kHouseColumn = 37,
   kHouseRow = 37,
   kHouseColumns = 7,
   kHouseRows = 6,
-  kDoorPos = 0x144e,       // row 40, column 39
+  kHouseQuarter = 0x61,    // the quarter of the village the whole house stands in
+  kQuarterBlocks = 32,
+  kArriveX = 0x1178,
+  kArriveY = 0x25d8,
   kObjectsEntry = 0,
   kDoorsEntry = 1,
   kLikeEntrance = 0x40,    // an entrance of a house whose row agrees in all that is not a place
@@ -75,8 +78,8 @@ void GameHook_ArriveInBeeShop(void) {
   BG1VOFS_copy = BG2VOFS_copy = BG1VOFS_copy2 = BG2VOFS_copy2 = 0x2510;
   BG1HOFS_copy = BG2HOFS_copy = BG1HOFS_copy2 = BG2HOFS_copy2 = 0x1100;
   if (WORD(sram_progress_indicator)) {
-    link_y_coord = 0x25d8;
-    link_x_coord = 0x1178;
+    link_y_coord = kArriveY;
+    link_x_coord = kArriveX;
   }
   camera_x_coord_scroll_low = 0x17f;
   camera_x_coord_scroll_hi = camera_x_coord_scroll_low + 2;
@@ -89,19 +92,40 @@ void GameHook_ArriveInBeeShop(void) {
 }
 
 uint8 GameHook_BeeShopDoor(uint16 pos) {
-  return pos == kDoorPos && BYTE(overworld_area_index) == kVillage && BeeShop_IsOpen() ? kBeeShop_Entrance : 0;
+  return pos == kBeeShop_Door && BYTE(overworld_area_index) == kBeeShop_Village && BeeShop_IsOpen() ? kBeeShop_Entrance : 0;
+}
+
+static void DrawHouse(uint16 *corner) {
+  for (int row = 0; row < kHouseRows; row++)
+    for (int column = 0; column < kHouseColumns; column++)
+      corner[row * kMapColumns + column] = kHouse[row][column];
 }
 
 void GameHook_BeeShopHouse(uint16 *map, uint16 screen) {
-  if (BYTE(screen) != kVillage || !BeeShop_IsOpen())
-    return;
-  for (int row = 0; row < kHouseRows; row++)
-    for (int column = 0; column < kHouseColumns; column++)
-      map[(kHouseRow + row) * kMapColumns + kHouseColumn + column] = kHouse[row][column];
+  if (BYTE(screen) == kBeeShop_Village && BeeShop_IsOpen())
+    DrawHouse(map + kHouseRow * kMapColumns + kHouseColumn);
+}
+
+void BeeShop_HouseInQuarter(uint16 *map, int quarter) {
+  if (quarter == kHouseQuarter && BeeShop_IsOpen())
+    DrawHouse(map + (kHouseRow - kQuarterBlocks) * kMapColumns + kHouseColumn - kQuarterBlocks);
+}
+
+int BeeShop_EntranceCount(int count) {
+  return BeeShop_IsOpen() && count <= kBeeShop_Entrance ? kBeeShop_Entrance + 1 : count;
+}
+
+BeeShopEntrance BeeShop_EntranceAt(int entrance, int count) {
+  if (entrance == kBeeShop_Entrance && BeeShop_IsOpen())
+    return (BeeShopEntrance){kBeeShop_Room, kArriveX, kArriveY, kEntranceData_startingBg[kLikeEntrance]};
+  if (entrance >= count)
+    return (BeeShopEntrance){kNoRoom};
+  return (BeeShopEntrance){kEntranceData_rooms[entrance], kEntranceData_playerX[entrance], kEntranceData_playerY[entrance],
+                           kEntranceData_startingBg[entrance]};
 }
 
 void GameHook_BeeShopVillage(void) {
-  if (BYTE(overworld_area_index) != kVillage || !BeeShop_IsOpen() || sprite_where_in_overworld[kCreatureFrom] != kCreature + 1)
+  if (BYTE(overworld_area_index) != kBeeShop_Village || !BeeShop_IsOpen() || sprite_where_in_overworld[kCreatureFrom] != kCreature + 1)
     return;
   sprite_where_in_overworld[kCreatureFrom] = 0;
   sprite_where_in_overworld[kCreatureTo] = kCreature + 1;
