@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { strangeGroundOf } from '@rotp/game-data';
+import { strangeGroundOf } from '@rotp/game-data/light-data';
 
 const strangeCells = (hashes: Uint32Array): Map<number, readonly number[]> => {
   const known = new Map<number, readonly number[] | null>(), found = new Map<number, readonly number[]>();

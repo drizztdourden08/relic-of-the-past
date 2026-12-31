@@ -4,22 +4,26 @@ import { FEET } from './feet';
 const PICTURE_LIGHT = `${FEET}struct Spot { vec3 normal; float lit; float corner; float leaves; float glow; float water; vec3 lamps; vec4 sky; float mirror; float feet; float flashLit; vec3 passed; };
 
 float clouds(vec2 area) {
-  vec2 at = (area + u_home) / 150.0 + vec2(u_time * 0.022, u_time * 0.009);
+  vec2 at = (area + u_home - u_skyWay) / 150.0;
   float field = noise(at) * 0.65 + noise(at * 2.3 + 7.0) * 0.35;
   return 1.0 - u_air.y * smoothstep(0.46, 0.68, field);
 }
 
+float moreWind(vec2 world) { return u_windMore > 0.0 ? u_windMore * windAt(world).z : 0.0; }
+
 vec2 breeze(vec2 place, float strength) {
   vec2 area = place + u_home;
-  float wave = noise(area / 22.0 + vec2(u_time * 0.55, u_time * 0.2)) - 0.5;
-  float ripple = noise(area / 7.0 - vec2(u_time * 0.8, 0.0)) - 0.5;
-  return vec2(wave * 5.0 + ripple * 2.2, wave * 2.4 + ripple * 1.4) * strength;
+  float wave = noise((area - u_crownWay * 0.8) / 22.0) - 0.5;
+  float ripple = noise((area - u_crownWay * 0.35) / 7.0) - 0.5;
+  vec2 shift = vec2(wave * 5.0 + ripple * 2.2, wave * 2.4 + ripple * 1.4) * strength;
+  float more = moreWind(area);
+  return shift * (1.0 + 2.0 * more) + u_windWay * (3.2 * more * strength);
 }
 
 float play(vec2 area, float leaves) {
   vec2 cell = floor(area + u_home) + 0.5;
   float wide = noise(cell / 38.0) - 0.5;
-  float gust = noise(cell / vec2(46.0, 30.0) - vec2(u_time * 0.34, u_time * 0.13)) - 0.5;
+  float gust = (noise((cell - u_crownWay) / vec2(46.0, 30.0)) - 0.5) * (1.0 + moreWind(cell));
   float fine = noise(cell / 2.2 + vec2(u_time * 0.4 * leaves, 0.0)) - 0.5;
   return 1.0 + wide * 0.16 + gust * 0.14 + fine * mix(0.10, 0.42, leaves);
 }
@@ -84,7 +88,8 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.feet = max(casts.a, feetOf(marks.g, 0.0) * u_landFeet) * u_parts.y;
   spot.water = marks.b;
   spot.lit = mix(spot.lit, 1.0, 0.3 * marks.r);
-  spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
+  vec4 live = texture(u_live, frame / u_frame);
+  spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 4.0 * live.a + live.rgb * 4.0 - 2.0);
   spot.sky = skyAt(area, frame);
   spot.flashLit = topOf(u_flash) > 0.0 ? texture(u_flashLight, ownLight(area, surface) / u_size).r * (1.0 - casts.b) : 1.0;
   vec3 passed = surface.x > 1.0 ? vec3(0.0) : texture(u_tint, (area - u_view) / u_frame).rgb;
@@ -119,7 +124,7 @@ Spot castSpot(vec2 area, vec2 frame, int number) {
   spot.glow = 0.0;
   spot.feet = 0.0;
   spot.water = 0.0;
-  spot.lamps = texture(u_lamps, there).rgb * 2.0 + u_castLight[number].rgb;
+  spot.lamps = texture(u_lamps, there).rgb * 4.0 * texture(u_live, frame / u_frame).a + u_castLight[number].rgb;
   spot.sky = skyAt(vec2(area.x, foot), vec2(frame.x, foot - u_view.y));
   spot.flashLit = 1.0;
   spot.passed = vec3(0.0);

@@ -2,5 +2,6 @@
   "screen.title": "通知",
   "section.notifications.title": "通知",
   "notifications.label": "表示する",
-  "option.check-found": "見つけたチェック"
+  "option.check-found": "見つけたチェック",
+  "option.pack-review": "審査待ちのパック"
 }

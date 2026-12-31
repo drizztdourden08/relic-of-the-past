@@ -11,11 +11,12 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./light-data": "./src/data/light-data/index.ts",
     "./world-atlas": "./src/world-atlas/index.ts",
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@drizztdourden08/brock-core": "^0.135.1",
+    "@drizztdourden08/brock-core": "^0.136.0",
     "@rotp/asset-extraction": "workspace:*"
   }
 }

@@ -199,6 +199,7 @@
   "setting.lightHour": "時刻, 正午, 夜, 夜明け, 固定, Hour, time hour clock fixed noon night dawn light",
   "setting.hdGround": "地面, 草, 草原, 土, 道, HD ground, ground grass tall meadow dirt path earth soil hd shader",
   "setting.hdStone": "地面, 石, 石だたみ, 橋, 板, 砂, 砂漠, HD stone, ground stone paving cobble bridge slab brick planks sand desert dune hd shader",
+  "setting.hdWalls": "地面, 壁, 崖, 岩, 洞窟, こけ, HD walls, ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader",
   "setting.hdWater": "水, 湖, 川, 滝, 沼, 波, HD water, water lake river waterfall swamp waves hd",
   "setting.picturePreset": "プリセット オリジナル おだやか すべて 効果, preset original calm everything all effects",
   "setting.pictureParts.sunShadows": "太陽 影 木 家 がけ 地形, sun shadow shadows tree trees house cliff land",

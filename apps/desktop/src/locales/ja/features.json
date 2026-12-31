@@ -221,6 +221,8 @@
   "feature.mountainGraphics.message": "まだ雨が降っているうちに飛んで行ったときや、歩いて山の端を越えたときも、デスマウンテン本来のグラフィックを表示します。",
   "feature.effectMemoryFix.label": "重なっているエフェクト用メモリ",
   "feature.effectMemoryFix.message": "こおりのロッド、ランプ、魔法の粉が、飛んでいるブーメランに影響しなくなります。使えなくなる技：ブーメランの遠隔操作。",
+  "feature.environmentSprites.label": "背景グラフィックの修正",
+  "feature.environmentSprites.message": "崖のそばの木が崖をまっすぐ切り取らなくなり、家の扉の柱が敷居まで届きます。",
   "controls.function.saveState": "ステートセーブ {slot}",
   "controls.function.loadState": "ステートロード {slot}",
   "controls.function.pause": "ポーズ",

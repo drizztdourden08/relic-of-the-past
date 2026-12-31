@@ -4,7 +4,6 @@ import { meta as cheatsWidgetMeta } from '../src/widgets/cheats.widget';
 import { meta as controlsWidgetMeta } from '../src/widgets/controls.widget';
 import { meta as datasetWidgetMeta } from '../src/widgets/dataset.widget';
 import { meta as debugWidgetMeta } from '../src/widgets/debug.widget';
-import { meta as musicWidgetMeta } from '../src/widgets/music.widget';
 import { meta as navigationWidgetMeta } from '../src/widgets/navigation.widget';
 import { meta as simulatorWidgetMeta } from '../src/widgets/simulator.widget';
 import { meta as timerWidgetMeta } from '../src/widgets/timer.widget';
@@ -14,7 +13,6 @@ const appWidgets = widgetsFromFiles([
   { id: 'controls', component: lazyComponent(() => import('../src/widgets/controls.widget')), meta: controlsWidgetMeta },
   { id: 'dataset', component: lazyComponent(() => import('../src/widgets/dataset.widget')), meta: datasetWidgetMeta },
   { id: 'debug', component: lazyComponent(() => import('../src/widgets/debug.widget')), meta: debugWidgetMeta },
-  { id: 'music', component: lazyComponent(() => import('../src/widgets/music.widget')), meta: musicWidgetMeta },
   { id: 'navigation', component: lazyComponent(() => import('../src/widgets/navigation.widget')), meta: navigationWidgetMeta },
   { id: 'simulator', component: lazyComponent(() => import('../src/widgets/simulator.widget')), meta: simulatorWidgetMeta },
   { id: 'timer', component: lazyComponent(() => import('../src/widgets/timer.widget')), meta: timerWidgetMeta },
