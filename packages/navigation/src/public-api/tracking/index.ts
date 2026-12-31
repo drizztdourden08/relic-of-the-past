@@ -1,6 +1,6 @@
 /* @layer package @kind barrel */
 export { collectRealTransitions } from '../../observations/real-transitions';
-export { offlineInventory } from '../../save-file/offline-inventory';
+export { offlineHoldings } from '../../save-file/offline-holdings';
 export { offlineCompletedChecks } from '../../save-file/offline-progress';
 export type { TrackerStateBlob } from '../../tracker-state-io/tracker-state-io.type';
 export { POLL_INTERVAL_MS } from '../../tracker/bridge/bridge.constants';

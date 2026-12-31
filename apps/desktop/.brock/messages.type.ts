@@ -7875,6 +7875,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:news.screens': { count: number };
     'path:news.fly': { place: string | number };
     'path:news.not-yet': Record<never, never>;
+    'path:news.needs-trick': { tricks: string | number };
     'path:news.money': Record<never, never>;
     'path:news.key': Record<never, never>;
     'path:news.small-key': { place: string | number };

@@ -27,6 +27,7 @@
   "news.screens": "{count, plural, one {Encore # écran} other {Encore # écrans}}",
   "news.fly": "Envolez-vous d'ici : {place}",
   "news.not-yet": "Vous ne pouvez pas encore y aller.",
+  "news.needs-trick": "Il faut une astuce : {tricks}",
   "news.hidden": "Quelque chose est encore caché ici.",
   "news.hidden.bomb": "Quelque chose est caché ici. Une bombe l'ouvre.",
   "news.hidden.break": "Quelque chose est caché ici. Une bombe l'ouvre, ou une charge en courant.",

@@ -6,6 +6,7 @@ import { writeRoomRecord } from './write-room-record';
 const noteRoomPlacement = (placement: Placement): void => {
   roomRecordState.placement = placement;
   roomRecordState.checked = new Set();
+  roomRecordState.gifts = [];
   writeRoomRecord();
 };
 

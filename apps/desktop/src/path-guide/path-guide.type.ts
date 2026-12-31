@@ -9,6 +9,7 @@ import type { LogicTrickId } from '@rotp/randomizer';
 interface PathAsk {
   target: string;
   isOpen: boolean;
+  tricks: string;
 }
 
 interface PathSpot {
