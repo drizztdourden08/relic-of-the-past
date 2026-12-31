@@ -4511,7 +4511,7 @@
                   "id": "keys-each",
                   "element": {
                     "type": "repeat",
-                    "list": {"from": "letters", "max": 128},
+                    "list": {"from": "letters", "max": 64},
                     "child": {
                       "kind": "container",
                       "id": "key-place",
@@ -4717,7 +4717,8 @@
                                               "size": {"w": "fill"},
                                               "alignSelf": "center",
                                               "justifySelf": "center",
-                                              "place": {"column": 1, "row": 1}
+                                              "place": {"column": 1, "row": 1},
+                                              "states": [{"if": "letter_page >= 4", "scale": 0.74}]
                                             }
                                           }
                                         ],
@@ -4736,7 +4737,8 @@
                                           "size": {"w": "fill"},
                                           "alignSelf": "center",
                                           "justifySelf": "center",
-                                          "place": {"column": 1, "row": 1}
+                                          "place": {"column": 1, "row": 1},
+                                          "states": [{"if": "letter_page >= 4", "scale": 0.74}]
                                         }
                                       },
                                       "size": {"w": {"px": 34}}
@@ -4950,7 +4952,7 @@
                                         "even": true,
                                         "align": "center"
                                       },
-                                      "size": {"w": {"px": 34}},
+                                      "size": {"w": {"px": {"from": "data", "expr": "letter_page >= 4 ? 42 : 34"}}},
                                       "states": [{"if": "letter_page >= 4", "scale": 0.78}]
                                     }
                                   ]

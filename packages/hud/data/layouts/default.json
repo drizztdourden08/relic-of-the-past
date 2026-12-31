@@ -7476,7 +7476,7 @@
                   "id": "keys-each",
                   "element": {
                     "type": "repeat",
-                    "list": {"from": "letters", "max": 128},
+                    "list": {"from": "letters", "max": 64},
                     "child": {
                       "kind": "container",
                       "id": "key-place",
@@ -7682,7 +7682,7 @@
                                               "alignSelf": "center",
                                               "justifySelf": "center",
                                               "place": {"column": 1, "row": 1},
-                                              "states": [{"if": "focused == 1", "color": "$name"}]
+                                              "states": [{"if": "focused == 1", "color": "$name"}, {"if": "letter_page >= 4", "scale": 0.74}]
                                             }
                                           }
                                         ],
@@ -7701,7 +7701,7 @@
                                           "alignSelf": "center",
                                           "justifySelf": "center",
                                           "place": {"column": 1, "row": 1},
-                                          "states": [{"if": "focused == 1", "color": "$name"}]
+                                          "states": [{"if": "focused == 1", "color": "$name"}, {"if": "letter_page >= 4", "scale": 0.74}]
                                         }
                                       },
                                       "size": {"w": {"px": 24}}
@@ -7914,7 +7914,7 @@
                                         "stroke": {"width": 0.8, "color": "rgba(0, 0, 0, 0.75)"},
                                         "align": "center"
                                       },
-                                      "size": {"w": {"px": 24}},
+                                      "size": {"w": {"px": {"from": "data", "expr": "letter_page >= 4 ? 32 : 24"}}},
                                       "states": [{"if": "focused == 1", "color": "$name"}, {"if": "letter_page >= 4", "scale": 0.78}]
                                     }
                                   ]

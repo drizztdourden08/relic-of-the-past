@@ -9924,7 +9924,7 @@
                   "id": "keys-each",
                   "element": {
                     "type": "repeat",
-                    "list": {"from": "letters", "max": 128},
+                    "list": {"from": "letters", "max": 64},
                     "child": {
                       "kind": "container",
                       "id": "key-place",
