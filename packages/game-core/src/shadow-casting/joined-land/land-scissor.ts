@@ -1,13 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { Rect } from './joined-land.type';
+import type { LandOnScreen } from './land-scissor.type';
 import { rectShared } from './rect-shared';
-
-interface LandOnScreen {
-  land: Rect;
-  seen: Rect;
-  target: { width: number; height: number };
-  isFlipped: boolean;
-}
 
 const landScissor = ({ land, seen, target, isFlipped }: LandOnScreen): readonly [x: number, y: number, width: number, height: number] | null => {
   const cut = rectShared(land, seen);

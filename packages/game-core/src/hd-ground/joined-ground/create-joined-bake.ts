@@ -1,9 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { rectHolds, rectMoved, rectShared, rectsWithout } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
-import { clearBox, dropBake, runRule } from '../ground-bake';
+import { dropBake } from '../ground-bake';
 import type { GroundBake, GroundPasses } from '../ground-bake';
-import type { BakeJob, JoinedBake, JoinedState } from './create-joined-bake.type';
+import type { JoinedBake, JoinedState } from './create-joined-bake.type';
 import { isAllLaid } from './is-all-laid';
 import { jobsOver } from './jobs-over';
 import { JOB_PIXELS_PER_PICTURE, STEPS_PER_PICTURE } from './joined-ground.constants';
@@ -11,8 +11,7 @@ import type { JoinedGround } from './joined-ground.type';
 import { layParts } from './lay-parts';
 import { moveSteps } from './move-steps';
 import { openJoinedBake } from './open-joined-bake';
-
-const boxOf = ({ left, top, right, bottom }: Rect): [number, number, number, number] => [left, top, right - left, bottom - top];
+import { runJobs } from './run-jobs';
 
 const wholeOf = ({ width, height }: GroundBake): Rect => ({ left: 0, top: 0, right: width, bottom: height });
 
@@ -22,16 +21,7 @@ const fits = ({ width, height }: GroundBake, before: Rect | null, window: Rect):
 const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): JoinedBake => {
   const now: JoinedState = { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, other: null, ahead: null };
 
-  const run = (budget: number): void => {
-    const { bake, window } = now;
-    let left = budget;
-    while (bake && window && now.jobs.length > 0 && left > 0) {
-      const { rule, box } = now.jobs.shift() as BakeJob, size = boxOf(box);
-      if (rule) runRule({ gl, passes, bake, home: [window.left, window.top] }, rule, size);
-      else clearBox(gl, bake, size);
-      left -= rule ? size[2] * size[3] : 0;
-    }
-  };
+  const run = (budget: number): void => { runJobs({ gl, passes }, now, budget); };
 
   const drop = (): void => {
     for (const bake of [now.bake, now.other]) if (bake) dropBake(gl, bake);

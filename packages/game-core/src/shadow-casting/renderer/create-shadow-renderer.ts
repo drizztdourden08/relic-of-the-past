@@ -59,7 +59,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
     changeScene: (before, now, part) => {
       const slot = renderer.slots.find(({ scene }) => scene === before);
       if (slot) uploadPart(gl, Object.assign(slot, { scene: now }), now, part);
-      changeJoined(gl, renderer.joinedLand, before, now, part);
+      changeJoined(gl, renderer.joinedLand, { before, scene: now }, part);
     },
     setQuality: (quality) => { renderer.quality = quality; },
     resize: (width, height) => {

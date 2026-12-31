@@ -12,12 +12,12 @@ import { neverOnOf } from './never-on-of';
 const groundUnder = (scene: LightScene, x: number, y: number): number => {
   const { width, height } = scene;
   const col = Math.min(width - 1, Math.max(0, Math.round(x))), row = Math.min(height - 1, Math.max(0, Math.round(y)));
-  return sceneValue(scene, 'surface', 1, col, row) - Math.max(0, sceneValue(scene, 'surface', 0, col, row));
+  return sceneValue(scene, 'surface', 1, [col, row]) - Math.max(0, sceneValue(scene, 'surface', 0, [col, row]));
 };
 
 const isWaterAt = (scene: LightScene, x: number, y: number): boolean => {
   const col = Math.round(x), row = Math.round(y);
-  return col >= 0 && row >= 0 && col < scene.width && row < scene.height && sceneValue(scene, 'marks', 2, col, row) > 0;
+  return col >= 0 && row >= 0 && col < scene.width && row < scene.height && sceneValue(scene, 'marks', 2, [col, row]) > 0;
 };
 
 const lowestOf = ({ height, bottom, ground }: CoreCast): number => {

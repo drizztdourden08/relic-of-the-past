@@ -19,15 +19,18 @@ const layArea = ({ levels, toRight, toBelow }: WorldLevels, area: number): void 
   }
 };
 
-const openBorder = ({ levels, toRight, toBelow }: WorldLevels, { from, to, side, meets }: BorderFit): void => {
-  const [fromX, fromY] = areaHome(from), [toX, toY] = areaHome(to), isRight = side === 'right', links = isRight ? toRight : toBelow, step = isRight ? 1 : WORLD_TILES;
-  const line = (isRight ? toX : toY) / TILE_PX - 1, start = Math.max(isRight ? fromY : fromX, isRight ? toY : toX) / TILE_PX;
-  for (const [first, last] of meets) {
-    for (let along = start + first; along <= start + last; along += 1) {
-      const at = isRight ? along * WORLD_TILES + line : line * WORLD_TILES + along;
-      const rise = (levels[at + step] ?? NaN) - (levels[at] ?? NaN);
-      if (Math.abs(rise) <= MOST_STEP) links[at] = rise;
-    }
+const borderCells = ({ from, to, side, meets }: BorderFit): readonly number[] => {
+  const [fromX, fromY] = areaHome(from), [toX, toY] = areaHome(to), isRight = side === 'right';
+  const line = (isRight ? toX : toY) / TILE_PX - 1, start = (isRight ? Math.max(fromY, toY) : Math.max(fromX, toX)) / TILE_PX;
+  const cellAt = (along: number): number => (isRight ? along * WORLD_TILES + line : line * WORLD_TILES + along);
+  return meets.flatMap(([first, last]) => Array.from({ length: last - first + 1 }, (_, at) => cellAt(start + first + at)));
+};
+
+const openBorder = ({ levels, toRight, toBelow }: WorldLevels, fit: BorderFit): void => {
+  const [links, step] = fit.side === 'right' ? [toRight, 1] : [toBelow, WORLD_TILES];
+  for (const at of borderCells(fit)) {
+    const rise = (levels[at + step] ?? NaN) - (levels[at] ?? NaN);
+    if (Math.abs(rise) <= MOST_STEP) links[at] = rise;
   }
 };
 

@@ -45,6 +45,13 @@ const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
     };
   };
 
+  const snowing = (view: SnowView): SnowDay | null => {
+    const { core } = view, hours = gameTime.hours(), setting = seasonGate.pass(view.setting, core, hours);
+    if (core.area === SWORD_GROVE || !(isPreparing() || isUnderSky(view))) return null;
+    const day = snowDay(setting, hours);
+    return day.isNear || day.amount !== 0 ? day : null;
+  };
+
   const rest = (): void => {
     watch.rest();
     fields.clear();
@@ -53,15 +60,15 @@ const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
   return {
     rest,
     follow: (view) => {
-      const { core } = view, hours = gameTime.hours(), setting = seasonGate.pass(view.setting, core, hours);
+      const { core } = view, day = snowing(view);
       if (core.room) fields.clear();
-      const isEarly = isPreparing();
-      if ((!isEarly && !isUnderSky(view)) || core.area === SWORD_GROVE) return null;
-      const day = snowDay(setting, hours);
-      if (!day.isNear && day.amount === 0) return null;
-      if (!isEarly && watch.arrive(core) && !watch.isJoined(core)) fields.clear();
+      if (!day) return null;
+      if (isPreparing()) {
+        watch.look(view);
+        return null;
+      }
+      if (watch.arrive(core) && !watch.isJoined(core)) fields.clear();
       watch.look(view);
-      if (isEarly) return null;
       for (const area of fields.keys()) if (!lands.find(area)) fields.delete(area);
       if (day.amount < LEAST_AMOUNT && day.firstFall === 0) return null;
       moveField(view, day.amount);

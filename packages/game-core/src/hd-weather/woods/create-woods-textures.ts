@@ -1,9 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { createTexture } from '../../webgl/gl-helpers';
 import { byteTexture } from './byte-texture';
+import { NO_COLORS } from './create-woods-textures.constants';
 import type { Standing, WoodsTextures } from './woods.type';
-
-const NO_COLORS = { data: new Uint8Array(4), width: 1, height: 1, isColor: true };
 
 const createWoodsTextures = (gl: WebGL2RenderingContext): WoodsTextures => {
   const rise = createTexture(gl), hollows = createTexture(gl), land = createTexture(gl);
