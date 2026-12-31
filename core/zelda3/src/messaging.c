@@ -1041,6 +1041,7 @@ void FluteMenu_LoadSelectedScreen() {  // 8ab8c5
   overworld_palette_aux_or_main = 0;
   hud_palette = 0;
   InitializeTilesets();
+  GameHook_MapClosed();
   overworld_map_state++;
   BYTE(dung_draw_width_indicator) = 0;
   Overworld_LoadOverlays2();

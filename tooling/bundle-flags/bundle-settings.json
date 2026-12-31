@@ -428,7 +428,7 @@
       "category": "visual-only",
       "bundleFlag": "MiscBugFixes",
       "sites": [
-        "core/zelda3/src/messaging.c (WorldMap_ExitMap, DungeonMap_RecoverGFX) via GameHook_MapClosed"
+        "core/zelda3/src/messaging.c (WorldMap_ExitMap, FluteMenu_LoadSelectedScreen, DungeonMap_RecoverGFX) via GameHook_MapClosed"
       ]
     },
     {
