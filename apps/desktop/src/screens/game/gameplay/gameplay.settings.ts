@@ -81,6 +81,15 @@ const sections: SectionDef[] = [
       { key: 'allowDiving', label: msg('settings-gameplay:allow-diving.label'), description: msg('settings-gameplay:allow-diving.description'), keywords: 'dive diving swim underwater flippers b button dodge' },
     ],
   },
+  { id: 'fluid-world', title: msg('settings-gameplay:fluid-world.label'), items: [
+    { key: 'fluidWorld', label: msg('settings-gameplay:fluid-world.label'), description: msg('settings-gameplay:fluid-world.description'), keywords: 'fluid world without transitions loading borders screens fade smooth' },
+    { key: 'fluidLand', label: msg('settings-gameplay:fluid-land.label'), description: msg('settings-gameplay:fluid-land.description'), keywords: 'area border land overworld scroll screen' },
+    { key: 'fluidDoors', label: msg('settings-gameplay:fluid-doors.label'), description: msg('settings-gameplay:fluid-doors.description'), keywords: 'door doors house enter inside fade' },
+    { key: 'fluidRooms', label: msg('settings-gameplay:fluid-rooms.label'), description: msg('settings-gameplay:fluid-rooms.description'), keywords: 'room rooms door see through sight palace dungeon cave' },
+    { key: 'fluidStairs', label: msg('settings-gameplay:fluid-stairs.label'), description: msg('settings-gameplay:fluid-stairs.description'), keywords: 'stairs hole pit fall floor below palace' },
+    { key: 'fluidBird', label: msg('settings-gameplay:fluid-bird.label'), description: msg('settings-gameplay:fluid-bird.description'), keywords: 'bird duck flute fly travel land' },
+    { key: 'fluidPlaces', label: msg('settings-gameplay:fluid-places.label'), description: msg('settings-gameplay:fluid-places.description'), keywords: 'whirlpool mist woods mirror river zora grove warp tile' },
+  ] },
   {
     id: 'combat',
     title: msg('settings-gameplay:section.combat.title'),
@@ -94,13 +103,9 @@ const sections: SectionDef[] = [
       { key: 'flyingTileSet', label: msg('settings-gameplay:flying-tile-set.label'), description: msg('settings-gameplay:flying-tile-set.description'), keywords: 'flying tiles designs set random all none list', visible: flyingTileSetShown },
     ],
   },
-  {
-    id: 'extra-games',
-    title: msg('settings-gameplay:section.extra-games.title'),
-    items: [
-      { key: 'groveGames', label: msg('settings-gameplay:grove-games.label'), description: msg('settings-gameplay:grove-games.description'), keywords: 'grove games minigame ball pots flute boy father bully friend rupees new' },
-    ],
-  },
+  { id: 'extra-games', title: msg('settings-gameplay:section.extra-games.title'), items: [
+    { key: 'groveGames', label: msg('settings-gameplay:grove-games.label'), description: msg('settings-gameplay:grove-games.description'), keywords: 'grove games minigame ball pots flute boy father bully friend rupees new' },
+  ] },
   {
     id: 'dialog',
     title: msg('settings-gameplay:section.dialog.title'),
@@ -176,13 +181,9 @@ const sections: SectionDef[] = [
       { key: 'jaBombRecoil', label: msg('settings-gameplay:ja-bomb-recoil.label'), description: msg('settings-gameplay:ja-bomb-recoil.description'), keywords: 'bomb recoil blast direction glitch japanese 1.0' },
     ],
   },
-  {
-    id: 'cheats',
-    title: msg('settings-gameplay:section.cheats.title'),
-    items: [
-      { key: 'cheatsEnabled', label: msg('settings-gameplay:cheats-enabled.label'), description: msg('settings-gameplay:cheats-enabled.description'), keywords: 'cheat cheats enable master gate ignore collision walk through walls noclip kill enemies magic' },
-    ],
-  },
+  { id: 'cheats', title: msg('settings-gameplay:section.cheats.title'), items: [
+    { key: 'cheatsEnabled', label: msg('settings-gameplay:cheats-enabled.label'), description: msg('settings-gameplay:cheats-enabled.description'), keywords: 'cheat cheats enable master gate ignore collision walk through walls noclip kill enemies magic' },
+  ] },
   {
     id: 'tracker',
     title: msg('settings-gameplay:section.tracker.title'),

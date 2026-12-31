@@ -284,6 +284,13 @@
   "setting.minimapSigns": "map minimap signs doors caves stairs chests name",
   "setting.minimapTurns": "map minimap turn rotate north",
   "setting.hudButtonSize": "button size buttons controller large small scale",
+  "setting.fluidWorld": "fluid world without transitions loading borders screens fade smooth",
+  "setting.fluidLand": "area border land overworld scroll screen",
+  "setting.fluidDoors": "door doors house enter inside fade",
+  "setting.fluidRooms": "room rooms door see through sight palace dungeon cave",
+  "setting.fluidStairs": "stairs hole pit fall floor below palace",
+  "setting.fluidBird": "bird duck flute fly travel land",
+  "setting.fluidPlaces": "whirlpool mist woods mirror river zora grove warp tile",
   "setting.groveGames": "grove games minigame ball pots flute boy father bully friend rupees new",
   "setting.trackerHides": "tracker checks hide undiscovered items spoiler hints revealed randomizer",
   "setting.trackerHidesTo": "tracker checks level names kinds places counts"
