@@ -127,6 +127,7 @@ const LIVE_SETTING_KEYS = [
   'seasons',
   'seasonLeaves',
   'hdGround',
+  'hdStone',
   'hdWater',
   'pictureParts',
   'pictureSwipeSeconds',

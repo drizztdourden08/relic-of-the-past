@@ -12,7 +12,6 @@ void grow(int tone, int depth) { putRaised(tone); }
 
 const LIVING_GROWTH = `${WIND_GLSL}
 const int SPREAD = 3;
-uniform vec2 u_shift;
 uniform sampler2D u_press;
 uniform vec2 u_cells;
 uniform float u_cell;
@@ -55,7 +54,7 @@ vec3 bladeAt(ivec2 at, ivec2 root, int high, float lean, float sway) {
   return column >= min(here, before) && column <= max(here, before) ? vec3(share, 1.0, 3.0) : plain;
 }
 
-void grow(int tone, int depth) { o_color = vec4(float(tone + 1) / 255.0, float(depth) / 255.0, u_isHigh, 1.0); }
+void grow(int tone, int depth) { o_color = vec4(byteFor(tone), float(depth) / 255.0, u_isHigh, 1.0); }
 `;
 
 export { LIVING_GROWTH, STILL_GROWTH };

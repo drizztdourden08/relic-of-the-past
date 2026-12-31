@@ -10,13 +10,13 @@ import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 import type { GroundFrame } from './useHdGround.type';
 
 const paintHdGround = ({ renderer, live, picture, pace, time }: GroundFrame): boolean => {
-  const isStill = armGround(asksGround(live), pace, live.isLeftAlone());
-  if (isStill === null) return false;
+  const parts = asksGround(live), isStill = armGround(parts !== null, pace, live.isLeftAlone());
+  if (!parts || isStill === null) return false;
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport || picture.width === 0 || picture.height === 0) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport);
   const scene = live.follow({
-    core, colors, isStill, time, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,
+    core, colors, parts, isStill, time, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,
     project: useLightStudioStore.getState().project, hour: useDayClockStore.getState().hour,
   });
   const isDrawn = scene !== null && renderer.render(picture, scene);
