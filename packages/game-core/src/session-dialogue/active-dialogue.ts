@@ -25,7 +25,7 @@ const languageParts = (
   dialogueAsset: Uint8Array,
   fontAsset: Uint8Array,
   index: number,
-): Omit<ActiveDialogue, 'code'> | null => {
+): Omit<ActiveDialogue, 'setId' | 'code'> | null => {
   const langData = unpackPackedBytes(dialogueAsset)[index];
   const fontPacked = unpackPackedBytes(fontAsset)[index];
   if (langData === undefined || fontPacked === undefined) return null;
@@ -47,9 +47,10 @@ const readActiveDialogue = (mod: EmscriptenModule): ActiveDialogue | null => {
   const fontAsset = findDatAsset(dat, 'kDialogueFont');
   if (dialogueAsset === undefined || mapAsset === undefined || fontAsset === undefined) return null;
 
-  const { index, base } = dialogueMapEntryOf(mapAsset, activeLanguageCode(mod));
+  const setId = activeLanguageCode(mod);
+  const { index, base } = dialogueMapEntryOf(mapAsset, setId);
   const parts = languageParts(dialogueAsset, fontAsset, index);
-  return parts === null ? null : { code: base, ...parts };
+  return parts === null ? null : { setId, code: base, ...parts };
 };
 
 export { readActiveDialogue };

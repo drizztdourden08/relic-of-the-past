@@ -7,11 +7,21 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./reference": "./src/reference/index.ts",
     "./package.json": "./package.json"
   },
   "dependencies": {
     "@drizztdourden08/brock-core": "^0.137.1",
+    "@rotp/asset-extraction": "workspace:*",
+    "@rotp/game-core": "workspace:*",
+    "@rotp/game-data": "workspace:*",
+    "@rotp/hub-contracts": "workspace:*",
+    "@rotp/hud": "workspace:*",
+    "@rotp/languages": "workspace:*",
     "@rotp/mod-rules": "workspace:*",
+    "@rotp/msu": "workspace:*",
+    "@rotp/packs": "workspace:*",
+    "@rotp/roms": "workspace:*",
     "zod": "catalog:"
   }
 }

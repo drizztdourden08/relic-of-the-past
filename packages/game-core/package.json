@@ -13,6 +13,7 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./drawn-letters": "./src/session-dialogue/drawn-letters/index.ts",
     "./snes-color": "./src/snes-color/index.ts",
     "./mem-file-store": "./src/mem-file-store/index.ts",
     "./save-paths": "./src/save-paths/index.ts",

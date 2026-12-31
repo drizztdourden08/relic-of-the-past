@@ -59,6 +59,7 @@ interface BladePasses {
   brass: GlPass;
   hedgehog: GlPass;
   sparks: GlPass;
+  still: GlPass;
   hub: WebGLTexture;
 }
 
