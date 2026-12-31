@@ -34,7 +34,7 @@ Inside a building the next room and the other half of a divided room are black u
 
 ## Stairs
 
-The steps the game takes with Link in the dark are kept while they run hidden and shown afterwards (`fluid_stairs.c`): on the old floor, drawn by a copy, until the turn of the stairs, then on the new one.
+The steps the game takes with Link in the dark are kept while they run hidden and shown afterwards (`fluid_stairs.c`): on the old floor, drawn by a copy, until the turn of the stairs, then on the new one. A fall through a hole is the same with his landing only.
 
 ## The rule for enemies
 
