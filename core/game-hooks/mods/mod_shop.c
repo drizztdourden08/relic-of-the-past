@@ -10,8 +10,7 @@
 #include "mod_hooks.h"
 #include "mod_shop.h"
 
-enum { kParts = 5,
-       kGoods = 7,
+enum { kGoods = 7,
        kFirstGood = 7,
        kDigits = 3,
        kDigitRow = 16,
@@ -34,32 +33,33 @@ int GameHook_ShopCost(int price) {
   return Mods_ShopPrice(cur_object_index, price);
 }
 
-static int KeepTheGood(const DrawMultipleData *parts, DrawMultipleData *out) {
-  int count = 0;
-  for (int i = 0; i < kParts; i++)
-    if (parts[i].y != kDigitRow) out[count++] = parts[i];
-  return count;
+// The first three parts of a shelf are its digits, a shorter price repeats its first one. The good and its
+// shadow follow.
+static bool PutDigits(int price, DrawMultipleData *out) {
+  uint8 tiles[kShopMostDigits];
+  int count = ShopPriceDigits((uint16)price, tiles);
+  if (count == 0 || count > kDigits) return false;
+  int left = kDigitWidth - count * kDigitWidth / 2, spare = kDigits - count;
+  for (int i = 0; i < kDigits; i++) {
+    int digit = i < spare ? 0 : i - spare;
+    out[i] = (DrawMultipleData){(int8)(left + digit * kDigitWidth), kDigitRow, (uint16)(kDigitFlags | tiles[digit]), 0};
+  }
+  return true;
+}
+
+const DrawMultipleData *Mods_ShelfParts(int k, int price, const DrawMultipleData *parts) {
+  static DrawMultipleData changed[kShelfParts];
+  g_shelf.shown = false;
+  int asked = Mods_ShopPrice(k, price);
+  if (asked == price || !PutDigits(asked, changed)) return parts;
+  for (int i = kDigits; i < kShelfParts; i++) changed[i] = parts[i];
+  g_shelf.shown = true;
+  g_shelf.shelf = (uint8)k;
+  g_shelf.price = (uint16)asked;
+  return changed;
 }
 
 const DrawMultipleData *GameHook_ShelfParts(int k, const DrawMultipleData *parts) {
-  static DrawMultipleData changed[kParts];
-  g_shelf.shown = false;
   unsigned good = (unsigned)(sprite_subtype2[k] - kFirstGood);
-  if (good >= kGoods || !Mods_Wants(kModHook_Shop)) return parts;
-  int price = Mods_ShopPrice(k, kGoodPrices[good]);
-  if (price == kGoodPrices[good]) return parts;
-  uint8 digits[kShopMostDigits];
-  int count = ShopPriceDigits((uint16)price, digits), used = KeepTheGood(parts, changed);
-  if (count == 0 || count > kDigits || used + count > kParts) return parts;
-  g_shelf.shown = true;
-  g_shelf.shelf = (uint8)k;
-  g_shelf.price = (uint16)price;
-  int left = kDigitWidth - count * kDigitWidth / 2;
-  for (int i = 0; i < count; i++)
-    changed[used++] = (DrawMultipleData){(int8)(left + i * kDigitWidth), kDigitRow, (uint16)(kDigitFlags | digits[i]), 0};
-  while (used < kParts) {
-    changed[used] = changed[used - 1];
-    used++;
-  }
-  return changed;
+  return good < kGoods ? Mods_ShelfParts(k, kGoodPrices[good], parts) : parts;
 }
