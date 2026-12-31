@@ -14,6 +14,11 @@
 // off, and in the original 256 by 224 or 256 by 240 picture, nothing is touched.
 void GameHook_SouthRowsView(bool outdoors, bool indoors);
 
+// The original picture is drawn: nothing of a wider or taller view before it stays (original_view.c).
+// Call sites: ZeldaDrawPpuFrame and ZeldaViewStep.
+struct Ppu;
+void GameHook_OriginalView(struct Ppu *ppu);
+
 // Called by OamSetY in a view that is not tall, for every entry it writes. An entry can only say that a
 // sprite starts up to 16 rows above the camera. This keeps the row of one that starts up to 32 above,
 // which the rows shown there can still hold part of.
