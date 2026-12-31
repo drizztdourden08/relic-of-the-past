@@ -6,7 +6,8 @@ const usage = {
   useWhen: ['Inside PauseMenuView.'],
   avoidWhen: [{ case: 'The items screen of the enhanced menu.', use: 'Card' }],
   rules: [
-    'Pass the item values in save order.',
+    'Pass one cell per item, in the order of the menu.',
+    'Pass split when each bottle and the shovel have a cell of their own.',
     'Pass staticSelection to stop the cursor from flashing.',
     'Pass headings in the interface language; without them the game art words are drawn.',
   ],

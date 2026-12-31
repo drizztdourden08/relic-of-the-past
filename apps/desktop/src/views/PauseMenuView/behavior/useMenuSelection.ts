@@ -1,35 +1,36 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
+import { getSlotSprite } from '../../../composites/PauseItemSlot';
 import type { PauseMenuData } from '../../../hooks/hooks.type';
 import { BOTTLE_ITEM_SLOT } from '../PauseMenuView.constants';
 import type { MenuSelection } from '../PauseMenuView.type';
 import { derivedAbilityFlags } from './derived-ability-flags';
-import { displayItemsOf } from './display-items';
 import { itemNameKeyForSlot } from './item-name-key';
-import { selectedSpriteOf } from './selected-sprite';
+import { pauseCells } from './pause-cells';
 import { useLocalizedNames } from './useLocalizedNames';
 import { wrapItemName } from './wrap-item-name';
 
 const useMenuSelection = (data: PauseMenuData): MenuSelection => {
-  const bottleSlot = data.items[BOTTLE_ITEM_SLOT] ?? 0;
-  const selectedSaveIdx = data.equippedY > 0 ? data.equippedY - 1 : -1;
-  const isBottleSelected = selectedSaveIdx === BOTTLE_ITEM_SLOT && bottleSlot > 0;
+  const { items, equippedY, separateBottles } = data;
+  const cells = pauseCells(data);
+  const { slot, value } = cells[equippedY - 1] ?? { slot: -1, value: 0 };
+  const isBottle = slot === BOTTLE_ITEM_SLOT && value > 0;
 
   const { itemName, bottleName } = useLocalizedNames();
   const selectedItemName = useMemo(() => {
-    if (isBottleSelected) return bottleName(data.bottles[(data.items[BOTTLE_ITEM_SLOT] ?? 0) - 1] ?? 0);
-    const key = itemNameKeyForSlot(selectedSaveIdx, data.items);
+    if (isBottle) return bottleName(value);
+    const key = itemNameKeyForSlot(slot, items.map((held, at) => (at === slot ? value : held)));
     return key ? itemName(key.recordId, key.tier) : '';
-  }, [isBottleSelected, bottleName, itemName, data.bottles, data.items, selectedSaveIdx]);
+  }, [isBottle, bottleName, itemName, items, slot, value]);
   const nameLines = useMemo(() => wrapItemName(selectedItemName), [selectedItemName]);
 
   return {
-    displayItems: displayItemsOf(data, bottleSlot),
-    selectedSaveIdx,
-    isBottleSelected,
-    bottleSlot,
+    cells,
+    selectedIndex: equippedY - 1,
+    isBottleSelected: isBottle && !separateBottles,
+    bottleSlot: items[BOTTLE_ITEM_SLOT] ?? 0,
     nameLines,
-    itemSprite: selectedSpriteOf(data, selectedSaveIdx, isBottleSelected, bottleSlot),
+    itemSprite: getSlotSprite(slot, value),
     abilityFlags: derivedAbilityFlags(data),
   };
 };

@@ -55,6 +55,8 @@ interface PauseMenuData {
   compasses: number;
   palaceIndex: number;
   bottles: number[];
+  separateBottles: boolean;
+  shared: number;
   fourSword: GameUIState['fourSword'];
 }
 

@@ -113,15 +113,15 @@ remembered and re-resolved every frame. The hold is not state: it is a question 
 asks once per frame, at the moment it matters, and every export re-reads the gate at its own call.
 Order of arrival therefore cannot strand anything.
 
-What does need undoing is `hud_cur_item`. While the gate is open the host may park a 24-entry id in
-it, and the 21-entry fallback table has no such row. `HostMenu_Restore()` maps a bottle id back
-to the shared bottle slot and the shovel to the flute, then re-derives `current_item_y`.
-`zelda_rtl.c` calls it from `GateWordSideEffects`, i.e. **after** the bit clears, because the lookup
-it runs picks its table from that very bit.
+What does need translating is `hud_cur_item`. `16` is the bottle slot in the game's own numbering and
+the shovel in the 24-entry set, which this gate and the L/R item switch select. `ItemNumbers_Follow()`
+(`item_numbers.c`) runs at the end of `SyncGateWords` and compares the numbering before and after. On a
+change it gives the chosen item its number in the new set, in both directions, and re-derives
+`current_item_y`. Without a change it writes nothing.
 
-The out-of-range half of that clamp is unconditional, so it also rescues a save state written during
-a takeover and loaded in a session that never had one: the gate word restores, mismatches what the
-host wants, and the teardown that follows puts the id back in range before anything looks it up.
+A save state carries the gate words of the session that wrote it, so a state from another HUD style
+takes the same path on the first frame after the load. A bottle's own number never stays behind in the
+21-entry table, which has no row for it.
 
 ## State bytes
 

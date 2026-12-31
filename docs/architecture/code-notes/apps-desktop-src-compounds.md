@@ -465,7 +465,7 @@ The pose atlas reserves a canvas big enough for every pose, so the box is larger
 
 ## apps/desktop/src/compounds/PauseItemGrid/
 
-The Y button item grid, 5 columns by 4 rows (20 slots), in a green border box with the Y button mark. Game layout: tiles (1,5) to (19,19), 19 by 15 tiles; each item is 2 by 2 tiles with one tile gaps, placed to match the SNES BG3 layout. The visual order is the save RAM index order 0 to 19. The ITEM label sits on the top border at column 2.
+The Y button item grid, 5 columns by 4 rows (20 slots), in a green border box with the Y button mark. Game layout: tiles (1,5) to (19,19), 19 by 15 tiles; each item is 2 by 2 tiles with one tile gaps, placed to match the SNES BG3 layout. The visual order is the save RAM index order 0 to 19. The ITEM label sits on the top border at column 2. With the L/R item switch (`split`) the game draws 6 columns by 4 rows (24 cells, one for each bottle and one for the shovel) in a box two tiles wider, without the Y mark.
 
 ## apps/desktop/src/compounds/PauseItemsScreen/
 
