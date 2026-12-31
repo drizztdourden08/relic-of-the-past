@@ -6,6 +6,7 @@ import { windNow } from '../../wind-now';
 import { createLandWatch, isUnderSky } from '../land-watch';
 import { sunFall } from '../leaf-paint';
 import { lyingAt, seasonAt } from '../season-calendar';
+import { seasonGate } from '../season-gate';
 import { DARK_WORLD_BIT } from '../season-land';
 import type { SeasonLands } from '../season-land';
 import { createLiveLeaves } from './create-live-leaves';
@@ -19,8 +20,8 @@ const createLiveSeason = (lands: SeasonLands): LiveSeason => {
       leaves.rest();
     },
     follow: (view) => {
-      const { core, colors, setting, litHour, dayMinutes, left, top, time } = view, { mask, casts, mainModule } = core, isPlaying = PLAYED_MODULES.has(mainModule);
-      const days = gameTime.tick({ time, dayMinutes, isPlaying }) / HOURS;
+      const { core, colors, litHour, dayMinutes, left, top, time } = view, { mask, casts, mainModule } = core, isPlaying = PLAYED_MODULES.has(mainModule);
+      const hours = gameTime.tick({ time, dayMinutes, isPlaying }), days = hours / HOURS, setting = seasonGate.pass(view.setting, core, hours);
       if (!isUnderSky(view)) return null;
       watch.arrive(core);
       const { autumn, winter, spring } = seasonAt(setting, days);
