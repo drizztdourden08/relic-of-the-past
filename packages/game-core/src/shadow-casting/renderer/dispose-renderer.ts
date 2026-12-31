@@ -2,10 +2,11 @@
 import type { Layer } from '../gl-passes';
 import type { Renderer } from './renderer-state.type';
 
-const disposeRenderer = ({ gl, quad, dust, passes, doors, blade, slots, picture, mask, plain, layers }: Renderer): void => {
+const disposeRenderer = ({ gl, quad, dust, passes, doors, fire, blade, slots, picture, mask, plain, layers }: Renderer): void => {
   gl.deleteBuffer(quad);
   gl.deleteBuffer(dust.seeds);
   gl.deleteProgram(dust.program);
+  fire?.dispose();
   blade?.dispose();
   for (const pass of [...Object.values(passes), ...doors.ground, ...doors.sky, ...doors.glow, ...doors.air]) pass?.dispose();
   for (const texture of [...slots.flatMap(({ textures }) => Object.values(textures)), picture, mask, plain]) gl.deleteTexture(texture);

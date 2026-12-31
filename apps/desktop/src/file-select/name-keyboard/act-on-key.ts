@@ -13,7 +13,7 @@ const letterOf = ({ grid, language }: FilesView, keyboard: KeyboardState, key: s
 );
 
 const actOnKey = (view: FilesView, key: string): KeyboardState => {
-  const { keyboard = FRESH_KEYBOARD } = view;
+  const keyboard = { ...(view.keyboard ?? FRESH_KEYBOARD), pending: '' };
   const act = KEY_ACTS[key];
   if (act) return act(view, keyboard);
   const box = BOX_KEY.exec(key)?.[1];

@@ -19,6 +19,9 @@ interface NavLocation {
   overworldScreenIndex: number;
   isIndoors: boolean;
   whichEntrance: number;
+  linkX: number;
+  linkY: number;
+  doorArea: number;
 }
 
 interface NavDumpParts {
