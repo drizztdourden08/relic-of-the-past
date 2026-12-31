@@ -4,7 +4,6 @@ import type { NameTable, PauseLabelKey } from '@rotp/languages';
 import type { GearLadderKind, PauseScreen } from '@rotp/game-data';
 import type { PauseHeadingWords } from '../../composites/PauseHeading';
 import type { PauseAbilityWords } from '../../compounds/PauseAbilitiesPanel';
-import type { PauseCell } from '../../compounds/PauseItemGrid';
 import type { PauseStatusLabels } from '../../compounds/PauseStatusScreen';
 import type { PauseMenuData } from '../../hooks/hooks.type';
 
@@ -60,8 +59,8 @@ interface BottlePhaseState {
 }
 
 interface MenuSelection {
-  cells: PauseCell[];
-  selectedIndex: number;
+  displayItems: number[];
+  selectedSaveIdx: number;
   isBottleSelected: boolean;
   bottleSlot: number;
   nameLines: string[];

@@ -114,7 +114,7 @@ asks once per frame, at the moment it matters, and every export re-reads the gat
 Order of arrival therefore cannot strand anything.
 
 What does need translating is `hud_cur_item`. `16` is the bottle slot in the game's own numbering and
-the shovel in the 24-entry set, which this gate and the L/R item switch select. `ItemNumbers_Follow()`
+the shovel in the 24-entry set, which this gate selects. `ItemNumbers_Follow()`
 (`item_numbers.c`) runs at the end of `SyncGateWords` and compares the numbering before and after. On a
 change it gives the chosen item its number in the new set, in both directions, and re-derives
 `current_item_y`. Without a change it writes nothing.

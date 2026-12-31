@@ -1,6 +1,5 @@
 /* @layer renderer-hud @kind hook */
 import { dungeonItemPalaceOf, useGameUIStore } from '../stores/game-ui-store';
-import { useHudSettingsStore } from '../stores/hud-settings-store';
 import { getSpritesBase } from '@rotp/game-data';
 import type { PauseMenuConfig, PauseMenuData, UsePauseMenuResult } from './hooks.type';
 
@@ -12,8 +11,6 @@ const usePauseMenu = (scale: number): UsePauseMenuResult => {
   const saveMenu = useGameUIStore((s) => s.saveMenu);
   const palaceIndex = useGameUIStore(dungeonItemPalaceOf);
   const fourSword = useGameUIStore((s) => s.fourSword);
-
-  const separateBottles = useHudSettingsStore((s) => s.separateBottles);
 
   const spritesBase = getSpritesBase();
 
@@ -40,8 +37,6 @@ const usePauseMenu = (scale: number): UsePauseMenuResult => {
     compasses: dungeon.compasses,
     palaceIndex,
     bottles: inventory.bottles,
-    separateBottles,
-    shared: inventory.shared,
     fourSword,
   };
 

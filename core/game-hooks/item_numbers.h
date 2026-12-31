@@ -5,8 +5,8 @@
 
 #include "src/types.h"
 
-// True while every bottle and the shovel have a number of their own: the L/R item switch or the host
-// menu is on. False is the game's own numbering, with one number for the bottles and none for the shovel.
+// True while every bottle and the shovel have a number of their own: the host menu is on. False is the
+// game's own numbering, with one number for the bottles and none for the shovel.
 bool ItemNumbers_Split(void);
 
 // Called by SyncGateWords (zelda_rtl.c) once every gate word is in WRAM, with ItemNumbers_Split() as it

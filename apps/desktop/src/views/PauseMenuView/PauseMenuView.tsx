@@ -10,7 +10,6 @@ import { useMenuSelection } from './behavior/useMenuSelection';
 import { usePauseWords } from './behavior/usePauseWords';
 import { BottleColumn } from './sub-components/BottleColumn';
 import { StatusPanels } from './sub-components/StatusPanels';
-import { GRID_COLUMNS } from './PauseMenuView.constants';
 import type { PauseMenuViewProps } from './PauseMenuView.type';
 import './PauseMenuView.css';
 
@@ -22,7 +21,6 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
   const bottle = useBottlePhase(selection.isBottleSelected);
   const words = usePauseWords();
   const tile = 8 * scale;
-  const { gap, last } = data.separateBottles ? GRID_COLUMNS.split : GRID_COLUMNS.shared;
 
   return (
     <HudBox
@@ -32,13 +30,12 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
     >
       <HudBox className="pause-grid" style={{
         display: 'grid',
-        gridTemplateColumns: `repeat(20, ${tile}px) ${gap * tile}px repeat(10, ${tile}px) ${last * tile}px`,
+        gridTemplateColumns: `repeat(32, ${tile}px)`,
         gridTemplateRows: `repeat(28, ${tile}px)`,
       }}>
         <PauseItemGrid
-          cells={selection.cells}
-          split={data.separateBottles}
-          selectedIndex={selection.selectedIndex}
+          items={selection.displayItems}
+          selectedIndex={selection.selectedSaveIdx}
           staticSelection={selection.isBottleSelected}
           headings={words.headings}
           spritesBase={spritesBase}
