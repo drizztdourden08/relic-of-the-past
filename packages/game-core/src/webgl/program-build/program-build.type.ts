@@ -17,6 +17,7 @@ interface BuildRecord {
   programs: number;
   failed: number;
   slowestMs: number;
+  faults: string[];
 }
 
 interface LaterBuild<T> {
