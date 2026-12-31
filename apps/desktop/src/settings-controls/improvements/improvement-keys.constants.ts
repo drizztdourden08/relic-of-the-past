@@ -2,6 +2,13 @@
 import type { PicturePart } from '@rotp/features';
 
 const PARTS_PREFIX = 'pictureParts.';
-const ROOM_PARTS: ReadonlySet<PicturePart> = new Set(['roomWindows', 'roomCorners', 'addedLamps']);
+const PART_BASES: Partial<Record<PicturePart, readonly PicturePart[]>> = {
+  roomWindows: ['roomLight'],
+  roomCorners: ['roomLight'],
+  addedLamps: ['roomLight'],
+  waterWake: ['waterOpen', 'waterPools'],
+  groundMoves: ['groundGrass'],
+  groundShades: ['groundGrass', 'groundStone'],
+};
 
-export { PARTS_PREFIX, ROOM_PARTS };
+export { PART_BASES, PARTS_PREFIX };
