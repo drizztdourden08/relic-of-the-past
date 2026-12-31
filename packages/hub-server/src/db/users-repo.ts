@@ -1,6 +1,7 @@
 /* @layer hub-core @kind logic */
 import { FieldValue } from '@google-cloud/firestore';
 import type { HubUser, SiteAccess, SiteId } from '@rotp/hub-contracts';
+import { FREE_NAME_TRIES, playerName, publicName } from '../names';
 import { collection, now } from './firestore';
 import { ACCESS_STATES } from './users-repo.constants';
 import type { SignUpProfile, StoredUser, UserSummary } from './users-repo.type';
@@ -9,16 +10,30 @@ const users = () => collection('users');
 
 const withDefaults = (stored: StoredUser): HubUser => ({
   ...stored,
+  displayName: publicName(stored.id, stored.displayName),
   sites: stored.sites ?? {},
   groupIds: stored.groupIds ?? [],
   roleGroupIds: stored.roleGroupIds ?? [],
 });
 
-const create = async ({ handle, avatarUrl }: SignUpProfile): Promise<HubUser> => {
+const isTaken = async (name: string): Promise<boolean> => {
+  const snap = await users().where('displayName', '==', name).limit(1).get();
+  return !snap.empty;
+};
+
+const freePlayerName = async (id: string): Promise<string> => {
+  for (let attempt = 0; attempt < FREE_NAME_TRIES; attempt += 1) {
+    const name = playerName(id, attempt);
+    if (!(await isTaken(name))) return name;
+  }
+  return playerName(id);
+};
+
+const create = async ({ displayName, avatarUrl }: SignUpProfile): Promise<HubUser> => {
   const ref = users().doc();
   const user: HubUser = {
     id: ref.id,
-    displayName: handle,
+    displayName: displayName === null ? await freePlayerName(ref.id) : publicName(ref.id, displayName),
     avatarUrl,
     sites: {},
     groupIds: [],

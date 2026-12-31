@@ -46,6 +46,11 @@ interface FloorColors {
 type TileColors = (word: number) => TilePixel[];
 type IsPixel = (x: number, y: number) => boolean;
 
+interface FloorBeside {
+  isFloor: IsPixel;
+  isOpen: IsPixel;
+}
+
 interface StandingBase {
   left: number;
   right: number;
@@ -83,5 +88,5 @@ type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' 
 type RoomStep = () => RoomStep | RoomScene;
 
 export type {
-  ColorAt, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, PictureKind, RoomFloor, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, StandingBase, TileColors, TilePixel,
+  ColorAt, FloorBeside, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, PictureKind, RoomFloor, RoomLevels, RoomSources, RoomStep, RoomWork, ShownTiles, StandingBase, TileColors, TilePixel,
 };
