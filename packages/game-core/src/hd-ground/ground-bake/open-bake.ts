@@ -10,7 +10,7 @@ const openBake = (gl: WebGL2RenderingContext, { width, height, kinds, entries }:
   return {
     width, height,
     kinds: numberTexture(gl, { data: kinds, width, height }), entries: numberTexture(gl, { data: entries, width, height }),
-    layers: { kind: layer(), field: layer(), land: layer(), baked: layer() },
+    layers: { kind: layer(), field: layer(), land: layer(), baked: layer(), under: layer() },
   };
 };
 
