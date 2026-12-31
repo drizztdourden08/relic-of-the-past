@@ -46,6 +46,7 @@
   "news.hidden.dig": "Hier is iets verborgen. Graaf ernaar.",
   "news.hidden.throw": "Hier is iets verborgen. Gooi iets in het water.",
   "news.here": "Het is precies hier, op deze plek.",
+  "news.step": "De weg gaat precies hier verder: {step}",
   "news.no-stand": "Vanaf dit punt kan geen weg worden getoond. Zet een paar stappen.",
   "news.unknown": "Voor deze check is geen weg bekend.",
   "news.money": "Je hebt meer rupees nodig om daar te komen.",

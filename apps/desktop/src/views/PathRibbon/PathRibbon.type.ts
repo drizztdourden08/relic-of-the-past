@@ -28,6 +28,7 @@ interface PathShutProps {
   tricks: string;
   place: string;
   hiddenBy: PathNewsFacts['hiddenBy'];
+  step: PathNewsFacts['step'];
   tellsHow: boolean;
 }
 

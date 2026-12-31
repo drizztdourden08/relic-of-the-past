@@ -2,7 +2,7 @@
 import { legMarks, trickOf } from '@rotp/navigation';
 import type { AtlasGraph, Possessions, Route, RouteLeg } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
-import { DOOR_KINDS, DOOR_NEED } from './path-guide.constants';
+import { DOOR_KINDS, DOOR_NEED, STEP_KINDS } from './path-guide.constants';
 import type { PathEnd, PathLeg, PathSpot } from './path-guide.type';
 
 const spotOf = (cell: number, span: number): PathSpot => ({
@@ -15,6 +15,8 @@ const endOf = ({ exit }: RouteLeg): PathEnd => {
   if (exit === null) return 'check';
   return DOOR_KINDS.has(exit.kind) ? 'door' : 'jump';
 };
+
+const stepOf = ({ exit }: RouteLeg): PathLeg['step'] => STEP_KINDS.find((kind) => kind === exit?.kind) ?? null;
 
 const isAtDoor = ({ exit }: RouteLeg): boolean => (exit?.way?.needs ?? []).some((need) => need.startsWith(DOOR_NEED));
 
@@ -37,6 +39,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
     beyond: beyondTrick(graph, legs, has).map((cell) => spotOf(cell, place.span)),
     jumps: leg.jumps,
     end: endOf(leg),
+    step: stepOf(leg),
     atDoor: isAtDoor(leg),
     walk: leg.exit?.way?.walk ?? null,
     screens: new Set(legs.map(({ place: id }) => id)).size - 1,

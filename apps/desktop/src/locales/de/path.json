@@ -46,6 +46,7 @@
   "news.hidden.dig": "Hier ist etwas versteckt. Grabe danach.",
   "news.hidden.throw": "Hier ist etwas versteckt. Wirf etwas ins Wasser.",
   "news.here": "Es ist genau hier, an diesem Ort.",
+  "news.step": "Der Weg geht genau hier weiter: {step}",
   "news.no-stand": "Von dieser Stelle aus lässt sich kein Weg zeigen. Geh ein paar Schritte.",
   "news.unknown": "Für diesen Check ist kein Weg bekannt.",
   "news.money": "Dafür brauchst du mehr Rubine.",

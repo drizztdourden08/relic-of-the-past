@@ -46,6 +46,7 @@
   "news.hidden.dig": "Qui è nascosto qualcosa. Scava per trovarlo.",
   "news.hidden.throw": "Qui è nascosto qualcosa. Lancia qualcosa nell'acqua.",
   "news.here": "È proprio qui, in questo luogo.",
+  "news.step": "La via prosegue proprio qui: {step}",
   "news.no-stand": "Da questo punto non si può mostrare una via. Fai qualche passo.",
   "news.unknown": "Per questo controllo non si conosce una via.",
   "news.money": "Ti servono più rupie per arrivarci.",

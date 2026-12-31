@@ -5,6 +5,7 @@ import type { PathHidden } from '@rotp/features';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
 import type { AtlasGraph, AtlasMoves, HiddenWay, Possessions, RouteLock } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
+import type { PathStep } from '@app/stores/path-guide-store';
 
 interface PathAsk {
   target: string;
@@ -56,6 +57,7 @@ interface PathLeg {
   beyond: readonly PathSpot[];
   jumps: readonly number[];
   end: PathEnd;
+  step: PathStep | null;
   atDoor: boolean;
   walk: number | null;
   screens: number;
