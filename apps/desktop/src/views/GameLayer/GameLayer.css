@@ -172,6 +172,11 @@
   top: var(--frame-top);
 }
 
+.game-layer[data-window] :is(.game-layer__picture:not(.game-overlay), .nav-overlay) {
+  inset: auto;
+  margin: 0;
+}
+
 .game-layer[data-window] :is(.game-layer__canvas, .game-layer__fx-canvas, .game-layer__picture:not(.game-overlay), .nav-overlay) {
   max-width: none;
   max-height: none;
