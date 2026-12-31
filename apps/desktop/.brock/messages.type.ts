@@ -7498,7 +7498,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:finding.bad-picture': { detail: string | number };
     'mods-pack:finding.unknown-page': { detail: string | number };
     'mods-pack:finding.unknown-target': { detail: string | number };
-    'mods-pack:finding.unknown-name': { detail: string | number };
+    'mods-pack:finding.unknown-key': { detail: string | number };
+    'mods-pack:finding.unknown-call': { detail: string | number };
+    'mods-pack:finding.web-closed': { detail: string | number };
     'mods-pack:finding.script-syntax': { detail: string | number };
     'mods-pack:finding.script-import': { detail: string | number };
     'mods-pack:finding.script-export': { detail: string | number };
