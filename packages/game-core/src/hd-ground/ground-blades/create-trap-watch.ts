@@ -21,8 +21,8 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
     return pathOf(wayFrom(last, at)) > LONGEST_WAY_PX ? undefined : last;
   };
 
-  const isHit = ({ size, at }: Trap, way: Point, before: KnownTrap, { tiles, time }: TrapLook): boolean => {
-    if (before.run < LEAST_RUN_PX) return false;
+  const isHit = ({ size, at }: Trap, way: Point, before: KnownTrap, { tiles, time, isFrozen }: TrapLook): boolean => {
+    if (isFrozen || before.run < LEAST_RUN_PX) return false;
     if (size !== LARGE_TRAP && turnsBack(way, before.way)) return true;
     return pathOf(way) < LEAST_WAY_PX && time - before.time >= STOPPED_MS && isWallAhead(tiles, { at, size }, before.way);
   };
@@ -31,10 +31,13 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
     const { slot, size, at } = trap, { time } = look, before = knownAt(slot, at), way = wayFrom(before, at);
     if (before && pathOf(before.way) >= LEAST_WAY_PX) {
       if (isHit(trap, way, before, look)) now.hits.unshift({ slot, at: before.at, way: before.way, size, time, isStuck: pathOf(way) < LEAST_WAY_PX });
-      else if (pathOf(way) < LEAST_WAY_PX) return;
+      else if (pathOf(way) < LEAST_WAY_PX) {
+        known.set(slot, { ...before, seen: time });
+        return;
+      }
     }
     const run = pathOf(way) + (before && !turnsBack(way, before.way) ? before.run : 0);
-    known.set(slot, { at, way, time, run, turn: before ? turnHub(before, way, now.hits.find((hit) => hit.slot === slot), time) : 0 });
+    known.set(slot, { at, way, time, run, seen: time, turn: before ? turnHub(before, way, now.hits.find((hit) => hit.slot === slot), time) : 0 });
   };
 
   const shownNow = (trap: Trap, time: number): Trap => {
@@ -45,7 +48,7 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
 
   return (look) => {
     const { core: { casts }, view, time } = look;
-    for (const [slot, { time: seen }] of known) if (time - seen > FORGET_MS) known.delete(slot);
+    for (const [slot, { seen }] of known) if (time - seen > FORGET_MS) known.delete(slot);
     const traps = casts.flatMap((cast, index): Trap[] => {
       const size = cast.kind === SPRITE_CAST ? TRAP_SIZE.get(cast.id) : undefined;
       return size && cast.right >= cast.left ? [{ number: index + 1, slot: cast.slot, size, step: 0, at: trapPlace(cast, size, { view, before: known.get(cast.slot)?.at ?? null }) }] : [];

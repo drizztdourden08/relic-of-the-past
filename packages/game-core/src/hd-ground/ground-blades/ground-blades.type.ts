@@ -19,6 +19,7 @@ interface KnownTrap {
   time: number;
   turn: number;
   run: number;
+  seen: number;
 }
 
 interface HubPoint {
@@ -46,6 +47,7 @@ interface TrapLook {
   tiles: AreaTiles;
   view: Point;
   time: number;
+  isFrozen: boolean;
 }
 
 interface SparkBurst {
@@ -59,6 +61,7 @@ interface FoundTraps {
 }
 
 interface BladeScene extends FoundTraps {
+  view: Point;
   lamps: readonly SpikeLamp[];
 }
 

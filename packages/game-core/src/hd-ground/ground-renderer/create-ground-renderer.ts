@@ -27,7 +27,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
       uploadScene(ground, picture, scene);
       showGround(ground, scene, { width, height }, { bakes, living: drawLiving(ground, scene, bakes) });
       drawSpikes(ground, scene, { width, height }, bakes);
-      drawBlades(ground, scene, { width, height }, bakes);
+      drawBlades(ground, scene, { width, height });
       return true;
     },
     dispose: () => {
