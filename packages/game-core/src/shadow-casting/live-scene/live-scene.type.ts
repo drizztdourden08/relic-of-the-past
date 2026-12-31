@@ -6,7 +6,7 @@ import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { FlameNow, FlameWish } from '../flame-sway';
 import type { BladeNow, BladeWish } from '../../sword-glow';
-import type { GroundBase, LightScene } from '../height-scene';
+import type { GroundBase, LightScene, SceneLamp } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer, WaterOver } from '../renderer';
 import type { RoomStep } from '../room-scene';
@@ -61,6 +61,11 @@ interface LiveRoom {
   rest: () => void;
 }
 
+interface Ember {
+  lamp: SceneLamp;
+  since: number;
+}
+
 interface RoomState {
   index: number;
   words: Uint16Array | null;
@@ -71,6 +76,7 @@ interface RoomState {
   added: readonly AddedLamp[];
   fires: readonly FireSpot[];
   burnt: Uint16Array | null;
+  embers: readonly Ember[];
   lampMark: number;
   base: GroundBase | null;
   coming: RoomStep | null;
