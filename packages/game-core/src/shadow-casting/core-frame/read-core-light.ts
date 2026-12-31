@@ -2,6 +2,7 @@
 import { callPtr } from '../../bridge/wasm-call';
 import { HEADER, HEADER_WORDS, MIST_OVERLAYS, RAIN_OVERLAY } from './core-frame.constants';
 import type { CoreLightFrame } from './core-frame.type';
+import { isBlackPicture } from './is-black-picture';
 import { landsOf } from './lands-of';
 import { readCasts } from './read-casts';
 import { readCoreRoom } from './read-core-room';
@@ -23,6 +24,7 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     isMisty: MIST_OVERLAYS.has(at('overlay')),
     hasPendant: at('pendants') !== 0,
     isFresh: at('isFresh') !== 0,
+    isBlack: isBlackPicture(heap, at),
     isDark: at('brightness') === 0,
     mainModule: at('mainModule'),
     submodule: at('submodule'),

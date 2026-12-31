@@ -25,6 +25,7 @@ enum {
   kGridRowsMost = 16,
   kPageRows = 4,
   kButtonA = 1 << 8,
+  kButtonStart = 1 << 3,
 };
 
 // The cursor and the files a question is about, under the names select_file.c gives these bytes for itself.
@@ -109,7 +110,7 @@ const uint8 *WasmGetFileSelect(void) {
   g_view.erased = subsubmodule_index;
   g_view.grid_column = selectfile_var3;
   g_view.grid_row = selectfile_var5;
-  g_view.box = selectfile_var4;
+  g_view.box = (uint8)NameEntryHost_Cursor();
   g_view.named = selectfile_R16;
   g_view.start_places = ThreePlaces() ? 3 : 2;
   g_view.start_choice = choice_in_multiselect_box;
@@ -213,6 +214,7 @@ int WasmFileSelectPress(void) {
 }
 
 int FileSelectHost_Input(int inputs) {
+  if (NameEntryHost_TakeEnd()) inputs |= kButtonStart;
   if (!g_press) return inputs;
   g_press = false;
   return On() ? inputs | kButtonA : inputs;
@@ -229,4 +231,5 @@ void FileSelectHost_FrameEnd(void) {
   g_last_module = main_module_index;
   g_last_submodule = submodule_index;
   if (is_new && On() && QuestionDestroys()) selectfile_R16 = 1;
+  if (is_new) NameEntryHost_Open();
 }
