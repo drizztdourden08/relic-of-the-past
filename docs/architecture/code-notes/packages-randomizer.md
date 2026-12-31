@@ -848,7 +848,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 ## packages/randomizer/src/client/tracker-availability/
 
-What lies behind a moved door stays closed in the tracker until Link has used the door, so a seed can look finished while there is a way on. `unusedDoorsInReach` counts those doors: the ground before the door is in reach and the rule of the door itself holds. The checks widget and `rotp_list_seed_checks` show the number, never which doors or where they lead, and not at all when the seed tells only counts.
+What lies behind a moved door stays closed in the tracker until Link has used the door, so a seed can look finished while there is a way on. `unusedDoorsInReach` counts those doors: the ground before the door is in reach and the rule of the door itself holds. The checks widget and `rotp_list_seed_checks` show the number, never which doors or where they lead. The widget leaves the line out when the seed tells only counts.
 
 - Tracker statuses for a randomized session: availability comes from the ported rule engine evaluated over the frozen placement, never from the hand-authored normal dataset (which models neither the seed nor the standard-mode escape).
 - Completed checks crosswalk to placement locations by their community-standard name. A check whose name is not a location of this placement (event and prize slots, dataset gaps) can never inflate availability, so it reports blocked unless the player completed it.
