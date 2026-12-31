@@ -104,7 +104,12 @@ bool GameHook_FluidBorder(void) {
     return true;
   }
   int next = Fluid_AreaAt((int16)(link_x_coord + kFluid_FeetX), (int16)(link_y_coord + kFluid_FeetY));
-  if (next >= 0 && Fluid_BorderIsOpen(Fluid_AreaNow(), next)) {
+  // Past the rim of the map lies no area. The game would scroll to the far side of the world and never stop.
+  if (next < 0) {
+    link_x_coord = link_x_coord_prev, link_y_coord = link_y_coord_prev;
+    return true;
+  }
+  if (Fluid_BorderIsOpen(Fluid_AreaNow(), next)) {
     Fluid_NoteLeaving(overworld_screen_index);
     AskHostToKeepPlace(overworld_screen_index);
     KeepPose();

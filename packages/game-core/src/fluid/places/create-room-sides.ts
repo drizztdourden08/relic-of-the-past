@@ -10,7 +10,7 @@ import { sidesNow } from './sides-now';
 const moved = ({ place, sleeper, x, y, part }: ShownRoom, right: number, down: number): ShownRoom => ({ place, sleeper, x: x + right, y: y + down, part: { ...part, x: part.x + right, y: part.y + down } });
 
 const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
-  const beside = new Map<number, BesideRoom>(), now: { further: readonly ShownRoom[]; seen: readonly ShownRoom[] } = { further: [], seen: [] };
+  const beside = new Map<number, BesideRoom>(), refused = new Set<number>(), now: { further: readonly ShownRoom[]; seen: readonly ShownRoom[] } = { further: [], seen: [] };
   const isThere = ({ sleeper, place }: BesideRoom): boolean => sleeper.place === place;
   const free = (room: BesideRoom): void => { if (isThere(room)) room.sleeper.place = null; };
   const near = (): readonly number[] => [...beside.values()].filter(isThere).map(({ place }) => place);
@@ -36,12 +36,14 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
     }
     const room = loadBeside(core, sleeper, side, picture);
     if (room) beside.set(side, room);
+    else refused.add(side);
     return room !== null;
   };
 
   const enter = (left: Sleeper | null, x: number, y: number): void => {
     const side = sidesNow(core).findIndex(({ state }) => state === SIDE_STATE.shown);
     beside.clear();
+    refused.clear();
     now.further = now.seen.filter((room) => room.sleeper !== left && isThere(room)).map((room) => moved(room, x, y));
     if (left?.place && side >= 0) beside.set(side, { place: left.place, sleeper: left, x, y });
   };
@@ -51,6 +53,7 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
     near,
     enter,
     leave: () => {
+      refused.clear();
       [...beside.keys()].forEach(forget);
       now.further.forEach(free);
       now.further = now.seen = [];
@@ -60,7 +63,7 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
       now.further.filter(({ part }) => overlap(picture.rect, part) === null).forEach(free);
       now.further = now.further.filter(isThere);
       sides.forEach(({ state }, side) => { if (state === SIDE_STATE.none) forget(side); });
-      const wanted = sides.findIndex(({ state }, side) => state === SIDE_STATE.wanted && !beside.has(side));
+      const wanted = sides.findIndex(({ state }, side) => state === SIDE_STATE.wanted && !beside.has(side) && !refused.has(side));
       return !picture.isBusy && wanted >= 0 && load(wanted, picture, covering);
     },
     shown: () => {
