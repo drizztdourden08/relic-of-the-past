@@ -3,20 +3,21 @@ import type { RoomBase } from '../../shadow-casting-types';
 import type { LightColor, RoomDay } from '../renderer/renderer.type';
 import type { RoomState } from './live-scene.type';
 
-const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b, 0x0f, 0x10, 0x11]);
-const SCROLL_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b]);
+const SEEN_MODULES: ReadonlySet<number> = new Set([0x08, 0x09, 0x0b, 0x0e, 0x0f, 0x10, 0x11]);
+const IRIS_MODULES: ReadonlySet<number> = new Set([0x0f, 0x10]);
+const LIT_MODULES: ReadonlySet<number> = new Set([0x09, 0x0b]);
+const PAUSE_MODULE = 0x0e;
+const FIRST_SCROLL_STEP = 1;
+const WAVING_STEPS: ReadonlySet<number> = new Set([35, 44]);
+const LOADING_STEPS = [[1, 3], [13, 17]] as const;
+const LAST_SCROLL_STEP = 8;
 const LONGEST_COVER_MS = 2500;
 const HURRY_MS = 45;
-const PAUSE_MODULE = 0x0e;
-const LIT_STEPS: ReadonlySet<number> = new Set([
-  0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
-  0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1f, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2d,
-]);
-const LOADING_STEPS: ReadonlySet<number> = new Set([0x01, 0x02, 0x03, 0x0e, 0x0f, 0x10, 0x11, 0x18, 0x19, 0x1a, 0x1b, 0x25, 0x26, 0x27, 0x28]);
 const FADE_PER_MS = 1 / 260;
 const LOOK_EVERY_FRAMES = 6;
-const REBUILD_MS = 12;
-const KEPT_PLACES = 3;
+const LOOK_AHEAD_FRAMES = 15;
+const LANDS_AHEAD = 2;
+const MOST_CHANGED = 400;
 const LONGEST_STEP_MS = 100;
 const AREA_GRID = 8;
 const AREA_PX = 512;
@@ -50,8 +51,9 @@ const CLOUDED = { sun: 0.9, spread: 0.2, grey: '#9aa6b4', tint: 0.6, saturation:
 const OVERCAST_STEPS = 16;
 
 export {
-  AREA_GRID, AREA_PX, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS, FULL_MOON,
-  FULL_SUN, HOUR_STEPS, HURRY_MS, KEPT_PLACES, LIT_MODULES, LIT_STEPS, LOADING_STEPS, LONGEST_COVER_MS, LONGEST_STEP_MS,
-  LOOK_EVERY_FRAMES, MOST_CARRIED, NO_AREA, NO_DAY, NO_ROOM_BASE, NO_SUN, OVERCAST_STEPS, PANE_TINT, PAUSE_MODULE, PLAYED_MODULES, RAIN_LIFT,
-  REBUILD_MS, ROOM_GRID, ROOM_MODULES, SCROLL_MODULES, SKY_TINT, STORY_HOUR, WET_MOON, WET_NIGHT_HOUR, WHITE_LIGHT,
+  AREA_GRID, AREA_PX, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS,
+  FIRST_SCROLL_STEP, FULL_MOON, FULL_SUN, HOUR_STEPS, HURRY_MS, IRIS_MODULES, LANDS_AHEAD, LAST_SCROLL_STEP,
+  LIT_MODULES, LOADING_STEPS, LONGEST_COVER_MS, LONGEST_STEP_MS, LOOK_AHEAD_FRAMES, LOOK_EVERY_FRAMES, MOST_CARRIED, MOST_CHANGED, NO_AREA,
+  NO_DAY, NO_ROOM_BASE, NO_SUN, OVERCAST_STEPS, PANE_TINT, PAUSE_MODULE, PLAYED_MODULES, RAIN_LIFT, 
+  ROOM_GRID, ROOM_MODULES, SEEN_MODULES, SKY_TINT, STORY_HOUR, WAVING_STEPS, WET_MOON, WET_NIGHT_HOUR, WHITE_LIGHT,
 };

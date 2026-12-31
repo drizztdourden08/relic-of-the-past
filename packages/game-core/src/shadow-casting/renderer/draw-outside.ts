@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowMood } from '../../shadow-casting-types';
+import { bakeAhead } from './bake-ahead';
 import { bakeLamps } from './bake-lamps';
+import { bakeSeam } from './bake-seam';
 import { bakeSky } from './bake-sky';
 import { doorInputs } from './door-inputs';
 import { drawAir } from './draw-air';
@@ -21,10 +23,12 @@ import { skyLight } from './sky-light';
 const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], mood: ShadowMood): void => {
   const sun = skyLight(mood.sun), inputs = doorInputs(renderer, frame, shown.filter(({ isGone }) => !isGone));
   const hasGround = drawGround(renderer, inputs);
-  for (const { slot } of shown) {
-    bakeSky(renderer, slot, sun, 'light');
+  const isBaked = shown.map(({ slot }) => {
     bakeLamps(renderer, slot, frame.clock.hour);
-  }
+    return bakeSky(renderer, slot, sun, 'light');
+  });
+  if (!isBaked.includes(true)) bakeAhead(renderer, sun, frame.clock.hour);
+  for (const part of shown) bakeSeam(renderer, part, shown);
   const hasSky = drawSky(renderer, inputs);
   const flash = renderer.doors.sky.map((pass) => pass.flash?.(inputs) ?? null).find((found) => found !== null) ?? null;
   const light = { flat: sun.flat, share: 1, lamp: null };

@@ -84,14 +84,7 @@ interface LivePlace {
   project: ShadowCastingProject;
   scene: LightScene;
   words: Uint16Array;
-}
-
-interface ComingPlace {
-  area: number;
-  project: ShadowCastingProject;
-  words: Uint16Array;
-  scene: LightScene | null;
-  next: () => LightScene | null;
+  pictures: Uint16Array;
 }
 
 interface FreshTiles {
@@ -103,16 +96,16 @@ interface FreshTiles {
 
 interface PlaceShelf {
   shown: () => readonly LivePlace[];
-  kept: () => readonly LivePlace[];
   show: (places: readonly LivePlace[]) => void;
-  arrive: (place: LivePlace) => void;
+  arrive: (place: LivePlace, isSliding: boolean) => void;
   replace: (before: LivePlace, place: LivePlace) => void;
 }
 
 interface LivePlaces {
   list: () => readonly LivePlace[];
   area: () => number;
-  follow: (project: ShadowCastingProject, core: CoreLightFrame, how: { time: number; isHurry: boolean }) => void;
+  isThere: () => boolean;
+  follow: (project: ShadowCastingProject, core: CoreLightFrame, time: number) => void;
   clear: () => void;
 }
 
@@ -129,16 +122,9 @@ interface OutsideParts {
   mixed: MixedLights;
 }
 
-interface Outside {
-  renderer: ShadowRenderer;
-  arrival: Arrival;
-  places: LivePlaces;
-  state: LiveState;
-}
-
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  Arrival, ComingPlace, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, Outside,
+  Arrival, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
   OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
 };
