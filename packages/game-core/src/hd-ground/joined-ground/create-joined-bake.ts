@@ -1,23 +1,26 @@
 /* @layer bridge-wasm @kind logic */
-import { createLayer, movedLayer } from '../../shadow-casting/gl-passes';
-import type { Layer } from '../../shadow-casting/gl-passes';
-import { rectMoved, rectShared, rectsWithout } from '../../shadow-casting/joined-land';
+import { rectHolds, rectMoved, rectShared, rectsWithout } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
-import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { clearBox, dropBake, runRule } from '../ground-bake';
-import type { GroundBake, GroundPasses, LayerName } from '../ground-bake';
+import type { GroundBake, GroundPasses } from '../ground-bake';
 import type { BakeJob, JoinedBake, JoinedState } from './create-joined-bake.type';
-import { emptyNumbers } from './empty-numbers';
+import { isAllLaid } from './is-all-laid';
 import { jobsOver } from './jobs-over';
-import { JOB_PIXELS_PER_PICTURE } from './joined-ground.constants';
-import type { JoinedGround, JoinedPart } from './joined-ground.type';
-import { layPart } from './lay-part';
+import { JOB_PIXELS_PER_PICTURE, STEPS_PER_PICTURE } from './joined-ground.constants';
+import type { JoinedGround } from './joined-ground.type';
+import { layParts } from './lay-parts';
+import { moveSteps } from './move-steps';
 import { openJoinedBake } from './open-joined-bake';
 
 const boxOf = ({ left, top, right, bottom }: Rect): [number, number, number, number] => [left, top, right - left, bottom - top];
 
+const wholeOf = ({ width, height }: GroundBake): Rect => ({ left: 0, top: 0, right: width, bottom: height });
+
+const fits = ({ width, height }: GroundBake, before: Rect | null, window: Rect): boolean =>
+  before !== null && rectShared(before, window) !== null && width === window.right - window.left && height === window.bottom - window.top;
+
 const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): JoinedBake => {
-  const now: JoinedState = { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, spares: new Map() };
+  const now: JoinedState = { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, other: null, ahead: null };
 
   const run = (budget: number): void => {
     const { bake, window } = now;
@@ -31,64 +34,56 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
   };
 
   const drop = (): void => {
-    if (now.bake) dropBake(gl, now.bake);
-    for (const { framebuffer, texture } of now.spares.values()) {
-      gl.deleteFramebuffer(framebuffer);
-      gl.deleteTexture(texture);
-    }
-    now.spares.clear();
-    Object.assign(now, { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false });
+    for (const bake of [now.bake, now.other]) if (bake) dropBake(gl, bake);
+    Object.assign(now, { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, other: null, ahead: null });
   };
 
-  const moveLayers = (bake: GroundBake, across: number, down: number): void => {
-    const moved = (layer: Layer): Layer => (layer.width === 1 ? layer : movedLayer(gl, now.spares, { layer, sort: 'colors', across, down, create: () => createLayer(gl, layer.width, layer.height) }));
-    for (const name of Object.keys(bake.layers) as LayerName[]) bake.layers[name] = moved(bake.layers[name]);
-    for (const [texture, isWide] of [[bake.kinds, false], [bake.entries, false], [bake.clean, false], [bake.wallInks, false], [bake.surface, true]] as const) emptyNumbers(gl, { width: bake.width, height: bake.height, isWide }, texture);
-  };
-
-  const opened = ({ window, parts, isRoom = false }: JoinedGround): GroundBake | null => {
-    const settings = parts[0]?.ground.surface.parts, { bake, window: before } = now, width = window.right - window.left, height = window.bottom - window.top;
-    if (!settings) return null;
-    const overlap = before && rectShared(before, window);
-    if (bake && before && overlap && bake.width === width && bake.height === height) return bake;
-    drop();
-    now.bake = openJoinedBake(gl, window, settings, isRoom);
-    return now.bake;
-  };
-
-  const place = (bake: GroundBake, { window, parts }: JoinedGround): void => {
-    const whole: Rect = { left: 0, top: 0, right: bake.width, bottom: bake.height }, before = now.window, hasMoved = before !== null && before !== window;
-    const [across, down] = before ? [window.left - before.left, window.top - before.top] : [0, 0];
-    if (hasMoved) {
+  const isMoved = (bake: GroundBake, before: Rect, joined: JoinedGround): boolean => {
+    const isUrgent = !rectHolds(before, joined.seen);
+    if (now.ahead?.window !== joined.window) {
+      if (now.jobs.length > 0 && !isUrgent) return false;
       run(Infinity);
-      moveLayers(bake, across, down);
+      now.other ??= openJoinedBake(gl, joined.window, bake.parts, bake.isRoom);
+      now.ahead = { window: joined.window, steps: moveSteps({ gl, from: bake, to: now.other, before }, joined) };
     }
+    for (const step of now.ahead.steps.splice(0, isUrgent ? Infinity : STEPS_PER_PICTURE)) step();
+    return now.ahead.steps.length === 0;
+  };
+
+  const moveTo = (bake: GroundBake, before: Rect, window: Rect): void => {
+    if (!now.other) return;
+    const whole = wholeOf(bake), kept = rectMoved(whole, before.left - window.left, before.top - window.top);
+    Object.assign(now, { bake: now.other, other: bake, window, ahead: null });
+    for (const part of rectsWithout(whole, kept)) now.jobs.push(...jobsOver(bake, part));
+  };
+
+  const place = (bake: GroundBake, joined: JoinedGround): void => {
+    const fresh = layParts({ gl, bake, laid: now.laid }, joined);
+    now.laid = new Map(joined.parts.map(({ key, ground, version }) => [key, { ground, version }]));
+    now.ahead = null;
+    for (const part of fresh) now.jobs.push(...jobsOver(bake, part));
+  };
+
+  const open = ({ window, parts, isRoom = false }: JoinedGround): void => {
+    const [first] = parts;
+    if (!first || (now.bake && fits(now.bake, now.window, window))) return;
+    drop();
+    now.bake = openJoinedBake(gl, window, first.ground.surface.parts, isRoom);
     now.window = window;
-    const kept = before && rectMoved(whole, -across, -down), rectOf = ({ home, ground }: JoinedPart): Rect | null => rectShared(whole, rectMoved({ left: 0, top: 0, right: ground.width, bottom: ground.height }, home[0] - window.left, home[1] - window.top));
-    const fresh: Rect[] = before ? [...rectsWithout(whole, kept)] : [whole];
-    for (const part of parts) {
-      const known = now.laid.get(part.key), box = rectOf(part), isSame = known?.ground === part.ground && known.version === part.version;
-      if (!box || (isSame && !hasMoved)) continue;
-      layPart(gl, bake, part, window);
-      if (isSame) continue;
-      const { changed, home } = part, isPatch = known?.ground === part.ground && known.version + 1 === part.version && changed !== null;
-      fresh.push(isPatch ? rectMoved({ left: changed.left * TILE_PX, top: changed.top * TILE_PX, right: changed.right * TILE_PX, bottom: changed.bottom * TILE_PX }, home[0] - window.left, home[1] - window.top) : box);
-    }
-    now.laid = new Map(parts.map(({ key, ground, version }) => [key, { ground, version }]));
-    if (fresh.includes(whole)) now.jobs = [...jobsOver(bake, whole)];
-    else for (const part of fresh) now.jobs.push(...jobsOver(bake, part));
+    now.jobs = [...jobsOver(now.bake, wholeOf(now.bake))];
   };
 
   return {
     follow: (joined) => {
-      const bake = opened(joined);
-      if (!bake) return null;
+      open(joined);
+      if (joined.parts.length === 0 || !now.bake || !now.window) return null;
+      if (joined.window !== now.window && isMoved(now.bake, now.window, joined)) moveTo(now.bake, now.window, joined.window);
+      const { bake, window } = now, shown = { ...joined, window };
+      if (!isAllLaid(now, shown)) place(bake, shown);
       bake.hasSand = joined.parts.some(({ ground }) => ground.surface.hasSand);
-      const isSame = joined.window === now.window && joined.parts.length === now.laid.size && joined.parts.every(({ key, ground, version }) => now.laid.get(key)?.ground === ground && now.laid.get(key)?.version === version);
-      if (!isSame) place(bake, joined);
       run(JOB_PIXELS_PER_PICTURE);
       now.isWhole ||= now.jobs.length === 0;
-      return now.isWhole ? bake : null;
+      return now.isWhole ? { bake, window } : null;
     },
     dispose: drop,
   };

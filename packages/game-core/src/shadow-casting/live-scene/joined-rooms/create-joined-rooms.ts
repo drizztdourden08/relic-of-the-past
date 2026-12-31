@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { standingCasts } from '../../core-frame';
 import type { LightScene } from '../../height-scene';
-import { windowOver } from '../../joined-land';
+import { windowInTime } from '../../joined-land';
 import type { Rect } from '../../joined-land';
 import type { JoinedRoom, ShadowRenderer } from '../../renderer';
 import { bladeFrame } from '../blade-frame';
@@ -22,7 +22,7 @@ import { roomFiresNow } from './room-fires-now';
 import { seenRooms } from './seen-rooms';
 
 const createJoinedRooms = (renderer: ShadowRenderer, arrival: Arrival): JoinedRooms => {
-  const keepers = new Map<number, RoomKeeper>(), now: RoomsNow = { rooms: [], window: null, scene: null, mark: '', laid: [] }, mergePlain = createPlainMerger();
+  const keepers = new Map<number, RoomKeeper>(), now: RoomsNow = { rooms: [], window: null, wished: null, scene: null, mark: '', laid: [] }, mergePlain = createPlainMerger();
 
   const lay = (rooms: readonly LitRoom[], window: Rect): LightScene => {
     const scene = joinedRoomsScene(window, rooms), laid = rooms.flatMap(({ keeper }) => keeper.opened.scene ?? []);
@@ -57,7 +57,7 @@ const createJoinedRooms = (renderer: ShadowRenderer, arrival: Arrival): JoinedRo
       const { core, view, time, flame } = frame, all = now.rooms.map((one) => ({ ...one, look: roomLook(frame, one.seen.room, { hour, flames: 1 }) })), [played] = all;
       if (!played?.keeper.state.scene) return null;
       const bright = Math.max(0.01, played.look.lamps), seen: Rect = { left: view.left, top: view.top, right: view.left + view.width, bottom: view.top + view.height };
-      const window = windowOver(seen, 'near', now.window, ROOMS_PX), corner = { left: view.left - window.left, top: view.top - window.top };
+      const window = windowInTime(now, seen, { reach: 'near', world: ROOMS_PX, isReady: (next) => renderer.prepareJoined({ window: next, isInside: true }) }), corner = { left: view.left - window.left, top: view.top - window.top };
       const lit = all.filter(({ keeper }) => keeper.state.scene !== null), scene = lay(lit.map(({ look, ...one }) => ({ ...one, lampShare: look.lamps / bright, daylight: look.daylight })), window);
       const plain = mergePlain(lit, core.mask, seen);
       const rooms = lit.map(({ look, ...one }): JoinedRoom => ({

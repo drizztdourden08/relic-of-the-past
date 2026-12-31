@@ -3,7 +3,7 @@ import { TILE_PX } from '../../area-tiles';
 import { SCREEN_TILES } from '../../core-frame/core-frame.constants';
 import type { LightScene } from '../../height-scene';
 import { PLAN_CHANNELS } from '../../height-scene';
-import { LINTEL_PX } from './joined-rooms.constants';
+import { LINTEL_PX, OVER_LINTEL_PX } from './joined-rooms.constants';
 import type { RoomWay } from './joined-rooms.type';
 
 const HALF_TILE = TILE_PX / 2;
@@ -16,7 +16,7 @@ const withOpenWays = (scene: LightScene, ways: readonly RoomWay[]): LightScene =
     const top = plan[at] ?? 0;
     if (top <= floor) return;
     plan[at] = floor;
-    if (top > floor + LINTEL_PX) plan.set([floor + LINTEL_PX, top], at + 1);
+    if (top > floor + LINTEL_PX) plan.set([floor + LINTEL_PX, top + OVER_LINTEL_PX], at + 1);
   };
   for (const { cells, before } of ways) {
     const floor = Math.min(...before.map((cell) => scene.plan[placeOf(columnOf(cell) + HALF_TILE, rowOf(cell) + HALF_TILE)] ?? 0));

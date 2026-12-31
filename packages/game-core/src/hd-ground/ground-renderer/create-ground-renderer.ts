@@ -21,13 +21,14 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
     if (canvas.height !== height) canvas.height = height;
   };
   const renderJoined = (picture: HTMLCanvasElement | PlainPicture, scene: GroundScene, land: JoinedGround): boolean => {
-    const bake = (land.isRoom ? joinedRooms : joined).follow(land), surface = land.parts[0]?.ground.surface, { width, height } = 'data' in picture ? canvas : picture;
-    if (!bake || !surface) return false;
+    const now = (land.isRoom ? joinedRooms : joined).follow(land), surface = land.parts[0]?.ground.surface, { width, height } = 'data' in picture ? canvas : picture;
+    if (!now || !surface) return false;
+    const { bake, window } = now;
     fit(width, height);
     uploadScene(ground, picture, scene);
-    const living = drawLiving(ground, scene, [{ key: -1, home: [land.window.left, land.window.top], surface, bake }]);
-    showJoined(ground, scene, { width, height }, { ...land, bake, living });
-    drawJoinedSpikes(ground, scene, { width, height }, { ...land, bake });
+    const living = drawLiving(ground, scene, [{ key: -1, home: [window.left, window.top], surface, bake }]);
+    showJoined(ground, scene, { width, height }, { ...land, window, bake, living });
+    drawJoinedSpikes(ground, scene, { width, height }, { ...land, window, bake });
     drawBlades(ground, scene, { width, height });
     return true;
   };

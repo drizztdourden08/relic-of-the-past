@@ -3,7 +3,7 @@ import type { LandBuilder } from '../../land-builder';
 import type { LandPlace, ShoreBox } from '../../land-end';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
-import type { CoreLightFrame } from '../../shadow-casting/core-frame';
+import type { CoreLightFrame, CoreRoom } from '../../shadow-casting/core-frame';
 import type { Rect } from '../../shadow-casting/joined-land';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { WaterGround, WaterPlace } from '../water-ground';
@@ -56,10 +56,20 @@ interface JoinedWaterState {
   heights: readonly (Uint8Array | undefined)[];
 }
 
+interface JoinedPlaces {
+  places: readonly WaterPlace[];
+  shores: readonly LandPlace[];
+}
+
 interface JoinedWater {
   prepare: (core: CoreLightFrame) => void;
   isShown: () => boolean;
-  follow: (look: WaterLook) => { places: readonly WaterPlace[]; shores: readonly LandPlace[] };
+  follow: (look: WaterLook) => JoinedPlaces;
+  rest: () => void;
+}
+
+interface RoomWaters {
+  follow: (played: CoreRoom) => readonly WaterPlace[];
   rest: () => void;
 }
 
@@ -103,4 +113,4 @@ interface WaterAhead {
 type ViewMiddle = readonly [x: number, y: number];
 type TileBox = readonly [left: number, top: number, right: number, bottom: number];
 
-export type { CoreColors, DrawnBox, HeightSource, JoinedWater, JoinedWaterState, KnownPlace, LiveWater, PlaceNow, PlaceTiles, TileBox, ViewMiddle, WaterAhead, WaterLook, WaterScene };
+export type { CoreColors, DrawnBox, HeightSource, JoinedPlaces, JoinedWater, JoinedWaterState, KnownPlace, LiveWater, PlaceNow, PlaceTiles, RoomWaters, TileBox, ViewMiddle, WaterAhead, WaterLook, WaterScene };

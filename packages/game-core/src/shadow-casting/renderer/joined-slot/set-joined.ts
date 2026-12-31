@@ -4,12 +4,14 @@ import { rectMoved, rectShared, rectsWithout } from '../../joined-land';
 import type { JoinedLand, Rect } from '../../joined-land';
 import { canCopyHeights } from './can-copy-heights';
 import type { JoinedSlot } from './joined-slot.type';
+import { dropSpares } from './drop-spares';
 import { layPanes } from './lay-panes';
 import { layPiece } from './lay-piece';
 import { moveBaked } from './move-baked';
 import { moveSources } from './move-sources';
 import { openSources } from './open-sources';
 import { showSources } from './show-sources';
+import { noteChange } from './stamps';
 
 const wholeOf = ({ width, height }: LightScene): Rect => ({ left: 0, top: 0, right: width, bottom: height });
 
@@ -23,11 +25,7 @@ const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { scene: { width
     gl.deleteFramebuffer(framebuffer);
     gl.deleteTexture(texture);
   }
-  for (const { framebuffer, texture } of slot.spares.values()) {
-    gl.deleteFramebuffer(framebuffer);
-    gl.deleteTexture(texture);
-  }
-  slot.spares.clear();
+  dropSpares(gl, slot);
   Object.assign(slot, { laid: [], changed: [], waiting: [], lit: { light: null, flash: null, lamps: null } });
   showSources(gl, slot, openSources(gl, width, height, slot.isInside));
 };
@@ -44,6 +42,7 @@ const moveOver = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLand
   showSources(gl, slot, moveSources(gl, slot, sources, [across, down]));
   moveBaked(gl, slot, [across, down], whole);
   slot.laid = slot.laid.map((piece) => ({ ...piece, left: piece.left - across, top: piece.top - down }));
+  slot.ahead = null;
   slot.changed = [];
   slot.waiting = slot.waiting.flatMap((part) => rectShared(rectMoved(part, -across, -down), whole) ?? []);
   return rectShared(whole, { left: -across, top: -down, right: whole.right - across, bottom: whole.bottom - down });
@@ -53,6 +52,7 @@ const setJoined = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLan
   const pieces = land.scene.pieces ?? [], whole = wholeOf(land.scene), kept = moveOver(gl, slot, land), { sources } = slot;
   if (!sources) return;
   const fresh = pieces.filter((piece) => !isLaid(slot.laid, piece));
+  noteChange(slot, Object.values(sources));
   for (const piece of pieces) for (const part of fresh.includes(piece) ? [whole] : rectsWithout(whole, kept)) layPiece(gl, sources, piece, part);
   if (kept) slot.changed = [...slot.changed, ...fresh.map(rectOf)];
   layPanes(gl, slot, pieces);

@@ -41,9 +41,9 @@ const createJoinedRoomGround = (): JoinedRoomGrounds => {
       store.take(parts);
       store.keep(now.recent);
       step(rooms);
-      const window = now.window = windowOver({ left, top, right: left + mask.width, bottom: top + mask.height }, 'ground', now.window, ROOMS_PX);
+      const seen: Rect = { left, top, right: left + mask.width, bottom: top + mask.height }, window = now.window = windowOver(seen, 'ground', now.window, ROOMS_PX);
       const joined: JoinedGround = {
-        window, isRoom: true,
+        window, seen, isRoom: true,
         parts: rooms.flatMap((seen) => {
           const place = store.places().find(({ key }) => key === keyOf(seen)), palette = seen.isPlayed ? colors.palette : palettes.get(keyOf(seen));
           return place && palette ? [{ ...place, home: seen.home, palette, uncovered: seen.part }] : [];

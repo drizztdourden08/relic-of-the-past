@@ -9,6 +9,7 @@ interface JoinedPart extends GroundPlace {
 
 interface JoinedGround {
   window: Rect;
+  seen: Rect;
   parts: readonly JoinedPart[];
   isRoom?: boolean;
 }

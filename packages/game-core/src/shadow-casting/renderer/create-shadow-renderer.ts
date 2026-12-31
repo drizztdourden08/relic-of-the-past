@@ -12,7 +12,7 @@ import { drawCover } from './draw-cover';
 import { drawOutside } from './draw-outside';
 import { drawRoom } from './draw-room';
 import { NO_LAYERS, SLOT_COUNT } from './renderer.constants';
-import { changeJoined, createJoinedSlot, setJoined } from './joined-slot';
+import { changeJoined, createJoinedSlot, prepareJoined, setJoined } from './joined-slot';
 import { prepareScene } from './prepare-scene';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShadowRenderer } from './renderer.type';
@@ -54,6 +54,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
       if (land) setJoined(gl, renderer.joined, land);
       else renderer.joined.shownFrom = null;
     },
+    prepareJoined: ({ window, isInside }) => prepareJoined(gl, isInside ? renderer.joinedRooms : renderer.joinedLand, window),
     prepareScene: (scene) => prepareScene(renderer, scene),
     changeScene: (before, now, part) => {
       const slot = renderer.slots.find(({ scene }) => scene === before);

@@ -144,6 +144,7 @@ interface LivePlaces {
 interface JoinedState {
   project: ShadowCastingProject | null;
   window: Rect | null;
+  wished: Rect | null;
   scene: LightScene | null;
   laid: readonly LivePlace[];
   asked: readonly LandOrder[];

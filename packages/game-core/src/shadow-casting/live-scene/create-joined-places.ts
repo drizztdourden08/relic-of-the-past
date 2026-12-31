@@ -8,7 +8,7 @@ import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
 import type { CoreLightFrame } from '../core-frame';
-import { joinedScene, SEEN_BESIDE, windowOver } from '../joined-land';
+import { joinedScene, SEEN_BESIDE, windowInTime } from '../joined-land';
 import type { Rect } from '../joined-land';
 import type { ShadowRenderer } from '../renderer';
 import { areaHome } from './area-home';
@@ -25,7 +25,7 @@ const seenRect = ({ left, top, width, height }: LiveView): Rect => ({ left, top,
 
 const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): JoinedPlaces => {
   const known = new Map<number, LivePlace>(), anew = new Set<number>();
-  const now: JoinedState = { project: null, window: null, scene: null, laid: [], asked: [], fresh: null, area: NO_AREA, turn: 0, waitsFrom: null };
+  const now: JoinedState = { project: null, window: null, wished: null, scene: null, laid: [], asked: [], fresh: null, area: NO_AREA, turn: 0, waitsFrom: null };
 
   const change = ({ place, ...fresh }: FreshTiles): void => {
     now.fresh = null;
@@ -82,7 +82,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   };
 
   const lay = (view: LiveView, wanted: readonly number[]): void => {
-    const window = windowOver(seenRect(view), renderer.quality() === 'low' ? 'near' : 'full', now.window), laid = wanted.flatMap((area) => known.get(area) ?? []);
+    const window = windowInTime(now, seenRect(view), { reach: renderer.quality() === 'low' ? 'near' : 'full', isReady: (next) => renderer.prepareJoined({ window: next }) }), laid = wanted.flatMap((area) => known.get(area) ?? []);
     if (now.scene && window === now.window && laid.length === now.laid.length && laid.every((place, at) => place === now.laid[at])) return;
     now.window = window;
     now.laid = laid;
@@ -99,7 +99,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   const clear = (): void => {
     layersReady.delete('light');
     if (now.scene) renderer.setJoined(null);
-    Object.assign(now, { window: null, scene: null, laid: [], waitsFrom: null });
+    Object.assign(now, { window: null, wished: null, scene: null, laid: [], waitsFrom: null });
   };
 
   return {
