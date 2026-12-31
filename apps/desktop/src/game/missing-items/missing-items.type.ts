@@ -10,6 +10,7 @@ interface MissingNow {
 interface ReturnRound {
   calmLooks: number;
   most: number | null;
+  isOpen: boolean;
   given: ItemKey[];
 }
 
