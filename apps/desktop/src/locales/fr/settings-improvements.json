@@ -80,5 +80,13 @@
   "lightning.label": "Éclairs",
   "lightning.description": "Les orages illuminent le pays",
   "grove-rays.label": "Rayons dans le bosquet",
-  "grove-rays.description": "Une lumière tamisée, des rayons et des points lumineux autour du piédestal"
+  "grove-rays.description": "Une lumière tamisée, des rayons et des points lumineux autour du piédestal",
+  "leaves.label": "Feuilles et pétales",
+  "leaves.description": "En automne, des feuilles entourent les arbres ; au printemps, des pétales. Le vent, les coureurs, l'épée et les bombes les font voler",
+  "winter.label": "Neige",
+  "winter.description": "En hiver, la neige tombe et recouvre le sol, les toits et les arbres, et chacun y laisse des traces",
+  "dark-winter.label": "Cendre du Monde des Ténèbres",
+  "dark-winter.description": "En hiver, une cendre sombre tombe dans le Monde des Ténèbres et s'envole à chaque pas",
+  "wind.label": "Vent changeant",
+  "wind.description": "La force et la direction changent chaque heure, et des rafales traversent l'herbe, les feuilles, la pluie, les nuages et la neige. Désactivé, une légère brise reste toujours la même"
 }

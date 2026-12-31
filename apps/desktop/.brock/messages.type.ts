@@ -3291,7 +3291,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
     'data-manager:settings-sections.label.seasons': Record<never, never>;
-    'data-manager:settings-sections.label.season-leaves': Record<never, never>;
     'data-manager:settings-sections.label.hd-ground': Record<never, never>;
     'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
@@ -12519,6 +12518,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.pictureParts.wetGround': Record<never, never>;
     'search-words:setting.pictureParts.lightning': Record<never, never>;
     'search-words:setting.pictureParts.groveRays': Record<never, never>;
+    'search-words:setting.pictureParts.leaves': Record<never, never>;
+    'search-words:setting.pictureParts.winter': Record<never, never>;
+    'search-words:setting.pictureParts.darkWinter': Record<never, never>;
+    'search-words:setting.pictureParts.wind': Record<never, never>;
     'search-words:setting.pictureSwipe': Record<never, never>;
     'search-words:setting.pictureSwipeSeconds': Record<never, never>;
     'search-words:setting.pictureSwipeKey': Record<never, never>;
@@ -12953,8 +12956,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:seasons.autumn': Record<never, never>;
     'settings-graphics:seasons.winter': Record<never, never>;
     'settings-graphics:seasons.spring': Record<never, never>;
-    'settings-graphics:season-leaves.label': Record<never, never>;
-    'settings-graphics:season-leaves.description': Record<never, never>;
     'settings-graphics:hd-ground.label': Record<never, never>;
     'settings-graphics:hd-ground.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;
@@ -13313,6 +13314,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:lightning.description': Record<never, never>;
     'settings-improvements:grove-rays.label': Record<never, never>;
     'settings-improvements:grove-rays.description': Record<never, never>;
+    'settings-improvements:leaves.label': Record<never, never>;
+    'settings-improvements:leaves.description': Record<never, never>;
+    'settings-improvements:winter.label': Record<never, never>;
+    'settings-improvements:winter.description': Record<never, never>;
+    'settings-improvements:dark-winter.label': Record<never, never>;
+    'settings-improvements:dark-winter.description': Record<never, never>;
+    'settings-improvements:wind.label': Record<never, never>;
+    'settings-improvements:wind.description': Record<never, never>;
     'settings-mobile:section.mobile.title': Record<never, never>;
     'settings-mobile:render-into-notch.label': Record<never, never>;
     'settings-mobile:render-into-notch.description': Record<never, never>;

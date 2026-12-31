@@ -80,5 +80,13 @@
   "lightning.label": "Blitze",
   "lightning.description": "Gewitter erhellen das Land",
   "grove-rays.label": "Strahlen im Hain",
-  "grove-rays.description": "Gedämpftes Licht, Sonnenstrahlen und leuchtende Punkte um den Sockel"
+  "grove-rays.description": "Gedämpftes Licht, Sonnenstrahlen und leuchtende Punkte um den Sockel",
+  "leaves.label": "Laub und Blütenblätter",
+  "leaves.description": "Im Herbst liegt Laub um die Bäume, im Frühling Blütenblätter. Wind, Läufer, Schwert und Bomben wirbeln sie auf",
+  "winter.label": "Schnee",
+  "winter.description": "Im Winter fällt Schnee, bleibt auf Boden, Dächern und Bäumen liegen, und alle hinterlassen Spuren darin",
+  "dark-winter.label": "Asche der Schattenwelt",
+  "dark-winter.description": "Im Winter fällt in der Schattenwelt dunkle Asche und wirbelt bei jedem Schritt auf",
+  "wind.label": "Wechselnder Wind",
+  "wind.description": "Stärke und Richtung ändern sich jede Stunde, und Böen ziehen durch Gras, Laub, Regen, Wolken und Schnee. Aus: Eine leichte Brise bleibt immer gleich"
 }

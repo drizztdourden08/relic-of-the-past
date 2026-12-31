@@ -88,7 +88,6 @@ const SETTING_RACE_GROUPS = {
   lightHour: 'picture',
   lightDayMinutes: 'picture',
   seasons: 'picture',
-  seasonLeaves: 'picture',
   hdGround: 'picture',
   hdWater: 'picture',
   hideSpaceBeyondWalls: 'picture',

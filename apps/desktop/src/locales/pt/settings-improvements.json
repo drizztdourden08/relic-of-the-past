@@ -80,5 +80,13 @@
   "lightning.label": "Relâmpagos",
   "lightning.description": "As tempestades iluminam a terra",
   "grove-rays.label": "Raios no bosque",
-  "grove-rays.description": "Luz suave, raios de sol e pontinhos brilhantes ao redor do pedestal"
+  "grove-rays.description": "Luz suave, raios de sol e pontinhos brilhantes ao redor do pedestal",
+  "leaves.label": "Folhas e pétalas",
+  "leaves.description": "No outono há folhas à volta das árvores e na primavera, pétalas. O vento, quem corre, a espada e as bombas levantam-nas",
+  "winter.label": "Neve",
+  "winter.description": "No inverno cai neve, que cobre o chão, os telhados e as árvores, e todos deixam pegadas nela",
+  "dark-winter.label": "Cinza do Mundo Sombrio",
+  "dark-winter.description": "No inverno cai cinza escura no Mundo Sombrio, que se levanta a cada passo",
+  "wind.label": "Vento variável",
+  "wind.description": "A força e a direção mudam a cada hora, e as rajadas atravessam a relva, as folhas, a chuva, as nuvens e a neve. Desligado, sopra sempre a mesma brisa leve"
 }
