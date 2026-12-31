@@ -71,6 +71,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpMenuWords', description: 'The words of the item menu in its one font, an entry each for English, French, German, Spanish and Italian: the names (39 of 16 cells), eight actions of 5 cells, five headings of 8 cells, each cell the place of its tile or 0xffff, then the tiles as 2bpp.' },
   { name: 'kGbaAlttpChangedPictures', description: "Pictures of the base game the cartridge redrew: the witch's helper from the extra sprite sheet (0x0823482C, six by two tiles, 32 bytes each), then the symbol tile of the Eastern Palace from background sheets 25 and 26, 24 bytes each." },
   { name: 'kGbaAlttpBeeShopRoom', description: 'The room of the bee and fairy shop: its object list in the engine format with its door words, then the door words alone.' },
+  { name: 'kGbaAlttpItemPictures', description: 'The item pictures of the menu whose colours the cartridge changed (boxes from 0x0816B880, 172 bytes each): the four words the base game draws the item with, two empty words, sixteen colours, then four 4bpp tiles.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

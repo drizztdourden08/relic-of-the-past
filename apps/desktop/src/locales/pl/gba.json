@@ -134,7 +134,7 @@
   "lighterColors.label": "Jaśniejsze kolory",
   "lighterColors.description": "Cała gra w jaśniejszych kolorach.",
   "handheldItemColors.label": "Inne kolory przedmiotów",
-  "handheldItemColors.description": "Strzały, Magiczny proszek, Młot, Złoty miecz i buty w kolorach z drugiego kartridża.",
+  "handheldItemColors.description": "W oryginalnym HUD i jego menu przedmiotów Młot, buty, miecze i kilka innych przedmiotów mają kolory z drugiego kartridża.",
   "plainHands.label": "Rękawice nie barwią dłoni",
   "plainHands.description": "Dłonie Linka zachowują kolor z Rękawicą siły i Rękawicą tytana.",
   "bunnyKeepsMail.label": "Królik zachowuje kolor zbroi",

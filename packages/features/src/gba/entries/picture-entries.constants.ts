@@ -4,7 +4,7 @@ import type { GbaEntry } from '../gba.type';
 const GBA_PICTURE_ENTRIES: readonly GbaEntry[] = [
   { id: 'handheldView', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 41, isBuilt: true },
   { id: 'lighterColors', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 42, isBuilt: true },
-  { id: 'handheldItemColors', group: 'picture', needs: 'cartridge', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 43, isBuilt: false },
+  { id: 'handheldItemColors', group: 'picture', needs: 'cartridge', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 43, isBuilt: true },
   { id: 'plainHands', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 44, isBuilt: true },
   { id: 'bunnyKeepsMail', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 45, isBuilt: true },
   { id: 'bigBombPulses', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 46, isBuilt: true },
