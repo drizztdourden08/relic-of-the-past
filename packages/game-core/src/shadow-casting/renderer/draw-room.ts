@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { doorInputs } from './door-inputs';
+import { drawBlade } from './draw-blade';
 import { drawGlow } from './draw-glow';
 import { drawRoomPart } from './draw-room-part';
 import type { Renderer } from './renderer-state.type';
@@ -13,6 +14,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   if (newest) uploadLamps(renderer.gl, newest, movedLamps);
   for (const [at, part] of shown.entries()) drawRoomPart(renderer, frame, part, { look, isFirst: at === 0 });
   drawGlow(renderer, doorInputs(renderer, frame, shown), frame.glows);
+  drawBlade(renderer, frame);
 };
 
 export { drawRoom };
