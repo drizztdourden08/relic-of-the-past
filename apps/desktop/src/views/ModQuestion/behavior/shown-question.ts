@@ -5,17 +5,18 @@ import { clashesOf, missingNeeds, olderThan } from '@rotp/mods';
 import type { FoundMod } from '@rotp/mods';
 import { addsParts } from '@app/mods/text/adds-parts';
 import { clashText } from '@app/mods/text/clash-text';
-import type { QuestionFacts, ShownQuestion } from '../ModQuestion.type';
+import type { QuestionFacts, QuestionTitle, ShownQuestion } from '../ModQuestion.type';
 
 const manifestsIn = ({ state }: QuestionFacts): FoundMod['manifest'][] => state.found.flatMap((one) => (one.ok ? [one.mod.manifest] : []));
 
-const titleOf = (facts: QuestionFacts): { title: Text; confirm: Text } => {
-  const { question: { mod: { id, manifest: { name, version } }, opened } } = facts;
-  if (opened === null) return { title: msg('mods:ask.on', { name }), confirm: msg('mods:ask.on.yes') };
+const titleOf = (facts: QuestionFacts): QuestionTitle => {
+  const { question: { mod: { id, manifest: { name, author, version } }, opened } } = facts;
   const have = manifestsIn(facts).find((one) => one.id === id)?.version;
-  if (have === undefined) return { title: msg('mods:ask.install', { name }), confirm: msg('mods:ask.install.yes') };
+  const byline = msg('mods:by', { author, version });
+  if (opened === null) return { title: msg('mods:ask.on', { name }), byline, confirm: msg('mods:ask.on.yes') };
+  if (have === undefined || have === version) return { title: msg('mods:ask.install', { name }), byline, confirm: msg('mods:ask.install.yes') };
   const word = olderThan(version, have) ? 'back' : 'update';
-  return { title: msg(`mods:ask.${word}`, { name, have, version }), confirm: msg(`mods:ask.${word}.yes`) };
+  return { title: msg(`mods:ask.${word}`, { name }), byline: msg('mods:by.change', { author, have, version }), confirm: msg(`mods:ask.${word}.yes`) };
 };
 
 const factsOf = ({ question: { mod: { manifest } }, about, text, spritesShown }: QuestionFacts): Text[] => {
@@ -44,12 +45,12 @@ const clashWarnings = (facts: QuestionFacts): string[] => {
 };
 
 const shownQuestion = (facts: QuestionFacts): ShownQuestion => {
-  const { question: { mod: { manifest: { author, version, level } }, opened }, text } = facts;
-  const { title, confirm } = titleOf(facts);
+  const { question: { mod: { manifest: { level } }, opened }, text } = facts;
+  const { title, byline, confirm } = titleOf(facts);
   return {
     title: text(title),
     confirm: text(confirm),
-    byline: text(msg('mods:by', { author, version })),
+    byline: text(byline),
     level: text(msg(`mods:level.${level}`)),
     source: text(msg(opened === null ? 'mods:ask.from-folder' : 'mods:ask.from-file')),
     facts: factsOf(facts).map(text),

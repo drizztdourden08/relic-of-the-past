@@ -8,6 +8,7 @@
   "library.roms.description": "Import a ROM and extract its assets.",
   "library.sprites.title": "Sprites",
   "library.sprites.description": "Browse the extracted HUD, item and menu pictures.",
+  "mods.description": "Install, update, order and remove mods.",
   "studios.label": "Studios",
   "studios.characters.title": "Character Studio",
   "studios.characters.description": "Import, create and edit player sprites.",
