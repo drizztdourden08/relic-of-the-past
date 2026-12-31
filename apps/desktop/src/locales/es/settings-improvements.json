@@ -57,6 +57,8 @@
   "ground-floors.description": "Suelos de casas, cuevas y mazmorras",
   "ground-walls.label": "Paredes y acantilados",
   "ground-walls.description": "Acantilados, paredes de cuevas y muros de mazmorras, con algo de musgo bajo la hierba",
+  "ground-spikes.label": "Púas del suelo y trampas deslizantes",
+  "ground-spikes.description": "Las púas salen del propio suelo de la sala; las trampas son de acero y latón, con chispas en la pared",
   "water-open.label": "Lagos y ríos",
   "water-open.description": "Olas, ondas y reflejos al aire libre",
   "water-falls.label": "Cascadas",
@@ -80,5 +82,13 @@
   "lightning.label": "Relámpagos",
   "lightning.description": "Las tormentas iluminan la tierra",
   "grove-rays.label": "Rayos en el claro",
-  "grove-rays.description": "Luz tenue, rayos de sol y motas brillantes alrededor del pedestal"
+  "grove-rays.description": "Luz tenue, rayos de sol y motas brillantes alrededor del pedestal",
+  "leaves.label": "Hojas y pétalos",
+  "leaves.description": "En otoño hay hojas alrededor de los árboles y en primavera, pétalos. El viento, quien corre, la espada y las bombas los levantan",
+  "winter.label": "Nieve",
+  "winter.description": "En invierno cae nieve y cubre el suelo, los tejados y los árboles, y todos dejan huellas en ella",
+  "dark-winter.label": "Ceniza del Mundo Oscuro",
+  "dark-winter.description": "En invierno cae ceniza oscura en el Mundo Oscuro y se arremolina con cada paso",
+  "wind.label": "Viento cambiante",
+  "wind.description": "La fuerza y la dirección cambian cada hora, y las ráfagas recorren la hierba, las hojas, la lluvia, las nubes y la nieve. Desactivado, sopla siempre la misma brisa"
 }

@@ -1,0 +1,11 @@
+/* @layer shared-features @kind barrel */
+export { GBA_ENEMIES_ENTRIES } from './enemies-entries.constants';
+export { GBA_ITEMS_ENTRIES } from './items-entries.constants';
+export { GBA_MENUS_ENTRIES } from './menus-entries.constants';
+export { GBA_PICTURE_ENTRIES } from './picture-entries.constants';
+export { GBA_PLACES_ENTRIES } from './places-entries.constants';
+export { GBA_QUEST_ENTRIES } from './quest-entries.constants';
+export { GBA_SAVING_ENTRIES } from './saving-entries.constants';
+export { GBA_SOUND_ENTRIES } from './sound-entries.constants';
+export { GBA_TEXT_ENTRIES } from './text-entries.constants';
+export { GBA_WORLD_ENTRIES } from './world-entries.constants';

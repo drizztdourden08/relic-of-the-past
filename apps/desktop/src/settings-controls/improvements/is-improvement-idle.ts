@@ -9,10 +9,14 @@ const lacksItsBase = (part: PicturePart, settings: GameSettings): boolean => {
   return bases !== undefined && !bases.some((base) => isPicturePartOn(settings, base));
 };
 
+const blows = ({ seasons, hdGround, hdWater, hdWeather, postProcessingShadows }: GameSettings): boolean =>
+  seasons !== 'off' || hdGround || hdWater || hdWeather || postProcessingShadows;
+
 const isImprovementIdle = (key: string, settings: GameSettings): boolean => {
   const part = partOfKey(key);
   if (part === null) return false;
   if (part === 'cloudShadows') return !settings.hdWeather && !settings.postProcessingShadows;
+  if (part === 'wind') return !blows(settings);
   return !isPictureGroupOn(settings, PART_GROUPS[part]) || lacksItsBase(part, settings);
 };
 

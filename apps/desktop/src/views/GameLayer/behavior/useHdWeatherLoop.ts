@@ -35,6 +35,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
 
   useCanvasOverlayLoop<WeatherPicture>({
     status,
+    effect: 'weather',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,

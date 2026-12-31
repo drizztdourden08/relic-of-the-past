@@ -25,6 +25,7 @@ enum {
 static int Arc(int t, int length, int height) { return 4 * height * t * (length - t) / (length * length); }
 
 static void DrawFriend(int x, int y, int z) {
+  Grove_Figure(z);
   Grove_Shadow(x, y, true);
   Grove_Picture(x, y, z, (uint8)(frame_counter >> 3 & 1) * 2, kFriendFlags);
 }
@@ -34,6 +35,7 @@ static void DrawBully(void) {
   bool step = frame_counter >> (busy ? 3 : 5) & 1;
   uint8 flags = kBullyFlags | (Grove_LinkX() > kBullyX ? kFlip : 0);
   int hop = busy && step ? 2 : 0;
+  Grove_Figure(hop);
   Grove_Shadow(kBullyX, kBullyFoot + 1, true);
   Grove_Picture(kBullyX, kBullyFoot, hop, step ? kBullyStep : kBullyBody, flags);
   Grove_Picture(kBullyX, kBullyFoot + 1, hop + 8, kBullyHead, flags);
@@ -53,6 +55,7 @@ static void DrawLifted(GrovePoint s, uint8 tile) {
   int since = (p->chosen == p->who ? kRevealFrames : kRevealLost) - g_grove->timer;
   int t = since > kLiftFrames ? kLiftFrames : since;
   int x = s.x + (Grove_LinkX() - s.x) * t / kLiftFrames, y = s.y + (Grove_LinkY() + 8 - s.y) * t / kLiftFrames;
+  Grove_Figure(t * 22 / kLiftFrames);
   Grove_Picture(x, y, t * 22 / kLiftFrames, tile, kPotFlags);
 }
 
@@ -70,6 +73,7 @@ static void DrawPots(void) {
     int z = PotHeight(i);
     if (z < 0) continue;
     if (open && i == p->who && g_grove->timer < 60) z = 18;
+    Grove_Figure(z);
     Grove_Shadow(s.x, s.y + 1, true);
     Grove_Picture(s.x, s.y, z, tile, kPotFlags);
   }

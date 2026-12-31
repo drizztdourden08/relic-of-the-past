@@ -57,6 +57,8 @@
   "ground-floors.description": "Podłogi domów, jaskiń i lochów",
   "ground-walls.label": "Ściany i klify",
   "ground-walls.description": "Klify, ściany jaskiń i mury lochów, z odrobiną mchu pod trawą",
+  "ground-spikes.label": "Kolce w podłodze i ruchome pułapki",
+  "ground-spikes.description": "Kolce wychodzą z podłogi pomieszczenia, pułapki są ze stali i mosiądzu, z iskrami przy ścianie",
   "water-open.label": "Jeziora i rzeki",
   "water-open.description": "Fale, kręgi i odbicia na zewnątrz",
   "water-falls.label": "Wodospady",
@@ -80,5 +82,13 @@
   "lightning.label": "Błyskawice",
   "lightning.description": "Burze rozświetlają krainę",
   "grove-rays.label": "Promienie w zagajniku",
-  "grove-rays.description": "Przyćmione światło, promienie i świecące punkciki wokół cokołu"
+  "grove-rays.description": "Przyćmione światło, promienie i świecące punkciki wokół cokołu",
+  "leaves.label": "Liście i płatki",
+  "leaves.description": "Jesienią wokół drzew leżą liście, wiosną płatki. Podrywają je wiatr, biegnący, miecz i bomby",
+  "winter.label": "Śnieg",
+  "winter.description": "Zimą pada śnieg i leży na ziemi, dachach i drzewach, a każdy zostawia w nim ślady",
+  "dark-winter.label": "Popiół Mrocznego Świata",
+  "dark-winter.description": "Zimą w Mrocznym Świecie pada ciemny popiół, który unosi się przy każdym kroku",
+  "wind.label": "Zmienny wiatr",
+  "wind.description": "Siła i kierunek zmieniają się co godzinę, a podmuchy przebiegają przez trawę, liście, deszcz, chmury i śnieg. Po wyłączeniu wieje zawsze ten sam lekki wiatr"
 }

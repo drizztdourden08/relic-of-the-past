@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { AirPass, MakePass } from '../../shadow-casting/doors/doors.type';
-import { createProgram } from '../../webgl/gl-helpers';
+import { createProgram, onNeed } from '../../webgl/gl-helpers';
 import { keepToBox } from '../../webgl/keep-to-box';
 import { PETAL_GLOW_FRAG } from './petal-glow-frag';
 import { PETAL_GLOW_VERT } from './petal-glow-vert';
@@ -12,7 +12,7 @@ const makePetalAir: MakePass<AirPass> = (gl) => {
   const program = createProgram(gl, PETAL_GLOW_VERT, PETAL_GLOW_FRAG, 'Petal glow');
   if (!program) return null;
   const find = shiningPetals(), buffer = gl.createBuffer(), vertices = gl.createVertexArray(), at = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
-  const places = { frame: at('u_frame'), zoom: at('u_zoom'), seconds: at('u_seconds'), night: at('u_night'), mask: at('u_mask') };
+  const known = onNeed(() => ({ frame: at('u_frame'), zoom: at('u_zoom'), seconds: at('u_seconds'), night: at('u_night'), mask: at('u_mask') }));
   gl.bindVertexArray(vertices);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.enableVertexAttribArray(0);
@@ -23,6 +23,7 @@ const makePetalAir: MakePass<AirPass> = (gl) => {
     draw: ({ clock: { night }, time, view, mask, drawnBox }) => {
       const offer = petalOffer.at(time), { points, count } = offer ? find(offer) : { points: null, count: 0 };
       if (!points || count === 0) return;
+      const places = known.get();
       gl.useProgram(program);
       gl.bindVertexArray(vertices);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);

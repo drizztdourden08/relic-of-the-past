@@ -5,14 +5,14 @@ import type { GroundBake, GroundPlace } from '../ground-bake';
 import { SURFACE_BYTES } from '../ground-surfaces';
 
 const layPart = (gl: WebGL2RenderingContext, bake: GroundBake, { ground, home }: Pick<GroundPlace, 'ground' | 'home'>, window: Rect): void => {
-  const left = home[0] - window.left, top = home[1] - window.top, { width, kinds, entries, clean, surface } = ground;
+  const left = home[0] - window.left, top = home[1] - window.top, { width, kinds, entries, clean, wallInks, surface } = ground;
   const cut = rectShared({ left: 0, top: 0, right: bake.width, bottom: bake.height }, { left, top, right: left + width, bottom: top + ground.height });
   if (!cut) return;
   gl.activeTexture(gl.TEXTURE0);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.pixelStorei(gl.UNPACK_ROW_LENGTH, width);
   const from = (cut.top - top) * width + cut.left - left;
-  for (const [texture, data, parts] of [[bake.kinds, kinds, 1], [bake.entries, entries, 1], [bake.clean, clean, 1], [bake.surface, surface.bytes, SURFACE_BYTES]] as const) {
+  for (const [texture, data, parts] of [[bake.kinds, kinds, 1], [bake.entries, entries, 1], [bake.clean, clean, 1], [bake.wallInks, wallInks, 1], [bake.surface, surface.bytes, SURFACE_BYTES]] as const) {
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, cut.left, cut.top, cut.right - cut.left, cut.bottom - cut.top, parts === 1 ? gl.RED_INTEGER : gl.RGBA_INTEGER, gl.UNSIGNED_BYTE, data.subarray(from * parts));
   }

@@ -21,7 +21,7 @@ const PathRibbon = ({ width, height }: PathRibbonProps) => {
   usePathRibbon(canvasRef, { width, height }, settings, settings.pathMoves && !isStill);
 
   useEffect(() => {
-    const stop = handleWidgetAction<PathAsk>(PATH_ACTION, ({ target, isOpen }) => usePathGuideStore.getState().ask(target, isOpen));
+    const stop = handleWidgetAction<PathAsk>(PATH_ACTION, ({ target, isOpen, tricks }) => usePathGuideStore.getState().ask(target, isOpen, tricks));
     return () => {
       stop();
       usePathGuideStore.getState().drop();

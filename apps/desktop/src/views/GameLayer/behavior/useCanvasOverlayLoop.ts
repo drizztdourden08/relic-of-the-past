@@ -1,9 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
+import { forgetBuilds } from '@rotp/game-core';
+import { openArrival } from './open-arrival';
+import { openingTurn } from './opening-turn';
+import { watchArrival } from './watch-arrival';
 import type { CanvasOverlayLoopConfig, Disposable } from './useCanvasOverlayLoop.type';
 
 const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopConfig<R>): void => {
-  const { status, isWanted = true, isLast = false, canvasKey, gameCanvasRef, fxCanvasRef, rendererRef, setup, createRenderer, onFrame } = config;
+  const { status, effect, isWanted = true, isLast = false, canvasKey, gameCanvasRef, fxCanvasRef, rendererRef, setup, createRenderer, onFrame } = config;
 
   useEffect(() => {
     if (status !== 'running' || !isWanted) return;
@@ -15,20 +19,37 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
     let rafId = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let teardown: (() => void) | void;
+    let opened: R | null = null;
+    const close = (): void => {
+      forgetBuilds(fxCanvas);
+      opened?.dispose();
+      opened = null;
+      rendererRef.current = null;
+    };
 
     const start = async () => {
       teardown = await setup?.({ gameCanvas, fxCanvas });
+      if (effect) await openingTurn();
       if (cancelled) return;
 
       fxCanvas.width = gameCanvas.width;
       fxCanvas.height = gameCanvas.height;
 
-      const renderer = createRenderer(fxCanvas);
+      if (effect) openArrival(fxCanvas);
+      const renderer = createRenderer(fxCanvas), arrival = watchArrival(effect, fxCanvas);
       if (!renderer) return;
-      rendererRef.current = renderer;
+      opened = renderer;
 
       const loop = (time: number) => {
-        onFrame({ renderer, gameCanvas, fxCanvas, time });
+        const state = arrival();
+        if (state === 'failed') {
+          close();
+          return;
+        }
+        if (state === 'ready') {
+          rendererRef.current = renderer;
+          onFrame({ renderer, gameCanvas, fxCanvas, time });
+        }
         if (isLast) timer = setTimeout(() => { rafId = requestAnimationFrame(loop); }, 0);
         else rafId = requestAnimationFrame(loop);
       };
@@ -43,10 +64,7 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
       clearTimeout(timer);
       cancelAnimationFrame(rafId);
       teardown?.();
-      if (rendererRef.current) {
-        rendererRef.current.dispose();
-        rendererRef.current = null;
-      }
+      close();
     };
   }, [status, canvasKey, isWanted]);
 };

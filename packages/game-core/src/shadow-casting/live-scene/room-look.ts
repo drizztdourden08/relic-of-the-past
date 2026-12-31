@@ -7,6 +7,7 @@ import { nightShare } from '../day-cycle';
 import { colorOf } from '../renderer/color-of';
 import type { LightColor, RoomDay, RoomLook } from '../renderer/renderer.type';
 import { hidesBeyond } from './hides-beyond';
+import { isIris } from './is-iris';
 import { DRY_STAGE } from './live-scene.constants';
 import type { LiveFrame } from './live-scene.type';
 import { mixedColor } from './mixed-color';
@@ -20,7 +21,7 @@ const roomLook = ({ project, core, time }: LiveFrame, room: CoreRoom, { hour, fl
   });
   const scaled = ([red, green, blue]: LightColor): LightColor => [red * daylight, green * daylight, blue * daylight];
   return {
-    daylight, openDay: light, ambient: 1 - room.darkness, flames, plain: room.original, corners: lightSwitches.roomCorners ? corners : 1, lamps: lampsByDay * (1 - darkness) + lamps * darkness, fire: darkness, hidesBeyond: hidesBeyond(project.rooms.rooms[room.index]), day: { ...light, sun: scaled(light.sun), sky: scaled(light.sky) },
+    daylight, openDay: light, ambient: 1 - room.darkness, flames, plain: room.original, corners: lightSwitches.roomCorners ? corners : 1, lamps: lampsByDay * (1 - darkness) + lamps * darkness, fire: darkness, hidesBeyond: hidesBeyond(project.rooms.rooms[room.index]), isClosing: isIris(core), day: { ...light, sun: scaled(light.sun), sky: scaled(light.sky) },
     base: mixedColor(colorOf(day, dayStrength), colorOf(night, nightAlone + (nightStrength - nightAlone) * flames), darkness),
   };
 };

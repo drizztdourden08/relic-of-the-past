@@ -1529,9 +1529,10 @@ static int ppu_getPixel(Ppu *ppu, int x, int y, bool sub, int *r, int *g, int *b
         }
       } else {
         // get a pixel from the sprite buffer, keeping the player's bank bit so it resolves like the real path
+        // (the layer bit tells a replaced sprite's bank from a replaced HUD icon's)
         pixel = 0;
         if ((ppu->objBuffer.data[x + kPpuExtraLeftRight] >> 12) == SPRITE_PRIO_TO_PRIO_HI(curPriority))
-          pixel = ppu->objBuffer.data[x + kPpuExtraLeftRight] & (0xff | ZBUF_PRIVATE_BITS);
+          pixel = ppu->objBuffer.data[x + kPpuExtraLeftRight] & (0xff | ZBUF_PRIVATE_BITS | ZBUF_SPRITE_LAYER_BIT);
       }
     }
     if (pixel > 0) {

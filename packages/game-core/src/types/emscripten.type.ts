@@ -13,6 +13,7 @@ interface EmscriptenModule {
   FS: EmscriptenFS;
   HEAPU8: Uint8Array;
   fluidHost?: FluidHost;
+  onModHook?: (hook: number, value: number, about: number) => number;
   ccall(ident: string, returnType: 'number', argTypes: string[], args: unknown[]): number;
   ccall(ident: string, returnType: 'string', argTypes: string[], args: unknown[]): string;
   ccall(ident: string, returnType: string | null, argTypes: string[], args: unknown[]): unknown;

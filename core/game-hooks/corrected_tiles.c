@@ -14,14 +14,21 @@ enum {
   kTreeTiles = 0x40,
   kEdgeWithShade = 0x88,
   kEdgeWithRoot = 0x89,
+  // The two tiles where the shade of a slanted cliff ends in a straight line.
+  kShade = 0xbf,
+  kShadeAtFoot = 0x56,
   kRoot_First = 0x28,
   kRoot_Last = 0x2a,
   // Color numbers. In a tree's palette row the last one is the shade below the tree.
   kColor_TreeShade = 15,
   kColor_Fringe = 5,
+  kColor_Grass = 6,
   kColor_Edge = 7,
   kColor_EdgeInTree = 6,
   kColor_FringeInDarkTree = 13,
+  // The two scalloped lines of the fringe tile, below its open grass.
+  kFringe_FirstLine = 3,
+  kFringe_Lines = 2,
   kDarkWorld = 0x40,
 };
 
@@ -44,12 +51,14 @@ bool CorrectedTiles_On(void) { return WasmCorrectsSprites() && !player_is_indoor
 
 bool CorrectedTiles_MayBeWrong(uint16 word) {
   const int number = word & kNumberMask;
-  return number < kTreeTiles || number == kEdgeWithShade || number == kEdgeWithRoot;
+  return number < kTreeTiles || number == kEdgeWithShade || number == kEdgeWithRoot || number == kShade || number == kShadeAtFoot;
 }
 
 static uint16 NeighborOf(uint16 word, int side, const TilesAround *around) {
   if (side == kAbove) return around->above;
   if (side == kBelow) return around->below;
+  if (side == kLeft) return around->left;
+  if (side == kRight) return around->right;
   return word & kMirrorX ? around->right : around->left;
 }
 
@@ -110,6 +119,18 @@ static void LayOnGround(const CorrectedRow *row, const uint16 *pictures, uint8 *
   }
 }
 
+// The straight end of the shade gets the scallops of the fringe, turned upright.
+static void ScallopShade(const CorrectedRow *row, const uint16 *pictures, uint8 *out) {
+  for (int line = 0; line < kFringe_Lines; line++) {
+    const int x = row->side == kLeft ? line : kCorrected_Side - 1 - line;
+    for (int y = 0; y < kCorrected_Side; y++) {
+      uint8 *pixel = &out[y * kCorrected_Side + x];
+      const bool is_open = PixelOf(pictures, row->ground, y, kFringe_FirstLine + line) != kColor_Fringe;
+      if (is_open && *pixel == kColor_Fringe) *pixel = kColor_Grass;
+    }
+  }
+}
+
 void CorrectedTiles_Compose(int index, const uint16 *pictures, uint8 *out) {
   if (index >= kCorrected_Rows) {
     SeamLaid_Compose(index - kCorrected_Rows, pictures, out);
@@ -119,6 +140,7 @@ void CorrectedTiles_Compose(int index, const uint16 *pictures, uint8 *out) {
   for (int i = 0; i < kCorrected_Pixels; i++)
     out[i] = CorrectedTiles_Pixel(pictures, row->object, i % kCorrected_Side, i / kCorrected_Side);
   if (row->ground == 0) return;
-  if ((row->object & kNumberMask) == kEdgeWithRoot) LayRootTip(row, pictures, out);
+  if (row->side == kLeft || row->side == kRight) ScallopShade(row, pictures, out);
+  else if ((row->object & kNumberMask) == kEdgeWithRoot) LayRootTip(row, pictures, out);
   else LayOnGround(row, pictures, out);
 }

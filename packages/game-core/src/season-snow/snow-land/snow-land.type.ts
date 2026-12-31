@@ -26,6 +26,7 @@ interface LandFacts {
   palette: Uint16Array;
   attributes: Uint8Array;
   light: Float32Array;
+  air: Uint8Array;
   found: readonly FoundObject[];
 }
 

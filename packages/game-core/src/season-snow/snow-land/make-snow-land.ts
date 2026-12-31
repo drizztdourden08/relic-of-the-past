@@ -10,13 +10,14 @@ import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { artLight } from './art-light';
 import { bakeSnowLand } from './bake-snow-land';
 import { coverOf } from './cover-of';
+import { noGround } from './no-ground';
 import type { LandFacts, SnowLand } from './snow-land.type';
 
 const readFacts = (order: SeasonOrder, screen: ScreenShadowData): LandFacts => {
   const { area, tiles, project, beside } = order, rimmed = beside && makeRimmedLand({ area, tiles, project, beside });
   const pixels = readAreaPixels(tiles), { width, height, cols, attributes } = pixels, { kinds, entries } = allKinds(tiles), palette = tiles.cgram;
   return {
-    cover: coverOf(area), isSpecial: area >= FIRST_SPECIAL_AREA, home: areaHome(area), width, height, cols, attributes, kinds, entries, palette, light: artLight(entries, palette),
+    cover: coverOf(area), isSpecial: area >= FIRST_SPECIAL_AREA, home: areaHome(area), width, height, cols, attributes, kinds, entries, palette, light: artLight(entries, palette), air: noGround(screen, pixels),
     scene: rimmed?.scene ?? wholeScene(project, screen, pixels), found: beside ? objectsWithRim({ area, tiles, project, beside }) : screenObjects(project, screen, pixels),
   };
 };

@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { createProgram } from '../../webgl/gl-helpers';
+import { createProgram, onNeed } from '../../webgl/gl-helpers';
+import { isProgramReady } from '../../webgl/program-build';
 import type { FlameNow } from '../../shadow-casting/flame-sway';
 import { FULL_SET, setCounts, SMALL_SET } from '../pieces';
 import { createFireCorners } from './create-fire-corners';
@@ -21,7 +22,7 @@ const timeOf = ({ flame, isModern }: FireDraw): number => {
 const createStylePass = (gl: WebGL2RenderingContext, isModern: boolean): StylePass | null => {
   const program = createProgram(gl, FIRE_VERT, fireFrag(isModern), PASS_LABEL);
   if (!program) return null;
-  const { list, corners, shape } = createFireCorners(gl, program);
+  const lines = onNeed(() => createFireCorners(gl, program));
   const places = new Map<string, WebGLUniformLocation | null>();
   const place = (name: string): WebGLUniformLocation | null => {
     if (!places.has(name)) places.set(name, gl.getUniformLocation(program, name));
@@ -50,8 +51,10 @@ const createStylePass = (gl: WebGL2RenderingContext, isModern: boolean): StylePa
 
   return {
     draw: (draw) => {
+      if (!isProgramReady(program)) return;
       const time = timeOf(draw), set = draw.isSimple ? SMALL_SET : FULL_SET, made = fireList(seenFires(draw), draw.flame, { air: draw.air, time, set });
       if (made.rows.length === 0) return;
+      const { list, shape } = lines.get();
       living.fill(made, setCounts(set).texels);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
@@ -67,11 +70,13 @@ const createStylePass = (gl: WebGL2RenderingContext, isModern: boolean): StylePa
       gl.bindVertexArray(null);
     },
     dispose: () => {
+      const known = lines.known();
       gl.deleteProgram(program);
       gl.deleteTexture(living.texture);
-      gl.deleteBuffer(list);
-      gl.deleteBuffer(corners);
-      gl.deleteVertexArray(shape);
+      if (!known) return;
+      gl.deleteBuffer(known.list);
+      gl.deleteBuffer(known.corners);
+      gl.deleteVertexArray(known.shape);
     },
   };
 };

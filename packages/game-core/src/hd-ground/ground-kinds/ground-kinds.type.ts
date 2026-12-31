@@ -24,6 +24,7 @@ interface TileLook {
   surface: number;
   marks: Uint8Array | null;
   entries: Uint8Array;
+  clean: Uint8Array;
   kinds: Uint8Array;
   asPebble: Uint8Array | null;
   isSoil: boolean;
@@ -37,7 +38,14 @@ interface GroundKinds {
   kinds: Uint8Array;
   entries: Uint8Array;
   clean: Uint8Array;
+  hasSpikes: boolean;
+  wallInks: Uint8Array;
   surface: SurfaceMap;
+}
+
+interface CorrectedPictures {
+  places: readonly (readonly [cell: number, picture: number])[];
+  pictureOf: (picture: number) => Uint8Array;
 }
 
 interface CellBox {
@@ -98,4 +106,4 @@ interface SurfaceWanted extends Looks, Pick<LookRules, 'pairs' | 'parts'> {
 
 type KindsStep = () => boolean;
 
-export type { CellBox, GroundKinds, InkCount, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileFill, TileLook, TileSort };
+export type { CellBox, CorrectedPictures, GroundKinds, InkCount, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileFill, TileLook, TileSort };

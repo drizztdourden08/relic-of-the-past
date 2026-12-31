@@ -11,8 +11,14 @@
  *
  * A request the base set answers is left alone, except the gatekeeper's offer inside the
  * extra dungeon, which may have to name another price.
+ *
+ * The cartridge speaks English only. The name cards and the gatekeeper have lines of this project
+ * in the other languages, which the language bake appends behind the hosts of the grove
+ * (packages/asset-extraction/src/text/data/palace-lines). A language without them holds an empty
+ * entry there and shows the cartridge's line.
  */
 #include "gba_alttp_internal.h"
+#include "game_hooks_internal.h"
 
 #include "src/variables.h"
 
@@ -21,10 +27,35 @@ enum {
   kCartridgeLineBit = 0x4000,
   kSecondCommandSetFlag = 1,
   kJapaneseFlag = 4,
+  kOwnLines = kReceiptMsgBase + 37,  // behind the hosts of the grove (grove/grove_talk.c)
 };
 
+typedef struct OwnRun {
+  uint16 first, count;
+} OwnRun;
+
+/* The cartridge's lines the language bake holds, in its order: the name cards, then the gatekeeper. */
+static const OwnRun kOwnRuns[] = {{405, 12}, {421, 2}};
+
+/** The line of the language's own set for |entry|, or 0. */
+static uint16 OwnLine(uint16 entry) {
+  uint16 line = kOwnLines;
+  for (int i = 0; i < countof(kOwnRuns); i++) {
+    int at = entry - kOwnRuns[i].first;
+    if (at >= 0 && at < kOwnRuns[i].count) {
+      MemBlk text = FindIndexInMemblk(FindIndexInMemblk(g_zenv.dialogue_blk, 1), (size_t)(line + at));
+      return text.size != 0 ? (uint16)(line + at) : 0;
+    }
+    line += kOwnRuns[i].count;
+  }
+  return 0;
+}
+
 uint16 GbaAlttpCartridgeLine(uint16 entry) {
-  return entry < kBaseMessages ? entry : entry | kCartridgeLineBit;
+  if (entry < kBaseMessages)
+    return entry;
+  uint16 own = OwnLine(entry);
+  return own != 0 ? own : entry | kCartridgeLineBit;
 }
 
 static MemBlk ActiveMessages(void) {

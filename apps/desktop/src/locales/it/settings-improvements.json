@@ -57,6 +57,8 @@
   "ground-floors.description": "Pavimenti di case, grotte e dungeon",
   "ground-walls.label": "Pareti e scogliere",
   "ground-walls.description": "Scogliere, pareti delle grotte e muri dei dungeon, con un po' di muschio sotto l'erba",
+  "ground-spikes.label": "Spuntoni nel pavimento e trappole scorrevoli",
+  "ground-spikes.description": "Gli spuntoni escono dal pavimento della stanza, le trappole sono di acciaio e ottone, con scintille sul muro",
   "water-open.label": "Laghi e fiumi",
   "water-open.description": "Onde, cerchi e riflessi all'aperto",
   "water-falls.label": "Cascate",
@@ -80,5 +82,13 @@
   "lightning.label": "Fulmini",
   "lightning.description": "I temporali illuminano la terra",
   "grove-rays.label": "Raggi nel boschetto",
-  "grove-rays.description": "Luce soffusa, raggi di sole e puntini luminosi intorno al piedistallo"
+  "grove-rays.description": "Luce soffusa, raggi di sole e puntini luminosi intorno al piedistallo",
+  "leaves.label": "Foglie e petali",
+  "leaves.description": "In autunno ci sono foglie attorno agli alberi, in primavera petali. Il vento, chi corre, la spada e le bombe li sollevano",
+  "winter.label": "Neve",
+  "winter.description": "In inverno la neve cade e copre terreno, tetti e alberi, e tutti vi lasciano impronte",
+  "dark-winter.label": "Cenere del Mondo Oscuro",
+  "dark-winter.description": "In inverno nel Mondo Oscuro cade cenere scura, che si solleva a ogni passo",
+  "wind.label": "Vento variabile",
+  "wind.description": "Forza e direzione cambiano ogni ora, e le raffiche attraversano erba, foglie, pioggia, nuvole e neve. Se disattivato, una brezza leggera resta sempre uguale"
 }

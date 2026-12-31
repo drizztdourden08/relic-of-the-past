@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { createWindCourse } from './create-wind-course';
 import {
-  BENDS, DEGREES, FIRST_LENGTH, LONGEST_STEP_MS, MOST_STRENGTH, PEAKS, PHASE_ROUND, REST_SHARE, RUN_PX, SHOWER_STEPS, STRONG_FROM, STRONG_SECONDS, WAVE_POWER, WAVER, WAVES,
+  BENDS, DEGREES, FIRST_LENGTH, LONGEST_STEP_MS, MOST_STRENGTH, PEAKS, PHASE_ROUND, REST_SHARE, RUN_PX, SHOWER_STEPS, STEADY_BREEZE, STRONG_FROM, STRONG_SECONDS, WAVE_POWER, WAVER, WAVES,
   WEAK_SECONDS,
 } from './wind-now.constants';
 import type { Pair, Wind, WindAir, WindClock } from './wind-now.type';
@@ -45,7 +45,7 @@ const createWind = (): Wind => {
     now: () => state.air,
     next: (clock) => {
       if (clock.time === state.time) return state.air;
-      const wanted = course(clock.seed, clock.hours), angle = wanted.angle + waverAt(clock.time);
+      const wanted = clock.isSteady ? STEADY_BREEZE : course(clock.seed, clock.hours), angle = wanted.angle + waverAt(clock.time);
       const strength = Math.min(MOST_STRENGTH, wanted.strength + SHOWER_STEPS * clock.shower), way: Pair = [Math.cos(angle / DEGREES), Math.sin(angle / DEGREES)];
       state.air = { ...state.air, way };
       runOn(way, strength, clock);

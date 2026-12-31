@@ -85,11 +85,17 @@ Field meanings:
 - `level` was measured: two simple players that dodge ran every design in all six rooms, and their hits, in total and per second, were set against those of the original.
 - A small tile with pressed ones on all four sides takes the inside look, the hollow's texture with no edge. The others take the quarter of the hollow whose edge lies outward.
 
-## packages/features/src/gba-differences.constants.ts
+## packages/features/src/gba/
 
-A read only catalogue of everything the Game Boy Advance release changes. It is `@kind data`, which is why the game's own proper names are allowed in it while code, labels and comments elsewhere stay neutral.
+Every difference of the Game Boy Advance version is an option here, off by default. `entries/` holds one file per group, and an entry says what it needs (nothing, the second cartridge, the Palace of the Four Sword), what a seed does with it and which control it has: a switch, a choice, or tiers to tick.
 
-`evidence` records how far the project got: `in-progress` means the project's own tooling pulled it from the cartridge and can cite an address or a table; `documented` means it is well attested but not yet reproduced locally.
+- `home` says where the value is kept. `gbaRules` changes the game and follows the host in a race. `gbaLook` and `gbaSounds` belong to the player alone. A `shared` entry is a setting that was there before, such as `allowDiving`, and a `fix` entry is one of the bug fix toggles: the page shows them, no second setting exists.
+- `slot` is the number of the byte the core reads (`core/game-hooks/handheld/handheld_slots.h`). Both sides hold every number. A number never moves, since replays and save states hold the bytes, and a new option takes the next one.
+- `seeds: 'seed'` means the seed decides, because the logic has to know it. `seedGbaState` in `@rotp/game-core` holds the values of the running seed; an option the seed does not name is off. `free` options may be on in any seed, and no logic counts on them.
+- `isBuilt: false` hides a row until its work is in. With Developer Mode on the page shows all of them.
+- The preset "All off" does not touch `KEPT_BY_PRESETS`: skipping the opening is on in a new profile.
+
+What cannot be an option: the layout of a save file, the turned save blocks some emulators write, and the second game of the cartridge.
 
 ## packages/features/src/hud-style/
 

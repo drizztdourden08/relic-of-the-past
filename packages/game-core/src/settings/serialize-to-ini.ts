@@ -86,7 +86,6 @@ ItemSwitchLRLimit = ${boolToIni((switchBits & FEATURE_FLAGS.switchLRLimit) !== 0
 AllowDiving = ${boolToIni(outsideVanilla(settings, settings.allowDiving || settings.extraDungeon))}
 MirrorToDarkworld = ${boolToIni(settings.mirrorToDarkworld)}
 CollectItemsWithSword = ${boolToIni(settings.collectItemsWithSword)}
-BreakPotsWithSword = ${boolToIni(settings.breakPotsWithSword)}
 DisableLowHealthBeep = ${boolToIni(settings.disableLowHealthBeep)}
 SkipIntroOnKeypress = ${boolToIni(settings.skipIntroOnKeypress)}
 ShowMaxItemsInYellow = ${boolToIni(settings.showMaxItemsInYellow)}

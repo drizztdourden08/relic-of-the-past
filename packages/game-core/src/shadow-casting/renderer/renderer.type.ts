@@ -6,24 +6,8 @@ import type { Layer } from '../gl-passes';
 import type { JoinedLand } from '../joined-land';
 import type { LampPicture, LightScene } from '../height-scene';
 import type { JoinedRoom } from './joined-room.type';
+import type { LampSpot, StandingCast } from './standing-cast.type';
 import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
-
-interface StandingCast {
-  number: number;
-  x: number;
-  foot: number;
-  ground: number;
-  halfWidth: number;
-  girth: number;
-  lowest: number;
-  height: number;
-  top: number;
-  upright: number;
-  neverOn: number;
-  base: number;
-  lift: number;
-  isRound: boolean;
-}
 
 type FrameMask = PlainPicture;
 
@@ -63,6 +47,7 @@ interface RoomLook {
   lamps: number;
   fire: number;
   hidesBeyond: boolean;
+  isClosing: boolean;
   day: RoomDay;
   plain: PlainPicture | null;
   waterOver: WaterOver | null;
@@ -214,11 +199,11 @@ interface PictureLight {
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
-  place: number;
+  place: () => number;
   at: (name: string) => WebGLUniformLocation | null;
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPart, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPart, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
   SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

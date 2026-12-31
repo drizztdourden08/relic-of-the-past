@@ -21,6 +21,7 @@ import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
 import { framePlaces } from './frame-places';
 import { isLit } from './is-lit';
+import { isRedScreen } from './is-red-screen';
 import { isSeen } from './is-seen';
 import { isSliding } from './is-sliding';
 import { isStormNight } from './is-storm-night';
@@ -51,7 +52,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     if (isWanted && !isFluid) places.follow(project, core, time);
     if (isFluid ? !joined.isThere() : !places.isThere() && !isSliding(core)) leaveOutside();
     const clearness = core.isMisty && !isLayerHidden() ? project.mistStrength : 1;
-    fadeLight(state, isWanted && isLit(project, core) && (isFluid ? joined.isThere() : places.list().length > 0), { clearness, isDark: core.isDark, time });
+    fadeLight(state, isWanted && isLit(project, core) && (isFluid ? joined.isThere() : places.list().length > 0), { clearness, isDark: core.isDark || isRedScreen(core), time });
   };
 
   const airOf = ({ view: { left, top, width, height }, time }: LiveFrame): FireAir => airNow({ time, middle: [left + width / 2, top + height / 2] });
