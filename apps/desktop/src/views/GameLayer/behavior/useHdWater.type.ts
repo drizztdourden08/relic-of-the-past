@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
 import type { PlainPicture, WaterRenderer } from '@rotp/game-core';
+import type { PictureNow } from './useHdGround.type';
 
 type RoomWater = (plain?: PlainPicture) => HTMLCanvasElement | null;
 type WaterRecord = 'off' | 'recordAllWading' | 'recordAllWithEntries';
@@ -14,7 +15,7 @@ interface WaterFeedParams {
 
 interface WaterLoopParams extends WaterFeedParams {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
-  fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  pictureNow: PictureNow;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   waterCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   roomWaterRef: RoomWaterRef;

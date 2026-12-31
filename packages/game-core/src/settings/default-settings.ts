@@ -108,6 +108,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,
+  hdGround: false,
   hdWater: false,
   pictureSwipeSeconds: 1.6,
   hideSpaceBeyondWalls: true,
