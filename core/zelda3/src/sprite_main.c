@@ -22785,7 +22785,7 @@ void Sprite_86_Kodongo(int k) {  // 9ec103
       j = sprite_D[k];
       sprite_x_vel[k] = kKodondo_Xvel[j];
       sprite_y_vel[k] = kKodondo_Yvel[j];
-      if (!Sprite_CheckTileCollision(k))
+      if (!Sprite_CheckTileCollision(k) || GameHook_NoSideFree(k))
         break;
       sprite_D[k] = (sprite_D[k] + 1) & 3;
     }
