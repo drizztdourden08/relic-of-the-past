@@ -3,7 +3,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 
 const usage = {
   job: 'One mod in the list: who made it, its level, what it adds, its place in the order, what to know about it, its switch and its buttons.',
-  useWhen: ['The Mods page lists what is in the mods folder.'],
+  useWhen: ['The Mods Manager lists what is in the mods folder.'],
   avoidWhen: [{ case: 'A pack from the Hookshop.', use: 'Card' }],
   rules: ['It draws ready texts only. The view turns a problem into a sentence.'],
   a11y: ['The switch carries the label of the row, and every note is a callout with text.'],
