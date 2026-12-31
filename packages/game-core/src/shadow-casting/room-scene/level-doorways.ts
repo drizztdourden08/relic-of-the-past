@@ -19,7 +19,7 @@ const doorwayGround = ({ x, y, faces }: RoomLight, colorAt: ColorAt): number[] =
 const levelDoorways = (base: GroundBase, levels: RoomLevels, { lights, colorAt }: { lights: readonly RoomLight[]; colorAt: ColorAt }): GroundBase => {
   const doors = lights.filter(({ kind }) => kind === 'door');
   if (doors.length === 0) return base;
-  const heights = base.heights.slice(), plan = base.plan.slice(), normalX = base.normalX.slice(), normalY = base.normalY.slice(), faces = base.faces?.slice();
+  const heights = base.heights.slice(), plan = base.plan.slice(), normalX = base.normalX.slice(), normalY = base.normalY.slice(), faces = base.faces?.slice() ?? null;
   for (const door of doors) {
     const level = doorwayLevel(door, levels);
     for (const pixel of doorwayGround(door, colorAt)) {
