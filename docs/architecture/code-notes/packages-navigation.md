@@ -1324,6 +1324,10 @@ the app from memory it already reads; they own no ledger bit.
   completed place of the seed counts too, and the larger of the two sums wins.
 - A door of `bigKeySide` can be opened from its other side with the big key. Once that side is open
   and the big key is held, the door proves no small key, so the notice can come late, never early.
+- The game keeps the small keys of the castle and of the sewers in one count, under the sewers' index
+  (`packages/navigation/src/key-palace/`). The big key, map and compass keep a bit each.
+- `SMALL_KEY_DOORS` holds every door of type 0x1c to 0x26 except 0x1e among the first four doors of a room in the ROM's
+  door lists. Only those four keep their state in the save.
 - `every-check` counts the locations of the run's own placement: a key drop is a member only when
   the seed shuffles key drops. An online session without its placement gives no notice yet.
 - Room words, live keys and door bits change at different frames of a room change. `heapDungeonSave`

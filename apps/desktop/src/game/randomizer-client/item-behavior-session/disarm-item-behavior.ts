@@ -24,6 +24,7 @@ import { armUniversalKeys } from '../../universal-keys';
 import { seedLadders } from '../../together/seed-ladders';
 
 const disarmItemBehavior = (): void => {
+  clearItemPower();
   setSessionStoryGates(null);
   seedLadders.disarm();
   clearProgressiveTiers();
@@ -44,7 +45,6 @@ const disarmItemBehavior = (): void => {
   armStartItems({});
   armUniversalKeys();
   armSeedGoal();
-  clearItemPower();
   clearRetroShelves();
   clearRetroBow();
 };

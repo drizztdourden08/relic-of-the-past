@@ -228,6 +228,8 @@ Seven more app tools sit beside `rotp_check_location` on the same bridge, with t
 
 `actor` or `check` (a record id or a name) stands Link beside that person, or under that chest, facing it, so the next press of A talks or opens. The spot comes from the game's own contact test against the live sprite. A person who is not on the screen at the current story stage is reported as such; set the stage first with `rotp_status_set`. A chest is refused with its own reason when the room still hides it (`chest-hidden`: clear the room first), when the save already opened it (`chest-opened`), or when no spot under it from which A reaches it can be stood on (`chest-blocked`).
 
+Enter a shop through its door, not by teleport. Several shops share one room, and the game tells them apart by the place Link came from. After a teleport the shelves show the original goods, also in a seed.
+
 A teleport is refused while the game cannot take it, with a reason: no game in play (title, file select), a dialogue or menu open (close it with `rotp_press`), a load or scroll under way (pass `wait` with a frame count, and the tool runs up to that many frames until play resumes), or Link without health.
 
 ### Memory and statuses
