@@ -2,7 +2,10 @@
 import type { EmscriptenModule } from '@rotp/game-core';
 import type { HiddenWay } from '@rotp/navigation';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
+import type { PathNewsFacts } from '@app/stores/path-guide-store';
+import { arrivalGoal } from './arrival-goal';
 import { confirmLeg } from './confirm-leg';
+import { createArrival } from './create-arrival';
 import { goalSecret } from './goal-secret';
 import { keepSecret } from './keep-secret';
 import { newsOf } from './news-of';
@@ -11,10 +14,13 @@ import type { LegTeller, StandReading } from './read-stand.type';
 
 const createLegTeller = (core: EmscriptenModule, drawing: LegDrawing, watch: PlaceWatch): LegTeller => {
   let secret: HiddenWay | null = null;
+  let facts: PathNewsFacts | null = null;
+  const arrival = createArrival();
   const { tell } = usePathGuideStore.getState();
 
   const refuse = ({ kind }: PathReply): void => {
     drawing.leave();
+    arrival.aim(null, false);
     watch.refuse();
     tell(kind === 'leg' ? 'not-yet' : kind);
   };
@@ -30,10 +36,16 @@ const createLegTeller = (core: EmscriptenModule, drawing: LegDrawing, watch: Pla
       const leg = keepSecret(found, secret);
       const { screens, lock, trick, landing, hiddenBy, step } = leg;
       const hasWay = drawing.show(leg, field.origin, stopsAtHidden);
-      tell(newsOf(leg, stopsAtHidden), { screens, palace: lock?.palace ?? null, trick, landing, hiddenBy, step, hasWay });
+      facts = { screens, palace: lock?.palace ?? null, trick, landing, hiddenBy, step, hasWay };
+      arrival.aim(arrivalGoal(leg, field.origin, target), !hasWay);
+      tell(newsOf(leg, stopsAtHidden), facts);
       if (!hasWay) watch.refuse();
     },
     hasAppeared: (target) => target !== null && watch.isTurn() && watch.isSettled() && goalSecret(core, target) !== secret,
+    walk: (feet, seconds) => {
+      if (facts && arrival.reaches(feet, seconds)) tell('step', facts);
+    },
+    leave: arrival.forget,
   };
 };
 

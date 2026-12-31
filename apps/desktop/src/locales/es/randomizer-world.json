@@ -38,7 +38,7 @@
   "desc.death_link": "Morir manda también a la muerte a todos los demás de la sesión.",
   "desc.dungeon_prize_shuffle": "Los colgantes y los cristales pasan de una mazmorra a otra.",
   "desc.flute_dig_spot": "La semilla elige la casilla de la Arboleda encantada donde la pala desentierra el objeto. Desactivado, sigue en su casilla original.",
-  "desc.four_sword_palace": "Añade a la semilla la mazmorra extra de la versión de GBA y sus cinco ubicaciones. Requiere una ROM de GBA importada y el ajuste Mazmorra extra.",
+  "desc.four_sword_palace": "Añade a la semilla la mazmorra extra de la versión de GBA y sus ubicaciones. Requiere una ROM de GBA importada.",
   "desc.heart_cap": "Los corazones que un tope más bajo quita de la semilla vuelven como rupias que recoger.",
   "desc.hints": "Las baldosas telepáticas y los narradores del Mundo Oscuro te dicen dónde están los objetos. Activado mezcla frases sin pista, Completo da solo pistas.",
   "desc.include_npc_checks": "Las recompensas de personajes, jefes y eventos de la historia entran en la mezcla.",
