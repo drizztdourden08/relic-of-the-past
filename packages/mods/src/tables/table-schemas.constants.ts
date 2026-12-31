@@ -1,4 +1,4 @@
-/* @layer packages @kind logic */
+/* @layer packages @kind constants */
 import { z } from 'zod';
 import { DROPS, HARMS } from '../people/mod-people.constants';
 import { MOST_ENEMY_HEALTH, MOST_RUPEES, PACK_PLACES, PRIZES } from './mod-tables.constants';
@@ -14,7 +14,8 @@ const enemiesSchema = z.record(z.string().regex(/^0x[0-9a-f]{1,2}$/i), z.strictO
 
 const pricesSchema = z.strictObject({
   'red-potion': price, 'blue-shield': price, 'red-shield': price, heart: price, arrows: price, bombs: price, bee: price, 'king-zora': price,
-  'bottle-merchant': price,
+  'bottle-merchant': price, 'witch-green-potion': price, 'witch-blue-potion': price, 'witch-red-potion': price, 'bomb-shop-bombs': price,
+  'super-bomb': price,
 });
 
 const dropsSchema = z.strictObject({ hearts: pack, rupees: pack, magic: pack, bombs: pack, arrows: pack, mixed: pack, rich: pack });

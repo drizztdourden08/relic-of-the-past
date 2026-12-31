@@ -11,6 +11,9 @@ enum {
 };
 
 // The seed's price of |seller|, or |vendored| when the seed sets none.
+uint16 GameHook_SeedSellerPrice(int seller, uint16 vendored);
+
+// What |seller| takes in the end: the price above, after the mods had their say.
 uint16 GameHook_SellerPrice(int seller, uint16 vendored);
 
 #endif  // SELLER_PRICES_H

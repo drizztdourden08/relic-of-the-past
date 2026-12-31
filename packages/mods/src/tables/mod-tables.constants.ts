@@ -8,8 +8,10 @@ const LEAVE = 0xff;
 
 const HOOK = { drop: 1 << 5, price: 1 << 6, shop: 1 << 16 } as const;
 
-const SHOPKEEPER = 0xbb;
-const SHELF_GOODS = { 'red-potion': 7, 'blue-shield': 8, 'red-shield': 9, heart: 10, arrows: 11, bombs: 12, bee: 13 } as const;
+const GOODS = {
+  'red-potion': 0xbb07, 'blue-shield': 0xbb08, 'red-shield': 0xbb09, heart: 0xbb0a, arrows: 0xbb0b, bombs: 0xbb0c, bee: 0xbb0d,
+  'witch-green-potion': 0xe902, 'witch-blue-potion': 0xe903, 'witch-red-potion': 0xe904, 'bomb-shop-bombs': 0xb501, 'super-bomb': 0xb502,
+} as const;
 const SELLERS = { 'king-zora': 0, 'bottle-merchant': 1 } as const;
 
 const PRIZES = [
@@ -24,6 +26,6 @@ const ORDINARY_ENEMIES: ReadonlySet<number> = new Set([
 ]);
 
 export {
-  FIRST_PRIZE, HOOK, LEAVE, MOST_ENEMY_HEALTH, MOST_RUPEES, ORDINARY_ENEMIES, PACK_PLACES, PRIZES, SELLERS, SHELF_GOODS, SHOPKEEPER, TABLE_FILE_BYTES,
+  FIRST_PRIZE, GOODS, HOOK, LEAVE, MOST_ENEMY_HEALTH, MOST_RUPEES, ORDINARY_ENEMIES, PACK_PLACES, PRIZES, SELLERS, TABLE_FILE_BYTES,
   TABLE_NAMES,
 };

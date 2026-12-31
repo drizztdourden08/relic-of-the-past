@@ -27,7 +27,7 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
   },
   item: {
     when: 'When the scene of a received item begins.',
-    value: 'the number of the item, see the table of items. It is 0x31 for an item of a mod', about: 'a place in a list of the game, of no use here', answer: NO_ANSWER,
+    value: 'the number of the item, see the table of items. An item of a mod has a number for `game.itemOf`', about: 'a place in a list of the game, of no use here', answer: NO_ANSWER,
     example: `defineRules({
   item: ({ game }, item) => {
     if (item === 0x17) game.heal(16);

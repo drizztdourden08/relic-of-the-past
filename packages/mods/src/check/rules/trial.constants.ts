@@ -1,4 +1,6 @@
 /* @layer packages @kind constants */
+import { FIRST_RULE_ITEM } from '../../items/mod-items.constants';
+
 const TRIAL_FRAMES = 90;
 const NOTE_EVERY_FRAMES = 30;
 const HEAVY_STEPS = 30_000;
@@ -26,7 +28,7 @@ const TRIAL_CALLS: Readonly<Record<string, { value: number; about: number }>> = 
   hurt: { value: 8, about: 0 }, fall: { value: 8, about: 0 }, harm: { value: 8, about: 0x41 }, drop: { value: 0xd8, about: 0 },
   price: { value: 100, about: 0 }, walk: { value: 24, about: 0 }, music: { value: 2, about: 1 }, magic: { value: 8, about: 0 },
   chest: { value: 0x24, about: 8 }, song: { value: 2, about: 0 }, sound: { value: 1, about: 1 }, shop: { value: 50, about: 0 },
-  room: { value: 1, about: 2 }, talk: { value: TRIAL_LINE, about: 0 }, item: { value: 0x24, about: 0 }, killed: { value: 0x41, about: 0 },
+  room: { value: 1, about: 2 }, talk: { value: TRIAL_LINE, about: 0 }, found: { value: FIRST_RULE_ITEM, about: 0 }, item: { value: 0x24, about: 0 }, killed: { value: 0x41, about: 0 },
 };
 
 const NO_CALL = { value: 0, about: 0 } as const;

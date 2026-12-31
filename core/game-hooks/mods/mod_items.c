@@ -51,7 +51,7 @@ static bool HoldUp(int number) {
 }
 
 void ModItems_Give(int number) {
-  if (!HoldUp(number)) return;
+  if (!HoldUp(number - kModItem_First)) return;
   item_receipt_method = 0;
   GameHook_NpcOverrideBypassOnce();
   Link_ReceiveItem(kStandIn, 0);

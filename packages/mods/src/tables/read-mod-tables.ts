@@ -6,7 +6,7 @@ import { fileOfTable } from './file-of-table';
 import { ORDINARY_ENEMIES, TABLE_FILE_BYTES } from './mod-tables.constants';
 import type { ModTables, TableName } from './mod-tables.type';
 import { tableIn } from './table-in';
-import { dropsSchema, enemiesSchema, pricesSchema } from './table-schemas';
+import { dropsSchema, enemiesSchema, pricesSchema } from './table-schemas.constants';
 
 const ordinaryOnly = (file: string, enemies: NonNullable<ModTables['enemies']>): NonNullable<ModTables['enemies']> => {
   const type = Object.keys(enemies).find((key) => !ORDINARY_ENEMIES.has(Number(key)));

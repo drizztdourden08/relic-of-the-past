@@ -37,6 +37,5 @@ defineRules({
 - `memory` goes with the save, so after an older save is loaded the item is gone as well, and its chest is shut again.
 - A rule can give the same item more than once. Ask `memory` first when that is wrong.
 - To show that the player has it, use a HUD piece: send the state with `tell`, see "HUD pieces".
-- In a few shops of the game the line is not shown.
 
 All mods of a profile have {{limit items}} items together. Those over the limit are left out, and the log of the app names them.
