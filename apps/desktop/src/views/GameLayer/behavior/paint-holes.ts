@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { armLightScene, floorBelow, givesWay, readCoreColors, readCoreLight, viewOrigin } from '@rotp/game-core';
+import { armLightScene, floorBelow, givesWay, quartersShown, readCoreColors, readCoreLight, viewOrigin } from '@rotp/game-core';
 import type { HoleScene } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { effectsRest } from '@app/game/picture-swap';
@@ -20,7 +20,7 @@ const paintHoles = ({ renderer, live, picture, time }: HoleFrame): HoleScene | n
   const { blackLeft, blackTop, blackRight, blackBottom } = viewport, { width, height } = core.mask;
   const scene = live.follow({
     core, colors, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, time, below: floorBelow(),
-    drawnBox: [blackLeft, blackTop, width - blackRight, height - blackBottom],
+    quarters: quartersShown(), drawnBox: [blackLeft, blackTop, width - blackRight, height - blackBottom],
   });
   return scene && renderer.render(picture, scene) ? scene : null;
 };

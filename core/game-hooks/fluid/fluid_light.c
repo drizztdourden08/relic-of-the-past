@@ -8,7 +8,10 @@
 #include <stdlib.h>
 #include "fluid_state.h"
 
-enum { kPlane_Mask, kPlane_Entries, kPlane_Casts, kPixelBytes = 2 };
+enum { kPlane_Mask,
+       kPlane_Entries,
+       kPlane_Casts,
+       kPixelBytes = 2 };
 
 static uint8 *s_mask, *s_entries;
 static int s_width, s_height, s_cast_count;
@@ -51,7 +54,7 @@ void WasmFluidLightPlace(int x, int y, int width, int height, int count) {
   for (int row = y; row < y + height; row++) {
     uint8 *p = s_mask + ((size_t)row * s_width + x) * kPixelBytes;
     for (int i = 0; i < width; i++, p += kPixelBytes)
-      if (p[1] != kLightCast_None) p[1] = p[1] <= count ? (uint8)(p[1] + s_cast_count) : kLightCast_None;
+      if (p[1] != kLightCast_None && p[1] != kLightCast_Air) p[1] = p[1] <= count ? (uint8)(p[1] + s_cast_count) : kLightCast_None;
   }
   s_cast_count += count;
 }
@@ -68,7 +71,8 @@ void Fluid_MergeLight(uint8 *mask, uint8 *entries, int width, int height) {
   for (int i = 0, n = width * height * kPixelBytes; i < n; i += kPixelBytes) {
     if (mask[i] != kLightLayer_Gap) continue;
     mask[i] = s_mask[i];
-    if (mask[i + 1] == kLightCast_None && s_mask[i + 1] != kLightCast_None && s_mask[i + 1] + first <= last)
+    if (s_mask[i + 1] == kLightCast_Air) mask[i + 1] = kLightCast_Air;
+    else if (mask[i + 1] == kLightCast_None && s_mask[i + 1] != kLightCast_None && s_mask[i + 1] + first <= last)
       mask[i + 1] = (uint8)(s_mask[i + 1] + first);
     if (entries != NULL) entries[i] = s_entries[i], entries[i + 1] = s_entries[i + 1];
   }

@@ -13,3 +13,4 @@ export { fluidParts } from './fluid-parts';
 export { shownLands } from './shown-lands';
 export { createFloorBelow, floorBelow } from './floor-below';
 export { givesWay } from './gives-way';
+export { quartersShown } from './quarters-shown';

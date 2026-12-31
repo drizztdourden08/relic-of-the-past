@@ -21,6 +21,7 @@ interface HoleScene {
   camera: readonly [x: number, y: number];
   bright: number;
   shown: number;
+  quarters: readonly [upperLeft: number, upperRight: number, lowerLeft: number, lowerRight: number];
   step: number;
   below: FloorBelow | null;
 }

@@ -11,6 +11,7 @@ interface HoleLook {
   top: number;
   time: number;
   drawnBox: HoleScene['drawnBox'];
+  quarters: HoleScene['quarters'];
   below: FloorBelow | null;
 }
 
