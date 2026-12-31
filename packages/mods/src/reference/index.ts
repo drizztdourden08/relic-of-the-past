@@ -2,6 +2,7 @@
 export { FILE_ENDINGS, RMOD_LIMITS } from '../archive/rmod.constants';
 export { PICTURE_BYTES } from '../check/parts/picture-findings.constants';
 export { HEAVY_STEPS, TRIAL_FRAMES } from '../check/rules/trial.constants';
+export { MOD_APP_CALLS, MOD_PAGE_CALLS } from '../limits/known-calls.constants';
 export { MOD_LOOK_TOKENS } from '../limits/look-tokens.constants';
 export { MOD_LANGUAGES } from '../limits/mod-languages.constants';
 export { MOD_APP_LIMITS, MOD_NET_KEPT_HEADERS, MOD_NET_LIMITS, MOD_NET_METHODS } from '../limits/mod-limits.constants';

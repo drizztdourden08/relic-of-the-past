@@ -11,7 +11,7 @@ import { marksIn } from './marks-in';
 import { readScripts } from './read-scripts';
 import type { ReadScript } from './read-scripts.type';
 import { EXPORT_OF } from './script-findings.constants';
-import { APP_IN_PAGE_RE, IMPORT_RE, KEPT_NAME_RE, NET_RE, PAGE_IN_APP_RE } from './script-marks.constants';
+import { APP_IN_PAGE_RE, IMPORT_RE, KEPT_NAME_RE, NET_RE, PAGE_IN_APP_RE, WEB_RE } from './script-marks.constants';
 
 const isAllowed = (address: string, granted: readonly string[]): boolean =>
   address.startsWith('https://') && mayReach(granted, address.slice('https://'.length));
@@ -24,8 +24,10 @@ const shapeOf = (script: ReadScript): ModFinding[] => {
 };
 
 const usesOf = (script: ReadScript, granted: readonly string[]): ModFinding[] => {
-  if (script.kind === 'page') return marksIn(script, APP_IN_PAGE_RE, 'warning', () => ({ kind: 'page-uses-app' })).slice(0, 1);
+  const closed = marksIn(script, WEB_RE, 'warning', ([name]) => ({ kind: 'web-closed', detail: name.replace(KEPT_NAME_RE, '') }));
+  if (script.kind === 'page') return [...closed, ...marksIn(script, APP_IN_PAGE_RE, 'warning', () => ({ kind: 'page-uses-app' })).slice(0, 1)];
   return [
+    ...closed,
     ...marksIn(script, PAGE_IN_APP_RE, 'warning', ([name]) => ({ kind: 'app-uses-page', detail: name.replace(KEPT_NAME_RE, '') })).slice(0, 1),
     ...marksIn(script, NET_RE, 'warning', ([, , address = '']) => (isAllowed(address, granted) ? null : { kind: 'net-not-asked', detail: address })),
   ];

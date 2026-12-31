@@ -27,6 +27,7 @@ const gapsIn = (all: readonly TextFile[]): ModFinding[] => {
 };
 
 const labelFindings = ({ manifest, lines }: CheckInput, all: readonly TextFile[]): ModFinding[] => {
+  if (all.length === 0) return [];
   const base = all.find(({ language }) => language === BASE_LANGUAGE)?.values ?? {};
   const isKey = (text: string): boolean => KEY_LIKE_RE.test(text) || all.some(({ values }) => values !== null && Object.hasOwn(values, text));
   return labelsOf(manifest).filter(({ text }) => isKey(text) && !Object.hasOwn(base, text))

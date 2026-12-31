@@ -1,22 +1,22 @@
 /* @layer packages @kind logic */
 import { RuleError, openRulesBox } from '@rotp/mod-rules';
-import type { CountedEngine, RulesBox } from '@rotp/mod-rules';
+import type { CountedEngine, RuleSettings, RulesBox } from '@rotp/mod-rules';
 import { MOD_MANIFEST_FILE } from '../../manifest/mod-manifest.constants';
 import type { ModManifest } from '../../manifest/mod-manifest.type';
 import type { CheckInput } from '../check-input.type';
 import { lineOfPath } from '../json/line-of-path';
 import { textIn } from '../json/text-in';
 import type { ModFinding } from '../mod-finding.type';
+import { settingsToTry } from './settings-to-try';
 import { HEAVY_STEPS, TRIAL_SEED } from './trial.constants';
+import type { TrialStop } from './trial.type';
 import { tryRules } from './try-rules';
 import { unknownRules } from './unknown-rules';
 
 const askedHooks = ({ access }: ModManifest): string[] => access.flatMap((one) => (one.kind === 'game.rules' ? one.hooks : []));
 
-const openerOf = ({ module }: CountedEngine, { adds }: ModManifest): ((code: string) => RulesBox) => {
-  const settings = Object.fromEntries(adds.settings.map(({ key, initial }) => [key, initial]));
-  return (code) => openRulesBox({ module, code, seed: TRIAL_SEED, settings });
-};
+const openerOf = ({ module }: CountedEngine, settings: RuleSettings): ((code: string) => RulesBox) =>
+  (code) => openRulesBox({ module, code, seed: TRIAL_SEED, settings });
 
 const accessFindings = ({ manifest, lines }: CheckInput, file: string, { hooks }: RulesBox): ModFinding[] => {
   const asked = askedHooks(manifest);
@@ -28,8 +28,15 @@ const accessFindings = ({ manifest, lines }: CheckInput, file: string, { hooks }
   ];
 };
 
-const trialFindings = (file: string, box: RulesBox, asked: readonly string[]): ModFinding[] => {
-  const { steps, stop } = tryRules(box, asked);
+const trialFindings = (file: string, boxes: readonly (() => RulesBox)[], asked: readonly string[]): ModFinding[] => {
+  let steps = 0;
+  let stop: TrialStop | null = null;
+  for (const open of boxes) {
+    const trial = tryRules(open(), asked);
+    steps = Math.max(steps, trial.steps);
+    stop ??= trial.stop;
+    if (stop !== null) break;
+  }
   if (stop !== null) return [{ level: 'warning', file, line: stop.line ?? undefined, problem: { kind: 'rules-stop', hook: stop.hook, detail: stop.text } }];
   return steps > HEAVY_STEPS ? [{ level: 'warning', file, problem: { kind: 'rules-heavy', steps, most: HEAVY_STEPS } }] : [];
 };
@@ -39,12 +46,13 @@ const rulesFindings = (input: CheckInput): ModFinding[] => {
   const { rules: file } = manifest;
   const code = file === undefined ? null : textIn(files, file);
   if (file === undefined || code === null || engine === undefined) return [];
-  const open = openerOf(engine, manifest);
+  const [initial = {}, ...others] = settingsToTry(manifest);
+  const open = openerOf(engine, initial);
   try {
     const box = open(code);
     const { names, line } = unknownRules(open, code);
     const unknown = names.map((name): ModFinding => ({ level: 'warning', file, line: line ?? undefined, problem: { kind: 'rules-unknown', detail: name } }));
-    return [...unknown, ...accessFindings(input, file, box), ...trialFindings(file, box, askedHooks(manifest))];
+    return [...unknown, ...accessFindings(input, file, box), ...trialFindings(file, [() => box, ...others.map((settings) => () => openerOf(engine, settings)(code))], askedHooks(manifest))];
   } catch (error) {
     if (!(error instanceof RuleError)) throw error;
     return [{ level: 'error', file, line: error.line ?? undefined, problem: { kind: 'rules-load', detail: error.message } }];

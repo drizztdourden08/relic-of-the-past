@@ -4,7 +4,7 @@ export { RMOD_EXTENSION, RMOD_LIMITS } from './archive/rmod.constants';
 export type { OpenedRmod } from './archive/rmod.type';
 export { unpack } from './archive/unpack';
 export { checkMod } from './check/check-mod';
-export type { CheckOptions, FindingLevel, FindingProblem, ModFileMap, ModFinding } from './check/mod-finding.type';
+export type { CheckOptions, FindingLevel, FindingProblem, ModFileMap, ModFinding, NameKind } from './check/mod-finding.type';
 export { brightnessOf } from './colours/brightness-of';
 export { colourClaims } from './colours/colour-claims';
 export { coloursOf } from './colours/colours-of';
