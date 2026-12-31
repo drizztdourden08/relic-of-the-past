@@ -6,6 +6,9 @@ import type { LandBuilder } from '../../land-builder';
 import type { CoreRoom } from '../core-frame';
 import { createBladeKeeper } from '../../sword-glow';
 import { createClock, nightShare } from '../day-cycle';
+import { createFireAir } from '../../real-fire';
+import type { FireAir } from '../../real-fire';
+import { flameClock } from '../flame-sway';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
 import { createArrival } from './create-arrival';
@@ -17,7 +20,7 @@ import { isSeen } from './is-seen';
 import { isSliding } from './is-sliding';
 import { isStormNight } from './is-storm-night';
 import { PLAYED_MODULES, WET_NIGHT_HOUR } from './live-scene.constants';
-import type { LitWhere, LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
+import type { LitWhere, LiveAsk, LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
 import { outsideFrame } from './outside-frame';
 import { roomHour } from './room-hour';
@@ -26,7 +29,7 @@ import { shownHour } from './shown-hour';
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer, builder);
-  const mixer = createLightMixer(), clock = createClock();
+  const mixer = createLightMixer(), clock = createClock(), airNow = createFireAir();
   const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() }), blades = createBladeKeeper();
 
   const follow = ({ project, core, time }: LiveFrame): void => {
@@ -45,7 +48,9 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     places.clear();
   };
 
-  const bladeNow = ({ sword, core, view, time }: LiveFrame): LiveFrame['blade'] => {
+  const airOf = ({ view: { left, top, width, height }, time }: LiveFrame): FireAir => airNow({ time, middle: [left + width / 2, top + height / 2] });
+
+  const bladeNow = ({ sword, core, view, time }: LiveAsk): LiveFrame['blade'] => {
     if (sword && lightSwitches.swordGlow) return blades.follow({ core, colors: sword.colors, world: [view.left, view.top], time, night: nightShare(state.shownHour ?? state.hour), wish: sword.wish });
     blades.clear();
     return null;
@@ -67,8 +72,8 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       leaveOutside();
       renderer.clear();
     },
-    draw: (asked) => {
-      const { room, mainModule } = asked.core, frame = { ...asked, blade: bladeNow(asked) };
+    draw: (ask) => {
+      const { room, mainModule } = ask.core, frame: LiveFrame = { ...ask, flame: flameClock.tick(ask.flame, ask.time), blade: bladeNow(ask) };
       const hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time), isStorm = isStormNight(frame.project, frame.core);
       state.hour = isStorm ? WET_NIGHT_HOUR : hour;
       state.shownHour = shownHour(frame, { hour: state.hour, isStorm });
@@ -79,7 +84,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       if (state.strength > 0 && mood) {
         state.mood = mood;
         const night = nightShare(state.shownHour ?? state.hour), clouded = cloudedMood(mood, weatherNow.at(frame.time).gloom);
-        renderer.render(outsideFrame(frame, clouded, { state, places: places.list(), mixed: mixer.mix({ ...frame, night }) }));
+        renderer.render(outsideFrame(frame, clouded, { state, air: airOf(frame), places: places.list(), mixed: mixer.mix({ ...frame, night }) }));
         return 'outside';
       }
       renderer.clear();
