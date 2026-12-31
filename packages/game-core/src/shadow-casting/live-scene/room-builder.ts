@@ -7,6 +7,8 @@ import type { RoomStep } from '../room-scene';
 import { inAHurry } from './in-a-hurry';
 import { LOOK_EVERY_FRAMES } from './live-scene.constants';
 import type { Arrival, LiveFrame, RoomState, ShadowRenderer } from './live-scene.type';
+import { lookAtFires } from './look-at-fires';
+import { lostLamps } from './lost-lamps';
 import { movedOn } from './moved-on';
 import { roomScenes } from './room-scenes';
 import { roomSources } from './room-sources';
@@ -39,13 +41,15 @@ const roomBuilder = (now: RoomState, renderer: ShadowRenderer, arrival: Arrival)
       now.coming = made;
       return;
     }
-    Object.assign(now, { ...made, coming: null, lampMark: 0 });
+    const embers = now.flames === 1 ? lostLamps(now.scene, made.scene).map((lamp) => ({ lamp, since: now.lastTime })) : [];
+    Object.assign(now, { ...made, embers, coming: null, lampMark: 0 });
     renderer.setScenes(roomScenes(now));
   };
 
   return (frame, room) => {
     if (now.index !== room.index) movedOn(now, room.index, arrival);
     if (!now.coming) look(frame, room);
+    lookAtFires(now, frame, room);
     inAHurry(arrival.isComing() || now.before !== null, () => {
       if (now.coming) goOn(now.coming);
       return now.coming !== null;

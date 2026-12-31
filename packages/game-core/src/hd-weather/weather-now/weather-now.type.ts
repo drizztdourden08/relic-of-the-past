@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { FlameNow } from '../../shadow-casting/flame-sway';
 import type { Trail } from '../mist';
 import type { ShowerChance, ShowerPlace, ShowerState } from '../showers';
 import type { Flash, StormClock } from '../storm';
@@ -29,6 +30,7 @@ interface WeatherState {
   isDarkWorld: boolean;
   link: readonly [x: number, y: number];
   hasLamp: boolean;
+  flame: FlameNow;
   trail: Trail;
   wind: Wind;
   storm: StormClock;
@@ -59,6 +61,7 @@ interface NextFrame {
   chance: ShowerChance;
   parts: WeatherParts;
   cold: number;
+  flame: FlameNow;
 }
 
 interface WeatherNow {
@@ -68,6 +71,7 @@ interface WeatherNow {
   hasWaves: (time: number) => boolean;
   setGentle: (isGentle: boolean) => void;
   setHour: (hour: number | null) => void;
+  setFlame: (flame: FlameNow) => void;
   setShowers: (chance: ShowerChance) => void;
   setCold: (share: number) => void;
   setParts: (parts: Partial<WeatherParts>) => void;

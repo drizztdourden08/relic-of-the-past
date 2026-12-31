@@ -14,6 +14,8 @@ interface LightSwitches {
   feetLine: boolean;
   roomLight: boolean;
   darkWorldColors: boolean;
+  swordGlow: boolean;
+  realFire: boolean;
 }
 
 export type { LightSwitches };

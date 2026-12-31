@@ -18,6 +18,7 @@ enum {
   kUnpaint_Ground = 1,
   kUnpaint_Bands = 2,
   kUnpaint_Sprites = 4,
+  kUnpaint_Fire = 8,
   kUnpaint_All = kUnpaint_Ground | kUnpaint_Bands | kUnpaint_Sprites,
 };
 
@@ -40,5 +41,7 @@ extern const int kUnpaintTiles_Count;
 // |ground| also takes the shadows out of the ground's pictures, not only out of the sprites'.
 void LightUnpaint_Begin(struct Ppu *ppu, bool ground);
 void LightUnpaint_End(struct Ppu *ppu);
+// Takes the drawn flames out of a room's tiles, for a host that draws the fire itself.
+void LightUnpaint_Fire(struct Ppu *ppu);
 
 #endif  // GAME_HOOKS_LIGHT_UNPAINT_H
