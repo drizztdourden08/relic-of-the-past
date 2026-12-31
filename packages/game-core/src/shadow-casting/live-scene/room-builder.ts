@@ -1,9 +1,11 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreRoom } from '../core-frame';
 import { roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
 import { inAHurry } from './in-a-hurry';
+import { keepScenes } from './keep-scenes';
 import { LOOK_EVERY_FRAMES } from './live-scene.constants';
 import type { Arrival, LiveFrame, RoomState, ShadowRenderer } from './live-scene.type';
 import { movedOn } from './moved-on';
@@ -18,13 +20,14 @@ const roomBuilder = (now: RoomState, renderer: ShadowRenderer, arrival: Arrival)
     now.words = tiles.words.slice();
     now.colors = tiles.cgram.slice();
     now.isDark = room.isDark;
+    now.hasLamps = lightSwitches.addedLamps;
     now.added = sources.added;
     now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
   };
 
   const look = ({ core, project }: LiveFrame, room: CoreRoom): void => {
     if (!tilesReady(now, core, room)) return;
-    const isNew = !now.words || now.isDark !== room.isDark;
+    const isNew = !now.words || now.isDark !== room.isDark || now.hasLamps !== lightSwitches.addedLamps;
     now.sinceLook += 1;
     if (!isNew && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;
@@ -38,8 +41,9 @@ const roomBuilder = (now: RoomState, renderer: ShadowRenderer, arrival: Arrival)
       return;
     }
     Object.assign(now, { ...made, coming: null, lampMark: 0 });
-    renderer.setScenes(roomScenes(now));
   };
+
+  const show = keepScenes(renderer);
 
   return (frame, room) => {
     if (now.index !== room.index) movedOn(now, room.index, arrival);
@@ -48,6 +52,7 @@ const roomBuilder = (now: RoomState, renderer: ShadowRenderer, arrival: Arrival)
       if (now.coming) goOn(now.coming);
       return now.coming !== null;
     });
+    show(roomScenes(now));
   };
 };
 

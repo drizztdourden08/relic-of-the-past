@@ -9,6 +9,8 @@ const LOOK = { channels: 4, soil: 0, joint: 1, wall: 2, shade: 3 } as const;
 const MARKS = { channels: 4, leaves: 0, water: 2, sky: 3, isLeaf: 90 } as const;
 const PLAN = { channels: 4, crownTop: 2 } as const;
 const GRASS_INK = 0x26;
+const WOODS_INKS: ReadonlySet<number> = new Set([0x4d, 0x4e, 0x4f]);
+const WOODS_SHARE = 0.05;
 const LIGHT_SHARES = { red: 0.3, green: 0.55, blue: 0.15, full: 31 } as const;
 const BLUER = { red: 6, green: 2 } as const;
 const HOLE = { darker: 0.09, pixels: 50 } as const;
@@ -40,5 +42,5 @@ const THING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush, KIND.le
 
 export {
   AROUND, BLUER, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EDGE, FLAT_UP, FLOOR, GAP_RISE, GRASS_INK, HOLD, HOLE, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS,
-  NEIGHBOURS, PAVED_KINDS, PLAN, RISE_EDGE, SOIL, SOLID_ATTRIBUTES, SORT, SURFACE, THING_KINDS, WALL, WATER_ATTRIBUTES, WILD, WINDOW_CHANNELS, WINDOW_SEEN,
+  NEIGHBOURS, PAVED_KINDS, PLAN, RISE_EDGE, SOIL, SOLID_ATTRIBUTES, SORT, SURFACE, THING_KINDS, WALL, WATER_ATTRIBUTES, WILD, WINDOW_CHANNELS, WINDOW_SEEN, WOODS_INKS, WOODS_SHARE,
 };

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import type { ShadowMood } from '../../shadow-casting-types';
 import { colorOf } from './color-of';
 import { drawnOf } from './drawn-of';
@@ -11,7 +12,7 @@ const ownDrift = (time: number): readonly [x: number, y: number] => [(DUST_DRIFT
 const drawDust = ({ gl, dust, mask }: Renderer, frame: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
   const { view, time, strength, drift = ownDrift(time) } = frame, { slot, scene, place: here } = part;
   const { light } = slot.layers;
-  const amount = mood.air.dust * strength;
+  const amount = lightSwitches.airLight ? mood.air.dust * strength : 0;
   if (amount <= 0 || !light) return;
   const { program, seeds, place, at } = dust;
   gl.useProgram(program);
