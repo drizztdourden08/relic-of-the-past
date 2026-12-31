@@ -1,8 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
-import type { GroundBase } from './height-scene.type';
-
-type LaidLip = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'> & { faces: Float32Array };
+import type { LaidLip } from './height-scene.type';
 
 const nextWall = (faces: Float32Array, from: number, step: number): number | undefined =>
   Array.from({ length: TILE_PX }, (_, row) => from + row * step).find((at) => (faces[at] ?? 0) > 0);
