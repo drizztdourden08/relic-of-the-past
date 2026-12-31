@@ -860,22 +860,27 @@
     {
       "index": 9,
       "locations": [
-        "kakariko-shop-shelf_right-slot_1",
         "check-041",
-        "cave-shop-dark-death-mountain-shelf_left-slot_2",
-        "cave-shop-dark-death-mountain-shelf_right-slot_1",
         "light-world-death-mountain-shop-shelf_left-slot_1",
         "light-world-death-mountain-shop-shelf_left-slot_2",
-        "big-bomb-shop-shelf_center-slot_1",
-        "village-of-outcasts-shop-shelf_left-slot_1",
-        "dark-world-lumberjack-shop-shelf_center-slot_1",
-        "red-shield-shop-shelf_center-slot_2",
         "red-shield-shop-shelf_right-slot_2",
         "check-125"
       ]
     },
     {
       "index": 10,
+      "locations": [
+        "kakariko-shop-shelf_right-slot_1",
+        "cave-shop-dark-death-mountain-shelf_left-slot_2",
+        "cave-shop-dark-death-mountain-shelf_right-slot_1",
+        "big-bomb-shop-shelf_center-slot_1",
+        "village-of-outcasts-shop-shelf_left-slot_1",
+        "dark-world-lumberjack-shop-shelf_center-slot_1",
+        "red-shield-shop-shelf_center-slot_2"
+      ]
+    },
+    {
+      "index": 11,
       "locations": [
         "check-007",
         "check-040",
@@ -896,7 +901,7 @@
       ]
     },
     {
-      "index": 11,
+      "index": 12,
       "locations": [
         "check-134",
         "check-225",
@@ -904,7 +909,7 @@
       ]
     },
     {
-      "index": 12,
+      "index": 13,
       "locations": [
         "check-020",
         "check-042",
@@ -939,7 +944,7 @@
       ]
     },
     {
-      "index": 13,
+      "index": 14,
       "locations": [
         "check-019",
         "light-world-death-mountain-shop-shelf_right-slot_2",
@@ -957,7 +962,7 @@
       ]
     },
     {
-      "index": 14,
+      "index": 15,
       "locations": [
         "kakariko-shop-shelf_left-slot_2",
         "cave-shop-lake-hylia-shelf_center-slot_2",
@@ -980,7 +985,7 @@
       ]
     },
     {
-      "index": 15,
+      "index": 16,
       "locations": [
         "check-070",
         "check-080",
@@ -999,7 +1004,7 @@
       ]
     },
     {
-      "index": 16,
+      "index": 17,
       "locations": [
         "check-128",
         "check-129",
@@ -1015,7 +1020,7 @@
       ]
     },
     {
-      "index": 17,
+      "index": 18,
       "locations": [
         "check-119",
         "check-121",
@@ -1031,7 +1036,7 @@
       ]
     },
     {
-      "index": 18,
+      "index": 19,
       "locations": [
         "check-266",
         "check-267",
@@ -1054,7 +1059,7 @@
       ]
     },
     {
-      "index": 19,
+      "index": 20,
       "locations": [
         "check-219",
         "check-239",
@@ -1078,7 +1083,7 @@
       ]
     },
     {
-      "index": 20,
+      "index": 21,
       "locations": [
         "check-272",
         "check-115",
@@ -1091,14 +1096,14 @@
       ]
     },
     {
-      "index": 21,
+      "index": 22,
       "locations": [
         "check-072",
         "check-033"
       ]
     },
     {
-      "index": 22,
+      "index": 23,
       "locations": [
         "check-044"
       ]
@@ -1404,6 +1409,6 @@
       "seed": "golden-retry"
     },
     "locationCount": 315,
-    "sphereCount": 23
+    "sphereCount": 24
   }
 }
