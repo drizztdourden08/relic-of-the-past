@@ -17,6 +17,7 @@ import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
 import { isLit } from './is-lit';
+import { isRedScreen } from './is-red-screen';
 import { isSeen } from './is-seen';
 import { isSliding } from './is-sliding';
 import { isStormNight } from './is-storm-night';
@@ -41,7 +42,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       places.clear();
     }
     const clearness = core.isMisty && !isLayerHidden() ? project.mistStrength : 1;
-    fadeLight(state, isWanted && isLit(project, core) && places.list().length > 0, { clearness, isDark: core.isDark, time });
+    fadeLight(state, isWanted && isLit(project, core) && places.list().length > 0, { clearness, isDark: core.isDark || isRedScreen(core), time });
   };
 
   const leaveOutside = (): void => {
