@@ -3,6 +3,7 @@ import type { ReceiptLine } from '@rotp/game-core';
 import type { SeedGoal } from '../../world/goal/goal.type';
 import type { ReceiptVoice } from '../receipt-voice';
 import { spokenLineOf } from '../spoken-line';
+import { textSignsOf } from '../text-signs';
 import { GOAL_PHRASES } from './goal-lines.constants';
 
 const goalToldLine = (goal: SeedGoal, voice: ReceiptVoice): ReceiptLine => {
@@ -14,7 +15,7 @@ const goalToldLine = (goal: SeedGoal, voice: ReceiptVoice): ReceiptLine => {
     return amount === undefined ? names[condition] : `${names[condition]} ${amount}`;
   });
   const speech = [...(needs < conditions.length ? some : all), ...(end === 'sage' ? atSage : [])];
-  return spokenLineOf(speech, { goal: list.join(', '), count: String(needs) }, voice);
+  return spokenLineOf(speech, { goal: list.join(textSignsOf(voice.language).between), count: String(needs) }, voice);
 };
 
 export { goalToldLine };
