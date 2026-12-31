@@ -13,8 +13,8 @@ enum { kReachedByDarkness = 0x800,
        kSpriteRows = 0x80,
        kSprite_KodongoFire = 0x87 };
 
-bool LookFlames_IsInTheDark(uint8 sprite_type) {
-  return sprite_type == kSprite_KodongoFire && Handheld(kHandheld_FlamesInLampOnly) && player_is_indoors && dung_want_lights_out;
+bool LookFlames_IsInTheDark(uint8 type) {
+  return type == kSprite_KodongoFire && Handheld(kHandheld_FlamesInLampOnly) && player_is_indoors && dung_want_lights_out;
 }
 
 void LookFlames_Apply(Ppu *ppu) {
