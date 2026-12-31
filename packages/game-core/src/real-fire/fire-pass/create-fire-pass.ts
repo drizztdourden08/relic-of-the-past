@@ -16,7 +16,7 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
   const { list, corners, shape } = createFireCorners(gl, program);
   const place = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
 
-  const fill = ({ flame, picture, mask, casts, corner: from, view, strength, air, isModern }: FireDraw): void => {
+  const fill = ({ flame, picture, mask, casts, corner: from, view, drawn, strength, air, isModern }: FireDraw): void => {
     for (const [unit, [name, texture]] of ([['u_picture', picture], ['u_mask', mask]] as const).entries()) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -25,6 +25,7 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
     gl.uniform4fv(place('u_cast'), casts);
     gl.uniform2f(place('u_view'), ...from);
     gl.uniform2f(place('u_frame'), view.width, view.height);
+    gl.uniform4f(place('u_drawn'), ...drawn);
     const seconds = flame.time * paceOf(flame);
     gl.uniform1f(place('u_time'), isModern ? seconds : Math.floor(seconds * STEPS_PER_SECOND) / STEPS_PER_SECOND);
     gl.uniform1f(place('u_modern'), isModern ? 1 : 0);

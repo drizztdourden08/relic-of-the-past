@@ -11,6 +11,7 @@ interface FireDraw {
   casts: Float32Array;
   corner: readonly [left: number, top: number];
   view: { width: number; height: number };
+  drawn: readonly [left: number, top: number, right: number, bottom: number];
   strength: number;
   air: FireAir;
   isModern: boolean;
