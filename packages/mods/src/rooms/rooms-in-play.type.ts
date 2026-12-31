@@ -11,4 +11,4 @@ interface RoomsInPlayInput {
   items?: NumbersOfMods;
 }
 
-export type { NumbersOfMods, RoomsInPlayInput };
+export type { RoomsInPlayInput };

@@ -22,12 +22,12 @@ const ModQuestion = () => {
         {risk !== null && (
           <Callout tone="danger">
             <Stack gap="xs">
-              {risk}
+              <Text as="p">{risk}</Text>
               <Checkbox checked={agreed} onChange={agree} label={t('mods:ask.agree')} />
             </Stack>
           </Callout>
         )}
-        {warnings.map((warning) => <Callout key={warning} tone="warning">{warning}</Callout>)}
+        {warnings.map((warning) => <Callout key={warning} tone="warning"><Text as="p">{warning}</Text></Callout>)}
       </Stack>
     </Dialog>
   );

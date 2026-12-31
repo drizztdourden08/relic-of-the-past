@@ -44,11 +44,10 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
 });`,
   },
   killed: {
-    when: 'When a sprite is defeated, by whatever it was, before it leaves something behind. Its type and its place in the world can still be read at that moment. That is an enemy, a boss or a part of a boss. It is also called for a pot, a bush or a stone that breaks after a throw, which has the type 0xec. An enemy that falls into a pit or sinks in deep water does not call it: its state is 1 or 3 then, see "Sprites".',
+    when: 'When a sprite is defeated, by whatever it was, before it leaves something behind. Its type and its place in the world can still be read at that moment. That is an enemy, a boss or a part of a boss. What only breaks does not call it: a pot the player throws, an arrow, a bomb, the stone of an octorok. An enemy that falls into a pit or sinks in deep water does not call it: its state is 1 or 3 then, see "Sprites".',
     value: 'the type of the sprite', about: 'its place among the 16 sprites, 0 to 15', answer: NO_ANSWER,
     example: `defineRules({
-  killed: ({ memory, tell }, type) => {
-    if (type === 0xec) return;
+  killed: ({ memory, tell }) => {
     memory.defeated = (memory.defeated ?? 0) + 1;
     tell('defeated', memory.defeated);
   },

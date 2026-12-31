@@ -94,14 +94,12 @@ defineRules({
 
 ```js
 const HEART = 0xd8;
-const THROWN_THING = 0xec;
 const dying = new Map();
 
 const wordAt = (ram, low, high) => ram.read(low) | (ram.read(high) << 8);
 
 defineRules({
   killed: ({ ram }, type, at) => {
-    if (type === THROWN_THING) return;
     dying.set(at, { x: wordAt(ram, 0xd10 + at, 0xd30 + at), y: wordAt(ram, 0xd00 + at, 0xd20 + at) });
   },
   drop: () => HEART,

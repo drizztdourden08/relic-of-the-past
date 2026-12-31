@@ -82,8 +82,7 @@ Then a loaded save does not count anything twice. Do not work it out from a coun
 
 ```js
 defineRules({
-  killed: ({ game, memory }, type) => {
-    if (type === 0xec) return;
+  killed: ({ game, memory }) => {
     memory.defeated = (memory.defeated ?? 0) + 1;
     if (memory.defeated % 10 === 0) game.give(0x34);
   },

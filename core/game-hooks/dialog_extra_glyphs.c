@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include <stdlib.h>
 #include "game_hooks_internal.h"
+#include "mods/mod_lines.h"
 
 // ─── Dialog extra glyphs ───
 // Characters the active dialogue font lacks (an underscore, a colon, an ampersand...), drawn by the
@@ -8,8 +9,8 @@
 // another game shows as it was typed. The host hands a table of entries, each a slot, a width and the
 // glyph's two 8x8 2bpp tiles (top then bottom, 16 bytes each), and this file builds a private copy of
 // the language's font blob ([sheet, widths] with the widths grown to all 128 slots) with them written
-// in. The copy stands in for g_zenv.dialogue_font_blk only while the receipt-messages gate is up; with
-// the gate down the language's own blob is back before the next byte decodes.
+// in. The copy stands in for g_zenv.dialogue_font_blk only while the receipt-messages gate is up or a mod
+// has lines. With neither, the language's own blob is back before the next byte decodes.
 //
 // A session line reaches a slot through a two-byte escape the vendored decoder has no meaning for:
 //   US: 0x83 then the slot. The US decoder sends any byte from 0x80 to a letter, never a command.
@@ -49,7 +50,7 @@ static uint8 *g_patched;
 static MemBlk g_baked;
 
 static bool ExtraGlyphGate(void) {
-  return (enhanced_features3 & kFeatures3_ReceiptMessages) != 0;
+  return (enhanced_features3 & kFeatures3_ReceiptMessages) != 0 || Mods_MaySpeak();
 }
 
 static bool CopyWanted(void) {

@@ -1,11 +1,11 @@
 /* @layer packages @kind logic */
 import { decodePng } from '@rotp/packs';
-import { jsonOf } from '../manifest/json-of';
 import { MOST_COLOURS, PICTURE_BYTES } from '../people/mod-people.constants';
 import { ModReadError } from '../read/mod-read-error';
 import { readModBytes } from '../read/read-mod-bytes';
 import { readModFile } from '../read/read-mod-file';
 import type { ModFiles, ModLines } from '../read/read-mod.type';
+import { valueIn } from '../read/value-in';
 import { BASE_LANGUAGE } from '../text/mod-text.constants';
 import { fileOfItem } from './file-of-item';
 import { itemPicture } from './item-picture';
@@ -15,15 +15,9 @@ import { ITEM_FILE_BYTES, ITEM_PIXELS } from './mod-items.constants';
 import { pictureOfItem } from './picture-of-item';
 
 const itemIn = (file: string, text: string, lines: ModLines): ItemFile => {
-  const json = jsonOf(text);
-  if ('detail' in json) throw new ModReadError({ kind: 'not-json', detail: `${file}: ${json.detail}` });
-  const read = itemSchema.safeParse(json.value);
-  if (!read.success) {
-    const [issue] = read.error.issues;
-    throw new ModReadError({ kind: 'bad-person', file, detail: [...(issue?.path ?? []), issue?.message ?? ''].join(' ') });
-  }
-  if (!Object.hasOwn(lines[BASE_LANGUAGE] ?? {}, read.data.says)) throw new ModReadError({ kind: 'person-line', file, line: read.data.says });
-  return read.data;
+  const item = valueIn(itemSchema, { kind: 'bad-person', file, text });
+  if (!Object.hasOwn(lines[BASE_LANGUAGE] ?? {}, item.says)) throw new ModReadError({ kind: 'person-line', file, line: item.says });
+  return item;
 };
 
 const pictureIn = async (file: string, bytes: Uint8Array): Promise<ModItem['picture']> => {
