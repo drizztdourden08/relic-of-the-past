@@ -12,8 +12,15 @@ const PART_GROUPS = {
   carriedLamps: 'light',
   magicLight: 'light',
   swordGlow: 'light',
+  realFire: 'light',
   darkWorldColors: 'light',
   airLight: 'light',
+  groundGrass: 'ground',
+  groundMoves: 'ground',
+  groundShades: 'ground',
+  groundStone: 'ground',
+  groundFloors: 'ground',
+  groundWalls: 'ground',
   waterOpen: 'water',
   waterFalls: 'water',
   waterPools: 'water',
@@ -28,7 +35,7 @@ const PART_GROUPS = {
   groveRays: 'weather',
 } as const;
 
-const GROUP_MASTERS = { light: 'postProcessingShadows', water: 'hdWater', weather: 'hdWeather' } as const;
+const GROUP_MASTERS = { light: 'postProcessingShadows', ground: 'hdGround', water: 'hdWater', weather: 'hdWeather' } as const;
 
 const PICTURE_PARTS_KEY = 'pictureParts';
 const PICTURE_PRESET_KEY = 'picturePreset';

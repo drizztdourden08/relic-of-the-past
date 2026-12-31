@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { allKinds } from '../../hd-ground/ground-kinds/all-kinds';
+import { makeRimmedLand, objectsWithRim } from '../../land-builder/rimmed-land';
 import type { SeasonOrder } from '../../seasons/season-land/season-land.type';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import { readAreaPixels } from '../../shadow-casting/area-tiles';
@@ -11,11 +12,12 @@ import { bakeSnowLand } from './bake-snow-land';
 import { coverOf } from './cover-of';
 import type { LandFacts, SnowLand } from './snow-land.type';
 
-const readFacts = ({ area, tiles, project }: SeasonOrder, screen: ScreenShadowData): LandFacts => {
+const readFacts = (order: SeasonOrder, screen: ScreenShadowData): LandFacts => {
+  const { area, tiles, project, beside } = order, rimmed = beside && makeRimmedLand({ area, tiles, project, beside });
   const pixels = readAreaPixels(tiles), { width, height, cols, attributes } = pixels, { kinds, entries } = allKinds(tiles), palette = tiles.cgram;
   return {
     cover: coverOf(area), isSpecial: area >= FIRST_SPECIAL_AREA, home: areaHome(area), width, height, cols, attributes, kinds, entries, palette, light: artLight(entries, palette),
-    scene: wholeScene(project, screen, pixels), found: screenObjects(project, screen, pixels),
+    scene: rimmed?.scene ?? wholeScene(project, screen, pixels), found: beside ? objectsWithRim({ area, tiles, project, beside }) : screenObjects(project, screen, pixels),
   };
 };
 

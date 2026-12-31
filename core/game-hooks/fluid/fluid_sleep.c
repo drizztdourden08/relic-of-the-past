@@ -33,6 +33,8 @@ static bool s_loading;  // the copy is on its way, and no part of the fluid worl
 
 bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No || s_loading; }
 
+bool Fluid_IsLeftPlace(void) { return s_sleep == kSleep_Left; }
+
 static void CameraToView(void) {
   if (player_is_indoors) return;
   int x, y;

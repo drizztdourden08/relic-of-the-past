@@ -42,6 +42,7 @@ void Fluid_ViewMove(int x, int y);  // the picture stays, the world under it is 
 
 // fluid_sleep.c
 bool Fluid_IsSleeping(void);
+bool Fluid_IsLeftPlace(void);       // the copy keeps the place the player has left
 void Fluid_SleepOnTheWay(bool on);  // the copy is loading a place, nothing of the fluid world acts in it
 void Fluid_SleepAhead(void);        // it stands there as loaded
 
@@ -107,10 +108,12 @@ FluidBody Fluid_DrawnBody(int k, bool hide);  // right after sprite |k| has draw
 int Fluid_Puff(int kind, int floor, const FluidBody *body);
 
 // fluid_cover.c
+enum { kFluidCover_Opens, kFluidCover_Waves };
 typedef struct {
   int x, y;           // the new place opens around this point of the world
   int delay, frames;  // how long the old one stays whole, and how long it takes to give way
   int zoom;           // by how many percent the old one grows (or shrinks) meanwhile
+  int look;           // it opens around that point, or both waver and the old one goes over into the new
 } FluidCover;
 
 void Fluid_CoverStart(const FluidCover *cover);
@@ -144,6 +147,10 @@ bool Fluid_IsClimbing(void);
 bool Fluid_ClimbFrame(void);     // the true core's frame while the player is on the stairs
 void Fluid_ClimbOnOldFloor(void);  // the same in the sleeping copy of the floor he comes from
 
+// fluid_places.c
+bool Fluid_PlaceBegins(void);
+bool Fluid_RunPlace(int *shift_x, int *shift_y);
+
 // fluid_player.c
 enum { kFluid_PoseBytes = 0x50 };
 typedef struct {
@@ -152,6 +159,7 @@ typedef struct {
 void Fluid_KeepPose(FluidPose *pose);
 void Fluid_DrawPose(const FluidPose *pose);  // draws the player as he stood then
 void Fluid_HidePlayer(bool hidden);
+void Fluid_RedrawPlayer(void);  // after his place was changed outside the game's own frame
 
 // fluid_room_view.c
 bool Fluid_LayRoom(void);

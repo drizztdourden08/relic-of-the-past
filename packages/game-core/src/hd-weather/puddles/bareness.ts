@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { Standing } from '../woods/woods.type';
+import type { ColoredStanding } from '../woods/woods.type';
 import { BARE_AROUND, BARE_RANGE, COLOR_CHANNELS } from './puddles.constants';
 
 const bareAt = (colors: Uint8ClampedArray, pixel: number): number => {
@@ -9,7 +9,7 @@ const bareAt = (colors: Uint8ClampedArray, pixel: number): number => {
   return 1 - share * share * (3 - 2 * share);
 };
 
-const bareness = ({ colors, width, height }: Standing, x: number, y: number): number => {
+const bareness = ({ colors, width, height }: ColoredStanding, x: number, y: number): number => {
   let sum = 0;
   for (const [right, down] of BARE_AROUND) {
     const col = Math.min(width - 1, Math.max(0, x + right)), row = Math.min(height - 1, Math.max(0, y + down));

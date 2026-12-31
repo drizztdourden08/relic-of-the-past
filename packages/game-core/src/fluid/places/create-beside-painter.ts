@@ -12,7 +12,7 @@ import { raised } from './raised';
 
 const createBesidePainter = ({ core, pictures, flags, sleepers, neighbours, sides }: BesideParts): BesidePainter => {
   const drawLand = (place: number, picture: PictureNow, frame: Frame): void => {
-    const { rect } = picture, part = overlap(rect, raised(areaRect(place))), sleeper = sleepers.at(place);
+    const { rect } = picture, part = overlap(rect, raised(areaRect(place))), sleeper = picture.shown > 0 ? undefined : sleepers.at(place);
     if (part === null) return;
     if (sleeper) paintSleeper(sleeper, picture, { x: 0, y: 0, flags: flags() });
     const source = sleeper ? liveSource(sleeper.core, sleeper.pixels, rect) : pictures.of(place);

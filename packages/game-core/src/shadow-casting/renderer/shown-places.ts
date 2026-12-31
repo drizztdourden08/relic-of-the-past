@@ -1,14 +1,23 @@
 /* @layer bridge-wasm @kind logic */
 import { drawnOf } from './drawn-of';
 import { CROSSING_MS, LONG_SHOWN, SEAM_STEPS } from './renderer.constants';
+import type { JoinedSlot } from './joined-slot';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, LitPlace, ShownPlace } from './renderer.type';
 
 const isDrawn = ([left, top, right, bottom]: ReturnType<typeof drawnOf>, place: LitPlace, scene: ShownPlace['scene']): boolean =>
   -place.left < right && -place.top < bottom && scene.width - place.left > left && scene.height - place.top > top;
 
+const joinedPlace = (slot: JoinedSlot, { places: [place], time }: LightFrame): ShownPlace[] => {
+  const { scene } = slot;
+  if (!scene || !place) return [];
+  slot.shownFrom ??= time;
+  return [{ slot, scene, place, isGone: false, seam: 0, share: Math.min(1, (time - slot.shownFrom) / CROSSING_MS) }];
+};
+
 const shownPlaces = (renderer: Renderer, frame: LightFrame): ShownPlace[] => {
-  const { places, time } = frame, { slots } = renderer, box = drawnOf(frame);
+  const { places, time } = frame, { slots, joined } = renderer, box = drawnOf(frame);
+  if (renderer.isJoined) return joinedPlace(joined, frame);
   const shown = places.flatMap((place, at): Omit<ShownPlace, 'seam'>[] => {
     const slot = slots[at], scene = slot?.scene;
     if (!scene) return [];

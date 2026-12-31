@@ -2,10 +2,11 @@
 // Whether the player is drawn, and how. A sleeping copy never shows him: he stands in the true one. In the air
 // the bird's own drawing takes his place. On the stairs he is drawn from what a hidden change left behind.
 #include "../game_hooks_internal.h"
+#include "src/misc.h"
 #include "src/player_oam.h"
 #include "fluid_state.h"
 
-enum { kPoseStart = 0x20 };  // where he stands, how he turns, what his arms and legs do
+enum { kPoseStart = 0x20, kOamBuffer = 0x800, kOamBytes = 0x220 };  // where he stands, how he turns, what his arms and legs do
 
 static bool s_hidden, s_posing;
 
@@ -31,4 +32,11 @@ void Fluid_DrawPose(const FluidPose *pose) {
   LinkOam_Main();
   s_posing = false;
   TakePose(&own);
+}
+
+// The hidden frames ended with him where the game's own slide would have led him, and the drawing list says so.
+void Fluid_RedrawPlayer(void) {
+  LinkOam_Main();
+  NMI_PrepareSprites();
+  memcpy(g_zenv.ppu->oam, &g_ram[kOamBuffer], kOamBytes);
 }

@@ -8,13 +8,16 @@ import { drawCover } from './draw-cover';
 import { handOverGround } from './hand-over-ground';
 import { notePicture } from './note-picture';
 import { pictureNow } from './picture-now';
-import { MOST_AT_ONCE, ROOM_PLACES } from './places.constants';
+import { MOST_AT_ONCE, ROOM_PLACES, SPECIAL_PLACES } from './places.constants';
+import { tellPlaceSources } from './tell-place-sources';
 import type { Cover, FluidHost, Left, PictureNow } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
-  const { core, seconds, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
+  const { core, seconds, pictures, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
   const drawBeside = createBesidePainter({ ...options, sleepers, neighbours, sides });
   const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
+
+  tellPlaceSources({ ...options, sleepers }, neighbours);
 
   const keepCover = (picture: PictureNow): void => {
     if (now.cover === null) return;
@@ -29,11 +32,13 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
       below.rest();
       return neighbours.prepare(picture, covering);
     }
+    pictures.rest();
     return below.step(picture) || sides.prepare(picture, covering);
   };
 
   const beforePicture = (): void => {
     const picture = pictureNow(core), isFirst = notePicture(picture) || now.isDark || now.isNew;
+    if (picture.place >= 0 && picture.shown === 0) flight.end();
     keepCover(picture);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);
@@ -42,7 +47,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
       return;
     }
     now.isDark = now.isNew = false;
-    for (let most = isFirst ? MOST_AT_ONCE : 1; most > 0 && prepare(picture); most -= 1);
+    for (let most = isFirst && picture.shown === 0 ? MOST_AT_ONCE : 1; most > 0 && prepare(picture); most -= 1);
     drawBeside(picture);
   };
 
@@ -52,7 +57,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     if (sleeper === null) return;
     if (sleeper.core.call('WasmFluidSleepHere', place) === 0) return void sleepers.release(place);
     now.left = { sleeper, from: picture.rect };
-    if (place < ROOM_PLACES) handOverGround(core, sleeper);
+    if (place < SPECIAL_PLACES) handOverGround(core, sleeper);
   };
 
   const arrived = (place: number, x: number, y: number): void => {

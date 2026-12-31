@@ -3,11 +3,16 @@ import type { GlPass, PassTarget } from '../../shadow-casting/gl-passes';
 import type { PlainPicture } from '../../shadow-casting/renderer';
 import type { PassRun } from '../../shadow-casting/gl-passes/gl-pass.type';
 import type { WaterScene } from '../live-water';
-import type { FieldPasses, WaterField } from '../water-field';
+import type { FieldPasses, FieldSteps, WaterField } from '../water-field';
 import type { Ripples } from '../water-ripples';
 import type { WaterGround, WaterPlace } from '../water-ground';
 
 type WaterEffects = 'all' | 'mirrors' | 'plain';
+
+interface JoinedFields {
+  standing: WaterPlace | null;
+  coming: { ground: WaterGround; made: FieldSteps; done: number } | null;
+}
 
 interface WaterGl {
   gl: WebGL2RenderingContext;
@@ -17,9 +22,11 @@ interface WaterGl {
   entries: WebGLTexture;
   palette: WebGLTexture;
   stamps: WebGLTexture;
+  kinds: WebGLTexture;
   ripples: Ripples | null;
   effects: WaterEffects;
   fields: Map<WaterGround, WaterField>;
+  joined: JoinedFields;
 }
 
 interface WaterGlow {

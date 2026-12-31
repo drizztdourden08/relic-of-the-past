@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { TILE_PX } from '../area-tiles';
+import { isCliffAttribute, TILE_PX } from '../area-tiles';
 import { MARK_CHANNELS, sceneMemory, screenObjects, unchangedBase } from '../height-scene';
-import type { LightScene } from '../height-scene';
+import type { BuiltFrom, LightScene } from '../height-scene';
 import { drawPart } from './draw-part';
 import { inPixels } from './in-pixels';
 import { isMeeting } from './is-meeting';
@@ -25,9 +25,12 @@ const pasteScene = (scene: LightScene, part: LightScene, { inner, crop }: PatchP
   }
 };
 
+const keepsGround = ({ isRimmed, base }: BuiltFrom, { project, screen, area, changed }: Omit<PatchInput, 'scene'>): boolean =>
+  (isRimmed ? changed.every((cell) => typeof base.tiles[cell] === 'number' && !isCliffAttribute(area.attributes[cell] ?? 0)) : unchangedBase(area, screen, project) === base);
+
 const patchScene = ({ project, screen, scene, area, changed }: PatchInput): ScenePatch | null => {
   const built = sceneMemory.get(scene);
-  if (!built || changed.length === 0 || unchangedBase(area, screen, project) !== built.base) return null;
+  if (!built || changed.length === 0 || !keepsGround(built, { project, screen, area, changed })) return null;
   const objects = screenObjects(project, screen, area), plan = planPatch(area, changed, built.objects, objects);
   const hasBridge = (crop: TileBox): boolean => (screen.bridges ?? []).some(({ x, y, width, height }) => isMeeting(crop, { left: x, top: y, right: x + width, bottom: y + height }));
   if (!plan || hasBridge(plan.crop) || hasSky(scene, plan.crop)) return null;

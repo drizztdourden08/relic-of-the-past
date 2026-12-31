@@ -8,13 +8,23 @@ interface WatchView {
   hasLeaves?: boolean;
 }
 
+interface WatchState {
+  ahead: readonly number[];
+  sinceLook: number;
+  area: number;
+  turn: number;
+  isShown: boolean;
+}
+
 interface LandWatch<Land> {
   look: (view: WatchView) => void;
   arrive: (core: CoreLightFrame) => boolean;
   area: () => number;
   known: (core: CoreLightFrame) => readonly Land[];
   shown: (core: CoreLightFrame) => readonly Land[];
+  isJoined: (core: CoreLightFrame) => boolean;
+  palette: (area: number) => Uint16Array | null;
   rest: () => void;
 }
 
-export type { LandWatch, WatchView };
+export type { LandWatch, WatchState, WatchView };

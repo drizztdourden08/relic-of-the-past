@@ -10,7 +10,7 @@ import { openPixels } from './open-pixels';
 import { risesOf } from './rises-of';
 import { shareFeet } from './share-feet';
 import { shelterOf } from './shelter-of';
-import type { InSteps, Standing, StandingDraft } from './woods.type';
+import type { ColoredStanding, InSteps, StandingDraft } from './woods.type';
 
 const goOn = (made: StandingDraft, tiles: AreaTiles): void => {
   if (made.pixels && made.rise) made.colors = areaColors(made.pixels, made.pixels.palette);
@@ -20,7 +20,7 @@ const goOn = (made: StandingDraft, tiles: AreaTiles): void => {
   else made.pixels = readAreaPixels(tiles);
 };
 
-const standingInSteps = (all: AreaTiles, area: number): InSteps<Standing> => {
+const standingInSteps = (all: AreaTiles, area: number): InSteps<ColoredStanding> => {
   const tiles = landTiles(all, area);
   const made: StandingDraft = { pixels: null, open: null, ground: null, rise: null, colors: null };
   return () => {

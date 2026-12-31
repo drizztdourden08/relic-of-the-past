@@ -12,6 +12,7 @@ import { drawCover } from './draw-cover';
 import { drawOutside } from './draw-outside';
 import { drawRoom } from './draw-room';
 import { NO_LAYERS, SLOT_COUNT } from './renderer.constants';
+import { changeJoined, createJoinedSlot, setJoined } from './joined-slot';
 import { prepareScene } from './prepare-scene';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShadowRenderer } from './renderer.type';
@@ -29,7 +30,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   if (!passes || !dust) return null;
   const renderer: Renderer = {
     gl, quad, dust, passes, doors, fire: createFirePass(gl), blade: createBladePass(gl, quad), quality: 'high',
-    slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)), ahead: null, meetsFrom: null,
+    slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)), ahead: null, meetsFrom: null, joined: createJoinedSlot(gl), isJoined: false,
     picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), plain: createTexture(gl),
     layers: { ...NO_LAYERS },
     picks: Array.from({ length: SLOT_COUNT }, () => ({ lights: new Set<string>(), pairs: new Map<string, number>(), lastTime: 0 })),
@@ -40,11 +41,18 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
     gl.clear(gl.COLOR_BUFFER_BIT);
   };
   return {
+    quality: () => renderer.quality,
     setScenes: (scenes) => setScenes(renderer, scenes),
+    setJoined: (land) => {
+      renderer.isJoined = land !== null;
+      if (land) setJoined(gl, renderer.joined, land);
+      else renderer.joined.shownFrom = null;
+    },
     prepareScene: (scene) => prepareScene(renderer, scene),
     changeScene: (before, now, part) => {
       const slot = renderer.slots.find(({ scene }) => scene === before);
       if (slot) uploadPart(gl, Object.assign(slot, { scene: now }), now, part);
+      changeJoined(gl, renderer.joined, before, now, part);
     },
     setQuality: (quality) => { renderer.quality = quality; },
     resize: (width, height) => {

@@ -49,6 +49,7 @@ interface CoreLightFrame {
   isFresh: boolean;
   isBlack: boolean;
   isDark: boolean;
+  brightness: number;
   mainModule: number;
   submodule: number;
   area: number;
@@ -76,6 +77,11 @@ interface CastView {
   mask: CoreLightFrame['mask'];
 }
 
+interface CoreReader {
+  call: (name: string) => number;
+  bytes: () => Uint8Array;
+}
+
 interface TileAddresses {
   tiles: number;
   withoutShadows: () => number;
@@ -85,4 +91,4 @@ interface TileAddresses {
   isBig: boolean;
 }
 
-export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, HeaderReader, Standing, TileAddresses };
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreReader, CoreRoom, HeaderReader, Standing, TileAddresses };
