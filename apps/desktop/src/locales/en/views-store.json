@@ -43,5 +43,7 @@
   "kind.names": "Names pack",
   "unavailable": "The Hookshop is not available in this version of the app.",
   "kind.hud": "HUD pack",
-  "kind.sprites": "Sprite pack"
+  "kind.sprites": "Sprite pack",
+  "review.waiting": "{count, plural, one {# pack waits for a review} other {# packs wait for a review}}",
+  "review.open": "Open the reviews"
 }

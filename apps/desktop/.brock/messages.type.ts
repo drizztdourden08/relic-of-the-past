@@ -13115,6 +13115,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-notifications:section.notifications.title': Record<never, never>;
     'settings-notifications:notifications.label': Record<never, never>;
     'settings-notifications:option.check-found': Record<never, never>;
+    'settings-notifications:option.pack-review': Record<never, never>;
     'settings-online:section.online-session.title': Record<never, never>;
     'settings-online:session.death-link.label': Record<never, never>;
     'settings-online:session.death-link.description': Record<never, never>;
@@ -15226,6 +15227,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-store:unavailable': Record<never, never>;
     'views-store:kind.hud': Record<never, never>;
     'views-store:kind.sprites': Record<never, never>;
+    'views-store:review.waiting': { count: number };
+    'views-store:review.open': Record<never, never>;
     'views-touch-controls:movement.dynamicStick': Record<never, never>;
     'views-touch-controls:movement.fixedStick': Record<never, never>;
     'views-touch-controls:movement.dpad': Record<never, never>;

@@ -43,5 +43,7 @@
   "kind.names": "Pacote de nomes",
   "unavailable": "O Hookshop não está disponível nesta versão do app.",
   "kind.hud": "Pacote de HUD",
-  "kind.sprites": "Pacote de sprites"
+  "kind.sprites": "Pacote de sprites",
+  "review.waiting": "{count, plural, one {# pacote aguarda uma revisão} other {# pacotes aguardam uma revisão}}",
+  "review.open": "Abrir as revisões"
 }

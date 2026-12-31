@@ -201,6 +201,7 @@ const SETTING_RACE_GROUPS = {
   turboSpeed: 'own',
   pauseWhenAway: 'own',
   notifyCheckFound: 'own',
+  notifyPackReview: 'own',
   dimFlashes: 'own',
   windowMode: 'own',
   displayMonitor: 'own',

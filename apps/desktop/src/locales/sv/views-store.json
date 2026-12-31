@@ -43,5 +43,7 @@
   "kind.names": "Namnpaket",
   "unavailable": "Hookshop finns inte i den här versionen av appen.",
   "kind.hud": "HUD-paket",
-  "kind.sprites": "Sprite-paket"
+  "kind.sprites": "Sprite-paket",
+  "review.waiting": "{count, plural, one {# paket väntar på granskning} other {# paket väntar på granskning}}",
+  "review.open": "Öppna granskningarna"
 }

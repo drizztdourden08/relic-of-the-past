@@ -43,5 +43,7 @@
   "kind.names": "Namenpakket",
   "unavailable": "De Hookshop is niet beschikbaar in deze versie van de app.",
   "kind.hud": "HUD-pakket",
-  "kind.sprites": "Sprite-pakket"
+  "kind.sprites": "Sprite-pakket",
+  "review.waiting": "{count, plural, one {# pakket wacht op een beoordeling} other {# pakketten wachten op een beoordeling}}",
+  "review.open": "Beoordelingen openen"
 }
