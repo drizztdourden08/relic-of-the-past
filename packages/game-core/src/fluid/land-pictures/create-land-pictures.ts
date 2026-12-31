@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { copyTiles } from '../../land-builder/copy-tiles';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import { lightWants } from '../../shadow-casting/core-frame/light-wants';
 import { tilesOfCore } from '../../shadow-casting/core-frame/tiles-of-core';
 import { placeSources } from '../place-tiles';
 import { areaRect } from '../places/area-rect';
@@ -29,6 +30,7 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
   const begin = (area: number): Drawing | null => {
     const rect = raised(areaRect(area)), at = second.copyFrom(core.bytes(), core.call('WasmFluidMemoryEnd'), MOST_PICTURE_BYTES), beside = (rect.width - VIEW.width) / 2;
     second.call('WasmFluidSleepBudget', beside, ABOVE);
+    second.call('WasmLightSceneArm', lightWants.whenLit);
     if (second.call('WasmFluidSleepInArea', area, rect.x + beside, rect.y + ABOVE) !== 0) return null;
     return { area, tiles: null, rect, room: rooms.take(rect.width * rect.height), at, rest: partsOf(rect), figures: [], hasLight: false, hasEntries: false };
   };
