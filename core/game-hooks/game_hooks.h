@@ -1082,4 +1082,7 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 // ─── The bird in both worlds, as a seed wants it (flight/) ───
 #include "flight/flight.h"
 
+// ─── The world without transitions, trials (fluid/) ───
+#include "fluid/fluid_world.h"
+
 #endif // GAME_HOOKS_H

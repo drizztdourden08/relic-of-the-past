@@ -3,6 +3,7 @@
 #include "ancilla.h"
 #include "variables.h"
 #include "overworld.h"
+#include "game_hooks.h"
 
 static const uint8 kDetectTiles_tab0[] = { 8, 24, 0, 15 };
 static const uint8 kDetectTiles_tab1[] = { 0, 0, 8, 8 };
@@ -248,7 +249,7 @@ void TileDetection_Execute(uint16 x, uint16 y, uint16 bits) {  // 87d9d8
       tile = 0;
     link_tile_below = tile;
   } else {
-    tile = Overworld_GetTileAttributeAtLocation(x, y);
+    tile = GameHook_FluidTile(x, y, Overworld_GetTileAttributeAtLocation(x, y));
   }
   TileDetect_ExecuteInner(tile, offs, bits, player_is_indoors);
 }

@@ -672,6 +672,7 @@ static void ConfigurePpuSideSpace() {
     extra_left = extra_right = extra_top = extra_bottom = kPpuExtraLeftRight;
     g_zenv.ppu->renderFlags |= kPpuRenderFlags_BlackBackdrop;
   }
+  GameHook_FluidView(&extra_left, &extra_right, &extra_top, &extra_bottom);
   PpuSetExtraSideSpace(g_zenv.ppu, extra_left, extra_right, extra_top, extra_bottom);
   // The shift is by definition how far the rendered view is inset from the game camera, so it cannot
   // exceed the budget: |shift| <= budget holds by construction. A larger value means the inputs the lock

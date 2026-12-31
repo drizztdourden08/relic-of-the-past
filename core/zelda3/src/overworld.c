@@ -794,6 +794,7 @@ void Module09_00_PlayerControl() {  // 82a53c
 }
 
 void OverworldHandleTransitions() {  // 82a9c4
+  if (GameHook_FluidBorder()) return;
   if (BYTE(overworld_screen_trans_dir_bits2))
     OverworldHandleMapScroll();
   int dir;

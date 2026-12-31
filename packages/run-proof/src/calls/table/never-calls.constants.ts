@@ -16,6 +16,7 @@ const NEVER_CALLS: readonly string[] = [
   'WasmReset', 'WasmSaveStudioEnterFile', 'WasmSimCloseDoor', 'WasmSimFollowerAttach', 'WasmSimFollowerRescue', 'WasmSimKillDrop',
   'WasmSimMarkMapIcons', 'WasmSimOpenCellLock', 'WasmSimPushMantle', 'WasmSimUnlockDoor', 'WasmStepFrames', 'WasmTriggerCheck',
   'WasmTriggerNpcCheck', 'WasmTriggerNpcCheckAssigned', 'WasmTriggerOverworldCheck',
+  'WasmFluidCross', 'WasmFluidFrame', 'WasmFluidGroundBuffer', 'WasmFluidSet',
 ];
 
 export { NEVER_CALLS };

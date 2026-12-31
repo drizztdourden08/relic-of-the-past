@@ -54,9 +54,13 @@ class Core {
   }
 
   loadFixtureFile(path: string): void {
-    this.raw.FS.writeFile('/saves/save0.sav', readFileSync(path));
-    this.call('WasmLoadState', 0);
+    this.loadStateBytes(readFileSync(path));
     this.frames(2);
+  }
+
+  loadStateBytes(state: Uint8Array): void {
+    this.raw.FS.writeFile('/saves/save0.sav', state);
+    this.call('WasmLoadState', 0);
   }
 
   saveStateBytes(slot: number): Uint8Array {
