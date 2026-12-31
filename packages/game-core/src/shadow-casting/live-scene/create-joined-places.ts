@@ -2,7 +2,7 @@
 import type { LandBuilder, LandOrder } from '../../land-builder';
 import { landLimits, samePictures } from '../../land-builder';
 import { copyTiles } from '../../land-builder/copy-tiles';
-import { areaTilesNow, besideTiles, isFlying, isPreparing, landsAround, layersReady } from '../../fluid/place-tiles';
+import { areaTilesNow, besideKnown, besideTiles, isFlying, isPreparing, landsAround, layersReady, waitsForBeside } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
@@ -40,9 +40,10 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   };
 
   const compare = (project: ShadowCastingProject, core: CoreLightFrame, area: number, tiles: AreaTiles | null): void => {
-    if (!tiles) return;
-    const place = known.get(area);
-    if (place && holdsGround(place, tiles)) return;
+    if (!tiles || waitsForBeside(area)) return;
+    const place = known.get(area), isWhole = !place || (place.beside ?? 0) >= besideKnown(core, area);
+    if (place && isWhole && holdsGround(place, tiles)) return;
+    if (!isWhole) anew.add(area);
     const changed = !place || anew.has(area) || !samePictures(place.pictures, tiles) ? [] : changedCells(place.words, tiles);
     if (place && changed.length > 0) now.fresh = { place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed };
     else if (now.asked.length < builder.atOnce() || area === now.area) {

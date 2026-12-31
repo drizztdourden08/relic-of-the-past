@@ -113,3 +113,5 @@ void Fluid_NoteLeaving(uint16 place) {
   p->settles_at = p->left_at + (uint32)FluidMax(NoteSprites(p), kFluid_TwoCrossings);
   Fluid_NoteCuts(p);
 }
+
+void Fluid_LeftForget(void) { memset(s_places, 0, sizeof(s_places)); }

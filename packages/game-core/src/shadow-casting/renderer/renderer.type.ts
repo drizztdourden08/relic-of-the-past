@@ -5,6 +5,7 @@ import type { FlameNow } from '../flame-sway';
 import type { Layer } from '../gl-passes';
 import type { JoinedLand } from '../joined-land';
 import type { LampPicture, LightScene } from '../height-scene';
+import type { JoinedRoom } from './joined-room.type';
 import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
 interface StandingCast {
@@ -79,6 +80,7 @@ interface LightFrame {
   mask: FrameMask | null;
   mood: ShadowMood | null;
   room?: RoomLook;
+  rooms?: readonly JoinedRoom[];
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
   air?: FireAir;

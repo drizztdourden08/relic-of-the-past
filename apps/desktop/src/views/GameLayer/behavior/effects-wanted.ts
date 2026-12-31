@@ -8,6 +8,7 @@ const effectsWanted = ({ vanillaSafe, postProcessingShadows, hdGround, seasons, 
   hasWater: hdWater && !vanillaSafe,
   hasHoles: fluidWorld && fluidStairs && !vanillaSafe,
   hasWeather: hdWeather && !vanillaSafe,
+  hasCover: fluidWorld && !vanillaSafe && (postProcessingShadows || hdGround || seasons !== 'off'),
 });
 
 export { effectsWanted };

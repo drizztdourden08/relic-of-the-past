@@ -16,3 +16,6 @@ export { givesWay } from './gives-way';
 export { quartersShown } from './quarters-shown';
 export { roomsBeside } from './rooms-beside';
 export type { RoomBeside } from './room-beside.type';
+export { createLitCover } from './lit-cover';
+export type { LitCover } from './lit-cover';
+export { oldGivesWay } from './old-gives-way';

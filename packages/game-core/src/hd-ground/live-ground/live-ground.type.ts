@@ -73,10 +73,15 @@ interface JoinedGrounds {
   rest: () => void;
 }
 
+interface JoinedRoomGrounds {
+  follow: (look: GroundLook) => JoinedGround;
+  rest: () => void;
+}
+
 interface LiveGround {
   isLeftAlone: () => boolean;
   follow: (look: GroundLook) => GroundScene | null;
   rest: () => void;
 }
 
-export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, GroundWish, JoinedGrounds, KnownGround, LandNow, LiveGround, TileMark };
+export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, GroundWish, JoinedGrounds, JoinedRoomGrounds, KnownGround, LandNow, LiveGround, TileMark };

@@ -13,6 +13,7 @@ interface OverlayLoopContext {
 interface CanvasOverlayLoopConfig<R extends Disposable> {
   status: string;
   isWanted?: boolean;
+  isLast?: boolean;
   canvasKey: number;
   gameCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;

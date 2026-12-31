@@ -21,6 +21,11 @@ import { shownPlaces } from './shown-places';
 import { uploadPart } from './upload-part';
 import { uploadFrame } from './upload-frame';
 
+const landAndRooms = (gl: WebGL2RenderingContext): Pick<Renderer, 'joined' | 'joinedLand' | 'joinedRooms'> => {
+  const joinedLand = createJoinedSlot(gl, false);
+  return { joined: joinedLand, joinedLand, joinedRooms: createJoinedSlot(gl, true) };
+};
+
 const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null => {
   const opened = openCanvas(canvas);
   if (!opened) return null;
@@ -30,7 +35,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   if (!passes || !dust) return null;
   const renderer: Renderer = {
     gl, quad, dust, passes, doors, fire: createFirePass(gl), blade: createBladePass(gl, quad), quality: 'high',
-    slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)), ahead: null, meetsFrom: null, joined: createJoinedSlot(gl), isJoined: false,
+    slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)), ahead: null, meetsFrom: null, ...landAndRooms(gl), isJoined: false,
     picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), plain: createTexture(gl),
     layers: { ...NO_LAYERS },
     picks: Array.from({ length: SLOT_COUNT }, () => ({ lights: new Set<string>(), pairs: new Map<string, number>(), lastTime: 0 })),
@@ -45,6 +50,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
     setScenes: (scenes) => setScenes(renderer, scenes),
     setJoined: (land) => {
       renderer.isJoined = land !== null;
+      if (land) renderer.joined = land.isInside ? renderer.joinedRooms : renderer.joinedLand;
       if (land) setJoined(gl, renderer.joined, land);
       else renderer.joined.shownFrom = null;
     },
@@ -52,7 +58,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
     changeScene: (before, now, part) => {
       const slot = renderer.slots.find(({ scene }) => scene === before);
       if (slot) uploadPart(gl, Object.assign(slot, { scene: now }), now, part);
-      changeJoined(gl, renderer.joined, before, now, part);
+      changeJoined(gl, renderer.joinedLand, before, now, part);
     },
     setQuality: (quality) => { renderer.quality = quality; },
     resize: (width, height) => {

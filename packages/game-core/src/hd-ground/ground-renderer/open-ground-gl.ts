@@ -14,7 +14,7 @@ const openGroundGl = (canvas: HTMLCanvasElement): GroundGl | null => {
   const quad = screenQuad(gl), passes = createGroundPasses(gl, quad), show = createPass(gl, quad, SHOW_FRAG);
   if (!passes || !show) return null;
   const plain = (): WebGLTexture => createTexture(gl, gl.NEAREST);
-  return { gl, quad, show, keeper: createBakeKeeper(gl, passes), joined: createJoinedBake(gl, passes), living: openLiving(gl, quad), textures: { picture: plain(), mask: plain(), entries: plain(), palette: plain(), tones: plain() } };
+  return { gl, quad, show, keeper: createBakeKeeper(gl, passes), joined: createJoinedBake(gl, passes), joinedRooms: createJoinedBake(gl, passes), living: openLiving(gl, quad), textures: { picture: plain(), mask: plain(), entries: plain(), palette: plain(), tones: plain() } };
 };
 
 export { openGroundGl };

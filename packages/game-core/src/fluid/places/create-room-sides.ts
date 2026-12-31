@@ -7,7 +7,7 @@ import { SIDE_STATE } from './room-sides.constants';
 import type { BesideRoom, RoomSides, ShownRoom } from './room-sides.type';
 import { sidesNow } from './sides-now';
 
-const moved = ({ place, sleeper, x, y, part }: ShownRoom, right: number, down: number): ShownRoom => ({ place, sleeper, x: x + right, y: y + down, part: { ...part, x: part.x + right, y: part.y + down } });
+const moved = ({ place, sleeper, x, y, part }: ShownRoom, right: number, down: number): ShownRoom => ({ place, sleeper, x: x + right, y: y + down, part: { ...part, x: part.x + right, y: part.y + down }, share: 1 });
 
 const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
   const beside = new Map<number, BesideRoom>(), refused = new Set<number>(), now: { further: readonly ShownRoom[]; seen: readonly ShownRoom[] } = { further: [], seen: [] };
@@ -22,9 +22,9 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
     beside.delete(side);
   };
 
-  const shownBeside = (): readonly ShownRoom[] => sidesNow(core).flatMap(({ state, part }, side) => {
+  const shownBeside = (): readonly ShownRoom[] => sidesNow(core).flatMap(({ state, part, share }, side) => {
     const room = beside.get(side);
-    return room && isThere(room) && state === SIDE_STATE.shown ? [{ ...room, part }] : [];
+    return room && isThere(room) && state === SIDE_STATE.shown ? [{ ...room, part, share }] : [];
   });
 
   const load = (side: number, picture: PictureNow, covering: number | null): boolean => {

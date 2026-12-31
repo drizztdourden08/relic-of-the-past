@@ -16,6 +16,7 @@ import { createAirDrift } from './create-air-drift';
 import { createArrival } from './create-arrival';
 import { createJoinedPlaces } from './create-joined-places';
 import { createLivePlaces } from './create-live-places';
+import { joinsRooms } from './joined-rooms';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
 import { framePlaces } from './frame-places';
@@ -84,7 +85,8 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       state.hour = isStorm ? WET_NIGHT_HOUR : hour;
       state.shownHour = shownHour(frame, { hour: state.hour, isStorm });
       if (room) return drawInside(frame, room);
-      inside.rest();
+      if (joinsRooms()) inside.leave();
+      else inside.rest();
       follow(frame);
       const mood = moodNow(frame.project, frame.core, { mode: frame.clock.mode, hour: state.hour }) ?? state.mood;
       if (state.strength > 0 && mood) {

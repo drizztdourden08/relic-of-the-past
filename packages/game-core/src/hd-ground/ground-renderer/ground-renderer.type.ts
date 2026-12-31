@@ -66,6 +66,7 @@ interface GroundGl {
   show: GlPass;
   keeper: BakeKeeper;
   joined: JoinedBake;
+  joinedRooms: JoinedBake;
   living: Living | null;
   textures: GroundTextures;
 }

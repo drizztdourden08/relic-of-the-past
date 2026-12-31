@@ -17,6 +17,7 @@ interface LandPiece {
 interface JoinedLand {
   window: Rect;
   scene: LightScene;
+  isInside?: boolean;
 }
 
 type LandReach = 'full' | 'near';

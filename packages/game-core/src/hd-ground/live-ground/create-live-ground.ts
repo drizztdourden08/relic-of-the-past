@@ -4,6 +4,7 @@ import { nextLands } from '../../next-land';
 import type { NextLand } from '../../next-land';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
+import { joinsRooms } from '../../shadow-casting/live-scene/joined-rooms';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
 import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
 import { createCuts } from '../ground-cuts';
@@ -12,6 +13,7 @@ import type { GroundScene } from '../ground-renderer';
 import type { GroundParts } from '../ground-surfaces';
 import { createGroundLife } from './create-ground-life';
 import { createGroundStore } from './create-ground-store';
+import { createJoinedRoomGround } from './create-joined-room-ground';
 import { createJoinedGround } from './create-joined-ground';
 import { landNow } from './land-now';
 import { ENTRY_BYTES, LEFT_ALONE, ROOM_KEYS } from './live-ground.constants';
@@ -26,7 +28,7 @@ const canShow = ({ core, colors, parts }: GroundLook): boolean =>
   core.isFresh && showsAny(parts, core.room !== null) && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const createLiveGround = (): LiveGround => {
-  const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts(), joined = createJoinedGround();
+  const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts(), joined = createJoinedGround(), rooms = createJoinedRoomGround();
   const now: { ahead: readonly NextLand[]; from: number; area: number; sinceAhead: number } = { ahead: [], from: NO_AREA, area: NO_AREA, sinceAhead: 0 };
 
   const look = (core: CoreLightFrame, land: LandNow, time: number): void => {
@@ -55,6 +57,7 @@ const createLiveGround = (): LiveGround => {
     rest: () => {
       store.clear();
       joined.rest();
+      rooms.rest();
     },
     isLeftAlone: () => LEFT_ALONE.has(now.area),
     follow: (wanted) => {
@@ -66,6 +69,8 @@ const createLiveGround = (): LiveGround => {
       const { core, colors, parts, hasShades, project, hour, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
       if (!land) return null;
       if (!land.isRoom && joinsLands(core.mainModule, joined.isShown())) return joinedScene(wanted);
+      if (land.isRoom && joinsRooms()) return { joined: rooms.follow(wanted), shown: [], ahead: [], mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted), shade: NO_SHADE };
+      rooms.rest();
       joined.rest();
       if (land.isRoom) now.ahead = [];
       if (core.submodule === 0) now.from = land.key;

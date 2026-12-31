@@ -7,13 +7,14 @@ import { useHdWaterFeed } from './useHdWaterFeed';
 import { useHdWaterLoop } from './useHdWaterLoop';
 import { useHdWeatherLoop } from './useHdWeatherLoop';
 import type { PictureEffectsParams } from './usePictureEffects.type';
+import { useLitCover } from './useLitCover';
 import { useSeasonSnow } from './useSeasonSnow';
 import { useSeasons } from './useSeasons';
 import { useShadowCastingLoop } from './useShadowCastingLoop';
 import { useWindLoop } from './useWindLoop';
 
 const usePictureEffects = (params: PictureEffectsParams): void => {
-  const { hasLight, hasGround, hasHoles, hasSeasons, hasWater, hasWeather, status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef } = params;
+  const { hasLight, hasGround, hasHoles, hasSeasons, hasWater, hasWeather, hasCover, status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef } = params;
   const roomWaterRef = useRef<RoomWater | null>(null), shared = { status, canvasKey, canvasRef };
   useWindLoop(status, [hasLight, hasGround, hasSeasons, hasWater, hasWeather].some(Boolean));
   const ground = useHdGround({ ...shared, isWanted: hasGround, fxCanvasRef, groundCanvasRef });
@@ -24,6 +25,7 @@ const usePictureEffects = (params: PictureEffectsParams): void => {
   useShadowCastingLoop({ ...shared, isWanted: hasLight, pictureNow, plainNow, fxCanvasRef, shadowCanvasRef, roomWaterRef });
   useHdWaterLoop({ ...shared, isWanted: hasWater, pictureNow, shadowCanvasRef, waterCanvasRef, roomWaterRef });
   useHdWeatherLoop({ ...shared, isWanted: hasWeather, pictureNow, waterCanvasRef, weatherCanvasRef });
+  useLitCover({ ...params, isWanted: hasCover });
 };
 
 export { usePictureEffects };

@@ -60,6 +60,7 @@ interface PastRoom {
 }
 
 interface LiveRoom {
+  leave: () => void;
   draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
   rest: () => void;
 }
@@ -108,6 +109,7 @@ interface LiveState {
 }
 
 interface LivePlace {
+  beside?: number;
   area: number;
   project: ShadowCastingProject;
   scene: LightScene;

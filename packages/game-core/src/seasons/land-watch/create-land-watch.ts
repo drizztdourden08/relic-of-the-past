@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { areaTilesNow, besideTiles, isFlying, isLandLoading, joinsLands, landsAround, layersReady } from '../../fluid/place-tiles';
+import { areaTilesNow, besideKnown, besideTiles, isFlying, isLandLoading, joinsLands, landsAround, layersReady, waitsForBeside } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import { nextLands } from '../../next-land';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
@@ -34,8 +34,8 @@ const createLandWatch = <Land extends { area: number }>(name: string, lands: Sea
     const tiles = areaTilesNow(core, area, missing === undefined);
     if (!tiles) return;
     palettes.set(area, tiles.cgram.slice());
-    const order = { area, tiles, project, ...(hasLeaves === undefined ? {} : { hasLeaves: hasLeaves && !isFlying() }), beside: [] };
-    if (!lands.holds(order)) lands.of({ ...order, beside: besideTiles(core, area) });
+    const order = { area, tiles, project, ...(hasLeaves === undefined ? {} : { hasLeaves: hasLeaves && !isFlying() }), beside: [], besideCount: besideKnown(core, area) };
+    if (!waitsForBeside(area) && !lands.holds(order)) lands.of({ ...order, beside: besideTiles(core, area) });
   };
 
   const known = ({ area }: WatchView['core']): readonly Land[] => [...new Set([area, now.area, ...now.ahead])].flatMap((one) => lands.find(one) ?? []);

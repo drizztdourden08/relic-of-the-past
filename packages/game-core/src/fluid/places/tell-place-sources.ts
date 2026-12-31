@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { placeSources } from '../place-tiles';
+import type { Flight } from '../flight';
 import type { Neighbours } from './create-neighbours.type';
 import type { PlacesParts } from './create-places.type';
 import { pictureNow } from './picture-now';
 
-const tellPlaceSources = ({ core, sleepers, isOpen, flight }: PlacesParts, neighbours: Neighbours): void => {
+const tellPlaceSources = ({ core, sleepers, isOpen }: PlacesParts, neighbours: Neighbours, flight: Flight): void => {
   placeSources.live = (area) => sleepers.at(area)?.core ?? null;
   placeSources.isOpen = isOpen;
   placeSources.view = () => {
@@ -12,7 +13,6 @@ const tellPlaceSources = ({ core, sleepers, isOpen, flight }: PlacesParts, neigh
     return { left: x, top: y, right: x + width, bottom: y + height };
   };
   placeSources.ahead = () => flight.lands();
-  placeSources.soon = () => flight.soon();
   placeSources.around = (by) => neighbours.around(pictureNow(core), by);
 };
 

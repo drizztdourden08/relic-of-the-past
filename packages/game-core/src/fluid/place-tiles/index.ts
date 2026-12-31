@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind barrel */
 export { areLandsReady } from './are-lands-ready';
 export { areaTilesNow } from './area-tiles-now';
+export { besideKnown } from './beside-known';
 export { besideTiles } from './beside-tiles';
 export { isFlying } from './is-flying';
 export { isLandLoading } from './is-land-loading';
@@ -11,3 +12,4 @@ export { layersReady } from './layers-ready';
 export { openBeside } from './open-beside';
 export { placeSources } from './place-sources';
 export { placeTiles } from './place-tiles';
+export { waitsForBeside } from './waits-for-beside';

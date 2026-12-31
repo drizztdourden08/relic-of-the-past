@@ -21,7 +21,7 @@ const createSleepers = (core: TrueCore, seconds: readonly SecondCore[]): Sleeper
     return Object.assign(sleeper, { place, pixels, frame, usedAt: count.uses });
   };
   const release = (place: number): void => { const sleeper = at(place); if (sleeper) sleeper.place = null; };
-  return { at, copy, release };
+  return { at, copy, release, free: (index) => { const sleeper = all[index]; if (sleeper) sleeper.place = null; } };
 };
 
 export { createSleepers };

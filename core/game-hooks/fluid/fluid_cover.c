@@ -8,26 +8,64 @@
 #include <stdlib.h>
 #include "fluid_sight.h"
 
-enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14 };
+enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14, kSamePixel = 128, kHudMark = 0xffff, kMost = 255, kHost_WithLight = 2 };
 #define kPi 3.14159265f
 
-static uint32 *s_cover;
+static uint32 *s_cover, *s_shares;
+static bool s_by_host, s_is_lit;
 static int s_width, s_height;
 static FluidCover s_now;
 static uint32 s_began;
 static bool s_open = true;
+static int s_dark;
 static uint8 s_owner[kPpuXPixels];
 
 // The buffer for the picture of the old place, |width| x |height| pixels (BGRA).
-EMSCRIPTEN_KEEPALIVE
-int WasmFluidCover(int width, int height) {
+static bool MakeRoom(int width, int height) {
   if (width != s_width || height != s_height || s_cover == NULL) {
-    free(s_cover);
+    free(s_cover), free(s_shares);
     s_cover = calloc((size_t)width * height, sizeof(uint32));
-    s_width = s_cover ? width : 0, s_height = s_cover ? height : 0;
+    s_shares = calloc((size_t)width * height, sizeof(uint32));
+    const bool both = s_cover != NULL && s_shares != NULL;
+    s_width = both ? width : 0, s_height = both ? height : 0;
   }
-  return (int)(uintptr_t)s_cover;
+  return s_width != 0;
 }
+
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidCover(int width, int height) { return MakeRoom(width, height) ? (int)(uintptr_t)s_cover : 0; }
+
+// With light or drawn ground on, the host lays the finished old picture and the black of the unseen over the finished
+// new one, and the line stays the new place's own. For every pixel it gets the share of the old place, how much of
+// the black over the new one is gone, and which pixel of the old one to show: across and down, 128 for the same one.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidCoverShares(int by_host, int width, int height) {
+  s_by_host = by_host != 0 && MakeRoom(width, height);
+  s_is_lit = s_by_host && by_host == kHost_WithLight;
+  return s_by_host ? (int)(uintptr_t)s_shares : 0;
+}
+
+// How bright the old place still is, 0 to 256.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidCoverBright(void) { return s_dark; }
+
+// A dark room is drawn by the host's light, black where no lamp reaches. So it can lie open like any other.
+bool Fluid_LightDrawsDark(void) { return s_is_lit; }
+
+bool Fluid_HostCovers(void) { return s_by_host && !Fluid_IsSleeping() && s_width == 256 + 2 * g_zenv.ppu->extraLeftRight; }
+
+// The priority nibbles of the HUD's layer (light_scene_mask.c).
+static bool IsHud(uint16 shown) {
+  int priority = shown >> 12;
+  return priority == 1 || priority == 3 || priority == 15;
+}
+
+static uint32 ShareWord(int share, int across, int down) {
+  return (uint32)(share | kMost << 8 | (kSamePixel + clampi(across, -kSamePixel, 127)) << 16) | (uint32)(kSamePixel + clampi(down, -kSamePixel, 127)) << 24;
+}
+
+// Where the new picture stays on top. The HUD is marked, so the host does not show a second one from the old picture.
+static uint32 AboveWord(uint16 shown) { return ShareWord(0, 0, 0) | (IsHud(shown) ? (uint32)kHudMark << 16 : 0); }
 
 void Fluid_CoverStart(const FluidCover *cover) {
   s_now = *cover;
@@ -66,12 +104,6 @@ void GameHook_FluidCoverEnd(void) {
   if (g_light_owner_line == s_owner) g_light_owner_line = NULL;
 }
 
-// The priority nibbles of the HUD's layer (light_scene_mask.c).
-static bool IsHud(uint16 shown) {
-  int priority = shown >> 12;
-  return priority == 1 || priority == 3 || priority == 15;
-}
-
 bool Fluid_StandsAbove(uint16 shown, const uint8 *owner) { return IsHud(shown) || (owner != NULL && IsPlayer(*owner)); }
 
 static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
@@ -84,8 +116,10 @@ static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
 }
 
 // Both places waver from side to side, most in the middle of the change, and the old one goes over into the new.
-static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, const uint32 *old, int row, float t) {
+static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row, float t) {
   static uint32 own[kPpuXPixels];
+  const uint32 *old = s_cover + (size_t)row * s_width;
+  uint32 *shares = s_shares + (size_t)row * s_width;
   const float swing = kWaveWidth * sinf(t * kPi);
   const int shift = (int)(swing * sinf(row * 0.11f + t * 21));
   const int share = (int)(kFull * Smooth(t * 1.6f - 0.3f));
@@ -94,7 +128,9 @@ static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, cons
     if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
     const int from = clampi(i + shift, 0, s_width - 1);
     const bool above = Fluid_StandsAbove(shown[from], owner != NULL ? &owner[from] : NULL);
-    line[i] = Mix(above ? old[from] : own[from], old[from], share, kFull);
+    shares[i] = ShareWord((kFull - share) * kMost / kFull, from - i, 0);
+    if (s_by_host) line[i] = above ? line[i] : own[from];
+    else line[i] = Mix(above ? old[from] : own[from], old[from], share, kFull);
   }
 }
 
@@ -108,13 +144,16 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
   float t = passed < 0 ? 0 : (float)passed / s_now.frames, grown = Smooth(t * 0.95f);
   float radius = kFirstRing * Smooth(t * 5) + kWholePicture * grown * sqrtf(sqrtf(grown));
   int dark = (int)(kFull * (1 - Smooth(t * 100 / kDarkShare)));
+  s_dark = dark;
   float scale = 1 + s_now.zoom / 100.0f * Smooth(t);
   int middle_x = s_now.x - view_x + ppu->extraLeftRight, middle_y = s_now.y - view_y + ppu->extraTopBottom;
   int old_row = middle_y + (int)((row - middle_y) / scale);
   float dy = (float)(row - middle_y) * 1.15f;
-  const uint32 *old = s_cover + (size_t)clampi(old_row, 0, s_height - 1) * s_width;
+  old_row = clampi(old_row, 0, s_height - 1);
+  const uint32 *old = s_cover + (size_t)old_row * s_width;
+  uint32 *shares = s_shares + (size_t)row * s_width;
   if (s_now.look == kFluidCover_Waves) {
-    WaveLine(line, shown, owner, s_cover + (size_t)row * s_width, row, t);
+    WaveLine(line, shown, owner, row, t);
     return;
   }
   for (int i = 0; i < s_width; i++) {
@@ -122,7 +161,10 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
     float dx = (float)(i - middle_x);
     int from = middle_x + (int)(dx / scale);
     int share = (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
-    if (share < kFull) line[i] = Mix(line[i], old[clampi(from, 0, s_width - 1)], share, dark);
+    if (share >= kFull) continue;
+    from = clampi(from, 0, s_width - 1);
+    shares[i] = (shares[i] & kMost << 8) | (ShareWord((kFull - share) * kMost / kFull, from - i, old_row - row) & ~(uint32)(kMost << 8));
+    if (!s_by_host) line[i] = Mix(line[i], old[from], share, dark);
   }
 }
 
@@ -130,6 +172,11 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
 void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
   const int first = kPpuExtraLeftRight - g_zenv.ppu->extraLeftRight;
   const uint8 *owner = g_light_owner_line != NULL ? g_light_owner_line + first : NULL;
-  if (Fluid_VeilIsOn()) Fluid_VeilLine(line, shown + first, owner, row);
+  if (row == 0) s_dark = kFull;
+  uint32 *shares = Fluid_HostCovers() && row >= 0 && row < s_height ? s_shares + (size_t)row * s_width : NULL;
+  for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i]);
+  if (Fluid_VeilIsOn()) Fluid_VeilLine(line, shown + first, owner, row, shares);
   CoverLine(line, shown + first, owner, row);
 }
+
+void Fluid_CoverForget(void) { s_open = true; }

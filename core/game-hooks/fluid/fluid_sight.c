@@ -117,7 +117,7 @@ void Fluid_SightFrame(void) {
     if (!Meets(own, QuarterRect(q)) && !Meets(picture, QuarterRect(q))) s_quarter_seen[q] = false;
   for (int i = 0; i < kFluid_Sides; i++)
     if (s_side[i].ready && !Meets(picture, s_side[i].part)) s_side[i].seen = s_side[i].ready = false;
-  if (Fluid_ShownFrames() % kLookEvery || hdr_dungeon_dark_with_lantern || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
+  if (Fluid_ShownFrames() % kLookEvery || (hdr_dungeon_dark_with_lantern && !Fluid_LightDrawsDark()) || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
   for (int i = 0; i < kFluid_Sides; i++)
     if (!s_side[i].seen) LookAtSide(i);
   LookAtHalves();
@@ -157,15 +157,17 @@ bool Fluid_SeesBeyond(void) {
   return false;
 }
 
-// For the host, five numbers a side (right, left, down, up). First: 0 nothing to do, 1 the room behind it is
-// wanted, 2 it is there. Then what of it is uncovered: left, top, width and height in pixels of the world.
+// For the host, six numbers a side (right, left, down, up). First: 0 nothing to do, 1 the room behind it is
+// wanted, 2 it is there. Then what of it is uncovered: left, top, width and height in pixels of the world, and how much of
+// the black is gone, 0 to 256.
 EMSCRIPTEN_KEEPALIVE
 int WasmFluidSides(void) {
-  static int32 out[kFluid_Sides][5];
+  static int32 out[kFluid_Sides][6];
   for (int i = 0; i < kFluid_Sides; i++) {
     const Side *side = &s_side[i];
     out[i][0] = side->ready ? 2 : side->seen;
     out[i][1] = side->part.x, out[i][2] = side->part.y, out[i][3] = side->part.w, out[i][4] = side->part.h;
+    out[i][5] = side->ready ? ShareSince(side->since) : 0;
   }
   return (int)(uintptr_t)out;
 }
@@ -189,3 +191,5 @@ void WasmFluidUncover(int side, int x, int y, int width, int height) {
 }
 
 int Fluid_WayOf(int side) { return s_side[side].cell; }
+
+void Fluid_SightForget(void) { s_room = kOutside; }
