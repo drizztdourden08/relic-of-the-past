@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { DOOR_LAMP } from './height-scene.constants';
-import type { GroundBase, SceneDraft, SceneLamp } from './height-scene.type';
+import type { GroundBase, SceneDraft } from './height-scene.type';
+import type { SceneLamp } from './scene-lamp.type';
 
 const doorLamp = (lamp: SceneLamp, { width, height, footing, rise }: SceneDraft, { heights, faces }: GroundBase): SceneLamp => {
   const col = Math.floor(lamp.x), cell = lamp.y * width + col, isOnObject = (footing[cell] ?? 0) > 0;

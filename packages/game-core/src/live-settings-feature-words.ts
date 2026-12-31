@@ -3,6 +3,7 @@ import { palaceInPlay } from './seed-palace';
 import type { GameSettings } from '@rotp/features';
 import { BUNDLE_FIXES, controlSchemeOf, hostDrawnHud } from '@rotp/features';
 import { effectiveFeatureIds } from './live-settings-gate';
+import { liveSettingsState } from './live-settings/live-settings-state';
 import { rendersWide } from './ratio-capability';
 import { offscreenEnemyMode } from './settings';
 import { BUG_FIX_WORD_FEATURES2, FEATURES2_FLAGS, JA_GRAPHICS_KEYS, LANG_GRAPHICS_KEYS, PLAIN_FEATURE_KEYS } from './live-settings-feature-words.constants';
@@ -11,7 +12,7 @@ const modernControlsWanted = (s: GameSettings): boolean =>
   controlSchemeOf(s) === 'modern' && !s.vanillaSafe;
 
 const hostMenuWanted = (s: GameSettings): boolean =>
-  !s.vanillaSafe && hostDrawnHud(s.hudStyle);
+  !s.vanillaSafe && hostDrawnHud(s.hudStyle) && liveSettingsState.hudPictures;
 
 const bugFixWords = (effective: Set<string>): { features1: number; features2: number } => {
   let features1 = 0;

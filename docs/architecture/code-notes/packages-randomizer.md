@@ -970,6 +970,8 @@ The world is rebuilt from the placement's own frozen record and the locations ar
 
 `heldItems` is what the player holds. A gift from another world, a cheat grant, or a pickup whose location was never detected all put an item in hand that no completed location accounts for. Each item is a floor over what the completed locations gave, never an addition: a crystal in hand is the same crystal its finished dungeon handed over (adding them once read four crystals as eight). Listed twice means at least two are held, which is how a counted item such as a small key is handed over. `completedCheckIds` lets the acts among the completed checks be read as acts (`events/`); absent means no record is attached and every act falls back to the capability that would perform it. `computePlacementAvailability` is the availability half alone.
 
+Three marks travel in the held list beside the items, because a set of item ids cannot say how many. `held-hearts:` is the heart count. `held-bottles:` is the number of bottles in the save, whatever they hold, and replaces every other bottle count. `held-gift:` is one item another world sent: it adds a copy, because no location of this world accounts for it. A gift that the save already names as held is not added twice, so a crystal stays one crystal.
+
 ## packages/randomizer/src/public-api/
 
 Each folder is one concept of the package's public surface, and the package `index.ts` only star re-exports them. The split exists to keep the entry barrel under the barrel line cap, so a name moves between folders without changing what the package exports. Add a new export to the folder of its concept, and add a folder when a concept has none. The folders are `delivery`, `overrides`, `placement`, `world-model`, `world-options` and `world-progression`; the three `world-` folders re-export the world model.
@@ -2143,6 +2145,8 @@ The seed table: every value a seeded rule reads, as one world settled it. The ru
 ## packages/randomizer/src/world/rules/seeded-price/
 
 A price as a seeded tree: the rule the shop price writes for one price, with the price itself read off the world's seed table. The tree branches on the currency the table holds and reads the amount, the item or the bottle content from it, so one tree stands for every price a seed may roll, and a `none` currency asks nothing, which is what a slot with no price reads as. Each branch is the literal rule the plain price tree writes for that currency, so a table holding price P answers exactly as the plain tree for P does. `seedKey` names the seed-table entries this game's seeded rules read; `priceField` names the fields one price spreads over, each under the price's own prefix. The counted currencies are each read by the helper their capacity answers to. The bottle branch asks for the vessels, then the seller of a content that is bought.
+
+A price that asks for an item asks to see it, so holding it is enough. `has` means held and usable, and an item that spends magic is not usable on an empty magic bar. The tracker's world (`pricesAskHeld`) therefore counts such an item as held (`shown-item-node.ts`). The fill keeps the stricter `has`: the same seed number still makes the same seed, and the world file for Archipelago does not change.
 
 ## packages/randomizer/src/world/rules/shop-prices/
 

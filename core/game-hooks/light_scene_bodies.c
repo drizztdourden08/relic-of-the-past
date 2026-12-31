@@ -139,6 +139,17 @@ static void NameOvals(void) {
   }
 }
 
+// A draw of ours that makes several figures says itself which entry is whose (ReplaceWatch_Figure).
+static void NameFigures(void) {
+  for (int slot = 0; slot < kSlots; slot++) {
+    int height;
+    const uint8 figure = ReplaceWatch_FigureOf(slot, &height);
+    if (!figure) continue;
+    s_body[slot] = figure;
+    s_height[slot] = (int16)height;
+  }
+}
+
 void LightBodies_Begin(const Ppu *ppu) {
   memset(s_body, kLightBody_Whole, sizeof(s_body));
   memset(s_next, 0, sizeof(s_next));
@@ -149,6 +160,7 @@ void LightBodies_Begin(const Ppu *ppu) {
   NameLarge();
   NameSmall();
   NameOvals();
+  NameFigures();
 }
 
 uint8 LightBodies_Of(int slot) { return s_body[slot]; }

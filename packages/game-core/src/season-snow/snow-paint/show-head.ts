@@ -31,6 +31,7 @@ const uint BODY = 6u;
 const int MEADOW = 0;
 const int PAVED = 2;
 const int TALL = 3;
+const int FREE = 9;
 const int TUFT_INK = 0x93;
 const float TUFT_ROWS = 14.0;
 const float NOWHERE = -5000.0;
