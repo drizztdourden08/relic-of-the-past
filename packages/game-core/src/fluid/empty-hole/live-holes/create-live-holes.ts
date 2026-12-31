@@ -12,7 +12,7 @@ const createLiveHoles = (): LiveHoles => {
   const keeper = createRoomKeeper();
   return {
     follow: (look) => {
-      const { core: { isFresh, mask, room }, colors: { brightness, palette }, left, top, time, below } = look;
+      const { core: { isFresh, mask, room }, colors: { brightness, palette }, left, top, time, drawnBox, below } = look;
       if (!room || !isFresh || keepsGameBlack(room)) return null;
       const known = keeper.roomNow(room), { holes, index } = known;
       const corner = [left - (index % ROOM_GRID) * ROOM_PIXELS, top - Math.floor(index / ROOM_GRID) * ROOM_PIXELS] as const;
@@ -20,7 +20,7 @@ const createLiveHoles = (): LiveHoles => {
       const light = wallLight(holes, palette);
       known.brightest = Math.max(known.brightest, light);
       const share = known.brightest > 0 ? light / known.brightest : 0;
-      return { room: holes, mood: holeMoodOf(index), mask, palette, corner, camera: [left, top], bright: share * brightness, step: Math.floor(time / STEP_MS), below };
+      return { room: holes, mood: holeMoodOf(index), mask, palette, corner, drawnBox, camera: [left, top], bright: share * brightness, step: Math.floor(time / STEP_MS), below };
     },
     rest: keeper.clear,
   };

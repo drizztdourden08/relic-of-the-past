@@ -10,6 +10,7 @@ interface HoleLook {
   left: number;
   top: number;
   time: number;
+  drawnBox: HoleScene['drawnBox'];
   below: FloorBelow | null;
 }
 

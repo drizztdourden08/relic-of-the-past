@@ -17,6 +17,7 @@ interface HoleScene {
   mask: FrameMask;
   palette: Uint16Array;
   corner: readonly [x: number, y: number];
+  drawnBox: readonly [left: number, top: number, right: number, bottom: number];
   camera: readonly [x: number, y: number];
   bright: number;
   step: number;

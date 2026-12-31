@@ -71,6 +71,7 @@ void Fluid_NoteLeaving(uint16 place);
 FluidLeftPlace *Fluid_LeftPlace(uint16 place);
 uint16 Fluid_BlockOf(int k);  // 0xffff for what does not belong to the place
 bool Fluid_WalkHome(const FluidLeftSprite *s, int frames, int *x, int *y);  // true once it is home
+bool Fluid_IsThing(int type);     // a trap or another thing that does not live: it goes on as the game loads it
 bool Fluid_IsPassingDrop(int k);  // something to pick up that does not lie there for good
 
 // fluid_return.c

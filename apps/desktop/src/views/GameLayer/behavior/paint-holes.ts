@@ -14,7 +14,11 @@ const paintHoles = ({ renderer, live, picture, time }: HoleFrame): HoleScene | n
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport) return null;
   const { viewLeft, viewTop } = viewOrigin(viewport);
-  const scene = live.follow({ core, colors, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, time, below: floorBelow() });
+  const { blackLeft, blackTop, blackRight, blackBottom } = viewport, { width, height } = core.mask;
+  const scene = live.follow({
+    core, colors, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, time, below: floorBelow(),
+    drawnBox: [blackLeft, blackTop, width - blackRight, height - blackBottom],
+  });
   return scene && renderer.render(picture, scene) ? scene : null;
 };
 
