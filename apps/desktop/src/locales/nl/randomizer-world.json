@@ -38,7 +38,7 @@
   "desc.death_link": "Een dood stuurt ook alle anderen in de sessie de dood in.",
   "desc.dungeon_prize_shuffle": "Hangers en kristallen gaan tussen dungeons heen en weer.",
   "desc.flute_dig_spot": "De seed kiest de tegel in het Spookbos waar de schep het voorwerp opgraaft. Uit: het blijft op de oorspronkelijke tegel.",
-  "desc.four_sword_palace": "Voegt de extra dungeon van de GBA-versie en zijn vijf locaties toe aan de seed. Vereist een geïmporteerde GBA-ROM en de instelling Extra dungeon.",
+  "desc.four_sword_palace": "Voegt de extra dungeon van de GBA-versie en zijn locaties toe aan de seed. Vereist een geïmporteerde GBA-ROM.",
   "desc.heart_cap": "Harten die een lagere limiet uit de seed haalt, komen terug als rupees om op te rapen.",
   "desc.hints": "De telepathische tegels en de vertellers van de Donkere Wereld vertellen je waar voorwerpen liggen. Aan mengt er zinnen zonder hint door, Volledig geeft alleen hints.",
   "desc.include_npc_checks": "Beloningen van personages, bazen en verhaalgebeurtenissen gaan de hussel in.",

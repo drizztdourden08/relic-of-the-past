@@ -660,6 +660,7 @@ void AncillaAdd_FireRodShot(uint8 type, uint8 y) {  // 8880b3
       ancilla_step[j] = 1;
       ancilla_timer[j] = 31;
       ancilla_numspr[j] = 8;
+      if (type != 1) GameHook_ShotBlocked(kTool_FireRod);
       j = link_direction_facing >> 1; // wtf
       Ancilla_Sfx2_Pan(j, 0x2a);
     }
@@ -954,7 +955,7 @@ void Ancilla02_FireRodShot(int k) {  // 8886d2
       ancilla_dir[k] &= ~0xC;
       if (((byte_7E0333 = ancilla_L[k]) & 0xf0) == 0xc0 || ((byte_7E0333 = ancilla_tile_attr[k]) & 0xf0) == 0xc0)
         Dungeon_LightTorch();
-      GbaAlttp_ShotBreaksPot(k);
+      GameHook_ShotReaches(kTool_FireRod, k);
     }
     FireShot_Draw(k);
   } else {
@@ -1392,8 +1393,7 @@ void Ancilla05_Boomerang(int k) {  // 8890fc
   // endif_2
   if (ancilla_G[k] && !(frame_counter & 1))
     AncillaAdd_SwordChargeSparkle(k);
-  if (ancilla_G[k])
-    GbaAlttp_ShotBreaksPot(k);
+  GameHook_ShotReaches(ancilla_G[k] ? kTool_RedBoomerang : kTool_BlueBoomerang, k);
 
   if (ancilla_item_to_link[k]) {
     if (ancilla_K[k])
@@ -2032,7 +2032,7 @@ void Ancilla09_Arrow(int k) {  // 88a131
   Ancilla_MoveX(k);
   if (link_item_bow & 4 && !(frame_counter & 1))
     AncillaAdd_SilverArrowSparkle(k);
-  if (GbaAlttp_ArrowBreaksPot(k))
+  if (GameHook_ArrowReaches(k))
     return;
   ancilla_S[k] = 255;
   if ((j = Ancilla_CheckSpriteCollision(k)) >= 0) {
@@ -5998,6 +5998,7 @@ uint8 AncillaAdd_Boomerang(uint8 a, uint8 y) {  // 89820f
   } else {
     ancilla_type[k] = 0;
     flag_for_boomerang_in_place = 0;
+    GameHook_ShotBlocked(ancilla_G[k] ? kTool_RedBoomerang : kTool_BlueBoomerang);
     if (ancilla_tile_attr[k] != 0xf0) {
       sound_effect_1 = Ancilla_CalculateSfxPan(k) | 5;
     } else {
