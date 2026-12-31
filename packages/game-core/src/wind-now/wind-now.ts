@@ -15,7 +15,9 @@ const windNow = {
   step: ({ time, middle, mainModule }: WindStep): WindAir => {
     const settings = liveSettingsNow() ?? DEFAULT_SETTINGS, { rain, gloom } = weatherNow.latest();
     const hours = gameTime.tick({ time, dayMinutes: settings.lightDayMinutes, isPlaying: PLAYED_MODULES.has(mainModule) });
-    return wind.next({ hours, time, middle, shower: Math.max(rain, gloom), seed: gameTime.seed(), isSteady: !isPicturePartOn(settings, 'wind') });
+    const air = wind.next({ hours, time, middle, shower: Math.max(rain, gloom), seed: gameTime.seed(), isSteady: !isPicturePartOn(settings, 'wind') });
+    weatherNow.setAir(air);
+    return air;
   },
 };
 
