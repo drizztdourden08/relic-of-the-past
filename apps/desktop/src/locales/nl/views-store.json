@@ -45,5 +45,6 @@
   "kind.hud": "HUD-pakket",
   "kind.sprites": "Sprite-pakket",
   "review.waiting": "{count, plural, one {# pakket wacht op een beoordeling} other {# pakketten wachten op een beoordeling}}",
-  "review.open": "Beoordelingen openen"
+  "review.open": "Beoordelingen openen",
+  "review.count": "{count} te beoordelen"
 }

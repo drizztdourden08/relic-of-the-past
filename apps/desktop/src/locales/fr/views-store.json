@@ -45,5 +45,6 @@
   "kind.hud": "Pack de HUD",
   "kind.sprites": "Pack de sprites",
   "review.waiting": "{count, plural, one {# pack attend une validation} other {# packs attendent une validation}}",
-  "review.open": "Ouvrir les validations"
+  "review.open": "Ouvrir les validations",
+  "review.count": "{count} à valider"
 }

@@ -11,7 +11,7 @@ const usePackReviewsTitleBarItem = (): TitleBarItemSpec | null => {
     kind: 'status',
     label: t('views-store:review.waiting', { count: waiting }),
     icon: 'package',
-    status: String(waiting),
+    status: t('views-store:review.count', { count: waiting }),
     tone: 'info',
     onSelect: openReviewPage,
   };

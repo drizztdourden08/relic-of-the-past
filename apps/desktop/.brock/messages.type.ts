@@ -15401,6 +15401,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-store:kind.sprites': Record<never, never>;
     'views-store:review.waiting': { count: number };
     'views-store:review.open': Record<never, never>;
+    'views-store:review.count': { count: string | number };
     'views-touch-controls:movement.dynamicStick': Record<never, never>;
     'views-touch-controls:movement.fixedStick': Record<never, never>;
     'views-touch-controls:movement.dpad': Record<never, never>;

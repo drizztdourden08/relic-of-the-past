@@ -45,5 +45,6 @@
   "kind.hud": "Pakiet HUD",
   "kind.sprites": "Pakiet sprite'ów",
   "review.waiting": "{count, plural, one {# paczka czeka na ocenę} few {# paczki czekają na ocenę} many {# paczek czeka na ocenę} other {# paczek czeka na ocenę}}",
-  "review.open": "Otwórz oceny"
+  "review.open": "Otwórz oceny",
+  "review.count": "{count} do oceny"
 }

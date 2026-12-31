@@ -45,5 +45,6 @@
   "kind.hud": "Pacchetto HUD",
   "kind.sprites": "Pacchetto di sprite",
   "review.waiting": "{count, plural, one {# pacchetto attende una revisione} other {# pacchetti attendono una revisione}}",
-  "review.open": "Apri le revisioni"
+  "review.open": "Apri le revisioni",
+  "review.count": "{count} da revisionare"
 }

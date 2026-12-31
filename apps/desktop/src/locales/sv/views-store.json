@@ -45,5 +45,6 @@
   "kind.hud": "HUD-paket",
   "kind.sprites": "Sprite-paket",
   "review.waiting": "{count, plural, one {# paket väntar på granskning} other {# paket väntar på granskning}}",
-  "review.open": "Öppna granskningarna"
+  "review.open": "Öppna granskningarna",
+  "review.count": "{count} att granska"
 }
