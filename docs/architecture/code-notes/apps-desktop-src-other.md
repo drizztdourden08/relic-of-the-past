@@ -105,7 +105,7 @@ failed dump never makes a crash worse, and the in-app log still has everything.
 
 ## apps/desktop/src/stream-feed/frame-tap/
 
-The stream page draws the core's picture and none of the host's light, water or weather. While those run, the core leaves things out of the drawn picture (the oval shadows, rain, mist, forest cover), so `wholeFrame` sends a second picture with every effect's arming off. It costs one more draw in the core per frame, only while a page watches and one of the three is on. The picture without the HUD and the source of the blurred frame around a wide picture are drawn the same way; without the latter the frame stays green beside the blue fog of the woods.
+The stream page draws the core's picture and none of the host's light, ground, water or weather. While those run, the core leaves things out of the drawn picture (the oval shadows, the grass over Link's feet, rain, mist, forest cover), so `wholeFrame` sends a second picture with every effect's arming off. It costs one more draw in the core per frame, only while a page watches and one of them is on. The picture without the HUD and the source of the blurred frame around a wide picture are drawn the same way; without the latter the frame stays green beside the blue fog of the woods.
 
 ## apps/desktop/src/studio/
 
