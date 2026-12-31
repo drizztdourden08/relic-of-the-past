@@ -4,9 +4,10 @@ import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { spotsOfKind } from '../ground-cuts';
 import { KIND, kindsInSteps, patchKinds } from '../ground-kinds';
 import { changedCells } from './changed-cells';
+import { isMarked } from './is-marked';
 import { KEPT_GROUNDS, STEP_BUDGET_MS } from './live-ground.constants';
 import type { ComingGround, GroundStore, KnownGround } from './live-ground.type';
-import { isMarked, markOf } from './mark-of';
+import { markOf } from './mark-of';
 
 const createGroundStore = (): GroundStore => {
   const now: { known: KnownGround[]; coming: ComingGround | null } = { known: [], coming: null };
