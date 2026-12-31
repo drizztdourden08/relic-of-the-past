@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { FORGET_MS, FRAME_MS, LARGE_TRAP, LEAST_WAY_PX, SPARK, SPRITE_CAST, STOPPED_MS, TRAP_SIZE } from './ground-blades.constants';
+import { FORGET_MS, FRAME_MS, LARGE_TRAP, LEAST_WAY_PX, LONGEST_WAY_PX, SPARK, SPRITE_CAST, STOPPED_MS, TRAP_SIZE } from './ground-blades.constants';
 import type { FoundTraps, KnownTrap, Point, Trap, TrapHit, TrapLook } from './ground-blades.type';
 import { isWallAhead } from './is-wall-ahead';
 import { sparkBurst } from './spark-burst';
@@ -7,13 +7,15 @@ import { trapPlace } from './trap-place';
 
 const isMoving = (way: Point): boolean => Math.abs(way[0]) + Math.abs(way[1]) >= LEAST_WAY_PX;
 
+const isJump = (way: Point): boolean => Math.abs(way[0]) + Math.abs(way[1]) > LONGEST_WAY_PX;
+
 const turnsBack = (way: Point, before: Point): boolean => way[0] * before[0] + way[1] * before[1] < 0;
 
 const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
   const known = new Map<number, KnownTrap>(), now: { hits: TrapHit[] } = { hits: [] };
 
   const watch = ({ slot, size, at }: Trap, { tiles, time }: TrapLook): void => {
-    const before = known.get(slot), way: Point = before ? [at[0] - before.at[0], at[1] - before.at[1]] : [0, 0];
+    const last = known.get(slot), before = last && isJump([at[0] - last.at[0], at[1] - last.at[1]]) ? undefined : last, way: Point = before ? [at[0] - before.at[0], at[1] - before.at[1]] : [0, 0];
     if (before && isMoving(before.way)) {
       const isStopped = !isMoving(way) && time - before.time >= STOPPED_MS;
       const isHit = size === LARGE_TRAP ? isStopped && isWallAhead(tiles, { at, size }, before.way) : turnsBack(way, before.way);

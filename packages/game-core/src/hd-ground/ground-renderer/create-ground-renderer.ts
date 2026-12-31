@@ -11,7 +11,7 @@ import { uploadScene } from './upload-scene';
 const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null => {
   const ground = openGroundGl(canvas);
   if (!ground) return null;
-  const { gl, quad, show, keeper, textures } = ground;
+  const { gl, quad, show, keeper, textures, blades } = ground;
   return {
     render: (picture, scene) => {
       const { width, height } = 'data' in picture ? canvas : picture;
@@ -34,7 +34,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
       keeper.dispose();
       if (ground.living) closeLiving(gl, ground.living);
       show.dispose();
-      for (const pass of [ground.spikes, ...Object.values(ground.blades)]) pass.dispose();
+      for (const pass of [ground.spikes, blades.brass, blades.hedgehog, blades.sparks]) pass.dispose();
       for (const texture of [textures.picture, textures.mask, textures.entries, textures.palette, textures.tones]) gl.deleteTexture(texture);
       gl.deleteBuffer(quad);
     },
