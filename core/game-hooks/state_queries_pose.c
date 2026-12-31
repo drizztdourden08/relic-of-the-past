@@ -153,6 +153,6 @@ EMSCRIPTEN_KEEPALIVE
 int WasmDevRunFrame(int inputs) {
   if (!(g_wanted_gate_words[0] & kFeatures0_DeveloperTools))
     return 0;
-  ZeldaRunFrame(inputs);
+  ZeldaRunFrame(FileSelectHost_Input(inputs));  // the same way in as the main loop's
   return 1;
 }

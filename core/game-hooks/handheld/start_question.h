@@ -27,6 +27,14 @@ bool ChoiceScreen_Answered(void);
 
 /** Continue, or a new game on a file that has beaten the extra dungeon (new_game_offer.c). */
 bool NewGameOffer_Asks(void);
+// What a page of the host shows of the offer.
+typedef enum OfferPage {
+  kOfferPage_None,
+  kOfferPage_Question,
+  kOfferPage_Waits,  // the question stays on screen while the copy is written, and takes no answer
+  kOfferPage_Refused,
+} OfferPage;
+OfferPage NewGameOffer_Page(void);
 bool NewGameOffer_Answered(void);
 bool NewGameOffer_Waits(void);
 

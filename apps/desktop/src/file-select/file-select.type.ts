@@ -4,7 +4,8 @@ import type { FileSelectFrame, NameGrid } from '@rotp/game-core';
 import type { HudMenuEntry } from '@rotp/hud';
 import type { KeyboardState } from './name-keyboard';
 
-type FilesPageId = 'files' | 'copy-from' | 'copy-to' | 'copy-question' | 'erase-from' | 'erase-question' | 'name' | 'keyboard' | 'start-from';
+type FilesPageId = 'files' | 'copy-from' | 'copy-to' | 'copy-question' | 'erase-from' | 'erase-question' | 'name' | 'keyboard' | 'start-from'
+  | 'new-game' | 'new-game-refused';
 
 type DrawnLook = Exclude<FileSelectLook, 'match' | 'original' | 'original-ja'>;
 
