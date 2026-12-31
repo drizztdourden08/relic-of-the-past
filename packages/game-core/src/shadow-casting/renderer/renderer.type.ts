@@ -77,6 +77,7 @@ interface LightFrame {
   glows: readonly SpriteGlow[];
   weather: FrameWeather;
   clock: FrameClock;
+  drift?: readonly [x: number, y: number];
   time: number;
   strength: number;
 }

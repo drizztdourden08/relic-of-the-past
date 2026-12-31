@@ -7,6 +7,7 @@ import type { CoreRoom } from '../core-frame';
 import { createClock, nightShare, storyHour } from '../day-cycle';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
+import { createAirDrift } from './create-air-drift';
 import { createArrival } from './create-arrival';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
@@ -24,7 +25,7 @@ import { roomHour } from './room-hour';
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer, builder);
-  const mixer = createLightMixer(), clock = createClock();
+  const mixer = createLightMixer(), clock = createClock(), driftAt = createAirDrift();
   const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() });
 
   const follow = ({ project, core, time }: LiveFrame): void => {
@@ -71,7 +72,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       if (state.strength > 0 && mood) {
         state.mood = mood;
         const night = nightShare(state.shownHour ?? state.hour), clouded = cloudedMood(mood, weatherNow.at(frame.time).gloom);
-        renderer.render(outsideFrame(frame, clouded, { state, places: places.list(), mixed: mixer.mix({ ...frame, night }) }));
+        renderer.render(outsideFrame(frame, clouded, { state, places: places.list(), mixed: mixer.mix({ ...frame, night }), drift: driftAt(frame) }));
         return 'outside';
       }
       renderer.clear();

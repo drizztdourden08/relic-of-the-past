@@ -2,12 +2,14 @@
 import type { ShadowMood } from '../../shadow-casting-types';
 import { colorOf } from './color-of';
 import { drawnOf } from './drawn-of';
-import { DUST_COUNT } from './renderer.constants';
+import { DUST_COUNT, DUST_DRIFT } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShownPlace } from './renderer.type';
 
+const ownDrift = (time: number): readonly [x: number, y: number] => [(DUST_DRIFT.x * time) / 1000, (DUST_DRIFT.y * time) / 1000];
+
 const drawDust = ({ gl, dust }: Renderer, frame: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
-  const { view, time, strength } = frame, { slot, scene, place: here } = part;
+  const { view, time, strength, drift = ownDrift(time) } = frame, { slot, scene, place: here } = part;
   const { light } = slot.layers;
   const amount = mood.air.dust * strength;
   if (amount <= 0 || !light) return;
@@ -21,6 +23,7 @@ const drawDust = ({ gl, dust }: Renderer, frame: LightFrame, { part, mood }: { p
   gl.uniform2f(at('u_frame'), view.width, view.height);
   gl.uniform4f(at('u_drawn'), ...drawnOf(frame));
   gl.uniform2f(at('u_size'), scene.width, scene.height);
+  gl.uniform2f(at('u_drift'), ...drift);
   gl.uniform1f(at('u_time'), time / 1000);
   gl.uniform1f(at('u_amount'), amount);
   gl.uniform1f(at('u_pixel'), gl.drawingBufferWidth / view.width);
