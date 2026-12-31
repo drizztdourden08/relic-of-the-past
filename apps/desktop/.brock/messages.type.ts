@@ -7471,6 +7471,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:empty': Record<never, never>;
     'mods:empty.hint': Record<never, never>;
     'mods:by': { author: string | number; version: string | number };
+    'mods:by.change': { author: string | number; have: string | number; version: string | number };
     'mods:level.content': Record<never, never>;
     'mods:level.boxed': Record<never, never>;
     'mods:level.content.note': Record<never, never>;
@@ -7503,9 +7504,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:install-failed': { name: string | number; reason: string | number };
     'mods:ask.install': { name: string | number };
     'mods:ask.install.yes': Record<never, never>;
-    'mods:ask.update': { name: string | number; have: string | number; version: string | number };
+    'mods:ask.update': { name: string | number };
     'mods:ask.update.yes': Record<never, never>;
-    'mods:ask.back': { have: string | number; version: string | number; name: string | number };
+    'mods:ask.back': { name: string | number };
     'mods:ask.back.yes': Record<never, never>;
     'mods:ask.on': { name: string | number };
     'mods:ask.on.yes': Record<never, never>;
@@ -14112,6 +14113,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-data-home:library.roms.description': Record<never, never>;
     'views-data-home:library.sprites.title': Record<never, never>;
     'views-data-home:library.sprites.description': Record<never, never>;
+    'views-data-home:mods.description': Record<never, never>;
     'views-data-home:studios.label': Record<never, never>;
     'views-data-home:studios.characters.title': Record<never, never>;
     'views-data-home:studios.characters.description': Record<never, never>;

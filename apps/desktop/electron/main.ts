@@ -14,6 +14,7 @@ import { ROTP_DATA_DOMAINS } from '../src/storage/data-domains.constants';
 import { installedFileGuard } from './storage/installed-file-guard';
 import { sanctuaryBugReport } from './sanctuary/bug-report';
 import { closeWebRtc } from './lifecycle/close-web-rtc';
+import { crossOutStartNote } from './lifecycle/cross-out-start-note';
 import { keepMuted } from './lifecycle/keep-muted';
 import { endProcess } from './lifecycle/end-in-time';
 import { onReady } from './lifecycle/on-ready';
@@ -24,6 +25,7 @@ app.disableDomainBlockingFor3DAPIs();
 endProcess(app);
 keepMuted(app);
 closeWebRtc(app);
+crossOutStartNote(app);
 
 const updater = createUpdaterMain({ offWhenEnv: LAUNCHER_UPDATES_ENV });
 const modules = mainModules.map((module) => (module.id === updater.id ? updater : module));
