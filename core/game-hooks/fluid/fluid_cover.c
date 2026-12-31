@@ -11,7 +11,8 @@
 enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12 };
 
 static uint32 *s_cover;
-static int s_width, s_height, s_x, s_y, s_frames;
+static int s_width, s_height;
+static FluidCover s_now;
 static uint32 s_began;
 static bool s_open = true;
 static uint8 s_owner[kPpuXPixels];
@@ -27,8 +28,8 @@ int WasmFluidCover(int width, int height) {
   return (int)(uintptr_t)s_cover;
 }
 
-void Fluid_CoverStart(int x, int y, int frames) {
-  s_x = x, s_y = y, s_frames = frames;
+void Fluid_CoverStart(const FluidCover *cover) {
+  s_now = *cover;
   s_began = Fluid_ShownFrames();
   s_open = false;
   if (s_cover != NULL) memset(s_cover, 0, (size_t)s_width * s_height * sizeof(uint32));
@@ -37,7 +38,7 @@ void Fluid_CoverStart(int x, int y, int frames) {
 // A sleeping copy was taken with the cover in it, and never draws it.
 bool Fluid_IsCovered(void) {
   if (Fluid_IsSleeping()) return false;
-  if (!s_open && Fluid_ShownFrames() - s_began >= (uint32)s_frames) s_open = true;
+  if (!s_open && Fluid_ShownFrames() - s_began  >= (uint32)(s_now.delay + s_now.frames)) s_open = true;
   return !s_open;
 }
 
@@ -86,16 +87,21 @@ void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
   if (s_width != 256 + 2 * ppu->extraLeftRight) return;
   int view_x, view_y;
   Fluid_ViewPlace(&view_x, &view_y);
-  float t = (float)(Fluid_ShownFrames() - s_began) / s_frames, grown = Smooth(t * 0.95f);
+  int passed = (int)(Fluid_ShownFrames() - s_began) - s_now.delay;
+  float t = passed < 0 ? 0 : (float)passed / s_now.frames, grown = Smooth(t * 0.95f);
   float radius = kFirstRing * Smooth(t * 5) + kWholePicture * grown * sqrtf(sqrtf(grown));
   int dark = (int)(kFull * (1 - Smooth(t * 100 / kDarkShare)));
-  float dy = (float)(row + view_y - ppu->extraTopBottom - s_y) * 1.15f;
-  const uint32 *old = s_cover + (size_t)row * s_width;
+  float scale = 1 + s_now.zoom / 100.0f * Smooth(t);
+  int middle_x = s_now.x - view_x + ppu->extraLeftRight, middle_y = s_now.y - view_y + ppu->extraTopBottom;
+  int old_row = middle_y + (int)((row - middle_y) / scale);
+  float dy = (float)(row - middle_y) * 1.15f;
+  const uint32 *old = old_row >= 0 && old_row < s_height ? s_cover + (size_t)old_row * s_width : NULL;
   const uint8 *owner = g_light_owner_line != NULL ? g_light_owner_line + kPpuExtraLeftRight - ppu->extraLeftRight : NULL;
   for (int i = 0; i < s_width; i++) {
     if (IsHud(shown[kPpuExtraLeftRight - ppu->extraLeftRight + i]) || (owner != NULL && IsPlayer(owner[i]))) continue;
-    float dx = (float)(i + view_x - ppu->extraLeftRight - s_x);
+    float dx = (float)(i - middle_x);
+    int from = middle_x + (int)(dx / scale);
     int share = (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
-    if (share < kFull) line[i] = Mix(line[i], old[i], share, dark);
+    if (share < kFull) line[i] = Mix(line[i], old != NULL && from >= 0 && from < s_width ? old[from] : 0, share, dark);
   }
 }

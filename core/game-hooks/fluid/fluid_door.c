@@ -23,6 +23,6 @@ bool Fluid_RunDoor(int *shift_x, int *shift_y) {
   for (int i = 0; i < kDoorCap && !IsThrough(); i++) ZeldaRunFrame(0);
   if (!IsThrough()) return false;
   *shift_x = link_x_coord - x, *shift_y = link_y_coord - y;
-  Fluid_CoverStart(link_x_coord + kFluid_FeetX, link_y_coord + kFeetY, kOpenFrames);
+  Fluid_CoverStart(&(FluidCover){ .x = link_x_coord + kFluid_FeetX, .y = link_y_coord + kFeetY, .frames = kOpenFrames });
   return true;
 }

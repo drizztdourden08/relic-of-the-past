@@ -10,7 +10,7 @@
 #include "../dev_teleport.h"
 #include "fluid_state.h"
 
-enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2 };
+enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2, kSpiralStairs = 0x0e };
 
 static int s_sleep, s_walked;
 
@@ -61,6 +61,7 @@ bool GameHook_FluidSleeps(void) {
   TM_copy &= ~kLayerHud;  // the HUD belongs to the true picture alone
   if (left != NULL) WalkHome(left);
   else Sprite_Main();
+  Fluid_ClimbOnOldFloor();
   return true;
 }
 
@@ -80,6 +81,7 @@ int WasmFluidSleepHere(int place) {
     dungeon_room_index = dungeon_room_index2 = (uint16)(place - kFluid_RoomPlace);
     Fluid_RestoreRoomView();
   }
+  if (player_is_indoors && submodule_index == kSpiralStairs) SpiralStairs_MakeNearbyWallsHighPriority_Entering();
   if (!player_is_indoors && Fluid_LeftPlace(overworld_screen_index) == NULL) Fluid_NoteLeaving(overworld_screen_index);
   FallAsleep(kSleep_Left);
   return 1;
