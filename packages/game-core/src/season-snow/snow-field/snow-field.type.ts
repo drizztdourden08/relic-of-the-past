@@ -27,6 +27,7 @@ interface FieldStep {
   bodies: readonly Body[];
   blade: Blade | null;
   bangs: readonly Bang[];
+  isWet: boolean;
   windAt: (x: number, y: number) => MovedAir;
   view: { left: number; top: number; width: number; height: number };
 }
