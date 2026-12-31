@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind data */
+/* @layer bridge-wasm @kind logic */
 import { COAL_FIRE_GLSL } from './coal-fire-glsl';
 import { EMBER_GLSL } from './ember-glsl';
 import { FIRE_COMMON_GLSL } from './fire-common-glsl';
