@@ -7875,6 +7875,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:news.screens': { count: number };
     'path:news.fly': { place: string | number };
     'path:news.not-yet': Record<never, never>;
+    'path:news.needs-trick': { tricks: string | number };
     'path:news.money': Record<never, never>;
     'path:news.key': Record<never, never>;
     'path:news.small-key': { place: string | number };
@@ -8129,6 +8130,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:home.saves.title': Record<never, never>;
     'profiles:home.session.active': Record<never, never>;
     'profiles:home.session.error': Record<never, never>;
+    'profiles:home.session.error-why': { reason: string | number };
     'profiles:home.session.idle': Record<never, never>;
     'profiles:home.session.not-started': Record<never, never>;
     'profiles:home.session.reconnecting': Record<never, never>;
@@ -8712,7 +8714,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:notice.refused.slot-data': Record<never, never>;
     'randomizer-rotp:notice.refused.other-room': Record<never, never>;
     'randomizer-rotp:notice.refused.no-data-package': { game: string | number };
-    'randomizer-rotp:notice.refused.world-version': { world: string | number; app: string | number };
+    'randomizer-rotp:notice.refused.world-older-release': { world: string | number; app: string | number; release: string | number };
+    'randomizer-rotp:notice.refused.world-older': { world: string | number; app: string | number };
+    'randomizer-rotp:notice.refused.world-newer': { world: string | number; app: string | number };
     'randomizer-rotp:notice.death.sent': Record<never, never>;
     'randomizer-rotp:notice.death.took-you': { player: string | number };
     'randomizer-rotp:notice.death.while-down': { player: string | number };
@@ -8748,6 +8752,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:arena.pedestal': { place: string | number; boss: string | number };
     'randomizer-rotp:palace.files-missing': Record<never, never>;
     'randomizer-rotp:palace.vanilla-safe': Record<never, never>;
+    'randomizer-rotp:palace.state.files-missing': Record<never, never>;
+    'randomizer-rotp:palace.state.off': Record<never, never>;
+    'randomizer-rotp:palace.state.vanilla-safe': Record<never, never>;
+    'randomizer-rotp:palace.file.files-missing': Record<never, never>;
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;
@@ -14479,6 +14487,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:notStarted.message': { reason: string | number };
     'views-game-session:notStarted.lobbyWaits': Record<never, never>;
     'views-game-session:notStarted.noGameFiles': Record<never, never>;
+    'views-game-session:notStarted.roomSilent': Record<never, never>;
+    'views-game-session:roomSeed.kept': Record<never, never>;
+    'views-game-session:roomSeed.stopped': { reason: string | number };
     'views-game-session:deleteRom.title': Record<never, never>;
     'views-game-session:deleteRom.message': { romFile: string | number };
     'views-game-session:deleteRom.confirm': Record<never, never>;
@@ -14497,6 +14508,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:runRefused.stateSave': Record<never, never>;
     'views-game-session:runRefused.stateLoad': Record<never, never>;
     'views-game-session:runRefused.turbo': Record<never, never>;
+    'views-game-session:runRefused.seedMissing': Record<never, never>;
     'views-game-session:seedRefused.message': { tables: string | number };
     'views-game-session:seedRefused.whole': Record<never, never>;
     'views-game-session:seedRefused.table.items': Record<never, never>;

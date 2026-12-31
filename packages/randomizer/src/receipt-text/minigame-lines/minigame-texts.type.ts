@@ -9,6 +9,7 @@ interface MinigameTexts {
   archery: string;
   ball: string;
   pots: string;
+  wins: PluralForms;
   cost: string;
   show: string;
   free: string;

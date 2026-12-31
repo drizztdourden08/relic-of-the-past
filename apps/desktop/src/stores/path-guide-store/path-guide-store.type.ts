@@ -19,13 +19,14 @@ interface PathNewsFacts {
 
 interface PathGuideShown extends PathNewsFacts {
   target: string | null;
+  tricks: string;
   news: PathNews;
 }
 
 interface PathGuideState extends PathGuideShown {
   asked: number;
   sold: string | null;
-  ask: (target: string, isOpen: boolean) => void;
+  ask: (target: string, isOpen: boolean, tricks?: string) => void;
   sell: (target: string) => void;
   tell: (news: PathNews, facts?: PathNewsFacts) => void;
   drop: () => void;
