@@ -38,7 +38,7 @@ export type { SlotStatus, SramSlot } from '../../save-file/sram-codec';
 export { SRAM_SLOT_COUNT, slotBlockOffset, validSramSlots } from '../../save-file/sram-slots';
 export { MSU_SIDECAR_SUFFIX, kindDir, msuSidecarPath, saveStem } from '../../save-paths';
 export type { SaveKind } from '../../save-paths';
-export { CURRENT_STATE_FORMAT, appendStamp, checkLoadable, readSnapshotBytes, readStamp, stripStamp } from '../../save-state';
+export { CURRENT_STATE_FORMAT, appendStamp, checkLoadable, readSnapshotBytes, readStamp, stateRoom, stripStamp } from '../../save-state';
 export type { StateStamp } from '../../save-state';
 export { memfsSavePath } from '../../save-states/memfs-save-path';
 export type { AutoSaveInfo, NormalSaveInfo, QuickSaveSlotInfo } from '../../save-types';

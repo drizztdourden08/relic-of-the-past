@@ -8712,6 +8712,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:arena.pedestal': { place: string | number; boss: string | number };
     'randomizer-rotp:palace.files-missing': Record<never, never>;
     'randomizer-rotp:palace.vanilla-safe': Record<never, never>;
+    'randomizer-rotp:palace.state.files-missing': Record<never, never>;
+    'randomizer-rotp:palace.state.off': Record<never, never>;
+    'randomizer-rotp:palace.state.vanilla-safe': Record<never, never>;
+    'randomizer-rotp:palace.file.files-missing': Record<never, never>;
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;

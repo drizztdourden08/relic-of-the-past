@@ -255,5 +255,9 @@
   "arena.beaten-note": "{place}: bossen besegrad ({note})",
   "arena.pedestal": "{place} - Piedestal ({boss})",
   "palace.files-missing": "Den här seeden innehåller De fyra svärdens palats, och filerna till det saknas. Importera en GBA-ROM under Data, ROM:ar.",
-  "palace.vanilla-safe": "Den här seeden innehåller De fyra svärdens palats, och Original säker är på i den här profilen. Slå av Original säker."
+  "palace.vanilla-safe": "Den här seeden innehåller De fyra svärdens palats, och Original säker är på i den här profilen. Slå av Original säker.",
+  "palace.state.files-missing": "Den här sparningen gjordes i De fyra svärdens palats, och filerna till det saknas. Importera en GBA-ROM under Data, ROM:ar och ladda den sedan igen.",
+  "palace.state.off": "Den här sparningen gjordes i De fyra svärdens palats, och palatset är avstängt i den här profilen. Slå på Extra fängelsehåla på sidan GBA i inställningarna och ladda den sedan igen.",
+  "palace.state.vanilla-safe": "Den här sparningen gjordes i De fyra svärdens palats, och Original säker är på i den här profilen. Slå av Original säker och ladda den sedan igen.",
+  "palace.file.files-missing": "Filerna till De fyra svärdens palats saknas. Spelet startar utan palatset, och dina framsteg där finns kvar. Importera en GBA-ROM under Data, ROM:ar."
 }

@@ -255,5 +255,9 @@
   "arena.beaten-note": "{place}: chefe derrotado ({note})",
   "arena.pedestal": "{place} - Pedestal ({boss})",
   "palace.files-missing": "Esta seed inclui o Palácio da Espada Quádrupla, e os arquivos dele estão faltando. Importe uma ROM de GBA em Dados, ROMs.",
-  "palace.vanilla-safe": "Esta seed inclui o Palácio da Espada Quádrupla, e Original seguro está ativado neste perfil. Desative Original seguro."
+  "palace.vanilla-safe": "Esta seed inclui o Palácio da Espada Quádrupla, e Original seguro está ativado neste perfil. Desative Original seguro.",
+  "palace.state.files-missing": "Este save foi feito no Palácio da Espada Quádrupla, e os arquivos dele estão faltando. Importe uma ROM de GBA em Dados, ROMs e carregue de novo.",
+  "palace.state.off": "Este save foi feito no Palácio da Espada Quádrupla, e o palácio está desativado neste perfil. Ative Masmorra extra na página GBA das configurações e carregue de novo.",
+  "palace.state.vanilla-safe": "Este save foi feito no Palácio da Espada Quádrupla, e Original seguro está ativado neste perfil. Desative Original seguro e carregue de novo.",
+  "palace.file.files-missing": "Os arquivos do Palácio da Espada Quádrupla estão faltando. O jogo começa sem o palácio, e seu progresso nele fica guardado. Importe uma ROM de GBA em Dados, ROMs."
 }

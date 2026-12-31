@@ -255,5 +255,9 @@
   "arena.beaten-note": "{place}: boss pokonany ({note})",
   "arena.pedestal": "{place} - Piedestał ({boss})",
   "palace.files-missing": "Ten seed zawiera Pałac Poczwórnego Miecza, a jego plików brakuje. Zaimportuj ROM GBA w Dane, ROM-y.",
-  "palace.vanilla-safe": "Ten seed zawiera Pałac Poczwórnego Miecza, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją."
+  "palace.vanilla-safe": "Ten seed zawiera Pałac Poczwórnego Miecza, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją.",
+  "palace.state.files-missing": "Ten zapis powstał w Pałacu Poczwórnego Miecza, a jego plików brakuje. Zaimportuj ROM GBA w Dane, ROM-y, a potem wczytaj go ponownie.",
+  "palace.state.off": "Ten zapis powstał w Pałacu Poczwórnego Miecza, a w tym profilu pałac jest wyłączony. Włącz Dodatkowy loch na stronie GBA w ustawieniach, a potem wczytaj go ponownie.",
+  "palace.state.vanilla-safe": "Ten zapis powstał w Pałacu Poczwórnego Miecza, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją, a potem wczytaj go ponownie.",
+  "palace.file.files-missing": "Brakuje plików Pałacu Poczwórnego Miecza. Gra rozpocznie się bez pałacu, a twoje postępy w nim zostaną zachowane. Zaimportuj ROM GBA w Dane, ROM-y."
 }

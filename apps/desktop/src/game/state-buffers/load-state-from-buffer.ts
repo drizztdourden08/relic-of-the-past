@@ -4,6 +4,7 @@ import { log } from '../../log-bus';
 import { pollInventoryState } from '../tracker';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { notifyStateLoaded } from '@app/randomizer/rotp-randomizer/notify-state-loaded';
+import { refusesPalaceState } from '../seed-palace';
 import { resumeDialogAfterLoad } from '../state-dialog';
 
 const loadStateFromBuffer = (buffer: ArrayBuffer, slot = SCRATCH_SLOT): boolean => {
@@ -19,6 +20,8 @@ const loadStateFromBuffer = (buffer: ArrayBuffer, slot = SCRATCH_SLOT): boolean 
     log.error(`[LoadState] Refusing buffer: ${verdict.message}`);
     return false;
   }
+
+  if (refusesPalaceState(buffer)) return false;
 
   const savePath = `/saves/save${slot}.sav`;
   mod.FS.writeFile(savePath, new Uint8Array(stripStamp(buffer)));
