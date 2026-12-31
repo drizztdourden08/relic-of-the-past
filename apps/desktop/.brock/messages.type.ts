@@ -3292,6 +3292,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.seasons': Record<never, never>;
     'data-manager:settings-sections.label.season-leaves': Record<never, never>;
     'data-manager:settings-sections.label.hd-ground': Record<never, never>;
+    'data-manager:settings-sections.label.hd-stone': Record<never, never>;
+    'data-manager:settings-sections.label.hd-walls': Record<never, never>;
     'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
     'data-manager:settings-sections.label.reset-msu-at-title': Record<never, never>;
@@ -12546,6 +12548,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.lightTime': Record<never, never>;
     'search-words:setting.lightDayMinutes': Record<never, never>;
     'search-words:setting.lightHour': Record<never, never>;
+    'search-words:setting.hdGround': Record<never, never>;
+    'search-words:setting.hdStone': Record<never, never>;
+    'search-words:setting.hdWalls': Record<never, never>;
     'search-words:setting.hdWater': Record<never, never>;
     'search-words:setting.picturePreset': Record<never, never>;
     'search-words:setting.pictureParts.sunShadows': Record<never, never>;
@@ -13012,6 +13017,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:season-leaves.description': Record<never, never>;
     'settings-graphics:hd-ground.label': Record<never, never>;
     'settings-graphics:hd-ground.description': Record<never, never>;
+    'settings-graphics:hd-stone.label': Record<never, never>;
+    'settings-graphics:hd-stone.description': Record<never, never>;
+    'settings-graphics:hd-walls.label': Record<never, never>;
+    'settings-graphics:hd-walls.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;
     'settings-graphics:hd-water.description': Record<never, never>;
     'settings-graphics:picture-swipe.label': Record<never, never>;
@@ -13361,6 +13370,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-notifications:section.notifications.title': Record<never, never>;
     'settings-notifications:notifications.label': Record<never, never>;
     'settings-notifications:option.check-found': Record<never, never>;
+    'settings-notifications:option.pack-review': Record<never, never>;
     'settings-online:section.online-session.title': Record<never, never>;
     'settings-online:session.death-link.label': Record<never, never>;
     'settings-online:session.death-link.description': Record<never, never>;
@@ -15498,6 +15508,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-store:unavailable': Record<never, never>;
     'views-store:kind.hud': Record<never, never>;
     'views-store:kind.sprites': Record<never, never>;
+    'views-store:review.waiting': { count: number };
+    'views-store:review.open': Record<never, never>;
+    'views-store:review.count': { count: string | number };
     'views-touch-controls:movement.dynamicStick': Record<never, never>;
     'views-touch-controls:movement.fixedStick': Record<never, never>;
     'views-touch-controls:movement.dpad': Record<never, never>;

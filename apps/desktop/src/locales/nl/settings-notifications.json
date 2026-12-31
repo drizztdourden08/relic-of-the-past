@@ -2,5 +2,6 @@
   "screen.title": "Meldingen",
   "section.notifications.title": "Meldingen",
   "notifications.label": "Tonen",
-  "option.check-found": "Gevonden checks"
+  "option.check-found": "Gevonden checks",
+  "option.pack-review": "Pakketten om te beoordelen"
 }
