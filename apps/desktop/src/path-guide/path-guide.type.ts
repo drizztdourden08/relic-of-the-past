@@ -105,6 +105,14 @@ interface LegDrawing {
   isShown: () => boolean;
 }
 
+interface ArrivalGoal { key: string; point: RibbonPoint }
+
+interface Arrival {
+  aim: (goal: ArrivalGoal | null, isSaid: boolean) => void;
+  forget: () => void;
+  reaches: (feet: RibbonPoint, seconds: number) => boolean;
+}
+
 interface PlaceWatch {
   look: (viewport: ViewportInfo) => boolean;
   wait: () => true;
@@ -126,6 +134,6 @@ interface PathFinder {
 }
 
 export type {
-  DrawnWay, IsWalked, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
+  Arrival, ArrivalGoal, DrawnWay, IsWalked, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
   PathReplySlip, PathSpot, PathStand, PlaceWatch, WorkerAtlas,
 };
