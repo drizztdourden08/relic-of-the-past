@@ -920,6 +920,8 @@ The tone texture has one row for the three kinds of land, 32 tones each, and thr
 
 The tiles of the core are views of its memory. The steps run over several pictures, so `kindsInSteps` copies the pictures and the palette first.
 
+Some things carry a square of strange ground with them, such as a cactus or a stump. `clean-ground.ts` lays the ground beside them there, with the same `groundBeside` the light uses, so both agree on every pixel. `entries` keeps the number the game draws, because the picture is compared with it; `clean` holds the laid number. Where no pass draws anything, `show-frag.ts` puts the plain colour of the laid ground. The light then leaves these pixels alone (`isClean`), so they get the same light as the rest.
+
 The painted shadows of the game are missing from the picture while Light and shadows is on. `shown-tiles.ts` reads the matching tiles.
 
 `room-floors` does the same for a room. A pixel is what the upper floor shows, or the lower floor where the upper one is empty. `floor-tiles.json` names earth, patterned tiles, boards and sand by the picture of a tile without its palette row, because each dungeon has colours of its own. No crack is ever drawn indoors, since a crack means something there. The passes are `ROOM_RULES`. A changed room is built again as a whole; until it is ready, the changed tile shows the game's picture. In a dark room the light reads the room without the game's darkness, so `plainNow` in `useHdGround` paints the same floor over that picture, and `room-picture.ts` hands it on to the water.

@@ -3,6 +3,7 @@ import { TILE_PX } from '../../shadow-casting/area-tiles';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { createPairs } from '../ground-surfaces';
 import type { GroundParts } from '../ground-surfaces';
+import { cleanGround } from './clean-ground';
 import type { GroundKinds, KindsAround, KindsDraft, KindsStep } from './ground-kinds.type';
 import { joinLand } from './join-land';
 import { layLooks } from './lay-looks';
@@ -19,14 +20,14 @@ const draftInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround 
     const read = next();
     if (!read) return null;
     const surface = openSurface({ ...read, pixels, pairs, parts, known });
-    return { ...read, around, cols, rows, width, height, surface, palette, kinds: new Uint8Array(pixels), entries: new Uint8Array(pixels) };
+    return { ...read, around, cols, rows, width, height, surface, palette, tiles, kinds: new Uint8Array(pixels), entries: new Uint8Array(pixels), clean: new Uint8Array(pixels) };
   };
 };
 
-const copiedFromCore = (tiles: AreaTiles): AreaTiles => ({ ...tiles, vram: tiles.vram.slice(), cgram: tiles.cgram.slice() });
+const copiedFromCore = (tiles: AreaTiles): AreaTiles => ({ ...tiles, words: tiles.words.slice(), vram: tiles.vram.slice(), cgram: tiles.cgram.slice() });
 
 const kindsInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround | null = null): (() => GroundKinds | null) => {
-  const nextDraft = draftInSteps(copiedFromCore(tiles), parts, around), makers = [layLooks, joinLand, partThings, laySurfaces];
+  const nextDraft = draftInSteps(copiedFromCore(tiles), parts, around), makers = [layLooks, cleanGround, joinLand, partThings, laySurfaces];
   const now: { draft: KindsDraft | null; step: KindsStep | null } = { draft: null, step: null };
   return () => {
     if (!now.draft) {
@@ -35,8 +36,8 @@ const kindsInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround 
     }
     now.step ??= makers.shift()?.(now.draft) ?? null;
     if (!now.step) {
-      const { width, height, kinds, entries, surface } = now.draft;
-      return { width, height, kinds, entries, surface };
+      const { width, height, kinds, entries, clean, surface } = now.draft;
+      return { width, height, kinds, entries, clean, surface };
     }
     if (now.step()) now.step = null;
     return null;

@@ -11,21 +11,23 @@ import { tileLook } from './tile-look';
 const looksInSteps = (tiles: AreaTiles, { pairs, parts, hasDry }: LooksWanted): (() => Looks | null) => {
   const { cols, rows, stride, words, cgram: palette } = tiles;
   const cells = Array.from({ length: cols * rows }, (_, cell) => words[Math.floor(cell / cols) * stride + (cell % cols)] ?? 0);
-  const inks = new Map<number, Uint8Array>(), known = new Map<number, TileLook>(), waiting = [...new Set(cells)];
+  const inks = new Map<number, Uint8Array>(), hashes = new Map<number, number>(), known = new Map<number, TileLook>(), waiting = [...new Set(cells)];
   let rules: LookRules | null = null, done = 0;
 
   const readRules = (): LookRules => {
     const tileOf = tileReader(tiles);
     for (const word of waiting) {
       const row = ((word >> PALETTE_SHIFT) & PALETTE_ROW_MASK) * ROW_COLORS;
-      inks.set(word, tileOf(word).pixels.map((pixel) => (pixel ? row + pixel : 0)));
+      const { pixels, hash } = tileOf(word);
+      inks.set(word, pixels.map((pixel) => (pixel ? row + pixel : 0)));
+      hashes.set(word, hash);
     }
     const facts = paletteFacts(palette, hasDry ?? hasDryLand(cells.flatMap((word) => inks.get(word) ?? []), parts));
     return { facts, palette, pairs, parts };
   };
 
   const readSome = (own: LookRules): void => {
-    for (const word of waiting.slice(done, done + LOOKS_PER_STEP)) known.set(word, tileLook(inks.get(word) ?? new Uint8Array(), own));
+    for (const word of waiting.slice(done, done + LOOKS_PER_STEP)) known.set(word, { hash: hashes.get(word) ?? 0, ...tileLook(inks.get(word) ?? new Uint8Array(), own) });
     done += LOOKS_PER_STEP;
   };
 

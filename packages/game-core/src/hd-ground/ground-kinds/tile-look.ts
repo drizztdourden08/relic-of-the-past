@@ -33,7 +33,7 @@ const sortOf = ({ isSoil, isBush }: TilePictures): TileSort => {
 
 const tallKind = (ink: number): number => (ink === INK.bladeGap ? KIND.grass : KIND.tall);
 
-const tileLook = (entries: Uint8Array, { facts, palette, pairs, parts }: LookRules): TileLook => {
+const tileLook = (entries: Uint8Array, { facts, palette, pairs, parts }: LookRules): Omit<TileLook, 'hash'> => {
   const grass = entries.reduce((sum, ink) => sum + (facts.isGrass[ink] ?? 0), 0), isMeadow = grass === entries.length;
   const pictures = picturesOf(entries, facts.hasDry, grass), sort = sortOf(pictures), { count, hasBlades, isTall, isSoil, isRim } = pictures;
   const surface = surfaceOf(entries, palette, parts), isWild = surface === SURFACE.forestFloor || GROWTH_INKS.has(surface);

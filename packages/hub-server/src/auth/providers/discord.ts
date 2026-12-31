@@ -20,7 +20,7 @@ const discordProvider: OAuthProvider = {
   ...pkceFlow(client, SCOPES),
   profile: async (accessToken) => {
     const user = await getJson<DiscordUser>(`${API}/users/@me`, accessToken);
-    return { subject: user.id, handle: user.username, email: user.email ?? null, avatarUrl: avatarUrl(user) };
+    return { subject: user.id, handle: user.username, displayName: user.username, email: user.email ?? null, avatarUrl: avatarUrl(user) };
   },
 };
 

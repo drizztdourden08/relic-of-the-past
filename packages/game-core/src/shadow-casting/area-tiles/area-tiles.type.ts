@@ -21,6 +21,31 @@ interface AreaPixels {
   palette: Uint16Array;
   hashes: Uint32Array;
   attributes: Uint8Array;
+  laid: Uint8Array;
+}
+
+interface GroundCells {
+  cols: number;
+  rows: number;
+  isGround: (cell: number) => boolean;
+  pictureOf: (cell: number) => number;
+  likeness: (cell: number) => number;
+}
+
+interface LaidCell {
+  cell: number;
+  from: number;
+}
+
+interface LaidPixels {
+  pixels: readonly number[];
+  toSource: number;
+}
+
+interface GroundBeside {
+  cells: readonly number[];
+  sourceOf: (cell: number) => number | null;
+  lay: (laid: LaidCell) => LaidPixels;
 }
 
 interface KnownTile {
@@ -28,4 +53,4 @@ interface KnownTile {
   hash: number;
 }
 
-export type { AreaPixels, AreaTiles, KnownTile };
+export type { AreaPixels, AreaTiles, GroundBeside, GroundCells, KnownTile, LaidCell, LaidPixels };
