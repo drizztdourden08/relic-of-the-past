@@ -67,6 +67,7 @@ interface GroundStore {
 }
 
 interface JoinedGrounds {
+  prepare: (look: GroundLook) => void;
   isShown: () => boolean;
   follow: (look: GroundLook) => { joined: JoinedGround; cut: readonly CutSpot[]; home: readonly [x: number, y: number] };
   rest: () => void;
