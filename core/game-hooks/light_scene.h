@@ -39,6 +39,8 @@ enum {
   kLightCast_Max = 48,
   // Not a number of the cast: a sprite pixel of a drawing that is no character (a splash, a spark).
   kLightCast_None = 0,
+  // Not one either: smoke, which hangs in the air before things. No shadow of the ground or of a thing lies on it.
+  kLightCast_Air = 255,
 };
 
 // Kinds 0 to 5 are the draws of sprite_replace.h; an Other is a player of another game (other_players.h).
@@ -48,7 +50,8 @@ enum {
 };
 
 // An owner is an OAM slot and 1; the other players follow behind the last slot.
-enum { kLightOwner_Others = 129 };
+enum { kLightOwner_Others = 129,
+       kLightOwner_Air = 255 };
 
 // |ground| is the row the game's own oval says the character stands on, or -1 without an oval. The oval
 // is as wide as the character, without what it holds. |under| is 1 while the picture covers

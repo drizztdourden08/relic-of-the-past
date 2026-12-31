@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { AIR_CAST } from '../../shadow-casting/gl-passes';
 const FIRE_COMMON_GLSL = `#version 300 es
 precision highp float;
 precision highp usampler2D;
@@ -60,7 +61,7 @@ bool isHidden(vec2 area) {
   if (any(lessThan(seen, u_drawn.xy)) || any(greaterThanEqual(seen, u_drawn.zw))) return true;
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(floor(seen), vec2(0.0), u_frame - 1.0)), 0).rg;
   if (mask.r == 4u || mask.r == 5u) return true;
-  return mask.r == 6u && (mask.g == 0u || u_cast[int(mask.g)].y > v_shape.w);
+  return mask.r == 6u && (mask.g == 0u || mask.g == ${AIR_CAST} || u_cast[int(mask.g)].y > v_shape.w);
 }
 
 bool isInFront(vec2 at, vec2 area, vec3 art) {

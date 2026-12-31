@@ -14,7 +14,7 @@ uniform vec4 u_trail[6];
 const float THICKEST = 0.62;
 ${MIST_LIMIT}
 float aboveFoot(vec2 frame, vec2 area, uvec2 mask) {
-  if (mask.r == 6u && mask.g > 0u) return max(0.0, u_feet[int(min(mask.g, 48u))].x - frame.y) * 1.3;
+  if (mask.r == 6u && mask.g > 0u && mask.g < 49u) return max(0.0, u_feet[int(mask.g)].x - frame.y) * 1.3;
   return texelFetch(u_standing, ivec2(area), 0).r * 255.0;
 }
 

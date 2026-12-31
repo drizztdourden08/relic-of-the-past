@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { AIR_CAST } from './air-cast';
 export { BEAM_FRAG } from './beam-frag';
 export { BLUR_FRAG } from './blur-frag';
 export { CAST_FRAG } from './cast-frag';
