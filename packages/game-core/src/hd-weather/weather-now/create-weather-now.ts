@@ -1,16 +1,18 @@
 /* @layer bridge-wasm @kind logic */
 import { readCoreWeather } from '../core-weather';
+import { createFrameMark } from './create-frame-mark';
 import { nextWeather } from './next-weather';
 import { ALL_PARTS, NO_WEATHER } from './weather-now.constants';
 import type { WeatherNow, WeatherState, WeatherWish } from './weather-now.type';
 
 const createWeatherNow = (): WeatherNow => {
-  const now: { state: WeatherState; wish: WeatherWish; lit: { time: number; strength: number }; waveTime: number } =
-    { state: NO_WEATHER, wish: { isGentle: false, hour: null, chance: 'off', parts: ALL_PARTS, cold: 0 }, lit: { time: -1, strength: 0 }, waveTime: -1 };
+  const lit = createFrameMark(), waves = createFrameMark();
+  const now: { state: WeatherState; wish: WeatherWish } =
+    { state: NO_WEATHER, wish: { isGentle: false, hour: null, chance: 'off', parts: ALL_PARTS, cold: 0 } };
   return {
     latest: () => now.state,
-    markWaves: (time) => { now.waveTime = time; },
-    hasWaves: (time) => now.waveTime === time,
+    markWaves: (time) => { waves.set(time, 1); },
+    hasWaves: (time) => waves.of(time) > 0,
     at: (time) => {
       if (now.state.time === time) return now.state;
       const core = readCoreWeather();
@@ -22,8 +24,8 @@ const createWeatherNow = (): WeatherNow => {
     setShowers: (chance) => { now.wish.chance = chance; },
     setCold: (share) => { now.wish.cold = share; },
     setParts: (parts) => { now.wish.parts = { ...now.wish.parts, ...parts }; },
-    markLit: (time, strength) => { now.lit = { time, strength }; },
-    litShare: (time) => (now.lit.time === time ? now.lit.strength : 0),
+    markLit: lit.set,
+    litShare: lit.of,
     reset: () => { now.state = { ...NO_WEATHER, wind: now.state.wind }; },
   };
 };
