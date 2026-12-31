@@ -25,7 +25,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'mods/mod_gate', 'mods/mod_hooks', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
+  'mods/mod_gate', 'mods/mod_hooks', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'corrected_tiles', 'corrected_tiles_draw', 'corrected_tiles_area', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
   'fluid/fluid_world', 'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
@@ -59,7 +59,7 @@ const hookSrcs = [
   'dev_teleport_state', 'dev_teleport_position', 'dev_teleport_place', 'dev_teleport_overworld',
   'dev_teleport_room', 'dev_teleport_front', 'dev_memory', 'dev_walk_cell', 'dev_walk_sim', 'dev_walk_pass', 'dev_walk_field', 'dev_walk_grid', 'path_view', 'path_secret', 'dev_room_secrets', 'dev_hit_damage',
   'title_override', 'title_mirror', 'title_skip', 'title_ja',
-  'host_menu', 'host_menu_gear', 'host_map',
+  'host_menu', 'host_menu_gear', 'host_map', 'item_numbers',
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
   'gba_teleport_arrival', 'gba_room_rescue', 'gba_torches', 'gba_dive_tint', 'gba_water_room',

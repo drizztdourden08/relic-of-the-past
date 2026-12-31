@@ -1,0 +1,16 @@
+{
+  "name": "@rotp/mods",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Mods as plain logic: the description of a mod, reading it from its folder, its texts, and the list that knows which mod added what.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@drizztdourden08/brock-core": "^0.136.0",
+    "zod": "catalog:"
+  }
+}

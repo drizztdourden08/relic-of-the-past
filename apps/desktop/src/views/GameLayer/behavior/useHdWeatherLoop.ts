@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useRef } from 'react';
-import { armHdWeather, armLightScene, weatherNow } from '@rotp/game-core';
+import { armHdWeather, armLightScene, flameClock, weatherNow } from '@rotp/game-core';
 import type { WeatherKind } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
 import { weatherLayersNow, weatherPartsNow } from '@app/game/picture-parts';
@@ -8,9 +8,9 @@ import { effectsRest } from '@app/game/picture-swap';
 import { useDayClockStore } from '@app/stores/day-clock-store';
 import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
+import { flameNow } from './flame-now';
 import { keepPace } from './keep-pace';
 import { rainVolumes } from './rain-volumes';
-import { stepWind } from './step-wind';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { LESS_MOTION_QUERY, WEATHER_USER } from './useHdWeatherLoop.constants';
 import type { HdWeatherLoopParams, WeatherPicture } from './useHdWeatherLoop.type';
@@ -66,11 +66,11 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
         return;
       }
       arm(weatherLayersNow());
+      weatherNow.setFlame(flameClock.tick(flameNow(), time));
       weatherNow.setGentle(isGentle());
       weatherNow.setShowers(liveSettingsNow()?.rainShowers ?? 'off');
       weatherNow.setParts(weatherPartsNow());
       weatherNow.setHour(useDayClockStore.getState().hour);
-      stepWind(time);
       const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time });
       fxCanvas.hidden = !isDrawn;
       weather.sound.follow(rainVolumes(liveSettingsNow()));

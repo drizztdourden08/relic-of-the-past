@@ -6,15 +6,16 @@ import { HudNodeRenderer } from '../../../../compounds/HudNodeRenderer';
 import { HudSessionBox, useHudDrawing, useHudViewport } from '../../../HudLayoutView';
 import { useFilesEngine } from '../../behavior/useFilesEngine';
 import { useFilesPointer } from '../../behavior/useFilesPointer';
+import { useFilesTaps } from '../../behavior/useFilesTaps';
 import { useKeyGlyph } from '../../behavior/useKeyGlyph';
 import { useNameKeys } from '../../behavior/useNameKeys';
 import { useNamePad } from '../../behavior/useNamePad';
 import { useNameTyping } from '../../behavior/useNameTyping';
-import { KEYBOARD_PAGE } from '../../FileSelectView.constants';
+import { KEYBOARD_PAGE, LEAST_WIDE } from '../../FileSelectView.constants';
 import type { FilesSessionProps } from '../../FileSelectView.type';
 
 const FilesSession = ({ files, view, open, fade, glyphPack }: FilesSessionProps) => {
-  const { containerRef, scale, view: size, isMeasured } = useHudViewport();
+  const { containerRef, scale, view: size, isMeasured } = useHudViewport(LEAST_WIDE);
   const { ctx, art } = useHudDrawing(scale, glyphPack);
   const engine = useFilesEngine({ files, view, size, ctx });
   const { placed, focus, numbers } = engine;
@@ -25,7 +26,9 @@ const FilesSession = ({ files, view, open, fade, glyphPack }: FilesSessionProps)
   useNamePad(isTyping, onPress);
   useNameTyping(isTyping, onTyped);
   const pressGlyph = useKeyGlyph(view.keyboard?.isTyped ?? false);
-  const { reacts, handlers } = useFilesPointer({ ...engine, files, scale, open, onNameKey: onKey });
+  const pointed = { ...engine, files, scale, open, onNameKey: onKey };
+  const { reacts, handlers } = useFilesPointer(pointed);
+  useFilesTaps(containerRef, pointed);
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
   const drawing = useMemo(() => ({ focus, veil: files.veil, pressGlyph }), [files.veil, focus, pressGlyph]);
 

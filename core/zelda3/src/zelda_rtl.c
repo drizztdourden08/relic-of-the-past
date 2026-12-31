@@ -835,6 +835,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   GameHook_DimFlashesBegin(g_zenv.ppu);  // undone by the End call after the lines (dim_flashes.h)
   GameHook_HdWeatherBegin(g_zenv.ppu);  // undone by the End call after the lines (hd_weather.h)
   GameHook_LightSceneBegin(g_zenv.ppu, height);  // undone by the End call after the lines (light_scene.h)
+  GameHook_CorrectedTilesBegin(g_zenv.ppu);  // undone by the End call after the lines (corrected_tiles.h)
   for (int i = 0; i <= height; i++) {
     if (irq_flag && i == GameHook_FileSelectSplitLine() + topBudget) {  // file-select BG3 split, content line shifted down by the top budget
       zelda_ppu_write(BG3HOFS, selectfile_var8);
@@ -857,6 +858,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     // The world fetch follows a scroll the transfers just moved across a 1024 px block (world_scroll_carry.c).
     GameHook_WorldFetchFollowsScroll(i == height);
   }
+  GameHook_CorrectedTilesEnd(g_zenv.ppu);
   GameHook_LightSceneEnd(g_zenv.ppu);
   GameHook_HdWeatherEnd(g_zenv.ppu);
   GameHook_DimFlashesEnd(g_zenv.ppu);
@@ -1381,6 +1383,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_FixPortalMusicRestart | kFeatures2_IcePortalRevealChime |
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
   kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics | kFeatures2_EffectMemoryFix |
+  kFeatures2_EnvironmentSprites |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
   kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 
@@ -1439,13 +1442,8 @@ static void GateWordSideEffects(int i, uint32 wanted) {
   if (i == 3 && !(wanted & kFeatures3_HudOverride))
     HudOverride_Restore();
 
-  // Same reason, and the reason is sharper here than for the HUD masks: HostMenu_Restore clamps
-  // hud_cur_item back to an id the 21-entry lookup understands and then re-derives current_item_y
-  // through Hud_LookupInventoryItem — which picks its table from this very gate. Run before the
-  // write and it would re-derive against the 24-entry table it is trying to get off, landing the
-  // new-style value it exists to remove. Dropping the hold has no ordering requirement either way:
-  // GameHook_HostMenuHolds re-reads the gate every frame, so the hold is already released by the
-  // time this runs.
+  // Dropping the hold has no ordering requirement: GameHook_HostMenuHolds re-reads the gate every
+  // frame, so the hold is already released by the time this runs.
   if (i == 2 && !(wanted & kFeatures2_HostMenu))
     HostMenu_Restore();
 
@@ -1515,6 +1513,7 @@ void ZeldaWriteCheatByte(uint16 addr, uint8 value) {
 // stray WasmSetFeatures ccall would otherwise defeat it).
 static void SyncGateWords(void) {
   bool vanillaSafe = (g_wanted_gate_words[3] & kFeatures3_VanillaSafe) != 0;
+  bool split_item_numbers = ItemNumbers_Split();
   for (int i = 0; i < kGateWordCount; i++) {
     uint32 *word = (uint32 *)(g_ram + kGateWordRamAddr[i]);
     uint32 wanted = g_wanted_gate_words[i];
@@ -1527,6 +1526,7 @@ static void SyncGateWords(void) {
     StateRecorder_RecordPatchByte(&state_recorder, kGateWordRamAddr[i], (uint8 *)word, 4);
     GateWordSideEffects(i, *word);
   }
+  ItemNumbers_Follow(split_item_numbers);
 }
 
 // See the doc comment on the declaration in features.h: the WRAM value SyncGateWords last wrote for

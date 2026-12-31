@@ -1,8 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import type { GroundParts } from '../ground-surfaces';
-import { BAKE_RULES } from './ground-bake.constants';
-import type { BakeRule } from './ground-bake.type';
+import { BAKE_RULES, ROOM_RULES } from './ground-bake.constants';
+import type { BakeRule, GroundBake } from './ground-bake.type';
 
-const rulesFor = (parts: GroundParts): BakeRule[] => BAKE_RULES.filter(({ part }) => !part || parts[part]);
+const rulesFor = ({ parts, isRoom }: Pick<GroundBake, 'parts' | 'isRoom'>): BakeRule[] => (isRoom ? ROOM_RULES : BAKE_RULES).filter(({ part }) => !part || parts[part]);
 
 export { rulesFor };

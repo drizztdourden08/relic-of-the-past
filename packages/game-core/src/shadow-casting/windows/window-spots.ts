@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { outdoorWindowsOf } from '@rotp/game-data';
+import { outdoorWindowsOf } from '@rotp/game-data/light-data';
 import type { OutdoorWindow } from '@rotp/game-data';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
@@ -20,7 +20,7 @@ const windowSpots = (screenId: number, objects: readonly FoundObject[], area: Ar
   const cold = new Set(windows.filter(({ window }) => isCold(window)).map(({ key }) => key));
   return windows.map(({ window, key }): LightSpot => ({
     key, habit: cold.has(key) ? 'steady' : 'house', seed: seedOf(`${String(screenId)} ${key}`), x: window.left - SPREAD_PX, y: window.top - SPREAD_PX,
-    ...paneSheets(window, area), hot: HOT * warmthOf(window), hole: null, isDoor: false, lamp: null,
+    ...paneSheets(window, area), hot: HOT * warmthOf(window), hole: null, isDoor: false, isFire: window.drawing.glow.every(({ color }) => color === 'warm'), lamp: null,
   }));
 };
 
