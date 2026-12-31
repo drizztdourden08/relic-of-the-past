@@ -24,4 +24,4 @@ interface Happening {
   seed: number;
 }
 
-export type { CoalBeat, CoalsNow, Happening, SmallFlame };
+export type { CoalBeat, CoalsNow, Happening };
