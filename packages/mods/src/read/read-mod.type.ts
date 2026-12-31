@@ -3,9 +3,10 @@ import type { FileStore } from '@drizztdourden08/brock-core';
 import type { HudPiece } from '@rotp/hud';
 import type { ModManifest } from '../manifest/mod-manifest.type';
 import type { ModProblem } from '../manifest/mod-problem.type';
+import type { ModPeople } from '../people/mod-person.type';
 import type { ModRooms } from '../rooms/mod-room.type';
 
-type ModFiles = Pick<FileStore, 'exists' | 'readText'>;
+type ModFiles = Pick<FileStore, 'exists' | 'readBytes' | 'readText'>;
 
 type ModTexts = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
@@ -23,6 +24,7 @@ interface FoundMod {
   texts: ModTexts;
   lines: ModLines;
   rooms: ModRooms;
+  people: ModPeople;
 }
 
 type ReadMod = { ok: true; id: string; mod: FoundMod } | { ok: false; id: string; problem: ModProblem };

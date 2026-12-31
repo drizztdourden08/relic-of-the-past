@@ -11,7 +11,8 @@ export {
   SPRITE_TABLE_VERSION,
 } from './sprite-replace.constants';
 export type {
-  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
+  CastKind, PersonCells, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
   SpriteTableProblem, SpriteTableStreamed,
 } from './sprite-replace.type';
 export { spriteTableProblem } from './sprite-table-problem';
+export { withPeople } from './with-people';

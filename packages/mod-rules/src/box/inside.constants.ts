@@ -19,6 +19,7 @@ let memory = {};
 let settings = freeze({});
 let lines = new Map();
 let rooms = new Map();
+let people = new Map();
 let writes = 0;
 let moves = 0;
 let told = [];
@@ -77,6 +78,8 @@ const facts = freeze({
   line: (key) => lineOf(key),
   spawn: (type, x, y) => { move(${MOVE.spawn}, type, x, y); },
   openDoor: (door) => { move(${MOVE.openDoor}, door); },
+  place: (person, x, y) => { move(${MOVE.person}, numberOf(people, 'person', person), x, y); },
+  nameOf: (number) => [...people].find(([, one]) => one === number)?.[0],
   enter: (room) => { move(${MOVE.enter}, numberOf(rooms, 'room', room)); },
 });
 const random = () => {
@@ -129,6 +132,7 @@ return {
   load: (note) => { memory = parse(note); },
   lines: (values) => { lines = new Map(Object.entries(parse(values))); },
   rooms: (values) => { rooms = new Map(Object.entries(parse(values))); },
+  people: (values) => { people = new Map(Object.entries(parse(values))); },
   set: (values) => { settings = freeze(parse(values)); },
 };
 })()`;

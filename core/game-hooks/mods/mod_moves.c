@@ -12,6 +12,7 @@
 #include "mod_enter.h"
 #include "mod_hooks.h"
 #include "mod_lines.h"
+#include "mod_people.h"
 #include "src/player.h"
 #include "src/sprite.h"
 
@@ -22,7 +23,8 @@ enum { kMostMoves = 16,
        kMove_Say = 2,
        kMove_Spawn = 3,
        kMove_OpenDoor = 4,
-       kMove_Enter = 5 };
+       kMove_Enter = 5,
+       kMove_Person = 6 };
 
 // Sprites that work only in the scene they were made for. Put down anywhere else they stop the core or never
 // give the frame back, tried one by one in three places.
@@ -75,6 +77,7 @@ static void Do(const ModMove *move) {
     case kMove_Spawn: Spawn(move); break;
     case kMove_OpenDoor: OpenDoor(move->a); break;
     case kMove_Enter: Mods_Enter(move->a); break;
+    case kMove_Person: ModPeople_Place(move->a, move->b, move->c); break;
   }
 }
 

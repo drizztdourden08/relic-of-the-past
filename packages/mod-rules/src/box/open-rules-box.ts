@@ -14,12 +14,13 @@ import type { RuleAnswer, RulesBox, RulesBoxInput, RuleWishes } from './rules-bo
 import { sharedMemory } from './shared-memory';
 import { stopOf } from './stop-of';
 
-const openRulesBox = ({ module, code, seed, settings, lines = {}, rooms = {}, note }: RulesBoxInput): RulesBox => {
+const openRulesBox = ({ module, code, seed, settings, lines = {}, rooms = {}, people = {}, note }: RulesBoxInput): RulesBox => {
   const engine = openEngine(module, STEPS_TO_LOAD);
   const inside = insideOf(engine);
   inside.give('set', JSON.stringify(settings));
   inside.give('lines', JSON.stringify(lines));
   inside.give('rooms', JSON.stringify(rooms));
+  inside.give('people', JSON.stringify(people));
   const wishes = loaded(engine, () => {
     engine.free(engine.evaluate(code, 'rules.js'));
     return JSON.parse(inside.read('ready')) as RuleWishes | null;

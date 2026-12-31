@@ -5,6 +5,7 @@ interface RoomsInPlayInput {
   mods: readonly Pick<FoundMod, 'id' | 'rooms'>[];
   taken: Readonly<Record<string, number>>;
   isSeed: boolean;
+  people?: Readonly<Record<string, Readonly<Record<string, number>>>>;
 }
 
 export type { RoomsInPlayInput };

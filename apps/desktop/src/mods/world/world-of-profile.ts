@@ -1,18 +1,17 @@
 /* @layer renderer-app @kind logic */
-import { roomsInPlay } from '@rotp/mods';
 import type { Profile } from '@app/profiles/types';
 import { useModsStore } from '@app/stores/mods-store';
 import { modsOffReason } from '../run/mods-off-reason';
 import type { ModsSettings } from '../run/mods-off-reason.type';
 import { wantedMods } from '../run/wanted-mods';
-import type { GivenRooms } from './give-rooms.type';
+import type { ModWorld } from './mod-world.type';
 
-const roomsOfProfile = (profile: Pick<Profile, 'mods' | 'modRooms' | 'race' | 'randomizer'>, settings: ModsSettings): GivenRooms => {
+const worldOfProfile = (profile: Pick<Profile, 'mods' | 'modRooms' | 'race' | 'randomizer'>, settings: ModsSettings): ModWorld => {
   const { mods = [], modRooms: taken = {}, race, randomizer } = profile;
-  if (race !== undefined) return { rooms: [], taken: {} };
+  if (race !== undefined) return { mods: [], taken: {}, isSeed: false };
   const { found, about, stops, crashed } = useModsStore.getState();
   const on = modsOffReason(profile, settings, crashed !== null) === null ? wantedMods({ found, about, stops }, mods) : [];
-  return { rooms: roomsInPlay({ mods: on, taken, isSeed: randomizer !== undefined }), taken };
+  return { mods: on, taken, isSeed: randomizer !== undefined };
 };
 
-export { roomsOfProfile };
+export { worldOfProfile };

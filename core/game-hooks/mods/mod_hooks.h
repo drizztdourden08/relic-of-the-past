@@ -31,7 +31,8 @@ enum {
   kModHook_Song = 1u << 14,   // the song that begins now, wherever it comes from
   kModHook_Sound = 1u << 15,  // a sound the game asks for; about: its channel (sound_hooks.h)
   kModHook_Shop = 1u << 16,   // what a shop asks; about: the type of its sprite times 256, plus the good
-  kModHook_All = (1u << 17) - 1,
+  kModHook_Talk = 1u << 17,   // the line a person of a mod says now; about: its number
+  kModHook_All = (1u << 18) - 1,
 };
 
 // The two ends of the time in which mods may answer: the frame takes over what the host asked for, and
@@ -76,6 +77,7 @@ uint8 Mods_MagicCost(uint8 item, uint8 cost);
 uint8 Mods_Song(uint8 song);
 uint8 Mods_Sound(int channel, uint8 raw);
 int Mods_ShopPrice(int k, int price);
+int Mods_Talk(int person, int line);
 uint8 Mods_ChestItem(uint16 room, int chest, uint8 item);
 
 // True when a mod moved and drew sprite |k| itself, so the game leaves it alone for this frame.

@@ -150,6 +150,10 @@ int Mods_ShopPrice(int k, int price) {
   return Answer(kModHook_Shop, price, sprite_type[k] << 8 | sprite_subtype2[k], 0, kMostRupees);
 }
 
+int Mods_Talk(int person, int line) {
+  return Mods_Wants(kModHook_Talk) ? Mods_Ask(kModHook_Talk, line, person) : line;
+}
+
 // A chest that stays shut says so with the sign bit, and no mod opens it. An item the game has no entry
 // for leaves the chest as it is.
 uint8 Mods_ChestItem(uint16 room, int chest, uint8 item) {

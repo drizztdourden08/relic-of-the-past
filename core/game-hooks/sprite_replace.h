@@ -13,7 +13,8 @@ enum { kSpriteReplace_Gate = 1u << 31 };
 
 // Who draws: a sprite slot (its type is the cast id), the follower (its kind is the id), a whole
 // scene of the credits or of the intro (the scene number is the id), or an ancilla (its type is the id),
-// as the flute's bird is one. The values are the table's.
+// as the flute's bird is one, or a person of a mod (its number is the id, mods/mod_people.h). The values
+// are the table's.
 enum {
   kReplaceCast_Sprite = 0,
   kReplaceCast_Follower = 1,
@@ -21,7 +22,8 @@ enum {
   kReplaceCast_Intro = 3,
   kReplaceCast_Item = 4,
   kReplaceCast_Ancilla = 5,
-  kReplaceCast_Kinds = 6,
+  kReplaceCast_Person = 6,
+  kReplaceCast_Kinds = 7,
 };
 
 // Runs sprite slot |k|'s handler and tags the OAM entries it writes when a pack casts that sprite.

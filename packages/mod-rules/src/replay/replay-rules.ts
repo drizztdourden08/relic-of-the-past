@@ -13,7 +13,7 @@ const nothing = (): void => undefined;
 const replayRules = (core: RulesCore, { module, seed, list, files }: ReplayRulesInput): FileMemories => {
   const memories = fileMemories(files);
   const { answer } = createHookDispatcher({
-    sources: list.map(({ id, code, allowed, settings, lines, rooms }) => ({ modId: id, allowed, open: (note) => openRulesBox({ module, code, seed, settings, lines, rooms, note }) })),
+    sources: list.map(({ id, code, allowed, settings, lines, rooms, people }) => ({ modId: id, allowed, open: (note) => openRulesBox({ module, code, seed, settings, lines, rooms, people, note }) })),
     kept: null,
     game: modGameMemory(core),
     memoryOfFile: memories.of,

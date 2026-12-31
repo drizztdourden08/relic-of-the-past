@@ -61,7 +61,7 @@ static bool CellsValid(void) {
     const uint8 *row = s_cells + i * kTable_CellBytes;
     int key = CellKey(row);
     if (key < last || ReadU16(row) >= s_target_count) return false;
-    if (row[2] != kReplaceSheet_FirstPage && row[3] >= kTable_SheetTiles) return false;
+    if (row[2] != kReplaceSheet_FirstPage && row[2] != kReplaceSheet_Person && row[3] >= kTable_SheetTiles) return false;
     last = key;
   }
   return true;

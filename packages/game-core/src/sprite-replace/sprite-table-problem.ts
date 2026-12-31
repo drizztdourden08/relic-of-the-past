@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import {
-  CAST_ANY_PLACE, CAST_KIND_CODES, COLOR_MAX, FIRST_PAGE_SHEET, FIRST_PAGE_TILES, ICON_WORDS, PALETTE_ROW_COLORS, PALETTE_ROWS,
+  CAST_ANY_PLACE, CAST_KIND_CODES, COLOR_MAX, FIRST_PAGE_SHEET, FIRST_PAGE_TILES, ICON_WORDS, PALETTE_ROW_COLORS, PALETTE_ROWS, PERSON_SHEET,
   SHEET_SLOT_TILES, SPRITE_TABLE_BYTES, SPRITE_TABLE_LIMITS,
 } from './sprite-replace.constants';
 import type {
@@ -16,7 +16,7 @@ const isCast = (cast: SpriteTableCast): boolean =>
   && isIndex(cast.place?.index ?? 0, CAST_ANY_PLACE + 1);
 
 const isCell = (cell: SpriteTableCell): boolean => {
-  const tiles = cell.sheet === FIRST_PAGE_SHEET ? FIRST_PAGE_TILES : SHEET_SLOT_TILES;
+  const tiles = cell.sheet === FIRST_PAGE_SHEET || cell.sheet === PERSON_SHEET ? FIRST_PAGE_TILES : SHEET_SLOT_TILES;
   return isIndex(cell.sheet, 256) && isIndex(cell.tile, tiles) && cell.pixels.length === SPRITE_TABLE_BYTES.cellPixels;
 };
 

@@ -7501,6 +7501,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:problem.wrong-folder': { detail: string | number };
     'mods:problem.missing-file': { detail: string | number };
     'mods:problem.too-large': { detail: string | number };
+    'mods:problem.bad-person': { file: string | number; detail: string | number };
+    'mods:problem.person-line': { file: string | number; line: string | number };
+    'mods:problem.person-size': { file: string | number; size: string | number };
+    'mods:problem.person-colours': { file: string | number; count: string | number };
     'mods:problem.unknown-page': { detail: string | number };
     'mods:install-file': Record<never, never>;
     'mods:install-file.hint': Record<never, never>;

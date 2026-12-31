@@ -23,6 +23,10 @@ const PROBLEM_TEXTS: ProblemTexts = {
   'room-like': ({ file, room }) => msg('mods:problem.room-like', { file, room }),
   'room-object': ({ file, object }) => msg('mods:problem.room-object', { file, object }),
   'room-outside': ({ file, object, at }) => msg('mods:problem.room-outside', { file, object, at }),
+  'bad-person': ({ file, detail }) => msg('mods:problem.bad-person', { file, detail }),
+  'person-line': ({ file, line }) => msg('mods:problem.person-line', { file, line }),
+  'person-size': ({ file, size }) => msg('mods:problem.person-size', { file, size }),
+  'person-colours': ({ file, count }) => msg('mods:problem.person-colours', { file, count }),
   'room-person': ({ file, type }) => msg('mods:problem.room-person', { file, type }),
 };
 
