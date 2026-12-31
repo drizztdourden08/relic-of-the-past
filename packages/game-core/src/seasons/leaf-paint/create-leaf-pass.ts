@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { keepToBox } from '../../webgl/keep-to-box';
 import type { LeafLand } from '../leaf-land';
 import { drawLeafPatch } from './draw-leaf-patch';
 import { landTextures } from './land-textures';
@@ -27,15 +28,14 @@ const createLeafPass = (gl: WebGL2RenderingContext): LeafPass | null => {
 
   return {
     draw: (frame) => {
-      const { patches, lying, width, height, scale, drawnBox: [boxLeft, boxTop, boxRight, boxBottom] } = frame;
+      const { patches, lying, width, height, scale, drawnBox } = frame;
       forget(patches);
       if (patches.length === 0 || lying <= 0) return;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, width * scale, height * scale);
       gl.useProgram(leaves.program);
       gl.bindVertexArray(leaves.vertices);
-      gl.enable(gl.SCISSOR_TEST);
-      gl.scissor(boxLeft * scale, (height - boxBottom) * scale, Math.max(0, boxRight - boxLeft) * scale, Math.max(0, boxBottom - boxTop) * scale);
+      keepToBox(gl, drawnBox, { height, scale });
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       setLeafFrame(leaves, frame);
