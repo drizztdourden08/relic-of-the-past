@@ -11,7 +11,7 @@ const openWaterGl = (gl: WebGL2RenderingContext, quad: WebGLBuffer): WaterGl | n
   const surface = createPass(gl, quad, surfaceFrag(false)), relief = createPass(gl, quad, surfaceFrag(true));
   if (!bakes || !surface || !relief) return null;
   const numbers = (): WebGLTexture => createTexture(gl, gl.NEAREST);
-  return { gl, bakes, surface, relief, entries: numbers(), palette: numbers(), stamps: numbers(), kinds: numbers(), ripples: createRipples(gl, quad), effects: 'all', fields: new Map() };
+  return { gl, bakes, surface, relief, entries: numbers(), palette: numbers(), stamps: numbers(), kinds: numbers(), ripples: createRipples(gl, quad), effects: 'all', fields: new Map(), joined: { standing: null, coming: null } };
 };
 
 export { openWaterGl };

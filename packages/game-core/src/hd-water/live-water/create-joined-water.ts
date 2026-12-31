@@ -8,12 +8,17 @@ import { landHeights } from '../../shadow-casting/live-scene/land-heights';
 import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { joinedWaterGround, readWaterArea } from '../joined-water';
 import type { WaterArea } from '../joined-water';
-import { areaWords } from '../water-ground';
 import type { WaterPlace } from '../water-ground';
 import { isWaterLoading } from './is-water-loading';
-import { BESIDE_WINDOW } from './live-water.constants';
+import { BESIDE_WINDOW, FIRST_WATER_COLOR, LOOK_EVERY, WATER_COLORS_END } from './live-water.constants';
 import type { JoinedWater, JoinedWaterState, WaterLook } from './live-water.type';
-import { sameList } from './same-list';
+
+const isSameArea = ({ words, palette, cols, rows }: WaterArea, tiles: AreaTiles): boolean => {
+  if (cols !== tiles.cols) return false;
+  for (let entry = FIRST_WATER_COLOR; entry < WATER_COLORS_END; entry += 1) if (palette[entry] !== tiles.cgram[entry]) return false;
+  for (let row = 0; row < rows; row += 1) for (let col = 0; col < cols; col += 1) if (words[row * cols + col] !== tiles.words[row * tiles.stride + col]) return false;
+  return true;
+};
 
 const isWithin = ({ home: [left, top], cols, rows }: WaterArea, window: Rect): boolean => rectShared(window, { left, top, right: left + cols * TILE_PX, bottom: top + rows * TILE_PX }) !== null;
 
@@ -22,7 +27,7 @@ const createJoinedWater = (): JoinedWater => {
 
   const learn = (area: number, tiles: AreaTiles | null): void => {
     const before = known.get(area);
-    if (!tiles || (before && sameList(before.words, areaWords(tiles)) && sameList(before.palette, tiles.cgram))) return;
+    if (!tiles || (before && isSameArea(before, tiles))) return;
     known.set(area, readWaterArea(area, tiles));
     now.version += 1;
   };
@@ -30,8 +35,9 @@ const createJoinedWater = (): JoinedWater => {
   const look = (core: CoreLightFrame, beside: readonly number[]): void => {
     if (isWaterLoading(core)) return;
     now.turn += 1;
-    const next = beside.find((area) => !known.has(area)) ?? beside[now.turn % Math.max(1, beside.length)];
-    if (!known.has(core.area) || now.turn % 2 === 0) learn(core.area, core.tiles());
+    const next = beside.find((area) => !known.has(area)) ?? beside[Math.floor(now.turn / LOOK_EVERY) % Math.max(1, beside.length)];
+    if (now.turn % LOOK_EVERY !== 0 && known.has(core.area)) return;
+    if (!known.has(core.area) || now.turn % (LOOK_EVERY * 2) === 0) learn(core.area, core.tiles());
     else if (next !== undefined) learn(next, placeTiles(next) ?? (known.has(next) || core.submodule !== 0 ? null : core.nextTiles(next)));
   };
 
