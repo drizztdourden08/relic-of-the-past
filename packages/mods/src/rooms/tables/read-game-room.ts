@@ -1,27 +1,25 @@
 /* @layer packages @kind logic */
-import type { GameRoom, ObjectBytes } from './game-room.type';
-import { DOORS_FOLLOW, END_OF_LIST, LAYERS, OBJECT_BYTES } from './table-words.constants';
+import type { GameRoom } from './game-room.type';
+import { objectsAt } from './objects-at';
+import { DOORS_FOLLOW, END_OF_LIST, LAYERS } from './table-words.constants';
 import { wordAt } from './word-at';
 
 const readGameRoom = (data: Uint8Array, start: number): GameRoom => {
+  const [floor = 0, layout = 0] = data.subarray(start, start + 2);
   let at = start + 2;
-  const layers: ObjectBytes[][] = [];
   const doors: number[] = [];
   const next = (): number => {
     const word = wordAt(data, at);
     at += 2;
     return word;
   };
-  while (layers.length < LAYERS) {
-    const objects: ObjectBytes[] = [];
-    while (wordAt(data, at) !== END_OF_LIST && wordAt(data, at) !== DOORS_FOLLOW) {
-      objects.push([data[at] ?? 0, data[at + 1] ?? 0, data[at + 2] ?? 0]);
-      at += OBJECT_BYTES;
-    }
-    layers.push(objects);
+  const layers = Array.from({ length: LAYERS }, () => {
+    const { objects, end } = objectsAt(data, at);
+    at = end;
     if (next() === DOORS_FOLLOW) for (let door = next(); door !== END_OF_LIST; door = next()) doors.push(door);
-  }
-  return { floor: data[start] ?? 0, layout: data[start + 1] ?? 0, layers, doors };
+    return objects;
+  });
+  return { floor, layout, layers, doors };
 };
 
 export { readGameRoom };

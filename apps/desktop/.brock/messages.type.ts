@@ -7521,6 +7521,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:finding.text-file': Record<never, never>;
     'mods-pack:finding.text-language': { detail: string | number };
     'mods-pack:finding.text-not-listed': { detail: string | number };
+    'mods-pack:finding.line-unused': { detail: string | number };
     'mods-pack:music.file': { detail: string | number };
     'mods-pack:music.sound': { detail: string | number };
     'mods-pack:music.track': { detail: string | number };
@@ -7531,6 +7532,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:key.page': { detail: string | number };
     'mods-pack:key.message': { detail: string | number };
     'mods-pack:key.text': { detail: string | number };
+    'mods-pack:key.line': { detail: string | number };
+    'mods-pack:key.room': { detail: string | number };
     'mods-pack:finding.palette-fault': { detail: string | number; target: string | number };
     'mods-pack:finding.spawn-refused': { detail: string | number };
     'mods:title': Record<never, never>;
