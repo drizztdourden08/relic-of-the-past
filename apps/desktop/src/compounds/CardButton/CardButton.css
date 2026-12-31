@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind style */
-.picture-cards__card {
+.card-button {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,25 +14,25 @@
   cursor: pointer;
 }
 
-.picture-cards__card:hover:not(:disabled) {
+.card-button:hover:not(:disabled) {
   border-color: var(--c-border-strong);
 }
 
-.picture-cards__card[aria-checked='true'] {
+.card-button[aria-checked='true'] {
   border-color: var(--c-primary);
   outline: var(--border-width-thin) solid var(--c-primary);
 }
 
-.picture-cards__card:focus-visible {
+.card-button:focus-visible {
   outline: var(--border-width-thick) solid var(--c-text);
 }
 
-.picture-cards__card:disabled {
+.card-button:disabled {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
-.picture-cards__name {
+.card-button__name {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
