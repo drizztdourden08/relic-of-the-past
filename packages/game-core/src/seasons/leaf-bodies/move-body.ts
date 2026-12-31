@@ -9,7 +9,7 @@ const cellOf = ({ width, height }: LeafLand, x: number, y: number): number => (x
 const passWalls = (body: LeafBody, land: LeafLand, high: number): void => {
   const isWall = (x: number, y: number): boolean => {
     const cell = cellOf(land, x, y);
-    return cell < 0 || (land.solid[cell] ?? 0) > high + 1;
+    return cell < 0 ? !land.isJoined : (land.solid[cell] ?? 0) > high + 1;
   };
   const x = body.x + body.across, y = body.y + body.down;
   if (isWall(body.x, body.y)) {
@@ -24,11 +24,13 @@ const passWalls = (body: LeafBody, land: LeafLand, high: number): void => {
   else body.y = y;
 };
 
+const keptIn = (at: number, size: number, isJoined: boolean): number => (isJoined ? ((at % size) + size) % size : Math.min(size - 1, Math.max(0, at)));
+
 const moveBody = (body: LeafBody, land: LeafLand): number => {
   const high = body.z + body.up;
   passWalls(body, land, high);
-  body.x = Math.min(land.width - 1, Math.max(0, body.x));
-  body.y = Math.min(land.height - 1, Math.max(0, body.y));
+  body.x = keptIn(body.x, land.width, land.isJoined);
+  body.y = keptIn(body.y, land.height, land.isJoined);
   body.z = Math.max(0, high);
   if (high <= 0) body.up = body.up < BOUNCE.from ? body.up * BOUNCE.floor : 0;
   const cell = cellOf(land, body.x, body.y), ground = land.ground[cell] ?? 0;
