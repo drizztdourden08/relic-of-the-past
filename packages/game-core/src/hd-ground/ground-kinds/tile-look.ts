@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { DRY_INK, GROWTH_INKS, SURFACE, surfaceKind, surfaceMarks, surfaceOf } from '../ground-surfaces';
-import { EDGES, EDGES_DRY, INK, KIND, ROW_COLORS, SOILS, SOILS_DRY, WATER_ROW } from './ground-kinds.constants';
+import { EDGES, EDGES_DRY, INK, KIND, RIMS, RIMS_DRY, ROW_COLORS, SOILS, SOILS_DRY, WATER_ROW } from './ground-kinds.constants';
 import type { LookRules, PaletteFacts, TileLook, TilePictures, TileSort } from './ground-kinds.type';
 import { pebbleKinds } from './pebble-kinds';
 
@@ -22,7 +22,7 @@ const picturesOf = (entries: Uint8Array, hasDry: boolean, grass: number): TilePi
   const hasBlades = count(INK.bladeLight) > 0, soil = count(...(hasDry ? SOILS_DRY : SOILS)), edge = count(...(hasDry ? EDGES_DRY : EDGES));
   return {
     count, hasBlades, isTall: hasBlades && count(INK.blade, INK.bladeGap, INK.bladeLight) === all, isSoil: soil > 0 && soil + edge + grass === all,
-    isBush: count(INK.line) > 0 && count(INK.blade) > 0 && count(INK.line, INK.blade, INK.bladeGap) === all, isRim: edge > 0 && soil > 0,
+    isBush: count(INK.line) > 0 && count(INK.blade) > 0 && count(INK.line, INK.blade, INK.bladeGap) === all, isRim: edge > 0 && count(...(hasDry ? RIMS_DRY : RIMS)) > 0,
   };
 };
 

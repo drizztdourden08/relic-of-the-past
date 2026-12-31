@@ -8,6 +8,8 @@ const INK = {
 } as const;
 const SOILS: readonly number[] = [INK.soil, INK.soilDark];
 const SOILS_DRY: readonly number[] = [...SOILS, DRY_INK.soil, DRY_INK.dark];
+const RIMS: readonly number[] = [INK.soil];
+const RIMS_DRY: readonly number[] = [...RIMS, DRY_INK.soil];
 const EDGES: readonly number[] = [INK.edge];
 const EDGES_DRY: readonly number[] = [...EDGES, DRY_INK.edge];
 const SHADE_INKS: ReadonlySet<number> = new Set([0x4d, 0x4e, 0x4f, 0x5d, 0x6d]);
@@ -27,5 +29,5 @@ const PIXELS_PER_STEP = 24000;
 
 export {
   CELL_ROWS_PER_STEP, CLEAN_CELLS_PER_STEP, DOT, EDGES, EDGES_DRY, GROUND_INKS, INK, KIND, LOOKS_PER_STEP, PATCH_AROUND, PATCH_RIM, PEBBLE_INK, PEBBLE_SIDES,
-  PIXELS_PER_STEP, ROW_COLORS, SHADE_INKS, SMALL_THING_PX, SOILS, SOILS_DRY, WATER_ROW,
+  PIXELS_PER_STEP, RIMS, RIMS_DRY, ROW_COLORS, SHADE_INKS, SMALL_THING_PX, SOILS, SOILS_DRY, WATER_ROW,
 };
