@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind barrel */
+export { createHoleRenderer, createLiveHoles } from './empty-hole';
+export type { FloorBelow, HoleLook, HoleRenderer, HoleScene, LiveHoles } from './empty-hole';
 export { createLandPictures, MOST_SCREENS } from './land-pictures';
 export type { LandPicture, LandPictures } from './land-pictures';
 export { createPlaces } from './places';

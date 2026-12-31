@@ -29,8 +29,9 @@ const createHoleRenderer = (canvas: HTMLCanvasElement): HoleRenderer | null => {
   return {
     render: (picture, scene) => {
       if (gl.isContextLost()) return false;
-      if (canvas.width !== picture.width) canvas.width = picture.width;
-      if (canvas.height !== picture.height) canvas.height = picture.height;
+      const { width, height } = 'data' in picture ? canvas : picture;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
       if (shown.room !== scene.room) uploadHoleRoom(holes, scene.room);
       if (scene.below && shown.below !== scene.below.serial) uploadFloorBelow(holes, scene.below);
       shown.room = scene.room;
@@ -38,7 +39,7 @@ const createHoleRenderer = (canvas: HTMLCanvasElement): HoleRenderer | null => {
       uploadPicture(gl, textures.picture, picture);
       uploadMask(gl, textures.mask, scene.mask);
       paletteTexture(gl, scene.palette, textures.palette);
-      drawHoles(holes, scene, picture);
+      drawHoles(holes, scene, canvas);
       return true;
     },
     dispose: () => {

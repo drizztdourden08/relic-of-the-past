@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { GlPass } from '../../../shadow-casting/gl-passes';
-import type { FrameMask } from '../../../shadow-casting/renderer';
+import type { FrameMask, PlainPicture } from '../../../shadow-casting/renderer';
 import type { HoleRoom } from '../hole-mask';
 import type { HoleMood } from '../hole-moods';
 
@@ -24,7 +24,7 @@ interface HoleScene {
 }
 
 interface HoleRenderer {
-  render: (picture: HTMLCanvasElement, scene: HoleScene) => boolean;
+  render: (picture: HTMLCanvasElement | PlainPicture, scene: HoleScene) => boolean;
   dispose: () => void;
 }
 
