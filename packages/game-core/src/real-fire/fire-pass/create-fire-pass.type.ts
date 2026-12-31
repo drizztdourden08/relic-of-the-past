@@ -37,9 +37,13 @@ interface PiecesTexture {
   fill: (list: FireList, rowTexels: number) => void;
 }
 
-interface FirePass {
+interface StylePass {
   draw: (draw: FireDraw) => void;
   dispose: () => void;
 }
 
-export type { FireDraw, FireList, FirePass, FireStep, PiecesTexture };
+interface FirePass extends StylePass {
+  prepare: (isModern: boolean) => void;
+}
+
+export type { FireDraw, FireList, FirePass, FireStep, PiecesTexture, StylePass };

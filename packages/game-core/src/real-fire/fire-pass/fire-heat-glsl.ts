@@ -5,6 +5,13 @@ const FIRE_HEAT_GLSL = `vec2 warped(vec2 at, float share) {
   return at + flow * share * v_shape.x * (0.35 + 0.75 * clamp(at.y / v_shape.y, 0.0, 1.0));
 }
 
+vec2 heatPlace(vec2 at) {
+  if (!IS_MODERN) return warped(at, 1.0);
+  if (u_simple > 0.5) return warped(at, 0.85);
+  vec2 rough = vec2(noise(at * 0.8 + vec2(seedOf(), -u_time * 4.1)), noise(at * 0.8 + vec2(-u_time * 1.7, seedOf()))) - 0.5;
+  return warped(at + 0.55 * rough * min(v_shape.x * 0.4, 2.0), 0.85);
+}
+
 vec3 heatAt(vec2 at) {
   vec3 all = vec3(0.0);
   int row = int(v_root.w);

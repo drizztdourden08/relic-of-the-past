@@ -20,7 +20,6 @@ uniform vec4 u_drawn;
 uniform float u_time;
 uniform float u_strength;
 uniform float u_iris;
-uniform float u_modern;
 uniform float u_simple;
 uniform ivec2 u_counts;
 
