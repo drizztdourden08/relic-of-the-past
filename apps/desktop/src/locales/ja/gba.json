@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "満タンの数字を黄色に",
   "showMaxItemsInYellow.description": "ルピー、爆弾、矢が最大になると黄色になります。",
   "tightMenu.label": "すき間のないアイテムメニュー",
-  "tightMenu.description": "オリジナルのアイテムメニューの枠がすき間なく並び、文字が1種類になります。",
+  "tightMenu.description": "オリジナルのアイテムメニューの枠がすき間なく並びます。",
   "bracketCursor.label": "かっこのカーソル",
   "bracketCursor.description": "オリジナルのアイテムメニューで、緑のかっこがアイテムを示します。",
   "bottlesApart.label": "あきビンを1本ずつ",

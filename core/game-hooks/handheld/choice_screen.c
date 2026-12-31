@@ -20,6 +20,7 @@ enum {
   kAsked_Done = 2,
   kFirstTitleStep = 2,  // the memory is cleared and the text is loaded
   kChoice_Together = 1,
+  kTitleHoldsTiles = 0x80,  // as Intro_SetupScreen sets it: no moving tiles while the title loads
 };
 
 _Static_assert(kRam_Handheld + kHandheld_Count <= kRam_Asked, "the options reach the byte of the first question");
@@ -48,6 +49,7 @@ bool ChoiceScreen_Answered(void) {
   main_module_index = MODULE_INTRO;
   submodule_index = kFirstTitleStep - 1;
   subsubmodule_index = 0;
+  nmi_disable_core_updates = kTitleHoldsTiles;
   Intro_LoadTextPointersAndPalettes();
   Intro_InitializeMemory_darken();
   return true;

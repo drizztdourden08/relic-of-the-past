@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "I contatori pieni diventano gialli",
   "showMaxItemsInYellow.description": "Rupie, bombe e frecce diventano gialle al massimo.",
   "tightMenu.label": "Menu degli oggetti compatto",
-  "tightMenu.description": "I riquadri del menu degli oggetti originale stanno senza spazi, con un solo carattere.",
+  "tightMenu.description": "I riquadri del menu degli oggetti originale stanno senza spazi.",
   "bracketCursor.label": "Parentesi come cursore",
   "bracketCursor.description": "Parentesi verdi segnano l'oggetto nel menu degli oggetti originale.",
   "bottlesApart.label": "Bottiglie una per una",

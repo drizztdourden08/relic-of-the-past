@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Volle Zähler werden gelb",
   "showMaxItemsInYellow.description": "Rubine, Bomben und Pfeile werden beim Höchstwert gelb.",
   "tightMenu.label": "Enges Gegenstandsmenü",
-  "tightMenu.description": "Die Felder des originalen Gegenstandsmenüs stehen ohne Lücken, mit einer Schrift.",
+  "tightMenu.description": "Die Felder des originalen Gegenstandsmenüs stehen ohne Lücken.",
   "bracketCursor.label": "Klammern als Cursor",
   "bracketCursor.description": "Grüne Klammern markieren den Gegenstand im originalen Gegenstandsmenü.",
   "bottlesApart.label": "Flaschen einzeln",

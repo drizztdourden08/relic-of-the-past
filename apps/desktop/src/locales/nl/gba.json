@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Volle tellers worden geel",
   "showMaxItemsInYellow.description": "Roepies, bommen en pijlen worden geel bij het maximum.",
   "tightMenu.label": "Compact voorwerpenmenu",
-  "tightMenu.description": "De vakken van het originele voorwerpenmenu staan zonder tussenruimte, met één lettertype.",
+  "tightMenu.description": "De vakken van het originele voorwerpenmenu staan zonder tussenruimte.",
   "bracketCursor.label": "Haken als cursor",
   "bracketCursor.description": "Groene haken wijzen het voorwerp aan in het originele voorwerpenmenu.",
   "bottlesApart.label": "Flessen één voor één",

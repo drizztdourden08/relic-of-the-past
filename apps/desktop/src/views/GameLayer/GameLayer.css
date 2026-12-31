@@ -167,6 +167,11 @@
   clip-path: inset(calc(50% - var(--window-tall) / 2) 0 calc(50% - var(--window-tall) / 2) calc(100% - var(--window-wide)));
 }
 
+.game-layer[data-window] .player-names {
+  left: var(--frame-left);
+  top: var(--frame-top);
+}
+
 .game-layer[data-window] :is(.game-layer__canvas, .game-layer__fx-canvas, .game-layer__picture:not(.game-overlay), .nav-overlay) {
   max-width: none;
   max-height: none;

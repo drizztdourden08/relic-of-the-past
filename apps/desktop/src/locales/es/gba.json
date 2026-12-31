@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Los contadores llenos se ponen amarillos",
   "showMaxItemsInYellow.description": "Rupias, bombas y flechas se ponen amarillas al llegar al máximo.",
   "tightMenu.label": "Menú de objetos compacto",
-  "tightMenu.description": "Los cuadros del menú de objetos original van sin huecos y con una sola letra.",
+  "tightMenu.description": "Los cuadros del menú de objetos original van sin huecos.",
   "bracketCursor.label": "Corchetes como cursor",
   "bracketCursor.description": "Unos corchetes verdes marcan el objeto en el menú de objetos original.",
   "bottlesApart.label": "Botellas una a una",

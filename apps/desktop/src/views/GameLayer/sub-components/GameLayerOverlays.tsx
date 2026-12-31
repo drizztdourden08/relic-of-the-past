@@ -34,7 +34,7 @@ const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
       )}
       {running && showsWay && <PathRibbon {...frameSize} />}
       {running && <NavigationOverlay {...frameSize} gameRunning={running} />}
-      {running && <GameOverlay width={width} height={height} profileId={profileId} />}
+      {running && <GameOverlay width={width} height={height} frameSize={frameSize} profileId={profileId} />}
       {running && <CheckToasts width={width} height={height} />}
     </>
   );

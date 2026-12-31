@@ -18,9 +18,11 @@ const useWindowPlace = ({ containerRef, bufSize, align, fitSize, isWindow }: Win
       raf = requestAnimationFrame(place);
       const at = wasmGetHandheldWindow();
       if (at === null) return;
-      const { x, y } = windowShift({ at, bufSize, align, dot: { w: width / WINDOW_DOTS.w, h: height / WINDOW_DOTS.h } });
+      const { x, y, left, top } = windowShift({ at, bufSize, align, dot: { w: width / WINDOW_DOTS.w, h: height / WINDOW_DOTS.h } });
       box.style.setProperty('--window-x', `${x}px`);
       box.style.setProperty('--window-y', `${y}px`);
+      box.style.setProperty('--frame-left', `${left}px`);
+      box.style.setProperty('--frame-top', `${top}px`);
     };
     box.style.setProperty('--window-wide', `${width}px`);
     box.style.setProperty('--window-tall', `${height}px`);

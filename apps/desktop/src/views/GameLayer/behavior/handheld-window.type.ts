@@ -11,6 +11,15 @@ interface WindowShiftParams {
   dot: { w: number; h: number };
 }
 
+interface WindowShift {
+  /** How far the frame moves so its window stands where the picture stands. */
+  x: number;
+  y: number;
+  /** The corner of the frame, seen from the corner of the window. */
+  left: number;
+  top: number;
+}
+
 interface WindowPlaceParams {
   containerRef: RefObject<HTMLDivElement | null>;
   bufSize: BufferSize;
@@ -19,4 +28,4 @@ interface WindowPlaceParams {
   isWindow: boolean;
 }
 
-export type { WindowPlaceParams, WindowShiftParams };
+export type { WindowPlaceParams, WindowShift, WindowShiftParams };

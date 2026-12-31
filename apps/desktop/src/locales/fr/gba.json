@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Les compteurs pleins passent au jaune",
   "showMaxItemsInYellow.description": "Rubis, bombes et flèches passent au jaune au maximum.",
   "tightMenu.label": "Menu des objets resserré",
-  "tightMenu.description": "Les cases du menu des objets original se touchent, avec une seule police.",
+  "tightMenu.description": "Les cases du menu des objets original se touchent.",
   "bracketCursor.label": "Crochets comme curseur",
   "bracketCursor.description": "Des crochets verts marquent l'objet dans le menu des objets original.",
   "bottlesApart.label": "Bouteilles une par une",

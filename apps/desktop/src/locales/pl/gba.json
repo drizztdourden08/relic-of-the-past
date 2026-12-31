@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Pełne liczniki żółkną",
   "showMaxItemsInYellow.description": "Rupie, bomby i strzały robią się żółte przy maksimum.",
   "tightMenu.label": "Zwarte menu przedmiotów",
-  "tightMenu.description": "Pola oryginalnego menu przedmiotów stoją bez odstępów, z jedną czcionką.",
+  "tightMenu.description": "Pola oryginalnego menu przedmiotów stoją bez odstępów.",
   "bracketCursor.label": "Nawiasy jako kursor",
   "bracketCursor.description": "Zielone nawiasy wskazują przedmiot w oryginalnym menu przedmiotów.",
   "bottlesApart.label": "Butelki osobno",

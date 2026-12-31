@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Fulla räknare blir gula",
   "showMaxItemsInYellow.description": "Rupier, bomber och pilar blir gula vid maxvärdet.",
   "tightMenu.label": "Tät föremålsmeny",
-  "tightMenu.description": "Rutorna i originalets föremålsmeny står utan mellanrum, med ett enda typsnitt.",
+  "tightMenu.description": "Rutorna i originalets föremålsmeny står utan mellanrum.",
   "bracketCursor.label": "Hakar som markör",
   "bracketCursor.description": "Gröna hakar markerar föremålet i originalets föremålsmeny.",
   "bottlesApart.label": "Flaskorna en och en",

@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Full counters turn yellow",
   "showMaxItemsInYellow.description": "Rupees, bombs and arrows turn yellow at the maximum.",
   "tightMenu.label": "Tight item menu",
-  "tightMenu.description": "The boxes of the original item menu stand without gaps, with one font.",
+  "tightMenu.description": "The boxes of the original item menu stand without gaps.",
   "bracketCursor.label": "Brackets as the cursor",
   "bracketCursor.description": "Green brackets mark the item in the original item menu.",
   "bottlesApart.label": "Bottles one by one",

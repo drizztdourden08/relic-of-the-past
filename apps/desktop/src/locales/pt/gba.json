@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Contadores cheios ficam amarelos",
   "showMaxItemsInYellow.description": "Rupias, bombas e flechas ficam amarelas no máximo.",
   "tightMenu.label": "Menu de itens compacto",
-  "tightMenu.description": "As caixas do menu de itens original ficam sem espaços, com uma só fonte.",
+  "tightMenu.description": "As caixas do menu de itens original ficam sem espaços.",
   "bracketCursor.label": "Colchetes como cursor",
   "bracketCursor.description": "Colchetes verdes marcam o item no menu de itens original.",
   "bottlesApart.label": "Garrafas uma a uma",
