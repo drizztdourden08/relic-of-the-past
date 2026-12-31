@@ -41,8 +41,8 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
     store.keep({ area, tiles, room, rect, pixels: room.pixels, light }, now.wanted);
   };
 
-  const tilesNow = (): AreaTiles | null => {
-    const tiles = tilesOfCore(second);
+  const tilesNow = (area: number): AreaTiles | null => {
+    const tiles = tilesOfCore(second, area);
     return tiles && copyTiles(tiles);
   };
 
@@ -64,7 +64,7 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
       const { drawing } = now, drawn = drawing?.rest.shift();
       if (drawing === null || drawn === undefined) return false;
       drawPart(second, drawing, { drawn, flags: flags() });
-      drawing.tiles ??= tilesNow();
+      drawing.tiles ??= tilesNow(drawing.area);
       if (drawing.rest.length === 0) finish(drawing);
       return true;
     },
