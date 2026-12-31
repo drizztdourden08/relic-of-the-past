@@ -2,6 +2,7 @@
 // Ground the player has changed for a while: a bush that is cut, a pot that is lifted. The game makes it whole when it
 // loads the place. What a place looked like then is kept, so that the changes can be told, taken back and laid again.
 #include "../game_hooks_internal.h"
+#include "../shown_area.h"
 #include "src/dungeon.h"
 #include "src/overworld.h"
 #include "fluid_state.h"
@@ -36,7 +37,8 @@ void Fluid_NoteWholeGround(void) {
 void Fluid_WatchGround(void) {
   if (s_known && s_place == Fluid_PlaceNow()) return;
   if (submodule_index != 0 || (main_module_index != MODULE_DUNGEON && main_module_index != MODULE_OVERWORLD)) return;
-  if (player_is_indoors || num_memorized_tiles == 0) Fluid_NoteWholeGround();
+  // A room whose map the game has emptied for a scene is not the whole one.
+  if (player_is_indoors ? ShownRoom() >= 0 : num_memorized_tiles == 0) Fluid_NoteWholeGround();
 }
 
 // Doors the player has opened: they are no changed ground.

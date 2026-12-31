@@ -3,6 +3,7 @@
 // of drawn smoke. The picture is made once, when its turn comes, and only while the cloud is in the scene.
 #include "../game_hooks_internal.h"
 #include "../other_players.h"
+#include "../shown_area.h"
 #include "../sprite_replace_table.h"
 #include "smoke.h"
 #include "smoke_cover.h"
@@ -84,9 +85,9 @@ void Smoke_Tick(int frames) {
   }
 }
 
-// Over a map or a black screen there is no scene for a cloud to stand in.
+// Over a map or a black screen there is no scene for a cloud to stand in, though the game may stay in play.
 bool Smoke_IsShown(void) {
-  if (s_count == 0) return false;
+  if (s_count == 0 || (player_is_indoors ? ShownRoom() : ShownArea()) < 0) return false;
   if (main_module_index == kModule_Interface) return submodule_index == kInterface_Menu || submodule_index == kInterface_Text;
   return main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD;
 }

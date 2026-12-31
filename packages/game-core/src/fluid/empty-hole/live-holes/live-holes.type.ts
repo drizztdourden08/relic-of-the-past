@@ -5,7 +5,7 @@ import type { HoleRoom } from '../hole-mask';
 import type { FloorBelow, HoleScene } from '../hole-renderer';
 
 interface HoleLook {
-  core: Pick<CoreLightFrame, 'isFresh' | 'mask' | 'room'>;
+  core: Pick<CoreLightFrame, 'isFresh' | 'mask' | 'room' | 'mainModule' | 'submodule'>;
   colors: Pick<CoreColors, 'brightness' | 'palette'>;
   left: number;
   top: number;
