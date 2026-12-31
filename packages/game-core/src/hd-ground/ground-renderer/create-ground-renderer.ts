@@ -34,7 +34,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
       keeper.dispose();
       if (ground.living) closeLiving(gl, ground.living);
       show.dispose();
-      for (const pass of [ground.spikes, blades.brass, blades.hedgehog, blades.sparks]) pass.dispose();
+      for (const pass of [ground.spikes, blades.brass, blades.hedgehog, blades.sparks, blades.still]) pass.dispose();
       for (const texture of [textures.picture, textures.mask, textures.entries, textures.palette, textures.tones, blades.hub]) gl.deleteTexture(texture);
       gl.deleteBuffer(quad);
     },
