@@ -11,6 +11,7 @@ enum { kRecord_Count,
        kRecord_Drawn,
        kRecord_Bare };
 enum { kNone = 0xffff,
+       kColorMask = 15,
        kPaletteMask = 7,
        kPaletteShift = 10 };
 
@@ -22,7 +23,7 @@ static void ReadRow(int row, const uint16 *pictures, uint8 *all) {
   const int palette = (CorrectedTiles_Word(row) >> kPaletteShift & kPaletteMask) << 4;
   CorrectedTiles_Compose(row, pictures, out);
   for (int i = 0; i < kCorrected_Pixels; i++)
-    if (out[i] != 0) out[i] |= palette;
+    if ((out[i] & kColorMask) != 0) out[i] |= palette;
 }
 
 static int RowAt(const uint16 *tile, int x, int y, int side) {

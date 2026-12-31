@@ -17,14 +17,22 @@ enum {
   kRoot_Last = 0x2a,
   // Color numbers. In a tree's palette row the last one is the shade below the tree.
   kColor_TreeShade = 15,
+  kColor_Fringe = 5,
   kColor_Edge = 7,
   kColor_EdgeInTree = 6,
+  kColor_FringeInDarkTree = 13,
+  kDarkWorld = 0x40,
 };
 
 _Static_assert(countof(kCorrectedRows) == kCorrected_Rows, "the table and its count");
 
-// The colors of the cliff in the palette row of the trees. The grass is the open backdrop in both.
-static const uint8 kGroundInTree[kCorrected_Side] = {0, 1, 2, 3, 4, 13, 0, kColor_EdgeInTree};
+// A color of the cliff in the palette row of the trees. The grass is the open backdrop in both, and the fringe of the
+// grass has the green of the tree's shade, or in the Dark World a color of its own.
+static uint8 InTree(uint8 ground) {
+  if (ground == kColor_Fringe) return BYTE(overworld_screen_index) & kDarkWorld ? kColor_FringeInDarkTree : kColor_TreeShade;
+  if (ground == kColor_Edge) return kColor_EdgeInTree;
+  return ground > kColor_Fringe ? 0 : ground;
+}
 
 // For the host, which reaches the posts of a house door down to the threshold where it draws the light of a room.
 EMSCRIPTEN_KEEPALIVE
@@ -85,7 +93,7 @@ static void LayRootTip(const CorrectedRow *row, const uint16 *pictures, uint8 *o
       const int x = mirrored ? kCorrected_Side - 1 - step : step;
       uint8 *pixel = &out[y * kCorrected_Side + x];
       is_root |= *pixel == outline;
-      if (!is_root) *pixel = PixelOf(pictures, row->ground, x, y);
+      if (!is_root) *pixel = PixelOf(pictures, row->ground, x, y) | kCorrected_Behind;
     }
   }
 }
@@ -95,8 +103,8 @@ static void LayOnGround(const CorrectedRow *row, const uint16 *pictures, uint8 *
   const bool has_shade = number >= kRoot_First && number <= kRoot_Last;
   for (int i = 0; i < kCorrected_Pixels; i++) {
     const uint8 ground = PixelOf(pictures, row->ground, i % kCorrected_Side, i / kCorrected_Side) & 7;
-    if (out[i] == 0) out[i] = kGroundInTree[ground];
-    else if (has_shade && out[i] == kColor_TreeShade && ground == kColor_Edge) out[i] = kColor_EdgeInTree;
+    if (out[i] == 0) out[i] = InTree(ground) | kCorrected_Behind;
+    else if (has_shade && out[i] == kColor_TreeShade && ground == kColor_Edge) out[i] = kColor_EdgeInTree | kCorrected_Behind;
   }
 }
 

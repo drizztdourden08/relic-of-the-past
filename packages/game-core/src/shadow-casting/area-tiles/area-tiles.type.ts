@@ -29,6 +29,7 @@ interface AreaPixels {
   hashes: Uint32Array;
   attributes: Uint8Array;
   laid: Uint8Array;
+  behind: Uint8Array | null;
 }
 
 interface GroundCells {

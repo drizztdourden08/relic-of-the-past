@@ -17,6 +17,7 @@ const readAreaPixels = (area: AreaTiles): AreaPixels => {
     hashes: new Uint32Array(cols * rows),
     attributes: new Uint8Array(cols * rows),
     laid: new Uint8Array(width * rows * TILE_PX),
+    behind: null,
   };
   const tileOf = tileReader(area);
   for (let cell = 0; cell < cols * rows; cell += 1) {

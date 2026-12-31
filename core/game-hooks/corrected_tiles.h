@@ -18,6 +18,8 @@ enum {
   kCorrected_Pixels = kCorrected_Side * kCorrected_Side,
   kCorrected_TileWords = 16,
   kCorrected_MaxPlaces = 512,
+  // Set on a composed pixel that belongs to the ground behind the object, beside its color number.
+  kCorrected_Behind = 0x80,
 };
 
 typedef struct TilesAround {
@@ -36,6 +38,7 @@ bool CorrectedTiles_IsWhole(int row);
 // Whether some row is laid together from the ground tile |number|.
 bool CorrectedTiles_IsSource(int number);
 // The color numbers 0 to 15 of a row, as the tile stands in the picture, from the ground's tile pictures.
+// The ground behind the object has kCorrected_Behind too.
 void CorrectedTiles_Compose(int row, const uint16 *pictures, uint8 *out);
 
 // Where a whole area is corrected, for the host: the places, and the picture of each row in palette numbers.
