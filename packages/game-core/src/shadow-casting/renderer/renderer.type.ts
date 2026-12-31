@@ -2,7 +2,7 @@
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { Layer } from '../gl-passes';
 import type { LampPicture, LightScene } from '../height-scene';
-import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
+import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
 interface StandingCast {
   number: number;
@@ -21,11 +21,7 @@ interface StandingCast {
   isRound: boolean;
 }
 
-interface FrameMask {
-  data: Uint8Array;
-  width: number;
-  height: number;
-}
+type FrameMask = PlainPicture;
 
 interface LitPlace {
   left: number;
@@ -64,6 +60,7 @@ interface RoomLook {
 
 interface LightFrame {
   picture: TexImageSource;
+  isClean?: boolean;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
   goesOn?: boolean;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
@@ -74,6 +71,7 @@ interface LightFrame {
   room?: RoomLook;
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
+  blade?: FrameBlade | null;
   weather: FrameWeather;
   clock: FrameClock;
   time: number;
@@ -89,6 +87,7 @@ interface ShadowRenderer {
   setQuality: (quality: ShadowQuality) => void;
   resize: (width: number, height: number) => void;
   render: (frame: LightFrame) => void;
+  cover: (view: Pick<LightFrame, 'picture'> & { width: number; height: number }, mask: FrameMask) => void;
   clear: () => void;
   dispose: () => void;
 }

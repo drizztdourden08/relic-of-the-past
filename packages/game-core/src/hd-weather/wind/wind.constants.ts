@@ -1,15 +1,10 @@
 /* @layer bridge-wasm @kind constants */
-import type { Wind } from './wind.type';
+import type { Air, Wind } from './wind.type';
 
-const WIND_WAY = { x: 0.94, y: 0.34 } as const;
-const CALM_SPEED = 7;
-const STORM_SPEED = 21;
+const SPEEDS: readonly number[] = [4, 6, 10, 19, 24, 28, 31, 34, 36, 38, 40];
 const GUST_SHARE = 0.38;
-const GUST_WAVES: readonly { perMs: number; share: number }[] = [
-  { perMs: 1 / 2900, share: 0.6 },
-  { perMs: 1 / 1130, share: 0.4 },
-];
 const LONGEST_STEP_MS = 100;
 const STILL: Wind = { push: [0, 0], drift: [0, 0] };
+const CALM_AIR: Air = { strength: 1.25, way: [0.94, 0.34], wave: 0.5 };
 
-export { CALM_SPEED, GUST_SHARE, GUST_WAVES, LONGEST_STEP_MS, STILL, STORM_SPEED, WIND_WAY };
+export { CALM_AIR, GUST_SHARE, LONGEST_STEP_MS, SPEEDS, STILL };

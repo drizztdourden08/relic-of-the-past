@@ -1,0 +1,77 @@
+/* @layer bridge-wasm @kind types */
+import type { CoreColors } from '../../hd-water/live-water/live-water.type';
+import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
+import type { FrameMask } from '../../shadow-casting/renderer';
+import type { BakeKeeper, GroundBake, GroundPlace } from '../ground-bake';
+import type { Cut } from '../ground-cuts';
+import type { Mover } from '../ground-movers';
+import type { SurfaceMap } from '../ground-surfaces';
+import type { GroundShade } from '../ground-shade';
+import type { WindUniforms } from '../../wind-now';
+import type { Press } from '../ground-sway';
+
+interface GroundScene {
+  shown: readonly GroundPlace[];
+  ahead: readonly GroundPlace[];
+  mask: FrameMask;
+  colors: CoreColors;
+  left: number;
+  top: number;
+  time: number;
+  movers: readonly Mover[];
+  footRows: readonly number[];
+  wind: WindUniforms;
+  isStill: boolean;
+  shade: GroundShade;
+  cuts: readonly Cut[];
+}
+
+interface ShownBake {
+  home: GroundPlace['home'];
+  surface: SurfaceMap;
+  bake: GroundBake;
+}
+
+interface PictureSize {
+  width: number;
+  height: number;
+}
+
+interface ShownLayers {
+  bakes: readonly ShownBake[];
+  living: WebGLTexture | null;
+}
+
+interface Living {
+  tuft: GlPass;
+  high: GlPass;
+  chip: GlPass;
+  press: Press;
+  layer: Layer | null;
+}
+
+interface GroundTextures {
+  picture: WebGLTexture;
+  mask: WebGLTexture;
+  entries: WebGLTexture;
+  palette: WebGLTexture;
+  tones: WebGLTexture;
+}
+
+interface GroundGl {
+  gl: WebGL2RenderingContext;
+  quad: WebGLBuffer;
+  show: GlPass;
+  keeper: BakeKeeper;
+  living: Living | null;
+  textures: GroundTextures;
+}
+
+interface GroundRenderer {
+  render: (picture: HTMLCanvasElement, scene: GroundScene) => boolean;
+  dispose: () => void;
+}
+
+type FiveBitColor = readonly [red: number, green: number, blue: number];
+
+export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };

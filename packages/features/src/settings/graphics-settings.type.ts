@@ -1,4 +1,6 @@
 /* @layer shared-types @kind types */
+import type { PictureParts } from '../picture-parts/picture-parts.type';
+
 interface GraphicsSettings {
   newRenderer: boolean;
   enhancedMode7: boolean;
@@ -22,7 +24,12 @@ interface GraphicsSettings {
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;
+  seasons: 'off' | 'changing' | 'summer' | 'autumn' | 'winter' | 'spring';
+  seasonLeaves: boolean;
+  hdGround: boolean;
+  hdStone: boolean;
   hdWater: boolean;
+  pictureParts: Partial<PictureParts>;
   pictureSwipeSeconds: number;
   hideSpaceBeyondWalls: boolean;
   clearOldRoomEnemies: boolean;

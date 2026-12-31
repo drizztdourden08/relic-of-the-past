@@ -121,5 +121,6 @@
   "presets.own-setting": "Je eigen instelling",
   "presets.more": "Presetacties",
   "tracker.trick.title": "Alleen open met een truc: {tricks}",
-  "tracker.badge.trick": "truc"
+  "tracker.badge.trick": "truc",
+  "spoiler.locked": "Deze seed houdt zijn spoilerlogboek dicht tot je het doel bereikt."
 }

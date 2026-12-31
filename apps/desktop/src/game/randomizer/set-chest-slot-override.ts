@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { seedRefusals } from '../seed-refusals';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { log } from '../../log-bus';
 import { isArmableOverrideId } from '@rotp/randomizer';
@@ -8,6 +9,7 @@ import { reassertGateWord3 } from '../live-settings';
 const setChestSlotOverride = (roomId: number, slot: number, newItem: number, messageId = -1): void => {
   if (!isArmableOverrideId(newItem)) {
     log.error(`[Randomizer] Override refused: item id 0x${newItem.toString(16)} is outside the native grant table (room ${roomId} slot ${slot})`);
+    seedRefusals.note('items');
     return;
   }
   const mod = getModule();

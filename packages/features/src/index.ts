@@ -45,6 +45,12 @@ export type { ControlSchemeId, RemapResult } from './scheme/remap.type';
 export type { OffscreenEnemyMode } from './settings/aspect-settings.type';
 export type { CutContentSettings } from './settings/cut-content-settings.type';
 export type { HapticSettings } from './settings/haptic-settings.type';
+export {
+  ALL_PICTURE_PARTS, isPictureGroupOn, isPicturePartOn, PART_GROUPS, PICTURE_PARTS, PICTURE_PRESET_KEY, picturePresetOf, picturePresetPatch,
+} from './picture-parts';
+export type { PicturePart, PicturePartGroup, PictureParts, PicturePreset } from './picture-parts';
+export { TRACKER_DEFAULTS } from './settings/tracker-settings.constants';
+export type { TrackerHidesTo, TrackerSettings } from './settings/tracker-settings.type';
 export { PATH_DEFAULTS } from './settings/path-settings.constants';
 export type { PathColour, PathHidden, PathLook, PathSettings } from './settings/path-settings.type';
 export type {
@@ -53,7 +59,7 @@ export type {
   TouchRect, TouchSnap,
 } from './settings/touch-controls-settings.type';
 export type { MinimapSettings, MinimapSign, WorldMapPin } from './settings/hud-settings.type';
-export type { FileSelectLook } from './settings/hud-settings.type';
+export type { FileSelectLook, NameKeyboardKind } from './settings/hud-settings.type';
 export type { GameSettings } from './settings/settings.type';
 export { hudStylesOpen } from './settings/hud-styles-open';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';

@@ -7,6 +7,8 @@
 // Keying on the slot instead of the chest's original item byte lets two chests in one
 // room with identical vanilla contents carry two different overrides.
 #include "game_hooks_internal.h"
+#include "mods/mod_hooks.h"
+#include "seed_refusal.h"
 
 #define MAX_OVERRIDES 256
 
@@ -23,6 +25,7 @@ static ItemOverride g_overrides[MAX_OVERRIDES];
 static int g_override_count = 0;
 
 uint8 GameHook_OverrideChestItem(uint16 room_id, int slot, uint8 original_item) {
+  original_item = Mods_ChestItem(room_id, slot, original_item);
   // Neutral (the untouched item) when the gate is off, not a bare return, so a populated override
   // table left over from a prior session can never silently substitute an item while disabled.
   if (!(enhanced_features3 & kFeatures3_ItemOverrides)) return original_item;
@@ -69,6 +72,7 @@ EMSCRIPTEN_KEEPALIVE
 void WasmSetChestSlotOverride(int room_id, int slot, int new_item, int msg) {
   if (g_override_count >= MAX_OVERRIDES) {
     printf("[Randomizer] Override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   // Update existing entry if one matches

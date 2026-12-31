@@ -2,12 +2,13 @@
 import type { Trail } from '../mist';
 import type { ShowerChance, ShowerPlace, ShowerState } from '../showers';
 import type { Flash, StormClock } from '../storm';
-import type { Wind } from '../wind';
+import type { Air, Wind } from '../wind';
 
 interface WeatherState {
   time: number;
   area: number;
   rain: number;
+  snow: number;
   dark: number;
   gloom: number;
   wet: number;
@@ -42,6 +43,13 @@ interface WeatherParts {
   wetGround: boolean;
   lightning: boolean;
   groveRays: boolean;
+  clouds: boolean;
+}
+
+interface SkyWish {
+  dark: number;
+  isSoaked: boolean;
+  cold: number;
 }
 
 interface NextFrame {
@@ -50,6 +58,8 @@ interface NextFrame {
   hour: number | null;
   chance: ShowerChance;
   parts: WeatherParts;
+  cold: number;
+  air: Air;
 }
 
 interface WeatherNow {
@@ -60,7 +70,9 @@ interface WeatherNow {
   setGentle: (isGentle: boolean) => void;
   setHour: (hour: number | null) => void;
   setShowers: (chance: ShowerChance) => void;
+  setCold: (share: number) => void;
   setParts: (parts: Partial<WeatherParts>) => void;
+  setAir: (air: Air) => void;
   markLit: (time: number, strength: number) => void;
   litShare: (time: number) => number;
   reset: () => void;
@@ -68,4 +80,4 @@ interface WeatherNow {
 
 type WeatherWish = Omit<NextFrame, 'time'>;
 
-export type { NextFrame, WeatherNow, WeatherParts, WeatherState, WeatherWish };
+export type { NextFrame, SkyWish, WeatherNow, WeatherParts, WeatherState, WeatherWish };

@@ -1,0 +1,43 @@
+/* @layer bridge-wasm @kind logic */
+import { gameTime } from '../../game-time';
+import { HOURS } from '../../shadow-casting/day-cycle/day-cycle.constants';
+import { PLAYED_MODULES } from '../../shadow-casting/live-scene/live-scene.constants';
+import { windNow } from '../../wind-now';
+import { createLandWatch, isUnderSky } from '../land-watch';
+import { sunFall } from '../leaf-paint';
+import { petalOffer } from '../petal-glow';
+import { lyingAt, seasonAt } from '../season-calendar';
+import { seasonGate } from '../season-gate';
+import { DARK_WORLD_BIT } from '../season-land';
+import type { SeasonLands } from '../season-land';
+import { createLiveLeaves } from './create-live-leaves';
+import type { LiveSeason } from './live-season.type';
+
+const createLiveSeason = (lands: SeasonLands): LiveSeason => {
+  const watch = createLandWatch(lands), leaves = createLiveLeaves();
+  return {
+    rest: () => {
+      watch.rest();
+      leaves.rest();
+    },
+    follow: (view) => {
+      const { core, colors, litHour, dayMinutes, left, top, time } = view, { mask, casts, mainModule } = core, isPlaying = PLAYED_MODULES.has(mainModule);
+      const hours = gameTime.tick({ time, dayMinutes, isPlaying }), days = hours / HOURS, setting = seasonGate.pass(view.setting, core, hours);
+      if (!isUnderSky(view)) return null;
+      watch.arrive(core);
+      const { autumn, winter, spring } = seasonAt(setting, days);
+      if (autumn + winter + spring === 0) return null;
+      watch.look(view);
+      windNow.step({ time, mainModule, middle: [left + mask.width / 2, top + mask.height / 2] });
+      const known = watch.known(core), shown = watch.shown(core), isSpring = spring > autumn, isDark = (core.area & DARK_WORLD_BIT) !== 0, lying = lyingAt(setting, days);
+      const { patches, kept } = leaves.follow({ core, lands: known, shown, left, top, time, isSpring, isPlaying, share: Math.max(autumn, spring) });
+      petalOffer.make(isSpring && isDark ? { patches, left, top, width: mask.width, height: mask.height, lying: Math.min(lying, kept), time } : null);
+      return {
+        lands: shown, shares: { autumn, winter, spring }, isDark, mask, colors, casts, left, top,
+        wind: windNow.uniforms(), seconds: time / 1000, patches, lying: Math.min(lying, kept), sun: sunFall(litHour),
+      };
+    },
+  };
+};
+
+export { createLiveSeason };

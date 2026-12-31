@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { seedRefusals } from '../seed-refusals';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { PondPrizeArm } from '@rotp/randomizer';
 import { log } from '../../log-bus';
@@ -10,6 +11,7 @@ const setPondPrize = (arm: PondPrizeArm): void => {
   if (!isArmableOverrideId(newItem)) {
     log.error(`[Randomizer] Pond prize refused: item 0x${newItem.toString(16)} `
       + `is outside the grantable id range (prize ${prize})`);
+    seedRefusals.note('ponds');
     return;
   }
   const mod = getModule();

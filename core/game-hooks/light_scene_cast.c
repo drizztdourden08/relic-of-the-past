@@ -6,6 +6,7 @@
 // player's own builder marks his body, and his sword, shield and shadow are the unowned entries of the
 // twelve that builder writes.
 #include "game_hooks_internal.h"
+#include "light_blades.h"
 #include "light_parts.h"
 #include "light_scene.h"
 #include "light_scene_bodies.h"
@@ -158,6 +159,10 @@ static int OtherOvalRow(const Ppu *ppu, const OtherSprite *oval) {
   return -1;
 }
 
+static bool HidesOvals(void) {
+  return (g_light_scene_flags & (kLightScene_HideOvals | kLightScene_KeepOvals)) == kLightScene_HideOvals;
+}
+
 // They are drawn beside the OAM, so they get their numbers here; their ovals go like all others.
 static void AddOthers(const Ppu *ppu) {
   if (!g_other_players_in_frame) return;
@@ -169,7 +174,7 @@ static void AddOthers(const Ppu *ppu) {
     s_cast[number - 1].height = (int16)JumpHeight(sprite->height);
     if (!IsOvalCell(sprite->tile)) continue;
     s_cast[number - 1].ground = (int16)OtherOvalRow(ppu, sprite);
-    if (g_light_scene_flags & kLightScene_HideOvals) sprite->size = 0;
+    if (HidesOvals()) sprite->size = 0;
   }
 }
 
@@ -187,13 +192,17 @@ void LightCast_Begin(Ppu *ppu) {
     if (!is_link && LightPrice_Is(owner, entry->y)) continue;
     const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0, kLightBody_Whole) : NumberOf(owner[0], owner[1], owner[3], LightBodies_Of(slot));
     if (number != kLightCast_None && LightBodies_Height(slot) >= 0) s_cast[number - 1].height = (int16)LightBodies_Height(slot);
+    if (is_link && LightBlades_AreHidden(entry)) {
+      Hide(ppu, slot);
+      continue;
+    }
     if (IsOval(entry, owner)) {
       if (number != kLightCast_None) {
         const int size = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2 + 1)) & 1 ? 16 : 8;
         s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
         GrowOval(number, OvalLeft(ppu, slot), size);
       }
-      if (g_light_scene_flags & kLightScene_HideOvals) Hide(ppu, slot);
+      if (HidesOvals()) Hide(ppu, slot);
       continue;
     }
     s_of_slot[slot] = number;

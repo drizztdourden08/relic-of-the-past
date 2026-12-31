@@ -20,6 +20,7 @@ interface RoomFacts {
   switches: readonly FloorSwitch[];
   pitRoom: number | null;
   weights: readonly WorldPoint[];
+  shelves: readonly WorldPoint[];
   torches: readonly RoomTorch[];
   torchFrames: number;
 }

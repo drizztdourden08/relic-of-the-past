@@ -17,7 +17,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [packages/game-data](packages-game-data.md) | 102 |
 | [packages/hub-client](packages-hub-client.md) | 18 |
 | [packages/hub-contracts](packages-hub-contracts.md) | 52 |
-| [packages/hub-server](packages-hub-server.md) | 76 |
+| [packages/hub-server](packages-hub-server.md) | 77 |
 | [packages/hud](packages-hud.md) | 92 |
 | [packages/input-mapping](packages-input-mapping.md) | 57 |
 | [packages/languages](packages-languages.md) | 79 |

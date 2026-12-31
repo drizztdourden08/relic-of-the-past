@@ -4,7 +4,9 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../GameLayer.constants';
 import type { GameLayerCanvasesProps } from './GameLayerCanvases.type';
 
 const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
-  const { canvasKey, running, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, weatherCanvasRef } = props;
+  const { canvasKey, running, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef } = props;
+  const layers = [{ name: 'ground', ref: groundCanvasRef }, { name: 'season', ref: seasonCanvasRef }, { name: 'snow', ref: snowCanvasRef }, { name: 'water', ref: waterCanvasRef }];
+  const overlays = [{ name: 'snowfall', ref: snowfallCanvasRef }, { name: 'weather', ref: weatherCanvasRef }];
   const fxHidden = running ? '' : ' game-layer__fx-canvas--hidden';
   const shadowHidden = running ? '' : ' game-layer__shadow-canvas--hidden';
 
@@ -26,16 +28,16 @@ const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
         width={CANVAS_WIDTH}
         height={CANVAS_HEIGHT}
       />
-      {waterCanvasRef && (
+      {layers.map(({ name, ref }) => ref && (
         <Canvas
-          key={`water-${canvasKey}`}
-          ref={waterCanvasRef}
-          className={`game-layer__picture game-layer__shadow-canvas game-layer__water-canvas${shadowHidden}`}
+          key={`${name}-${canvasKey}`}
+          ref={ref}
+          className={`game-layer__picture game-layer__shadow-canvas game-layer__${name}-canvas${shadowHidden}`}
           width={CANVAS_WIDTH}
           height={CANVAS_HEIGHT}
           hidden
         />
-      )}
+      ))}
       {shadowCanvasRef && (
         <Canvas
           key={`shadow-${canvasKey}`}
@@ -45,15 +47,15 @@ const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
           height={CANVAS_HEIGHT}
         />
       )}
-      {weatherCanvasRef && (
+      {overlays.map(({ name, ref }) => ref && (
         <Canvas
-          key={`weather-${canvasKey}`}
-          ref={weatherCanvasRef}
-          className={`game-layer__picture game-layer__shadow-canvas game-layer__weather-canvas${shadowHidden}`}
+          key={`${name}-${canvasKey}`}
+          ref={ref}
+          className={`game-layer__picture game-layer__shadow-canvas game-layer__${name}-canvas${shadowHidden}`}
           width={CANVAS_WIDTH}
           height={CANVAS_HEIGHT}
         />
-      )}
+      ))}
     </>
   );
 };

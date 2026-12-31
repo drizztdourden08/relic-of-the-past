@@ -892,6 +892,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 - vanilla-cost: the water's own two fairy slots. Each rung hands over that slot's vanilla receive id with no fire id, so the grant crosses the receive seam, where the npc table substitutes the placed item, marks the slot's bit and reports the check as the vanilla throw would. That only pays when the slot's npc entry is armed in the same session, so a slot the plan did not classify as one refuses the whole water.
 - custom: the numbered rungs. Each hands over the placed item's own receive id with its receipt line and a fire id from the session's ledger, which is what closes the rung.
 - A water arms whole or not at all: the core reads a missing rung as the end of the ladder, so a gap would strand every rung past it.
+- Only the rungs the seed placed count. A seed made without the further gifts of a water still hands out the two it has.
 - Fire ids are allocated only once the whole water is known to arm, so a refused water leaves nothing behind in the ledger.
 - `assigned` is false for a vanilla slot, which the receive-seam table substitutes and reports. A row keeps its location and item names for the log and the harness. `rungs` of a water plan is empty for a legacy water and for one that refused; `refusal` says why a water with prizes arms nothing. The session plan's `rungs` is every rung of both waters, the single call the core takes.
 - Context: `messageIdOf` gives one location's pre-rendered receipt line or -1; `fireIdOf` allocates the completion id in the session's ledger; `lines` are the two host lines every planned water speaks.
@@ -2288,6 +2289,11 @@ Which rows of the dataset a seed fills, read off the record and nothing else. A 
 - `seedTwistsOf` is the only place that draws them. A local seed calls it in `finishPlacement` and an online slot in `scoutsToPlacement`, so the same seed and options give the same result in a local seed, an Archipelago room and an Archipelia room. That is a standing rule for every randomizer change.
 - A new option of this kind adds a field to `SeedTwists`, a draw in `seedTwistsOf` and a row in the option catalog. The hint option is not of this kind: its result depends on where the items of every world are, so the world package writes it (`world/telepathic-hints/`). The world package, the slot data and the player file take the row from the catalog. `AP_WORLD_VERSION` goes up when the rows change.
 - A field is present only when its option is on, so a seed without the options is the same as one made before they existed.
+
+## packages/randomizer/src/world/tracker-tells/
+
+- The option `tracker_tells`: the most the tracker of a seed may tell. The five levels stand in `TRACKER_TELLS` from the most to the least, and `leastTelling` picks the strictest of several. The seed, the player's own setting and a race each give one level.
+- The level is a field of `SeedTwists`, so a local seed, an Archipelago room and an Archipelia room carry it the same way.
 
 ## packages/randomizer/src/world/shops/shop-list-name.ts
 

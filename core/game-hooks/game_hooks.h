@@ -899,6 +899,7 @@ void HudOverride_SetWantedDialogHidden(bool on);
 #include "name_grid_latin.h"
 // ─── File select drawn by the host (file_select_host.c, file_select_pictures.c): file_select_host.h ───
 #include "file_select_host.h"
+#include "name_entry_host.h"
 // ─── The Japanese file select layout with another language's words (ja_layout_words.c): ja_layout_words.h ───
 #include "ja_layout_words.h"
 // ─── File select layout strategy, US or Japanese (select_layout.c): select_layout.h ───

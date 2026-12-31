@@ -175,8 +175,8 @@
   "show-max-items-in-yellow.description": "Evidenzia in giallo rupie, bombe e frecce quando porti la quantità massima",
   "carry-more-rupees.label": "Portafoglio più grande",
   "carry-more-rupees.description": "Aumenta la capacità massima di rupie da 999 a 9999",
-  "prefill-file-name.label": "Precompila nome file",
-  "prefill-file-name.description": "I nuovi file iniziano con il nome Link, con il cursore su Fine.",
+  "prefill-file-name.label": "Inizia con il nome Link",
+  "prefill-file-name.description": "Un nuovo file ha già il nome Link quando scegli un nome.",
   "archery-needs-bow.label": "Il tiro con l'arco chiede un arco",
   "archery-needs-bow.description": "Impedisce al gioco del tiro con l'arco di prendere i tuoi soldi quando non hai nulla con cui sparare; il proprietario ti spiega il perché.",
   "map-on-select.label": "Apri mappa con Select",
@@ -196,5 +196,9 @@
   "names-in-trackers.description": "I tracker, le notifiche e il menu di pausa mostrano i nomi dei pacchetti di nomi di questo profilo, quando esiste un nome nella lingua dell'app. Disattivato mostra i nomi abituali.",
   "section.extra-games.title": "Nuovi giochi",
   "grove-games.label": "Giochi nella radura",
-  "grove-games.description": "Due nuovi giochi dove sedeva il ragazzo del flauto, quando il flauto si è risvegliato: suo padre ha una palla per te nel Mondo della Luce, e il bullo nasconde il suo amico nel Mondo Oscuro. In un seed decidono le opzioni del randomizer."
+  "grove-games.description": "Due nuovi giochi dove sedeva il ragazzo del flauto, quando il flauto si è risvegliato: suo padre ha una palla per te nel Mondo della Luce, e il bullo nasconde il suo amico nel Mondo Oscuro. In un seed decidono le opzioni del randomizer.",
+  "tracker-hides.label": "Nascondi gli oggetti non scoperti",
+  "tracker-hides.description": "Il tracker mostra un oggetto quando il gioco te ne ha parlato. Disattivato, mostra cosa c'è in ogni check di un seed.",
+  "tracker-hides-to.label": "Cosa resta visibile",
+  "tracker-hides-to.description": "Quanto dice il tracker mentre nasconde gli oggetti non scoperti."
 }

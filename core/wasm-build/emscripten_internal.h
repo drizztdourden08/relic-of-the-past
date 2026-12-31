@@ -21,6 +21,9 @@ void ApplyExtendedView(void);
 void ApplyRenderFlags(int flags);
 extern int g_ppu_render_flags;
 
+// ── The picture with every effect's arming off (defined in emscripten_original_frame.c) ──
+void DrawOriginalPicture(uint8 *pixels, size_t pitch, uint32 more_flags);
+
 // ── Input (defined in emscripten_main.c) ──
 extern int g_input1_state;
 extern uint8 g_paused;
@@ -67,6 +70,9 @@ void SdlRenderer_Resize(void);
 bool SdlRenderer_Rebuild(bool software);
 bool SdlRenderer_IsReady(void);
 void DrawGameFrame(void);
+// Keeps what the drawn picture was armed for, and draws a paused game again when that has changed (emscripten_still_frame.c).
+void StillFrame_NoteDrawn(void);
+void StillFrame_DrawIfChanged(void);
 void SDLCALL AudioCallback(void *userdata, Uint8 *stream, int len);
 void HandleInput(int keyCode, bool pressed);
 void HandleCommand(int keyCode);

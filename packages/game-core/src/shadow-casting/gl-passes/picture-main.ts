@@ -86,8 +86,10 @@ float shafts(vec2 area, vec2 frame) {
 }
 
 ${PAST_LAND}
+const float OFF_BORDER = 0.01;
+
 void main() {
-  vec2 frame = v_at;
+  vec2 frame = v_at - OFF_BORDER;
   if (any(lessThan(frame, u_from.xy)) || any(greaterThan(frame, u_from.xy + u_from.zw))) { o_color = vec4(0.0); return; }
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec3 art = artAt(frame);
@@ -100,6 +102,7 @@ void main() {
   bool isOutside = max(past.x, past.y) > 0.0 && mask.r != 6u;
   bool isOthers = isOutside && !isGone && mask.r != 5u && all(greaterThanEqual(frame, u_drawn.xy)) && all(lessThan(frame, u_drawn.zw));
   bool isBeyond = isOutside && !isOthers;
+  if (!isOutside && !isGone && mask.r != 6u) art = artAt(clamp(frame, low - u_view + 0.5, high - u_view - 0.5));
   float solid = u_gap > 0.0 ? (isBeyond ? gapShare(area, past) : 0.0) : 1.0;
   if (solid <= 0.0) discard;
   float edge = isBeyond ? max(past.x, past.y) : isGone || isOthers ? -1e3 : pastEdge(area, low, high);
@@ -116,7 +119,7 @@ void main() {
     wet = u_doors.x > 0.5 ? waterPlace(area, low, high) : vec2(-1.0);
   }
   vec3 drawn = art;
-  if (!isBeyond && !isGone && mask.r < 3u) art = groundLaid(art, area);
+  if (!isBeyond && !isOthers && !isGone && mask.r < 3u) art = groundLaid(art, area);
   vec4 paint = wet.x >= 0.0 ? texture(u_paint, wet / u_frame) : vec4(0.0);
   art = mix(art, paint.rgb, paint.a);
   vec3 plain = mix(drawn, paint.rgb, paint.a);

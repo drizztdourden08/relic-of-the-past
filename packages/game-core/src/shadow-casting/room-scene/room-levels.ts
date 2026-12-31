@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { joinedFloors } from './joined-floors';
+import { openingCells } from './opening-cells';
 import { roofTiles } from './roof-tiles';
 import { roomGroups } from './room-groups';
 import { LARGEST_STANDING, LOWER_FLOOR, ROOF_HEIGHT, ROOM_CELLS, STANDING_HEIGHT } from './room-scene.constants';
@@ -16,11 +17,12 @@ const roomLevels = ({ pictures, kinds, isLower }: ShownTiles): RoomLevels => {
       isStanding[cell] = 1;
     }
   }
-  const isRoof = roofTiles(pictures, wallDepths(isWall));
+  const isRoof = roofTiles(pictures, wallDepths(isWall)), openings = openingCells(isRoof);
+  for (const cell of openings.flat()) isRoof[cell] = 0;
   const lower = joinedFloors(kinds, isLower);
   const floorAt = (cell: number): number => (lower[cell] ? LOWER_FLOOR : 0);
   return {
-    isRoof, isStanding, isWall,
+    isRoof, isStanding, isWall, openings,
     tiles: Array.from({ length: ROOM_CELLS }, (_, cell) => {
       if (isWall[cell]) return isRoof[cell] ? ROOF_HEIGHT : null;
       if (kinds[cell] === 'black') return null;

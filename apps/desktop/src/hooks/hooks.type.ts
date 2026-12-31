@@ -14,6 +14,7 @@ interface HudData {
   keys: number;
   equippedY: number;
   items: number[];
+  bottles: number[];
   maxRupees: number;
   walletUpgrades: boolean;
   holding: boolean;
