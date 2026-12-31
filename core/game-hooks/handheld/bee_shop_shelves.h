@@ -3,10 +3,10 @@
 #ifndef BEE_SHOP_SHELVES_H
 #define BEE_SHOP_SHELVES_H
 
+#include "mods/mod_shop.h"
 #include "src/sprite.h"
 
 enum {
-  kShelfParts = 5,
   kGoodsPart = 3,
   kShelf_Bee = 0x0d,
   kShelf_Shown = 0x10,

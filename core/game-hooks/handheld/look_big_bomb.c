@@ -30,6 +30,10 @@ enum {
 };
 
 static uint16 s_cells[kCellsAcross * kCellsAcross][kCellWords];
+// The bomb's own entry, then the free ones it borrows for one picture.
+static int s_slots[kParts];
+static bool s_is_drawn;
+
 // |sin| over half a round, sixty four at the top.
 static const uint8 kPulse[33] = {
   0,
@@ -103,7 +107,7 @@ static void Draw(const Ppu *ppu, uint16 look, int scale) {
 }
 
 static bool IsFree(const Ppu *ppu, int slot) {
-  return (ppu->oam[slot * 2] >> 8) == kHidden && g_oam_y_high[slot] == 0;
+  return (ppu->oam[slot * 2] >> 8) == kHidden && g_oam_y_high[slot] == 0 && !g_oam_player[slot];
 }
 
 // The entries nearest to |slot| that show nothing. Returns how many of |wanted| were found.
@@ -137,18 +141,29 @@ static Point16U PlaceOf(const Ppu *ppu, int slot) {
   return (Point16U){(uint16)(x - kSide / 2), (uint16)(y - kSide / 2)};
 }
 
+int Looks_DrawnFor(int slot) {
+  for (int part = 0; s_is_drawn && part < kParts; part++)
+    if (s_slots[part] == slot) return s_slots[0];
+  return slot;
+}
+
+void LookBigBomb_End(void) {
+  s_is_drawn = false;
+}
+
 void LookBigBomb_Apply(Ppu *ppu) {
   if (!Handheld(kHandheld_BigBombPulses)) return;
   for (int i = 0; i < kLook_OamSlots; i++) {
     const LookEntry *entry = LookWatch_Entry(ppu, i);
     if (entry == NULL || !(entry->marks & kLookMark_BigBomb)) continue;
-    int slots[kParts] = {i};
-    if (FreeSlots(ppu, i, slots + 1, kParts - 1) < kParts - 1 || !Looks_TakeBank(ppu, kLook_FlameBank)) return;
+    s_slots[0] = i;
+    if (FreeSlots(ppu, i, s_slots + 1, kParts - 1) < kParts - 1 || !Looks_TakeBank(ppu, kLook_FlameBank)) return;
     if (ppu->oamReplaceBank[i] != kPpuReplaceNone) return;
     uint16 look = ppu->oam[i * 2 + 1];
     Point16U at = PlaceOf(ppu, i);
     Draw(ppu, look, Scale());
-    for (int part = 0; part < kParts; part++) Place(ppu, slots[part], part, at, look);
+    for (int part = 0; part < kParts; part++) Place(ppu, s_slots[part], part, at, look);
+    s_is_drawn = true;
     return;
   }
 }

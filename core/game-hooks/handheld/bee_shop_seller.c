@@ -118,8 +118,13 @@ static bool SellerJustSaw(void) {
   return false;
 }
 
+static void DrawShelf(int k, const Shelf *shelf) {
+  bool has_price = shelf->subtype != kShelf_Shown;
+  Sprite_DrawMultiplePlayerDeferred(k, has_price ? Mods_ShelfParts(k, shelf->price, shelf->parts) : shelf->parts, kShelfParts, NULL);
+}
+
 static void RunShelf(int k, const Shelf *shelf) {
-  Sprite_DrawMultiplePlayerDeferred(k, shelf->parts, kShelfParts, NULL);
+  DrawShelf(k, shelf);
   if (Sprite_ReturnIfInactive(k))
     return;
   Sprite_BehaveAsBarrier(k);

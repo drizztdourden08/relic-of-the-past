@@ -58,6 +58,7 @@ void GameHook_LooksBegin(Ppu *ppu) {
 void GameHook_LooksEnd(Ppu *ppu) {
   if (!s_kept.is_open) return;
   s_kept.is_open = false;
+  LookBigBomb_End();
   ppu->replaceActive = s_kept.was_replace_active;
   ppu->screenEnabled[1] = s_kept.sub_screen;
   memcpy(ppu->oam, s_kept.oam, sizeof(s_kept.oam));
