@@ -2,11 +2,16 @@
 const RAIN_FALL = `
 struct Fall { vec2 cell; float speed; float reach; float thin; float share; float salt; float near; };
 const float STEADY_SLANT = 0.3;
+const float MOST_SLANT = 0.62;
+
+float slantOf(float push) {
+  return sign(push) * clamp(abs(push) * 0.0242 - 0.15, 0.0, MOST_SLANT);
+}
 
 float streaks(vec2 frame, Fall fall) {
   vec2 at = (frame + u_world) * fall.near;
-  float sway = (u_push.x / 62.0 - STEADY_SLANT) * 1.5;
-  at.x -= at.y * STEADY_SLANT + (frame.y - u_frame.y * 0.5) * sway * fall.near;
+  float steady = u_push.x < 0.0 ? -STEADY_SLANT : STEADY_SLANT, sway = slantOf(u_push.x) - steady;
+  at.x -= at.y * steady + (frame.y - u_frame.y * 0.5) * sway * fall.near;
   float column = floor(at.x / fall.cell.x);
   float own = hash(vec2(column, fall.salt));
   float down = at.y - u_time * fall.speed * (0.86 + 0.28 * own) + own * 977.0;

@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { getScreen } from '../../../data';
 import type { ScreenRecord } from '../../../data';
 import { scanForRoom } from '../palace-fallback';
 import { LAST_DUNGEON_INDEX } from './detection.constants';
@@ -7,13 +8,11 @@ import type {
 } from './detection.type';
 import { getScreenLookup } from './get-screen-lookup';
 import { resolveVariant } from './resolve-variant';
+import { placeInRoom } from './room-places';
 
-const entranceMatch = (lookup: ScreenLookup, roomIndex: number, whichEntrance?: number): ScreenMatchResult | null => {
-  if (whichEntrance == null || whichEntrance === 0) return null;
-  const byEntrance = (lookup.byEntranceId.get(whichEntrance) ?? [])
-    .filter((candidate) => candidate.gameId.roomIndex === roomIndex);
-  const [only] = byEntrance;
-  return byEntrance.length === 1 && only !== undefined ? { screen: only, method: 'entrance' } : null;
+const partMatch = (query: IndoorQuery): ScreenMatchResult | null => {
+  const screenId = placeInRoom(query);
+  return screenId === null ? null : { screen: getScreen(screenId), method: 'part' };
 };
 
 const palaceScanMatch = (lookup: ScreenLookup, roomIndex: number, palaceIndex: number): ScreenMatchResult | null => {
@@ -43,9 +42,9 @@ const caveMatch = (lookup: ScreenLookup, roomIndex: number, variantState?: Varia
 };
 
 const indoorMatch = (lookup: ScreenLookup, query: IndoorQuery): ScreenMatchResult | null => {
-  const { palaceIndex, roomIndex, whichEntrance, variantState } = query;
-  const byEntrance = entranceMatch(lookup, roomIndex, whichEntrance);
-  if (byEntrance) return byEntrance;
+  const { palaceIndex, roomIndex, variantState } = query;
+  const byPart = partMatch(query);
+  if (byPart) return byPart;
 
   const isKnownDungeon = palaceIndex >> 1 <= LAST_DUNGEON_INDEX;
   if (isKnownDungeon) {
