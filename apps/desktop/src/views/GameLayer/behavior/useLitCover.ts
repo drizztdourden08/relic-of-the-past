@@ -19,13 +19,12 @@ const useLitCover = (params: LitCoverParams): void => {
     rendererRef: coverRef,
     createRenderer: createLitCover,
     onFrame: ({ renderer: cover, fxCanvas }) => {
-      const isGoing = oldGivesWay();
-      fxCanvas.hidden = !isGoing || !cover.draw();
-      if (isGoing) return;
-      const drawn = [groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef]
+      fxCanvas.hidden = !cover.draw();
+      if (oldGivesWay()) return;
+      const drawn = [groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef, coverCanvasRef]
         .map(({ current }) => current).filter((canvas) => canvas !== null).filter(({ hidden, width }) => !hidden && width > 0);
       const base = fxCanvasRef.current;
-      cover.keep(base && drawn.length > 0 ? [...drawn.slice(0, 1), base, ...drawn] : []);
+      cover.keep(base && drawn.length > 0 ? [...drawn.slice(0, 1), base, ...drawn] : [], shadowCanvasRef.current?.hidden === false);
     },
   });
 };

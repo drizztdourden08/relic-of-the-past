@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { fluidNow } from '../fluid-now';
+import { shareForLayers } from '../share-for-layers';
 import { areaRect } from './area-rect';
 import type { BesideParts, BesidePainter } from './create-beside-painter.type';
 import { layUnder } from './lay-under';
@@ -24,7 +25,7 @@ const createBesidePainter = ({ core, pictures, flags, sleepers, neighbours, side
       const cut = overlap(picture.rect, raised(room.part));
       return cut === null ? [] : [{ ...room, cut }];
     });
-    fluidNow.rooms = inView.map(({ place, sleeper, x, y, part, share }) => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y], part, share }));
+    fluidNow.rooms = inView.map(({ place, sleeper, x, y, part, share }) => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y], part, share: shareForLayers(share) }));
     for (const { sleeper, x, y, cut } of inView) {
       paintSleeper(sleeper, picture, { x, y, flags: flags() });
       layUnder({ core, source: liveSource(sleeper.core, sleeper.pixels, picture.rect), picture: picture.rect, part: cut, ...frame });

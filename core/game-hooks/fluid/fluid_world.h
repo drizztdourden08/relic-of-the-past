@@ -20,6 +20,7 @@ enum {
 // Another game begins: a loaded state, the title, the file select.
 void GameHook_FluidForget(void);
 
+int WasmFluidParts(void);  // the parts in play, as bits
 bool Fluid_On(uint32 part);
 
 // ─── The border of two areas (fluid_world.c) ───

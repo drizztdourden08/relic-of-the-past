@@ -11,10 +11,10 @@ const upload = ({ gl }: LitCoverGl, texture: WebGLTexture, data: Uint8Array, { w
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
 };
 
-const drawCover = ({ pass, textures }: LitCoverGl, canvas: HTMLCanvasElement, { width, height, moved, link }: CoverScene): void => pass.run({
+const drawCover = ({ pass, textures }: LitCoverGl, canvas: HTMLCanvasElement, { width, height, moved, link, bright, plain }: CoverScene): void => pass.run({
   target: { framebuffer: null, width: canvas.width, height: canvas.height }, box: [0, 0, width, height], isFlipped: true,
   textures: { u_lit: textures.lit, u_plain: textures.plain, u_shares: textures.shares },
-  vectors: { u_moved: moved, u_link: link }, floats: { u_level: PLAIN_LEVEL, u_litLevel: PLAIN_LEVEL + Math.log2(canvas.height / height) },
+  vectors: { u_moved: moved, u_link: link }, floats: { u_bright: bright, u_hasOld: plain ? 1 : 0, u_level: PLAIN_LEVEL, u_litLevel: PLAIN_LEVEL + Math.log2(canvas.height / height) },
 });
 
 const createLitCoverRenderer = (canvas: HTMLCanvasElement): LitCoverRenderer | null => {
@@ -23,17 +23,19 @@ const createLitCoverRenderer = (canvas: HTMLCanvasElement): LitCoverRenderer | n
   const { gl, quad, pass, textures } = opened;
   return {
     take: (lit) => {
-      if (canvas.width !== lit.width) canvas.width = lit.width;
-      if (canvas.height !== lit.height) canvas.height = lit.height;
       gl.bindTexture(gl.TEXTURE_2D, textures.lit);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, lit);
       gl.generateMipmap(gl.TEXTURE_2D);
     },
-    render: (scene) => {
+    render: (scene, { width, height }) => {
       if (gl.isContextLost()) return false;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
       upload(opened, textures.shares, scene.shares, scene);
-      upload(opened, textures.plain, scene.plain, scene);
-      gl.generateMipmap(gl.TEXTURE_2D);
+      if (scene.plain) {
+        upload(opened, textures.plain, scene.plain, scene);
+        gl.generateMipmap(gl.TEXTURE_2D);
+      }
       drawCover(opened, canvas, scene);
       return true;
     },

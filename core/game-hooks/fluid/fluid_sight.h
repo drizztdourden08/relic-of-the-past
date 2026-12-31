@@ -25,7 +25,9 @@ bool Fluid_ShowsWholeRoom(void);  // a copy that draws the floor below (fluid_be
 FluidRect Fluid_PartBefore(void);  // the same in the last frame of play
 
 bool Fluid_VeilIsOn(void);
-void Fluid_VeilLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row);
+bool Fluid_HostCovers(void);
+bool Fluid_LightDrawsDark(void);
+void Fluid_VeilLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row, uint32 *shares);
 bool Fluid_StandsAbove(uint16 shown, const uint8 *owner);  // Link and the HUD, which nothing covers
 
 #endif  // FLUID_SIGHT_H

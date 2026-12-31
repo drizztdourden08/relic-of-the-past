@@ -10,7 +10,6 @@ interface PictureView {
 interface OldPicture {
   shift: readonly [x: number, y: number];
   plain: number;
-  shares: number;
 }
 
 interface CoverScene {
@@ -18,7 +17,8 @@ interface CoverScene {
   height: number;
   moved: readonly [x: number, y: number];
   link: readonly [x: number, y: number];
-  plain: Uint8Array;
+  plain: Uint8Array | null;
+  bright: number;
   shares: Uint8Array;
 }
 
@@ -28,7 +28,7 @@ interface KeptPicture {
 }
 
 interface LitCover {
-  keep: (layers: readonly HTMLCanvasElement[]) => void;
+  keep: (layers: readonly HTMLCanvasElement[], hasLight: boolean) => void;
   draw: () => boolean;
   dispose: () => void;
 }

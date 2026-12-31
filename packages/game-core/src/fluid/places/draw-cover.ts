@@ -15,7 +15,7 @@ const drawCover = (core: TrueCore, picture: PictureNow, cover: Cover, flags: num
   paintSleeper(sleeper, picture, { x, y, flags });
   const toAt = core.call('WasmFluidCover', rect.width, rect.height);
   copyPart({ from: liveSource(sleeper.core, sleeper.pixels, rect).pixels, fromRect: rect, to: core.bytes(), toAt, toRect: rect, part: rect, unit: PIXEL });
-  fluidNow.old = { shift: [x, y], plain: toAt, shares: core.call('WasmFluidCoverShares', fluidNow.hasLitCover ? 1 : 0) };
+  fluidNow.old = { shift: [x, y], plain: toAt };
 };
 
 export { drawCover };

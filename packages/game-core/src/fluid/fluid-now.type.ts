@@ -12,7 +12,10 @@ interface FluidNow {
   zoom: number | null;
   view: PictureView | null;
   old: OldPicture | null;
+  shares: number;
+  isVeiled: boolean;
   hasLitCover: boolean;
+  hasLight: boolean;
 }
 
 export type { FluidNow };
