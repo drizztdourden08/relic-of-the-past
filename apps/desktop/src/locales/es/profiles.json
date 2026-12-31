@@ -180,6 +180,7 @@
   "home.saves.title": "Guardados",
   "home.session.active": "Activa",
   "home.session.error": "Error",
+  "home.session.error-why": "Error: {reason}",
   "home.session.idle": "Inactiva",
   "home.session.not-started": "Sin iniciar",
   "home.session.reconnecting": "Reconectando...",

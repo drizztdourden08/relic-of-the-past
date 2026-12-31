@@ -2,7 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { raceRefusalOf } from '@rotp/race-lobby';
 import { parseRaceSetup } from '@rotp/run-record';
-import { probeSlotData } from '@app/boot/launch-connect/probe-slot-data';
+import { probeSlotData } from '@app/game/room-seed/probe-slot-data';
 import { raceHereOf } from '@app/game/race-lobby/race-here-of';
 import { refusalText } from '@app/game/race-lobby';
 import type { FoundRoomRace, RoomTarget } from './race-room.type';

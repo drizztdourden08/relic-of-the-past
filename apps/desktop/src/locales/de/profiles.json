@@ -180,6 +180,7 @@
   "home.saves.title": "Spielstände",
   "home.session.active": "Aktiv",
   "home.session.error": "Fehler",
+  "home.session.error-why": "Fehler: {reason}",
   "home.session.idle": "Inaktiv",
   "home.session.not-started": "Nicht gestartet",
   "home.session.reconnecting": "Verbindung wird wiederhergestellt...",

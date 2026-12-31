@@ -438,7 +438,7 @@ frame, when given, is uploaded separately and mirrored with its blue and red cha
 - The wide-view bits stay separate because they depend on the rendered shape (`rendersWide`), not on another feature id.
 - The title hide is registered, so Vanilla Safe strips it through the same resolver.
 - The modern control scheme may drive the item register. It IS the Modern HUD style, which is also the HUD that can show the bindings, so this is one condition and never two that disagree.
-- The host may own the pause menu: both host-drawn HUD styles ask for it.
+- The host may own the pause menu: both host-drawn HUD styles ask for it, once the pictures they draw with are there (`liveSettingsState.hudPictures`).
 - Host menu and modern controls are never raw user toggles: both derive from the HUD style, and both are stripped by Vanilla Safe here and by the C-side kGateWordParityMask.
 - modernControls implies hostMenu: the host writes hud_cur_item with a new-style item id (1 to 24), and the HostMenu gate is what makes Hud_LookupInventoryItem read the new-style table at all. Granting the bit only permits the takeover; the host still asks for it (WasmHostMenuSetTakeover).
 - The extra dungeon's water room cannot be crossed as designed without the dive, so turning the dungeon on turns diving on. Neither answers to Vanilla Safe: added content is already a departure from the cartridge, and stripping the ability out from under it would leave the room unplayable.

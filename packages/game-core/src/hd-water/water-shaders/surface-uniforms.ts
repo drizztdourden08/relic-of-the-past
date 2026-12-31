@@ -61,7 +61,11 @@ float noise(vec2 at) {
   vec2 cell = floor(at);
   vec2 f = fract(at);
   f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0)), f.x), f.y);
+  vec4 across = fract((cell.xxxx + vec4(0.0, 1.0, 0.0, 1.0)) * 0.1031), down = fract((cell.yyyy + vec4(0.0, 0.0, 1.0, 1.0)) * 0.1031);
+  vec4 sum = across * (down + 33.33) + down * (across + 33.33) + across * (across + 33.33);
+  vec4 corners = fract((across + down + sum * 2.0) * (across + sum));
+  vec2 sides = mix(corners.xz, corners.yw, f.x);
+  return mix(sides.x, sides.y, f.y);
 }
 vec2 turned(vec2 at, float angle) { return vec2(at.x * cos(angle) - at.y * sin(angle), at.x * sin(angle) + at.y * cos(angle)); }
 `;

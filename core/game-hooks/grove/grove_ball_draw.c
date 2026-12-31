@@ -27,6 +27,7 @@ static void DrawFather(void) {
   int beat = g_grove->note ? 2 : frame_counter < 48 ? 2
                                                     : frame_counter >> 7 & 1;
   int hop = g_grove->note ? (g_grove->note >> 2 & 1) * 2 : 0;
+  Grove_Figure(hop);
   Grove_Picture(kStumpX, kFatherFoot, hop, kFatherBody, kFatherFlags);
   Grove_Picture(kStumpX, kFatherFoot + 1, hop + (beat == 2 ? 9 : 8 - beat), beat == 2 ? kFatherHeadUp : kFatherHead, kFatherFlags);
 }
@@ -43,7 +44,9 @@ static void DrawOneBall(int ball, int x, int foot, int z, uint8 turn) {
 // The balls he can still throw lie beside him; the one in play is not among them.
 static void DrawSpares(void) {
   int spare = g_grove->phase >= kGrove_Ready ? g_grove->lives - 1 : 2;
+  Grove_Figure(0);
   if (spare > 0) DrawOneBall(spare, kStumpX - kSpareX, kFatherFoot + 3, 0, 0);
+  Grove_Figure(0);
   if (spare > 1) DrawOneBall(spare - 1, kStumpX + kSpareX, kFatherFoot + 3, 0, 0);
 }
 
@@ -52,6 +55,7 @@ static void DrawLights(int tree) {
   static const int8 kInX[kGrove_Trees] = {0, -6, -6, 0, 6, 6}, kInY[kGrove_Trees] = {38, 6, -6, -21, -6, 6};  // toward the middle
   const GroveBall *b = &g_grove->ball;
   bool all = g_grove->phase == kGrove_Won;
+  Grove_Figure(0);
   int sway = b->shake[tree] ? (b->shake[tree] & 2) - 1 : 0;
   for (int i = 0; i < 4; i++) {
     int beat = (frame_counter + i * 16 + tree * 5) & 63;
@@ -82,6 +86,7 @@ static void DrawAnimal(int gap) {
   int z = HopHeight(gap), y = s.y + 7;
   bool left = s.x > (g_grove->ball.x >> 8);
   int flip = left ? 0 : kFlip;
+  Grove_Figure(z);
   Grove_Shadow(s.x, y + 2, true);
   if (gap == 1) DrawOstrich(s.x, y, z, left);
   else if (gap & 1) Grove_Picture(s.x, y, z, z ? (z > 6 ? 0x8a : 0x88) : 0xa6, (uint8)(kAnimalFlags | flip));
@@ -93,6 +98,7 @@ static void DrawBall(void) {
   if (g_grove->phase < kGrove_Ready || g_grove->phase > kGrove_Won) return;
   if (g_grove->phase == kGrove_Won && (g_grove->timer & 2)) return;
   int x = b->x >> 8, y = b->y >> 8;
+  Grove_Figure(b->z);
   Grove_Shadow(x, y + 7, true);
   // It blinks before it runs out, so the player sees that it needs a hit.
   if (g_grove->phase == kGrove_Play && b->speed < kBlinksBelow && (frame_counter & 6) == 0) return;

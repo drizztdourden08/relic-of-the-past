@@ -5,7 +5,7 @@ import { blockSaveCounters, checkIdOfLocation, countedLocations } from '@rotp/ra
 import * as savesStore from '@app/storage/saves-store';
 import { loadRandomizerPlacement, loadRoomRecord } from '@app/randomizer-placement-io';
 import type { RoomRecord } from '@app/randomizer-placement-io';
-import { checksOfRun, normalPlacement, offlineCompletedChecks, offlineInventory, trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
+import { checksOfRun, normalPlacement, offlineCompletedChecks, offlineHoldings, trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
 import { offlinePlayerName, slotBlockOffset, SRAM_SLOT_COUNT } from '@rotp/game-core';
 import { armedCheckIdsOfPlacement } from '@app/game/randomizer-client';
 import { EMPTY_FILTER } from '@app/hooks/useTrackerData/use-tracker-data.constants';
@@ -27,14 +27,14 @@ const countStatuses = (slot: number, name: string | null, snapshot: ReadonlyMap<
 const recordFor = async (profileId: string, runKind: RunKind): Promise<RoomRecord | null> => {
   if (runKind === 'online') return loadRoomRecord(profileId);
   const placement = runKind === 'seed' ? await loadRandomizerPlacement(profileId) : normalPlacement(await profileHasPalace(profileId));
-  return placement === null ? null : { placement, checked: [] };
+  return placement === null ? null : { placement, checked: [], gifts: [] };
 };
 
 const computeSaveFileChecks = async (profileId: string, runKind: RunKind): Promise<SaveFileChecks[] | null> => {
   const [sramBuf, record] = await Promise.all([savesStore.readSram(profileId), recordFor(profileId, runKind)]);
   if (!sramBuf || !record) return null;
 
-  const { placement, checked } = record;
+  const { placement, checked, gifts } = record;
   const sram = new Uint8Array(sramBuf);
   const isSeed = runKind !== 'normal';
   const armed: ReadonlySet<string> = isSeed ? armedCheckIdsOfPlacement(placement) : new Set();
@@ -49,7 +49,7 @@ const computeSaveFileChecks = async (profileId: string, runKind: RunKind): Promi
     if (completed === null || block === null) continue;
     const statuses = trackerStatuses({
       placement, checks,
-      inventory: offlineInventory(sram, slot),
+      ...offlineHoldings(sram, slot), gifts,
       completed: new Set([...completed, ...roomChecks]),
       fired: new Set([...countedLocations(blockSaveCounters(sram.subarray(block)), placement), ...checked]),
     });

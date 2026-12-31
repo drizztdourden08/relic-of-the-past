@@ -5,6 +5,7 @@ import { formatDialogSpeed } from '@app/settings-controls/gameplay/format-dialog
 import { formatFlyingTileDesigns } from '@app/settings-controls/gameplay/format-flying-tile-designs';
 import { formatFlyingTilesMode } from '@app/settings-controls/gameplay/format-flying-tiles-mode';
 import { formatWalkSpeed } from '@app/settings-controls/gameplay/format-walk-speed';
+import { formatSwordTiers } from '@app/settings-controls/gba/format-sword-tiers';
 import { capitalizeSetting } from './capitalize-setting';
 import type { SettingsSection } from './settings-sections.type';
 
@@ -41,7 +42,7 @@ const GAMEPLAY_SECTION: SettingsSection = {
     { key: 'allowDiving', label: msg('data-manager:settings-sections.label.allow-diving') },
     { key: 'mirrorToDarkworld', label: msg('data-manager:settings-sections.label.mirror-to-darkworld') },
     { key: 'collectItemsWithSword', label: msg('data-manager:settings-sections.label.collect-items-with-sword') },
-    { key: 'breakPotsWithSword', label: msg('data-manager:settings-sections.label.break-pots-with-sword') },
+    { key: 'breakPotsWithSword', label: msg('data-manager:settings-sections.label.break-pots-with-sword'), format: formatSwordTiers },
     { key: 'wallmastersStayDefeated', label: msg('data-manager:settings-sections.label.wallmasters-stay-defeated') },
     { key: 'groveGames', label: msg('data-manager:settings-sections.label.grove-games') },
     { key: 'flyingTilesMode', label: msg('data-manager:settings-sections.label.flying-tiles-mode'), format: formatFlyingTilesMode },

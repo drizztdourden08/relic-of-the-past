@@ -1,6 +1,6 @@
 {
   "title": "GBA",
-  "intro": "Co zmieniła wersja na Game Boy Advance. Wszystko jest wyłączone, dopóki tego nie włączysz.",
+  "intro": "Co zmieniła wersja na Game Boy Advance. Każda zmiana to osobna opcja.",
   "search": "Szukaj w różnicach",
   "empty": "Żadna różnica nie pasuje.",
   "preset.label": "Wszystko naraz",
@@ -30,7 +30,7 @@
   "choice.master": "Z Mieczem Mistrzowskim",
   "choice.start": "Od początku",
   "extraDungeon.label": "Pałac Poczwórnego Miecza",
-  "extraDungeon.description": "Dodatkowy loch z czterema bossami, Mrocznymi Linkami i własnym zakończeniem. Wejście jest na Piramidzie.",
+  "extraDungeon.description": "Dodatkowy loch na Piramidzie, z własnymi bossami i zakończeniem.",
   "lumberjackRiddles.label": "Zagadki drwala",
   "lumberjackRiddles.description": "Dziesięć zagadek o Siatkę na owady, z koszem i rzeźbami w Domu Linka.",
   "swordTechnique.label": "Huraganowy obrót",

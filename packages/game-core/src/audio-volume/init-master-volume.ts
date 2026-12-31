@@ -5,6 +5,7 @@ import { PENDING_POLL_MS } from './audio-volume.constants';
 import { armGestureResume } from './arm-gesture-resume';
 import { clearPendingPoll } from './clear-pending-poll';
 import { getSDL2Audio } from './get-sdl2-audio';
+import { guardLateSound } from './guard-late-sound';
 import { handleResumeGesture } from './handle-resume-gesture';
 import { volumeState } from './volume-state';
 
@@ -49,7 +50,7 @@ const initMasterVolume = (volume: number): void => {
   volumeState.packGainNode = ctx.createGain();
   applyMasterGain(volume);
   source.disconnect();
-  source.connect(gainNode);
+  guardLateSound(sdl2).connect(gainNode);
   volumeState.connectedTap = null;
   volumeState.isLocalConnected = false;
   applyMasterRoute();

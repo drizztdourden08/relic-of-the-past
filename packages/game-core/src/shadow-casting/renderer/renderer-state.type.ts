@@ -13,7 +13,7 @@ interface Renderer {
   dust: Dust;
   passes: Passes;
   doors: Doors;
-  fire: FirePass | null;
+  fire: FirePass;
   blade: BladePass | null;
   slots: SceneSlot[];
   ahead: LightScene | null;

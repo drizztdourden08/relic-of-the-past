@@ -19,6 +19,7 @@ const readAll = async (files: FileStore, id: string, text: string): Promise<Foun
     id,
     manifest,
     app: manifest.app === undefined ? null : await script(manifest.app),
+    rules: manifest.rules === undefined ? null : await script(manifest.rules),
     pages: Object.fromEntries(pages),
     texts: await readModTexts(files, id, manifest.texts),
   };

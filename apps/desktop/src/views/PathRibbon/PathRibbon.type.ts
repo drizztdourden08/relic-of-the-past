@@ -18,14 +18,17 @@ interface PathTrickProps {
 
 interface PathNewsRead extends Omit<PathNewsFacts, 'palace'> {
   news: PathNews;
+  tricks: string;
   place: string;
   stays: boolean;
 }
 
 interface PathShutProps {
   news: Exclude<PathNews, 'none' | 'looking' | 'shown' | 'trick' | 'fly'>;
+  tricks: string;
   place: string;
   hiddenBy: PathNewsFacts['hiddenBy'];
+  step: PathNewsFacts['step'];
   tellsHow: boolean;
 }
 
