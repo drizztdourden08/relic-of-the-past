@@ -90,6 +90,7 @@ export { dungeonCardText } from './text/data/handheld-menu-lines/dungeon-card-te
 export { plainDungeonCards } from './text/data/handheld-menu-lines/plain-dungeon-cards';
 export { withHandheldMenuLines } from './text/data/handheld-menu-lines/with-handheld-menu-lines';
 export { groveLines } from './text/data/grove-lines/grove-lines';
+export { palaceLines } from './text/data/palace-lines/palace-lines';
 export { riddleLines } from './text/data/riddle-lines/riddle-lines';
 export { plainQuarterMagicLines } from './text/data/quarter-magic-lines/plain-quarter-magic-lines';
 export type { QuarterMagicLanguage } from './text/data/quarter-magic-lines/quarter-magic-lines.type';

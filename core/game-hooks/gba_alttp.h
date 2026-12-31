@@ -36,8 +36,6 @@ void GameHook_BankSaveCopy(int to_slot, int from_slot);
 /* The dungeon's own per-file flags, kept with the bank. Always clear without the extra dungeon. */
 enum {
   kGbaPalaceFlagGatePaid = 1,
-  /* A shield eater kept the mirror shield; the shield shop sells it back. */
-  kGbaPalaceFlagMirrorShieldEaten = 4,
   /* The staff roll under way follows the palace's ending (gba_staff_roll.c). Not saved. */
   kGbaPalaceFlagStaffRoll = 8,
   kGbaPalaceUnsavedBits = kGbaPalaceFlagStaffRoll,

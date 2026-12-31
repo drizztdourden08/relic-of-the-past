@@ -1,5 +1,6 @@
 /* @layer shared-asset-extraction @kind logic */
 import { groveLines } from '../grove-lines/grove-lines';
+import { palaceLines } from '../palace-lines/palace-lines';
 import { plainQuarterMagicLines } from '../quarter-magic-lines/plain-quarter-magic-lines';
 import { riddleLines } from '../riddle-lines/riddle-lines';
 import { withHandheldMenuLines } from '../handheld-menu-lines/with-handheld-menu-lines';
@@ -9,7 +10,8 @@ import { templateLanguage } from './template-language';
 const randomizerTemplateTexts = (...codes: readonly string[]): readonly string[] => {
   const language = templateLanguage(...codes);
   const before = [
-    ...receiptTemplateTexts(language), ...plainQuarterMagicLines(language), ...groveLines(language), ...riddleLines(language),
+    ...receiptTemplateTexts(language), ...plainQuarterMagicLines(language), ...groveLines(language), ...palaceLines(language),
+    ...riddleLines(language),
   ];
   return withHandheldMenuLines(before, language);
 };
