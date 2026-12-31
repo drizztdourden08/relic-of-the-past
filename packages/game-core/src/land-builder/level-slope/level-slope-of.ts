@@ -1,32 +1,21 @@
 /* @layer bridge-wasm @kind logic */
-import { FADES_OVER, REACHES_ON, ROUNDS } from './level-slope.constants';
-import type { LevelSlope, SideLifts } from './level-slope.type';
+import { joinedLevelsOf } from '@rotp/game-data/light-data';
+import { TILE_PX } from '../../shadow-casting/area-tiles';
+import { areaHome } from '../../shadow-casting/live-scene/area-home';
+import { AREAS_IN_WORLD, WORLD_TILES } from './level-slope.constants';
+import type { LevelSlope } from './level-slope.type';
+import { sideLifts } from './side-lifts';
+import { worldSlope } from './world-slope';
 
-const layFixed = ({ left, right, top, bottom }: SideLifts, size: number, lay: (cell: number, lift: number) => void): void => {
-  for (let at = 0; at < size; at += 1) {
-    const sides = [[left[at], at * size], [right[at], at * size + size - 1], [top[at], at], [bottom[at], (size - 1) * size + at]] as const;
-    for (const [lift, cell] of sides) if (typeof lift === 'number') lay(cell, lift);
+const levelSlopeOf = (area: number): LevelSlope | null => {
+  const levels = joinedLevelsOf(area), [left, top] = areaHome(area);
+  if (!levels) return null;
+  const { size } = levels, world = worldSlope(Math.floor(area / AREAS_IN_WORLD) * AREAS_IN_WORLD), lifts = new Float32Array(size * size);
+  for (let row = 0; row < size; row += 1) {
+    const from = (top / TILE_PX + row) * WORLD_TILES + left / TILE_PX;
+    lifts.set(world.subarray(from, from + size), row * size);
   }
-};
-
-const levelSlopeOf = (sides: SideLifts, size: number): LevelSlope => {
-  const lifts = new Float32Array(size * size), isFixed = new Uint8Array(size * size), share = 1 / (4 + 1 / FADES_OVER ** 2);
-  const state = { isFlat: true };
-  layFixed(sides, size, (cell, lift) => {
-    lifts[cell] = lift;
-    isFixed[cell] = 1;
-    if (lift !== 0) state.isFlat = false;
-  });
-  if (state.isFlat) return { size, lifts };
-  for (let round = 0; round < ROUNDS; round += 1) {
-    for (let cell = 0; cell < lifts.length; cell += 1) {
-      if (isFixed[cell] === 1) continue;
-      const col = cell % size, own = lifts[cell] ?? 0;
-      const beside = (col > 0 ? lifts[cell - 1] ?? 0 : own) + (col < size - 1 ? lifts[cell + 1] ?? 0 : own) + (cell >= size ? lifts[cell - size] ?? 0 : own) + (cell < size * (size - 1) ? lifts[cell + size] ?? 0 : own);
-      lifts[cell] = own + (beside * share - own) * REACHES_ON;
-    }
-  }
-  return { size, lifts };
+  return { size, sides: sideLifts(levels.cells, lifts, size), lifts };
 };
 
 export { levelSlopeOf };

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { areaTilesNow, placeSources } from '../../fluid/place-tiles';
+import { areaTilesNow, landsAround, placeSources } from '../../fluid/place-tiles';
 import { TILE_PX } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { rectShared, SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
@@ -29,7 +29,7 @@ const createJoinedRainGround = (): JoinedRainGround => {
       Object.assign(now, { window: null, ground: null });
     },
     follow: (core: CoreLightFrame) => {
-      const view = placeSources.view(), all = [core.area, ...placeSources.around(SEEN_BESIDE.near + BESIDE_WINDOW)];
+      const view = placeSources.view(), all = [core.area, ...landsAround(SEEN_BESIDE.near + BESIDE_WINDOW)];
       now.turn += 1;
       const missing = all.find((one) => !known.has(one)), area = missing ?? all[Math.floor(now.turn / LOOK_EVERY) % all.length] ?? core.area;
       const tiles = missing !== undefined || now.turn % LOOK_EVERY === 0 ? areaTilesNow(core, area, known.has(area)) : null, fresh = tiles && rainGroundOf(tiles, area);
