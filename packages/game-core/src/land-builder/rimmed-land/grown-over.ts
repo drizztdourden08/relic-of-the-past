@@ -1,39 +1,23 @@
 /* @layer bridge-wasm @kind logic */
 import type { GroundCell } from '@rotp/game-data';
+import { besideCells } from '../level-slope';
+import type { GrowingCell, RimCell } from './grown-over.type';
 import { GROWS_OVER, SAME_LEVEL } from './rimmed-land.constants';
 
-interface RimCell {
-  level: GroundCell;
-  picture: number;
-  area: number;
-}
-
-interface GrowingCell {
-  cell: number;
-  level: number;
-  steps: number;
-}
-
 const grownOver = (cells: readonly RimCell[], size: number): GroundCell[] => {
-  const levels = cells.map(({ level }) => level), waiting: GrowingCell[] = [];
-  const beside = (cell: number): readonly number[] => [
-    ...(cell % size > 0 ? [cell - 1] : []), ...(cell % size < size - 1 ? [cell + 1] : []), ...(cell >= size ? [cell - size] : []), ...(cell < size * (size - 1) ? [cell + size] : []),
-  ];
-  const open = new Set(cells.filter(({ level }) => typeof level === 'number').map(({ picture }) => picture)), isOpen = (cell: number): boolean => open.has(cells[cell]?.picture ?? 0);
-  for (const [cell, own] of cells.entries()) {
-    const { level } = own;
-    if (typeof level !== 'number') continue;
-    for (const next of beside(cell)) if (cells[next]?.area !== own.area && levels[next] === 'cliff' && isOpen(next)) waiting.push({ cell: next, level, steps: 1 });
+  const levels = cells.map(({ level }) => level), waiting: GrowingCell[] = [], areaOf = (cell: number): number | undefined => cells[cell]?.area;
+  const open = new Set(cells.filter(({ level }) => typeof level === 'number').map(({ picture }) => picture));
+  const isFree = (cell: number): boolean => levels[cell] === 'cliff' && open.has(cells[cell]?.picture ?? 0);
+  const isOther = (own: GroundCell | undefined, level: number): boolean => typeof own === 'number' && Math.abs(own - level) > SAME_LEVEL;
+  const isByOther = (cell: number, level: number): boolean =>
+    [...besideCells(cell, size), cell - size - 1, cell - size + 1, cell + size - 1, cell + size + 1].some((next) => areaOf(next) === areaOf(cell) && isOther(cells[next]?.level, level));
+  for (const [cell, { level, area }] of cells.entries()) {
+    if (typeof level === 'number') waiting.push(...besideCells(cell, size).filter((next) => areaOf(next) !== area && isFree(next)).map((next) => ({ cell: next, level, steps: 1 })));
   }
-  const isByOther = (cell: number, level: number): boolean => [...beside(cell), cell - size - 1, cell - size + 1, cell + size - 1, cell + size + 1].some((next) => {
-    const other = cells[next]?.level;
-    return cells[next]?.area === cells[cell]?.area && typeof other === 'number' && Math.abs(other - level) > SAME_LEVEL;
-  });
-  for (let at = 0; at < waiting.length; at += 1) {
-    const { cell, level, steps } = waiting[at] ?? { cell: -1, level: 0, steps: 0 };
+  for (const { cell, level, steps } of waiting) {
     if (levels[cell] !== 'cliff' || isByOther(cell, level)) continue;
     levels[cell] = level;
-    if (steps < GROWS_OVER) for (const next of beside(cell)) if (levels[next] === 'cliff' && cells[next]?.area === cells[cell]?.area && isOpen(next)) waiting.push({ cell: next, level, steps: steps + 1 });
+    if (steps < GROWS_OVER) waiting.push(...besideCells(cell, size).filter((next) => areaOf(next) === areaOf(cell) && isFree(next)).map((next) => ({ cell: next, level, steps: steps + 1 })));
   }
   return levels;
 };

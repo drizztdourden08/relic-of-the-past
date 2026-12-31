@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind data */
-import { AIR_CAST } from './air-cast';
+import { AIR_CAST } from './air-cast.constants';
 import { FEET } from './feet';
 import { RECEIVE } from './receive';
 

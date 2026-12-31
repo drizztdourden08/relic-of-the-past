@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowCastingProject } from '../../shadow-casting-types';
-import { areaColors, TILE_PX } from '../../shadow-casting/area-tiles';
+import { areaColors } from '../../shadow-casting/area-tiles';
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import {
   cleanEdges, cliffSteps, drawMoreObjects, emptyDraft, flatDecks, groundHeights, hangBridges, markSky, markWater, packScene, sceneLamps, sceneMemory, screenGround, tileLevels, TINT_CHANNELS, withSlopes,
@@ -11,15 +11,13 @@ import type { LandOrder } from '../land-builder.type';
 import { liftGround } from '../level-slope';
 import { croppedBase } from './cropped-base';
 import { croppedScene } from './cropped-scene';
-import { RIM_TILES } from './rimmed-land.constants';
+import { RIM_PX } from './rimmed-land.constants';
 import { landParts } from './land-parts';
 import { rimLook } from './rim-look';
 import { rimmedGrid } from './rimmed-grid';
 import { rimmedObjects } from './rimmed-objects';
 import { rimmedPixels } from './rimmed-pixels';
 import { rimmedScreen } from './rimmed-screen';
-
-const RIM_PX = RIM_TILES * TILE_PX;
 
 const groundOf = (area: AreaPixels, screen: GroundScreen, { waterLevel, ground }: ShadowCastingProject): GroundBase => {
   const tiles = tileLevels(area, screen, waterLevel);

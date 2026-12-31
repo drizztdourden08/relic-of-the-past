@@ -5,13 +5,14 @@ import { worldLevels } from './world-levels';
 
 const known = new Map<number, Float32Array>();
 
+const over = (own: number, rise = NaN, lift = 0): number => (Number.isNaN(rise) ? own : lift + rise);
+
 const solve = ({ levels, toRight: right, toBelow: below }: WorldLevels): Float32Array => {
   const lifts = new Float32Array(levels.length), share = 1 / (4 + 1 / FADES_OVER ** 2);
   for (let round = 0; round < ROUNDS; round += 1) {
     for (let at = 0; at < lifts.length; at += 1) {
-      if (levels[at] !== levels[at]) continue;
-      const own = lifts[at] ?? 0, east = right[at] ?? NaN, west = right[at - 1] ?? NaN, south = below[at] ?? NaN, north = below[at - WORLD_TILES] ?? NaN;
-      const beside = (east === east ? (lifts[at + 1] ?? 0) + east : own) + (west === west ? (lifts[at - 1] ?? 0) - west : own) + (south === south ? (lifts[at + WORLD_TILES] ?? 0) + south : own) + (north === north ? (lifts[at - WORLD_TILES] ?? 0) - north : own);
+      if (Number.isNaN(levels[at])) continue;
+      const own = lifts[at] ?? 0, beside = over(own, right[at], lifts[at + 1]) + over(own, -(right[at - 1] ?? NaN), lifts[at - 1]) + over(own, below[at], lifts[at + WORLD_TILES]) + over(own, -(below[at - WORLD_TILES] ?? NaN), lifts[at - WORLD_TILES]);
       lifts[at] = own + (beside * share - own) * REACHES_ON;
     }
   }

@@ -5,14 +5,19 @@ import { createRoomKeeper } from './create-room-keeper';
 import { KEPT_ROOMS } from './joined-rooms.constants';
 import type { KeptRoom, RoomKeeper, SeenRoom } from './joined-rooms.type';
 
+const keeperOf = (keepers: Map<number, RoomKeeper>, index: number, arrival: Arrival): RoomKeeper => {
+  const keeper = keepers.get(index) ?? createRoomKeeper(index, arrival);
+  keepers.delete(index);
+  keepers.set(index, keeper);
+  return keeper;
+};
+
 const followRooms = (keepers: Map<number, RoomKeeper>, frame: LiveFrame, seen: readonly SeenRoom[], arrival: Arrival): readonly KeptRoom[] => {
   const beside: LiveFrame = { ...frame, core: { ...frame.core, mainModule: DUNGEON_MODULE, submodule: 0 } }, now = { hasBuilt: false };
   const kept = seen.map((one): KeptRoom => {
-    const { room, isPlayed } = one, keeper = keepers.get(room.index) ?? createRoomKeeper(room.index, arrival);
+    const { room, isPlayed } = one, keeper = keeperOf(keepers, room.index, arrival);
     if (isPlayed && !keeper.isPlayed && !keeper.state.scene) arrival.start();
     keeper.isPlayed = isPlayed;
-    keepers.delete(room.index);
-    keepers.set(room.index, keeper);
     const isWaiting = !keeper.state.scene || keeper.state.coming !== null;
     if (isPlayed || !isWaiting || !now.hasBuilt) keeper.build(isPlayed ? frame : beside, room);
     now.hasBuilt ||= isWaiting;

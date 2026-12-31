@@ -15,7 +15,7 @@ import { forgetCovers } from './forget-covers';
 import { landTextures } from './land-textures';
 import { openSnowGl } from './open-snow-gl';
 import { FULL, ROWS_BELOW, TONES } from './snow-paint.constants';
-import type { ShownCover, SnowGl, SnowRenderer, SnowScene } from './snow-paint.type';
+import type { CoverRun, ShownCover, SnowGl, SnowRenderer, SnowScene } from './snow-paint.type';
 
 const tonesOf = ({ cover }: SnowScene): Float32Array => Float32Array.from(TONES[cover].flatMap((tone) => [...tone.map((value) => value / FULL), 1]));
 
@@ -33,12 +33,10 @@ const measureCover = (snow: SnowGl, scene: SnowScene, { land, field }: ShownCove
   return depth;
 };
 
-const showCover = (snow: SnowGl, scene: SnowScene, { land }: ShownCover, { depth, isFirst }: { depth: Layer; isFirst: boolean }): void => {
+const showCover = (snow: SnowGl, scene: SnowScene, { land }: ShownCover, { depth, isFirst, scissor }: CoverRun): void => {
   const { drawingBufferWidth, drawingBufferHeight } = snow.gl, target = { framebuffer: null, width: drawingBufferWidth, height: drawingBufferHeight };
-  const { mask: { width, height }, colors, left, top, amount, sun, paletteOf } = scene, [homeX, homeY] = areaHome(land.area), origin = [left - homeX, top - homeY], isSnow = land.cover === 'snow';
-  const { look } = landTextures(snow, land), { gain, shade, saturation } = mixedLook(scene.shares, !isSnow), scissor = paletteOf && !isFirst ? scissorOf(scene, land, target, true) : undefined;
-  if (scissor === null) return;
-  if (paletteOf && !isFirst) paletteTexture(snow.gl, paletteOf(land.area) ?? colors.palette, snow.palette);
+  const { mask: { width, height }, colors, left, top, amount, sun } = scene, [homeX, homeY] = areaHome(land.area), origin = [left - homeX, top - homeY], isSnow = land.cover === 'snow';
+  const { look } = landTextures(snow, land), { gain, shade, saturation } = mixedLook(scene.shares, !isSnow);
   snow.show.run({
     target, box: [0, 0, width, height], isFlipped: true, ...(scissor ? { scissor } : {}),
     textures: { u_picture: snow.picture, u_depth: depth.texture, u_look: look, u_mask: snow.mask, u_entries: snow.entries, u_palette: snow.palette },
@@ -54,7 +52,13 @@ const paintJoined = (snow: SnowGl, scene: SnowScene): void => {
   snow.gl.clearColor(0, 0, 0, 0);
   snow.gl.clear(snow.gl.COLOR_BUFFER_BIT);
   for (const cover of scene.covers) measureCover(snow, scene, cover, true);
-  for (const [at, cover] of scene.covers.entries()) showCover(snow, scene, cover, { depth, isFirst: at === 0 });
+  const { drawingBufferWidth: width, drawingBufferHeight: height } = snow.gl;
+  for (const [at, cover] of scene.covers.entries()) {
+    const isFirst = at === 0, scissor = isFirst ? undefined : scissorOf(scene, cover.land, { width, height }, true);
+    if (scissor === null) continue;
+    if (!isFirst) paletteTexture(snow.gl, scene.paletteOf?.(cover.land.area) ?? scene.colors.palette, snow.palette);
+    showCover(snow, scene, cover, { depth, isFirst, ...(scissor ? { scissor } : {}) });
+  }
 };
 
 const createSnowRenderer = (canvas: HTMLCanvasElement): SnowRenderer | null => {

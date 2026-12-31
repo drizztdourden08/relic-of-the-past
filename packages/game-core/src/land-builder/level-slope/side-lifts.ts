@@ -1,18 +1,15 @@
 /* @layer bridge-wasm @kind logic */
 import type { GroundCell } from '@rotp/game-data';
-import type { SideLifts } from './level-slope.type';
+import type { KnownLift, SideLifts } from './level-slope.type';
+
+const between = (at: number, before: KnownLift, after: KnownLift): number => (after.at > before.at ? before.lift + ((after.lift - before.lift) * (at - before.at)) / (after.at - before.at) : before.lift);
 
 const filledAlong = (lifts: readonly (number | null)[]): Float32Array => {
-  const out = new Float32Array(lifts.length), known = lifts.flatMap((lift, at) => (lift === null ? [] : [{ lift, at }]));
-  let next = 0;
-  for (let at = 0; at < out.length; at += 1) {
-    while (next < known.length && (known[next]?.at ?? 0) < at) next += 1;
-    const after = known[next], before = known[next - 1] ?? after;
-    if (!before) continue;
-    const share = after && after.at > before.at ? (at - before.at) / (after.at - before.at) : 0;
-    out[at] = before.lift + ((after ?? before).lift - before.lift) * share;
-  }
-  return out;
+  const known = lifts.flatMap((lift, at): KnownLift[] => (lift === null ? [] : [{ lift, at }]));
+  return Float32Array.from(lifts, (_, at) => {
+    const after = known.find((one) => one.at >= at) ?? known.at(-1), before = known.filter((one) => one.at < at).at(-1) ?? after;
+    return before && after ? between(at, before, after) : 0;
+  });
 };
 
 const sideLifts = (cells: readonly GroundCell[], lifts: Float32Array, size: number): SideLifts => {

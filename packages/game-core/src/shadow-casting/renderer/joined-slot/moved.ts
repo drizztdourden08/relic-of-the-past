@@ -2,8 +2,8 @@
 import type { Layer } from '../../gl-passes';
 import { copyLayer } from './copy-layer';
 import type { JoinedSlot, LayerToMove } from './joined-slot.type';
-import { giveBack } from './spare-layer';
-import { stampOf } from './stamps';
+import { giveBack } from './give-back';
+import { stampOf } from './stamp-of';
 
 const moved = (gl: WebGL2RenderingContext, slot: JoinedSlot, one: LayerToMove, shift: readonly [number, number]): Layer => {
   const { layer } = one, ready = slot.ahead?.copies.get(layer), isReady = ready?.stamp === stampOf(slot, layer);

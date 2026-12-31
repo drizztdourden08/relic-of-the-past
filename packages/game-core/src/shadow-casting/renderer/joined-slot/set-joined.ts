@@ -11,7 +11,8 @@ import { moveBaked } from './move-baked';
 import { moveSources } from './move-sources';
 import { openSources } from './open-sources';
 import { showSources } from './show-sources';
-import { noteChange } from './stamps';
+import { sourceLayers } from './source-layers';
+import { noteChange } from './note-change';
 
 const wholeOf = ({ width, height }: LightScene): Rect => ({ left: 0, top: 0, right: width, bottom: height });
 
@@ -21,7 +22,7 @@ const isLaid = (laid: readonly ScenePiece[], { left, top, scene }: ScenePiece): 
   laid.some((known) => known.scene === scene && known.left === left && known.top === top);
 
 const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { scene: { width, height } }: JoinedLand): void => {
-  for (const { framebuffer, texture } of slot.sources ? Object.values(slot.sources).filter((layer) => layer !== null) : []) {
+  for (const { framebuffer, texture } of slot.sources ? sourceLayers(slot.sources) : []) {
     gl.deleteFramebuffer(framebuffer);
     gl.deleteTexture(texture);
   }
@@ -52,7 +53,7 @@ const setJoined = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLan
   const pieces = land.scene.pieces ?? [], whole = wholeOf(land.scene), kept = moveOver(gl, slot, land), { sources } = slot;
   if (!sources) return;
   const fresh = pieces.filter((piece) => !isLaid(slot.laid, piece));
-  noteChange(slot, Object.values(sources));
+  noteChange(slot, sourceLayers(sources));
   for (const piece of pieces) for (const part of fresh.includes(piece) ? [whole] : rectsWithout(whole, kept)) layPiece(gl, sources, piece, part);
   if (kept) slot.changed = [...slot.changed, ...fresh.map(rectOf)];
   layPanes(gl, slot, pieces);

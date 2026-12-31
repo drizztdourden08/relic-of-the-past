@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind data */
-import { AIR_CAST } from './air-cast';
+import { AIR_CAST } from './air-cast.constants';
 import { PAST_LAND } from './past-land';
 
 const PICTURE_MAIN = `

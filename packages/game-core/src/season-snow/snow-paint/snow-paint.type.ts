@@ -54,4 +54,10 @@ interface SnowRenderer {
   dispose: () => void;
 }
 
-export type { LandTextures, ShownCover, SnowGl, SnowRenderer, SnowScene, Tone };
+interface CoverRun {
+  depth: Layer;
+  isFirst: boolean;
+  scissor?: readonly [x: number, y: number, width: number, height: number];
+}
+
+export type { CoverRun, LandTextures, ShownCover, SnowGl, SnowRenderer, SnowScene, Tone };

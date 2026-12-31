@@ -13,6 +13,7 @@ interface SeenRoom {
   part: Rect;
   shareAt: (x: number, y: number) => number;
   isPlayed: boolean;
+  isInWay: boolean;
 }
 
 interface RoomKeeper {

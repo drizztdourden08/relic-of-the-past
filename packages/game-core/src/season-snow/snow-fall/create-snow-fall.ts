@@ -18,6 +18,8 @@ const moveOver = ({ flakes, embers }: FlakeSky, before: number, area: number): b
   return true;
 };
 
+const isEmpty = ({ amount, powder, specks }: SnowFallScene): boolean => amount === 0 && powder.length === 0 && specks.length === 0;
+
 const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
   const pen = canvas.getContext('2d'), drawCloud = createAshCloud(), sky: FlakeSky = { flakes: [], embers: [], dice: createDice(DICE_START) }, now = { area: -1, time: -1 };
   if (!pen) return null;
@@ -45,7 +47,7 @@ const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
 
   return {
     draw: (scene, zoom, part) => {
-      if (!scene || (scene.amount === 0 && scene.powder.length === 0 && scene.specks.length === 0)) return rest();
+      if (!scene || isEmpty(scene)) return rest();
       if (now.area !== scene.land.area && !(scene.around && moveOver(sky, now.area, scene.land.area))) rest();
       now.area = scene.land.area;
       const width = scene.mask.width * zoom, height = scene.mask.height * zoom;

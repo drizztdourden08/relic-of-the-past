@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { LAND_FOLD } from '../../land-end/land-fold';
-import { AIR_CAST } from './air-cast';
+import { AIR_CAST } from './air-cast.constants';
 
 const PAST_LAND = `
 const float STARTS_BEFORE = 9.0;

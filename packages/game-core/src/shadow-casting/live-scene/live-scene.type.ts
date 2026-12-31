@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind types */
+import type { LandOrder } from '../../land-builder';
 import type { FireAir, FireSpot } from '../../real-fire';
 import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
-import type { LandOrder } from '../../land-builder';
 import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { FlameNow, FlameWish } from '../flame-sway';
@@ -93,6 +93,30 @@ interface RoomState {
   lastTime: number;
 }
 
+interface LiveOutside {
+  clear: () => void;
+  drop: () => void;
+  isEmpty: () => boolean;
+  isThere: (core: CoreLightFrame) => boolean;
+  places: (frame: LiveFrame) => ReturnType<JoinedPlaces['frame']>;
+  follow: (frame: LiveFrame, isWanted: boolean) => boolean;
+}
+
+interface AskedLands {
+  has: (area: number) => boolean;
+  hasRoom: () => boolean;
+  ask: (order: LandOrder) => void;
+  clear: () => void;
+  built: (isAnew: (area: number) => boolean) => readonly LivePlace[];
+}
+
+interface KnownPlaces {
+  look: (project: ShadowCastingProject, core: CoreLightFrame, beside: readonly number[]) => void;
+  get: (area: number) => LivePlace | undefined;
+  keep: (wanted: readonly number[]) => void;
+  drop: () => void;
+}
+
 interface LiveScene {
   draw: (ask: LiveAsk) => LitWhere;
   hour: () => number | null;
@@ -147,10 +171,7 @@ interface JoinedState {
   wished: Rect | null;
   scene: LightScene | null;
   laid: readonly LivePlace[];
-  asked: readonly LandOrder[];
-  fresh: FreshTiles | null;
   area: number;
-  turn: number;
   waitsFrom: number | null;
 }
 
@@ -180,6 +201,6 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  AirDrift, Arrival, FreshTiles, JoinedPlaces, JoinedState, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, LiveView,
+  AirDrift, Arrival, AskedLands, FreshTiles, JoinedPlaces, JoinedState, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveOutside, LiveScene, KnownPlaces, LiveState, LiveView,
   OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story, SwordFrame,
 };

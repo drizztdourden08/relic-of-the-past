@@ -22,7 +22,7 @@ bool Fluid_VeilIsOn(void) {
 
 static void NoteShare(int left, int right, int share, int view_left, int width) {
   const int to = clampi(right - view_left, 0, width);
-  for (int i = clampi(left - view_left, 0, width); i < to; i++) s_share[i] = (uint16)share;
+  for (int i = clampi(left - view_left, 0, width); i < to; i++) s_share[i] = (uint16)IntMax(s_share[i], share);
 }
 
 static void NoteShares(int view_left, int y, int width) {

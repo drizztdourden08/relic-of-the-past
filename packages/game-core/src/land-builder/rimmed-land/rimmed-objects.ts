@@ -6,11 +6,9 @@ import { screenObjects } from '../../shadow-casting/height-scene';
 import { findObjects } from '../../shadow-casting/object-finding';
 import type { FoundObject } from '../../shadow-casting/object-finding';
 import { coveredTrees } from './covered-trees';
-import { RIM_TILES } from './rimmed-land.constants';
+import { RIM_PX } from './rimmed-land.constants';
 import { trueObjects } from './true-objects';
 import type { LandPart } from './rimmed-land.type';
-
-const RIM_PX = RIM_TILES * TILE_PX;
 
 const isWithin = ({ object, x, y }: FoundObject, { across, down, pixels }: LandPart): boolean =>
   x >= across * TILE_PX && y >= down * TILE_PX && x + object.cols * TILE_PX <= across * TILE_PX + pixels.width && y + object.rows * TILE_PX <= down * TILE_PX + pixels.height;

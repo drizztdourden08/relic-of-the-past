@@ -42,4 +42,9 @@ interface SeasonRenderer {
   dispose: () => void;
 }
 
-export type { SeasonGl, SeasonRenderer, SeasonScene };
+interface LandRun {
+  isFirst: boolean;
+  target: { width: number; height: number };
+}
+
+export type { LandRun, SeasonGl, SeasonRenderer, SeasonScene };

@@ -37,6 +37,12 @@ const createLandBuilder = (make: LandMaker, helpers: readonly LandMaker[] = []):
     helper(job.order).then((built) => { if (built) keep({ ...job, built: adoptLand(job.order, built) }); }).then(rest, rest);
   };
 
+  const ask = (job: LandJob): void => {
+    if (now.working && job.order.beside) help(job);
+    else if (now.working) now.waiting = job;
+    else start(job);
+  };
+
   return {
     atOnce: () => wanted().length + 1,
     of: ({ isAhead = false, ...order }) => {
@@ -46,12 +52,8 @@ const createLandBuilder = (make: LandMaker, helpers: readonly LandMaker[] = []):
         if (!isAhead) keep(found);
         return found.built;
       }
-      if ([...helping.values()].some((job) => isSameOrder(job, order))) return null;
-      if (isSameOrder(now.working, order) || isSameOrder(now.waiting, order) || (isAhead && now.working)) return null;
-      const job: LandJob = { order: { ...order, tiles: copyTiles(order.tiles) }, pictures: stillPictures(order.tiles) };
-      if (now.working && order.beside) help(job);
-      else if (now.working) now.waiting = job;
-      else start(job);
+      const isAsked = [now.working, now.waiting, ...helping.values()].some((job) => isSameOrder(job, order));
+      if (!isAsked && !(isAhead && now.working)) ask({ order: { ...order, tiles: copyTiles(order.tiles) }, pictures: stillPictures(order.tiles) });
       return null;
     },
     before: ({ area, project, tiles, beside }) => {

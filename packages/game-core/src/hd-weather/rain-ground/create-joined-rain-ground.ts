@@ -19,10 +19,20 @@ const joinedCells = ({ left, top, right, bottom }: Rect, grounds: readonly RainG
   return { cells, cols, rows, home: [left, top] };
 };
 
-const isSameGround = (known: RainGround | undefined, fresh: RainGround): boolean => known !== undefined && known.cells.length === fresh.cells.length && known.cells.every((cell, at) => cell === fresh.cells[at]);
+const isSameGround = (known: RainGround | undefined, fresh: RainGround): boolean => known?.cells.length === fresh.cells.length && known.cells.every((cell, at) => cell === fresh.cells[at]);
 
 const createJoinedRainGround = (): JoinedRainGround => {
   const known = new Map<number, RainGround>(), now: { window: Rect | null; ground: RainGround | null; isChanged: boolean; turn: number } = { window: null, ground: null, isChanged: false, turn: 0 };
+
+  const look = (core: CoreLightFrame, all: readonly number[]): void => {
+    now.turn += 1;
+    const missing = all.find((one) => !known.has(one)), area = missing ?? all[Math.floor(now.turn / LOOK_EVERY) % all.length] ?? core.area;
+    const tiles = missing !== undefined || now.turn % LOOK_EVERY === 0 ? areaTilesNow(core, area, known.has(area)) : null, fresh = tiles && rainGroundOf(tiles, area);
+    if (!fresh || isSameGround(known.get(area), fresh)) return;
+    known.set(area, fresh);
+    now.isChanged = true;
+  };
+
   return {
     rest: () => {
       known.clear();
@@ -30,13 +40,7 @@ const createJoinedRainGround = (): JoinedRainGround => {
     },
     follow: (core: CoreLightFrame) => {
       const view = placeSources.view(), all = [core.area, ...landsAround(SEEN_BESIDE.rainGround + BESIDE_WINDOW)];
-      now.turn += 1;
-      const missing = all.find((one) => !known.has(one)), area = missing ?? all[Math.floor(now.turn / LOOK_EVERY) % all.length] ?? core.area;
-      const tiles = missing !== undefined || now.turn % LOOK_EVERY === 0 ? areaTilesNow(core, area, known.has(area)) : null, fresh = tiles && rainGroundOf(tiles, area);
-      if (fresh && !isSameGround(known.get(area), fresh)) {
-        known.set(area, fresh);
-        now.isChanged = true;
-      }
+      look(core, all);
       const window = view ? windowOver(view, 'rainGround', now.window) : now.window;
       if (window && (now.isChanged || window !== now.window || !now.ground)) now.ground = joinedCells(window, all.flatMap((one) => known.get(one) ?? []));
       Object.assign(now, { window, isChanged: false });

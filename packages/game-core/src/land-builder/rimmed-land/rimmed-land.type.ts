@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind types */
+import type { GroundLevels } from '@rotp/game-data';
+import type { LevelSlope } from '../level-slope';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
 
@@ -10,6 +12,11 @@ interface LandPart {
   down: number;
 }
 
+interface AreaLevels {
+  levels: GroundLevels | null;
+  slope: LevelSlope | null;
+}
+
 interface RimSource {
   part: LandPart;
   col: number;
@@ -19,4 +26,4 @@ interface RimSource {
 
 type RimLook = (col: number, row: number) => RimSource;
 
-export type { LandPart, RimLook, RimSource };
+export type { AreaLevels, LandPart, RimLook, RimSource };

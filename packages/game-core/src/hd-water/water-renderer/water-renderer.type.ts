@@ -9,9 +9,15 @@ import type { WaterGround, WaterPlace } from '../water-ground';
 
 type WaterEffects = 'all' | 'mirrors' | 'plain';
 
+interface ComingField {
+  ground: WaterGround;
+  made: FieldSteps;
+  done: number;
+}
+
 interface JoinedFields {
   standing: WaterPlace | null;
-  coming: { ground: WaterGround; made: FieldSteps; done: number } | null;
+  coming: ComingField | null;
 }
 
 interface WaterGl {
@@ -61,4 +67,4 @@ interface WaterRenderer {
   dispose: () => void;
 }
 
-export type { SurfaceDraw, SurfaceInputs, SurfacePart, WaterEffects, WaterGl, WaterGlow, WaterRenderer };
+export type { ComingField, SurfaceDraw, SurfaceInputs, SurfacePart, WaterEffects, WaterGl, WaterGlow, WaterRenderer };
