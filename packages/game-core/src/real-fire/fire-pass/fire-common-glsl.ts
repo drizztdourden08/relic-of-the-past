@@ -19,6 +19,7 @@ uniform vec2 u_frame;
 uniform vec4 u_drawn;
 uniform float u_time;
 uniform float u_strength;
+uniform float u_iris;
 uniform float u_modern;
 
 float hash(vec2 at) { return fract(sin(dot(at, vec2(127.1, 311.7))) * 43758.5453); }
@@ -63,7 +64,7 @@ bool isPot(vec2 cell) {
 bool mayBurn(vec2 cell, vec3 art) {
   vec2 at = local(cell - v_root.xy);
   int cover = coverOf();
-  if (cover == 1) return topOf(art) < 0.25 && !isPot(cell);
+  if (cover == 1) return topOf(art) < 0.25 && !isPot(cell) && at.y < 4.6 && at.y > -1.0;
   if (cover == 2) return !(art.r > art.g * 1.05 && topOf(art) > 0.36 && at.y < 3.5 + 4.0 * hash(vec2(floor(cell.x), seedOf())));
   if (cover == 4) return cell.y < v_bed.y + 1.0 || (isInside(cell, v_bed) && topOf(art) < 0.45);
   return at.y > -0.8;

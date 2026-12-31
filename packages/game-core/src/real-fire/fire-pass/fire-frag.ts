@@ -19,6 +19,7 @@ void main() {
   if (isHidden(cell)) discard;
   float size = fract(v_shape.z) * 1.0101;
   vec3 art = texture(u_picture, (cell - u_view) / u_frame).rgb;
+  if (u_iris > 0.5 && topOf(art) < 0.004) discard;
   if (coverOf() == 3) { o_color = coalFire(at, cell, art, size) * u_strength; return; }
   vec4 under = litInside(area, cell, art, size) + emberAt(at, cell, art, size);
   vec4 flame = u_modern > 0.5 ? modernFire(at, cell, art, size) : pixelFire(at, cell, art);

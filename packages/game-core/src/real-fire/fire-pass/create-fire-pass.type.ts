@@ -13,6 +13,7 @@ interface FireDraw {
   view: { width: number; height: number };
   drawn: readonly [left: number, top: number, right: number, bottom: number];
   strength: number;
+  isIris: boolean;
   air: FireAir;
   isModern: boolean;
 }

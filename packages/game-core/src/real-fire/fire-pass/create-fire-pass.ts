@@ -24,7 +24,7 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
 
   const living = piecesTexture(gl);
 
-  const fill = ({ picture, mask, casts, corner: from, view, drawn, strength, isModern }: FireDraw, time: number): void => {
+  const fill = ({ picture, mask, casts, corner: from, view, drawn, strength, isIris, isModern }: FireDraw, time: number): void => {
     for (const [unit, [name, texture]] of ([['u_picture', picture], ['u_mask', mask], ['u_pieces', living.texture]] as const).entries()) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -36,6 +36,7 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
     gl.uniform4f(place('u_drawn'), ...drawn);
     gl.uniform1f(place('u_time'), time);
     gl.uniform1f(place('u_modern'), isModern ? 1 : 0);
+    gl.uniform1f(place('u_iris'), isIris ? 1 : 0);
     gl.uniform1f(place('u_strength'), strength);
   };
 

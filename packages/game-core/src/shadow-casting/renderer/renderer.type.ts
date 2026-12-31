@@ -78,6 +78,7 @@ interface LightFrame {
   blade?: FrameBlade | null;
   weather: FrameWeather;
   clock: FrameClock;
+  dim?: { isIris: boolean; bright: number };
   flame: FlameNow;
   time: number;
   strength: number;
