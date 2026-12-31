@@ -72,6 +72,7 @@ const facts = freeze({
   heal: (amount) => { put(0xf36d, Math.min(game[0xf36d] + amount, game[0xf36c])); },
   give: (item) => { move(${MOVE.give}, item); },
   say: (line) => { move(${MOVE.say}, typeof line === 'string' ? lineOf(line) : line); },
+  line: (key) => lineOf(key),
   spawn: (type, x, y) => { move(${MOVE.spawn}, type, x, y); },
   openDoor: (door) => { move(${MOVE.openDoor}, door); },
 });

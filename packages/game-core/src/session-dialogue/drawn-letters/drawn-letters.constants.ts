@@ -5,6 +5,8 @@ const JAPANESE_SPELLING: ReadonlyMap<string, string> = new Map([
   ["'", ''], ['"', ''], ['‘', ''], ['’', ''], ['“', ''], ['”', ''], ['„', ''], ['«', ''], ['»', ''],
 ]);
 
+const PRIVATE_USE = /\p{Co}/u;
+
 const LETTER_WIDTH_PX = 8;
 
-export { JAPANESE_SPELLING, LETTER_WIDTH_PX };
+export { JAPANESE_SPELLING, LETTER_WIDTH_PX, PRIVATE_USE };

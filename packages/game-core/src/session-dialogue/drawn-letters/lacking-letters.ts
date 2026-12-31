@@ -4,9 +4,8 @@ import { JAPANESE_CODE } from '../../dialog/active-alphabet/active-alphabet.cons
 import { toDialogueText } from '../dialogue-text';
 import { UNKNOWN } from '../dialogue-text.constants';
 import { japaneseCharset } from '../japanese-charset';
+import { PRIVATE_USE } from './drawn-letters.constants';
 import { latinCharset } from './latin-charset';
-
-const PRIVATE_USE = /\p{Co}/u;
 
 const lackingLetters = (text: string, language: string): string[] => {
   const charset = language === JAPANESE_CODE ? japaneseCharset() : latinCharset(text);
