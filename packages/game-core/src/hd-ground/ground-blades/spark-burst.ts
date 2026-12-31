@@ -22,7 +22,8 @@ const sparkBurst = ({ at, way, size, time: start }: TrapHit, time: number): Spar
     });
     return age < lives * SPARK.warm ? [dotAt(far), dotAt(Math.max(0, far - 1.3))] : [dotAt(far)];
   };
-  return { from, dots: Array.from({ length: SPARK.count }, (_, spark) => dotsOf(spark)).flat() };
+  const isClear = ({ x, y }: SparkDot): boolean => Math.hypot(x + 0.5 - at[0] - half, y + 0.5 - at[1] - half) > half * SPARK.clear;
+  return { from, dots: Array.from({ length: SPARK.count }, (_, spark) => dotsOf(spark)).flat().filter(isClear) };
 };
 
 export { sparkBurst };
