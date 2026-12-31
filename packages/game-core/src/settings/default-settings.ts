@@ -111,8 +111,6 @@ const DEFAULT_SETTINGS: GameSettings = {
   seasons: 'off',
   seasonLeaves: true,
   hdGround: false,
-  hdStone: false,
-  hdWalls: false,
   hdWater: false,
   pictureParts: ALL_PICTURE_PARTS,
   pictureSwipeSeconds: 1.6,

@@ -9,10 +9,15 @@ import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
 import type { GroundParts } from '../ground-surfaces';
 
-interface GroundLook {
+interface GroundWish {
+  parts: GroundParts;
+  isMoving: boolean;
+  hasShades: boolean;
+}
+
+interface GroundLook extends Omit<GroundWish, 'isMoving'> {
   core: CoreLightFrame;
   colors: CoreColors;
-  parts: GroundParts;
   project: ShadowCastingProject | null;
   hour: number | null;
   isStill: boolean;
@@ -66,4 +71,4 @@ interface LiveGround {
   rest: () => void;
 }
 
-export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, KnownGround, LandNow, LiveGround, TileMark };
+export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, GroundWish, KnownGround, LandNow, LiveGround, TileMark };
