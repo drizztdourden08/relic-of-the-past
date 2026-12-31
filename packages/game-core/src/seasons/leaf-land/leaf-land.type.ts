@@ -13,6 +13,7 @@ interface LeafLand {
   width: number;
   height: number;
   isDark: boolean;
+  isJoined: boolean;
   solid: Uint8Array;
   over: Uint8Array;
   foot: Uint16Array;

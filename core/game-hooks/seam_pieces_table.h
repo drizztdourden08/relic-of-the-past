@@ -52,7 +52,7 @@ static const SeamArea kSeamAreas[] = {
   {0x43, 0, countof(kRuns43), NULL, kRuns43},
   {0x45, 0, countof(kRuns45), NULL, kRuns45},
   {0x47, 0, countof(kRuns47), NULL, kRuns47},
-  {0x4a, countof(kPieces0A), 0, kPieces0A, NULL},
+  {0x4a, countof(kPieces4A), 0, kPieces4A, NULL},
   {0x4f, countof(kPieces4F), 0, kPieces4F, NULL},
   {0x50, countof(kPieces10), 0, kPieces10, NULL},
   {0x53, countof(kPieces13), 0, kPieces13, NULL},

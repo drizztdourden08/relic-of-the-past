@@ -8,6 +8,7 @@ import { groundBase } from '../../shadow-casting/height-scene/ground-base';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import { DARK_WORLD_BIT } from '../season-land/season-land.constants';
 import type { SeasonOrder } from '../season-land/season-land.type';
+import { closeBorder } from './close-border';
 import { createLeafDice } from './create-leaf-dice';
 import { edgeDrifts } from './edge-drifts';
 import { heapLeaves } from './heap-leaves';
@@ -31,7 +32,8 @@ const makeLeafLand = ({ area, tiles, project, beside }: SeasonOrder, pixels: Are
   const { width, height } = pixels, home = areaHome(area), isDark = (area & DARK_WORLD_BIT) !== 0;
   const objects = beside ? objectsWithRim({ area, tiles, project, beside }) : screenObjects(project, screen, pixels);
   const place = leafPlace(drawnWork(project, screen, pixels, [...objects]), groundBase(pixels, screen, project), pixels);
-  const land = { width, height, isDark, ...place, trees: leafTrees(objects, home, isDark).filter(({ x, foot }) => !beside || (x >= 0 && x < width && foot >= 0 && foot < height)) };
+  if (beside) closeBorder(place, width, height);
+  const land = { width, height, isDark, isJoined: beside !== undefined, ...place, trees: leafTrees(objects, home, isDark).filter(({ x, foot }) => !beside || (x >= 0 && x < width && foot >= 0 && foot < height)) };
   const scatter = { land, find: spotFinder(land), dice: createLeafDice(home[0], home[1]) };
   const leaves = land.trees.length === 0 ? [] : [
     ...land.trees.flatMap((tree) => heapLeaves(scatter, tree)), ...edgeDrifts(scatter), ...strayLeaves(scatter), ...land.trees.flatMap((tree) => ringLeaves(scatter, tree)),

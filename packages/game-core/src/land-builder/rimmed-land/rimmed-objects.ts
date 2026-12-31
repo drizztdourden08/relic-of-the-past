@@ -5,6 +5,7 @@ import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import { screenObjects } from '../../shadow-casting/height-scene';
 import { findObjects } from '../../shadow-casting/object-finding';
 import type { FoundObject } from '../../shadow-casting/object-finding';
+import { coveredTrees } from './covered-trees';
 import { RIM_TILES } from './rimmed-land.constants';
 import { trueObjects } from './true-objects';
 import type { LandPart } from './rimmed-land.type';
@@ -29,7 +30,8 @@ const rimmedObjects = (project: ShadowCastingProject, parts: readonly [LandPart,
     }
   }
   const crossing = findObjects(project.objects, rimmed).map((found): FoundObject => ({ ...found, key: `over ${found.key}`, x: found.x - RIM_PX, y: found.y - RIM_PX })).filter((found) => !parts.some((part) => isWithin(found, part)));
-  return [...trueObjects(whole, [...cut, ...crossing])].sort((one, other) => footOf(one) - footOf(other));
+  const known = trueObjects(whole, [...cut, ...crossing]);
+  return [...trueObjects(known, coveredTrees(project.objects, rimmed, known))].sort((one, other) => footOf(one) - footOf(other));
 };
 
 export { rimmedObjects };

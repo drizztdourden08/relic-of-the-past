@@ -4,5 +4,6 @@ const GROWS_OVER = 3;
 const PICTURE_CHANNELS = 4;
 const GUESS_SHARE = 0.34;
 const SAME_LEVEL = 8;
+const COVERED_TREE = { cols: 8, rows: 8, reach: 8, leastShown: 4, mostOther: 0.34 } as const;
 
-export { GUESS_SHARE, GROWS_OVER, PICTURE_CHANNELS, RIM_TILES, SAME_LEVEL };
+export { COVERED_TREE, GUESS_SHARE, GROWS_OVER, PICTURE_CHANNELS, RIM_TILES, SAME_LEVEL };
