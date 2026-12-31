@@ -1,0 +1,15 @@
+{
+  "name": "@rotp/mod-rules",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The rules of mods beside the game: an interpreter with counted steps, one closed box per mod, and the order in which mods answer.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "quickjs-wasi": "3.10.0"
+  }
+}
