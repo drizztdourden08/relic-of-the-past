@@ -89,6 +89,7 @@ export { usesNewFormat } from './text/data/language-data/uses-new-format';
 export { dungeonCardText } from './text/data/handheld-menu-lines/dungeon-card-text';
 export { plainDungeonCards } from './text/data/handheld-menu-lines/plain-dungeon-cards';
 export { withHandheldMenuLines } from './text/data/handheld-menu-lines/with-handheld-menu-lines';
+export { withBeeShopLines } from './text/data/bee-shop-lines/with-bee-shop-lines';
 export { groveLines } from './text/data/grove-lines/grove-lines';
 export { palaceLines } from './text/data/palace-lines/palace-lines';
 export { riddleLines } from './text/data/riddle-lines/riddle-lines';

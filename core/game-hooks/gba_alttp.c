@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
+#include "handheld/bee_shop.h"
 
 #include <string.h>
 #include <emscripten.h>
@@ -134,7 +135,7 @@ static const uint8 kNoSecrets[] = {0xff, 0xff};
 
 const uint8 *GbaAlttp_GetRoomSprites(uint16 room) {
   if (!GbaAlttp_IsBankRoom(room))
-    return GbaAlttpQuestRoomSprites(room);
+    return BeeShop_Sprites(room) ? BeeShop_Sprites(room) : GbaAlttpQuestRoomSprites(room);
   int index = GbaAlttpFindRoom(room);
   return index >= 0 ? FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomEntities), index).ptr : kNoSprites;
 }
@@ -142,7 +143,7 @@ const uint8 *GbaAlttp_GetRoomSprites(uint16 room) {
 /** This dungeon's secret/pot-drop list. Native format too, so also a pointer swap. */
 const uint8 *GbaAlttp_GetRoomSecrets(uint16 room) {
   if (!GbaAlttp_IsBankRoom(room))
-    return NULL;
+    return BeeShop_Secrets(room);
   int index = GbaAlttpFindRoom(room);
   return index >= 0 ? FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomSecrets), index).ptr : kNoSecrets;
 }

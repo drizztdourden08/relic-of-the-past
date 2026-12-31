@@ -20,6 +20,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "handheld/menus.h"
+#include "handheld/bee_shop.h"
 
 // todo: move to config
 static const uint16 kBossRooms[] = {
@@ -2269,6 +2270,9 @@ const uint16 *GetRoomDoorInfo(int room) {
   const uint16 *gba_doors = GbaAlttp_GetRoomDoors(room);
   if (gba_doors)
     return gba_doors;
+  const uint16 *shop_doors = BeeShop_Doors(room);
+  if (shop_doors)
+    return shop_doors;
   return (uint16 *)(kDungeonRoom + kDungeonRoomDoorOffs[room]);
 }
 
@@ -2276,6 +2280,9 @@ const uint8 *GetRoomHeaderPtr(int room) {
   const uint8 *gba_header = GbaAlttp_GetRoomHeader(room);
   if (gba_header)
     return gba_header;
+  const uint8 *shop_header = BeeShop_Header(room);
+  if (shop_header)
+    return shop_header;
   return kDungeonRoomHeaders + kDungeonRoomHeadersOffs[room];
 }
 
@@ -2284,7 +2291,8 @@ const uint8 *GetDefaultRoomLayout(int i) {
 }
 
 const uint8 *GetDungeonRoomLayout(int i) {
-  return GameHook_HandheldRoom(i, kDungeonRoom + kDungeonRoomOffs[i]);
+  const uint8 *shop = BeeShop_Objects(i);
+  return shop ? shop : GameHook_HandheldRoom(i, kDungeonRoom + kDungeonRoomOffs[i]);
 }
 
 // The 2x2 block the Ceiling object (subtype 1, index 0) paints: the void past a room's walls. Read by
@@ -7888,7 +7896,7 @@ void Module07_1A_RoomDraw_OpenTriforceDoor_bounce() {  // 829916
 void Module11_DungeonFallingEntrance() {  // 829af9
   switch (subsubmodule_index) {
   case 0:  // Module_11_00_SetSongAndInit
-    if (kEntranceData_musicTrack[which_entrance] != 3 || sram_progress_indicator >= 2)
+    if (kEntranceData_musicTrack[GameHook_EntranceRow(which_entrance)] != 3 || sram_progress_indicator >= 2)
       music_control = 0xf1;
     ResetTransitionPropsAndAdvance_ResetInterface();
     break;
@@ -8481,7 +8489,7 @@ void Dungeon_LoadEntrance() {  // 82d8b3
     queued_music_control = GameHook_StartingPointMusic(i, queued_music_control);
     death_var4 = 0;
   } else {
-    int i = which_entrance;
+    int i = GameHook_EntranceRow(which_entrance);
     dungeon_room_index = dungeon_room_index2 = kEntranceData_rooms[i];
     BG1VOFS_copy = BG2VOFS_copy = BG1VOFS_copy2 = BG2VOFS_copy2 = kEntranceData_scrollY[i];
     BG1HOFS_copy = BG2HOFS_copy = BG1HOFS_copy2 = BG2HOFS_copy2 = kEntranceData_scrollX[i];
@@ -8526,6 +8534,7 @@ void Dungeon_LoadEntrance() {  // 82d8b3
     quadrant_fullsize_y = kEntranceData_quadrant1[i] & 0xf;
     link_quadrant_x = kEntranceData_quadrant2[i] >> 4;
     link_quadrant_y = kEntranceData_quadrant2[i] & 0xf;
+    GameHook_ArriveInBeeShop();
 
     if (dungeon_room_index >= 0x100)
       dung_cur_floor = 0;

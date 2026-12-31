@@ -1,4 +1,5 @@
 /* @layer shared-asset-extraction @kind logic */
+import { beeShopRoomRecords } from '../../extensions/second-cartridge-bee-shop';
 import { doorListFor } from '../../extensions/second-cartridge-doors';
 import { bankedRoomId } from '../../extensions/second-cartridge-bank';
 import {
@@ -43,6 +44,7 @@ const roomBuilders = (context: SupplementContext): SupplementBuilders => {
       rooms.map(({ id }) => doorListFor(id, chamberOf(id)?.doors ?? source.roomDoors(id)))),
     kGbaPalaceCameraBounds: () => assets.addPacked('kGbaPalaceCameraBounds',
       rooms.map(({ id }) => fromChamber(id, chamberCamera) ?? Buffer.alloc(0))),
+    kGbaAlttpBeeShopRoom: () => assets.addPacked('kGbaAlttpBeeShopRoom', beeShopRoomRecords(rom)),
     kGbaPalaceRoomObjectStreams: () => assets.addPacked('kGbaPalaceRoomObjectStreams',
       rooms.map(({ id }) => fromChamber(id, chamberObjectStream) ?? objectStreamRecord(rom, id))),
     kGbaPalaceRoomOverlays: () => assets.addPacked('kGbaPalaceRoomOverlays', roomOverlayRecords(rom)),

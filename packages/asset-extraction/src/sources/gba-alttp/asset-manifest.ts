@@ -70,6 +70,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpTitle', description: "The title's logo, sword and line below: two colour rows of the logo, one of the sword, one of the line, the logo's ten map rows of 32 cells (tile, bit 15 for the second row), then as 4bpp tiles eight sword pieces and six of the line, four tiles each, and the logo's own tiles (0x083B37B4, 0x083C23D4, 0x083B4920)." },
   { name: 'kGbaAlttpMenuWords', description: 'The words of the item menu in its one font, an entry each for English, French, German, Spanish and Italian: the names (39 of 16 cells), eight actions of 5 cells, five headings of 8 cells, each cell the place of its tile or 0xffff, then the tiles as 2bpp.' },
   { name: 'kGbaAlttpChangedPictures', description: "Pictures of the base game the cartridge redrew: the witch's helper from the extra sprite sheet (0x0823482C, six by two tiles, 32 bytes each), then the symbol tile of the Eastern Palace from background sheets 25 and 26, 24 bytes each." },
+  { name: 'kGbaAlttpBeeShopRoom', description: 'The room of the bee and fairy shop: its object list in the engine format with its door words, then the door words alone.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };
