@@ -1,0 +1,19 @@
+/* @layer bridge-wasm @kind logic */
+import { areasIn } from './areas-in';
+import type { PlacesParts } from './create-places.type';
+import { WHOLE_VIEW } from './places.constants';
+import type { PictureNow, Rect } from './places.type';
+
+const shownPart = ({ rect: { x, y, width, height }, shown }: PictureNow): Rect => {
+  const across = (width * shown) / WHOLE_VIEW, down = (height * shown) / WHOLE_VIEW;
+  return { x: x + (width - across) / 2, y: y + (height - down) / 2, width: across, height: down };
+};
+
+const prepareFlight = ({ core, pictures, flight }: PlacesParts, picture: PictureNow): boolean => {
+  pictures.want(flight.ahead(picture));
+  const isAtWork = pictures.step(picture.story);
+  if (picture.flightAt === 0 && areasIn(shownPart(picture), picture.place).every((place) => pictures.of(place))) core.call('WasmFluidLandDrawn');
+  return isAtWork;
+};
+
+export { prepareFlight };

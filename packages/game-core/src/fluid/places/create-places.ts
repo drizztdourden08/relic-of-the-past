@@ -38,7 +38,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   };
 
   const drawLand = (place: number, picture: PictureNow, frame: Frame): void => {
-    const { rect } = picture, part = overlap(rect, raised(areaRect(place))), sleeper = sleepers.at(place);
+    const { rect } = picture, part = overlap(rect, raised(areaRect(place))), sleeper = picture.shown > 0 ? undefined : sleepers.at(place);
     if (part === null) return;
     if (sleeper) paintSleeper(sleeper, picture, { x: 0, y: 0, flags: flags() });
     const source = sleeper ? liveSource(sleeper.core, sleeper.pixels, rect) : pictures.of(place);
@@ -70,6 +70,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
       below.rest();
       return neighbours.prepare(picture, covering);
     }
+    pictures.rest();
     return below.step(picture) || sides.prepare(picture, covering);
   };
 
@@ -83,7 +84,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
       return;
     }
     now.isDark = now.isNew = false;
-    for (let most = isFirst ? MOST_AT_ONCE : 1; most > 0 && prepare(picture); most -= 1);
+    for (let most = isFirst && picture.shown === 0 ? MOST_AT_ONCE : 1; most > 0 && prepare(picture); most -= 1);
     drawBeside(picture);
   };
 

@@ -4,11 +4,14 @@ import type { Neighbours } from './create-neighbours.type';
 import type { PlacesParts } from './create-places.type';
 import { handOverGround } from './hand-over-ground';
 import { AHEAD } from './places.constants';
+import { prepareFlight } from './prepare-flight';
 import type { PictureNow, Rect } from './places.type';
 
 const grown = ({ x, y, width, height }: Rect, by: number): Rect => ({ x: x - by, y: y - by, width: width + 2 * by, height: height + 2 * by });
 
-const createNeighbours = ({ core, seconds, pictures, sleepers, isOpen, flight }: PlacesParts): Neighbours => {
+const createNeighbours = (parts: PlacesParts): Neighbours => {
+  const { core, seconds, pictures, sleepers, isOpen } = parts;
+
   const around = ({ rect, place, shown }: PictureNow, by: number): readonly number[] =>
     areasIn(grown(rect, by), place).filter((next) => shown > 0 || isOpen(place, next));
 
@@ -24,10 +27,7 @@ const createNeighbours = ({ core, seconds, pictures, sleepers, isOpen, flight }:
   };
 
   const prepare = (picture: PictureNow, covering: number | null): boolean => {
-    if (picture.shown > 0) {
-      pictures.want(flight.ahead(picture));
-      return pictures.step(picture.story);
-    }
+    if (picture.shown > 0) return prepareFlight(parts, picture);
     if (picture.isBusy) return false;
     const all = around(picture, AHEAD), needed = all.slice(0, seconds.length - 1), missing = needed.find((place) => sleepers.at(place) === undefined);
     if (missing !== undefined) return load(missing, covering === null ? needed : [...needed, covering], picture);
