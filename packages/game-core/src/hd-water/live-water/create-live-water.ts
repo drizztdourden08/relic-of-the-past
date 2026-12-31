@@ -46,7 +46,7 @@ const createLiveWater = (builder: LandBuilder): LiveWater => {
     rest: () => { now.known = []; },
     follow: (wanted: WaterLook) => {
       const { core, colors, drawnBox, goesOn, left, parts, project, top, time } = wanted;
-      const here = placeNow(core);
+      const here = placeNow(core, [left + core.mask.width / 2, top + core.mask.height / 2]);
       if (!here || !core.isFresh || colors.entries.length !== core.mask.width * core.mask.height * ENTRY_PLANES) return null;
       look(wanted, here);
       ahead.look(core, project);

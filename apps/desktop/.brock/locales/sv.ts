@@ -26,6 +26,7 @@ import app_sv_language_editor from '../../src/locales/sv/language-editor.json';
 import app_sv_language_names from '../../src/locales/sv/language-names.json';
 import app_sv_light_studio from '../../src/locales/sv/light-studio.json';
 import app_sv_mcp from '../../src/locales/sv/mcp.json';
+import app_sv_mods from '../../src/locales/sv/mods.json';
 import app_sv_msu_studio from '../../src/locales/sv/msu-studio.json';
 import app_sv_msu from '../../src/locales/sv/msu.json';
 import app_sv_nav_labels from '../../src/locales/sv/nav-labels.json';
@@ -70,6 +71,7 @@ import app_sv_settings_gameplay from '../../src/locales/sv/settings-gameplay.jso
 import app_sv_settings_graphics from '../../src/locales/sv/settings-graphics.json';
 import app_sv_settings_haptics from '../../src/locales/sv/settings-haptics.json';
 import app_sv_settings_hud from '../../src/locales/sv/settings-hud.json';
+import app_sv_settings_improvements from '../../src/locales/sv/settings-improvements.json';
 import app_sv_settings_mobile from '../../src/locales/sv/settings-mobile.json';
 import app_sv_settings_notifications from '../../src/locales/sv/settings-notifications.json';
 import app_sv_settings_online from '../../src/locales/sv/settings-online.json';
@@ -132,6 +134,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'language-names', kind: 'app', messages: app_sv_language_names },
   { locale: 'sv', namespace: 'light-studio', kind: 'app', messages: app_sv_light_studio },
   { locale: 'sv', namespace: 'mcp', kind: 'app', messages: app_sv_mcp },
+  { locale: 'sv', namespace: 'mods', kind: 'app', messages: app_sv_mods },
   { locale: 'sv', namespace: 'msu-studio', kind: 'app', messages: app_sv_msu_studio },
   { locale: 'sv', namespace: 'msu', kind: 'app', messages: app_sv_msu },
   { locale: 'sv', namespace: 'nav-labels', kind: 'app', messages: app_sv_nav_labels },
@@ -176,6 +179,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'settings-graphics', kind: 'app', messages: app_sv_settings_graphics },
   { locale: 'sv', namespace: 'settings-haptics', kind: 'app', messages: app_sv_settings_haptics },
   { locale: 'sv', namespace: 'settings-hud', kind: 'app', messages: app_sv_settings_hud },
+  { locale: 'sv', namespace: 'settings-improvements', kind: 'app', messages: app_sv_settings_improvements },
   { locale: 'sv', namespace: 'settings-mobile', kind: 'app', messages: app_sv_settings_mobile },
   { locale: 'sv', namespace: 'settings-notifications', kind: 'app', messages: app_sv_settings_notifications },
   { locale: 'sv', namespace: 'settings-online', kind: 'app', messages: app_sv_settings_online },

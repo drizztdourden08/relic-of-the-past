@@ -11,9 +11,9 @@ import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 const snowViewNow = (setting: SeasonSetting, { isLit, time }: Pick<SnowFrame, 'isLit' | 'time'>): SnowView | null => {
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo(), { project } = useLightStudioStore.getState();
   if (!core || !colors || !viewport || !project) return null;
-  const { viewLeft, viewTop } = viewOrigin(viewport);
+  const { viewLeft, viewTop } = viewOrigin(viewport), { snow, rain } = weatherNow.latest();
   return {
-    core, colors, project, setting, isLit, time, hour: useDayClockStore.getState().hour ?? NOON, shower: weatherNow.latest().snow, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,
+    core, colors, project, setting, isLit, time, hour: useDayClockStore.getState().hour ?? NOON, shower: snow, rain, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,
   };
 };
 

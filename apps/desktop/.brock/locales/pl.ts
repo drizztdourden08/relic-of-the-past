@@ -26,6 +26,7 @@ import app_pl_language_editor from '../../src/locales/pl/language-editor.json';
 import app_pl_language_names from '../../src/locales/pl/language-names.json';
 import app_pl_light_studio from '../../src/locales/pl/light-studio.json';
 import app_pl_mcp from '../../src/locales/pl/mcp.json';
+import app_pl_mods from '../../src/locales/pl/mods.json';
 import app_pl_msu_studio from '../../src/locales/pl/msu-studio.json';
 import app_pl_msu from '../../src/locales/pl/msu.json';
 import app_pl_nav_labels from '../../src/locales/pl/nav-labels.json';
@@ -70,6 +71,7 @@ import app_pl_settings_gameplay from '../../src/locales/pl/settings-gameplay.jso
 import app_pl_settings_graphics from '../../src/locales/pl/settings-graphics.json';
 import app_pl_settings_haptics from '../../src/locales/pl/settings-haptics.json';
 import app_pl_settings_hud from '../../src/locales/pl/settings-hud.json';
+import app_pl_settings_improvements from '../../src/locales/pl/settings-improvements.json';
 import app_pl_settings_mobile from '../../src/locales/pl/settings-mobile.json';
 import app_pl_settings_notifications from '../../src/locales/pl/settings-notifications.json';
 import app_pl_settings_online from '../../src/locales/pl/settings-online.json';
@@ -132,6 +134,7 @@ const layers: readonly Layer[] = [
   { locale: 'pl', namespace: 'language-names', kind: 'app', messages: app_pl_language_names },
   { locale: 'pl', namespace: 'light-studio', kind: 'app', messages: app_pl_light_studio },
   { locale: 'pl', namespace: 'mcp', kind: 'app', messages: app_pl_mcp },
+  { locale: 'pl', namespace: 'mods', kind: 'app', messages: app_pl_mods },
   { locale: 'pl', namespace: 'msu-studio', kind: 'app', messages: app_pl_msu_studio },
   { locale: 'pl', namespace: 'msu', kind: 'app', messages: app_pl_msu },
   { locale: 'pl', namespace: 'nav-labels', kind: 'app', messages: app_pl_nav_labels },
@@ -176,6 +179,7 @@ const layers: readonly Layer[] = [
   { locale: 'pl', namespace: 'settings-graphics', kind: 'app', messages: app_pl_settings_graphics },
   { locale: 'pl', namespace: 'settings-haptics', kind: 'app', messages: app_pl_settings_haptics },
   { locale: 'pl', namespace: 'settings-hud', kind: 'app', messages: app_pl_settings_hud },
+  { locale: 'pl', namespace: 'settings-improvements', kind: 'app', messages: app_pl_settings_improvements },
   { locale: 'pl', namespace: 'settings-mobile', kind: 'app', messages: app_pl_settings_mobile },
   { locale: 'pl', namespace: 'settings-notifications', kind: 'app', messages: app_pl_settings_notifications },
   { locale: 'pl', namespace: 'settings-online', kind: 'app', messages: app_pl_settings_online },

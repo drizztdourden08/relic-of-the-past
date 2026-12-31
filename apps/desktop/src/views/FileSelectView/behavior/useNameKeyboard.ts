@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind hook */
 import { useLayoutEffect } from 'react';
 import type { HudMenu } from '@rotp/hud';
-import { FRESH_KEYBOARD, hasKana, isNameEmpty, shiftForName, shownFiles } from '@app/file-select';
+import { FRESH_KEYBOARD, isNameEmpty, shiftForName, shownFiles } from '@app/file-select';
 import type { FilesView } from '@app/file-select';
 import { useFileSelectStore } from '@app/stores/file-select-store';
 import { declaredDeviceFamily } from '../../HudLayoutView/behavior/declared-family';
@@ -11,7 +11,7 @@ const useNameKeyboard = (files: HudMenu | null | undefined, view: FilesView | nu
   const keyboard = useFileSelectStore((s) => s.keyboard);
   const isModern = useFileSelectStore((s) => s.nameKeyboard === 'modern');
   const hasPage = files?.pages.some(({ id }) => id === KEYBOARD_PAGE) ?? false;
-  const isWanted = isModern && hasPage && view?.page === 'name' && !hasKana(view);
+  const isWanted = isModern && hasPage && view?.page === 'name';
   const isEmpty = view === null || isNameEmpty(view.frame);
 
   useLayoutEffect(() => {

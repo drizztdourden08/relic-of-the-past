@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { FirePass } from '../../real-fire';
 import type { BladePass } from '../../sword-glow';
 import type { Doors } from '../doors';
 import type { LightScene } from '../height-scene';
@@ -12,6 +13,7 @@ interface Renderer {
   dust: Dust;
   passes: Passes;
   doors: Doors;
+  fire: FirePass | null;
   blade: BladePass | null;
   slots: SceneSlot[];
   ahead: LightScene | null;

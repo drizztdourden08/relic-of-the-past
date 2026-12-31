@@ -104,7 +104,8 @@ bool ReplaceWatch_Open(int kind, int id, int subtype, int slot);
 void ReplaceWatch_Close(void);
 void ReplaceWatch_Item(const OamEnt *from, const OamEnt *to);
 void ReplaceWatch_FrameEnd(void);
-// The light picture listens too (light_scene.h), without Developer Tools; and the four bytes of who drew
+// The light picture listens too (light_scene.h), without Developer Tools. Once asked for, the record goes on while the
+// light rests: only a running game can fill it, and the light may come back while the game stands still. And the four bytes of who drew
 // |slot| in the last frame, the first one 0xff where nobody did.
 void ReplaceWatch_SetLight(bool on);
 const uint8 *ReplaceWatch_Owner(int slot);

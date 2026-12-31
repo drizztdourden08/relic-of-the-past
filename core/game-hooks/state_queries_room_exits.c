@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 
 // ─── Room Exit-to-Overworld Door Positions ───
 // Up to 8 exit doors per room. Each entry: [tileCol(1), tileRow(1), direction(1)]
@@ -153,6 +154,10 @@ int WasmGetRoomStairInfoFor(int room_id) {
 // Format: [dest0, dest1, dest2, dest3, dest4]
 static uint8 g_travel_dest_buf[5];
 
+// Where the five destinations stand in a room header. The rooms of the added palace are read from there,
+// because the attribute pass below knows only the rooms of the original game.
+enum { kHeaderTravel = 9 };
+
 EMSCRIPTEN_KEEPALIVE
 int WasmGetRoomTravelDestinations(void) {
   if (!NavQueryGate()) {
@@ -175,6 +180,10 @@ int WasmGetRoomTravelDestinationsFor(int room_id) {
     return (int)g_travel_dest_buf;
   }
   memset(g_travel_dest_buf, 0, sizeof(g_travel_dest_buf));
+  if (GbaAlttp_IsBankRoom((uint16)room_id)) {
+    memcpy(g_travel_dest_buf, GbaAlttp_GetRoomHeader((uint16)room_id) + kHeaderTravel, sizeof(g_travel_dest_buf));
+    return (int)g_travel_dest_buf;
+  }
   if (room_id < 0 || room_id >= 0x128) return (int)g_travel_dest_buf;
   WasmBuildRoomAttrGrid(room_id);
   return (int)g_travel_dest_buf;

@@ -5,6 +5,7 @@ import { searchIndex } from './search';
 import { devScreens } from './screens.dev';
 import { meta as creditsCardMeta } from '../src/screens/credits.card';
 import { meta as dataHomeHeroMeta } from '../src/screens/data/home.hero';
+import { meta as dataLibraryModsPageMeta } from '../src/screens/data/library/mods.page';
 import { meta as dataLibraryProfilesPageMeta } from '../src/screens/data/library/profiles.page';
 import { meta as dataLibraryRomsPageMeta } from '../src/screens/data/library/roms.page';
 import { meta as dataLibrarySpritesPageMeta } from '../src/screens/data/library/sprites.page';
@@ -31,6 +32,7 @@ import { meta as gameGameplayTricksCustomMeta } from '../src/screens/game/gamepl
 import { meta as gameHomeHeroMeta } from '../src/screens/game/home.hero';
 import GameVideoCameraSettings, { meta as gameVideoCameraSettingsMeta } from '../src/screens/game/video/camera.settings';
 import GameVideoGraphicsSettings, { meta as gameVideoGraphicsSettingsMeta } from '../src/screens/game/video/graphics.settings';
+import GameVideoImprovementsSettings, { meta as gameVideoImprovementsSettingsMeta } from '../src/screens/game/video/improvements.settings';
 import GameVideoPictureSettings, { meta as gameVideoPictureSettingsMeta } from '../src/screens/game/video/picture.settings';
 import GameVideoWindowSettings, { meta as gameVideoWindowSettingsMeta } from '../src/screens/game/video/window.settings';
 import { meta as gameViewBaseMeta } from '../src/screens/game-view.base';
@@ -51,6 +53,7 @@ import { meta as streamViewsCardMeta } from '../src/screens/stream-views.card';
 const screenTree = buildScreenTree(config, [
   { kind: 'card', id: 'credits', component: lazyComponent(() => import('../src/screens/credits.card')), meta: creditsCardMeta },
   { kind: 'hero', bucket: 'data', id: 'home', component: lazyComponent(() => import('../src/screens/data/home.hero')), meta: dataHomeHeroMeta },
+  { kind: 'page', bucket: 'data', group: 'library', id: 'mods', component: lazyComponent(() => import('../src/screens/data/library/mods.page')), meta: dataLibraryModsPageMeta },
   { kind: 'page', bucket: 'data', group: 'library', id: 'profiles', component: lazyComponent(() => import('../src/screens/data/library/profiles.page')), meta: dataLibraryProfilesPageMeta },
   { kind: 'page', bucket: 'data', group: 'library', id: 'roms', component: lazyComponent(() => import('../src/screens/data/library/roms.page')), meta: dataLibraryRomsPageMeta },
   { kind: 'page', bucket: 'data', group: 'library', id: 'sprites', component: lazyComponent(() => import('../src/screens/data/library/sprites.page')), meta: dataLibrarySpritesPageMeta },
@@ -78,6 +81,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'hero', bucket: 'game', id: 'home', component: lazyComponent(() => import('../src/screens/game/home.hero')), meta: gameHomeHeroMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'camera', sections: GameVideoCameraSettings, meta: gameVideoCameraSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'graphics', sections: GameVideoGraphicsSettings, meta: gameVideoGraphicsSettingsMeta },
+  { kind: 'settings', bucket: 'game', group: 'video', id: 'improvements', sections: GameVideoImprovementsSettings, meta: gameVideoImprovementsSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'picture', sections: GameVideoPictureSettings, meta: gameVideoPictureSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'window', sections: GameVideoWindowSettings, meta: gameVideoWindowSettingsMeta },
   { kind: 'base', id: 'game-view', component: lazyComponent(() => import('../src/screens/game-view.base')), meta: gameViewBaseMeta },
