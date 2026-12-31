@@ -16,8 +16,8 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
       if (gl.isContextLost()) return false;
       keeper.prepare([...scene.shown, ...scene.ahead]);
       const bakes = scene.shown.flatMap((place) => {
-        const bake = keeper.shown(place);
-        return bake ? [{ home: place.home, surface: place.ground.surface, bake }] : [];
+        const own = keeper.shown(place);
+        return own ? [{ home: place.home, surface: own.ground.surface, bake: own.bake }] : [];
       });
       if (bakes.length === 0) return false;
       if (canvas.width !== width) canvas.width = width;

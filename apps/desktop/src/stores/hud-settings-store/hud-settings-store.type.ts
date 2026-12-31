@@ -15,6 +15,7 @@ interface HudSettings {
   streamer: boolean;
   buttonSize: number;
   showMaxInYellow: boolean;
+  separateBottles: boolean;
   pauseWords: boolean;
   minimap: MinimapSettings;
   hasOwnMaps: boolean;
