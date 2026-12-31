@@ -47,6 +47,12 @@ int Mods_Ask(uint32 hook, int value, int about);
 int Mods_FrameStart(int inputs);
 void Mods_FrameEnd(void);
 
+// Carries out what the rules asked for in this frame (mod_moves.c).
+void Mods_RunMoves(void);
+
+// The game's memory, or NULL while no mod asked for a place.
+const uint8 *WasmGetModRam(void);
+
 uint8 Mods_Hurt(uint8 dmg);
 uint8 Mods_Fall(uint8 dmg);
 uint8 Mods_Harm(int k, uint8 dmg);

@@ -7,6 +7,7 @@ import { EXCHANGE_WORDS, GAME_MEMORY_BYTES, SLOT } from './exchange.constants';
 import { RULE_HOOKS } from './hooks.constants';
 import { INSIDE } from './inside.constants';
 import { loaded } from './loaded';
+import { movesIn } from './moves-in';
 import type { RuleAnswer, RuleMessage, RulesBox, RulesBoxInput, RuleWishes } from './rules-box.type';
 import { stopOf } from './stop-of';
 
@@ -83,7 +84,7 @@ const openRulesBox = ({ module, code, seed, settings, note }: RulesBoxInput): Ru
         look();
         const sent = messages();
         applyWrites(exchange, outside);
-        return { ok: true, value: exchange[SLOT.answered] === 0 ? value : exchange[SLOT.answer] ?? value, told: sent };
+        return { ok: true, value: exchange[SLOT.answered] === 0 ? value : exchange[SLOT.answer] ?? value, told: sent, moves: movesIn(exchange) };
       } catch (error) {
         stopped = stopOf(error, engine.stepsLeft());
         return stopped;

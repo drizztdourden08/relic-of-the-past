@@ -1,21 +1,25 @@
 /* @layer packages @kind logic */
-import type { RuleHook } from '../box/rules-box.type';
+import type { RuleHook, RuleStop } from '../box/rules-box.type';
+import { eventsBetween } from './events-between';
 import { HOOK_BITS } from './hook-bits.constants';
-import { SPRITE_TYPE_SHIFT } from './sprite-about.constants';
 import type { ActiveRules, HookDispatcher, HookDispatcherInput } from './hook-dispatcher.type';
+import { lookAtGame } from './look-at-game';
+import { notesOf } from './notes-of';
+import { rowsByHook } from './rows-by-hook';
+import { SPRITE_TYPE_SHIFT } from './sprite-about.constants';
 
-const createHookDispatcher = ({ order, game, frame: firstFrame = 0, onStop, onTold }: HookDispatcherInput): HookDispatcher => {
+const createHookDispatcher = ({ order, game, kept, onStop, onTold, onMoves }: HookDispatcherInput): HookDispatcher => {
   const hooks = Object.entries(HOOK_BITS) as [RuleHook, number][];
+  const hookOf = new Map(hooks.map(([hook, bit]) => [bit, hook]));
   let running = order;
-  let frame = firstFrame;
-  const askedBy = ({ box, allowed }: ActiveRules, hook: RuleHook): boolean => box.hooks.includes(hook) && allowed.includes(hook);
-  const rowsOf = new Map<number, { hook: RuleHook; rows: readonly ActiveRules[] }>();
-  const sort = (): void => {
-    hooks.forEach(([hook, bit]) => rowsOf.set(bit, { hook, rows: running.filter((row) => askedBy(row, hook)) }));
-  };
-  const stop = (row: ActiveRules, why: 'steps' | 'fault', text: string): void => {
+  let rows = rowsByHook(running);
+  let frame = kept?.frame ?? 0;
+  let seen = kept?.seen ?? null;
+  const rowsOf = (hook: RuleHook): readonly ActiveRules[] => rows.get(hook) ?? [];
+
+  const stop = (row: ActiveRules, why: RuleStop, text: string): void => {
     running = running.filter((one) => one !== row);
-    sort();
+    rows = rowsByHook(running);
     onStop({ modId: row.modId, why, text });
   };
   const ask = (row: ActiveRules, hook: RuleHook, value: number, about: number): number => {
@@ -25,33 +29,35 @@ const createHookDispatcher = ({ order, game, frame: firstFrame = 0, onStop, onTo
       return value;
     }
     answer.told.forEach((message) => { onTold(row.modId, message); });
+    if (answer.moves.length > 0) onMoves(answer.moves);
     return answer.value;
   };
-  sort();
+  const pass = (hook: RuleHook, value: number, about: number): number =>
+    rowsOf(hook).reduce((current, row) => ask(row, hook, current, about), value);
+  const takeOver = (about: number): number => {
+    const taker = rowsOf('sprite').findLast(({ box }) => box.sprites.includes(about >> SPRITE_TYPE_SHIFT));
+    return taker === undefined ? 0 : ask(taker, 'sprite', 0, about);
+  };
+  const endFrame = (): void => {
+    const now = lookAtGame(game(), seen);
+    if (seen !== null) eventsBetween(seen, now, game()).forEach(({ hook, value, about }) => { rowsOf(hook).forEach((row) => { ask(row, hook, value, about); }); });
+    seen = now;
+    rowsOf('frame').forEach((row) => { ask(row, 'frame', 0, 0); });
+    frame += 1;
+  };
+
   return {
     answer: (bit, value, about) => {
-      const asked = rowsOf.get(bit);
-      if (asked === undefined) return value;
-      const { hook, rows } = asked;
-      if (hook === 'sprite') {
-        const taker = rows.findLast(({ box }) => box.sprites.includes(about >> SPRITE_TYPE_SHIFT));
-        return taker === undefined ? 0 : ask(taker, hook, value, about);
-      }
-      const answer = rows.reduce((current, row) => ask(row, hook, current, about), value);
-      if (hook === 'frame') frame += 1;
-      return answer;
+      const hook = hookOf.get(bit);
+      if (hook === undefined) return value;
+      if (hook === 'sprite') return takeOver(about);
+      if (hook !== 'frame') return pass(hook, value, about);
+      endFrame();
+      return value;
     },
-    wanted: () => (running.length === 0 ? 0 : hooks.reduce((bits, [, bit]) => (rowsOf.get(bit)?.rows.length ? bits | bit : bits), HOOK_BITS.frame)),
-    sprites: () => [...new Set(rowsOf.get(HOOK_BITS.sprite)?.rows.flatMap(({ box }) => [...box.sprites]))],
-    frame: () => frame,
-    notes: () => Object.fromEntries(running.flatMap((row) => {
-      try {
-        return [[row.modId, row.box.note()]];
-      } catch (error) {
-        stop(row, 'fault', error instanceof Error ? error.message : String(error));
-        return [];
-      }
-    })),
+    wanted: () => (running.length === 0 ? 0 : hooks.reduce((bits, [hook, bit]) => (rowsOf(hook).length === 0 ? bits : bits | bit), HOOK_BITS.frame)),
+    sprites: () => [...new Set(rowsOf('sprite').flatMap(({ box }) => [...box.sprites]))],
+    memory: () => ({ memory: notesOf(running, (row, text) => { stop(row, 'fault', text); }), frame, seen }),
   };
 };
 

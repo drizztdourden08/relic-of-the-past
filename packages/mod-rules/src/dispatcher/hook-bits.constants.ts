@@ -1,7 +1,7 @@
 /* @layer packages @kind logic */
-import type { RuleHook } from '../box/rules-box.type';
+import type { CORE_HOOKS } from '../box/hooks.constants';
 
-const HOOK_BITS: Readonly<Record<RuleHook, number>> = {
+const HOOK_BITS: Readonly<Record<(typeof CORE_HOOKS)[number], number>> = {
   frame: 1 << 0,
   pad: 1 << 1,
   hurt: 1 << 2,

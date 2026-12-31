@@ -6,12 +6,13 @@
 // conditions so a mistimed call can never fire the receipt flow into a menu, text box
 // or cutscene state.
 #include "game_hooks_internal.h"
+#include "receipt_now.h"
 #include "src/player.h"
 #include "traps/seed_traps.h"
 
 // The same gameplay conditions WasmCanReceiveItem (cheats.c) reports, minus its
 // DeliveryQueries gate: these exports answer to their own bit instead.
-static bool CanRunReceiptNow(void) {
+bool Receipt_PlayerIsFree(void) {
   bool in_gameplay = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD || GameHook_IsOverworldSpecialArea();
   // link_position_mode nonzero means an item-use handler (rod/cane/net/...) is mid-windup:
   // link_item_in_hand is still 0 and the handler state is still Ground, so without this a
@@ -34,21 +35,24 @@ static bool CanRunReceiptNow(void) {
 // void no-op here is exactly how a grant used to get lost mid-cutscene.
 EMSCRIPTEN_KEEPALIVE
 int WasmGrantItemWithReceipt(int item_id) {
-  if (!(enhanced_features3 & kFeatures3_ReceiptExport)) return 0;
+  return (enhanced_features3 & kFeatures3_ReceiptExport) != 0 && Receipt_GiveNow(item_id);
+}
+
+bool Receipt_GiveNow(int item_id) {
   // A prize crystal cannot ride the native crystal receipt from here: that receipt ends
   // ONLY by transmuting into the rising crystal, whose cutscene is a dungeon-exit sequence
   // with no meaning on the overworld. Banked directly instead, and reported as delivered so
   // the queue does not requeue it forever.
-  if (GameHook_DeliverPrizeItem((uint8)item_id)) return 1;
+  if (GameHook_DeliverPrizeItem((uint8)item_id)) return true;
   if ((uint8)item_id >= 76 && !GameHook_IsVirtualGrantId((uint8)item_id)) {
     printf("[Randomizer] ReceiptGrant: blocked, item_id 0x%02x exceeds max valid receipt ID (0x4B)\n",
            item_id);
-    return 0;
+    return false;
   }
-  if (!CanRunReceiptNow()) {
+  if (!Receipt_PlayerIsFree()) {
     printf("[Randomizer] ReceiptGrant: blocked, cannot receive now (module=%d submodule=%d)\n",
            main_module_index, submodule_index);
-    return 0;
+    return false;
   }
   // A virtual upgrade id (0x50-0x61) resolves to its native presentation item here,
   // the counter arithmetic runs and the pond's own upgrade message is armed (winning
@@ -63,7 +67,7 @@ int WasmGrantItemWithReceipt(int item_id) {
   SeedTraps_Delivered();
   Link_ReceiveItem(grant, 0);
   printf("[Randomizer] Receipt grant: item=0x%02x\n", item_id);
-  return 1;
+  return true;
 }
 
 static uint32 QuietGateOf(ReceiptPay pay) {
@@ -84,7 +88,7 @@ int WasmGrantQuietReceipt(int item_id) {
   ReceiptPay pay = GameHook_ReceiptPayOf(item_id);
   if (!(enhanced_features3 & kFeatures3_ReceiptExport) || !(enhanced_features5 & QuietGateOf(pay))) return 2;
   if (pay.arrows && GameHook_RetroBowActive()) return 2;
-  if (!CanRunReceiptNow()) return 0;
+  if (!Receipt_PlayerIsFree()) return 0;
   link_rupees_goal = (uint16)clampi(link_rupees_goal + pay.rupees, 0, 0xffff);
   link_bomb_filler = (uint8)clampi(link_bomb_filler + pay.bombs, 0, 99);
   link_arrow_filler = (uint8)clampi(link_arrow_filler + pay.arrows, 0, 99);
@@ -116,7 +120,7 @@ void WasmGrantCapacityUpgrade(int kind, int amount) {
     printf("[Randomizer] CapacityGrant: blocked, invalid kind %d\n", kind);
     return;
   }
-  if (!CanRunReceiptNow()) {
+  if (!Receipt_PlayerIsFree()) {
     printf("[Randomizer] CapacityGrant: blocked, cannot receive now (module=%d submodule=%d)\n",
            main_module_index, submodule_index);
     return;

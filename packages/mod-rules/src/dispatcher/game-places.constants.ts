@@ -1,0 +1,13 @@
+/* @layer packages @kind logic */
+const PLACE = { module: 0x10, submodule: 0x11, indoors: 0x1b, area: 0x8a, room: 0xa0, ancilla: 0xc4a, ancillaItem: 0xc5e, spriteState: 0xdd0, spriteType: 0xe20 } as const;
+
+const MODULE = { indoors: 7, outdoors: 9 } as const;
+const OUTDOORS_FROM = 0x10000;
+const HIGH_BYTE = 8;
+
+const SPRITES = 16;
+const ANCILLAS = 10;
+const ITEM_RECEIPT = 0x22;
+const DYING: ReadonlySet<number> = new Set([6, 7]);
+
+export { ANCILLAS, DYING, HIGH_BYTE, ITEM_RECEIPT, MODULE, OUTDOORS_FROM, PLACE, SPRITES };

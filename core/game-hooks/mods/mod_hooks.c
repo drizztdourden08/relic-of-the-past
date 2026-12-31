@@ -40,7 +40,10 @@ int Mods_FrameStart(int inputs) {
 }
 
 void Mods_FrameEnd(void) {
-  if (Mods_Wants(kModHook_Frame)) Mods_Ask(kModHook_Frame, 0, 0);
+  if (Mods_Wants(kModHook_Frame)) {
+    Mods_Ask(kModHook_Frame, 0, 0);
+    Mods_RunMoves();
+  }
   Mods_Close();
 }
 

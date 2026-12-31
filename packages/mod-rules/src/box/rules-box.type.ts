@@ -19,10 +19,12 @@ interface RuleCall { hook: RuleHook; value: number; about: number; frame: number
 
 interface RuleMessage { name: string; value: unknown }
 
+type RuleMove = readonly [kind: number, a: number, b: number, c: number];
+
 type RuleStop = 'steps' | 'fault';
 
 type RuleAnswer =
-  | { ok: true; value: number; told: readonly RuleMessage[] }
+  | { ok: true; value: number; told: readonly RuleMessage[]; moves: readonly RuleMove[] }
   | { ok: false; why: RuleStop; text: string };
 
 interface RulesBox {
@@ -34,4 +36,4 @@ interface RulesBox {
   change: (settings: RuleSettings) => void;
 }
 
-export type { RuleAnswer, RuleCall, RuleHook, RuleMessage, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes };
+export type { RuleAnswer, RuleCall, RuleHook, RuleMessage, RuleMove, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes };

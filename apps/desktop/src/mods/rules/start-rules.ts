@@ -1,5 +1,5 @@
 /* @layer renderer-other @kind logic */
-import { getModule, modGameMemory } from '@rotp/game-core';
+import { getModule, modGameMemory, modMoveList } from '@rotp/game-core';
 import type { StateStampMods } from '@rotp/game-core';
 import { connectRules } from './connect-rules';
 import { openRules } from './open-rules';
@@ -14,7 +14,7 @@ const startRules = async (wanted: readonly WantedRules[], kept: () => StateStamp
   const engine = wanted.length === 0 ? null : await ruleEngine();
   const module = getModule();
   if (latest.wanted !== wanted || module === null) return;
-  rulesNow.running = engine === null ? null : openRules({ engine, wanted, kept: kept(), game: modGameMemory(module) });
+  rulesNow.running = engine === null ? null : openRules({ engine, wanted, kept: kept(), game: modGameMemory(module), onMoves: modMoveList(module) });
   connectRules(module, rulesNow.running);
 };
 

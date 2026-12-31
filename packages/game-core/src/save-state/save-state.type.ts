@@ -9,6 +9,7 @@ interface KnownFormat {
 
 interface StateStampMods {
   frame: number;
+  seen: { place: number; sprites: readonly number[]; receipts: readonly number[] } | null;
   memory: Readonly<Record<string, string>>;
 }
 
