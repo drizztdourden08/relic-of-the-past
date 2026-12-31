@@ -108,7 +108,7 @@
   "problem.room-outside": "{file}: Das Objekt {object} bei {at} ragt aus dem Raum.",
   "problem.room-person": "{file}: Die Figur {type} geht nur in der Szene, für die sie gemacht ist.",
   "adds.rooms": "{count, plural, one {# Raum} other {# Räume}}",
-  "room-gone": "Die Mod mit diesem Raum ist weg. Du bist wieder an deinem Startpunkt.",
+  "room-gone": "Der Mod mit diesem Raum ist weg. Du bist wieder an deinem Startpunkt.",
   "rooms-rest": "Geänderte Räume ruhen, solange du einen Seed spielst.",
-  "rooms-full": "Das Spiel hat Platz für 24 Räume aus Mods, und alle sind vergeben. Entferne zuerst eine Mod mit Räumen."
+  "rooms-full": "Das Spiel hat Platz für 24 Räume aus Mods, und alle sind vergeben. Entferne zuerst einen Mod mit Räumen."
 }
