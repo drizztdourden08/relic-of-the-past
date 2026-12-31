@@ -9,7 +9,7 @@ import { syncFileSelectStore } from './sync-file-select-store';
 import { syncHudStore } from './sync-hud-store';
 import { syncTrackerTells } from './sync-tracker-tells';
 import { swapPlayerSprite } from './swap-player-sprite';
-import { CONTROL_STORE_KEYS, HUD_STORE_KEYS } from './settings-effects.constants';
+import { CONTROL_STORE_KEYS, FILE_SELECT_KEYS, HUD_STORE_KEYS } from './settings-effects.constants';
 
 const syncStoresForPatch = (patch: Partial<GameSettings>, next: GameSettings): void => {
   if ('linkSprite' in patch) {
@@ -25,7 +25,7 @@ const syncStoresForPatch = (patch: Partial<GameSettings>, next: GameSettings): v
   if (touchesTitleStore(patch)) {
     syncTitleStore(next);
   }
-  if ('fileSelectLook' in patch || 'nameKeyboard' in patch || 'vanillaSafe' in patch) syncFileSelectStore(next);
+  if (FILE_SELECT_KEYS.some((k) => k in patch)) syncFileSelectStore(next);
 
   if ('trackerHides' in patch || 'trackerHidesTo' in patch) syncTrackerTells(next);
   if (CONTROL_STORE_KEYS.some((k) => k in patch)) syncControlSettings(next);
