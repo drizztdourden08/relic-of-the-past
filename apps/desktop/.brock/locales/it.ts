@@ -26,6 +26,7 @@ import app_it_language_editor from '../../src/locales/it/language-editor.json';
 import app_it_language_names from '../../src/locales/it/language-names.json';
 import app_it_light_studio from '../../src/locales/it/light-studio.json';
 import app_it_mcp from '../../src/locales/it/mcp.json';
+import app_it_mods_pack from '../../src/locales/it/mods-pack.json';
 import app_it_mods from '../../src/locales/it/mods.json';
 import app_it_msu_studio from '../../src/locales/it/msu-studio.json';
 import app_it_msu from '../../src/locales/it/msu.json';
@@ -134,6 +135,7 @@ const layers: readonly Layer[] = [
   { locale: 'it', namespace: 'language-names', kind: 'app', messages: app_it_language_names },
   { locale: 'it', namespace: 'light-studio', kind: 'app', messages: app_it_light_studio },
   { locale: 'it', namespace: 'mcp', kind: 'app', messages: app_it_mcp },
+  { locale: 'it', namespace: 'mods-pack', kind: 'app', messages: app_it_mods_pack },
   { locale: 'it', namespace: 'mods', kind: 'app', messages: app_it_mods },
   { locale: 'it', namespace: 'msu-studio', kind: 'app', messages: app_it_msu_studio },
   { locale: 'it', namespace: 'msu', kind: 'app', messages: app_it_msu },

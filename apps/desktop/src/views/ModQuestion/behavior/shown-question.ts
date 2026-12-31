@@ -59,6 +59,7 @@ const shownQuestion = (facts: QuestionFacts): ShownQuestion => {
     facts: factsOf(facts).map(text),
     risk: manifest.access.flatMap((one) => (one.kind === 'net.any' ? [text(touchText(one, { about, text }))] : []))[0] ?? null,
     warnings: [...needWarnings(facts).map(text), ...clashWarnings(facts)],
+    changes: opened === null || manifest.changes === undefined || manifest.changes === '' ? null : text(msg('mods-pack:whats-new', { changes: manifest.changes })),
   };
 };
 

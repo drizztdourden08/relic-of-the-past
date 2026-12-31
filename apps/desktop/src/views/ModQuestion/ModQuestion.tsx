@@ -8,13 +8,14 @@ const ModQuestion = () => {
   const t = useT();
   const { shown, busy, agreed, agree, yes, no } = useModQuestion();
   if (shown === null) return null;
-  const { title, byline, level, source, facts, risk, warnings, confirm } = shown;
+  const { title, byline, level, source, facts, risk, warnings, changes, confirm } = shown;
 
   return (
     <Dialog open title={title} message={byline} confirmLabel={confirm} cancelLabel={t('mods:ask.cancel')} confirmDisabled={busy || (risk !== null && !agreed)} onConfirm={yes} onCancel={no}>
       <Stack gap="sm">
         <Flex gap="sm"><Tag>{level}</Tag></Flex>
         <Text as="p">{source}</Text>
+        {changes !== null && <Text as="p">{changes}</Text>}
         <List>
           {facts.map((fact) => <ListItem key={fact}>{fact}</ListItem>)}
         </List>

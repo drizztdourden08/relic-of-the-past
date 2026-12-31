@@ -27,6 +27,7 @@ interface ShownQuestion {
   facts: readonly string[];
   risk: string | null;
   warnings: readonly string[];
+  changes: string | null;
   confirm: string;
 }
 
