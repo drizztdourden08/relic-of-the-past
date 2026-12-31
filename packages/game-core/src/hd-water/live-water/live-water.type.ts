@@ -82,4 +82,7 @@ interface WaterAhead {
   take: (key: number, found: PlaceTiles) => KnownPlace | null;
 }
 
-export type { CoreColors, HeightSource, KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterAhead, WaterLook, WaterScene };
+type ViewMiddle = readonly [x: number, y: number];
+type TileBox = readonly [left: number, top: number, right: number, bottom: number];
+
+export type { CoreColors, HeightSource, KnownPlace, LiveWater, PlaceNow, PlaceTiles, TileBox, ViewMiddle, WaterAhead, WaterLook, WaterScene };

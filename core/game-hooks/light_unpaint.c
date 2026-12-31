@@ -112,6 +112,10 @@ void LightUnpaint_Begin(Ppu *ppu, bool ground) {
   UnpaintAll(ppu, kGroundTiles, kSpriteTiles, ppu->objTileAdr2, kUnpaint_All & kUnpaint_Sprites);
 }
 
+void LightUnpaint_Fire(Ppu *ppu) {
+  if (player_is_indoors) UnpaintAll(ppu, 0, kGroundTiles, ppu->bgLayer[1].tileAdr, kUnpaint_Fire);
+}
+
 void LightUnpaint_End(Ppu *ppu) {
   LightUnpaintMap_End(ppu);
   if (s_hides_layer) ppu->screenEnabled[1] = s_kept_screens;

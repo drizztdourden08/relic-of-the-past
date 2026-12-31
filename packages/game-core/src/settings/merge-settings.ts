@@ -4,6 +4,11 @@ import { hostDrawnHud, hudStylesOpen, lockedSettingsOf, tallHud } from '@rotp/fe
 import { DEFAULT_SETTINGS } from './default-settings';
 import { STARTS_ON_FIXES } from './starts-on-fixes.constants';
 
+const keepKnownHud = (merged: GameSettings): void => {
+  if (merged.hudMode !== 'enhanced') merged.hudMode = 'original';
+  if (merged.hudStyle !== 'modern') merged.hudStyle = 'vanilla';
+};
+
 const forceOverlayForHostDrawnStyle = (merged: GameSettings): void => {
   if (!hostDrawnHud(merged.hudStyle)) return;
   merged.hudMode = 'enhanced';
@@ -18,6 +23,7 @@ const mergeSettings = (partial: Partial<GameSettings>, race?: RaceSettingRules):
   if (!merged.experimentalFeaturesEnabled) {
     merged.extraDungeon = false;
   }
+  keepKnownHud(merged);
   if (!hudStylesOpen(merged)) {
     if (merged.hudStyle === 'modern') merged.hudStyle = 'vanilla';
     merged.hudStyleWaits = false;

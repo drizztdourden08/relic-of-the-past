@@ -13,6 +13,7 @@ int stoneTone(ivec2 world) {
 }
 
 int crackTone(ivec2 world) {
+  if (u_isRoom > 0.5) return -1;
   const ivec2 ROOM = ivec2(37, 25);
   ivec2 cell = cellOf(world, ROOM), start = cell * ROOM + ivec2(3 + pick(cell, 84, 16), 6 + pick(cell, 85, 12));
   int across = world.x - start.x, wide = 8 + pick(cell, 86, 7);
