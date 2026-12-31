@@ -26,7 +26,7 @@ interface RulesInput {
   wanted: readonly WantedRules[];
   kept: StateStampMods | null;
   game: () => Uint8Array;
-  onMoves: (moves: readonly RuleMove[]) => void;
+  onMoves: (moves: readonly RuleMove[]) => number;
 }
 
 interface RunningRules {

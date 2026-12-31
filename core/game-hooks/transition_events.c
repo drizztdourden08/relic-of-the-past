@@ -6,7 +6,6 @@
 #include "start_items.h"
 #include "map_memory.h"
 #include "mods/mod_hooks.h"
-#include "mods/mod_items.h"
 #include "minigames/archery_count.h"
 #include "one_hit.h"
 #include "room_change_end.h"
@@ -112,7 +111,6 @@ void GameHook_ModuleFrameEnd(void) {
   GameHook_UpgradeBonusFrameEnd();
   // And for a foreign item's empty payout (kFeatures5_ApOnline).
   GameHook_ForeignItemFrameEnd();
-  ModItems_FrameEnd();
   // And for that item's game icon over the hold-up (kFeatures5_ApOnline).
   GameHook_ForeignIconFrameEnd();
   // A trap that waits, runs or is held up (traps/seed_traps.c).

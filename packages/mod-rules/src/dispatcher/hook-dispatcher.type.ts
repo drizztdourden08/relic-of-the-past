@@ -32,7 +32,8 @@ interface HookDispatcherInput {
   onSaved: (checksum: number, memory: RulesMemory) => void;
   onStop: (fault: RuleFault) => void;
   onTold: (modId: string, message: RuleMessage) => void;
-  onMoves: (moves: readonly RuleMove[]) => void;
+  onMoves: (moves: readonly RuleMove[]) => number;
+  onLost?: (modId: string, count: number) => void;
 }
 
 interface HookDispatcher {

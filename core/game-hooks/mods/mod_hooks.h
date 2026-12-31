@@ -64,10 +64,6 @@ void Mods_FileOpened(int sram_offset);
 // Carries out what the rules asked for in this frame (mod_moves.c).
 void Mods_RunMoves(void);
 
-// The same question as Mods_Ask, at a moment in which the player is not free: what the rules ask for in it
-// is carried out once he is.
-int Mods_AskThenLater(uint32 hook, int value, int about);
-
 // The game's memory, or NULL while no mod asked for a place.
 const uint8 *WasmGetModRam(void);
 

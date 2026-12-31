@@ -5,8 +5,9 @@
 // again, does each one once.
 //
 // A wish the game cannot take now, in a cutscene or with a full table of sprites, is dropped. The rules can
-// see beforehand whether the player is free. Only what a rule asks for as he gets an item or hears a person
-// waits, because he is never free at that moment: it is carried out afterwards, one wish a frame.
+// see beforehand whether the player is free. A wish the host marks waits instead, for
+// what a rule asks for as he enters a room, gets an item, hears a person or defeats an enemy: he is seldom
+// free at that moment. It is carried out afterwards, one wish a frame.
 #include "../game_hooks_internal.h"
 #include "../receipt_now.h"
 #include "../session_marks.h"
@@ -28,7 +29,8 @@ enum { kMostMoves = 16,
        kMove_OpenDoor = 4,
        kMove_Enter = 5,
        kMove_Person = 6,
-       kMove_Item = 7 };
+       kMove_Item = 7,
+       kMove_Waits = 0x100 };
 
 // Sprites that work only in the scene they were made for. Put down anywhere else they stop the core or never
 // give the frame back, tried one by one in three places.
@@ -41,6 +43,7 @@ typedef struct ModMove {
 static struct {
   int32 count;
   ModMove moves[kMostMoves];
+  int32 waiting;
 } g_wishes;
 
 static SESSION_MARK struct {
@@ -48,7 +51,8 @@ static SESSION_MARK struct {
   ModMove moves[kMostMoves];
 } g_later = {0};
 
-// The list the host writes: how many, then four numbers for each. 0 while no mod asked for a place.
+// The list the host writes: how many, then four numbers for each. After them the core says how many wait,
+// so the host knows when no more fit. 0 while no mod asked for a place.
 EMSCRIPTEN_KEEPALIVE
 void *WasmGetModMoves(void) {
   return WasmGetModRam() ? &g_wishes : NULL;
@@ -91,12 +95,10 @@ static void Do(const ModMove *move) {
   }
 }
 
-int Mods_AskThenLater(uint32 hook, int value, int about) {
-  int before = g_wishes.count, answer = Mods_Ask(hook, value, about);
-  int after = g_wishes.count < kMostMoves ? g_wishes.count : kMostMoves;
-  for (int i = before; i < after && g_later.count < kMostMoves; i++) g_later.moves[g_later.count++] = g_wishes.moves[i];
-  if (before < after) g_wishes.count = before;
-  return answer;
+static void Later(const ModMove *move) {
+  if (g_later.count >= kMostMoves) return;
+  g_later.moves[g_later.count] = *move;
+  g_later.moves[g_later.count++].kind &= ~kMove_Waits;
 }
 
 static void RunLater(void) {
@@ -109,6 +111,10 @@ static void RunLater(void) {
 void Mods_RunMoves(void) {
   int count = g_wishes.count < kMostMoves ? g_wishes.count : kMostMoves;
   g_wishes.count = 0;
-  for (int i = 0; i < count; i++) Do(&g_wishes.moves[i]);
+  for (int i = 0; i < count; i++) {
+    if (g_wishes.moves[i].kind & kMove_Waits) Later(&g_wishes.moves[i]);
+    else Do(&g_wishes.moves[i]);
+  }
   RunLater();
+  g_wishes.waiting = g_later.count;
 }
