@@ -1602,6 +1602,10 @@ The most a pond may ask of each counted currency under one capacity profile: wha
 
 The rule for which pool items an item demand may name, asked in one place. An item is demandable when the core can test the player holding it by its resolved receive id, and that id means this item and no other: a pendant, tested by its own bit through its own record; a progressive family's pool item, tested as tier 1 or more; an item record of a holdable category, outside any dungeon, with a receive id the native tables hold, tested by its inventory slot. A family tier name and the items the player can still lose are out before any of that is asked. Every concrete rung of a tiered family is out, because the inventory cannot tell one from a higher one. A name can carry several records, so any one holdable record counts.
 
+## packages/randomizer/src/world/pond/payable-ponds-of.ts
+
+A pond asks only for what can be brought. Arrows are out with the retro bow, where the counter of the arrows is the quiver and never goes above one. Bottle contents that cannot be had again are out too. A pond with nothing left to ask for takes rupees. The two shields a Pikit can carry off are never asked for.
+
 ## packages/randomizer/src/world/pond/pond-demand-item/
 
 Which pool item a rung names. The player does not have to be holding it when the demand is rolled: going and getting it is the point. The access rule is `state.has(name)` and the fill's own solver makes that safe, since it reads the name as an ordinary requirement and routes or rerolls around it. The candidates are only names the player can hold and the core can test; an empty list means the pond cannot ask for an item at all, and the roll drops the kind. The candidates are ranked by where the unmodified game hands each one over along its route, earliest first, once each; two names with the same rank fall in name order, so a seed cannot depend on the order the pool was built in. A rung's position on the climb (0 is the first rung, 1 the last) picks a window in that ranking (`WINDOW_SHARE` of the whole), with the draw inside the window the one thing the rng decides. Every candidate comes from the pool handed in, so a demand can never name an item the seed does not carry, and the window is held inside the ranking. A name another rung of this pond already asks for is skipped while an unused one remains; the window widens to the nearest unused name when its own are spent. There is one draw, and only when the window holds more than one unused name, so a pond with nothing used draws exactly as before.
@@ -1834,6 +1838,10 @@ The standard-mode starting-weapon assurance: the port of Archipelago worlds/altt
 
 The one sentence the rule shows, beside a content tick the shuffle has taken away, so the price block and the run view say the same thing about the same state.
 
+## packages/randomizer/src/world/potion-price/uncatchable-contents-of.ts
+
+With the Net unable to catch fairies, no price may draw one. `blockedContentsOfValues` joins this to the potions whose cauldron is shuffled away. The shelves and the ponds read that one list.
+
 ## packages/randomizer/src/world/potion-price/potion-cauldrons.constants.ts
 
 The hut's cauldrons paired with the bottle content each sells, derived from the shop-slot records: a cauldron slot whose stock names a bottle content is that content's only repeatable source. A cauldron selling something else pairs with nothing and the rule ignores it. The pairing is by canonical slot index, which is what the scope ticks, so a dataset edit that moves a slot moves this with it. `contentOfStock` turns a stock name into its content id (red potion becomes `red-potion`). `CAULDRON_CONTENTS` is the only contents the rule can ever block. A cauldron's price is what a wallet must hold to buy the content back.
@@ -2038,6 +2046,17 @@ The climb runs over every rung, because a rung this world does not sell still ha
 ## packages/randomizer/src/world/rules/priced-entries/
 
 Every priced check and passage, read off the records that carry a price. The reference generator assumes an unbounded, farmable wallet and carries no price rows; with a wallet ladder that can start at 0 a price is a real gate, so each record's own vanilla price is AND-composed onto the reference rules. A wallet must hold the price at once. A shelf is left out on purpose: a shop slot carries a price like any other record, but the shop overlay applies it, because a seed may have rolled a different price and currency for that slot. Keeping shelves out also keeps `MAX_PRICE` meaning the dearest gate on the way to the goal: the wallet rung the fill must be able to reach. One priced target has no record: the cursed fairy's passage, which is an exit and never a location; it takes the price the reference's shop table lists for a fairy slot. The capacity fairy's own price is read where her shop is.
+
+## packages/randomizer/src/world/rules/bottled-finds/
+
+Where a bottled fairy or bee comes from when a price asks for it. The price needs the bottles and one source that never runs dry. A bottle that came out of the pool with something in it is only a vessel here, because what it holds can be spent.
+
+- Fairies need the Net, a seed in which it may catch them, and one of the caves where they fly free: the long cave by the lake, the two caves under the rocks and the cave under the tree. Three or four fairies are back each time Link walks in.
+- Bees need the Net and the Light World. A bush gives its bee about every second time and grows back.
+- The good bee pays for one bee. A second one does not show up while the first is in a bottle, so it never pays for two.
+- A shelf that sells the thing and is not shuffled is a source too, without the Net.
+
+The Archipelago world of this version has no way to take such a rule from a player's file. A player's file therefore never asks for a bottled fairy or bee (`archipelago/pre-rolled/without-bottled-finds.ts`), and the world file stays the same.
 
 ## packages/randomizer/src/world/rules/prices/
 

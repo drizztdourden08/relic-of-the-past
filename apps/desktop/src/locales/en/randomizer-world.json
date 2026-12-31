@@ -287,6 +287,7 @@
   "wallet.reason": "{label} can ask for {need} at once",
   "wallet.shots": "the paid shots",
   "shop.arrows-off": "Off while retro bow is on: there are no arrows to pay with",
+  "shop.fairies-off": "Off while fairies cannot be caught: there is no fairy to pay with",
   "progressive.required.bow": "Progressive Bow \"Silver Bow\" is unticked: the last fight asks for silver arrows, and nothing else can finish it.",
   "progressive.required.glove": "Progressive Glove \"Titans Mitts\" is unticked: the heavy lift is the only way into several places the seed has to be able to reach.",
   "pond.note.off": "Capacity upgrades are off, so the wishing pond sells bomb and arrow upgrades.",

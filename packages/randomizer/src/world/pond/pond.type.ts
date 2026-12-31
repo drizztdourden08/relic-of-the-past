@@ -7,6 +7,7 @@ import type { PondAskAmountKind, PondAskCurrency, PondAskSetting } from './pond-
 import type { PondInstance, PondSlot, PondSlotLock } from './pond-instance.type';
 import type { PondCustomSetting, PondPlan, PondSetting } from './pond-profile.type';
 import type { PondProfiles } from './pond-profiles.type';
+import type { ShopBottleContent } from '../shops/shop-price.type';
 
 type PondCeilings = Readonly<Record<PondAskCurrency, number>>;
 
@@ -75,6 +76,11 @@ interface AskingPond {
   setting: PondCustomSetting;
 }
 
+interface PondRefusals {
+  arrows: boolean;
+  contents: ReadonlySet<ShopBottleContent>;
+}
+
 interface PondDemandInput {
   seed: string;
   ponds: PondProfiles;
@@ -102,5 +108,5 @@ interface PondSchedule {
 export type {
   ActivePondSetting, AskingPond, AskRange, DemandContext, DemandKind, GrantingSlot, HeldPondSetting, ParsedPondProfiles,
   ParsedPondSetting, PondAskRange, PondAskRow, PondCeilings, PondCurrencyRow, PondDemandInput,
-  PondField, PondSchedule, PondSlotModel, PondVanillaSlots, RupeeDenomination, RupeeEnds,
+  PondField, PondRefusals, PondSchedule, PondSlotModel, PondVanillaSlots, RupeeDenomination, RupeeEnds,
 };

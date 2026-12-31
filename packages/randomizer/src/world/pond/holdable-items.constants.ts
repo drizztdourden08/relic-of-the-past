@@ -16,4 +16,6 @@ const UNHELD_ITEMS: ReadonlyMap<string, string> = new Map([
   [ITEM.redBoomerang, 'shares its inventory byte with the Blue Boomerang, which replaces it'],
 ]);
 
-export { HOLDABLE_CATEGORIES, UNHELD_ITEMS };
+const LOSABLE_ITEMS: ReadonlySet<string> = new Set([ITEM.blueShield, ITEM.redShield, ITEM.progressiveShield]);
+
+export { HOLDABLE_CATEGORIES, LOSABLE_ITEMS, UNHELD_ITEMS };

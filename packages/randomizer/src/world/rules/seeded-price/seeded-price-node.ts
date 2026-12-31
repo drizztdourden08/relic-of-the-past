@@ -5,7 +5,7 @@ import { priceField } from './price-field';
 import { seededBottleNode } from './seeded-bottle-node';
 import type { RuleNode } from '../rule-node.type';
 
-const seededPriceNode = (prefix: string): RuleNode => {
+const seededPriceNode = (prefix: string, source: RuleNode = TRUE): RuleNode => {
   const currency = priceField.currency(prefix);
   return COUNTED_CURRENCY_HELPERS.reduceRight<RuleNode>(
     (otherwise, [name, helperName]) =>
@@ -13,7 +13,7 @@ const seededPriceNode = (prefix: string): RuleNode => {
     when(
       seedIs(currency, 'item'),
       { op: 'has', item: seedRef(priceField.item(prefix)) },
-      when(seedIs(currency, 'bottle'), seededBottleNode(prefix), TRUE),
+      when(seedIs(currency, 'bottle'), seededBottleNode(prefix, source), TRUE),
     ),
   );
 };

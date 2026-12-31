@@ -287,6 +287,7 @@
   "wallet.reason": "{label} può chiedere {need} in una volta",
   "wallet.shots": "i colpi a pagamento",
   "shop.arrows-off": "Disattivato mentre l'arco retrò è attivo: non ci sono frecce con cui pagare",
+  "shop.fairies-off": "Disattivato mentre le fate non si possono catturare: non ci sono fate con cui pagare",
   "progressive.required.bow": "Arco progressivo, \"Arco d'argento\" non è selezionato: l'ultimo scontro richiede frecce d'argento e nient'altro può concluderlo.",
   "progressive.required.glove": "Guanto progressivo, \"Guanto del titano\" non è selezionato: sollevare i pesi maggiori è l'unico accesso a vari luoghi che il seed deve poter raggiungere.",
   "pond.note.off": "I potenziamenti di capacità sono disattivati, quindi lo stagno vende potenziamenti per bombe e frecce.",

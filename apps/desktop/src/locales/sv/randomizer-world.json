@@ -287,6 +287,7 @@
   "wallet.reason": "{label} kan kräva {need} på en gång",
   "wallet.shots": "betalda skott",
   "shop.arrows-off": "Avstängt när retrobågen är på: det finns inga pilar att betala med",
+  "shop.fairies-off": "Avstängt när feer inte går att fånga: det finns ingen fe att betala med",
   "progressive.required.bow": "Progressiv pilbåge, \"Silverbåge\" är avmarkerad: den sista striden kräver silverpilar, och inget annat kan avsluta den.",
   "progressive.required.glove": "Progressiv vante, \"Titanvante\" är avmarkerad: tunga lyft är enda vägen in till flera platser som seeden måste kunna nå.",
   "pond.note.off": "Kapacitetsuppgraderingar är av, så fontänen säljer uppgraderingar för bomber och pilar.",

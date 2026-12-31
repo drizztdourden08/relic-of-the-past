@@ -1,14 +1,14 @@
 /* @layer renderer-components @kind logic */
-import { BOTTLE_CONTENTS, bottleContentKeyOf, blockedContentNote, potionPriceStateOfValues } from '@rotp/randomizer';
+import { BOTTLE_CONTENTS, blockedContentsOfValues, bottleContentKeyOf, refusedContentNote } from '@rotp/randomizer';
 import type { BottleContentRowModel } from '../../CurrencyPriceRow';
 import type { Values } from './bottle-content-rows.type';
 
 const bottleContentRowsOf = (values: Values): readonly BottleContentRowModel[] => {
-  const { blockedKeys } = potionPriceStateOfValues(values);
+  const refused = new Set(blockedContentsOfValues(values));
   return BOTTLE_CONTENTS.map(({ content, label }) => {
     const key = bottleContentKeyOf(content);
-    const blocked = blockedKeys.has(key);
-    return { content, label, key, checked: values[key] !== false, blocked, note: blocked ? blockedContentNote(label) : '' };
+    const blocked = refused.has(content);
+    return { content, label, key, checked: values[key] !== false, blocked, note: blocked ? refusedContentNote({ content, label }) : '' };
   });
 };
 
