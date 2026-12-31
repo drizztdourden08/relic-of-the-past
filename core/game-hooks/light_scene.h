@@ -79,6 +79,8 @@ void LightScene_KeepPlace(const struct Ppu *ppu);
 
 // The cast of the frame (light_scene_cast.c).
 void LightCast_Begin(struct Ppu *ppu);
+// Adds figures of other places in the picture to the list; gives back how many stood in it before.
+int LightCast_Append(const LightCast *more, int count);
 void LightCast_End(struct Ppu *ppu);
 // The cast number of an OAM slot, 1 and up, or kLightCast_None.
 uint8 LightCast_OfSlot(int slot);

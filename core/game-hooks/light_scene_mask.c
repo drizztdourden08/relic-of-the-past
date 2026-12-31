@@ -56,6 +56,7 @@ void GameHook_LightSceneEnd(Ppu *ppu) {
   s_recording = false;
   g_light_owner_line = NULL;
   LightPlain_End(ppu);
+  Fluid_MergeLight(s_mask.data, LightEntries_Data(), s_mask.width, s_mask.height);
   LightUnpaint_End(ppu);
   LightCast_End(ppu);
 }

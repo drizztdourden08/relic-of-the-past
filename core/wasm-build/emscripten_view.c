@@ -66,8 +66,8 @@ void ApplyExtendedView(void) {
   // the legacy +16 (extend_y) when not tall. This 224+top+bot MUST match ZeldaDrawPpuFrame's loop height.
   g_config.extended_aspect_ratio_vertical = UintMin(g_config.extended_aspect_ratio_vertical, kPpuExtraTopBottom);
   g_zenv.ppu->extraTopBottom = g_config.extended_aspect_ratio_vertical;
-  g_oam_tall_budget = g_config.extended_aspect_ratio_vertical;  // sprite OAM 9-bit-Y gate + camera lock (types.h)
-  g_oam_wide_budget = g_config.extended_aspect_ratio;           // horizontal budget for the camera lock
+  g_oam_tall_budget = GameHook_FluidShiftBudget(true, g_config.extended_aspect_ratio_vertical);  // sprite OAM 9-bit-Y gate + camera lock (types.h)
+  g_oam_wide_budget = GameHook_FluidShiftBudget(false, g_config.extended_aspect_ratio);           // horizontal budget for the camera lock
   // The original picture never measures its sides, so a shift left by a wider one would stay in it.
   g_zenv.ppu->cameraLockShiftX = g_zenv.ppu->cameraLockShiftY = 0;
   g_camera_lock_shift_x = g_camera_lock_shift_y = 0;

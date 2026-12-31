@@ -38,6 +38,8 @@ static uint8 s_cast_body[kLightCast_Max];
 // much as the one above it.
 static CastFeet s_feet[kLightCast_Max];
 static int s_count;
+// The figures of this picture's own place; behind them stand those of the sleeping places (fluid_light.c).
+static int s_own;
 static uint8 s_of_slot[kOwners];
 static uint16 s_hidden_word[kSlots];
 static uint8 s_hidden_high[kSlots];
@@ -222,8 +224,14 @@ void LightCast_Begin(Ppu *ppu) {
   LightParts_Keep(ppu);
 }
 
+int LightCast_Append(const LightCast *more, int count) {
+  const int first = s_own = s_count;
+  for (int i = 0; i < count && s_count < kLightCast_Max; i++) s_cast[s_count++] = more[i];
+  return first;
+}
+
 void LightCast_End(Ppu *ppu) {
-  for (int i = 0; i < s_count; i++) s_cast[i].under = s_feet[i].covered * 2 > s_feet[i].pixels;
+  for (int i = 0; i < s_own; i++) s_cast[i].under = s_feet[i].covered * 2 > s_feet[i].pixels;
   for (int i = 0; i < s_hidden_count; i++) {
     ppu->oam[s_hidden[i] * 2] = s_hidden_word[i];
     ppu->oamHighY[s_hidden[i]] = s_hidden_high[i];

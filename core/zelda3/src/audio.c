@@ -51,6 +51,7 @@ void zelda_apu_write(uint32_t adr, uint8_t val) {
 
 
 void ZeldaPushApuState() {
+  if (GameHook_FluidKeepsSound(g_apu_write.ports)) return;
   ZeldaApuLock();
   g_apu_write_ents[g_apu_write_ent_pos++ & 0xf] = g_apu_write;
   if (g_apu_write_count < 16)

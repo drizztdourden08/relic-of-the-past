@@ -4,20 +4,71 @@
 
 #include "src/types.h"
 
-// Trials for a world without transitions (plans/fluid-world.html). Off until a harness asks through
-// WasmFluidSet, and then only behind the developer tools: with it off every call here gives back what
-// it was handed.
+// The world without transitions (plans/fluid-world.html). Only one place is ever in play. What else is in the
+// picture is drawn by sleeping copies of this core, which the host keeps. Nothing here does anything while no
+// part is switched on, and Vanilla Safe switches all of them off.
+enum {
+  kFluid_Land = 1 << 0,
+  kFluid_Doors = 1 << 1,
+  kFluid_Rooms = 1 << 2,
+  kFluid_Stairs = 1 << 3,
+  kFluid_Bird = 1 << 4,
+  kFluid_Places = 1 << 5,
+  kFluid_All = 0x3f,
+};
 
-// Takes over the test for leaving an outdoor area. True: nothing more to do this frame. False: the
-// game's own code goes on, and a crossing that was just decided stands on the game's own trigger line.
+bool Fluid_On(uint32 part);
+
+// ─── The border of two areas (fluid_world.c) ───
+// Takes over the test for leaving an outdoor area. True: nothing more to do this frame. False: the game's own
+// code goes on, and a crossing that was just decided stands on the game's own trigger line.
 bool GameHook_FluidBorder(void);
 
-// The kind of ground under the player outdoors (x in tiles, y in pixels), from the neighbour when the
-// point lies outside the loaded area and its ground was handed over. Only the player asks here: what else
-// moves outdoors stays on the ground of its own area.
+// Called after each frame of the game: runs the frames of a decided change, between two pictures.
+void GameHook_FluidAfterFrame(void);
+
+// The kind of ground under the player outdoors (x in tiles, y in pixels), from the neighbour when the point
+// lies outside the loaded area. Only the player asks here: what else moves outdoors stays on its own ground.
 uint8 GameHook_FluidTile(uint16 x, uint16 y, uint8 own);
 
-// Opens the picture past the edge of the loaded area, so the host can lay the neighbour under it.
-void GameHook_FluidView(int *left, int *right, int *top, int *bottom);
+// ─── The view (fluid_view.c) ───
+void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom);
+// How far beside the original picture figures are kept, for a view that stands away from the game's camera.
+int GameHook_FluidShiftBudget(bool vertical, int budget);
+// The most the view may stand away from the game's camera on an axis.
+int GameHook_FluidMostShift(int budget);
+
+// ─── The place that was left, over the new one (fluid_cover.c) ───
+void GameHook_FluidCoverBegin(void);
+void GameHook_FluidCoverSprites(void);
+// |shown| names the layer of each pixel, counted like the line buffers, so the HUD stays above the cover.
+void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row);
+void GameHook_FluidCoverEnd(void);
+
+// ─── The sleeping places under the picture (fluid_under.c) ───
+void GameHook_FluidUnder(void);
+
+// Puts the records of the sleeping places into the light picture (fluid_light.c). Always called, so the own
+// figures are counted.
+void Fluid_MergeLight(uint8 *mask, uint8 *entries, int width, int height);
+
+// ─── The sound of the hidden frames (fluid_sound.c) ───
+// True: this frame is hidden and its sound orders are kept. A shown frame gets the kept ones added.
+bool GameHook_FluidKeepsSound(uint8 *ports);
+
+// ─── A sleeping copy (fluid_sleep.c) ───
+// True in a sleeping copy: this frame moved and drew what lives there, and the place's own code must not run.
+bool GameHook_FluidSleeps(void);
+
+// ─── Coming back (fluid_return.c) ───
+// True: this enemy is not there yet, or is hidden by smoke.
+bool GameHook_FluidWaits(int k);
+
+// ─── The way through an inner door (fluid_room.c) ───
+// True: the player walks out of a doorway into the new room, and nothing else happens in this frame.
+bool GameHook_FluidWalksIn(void);
+
+// ─── The player in the air (fluid_bird.c) ───
+bool GameHook_FluidHidesPlayer(void);
 
 #endif  // FLUID_WORLD_H

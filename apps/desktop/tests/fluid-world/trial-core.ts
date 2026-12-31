@@ -9,7 +9,6 @@ const FORCE_AND_KEEP = 5;
 
 type Spot = { area: number; x: number; y: number };
 
-// What a late game holds, so that no missing item closes a way: progress, gloves, boots, flippers, pearl, sword, hearts.
 const LATE_GAME: readonly (readonly [number, number])[] = [
   [0xf3c5, 3], [0xf354, 2], [0xf355, 1], [0xf356, 1], [0xf357, 1], [0xf359, 2], [0xf36c, 0xa0], [0xf36d, 0xa0], [0xf3cc, 0],
 ];

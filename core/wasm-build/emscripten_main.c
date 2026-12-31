@@ -86,6 +86,7 @@ void ZeldaApuUnlock(void) { /* no-op in WASM */ }
 void DrawGameFrame(void) {
   if (!SdlRenderer_IsReady())
     return;
+  EM_ASM({ if (Module.fluidHost) Module.fluidHost.beforePicture(); });
   int render_scale = PpuGetCurrentRenderScale(g_zenv.ppu, g_ppu_render_flags);
   uint8 *pixel_buffer = NULL;
   int pitch = 0;
@@ -169,6 +170,7 @@ static void MainFrameCallback(void) {
   Replay_NoteTick(inputs, steps);
   for (int i = 0; i < steps; i++) {
     ZeldaRunFrame(inputs);
+    GameHook_FluidAfterFrame();
     g_frames_run++;
     Replay_AfterStep(i == steps - 1 && SdlRenderer_IsReady());
   }

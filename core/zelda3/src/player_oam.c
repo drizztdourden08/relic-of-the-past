@@ -8,6 +8,7 @@
 #include "gba_alttp.h"
 #include "other_players.h"
 #include "light_scene.h"
+#include "fluid/fluid_world.h"
 
 static const int8 kPlayerOam_StairsOffsY[] = {
   0, -2, -3, 0, -2, -3, 0, 0, 0, 0, 0, 0, 0, -2, -3, 0,
@@ -792,6 +793,7 @@ static void LinkOam_CarryWideHighX(void) {
 }
 
 void LinkOam_Main() {  // 8da18e
+  if (GameHook_FluidHidesPlayer()) return;
   uint16 y_coord_backup = link_y_coord;
 
   if (submodule_index == 18 || submodule_index == 19) {
