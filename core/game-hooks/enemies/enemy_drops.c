@@ -6,6 +6,7 @@
 // entry of 0 and a chance of -1 are the original.
 #include "game_hooks_internal.h"
 #include "minigames/seed_tables.h"
+#include "mods/mod_hooks.h"
 #include "enemy_drops.h"
 
 enum { kPacks = 7,
@@ -45,7 +46,7 @@ static bool Rolled(int list, uint8 roll) {
 
 uint8 GameHook_DropAt(uint8 at, uint8 vendored) {
   uint8 drop = at < kPacks * kEntries ? g_lists[at / kEntries][at % kEntries] : 0;
-  return Armed() && drop != 0 ? drop : vendored;
+  return Mods_Drop(at, Armed() && drop != 0 ? drop : vendored);
 }
 
 bool GameHook_PackDrops(uint8 pack, uint8 roll, bool vendored) {

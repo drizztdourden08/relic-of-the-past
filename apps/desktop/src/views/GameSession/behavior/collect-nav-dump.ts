@@ -24,7 +24,7 @@ import { buildNavDump } from './build-nav-dump';
 
 const collectNavDump = (slot: DumpSlot) => {
   const location = readNavLocation();
-  const { roomIndex, palaceIndex, overworldScreenIndex, isIndoors, whichEntrance } = location;
+  const { roomIndex, overworldScreenIndex, isIndoors, whichEntrance } = location;
 
   const viewport = wasmGetViewportInfo();
   const progressInfo = wasmGetProgressIndicator();
@@ -33,7 +33,7 @@ const collectNavDump = (slot: DumpSlot) => {
     progressTier: progressInfo?.tier,
     entranceId: whichEntrance || undefined,
   };
-  const detection = resolveCurrentScreenDetailed({ isIndoors, palaceIndex, roomIndex, overworldScreenIndex, whichEntrance, variantState });
+  const detection = resolveCurrentScreenDetailed({ ...location, variantState });
 
   const exitScreenMap = wasmGetExitScreenMap();
   const entranceRooms = wasmGetEntranceRooms();
