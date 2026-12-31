@@ -6,6 +6,7 @@ import { createJoinedPlaces } from './create-joined-places';
 import { createLivePlaces } from './create-live-places';
 import { framePlaces } from './frame-places';
 import { isSliding } from './is-sliding';
+import { joinsRooms } from './joined-rooms';
 import type { LiveOutside, ShadowRenderer } from './live-scene.type';
 
 const createLiveOutside = (renderer: ShadowRenderer, builder: LandBuilder): LiveOutside => {
@@ -16,6 +17,7 @@ const createLiveOutside = (renderer: ShadowRenderer, builder: LandBuilder): Live
       alone.clear();
       joined.clear();
     },
+    lookAhead: ({ project, core }) => { if (!joinsRooms()) alone.lookAhead(project, core); },
     drop: joined.drop,
     isEmpty: () => alone.list().length === 0,
     isThere: (core) => (isJoined(core) ? joined.isThere() : alone.list().length > 0),

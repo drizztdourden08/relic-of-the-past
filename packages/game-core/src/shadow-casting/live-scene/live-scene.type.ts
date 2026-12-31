@@ -94,6 +94,7 @@ interface RoomState {
 }
 
 interface LiveOutside {
+  lookAhead: (frame: LiveFrame) => void;
   clear: () => void;
   drop: () => void;
   isEmpty: () => boolean;

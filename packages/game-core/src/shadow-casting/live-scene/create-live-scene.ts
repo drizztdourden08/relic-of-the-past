@@ -57,7 +57,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
 
   const drawInside = (frame: LiveFrame, room: CoreRoom): LitWhere => {
     leaveOutside();
-    places.lookAhead(frame.project, frame.core);
+    outside.lookAhead(frame);
     if (!lightSwitches.roomLight) inside.rest();
     else if (inside.draw(frame, room, roomHour(frame, state.hour))) return 'room';
     renderer.clear();
