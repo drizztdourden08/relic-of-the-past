@@ -1,8 +1,7 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../primitives/HudBox';
 import { usePauseMenu } from '../../hooks/usePauseMenu';
-import { PauseItemGrid } from '../../compounds/PauseItemGrid';
-import { PauseNamePanel } from '../../compounds/PauseNamePanel';
+import { ItemArtContext } from '../../composites/PauseItemSlot';
 import { LetterArtContext } from '../../composites/PauseText';
 import { PauseAbilitiesPanel } from '../../compounds/PauseAbilitiesPanel';
 import { useBottlePhase } from './behavior/useBottlePhase';
@@ -12,6 +11,7 @@ import { useMenuScale } from './behavior/useMenuScale';
 import { useMenuSelection } from './behavior/useMenuSelection';
 import { usePauseWords } from './behavior/usePauseWords';
 import { BottleColumn } from './sub-components/BottleColumn';
+import { ItemPanels } from './sub-components/ItemPanels';
 import { StatusPanels } from './sub-components/StatusPanels';
 import type { PauseMenuViewProps } from './PauseMenuView.type';
 import './PauseMenuView.css';
@@ -30,63 +30,49 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
 
   return (
     <LetterArtContext.Provider value={look.letters}>
-      <HudBox
-        ref={containerRef}
-        className="pause-menu"
-        style={{ transform: slideTransform, transition: slideTransition }}
-      >
-        <HudBox className={look.className} style={{
-          display: 'grid',
-          gridTemplateColumns: `repeat(32, ${tile}px)`,
-          gridTemplateRows: `repeat(28, ${tile}px)`,
-        }}>
-          <PauseItemGrid
-            items={selection.displayItems}
-            apart={selection.apart}
-            selectedIndex={selection.selectedIndex}
-            brackets={look.brackets}
-            staticSelection={selection.isBottleSelected}
-            headings={headings}
-            spritesBase={spritesBase}
-            scale={scale}
-            className="pause-menu__items"
-          />
+      <ItemArtContext.Provider value={look.items}>
+        <HudBox
+          ref={containerRef}
+          className="pause-menu"
+          style={{ transform: slideTransform, transition: slideTransition }}
+        >
+          <HudBox className={look.className} style={{
+            display: 'grid',
+            gridTemplateColumns: `repeat(32, ${tile}px)`,
+            gridTemplateRows: `repeat(28, ${tile}px)`,
+          }}>
+            <ItemPanels
+              selection={selection} brackets={look.brackets} nameColor={bottle.showBottlePanel ? 'yellow' : 'green'}
+              headings={headings} scale={scale} spritesBase={spritesBase}
+            />
 
-          <PauseNamePanel
-            itemName={selection.nameLines}
-            itemSprite={selection.itemSprite}
-            borderColor={bottle.showBottlePanel ? 'yellow' : 'green'}
-            spritesBase={spritesBase}
-            scale={scale}
-            className="pause-menu__name"
-          />
-
-          <BottleColumn
-            data={data} bottleSlot={selection.bottleSlot} bottle={bottle} brackets={look.brackets}
-            scale={scale} spritesBase={spritesBase}
-          />
-          {bottle.showNormalPanels && (
-            <StatusPanels
-              data={data} headings={headings} headingOnFrame={hasOneFont} swordHeading={words.swordHeading}
+            <BottleColumn
+              data={data} bottleSlot={selection.bottleSlot} bottle={bottle} brackets={look.brackets}
               scale={scale} spritesBase={spritesBase}
             />
-          )}
+            {bottle.showNormalPanels && (
+              <StatusPanels
+                data={data} headings={headings} headingOnFrame={hasOneFont} swordHeading={words.swordHeading}
+                scale={scale} spritesBase={spritesBase}
+              />
+            )}
 
-          <PauseAbilitiesPanel
-            gloves={data.gloves}
-            boots={data.boots}
-            flippers={data.flippers}
-            moonPearl={data.moonPearl}
-            abilityFlags={selection.abilityFlags}
-            isWide={look.isWide}
-            headings={headings}
-            abilityWords={words.abilities}
-            spritesBase={spritesBase}
-            scale={scale}
-            className="pause-menu__abilities"
-          />
+            <PauseAbilitiesPanel
+              gloves={data.gloves}
+              boots={data.boots}
+              flippers={data.flippers}
+              moonPearl={data.moonPearl}
+              abilityFlags={selection.abilityFlags}
+              isWide={look.isWide}
+              headings={headings}
+              abilityWords={words.abilities}
+              spritesBase={spritesBase}
+              scale={scale}
+              className="pause-menu__abilities"
+            />
+          </HudBox>
         </HudBox>
-      </HudBox>
+      </ItemArtContext.Provider>
     </LetterArtContext.Provider>
   );
 };

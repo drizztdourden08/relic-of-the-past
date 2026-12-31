@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../primitives/HudBox';
 import { HudImage } from '../../primitives/HudImage';
-import { getSlotSprite } from '../PauseItemSlot';
+import { getSlotSprite, useItemFile } from '../PauseItemSlot';
 import { ITEMBOX_CELLS } from './HudCurrentItem.constants';
 import type { HudCurrentItemProps } from './HudCurrentItem.type';
 
@@ -11,6 +11,7 @@ const HudCurrentItem = (props: HudCurrentItemProps) => {
 
   const boxSize = 4 * tile;
 
+  const fileOf = useItemFile();
   const sprite = itemId > 0 ? getSlotSprite(itemId - 1, itemValue) : null;
 
   return (
@@ -42,7 +43,7 @@ const HudCurrentItem = (props: HudCurrentItemProps) => {
 
       {sprite && (
         <HudImage
-          src={`${spritesBase}${sprite}.png`}
+          src={`${spritesBase}${fileOf(sprite)}.png`}
           width={tile * 2}
           height={tile * 2}
           style={{
