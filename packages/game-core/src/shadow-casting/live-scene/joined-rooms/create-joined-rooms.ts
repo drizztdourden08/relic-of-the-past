@@ -58,7 +58,7 @@ const createJoinedRooms = (renderer: ShadowRenderer, arrival: Arrival): JoinedRo
       if (!played?.keeper.state.scene) return null;
       const bright = Math.max(0.01, played.look.lamps), seen: Rect = { left: view.left, top: view.top, right: view.left + view.width, bottom: view.top + view.height };
       const window = windowInTime(now, seen, { reach: 'near', world: ROOMS_PX, isReady: (next) => renderer.prepareJoined({ window: next, isInside: true }) }), corner = { left: view.left - window.left, top: view.top - window.top };
-      const lit = all.filter(({ keeper }) => keeper.state.scene !== null), scene = lay(lit.map(({ look, ...one }) => ({ ...one, lampShare: look.lamps / bright, daylight: look.daylight })), window);
+      const lit = all.filter(({ keeper, seen: { isInWay } }) => keeper.state.scene !== null && !isInWay), scene = lay(lit.map(({ look, ...one }) => ({ ...one, lampShare: look.lamps / bright, daylight: look.daylight })), window);
       const plain = mergePlain(lit, core.mask, seen);
       const rooms = lit.map(({ look, ...one }): JoinedRoom => ({
         look: { ...look, plain: look.plain && plain, lamps: played.look.lamps, day: played.look.openDay, waterOver: view.waterOver, movedLamps: lampsInWindow(one, window) },
