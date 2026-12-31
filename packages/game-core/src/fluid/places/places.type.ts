@@ -5,7 +5,7 @@ type Rect = { x: number; y: number; width: number; height: number };
 
 type TrueCore = { call: (name: string, ...args: number[]) => number; bytes: () => Uint8Array };
 
-type PictureNow = { parts: number; place: number; rect: Rect; viewX: number; viewY: number; frame: number; isBusy: boolean; isCovered: boolean; story: number };
+type PictureNow = { parts: number; place: number; rect: Rect; viewX: number; viewY: number; frame: number; isBusy: boolean; isCovered: boolean; story: number; shown: number; cloud: number; flightAt: number };
 
 type Sleeper = {
   core: SecondCore;
@@ -15,10 +15,12 @@ type Sleeper = {
   usedAt: number;
 };
 
-type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void };
+type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void; way: (...ask: number[]) => number };
 
-type Cover = { sleeper: Sleeper; x: number; y: number };
+type Left = { sleeper: Sleeper; from: Rect };
+
+type Cover = Left & { x: number; y: number };
 
 type Frame = { under: number; isLit: boolean };
 
-export type { Cover, FluidHost, Frame, PictureNow, Rect, Sleeper, TrueCore };
+export type { Cover, FluidHost, Frame, Left, PictureNow, Rect, Sleeper, TrueCore };

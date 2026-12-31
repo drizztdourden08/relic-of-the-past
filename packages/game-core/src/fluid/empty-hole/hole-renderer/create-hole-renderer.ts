@@ -2,12 +2,11 @@
 import { paletteTexture } from '../../../hd-water/water-renderer/palette-texture';
 import { uploadPicture } from '../../../hd-water/water-renderer/upload-picture';
 import { uploadMask } from '../../../shadow-casting/gl-passes';
+import { FULL } from './create-hole-renderer.constants';
 import type { HoleGl, HoleRenderer, HoleScene, ShownHoles } from './hole-renderer.type';
 import { openHoleGl } from './open-hole-gl';
 import { uploadFloorBelow } from './upload-floor-below';
 import { uploadHoleRoom } from './upload-hole-room';
-
-const FULL = 255;
 
 const drawHoles = ({ pass, textures }: HoleGl, scene: HoleScene, { width, height }: HTMLCanvasElement): void => {
   const { mask, corner, drawnBox, camera, mood, bright, step, below } = scene, share = (part: number): number => part / FULL;

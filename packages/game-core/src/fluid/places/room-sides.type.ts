@@ -1,16 +1,19 @@
 /* @layer bridge-wasm @kind type */
 import type { PictureNow, Rect, Sleeper } from './places.type';
 
-type BesideRoom = { sleeper: Sleeper; x: number; y: number };
+type BesideRoom = { place: number; sleeper: Sleeper; x: number; y: number };
+
+type ShownRoom = BesideRoom & { part: Rect };
 
 type SideNow = { state: number; part: Rect };
 
 type RoomSides = {
   prepare: (picture: PictureNow, covering: number | null) => boolean;
-  shown: () => readonly (BesideRoom & { part: Rect })[];
+  shown: () => readonly ShownRoom[];
   held: () => readonly number[];
+  near: () => readonly number[];
   enter: (left: Sleeper | null, x: number, y: number) => void;
   leave: () => void;
 };
 
-export type { BesideRoom, RoomSides, SideNow };
+export type { BesideRoom, RoomSides, ShownRoom, SideNow };

@@ -1,57 +1,72 @@
 /* @layer bridge-wasm @kind logic */
-import { areaRect } from './area-rect';
 import type { Sleepers } from './create-sleepers.type';
+import { loadBeside } from './load-beside';
+import { overlap } from './overlap';
 import type { PictureNow, Sleeper, TrueCore } from './places.type';
-import { SCREEN } from './places.constants';
-import { SIDE_STATE, SIDE_STEPS } from './room-sides.constants';
-import type { BesideRoom, RoomSides } from './room-sides.type';
+import { SIDE_STATE } from './room-sides.constants';
+import type { BesideRoom, RoomSides, ShownRoom } from './room-sides.type';
 import { sidesNow } from './sides-now';
 
+const moved = ({ place, sleeper, x, y, part }: ShownRoom, right: number, down: number): ShownRoom => ({ place, sleeper, x: x + right, y: y + down, part: { ...part, x: part.x + right, y: part.y + down } });
+
 const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
-  const beside = new Map<number, BesideRoom>();
-  const held = (): readonly number[] => [...beside.values()].flatMap(({ sleeper }) => sleeper.place ?? []);
+  const beside = new Map<number, BesideRoom>(), now: { further: readonly ShownRoom[]; seen: readonly ShownRoom[] } = { further: [], seen: [] };
+  const isThere = ({ sleeper, place }: BesideRoom): boolean => sleeper.place === place;
+  const free = (room: BesideRoom): void => { if (isThere(room)) room.sleeper.place = null; };
+  const near = (): readonly number[] => [...beside.values()].filter(isThere).map(({ place }) => place);
+  const held = (): readonly number[] => [...near(), ...now.further.filter(isThere).map(({ place }) => place)];
+
   const forget = (side: number): void => {
     const room = beside.get(side);
-    if (room) room.sleeper.place = null;
+    if (room) free(room);
     beside.delete(side);
   };
 
+  const shownBeside = (): readonly ShownRoom[] => sidesNow(core).flatMap(({ state, part }, side) => {
+    const room = beside.get(side);
+    return room && isThere(room) && state === SIDE_STATE.shown ? [{ ...room, part }] : [];
+  });
+
   const load = (side: number, picture: PictureNow, covering: number | null): boolean => {
-    const [right = 0, down = 0] = SIDE_STEPS[side] ?? [], here = areaRect(picture.place);
-    const sleeper = sleepers.copy(-1 - side, covering === null ? held() : [...held(), covering], picture.frame);
-    if (sleeper === null) return false;
-    const place = sleeper.core.call('WasmFluidSleepInRoom', side);
-    sleeper.place = place < 0 ? null : place;
-    if (place < 0) return false;
-    const at = sleeper.core.call('WasmFluidSleepPart'), memory = sleeper.core.bytes(), room = areaRect(place);
-    const [left = 0, top = 0, width = 0, height = 0] = new Int32Array(memory.buffer, memory.byteOffset + at, 4);
-    const x = here.x + right * SCREEN - room.x, y = here.y + down * SCREEN - room.y;
-    beside.set(side, { sleeper, x, y });
-    core.call('WasmFluidUncover', side, left + x, top + y, width, height);
-    return true;
+    const needed = covering === null ? held() : [...held(), covering], sleeper = sleepers.copy(-1 - side, needed, picture.frame);
+    if (sleeper === null) {
+      now.further.forEach(free);
+      now.further = [];
+      return false;
+    }
+    const room = loadBeside(core, sleeper, side, picture);
+    if (room) beside.set(side, room);
+    return room !== null;
   };
 
   const enter = (left: Sleeper | null, x: number, y: number): void => {
-    [...beside].forEach(([side, room]) => { if (room.sleeper !== left) forget(side); });
-    beside.clear();
     const side = sidesNow(core).findIndex(({ state }) => state === SIDE_STATE.shown);
-    if (left && side >= 0) beside.set(side, { sleeper: left, x, y });
+    beside.clear();
+    now.further = now.seen.filter((room) => room.sleeper !== left && isThere(room)).map((room) => moved(room, x, y));
+    if (left?.place && side >= 0) beside.set(side, { place: left.place, sleeper: left, x, y });
   };
 
   return {
     held,
+    near,
     enter,
-    leave: () => [...beside.keys()].forEach(forget),
+    leave: () => {
+      [...beside.keys()].forEach(forget);
+      now.further.forEach(free);
+      now.further = now.seen = [];
+    },
     prepare: (picture, covering) => {
       const sides = sidesNow(core);
+      now.further.filter(({ part }) => overlap(picture.rect, part) === null).forEach(free);
+      now.further = now.further.filter(isThere);
       sides.forEach(({ state }, side) => { if (state === SIDE_STATE.none) forget(side); });
       const wanted = sides.findIndex(({ state }, side) => state === SIDE_STATE.wanted && !beside.has(side));
       return !picture.isBusy && wanted >= 0 && load(wanted, picture, covering);
     },
-    shown: () => sidesNow(core).flatMap(({ state, part }, side) => {
-      const room = beside.get(side);
-      return room && state === SIDE_STATE.shown ? [{ ...room, part }] : [];
-    }),
+    shown: () => {
+      now.seen = [...now.further, ...shownBeside()];
+      return now.seen;
+    },
   };
 };
 

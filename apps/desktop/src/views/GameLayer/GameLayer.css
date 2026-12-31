@@ -115,6 +115,11 @@
   margin: auto;
 }
 
+.game-layer[data-flying] canvas {
+  clip-path: inset(var(--flight-cut));
+  transform: scale(var(--flight-zoom));
+}
+
 .game-layer[data-align='top'] {
   align-items: flex-start;
 }

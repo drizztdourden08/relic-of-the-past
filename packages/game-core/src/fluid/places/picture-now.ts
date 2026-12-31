@@ -8,6 +8,7 @@ const pictureNow = ({ call, bytes }: TrueCore): PictureNow => {
   return {
     parts: word('parts'), place: word('place'), rect: { x: word('x'), y: word('y'), width: word('width'), height: word('height') },
     viewX: word('viewX'), viewY: word('viewY'), frame: word('frame'), isBusy: word('busy') !== 0, isCovered: word('covered') !== 0, story: word('story'),
+    shown: word('shown'), cloud: word('cloud'), flightAt: word('flightAt'),
   };
 };
 

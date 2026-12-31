@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { KeptPicture } from './capture-frame.type';
+import { drawShown } from './draw-shown';
 import { frameNow } from './frame-now';
 
 const keepPicture = (source: HTMLCanvasElement): KeptPicture | null => {
@@ -9,7 +10,7 @@ const keepPicture = (source: HTMLCanvasElement): KeptPicture | null => {
   const pen = canvas.getContext('2d');
   if (!pen) return null;
   pen.imageSmoothingQuality = 'low';
-  pen.drawImage(source, 0, 0);
+  drawShown(pen, source);
   return { canvas, pen, frame: frameNow() };
 };
 
