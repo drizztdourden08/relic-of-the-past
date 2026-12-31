@@ -6231,6 +6231,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.file-asked.note': Record<never, never>;
     'hud:variable.file-target.note': Record<never, never>;
     'hud:variable.target-owned.note': Record<never, never>;
+    'hud:variable.asks-saved.note': Record<never, never>;
     'hud:variable.view-wide.note': Record<never, never>;
     'hud:variable.view-tall.note': Record<never, never>;
     'hud:variable.letters-wide.note': Record<never, never>;
