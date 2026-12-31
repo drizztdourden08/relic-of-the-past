@@ -630,12 +630,12 @@
     },
     "check-266": {
       "currency": "item",
-      "itemName": "Progressive Shield"
+      "itemName": "Progressive Bow"
     },
     "check-267": {
       "currency": "bottle",
       "amount": 1,
-      "content": "green-potion"
+      "content": "blue-potion"
     },
     "slot-pond-cursed-3": {
       "currency": "item",
@@ -644,7 +644,7 @@
     "slot-pond-cursed-4": {
       "currency": "bottle",
       "amount": 1,
-      "content": "red-potion"
+      "content": "bee"
     },
     "slot-pond-cursed-5": {
       "currency": "bottle",
@@ -654,15 +654,15 @@
     "slot-pond-cursed-6": {
       "currency": "bottle",
       "amount": 2,
-      "content": "bee"
+      "content": "green-potion"
     },
     "slot-pond-cursed-7": {
       "currency": "item",
-      "itemName": "Cape"
+      "itemName": "Hookshot"
     },
     "slot-pond-cursed-8": {
       "currency": "item",
-      "itemName": "Fire Rod"
+      "itemName": "Cape"
     },
     "slot-pond-cursed-9": {
       "currency": "item",
@@ -832,13 +832,13 @@
         "check-070",
         "kakariko-shop-shelf_right-slot_1",
         "check-041",
-        "cave-shop-lake-hylia-shelf_left-slot_2",
         "check-112"
       ]
     },
     {
       "index": 14,
       "locations": [
+        "cave-shop-lake-hylia-shelf_left-slot_2",
         "check-113"
       ]
     },

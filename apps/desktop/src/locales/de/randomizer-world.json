@@ -165,6 +165,7 @@
   "wallet.reason": "{label} kann auf einmal {need} verlangen",
   "wallet.shots": "die bezahlten Schüsse",
   "shop.arrows-off": "Aus, solange der Retro-Bogen an ist: Es gibt keine Pfeile zum Bezahlen",
+  "shop.fairies-off": "Aus, solange sich Feen nicht fangen lassen: Es gibt keine Fee zum Bezahlen",
   "progressive.required.bow": "Progressiver Bogen, \"Silberbogen\" ist abgewählt: Der letzte Kampf verlangt Silberpfeile, und nichts anderes kann ihn beenden.",
   "progressive.required.glove": "Progressiver Handschuh, \"Titanenhandschuh\" ist abgewählt: Schweres Heben ist der einzige Weg zu mehreren Orten, die der Seed erreichen können muss.",
   "progressive.required.ocarina": "Die Flöte ist auf beiden Stufen abgewählt: Nur der Vogel bringt Link in den Südwesten der Schattenwelt.",

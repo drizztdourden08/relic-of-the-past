@@ -47,6 +47,7 @@ const worldFromPlacement = (
     ...(placement.startGear === undefined ? {} : { startGear: placement.startGear }),
     medallions: placement.medallions,
     entrances: placement.entrances,
+    bushes: placement.bushes,
     tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     universalKeys: placement.universalKeys,

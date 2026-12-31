@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { buildWorld } from '../../world/build-world';
+import { asksForBottledFinds } from '../../world/rules/bottled-finds';
 import { registerRules } from '../../world/rules/register';
 import type { RuleNode } from '../../world/rules/rule-node.type';
 import type { Rule, World } from '../../world/world.type';
@@ -16,9 +17,10 @@ const changedIn = (now: ReadonlyMap<string, Rule>, original: ReadonlyMap<string,
 
 const ruleChangesOf = (world: World): RuleChanges => {
   const { entrances, minigames } = world.options;
-  if (entrances === undefined && minigames?.mazeFindWaits !== true) return { exits: {}, locations: {}, events: {} };
+  const isAsBuilt = entrances === undefined && minigames?.mazeFindWaits !== true && !asksForBottledFinds(world);
+  if (isAsBuilt) return { exits: {}, locations: {}, events: {} };
   const original = buildWorld({
-    ...world.options, entrances: undefined, ...(minigames === undefined ? {} : { minigames: { ...minigames, mazeFindWaits: false } }),
+    ...world.options, entrances: undefined, bottledFindsAreFree: true, ...(minigames === undefined ? {} : { minigames: { ...minigames, mazeFindWaits: false } }),
   });
   registerRules(original);
   return {

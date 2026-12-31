@@ -28,7 +28,7 @@ export type { OptionDescription } from '../../world/option-description.type';
 export { detailsOf, plainTextOf } from '../../world/option-description';
 export { OPTION_GROUPS, baselineValues, optionByKey, optionCatalog, optionText, setExportOptionMessages, setOptionTextResolver } from '../../world/options';
 export type { OptionDef, OptionGroup, OptionValue, RandomizerOptionsSnapshot } from '../../world/options.type';
-export { POTION_CAULDRONS, blockedContentNote, blockedContentsOf, potionPriceOverrides, potionPriceStateOfValues, reconcilePotionPrices } from '../../world/potion-price';
+export { POTION_CAULDRONS, blockedContentNote, blockedContentsOf, blockedContentsOfValues, potionPriceOverrides, potionPriceStateOfValues, refusedContentNote, reconcilePotionPrices } from '../../world/potion-price';
 export { RETRO_BOW_KEY, RETRO_QUIVER_ITEM, RETRO_QUIVER_PRICE, RETRO_SILVER_COST_KEY, RETRO_WOOD_COST_KEY } from '../../world/retro/retro-bow.constants';
 export { retroCostCeilingsOf } from '../../world/retro/retro-cost-ceiling';
 export { defaultRetroBow, retroBowOfValues, retroBowValuesOf } from '../../world/retro/retro-from-snapshot';

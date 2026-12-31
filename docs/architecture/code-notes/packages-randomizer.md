@@ -1649,6 +1649,12 @@ The most a pond may ask of each counted currency under one capacity profile: wha
 
 The rule for which pool items an item demand may name, asked in one place. An item is demandable when the core can test the player holding it by its resolved receive id, and that id means this item and no other: a pendant, tested by its own bit through its own record; a progressive family's pool item, tested as tier 1 or more; an item record of a holdable category, outside any dungeon, with a receive id the native tables hold, tested by its inventory slot. A family tier name and the items the player can still lose are out before any of that is asked. Every concrete rung of a tiered family is out, because the inventory cannot tell one from a higher one. A name can carry several records, so any one holdable record counts.
 
+## packages/randomizer/src/world/pond/payable-ponds-of.ts
+
+A pond asks only for what can be brought. Arrows are out with the retro bow, where the counter of the arrows is the quiver and never goes above one. Bottle contents that cannot be had again are out too. A pond with nothing left to ask for takes rupees.
+
+The two shields a Pikit can carry off are never asked for: the rung would stay shut for good. The draw is made again only when it fell on a shield, so every other seed keeps its demands.
+
 ## packages/randomizer/src/world/pond/pond-demand-item/
 
 Which pool item a rung names. The player does not have to be holding it when the demand is rolled: going and getting it is the point. The access rule is `state.has(name)` and the fill's own solver makes that safe, since it reads the name as an ordinary requirement and routes or rerolls around it. The candidates are only names the player can hold and the core can test; an empty list means the pond cannot ask for an item at all, and the roll drops the kind. The candidates are ranked by where the unmodified game hands each one over along its route, earliest first, once each; two names with the same rank fall in name order, so a seed cannot depend on the order the pool was built in. A rung's position on the climb (0 is the first rung, 1 the last) picks a window in that ranking (`WINDOW_SHARE` of the whole), with the draw inside the window the one thing the rng decides. Every candidate comes from the pool handed in, so a demand can never name an item the seed does not carry, and the window is held inside the ranking. A name another rung of this pond already asks for is skipped while an unused one remains; the window widens to the nearest unused name when its own are spent. There is one draw, and only when the window holds more than one unused name, so a pond with nothing used draws exactly as before.
@@ -1881,6 +1887,10 @@ The standard-mode starting-weapon assurance: the port of Archipelago worlds/altt
 
 The one sentence the rule shows, beside a content tick the shuffle has taken away, so the price block and the run view say the same thing about the same state.
 
+## packages/randomizer/src/world/potion-price/uncatchable-contents-of.ts
+
+With the Net unable to catch fairies, no price may draw one. `blockedContentsOfValues` joins this to the potions whose cauldron is shuffled away. The shelves, the ponds, the minigames and the fortune tellers all read that one list.
+
 ## packages/randomizer/src/world/potion-price/potion-cauldrons.constants.ts
 
 The hut's cauldrons paired with the bottle content each sells, derived from the shop-slot records: a cauldron slot whose stock names a bottle content is that content's only repeatable source. A cauldron selling something else pairs with nothing and the rule ignores it. The pairing is by canonical slot index, which is what the scope ticks, so a dataset edit that moves a slot moves this with it. `contentOfStock` turns a stock name into its content id (red potion becomes `red-potion`). `CAULDRON_CONTENTS` is the only contents the rule can ever block. A cauldron's price is what a wallet must hold to buy the content back.
@@ -2075,6 +2085,17 @@ The helpers as rules, for the tables to write with: each asks the state helper o
 
 Every helper a rule tree may name, by name. The primitives are the questions only code can answer; the rest (the gear and combat helpers) carry their own expansion, so an exporter can inline them down to primitive ops. `primitiveHelperNames` lists the helpers with no expansion: what another implementation of the rules must write itself.
 
+## packages/randomizer/src/world/rules/bottled-finds/
+
+Where a bottled fairy or bee comes from when a price asks for it. The price needs the bottles and one source that never runs dry. A bottle that came out of the pool with something in it is only a vessel here, because what it holds can be spent.
+
+- Fairies need the Net, a seed in which it may catch them, and one of the caves where they fly free: the long cave by the lake, the two caves under the rocks and the cave under the tree. Three or four fairies are back each time Link walks in. A cave that needs more than the walk in (behind the healing pond, across the hookshot gap) is left out.
+- Bees need the Net and the Light World, while its bushes still hold what they always held. A bush gives its bee about every second time and grows back. With other bushes the hives in the trees count, for the Boots.
+- The good bee pays for one bee. A second one does not show up while the first is in a bottle, so it never pays for two.
+- A shelf that sells the thing and is not shuffled is a source too, without the Net.
+
+A price that asks for neither keeps the rule it had, so the Archipelago world file did not change. `ruleChangesOf` sends the rules of the changed places inside the player's file, as it does for moved entrances. `bottledFindsAreFree` rebuilds the world of the file, to see what is different.
+
 ## packages/randomizer/src/world/rules/maze-rules/
 
 The race through the maze starts on the house side only. Link has to touch the woman from her right side, the side of the brothers' west door. Whoever stands inside the maze cannot pass her: each touch puts him back where he stood, on foot, in a dash and with the cape on. Two passages lead to the region of the maze without that door:
@@ -2163,7 +2184,7 @@ A price that asks for an item asks to see it, so holding it is enough. `has` mea
 
 Paying for a shelf is a requirement like any other. The wallet overlay already gates a rupee price by the wallet that can hold it; these rules extend the same idea to the other currencies, so a progression item behind a price the file can never pay is out of logic and the fill puts something else there. Rupees ask for a wallet rung that holds the price at once (rupees are farmable between purchases, so holding it once is the real constraint). Arrows ask for an arrow capacity that holds the price, which on the empty rung is none; bombs ask the same of the bomb bag. Hearts ask for enough heart containers to pay and still be alive, so the price plus one; a heart price is never the last heart. Item: the named item, in hand; it is shown and handed back, so there is no capacity to read and no stock to refill.
 
-A bottle asks for as many bottles as the demand counts, to carry the content in, and, for a potion, the hut that sells it. A pond rung may ask for several at once and they are handed over together, so one bottle does not pay a demand of four. A price with no count of its own asks for one bottle. Paying hands the content over, and a restocked shelf asks for it again, so a repeated price needs a repeatable source: a fairy and a bee are caught in the world, but a potion is bought from one hut, and a file that cannot reach it can pay such a price at most once. The scope rule has already made sure the content is still on sale; this is the second half, that the seller can be got to. The wallet reading stays a single cauldron price however many bottles are asked for, because they are filled one at a time and rupees are farmable between refills. Reaching the seller is the same reading the meter rules make of that region, so the two agree by construction.
+A bottle asks for as many bottles as the demand counts, to carry the content in, and, for a potion, the hut that sells it. A pond rung may ask for several at once and they are handed over together, so one bottle does not pay a demand of four. A price with no count of its own asks for one bottle. Paying hands the content over, and a restocked shelf asks for it again, so a repeated price needs a repeatable source: a fairy and a bee are caught in the world (`bottled-finds/`), but a potion is bought from one hut, and a file that cannot reach it can pay such a price at most once. The scope rule has already made sure the content is still on sale; this is the second half, that the seller can be got to. The wallet reading stays a single cauldron price however many bottles are asked for, because they are filled one at a time and rupees are farmable between refills. Reaching the seller is the same reading the meter rules make of that region, so the two agree by construction.
 
 What the bottle count can see is the bottle count the magic-meter rule already reads, held to the four the game has slots for. There is no bottle capacity family and no upgrade ladder, so the bottles themselves are the capacity, and four is why the demand stops end there. What it cannot see is whether a bottle is full: nothing in the state tracks contents, so it reads vessels, and the content half of the rule says the player can fill them. A demand of one reads as it always has: holding a usable bottle already means the count is at least one.
 
@@ -2430,6 +2451,12 @@ Which recorded event each of the game's story gates reads, and what the count ga
 
 The default story gates: the story as the game tells it. The scenes read their recorded event, the counts are the original numbers. A snapshot with no row reads the same way.
 
+## packages/randomizer/src/world/fill/world-game/check-as-played.ts
+
+The last look at a finished local seed. The seed is played through once more from the stored placement alone, in the world the tracker builds from it. When that play through cannot reach the goal, or leaves a check shut that the chosen accessibility promises, the attempt fails and the next one starts. The check before it (`verified-locations-of.ts`) reads the world of the fill. The two worlds are built from the same rules, and this look keeps a difference between them from ever reaching a player.
+
+A room has the same end in Archipelago: it plays all worlds through with the rules in the players' files. It refuses a room that cannot be won. A check that never opens is only a warning there.
+
 ## packages/randomizer/src/world/fill/stuck-choices/
 
 - Asks whether a chosen dungeon prize is needed to reach itself, with every other item in hand. The prizes left to the seed are drawn as the generator draws them, as often as it tries (`PRIZE_DRAWS`), because one that has a single place left can lock itself just the same. The form and the generator say the same sentence.
@@ -2450,6 +2477,7 @@ The default story gates: the story as the game tells it. The scenes read their r
 The Tricks part of the options. The ids are those of `TRICKS` in `packages/features/src/tricks/`, the one list the tricks page of the settings shows too.
 
 - A group is a switch, and `<group>-which` holds the tricks that stay in it. Everything is ticked from the start, so turning a group on asks for all of it.
+- The two tricks that need a fairy in a bottle drop out when the Net cannot catch fairies.
 - `tricksOf` answers undefined when no trick is asked for. Then no passage, rule or placement field is added, and the seed is the one it was before.
 - What a chosen trick does to the game settings is in `packages/features/src/tricks/`: `trickLocksOf` names the bug fixes that must stay off and the switches that must be on. The app stores the switches with the other settings a seed freezes, and holds the bug fixes when the settings of the profile are read.
 

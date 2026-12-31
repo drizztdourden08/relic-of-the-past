@@ -27,7 +27,7 @@ export {
   pondAskMaxKeyOf, pondAskMinKeyOf,
 } from './pond-ask-keys';
 export { askOfSetting, parsePondAsk, pondAskValuesOf } from './pond-ask-from-snapshot';
-export { demandCandidatesOf, pickDemandItem } from './pond-demand-item';
+export { demandCandidatesOf } from './pond-demand-item';
 export { isDemandableItem } from './pond-demand-eligibility';
 export { HOLDABLE_CATEGORIES, UNHELD_ITEMS } from './holdable-items.constants';
 export { DEMAND_ITEM_ORDER, DEMAND_ITEM_RANK } from './pond-demand-order';
