@@ -13,7 +13,7 @@ const usePictureEffects = (params: PictureEffectsParams): void => {
   const roomWaterRef = useRef<RoomWater | null>(null), shared = { status, canvasKey, canvasRef };
   const pictureNow = useHdGround({ ...shared, isWanted: hasGround, fxCanvasRef, groundCanvasRef });
   useHdWaterFeed({ status, canvasKey, isWanted: hasWater });
-  useShadowCastingLoop({ ...shared, isWanted: hasLight, pictureNow, shadowCanvasRef, roomWaterRef });
+  useShadowCastingLoop({ ...shared, isWanted: hasLight, pictureNow, groundCanvasRef, shadowCanvasRef, roomWaterRef });
   useHdWaterLoop({ ...shared, isWanted: hasWater, pictureNow, shadowCanvasRef, waterCanvasRef, roomWaterRef });
   useHdWeatherLoop({ ...shared, isWanted: hasWeather, pictureNow, waterCanvasRef, weatherCanvasRef });
 };

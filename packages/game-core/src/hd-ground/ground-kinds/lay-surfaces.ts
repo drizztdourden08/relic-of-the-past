@@ -14,19 +14,20 @@ const inkLands = ({ palette, facts }: KindsDraft): Uint8Array => {
 };
 
 const landReader = (draft: KindsDraft): ((at: number) => number) => {
-  const { kinds, entries, looks, cols, width } = draft, lands = inkLands(draft);
+  const { kinds, entries, clean, looks, cols, width, surface: { growth } } = draft, lands = inkLands(draft);
   const hasThicket = Uint8Array.from(looks, ({ surface }) => (GROWTH_INKS.has(surface) ? 1 : 0));
   return (at) => {
     const kind = kinds[at];
     if (kind === KIND.none || kind === KIND.solid) return UNKNOWN_LAND;
     const cell = Math.floor(at / width / TILE_PX) * cols + Math.floor((at % width) / TILE_PX);
-    return hasThicket[cell] ? LAND.thicket : lands[entries[at] ?? 0] ?? UNKNOWN_LAND;
+    const ink = clean[at] ?? 0, isLaidThicket = growth !== null && ink !== entries[at] && (ink === growth.ink || ink === growth.dark);
+    return hasThicket[cell] || isLaidThicket ? LAND.thicket : lands[ink] ?? UNKNOWN_LAND;
   };
 };
 
 const laySurfaces = (draft: KindsDraft): KindsStep => {
-  const { width, entries, palette, surface, around } = draft;
-  const own: SurfaceDraft = { width, entries, palette, bytes: surface.bytes, from: around ? [around.box.left * TILE_PX, around.box.top * TILE_PX] : [0, 0] };
+  const { width, clean, palette, surface, around } = draft;
+  const own: SurfaceDraft = { width, entries: clean, palette, bytes: surface.bytes, from: around ? [around.box.left * TILE_PX, around.box.top * TILE_PX] : [0, 0] };
   const makers = [() => markWaterline(own), () => numberStones(own), () => layLand(own, landReader(draft))];
   let step: SurfaceStep | null = null;
   return () => {

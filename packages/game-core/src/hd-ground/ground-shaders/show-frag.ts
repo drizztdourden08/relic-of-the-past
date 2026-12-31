@@ -6,6 +6,7 @@ uniform sampler2D u_picture;
 uniform usampler2D u_mask;
 uniform usampler2D u_shown;
 uniform usampler2D u_entries;
+uniform usampler2D u_clean;
 uniform sampler2D u_baked;
 uniform sampler2D u_tones;
 uniform sampler2D u_palette;
@@ -59,14 +60,16 @@ void main() {
   o_color = vec4(color, 1.0);
   uvec2 owner = texelFetch(u_mask, frame, 0).rg;
   int tone = at == inside(at) ? toneOf(at, frame, owner) : 0;
-  uint shown = texelFetch(u_shown, frame, 0).r;
-  if (tone == 0 || (owner.r <= 2u && shown != texelFetch(u_entries, at, 0).r)) {
+  uint shown = texelFetch(u_shown, frame, 0).r, clean = texelFetch(u_clean, inside(at), 0).r;
+  bool isLaid = owner.r <= 2u && at == inside(at) && clean != texelFetch(u_entries, at, 0).r;
+  if ((tone == 0 && !isLaid) || (owner.r <= 2u && shown != texelFetch(u_entries, inside(at), 0).r)) {
     if (u_isFirst < 0.5) discard;
     return;
   }
   vec3 before = texelFetch(u_palette, ivec2(int(shown), 0), 0).rgb;
   float share = distance(color, before * u_bright) > 0.03 ? u_mixed : 1.0;
-  vec3 after = toneAt(tone - 1) * (owner.r <= 2u ? shadeAt(at, frame) : 1.0);
+  vec3 ground = tone == 0 ? texelFetch(u_palette, ivec2(int(clean), 0), 0).rgb : toneAt(tone - 1);
+  vec3 after = ground * (owner.r <= 2u ? shadeAt(at, frame) : 1.0);
   o_color.rgb = clamp(color + (after - before) * u_bright * share, 0.0, 1.0);
 }
 `;

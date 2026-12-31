@@ -22,6 +22,7 @@ interface GroundBake {
   height: number;
   kinds: WebGLTexture;
   entries: WebGLTexture;
+  clean: WebGLTexture;
   surface: WebGLTexture;
   hasSand: boolean;
   parts: GroundParts;
