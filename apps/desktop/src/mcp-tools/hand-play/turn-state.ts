@@ -5,8 +5,8 @@ import { HEALTH_PER_HEART } from './link-bytes.constants';
 import { NEAREST_COUNT } from './play-turn.constants';
 import { bossFight } from './fight/boss-fight';
 import { heldBy } from './held-by';
+import { liveName } from './live-name';
 import { readLiveScreen } from './read-live-screen';
-import { spriteName } from './sprite-name';
 import { statusValue } from './status-value';
 
 const nearest = <Thing>(things: readonly Thing[], at: (thing: Thing) => Point, link: Point): Thing[] => {
@@ -16,7 +16,7 @@ const nearest = <Thing>(things: readonly Thing[], at: (thing: Thing) => Point, l
 
 const spritesNear = (core: DevCore, link: Point): unknown[] =>
   nearest(readLiveSprites(core), (sprite) => sprite.world, link)
-    .map(({ type, world, health, hostile }) => [spriteName(type) ?? type, world.x, world.y, health, ...(hostile ? ['hostile'] : [])]);
+    .map(({ slot, type, world, health, hostile }) => [liveName(core, { slot, type }) ?? type, world.x, world.y, health, ...(hostile ? ['hostile'] : [])]);
 
 const exitsNear = (core: DevCore, link: Point): unknown => {
   try {

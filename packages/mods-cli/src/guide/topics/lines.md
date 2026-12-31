@@ -23,6 +23,7 @@ A line is one text, or a list of pages. The player presses a button between two 
 - {{limit line}} for one line.
 - A key of another language has to stand in `lines/en.json`. A line that is missing in a language is shown in English.
 - Letters with accents work for the languages of the app. For Japanese write `lines/ja.json`. Without it the English line is shown in capitals, and the check names the signs that are missing there.
+- The font has few free places for the letters and signs the game does not have. The three rows of one box can show 29 different ones in a US game and 16 in a European one. A sign such as `:`, `;` or `%` takes one of these places as soon as any line of a mod uses it. A letter that finds no place is shown without its accent.
 - There are no gaps such as `{n}`, no colours and no question with a choice. For a price that a setting changes, write one line for each price.
 
 `game.say('hello')` opens the box with this line. It is a move, so wait for `game.free`:
