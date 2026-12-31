@@ -19,5 +19,5 @@ export { stateChanged } from '../../ui-bridge-diff';
 export { parseGameUIBuffer } from '../../ui-bridge-parser';
 export { stopUIBridge } from '../../ui-bridge/stop-ui-bridge';
 export { uiBridgeState } from '../../ui-bridge/ui-bridge-state';
-export { createHoleRenderer, createLandPictures, createLiveHoles, createPlaces, createSeamMist, fluidParts, MOST_SCREENS, openSecondCore, shownLands } from '../../fluid';
+export { createFloorBelow, createHoleRenderer, createLandPictures, createLiveHoles, createPlaces, createSeamMist, floorBelow, fluidParts, MOST_SCREENS, openSecondCore, shownLands } from '../../fluid';
 export type { FluidHost, HoleRenderer, HoleScene, LandPicture, LandPictures, LiveHoles, SecondCore, TrueCore } from '../../fluid';

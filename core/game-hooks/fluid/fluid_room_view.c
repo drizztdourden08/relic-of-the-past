@@ -15,7 +15,7 @@ FluidRect Fluid_RoomRect(uint16 room) {
 // there.
 FluidRect Fluid_ShownPart(void) {
   const FluidRect room = Fluid_RoomRect(dungeon_room_index);
-  if (Fluid_IsWalkingIn()) return room;
+  if (Fluid_IsWalkingIn() || Fluid_ShowsWholeRoom()) return room;
   const int across = quadrant_fullsize_x >> 1, down = quadrant_fullsize_y >> 1;
   const int left = clampi(room_bounds_x.v[across], room.x, room.x + room.w), top = clampi(room_bounds_y.v[down], room.y, room.y + room.h);
   const int right = clampi(room_bounds_x.v[across + 2] + kPictureWidth, left, room.x + room.w);

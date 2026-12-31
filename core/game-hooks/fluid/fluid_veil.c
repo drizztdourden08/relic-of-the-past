@@ -4,7 +4,7 @@
 #include "../game_hooks_internal.h"
 #include "fluid_sight.h"
 
-enum { kQuarter = 256, kMostParts = 8 };
+enum { kQuarter = 256, kMostParts = 8, kFirstLine = 1 };  // the hardware shows a background from its second line on
 
 typedef struct {
   int left, right, share;
@@ -28,7 +28,7 @@ void Fluid_VeilLine(uint32 *line, const uint16 *shown, const uint8 *owner, int r
   const Ppu *ppu = g_zenv.ppu;
   int view_x, view_y;
   Fluid_ViewPlace(&view_x, &view_y);
-  const int left = view_x - ppu->extraLeftRight, y = view_y - ppu->extraTopBottom + row;
+  const int left = view_x - ppu->extraLeftRight, y = view_y - ppu->extraTopBottom + row + kFirstLine;
   FluidRect room = Fluid_RoomRect(dungeon_room_index);
   Part parts[kMostParts];
   int count = 0;

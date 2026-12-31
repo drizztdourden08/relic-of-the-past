@@ -109,6 +109,12 @@ int WasmFluidSleepInArea(int area, int x, int y) {
   return kDevTp_Ok;
 }
 
+void Fluid_SleepOnTheWay(bool on) {
+  s_sleep = kSleep_No, s_loading = on;
+}
+
+void Fluid_SleepAhead(void) { FallAsleep(kSleep_Ahead); }
+
 // Where the player stands to walk out on a side, |way| the first cell of the doorway along it.
 static void StandInWay(int side, int way, int *x, int *y) {
   const int along = way * 8;
@@ -123,7 +129,7 @@ int WasmFluidSleepInRoom(int side) {
   static const uint8 kPress[kFluid_Sides] = { 128, 64, 32, 16 }, kFacing[kFluid_Sides] = { 3, 2, 1, 0 };
   int x, y, frames = 0;
   g_wanted_gate_words[0] |= kFeatures0_DeveloperTools;
-  s_sleep = kSleep_No, s_loading = true;
+  Fluid_SleepOnTheWay(true);
   memset(sprite_state, 0, kFluid_Sprites);
   StandInWay(side, Fluid_WayOf(side), &x, &y);
   if (WasmDevPlaceLink(x, y, kFacing[side], kDevTpFlag_Force | (link_is_on_lower_level ? kDevTpFlag_LayerLower : kDevTpFlag_LayerUpper)) != kDevTp_Ok) return -1;

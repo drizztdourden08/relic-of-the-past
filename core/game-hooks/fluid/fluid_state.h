@@ -39,6 +39,8 @@ void Fluid_ViewMove(int x, int y);  // the picture stays, the world under it is 
 
 // fluid_sleep.c
 bool Fluid_IsSleeping(void);
+void Fluid_SleepOnTheWay(bool on);  // the copy is loading a place, nothing of the fluid world acts in it
+void Fluid_SleepAhead(void);        // it stands there as loaded
 
 // fluid_left.c: what stood where when the player left a place, and the walk home of what lived there
 typedef struct {

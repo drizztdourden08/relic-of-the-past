@@ -22,6 +22,8 @@ The sleeping places are laid into a buffer of the true core (`WasmFluidUnder`), 
 
 The second byte of a pixel in the light's mask names a figure by its place in the list. Figures of several pictures are numbered on (`shift-names`, `Fluid_MergeLight`).
 
+The hardware shows a background from its second line on: the first row of a picture is the world row below the view's own. So a place's rectangle is raised by one row before it is laid (`raised`).
+
 Behind a door the old place is a cover over the new one (`fluid_cover.c`). It opens around Link and sinks into black.
 
 ## The view

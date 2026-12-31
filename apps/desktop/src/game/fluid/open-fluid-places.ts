@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { createLandPictures, createPlaces, createSeamMist, openSecondCore } from '@rotp/game-core';
+import { createFloorBelow, createLandPictures, createPlaces, createSeamMist, openSecondCore } from '@rotp/game-core';
 import type { EmscriptenModule, TrueCore } from '@rotp/game-core';
 import { log } from '../../log-bus';
 import { isMobileHost } from '../../platform/is-mobile-host';
@@ -22,7 +22,8 @@ const openFluidPlaces = async (module: EmscriptenModule, parts: number): Promise
     if (painter === undefined || opening.of !== module) return;
     const core = trueCoreOf(module), flags = (): number => core.call('WasmGetPpuRenderFlags');
     const pictures = createLandPictures({ core, second: painter, flags, mostScreens });
-    const places = createPlaces({ core, seconds, pictures, isOpen: () => true, flags }), mist = createSeamMist((right, down) => { core.call('WasmSeamMistDrift', right, down); });
+    const below = createFloorBelow({ core, second: painter, flags });
+    const places = createPlaces({ core, seconds, pictures, below, isOpen: () => true, flags }), mist = createSeamMist((right, down) => { core.call('WasmSeamMistDrift', right, down); });
     module.fluidHost = {
       ...places,
       beforePicture: () => {

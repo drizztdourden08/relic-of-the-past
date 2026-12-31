@@ -14,10 +14,11 @@ import { overlap } from './overlap';
 import { paintSleeper } from './paint-sleeper';
 import { pictureNow } from './picture-now';
 import { MOST_AT_ONCE, PIXEL, ROOM_PLACES } from './places.constants';
+import { raised } from './raised';
 import type { Cover, FluidHost, Frame, PictureNow, Sleeper } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
-  const { core, seconds, pictures, flags } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
+  const { core, seconds, pictures, below, flags } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
   const now: { isDark: boolean; isNew: boolean; left: Sleeper | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
   const drawCover = (picture: PictureNow, { sleeper, x, y }: Cover): void => {
@@ -34,7 +35,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   };
 
   const drawLand = (place: number, picture: PictureNow, frame: Frame): void => {
-    const { rect } = picture, part = overlap(rect, areaRect(place)), sleeper = sleepers.at(place);
+    const { rect } = picture, part = overlap(rect, raised(areaRect(place))), sleeper = sleepers.at(place);
     if (part === null) return;
     if (sleeper) paintSleeper(sleeper, picture, { x: 0, y: 0, flags: flags() });
     const source = sleeper ? liveSource(sleeper.core, sleeper.pixels, rect) : pictures.of(place);
@@ -42,7 +43,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   };
 
   const drawRooms = (picture: PictureNow, frame: Frame): void => sides.shown().forEach(({ sleeper, x, y, part: shown }) => {
-    const part = overlap(picture.rect, shown);
+    const part = overlap(picture.rect, raised(shown));
     if (part === null) return;
     paintSleeper(sleeper, picture, { x, y, flags: flags() });
     layUnder({ core, source: liveSource(sleeper.core, sleeper.pixels, picture.rect), picture: picture.rect, part, ...frame });
@@ -60,8 +61,14 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     core.call('WasmFluidUnderReady', 1);
   };
 
-  const prepare = (picture: PictureNow): boolean =>
-    (picture.place >= ROOM_PLACES ? sides : neighbours).prepare(picture, now.cover?.sleeper.place ?? null);
+  const prepare = (picture: PictureNow): boolean => {
+    const covering = now.cover?.sleeper.place ?? null;
+    if (picture.place < ROOM_PLACES) {
+      below.rest();
+      return neighbours.prepare(picture, covering);
+    }
+    return below.step(picture) || sides.prepare(picture, covering);
+  };
 
   const beforePicture = (): void => {
     const picture = pictureNow(core), isFirst = now.isDark || now.isNew;
@@ -70,6 +77,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     if (now.cover !== null) drawCover(picture, now.cover);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);
+      below.rest();
       now.isDark = true;
       return;
     }
