@@ -1,8 +1,5 @@
 /* @layer renderer-components @kind style */
 .gba-settings {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
   padding: var(--space-lg);
   overflow-y: auto;
   flex: 1;

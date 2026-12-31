@@ -10,7 +10,6 @@ const FEATURE_FLAGS = {
   turnWhileDashing:       4,
   mirrorToDarkworld:      8,
   collectItemsWithSword:  16,
-  breakPotsWithSword:     32,
   disableLowHealthBeep:   64,
   skipIntroOnKeypress:    128,
   showMaxItemsInYellow:   256,
@@ -98,7 +97,7 @@ const NATIVE_MESSAGE_SESSION_GATES = [
 ] as const satisfies readonly SessionGate[];
 
 const UNREGISTERED_QUALITY_OF_LIFE_KEYS = [
-  'turnWhileDashing', 'mirrorToDarkworld', 'collectItemsWithSword', 'breakPotsWithSword',
+  'turnWhileDashing', 'mirrorToDarkworld', 'collectItemsWithSword',
   'disableLowHealthBeep', 'skipIntroOnKeypress', 'showMaxItemsInYellow', 'moreActiveBombs',
   'carryMoreRupees', 'miscBugFixes', 'gameChangingBugFixes', 'cancelBirdTravel', 'dimFlashes',
   'disableTelepathy',

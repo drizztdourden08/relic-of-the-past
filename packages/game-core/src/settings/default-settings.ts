@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
-import { ALL_PICTURE_PARTS, DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS, PATH_DEFAULTS, TRACKER_DEFAULTS } from '@rotp/features';
+import { ALL_PICTURE_PARTS, DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS, GBA_DEFAULTS, PATH_DEFAULTS, TRACKER_DEFAULTS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
@@ -72,7 +72,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   itemSwitchLRLimit: false,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
-  breakPotsWithSword: false,
+  breakPotsWithSword: [],
   disableLowHealthBeep: false,
   skipIntroOnKeypress: true,
   disableTelepathy: false,
@@ -112,7 +112,6 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightHour: 12,
   lightDayMinutes: 24,
   seasons: 'off',
-  seasonLeaves: true,
   hdGround: false,
   hdWater: false,
   pictureParts: ALL_PICTURE_PARTS,
@@ -217,6 +216,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   trackerEnabled: true,
   ...PATH_DEFAULTS,
   ...TRACKER_DEFAULTS,
+  ...GBA_DEFAULTS,
   ...CUT_CONTENT_DEFAULTS,
   ...ORIGINAL_QUIRK_DEFAULTS,
   ...FLUID_WORLD_DEFAULTS,

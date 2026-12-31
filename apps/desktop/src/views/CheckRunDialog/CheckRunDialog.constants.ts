@@ -19,6 +19,7 @@ const checkRunWords = (t: I18n['t']): CheckRunWords => ({
     states: t('widgets:timer.chip.states'),
     turbo: t('widgets:timer.chip.turbo'),
     cheats: t('widgets:timer.chip.cheats'),
+    mods: t('widgets:timer.chip.mods'),
     'dev-tools': t('widgets:timer.chip.dev-tools'),
     'save-edited': t('widgets:timer.chip.save-edited'),
     'started-late': t('widgets:timer.chip.started-late'),

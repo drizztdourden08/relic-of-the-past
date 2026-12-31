@@ -14,9 +14,9 @@ const ownLift = ({ left, right, top, bottom }: SideLifts, col: number, row: numb
 };
 
 const rimmedGrid = (parts: readonly [LandPart, ...LandPart[]], look: RimLook): WideLevels | undefined => {
-  const [{ area, pixels }] = parts, own = joinedLevelsOf(area), slope = levelSlopeOf(area), size = pixels.cols + 2 * RIM_TILES;
+  const [{ area, pixels }] = parts, own = joinedLevelsOf(area, pixels.attributes), slope = levelSlopeOf(area), size = pixels.cols + 2 * RIM_TILES;
   if (own?.size !== pixels.cols || !slope) return undefined;
-  const known = new Map(parts.map((part) => [part.area, { levels: joinedLevelsOf(part.area), slope: levelSlopeOf(part.area) }])), lifts = new Float32Array(size * size), isSolved = new Uint8Array(size * size);
+  const known = new Map(parts.map((part) => [part.area, { levels: joinedLevelsOf(part.area, part.pixels.attributes), slope: levelSlopeOf(part.area) }])), lifts = new Float32Array(size * size), isSolved = new Uint8Array(size * size);
   const cells = Array.from({ length: size * size }, (_, cell) => {
     const { part, col, row, isReal } = look(cell % size, Math.floor(cell / size)), { levels, slope: theirs } = known.get(part.area) ?? {}, at = row * part.pixels.cols + col, level = levels?.cells[at] ?? null;
     const lift = theirs?.lifts[at] ?? 0, mine = part.area === area ? lift : ownLift(slope.sides, (cell % size) - RIM_TILES, Math.floor(cell / size) - RIM_TILES, pixels.cols);

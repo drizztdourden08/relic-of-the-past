@@ -58,12 +58,12 @@ const createJoinedWater = (): JoinedWater => {
   return {
     isShown: () => now.window !== null,
     rest,
-    prepare: (core) => look(core, landsAround(SEEN_BESIDE.near + BESIDE_WINDOW)),
+    prepare: (core) => look(core, landsAround(SEEN_BESIDE.water + BESIDE_WINDOW)),
     follow: ({ core, left, top }: WaterLook) => {
-      const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      const beside = landsAround(SEEN_BESIDE.water + BESIDE_WINDOW), wanted = [core.area, ...beside];
       layersReady.set('water', (area) => known.has(area));
       look(core, beside);
-      now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'near', now.window);
+      now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'water', now.window);
       const place = placeOver(now.window, wanted);
       return { places: place ? [place] : [], shores: [...known.values()].filter(({ area }) => wanted.includes(area)).map(({ home, cols, rows }) => ({ home, width: cols * TILE_PX, height: rows * TILE_PX })) };
     },

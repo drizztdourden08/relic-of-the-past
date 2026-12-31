@@ -42,16 +42,8 @@ enum {
   kHeader_FromArea,
   kHeader_IsFromBig,
   kHeader_FrontShift,
+  kHeader_RoomKinds,
   kHeader_Words,
-};
-
-enum {
-  kModuleDungeon = 7,
-  kModuleInterface = 14,
-  // The black circle that closes as Link leaves; the room is still the one he stands in.
-  kModuleCircle = 15,
-  // The fall through a hole outdoors; the room below is loaded before Link lands in it.
-  kModuleFall = 17,
 };
 
 // What the game itself does about the light of a room.
@@ -93,12 +85,6 @@ static int RoomLight(void) {
   return kRoomLight_Dark | (hdr_dungeon_dark_with_lantern ? kRoomLight_LampCone : 0) | (dung_num_lit_torches ? kRoomLight_Torches : 0);
 }
 
-static bool NamesRoom(void) {
-  return (g_light_scene_flags & kLightScene_Rooms) && player_is_indoors
-      && (main_module_index == kModuleDungeon || main_module_index == kModuleInterface
-          || main_module_index == kModuleCircle || main_module_index == kModuleFall);
-}
-
 // Where and when the drawn picture is. Kept with the frame, because a loaded state changes the memory a
 // moment before the first picture of it is drawn.
 void LightScene_KeepPlace(const Ppu *ppu) {
@@ -110,7 +96,7 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Area] = ShownArea();
   s_header[kHeader_IsBig] = BYTE(overworld_area_is_big) != 0;
   s_header[kHeader_Pendants] = link_which_pendants;
-  s_header[kHeader_Room] = NamesRoom() ? dungeon_room_index : -1;
+  s_header[kHeader_Room] = g_light_scene_flags & kLightScene_Rooms ? ShownRoom() : -1;
   s_header[kHeader_RoomLight] = RoomLight();
   s_header[kHeader_Facing] = link_direction_facing >> 1;
   s_header[kHeader_Darkness] = dung_want_lights_out ? overworld_fixed_color_plusminus : 0;
@@ -151,6 +137,8 @@ int WasmLightSceneFrame(void) {
   // cannot show them either.
   s_header[kHeader_RoomTiles] = (int32)(uintptr_t)dung_bg2;
   s_header[kHeader_RoomAttributes] = (int32)(uintptr_t)attributes_for_tile;
+  // What may be walked on, both floors. The host reads only the open ways to the next rooms from it.
+  s_header[kHeader_RoomKinds] = (int32)(uintptr_t)dung_bg2_attr_table;
   const LightPlain *plain = LightPlain_Last();
   s_header[kHeader_Plain] = plain->fresh ? (int32)(uintptr_t)plain->data : 0;
   s_header[kHeader_IsFresh] = mask->fresh && mask->data != NULL;

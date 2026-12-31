@@ -29,7 +29,7 @@ const createJoinedRainGround = (): JoinedRainGround => {
       Object.assign(now, { window: null, ground: null });
     },
     follow: (core: CoreLightFrame) => {
-      const view = placeSources.view(), all = [core.area, ...landsAround(SEEN_BESIDE.near + BESIDE_WINDOW)];
+      const view = placeSources.view(), all = [core.area, ...landsAround(SEEN_BESIDE.rainGround + BESIDE_WINDOW)];
       now.turn += 1;
       const missing = all.find((one) => !known.has(one)), area = missing ?? all[Math.floor(now.turn / LOOK_EVERY) % all.length] ?? core.area;
       const tiles = missing !== undefined || now.turn % LOOK_EVERY === 0 ? areaTilesNow(core, area, known.has(area)) : null, fresh = tiles && rainGroundOf(tiles, area);
@@ -37,7 +37,7 @@ const createJoinedRainGround = (): JoinedRainGround => {
         known.set(area, fresh);
         now.isChanged = true;
       }
-      const window = view ? windowOver(view, 'near', now.window) : now.window;
+      const window = view ? windowOver(view, 'rainGround', now.window) : now.window;
       if (window && (now.isChanged || window !== now.window || !now.ground)) now.ground = joinedCells(window, all.flatMap((one) => known.get(one) ?? []));
       Object.assign(now, { window, isChanged: false });
       return now.ground;

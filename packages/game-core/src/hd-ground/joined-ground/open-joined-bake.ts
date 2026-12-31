@@ -10,7 +10,7 @@ const openJoinedBake = (gl: WebGL2RenderingContext, { left, top, right, bottom }
   const width = right - left, height = bottom - top;
   const layer = (): Layer => createLayer(gl, width, height), wall = (): Layer => (parts.hasWalls ? layer() : createLayer(gl, 1, 1)), numbers = (isWide = false): WebGLTexture => emptyNumbers(gl, { width, height, isWide });
   return {
-    width, height, kinds: numbers(), entries: numbers(), clean: numbers(), surface: numbers(true), hasSand: false, isRoom, parts,
+    width, height, kinds: numbers(), entries: numbers(), clean: numbers(), wallInks: numbers(), surface: numbers(true), hasSand: false, hasSpikes: false, isRoom, parts,
     layers: { kind: layer(), field: layer(), land: layer(), close: layer(), rock: wall(), bent: wall(), baked: layer(), under: layer() },
   };
 };

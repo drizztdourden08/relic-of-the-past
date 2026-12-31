@@ -1578,6 +1578,8 @@ bool ZeldaRunFrame(int inputs) {
       // Must run after SyncGateWords(): the cheat gate words it reads (via CheatGate() in cheats.c)
       // need to already reflect this frame's wanted state, not whatever a save-state load restored.
       SyncCheatWram();
+      // The options of the handheld version, one byte each (core/game-hooks/handheld).
+      Handheld_Sync();
       // Same ordering requirement: reads the HUD-override gate SyncGateWords() just latched.
       HudOverride_Sync();
       // Same again: the dark-room lighting cheat tests the master cheat switch this frame.

@@ -1,7 +1,7 @@
 /* @layer renderer-stores @kind types */
 import type { ModValue, ReadMod } from '@rotp/mods';
 
-type ModStop = { kind: 'fault' | 'unknown-page'; detail: string } | { kind: 'silent' };
+type ModStop = { kind: 'fault' | 'unknown-page'; detail: string } | { kind: 'silent' } | { kind: 'too-slow' };
 
 type ModValues = Readonly<Record<string, ModValue>>;
 

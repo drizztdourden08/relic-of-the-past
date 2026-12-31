@@ -21,6 +21,7 @@ const PART_GROUPS = {
   groundStone: 'ground',
   groundFloors: 'ground',
   groundWalls: 'ground',
+  groundSpikes: 'ground',
   waterOpen: 'water',
   waterFalls: 'water',
   waterPools: 'water',
@@ -33,9 +34,13 @@ const PART_GROUPS = {
   wetGround: 'weather',
   lightning: 'weather',
   groveRays: 'weather',
+  wind: 'seasons',
+  leaves: 'seasons',
+  winter: 'seasons',
+  darkWinter: 'seasons',
 } as const;
 
-const GROUP_MASTERS = { light: 'postProcessingShadows', ground: 'hdGround', water: 'hdWater', weather: 'hdWeather' } as const;
+const GROUP_MASTERS = { light: 'postProcessingShadows', ground: 'hdGround', water: 'hdWater', weather: 'hdWeather', seasons: 'seasons' } as const;
 
 const PICTURE_PARTS_KEY = 'pictureParts';
 const PICTURE_PRESET_KEY = 'picturePreset';

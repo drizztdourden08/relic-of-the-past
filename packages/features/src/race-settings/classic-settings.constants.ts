@@ -1,6 +1,7 @@
 /* @layer shared-features @kind data */
 import { DIALOG_FRAME_LOOK } from '../settings/dialog-frame-look.constants';
 import { FLYING_TILES_DEFAULTS } from '../flying-tiles/flying-tiles.constants';
+import { GBA_DEFAULTS } from '../gba';
 import type { RaceSettings } from './race-settings.type';
 
 const CLASSIC_SETTINGS: RaceSettings = {
@@ -11,7 +12,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   allowDiving: false,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
-  breakPotsWithSword: false,
+  breakPotsWithSword: [],
   disableLowHealthBeep: false,
   skipIntroOnKeypress: false,
   disableTelepathy: false,
@@ -24,6 +25,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   archeryNeedsBow: false,
   wallmastersStayDefeated: false,
   groveGames: false,
+  gbaRules: GBA_DEFAULTS.gbaRules,
   walkSpeed: 1,
   ...FLYING_TILES_DEFAULTS,
   itemSwitchLR: false,
@@ -87,7 +89,6 @@ const CLASSIC_SETTINGS: RaceSettings = {
   lightHour: 12,
   lightDayMinutes: 24,
   seasons: 'off',
-  seasonLeaves: false,
   hdGround: false,
   hdWater: false,
   hideSpaceBeyondWalls: false,

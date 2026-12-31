@@ -9,6 +9,7 @@ import { SNOW_TONE } from './snow-tone';
 const SHOW_FRAG = `${SNOW_HEAD}${SHOW_HEAD}${SNOW_TONE}${SNOW_STALKS}${SNOW_LAY}
 Laid groundLaid(ivec2 at, vec2 world, uint layer, vec3 color) {
   vec4 own = snowAt(at);
+  if (int(lookAt(at).r + 0.5) == FREE) return bare();
   int stalk = layer <= GROUND_LAYER && u_amount > 0.02 && own.b < 1.5 ? stalkAt(ivec2(world), at) : 0;
   if (stalk > 0) return Laid(stalkColor(stalk), 1.0, 0.0, true);
   Laid laid = coverLaid(at, world, own, false, layer == 0u ? -10000.0 : own.g, color);

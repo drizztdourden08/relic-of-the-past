@@ -26,7 +26,7 @@ const snesSrcs = [
 
 const hookSrcs = [
   'mods/mod_gate', 'mods/mod_hooks', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'corrected_tiles', 'seam_pieces', 'seam_colors', 'seam_veil', 'seam_moat', 'corrected_tiles_draw', 'corrected_tiles_area', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
-  'fluid/fluid_world', 'fluid/fluid_border', 'fluid/fluid_body', 'fluid/fluid_ground', 'fluid/fluid_bird', 'fluid/fluid_bird_draw', 'fluid/bird_picture', 'fluid/fluid_regrow', 'fluid/smoke', 'fluid/smoke_cover', 'fluid/smoke_picture', 'fluid/fluid_view', 'fluid/fluid_lock', 'fluid/fluid_under', 'fluid/fluid_sleep', 'fluid/fluid_left', 'fluid/fluid_return', 'fluid/fluid_sound', 'fluid/fluid_host', 'fluid/fluid_light', 'fluid/fluid_cover', 'fluid/fluid_door', 'fluid/fluid_room_view', 'fluid/fluid_room', 'fluid/fluid_places', 'fluid/fluid_below', 'fluid/fluid_sight', 'fluid/fluid_veil', 'fluid/fluid_stairs', 'fluid/fluid_player', 'stream_frame',
+  'fluid/fluid_world', 'fluid/fluid_border', 'fluid/fluid_body', 'fluid/fluid_ground', 'fluid/fluid_bird', 'fluid/fluid_bird_draw', 'fluid/bird_picture', 'fluid/fluid_regrow', 'fluid/smoke', 'fluid/smoke_cover', 'fluid/smoke_picture', 'fluid/fluid_view', 'fluid/fluid_lock', 'fluid/fluid_under', 'fluid/fluid_sleep', 'fluid/fluid_left', 'fluid/fluid_return', 'fluid/fluid_sound', 'fluid/fluid_host', 'fluid/fluid_light', 'fluid/fluid_cover', 'fluid/fluid_door', 'fluid/fluid_room_view', 'fluid/fluid_room', 'fluid/fluid_places', 'fluid/fluid_below', 'fluid/fluid_sight', 'fluid/fluid_veil', 'fluid/fluid_stairs', 'fluid/fluid_player', 'stream_frame', 'mods/mod_moves',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
   'state_queries_tables', 'state_queries_rooms', 'state_queries_room_exits',
@@ -73,11 +73,12 @@ const hookSrcs = [
   'gba_dark_link', 'gba_dark_link_aim', 'gba_dark_link_entry', 'gba_dark_link_moves', 'gba_dark_link_phases',
   'gba_dark_link_attacks', 'gba_dark_link_charge', 'gba_dark_link_strike', 'gba_dark_link_draw', 'gba_dark_link_scene',
   'gba_dark_link_colours', 'gba_dark_link_swords', 'gba_dark_link_intro',
-  'gba_room_object_replay', 'gba_room_tags', 'gba_arrow_pots', 'gba_hurt_pits', 'gba_push_blocks', 'gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
+  'gba_room_object_replay', 'gba_room_tags', 'gba_hurt_pits', 'gba_push_blocks', 'gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own', 'gba_staff_roll',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'game_time', 'blow_facts', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_blades', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'next_land', 'light_scene_plain', 'light_scene_price', 'shown_area', 'light_unpaint', 'light_unpaint_map', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
+  ...readdirSync(h('handheld')).filter((name) => name.endsWith('.c')).map((name) => `handheld/${name.slice(0, -2)}`),
 ].map((f) => h(`${f}.c`));
 
 const emMain = [

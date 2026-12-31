@@ -111,7 +111,6 @@
   "profile.palace.label": "Palace of the Four Sword",
   "profile.palace.description": "Adds the extra dungeon of the GBA version.",
   "profile.palace.no-rom": "Import a GBA ROM to add the extra dungeon.",
-  "profile.palace.no-experimental": "Turn on Experimental Features to add the extra dungeon.",
   "profile.palace.vanilla": "The Vanilla preset keeps the extra dungeon off.",
   "profile.preset.enhanced": "Enhanced",
   "profile.preset.vanilla": "Vanilla",

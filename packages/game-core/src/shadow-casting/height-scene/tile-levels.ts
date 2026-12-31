@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { groundLevelsOf } from '@rotp/game-data/light-data';
+import { groundNowOf } from '@rotp/game-data/light-data';
 import type { AreaPixels } from '../area-tiles';
 import { bridgeCells } from './bridge-cells';
 import { cliffBehind } from './cliff-behind';
@@ -16,7 +16,7 @@ import { openDoorways } from './open-doorways';
 import { steepFalls } from './steep-falls';
 
 const tileLevels = (area: AreaPixels, { screenId, grid, levels, bridges = [], doorways }: GroundScreen, waterLevel: number): LevelCell[] => {
-  const ground = grid ?? groundLevelsOf(screenId);
+  const ground = grid ?? groundNowOf(screenId, area.attributes);
   if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
   const decks = bridgeCells(bridges, area.cols), isDeck = new Set(decks);
   const known = closeNotches(area, cliffBehind(ground.cells.map((cell): LevelCell => {

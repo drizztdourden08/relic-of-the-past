@@ -7,6 +7,7 @@ interface WindClock {
   shower: number;
   middle: Pair;
   seed: number;
+  isSteady: boolean;
 }
 
 interface WindAir {

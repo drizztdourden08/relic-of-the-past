@@ -91,7 +91,7 @@
   "refusal.unreadable": "De gegevens van de race kwamen niet heel aan.",
   "refusal.rules": "De regels van deze race passen niet bij deze app.",
   "refusal.rom": "Deze race is met een andere ROM gemaakt.",
-  "refusal.palace": "Deze race heeft het Paleis van het Vierzwaard. Importeer eerst een GBA-ROM.",
+  "refusal.palace": "Deze race heeft het Paleis van het Vierzwaard. Importeer eerst een GBA-ROM onder Data, ROM's.",
   "refusal.packs": "Deze pakketten ontbreken: {packs}. Haal ze uit de Hookshop.",
   "refusal.seed": "Deze app verdeelt andere voorwerpen dan de race.",
   "failure.auth-failed": "De server heeft je racesleutel niet geaccepteerd.",

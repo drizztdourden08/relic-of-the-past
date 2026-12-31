@@ -38,7 +38,7 @@
   "desc.death_link": "Dying sends everyone else in the session to their death too.",
   "desc.dungeon_prize_shuffle": "Pendants and crystals move between dungeons.",
   "desc.flute_dig_spot": "The seed picks the tile in the Haunted Grove where the shovel digs up the item. Off, it stays on its original tile.",
-  "desc.four_sword_palace": "Adds the extra dungeon of the GBA version and its five checks to the seed. Needs an imported GBA ROM and the Extra Dungeon setting.",
+  "desc.four_sword_palace": "Adds the extra dungeon of the GBA version and its checks to the seed. Needs an imported GBA ROM.",
   "desc.heart_cap": "Hearts a lower ceiling takes out of the seed come back as rupee pickups.",
   "desc.hints": "The telepathic tiles and the Dark World storytellers tell you where items are. On mixes in lines that tell nothing, Full gives only hints.",
   "desc.include_npc_checks": "Rewards from characters, bosses and story events join the shuffle.",

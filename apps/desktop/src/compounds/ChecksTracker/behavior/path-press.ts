@@ -4,9 +4,9 @@ import type { CheckRecord, CheckStatus } from '@rotp/game-data';
 import type { PathPress, TrackerPath } from './tracker-path.type';
 import { PRESS_KEYS } from './path-press.constants';
 
-const pathPress = (path: TrackerPath | undefined, check: CheckRecord, status: CheckStatus): PathPress => {
+const pathPress = (path: TrackerPath | undefined, check: CheckRecord, status: CheckStatus, tricks = ''): PathPress => {
   if (!path || status === 'completed') return {};
-  const press = (): void => path.onAsk(check.id, status !== 'blocked');
+  const press = (): void => path.onAsk(check.id, status !== 'blocked', tricks);
   return {
     role: 'button',
     tabIndex: 0,

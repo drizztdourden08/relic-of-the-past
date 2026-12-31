@@ -24,9 +24,11 @@ interface GroundBake {
   kinds: WebGLTexture;
   entries: WebGLTexture;
   clean: WebGLTexture;
+  wallInks: WebGLTexture;
   surface: WebGLTexture;
   hasSand: boolean;
   isRoom: boolean;
+  hasSpikes: boolean;
   parts: GroundParts;
   layers: Record<LayerName, Layer>;
 }

@@ -59,6 +59,7 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.groundStone', label: msg('settings-improvements:ground-stone.label'), description: msg('settings-improvements:ground-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune' },
       { key: 'pictureParts.groundFloors', label: msg('settings-improvements:ground-floors.label'), description: msg('settings-improvements:ground-floors.description'), keywords: 'floor floors room house cave dungeon boards tiles indoors' },
       { key: 'pictureParts.groundWalls', label: msg('settings-improvements:ground-walls.label'), description: msg('settings-improvements:ground-walls.description'), keywords: 'wall walls cliff cliffs rock cave dungeon masonry moss ledge border' },
+      { key: 'pictureParts.groundSpikes', label: msg('settings-improvements:ground-spikes.label'), description: msg('settings-improvements:ground-spikes.description'), keywords: 'spike spikes trap traps blade sliding sparks floor steel brass' },
     ],
   },
   {
@@ -93,7 +94,10 @@ const sections: SectionDef[] = [
     title: msg('settings-graphics:seasons.label'),
     items: [
       { key: 'seasons', label: msg('settings-graphics:seasons.label'), description: msg('settings-graphics:seasons.description'), keywords: 'season seasons summer autumn fall winter spring leaves blossom year calendar trees grass colors', control: { kind: 'choice', options: SEASON_CHOICES } },
-      { key: 'seasonLeaves', label: msg('settings-graphics:season-leaves.label'), description: msg('settings-graphics:season-leaves.description'), keywords: 'leaves leaf petals blossom wind autumn fall spring seasons ground physics' },
+      { key: 'pictureParts.leaves', label: msg('settings-improvements:leaves.label'), description: msg('settings-improvements:leaves.description'), keywords: 'leaves leaf petals blossom autumn fall spring ground' },
+      { key: 'pictureParts.winter', label: msg('settings-improvements:winter.label'), description: msg('settings-improvements:winter.description'), keywords: 'winter snow footprints flakes cold' },
+      { key: 'pictureParts.darkWinter', label: msg('settings-improvements:dark-winter.label'), description: msg('settings-improvements:dark-winter.description'), keywords: 'winter ash cinder dark world' },
+      { key: 'pictureParts.wind', label: msg('settings-improvements:wind.label'), description: msg('settings-improvements:wind.description'), keywords: 'wind breeze gust grass clouds rain' },
     ],
   },
   {

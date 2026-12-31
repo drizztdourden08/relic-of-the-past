@@ -25,7 +25,7 @@ const CheckCard = ({ check, status, item, foreignItem, picture, kind, now, leftO
   const sprite = cardSpriteOf(isEvent, shownId, foreignItem === undefined ? undefined : picture);
 
   return (
-    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={place} {...pathPress(path, check, status)}>
+    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={place} {...pathPress(path, check, status, tricks)}>
       {sprite
         ? <Image className="tracker-card__sprite" src={sprite} alt={name ?? ''} draggable={false} fallback={<CardSpritePlaceholder />} />
         : <CardSpritePlaceholder />}

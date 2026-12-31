@@ -57,6 +57,8 @@
   "ground-floors.description": "Golv i hus, grottor och hålor",
   "ground-walls.label": "Väggar och klippor",
   "ground-walls.description": "Klippor, grottväggar och hålornas murar, med lite mossa under gräset",
+  "ground-spikes.label": "Golvspikar och glidande fällor",
+  "ground-spikes.description": "Spikarna kommer upp ur rummets golv, fällorna är av stål och mässing, med gnistor vid väggen",
   "water-open.label": "Sjöar och floder",
   "water-open.description": "Vågor, ringar och spegelbilder utomhus",
   "water-falls.label": "Vattenfall",
@@ -80,5 +82,13 @@
   "lightning.label": "Blixtar",
   "lightning.description": "Åskväder lyser upp landet",
   "grove-rays.label": "Strålar i lunden",
-  "grove-rays.description": "Dämpat ljus, solstrålar och lysande prickar runt sockeln"
+  "grove-rays.description": "Dämpat ljus, solstrålar och lysande prickar runt sockeln",
+  "leaves.label": "Löv och kronblad",
+  "leaves.description": "På hösten ligger löv runt träden, på våren kronblad. Vinden, löpare, svärdet och bomber virvlar upp dem",
+  "winter.label": "Snö",
+  "winter.description": "På vintern faller snö som ligger kvar på mark, tak och träd, och alla lämnar spår i den",
+  "dark-winter.label": "Mörka världens aska",
+  "dark-winter.description": "På vintern faller mörk aska i Mörka världen och virvlar upp vid varje steg",
+  "wind.label": "Växlande vind",
+  "wind.description": "Styrka och riktning ändras varje timme, och vindbyar drar genom gräs, löv, regn, moln och snö. Av: en lätt bris förblir alltid densamma"
 }

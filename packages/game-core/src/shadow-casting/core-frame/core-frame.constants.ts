@@ -2,9 +2,9 @@
 const HEADER = {
   mask: 0, width: 1, height: 2, cast: 4, castCount: 5, vram: 6, cgram: 7, groundTiles: 8, attributes: 9, brightness: 10,
   stage: 11, overlay: 12, mainModule: 13, submodule: 14, area: 15, isBig: 16, isFresh: 17, pendants: 18,
-  room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26, fromArea: 27, isFromBig: 28, frontShift: 29,
+  room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26, fromArea: 27, isFromBig: 28, frontShift: 29, roomKinds: 30,
 } as const;
-const HEADER_WORDS = 30;
+const HEADER_WORDS = 31;
 const FULL_BRIGHTNESS = 15;
 const FRONT_BIT = 0x2000;
 const TILE_NUMBER = 0x1ff;
@@ -17,7 +17,7 @@ const LAMP_CIRCLE: ReadonlySet<number> = new Set([298, 299, 301, 302, 303, 314, 
 const NEXT_LAND = { tiles: 0, withoutShadows: 1, vram: 2, cgram: 3, isBig: 4, corrected: 5 } as const;
 const NEXT_LAND_WORDS = 6;
 const CORRECTED = { count: 0, places: 1, drawn: 2, bare: 3 } as const;
-const CORRECTED_BYTES = 46 * 64;
+const CORRECTED_BYTES = 50 * 64;
 const SCREEN_PX = 512;
 const FIRST_SPECIAL_AREA = 0x80;
 const CAST_FIELDS = 12;
@@ -37,6 +37,7 @@ const FEET_ROWS = 4;
 const FEET_SHARE = 0.15;
 const SPRITE_LAYER = 6;
 const RAIN_OVERLAY = 0x9f;
+const OVERLAY_BYTE = 0xff;
 const MIST_OVERLAYS: ReadonlySet<number> = new Set([0x97, 0x9d]);
 const AREA_STRIDE = 128;
 const SCREEN_TILES = 64;
@@ -79,6 +80,6 @@ export {
   DRAWN_OVER, FEET_ROWS, FEET_SHARE, FEWEST_COVERED, FLOOR_LAYERS, GROUND_LAYERS, HALF_STOREY_PX, LOOKS_BELOW, LOWER_LAYERS, LOW_PX, PLAIN_LAYER, VEIL_LAYER, SPRITE_LAYER,
   CELLS, EMPTY_TILE, FEWEST_FRONT, FRONT_BIT, LAMP_CIRCLE, SOLID_WALL, TILE_NUMBER, TILE_PICTURE, WALL_GONE,
   AIRBORNE_SPRITES, AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, DARKEST, FLAT_SPRITES, GROUND_TILE_WORDS, FULL_BRIGHTNESS, HEADER, HEADER_WORDS, IN_THE_AIR, IN_WATER_SHARE, KEPT_FLAG, LEFT_OUT_FLAG,
-  LIGHT_SCENE_FLAGS, LYING_SHARE, LYING_SPRITES, MIST_OVERLAYS, RAIN_OVERLAY, ROOM_FLOORS, ROOM_LIGHT, ROUND_SPRITES, SCREEN_TILES, SOLID_THROWN, STANDING_SHARE, STOREY_PX, STRETCH_PX, THROWN_CAST,
+  LIGHT_SCENE_FLAGS, LYING_SHARE, LYING_SPRITES, MIST_OVERLAYS, OVERLAY_BYTE, RAIN_OVERLAY, ROOM_FLOORS, ROOM_LIGHT, ROUND_SPRITES, SCREEN_TILES, SOLID_THROWN, STANDING_SHARE, STOREY_PX, STRETCH_PX, THROWN_CAST,
   VRAM_WORDS, WORLD_CAST,
 };

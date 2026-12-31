@@ -22,6 +22,7 @@
   "off.experimental": "Attiva le funzioni sperimentali per usare le mod.",
   "stop.fault": "Fermata, il suo codice ha dato un errore: {detail}",
   "stop.silent": "Fermata, non ha risposto per 10 secondi.",
+  "stop.too-slow": "Fermata, le sue regole hanno richiesto troppo tempo.",
   "problem.no-manifest": "Manca mod.json.",
   "problem.not-json": "Un file non è un JSON valido: {detail}",
   "problem.newer": "Fatta per una versione più recente dell'app: {detail}",

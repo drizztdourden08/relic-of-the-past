@@ -12,6 +12,7 @@ import { shownCanvases } from './behavior/shown-canvases';
 import { useCanvasDisplaySize } from './behavior/useCanvasDisplaySize';
 import { useCanvasBufferSize } from './behavior/useCanvasBufferSize';
 import { useEdgeGlowLoop } from './behavior/useEdgeGlowLoop';
+import { useEffectWarmup } from './behavior/useEffectWarmup';
 import { useGameBoot } from './behavior/useGameBoot';
 import { useGameViewFocus } from './behavior/useGameViewFocus';
 import { usePauseWhenAway } from './behavior/usePauseWhenAway';
@@ -61,6 +62,7 @@ const GameLayer = (props: GameLayerProps) => {
 
   useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
   usePictureEffects({ ...effects, status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef, coverCanvasRef });
+  useEffectWarmup(effects, status);
   usePictureLayers({ groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef, coverCanvasRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);

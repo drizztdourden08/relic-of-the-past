@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-stJj3v450C2csZ6B09ifqTyv/iM36FMpGYvGC8Wx1uY=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ing9SojStlsO/xviakbDuYqKBwaQRwdiPjZoQ/WFrJM=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
 <style>
 html { color-scheme: dark; accent-color: var(--c-primary); }
 html, body { height: 100%; }
@@ -27,7 +27,7 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
     addEventListener('message', async ({ data, ports: [port] }) => {
       const waiting = new Map();
       const settings = { ...data.settings };
-      const ears = { setting: new Map(), page: new Map() };
+      const ears = { setting: new Map(), page: new Map(), rules: new Map() };
       let last = 0;
       const listen = (kind, name, run) => ears[kind].set(name, [...(ears[kind].get(name) ?? []), run]);
       const ask = (method, ...args) => new Promise((resolve, reject) => {
@@ -44,12 +44,14 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
         },
         setting: ({ key, value }) => { settings[key] = value; (ears.setting.get(key) ?? []).forEach((run) => run(value)); },
         page: ({ page, value }) => (ears.page.get(page) ?? []).forEach((run) => run(value)),
+        rules: ({ name, value }) => (ears.rules.get(name) ?? []).forEach((run) => run(value)),
         ping: () => port.postMessage({ pong: true }),
       };
       const app = {
         settings: { get: (key) => settings[key], on: (key, run) => listen('setting', key, run) },
         store: { get: (key) => ask('store.get', key), set: (key, value) => ask('store.set', key, value) },
         pages: { send: (page, value) => ask('pages.send', page, value), on: (page, run) => listen('page', page, run), open: (page) => ask('pages.open', page) },
+        rules: { on: (name, run) => listen('rules', name, run) },
         notify: (text) => ask('notify', text),
         text: (key, values = {}) => fill(data.texts[key] ?? key, values),
         log: (...facts) => ask('log', facts.map(String).join(' ')),

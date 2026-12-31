@@ -43,8 +43,6 @@
   "seasons.autumn": "秋",
   "seasons.winter": "冬",
   "seasons.spring": "春",
-  "season-leaves.label": "落ち葉と花びら",
-  "season-leaves.description": "秋は木のまわりに落ち葉が、春は花びらが積もります。風に運ばれ、そばを走る者や剣のひと振り、バクダンで舞い上がります。「季節」が必要です",
   "hd-ground.label": "HD地面",
   "hd-ground.description": "地面、床、壁をゲームの色のまま描き直します。同じ模様のくり返しはなく、ものの位置は変わりません",
   "hd-water.label": "HDの水",

@@ -41,7 +41,7 @@ const createJoinedRoomGround = (): JoinedRoomGrounds => {
       store.take(parts);
       store.keep(now.recent);
       step(rooms);
-      const window = now.window = windowOver({ left, top, right: left + mask.width, bottom: top + mask.height }, 'near', now.window, ROOMS_PX);
+      const window = now.window = windowOver({ left, top, right: left + mask.width, bottom: top + mask.height }, 'ground', now.window, ROOMS_PX);
       const joined: JoinedGround = {
         window, isRoom: true,
         parts: rooms.flatMap((seen) => {

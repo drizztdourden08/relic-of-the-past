@@ -10,8 +10,13 @@ interface OverlayLoopContext {
   fxCanvas: HTMLCanvasElement;
 }
 
+type EffectName = 'ground' | 'seasons' | 'snow' | 'light' | 'water' | 'weather';
+
+type EffectArrival = () => 'building' | 'ready' | 'failed';
+
 interface CanvasOverlayLoopConfig<R extends Disposable> {
   status: string;
+  effect?: EffectName;
   isWanted?: boolean;
   isLast?: boolean;
   canvasKey: number;
@@ -23,4 +28,4 @@ interface CanvasOverlayLoopConfig<R extends Disposable> {
   onFrame: (ctx: OverlayLoopContext & { renderer: R; time: number }) => void;
 }
 
-export type { CanvasOverlayLoopConfig, Disposable };
+export type { CanvasOverlayLoopConfig, Disposable, EffectArrival, EffectName };

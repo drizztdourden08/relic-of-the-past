@@ -13,7 +13,7 @@
 struct Ppu;
 
 enum {
-  kCorrected_Rows = 46,
+  kCorrected_Rows = 50,
   // The rows of the table, then the tiles laid together for the border of the area (seam_pieces.h).
   kCorrected_AllRows = kCorrected_Rows + 96,
   kCorrected_Side = 8,

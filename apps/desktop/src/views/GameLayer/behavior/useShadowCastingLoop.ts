@@ -31,6 +31,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
 
   useCanvasOverlayLoop<LitPicture>({
     status,
+    effect: 'light',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,

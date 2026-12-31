@@ -111,7 +111,6 @@
   "profile.palace.label": "Palácio da Espada Quádrupla",
   "profile.palace.description": "Adiciona a masmorra extra da versão de GBA.",
   "profile.palace.no-rom": "Importe uma ROM de GBA para adicionar a masmorra extra.",
-  "profile.palace.no-experimental": "Ative os recursos experimentais para adicionar a masmorra extra.",
   "profile.palace.vanilla": "A predefinição Vanilla deixa a masmorra extra desativada.",
   "profile.preset.enhanced": "Aprimorado",
   "profile.preset.vanilla": "Original",

@@ -13,6 +13,14 @@ interface Opening {
   darkest?: number;
 }
 
+interface FreePart {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  inks: ReadonlySet<number>;
+}
+
 interface ThingRules {
   lay: (cell: number, depth: number) => void;
   ground: (cell: number) => void;
@@ -52,4 +60,4 @@ interface CapLine {
   tall: number;
 }
 
-export type { CapLine, Opening, ThingColumn, ThingForm, ThingProfile, ThingRules, ThingWork };
+export type { CapLine, FreePart, Opening, ThingColumn, ThingForm, ThingProfile, ThingRules, ThingWork };

@@ -28,12 +28,14 @@ interface OriginalRoom {
 }
 
 interface CoreRoom {
+  kinds: () => Uint8Array;
   index: number;
   isDark: boolean;
   hasCone: boolean;
   hasTorches: boolean;
   darkness: number;
   original: OriginalRoom | null;
+  colors: Uint16Array;
   tiles: () => AreaTiles;
 }
 
@@ -44,6 +46,7 @@ interface CoreLightFrame {
   nextTiles: (area: number) => AreaTiles | null;
   stage: number;
   isRaining: boolean;
+  hasRainLayer: boolean;
   isMisty: boolean;
   hasPendant: boolean;
   isFresh: boolean;

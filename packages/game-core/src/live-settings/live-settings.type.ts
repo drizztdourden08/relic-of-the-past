@@ -3,6 +3,7 @@ import type { GameSettings } from '@rotp/features';
 
 type LiveSettingsState = {
   settings: GameSettings | null;
+  hudPictures: boolean;
 };
 
 type LiveHides = {

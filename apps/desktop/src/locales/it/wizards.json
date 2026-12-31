@@ -111,7 +111,6 @@
   "profile.palace.label": "Palazzo della Spada Quadrupla",
   "profile.palace.description": "Aggiunge il dungeon extra della versione GBA.",
   "profile.palace.no-rom": "Importa una ROM GBA per aggiungere il dungeon extra.",
-  "profile.palace.no-experimental": "Attiva le funzioni sperimentali per aggiungere il dungeon extra.",
   "profile.palace.vanilla": "Il preset Vanilla lascia il dungeon extra disattivato.",
   "profile.preset.enhanced": "Migliorato",
   "profile.preset.vanilla": "Originale",

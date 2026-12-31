@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind types */
 import type { EmscriptenModule } from '@rotp/game-core';
+import type { CountedEngine } from '@rotp/mod-rules';
 import type { PartRecorder, ProofCore, ProofLog, ProofResult, RaceSetupCalls } from '@rotp/run-proof';
 
 interface ProofBootInput {
@@ -27,6 +28,7 @@ interface ProofJob {
   assets: Uint8Array;
   glue: string;
   core: WebAssembly.Module;
+  rules: CountedEngine | null;
 }
 
 type CoreFactory = (options: object) => Promise<ProofCore>;

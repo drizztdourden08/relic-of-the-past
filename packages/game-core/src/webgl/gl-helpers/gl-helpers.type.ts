@@ -9,4 +9,9 @@ interface DrawQuadOptions {
   count?: number;
 }
 
-export type { FBO, DrawQuadOptions };
+interface OnNeed<T> {
+  get: () => T;
+  known: () => T | null;
+}
+
+export type { DrawQuadOptions, FBO, OnNeed };

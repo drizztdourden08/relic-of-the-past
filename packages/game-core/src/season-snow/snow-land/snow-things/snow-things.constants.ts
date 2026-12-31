@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-import type { Opening } from './snow-things.type';
+import type { FreePart, Opening } from './snow-things.type';
 
 const CAPPED = /rock|boulder|mound|crag|heavy stones|pale stone|figure|sign|skull|jar|pot\b|statue|demon|pillar|stone ball|letter box|cactus|weathercock|totem|wedge|turtle head|turtle paw|owl|flower|lotus|ribs|peg|post in|bridge post|spine|tablet|barrel/i;
 const BUILDINGS = /house|shop|hut|gate|palace/i;
@@ -21,6 +21,16 @@ const OPENINGS: ReadonlyMap<string, Opening> = new Map([
   ['grave-open', { x: 6, y: 15, width: 20, height: 24, isRound: false }],
   ['dw-pyramid-hole', { x: 0, y: 0, width: 48, height: 48, isRound: false, darkest: 0.12 }],
 ]);
+const FREE_LINE = 0x59;
+const WING_INKS: ReadonlySet<number> = new Set([0x5a, 0x5c, 0x5d]);
+const GEM_INKS: ReadonlySet<number> = new Set([0x5c, 0x5d, 0x5e, 0x5f]);
+const FOOT_INKS: ReadonlySet<number> = new Set([0x5a, 0x5b, 0x5c, 0x5d]);
+const FREE_PARTS: ReadonlyMap<string, readonly FreePart[]> = new Map([
+  ['object-67', [
+    { x: 48, y: 17, width: 32, height: 11, inks: WING_INKS }, { x: 61, y: 18, width: 6, height: 10, inks: GEM_INKS },
+    { x: 57, y: 28, width: 14, height: 8, inks: FOOT_INKS }, { x: 59, y: 36, width: 10, height: 3, inks: FOOT_INKS },
+  ]],
+]);
 const VEIL = { most: 1.2, least: 0.3, perPixel: 0.28 } as const;
 
-export { AROUND, BONE, BUILDINGS, CAP, CAPPED, DEEPEST_ON, EVEN, LEDGE, LYING, OPENINGS, PLATEAU, PLATEAUS, ROUND, TERRACE, TERRACED, VEIL, WANDER };
+export { AROUND, BONE, BUILDINGS, CAP, CAPPED, DEEPEST_ON, EVEN, FREE_LINE, FREE_PARTS, LEDGE, LYING, OPENINGS, PLATEAU, PLATEAUS, ROUND, TERRACE, TERRACED, VEIL, WANDER };

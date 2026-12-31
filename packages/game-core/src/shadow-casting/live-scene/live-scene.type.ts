@@ -116,6 +116,7 @@ interface LivePlace {
   words: Uint16Array;
   pictures: Uint16Array;
   aboveWater?: Uint8Array;
+  isFlat?: boolean;
 }
 
 interface FreshTiles {

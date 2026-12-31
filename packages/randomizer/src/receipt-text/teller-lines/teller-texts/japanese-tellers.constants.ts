@@ -12,7 +12,7 @@ const JAPANESE_TELLERS: TellerTexts = {
   useful: ['小さな ものが ここに ある。 {place}。', '小さな ものは {place}。'],
   way: ['わたしが 引く 光の みちを たどれ。 行き先は {place}。', '光の みちは {place}へ。'],
   broke: ['おだいが たりない。 そろえて また 来なさい。'],
-  nothing: ['すいしょうは くらい。 今日は なにも 見えない。'],
+  nothing: ['すいしょうは くらい。 今は なにも 見えない。'],
 };
 
 export { JAPANESE_TELLERS };
