@@ -3,6 +3,7 @@
 #include "ancilla.h"
 #include "variables.h"
 #include "overworld.h"
+#include "handheld/world.h"
 
 static const uint8 kDetectTiles_tab0[] = { 8, 24, 0, 15 };
 static const uint8 kDetectTiles_tab1[] = { 0, 0, 8, 8 };
@@ -25,7 +26,7 @@ uint8 Overworld_GetTileAttributeAtLocation(uint16 x, uint16 y) {  // 80882e
   if (rv >= 0x10 && rv < 0x1C) {
     rv |= (t >> 14) & 1;
   }
-  return rv;
+  return GameHook_GraveLedge(x, y, rv);
 }
 
 void TileDetect_Movement_Y(uint16 direction) {  // 87cdcb

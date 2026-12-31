@@ -7,6 +7,7 @@
 #include "overworld.h"
 #include "tile_detect.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "gba_alttp.h"
 #include "player.h"
 #include "misc.h"
@@ -7264,7 +7265,7 @@ bool Bomb_CheckUndersideSpriteStatus(int k, Point16U *out_pt, uint8 *out_r10) { 
     return true;
 
   uint8 r10 = 0;
-  if (ancilla_tile_attr[k] == 9) {
+  if (ancilla_tile_attr[k] == 9 && !GameHook_BombLiesDry()) {
     if (sign8(--ancilla_arr22[k])) {
       ancilla_arr22[k] = 3;
       if (++ancilla_arr23[k] == 3)

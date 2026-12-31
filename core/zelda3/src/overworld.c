@@ -7,6 +7,7 @@
 #include "ancilla.h"
 #include "player.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "misc.h"
 #include "messaging.h"
 #include "player_oam.h"
@@ -2000,6 +2001,7 @@ void FluteMenu_LoadTransport() {  // 82ec39
   num_memorized_tiles = 0;
   int k = birdtravel_var1[0];
   WORD(birdtravel_var1[0]) <<= 1;
+  if (GameHook_LandAtNinth(k)) return;  // handheld/ninth_landing.c
   Overworld_LoadBirdTravelPos(k);
 }
 
@@ -3227,7 +3229,7 @@ void Overworld_GetPitDestination() {  // 9bb860
     if (--i < 0) {
       savegame_is_darkworld = 0;
       // Chris Houlihan's room
-      which_entrance = 130;
+      which_entrance = GameHook_UnknownFall(130);
       byte_7E010F = 0;
       return;
     }

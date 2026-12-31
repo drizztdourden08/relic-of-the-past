@@ -13,6 +13,7 @@
 #include "misc.h"
 #include "player_oam.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "shared_progress.h"
 #include "tagalong.h"
 #include "messaging.h"
@@ -2282,7 +2283,7 @@ const uint8 *GetDefaultRoomLayout(int i) {
 }
 
 const uint8 *GetDungeonRoomLayout(int i) {
-  return kDungeonRoom + kDungeonRoomOffs[i];
+  return GameHook_HandheldRoom(i, kDungeonRoom + kDungeonRoomOffs[i]);
 }
 
 // The 2x2 block the Ceiling object (subtype 1, index 0) paints: the void past a room's walls. Read by
@@ -2660,6 +2661,7 @@ void Dungeon_LoadRoom() {  // 81873a
   memcpy(&dung_line_ptrs_row0, kDungeon_DrawObjectOffsets_BG1, 33);
   RoomDraw_DrawAllObjects(cur_p0);  // Draw Layer 3 objects to BG2
   GameHook_SkullStatues();
+  GameHook_IcePuzzleBlocks();
 
   for (dung_load_ptr_offs = 0; dung_load_ptr_offs != 0x18C; dung_load_ptr_offs += 4) {
     MovableBlockData m = movable_block_datas[dung_load_ptr_offs >> 2];
@@ -3752,6 +3754,7 @@ void Dungeon_LoadHeader() {  // 81b564
   dung_hdr_tag[1] = hdr_ptr[6];
   GbaAlttp_FilterRoomTags(&dung_hdr_tag[0], &dung_hdr_tag[1]);
   GameHook_ArenaHeader();
+  GameHook_IcePuzzleHeader();
   dung_hdr_hole_teleporter_plane = hdr_ptr[7] & 3;
   dung_hdr_staircase_plane[0] = (hdr_ptr[7] >> 2) & 3;
   dung_hdr_staircase_plane[1] = (hdr_ptr[7] >> 4) & 3;
@@ -5656,6 +5659,7 @@ void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   if (!src_ptr)
     src_ptr = kDungeonSecrets + WORD(kDungeonSecrets[room * 2]);
   src_ptr = GameHook_RoomSecrets(room, src_ptr);
+  src_ptr = GameHook_IceRoomSecrets(room, src_ptr);
 
   int index = 0;
   for (;;) {

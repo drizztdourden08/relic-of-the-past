@@ -11,6 +11,7 @@
 #include "dungeon.h"
 #include "misc.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "player_oam.h"
 #include "sprite_main.h"
 #include "game_hooks.h"
@@ -2709,7 +2710,7 @@ void LinkItem_Shovel() {  // 87a32c
   if (!sign8(--link_delay_timer_spin_attack))
     return;
   link_var30d++;
-  link_delay_timer_spin_attack = kShovelAnimDelay[link_var30d];
+  link_delay_timer_spin_attack = GameHook_ShovelStep(link_var30d, kShovelAnimDelay[link_var30d]);
   player_handler_timer = kShovelAnimDelay2[link_var30d];
 
   if (player_handler_timer == 1) {
