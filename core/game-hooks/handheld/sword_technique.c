@@ -42,8 +42,9 @@ enum {
   kNoItemRow = 0xff,
 };
 
-/* The price of a turn, by how sparing Link is with magic. */
-static const uint8 kMagicCosts[] = {2, 2, 0};
+/* The price of a turn, by how sparing Link is with magic. The handheld version's table ends with a 0,
+   which it never reaches in play. Here quarter magic exists, and a spin without a price has no end. */
+static const uint8 kMagicCosts[] = {2, 2, 1};
 
 bool SwordTechnique_IsKnown(void) {
   switch (Handheld(kHandheld_SwordTechnique)) {

@@ -51,5 +51,5 @@ interface GbaCompanion {
 type GbaPreset = 'original' | 'cartridge' | 'everything';
 
 export type {
-  GbaCompanion, GbaControl, GbaEntry, GbaGroup, GbaHome, GbaNeed, GbaPreset, GbaSeedRole, GbaSettings, GbaStore, GbaValue, GbaValues, SharedGbaKey,
+  GbaCompanion, GbaControl, GbaEntry, GbaGroup, GbaNeed, GbaPreset, GbaSettings, GbaStore, GbaValue, GbaValues,
 };
