@@ -17,6 +17,7 @@ export { packLamps } from './pack-lamps';
 export { sceneLamps } from './scene-lamps';
 export { sceneMemory } from './scene-memory';
 export { screenObjects } from './screen-objects';
+export { skyCells } from './sky-cells';
 export { unchangedBase } from './unchanged-base';
 export { wholeScene } from './whole-scene';
 export { withSlopes } from './with-slopes';

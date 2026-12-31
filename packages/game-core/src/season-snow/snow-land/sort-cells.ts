@@ -7,6 +7,7 @@ import { leanAt } from './lean-at';
 import { riseAt } from './rise-at';
 import { clumpUp } from './clump-up';
 import { flatUp } from './flat-up';
+import { isInAir } from './is-in-air';
 import { leafUp } from './leaf-up';
 import { wildUp } from './wild-up';
 import type { CellPlace, Facing, SnowDraft } from './snow-land.type';
@@ -25,7 +26,7 @@ const isWoodsLine = ({ entries, kinds, scene, tiles }: SnowDraft, cell: number, 
 const holdsNothing = (draft: SnowDraft, cell: number): boolean => {
   if (markAt(draft, cell, MARKS.water) > 0 || markAt(draft, cell, MARKS.sky) > 0) return true;
   const tile = tileOfCell(draft, cell);
-  return valueAt(draft.tiles.isHole, tile) > 0 || isWoodsLine(draft, cell, tile) || (valueAt(draft.tiles.isByWater, tile) > 0 && isWaterInk(draft, cell)) || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
+  return valueAt(draft.tiles.isHole, tile) > 0 || isInAir(draft, cell, tile) || isWoodsLine(draft, cell, tile) || (valueAt(draft.tiles.isByWater, tile) > 0 && isWaterInk(draft, cell)) || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
 };
 
 const isThing = ({ cover, kinds, attributes, tiles, ...sized }: SnowDraft, cell: number): boolean => {
