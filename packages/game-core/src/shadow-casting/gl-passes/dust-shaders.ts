@@ -14,17 +14,23 @@ uniform float u_amount;
 uniform float u_pixel;
 uniform float u_goesOn;
 uniform sampler2D u_light;
+uniform sampler2D u_picture;
 uniform usampler2D u_mask;
 out float v_bright;
 ${LAND_PAST}
 float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float seenAt(vec2 frame) {
+  vec3 near = vec3(0.0);
+  for (int side = -1; side <= 1; side += 1) near = max(near, max(textureLod(u_picture, (frame + vec2(side, 0) * 3.0) / u_frame, 0.0).rgb, textureLod(u_picture, (frame + vec2(0, side) * 3.0) / u_frame, 0.0).rgb));
+  return smoothstep(0.02, 0.09, max(near.r, max(near.g, near.b)));
+}
 float onGround(vec2 frame, float beyond) {
   uint layer = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).r;
   vec2 sides = min(frame - u_drawn.xy, u_drawn.zw - frame);
   float inside = min(sides.x, sides.y);
   if (layer == 4u) return 0.0;
   if (u_goesOn > 0.5) return 1.0 - smoothstep(0.0, 46.0, isPast(frame) ? max(beyond, -inside) : 0.0);
-  return layer == 5u ? 0.0 : smoothstep(1.2, 8.0, inside);
+  return layer == 5u ? 0.0 : smoothstep(1.2, 8.0, inside) * seenAt(frame);
 }
 void main() {
   float speed = 0.6 + hash(a_seed + 3.0);

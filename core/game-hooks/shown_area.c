@@ -16,6 +16,10 @@ enum {
   // Up to the step in which a circle closes around Link the room stays. Then the red screen takes its place.
   kModuleGameOver = 0x12,
   kGameOver_LastInPlace = 3,
+  // Link holds his sword up beside the prize, or the player saves and quits: the room is still there.
+  kModuleVictory_Pendant = 0x13,
+  kModuleVictory_Crystal = 0x16,
+  kModuleSaveAndQuit = 0x17,
   kInterfaceDungeonMap = 3,
   // The steps of the dungeon map: before the first the room fades out, after the last it fades in again.
   kMapStep_First = 1,
@@ -35,6 +39,7 @@ int32 ShownArea(void) {
 
 static bool PlaysInRoom(uint8 module) {
   return module == kModuleDungeon || module == kModuleInterface || module == kModuleCircle || module == kModuleFall
+      || module == kModuleVictory_Pendant || module == kModuleVictory_Crystal || module == kModuleSaveAndQuit
       || (module == kModuleGameOver && submodule_index <= kGameOver_LastInPlace);
 }
 

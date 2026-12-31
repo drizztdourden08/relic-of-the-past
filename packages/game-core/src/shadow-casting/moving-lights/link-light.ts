@@ -41,7 +41,7 @@ const createLinkLight = (): LightSource => {
     const before = flame ?? { angle, x: 0, y: 0 };
     flame = goToward(isNear ? { ...before, x: before.x + moved.x * 0.5, y: before.y + moved.y * 0.5 } : before, angle, { x: 0, y: 0 }, step);
     last = { ...spot, time };
-    return { lights: [lightOf(flame, spot, at + 1)], glows: [] };
+    return { lights: [{ ...lightOf(flame, spot, at + 1), isCovered: core.room === null && link.isUnder }], glows: [] };
   };
 
   return { kinds: () => [], find };
