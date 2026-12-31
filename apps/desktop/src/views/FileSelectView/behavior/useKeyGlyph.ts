@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { keyboardGlyphPath } from '@rotp/input-mapping';
 import type { HudMenuDrawing } from '../../../compounds/HudNodeRenderer';
 import { usePressGlyph } from '../../LayoutMenuView';
-import { TYPED_GLYPHS } from '../FileSelectView.constants';
+import { ANY_KEY_GLYPH, TYPED_GLYPHS } from '../FileSelectView.constants';
 
 const useKeyGlyph = (isTyped: boolean): HudMenuDrawing['pressGlyph'] => {
   const pressGlyph = usePressGlyph();
@@ -11,7 +11,8 @@ const useKeyGlyph = (isTyped: boolean): HudMenuDrawing['pressGlyph'] => {
     if (!isTyped) return pressGlyph;
     return (press) => {
       const code = TYPED_GLYPHS[press];
-      const assetPath = code === undefined ? null : keyboardGlyphPath(code);
+      const ownPath = press === 'confirm' ? ANY_KEY_GLYPH : null;
+      const assetPath = code === undefined ? ownPath : keyboardGlyphPath(code);
       return assetPath === null ? null : { kind: 'built-in', assetPath };
     };
   }, [isTyped, pressGlyph]);

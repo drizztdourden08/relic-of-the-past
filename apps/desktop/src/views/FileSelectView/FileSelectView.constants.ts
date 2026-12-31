@@ -17,8 +17,11 @@ const TYPED_GLYPHS: Readonly<Partial<Record<HudMenuPress, string>>> = {
   'face-top': 'ShiftLeft', 'face-left': 'Backspace', 'shoulder-left': 'ArrowLeft', 'shoulder-right': 'ArrowRight', pause: 'Enter', cancel: 'Escape',
 };
 
+const ANY_KEY_GLYPH = 'buttons/keyboard/keyboard_any.svg';
+
 const NO_SCOPE: Readonly<Record<string, number>> = {};
 
 export {
-  FINGER_REACH, KEYBOARD_PAGE, LINE_KINDS, LOADING_MODULE, NO_SCOPE, REPEATED_PRESSES, REPEAT_AFTER_MS, REPEAT_EVERY_MS, TYPED_GLYPHS,
+  ANY_KEY_GLYPH, FINGER_REACH, KEYBOARD_PAGE, LINE_KINDS, LOADING_MODULE, NO_SCOPE, REPEATED_PRESSES, REPEAT_AFTER_MS, REPEAT_EVERY_MS,
+  TYPED_GLYPHS,
 };
