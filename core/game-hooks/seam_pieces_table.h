@@ -7,6 +7,7 @@
 #include "seam_pieces_foot.h"
 #include "seam_pieces_land.h"
 #include "seam_pieces_ledge.h"
+#include "seam_pieces_mire.h"
 #include "seam_pieces_mountain.h"
 #include "seam_pieces_skull.h"
 #include "seam_pieces_woods.h"
