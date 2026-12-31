@@ -949,6 +949,8 @@ importers:
         specifier: workspace:*
         version: link:../roms
 
+  packages/mod-rules: {}
+
   packages/msu:
     dependencies:
       '@drizztdourden08/brock-msu':

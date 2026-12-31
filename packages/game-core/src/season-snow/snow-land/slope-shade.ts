@@ -1,9 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { RIM_SHADE, ROOF, SLOPE, SLOPE_SHADE } from './snow-depth.constants';
 import { SORT } from './snow-land.constants';
-import type { SnowDraft } from './snow-land.type';
-import { leanAt } from './lean-at';
+import type { SnowDraft, SteadyLeans } from './snow-land.type';
 import { riseAt } from './rise-at';
+import { valueAt } from './value-at';
 
 const leanShade = (across: number, down: number): number => {
   if (Math.hypot(across, down) <= SLOPE.lean) return 0;
@@ -14,11 +14,11 @@ const leanShade = (across: number, down: number): number => {
 const isSamePiece = ({ sorts, scene }: SnowDraft, cell: number, near: number): boolean =>
   sorts[near] === SORT.raised && Math.abs(riseAt(scene, near) - riseAt(scene, cell)) < SLOPE.step;
 
-const turnShade = (draft: SnowDraft, cell: number): number => {
-  const { width, scene } = draft, [across, down] = leanAt(scene, cell);
+const turnShade = (draft: SnowDraft, leans: SteadyLeans, cell: number): number => {
+  const { width } = draft, across = valueAt(leans.across, cell), down = valueAt(leans.down, cell);
   const turns = (near: number): boolean => {
-    const [nearAcross, nearDown] = leanAt(scene, near);
-    return isSamePiece(draft, cell, near) && Math.hypot(nearAcross - across, nearDown - down) > SLOPE.turn;
+    const nearAcross = valueAt(leans.across, near), isSameSide = nearAcross * across > SLOPE.aside ** 2, aside = isSameSide ? 0 : nearAcross - across;
+    return isSamePiece(draft, cell, near) && Math.hypot(aside, valueAt(leans.down, near) - down) > SLOPE.turn;
   };
   if (turns(cell + 1) || turns(cell + width)) return RIM_SHADE.ridge;
   return turns(cell - width) || turns(cell - 1) ? RIM_SHADE.foot : 0;
@@ -36,11 +36,11 @@ const isInner = ({ width, height }: SnowDraft, cell: number): boolean => {
   return x >= border && x < width - border && y >= border && y < height - border;
 };
 
-const slopeShade = (draft: SnowDraft, cell: number): number => {
+const slopeShade = (draft: SnowDraft, leans: SteadyLeans, cell: number): number => {
   const { sorts, scene } = draft;
   if (sorts[cell] !== SORT.raised) return 0;
   const isRoof = riseAt(scene, cell) >= ROOF.rise && isInner(draft, cell);
-  return leanShade(...leanAt(scene, cell)) + (isRoof ? turnShade(draft, cell) : 0) + sideShade(draft, cell);
+  return leanShade(valueAt(leans.across, cell), valueAt(leans.down, cell)) + (isRoof ? turnShade(draft, leans, cell) : 0) + sideShade(draft, cell);
 };
 
 export { slopeShade };
