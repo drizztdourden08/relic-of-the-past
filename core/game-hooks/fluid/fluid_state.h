@@ -149,6 +149,7 @@ bool Fluid_RunDoor(int *shift_x, int *shift_y);
 bool Fluid_RoomBegins(void);
 void Fluid_RunRoom(int *shift_x, int *shift_y);
 int Fluid_WalkedFrom(void);  // the side of the new room he came in by (kFluid_Right and so on)
+bool Fluid_IsInWall(void);
 bool Fluid_IsWalkingIn(void);
 
 // fluid_bird.c

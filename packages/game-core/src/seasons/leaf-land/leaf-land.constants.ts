@@ -21,8 +21,9 @@ const DRIFT = { rows: [{ away: -1, share: 0.16 }, { away: -2, share: 0.11 }, { a
 const STRAY = { perPx: 1 / 90, shares: [0.05, 0.34, 0.6] } as const;
 const BESIDE: readonly (readonly [across: number, down: number])[] = [[4, 0], [-4, 0], [0, -4], [7, 0], [0, -7], [0, 5]];
 const MOST_LEAVES = 14000;
+const BORDER_PX = 2;
 
 export {
-  BESIDE, BLOOM_SHARE, DRAWINGS, DRIFT, FOOT_ABOVE, FULL_TURN, GROUND, HEAP, HIGHEST, HUE_STEPS, LEAF_TONES, MOST_LEAVES, ODD_TONES, PETAL_RING, RING, SLOPE_SCALE, SPOT_PARTS,
+  BESIDE, BLOOM_SHARE, BORDER_PX, DRAWINGS, DRIFT, FOOT_ABOVE, FULL_TURN, GROUND, HEAP, HIGHEST, HUE_STEPS, LEAF_TONES, MOST_LEAVES, ODD_TONES, PETAL_RING, RING, SLOPE_SCALE, SPOT_PARTS,
   STRAY, TURNED_PARTS, WET_SHARE,
 };

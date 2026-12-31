@@ -3,6 +3,7 @@
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
 #include "fluid/fluid_world.h"
+#include "seam_corner.h"
 #include "seam_moat.h"
 #include "seam_pieces.h"
 #include "seam_pieces_table.h"
@@ -80,6 +81,13 @@ static void FindMoat(const uint16 *map, int across, int down) {
   }
 }
 
+static void FindCorners(int area, const uint16 *map, int across, int down) {
+  for (int cell = 0; SeamCorner_Has(area) && cell < across * down; cell++) {
+    const uint16 word = SeamCorner_Word(area, map[cell], cell % across, cell / across);
+    if (word != 0) Add(cell / across * kSeam_Side + cell % across, map[cell], word, -1);
+  }
+}
+
 static bool IsWay(int x) {
   static const uint8 kWays[] = {12, 48, 114};
   for (size_t i = 0; i < countof(kWays); i++)
@@ -138,6 +146,7 @@ int SeamPieces_Find(int area, const uint16 *map, int across, int down, const Sea
       FindPieces(&kSeamAreas[i], map, across, down);
       FindRuns(&kSeamAreas[i], map, across, down);
     }
+  FindCorners(area, map, across, down);
   if (area == kAreaPyramid) FindMoat(map, across, down);
   if (area == kAreaLostWoods || area == kAreaSkullWoods) FindCrowns(map, across, down);
   if (area == kAreaSkullWoods) FindLastTrees(map, across, down);
