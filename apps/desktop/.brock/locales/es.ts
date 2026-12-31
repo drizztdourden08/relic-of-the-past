@@ -12,6 +12,7 @@ import app_es_errors from '../../src/locales/es/errors.json';
 import app_es_features from '../../src/locales/es/features.json';
 import app_es_game_labels from '../../src/locales/es/game-labels.json';
 import app_es_game_states from '../../src/locales/es/game-states.json';
+import app_es_gba from '../../src/locales/es/gba.json';
 import app_es_hide_and_seek from '../../src/locales/es/hide-and-seek.json';
 import app_es_home_link from '../../src/locales/es/home-link.json';
 import app_es_hub_contracts from '../../src/locales/es/hub-contracts.json';
@@ -119,6 +120,7 @@ const layers: readonly Layer[] = [
   { locale: 'es', namespace: 'features', kind: 'app', messages: app_es_features },
   { locale: 'es', namespace: 'game-labels', kind: 'app', messages: app_es_game_labels },
   { locale: 'es', namespace: 'game-states', kind: 'app', messages: app_es_game_states },
+  { locale: 'es', namespace: 'gba', kind: 'app', messages: app_es_gba },
   { locale: 'es', namespace: 'hide-and-seek', kind: 'app', messages: app_es_hide_and_seek },
   { locale: 'es', namespace: 'home-link', kind: 'app', messages: app_es_home_link },
   { locale: 'es', namespace: 'hub-contracts', kind: 'app', messages: app_es_hub_contracts },

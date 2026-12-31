@@ -4399,8 +4399,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'gba:group.text': Record<never, never>;
     'gba:group.sound': Record<never, never>;
     'gba:group.saving': Record<never, never>;
-    'gba:needs.cartridge': Record<never, never>;
-    'gba:needs.palace': Record<never, never>;
     'gba:in-work': Record<never, never>;
     'gba:tier.fighter': Record<never, never>;
     'gba:tier.master': Record<never, never>;

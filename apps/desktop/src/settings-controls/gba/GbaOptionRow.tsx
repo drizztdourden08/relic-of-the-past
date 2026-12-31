@@ -16,6 +16,7 @@ const GbaOptionRow = (props: GbaOptionRowProps) => {
       id={gbaKeyOf(entry)}
       title={t(gbaTextKey(`${entry.id}.label`))}
       description={t(gbaTextKey(`${entry.id}.description`))}
+      hint={entry.isBuilt ? undefined : t('gba:in-work')}
       input={gbaInput(entry, gbaValueOf(settings, entry), handleChange, t)}
       disabled={disabled}
     />

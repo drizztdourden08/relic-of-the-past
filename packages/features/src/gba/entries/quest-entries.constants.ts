@@ -2,7 +2,7 @@
 import type { GbaEntry } from '../gba.type';
 
 const GBA_QUEST_ENTRIES: readonly GbaEntry[] = [
-  { id: 'extraDungeon', group: 'quest', needs: 'cartridge', seeds: 'seed', control: { kind: 'switch' }, home: { shared: 'extraDungeon' }, slot: null, isBuilt: true },
+  { id: 'extraDungeon', group: 'quest', needs: 'cartridge', seeds: 'free', control: { kind: 'switch' }, home: { shared: 'extraDungeon' }, slot: null, isBuilt: true },
   { id: 'lumberjackRiddles', group: 'quest', needs: 'cartridge', seeds: 'seed', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 0, isBuilt: false },
   { id: 'swordTechnique', group: 'quest', needs: 'nothing', seeds: 'seed', control: { kind: 'choice', of: ['off', 'riddles', 'master', 'start'], cartridge: 'riddles' }, home: { in: 'gbaRules' }, slot: 1, isBuilt: false },
   { id: 'palaceHeroesOnly', group: 'quest', needs: 'palace', seeds: 'seed', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 2, isBuilt: false },
