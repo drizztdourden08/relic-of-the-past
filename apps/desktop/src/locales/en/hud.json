@@ -297,6 +297,8 @@
   "variable.file-asked.note": "The number of the file a question is about, 0 without one.",
   "variable.file-target.note": "The number of the file a copy goes to, 0 without one.",
   "variable.target-owned.note": "1 when a copy would replace a game that is there.",
+  "variable.asks-saved.note": "1 when the start menu asks for the place where you saved.",
+  "variable.asks-new-game.note": "1 on the page that offers a new game after the palace.",
   "variable.view-wide.note": "How wide the picture is, in SNES pixels.",
   "variable.view-tall.note": "How tall the picture is, in SNES pixels.",
   "variable.letters-wide.note": "How many letters wide the grid of the name entry is, 0 on every other page.",

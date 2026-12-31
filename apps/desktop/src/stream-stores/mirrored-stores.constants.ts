@@ -10,6 +10,7 @@ import { useMapMemoryStore } from '@app/stores/map-memory-store';
 import { useMapPageStore } from '@app/stores/map-page-store';
 import { useNavigationOverlayStore } from '@app/stores/navigation-overlay-store';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
+import { useSecondCartridgeStore } from '@app/stores/second-cartridge-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
 import { useTitleSettingsStore } from '@app/stores/title-settings-store';
 import { maskAnnotations } from './mask-annotations';
@@ -40,9 +41,11 @@ const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> =
       store: useHudSettingsStore,
       keys: [
         'mode', 'style', 'ratio', 'customW', 'customH', 'enhancedParts', 'heartMode', 'magicMode', 'countLayout',
-        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords', 'buttonSize', 'minimap', 'hasOwnMaps',
+        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords', 'originalLook', 'buttonSize', 'minimap',
+        'hasOwnMaps',
       ],
     }),
+    mirrorStore({ name: 'second-cartridge', store: useSecondCartridgeStore, keys: ['isImported'] }),
     mirrorStore({ name: 'map-memory', store: useMapMemoryStore, keys: ['memory'] }),
     mirrorStore({ name: 'map-page', store: useMapPageStore, keys: ['floor', 'room', 'zoom'] }),
     mirrorStore({ name: 'sprites', store: useSpriteAvailabilityStore, keys: ['available', 'revision'] }),

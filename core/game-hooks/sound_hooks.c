@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "calculation.h"
+#include "handheld/sounds.h"
 #include "mods/mod_hooks.h"
 #include "session_marks.h"
 #include "snes/snes_regs.h"
@@ -114,12 +115,14 @@ static bool HostTakes(int channel, uint8 raw) {
   return claimed;
 }
 
-// A sound a mod exchanged is written here, since the caller only knows the one the game asked for.
+// A sound that a mod or an option of the handheld exchanged is written here, since the caller only knows the
+// one the game asked for. The ports lie side by side, in the order of the channels.
 bool GameHook_Sound(int channel, uint8 raw) {
-  uint8 wanted = Mods_Sound(channel, raw);
+  uint8 of_mod = Mods_Sound(channel, raw);
+  uint8 wanted = HandheldSounds_Replace(channel, of_mod);
   bool taken = HostTakes(channel, wanted);
   if (wanted == raw) return taken;
-  if (channel == kSoundChannel_Ambient) sound_effect_ambient_last = wanted;
+  if (channel == kSoundChannel_Ambient && of_mod != raw) sound_effect_ambient_last = of_mod;
   if (taken) return true;
   zelda_apu_write(APUI01 + channel, wanted);
   return true;

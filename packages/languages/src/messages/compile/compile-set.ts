@@ -1,6 +1,9 @@
 /* @layer shared-game @kind logic */
 import type { PackedLangEntry } from '@rotp/asset-extraction';
-import { buildPackedEntry, groveLines, kLanguages, palaceLines, receiptTemplateTexts, templateLanguage } from '@rotp/asset-extraction';
+import {
+  buildPackedEntry, groveLines, kLanguages, palaceLines, receiptTemplateTexts, riddleLines, templateLanguage, withBeeShopLines,
+  withHandheldMenuLines,
+} from '@rotp/asset-extraction';
 import { bakedLetterTable, withCyrillicLetters } from '@rotp/game-data';
 import type { GlyphMetrics } from '../layout/types';
 import { linkForPacks } from '../names/convert/link-for-packs';
@@ -13,6 +16,7 @@ import { compileJapaneseSet } from './compile-japanese-set';
 import { compileScreens } from './compile-screens';
 import type { NamedParts } from './compile-set.type';
 import { NON_BASE_INDEX } from './compile.constants';
+import { dungeonCardTexts } from './dungeon-card-texts';
 import { nameBakeOf } from './name-bake';
 import { quarterMagicTexts } from './quarter-magic-texts';
 
@@ -35,9 +39,12 @@ const compileSet = (stored: LanguageSet, font: SetFont, names: NameBakeOptions =
   const named = bake === null ? null : namedParts(set, bake, metrics, names);
   const texts = named === null ? bakedTexts(set) : named.texts;
   const language = templateLanguage(set.id, set.base);
-  const quarterMagic = quarterMagicTexts({ set, packs: names.namePacks ?? [], language, metrics });
-  const added = [...receiptTemplateTexts(language), ...quarterMagic, ...groveLines(language), ...palaceLines(language)];
-  const table = bakedLetterTable([...texts, ...added], set.base);
+  const magic = { set, packs: names.namePacks ?? [], language, metrics };
+  const before = [
+    ...receiptTemplateTexts(language), ...quarterMagicTexts(magic), ...groveLines(language), ...palaceLines(language), ...riddleLines(language),
+  ];
+  const templates = withHandheldMenuLines(withBeeShopLines(before, language), language, dungeonCardTexts(magic));
+  const table = bakedLetterTable([...texts, ...templates], set.base);
   const packed = buildPackedEntry({
     code: set.base,
     texts: table.texts.slice(0, texts.length),

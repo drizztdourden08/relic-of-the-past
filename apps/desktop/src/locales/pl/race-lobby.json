@@ -91,7 +91,7 @@
   "refusal.unreadable": "Dane wyścigu nie dotarły w całości.",
   "refusal.rules": "Zasady tego wyścigu nie pasują do tej aplikacji.",
   "refusal.rom": "Ten wyścig powstał z innym ROM-em.",
-  "refusal.palace": "Ten wyścig zawiera Pałac Poczwórnego Miecza. Najpierw zaimportuj ROM GBA w Dane, ROM-y.",
+  "refusal.palace": "Ten wyścig korzysta z części kartridża GBA. Najpierw zaimportuj ROM GBA w Dane, ROM-y.",
   "refusal.packs": "Brakuje pakietów: {packs}. Znajdziesz je w Hookshopie.",
   "refusal.seed": "Ta aplikacja losuje inne przedmioty niż wyścig.",
   "failure.auth-failed": "Serwer nie przyjął twojego klucza wyścigu.",

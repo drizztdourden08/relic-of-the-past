@@ -63,6 +63,10 @@ bool DevTeleport_Gate(void);
 int DevTeleport_PlayState(void);
 int DevTeleport_Begin(void);
 int DevTeleport_RunUntilPlay(int max_frames);
+// The same for a load the teleport itself has started. Meanwhile DevTeleport_IsLoading says so, for what
+// would stop the game on arrival (handheld/dungeon_card.c).
+int DevTeleport_RunLoad(int max_frames);
+bool DevTeleport_IsLoading(void);
 void DevTeleport_CountFrame(void);
 void DevTeleport_NoteRefusal(int reason, int suggest_x, int suggest_y);
 int DevTeleport_Report(int code);

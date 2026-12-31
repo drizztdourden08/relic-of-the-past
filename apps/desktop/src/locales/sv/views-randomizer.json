@@ -122,5 +122,7 @@
   "presets.more": "Förvalsåtgärder",
   "tracker.trick.title": "Bara öppen med ett trick: {tricks}",
   "tracker.badge.trick": "trick",
+  "tracker.step.title": "Öppnas efter: {steps}",
+  "tracker.badge.step": "berättelse",
   "spoiler.locked": "Den här seeden håller spoilerloggen stängd tills du når målet."
 }

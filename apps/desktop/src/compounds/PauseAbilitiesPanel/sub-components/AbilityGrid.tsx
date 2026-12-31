@@ -6,11 +6,11 @@ import {
 import type { AbilityGridProps } from '../PauseAbilitiesPanel.type';
 import { AbilityCell } from './AbilityCell';
 
-const AbilityGrid = ({ abilityFlags, abilityWords, liftLevel, tile, spritesBase }: AbilityGridProps) => (
+const AbilityGrid = ({ abilityFlags, abilityWords, liftLevel, inset = GRID_INSET, tile, spritesBase }: AbilityGridProps) => (
   <HudBox style={{
     position: 'absolute',
     top: tile * 2 / 3,
-    left: tile * GRID_INSET,
+    left: tile * inset,
     width: tile * (abilityWords ? WORD_GRID_COLS : GRID_COLS),
     display: 'grid',
     gridTemplateColumns: `repeat(${GRID_COLUMNS}, 1fr)`,

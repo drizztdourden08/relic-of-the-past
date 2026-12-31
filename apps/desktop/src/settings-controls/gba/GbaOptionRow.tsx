@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { gbaKeyOf, gbaPatchOf } from '@rotp/features';
+import { gbaChosenPatch, gbaKeyOf } from '@rotp/features';
 import type { GbaValue } from '@rotp/features';
 import { ControlRow } from '../ControlRow';
 import type { GbaOptionRowProps } from './gba-controls.type';
@@ -12,7 +12,7 @@ const GbaOptionRow = (props: GbaOptionRowProps) => {
   const { entry, settings, onChange, disabled } = props;
   const t = useT();
   const value = useShownGbaValue(settings, entry);
-  const handleChange = (next: GbaValue): void => onChange(gbaPatchOf(settings, entry, next));
+  const handleChange = (next: GbaValue): void => onChange(gbaChosenPatch(settings, entry, next));
   return (
     <ControlRow
       id={gbaKeyOf(entry)}

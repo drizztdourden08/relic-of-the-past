@@ -8,6 +8,7 @@ const usage = {
   rules: [
     'Pass the ability flags and the gear levels from the pause data.',
     'Pass headings and abilityWords in the interface language; without them the game art words are drawn.',
+    'Pass isWide beside an item grid of six columns.',
   ],
   a11y: ['It draws game art over the game picture.'],
   buildingBlock: true,
@@ -16,7 +17,7 @@ import { PauseAbilitiesPanel } from '@app/compounds/PauseAbilitiesPanel';
 
 const Mounted = (props: ComponentProps<typeof PauseAbilitiesPanel>) => <PauseAbilitiesPanel {...props} />;
 `,
-  propsHash: '6e90b6bb8d3fa338',
+  propsHash: '4f8b0b7f94120af2',
 } satisfies ComponentUsage;
 
 export { usage };

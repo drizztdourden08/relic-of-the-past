@@ -27,7 +27,7 @@ export {
   wasmHostSetActiveItem, wasmHostSetGear,
 } from '../bridge/host-menu';
 export {
-  wasmFreeOriginalFrame, wasmGetViewportInfo, wasmOriginalFrame, wasmRebuildPicture, wasmRenderCleanFrame, wasmRenderPieceFrame, wasmSetExtendedAspect, wasmStreamBareFrame, wasmStreamCleanFrame, wasmStreamFrame,
+  wasmFreeOriginalFrame, wasmGetHandheldWindow, wasmGetViewportInfo, wasmOriginalFrame, wasmRebuildPicture, wasmRenderCleanFrame, wasmRenderPieceFrame, wasmSetExtendedAspect, wasmStreamBareFrame, wasmStreamCleanFrame, wasmStreamFrame,
 } from '../bridge/render';
 export { wasmGetGameUIState, wasmSetUIOverlayMode, wasmGetUIOverlayMode, wasmGetMenuState } from '../bridge/ui-state';
 export {
@@ -67,7 +67,7 @@ export { wasmGetSpriteCombat, wasmGetCombatTables } from '../bridge/combat-table
 export { setSimulatorSupport } from '../bridge/host-gates';
 export { isExtraDungeonAvailable, setExtraDungeonEnabled } from '../bridge/second-cartridge';
 
-export type { StreamFrame, StreamPicture, ViewportInfo } from '../bridge/render';
+export type { PictureWindow, StreamFrame, StreamPicture, ViewportInfo } from '../bridge/render';
 export type { OverworldVariantInfo, GameProgressInfo } from '../bridge/progress';
 export type { RoomLayoutInfo, DungeonMapPosition } from '../bridge/room-layout';
 export type { DoorBoundaryTile, RoomStairInfo, RoomWalkBoundary, RoomExitDoor } from '../bridge/room-doors';

@@ -12,6 +12,7 @@
   "closed.description": "Powiadamiaj dalej, gdy ten tracker jest zamknięty",
   "goal.all": "Cel",
   "goal.some": "Cel, wystarczy {count}",
+  "doors.unused": "{count, plural, one {# przeniesione drzwi w zasięgu nie były jeszcze używane} other {Przeniesione drzwi w zasięgu, jeszcze nieużywane: #}}",
   "tells.label": "Ukryj nieodkryte przedmioty",
   "tells.description": "Pokazuje przedmiot, gdy gra już o nim powiedziała.",
   "tells.revealed": "Ujawnione: znalezione, widziane na ziemi lub na półce, zdradzone przez wskazówkę, wróżbitę lub osobę, pokazane przez kompas albo podane jako wskazówka w pokoju Archipelago.",

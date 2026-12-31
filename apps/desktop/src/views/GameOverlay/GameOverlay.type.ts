@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 interface GameOverlayProps {
   width: number;
   height: number;
+  frameSize: { width: number; height: number };
   profileId?: string;
 }
 

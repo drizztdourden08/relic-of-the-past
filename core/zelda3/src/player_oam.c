@@ -9,6 +9,7 @@
 #include "other_players.h"
 #include "light_scene.h"
 #include "fluid/fluid_world.h"
+#include "handheld/shovel.h"
 
 static const int8 kPlayerOam_StairsOffsY[] = {
   0, -2, -3, 0, -2, -3, 0, 0, 0, 0, 0, 0, 0, -2, -3, 0,
@@ -1139,6 +1140,7 @@ continue_after_set:
     }
   }
 
+  GameHook_ShovelPose(yt, rt, xcoord, ycoord);
   uint16 t;
   bool hide_shadow = true;
   g_link_hide_debug[0] = 0;

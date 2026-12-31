@@ -8,6 +8,7 @@
 #include "assets.h"
 #include "audio.h"
 #include "game_hooks.h"
+#include "handheld/menus.h"
 #include "gba_alttp.h"
 #include "other_players.h"
 
@@ -565,6 +566,7 @@ void NMI_DoUpdates() {  // 8089e0
     } else {
       memcpy(dst, hud_tile_indices_buffer, 165 * sizeof(uint16));
     }
+    GameHook_HudUploaded(dst);
   }
 
   if (flag_update_cgram_in_nmi) {
@@ -641,6 +643,7 @@ void NMI_UploadTilemap() {  // 808cb0
   } else {
     memcpy(dst, src, 0x800);
   }
+  GameHook_TilemapUploaded(dst);
 
   *(uint16 *)&g_ram[0x1000] = 0;
   nmi_disable_core_updates = 0;

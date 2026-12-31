@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "handheld/keep_both.h"
 #include "save_bytes.h"
 
 enum {
@@ -49,7 +50,7 @@ static uint8 BowsHeld(void) {
 }
 
 uint8 GameHook_SharedSlotsHeld(void) {
-  return BoomerangsHeld() | FluteSlotHeld() | PouchHeld() | BowsHeld();
+  return SharedSlots_WithKept(BoomerangsHeld() | FluteSlotHeld() | PouchHeld() | BowsHeld());
 }
 
 static uint8 BitOfReceipt(uint8 item) {
@@ -71,8 +72,8 @@ static bool IsTierReceipt(uint8 item) {
 }
 
 uint8 GameHook_SlotReceiptValue(uint8 item, uint8 held, int arriving) {
-  if (!GrantSeamOpen()) return arriving;
   uint8 bit = BitOfReceipt(item);
+  if (!GrantSeamOpen() && (bit == 0 || !SharedSlot_KeepsBoth(kHudItem_Flute))) return arriving;
   if (bit == 0 && !IsTierReceipt(item)) return arriving;
   if (bit != 0) srm_shared_slots = BoomerangsHeld() | FluteSlotHeld() | bit;
   return held > arriving && held != kSwordAway ? held : arriving;
@@ -103,7 +104,7 @@ static bool SetBow(uint8 held, int value) {
 }
 
 bool GameHook_SetSharedSlot(int hud_item, int value) {
-  if (!GrantSeamOpen()) return false;
+  if (!SharedSlot_KeepsBoth(hud_item)) return false;
   uint8 held = GameHook_SharedSlotsHeld();
   srm_shared_slots = held & (kSlots_Boomerangs | kSlots_Flute);
   switch (hud_item) {
@@ -116,7 +117,7 @@ bool GameHook_SetSharedSlot(int hud_item, int value) {
 }
 
 void GameHook_SharedSlotSetExactly(uint8 hud_item) {
-  if (!GrantSeamOpen()) return;
+  if (!SharedSlot_KeepsBoth(hud_item)) return;
   switch (hud_item) {
     case kHudItem_Bow: srm_silver_owned = 0; break;
     case kHudItem_Boomerang: srm_shared_slots &= (uint8)~kSlots_Boomerangs; break;

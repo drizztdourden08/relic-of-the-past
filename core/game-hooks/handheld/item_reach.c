@@ -16,6 +16,7 @@ typedef enum ReachWhen {
   kWhen_On,             // the option is not 0
   kWhen_SwordTicked,    // the option has the bit of the sword in hand
   kWhen_GoldenOrAlways, // 1 asks for the Golden Sword, 2 for nothing
+  kWhen_Second,         // the option stands on its second choice
 } ReachWhen;
 
 typedef struct ReachRule {
@@ -28,11 +29,11 @@ static const ReachRule kRules[] = {
   {kTool_Arrow, kReach_Pot, kHandheld_ArrowsBreakPots, kWhen_On},
   {kTool_FireRod, kReach_Pot, kHandheld_FireRodBreaksPots, kWhen_GoldenOrAlways},
   {kTool_FireRod, kReach_Grass | kReach_Bush, kHandheld_FireRodBurnsBushes, kWhen_On},
-  {kTool_BlueBoomerang, kReach_Sign, kHandheld_BoomerangCutsSigns, kWhen_On},
+  {kTool_BlueBoomerang, kReach_Sign, kHandheld_BoomerangCutsSigns, kWhen_Second},
   {kTool_RedBoomerang, kReach_Sign, kHandheld_BoomerangCutsSigns, kWhen_On},
   {kTool_RedBoomerang, kReach_Pot, kHandheld_RedBoomerangBreaksPots, kWhen_GoldenOrAlways},
   {kTool_RedBoomerang, kReach_Grass | kReach_Bush, kHandheld_RedBoomerangCuts, kWhen_On},
-  {kTool_Powder, kReach_Pot, kHandheld_PowderBreaksPots, kWhen_On},
+  {kTool_Powder, kReach_Pot, kHandheld_PowderBreaksPots, kWhen_GoldenOrAlways},
   {kTool_Hammer, kReach_Bush, kHandheld_HammerCutsBushes, kWhen_On},
   {kTool_Hammer, kReach_LightRock, kHandheld_HammerBreaksRocks, kWhen_On},
 };
@@ -47,6 +48,7 @@ static bool Applies(const ReachRule *rule) {
   switch (rule->when) {
     case kWhen_SwordTicked: return sword != 0 && (value & 1 << (sword - 1)) != 0;
     case kWhen_GoldenOrAlways: return value == 2 || (value == 1 && sword == kGoldenSword);
+    case kWhen_Second: return value == 2;
     default: return value != 0;
   }
 }

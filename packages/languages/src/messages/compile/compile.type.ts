@@ -31,6 +31,11 @@ type QuarterMagicTextsParams = {
   metrics: GlyphMetrics | null;
 };
 
+type OwnLineTextsParams = Omit<QuarterMagicTextsParams, 'language'> & {
+  text: { lines: readonly string[]; names: Readonly<Record<string, string>> };
+  plain: readonly string[];
+};
+
 type BakedNamedTexts = { texts: string[]; report: FitResult[] };
 
 type BakedMenuNames = { screens: ScreenPayload | undefined; report: FitResult[] };
@@ -41,6 +46,6 @@ type BakedLanguages = {
 };
 
 export type {
-  BakedLanguages, BakedMenuNames, BakedNamedTexts, NameBake, NameBakeOptions, QuarterMagicTextsParams, SetBakeInput,
+  BakedLanguages, BakedMenuNames, BakedNamedTexts, NameBake, NameBakeOptions, OwnLineTextsParams, QuarterMagicTextsParams, SetBakeInput,
   SetFont,
 };

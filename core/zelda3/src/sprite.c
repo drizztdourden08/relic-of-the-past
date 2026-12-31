@@ -14,7 +14,10 @@
 #include "sprite_main.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "handheld/bee_shop.h"
+#include "handheld/outdoor_like_likes.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 
 // True once a sprite is confirmed to sit in the wide/tall extra band (Sprite_PrepOamCoordOrDoubleRet)
 // and the idle-AI mode is selected: the sprite keeps running its handler (moves, animates, draws) but
@@ -1081,7 +1084,7 @@ void Sprite_SpawnSecret(int k) {  // 868264
   if (b == 0)
     return;
   if (b == 4)
-    b = 19 + (GetRandomNumber() & 3);
+    b = GameHook_RandomFind(19 + (GetRandomNumber() & 3));
   if (!kSpawnSecretItems[b - 1])
     return;
   SpriteSpawnInfo info;
@@ -3837,6 +3840,7 @@ void Dungeon_LoadSprites() {  // 89c290
   if (!src)
     src = kDungeonSprites + kDungeonSpriteOffs[dungeon_room_index2];
   src = GameHook_ArenaSprites(dungeon_room_index2, src);
+  src = GameHook_MovedRoomSprites(dungeon_room_index2, src);
   byte_7E0FB1 = dungeon_room_index2 >> 3 & 0xfe;
   byte_7E0FB0 = (dungeon_room_index2 & 0xf) << 1;
   sort_sprites_setting = *src++;
@@ -3955,12 +3959,15 @@ void Overworld_LoadSprites() {  // 89c4ac
     }
     uint8 x = src[1], y = src[0], type = GameHook_OutdoorEnemy((src - list) / 3, src[2]);
     GameHook_MazeSpritePlace(src[2], &x, &y);
+    if (GameHook_MovedCreature(src, &x, &y)) continue;
     uint8 r2 = (y >> 4) << 2;
     uint8 r6 = (x >> 4) + r2;
     uint8 r5 = x & 0xf | y << 4;
     sprite_where_in_overworld[r5 | r6 << 8] = type + 1;
   }
   GameHook_GroveHostPlace();
+  GameHook_OutdoorLikeLikesPlace();
+  GameHook_BeeShopVillage();
 }
 
 void Sprite_ActivateAllProxima() {  // 89c55e
@@ -4662,7 +4669,7 @@ void Sprite_DrawRippleIfInWater(int k) {  // 9eff8d
     if (sprite_type[k] == 0xdf)
       cur_sprite_y -= 7;
   }
-  SpriteDraw_WaterRipple(k);
+  if (!GameHook_DropsFloat()) SpriteDraw_WaterRipple(k);
   Sprite_Get16BitCoords(k);
   Oam_AllocateFromRegionA(((sprite_flags2[k] & 0x1f) + 1) * 4);
 }

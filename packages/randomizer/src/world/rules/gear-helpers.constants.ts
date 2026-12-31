@@ -2,7 +2,7 @@
 import { ITEM } from '../item-ids';
 import { CRYSTAL_ITEMS } from '../item-groups';
 import {
-  canBombOrBonk, canLiftHeavyRocks, canLiftRocks, canMeltThings, canShootArrows, canUseBombs,
+  canBombOrBonk, canClearSmallRocks, canLiftHeavyRocks, canLiftRocks, canMeltThings, canShootArrows, canUseBombs,
   hasBeamSword, hasFireSource, hasMeleeWeapon, hasSword,
 } from '../state-helpers';
 import { canRetrieveTablet, canUseMedallion, hasCrystals, hasMireMedallion, hasTurtleRockMedallion } from '../state-helpers-world';
@@ -28,6 +28,10 @@ const GEAR_HELPERS: readonly HelperDefinition[] = [
   {
     name: 'canLiftRocks', params: [], body: (state) => canLiftRocks(state),
     expand: () => any(has(ITEM.powerGlove), has(ITEM.titansMitts)),
+  },
+  {
+    name: 'canClearSmallRocks', params: [], body: (state) => canClearSmallRocks(state),
+    expand: () => any(helper('canLiftRocks'), all(option('gba.hammerRocks', true), has(ITEM.hammer))),
   },
   {
     name: 'canLiftHeavyRocks', params: [], body: (state) => canLiftHeavyRocks(state),

@@ -20,7 +20,7 @@ export { itemKindsOf } from '../../item-kinds-of';
 export { settledLocationsOf } from '../../settled-locations-of';
 export { receivedBatchOrder } from '../../received-batch-order';
 export { scoutsToPlacement } from '../../scouts-to-placement';
-export { trackerReading, tricksAsked } from '../../tracker-availability';
+export { stepsTowardChecks, trackerReading, tricksAsked, unusedDoorsInReach } from '../../tracker-availability';
 export { checkLocationsOf, offChecksOf } from '../../off-checks';
 export { VIRTUAL_PREFIX, eventCheckRecords, placementCheckRecords, virtualCheckIdOf, virtualChecksOf, virtualLocationOf } from '../../virtual-locations';
 export { wishPondSessionOf } from '../../wish-pond-rungs';

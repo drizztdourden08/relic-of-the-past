@@ -216,6 +216,12 @@ const DW_INTERIORS_REGIONS: RegionRecord[] = [
     type: 'cave',
     name: 'Bottom of Pyramid',
   },
+  {
+    id: 'region-247',
+    world: 'dark',
+    type: 'cave',
+    name: 'Bee and Fairy Shop',
+  },
 ];
 
 export { DW_INTERIORS_REGIONS };

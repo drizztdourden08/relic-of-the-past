@@ -6,6 +6,7 @@ interface PauseProgressPanelProps {
   crystals: number;
   showCrystals: boolean;
   headings?: PauseHeadingWords;
+  headingOnFrame?: boolean;
   scale: number;
   spritesBase: string;
   className?: string;

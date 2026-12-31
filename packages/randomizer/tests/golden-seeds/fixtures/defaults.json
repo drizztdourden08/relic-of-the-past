@@ -784,7 +784,6 @@
         "check-068",
         "light-world-death-mountain-shop-shelf_left-slot_1",
         "light-world-death-mountain-shop-shelf_left-slot_2",
-        "light-world-death-mountain-shop-shelf_center-slot_1",
         "light-world-death-mountain-shop-shelf_center-slot_2",
         "check-069"
       ]
@@ -804,6 +803,7 @@
         "cave-shop-dark-death-mountain-shelf_center-slot_2",
         "cave-shop-dark-death-mountain-shelf_right-slot_1",
         "cave-shop-dark-death-mountain-shelf_right-slot_2",
+        "light-world-death-mountain-shop-shelf_center-slot_1",
         "check-084",
         "check-085",
         "check-086",

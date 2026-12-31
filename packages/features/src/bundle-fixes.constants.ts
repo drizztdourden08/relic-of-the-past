@@ -719,7 +719,7 @@ const BUNDLE_FIXES: FeatureDef[] = [
   {
     id: 'fixBunnyPaletteAfterMap',
     label: { key: 'features:feature.fixBunnyPaletteAfterMap.label' },
-    description: "Bundled under MiscBugFixes upstream. Sites: core/zelda3/src/messaging.c (WorldMap_ExitMap, DungeonMap_RecoverGFX) via GameHook_MapClosed",
+    description: "Bundled under MiscBugFixes upstream. Sites: core/zelda3/src/messaging.c (WorldMap_ExitMap, FluteMenu_LoadSelectedScreen, DungeonMap_RecoverGFX) via GameHook_MapClosed",
     userMessage: { key: 'features:feature.fixBunnyPaletteAfterMap.message' },
     group: 'Bug fixes',
     kind: 'features0-bit',

@@ -12,6 +12,7 @@
   "closed.description": "Continua a notificare mentre questo tracker è chiuso",
   "goal.all": "Obiettivo",
   "goal.some": "Obiettivo, ne bastano {count}",
+  "doors.unused": "{count, plural, one {# porta spostata raggiungibile non è mai stata usata} other {# porte spostate raggiungibili non sono mai state usate}}",
   "tells.label": "Nascondi gli oggetti non scoperti",
   "tells.description": "Mostra un oggetto quando il gioco te ne ha parlato.",
   "tells.revealed": "Rivelato: trovato, visto a terra o su uno scaffale, detto da un indizio, da un indovino o da una persona, mostrato da una bussola o indicato nella stanza Archipelago.",

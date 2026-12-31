@@ -1,12 +1,15 @@
 /* @layer renderer-lib @kind logic */
-import { DEFAULT_SETTINGS } from '@rotp/game-core';
+import { DEFAULT_SETTINGS, wasmGetHandheldWindow } from '@rotp/game-core';
 import type { StreamSlices } from '@rotp/stream-views';
 import { liveSettingsNow } from '@app/game/live-settings';
 import { effectsRest } from '@app/game/picture-swap';
 import { useGameFitStore } from '@app/stores/game-fit-store';
+import { BUFFER_OVERSAMPLE } from '@app/hooks/use-canvas-fit.constants';
+import { WINDOW_DOTS } from '@app/views/GameLayer/behavior/handheld-window.constants';
 import { GAME_CANVAS_ID } from '../stream-feed.constants';
 
 const bufferSize = (): { width: number; height: number } => {
+  if (wasmGetHandheldWindow() !== null) return { width: WINDOW_DOTS.w * BUFFER_OVERSAMPLE, height: WINDOW_DOTS.h * BUFFER_OVERSAMPLE };
   const canvas = document.getElementById(GAME_CANVAS_ID);
   return canvas instanceof HTMLCanvasElement ? { width: canvas.width, height: canvas.height } : { width: 0, height: 0 };
 };

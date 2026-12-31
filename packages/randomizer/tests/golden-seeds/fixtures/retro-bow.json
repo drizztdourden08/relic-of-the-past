@@ -601,7 +601,7 @@
       "amount": 10
     },
     "slot-pond-wishing-4": {
-      "currency": "arrows",
+      "currency": "bombs",
       "amount": 3
     },
     "slot-pond-wishing-5": {
@@ -613,12 +613,12 @@
       "amount": 5
     },
     "slot-pond-wishing-7": {
-      "currency": "bombs",
-      "amount": 6
+      "currency": "rupees",
+      "amount": 75
     },
     "slot-pond-wishing-8": {
-      "currency": "arrows",
-      "amount": 10
+      "currency": "item",
+      "itemName": "Progressive Mail"
     },
     "slot-pond-wishing-9": {
       "currency": "rupees",
@@ -626,52 +626,51 @@
     },
     "slot-pond-wishing-10": {
       "currency": "item",
-      "itemName": "Cane of Byrna"
+      "itemName": "Cane of Somaria"
     },
     "check-266": {
       "currency": "bottle",
       "amount": 1,
-      "content": "blue-potion"
-    },
-    "check-267": {
-      "currency": "bottle",
-      "amount": 1,
       "content": "green-potion"
     },
-    "slot-pond-cursed-3": {
+    "check-267": {
       "currency": "item",
-      "itemName": "Ice Rod"
+      "itemName": "Progressive Bow"
     },
-    "slot-pond-cursed-4": {
+    "slot-pond-cursed-3": {
       "currency": "bottle",
       "amount": 1,
       "content": "bee"
     },
-    "slot-pond-cursed-5": {
+    "slot-pond-cursed-4": {
       "currency": "bottle",
       "amount": 1,
       "content": "fairy"
     },
+    "slot-pond-cursed-5": {
+      "currency": "item",
+      "itemName": "Moon Pearl"
+    },
     "slot-pond-cursed-6": {
-      "currency": "item",
-      "itemName": "Hookshot"
-    },
-    "slot-pond-cursed-7": {
-      "currency": "item",
-      "itemName": "Cape"
-    },
-    "slot-pond-cursed-8": {
       "currency": "item",
       "itemName": "Fire Rod"
     },
-    "slot-pond-cursed-9": {
+    "slot-pond-cursed-7": {
       "currency": "item",
-      "itemName": "Progressive Mail"
+      "itemName": "Hookshot"
     },
-    "slot-pond-cursed-10": {
+    "slot-pond-cursed-8": {
+      "currency": "item",
+      "itemName": "Cape"
+    },
+    "slot-pond-cursed-9": {
       "currency": "bottle",
       "amount": 2,
       "content": "fairy"
+    },
+    "slot-pond-cursed-10": {
+      "currency": "item",
+      "itemName": "Progressive Mail"
     }
   },
   "spheres": [
@@ -770,7 +769,6 @@
         "kakariko-shop-shelf_right-slot_1",
         "check-041",
         "cave-shop-lake-hylia-shelf_left-slot_1",
-        "cave-shop-lake-hylia-shelf_center-slot_1",
         "cave-shop-lake-hylia-shelf_right-slot_1",
         "cave-shop-lake-hylia-shelf_right-slot_2",
         "check-119"
@@ -779,38 +777,44 @@
     {
       "index": 8,
       "locations": [
-        "kakariko-shop-shelf_left-slot_1",
-        "kakariko-shop-shelf_center-slot_1",
         "check-040",
-        "cave-shop-lake-hylia-shelf_left-slot_2"
+        "cave-shop-lake-hylia-shelf_center-slot_1"
       ]
     },
     {
       "index": 9,
       "locations": [
-        "check-112"
+        "kakariko-shop-shelf_left-slot_1",
+        "kakariko-shop-shelf_center-slot_1",
+        "cave-shop-lake-hylia-shelf_left-slot_2"
       ]
     },
     {
       "index": 10,
       "locations": [
-        "check-113"
+        "check-112"
       ]
     },
     {
       "index": 11,
       "locations": [
-        "check-114"
+        "check-113"
       ]
     },
     {
       "index": 12,
       "locations": [
-        "check-115"
+        "check-114"
       ]
     },
     {
       "index": 13,
+      "locations": [
+        "check-115"
+      ]
+    },
+    {
+      "index": 14,
       "locations": [
         "check-076",
         "check-078",
@@ -837,7 +841,7 @@
       ]
     },
     {
-      "index": 14,
+      "index": 15,
       "locations": [
         "check-008",
         "check-019",
@@ -880,7 +884,7 @@
       ]
     },
     {
-      "index": 15,
+      "index": 16,
       "locations": [
         "check-020",
         "check-042",
@@ -928,7 +932,7 @@
       ]
     },
     {
-      "index": 16,
+      "index": 17,
       "locations": [
         "check-059",
         "check-039",
@@ -961,7 +965,7 @@
       ]
     },
     {
-      "index": 17,
+      "index": 18,
       "locations": [
         "check-010",
         "cave-shop-dark-death-mountain-shelf_right-slot_2",
@@ -987,7 +991,7 @@
       ]
     },
     {
-      "index": 18,
+      "index": 19,
       "locations": [
         "check-133",
         "check-160",
@@ -1004,7 +1008,7 @@
       ]
     },
     {
-      "index": 19,
+      "index": 20,
       "locations": [
         "check-033",
         "check-163",
@@ -1022,7 +1026,7 @@
       ]
     },
     {
-      "index": 20,
+      "index": 21,
       "locations": [
         "check-023",
         "check-044",
@@ -1043,7 +1047,7 @@
       ]
     },
     {
-      "index": 21,
+      "index": 22,
       "locations": [
         "check-072",
         "check-070",
@@ -1052,7 +1056,7 @@
       ]
     },
     {
-      "index": 22,
+      "index": 23,
       "locations": [
         "check-128",
         "check-129",
@@ -1064,7 +1068,7 @@
       ]
     },
     {
-      "index": 23,
+      "index": 24,
       "locations": [
         "check-266",
         "check-267",
@@ -1076,7 +1080,7 @@
       ]
     },
     {
-      "index": 24,
+      "index": 25,
       "locations": [
         "check-210",
         "check-219",
@@ -1093,7 +1097,7 @@
       ]
     },
     {
-      "index": 25,
+      "index": 26,
       "locations": [
         "check-213",
         "check-214",
@@ -1104,7 +1108,7 @@
       ]
     },
     {
-      "index": 26,
+      "index": 27,
       "locations": [
         "check-239",
         "check-240",
@@ -1120,7 +1124,7 @@
       ]
     },
     {
-      "index": 27,
+      "index": 28,
       "locations": [
         "check-247",
         "check-249",
@@ -1425,6 +1429,6 @@
       "seed": "golden-retro"
     },
     "locationCount": 315,
-    "sphereCount": 28
+    "sphereCount": 29
   }
 }

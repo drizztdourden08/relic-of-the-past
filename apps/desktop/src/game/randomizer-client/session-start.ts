@@ -24,7 +24,7 @@ import { armStartItems } from '../start-items';
 import { armTelepathicHints } from '../telepathic-hints';
 import { armTraps } from '../traps';
 import { armTellers } from '../tellers';
-import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf, minigameSessionOf, withRaceLuck } from '@rotp/randomizer';
+import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf, minigameSessionOf, withRaceLuck, gbaValuesOf } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
 import { startSessionReceiptTexts } from './receipt-text-refresh';
 import { applyOverrides, pollEntriesOf } from './apply-overrides';
@@ -35,7 +35,7 @@ import { armPondSession } from './arm-pond-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-behavior-session';
 import { allocateFireId, armFireReporting } from './override-fire-registry';
-import { holdSeedGba, NO_SEED_GBA } from '../seed-gba';
+import { armSeedRiddles, holdSeedGba } from '../seed-gba';
 import { holdSeedPalace } from '../seed-palace/hold-seed-palace';
 import { seedRefusals, tellSeedNotArmed, tellSeedRefusals } from '../seed-refusals';
 import { armSeedGoal } from '../seed-goal';
@@ -59,6 +59,11 @@ const refuseSession = (plan: PhysicalPlan, tag: string): SessionArmResult => {
   return { ok: false, plan };
 };
 
+const tellReceiptTexts = (isComposed: boolean, tag: string): void => {
+  if (isComposed) log.randomizer(`${tag} Receipt text: contextual message lines composed and armed, following the tracker`);
+  else log.randomizer(`${tag} Receipt text: session dialogue unavailable, baked class templates in use`, 'warn');
+};
+
 const armSessionFromPlacement = async (
   given: Placement, tag: string, hooks: SessionStartHooks,
 ): Promise<SessionArmResult> => {
@@ -66,7 +71,7 @@ const armSessionFromPlacement = async (
   const { stats } = placement;
   seedRefusals.begin();
   holdSeedPalace(placement.fourSwordPalace === true);
-  holdSeedGba(NO_SEED_GBA);
+  holdSeedGba(gbaValuesOf(placement.gba));
   seedSecrets.areKept = placement.trackerTells !== undefined;
   const capacity = capacitySessionOf(stats.capacity, stats.capacityProgressive, stats.capacityBonus);
   primeCapacitySession(capacity);
@@ -78,17 +83,14 @@ const armSessionFromPlacement = async (
   seedArenasNow.set(placement.bossArenas);
   const receiptTexts = startSessionReceiptTexts(plan, placement, tag, { foreignItemOf, shownPlayerOf, voice });
   const { messageIdOf } = receiptTexts;
-  if (receiptTexts.composed) {
-    log.randomizer(`${tag} Receipt text: contextual message lines composed and armed, following the tracker`);
-  } else {
-    log.randomizer(`${tag} Receipt text: session dialogue unavailable, baked class templates in use`, 'warn');
-  }
+  tellReceiptTexts(receiptTexts.composed, tag);
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
   armSeedGoal(placement.goal, receiptTexts.hintMessages);
   armMazeRace(placement);
   armMedallionGates(placement);
   armGroveGames(placement.groveGames);
+  armSeedRiddles(placement.gba);
   armSellerPrices(placement.sellers);
   armTellers(placement, { foreignItemOf, shownPlayerOf, voice });
   armOpenStart(placement.openStart);

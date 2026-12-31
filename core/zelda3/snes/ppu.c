@@ -12,6 +12,7 @@
 #include "fluid/fluid_world.h"
 #include "other_players.h"
 #include "seam_colors.h"
+#include "handheld/handheld_view.h"
 
 // A plain inline leaves the compiler free to keep one copy; these exist once per constant they are called with.
 #define ALWAYSINLINE inline __attribute__((always_inline))
@@ -220,6 +221,7 @@ static inline void ClearBackdrop(PpuPixelPrioBufs *buf) {
 
 
 void ppu_runLine(Ppu *ppu, int line) {
+  GameHook_HandheldViewLine(ppu, line);
   if(line != 0) {
     if (ppu->mosaicSize != ppu->lastMosaicModulo) {
       int mod = ppu->mosaicSize;
@@ -275,8 +277,8 @@ typedef struct PpuWindows {
 } PpuWindows;
 
 static void PpuWindows_Clear(PpuWindows *win, Ppu *ppu, uint layer) {
-  win->edges[0] = -(layer != 2 ? ppu->extraLeftCur : 0);
-  win->edges[1] = 256 + (layer != 2 ? ppu->extraRightCur : 0);
+  win->edges[0] = layer != 2 ? -ppu->extraLeftCur : GameHook_TextLayerColumn();
+  win->edges[1] = 256 + (layer != 2 ? ppu->extraRightCur : GameHook_TextLayerColumn());
   win->nr = 1;
   win->bits = 0;
 }
@@ -287,18 +289,20 @@ static void PpuWindows_Calc(PpuWindows *win, Ppu *ppu, uint layer) {
   // Algorithm from Snes9x
   uint32 winflags = GET_WINDOW_FLAGS(ppu, layer);
   uint nr = 1;
-  int window_right = 256 + (layer != 2 ? ppu->extraRightCur : 0);
-  win->edges[0] = - (layer != 2 ? ppu->extraLeftCur : 0);
+  int window_right = 256 + (layer != 2 ? ppu->extraRightCur : GameHook_TextLayerColumn());
+  win->edges[0] = layer != 2 ? -ppu->extraLeftCur : GameHook_TextLayerColumn();
   win->edges[1] = window_right;
   uint i, j;
   int t;
-  // Window 1 edges: the registers, or the wide pair (see Ppu.window1Wide) held inside this layer's span so
+  // Window 1 edges: the registers, or the wide pair (see Ppu.window1Wide), held inside this layer's span so
   // the edge search below always finds them.
   int w1l = ppu->window1left, w1r = ppu->window1right;
   if (ppu->window1Wide) {
-    w1l = IntMax(ppu->window1leftWide, win->edges[0]);
-    w1r = IntMin(ppu->window1rightWide, window_right - 1);
+    w1l = ppu->window1leftWide;
+    w1r = ppu->window1rightWide;
   }
+  w1l = IntMax(w1l, win->edges[0]);
+  w1r = IntMin(w1r, window_right - 1);
   bool w1_ena = (winflags & kWindow1Enabled) && w1l <= w1r;
   if (w1_ena) {
     if (w1l > win->edges[0]) {
@@ -310,9 +314,10 @@ static void PpuWindows_Calc(PpuWindows *win, Ppu *ppu, uint layer) {
       win->edges[++nr] = window_right;
     }
   }
-  bool w2_ena = (winflags & kWindow2Enabled) && ppu->window2left <= ppu->window2right;
+  int w2l = IntMax(ppu->window2left, win->edges[0]), w2r = IntMin(ppu->window2right, window_right - 1);
+  bool w2_ena = (winflags & kWindow2Enabled) && w2l <= w2r;
   if (w2_ena) {
-    for (i = 0; i <= nr && (t = ppu->window2left) != win->edges[i]; i++) {
+    for (i = 0; i <= nr && (t = w2l) != win->edges[i]; i++) {
       if (t < win->edges[i]) {
         for (j = nr++; j >= i; j--)
           win->edges[j + 1] = win->edges[j];
@@ -320,7 +325,7 @@ static void PpuWindows_Calc(PpuWindows *win, Ppu *ppu, uint layer) {
         break;
       }
     }
-    for (; i <= nr && (t = ppu->window2right + 1) != win->edges[i]; i++) {
+    for (; i <= nr && (t = w2r + 1) != win->edges[i]; i++) {
       if (t < win->edges[i]) {
         for (j = nr++; j >= i; j--)
           win->edges[j + 1] = win->edges[j];
@@ -340,8 +345,8 @@ static void PpuWindows_Calc(PpuWindows *win, Ppu *ppu, uint layer) {
   if ((winflags & (kWindow1Enabled | kWindow1Inversed)) == (kWindow1Enabled | kWindow1Inversed))
     w1_bits = ~w1_bits;
   if (w2_ena) {
-    for (i = 0; win->edges[i] != ppu->window2left; i++);
-    for (j = i; win->edges[j] != ppu->window2right + 1; j++);
+    for (i = 0; win->edges[i] != w2l; i++);
+    for (j = i; win->edges[j] != w2r + 1; j++);
     w2_bits = ((1 << (j - i)) - 1) << i;
   }
   if ((winflags & (kWindow2Enabled | kWindow2Inversed)) == (kWindow2Enabled | kWindow2Inversed))
@@ -884,7 +889,8 @@ static void PpuDrawReplacedIcons(Ppu *ppu, uint y, bool sub) {
     if (row < 0 || row >= 8)
       continue;
     const uint32 plane = icon->cell[row] | (uint32)icon->cell[row + 8] << 16;
-    for (int left = (icon->x - bg->hScroll) & (wide - 1); left > -8; left -= wide) {
+    const int first = win.edges[0];
+    for (int left = ((icon->x - bg->hScroll - first) & (wide - 1)) + first; left > first - 8; left -= wide) {
       for (size_t windex = 0; windex < win.nr; windex++) {
         if (win.bits & (1 << windex))
           continue;
@@ -1177,7 +1183,7 @@ static void PpuDrawBackgrounds(Ppu *ppu, int y, bool sub) {
     // and bottom of a tall view. The horizontal case is already excluded in PpuWindows_Clear (layer != 2);
     // this is the vertical mirror of it. Gated on a tall view, so 4:3 and the legacy 240-row mode are
     // untouched.
-    bool bg3_in_view = ppu->extraTopBottom == 0 || (y >= 1 && y < 225);
+    bool bg3_in_view = ppu->extraTopBottom == 0 || (uint)(y - GameHook_TextLayerRow() - 1) < 224;
     // Skip BG3 (HUD) when NoBG3 flag is set
     if (!(ppu->renderFlags & kPpuRenderFlags_NoBG3) && bg3_in_view) {
       if (IS_MOSAIC_ENABLED(ppu, 2))

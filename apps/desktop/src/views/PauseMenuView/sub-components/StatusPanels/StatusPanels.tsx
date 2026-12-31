@@ -5,7 +5,7 @@ import { PauseEquipmentPanel } from '../../../../compounds/PauseEquipmentPanel';
 import type { StatusPanelsProps } from '../../PauseMenuView.type';
 import './StatusPanels.css';
 
-const StatusPanels = ({ data, headings, swordHeading, scale, spritesBase }: StatusPanelsProps) => (
+const StatusPanels = ({ data, headings, headingOnFrame, swordHeading, scale, spritesBase }: StatusPanelsProps) => (
   <>
     {data.fourSword.isInside ? (
       <PauseSwordPartsPanel
@@ -21,6 +21,7 @@ const StatusPanels = ({ data, headings, swordHeading, scale, spritesBase }: Stat
         crystals={data.crystals}
         showCrystals={data.showCrystals}
         headings={headings}
+        headingOnFrame={headingOnFrame}
         spritesBase={spritesBase}
         scale={scale}
         className="pause-menu__progress"
@@ -39,6 +40,7 @@ const StatusPanels = ({ data, headings, swordHeading, scale, spritesBase }: Stat
       palaceIndex={data.palaceIndex}
       basket={data.fourSword.basket}
       headings={headings}
+      headingOnFrame={headingOnFrame}
       spritesBase={spritesBase}
       scale={scale}
       className="pause-menu__equipment"

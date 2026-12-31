@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { getScreen } from '@rotp/game-data';
+import { getRegion } from '@rotp/game-data';
 import type { CheckRecord, ShopSlotPosition } from '@rotp/game-data';
 import type { ShopSlotFacts } from '../shop-slot.type';
 
@@ -7,7 +7,7 @@ const shopNameOf = (name: string, position: ShopSlotPosition): string =>
   (position === 'Single' ? name : name.slice(0, name.length - position.length - 1));
 
 const shopSlotFactsOf = (check: CheckRecord): ShopSlotFacts => {
-  const { shop, gameId, name, price, vanillaItemIds, screenId, regionId } = check;
+  const { shop, gameId, name, price, vanillaItemIds, regionId } = check;
   if (shop === undefined || gameId.shopSeam === undefined || price === undefined) {
     throw new Error(`shop-slot check without a shop, a seam or a price: ${check.id}`);
   }
@@ -19,7 +19,7 @@ const shopSlotFactsOf = (check: CheckRecord): ShopSlotFacts => {
     shopId: shop.shopId,
     shopName,
     region: regionId,
-    world: screenId !== undefined && getScreen(screenId).world === 'dark' ? 'dark' : 'light',
+    world: getRegion(regionId).world === 'dark' ? 'dark' : 'light',
     position: shop.position,
     seam: shop.seam,
     vanillaItem: vanillaItemId,

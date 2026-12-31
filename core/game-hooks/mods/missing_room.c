@@ -14,6 +14,7 @@
 // can be walked through, and players of glitches do. The added palace has its own numbers and its own
 // answer.
 #include "../game_hooks_internal.h"
+#include "../handheld/bee_shop.h"
 #include "missing_room.h"
 #include "mod_tables.h"
 #include "src/dungeon.h"
@@ -54,7 +55,8 @@ static bool StandsInOne(void) {
 
 static bool EntersByOne(void) {
   return Mods_EverHadRooms() && main_module_index == kModule_EnterRoom && submodule_index == 0 && WORD(death_var4) == 0
-      && which_entrance >= kEntranceData_rooms_SIZE / sizeof(uint16);
+      && which_entrance >= kEntranceData_rooms_SIZE / sizeof(uint16)
+      && !(which_entrance == kBeeShop_Entrance && BeeShop_IsOpen());
 }
 
 void MissingRoom_FrameStart(void) {

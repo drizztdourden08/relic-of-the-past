@@ -817,7 +817,7 @@ void GameHook_PlayerGlovesColorUpdated(void);
 // marked as the player's so the PPU draws it from the private bank, in the sheet's own colors.
 void GameHook_PlayerMapHeadDrawn(int slot);
 
-// The overworld or dungeon map just closed. Puts the bunny palette back where the map left mail
+// The overworld, dungeon or flute map just closed. Puts the bunny palette back where the map left mail
 // colors, and re-lands a custom sheet's bank for the form the player is in.
 void GameHook_MapClosed(void);
 

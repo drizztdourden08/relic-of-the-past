@@ -2,6 +2,7 @@
 #include "game_hooks_internal.h"
 #include "calculation.h"
 #include "gba_alttp.h"
+#include "handheld/sounds.h"
 #include "mods/mod_hooks.h"
 #include "session_marks.h"
 // APUI00 and the APU write helpers: handing music back writes the control port directly.
@@ -161,6 +162,8 @@ enum { kProgress_StormOver = 2 };
 // answers yes at exactly the edges where the music should change. The removed chip-side player
 // had the same problem, and its version of the compare fixed it the same way, by remapping first.
 int GameHook_MusicIsPlayingRemapped(uint8 track) {
+  if (SoundHarp_IsHeard(track))
+    return 1;
   if (!GameHook_MusicExternal())
     return -1;
   return EM_ASM_INT({

@@ -12,6 +12,7 @@
   "closed.description": "Blijf melden terwijl deze tracker gesloten is",
   "goal.all": "Doel",
   "goal.some": "Doel, {count} hiervan",
+  "doors.unused": "{count, plural, one {# verplaatste deur binnen bereik is nog nooit gebruikt} other {# verplaatste deuren binnen bereik zijn nog nooit gebruikt}}",
   "tells.label": "Onontdekte voorwerpen verbergen",
   "tells.description": "Toont een voorwerp zodra het spel je erover heeft verteld.",
   "tells.revealed": "Onthuld: gevonden, zien liggen of op een plank gezien, verteld door een hint, een waarzegger of een persoon, getoond door een kompas of als hint gegeven in de Archipelago-kamer.",

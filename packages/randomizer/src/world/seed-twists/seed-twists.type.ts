@@ -1,5 +1,6 @@
 /* @layer shared-game @kind types */
 import type { LogicTrickId } from '../tricks/trick-logic.type';
+import type { SeedGba } from '../gba';
 import type { GroveGames } from '../grove';
 import type { MinigameSettings } from '../minigames/settings';
 import type { SeedArenas } from '../boss-arenas';
@@ -44,6 +45,7 @@ interface SeedTwists {
   thieves?: SeedThieves;
   flying?: Flying;
   trackerTells?: TrackerTells;
+  gba?: SeedGba;
 }
 
 export type { SeedTwists };

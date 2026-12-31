@@ -1,5 +1,10 @@
 /* @layer renderer-hud @kind logic */
-const generateCircleDataUrl = (): string => {
+import { BRACKET_FROM, BRACKET_TO } from '../PauseItemSlot.constants';
+
+const isBracketGap = (x: number, y: number): boolean =>
+  x >= BRACKET_FROM && x < BRACKET_TO && (y < BRACKET_FROM || y >= BRACKET_TO);
+
+const generateCircleDataUrl = (isBrackets: boolean): string => {
   const canvas = document.createElement('canvas');
   canvas.width = 32;
   canvas.height = 32;
@@ -12,7 +17,7 @@ const generateCircleDataUrl = (): string => {
     for (let x = 0; x < 32; x++) {
       const dx = x - cx, dy = y - cy;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist >= innerR && dist <= outerR) {
+      if (dist >= innerR && dist <= outerR && !(isBrackets && isBracketGap(x, y))) {
         ctx.fillRect(x, y, 1, 1);
       }
     }
@@ -20,11 +25,12 @@ const generateCircleDataUrl = (): string => {
   return canvas.toDataURL();
 };
 
-let circleDataUrl: string | null = null;
+const drawn = new Map<boolean, string>();
 
-const getCircleDataUrl = (): string => {
-  circleDataUrl ??= generateCircleDataUrl();
-  return circleDataUrl;
+const getCircleDataUrl = (isBrackets = false): string => {
+  const url = drawn.get(isBrackets) ?? generateCircleDataUrl(isBrackets);
+  drawn.set(isBrackets, url);
+  return url;
 };
 
 export { getCircleDataUrl };

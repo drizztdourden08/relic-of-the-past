@@ -18,6 +18,7 @@
  * entry there and shows the cartridge's line.
  */
 #include "gba_alttp_internal.h"
+#include "handheld/text.h"
 #include "mods/mod_lines.h"
 #include "game_hooks_internal.h"
 
@@ -69,10 +70,12 @@ static MemBlk ActiveMessages(void) {
 void GbaAlttp_ServeDialogueText(MemBlk *text) {
   if (Mods_ServeLine(dialogue_message_index, text))
     return;
-  if (!GbaAlttp_IsAvailable() || !GbaAlttp_IsExtraDungeonEnabled())
+  SecondText_Serve(text);
+  bool palace = GbaAlttp_IsAvailable() && GbaAlttp_IsExtraDungeonEnabled();
+  if (!palace && !GbaAlttpQuestOn())
     return;
   if (!(dialogue_message_index & kCartridgeLineBit)) {
-    if (text->ptr != NULL)
+    if (palace && text->ptr != NULL)
       GbaAlttpServeGatekeeperOffer(text);
     return;
   }
@@ -80,5 +83,6 @@ void GbaAlttp_ServeDialogueText(MemBlk *text) {
   if (found.ptr == NULL || found.size == 0)
     return;
   *text = found;
-  GbaAlttpServeGatekeeperOffer(text);
+  if (palace)
+    GbaAlttpServeGatekeeperOffer(text);
 }

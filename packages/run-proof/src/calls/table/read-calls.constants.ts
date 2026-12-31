@@ -25,12 +25,14 @@ const READ_CALLS: readonly string[] = [
   'WasmGetUIOverlayMode', 'WasmGetViewportInfo', 'WasmGetVsync', 'WasmHdWeatherArm', 'WasmHdWeatherFrame', 'WasmHostBirdAsked', 'WasmHostGearOwned',
   'WasmHostMapAsked', 'WasmHostMenuIsHolding', 'WasmLetterBankSlots', 'WasmLetterBankTable', 'WasmLightParts', 'WasmLightSceneArm',
   'WasmLightSceneEntries', 'WasmLightSceneFrame', 'WasmLightSceneTiles', 'WasmLightTilesCorrected', 'WasmLightTilesWithoutShadows', 'WasmMapLivePits', 'WasmMapMemory',
-  'WasmMinigameItemsGiven', 'WasmMinigameResultsRead', 'WasmMovedDoorUsed', 'WasmOneHitCounts', 'WasmPathBird', 'WasmPathCameFrom', 'WasmPathCover', 'WasmPathForm',
+  'WasmMinigameItemsGiven', 'WasmMinigameResultsRead', 'WasmMovedDoorUsed', 'WasmNinthLandingOffered',
+  'WasmOneHitCounts', 'WasmPathBird', 'WasmPathCameFrom', 'WasmPathCover', 'WasmPathForm',
   'WasmPathHud', 'WasmPathSave', 'WasmPathWalkField', 'WasmPathWalkGrid', 'WasmPondThrowsTaken', 'WasmProbeRoomPatch', 'WasmProbeSpriteReplace',
-  'WasmReadSharedProgress', 'WasmRenderBareFrame', 'WasmRenderCleanFrame', 'WasmRenderOriginalFrame', 'WasmRenderPieceFrame', 'WasmReplayGet', 'WasmSetLayerProbeRow',
+  'WasmReadSharedProgress', 'WasmRenderBareFrame', 'WasmRenderCleanFrame', 'WasmRenderOriginalFrame', 'WasmRenderPieceFrame', 'WasmReplayGet', 'WasmRiddlesSolved',
+  'WasmSetLayerProbeRow',
   'WasmSetPathView', 'WasmSharedDoorTwin', 'WasmSoundPreviewBank', 'WasmSoundPreviewBuffer', 'WasmSoundPreviewMaxFrames', 'WasmSoundPreviewRate',
   'WasmSoundPreviewReady', 'WasmStreamFrameInfo', 'WasmTellerSees', 'WasmTrapsWaiting', 'WasmWishPondThrowsTaken', 'WasmWorldMapFacts',
-  'WasmGetFileSelect', 'WasmGetFileSelectPicture', 'WasmGetHeroPose', 'WasmGetNameGrid', 'WasmPathHasSprite', 'WasmPathLayout',
+  'WasmGetFileSelect', 'WasmGetFileSelectPicture', 'WasmGetFileSelectRunPicture', 'WasmGetHandheldWindow', 'WasmFileSelectRuns', 'WasmGetHeroPose', 'WasmGetNameGrid', 'WasmPathHasSprite', 'WasmPathLayout',
   'WasmPathRoomSecret', 'WasmBlowFacts', 'WasmCorrectsSprites', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
 ];
 

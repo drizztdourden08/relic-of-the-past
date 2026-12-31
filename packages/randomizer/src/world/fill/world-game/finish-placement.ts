@@ -5,6 +5,7 @@ import { placementStatsOf } from '../placement-stats';
 import { shownSpheresOf } from '../shown-spheres-of';
 import { startItemsOf } from '../start-items-of';
 import { verifiedLocationsOf } from '../verified-locations-of';
+import { checkAsPlayed } from './check-as-played';
 import type { Placement } from '../placement.type';
 import type { FinishedAttempt } from './rotp-world-game.type';
 
@@ -13,7 +14,7 @@ const finishPlacement = ({ build, sweep, prep, request, attempts }: FinishedAtte
   const { seed, snapshot } = request;
   const locations = verifiedLocationsOf(fillWorld, sweep);
   const telepathicHints = telepathicHintsOfSeed({ seed, snapshot, fillWorld, locations });
-  return {
+  return checkAsPlayed({
     seed,
     medallions: fillWorld.world.options.medallions,
     locations,
@@ -26,7 +27,7 @@ const finishPlacement = ({ build, sweep, prep, request, attempts }: FinishedAtte
     stats: placementStatsOf({
       fillWorld, attempts, shufflePrizes, deliverable, sphereCount: sweep.spheres.length,
     }),
-  };
+  });
 };
 
 export { finishPlacement };

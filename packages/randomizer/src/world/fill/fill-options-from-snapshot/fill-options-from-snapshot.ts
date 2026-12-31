@@ -1,12 +1,14 @@
 /* @layer shared-game @kind logic */
 import { entrancesOfSeed } from '../../entrances';
 import { arenasOfSeed } from '../../boss-arenas';
+import { bushesOfSeed } from '../../bushes';
 import { medallionsOfSeed } from '../../medallions';
 import { minigameSettingsOf } from '../../minigames/settings';
 import { minigameWorldOf } from '../../minigames/world-part';
 import { sellerTermsOfSeed } from '../../sellers';
 import { goalOfSeed, goalPiecesOfSeed } from '../../goal';
 import { flyingOfSeed } from '../../flying';
+import { gbaOfSeed } from '../../gba';
 import { elsewhereOfSeed } from '../../elsewhere';
 import { enemyNumbersOfSeed } from '../../enemy-numbers';
 import { oneHitOfSeed } from '../../one-hit';
@@ -33,6 +35,7 @@ const fillOptionsFromSnapshot = (
     deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
     minigames: minigameWorldOf(seed, minigameSettingsOf(snapshot.values)),
     medallions: medallionsOfSeed(seed, snapshot.values),
+    bushes: bushesOfSeed(seed, snapshot.values),
     entrances: entrancesOfSeed(seed, snapshot.values),
     startGear: startGearOfSeed(seed, snapshot.values, flags),
     sellers: sellerTermsOfSeed(seed, snapshot.values),
@@ -42,6 +45,7 @@ const fillOptionsFromSnapshot = (
     goal: goalOfSeed(seed, snapshot.values),
     goalPieces: goalPiecesOfSeed(seed, snapshot.values),
     flying: flyingOfSeed(seed, snapshot.values),
+    gba: gbaOfSeed(seed, snapshot.values),
     oneHit: oneHitOfSeed(seed, snapshot.values),
     traps: trapsOfSeed(seed, snapshot.values),
     bossArenas: arenasOfSeed(seed, snapshot.values),

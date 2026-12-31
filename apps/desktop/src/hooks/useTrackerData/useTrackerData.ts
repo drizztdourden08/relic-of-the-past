@@ -17,8 +17,10 @@ import { useEventStatus } from './useEventStatus';
 import { useKnownDoors } from './useKnownDoors';
 import { useShownTree } from './useShownTree';
 import { useSessionState } from './useSessionState';
+import { useStorySteps } from './useStorySteps';
 import { useTrackerRun } from './useTrackerRun';
 import { useTrackerStatuses } from './useTrackerStatuses';
+import { useUnusedDoors } from './useUnusedDoors';
 import { withoutReach } from './without-reach';
 
 const useTrackerData = (options: TrackerDataOptions = {}) => {
@@ -58,10 +60,12 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
 
   const hidesPlaces = wholeRun.hidesPlaces === true;
   const snapshot = useMemo(() => (hidesPlaces ? withoutReach(wholeSnapshot) : wholeSnapshot), [hidesPlaces, wholeSnapshot]);
+  const unusedDoors = useUnusedDoors({ placement, feed, assumed, gathersPlaces, hidesPlaces });
   const tricks = useAskedTricks({ placement, feed, checks: effectiveCheckRecords, assumed });
+  const steps = useStorySteps({ placement, feed, checks: effectiveCheckRecords, assumed, hidesPlaces });
   const run: RunContext = useMemo(
-    () => ({ ...wholeRun, tricks, ...(gathersPlaces ? { places: placeCountsOf(effectiveCheckRecords, snapshot) } : {}) }),
-    [gathersPlaces, wholeRun, tricks, effectiveCheckRecords, snapshot],
+    () => ({ ...wholeRun, tricks, steps, ...(gathersPlaces ? { places: placeCountsOf(effectiveCheckRecords, snapshot) } : {}) }),
+    [gathersPlaces, wholeRun, tricks, steps, effectiveCheckRecords, snapshot],
   );
 
   const { stats, groupTree } = useShownTree({ checks: effectiveCheckRecords, snapshot, run, filter, grouping });
@@ -72,7 +76,7 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
     filter, setFilter,
     panels, setPanels,
     expandedGroups, toggleGroup,
-    snapshot, stats, groupTree, eventStatus,
+    snapshot, stats, groupTree, eventStatus, unusedDoors,
     placement, placementView, run, runKind, telling,
   };
 };

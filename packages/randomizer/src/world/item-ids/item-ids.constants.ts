@@ -14,7 +14,7 @@ const ITEM = {
   cape: 'item-026', magicPowder: 'item-014', lamp: 'item-019',
   bombos: 'item-016', ether: 'item-017', quake: 'item-018',
   hammer: 'item-010', hookshot: 'item-011', shovel: 'item-020', flute: 'item-021', activatedFlute: 'item-075',
-  progressiveOcarina: 'item-179',
+  progressiveOcarina: 'item-179', swordTechnique: 'item-212',
   flippers: 'item-031', moonPearl: 'item-032', bugCatchingNet: 'item-034',
   bookOfMudora: 'item-030', magicMirror: 'item-027', mushroom: 'item-042',
   pegasusBoots: 'item-076', blueBoomerang: 'item-013', redBoomerang: 'item-043',

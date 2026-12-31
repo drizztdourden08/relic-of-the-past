@@ -545,6 +545,31 @@ const AP_LOCATION_IDS: Readonly<Record<LocationKey, number>> = {
   'slot-minigame-grove-pots-10': 0x5250021B,
   'check-664': 0x52500220,
   'check-665': 0x52500221,
+  'slot-riddle-1': 0x52500222,
+  'slot-riddle-2': 0x52500223,
+  'slot-riddle-3': 0x52500224,
+  'slot-riddle-4': 0x52500225,
+  'slot-riddle-5': 0x52500226,
+  'slot-riddle-6': 0x52500227,
+  'slot-riddle-7': 0x52500228,
+  'slot-riddle-8': 0x52500229,
+  'slot-riddle-9': 0x5250022A,
+  'slot-riddle-10': 0x5250022B,
+  'bee-and-fairy-shop-shelf_left-slot_1': 0x5250022C,
+  'bee-and-fairy-shop-shelf_left-slot_2': 0x5250022D,
+  'bee-and-fairy-shop-shelf_left-slot_3': 0x5250022E,
+  'bee-and-fairy-shop-shelf_left-slot_4': 0x5250022F,
+  'bee-and-fairy-shop-shelf_left-slot_5': 0x52500230,
+  'bee-and-fairy-shop-shelf_center-slot_1': 0x52500231,
+  'bee-and-fairy-shop-shelf_center-slot_2': 0x52500232,
+  'bee-and-fairy-shop-shelf_center-slot_3': 0x52500233,
+  'bee-and-fairy-shop-shelf_center-slot_4': 0x52500234,
+  'bee-and-fairy-shop-shelf_center-slot_5': 0x52500235,
+  'bee-and-fairy-shop-shelf_right-slot_1': 0x52500236,
+  'bee-and-fairy-shop-shelf_right-slot_2': 0x52500237,
+  'bee-and-fairy-shop-shelf_right-slot_3': 0x52500238,
+  'bee-and-fairy-shop-shelf_right-slot_4': 0x52500239,
+  'bee-and-fairy-shop-shelf_right-slot_5': 0x5250023A,
 };
 
 const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
@@ -1090,6 +1115,31 @@ const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
   0x5250021B: 'Grove Pot Game 10',
   0x52500220: 'Palace of the Four Sword - Map Chest',
   0x52500221: 'Palace of the Four Sword - Compass Chest',
+  0x52500222: 'Lumberjack Riddle 1',
+  0x52500223: 'Lumberjack Riddle 2',
+  0x52500224: 'Lumberjack Riddle 3',
+  0x52500225: 'Lumberjack Riddle 4',
+  0x52500226: 'Lumberjack Riddle 5',
+  0x52500227: 'Lumberjack Riddle 6',
+  0x52500228: 'Lumberjack Riddle 7',
+  0x52500229: 'Lumberjack Riddle 8',
+  0x5250022A: 'Lumberjack Riddle 9',
+  0x5250022B: 'Lumberjack Riddle 10',
+  0x5250022C: 'Bee and Fairy Shop Left',
+  0x5250022D: 'Bee and Fairy Shop Left (2nd)',
+  0x5250022E: 'Bee and Fairy Shop Left (3rd)',
+  0x5250022F: 'Bee and Fairy Shop Left (4th)',
+  0x52500230: 'Bee and Fairy Shop Left (5th)',
+  0x52500231: 'Bee and Fairy Shop Center',
+  0x52500232: 'Bee and Fairy Shop Center (2nd)',
+  0x52500233: 'Bee and Fairy Shop Center (3rd)',
+  0x52500234: 'Bee and Fairy Shop Center (4th)',
+  0x52500235: 'Bee and Fairy Shop Center (5th)',
+  0x52500236: 'Bee and Fairy Shop Right',
+  0x52500237: 'Bee and Fairy Shop Right (2nd)',
+  0x52500238: 'Bee and Fairy Shop Right (3rd)',
+  0x52500239: 'Bee and Fairy Shop Right (4th)',
+  0x5250023A: 'Bee and Fairy Shop Right (5th)',
 };
 
 const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
@@ -1400,6 +1450,7 @@ const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
   'item-209': 0x52510133,
   'item-210': 0x52510134,
   'item-211': 0x52510135,
+  'item-212': 0x52510136,
 };
 
 const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
@@ -1710,6 +1761,7 @@ const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
   0x52510133: 'Thief Trap',
   0x52510134: 'Magic Trap',
   0x52510135: 'Empty Bag Trap',
+  0x52510136: 'Hurricane Spin',
 };
 
 export { AP_ITEM_IDS, AP_ITEM_NAMES, AP_LOCATION_IDS, AP_LOCATION_NAMES };

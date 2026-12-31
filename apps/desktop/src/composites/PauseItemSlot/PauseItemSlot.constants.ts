@@ -22,4 +22,7 @@ const SLOT_SPRITES: Record<number, Record<number, string>> = {
   19: { 1: 'hud-magic-mirror', 2: 'hud-magic-mirror' },
 };
 
-export { SLOT_SPRITES };
+const BRACKET_FROM = 8;
+const BRACKET_TO = 24;
+
+export { BRACKET_FROM, BRACKET_TO, SLOT_SPRITES };

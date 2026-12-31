@@ -5,6 +5,9 @@ import type { GearLadderKind, PauseScreen } from '@rotp/game-data';
 import type { PauseHeadingWords } from '../../composites/PauseHeading';
 import type { PauseAbilityWords } from '../../compounds/PauseAbilitiesPanel';
 import type { PauseStatusLabels } from '../../compounds/PauseStatusScreen';
+import type { PauseGridCell } from '../../compounds/PauseItemGrid';
+import type { LetterArt } from '../../composites/PauseText';
+import type { ItemArt } from '../../composites/PauseItemSlot';
 import type { PauseMenuData } from '../../hooks/hooks.type';
 
 type ItemNameKey = { recordId: string; tier: number };
@@ -58,9 +61,27 @@ interface BottlePhaseState {
   onAnimationEnd: () => void;
 }
 
+interface ApartCell extends PauseGridCell {
+  hudItem: number;
+}
+
+interface ChosenCell extends PauseGridCell {
+  index: number;
+  isBottle: boolean;
+}
+
+interface OriginalMenuLook {
+  className: string;
+  brackets: boolean;
+  isWide: boolean;
+  letters: LetterArt;
+  items: ItemArt;
+}
+
 interface MenuSelection {
   displayItems: number[];
-  selectedSaveIdx: number;
+  apart: readonly ApartCell[] | undefined;
+  selectedIndex: number;
   isBottleSelected: boolean;
   bottleSlot: number;
   nameLines: string[];
@@ -68,10 +89,20 @@ interface MenuSelection {
   abilityFlags: number;
 }
 
+interface ItemPanelsProps {
+  selection: MenuSelection;
+  brackets: boolean;
+  nameColor: 'yellow' | 'green';
+  headings: PauseHeadingWords;
+  scale: number;
+  spritesBase: string;
+}
+
 interface BottleColumnProps {
   data: PauseMenuData;
   bottleSlot: number;
   bottle: BottlePhaseState;
+  brackets: boolean;
   scale: number;
   spritesBase: string;
 }
@@ -79,13 +110,14 @@ interface BottleColumnProps {
 interface StatusPanelsProps {
   data: PauseMenuData;
   headings: PauseHeadingWords;
+  headingOnFrame: boolean;
   swordHeading: string;
   scale: number;
   spritesBase: string;
 }
 
 export type {
-  BottleColumnProps, BottlePhase, BottlePhaseState, ItemNameKey, LocalizedNames, MenuScale, MenuSelection, NameGrid,
-  PauseHintId, PauseMenuViewProps, PauseScreenWords, PauseWords,
+  ApartCell, BottleColumnProps, BottlePhase, BottlePhaseState, ChosenCell, ItemNameKey, ItemPanelsProps, LocalizedNames, MenuScale, MenuSelection,
+  NameGrid, OriginalMenuLook, PauseHintId, PauseMenuViewProps, PauseScreenWords, PauseWords,
   SetPauseNames, StatusPanelsProps,
 };

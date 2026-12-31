@@ -594,11 +594,11 @@
     },
     "check-022": {
       "currency": "item",
-      "itemName": "Progressive Shield"
+      "itemName": "Book of Mudora"
     },
     "slot-pond-wishing-3": {
       "currency": "item",
-      "itemName": "Progressive Glove"
+      "itemName": "Progressive Bow"
     },
     "slot-pond-wishing-4": {
       "currency": "bombs",
@@ -606,15 +606,15 @@
     },
     "slot-pond-wishing-5": {
       "currency": "item",
-      "itemName": "Ice Rod"
+      "itemName": "Moon Pearl"
     },
     "slot-pond-wishing-6": {
       "currency": "item",
-      "itemName": "Flippers"
+      "itemName": "Hammer"
     },
     "slot-pond-wishing-7": {
       "currency": "item",
-      "itemName": "Fire Rod"
+      "itemName": "Flippers"
     },
     "slot-pond-wishing-8": {
       "currency": "rupees",
@@ -634,44 +634,44 @@
       "content": "bee"
     },
     "check-267": {
-      "currency": "bottle",
-      "amount": 1,
-      "content": "red-potion"
+      "currency": "item",
+      "itemName": "Lamp"
     },
     "slot-pond-cursed-3": {
-      "currency": "item",
-      "itemName": "Progressive Bow"
-    },
-    "slot-pond-cursed-4": {
       "currency": "bottle",
       "amount": 1,
       "content": "fairy"
     },
-    "slot-pond-cursed-5": {
+    "slot-pond-cursed-4": {
       "currency": "item",
-      "itemName": "Ice Rod"
+      "itemName": "Book of Mudora"
     },
-    "slot-pond-cursed-6": {
+    "slot-pond-cursed-5": {
       "currency": "bottle",
-      "amount": 2,
+      "amount": 1,
       "content": "green-potion"
     },
-    "slot-pond-cursed-7": {
+    "slot-pond-cursed-6": {
       "currency": "item",
-      "itemName": "Fire Rod"
+      "itemName": "Hammer"
     },
-    "slot-pond-cursed-8": {
+    "slot-pond-cursed-7": {
       "currency": "bottle",
       "amount": 2,
       "content": "fairy"
+    },
+    "slot-pond-cursed-8": {
+      "currency": "item",
+      "itemName": "Bombos"
     },
     "slot-pond-cursed-9": {
       "currency": "item",
-      "itemName": "Cane of Somaria"
+      "itemName": "Progressive Mail"
     },
     "slot-pond-cursed-10": {
-      "currency": "item",
-      "itemName": "Progressive Mail"
+      "currency": "bottle",
+      "amount": 2,
+      "content": "red-potion"
     }
   },
   "spheres": [
@@ -790,11 +790,8 @@
         "check-086",
         "check-087",
         "check-088",
-        "dark-lake-hylia-shop-shelf_left-slot_2",
         "dark-lake-hylia-shop-shelf_center-slot_1",
         "dark-lake-hylia-shop-shelf_center-slot_2",
-        "dark-lake-hylia-shop-shelf_right-slot_1",
-        "dark-lake-hylia-shop-shelf_right-slot_2",
         "dark-world-lumberjack-shop-shelf_left-slot_1",
         "dark-world-lumberjack-shop-shelf_left-slot_2",
         "dark-world-lumberjack-shop-shelf_center-slot_2",
@@ -850,6 +847,9 @@
         "village-of-outcasts-shop-shelf_left-slot_2",
         "village-of-outcasts-shop-shelf_center-slot_1",
         "village-of-outcasts-shop-shelf_right-slot_1",
+        "dark-lake-hylia-shop-shelf_left-slot_2",
+        "dark-lake-hylia-shop-shelf_right-slot_1",
+        "dark-lake-hylia-shop-shelf_right-slot_2",
         "dark-world-lumberjack-shop-shelf_center-slot_1",
         "dark-world-potion-shop-shelf_left-slot_1",
         "dark-world-potion-shop-shelf_left-slot_2",

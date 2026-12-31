@@ -14,6 +14,7 @@
 // The stock gfx is snapshotted on first apply so a sheet can be swapped or removed without rebooting.
 #include "game_hooks_internal.h"
 #include "zspr.h"
+#include "handheld/player_colors.h"
 #include <stdlib.h>
 #include "src/load_gfx.h"
 
@@ -117,9 +118,13 @@ const uint8 *PlayerSprite_StockTiles(void) {
   return g_have_stock ? g_stock_sheet : kLinkGraphics;
 }
 
-const uint16 *PlayerSprite_BunnyColors(void) {
+const uint16 *PlayerSprite_OutfitColors(int outfit) {
   const uint16 *outfits = g_has_custom && g_have_sheet_palette ? g_sheet_outfits : kPalette_ArmorAndGloves;
-  return outfits + kBunnyOutfit * kColorsPerOutfit;
+  return outfits + outfit * kColorsPerOutfit;
+}
+
+const uint16 *PlayerSprite_BunnyColors(void) {
+  return PlayerSprite_OutfitColors(kBunnyOutfit);
 }
 
 bool PlayerSprite_Apply(const uint8 *data, size_t len, bool push_live) {

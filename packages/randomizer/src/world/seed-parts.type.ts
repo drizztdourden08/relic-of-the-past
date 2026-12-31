@@ -1,11 +1,13 @@
 /* @layer shared-game @kind types */
 import type { SeedEntrances } from './entrances';
 import type { SeedArenas } from './boss-arenas';
+import type { SeedBushes } from './bushes';
 import type { BossSpots } from './boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
 import type { ElsewhereDungeons } from './elsewhere';
 import type { EnemyNumbers } from './enemy-numbers';
 import type { Flying } from './flying';
+import type { SeedGba } from './gba';
 import type { GoalPieces, SeedGoal } from './goal';
 import type { ItemKey } from './item-ids';
 import type { MinigameWorld } from './minigames/world-part';
@@ -22,6 +24,8 @@ interface SeedParts {
   dungeonKeys?: DungeonKeySetting;
   startItems?: readonly ItemKey[];
   pricesAskHeld?: boolean | undefined;
+  bottledFindsAreFree?: boolean;
+  bushes?: SeedBushes | undefined;
   openStart?: boolean;
   startGear?: StartGear;
   bossArenas?: SeedArenas | undefined;
@@ -33,6 +37,7 @@ interface SeedParts {
   enemyNumbers?: EnemyNumbers | undefined;
   elsewhere?: ElsewhereDungeons | undefined;
   flying?: Flying | undefined;
+  gba?: SeedGba | undefined;
   oneHit?: OneHit | undefined;
   traps?: SeedTraps | undefined;
   tricks?: readonly LogicTrickId[];

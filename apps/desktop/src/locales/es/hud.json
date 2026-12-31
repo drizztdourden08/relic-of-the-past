@@ -297,6 +297,8 @@
   "variable.file-asked.note": "El número de la partida de la pregunta, o 0.",
   "variable.file-target.note": "El número de la partida que recibe la copia, o 0.",
   "variable.target-owned.note": "1 si la copia reemplazaría una partida que ya existe.",
+  "variable.asks-saved.note": "1 si el menú de inicio pregunta por el lugar donde guardaste.",
+  "variable.asks-new-game.note": "1 en la página que ofrece una partida nueva tras el palacio.",
   "variable.view-wide.note": "El ancho de la imagen, en píxeles de SNES.",
   "variable.view-tall.note": "El alto de la imagen, en píxeles de SNES.",
   "variable.letters-wide.note": "Cuántas letras de ancho tiene la tabla del nombre, 0 en las demás páginas.",

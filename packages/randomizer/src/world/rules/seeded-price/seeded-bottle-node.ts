@@ -2,12 +2,12 @@
 import { REGION } from '../../region-ids.constants';
 import { BOTTLE_ITEMS } from '../../item-groups';
 import { POTION_CAULDRONS } from '../../potion-price/potion-cauldrons.constants';
-import { FALSE, TRUE, all, countGroup, helper, region, seedIs, seedRef, when } from '../rule-node-build';
+import { FALSE, all, countGroup, helper, region, seedIs, seedRef, when } from '../rule-node-build';
 import { HAS_ANY_BOTTLE } from '../bottle-nodes.constants';
 import { priceField } from './price-field';
 import type { RuleNode } from '../rule-node.type';
 
-const seededBottleNode = (prefix: string): RuleNode => {
+const seededBottleNode = (prefix: string, source: RuleNode): RuleNode => {
   const vessels = when(
     seedIs(priceField.overLimit(prefix), true), FALSE, countGroup(BOTTLE_ITEMS, seedRef(priceField.count(prefix))),
   );
@@ -17,7 +17,7 @@ const seededBottleNode = (prefix: string): RuleNode => {
       all(region(REGION.potionSeller), helper('walletAtLeast', cauldron.price)),
       otherwise,
     ),
-    TRUE,
+    source,
   );
   return all(HAS_ANY_BOTTLE, vessels, seller);
 };

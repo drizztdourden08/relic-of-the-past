@@ -9,7 +9,7 @@ export type { FunctionAction, FunctionMapping } from './controls/functions/funct
 export { FEATURES_BY_ID } from './feature-registry/feature-registry.constants';
 export { FEATURES } from './feature-registry/features.constants';
 export {
-  GBA_DEFAULTS, GBA_ENTRIES, GBA_GROUPS, GBA_STORES, gbaEntryOfKey, gbaKeyOf, gbaPatchOf, gbaPresetOf, gbaPresetPatch, gbaSlotByte, gbaValueOf,
+  GBA_DEFAULTS, GBA_ENTRIES, GBA_GROUPS, GBA_STORES, gbaChosenPatch, gbaEntryOfKey, gbaKeyOf, gbaPresetOf, gbaPresetPatch, gbaSlotByte, gbaValueOf,
   KEPT_BY_PRESETS, SWORD_TIERS, wantsSecondCartridge,
 } from './gba';
 export type { GbaControl, GbaEntry, GbaGroup, GbaNeed, GbaPreset, GbaSettings, GbaStore, GbaValue, GbaValues } from './gba';

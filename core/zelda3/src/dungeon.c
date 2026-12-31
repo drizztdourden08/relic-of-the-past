@@ -13,12 +13,15 @@
 #include "misc.h"
 #include "player_oam.h"
 #include "game_hooks.h"
+#include "handheld/world.h"
 #include "mods/missing_room.h"
 #include "shared_progress.h"
 #include "tagalong.h"
 #include "messaging.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "handheld/menus.h"
+#include "handheld/bee_shop.h"
 
 // todo: move to config
 static const uint16 kBossRooms[] = {
@@ -2268,6 +2271,9 @@ const uint16 *GetRoomDoorInfo(int room) {
   const uint16 *gba_doors = GbaAlttp_GetRoomDoors(room);
   if (gba_doors)
     return gba_doors;
+  const uint16 *shop_doors = BeeShop_Doors(room);
+  if (shop_doors)
+    return shop_doors;
   return (uint16 *)(kDungeonRoom + kDungeonRoomDoorOffs[room]);
 }
 
@@ -2275,6 +2281,9 @@ const uint8 *GetRoomHeaderPtr(int room) {
   const uint8 *gba_header = GbaAlttp_GetRoomHeader(room);
   if (gba_header)
     return gba_header;
+  const uint8 *shop_header = BeeShop_Header(room);
+  if (shop_header)
+    return shop_header;
   return kDungeonRoomHeaders + kDungeonRoomHeadersOffs[room];
 }
 
@@ -2283,7 +2292,8 @@ const uint8 *GetDefaultRoomLayout(int i) {
 }
 
 const uint8 *GetDungeonRoomLayout(int i) {
-  return kDungeonRoom + kDungeonRoomOffs[GameHook_LaidOutRoom(i)];
+  const uint8 *shop = BeeShop_Objects(i);
+  return shop ? shop : GameHook_HandheldRoom(i, kDungeonRoom + kDungeonRoomOffs[GameHook_LaidOutRoom(i)]);
 }
 
 // The 2x2 block the Ceiling object (subtype 1, index 0) paints: the void past a room's walls. Read by
@@ -2661,6 +2671,7 @@ void Dungeon_LoadRoom() {  // 81873a
   memcpy(&dung_line_ptrs_row0, kDungeon_DrawObjectOffsets_BG1, 33);
   RoomDraw_DrawAllObjects(cur_p0);  // Draw Layer 3 objects to BG2
   GameHook_SkullStatues();
+  GameHook_IcePuzzleBlocks();
 
   for (dung_load_ptr_offs = 0; dung_load_ptr_offs != 0x18C; dung_load_ptr_offs += 4) {
     MovableBlockData m = movable_block_datas[dung_load_ptr_offs >> 2];
@@ -3753,6 +3764,7 @@ void Dungeon_LoadHeader() {  // 81b564
   dung_hdr_tag[1] = hdr_ptr[6];
   GbaAlttp_FilterRoomTags(&dung_hdr_tag[0], &dung_hdr_tag[1]);
   GameHook_ArenaHeader();
+  GameHook_IcePuzzleHeader();
   dung_hdr_hole_teleporter_plane = hdr_ptr[7] & 3;
   dung_hdr_staircase_plane[0] = (hdr_ptr[7] >> 2) & 3;
   dung_hdr_staircase_plane[1] = (hdr_ptr[7] >> 4) & 3;
@@ -5657,6 +5669,7 @@ void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   if (!src_ptr)
     src_ptr = kDungeonSecrets + WORD(kDungeonSecrets[room * 2]);
   src_ptr = GameHook_RoomSecrets(room, src_ptr);
+  src_ptr = GameHook_IceRoomSecrets(room, src_ptr);
 
   int index = 0;
   for (;;) {
@@ -7555,6 +7568,7 @@ void Module07_0F_01_OperateSpotlight() {  // 829334
     if (queued_music_control != 0xff)
       music_control = queued_music_control;
     GbaAlttp_ShowNameCard();
+    GameHook_ShowDungeonCard();
   }
 }
 
@@ -7884,7 +7898,7 @@ void Module07_1A_RoomDraw_OpenTriforceDoor_bounce() {  // 829916
 void Module11_DungeonFallingEntrance() {  // 829af9
   switch (subsubmodule_index) {
   case 0:  // Module_11_00_SetSongAndInit
-    if (kEntranceData_musicTrack[which_entrance] != 3 || sram_progress_indicator >= 2)
+    if (kEntranceData_musicTrack[GameHook_EntranceRow(which_entrance)] != 3 || sram_progress_indicator >= 2)
       music_control = 0xf1;
     ResetTransitionPropsAndAdvance_ResetInterface();
     break;
@@ -8477,7 +8491,7 @@ void Dungeon_LoadEntrance() {  // 82d8b3
     queued_music_control = GameHook_StartingPointMusic(i, queued_music_control);
     death_var4 = 0;
   } else {
-    int i = which_entrance;
+    int i = GameHook_EntranceRow(which_entrance);
     dungeon_room_index = dungeon_room_index2 = kEntranceData_rooms[i];
     BG1VOFS_copy = BG2VOFS_copy = BG1VOFS_copy2 = BG2VOFS_copy2 = kEntranceData_scrollY[i];
     BG1HOFS_copy = BG2HOFS_copy = BG1HOFS_copy2 = BG2HOFS_copy2 = kEntranceData_scrollX[i];
@@ -8522,6 +8536,7 @@ void Dungeon_LoadEntrance() {  // 82d8b3
     quadrant_fullsize_y = kEntranceData_quadrant1[i] & 0xf;
     link_quadrant_x = kEntranceData_quadrant2[i] >> 4;
     link_quadrant_y = kEntranceData_quadrant2[i] & 0xf;
+    GameHook_ArriveInBeeShop();
 
     if (dungeon_room_index >= 0x100)
       dung_cur_floor = 0;

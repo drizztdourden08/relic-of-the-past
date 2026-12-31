@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { fillFlagsOf } from './fill-options-from-snapshot';
+import { payablePondsOf } from '../pond/payable-ponds-of';
 import { pondDemandsOfSeed } from '../pond/pond-demand-seed';
 import { pondCandidatePoolOf } from './pond-candidate-pool-of';
 import { NO_DELIVERABLE } from './fill.constants';
@@ -13,7 +14,7 @@ const pondDemandsOfSnapshot = (
   const flags = fillFlagsOf(snapshot, seed);
   return pondDemandsOfSeed({
     seed,
-    ponds: flags.ponds,
+    ponds: payablePondsOf(flags.ponds, snapshot.values),
     capacity: flags.capacity,
     itemPool: () => pondCandidatePoolOf(snapshot, deliverable, seed),
   });

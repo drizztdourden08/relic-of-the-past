@@ -2,12 +2,13 @@
 import { HudBox } from '../../primitives/HudBox';
 import { HudImage } from '../../primitives/HudImage';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
-import { getCircleDataUrl } from '../../composites/PauseItemSlot';
+import { getCircleDataUrl, useItemFile } from '../../composites/PauseItemSlot';
 import { BOTTLE_SPRITES } from './PauseBottlePanel.constants';
 import type { PauseBottlePanelProps } from './PauseBottlePanel.type';
 
-const PauseBottlePanel = ({ bottles, selectedIndex, scale, spritesBase, className }: PauseBottlePanelProps) => {
+const PauseBottlePanel = ({ bottles, selectedIndex, brackets = false, scale, spritesBase, className }: PauseBottlePanelProps) => {
   const tile = 8 * scale;
+  const fileOf = useItemFile();
   const innerCols = 8;
   const innerRows = 16;
   const itemSize = 2 * tile;
@@ -28,7 +29,7 @@ const PauseBottlePanel = ({ bottles, selectedIndex, scale, spritesBase, classNam
           >
             {i === selectedIndex && (
               <HudImage
-                src={getCircleDataUrl()}
+                src={getCircleDataUrl(brackets)}
                 width={circleSize}
                 height={circleSize}
                 style={{
@@ -43,7 +44,7 @@ const PauseBottlePanel = ({ bottles, selectedIndex, scale, spritesBase, classNam
             )}
             {sprite && (
               <HudImage
-                src={`${spritesBase}${sprite}.png`}
+                src={`${spritesBase}${fileOf(sprite)}.png`}
                 width={itemSize}
                 height={itemSize}
                 block

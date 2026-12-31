@@ -13,7 +13,8 @@ const listExitsTool = defineMcpTool({
     + 'Each exit has an id that stays the same while Link is in the room or area, its kind and origin, the side and the pad '
     + 'direction to walk (walk), its tile and world pixel position, a free spot before it (standTile, standPosition, standFloor), '
     + 'the target (screenId, name, room or overworld number, palace; the real shop or house behind a door that shares its '
-    + 'room; isMoved marks a door this seed leads elsewhere, and the target is the real place behind it), and its state: open, locked-small-key, locked-big-key, bombable, shutter, switch-door, trap-door, needs-item, blocked, '
+    + 'room; isMoved marks a door this seed leads elsewhere, and the target is the real place behind it once Link has used the door; until '
+    + 'then neverUsed is true and the target is null), and its state: open, locked-small-key, locked-big-key, bombable, shutter, switch-door, trap-door, needs-item, blocked, '
     + 'or closed for an entrance that stays shut until an event of this area happens. open means he walks there and through it '
     + 'now. opens says what opens a shut door, such as the floor switch at a point, the enemies to defeat or a key. '
     + 'inTheWay lists what stands between Link and the exit, in order: bush, pot, light-rock, push-block, bombable wall, '
@@ -28,9 +29,11 @@ const listExitsTool = defineMcpTool({
     + 'why the list can be wrong when the game is not in normal play. Pass an id to '
     + 'rotp_stand_at_exit, then to rotp_go_through_exit.',
   readOnly: true,
-  args: {},
-  run: () => runDevTool((core) => {
-    const { report, start, screen, quarters } = readLiveScreen(core);
+  args: {
+    spoil_unused_doors: { type: 'boolean', label: 'for a test of the seed itself, never while playing: tells where the unused doors lead', optional: true },
+  },
+  run: (args) => runDevTool((core) => {
+    const { report, start, screen, quarters } = readLiveScreen(core, args.spoil_unused_doors === true);
     const { screenId, screenName, area } = readGameState(core);
     return {
       ok: true,

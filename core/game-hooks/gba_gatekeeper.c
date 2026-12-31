@@ -15,8 +15,12 @@
  * file and also holds a finished Four Swords game, and it forgets him between visits. Here the
  * cartridge's price is asked of a finished file and a higher one of any other, everyone who
  * pays goes in, and once paid he never stands there again on that file.
+ *
+ * With kHandheld_PalaceHeroesOnly he does as on the cartridge: the same price for everyone, and
+ * who has not finished the base game pays and is turned away.
  */
 #include "gba_alttp_internal.h"
+#include "handheld/handheld.h"
 
 #include <emscripten.h>
 
@@ -35,6 +39,7 @@ enum {
   kPartSize = 5,
   kOfferText = 0,
   kRefuseText = 1,
+  kNoHeroText = 2,
   kThanksText = 3,
   kStateAsk = 0,
   kStateAnswer = 1,
@@ -61,8 +66,12 @@ static uint16 TextOf(const uint8 *record, int which) {
   return GbaAlttpCartridgeLine((uint16)(word[0] | word[1] << 8));
 }
 
+static bool HeroesOnly(void) {
+  return Handheld(kHandheld_PalaceHeroesOnly) != 0;
+}
+
 static uint16 Price(const uint8 *record) {
-  return death_var2 == kNeverFinished ? kUnfinishedPrice : record[kPriceByte];
+  return death_var2 == kNeverFinished && !HeroesOnly() ? kUnfinishedPrice : record[kPriceByte];
 }
 
 static bool PayPrice(uint16 price) {
@@ -88,6 +97,11 @@ static void Answer(int k, const uint8 *record) {
     sprite_ai_state[k] = kStateAsk;
     return;
   }
+  if (death_var2 == kNeverFinished && HeroesOnly()) {
+    Sprite_ShowMessageUnconditional(TextOf(record, kNoHeroText));
+    sprite_ai_state[k] = kStateAsk;
+    return;
+  }
   Sprite_ShowMessageUnconditional(TextOf(record, kThanksText));
   sprite_ai_state[k] = kStateLeave;
 }
@@ -109,7 +123,7 @@ bool GbaAlttp_GatekeeperPrep(int k) {
 }
 
 bool GbaAlttp_GatekeeperMain(int k) {
-  if (GbaAlttpLumberjackMain(k) || GbaAlttpCarvingsMain(k))
+  if (GbaAlttpLumberjackMain(k) || GbaAlttpCarvingsMain(k) || GbaAlttpQuestGuestLeaves(k))
     return true;
   const uint8 *record = Gatekeeper();
   if (record == NULL)

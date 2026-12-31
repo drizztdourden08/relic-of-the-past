@@ -11,10 +11,11 @@ const NO_COMPLETED: ReadonlySet<CheckId> = new Set();
 const NO_CHECKS: ReadonlySet<string> = new Set();
 const FIRST_PALACE_BIT = 0x8000;
 const NO_TRICKS: ReadonlyMap<string, string> = new Map();
+const NO_STEPS: ReadonlyMap<string, string> = new Map();
 const CHECK_STATUS_OF: Readonly<Record<LocationStatus, CheckStatus>> = {
   checked: 'completed', available: 'reachable', blocked: 'blocked',
 };
 
 export {
-  AREAS_ONLY, CHECK_STATUS_OF, DEFAULT_GROUPING, EMPTY_FILTER, FIRST_PALACE_BIT, NO_CHECKS, NO_COMPLETED, NO_GROUPS, NO_ITEMS, NO_TRICKS,
+  AREAS_ONLY, CHECK_STATUS_OF, DEFAULT_GROUPING, EMPTY_FILTER, FIRST_PALACE_BIT, NO_CHECKS, NO_COMPLETED, NO_GROUPS, NO_ITEMS, NO_STEPS, NO_TRICKS,
 };

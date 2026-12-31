@@ -8,7 +8,7 @@ const pushItemPowerWord = (): void => {
   const digSpotBit = fluteDigSpotArmed ? ITEM_POWER_BIT.fluteDigSpot : 0;
   const seedTablesBit = seedTables.size > 0 ? ITEM_POWER_BIT.seedTables : 0;
   const hintsBit = telepathicHintsArmed ? ITEM_POWER_BIT.telepathicHints : 0;
-  writeItemPowerWord(settingsWord | gameplayBits | pondBit | digSpotBit | seedTablesBit | hintsBit);
+  writeItemPowerWord(settingsWord | pondBit | digSpotBit | seedTablesBit | hintsBit, gameplayBits);
 };
 
 export { pushItemPowerWord };

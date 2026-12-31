@@ -5,6 +5,7 @@ import type { PauseAbilityId } from './PauseAbilitiesPanel.type';
 
 const INNER_COLS = 17;
 const INNER_ROWS = 7;
+const WIDE_COLS = 19;
 
 const GRID_COLS = 16.7;
 const GRID_COLUMNS = 3;
@@ -36,5 +37,5 @@ const ABILITY_MESSAGES = {
 
 export {
   ABILITY_GRID, ABILITY_MESSAGES, GRID_COLS, GRID_COLUMNS, GRID_INSET, HEADING_INSET, INNER_COLS, INNER_ROWS, LEVELLED_ABILITY,
-  WORD_FIT, WORD_GRID_COLS,
+  WIDE_COLS, WORD_FIT, WORD_GRID_COLS,
 };

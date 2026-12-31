@@ -783,7 +783,6 @@
         "kakariko-shop-shelf_right-slot_1",
         "check-041",
         "cave-shop-lake-hylia-shelf_center-slot_1",
-        "cave-shop-lake-hylia-shelf_center-slot_2",
         "cave-shop-lake-hylia-shelf_right-slot_2"
       ]
     },
@@ -795,6 +794,7 @@
         "check-040",
         "check-045",
         "check-046",
+        "cave-shop-lake-hylia-shelf_center-slot_2",
         "big-bomb-shop-shelf_center-slot_1",
         "big-bomb-shop-shelf_center-slot_2",
         "check-084",

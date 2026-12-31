@@ -22,15 +22,11 @@ static bool g_wanted_world;
 // Set while the pause menu is up because the map button opened it.
 static bool g_opened_by_map;
 
-static bool InsidePalace(void) {
-  return GbaAlttpQuestOn() && GbaAlttp_IsBakedRoomActive();
-}
-
 // The call-site is the map button of Module07_00_PlayerControl. `has_map` is the game's own condition.
 // A house or a cave has no map of its own: the host's world map opens there, with the player at his door.
 // Returns the submodule of the interface module to start, or 0 for nothing.
 int GameHook_DungeonMapSubmodule(bool has_map) {
-  bool wanted = has_map || InsidePalace() ? g_wanted_dungeon : g_wanted_world;
+  bool wanted = has_map || GbaAlttp_IsBakedRoomActive() ? g_wanted_dungeon : g_wanted_world;
   g_opened_by_map = wanted && HostMenu_Holding();
   if (g_opened_by_map) return kSubmodule_Menu;
   return has_map ? kSubmodule_DungeonMap : kSubmodule_None;

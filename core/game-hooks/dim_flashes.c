@@ -3,6 +3,7 @@
 #include "game_hooks_internal.h"
 #include "dim_flashes.h"
 #include "dim_flashes_veil.h"
+#include "handheld/lighter_colors.h"
 
 enum {
   kChannels = 3,
@@ -158,7 +159,7 @@ static void Calm(Ppu *ppu) {
   if (is_new || !s_dim.is_calming || (Approach() && s_dim.since_jump > kQuietFrames)) TakeColors(ppu);
 }
 
-void GameHook_DimFlashesBegin(Ppu *ppu) {
+static void LendCalmColors(Ppu *ppu) {
   s_dim.is_drawn = false;
   if (!(enhanced_features0 & kFeatures0_DimFlashes)) {
     s_dim.is_ready = false;
@@ -178,11 +179,19 @@ void GameHook_DimFlashesBegin(Ppu *ppu) {
   ppu->halfColor = s_dim.shown_half;
 }
 
+void GameHook_DimFlashesBegin(Ppu *ppu) {
+  LendCalmColors(ppu);
+  LighterColors_Begin(ppu);
+}
+
 void GameHook_DimFlashesEnd(Ppu *ppu) {
+  LighterColors_End(ppu);
   if (!s_dim.is_drawn) return;
   memcpy(ppu->cgram, s_dim.real, sizeof(s_dim.real));
   for (int i = 0; i < kChannels; i++) *AddedOf(ppu, i) = s_dim.real_added[i];
   ppu->halfColor = s_dim.real_half;
 }
 
-const uint16 *DimFlashes_ShownColors(const Ppu *ppu) { return s_dim.is_ready ? s_dim.shown : ppu->cgram; }
+const uint16 *DimFlashes_ShownColors(const Ppu *ppu) {
+  return LighterColors_Shown(s_dim.is_ready ? s_dim.shown : ppu->cgram);
+}
