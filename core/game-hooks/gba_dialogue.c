@@ -35,10 +35,11 @@ static MemBlk ActiveMessages(void) {
 }
 
 void GbaAlttp_ServeDialogueText(MemBlk *text) {
-  if (!GbaAlttp_IsAvailable() || !GbaAlttp_IsExtraDungeonEnabled())
+  bool palace = GbaAlttp_IsAvailable() && GbaAlttp_IsExtraDungeonEnabled();
+  if (!palace && !GbaAlttpQuestOn())
     return;
   if (!(dialogue_message_index & kCartridgeLineBit)) {
-    if (text->ptr != NULL)
+    if (palace && text->ptr != NULL)
       GbaAlttpServeGatekeeperOffer(text);
     return;
   }
@@ -46,5 +47,6 @@ void GbaAlttp_ServeDialogueText(MemBlk *text) {
   if (found.ptr == NULL || found.size == 0)
     return;
   *text = found;
-  GbaAlttpServeGatekeeperOffer(text);
+  if (palace)
+    GbaAlttpServeGatekeeperOffer(text);
 }

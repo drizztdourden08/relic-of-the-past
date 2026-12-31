@@ -109,7 +109,7 @@ bool GbaAlttp_GatekeeperPrep(int k) {
 }
 
 bool GbaAlttp_GatekeeperMain(int k) {
-  if (GbaAlttpLumberjackMain(k) || GbaAlttpCarvingsMain(k))
+  if (GbaAlttpLumberjackMain(k) || GbaAlttpCarvingsMain(k) || GbaAlttpQuestGuestLeaves(k))
     return true;
   const uint8 *record = Gatekeeper();
   if (record == NULL)

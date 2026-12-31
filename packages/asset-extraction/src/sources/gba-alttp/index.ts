@@ -43,7 +43,6 @@ export {
   extractBasketPanel,
   extractCarvings,
   extractGatekeeper,
-  extractHurricaneSpin,
   extractLumberjack,
   extractNameCards,
   extractPalaceNameCard,
@@ -51,7 +50,7 @@ export {
   extractRiddleQuest,
 } from './quest-source';
 export type {
-  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom,
+  GbaCarvingPicture, GbaCarvings, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom,
 } from './quest-source';
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';

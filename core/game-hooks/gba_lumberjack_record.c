@@ -4,6 +4,7 @@
  * room, his texts and riddles, his drawn parts and the tiles those parts use.
  */
 #include "gba_lumberjack_internal.h"
+#include "handheld/riddle_lines.h"
 
 #include <string.h>
 
@@ -49,14 +50,14 @@ int GbaAlttpRiddleCatchCooldown(void) {
 }
 
 uint16 GbaLumberjack_Text(const uint8 *record, int which) {
-  return GbaAlttpCartridgeLine(WordAt(record + kLumberjack_TextWords + which * 2));
+  return RiddleLine_OfCartridge(WordAt(record + kLumberjack_TextWords + which * 2));
 }
 
 uint16 GbaLumberjack_RiddleText(int riddle) {
   MemBlk texts = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRiddleQuest), kRiddleTextsEntry);
   if (riddle < 1 || (size_t)riddle * 2 > texts.size)
     return 0;
-  return GbaAlttpCartridgeLine(WordAt(texts.ptr + (riddle - 1) * 2));
+  return RiddleLine_OfCartridge(WordAt(texts.ptr + (riddle - 1) * 2));
 }
 
 bool GbaLumberjack_IsCarvingRiddle(const uint8 *record, int riddle) {

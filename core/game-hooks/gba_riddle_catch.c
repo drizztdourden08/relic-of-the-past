@@ -12,6 +12,8 @@
  * sprite's routines are chosen.
  */
 #include "gba_alttp_internal.h"
+#include "handheld/riddle_file.h"
+#include "handheld/riddle_lines.h"
 #include "session_marks.h"
 
 #include "src/sprite.h"
@@ -24,7 +26,6 @@ enum {
   kNetSwing = 0x10,
   kCatchTypesEntry = 1,
   kPromptsEntry = 2,
-  kBasketFirstCatch = 2,
 };
 
 // Frames left before a sprite that was let go can be caught again. Not part of a save state:
@@ -44,7 +45,7 @@ static uint16 Prompt(int index) {
   MemBlk prompts = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRiddleQuest), kPromptsEntry);
   if ((size_t)index * 2 + 1 >= prompts.size)
     return 0;
-  return GbaAlttpCartridgeLine((uint16)(prompts.ptr[index * 2] | prompts.ptr[index * 2 + 1] << 8));
+  return RiddleLine_OfCartridge((uint16)(prompts.ptr[index * 2] | prompts.ptr[index * 2 + 1] << 8));
 }
 
 static bool Paused(void) {
@@ -60,13 +61,14 @@ static bool Decide(int k) {
     sprite_state[k] = kStateActive;
     return true;
   }
-  GbaAlttp_SetPalaceFileField(kGbaPalaceFieldBasket, index + kBasketFirstCatch);
+  RiddleFile_SetBasket(index + kBasket_FirstCatch);
   sprite_state[k] = 0;
   return true;
 }
 
 static bool QuestRuns(void) {
-  return GbaAlttp_PalaceFileField(kGbaPalaceFieldRiddle) != 0 && !GbaAlttp_PalaceFileFlag(kGbaPalaceFlagTechnique);
+  int riddle = RiddleFile_Current();
+  return riddle != 0 && riddle <= kRiddle_Count;
 }
 
 static bool Swung(int k) {
