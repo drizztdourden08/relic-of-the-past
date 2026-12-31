@@ -32,6 +32,7 @@ const READ_CALLS: readonly string[] = [
   'WasmSoundPreviewReady', 'WasmStreamFrameInfo', 'WasmTellerSees', 'WasmTrapsWaiting', 'WasmWishPondThrowsTaken', 'WasmWorldMapFacts',
   'WasmGetFileSelect', 'WasmGetFileSelectPicture', 'WasmGetHeroPose', 'WasmGetNameGrid', 'WasmPathHasSprite', 'WasmPathLayout',
   'WasmPathRoomSecret', 'WasmBlowFacts', 'WasmCorrectsSprites', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
+  'WasmSeamMistDrift',
 ];
 
 export { READ_CALLS };
