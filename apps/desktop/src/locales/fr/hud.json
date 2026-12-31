@@ -298,6 +298,7 @@
   "variable.file-target.note": "Le numéro du fichier qui reçoit la copie, sinon 0.",
   "variable.target-owned.note": "1 si la copie remplacerait une partie existante.",
   "variable.asks-saved.note": "1 si le menu de départ propose l'endroit de la sauvegarde.",
+  "variable.asks-new-game.note": "1 sur la page qui propose une nouvelle partie après le palais.",
   "variable.view-wide.note": "La largeur de l'image, en pixels SNES.",
   "variable.view-tall.note": "La hauteur de l'image, en pixels SNES.",
   "variable.letters-wide.note": "Largeur de la grille des lettres, 0 sur les autres pages.",

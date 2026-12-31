@@ -298,6 +298,7 @@
   "variable.file-target.note": "Het nummer van het bestand waar de kopie heen gaat, anders 0.",
   "variable.target-owned.note": "1 als een kopie een bestaand spel zou vervangen.",
   "variable.asks-saved.note": "1 als het startmenu vraagt naar de plek waar je hebt opgeslagen.",
+  "variable.asks-new-game.note": "1 op de pagina die na het paleis een nieuw spel aanbiedt.",
   "variable.view-wide.note": "Hoe breed het beeld is, in SNES-pixels.",
   "variable.view-tall.note": "Hoe hoog het beeld is, in SNES-pixels.",
   "variable.letters-wide.note": "Hoeveel letters breed het veld van de naaminvoer is, 0 op elke andere pagina.",

@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import { NO_FILES_PAGE, NO_MAP_PAGE } from '@rotp/hud';
 import type { HudMenuData, Size } from '@rotp/hud';
-import { NO_ENTRY, START_PAGES } from './file-select.constants';
+import { NEW_GAME_PAGES, NO_ENTRY, START_PAGES } from './file-select.constants';
 import { chosenFile } from './chosen-file';
 import { fileEntries } from './file-entries';
 import { nameListsOf } from './name-lists-of';
@@ -30,6 +30,7 @@ const filesMenuData = (view: FilesView, size: Size, scope: Readonly<Record<strin
       file_target: target.numbers.file_number ?? 0,
       target_owned: target.numbers.owned ?? 0,
       asks_saved: frame.asksSavedPlace ? 1 : 0,
+      asks_new_game: page === NEW_GAME_PAGES.question || page === NEW_GAME_PAGES.refused ? 1 : 0,
       view_wide: size.w,
       view_tall: size.h,
     },

@@ -5689,16 +5689,30 @@
                   "kind": "element",
                   "id": "files-book",
                   "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": {"px": 200}},
+                  "size": {"w": "fill", "h": {"px": {"from": "data", "expr": "asks_new_game == 1 ? 74 : 200"}}},
                   "place": {"column": 1, "row": 1},
                   "margin": {"top": -1},
                   "style": {"picture": {"file": "art/relic/frame", "zoom": 0.66}}
                 },
                 {
                   "kind": "element",
+                  "id": "files-foot",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": {"px": 7.1}},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"left": 3.6, "right": 3.6, "top": 71.5},
+                  "visible": {"from": "data", "expr": "asks_new_game == 1"},
+                  "style": {
+                    "background": "#221a18",
+                    "border": {"width": 0.73, "color": "#ead9ab", "sides": {"top": false, "right": true, "bottom": true, "left": true}},
+                    "radius": [0, 0, 4.4, 4.4]
+                  }
+                },
+                {
+                  "kind": "element",
                   "id": "files-inset",
                   "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": {"px": {"from": "data", "expr": "letters_tall > 4 ? 133 : 100.8"}}},
+                  "size": {"w": "fill", "h": {"px": {"from": "data", "expr": "letters_tall > 4 ? 133 : (asks_new_game == 1 ? 69.5 : 100.8)"}}},
                   "place": {"column": 1, "row": 1},
                   "margin": {"left": 8.7, "right": 8.7, "top": 4.6},
                   "style": {

@@ -298,6 +298,7 @@
   "variable.file-target.note": "コピー先のファイル番号。なければ0。",
   "variable.target-owned.note": "コピーで今あるファイルが置き換わるなら1。",
   "variable.asks-saved.note": "開始メニューがセーブした場所をたずねるなら1。",
+  "variable.asks-new-game.note": "神殿のあとに新しいゲームをすすめるページなら1。",
   "variable.view-wide.note": "画面の幅。SNESのピクセル。",
   "variable.view-tall.note": "画面の高さ。SNESのピクセル。",
   "variable.letters-wide.note": "名前入力の表の幅。ほかのページでは0。",
