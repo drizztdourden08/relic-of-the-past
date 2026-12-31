@@ -59,5 +59,7 @@
   "sprite.hint": "Zarządzaj sprite'ami w Dane > Studio postaci. Działa od razu.",
   "sprite.loading": "Wczytywanie sprite'ów...",
   "disabled.language-graphics": "Wymaga zaimportowanego ROM-u w tym języku",
-  "hud.layout.edit": "Edytuj układy"
+  "hud.layout.edit": "Edytuj układy",
+  "disabled.second-cartridge": "Wymaga zaimportowanego ROM-u GBA",
+  "disabled.gba-seed": "Ustawione przez opcje seeda"
 }

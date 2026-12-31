@@ -29,7 +29,6 @@ const withoutExperiments = (patch: Partial<AppSettings>, settings: AppSettings):
     ...patch,
     ...(next.experimentalFeaturesEnabled ? { experimentalFeaturesEnabled: false } : {}),
     ...(hudStylesOpen(next) ? {} : withoutHudStyles(next)),
-    ...(next.extraDungeon ? { extraDungeon: false } : {}),
   };
 };
 

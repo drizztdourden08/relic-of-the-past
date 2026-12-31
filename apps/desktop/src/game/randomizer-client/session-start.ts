@@ -35,6 +35,7 @@ import { armPondSession } from './arm-pond-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-behavior-session';
 import { allocateFireId, armFireReporting } from './override-fire-registry';
+import { holdSeedGba, NO_SEED_GBA } from '../seed-gba';
 import { holdSeedPalace } from '../seed-palace/hold-seed-palace';
 import { seedRefusals, tellSeedNotArmed, tellSeedRefusals } from '../seed-refusals';
 import { armSeedGoal } from '../seed-goal';
@@ -53,6 +54,7 @@ const refuseSession = (plan: PhysicalPlan, tag: string): SessionArmResult => {
   disarmCapacitySession();
   disarmItemBehavior();
   holdSeedPalace(false);
+  holdSeedGba(null);
   tellSeedNotArmed();
   return { ok: false, plan };
 };
@@ -64,6 +66,7 @@ const armSessionFromPlacement = async (
   const { stats } = placement;
   seedRefusals.begin();
   holdSeedPalace(placement.fourSwordPalace === true);
+  holdSeedGba(NO_SEED_GBA);
   seedSecrets.areKept = placement.trackerTells !== undefined;
   const capacity = capacitySessionOf(stats.capacity, stats.capacityProgressive, stats.capacityBonus);
   primeCapacitySession(capacity);

@@ -25,8 +25,6 @@
   "setting.startupSaveName": "ręczny, nazwa, start, uruchamianie, włączanie, zapisywanie, zapis gry, zapisz, stan gry, Save name, startup manual save name",
   "screen.game.bugfixes": "bugi, błąd, naprawa, naprawić, glitch, oryginalne zachowanie, Bug Fixes, bug fix glitch original behaviour",
   "screen.game.gba": "Game Boy Advance, drugi kartridż, Four Swords, dodatkowy loch, różnice, gba game boy advance second cartridge four swords extra dungeon",
-  "entry.game.gba.extraDungeon": "po zakończeniu gry, bonus, drugi kartridż, loch, lochy, podziemia, Extra Dungeon, post game second cartridge supplement extra dungeon",
-  "entry.game.gba.gba-differences": "różnice, zmiany, lista, postęp, GBA advancement tracker, differences changes catalogue progress in tracker",
   "screen.game.haptics": "siła, haptyka, wibracje, drgania, pad, kontroler, Haptics, haptics rumble vibration controller",
   "setting.haptics.enabled": "włącz, wyłącz, wibracje, drgania, pad, kontroler, Enable Haptic Feedback, vibration rumble haptic feedback controller",
   "setting.haptics.intensity": "moc, mocno, słabo, wibracje, drgania, pad, kontroler, Vibration Intensity, vibration intensity strength level",

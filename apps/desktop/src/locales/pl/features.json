@@ -76,7 +76,7 @@
   "feature.collectItemsWithSword.label": "Zbieraj przedmioty mieczem",
   "feature.collectItemsWithSword.message": "Pozwala zbierać przedmioty (rupie, amunicję itd.), tnąc je mieczem. Zmienia przebieg walki, więc zostaw wyłączone dla zgodności z oryginałem.",
   "feature.breakPotsWithSword.label": "Tłucz dzbany mieczem",
-  "feature.breakPotsWithSword.message": "Pozwala ciąć dzbany, aby je rozbić i zdobyć ich zawartość, zamiast je oglądać. Przyspiesza zbieranie przedmiotów, więc zostaw wyłączone dla zgodności z oryginałem.",
+  "feature.breakPotsWithSword.message": "Zaznaczone miecze tłuką dzbany, gdy je tniesz.",
   "feature.moreActiveBombs.label": "Więcej aktywnych bomb",
   "feature.moreActiveBombs.message": "Zwiększa limit bomb, aby więcej bomb mogło eksplodować naraz. Nie ma tego w oryginalnej grze, więc zostaw wyłączone dla zgodności z oryginałem.",
   "feature.disableLowHealthBeep.label": "Wyłącz sygnał niskiego zdrowia",

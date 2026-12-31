@@ -20,9 +20,6 @@ const mergeSettings = (partial: Partial<GameSettings>, race?: RaceSettingRules):
   merged.bugFixToggles = { ...STARTS_ON_FIXES, ...merged.bugFixToggles };
 
   if (!merged.developerToolsEnabled) merged.experimentalFeaturesEnabled = false;
-  if (!merged.experimentalFeaturesEnabled) {
-    merged.extraDungeon = false;
-  }
   keepKnownHud(merged);
   if (!hudStylesOpen(merged)) {
     if (merged.hudStyle === 'modern') merged.hudStyle = 'vanilla';

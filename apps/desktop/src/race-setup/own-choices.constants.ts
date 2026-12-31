@@ -1,6 +1,9 @@
 /* @layer renderer-lib @kind constants */
+import { GBA_DEFAULTS, GBA_ENTRIES, gbaPresetPatch } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_SETTINGS } from '@rotp/game-core';
+
+const LOOKS = GBA_ENTRIES.filter(({ home }) => 'in' in home && home.in !== 'gbaRules');
 
 const OWN_CHOICES: readonly Partial<GameSettings>[] = [
   { haptics: { ...DEFAULT_SETTINGS.haptics, enabled: false } },
@@ -20,6 +23,8 @@ const OWN_CHOICES: readonly Partial<GameSettings>[] = [
   { hudStyle: 'modern' },
   { dialogBox: 'enhanced' },
   { linkSprite: 'own' },
+  { gbaLook: GBA_DEFAULTS.gbaLook, gbaSounds: GBA_DEFAULTS.gbaSounds },
+  gbaPresetPatch(DEFAULT_SETTINGS, LOOKS, 'everything'),
 ];
 
 export { OWN_CHOICES };

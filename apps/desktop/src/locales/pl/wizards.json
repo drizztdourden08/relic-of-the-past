@@ -111,7 +111,6 @@
   "profile.palace.label": "Pałac Poczwórnego Miecza",
   "profile.palace.description": "Dodaje dodatkowy loch z wersji GBA.",
   "profile.palace.no-rom": "Zaimportuj ROM GBA, aby dodać dodatkowy loch.",
-  "profile.palace.no-experimental": "Włącz funkcje eksperymentalne, aby dodać dodatkowy loch.",
   "profile.palace.vanilla": "Ustawienie Vanilla zostawia dodatkowy loch wyłączony.",
   "profile.preset.enhanced": "Ulepszony",
   "profile.preset.vanilla": "Oryginalny",

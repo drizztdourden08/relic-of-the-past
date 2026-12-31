@@ -76,7 +76,7 @@
   "feature.collectItemsWithSword.label": "Raccogli oggetti con la spada",
   "feature.collectItemsWithSword.message": "Permette di raccogliere oggetti (rupie, munizioni, ecc.) colpendoli con la spada. Cambia il ritmo del combattimento, quindi lascialo disattivato per la parità con l'originale.",
   "feature.breakPotsWithSword.label": "Rompi vasi con la spada",
-  "feature.breakPotsWithSword.message": "Permette di colpire i vasi per romperli e ottenerne il contenuto, invece di esaminarli. Accelera la raccolta degli oggetti, quindi lascialo disattivato per la parità con l'originale.",
+  "feature.breakPotsWithSword.message": "Le spade selezionate rompono i vasi quando li colpisci.",
   "feature.moreActiveBombs.label": "Più bombe attive",
   "feature.moreActiveBombs.message": "Aumenta il limite di bombe così più bombe possono esplodere insieme. Non presente nel gioco originale, quindi lascialo disattivato per la parità con l'originale.",
   "feature.disableLowHealthBeep.label": "Disattiva bip di pochi cuori",

@@ -76,7 +76,7 @@
   "feature.collectItemsWithSword.label": "Recoger objetos con la espada",
   "feature.collectItemsWithSword.message": "Permite recoger objetos (rupias, munición, etc.) cortándolos con la espada. Cambia el flujo del combate, así que déjalo desactivado para igualar el vanilla.",
   "feature.breakPotsWithSword.label": "Romper vasijas con la espada",
-  "feature.breakPotsWithSword.message": "Permite cortar las vasijas para romperlas y obtener su contenido, en vez de examinarlas. Acelera la recogida de objetos, así que déjalo desactivado para igualar el vanilla.",
+  "feature.breakPotsWithSword.message": "Las espadas marcadas rompen las vasijas al cortarlas.",
   "feature.moreActiveBombs.label": "Más bombas activas",
   "feature.moreActiveBombs.message": "Aumenta el límite de bombas para que puedan explotar más a la vez. No está en el juego original, así que déjalo desactivado para igualar el vanilla.",
   "feature.disableLowHealthBeep.label": "Desactivar pitido de poca vida",

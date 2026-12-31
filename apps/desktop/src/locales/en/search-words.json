@@ -25,8 +25,6 @@
   "setting.startupSaveName": "startup manual save name",
   "screen.game.bugfixes": "bug fix glitch original behaviour",
   "screen.game.gba": "gba game boy advance second cartridge four swords extra dungeon",
-  "entry.game.gba.extraDungeon": "post game second cartridge supplement extra dungeon",
-  "entry.game.gba.gba-differences": "differences changes catalogue progress in tracker",
   "screen.game.haptics": "haptics rumble vibration controller",
   "setting.haptics.enabled": "vibration rumble haptic feedback controller",
   "setting.haptics.intensity": "vibration intensity strength level",

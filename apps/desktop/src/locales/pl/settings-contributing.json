@@ -3,7 +3,7 @@
   "developer-tools-enabled.label": "Tryb deweloperski",
   "developer-tools-enabled.description": "Włącza narzędzia deweloperskie.",
   "experimental-features-enabled.label": "Funkcje eksperymentalne",
-  "experimental-features-enabled.description": "Włącza niedokończone funkcje: Edytor układu HUD, Nowoczesny HUD i sterowanie, ustawienia GBA oraz grę online Archipelago. Wyłączenie tego wyłącza też Nowoczesny HUD i dodatkowy loch.",
+  "experimental-features-enabled.description": "Włącza niedokończone funkcje: Edytor układu HUD, Nowoczesny HUD i sterowanie oraz grę online Archipelago. Wyłączenie tego wyłącza też Nowoczesny HUD.",
   "experimental-features-enabled.hint": "Wymaga Trybu deweloperskiego.",
   "dev-navigation-data.label": "Dane nawigacji",
   "dev-navigation-data.description": "Dane pokoi, siatki i sprite'ów dla widżetu Lokacja i nawigacja, wypełniania zalewowego i symulatora.",

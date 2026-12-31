@@ -57,6 +57,7 @@ uint8 GameHook_StumpyFluteSlot(void);
 bool GameHook_StumpyFinished(void);
 #include "smith_sword.h"
 #include "mushroom_held.h"
+#include "handheld/handheld.h"
 #include "shared_slots.h"
 
 // Whether the continue/death menu offers the third (mountain) spawn: the real

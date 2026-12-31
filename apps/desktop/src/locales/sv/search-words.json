@@ -25,8 +25,6 @@
   "setting.startupSaveName": "manuell, namn, start, starta, öppna, uppstart, spara, sparning, sparfil, sparat spel, Save name, startup manual save name",
   "screen.game.bugfixes": "bugg, fel, rätta, laga, glitch, ursprungligt beteende, Bug Fixes, bug fix glitch original behaviour",
   "screen.game.gba": "Game Boy Advance, andra kassetten, Four Swords, extra fängelsehåla, skillnader, gba game boy advance second cartridge four swords extra dungeon",
-  "entry.game.gba.extraDungeon": "efter spelets slut, bonus, andra kassetten, fängelsehåla, grotta, Extra Dungeon, post game second cartridge supplement extra dungeon",
-  "entry.game.gba.gba-differences": "skillnader, ändringar, lista, framsteg, GBA advancement tracker, differences changes catalogue progress in tracker",
   "screen.game.haptics": "styrka, känsel, vibration, skaka, handkontroll, Haptics, haptics rumble vibration controller",
   "setting.haptics.enabled": "slå på, stänga av, vibration, skaka, handkontroll, Enable Haptic Feedback, vibration rumble haptic feedback controller",
   "setting.haptics.intensity": "kraft, stark, svag, vibration, skaka, handkontroll, Vibration Intensity, vibration intensity strength level",

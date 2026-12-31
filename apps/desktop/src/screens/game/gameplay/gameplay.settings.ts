@@ -86,7 +86,10 @@ const sections: SectionDef[] = [
     title: msg('settings-gameplay:section.combat.title'),
     items: [
       { key: 'collectItemsWithSword', label: msg('settings-gameplay:collect-items-with-sword.label'), description: msg('settings-gameplay:collect-items-with-sword.description'), keywords: 'sword collect slash hearts items' },
-      { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level' },
+      { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level tier fighter master tempered golden' },
+      { key: 'gbaRules.arrowsBreakPots', label: msg('gba:arrowsBreakPots.label'), description: msg('gba:arrowsBreakPots.description'), keywords: 'arrow arrows bow silver pots break gba' },
+      { key: 'gbaRules.fireRodBreaksPots', label: msg('gba:fireRodBreaksPots.label'), description: msg('gba:fireRodBreaksPots.description'), keywords: 'fire rod pots break golden sword gba' },
+      { key: 'gbaRules.redBoomerangBreaksPots', label: msg('gba:redBoomerangBreaksPots.label'), description: msg('gba:redBoomerangBreaksPots.description'), keywords: 'red boomerang magical pots break golden sword gba' },
       { key: 'moreActiveBombs', label: msg('settings-gameplay:more-active-bombs.label'), description: msg('settings-gameplay:more-active-bombs.description'), keywords: 'bombs active limit' },
       { key: 'wallmastersStayDefeated', label: msg('settings-gameplay:wallmasters-stay-defeated.label'), description: msg('settings-gameplay:wallmasters-stay-defeated.description'), keywords: 'wallmaster wall master hand ceiling respawn defeated kill dungeon' },
       { key: 'flyingTilesMode', label: msg('settings-gameplay:flying-tiles-mode.label'), description: msg('settings-gameplay:flying-tiles-mode.description'), keywords: 'flying tiles floor tile design pattern shape vanilla one set random room trap' },
