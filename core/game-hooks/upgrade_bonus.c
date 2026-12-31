@@ -22,6 +22,7 @@
 // missing every payout site keeps its vendored expression byte for byte. The setters
 // are record-only, the shared latching contract.
 #include "game_hooks_internal.h"
+#include "mods/mod_items.h"
 #include "traps/seed_traps.h"
 #include "gba_alttp.h"
 #include "session_marks.h"
@@ -105,6 +106,8 @@ void GameHook_UpgradeBonusArm(int family, uint8 presentation, bool climbed) {
 int GameHook_ReceiptPayout(uint8 item, int native) {
   // A foreign item's hold-up hands over nothing (foreign_item.c). Only ever armed under its gate.
   if (GameHook_ForeignReceiptPaysNothing(item)) return 0;
+  // Nor does an item of a mod (mods/mod_items.c).
+  if (ModItems_StandsIn(item)) return 0;
   // Nor does a trap (traps/seed_traps.c).
   if (SeedTraps_ReceiptPaysNothing(item)) return 0;
   // So does a held up part of the Four Sword (gba_sword_receipt.c). Only ever armed under its gate.

@@ -2,17 +2,18 @@
 // The switch of the mods: what the host asked for, what this frame runs under, and the one call to the
 // host (mod_hooks.h).
 //
-// The answer comes from a function on the module object of this core, onModHook(hook, value, about). A
+// A table of a mod answers first (mod_answers.h). The answer of its rules comes from a function on the module object of this core, onModHook(hook, value, about). A
 // page can hold a second core that plays a race again, and each of them asks its own rules.
 #include "../calculation.h"
 #include "../fluid/fluid_state.h"
 #include "../game_hooks_internal.h"
+#include "mod_answers.h"
 #include "mod_hooks.h"
 
 enum { kSpriteTypes = 256,
        kWordBits = 32 };
 
-static uint32 g_wanted, g_live, g_last_frame;
+static uint32 g_wanted, g_host, g_live, g_last_frame;
 static uint32 g_sprite_types[kSpriteTypes / kWordBits];
 
 // |hooks| is a set of kModHook_* bits, 0 for the plain game. It takes effect with the next frame.
@@ -43,7 +44,9 @@ void WasmSetModSprite(int type, int on) {
 }
 
 void Mods_Open(void) {
-  g_live = g_last_frame = (g_wanted_gate_words[3] & kFeatures3_VanillaSafe) ? 0 : g_wanted;
+  bool safe = (g_wanted_gate_words[3] & kFeatures3_VanillaSafe) != 0;
+  g_host = safe ? 0 : g_wanted;
+  g_live = g_last_frame = safe ? 0 : g_wanted | ModAnswers_Hooks();
 }
 
 void Mods_Close(void) {
@@ -64,5 +67,7 @@ bool Mods_WantsSprite(uint8 type) {
 }
 
 int Mods_Ask(uint32 hook, int value, int about) {
+  value = ModAnswers_For(hook, value, about);
+  if (!(g_host & hook)) return value;
   return EM_ASM_INT({ return Module['onModHook'] ? Module['onModHook']($0, $1, $2) : $1; }, hook, value, about);
 }

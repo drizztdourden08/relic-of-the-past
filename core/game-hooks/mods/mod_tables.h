@@ -3,12 +3,11 @@
 #ifndef GAME_HOOKS_MODS_MOD_TABLES_H
 #define GAME_HOOKS_MODS_MOD_TABLES_H
 
+#include "../added_rooms.h"
 #include "src/types.h"
 
-// The rooms that mods may add. The save block has a word for each, and the game uses none of them.
-enum { kFirstModRoom = 0x128,
-       kEndOfModRooms = 0x140,
-       kEndOfRoomNumbers = 0x200 };
+// The rooms that mods may add stand in added_rooms.h. The save block has a word for each.
+enum { kEndOfRoomNumbers = 0x200 };
 
 // Whether |room| has no data, asked only on a profile that ever gave a room to a mod. That holds for the
 // numbers of the mods' rooms and for the ones behind them, where a step past the edge of such a room leads.

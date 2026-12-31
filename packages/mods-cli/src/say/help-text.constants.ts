@@ -13,6 +13,8 @@ rotp-mod check <folder or .rmod>        find faults, with file and line
 rotp-mod pack <folder> [--out <file>]   check, then write the .rmod file
 rotp-mod guide [topic]                  the topics, or one of them
     --all                the whole guide as one text
+rotp-mod draw <drawing> --out <png>     turn a drawing made of letters into a picture
+    --scale <number>     enlarge it, to look at it
 rotp-mod list <list> [word]             names you can use, or only the lines with this word
     lists: {lists}
 rotp-mod --help, rotp-mod --version

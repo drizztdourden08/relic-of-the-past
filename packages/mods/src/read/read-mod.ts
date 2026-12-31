@@ -5,7 +5,10 @@ import { parseModManifest } from '../manifest/parse-mod-manifest';
 import { ModReadError } from './mod-read-error';
 import { readModFile } from './read-mod-file';
 import { readModLines } from '../lines/read-mod-lines';
+import { readModItems } from '../items/read-mod-items';
+import { readModPeople } from '../people/read-mod-people';
 import { readModRooms } from '../rooms/read-mod-rooms';
+import { readModTables } from '../tables/read-mod-tables';
 import { readModTexts } from './read-mod-texts';
 import { MODS_DIR, MOD_SCRIPT_BYTES } from './read-mod.constants';
 import type { FoundMod, ModFiles, ReadMod } from './read-mod.type';
@@ -19,6 +22,8 @@ const readAll = async (files: ModFiles, id: string, text: string): Promise<Found
   const pages = await Promise.all(manifest.adds.pages.map(async (page): Promise<[string, string]> => [page.id, await script(page.script)]));
   for (const { file } of manifest.adds.content) if (!await files.exists(`${MODS_DIR}/${id}/${file}`)) throw new ModReadError({ kind: 'missing-file', detail: file });
   if (manifest.picture !== undefined && !await files.exists(`${MODS_DIR}/${id}/${manifest.picture}`)) throw new ModReadError({ kind: 'missing-file', detail: manifest.picture });
+  const lines = await readModLines(files, id, manifest.lines);
+  const rooms = await readModRooms(files, id, manifest);
   return {
     id,
     manifest,
@@ -27,8 +32,11 @@ const readAll = async (files: ModFiles, id: string, text: string): Promise<Found
     pages: Object.fromEntries(pages),
     hud: await readHudParts(files, manifest),
     texts: await readModTexts(files, id, manifest.texts),
-    lines: await readModLines(files, id, manifest.lines),
-    rooms: await readModRooms(files, id, manifest.rooms),
+    lines,
+    rooms,
+    people: await readModPeople(files, id, { names: manifest.people, lines }),
+    items: await readModItems(files, id, { names: manifest.items, lines }),
+    tables: await readModTables(files, id, manifest.tables),
   };
 };
 

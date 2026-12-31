@@ -23,15 +23,13 @@ Three small changes of the game: half the harm, a gift of rupees for every tenth
 
 ```js rules.js
 const TWENTY_RUPEES = 0x36;
-const THROWN_THING = 0xec;
 const ENEMIES_FOR_A_GIFT = 10;
 
 defineRules({
   hurt: (_, loss) => Math.ceil(loss / 2),
   fall: (_, loss) => Math.ceil(loss / 2),
 
-  killed: ({ memory }, type) => {
-    if (type === THROWN_THING) return;
+  killed: ({ memory }) => {
     memory.defeated = (memory.defeated ?? 0) + 1;
     if (memory.defeated % ENEMIES_FOR_A_GIFT === 0) memory.gifts = (memory.gifts ?? 0) + 1;
   },

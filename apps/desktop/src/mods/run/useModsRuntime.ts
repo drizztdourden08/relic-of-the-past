@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import { useLocale, useWindowKind } from '@drizztdourden08/brock-react';
 import { useModsStore } from '@app/stores/mods-store';
 import { useModPacks } from '../content/useModPacks';
-import { useModRooms } from '../rooms/useModRooms';
 import { useModRules } from '../rules/useModRules';
 import { useModColours } from '../shell/useModColours';
 import { useModsStart } from '../start/useModsStart';
+import { useModWorld } from '../world/useModWorld';
 import { readMods } from './read-mods';
 import { syncMods } from './sync-mods';
 import { useAskedMods } from './useAskedMods';
@@ -22,7 +22,7 @@ const useModsRuntime = (): void => {
   const asked = checked ? allowed : null;
 
   useSentToWindows();
-  useModRooms(main);
+  useModWorld(main);
   useModRules(main);
   useModPacks(main);
   useModColours();

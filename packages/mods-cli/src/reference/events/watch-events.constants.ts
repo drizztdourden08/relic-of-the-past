@@ -17,7 +17,7 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
   },
   room: {
     when: 'After the player arrived at another room or outdoor area. Not for the first place after a load or after the mod starts: read `game.room` or `game.area` in `frame` for that.',
-    value: 'the new place: the number of the room indoors, 0x128 and up for the new rooms of mods, 0x10000 plus the number of the area outdoors', about: 'the place before, written the same way', answer: NO_ANSWER,
+    value: 'the new place: the number of the room indoors, 0x129 to 0x13f for the new rooms of mods, 0x10000 plus the number of the area outdoors', about: 'the place before, written the same way', answer: NO_ANSWER,
     example: `defineRules({
   room: ({ memory, tell }, place) => {
     memory.places = (memory.places ?? 0) + 1;
@@ -27,19 +27,27 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
   },
   item: {
     when: 'When the scene of a received item begins.',
-    value: 'the number of the item, see the table of items', about: 'a place in a list of the game, of no use here', answer: NO_ANSWER,
+    value: 'the number of the item, see the table of items. An item of a mod has a number for `game.itemOf`', about: 'a place in a list of the game, of no use here', answer: NO_ANSWER,
     example: `defineRules({
   item: ({ game }, item) => {
     if (item === 0x17) game.heal(16);
   },
 });`,
   },
+  found: {
+    when: 'When the player gets an item of a mod, from a chest or from `game.give`, as he holds it up. Items of the game do not call it: that is the event `item`.',
+    value: 'the number of the item, for `game.itemOf`. Items of other mods call it too', about: 'always 0', answer: NO_ANSWER,
+    example: `defineRules({
+  found: ({ game, memory }, item) => {
+    if (game.itemOf(item) === 'charm') memory.charm = true;
+  },
+});`,
+  },
   killed: {
-    when: 'When a sprite is defeated, by whatever it was, before it leaves something behind. Its type and its place in the world can still be read at that moment. That is an enemy, a boss or a part of a boss. It is also called for a pot, a bush or a stone that breaks after a throw, which has the type 0xec. An enemy that falls into a pit or sinks in deep water does not call it: its state is 1 or 3 then, see "Sprites".',
+    when: 'When a sprite is defeated, by whatever it was, before it leaves something behind. Its type and its place in the world can still be read at that moment. That is an enemy, a boss or a part of a boss. What only breaks does not call it: a pot the player throws, an arrow, a bomb, the stone of an octorok. An enemy that falls into a pit or sinks in deep water does not call it: its state is 1 or 3 then, see "Sprites".',
     value: 'the type of the sprite', about: 'its place among the 16 sprites, 0 to 15', answer: NO_ANSWER,
     example: `defineRules({
-  killed: ({ memory, tell }, type) => {
-    if (type === 0xec) return;
+  killed: ({ memory, tell }) => {
     memory.defeated = (memory.defeated ?? 0) + 1;
     tell('defeated', memory.defeated);
   },

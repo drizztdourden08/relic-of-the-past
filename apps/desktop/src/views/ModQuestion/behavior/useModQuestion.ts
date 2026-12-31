@@ -6,6 +6,7 @@ import type { ModQuestion } from '@app/mods/install/mod-question.type';
 import { modQuestions } from '@app/mods/install/mod-questions';
 import { sayYes } from '@app/mods/install/say-yes';
 import { useModQuestions } from '@app/mods/install/useModQuestions';
+import { reasonText } from '@app/mods/text/reason-text';
 import type { AppSettings } from '@app/settings.type';
 import { useModsStore } from '@app/stores/mods-store';
 import { shownQuestion } from './shown-question';
@@ -29,12 +30,12 @@ const useModQuestion = () => {
     if (question === undefined) return;
     setBusy(true);
     sayYes(question)
-      .catch((error: unknown) => { toast(msg('mods:install-failed', { name: question.mod.manifest.name, reason: error instanceof Error ? error.message : String(error) }), { variant: 'danger' }); })
+      .catch((error: unknown) => { toast(msg('mods:install-failed', { name: question.mod.manifest.name, reason: text(reasonText(error)) }), { variant: 'danger' }); })
       .finally(() => {
         setBusy(false);
         modQuestions.next();
       });
-  }, [question]);
+  }, [question, text]);
 
   return { shown, busy, agreed: question !== undefined && agreedTo === question, agree, yes, no: modQuestions.next };
 };

@@ -5,13 +5,13 @@ import { getSpritesBase, promptsFor } from '@rotp/game-data';
 import type { DialogFrame } from '@rotp/game-data';
 import { activeAlphabet, activeTextLang, getGlyphAtlas } from '@rotp/game-core';
 import type { DialogBoxSettings } from '../../../stores/dialog-settings-store';
-import { useFedCoreStore } from '../../../stores/fed-core-store';
 import { useGameUIStore } from '../../../stores/game-ui-store';
 import type { DialogContent } from '../DialogView.type';
 import { PROMPT_TEXT } from '../DialogView.constants';
 import { pickerItemSprite } from './picker-item-sprite';
 import { useButtonGlyphs } from './useButtonGlyphs';
 import { useHighlightLook } from './useHighlightLook';
+import { useLettersKey } from './useLettersKey';
 
 const useDialogContent = (frame: DialogFrame, look: DialogBoxSettings): DialogContent => {
   const inventory = useGameUIStore((s) => s.inventory);
@@ -19,7 +19,7 @@ const useDialogContent = (frame: DialogFrame, look: DialogBoxSettings): DialogCo
   const { glyphsFor } = useButtonGlyphs();
   const text = useText();
 
-  const lettersKey = useFedCoreStore((s) => s.fed?.lettersKey);
+  const lettersKey = useLettersKey(frame.active);
 
   const atlas = useMemo(() => (frame.active ? getGlyphAtlas() : null), [frame.active, frame.messageId, frame.generation, lettersKey]);
   const alphabet = useMemo(() => (frame.active ? activeAlphabet() : []), [frame.active, frame.messageId, frame.generation, lettersKey]);

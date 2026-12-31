@@ -7544,6 +7544,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:finding.text-language': { detail: string | number };
     'mods-pack:finding.text-not-listed': { detail: string | number };
     'mods-pack:finding.line-unused': { detail: string | number };
+    'mods-pack:finding.off-floor': { detail: string | number };
     'mods-pack:music.file': { detail: string | number };
     'mods-pack:music.sound': { detail: string | number };
     'mods-pack:music.track': { detail: string | number };
@@ -7556,6 +7557,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:key.text': { detail: string | number };
     'mods-pack:key.line': { detail: string | number };
     'mods-pack:key.room': { detail: string | number };
+    'mods-pack:key.person': { detail: string | number };
+    'mods-pack:key.item': { detail: string | number };
     'mods-pack:finding.palette-fault': { detail: string | number; target: string | number };
     'mods-pack:finding.spawn-refused': { detail: string | number };
     'mods:title': Record<never, never>;
@@ -7594,6 +7597,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:problem.wrong-folder': { detail: string | number };
     'mods:problem.missing-file': { detail: string | number };
     'mods:problem.too-large': { detail: string | number };
+    'mods:problem.bad-person': { file: string | number; detail: string | number };
+    'mods:problem.person-line': { file: string | number; line: string | number };
+    'mods:problem.person-size': { file: string | number; size: string | number };
+    'mods:problem.person-colours': { file: string | number; count: string | number };
+    'mods:problem.bad-table': { file: string | number; detail: string | number };
+    'mods:problem.table-enemy': { file: string | number; type: string | number };
     'mods:problem.unknown-page': { detail: string | number };
     'mods:install-file': Record<never, never>;
     'mods:install-file.hint': Record<never, never>;

@@ -21,7 +21,7 @@ const listItemsTool = defineMcpTool({
     + 'and the tile, floor and position when the screen data places it. '
     + 'somewhereInArea marks a check known only for the whole large area. '
     + 'filedUnder names the other screen a check belongs to when several places use this same room. A shop shelf carries shop: '
-    + 'side, sold (steps bought), soldOut, item and price of the offer on the shelf now (null when sold out or not seen yet; a disguised trap goes by its looks) and the live '
+    + 'side, sold (steps bought), soldOut, item and price of the offer on the shelf now (null when sold out or not seen yet; a disguised trap goes by its looks, a table of a mod changes the price, and what a rule of a mod changes is not told) and the live '
     + 'position; stand touching it and press A to buy. A fairy pond carries pond: the rung, what it asks for, and the item once it is taken. '
     + 'chests are the chests of the room with their live opened state. floor tells the upper from the lower floor of a '
     + 'room; reachable says whether Link walks to it now, on either floor. When he does not, inTheWay names what is between, '

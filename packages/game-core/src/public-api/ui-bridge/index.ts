@@ -13,6 +13,7 @@ export { activeAlphabet, activeLanguageCode, activeTextLang } from '../../dialog
 export { initDialogBridge, pollDialogFrame, resyncDialogFrames, stopDialogBridge } from '../../dialog/dialog-bridge';
 export { clearGlyphAtlas, getGlyphAtlas } from '../../dialog/glyph-atlas';
 export { glyphSource, letterFeed } from '../../dialog/letter-feed';
+export { dialogFontGeneration } from '../../session-dialogue/letter-bank';
 export type { FedLetters } from '../../dialog/letter-feed';
 export { INACTIVE_FRAME } from '../../dialog/parse-dialog-state';
 export { stateChanged } from '../../ui-bridge-diff';

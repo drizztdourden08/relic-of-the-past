@@ -19,6 +19,7 @@
     "@rotp/languages": "workspace:*",
     "@rotp/mod-rules": "workspace:*",
     "@rotp/mods": "workspace:*",
+    "@rotp/packs": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

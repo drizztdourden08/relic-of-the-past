@@ -12,6 +12,8 @@
 #include "snes/ppu.h"
 #include "mods/mod_hooks.h"
 #include "handheld/look_parts.h"
+#include "mods/mod_items.h"
+#include "mods/mod_people.h"
 
 enum {
   kOamSlots = 128,
@@ -43,7 +45,7 @@ void SpriteReplace_Reset(void) {
 }
 
 bool ReplaceTags_GateOpen(void) {
-  return (enhanced_features4 & kSpriteReplace_Gate) != 0 && ReplaceTable_Loaded();
+  return ReplaceTable_Loaded() && ((enhanced_features4 & kSpriteReplace_Gate) != 0 || ModPeople_Any() || ModItems_Any());
 }
 
 // Keeps |group| for this frame. Its number, or -1 when no pack casts it or the frame has no room left.
@@ -62,7 +64,7 @@ static int AddGroup(const ReplaceGroup *group) {
 // member's draw is still open (a handler that runs another sprite keeps the outer tag).
 static bool Open(int kind, int id, int subtype) {
   if (!ReplaceTags_GateOpen() || s_open >= 0) return false;
-  ReplaceGroup group = {.scene = kind == kReplaceCast_Credits || kind == kReplaceCast_Intro};
+  ReplaceGroup group = {.scene = kind == kReplaceCast_Credits || kind == kReplaceCast_Intro, .person = kind == kReplaceCast_Person};
   group.count = (uint8)ReplaceTable_Cast(kind, id, subtype, group.targets, kReplaceGroupTargets);
   int added = AddGroup(&group);
   if (added < 0) return false;
@@ -86,8 +88,10 @@ static void Close(void) {
 
 void GameHook_ReplaceRunSprite(int k, void (*run)(int k)) {
   if (Mods_TakesSprite(k)) return;
+  bool person = ModPeople_Is(k);
+  if (person && ModPeople_FallsDeep(k)) return;
   bool watched = ReplaceWatch_Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k], k);
-  bool tagged = Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k]);
+  bool tagged = person ? Open(kReplaceCast_Person, ModPeople_Number(k), 0xff) : Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k]);
   LookWatch_OpenSprite(k);
   run(k);
   LookWatch_Close();

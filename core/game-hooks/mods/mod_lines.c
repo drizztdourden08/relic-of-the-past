@@ -30,9 +30,17 @@ int WasmSetModLines(const uint8 *packed, int size) {
   return size;
 }
 
+static bool IsLineOfMod(int line) {
+  return line >= kModLineBit && line < 2 * kModLineBit;
+}
+
 static MemBlk LineOf(int line) {
-  if (line < kModLineBit || line >= 2 * kModLineBit) return (MemBlk){NULL, 0};
+  if (!IsLineOfMod(line)) return (MemBlk){NULL, 0};
   return FindIndexInMemblk(g_lines, (size_t)(line - kModLineBit));
+}
+
+bool Mods_MaySpeak(void) {
+  return g_lines.size != 0 || IsLineOfMod(dialogue_message_index);
 }
 
 bool Mods_LineExists(int line) {

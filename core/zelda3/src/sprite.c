@@ -18,6 +18,7 @@
 #include "handheld/outdoor_like_likes.h"
 #include "game_hooks.h"
 #include "handheld/world.h"
+#include "mods/mod_answers.h"
 
 // True once a sprite is confirmed to sit in the wide/tall extra band (Sprite_PrepOamCoordOrDoubleRet)
 // and the idle-AI mode is selected: the sprite keeps running its handler (moves, animates, draws) but
@@ -4324,6 +4325,7 @@ void SpritePrep_LoadProperties(int k) {  // 8db818
   sprite_flags3[k] = kSpriteInit_Flags3[j];
   sprite_oam_flags[k] = kSpriteInit_Flags3[j] & 0xf;
   GbaAlttp_ApplyRoomSpriteProperties(k);
+  GameHook_PrepareModEnemy(k);
   GameHook_PrepareThief(k);
 }
 
