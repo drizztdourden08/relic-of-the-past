@@ -40,6 +40,11 @@ interface GroundKinds {
   surface: SurfaceMap;
 }
 
+interface CorrectedPictures {
+  places: readonly (readonly [cell: number, picture: number])[];
+  inksOf: (picture: number) => Uint8Array;
+}
+
 interface CellBox {
   left: number;
   top: number;
@@ -98,4 +103,4 @@ interface SurfaceWanted extends Looks, Pick<LookRules, 'pairs' | 'parts'> {
 
 type KindsStep = () => boolean;
 
-export type { CellBox, GroundKinds, InkCount, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileFill, TileLook, TileSort };
+export type { CellBox, CorrectedPictures, GroundKinds, InkCount, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileFill, TileLook, TileSort };

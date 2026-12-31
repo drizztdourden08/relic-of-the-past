@@ -2,6 +2,7 @@
 import { TILE_PX } from '../../shadow-casting/area-tiles';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { SURFACE_BYTES } from '../ground-surfaces';
+import { correctedIn } from './corrected-in';
 import { PATCH_AROUND, PATCH_RIM } from './ground-kinds.constants';
 import type { CellBox, GroundKinds } from './ground-kinds.type';
 import { kindsInSteps } from './kinds-in-steps';
@@ -12,7 +13,7 @@ const grown = ({ left, top, right, bottom }: CellBox, by: number, { cols, rows }
 
 const patchKinds = (ground: GroundKinds, tiles: AreaTiles, changed: CellBox): CellBox => {
   const inner = grown(changed, PATCH_RIM, tiles), box = grown(changed, PATCH_AROUND, tiles), { stride } = tiles;
-  const part: AreaTiles = { ...tiles, cols: box.right - box.left, rows: box.bottom - box.top, words: tiles.words.subarray(box.top * stride + box.left) };
+  const part: AreaTiles = { ...tiles, cols: box.right - box.left, rows: box.bottom - box.top, words: tiles.words.subarray(box.top * stride + box.left), corrected: correctedIn(tiles, box) };
   const next = kindsInSteps(part, ground.surface.parts, { ground, box });
   let fresh = next();
   while (!fresh) fresh = next();
