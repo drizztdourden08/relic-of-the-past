@@ -3,9 +3,9 @@ import type { PictureNow, Rect, Sleeper } from './places.type';
 
 type BesideRoom = { place: number; sleeper: Sleeper; x: number; y: number };
 
-type ShownRoom = BesideRoom & { part: Rect };
+type ShownRoom = BesideRoom & { part: Rect; share: number };
 
-type SideNow = { state: number; part: Rect };
+type SideNow = { state: number; part: Rect; share: number };
 
 type RoomSides = {
   prepare: (picture: PictureNow, covering: number | null) => boolean;

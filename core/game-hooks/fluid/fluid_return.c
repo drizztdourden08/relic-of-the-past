@@ -209,3 +209,9 @@ bool Fluid_SleepFrame(void) {
   if (!player_is_indoors && s_place == NULL && Now() >= p->settles_at) LoadAgain(p);
   return s_place == NULL;
 }
+
+void Fluid_ReturnForget(void) {
+  s_place = NULL;
+  memset(s_back, 0, sizeof(s_back));
+  Smoke_Clear();
+}

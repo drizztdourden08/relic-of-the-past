@@ -10,6 +10,7 @@ interface WantedEffects {
   hasWater: boolean;
   hasHoles: boolean;
   hasWeather: boolean;
+  hasCover: boolean;
 }
 
 export type { EffectSettings, WantedEffects };

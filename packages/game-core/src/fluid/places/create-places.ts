@@ -17,7 +17,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   const drawBeside = createBesidePainter({ ...options, sleepers, neighbours, sides });
   const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
-  tellPlaceSources({ ...options, sleepers }, neighbours);
+  tellPlaceSources({ ...options, sleepers }, neighbours, flight);
 
   const keepCover = (picture: PictureNow): void => {
     if (now.cover === null) return;
@@ -37,7 +37,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   };
 
   const beforePicture = (): void => {
-    const picture = pictureNow(core), isFirst = notePicture(picture, flight) || now.isDark || now.isNew;
+    const picture = pictureNow(core), isFirst = notePicture(core, picture, flight) || now.isDark || now.isNew;
     keepCover(picture);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);
@@ -68,7 +68,15 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     now.isNew = now.cover !== null;
   };
 
-  return { leaving, arrived, beforePicture, way: flight.way };
+  const forget = (): void => {
+    sides.leave();
+    below.rest();
+    pictures.clear();
+    seconds.forEach((_, at) => sleepers.free(at));
+    Object.assign(now, { isDark: true, isNew: false, left: null, cover: null });
+  };
+
+  return { leaving, arrived, beforePicture, forget, way: flight.way, choice: flight.choice };
 };
 
 export { createPlaces };

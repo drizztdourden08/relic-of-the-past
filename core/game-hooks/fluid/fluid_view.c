@@ -152,3 +152,5 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
   *top = *bottom = g_zenv.ppu->extraTopBottom;
   if (*top == 0 && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240)) *bottom = kRowsOf240;
 }
+
+void Fluid_ViewForget(void) { s_known = false; }

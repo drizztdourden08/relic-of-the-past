@@ -17,7 +17,7 @@
 #include "fluid_bird_draw.h"
 #include "fluid_state.h"
 
-enum { kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kInTheAir = 0x20, kMountainPlace = 0,
+enum { kState_Choose = 5, kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kInTheAir = 0x20, kMountainPlace = 0,
        kMostEntries = 480, kFullLight = 15, kHurry = 4, kLandingCap = 400, kHudLayer = 4, kBirdKind = 0x27,
        kCallFrames = 40, kCall = 0x1e, kWhole = 256, kAncillas = 10, kMostWait = 40 };
 
@@ -29,6 +29,7 @@ typedef enum { kBird_Rests,
 static FluidWayEntry s_way[kMostEntries];
 static BirdState s_state;
 static int s_count, s_at, s_place, s_frames, s_waited;
+static int s_shown_place;  // the place under the cursor the host knows, -1 for none
 static bool s_land_is_drawn;
 
 const FluidWayEntry *FluidBird_WayAhead(int frames) { return &s_way[FluidMin(s_at + frames, s_count - 1)]; }
@@ -73,12 +74,18 @@ static void RestingView(int place, int x, int y, int *view_x, int *view_y) {
   *view_y = clampi(y + 12 - 120, ppu->extraTopBottom, kFluid_WorldPixels - 240 - ppu->extraTopBottom);
 }
 
-static int AskForWay(void) {
+// Where he stands and where he comes down, with the views there. A |choice| is only the place under the cursor.
+static int AskForWay(int place, bool is_choice) {
   int view_x = BG2HOFS_copy2, view_y = BG2VOFS_copy2;
   if (Fluid_ViewIsKnown()) Fluid_ViewPlace(&view_x, &view_y);
   else Fluid_ViewSet(view_x, view_y);
-  int place = s_place & 7, x = kBirdTravel_LinkXCoord[place], y = kBirdTravel_LinkYCoord[place], end_x, end_y;
+  int x = kBirdTravel_LinkXCoord[place], y = kBirdTravel_LinkYCoord[place], end_x, end_y;
   RestingView(place, x, y, &end_x, &end_y);
+  if (is_choice) {
+    EM_ASM({ if (Module.fluidHost && Module.fluidHost.choice) Module.fluidHost.choice($0, $1, $2, $3, $4, $5, $6, $7); },
+           link_x_coord, link_y_coord, view_x, view_y, x, y, end_x, end_y);
+    return 0;
+  }
   return EM_ASM_INT({ return Module.fluidHost && Module.fluidHost.way ? Module.fluidHost.way($0, $1, $2, $3, $4, $5, $6, $7) : 0; },
                     link_x_coord, link_y_coord, view_x, view_y, x, y, end_x, end_y);
 }
@@ -116,8 +123,21 @@ static void StartOver(void) {
   overworld_map_state = kState_LoadLand;
 }
 
+// While the player chooses, the lands on the way to the place under his cursor can be made ready.
+static void TellChoice(void) {
+  const int place = birdtravel_var1[0] & 7;
+  if (overworld_map_state != kState_Choose || s_state != kBird_Rests) {
+    s_shown_place = -1;
+    return;
+  }
+  if (place == s_shown_place || !CanFly()) return;
+  s_shown_place = place;
+  AskForWay(place, true);
+}
+
 // Runs once in each frame of the flute's map screen. True when that frame is taken.
 bool GameHook_FluidFlight(void) {
+  TellChoice();
   if (s_state == kBird_Rests && overworld_map_state == kState_FadeIn && some_menu_ctr & kInTheAir) StartOver();
   if (s_state == kBird_Rests && overworld_map_state == kState_LoadLand && CanFly()) {
     s_place = birdtravel_var1[0];
@@ -156,7 +176,7 @@ static void Begin(void) {
   s_land_is_drawn = false;
   BirdDraw_Begin();
   s_state = kBird_Flies;
-  s_count = FluidMin(AskForWay(), kMostEntries);
+  s_count = FluidMin(AskForWay(s_place & 7, false), kMostEntries);
   if (s_count <= 0) {
     s_state = kBird_Rests;
     Fluid_ShrinkView();
@@ -182,12 +202,15 @@ static void Land(void) {
   Fluid_Arrived();
 }
 
-// A copy that was made in the air stands in play again, as the game was before the map screen.
+// A copy that was made in the air or over the flute's map stands in play again, as the game was before it.
 void Fluid_BirdForget(void) {
-  if (s_state == kBird_Rests) return;
+  if (main_module_index != MODULE_MENU || submodule_index != kSubmodule_BirdMap) return;
   s_state = kBird_Rests;
   main_module_index = saved_module_for_menu;
   submodule_index = subsubmodule_index = 0;
+  // The map screen holds the upload of the sprites back, and its camera would throw them all off the screen.
+  nmi_disable_core_updates = nmi_subroutine_index = 0;
+  g_camera_lock_shift_x = g_camera_lock_shift_y = 0;
   flag_is_link_immobilized = link_pose_for_item = link_visibility_status = flag_unk1 = 0;
   INIDISP_copy = kFullLight;
 }

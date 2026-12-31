@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import type { CanvasOverlayLoopConfig, Disposable } from './useCanvasOverlayLoop.type';
 
 const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopConfig<R>): void => {
-  const { status, isWanted = true, canvasKey, gameCanvasRef, fxCanvasRef, rendererRef, setup, createRenderer, onFrame } = config;
+  const { status, isWanted = true, isLast = false, canvasKey, gameCanvasRef, fxCanvasRef, rendererRef, setup, createRenderer, onFrame } = config;
 
   useEffect(() => {
     if (status !== 'running' || !isWanted) return;
@@ -13,6 +13,7 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
 
     let cancelled = false;
     let rafId = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     let teardown: (() => void) | void;
 
     const start = async () => {
@@ -28,7 +29,8 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
 
       const loop = (time: number) => {
         onFrame({ renderer, gameCanvas, fxCanvas, time });
-        rafId = requestAnimationFrame(loop);
+        if (isLast) timer = setTimeout(() => { rafId = requestAnimationFrame(loop); }, 0);
+        else rafId = requestAnimationFrame(loop);
       };
       rafId = requestAnimationFrame(loop);
     };
@@ -38,6 +40,7 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
     return () => {
       cancelled = true;
       cancelAnimationFrame(startAfterSdlSizesCanvas);
+      clearTimeout(timer);
       cancelAnimationFrame(rafId);
       teardown?.();
       if (rendererRef.current) {

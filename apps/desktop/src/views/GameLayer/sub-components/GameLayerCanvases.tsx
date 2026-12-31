@@ -4,9 +4,9 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../GameLayer.constants';
 import type { GameLayerCanvasesProps } from './GameLayerCanvases.type';
 
 const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
-  const { canvasKey, running, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef } = props;
+  const { canvasKey, running, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef, coverCanvasRef } = props;
   const layers = [{ name: 'ground', ref: groundCanvasRef }, { name: 'holes', ref: holesCanvasRef }, { name: 'season', ref: seasonCanvasRef }, { name: 'snow', ref: snowCanvasRef }, { name: 'water', ref: waterCanvasRef }];
-  const overlays = [{ name: 'snowfall', ref: snowfallCanvasRef }, { name: 'weather', ref: weatherCanvasRef }];
+  const overlays = [{ name: 'snowfall', ref: snowfallCanvasRef }, { name: 'weather', ref: weatherCanvasRef }, { name: 'cover', ref: coverCanvasRef }];
   const fxHidden = running ? '' : ' game-layer__fx-canvas--hidden';
   const shadowHidden = running ? '' : ' game-layer__shadow-canvas--hidden';
 

@@ -17,6 +17,17 @@ typedef struct {
 static inline int FluidMin(int a, int b) { return a < b ? a : b; }
 static inline int FluidMax(int a, int b) { return a > b ? a : b; }
 
+// What each part keeps between two frames belongs to one run of the game. All of it goes when another begins.
+void Fluid_LeftForget(void);
+void Fluid_ReturnForget(void);
+void Fluid_CoverForget(void);
+void Fluid_StairsForget(void);
+void Fluid_RoomForget(void);
+void Fluid_ViewForget(void);
+void Fluid_SightForget(void);
+void Fluid_SoundForget(void);
+void Fluid_BirdForget(void);
+
 // fluid_world.c
 FluidRect Fluid_AreaRect(int head);
 uint16 Fluid_PlaceNow(void);      // an area by its number, a room by its number and kFluid_RoomPlace

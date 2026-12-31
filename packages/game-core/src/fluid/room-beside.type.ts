@@ -7,6 +7,7 @@ interface RoomBeside {
   core: SecondCore;
   shift: readonly [x: number, y: number];
   part: Rect;
+  share: number;
 }
 
 export type { RoomBeside };

@@ -37,3 +37,9 @@ bool GameHook_FluidKeepsSound(uint8 *ports) {
 }
 
 void Fluid_SoundAfterChange(void) { s_give = true; }
+
+void Fluid_SoundForget(void) {
+  memset(s_kept, 0, sizeof(s_kept));
+  s_later_song = 0, s_fade_left = 0;
+  s_faded = s_give = false;
+}

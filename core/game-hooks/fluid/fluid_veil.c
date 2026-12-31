@@ -17,7 +17,7 @@ static bool s_found_below[kPpuXPixels];
 
 bool Fluid_VeilIsOn(void) {
   const int module = main_module_index == MODULE_MENU ? saved_module_for_menu : main_module_index;
-  return Fluid_On(kFluid_Rooms) && module == MODULE_DUNGEON && (!Fluid_IsSleeping() || Fluid_IsLeftPlace()) && !hdr_dungeon_dark_with_lantern;
+  return Fluid_On(kFluid_Rooms) && module == MODULE_DUNGEON && (!Fluid_IsSleeping() || Fluid_IsLeftPlace()) && (!hdr_dungeon_dark_with_lantern || Fluid_LightDrawsDark());
 }
 
 static void NoteShare(int left, int right, int share, int view_left, int width) {
@@ -79,7 +79,8 @@ static void BeginPicture(void) {
   }
 }
 
-void Fluid_VeilLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row) {
+// With |shares| the host lays the black on, over light and all, and the line keeps the ground where some of it shows.
+void Fluid_VeilLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row, uint32 *shares) {
   static uint32 own[kPpuXPixels];
   static int next_lit[kPpuXPixels + 1];
   const Ppu *ppu = g_zenv.ppu;
@@ -98,6 +99,11 @@ void Fluid_VeilLine(uint32 *line, const uint16 *shown, const uint8 *owner, int r
       continue;
     }
     if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
+    if (shares != NULL) {
+      shares[i] = (shares[i] & ~0xff00u) | (uint32)(s_share[i] * 255 / kFluid_Whole) << 8;
+      if (s_share[i] == 0) line[i] = 0;
+      continue;
+    }
     const uint32 soft = RunOut(own, i, row, lit, next_lit[i] == kFar ? kFar * 2 : next_lit[i]);
     line[i] = Brighter(Scaled(own[i], s_share[i]), soft);
   }

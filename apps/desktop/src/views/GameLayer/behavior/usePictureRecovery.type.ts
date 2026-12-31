@@ -14,6 +14,7 @@ interface PictureRecoveryParams {
   snowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   waterCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   weatherCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  coverCanvasRef: React.RefObject<HTMLCanvasElement | null>;
 }
 
 export type { PictureRecoveryParams };
