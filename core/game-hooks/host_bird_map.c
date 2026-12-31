@@ -15,6 +15,7 @@
 #include "host_bird_map.h"
 #include "host_menu_hooks.h"
 #include "flight/flight.h"
+#include "handheld/world.h"
 #include "session_marks.h"
 
 enum {
@@ -48,7 +49,7 @@ bool GameHook_HostBirdMap(void) {
   if (Flight_On())
     Flight_Pick(place);
   else
-    birdtravel_var1[0] = place;
+    birdtravel_var1[0] = place == kNinth_Place ? kNinth_Cursor : place;
   g_choice = kChoice_Open;
   INIDISP_copy = 1;
   overworld_map_state = kState_RestoreGraphics;
@@ -70,11 +71,12 @@ int WasmHostBirdAsked(void) {
 
 static bool IsPlace(int place) {
   if (place == kChoice_Stay) return true;
+  if (place == kNinth_Place) return NinthLanding_Offered();
   return Flight_On() ? place >= 0 && place < kFlight_AllPlaces && Flight_Offers(place) : place >= 0 && place < kBirdPlaces;
 }
 
-// The landing place 0-7, 8-15 for the Dark World in a seed that offers it, or -1 to stay. Returns 1 when the
-// game took it.
+// The landing place 0-7, 8-15 for the Dark World in a seed that offers it, 16 for the ninth one, or -1 to
+// stay. Returns 1 when the game took it.
 EMSCRIPTEN_KEEPALIVE
 int WasmHostBirdChoose(int place) {
   if (!BirdMapStands() || !Waiting() || !IsPlace(place)) return 0;
