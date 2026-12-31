@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { itemPowerOf } from '../../item-power';
+import { itemPowerOf } from '../../item-power/item-power-rule';
 import { TRUE, all, any } from '../rule-node-build';
 import { BEE_WAYS, FAIRY_WAYS } from './find-ways.constants';
 import { onFootIn } from './on-foot-in';
