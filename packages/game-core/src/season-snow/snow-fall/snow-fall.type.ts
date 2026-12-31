@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { DrawnBox } from '../../hd-water/live-water/live-water.type';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { Speck } from '../ash-field';
 import type { Powder } from '../snow-drifts';
@@ -70,7 +71,7 @@ interface FallFrame {
 }
 
 interface SnowFall {
-  draw: (scene: SnowFallScene | null, zoom: number) => boolean;
+  draw: (scene: SnowFallScene | null, zoom: number, part: DrawnBox | null) => boolean;
 }
 
 interface CloudCells {

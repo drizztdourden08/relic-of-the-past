@@ -32,6 +32,7 @@ import { rotpControllersModule } from './controller-report/rotp-controllers-modu
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
 import { useRaceWidgets } from './widget-gates/useRaceWidgets';
 import { useWidgetDisabled } from './widget-gates/useWidgetDisabled';
+import { stopBadModule } from './mods/run/stop-bad-module';
 import { useAppWithMods } from './mods/shell/useAppWithMods';
 import { DEVELOPER_TOOLS, SETTINGS, VOLUME } from './main.constants';
 import { LEGAL_TEXT } from './legal.constants';
@@ -101,6 +102,8 @@ const App = () => {
       bugReport={rotpBugReport}
       startupPrompts={appStartupPrompts}
       toolbars={appToolbars}
+      toolbarPlacement="widgets"
+      onModuleProblem={stopBadModule}
       menu={inputProfileMenu}
     />
   );

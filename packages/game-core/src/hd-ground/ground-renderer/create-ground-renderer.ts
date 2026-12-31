@@ -12,7 +12,7 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
   const { gl, quad, show, keeper, textures } = ground;
   return {
     render: (picture, scene) => {
-      const { width, height } = picture;
+      const { width, height } = 'data' in picture ? canvas : picture;
       if (gl.isContextLost()) return false;
       keeper.prepare([...scene.shown, ...scene.ahead]);
       const bakes = scene.shown.flatMap((place) => {
