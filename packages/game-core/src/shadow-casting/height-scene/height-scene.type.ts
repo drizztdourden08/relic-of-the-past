@@ -113,6 +113,7 @@ interface LightScene {
   windows: readonly SceneWindow[];
   glass: Uint8Array | null;
   added: Uint8Array | null;
+  lift: number;
 }
 
 interface DeckSpan {

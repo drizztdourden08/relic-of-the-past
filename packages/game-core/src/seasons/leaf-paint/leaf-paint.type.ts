@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { DrawnBox } from '../../hd-water/live-water/live-water.type';
 import type { CoreCast } from '../../shadow-casting/core-frame';
 import type { WindUniforms } from '../../wind-now';
 import type { LeafBodies } from '../leaf-bodies';
@@ -14,6 +15,7 @@ interface LeafFrame {
   patches: readonly LeafPatch[];
   casts: readonly CoreCast[];
   mask: WebGLTexture;
+  drawnBox: DrawnBox;
   width: number;
   height: number;
   scale: number;
