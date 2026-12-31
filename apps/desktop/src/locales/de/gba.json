@@ -134,7 +134,7 @@
   "lighterColors.label": "Hellere Farben",
   "lighterColors.description": "Das ganze Spiel in helleren Farben.",
   "handheldItemColors.label": "Andere Farben für Gegenstände",
-  "handheldItemColors.description": "Pfeile, Zauberpulver, Hammer, Goldschwert und Stiefel in den Farben des zweiten Moduls.",
+  "handheldItemColors.description": "Im originalen HUD und seinem Gegenstandsmenü haben Hammer, Stiefel, Schwerter und ein paar andere Gegenstände die Farben des zweiten Moduls.",
   "plainHands.label": "Handschuhe färben die Hände nicht",
   "plainHands.description": "Links Hände behalten mit Kraft-Handschuh und Titanenhandschuh ihre Farbe.",
   "bunnyKeepsMail.label": "Hase behält die Farbe des Gewands",

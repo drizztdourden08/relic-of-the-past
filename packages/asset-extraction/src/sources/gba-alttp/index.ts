@@ -58,3 +58,4 @@ export { compareSpriteSheets } from './sprite-sheet-identity';
 export { extractMenuWordsRecord } from './menu-words-source';
 export { extractTitleRecord } from './title-source';
 export { extractEasternSymbol, extractWitchHelper } from './changed-picture-source';
+export { extractItemPictures } from './item-picture-source';
