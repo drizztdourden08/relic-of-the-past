@@ -10,6 +10,7 @@ interface ShadowLoopParams {
   canvasKey: number;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   pictureNow: PictureNow;
+  groundCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   roomWaterRef: RoomWaterRef;
 }
@@ -34,6 +35,7 @@ interface LitFrame {
   lit: LitPicture;
   project: ShadowCastingProject;
   picture: HTMLCanvasElement;
+  isClean: boolean;
   roomWater: RoomWater | null;
   step: number;
   time: number;

@@ -20,6 +20,7 @@ interface GroundBake {
   height: number;
   kinds: WebGLTexture;
   entries: WebGLTexture;
+  clean: WebGLTexture;
   layers: Record<LayerName, Layer>;
 }
 

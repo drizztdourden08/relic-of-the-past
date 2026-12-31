@@ -17,8 +17,8 @@ import './TrackerCheckRow.css';
 const TrackerCheckRow = (props: TrackerCheckRowProps) => {
   const t = useT();
   const text = useText();
-  const { check, status, detailed, item, foreignItem, now, leftOpen, tricks, tailAt, path } = props;
-  const { shownId, name } = displayItemOf(item, foreignItem);
+  const { check, status, detailed, item, foreignItem, kind, now, leftOpen, tricks, tailAt, path } = props;
+  const { shownId, name } = displayItemOf(item, foreignItem, kind);
   return (
     <Box className={`tracker-check tracker-check--${status}`} {...pathPress(path, check, status)}>
       <CheckStatusIcon status={status} size={11} />
