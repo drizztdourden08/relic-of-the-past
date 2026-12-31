@@ -4,18 +4,18 @@ import type { FlameNow } from '../../shadow-casting/flame-sway';
 import { coalsNow } from '../coals';
 import { LICK } from '../real-fire.constants';
 import type { BurningFire, FireSpot } from '../real-fire.type';
-import { COVER_STEPS, FULL_SIZE, LICK_BOX, NO_BED, NO_SPARK, WAY_TURNS } from './fire-pass.constants';
+import { LICK_BOX, NO_PIECES, NO_SPARK } from './fire-pass.constants';
+import { fireRow } from './fire-row';
 
 const smallAt = (spot: FireSpot, across: number, down: number): FireSpot => {
   const x = spot.x + across, y = spot.y + down;
-  return { ...spot, x, y, shape: LICK, boxes: [[x - LICK_BOX.side, y - LICK_BOX.up, x + LICK_BOX.side, y + LICK_BOX.down]], bed: null };
+  return { ...spot, id: `${spot.id}:${across.toFixed(2)}`, x, y, shape: LICK, box: [x - LICK_BOX.side, y - LICK_BOX.up, x + LICK_BOX.side, y + LICK_BOX.down] };
 };
 
-const coalFires = ({ spot, size }: BurningFire, flame: FlameNow): { rows: number[]; small: BurningFire | null } => {
-  const { x, y, way, shape, boxes, foot, hot, warm, id, beat } = spot, phase = phaseOf(beat), now = coalsNow(flame, phase);
-  const look = 2 * COVER_STEPS[shape.cover] + Math.min(FULL_SIZE, size), [age, seed] = now.spark ? [now.spark.age, now.spark.seed] : NO_SPARK;
+const coalFires = ({ spot, size }: BurningFire, flame: FlameNow): { row: number[]; small: BurningFire | null } => {
+  const now = coalsNow(flame, phaseOf(spot.beat)), [age, seed] = now.spark ? [now.spark.age, now.spark.seed] : NO_SPARK;
   return {
-    rows: boxes.flatMap((box) => [...box, x, y, WAY_TURNS[way], phaseOf(id), shape.halfWidth, shape.height, look, foot, age, seed, ...NO_BED.slice(2), ...hot, now.glow, ...warm, 1]),
+    row: fireRow({ ...spot, slot: [age, seed, 0, 0] }, { size, row: NO_PIECES, power: now.glow }),
     small: now.flame && { spot: smallAt(spot, now.flame.x, now.flame.y), size: size * now.flame.size },
   };
 };

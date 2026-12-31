@@ -3,7 +3,7 @@ import type { FlameNow } from '../../shadow-casting/flame-sway';
 import { BREATHS, FLAME_PLACE, FLAMES, LIFT, SEEDS, SPARKS } from './coals.constants';
 import type { CoalsNow } from './coals.type';
 import { happeningNow } from './happening-now';
-import { shareOf } from './share-of';
+import { shareOf } from '../pieces';
 
 const breathAt = (time: number, phase: number): number =>
   BREATHS.reduce((sum, { seconds, share }, at) => sum + share * (0.5 + 0.5 * Math.sin(2 * Math.PI * (time / seconds + phase * (at + 1)))), 0);

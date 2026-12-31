@@ -1,22 +1,32 @@
 /* @layer bridge-wasm @kind logic */
-import { phaseOf, swayOf } from '../../shadow-casting/flame-sway';
+import { phaseOf } from '../../shadow-casting/flame-sway';
 import type { FlameNow } from '../../shadow-casting/flame-sway';
+import { drifting } from '../fire-air';
+import type { FireAir } from '../fire-air';
+import { firePieces } from '../pieces';
 import type { BurningFire } from '../real-fire.type';
 import { coalFires } from './coal-fires';
-import { COVER_STEPS, FULL_SIZE, NO_BED, SMOKE_LEVELS, SMOKE_STEP, WAY_TURNS } from './fire-pass.constants';
+import type { FireList } from './create-fire-pass.type';
+import { fireRow } from './fire-row';
+import { powerOf } from './power-of';
 
-const flameRows = ({ spot, size }: BurningFire, flame: FlameNow): number[] => {
-  const { x, y, way, shape, boxes, bed, foot, hot, warm, id, beat } = spot, phase = phaseOf(id), sway = swayOf(phaseOf(beat), flame);
-  const look = shape.sparks + 2 * COVER_STEPS[shape.cover] + Math.min(FULL_SIZE, size);
-  return boxes.flatMap((box) => [
-    ...box, x, y, WAY_TURNS[way], phase, shape.halfWidth, shape.height, look, foot, ...(bed ?? NO_BED), ...hot, sway.x, ...warm, sway.strength + SMOKE_STEP * Math.round(shape.smoke * SMOKE_LEVELS),
-  ]);
+const fireList = (fires: readonly BurningFire[], flame: FlameNow, { air, time }: { air: FireAir; time: number }): FireList => {
+  const rows: number[] = [], pieces: number[] = [], driftAt = drifting(air.trail);
+  let made = 0;
+  const burn = ({ spot, size }: BurningFire): void => {
+    const { id, beat, shape: { halfWidth, height, cover } } = spot;
+    const texels = firePieces({ seed: phaseOf(id), wide: halfWidth, tall: height * air.tall, size, lean: air.lean, isRow: cover === 'pot', driftAt }, time);
+    rows.push(...fireRow(spot, { size, row: made, power: powerOf(texels, beat, flame) }));
+    pieces.push(...texels);
+    made += 1;
+  };
+  for (const fire of fires) {
+    const coals = fire.spot.shape.cover === 'coals' ? coalFires(fire, flame) : null;
+    if (coals) rows.push(...coals.row);
+    if (coals?.small) burn(coals.small);
+    if (!coals) burn(fire);
+  }
+  return { rows: Float32Array.from(rows), pieces: Float32Array.from(pieces), made };
 };
-
-const fireList = (fires: readonly BurningFire[], flame: FlameNow): Float32Array => Float32Array.from(fires.flatMap((fire) => {
-  if (fire.spot.shape.cover !== 'coals') return flameRows(fire, flame);
-  const { rows, small } = coalFires(fire, flame);
-  return [...rows, ...(small ? flameRows(small, flame) : [])];
-}));
 
 export { fireList };

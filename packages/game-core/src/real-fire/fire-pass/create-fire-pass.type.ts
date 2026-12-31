@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind type */
+/* @layer bridge-wasm @kind types */
 import type { FlameNow } from '../../shadow-casting/flame-sway';
 import type { FireAir } from '../fire-air';
 import type { BurningFire } from '../real-fire.type';
@@ -17,9 +17,20 @@ interface FireDraw {
   isModern: boolean;
 }
 
+interface FireList {
+  rows: Float32Array;
+  pieces: Float32Array;
+  made: number;
+}
+
+interface PiecesTexture {
+  texture: WebGLTexture;
+  fill: (list: FireList) => void;
+}
+
 interface FirePass {
   draw: (draw: FireDraw) => void;
   dispose: () => void;
 }
 
-export type { FireDraw, FirePass };
+export type { FireDraw, FireList, FirePass, PiecesTexture };

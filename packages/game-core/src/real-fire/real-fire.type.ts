@@ -7,8 +7,6 @@ type FireWay = 'up' | 'right' | 'down' | 'left';
 interface FireShape {
   halfWidth: number;
   height: number;
-  smoke: number;
-  sparks: number;
   cover: FireCover;
 }
 
@@ -19,8 +17,9 @@ interface FireSpot {
   y: number;
   way: FireWay;
   shape: FireShape;
-  boxes: readonly FireBox[];
+  box: FireBox;
   bed: FireBox | null;
+  slot: FireBox | null;
   foot: number;
   hot: FireTone;
   warm: FireTone;
