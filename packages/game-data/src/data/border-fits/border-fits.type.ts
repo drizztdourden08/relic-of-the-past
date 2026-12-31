@@ -1,7 +1,7 @@
 /* @layer shared-game-data @kind types */
 type BorderSide = 'right' | 'below';
 
-type BorderMend = 'color' | 'mist' | 'piece' | 'edge' | 'veil';
+type BorderMend = 'color' | 'piece' | 'edge' | 'veil';
 
 type BorderStretch = readonly [first: number, last: number];
 
