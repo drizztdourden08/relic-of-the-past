@@ -2,7 +2,7 @@
 import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { rectHolds } from '../../shadow-casting/joined-land';
 import type { WaterScene } from '../live-water/live-water.type';
-import { fieldInSteps } from '../water-field';
+import { dropField, fieldInSteps } from '../water-field';
 import type { WaterPlace } from '../water-ground';
 import { STEPS_AT_ONCE } from './water-renderer.constants';
 import type { ComingField, WaterGl } from './water-renderer.type';
@@ -14,6 +14,7 @@ const comingOf = ({ gl, bakes, joined }: WaterGl, ground: WaterPlace['ground']):
   const before = joined.coming;
   if (before?.ground === ground) return before;
   before?.made.steps.at(-1)?.();
+  if (before) dropField(gl, before.made.field);
   const coming = { ground, made: fieldInSteps(gl, bakes, ground), done: 0 };
   joined.coming = coming;
   return coming;

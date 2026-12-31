@@ -16,6 +16,7 @@ interface JoinedState {
   isWhole: boolean;
   other: GroundBake | null;
   ahead: { window: Rect; steps: (() => void)[] } | null;
+  idle: number;
 }
 
 interface LaidParts extends Pick<JoinedState, 'laid'> {
@@ -37,6 +38,7 @@ interface ShownBakeNow {
 
 interface JoinedBake {
   follow: (joined: JoinedGround) => ShownBakeNow | null;
+  rest: (keepsFirst: boolean) => void;
   dispose: () => void;
 }
 

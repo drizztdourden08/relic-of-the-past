@@ -10,6 +10,7 @@ interface JoinedRoom {
 }
 
 interface RoomRun {
+  isJoined?: boolean;
   look: RoomLook;
   lift: number;
   isFirst: boolean;

@@ -21,6 +21,8 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
     if (canvas.height !== height) canvas.height = height;
   };
   const renderJoined = (picture: HTMLCanvasElement | PlainPicture, scene: GroundScene, land: JoinedGround): boolean => {
+    if (land.isRoom) joined.rest(true);
+    else joinedRooms.rest(false);
     const now = (land.isRoom ? joinedRooms : joined).follow(land), surface = land.parts[0]?.ground.surface, { width, height } = 'data' in picture ? canvas : picture;
     if (!now || !surface) return false;
     const { bake, window } = now;

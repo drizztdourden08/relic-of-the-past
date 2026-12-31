@@ -16,6 +16,7 @@ import { changeJoined, createJoinedSlot, prepareJoined, setJoined } from './join
 import { prepareScene } from './prepare-scene';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShadowRenderer } from './renderer.type';
+import { restIdleSlot } from './rest-idle-slot';
 import { setScenes } from './set-scenes';
 import { shownPlaces } from './shown-places';
 import { uploadPart } from './upload-part';
@@ -72,6 +73,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
       uploadFrame(renderer, frame);
       if (frame.room) drawRoom(renderer, frame, shown, frame.room);
       if (frame.mood) drawOutside(renderer, frame, shown, frame.mood);
+      restIdleSlot(renderer);
     },
     cover: (view, mask) => drawCover(renderer, view, mask),
     clear,
