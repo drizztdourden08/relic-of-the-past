@@ -3,7 +3,7 @@ import { ROLE } from '../ground-surfaces/ground-surfaces.constants';
 import caveTiles from './cave-tiles.json';
 import cliffTiles from './cliff-tiles.json';
 
-const WALL = { none: 0, plain: 1, still: 2, round: 3 } as const;
+const WALL = { none: 0, plain: 1, still: 2, round: 3, rung: 4 } as const;
 const CLIFF_TILES: ReadonlyMap<string, number> = new Map(Object.entries(cliffTiles));
 const CAVE_TILES: ReadonlyMap<string, number> = new Map(Object.entries(caveTiles));
 const ROCK_INKS = { first: 0x21, last: 0x24, lip: 0x27 } as const;

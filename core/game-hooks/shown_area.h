@@ -1,4 +1,3 @@
-/* @layer core-game-hooks @kind native */
 #ifndef GAME_HOOKS_SHOWN_AREA_H
 #define GAME_HOOKS_SHOWN_AREA_H
 

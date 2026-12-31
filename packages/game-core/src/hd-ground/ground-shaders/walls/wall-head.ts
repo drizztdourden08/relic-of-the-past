@@ -12,6 +12,7 @@ const int ROUND_LIT = 18;
 const int ROUND_DARK = 19;
 const int CAVE = 20;
 const int CAVE_STILL = 21;
+const int RUNG = 22;
 const int BLOCK = 24;
 const int CLIFF_FAMILY = 1;
 const int WALL_FAMILY = 2;

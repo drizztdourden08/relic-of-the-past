@@ -2,7 +2,7 @@
 import type { GroundParts, GrowthInks, SurfaceLook } from './ground-surfaces.type';
 import surfaceTiles from './surface-tiles.json';
 
-const ROLE = { none: 0, face: 1, joint: 2, slab: 3, plank: 4, gap: 5, sand: 6, small: 7, smallJoint: 8, waterline: 9, floorTile: 10, board: 12, boardLine: 13, rock: 16, rockStill: 17, roundLit: 18, round: 19, cave: 20, caveStill: 21, block: 24 } as const;
+const ROLE = { none: 0, face: 1, joint: 2, slab: 3, plank: 4, gap: 5, sand: 6, small: 7, smallJoint: 8, waterline: 9, floorTile: 10, board: 12, boardLine: 13, rock: 16, rockStill: 17, roundLit: 18, round: 19, cave: 20, caveStill: 21, rung: 22, block: 24 } as const;
 const SURFACE = {
   none: 0, villagePale: 1, villageBrown: 2, cobbles: 3, steppingStones: 4, castleSlab: 5, castleBlocks: 6, graveBricks: 7, ruinSlabs: 8, ruinStones: 9,
   outcastPale: 10, outcastGreen: 11, pyramidSlabs: 12, darkTan: 13, darkGreen: 14, pads: 15, planks: 16, forestFloor: 17, thicket: 18, paleThicket: 19, altar: 20, plainSand: 98, sand: 99,

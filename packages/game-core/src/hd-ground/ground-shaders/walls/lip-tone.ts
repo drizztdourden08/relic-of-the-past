@@ -25,9 +25,9 @@ int endTone(ivec2 at, ivec2 world) {
   for (int far = 4; far >= 1; far -= 1) if (isLipAt(at + ivec2(far, 0)) || isLipAt(at - ivec2(far, 0))) near = far;
   if (near == 0) return -1;
   for (int down = 1; down <= 5; down += 1) {
-    int ink = inkAt(at + ivec2(0, down));
-    if (isRockInk(ink)) return near == 1 ? LIP_END : chance(world, 676) < 0.25 ? 30 : 20;
-    if (ink != 0x27) break;
+    ivec2 there = at + ivec2(0, down);
+    if (isRockAt(there)) return near == 1 ? LIP_END : chance(world, 676) < 0.25 ? 30 : 20;
+    if (inkAt(there) != 0x27) break;
   }
   return -1;
 }
@@ -36,10 +36,7 @@ int rungTone(ivec2 at, ivec2 world) {
   int down = at.y & 7, ground = groundAlong(ivec2(at.x, at.y - down), ivec2(0, 1)).y;
   ivec2 head = ivec2(world.x, world.y - down);
   int reach = min(2, int(floor(reachAt(head) * 0.75 + 0.5)) - 1);
-  bool isRung = false;
-  if (down >= reach || ground == 0) return -1;
-  for (int far = 1; far <= 32 && !isRung; far += 1) isRung = isLipAt(ivec2(at.x + far, at.y - down)) || isLipAt(ivec2(at.x - far, at.y - down));
-  return isRung ? grownTone(ground, down == reach - 1) : -1;
+  return down < reach && ground > 0 ? grownTone(ground, down == reach - 1) : -1;
 }
 `;
 

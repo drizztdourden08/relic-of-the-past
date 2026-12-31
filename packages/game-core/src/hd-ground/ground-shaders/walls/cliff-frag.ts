@@ -38,7 +38,7 @@ void main() {
   int ink = inkAt(at), tone = toneAt(at), other = -1;
   if (isLipAt(at)) { put(lipTone(at, world)); return; }
   if (ink == 0x27) other = endTone(at, world);
-  if (other < 0 && ink >= 0x21 && ink <= 0x27 && ink != 0x25 && ink != 0x26) other = rungTone(at, world);
+  if (roleAt(at) == RUNG) other = rungTone(at, world);
   if (other >= 0) { put(other); return; }
   if (tone < 0) discard;
   int raw = rawAt(at, CLIFF_FAMILY);

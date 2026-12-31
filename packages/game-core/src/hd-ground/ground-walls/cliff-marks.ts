@@ -5,6 +5,7 @@ import { CLIFF_TILES, LIT_INKS, ROCK_INKS, WALL } from './ground-walls.constants
 const isRock = (ink: number): boolean => ink >= ROCK_INKS.first && ink < ROCK_INKS.last;
 
 const roleOf = (wall: number, ink: number): number => {
+  if (wall === WALL.rung) return ROLE.rung;
   if (!isRock(ink) && !LIT_INKS.has(ink)) return ROLE.none;
   if (wall === WALL.still) return ROLE.rockStill;
   if (wall === WALL.plain) return ROLE.rock;

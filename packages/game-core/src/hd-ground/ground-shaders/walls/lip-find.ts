@@ -1,7 +1,10 @@
 /* @layer bridge-wasm @kind data */
 const LIP_FIND = `
 int groundOf(int ink) { return ink == 0x25 || ink == 0x26 ? 1 : ink == 0x35 || ink == 0x36 ? 2 : 0; }
-bool isRockInk(int ink) { return ink >= 0x22 && ink <= 0x24; }
+bool isRockAt(ivec2 at) {
+  int ink = inkAt(at), role = roleAt(at);
+  return isInside(at) && ink >= 0x22 && ink <= 0x24 && role >= ROCK && role <= ROUND_DARK;
+}
 
 ivec2 groundAlong(ivec2 at, ivec2 way) {
   for (int far = 1; far <= 8; far += 1) {
@@ -16,9 +19,8 @@ ivec2 groundAlong(ivec2 at, ivec2 way) {
 int rockAlong(ivec2 at, ivec2 way) {
   for (int far = 1; far <= 8; far += 1) {
     ivec2 there = at + way * far;
-    int ink = isInside(there) ? inkAt(there) : 0;
-    if (isRockInk(ink)) return far;
-    if (ink != 0x27) break;
+    if (isRockAt(there)) return far;
+    if (!isInside(there) || inkAt(there) != 0x27) break;
   }
   return 0;
 }
