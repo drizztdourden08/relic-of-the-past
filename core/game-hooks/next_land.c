@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // The outdoor area Link comes to next, drawn before he is there, so that the host has its light and its water
-// ready: across a border, behind the door of the room he is in, or where the bird will set him down.
+// ready: across a border, at the other end of a whirlpool, behind the door of the room he is in, or where the bird
+// will set him down. The host must never show where such a way leads.
 //
 // The game can only draw an area into its own memory. So the memory is kept, the game's own loaders of a
 // screen change draw the other area, what they made is copied out, and the memory is put back. Nothing of it
@@ -29,6 +30,11 @@ enum {
   kAuxWords = 0x1000,
   kAuxStaging = 0x10000,
   kSides = 4,
+  kWays = kSides + 1,  // the borders and a whirlpool
+  kSprites = 16,
+  kSpriteState_Active = 9,
+  kSprite_Whirlpool = 0xba,
+  kFirstWhirlpool = 9,  // in the tables of the bird, behind its landings
 };
 
 // Addresses of the next area's tiles, its tiles without painted shadows, tile memory and colors, and its size.
@@ -40,7 +46,7 @@ enum { kNext_Tiles,
        kNext_Words };
 enum { kList_Count,
        kList_Areas,
-       kList_Words = kList_Areas + kSides };
+       kList_Words = kList_Areas + kWays };
 
 static int32 s_list[kList_Words];
 static uint8 s_ram[sizeof(g_ram)];
@@ -83,6 +89,21 @@ static int AreaBeside(int screen, int step_x, int step_y) {
   return AreaHead(row * kAreasAcross + col) | (overworld_screen_index & kWorldBit);
 }
 
+// The other end of the whirlpool on this area (FindPartnerWhirlpoolExit), as far away as the whirlpool is.
+static Side BehindWhirlpool(void) {
+  Side side = {INT32_MAX, -1};
+  for (int k = 0; k < kSprites; k++) {
+    if (sprite_state[k] != kSpriteState_Active || sprite_type[k] != kSprite_Whirlpool) continue;
+    const int across = abs((sprite_x_hi[k] << 8 | sprite_x_lo[k]) - link_x_coord);
+    const int down = abs((sprite_y_hi[k] << 8 | sprite_y_lo[k]) - link_y_coord);
+    side.distance = IntMax(across, down);
+  }
+  if (side.distance == INT32_MAX) return side;
+  for (int i = 0; i < (int)(kWhirlpoolAreas_SIZE / sizeof(uint16)); i++)
+    if (kWhirlpoolAreas[i] == overworld_screen_index) side.area = kBirdTravel_ScreenIndex[i + kFirstWhirlpool];
+  return side;
+}
+
 static void Insert(Side side) {
   int at = s_list[kList_Count];
   if (side.area < 0 || side.area == overworld_screen_index) return;
@@ -109,7 +130,7 @@ static int ListOne(int area) {
   return (int)(uintptr_t)s_list;
 }
 
-// The areas Link may come to next, the one he reaches first in front: a count and up to four areas.
+// The areas Link may come to next, the one he reaches first in front: a count and up to five areas.
 EMSCRIPTEN_KEEPALIVE
 int WasmNextLands(void) {
   s_list[kList_Count] = 0;
@@ -118,18 +139,19 @@ int WasmNextLands(void) {
   if (!IsOutdoors()) return (int)(uintptr_t)s_list;
   const int screen = (link_y_coord >> 9 & 7) * kAreasAcross + (link_x_coord >> 9 & 7);
   const int x = link_x_coord & 0x1ff, y = link_y_coord & 0x1ff;
-  Side sides[kSides] = {
+  Side sides[kWays] = {
     {y, AreaBeside(screen, 0, -1)},
     {0x1ff - y, AreaBeside(screen, 0, 1)},
     {x, AreaBeside(screen, -1, 0)},
     {0x1ff - x, AreaBeside(screen, 1, 0)},
+    BehindWhirlpool(),
   };
   const uint8 toward[kSides] = {8, 4, 2, 1};
   for (int i = 0; i < kSides; i++)
     if (link_direction & toward[i]) sides[i].distance >>= 1;
-  for (int left = kSides; left > 0; left--) {
+  for (int left = kWays; left > 0; left--) {
     int nearest = 0;
-    for (int i = 1; i < kSides; i++)
+    for (int i = 1; i < kWays; i++)
       if (sides[i].distance < sides[nearest].distance) nearest = i;
     Insert(sides[nearest]);
     sides[nearest].distance = INT32_MAX;
