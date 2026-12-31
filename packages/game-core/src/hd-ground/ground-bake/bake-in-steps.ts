@@ -5,8 +5,8 @@ import { rulesFor } from './rules-for';
 import { runRule } from './run-rule';
 
 const bakeInSteps = (work: BakeWork): (() => boolean) => {
-  const { width, height, parts } = work.bake;
-  const jobs = rulesFor(parts).flatMap((rule) => Array.from({ length: Math.ceil(height / BAND_ROWS) }, (_, band): [BakeRule, number] => [rule, band * BAND_ROWS]));
+  const { width, height } = work.bake;
+  const jobs = rulesFor(work.bake).flatMap((rule) => Array.from({ length: Math.ceil(height / BAND_ROWS) }, (_, band): [BakeRule, number] => [rule, band * BAND_ROWS]));
   let done = 0;
   return () => {
     for (const [rule, top] of jobs.slice(done, done + BANDS_PER_PICTURE)) runRule(work, rule, [0, top, width, BAND_ROWS]);

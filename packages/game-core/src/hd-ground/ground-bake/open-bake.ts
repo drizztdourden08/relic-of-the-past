@@ -18,13 +18,13 @@ const surfaceTexture = (gl: WebGL2RenderingContext, { width, height, surface: { 
 
 const openBake = (gl: WebGL2RenderingContext, ground: GroundKinds): GroundBake => {
   const { width, height, kinds, entries, clean } = ground;
-  const layer = (): Layer => fitLayer(gl, null, width, height);
+  const layer = (): Layer => fitLayer(gl, null, width, height), wall = (): Layer => (ground.surface.parts.hasWalls ? layer() : fitLayer(gl, null, 1, 1));
   return {
     width, height,
     kinds: numberTexture(gl, { data: kinds, width, height }), entries: numberTexture(gl, { data: entries, width, height }),
     clean: numberTexture(gl, { data: clean, width, height }),
-    surface: surfaceTexture(gl, ground), hasSand: ground.surface.hasSand, parts: ground.surface.parts,
-    layers: { kind: layer(), field: layer(), land: layer(), close: layer(), baked: layer(), under: layer() },
+    surface: surfaceTexture(gl, ground), hasSand: ground.surface.hasSand, parts: ground.surface.parts, isRoom: ground.surface.floors !== null,
+    layers: { kind: layer(), field: layer(), land: layer(), close: layer(), rock: wall(), bent: wall(), baked: layer(), under: layer() },
   };
 };
 
