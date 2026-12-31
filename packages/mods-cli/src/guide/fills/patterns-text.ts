@@ -1,7 +1,6 @@
 /* @layer packages @kind logic */
 import { fieldRows } from '../../reference/fields/field-rows';
-
-const FITS_RE = /fits `(.*)`$/;
+import { FITS_RE } from './patterns-text.constants';
 
 const patternsText = (): string => {
   const lines = fieldRows().flatMap(({ path, limits }) => limits.flatMap((limit) => {

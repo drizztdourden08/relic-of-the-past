@@ -4,11 +4,7 @@ import { join } from 'node:path';
 import { RULE_HOOKS } from '@rotp/mod-rules';
 import { eventEntryOf } from '../reference/events/event-entry-of';
 import type { ExampleMod } from './example-mods.type';
-
-const FILE_RE = /^```[a-z]+ (\S+)\n([\s\S]*?)^```$/gm;
-const CODE_RE = /^```js\n([\s\S]*?)^```$/gm;
-const PACK_RE = /^Pack: `([^`]+)` from `([^`]+)`$/gm;
-const EXPECTED_RE = /^It .+\. Expected: `([^`]+)`\.$/m;
+import { CODE_RE, EXPECTED_RE, FILE_RE, PACK_RE } from './example-mods.constants';
 
 const modsIn = (folder: string, file: string): ExampleMod[] => readFileSync(join(folder, file), 'utf8').replaceAll('\r\n', '\n').split(/^## /m).slice(1).map((part) => ({
   name: part.split('\n', 1)[0] ?? '',

@@ -7,7 +7,7 @@ The field `level` of `mod.json` is one of these:
 
 | Level | What it holds | What the player reads |
 |---|---|---|
-| `"content"` | No code: settings rows, colours, HUD pieces and packs with sprites, music, names, a HUD, a language or a character | It has no code |
+| `"content"` | No code: colours, HUD pieces and packs with sprites, music, names, a HUD, a language or a character | It has no code |
 | `"boxed"` | All of that, and code in closed boxes: `app.js`, pages, commands, `rules.js` | It has code in a closed box, plus every entry of `access` in plain words |
 | `"full"` | Code without a box | This level is planned. Version {{api}} of the calls refuses it |
 

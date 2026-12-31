@@ -12,4 +12,6 @@ const SOUND_MARKS: Readonly<Record<string, (bytes: Uint8Array) => boolean>> = {
   mp3: (bytes) => starts('ID3')(bytes) || (bytes[0] === 0xff && ((bytes[1] ?? 0) & 0xe0) === 0xe0),
 };
 
-export { PLAY_MODES, SOUND_MARKS };
+const MANIFEST = 'pack.json';
+
+export { MANIFEST, PLAY_MODES, SOUND_MARKS };

@@ -8,7 +8,7 @@ import { typeOf } from './type-of';
 
 const rowsIn = (given: z.ZodTypeAny, path: string, only: string | null): FieldRow[] => {
   const { schema } = openedSchema(given);
-  if (schema instanceof z.ZodArray) return rowsIn(schema.element, `${path}[]`, only);
+  if (schema instanceof z.ZodArray) return rowsIn(schema.element as z.ZodTypeAny, `${path}[]`, only);
   if (schema instanceof z.ZodDiscriminatedUnion) {
     const { discriminator, options } = schema as z.ZodDiscriminatedUnion<string, z.ZodObject<z.ZodRawShape>[]>;
     const kinds = options.map((option) => String((option.shape[discriminator] as z.ZodLiteral<string>).value));

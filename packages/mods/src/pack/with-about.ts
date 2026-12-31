@@ -4,8 +4,7 @@ import type { ModFileMap } from '../check/mod-finding.type';
 import { MOD_MANIFEST_FILE } from '../manifest/mod-manifest.constants';
 import { jsonOf } from '../manifest/json-of';
 import type { PackAbout } from './pack-mod.type';
-
-const JSON_INDENT = 2;
+import { JSON_INDENT } from './with-about.constants';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 

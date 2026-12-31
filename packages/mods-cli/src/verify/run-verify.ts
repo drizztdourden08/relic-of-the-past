@@ -1,17 +1,16 @@
 /* @layer packages @kind logic */
 import { mkdtempSync, rmSync } from 'node:fs';
-import { availableParallelism, tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT } from '../build/root.constants';
 import { writeFiles } from '../files/write-files';
 import { checkEntries } from './check-entries';
 import { exampleMods } from './example-mods';
+import { say } from '../say/say';
+import { sayWrong } from '../say/say-wrong';
 import { madeMods } from './made-mods';
-import { tryMod } from './try-tool';
-
-const ROOT = resolve(import.meta.dirname, '../../../..');
-const TOOL = join(ROOT, 'build/mods-cli/rotp-mod.mjs');
-const EXAMPLES = join(ROOT, 'packages/mods-cli/examples');
-const AT_ONCE = Math.max(2, Math.min(6, availableParallelism()));
+import { AT_ONCE, EXAMPLES, TOOL } from './run-verify.constants';
+import { tryMod } from './try-mod';
 
 const place = mkdtempSync(join(tmpdir(), 'rotp-mod-verify-'));
 try {
@@ -30,9 +29,9 @@ try {
     }
   }));
   if (faults.length > 0) {
-    console.error(faults.join('\n'));
+    sayWrong(faults.join('\n'));
     process.exitCode = 1;
-  } else console.log(`rotp-mod: ${count} mods checked and packed. Every call and every field has its entry in the guide.`);
+  } else say(`rotp-mod: ${count} mods checked and packed. Every call and every field has its entry in the guide.`);
 } finally {
   rmSync(place, { recursive: true, force: true });
 }

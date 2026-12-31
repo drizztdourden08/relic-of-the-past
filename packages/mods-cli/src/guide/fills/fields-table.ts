@@ -16,9 +16,8 @@ const neededText = ({ path, isNeeded, initial }: FieldRow, all: readonly FieldRo
 };
 
 const fieldsTable = (parent: string): string => {
-  const seen = new Set<string>();
   const all = fieldRows();
-  const rows = all.filter(({ path }) => isIn(path, parent) && !seen.has(path) && seen.add(path)).map((row) => {
+  const rows = all.filter(({ path }, at) => isIn(path, parent) && all.findIndex((row) => row.path === path) === at).map((row) => {
     const entry = fieldEntryOf(row.path);
     if (entry === undefined) throw new Error(`The field "${row.path}" of mod.json has no entry in the guide.`);
     const limits = [entry.allowed ?? '', ...row.limits.filter((limit) => !limit.includes('fits'))].filter((text) => text !== '');

@@ -5,9 +5,9 @@ import type { ContentKind } from '../../content/mod-content.type';
 import { PUT_PACK } from '../../content/put-pack.constants';
 import type { CheckInput } from '../check-input.type';
 import type { ModFinding } from '../mod-finding.type';
+import { paletteFault } from './palette-fault';
 import { STRANGE_IDS } from './strange-ids.constants';
-
-const TRIAL_ID = 'trial-pack';
+import { TRIAL_ID } from './content-findings.constants';
 
 const packFindings = async (kind: ContentKind, file: string, bytes: Uint8Array): Promise<ModFinding[]> => {
   try {
@@ -15,12 +15,13 @@ const packFindings = async (kind: ContentKind, file: string, bytes: Uint8Array):
     await PUT_PACK[kind](createMemFileStore(), TRIAL_ID, bytes);
     return (await STRANGE_IDS[kind]?.(bytes) ?? []).map((problem) => ({ level: 'warning', file, problem }));
   } catch (error) {
-    return [{ level: 'error', file, problem: { kind: 'bad-content', detail: error instanceof Error ? error.message : String(error) } }];
+    const palette = kind === 'sprites' ? await paletteFault(bytes).catch(() => null) : null;
+    return [{ level: 'error', file, problem: palette ?? { kind: 'bad-content', detail: error instanceof Error ? error.message : String(error) } }];
   }
 };
 
 const contentFindings = async ({ manifest, files }: CheckInput): Promise<ModFinding[]> => {
-  const findings = await Promise.all(manifest.adds.content.map(({ kind, file }) => {
+  const findings = await Promise.all(manifest.adds.content.map(async ({ kind, file }): Promise<ModFinding[]> => {
     const bytes = files.get(file);
     return bytes === undefined ? [] : packFindings(kind, file, bytes);
   }));

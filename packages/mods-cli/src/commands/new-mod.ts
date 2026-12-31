@@ -12,9 +12,8 @@ import { UseError } from '../say/use-error';
 import { idFrom } from './id-from';
 import type { Options } from './options.type';
 import { readOptions } from './read-options';
-import { GIT_IGNORE, JS_CONFIG } from './new-mod.constants';
-
-const PACK_PATH_RE = /^packs\/[^/]+\.[a-z]+\//;
+import { GIT_IGNORE, JS_CONFIG, PACK_PATH_RE } from './new-mod.constants';
+import { say } from '../say/say';
 
 const wantedKind = (name: string): Kind => {
   const kind = kindOf(name);
@@ -59,10 +58,10 @@ const newMod = async (given: readonly string[]): Promise<number> => {
   const files = await modFiles(kind, id, options);
   await mkdir(root, { recursive: true });
   await writeFiles(root, new Map([...files, ['types/rotp-mod.d.ts', typesText()], ['jsconfig.json', JS_CONFIG], ['.gitignore', GIT_IGNORE], ['GUIDE.md', wholeGuide()]]));
-  console.log(`A new mod of the kind "${kind.name}" is in ${root}:`);
-  for (const name of [...files.keys(), 'GUIDE.md']) console.log(`  ${name}`);
-  console.log(`Next: rotp-mod check ${folder}`);
-  if (!options.values.has('from')) console.log(`Other kinds with --from: ${KIND_ORDER.slice(1).join(', ')}`);
+  say(`A new mod of the kind "${kind.name}" is in ${root}:`);
+  for (const name of [...files.keys(), 'GUIDE.md']) say(`  ${name}`);
+  say(`Next: rotp-mod check ${folder}`);
+  if (!options.values.has('from')) say(`Other kinds with --from: ${KIND_ORDER.slice(1).join(', ')}`);
   return 0;
 };
 

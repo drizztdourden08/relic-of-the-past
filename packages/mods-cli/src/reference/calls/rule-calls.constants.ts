@@ -1,5 +1,5 @@
 /* @layer packages @kind constants */
-import { MOST_MOVES, MOST_NOTE_BYTES, MOST_TOLD, MOST_WRITES, OWN_SWITCHES } from '@rotp/mod-rules/reference';
+import { MOST_NOTE_BYTES, MOST_TOLD, MOST_WRITES, OWN_SWITCHES } from '@rotp/mod-rules/reference';
 import type { RULE_CALL_NAMES } from '@rotp/mod-rules/reference';
 import { hexOf } from '../hex-of';
 import type { CallEntries } from './call-entry.type';
@@ -18,7 +18,7 @@ const RULE_CALLS: CallEntries<(typeof RULE_CALL_NAMES)[number]> = {
   'game.heal': { signature: 'heal(amount: number): void;', about: 'Adds health in eighths of a heart, up to `maxHealth`. It is a write to memory, so it works at once and in every event.' },
   'game.give': { signature: 'give(item: number): void;', about: 'Gives an item with the usual scene. `item` is a number from the table of items, 0 to 0x4b.' },
   'game.say': { signature: 'say(line: number): void;', about: 'Opens the text box with a line of the game. `line` is the number of the line. A number without a line does nothing.' },
-  'game.spawn': { signature: 'spawn(type: number, x: number, y: number): void;', about: 'Puts a sprite of this type at a place in pixels of the world. The game holds 16 sprites at once and drops the wish when all places are taken. It does not look for a wall, water or the edge of the picture at that place. The sprite stands on the floor of the player.' },
+  'game.spawn': { signature: 'spawn(type: number, x: number, y: number): void;', about: 'Puts a sprite of this type at a place in pixels of the world. The things from the table of drops work too, and the player can pick them up. The game holds 16 sprites at once and drops the wish when all places are taken. It does not look for a wall, water or the edge of the picture at that place. The sprite stands on the floor of the player.' },
   'game.openDoor': { signature: 'openDoor(door: number): void;', about: 'Opens a door of the room for good. `door` is its place in the room, 0 to 15. Nothing happens outdoors or without such a door.' },
   'ram.read': { signature: 'read(at: number, bytes?: 1 | 2): number;', about: 'Reads one byte, or two with the low byte first. `at` goes from 0 to 0x1ffff. It sees what this rule wrote before.' },
   'ram.write': { signature: 'write(at: number, value: number, bytes?: 1 | 2): void;', about: `Writes one byte, or two with the low byte first. At most ${MOST_WRITES} bytes in one call of an event. The places ${hexOf(OWN_SWITCHES.first)} to ${hexOf(OWN_SWITCHES.last)} belong to the app and are refused.` },

@@ -25,7 +25,7 @@ One row of each control:
 ]
 ```
 
-A row alone does nothing: a script has to read it.
+A row alone does nothing: a script has to read it. So a mod of the level `"content"` has no use for one. Choose `initial` so that it lies on a step: with `min` 0 and `step` 5 it is 0, 5, 10 and so on.
 
 Read them in `rules.js` as `settings.share`, always the newest value. Read them in `app.js` as `app.settings.get('share')`, and listen with `app.settings.on('share', (value) => { ... })`. A page has no settings: send it what it needs from `app.js`.
 

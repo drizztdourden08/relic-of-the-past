@@ -6,15 +6,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 import { appFacts } from './app-facts';
-import { OUT_NAMES, README } from './build-tool.constants';
+import { OUT_NAMES, README, ZIP_DATE } from './build-tool.constants';
 import { bundle } from './bundle';
 import { licencesText } from './licences-text';
 
-const ZIP_DATE = new Date(Date.UTC(1980, 0, 1));
-
 const writeSample = (tool: string, out: string): void => {
   const place = mkdtempSync(join(tmpdir(), 'rotp-mod-build-'));
-  execFileSync(process.execPath, [tool, 'new', join(place, 'sample'), '--from', 'rule']);
+  execFileSync(process.execPath, [tool, 'new', join(place, 'sample'), '--from', 'rule'], { windowsHide: true });
   copyFileSync(join(place, 'sample/GUIDE.md'), join(out, OUT_NAMES.guide));
   copyFileSync(join(place, 'sample/types/rotp-mod.d.ts'), join(out, OUT_NAMES.types));
   rmSync(place, { recursive: true, force: true });

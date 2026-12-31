@@ -1,9 +1,7 @@
 /* @layer packages @kind logic */
 import { FILLS } from './fills/fills.constants';
 import { TOPIC_TEXTS } from './topics.constants';
-
-const FILL_RE = /\{\{([a-z-]+)(?: ([^}]+))?\}\}/g;
-const HEAD_RE = /^<!--.*-->\n/;
+import { FILL_RE, HEAD_RE } from './topic-text.constants';
 
 const topicText = (name: string): string | null => {
   const text = TOPIC_TEXTS[`./topics/${name}.md`];

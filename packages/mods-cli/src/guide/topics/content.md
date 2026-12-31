@@ -47,7 +47,7 @@ The folder `packs/sprites.rspr/` holds `sprites.json`:
 | `replacements` | list of `{ "target", "cells", "palettes" }` |
 | `roomPatches`, `previews` | `[]` |
 
-`target` is a sprite from `rotp-mod list sprites`. For other colours alone, `cells` is `[]`, and `palettes` holds for each palette name of that sprite a list of exactly 15 colours. They stand for the colours 1 to 15 of the sprite in the order of the game, which is not from dark to light. The tool does not know the colours of the game: open the sprite in the Sprite Studio of the app to see which is which. Only this sprite changes, not others with the same palette. The player sees it while "Sprite packs" is on in the settings, and the app asks for that at the install.
+`target` is a sprite from `rotp-mod list sprites`. For other colours alone, `cells` is `[]`, and `palettes` holds for each palette name of that sprite a list of exactly 15 colours. They stand for the colours 1 to 15 of the sprite in the order of the game, which is not from dark to light. A dark-to-light row like the one in the example works, but it mixes up skin, clothes and outline. The tool does not know the colours of the game: open the sprite in the Sprite Studio of the app to see which is which. Only this sprite changes, not others with the same palette. The player sees it while "Sprite packs" is on in the settings, and the app asks for that at the install.
 
 ## Inside a music pack
 

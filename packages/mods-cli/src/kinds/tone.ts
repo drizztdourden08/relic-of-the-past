@@ -1,9 +1,5 @@
 /* @layer packages @kind logic */
-const RATE = 22_050;
-const SECONDS = 2;
-const HERTZ = 220;
-const LOUDNESS = 6_000;
-const HEADER_BYTES = 44;
+import { HEADER_BYTES, HERTZ, LOUDNESS, RATE, SECONDS } from './tone.constants';
 
 const tone = (): Uint8Array => {
   const count = RATE * SECONDS;

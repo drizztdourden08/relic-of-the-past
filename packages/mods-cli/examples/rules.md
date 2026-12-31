@@ -100,6 +100,8 @@ defineRules({fall:()=>0});
 
 ## tiny-rule-forbidden
 
+It puts down a sprite that is refused. Expected: `spawn-refused`.
+
 ```json mod.json
 {"format": "rotp-mod", "formatVersion": 1, "id": "tiny-rule-forbidden", "name": "Tiny forbidden", "author": "Relic of the Past", "version": "1.0.0", "license": "MIT", "description": "A tiny test of the rules: forbidden.", "level": "boxed", "api": "0.1", "adds": {}, "access": [{"kind": "game.rules", "hooks": ["frame"]}], "rules": "rules.js"}
 ```

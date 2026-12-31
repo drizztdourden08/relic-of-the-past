@@ -1,9 +1,7 @@
 /* @layer packages @kind logic */
 import type { Kind } from './kind.type';
 import { KIND_ORDER, KIND_TEXTS } from './kinds.constants';
-
-const FILE_RE = /^```[a-z]+ (\S+)\n([\s\S]*?)^```$/gm;
-const HEAD_RE = /^<!--.*-->\n# .*\n+/;
+import { FILE_RE, HEAD_RE } from './kind-of.constants';
 
 const kindOf = (name: string): Kind | null => {
   const whole = KIND_ORDER.some((one) => one === name) ? KIND_TEXTS[`./files/${name}.md`] : undefined;

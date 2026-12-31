@@ -7,7 +7,7 @@ import { musicFaults } from './music-faults';
 
 const STRANGE_IDS: Readonly<Partial<Record<ContentKind, (bytes: Uint8Array) => Promise<FindingProblem[]>>>> = {
   sprites: async (bytes) => {
-    const known = new Map(allSpriteTargets().map(({ id, palettes }) => [id as string, new Set(palettes.map((palette) => palette.id as string))]));
+    const known = new Map(allSpriteTargets().map(({ id, palettes }) => [id as string, new Set(palettes.map((palette) => palette.id))]));
     const { replacements } = (await readSpritePack(bytes)).manifest;
     return replacements.flatMap(({ target, palettes }) => {
       const own = known.get(target);

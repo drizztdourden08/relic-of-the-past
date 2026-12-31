@@ -2,11 +2,8 @@
 import { msuTrackName } from '@rotp/game-data';
 import { unzip } from '@rotp/roms';
 import type { FindingProblem, MusicFault } from '../mod-finding.type';
-import { PLAY_MODES, SOUND_MARKS } from './music-faults.constants';
-
-interface MusicPack { tracks: { trackNum: number; layers?: { files?: string[]; mode?: { kind?: unknown } }[] }[] }
-
-const MANIFEST = 'pack.json';
+import { MANIFEST, PLAY_MODES, SOUND_MARKS } from './music-faults.constants';
+import type { MusicPack } from './music-faults.type';
 
 const isSound = (name: string, bytes: Uint8Array): boolean => SOUND_MARKS[name.slice(name.lastIndexOf('.') + 1).toLowerCase()]?.(bytes) ?? true;
 

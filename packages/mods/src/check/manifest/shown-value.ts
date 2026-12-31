@@ -1,5 +1,5 @@
 /* @layer packages @kind logic */
-const MOST_SHOWN = 80;
+import { MOST_SHOWN } from './shown-value.constants';
 
 const at = (value: unknown, name: string | number): unknown =>
   (typeof value === 'object' && value !== null ? (value as Record<string, unknown>)[name] : undefined);

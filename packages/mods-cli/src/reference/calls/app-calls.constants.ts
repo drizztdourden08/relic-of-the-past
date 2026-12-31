@@ -8,10 +8,10 @@ const MEGABYTE = 1024 * 1024;
 const APP_CALLS: CallEntries<(typeof MOD_APP_CALLS)[number]> = {
   dataVersion: { signature: 'readonly dataVersion: string | null;', about: 'The version of the mod that last wrote its storage or its settings in this profile. `null` when nothing was written yet. Use it to bring old data into a new shape.' },
   'settings.get': { signature: 'get(key: string): string | number | boolean;', about: 'The value of a setting of this mod now. `key` stands in `adds.settings`.' },
-  'settings.on': { signature: 'on(key: string, run: (value: string | number | boolean) => void): void;', about: 'Calls `run` each time the player changes the setting. It is not called at the start.' },
+  'settings.on': { signature: 'on(key: string, run: (value: string | number | boolean) => void): void;', about: 'Calls `run` each time the player changes the setting. `app.settings.get` gives the new value by then. It is not called at the start.' },
   'store.get': { signature: 'get(key: string): Promise<any>;', about: 'A value you stored in this profile, or `null`.' },
-  'store.set': { signature: 'set(key: string, value: unknown): Promise<void>;', about: `Stores a value for this profile. It has to be plain data that JSON can hold. All values of a mod together: ${MOD_APP_LIMITS.storeBytes / MEGABYTE} MB at most.` },
-  'pages.send': { signature: 'send(page: string, value: unknown): Promise<void>;', about: 'Sends plain data to a page or window of this mod. The app keeps the last value, so a page that opens later gets it too.' },
+  'store.set': { signature: 'set(key: string, value: unknown): Promise<void>;', about: `Stores a value for this profile. It has to be plain data that JSON can hold. Calls keep their order. Each one writes a file, so do not call it more than once a second. All values of a mod together: ${MOD_APP_LIMITS.storeBytes / MEGABYTE} MB at most.` },
+  'pages.send': { signature: 'send(page: string, value: unknown): Promise<void>;', about: 'Sends plain data to a page or window of this mod. The app keeps the last value until the mod stops, so a page that opens later gets it too.' },
   'pages.on': { signature: 'on(page: string, run: (value: any) => void): void;', about: 'Calls `run` with each value the page sends with `page.send`.' },
   'pages.open': { signature: 'open(page: string): Promise<void>;', about: 'Opens a page or window of this mod.' },
   'rules.on': { signature: 'on(name: string, run: (value: any) => void): void;', about: 'Calls `run` with each value your rules send with `tell(name, value)`.' },

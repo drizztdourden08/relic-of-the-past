@@ -1,5 +1,5 @@
 /* @layer packages @kind logic */
-const OWN_LINE_RE = /\((?!app:)[^()\s]+?:(\d+):\d+\)|^\s*at (?!app:)[^()\s]+?:(\d+):\d+$/m;
+import { OWN_LINE_RE } from './line-in-stack.constants';
 
 const lineInStack = (stack: string): number | null => {
   const found = OWN_LINE_RE.exec(stack);

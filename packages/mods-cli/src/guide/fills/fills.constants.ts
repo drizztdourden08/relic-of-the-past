@@ -1,14 +1,17 @@
 /* @layer packages @kind constants */
+import { REFUSED_SPRITES } from '@rotp/mod-rules/reference';
 import { FILE_ENDINGS, LEFT_OUT_FILES, LEFT_OUT_FOLDERS, MOD_API_VERSION, MOD_LANGUAGES, MOD_LOOK_TOKENS, MOD_NET_KEPT_HEADERS, MOD_NET_METHODS, MOD_SETTINGS_PAGES, TRIAL_FRAMES } from '@rotp/mods/reference';
-import { APP_VERSION, REFUSED_SPRITES } from '../../facts/app-facts.constants';
+import { APP_VERSION } from '../../facts/app-facts.constants';
 import { hexOf } from '../../reference/hex-of';
 import { typesText } from '../../reference/types-text';
+import { aboutKinds } from './about-kinds';
 import { callsText } from './calls-text';
 import { eventsText } from './events-text';
 import { fieldsTable } from './fields-table';
 import { hudTypesText } from './hud-text';
-import { aboutKinds, kindsText } from './kinds-text';
-import { limitText, limitsText } from './limits-text';
+import { kindsText } from './kinds-text';
+import { limitText } from './limit-text';
+import { limitsText } from './limits-text';
 import { messagesText } from './messages-text';
 import { numbersText } from './numbers-text';
 import { patternsText } from './patterns-text';

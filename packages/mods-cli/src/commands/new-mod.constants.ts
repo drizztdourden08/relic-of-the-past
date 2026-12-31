@@ -6,4 +6,6 @@ const JS_CONFIG = `${JSON.stringify({
   include: ['**/*.js', 'types/*.d.ts'],
 }, null, 2)}\n`;
 
-export { GIT_IGNORE, JS_CONFIG };
+const PACK_PATH_RE = /^packs\/[^/]+\.[a-z]+\//;
+
+export { GIT_IGNORE, JS_CONFIG, PACK_PATH_RE };

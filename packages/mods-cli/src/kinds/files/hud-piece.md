@@ -75,7 +75,8 @@ A small piece over the HUD that shows how long you play. The rule counts the sec
 const FRAMES_IN_A_SECOND = 60;
 
 defineRules({
-  frame: ({ memory, tell }) => {
+  frame: ({ game, memory, tell }) => {
+    if (!game.inPlay) return;
     memory.frames = (memory.frames ?? 0) + 1;
     if (memory.frames % FRAMES_IN_A_SECOND === 0) tell('seconds', memory.frames / FRAMES_IN_A_SECOND);
   },

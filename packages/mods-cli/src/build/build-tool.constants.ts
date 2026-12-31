@@ -23,4 +23,6 @@ GUIDE.md is the complete guide: every field, every event, every call, all limits
 | LICENCES.md | the licences of the tool and of what is inside it |
 `;
 
-export { OUT_NAMES, README };
+const ZIP_DATE = new Date(Date.UTC(1980, 0, 1));
+
+export { OUT_NAMES, README, ZIP_DATE };

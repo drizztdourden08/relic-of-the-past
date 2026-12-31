@@ -8,6 +8,7 @@ import { readFolder } from '../files/read-folder';
 import { sayFindings } from '../say/say-findings';
 import { UseError } from '../say/use-error';
 import { readOptions } from './read-options';
+import { say } from '../say/say';
 
 const pack = async (given: readonly string[]): Promise<number> => {
   const { words: [folder, ...more], values } = readOptions(given, ['out']);
@@ -19,9 +20,9 @@ const pack = async (given: readonly string[]): Promise<number> => {
   const out = resolve(values.get('out') ?? packed.fileName);
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, packed.bytes);
-  console.log(`Packed: ${out}`);
-  console.log(`Size: ${packed.bytes.length} bytes`);
-  console.log(`SHA-256: ${packed.sha256}`);
+  say(`Packed: ${out}`);
+  say(`Size: ${packed.bytes.length} bytes`);
+  say(`SHA-256: ${packed.sha256}`);
   return code;
 };
 
