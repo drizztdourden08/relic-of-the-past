@@ -199,6 +199,7 @@
   "setting.lightHour": "heure, midi, nuit, aube, fixe, Hour, time hour clock fixed noon night dawn light",
   "setting.hdGround": "sol, herbe, prairie, terre, chemin, HD ground, ground grass tall meadow dirt path earth soil hd shader",
   "setting.hdStone": "sol, pierre, pavé, pont, dalles, planches, sable, désert, HD stone, ground stone paving cobble bridge slab brick planks sand desert dune hd shader",
+  "setting.hdWalls": "sol, mur, falaise, roche, grotte, mousse, HD walls, ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader",
   "setting.hdWater": "eau, lac, rivière, cascade, marais, vagues, HD water, water lake river waterfall swamp waves hd",
   "setting.picturePreset": "préréglage, original, calme, tout, effets, preset original calm everything all effects",
   "setting.pictureParts.sunShadows": "soleil, ombre, arbre, maison, falaise, paysage, sun shadow shadows tree trees house cliff land",

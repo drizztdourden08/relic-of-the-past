@@ -4,6 +4,7 @@ import { cliffGround } from './cliff-ground';
 import { cliffSides } from './cliff-sides';
 import { FOOT_SIDEWAYS } from './height-scene.constants';
 import type { BaseStep, GroundBase, Nearest, NearestSearch } from './height-scene.type';
+import { ladderLips } from './ladder-lips';
 import { nearestLevel } from './nearest-level';
 import { raiseCliffs } from './raise-cliffs';
 import { slopeCells } from './slope-cells';
@@ -21,7 +22,7 @@ const cliffSteps = (area: AreaPixels, base: GroundBase, ground: ReadonlySet<numb
   };
   const raise = (foot: Nearest, brink: Nearest): BaseStep => () => {
     const cells = slopeCells(area, base.tiles, sides);
-    return () => raiseCliffs(area, base, faces, { foot, brink, cells });
+    return () => ladderLips(area, raiseCliffs(area, base, faces, { foot, brink, cells }));
   };
   return () => search(nearestLevel(faces, lows, { width, sideways: FOOT_SIDEWAYS, fits: fitsFoot }), (foot) => () =>
     search(nearestLevel(faces, highs, { width, sideways: 1, fits: fitsBrink }), (brink) => raise(foot, brink)));

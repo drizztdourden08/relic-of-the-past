@@ -221,6 +221,8 @@
   "feature.mountainGraphics.message": "A Montanha da Morte mantém seus próprios gráficos quando você voa até lá enquanto ainda chove, ou quando atravessa a borda dela a pé.",
   "feature.effectMemoryFix.label": "Memória de efeitos sobreposta",
   "feature.effectMemoryFix.message": "O Cajado de Gelo, a lanterna e o pó mágico não mudam mais um bumerangue em voo. Desliga o truque: bumerangue teleguiado.",
+  "feature.environmentSprites.label": "Gráficos do cenário corrigidos",
+  "feature.environmentSprites.message": "As árvores junto a um penhasco já não o cortam em linha reta, e os batentes das portas chegam até à soleira.",
   "controls.function.saveState": "Salvar estado {slot}",
   "controls.function.loadState": "Carregar estado {slot}",
   "controls.function.pause": "Pausar",

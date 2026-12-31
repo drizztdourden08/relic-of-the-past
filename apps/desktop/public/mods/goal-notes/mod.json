@@ -1,0 +1,30 @@
+{
+  "format": "rotp-mod",
+  "formatVersion": 1,
+  "id": "goal-notes",
+  "name": "Goal Notes",
+  "author": "Relic of the Past",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Write down what you want to do next and tick it off, on a page or in a small window beside the game.",
+  "level": "boxed",
+  "api": "0.1",
+  "adds": {
+    "settings": [
+      {
+        "key": "showDone",
+        "label": "show-done.label",
+        "description": "show-done.text",
+        "control": { "kind": "switch" },
+        "initial": true,
+        "page": "gameplay"
+      }
+    ],
+    "pages": [
+      { "id": "goals", "title": "goals", "as": "page", "script": "goals.js" },
+      { "id": "window", "title": "goals", "as": "window", "script": "goals.js" }
+    ]
+  },
+  "app": "app.js",
+  "texts": ["en", "de", "fr"]
+}

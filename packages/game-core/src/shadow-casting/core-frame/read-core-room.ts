@@ -19,7 +19,7 @@ const readCoreRoom = (heap: Uint8Array, at: HeaderReader): CoreRoom | null => {
         words: words(at('roomTiles'), SCREEN_TILES * SCREEN_TILES * ROOM_FLOORS),
         vram: words(at('vram'), VRAM_WORDS), cgram: words(at('cgram'), CGRAM_WORDS),
         attributes: heap.subarray(at('roomAttributes'), at('roomAttributes') + ATTRIBUTE_BYTES),
-        tileBase: at('groundTiles'), withoutShadows: null,
+        tileBase: at('groundTiles'), withoutShadows: null, corrected: null,
       };
       return { ...tiles, words: isDark ? withoutLampCircle(tiles.words) : frontWalls(tiles, at('frontShift')) };
     },

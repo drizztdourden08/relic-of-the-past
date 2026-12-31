@@ -5,6 +5,7 @@ import { searchIndex } from './search';
 import { devScreens } from './screens.dev';
 import { meta as creditsCardMeta } from '../src/screens/credits.card';
 import { meta as dataHomeHeroMeta } from '../src/screens/data/home.hero';
+import { meta as dataLibraryModsPageMeta } from '../src/screens/data/library/mods.page';
 import { meta as dataLibraryProfilesPageMeta } from '../src/screens/data/library/profiles.page';
 import { meta as dataLibraryRomsPageMeta } from '../src/screens/data/library/roms.page';
 import { meta as dataLibrarySpritesPageMeta } from '../src/screens/data/library/sprites.page';
@@ -52,6 +53,7 @@ import { meta as streamViewsCardMeta } from '../src/screens/stream-views.card';
 const screenTree = buildScreenTree(config, [
   { kind: 'card', id: 'credits', component: lazyComponent(() => import('../src/screens/credits.card')), meta: creditsCardMeta },
   { kind: 'hero', bucket: 'data', id: 'home', component: lazyComponent(() => import('../src/screens/data/home.hero')), meta: dataHomeHeroMeta },
+  { kind: 'page', bucket: 'data', group: 'library', id: 'mods', component: lazyComponent(() => import('../src/screens/data/library/mods.page')), meta: dataLibraryModsPageMeta },
   { kind: 'page', bucket: 'data', group: 'library', id: 'profiles', component: lazyComponent(() => import('../src/screens/data/library/profiles.page')), meta: dataLibraryProfilesPageMeta },
   { kind: 'page', bucket: 'data', group: 'library', id: 'roms', component: lazyComponent(() => import('../src/screens/data/library/roms.page')), meta: dataLibraryRomsPageMeta },
   { kind: 'page', bucket: 'data', group: 'library', id: 'sprites', component: lazyComponent(() => import('../src/screens/data/library/sprites.page')), meta: dataLibrarySpritesPageMeta },

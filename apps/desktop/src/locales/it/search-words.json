@@ -199,6 +199,7 @@
   "setting.lightHour": "ora, mezzogiorno, notte, alba, fissa, Hour, time hour clock fixed noon night dawn light",
   "setting.hdGround": "terreno, erba, prato, terra, sentiero, HD ground, ground grass tall meadow dirt path earth soil hd shader",
   "setting.hdStone": "terreno, pietra, selciato, ponte, lastre, assi, sabbia, deserto, HD stone, ground stone paving cobble bridge slab brick planks sand desert dune hd shader",
+  "setting.hdWalls": "terreno, parete, scogliera, roccia, grotta, muro, muschio, HD walls, ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader",
   "setting.hdWater": "acqua, lago, fiume, cascata, palude, onde, HD water, water lake river waterfall swamp waves hd",
   "setting.picturePreset": "preimpostazione, originale, calmo, tutto, effetti, preset original calm everything all effects",
   "setting.pictureParts.sunShadows": "sole, ombra, albero, casa, rupe, paesaggio, sun shadow shadows tree trees house cliff land",

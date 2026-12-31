@@ -29,6 +29,7 @@ interface GraphicsSettings {
   seasonLeaves: boolean;
   hdGround: boolean;
   hdStone: boolean;
+  hdWalls: boolean;
   hdWater: boolean;
   pictureParts: Partial<PictureParts>;
   pictureSwipeSeconds: number;

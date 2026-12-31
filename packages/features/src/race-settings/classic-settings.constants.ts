@@ -90,6 +90,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   seasonLeaves: false,
   hdGround: false,
   hdStone: false,
+  hdWalls: false,
   hdWater: false,
   hideSpaceBeyondWalls: false,
   clearOldRoomEnemies: false,
