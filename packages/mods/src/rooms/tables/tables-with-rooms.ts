@@ -22,7 +22,7 @@ const tablesWithRooms = (dat: Uint8Array, rooms: readonly PlacedRoom[]): BuiltTa
     if (door !== undefined) tables.kOverworld_Entrance_Id[door] = entrance;
   });
   const names = datAssetNames(dat) ?? [];
-  return { tables: Object.entries(tables).map(([name, bytes]) => ({ index: names.indexOf(name), bytes })), rooms: roomBits(rooms.filter(({ room }) => room.like !== undefined).map(({ number }) => number)) };
+  return { tables: Object.entries(tables).map(([name, bytes]) => ({ index: names.indexOf(name), bytes })), firstEntrance: own, rooms: roomBits(rooms.filter(({ room }) => room.like !== undefined).map(({ number }) => number)) };
 };
 
 export { tablesWithRooms };

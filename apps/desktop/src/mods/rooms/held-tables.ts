@@ -1,4 +1,6 @@
 /* @layer renderer-app @kind store */
-const heldTables: { indexes: readonly number[] } = { indexes: [] };
+import type { HeldTables } from './give-rooms.type';
+
+const heldTables: HeldTables = { indexes: [], entrances: {} };
 
 export { heldTables };

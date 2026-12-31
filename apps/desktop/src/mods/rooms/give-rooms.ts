@@ -1,23 +1,24 @@
 /* @layer renderer-app @kind logic */
 import type { EmscriptenModule } from '@rotp/game-core';
-import { roomBits, tablesWithRooms } from '@rotp/mods';
-import { heldTables } from './held-tables';
+import { entranceOf, roomBits, tablesWithRooms } from '@rotp/mods';
+import { ASSETS, NO_ROOMS } from './give-rooms.constants';
 import type { GivenRooms } from './give-rooms.type';
-
-const ASSETS = '/zelda3_assets.dat';
+import { heldTables } from './held-tables';
 
 const setTable = (module: EmscriptenModule, index: number, bytes: Uint8Array): void => {
   module.ccall('WasmSetModTable', 'number', ['number', 'array', 'number'], [index, bytes, bytes.length]);
 };
 
 const giveRooms = (module: EmscriptenModule, { rooms, taken }: GivenRooms): void => {
+  const numbers = Object.values(taken);
+  if (rooms.length === 0 && numbers.length === 0 && heldTables.indexes.length === 0) return;
   heldTables.indexes.forEach((index) => { setTable(module, index, new Uint8Array()); });
-  heldTables.indexes = [];
-  if (rooms.length === 0 && taken.length === 0) return;
-  const built = rooms.length === 0 ? { tables: [], rooms: 0 } : tablesWithRooms(module.FS.readFile(ASSETS), rooms);
-  built.tables.forEach(({ index, bytes }) => { setTable(module, index, bytes); });
-  heldTables.indexes = built.tables.map(({ index }) => index);
-  module.ccall('WasmSetModRooms', null, ['number', 'number'], [built.rooms, roomBits(taken)]);
+  const { tables, rooms: bits, firstEntrance } = rooms.length === 0 ? NO_ROOMS : tablesWithRooms(module.FS.readFile(ASSETS), rooms);
+  tables.forEach(({ index, bytes }) => { setTable(module, index, bytes); });
+  const inPlay = new Set(rooms.map(({ number }) => number));
+  heldTables.indexes = tables.map(({ index }) => index);
+  heldTables.entrances = Object.fromEntries(Object.entries(taken).filter(([, number]) => inPlay.has(number)).map(([key, number]) => [key, entranceOf(firstEntrance, number)]));
+  module.ccall('WasmSetModRooms', null, ['number', 'number'], [bits, roomBits(numbers)]);
 };
 
 export { giveRooms };

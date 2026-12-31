@@ -3,7 +3,12 @@ import type { PlacedRoom } from '@rotp/mods';
 
 interface GivenRooms {
   rooms: readonly PlacedRoom[];
-  taken: readonly number[];
+  taken: Readonly<Record<string, number>>;
 }
 
-export type { GivenRooms };
+interface HeldTables {
+  indexes: readonly number[];
+  entrances: Readonly<Record<string, number>>;
+}
+
+export type { GivenRooms, HeldTables };

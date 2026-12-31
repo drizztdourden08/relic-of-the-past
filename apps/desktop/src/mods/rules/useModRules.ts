@@ -4,6 +4,7 @@ import { useProfilesStore } from '@drizztdourden08/brock-react';
 import { getGameState, modMemorySource, subscribeGameState } from '@rotp/game-core';
 import { log } from '@app/log-bus';
 import { useModsStore } from '@app/stores/mods-store';
+import { giveProfileRooms } from '../rooms/give-profile-rooms';
 import { memoryOfRules } from './memory-of-rules';
 import { rulesNow } from './rules-now';
 import type { WantedRules } from './rules.type';
@@ -25,7 +26,12 @@ const startAfresh = async (): Promise<void> => {
 
 const useModRules = (runsCode: boolean): void => {
   const order = useProfilesStore((state) => state.active?.mods);
-  const { running, found, values } = useModsStore();
+  const taken = useProfilesStore((state) => state.active?.modRooms);
+  const { asked, running, found, values } = useModsStore();
+
+  useEffect(() => {
+    if (runsCode && getGameState().status === 'running') giveProfileRooms();
+  }, [runsCode, asked, taken, found]);
 
   useEffect(() => {
     if (runsCode && getGameState().status === 'running') syncRules(wantedNow()).catch(report);
@@ -36,6 +42,7 @@ const useModRules = (runsCode: boolean): void => {
     modMemorySource.take = memoryOfRules;
     return subscribeGameState(({ status }) => {
       if (status !== 'running') return;
+      giveProfileRooms();
       startAfresh().catch(report);
     });
   }, [runsCode]);

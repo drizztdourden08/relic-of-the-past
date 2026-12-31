@@ -21,6 +21,7 @@ interface ChestInRoom {
 interface BuiltTables {
   tables: readonly { index: number; bytes: Uint8Array }[];
   rooms: number;
+  firstEntrance: number;
 }
 
 export type { BuiltTables, ChestInRoom, EntranceTable, PlacedRoom, RoomTables, TableName };

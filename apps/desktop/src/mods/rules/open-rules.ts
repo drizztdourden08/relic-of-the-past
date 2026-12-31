@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind logic */
 import { createHookDispatcher, openRulesBox } from '@rotp/mod-rules';
 import type { RulesSource } from '@rotp/mod-rules';
+import { roomsOfMod } from '../rooms/rooms-of-mod';
 import { runningMods } from '../run/running-mods';
 import { RULES_SEED } from './rules.constants';
 import type { RulesInput, RunningRules } from './rules.type';
@@ -12,7 +13,7 @@ const openRules = ({ engine, wanted, lines, kept, game, onMoves }: RulesInput): 
   const sources = wanted.map(({ id, code, allowed }, at): RulesSource => ({
     modId: id,
     allowed,
-    open: (note) => openRulesBox({ module: engine.module, code, seed: RULES_SEED, settings: settingsOf(id), lines: lines[at], note }),
+    open: (note) => openRulesBox({ module: engine.module, code, seed: RULES_SEED, settings: settingsOf(id), lines: lines[at], rooms: roomsOfMod(id), note }),
   }));
   const dispatcher = createHookDispatcher({
     sources,
