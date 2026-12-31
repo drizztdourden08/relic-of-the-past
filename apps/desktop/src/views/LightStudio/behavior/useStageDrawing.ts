@@ -18,7 +18,7 @@ const drawLight = (renderer: ShadowRenderer, model: StudioModel, size: { width: 
     ...STILL_FRAME,
     picture: model.shot.picture, pictureBox: [-view.left, -view.top, width, height],
     view: { width: size.width / view.zoom, height: size.height / view.zoom },
-    places: [{ left: view.left, top: view.top, home: [0, 0], casts: [] }], mask: null, mood: workLight(model.mood), time, strength: model.project.strength,
+    places: [{ left: view.left, top: view.top, home: [0, 0], casts: [], fires: [] }], mask: null, mood: workLight(model.mood), time, strength: model.project.strength,
   });
 };
 

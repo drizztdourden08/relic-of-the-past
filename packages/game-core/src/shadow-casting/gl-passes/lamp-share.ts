@@ -31,14 +31,17 @@ float ownWall(vec3 from, vec3 normal, vec3 lamp, float reach) {
   return reach < 0.0 ? 0.94 * smoothstep(0.35, 0.75, normal.y) * step(from.y, lamp.y + 1.0) : 0.0;
 }
 
-float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
+float glowShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
   vec3 toLamp = lamp - from;
-  float away = length(toLamp), wide = abs(reach);
-  if (away >= wide) return 0.0;
-  float fall = 1.0 - away * away / (wide * wide);
-  float ahead = dot(normal, toLamp / max(away, 0.01));
-  float facing = clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
-  return fall * fall * facing * underEaves(from, normal, lamp) * openTo(from, lamp, reach) * (1.0 - ownWall(from, normal, lamp, reach));
+  float away = length(toLamp);
+  if (away >= reach) return 0.0;
+  float fall = 1.0 - away * away / (reach * reach), ahead = dot(normal, toLamp / max(away, 0.01));
+  return fall * fall * clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
+}
+
+float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
+  float glow = glowShare(from, normal, lamp, abs(reach));
+  return glow <= 0.0 ? 0.0 : glow * underEaves(from, normal, lamp) * openTo(from, lamp, reach) * (1.0 - ownWall(from, normal, lamp, reach));
 }
 `;
 
