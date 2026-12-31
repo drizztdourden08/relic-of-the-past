@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { CoreColors } from '../../hd-water/live-water/live-water.type';
+import type { CoreColors, DrawnBox } from '../../hd-water/live-water/live-water.type';
 import type { GlPass } from '../../shadow-casting/gl-passes';
 import type { CoreCast } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
@@ -37,7 +37,7 @@ interface SeasonGl {
 }
 
 interface SeasonRenderer {
-  render: (picture: HTMLCanvasElement, scene: SeasonScene) => boolean;
+  render: (picture: HTMLCanvasElement, scene: SeasonScene, drawnBox: DrawnBox) => boolean;
   dispose: () => void;
 }
 
