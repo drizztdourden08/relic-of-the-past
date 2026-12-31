@@ -2,6 +2,7 @@
 import { gameTime } from '../../game-time';
 import { SWORD_GROVE } from '../../hd-weather/weather-now/weather-now.constants';
 import { createLandWatch, isUnderSky } from '../../seasons/land-watch';
+import { seasonGate } from '../../seasons/season-gate';
 import type { SeasonLands } from '../../seasons/season-land';
 import type { CoreCast } from '../../shadow-casting/core-frame';
 import { PLAYED_MODULES } from '../../shadow-casting/live-scene/live-scene.constants';
@@ -48,10 +49,10 @@ const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
   return {
     rest,
     follow: (view) => {
-      const { core, setting } = view;
+      const { core } = view, hours = gameTime.hours(), setting = seasonGate.pass(view.setting, core, hours);
       if (core.room) now.field = null;
       if (!isUnderSky(view) || core.area === SWORD_GROVE) return null;
-      const day = snowDay(setting, gameTime.hours());
+      const day = snowDay(setting, hours);
       if (!day.isNear && day.amount === 0) return null;
       if (watch.arrive(core)) now.field = null;
       watch.look(view);
