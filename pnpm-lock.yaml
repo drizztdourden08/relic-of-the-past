@@ -1001,6 +1001,9 @@ importers:
 
   packages/mods-cli:
     dependencies:
+      '@rotp/asset-extraction':
+        specifier: workspace:*
+        version: link:../asset-extraction
       '@rotp/game-data':
         specifier: workspace:*
         version: link:../game-data

@@ -35,6 +35,7 @@ const FINDING_TEXTS: FindingTexts = {
   'text-not-string': ({ detail }) => (detail === '' ? msg('mods-pack:finding.text-file') : msg('mods-pack:finding.text-not-string', { detail })),
   'text-language': ({ detail }) => msg('mods-pack:finding.text-language', { detail }),
   'text-not-listed': ({ detail }) => msg('mods-pack:finding.text-not-listed', { detail }),
+  'line-unused': ({ detail }) => msg('mods-pack:finding.line-unused', { detail }),
 };
 
 export { FINDING_TEXTS };

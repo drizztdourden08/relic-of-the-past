@@ -7,6 +7,7 @@ const ROOM_FILE_BYTES = 256 * 1024;
 const ROOM_LIMITS = { objects: 120, chests: 6, people: 16, item: 75, outsideDoor: 128, lastTile: 62 } as const;
 
 const PEOPLE_BOUND_TO_THEIR_SCENE: ReadonlySet<number> = new Set([0x03, 0x2d, 0x54, 0xae, 0xaf, 0xb0, 0xb1, 0xce, 0xed, 0xef, 0xf0, 0xf1]);
+const SELLER = 0xbb;
 const LAST_PERSON = 0xf2;
 
 const LIKE_ROOMS: ReadonlySet<number> = new Set([
@@ -17,4 +18,4 @@ const LIKE_ROOMS: ReadonlySet<number> = new Set([
   0x122, 0x123, 0x124, 0x125, 0x126, 0x127,
 ]);
 
-export { GAME_ROOMS, HEX_NUMBER, LAST_PERSON, LIKE_ROOMS, PEOPLE_BOUND_TO_THEIR_SCENE, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS };
+export { GAME_ROOMS, HEX_NUMBER, LAST_PERSON, LIKE_ROOMS, PEOPLE_BOUND_TO_THEIR_SCENE, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS, SELLER };

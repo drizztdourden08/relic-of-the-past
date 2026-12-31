@@ -47,7 +47,43 @@ The folder `packs/sprites.rspr/` holds `sprites.json`:
 | `replacements` | list of `{ "target", "cells", "palettes" }` |
 | `roomPatches`, `previews` | `[]` |
 
-`target` is a sprite from `rotp-mod list sprites`. For other colours alone, `cells` is `[]`, and `palettes` holds for each palette name of that sprite a list of exactly 15 colours. They stand for the colours 1 to 15 of the sprite in the order of the game, which is not from dark to light. A dark-to-light row like the one in the example works, but it mixes up skin, clothes and outline. The tool does not know the colours of the game: open the sprite in the Sprite Studio of the app to see which is which. Only this sprite changes, not others with the same palette. The player sees it while "Sprite packs" is on in the settings, and the app asks for that at the install.
+`target` is a sprite from `rotp-mod list sprites`. For other colours alone, `cells` is `[]`, and `palettes` holds for each palette name of that sprite a list of exactly 15 colours. They stand for the colours 1 to 15 of the sprite, and each one has a job of its own, see below. Only this sprite changes, not others with the same palette. The player sees it while "Sprite packs" is on in the settings, and the app asks for that at the install.
+
+What the 15 colours are for:
+
+| Colours | Job |
+|---|---|
+| 1 and 9 | the brightest: eyes, metal, white hair, light spots |
+| 2 and 10 | a small part: shoes, a belt, a trim |
+| 3 and 11 | dark side of the skin, also leather and hair. In the row 9 to 15 the dark side of the main part |
+| 4 and 12 | light side of the skin. In the row 9 to 15 the light side of the main part |
+| 5 and 13 | the outline, nearly black |
+| 6 and 14 | light side of the clothes or the armour |
+| 7 and 15 | dark side of the clothes or the armour |
+| 8 | nothing |
+
+A sprite uses one half: 1 to 7, or 9 to 15. `rotp-mod list sprites` says which half beside each palette, and very few use both. The other colours have to stand in the list all the same, so repeat the half you use. So a red soldier is: white, a gold for the shoes, a dark and a light skin, nearly black, a light red, a dark red. Keep 5 or 13 nearly black, else the picture falls apart. This is measured on the people and the enemies. A thing such as a chain or a flame uses the same order from bright to dark in fewer steps.
+
+## Colours of the character you play
+
+A character pack comes from the Character Studio, and there the 15 colours are for:
+
+| Colour | Job |
+|---|---|
+| 1 | the white of the eyes, and the spray when he swims |
+| 2 | the hem of the tunic |
+| 3, 4 | skin, dark and light |
+| 5 | the outline and the pupils |
+| 6 | the brim of the cap |
+| 7 | the shoes, and the open mouth |
+| 8 | the hair |
+| 9, 10 | the tunic, dark and light |
+| 11, 12 | the cap, dark and light |
+| 13 | the hands. Gloves change it |
+| 14 | the sleeves |
+| 15 | the shade of the spray when he swims, nothing else |
+
+Each mail has its own list of 15. The mail changes the colours 9 to 12 and 14. The sword, the shield and the shadow are not in the list: the game draws them with other palettes.
 
 ## Inside a music pack
 

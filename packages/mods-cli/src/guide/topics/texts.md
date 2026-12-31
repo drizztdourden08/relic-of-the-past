@@ -23,4 +23,4 @@ A file is one object of keys and words. No lists and no objects inside:
 - No call gives the language of the player. When you need it, for example to write a number, put it into the texts: `"language": "de"` in `texts/de.json`, and read `page.text('language')`.
 - A page is drawn anew when the player changes the language. `app.js` keeps running and has the old texts until the mod starts again.
 
-Rules cannot bring words of their own into the text box of the game in this version. `game.say` opens lines the game has.
+These texts are for the app. Words for the text box of the game stand in other files, see "Own lines in the text box".

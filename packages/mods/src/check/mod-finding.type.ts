@@ -5,7 +5,7 @@ import type { JsonReason } from './json/json-places.type';
 
 type MusicFault = 'file' | 'sound' | 'track' | 'mode';
 
-type NameKind = 'setting' | 'value' | 'page' | 'message' | 'text';
+type NameKind = 'setting' | 'value' | 'page' | 'message' | 'text' | 'line' | 'room';
 
 type FindingProblem =
   | ModProblem
@@ -40,7 +40,8 @@ type FindingProblem =
   | { kind: 'text-unknown'; detail: string }
   | { kind: 'text-not-string'; detail: string }
   | { kind: 'text-language'; detail: string }
-  | { kind: 'text-not-listed'; detail: string };
+  | { kind: 'text-not-listed'; detail: string }
+  | { kind: 'line-unused'; detail: string };
 
 type FindingLevel = 'error' | 'warning';
 

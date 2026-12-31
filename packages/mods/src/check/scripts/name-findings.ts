@@ -5,6 +5,8 @@ import { BASE_LANGUAGE } from '../../text/mod-text.constants';
 import type { CheckInput } from '../check-input.type';
 import { textIn } from '../json/text-in';
 import type { ModFinding } from '../mod-finding.type';
+import { newRooms } from '../rules/new-rooms';
+import { lineKeys } from '../texts/line-keys';
 import { textsIn } from '../texts/texts-in';
 import { marksIn } from './marks-in';
 import { APP_NAME_MARKS, PAGE_NAME_MARKS, RULE_NAME_MARKS, SPAWN_RE, callsPattern } from './name-marks.constants';
@@ -16,6 +18,7 @@ import type { Knows } from './name-findings.type';
 
 const knownIn = (input: CheckInput, rules: string): Knows => {
   const { manifest: { adds } } = input;
+  const rooms = newRooms(input);
   const english = textsIn(input).find(({ language }) => language === BASE_LANGUAGE)?.values ?? {};
   return {
     setting: (name) => adds.settings.some(({ key }) => key === name),
@@ -23,6 +26,8 @@ const knownIn = (input: CheckInput, rules: string): Knows => {
     page: (name) => adds.pages.some(({ id }) => id === name),
     message: (name) => ['\'', '"', '`'].some((quote) => rules.includes(`${quote}${name}${quote}`)),
     text: (name) => Object.hasOwn(english, name),
+    line: (name) => lineKeys(input.files).includes(name),
+    room: (name) => rooms.includes(name),
   };
 };
 

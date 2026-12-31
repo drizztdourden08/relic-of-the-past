@@ -20,7 +20,7 @@ defineRules({
     memory.frames = (memory.frames ?? 0) + 1;
     if (memory.frames % 600 === 0) game.heal(8);
   },
-  hurt: (_, loss) => Math.floor(loss / 2),
+  hurt: (_, loss) => Math.ceil(loss / 2),
 });
 ```
 
@@ -75,7 +75,7 @@ Then a loaded save does not count anything twice. Do not work it out from a coun
 
 ## Moves
 
-`game.give`, `game.say`, `game.spawn` and `game.openDoor` are wishes. The game does them right after the event `frame`, and drops them when the player is not free at that moment: in a menu, a scene, a text box. So ask first, and note what is still to do:
+`game.give`, `game.say`, `game.spawn`, `game.openDoor` and `game.enter` are wishes. The game does them right after the event `frame`, and drops them when the player is not free at that moment: in a menu, a scene, a text box. So ask first, and note what is still to do:
 
 ```js
 defineRules({
@@ -91,6 +91,19 @@ defineRules({
 `game.give` has no answer. A bottle is lost when the player has four already, also empty ones, so look at the four bottles in memory first, see "Items" and "Places in memory".
 
 One gift for each frame is right here, because the scene of the first one makes the player busy.
+
+What happens after a call of `game.give` or `game.say`, frame by frame:
+
+| Frame | `game.give(0x28)` | `game.say('hello')` |
+|---|---|---|
+| the same | The rule `frame` ends. The scene begins, and the event `item` is called. Bombs, arrows and tools are the player's at once | The box opens |
+| the next | `game.free` is false. `game.inPlay` stays true | `game.free` and `game.inPlay` are false, `0x10` is 14 and `0x11` is 2 |
+| about 95 later | Most items open a text box now, which sets `game.inPlay` to false. Rupees open none: they are counted now, and the player is free | |
+| after the box | `game.free` is true one frame after `game.inPlay` | Both are true |
+
+So a line after a gift waits for `game.free` too. When two mods ask for something in the same frame, the second wish is lost, and no rule can see that beforehand. It is rare.
+
+When the player is defeated and goes on without loading, `memory` goes on as it is, as the rupees do.
 
 `game.heal` and `ram.write` work at once, in every event.
 

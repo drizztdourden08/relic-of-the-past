@@ -1,7 +1,7 @@
 /* @layer packages @kind logic */
 import type { ModProblem } from '../manifest/mod-problem.type';
 import type { ModRoom } from './mod-room.type';
-import { LIKE_ROOMS, PEOPLE_BOUND_TO_THEIR_SCENE, ROOM_LIMITS } from './mod-rooms.constants';
+import { LIKE_ROOMS, PEOPLE_BOUND_TO_THEIR_SCENE, ROOM_LIMITS, SELLER } from './mod-rooms.constants';
 import { boxOf } from './objects/box-of';
 import { shapeOf } from './objects/shape-of';
 
@@ -16,8 +16,8 @@ const objectProblem = (file: string, { object, at, size }: ModRoom['objects'][nu
   return isInside ? null : { kind: 'room-outside', file, object: hexOf(object), at: at.join(', ') };
 };
 
-const personProblem = (file: string, { type, at }: NonNullable<ModRoom['people']>[number]): ModProblem | null => {
-  if (PEOPLE_BOUND_TO_THEIR_SCENE.has(type)) return { kind: 'room-person', file, type: hexOf(type) };
+const personProblem = (file: string, isNew: boolean, { type, at }: NonNullable<ModRoom['people']>[number]): ModProblem | null => {
+  if (PEOPLE_BOUND_TO_THEIR_SCENE.has(type) || (isNew && type === SELLER)) return { kind: 'room-person', file, type: hexOf(type) };
   return at.every((tile) => tile % 2 === 0) ? null : { kind: 'bad-room', file, detail: `people ${at.join(', ')}` };
 };
 
@@ -33,6 +33,6 @@ const firstOf = <T>(list: readonly T[], look: (one: T) => ModProblem | null): Mo
 const roomProblem = (file: string, room: ModRoom): ModProblem | null =>
   startProblem(file, room)
   ?? firstOf(room.objects, (one) => objectProblem(file, one))
-  ?? firstOf(room.people ?? [], (one) => personProblem(file, one));
+  ?? firstOf(room.people ?? [], (one) => personProblem(file, room.like !== undefined, one));
 
 export { roomProblem };

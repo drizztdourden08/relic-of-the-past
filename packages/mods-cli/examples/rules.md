@@ -413,3 +413,76 @@ defineRules({sound:({ram},id,channel)=>{if(channel===0)return id;t+=1;tell(ram,1
 ```js rules.js
 defineRules({shop:(_,price)=>Math.floor(price/2)+4});
 ```
+
+## tiny-room-changed
+
+```json mod.json
+{"format": "rotp-mod", "formatVersion": 1, "author": "Relic of the Past", "version": "1.0.0", "license": "MIT", "level": "content", "api": "0.1", "adds": {}, "id": "tiny-room-changed", "name": "Tiny changed room", "description": "A tiny test: one more chest and a chicken in the first house.", "rooms": ["house"]}
+```
+
+```json rooms/house.json
+{"changes": "0x104", "chests": [{"at": [44, 46], "item": 18}], "people": [{"type": "0x0b", "at": [40, 44]}]}
+```
+
+## tiny-room-dark
+
+```json mod.json
+{"format": "rotp-mod", "formatVersion": 1, "author": "Relic of the Past", "version": "1.0.0", "license": "MIT", "level": "boxed", "api": "0.1", "adds": {}, "id": "tiny-room-dark", "name": "Tiny dark room", "description": "A tiny test: the same room of its own, dark.", "rules": "rules.js", "access": [{"kind": "game.rules", "hooks": ["frame"]}], "rooms": ["pond"]}
+```
+
+```js rules.js
+defineRules({ frame: ({ game, memory }) => {
+  if (memory.been || !game.free || game.indoors) return;
+  memory.been = true;
+  game.enter('pond');
+} });
+```
+
+```json rooms/pond.json
+{"like": "0x104", "chests": [{"at": [44, 46], "item": 18}], "people": [{"type": "0x0b", "at": [36, 40]}], "dark": true}
+```
+
+## tiny-room-new
+
+```json mod.json
+{"format": "rotp-mod", "formatVersion": 1, "author": "Relic of the Past", "version": "1.0.0", "license": "MIT", "level": "boxed", "api": "0.1", "adds": {}, "id": "tiny-room-new", "name": "Tiny new room", "description": "A tiny test: a room of its own with a chest and a chicken. The rule sends Link there once.", "rules": "rules.js", "access": [{"kind": "game.rules", "hooks": ["frame"]}], "rooms": ["pond"]}
+```
+
+```js rules.js
+defineRules({ frame: ({ game, memory }) => {
+  if (memory.been || !game.free || game.indoors) return;
+  memory.been = true;
+  game.enter('pond');
+} });
+```
+
+```json rooms/pond.json
+{"like": "0x104", "chests": [{"at": [44, 46], "item": 18}], "people": [{"type": "0x0b", "at": [36, 40]}]}
+```
+
+## tiny-rule-text
+
+```json mod.json
+{"format": "rotp-mod", "formatVersion": 1, "id": "tiny-rule-text", "name": "Tiny text", "author": "Relic of the Past", "version": "1.0.0", "license": "MIT", "description": "A tiny test of the rules: a text of its own.", "level": "boxed", "api": "0.1", "adds": {}, "rules": "rules.js", "access": [{"kind": "game.rules", "hooks": ["frame"]}], "lines": ["en", "de", "fr", "ja"]}
+```
+
+```js rules.js
+let said=false;
+defineRules({frame:({game})=>{if(!said&&game.free){said=true;game.say('hello')}}});
+```
+
+```json lines/de.json
+{"hello": ["Der alte Brunnen führt kein Wasser.", "Komm wieder, wenn es regnet!"]}
+```
+
+```json lines/en.json
+{"hello": ["The old well is dry.", "Come back when it rains!"]}
+```
+
+```json lines/fr.json
+{"hello": ["Le vieux puits est à sec.", "Reviens quand il pleut !"]}
+```
+
+```json lines/ja.json
+{"hello": ["いどに みずがない。", "あめのひに またきて!"]}
+```

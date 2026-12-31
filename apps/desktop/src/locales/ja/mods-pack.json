@@ -55,6 +55,7 @@
   "finding.text-file": "このファイルには名前と文章が必要です。",
   "finding.text-language": "アプリに言語{detail}はありません。",
   "finding.text-not-listed": "mod.jsonに言語{detail}が書かれていません。",
+  "finding.line-unused": "セリフ{detail}を使うルールがありません。",
   "music.file": "パックに音声ファイル{detail}がありません。",
   "music.sound": "{detail}は音声ファイルではありません。",
   "music.track": "ゲームに曲{detail}はありません。",
@@ -65,6 +66,8 @@
   "key.page": "mod.jsonにページ{detail}がありません。",
   "key.message": "メッセージ{detail}を送るルールがありません。",
   "key.text": "texts/en.jsonに文章{detail}がありません。",
+  "key.line": "lines/en.jsonにセリフ{detail}がありません。",
+  "key.room": "このModに新しい部屋{detail}はありません。",
   "finding.palette-fault": "{target}のパレット{detail}は15色のリストでなければなりません。",
   "finding.spawn-refused": "ゲームはスプライト{detail}を置けません。"
 }

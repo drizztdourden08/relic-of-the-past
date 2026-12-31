@@ -7,6 +7,8 @@ const NAME_PLACES: Readonly<Record<NameKind, Said>> = {
   value: { wrong: 'mod.json has no value', write: 'a name under adds.values, or add it there with its first value.' },
   page: { wrong: 'mod.json has no page', write: 'the "id" of a page under adds.pages.' },
   message: { wrong: 'No rule tells the message', write: 'the name that rules.js gives to tell(name, value).' },
+  line: { wrong: 'lines/en.json has no line', write: 'the line into lines/en.json, and "en" into "lines" of mod.json.' },
+  room: { wrong: 'The mod has no new room', write: 'a name under "rooms" of mod.json whose file begins with "like".' },
   text: { wrong: 'texts/en.json has no text', write: 'the text into texts/en.json, and "en" into "texts" of mod.json.' },
 };
 

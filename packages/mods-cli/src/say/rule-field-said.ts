@@ -1,8 +1,13 @@
 /* @layer packages @kind logic */
 import type { ProblemOf, Said } from './said.type';
 
+const linesSaid = (detail: string): Said => (detail === 'rules'
+  ? { wrong: 'Lines need rules, because only a rule can show them.', write: '"rules": "rules.js" with game.say(key), or take "lines" out.' }
+  : { wrong: 'The lines have no English.', write: '"en" into "lines", and the file lines/en.json.' });
+
 const ruleFieldSaid = ({ field, detail }: ProblemOf<'bad-field'>): Said => {
   if (field === 'access') return { wrong: '"rules" and the access "game.rules" belong together, and one of them is missing.', write: 'both: "rules": "rules.js" and "access": [{ "kind": "game.rules", "hooks": ["frame"] }]. Or neither.' };
+  if (field === 'lines') return linesSaid(detail);
   if (field === 'level') return { wrong: 'A mod of the level "content" has no app, rules, access, pages or actions.', write: '"level": "boxed", or take those fields out.' };
   if (field === 'adds.values') return { wrong: `The HUD has a value "${detail}" already.`, write: 'another name, such as one that begins with my_' };
   if (field.endsWith('.opens') && detail === '') return { wrong: 'A command without "opens" needs an "app" script that answers it.', write: '"opens": "<id of a page>", or "app": "app.js" with app.actions.on(id, run).' };

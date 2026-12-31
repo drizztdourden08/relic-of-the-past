@@ -13,6 +13,8 @@ my-mod/
   notes.js              the script of a page, field "adds.pages[].script"
   hud/time.json         a HUD piece, field "adds.hud[].file"
   packs/names.rnames    a pack, field "adds.content[].file"
+  lines/en.json         words for the text box of the game, one file for each language in "lines"
+  rooms/shop.json       a room, one file for each name in "rooms"
   picture.png           field "picture"
   texts/en.json         the texts, one file for each language in "texts"
   texts/de.json

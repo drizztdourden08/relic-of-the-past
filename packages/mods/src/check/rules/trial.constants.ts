@@ -1,17 +1,23 @@
 /* @layer packages @kind constants */
-const TRIAL_FRAMES = 60;
+const TRIAL_FRAMES = 90;
 const NOTE_EVERY_FRAMES = 30;
 const HEAVY_STEPS = 30_000;
 const TRIAL_SEED = 1;
+const TRIAL_LINE = 0x2000;
+const TRIAL_ENTRANCE = 134;
 const GAME_BYTES = 0x20000;
 
 const IN_PLAY = [[0x20, 120], [0x22, 120], [0xf360, 50], [0xf362, 50], [0xf36c, 24]] as const;
+
+const IN_OWN_ROOM = [...IN_PLAY, [0x1b, 1], [0xa0, 0x28], [0xa1, 1], [0x10e, TRIAL_ENTRANCE], [0xf36d, 24]] as const;
 
 const TRIAL_PLACES: readonly (readonly (readonly [at: number, value: number])[])[] = [
   [...IN_PLAY, [0x10, 7], [0x1b, 1], [0xa0, 4], [0xf36d, 24]],
   [...IN_PLAY, [0x10, 7], [0x1b, 1], [0xa0, 4], [0xf36d, 4]],
   [...IN_PLAY, [0x10, 9], [0x1b, 0], [0x8a, 3], [0xf36d, 24]],
-  [...IN_PLAY, [0x10, 14], [0x1b, 1], [0xa0, 5], [0xf36d, 12]],
+  [...IN_PLAY, [0x10, 14], [0x11, 2], [0x1b, 1], [0xa0, 5], [0xf36d, 12]],
+  [...IN_OWN_ROOM, [0x10, 7]],
+  [...IN_OWN_ROOM, [0x10, 14], [0x11, 2]],
 ];
 
 const MOST_VARIANTS = 12;
@@ -27,4 +33,4 @@ const NO_CALL = { value: 0, about: 0 } as const;
 
 const SPRITE_TYPE_SHIFT = 8;
 
-export { GAME_BYTES, HEAVY_STEPS, MOST_VARIANTS, NO_CALL, NOTE_EVERY_FRAMES, SPRITE_TYPE_SHIFT, TRIAL_CALLS, TRIAL_FRAMES, TRIAL_PLACES, TRIAL_SEED };
+export { GAME_BYTES, HEAVY_STEPS, MOST_VARIANTS, NO_CALL, NOTE_EVERY_FRAMES, SPRITE_TYPE_SHIFT, TRIAL_CALLS, TRIAL_ENTRANCE, TRIAL_FRAMES, TRIAL_LINE, TRIAL_PLACES, TRIAL_SEED };

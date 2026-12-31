@@ -55,6 +55,7 @@
   "finding.text-file": "This file must hold names and texts.",
   "finding.text-language": "The app has no language {detail}.",
   "finding.text-not-listed": "mod.json does not list the language {detail}.",
+  "finding.line-unused": "No rule names the line {detail}.",
   "music.file": "The pack has no sound file {detail}.",
   "music.sound": "{detail} is not a sound file.",
   "music.track": "The game has no song {detail}.",
@@ -65,6 +66,8 @@
   "key.page": "mod.json has no page {detail}.",
   "key.message": "No rule tells the message {detail}.",
   "key.text": "texts/en.json has no text {detail}.",
+  "key.line": "lines/en.json has no line {detail}.",
+  "key.room": "The mod has no new room {detail}.",
   "finding.palette-fault": "The palette {detail} of {target} must be a list of 15 colours.",
   "finding.spawn-refused": "The game refuses to put down the sprite {detail}."
 }

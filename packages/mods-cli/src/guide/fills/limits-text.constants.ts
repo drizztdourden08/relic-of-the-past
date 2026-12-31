@@ -1,7 +1,7 @@
 /* @layer packages @kind constants */
 import { GAME_MEMORY_BYTES, MOST_MEMORY_BYTES, MOST_MOVES, MOST_NOTE_BYTES, MOST_TOLD, MOST_WRITES, STEPS_PER_FRAME, STEPS_TO_LOAD } from '@rotp/mod-rules/reference';
 import {
-  HEAVY_STEPS, MOD_APP_LIMITS, MOD_LIST_LIMITS, MOD_NET_LIMITS, MOD_SCRIPT_BYTES, MOD_TEXT_BYTES, MOD_TEXT_LIMITS, PICTURE_BYTES, RMOD_LIMITS,
+  HEAVY_STEPS, MOD_APP_LIMITS, MOD_LINES_BYTES, MOD_LIST_LIMITS, MOD_NET_LIMITS, MOD_SCRIPT_BYTES, MOD_TEXT_BYTES, MOD_TEXT_LIMITS, MOST_LETTERS, MOST_LINES, MOST_PAGES, PICTURE_BYTES, RMOD_LIMITS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS,
 } from '@rotp/mods/reference';
 
 const MEGABYTE = 1024 * 1024;
@@ -15,7 +15,7 @@ const LIMITS: ReadonlyMap<string, readonly [about: string, limit: string]> = new
   ['box-memory', ['Rules: memory of the box', mb(MOST_MEMORY_BYTES)]],
   ['note', ['Rules: `memory` as JSON', `${MOST_NOTE_BYTES} bytes`]],
   ['writes', ['Rules: bytes written with `ram.write` in one call of an event', `${MOST_WRITES}`]],
-  ['moves', ['Rules: `give`, `say`, `spawn` and `openDoor` in one call of an event', `${MOST_MOVES} together`]],
+  ['moves', ['Rules: `give`, `say`, `spawn`, `openDoor` and `enter` in one call of an event', `${MOST_MOVES} together`]],
   ['told', ['Rules: `tell` in one call of an event', `${MOST_TOLD}`]],
   ['game-memory', ['Rules: the memory of the game', `${GAME_MEMORY_BYTES} bytes, places 0 to ${(GAME_MEMORY_BYTES - 1).toString()}`]],
   ['silent', ['app.js and pages: time without an answer before the mod is stopped, for example in an endless loop', `${MOD_APP_LIMITS.silentAfterMs / 1000} seconds`]],
@@ -32,6 +32,11 @@ const LIMITS: ReadonlyMap<string, readonly [about: string, limit: string]> = new
   ['script', ['One script', mb(MOD_SCRIPT_BYTES)]],
   ['text-file', ['A file of texts, a HUD piece', `${MOD_TEXT_BYTES / 1024} KB`]],
   ['picture', ['The picture of the mod', mb(PICTURE_BYTES)]],
+  ['lines-file', ['A file of lines', `${MOD_LINES_BYTES / 1024} KB, ${MOST_LINES} lines`]],
+  ['line', ['One line', `${MOST_PAGES} pages, ${MOST_LETTERS} letters together`]],
+  ['room-file', ['A file of a room', `${ROOM_FILE_BYTES / 1024} KB`]],
+  ['room-parts', ['In one room', `${ROOM_LIMITS.objects} objects, ${ROOM_LIMITS.chests} chests and ${ROOM_LIMITS.people} people, together with those the room has already`]],
+  ['new-rooms', ['New rooms of all mods of a profile together', `${ROOM_NUMBERS.count}`]],
   ['short', ['Names, labels and reasons', `${MOD_TEXT_LIMITS.short} letters`]],
   ...Object.entries(MOD_LIST_LIMITS).map(([name, most]): [string, [string, string]] => [`list-${name}`, [`Entries in \`${name}\` of mod.json`, `${most}`]]),
 ]);
