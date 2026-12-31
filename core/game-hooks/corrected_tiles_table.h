@@ -8,9 +8,12 @@
 #include "src/types.h"
 
 // Beside: the side the crown bends away from, left of a tile and right of a mirrored one.
+// Left and right: the shade of a slanted cliff, whose edge against the open grass gets the outline of the fringe.
 enum { kAbove,
        kBelow,
-       kBeside };
+       kBeside,
+       kLeft,
+       kRight };
 
 typedef struct CorrectedRow {
   uint16 word;
@@ -65,6 +68,10 @@ static const CorrectedRow kCorrectedRows[] = {
   {0x7034, kAbove, 0x0851, 0x703d, 0x0861},
   {0x7034, kAbove, 0x09e0, 0x703d, 0x084c},
   {0x7034, kAbove, 0x49e0, 0x703d, 0x484c},
+  {0x08bf, kLeft, 0x08aa, 0x08bf, 0x086d},
+  {0x08bf, kRight, 0x08aa, 0x08bf, 0x086d},
+  {0x4856, kLeft, 0x08aa, 0x4856, 0x086d},
+  {0x0856, kRight, 0x08aa, 0x0856, 0x086d},
 };
 
 #endif  // GAME_HOOKS_CORRECTED_TILES_TABLE_H
