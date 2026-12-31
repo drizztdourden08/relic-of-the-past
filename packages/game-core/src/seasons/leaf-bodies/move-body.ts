@@ -1,0 +1,42 @@
+/* @layer bridge-wasm @kind logic */
+import { GROUND } from '../leaf-land';
+import type { LeafLand } from '../leaf-land';
+import { BOUNCE, FACE_SLIDE, WALL_STEP } from './leaf-bodies.constants';
+import type { LeafBody } from './leaf-bodies.type';
+
+const cellOf = ({ width, height }: LeafLand, x: number, y: number): number => (x < 0 || y < 0 || x >= width || y >= height ? -1 : Math.floor(y) * width + Math.floor(x));
+
+const passWalls = (body: LeafBody, land: LeafLand, high: number): void => {
+  const isWall = (x: number, y: number): boolean => {
+    const cell = cellOf(land, x, y);
+    return cell < 0 || (land.solid[cell] ?? 0) > high + 1;
+  };
+  const x = body.x + body.across, y = body.y + body.down;
+  if (isWall(body.x, body.y)) {
+    body.x = x;
+    body.y = y + WALL_STEP;
+    return;
+  }
+  const isBlockedAcross = isWall(x, body.y);
+  if (isBlockedAcross) body.across *= BOUNCE.wall;
+  else body.x = x;
+  if (isWall(body.x, y)) body.down *= BOUNCE.wall;
+  else body.y = y;
+};
+
+const moveBody = (body: LeafBody, land: LeafLand): number => {
+  const high = body.z + body.up;
+  passWalls(body, land, high);
+  body.x = Math.min(land.width - 1, Math.max(0, body.x));
+  body.y = Math.min(land.height - 1, Math.max(0, body.y));
+  body.z = Math.max(0, high);
+  if (high <= 0) body.up = body.up < BOUNCE.from ? body.up * BOUNCE.floor : 0;
+  const cell = cellOf(land, body.x, body.y), ground = land.ground[cell] ?? 0;
+  if (ground === GROUND.face && body.z <= 0) {
+    body.across += (land.slope[cell * 2] ?? 0) * FACE_SLIDE.across;
+    body.down += FACE_SLIDE.base + (land.slope[cell * 2 + 1] ?? 0) * FACE_SLIDE.down;
+  }
+  return ground;
+};
+
+export { moveBody };

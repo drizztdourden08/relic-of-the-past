@@ -13,7 +13,7 @@ const kanaSide = (words: LetterWords, { side, shift }: KeyboardState): NameKey[]
   }
   return KANA_COLUMNS.flatMap((letters, x) => [...letters].flatMap((sign, y) => {
     const letter = shift === 'held' ? toKatakana(sign) : sign;
-    return words.has(letter) ? keyRow([letter], y, 1, x) : [];
+    return words.has(letter) ? keyRow([letter], y, 1, x).map((key) => ({ ...key, id: `key-${sign}` })) : [];
   }));
 };
 

@@ -124,6 +124,8 @@ const LIVE_SETTING_KEYS = [
   'lightTime',
   'lightHour',
   'lightDayMinutes',
+  'seasons',
+  'seasonLeaves',
   'hdGround',
   'hdWater',
   'pictureSwipeSeconds',
