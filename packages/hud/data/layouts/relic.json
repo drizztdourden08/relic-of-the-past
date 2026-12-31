@@ -6739,6 +6739,25 @@
                               "states": [{"if": "focused == 1", "color": "$ink"}]
                             },
                             {
+                              "kind": "element",
+                              "id": "key-voicing",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "title", "size": 16.32, "weight": 700},
+                                "color": "$cream",
+                                "tracking": 0.4,
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "margin": {"left": 9.12, "top": 9.12},
+                              "visible": {"from": "data", "expr": "letter_kind == 9"},
+                              "states": [{"if": "focused == 1", "color": "$ink"}]
+                            },
+                            {
                               "kind": "container",
                               "id": "key-shift",
                               "layout": "grid",
@@ -6748,7 +6767,7 @@
                               "alignItems": "start",
                               "size": {"w": "fill", "h": "fill"},
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 6"},
+                              "visible": {"from": "data", "expr": "letter_kind == 6 and letter_page < 4"},
                               "children": [
                                 {
                                   "kind": "element",
@@ -6826,6 +6845,82 @@
                                       "style": {"background": "$cream"}
                                     }
                                   ],
+                                  "margin": {"left": 10.6}
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "container",
+                              "id": "key-syllabary",
+                              "layout": "grid",
+                              "columns": ["fill"],
+                              "rows": ["fill"],
+                              "justifyItems": "start",
+                              "alignItems": "start",
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 6 and letter_page >= 4"},
+                              "children": [
+                                {
+                                  "kind": "element",
+                                  "id": "key-syllabary-button",
+                                  "element": {"type": "glyph", "press": "face-top"},
+                                  "size": {"w": {"px": 7.4}, "h": {"px": 7.4}},
+                                  "margin": {"left": 3},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "place": {"column": 1, "row": 1}
+                                },
+                                {
+                                  "kind": "element",
+                                  "id": "key-kana-face",
+                                  "element": {
+                                    "type": "switch",
+                                    "cases": [
+                                      {
+                                        "when": "letter_page == 5",
+                                        "node": {
+                                          "kind": "element",
+                                          "id": "key-hiragana",
+                                          "element": {
+                                            "type": "text",
+                                            "value": "かな",
+                                            "face": {"from": "font", "family": "title", "size": 6.53, "weight": 700},
+                                            "color": "$cream",
+                                            "letterCase": "small-caps",
+                                            "tracking": 0.4,
+                                            "align": "center"
+                                          },
+                                          "size": {"w": "fill"},
+                                          "alignSelf": "center",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1},
+                                          "states": [{"if": "focused == 1", "color": "$ink"}]
+                                        }
+                                      }
+                                    ],
+                                    "otherwise": {
+                                      "kind": "element",
+                                      "id": "key-katakana",
+                                      "element": {
+                                        "type": "text",
+                                        "value": "カナ",
+                                        "face": {"from": "font", "family": "title", "size": 6.53, "weight": 700},
+                                        "color": "$cream",
+                                        "letterCase": "small-caps",
+                                        "tracking": 0.4,
+                                        "align": "center"
+                                      },
+                                      "size": {"w": "fill"},
+                                      "alignSelf": "center",
+                                      "justifySelf": "center",
+                                      "place": {"column": 1, "row": 1},
+                                      "states": [{"if": "focused == 1", "color": "$ink"}]
+                                    }
+                                  },
+                                  "size": {"w": "fill"},
+                                  "alignSelf": "center",
+                                  "place": {"column": 1, "row": 1},
                                   "margin": {"left": 10.6}
                                 }
                               ]
@@ -6918,13 +7013,34 @@
                                     "type": "switch",
                                     "cases": [
                                       {
-                                        "when": "letter_page == 3",
+                                        "when": "letter_page >= 3 and letter_page <= 5",
                                         "node": {
                                           "kind": "element",
                                           "id": "key-abc",
                                           "element": {
                                             "type": "text",
                                             "value": "ABC",
+                                            "face": {"from": "font", "family": "title", "size": 6.53, "weight": 700},
+                                            "color": "$cream",
+                                            "letterCase": "small-caps",
+                                            "tracking": 0.4,
+                                            "align": "center"
+                                          },
+                                          "size": {"w": "fill"},
+                                          "alignSelf": "center",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1},
+                                          "states": [{"if": "focused == 1", "color": "$ink"}]
+                                        }
+                                      },
+                                      {
+                                        "when": "letter_page == 6",
+                                        "node": {
+                                          "kind": "element",
+                                          "id": "key-kana",
+                                          "element": {
+                                            "type": "text",
+                                            "value": "かな",
                                             "face": {"from": "font", "family": "title", "size": 6.53, "weight": 700},
                                             "color": "$cream",
                                             "letterCase": "small-caps",

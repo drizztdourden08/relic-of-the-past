@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind constants */
 import type { KeyboardState, ShiftState } from './name-keyboard.type';
 
-const KEY_KIND = { letter: 0, end: 3, space: 4, shift: 6, numbers: 7, erase: 8 } as const;
+const KEY_KIND = { letter: 0, end: 3, space: 4, shift: 6, numbers: 7, erase: 8, mark: 9 } as const;
 
 const KEYBOARD_WIDTH = 10;
 
