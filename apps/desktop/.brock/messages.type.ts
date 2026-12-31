@@ -6229,6 +6229,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.file-asked.note': Record<never, never>;
     'hud:variable.file-target.note': Record<never, never>;
     'hud:variable.target-owned.note': Record<never, never>;
+    'hud:variable.asks-saved.note': Record<never, never>;
     'hud:variable.view-wide.note': Record<never, never>;
     'hud:variable.view-tall.note': Record<never, never>;
     'hud:variable.letters-wide.note': Record<never, never>;
@@ -14475,7 +14476,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:deleteRom.confirm': Record<never, never>;
     'views-game-session:toast.languageGone': { name: string | number; profile: string | number; fallback: string | number };
     'views-game-session:toast.languageUnbuilt': { name: string | number; fallback: string | number; reason: string | number };
+    'views-game-session:save.finished': { time: string | number };
     'views-game-session:toast.oldText': { reason: string | number };
+    'views-game-session:toast.cartridgeGone': Record<never, never>;
     'views-game-session:toast.restartNeeded': Record<never, never>;
     'views-game-session:toast.enhancedFallback': Record<never, never>;
     'views-game-session:openFailed.message': { name: string | number; reason: string | number };

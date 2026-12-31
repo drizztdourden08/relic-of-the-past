@@ -12,6 +12,7 @@ interface FilePictures {
   files: readonly string[];
   fairyUp: string;
   fairyDown: string;
+  runs: readonly (readonly string[])[];
 }
 
 interface TakenPictures { pictures: FilePictures; revision: number }
@@ -24,6 +25,7 @@ interface FilesView {
   grid: NameGrid | null;
   pictures: FilePictures;
   language: string | null;
+  runStep?: number;
   keyboard?: KeyboardState;
 }
 

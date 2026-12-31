@@ -22,6 +22,8 @@
 #include "dim_flashes.h"
 #include "handheld/looks.h"
 #include "other_players.h"
+#include "handheld/handheld_view.h"
+#include "handheld/drawn_picture.h"
 ZeldaEnv g_zenv;
 uint8 g_ram[131072];
 
@@ -730,6 +732,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
 
   GameHook_MedallionSigns(g_zenv.ppu->vram);  // the seed's medallion on the ground (medallion_signs.c)
   GameHook_DialogHighlightDrawBegin();  // undone by the End call after the draw (dialog_highlight_draw.c)
+  GameHook_DrawnPictureBegin(g_zenv.ppu);  // undone by GameHook_DrawnPictureEnd after the draw
   GameHook_ReplaceHandOver(g_zenv.ppu, render_flags);  // undone by GameHook_ReplaceDrawEnd after the draw
   GameHook_LooksBegin(g_zenv.ppu);  // undone by GameHook_LooksEnd after the draw (handheld/looks.c)
   PpuBeginDrawing(g_zenv.ppu, pixel_buffer, pitch, render_flags);
@@ -863,6 +866,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     GameHook_WorldFetchFollowsScroll(i == height);
   }
   GameHook_GroundTilesEnd();
+  GameHook_HandheldViewEnd(g_zenv.ppu);
   GameHook_CorrectedTilesEnd(g_zenv.ppu);
   GameHook_LightSceneEnd(g_zenv.ppu);
   GameHook_HdWeatherEnd(g_zenv.ppu);
@@ -872,6 +876,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   GameHook_HideSpaceBeyondWallsDone();
   GameHook_LooksEnd(g_zenv.ppu);
   GameHook_ReplaceDrawEnd(g_zenv.ppu);
+  GameHook_DrawnPictureEnd(g_zenv.ppu);
   GameHook_DialogHighlightDrawEnd();
 }
 

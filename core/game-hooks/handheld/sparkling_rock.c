@@ -17,7 +17,7 @@
 #include "src/variables.h"
 
 enum {
-  kRam_Sparkle = kRam_HandheldEnd - 4,
+  kRam_Sparkle = kRam_HandheldEnd - 10,
   kTile_LightRock = 0x20f,
   kOneIn = 4,
   kGlintEvery = 32,

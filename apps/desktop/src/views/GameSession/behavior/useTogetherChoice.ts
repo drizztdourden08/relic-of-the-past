@@ -1,0 +1,17 @@
+/* @layer renderer-appshell @kind hook */
+import { useEffect } from 'react';
+import { nav } from '@drizztdourden08/brock-react';
+import { PLAY_TOGETHER_SCREEN } from '@app/views/PlayTogether';
+import type {} from './useTogetherChoice.type';
+
+const useTogetherChoice = (): void => {
+  useEffect(() => {
+    const open = (): void => { window.setTimeout(() => nav.open(PLAY_TOGETHER_SCREEN)); };
+    window.__onPlayTogether = open;
+    return () => {
+      if (window.__onPlayTogether === open) window.__onPlayTogether = null;
+    };
+  }, []);
+};
+
+export { useTogetherChoice };

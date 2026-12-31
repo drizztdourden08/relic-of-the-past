@@ -170,7 +170,7 @@
   "showMaxItemsInYellow.label": "Contadores cheios ficam amarelos",
   "showMaxItemsInYellow.description": "Rupias, bombas e flechas ficam amarelas no máximo.",
   "tightMenu.label": "Menu de itens compacto",
-  "tightMenu.description": "As caixas do menu de itens original ficam sem espaços, com uma só fonte.",
+  "tightMenu.description": "As caixas do menu de itens original ficam sem espaços. Com o teu segundo cartucho todas as palavras usam uma só fonte.",
   "bracketCursor.label": "Colchetes como cursor",
   "bracketCursor.description": "Colchetes verdes marcam o item no menu de itens original.",
   "bottlesApart.label": "Garrafas uma a uma",
@@ -208,7 +208,7 @@
   "quitIsFree.label": "Sair não conta",
   "quitIsFree.description": "O número ao lado de um arquivo só aumenta quando Link morre.",
   "newGameOffer.label": "Jogo novo depois do palácio",
-  "newGameOffer.description": "O título oferece \"Continue\" ou \"New Game\" quando o Palácio da Espada Quádrupla é concluído.",
+  "newGameOffer.description": "Um arquivo que concluiu o Palácio da Espada Quádrupla oferece \"Continuar\" ou \"Novo jogo\". Um novo jogo guarda antes uma cópia do terminado nos teus saves.",
   "sleepButtons.label": "Modo de repouso",
   "sleepButtons.description": "L, R e Select juntos põem o jogo para dormir: sem imagem, sem som. Os mesmos botões o acordam."
 }

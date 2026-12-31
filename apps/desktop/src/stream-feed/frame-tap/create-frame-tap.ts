@@ -8,6 +8,7 @@ import { NO_FRAMES } from '../stream-feed.constants';
 import type { FeedPort, FrameTap, FrameWish, Stop } from '../stream-feed.type';
 import { glowFrameNow } from './glow-frame-now';
 import { createFramePacker } from './create-frame-packer';
+import { cutToWindow } from './cut-to-window';
 import { wholeFrame } from './whole-frame';
 
 const createFrameTap = (port: FeedPort): FrameTap => {
@@ -16,7 +17,7 @@ const createFrameTap = (port: FeedPort): FrameTap => {
   };
   const packFrame = createFramePacker();
   const post = (kind: PictureKind, picture: StreamPicture): void => {
-    const packet = packFrame(kind, picture, Date.now());
+    const packet = packFrame(kind, cutToWindow(picture), Date.now());
     port.postMessage(packet);
   };
   const postGlow = (): void => {

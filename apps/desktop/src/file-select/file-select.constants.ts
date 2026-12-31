@@ -22,7 +22,7 @@ const FILE_KINDS: readonly FileSelectPictureKind[] = ['file-1', 'file-2', 'file-
 
 const PICTURE_SETTLES = 6;
 
-const NO_PICTURES: FilePictures = { files: ['', '', ''], fairyUp: '', fairyDown: '' };
+const NO_PICTURES: FilePictures = { files: ['', '', ''], fairyUp: '', fairyDown: '', runs: [] };
 
 const NO_ENTRY: HudMenuEntry = { id: '', numbers: {}, texts: {} };
 

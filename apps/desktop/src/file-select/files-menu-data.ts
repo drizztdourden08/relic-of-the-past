@@ -29,6 +29,7 @@ const filesMenuData = (view: FilesView, size: Size, scope: Readonly<Record<strin
       file_asked: asked + 1,
       file_target: target.numbers.file_number ?? 0,
       target_owned: target.numbers.owned ?? 0,
+      asks_saved: frame.asksSavedPlace ? 1 : 0,
       view_wide: size.w,
       view_tall: size.h,
     },
