@@ -22,6 +22,10 @@ typedef struct ModTable {
 
 static ModTable g_tables[kNumberOfAssets];
 
+// One bit for each room from kFirstModRoom on: the rooms the copies hold, as the host said and as it counts
+// in this frame, and every room that was ever given to a mod on this profile.
+static uint32 g_rooms, g_rooms_now, g_rooms_given;
+
 static void TurnIn(int table) {
   ModTable *t = &g_tables[table];
   if (g_asset_ptrs[table] == t->copy) return;
@@ -59,8 +63,26 @@ int WasmSetModTable(int table, const uint8 *bytes, int size) {
   return 1;
 }
 
+// Which of the rooms that mods may add have data in the copies, and which were given to a mod on this
+// profile, whether it is on or not. It counts from the next frame on.
+EMSCRIPTEN_KEEPALIVE
+void WasmSetModRooms(uint32 rooms, uint32 given) {
+  g_rooms = rooms;
+  g_rooms_given = given | rooms;
+}
+
+bool Mods_LostRoom(int room) {
+  if (room < kFirstModRoom || room >= kEndOfModRooms) return false;
+  return ((g_rooms_given & ~g_rooms_now) >> (room - kFirstModRoom) & 1) != 0;
+}
+
+bool Mods_EverHadRooms(void) {
+  return g_rooms_given != 0;
+}
+
 void Mods_TakeTables(void) {
   bool safe = (g_wanted_gate_words[3] & kFeatures3_VanillaSafe) != 0;
+  g_rooms_now = safe ? 0 : g_rooms;
   for (int table = 0; table < kNumberOfAssets; table++) {
     if (g_tables[table].copy == NULL) continue;
     if (safe) TurnOut(table);
