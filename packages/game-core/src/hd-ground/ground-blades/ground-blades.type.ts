@@ -32,6 +32,7 @@ interface TrapHit {
   way: Point;
   size: number;
   time: number;
+  isStuck: boolean;
 }
 
 interface SparkDot {
