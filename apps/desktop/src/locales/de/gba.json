@@ -170,7 +170,7 @@
   "showMaxItemsInYellow.label": "Volle Zähler werden gelb",
   "showMaxItemsInYellow.description": "Rubine, Bomben und Pfeile werden beim Höchstwert gelb.",
   "tightMenu.label": "Enges Gegenstandsmenü",
-  "tightMenu.description": "Die Felder des originalen Gegenstandsmenüs stehen ohne Lücken, mit einer Schrift.",
+  "tightMenu.description": "Die Felder des originalen Gegenstandsmenüs stehen ohne Lücken. Mit deinem zweiten Modul stehen alle Wörter darin in einer Schrift.",
   "bracketCursor.label": "Klammern als Cursor",
   "bracketCursor.description": "Grüne Klammern markieren den Gegenstand im originalen Gegenstandsmenü.",
   "bottlesApart.label": "Flaschen einzeln",
@@ -208,7 +208,7 @@
   "quitIsFree.label": "Beenden zählt nicht",
   "quitIsFree.description": "Die Zahl hinter einem Spielstand steigt nur, wenn Link stirbt.",
   "newGameOffer.label": "Neues Spiel nach dem Palast",
-  "newGameOffer.description": "Das Titelbild bietet \"Continue\" oder \"New Game\" an, sobald der Palast des Schwerts der Vier geschafft ist.",
+  "newGameOffer.description": "Ein Spielstand, der den Palast des Schwerts der Vier geschafft hat, bietet \"Weiterspielen\" oder \"Neues Spiel\" an. Ein neues Spiel legt zuerst eine Kopie des beendeten zu deinen Speicherständen.",
   "sleepButtons.label": "Schlafmodus",
   "sleepButtons.description": "L, R und Select zusammen legen das Spiel schlafen: kein Bild, kein Ton. Dieselben Tasten wecken es."
 }

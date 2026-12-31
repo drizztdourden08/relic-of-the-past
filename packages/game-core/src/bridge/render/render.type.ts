@@ -27,6 +27,8 @@ interface ViewportInfo {
   doorAnimStep: number;
 }
 
+interface PictureWindow { x: number; y: number }
+
 type CleanFrame = { data: Uint8Array; width: number; height: number };
 
-export type { ViewportInfo, CleanFrame };
+export type { CleanFrame, PictureWindow, ViewportInfo };

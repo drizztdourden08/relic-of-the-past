@@ -170,7 +170,7 @@
   "showMaxItemsInYellow.label": "Full counters turn yellow",
   "showMaxItemsInYellow.description": "Rupees, bombs and arrows turn yellow at the maximum.",
   "tightMenu.label": "Tight item menu",
-  "tightMenu.description": "The boxes of the original item menu stand without gaps, with one font.",
+  "tightMenu.description": "The boxes of the original item menu stand without gaps. With your second cartridge all its words come in one font.",
   "bracketCursor.label": "Brackets as the cursor",
   "bracketCursor.description": "Green brackets mark the item in the original item menu.",
   "bottlesApart.label": "Bottles one by one",
@@ -208,7 +208,7 @@
   "quitIsFree.label": "Quitting does not count",
   "quitIsFree.description": "The number behind a file grows only when Link dies.",
   "newGameOffer.label": "New game after the palace",
-  "newGameOffer.description": "The title offers \"Continue\" or \"New Game\" once the Palace of the Four Sword is beaten.",
+  "newGameOffer.description": "A file that has beaten the Palace of the Four Sword offers \"Continue\" or \"New Game\". A new game first puts a copy of the finished one into your saves.",
   "sleepButtons.label": "Sleep mode",
   "sleepButtons.description": "L, R and Select together put the game to sleep: no picture, no sound. The same buttons wake it."
 }

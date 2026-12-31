@@ -170,7 +170,7 @@
   "showMaxItemsInYellow.label": "Pełne liczniki żółkną",
   "showMaxItemsInYellow.description": "Rupie, bomby i strzały robią się żółte przy maksimum.",
   "tightMenu.label": "Zwarte menu przedmiotów",
-  "tightMenu.description": "Pola oryginalnego menu przedmiotów stoją bez odstępów, z jedną czcionką.",
+  "tightMenu.description": "Pola oryginalnego menu przedmiotów stoją bez odstępów. Z drugim kartridżem wszystkie słowa mają jedną czcionkę.",
   "bracketCursor.label": "Nawiasy jako kursor",
   "bracketCursor.description": "Zielone nawiasy wskazują przedmiot w oryginalnym menu przedmiotów.",
   "bottlesApart.label": "Butelki osobno",
@@ -208,7 +208,7 @@
   "quitIsFree.label": "Wyjście się nie liczy",
   "quitIsFree.description": "Liczba przy pliku rośnie tylko wtedy, gdy Link ginie.",
   "newGameOffer.label": "Nowa gra po pałacu",
-  "newGameOffer.description": "Tytuł proponuje \"Continue\" lub \"New Game\", gdy Pałac Poczwórnego Miecza jest ukończony.",
+  "newGameOffer.description": "Plik z ukończonym Pałacem Poczwórnego Miecza proponuje \"Graj dalej\" lub \"Nowa gra\". Nowa gra najpierw odkłada kopię ukończonej do twoich zapisów.",
   "sleepButtons.label": "Tryb uśpienia",
   "sleepButtons.description": "L, R i Select razem usypiają grę: bez obrazu i dźwięku. Te same przyciski ją budzą."
 }

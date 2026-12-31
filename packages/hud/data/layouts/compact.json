@@ -5136,6 +5136,70 @@
                             "type": "switch",
                             "cases": [
                               {
+                                "when": "asks_saved == 1 and index == 0",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "start-saved",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "Where I saved",
+                                        "de": "Wo ich gespeichert habe",
+                                        "es": "Donde guardé",
+                                        "fr": "Là où j'ai sauvegardé",
+                                        "it": "Dove ho salvato",
+                                        "ja": "セーブした場所",
+                                        "nl": "Waar ik opsloeg",
+                                        "pl": "Tam, gdzie zapisałem",
+                                        "pt": "Onde salvei",
+                                        "sv": "Där jag sparade"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "game", "size": 16},
+                                    "color": "#f8f8f8",
+                                    "stroke": {"width": 1.05, "color": "#000073"},
+                                    "even": true
+                                  },
+                                  "margin": {"left": 14},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "place": {"column": 1, "row": 1}
+                                }
+                              },
+                              {
+                                "when": "asks_saved == 1 and index == 1",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "start-usual",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "The usual place",
+                                        "de": "Am üblichen Ort",
+                                        "es": "En el lugar de siempre",
+                                        "fr": "Au lieu habituel",
+                                        "it": "Nel solito posto",
+                                        "ja": "いつもの場所",
+                                        "nl": "Op de gewone plek",
+                                        "pl": "W zwykłym miejscu",
+                                        "pt": "No lugar de sempre",
+                                        "sv": "På den vanliga platsen"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "game", "size": 16},
+                                    "color": "#f8f8f8",
+                                    "stroke": {"width": 1.05, "color": "#000073"},
+                                    "even": true
+                                  },
+                                  "margin": {"left": 14},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "place": {"column": 1, "row": 1}
+                                }
+                              },
+                              {
                                 "when": "index == 0",
                                 "node": {
                                   "kind": "element",

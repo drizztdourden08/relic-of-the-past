@@ -18,7 +18,9 @@ import { useGameViewFocus } from './behavior/useGameViewFocus';
 import { usePauseWhenAway } from './behavior/usePauseWhenAway';
 import { usePauseWhilePictureLost } from './behavior/usePauseWhilePictureLost';
 import { usePictureRecovery } from './behavior/usePictureRecovery';
+import { useHandheldWindow } from './behavior/useHandheldWindow';
 import { usePublishFitSize } from './behavior/usePublishFitSize';
+import { useWindowPlace } from './behavior/useWindowPlace';
 import { usePictureAlign } from './behavior/usePictureAlign';
 import { usePictureEffects } from './behavior/usePictureEffects';
 import { usePictureLayers } from './behavior/usePictureLayers';
@@ -53,9 +55,11 @@ const GameLayer = (props: GameLayerProps) => {
   const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, surfaceKey);
   const align = usePictureAlign();
 
-  const fitSize = useCanvasFit({ containerRef, bufW: bufSize.w, bufH: bufSize.h, stretch, pixelPerfect });
+  const { isWindow, shown } = useHandheldWindow(bufSize, status === 'running');
+  const fitSize = useCanvasFit({ containerRef, bufW: shown.w, bufH: shown.h, stretch, pixelPerfect });
+  const frameSize = useWindowPlace({ containerRef, bufSize, align, fitSize, isWindow });
 
-  useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef], fitSize, status, `${surfaceKey}-${effectsKey}`);
+  useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef], frameSize, status, `${surfaceKey}-${effectsKey}`);
   usePublishFitSize(fitSize);
 
   useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
@@ -68,7 +72,7 @@ const GameLayer = (props: GameLayerProps) => {
   useGameViewFocus(containerRef, status);
 
   return (
-    <Box className="game-layer" ref={containerRef} data-align={align} tabIndex={-1}>
+    <Box className="game-layer" ref={containerRef} data-align={align} data-window={isWindow || undefined} tabIndex={-1}>
       {status === 'error' && (
         <Box className="game-layer__status-overlay">
           <Text className="game-layer__status-text game-layer__status-text--error">{t('views-game-layer:status.error', { error: text(error ?? '') })}</Text>
@@ -81,7 +85,7 @@ const GameLayer = (props: GameLayerProps) => {
         fxCanvasRef={fxCanvasRef}
         {...shownCanvases(effects, { shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef })}
       />
-      <GameLayerOverlays status={status} gameCanvasRef={canvasRef} width={fitSize.width} height={fitSize.height} profileId={profileId} />
+      <GameLayerOverlays status={status} gameCanvasRef={canvasRef} width={fitSize.width} height={fitSize.height} frameSize={frameSize} profileId={profileId} />
       {isPictureLost && <PictureLostOverlay onReload={reloadPicture} />}
     </Box>
   );

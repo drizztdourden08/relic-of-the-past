@@ -170,7 +170,7 @@
   "showMaxItemsInYellow.label": "満タンの数字を黄色に",
   "showMaxItemsInYellow.description": "ルピー、爆弾、矢が最大になると黄色になります。",
   "tightMenu.label": "すき間のないアイテムメニュー",
-  "tightMenu.description": "オリジナルのアイテムメニューの枠がすき間なく並び、文字が1種類になります。",
+  "tightMenu.description": "オリジナルのアイテムメニューの枠がすき間なく並びます。2本目のカートリッジがあれば、文字も1種類にそろいます。",
   "bracketCursor.label": "かっこのカーソル",
   "bracketCursor.description": "オリジナルのアイテムメニューで、緑のかっこがアイテムを示します。",
   "bottlesApart.label": "あきビンを1本ずつ",
@@ -208,7 +208,7 @@
   "quitIsFree.label": "やめても数えない",
   "quitIsFree.description": "ファイルの横の数字は、リンクが倒れたときだけ増えます。",
   "newGameOffer.label": "神殿のあとの新しいゲーム",
-  "newGameOffer.description": "フォーソードの神殿をクリアすると、タイトルに \"Continue\" と \"New Game\" が出ます。",
+  "newGameOffer.description": "フォーソードの神殿をクリアしたファイルでは「つづける」と「はじめから」を選べます。はじめからの場合、先にクリアしたゲームのコピーがセーブに残ります。",
   "sleepButtons.label": "スリープ",
   "sleepButtons.description": "L、R、セレクトを同時に押すとスリープします。映像も音も止まります。同じボタンで戻ります。"
 }

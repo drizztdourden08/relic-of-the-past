@@ -9,6 +9,8 @@
 #include "game_hooks.h"
 #include "handheld/sounds.h"
 #include "handheld/world.h"
+#include "handheld/saving.h"
+#include "handheld/start_question.h"
 #include "dungeon.h"
 #include "overworld.h"
 #include "variables.h"
@@ -382,6 +384,7 @@ void Module0E_0B_SaveMenu() {  // 80f9fa
   if (!submodule_index) {
     subsubmodule_index = 0;
     nmi_load_bg_from_vram = 1;
+    GameHook_SaveMenuChoice();
     if (choice_in_multiselect_box) {
       sound_effect_ambient = 15;
       main_module_index = 23;
@@ -395,9 +398,11 @@ void Module0E_0B_SaveMenu() {  // 80f9fa
 }
 
 void Module1B_SpawnSelect() {  // 828586
+  if (GameHook_StartQuestionWaits()) return;
   RenderText();
   if (submodule_index)
     return;
+  if (GameHook_StartQuestionAnswered()) return;
   nmi_load_bg_from_vram = 0;
   EnableForceBlank();
   EraseTileMaps_normal();
@@ -819,6 +824,7 @@ void Death_Func15(bool count_as_death) {  // 89f50f
   Sprite_ResetAll();
   if (death_var2 == 0xffff && (!(enhanced_features1 & kFeatures1_FixDeathCounterOvercount) || count_as_death))
     death_save_counter++;
+  GameHook_QuitCounted(count_as_death);
   death_var5++;
   if (subsubmodule_index != 1) {
     if (!player_is_indoors)
@@ -3031,6 +3037,7 @@ void Death_PrepFaint() {  // 8ffa6f
 void DisplaySelectMenu() {
   choice_in_multiselect_box_bak = choice_in_multiselect_box;
   dialogue_message_index = 0x186;
+  GameHook_PickSaveMenuText();
   uint8 bak = main_module_index;
   Main_ShowTextMessage();
   main_module_index = bak;

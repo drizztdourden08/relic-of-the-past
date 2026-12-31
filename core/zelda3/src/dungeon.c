@@ -19,6 +19,7 @@
 #include "messaging.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "handheld/menus.h"
 
 // todo: move to config
 static const uint16 kBossRooms[] = {
@@ -7557,6 +7558,7 @@ void Module07_0F_01_OperateSpotlight() {  // 829334
     if (queued_music_control != 0xff)
       music_control = queued_music_control;
     GbaAlttp_ShowNameCard();
+    GameHook_ShowDungeonCard();
   }
 }
 

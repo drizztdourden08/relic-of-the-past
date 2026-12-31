@@ -10,7 +10,7 @@ import { PictureLayers } from './sub-components/PictureLayers';
 import type { GameOverlayProps, PictureLayersProps } from './GameOverlay.type';
 import './GameOverlay.css';
 
-const GameOverlay = ({ width, height, profileId }: GameOverlayProps) => {
+const GameOverlay = ({ width, height, frameSize, profileId }: GameOverlayProps) => {
   useLocationNotification();
   useEnhancedAspectWatch();
   useDeliveryQueueSync();
@@ -21,7 +21,7 @@ const GameOverlay = ({ width, height, profileId }: GameOverlayProps) => {
 
   return (
     <PictureLayers width={width} height={height} profileId={profileId ?? null} mainHud={mainHud}>
-      <PlayerNames width={width} height={height} />
+      <PlayerNames {...frameSize} />
       <HideRoundLayer height={height} />
     </PictureLayers>
   );

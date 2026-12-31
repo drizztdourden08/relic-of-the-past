@@ -7,9 +7,9 @@ import { readEnemyDamageClasses } from '../../compile-dungeons';
 import {
   extractAddedFallingPath, extractAltarSwordRecord, extractAnimatedTiles, extractDarkLinkRecord, extractEndingRecord,
   extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
-  extractMenuPartsRecord, extractPalaceEntrancePalace,
+  extractMenuPartsRecord, extractMenuWordsRecord, extractPalaceEntrancePalace,
   extractRoomSpritePaletteSet, extractRoomSpriteRows, extractShieldShop, extractStaffRoll,
-  extractTones,
+  extractTitleRecord, extractTones,
 } from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
 import { roomMajorLayerBuffers } from '../room-major-layer-buffers';
@@ -51,6 +51,8 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceShieldShop: () => assets.addUint8('kGbaPalaceShieldShop', extractShieldShop(rom)),
     kGbaPalaceTones: () => assets.addPacked('kGbaPalaceTones', extractTones(rom)),
     kGbaPalaceEnding: () => assets.addUint8('kGbaPalaceEnding', [...extractEndingRecord(rom)]),
+    kGbaAlttpMenuWords: () => assets.addPacked('kGbaAlttpMenuWords', extractMenuWordsRecord(rom)),
+    kGbaAlttpTitle: () => assets.addUint8('kGbaAlttpTitle', [...extractTitleRecord(rom)]),
     kGbaPalaceStaffRoll: () => assets.addUint16('kGbaPalaceStaffRoll', extractStaffRoll(rom)),
   };
 };
