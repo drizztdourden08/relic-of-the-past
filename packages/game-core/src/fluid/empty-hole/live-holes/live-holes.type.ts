@@ -10,6 +10,7 @@ interface HoleLook {
   left: number;
   top: number;
   time: number;
+  drawnBox: HoleScene['drawnBox'];
   below: FloorBelow | null;
 }
 
@@ -18,6 +19,7 @@ interface KnownRoom {
   words: Uint16Array;
   holes: HoleRoom | null;
   brightest: number;
+  pictures: number;
 }
 
 interface RoomView {
@@ -29,6 +31,7 @@ interface RoomView {
 
 interface LiveHoles {
   follow: (look: HoleLook) => HoleScene | null;
+  hide: () => void;
   rest: () => void;
 }
 

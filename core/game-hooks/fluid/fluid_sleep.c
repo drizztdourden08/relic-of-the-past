@@ -46,7 +46,7 @@ static void CameraToView(void) {
 }
 
 static const FluidLeftSprite *LeftSprite(const FluidLeftPlace *left, int k) {
-  if (sprite_state[k] != kStateAlive) return NULL;
+  if (sprite_state[k] != kStateAlive || Fluid_IsThing(sprite_type[k])) return NULL;
   for (int i = 0; i < left->count; i++)
     if (left->sprites[i].block == Fluid_BlockOf(k)) return &left->sprites[i];
   return NULL;
