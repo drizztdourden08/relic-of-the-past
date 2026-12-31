@@ -7,8 +7,8 @@ import type { TouchTapping } from './useTouchTaps.type';
 const useTouchTaps = (): TouchTapping => {
   const fingers = useRef(new Set<number>());
   return useMemo(() => ({
-    begin: ({ pointerId, clientX, clientY }: PointerEvent<HTMLElement>): boolean => {
-      const isTap = useTouchControlsStore.getState().taps?.holds(clientX, clientY) ?? false;
+    begin: ({ pointerId, clientX, clientY }: PointerEvent<HTMLElement>, isOnButton: boolean): boolean => {
+      const isTap = useTouchControlsStore.getState().taps?.holds(clientX, clientY, isOnButton) ?? false;
       if (isTap) fingers.current.add(pointerId);
       return isTap;
     },

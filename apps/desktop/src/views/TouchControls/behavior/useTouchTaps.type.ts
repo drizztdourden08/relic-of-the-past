@@ -2,7 +2,7 @@
 import type { PointerEvent } from 'react';
 
 interface TouchTapping {
-  begin: (event: PointerEvent<HTMLElement>) => boolean;
+  begin: (event: PointerEvent<HTMLElement>, isOnButton: boolean) => boolean;
   end: (event: PointerEvent<HTMLElement>) => boolean;
   clear: () => void;
 }

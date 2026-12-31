@@ -15,12 +15,12 @@ const useFilesTaps = (container: RefObject<HTMLElement | null>, input: FilesPoin
   useEffect(() => {
     if (!open) return undefined;
     const { setTaps } = useTouchControlsStore.getState();
-    const under = (clientX: number, clientY: number): string | null => {
+    const under = (clientX: number, clientY: number, reach = FINGER_REACH): string | null => {
       const box = container.current?.getBoundingClientRect();
-      return box ? lineAt(live.current, box, { clientX, clientY }, FINGER_REACH) : null;
+      return box ? lineAt(live.current, box, { clientX, clientY }, reach) : null;
     };
     setTaps({
-      holds: (x, y) => under(x, y) !== null,
+      holds: (x, y, isOnButton) => under(x, y, isOnButton ? 0 : FINGER_REACH) !== null,
       tap: (x, y) => fingerOnLine(live.current, under(x, y)),
     });
     return () => setTaps(null);

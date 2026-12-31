@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
 interface TouchTaps {
-  holds: (x: number, y: number) => boolean;
+  holds: (x: number, y: number, isOnButton: boolean) => boolean;
   tap: (x: number, y: number) => void;
 }
 

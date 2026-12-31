@@ -58,7 +58,7 @@ const useTouchPointers = (options: PointerOptions) => {
     const point = localPoint(event);
     const movementTaken = [...sessions.current.values()].some((s) => s.kind === 'movement');
     const session = startSession(point, layout, box, movementTaken);
-    if (session.kind !== 'button' && taps.begin(event)) return;
+    if (taps.begin(event, session.kind === 'button')) return;
     sessions.current.set(event.pointerId, session);
     if (session.kind === 'empty') hold.begin(event.pointerId, point);
     apply();
