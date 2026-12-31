@@ -43,7 +43,7 @@ vec3 mirrored(vec3 color, vec2 area, vec2 frame, vec4 field) {
   float row = sin(at.y * 1.25 + u_time * 2.1 + 5.0 * noise(at / 13.0));
   vec2 sway = vec2(round((clamp(wave.slope.x * 17.0, -3.0, 3.0) + row * 0.6) * GRAIN) / GRAIN, clamp(wave.slope.y * 6.0, -2.5, 2.5));
   float shallow = smoothstep(0.1, 0.9, field.g), calm = mix(0.82, 0.62, shallow) * (1.0 - 0.4 * u_room);
-  float cloud = smoothstep(0.5, 0.8, noise((at - u_time * vec2(3.0, 1.0)) / vec2(95.0, 46.0)));
+  float cloud = smoothstep(0.5, 0.8, noise((at - u_skyWay) / vec2(95.0, 46.0)));
   color = mix(color, mix(tone(4), tone(3), 0.5), 0.2 * inSteps(cloud, 0.0) * (1.0 - u_room));
   if (u_hasMirror < 0.5) return color;
   vec2 near = clamp(area + sway, vec2(0.0), u_size - 1.0);
