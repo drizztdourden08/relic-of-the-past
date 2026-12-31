@@ -116,7 +116,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     now.isNew = now.cover !== null;
   };
 
-  return { leaving, arrived, beforePicture, way: flight.way };
+  return { leaving, arrived, beforePicture, way: flight.way, choice: flight.choice };
 };
 
 export { createPlaces };

@@ -11,6 +11,8 @@ interface Flight {
   way: (...ask: number[]) => number;
   ahead: (picture: PictureNow) => readonly number[];
   lands: () => readonly number[];
+  choice: (...ask: number[]) => void;
+  soon: () => readonly number[];
   end: () => void;
 }
 
