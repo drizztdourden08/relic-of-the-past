@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr } from '../wasm-call';
-import type { CallArgs } from '../wasm-call/wasm-call.type';
+import type { CallArgs } from '../wasm-call';
 import { RGBA_BYTES } from './render.constants';
 import type { StreamPicture } from './stream-frame.type';
 
