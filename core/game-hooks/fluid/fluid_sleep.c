@@ -14,6 +14,7 @@ enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9,
        kLastBlinks = 0x27 };
 
 static int s_sleep, s_walked;
+static uint16 s_strangers;  // slots with something that belongs to nobody and was there when the player left
 
 bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No; }
 
@@ -32,6 +33,16 @@ static const FluidLeftSprite *LeftSprite(const FluidLeftPlace *left, int k) {
   for (int i = 0; i < left->count; i++)
     if (left->sprites[i].block == Fluid_BlockOf(k)) return &left->sprites[i];
   return NULL;
+}
+
+static bool IsStranger(int k) { return sprite_state[k] != 0 && Fluid_BlockOf(k) == 0xffff; }
+
+// Nobody is there to shoot at: what was in the air flies on, nothing new is thrown.
+static void NoNewShots(void) {
+  for (int k = 0; k < kFluid_Sprites; k++) {
+    if (!IsStranger(k)) s_strangers &= ~(1 << k);
+    else if (!(s_strangers & (1 << k))) sprite_state[k] = 0;
+  }
 }
 
 // The enemy's own code moves its legs; where it stands is the way home. The player is out of its reach.
@@ -61,6 +72,7 @@ bool GameHook_FluidSleeps(void) {
   TM_copy &= ~kLayerHud;  // the HUD belongs to the true picture alone
   if (left != NULL) WalkHome(left);
   else Sprite_Main();
+  NoNewShots();
   Fluid_ClimbOnOldFloor();
   return true;
 }
@@ -68,6 +80,8 @@ bool GameHook_FluidSleeps(void) {
 static void FallAsleep(int kind) {
   s_sleep = kind;
   s_walked = 0;
+  s_strangers = 0;
+  for (int k = 0; k < kFluid_Sprites; k++) s_strangers |= IsStranger(k) << k;
   // In the original a drop is gone with the change. Here it blinks out as one does whose time is over.
   for (int k = 0; k < kFluid_Sprites; k++)
     if (Fluid_IsPassingDrop(k)) sprite_stunned[k] = (uint8)FluidMin(sprite_stunned[k], kLastBlinks);
