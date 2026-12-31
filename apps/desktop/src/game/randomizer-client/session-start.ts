@@ -37,7 +37,7 @@ const armSessionFromPlacement = async (
   const capacity = capacitySessionOf(stats.capacity, stats.capacityProgressive, stats.capacityBonus);
   primeCapacitySession(capacity);
   armItemBehavior(itemBehaviorOf(placement.stats), tag);
-  const plan = withForeignIcons(buildPhysicalPlan(placement), hooks.foreignIconIdOf);
+  const plan = withForeignIcons(buildPhysicalPlan(placement, hooks.foreignItemOf !== undefined), hooks.foreignIconIdOf);
   logPlanSummary(plan, tag);
   if (plan.errors.length > 0) return refuseSession(plan, tag);
   const { foreignItemOf, voice } = hooks;

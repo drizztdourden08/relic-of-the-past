@@ -24,6 +24,7 @@ interface CheckPlanContext {
   detection: CheckDetection | null;
   detectionField: DetectionField;
   targetLocalId: number;
+  isOnline: boolean;
 }
 
 export type { CheckPlanContext, ScopedContext };

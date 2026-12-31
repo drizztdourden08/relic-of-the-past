@@ -33,7 +33,7 @@ const classifyLocation = (
     return { location, item, reason: 'no check record for this location' };
   }
   return classifyCheck({
-    location, item, checkId, check: getCheck(checkId), detection, detectionField, targetLocalId,
+    location, item, checkId, check: getCheck(checkId), detection, detectionField, targetLocalId, isOnline: flags.isOnline === true,
   });
 };
 
