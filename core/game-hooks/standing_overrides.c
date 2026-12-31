@@ -17,6 +17,8 @@
 // - draw: the prize renders as the ASSIGNED item via the receipt art pipeline, so what
 //   the player sees standing in the world is what the pickup will grant.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
+#include "seen_items.h"
 #include "src/sprite.h"
 #include "src/sprite_main.h"
 
@@ -126,7 +128,9 @@ bool GameHook_DrawStandingOverride(int k) {
 
 bool GameHook_DrawStandingOverrideAt(int k, int x_adj, int y_adj) {
   const StandingOverride *entry = FindStandingOverride(k);
-  return entry != NULL && GameHook_DrawSpriteAsGrant(k, entry->new_item, x_adj, y_adj);
+  if (entry == NULL || !GameHook_DrawSpriteAsGrant(k, entry->new_item, x_adj, y_adj)) return false;
+  SeenItems_Note(k, entry->new_item, entry->fire_id);
+  return true;
 }
 
 // Record-only setters, the same contract as the other override tables: the gate word
@@ -152,6 +156,7 @@ void WasmSetStandingOverride(int area, int indoors, int sprite, int half,
   }
   if (g_standing_override_count >= MAX_STANDING_OVERRIDES) {
     printf("[Randomizer] Standing override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   StandingOverride *entry = &g_standing_overrides[g_standing_override_count++];

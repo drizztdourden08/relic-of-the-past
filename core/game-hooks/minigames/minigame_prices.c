@@ -6,6 +6,7 @@
 // that changes at every try or rises is only a longer list. After its end the last |tail| prices come
 // again. Paying is the ponds' own (demand_payment.c), so a pond and a game take a bomb the same way.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "demand_payment.h"
 #include "save_bytes.h"
 #include "seed_tables.h"
@@ -36,11 +37,11 @@ void WasmClearMinigamePrices(void) {
 EMSCRIPTEN_KEEPALIVE
 int WasmSetMinigamePrices(int game, const uint8 *bytes, int len, int tail) {
   int count = len / kPriceBytes;
-  if (game < 0 || game >= kMinigames || bytes == NULL || len % kPriceBytes != 0) return 0;
-  if (count <= 0 || count > kMaxPrices || tail <= 0 || tail > count) return 0;
+  if (game < 0 || game >= kMinigames || bytes == NULL || len % kPriceBytes != 0) return SeedRefusal_Tell(kSeedTable_Minigames);
+  if (count <= 0 || count > kMaxPrices || tail <= 0 || tail > count) return SeedRefusal_Tell(kSeedTable_Minigames);
   for (int i = 0; i < count; i++) {
     const uint8 *b = bytes + i * kPriceBytes;
-    if (b[0] > kPondDemand_Item) return 0;
+    if (b[0] > kPondDemand_Item) return SeedRefusal_Tell(kSeedTable_Minigames);
     g_prices[game][i] = (MinigamePrice){
       {b[0], b[1], (uint16)(b[2] | b[3] << 8)}, (int16)(b[4] | b[5] << 8), (int16)(b[6] | b[7] << 8)};
   }

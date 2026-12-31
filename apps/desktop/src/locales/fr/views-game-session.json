@@ -29,5 +29,18 @@
   "openFailed.unknown": "L'appli n'a pas pu utiliser ce fichier ou l'enregistrer.",
   "runRefused.stateSave": "Les règles de partie de ce profil n'autorisent pas la sauvegarde d'un état.",
   "runRefused.stateLoad": "Les règles de partie de ce profil n'autorisent pas le chargement d'un état.",
-  "runRefused.turbo": "Les règles de partie de ce profil n'autorisent pas le Turbo."
+  "runRefused.turbo": "Les règles de partie de ce profil n'autorisent pas le Turbo.",
+  "seedRefused.message": "Le jeu n'a pas accepté une partie de cette seed : {tables}. Des checks peuvent y manquer. Créez une nouvelle seed et signalez celle-ci.",
+  "seedRefused.whole": "Le jeu n'a pas accepté cette seed et tourne sans elle. Créez une nouvelle seed et signalez celle-ci.",
+  "seedRefused.table.items": "objets",
+  "seedRefused.table.shops": "boutiques",
+  "seedRefused.table.ponds": "étangs des fées",
+  "seedRefused.table.minigames": "mini-jeux",
+  "seedRefused.table.pots": "pots",
+  "seedRefused.table.entrances": "entrées",
+  "seedRefused.table.enemies": "ennemis",
+  "seedRefused.table.hints": "indices",
+  "seedRefused.table.start": "objets de départ",
+  "seedRefused.table.maze": "la course du labyrinthe",
+  "seedRefused.table.dig": "l'endroit où creuser pour la flûte"
 }

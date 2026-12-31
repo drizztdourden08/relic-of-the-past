@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "Meutes",
   "block.enemies.preset.packs.help": "Chaque salle est remplie d'une nouvelle espèce.",
   "block.enemies.preset.heavy": "Mauvaise compagnie",
-  "block.enemies.preset.heavy.help": "Surtout des soldats et de grands ennemis, et les clés changent de porteur."
+  "block.enemies.preset.heavy.help": "Surtout des soldats et de grands ennemis, et les clés changent de porteur.",
+  "block.tracker": "Ce que dit le suivi",
+  "block.tracker.help": "Ce que cette seed permet au suivi de dire. Le joueur peut seulement choisir moins.",
+  "block.tracker.tells": "Le suivi dit",
+  "block.tracker.tells.everything": "Tout",
+  "block.tracker.tells.revealed": "Ce qui a été révélé",
+  "block.tracker.tells.kinds": "Seulement le genre",
+  "block.tracker.tells.places": "Seulement les lieux",
+  "block.tracker.tells.counts": "Seulement le nombre",
+  "block.tracker.tells.everything.help": "Le joueur décide. Tous les objets peuvent être montrés.",
+  "block.tracker.tells.revealed.help": "Les objets trouvés, vus ou annoncés, avec leur nom et leur image.",
+  "block.tracker.tells.kinds.help": "Les objets trouvés par leur nom. Ce que vous avez vu ou appris est seulement important, utile ou autre.",
+  "block.tracker.tells.places.help": "Les checks et s'ils sont ouverts ou faits, jamais un objet.",
+  "block.tracker.tells.counts.help": "Combien de checks restent dans chaque zone. Pas de noms, ni ce qui est accessible.",
+  "block.tracker.preview.locked": "Le journal des spoilers reste fermé jusqu'à ce que l'objectif soit atteint."
 }

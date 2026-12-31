@@ -6,5 +6,9 @@ const pinHeaderHint = (t: I18n['t']): Hint => ({ label: t('views-checks:pin.labe
 
 const notifyWhenClosedHint = (t: I18n['t']): Hint => ({ label: t('views-checks:closed.label'), description: t('views-checks:closed.description') });
 
-export { notifyWhenClosedHint, pinHeaderHint };
+const tellsHint = (t: I18n['t']): Hint => ({ label: t('views-checks:tells.label'), description: `${t('views-checks:tells.description')} ${t('views-checks:tells.revealed')}` });
+
+const levelHint = (t: I18n['t']): Hint => ({ label: t('views-checks:tells.level.label'), description: t('views-checks:tells.level.description') });
+
+export { levelHint, notifyWhenClosedHint, pinHeaderHint, tellsHint };
 

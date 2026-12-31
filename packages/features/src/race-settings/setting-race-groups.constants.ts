@@ -86,6 +86,7 @@ const SETTING_RACE_GROUPS = {
   lightTime: 'picture',
   lightHour: 'picture',
   lightDayMinutes: 'picture',
+  hdGround: 'picture',
   hdWater: 'picture',
   hideSpaceBeyondWalls: 'picture',
   clearOldRoomEnemies: 'picture',
@@ -193,6 +194,8 @@ const SETTING_RACE_GROUPS = {
   pathMoves: 'own',
   pathHidden: 'own',
   pathScreens: 'own',
+  trackerHides: 'own',
+  trackerHidesTo: 'own',
 
   autoSaveIntervalSeconds: 'own',
   autoSaveMaxEntries: 'own',
