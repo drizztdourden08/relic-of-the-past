@@ -2,6 +2,7 @@
 // Leaves the game's overlay out of a drawn frame and keeps what the host needs to draw its own (hd_weather.h).
 #include "game_hooks_internal.h"
 #include "hd_weather.h"
+#include "shown_area.h"
 
 enum {
   kOverlayMistGrove = 0x97,
@@ -120,7 +121,7 @@ static int32 ColorsOf(void) {
 static void KeepScene(const Ppu *ppu, uint8 hidden) {
   s_header[kHeader_Hidden] = hidden;
   s_header[kHeader_Overlay] = BYTE(overlay_index);
-  s_header[kHeader_Area] = player_is_indoors ? -1 : overworld_area_index;
+  s_header[kHeader_Area] = ShownArea();
   s_header[kHeader_Stage] = sram_progress_indicator;
   s_header[kHeader_Clock] = frame_counter;
   s_header[kHeader_Brightness] = ppu->forcedBlank ? 0 : ppu->brightness;

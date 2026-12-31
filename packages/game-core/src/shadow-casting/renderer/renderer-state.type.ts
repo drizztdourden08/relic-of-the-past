@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { BladePass } from '../../sword-glow';
 import type { Doors } from '../doors';
 import type { LightScene } from '../height-scene';
 import type { ShadowPicks } from './frame-light.type';
@@ -11,6 +12,7 @@ interface Renderer {
   dust: Dust;
   passes: Passes;
   doors: Doors;
+  blade: BladePass | null;
   slots: SceneSlot[];
   ahead: LightScene | null;
   meetsFrom: number | null;

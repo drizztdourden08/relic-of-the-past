@@ -12,6 +12,10 @@ import { floorLift } from './floor-lift';
 import { glassPixels } from './glass-pixels';
 import { hangWalks } from './hang-walks';
 import { keepWalls } from './keep-walls';
+import { keepDoorways } from './keep-doorways';
+import { levelDoorways } from './level-doorways';
+import { longerPosts } from './longer-posts';
+import { darkOpenings } from './dark-openings';
 import { markFires } from './mark-fires';
 import { markOverhangs } from './mark-overhangs';
 import { markRoof } from './mark-roof';
@@ -40,6 +44,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   const outside = outsideCells(levels.isRoof, fix);
   markRoof(draft.sky, outside);
   outsidePixels(draft.sky, outside, shown.pictures);
+  keepDoorways(draft.sky, lights);
   for (const pixel of surround) draft.sky[pixel] = ROOF_MARK;
   draft.leaves.set(roomOpenness(levels.isWall));
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, colorAt)];
@@ -50,13 +55,14 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   markOverhangs(draft.water, shade, draft.feet);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
-  return { scene: { ...packed, lift: floorLift(shade, levels), windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
+  return { scene: { ...packed, lift: floorLift(shade, levels), windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
 };
 
 const faceStep = (work: RoomWork, levels: RoomLevels, { plain, step }: { plain: GroundBase; step: BaseStep }): RoomStep => () => {
   const made = step();
   if (typeof made === 'function') return faceStep(work, levels, { plain, step: made });
-  return packStep(work, levels, underWalks(withStanding(keepWalls(made, plain, levels), levels), levels));
+  const kept = underWalks(withStanding(keepWalls(made, plain, levels), levels), levels);
+  return packStep(work, levels, levelDoorways(kept, levels, { lights: work.lights, colorAt: roomColorAt(work.tiles) }));
 };
 
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
