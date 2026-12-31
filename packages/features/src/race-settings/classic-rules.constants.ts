@@ -10,6 +10,13 @@ const RACE_OFF_SETTINGS: RaceOffSettings = {
   devNavigationData: false,
   allowDebugLogging: false,
   vanillaSafe: false,
+  fluidWorld: false,
+  fluidLand: false,
+  fluidDoors: false,
+  fluidRooms: false,
+  fluidStairs: false,
+  fluidBird: false,
+  fluidPlaces: false,
 };
 
 const TRACKER_WIDGETS: readonly string[] = ['checks', 'inventory'];

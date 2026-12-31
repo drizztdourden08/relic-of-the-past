@@ -41,6 +41,21 @@ A seed can set the most the tracker may tell, with the option What the Tracker t
 - **Mirror to Dark World:** a toggle (default off). When on, the Magic Mirror can warp you from the Light World to the Dark World.
 - **Cancel Bird Travel:** a toggle (default off). When on, you can press X to cancel a duck flight that is in progress.
 
+## Fluid world
+
+**Fluid world** is a toggle, off by default. With it on, Link walks, enters, climbs and flies without a stop. Enemies and items come back by the same rules as before. Each part below has its own switch, on by default, and works without the others.
+
+| Part | What it does |
+|---|---|
+| Land without borders | The next area is there as you walk into it |
+| Doors open into the inside | The room opens around Link as he walks in, and the outside goes dark |
+| Rooms seen through doors | An open door shows the room behind it |
+| Stairs and holes between floors | One floor fades into the other, and a hole shows the floor below |
+| The bird flies over the land | The bird carries Link to the place you choose. Death Mountain loads as before |
+| Own ways for special places | Whirlpools, mist, mirror and warp tiles change the place around Link |
+
+Switched while playing, a part counts from the next change of place on. Vanilla Safe and races always keep the original.
+
 ## Combat
 
 - **Collect Items with Sword:** a toggle (default off). When on, a sword slash picks up hearts, rupees, and items.

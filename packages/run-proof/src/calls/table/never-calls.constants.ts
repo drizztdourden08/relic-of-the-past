@@ -17,7 +17,7 @@ const NEVER_CALLS: readonly string[] = [
   'WasmSimMarkMapIcons', 'WasmSimOpenCellLock', 'WasmSimPushMantle', 'WasmSimUnlockDoor', 'WasmStepFrames', 'WasmTriggerCheck',
   'WasmTriggerNpcCheck', 'WasmTriggerNpcCheckAssigned', 'WasmTriggerOverworldCheck',
   'WasmFluidCloseBorder', 'WasmFluidCover', 'WasmFluidFrame', 'WasmFluidGroundBuffer', 'WasmFluidHiddenFrames', 'WasmFluidInfo', 'WasmFluidLightBegin',
-  'WasmFluidLightPlace', 'WasmFluidLightPlane', 'WasmFluidLightRoom', 'WasmFluidMemoryEnd', 'WasmFluidParts', 'WasmFluidSet', 'WasmFluidSleepBudget',
+  'WasmFluidLightPlace', 'WasmFluidLightPlane', 'WasmFluidLightRoom', 'WasmFluidMemoryEnd', 'WasmFluidParts', 'WasmFluidSleepBudget',
   'WasmFluidSleepFrame', 'WasmFluidSleepGround', 'WasmFluidSleepHere', 'WasmFluidSleepInArea', 'WasmFluidUnder', 'WasmFluidUnderReady',
 ];
 

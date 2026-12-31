@@ -13,7 +13,7 @@ export { pushFlyingTiles } from '../../flying-tiles';
 export { getFps } from '../../fps';
 export { closeHostMenu, initHostMenu, reassertActiveItem, reassertAfterSaveLoad, reassertHostMenu, reconcileHostMenu, saveAndQuitHostMenu, saveHostMenu, setActiveItem, setGear, setMapWanted, setTakeover, showPlayer, wantedActiveItem } from '../../host-menu';
 export { wasmHostMapAsked } from '../../bridge/host-menu';
-export { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildOriginalQuirks, buildPpuFlags, cheatsPermitted,setAutoSkipDialogOverride, setCapacityProfileActive, setDeveloperToolsOverride, setDropOverridesActive, setDungeonItemGrantsActive, setGearArtActive, setItemOverridesActive, setNpcOverridesActive, setPondPlanActive, setPrizeShuffleActive, setReceiptGrantsActive, setRetroBowActive, setScriptedGrantsActive, setShopOverridesActive, setStandingOverridesActive } from '../../live-settings-flags';
+export { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildFluidWorld, buildOriginalQuirks, buildPpuFlags, cheatsPermitted,setAutoSkipDialogOverride, setCapacityProfileActive, setDeveloperToolsOverride, setDropOverridesActive, setDungeonItemGrantsActive, setGearArtActive, setItemOverridesActive, setNpcOverridesActive, setPondPlanActive, setPrizeShuffleActive, setReceiptGrantsActive, setRetroBowActive, setScriptedGrantsActive, setShopOverridesActive, setStandingOverridesActive } from '../../live-settings-flags';
 export { callIfExported } from '../../live-settings/call-if-exported';
 export { isTrueQuarterMagic } from '../../live-settings/is-true-quarter-magic';
 export { palaceInPlay, seedPalaceState } from '../../seed-palace';
