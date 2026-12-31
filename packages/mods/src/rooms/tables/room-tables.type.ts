@@ -18,10 +18,16 @@ interface ChestInRoom {
   big: boolean;
 }
 
+interface UnseenPeople {
+  number: number;
+  types: readonly number[];
+}
+
 interface BuiltTables {
   tables: readonly { index: number; bytes: Uint8Array }[];
   rooms: number;
   firstEntrance: number;
+  unseen: readonly UnseenPeople[];
 }
 
-export type { BuiltTables, ChestInRoom, EntranceTable, PlacedRoom, RoomTables, TableName };
+export type { BuiltTables, ChestInRoom, EntranceTable, PlacedRoom, RoomTables, TableName, UnseenPeople };

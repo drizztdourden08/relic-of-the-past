@@ -1,7 +1,9 @@
 /* @layer renderer-app @kind constants */
+import type { BuiltTables } from '@rotp/mods';
+
 const ASSETS = '/zelda3_assets.dat';
 
-const NO_ROOMS = { tables: [], rooms: 0, firstEntrance: 0 } as const;
+const NO_ROOMS: BuiltTables = { tables: [], rooms: 0, firstEntrance: 0, unseen: [] };
 
 const NOTHING_GIVEN = JSON.stringify({ rooms: [], taken: {} });
 

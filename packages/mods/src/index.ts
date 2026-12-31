@@ -46,6 +46,6 @@ export { entranceOf } from './rooms/tables/entrance-of';
 export { roomBits } from './rooms/tables/room-bits';
 export { tablesWithRooms } from './rooms/tables/tables-with-rooms';
 export type { ModRooms } from './rooms/mod-room.type';
-export type { PlacedRoom } from './rooms/tables/room-tables.type';
+export type { BuiltTables, PlacedRoom, UnseenPeople } from './rooms/tables/room-tables.type';
 export type { FoundMod, ModLines, ReadMod } from './read/read-mod.type';
 export { modText } from './text/mod-text';
