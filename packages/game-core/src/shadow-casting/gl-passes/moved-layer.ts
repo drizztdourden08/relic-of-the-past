@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { Layer } from '../../gl-passes';
-import type { JoinedSlot } from './joined-slot.type';
+import type { Layer } from './gl-pass.type';
 
 interface LayerMove {
   layer: Layer;
@@ -11,7 +10,7 @@ interface LayerMove {
   half?: number;
 }
 
-const movedLayer = (gl: WebGL2RenderingContext, spares: JoinedSlot['spares'], { layer, sort, create, across, down, half = layer.height }: LayerMove): Layer => {
+const movedLayer = (gl: WebGL2RenderingContext, spares: Map<string, Layer>, { layer, sort, create, across, down, half = layer.height }: LayerMove): Layer => {
   const { width, height } = layer, key = `${sort} ${width}x${height}`, next = spares.get(key) ?? create();
   gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, next.framebuffer);
   gl.clearColor(0, 0, 0, 0);

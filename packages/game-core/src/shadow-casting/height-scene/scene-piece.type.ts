@@ -7,7 +7,6 @@ interface ScenePiece {
   left: number;
   top: number;
   scene: LightScene;
-  lift: number;
   sides: Readonly<Record<PieceSide, Float32Array | null>>;
   mark: string;
 }

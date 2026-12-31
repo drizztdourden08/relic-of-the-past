@@ -13,7 +13,7 @@ const rimmedGrid = (parts: readonly [LandPart, ...LandPart[]], look: RimLook): G
     const { part, col, row } = look(cell % size, Math.floor(cell / size)), levels = known.get(part.area);
     return { level: levels?.cells[row * levels.size + col] ?? null, picture: part.pixels.hashes[row * part.pixels.cols + col] ?? 0, area: part.area };
   });
-  return { size, base: own.base, cells: grownOver(cells, size) };
+  return { size, base: 0, cells: grownOver(cells, size) };
 };
 
 export { rimmedGrid };

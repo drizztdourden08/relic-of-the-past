@@ -18,6 +18,7 @@ interface JoinedSlot extends SceneSlot {
   sources: JoinedSources | null;
   laid: readonly ScenePiece[];
   changed: readonly Rect[];
+  waiting: readonly Rect[];
   baked: SceneSlot['baked'];
   lit: Record<SkyLayer | 'lamps', Rect | null>;
   spares: Map<string, Layer>;

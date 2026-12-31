@@ -2,7 +2,7 @@
 import { lightSwitches } from '../../light-switches';
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
-import { shownLands } from '../../fluid/shown-lands';
+import { joinsLands } from '../../fluid/place-tiles';
 import type { LandBuilder } from '../../land-builder';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import { createBladeKeeper } from '../../sword-glow';
@@ -23,7 +23,7 @@ import { isLit } from './is-lit';
 import { isSeen } from './is-seen';
 import { isSliding } from './is-sliding';
 import { isStormNight } from './is-storm-night';
-import { LIT_MODULES, PLAYED_MODULES, WET_NIGHT_HOUR } from './live-scene.constants';
+import { PLAYED_MODULES, WET_NIGHT_HOUR } from './live-scene.constants';
 import type { LitWhere, LiveAsk, LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
 import { outsideFrame } from './outside-frame';
@@ -32,7 +32,7 @@ import { shownHour } from './shown-hour';
 
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
-  const places = createLivePlaces(renderer, builder), joined = createJoinedPlaces(renderer, builder), isJoined = ({ mainModule }: CoreLightFrame): boolean => shownLands().length > 0 || (!LIT_MODULES.has(mainModule) && joined.isThere());
+  const places = createLivePlaces(renderer, builder), joined = createJoinedPlaces(renderer, builder), isJoined = ({ mainModule }: CoreLightFrame): boolean => joinsLands(mainModule, joined.isThere());
   const mixer = createLightMixer(), clock = createClock(), airNow = createFireAir(), driftAt = createAirDrift();
   const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() }), blades = createBladeKeeper();
 

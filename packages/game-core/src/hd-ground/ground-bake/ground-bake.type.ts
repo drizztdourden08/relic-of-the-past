@@ -59,4 +59,4 @@ interface BakeKeeper {
   dispose: () => void;
 }
 
-export type { BakeKeeper, BakeRule, BakeWork, GroundBake, GroundPasses, GroundPlace, KeptBake, PassName, PixelBox };
+export type { BakeKeeper, BakeRule, BakeWork, GroundBake, GroundPasses, GroundPlace, KeptBake, LayerName, PassName, PixelBox };

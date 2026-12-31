@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { PLAN_CHANNELS } from '../height-scene/height-scene.constants';
 import type { LightScene, PieceSide } from '../height-scene';
-import { areaLift } from './area-lift';
 import { MOST_LEVELLED } from './joined-land.constants';
 import type { LandPiece } from './joined-land.type';
 import { meetingParts } from './meeting-parts';
@@ -18,14 +17,15 @@ const levelPair = ([one, own]: readonly [LandPiece, Sides], [other, theirs]: rea
   if (!isBeside && y !== height) return;
   const shift = isBeside ? y : x, from = Math.max(0, shift), to = Math.min(isBeside ? height : width, shift + (isBeside ? other.scene.height : other.scene.width));
   if (to <= from) return;
-  const lift = areaLift(other.area) - areaLift(one.area), gaps = new Float32Array(to - from);
+  const gaps = new Float32Array(to - from);
   for (const [first, last] of meetingParts(one.area, other.area)) {
     for (let at = first; at < Math.min(last, gaps.length); at += 1) {
       const along = from + at;
-      const gap = lift + (isBeside ? groundOf(other.scene, 0, along - y) - groundOf(one.scene, width - 1, along) : groundOf(other.scene, along - x, 0) - groundOf(one.scene, along, height - 1));
+      const gap = (isBeside ? groundOf(other.scene, 0, along - y) - groundOf(one.scene, width - 1, along) : groundOf(other.scene, along - x, 0) - groundOf(one.scene, along, height - 1));
       gaps[at] = Math.abs(gap) > MOST_LEVELLED ? 0 : gap;
     }
   }
+  if (gaps.every((gap) => gap === 0)) return;
   const smooth = smoothAlong(gaps), mine = sideOf(own, isBeside ? 'right' : 'bottom', isBeside ? height : width), their = sideOf(theirs, isBeside ? 'left' : 'top', isBeside ? other.scene.height : other.scene.width);
   for (const [at, gap] of smooth.entries()) {
     mine[from + at] = gap / 2;

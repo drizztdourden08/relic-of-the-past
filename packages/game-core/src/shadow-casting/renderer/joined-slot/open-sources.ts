@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { createLayer } from '../../gl-passes/create-layer';
+import { createLayer } from '../../gl-passes';
 import { heightLayer } from './height-layer';
 import type { JoinedSources } from './joined-slot.type';
 

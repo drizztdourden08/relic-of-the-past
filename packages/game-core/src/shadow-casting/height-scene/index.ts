@@ -12,7 +12,7 @@ export { groundHeights } from './ground-heights';
 export { groundMemory } from './ground-memory';
 export { hangBridges } from './hang-bridges';
 export { hangDeck } from './hang-deck';
-export { MARK_CHANNELS, TINT_CHANNELS } from './height-scene.constants';
+export { LONGEST_RAMP, MARK_CHANNELS, TINT_CHANNELS } from './height-scene.constants';
 export type { BaseStep, BuiltFrom, GroundBase, GroundScreen, LampPicture, LevelCell, LightScene, SceneDraft, SceneWindow } from './height-scene.type';
 export type { SceneLamp } from './scene-lamp.type';
 export type { PieceSide, ScenePiece } from './scene-piece.type';

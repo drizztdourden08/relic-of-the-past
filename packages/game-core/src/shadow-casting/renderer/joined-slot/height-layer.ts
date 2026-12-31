@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { createLayer } from '../../gl-passes/create-layer';
+import { createLayer } from '../../gl-passes';
 import type { Layer } from '../../gl-passes';
 
 const heightLayer = (gl: WebGL2RenderingContext, width: number, height: number): Layer => {

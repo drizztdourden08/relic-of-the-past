@@ -11,7 +11,7 @@ const near = (side: Float32Array | null, along: number, away: number): number =>
   return lift * left * left * (3 - 2 * left);
 };
 
-const pieceLift = ({ lift, sides: { left, right, top, bottom }, scene: { width, height } }: ScenePiece, x: number, y: number): number =>
-  lift + near(left, y, x) + near(right, y, width - 1 - x) + near(top, x, y) + near(bottom, x, height - 1 - y);
+const pieceLift = ({ sides: { left, right, top, bottom }, scene: { width, height } }: ScenePiece, x: number, y: number): number =>
+  near(left, y, x) + near(right, y, width - 1 - x) + near(top, x, y) + near(bottom, x, height - 1 - y);
 
 export { pieceLift };

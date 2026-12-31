@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightScene, ScenePiece } from '../../height-scene';
-import { rectShared, rectsWithout } from '../../joined-land';
+import { rectMoved, rectShared, rectsWithout } from '../../joined-land';
 import type { JoinedLand, Rect } from '../../joined-land';
 import { canCopyHeights } from './can-copy-heights';
 import type { JoinedSlot } from './joined-slot.type';
@@ -28,7 +28,7 @@ const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { width, height 
     gl.deleteTexture(texture);
   }
   slot.spares.clear();
-  Object.assign(slot, { laid: [], changed: [], lit: { light: null, flash: null, lamps: null } });
+  Object.assign(slot, { laid: [], changed: [], waiting: [], lit: { light: null, flash: null, lamps: null } });
   showSources(gl, slot, openSources(gl, width, height));
 };
 
@@ -44,6 +44,7 @@ const moveOver = (gl: WebGL2RenderingContext, slot: JoinedSlot, { window, scene 
   moveBaked(gl, slot, [across, down], whole);
   slot.laid = slot.laid.map((piece) => ({ ...piece, left: piece.left - across, top: piece.top - down }));
   slot.changed = [];
+  slot.waiting = slot.waiting.flatMap((part) => rectShared(rectMoved(part, -across, -down), whole) ?? []);
   return rectShared(whole, { left: -across, top: -down, right: whole.right - across, bottom: whole.bottom - down });
 };
 

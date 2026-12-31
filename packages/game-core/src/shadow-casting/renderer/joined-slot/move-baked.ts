@@ -1,10 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import { createLayer } from '../../gl-passes/create-layer';
+import { createLayer, movedLayer } from '../../gl-passes';
 import { rectMoved, rectShared } from '../../joined-land';
 import type { Rect } from '../../joined-land';
 import { heightLayer } from './height-layer';
 import type { JoinedSlot } from './joined-slot.type';
-import { movedLayer } from './moved-layer';
 
 const moveBaked = (gl: WebGL2RenderingContext, slot: JoinedSlot, [across, down]: readonly [number, number], whole: Rect): void => {
   const { layers, spares, lit } = slot, { raw, light, shade, tint } = layers;
