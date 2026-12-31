@@ -67,6 +67,7 @@ and then turns the light off. After a calm while it tries again. Stream pages sh
 - Whoever walks under a walkway leaves no shadow on top of it.
 - Tables, stools, chests and pots have one soft shadow that falls to the side, like Link's.
 - A pot casts the shadow of its own round shape. The stone plate under it is nearly flat and has only a thin dark edge, which stays when Link lifts the pot.
+- Statues, urns and the narrow busts of the dungeons cast the shadow of their drawn outline in the same way, on a nearly flat plate.
 - The middle of a room gets light thrown back from floor and walls, the corners stay darker, and everybody has a shadow.
 - How bright a kind of place is by day and at night stands under `rooms` in the light data file. A single room can have its own numbers there.
 

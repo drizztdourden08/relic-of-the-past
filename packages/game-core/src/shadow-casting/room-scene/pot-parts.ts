@@ -1,23 +1,21 @@
 /* @layer bridge-wasm @kind logic */
-import { GROUND_PART, PLATE_PART, POT_PART, POT_PX } from './pots.constants';
-import type { PotKind } from './pots.type';
+import { BODY_PART, GROUND_PART, PLATE_PART, POT_PX } from './figures.constants';
+import type { PotKind } from './figures.type';
+import { floodFrom } from './flood-from';
 
-const isRim = (at: number): boolean => {
+const POT_SIZE = { width: POT_PX, height: POT_PX };
+
+const edgeOf = (at: number): number => {
   const x = at % POT_PX, y = Math.floor(at / POT_PX);
-  return x === 0 || y === 0 || x === POT_PX - 1 || y === POT_PX - 1;
+  return Math.min(x, y, POT_PX - 1 - x, POT_PX - 1 - y);
 };
 
-const besideOf = (at: number): number[] =>
-  [at % POT_PX > 0 ? at - 1 : -1, at % POT_PX < POT_PX - 1 ? at + 1 : -1, at - POT_PX, at + POT_PX].filter((other) => other >= 0 && other < POT_PX * POT_PX);
-
 const potParts = (pixels: Uint8Array, { aroundAt, hasPlate, hasPot }: PotKind): Uint8Array => {
-  if (!hasPot) return new Uint8Array(POT_PX * POT_PX).fill(PLATE_PART);
-  const around = new Set(aroundAt.map((at) => pixels[at])), isAround = (at: number): boolean => around.has(pixels[at]);
-  const all = [...pixels.keys()], isStart = (at: number): boolean => isAround(at) && (hasPlate ? besideOf(at).some(isRim) : isRim(at));
-  const reached = new Set(all.filter(isStart));
-  for (const at of reached) for (const other of besideOf(at)) if (isAround(other)) reached.add(other);
+  if (!hasPot) return new Uint8Array(pixels.length).fill(PLATE_PART);
+  const around = new Set(aroundAt.map((at) => pixels[at])), rim = Number(hasPlate), all = [...pixels.keys()];
+  const reached = floodFrom(all.filter((at) => edgeOf(at) === rim), POT_SIZE, (at) => around.has(pixels[at]));
   const outer = hasPlate ? PLATE_PART : GROUND_PART;
-  return Uint8Array.from(all, (at) => (reached.has(at) || (hasPlate && isRim(at)) ? outer : POT_PART));
+  return Uint8Array.from(all, (at) => (reached.has(at) || edgeOf(at) < rim ? outer : BODY_PART));
 };
 
 export { potParts };
