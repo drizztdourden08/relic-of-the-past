@@ -48,6 +48,7 @@ const BROW_ENTRIES: ReadonlySet<number> = new Set([39, 71]);
 const SHORE_ENTRIES: ReadonlySet<number> = new Set([114, 115, 116, 118]);
 const ABYSS_ENTRIES: ReadonlySet<number> = new Set([49, 57]);
 const ABYSS_PX = 48;
+const ROCK: ReadonlySet<number> = new Set([0x22, 0x23, 0x24, 0x27]);
 const WALL_INK: ReadonlySet<number> = new Set([33, 34, 49, 50, 65, 66]);
 const RUBBLE = { ink: new Set([122, 123, 124, 125]), hole: 121, below: 8, deep: 5 } as const;
 const WALL_INK_PX = 9;
@@ -91,6 +92,7 @@ const BRIM_ROWS = 6;
 const NO_ENTRY = 255;
 
 export {
+  ROCK,
   BRIM_ROWS, NO_ENTRY, FALL_ATTRIBUTE, FALL_DROP, LOWEST_FALL, WIDEST_FALL,
   FEET_MARKS, FEET_SPREAD, FOOT_ROWS, FULLEST_ROUND, GROUNDED_RISE, LARGEST_FOOTED,
   CANOPY_GAP_PX, DOOR_LAMP, CAVE_NOTCH, NEVER_ON_FACES, RARE_GROUND, SKY_SHARE, RUBBLE, WALL_INK, WALL_INK_PX,
