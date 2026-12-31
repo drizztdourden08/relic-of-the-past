@@ -38,7 +38,7 @@
   "desc.death_link": "Chi muore manda a morte anche tutti gli altri della sessione.",
   "desc.dungeon_prize_shuffle": "Pendenti e cristalli passano da un dungeon all'altro.",
   "desc.flute_dig_spot": "Il seed sceglie la casella del Boschetto infestato in cui la pala dissotterra l'oggetto. Se disattivato, resta nella casella originale.",
-  "desc.four_sword_palace": "Aggiunge al seed il dungeon extra della versione GBA e le sue cinque posizioni. Richiede una ROM GBA importata e l'impostazione Dungeon extra.",
+  "desc.four_sword_palace": "Aggiunge al seed il dungeon extra della versione GBA e le sue posizioni. Richiede una ROM GBA importata.",
   "desc.heart_cap": "I cuori che un tetto più basso toglie dal seed tornano come rupie da raccogliere.",
   "desc.hints": "Le piastrelle telepatiche e i cantastorie del Mondo Oscuro ti dicono dove sono gli oggetti. Attivato aggiunge frasi senza indizi, Completo dà solo indizi.",
   "desc.include_npc_checks": "Le ricompense di personaggi, boss ed eventi della storia entrano nel mescolamento.",

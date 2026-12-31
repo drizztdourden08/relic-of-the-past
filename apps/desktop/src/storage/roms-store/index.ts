@@ -6,4 +6,5 @@ export { importFile } from './import-file';
 export { importPicked } from './import-picked';
 export { importUrl } from './import-url';
 export { listRomsWithStatus } from './list-roms-with-status';
+export { refreshSecondCartridge } from './refresh-second-cartridge';
 export { listSupplements } from './list-supplements';

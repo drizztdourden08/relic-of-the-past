@@ -259,7 +259,7 @@
   "palace.files-missing": "This seed includes the Palace of the Four Sword, and the files for it are missing. Import a GBA ROM under Data, ROMs.",
   "palace.vanilla-safe": "This seed includes the Palace of the Four Sword, and Vanilla Safe is on in this profile. Turn Vanilla Safe off.",
   "palace.state.files-missing": "This save was made in the Palace of the Four Sword, and the files for it are missing. Import a GBA ROM under Data, ROMs, then load it again.",
-  "palace.state.off": "This save was made in the Palace of the Four Sword, and the palace is off in this profile. Turn on Extra Dungeon on the GBA page of the settings, then load it again.",
+  "palace.state.off": "This save was made in the Palace of the Four Sword, and the palace is off in this profile. Turn it on in the settings, on the GBA page, then load the save again.",
   "palace.state.vanilla-safe": "This save was made in the Palace of the Four Sword, and Vanilla Safe is on in this profile. Turn Vanilla Safe off, then load it again.",
   "palace.file.files-missing": "The files for the Palace of the Four Sword are missing. The game starts without the palace, and your progress there is kept. Import a GBA ROM under Data, ROMs."
 }

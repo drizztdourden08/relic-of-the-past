@@ -6,7 +6,7 @@ Facts about `apps/desktop/src/views/ProfileHub/` that the code cannot say on its
 ## apps/desktop/src/views/ProfileHub/
 
 - `PROFILE_HUB_TABS` is the single registry of every ProfileHub tab: icons, label, and (when the tab is a SettingsLayout screen) the function that builds its sections from the current settings. It is a `Record<ProfileHubTab, ...>`, so adding a tab to the union without describing it here is a compile error. That keeps it in sync with the hub's nav, its search results and the search palette's catalog with no manual bookkeeping.
-- The GBA tab is a read-only reference catalogue, not a SettingsLayout screen, so it has no sections to index.
+- The GBA tab builds its sections from data, so its search entries are written out per group in `gba.custom.tsx`.
 - `PROFILE_HUB_NAV_GROUPS` are the nav's groups in order. Home is not in a group: it is pinned above them.
 
 - The `settings` tab is Display: screen geometry and performance. The `online` tab is for Archipelago profiles only.
@@ -224,21 +224,9 @@ One numbered slot under the modern scheme. The row is named for its number becau
 
 The full input mapping UI. The layout is a sidebar (profiles), a main column (the tabbed binding editor) and a devices column, plus the rebind listener and the confirm-preset and delete-profile dialogs. The logic lives in `useControlsSettings` and the columns in `controls/`. `useControlsSettings.ts` beside it re-exports the hook from `controls-settings/` so existing imports keep working.
 
-## apps/desktop/src/views/ProfileHub/sub-components/gba-settings/behavior/useGbaAvailability.ts
+## apps/desktop/src/views/ProfileHub/sub-components/gba-settings/
 
-Whether a Game Boy Advance supplement cartridge has been imported, so the Extra Dungeon toggle knows whether it has anything to gate.
-
-## apps/desktop/src/views/ProfileHub/sub-components/gba-settings/behavior/useGbaDifferenceFilter.ts
-
-Holds the filter clauses and search text for the tracker table and returns the rows that pass both. The catalogue is a constant, so the schema is built once in the constants file.
-
-## apps/desktop/src/views/ProfileHub/sub-components/gba-settings/GbaDifferenceTable.tsx
-
-The advancement tracker table: a filter bar (search plus per-column filters on Group and Status) over a data table with the columns Feature, Group, Status and Notes. Rows are read-only, and the filter and column state live only for the visit.
-
-## apps/desktop/src/views/ProfileHub/sub-components/gba-settings/GbaSettings.tsx
-
-The GBA page. A danger callout marks it experimental, the Enable section at the top holds the toggles (today the Extra Dungeon toggle, gated on the supplement being imported), and the advancement tracker below is one table of everything the second cartridge changes.
+The page builds its rows from `GBA_ENTRIES` of `@rotp/features`, so a new option needs an entry and its texts in `gba.json`, no line here. It draws them with the `SettingsLayout` of the other settings pages, which brings the locks (race, Vanilla Safe, no second cartridge, set by the seed) with it. The buttons on top set only what the player can set now: they leave out what needs a missing cartridge and what the seed decides.
 
 ## apps/desktop/src/views/ProfileHub/sub-components/home-tab/build-summary-facts.ts
 

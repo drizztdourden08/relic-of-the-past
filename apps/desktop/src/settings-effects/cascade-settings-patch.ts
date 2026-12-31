@@ -23,7 +23,6 @@ const withoutExperiments = (patch: Partial<AppSettings>, settings: AppSettings):
   return {
     ...patch,
     ...(next.experimentalFeaturesEnabled ? { experimentalFeaturesEnabled: false } : {}),
-    ...(next.extraDungeon ? { extraDungeon: false } : {}),
   };
 };
 

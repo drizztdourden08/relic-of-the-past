@@ -42,7 +42,7 @@ const JAPANESE_FLAVOURS: TranslatedTexts['flavours'] = {
       'ハートが ふえた!',
     ],
     last: [
-      '{place}で {item}を 手に入れた! これが 最後の ハートだ。',
+      '{place}で {item}を 手に入れた! これが さいごの ハートだ。',
       '{place}の {item}だ!',
       '{item}を 手に入れた!',
       'ハートが ふえた!',
@@ -74,7 +74,7 @@ const JAPANESE_FLAVOURS: TranslatedTexts['flavours'] = {
       'クリスタルを 手に入れた!',
     ],
     last: [
-      '{place}から {item}が すがたを あらわした! これが 最後だ。',
+      '{place}から {item}が すがたを あらわした! これが さいごだ。',
       '{place}の {item}だ!',
       '{item}を 手に入れた!',
       'クリスタルを 手に入れた!',

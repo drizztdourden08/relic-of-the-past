@@ -76,7 +76,7 @@
   "feature.collectItemsWithSword.label": "Samla föremål med svärdet",
   "feature.collectItemsWithSword.message": "Låter dig samla föremål (rupier, ammunition med mera) genom att hugga på dem med svärdet. Ändrar stridsflödet, så låt vara av för vanillaparitet.",
   "feature.breakPotsWithSword.label": "Krossa krukor med svärdet",
-  "feature.breakPotsWithSword.message": "Låter dig hugga på krukor för att krossa dem och få innehållet, i stället för att undersöka dem. Snabbar upp insamlingen, så låt vara av för vanillaparitet.",
+  "feature.breakPotsWithSword.message": "De markerade svärden krossar krukor när du hugger dem.",
   "feature.moreActiveBombs.label": "Fler aktiva bomber",
   "feature.moreActiveBombs.message": "Höjer bombgränsen så att fler bomber kan explodera samtidigt. Finns inte i originalspelet, så låt vara av för vanillaparitet.",
   "feature.disableLowHealthBeep.label": "Stäng av pip vid låg hälsa",

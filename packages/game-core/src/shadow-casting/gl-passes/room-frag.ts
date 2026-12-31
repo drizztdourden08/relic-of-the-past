@@ -27,6 +27,7 @@ uniform sampler2D u_added;
 uniform float u_hasAdded;
 uniform float u_fire;
 uniform float u_hidesBeyond;
+uniform float u_isClosing;
 uniform float u_isFirst;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
@@ -167,6 +168,7 @@ void main() {
   }
   vec4 pane = u_hasGlass > 0.5 && !isSprite ? texelFetch(u_glass, ivec2(area), 0) : vec4(0.0);
   if (pane.a > 0.0) color = mix(color, min(vec3(1.0), pane.rgb / pane.a * u_pane), pane.a);
+  if (u_isClosing > 0.5) color *= step(0.004, topOf(game));
   o_color = vec4(mix(game, color, u_strength), 1.0);
 }
 `;

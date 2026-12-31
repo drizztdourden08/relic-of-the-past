@@ -111,6 +111,7 @@ interface LivePlace {
   scene: LightScene;
   words: Uint16Array;
   pictures: Uint16Array;
+  isFlat?: boolean;
 }
 
 interface FreshTiles {

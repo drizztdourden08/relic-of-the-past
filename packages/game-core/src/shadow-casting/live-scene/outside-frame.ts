@@ -11,7 +11,7 @@ const outsideFrame = (frame: LiveFrame, mood: ShadowMood, { state, places, air, 
   const { project, core, view, flame, time } = frame;
   return {
     blade: bladeFrame(frame), picture: view.picture, isClean: view.isClean, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
-    goesOn: view.goesOn && !IRIS_MODULES.has(core.mainModule),
+    goesOn: view.goesOn && !IRIS_MODULES.has(core.mainModule) && places.at(-1)?.isFlat !== true,
     mask: core.mask, mood, flame, air, time, drift, strength: state.strength * state.clearness * project.strength,
     places: framePlaces(places, frame), ...mixed, ...frameState(core, state.hour),
   };

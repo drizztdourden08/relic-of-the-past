@@ -7,7 +7,7 @@ const fadeLight = (state: LiveState, isWanted: boolean, { clearness, isDark, tim
   const step = Math.min(LONGEST_STEP_MS, time - state.lastTime) * FADE_PER_MS;
   state.lastTime = time;
   state.clearness = state.strength === 0 ? clearness : toward(state.clearness, clearness, step);
-  state.strength = toward(state.strength, isWanted ? 1 : 0, isDark ? 1 : step);
+  state.strength = toward(state.strength, isWanted ? 1 : 0, isDark || (isWanted && state.strength === 0) ? 1 : step);
 };
 
 export { fadeLight };
