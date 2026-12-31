@@ -10,7 +10,7 @@ enum {
   kReach = 64,
   kPastEnd = 32,
   kMaxSeams = 4,
-  kSlots = 128,
+  kSlots = kSeamColors_Slots,
   kSlotsInRow = 16,
   kRockRow = 2,
   kEdgeRow = 4,
@@ -48,12 +48,15 @@ static uint16 s_own[kSlots];
 static int s_count, s_area = -1;
 static bool s_is_near;
 
-static void ReadColors(int area, uint16 *out) {
+// The game can only read the colors of an area into its own memory, so that is kept and put back.
+void SeamColors_Read(int area, uint16 *colors) {
+  memcpy(s_ram, g_ram, sizeof(s_ram));
   BYTE(overworld_screen_index) = area;
   overworld_palette_aux_or_main = 0;
   OverworldLoadScreensPaletteSet();
   Overworld_LoadPalettes(kOverworldBgPalettes[area], overworld_sprite_palettes[area]);
-  memcpy(out, aux_palette_buffer, kSlots * sizeof(uint16));
+  memcpy(colors, aux_palette_buffer, kSlots * sizeof(uint16));
+  memcpy(g_ram, s_ram, sizeof(s_ram));
 }
 
 static bool IsShared(const SeamColor *seam, int slot) {
@@ -71,7 +74,6 @@ static void Measure(ShownSeam *shown, const uint16 *other) {
   }
 }
 
-// The game can only read the colors of an area into its own memory, so that is kept and put back.
 static void FindSeams(int area) {
   uint16 other[kSlots];
   s_area = area;
@@ -79,20 +81,26 @@ static void FindSeams(int area) {
   for (size_t i = 0; i < countof(kSeamColors); i++) {
     const SeamColor *seam = &kSeamColors[i];
     if ((seam->left != area && seam->right != area) || s_count == kMaxSeams) continue;
-    if (s_count == 0) {
-      memcpy(s_ram, g_ram, sizeof(s_ram));
-      ReadColors(area, s_own);
-    }
+    if (s_count == 0) SeamColors_Read(area, s_own);
     s_shown[s_count].seam = seam;
-    ReadColors(seam->left == area ? seam->right : seam->left, other);
+    SeamColors_Read(seam->left == area ? seam->right : seam->left, other);
     Measure(&s_shown[s_count++], other);
   }
-  if (s_count > 0) memcpy(g_ram, s_ram, sizeof(s_ram));
+}
+
+bool SeamColors_IsLand(const Ppu *ppu) {
+  return SeamPieces_On() && ShownArea() >= 0 && ppu->mode != 7 && !ppu->forcedBlank && ppu->bgLayer[1].useWorld;
+}
+
+void SeamColors_Corner(const Ppu *ppu, int *left, int *top) {
+  const BgLayer *ground = &ppu->bgLayer[1];
+  *left = ow_scroll_vars0.xstart + ground->hScroll + ground->worldOffX - ppu->cameraLockShiftX - ppu->extraLeftRight;
+  *top = ow_scroll_vars0.ystart + ground->vScroll + ground->worldOffY - ppu->cameraLockShiftY;
 }
 
 void SeamColors_Begin(const Ppu *ppu) {
   const int area = ShownArea();
-  s_is_near = SeamPieces_On() && area >= 0 && ppu->mode != 7 && !ppu->forcedBlank && ppu->bgLayer[1].useWorld;
+  s_is_near = SeamColors_IsLand(ppu);
   if (s_is_near && area != s_area) FindSeams(area);
   s_is_near = s_is_near && s_count > 0;
 }
@@ -122,11 +130,10 @@ static void MoveLine(const Ppu *ppu, const ShownSeam *shown, int left, int along
 
 void GameHook_SeamColorLine(const Ppu *ppu, int y, uint8 *pixels, int red) {
   if (!s_is_near) return;
-  const BgLayer *ground = &ppu->bgLayer[1];
-  const int left = ow_scroll_vars0.xstart + ground->hScroll + ground->worldOffX - ppu->cameraLockShiftX - ppu->extraLeftRight;
-  const int down = ow_scroll_vars0.ystart + ground->vScroll + ground->worldOffY - ppu->cameraLockShiftY + y;
+  int left, top;
+  SeamColors_Corner(ppu, &left, &top);
   for (int i = 0; i < s_count; i++) {
-    const int along = Along(s_shown[i].seam, down);
+    const int along = Along(s_shown[i].seam, top + y);
     if (along > 0) MoveLine(ppu, &s_shown[i], left, along, pixels, red);
   }
 }

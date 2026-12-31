@@ -35,6 +35,7 @@ static const SeamArea kSeamAreas[] = {
   {0x57, PIECES(kPieces17)},
   {0x58, PIECES(kPieces18)},
   {0x62, PIECES(kPieces22)},
+  {0x68, PIECES(kPieces68)},
   {0x69, PIECES(kPieces69)},
   {0x70, PIECES(kPieces70)},
   {0x72, PIECES(kPieces72)},

@@ -4,6 +4,7 @@
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
 #include "seam_colors.h"
+#include "seam_mist.h"
 #include "seam_pieces.h"
 #include "shown_area.h"
 
@@ -144,6 +145,7 @@ static void MarkAllUsed(Ppu *ppu) {
 void GameHook_CorrectedTilesBegin(Ppu *ppu) {
   s_place_count = s_kept_count = 0;
   SeamColors_Begin(ppu);
+  SeamMist_Begin(ppu);
   if ((!CorrectedTiles_On() && !SeamPieces_On()) || ppu->forcedBlank || ppu->mode == 7) return;
   const TileMap map = MapOf(ppu, &ppu->bgLayer[1]);
   LayBorder(&map);
