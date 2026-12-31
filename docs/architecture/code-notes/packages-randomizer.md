@@ -2440,6 +2440,12 @@ Which recorded event each of the game's story gates reads, and what the count ga
 
 The default story gates: the story as the game tells it. The scenes read their recorded event, the counts are the original numbers. A snapshot with no row reads the same way.
 
+## packages/randomizer/src/world/fill/world-game/check-as-played.ts
+
+The last look at a finished local seed. The seed is played through once more from the stored placement alone, in the world the tracker builds from it. When that play through cannot reach the goal, or leaves a check shut that the chosen accessibility promises, the attempt fails and the next one starts. The check before it (`verified-locations-of.ts`) reads the world of the fill. The two worlds are built from the same rules, and this look keeps a difference between them from ever reaching a player.
+
+A room has the same end in Archipelago: it plays all worlds through with the rules in the players' files. It refuses a room that cannot be won. A check that never opens is only a warning there.
+
 ## packages/randomizer/src/world/fill/stuck-choices/
 
 - Asks whether a chosen dungeon prize is needed to reach itself, with every other item in hand. The prizes left to the seed are drawn as the generator draws them, as often as it tries (`PRIZE_DRAWS`), because one that has a single place left can lock itself just the same. The form and the generator say the same sentence.
