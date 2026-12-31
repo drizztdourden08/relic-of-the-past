@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightMixer } from '../moving-lights';
+import { burnsHere } from './burns-here';
 import { carriedShare } from './carried-share';
 import { EMPTY_ROOM, FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
 import type { Arrival, LiveRoom, RoomState, ShadowRenderer } from './live-scene.type';
@@ -15,7 +16,7 @@ const createLiveRoom = (renderer: ShadowRenderer, { mixer, arrival }: { mixer: L
   const ease = (isShown: boolean, time: number): void => {
     const step = Math.min(LONGEST_STEP_MS, time - now.lastTime) * FADE_PER_MS;
     now.lastTime = time;
-    now.flames = toward(now.flames, (now.scene?.lamps.length ?? 0) > 0 ? 1 : 0, step);
+    now.flames = burnsHere(now) ? 1 : toward(now.flames, 0, step);
     now.strength = toward(now.strength, isShown ? 1 : 0, step);
   };
 

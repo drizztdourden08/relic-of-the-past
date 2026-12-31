@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../../shadow-casting/area-tiles';
+import { SURFACE_BYTES } from '../ground-surfaces';
 import { CELL_ROWS_PER_STEP, PEBBLE_SIDES } from './ground-kinds.constants';
 import type { KindsDraft, KindsStep } from './ground-kinds.type';
 
@@ -12,14 +13,15 @@ const kindsAt = ({ looks, cols, rows }: KindsDraft, col: number, row: number): U
 };
 
 const layLooks = (draft: KindsDraft): KindsStep => {
-  const { looks, cols, rows, width, kinds, entries } = draft;
+  const { looks, cols, rows, width, kinds, entries, surface: { bytes } } = draft;
   const layTile = (col: number, row: number): void => {
-    const own = kindsAt(draft, col, row), inks = looks[row * cols + col]?.entries;
+    const own = kindsAt(draft, col, row), { entries: inks, marks } = looks[row * cols + col] ?? {};
     if (!own || !inks) return;
     for (let line = 0; line < TILE_PX; line += 1) {
       const to = (row * TILE_PX + line) * width + col * TILE_PX, from = line * TILE_PX;
       kinds.set(own.subarray(from, from + TILE_PX), to);
       entries.set(inks.subarray(from, from + TILE_PX), to);
+      if (marks) bytes.set(marks.subarray(from * SURFACE_BYTES, (from + TILE_PX) * SURFACE_BYTES), to * SURFACE_BYTES);
     }
   };
   let row = 0;
