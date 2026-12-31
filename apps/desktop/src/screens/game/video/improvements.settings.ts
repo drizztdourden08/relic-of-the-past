@@ -52,9 +52,13 @@ const sections: SectionDef[] = [
     id: 'improvements-ground',
     title: msg('settings-improvements:section.ground'),
     items: [
-      { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground grass tall meadow dirt path earth soil hd shader' },
-      { key: 'hdStone', label: msg('settings-graphics:hd-stone.label'), description: msg('settings-graphics:hd-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune hd shader' },
-      { key: 'hdWalls', label: msg('settings-graphics:hd-walls.label'), description: msg('settings-graphics:hd-walls.description'), keywords: 'ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader' },
+      { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground floor grass stone sand wall cliff earth hd shader' },
+      { key: 'pictureParts.groundGrass', label: msg('settings-improvements:ground-grass.label'), description: msg('settings-improvements:ground-grass.description'), keywords: 'ground grass tall meadow dirt path earth soil flowers' },
+      { key: 'pictureParts.groundMoves', label: msg('settings-improvements:ground-moves.label'), description: msg('settings-improvements:ground-moves.description'), keywords: 'tall grass sway wind move cut walk' },
+      { key: 'pictureParts.groundShades', label: msg('settings-improvements:ground-shades.label'), description: msg('settings-improvements:ground-shades.description'), keywords: 'grass blades small shadow shade ground' },
+      { key: 'pictureParts.groundStone', label: msg('settings-improvements:ground-stone.label'), description: msg('settings-improvements:ground-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune' },
+      { key: 'pictureParts.groundFloors', label: msg('settings-improvements:ground-floors.label'), description: msg('settings-improvements:ground-floors.description'), keywords: 'floor floors room house cave dungeon boards tiles indoors' },
+      { key: 'pictureParts.groundWalls', label: msg('settings-improvements:ground-walls.label'), description: msg('settings-improvements:ground-walls.description'), keywords: 'wall walls cliff cliffs rock cave dungeon masonry moss ledge border' },
     ],
   },
   {
