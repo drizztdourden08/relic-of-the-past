@@ -14,13 +14,21 @@ import { ORIGINAL_ROUND } from './minigame-session.constants';
 import type { MinigamePriceLines, PlanMinigameLines } from './minigame-session.type';
 import { minigamePriceKey } from './minigame-price-key';
 
-const roundOf = (game: MinigameId, { lists, archery }: MinigameSettings): MinigameRound => {
-  const list = game === 'archery' ? undefined : lists[game];
-  const { chests, seconds, shots } = ORIGINAL_ROUND;
-  return { game, chests: list?.chests ?? chests[game], seconds: list?.seconds ?? seconds, shots: archery?.shots ?? shots };
+const winsForPrize = (game: MinigameId, lists: MinigameSettings['lists'], groveGames: Placement['groveGames']): number => {
+  if (game === 'grove-ball') return lists[game] ? groveGames?.ball?.prizeEvery ?? 1 : 1;
+  return game === 'grove-pots' && lists[game] ? groveGames?.pots?.prizeEvery ?? 1 : 1;
 };
 
-const appendMinigameLines = ({ seed, minigames }: Placement, lines: ReceiptLine[], voice: ReceiptVoice = ENGLISH_VOICE): PlanMinigameLines => {
+const roundOf = (game: MinigameId, { lists, archery }: MinigameSettings, groveGames: Placement['groveGames']): MinigameRound => {
+  const list = game === 'archery' ? undefined : lists[game];
+  const { chests, seconds, shots } = ORIGINAL_ROUND;
+  return {
+    game, chests: list?.chests ?? chests[game], seconds: list?.seconds ?? seconds, shots: archery?.shots ?? shots,
+    wins: winsForPrize(game, lists, groveGames),
+  };
+};
+
+const appendMinigameLines = ({ seed, minigames, groveGames }: Placement, lines: ReceiptLine[], voice: ReceiptVoice = ENGLISH_VOICE): PlanMinigameLines => {
   const byPrice = new Map<string, MinigamePriceLines>();
   if (minigames === undefined) return byPrice;
   const known = new Map<string, number>();
@@ -31,7 +39,7 @@ const appendMinigameLines = ({ seed, minigames }: Placement, lines: ReceiptLine[
     return at;
   };
   for (const { game, list } of minigameTablesOfSeed(seed, minigames).prices) {
-    const round = roundOf(game, minigames);
+    const round = roundOf(game, minigames, groveGames);
     list.prices.forEach((price, at) => byPrice.set(minigamePriceKey(MINIGAME_IDS.indexOf(game), at), {
       ask: indexOf(minigameRoundLine(round, price, voice)), refuse: indexOf(minigameRefusalLine(price, voice)),
     }));
