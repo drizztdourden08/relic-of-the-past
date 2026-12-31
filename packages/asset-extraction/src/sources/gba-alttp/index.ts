@@ -35,7 +35,7 @@ export { extractMenuPartsRecord } from './menu-parts-source';
 export { extractAddedFallingPath } from './overlord-source';
 export { extractPalaceEntranceMusic, extractPalaceEntrancePalace } from './entrance-source';
 export { extractShieldShop } from './shop-source';
-export { extractTones } from './tone-source';
+export { extractOptionTones, extractTones } from './tone-source';
 export { extractEndingRecord, extractStaffRoll } from './ending-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
 export type { GbaAlttpTextMessage, PortTextFormat } from './text-source';

@@ -8,6 +8,7 @@
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
 #include "dim_flashes.h"
+#include "handheld/lighter_colors.h"
 #include "light_scene.h"
 #include "light_scene_tiles.h"
 #include "src/load_gfx.h"
@@ -121,7 +122,7 @@ static void DrawArea(int area) {
 static void KeepColors(const Ppu *ppu) {
   memcpy(s_cgram, DimFlashes_ShownColors(ppu), sizeof(s_cgram));
   for (int i = 0; i < kCgramWords; i++)
-    if (main_palette_buffer[i] != s_colors_before[i]) s_cgram[i] = main_palette_buffer[i];
+    if (main_palette_buffer[i] != s_colors_before[i]) s_cgram[i] = LighterColors_Of(main_palette_buffer[i]);
 }
 
 static void KeepTiles(Ppu *ppu) {

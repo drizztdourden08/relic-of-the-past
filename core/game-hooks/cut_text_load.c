@@ -10,6 +10,7 @@
 #include "game_hooks_internal.h"
 #include "cut_content.h"
 #include "grove/grove.h"
+#include "handheld/text.h"
 
 enum {
   kEuEncodingFlag = 1,
@@ -31,5 +32,5 @@ uint8 CutText_CommandByte(uint8 cmd) {
 // stops. Returns where it stops now.
 uint8 *GameHook_CutContentText(uint8 *end) {
   end = Grove_LoadedText(CutHylian_Layout(end));
-  return CutWantedSign_Caption(end);
+  return TextPages_Rewrite(CutWantedSign_Caption(end));
 }

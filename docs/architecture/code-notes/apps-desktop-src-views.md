@@ -132,6 +132,10 @@ A screen crossing shows as a jump of more than `SCREEN_CROSSING_JUMP_PX` in any 
 
 The mirror pass uses a clean frame without the HUD. A pending save-state screenshot is taken from this visible frame, in the same turn, which avoids hidden canvas readback quirks.
 
+## apps/desktop/src/views/GameLayer/behavior/useHandheldSleep.ts
+
+The core says when the game falls asleep and wakes. It blanks its own picture and sound, and the app covers its layers and silences the music it plays. The app must not pause the game here: the core has to keep reading the buttons to wake up.
+
 ## apps/desktop/src/views/GameLayer/behavior/useProfileSwitcher.ts
 
 The profile switcher opens on an active profile change and hides itself after `AUTO_HIDE_MS`. With a single profile it never opens, because cycling never fires.

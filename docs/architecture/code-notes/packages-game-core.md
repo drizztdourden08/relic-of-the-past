@@ -38,6 +38,7 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Arming the gesture listeners again is harmless: duplicate listeners are de-duplicated by identity.
 - lastRequestedVolume is kept so a gain node created on demand starts at the last volume anyone asked for.
 - getMasterAudioTarget creates the master gain when missing instead of handing out the raw destination. A caller connected to the destination stayed connected to it, so replacement audio attached early escaped the master volume slider for the whole session. It is null only while SDL2 has not created its audio context, and the caller retries after boot.
+- hushMaster silences both gains without touching lastRequestedVolume, so lifting it brings back the volume the player chose. The sleep of the handheld uses it.
 
 ## packages/game-core/src/bridge/announce-music.ts
 

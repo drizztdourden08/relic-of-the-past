@@ -7,6 +7,7 @@
 #include "hud.h"
 #include "load_gfx.h"
 #include "game_hooks.h"
+#include "handheld/sounds.h"
 #include "handheld/world.h"
 #include "dungeon.h"
 #include "overworld.h"
@@ -3037,4 +3038,5 @@ void DisplaySelectMenu() {
   submodule_index = 11;
   saved_module_for_menu = main_module_index;
   main_module_index = 14;
+  SoundMenu_Opens();
 }

@@ -7,6 +7,7 @@
 #include "overworld.h"
 #include "tile_detect.h"
 #include "game_hooks.h"
+#include "handheld/sounds.h"
 #include "handheld/world.h"
 #include "gba_alttp.h"
 #include "player.h"
@@ -1636,6 +1637,7 @@ label1:
         if (k + 1 == flag_is_ancilla_to_pick_up)
           flag_is_ancilla_to_pick_up = 0;
         if (!ancilla_timer[k]) {
+          SoundPit_Falls(k);
           ancilla_type[k] = 0;
           return;
         }
@@ -5101,6 +5103,7 @@ label1:
             link_speed_setting = 0;
             bitmask_of_dragstate = 0;
           }
+          SoundPit_Falls(k);
           ancilla_type[k] = 0;
           return;
         }
