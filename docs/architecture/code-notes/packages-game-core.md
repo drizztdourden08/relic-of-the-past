@@ -914,7 +914,11 @@ The work is cut into steps, run for two milliseconds a picture. When few tiles c
 
 `show-frag.ts` adds the difference between the new tone and the pixel's own palette colour to the drawn picture, times brightness and half mixing, like the water. It does so only where the pixel still shows the colour number it had when the texture was made. Fades, rain and mist stay, and a changed tile shows itself at once.
 
+Some things carry a square of strange ground with them, such as a cactus or a stump. `clean-ground.ts` lays the ground beside them there, with the same `groundBeside` the light uses, so both agree on every pixel. `entries` keeps the number the game draws, because the picture is compared with it; `clean` holds the laid number. Where no pass draws anything, `show-frag.ts` puts the plain colour of the laid ground. The light then leaves these pixels alone (`isClean`), so they get the same light as the rest.
+
 The painted shadows of the game are missing from the picture while Light and shadows is on. `shown-tiles.ts` reads the matching tiles.
+
+The blades of tall grass and the tufts are drawn again for every picture, on whole game pixels (`draw-living.ts`), so they can move. The wind is a slow pattern that travels over the world, stronger with rain. `ground-sway` keeps a field like the ripples of the water: two layers in turn, fixed to the world, one step per sixtieth of a second. Each cell is a spring that whoever walks there pushes aside and that swings back. A blade that grows nearer to the viewer than somebody's feet covers them. The core leaves out the game's own picture of grass over Link's feet for as long (`light_blades.c`). Where a system asks for less motion, and on a slow machine, the still picture stays.
 
 In the app the ground is painted before anything else reads the picture: `useHdGround` gives the loops of light, water and weather one function that returns the picture of the moment, drawn once per picture.
 

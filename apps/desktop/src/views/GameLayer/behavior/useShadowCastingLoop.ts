@@ -21,7 +21,7 @@ const mayDraw = (pace: LitPace, time: number): boolean => {
 };
 
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
-  const { status, isWanted, canvasKey, canvasRef, pictureNow, shadowCanvasRef, roomWaterRef } = params;
+  const { status, isWanted, canvasKey, canvasRef, pictureNow, groundCanvasRef, shadowCanvasRef, roomWaterRef } = params;
   const litRef = useRef<LitPicture | null>(null);
   const armedRef = useRef<'off' | 'recordAll' | 'recordAllWithoutOvals' | 'recordAllWithPainted'>('off');
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
@@ -59,7 +59,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         return;
       }
       if (armedRef.current === 'off') arm('recordAll');
-      const where = drawLitPicture({ lit, project, picture, roomWater: roomWaterRef.current, step: pace.step, time });
+      const where = drawLitPicture({ lit, project, picture, isClean: picture === groundCanvasRef.current, roomWater: roomWaterRef.current, step: pace.step, time });
       tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
       const litRecord = lightSwitches.sunShadows ? 'recordAllWithoutOvals' : 'recordAllWithPainted';

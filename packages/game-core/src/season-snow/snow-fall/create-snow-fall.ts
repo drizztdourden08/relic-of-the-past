@@ -1,0 +1,59 @@
+/* @layer bridge-wasm @kind logic */
+import { nightShare } from '../../shadow-casting/day-cycle';
+import { areaHome } from '../../shadow-casting/live-scene/area-home';
+import { windNow } from '../../wind-now';
+import { createDice } from '../snow-field';
+import { createAshCloud } from './create-ash-cloud';
+import { drawEmbers } from './draw-embers';
+import { drawFlakes } from './draw-flakes';
+import type { FallFrame, FlakeSky, SnowFall, SnowFallScene } from './snow-fall.type';
+import { drawPowder } from './draw-powder';
+import { DICE_START, FRAME_MS, MOST_STEPS } from './snow-fall.constants';
+
+const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
+  const pen = canvas.getContext('2d'), drawCloud = createAshCloud(), sky: FlakeSky = { flakes: [], embers: [], dice: createDice(DICE_START) }, now = { area: -1, time: -1 };
+  if (!pen) return null;
+
+  const rest = (): boolean => {
+    sky.flakes.length = 0;
+    sky.embers.length = 0;
+    return false;
+  };
+
+  const stepsOf = (time: number): number => {
+    const steps = Math.min(MOST_STEPS, Math.max(0, (time - now.time) / FRAME_MS));
+    if (now.time >= 0 && steps < 0.9) return 0;
+    now.time = time;
+    return Math.round(steps);
+  };
+
+  const frameOf = (scene: SnowFallScene, zoom: number): FallFrame => {
+    const [homeX, homeY] = areaHome(scene.land.area), { width, height } = scene.mask, { left, top, time, hour } = scene;
+    return {
+      pen, zoom, width, height, scene: { ...scene, feet: scene.feet.map((foot) => foot - homeY) }, left: left - homeX, top: top - homeY,
+      seconds: time / 1000, night: nightShare(hour), steps: stepsOf(time), wind: windNow.at(left + width / 2, top + height / 2),
+    };
+  };
+
+  return {
+    draw: (scene, zoom) => {
+      if (!scene || (scene.amount === 0 && scene.powder.length === 0 && scene.specks.length === 0)) return rest();
+      if (now.area !== scene.land.area) rest();
+      now.area = scene.land.area;
+      const width = scene.mask.width * zoom, height = scene.mask.height * zoom;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      pen.globalAlpha = 1;
+      pen.clearRect(0, 0, width, height);
+      pen.globalAlpha = scene.brightness;
+      const frame = frameOf(scene, zoom);
+      drawPowder(frame);
+      drawCloud(frame);
+      drawEmbers(frame, sky.embers);
+      drawFlakes(frame, sky);
+      return true;
+    },
+  };
+};
+
+export { createSnowFall };

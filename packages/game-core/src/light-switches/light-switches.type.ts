@@ -5,6 +5,7 @@ interface LightSwitches {
   sunShadows: boolean;
   feetLine: boolean;
   roomLight: boolean;
+  darkWorldColors: boolean;
   realFire: boolean;
 }
 

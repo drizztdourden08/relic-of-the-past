@@ -12,6 +12,7 @@ type Passes = {
   blur: GlPass;
   picture: GlPass;
   room: GlPass;
+  cover: GlPass;
   live: GlPass;
   beam: GlPass;
   lit: GlPass | null;

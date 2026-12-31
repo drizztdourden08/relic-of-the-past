@@ -44,7 +44,8 @@ uniform vec3 u_sun;
 uniform vec3 u_sunColor;
 uniform vec3 u_shadeColor;
 uniform vec4 u_grade;
-uniform vec2 u_parts;
+uniform vec3 u_parts;
+uniform float u_landFeet;
 uniform vec4 u_air;
 uniform vec4 u_more;
 

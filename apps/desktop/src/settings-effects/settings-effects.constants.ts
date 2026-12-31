@@ -28,9 +28,11 @@ const DIALOG_BOX_KEYS = [
 
 const TITLE_KEYS = ['titleScreen', 'originalTitle', 'titleMotion', 'titleFollowsProgress', 'titleSword', 'dimFlashes', 'vanillaSafe'] as const;
 
+const FILE_SELECT_KEYS: (keyof GameSettings)[] = ['fileSelectLook', 'nameKeyboard', 'vanillaSafe'];
+
 const RESTART_TOAST_ID = 'restart-required';
 
 export {
-  ASPECT_KEYS, CONTROL_STORE_KEYS, DIALOG_BOX_KEYS,
+  ASPECT_KEYS, CONTROL_STORE_KEYS, DIALOG_BOX_KEYS, FILE_SELECT_KEYS,
   HUD_STORE_KEYS, RESTART_TOAST_ID, TITLE_KEYS,
 };

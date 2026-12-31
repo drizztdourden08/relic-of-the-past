@@ -53,7 +53,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   renderIntoNotch: true,
 
   autoSkipDialog: false,
-  prefillFileName: false,
+  prefillFileName: true,
   extendedLetters: true,
   namesInTrackers: false,
   langMenuScreens: true,
@@ -108,6 +108,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,
+  seasons: 'off',
+  seasonLeaves: true,
   hdGround: false,
   hdWater: false,
   pictureSwipeSeconds: 1.6,
@@ -169,6 +171,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
 
   fileSelectLook: 'match',
+  nameKeyboard: 'modern',
   titleScreen: 'reimagined',
   originalTitle: 'us',
   titleMotion: 'drifting',

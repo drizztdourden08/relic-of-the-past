@@ -5,11 +5,10 @@ import { weatherNow } from '../../hd-weather/weather-now';
 import type { LandBuilder } from '../../land-builder';
 import type { CoreRoom } from '../core-frame';
 import { createClock, nightShare, storyHour } from '../day-cycle';
-import { areaFires, createFireKeeper } from '../../real-fire';
-import type { BurningFire } from '../../real-fire';
 import { flameClock } from '../flame-sway';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
+import { createArrival } from './create-arrival';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
@@ -26,8 +25,8 @@ import { roomHour } from './room-hour';
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer, builder);
-  const mixer = createLightMixer(), clock = createClock(), fires = createFireKeeper();
-  const inside = createLiveRoom(renderer, mixer);
+  const mixer = createLightMixer(), clock = createClock();
+  const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() });
 
   const follow = ({ project, core, time }: LiveFrame): void => {
     const isWanted = weatherNow.at(time).grove === 0 && isSeen(core);
@@ -43,11 +42,6 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
   const leaveOutside = (): void => {
     state.strength = 0;
     places.clear();
-  };
-
-  const outdoorFires = ({ core: { area }, time }: LiveFrame): readonly BurningFire[] => {
-    fires.light(lightSwitches.realFire ? areaFires(area) : [], true);
-    return fires.tick(time);
   };
 
   const drawInside = (frame: LiveFrame, room: CoreRoom): LitWhere => {
@@ -78,7 +72,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       if (state.strength > 0 && mood) {
         state.mood = mood;
         const night = nightShare(state.shownHour ?? state.hour), clouded = cloudedMood(mood, weatherNow.at(frame.time).gloom);
-        renderer.render(outsideFrame(frame, clouded, { state, fires: outdoorFires(frame), places: places.list(), mixed: mixer.mix({ ...frame, night }) }));
+        renderer.render(outsideFrame(frame, clouded, { state, places: places.list(), mixed: mixer.mix({ ...frame, night }) }));
         return 'outside';
       }
       renderer.clear();

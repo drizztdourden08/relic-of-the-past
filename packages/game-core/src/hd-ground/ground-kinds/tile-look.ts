@@ -18,7 +18,7 @@ const inkKind = (ink: number, sort: TileSort, { isGrass, isShade }: PaletteFacts
 
 const tallKind = (ink: number): number => (ink === INK.bladeGap ? KIND.grass : KIND.tall);
 
-const tileLook = (entries: Uint8Array, facts: PaletteFacts): TileLook => {
+const tileLook = (entries: Uint8Array, facts: PaletteFacts): Omit<TileLook, 'hash'> => {
   const all = entries.length, count = (...inks: number[]): number => entries.reduce((sum, ink) => sum + (inks.includes(ink) ? 1 : 0), 0);
   const grass = entries.reduce((sum, ink) => sum + (facts.isGrass[ink] ?? 0), 0);
   const hasBlades = count(INK.bladeLight) > 0, soil = count(INK.soil, INK.soilDark), edge = count(INK.edge);

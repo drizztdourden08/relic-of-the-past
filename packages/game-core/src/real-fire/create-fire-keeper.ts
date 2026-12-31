@@ -1,11 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { FADE_MS, GROW_MS, LONGEST_STEP_MS } from './real-fire.constants';
-import type { BurningFire, FireSpot } from './real-fire.type';
-
-interface FireKeeper {
-  light: (spots: readonly FireSpot[], isAtOnce: boolean) => void;
-  tick: (time: number) => readonly BurningFire[];
-}
+import type { BurningFire, FireKeeper } from './real-fire.type';
 
 const createFireKeeper = (): FireKeeper => {
   const fires = new Map<string, BurningFire & { isWanted: boolean }>();
@@ -29,4 +24,3 @@ const createFireKeeper = (): FireKeeper => {
 };
 
 export { createFireKeeper };
-export type { FireKeeper };

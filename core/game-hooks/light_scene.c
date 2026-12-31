@@ -8,7 +8,7 @@
 #include "light_scene_plain.h"
 #include "sprite_replace_table.h"
 
-uint8 g_light_scene_flags;
+uint16 g_light_scene_flags;
 
 enum {
   kHeader_Mask,
@@ -40,12 +40,17 @@ enum {
   kHeader_LinkLight,
   kHeader_FromArea,
   kHeader_IsFromBig,
+  kHeader_FrontShift,
   kHeader_Words,
 };
 
 enum {
   kModuleDungeon = 7,
   kModuleInterface = 14,
+  // The black circle that closes as Link leaves; the room is still the one he stands in.
+  kModuleCircle = 15,
+  // The fall through a hole outdoors; the room below is loaded before Link lands in it.
+  kModuleFall = 17,
 };
 
 // What the game itself does about the light of a room.
@@ -56,6 +61,24 @@ enum {
 };
 
 static int32 s_header[kHeader_Words];
+
+// The tasks of a room that slide a wall, and what the header says once the wall is out of the way.
+enum {
+  kTag_WallEast = 0x1c,
+  kTag_WallWest = 0x1d,
+  kFrontShift_Gone = 0x7fff,
+};
+
+static bool SlidesWall(uint8 tag) {
+  return tag == kTag_WallEast || tag == kTag_WallWest;
+}
+
+// A moving wall is drawn on a layer of its own that slides over the room. Its tiles keep their place in the
+// room's map, so the host needs the pixels it has moved. The game clears the task when the wall has arrived.
+static int32 FrontShift(void) {
+  const int32 moved = (int16)dung_floor_x_offs;
+  return moved == 0 || SlidesWall(dung_hdr_tag[0]) || SlidesWall(dung_hdr_tag[1]) ? moved : kFrontShift_Gone;
+}
 
 // The area Link stood in when the last screen change began. The picture of the change shows both.
 static void KeepFromArea(void) {
@@ -71,7 +94,8 @@ static int RoomLight(void) {
 
 static bool NamesRoom(void) {
   return (g_light_scene_flags & kLightScene_Rooms) && player_is_indoors
-      && (main_module_index == kModuleDungeon || main_module_index == kModuleInterface);
+      && (main_module_index == kModuleDungeon || main_module_index == kModuleInterface
+          || main_module_index == kModuleCircle || main_module_index == kModuleFall);
 }
 
 // Where and when the drawn picture is. Kept with the frame, because a loaded state changes the memory a
@@ -90,13 +114,14 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Facing] = link_direction_facing >> 1;
   s_header[kHeader_Darkness] = dung_want_lights_out ? overworld_fixed_color_plusminus : 0;
   s_header[kHeader_LinkLight] = GameHook_CarriesDarkRoomLight();
+  s_header[kHeader_FrontShift] = FrontShift();
   KeepFromArea();
 }
 
 // |flags| is a set of kLightScene_*; 0 ends the record and gives its memory back.
 EMSCRIPTEN_KEEPALIVE
 void WasmLightSceneArm(int flags) {
-  g_light_scene_flags = (uint8)flags;
+  g_light_scene_flags = (uint16)flags;
   ReplaceWatch_SetLight((flags & kLightScene_Record) != 0);
   if (!(flags & kLightScene_Record)) LightMask_Free();
   if ((flags & (kLightScene_Record | kLightScene_Entries)) != (kLightScene_Record | kLightScene_Entries)) LightEntries_Free();

@@ -15898,11 +15898,11 @@
           "y": 0,
           "width": 32,
           "height": 48,
-          "shape": "upright",
+          "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 0,
-          "rise": 14,
+          "front": 47,
+          "rise": 0,
           "flatTop": 0,
           "lift": 0
         }
@@ -17730,10 +17730,10 @@
           "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 7,
+          "front": 1,
           "rise": 0,
           "flatTop": 0,
-          "lift": 0
+          "lift": 4
         }
       ]
     },
@@ -17774,13 +17774,13 @@
           "y": 0,
           "width": 16,
           "height": 16,
-          "shape": "upright",
+          "shape": "block",
           "outline": "box",
           "material": "solid",
-          "front": 0,
-          "rise": 8,
+          "front": 1,
+          "rise": 0,
           "flatTop": 0,
-          "lift": 0
+          "lift": 4
         }
       ]
     },
@@ -21710,6 +21710,19 @@
         "1lsdcuq"
       ],
       "outline": [
+        "00399c00",
+        "007ffe00",
+        "7ffffffe",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "7ffffffe",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "7ffffffe",
+        "3ffffffc",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
@@ -21719,29 +21732,16 @@
         "ffffffff",
         "ffffffff",
         "ffffffff",
+        "fffffffe",
+        "fffffffc",
+        "fffffffc",
+        "fffffffe",
+        "fffffffe",
+        "fffffffe",
+        "fffffffe",
         "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff"
+        "fffffffe",
+        "fffffffc"
       ],
       "lamps": [],
       "parts": [
@@ -21952,6 +21952,14 @@
         "wfwtw9"
       ],
       "outline": [
+        "30fc3f0c",
+        "7bffffde",
+        "ffffffff",
+        "ffffffff",
+        "7ffffffe",
+        "3ffffffc",
+        "3ffffffc",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
@@ -21959,6 +21967,8 @@
         "ffffffff",
         "ffffffff",
         "ffffffff",
+        "7ffffffe",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
@@ -21966,24 +21976,14 @@
         "ffffffff",
         "ffffffff",
         "ffffffff",
+        "7ffffffe",
+        "3ffffffc",
+        "7ffffffe",
+        "7ffffffe",
+        "7ffffffe",
         "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff"
+        "7dffffbe",
+        "303ffc0c"
       ],
       "lamps": [],
       "parts": [
@@ -22013,22 +22013,22 @@
         "1f98pq4"
       ],
       "outline": [
+        "1c",
+        "7e",
+        "fe",
         "ff",
         "ff",
         "ff",
+        "7e",
+        "7c",
+        "7c",
+        "7f",
+        "7f",
+        "7f",
         "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff",
-        "ff"
+        "7f",
+        "1c",
+        "00"
       ],
       "lamps": [],
       "parts": [
@@ -25511,22 +25511,22 @@
         "2gyt6e"
       ],
       "outline": [
-        "00ff",
-        "00fe",
-        "00ff",
-        "00fe",
-        "00ff",
-        "00ff",
+        "0079",
+        "007b",
+        "007f",
+        "003f",
         "00ff",
         "00ff",
         "00ff",
-        "00ff",
-        "00ff",
-        "00ff",
-        "00ff",
-        "00ff",
-        "00ff",
-        "00ff"
+        "007f",
+        "001f",
+        "003f",
+        "005f",
+        "005f",
+        "000f",
+        "002f",
+        "0017",
+        "0000"
       ],
       "lamps": [],
       "parts": [
@@ -25693,6 +25693,19 @@
         "1lsdcuq"
       ],
       "outline": [
+        "e3e7e7c7",
+        "43ffffc2",
+        "3ffffffc",
+        "87ffffe1",
+        "77ffffee",
+        "07ffffe0",
+        "1ffffff8",
+        "bffffffd",
+        "ffffffff",
+        "ffffffff",
+        "7ffffffe",
+        "3ffffffc",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
@@ -25702,29 +25715,16 @@
         "ffffffff",
         "ffffffff",
         "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff"
+        "7ffffffe",
+        "3ffffffc",
+        "3ffffffc",
+        "7ffffffe",
+        "7ffffffe",
+        "7ffffffe",
+        "7ffffffe",
+        "ff7ffeff",
+        "7c781e3e",
+        "3061860c"
       ],
       "lamps": [],
       "parts": [
@@ -33766,7 +33766,43 @@
           "color": "#ffc46a"
         }
       ],
-      "levels": []
+      "levels": [
+        {
+          "level": null,
+          "runs": [
+            [
+              25,
+              56,
+              56
+            ],
+            [
+              55,
+              32,
+              32
+            ],
+            [
+              55,
+              82,
+              82
+            ],
+            [
+              67,
+              38,
+              38
+            ],
+            [
+              67,
+              54,
+              54
+            ],
+            [
+              67,
+              88,
+              88
+            ]
+          ]
+        }
+      ]
     },
     "93": {
       "screenId": 93,
@@ -38129,7 +38165,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38162,7 +38198,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "frost",
@@ -38195,7 +38231,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": {
           "field": "phase",
           "every": 1,
@@ -38243,7 +38279,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": {
           "field": "phase",
           "every": 1,
@@ -38293,7 +38329,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": {
           "field": "phase",
           "every": 1,
@@ -38347,7 +38383,7 @@
         "share": 0.6,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38380,7 +38416,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38413,7 +38449,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38446,7 +38482,7 @@
         "share": 0.6,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": null
       },
@@ -38474,7 +38510,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38507,7 +38543,7 @@
         "share": 0.5,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": null
       },
@@ -38536,7 +38572,7 @@
         "share": 0.8,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38602,7 +38638,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38635,7 +38671,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38668,7 +38704,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38701,7 +38737,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38734,7 +38770,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38767,7 +38803,7 @@
         "share": 0.45,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "soft",
@@ -38800,7 +38836,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38834,7 +38870,7 @@
         "share": 0.5,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",

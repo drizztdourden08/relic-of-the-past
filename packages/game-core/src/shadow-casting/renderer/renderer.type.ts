@@ -34,6 +34,7 @@ interface LitPlace {
   top: number;
   home: readonly [x: number, y: number];
   casts: readonly StandingCast[];
+  fires: readonly BurningFire[];
 }
 
 type LightColor = readonly [red: number, green: number, blue: number];
@@ -66,6 +67,7 @@ interface RoomLook {
 
 interface LightFrame {
   picture: TexImageSource;
+  isClean?: boolean;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
   goesOn?: boolean;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
@@ -76,7 +78,6 @@ interface LightFrame {
   room?: RoomLook;
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
-  fires?: readonly BurningFire[];
   weather: FrameWeather;
   clock: FrameClock;
   flame: FlameNow;
@@ -93,6 +94,7 @@ interface ShadowRenderer {
   setQuality: (quality: ShadowQuality) => void;
   resize: (width: number, height: number) => void;
   render: (frame: LightFrame) => void;
+  cover: (view: Pick<LightFrame, 'picture'> & { width: number; height: number }, mask: FrameMask) => void;
   clear: () => void;
   dispose: () => void;
 }

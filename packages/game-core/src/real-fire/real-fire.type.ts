@@ -30,6 +30,11 @@ interface BurningFire {
   size: number;
 }
 
+interface FireKeeper {
+  light: (spots: readonly FireSpot[], isAtOnce: boolean) => void;
+  tick: (time: number) => readonly BurningFire[];
+}
+
 interface FlameTile {
   number: number;
   x: number;
@@ -39,4 +44,4 @@ interface FlameTile {
   palette: number;
 }
 
-export type { BurningFire, FireBox, FireShape, FireSpot, FireTone, FireWay, FlameTile };
+export type { BurningFire, FireBox, FireKeeper, FireShape, FireSpot, FireTone, FireWay, FlameTile };

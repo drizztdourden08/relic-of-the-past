@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { RoomLight } from '@rotp/game-data';
+import { lightSwitches } from '../../light-switches';
+import { roomFires, withoutFire } from '../../real-fire';
 import type { AreaTiles } from '../area-tiles';
 import { emptyDraft, groundHeights, packScene, withSlopes } from '../height-scene';
 import type { GroundBase } from '../height-scene';
@@ -42,7 +44,7 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   markStandingFeet(draft.feet, levels, floor);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
   const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
-  return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }) }, base };
+  return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor }), fires: lightSwitches.realFire ? roomFires(tiles, work) : [] }, base };
 };
 
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
@@ -57,7 +59,9 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
   return known && isKnown ? packStep(work, levels, known) : heightStep(work, levels);
 };
 
-const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep =>
-  () => levelStep({ tiles, shown: shownTiles(tiles), ...sources }, known);
+const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep => () => {
+  const clean = lightSwitches.realFire ? withoutFire(tiles) : tiles;
+  return levelStep({ tiles: clean, shown: shownTiles(clean), ...sources }, known);
+};
 
 export { roomSceneInSteps };

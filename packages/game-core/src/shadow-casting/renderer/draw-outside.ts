@@ -39,7 +39,7 @@ const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly Show
   drawLive(renderer, frame, shown);
   drawPicture(renderer, frame, shown, { sun, mood, hasGround, hasSky, flash });
   drawWindows(renderer, frame, shown, sun);
-  for (const part of shown.filter(({ isGone }) => !isGone).slice(-1)) drawFires(renderer, frame, part);
+  for (const part of shown) drawFires(renderer, frame, part);
   drawGlow(renderer, inputs, frame.glows);
   for (const part of shown) drawDust(renderer, frame, { part, mood });
   drawAir(renderer, inputs);

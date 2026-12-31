@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { FireSpot } from '../../real-fire';
 import type { ShadowObject, ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
@@ -113,6 +114,7 @@ interface LightScene {
   windows: readonly SceneWindow[];
   glass: Uint8Array | null;
   added: Uint8Array | null;
+  fires?: readonly FireSpot[];
 }
 
 interface DeckSpan {
