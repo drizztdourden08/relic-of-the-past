@@ -8,7 +8,6 @@ import { writeKana } from './write-kana';
 
 const typeKanaKey = (view: FilesView, keyboard: KeyboardState, key: string): KeyboardState => {
   if (key === 'erase' && keyboard.pending !== '') return { ...keyboard, pending: keyboard.pending.slice(0, -1) };
-  if (key === 'shift' && keyboard.side === 'numbers') return keyboard;
   if (keyboard.pending === 'n') {
     writeKana(view, keyboard, NASAL);
     if (KEYS_AT_THE_CURSOR.has(key)) return { ...keyboard, pending: '' };

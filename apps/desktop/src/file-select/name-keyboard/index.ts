@@ -1,6 +1,5 @@
 /* @layer renderer-hud @kind barrel */
 export { actOnKey } from './act-on-key';
-export { hasKana } from './has-kana';
 export { isNameEmpty } from './is-name-empty';
 export { keyboardEntries } from './keyboard-entries';
 export { FRESH_KEYBOARD } from './name-keyboard.constants';
