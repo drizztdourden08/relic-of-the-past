@@ -2129,6 +2129,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:connection.deathLink': Record<never, never>;
     'randomizer:connection.check': Record<never, never>;
     'randomizer:connection.reachable': Record<never, never>;
+    'randomizer:connection.slotAccepted': Record<never, never>;
     'randomizer:connection.checking': Record<never, never>;
     'randomizer:notice.own-check': { item: string | number };
     'randomizer:notice.item-received': { item: string | number; player: string | number };
@@ -2198,6 +2199,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:probe.invalid-url': { detail: string | number };
     'randomizer:probe.timed-out': { seconds: string | number };
     'randomizer:probe.closed': Record<never, never>;
+    'randomizer:probe.slot-timed-out': { seconds: string | number };
+    'randomizer:probe.slot-closed': Record<never, never>;
+    'randomizer:probe.slot-data': Record<never, never>;
     'randomizer:probe.no-game': { version: string | number; game: string | number };
     'randomizer:lobby.failure.closed-early': Record<never, never>;
     'randomizer:lobby.failure.connection-failed': { server: string | number };
@@ -14492,6 +14496,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:runRefused.stateLoad': Record<never, never>;
     'views-game-session:runRefused.turbo': Record<never, never>;
     'views-game-session:runRefused.seedMissing': Record<never, never>;
+    'views-game-session:missingItems.handedBack': { items: string | number };
+    'views-game-session:missingItems.smallKeys': { places: string | number };
     'views-game-session:seedRefused.message': { tables: string | number };
     'views-game-session:seedRefused.whole': Record<never, never>;
     'views-game-session:seedRefused.table.items': Record<never, never>;
