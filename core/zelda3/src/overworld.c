@@ -14,6 +14,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "companions.h"
+#include "handheld/ground_finds.h"
 #include "handheld/tool_reach.h"
 
 const uint16 kOverworld_OffsetBaseX[64] = {
@@ -710,6 +711,7 @@ void ResetAncillaAndCutscene() {  // 829e6e
 
 void Module09_Overworld() {  // 82a475
   kOverworldSubmodules[submodule_index]();
+  GameHook_SparklingRock();
 
   int bg2x = BG2HOFS_copy2;
   int bg2y = BG2VOFS_copy2;
@@ -2124,6 +2126,7 @@ void Overworld_HandleOverlaysAndBombDoors() {  // 82ef29
   }
   GbaAlttp_ApplyPyramidEntrance();
   GameHook_MazeFieldApply(dung_bg2, overworld_screen_index);
+  GameHook_AreaMayHaveSparkle();
 }
 
 void TriggerAndFinishMapLoadStripe_Y(int n) {  // 82ef7a

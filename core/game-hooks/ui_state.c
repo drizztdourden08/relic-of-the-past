@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "handheld/keep_both.h"
 #include "seed_goal.h"
 
 // ─── Game UI State Export ───
@@ -179,7 +180,7 @@ int WasmGetGameUIState(void) {
 
   // ─── Byte 134: 1 while the wallet grows by upgrades (a Custom wallet ladder) ───
   b[134] = GameHook_WalletUpgrades() ? 1 : 0;
-  b[135] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
+  b[135] = SharedSlots_ForHost();
   b[136] = (link_state_bits & kLinkStateBit_Holding) ? 1 : 0;
   b[137] = ItemIsHeldUp() ? 1 : 0;
 

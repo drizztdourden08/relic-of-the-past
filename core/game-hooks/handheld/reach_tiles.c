@@ -8,16 +8,21 @@
  * (0x08121e5c) hand it the tile under their middle once a frame. What lies hidden under the tile comes
  * out as it does when Link lifts it.
  */
+#include "ground_finds.h"
 #include "tool_reach.h"
 
 #include "src/ancilla.h"
+#include "src/assets.h"
 #include "src/overworld.h"
 #include "src/sprite.h"
 #include "src/tile_detect.h"
 #include "src/variables.h"
 #include "src/zelda_rtl.h"
 
-enum { kHand_Hammer = 2, kHand_Powder = 0x40, kPosition_Shovel = 1, kTileMask = 0xf };
+enum { kHand_Hammer = 2,
+       kHand_Powder = 0x40,
+       kPosition_Shovel = 1,
+       kTileMask = 0xf };
 
 typedef struct BreakableTile {
   uint16 tile, left;
@@ -39,8 +44,7 @@ static const BreakableTile *BreakableOf(uint16 tile) {
 }
 
 static uint16 PosOf(uint16 x, uint16 y) {
-  return ((y - overworld_offset_base_y) & overworld_offset_mask_y) * 8 +
-    (((x >> 3) - overworld_offset_base_x) & overworld_offset_mask_x);
+  return ((y - overworld_offset_base_y) & overworld_offset_mask_y) * 8 + (((x >> 3) - overworld_offset_base_x) & overworld_offset_mask_x);
 }
 
 static void ClearTile(const BreakableTile *found, uint16 pos, Point16U corner) {
@@ -70,6 +74,7 @@ static ReachTool ToolInHand(void) {
 bool GameHook_ToolBreaksTile(uint16 *attr, uint16 x, uint16 y) {
   if (link_position_mode == kPosition_Shovel)
     return false;
+  if (link_item_in_hand == 0) SparklingRock_Struck(PosOf(x * 8, y));
   uint16 tile = GetMap16toMap8Table()[overworld_tileattr[PosOf(x * 8, y) >> 1] * 4 + ((y & 8) >> 2) + (x & 1)];
   if (!ItemReach_BreakTile(ToolInHand(), x * 8, y))
     return false;

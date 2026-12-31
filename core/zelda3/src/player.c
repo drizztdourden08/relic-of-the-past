@@ -16,6 +16,7 @@
 #include "game_hooks.h"
 #include "message_items.h"
 #include "gba_alttp.h"
+#include "handheld/ground_finds.h"
 #include "handheld/tool_reach.h"
 #include "handheld/shovel.h"
 
@@ -2728,6 +2729,7 @@ void LinkItem_Shovel() {  // 87a32c
       AncillaAdd_ShovelDirt(23, 0); // shovel dirt
       if (is_archer_or_shovel_game)
         DiggingGameGuy_AttemptPrizeSpawn();
+      GameHook_ShovelFinds();
       Ancilla_Sfx2_Near(18);
     }
   }

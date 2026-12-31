@@ -5,9 +5,12 @@
 #include "tool_reach.h"
 
 #include "src/player.h"
+#include "src/tile_detect.h"
 #include "src/variables.h"
 
-enum { kUnderLinkStep = 5, kFeetX = 8, kFeetY = 20 };
+enum { kUnderLinkStep = 5,
+       kFeetX = 8,
+       kFeetY = 20 };
 
 void GameHook_SpinCutsUnder(void) {
   if (step_counter_for_spin_attack != kUnderLinkStep || !Handheld(kHandheld_SpinCutsUnderLink))

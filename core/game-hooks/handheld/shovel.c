@@ -12,7 +12,9 @@
 #include "src/sprite.h"
 #include "src/variables.h"
 
-enum { kItem_Shovel = 2, kFacing_Down = 2, kThrow = 22, kTileMask = 0xf };
+enum { kFacing_Down = 2,
+       kThrow = 22,
+       kTileMask = 0xf };
 
 typedef struct Offset {
   int8 x, y;

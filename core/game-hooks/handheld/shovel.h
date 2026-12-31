@@ -5,6 +5,8 @@
 
 #include "src/types.h"
 
+enum { kItem_Shovel = 2 };  // the row of the Shovel in TileDetect_MainHandler
+
 /** True while a dig goes up or down and not to the side. */
 bool Handheld_DigsUpOrDown(void);
 
