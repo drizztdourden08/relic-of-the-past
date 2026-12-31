@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightFrame } from '../renderer';
+import { bladeFrame } from './blade-frame';
 import { frameState } from './frame-state';
 import type { LiveFrame, RoomParts } from './live-scene.type';
 import { movedLamps } from './moved-lamps';
@@ -9,7 +10,7 @@ import { roomPlaces } from './room-places';
 const roomFrame = (frame: LiveFrame, { room, hour, state, mixed }: RoomParts): LightFrame => {
   const { core, view, flame, time } = frame;
   return {
-    picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox, mask: core.mask, mood: null,
+    blade: bladeFrame(frame), picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox, mask: core.mask, mood: null,
     room: { ...roomLook(frame, room, { hour, flames: state.flames }), waterOver: view.waterOver, movedLamps: state.scene ? movedLamps(state, room) : [] }, flame, time, strength: state.strength,
     places: roomPlaces(frame, state), ...mixed, ...frameState(core, hour),
   };

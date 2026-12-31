@@ -5,6 +5,7 @@ import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shado
 import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { FlameNow, FlameWish } from '../flame-sway';
+import type { BladeNow, BladeWish } from '../../sword-glow';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer, WaterOver } from '../renderer';
@@ -22,12 +23,19 @@ interface LiveView {
   goesOn: boolean;
 }
 
+interface SwordFrame {
+  wish: BladeWish;
+  colors: { entries: Uint8Array; palette: Uint16Array } | null;
+}
+
 interface LiveFrame {
   clock: ClockSetting;
   project: ShadowCastingProject;
   core: CoreLightFrame;
   view: LiveView;
   flame: FlameNow;
+  sword?: SwordFrame | null;
+  blade?: BladeNow | null;
   time: number;
 }
 
@@ -135,6 +143,6 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  Arrival, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
-  OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
+  Arrival, FreshTiles, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
+  OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story, SwordFrame,
 };

@@ -9,7 +9,7 @@ export type { FlameWish } from './flame-sway';
 export { buildLightScene, openGround, outlineHas, screenObjects } from './height-scene';
 export type { LightScene } from './height-scene';
 export { createLiveScene, pickMood } from './live-scene';
-export type { LitWhere, LiveScene } from './live-scene';
+export type { LitWhere, LiveScene, SwordFrame } from './live-scene';
 export { findObjects, tileKey } from './object-finding';
 export type { FoundObject } from './object-finding';
 export { createShadowRenderer, STILL_FRAME } from './renderer';

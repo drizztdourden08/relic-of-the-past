@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { doorInputs } from './door-inputs';
+import { drawBlade } from './draw-blade';
 import { drawFires } from './draw-fires';
 import { drawGlow } from './draw-glow';
 import { drawRoomPart } from './draw-room-part';
@@ -15,6 +16,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
   for (const [at, part] of shown.entries()) drawRoomPart(renderer, frame, part, { look, isFirst: at === 0 });
   for (const part of shown) drawFires(renderer, frame, part);
   drawGlow(renderer, doorInputs(renderer, frame, shown), frame.glows);
+  drawBlade(renderer, frame);
 };
 
 export { drawRoom };

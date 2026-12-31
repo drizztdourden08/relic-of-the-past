@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { BladeNow } from '../../sword-glow';
 import type { GlowEffect } from '../../entity-light-types';
 import type { Sway } from '../flame-sway';
 import type { ShadowQuality } from './renderer.type';
@@ -27,6 +28,12 @@ interface SpriteGlow {
   color: string;
   strength: number;
   effect: GlowEffect;
+}
+
+interface FrameBlade {
+  now: BladeNow;
+  world: readonly [x: number, y: number];
+  isCalm: boolean;
 }
 
 interface FrameWeather {
@@ -92,5 +99,5 @@ interface PixelPart {
 
 export type {
   GapInputs, PixelPart,
-  FrameClock, FrameFlash, FrameLight, FrameWeather, LiveWish, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
+  FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, LiveWish, PlacedLight, PlainPicture, ReachedLight, ShadowPicks, SpriteGlow,
 };

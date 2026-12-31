@@ -19,6 +19,9 @@ const frameLight = ({ light, fade }: KeptLight, kind: LightKind, sway: Sway): Fr
   way: light.way ?? [0, 0], lean: light.way ? kind.lean : 0, castsShadows: kind.castsShadows, carrier: light.carrier, isItself: light.isItself, isPlain: light.isPlain,
 });
 
+const fadeOf = ({ light, fade }: KeptLight, isWanted: boolean, step: number): number =>
+  Math.min(1, Math.max(0, fade + (isWanted ? step * (light.quickness ?? 1) : -step)));
+
 const createLightMixer = (makers = LIGHT_SOURCES): LightMixer => {
   const sources = makers.map((make) => make());
   const kept = new Map<string, KeptLight>();
@@ -43,7 +46,7 @@ const createLightMixer = (makers = LIGHT_SOURCES): LightMixer => {
       lastTime = time;
       for (const light of lights) if (wanted.has(light.id) || kept.has(light.id)) kept.set(light.id, { light, fade: kept.get(light.id)?.fade ?? 0 });
       for (const [id, entry] of kept) {
-        entry.fade = Math.min(1, Math.max(0, entry.fade + (wanted.has(id) ? step : -step)));
+        entry.fade = fadeOf(entry, wanted.has(id), step);
         if (entry.fade === 0 && !wanted.has(id)) kept.delete(id);
       }
       return {
