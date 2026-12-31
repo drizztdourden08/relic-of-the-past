@@ -1,19 +1,19 @@
 /* @layer shared-game @kind logic */
-import type { Message, Text } from '@drizztdourden08/brock-core/i18n';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { gbaText } from './gba-texts';
-import { GBA_SWITCHES, TECHNIQUE_OFF } from './gba.constants';
+import { GBA_SWITCHES, RIDDLE_COUNT, TECHNIQUE_OFF } from './gba.constants';
 import type { BlockSetting } from '../setting-pattern';
 
-const words = (name: 'none' | 'technique' | 'riddles', params?: Message['params']): Message =>
-  ({ key: `randomizer-world:block.gba.preview.${name}`, ...(params === undefined ? {} : { params }) });
-
 const gbaPreview = ({ common }: BlockSetting): readonly Text[] => {
+  const { technique, riddles, riddle_items: items } = common;
+  const most = technique === 'riddles' ? RIDDLE_COUNT - 1 : RIDDLE_COUNT;
   const lines: Text[] = [
-    ...(common.technique === TECHNIQUE_OFF ? [] : [words('technique', { way: String(common.technique) })]),
-    ...(common.riddles === true ? [words('riddles', { count: Number(common.riddle_items) })] : []),
+    ...(technique === TECHNIQUE_OFF ? [] : [msg('randomizer-world:block.gba.preview.technique', { way: String(technique) })]),
+    ...(riddles === true ? [msg('randomizer-world:block.gba.preview.riddles', { count: Math.min(Number(items), most) })] : []),
     ...GBA_SWITCHES.filter(([key]) => common[key] === true).map(([key]) => gbaText(`${key}.help`)),
   ];
-  return lines.length === 0 ? [words('none')] : lines;
+  return lines.length === 0 ? [msg('randomizer-world:block.gba.preview.none')] : lines;
 };
 
 export { gbaPreview };
