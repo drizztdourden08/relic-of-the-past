@@ -30,7 +30,8 @@ const PauseWord = ({ word, px, spritesBase }: PauseWordProps) => {
       {glyphs.map((glyph, index) => {
         const width = px * glyph.columns;
         if (!glyph.stem) return <HudBox key={index} style={{ width, height: px }} />;
-        const letter = <HudImage key={index} src={`${spritesBase}${letterFile(glyph.stem, art)}.png`} width={width} height={px} block pixelated />;
+        const src = `${spritesBase}${letterFile(glyph.stem, art)}.png`;
+        const letter = <HudImage key={index} src={src} width={width} height={px} block pixelated />;
         if (!glyph.mark) return letter;
         return (
           <HudBox key={index} layout="relative" style={{ width, height: px }}>

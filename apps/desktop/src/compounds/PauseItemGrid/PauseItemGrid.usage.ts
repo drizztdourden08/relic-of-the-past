@@ -19,7 +19,7 @@ import { PauseItemGrid } from '@app/compounds/PauseItemGrid';
 
 const Mounted = (props: ComponentProps<typeof PauseItemGrid>) => <PauseItemGrid {...props} />;
 `,
-  propsHash: '920f1d9821d7308d',
+  propsHash: '7d9eaea644d51efd',
 } satisfies ComponentUsage;
 
 export { usage };

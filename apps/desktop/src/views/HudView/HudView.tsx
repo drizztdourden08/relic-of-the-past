@@ -10,7 +10,9 @@ import { HudLeftCluster } from './sub-components/HudLeftCluster';
 import type { HudViewProps } from './HudView.type';
 
 const HudView = ({ slideTransform, slideTransition }: HudViewProps = {}) => {
-  const { heartMode, magicMode, countLayout, countdownStyle, ratio, customW, customH, showMaxInYellow, originalLook } = useHudSettingsStore();
+  const {
+    heartMode, magicMode, countLayout, countdownStyle, ratio, customW, customH, showMaxInYellow, originalLook,
+  } = useHudSettingsStore();
   const { containerRef, scale, hudWidth } = useHudScale({ ratio, customW, customH });
   const { data, config } = useHud(scale);
   const { spritesBase } = config;
