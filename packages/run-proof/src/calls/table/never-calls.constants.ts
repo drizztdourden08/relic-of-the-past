@@ -18,7 +18,7 @@ const NEVER_CALLS: readonly string[] = [
   'WasmTriggerNpcCheck', 'WasmTriggerNpcCheckAssigned', 'WasmTriggerOverworldCheck',
   'WasmFluidClimb', 'WasmFluidClimbSize', 'WasmFluidCloseBorder', 'WasmFluidCover', 'WasmFluidFrame', 'WasmFluidGroundBuffer', 'WasmFluidHiddenFrames', 'WasmFluidInfo', 'WasmFluidLightBegin',
   'WasmFluidLightPlace', 'WasmFluidLightPlane', 'WasmFluidLightRoom', 'WasmFluidMemoryEnd', 'WasmFluidOwnFigures', 'WasmFluidParts', 'WasmFluidSleepBudget',
-  'WasmFluidSleepFrame', 'WasmFluidSleepGround', 'WasmFluidSleepHere', 'WasmFluidSleepInArea', 'WasmFluidUnder', 'WasmFluidUnderReady',
+  'WasmFluidSleepFrame', 'WasmFluidSleepGround', 'WasmFluidSleepHere', 'WasmFluidSleepInArea', 'WasmFluidSleepInRoom', 'WasmFluidSleepPart', 'WasmFluidSides', 'WasmFluidUncover', 'WasmFluidUnder', 'WasmFluidUnderReady',
 ];
 
 export { NEVER_CALLS };

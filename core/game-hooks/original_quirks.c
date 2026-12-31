@@ -22,7 +22,7 @@ enum {
 };
 
 int GameHook_PadDirections(int inputs) {
-  inputs = Mods_FrameStart(inputs);
+  inputs = GameHook_FluidPad(Mods_FrameStart(inputs));
   if (OriginalQuirks_WantedByte() & kOriginalQuirk_OppositeDirections)
     return inputs;
   if ((inputs & kPad_UpDown) == kPad_UpDown)

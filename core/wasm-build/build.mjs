@@ -26,7 +26,7 @@ const snesSrcs = [
 
 const hookSrcs = [
   'mods/mod_gate', 'mods/mod_hooks', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'corrected_tiles', 'seam_pieces', 'seam_colors', 'seam_mist', 'corrected_tiles_draw', 'corrected_tiles_area', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
-  'fluid/fluid_world', 'fluid/smoke', 'fluid/smoke_cover', 'fluid/smoke_picture', 'fluid/fluid_view', 'fluid/fluid_under', 'fluid/fluid_sleep', 'fluid/fluid_left', 'fluid/fluid_return', 'fluid/fluid_sound', 'fluid/fluid_host', 'fluid/fluid_light', 'fluid/fluid_cover', 'fluid/fluid_door', 'fluid/fluid_room_view', 'fluid/fluid_room', 'fluid/fluid_stairs', 'fluid/fluid_player', 'stream_frame',
+  'fluid/fluid_world', 'fluid/smoke', 'fluid/smoke_cover', 'fluid/smoke_picture', 'fluid/fluid_view', 'fluid/fluid_under', 'fluid/fluid_sleep', 'fluid/fluid_left', 'fluid/fluid_return', 'fluid/fluid_sound', 'fluid/fluid_host', 'fluid/fluid_light', 'fluid/fluid_cover', 'fluid/fluid_door', 'fluid/fluid_room_view', 'fluid/fluid_room', 'fluid/fluid_sight', 'fluid/fluid_veil', 'fluid/fluid_stairs', 'fluid/fluid_player', 'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
   'state_queries_tables', 'state_queries_rooms', 'state_queries_room_exits',

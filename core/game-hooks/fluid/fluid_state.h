@@ -26,7 +26,7 @@ uint32 Fluid_ShownFrames(void);  // frames of the game a player has seen
 
 // fluid_view.c
 bool Fluid_BorderIsOpen(int from, int to);
-void Fluid_ViewPlace(int *x, int *y);  // top left corner of the 256 x 224 picture in the world
+void Fluid_ViewPlace(int *x, int *y);  // top left corner of the 256 x 224 picture in the world: the player's own view, or the game's
 void Fluid_ViewSet(int x, int y);
 bool Fluid_MovesView(void);
 bool Fluid_ViewIsKnown(void);
@@ -80,6 +80,7 @@ bool Fluid_RunDoor(int *shift_x, int *shift_y);
 // fluid_room.c
 bool Fluid_RoomBegins(void);
 void Fluid_RunRoom(int *shift_x, int *shift_y);
+int Fluid_WalkedFrom(void);  // the side of the new room he came in by (kFluid_Right and so on)
 bool Fluid_IsWalkingIn(void);
 
 // fluid_stairs.c
@@ -101,6 +102,7 @@ void Fluid_HidePlayer(bool hidden);
 // fluid_room_view.c
 bool Fluid_LayRoom(void);
 void Fluid_NoteRoomView(void);     // each frame of play: what part of the room is shown
+uint16 Fluid_PlaceBefore(void);    // where the last frame of play was
 void Fluid_RestoreRoomView(void);  // as it was before the change of rooms began
 
 // fluid_sound.c

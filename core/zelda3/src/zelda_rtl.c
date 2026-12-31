@@ -224,7 +224,7 @@ static void BuildOverworldWorldTilemap(bool specialArea) {
   // a hard coloured line across the foot of the screen; repeating the row above makes it continue the
   // terrain, which is what the hardware's overscan hid.
   int lastRow = offY + bh - 1;
-  if (lastRow >= 0)
+  if (lastRow >= 0 && !Fluid_On(kFluid_Land))
     for (int ry = lastRow + 1; ry < h; ry++)
       memcpy(bg->world + (size_t)ry * w, bg->world + (size_t)lastRow * w, (size_t)w * sizeof(uint16));
   GameHook_WorldRowsPastCameraRange(bg->world, w, h);  // world_range_rows.c

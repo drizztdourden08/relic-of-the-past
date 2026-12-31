@@ -6,10 +6,11 @@
 #include "../game_hooks_internal.h"
 #include "src/dungeon.h"
 #include "src/sprite.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kSub_FatStairs = 0x06, kSub_Spiral = 0x0e, kSub_StraightUp = 0x12, kSub_StraightDown = 0x13,
-       kStairsCap = 600, kMostPoses = 320, kShown = 90, kOpenFrames = 40, kZoom = 14, kGoesDown = 4, kFeetY = 16 };
+       kStairsCap = 600, kMostPoses = 320, kShown = 90, kStepLoaded = 3, kOpenFrames = 40, kZoom = 14, kGoesDown = 4, kFeetY = 16,
+       kPadWays = 0xf0, kInside = 32 };
 
 typedef struct {
   int count, turn, step, steps;  // poses, the first one on the new floor, shown frames so far and in all
@@ -17,7 +18,7 @@ typedef struct {
 } Climb;
 
 static Climb s_climb;
-static int s_view_x, s_view_y;
+static int s_view_x, s_view_y, s_pad, s_dead_way;
 
 bool Fluid_StairsBegin(void) {
   if (!Fluid_On(kFluid_Stairs) || main_module_index != MODULE_DUNGEON || subsubmodule_index != 0) return false;
@@ -38,22 +39,34 @@ static void NoteStep(bool is_new) {
 }
 
 bool Fluid_RunStairs(int *shift_x, int *shift_y) {
-  const uint8 stairs = submodule_index, room = (uint8)dungeon_room_index;
+  const uint8 stairs = submodule_index;
   const bool down = which_staircase_index & kGoesDown;
   s_climb.count = s_climb.step = s_climb.steps = 0, s_climb.turn = -1;
+  if (stairs == kSub_Spiral) s_dead_way = s_pad & kPadWays;
   Fluid_ViewPlace(&s_view_x, &s_view_y);
   for (int i = 0; i < kStairsCap && main_module_index == MODULE_DUNGEON && submodule_index == stairs; i++) {
     ZeldaRunFrame(0);
-    NoteStep((uint8)dungeon_room_index != room);
+    NoteStep(submodule_index != stairs || subsubmodule_index >= kStepLoaded);
   }
   if (main_module_index != MODULE_DUNGEON || s_climb.turn <= 0) return false;
   const int turn = s_climb.turn;
   *shift_x = PoseX(turn) - PoseX(turn - 1), *shift_y = PoseY(turn) - PoseY(turn - 1);
   s_view_x += *shift_x, s_view_y += *shift_y;
   s_climb.steps = FluidMin(s_climb.count, kShown);
-  Fluid_CoverStart(&(FluidCover){ .x = PoseX(turn) + kFluid_FeetX, .y = PoseY(turn) + kFeetY,
+  // A straight stair begins below the wall, where the new floor has nothing to show yet.
+  const FluidRect part = Fluid_ShownPart();
+  const int x = clampi(PoseX(turn) + kFluid_FeetX, part.x + kInside, part.x + part.w - kInside), y = clampi(PoseY(turn) + kFeetY, part.y + kInside, part.y + part.h - kInside);
+  Fluid_CoverStart(&(FluidCover){ .x = x, .y = y,
                                   .delay = turn * s_climb.steps / s_climb.count, .frames = kOpenFrames, .zoom = down ? kZoom : -kZoom });
   return true;
+}
+
+int GameHook_FluidPad(int inputs) {
+  if (Fluid_IsHidden() || Fluid_IsSleeping()) return inputs;
+  s_pad = inputs;
+  s_dead_way &= inputs;
+  if (inputs & kPadWays & ~s_dead_way) s_dead_way = 0;
+  return inputs & ~s_dead_way;
 }
 
 bool Fluid_IsClimbing(void) { return s_climb.step < s_climb.steps; }

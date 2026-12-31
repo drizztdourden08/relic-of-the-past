@@ -6,7 +6,7 @@
 #include "../light_scene.h"
 #include <math.h>
 #include <stdlib.h>
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12 };
 
@@ -54,7 +54,7 @@ static bool IsPlayer(uint8 owner) {
 
 // While the cover lies there, every line notes which figure painted a pixel, so the player stays above it.
 void GameHook_FluidCoverBegin(void) {
-  if (Fluid_IsCovered() && g_light_owner_line == NULL) g_light_owner_line = s_owner;
+  if ((Fluid_IsCovered() || Fluid_VeilIsOn()) && g_light_owner_line == NULL) g_light_owner_line = s_owner;
 }
 
 void GameHook_FluidCoverSprites(void) {
@@ -71,6 +71,8 @@ static bool IsHud(uint16 shown) {
   return priority == 1 || priority == 3 || priority == 15;
 }
 
+bool Fluid_StandsAbove(uint16 shown, const uint8 *owner) { return IsHud(shown) || (owner != NULL && IsPlayer(*owner)); }
+
 static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
   uint32 out = 0;
   for (int shift = 0; shift < 24; shift += 8) {
@@ -80,8 +82,7 @@ static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
   return out;
 }
 
-// One finished line of the picture. |row| counts from the top of the frame.
-void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
+static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row) {
   if (s_open || Fluid_IsSleeping() || s_cover == NULL || row < 0 || row >= s_height) return;
   const Ppu *ppu = g_zenv.ppu;
   if (s_width != 256 + 2 * ppu->extraLeftRight) return;
@@ -95,13 +96,20 @@ void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
   int middle_x = s_now.x - view_x + ppu->extraLeftRight, middle_y = s_now.y - view_y + ppu->extraTopBottom;
   int old_row = middle_y + (int)((row - middle_y) / scale);
   float dy = (float)(row - middle_y) * 1.15f;
-  const uint32 *old = old_row >= 0 && old_row < s_height ? s_cover + (size_t)old_row * s_width : NULL;
-  const uint8 *owner = g_light_owner_line != NULL ? g_light_owner_line + kPpuExtraLeftRight - ppu->extraLeftRight : NULL;
+  const uint32 *old = s_cover + (size_t)clampi(old_row, 0, s_height - 1) * s_width;
   for (int i = 0; i < s_width; i++) {
-    if (IsHud(shown[kPpuExtraLeftRight - ppu->extraLeftRight + i]) || (owner != NULL && IsPlayer(owner[i]))) continue;
+    if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
     float dx = (float)(i - middle_x);
     int from = middle_x + (int)(dx / scale);
     int share = (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
-    if (share < kFull) line[i] = Mix(line[i], old != NULL && from >= 0 && from < s_width ? old[from] : 0, share, dark);
+    if (share < kFull) line[i] = Mix(line[i], old[clampi(from, 0, s_width - 1)], share, dark);
   }
+}
+
+// One finished line of the picture. |row| counts from the top of the frame.
+void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
+  const int first = kPpuExtraLeftRight - g_zenv.ppu->extraLeftRight;
+  const uint8 *owner = g_light_owner_line != NULL ? g_light_owner_line + first : NULL;
+  if (Fluid_VeilIsOn()) Fluid_VeilLine(line, shown + first, owner, row);
+  CoverLine(line, shown + first, owner, row);
 }

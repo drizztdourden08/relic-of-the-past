@@ -8,13 +8,16 @@
 #include "src/overworld.h"
 #include "src/sprite.h"
 #include "../dev_teleport.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
-enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2, kSpiralStairs = 0x0e };
+enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2, kSpiralStairs = 0x0e,
+       kBeforeRight = 472, kBeforeLeft = 24, kBeforeDown = 460, kBeforeUp = 20, kMostSteps = 40, kMostLoading = 400 };
 
 static int s_sleep, s_walked;
+static int32 s_part[4];
+static bool s_loading;  // the copy is on its way, and no part of the fluid world acts in it
 
-bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No; }
+bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No || s_loading; }
 
 static void CameraToView(void) {
   if (player_is_indoors) return;
@@ -102,6 +105,39 @@ int WasmFluidSleepInArea(int area, int x, int y) {
   for (int i = 0; i < kFramesToStand; i++) ZeldaRunFrame(0);
   return kDevTp_Ok;
 }
+
+// Where the player stands to walk out on a side, |way| the first cell of the doorway along it.
+static void StandInWay(int side, int way, int *x, int *y) {
+  const int along = way * 8;
+  *x = side == kFluid_Right ? kBeforeRight : side == kFluid_Left ? kBeforeLeft : along;
+  *y = side == kFluid_Down ? kBeforeDown : side == kFluid_Up ? kBeforeUp : along - 8;
+}
+
+// Brings this copy into the room behind the doorway on |side| that the player sees: he walks through it here, by
+// the game's own rules, with nobody in his way. Gives back the room, or -1.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepInRoom(int side) {
+  static const uint8 kPress[kFluid_Sides] = { 128, 64, 32, 16 }, kFacing[kFluid_Sides] = { 3, 2, 1, 0 };
+  int x, y, frames = 0;
+  g_wanted_gate_words[0] |= kFeatures0_DeveloperTools;
+  s_sleep = kSleep_No, s_loading = true;
+  memset(sprite_state, 0, kFluid_Sprites);
+  StandInWay(side, Fluid_WayOf(side), &x, &y);
+  if (WasmDevPlaceLink(x, y, kFacing[side], kDevTpFlag_Force | (link_is_on_lower_level ? kDevTpFlag_LayerLower : kDevTpFlag_LayerUpper)) != kDevTp_Ok) return -1;
+  for (; frames < kMostSteps && submodule_index == 0; frames++) ZeldaRunFrame(kPress[side]);
+  if (main_module_index != MODULE_DUNGEON || submodule_index != 2) return -1;
+  for (; frames < kMostLoading && submodule_index != 0; frames++) ZeldaRunFrame(0);
+  s_loading = false;
+  if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return -1;
+  FluidRect part = Fluid_ShownPart();
+  s_part[0] = part.x, s_part[1] = part.y, s_part[2] = part.w, s_part[3] = part.h;
+  FallAsleep(kSleep_Ahead);
+  return kFluid_RoomPlace | dungeon_room_index;
+}
+
+// What of the room may be shown: left, top, width and height in pixels of the world.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepPart(void) { return (int)(uintptr_t)s_part; }
 
 // One shown frame of the sleeping place, |frames| further on, seen from (x, y); draws it into |pixels|.
 EMSCRIPTEN_KEEPALIVE

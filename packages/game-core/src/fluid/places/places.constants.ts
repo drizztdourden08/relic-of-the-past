@@ -16,7 +16,7 @@ const FIGURE_WORDS = 12;
 const ACROSS_WORDS: readonly number[] = [4, 5, 9, 10];
 const DOWN_WORDS: readonly number[] = [6, 7, 8];
 
-const MOST_PICTURE_BYTES = 1024 * 544 * PIXEL;
+const MOST_PICTURE_BYTES = 1024 * 992 * PIXEL;
 
 const ROOM_PLACES = 0x1000;
 const ROOMS_ACROSS = 16;

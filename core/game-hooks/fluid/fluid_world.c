@@ -5,7 +5,7 @@
 // pictures.
 #include "../game_hooks_internal.h"
 #include "src/overworld.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kGridCells = 256, kUnknownGround = 0xffff, kCrossCap = 400, kStickPixels = 4, kFarTrigger = 484, kFarExtraX = 4,
        kSlopeFirst = 0x10, kSlopeEnd = 0x1c, kScreensAcross = 8 };
@@ -138,7 +138,7 @@ static void RunHiddenChange(void) {
 static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   int x = 0, y = 0;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
-  AskHostToKeepPlace(Fluid_PlaceNow());
+  AskHostToKeepPlace(Fluid_PlaceBefore());
   s_hidden = true;
   bool through = run(&x, &y);
   s_hidden = false;
@@ -152,12 +152,16 @@ static void RunHiddenRoom(void) {
   int x = 0, y = 0;
   bool changes = submodule_index == 2;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
-  if (changes) AskHostToKeepPlace(kFluid_RoomPlace | dungeon_room_index_prev);
+  if (changes) AskHostToKeepPlace(Fluid_PlaceBefore());
   s_hidden = true;
   Fluid_RunRoom(&x, &y);
   s_hidden = false;
   Fluid_SoundAfterChange();
-  if (changes) TellHostOfArrival(x, y);
+  if (!changes) return;
+  FluidRect left = Fluid_PartBefore();
+  left.x += x, left.y += y;
+  Fluid_SightEnter(Fluid_WalkedFrom(), left);
+  TellHostOfArrival(x, y);
 }
 
 // The switches are taken over only where no change runs, so none is ever left half way.
@@ -182,6 +186,7 @@ void GameHook_FluidAfterFrame(void) {
   else if (Fluid_DoorBegins()) RunHiddenCover(Fluid_RunDoor);
   else if (Fluid_RoomBegins()) RunHiddenRoom();
   else if (Fluid_StairsBegin()) RunHiddenCover(Fluid_RunStairs);
+  Fluid_SightFrame();
   Fluid_ReturnFrame();
   Fluid_ViewFollow();
 }
