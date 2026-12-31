@@ -19,6 +19,7 @@ interface GroundLevelEntry<Cell = GroundCell> {
 interface GroundLevelFile {
   version: number;
   areas: Record<string, GroundLevelEntry | undefined>;
+  changed: Record<string, GroundLevelEntry | undefined>;
 }
 
 interface RoomGroundLevels {
