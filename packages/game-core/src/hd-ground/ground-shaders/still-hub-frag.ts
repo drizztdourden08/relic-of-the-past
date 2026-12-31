@@ -26,12 +26,18 @@ ivec2 cornerOf(ivec2 at, uint entry) {
   return (at >> 3 << 3) - ivec2(part & 1, part >> 1) * 8;
 }
 
+bool isGone(ivec2 frame, uint entry) {
+  if (frame != clamp(frame, ivec2(0), textureSize(u_mask, 0) - 1)) return false;
+  uint owner = texelFetch(u_mask, frame, 0).r, shown = shownAt(frame);
+  return owner <= 2u && !isDrawn(shown, entry) && !isLifted(owner, shown);
+}
+
 float shadeBeside(ivec2 at) {
   float shade = 0.0;
   for (int way = 0; way < 4; way += 1) {
     ivec2 there = at + BESIDE[way];
     uint entry = entryAt(there);
-    if (!isBlock(entry)) continue;
+    if (!isBlock(entry) || isGone(there - ivec2(u_view), entry)) continue;
     vec2 middle = vec2(cornerOf(there, entry)) + 7.5;
     shade = max(shade, hubShade(vec2(at) - middle, lightAt(middle)));
   }
