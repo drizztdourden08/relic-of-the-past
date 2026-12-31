@@ -15,7 +15,7 @@ const speak = (act: () => void): void => {
   }
 };
 
-const replaySocket = ({ roomInfo, connected, scouts }: KeptGreeting): ArchipelagoSocket => {
+const replaySocket = ({ roomInfo, names, connected, scouts }: KeptGreeting): ArchipelagoSocket => {
   let isOpen = true;
   let hear: (text: string) => void = () => undefined;
   let lose: (code: number) => void = () => undefined;
@@ -29,11 +29,12 @@ const replaySocket = ({ roomInfo, connected, scouts }: KeptGreeting): Archipelag
     lose(LINE_LOST);
   });
   const answer = (cmd: string): void => {
-    if (cmd === 'Connect') later(() => hear(connected));
+    if (cmd === 'GetDataPackage') later(() => hear(names));
+    else if (cmd === 'Connect') later(() => hear(connected));
     else if (cmd === 'LocationScouts') {
       later(() => hear(scouts));
       drop();
-    } else if (cmd === 'GetDataPackage') drop();
+    }
   };
   return {
     send: (text) => commandsOf(text).forEach(answer),
