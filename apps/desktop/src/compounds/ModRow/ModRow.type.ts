@@ -1,9 +1,11 @@
 /* @layer renderer-components @kind types */
+import type { ReactNode } from 'react';
 import type { IconName } from '@drizztdourden08/tessera/primitives';
 
 interface ModRowNote {
   tone: 'info' | 'warning' | 'danger';
   text: string;
+  asks: boolean;
   action: { label: string; run: () => void } | null;
 }
 
@@ -19,16 +21,23 @@ interface ModRowProps {
   name: string;
   byline: string;
   level: string;
-  levelNote: string;
+  levelNote: string | null;
   description: string;
   adds: string | null;
-  place: string | null;
   notes: readonly ModRowNote[];
   on: boolean;
   disabled: boolean;
   onChange: (on: boolean) => void;
   switchLabel: string;
+  asksLabel: string;
   buttons: readonly ModRowButton[];
+  handle?: ReactNode;
 }
 
-export type { ModRowButton, ModRowNote, ModRowProps };
+interface ModRowNotesProps {
+  notes: readonly ModRowNote[];
+}
+
+type ModRowDetailsProps = Pick<ModRowProps, 'levelNote' | 'description' | 'adds' | 'notes' | 'buttons'>;
+
+export type { ModRowButton, ModRowDetailsProps, ModRowNote, ModRowNotesProps, ModRowProps };

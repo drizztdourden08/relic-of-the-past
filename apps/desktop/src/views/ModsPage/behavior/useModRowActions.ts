@@ -33,7 +33,7 @@ const useModRowActions = ({ mod: { id, manifest: { name } }, place, count, notes
     return [...order, ...versions, { id: 'remove', label: t('mods:remove'), icon: 'trash-2', run: () => setRemoving(true) }];
   }, [count, earlier, fail, id, onSwapNext, place, t]);
 
-  const shownNotes = useMemo(() => notes.map((note) => ({ tone: note.tone, text: note.text, action: actionOf({ id, t, onTake }, note) })), [id, notes, onTake, t]);
+  const shownNotes = useMemo(() => notes.map((note) => ({ tone: note.tone, text: note.text, asks: note.asks === true, action: actionOf({ id, t, onTake }, note) })), [id, notes, onTake, t]);
 
   const turn = useCallback((next: boolean) => void turnMod(id, next), [id]);
   const stay = useCallback(() => setRemoving(false), []);

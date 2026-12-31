@@ -1,0 +1,10 @@
+/* @layer renderer-components @kind style */
+
+.mod-row {
+  padding-block: var(--space-xs);
+  border-block-end: var(--border-width-thin) solid var(--c-border);
+}
+
+.mod-row__more {
+  flex: 1;
+}

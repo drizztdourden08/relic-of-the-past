@@ -20,24 +20,24 @@ const needNotes = (facts: RowFacts): RowNote[] => {
   return [
     ...missing.map(({ id, version }) => text(msg('mods:needs.missing', { name: nameIn(facts, id), version }))),
     ...asleep.map(({ id }) => text(msg('mods:needs.off', { name: nameIn(facts, id) }))),
-  ].map((one): RowNote => ({ tone: 'warning', text: one }));
+  ].map((one): RowNote => ({ tone: 'warning', text: one, asks: true }));
 };
 
 const clashNote = (facts: RowFacts, clash: Clash): RowNote => {
   const wins = clash.winner === facts.mod.id;
   const other = wins ? clash.loser : clash.winner;
-  return { tone: 'info', text: clashText(clash, { other: nameIn(facts, other), wins, text: facts.text }), swapWith: other };
+  return { tone: 'info', text: clashText(clash, { other: nameIn(facts, other), wins, text: facts.text }), swapWith: other, asks: !wins };
 };
 
 const rowNotes = (facts: RowFacts): RowNote[] => {
   const { mod: { id, manifest }, on, clashes, state, spritesShown, text } = facts;
   const stop = state.stops[id];
-  if (stop !== undefined) return [{ tone: 'danger', text: text(stopText(stop)) }];
+  if (stop !== undefined) return [{ tone: 'danger', text: text(stopText(stop)), asks: true }];
   if (!on.includes(id)) return [];
   const has = (kind: string): boolean => manifest.adds.content.some((one) => one.kind === kind);
   const plain: RowNote[] = [
-    ...(asksMore(manifest, state.about[id]) ? [{ tone: 'warning' as const, text: text(msg('mods:asks-more')) }] : []),
-    ...(has('sprites') && !spritesShown ? [{ tone: 'warning' as const, text: text(msg('mods:sprites-off')), showsSprites: true }] : []),
+    ...(asksMore(manifest, state.about[id]) ? [{ tone: 'warning' as const, text: text(msg('mods:asks-more')), asks: true }] : []),
+    ...(has('sprites') && !spritesShown ? [{ tone: 'warning' as const, text: text(msg('mods:sprites-off')), showsSprites: true, asks: true }] : []),
   ];
   const later: RowNote[] = has('music') || has('names') ? [{ tone: 'info', text: text(msg('mods:next-start')) }] : [];
   const offers = (state.contents[id]?.packs ?? []).flatMap((pack): RowNote[] => {
