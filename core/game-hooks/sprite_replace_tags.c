@@ -87,6 +87,7 @@ static void Close(void) {
 void GameHook_ReplaceRunSprite(int k, void (*run)(int k)) {
   if (Mods_TakesSprite(k)) return;
   bool person = ModPeople_Is(k);
+  if (person && ModPeople_FallsDeep(k)) return;
   bool watched = ReplaceWatch_Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k], k);
   bool tagged = person ? Open(kReplaceCast_Person, ModPeople_Number(k), 0xff) : Open(kReplaceCast_Sprite, sprite_type[k], sprite_E[k]);
   run(k);

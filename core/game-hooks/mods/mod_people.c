@@ -29,12 +29,16 @@ enum { kPersonType = 0x03,
        kTilesAcross = 16,
        kLarge = 2,
        kMostParts = 3,
+       kFallsInRoom = 5,
+       kOverTheEdge = 0x40,
        kActive = 9,
        kPaletteRow = 3 << 1,
        kSolidBox = 0x07,
        kHasShadow = 0x10,
        kNeverHurt = 0x40,
        kHarmless = 0x80,
+       kBodyOfSoldier = 0x60,
+       kFallsWhenKnocked = 1,
        kStaysWhenAway = 0x80,
        kLives = 255,
        kSaid = 0x100,
@@ -66,6 +70,12 @@ bool ModPeople_Any(void) {
 
 bool ModPeople_Is(int k) { return sprite_type[k] == kPersonType; }
 
+bool ModPeople_FallsDeep(int k) {
+  if (sprite_state[k] != kFallsInRoom || sprite_delay_main[k] >= kOverTheEdge) return false;
+  Sprite_Func8(k);
+  return true;
+}
+
 // A room's list cannot hold a subtype whose three low bits are all set: the game reads an overlord there.
 int ModPeople_Number(int k) {
   int code = sprite_subtype[k] & 0x1f;
@@ -86,6 +96,7 @@ static void Settle(int k, const ModPerson *p) {
   sprite_flags3[k] = kHasShadow | kPaletteRow | (friendly ? kNeverHurt : 0);
   sprite_oam_flags[k] = kPaletteRow;
   sprite_flags4[k] = friendly ? kSolidBox : 0;
+  sprite_flags[k] = friendly ? 0 : kBodyOfSoldier | kFallsWhenKnocked;
   sprite_flags5[k] = p->prizes;
   sprite_defl_bits[k] = friendly ? kStaysWhenAway : 0;
   sprite_bump_damage[k] = p->harm;

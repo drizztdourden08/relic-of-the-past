@@ -30,6 +30,10 @@ bool ModPeople_Any(void);
 // Whether sprite |k| is one of them, whatever became of its mod.
 bool ModPeople_Is(int k);
 
+// True when the one in slot |k| just went over the edge of a pit in a room, and then falls the way sprites do
+// outdoors. The game's falling figure is a soldier, whose tiles only some rooms load.
+bool ModPeople_FallsDeep(int k);
+
 // The number of the one in slot |k|, as the host counts them.
 int ModPeople_Number(int k);
 
