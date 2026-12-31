@@ -44,8 +44,15 @@ static void RestorePose(void) {
   button_mask_b_y = s_pose.sword, button_b_frames = s_pose.sword_frames;
 }
 
+static uint16 InAreaOf(uint16 at, int feet) {
+  const uint16 start = (uint16)(at + feet) & ~(kFluid_AreaPixels - 1);
+  return at < start ? start : at;
+}
+
 // Stands the player on the line where the game's own test fires, walking over it.
 static void StandOnTrigger(int side) {
+  // The game asks his head which area comes next, and we ask his feet. At a corner the two can stand in different ones.
+  link_x_coord = InAreaOf(link_x_coord, kFluid_FeetX), link_y_coord = InAreaOf(link_y_coord, kFluid_FeetY);
   FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
   int far = a.w - kFluid_AreaPixels + kFarTrigger;
   link_x_vel = link_y_vel = 0;
