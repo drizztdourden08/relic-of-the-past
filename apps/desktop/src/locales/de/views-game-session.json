@@ -9,6 +9,8 @@
   "toast.oldText": "Der neue Text konnte nicht gebaut werden. Das Spiel startet mit dem alten Text. Grund: {reason}",
   "toast.restartNeeded": "Einige Änderungen werden erst nach einem Neustart des Spiels wirksam",
   "toast.enhancedFallback": "Der moderne HUD-Stil benötigt ein Display im Format 16:9 oder breiter, daher ist wieder der Originalstil aktiv",
+  "toast.notStarted": "Das Spiel wurde nicht gestartet. Grund: {reason}",
+  "toast.roomSilent": "Der Raum antwortet nicht. Ein Online-Spiel bekommt seine Gegenstände vom Raum und kann deshalb nur starten, solange der Raum läuft.",
   "openFailed.message": "{name} wurde nicht importiert. {reason}",
   "openFailed.unreadable": "Die App konnte die Datei nicht lesen. Vielleicht wurde sie verschoben oder ein anderes Programm verwendet sie.",
   "openFailed.wrongKind": "Diese Datei ist kein Paket, das dieses Spiel verwenden kann.",

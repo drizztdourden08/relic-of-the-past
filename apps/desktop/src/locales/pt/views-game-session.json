@@ -9,6 +9,8 @@
   "toast.oldText": "Não foi possível criar o texto novo. O jogo começa com o texto anterior. Motivo: {reason}",
   "toast.restartNeeded": "Algumas alterações requerem reiniciar o jogo para ter efeito",
   "toast.enhancedFallback": "O estilo de HUD Moderno requer um ecrã 16:9 ou mais largo, por isso o estilo voltou a Original",
+  "toast.notStarted": "O jogo não iniciou. Motivo: {reason}",
+  "toast.roomSilent": "A sala não responde. Um jogo online recebe os itens da sala, por isso só pode começar enquanto a sala estiver ativa.",
   "openFailed.message": "{name} não foi importado. {reason}",
   "openFailed.unreadable": "O app não conseguiu ler o arquivo. Ele pode ter sido movido ou outro programa pode estar usando-o.",
   "openFailed.wrongKind": "Este arquivo não é um pacote que este jogo possa usar.",

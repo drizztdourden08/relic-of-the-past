@@ -9,6 +9,8 @@
   "toast.oldText": "Non è stato possibile creare il nuovo testo. Il gioco parte con il testo precedente. Motivo: {reason}",
   "toast.restartNeeded": "Alcune modifiche richiedono il riavvio del gioco per avere effetto",
   "toast.enhancedFallback": "Lo stile HUD Moderno richiede uno schermo 16:9 o più largo, quindi lo stile è tornato a Originale",
+  "toast.notStarted": "Il gioco non è partito. Motivo: {reason}",
+  "toast.roomSilent": "La stanza non risponde. Una partita online riceve i suoi oggetti dalla stanza, quindi può iniziare solo mentre la stanza è attiva.",
   "openFailed.message": "{name} non è stato importato. {reason}",
   "openFailed.unreadable": "L'app non è riuscita a leggere il file. Forse è stato spostato o un altro programma lo sta usando.",
   "openFailed.wrongKind": "Questo file non è un pacchetto che questo gioco può usare.",

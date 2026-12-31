@@ -1,7 +1,9 @@
 /* @layer renderer-app @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { RotpSlotData } from '@rotp/randomizer';
 
-type SlotProbe = { ok: true; slotData: RotpSlotData } | { ok: false; error: string };
+/** `why` is set when the room answered and does not let the slot in. */
+type SlotProbe = { ok: true; slotData: RotpSlotData } | { ok: false; error: string; why?: Text };
 
 interface ProbeTarget {
   url: string;

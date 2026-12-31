@@ -9,6 +9,8 @@
   "toast.oldText": "Den nya texten kunde inte skapas. Spelet startar med den gamla texten. Orsak: {reason}",
   "toast.restartNeeded": "Vissa ändringar kräver att spelet startas om för att börja gälla",
   "toast.enhancedFallback": "Den moderna HUD-stilen kräver en skärm i 16:9 eller bredare, så stilen har återgått till Original",
+  "toast.notStarted": "Spelet startade inte. Orsak: {reason}",
+  "toast.roomSilent": "Rummet svarar inte. Ett onlinespel får sina föremål från rummet och kan därför bara starta medan rummet är igång.",
   "openFailed.message": "{name} importerades inte. {reason}",
   "openFailed.unreadable": "Appen kunde inte läsa filen. Den kan ha flyttats, eller så används den av ett annat program.",
   "openFailed.wrongKind": "Den här filen är inget paket som spelet kan använda.",

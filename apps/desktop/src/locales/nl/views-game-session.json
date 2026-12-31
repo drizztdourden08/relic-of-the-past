@@ -9,6 +9,8 @@
   "toast.oldText": "De nieuwe tekst kon niet worden gemaakt. Het spel start met de oude tekst. Reden: {reason}",
   "toast.restartNeeded": "Voor sommige wijzigingen moet het spel opnieuw worden gestart",
   "toast.enhancedFallback": "De moderne HUD-stijl vereist een scherm van 16:9 of breder, dus de stijl is teruggezet naar Origineel",
+  "toast.notStarted": "Het spel is niet gestart. Reden: {reason}",
+  "toast.roomSilent": "De kamer antwoordt niet. Een onlinespel krijgt zijn voorwerpen van de kamer en kan dus alleen starten zolang de kamer draait.",
   "openFailed.message": "{name} is niet geïmporteerd. {reason}",
   "openFailed.unreadable": "De app kon het bestand niet lezen. Misschien is het verplaatst of gebruikt een ander programma het.",
   "openFailed.wrongKind": "Dit bestand is geen pakket dat dit spel kan gebruiken.",

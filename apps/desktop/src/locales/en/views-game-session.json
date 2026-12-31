@@ -9,6 +9,8 @@
   "toast.oldText": "The new text could not be built. The game starts with the old text. Reason: {reason}",
   "toast.restartNeeded": "Some changes require a game restart to take effect",
   "toast.enhancedFallback": "The Modern HUD style needs a 16:9 or wider display, so the style is back to Original",
+  "toast.notStarted": "The game did not start. Reason: {reason}",
+  "toast.roomSilent": "The room does not answer. An online game gets its items from the room, so it can only start while the room is up.",
   "openFailed.message": "{name} was not imported. {reason}",
   "openFailed.unreadable": "The app could not read the file. It may have been moved, or another program may be using it.",
   "openFailed.wrongKind": "This file is not a pack that this game can use.",

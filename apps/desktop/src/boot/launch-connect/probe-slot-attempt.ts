@@ -3,14 +3,20 @@ import { buildConnectPacket, clientUuid, createBrowserSocket, parseServerPackets
 import type { ApConnectedPacket, ApRoomInfoPacket, ApServerPacket, ArchipelagoSocket } from '@drizztdourden08/brock-randomizer/archipelago';
 import { AP_GAME, parseSlotData } from '@rotp/randomizer';
 import { SLOT_PROBE_MS } from './launch-connect.constants';
+import { refusalOfCodes } from './refusal-of-codes';
+import { refusalOfSlotData } from './refusal-of-slot-data';
 import type { ProbeAttempt, ProbeTarget, SlotProbe } from './slot-probe.type';
 
 const slotDataResult = (packet: ApConnectedPacket): SlotProbe => {
   const parsed = parseSlotData(packet.slot_data);
   if (parsed.kind === 'ok') return { ok: true, slotData: parsed.slotData };
-  if (parsed.kind === 'version') return { ok: false, error: parsed.message };
-  return { ok: false, error: 'the slot data is missing or not this world\'s shape' };
+  const why = refusalOfSlotData(packet.slot_data);
+  if (parsed.kind === 'version') return { ok: false, error: parsed.message, why };
+  return { ok: false, error: 'the slot data is missing or not this world\'s shape', why };
 };
+
+const refusedResult = (codes: readonly string[], slot: string): SlotProbe =>
+  ({ ok: false, error: `the server refused slot "${slot}": ${codes.join(', ')}`, why: refusalOfCodes(codes, slot) });
 
 const connectLine = (room: ApRoomInfoPacket, { slot, password }: ProbeTarget): string =>
   JSON.stringify([buildConnectPacket({ game: AP_GAME, slotName: slot, uuid: clientUuid(), password: password ?? undefined, version: versionOf(room) })]);
@@ -33,7 +39,7 @@ const probeSlotAttempt = (target: ProbeTarget): Promise<ProbeAttempt> =>
       opened = true;
       if (packet.cmd === 'RoomInfo') socket?.send(connectLine(packet, target));
       else if (packet.cmd === 'Connected') finish(slotDataResult(packet));
-      else if (packet.cmd === 'ConnectionRefused') finish({ ok: false, error: `the server refused slot "${target.slot}": ${packet.errors.join(', ')}` });
+      else if (packet.cmd === 'ConnectionRefused') finish(refusedResult(packet.errors ?? [], target.slot));
     };
 
     try {

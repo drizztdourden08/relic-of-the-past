@@ -8,7 +8,7 @@ import { experimentalFeaturesEnabled } from '@rotp/features';
 import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
 import { gateRandomizerBoot } from '@drizztdourden08/brock-randomizer/renderer';
-import { resetSession, setOnlineAllowed } from '@app/game/randomizer-client';
+import { clearPendingBoot, resetSession, setOnlineAllowed } from '@app/game/randomizer-client';
 import { DEFAULT_SLOT_NAME } from '@rotp/randomizer';
 import { onlineSlotName } from '@app/randomizer/rotp-randomizer/online-slot-name-slot';
 import type { LoadProfileForGameDeps } from './useProfileManagement.type';
@@ -18,6 +18,7 @@ import { loadPlayerSprite } from './load-player-sprite';
 import { loadLanguageScreens } from './load-language-screens';
 import { profileNames } from './profile-names';
 import { loadJapaneseGraphics } from './load-japanese-graphics';
+import { roomRefusesStart } from './room-refuses-start';
 
 const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile }: LoadProfileForGameDeps) =>
   useCallback(async (staleProfile: Profile) => {
@@ -65,6 +66,11 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
       const gate = await gateRandomizerBoot(profile.id, profile.randomizer);
       if (!gate.ok) {
         log.error(textOf(gate.detail));
+        setLoadingProfile(null);
+        return;
+      }
+      if (await roomRefusesStart(profile.randomizer)) {
+        clearPendingBoot();
         setLoadingProfile(null);
         return;
       }
