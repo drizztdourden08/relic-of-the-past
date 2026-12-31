@@ -2,6 +2,7 @@
 export { areaQuarters } from './area-quarters';
 export { WALK_STEP } from './hand-play.constants';
 export { movedExit } from './moved/moved-exit';
+export { movedWayOf } from './moved/moved-way-of';
 export { readHandArea } from './read-hand-area';
 export { chestRevealer } from './room/chest-revealer';
 export { nearNode } from './routes/near-node';

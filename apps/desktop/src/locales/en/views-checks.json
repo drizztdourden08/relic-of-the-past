@@ -12,6 +12,7 @@
   "closed.description": "Keep notifying while this tracker is closed",
   "goal.all": "Goal",
   "goal.some": "Goal, any {count} of these",
+  "doors.unused": "{count, plural, one {# moved door within reach was never used} other {# moved doors within reach were never used}}",
   "tells.label": "Hide undiscovered items",
   "tells.description": "Shows an item once the game has told you about it.",
   "tells.revealed": "Revealed: found, seen lying in the open or on a shelf, told by a hint, a fortune teller or a person, shown by a compass, or hinted in the Archipelago room.",

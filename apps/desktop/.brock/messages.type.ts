@@ -14215,6 +14215,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-checks:closed.description': Record<never, never>;
     'views-checks:goal.all': Record<never, never>;
     'views-checks:goal.some': { count: string | number };
+    'views-checks:doors.unused': { count: number };
     'views-checks:tells.label': Record<never, never>;
     'views-checks:tells.description': Record<never, never>;
     'views-checks:tells.revealed': Record<never, never>;

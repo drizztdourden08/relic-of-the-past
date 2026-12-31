@@ -42,13 +42,14 @@ interface HandExit extends HandStand {
   label: string;
   tile: GridPos;
   position: WorldPoint;
-  target: HandExitTarget;
+  target: HandExitTarget | null;
   state: HandExitState;
   requirements: readonly string[];
   inTheWay: readonly WayBlocker[];
   opens: string | null;
   sameRoom: boolean;
   isMoved?: true;
+  neverUsed?: true;
 }
 
 interface OutdoorView {

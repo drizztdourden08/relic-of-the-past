@@ -1,13 +1,11 @@
 /* @layer renderer-app @kind logic */
 import type { DevCore } from '@rotp/game-core';
 import { all } from '@rotp/game-data';
-import { liveHoldings, readCompletedChecks, trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
-import { countedLocations, liveSaveCounters } from '@rotp/randomizer';
+import { readCompletedChecks, trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
 import type { Placement } from '@rotp/randomizer';
-import { placementAsKnown } from '@app/game/moved-entrances';
-import { firedLocations } from '@app/game/randomizer-client';
 import { EVENT_KIND, STATE_OF } from './seed-checks.constants';
 import type { SeedCheck, SeedCheckState, SeedShelf } from './seed-checks.type';
+import { seedHoldings } from './seed-holdings';
 import { seedShelves } from './seed-shelves';
 import { stemOf } from './stem-of';
 
@@ -21,11 +19,9 @@ const seedChecks = (core: DevCore, placement: Placement): SeedCheck[] | null => 
   if (!completed) return null;
   const records = trackerCheckRecords(all('check'), placement).filter(({ kind }) => kind !== EVENT_KIND);
   const statuses = trackerStatuses({
-    placement: placementAsKnown(placement),
+    ...seedHoldings(core, placement),
     checks: records,
-    ...liveHoldings(),
     completed,
-    fired: new Set([...firedLocations(), ...countedLocations(liveSaveCounters(core), placement)]),
   });
   const areas: ReadonlyMap<string, string> = new Map(all('region').map(({ id, name }) => [id, name] as const));
   const regions = new Map(all('check').flatMap(({ id, name, regionId }) => [[id, regionId], [stemOf(name), regionId]] as const));

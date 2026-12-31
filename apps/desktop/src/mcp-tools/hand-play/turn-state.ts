@@ -23,7 +23,7 @@ const exitsNear = (core: DevCore, link: Point): unknown => {
     const { quarters } = readLiveScreen(core);
     const loaded = quarters.map(({ screen }) => screen.screenIndex);
     const exits = quarters.flatMap(({ screen }) => screen.exits)
-      .filter(({ origin, target }) => origin !== 'ow-border' || target.overworld === null || !loaded.includes(target.overworld));
+      .filter(({ origin, target }) => origin !== 'ow-border' || target === null || target.overworld === null || !loaded.includes(target.overworld));
     return nearest(exits, (exit) => exit.position, link)
       .map(({ id, position, state }) => [id, position.x, position.y, state]);
   } catch (error) {
