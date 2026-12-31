@@ -170,6 +170,15 @@ int WasmFluidSides(void) {
   return (int)(uintptr_t)out;
 }
 
+// How much of the black is gone from each quarter of the loaded room, 0 to 256: upper left, upper right, lower left,
+// lower right, 256 pixels each. All of it while no part of the fluid world covers rooms.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidUncovered(void) {
+  static int32 out[4];
+  for (int q = 0; q < 4; q++) out[q] = Fluid_On(kFluid_Rooms) && s_room == dungeon_room_index ? Fluid_QuarterShare(q) : kFluid_Whole;
+  return (int)(uintptr_t)out;
+}
+
 // The host has the room behind |side|. From now on the black goes from this part of it.
 EMSCRIPTEN_KEEPALIVE
 void WasmFluidUncover(int side, int x, int y, int width, int height) {
