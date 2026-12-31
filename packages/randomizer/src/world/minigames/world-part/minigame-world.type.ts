@@ -13,6 +13,7 @@ interface MinigameWorld {
   present: readonly LocationKey[];
   prices: Readonly<Record<MinigameId, DearestPrices>>;
   opens: NonNullable<MinigameSettings['opens']>;
+  mazeFindWaits?: boolean;
 }
 
 export type { DearestPrices, MinigameWorld, PriceSlot };
