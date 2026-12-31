@@ -15,7 +15,7 @@ void main() {
   vec3 art = texture(u_picture, (cell - u_view) / u_frame).rgb;
   if (depthOf() == 3.0) { o_color = coalFire(at, cell, art, size) * u_strength; return; }
   vec4 bed = isInBed(cell) ? emberAt(at, area, art, size) : vec4(0.0), flame = vec4(0.0);
-  if (!isInFront(at, cell, art)) flame = u_modern > 0.5 ? modernFire(at, size, v_at, v_box) : pixelFire(at, size);
+  if (!isInFront(cell, art)) flame = u_modern > 0.5 ? modernFire(at, size, v_at, v_box) : pixelFire(at, size);
   o_color = (flame + bed * (1.0 - flame.a)) * u_strength;
 }
 `;

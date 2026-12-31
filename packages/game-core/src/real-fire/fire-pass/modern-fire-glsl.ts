@@ -16,7 +16,7 @@ float modernUnderPot(vec2 at, float size) {
   float best = 0.0;
   for (int one = -2; one <= 2; one += 1) {
     float own = v_root.w + float(one) * 0.23;
-    best = max(best, flameField(at, float(one) * 2.7, 2.2, v_shape.y * size * (1.0 - 0.16 * abs(float(one))) * (0.72 + 0.6 * noise(vec2(own * 47.0, u_time * 1.8))), own));
+    best = max(best, flameField(at - vec2(float(one) * 2.7, 0.0), 0.0, 2.3, v_shape.y * size * (1.0 - 0.16 * abs(float(one))) * (0.72 + 0.6 * noise(vec2(own * 47.0, u_time * 1.8))), own));
   }
   return best;
 }
@@ -40,7 +40,7 @@ vec4 heatColor(float heat, float up) {
   vec4 color = vec4(outer, 1.0) * 0.6 * band(heat, 0.09);
   color = mix(color, vec4(middle, 1.0) * 0.8, band(heat, 0.27));
   color = mix(color, vec4(inner, 1.0) * 0.9, band(heat, 0.5));
-  color = mix(color, vec4(white, 1.0) * 0.96, band(heat, depthOf() == 4.0 ? 0.88 : 0.76) * low);
+  color = mix(color, vec4(white, 1.0) * 0.96, band(heat, depthOf() == 4.0 || depthOf() == 1.0 ? 0.88 : 0.76) * low);
   return color * (1.0 - 0.35 * smoothstep(0.4, 1.0, up));
 }
 

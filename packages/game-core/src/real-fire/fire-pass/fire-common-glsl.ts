@@ -66,7 +66,8 @@ bool isPot(vec2 cell) {
   return length((at - vec2(0.0, 7.6)) / vec2(6.1, 6.0)) < 1.0 || at.y > 6.2;
 }
 
-bool isInFront(vec2 at, vec2 area, vec3 art) {
+bool isInFront(vec2 area, vec3 art) {
+  vec2 at = local(area - v_root.xy);
   float light = max(art.r, max(art.g, art.b));
   if (depthOf() == 1.0) return light > 0.25 || isPot(area);
   if (depthOf() == 4.0) return light > 0.45 && at.y < 17.3;
