@@ -13,6 +13,12 @@ interface QuestionFacts {
   text: (text: Text) => string;
 }
 
+interface QuestionTitle {
+  title: Text;
+  byline: Text;
+  confirm: Text;
+}
+
 interface ShownQuestion {
   title: string;
   byline: string;
@@ -23,4 +29,4 @@ interface ShownQuestion {
   confirm: string;
 }
 
-export type { QuestionFacts, ShownQuestion };
+export type { QuestionFacts, QuestionTitle, ShownQuestion };

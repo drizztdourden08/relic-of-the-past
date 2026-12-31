@@ -8,6 +8,7 @@
   "library.roms.description": "Zaimportuj ROM i wyodrębnij jego zasoby.",
   "library.sprites.title": "Sprite'y",
   "library.sprites.description": "Przeglądaj wyodrębnione obrazy HUD, przedmiotów i menu.",
+  "mods.description": "Instaluj, aktualizuj, porządkuj i usuwaj mody.",
   "studios.label": "Studia",
   "studios.characters.title": "Studio postaci",
   "studios.characters.description": "Importuj, twórz i edytuj sprite'y gracza.",

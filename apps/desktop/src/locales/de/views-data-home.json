@@ -8,6 +8,7 @@
   "library.roms.description": "Eine ROM importieren und ihre Assets extrahieren.",
   "library.sprites.title": "Sprites",
   "library.sprites.description": "Die extrahierten HUD-, Gegenstands- und Menübilder durchsuchen.",
+  "mods.description": "Mods installieren, aktualisieren, ordnen und entfernen.",
   "studios.label": "Studios",
   "studios.characters.title": "Charakter-Studio",
   "studios.characters.description": "Spieler-Sprites importieren, erstellen und bearbeiten.",

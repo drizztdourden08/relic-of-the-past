@@ -1,7 +1,8 @@
 /* @layer renderer-app @kind logic */
 import { platformFiles } from '@app/storage/platform-files';
 import { useModsStore } from '@app/stores/mods-store';
-import { GOOD_AFTER_MS, START_NOTE } from './start-watch.constants';
+import { MODS_START_NOTE } from './start-note.constants';
+import { GOOD_AFTER_MS } from './start-watch.constants';
 import type { StartNote } from './start-watch.type';
 
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -13,7 +14,7 @@ const versioned = (id: string): string => {
 };
 
 const read = async (): Promise<StartNote> => {
-  const text = await platformFiles().readText(START_NOTE).catch(() => null);
+  const text = await platformFiles().readText(MODS_START_NOTE).catch(() => null);
   const none: StartNote = { open: false, mods: [], good: [] };
   try {
     return text === null ? none : { ...none, ...JSON.parse(text) as Partial<StartNote> };
@@ -25,7 +26,7 @@ const read = async (): Promise<StartNote> => {
 const write = async (note: StartNote): Promise<void> => {
   last = note;
   await platformFiles().mkdir('config');
-  await platformFiles().writeText(START_NOTE, JSON.stringify(note));
+  await platformFiles().writeText(MODS_START_NOTE, JSON.stringify(note));
 };
 
 const end = async (): Promise<void> => {
