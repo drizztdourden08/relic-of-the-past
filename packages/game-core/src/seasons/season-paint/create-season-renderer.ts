@@ -15,7 +15,7 @@ const createSeasonRenderer = (canvas: HTMLCanvasElement): SeasonRenderer | null 
   if (!season) return null;
   const { gl, quad, paint, leaves } = season;
   return {
-    render: (picture, scene) => {
+    render: (picture, scene, drawnBox) => {
       const { lands, shares, isDark, mask, colors, wind, seconds, left, top } = scene, { width, height } = picture;
       if (gl.isContextLost() || lands.length === 0 || width === 0) return false;
       if (canvas.width !== width) canvas.width = width;
@@ -38,7 +38,7 @@ const createSeasonRenderer = (canvas: HTMLCanvasElement): SeasonRenderer | null 
           vectors: { ...wind, u_view: [left - home[0], top - home[1]], u_home: home, u_size: [land.width, land.height], u_gain: gain, u_shade: shade },
         });
       }
-      leaves.draw({ ...scene, mask: season.mask, width: mask.width, height: mask.height, scale: width / mask.width, brightness: colors.brightness });
+      leaves.draw({ ...scene, drawnBox, mask: season.mask, width: mask.width, height: mask.height, scale: width / mask.width, brightness: colors.brightness });
       return true;
     },
     dispose: () => {

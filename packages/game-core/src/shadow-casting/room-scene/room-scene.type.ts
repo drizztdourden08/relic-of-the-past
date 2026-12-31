@@ -2,12 +2,14 @@
 import type { AddedLamp, RoomLight, RoomPaintedLight } from '@rotp/game-data';
 import type { LightKind, RoomFix } from '../../shadow-casting-types';
 import type { AreaTiles } from '../area-tiles';
-import type { GroundBase, LightScene } from '../height-scene';
+import type { GroundBase, LevelCell, LightScene } from '../height-scene';
 
 type PictureKind = 'wall' | 'standing' | 'floor';
 type GroundKind = PictureKind | 'black';
 
 interface ShownTiles {
+  isBasin: Uint8Array;
+  covered: Uint8Array;
   words: Uint16Array;
   pictures: string[];
   kinds: GroundKind[];
@@ -71,13 +73,47 @@ interface RoomWork {
   painted: RoomPaintedLight | null;
 }
 
+interface CornerLook {
+  across: number;
+  down: number;
+  away: number;
+  share: number;
+}
+
+interface KeptPixel {
+  height: number;
+  normalX: number;
+  normalY: number;
+  faces: number | null;
+}
+
+interface Ledge {
+  cell: number;
+  low: number;
+  high: number;
+}
+
+interface SeenFloor {
+  level: number;
+  steps: number;
+}
+
+interface RoomFloors {
+  shown: (number | null)[];
+  below: (number | null)[];
+  isStair: boolean[];
+  isRail: boolean[];
+}
 type Way = readonly [across: number, down: number];
 
 interface RoomLevels {
   isStanding: Uint8Array;
   isWall: Uint8Array;
-  tiles: (number | null)[];
+  tiles: LevelCell[];
   isRoof: Uint8Array;
+  below: (number | null)[];
+  ledges: readonly Ledge[];
+  isBasin: Uint8Array;
   openings: number[][];
 }
 
@@ -91,6 +127,6 @@ type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' 
 type RoomStep = () => RoomStep | RoomScene;
 
 export type {
-  ColorAt, FloorBeside, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, PictureKind, RoomFloor, RoomLevels,
-  RoomSources, RoomStep, RoomWork, ShownTiles, StandingBase, TileColors, TilePixel, Way,
+  ColorAt, CornerLook, FloorBeside, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, KeptPixel, Ledge, PictureKind,
+  RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel, Way,
 };

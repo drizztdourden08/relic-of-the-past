@@ -79,6 +79,7 @@ interface CastView {
 interface TileAddresses {
   tiles: number;
   withoutShadows: () => number;
+  corrected: () => number;
   vram: number;
   cgram: number;
   isBig: boolean;

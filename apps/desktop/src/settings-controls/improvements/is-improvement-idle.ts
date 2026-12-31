@@ -9,7 +9,8 @@ const lacksItsBase = (part: PicturePart, settings: GameSettings): boolean => {
   return part === 'waterWake' && !isPicturePartOn(settings, 'waterOpen') && !isPicturePartOn(settings, 'waterPools');
 };
 
-const blows = ({ seasons, hdGround, hdWeather, postProcessingShadows }: GameSettings): boolean => seasons !== 'off' || hdGround || hdWeather || postProcessingShadows;
+const blows = ({ seasons, hdGround, hdWater, hdWeather, postProcessingShadows }: GameSettings): boolean =>
+  seasons !== 'off' || hdGround || hdWater || hdWeather || postProcessingShadows;
 
 const isImprovementIdle = (key: string, settings: GameSettings): boolean => {
   const part = partOfKey(key);

@@ -85,4 +85,4 @@ interface WaterAhead {
 type ViewMiddle = readonly [x: number, y: number];
 type TileBox = readonly [left: number, top: number, right: number, bottom: number];
 
-export type { CoreColors, HeightSource, KnownPlace, LiveWater, PlaceNow, PlaceTiles, TileBox, ViewMiddle, WaterAhead, WaterLook, WaterScene };
+export type { CoreColors, DrawnBox, HeightSource, KnownPlace, LiveWater, PlaceNow, PlaceTiles, TileBox, ViewMiddle, WaterAhead, WaterLook, WaterScene };
