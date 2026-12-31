@@ -29,6 +29,7 @@ interface GroundFrame extends Omit<GroundPicture, 'dispose' | 'pace'> {
 
 interface ShownPicture {
   time: number;
+  frame: number;
   canvas: HTMLCanvasElement | null;
 }
 

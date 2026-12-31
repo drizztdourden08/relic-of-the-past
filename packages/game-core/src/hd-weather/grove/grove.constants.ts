@@ -2,6 +2,7 @@
 import type { GroveNow, Shaft } from './grove.type';
 
 const GROVE_AREA = 0x80;
+const GROVE_RIGHT = 256;
 const WOODS_AREA = 0;
 const FIRST_SCENE_STEP = 2;
 const GATHER_PER_MS = 1 / 6500;
@@ -37,5 +38,5 @@ const SHAFT_LISTS = {
 const NO_GROVE: GroveNow = { grove: 0, gather: 0, relic: 0, gleam: 0, night: 0, colors: 0 };
 
 export {
-  FIRST_SCENE_STEP, GATHER_PER_MS, GENTLE_GATHER, GROVE_AREA, NO_GROVE, RELIC_PER_MS, SHAFT_LISTS, SLANT, SPREAD_PER_MS, SWORD_PLACE, WOODS_AREA,
+  FIRST_SCENE_STEP, GATHER_PER_MS, GENTLE_GATHER, GROVE_AREA, GROVE_RIGHT, NO_GROVE, RELIC_PER_MS, SHAFT_LISTS, SLANT, SPREAD_PER_MS, SWORD_PLACE, WOODS_AREA,
 };

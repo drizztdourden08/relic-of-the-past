@@ -20,7 +20,7 @@ These are the Enhancements group in Settings.
 | Changing | Summer, autumn, winter and spring in turn, five days of the game each. The change from one to the next takes about a day |
 | Summer, Autumn, Winter, Spring | The same season all the time. Summer is the game's own look |
 
-**Length of a day** says how long a day of the game takes. The day and the hour are kept in the save file, so the year goes on where it stood, and a save state brings back its own time. Nothing in the game itself changes with the season.
+**Length of a day** says how long a day of the game takes. The day and the hour are kept in the save file, so the year goes on where it stood, and a save state brings back its own time. The opening of the story, up to the end of the storm, always looks like summer, whatever is chosen; the calendar starts when it is over. Nothing in the game itself changes with the season.
 
 A wind goes with it. Its strength and direction change with every hour of the game, mostly a little, and most hours are calm. It comes in waves that run over the land: flowers nod and leaves stir in the crowns. Every file has its own wind, and it is the same after loading.
 
