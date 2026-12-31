@@ -197,6 +197,7 @@
   "home.saves.title": "Sparningar",
   "home.session.active": "Aktiv",
   "home.session.error": "Fel",
+  "home.session.error-why": "Fel: {reason}",
   "home.session.idle": "Inaktiv",
   "home.session.not-started": "Ej startad",
   "home.session.reconnecting": "Återansluter...",

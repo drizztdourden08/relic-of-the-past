@@ -91,7 +91,7 @@
   "refusal.unreadable": "レースの設定が正しく届きませんでした。",
   "refusal.rules": "このレースのルールはこのアプリに合いません。",
   "refusal.rom": "このレースは別のROMで作られました。",
-  "refusal.palace": "このレースにはフォーソードの神殿があります。先にGBAのROMを取り込んでください。",
+  "refusal.palace": "このレースにはフォーソードの神殿があります。先に「データ」の「ROM」でGBAのROMを読み込んでください。",
   "refusal.packs": "次のパックがありません: {packs}。フックショップで入手できます。",
   "refusal.seed": "このアプリのアイテム配置がレースと違います。",
   "failure.auth-failed": "サーバーがレース用の鍵を受け付けませんでした。",

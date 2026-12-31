@@ -3,5 +3,7 @@ const GESTURE_EVENTS = ['pointerdown', 'touchend', 'keydown', 'click'] as const;
 const PENDING_POLL_MS = 50;
 const DEFAULT_VOLUME = 100;
 const MS_PER_SECOND = 1000;
+const LATE_BUFFERS = 2;
+const QUIET_IN_S = 0.01;
 
-export { GESTURE_EVENTS, MS_PER_SECOND, PENDING_POLL_MS, DEFAULT_VOLUME };
+export { DEFAULT_VOLUME, GESTURE_EVENTS, LATE_BUFFERS, MS_PER_SECOND, PENDING_POLL_MS, QUIET_IN_S };
