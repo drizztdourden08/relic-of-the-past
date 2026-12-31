@@ -10,7 +10,7 @@ const letterWords = ({ cells }: NameGrid, language: string | null): LetterWords 
     if (letter !== '' && !words.has(letter)) words.set(letter, word);
   }
   const stroke = words.get('I');
-  if (stroke !== undefined && !words.has('l')) words.set('l', stroke);
+  if (stroke !== undefined && words.has('a') && !words.has('l')) words.set('l', stroke);
   return words;
 };
 

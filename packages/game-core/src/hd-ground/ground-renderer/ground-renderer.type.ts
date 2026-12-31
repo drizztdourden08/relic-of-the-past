@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind types */
 import type { CoreColors } from '../../hd-water/live-water/live-water.type';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
-import type { FrameMask } from '../../shadow-casting/renderer';
+import type { FrameMask, PlainPicture } from '../../shadow-casting/renderer';
 import type { BakeKeeper, GroundBake, GroundPlace } from '../ground-bake';
 import type { Cut } from '../ground-cuts';
 import type { Mover } from '../ground-movers';
+import type { SurfaceMap } from '../ground-surfaces';
 import type { GroundShade } from '../ground-shade';
 import type { WindUniforms } from '../../wind-now';
 import type { Press } from '../ground-sway';
@@ -27,6 +28,7 @@ interface GroundScene {
 
 interface ShownBake {
   home: GroundPlace['home'];
+  surface: SurfaceMap;
   bake: GroundBake;
 }
 
@@ -66,10 +68,12 @@ interface GroundGl {
 }
 
 interface GroundRenderer {
-  render: (picture: HTMLCanvasElement, scene: GroundScene) => boolean;
+  render: (picture: HTMLCanvasElement | PlainPicture, scene: GroundScene) => boolean;
   dispose: () => void;
 }
 
 type FiveBitColor = readonly [red: number, green: number, blue: number];
+type FloorInk = 'ground' | 'low' | 'high' | 'black';
+type ToneMix = readonly [tone: number, from: FloorInk, to: FloorInk, share: number];
 
-export type { FiveBitColor, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };
+export type { FiveBitColor, FloorInk, ToneMix, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };
