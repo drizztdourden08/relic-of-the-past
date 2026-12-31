@@ -44,7 +44,8 @@ const waterPlanOf = (
   const base = { id: instance.id, label: instance.label, pond, mode: setting.mode, lines };
   if (setting.mode === 'capacity') return { ...base, rungs: [] };
   const pending: PendingRung[] = [];
-  for (const [rung, location] of pondPlanOf(setting, instance).locations.entries()) {
+  const placed = pondPlanOf(setting, instance).locations.filter((location) => placement.locations[location] !== undefined);
+  for (const [rung, location] of placed.entries()) {
     const entry = byLocation.get(location);
     const grant = setting.mode === 'vanilla-cost'
       ? vanillaSlotGrant(entry, location)

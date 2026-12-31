@@ -195,6 +195,8 @@ const SETTING_RACE_GROUPS = {
   pathMoves: 'own',
   pathHidden: 'own',
   pathScreens: 'own',
+  trackerHides: 'own',
+  trackerHidesTo: 'own',
 
   autoSaveIntervalSeconds: 'own',
   autoSaveMaxEntries: 'own',

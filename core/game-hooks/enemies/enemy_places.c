@@ -5,6 +5,7 @@
 // the tracker, the paths and the game cannot disagree. A place is a room, or an outdoor screen in one of
 // the three versions of its list. With the gate clear or the list empty every sprite is the game's own.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "gba_alttp.h"
 #include "minigames/seed_tables.h"
 #include "enemy_places.h"
@@ -35,14 +36,14 @@ void WasmClearEnemyPlaces(void) {
 EMSCRIPTEN_KEEPALIVE
 int WasmAddEnemyPlace(int place, int entry, int type) {
   if (g_count >= kMostPlaces || place < 0 || place > 0xffff || entry < 0 || entry > 0xff || type < 0 || type > 0xff)
-    return 0;
+    return SeedRefusal_Tell(kSeedTable_Enemies);
   g_places[g_count++] = (EnemyPlace){(uint16)place, (uint8)entry, (uint8)type};
   return 1;
 }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmSetEnemyKeyHolder(int room, int entry) {
-  if (room < 0 || room >= kRooms || entry < 0 || entry >= kSlots) return 0;
+  if (room < 0 || room >= kRooms || entry < 0 || entry >= kSlots) return SeedRefusal_Tell(kSeedTable_Enemies);
   g_key_holder[room] = (uint8)(entry + 1);
   return 1;
 }

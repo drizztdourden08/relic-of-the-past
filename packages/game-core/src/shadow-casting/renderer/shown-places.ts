@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { drawnOf } from './drawn-of';
-import { CROSSING_MS, SEAM_STEPS } from './renderer.constants';
+import { CROSSING_MS, LONG_SHOWN, SEAM_STEPS } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, LitPlace, ShownPlace } from './renderer.type';
 
@@ -13,7 +13,7 @@ const shownPlaces = (renderer: Renderer, frame: LightFrame): ShownPlace[] => {
     const slot = slots[at], scene = slot?.scene;
     if (!scene) return [];
     const isGone = places.length > 1 && !isDrawn(box, place, scene);
-    slot.shownFrom ??= time;
+    slot.shownFrom ??= isGone ? LONG_SHOWN : time;
     slot.goneFrom = isGone ? slot.goneFrom ?? time : null;
     const done = Math.min(1, (time - (slot.goneFrom ?? slot.shownFrom)) / CROSSING_MS);
     return [{ slot, scene, place, isGone, share: isGone ? 1 - done : done }];

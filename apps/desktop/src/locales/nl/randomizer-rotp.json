@@ -124,7 +124,6 @@
   "impact.locItems": "{loc} loc. · {items} items",
   "impact.note.unused": "niet gebruikt",
   "archipelago.not-allowed": "Archipelago vereist experimentele functies in de bijdrage-instellingen",
-  "notice.refused.palace-off": "Dit slot bevat het Paleis van het Vierzwaard, maar in dit profiel staat Extra dungeon uit. Zet Extra dungeon aan in de GBA-instellingen, laat Origineel veilig uit en start het spel opnieuw.",
   "range.from-to": "{low} tot {high}",
   "pond.name.capacity": "Hylia-fee",
   "pond.name.wishing": "Watervalfee",
@@ -254,5 +253,7 @@
   "arena.place": "{place} ({boss})",
   "arena.beaten": "{place}: baas verslagen",
   "arena.beaten-note": "{place}: baas verslagen ({note})",
-  "arena.pedestal": "{place} - Sokkel ({boss})"
+  "arena.pedestal": "{place} - Sokkel ({boss})",
+  "palace.files-missing": "Deze seed bevat het Paleis van het Vierzwaard, en de bestanden ervoor ontbreken. Importeer een GBA-ROM onder Data, ROM's.",
+  "palace.vanilla-safe": "Deze seed bevat het Paleis van het Vierzwaard, en in dit profiel staat Origineel veilig aan. Zet Origineel veilig uit."
 }

@@ -29,5 +29,18 @@
   "openFailed.unknown": "Aplikacja nie mogła użyć tego pliku lub go zapisać.",
   "runRefused.stateSave": "Zasady przejścia w tym profilu nie pozwalają zapisać stanu.",
   "runRefused.stateLoad": "Zasady przejścia w tym profilu nie pozwalają wczytać stanu.",
-  "runRefused.turbo": "Zasady przejścia w tym profilu nie pozwalają na Turbo."
+  "runRefused.turbo": "Zasady przejścia w tym profilu nie pozwalają na Turbo.",
+  "seedRefused.message": "Gra nie przyjęła części tego seeda: {tables}. Może tam brakować checków. Utwórz nowy seed i zgłoś ten.",
+  "seedRefused.whole": "Gra nie przyjęła tego seeda i działa bez niego. Utwórz nowy seed i zgłoś ten.",
+  "seedRefused.table.items": "przedmioty",
+  "seedRefused.table.shops": "sklepy",
+  "seedRefused.table.ponds": "stawy wróżek",
+  "seedRefused.table.minigames": "minigry",
+  "seedRefused.table.pots": "dzbany",
+  "seedRefused.table.entrances": "wejścia",
+  "seedRefused.table.enemies": "wrogowie",
+  "seedRefused.table.hints": "wskazówki",
+  "seedRefused.table.start": "przedmioty początkowe",
+  "seedRefused.table.maze": "wyścig w labiryncie",
+  "seedRefused.table.dig": "miejsce wykopania fletu"
 }

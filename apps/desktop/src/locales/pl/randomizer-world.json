@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "Stada",
   "block.enemies.preset.packs.help": "Każdy pokój jest pełen jednego nowego rodzaju.",
   "block.enemies.preset.heavy": "Ciężkie towarzystwo",
-  "block.enemies.preset.heavy.help": "Głównie żołnierze i duzi wrogowie, a klucze zmieniają nosiciela."
+  "block.enemies.preset.heavy.help": "Głównie żołnierze i duzi wrogowie, a klucze zmieniają nosiciela.",
+  "block.tracker": "Co mówi tracker",
+  "block.tracker.help": "Ile ten seed pozwala powiedzieć trackerowi. Gracz może wybrać tylko mniej.",
+  "block.tracker.tells": "Tracker mówi",
+  "block.tracker.tells.everything": "Wszystko",
+  "block.tracker.tells.revealed": "Co zostało ujawnione",
+  "block.tracker.tells.kinds": "Tylko rodzaj",
+  "block.tracker.tells.places": "Tylko miejsca",
+  "block.tracker.tells.counts": "Tylko ile",
+  "block.tracker.tells.everything.help": "Decyduje gracz. Można pokazać wszystkie przedmioty.",
+  "block.tracker.tells.revealed.help": "Przedmioty znalezione, widziane lub zdradzone, z nazwą i obrazkiem.",
+  "block.tracker.tells.kinds.help": "Znalezione z nazwą. Widziane lub zdradzone tylko jako ważne, przydatne lub inne.",
+  "block.tracker.tells.places.help": "Checki i to, czy są otwarte lub zrobione, nigdy przedmiot.",
+  "block.tracker.tells.counts.help": "Ile checków zostało w każdym obszarze. Bez nazw i bez tego, co jest dostępne.",
+  "block.tracker.preview.locked": "Dziennik spoilerów pozostaje zamknięty do osiągnięcia celu."
 }

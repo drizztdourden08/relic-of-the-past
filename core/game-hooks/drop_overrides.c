@@ -16,6 +16,8 @@
 //   receipt art pipeline (the shared animated-tile decode slot + the receipt's own OAM
 //   shape), so what the player sees on the floor is what the pickup will grant.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
+#include "seen_items.h"
 #include "src/sprite.h"
 
 #define MAX_DROP_OVERRIDES 40
@@ -92,7 +94,9 @@ bool GameHook_OverrideDropAbsorption(int k) {
 bool GameHook_DrawDropOverride(int k) {
   const DropOverride *entry = FindDropOverride(k);
   // A small-drop hitbox is half a tile wide; center the receipt's full-tile art on it.
-  return entry != NULL && GameHook_DrawSpriteAsGrant(k, entry->new_item, entry->big ? 0 : -4, 0);
+  if (entry == NULL || !GameHook_DrawSpriteAsGrant(k, entry->new_item, entry->big ? 0 : -4, 0)) return false;
+  SeenItems_Note(k, entry->new_item, entry->fire_id);
+  return true;
 }
 
 // Record-only setters, the same contract as WasmSetChestSlotOverride: the gate word
@@ -114,6 +118,7 @@ void WasmSetDropOverride(int room_id, int big, int new_item, int msg, int fire_i
   }
   if (g_drop_override_count >= MAX_DROP_OVERRIDES) {
     printf("[Randomizer] Drop override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   g_drop_overrides[g_drop_override_count].room_id = (uint16)room_id;

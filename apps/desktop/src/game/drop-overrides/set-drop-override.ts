@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { seedRefusals } from '../seed-refusals';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { log } from '../../log-bus';
 import { isArmableOverrideId, DROP_NO_FIRE_ID, TEMPLATE_MESSAGE } from '@rotp/randomizer';
@@ -11,6 +12,7 @@ const setDropOverride = (params: SetDropOverrideParams): void => {
   if (!isArmableOverrideId(newItem)) {
     log.error(`[Randomizer] Drop override refused: item 0x${newItem.toString(16)} `
       + `is outside the native grant table (room ${roomId})`);
+    seedRefusals.note('items');
     return;
   }
   const mod = getModule();

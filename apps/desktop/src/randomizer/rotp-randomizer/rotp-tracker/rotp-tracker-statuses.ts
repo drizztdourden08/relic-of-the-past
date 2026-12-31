@@ -5,6 +5,7 @@ import { trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
 import { BIG_KEY_DOORS, DARK_ROOMS_NEED_LIGHT, SMALL_KEY_DOORS } from '@rotp/randomizer';
 import type { LocationKey, Placement } from '@rotp/randomizer';
 import type { LocationStatus, TrackerInput } from '@drizztdourden08/brock-randomizer/tracker';
+import { allowedNow } from '@app/game/told';
 import { placementAsKnown } from '../../../game/moved-entrances';
 import { trackerLocationOf } from './rotp-tracker-location-of';
 import { STATUS_OF } from './rotp-tracker-statuses.constants';
@@ -33,7 +34,9 @@ const rotpStatuses = (input: TrackerInput<Placement>): ReadonlyMap<string, Locat
     bigKeyDoors: input.assumed.has(BIG_KEY_DOORS),
     smallKeyDoors: input.assumed.has(SMALL_KEY_DOORS),
   });
-  return new Map([...statuses].map(([id, status]) => [trackerLocationOf(id), STATUS_OF[status]]));
+  const hidesReach = allowedNow() === 'counts';
+  return new Map([...statuses].map(([id, status]) =>
+    [trackerLocationOf(id), STATUS_OF[hidesReach && status === 'reachable' ? 'blocked' : status]]));
 };
 
 export { rotpStatuses };
