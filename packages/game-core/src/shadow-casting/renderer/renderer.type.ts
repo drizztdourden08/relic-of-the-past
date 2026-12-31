@@ -87,6 +87,7 @@ interface ShadowRenderer {
   setQuality: (quality: ShadowQuality) => void;
   resize: (width: number, height: number) => void;
   render: (frame: LightFrame) => void;
+  cover: (view: Pick<LightFrame, 'picture'> & { width: number; height: number }, mask: FrameMask) => void;
   clear: () => void;
   dispose: () => void;
 }
