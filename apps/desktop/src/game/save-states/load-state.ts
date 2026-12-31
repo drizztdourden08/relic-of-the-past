@@ -54,7 +54,7 @@ const loadSlot = async (slot: number): Promise<boolean> => {
 
     reassertLiveFlagsAfterLoad();
     resumeDialogAfterLoad(mod, verdict.stamp);
-    restoreRules(verdict.stamp.mods ?? null);
+    restoreRules(verdict.stamp.mods);
     notifyStateLoaded();
     reassertAfterSaveLoad();
     markStateLoaded();
