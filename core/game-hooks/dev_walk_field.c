@@ -109,7 +109,7 @@ static int EdgeFrom(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
 
 static void Align(DevWalkSpot *spot) {
   uint16 x = (spot->x + 4) & ~7, y = (spot->y + 4) & ~7;
-  if (spot->doorway || (x == spot->x && y == spot->y)) return;
+  if (spot->doorway || IsPastArea(x, y) || (x == spot->x && y == spot->y)) return;
   if (DevWalkSim_CellAt(x, y, spot->layer) != (spot->swims ? kDevWalkCell_Swim : kDevWalkCell_Free)) return;
   spot->x = x;
   spot->y = y;
