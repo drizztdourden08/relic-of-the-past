@@ -1,4 +1,6 @@
 /* @layer renderer-hud @kind types */
+type LetterArt = 'font' | 'gba';
+
 type PauseMarkId =
   | 'acute' | 'grave' | 'circumflex' | 'caron' | 'diaeresis' | 'tilde' | 'ring' | 'dot'
   | 'cedilla' | 'ogonek' | 'stroke';
@@ -30,4 +32,4 @@ interface PauseWordProps {
   spritesBase: string;
 }
 
-export type { PauseGlyph, PauseMark, PauseMarkId, PauseTextProps, PauseWordProps };
+export type { LetterArt, PauseGlyph, PauseMark, PauseMarkId, PauseTextProps, PauseWordProps };

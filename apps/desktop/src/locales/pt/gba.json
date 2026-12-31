@@ -174,7 +174,7 @@
   "bracketCursor.label": "Colchetes como cursor",
   "bracketCursor.description": "Colchetes verdes marcam o item no menu de itens original.",
   "bottlesApart.label": "Garrafas uma a uma",
-  "bottlesApart.description": "O menu de itens original mostra quatro garrafas. Os outros HUDs sempre fazem isso.",
+  "bottlesApart.description": "O menu de itens original mostra quatro garrafas.",
   "fewerButtons.label": "Botões do portátil",
   "fewerButtons.description": "Dois botões e os de ombro fazem tudo: o direito corre, levanta e fala, o esquerdo abre o mapa.",
   "secondCartridgeText.label": "Texto em inglês do segundo cartucho",

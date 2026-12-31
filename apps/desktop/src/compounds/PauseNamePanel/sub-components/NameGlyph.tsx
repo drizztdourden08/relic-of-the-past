@@ -1,10 +1,13 @@
 /* @layer renderer-hud @kind component */
+import { useContext } from 'react';
+import { LetterArtContext, letterFile } from '../../../composites/PauseText';
 import { HudBox } from '../../../primitives/HudBox';
 import { HudImage } from '../../../primitives/HudImage';
 import { AMPERSAND_COLS } from '../PauseNamePanel.constants';
 import type { NameGlyphProps } from '../PauseNamePanel.type';
 
 const NameGlyph = ({ char, size, spritesBase }: NameGlyphProps) => {
+  const art = useContext(LetterArtContext);
   if (char === ' ') return <HudBox style={{ width: size, height: size }} />;
   if (char === '&') {
     return (
@@ -27,7 +30,7 @@ const NameGlyph = ({ char, size, spritesBase }: NameGlyphProps) => {
 
   return (
     <HudImage
-      src={`${spritesBase}${prefix}-${suffix}.png`}
+      src={`${spritesBase}${letterFile(`${prefix}-${suffix}`, art)}.png`}
       width={size}
       height={size}
       block

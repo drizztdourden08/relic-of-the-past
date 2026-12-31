@@ -174,7 +174,7 @@
   "bracketCursor.label": "Parentesi come cursore",
   "bracketCursor.description": "Parentesi verdi segnano l'oggetto nel menu degli oggetti originale.",
   "bottlesApart.label": "Bottiglie una per una",
-  "bottlesApart.description": "Il menu degli oggetti originale mostra quattro bottiglie. Gli altri HUD lo fanno sempre.",
+  "bottlesApart.description": "Il menu degli oggetti originale mostra quattro bottiglie.",
   "fewerButtons.label": "Pulsanti della console portatile",
   "fewerButtons.description": "Due pulsanti e i dorsali fanno tutto: il destro corre, solleva e parla, il sinistro apre la mappa.",
   "secondCartridgeText.label": "Testo inglese della seconda cartuccia",

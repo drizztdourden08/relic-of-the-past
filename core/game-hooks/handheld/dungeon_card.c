@@ -5,6 +5,7 @@
 #include "menus.h"
 #include "saving.h"
 
+#include "dev_teleport.h"
 #include "game_hooks_internal.h"
 #include "src/messaging.h"
 
@@ -18,7 +19,7 @@ static const uint8 kCardOfPalace[kPalaces] = {kNone, kNone, 0, 1, kNone, 4, 3, 8
 
 void GameHook_ShowDungeonCard(void) {
   int palace = BYTE(cur_palace_index_x2) >> 1;
-  bool is_free = main_module_index == MODULE_DUNGEON && submodule_index == 0;
+  bool is_free = main_module_index == MODULE_DUNGEON && submodule_index == 0 && !DevTeleport_IsLoading();
   if (!Handheld(kHandheld_DungeonNames) || !is_free || palace >= kPalaces || kCardOfPalace[palace] == kNone)
     return;
   int line = kSaveMenuLine_Cards + kCardOfPalace[palace];

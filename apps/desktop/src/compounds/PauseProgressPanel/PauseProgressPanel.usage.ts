@@ -8,6 +8,7 @@ const usage = {
   rules: [
     'Pass showCrystals to switch from pendants to crystals.',
     'Pass headings in the interface language; without them the game art words are drawn.',
+    'Pass headingOnFrame to put the heading on the frame.',
   ],
   a11y: ['It draws game art over the game picture.'],
   buildingBlock: true,
@@ -16,7 +17,7 @@ import { PauseProgressPanel } from '@app/compounds/PauseProgressPanel';
 
 const Mounted = (props: ComponentProps<typeof PauseProgressPanel>) => <PauseProgressPanel {...props} />;
 `,
-  propsHash: 'c5323486a677bddd',
+  propsHash: '57d5b0d2530fb569',
 } satisfies ComponentUsage;
 
 export { usage };

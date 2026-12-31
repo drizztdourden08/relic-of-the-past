@@ -17,7 +17,7 @@ const useSlotName = (specs: Map<number, SlotSpec>, view: NamedView) => {
     const held = items[slot] ?? 0;
     const owned = held > 0;
     const probe = items.map((value, i) => (i === slot && !owned ? 1 : value));
-    const key = itemNameKeyForSlot(slot, probe);
+    const key = itemNameKeyForSlot(slot, probe[slot] ?? 0);
     const keyName = key ? itemName(key.recordId, key.tier) : '';
     if (slot === BOTTLE_SLOT_INDEX) {
       const content = owned ? (bottles[held - 1] ?? 0) : EMPTY_BOTTLE;

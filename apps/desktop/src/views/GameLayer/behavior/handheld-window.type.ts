@@ -12,10 +12,8 @@ interface WindowShiftParams {
 }
 
 interface WindowShift {
-  /** How far the frame moves so its window stands where the picture stands. */
   x: number;
   y: number;
-  /** The corner of the frame, seen from the corner of the window. */
   left: number;
   top: number;
 }

@@ -66,6 +66,19 @@ int DevTeleport_RunUntilPlay(int max_frames) {
   return state == kDevTp_Transition ? kDevTp_LoadTimedOut : state;
 }
 
+static bool g_loading;
+
+int DevTeleport_RunLoad(int max_frames) {
+  g_loading = true;
+  int state = DevTeleport_RunUntilPlay(max_frames);
+  g_loading = false;
+  return state;
+}
+
+bool DevTeleport_IsLoading(void) {
+  return g_loading;
+}
+
 void DevTeleport_NoteRefusal(int reason, int suggest_x, int suggest_y) {
   g_reason = reason;
   g_suggest_x = suggest_x;

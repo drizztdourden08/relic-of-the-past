@@ -174,7 +174,7 @@
   "bracketCursor.label": "Nawiasy jako kursor",
   "bracketCursor.description": "Zielone nawiasy wskazują przedmiot w oryginalnym menu przedmiotów.",
   "bottlesApart.label": "Butelki osobno",
-  "bottlesApart.description": "Oryginalne menu przedmiotów pokazuje cztery butelki. Inne wersje HUD robią to zawsze.",
+  "bottlesApart.description": "Oryginalne menu przedmiotów pokazuje cztery butelki.",
   "fewerButtons.label": "Przyciski konsoli przenośnej",
   "fewerButtons.description": "Dwa przyciski i przyciski boczne robią wszystko: prawy biegnie, podnosi i rozmawia, lewy otwiera mapę.",
   "secondCartridgeText.label": "Angielski tekst z drugiego kartridża",

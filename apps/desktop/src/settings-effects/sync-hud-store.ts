@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { GameSettings, MinimapSettings } from '@rotp/features';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
+import { originalHudLook } from './original-hud-look';
 
 const minimapSettings = ({
   minimap, minimapShape, minimapCorner, minimapSize, minimapZoom, minimapStrength, minimapSigns, minimapTurns,
@@ -30,6 +31,7 @@ const syncHudStore = (s: GameSettings): void => {
     hasOwnMaps: !vanilla && s.mapMemory && s.hudMaps === 'hud',
     showMaxInYellow: s.showMaxItemsInYellow,
     pauseWords: !vanilla && s.langPauseWords,
+    originalLook: originalHudLook(s),
   });
 };
 

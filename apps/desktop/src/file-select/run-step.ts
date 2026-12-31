@@ -1,7 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import { FRAME_MS, STEP_FRAMES } from './run-step.constants';
-
-const ROUND = STEP_FRAMES.reduce((all, frames) => all + frames, 0);
+import { FRAME_MS, ROUND, STEP_FRAMES } from './run-step.constants';
 
 const runStep = (now: number): number => {
   const frame = Math.floor(now / FRAME_MS) % ROUND;

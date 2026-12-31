@@ -7,13 +7,14 @@ import { getCircleDataUrl } from './behavior/circle-data-url';
 import { getSlotSprite } from './behavior/slot-sprite';
 import type { PauseItemSlotProps } from './PauseItemSlot.type';
 
-const PauseItemSlot = ({ saveSlotIndex, itemValue, selected, animate = true, scale, spritesBase }: PauseItemSlotProps) => {
+const PauseItemSlot = (props: PauseItemSlotProps) => {
+  const { saveSlotIndex, itemValue, selected, animate = true, brackets = false, scale, spritesBase } = props;
   const tile = 8 * scale;
   const size = 2 * tile;
   const circleSize = 4 * tile;
   const circleOffset = -tile;
 
-  const circleUrl = useMemo(() => selected ? getCircleDataUrl() : '', [selected]);
+  const circleUrl = useMemo(() => selected ? getCircleDataUrl(brackets) : '', [brackets, selected]);
   const sprite = getSlotSprite(saveSlotIndex, itemValue);
 
   return (

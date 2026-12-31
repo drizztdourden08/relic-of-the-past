@@ -1,5 +1,6 @@
 /* @layer renderer-stores @kind constants */
 import type { MinimapSettings } from '@rotp/features';
+import type { OriginalHudLook } from './hud-settings-store.type';
 
 const USUAL_MINIMAP: MinimapSettings = {
   minimap: 'off',
@@ -12,4 +13,6 @@ const USUAL_MINIMAP: MinimapSettings = {
   minimapTurns: false,
 };
 
-export { USUAL_MINIMAP };
+const USUAL_LOOK: OriginalHudLook = { itemByHearts: false, noLifeWord: false, tightMenu: false, brackets: false, bottlesApart: false };
+
+export { USUAL_LOOK, USUAL_MINIMAP };

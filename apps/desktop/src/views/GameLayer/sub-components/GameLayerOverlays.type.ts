@@ -7,7 +7,6 @@ interface GameLayerOverlaysProps {
   gameCanvasRef: RefObject<HTMLCanvasElement | null>;
   width: number;
   height: number;
-  /** The whole frame of the game, larger than the picture while only a window of it is shown. */
   frameSize: DisplaySize;
   profileId?: string;
 }
