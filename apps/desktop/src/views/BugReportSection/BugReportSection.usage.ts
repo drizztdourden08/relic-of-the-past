@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The part of the bug report dialog that is the game\'s own: a name to show with the report, and the recordings that go with it.',
   useWhen: ['As the section of the bug report dialog while the player is signed in.'],
-  avoidWhen: [{ case: 'Only the recordings.', use: 'BugReportRecordings' }],
+  avoidWhen: [{ case: 'A name that is never shown in public.', use: 'TextInput' }],
   rules: [
     'It says that the report and the name are public before it asks for the name.',
     'The name can stay empty. It goes out through setExtras as reporterName.',
