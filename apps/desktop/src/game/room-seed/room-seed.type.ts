@@ -16,4 +16,9 @@ type RoomAnswer = { kind: 'welcome' } | { kind: 'silent' } | { kind: 'refused'; 
 
 type GreetingLines = Partial<Pick<KeptGreeting, 'roomInfo' | 'connected' | 'scouts'>>;
 
-export type { GreetingLines, KeptGreeting, RoomAddress, RoomAnswer };
+interface HeardGreeting {
+  lines: GreetingLines;
+  locations: number;
+}
+
+export type { GreetingLines, HeardGreeting, KeptGreeting, RoomAddress, RoomAnswer };
