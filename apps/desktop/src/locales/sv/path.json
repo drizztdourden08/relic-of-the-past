@@ -27,6 +27,7 @@
   "news.screens": "{count, plural, one {# skärm kvar} other {# skärmar kvar}}",
   "news.fly": "Flyg härifrån: {place}",
   "news.not-yet": "Du kan inte ta dig dit än.",
+  "news.needs-trick": "Det krävs ett trick: {tricks}",
   "news.hidden": "Något är fortfarande dolt här.",
   "news.hidden.bomb": "Något är dolt här. En bomb öppnar det.",
   "news.hidden.break": "Något är dolt här. En bomb öppnar det, eller en rusning.",

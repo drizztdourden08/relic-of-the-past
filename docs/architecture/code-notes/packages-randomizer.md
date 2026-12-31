@@ -2073,6 +2073,15 @@ The helpers as rules, for the tables to write with: each asks the state helper o
 
 Every helper a rule tree may name, by name. The primitives are the questions only code can answer; the rest (the gear and combat helpers) carry their own expansion, so an exporter can inline them down to primitive ops. `primitiveHelperNames` lists the helpers with no expansion: what another implementation of the rules must write itself.
 
+## packages/randomizer/src/world/rules/maze-rules/
+
+The race through the maze starts on the house side only. Link has to touch the woman from her right side, the side of the brothers' west door. Whoever stands inside the maze cannot pass her: each touch puts him back where he stood, on foot, in a dash and with the cape on. Two passages lead to the region of the maze without that door:
+
+- The mirror spot. In the dark twin Link can stand below the place of the house door (world pixel 424, 2944). He lands on the house side and the clock starts when he touches the woman, so this passage counts in full.
+- The clip from the cliff in Kakariko (the trick `desert-clip`). It ends inside the maze. With the setting "only in time" the find stays with the man, so the clip leads nowhere and its rule is `never`. With a free find it still counts for the find. With moved entrances it never counts for the west door, which only opens through one of the other passages.
+
+Both rules belong to one seed, not to the exported world: `rule-changes-of.ts` sends them along in the player's file, as it does for moved entrances. The world file stays the same, so its version does not rise and running rooms go on.
+
 ## packages/randomizer/src/world/rules/pond-demands.ts
 
 A pond rung is a ladder, and this is the rule that says so. Rung k asks for three things: the pond reachable (its region rule, already registered), rung k-1 taken, and its own demand payable. The middle one is what a ladder means: to stand at rung k the player must have made every throw before it, so rung k carries the demands of rungs 0 to k, AND-composed in rung order. That is the same reading the wallet overlay already makes of a rupee ladder, widened to every currency a demand can name. Every currency is read by the shop's own price rule, so a bomb demand at a pond and a bomb price on a shelf ask for the same thing. An item demand also locks its own rung against the item it names: a rung reachable only by holding item X cannot be the rung that hands X over.

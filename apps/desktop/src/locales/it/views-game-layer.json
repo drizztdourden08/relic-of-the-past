@@ -53,6 +53,7 @@
   "controller.switchProfile": "Cambia profilo di input",
   "picture.lost.title": "L'immagine è andata persa",
   "picture.lost.message": "Il driver grafico si è riavviato e l'immagine non è tornata. Il gioco è in pausa e non si è perso nulla.",
+  "picture.effectOff": "Questo miglioramento dell'immagine non si è avviato sulla tua scheda grafica: {effect}. Il gioco continua senza.",
   "picture.lost.reload": "Ricarica l'immagine",
   "notice.dismiss": "Chiudi",
   "streamer.chat": "Nuovo messaggio in chat",

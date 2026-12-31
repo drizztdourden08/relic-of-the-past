@@ -91,7 +91,7 @@
   "refusal.unreadable": "Loppets uppgifter kom inte fram hela.",
   "refusal.rules": "Loppets regler passar inte den här appen.",
   "refusal.rom": "Loppet gjordes med en annan ROM.",
-  "refusal.palace": "Loppet har de fyra svärdens palats. Importera en GBA-ROM först.",
+  "refusal.palace": "Loppet har De fyra svärdens palats. Importera först en GBA-ROM under Data, ROM:ar.",
   "refusal.packs": "Dessa paket saknas: {packs}. Hämta dem i Hookshop.",
   "refusal.seed": "Den här appen delar ut andra föremål än loppet.",
   "failure.auth-failed": "Servern godtog inte din loppnyckel.",

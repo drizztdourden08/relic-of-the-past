@@ -25,6 +25,7 @@ const useSeasonSnow = ({ status, isWanted, canvasKey, canvasRef, shadowCanvasRef
 
   useCanvasOverlayLoop<SnowPicture>({
     status,
+    effect: 'snow',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
