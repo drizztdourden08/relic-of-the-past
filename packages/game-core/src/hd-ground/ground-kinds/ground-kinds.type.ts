@@ -38,6 +38,7 @@ interface GroundKinds {
   kinds: Uint8Array;
   entries: Uint8Array;
   clean: Uint8Array;
+  wallInks: Uint8Array;
   surface: SurfaceMap;
 }
 

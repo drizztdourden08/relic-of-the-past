@@ -13,7 +13,7 @@ const kindsAt = ({ looks, cols, rows }: KindsDraft, col: number, row: number): U
 };
 
 const layLooks = (draft: KindsDraft): KindsStep => {
-  const { looks, cols, rows, width, kinds, entries, clean, surface: { bytes } } = draft;
+  const { looks, cols, rows, width, kinds, entries, clean, wallInks, surface: { bytes } } = draft;
   const layTile = (col: number, row: number): void => {
     const own = kindsAt(draft, col, row), { entries: inks, clean: ground, marks } = looks[row * cols + col] ?? {};
     if (!own || !inks || !ground) return;
@@ -22,6 +22,7 @@ const layLooks = (draft: KindsDraft): KindsStep => {
       kinds.set(own.subarray(from, from + TILE_PX), to);
       entries.set(inks.subarray(from, from + TILE_PX), to);
       clean.set(ground.subarray(from, from + TILE_PX), to);
+      if (wallInks !== entries) wallInks.set(ground.subarray(from, from + TILE_PX), to);
       if (marks) bytes.set(marks.subarray(from * SURFACE_BYTES, (from + TILE_PX) * SURFACE_BYTES), to * SURFACE_BYTES);
     }
   };

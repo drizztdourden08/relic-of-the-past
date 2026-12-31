@@ -22,6 +22,7 @@ const patchKinds = (ground: GroundKinds, tiles: AreaTiles, changed: CellBox): Ce
     const from = (row - box.top * TILE_PX) * fresh.width + (inner.left - box.left) * TILE_PX, to = row * ground.width + inner.left * TILE_PX;
     ground.kinds.set(fresh.kinds.subarray(from, from + wide), to);
     ground.entries.set(fresh.entries.subarray(from, from + wide), to);
+    if (ground.wallInks !== ground.entries) ground.wallInks.set(fresh.wallInks.subarray(from, from + wide), to);
     ground.clean.set(fresh.clean.subarray(from, from + wide), to);
     ground.surface.bytes.set(fresh.surface.bytes.subarray(from * SURFACE_BYTES, (from + wide) * SURFACE_BYTES), to * SURFACE_BYTES);
   }

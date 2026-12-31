@@ -4,9 +4,9 @@ import type { BakeRule, BakeWork, PixelBox } from './ground-bake.type';
 
 const flagOf = (isOn: boolean): number => (isOn ? 1 : 0);
 
-const texturesFor = ({ kinds, clean, surface, layers }: BakeWork['bake'], { pass, reads }: BakeRule): Record<string, WebGLTexture> => {
+const texturesFor = ({ kinds, wallInks, surface, layers }: BakeWork['bake'], { pass, reads }: BakeRule): Record<string, WebGLTexture> => {
   if (pass === 'sort') return { u_kinds: kinds };
-  return { u_surface: surface, u_entries: clean, ...Object.fromEntries(reads.map((name) => [`u_${name}`, layers[name].texture])) };
+  return { u_surface: surface, u_entries: wallInks, ...Object.fromEntries(reads.map((name) => [`u_${name}`, layers[name].texture])) };
 };
 
 const writeOnly = (gl: WebGL2RenderingContext, writes: string): void => {
