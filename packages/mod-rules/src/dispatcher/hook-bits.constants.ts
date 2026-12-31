@@ -20,6 +20,7 @@ const HOOK_BITS: Readonly<Record<(typeof CORE_HOOKS)[number], number>> = {
   sound: 1 << 15,
   shop: 1 << 16,
   talk: 1 << 17,
+  found: 1 << 18,
 };
 
 export { HOOK_BITS };

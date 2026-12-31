@@ -5,12 +5,15 @@
 // again, does each one once.
 //
 // A wish the game cannot take now, in a cutscene or with a full table of sprites, is dropped. The rules can
-// see beforehand whether the player is free.
+// see beforehand whether the player is free. Only what a rule asks for as he gets an item or hears a person
+// waits, because he is never free at that moment: it is carried out afterwards, one wish a frame.
 #include "../game_hooks_internal.h"
 #include "../receipt_now.h"
+#include "../session_marks.h"
 #include "../shared_progress.h"
 #include "mod_enter.h"
 #include "mod_hooks.h"
+#include "mod_items.h"
 #include "mod_lines.h"
 #include "mod_people.h"
 #include "src/player.h"
@@ -24,7 +27,8 @@ enum { kMostMoves = 16,
        kMove_Spawn = 3,
        kMove_OpenDoor = 4,
        kMove_Enter = 5,
-       kMove_Person = 6 };
+       kMove_Person = 6,
+       kMove_Item = 7 };
 
 // Sprites that work only in the scene they were made for. Put down anywhere else they stop the core or never
 // give the frame back, tried one by one in three places.
@@ -38,6 +42,11 @@ static struct {
   int32 count;
   ModMove moves[kMostMoves];
 } g_wishes;
+
+static SESSION_MARK struct {
+  int32 count;
+  ModMove moves[kMostMoves];
+} g_later = {0};
 
 // The list the host writes: how many, then four numbers for each. 0 while no mod asked for a place.
 EMSCRIPTEN_KEEPALIVE
@@ -77,12 +86,29 @@ static void Do(const ModMove *move) {
     case kMove_Spawn: Spawn(move); break;
     case kMove_OpenDoor: OpenDoor(move->a); break;
     case kMove_Enter: Mods_Enter(move->a); break;
+    case kMove_Item: ModItems_Give(move->a); break;
     case kMove_Person: ModPeople_Place(move->a, move->b, move->c); break;
   }
+}
+
+int Mods_AskThenLater(uint32 hook, int value, int about) {
+  int before = g_wishes.count, answer = Mods_Ask(hook, value, about);
+  int after = g_wishes.count < kMostMoves ? g_wishes.count : kMostMoves;
+  for (int i = before; i < after && g_later.count < kMostMoves; i++) g_later.moves[g_later.count++] = g_wishes.moves[i];
+  if (before < after) g_wishes.count = before;
+  return answer;
+}
+
+static void RunLater(void) {
+  if (g_later.count == 0 || !Receipt_PlayerIsFree()) return;
+  ModMove first = g_later.moves[0];
+  memmove(g_later.moves, g_later.moves + 1, (size_t)--g_later.count * sizeof(ModMove));
+  Do(&first);
 }
 
 void Mods_RunMoves(void) {
   int count = g_wishes.count < kMostMoves ? g_wishes.count : kMostMoves;
   g_wishes.count = 0;
   for (int i = 0; i < count; i++) Do(&g_wishes.moves[i]);
+  RunLater();
 }

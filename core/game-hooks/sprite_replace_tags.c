@@ -11,6 +11,7 @@
 #include "sprite_replace_table.h"
 #include "snes/ppu.h"
 #include "mods/mod_hooks.h"
+#include "mods/mod_items.h"
 #include "mods/mod_people.h"
 
 enum {
@@ -43,7 +44,7 @@ void SpriteReplace_Reset(void) {
 }
 
 bool ReplaceTags_GateOpen(void) {
-  return ReplaceTable_Loaded() && ((enhanced_features4 & kSpriteReplace_Gate) != 0 || ModPeople_Any());
+  return ReplaceTable_Loaded() && ((enhanced_features4 & kSpriteReplace_Gate) != 0 || ModPeople_Any() || ModItems_Any());
 }
 
 // Keeps |group| for this frame. Its number, or -1 when no pack casts it or the frame has no room left.

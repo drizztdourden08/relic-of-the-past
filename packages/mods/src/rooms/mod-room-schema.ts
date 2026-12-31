@@ -19,7 +19,7 @@ const modRoomSchema = z.strictObject({
     size: z.number().int().min(0).max(15).default(0),
     layer: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1),
   })).max(ROOM_LIMITS.objects).default([]),
-  chests: z.array(z.strictObject({ at, item: number.refine((item) => item <= ROOM_LIMITS.item), big: z.boolean().default(false) }))
+  chests: z.array(z.strictObject({ at, item: z.union([number.refine((item) => item <= ROOM_LIMITS.item), z.string().regex(MOD_KEY_RE).refine((name) => !name.startsWith('0x'))]), big: z.boolean().default(false) }))
     .max(ROOM_LIMITS.chests).default([]),
   people: z.array(z.union([
     z.strictObject({ type: number.refine((type) => type <= LAST_PERSON), at, below }),

@@ -1,9 +1,7 @@
 /* @layer bridge-wasm @kind logic */
+import { firstFreeTarget } from './first-free-target';
 import { PALETTE_ROW_COLORS, PERSON_ROW, PERSON_SHEET } from './sprite-replace.constants';
 import type { PersonCells, SpriteTable } from './sprite-replace.type';
-
-const firstFreeTarget = ({ casts, cells, streamed, palettes }: SpriteTable): number =>
-  [...casts, ...cells, ...streamed, ...palettes].reduce((most, { target }) => Math.max(most, target + 1), 0);
 
 const withPeople = (table: SpriteTable, people: readonly PersonCells[]): SpriteTable => {
   const first = firstFreeTarget(table);

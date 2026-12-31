@@ -89,6 +89,7 @@ const modManifestSchema = z.strictObject({
   needs: z.array(need).max(MOD_LIST_LIMITS.needs).default([]),
   texts: z.array(z.string().regex(MOD_LANGUAGE_RE)).default([]),
   rooms: z.array(key).max(MOD_LIST_LIMITS.rooms).default([]),
+  items: z.array(key).max(MOD_LIST_LIMITS.items).default([]),
   people: z.array(key).max(MOD_LIST_LIMITS.people).default([]),
   lines: z.array(z.string().regex(MOD_LANGUAGE_RE)).default([]),
 });

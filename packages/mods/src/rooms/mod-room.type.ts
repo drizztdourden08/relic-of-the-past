@@ -6,8 +6,13 @@ type ModRoom = z.infer<typeof modRoomSchema>;
 
 type ModRooms = Readonly<Record<string, ModRoom>>;
 
+interface KnownNames {
+  people: readonly string[];
+  items: readonly string[];
+}
+
 type PersonInRoom = NonNullable<ModRoom['people']>[number];
 
 type RoomPlace = readonly [x: number, y: number];
 
-export type { ModRoom, ModRooms, PersonInRoom, RoomPlace };
+export type { KnownNames, ModRoom, ModRooms, PersonInRoom, RoomPlace };

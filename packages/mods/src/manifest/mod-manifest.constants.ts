@@ -19,7 +19,7 @@ const MOD_PACK_RE = {
 const MOD_FILE_RE = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.js$/;
 
 const MOD_TEXT_LIMITS = { short: 60, long: 400, value: 120 } as const;
-const MOD_LIST_LIMITS = { settings: 60, pages: 20, actions: 30, options: 20, access: 10, content: 20, needs: 10, hud: 10, values: 40, hosts: 10, rooms: 24, people: 28 } as const;
+const MOD_LIST_LIMITS = { settings: 60, pages: 20, actions: 30, options: 20, access: 10, content: 20, needs: 10, hud: 10, values: 40, hosts: 10, rooms: 24, people: 28, items: 32 } as const;
 
 const MOD_LEVELS = ['content', 'boxed'] as const;
 const MOD_PLACES = ['page', 'window'] as const;

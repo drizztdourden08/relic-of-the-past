@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind store */
-import type { RuleLines, RulePeople } from '@rotp/mod-rules';
+import type { RuleLines } from '@rotp/mod-rules';
+import type { NamedNumbers } from './mod-world.type';
 
-const placedNames: { lines: Readonly<Record<string, RuleLines>>; people: Readonly<Record<string, RulePeople>> } = { lines: {}, people: {} };
+const placedNames: NamedNumbers & { lines: Readonly<Record<string, RuleLines>> } = { lines: {}, people: {}, items: {} };
 
 export { placedNames };

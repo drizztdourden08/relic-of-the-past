@@ -151,7 +151,11 @@ int Mods_ShopPrice(int k, int price) {
 }
 
 int Mods_Talk(int person, int line) {
-  return Mods_Wants(kModHook_Talk) ? Mods_Ask(kModHook_Talk, line, person) : line;
+  return Mods_Wants(kModHook_Talk) ? Mods_AskThenLater(kModHook_Talk, line, person) : line;
+}
+
+void Mods_Found(int item) {
+  if (Mods_Wants(kModHook_Found)) Mods_AskThenLater(kModHook_Found, item, 0);
 }
 
 // A chest that stays shut says so with the sign bit, and no mod opens it. An item the game has no entry

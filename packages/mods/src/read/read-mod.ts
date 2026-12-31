@@ -5,6 +5,7 @@ import { parseModManifest } from '../manifest/parse-mod-manifest';
 import { ModReadError } from './mod-read-error';
 import { readModFile } from './read-mod-file';
 import { readModLines } from '../lines/read-mod-lines';
+import { readModItems } from '../items/read-mod-items';
 import { readModPeople } from '../people/read-mod-people';
 import { readModRooms } from '../rooms/read-mod-rooms';
 import { readModTexts } from './read-mod-texts';
@@ -32,6 +33,7 @@ const readAll = async (files: ModFiles, id: string, text: string): Promise<Found
     lines,
     rooms,
     people: await readModPeople(files, id, { names: manifest.people, lines }),
+    items: await readModItems(files, id, { names: manifest.items, lines }),
   };
 };
 

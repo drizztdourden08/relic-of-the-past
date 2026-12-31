@@ -15,4 +15,5 @@ export type {
   SpriteTableProblem, SpriteTableStreamed,
 } from './sprite-replace.type';
 export { spriteTableProblem } from './sprite-table-problem';
+export { withItems } from './with-items';
 export { withPeople } from './with-people';

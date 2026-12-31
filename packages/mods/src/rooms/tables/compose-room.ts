@@ -1,7 +1,8 @@
 /* @layer packages @kind logic */
 import type { ModRoom } from '../mod-room.type';
 import { shapeOf } from '../objects/shape-of';
-import type { ComposedRoom } from './composed-room.type';
+import { itemNumber } from '../../items/item-number';
+import type { ChestItems, ComposedRoom } from './composed-room.type';
 import type { GameRoom, ObjectBytes } from './game-room.type';
 import { objectBytes } from './object-bytes';
 import { objectOfBytes } from './object-of-bytes';
@@ -17,7 +18,7 @@ const waysOutOf = (doors: readonly number[]): readonly number[] => {
   return doors.filter((door) => places.has(door & 0xff));
 };
 
-const composeRoom = (game: GameRoom, room: ModRoom, items: readonly ChestInRoom[]): ComposedRoom => {
+const composeRoom = (game: GameRoom, room: ModRoom, { items, own }: ChestItems): ComposedRoom => {
   const isNew = room.like !== undefined;
   const left = new Set(room.without.map((at) => at.join()));
   const itemsLeft = [...items];
@@ -36,7 +37,7 @@ const composeRoom = (game: GameRoom, room: ModRoom, items: readonly ChestInRoom[
     const kept = objects.filter(stays);
     const added = room.objects.filter(({ layer }) => layer === index + 1).map(({ object, at, size }) => objectBytes(object, at, size));
     if (index > 0) return [...kept, ...added];
-    chests.push(...room.chests.map(({ item, big }) => ({ item, big })));
+    chests.push(...room.chests.map(({ item, big }) => ({ item: itemNumber(item, own), big })));
     return [...kept, ...added, ...room.chests.map(({ at, big }) => objectBytes(big ? CHEST.big : CHEST.small, at, 0))];
   });
   return { room: { ...game, layers, doors: isNew ? waysOutOf(game.doors) : game.doors }, chests };

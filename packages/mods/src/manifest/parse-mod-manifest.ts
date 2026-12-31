@@ -34,10 +34,10 @@ const rulesWithoutAccess = ({ rules, access }: ModManifest): ModProblem | null =
 const codeInContent = ({ level, access, app, rules, adds }: ModManifest): ModProblem | null =>
   (level === 'content' && (access.length > 0 || app !== undefined || rules !== undefined || adds.pages.length > 0 || adds.actions.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
 
-const linesAlone = ({ rules, people, lines }: ModManifest): ModProblem | null => {
-  const isSaid = rules !== undefined || people.length > 0;
+const linesAlone = ({ rules, people, items, lines }: ModManifest): ModProblem | null => {
+  const isSaid = rules !== undefined || people.length + items.length > 0;
   if (lines.length === 0 || (isSaid && lines.includes(BASE_LANGUAGE))) return null;
-  return { kind: 'bad-field', field: 'lines', detail: isSaid ? BASE_LANGUAGE : 'rules, people' };
+  return { kind: 'bad-field', field: 'lines', detail: isSaid ? BASE_LANGUAGE : 'rules, people, items' };
 };
 
 const CHECKS = [repeatIn, wrongStart, wrongAction, tooDark, wrongValue, codeInContent, rulesWithoutAccess, linesAlone];
