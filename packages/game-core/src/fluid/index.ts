@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind barrel */
+export { createFlight } from './flight';
+export type { Flight } from './flight';
 export { createLandPictures, MOST_SCREENS } from './land-pictures';
 export type { LandPicture, LandPictures } from './land-pictures';
 export { createPlaces } from './places';

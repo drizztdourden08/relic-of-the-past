@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include "fluid_state.h"
 
-enum { kInfo_Parts, kInfo_Place, kInfo_Left, kInfo_Top, kInfo_Width, kInfo_Height, kInfo_ViewX, kInfo_ViewY, kInfo_Frames, kInfo_Busy, kInfo_Covered, kInfo_Story, kInfo_Count };
+enum { kInfo_Parts, kInfo_Place, kInfo_Left, kInfo_Top, kInfo_Width, kInfo_Height, kInfo_ViewX, kInfo_ViewY, kInfo_Frames, kInfo_Busy, kInfo_Covered, kInfo_Story, kInfo_Shown, kInfo_Cloud, kInfo_FlightAt, kInfo_Count };
 
 static int32 s_info[kInfo_Count];
 
@@ -17,7 +17,7 @@ int WasmFluidInfo(void) {
   int x, y, module = main_module_index == MODULE_MENU ? saved_module_for_menu : main_module_index;
   Fluid_ViewPlace(&x, &y);
   bool land = Fluid_On(kFluid_Land) && module == MODULE_OVERWORLD && overworld_screen_index < 0x80;
-  bool shown = Fluid_ViewIsKnown() && (land || (Fluid_On(kFluid_Rooms) && module == MODULE_DUNGEON));
+  bool shown = Fluid_ViewIsKnown() && (Fluid_IsFlying() || land || (Fluid_On(kFluid_Rooms) && module == MODULE_DUNGEON));
   if (!Fluid_ViewIsKnown()) x = BG2HOFS_copy2, y = BG2VOFS_copy2;
   s_info[kInfo_Parts] = Fluid_On(kFluid_All);
   s_info[kInfo_Place] = shown ? Fluid_PlaceNow() : -1;
@@ -29,6 +29,7 @@ int WasmFluidInfo(void) {
   s_info[kInfo_Frames] = (int32)Fluid_ShownFrames();
   s_info[kInfo_Covered] = Fluid_IsCovered();
   s_info[kInfo_Story] = sram_progress_indicator | sram_progress_flags << 8 | (savegame_is_darkworld ? 1 << 16 : 0);
+  s_info[kInfo_Shown] = Fluid_FlightShown(), s_info[kInfo_Cloud] = Fluid_FlightCloud(), s_info[kInfo_FlightAt] = Fluid_FlightAt();
   s_info[kInfo_Busy] = submodule_index != 0 || module != main_module_index;
   return (int)(uintptr_t)s_info;
 }

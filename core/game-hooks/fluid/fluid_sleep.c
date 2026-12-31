@@ -91,6 +91,7 @@ int WasmFluidSleepInArea(int area, int x, int y) {
   g_wanted_gate_words[0] |= kFeatures0_DeveloperTools;
   s_sleep = kSleep_No;
   submodule_index = 0;
+  Fluid_BirdForget();
   int code = WasmDevTeleportOverworld(area, -1, -1, 1, kDevTpFlag_KeepSprites);
   if (code != kDevTp_Ok) return code;
   Fluid_ViewSet(x, y);

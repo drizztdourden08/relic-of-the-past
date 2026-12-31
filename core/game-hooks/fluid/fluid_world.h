@@ -56,6 +56,10 @@ void Fluid_MergeLight(uint8 *mask, uint8 *entries, int width, int height);
 // True: this frame is hidden and its sound orders are kept. A shown frame gets the kept ones added.
 bool GameHook_FluidKeepsSound(uint8 *ports);
 
+// ─── The bird (fluid_bird.c) ───
+// True: this frame of the flute's map screen belongs to the flight over the land.
+bool GameHook_FluidFlight(void);
+
 // ─── A sleeping copy (fluid_sleep.c) ───
 // True in a sleeping copy: this frame moved and drew what lives there, and the place's own code must not run.
 bool GameHook_FluidSleeps(void);

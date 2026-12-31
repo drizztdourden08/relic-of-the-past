@@ -15,7 +15,7 @@ import { MOST_AT_ONCE, PIXEL, ROOM_PLACES } from './places.constants';
 import type { Cover, FluidHost, PictureNow, Sleeper } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
-  const { core, seconds, pictures, flags } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers });
+  const { core, seconds, pictures, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers });
   const now: { isDark: boolean; isNew: boolean; left: Sleeper | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
   const drawCover = (picture: PictureNow, { sleeper, x, y }: Cover): void => {
@@ -78,7 +78,12 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     now.isNew = now.cover !== null;
   };
 
-  return { leaving, arrived, beforePicture };
+  const way = (...[x = 0, y = 0, viewX = 0, viewY = 0, targetX = 0, targetY = 0, targetViewX = 0, targetViewY = 0]: number[]): number => {
+    now.isNew = true;
+    return flight.way({ player: { x, y }, view: { x: viewX, y: viewY }, target: { x: targetX, y: targetY }, targetView: { x: targetViewX, y: targetViewY } });
+  };
+
+  return { leaving, arrived, beforePicture, way };
 };
 
 export { createPlaces };
