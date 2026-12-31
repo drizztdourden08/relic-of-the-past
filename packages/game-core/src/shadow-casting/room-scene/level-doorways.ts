@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { RoomLight } from '@rotp/game-data';
 import type { GroundBase } from '../height-scene';
+import { doorwayLevel } from './doorway-level';
 import { doorwayRow } from './doorway-row';
 import { DARKEST_FLOOR, DOOR_OPENING, DOOR_ROWS, ROOM_SIDE, WAYS } from './room-scene.constants';
-import type { ColorAt } from './room-scene.type';
+import type { ColorAt, RoomLevels } from './room-scene.type';
 
 const doorwayGround = ({ x, y, faces }: RoomLight, colorAt: ColorAt): number[] => {
   const [, down] = WAYS.get(faces) ?? [0, 0], { halfWidth, from } = DOOR_OPENING, { widens, threshold, end, wide } = DOOR_ROWS;
@@ -15,12 +16,18 @@ const doorwayGround = ({ x, y, faces }: RoomLight, colorAt: ColorAt): number[] =
   return rows.filter((out) => out < last).flatMap((out) => acrossOf(halfAt(out)).map((across) => doorwayRow(y, down, out) * ROOM_SIDE + across));
 };
 
-const levelDoorways = (base: GroundBase, lights: readonly RoomLight[], colorAt: ColorAt): GroundBase => {
+const levelDoorways = (base: GroundBase, levels: RoomLevels, { lights, colorAt }: { lights: readonly RoomLight[]; colorAt: ColorAt }): GroundBase => {
   const doors = lights.filter(({ kind }) => kind === 'door');
   if (doors.length === 0) return base;
-  const heights = base.heights.slice(), plan = base.plan.slice(), normalX = base.normalX.slice(), normalY = base.normalY.slice();
-  for (const pixel of doors.flatMap((door) => doorwayGround(door, colorAt))) for (const values of [heights, plan, normalX, normalY]) values[pixel] = 0;
-  return { ...base, heights, plan, normalX, normalY };
+  const heights = base.heights.slice(), plan = base.plan.slice(), normalX = base.normalX.slice(), normalY = base.normalY.slice(), faces = base.faces?.slice() ?? null;
+  for (const door of doors) {
+    const level = doorwayLevel(door, levels);
+    for (const pixel of doorwayGround(door, colorAt)) {
+      for (const values of [heights, plan]) values[pixel] = level;
+      for (const values of [normalX, normalY, faces]) values?.fill(0, pixel, pixel + 1);
+    }
+  }
+  return { ...base, heights, plan, normalX, normalY, faces };
 };
 
 export { levelDoorways };
