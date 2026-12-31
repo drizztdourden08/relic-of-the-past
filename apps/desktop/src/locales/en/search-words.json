@@ -217,6 +217,7 @@
   "setting.pictureParts.addedLamps": "lamp lamps torch room indoors",
   "setting.pictureParts.carriedLamps": "lamp lantern guard people enemy carry",
   "setting.pictureParts.magicLight": "magic fire rod glow creature light",
+  "setting.pictureParts.swordGlow": "sword, blade, glow, shine, sparks",
   "setting.pictureParts.darkWorldColors": "dark world colours colors violet sun light",
   "setting.pictureParts.airLight": "sunbeam beam dust glow bloom air",
   "setting.pictureParts.waterOpen": "lake river sea waves ripples mirror reflection",

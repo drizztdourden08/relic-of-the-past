@@ -12459,6 +12459,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.pictureParts.addedLamps': Record<never, never>;
     'search-words:setting.pictureParts.carriedLamps': Record<never, never>;
     'search-words:setting.pictureParts.magicLight': Record<never, never>;
+    'search-words:setting.pictureParts.swordGlow': Record<never, never>;
     'search-words:setting.pictureParts.darkWorldColors': Record<never, never>;
     'search-words:setting.pictureParts.airLight': Record<never, never>;
     'search-words:setting.pictureParts.waterOpen': Record<never, never>;
@@ -13219,6 +13220,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:carried-lamps.description': Record<never, never>;
     'settings-improvements:magic-light.label': Record<never, never>;
     'settings-improvements:magic-light.description': Record<never, never>;
+    'settings-improvements:sword-glow.label': Record<never, never>;
+    'settings-improvements:sword-glow.description': Record<never, never>;
     'settings-improvements:dark-world-colors.label': Record<never, never>;
     'settings-improvements:dark-world-colors.description': Record<never, never>;
     'settings-improvements:air-light.label': Record<never, never>;

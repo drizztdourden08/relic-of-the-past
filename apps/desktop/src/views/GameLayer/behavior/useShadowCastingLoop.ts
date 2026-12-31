@@ -47,6 +47,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       };
       if (effectsRest()) {
         arm('off');
+        lit.sword.rest();
         fxCanvas.hidden = true;
         return;
       }
@@ -55,6 +56,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const pace = paceRef.current;
       if (!mayDraw(pace, time) || !project || !picture) {
         arm('off');
+        lit.sword.rest();
         tellDayClock(true);
         lit.live.rest();
         fxCanvas.hidden = true;

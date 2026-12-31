@@ -28,7 +28,7 @@ const roomWindows = (lights: readonly RoomLight[], { isWall }: RoomLevels, pixel
   const foot = x * across + y * down + away;
   return [{
     x, y, faces, foot, halfWidth: (across === 0 ? drawing.width : drawing.height) / 2, doorway: doorwayWidth(light, pixels), hasGlass, gain: hasGlass ? gainOf(pixels) : 1,
-    color: colorOfGlass(pixels), share,
+    color: hasGlass ? colorOfGlass(pixels) : WHITE, share,
   }];
 });
 
