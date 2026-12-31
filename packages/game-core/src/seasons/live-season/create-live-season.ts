@@ -5,6 +5,7 @@ import { PLAYED_MODULES } from '../../shadow-casting/live-scene/live-scene.const
 import { windNow } from '../../wind-now';
 import { createLandWatch, isUnderSky } from '../land-watch';
 import { sunFall } from '../leaf-paint';
+import { petalOffer } from '../petal-glow';
 import { lyingAt, seasonAt } from '../season-calendar';
 import { seasonGate } from '../season-gate';
 import { DARK_WORLD_BIT } from '../season-land';
@@ -28,10 +29,11 @@ const createLiveSeason = (lands: SeasonLands): LiveSeason => {
       if (autumn + winter + spring === 0) return null;
       watch.look(view);
       windNow.step({ time, mainModule, middle: [left + mask.width / 2, top + mask.height / 2] });
-      const known = watch.known(core), shown = watch.shown(core), isSpring = spring > autumn, lying = lyingAt(setting, days);
+      const known = watch.known(core), shown = watch.shown(core), isSpring = spring > autumn, isDark = (core.area & DARK_WORLD_BIT) !== 0, lying = lyingAt(setting, days);
       const { patches, kept } = leaves.follow({ core, lands: known, shown, left, top, time, isSpring, isPlaying, share: Math.max(autumn, spring) });
+      petalOffer.make(isSpring && isDark ? { patches, left, top, width: mask.width, height: mask.height, lying: Math.min(lying, kept), time } : null);
       return {
-        lands: shown, shares: { autumn, winter, spring }, isDark: (core.area & DARK_WORLD_BIT) !== 0, mask, colors, casts, left, top,
+        lands: shown, shares: { autumn, winter, spring }, isDark, mask, colors, casts, left, top,
         wind: windNow.uniforms(), seconds: time / 1000, patches, lying: Math.min(lying, kept), sun: sunFall(litHour),
       };
     },
