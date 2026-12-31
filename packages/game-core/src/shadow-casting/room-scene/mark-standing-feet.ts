@@ -1,19 +1,22 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
+import { amongPixels } from './among-pixels';
 import { baseField } from './base-field';
-import type { IsPixel, RoomLevels } from './room-scene.type';
+import { openFloor } from './open-floor';
+import type { IsPixel, RoomLevels, TilePixel } from './room-scene.type';
 import { NEAR_CELLS, OWN_MARK, ROOM_CELLS, ROOM_SIDE, ROOM_TILES, SHADE_MARKS, SIDE_SHARE, UNDER_TOP } from './room-scene.constants';
 import { sideShade } from './side-shade';
 import { standingBases } from './standing-bases';
 
-const markStandingFeet = (feet: Uint8Array, { isStanding, isWall }: RoomLevels, isFloor: IsPixel): void => {
-  const base = baseField(standingBases(isStanding, isFloor));
+const markStandingFeet = (feet: Uint8Array, { isStanding, isWall }: RoomLevels, floor: readonly TilePixel[]): void => {
+  const isFloor = amongPixels(floor), open = openFloor(isStanding, floor), isOpen: IsPixel = (x, y) => open[y * ROOM_SIDE + x] === 1;
+  const base = baseField(standingBases(isStanding, { isFloor, isOpen }));
 
   const markPixel = (x: number, y: number, isThing: boolean): void => {
-    const at = y * ROOM_SIDE + x, isUnder = isThing && isFloor(x, y);
-    const side = isUnder ? UNDER_TOP : SIDE_SHARE * sideShade(isStanding, x + 0.5, y + 0.5);
+    const at = y * ROOM_SIDE + x, isLaid = isThing && isFloor(x, y), isUnder = isLaid && !isOpen(x, y);
+    const side = isUnder ? UNDER_TOP : SIDE_SHARE * sideShade(isStanding, open, { x: x + 0.5, y: y + 0.5 });
     const both = 1 - (1 - (base[at] ?? 0)) * (1 - side);
-    feet[at] = (isThing && !isUnder ? OWN_MARK : 0) + Math.round(both * SHADE_MARKS);
+    feet[at] = (isThing && !isLaid ? OWN_MARK : 0) + Math.round(both * SHADE_MARKS);
   };
 
   for (let cell = 0; cell < ROOM_CELLS; cell += 1) {
