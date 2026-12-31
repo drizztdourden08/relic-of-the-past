@@ -33,7 +33,7 @@ interface AbilityGridProps {
   abilityFlags: number;
   abilityWords?: PauseAbilityWords;
   liftLevel: number;
-  inset: number;
+  inset?: number;
   tile: number;
   spritesBase: string;
 }
