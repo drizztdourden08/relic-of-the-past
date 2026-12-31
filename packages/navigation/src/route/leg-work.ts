@@ -9,7 +9,7 @@ import type { Possessions, RouteLeg } from './route.type';
 
 const legWork = (graph: AtlasGraph, { place: id, cells, exit }: RouteLeg, has: Possessions): LegWork => {
   const place = graph.places.find((candidate) => candidate.id === id);
-  if (!place) return { at: null, needs: [], by: [] };
+  if (!place) return { steps: [], needs: [] };
   const nodes = cells.map((cell) => valueAt(place.nodes, cell, -1));
   const asked = nodes.map((node, at) => {
     const before = nodes[at - 1];
@@ -17,8 +17,8 @@ const legWork = (graph: AtlasGraph, { place: id, cells, exit }: RouteLeg, has: P
   });
   const unmet = [...asked, (exit?.way?.needs ?? []).flatMap((need) => need.split('+'))]
     .map((needs) => needs.filter((need) => !needPartMet(need, has)));
-  const at = unmet.findIndex((needs) => needs.length > 0);
-  return { at: at < 0 ? null : at, needs: unmet.flat(), by: unmet[at] ?? [] };
+  const steps = unmet.flatMap((needs, at) => (needs.length > 0 ? [{ at, needs }] : []));
+  return { steps, needs: unmet.flat() };
 };
 
 export { legWork };

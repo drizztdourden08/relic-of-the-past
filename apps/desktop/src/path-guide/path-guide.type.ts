@@ -43,6 +43,11 @@ interface PathOrderSlip extends PathOrder {
 
 type PathEnd = 'door' | 'jump' | 'check';
 
+interface PathWork {
+  at: number;
+  isRoomDoor: boolean;
+}
+
 type PathShut = 'pegs' | 'switch' | 'room';
 
 interface PathLeg {
@@ -55,6 +60,8 @@ interface PathLeg {
   hasWork: boolean;
   lock: RouteLock | null;
   isRoomDoor: boolean;
+  stops: readonly number[];
+  works: readonly PathWork[];
   shut: PathShut | null;
   key: LegKey | null;
   trick: LogicTrickId | null;

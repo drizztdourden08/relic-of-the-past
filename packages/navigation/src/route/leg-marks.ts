@@ -19,7 +19,7 @@ const hiddenBehind = ({ exit }: RouteLeg, has: Possessions): string | undefined 
 const legMarks = (graph: AtlasGraph, leg: RouteLeg, has: Possessions): LegMarks => {
   const { place: id, cells } = leg;
   const place = graph.places.find((candidate) => candidate.id === id);
-  if (!place) return { free: 0, hiddenAt: null, hiddenBy: null, key: null };
+  if (!place) return { free: 0, stops: [], hiddenAt: null, hiddenBy: null, key: null };
   const nodes = cells.map((cell) => valueAt(place.nodes, cell, -1));
   const asked = nodes.map((node, at) => {
     const before = nodes[at - 1];
@@ -27,9 +27,10 @@ const legMarks = (graph: AtlasGraph, leg: RouteLeg, has: Possessions): LegMarks 
   });
   const secrets = [...asked.map((needs) => needs.find((need) => isHiddenNeed(need, has))), hiddenBehind(leg, has)];
   const hidden = secrets.findIndex((need) => need !== undefined);
-  const blocked = asked.findIndex((needs) => needs.length > 0);
+  const stops = asked.flatMap((needs, at) => (needs.length > 0 ? [at] : []));
   return {
-    free: blocked < 0 ? cells.length : blocked,
+    free: stops[0] ?? cells.length,
+    stops,
     hiddenAt: hidden < 0 ? null : hidden,
     hiddenBy: hidden < 0 ? null : hiddenWayOf(secrets[hidden] ?? ''),
     key: heldKey([...asked, (leg.exit?.way?.needs ?? []).flatMap((need) => need.split('+'))], has),

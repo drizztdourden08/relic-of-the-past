@@ -1,8 +1,12 @@
 /* @layer bridge-wasm @kind types */
-interface LegWork {
-  at: number | null;
+interface WorkStep {
+  at: number;
   needs: readonly string[];
-  by: readonly string[];
+}
+
+interface LegWork {
+  steps: readonly WorkStep[];
+  needs: readonly string[];
 }
 
 export type { LegWork };

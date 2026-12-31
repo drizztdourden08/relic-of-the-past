@@ -6,8 +6,10 @@ import type { PathLeg, PathReply } from './path-guide.type';
 import { ANY_PRICE } from './path-prices.constants';
 
 const withWork = (leg: PathLeg, work: LegWork | undefined, lock: RouteLock | null): PathLeg => {
-  const { at: workAt = null, by = [] } = work ?? {};
-  return { ...leg, workAt, lock, hasWork: true, isRoomDoor: by.some(isRoomDoor), free: Math.min(leg.free, workAt ?? leg.free) };
+  const works = (work?.steps ?? []).map(({ at, needs }) => ({ at, isRoomDoor: needs.some(isRoomDoor) }));
+  const [first] = works;
+  const free = Math.min(leg.free, first?.at ?? leg.free);
+  return { ...leg, works, workAt: first?.at ?? null, isRoomDoor: first?.isRoomDoor ?? false, lock, hasWork: true, free };
 };
 
 const findWork = (graph: AtlasGraph, { has, ...query }: RouteQuery, seenRooms: readonly number[]): PathReply => {

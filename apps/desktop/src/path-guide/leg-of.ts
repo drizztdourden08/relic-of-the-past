@@ -35,6 +35,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
     hasWork: false,
     lock: null,
     isRoomDoor: false,
+    works: [],
     shut: null,
     trick: trickOf(leg) as LogicTrickId | null,
     landing: leg.exit?.landing ?? null,

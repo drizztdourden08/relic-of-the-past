@@ -11,6 +11,7 @@ interface LegKey {
 
 interface LegMarks {
   free: number;
+  stops: readonly number[];
   hiddenAt: number | null;
   hiddenBy: HiddenWay | null;
   key: LegKey | null;
