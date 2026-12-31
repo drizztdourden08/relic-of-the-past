@@ -11,13 +11,14 @@ import { LeftOpenPill } from './LeftOpenPill';
 import { NowPill } from './NowPill';
 import { PathPrice } from './PathPrice';
 import { PlaceName } from './PlaceName';
+import { StepPill } from './StepPill';
 import { SwapBadge } from './SwapBadge';
 import './TrackerCheckRow.css';
 
 const TrackerCheckRow = (props: TrackerCheckRowProps) => {
   const t = useT();
   const text = useText();
-  const { check, status, detailed, item, foreignItem, kind, now, leftOpen, tricks, tailAt, path } = props;
+  const { check, status, detailed, item, foreignItem, kind, now, leftOpen, steps, tricks, tailAt, path } = props;
   const { shownId, name } = displayItemOf(item, foreignItem, kind);
   return (
     <Box className={`tracker-check tracker-check--${status}`} {...pathPress(path, check, status, tricks)}>
@@ -37,6 +38,7 @@ const TrackerCheckRow = (props: TrackerCheckRowProps) => {
       <PathPrice path={path} checkId={check.id} />
       <NowPill now={now} status={status} />
       {leftOpen && <LeftOpenPill />}
+      <StepPill steps={steps} />
       <SwapBadge check={check} shown={shownId} />
     </Box>
   );

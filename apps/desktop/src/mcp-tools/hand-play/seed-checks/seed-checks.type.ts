@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind types */
 import type { CheckId, CheckStatus } from '@rotp/game-data';
 
-type SeedCheckState = 'opened' | 'open-now' | 'closed';
+type SeedCheckState = 'opened' | 'open-now' | 'after-step' | 'closed';
 
 interface SeedShelf {
   shelfCheck: CheckId;
@@ -19,6 +19,7 @@ interface SeedCheck {
   area: string;
   screenId: string | null;
   state: SeedCheckState;
+  opens?: string;
   shelf?: SeedShelf;
 }
 

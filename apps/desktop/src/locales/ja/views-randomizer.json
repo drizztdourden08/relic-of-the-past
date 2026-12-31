@@ -122,5 +122,7 @@
   "presets.more": "プリセットの操作",
   "tracker.trick.title": "テクニックを使えば開きます：{tricks}",
   "tracker.badge.trick": "テクニック",
+  "tracker.step.title": "次のあとに開きます：{steps}",
+  "tracker.badge.step": "ストーリー",
   "spoiler.locked": "このシードのネタバレログは、目標を達成するまで開きません。"
 }

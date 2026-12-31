@@ -122,5 +122,7 @@
   "presets.more": "Aktionen für Vorlagen",
   "tracker.trick.title": "Nur mit einem Trick offen: {tricks}",
   "tracker.badge.trick": "Trick",
+  "tracker.step.title": "Öffnet sich nach: {steps}",
+  "tracker.badge.step": "Geschichte",
   "spoiler.locked": "Dieser Seed hält sein Spoiler-Log zu, bis du das Ziel erreichst."
 }

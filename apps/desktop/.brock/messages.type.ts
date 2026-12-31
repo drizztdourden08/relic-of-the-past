@@ -15225,6 +15225,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:presets.more': Record<never, never>;
     'views-randomizer:tracker.trick.title': { tricks: string | number };
     'views-randomizer:tracker.badge.trick': Record<never, never>;
+    'views-randomizer:tracker.step.title': { steps: string | number };
+    'views-randomizer:tracker.badge.step': Record<never, never>;
     'views-randomizer:spoiler.locked': Record<never, never>;
     'views-simulator:outcome.success': Record<never, never>;
     'views-simulator:outcome.reached': { name: string | number };
