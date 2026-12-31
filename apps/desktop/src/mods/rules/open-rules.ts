@@ -7,6 +7,7 @@ import type { RulesInput, RunningRules } from './rules.type';
 import { savedMemory } from './saved-memory';
 import { settingsOf } from './settings-of';
 import { stopRules } from './stop-rules';
+import { tellOfLostWishes } from './tell-of-lost-wishes';
 
 const openRules = ({ engine, wanted, kept, game, onMoves }: RulesInput): RunningRules => {
   const sources = wanted.map(({ id, code, allowed, numbers }): RulesSource => ({
@@ -19,6 +20,7 @@ const openRules = ({ engine, wanted, kept, game, onMoves }: RulesInput): Running
     kept,
     game,
     onMoves,
+    onLost: (modId, count) => { queueMicrotask(() => { tellOfLostWishes(modId, count); }); },
     memoryOfFile: savedMemory.of,
     onSaved: savedMemory.keep,
     onStop: (fault) => { queueMicrotask(() => { stopRules(fault); }); },

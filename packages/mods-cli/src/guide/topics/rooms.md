@@ -30,7 +30,7 @@ A room begins from a room the game has. With `like` it is a new room, with `chan
 | `objects` | list of `{ "object", "at", "size", "layer" }` | Furniture, walls and floor. `size` is 0 to 15, 0 when left out. `layer` is 1, 2 or 3, 1 when left out, and the later ones are drawn over it |
 | `without` | list of places | Takes away the objects of the room that begin at exactly these places |
 | `bare` | `true` or `false` | Only with `like`. Nothing of the room comes along, also no wall. Then build all of it from objects |
-| `dark` | `true` or `false` | A dark room that needs a light. A new room is lit when this is left out |
+| `dark` | `true` or `false` | A dark room. The light of the lamp shows a part of it. A new room is lit when this is left out |
 
 Numbers may be plain, `281`, or a text, `"0x119"`. JSON knows no `0x` without quotes.
 

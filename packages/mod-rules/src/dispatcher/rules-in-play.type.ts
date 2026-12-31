@@ -2,7 +2,7 @@
 import type { RuleHook, RuleSettings } from '../box/rules-box.type';
 import type { HookDispatcherInput, RulesMemory } from './hook-dispatcher.type';
 
-type RulesInPlayInput = Pick<HookDispatcherInput, 'sources' | 'game' | 'onStop' | 'onTold' | 'onMoves'> & { frame: () => number };
+type RulesInPlayInput = Pick<HookDispatcherInput, 'sources' | 'game' | 'onStop' | 'onTold' | 'onMoves' | 'onLost'> & { frame: () => number };
 
 interface RulesInPlay {
   open: (memory: RulesMemory['memory']) => void;

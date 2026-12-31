@@ -1,4 +1,5 @@
 /* @layer packages @kind barrel */
+export { MOST_WAITING } from '../core/mod-moves.constants';
 export { MOST_NOTE_BYTES, STEPS_PER_FRAME, STEPS_TO_LOAD } from '../box/box-limits.constants';
 export { GAME_MEMORY_BYTES, MOST_MOVES, MOST_WRITES, OWN_SWITCHES } from '../box/exchange.constants';
 export { MOST_TOLD } from '../box/inside.constants';

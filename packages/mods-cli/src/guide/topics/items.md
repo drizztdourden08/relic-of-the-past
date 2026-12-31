@@ -19,7 +19,7 @@ Give the item a name, list it in `items` of `mod.json`, and write two files, `it
 **How the player gets it.** Two ways:
 
 - From a chest in a room of your own or one you change: `"chests": [{ "at": [30, 46], "item": "charm" }]`.
-- From a rule: `game.give('charm')`, while `game.free` is true. In the events `talk` and `found` it waits by itself.
+- From a rule: `game.give('charm')`, while `game.free` is true. In `room`, `item`, `killed`, `talk` and `found` it waits by itself.
 
 The player holds it up with its picture and its line. By itself it does nothing more: it changes no number and does not stand in the menu of the game.
 

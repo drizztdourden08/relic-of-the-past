@@ -6,8 +6,10 @@ import type { ChestItems, ComposedRoom } from './composed-room.type';
 import type { GameRoom, ObjectBytes } from './game-room.type';
 import { objectBytes } from './object-bytes';
 import { objectOfBytes } from './object-of-bytes';
-import { CHEST, POTS, WAYS_OUT } from './room-tables.constants';
+import { CHEST, LAMP_CONES, POTS, WAYS_OUT } from './room-tables.constants';
 import type { ChestInRoom } from './room-tables.type';
+
+const isLampCones = (object: number): boolean => object === LAMP_CONES.object;
 
 const isChest = (object: number): boolean => object === CHEST.small || object === CHEST.big;
 
@@ -27,7 +29,7 @@ const composeRoom = (game: GameRoom, room: ModRoom, { items, own }: ChestItems):
   const stays = (bytes: ObjectBytes): boolean => {
     const { object, at } = objectOfBytes(bytes);
     const item = isChest(object) ? itemsLeft.shift() : undefined;
-    if (left.has(at.join())) return false;
+    if (left.has(at.join()) || (isLampCones(object) && room.dark !== undefined)) return false;
     if (isNew) return !room.bare && staysInNew(object);
     if (item !== undefined) chests.push(item);
     return true;
@@ -40,6 +42,7 @@ const composeRoom = (game: GameRoom, room: ModRoom, { items, own }: ChestItems):
     chests.push(...room.chests.map(({ item, big }) => ({ item: itemNumber(item, own), big })));
     return [...kept, ...added, ...room.chests.map(({ at, big }) => objectBytes(big ? CHEST.big : CHEST.small, at, 0))];
   });
+  if (room.dark === true) layers[LAMP_CONES.list]?.push(objectBytes(LAMP_CONES.object, [...LAMP_CONES.at], 0));
   return { room: { ...game, layers, doors: isNew ? waysOutOf(game.doors) : game.doors }, chests };
 };
 

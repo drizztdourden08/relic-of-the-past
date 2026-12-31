@@ -21,7 +21,7 @@ bool ModItems_StandsIn(uint8 item);
 int ModItems_PictureOf(uint8 item);
 int ModItems_LineOf(uint8 item);
 
-// Frame end: forgets the item once nobody holds it up.
-void ModItems_FrameEnd(void);
+// The receipt was just made: from now on it knows its item itself.
+void ModItems_Received(void);
 
 #endif  // GAME_HOOKS_MODS_MOD_ITEMS_H

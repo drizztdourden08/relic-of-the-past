@@ -1,5 +1,5 @@
 /* @layer packages @kind constants */
-import { GAME_MEMORY_BYTES, MOST_MEMORY_BYTES, MOST_MOVES, MOST_NOTE_BYTES, MOST_TOLD, MOST_WRITES, STEPS_PER_FRAME, STEPS_TO_LOAD } from '@rotp/mod-rules/reference';
+import { GAME_MEMORY_BYTES, MOST_MEMORY_BYTES, MOST_MOVES, MOST_NOTE_BYTES, MOST_TOLD, MOST_WAITING, MOST_WRITES, STEPS_PER_FRAME, STEPS_TO_LOAD } from '@rotp/mod-rules/reference';
 import {
   HEAVY_STEPS, MOD_APP_LIMITS, MOD_LINES_BYTES, MOD_LIST_LIMITS, MOD_NET_LIMITS, MOD_SCRIPT_BYTES, MOD_TEXT_BYTES, MOD_TEXT_LIMITS, MOST_ITEMS, MOST_LETTERS, MOST_LINES, MOST_PAGES, MOST_PEOPLE, PICTURE_BYTES, RMOD_LIMITS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS,
 } from '@rotp/mods/reference';
@@ -16,6 +16,7 @@ const LIMITS: ReadonlyMap<string, readonly [about: string, limit: string]> = new
   ['note', ['Rules: `memory` as JSON', `${MOST_NOTE_BYTES} bytes`]],
   ['writes', ['Rules: bytes written with `ram.write` in one call of an event', `${MOST_WRITES}`]],
   ['moves', ['Rules: `give`, `say`, `spawn`, `openDoor`, `enter` and `place` in one call of an event', `${MOST_MOVES} together`]],
+  ['waiting', ['Rules: wishes of all mods that wait until the player is free', `${MOST_WAITING} wishes`]],
   ['told', ['Rules: `tell` in one call of an event', `${MOST_TOLD}`]],
   ['game-memory', ['Rules: the memory of the game', `${GAME_MEMORY_BYTES} bytes, places 0 to ${(GAME_MEMORY_BYTES - 1).toString()}`]],
   ['silent', ['app.js and pages: time without an answer before the mod is stopped, for example in an endless loop', `${MOD_APP_LIMITS.silentAfterMs / 1000} seconds`]],

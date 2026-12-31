@@ -8,9 +8,10 @@ import { openRows } from './open-rows';
 import { rowsByHook } from './rows-by-hook';
 import type { RulesInPlay, RulesInPlayInput } from './rules-in-play.type';
 import { SPRITE_TYPE_SHIFT } from './sprite-about.constants';
+import { waitingMoves } from './waiting-moves';
 
 const createRulesInPlay = (input: RulesInPlayInput): RulesInPlay => {
-  const { sources, game, frame, onStop, onTold, onMoves } = input;
+  const { sources, game, frame, onStop, onTold, onMoves, onLost } = input;
   const stopped = new Set<string>();
   let running: readonly ActiveRules[] = [];
   let rows = rowsByHook(running);
@@ -32,7 +33,8 @@ const createRulesInPlay = (input: RulesInPlayInput): RulesInPlay => {
       return value;
     }
     answer.told.forEach((message) => { onTold(row.modId, message); });
-    if (answer.moves.length > 0) onMoves(answer.moves);
+    const lost = answer.moves.length === 0 ? 0 : onMoves(waitingMoves(hook, answer.moves));
+    if (lost > 0) onLost?.(row.modId, lost);
     return answer.value;
   };
   const wanted = (): number => (Object.entries(HOOK_BITS) as [RuleHook, number][])

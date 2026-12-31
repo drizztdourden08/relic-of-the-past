@@ -50,7 +50,7 @@ A folder that begins with a dot is not packed, so the drawing can stay beside th
 **Into the world.** Two ways:
 
 - In a room of your own or one you change, see "Rooms": `"people": [{ "person": "host", "at": [30, 46] }]`. Both numbers are even.
-- With a rule, while `game.free` is true: `game.place('host', game.x + 32, game.y)`. The person is gone when the player leaves the place, so put it there again in the event `room`. Note in `memory` that it is there, or a new one comes in every frame.
+- With a rule: `game.place('host', x, y)` in pixels of the world. The person is gone when the player leaves the place, so do it in the event `room`, which comes each time he arrives. There the wish waits until he is free. In `frame` a new one would come in every frame.
 
 **Another line.** The event `talk` comes before the box opens, and its answer is the line that is said:
 

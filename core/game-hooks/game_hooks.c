@@ -8,6 +8,7 @@
 // Thin JS interop callbacks that don't belong to any larger domain.
 
 void GameHook_NotifyItemReceived(uint8 item_id, uint8 method) {
+  ModItems_Received();
   // The receipt was just added and no frame has run: the one moment a progressive grant
   // can take back the ceremony state a second-blade receipt starts (progressive_grants.c).
   // A no-op unless a gated resolver armed it, so this precedes the notification gate.
