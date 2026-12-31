@@ -11,7 +11,7 @@ const lampGround = (scene: LightScene, { x, y, isCovered, body }: LampSpot): num
   const ground = isCovered ? landBeside(scene, x, y) : groundAt(scene, x, y);
   if (!body) return ground;
   const col = Math.min(scene.width - 1, Math.max(0, Math.round(x))), row = Math.min(scene.height - 1, Math.max(0, Math.round(y)));
-  const bottom = sceneValue(scene, 'plan', 1, col, row), top = sceneValue(scene, 'plan', 2, col, row);
+  const bottom = sceneValue(scene, 'plan', 1, [col, row]), top = sceneValue(scene, 'plan', 2, [col, row]);
   return top > bottom && Math.abs(top - body.ground) <= DECK_NEAR_PX ? body.ground : ground;
 };
 

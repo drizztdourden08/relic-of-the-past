@@ -1,8 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { SEEN_BESIDE, WINDOW_STEP, WORLD_PX } from './joined-land.constants';
 import type { LandReach, Rect } from './joined-land.type';
-
-type Span = readonly [from: number, to: number];
+import type { Span } from './window-over.type';
 
 const spanOver = ([from, to]: Span, { beside, world, before }: { beside: number; world: number; before: Span | null }): Span => {
   const size = Math.min(world, (Math.ceil((to - from + 2 * beside) / WINDOW_STEP) + 1) * WINDOW_STEP);

@@ -2,7 +2,7 @@
 import { PLAN_CHANNELS } from './height-scene.constants';
 import type { LightScene } from './height-scene.type';
 
-const sceneValue = (scene: LightScene, layer: 'surface' | 'plan' | 'marks', channel: number, x: number, y: number): number => {
+const sceneValue = (scene: LightScene, layer: 'surface' | 'plan' | 'marks', channel: number, [x, y]: readonly [x: number, y: number]): number => {
   if (!scene.pieces) return scene[layer][(y * scene.width + x) * PLAN_CHANNELS + channel] ?? 0;
   for (const piece of scene.pieces) {
     const { left, top, scene: own } = piece, col = x - left, row = y - top;

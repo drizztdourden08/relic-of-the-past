@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind logic */
+import type { GroundCell } from '@rotp/game-data';
 import { joinedLevelsOf } from '@rotp/game-data/light-data';
 import { levelSlopeOf } from '../level-slope';
 import type { SideLifts, WideLevels } from '../level-slope';
 import { grownOver } from './grown-over';
 import { RIM_TILES } from './rimmed-land.constants';
-import type { LandPart, RimLook } from './rimmed-land.type';
+import type { AreaLevels, LandPart, RimLook } from './rimmed-land.type';
 
 const ownLift = ({ left, right, top, bottom }: SideLifts, col: number, row: number, size: number): number => {
   const inside = (at: number): number => Math.min(size - 1, Math.max(0, at));
@@ -13,13 +14,15 @@ const ownLift = ({ left, right, top, bottom }: SideLifts, col: number, row: numb
   return (row < 0 ? top : bottom)[inside(col)] ?? 0;
 };
 
+const valuesAt = (known: AreaLevels | undefined, at: number): { level: GroundCell; lift: number } => ({ level: known?.levels?.cells[at] ?? null, lift: known?.slope?.lifts[at] ?? 0 });
+
 const rimmedGrid = (parts: readonly [LandPart, ...LandPart[]], look: RimLook): WideLevels | undefined => {
   const [{ area, pixels }] = parts, own = joinedLevelsOf(area, pixels.attributes), slope = levelSlopeOf(area), size = pixels.cols + 2 * RIM_TILES;
   if (own?.size !== pixels.cols || !slope) return undefined;
-  const known = new Map(parts.map((part) => [part.area, { levels: joinedLevelsOf(part.area, part.pixels.attributes), slope: levelSlopeOf(part.area) }])), lifts = new Float32Array(size * size), isSolved = new Uint8Array(size * size);
+  const known = new Map<number, AreaLevels>(parts.map((part) => [part.area, { levels: joinedLevelsOf(part.area, part.pixels.attributes), slope: levelSlopeOf(part.area) }])), lifts = new Float32Array(size * size), isSolved = new Uint8Array(size * size);
   const cells = Array.from({ length: size * size }, (_, cell) => {
-    const { part, col, row, isReal } = look(cell % size, Math.floor(cell / size)), { levels, slope: theirs } = known.get(part.area) ?? {}, at = row * part.pixels.cols + col, level = levels?.cells[at] ?? null;
-    const lift = theirs?.lifts[at] ?? 0, mine = part.area === area ? lift : ownLift(slope.sides, (cell % size) - RIM_TILES, Math.floor(cell / size) - RIM_TILES, pixels.cols);
+    const { part, col, row, isReal } = look(cell % size, Math.floor(cell / size)), at = row * part.pixels.cols + col, { level, lift } = valuesAt(known.get(part.area), at);
+    const mine = part.area === area ? lift : ownLift(slope.sides, (cell % size) - RIM_TILES, Math.floor(cell / size) - RIM_TILES, pixels.cols);
     if (typeof level === 'number' && isReal) {
       isSolved[cell] = 1;
       lifts[cell] = mine;

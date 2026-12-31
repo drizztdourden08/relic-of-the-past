@@ -28,10 +28,15 @@ const joinedList = ({ left, top, right, bottom }: Rect, known: readonly PuddleIn
 const createJoinedPuddles = (): JoinedPuddles => {
   const known = new Map<number, PuddleInputs>(), now: { work: PuddleWork | null; window: Rect | null; shown: PuddleInputs; since: number | null; isChanged: boolean } = { work: null, window: null, shown: NO_PUDDLES, since: null, isChanged: false };
 
+  const nextWork = (all: readonly number[]): PuddleWork | null => {
+    const area = all.find((one) => !known.has(one) && woods.joined.known(one) !== null), standing = area === undefined ? null : woods.joined.known(area);
+    if (area === undefined || !standing) return null;
+    const core = readCoreLight(), tiles = core && areaTilesNow(core, area, false);
+    return tiles && { area, next: puddlesInSteps({ standing, ground: rainGroundOf(tiles, area) }) };
+  };
+
   const goOn = (all: readonly number[]): void => {
-    const area = all.find((one) => !known.has(one) && woods.joined.known(one) !== null), standing = area === undefined ? null : woods.joined.known(area), core = now.work ? null : readCoreLight();
-    const tiles = core && standing && area !== undefined ? areaTilesNow(core, area, false) : null;
-    if (tiles && standing && area !== undefined) now.work = { area, next: puddlesInSteps({ standing, ground: rainGroundOf(tiles, area) }) };
+    now.work ??= nextWork(all);
     const found = now.work?.next();
     if (!now.work || !found) return;
     known.set(now.work.area, found);

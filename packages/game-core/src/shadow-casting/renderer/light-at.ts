@@ -11,7 +11,7 @@ const isOpen = (scene: LightScene, { x: fromX, foot, ground }: StandingCast, lig
     const share = step / WAY_STEPS;
     const x = Math.round(fromX + (light.x - fromX) * share), y = Math.round(foot + (light.y - foot) * share);
     if (x < 0 || y < 0 || x >= width || y >= height) continue;
-    if (sceneValue(scene, 'plan', 0, x, y) > ground + 8 + (light.height - ground) * share) return false;
+    if (sceneValue(scene, 'plan', 0, [x, y]) > ground + 8 + (light.height - ground) * share) return false;
   }
   return true;
 };

@@ -8,6 +8,7 @@ import { isLoading } from '../../shadow-casting/live-scene/is-loading';
 import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
 import { createCuts } from '../ground-cuts';
 import { NO_SHADE, shadeAt } from '../ground-shade';
+import type { GroundScene } from '../ground-renderer';
 import type { GroundParts } from '../ground-surfaces';
 import { createGroundLife } from './create-ground-life';
 import { createBladeLife } from './create-blade-life';
@@ -25,6 +26,8 @@ const showsAny = ({ hasGrass, hasStone, hasFloors, hasWalls, hasSpikes }: Ground
 
 const canShow = ({ core, colors, parts }: GroundLook): boolean =>
   core.isFresh && showsAny(parts, core.room !== null) && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
+
+const shadeOf = ({ core: { room, area }, hasShades, project, hour }: GroundLook): GroundScene['shade'] => (room || !hasShades ? NO_SHADE : shadeAt(project, area, hour));
 
 const createLiveGround = (): LiveGround => {
   const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts(), spikesAt = createSpikeLife(), bladesAt = createBladeLife(), joined = createJoinedScenes({ cuts, lifeAt, spikesAt, bladesAt });
@@ -58,7 +61,7 @@ const createLiveGround = (): LiveGround => {
         joined.prepare(wanted);
         return null;
       }
-      const { core, colors, parts, hasShades, project, hour, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
+      const { core, colors, parts, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
       if (!land) return null;
       const all = joined.follow(wanted, land);
       if (all) return all;
@@ -75,7 +78,7 @@ const createLiveGround = (): LiveGround => {
       return {
         shown, ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted),
         spikes: spikesAt(wanted, shown), blades: bladesAt(wanted, shown.find(({ key }) => key === land.key)),
-        shade: land.isRoom || !hasShades ? NO_SHADE : shadeAt(project, core.area, hour),
+        shade: shadeOf(wanted),
       };
     },
   };

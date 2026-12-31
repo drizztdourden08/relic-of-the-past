@@ -7,6 +7,7 @@ import { LANDS_AHEAD, NO_AREA } from '../../shadow-casting/live-scene/live-scene
 import type { SeasonLands } from '../season-land';
 import { JOINED_AHEAD_PX, LOOK_EVERY_PICTURES } from './land-watch.constants';
 import type { LandWatch, WatchState, WatchView } from './land-watch.type';
+import { nextLook } from './next-look';
 
 const createLandWatch = <Land extends { area: number }>(name: string, lands: SeasonLands<Land>): LandWatch<Land> => {
   const now: WatchState = { ahead: [], sinceLook: 0, area: NO_AREA, turn: 0, isShown: false }, palettes = new Map<number, Uint16Array>();
@@ -26,12 +27,10 @@ const createLandWatch = <Land extends { area: number }>(name: string, lands: Sea
     lands.keep([core.area, ...now.ahead]);
     now.sinceLook += 1;
     if (isLandLoading(core) || lands.isFull()) return;
-    const missing = [core.area, ...now.ahead].find((area) => !lands.find(area) && !lands.isAsked(area));
-    if (missing === undefined && now.sinceLook < LOOK_EVERY_PICTURES) return;
-    now.sinceLook = 0;
-    now.turn += 1;
-    const all = [core.area, ...now.ahead], area = missing ?? (now.turn % 2 === 0 ? core.area : all[Math.floor(now.turn / 2) % all.length] ?? core.area);
-    const tiles = areaTilesNow(core, area, missing === undefined);
+    const next = nextLook(now, core.area, (area) => lands.find(area) !== null || lands.isAsked(area));
+    if (!next) return;
+    const { area, isMissing } = next;
+    const tiles = areaTilesNow(core, area, !isMissing);
     if (!tiles) return;
     palettes.set(area, tiles.cgram.slice());
     const order = { area, tiles, project, ...(hasLeaves === undefined ? {} : { hasLeaves: hasLeaves && !isFlying() }), beside: [], besideCount: besideKnown(core, area) };
@@ -69,9 +68,7 @@ const createLandWatch = <Land extends { area: number }>(name: string, lands: Sea
     rest: () => {
       layersReady.delete(name);
       lands.clear();
-      now.ahead = [];
-      now.area = NO_AREA;
-      now.isShown = false;
+      Object.assign(now, { ahead: [], area: NO_AREA, isShown: false });
       palettes.clear();
     },
   };

@@ -5,6 +5,11 @@ type LandSide = 'left' | 'right' | 'top' | 'bottom';
 
 type SideLifts = Readonly<Record<LandSide, Float32Array>>;
 
+interface KnownLift {
+  at: number;
+  lift: number;
+}
+
 interface LevelSlope {
   size: number;
   sides: SideLifts;
@@ -24,4 +29,4 @@ interface WorldLevels {
   toBelow: Float32Array;
 }
 
-export type { LandSide, LevelSlope, SideLifts, WideLevels, WorldLevels };
+export type { KnownLift, LandSide, LevelSlope, SideLifts, WideLevels, WorldLevels };

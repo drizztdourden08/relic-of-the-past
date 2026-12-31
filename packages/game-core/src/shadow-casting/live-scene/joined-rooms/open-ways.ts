@@ -1,15 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { SCREEN_TILES } from '../../core-frame/core-frame.constants';
 import { WAY_KINDS } from './joined-rooms.constants';
+import { SIDES } from './open-ways.constants';
 import type { RoomWay } from './joined-rooms.type';
-
-const LAST = SCREEN_TILES - 1;
-const SIDES = [
-  { at: (along: number, deep: number): number => along * SCREEN_TILES + deep },
-  { at: (along: number, deep: number): number => along * SCREEN_TILES + LAST - deep },
-  { at: (along: number, deep: number): number => deep * SCREEN_TILES + along },
-  { at: (along: number, deep: number): number => (LAST - deep) * SCREEN_TILES + along },
-] as const;
 
 const openWays = (kinds: Uint8Array): readonly RoomWay[] => {
   const isKind = (kind = 0): boolean => kind >= WAY_KINDS.first && kind < WAY_KINDS.end && kind !== WAY_KINDS.outside;
