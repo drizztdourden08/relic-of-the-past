@@ -9,17 +9,18 @@ const readCoreRoom = (heap: Uint8Array, at: HeaderReader): CoreRoom | null => {
   if (index < 0) return null;
   const plain = at('plain'), width = at('width'), height = at('height');
   const words = (pointer: number, count: number): Uint16Array => new Uint16Array(heap.buffer, heap.byteOffset + pointer, count);
+  const colors = words(at('cgram'), CGRAM_WORDS);
   return {
-    index, darkness: at('darkness') / DARKEST,
+    index, colors, darkness: at('darkness') / DARKEST,
     original: plain === 0 ? null : { data: heap.subarray(plain, plain + width * height * 4), width, height },
     isDark, hasCone: (light & ROOM_LIGHT.hasCone) !== 0, hasTorches: (light & ROOM_LIGHT.hasTorches) !== 0,
     tiles: () => {
       const tiles = {
         cols: SCREEN_TILES, rows: SCREEN_TILES, stride: SCREEN_TILES,
         words: words(at('roomTiles'), SCREEN_TILES * SCREEN_TILES * ROOM_FLOORS),
-        vram: words(at('vram'), VRAM_WORDS), cgram: words(at('cgram'), CGRAM_WORDS),
+        vram: words(at('vram'), VRAM_WORDS), cgram: colors,
         attributes: heap.subarray(at('roomAttributes'), at('roomAttributes') + ATTRIBUTE_BYTES),
-        tileBase: at('groundTiles'), withoutShadows: null,
+        tileBase: at('groundTiles'), withoutShadows: null, corrected: null,
       };
       return { ...tiles, words: isDark ? withoutLampCircle(tiles.words) : frontWalls(tiles, at('frontShift')) };
     },

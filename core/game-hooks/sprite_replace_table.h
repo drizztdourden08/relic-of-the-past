@@ -104,9 +104,14 @@ bool ReplaceWatch_Open(int kind, int id, int subtype, int slot);
 void ReplaceWatch_Close(void);
 void ReplaceWatch_Item(const OamEnt *from, const OamEnt *to);
 void ReplaceWatch_FrameEnd(void);
-// The light picture listens too (light_scene.h), without Developer Tools; and the four bytes of who drew
+// The light picture listens too (light_scene.h), without Developer Tools. Once asked for, the record goes on while the
+// light rests: only a running game can fill it, and the light may come back while the game stands still. And the four bytes of who drew
 // |slot| in the last frame, the first one 0xff where nobody did.
 void ReplaceWatch_SetLight(bool on);
 const uint8 *ReplaceWatch_Owner(int slot);
+// A draw that makes several figures names each entry's: |number| from 1, |height| above the ground. The light
+// takes everything else one sprite drew for one body. FigureOf is 0 for an entry nobody named.
+void ReplaceWatch_Figure(const OamEnt *entry, uint8 number, uint8 height);
+uint8 ReplaceWatch_FigureOf(int slot, int *height);
 
 #endif  // GAME_HOOKS_SPRITE_REPLACE_TABLE_H

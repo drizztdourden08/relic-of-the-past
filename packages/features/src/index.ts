@@ -8,8 +8,11 @@ export { CHEAT_ACTIONS, DEFAULT_FUNCTION_MAPPINGS, FUNCTION_ACTION_LABELS, SHORT
 export type { FunctionAction, FunctionMapping } from './controls/functions/functions.type';
 export { FEATURES_BY_ID } from './feature-registry/feature-registry.constants';
 export { FEATURES } from './feature-registry/features.constants';
-export type { GbaDifference, GbaGroup, GbaStatus } from './gba-difference.type';
-export { GBA_DIFFERENCES } from './gba-differences.constants';
+export {
+  GBA_DEFAULTS, GBA_ENTRIES, GBA_GROUPS, GBA_STORES, gbaEntryOfKey, gbaKeyOf, gbaPatchOf, gbaPresetOf, gbaPresetPatch, gbaSlotByte, gbaValueOf,
+  KEPT_BY_PRESETS, SWORD_TIERS, wantsSecondCartridge,
+} from './gba';
+export type { GbaControl, GbaEntry, GbaGroup, GbaNeed, GbaPreset, GbaSettings, GbaStore, GbaValue, GbaValues } from './gba';
 export { FLYING_TILE_DESIGNS } from './flying-tiles/flying-tile-designs.constants';
 export { flyingTileDesignsOn } from './flying-tiles/flying-tile-designs-on';
 export { FLYING_TILES_DEFAULTS } from './flying-tiles/flying-tiles.constants';
@@ -45,6 +48,10 @@ export type { ControlSchemeId, RemapResult } from './scheme/remap.type';
 export type { OffscreenEnemyMode } from './settings/aspect-settings.type';
 export type { CutContentSettings } from './settings/cut-content-settings.type';
 export type { HapticSettings } from './settings/haptic-settings.type';
+export {
+  ALL_PICTURE_PARTS, isPictureGroupOn, isPicturePartOn, PART_GROUPS, PICTURE_PARTS, PICTURE_PRESET_KEY, picturePresetOf, picturePresetPatch,
+} from './picture-parts';
+export type { PicturePart, PicturePartGroup, PictureParts, PicturePreset } from './picture-parts';
 export { TRACKER_DEFAULTS } from './settings/tracker-settings.constants';
 export type { TrackerHidesTo, TrackerSettings } from './settings/tracker-settings.type';
 export { PATH_DEFAULTS } from './settings/path-settings.constants';
@@ -57,7 +64,6 @@ export type {
 export type { MinimapSettings, MinimapSign, WorldMapPin } from './settings/hud-settings.type';
 export type { FileSelectLook, NameKeyboardKind } from './settings/hud-settings.type';
 export type { GameSettings } from './settings/settings.type';
-export { hudStylesOpen } from './settings/hud-styles-open';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
 export { extraDungeonOn } from './settings/extra-dungeon-on';
 export type { Trick, TrickGroup, TrickNeed, TrickSwitch } from './tricks/trick.type';

@@ -1,12 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { byWater } from './by-water';
+import { inWoods } from './in-woods';
 import { FLOOR, HOLE } from './snow-land.constants';
 import type { LandFacts, TileFacts } from './snow-land.type';
 import { valueAt } from './value-at';
 
-const tileFacts = ({ light, width, cols, height, attributes }: Pick<LandFacts, 'light' | 'width' | 'cols' | 'height' | 'attributes'>): TileFacts => {
-  const count = cols * (height / TILE_PX), facts: TileFacts = { isHole: new Uint8Array(count), isFloor: new Uint8Array(count), isByWater: byWater(attributes, cols, count) };
+const tileFacts = (land: LandFacts): TileFacts => {
+  const { light, width, cols, height, attributes } = land, count = cols * (height / TILE_PX), facts: TileFacts = { isHole: new Uint8Array(count), isFloor: new Uint8Array(count), isByWater: byWater(attributes, cols, count), isWoods: inWoods(land, count) };
   for (let tile = 0; tile < count; tile += 1) {
     const corner = Math.floor(tile / cols) * TILE_PX * width + (tile % cols) * TILE_PX;
     let darkest = Infinity, lightest = 0, black = 0;

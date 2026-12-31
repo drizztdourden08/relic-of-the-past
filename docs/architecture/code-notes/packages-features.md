@@ -81,11 +81,17 @@ Field meanings:
 - `level` was measured: two simple players that dodge ran every design in all six rooms, and their hits, in total and per second, were set against those of the original.
 - A small tile with pressed ones on all four sides takes the inside look, the hollow's texture with no edge. The others take the quarter of the hollow whose edge lies outward.
 
-## packages/features/src/gba-differences.constants.ts
+## packages/features/src/gba/
 
-A read only catalogue of everything the Game Boy Advance release changes. It is `@kind data`, which is why the game's own proper names are allowed in it while code, labels and comments elsewhere stay neutral.
+Every difference of the Game Boy Advance version is an option here, off by default. `entries/` holds one file per group, and an entry says what it needs (nothing, the second cartridge, the Palace of the Four Sword), what a seed does with it and which control it has: a switch, a choice, or tiers to tick.
 
-`evidence` records how far the project got: `in-progress` means the project's own tooling pulled it from the cartridge and can cite an address or a table; `documented` means it is well attested but not yet reproduced locally.
+- `home` says where the value is kept. `gbaRules` changes the game and follows the host in a race. `gbaLook` and `gbaSounds` belong to the player alone. A `shared` entry is a setting that was there before, such as `allowDiving`, and a `fix` entry is one of the bug fix toggles: the page shows them, no second setting exists.
+- `slot` is the number of the byte the core reads (`core/game-hooks/handheld/handheld_slots.h`). Both sides hold every number. A number never moves, since replays and save states hold the bytes, and a new option takes the next one.
+- `seeds: 'seed'` means the seed decides, because the logic has to know it. `seedGbaState` in `@rotp/game-core` holds the values of the running seed; an option the seed does not name is off. `free` options may be on in any seed, and no logic counts on them.
+- `isBuilt: false` hides a row until its work is in. With Developer Mode on the page shows all of them.
+- The preset "All off" does not touch `KEPT_BY_PRESETS`: skipping the opening is on in a new profile.
+
+What cannot be an option: the layout of a save file, the turned save blocks some emulators write, and the second game of the cartridge.
 
 ## packages/features/src/hud-style/
 
@@ -115,6 +121,10 @@ Works out the technical side of a music pack from the pack itself. Each pack sha
 `resolveAudioConfig` in Auto derives everything: the mode from the pack shape, the rate from its audio format, stereo (MSU always is), and the buffer at a safe default since it depends on the machine. Manual passes the player's values through, wrong combinations included, and `detectMsuMismatch` warns about them (the old C player only reported this on stderr). Vanilla Safe suppresses replacement music entirely.
 
 `resolveMsuPlayback` reads `isDeluxe` off the pack's own track numbers when it has them: a layered pack reports as `msul` but can still hold the extended slots, and dropping the remap would silence them.
+
+## packages/features/src/picture-parts/
+
+The single switches of the picture improvements. A part that came after a profile was saved is missing in it and counts as on. The preset Original turns only the groups off and keeps the parts, so turning a group on again brings the player's own choice back; the other two presets set all parts on. Three things have no part because a setting of theirs already has an off value: rain showers, the time of day and the soft edge of the map. The kinds of story weather (rain, fog, treetops) hand the game's own overlay back when off.
 
 ## packages/features/src/resolve-features/resolve-features.ts
 
@@ -201,6 +211,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `archeryNeedsBow` lets the archery host refuse the fee when the shots it buys could not be fired.
 - `bugFixToggles.skipDungeonUpdateAfterModuleExit` starts on in every profile, also in one saved before (`STARTS_ON_FIXES`, read by `mergeSettings`), because without it the game stops for good in five places: the Skull Woods door button held by a block, the red potion at a door inside a room, any potion on a warp plate or at an edge that fades, and the mirror on the frame of the last heart. In the last four the change waits until the potion is done (`dead_end_guard.c`). A player who turns it off keeps it off. Vanilla Safe masks it and stops as the cartridge does.
 - A new profile starts with two more fixes on, set in `CUT_CONTENT_DEFAULTS` of packages/game-core: `bugFixToggles.kholdstareShellPaletteRange` (the melting shell of the Ice Palace boss) and `bugFixToggles.mountainGraphics` (Death Mountain reached before the story allows it, or over its edge).
+- `bugFixToggles.environmentSprites` (corrected tiles where a tree meets a cliff, and the posts of house doors) starts on for every profile through `STARTS_ON_FIXES`. The corrected tiles stand in the tile memory only while a frame is drawn; map, collision and saves keep the tiles of the game.
 - `wallmastersStayDefeated` stops the ceiling hands of a room once one is defeated, until the room is loaded again. Non vanilla, off by default.
 - `walkSpeed` multiplies the player's own walking: 1 (the default, the game as shipped), 1.5 or 2. The dash, swimming, ice, stairs, scripted walks and the rest of the world keep their pace. It is a number and not a toggle, so the feature registry entry of the same name is requested only above 1; sharing the name is what lets Vanilla Safe lock the row.
 - `extraDungeon` says whether the optional extra dungeon carried by the second cartridge is offered. It is separate from whether its data is present: owning the cartridge and leaving this off must give an untouched overworld. Off by default, so a profile that never sets it behaves like the base game.

@@ -25,7 +25,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
+  'mods/mod_gate', 'mods/mod_hooks', 'mods/mod_moves', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'corrected_tiles', 'corrected_tiles_draw', 'corrected_tiles_area', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
   'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
@@ -59,7 +59,7 @@ const hookSrcs = [
   'dev_teleport_state', 'dev_teleport_position', 'dev_teleport_place', 'dev_teleport_overworld',
   'dev_teleport_room', 'dev_teleport_front', 'dev_memory', 'dev_walk_cell', 'dev_walk_sim', 'dev_walk_pass', 'dev_walk_field', 'dev_walk_grid', 'path_view', 'path_secret', 'dev_room_secrets', 'dev_hit_damage',
   'title_override', 'title_mirror', 'title_skip', 'title_ja',
-  'host_menu', 'host_menu_gear', 'host_map',
+  'host_menu', 'host_menu_gear', 'host_map', 'item_numbers',
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
   'gba_teleport_arrival', 'gba_room_rescue', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
@@ -73,16 +73,17 @@ const hookSrcs = [
   'gba_dark_link', 'gba_dark_link_aim', 'gba_dark_link_entry', 'gba_dark_link_moves', 'gba_dark_link_phases',
   'gba_dark_link_attacks', 'gba_dark_link_charge', 'gba_dark_link_strike', 'gba_dark_link_draw', 'gba_dark_link_scene',
   'gba_dark_link_colours', 'gba_dark_link_swords', 'gba_dark_link_intro',
-  'gba_room_object_replay', 'gba_room_tags', 'gba_arrow_pots', 'gba_hurt_pits', 'gba_push_blocks', 'gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
+  'gba_room_object_replay', 'gba_room_tags', 'gba_hurt_pits', 'gba_push_blocks', 'gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own', 'gba_staff_roll',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'game_time', 'blow_facts', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_blades', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'next_land', 'light_scene_plain', 'light_scene_price', 'shown_area', 'light_unpaint', 'light_unpaint_map', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
+  ...readdirSync(h('handheld')).filter((name) => name.endsWith('.c')).map((name) => `handheld/${name.slice(0, -2)}`),
 ].map((f) => h(`${f}.c`));
 
 const emMain = [
   'emscripten_main.c', 'emscripten_sdl.c', 'emscripten_api.c', 'emscripten_io.c',
-  'emscripten_pacing.c', 'emscripten_sound_preview.c', 'emscripten_volumes.c', 'emscripten_clean_frame.c', 'emscripten_bare_frame.c', 'emscripten_original_frame.c', 'emscripten_piece_frame.c', 'emscripten_view.c', 'emscripten_replay.c',
+  'emscripten_pacing.c', 'emscripten_sound_preview.c', 'emscripten_volumes.c', 'emscripten_clean_frame.c', 'emscripten_bare_frame.c', 'emscripten_original_frame.c', 'emscripten_still_frame.c', 'emscripten_piece_frame.c', 'emscripten_view.c', 'emscripten_replay.c',
   'emscripten_debug_gba.c', 'object_probe.c', 'room_probe.c',
 ].map((f) => join(here, f));
 

@@ -12,7 +12,7 @@ import app_ja_errors from '../../src/locales/ja/errors.json';
 import app_ja_features from '../../src/locales/ja/features.json';
 import app_ja_game_labels from '../../src/locales/ja/game-labels.json';
 import app_ja_game_states from '../../src/locales/ja/game-states.json';
-import app_ja_gba_differences from '../../src/locales/ja/gba-differences.json';
+import app_ja_gba from '../../src/locales/ja/gba.json';
 import app_ja_hide_and_seek from '../../src/locales/ja/hide-and-seek.json';
 import app_ja_home_link from '../../src/locales/ja/home-link.json';
 import app_ja_hub_contracts from '../../src/locales/ja/hub-contracts.json';
@@ -26,6 +26,7 @@ import app_ja_language_editor from '../../src/locales/ja/language-editor.json';
 import app_ja_language_names from '../../src/locales/ja/language-names.json';
 import app_ja_light_studio from '../../src/locales/ja/light-studio.json';
 import app_ja_mcp from '../../src/locales/ja/mcp.json';
+import app_ja_mods from '../../src/locales/ja/mods.json';
 import app_ja_msu_studio from '../../src/locales/ja/msu-studio.json';
 import app_ja_msu from '../../src/locales/ja/msu.json';
 import app_ja_nav_labels from '../../src/locales/ja/nav-labels.json';
@@ -70,6 +71,7 @@ import app_ja_settings_gameplay from '../../src/locales/ja/settings-gameplay.jso
 import app_ja_settings_graphics from '../../src/locales/ja/settings-graphics.json';
 import app_ja_settings_haptics from '../../src/locales/ja/settings-haptics.json';
 import app_ja_settings_hud from '../../src/locales/ja/settings-hud.json';
+import app_ja_settings_improvements from '../../src/locales/ja/settings-improvements.json';
 import app_ja_settings_mobile from '../../src/locales/ja/settings-mobile.json';
 import app_ja_settings_notifications from '../../src/locales/ja/settings-notifications.json';
 import app_ja_settings_online from '../../src/locales/ja/settings-online.json';
@@ -118,7 +120,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'features', kind: 'app', messages: app_ja_features },
   { locale: 'ja', namespace: 'game-labels', kind: 'app', messages: app_ja_game_labels },
   { locale: 'ja', namespace: 'game-states', kind: 'app', messages: app_ja_game_states },
-  { locale: 'ja', namespace: 'gba-differences', kind: 'app', messages: app_ja_gba_differences },
+  { locale: 'ja', namespace: 'gba', kind: 'app', messages: app_ja_gba },
   { locale: 'ja', namespace: 'hide-and-seek', kind: 'app', messages: app_ja_hide_and_seek },
   { locale: 'ja', namespace: 'home-link', kind: 'app', messages: app_ja_home_link },
   { locale: 'ja', namespace: 'hub-contracts', kind: 'app', messages: app_ja_hub_contracts },
@@ -132,6 +134,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'language-names', kind: 'app', messages: app_ja_language_names },
   { locale: 'ja', namespace: 'light-studio', kind: 'app', messages: app_ja_light_studio },
   { locale: 'ja', namespace: 'mcp', kind: 'app', messages: app_ja_mcp },
+  { locale: 'ja', namespace: 'mods', kind: 'app', messages: app_ja_mods },
   { locale: 'ja', namespace: 'msu-studio', kind: 'app', messages: app_ja_msu_studio },
   { locale: 'ja', namespace: 'msu', kind: 'app', messages: app_ja_msu },
   { locale: 'ja', namespace: 'nav-labels', kind: 'app', messages: app_ja_nav_labels },
@@ -176,6 +179,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'settings-graphics', kind: 'app', messages: app_ja_settings_graphics },
   { locale: 'ja', namespace: 'settings-haptics', kind: 'app', messages: app_ja_settings_haptics },
   { locale: 'ja', namespace: 'settings-hud', kind: 'app', messages: app_ja_settings_hud },
+  { locale: 'ja', namespace: 'settings-improvements', kind: 'app', messages: app_ja_settings_improvements },
   { locale: 'ja', namespace: 'settings-mobile', kind: 'app', messages: app_ja_settings_mobile },
   { locale: 'ja', namespace: 'settings-notifications', kind: 'app', messages: app_ja_settings_notifications },
   { locale: 'ja', namespace: 'settings-online', kind: 'app', messages: app_ja_settings_online },

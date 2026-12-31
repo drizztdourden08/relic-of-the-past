@@ -12,10 +12,12 @@ import { createCrossing } from './create-crossing';
 import { createPlaceShelf } from './create-place-shelf';
 import { holdsGround } from './holds-ground';
 import { isSliding } from './is-sliding';
+import { isWaving } from './is-waving';
 import { NO_AREA } from './live-scene.constants';
 import type { FreshTiles, LivePlace, LivePlaces } from './live-scene.type';
 import { createLookAhead } from './look-ahead';
 import { madePlace } from './made-place';
+import { standIn } from './stand-in';
 
 const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LivePlaces => {
   const now: { fresh: FreshTiles | null; isAnew: boolean; isThere: boolean } = { fresh: null, isAnew: false, isThere: false };
@@ -37,21 +39,22 @@ const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LiveP
     return changed.length > 0;
   };
 
-  const isDone = (place: LivePlace, area: number, tiles: AreaTiles): boolean => holdsGround(place, tiles) || (place.area === area && touch(place, tiles));
+  const isDone = (place: LivePlace, area: number, tiles: AreaTiles): boolean => place.isFlat !== true && (holdsGround(place, tiles) || (place.area === area && touch(place, tiles)));
 
   const look = (project: ShadowCastingProject, { area, ...core }: CoreLightFrame): void => {
     const known = shelf.shown().filter((place) => place.project === project).at(-1), tiles = core.tiles();
     now.isThere = known?.area === area;
     if (!tiles) return;
-    if (known && isDone(known, area, tiles)) {
+    const order = { area, project, tiles };
+    if (isWaving(core) ? standIn(shelf, order) : known && isDone(known, area, tiles)) {
       now.isThere = true;
       return;
     }
-    const place = madePlace(builder, { area, project, tiles }, now.isAnew);
-    if (!place) return;
-    now.isAnew = false;
-    now.isThere = true;
-    shelf.arrive(place, isSliding(core));
+    const place = madePlace(builder, order, now.isAnew);
+    if (place) {
+      Object.assign(now, { isAnew: false, isThere: true });
+      shelf.arrive(place, isSliding(core));
+    } else now.isThere ||= !isSliding(core) && standIn(shelf, order);
   };
 
   const settle = ({ submodule, area }: CoreLightFrame, time: number): void => {

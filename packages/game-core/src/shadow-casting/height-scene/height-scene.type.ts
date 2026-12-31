@@ -2,7 +2,8 @@
 import type { ShadowObject, ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
-import type { LightSpot, SceneWindows, WindowHours } from '../windows';
+import type { LightSpot, SceneWindows } from '../windows';
+import type { SceneLamp } from './scene-lamp.type';
 
 type LevelCell = number | null | 'cliff' | 'eased';
 
@@ -64,19 +65,6 @@ interface Nearest {
 
 type AreaSize = Pick<AreaPixels, 'cols' | 'rows' | 'width' | 'height'>;
 
-interface SceneLamp {
-  x: number;
-  y: number;
-  height: number;
-  radius: number;
-  strength: number;
-  color: string;
-  isWindow?: boolean;
-  isDoor?: boolean;
-  top?: number;
-  hours?: WindowHours;
-}
-
 interface SceneWindow {
   x: number;
   y: number;
@@ -112,6 +100,7 @@ interface LightScene {
   windows: readonly SceneWindow[];
   glass: Uint8Array | null;
   added: Uint8Array | null;
+  lift: number;
 }
 
 interface DeckSpan {
@@ -226,8 +215,10 @@ interface SurfacePoint {
 
 type ObjectSize = Pick<ShadowObject, 'cols' | 'rows'>;
 
+type LaidLip = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'> & { faces: Float32Array };
+
 export type {
   BuiltFrom,
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
-  SceneLamp, SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LaidLip, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
 };

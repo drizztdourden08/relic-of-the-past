@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
+import type { PathStep } from '@app/stores/path-guide-store';
 
 const LAYER_USER = 'paths';
 
@@ -14,4 +15,12 @@ const LANDING_NAMES = [
   'randomizer-world:block.flying.dark.7', 'randomizer-world:block.flying.dark.8',
 ] as const satisfies readonly MessageKey[];
 
-export { LANDING_NAMES, LAYER_USER };
+const STEP_NAMES = {
+  whirlpool: 'record-sprites:target-whirlpool.name',
+  warp: 'hud:schema.map.sign.warp',
+  hole: 'hud:schema.map.sign.hole',
+  hookshot: 'record-items:item-011.name',
+  mirror: 'record-items:item-027.name',
+} as const satisfies Readonly<Record<PathStep, MessageKey>>;
+
+export { LANDING_NAMES, LAYER_USER, STEP_NAMES };

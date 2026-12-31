@@ -25,7 +25,7 @@ const applySelfLock = (world: World, key: LocationKey, demand: ShopPrice): void 
 const registerLadder = (world: World, rungs: readonly LocationKey[]): void => {
   const climb: RuleNode[] = [];
   for (const key of rungs) {
-    climb.push(seededPriceNode(seedKey.pondDemand(key)));
+    climb.push(seededPriceNode(seedKey.pondDemand(key), world.options.pricesAskHeld));
     const existing = world.locationRules.get(key);
     if (existing === undefined) continue;
     const gate = when(seedIs(seedKey.pondGated(key), true), all(...climb), TRUE);

@@ -59,5 +59,7 @@
   "sprite.hint": "Beheer sprites in Gegevens > Karakterstudio. Geldt direct.",
   "sprite.loading": "Sprites laden...",
   "disabled.language-graphics": "Vereist een geïmporteerde ROM in deze taal",
-  "hud.layout.edit": "Indelingen bewerken"
+  "hud.layout.edit": "Indelingen bewerken",
+  "disabled.second-cartridge": "Vereist een geïmporteerde GBA-ROM",
+  "disabled.gba-seed": "Bepaald door de opties van de seed"
 }

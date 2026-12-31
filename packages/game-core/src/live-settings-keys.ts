@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind data */
-import { CUT_CONTENT_KEYS, ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from '@rotp/features';
+import { CUT_CONTENT_KEYS, GBA_STORES, ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { ONLINE_NOTICE_SETTING_KEYS } from './archipelago/online-notice-settings';
 
@@ -121,13 +121,14 @@ const LIVE_SETTING_KEYS = [
   'postProcessingShadows',
   'hdWeather',
   'rainShowers',
+  'flameStyle',
   'lightTime',
   'lightHour',
   'lightDayMinutes',
   'seasons',
-  'seasonLeaves',
   'hdGround',
   'hdWater',
+  'pictureParts',
   'pictureSwipeSeconds',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',
@@ -167,6 +168,7 @@ const LIVE_SETTING_KEYS = [
   'resumeMSU',
   'resetMSUAtTitle',
   'notifyCheckFound',
+  'notifyPackReview',
   'runTimerEnabled',
   'runSaveStatesAllowed',
   'runLoadPenaltySeconds',
@@ -181,6 +183,7 @@ const LIVE_SETTING_KEYS = [
   'pathScreens',
   'trackerHides',
   'trackerHidesTo',
+  ...GBA_STORES,
   ...CUT_CONTENT_KEYS,
   ORIGINAL_QUIRKS_MASTER,
   ...ORIGINAL_QUIRK_KEYS,

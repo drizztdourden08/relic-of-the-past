@@ -17,6 +17,7 @@ const useHdWaterLoop = (params: WaterLoopParams): void => {
 
   useCanvasOverlayLoop<WaterRenderer>({
     status,
+    effect: 'water',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,

@@ -21,11 +21,14 @@ uniform vec3 u_base;
 uniform vec3 u_pane;
 uniform float u_lampShare;
 uniform float u_corners;
+uniform float u_lift;
 uniform float u_hasGlass;
 uniform sampler2D u_added;
 uniform float u_hasAdded;
 uniform float u_fire;
 uniform float u_hidesBeyond;
+uniform float u_isClosing;
+uniform float u_bright;
 uniform float u_isFirst;
 uniform vec4 u_cast[49];
 uniform vec4 u_castLight[49];
@@ -35,6 +38,7 @@ uniform vec2 u_frame;
 uniform vec2 u_size;
 uniform float u_zoom;
 uniform float u_time;
+uniform float u_sway;
 uniform float u_strength;
 uniform float u_isDark;
 uniform float u_ambient;
@@ -46,6 +50,7 @@ const float BEND = 1.1;
 const float SPILL = 0.05;
 const float GLANCE = 0.035;
 const float UNDER_FEET = 0.55;
+const float UNDER_OVERHANG = 0.55;
 const float OWN_MARKS = 48.1;
 const float BEAM_ON_THINGS = 0.6;
 const float SKY_CAST = 0.42;
@@ -63,8 +68,8 @@ vec3 artAt(sampler2D source, vec2 frame) {
 ${RECEIVE}
 ${FEET}
 vec3 lampsAt(vec2 area, vec3 more) {
-  float flicker = 0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7);
-  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 * flicker + more) * u_lampShare;
+  float flicker = mix(0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7), 0.95, u_sway);
+  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 4.0 * texture(u_live, v_at / u_frame).a * flicker * u_flames + more) * u_lampShare;
 }
 
 vec3 softly(vec3 light) {
@@ -133,7 +138,7 @@ void main() {
   }
   bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u;
   if (u_hasAdded > 0.5 && mask.r != 6u) {
-    vec4 added = texelFetch(u_added, ivec2(area), 0);
+    vec4 added = texelFetch(u_added, ivec2(area), 0) * vec4(vec3(u_bright), 1.0);
     if (added.a > 0.9) plain = added.rgb;
     art = added.a > 0.9 ? added.rgb : max(vec3(0.0), art - added.rgb * step(0.3, added.a));
   }
@@ -153,15 +158,18 @@ void main() {
   }
   if (isBeyond) color = u_isDark > 0.5 ? min(game, color) : art * (1.0 - u_hidesBeyond);
   if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? plain : art;
-  float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire;
-  if (!isSprite && !isBeyond) color *= 1.0 - UNDER_FEET * u_feetLine * max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));
+  float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire * u_bright;
+  float band = texture(u_marks, area / u_size).b;
+  float shade = u_feetLine * max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));
+  if (!isSprite && !isBeyond) color *= (1.0 - UNDER_FEET * shade) * (1.0 - UNDER_OVERHANG * band) * mix(u_isDark > 0.5 ? 1.0 : u_lift, 1.0, band);
   if (fire > 0.0) color = max(color, vec3(1.0, 0.62, 0.24) * fire * 1.5 * (0.9 + 0.07 * sin(u_time * 9.0 + area.x) + 0.05 * sin(u_time * 23.0)) + vec3(0.0, 0.25, 0.1) * fire * fire);
   if (u_hasGlass > 0.5 && !isBeyond) {
     vec3 halo = (textureLod(u_glass, area / u_size, 1.6).rgb * 0.6 + textureLod(u_glass, area / u_size, 2.8).rgb * 0.5) * u_pane;
     color += halo * halo * 0.55 * (1.0 - 0.6 * color) * smoothstep(0.02, 0.12, topOf(art));
   }
   vec4 pane = u_hasGlass > 0.5 && !isSprite ? texelFetch(u_glass, ivec2(area), 0) : vec4(0.0);
-  if (pane.a > 0.0) color = mix(color, min(vec3(1.0), pane.rgb / pane.a * u_pane), pane.a);
+  if (pane.a > 0.0) color = mix(color, min(vec3(1.0), pane.rgb / pane.a * u_pane) * u_bright, pane.a);
+  if (u_isClosing > 0.5) color *= step(0.004, topOf(game));
   o_color = vec4(mix(game, color, u_strength), 1.0);
 }
 `;

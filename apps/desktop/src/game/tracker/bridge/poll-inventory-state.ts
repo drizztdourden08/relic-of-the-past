@@ -2,7 +2,7 @@
 import { getItem } from '@rotp/game-data';
 import { getModule } from '@rotp/game-core';
 import { log } from '../../../log-bus';
-import { inventoryToItemSet, parseInventoryBuffer, setsEqual, trackerState } from '@rotp/navigation';
+import { bottlesOf, inventoryToItemSet, parseInventoryBuffer, setsEqual, trackerState } from '@rotp/navigation';
 import { useBottleMarksStore } from '@app/stores/bottle-marks-store';
 import { HEALTH_PER_HEART } from './poll-inventory-state.constants';
 import { bottleMarksOf } from './bottle-marks-of';
@@ -16,6 +16,7 @@ const ignoreRoomFlagFailure = (): void => undefined;
 const readInventory = (heap: Uint8Array, ptr: number, force: boolean): void => {
   const raw = parseInventoryBuffer(heap, ptr);
   useBottleMarksStore.getState().setMarks(bottleMarksOf(raw));
+  trackerState.bottlesHeld = bottlesOf(raw);
   const newInventory = inventoryToItemSet(raw);
   const heartsHeld = Math.floor(raw.healthCapacity / HEALTH_PER_HEART);
   if (!force && heartsHeld === trackerState.heartsHeld && setsEqual(trackerState.currentInventory, newInventory)) return;

@@ -1,0 +1,22 @@
+/* @layer packages @kind constants */
+const MOD_FORMAT = 'rotp-mod';
+const MOD_FORMAT_VERSION = 1;
+const MOD_API_VERSION = '0.1';
+const MOD_MANIFEST_FILE = 'mod.json';
+
+const MOD_ID_RE = /^[a-z][a-z0-9-]{2,39}$/;
+const MOD_KEY_RE = /^[a-z][A-Za-z0-9-]{0,39}$/;
+const MOD_VERSION_RE = /^\d+\.\d+\.\d+$/;
+const MOD_LANGUAGE_RE = /^[a-z]{2}$/;
+const MOD_FILE_RE = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.js$/;
+
+const MOD_TEXT_LIMITS = { short: 60, long: 400 } as const;
+const MOD_LIST_LIMITS = { settings: 60, pages: 20, options: 20, access: 10 } as const;
+
+const MOD_LEVELS = ['content', 'boxed'] as const;
+const MOD_PLACES = ['page', 'window'] as const;
+
+export {
+  MOD_API_VERSION, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE, MOD_LEVELS, MOD_LIST_LIMITS,
+  MOD_MANIFEST_FILE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
+};

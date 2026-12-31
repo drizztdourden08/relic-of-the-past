@@ -213,7 +213,40 @@
         null,
         null
       ],
-      "outline": null,
+      "outline": [
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "ffffffffffff",
+        "3ffffffffffc",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "3ffffffffffc",
+        "7ffffffffffe",
+        "ffffffffffff",
+        "ffffffffffff",
+        "fff8ffff1fff",
+        "ffe0ffff07ff",
+        "ff807ffe01ff",
+        "7f003ffc00fe",
+        "00003ffc0000",
+        "00001ff80000",
+        "00001ff80000",
+        "00001ff80000",
+        "00000ff00000",
+        "00000ff00000",
+        "000007e00000",
+        "000003c00000"
+      ],
       "parts": [
         {
           "id": "p0",
@@ -5399,7 +5432,32 @@
         null,
         null
       ],
-      "outline": null,
+      "outline": [
+        "ffffffffffff",
+        "7ffffffffffe",
+        "3ffffffffffc",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "1ffffffffff8",
+        "0ffffffffff0",
+        "0ffffffffff0",
+        "0ffffffffff0",
+        "0ffffffffff0",
+        "07ffffffffe0",
+        "03ffffffffc0",
+        "007ffffffe00",
+        "0000ffff0000",
+        "00007ffe0000",
+        "00001ff80000",
+        "00000ff00000",
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "000000000000"
+      ],
       "lamps": [],
       "parts": [
         {
@@ -30349,7 +30407,8 @@
         "speed": 0.9
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "torch",
@@ -30363,7 +30422,8 @@
         "speed": 1
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "brazier",
@@ -30377,7 +30437,8 @@
         "speed": 1
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "wall-lamp",
@@ -30391,7 +30452,8 @@
         "speed": 1
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "lamp",
@@ -30405,7 +30467,8 @@
         "speed": 1.1
       },
       "lean": 0.9,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "fairy",
@@ -30433,7 +30496,8 @@
         "speed": 1.8
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "ice-rod",
@@ -30503,11 +30567,27 @@
         "speed": 1
       },
       "lean": 1,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "fire-small",
       "name": "Small flame",
+      "color": "#ff8a3c",
+      "strength": 0.5,
+      "reach": 46,
+      "height": 6,
+      "flicker": {
+        "amount": 0.14,
+        "speed": 1.7
+      },
+      "lean": 0,
+      "castsShadows": false,
+      "isFire": true
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
       "color": "#ff8a3c",
       "strength": 0.5,
       "reach": 46,
@@ -30531,7 +30611,8 @@
         "speed": 1.9
       },
       "lean": 0,
-      "castsShadows": false
+      "castsShadows": false,
+      "isFire": true
     },
     {
       "id": "campfire",
@@ -30545,7 +30626,8 @@
         "speed": 1.3
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "ice-breath",
@@ -30671,7 +30753,8 @@
         "speed": 1
       },
       "lean": 0.3,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "magic-body",
@@ -30755,7 +30838,8 @@
         "speed": 1.1
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "switch-red",
@@ -30937,7 +31021,8 @@
         "speed": 1.4
       },
       "lean": 0,
-      "castsShadows": true
+      "castsShadows": true,
+      "isFire": true
     },
     {
       "id": "quake",
@@ -37413,7 +37498,7 @@
           "up": 0,
           "isSplit": false
         },
-        "kind": "fire-small",
+        "kind": "spark",
         "own": {
           "color": "#f4d3dc",
           "reach": 64
@@ -39161,6 +39246,46 @@
         },
         "share": 0.35,
         "isItself": false,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
+      },
+      {
+        "id": "grove-tree-lights",
+        "target": "target-flute-boys-father",
+        "cast": "sprite",
+        "types": [
+          184
+        ],
+        "states": [],
+        "isPerFigure": true,
+        "spot": {
+          "rows": [
+            6
+          ],
+          "colors": [],
+          "tiles": [
+            [
+              128,
+              128
+            ],
+            [
+              170,
+              170
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fairy",
+        "own": {
+          "color": "#ffd98a",
+          "reach": 44
+        },
+        "share": 0.6,
+        "isItself": true,
         "way": "none",
         "inTheDark": "always",
         "curve": null,

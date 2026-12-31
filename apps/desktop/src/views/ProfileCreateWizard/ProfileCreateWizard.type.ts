@@ -29,7 +29,6 @@ type ProfileWizardValues = Record<string, unknown> & {
 
 interface PalaceFacts {
   hasSupplement: boolean;
-  experimental: boolean;
   preset: ProfilePresetId;
 }
 

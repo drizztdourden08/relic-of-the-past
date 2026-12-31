@@ -13,38 +13,34 @@ const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.game
 const runKeywords = 'run timer speedrun clock splits real time game time';
 
 const sections: SectionDef[] = [
-  {
-    id: 'game-flow',
-    title: msg('settings-gameplay:section.game-flow.title'),
-    subsections: [
-      {
-        id: 'save-auto',
-        title: msg('settings-gameplay:section.save-auto.title'),
-        items: [
-          { key: 'autoSaveEnabled', label: msg('settings-gameplay:auto-save-enabled.label'), description: msg('settings-gameplay:auto-save-enabled.description'), keywords: 'auto save timer interval automatic' },
-          { key: 'autoSaveIntervalSeconds', label: msg('settings-gameplay:auto-save-interval-seconds.label'), description: msg('settings-gameplay:auto-save-interval-seconds.description'), hint: msg('settings-gameplay:auto-save-interval-seconds.hint'), keywords: 'auto save interval time frequency', control: { kind: 'range', min: 60, max: 1800, step: 60, format: asMinutes } },
-          { key: 'autoSaveMaxEntries', label: msg('settings-gameplay:auto-save-max-entries.label'), description: msg('settings-gameplay:auto-save-max-entries.description'), keywords: 'auto save max limit entries prune', control: { kind: 'range', min: 1, max: 20, step: 1, format: asCount } },
-          { key: 'saveOnQuit', label: msg('settings-gameplay:save-on-quit.label'), description: msg('settings-gameplay:save-on-quit.description'), keywords: 'save quit close exit auto' },
-        ],
-      },
-      {
-        id: 'save-shortcuts',
-        title: msg('settings-gameplay:section.save-shortcuts.title'),
-        items: [
-          { key: 'enhancedSaveSlotShortcut', label: msg('settings-gameplay:enhanced-save-slot-shortcut.label'), description: msg('settings-gameplay:enhanced-save-slot-shortcut.description'), keywords: 'save state slot shortcut enhanced menu overlay' },
-          { key: 'saveHoldDuration', label: msg('settings-gameplay:save-hold-duration.label'), description: msg('settings-gameplay:save-hold-duration.description'), hint: msg('settings-gameplay:save-hold-duration.hint'), keywords: 'save hold duration time seconds', control: { kind: 'range', min: 1, max: 5, step: 0.5, format: asSeconds } },
-        ],
-      },
-      {
-        id: 'turbo',
-        title: msg('settings-gameplay:section.turbo.title'),
-        items: [
-          { key: 'turboEnabled', label: msg('settings-gameplay:turbo-enabled.label'), description: msg('settings-gameplay:turbo-enabled.description'), keywords: 'turbo fast forward speed up faster skip hold multiplier speedrun grind' },
-          { key: 'turboSpeed', label: msg('settings-gameplay:turbo-speed.label'), description: msg('settings-gameplay:turbo-speed.description'), hint: msg('settings-gameplay:turbo-speed.hint'), keywords: 'turbo fast forward speed up faster skip hold multiplier speedrun grind' },
-        ],
-      },
-    ],
-  },
+  { id: 'game-flow', title: msg('settings-gameplay:section.game-flow.title'), subsections: [
+    {
+      id: 'save-auto',
+      title: msg('settings-gameplay:section.save-auto.title'),
+      items: [
+        { key: 'autoSaveEnabled', label: msg('settings-gameplay:auto-save-enabled.label'), description: msg('settings-gameplay:auto-save-enabled.description'), keywords: 'auto save timer interval automatic' },
+        { key: 'autoSaveIntervalSeconds', label: msg('settings-gameplay:auto-save-interval-seconds.label'), description: msg('settings-gameplay:auto-save-interval-seconds.description'), hint: msg('settings-gameplay:auto-save-interval-seconds.hint'), keywords: 'auto save interval time frequency', control: { kind: 'range', min: 60, max: 1800, step: 60, format: asMinutes } },
+        { key: 'autoSaveMaxEntries', label: msg('settings-gameplay:auto-save-max-entries.label'), description: msg('settings-gameplay:auto-save-max-entries.description'), keywords: 'auto save max limit entries prune', control: { kind: 'range', min: 1, max: 20, step: 1, format: asCount } },
+        { key: 'saveOnQuit', label: msg('settings-gameplay:save-on-quit.label'), description: msg('settings-gameplay:save-on-quit.description'), keywords: 'save quit close exit auto' },
+      ],
+    },
+    {
+      id: 'save-shortcuts',
+      title: msg('settings-gameplay:section.save-shortcuts.title'),
+      items: [
+        { key: 'enhancedSaveSlotShortcut', label: msg('settings-gameplay:enhanced-save-slot-shortcut.label'), description: msg('settings-gameplay:enhanced-save-slot-shortcut.description'), keywords: 'save state slot shortcut enhanced menu overlay' },
+        { key: 'saveHoldDuration', label: msg('settings-gameplay:save-hold-duration.label'), description: msg('settings-gameplay:save-hold-duration.description'), hint: msg('settings-gameplay:save-hold-duration.hint'), keywords: 'save hold duration time seconds', control: { kind: 'range', min: 1, max: 5, step: 0.5, format: asSeconds } },
+      ],
+    },
+    {
+      id: 'turbo',
+      title: msg('settings-gameplay:section.turbo.title'),
+      items: [
+        { key: 'turboEnabled', label: msg('settings-gameplay:turbo-enabled.label'), description: msg('settings-gameplay:turbo-enabled.description'), keywords: 'turbo fast forward speed up faster skip hold multiplier speedrun grind' },
+        { key: 'turboSpeed', label: msg('settings-gameplay:turbo-speed.label'), description: msg('settings-gameplay:turbo-speed.description'), hint: msg('settings-gameplay:turbo-speed.hint'), keywords: 'turbo fast forward speed up faster skip hold multiplier speedrun grind' },
+      ],
+    },
+  ] },
   { id: 'run-timer', title: msg('settings-gameplay:section.run-timer.title'), items: [
     { key: 'runTimerEnabled', label: msg('settings-gameplay:run-timer-enabled.label'), description: msg('settings-gameplay:run-timer-enabled.description'), keywords: runKeywords },
     { key: 'runSaveStatesAllowed', label: msg('settings-gameplay:run-save-states-allowed.label'), description: msg('settings-gameplay:run-save-states-allowed.description'), keywords: `${runKeywords} save state load rule` },
@@ -86,7 +82,10 @@ const sections: SectionDef[] = [
     title: msg('settings-gameplay:section.combat.title'),
     items: [
       { key: 'collectItemsWithSword', label: msg('settings-gameplay:collect-items-with-sword.label'), description: msg('settings-gameplay:collect-items-with-sword.description'), keywords: 'sword collect slash hearts items' },
-      { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level' },
+      { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level tier fighter master tempered golden' },
+      { key: 'gbaRules.arrowsBreakPots', label: msg('gba:arrowsBreakPots.label'), description: msg('gba:arrowsBreakPots.description'), keywords: 'arrow arrows bow silver pots break gba' },
+      { key: 'gbaRules.fireRodBreaksPots', label: msg('gba:fireRodBreaksPots.label'), description: msg('gba:fireRodBreaksPots.description'), keywords: 'fire rod pots break golden sword gba' },
+      { key: 'gbaRules.redBoomerangBreaksPots', label: msg('gba:redBoomerangBreaksPots.label'), description: msg('gba:redBoomerangBreaksPots.description'), keywords: 'red boomerang magical pots break golden sword gba' },
       { key: 'moreActiveBombs', label: msg('settings-gameplay:more-active-bombs.label'), description: msg('settings-gameplay:more-active-bombs.description'), keywords: 'bombs active limit' },
       { key: 'wallmastersStayDefeated', label: msg('settings-gameplay:wallmasters-stay-defeated.label'), description: msg('settings-gameplay:wallmasters-stay-defeated.description'), keywords: 'wallmaster wall master hand ceiling respawn defeated kill dungeon' },
       { key: 'flyingTilesMode', label: msg('settings-gameplay:flying-tiles-mode.label'), description: msg('settings-gameplay:flying-tiles-mode.description'), keywords: 'flying tiles floor tile design pattern shape vanilla one set random room trap' },

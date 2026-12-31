@@ -4,6 +4,6 @@ import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { inksOf } from './inks-of';
 import type { TileMark } from './live-ground.type';
 
-const markOf = (tiles: AreaTiles): TileMark => ({ words: areaWords(tiles), inks: inksOf(tiles) });
+const markOf = (tiles: AreaTiles, isRoom: boolean): TileMark => ({ words: isRoom ? tiles.words.slice() : areaWords(tiles), inks: inksOf(tiles) });
 
 export { markOf };

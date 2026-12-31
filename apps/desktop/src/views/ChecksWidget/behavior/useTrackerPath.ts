@@ -7,7 +7,7 @@ import type { PathAsk } from '@app/path-guide';
 import type { AppSettings } from '@app/settings.type';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
 
-const ask = (target: string, isOpen: boolean): void => sendWidgetAction<PathAsk>(PATH_ACTION, { target, isOpen });
+const ask = (target: string, isOpen: boolean, tricks: string): void => sendWidgetAction<PathAsk>(PATH_ACTION, { target, isOpen, tricks });
 
 const useTrackerPath = (): TrackerPath | undefined => {
   const { settings } = useSettings<AppSettings>();

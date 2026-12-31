@@ -15,4 +15,6 @@ const BEGIN_LINES = [
 
 const HEART_PIECE = 0x17;
 
-export { BEGIN_LINES, HEART_PIECE, ORIGINAL_ROUND };
+const GROVE_RULES: Readonly<Partial<Record<MinigameId, 'ball' | 'pots'>>> = { 'grove-ball': 'ball', 'grove-pots': 'pots' };
+
+export { BEGIN_LINES, GROVE_RULES, HEART_PIECE, ORIGINAL_ROUND };

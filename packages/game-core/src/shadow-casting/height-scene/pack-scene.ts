@@ -1,9 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
+import type { GroundBase, LightScene, SceneDraft } from './height-scene.type';
+import type { SceneLamp } from './scene-lamp.type';
 import { FEET_MARKS, FULL_MARK, MARK_CHANNELS, NO_CROWN, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
 import { packLamps } from './pack-lamps';
 
 const valueAt = (values: ArrayLike<number>, cell: number): number => values[cell] ?? 0;
+
+const groundUnder = ({ heights, plan }: GroundBase, standing: number, isCrown: boolean): number =>
+  (isCrown ? Math.max(valueAt(heights, standing), valueAt(plan, standing)) : valueAt(heights, standing));
 
 const packSurface = (draft: SceneDraft, base: GroundBase): Float32Array => {
   const { width, height, footing, rise } = draft;
@@ -13,7 +17,7 @@ const packSurface = (draft: SceneDraft, base: GroundBase): Float32Array => {
     const standing = foot > 0 ? Math.min(height - 1, Math.round(foot)) * width + (cell % width) : cell;
     const normals = foot > 0 ? draft : base;
     surface[at] = foot > 0 ? up : -valueAt(base.faces ?? [], cell);
-    surface[at + 1] = valueAt(base.heights, standing) + up;
+    surface[at + 1] = groundUnder(base, standing, foot > 0 && valueAt(draft.leaves, cell) > 0) + up;
     surface[at + 2] = valueAt(normals.normalX, cell);
     surface[at + 3] = valueAt(normals.normalY, cell);
   }
@@ -66,7 +70,7 @@ const highestOf = (plan: Float32Array): number => {
 const packScene = (draft: SceneDraft, base: GroundBase, lamps: SceneLamp[]): LightScene => {
   const { width, height } = draft, plan = packPlan(draft, base);
   return {
-    width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), land: null, marks: packMarks(draft), tint: draft.tint, panes: null, windows: [], glass: null, added: null,
+    width, height, surface: packSurface(draft, base), plan, highest: highestOf(plan), land: null, marks: packMarks(draft), tint: draft.tint, panes: null, windows: [], glass: null, added: null, lift: 1,
     lamps: packLamps(lamps, draft, base),
   };
 };

@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind types */
+import type { BurningFire, FireAir } from '../../real-fire';
 import type { ShadowMood } from '../../shadow-casting-types';
+import type { FlameNow } from '../flame-sway';
 import type { Layer } from '../gl-passes';
 import type { LampPicture, LightScene } from '../height-scene';
 import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
@@ -21,6 +23,13 @@ interface StandingCast {
   isRound: boolean;
 }
 
+interface LampSpot {
+  x: number;
+  y: number;
+  isCovered: boolean;
+  body: StandingCast | undefined;
+}
+
 type FrameMask = PlainPicture;
 
 interface LitPlace {
@@ -28,6 +37,7 @@ interface LitPlace {
   top: number;
   home: readonly [x: number, y: number];
   casts: readonly StandingCast[];
+  fires: readonly BurningFire[];
 }
 
 type LightColor = readonly [red: number, green: number, blue: number];
@@ -52,6 +62,7 @@ interface RoomLook {
   lamps: number;
   fire: number;
   hidesBeyond: boolean;
+  isClosing: boolean;
   day: RoomDay;
   plain: PlainPicture | null;
   waterOver: WaterOver | null;
@@ -71,9 +82,13 @@ interface LightFrame {
   room?: RoomLook;
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
+  air?: FireAir;
   blade?: FrameBlade | null;
   weather: FrameWeather;
   clock: FrameClock;
+  dim?: { isIris: boolean; bright: number };
+  flame: FlameNow;
+  drift?: readonly [x: number, y: number];
   time: number;
   strength: number;
 }
@@ -193,20 +208,14 @@ interface PictureLight {
   flash: FrameFlash | null;
 }
 
-interface WindowPower {
-  core: number;
-  halo: number;
-  glint: number;
-}
-
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
-  place: number;
+  place: () => number;
   at: (name: string) => WebGLUniformLocation | null;
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver, WindowPower,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

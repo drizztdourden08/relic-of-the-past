@@ -11,6 +11,7 @@ export type { EdgeGlowRenderer } from '../../edge-glow';
 export { ENHANCED_FALLBACK_EVENT, ENHANCED_FALLBACK_TOAST_ID, requestEnhancedFallback } from '../../enhanced-fallback';
 export { pushFlyingTiles } from '../../flying-tiles';
 export { getFps } from '../../fps';
+export { gbaSlotBytes, pushGbaOptions, seedGbaState } from '../../gba-options';
 export { closeHostMenu, initHostMenu, reassertActiveItem, reassertAfterSaveLoad, reassertHostMenu, reconcileHostMenu, saveAndQuitHostMenu, saveHostMenu, setActiveItem, setGear, setMapWanted, setTakeover, showPlayer, wantedActiveItem } from '../../host-menu';
 export { wasmHostMapAsked } from '../../bridge/host-menu';
 export { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildOriginalQuirks, buildPpuFlags, cheatsPermitted,setAutoSkipDialogOverride, setCapacityProfileActive, setDeveloperToolsOverride, setDropOverridesActive, setDungeonItemGrantsActive, setGearArtActive, setItemOverridesActive, setNpcOverridesActive, setPondPlanActive, setPrizeShuffleActive, setReceiptGrantsActive, setRetroBowActive, setScriptedGrantsActive, setShopOverridesActive, setStandingOverridesActive } from '../../live-settings-flags';

@@ -5,6 +5,7 @@
 #include "seed_goal.h"
 #include "start_items.h"
 #include "map_memory.h"
+#include "mods/mod_hooks.h"
 #include "minigames/archery_count.h"
 #include "one_hit.h"
 #include "room_change_end.h"
@@ -33,6 +34,7 @@ static SESSION_MARK uint8 s_prev_submodule = 0;
 void GameHook_ModuleFrameEnd(void) {
   // Every frame, after logic and before the draw: hold pinned camera bounds for the rooms
   // whose baked side columns are padding. No-op everywhere else.
+  GbaAlttp_SettleExtraDungeon();
   GbaAlttp_RescueFromOutside();
   GbaAlttp_PinCameraBounds();
   JaGraphics_FrameEnd();
@@ -137,6 +139,8 @@ void GameHook_ModuleFrameEnd(void) {
   GameHook_StoryGatesFrameEnd();
   // What the player has been shown so far, for the host's maps (map_memory.c), under its own gate.
   MapMemory_FrameEnd();
+  // The rules of the mods, last, so they see what the frame made (mods/mod_hooks.c).
+  Mods_FrameEnd();
 
   // Off by default: makes zero host-calls, same contract as haptics.
   if (!(enhanced_features0 & kFeatures0_DeveloperTools))

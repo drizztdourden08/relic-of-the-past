@@ -43,6 +43,11 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
     else isDue = true;
   };
 
+  const leave = (isOver: boolean, isAskedAnew: boolean): void => {
+    if (isOver) drawing.leave();
+    if (isOver || isAskedAnew) teller.leave();
+  };
+
   const mark = (): void => { isDue = true; };
   const stops = [onInventoryChanged(mark), onCompletedChecksChanged(mark)];
   setPathView(core, true);
@@ -54,8 +59,9 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
       dropWhenTaken();
       const { target, asked: now } = store.getState();
       const hasMoved = watch.look(viewport);
-      if (hasMoved || target === null) drawing.leave();
+      leave(hasMoved || target === null, now !== asked);
       const isLost = drawing.move(feetOf(viewport), seconds);
+      if (watch.isSettled()) teller.walk(feetOf(viewport), seconds);
       isDue ||= [now !== asked, hasMoved, isLost, didStop !== stopsAtHidden, teller.hasAppeared(target), watch.hasLeftRefusal()].includes(true);
       asked = now;
       if (target !== null && isDue && !isBusy && watch.isSettled()) void look(target);

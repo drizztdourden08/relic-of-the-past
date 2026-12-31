@@ -7,7 +7,6 @@ enum {
   kDropFrames = 112,     // the friend jumps to his place and the pots come down
   kRevealFrames = 70,
   kRevealLost = 120,
-  kMostRupees = 999,
   kGiftRounds = 4,
   kGift = 300,
   kReach = 30,           // how far Link reaches for a pot, in pixels
@@ -91,8 +90,8 @@ static void Reveal(void) {
     g_grove->phase = kGrove_Wait;
     return;
   }
-  int pays = g_grove->pot * Grove_PotRules()->pays;
-  g_grove->pot = (uint16)(pays > kMostRupees ? kMostRupees : pays);
+  int pays = g_grove->pot * Grove_PotRules()->pays, most = Grove_MostWon(g_grove->stake);
+  g_grove->pot = (uint16)(pays > most ? most : pays);
   Grove_NoteBest(true, g_grove->round);
   g_grove->phase = kGrove_Won;
 }

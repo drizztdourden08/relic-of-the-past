@@ -12,13 +12,20 @@ enum {
   kWatchSlots = 128,
   kWatchBytes = kWatchSlots * 4,
   kWatchNobody = 0xff,
+  kWatchAncillae = 16,
 };
 
 typedef struct WatchOwner {
   uint8 kind, id, subtype, slot;
 } WatchOwner;
 
+// One of several figures a single draw makes: its number, 1 and up, and how high it is above the ground.
+typedef struct WatchFigure {
+  uint8 number, height;
+} WatchFigure;
+
 static WatchOwner s_now[kWatchSlots], s_last[kWatchSlots], s_open_owner;
+static WatchFigure s_figure_now[kWatchSlots], s_figure_last[kWatchSlots];
 static uint8 s_before[kWatchBytes], s_item_bytes[kWatchSlots][4];
 static bool s_on, s_open, s_tool, s_light;
 
@@ -41,20 +48,39 @@ void ReplaceWatch_Close(void) {
   s_open = false;
 }
 
+// Several items can lie side by side, as on a shelf, so each keeps the slot of the draw that made it. The slots
+// of the ancillae follow those of the sprites.
+static uint8 ItemSlot(void) {
+  if (!s_open) return 0;
+  return s_open_owner.kind == kReplaceCast_Ancilla ? kWatchAncillae + s_open_owner.slot : s_open_owner.slot;
+}
+
 void ReplaceWatch_Item(const OamEnt *from, const OamEnt *to) {
   if (!s_on) return;
   for (const OamEnt *e = from; e < to; e++) {
     int slot = (int)(e - oam_buf);
     if (slot < 0 || slot >= kWatchSlots) continue;
-    s_now[slot] = (WatchOwner){kReplaceCast_Item, 0, 0xff, 0};
+    s_now[slot] = (WatchOwner){kReplaceCast_Item, 0, 0xff, ItemSlot()};
     memcpy(s_item_bytes[slot], e, 4);
   }
+}
+
+void ReplaceWatch_Figure(const OamEnt *entry, uint8 number, uint8 height) {
+  const int slot = (int)(entry - oam_buf);
+  if (s_on && slot >= 0 && slot < kWatchSlots) s_figure_now[slot] = (WatchFigure){number, height};
+}
+
+uint8 ReplaceWatch_FigureOf(int slot, int *height) {
+  *height = s_figure_last[slot].height;
+  return s_figure_last[slot].number;
 }
 
 void ReplaceWatch_FrameEnd(void) {
   if (!s_on) return;
   memcpy(s_last, s_now, sizeof(s_last));
   memset(s_now, kWatchNobody, sizeof(s_now));
+  memcpy(s_figure_last, s_figure_now, sizeof(s_figure_last));
+  memset(s_figure_now, 0, sizeof(s_figure_now));
 }
 
 static void Listen(bool tool, bool light) {
@@ -64,10 +90,12 @@ static void Listen(bool tool, bool light) {
   s_open = false;
   memset(s_now, kWatchNobody, sizeof(s_now));
   memset(s_last, kWatchNobody, sizeof(s_last));
+  memset(s_figure_now, 0, sizeof(s_figure_now));
+  memset(s_figure_last, 0, sizeof(s_figure_last));
 }
 
 void ReplaceWatch_SetLight(bool on) {
-  if (on != s_light) Listen(s_tool, on);
+  if (on && !s_light) Listen(s_tool, true);
 }
 
 const uint8 *ReplaceWatch_Owner(int slot) { return &s_last[slot].kind; }

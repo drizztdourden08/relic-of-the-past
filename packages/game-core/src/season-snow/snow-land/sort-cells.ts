@@ -2,11 +2,12 @@
 import { KIND, ROW_COLORS, WATER_ROW } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 import { cellPlace } from './cell-place';
 import { tileOfCell } from './tile-of-cell';
-import { BLUER, CROWN, GAP_RISE, GRASS_INK, LEAST_UP, LIGHT_SHARES, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, THING_KINDS, WATER_ATTRIBUTES } from './snow-land.constants';
+import { BLUER, CROWN, GAP_RISE, GRASS_INK, LEAST_UP, LIGHT_SHARES, MARKS, RISE_EDGE, SOLID_ATTRIBUTES, SORT, THING_KINDS, WATER_ATTRIBUTES, WOODS_INKS } from './snow-land.constants';
 import { leanAt } from './lean-at';
 import { riseAt } from './rise-at';
 import { clumpUp } from './clump-up';
 import { flatUp } from './flat-up';
+import { isInAir } from './is-in-air';
 import { leafUp } from './leaf-up';
 import { wildUp } from './wild-up';
 import type { CellPlace, Facing, SnowDraft } from './snow-land.type';
@@ -19,15 +20,18 @@ const isWaterInk = ({ entries, palette }: SnowDraft, cell: number): boolean => {
   return Math.floor(entry / ROW_COLORS) === WATER_ROW || (entry > 0 && (blue ?? 0) > (red ?? 0) + BLUER.red && (blue ?? 0) > (green ?? 0) + BLUER.green);
 };
 
+const isWoodsLine = ({ entries, kinds, scene, tiles }: SnowDraft, cell: number, tile: number): boolean =>
+  valueAt(tiles.isWoods, tile) > 0 && Math.abs(riseAt(scene, cell)) <= RISE_EDGE && THING_KINDS.has(valueAt(kinds, cell)) && !WOODS_INKS.has(valueAt(entries, cell));
+
 const holdsNothing = (draft: SnowDraft, cell: number): boolean => {
   if (markAt(draft, cell, MARKS.water) > 0 || markAt(draft, cell, MARKS.sky) > 0) return true;
   const tile = tileOfCell(draft, cell);
-  return valueAt(draft.tiles.isHole, tile) > 0 || (valueAt(draft.tiles.isByWater, tile) > 0 && isWaterInk(draft, cell)) || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
+  return valueAt(draft.tiles.isHole, tile) > 0 || isInAir(draft, cell, tile) || isWoodsLine(draft, cell, tile) || (valueAt(draft.tiles.isByWater, tile) > 0 && isWaterInk(draft, cell)) || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
 };
 
 const isThing = ({ cover, kinds, attributes, tiles, ...sized }: SnowDraft, cell: number): boolean => {
   const tile = tileOfCell(sized, cell);
-  return SOLID_ATTRIBUTES.has(valueAt(attributes, tile)) && (cover === 'ash' || !tiles.isFloor[tile]) && THING_KINDS.has(valueAt(kinds, cell));
+  return SOLID_ATTRIBUTES.has(valueAt(attributes, tile)) && (cover === 'ash' || !tiles.isFloor[tile]) && THING_KINDS.has(valueAt(kinds, cell)) && !tiles.isWoods[tile];
 };
 
 const flatSort = (draft: SnowDraft, cell: number, rise: number): number => {

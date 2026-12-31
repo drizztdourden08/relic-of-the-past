@@ -7,6 +7,7 @@
 // screen change draw the other area, what they made is copied out, and the memory is put back. Nothing of it
 // reaches the picture or the running game. Asked for only while the host records the light.
 #include "game_hooks_internal.h"
+#include "corrected_tiles.h"
 #include "dim_flashes.h"
 #include "light_scene.h"
 #include "light_scene_tiles.h"
@@ -37,12 +38,13 @@ enum {
   kFirstWhirlpool = 9,  // in the tables of the bird, behind its landings
 };
 
-// Addresses of the next area's tiles, its tiles without painted shadows, tile memory and colors, and its size.
+// Addresses of the next area's tiles, its tiles without painted shadows, tile memory and colors, its size and corrected tiles.
 enum { kNext_Tiles,
        kNext_WithoutShadows,
        kNext_Vram,
        kNext_Cgram,
        kNext_IsBig,
+       kNext_Corrected,
        kNext_Words };
 enum { kList_Count,
        kList_Areas,
@@ -57,6 +59,7 @@ static uint16 s_colors_before[kCgramWords];
 static uint16 s_kept_vram[kVramWords];
 static uint16 s_tiles[kLightTiles_Side * kLightTiles_Side];
 static int32 s_record[kNext_Words];
+static CorrectedArea s_corrected;
 
 typedef struct Side {
   int distance;
@@ -219,6 +222,8 @@ int WasmNextLandTiles(int area) {
   KeepColors(shown, is_anew);
   KeepTiles(ppu, is_anew);
   s_record[kNext_IsBig] = BYTE(overworld_area_is_big) != 0;
+  const uint16 *bare = (const uint16 *)(uintptr_t)s_record[kNext_WithoutShadows];
+  s_record[kNext_Corrected] = CorrectedArea_Read(&s_corrected, s_tiles, &s_vram[ppu->bgLayer[1].tileAdr], bare);
   memcpy(g_ram, s_ram, sizeof(s_ram));
   memcpy(ppu->vram, s_kept_vram, sizeof(s_kept_vram));
   memcpy(ppu->cgram, s_kept_cgram, sizeof(s_kept_cgram));

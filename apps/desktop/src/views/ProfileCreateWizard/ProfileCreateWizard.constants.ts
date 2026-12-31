@@ -30,7 +30,6 @@ const PALACE_DESCRIPTION = msg('wizards:profile.palace.description');
 
 const PALACE_BLOCKS = {
   noRom: msg('wizards:profile.palace.no-rom'),
-  noExperimental: msg('wizards:profile.palace.no-experimental'),
   vanilla: msg('wizards:profile.palace.vanilla'),
 };
 

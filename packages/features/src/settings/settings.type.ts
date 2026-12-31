@@ -2,6 +2,7 @@
 import type { OnlineNoticeSettings } from '../archipelago/online-notice-settings/online-notice-settings.type';
 import type { QuietReceiptSettings } from '@rotp/game-data';
 import type { FlyingTilesSettings } from '../flying-tiles/flying-tiles.type';
+import type { GbaSettings } from '../gba';
 import type { AspectSettings } from './aspect-settings.type';
 import type { AudioSettings } from './audio-settings.type';
 import type { ControlSettings } from './control-settings.type';
@@ -25,6 +26,7 @@ interface GameSettings extends
   GameplaySettings,
   CutContentSettings,
   FlyingTilesSettings,
+  GbaSettings,
   OriginalQuirkSettings,
   AudioSettings,
   DialogSettings,

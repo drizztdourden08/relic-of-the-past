@@ -12,7 +12,7 @@ import app_de_errors from '../../src/locales/de/errors.json';
 import app_de_features from '../../src/locales/de/features.json';
 import app_de_game_labels from '../../src/locales/de/game-labels.json';
 import app_de_game_states from '../../src/locales/de/game-states.json';
-import app_de_gba_differences from '../../src/locales/de/gba-differences.json';
+import app_de_gba from '../../src/locales/de/gba.json';
 import app_de_hide_and_seek from '../../src/locales/de/hide-and-seek.json';
 import app_de_home_link from '../../src/locales/de/home-link.json';
 import app_de_hub_contracts from '../../src/locales/de/hub-contracts.json';
@@ -26,6 +26,7 @@ import app_de_language_editor from '../../src/locales/de/language-editor.json';
 import app_de_language_names from '../../src/locales/de/language-names.json';
 import app_de_light_studio from '../../src/locales/de/light-studio.json';
 import app_de_mcp from '../../src/locales/de/mcp.json';
+import app_de_mods from '../../src/locales/de/mods.json';
 import app_de_msu_studio from '../../src/locales/de/msu-studio.json';
 import app_de_msu from '../../src/locales/de/msu.json';
 import app_de_nav_labels from '../../src/locales/de/nav-labels.json';
@@ -70,6 +71,7 @@ import app_de_settings_gameplay from '../../src/locales/de/settings-gameplay.jso
 import app_de_settings_graphics from '../../src/locales/de/settings-graphics.json';
 import app_de_settings_haptics from '../../src/locales/de/settings-haptics.json';
 import app_de_settings_hud from '../../src/locales/de/settings-hud.json';
+import app_de_settings_improvements from '../../src/locales/de/settings-improvements.json';
 import app_de_settings_mobile from '../../src/locales/de/settings-mobile.json';
 import app_de_settings_notifications from '../../src/locales/de/settings-notifications.json';
 import app_de_settings_online from '../../src/locales/de/settings-online.json';
@@ -118,7 +120,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'features', kind: 'app', messages: app_de_features },
   { locale: 'de', namespace: 'game-labels', kind: 'app', messages: app_de_game_labels },
   { locale: 'de', namespace: 'game-states', kind: 'app', messages: app_de_game_states },
-  { locale: 'de', namespace: 'gba-differences', kind: 'app', messages: app_de_gba_differences },
+  { locale: 'de', namespace: 'gba', kind: 'app', messages: app_de_gba },
   { locale: 'de', namespace: 'hide-and-seek', kind: 'app', messages: app_de_hide_and_seek },
   { locale: 'de', namespace: 'home-link', kind: 'app', messages: app_de_home_link },
   { locale: 'de', namespace: 'hub-contracts', kind: 'app', messages: app_de_hub_contracts },
@@ -132,6 +134,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'language-names', kind: 'app', messages: app_de_language_names },
   { locale: 'de', namespace: 'light-studio', kind: 'app', messages: app_de_light_studio },
   { locale: 'de', namespace: 'mcp', kind: 'app', messages: app_de_mcp },
+  { locale: 'de', namespace: 'mods', kind: 'app', messages: app_de_mods },
   { locale: 'de', namespace: 'msu-studio', kind: 'app', messages: app_de_msu_studio },
   { locale: 'de', namespace: 'msu', kind: 'app', messages: app_de_msu },
   { locale: 'de', namespace: 'nav-labels', kind: 'app', messages: app_de_nav_labels },
@@ -176,6 +179,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'settings-graphics', kind: 'app', messages: app_de_settings_graphics },
   { locale: 'de', namespace: 'settings-haptics', kind: 'app', messages: app_de_settings_haptics },
   { locale: 'de', namespace: 'settings-hud', kind: 'app', messages: app_de_settings_hud },
+  { locale: 'de', namespace: 'settings-improvements', kind: 'app', messages: app_de_settings_improvements },
   { locale: 'de', namespace: 'settings-mobile', kind: 'app', messages: app_de_settings_mobile },
   { locale: 'de', namespace: 'settings-notifications', kind: 'app', messages: app_de_settings_notifications },
   { locale: 'de', namespace: 'settings-online', kind: 'app', messages: app_de_settings_online },

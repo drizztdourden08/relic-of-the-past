@@ -1,20 +1,24 @@
 /* @layer bridge-wasm @kind data */
 const LAMP_SHARE = `
-float open(vec3 from, vec3 to) {
+#ifndef TORCH_STEPS
+#define TORCH_STEPS 30
+#endif
+float open(vec3 from, vec3 to, int steps) {
   float lowest = 1.0;
-  for (int i = 1; i < 30; i += 1) {
-    vec3 at = mix(from, to, float(i) / 30.0);
+  for (int i = 1; i < steps; i += 1) {
+    vec3 at = mix(from, to, float(i) / float(steps));
     vec4 there = texture(u_plan, at.xy / u_size);
     float above = at.z + 1.0 - there.r, beside = max(at.z + 1.0 - there.b, there.g - at.z);
     lowest = min(lowest, smoothstep(-4.0, 1.5, min(above, beside)));
+    if (lowest <= 0.0) return 0.0;
   }
   return lowest;
 }
 
 float openTo(vec3 from, vec3 lamp, float reach) {
-  if (reach > 0.0) return open(from, lamp);
+  if (reach > 0.0) return open(from, lamp, clamp(int(length(lamp.xy - from.xy)), 30, TORCH_STEPS));
   float sum = 0.0;
-  for (int at = -2; at <= 2; at += 1) sum += open(from, lamp + vec3(float(at) * 9.0, abs(float(at)) * 2.0, 0.0));
+  for (int at = -2; at <= 2; at += 1) sum += open(from, lamp + vec3(float(at) * 9.0, abs(float(at)) * 2.0, 0.0), 30);
   return sum * 0.2;
 }
 
@@ -31,14 +35,17 @@ float ownWall(vec3 from, vec3 normal, vec3 lamp, float reach) {
   return reach < 0.0 ? 0.94 * smoothstep(0.35, 0.75, normal.y) * step(from.y, lamp.y + 1.0) : 0.0;
 }
 
-float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
+float glowShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
   vec3 toLamp = lamp - from;
-  float away = length(toLamp), wide = abs(reach);
-  if (away >= wide) return 0.0;
-  float fall = 1.0 - away * away / (wide * wide);
-  float ahead = dot(normal, toLamp / max(away, 0.01));
-  float facing = clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
-  return fall * fall * facing * underEaves(from, normal, lamp) * openTo(from, lamp, reach) * (1.0 - ownWall(from, normal, lamp, reach));
+  float away = length(toLamp);
+  if (away >= reach) return 0.0;
+  float fall = 1.0 - away * away / (reach * reach), ahead = dot(normal, toLamp / max(away, 0.01));
+  return fall * fall * clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
+}
+
+float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
+  float glow = glowShare(from, normal, lamp, abs(reach));
+  return glow <= 0.0 ? 0.0 : glow * underEaves(from, normal, lamp) * openTo(from, lamp, reach) * (1.0 - ownWall(from, normal, lamp, reach));
 }
 `;
 

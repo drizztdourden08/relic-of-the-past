@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import { groundLevelsOf } from '@rotp/game-data';
+import { groundNowOf } from '@rotp/game-data/light-data';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import { bridgeCells } from './bridge-cells';
+import { cliffBehind } from './cliff-behind';
 import { closeNotches } from './close-notches';
 import { easeShores } from './ease-shores';
 import { easeSteps } from './ease-steps';
@@ -16,13 +17,13 @@ import { openDoorways } from './open-doorways';
 import { steepFalls } from './steep-falls';
 
 const tileLevels = (area: AreaPixels, { screenId, levels, bridges = [], doorways }: ScreenShadowData, waterLevel: number): LevelCell[] => {
-  const ground = groundLevelsOf(screenId);
+  const ground = groundNowOf(screenId, area.attributes);
   if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
   const decks = bridgeCells(bridges, area.cols), isDeck = new Set(decks);
-  const known = closeNotches(area, ground.cells.map((cell): LevelCell => {
+  const known = closeNotches(area, cliffBehind(ground.cells.map((cell): LevelCell => {
     if (cell === 'sky') return SKY_LEVEL;
     return typeof cell === 'number' ? cell - ground.base : cell;
-  }));
+  }), area));
   const open = steepFalls(fullBrims(known, area), area).map((cell, at) => (isDeck.has(at) ? null : cell));
   const out = easeShores(area, easeSteps(area, liftShores(levelWaters(open, area), area)));
   for (const deck of decks) out[deck] = known[deck] ?? null;
