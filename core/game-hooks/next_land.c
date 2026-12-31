@@ -1,6 +1,6 @@
 /* @layer core-game-hooks @kind native */
-// The outdoor area Link walks into next, drawn before he goes there, so that the host has its light and its
-// water ready when the picture starts to slide.
+// The outdoor area Link comes to next, drawn before he is there, so that the host has its light and its water
+// ready: across a border, behind the door of the room he is in, or where the bird will set him down.
 //
 // The game can only draw an area into its own memory. So the memory is kept, the game's own loaders of a
 // screen change draw the other area, what they made is copied out, and the memory is put back. Nothing of it
@@ -16,6 +16,12 @@ enum {
   kWorldBit = 0x40,
   kStageAfterRain = 2,
   kSpecialAreas = 0x80,
+  kModuleMap = 14,
+  kMapOfBird = 10,
+  kBirdLandings = 8,
+  kHouse = 0x104,
+  kFirstPlainRoom = 0x100,
+  kFirstSpecialRoom = 0x180,
   kVramWords = 0x8000,
   kCgramWords = 256,
   // Where the two uploads of a screen change put the tiles of an area (NMI_UpdateBGChar3and4, 5and6).
@@ -42,7 +48,7 @@ static uint16 s_vram[kVramWords];
 static uint16 s_cgram[kCgramWords];
 static uint16 s_kept_cgram[kCgramWords];
 static uint16 s_colors_before[kCgramWords];
-static uint16 s_aux[kAuxWords];
+static uint16 s_kept_vram[kVramWords];
 static uint16 s_tiles[kLightTiles_Side * kLightTiles_Side];
 static int32 s_record[kNext_Words];
 
@@ -51,9 +57,18 @@ typedef struct Side {
   int area;
 } Side;
 
+static bool Records(void) { return (g_light_scene_flags & kLightScene_Record) != 0; }
+
+static bool IsInRoom(void) {
+  return Records() && player_is_indoors && main_module_index == MODULE_DUNGEON && submodule_index == 0;
+}
+
+static bool IsChoosingFlight(void) {
+  return Records() && !player_is_indoors && main_module_index == kModuleMap && submodule_index == kMapOfBird;
+}
+
 static bool IsOutdoors(void) {
-  return (g_light_scene_flags & kLightScene_Record) && !player_is_indoors && main_module_index == MODULE_OVERWORLD
-      && submodule_index == 0 && overworld_screen_index < kSpecialAreas;
+  return Records() && !player_is_indoors && main_module_index == MODULE_OVERWORLD && submodule_index == 0 && overworld_screen_index < kSpecialAreas;
 }
 
 // A large area is named by its first screen, and its origin is that of every screen in it.
@@ -77,10 +92,29 @@ static void Insert(Side side) {
   s_list[kList_Count] = at + 1;
 }
 
-// The areas around the screen Link stands on, the one he reaches first in front: a count and up to four areas.
+// Where the door of the room leads (LoadOverworldFromDungeon), or -1 in a room without a way out. A door that a
+// seed has moved leads elsewhere; then the host is late, not wrong.
+static int AreaOutside(void) {
+  const int room = dungeon_room_index;
+  if (room != kHouse && room >= kFirstPlainRoom && room < kFirstSpecialRoom) return overworld_area_index_exit;
+  for (int k = (int)(kExitDataRooms_SIZE / sizeof(uint16)) - 1; k >= 0; k--)
+    if (kExitDataRooms[k] == room) return kExitData_ScreenIndex[k];
+  return -1;
+}
+
+static int ListOne(int area) {
+  if (area < 0 || area >= kSpecialAreas) return (int)(uintptr_t)s_list;
+  s_list[kList_Areas] = area;
+  s_list[kList_Count] = 1;
+  return (int)(uintptr_t)s_list;
+}
+
+// The areas Link may come to next, the one he reaches first in front: a count and up to four areas.
 EMSCRIPTEN_KEEPALIVE
 int WasmNextLands(void) {
   s_list[kList_Count] = 0;
+  if (IsInRoom()) return ListOne(AreaOutside());
+  if (IsChoosingFlight()) return ListOne(kBirdTravel_ScreenIndex[birdtravel_var1[0] & (kBirdLandings - 1)]);
   if (!IsOutdoors()) return (int)(uintptr_t)s_list;
   const int screen = (link_y_coord >> 9 & 7) * kAreasAcross + (link_x_coord >> 9 & 7);
   const int x = link_x_coord & 0x1ff, y = link_y_coord & 0x1ff;
@@ -103,6 +137,22 @@ int WasmNextLands(void) {
   return (int)(uintptr_t)s_list;
 }
 
+// What the game does to come out of a room or down from the sky: all tiles and all colors of the outdoors.
+static void DrawAreaAnew(int area) {
+  player_is_indoors = 0;
+  BYTE(overworld_screen_index) = area;
+  BYTE(overworld_area_index) = area;
+  savegame_is_darkworld = area & kWorldBit;
+  Overworld_LoadGFXAndScreenSize();
+  InitializeTilesets();
+  OverworldLoadScreensPaletteSet();
+  Overworld_LoadPalettes(kOverworldBgPalettes[area], overworld_sprite_palettes[area]);
+  Palette_SetOwBgColor();
+  Overworld_CopyPalettesToCache();
+  SomeTileMapChange();
+  if (sram_progress_indicator >= kStageAfterRain) Overworld_SetFixedColAndScroll();
+}
+
 // What a screen change does to load an area, without its sprites, its sound and its way of moving.
 static void DrawArea(int area) {
   BYTE(overworld_screen_index) = area;
@@ -115,39 +165,41 @@ static void DrawArea(int area) {
   if (sram_progress_indicator >= kStageAfterRain) Overworld_SetFixedColAndScroll();
 }
 
-static void KeepColors(const Ppu *ppu) {
-  memcpy(s_cgram, DimFlashes_ShownColors(ppu), sizeof(s_cgram));
+static void KeepColors(const uint16 *shown, bool is_anew) {
+  memcpy(s_cgram, shown, sizeof(s_cgram));
   for (int i = 0; i < kCgramWords; i++)
-    if (main_palette_buffer[i] != s_colors_before[i]) s_cgram[i] = main_palette_buffer[i];
+    if (is_anew || main_palette_buffer[i] != s_colors_before[i]) s_cgram[i] = main_palette_buffer[i];
 }
 
-static void KeepTiles(Ppu *ppu) {
-  memcpy(s_vram, ppu->vram, sizeof(s_vram));
-  memcpy(&s_vram[kAuxVram], &g_ram[kAuxStaging], kAuxWords * sizeof(uint16));
-  memcpy(s_aux, &ppu->vram[kAuxVram], sizeof(s_aux));
-  memcpy(s_kept_cgram, ppu->cgram, sizeof(s_kept_cgram));
-  memcpy(&ppu->vram[kAuxVram], &s_vram[kAuxVram], sizeof(s_aux));
+// The tile memory as the area leaves it, looked at with its own colors.
+static void KeepTiles(Ppu *ppu, bool is_anew) {
+  if (!is_anew) memcpy(&ppu->vram[kAuxVram], &g_ram[kAuxStaging], kAuxWords * sizeof(uint16));
   memcpy(ppu->cgram, s_cgram, sizeof(s_cgram));
+  memcpy(s_vram, ppu->vram, sizeof(s_vram));
   s_record[kNext_WithoutShadows] = WasmLightTilesWithoutShadows();
-  memcpy(&ppu->vram[kAuxVram], s_aux, sizeof(s_aux));
-  memcpy(ppu->cgram, s_kept_cgram, sizeof(s_kept_cgram));
 }
-
 
 // The tiles of |area|, one of WasmNextLands, as they will be after the screen change: the address of the
 // record above, or 0 while the game is busy with something else. They stay valid until the next call.
 EMSCRIPTEN_KEEPALIVE
 int WasmNextLandTiles(int area) {
   Ppu *ppu = g_zenv.ppu;
-  if (!IsOutdoors() || area < 0 || area >= kSpecialAreas || AreaHead(area & 0x3f) != (area & 0x3f)) return 0;
+  const bool is_anew = IsInRoom() || IsChoosingFlight();
+  if (!(is_anew || IsOutdoors()) || area < 0 || area >= kSpecialAreas || AreaHead(area & 0x3f) != (area & 0x3f)) return 0;
   memcpy(s_ram, g_ram, sizeof(s_ram));
+  memcpy(s_kept_vram, ppu->vram, sizeof(s_kept_vram));
+  memcpy(s_kept_cgram, ppu->cgram, sizeof(s_kept_cgram));
   memcpy(s_colors_before, main_palette_buffer, sizeof(s_colors_before));
-  DrawArea(area);
+  const uint16 *shown = DimFlashes_ShownColors(ppu);
+  if (is_anew) DrawAreaAnew(area);
+  else DrawArea(area);
   LightTiles_Write(s_tiles);
-  KeepColors(ppu);
-  KeepTiles(ppu);
+  KeepColors(shown, is_anew);
+  KeepTiles(ppu, is_anew);
   s_record[kNext_IsBig] = BYTE(overworld_area_is_big) != 0;
   memcpy(g_ram, s_ram, sizeof(s_ram));
+  memcpy(ppu->vram, s_kept_vram, sizeof(s_kept_vram));
+  memcpy(ppu->cgram, s_kept_cgram, sizeof(s_kept_cgram));
   s_record[kNext_Tiles] = (int32)(uintptr_t)s_tiles;
   s_record[kNext_Vram] = (int32)(uintptr_t)s_vram;
   s_record[kNext_Cgram] = (int32)(uintptr_t)s_cgram;
