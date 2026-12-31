@@ -12,7 +12,7 @@ static bool s_hidden, s_posing;
 
 void Fluid_HidePlayer(bool hidden) { s_hidden = hidden; }
 
-bool GameHook_FluidHidesPlayer(void) { return !s_posing && (s_hidden || Fluid_IsSleeping()); }
+bool GameHook_FluidHidesPlayer(void) { return !s_posing && (s_hidden || Fluid_IsSleeping() || Fluid_IsInWall()); }
 
 void Fluid_KeepPose(FluidPose *pose) {
   memcpy(pose->bytes, &g_ram[kPoseStart], kFluid_PoseBytes);

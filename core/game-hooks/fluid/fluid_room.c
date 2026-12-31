@@ -9,13 +9,28 @@
 #include "src/sprite.h"
 #include "fluid_sight.h"
 
-enum { kScrollHalf = 1, kScrollRoom = 2, kShutters = 5, kRoomCap = 400, kSlowest = 24, kStepShare = 3, kDashShare = 6 };
+enum { kScrollHalf = 1, kScrollRoom = 2, kShutters = 5, kRoomCap = 400, kSlowest = 24, kStepShare = 3, kDashShare = 6,
+       kInFront = 0x2000, kRoomPixels = 512, kLinkWidth = 16, kLinkHeight = 24 };
 
 static int s_from_x, s_from_y, s_to_x, s_to_y, s_step, s_steps, s_view_x, s_view_y;
+static bool s_in_wall;
 
 bool Fluid_RoomBegins(void) {
   return Fluid_On(kFluid_Rooms) && main_module_index == MODULE_DUNGEON && subsubmodule_index == 0
       && (submodule_index == kScrollHalf || submodule_index == kScrollRoom);
+}
+
+// Whether the wall he walks into stands before him. A wide way without a frame leaves him in sight.
+static bool WallHides(int x, int y) {
+  const int column = clampi((x & (kRoomPixels - 1)) + kLinkWidth / 2, 0, kRoomPixels - 1) >> 3, row = clampi((y & (kRoomPixels - 1)) + kLinkHeight / 2, 0, kRoomPixels - 1) >> 3;
+  return ((dung_bg1[row * 64 + column] | dung_bg2[row * 64 + column]) & kInFront) != 0;
+}
+
+// Between two rooms only the old one's picture is there, and it knows nothing of what stands before him.
+bool Fluid_IsInWall(void) {
+  if (!s_in_wall || !Fluid_IsWalkingIn()) return false;
+  const FluidRect room = Fluid_RoomRect(dungeon_room_index);
+  return link_x_coord < room.x || link_y_coord < room.y || link_x_coord + kLinkWidth > room.x + room.w || link_y_coord + kLinkHeight > room.y + room.h;
 }
 
 static bool IsScrolling(void) {
@@ -27,6 +42,7 @@ static bool IsScrolling(void) {
 void Fluid_RunRoom(int *shift_x, int *shift_y) {
   int x = link_x_coord_prev, y = link_y_coord_prev;
   Fluid_ViewPlace(&s_view_x, &s_view_y);
+  s_in_wall = submodule_index == kScrollRoom && WallHides(x, y);
   for (int i = 0; i < kRoomCap && IsScrolling(); i++) ZeldaRunFrame(0);
   *shift_x = abs(link_x_coord - x) < 0x100 ? 0 : (link_x_coord & ~0x1ff) - (x & ~0x1ff);
   *shift_y = abs(link_y_coord - y) < 0x100 ? 0 : (link_y_coord & ~0x1ff) - (y & ~0x1ff);
