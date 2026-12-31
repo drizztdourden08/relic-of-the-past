@@ -20,7 +20,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_SCREENS: ScreenRecord[] = [
   },
   {
     id: 'screen-173',
-    gameId: { roomIndex: 255 },
+    gameId: { roomIndex: 255, entranceId: 30 },
     kind: 'interior',
     world: 'light',
     interiorKind: 'cave',
@@ -206,7 +206,7 @@ const LW_INTERIORS_DEATH_MOUNTAIN_SCREENS: ScreenRecord[] = [
   },
   {
     id: 'screen-213',
-    gameId: { roomIndex: 255, entranceId: 30 },
+    gameId: { roomIndex: 255 },
     kind: 'interior',
     world: 'light',
     interiorKind: 'shop',

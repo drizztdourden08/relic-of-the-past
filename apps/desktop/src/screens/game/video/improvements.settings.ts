@@ -50,6 +50,7 @@ const sections: SectionDef[] = [
     title: msg('settings-improvements:section.ground'),
     items: [
       { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground grass tall meadow dirt path earth soil hd shader' },
+      { key: 'hdStone', label: msg('settings-graphics:hd-stone.label'), description: msg('settings-graphics:hd-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune hd shader' },
     ],
   },
   {

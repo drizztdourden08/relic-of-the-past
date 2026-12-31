@@ -27,6 +27,7 @@ interface GraphicsSettings {
   seasons: 'off' | 'changing' | 'summer' | 'autumn' | 'winter' | 'spring';
   seasonLeaves: boolean;
   hdGround: boolean;
+  hdStone: boolean;
   hdWater: boolean;
   pictureParts: Partial<PictureParts>;
   pictureSwipeSeconds: number;
