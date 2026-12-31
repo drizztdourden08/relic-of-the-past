@@ -91,7 +91,7 @@
   "refusal.unreadable": "I dati della gara non sono arrivati interi.",
   "refusal.rules": "Le regole di questa gara non vanno bene per questa app.",
   "refusal.rom": "Questa gara è stata creata con un'altra ROM.",
-  "refusal.palace": "Questa gara contiene il Palazzo della Spada Quadrupla. Importa prima una ROM GBA.",
+  "refusal.palace": "Questa gara contiene il Palazzo della Spada Quadrupla. Importa prima una ROM GBA in Dati, ROM.",
   "refusal.packs": "Mancano questi pacchetti: {packs}. Prendili dall'Hookshop.",
   "refusal.seed": "Questa app distribuisce oggetti diversi dalla gara.",
   "failure.auth-failed": "Il server non ha accettato la tua chiave di gara.",

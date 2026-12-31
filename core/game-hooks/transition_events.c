@@ -34,6 +34,7 @@ static SESSION_MARK uint8 s_prev_submodule = 0;
 void GameHook_ModuleFrameEnd(void) {
   // Every frame, after logic and before the draw: hold pinned camera bounds for the rooms
   // whose baked side columns are padding. No-op everywhere else.
+  GbaAlttp_SettleExtraDungeon();
   GbaAlttp_RescueFromOutside();
   GbaAlttp_PinCameraBounds();
   JaGraphics_FrameEnd();

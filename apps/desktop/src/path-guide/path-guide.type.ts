@@ -10,6 +10,7 @@ import type { PathStep } from '@app/stores/path-guide-store';
 interface PathAsk {
   target: string;
   isOpen: boolean;
+  tricks: string;
 }
 
 interface PathSpot {

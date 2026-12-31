@@ -144,6 +144,8 @@ The size comes from the edge glow canvas, which is always laid out. The light's 
 
 The way lies over the plain and the lit picture, so its layer needs a place above `game-layer__shadow-canvas`. While a way shows, `createLayerWatch` asks the core for the layer record under its own name and hands the mask to the ribbon in the same frame. With the mask, people, the HUD and the gap outside a room hide the way, and it shines faintly through roofs and tree tops. On the world map and on a black picture there is no fresh mask, and the ribbon falls back to the ground cover and the HUD tiles.
 
+A check that only a trick opens counts as available in the tracker, but no way on foot leads there. The tracker row sends the names of its tricks along with the request, and the line then says which trick is needed in place of "You cannot get there yet."
+
 ## apps/desktop/src/views/GameLayer/behavior/useShadowCastingLoop.ts
 
 Draws the lit picture over the edge glow canvas, at the size of the window instead of the size of the game's picture. The core records its mask only while the setting is on, and leaves the small ovals out only while a lit picture is on screen. Vanilla Safe turns it off here, whatever the setting says. `keepPace` counts slow frames: when half of ninety frames take longer than 24 ms it goes one step down in `PICTURE_STEPS`, and past the last step the effect rests. After five calm rounds it goes one step up again. The wait doubles each time such a try is too slow again, so a computer that is too slow tries less and less often, and one that was busy for a minute gets its light back.

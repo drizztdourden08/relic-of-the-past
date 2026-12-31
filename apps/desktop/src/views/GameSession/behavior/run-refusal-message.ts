@@ -12,6 +12,8 @@ const runRefusalMessage = (kind: RunRefusalKind, t: I18n['t']): string => {
       return t('hide-and-seek:refused.states');
     case 'turbo':
       return t('views-game-session:runRefused.turbo');
+    case 'seed-missing':
+      return t('views-game-session:runRefused.seedMissing');
   }
 };
 
