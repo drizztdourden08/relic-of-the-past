@@ -8,7 +8,7 @@ const CAMP_AREA = 0x80;
 const CAMP_FIRES: readonly FireSpot[] = [{
   id: '408,71', beat: '408,71', x: 408, y: 71, way: 'up', shape: CAMP, boxes: [[366, 10, 450, 72]], bed: null, foot: 75, hot: FLAME_HOT, warm: FLAME_WARM,
 }];
-const COAL_ROWS = [-5, 4, 13] as const;
+const COAL_FIRES = [[-2.5, -4], [2.5, 3], [-1, 12]] as const;
 const CANDLES: ReadonlyMap<number, readonly (readonly [x: number, y: number])[]> = new Map([[0x122, [[108, 369], [148, 369]]]]);
 
-export { CAMP_AREA, CAMP_FIRES, CANDLES, COAL_ROWS, FLAME_HOT, FLAME_WARM };
+export { CAMP_AREA, CAMP_FIRES, CANDLES, COAL_FIRES, FLAME_HOT, FLAME_WARM };
