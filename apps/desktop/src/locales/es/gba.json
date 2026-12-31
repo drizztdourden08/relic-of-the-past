@@ -134,7 +134,7 @@
   "lighterColors.label": "Colores más claros",
   "lighterColors.description": "Todo el juego con colores más claros.",
   "handheldItemColors.label": "Otros colores de objetos",
-  "handheldItemColors.description": "Flechas, Polvo mágico, Martillo, Espada dorada y botas con los colores del segundo cartucho.",
+  "handheldItemColors.description": "En el HUD original y su menú de objetos, el Martillo, las botas, las espadas y algunos objetos más llevan los colores del segundo cartucho.",
   "plainHands.label": "Los guantes no tiñen las manos",
   "plainHands.description": "Las manos de Link conservan su color con el Guante de fuerza y el Guante de titán.",
   "bunnyKeepsMail.label": "El conejo conserva el color de la túnica",

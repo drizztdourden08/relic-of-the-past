@@ -134,7 +134,7 @@
   "lighterColors.label": "Colori più chiari",
   "lighterColors.description": "Tutto il gioco in colori più chiari.",
   "handheldItemColors.label": "Altri colori degli oggetti",
-  "handheldItemColors.description": "Frecce, Polvere magica, Martello, Spada d'oro e stivali nei colori della seconda cartuccia.",
+  "handheldItemColors.description": "Nell'HUD originale e nel suo menu degli oggetti, il Martello, gli stivali, le spade e qualche altro oggetto hanno i colori della seconda cartuccia.",
   "plainHands.label": "I guanti non colorano le mani",
   "plainHands.description": "Le mani di Link mantengono il loro colore con il Guanto di forza e il Guanto del titano.",
   "bunnyKeepsMail.label": "Il coniglio mantiene il colore della tunica",

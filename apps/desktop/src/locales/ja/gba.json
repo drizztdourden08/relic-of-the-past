@@ -134,7 +134,7 @@
   "lighterColors.label": "明るい色",
   "lighterColors.description": "ゲーム全体が明るい色になります。",
   "handheldItemColors.label": "アイテムの色を変える",
-  "handheldItemColors.description": "矢、魔法の粉、ハンマー、ゴールデンソード、ブーツが2本目のカートリッジの色になります。",
+  "handheldItemColors.description": "オリジナルのHUDとそのアイテムメニューで、ハンマー、ブーツ、剣などいくつかのアイテムが2本目のカートリッジの色になります。",
   "plainHands.label": "グローブで手の色が変わらない",
   "plainHands.description": "パワーグローブやタイタンのグローブを着けても、リンクの手の色はそのままです。",
   "bunnyKeepsMail.label": "ウサギも服の色になる",

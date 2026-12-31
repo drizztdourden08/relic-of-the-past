@@ -10,7 +10,10 @@
 //
 // A picture whose colors are already in a bank this frame shares that bank. When all sixteen are taken the
 // item keeps the game's picture.
+//
+// The second cartridge's item colors (handheld/item_colors.c) come the same way, behind the pack's pictures.
 #include "game_hooks_internal.h"
+#include "handheld/item_colors.h"
 #include "sprite_replace_table.h"
 #include "snes/ppu.h"
 
@@ -21,7 +24,13 @@ enum {
   kTilePixels = 8,
   kBlankWord = 0x207f,
   kTileMask = 0x3ff,
+  kSources = 2,
 };
+
+typedef struct IconSource {
+  const ReplaceIcon *icons;
+  int count;
+} IconSource;
 
 static uint16 s_addr[kPpuReplaceIconTiles], s_word[kPpuReplaceIconTiles];
 static const uint16 *s_banks[kPpuReplaceIconBanks];
@@ -40,9 +49,10 @@ static bool StandsAt(const uint16 *at, const ReplaceIcon *icon) {
   return at[0] == icon->words[0] && at[1] == icon->words[1] && at[kScreenSide] == icon->words[2] && at[kScreenSide + 1] == icon->words[3];
 }
 
-static const ReplaceIcon *IconAt(const uint16 *at, const ReplaceIcon *icons, int count) {
-  for (int i = 0; i < count; i++)
-    if (StandsAt(at, &icons[i])) return &icons[i];
+static const ReplaceIcon *IconAt(const uint16 *at, const IconSource *sources) {
+  for (int s = 0; s < kSources; s++)
+    for (int i = 0; i < sources[s].count; i++)
+      if (StandsAt(at, &sources[s].icons[i])) return &sources[s].icons[i];
   return NULL;
 }
 
@@ -64,14 +74,22 @@ static void Place(Ppu *ppu, const ReplaceIcon *icon, int addr, int x, int y) {
   }
 }
 
-void ReplaceIcons_HandOver(Ppu *ppu, bool open) {
-  int count = 0;
-  const ReplaceIcon *icons = ReplaceTable_Icons(&count);
+static void MarkFirstTiles(uint8 *seen, const IconSource *source) {
+  for (int i = 0; i < source->count; i++) {
+    uint16 word = source->icons[i].words[0];
+    seen[(word & kTileMask) >> 3] |= (uint8)(1 << (word & 7));
+  }
+}
+
+void ReplaceIcons_HandOver(Ppu *ppu, bool can_draw, bool open) {
+  IconSource sources[kSources] = {0};
+  if (open) sources[0].icons = ReplaceTable_Icons(&sources[0].count);
+  sources[1].icons = ItemColors_Icons(&sources[1].count);
   ppu->replaceIconCount = 0;
   s_bank_count = 0;
-  if (!open || count == 0 || ppu->mode != 1) return;
+  if (!can_draw || sources[0].count + sources[1].count == 0 || ppu->mode != 1) return;
   uint8 seen[(kTileMask + 1) / 8] = {0};
-  for (int i = 0; i < count; i++) seen[(icons[i].words[0] & kTileMask) >> 3] |= (uint8)(1 << (icons[i].words[0] & 7));
+  for (int s = 0; s < kSources; s++) MarkFirstTiles(seen, &sources[s]);
 
   const BgLayer *bg = &ppu->bgLayer[kHudLayer];
   int across = bg->tilemapWider ? 2 : 1, screens = across * (bg->tilemapHigher ? 2 : 1);
@@ -82,7 +100,7 @@ void ReplaceIcons_HandOver(Ppu *ppu, bool open) {
       for (int col = 0; col < kScreenSide - 1; col++) {
         int addr = base + row * kScreenSide + col, tile = ppu->vram[addr] & kTileMask;
         if (!(seen[tile >> 3] >> (tile & 7) & 1)) continue;
-        const ReplaceIcon *icon = IconAt(&ppu->vram[addr], icons, count);
+        const ReplaceIcon *icon = IconAt(&ppu->vram[addr], sources);
         if (icon != NULL) Place(ppu, icon, addr, (left + col) * kTilePixels, (top + row) * kTilePixels);
       }
     }

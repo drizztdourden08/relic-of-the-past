@@ -134,7 +134,7 @@
   "lighterColors.label": "Couleurs plus claires",
   "lighterColors.description": "Tout le jeu dans des couleurs plus claires.",
   "handheldItemColors.label": "Autres couleurs d'objets",
-  "handheldItemColors.description": "Flèches, Poudre magique, Marteau, Épée d'or et bottes aux couleurs de la seconde cartouche.",
+  "handheldItemColors.description": "Dans le HUD original et son menu des objets, le Marteau, les bottes, les épées et quelques autres objets ont les couleurs de la seconde cartouche.",
   "plainHands.label": "Les gants ne colorent pas les mains",
   "plainHands.description": "Les mains de Link gardent leur couleur avec le Gant de force et le Gant de titan.",
   "bunnyKeepsMail.label": "Le lapin garde la couleur de la cotte",

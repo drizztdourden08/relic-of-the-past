@@ -134,7 +134,7 @@
   "lighterColors.label": "Ljusare färger",
   "lighterColors.description": "Hela spelet i ljusare färger.",
   "handheldItemColors.label": "Andra färger på föremål",
-  "handheldItemColors.description": "Pilar, Magiskt pulver, Hammare, Gyllene svärd och stövlar i andra kassettens färger.",
+  "handheldItemColors.description": "I originalets HUD och dess föremålsmeny har Hammaren, stövlarna, svärden och några andra föremål den andra kassettens färger.",
   "plainHands.label": "Vantarna färgar inte händerna",
   "plainHands.description": "Links händer behåller sin färg med Kraftvanten och Titanvanten.",
   "bunnyKeepsMail.label": "Kaninen behåller tunikans färg",

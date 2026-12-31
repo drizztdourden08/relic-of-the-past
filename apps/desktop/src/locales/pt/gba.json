@@ -134,7 +134,7 @@
   "lighterColors.label": "Cores mais claras",
   "lighterColors.description": "O jogo inteiro em cores mais claras.",
   "handheldItemColors.label": "Outras cores de itens",
-  "handheldItemColors.description": "Flechas, Pó mágico, Martelo, Espada dourada e botas nas cores do segundo cartucho.",
+  "handheldItemColors.description": "No HUD original e no seu menu de itens, o Martelo, as botas, as espadas e alguns outros itens têm as cores do segundo cartucho.",
   "plainHands.label": "As luvas não colorem as mãos",
   "plainHands.description": "As mãos de Link mantêm a cor com a Luva de força e a Luva de titã.",
   "bunnyKeepsMail.label": "O coelho mantém a cor da túnica",

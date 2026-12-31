@@ -76,9 +76,9 @@ const ReplaceIcon *ReplaceTable_Icons(int *count_out);
 void SpriteReplace_TagItem(int item, const OamEnt *from, const OamEnt *to);
 
 // The items of the HUD layer for the frame about to be drawn, and the end of that draw
-// (sprite_replace_icons.c). |open| is the feature's gate.
+// (sprite_replace_icons.c). |can_draw| is whether the renderer knows them, |open| the feature's gate.
 struct Ppu;
-void ReplaceIcons_HandOver(struct Ppu *ppu, bool open);
+void ReplaceIcons_HandOver(struct Ppu *ppu, bool can_draw, bool open);
 void ReplaceIcons_DrawEnd(struct Ppu *ppu);
 
 // What the last hand-over did (sprite_replace.c), for the probe in sprite_replace_probe.c: the slots

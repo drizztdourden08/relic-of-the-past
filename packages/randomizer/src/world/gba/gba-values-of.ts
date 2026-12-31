@@ -1,8 +1,7 @@
 /* @layer shared-game @kind logic */
 import type { GbaValues } from '@rotp/features';
-import type { GbaTechnique, SeedGba } from './gba.type';
-
-const TECHNIQUE_IN_CORE: Readonly<Record<GbaTechnique, string>> = { pool: 'riddles', riddles: 'riddles', master: 'master', start: 'start' };
+import type { SeedGba } from './gba.type';
+import { TECHNIQUE_IN_CORE } from './gba-values-of.constants';
 
 const gbaValuesOf = (gba: SeedGba | undefined): GbaValues => (gba === undefined ? {} : {
   ...(gba.technique === undefined ? {} : { swordTechnique: TECHNIQUE_IN_CORE[gba.technique] }),

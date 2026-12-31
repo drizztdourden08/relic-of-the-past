@@ -1,9 +1,9 @@
 /* @layer shared-asset-extraction @kind verbatim @source this project's own lines for the seller of the bee and fairy shop, written in the game's dialogue format */
 import type { GroveLanguage } from '../grove-lines/grove-lines.type';
+import { BEE_SHOP_LINES_JAPANESE } from './bee-shop-lines-japanese.constants';
+import type { BeeShopLines } from './bee-shop-lines.type';
 
-const DOTS = String.fromCharCode(0x2026);
-
-const BEE_SHOP_LINES: Readonly<Partial<Record<GroveLanguage, readonly [pride: string, sameBee: string, goldenBee: string, fairy: string]>>> = {
+const BEE_SHOP_LINES: Readonly<Partial<Record<GroveLanguage, BeeShopLines>>> = {
   de: [
     'O nein... Diese goldene Biene[2]ist unser ganzer Stolz.[Waitkey][Scroll]Eine so seltene Biene kann[Scroll]ich nicht einfach weggeben.',
     'Oh! Du hast eine seltene[2]Biene, genau wie unsere...[3]... ... ...[Waitkey][Scroll]Vielleicht ist sie doch[Scroll]nicht so selten, wie ich[Scroll]dachte.',
@@ -52,12 +52,7 @@ const BEE_SHOP_LINES: Readonly<Partial<Record<GroveLanguage, readonly [pride: st
     'Muito obrigado![2]Essa abelha dourada... Não[3]é uma beleza?',
     'Muito obrigado![2]Essa é uma fada.[3]Cuide bem dela!',
   ],
-  ja: [
-    `あの 金のハチは${DOTS}[2]わたしたちの ほこりです。[Waitkey][Scroll]めずらしい ハチなので[Scroll]おゆずり できません。`,
-    `おや! めずらしい ハチを[2]おもちですね${DOTS}[3]${DOTS}${DOTS}[Waitkey][Scroll]思ったほど めずらしく[Scroll]ないのかも しれません。`,
-    'ありがとうございます![2]金のハチは とても[3]きれいでしょう?',
-    'ありがとうございます![2]それは ようせいです。[3]だいじに してくださいね!',
-  ],
+  ja: BEE_SHOP_LINES_JAPANESE,
 };
 
 const BEE_SHOP_PLACE = 90;

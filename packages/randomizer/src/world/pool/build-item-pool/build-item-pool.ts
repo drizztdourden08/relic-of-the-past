@@ -10,7 +10,7 @@ import { capacityPlansOf } from '../../capacity/family-plan';
 import { capacityPoolItems } from '../capacity-pool-items';
 import { meterPoolItemsOf } from '../meter-pool-items-of';
 import { palacePoolItems } from '../../four-sword-palace';
-import { gbaPoolItems } from '../../gba';
+import { gbaPoolDelta, gbaPoolItems } from '../../gba';
 import { minigamePoolDelta } from '../../minigames/world-part';
 import { sowTraps } from '../../traps';
 import { balanceFiller } from '../balance-filler';
@@ -59,12 +59,11 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   if (retro !== undefined) applyRetroBowPool(pool, retro);
   applyHeartCap(pool, difficulty.heartCap);
   const extraCopies = applyCopyMultipliers(pool, modes, difficulty.copies);
-  const gbaItems = gbaPoolItems(world.options.gba);
-  pool.push(...gbaItems);
+  pool.push(...gbaPoolItems(world.options.gba));
   const pondSlots = (world.options.pondPairAsPrizes?.length ?? 0) + uncoveredGrants;
   balanceFiller(
     pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots
-      + minigamePoolDelta(world.options.minigames) + gbaItems.length - (world.options.gba?.riddles?.length ?? 0),
+      + minigamePoolDelta(world.options.minigames) + gbaPoolDelta(world.options.gba),
     pickFiller);
   takeBossContainers(pool, world, lockedScope, pickFiller);
   takeStartGear(pool, world);

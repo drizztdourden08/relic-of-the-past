@@ -10,7 +10,7 @@ import {
   extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
   extractMenuPartsRecord, extractMenuWordsRecord, extractPalaceEntrancePalace,
   extractRoomSpritePaletteSet, extractRoomSpriteRows, extractShieldShop, extractStaffRoll,
-  extractTitleRecord, extractTones, extractWitchHelper,
+  extractTitleRecord, extractTones, extractWitchAssistant,
 } from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
 import { roomMajorLayerBuffers } from '../room-major-layer-buffers';
@@ -54,7 +54,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceEnding: () => assets.addUint8('kGbaPalaceEnding', [...extractEndingRecord(rom)]),
     kGbaAlttpMenuWords: () => assets.addPacked('kGbaAlttpMenuWords', extractMenuWordsRecord(rom)),
     kGbaAlttpTitle: () => assets.addUint8('kGbaAlttpTitle', [...extractTitleRecord(rom)]),
-    kGbaAlttpChangedPictures: () => assets.addPacked('kGbaAlttpChangedPictures', [extractWitchHelper(rom), extractEasternSymbol(rom)]),
+    kGbaAlttpChangedPictures: () => assets.addPacked('kGbaAlttpChangedPictures', [extractWitchAssistant(rom), extractEasternSymbol(rom)]),
     kGbaPalaceStaffRoll: () => assets.addUint16('kGbaPalaceStaffRoll', extractStaffRoll(rom)),
   };
 };
