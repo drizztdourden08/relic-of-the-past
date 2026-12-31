@@ -7531,6 +7531,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:key.page': { detail: string | number };
     'mods-pack:key.message': { detail: string | number };
     'mods-pack:key.text': { detail: string | number };
+    'mods-pack:finding.palette-fault': { detail: string | number; target: string | number };
+    'mods-pack:finding.spawn-refused': { detail: string | number };
     'mods:title': Record<never, never>;
     'mods:note': Record<never, never>;
     'mods:look-again': Record<never, never>;

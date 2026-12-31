@@ -19,8 +19,8 @@ const ModPack = (props: ModPackProps) => {
       <Text as="p">{t('mods-pack:note')}</Text>
       <PackSource chosen={chosen} onMod={takeMod} onFolder={takeFolder} />
       {problem !== null && <Callout tone="danger">{problem}</Callout>}
-      {chosen !== '' && <PackFields form={form} onChange={change} onPicture={takePicture} />}
       {result !== null && <PackFindings findings={result.findings} />}
+      {chosen !== '' && <PackFields form={form} onChange={change} onPicture={takePicture} />}
       {packed !== null && <Text as="p" mono>{t('mods-pack:sum', { sum: packed.sha256 })}</Text>}
       {chosen !== '' && <Flex><Button variant="primary" icon={<Icon name="save" />} disabled={packed === null} onClick={save}>{t('mods-pack:save')}</Button></Flex>}
     </Stack>

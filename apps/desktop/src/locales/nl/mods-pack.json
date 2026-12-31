@@ -64,5 +64,7 @@
   "key.value": "mod.json heeft geen waarde {detail}.",
   "key.page": "mod.json heeft geen pagina {detail}.",
   "key.message": "Geen regel stuurt het bericht {detail}.",
-  "key.text": "texts/en.json heeft geen tekst {detail}."
+  "key.text": "texts/en.json heeft geen tekst {detail}.",
+  "finding.palette-fault": "Het palet {detail} van {target} moet een lijst van 15 kleuren zijn.",
+  "finding.spawn-refused": "Het spel weigert de sprite {detail} neer te zetten."
 }

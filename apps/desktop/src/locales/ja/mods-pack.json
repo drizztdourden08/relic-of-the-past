@@ -64,5 +64,7 @@
   "key.value": "mod.jsonに値{detail}がありません。",
   "key.page": "mod.jsonにページ{detail}がありません。",
   "key.message": "メッセージ{detail}を送るルールがありません。",
-  "key.text": "texts/en.jsonに文章{detail}がありません。"
+  "key.text": "texts/en.jsonに文章{detail}がありません。",
+  "finding.palette-fault": "{target}のパレット{detail}は15色のリストでなければなりません。",
+  "finding.spawn-refused": "ゲームはスプライト{detail}を置けません。"
 }

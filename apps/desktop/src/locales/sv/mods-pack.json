@@ -64,5 +64,7 @@
   "key.value": "mod.json har inget värde {detail}.",
   "key.page": "mod.json har ingen sida {detail}.",
   "key.message": "Ingen regel skickar meddelandet {detail}.",
-  "key.text": "texts/en.json har ingen text {detail}."
+  "key.text": "texts/en.json har ingen text {detail}.",
+  "finding.palette-fault": "Paletten {detail} för {target} måste vara en lista med 15 färger.",
+  "finding.spawn-refused": "Spelet vägrar att sätta ut spriten {detail}."
 }

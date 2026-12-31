@@ -64,5 +64,7 @@
   "key.value": "mod.json nie ma wartości {detail}.",
   "key.page": "mod.json nie ma strony {detail}.",
   "key.message": "Żadna reguła nie wysyła wiadomości {detail}.",
-  "key.text": "texts/en.json nie ma tekstu {detail}."
+  "key.text": "texts/en.json nie ma tekstu {detail}.",
+  "finding.palette-fault": "Paleta {detail} dla {target} musi być listą 15 kolorów.",
+  "finding.spawn-refused": "Gra odmawia postawienia sprite'a {detail}."
 }
