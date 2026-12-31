@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { isWaterAttribute, TILE_PX } from '../../shadow-casting/area-tiles';
-import type { AreaPixels } from '../../shadow-casting/area-tiles';
-import type { LightScene } from '../../shadow-casting/height-scene';
-import { SOLID_ATTRIBUTES, SURFACE_CHANNELS } from '../../shadow-casting/height-scene/height-scene.constants';
-import { BANK_PX, COLUMNS_A_STEP, HIGHEST, LEAST_BANK, POST_PX, SHORE_PX } from './live-water.constants';
-import type { HeightStep, LandColumn, Shore } from './live-water.type';
+import { isWaterAttribute, TILE_PX } from '../shadow-casting/area-tiles';
+import type { AreaPixels } from '../shadow-casting/area-tiles';
+import type { LightScene } from '../shadow-casting/height-scene';
+import { SOLID_ATTRIBUTES, SURFACE_CHANNELS } from '../shadow-casting/height-scene/height-scene.constants';
+import { BANK_PX, HIGHEST, LEAST_BANK, POST_PX, SHORE_PX } from './land-builder.constants';
+import type { LandColumn, Shore } from './land-builder.type';
 
 const createLevel = (): { wet: (height: number) => number; dry: () => number } => {
   let low = Infinity, before = Infinity, run = 0, level = Infinity;
@@ -48,19 +48,16 @@ const columnHeights = (rows: number, column: LandColumn): number[] => {
   return out;
 };
 
-const aboveWater = ({ surface, width, height }: LightScene, { attributes, cols }: Pick<AreaPixels, 'attributes' | 'cols'>): HeightStep => {
+const aboveWater = ({ surface, width, height }: LightScene, { attributes, cols }: Pick<AreaPixels, 'attributes' | 'cols'>): Uint8Array => {
   const heights = new Uint8Array(width * height), wet = Uint8Array.from(attributes, (attribute) => (isWaterAttribute(attribute) ? 1 : 0));
   const columnOf = (x: number): LandColumn => {
     const cellAt = (y: number): number => Math.floor(y / TILE_PX) * cols + Math.floor(x / TILE_PX);
     return { ownAt: (y) => surface[(y * width + x) * SURFACE_CHANNELS + 1] ?? 0, isWet: (y) => wet[cellAt(y)] === 1, isSolid: (y) => SOLID_ATTRIBUTES.has(attributes[cellAt(y)] ?? 0) };
   };
-  let next = 0;
-  return () => {
-    for (const to = Math.min(width, next + COLUMNS_A_STEP); next < to; next += 1) {
-      for (const [y, tall] of columnHeights(height, columnOf(next)).entries()) heights[y * width + next] = tall;
-    }
-    return next >= width ? heights : null;
-  };
+  for (let x = 0; x < width; x += 1) {
+    for (const [y, tall] of columnHeights(height, columnOf(x)).entries()) heights[y * width + x] = tall;
+  }
+  return heights;
 };
 
 export { aboveWater };
