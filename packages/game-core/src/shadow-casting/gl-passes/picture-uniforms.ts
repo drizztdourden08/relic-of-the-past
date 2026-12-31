@@ -28,6 +28,7 @@ uniform vec3 u_flashWay;
 uniform vec4 u_from;
 uniform vec4 u_drawn;
 uniform vec4 u_other;
+uniform vec4 u_meets;
 uniform float u_gap;
 uniform vec2 u_view;
 uniform vec2 u_home;
@@ -42,7 +43,7 @@ uniform vec3 u_sun;
 uniform vec3 u_sunColor;
 uniform vec3 u_shadeColor;
 uniform vec4 u_grade;
-uniform vec2 u_parts;
+uniform vec3 u_parts;
 uniform vec4 u_air;
 uniform vec4 u_more;
 

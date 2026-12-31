@@ -1,0 +1,14 @@
+/* @layer bridge-wasm @kind logic */
+import type { ShadowCastingProject } from '../shadow-casting-types';
+import type { LandAnswer, LandSlip } from './land-builder.type';
+import { landMoves } from './land-moves';
+import { makeLand } from './make-land';
+
+const now: { project: ShadowCastingProject | null } = { project: null };
+
+addEventListener('message', ({ data: { id, area, tiles, project } }: MessageEvent<LandSlip>) => {
+  now.project = project ?? now.project;
+  const built = now.project && makeLand({ area, tiles, project: now.project });
+  const answer: LandAnswer = { id, built };
+  postMessage(answer, { transfer: built ? landMoves(built) : [] });
+});

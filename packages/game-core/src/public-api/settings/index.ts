@@ -33,7 +33,9 @@ export { DEFAULT_SETTINGS, enhancedAspectAllowed, hudStyleForPicture, mergeSetti
 export { EMPTY_SHADOW_PROJECT } from '../../shadow-casting-types';
 export type * from '../../shadow-casting-types';
 export type * from '../../entity-light-types';
+export * from '../../hd-ground';
 export * from '../../hd-water';
+export { landBuilder } from '../../land-builder';
 export * from '../../hd-weather';
 export * from '../../light-switches';
 export * from '../../shadow-casting';

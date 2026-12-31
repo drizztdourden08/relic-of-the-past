@@ -37,6 +37,8 @@ import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-beha
 import { allocateFireId, armFireReporting } from './override-fire-registry';
 import { armSeedGoal } from '../seed-goal';
 import { armUniversalKeys } from '../universal-keys';
+import { startTelling } from '../told';
+import { seedSecrets } from '../told/seed-secrets';
 import { armWishPondSession } from './wish-pond-session';
 import { armPondDemandSession } from './pond-demand-session';
 import type { Placement, PhysicalPlan, SessionArmResult, SessionStartHooks } from '@rotp/randomizer';
@@ -56,6 +58,7 @@ const armSessionFromPlacement = async (
 ): Promise<SessionArmResult> => {
   const placement = activeRace() === undefined ? given : withRaceLuck(given);
   const { stats } = placement;
+  seedSecrets.areKept = placement.trackerTells !== undefined;
   const capacity = capacitySessionOf(stats.capacity, stats.capacityProgressive, stats.capacityBonus);
   primeCapacitySession(capacity);
   armItemBehavior(itemBehaviorOf(placement.stats), tag);
@@ -103,6 +106,7 @@ const armSessionFromPlacement = async (
   armMinigameTables(minigameSessionOf(placement, plan, {
     messageIdOf, fireIdOf: allocateFireId, receiveIdOf: resolveLocalItemId, priceMessagesOf: receiptTexts.minigamePriceMessagesOf,
   }), tag);
+  startTelling(placement, receiptTexts.hintMessages);
   return { ok: true, plan, receiptTexts, messageIdOf, pollEntries: pollEntriesOf(plan, tag) };
 };
 

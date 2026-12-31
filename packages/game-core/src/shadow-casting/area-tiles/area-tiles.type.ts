@@ -32,9 +32,25 @@ interface GroundCells {
   likeness: (cell: number) => number;
 }
 
+interface LaidCell {
+  cell: number;
+  from: number;
+}
+
+interface LaidPixels {
+  pixels: readonly number[];
+  toSource: number;
+}
+
+interface GroundBeside {
+  cells: readonly number[];
+  sourceOf: (cell: number) => number | null;
+  lay: (laid: LaidCell) => LaidPixels;
+}
+
 interface KnownTile {
   pixels: Uint8Array;
   hash: number;
 }
 
-export type { AreaPixels, AreaTiles, GroundCells, KnownTile };
+export type { AreaPixels, AreaTiles, GroundBeside, GroundCells, KnownTile, LaidCell, LaidPixels };

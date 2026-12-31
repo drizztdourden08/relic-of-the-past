@@ -26,7 +26,7 @@ vec3 drawnShare(vec2 area) {
 
 vec3 groundLaid(vec3 art, vec2 area) {
   vec4 land = texelFetch(u_marks, ivec2(area.x, area.y + u_size.y), 0);
-  if (land.a > 0.75) return art;
+  if (land.a > 0.75 || u_parts.z > 0.5) return art;
   vec3 share = drawnShare(area);
   return land.rgb * (topOf(abs(share - 1.0)) < 0.12 ? vec3(1.0) : min(share, 1.0));
 }
