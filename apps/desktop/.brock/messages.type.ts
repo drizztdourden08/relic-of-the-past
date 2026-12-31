@@ -8179,6 +8179,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:home.load.reason.not-a-state': Record<never, never>;
     'profiles:home.load.reason.unknown-format': Record<never, never>;
     'profiles:home.load.reason.other-format': { app: string | number };
+    'profiles:gba.extra-dungeon.by-seed': Record<never, never>;
     'race-lobby:with.label': Record<never, never>;
     'race-lobby:with.alone': Record<never, never>;
     'race-lobby:with.others': Record<never, never>;
@@ -8565,7 +8566,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:impact.locItems': { loc: string | number; items: string | number };
     'randomizer-rotp:impact.note.unused': Record<never, never>;
     'randomizer-rotp:archipelago.not-allowed': Record<never, never>;
-    'randomizer-rotp:notice.refused.palace-off': Record<never, never>;
     'randomizer-rotp:range.from-to': { low: string | number; high: string | number };
     'randomizer-rotp:pond.name.capacity': Record<never, never>;
     'randomizer-rotp:pond.name.wishing': Record<never, never>;
@@ -8696,6 +8696,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:arena.beaten': { place: string | number };
     'randomizer-rotp:arena.beaten-note': { place: string | number; note: string | number };
     'randomizer-rotp:arena.pedestal': { place: string | number; boss: string | number };
+    'randomizer-rotp:palace.files-missing': Record<never, never>;
+    'randomizer-rotp:palace.vanilla-safe': Record<never, never>;
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;
@@ -14302,6 +14304,19 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:runRefused.stateSave': Record<never, never>;
     'views-game-session:runRefused.stateLoad': Record<never, never>;
     'views-game-session:runRefused.turbo': Record<never, never>;
+    'views-game-session:seedRefused.message': { tables: string | number };
+    'views-game-session:seedRefused.whole': Record<never, never>;
+    'views-game-session:seedRefused.table.items': Record<never, never>;
+    'views-game-session:seedRefused.table.shops': Record<never, never>;
+    'views-game-session:seedRefused.table.ponds': Record<never, never>;
+    'views-game-session:seedRefused.table.minigames': Record<never, never>;
+    'views-game-session:seedRefused.table.pots': Record<never, never>;
+    'views-game-session:seedRefused.table.entrances': Record<never, never>;
+    'views-game-session:seedRefused.table.enemies': Record<never, never>;
+    'views-game-session:seedRefused.table.hints': Record<never, never>;
+    'views-game-session:seedRefused.table.start': Record<never, never>;
+    'views-game-session:seedRefused.table.maze': Record<never, never>;
+    'views-game-session:seedRefused.table.dig': Record<never, never>;
     'views-input-tester:dialog.filed': Record<never, never>;
     'views-input-tester:dialog.title': Record<never, never>;
     'views-input-tester:step.about': Record<never, never>;

@@ -19,6 +19,7 @@
 // Chest receipts need neither: they set item_receipt_method 1 and are excluded here,
 // having substituted upstream at the chest seam (GameHook_OverrideChestItem).
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "save_bytes.h"
 #include "cheat_inventory.h"
 #include "events/event_ids.h"
@@ -290,6 +291,7 @@ static void RecordNpcOverride(uint16 room, uint8 vanilla_item, uint8 sprite,
   }
   if (g_npc_override_count >= MAX_NPC_OVERRIDES) {
     printf("[Randomizer] Npc override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   g_npc_overrides[g_npc_override_count].room_id = room;

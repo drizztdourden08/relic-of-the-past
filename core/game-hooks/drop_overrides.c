@@ -16,6 +16,7 @@
 //   receipt art pipeline (the shared animated-tile decode slot + the receipt's own OAM
 //   shape), so what the player sees on the floor is what the pickup will grant.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "seen_items.h"
 #include "src/sprite.h"
 
@@ -117,6 +118,7 @@ void WasmSetDropOverride(int room_id, int big, int new_item, int msg, int fire_i
   }
   if (g_drop_override_count >= MAX_DROP_OVERRIDES) {
     printf("[Randomizer] Drop override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   g_drop_overrides[g_drop_override_count].room_id = (uint16)room_id;

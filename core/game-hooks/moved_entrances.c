@@ -19,6 +19,7 @@
 // With the bit clear or no pair the answers are the vendored ones. The pairs are session state the
 // host arms again from the seed. Only which doors Link has used is saved, for the maps and the tracker.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "door_spots.h"
 #include "moved_entrances.h"
 #include "save_bytes.h"
@@ -69,7 +70,7 @@ void WasmClearMovedEntrances(void) {
 // Adds one pair. Returns 0 and changes nothing when a number is no door or there is no way back out.
 EMSCRIPTEN_KEEPALIVE
 int WasmMoveEntrance(int door, int place) {
-  if (!IsDoor(door) || !IsDoor(place) || !HasWayOut(door) || !HasWayOut(place)) return 0;
+  if (!IsDoor(door) || !IsDoor(place) || !HasWayOut(door) || !HasWayOut(place)) return SeedRefusal_Tell(kSeedTable_Entrances);
   if (g_pairs == 0) WasmClearMovedEntrances();
   if (g_place_of_door[door] == kNoSpot) g_pairs++;
   g_place_of_door[door] = (uint8)place;

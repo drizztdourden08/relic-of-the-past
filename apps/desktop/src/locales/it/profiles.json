@@ -296,5 +296,6 @@
   "key-label.alt": "Alt",
   "home.load.reason.not-a-state": "Questo file non è un salvataggio.",
   "home.load.reason.unknown-format": "Questo salvataggio viene da una versione che usava un altro formato.",
-  "home.load.reason.other-format": "Questo salvataggio è stato fatto con {app}, che usava un altro formato."
+  "home.load.reason.other-format": "Questo salvataggio è stato fatto con {app}, che usava un altro formato.",
+  "gba.extra-dungeon.by-seed": "Questo seed include il dungeon e lo attiva."
 }
