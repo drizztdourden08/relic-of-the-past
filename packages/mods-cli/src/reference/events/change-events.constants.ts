@@ -16,8 +16,8 @@ defineRules({
 });`,
   },
   hurt: {
-    when: 'When a touch or a shot takes health from the player.',
-    value: 'the health it takes, in eighths of a heart', about: 'always 0', answer: 'the health to take, 0 up to the health the player has',
+    when: 'When the player loses health in any way but a fall: a touch, a shot, a spike, an own bomb. The event cannot tell which. It is not called for a loss of 0, a blocked shot for example.',
+    value: 'the health it takes, in eighths of a heart, after the mail did its part. Usual sizes are 2, 4, 8, 16, 24 and 32, and less with better mail, down to 1', about: 'always 0', answer: 'the health to take, 0 up to the health the player has. A mod that stands lower in the list can still change it',
     example: `defineRules({
   hurt: (_, loss) => Math.floor(loss / 2),
 });`,
@@ -51,7 +51,7 @@ defineRules({
 });`,
   },
   magic: {
-    when: 'When an item takes magic. The full meter is 128.',
+    when: 'When the player uses an item that takes magic, before the game looks whether there is enough. The full meter is 128. With an empty meter the item does not work, whatever the answer is.',
     value: 'the magic it takes', about: 'the row of the item: 0 rods, 1 medallions, 2 powder, 4 the red cane, 6 lamp, 8 the blue cane', answer: 'the magic to take, 0 to 128',
     example: `defineRules({
   magic: (_, cost, row) => (row === 6 ? 0 : cost),
@@ -103,14 +103,13 @@ defineRules({
 });`,
   },
   sprite: {
-    when: 'In every frame, for each sprite in play whose type stands in the list `sprites` beside the events.',
-    value: 'always 0', about: 'the type of the sprite times 256, plus its place among the 16 sprites', answer: '1 when your rule moved it: the game then neither moves nor draws it in this frame. 0 leaves it to the game',
+    when: 'In every frame, for each sprite in play whose type stands in the list `sprites` beside the events. Without that list it is never called. It comes right before the game moves the sprite, so what you write to the places of the sprite counts in the same frame.',
+    value: 'always 0', about: 'the type of the sprite times 256, plus its place among the 16 sprites', answer: '1 to leave the sprite out for this frame: the game neither moves nor draws it, so it stands still and cannot be seen. 0 leaves it to the game',
     example: `defineRules({
   sprites: [0x41],
-  sprite: ({ ram }, _, about) => {
-    const place = about & 0xff;
-    const state = ram.read(0xdd0 + place);
-    return state === 9 && ram.read(0x1a) % 2 === 0 ? 1 : 0;
+  sprite: ({ ram }) => {
+    const isGone = (ram.read(0x1a) & 0x80) !== 0;
+    return isGone ? 1 : 0;
   },
 });`,
   },

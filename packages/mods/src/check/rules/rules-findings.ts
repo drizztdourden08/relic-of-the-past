@@ -18,10 +18,12 @@ const askedHooks = ({ access }: ModManifest): string[] => access.flatMap((one) =
 const openerOf = ({ module }: CountedEngine, settings: RuleSettings): ((code: string) => RulesBox) =>
   (code) => openRulesBox({ module, code, seed: TRIAL_SEED, settings });
 
-const accessFindings = ({ manifest, lines }: CheckInput, file: string, { hooks }: RulesBox): ModFinding[] => {
+const accessFindings = ({ manifest, lines }: CheckInput, file: string, { hooks, sprites }: RulesBox): ModFinding[] => {
   const asked = askedHooks(manifest);
   const defined: readonly string[] = hooks;
+  const isAlone = hooks.includes('sprite') && sprites.length === 0;
   return [
+    ...(isAlone ? [{ level: 'warning', file, problem: { kind: 'rules-no-sprites' } } satisfies ModFinding] : []),
     ...defined.filter((hook) => !asked.includes(hook)).map((hook): ModFinding => ({ level: 'warning', file, problem: { kind: 'rules-not-asked', detail: hook } })),
     ...asked.filter((hook) => !defined.includes(hook)).map((hook): ModFinding =>
       ({ level: 'warning', file: MOD_MANIFEST_FILE, line: lineOfPath(lines, 'access'), problem: { kind: 'rules-not-there', detail: hook } })),

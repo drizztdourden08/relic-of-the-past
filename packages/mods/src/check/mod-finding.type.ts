@@ -3,6 +3,8 @@ import type { CountedEngine } from '@rotp/mod-rules';
 import type { ModProblem } from '../manifest/mod-problem.type';
 import type { JsonReason } from './json/json-places.type';
 
+type MusicFault = 'file' | 'sound' | 'track' | 'mode';
+
 type NameKind = 'setting' | 'value' | 'page' | 'message' | 'text';
 
 type FindingProblem =
@@ -14,6 +16,7 @@ type FindingProblem =
   | { kind: 'bad-picture'; detail: string }
   | { kind: 'unknown-page'; detail: string }
   | { kind: 'unknown-target'; detail: string }
+  | { kind: 'music-fault'; what: MusicFault; detail: string }
   | { kind: 'script-syntax'; detail: string }
   | { kind: 'script-import'; detail: string }
   | { kind: 'script-export'; detail: string }
@@ -28,6 +31,7 @@ type FindingProblem =
   | { kind: 'rules-unknown'; detail: string }
   | { kind: 'rules-not-asked'; detail: string }
   | { kind: 'rules-not-there'; detail: string }
+  | { kind: 'rules-no-sprites' }
   | { kind: 'rules-stop'; hook: string; detail: string }
   | { kind: 'rules-heavy'; steps: number; most: number }
   | { kind: 'text-missing'; language: string; detail: string }
@@ -49,4 +53,4 @@ type ModFileMap = ReadonlyMap<string, Uint8Array>;
 
 interface CheckOptions { engine?: CountedEngine }
 
-export type { CheckOptions, FindingLevel, FindingProblem, ModFileMap, ModFinding, NameKind };
+export type { CheckOptions, FindingLevel, FindingProblem, ModFileMap, ModFinding, MusicFault, NameKind };

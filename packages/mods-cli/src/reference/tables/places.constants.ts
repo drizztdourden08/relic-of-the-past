@@ -18,7 +18,7 @@ const PLACES: readonly Place[] = [
   { at: '0xf359', bytes: '1', holds: 'sword level, 0 to 4' },
   { at: '0xf35a', bytes: '1', holds: 'shield level, 0 to 3' },
   { at: '0xf35b', bytes: '1', holds: 'mail level, 0 to 2' },
-  { at: '0xf35c to 0xf35f', bytes: '1 each', holds: 'the four bottles: 0 not there, 2 empty, 3 red, 4 green, 5 blue potion, 6 fairy, 7 bee, 8 good bee' },
+  { at: '0xf35c to 0xf35f', bytes: '1 each', holds: 'the four bottles: 0 or 1 not there, 2 empty, 3 red, 4 green, 5 blue potion, 6 fairy, 7 bee, 8 good bee' },
   { at: '0xf360', bytes: '2', holds: 'rupees. The number on the screen counts up to it' },
   { at: '0xf36c', bytes: '1', holds: 'the most health, in eighths of a heart' },
   { at: '0xf36d', bytes: '1', holds: 'health, in eighths of a heart' },

@@ -5,6 +5,8 @@ Items, drops, buttons, sprites and places in memory.
 
 ## Items
 
+The bottles 0x16, 0x2b, 0x2c, 0x2d, 0x3c, 0x3d and 0x48 go to the first of the four places that has no bottle. When all four are taken, the item is lost, also when a bottle is empty. 0x2e, 0x2f and 0x30 fill the first empty bottle, and are lost without one.
+
 For `game.give`, and the numbers in the events `item` and `chest`. The things that belong to the end of a dungeon start its last scene and are best left alone.
 
 {{numbers items}}
@@ -49,6 +51,43 @@ The game holds 16 sprites at once. Their data stands in lists of 16 entries: add
 
 {{numbers sprite-places}}
 
+**A sprite that is slower.** The game sets the speeds of most sprites again and again, so a halved speed does not stay. Put the sprite back half of its way instead, after the game moved it. It does not flicker:
+
+```js
+const SLOW_TYPE = 0x42;
+const LISTS = [{ low: 0xd10, high: 0xd30 }, { low: 0xd00, high: 0xd20 }];
+const MOST_STEP = 16;
+const before = new Map();
+
+defineRules({
+  frame: ({ ram }) => {
+    for (let at = 0; at < 16; at += 1) {
+      const isSlow = ram.read(0xdd0 + at) === 9 && ram.read(0xe20 + at) === SLOW_TYPE;
+      for (const { low, high } of LISTS) {
+        const key = low + at;
+        const now = ram.read(low + at) | (ram.read(high + at) << 8);
+        const was = before.get(key);
+        const step = was === undefined ? 0 : now - Math.floor(was);
+        if (!isSlow) {
+          before.delete(key);
+          continue;
+        }
+        if (was === undefined || Math.abs(step) > MOST_STEP) {
+          before.set(key, now);
+          continue;
+        }
+        const next = was + step / 2;
+        before.set(key, next);
+        ram.write(low + at, Math.floor(next) & 0xff);
+        ram.write(high + at, Math.floor(next) >> 8);
+      }
+    }
+  },
+});
+```
+
+`before` may be a plain variable here, because nothing is lost when it begins again.
+
 ## Places in memory
 
 For `ram.read` and `ram.write`. Two bytes stand with the low one first, so read them with `ram.read(at, 2)`.
@@ -59,4 +98,4 @@ The places above are safe to read at any time. Write only while `game.inPlay` is
 
 ## Rooms, songs and lines
 
-A room has a number from 0 to 0x127, an entrance from 0 to 0x84, a song from 1 to 31. To learn the number of a room, send `game.room` to `app.js` with `tell` and write it with `app.log`.
+A room has a number from 0 to 0x127, an entrance from 0 to 0x84, a song from 1 to 31. `rotp-mod list songs` names them. To learn the number of a room, send `game.room` to `app.js` with `tell` and write it with `app.log`.

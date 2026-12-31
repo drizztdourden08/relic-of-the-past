@@ -30,6 +30,7 @@ my-mod/
 - Large and small letters count. Two names that differ only in that are refused.
 - Allowed endings: {{list endings}}. `LICENSE` and `README` may have none.
 - Left out when packing: names that begin with `.`, files with the ending `.rmod`, and at the top of the folder {{list left-out}}.
+- Keep your own tools and notes in a folder that begins with a dot, such as `.tools/`, or outside of the mod. Else they are packed or refused.
 - All text files are UTF-8.
 - A script cannot import another file. Write each script as one file, or join your files with a tool of your own first. TypeScript has to be turned into JavaScript first.
 
