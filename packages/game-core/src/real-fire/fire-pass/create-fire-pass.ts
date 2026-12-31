@@ -8,6 +8,7 @@ import { fireList } from './fire-list';
 import { CALM_PACE, CORNERS, FIRE_FLOATS, PASS_LABEL, STEPS_PER_SECOND } from './fire-pass.constants';
 import { FIRE_VERT } from './fire-vert';
 import { piecesTexture } from './pieces-texture';
+import { seenFires } from './seen-fires';
 
 const paceOf = ({ amount }: FlameNow): number => (amount > 0 && amount < 1 ? CALM_PACE : 1);
 
@@ -42,7 +43,7 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
 
   return {
     draw: (draw) => {
-      const time = timeOf(draw), made = fireList(draw.fires, draw.flame, { air: draw.air, time });
+      const time = timeOf(draw), made = fireList(seenFires(draw), draw.flame, { air: draw.air, time });
       if (made.rows.length === 0) return;
       living.fill(made);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
