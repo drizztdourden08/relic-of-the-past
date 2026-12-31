@@ -12,7 +12,7 @@
   "screen.data.msu": "pistes, sons, pack de musique, modifier, musique, bande-son, morceau, piste, MSU Studio, msu music soundtrack pcm tracks sounds",
   "screen.game.contributing": "développeur, aider, participer, journaux, débogage, compte, Sanctuary, Contributing, developer debug logs sanctuary account contributor",
   "setting.developerToolsEnabled": "développeur, outils, débogage, programmeur, Developer Mode, developer mode debug instrumentation transition event hook navigation auto flood",
-  "setting.experimentalFeaturesEnabled": "expérience, bêta, inachevé, aperçu, tester, nouveau, Experimental Features, experimental unfinished hud layout modern gba archipelago online",
+  "setting.experimentalFeaturesEnabled": "expérience, bêta, inachevé, aperçu, tester, nouveau, Experimental Features, experimental unfinished hud layout gba archipelago online",
   "setting.devNavigationData": "navigation, salle, grille, carte, simulateur, développeur, Navigation Data, navigation room grid sprite flood fill simulator data reads widget",
   "setting.sanctuaryAccount": "connexion, se connecter, identifiant, code de l'appareil, rapports, Sanctuary account, sanctuary account sign in hub contributor device code reports",
   "setting.allowDebugLogging": "journal, logs, rapport d'erreur, plantage, performances, enregistrer, Allow debugging logs tracking, debug logs tracking report crash performance capture titlebar floating button contributor",
