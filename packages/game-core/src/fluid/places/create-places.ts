@@ -52,7 +52,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const leaving = (place: number): void => {
     const picture = pictureNow(core), needed = place >= ROOM_PLACES ? sides.near() : neighbours.around(picture, 0);
-    const sleeper = sleepers.copy(place, needed, picture.frame);
+    const sleeper = sleepers.copy(place, needed, picture.frame) ?? sleepers.copy(place, [], picture.frame);
     if (sleeper === null) return;
     if (sleeper.core.call('WasmFluidSleepHere', place) === 0) return void sleepers.release(place);
     now.left = { sleeper, from: picture.rect };

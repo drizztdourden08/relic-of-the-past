@@ -18,6 +18,7 @@ static inline int FluidMin(int a, int b) { return a < b ? a : b; }
 static inline int FluidMax(int a, int b) { return a > b ? a : b; }
 
 // What each part keeps between two frames belongs to one run of the game. All of it goes when another begins.
+void Fluid_BorderForget(void);
 void Fluid_LeftForget(void);
 void Fluid_ReturnForget(void);
 void Fluid_CoverForget(void);
@@ -28,7 +29,12 @@ void Fluid_SightForget(void);
 void Fluid_SoundForget(void);
 void Fluid_BirdForget(void);
 
+// fluid_border.c
+bool Fluid_BorderBegins(void);
+void Fluid_BorderCrossed(void);
+
 // fluid_world.c
+void Fluid_AskHostToKeep(int place);  // before anything of the place changes
 FluidRect Fluid_AreaRect(int head);
 uint16 Fluid_PlaceNow(void);      // an area by its number, a room by its number and kFluid_RoomPlace
 int Fluid_AreaNow(void);         // head of the loaded area without its world bit
