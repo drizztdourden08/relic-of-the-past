@@ -155,13 +155,25 @@ static void KeepToCameraRange(BgLayer *bg) {
   }
 }
 
+// The drawn map of a small area is a few rows longer than the area. They hold what lay in memory before, and here
+// the next area is seen below.
+static void KeepToArea(BgLayer *bg) {
+  const int side = BYTE(overworld_area_is_big) ? 128 : 64;
+  if (bg->useWorld && bg->worldH > side) memset(bg->world + side * bg->worldW, 0, (size_t)(bg->worldH - side) * bg->worldW * sizeof(uint16));
+}
+
+// The tilted map of the world covers the whole screen, and its marks stand on it and not in the land.
+static bool IsMapShown(void) { return main_module_index == MODULE_MENU && (BGMODE_copy & 7) == 7; }
+
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
+  if (IsMapShown()) return;
   const bool rests = submodule_index == 0 || module == kModule_SpecialArea || main_module_index == MODULE_MENU;
   if (Fluid_MovesView() && !s_known && rests && (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) Fluid_LockToPicture(left, right, top, bottom);
   bool land = module == MODULE_OVERWORLD || (module == kModule_SpecialArea && s_known);
   if (!Fluid_MovesView() || !(land || module == MODULE_DUNGEON) || !(s_known || Fluid_SeesBeyond())) return;
   if (!land && !Fluid_LayRoom()) return;
   if (!player_is_indoors && overworld_screen_index >= kFirstPacked) KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
+  else if (module == MODULE_OVERWORLD && Fluid_On(kFluid_Land | kFluid_Bird)) KeepToArea(&g_zenv.ppu->bgLayer[1]);
   int x, y;
   Fluid_ViewPlace(&x, &y);
   g_zenv.ppu->shiftsUpperLayer = true;

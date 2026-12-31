@@ -2,6 +2,7 @@
 #include "types.h"
 #include "variables.h"
 #include "south_rows.h"
+#include "fluid/oam_by_sprite.h"
 
 
 typedef struct PrepOamCoordsRet {
@@ -119,6 +120,7 @@ static inline void OamSetYRaw(OamEnt *oam, uint8 y) {
   oam->y = y;
   if (g_oam_tall_budget)
     g_oam_y_high[oam - oam_buf] = kOamY_Stock;
+  GameHook_OamByItsSprite(oam, false);
 }
 
 // For the draw routines that write oam->y directly from an expression built on the FULL signed screen Y
@@ -174,6 +176,7 @@ static inline void SetOamPlain(OamEnt *oam, uint8 x, uint8 y, uint8 charnum, uin
   bytewise_extended_oam[oam - oam_buf] = big;
   if (Wide_Active())
     g_oam_x_high[oam - oam_buf] = 0;
+  GameHook_OamByItsSprite(oam, true);
 }
 
 // Wraps SetOamPlain for the garnish draw handlers (W-01), which call SetOamPlain directly today and so
