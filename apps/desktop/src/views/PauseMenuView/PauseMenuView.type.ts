@@ -7,6 +7,7 @@ import type { PauseAbilityWords } from '../../compounds/PauseAbilitiesPanel';
 import type { PauseStatusLabels } from '../../compounds/PauseStatusScreen';
 import type { PauseGridCell } from '../../compounds/PauseItemGrid';
 import type { LetterArt } from '../../composites/PauseText';
+import type { ItemArt } from '../../composites/PauseItemSlot';
 import type { PauseMenuData } from '../../hooks/hooks.type';
 
 type ItemNameKey = { recordId: string; tier: number };
@@ -74,6 +75,7 @@ interface OriginalMenuLook {
   brackets: boolean;
   isWide: boolean;
   letters: LetterArt;
+  items: ItemArt;
 }
 
 interface MenuSelection {
@@ -85,6 +87,15 @@ interface MenuSelection {
   nameLines: string[];
   itemSprite: string | null;
   abilityFlags: number;
+}
+
+interface ItemPanelsProps {
+  selection: MenuSelection;
+  brackets: boolean;
+  nameColor: 'yellow' | 'green';
+  headings: PauseHeadingWords;
+  scale: number;
+  spritesBase: string;
 }
 
 interface BottleColumnProps {
@@ -106,7 +117,7 @@ interface StatusPanelsProps {
 }
 
 export type {
-  ApartCell, BottleColumnProps, BottlePhase, BottlePhaseState, ChosenCell, ItemNameKey, LocalizedNames, MenuScale, MenuSelection,
+  ApartCell, BottleColumnProps, BottlePhase, BottlePhaseState, ChosenCell, ItemNameKey, ItemPanelsProps, LocalizedNames, MenuScale, MenuSelection,
   NameGrid, OriginalMenuLook, PauseHintId, PauseMenuViewProps, PauseScreenWords, PauseWords,
   SetPauseNames, StatusPanelsProps,
 };

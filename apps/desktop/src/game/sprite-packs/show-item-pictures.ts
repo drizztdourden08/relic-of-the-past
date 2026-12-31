@@ -6,6 +6,7 @@ import { log } from '../../log-bus';
 import { shownSpriteSet } from '../../sprites/shown-sprite-set';
 import { platformFiles } from '../../storage/platform-files';
 import * as spritesStore from '../../storage/sprites-store';
+import { itemFileNames } from './item-file-names';
 import { NO_KEY } from './sprite-packs.constants';
 import type { GameSprites } from './sprite-packs.type';
 
@@ -35,7 +36,7 @@ const change = async (romFile: string, { items }: GameSprites): Promise<void> =>
   shown.turn += 1;
   const pictures = items.flatMap((item) => {
     const bytes = pngOfItem(item);
-    return item.files.map((file) => ({ name: `${file}.png`, bytes }));
+    return itemFileNames(item.files).map((name) => ({ name, bytes }));
   });
   await publish(romFile, await spriteSets.dress(files, { romFile, pictures, turn: shown.turn }));
 };

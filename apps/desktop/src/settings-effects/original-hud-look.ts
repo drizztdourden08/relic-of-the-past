@@ -14,6 +14,7 @@ const originalHudLook = (settings: GameSettings): OriginalHudLook => {
     tightMenu: isOn('tightMenu'),
     brackets: isOn('bracketCursor'),
     bottlesApart: isOn('bottlesApart'),
+    itemColors: isOn('handheldItemColors'),
   };
 };
 

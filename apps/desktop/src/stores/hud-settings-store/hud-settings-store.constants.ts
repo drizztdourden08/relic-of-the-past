@@ -13,6 +13,8 @@ const USUAL_MINIMAP: MinimapSettings = {
   minimapTurns: false,
 };
 
-const USUAL_LOOK: OriginalHudLook = { itemByHearts: false, noLifeWord: false, tightMenu: false, brackets: false, bottlesApart: false };
+const USUAL_LOOK: OriginalHudLook = {
+  itemByHearts: false, noLifeWord: false, tightMenu: false, brackets: false, bottlesApart: false, itemColors: false,
+};
 
 export { USUAL_LOOK, USUAL_MINIMAP };

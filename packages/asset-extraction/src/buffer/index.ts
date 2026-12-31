@@ -8,6 +8,7 @@ export { loadGbaAlttpRomFromBuffer } from '../rom/gba-rom/load-gba-alttp-rom-fro
 export { GbaAlttpDungeonSource } from '../sources/gba-alttp/dungeon-source/gba-alttp-dungeon-source';
 export { extractDungeonSpriteGraphics } from '../sources/gba-alttp/graphics-source/extract-dungeon-sprite-graphics';
 export { extractPalaceSnes4bppTiles } from '../sources/gba-alttp/graphics-source/extract-palace-snes4bpp-tiles';
+export { extractItemFiles } from '../sources/gba-alttp/item-picture-source';
 export { extractMenuLetters } from '../sources/gba-alttp/menu-words-source';
 export { extractPalacePictures } from '../sources/gba-alttp/palace-picture-source';
 export { compileGbaAlttpSupplement } from '../compile-resources-gba-alttp';
