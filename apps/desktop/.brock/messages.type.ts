@@ -11467,6 +11467,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-screens:screen-507.name': Record<never, never>;
     'record-screens:screen-508.name': Record<never, never>;
     'record-screens:screen-509.name': Record<never, never>;
+    'record-screens:screen-510.name': Record<never, never>;
     'record-sprites:target-uncle.name': Record<never, never>;
     'record-sprites:target-priest.name': Record<never, never>;
     'record-sprites:target-zelda.name': Record<never, never>;
