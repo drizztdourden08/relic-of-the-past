@@ -66,6 +66,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpTextPortJa', description: "The app's own Japanese lines for the messages the base game lacks, one entry per message, empty where the port shows none." },
   { name: 'kGbaPalaceRoomChests', description: "The chests of the dungeon's two side chambers, which the app adds: room word and item byte per chest." },
   { name: 'kGbaPalaceStaffRoll', description: "The cartridge's own staff roll (0x08197320), as words: line count, the line of each number of the quest history, the place of each line in this record (0 for an empty one), then per line its column, byte length and tiles." },
+  { name: 'kGbaAlttpChangedPictures', description: "Pictures of the base game the cartridge redrew: the witch's helper from the extra sprite sheet (0x0823482C, six by two tiles, 32 bytes each), then the symbol tile of the Eastern Palace from background sheets 25 and 26, 24 bytes each." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

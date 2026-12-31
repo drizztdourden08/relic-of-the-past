@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
+#include "handheld/outdoor_like_likes.h"
 
 #include "src/sprite.h"
 #include "src/variables.h"
@@ -12,7 +13,9 @@
  * Each added type borrows an engine type that no room of this dungeon uses (its host). The
  * room list keeps the cartridge's id, the loader swaps it for the host, and from then on
  * "a room of this dungeon, host type" is the added sprite. Nothing is kept outside the
- * engine's own sprite memory, and outside this dungeon the host is the engine's sprite.
+ * engine's own sprite memory, and outside this dungeon the host is the engine's sprite. The one
+ * exception is the shield eater, who can also live on one screen outdoors
+ * (handheld/outdoor_like_likes.c).
  *
  * The property bytes of an added type come from the cartridge's own tables (the record
  * layout below, one record per type). The host only decides which damage row and which
@@ -20,6 +23,7 @@
  */
 enum {
   kFirstAddedType = 0xf3,
+  kOutdoorType = 0xf8,
   kRecordType = 0,
   kRecordFlags2,
   kRecordHealth,
@@ -145,9 +149,10 @@ uint8 GbaAlttp_HostSpriteType(uint8 type) {
 }
 
 static const HostedSprite *HostedSpriteAt(int k) {
-  if (!player_is_indoors || !HostingRoom())
+  if (player_is_indoors ? !HostingRoom() : !OutdoorLikeLikes_Here())
     return NULL;
-  return HostedByHost(sprite_type[k]);
+  const HostedSprite *hosted = HostedByHost(sprite_type[k]);
+  return player_is_indoors || hosted == NULL || hosted->type == kOutdoorType ? hosted : NULL;
 }
 
 bool GbaAlttp_IsHostedSpriteType(int k, uint8 type) {

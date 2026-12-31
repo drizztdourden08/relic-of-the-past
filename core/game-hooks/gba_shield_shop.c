@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
+#include "handheld/eaten_shield.h"
 
 #include "src/features.h"
 #include "src/player.h"
@@ -8,7 +9,7 @@
 #include "src/variables.h"
 
 /**
- * The mirror shield a shield eater of the second cartridge's dungeon kept.
+ * The mirror shield a shield eater of the second cartridge kept.
  *
  * The cartridge remembers it in a save byte of its own ($7EF40D): set when an eater takes a
  * shield of the highest level (0x08113EE2), cleared when that shield is picked up again
@@ -16,9 +17,9 @@
  * shelves another way (0x0810F120): the small shield, the fire shield at a lower price (shelf
  * item 15, 0x0810F3C8) and the mirror shield itself (shelf item 14, 0x0810EA28).
  *
- * Here the byte is one bit of the dungeon's per-file word, which reads clear without the
- * extra dungeon, so the shop is then the base game's. It also stays the base game's while the
- * randomizer owns the shelves.
+ * Here the byte is one bit (handheld/eaten_shield.c), which reads clear while neither the option
+ * nor the palace is on, so the shop is then the base game's. It also stays the base game's while
+ * the randomizer owns the shelves.
  *
  * Shelves, prices, shield levels, items, messages and drawn parts come from the cartridge.
  */
@@ -43,7 +44,6 @@ enum {
   kShopBytes = kShopSales + kSaleCount * kSaleBytes,
   kMirrorSale = 0,
   kMirrorShieldLevel = 3,
-  kFirstBankRoom = 0x200,
 };
 
 static const uint8 *ShieldShop(void) {
@@ -61,17 +61,17 @@ static uint16 SaleText(const uint8 *sale, int at) {
 
 void GbaAlttpShieldTaken(uint8 level) {
   if (level == kMirrorShieldLevel)
-    GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagMirrorShieldEaten, true);
+    EatenShield_SetGone(true);
 }
 
 void GbaAlttp_ShieldReturned(uint8 level) {
   if (level == kMirrorShieldLevel)
-    GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagMirrorShieldEaten, false);
+    EatenShield_SetGone(false);
 }
 
 bool GbaAlttp_StockShop(int k) {
   const uint8 *shop = ShieldShop();
-  if (shop == NULL || !GbaAlttp_PalaceFileFlag(kGbaPalaceFlagMirrorShieldEaten))
+  if (shop == NULL || !EatenShield_IsGone())
     return false;
   if (BYTE(dungeon_room_index) != shop[kShopRoomByte] || (enhanced_features3 & kFeatures3_ShopOverrides))
     return false;
@@ -114,7 +114,7 @@ static void Sale_Run(int k, const uint8 *sale, bool is_mirror) {
     }
     sprite_state[k] = 0;
     if (is_mirror)
-      GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagMirrorShieldEaten, false);
+      EatenShield_SetGone(false);
     item_receipt_method = 0;
     Link_ReceiveItem(sale[kSaleItem], 0);
     Sprite_ShowMessageUnconditional(SaleText(sale, kSaleReceiptText));
@@ -125,7 +125,7 @@ static void Sale_Run(int k, const uint8 *sale, bool is_mirror) {
 
 bool GbaAlttp_RunShopItem(int k) {
   const uint8 *shop = ShieldShop();
-  if (shop == NULL || !GbaAlttp_IsBankRoom(kFirstBankRoom))
+  if (shop == NULL || !EatenShield_ShopOpen())
     return false;
   for (int i = 0; i < kSaleCount; i++) {
     const uint8 *sale = shop + kShopSales + i * kSaleBytes;

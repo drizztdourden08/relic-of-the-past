@@ -10,6 +10,7 @@
 #include "player.h"
 #include "misc.h"
 #include "gba_alttp.h"
+#include "handheld/changed_pictures.h"
 #include "companions.h"
 
 #define byte_7FFE01 (*(uint8*)(g_ram+0x1FE01))
@@ -6969,7 +6970,7 @@ bool PotionCauldron_CheckBottles() {  // 85f880
 }
 
 void Sprite_MagicShopAssistant_Main(int k) {  // 85f893
-  Shopkeeper_Draw(k);
+  if (!GameHook_DrawWitchHelper(k)) Shopkeeper_Draw(k);
   if (Sprite_ReturnIfInactive(k))
     return;
   Sprite_BehaveAsBarrier(k);

@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_ending_internal.h"
+#include "handheld/handheld.h"
 
 // The engine's count of the quest numbers shown, two halves each. ending.c keeps the name to itself.
 #define ending_which_dung (*(uint16 *)(g_ram + 0xcc))
@@ -15,6 +16,8 @@
  *
  * A flag beside the palace's file flags says the roll follows the palace's ending. It is work RAM,
  * so a save state taken in the roll keeps it, and it is left out of the save file.
+ *
+ * With kHandheld_LongRecord the same list also rolls after the ending of the base game.
  */
 
 enum {
@@ -41,10 +44,16 @@ void GbaEnding_StartStaffRoll(void) {
   GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagStaffRoll, GbaAlttpAsset(kGbaAssetStaffRoll).size != 0);
 }
 
-/** The credits module shows the palace's ending or its roll, whose text names the US letters. */
+/** The list that rolls is the cartridge's: after its own ending, or because the player wants it. */
+static bool RollsCartridgeList(void) {
+  bool wanted = GbaAlttp_PalaceFileFlag(kGbaPalaceFlagStaffRoll) || Handheld(kHandheld_LongRecord) != 0;
+  return wanted && GbaAlttpAsset(kGbaAssetStaffRoll).size != 0;
+}
+
+/** The credits module shows the palace's ending or the cartridge's roll, whose text names the US letters. */
 bool GbaAlttp_CreditsUseUsFont(void) {
   return main_module_index == kEndingCreditsModule
-      && (submodule_index >= kEndingFirstSubmodule || GbaAlttp_PalaceFileFlag(kGbaPalaceFlagStaffRoll));
+      && (submodule_index >= kEndingFirstSubmodule || (submodule_index >= kEndingStaffRoll && RollsCartridgeList()));
 }
 
 static uint16 *AddText(uint16 *dst, int at) {
@@ -72,7 +81,7 @@ static uint16 *AddNumber(uint16 *dst) {
  * NULL when the engine's own list is the one that rolls.
  */
 uint16 *GbaAlttp_StaffRollLine(uint16 *dst) {
-  if (!GbaAlttp_PalaceFileFlag(kGbaPalaceFlagStaffRoll) || GbaAlttpAsset(kGbaAssetStaffRoll).size == 0)
+  if (!RollsCartridgeList())
     return NULL;
   if (R18 >= RollWord(0))
     return dst;
