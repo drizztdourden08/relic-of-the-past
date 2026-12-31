@@ -1,14 +1,15 @@
 /* @layer renderer-widgets @kind hook */
 import { useEffect, useMemo, useRef } from 'react';
 import { useGameUIStore } from '../../../stores/game-ui-store';
-import { describePalaceMismatch, resolveCurrentScreenDetailed } from '@rotp/game-data';
+import { describePalaceMismatch, placeInRoom, resolveCurrentScreenDetailed } from '@rotp/game-data';
 import type { ScreenMatchResult, VariantGameState } from '@rotp/game-data';
 import { log } from '@app/log-bus';
 import { wasmGetProgressIndicator } from '../../../game';
 import { getCompletedChecks } from '../../../game/tracker';
 
 const useScreenDetection = (debugTick?: number): ScreenMatchResult | null => {
-  const { overworldScreenIndex, roomIndex, isIndoors, palaceIndex, whichEntrance } = useGameUIStore(s => s.map);
+  const map = useGameUIStore(s => s.map);
+  const { overworldScreenIndex, roomIndex, isIndoors, palaceIndex, whichEntrance } = map, place = isIndoors ? placeInRoom(map) : null;
 
   const progressInfo = wasmGetProgressIndicator();
   const variantState = useMemo<VariantGameState>(() => ({
@@ -18,8 +19,8 @@ const useScreenDetection = (debugTick?: number): ScreenMatchResult | null => {
   }), [whichEntrance, progressInfo?.tier, debugTick]);
 
   const match = useMemo<ScreenMatchResult | null>(
-    () => resolveCurrentScreenDetailed({ isIndoors, palaceIndex, roomIndex, overworldScreenIndex, whichEntrance, variantState }),
-    [isIndoors, palaceIndex, roomIndex, overworldScreenIndex, whichEntrance, variantState],
+    () => resolveCurrentScreenDetailed({ ...map, variantState }),
+    [isIndoors, palaceIndex, roomIndex, overworldScreenIndex, place, variantState],
   );
 
   const warned = useRef(new Set<string>());
