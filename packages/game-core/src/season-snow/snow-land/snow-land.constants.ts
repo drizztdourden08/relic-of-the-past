@@ -2,7 +2,7 @@
 import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 
 const SORT = { none: 0, ground: 1, raised: 2, leaves: 3, standing: 4 } as const;
-const SOIL = { meadow: 0, dirt: 1, paved: 2, tall: 3 } as const;
+const SOIL = { meadow: 0, dirt: 1, paved: 2, tall: 3, free: 9 } as const;
 const SURFACE = { channels: 4, rise: 0, height: 1, across: 2, down: 3 } as const;
 const HOLD = { channels: 4, depth: 0, order: 1, late: 2, sort: 3 } as const;
 const LOOK = { channels: 4, soil: 0, joint: 1, wall: 2, shade: 3 } as const;
@@ -11,9 +11,10 @@ const PLAN = { channels: 4, crownTop: 2 } as const;
 const GRASS_INK = 0x26;
 const WOODS_INKS: ReadonlySet<number> = new Set([0x4d, 0x4e, 0x4f]);
 const WOODS_SHARE = 0.05;
-const AIR = { none: 0, sky: 1, gorge: 2, face: 3, foot: 4 } as const;
+const AIR = { none: 0, sky: 1, gorge: 2, face: 3, foot: 4, ladder: 5, post: 6 } as const;
 const CLOUD_INKS: ReadonlySet<number> = new Set([0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f]);
 const GORGE: { areas: ReadonlySet<number>; below: number; foot: number } = { areas: new Set([0x03, 0x05, 0x43, 0x45]), below: 100, foot: 2 };
+const LADDER = { attribute: 0x22, widest: 5, depth: 2, bright: 0.8, head: 2 } as const;
 const LIGHT_SHARES = { red: 0.3, green: 0.55, blue: 0.15, full: 31 } as const;
 const BLUER = { red: 6, green: 2 } as const;
 const HOLE = { darker: 0.09, pixels: 50 } as const;
@@ -46,6 +47,6 @@ const WINDOW_CHANNELS = 4;
 const THING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush, KIND.ledge]);
 
 export {
-  AIR, AROUND, BLUER, CLOUD_INKS, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EARTH_KINDS, EDGE, FLAT_UP, FLOOR, GAP_RISE, GORGE, GRASS_INK, HOLD, HOLE, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS,
+  AIR, AROUND, BLUER, CLOUD_INKS, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EARTH_KINDS, EDGE, FLAT_UP, FLOOR, GAP_RISE, GORGE, GRASS_INK, HOLD, HOLE, LADDER, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS,
   NEIGHBOURS, PAVED_KINDS, PLAN, RISE_EDGE, SOIL, SOLID_ATTRIBUTES, SORT, SURFACE, THING_KINDS, WALL, WATER_ATTRIBUTES, WILD, WINDOW_CHANNELS, WINDOW_SEEN, WOODS_INKS, WOODS_SHARE,
 };

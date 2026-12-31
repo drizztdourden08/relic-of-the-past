@@ -1,10 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import { groundLevelsOf } from '@rotp/game-data/light-data';
 import type { ScreenShadowData } from '../../shadow-casting-types';
+import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import { skyCells } from '../../shadow-casting/height-scene';
+import { ladderCells } from './ladder-cells';
 import { AIR, GORGE } from './snow-land.constants';
 
-const noGround = (screen: ScreenShadowData, cols: number, rows: number): Uint8Array => {
+const noGround = (screen: ScreenShadowData, { cols, rows, attributes }: Pick<AreaPixels, 'cols' | 'rows' | 'attributes'>): Uint8Array => {
   const levels = groundLevelsOf(screen.screenId)?.cells ?? [], sky = skyCells(screen, cols, rows), isMountain = GORGE.areas.has(screen.screenId);
   const isGorge = (cell: number): boolean => {
     const level = levels[cell];
@@ -19,10 +21,12 @@ const noGround = (screen: ScreenShadowData, cols: number, rows: number): Uint8Ar
     if (isMountain && around(cell, GORGE.foot).some(isGorge)) return typeof levels[cell] === 'number' ? AIR.face : AIR.foot;
     return levels[cell] === 'cliff' && around(cell, 1).every((near) => levels[near] === 'cliff') ? AIR.face : AIR.none;
   };
-  return Uint8Array.from({ length: cols * rows }, (_, cell) => {
+  const air = Uint8Array.from({ length: cols * rows }, (_, cell) => {
     if (isGorge(cell)) return AIR.gorge;
     return sky?.[cell] ? AIR.sky : wallOf(cell);
   });
+  ladderCells(air, attributes, cols, levels);
+  return air;
 };
 
 export { noGround };

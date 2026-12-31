@@ -13,9 +13,9 @@ import { noGround } from './no-ground';
 import type { LandFacts, SnowLand } from './snow-land.type';
 
 const readFacts = ({ area, tiles, project }: SeasonOrder, screen: ScreenShadowData): LandFacts => {
-  const pixels = readAreaPixels(tiles), { width, height, cols, rows, attributes } = pixels, { kinds, entries } = allKinds(tiles), palette = tiles.cgram;
+  const pixels = readAreaPixels(tiles), { width, height, cols, attributes } = pixels, { kinds, entries } = allKinds(tiles), palette = tiles.cgram;
   return {
-    cover: coverOf(area), isSpecial: area >= FIRST_SPECIAL_AREA, home: areaHome(area), width, height, cols, attributes, kinds, entries, palette, light: artLight(entries, palette), air: noGround(screen, cols, rows),
+    cover: coverOf(area), isSpecial: area >= FIRST_SPECIAL_AREA, home: areaHome(area), width, height, cols, attributes, kinds, entries, palette, light: artLight(entries, palette), air: noGround(screen, pixels),
     scene: wholeScene(project, screen, pixels), found: screenObjects(project, screen, pixels),
   };
 };
