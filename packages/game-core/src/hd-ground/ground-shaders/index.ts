@@ -11,6 +11,7 @@ export { SHOW_FRAG } from './show-frag';
 export { BRASS_FRAG } from './brass-frag';
 export { HEDGEHOG_FRAG } from './hedgehog-frag';
 export { TRAP_SPARK_FRAG } from './trap-spark-frag';
+export { STILL_HUB_FRAG } from './still-hub-frag';
 export { SPIKE_FRAG } from './spike-frag';
 export { SAND_FRAG } from './sand-frag';
 export { SHORE_FRAG } from './shore-frag';
