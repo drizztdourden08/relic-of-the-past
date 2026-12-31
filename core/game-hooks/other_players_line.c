@@ -104,6 +104,7 @@ static void DrawPicture(Ppu *ppu, const OtherPicture *picture, int row, int x) {
     const int color = pixels[px] & ~kSmoke_Over, z = picture->z + color;
     *dst = s_lifted[from + px] = (PpuZbufType)(pixels[px] & kSmoke_Over ? (z & 0xfff) | kFrontmost : z);
     g_other_players_color[from + px] = kOwnColor | picture->colors[color];
+    if (g_light_owner_line != NULL) g_light_owner_line[from + px] = kLightOwner_Air;
   }
 }
 

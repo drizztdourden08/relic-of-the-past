@@ -14,7 +14,7 @@ const createNeighbours = (parts: PlacesParts): Neighbours => {
   const { core, seconds, pictures, sleepers, isOpen } = parts;
 
   const around = ({ rect, place, shown }: PictureNow, by: number): readonly number[] =>
-    areasIn(grown(rect, by), place).filter((next) => shown > 0 || isOpen(place, next));
+    place < 0 ? [] : areasIn(grown(rect, by), place).filter((next) => shown > 0 || isOpen(place, next));
 
   const load = (place: number, needed: readonly number[], picture: PictureNow): boolean => {
     const sleeper = sleepers.copy(place, needed, picture.frame);

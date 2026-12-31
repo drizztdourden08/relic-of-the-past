@@ -52,6 +52,7 @@ const LightCast *LightCast_All(int *count) {
 }
 
 uint8 LightCast_OfSlot(int slot) {
+  if (slot == kLightOwner_Air - 1) return kLightCast_Air;
   return slot < 0 || slot >= kOwners ? kLightCast_None : s_of_slot[slot];
 }
 

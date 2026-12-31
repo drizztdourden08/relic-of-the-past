@@ -8,7 +8,7 @@
 
 enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
        kGlidePixels = 5, kBaseWidth = 256, kBaseHeight = 224, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
-       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16 };
+       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16, kModule_SpecialArea = 11, kPictureWidth = 256, kPictureHeight = 224 };
 
 static int s_x, s_y, s_closed_count;
 static bool s_known;
@@ -65,8 +65,11 @@ void Fluid_ViewPlace(int *x, int *y) { *x = s_known ? s_x : BG2HOFS_copy2, *y = 
 
 bool Fluid_ViewIsKnown(void) { return s_known; }
 
+static uint32 s_moved_at;
+
 void Fluid_ViewMove(int x, int y) {
   if (!s_known) return;
+  s_moved_at = Fluid_ShownFrames();
   Fluid_ViewSet(s_x + x, s_y + y);
 }
 
@@ -87,8 +90,10 @@ static void FollowOverLand(void) {
   else Fluid_ViewSet(clampi(x, s_x - kGlidePixels, s_x + kGlidePixels), clampi(y, s_y - kGlidePixels, s_y + kGlidePixels));
 }
 
+// Slowly at first: behind a door the old place still lies there, and it was drawn for the view it was left in.
 static int Settle(int at, int goal) {
-  int way = goal - at, step = FluidMax(1, abs(way) / kSettleShare);
+  const int passed = (int)(Fluid_ShownFrames() - s_moved_at);
+  int way = goal - at, step = FluidMin(FluidMax(1, abs(way) / kSettleShare), 1 + passed / 3);
   return clampi(goal, at - step, at + step);
 }
 
@@ -99,7 +104,7 @@ void Fluid_ViewArrived(void) { s_place = Fluid_PlaceNow(); }
 // After a change of place the view comes to rest where the game's camera stands, and is the game's own again.
 static void SettleOnCamera(void) {
   if (!s_known || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
-  bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD;
+  bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD || main_module_index == kModule_SpecialArea;
   Fluid_ViewSet(Settle(s_x, BG2HOFS_copy2), Settle(s_y, BG2VOFS_copy2));
   if (!played || hdr_dungeon_dark_with_lantern || (s_x == BG2HOFS_copy2 && s_y == BG2VOFS_copy2)) s_known = false;
 }
@@ -121,10 +126,22 @@ int GameHook_FluidShiftBudget(bool vertical, int budget) {
 
 int GameHook_FluidMostShift(int budget) { return Fluid_MovesView() ? kMostShift : budget; }
 
+// The areas beside the map lie packed in one tilemap. What is past the range of this one's camera is another.
+static void KeepToCameraRange(BgLayer *bg) {
+  if (!bg->useWorld) return;
+  const int across = ((int)ow_scroll_vars0.xend - ow_scroll_vars0.xstart + kPictureWidth) >> 3;
+  const int down = ((int)ow_scroll_vars0.yend - ow_scroll_vars0.ystart + kPictureHeight) >> 3;
+  for (int y = 0; y < bg->worldH; y++) {
+    const int from = y < down ? IntMin(across, bg->worldW) : 0;
+    memset(bg->world + y * bg->worldW + from, 0, (size_t)(bg->worldW - from) * sizeof(uint16));
+  }
+}
+
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
-  bool land = module == MODULE_OVERWORLD && overworld_screen_index < 0x80;
+  bool land = module == MODULE_OVERWORLD || (module == kModule_SpecialArea && s_known);
   if (!Fluid_MovesView() || !(land || module == MODULE_DUNGEON) || !(s_known || Fluid_SeesBeyond())) return;
   if (!land && !Fluid_LayRoom()) return;
+  if (module == kModule_SpecialArea) KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
   int x, y;
   Fluid_ViewPlace(&x, &y);
   g_zenv.ppu->shiftsUpperLayer = true;

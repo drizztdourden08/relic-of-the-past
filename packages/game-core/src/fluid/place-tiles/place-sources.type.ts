@@ -7,6 +7,7 @@ interface PlaceSources {
   kept: (area: number) => AreaTiles | null;
   around: (by: number) => readonly number[];
   ahead: () => readonly number[];
+  soon: () => readonly number[];
   view: () => { left: number; top: number; right: number; bottom: number } | null;
   isOpen: (from: number, to: number) => boolean;
 }

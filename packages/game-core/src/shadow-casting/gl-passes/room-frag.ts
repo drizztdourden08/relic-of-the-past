@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { AIR_CAST } from './air-cast';
 import { FEET } from './feet';
 import { RECEIVE } from './receive';
 
@@ -134,14 +135,15 @@ void main() {
     o_color = vec4(mask.r == 4u ? art : art * (1.0 - u_hidesBeyond * u_strength), 1.0);
     return;
   }
-  bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u;
+  bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u, isAir = isSprite && mask.g == ${AIR_CAST};
+  int number = isAir ? 0 : int(mask.g);
   if (u_hasAdded > 0.5 && mask.r != 6u) {
     vec4 added = texelFetch(u_added, ivec2(area), 0);
     if (added.a > 0.9) plain = added.rgb;
     art = added.a > 0.9 ? added.rgb : max(vec3(0.0), art - added.rgb * step(0.3, added.a));
   }
-  vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
-  vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;
+  vec3 more = isAir ? vec3(0.0) : isSprite ? u_castLight[number].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
+  vec2 place = isSprite && !isAir ? vec2(area.x, u_cast[number].y) : area;
   bool isBeyond = !isSprite && (isGap || texelFetch(u_marks, ivec2(area), 0).a > 0.5);
   float open = isSprite ? 0.92 : isBeyond ? 0.0 : 1.0;
   place = clamp(place, vec2(0.5), u_size - 0.5);
@@ -155,7 +157,7 @@ void main() {
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }
   if (isBeyond) color = u_isDark > 0.5 ? min(game, color) : art * (1.0 - u_hidesBeyond);
-  if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? plain : art;
+  if (isSprite && !isAir && u_castLight[number].a > 0.5) color = u_isDark > 0.5 ? plain : art;
   float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire;
   float band = texture(u_marks, area / u_size).b;
   float shade = u_feetLine * max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));

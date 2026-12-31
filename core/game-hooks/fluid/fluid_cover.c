@@ -8,7 +8,8 @@
 #include <stdlib.h>
 #include "fluid_sight.h"
 
-enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12 };
+enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14 };
+#define kPi 3.14159265f
 
 static uint32 *s_cover;
 static int s_width, s_height;
@@ -82,6 +83,21 @@ static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
   return out;
 }
 
+// Both places waver from side to side, most in the middle of the change, and the old one goes over into the new.
+static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, const uint32 *old, int row, float t) {
+  static uint32 own[kPpuXPixels];
+  const float swing = kWaveWidth * sinf(t * kPi);
+  const int shift = (int)(swing * sinf(row * 0.11f + t * 21));
+  const int share = (int)(kFull * Smooth(t * 1.6f - 0.3f));
+  memcpy(own, line, (size_t)s_width * sizeof(uint32));
+  for (int i = 0; i < s_width; i++) {
+    if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
+    const int from = clampi(i + shift, 0, s_width - 1);
+    const bool above = Fluid_StandsAbove(shown[from], owner != NULL ? &owner[from] : NULL);
+    line[i] = Mix(above ? old[from] : own[from], old[from], share, kFull);
+  }
+}
+
 static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row) {
   if (s_open || Fluid_IsSleeping() || s_cover == NULL || row < 0 || row >= s_height) return;
   const Ppu *ppu = g_zenv.ppu;
@@ -97,6 +113,10 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
   int old_row = middle_y + (int)((row - middle_y) / scale);
   float dy = (float)(row - middle_y) * 1.15f;
   const uint32 *old = s_cover + (size_t)clampi(old_row, 0, s_height - 1) * s_width;
+  if (s_now.look == kFluidCover_Waves) {
+    WaveLine(line, shown, owner, s_cover + (size_t)row * s_width, row, t);
+    return;
+  }
   for (int i = 0; i < s_width; i++) {
     if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
     float dx = (float)(i - middle_x);

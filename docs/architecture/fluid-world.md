@@ -38,10 +38,14 @@ Inside a building the next room and the other half of a divided room are black u
 
 The steps the game takes with Link in the dark are kept while they run hidden and shown afterwards (`fluid_stairs.c`): on the old floor, drawn by a copy, until the turn of the stairs, then on the new one. A fall through a hole is the same with his landing only.
 
+## Ways no walk could show
+
+The mirror, whirlpools, warp tiles, holes in the land and the areas beside the map (`fluid_places.c`) run hidden like a door. The old place gives way around Link, or both waver for the mirror.
+
 ## The rule for enemies
 
 A place starts anew when Link enters it, as in the original. What he killed or drove off returns after the 103 frames two crossings take in the original, counted from the moment he left.
 
 ## Places by number
 
-An outdoor area has its own number, a room its number plus `0x1000`. `shownLands()` lists the areas in the picture, the one in play first, and `fluidParts()` the parts that are on.
+An outdoor area has its own number, a room its number plus `0x1000`. `shownLands()` lists the areas in the picture, the one in play first, `roomsBeside()` the rooms beside the loaded one that are in the picture, `fluidParts()` the parts that are on, and `givesWay()` whether an old place still lies over the new one: a layer that knows only the new place rests until then.

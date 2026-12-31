@@ -20,6 +20,7 @@ int Fluid_WayOf(int side);    // the cell along this side where the way out was 
 FluidRect Fluid_RoomRect(uint16 room);
 FluidRect Fluid_ShownPart(void);  // what the game's camera may show of the loaded room
 
+FluidRect Fluid_UncoveredPart(void);  // that and the halves the player has seen besides
 bool Fluid_ShowsWholeRoom(void);  // a copy that draws the floor below (fluid_below.c)
 FluidRect Fluid_PartBefore(void);  // the same in the last frame of play
 

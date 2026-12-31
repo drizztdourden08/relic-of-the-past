@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import { LEAST_EDGE } from './distances-to-top.constants';
 import { FARTHEST } from './hole-mask.constants';
-
-const LEAST_EDGE = 10;
 
 const distancesToTop = (isHole: Uint8Array, side: number): Uint8Array => {
   const above = new Uint8Array(isHole.length);

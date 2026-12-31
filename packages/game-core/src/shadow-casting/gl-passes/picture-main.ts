@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { AIR_CAST } from './air-cast';
 import { PAST_LAND } from './past-land';
 
 const PICTURE_MAIN = `
@@ -94,7 +95,7 @@ void main() {
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec3 art = artAt(frame);
   vec2 area = frame + u_view, wet = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u || mask.r == 6u) ? frame : vec2(-1.0);
-  bool isHud = mask.r == 4u;
+  bool isHud = mask.r == 4u, isAir = mask.r == 6u && mask.g == ${AIR_CAST};
   bool isGone = u_isGone > 0.5;
   vec2 low = isGone ? vec2(0.0) : max(vec2(0.0), u_drawn.xy + u_view), high = isGone ? u_size : min(u_size, u_drawn.zw + u_view);
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
@@ -128,7 +129,8 @@ void main() {
     color = art * art * u_shadeColor;
   } else {
     Spot spot;
-    if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
+    if (isAir) spot = airSpot(area, frame);
+    else if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
     else if (isOthers) spot = openSpot(area, frame);
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), v_at);
     if (isBeyond) spot = withoutLamps(spot);
@@ -144,7 +146,7 @@ void main() {
     }
     color = shine(art, spot, area, frame) * (1.0 - UNDER_FEET * spot.feet);
     if (isWet(mask.r) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
-    if (mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
+    if (!isAir && mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
     if (paint.a > 0.0) color += glitter(texture(u_relief, wet / u_frame).a);
   }
   if (mask.r != 5u) color += u_sunColor * shafts(v_at + u_view, v_at) * max(0.0, 1.0 - topOf(color));

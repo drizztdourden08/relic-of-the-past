@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import { SLANTED, STRAIGHT } from './distances-to-rim.constants';
 import { FARTHEST } from './hole-mask.constants';
-
-const STRAIGHT = 3, SLANTED = 4;
 
 const sweep = (near: Uint16Array, spots: Uint32Array, side: number, way: 1 | -1): void => {
   const beside = -way, above = -side * way, count = spots.length;
