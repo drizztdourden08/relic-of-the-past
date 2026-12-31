@@ -2,7 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { hudLayoutOffered } from '@app/settings-controls/hud/hud-layout-offered';
-import { minimapSection } from '@app/settings-controls/hud/minimap-section';
+import { mapLooks, minimapCorners, minimapPlaces, minimapShapes, minimapSigns, minimapZooms } from '@app/settings-controls/hud/minimap-choices.constants';
 
 const meta: ScreenMeta = { title: msg('settings-hud:screen.title'), icon: 'layout-grid', order: 3, keywords: ['hud', 'hearts', 'magic', 'dialog box', 'title screen', 'overlay'] };
 
@@ -82,7 +82,23 @@ const sections: SectionDef[] = [
       { key: 'mapMemory', label: msg('settings-hud:map-memory.label'), description: msg('settings-hud:map-memory.description'), keywords: 'map memory minimap dungeon map visited places secrets remember' },
     ],
   },
-  minimapSection,
+  {
+    id: 'hud-maps',
+    title: msg('settings-hud:section.hud-maps.title'),
+    items: [
+      { key: 'hudMaps', label: msg('settings-hud:hud-maps.label'), description: msg('settings-hud:hud-maps.description'), keywords: 'map dungeon world screen original', control: { kind: 'choice', options: mapLooks } },
+      { key: 'worldMapWater', label: msg('settings-hud:world-map-water.label'), description: msg('settings-hud:world-map-water.description'), keywords: 'world map water river lake animation motion' },
+      { key: 'worldMapClouds', label: msg('settings-hud:world-map-clouds.label'), description: msg('settings-hud:world-map-clouds.description'), keywords: 'world map clouds hide unseen unexplored fog' },
+      { key: 'minimap', label: msg('settings-hud:minimap.label'), description: msg('settings-hud:minimap.description'), keywords: 'minimap map corner radar', control: { kind: 'choice', options: minimapPlaces } },
+      { key: 'minimapShape', label: msg('settings-hud:minimap-shape.label'), description: msg('settings-hud:minimap-shape.description'), keywords: 'minimap round square shape', control: { kind: 'choice', options: minimapShapes } },
+      { key: 'minimapCorner', label: msg('settings-hud:minimap-corner.label'), description: msg('settings-hud:minimap-corner.description'), keywords: 'minimap corner place position', control: { kind: 'choice', options: minimapCorners } },
+      { key: 'minimapSize', label: msg('settings-hud:minimap-size.label'), description: msg('settings-hud:minimap-size.description'), keywords: 'minimap size large small', control: { kind: 'range', min: 6, max: 16, step: 1, format: wholePercent } },
+      { key: 'minimapZoom', label: msg('settings-hud:minimap-zoom.label'), description: msg('settings-hud:minimap-zoom.description'), keywords: 'minimap zoom near far room', control: { kind: 'choice', options: minimapZooms } },
+      { key: 'minimapStrength', label: msg('settings-hud:minimap-strength.label'), description: msg('settings-hud:minimap-strength.description'), keywords: 'minimap opacity transparent strength', control: { kind: 'range', min: 40, max: 100, step: 5, format: wholePercent } },
+      { key: 'minimapSigns', label: msg('settings-hud:minimap-signs.label'), description: msg('settings-hud:minimap-signs.description'), keywords: 'minimap signs doors caves stairs chests name', control: { kind: 'multi', options: minimapSigns } },
+      { key: 'minimapTurns', label: msg('settings-hud:minimap-turns.label'), description: msg('settings-hud:minimap-turns.description'), keywords: 'minimap turn rotate north' },
+    ],
+  },
   {
     id: 'hud-dialog',
     title: msg('settings-hud:section.hud-dialog.title'),
