@@ -44,5 +44,7 @@
   "domain-description.msu": "MSU-1の音楽パックとMSUスタジオの作業ファイル。",
   "domain-description.logs": "セッションとコンソールのログ、デバッグキャプチャ。",
   "domain.mods": "MOD",
-  "domain-description.mods": "追加したMOD。1つにつき1フォルダーです。"
+  "domain-description.mods": "追加したMOD。1つにつき1フォルダーです。",
+  "domain.mod-files": "MODのファイル",
+  "domain-description.mod-files": "インストールしたMODのファイルと、その前の2つのバージョンです。"
 }

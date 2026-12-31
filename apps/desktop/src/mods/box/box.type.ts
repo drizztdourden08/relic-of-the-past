@@ -7,6 +7,7 @@ interface BoxBoot {
   look: string;
   texts: Readonly<Record<string, string>>;
   settings: ModValues;
+  dataVersion?: string | null;
 }
 
 interface BoxCall {

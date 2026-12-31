@@ -1,14 +1,21 @@
 /* @layer renderer-app @kind logic */
 import { useProfilesStore } from '@drizztdourden08/brock-react';
 import { useModsStore } from '@app/stores/mods-store';
-import { updateProfile } from '@app/storage/profile-store';
+import { saveOrder } from '../order/save-order';
+import { startWatch } from '../start/start-watch';
+
+const withNeeds = (modId: string, seen: readonly string[] = []): string[] => {
+  const one = useModsStore.getState().found.find(({ id }) => id === modId);
+  if (one?.ok !== true || seen.includes(modId)) return [];
+  return [...one.mod.manifest.needs.flatMap(({ id }) => withNeeds(id, [...seen, modId])), modId];
+};
 
 const setModOn = async (modId: string, on: boolean): Promise<void> => {
-  const { active } = useProfilesStore.getState();
-  if (active === null) return;
-  const others = (active.mods ?? []).filter((id) => id !== modId);
+  const now = useProfilesStore.getState().active?.mods ?? [];
   useModsStore.setState(({ stops }) => ({ stops: Object.fromEntries(Object.entries(stops).filter(([id]) => id !== modId)) }));
-  await updateProfile(active.id, { mods: on ? [...others, modId] : others });
+  const next = on ? [...new Set([...now, ...withNeeds(modId)])] : now.filter((id) => id !== modId);
+  if (on) await startWatch.begin(next);
+  await saveOrder(next);
 };
 
 export { setModOn };

@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ing9SojStlsO/xviakbDuYqKBwaQRwdiPjZoQ/WFrJM=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zJv2qOuKQ8wbmMeQ5YSz1xUlNsBw1eEIobLq5Z+O+cA=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
 <style>
 html { color-scheme: dark; accent-color: var(--c-primary); }
 html, body { height: 100%; }
@@ -48,6 +48,7 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
         ping: () => port.postMessage({ pong: true }),
       };
       const app = {
+        dataVersion: data.dataVersion ?? null,
         settings: { get: (key) => settings[key], on: (key, run) => listen('setting', key, run) },
         store: { get: (key) => ask('store.get', key), set: (key, value) => ask('store.set', key, value) },
         pages: { send: (page, value) => ask('pages.send', page, value), on: (page, run) => listen('page', page, run), open: (page) => ask('pages.open', page) },
@@ -73,7 +74,7 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
   const startApp = (data, port) => {
     const worker = new Worker(addressOf(`(${appWorker})(${fill}, ${errorText})`));
     worker.addEventListener('error', (event) => event.preventDefault());
-    worker.postMessage({ texts: data.texts, settings: data.settings, address: addressOf(data.code) }, [port]);
+    worker.postMessage({ texts: data.texts, settings: data.settings, dataVersion: data.dataVersion, address: addressOf(data.code) }, [port]);
   };
 
   const startPage = async (data, port) => {

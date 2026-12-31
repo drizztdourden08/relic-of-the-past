@@ -1,0 +1,17 @@
+/* @layer renderer-app @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
+import type { FoundMod } from '@rotp/mods';
+
+const addsParts = ({ adds }: FoundMod['manifest']): Text[] => {
+  const has = (kind: string): boolean => adds.content.some((one) => one.kind === kind);
+  return [
+    ...(adds.settings.length > 0 ? [msg('mods:adds.settings', { count: adds.settings.length })] : []),
+    ...(adds.pages.length > 0 ? [msg('mods:adds.pages', { count: adds.pages.length })] : []),
+    ...(has('sprites') ? [msg('mods:adds.sprites')] : []),
+    ...(has('music') ? [msg('mods:adds.music')] : []),
+    ...(has('names') ? [msg('mods:adds.names')] : []),
+  ];
+};
+
+export { addsParts };

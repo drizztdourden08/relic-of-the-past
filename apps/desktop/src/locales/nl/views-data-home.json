@@ -44,5 +44,7 @@
   "domain-description.msu": "MSU-1-muziekpakketten en de werkbestanden van de MSU Studio.",
   "domain-description.logs": "Sessie- en consolelogboeken en debugopnamen.",
   "domain.mods": "Mods",
-  "domain-description.mods": "De mods die je hebt toegevoegd, elk in een eigen map."
+  "domain-description.mods": "De mods die je hebt toegevoegd, elk in een eigen map.",
+  "domain.mod-files": "Modbestanden",
+  "domain-description.mod-files": "De bestanden van je geïnstalleerde mods, met de twee versies ervoor."
 }

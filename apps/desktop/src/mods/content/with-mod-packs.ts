@@ -1,0 +1,28 @@
+/* @layer renderer-app @kind logic */
+import type { Profile } from '@app/profiles/types';
+import type { AppSettings } from '@app/settings.type';
+import { updateProfile } from '@app/storage/profile-store';
+import { useModsStore } from '@app/stores/mods-store';
+import { readMods } from '../run/read-mods';
+import { checkStart } from '../start/check-start';
+import { startWatch } from '../start/start-watch';
+import { joinedPacks, modPackIds } from './joined-packs';
+import { modContentsNow } from './mod-contents-now';
+
+const withModPacks = async (profile: Profile, settings: AppSettings): Promise<Profile> => {
+  if (profile.mods === undefined && profile.modNamePacks === undefined) return profile;
+  if (!useModsStore.getState().read) await readMods();
+  await checkStart(profile);
+  const contents = modContentsNow(profile, settings);
+  if (contents.length > 0) await startWatch.begin(profile.mods ?? []);
+  const names = modPackIds(contents, 'names');
+  if (names.join() !== (profile.modNamePacks ?? []).join()) await updateProfile(profile.id, { modNamePacks: names });
+  return {
+    ...profile,
+    msuPack: modPackIds(contents, 'music')[0] ?? profile.msuPack,
+    namePacks: joinedPacks(names, profile.namePacks),
+    spritePacks: joinedPacks(modPackIds(contents, 'sprites'), profile.spritePacks),
+  };
+};
+
+export { withModPacks };

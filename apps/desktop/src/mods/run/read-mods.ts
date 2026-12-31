@@ -1,11 +1,41 @@
 /* @layer renderer-app @kind logic */
-import { listMods } from '@rotp/mods';
+import { aboutMod, listMods, prepareContent } from '@rotp/mods';
+import type { ModContent, ReadMod } from '@rotp/mods';
 import { platformFiles } from '@app/storage/platform-files';
 import { useModsStore } from '@app/stores/mods-store';
+import { markSpritePacksChanged } from '@app/stores/sprite-packs-store';
 
-const readMods = async (): Promise<void> => {
-  const found = await listMods(platformFiles());
-  useModsStore.setState({ found, read: true });
+let last: Promise<void> = Promise.resolve();
+
+const withContent = async (one: ReadMod): Promise<{ one: ReadMod; content: ModContent | null }> => {
+  if (!one.ok) return { one, content: null };
+  try {
+    return { one, content: await prepareContent(platformFiles(), one.mod) };
+  } catch (error) {
+    return { one: { ok: false, id: one.id, problem: { kind: 'bad-content', detail: error instanceof Error ? error.message : String(error) } }, content: null };
+  }
+};
+
+const readAll = async (): Promise<void> => {
+  const files = platformFiles();
+  const read: Awaited<ReturnType<typeof withContent>>[] = [];
+  for (const one of await listMods(files)) read.push(await withContent(one));
+  const about = await Promise.all(read.map(async ({ one }) => [one.id, await aboutMod.read(files, one.id)] as const));
+  const contents = Object.fromEntries(read.flatMap(({ one, content }) => (content === null ? [] : [[one.id, content]])));
+  const before = useModsStore.getState().contents;
+  const changed = Object.entries(contents).some(([id, { key }]) => before[id]?.key !== key);
+  useModsStore.setState({
+    found: read.map(({ one }) => one),
+    about: Object.fromEntries(about),
+    contents,
+    read: true,
+  });
+  if (changed) markSpritePacksChanged();
+};
+
+const readMods = (): Promise<void> => {
+  last = last.catch(() => undefined).then(readAll);
+  return last;
 };
 
 export { readMods };

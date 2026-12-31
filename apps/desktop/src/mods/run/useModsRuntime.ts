@@ -9,14 +9,15 @@ import { syncMods } from './sync-mods';
 import { useModRules } from '../rules/useModRules';
 import { useSentToWindows } from './useSentToWindows';
 import { wantedMods } from './wanted-mods';
+import { useModsStart } from '../start/useModsStart';
 
 const useModsRuntime = (): void => {
   const { settings } = useSettings<AppSettings>();
   const profile = useProfilesStore((state) => state.active);
   const { locale } = useLocale();
   const { kind } = useWindowKind();
-  const { read, found, stops } = useModsStore();
-  const off = modsOffReason(profile, settings) !== null;
+  const { read, found, about, stops, crashed } = useModsStore();
+  const off = modsOffReason(profile, settings, crashed !== null) !== null;
   const profileId = profile?.id ?? null;
   const on = profile?.mods;
 
@@ -27,9 +28,12 @@ const useModsRuntime = (): void => {
 
   useEffect(() => { if (!off && !read) void readMods(); }, [off, read]);
 
+  const checked = useModsStart({ main: kind === 'main', off, read });
+
   useEffect(() => {
-    void syncMods({ profileId: off ? null : profileId, mods: off ? [] : wantedMods(found, on ?? [], stops), runsCode: kind === 'main' });
-  }, [off, profileId, found, on, stops, kind]);
+    const runs = checked && !off;
+    void syncMods({ profileId: runs ? profileId : null, mods: runs ? wantedMods({ found, about, stops }, on ?? []) : [], runsCode: kind === 'main' });
+  }, [checked, off, profileId, found, about, on, stops, kind]);
 };
 
 export { useModsRuntime };

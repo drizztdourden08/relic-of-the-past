@@ -44,5 +44,7 @@
   "domain-description.msu": "Packs musicaux MSU-1 et fichiers de travail du Studio MSU.",
   "domain-description.logs": "Journaux de session et de console, et captures de débogage.",
   "domain.mods": "Mods",
-  "domain-description.mods": "Les mods que tu as ajoutés, un dossier chacun."
+  "domain-description.mods": "Les mods que tu as ajoutés, un dossier chacun.",
+  "domain.mod-files": "Fichiers des mods",
+  "domain-description.mod-files": "Les fichiers des mods installés, avec les deux versions précédentes."
 }

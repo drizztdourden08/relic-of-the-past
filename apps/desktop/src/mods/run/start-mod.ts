@@ -24,16 +24,16 @@ const valuesOf = ({ manifest }: FoundMod, { settings }: ModRecord): ModValues =>
     return [setting.key, kept !== undefined && fitsControl(setting, kept) ? kept : setting.initial];
   }));
 
-const openBox = (mod: FoundMod, code: string): AppBox => openAppBox({
+const openBox = (mod: FoundMod, code: string, dataVersion: string | null): AppBox => openAppBox({
   modId: mod.id,
-  boot: bootOf(mod, 'app', code),
+  boot: { ...bootOf(mod, 'app', code), dataVersion },
   answer: answerApp(mod),
   onFault: (detail) => log.app(`[${mod.id}] ${detail}`, 'error'),
   onStop: (stop) => stopFor(mod.id, stop),
 });
 
 const startMod = async (mod: FoundMod, profileId: string, runsCode: boolean): Promise<void> => {
-  const { id, app } = mod;
+  const { id, app, manifest: { version } } = mod;
   const page = unknownSettingsPage(mod);
   if (page !== null) {
     noteStop(id, { kind: 'unknown-page', detail: page });
@@ -42,9 +42,9 @@ const startMod = async (mod: FoundMod, profileId: string, runsCode: boolean): Pr
   boxRounds.next(id);
   const record = await modRecords.load(profileId, id);
   useModsStore.setState(({ values, running }) => ({ values: { ...values, [id]: valuesOf(mod, record) }, running: [...running, id] }));
-  runningMods.set(id, { profileId, record, box: null });
+  runningMods.set(id, { profileId, version, record, box: null });
   modRows.add(id, rowsOfMod(mod));
-  if (runsCode && app !== null) runningMods.set(id, { profileId, record, box: openBox(mod, app) });
+  if (runsCode && app !== null) runningMods.set(id, { profileId, version, record, box: openBox(mod, app, record.version) });
 };
 
 export { startMod };

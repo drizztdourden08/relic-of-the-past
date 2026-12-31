@@ -3,7 +3,7 @@ import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
 import {
   MOD_API_VERSION, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE, MOD_LEVELS, MOD_LIST_LIMITS,
-  MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
+  MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
 } from './mod-manifest.constants';
 
 const short = z.string().trim().min(1).max(MOD_TEXT_LIMITS.short);
@@ -28,6 +28,14 @@ const setting = z.strictObject({
 
 const page = z.strictObject({ id: key, title: short, as: z.enum(MOD_PLACES), script: file });
 
+const content = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('sprites'), file: z.string().regex(MOD_PACK_RE.sprites) }),
+  z.strictObject({ kind: z.literal('music'), file: z.string().regex(MOD_PACK_RE.music) }),
+  z.strictObject({ kind: z.literal('names'), file: z.string().regex(MOD_PACK_RE.names) }),
+]);
+
+const need = z.strictObject({ id: z.string().regex(MOD_ID_RE), version: z.string().regex(MOD_VERSION_RE) });
+
 const access = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('game.rules'), hooks: z.array(z.enum(RULE_HOOKS)).min(1) }),
 ]);
@@ -46,10 +54,12 @@ const modManifestSchema = z.strictObject({
   adds: z.strictObject({
     settings: z.array(setting).max(MOD_LIST_LIMITS.settings).default([]),
     pages: z.array(page).max(MOD_LIST_LIMITS.pages).default([]),
+    content: z.array(content).max(MOD_LIST_LIMITS.content).default([]),
   }),
   app: file.optional(),
   rules: file.optional(),
   access: z.array(access).max(MOD_LIST_LIMITS.access).default([]),
+  needs: z.array(need).max(MOD_LIST_LIMITS.needs).default([]),
   texts: z.array(z.string().regex(MOD_LANGUAGE_RE)).default([]),
 });
 

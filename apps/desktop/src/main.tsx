@@ -32,6 +32,7 @@ import { rotpControllersModule } from './controller-report/rotp-controllers-modu
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
 import { useRaceWidgets } from './widget-gates/useRaceWidgets';
 import { useWidgetDisabled } from './widget-gates/useWidgetDisabled';
+import { shiftAtStart } from './launch-flags/shift-at-start';
 import { useAppWithMods } from './mods/shell/useAppWithMods';
 import { DEVELOPER_TOOLS, SETTINGS, VOLUME } from './main.constants';
 import { LEGAL_TEXT } from './legal.constants';
@@ -56,6 +57,7 @@ import './theme/sprite-picker/sprite-picker.css';
 import './theme/store/store.css';
 
 installAppShim();
+shiftAtStart.listen();
 provideWebLocales(appLocales);
 setIssueMessages(englishHud);
 installPictureRepair();

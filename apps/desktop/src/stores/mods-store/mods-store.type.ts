@@ -1,5 +1,5 @@
 /* @layer renderer-stores @kind types */
-import type { ModValue, ReadMod } from '@rotp/mods';
+import type { ModAbout, ModContent, ModValue, ReadMod } from '@rotp/mods';
 
 type ModStop = { kind: 'fault' | 'unknown-page'; detail: string } | { kind: 'silent' | 'too-slow' };
 
@@ -9,6 +9,9 @@ interface ModsState {
   read: boolean;
   language: string;
   found: readonly ReadMod[];
+  about: Readonly<Record<string, ModAbout>>;
+  contents: Readonly<Record<string, ModContent>>;
+  crashed: readonly string[] | null;
   running: readonly string[];
   stops: Readonly<Record<string, ModStop>>;
   values: Readonly<Record<string, ModValues>>;

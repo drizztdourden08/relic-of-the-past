@@ -1,0 +1,47 @@
+/* @layer renderer-components @kind hook */
+import { useCallback, useMemo, useState } from 'react';
+import { toast, useT } from '@drizztdourden08/brock-react';
+import type { ModRowButton, ModRowNote } from '@app/compounds/ModRow';
+import { showSpritePacks } from '@app/mods/content/show-sprite-packs';
+import { goBackMod } from '@app/mods/install/go-back-mod';
+import { takeAwayMod } from '@app/mods/install/take-away-mod';
+import { turnMod } from '@app/mods/install/turn-mod';
+import { swapMods } from '@app/mods/order/swap-mods';
+import type { FoundModRowProps } from '../ModsPage.type';
+import type { RowNote } from './mod-list.type';
+
+const actionOf = (id: string, { swapWith, showsSprites }: RowNote, t: ReturnType<typeof useT>): ModRowNote['action'] => {
+  if (showsSprites === true) return { label: t('mods:show-sprites'), run: () => void showSpritePacks() };
+  return swapWith === undefined ? null : { label: t('mods:swap'), run: () => void swapMods(id, swapWith) };
+};
+
+const useModRowActions = ({ mod: { id, manifest: { name } }, place, count, notes, earlier, onSwapNext }: FoundModRowProps) => {
+  const t = useT();
+  const [removing, setRemoving] = useState(false);
+
+  const fail = useCallback((error: unknown): void => {
+    toast(t('mods:install-failed', { name, reason: error instanceof Error ? error.message : String(error) }), { variant: 'danger' });
+  }, [name, t]);
+
+  const buttons = useMemo((): ModRowButton[] => [
+    ...(place === null || count < 2 ? [] : [
+      { id: 'up', label: t('mods:earlier'), icon: 'arrow-up', disabled: place === 1, run: () => onSwapNext(id, -1) },
+      { id: 'down', label: t('mods:later'), icon: 'arrow-down', disabled: place === count, run: () => onSwapNext(id, 1) },
+    ]),
+    ...earlier.map(({ version }) => ({ id: version, label: t('mods:back-to', { version }), icon: 'history', run: () => { goBackMod(id, version).catch(fail); } })),
+    { id: 'remove', label: t('mods:remove'), icon: 'trash-2', run: () => setRemoving(true) },
+  ], [count, earlier, fail, id, onSwapNext, place, t]);
+
+  const shownNotes = useMemo(() => notes.map((note) => ({ tone: note.tone, text: note.text, action: actionOf(id, note, t) })), [id, notes, t]);
+
+  const turn = useCallback((next: boolean) => void turnMod(id, next), [id]);
+  const stay = useCallback(() => setRemoving(false), []);
+  const remove = useCallback((keepData: boolean) => {
+    setRemoving(false);
+    takeAwayMod(id, keepData).catch(fail);
+  }, [fail, id]);
+
+  return { turn, notes: shownNotes, buttons, removing, remove, stay };
+};
+
+export { useModRowActions };
