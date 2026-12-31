@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 import type { GroundParts } from '../ground-surfaces';
 
-const ALL_PARTS: GroundParts = { hasGrass: true, hasStone: true, hasWalls: true, hasSpikes: true };
+const ALL_PARTS: GroundParts = { hasGrass: true, hasStone: true, hasWalls: true, hasSpikes: true, hasBlades: true };
 const STEP_BUDGET_MS = 2;
 const KEPT_GROUNDS = 1;
 const MOST_PATCHED_CELLS = 256;

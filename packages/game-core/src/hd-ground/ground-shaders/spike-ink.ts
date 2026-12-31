@@ -9,6 +9,8 @@ uint shownAt(ivec2 at) {
   return both.r > 0u ? both.r : both.g;
 }
 
+bool isLifted(uint owner, uint shown) { return owner <= 2u && shown >= 128u; }
+
 bool isDrawn(uint shown, uint wanted) {
   if (wanted < SPIKES) return shown == wanted;
   if (wanted == NEVER) return false;

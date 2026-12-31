@@ -35,12 +35,13 @@ ${SPIKE_BLOCK}
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
   uint shown = shownAt(frame), entry = entryAt(at);
-  if (at != inside(at) || texelFetch(u_mask, frame, 0).r > 2u || !isDrawn(shown, entry)) discard;
+  bool isBare = isLifted(texelFetch(u_mask, frame, 0).r, shown);
+  if (at != inside(at) || texelFetch(u_mask, frame, 0).r > 2u || !(isBare || isDrawn(shown, entry))) discard;
   vec4 spike = entry > SPIKES ? blockAt(at, entry, shown & 15u) : fieldAt(at);
   if (spike.a <= 0.0) discard;
   vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
   vec3 before = texelFetch(u_palette, ivec2(int(shown), 0), 0).rgb * u_bright;
-  float share = (distance(color, before) > 0.03 ? u_mixed : 1.0) * clamp(topOf(color) / max(topOf(before), 0.004), 0.0, 1.0);
+  float share = isBare ? 1.0 : (distance(color, before) > 0.03 ? u_mixed : 1.0) * clamp(topOf(color) / max(topOf(before), 0.004), 0.0, 1.0);
   o_color = vec4(spike.rgb * u_bright * share, spike.a);
 }
 `;

@@ -8,6 +8,7 @@ import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/li
 import { createCuts } from '../ground-cuts';
 import { NO_SHADE, shadeAt } from '../ground-shade';
 import { createGroundLife } from './create-ground-life';
+import { createBladeLife } from './create-blade-life';
 import { createSpikeLife } from './create-spike-life';
 import { createGroundStore } from './create-ground-store';
 import { landNow } from './land-now';
@@ -21,7 +22,7 @@ const canShow = ({ core, colors }: GroundLook): boolean =>
   core.isFresh && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const createLiveGround = (): LiveGround => {
-  const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts(), spikesAt = createSpikeLife();
+  const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts(), spikesAt = createSpikeLife(), bladesAt = createBladeLife();
   const now: { ahead: readonly NextLand[]; from: number; area: number; sinceAhead: number } = { ahead: [], from: NO_AREA, area: NO_AREA, sinceAhead: 0 };
 
   const look = (core: CoreLightFrame, land: LandNow, time: number): void => {
@@ -59,7 +60,7 @@ const createLiveGround = (): LiveGround => {
       const shown = places.filter(({ key }) => key === land.key || core.submodule !== 0);
       return {
         shown, ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted),
-        spikes: spikesAt(wanted, shown),
+        spikes: spikesAt(wanted, shown), blades: bladesAt(wanted, shown.find(({ key }) => key === land.key)),
         shade: land.isRoom ? NO_SHADE : shadeAt(project, core.area, hour),
       };
     },

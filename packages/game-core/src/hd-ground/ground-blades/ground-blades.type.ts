@@ -1,0 +1,55 @@
+/* @layer bridge-wasm @kind types */
+import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import type { CoreLightFrame } from '../../shadow-casting/core-frame';
+import type { SpikeLamp } from '../ground-spikes';
+
+type Point = readonly [x: number, y: number];
+
+interface Trap {
+  number: number;
+  slot: number;
+  size: number;
+  at: Point;
+}
+
+interface KnownTrap {
+  at: Point;
+  way: Point;
+  time: number;
+}
+
+interface TrapHit {
+  at: Point;
+  way: Point;
+  size: number;
+  time: number;
+}
+
+interface SparkDot {
+  x: number;
+  y: number;
+  ink: number;
+}
+
+interface TrapLook {
+  core: Pick<CoreLightFrame, 'casts' | 'mask'>;
+  tiles: AreaTiles;
+  view: Point;
+  time: number;
+}
+
+interface SparkBurst {
+  from: Point;
+  dots: readonly SparkDot[];
+}
+
+interface FoundTraps {
+  traps: readonly Trap[];
+  bursts: readonly SparkBurst[];
+}
+
+interface BladeScene extends FoundTraps {
+  lamps: readonly SpikeLamp[];
+}
+
+export type { BladeScene, FoundTraps, KnownTrap, Point, SparkBurst, SparkDot, Trap, TrapHit, TrapLook };

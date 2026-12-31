@@ -68,6 +68,10 @@ void main() {
   uvec2 owner = texelFetch(u_mask, frame, 0).rg;
   int tone = at == inside(at) ? toneOf(at, frame, owner) : 0;
   uint shown = shownAt(frame), clean = texelFetch(u_clean, inside(at), 0).r;
+  if (at == inside(at) && isLifted(owner.r, shown)) {
+    o_color.rgb = (tone == 0 ? texelFetch(u_palette, ivec2(int(clean), 0), 0).rgb : toneAt(tone - 1)) * u_bright;
+    return;
+  }
   bool isLaid = owner.r <= 2u && at == inside(at) && clean != texelFetch(u_entries, at, 0).r;
   if ((tone == 0 && !isLaid) || (owner.r <= 2u && !isDrawn(shown, texelFetch(u_entries, inside(at), 0).r))) {
     if (u_isFirst < 0.5) discard;

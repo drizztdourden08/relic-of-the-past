@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { closeLiving } from './close-living';
 import { drawLiving } from './draw-living';
+import { drawBlades } from './draw-blades';
 import { drawSpikes } from './draw-spikes';
 import type { GroundRenderer } from './ground-renderer.type';
 import { openGroundGl } from './open-ground-gl';
@@ -26,13 +27,14 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
       uploadScene(ground, picture, scene);
       showGround(ground, scene, { width, height }, { bakes, living: drawLiving(ground, scene, bakes) });
       drawSpikes(ground, scene, { width, height }, bakes);
+      drawBlades(ground, scene, { width, height }, bakes);
       return true;
     },
     dispose: () => {
       keeper.dispose();
       if (ground.living) closeLiving(gl, ground.living);
       show.dispose();
-      ground.spikes.dispose();
+      for (const pass of [ground.spikes, ...Object.values(ground.blades)]) pass.dispose();
       for (const texture of [textures.picture, textures.mask, textures.entries, textures.palette, textures.tones]) gl.deleteTexture(texture);
       gl.deleteBuffer(quad);
     },

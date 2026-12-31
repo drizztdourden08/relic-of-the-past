@@ -8,6 +8,7 @@ import type { Mover } from '../ground-movers';
 import type { SurfaceMap } from '../ground-surfaces';
 import type { GroundShade } from '../ground-shade';
 import type { WindUniforms } from '../../wind-now';
+import type { BladeScene } from '../ground-blades';
 import type { SpikeScene } from '../ground-spikes';
 import type { Press } from '../ground-sway';
 
@@ -26,6 +27,7 @@ interface GroundScene {
   shade: GroundShade;
   cuts: readonly Cut[];
   spikes: SpikeScene | null;
+  blades: BladeScene | null;
 }
 
 interface ShownBake {
@@ -53,6 +55,12 @@ interface Living {
   layer: Layer | null;
 }
 
+interface BladePasses {
+  brass: GlPass;
+  hedgehog: GlPass;
+  sparks: GlPass;
+}
+
 interface GroundTextures {
   picture: WebGLTexture;
   mask: WebGLTexture;
@@ -66,6 +74,7 @@ interface GroundGl {
   quad: WebGLBuffer;
   show: GlPass;
   spikes: GlPass;
+  blades: BladePasses;
   keeper: BakeKeeper;
   living: Living | null;
   textures: GroundTextures;
@@ -80,4 +89,4 @@ type FiveBitColor = readonly [red: number, green: number, blue: number];
 type FloorInk = 'ground' | 'low' | 'high' | 'black';
 type ToneMix = readonly [tone: number, from: FloorInk, to: FloorInk, share: number];
 
-export type { FiveBitColor, FloorInk, ToneMix, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };
+export type { BladePasses, FiveBitColor, FloorInk, ToneMix, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };

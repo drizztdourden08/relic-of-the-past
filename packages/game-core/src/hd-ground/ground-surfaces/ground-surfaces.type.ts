@@ -23,6 +23,7 @@ interface GroundParts {
   hasStone: boolean;
   hasWalls: boolean;
   hasSpikes: boolean;
+  hasBlades: boolean;
 }
 
 interface FloorLand {
