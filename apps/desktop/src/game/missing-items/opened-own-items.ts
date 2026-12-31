@@ -16,7 +16,7 @@ const openedOwnItems = (mod: EmscriptenModule, placement: Placement, onlinePlan:
     if (off.has(location) || sent.has(location)) return false;
     const checkId = checkIdOfLocation(location);
     return counted.has(location) || (checkId !== undefined && inSave.has(checkId));
-  }).map((location) => placement.locations[location]);
+  }).flatMap((location) => placement.locations[location] ?? []);
 };
 
 export { openedOwnItems };
