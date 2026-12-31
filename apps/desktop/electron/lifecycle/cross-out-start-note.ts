@@ -4,14 +4,18 @@ import type { App } from 'electron';
 import { getUserDataPath } from '@drizztdourden08/brock-electron/main';
 import { MODS_START_NOTE } from '@app/mods/start/start-note.constants';
 
-const crossOut = (): void => {
+const noteIn = (file: string): { open?: boolean; mods?: string[] } => {
   try {
-    const file = getUserDataPath(MODS_START_NOTE);
-    const note = JSON.parse(readFileSync(file, 'utf8')) as { open?: boolean; mods?: string[] };
-    if (note.open === true) writeFileSync(file, JSON.stringify({ open: false, mods: note.mods ?? [], good: note.mods ?? [] }));
+    return JSON.parse(readFileSync(file, 'utf8')) as { open?: boolean; mods?: string[] };
   } catch {
-    return;
+    return {};
   }
+};
+
+const crossOut = (): void => {
+  const file = getUserDataPath(MODS_START_NOTE);
+  const { open = false, mods = [] } = noteIn(file);
+  if (open) writeFileSync(file, JSON.stringify({ open: false, mods, good: mods }));
 };
 
 const crossOutStartNote = (app: App): void => {

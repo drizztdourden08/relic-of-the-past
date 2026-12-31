@@ -1,0 +1,8 @@
+/* @layer renderer-components @kind style */
+
+.mod-hud {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
