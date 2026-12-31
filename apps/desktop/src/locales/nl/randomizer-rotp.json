@@ -220,7 +220,9 @@
   "notice.refused.slot-data": "Sessie geweigerd: de slotgegevens ontbreken of passen niet bij deze wereld",
   "notice.refused.other-room": "Deze save hoort bij een andere Archipelago-kamer",
   "notice.refused.no-data-package": "Het gegevenspakket van de server heeft niets voor {game}",
-  "notice.refused.world-version": "Versie {world} van het wereldpakket past niet bij deze app ({app}). Genereer het spel opnieuw met het pakket dat deze app opslaat.",
+  "notice.refused.world-older-release": "Deze kamer is gemaakt met wereldversie {world}. Deze versie van het spel heeft {app} nodig. Speel de kamer uit met Relic of the Past v{release}, of laat een nieuwe kamer maken.",
+  "notice.refused.world-older": "Deze kamer is gemaakt met wereldversie {world}. Deze versie van het spel heeft {app} nodig. Speel de kamer uit met de versie van Relic of the Past waarvoor hij is gemaakt, of laat een nieuwe kamer maken.",
+  "notice.refused.world-newer": "Deze kamer is gemaakt met wereldversie {world}. Deze versie van het spel kent {app}. Werk Relic of the Past bij om erin te spelen.",
   "notice.death.sent": "Je dood is naar de kamer gestuurd.",
   "notice.death.took-you": "{player} is gestorven en heeft je meegesleurd.",
   "notice.death.while-down": "{player} is gestorven (je lag al neer)",
@@ -258,5 +260,9 @@
   "gba.files-missing": "Deze seed bevat de raadsels of de bijenwinkel van de GBA-versie, en de bestanden daarvoor ontbreken. Importeer een GBA-ROM onder Data, ROM's.",
   "gba.vanilla-safe": "Deze seed bevat veranderingen van de GBA-versie, en in dit profiel staat Origineel veilig aan. Zet Origineel veilig uit.",
   "palace.files-missing": "Deze seed bevat het Paleis van het Vierzwaard, en de bestanden ervoor ontbreken. Importeer een GBA-ROM onder Data, ROM's.",
-  "palace.vanilla-safe": "Deze seed bevat het Paleis van het Vierzwaard, en in dit profiel staat Origineel veilig aan. Zet Origineel veilig uit."
+  "palace.vanilla-safe": "Deze seed bevat het Paleis van het Vierzwaard, en in dit profiel staat Origineel veilig aan. Zet Origineel veilig uit.",
+  "palace.state.files-missing": "Deze save is gemaakt in het Paleis van het Vierzwaard, en de bestanden ervoor ontbreken. Importeer een GBA-ROM onder Data, ROM's en laad hem daarna opnieuw.",
+  "palace.state.off": "Deze save is gemaakt in het Paleis van het Vierzwaard, en het paleis staat uit in dit profiel. Zet het aan op de pagina GBA van de instellingen en laad de save daarna opnieuw.",
+  "palace.state.vanilla-safe": "Deze save is gemaakt in het Paleis van het Vierzwaard, en in dit profiel staat Origineel veilig aan. Zet Origineel veilig uit en laad hem daarna opnieuw.",
+  "palace.file.files-missing": "De bestanden voor het Paleis van het Vierzwaard ontbreken. Het spel start zonder het paleis, en je voortgang daar blijft bewaard. Importeer een GBA-ROM onder Data, ROM's."
 }

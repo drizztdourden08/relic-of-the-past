@@ -2,11 +2,11 @@
 import { FOUR_SWORD_PALACE_KEY, normalizeRandomizerOptions } from '@rotp/randomizer';
 import type { CreateProfileOptions } from '@app/profiles/types';
 import type { ApConnect } from '@app/launch-flags/ap-connect/ap-connect.type';
+import { probeSlotData } from '@app/game/room-seed';
 import { runCreateProfileFlow } from '@app/views/GameSession/behavior/create-profile-flow';
 import { log } from '@app/log-bus';
 import { baseOptionsOf } from './profile-seed';
 import { OPTIONS_SCHEMA } from './launch-connect.constants';
-import { probeSlotData } from './probe-slot-data';
 
 const createOnlineProfile = async (active: Profile, name: string, connect: ApConnect): Promise<Profile | null> => {
   const serverUrl = `${connect.host}:${connect.port}`;

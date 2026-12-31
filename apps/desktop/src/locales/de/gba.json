@@ -1,6 +1,6 @@
 {
   "title": "GBA",
-  "intro": "Was die Version für den Game Boy Advance geändert hat. Alles ist aus, bis du es einschaltest.",
+  "intro": "Was die Version für den Game Boy Advance geändert hat. Jede Änderung ist eine eigene Option.",
   "search": "Unterschiede durchsuchen",
   "empty": "Kein Unterschied passt dazu.",
   "preset.label": "Alles auf einmal",
@@ -30,7 +30,7 @@
   "choice.master": "Mit dem Master-Schwert",
   "choice.start": "Von Anfang an",
   "extraDungeon.label": "Palast des Schwerts der Vier",
-  "extraDungeon.description": "Der Zusatz-Dungeon mit seinen vier Bossen, Dunklen Links und einem eigenen Ende. Der Eingang liegt auf der Pyramide.",
+  "extraDungeon.description": "Der Zusatz-Dungeon auf der Pyramide, mit eigenen Bossen und eigenem Ende.",
   "lumberjackRiddles.label": "Rätsel des Holzfällers",
   "lumberjackRiddles.description": "Zehn Rätsel für das Insektennetz, mit dem Korb und den Schnitzereien in Links Haus.",
   "swordTechnique.label": "Orkanwirbel",

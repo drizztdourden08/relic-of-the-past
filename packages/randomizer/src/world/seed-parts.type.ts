@@ -22,6 +22,7 @@ interface SeedParts {
   minigames?: MinigameWorld;
   dungeonKeys?: DungeonKeySetting;
   startItems?: readonly ItemKey[];
+  pricesAskHeld?: boolean | undefined;
   openStart?: boolean;
   startGear?: StartGear;
   bossArenas?: SeedArenas | undefined;

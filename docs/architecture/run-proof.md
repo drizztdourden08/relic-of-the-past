@@ -16,6 +16,7 @@ A race has one log, `race-proof.bin` in the profile's folder, zipped. Each start
 | Buttons | one word per tick: buttons, frames in the tick, whether music plays; equal ticks are counted |
 | Checks | every 60 ticks: a 32 bit hash of the work memory and the save memory, the frame, the real time since the last one |
 | Own settings | the player's settings file at the start; the race overrides every setting it fixes |
+| Mods | the checksum of the engine that runs their rules, and per mod its version, the text of its rules, the places they may answer in and its settings; also what the rules remember for the save files that were there at the start |
 | Marks | the hashes the lobby sent back during the race, with the server's time, for this player and the others |
 
 The hash leaves out byte 0x128, which only the drawing clears and no wide or normal picture reads.
@@ -39,6 +40,14 @@ The check does not believe the setup in the log. It builds the setup again from 
 - The setup of a part ends when the race runs and its items are placed. After a restart the game may run some frames before that.
 
 A race whose items come from an Archipelago room cannot be built again this way and is not checked.
+
+## The rules of mods
+
+The check opens the rules of the logged mods beside its own core, and the logged call that turns them on does so at the same tick. Rules have no clock and count their steps, so they answer as they did in the race, and a mod that was stopped in the race stops at the same step again. What a rule does (give an item, put a sprite down) is no call in the log: the rules do it once more themselves.
+
+The race names its mods. Another mod, version, text or setting in the log is a finding at frame 0, and so is a memory of the rules that no part before has left behind. While a race is recorded, the list of mods and their settings stand still.
+
+Races refuse all mods today, so nothing writes this part of the log yet.
 
 ## The marks in the lobby
 

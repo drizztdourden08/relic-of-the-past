@@ -3,7 +3,7 @@
   "developer-tools-enabled.label": "Mode développeur",
   "developer-tools-enabled.description": "Active les outils de développement.",
   "experimental-features-enabled.label": "Fonctions expérimentales",
-  "experimental-features-enabled.description": "Active les fonctions inachevées : l'éditeur de disposition du HUD, le HUD et les commandes modernes et le jeu en ligne Archipelago. Les désactiver désactive aussi le HUD moderne.",
+  "experimental-features-enabled.description": "Active les fonctions inachevées : l'éditeur de disposition du HUD et le jeu en ligne Archipelago.",
   "experimental-features-enabled.hint": "Nécessite le mode développeur.",
   "dev-navigation-data.label": "Données de navigation",
   "dev-navigation-data.description": "Données de salles, de grille et de sprites pour le widget Position et navigation, le remplissage et le simulateur.",

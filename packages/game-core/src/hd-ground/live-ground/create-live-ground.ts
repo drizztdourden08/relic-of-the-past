@@ -7,6 +7,7 @@ import { isLoading } from '../../shadow-casting/live-scene/is-loading';
 import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
 import { createCuts } from '../ground-cuts';
 import { NO_SHADE, shadeAt } from '../ground-shade';
+import type { GroundParts } from '../ground-surfaces';
 import { createGroundLife } from './create-ground-life';
 import { createGroundStore } from './create-ground-store';
 import { landNow } from './land-now';
@@ -16,8 +17,10 @@ import { shownTiles } from './shown-tiles';
 
 const outdoorsAt = ({ room, area }: CoreLightFrame): number => (room ? NO_AREA : area);
 
-const canShow = ({ core, colors }: GroundLook): boolean =>
-  core.isFresh && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
+const showsAny = ({ hasGrass, hasStone, hasFloors, hasWalls }: GroundParts, isRoom: boolean): boolean => hasWalls || (isRoom ? hasFloors : hasGrass || hasStone);
+
+const canShow = ({ core, colors, parts }: GroundLook): boolean =>
+  core.isFresh && showsAny(parts, core.room !== null) && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const createLiveGround = (): LiveGround => {
   const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts();
@@ -44,7 +47,7 @@ const createLiveGround = (): LiveGround => {
     isLeftAlone: () => LEFT_ALONE.has(now.area),
     follow: (wanted) => {
       now.area = outdoorsAt(wanted.core);
-      const { core, colors, parts, project, hour, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
+      const { core, colors, parts, hasShades, project, hour, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
       if (!land) return null;
       if (land.isRoom) now.ahead = [];
       if (core.submodule === 0) now.from = land.key;
@@ -58,7 +61,7 @@ const createLiveGround = (): LiveGround => {
       return {
         shown: places.filter(({ key }) => key === land.key || core.submodule !== 0),
         ahead: places.filter(({ key }) => ahead.includes(key)), mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted),
-        shade: land.isRoom ? NO_SHADE : shadeAt(project, core.area, hour),
+        shade: land.isRoom || !hasShades ? NO_SHADE : shadeAt(project, core.area, hour),
       };
     },
   };

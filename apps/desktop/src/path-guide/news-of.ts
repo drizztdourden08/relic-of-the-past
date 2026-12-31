@@ -15,9 +15,14 @@ const hidesFirst = ({ hiddenAt, workAt, hasWork, isGoalHidden }: PathLeg, stopsA
   return stopsAtHidden && hiddenAt !== null && hiddenAt <= (workAt ?? hiddenAt);
 };
 
-const openNews = ({ trick, cells, end }: PathLeg): PathNews => {
-  if (trick !== null) return 'trick';
-  return cells.length < LEAST_CELLS && end !== 'door' ? 'here' : 'shown';
+const nearNews = ({ end, step }: PathLeg): PathNews => {
+  if (end === 'check') return 'here';
+  return step === null ? 'shown' : 'step';
+};
+
+const openNews = (leg: PathLeg): PathNews => {
+  if (leg.trick !== null) return 'trick';
+  return leg.cells.length < LEAST_CELLS ? nearNews(leg) : 'shown';
 };
 
 const newsOf = (leg: PathLeg, stopsAtHidden: boolean): PathNews => {

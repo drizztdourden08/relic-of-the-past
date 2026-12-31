@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { createProgram, drawQuad } from '../../webgl/gl-helpers';
+import { isProgramReady } from '../../webgl/program-build';
 import type { GlPass, PassRun } from './gl-pass.type';
 import { PASS_LABEL } from './gl-passes.constants';
 import { QUAD_VERT } from './quad-vert';
@@ -17,6 +18,7 @@ const createPass = (gl: WebGL2RenderingContext, quad: WebGLBuffer, frag: string)
     return location;
   };
   const run = (options: PassRun): void => {
+    if (!isProgramReady(program)) return;
     const { target, box, isFlipped = false, scissor, textures } = options;
     gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
     gl.viewport(0, 0, target.width, target.height);

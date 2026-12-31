@@ -11,7 +11,7 @@ const MOD_LANGUAGE_RE = /^[a-z]{2}$/;
 const MOD_FILE_RE = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.js$/;
 
 const MOD_TEXT_LIMITS = { short: 60, long: 400 } as const;
-const MOD_LIST_LIMITS = { settings: 60, pages: 20, options: 20 } as const;
+const MOD_LIST_LIMITS = { settings: 60, pages: 20, options: 20, access: 10 } as const;
 
 const MOD_LEVELS = ['content', 'boxed'] as const;
 const MOD_PLACES = ['page', 'window'] as const;

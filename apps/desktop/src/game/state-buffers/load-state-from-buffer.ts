@@ -1,10 +1,12 @@
 /* @layer bridge-wasm @kind logic */
-import { checkLoadable, stripStamp, getModule, isCoreReady, reassertAfterSaveLoad, markStateLoaded, unlinkScratchFile, SCRATCH_SLOT } from '@rotp/game-core';
+import { stripStamp, getModule, isCoreReady, reassertAfterSaveLoad, markStateLoaded, unlinkScratchFile, SCRATCH_SLOT } from '@rotp/game-core';
 import { log } from '../../log-bus';
 import { pollInventoryState } from '../tracker';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { notifyStateLoaded } from '@app/randomizer/rotp-randomizer/notify-state-loaded';
 import { resumeDialogAfterLoad } from '../state-dialog';
+import { stampToLoad } from './stamp-to-load';
+import { restoreRules } from '@app/mods/rules/restore-rules';
 
 const loadStateFromBuffer = (buffer: ArrayBuffer, slot = SCRATCH_SLOT): boolean => {
   if (!isCoreReady()) {
@@ -14,17 +16,15 @@ const loadStateFromBuffer = (buffer: ArrayBuffer, slot = SCRATCH_SLOT): boolean 
   const mod = getModule();
   if (!mod) return false;
 
-  const verdict = checkLoadable(buffer);
-  if (!verdict.ok) {
-    log.error(`[LoadState] Refusing buffer: ${verdict.message}`);
-    return false;
-  }
+  const stamp = stampToLoad(buffer, 'buffer');
+  if (!stamp) return false;
 
   const savePath = `/saves/save${slot}.sav`;
   mod.FS.writeFile(savePath, new Uint8Array(stripStamp(buffer)));
   mod.ccall('WasmLoadState', null, ['number'], [slot]);
   reassertLiveFlagsAfterLoad();
-  resumeDialogAfterLoad(mod, verdict.stamp);
+  resumeDialogAfterLoad(mod, stamp);
+  restoreRules(stamp.mods);
   notifyStateLoaded();
   reassertAfterSaveLoad();
   markStateLoaded();

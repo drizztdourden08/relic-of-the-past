@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { AIRBORNE_SPRITES } from '../../shadow-casting/core-frame/core-frame.constants';
 import type { Mover } from '../../seasons/season-movers';
 import { DEPTH, GAITS, SPRITE_KIND, THROWN_KIND } from './snow-field.constants';
 import type { Body, Gait } from './snow-field.type';
@@ -6,7 +7,8 @@ import type { Body, Gait } from './snow-field.type';
 const gaitOf = (key: string): Gait => {
   const [kind, id] = key.split('-').map(Number);
   if (kind === THROWN_KIND) return 'still';
-  return kind === SPRITE_KIND ? GAITS.get(id ?? -1) ?? 'steps' : 'steps';
+  if (kind !== SPRITE_KIND || id === undefined) return 'steps';
+  return AIRBORNE_SPRITES.has(id) ? 'fly' : GAITS.get(id) ?? 'steps';
 };
 
 const asBody = ({ halfWidth, ...mover }: Mover): Body =>

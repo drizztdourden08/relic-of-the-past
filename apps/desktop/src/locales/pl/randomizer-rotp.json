@@ -220,7 +220,9 @@
   "notice.refused.slot-data": "Sesja odrzucona: brak danych slotu lub nie pasują do tego świata",
   "notice.refused.other-room": "Ten zapis należy do innego pokoju Archipelago",
   "notice.refused.no-data-package": "Pakiet danych serwera nie ma wpisu dla {game}",
-  "notice.refused.world-version": "Wersja {world} pakietu świata nie pasuje do tej aplikacji ({app}). Wygeneruj grę ponownie z pakietem zapisanym przez tę aplikację.",
+  "notice.refused.world-older-release": "Ten pokój utworzono z wersją świata {world}. Ta wersja gry wymaga {app}. Dokończ pokój w Relic of the Past v{release} albo poproś o utworzenie nowego.",
+  "notice.refused.world-older": "Ten pokój utworzono z wersją świata {world}. Ta wersja gry wymaga {app}. Dokończ pokój w wersji Relic of the Past, dla której go utworzono, albo poproś o utworzenie nowego.",
+  "notice.refused.world-newer": "Ten pokój utworzono z wersją świata {world}. Ta wersja gry zna {app}. Zaktualizuj Relic of the Past, aby w nim grać.",
   "notice.death.sent": "Twoja śmierć została wysłana do pokoju.",
   "notice.death.took-you": "{player} ginie i pociąga cię za sobą.",
   "notice.death.while-down": "{player} ginie (już leżysz)",
@@ -258,5 +260,9 @@
   "gba.files-missing": "Ten seed zawiera zagadki lub sklep z pszczołami z wersji GBA, a ich plików brakuje. Zaimportuj ROM GBA w Dane, ROM-y.",
   "gba.vanilla-safe": "Ten seed zawiera zmiany z wersji GBA, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją.",
   "palace.files-missing": "Ten seed zawiera Pałac Poczwórnego Miecza, a jego plików brakuje. Zaimportuj ROM GBA w Dane, ROM-y.",
-  "palace.vanilla-safe": "Ten seed zawiera Pałac Poczwórnego Miecza, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją."
+  "palace.vanilla-safe": "Ten seed zawiera Pałac Poczwórnego Miecza, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją.",
+  "palace.state.files-missing": "Ten zapis powstał w Pałacu Poczwórnego Miecza, a jego plików brakuje. Zaimportuj ROM GBA w Dane, ROM-y, a potem wczytaj go ponownie.",
+  "palace.state.off": "Ten zapis powstał w Pałacu Poczwórnego Miecza, a w tym profilu pałac jest wyłączony. Włącz go na stronie GBA w ustawieniach, a potem wczytaj zapis ponownie.",
+  "palace.state.vanilla-safe": "Ten zapis powstał w Pałacu Poczwórnego Miecza, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją, a potem wczytaj go ponownie.",
+  "palace.file.files-missing": "Brakuje plików Pałacu Poczwórnego Miecza. Gra rozpocznie się bez pałacu, a twoje postępy w nim zostaną zachowane. Zaimportuj ROM GBA w Dane, ROM-y."
 }

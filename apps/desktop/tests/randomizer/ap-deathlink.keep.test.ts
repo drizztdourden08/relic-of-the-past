@@ -103,7 +103,7 @@ describe('the world package version', { tags: ['critical'] }, () => {
     expect(server.of('LocationScouts')).toHaveLength(0);
     expect(parseSlotData(room.slotData)).toEqual({
       kind: 'version',
-      message: msg('randomizer-rotp:notice.refused.world-version', { world: '0.0.9', app: AP_WORLD_VERSION }),
+      message: msg('randomizer-rotp:notice.refused.world-older', { world: '0.0.9', app: AP_WORLD_VERSION }),
     });
   });
 });

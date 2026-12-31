@@ -180,6 +180,7 @@
   "home.saves.title": "Zapisy",
   "home.session.active": "Aktywna",
   "home.session.error": "Błąd",
+  "home.session.error-why": "Błąd: {reason}",
   "home.session.idle": "Bezczynna",
   "home.session.not-started": "Nierozpoczęta",
   "home.session.reconnecting": "Ponowne łączenie...",

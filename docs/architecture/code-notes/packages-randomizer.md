@@ -970,6 +970,8 @@ The world is rebuilt from the placement's own frozen record and the locations ar
 
 `heldItems` is what the player holds. A gift from another world, a cheat grant, or a pickup whose location was never detected all put an item in hand that no completed location accounts for. Each item is a floor over what the completed locations gave, never an addition: a crystal in hand is the same crystal its finished dungeon handed over (adding them once read four crystals as eight). Listed twice means at least two are held, which is how a counted item such as a small key is handed over. `completedCheckIds` lets the acts among the completed checks be read as acts (`events/`); absent means no record is attached and every act falls back to the capability that would perform it. `computePlacementAvailability` is the availability half alone.
 
+Three marks travel in the held list beside the items, because a set of item ids cannot say how many. `held-hearts:` is the heart count. `held-bottles:` is the number of bottles in the save, whatever they hold, and replaces every other bottle count. `held-gift:` is one item another world sent: it adds a copy, because no location of this world accounts for it. A gift that the save already names as held is not added twice, so a crystal stays one crystal.
+
 ## packages/randomizer/src/public-api/
 
 Each folder is one concept of the package's public surface, and the package `index.ts` only star re-exports them. The split exists to keep the entry barrel under the barrel line cap, so a name moves between folders without changing what the package exports. Add a new export to the folder of its concept, and add a folder when a concept has none. The folders are `delivery`, `overrides`, `placement`, `world-model`, `world-options` and `world-progression`; the three `world-` folders re-export the world model.
@@ -2107,6 +2109,15 @@ The helpers as rules, for the tables to write with: each asks the state helper o
 
 Every helper a rule tree may name, by name. The primitives are the questions only code can answer; the rest (the gear and combat helpers) carry their own expansion, so an exporter can inline them down to primitive ops. `primitiveHelperNames` lists the helpers with no expansion: what another implementation of the rules must write itself.
 
+## packages/randomizer/src/world/rules/maze-rules/
+
+The race through the maze starts on the house side only. Link has to touch the woman from her right side, the side of the brothers' west door. Whoever stands inside the maze cannot pass her: each touch puts him back where he stood, on foot, in a dash and with the cape on. Two passages lead to the region of the maze without that door:
+
+- The mirror spot. In the dark twin Link can stand below the place of the house door (world pixel 424, 2944). He lands on the house side and the clock starts when he touches the woman, so this passage counts in full.
+- The clip from the cliff in Kakariko (the trick `desert-clip`). It ends inside the maze. With the setting "only in time" the find stays with the man, so the clip leads nowhere and its rule is `never`. With a free find it still counts for the find. With moved entrances it never counts for the west door, which only opens through one of the other passages.
+
+Both rules belong to one seed, not to the exported world: `rule-changes-of.ts` sends them along in the player's file, as it does for moved entrances. The world file stays the same, so its version does not rise and running rooms go on.
+
 ## packages/randomizer/src/world/rules/pond-demands.ts
 
 A pond rung is a ladder, and this is the rule that says so. Rung k asks for three things: the pond reachable (its region rule, already registered), rung k-1 taken, and its own demand payable. The middle one is what a ladder means: to stand at rung k the player must have made every throw before it, so rung k carries the demands of rungs 0 to k, AND-composed in rung order. That is the same reading the wallet overlay already makes of a rupee ladder, widened to every currency a demand can name. Every currency is read by the shop's own price rule, so a bomb demand at a pond and a bomb price on a shelf ask for the same thing. An item demand also locks its own rung against the item it names: a rung reachable only by holding item X cannot be the rung that hands X over.
@@ -2179,6 +2190,8 @@ The seed table: every value a seeded rule reads, as one world settled it. The ru
 ## packages/randomizer/src/world/rules/seeded-price/
 
 A price as a seeded tree: the rule the shop price writes for one price, with the price itself read off the world's seed table. The tree branches on the currency the table holds and reads the amount, the item or the bottle content from it, so one tree stands for every price a seed may roll, and a `none` currency asks nothing, which is what a slot with no price reads as. Each branch is the literal rule the plain price tree writes for that currency, so a table holding price P answers exactly as the plain tree for P does. `seedKey` names the seed-table entries this game's seeded rules read; `priceField` names the fields one price spreads over, each under the price's own prefix. The counted currencies are each read by the helper their capacity answers to. The bottle branch asks for the vessels, then the seller of a content that is bought.
+
+A price that asks for an item asks to see it, so holding it is enough. `has` means held and usable, and an item that spends magic is not usable on an empty magic bar. The tracker's world (`pricesAskHeld`) therefore counts such an item as held (`shown-item-node.ts`). The fill keeps the stricter `has`: the same seed number still makes the same seed, and the world file for Archipelago does not change.
 
 ## packages/randomizer/src/world/rules/shop-prices/
 

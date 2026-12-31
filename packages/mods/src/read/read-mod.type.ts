@@ -8,6 +8,7 @@ interface FoundMod {
   id: string;
   manifest: ModManifest;
   app: string | null;
+  rules: string | null;
   pages: Readonly<Record<string, string>>;
   texts: ModTexts;
 }

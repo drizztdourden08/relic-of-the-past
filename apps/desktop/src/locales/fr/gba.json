@@ -1,6 +1,6 @@
 {
   "title": "GBA",
-  "intro": "Ce que la version Game Boy Advance a changé. Tout est désactivé tant que vous ne l'activez pas.",
+  "intro": "Ce que la version Game Boy Advance a changé. Chaque changement est une option à part.",
   "search": "Chercher dans les différences",
   "empty": "Aucune différence ne correspond.",
   "preset.label": "Tout à la fois",
@@ -30,7 +30,7 @@
   "choice.master": "Avec l'Épée de Légende",
   "choice.start": "Dès le début",
   "extraDungeon.label": "Palais de l'Épée de Quatre",
-  "extraDungeon.description": "Le donjon supplémentaire avec ses quatre boss, les Dark Link et sa propre fin. L'entrée se trouve sur la Pyramide.",
+  "extraDungeon.description": "Le donjon supplémentaire de la Pyramide, avec ses propres boss et sa fin.",
   "lumberjackRiddles.label": "Énigmes du bûcheron",
   "lumberjackRiddles.description": "Dix énigmes pour le Filet à insectes, avec le panier et les sculptures dans la maison de Link.",
   "swordTechnique.label": "Tourbillon ouragan",

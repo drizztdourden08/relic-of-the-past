@@ -86,7 +86,8 @@ typedef struct GroveState {
 #define g_grove ((GroveState *)(g_ram + 0x1fe20))
 
 enum { kGrove_One = 1024,
-       kGrove_Price = 20 };  // of a game while the seed names no other
+       kGrove_Price = 20,    // of a game while the seed names no other
+       kGrove_MostRupees = 9999 };  // the most a wallet can ever hold
 
 // When a host comes: at once, with the flute, or once its bird is awake.
 enum { kGroveOpens_Start,
@@ -153,8 +154,8 @@ bool GameHook_GroveHostIsAway(int k);
 // grove_host.c: runs the host. Call site: sprite_main.c, the handler of type 0xB8.
 void GameHook_GroveHost(int k);
 
-// grove_talk.c. The digits of a number are fixed; the zeros in front are taken out of the loaded text
-// (called by GameHook_CutContentText).
+// grove_talk.c. A baked line holds three digits; the loaded text gets a fourth one, or loses the zeros
+// in front (called by GameHook_CutContentText).
 bool Grove_HasLines(void);
 void Grove_Say(int line);
 void Grove_SayNumber(int line, int number);
@@ -207,6 +208,7 @@ int Grove_LinkY(void);
 
 // grove_stage.c: one list of pictures a frame, drawn back to front around Link.
 void Grove_StageBegin(void);
+void Grove_Figure(int z);
 void Grove_Picture(int x, int y, int z, uint8 tile, uint8 flags);
 void Grove_Shadow(int x, int y, bool large);
 void Grove_Small(int x, int y, int z, uint8 tile, uint8 flags);
@@ -233,5 +235,7 @@ void Grove_NoteBest(bool dark, int rounds);
 bool Grove_FirstWin(bool dark);
 void Grove_CountTry(bool dark);
 void Grove_Pay(int rupees);
+// The most a won game may be worth: what the wallet holds, and never less than the stake.
+int Grove_MostWon(int stake);
 
 #endif  // GROVE_H

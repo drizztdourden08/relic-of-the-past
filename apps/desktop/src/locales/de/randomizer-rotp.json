@@ -220,7 +220,9 @@
   "notice.refused.slot-data": "Sitzung abgelehnt: Die Slot-Daten fehlen oder passen nicht zu dieser Welt",
   "notice.refused.other-room": "Dieser Spielstand gehört zu einem anderen Archipelago-Raum",
   "notice.refused.no-data-package": "Das Datenpaket des Servers hat keinen Eintrag für {game}",
-  "notice.refused.world-version": "Die Version {world} des Weltpakets passt nicht zu dieser App ({app}). Generiere das Spiel neu mit dem Paket, das diese App speichert.",
+  "notice.refused.world-older-release": "Dieser Raum wurde mit Weltversion {world} erstellt. Diese Version des Spiels braucht {app}. Spiele den Raum mit Relic of the Past v{release} zu Ende, oder lass einen neuen Raum erstellen.",
+  "notice.refused.world-older": "Dieser Raum wurde mit Weltversion {world} erstellt. Diese Version des Spiels braucht {app}. Spiele den Raum mit der Version von Relic of the Past zu Ende, für die er erstellt wurde, oder lass einen neuen Raum erstellen.",
+  "notice.refused.world-newer": "Dieser Raum wurde mit Weltversion {world} erstellt. Diese Version des Spiels kennt {app}. Aktualisiere Relic of the Past, um darin zu spielen.",
   "notice.death.sent": "Dein Tod wurde an den Raum gesendet.",
   "notice.death.took-you": "{player} ist gestorben und hat dich mitgerissen.",
   "notice.death.while-down": "{player} ist gestorben (schon am Boden)",
@@ -258,5 +260,9 @@
   "gba.files-missing": "Dieser Seed enthält die Rätsel oder den Bienenladen der GBA-Version, und die Dateien dafür fehlen. Importiere unter Daten, ROMs ein GBA-ROM.",
   "gba.vanilla-safe": "Dieser Seed enthält Änderungen der GBA-Version, und in diesem Profil ist \"Original-sicher\" an. Schalte \"Original-sicher\" aus.",
   "palace.files-missing": "Dieser Seed enthält den Palast des Schwerts der Vier, und die Dateien dafür fehlen. Importiere unter Daten, ROMs ein GBA-ROM.",
-  "palace.vanilla-safe": "Dieser Seed enthält den Palast des Schwerts der Vier, und in diesem Profil ist \"Original-sicher\" an. Schalte \"Original-sicher\" aus."
+  "palace.vanilla-safe": "Dieser Seed enthält den Palast des Schwerts der Vier, und in diesem Profil ist \"Original-sicher\" an. Schalte \"Original-sicher\" aus.",
+  "palace.state.files-missing": "Dieser Spielstand entstand im Palast des Schwerts der Vier, und die Dateien dafür fehlen. Importiere unter Daten, ROMs ein GBA-ROM und lade ihn dann erneut.",
+  "palace.state.off": "Dieser Spielstand entstand im Palast des Schwerts der Vier, und der Palast ist in diesem Profil aus. Schalte ihn in den Einstellungen auf der Seite GBA ein und lade den Spielstand dann erneut.",
+  "palace.state.vanilla-safe": "Dieser Spielstand entstand im Palast des Schwerts der Vier, und in diesem Profil ist \"Original-sicher\" an. Schalte \"Original-sicher\" aus und lade ihn dann erneut.",
+  "palace.file.files-missing": "Die Dateien für den Palast des Schwerts der Vier fehlen. Das Spiel startet ohne den Palast, dein Fortschritt dort bleibt erhalten. Importiere unter Daten, ROMs ein GBA-ROM."
 }

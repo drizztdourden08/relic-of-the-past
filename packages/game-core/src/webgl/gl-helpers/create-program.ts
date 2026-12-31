@@ -1,7 +1,9 @@
 /* @layer bridge-wasm @kind logic */
+import { buildsInBackground, queueProgram } from '../program-build';
 import { createShader } from './create-shader';
 
 const createProgram = (gl: WebGLRenderingContext, vertSrc: string, fragSrc: string, label = '[WebGL]'): WebGLProgram | null => {
+  if (buildsInBackground(gl)) return queueProgram({ gl, vert: vertSrc, frag: fragSrc, label });
   const vert = createShader(gl, gl.VERTEX_SHADER, vertSrc, label);
   const frag = createShader(gl, gl.FRAGMENT_SHADER, fragSrc, label);
   if (!vert || !frag) return null;

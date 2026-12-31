@@ -5,6 +5,7 @@ import { checkSignal } from '@drizztdourden08/brock-randomizer/session';
 import { subscribeGameState } from '@rotp/game-core';
 import { onActiveNamesChanged } from '@app/game/record-text/on-active-names-changed';
 import { onFiredLocation, subscribeSessionStore } from '@app/game/randomizer-client';
+import { onGiftsChanged } from '@app/game/randomizer-client/server-gifts';
 import { onCompletedChecksChanged, onEventStatusChanged, onInventoryChanged } from '@app/game/tracker';
 import { useBottleMarksStore } from '@app/stores/bottle-marks-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
@@ -28,7 +29,7 @@ const sessionSource = (): SharedStore<SessionSlice> => sliceSource(readSessionSl
 ]);
 
 const trackerSource = (): SharedStore<TrackerSlice> => sliceSource(readTrackerSlice, [
-  onInventoryChanged, onCompletedChecksChanged, onEventStatusChanged, onFiredLocation,
+  onInventoryChanged, onCompletedChecksChanged, onEventStatusChanged, onFiredLocation, onGiftsChanged,
   subscribeSessionStore, subscribeGameState, checkSignal.subscribe, useLeftOpenStore.subscribe,
   useBottleMarksStore.subscribe,
 ]);
@@ -44,8 +45,8 @@ const shareGameWithWidgets = (): void => {
   shareWithWidgets(trackerSource(), { kind: MIRROR_SLICE.tracker, pick: steadySlice<TrackerSlice>() });
   shareWithWidgets(usePathGuideStore, {
     kind: MIRROR_SLICE.path,
-    pick: ({ target, news, screens, palace, trick, landing, hiddenBy, hasWay }): PathGuideShown => (
-      { target, news, screens, palace, trick, landing, hiddenBy, hasWay }),
+    pick: ({ target, tricks, news, screens, palace, trick, landing, hiddenBy, step, hasWay }): PathGuideShown => (
+      { target, tricks, news, screens, palace, trick, landing, hiddenBy, step, hasWay }),
   });
   shareWithWidgets(useToldStore, {
     kind: MIRROR_SLICE.told, pick: ({ named, kinds, looks, isFinished }): ToldFacts => ({ named, kinds, looks, isFinished }),

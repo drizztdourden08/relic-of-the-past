@@ -22,6 +22,7 @@
   "off.experimental": "Ative os recursos experimentais para usar mods.",
   "stop.fault": "Parado, o código falhou: {detail}",
   "stop.silent": "Parado, não respondeu por 10 segundos.",
+  "stop.too-slow": "Parado, as regras demoraram demasiado.",
   "problem.no-manifest": "Falta o mod.json.",
   "problem.not-json": "Um arquivo não é JSON válido: {detail}",
   "problem.newer": "Feito para uma versão mais nova do aplicativo: {detail}",
