@@ -1,0 +1,38 @@
+/* @layer renderer-other @kind hook */
+import { useEffect } from 'react';
+import { useProfilesStore } from '@drizztdourden08/brock-react';
+import { getGameState, modMemorySource, subscribeGameState } from '@rotp/game-core';
+import { log } from '@app/log-bus';
+import { useModsStore } from '@app/stores/mods-store';
+import { memoryOfRules } from './memory-of-rules';
+import { rulesNow } from './rules-now';
+import type { WantedRules } from './rules.type';
+import { startRules } from './start-rules';
+import { syncRules } from './sync-rules';
+import { wantedRules } from './wanted-rules';
+
+const wantedNow = (): WantedRules[] =>
+  wantedRules({ ...useModsStore.getState(), order: useProfilesStore.getState().active?.mods ?? [] });
+
+const report = (error: unknown): void => { log.app(`The rules of the mods did not start: ${String(error)}`, 'error'); };
+
+const useModRules = (runsCode: boolean): void => {
+  const order = useProfilesStore((state) => state.active?.mods);
+  const { running, found, values } = useModsStore();
+
+  useEffect(() => {
+    if (runsCode && getGameState().status === 'running') syncRules(wantedNow()).catch(report);
+  }, [runsCode, order, running, found, values]);
+
+  useEffect(() => {
+    if (!runsCode) return undefined;
+    modMemorySource.take = memoryOfRules;
+    return subscribeGameState(({ status }) => {
+      if (status !== 'running') return;
+      rulesNow.running = null;
+      startRules(wantedNow(), () => null).catch(report);
+    });
+  }, [runsCode]);
+};
+
+export { useModRules };

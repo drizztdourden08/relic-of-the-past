@@ -44,7 +44,14 @@ const createHookDispatcher = ({ order, game, frame: firstFrame = 0, onStop, onTo
     wanted: () => (running.length === 0 ? 0 : hooks.reduce((bits, [, bit]) => (rowsOf.get(bit)?.rows.length ? bits | bit : bits), HOOK_BITS.frame)),
     sprites: () => [...new Set(rowsOf.get(HOOK_BITS.sprite)?.rows.flatMap(({ box }) => [...box.sprites]))],
     frame: () => frame,
-    notes: () => Object.fromEntries(running.map(({ modId, box }) => [modId, box.note()])),
+    notes: () => Object.fromEntries(running.flatMap((row) => {
+      try {
+        return [[row.modId, row.box.note()]];
+      } catch (error) {
+        stop(row, 'fault', error instanceof Error ? error.message : String(error));
+        return [];
+      }
+    })),
   };
 };
 

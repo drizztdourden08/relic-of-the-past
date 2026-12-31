@@ -31,6 +31,7 @@ interface RulesBox {
   run: (call: RuleCall) => RuleAnswer;
   steps: () => number;
   note: () => string;
+  change: (settings: RuleSettings) => void;
 }
 
 export type { RuleAnswer, RuleCall, RuleHook, RuleMessage, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes };

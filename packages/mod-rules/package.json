@@ -8,8 +8,5 @@
   "exports": {
     ".": "./src/index.ts",
     "./package.json": "./package.json"
-  },
-  "dependencies": {
-    "quickjs-wasi": "3.10.0"
   }
 }

@@ -45,5 +45,8 @@ export {
   pathHasSprite, readPathAsLink, readPathBird, readPathCameFrom, readPathCover, readPathField, readPathHud, readPathLayout, readPathRoomSecret, readPathSave, setPathView,
 } from '../../path-view';
 export type { PathCameFrom, PathCover } from '../../path-view';
+export { connectModHooks } from '../../bridge/mods/connect-mod-hooks';
+export { disconnectModHooks } from '../../bridge/mods/disconnect-mod-hooks';
+export { modGameMemory } from '../../bridge/mods/mod-game-memory';
 export { openWorldBits, wasmSetOpenWorld } from '../../bridge/open-world';
 export type { OpenWorldSwitch } from '../../bridge/open-world';

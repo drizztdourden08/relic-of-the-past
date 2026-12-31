@@ -59,9 +59,15 @@ const openRulesBox = ({ module, code, seed, settings, note }: RulesBoxInput): Ru
     steps: () => STEPS_PER_FRAME - engine.stepsLeft(),
     note: () => {
       engine.allowSteps(STEPS_TO_LOAD);
+      frameOfSteps = -1;
       const text = read(save);
       if (new TextEncoder().encode(text).length > MOST_NOTE_BYTES) throw new RuleError(`The memory of the rules is larger than ${MOST_NOTE_BYTES} bytes.`);
       return text;
+    },
+    change: (values) => {
+      engine.allowSteps(STEPS_TO_LOAD);
+      frameOfSteps = -1;
+      give(set, JSON.stringify(values));
     },
     run: ({ hook, value, about, frame, game: outside }) => {
       if (stopped !== null) return stopped;

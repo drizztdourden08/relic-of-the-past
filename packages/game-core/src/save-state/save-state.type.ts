@@ -7,6 +7,11 @@ interface KnownFormat {
   note: string;
 }
 
+interface StateStampMods {
+  frame: number;
+  memory: Readonly<Record<string, string>>;
+}
+
 interface StateStamp {
   v: 1;
   app: string;
@@ -14,10 +19,11 @@ interface StateStamp {
   at: number;
   dialog?: string;
   run?: StateStampRun;
+  mods?: StateStampMods;
 }
 
 type Loadability =
   | { ok: true; stamp: StateStamp }
   | { ok: false; stamp: StateStamp | null; reason: 'format-mismatch' | 'not-a-state'; message: string };
 
-export type { KnownFormat, Loadability, StateStamp };
+export type { KnownFormat, Loadability, StateStamp, StateStampMods };

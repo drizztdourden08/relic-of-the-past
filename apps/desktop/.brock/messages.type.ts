@@ -7474,6 +7474,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:off.experimental': Record<never, never>;
     'mods:stop.fault': { detail: string | number };
     'mods:stop.silent': Record<never, never>;
+    'mods:stop.too-slow': Record<never, never>;
     'mods:problem.no-manifest': Record<never, never>;
     'mods:problem.not-json': { detail: string | number };
     'mods:problem.newer': { detail: string | number };

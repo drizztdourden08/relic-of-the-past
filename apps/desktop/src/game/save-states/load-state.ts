@@ -9,6 +9,7 @@ import { notifyStateLoaded } from '@app/randomizer/rotp-randomizer/notify-state-
 import { restoreMusicPosition } from '../msu-save-glue';
 import { noteStateLoaded, stateLoadRefused } from '../run';
 import { resumeDialogAfterLoad } from '../state-dialog';
+import { restoreRules } from '@app/mods/rules/restore-rules';
 
 const loadSlot = async (slot: number): Promise<boolean> => {
   log.app(`[LoadState] loadState(${slot}) called`);
@@ -53,6 +54,7 @@ const loadSlot = async (slot: number): Promise<boolean> => {
 
     reassertLiveFlagsAfterLoad();
     resumeDialogAfterLoad(mod, verdict.stamp);
+    restoreRules(verdict.stamp.mods ?? null);
     notifyStateLoaded();
     reassertAfterSaveLoad();
     markStateLoaded();

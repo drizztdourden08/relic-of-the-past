@@ -6,6 +6,7 @@ import { useModsStore } from '@app/stores/mods-store';
 import { modsOffReason } from './mods-off-reason';
 import { readMods } from './read-mods';
 import { syncMods } from './sync-mods';
+import { useModRules } from '../rules/useModRules';
 import { useSentToWindows } from './useSentToWindows';
 import { wantedMods } from './wanted-mods';
 
@@ -20,6 +21,7 @@ const useModsRuntime = (): void => {
   const on = profile?.mods;
 
   useSentToWindows();
+  useModRules(kind === 'main');
 
   useEffect(() => { useModsStore.setState({ language: locale.slice(0, 2) }); }, [locale]);
 

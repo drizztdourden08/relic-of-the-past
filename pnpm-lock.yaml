@@ -351,6 +351,9 @@ importers:
       '@rotp/languages':
         specifier: workspace:*
         version: link:../../packages/languages
+      '@rotp/mod-rules':
+        specifier: workspace:*
+        version: link:../../packages/mod-rules
       '@rotp/mods':
         specifier: workspace:*
         version: link:../../packages/mods
@@ -432,6 +435,9 @@ importers:
       prism-react-renderer:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)
+      quickjs-wasi:
+        specifier: 3.10.0
+        version: 3.10.0
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -952,11 +958,7 @@ importers:
         specifier: workspace:*
         version: link:../roms
 
-  packages/mod-rules:
-    dependencies:
-      quickjs-wasi:
-        specifier: 3.10.0
-        version: 3.10.0
+  packages/mod-rules: {}
 
   packages/mods:
     dependencies:
