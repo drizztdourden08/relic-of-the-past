@@ -134,7 +134,7 @@
   "lighterColors.label": "Lighter colors",
   "lighterColors.description": "The whole game in lighter colors.",
   "handheldItemColors.label": "Other item colors",
-  "handheldItemColors.description": "In the Vanilla HUD and its item menu, the Hammer, boots, swords and a few other items have the colors of the second cartridge.",
+  "handheldItemColors.description": "In the Original HUD and its item menu, the Hammer, boots, swords and a few other items have the colors of the second cartridge.",
   "plainHands.label": "Gloves do not color the hands",
   "plainHands.description": "Link's hands keep their color with the Power Glove and the Titan's Mitt.",
   "bunnyKeepsMail.label": "Bunny keeps the mail color",
