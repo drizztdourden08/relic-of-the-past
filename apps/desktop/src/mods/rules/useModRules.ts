@@ -17,6 +17,12 @@ const wantedNow = (): WantedRules[] =>
 
 const report = (error: unknown): void => { log.app(`The rules of the mods did not start: ${String(error)}`, 'error'); };
 
+const startAfresh = async (): Promise<void> => {
+  rulesNow.running = null;
+  await savedMemory.load();
+  await startRules(wantedNow(), () => null);
+};
+
 const useModRules = (runsCode: boolean): void => {
   const order = useProfilesStore((state) => state.active?.mods);
   const { running, found, values } = useModsStore();
@@ -30,8 +36,7 @@ const useModRules = (runsCode: boolean): void => {
     modMemorySource.take = memoryOfRules;
     return subscribeGameState(({ status }) => {
       if (status !== 'running') return;
-      rulesNow.running = null;
-      savedMemory.load().then(() => startRules(wantedNow(), () => null)).catch(report);
+      startAfresh().catch(report);
     });
   }, [runsCode]);
 };

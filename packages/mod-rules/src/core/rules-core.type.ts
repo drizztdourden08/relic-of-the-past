@@ -13,4 +13,4 @@ interface ModHooks {
   answer: ModHookAnswer;
 }
 
-export type { ModHookAnswer, ModHooks, RulesCore };
+export type { ModHooks, RulesCore };
