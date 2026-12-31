@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A7CdOJ/cNTGLO0hwYlhMvBF0ldsia0ES8zTFSu3LSdw=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-stJj3v450C2csZ6B09ifqTyv/iM36FMpGYvGC8Wx1uY=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
 <style>
 html { color-scheme: dark; accent-color: var(--c-primary); }
 html, body { height: 100%; }
@@ -17,6 +17,8 @@ button.primary { background: var(--c-primary); border-color: var(--c-primary-bri
 <body>
 <script>
 (() => {
+  Object.getOwnPropertyNames(globalThis).filter((name) => /^(webkit)?RTC/.test(name)).forEach((name) => delete globalThis[name]);
+
   const addressOf = (code) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
   const errorText = (error) => String(error?.stack ?? error).slice(0, 2000);
   const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
