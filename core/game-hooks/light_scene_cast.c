@@ -6,6 +6,7 @@
 // player's own builder marks his body, and his sword, shield and shadow are the unowned entries of the
 // twelve that builder writes.
 #include "game_hooks_internal.h"
+#include "light_blades.h"
 #include "light_parts.h"
 #include "light_scene.h"
 #include "light_scene_bodies.h"
@@ -187,6 +188,10 @@ void LightCast_Begin(Ppu *ppu) {
     if (!is_link && LightPrice_Is(owner, entry->y)) continue;
     const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0, kLightBody_Whole) : NumberOf(owner[0], owner[1], owner[3], LightBodies_Of(slot));
     if (number != kLightCast_None && LightBodies_Height(slot) >= 0) s_cast[number - 1].height = (int16)LightBodies_Height(slot);
+    if (is_link && LightBlades_AreHidden(entry)) {
+      Hide(ppu, slot);
+      continue;
+    }
     if (IsOval(entry, owner)) {
       if (number != kLightCast_None) {
         const int size = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2 + 1)) & 1 ? 16 : 8;

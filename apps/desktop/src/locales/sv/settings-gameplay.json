@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Trackers, aviseringar och pausmenyn visar namnen från profilens namnpaket, när ett namn finns på appens språk. Av visar de vanliga namnen.",
   "section.extra-games.title": "Nya spel",
   "grove-games.label": "Spel i gläntan",
-  "grove-games.description": "Två nya spel där flöjtpojken satt, när flöjten har vaknat: hans pappa har en boll till dig i Ljusa världen, och översittaren gömmer sin vän i Mörka världen. I en seed bestämmer randomizerns val."
+  "grove-games.description": "Två nya spel där flöjtpojken satt, när flöjten har vaknat: hans pappa har en boll till dig i Ljusa världen, och översittaren gömmer sin vän i Mörka världen. I en seed bestämmer randomizerns val.",
+  "tracker-hides.label": "Dölj oupptäckta föremål",
+  "tracker-hides.description": "Spåraren visar ett föremål när spelet har berättat om det. Av visar den vad som ligger i varje kontroll i en seed.",
+  "tracker-hides-to.label": "Det som syns",
+  "tracker-hides-to.description": "Hur mycket spåraren berättar medan den döljer oupptäckta föremål."
 }

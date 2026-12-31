@@ -29,5 +29,18 @@
   "openFailed.unknown": "このファイルを使用または保存できませんでした。",
   "runRefused.stateSave": "このプロファイルのランのルールでは、ステートをセーブできません。",
   "runRefused.stateLoad": "このプロファイルのランのルールでは、ステートを読み込めません。",
-  "runRefused.turbo": "このプロファイルのランのルールでは、ターボを使えません。"
+  "runRefused.turbo": "このプロファイルのランのルールでは、ターボを使えません。",
+  "seedRefused.message": "ゲームがこのシードの一部を受け付けませんでした：{tables}。そこではチェックが欠けることがあります。新しいシードを作り、このシードを報告してください。",
+  "seedRefused.whole": "ゲームがこのシードを受け付けなかったため、シードなしで動いています。新しいシードを作り、このシードを報告してください。",
+  "seedRefused.table.items": "アイテム",
+  "seedRefused.table.shops": "店",
+  "seedRefused.table.ponds": "妖精の泉",
+  "seedRefused.table.minigames": "ミニゲーム",
+  "seedRefused.table.pots": "つぼ",
+  "seedRefused.table.entrances": "入口",
+  "seedRefused.table.enemies": "敵",
+  "seedRefused.table.hints": "ヒント",
+  "seedRefused.table.start": "最初のアイテム",
+  "seedRefused.table.maze": "迷路レース",
+  "seedRefused.table.dig": "オカリナを掘る場所"
 }

@@ -22,7 +22,6 @@ const authorsGet: Route = {
       author: {
         userId: user.id,
         displayName: user.displayName,
-        avatarUrl: user.avatarUrl,
         joinedAt: user.sites.store?.firstSeenAt ?? user.createdAt,
         installs: published.reduce((sum, item) => sum + item.stats.installs, 0),
         ratingCount,

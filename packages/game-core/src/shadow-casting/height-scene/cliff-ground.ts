@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
+import { fallBetween } from './fall-between';
 import { groundEntries } from './ground-entries';
-import { ABYSS_ENTRIES, ABYSS_PX, BROW_ENTRIES, BROW_PX, LOWEST_CLIFF, SHORE_ENTRIES } from './height-scene.constants';
+import { ABYSS_ENTRIES, ABYSS_PX, BROW_ENTRIES, BROW_PX, FALL_ATTRIBUTE, LOWEST_CLIFF, NO_ENTRY, SHORE_ENTRIES } from './height-scene.constants';
 import type { CliffFaces, CliffSides, LevelCell } from './height-scene.type';
 import { spreadBrow } from './spread-brow';
 import { spreadGround } from './spread-ground';
@@ -11,8 +12,10 @@ import { stairCells } from './stair-cells';
 
 const cliffGround = (area: AreaPixels, tiles: readonly LevelCell[], sides: CliffSides, always: ReadonlySet<number>): CliffFaces => {
   const { cols, width, height, entries } = area, { isStair, isPost } = stairCells(area, tiles);
+  const isBanked = fallBetween(area, (cell) => tiles[cell] === 'cliff' && area.attributes[cell] !== FALL_ATTRIBUTE);
+  const isFall = (cell: number): boolean => isBanked(cell) || (isBanked(cell - cols) && area.attributes[cell] === FALL_ATTRIBUTE);
   const levels = new Float32Array(width * height), lows = new Float32Array(width * height), highs = new Float32Array(width * height);
-  const cliffs: number[] = [];
+  const cliffs: number[] = [], looks = entries.slice();
   const eachRow = (cell: number, run: (from: number, to: number) => void): void => {
     const start = Math.floor(cell / cols) * TILE_PX * width + (cell % cols) * TILE_PX;
     for (let row = start; row < start + TILE_PX * width; row += width) run(row, row + TILE_PX);
@@ -34,12 +37,13 @@ const cliffGround = (area: AreaPixels, tiles: readonly LevelCell[], sides: Cliff
     const low = sides.low[cell] ?? 0, high = sides.high[cell] ?? 0;
     if (tile === 'cliff' && high - low >= LOWEST_CLIFF) layCliff(cell, low, high);
     else layPlain(cell, tile);
-    if (isPost(cell)) eachRow(cell, (from, to) => isGround.fill(0, from, to));
+    if (isPost(cell) || isFall(cell)) eachRow(cell, (from, to) => isGround.fill(0, from, to));
+    if (isFall(cell)) eachRow(cell, (from, to) => looks.fill(NO_ENTRY, from, to));
   }
-  spreadWall({ levels, lows, highs }, { width, entries, isGround, cliffs });
+  spreadWall({ levels, lows, highs }, { width, entries: looks, isGround, cliffs });
   spreadGround(levels, width, cliffs, isGround);
   const spread = (known: ReadonlySet<number>, wanted: Float32Array, isOwn = false): void =>
-    spreadBrow(levels, { width, cliffs, isBrow: entries.map((entry) => (known.has(entry) ? 1 : 0)), wanted, isOwn, reach: isOwn ? ABYSS_PX : BROW_PX });
+    spreadBrow(levels, { width, cliffs, isBrow: looks.map((entry) => (known.has(entry) ? 1 : 0)), wanted, isOwn, reach: isOwn ? ABYSS_PX : BROW_PX });
   spread(BROW_ENTRIES, highs);
   spread(SHORE_ENTRIES, lows);
   spread(ABYSS_ENTRIES, lows, true);

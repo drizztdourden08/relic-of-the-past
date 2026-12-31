@@ -11,7 +11,7 @@ import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants'
 import type { LitPace } from './useShadowCastingLoop.type';
 
 const useHdWaterLoop = (params: WaterLoopParams): void => {
-  const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, waterCanvasRef, roomWaterRef } = params;
+  const { status, isWanted, canvasKey, canvasRef, pictureNow, shadowCanvasRef, waterCanvasRef, roomWaterRef } = params;
   const rendererRef = useRef<WaterRenderer | null>(null);
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
@@ -34,7 +34,7 @@ const useHdWaterLoop = (params: WaterLoopParams): void => {
     },
     onFrame: ({ renderer, fxCanvas, time }) => {
       const pace = paceRef.current, isLit = shadowCanvasRef.current?.hidden === false;
-      const draw = { renderer, canvas: fxCanvas, picture: fxCanvasRef.current, step: pace.step };
+      const draw = { renderer, canvas: fxCanvas, picture: pictureNow(time), step: pace.step };
       roomWaterRef.current = (plain) => waterOfRoom({ ...draw, plain });
       const isDrawn = drawHdWater({ ...draw, isLit });
       const isResting = waterFeed.scene !== null && pace.step >= PICTURE_STEPS.length;

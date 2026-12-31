@@ -9,7 +9,9 @@ import type { WishPondRungKey } from './wish-pond-rung-keys.type';
 const wishPondRungKeysOf = (profiles: PondProfiles): ReadonlyMap<LocationKey, WishPondRungKey> => {
   const keys = new Map<LocationKey, WishPondRungKey>();
   for (const { instance, pond } of WISH_POND_WATERS) {
-    const { locations } = pondPlanOf(profiles[instance.id], instance);
+    const setting = profiles[instance.id];
+    if (setting.mode === 'vanilla-cost') continue;
+    const { locations } = pondPlanOf(setting, instance);
     locations.forEach((location, rung) => {
       if (POND_LOCATION_SET.has(location)) keys.set(location, { pond, rung });
     });

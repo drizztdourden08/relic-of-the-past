@@ -29,5 +29,18 @@
   "openFailed.unknown": "Appen kunde inte använda filen eller spara den.",
   "runRefused.stateSave": "Körningsreglerna för den här profilen tillåter inte att spara ett läge.",
   "runRefused.stateLoad": "Körningsreglerna för den här profilen tillåter inte att ladda ett läge.",
-  "runRefused.turbo": "Körningsreglerna för den här profilen tillåter inte Turbo."
+  "runRefused.turbo": "Körningsreglerna för den här profilen tillåter inte Turbo.",
+  "seedRefused.message": "Spelet tog inte emot en del av den här seeden: {tables}. Där kan kontroller saknas. Skapa en ny seed och rapportera den här.",
+  "seedRefused.whole": "Spelet tog inte emot den här seeden och körs utan den. Skapa en ny seed och rapportera den här.",
+  "seedRefused.table.items": "föremål",
+  "seedRefused.table.shops": "butiker",
+  "seedRefused.table.ponds": "fédammar",
+  "seedRefused.table.minigames": "minispel",
+  "seedRefused.table.pots": "krukor",
+  "seedRefused.table.entrances": "ingångar",
+  "seedRefused.table.enemies": "fiender",
+  "seedRefused.table.hints": "tips",
+  "seedRefused.table.start": "startföremål",
+  "seedRefused.table.maze": "labyrintloppet",
+  "seedRefused.table.dig": "grävplatsen för flöjten"
 }

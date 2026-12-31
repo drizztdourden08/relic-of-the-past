@@ -306,5 +306,8 @@
   "sprite-picker.group": "スプライトのグループ",
   "setting-block.details": "詳細",
   "setting-block.place": "場所",
-  "setting-block.shared": "すべての場所で同じ設定"
+  "setting-block.shared": "すべての場所で同じ設定",
+  "tracker.kind.important": "重要なもの",
+  "tracker.kind.useful": "便利なもの",
+  "tracker.kind.other": "その他のもの"
 }

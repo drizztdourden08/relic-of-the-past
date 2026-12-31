@@ -1,13 +1,14 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
 import type { RainSound, WeatherRenderer } from '@rotp/game-core';
+import type { PictureNow } from './useHdGround.type';
 
 interface HdWeatherLoopParams {
   status: string;
   isWanted: boolean;
   canvasKey: number;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
-  fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  pictureNow: PictureNow;
   waterCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   weatherCanvasRef: React.RefObject<HTMLCanvasElement | null>;
 }

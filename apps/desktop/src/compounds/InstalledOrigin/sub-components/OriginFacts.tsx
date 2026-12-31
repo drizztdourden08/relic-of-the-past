@@ -8,8 +8,8 @@ const OriginFacts = ({ author, semver, license, updateTo }: OriginFactsProps) =>
 
   return (
     <Flex align="center" gap="sm" wrap className="installed-origin__facts">
-      <Text as="span">{t('compounds:installed-origin.by', { author })}</Text>
-      <Text as="span">·</Text>
+      {author !== '' && <Text as="span">{t('compounds:installed-origin.by', { author })}</Text>}
+      {author !== '' && <Text as="span">·</Text>}
       <Text as="span">{t('compounds:installed-origin.version', { semver })}</Text>
       <Text as="span">·</Text>
       <Text as="span">{license}</Text>

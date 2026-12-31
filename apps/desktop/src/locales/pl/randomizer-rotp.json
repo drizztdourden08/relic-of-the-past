@@ -124,7 +124,6 @@
   "impact.locItems": "{loc} lok. · {items} przedm.",
   "impact.note.unused": "nieużywane",
   "archipelago.not-allowed": "Archipelago wymaga funkcji eksperymentalnych w ustawieniach współtworzenia",
-  "notice.refused.palace-off": "Ten slot zawiera Pałac Poczwórnego Miecza, ale w tym profilu opcja Dodatkowy loch jest wyłączona. Włącz ją w ustawieniach GBA, pozostaw opcję Bezpieczny oryginalny wyłączoną i uruchom grę ponownie.",
   "range.from-to": "od {low} do {high}",
   "pond.name.capacity": "Wróżka z Hylia",
   "pond.name.wishing": "Wodospadowa wróżka",
@@ -254,5 +253,7 @@
   "arena.place": "{place} ({boss})",
   "arena.beaten": "{place}: boss pokonany",
   "arena.beaten-note": "{place}: boss pokonany ({note})",
-  "arena.pedestal": "{place} - Piedestał ({boss})"
+  "arena.pedestal": "{place} - Piedestał ({boss})",
+  "palace.files-missing": "Ten seed zawiera Pałac Poczwórnego Miecza, a jego plików brakuje. Zaimportuj ROM GBA w Dane, ROM-y.",
+  "palace.vanilla-safe": "Ten seed zawiera Pałac Poczwórnego Miecza, a w tym profilu włączona jest opcja Bezpieczny oryginalny. Wyłącz ją."
 }
