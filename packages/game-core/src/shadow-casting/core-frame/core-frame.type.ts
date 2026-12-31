@@ -34,6 +34,7 @@ interface CoreRoom {
   hasTorches: boolean;
   darkness: number;
   original: OriginalRoom | null;
+  colors: Uint16Array;
   tiles: () => AreaTiles;
 }
 
