@@ -39,6 +39,8 @@
   "problem.person-line": "{file}: 行 {line} が lines/en.json にありません。",
   "problem.person-size": "{file}: 絵は {size} ピクセルの PNG でなければなりません。",
   "problem.person-colours": "{file}: 絵の色が {count} 色あります。15 色までです。",
+  "problem.bad-table": "{file}: {detail}",
+  "problem.table-enemy": "{file}: 敵 {type} は変えられません。",
   "problem.unknown-page": "mod.jsonに存在しない設定ページがあります: {detail}",
   "install-file": "ファイルからインストール",
   "install-file.hint": ".rmodファイルをここにドロップするか、クリックして選んでください。",

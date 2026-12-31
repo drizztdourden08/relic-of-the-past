@@ -39,6 +39,8 @@
   "problem.person-line": "{file}: manca la riga {line} in lines/en.json.",
   "problem.person-size": "{file}: l'immagine deve essere un PNG di {size} pixel.",
   "problem.person-colours": "{file}: l'immagine ha {count} colori. Il massimo è 15.",
+  "problem.bad-table": "{file}: {detail}",
+  "problem.table-enemy": "{file}: il nemico {type} non si può modificare.",
   "problem.unknown-page": "mod.json indica una pagina di impostazioni che non esiste: {detail}",
   "install-file": "Installa da un file",
   "install-file.hint": "Trascina qui un file .rmod o fai clic per sceglierne uno.",

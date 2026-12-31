@@ -2,7 +2,7 @@
 const KIND_TEXTS = import.meta.glob<string>('./files/*.md', { eager: true, query: '?raw', import: 'default' });
 
 const KIND_ORDER = [
-  'setting', 'page', 'window', 'command', 'rule', 'room', 'shop', 'person', 'enemy', 'item', 'hud-piece', 'online', 'colours', 'names', 'sprites', 'music', 'character', 'hud-layout', 'language',
+  'setting', 'page', 'window', 'command', 'rule', 'room', 'shop', 'person', 'enemy', 'item', 'tables', 'hud-piece', 'online', 'colours', 'names', 'sprites', 'music', 'character', 'hud-layout', 'language',
 ] as const;
 
 const PACK_FILE: Readonly<Record<string, string>> = {

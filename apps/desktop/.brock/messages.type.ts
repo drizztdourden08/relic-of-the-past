@@ -7575,6 +7575,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:problem.person-line': { file: string | number; line: string | number };
     'mods:problem.person-size': { file: string | number; size: string | number };
     'mods:problem.person-colours': { file: string | number; count: string | number };
+    'mods:problem.bad-table': { file: string | number; detail: string | number };
+    'mods:problem.table-enemy': { file: string | number; type: string | number };
     'mods:problem.unknown-page': { detail: string | number };
     'mods:install-file': Record<never, never>;
     'mods:install-file.hint': Record<never, never>;

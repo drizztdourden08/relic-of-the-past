@@ -39,6 +39,8 @@
   "problem.person-line": "{file}: brakuje wiersza {line} w lines/en.json.",
   "problem.person-size": "{file}: obrazek musi być plikiem PNG o rozmiarze {size} pikseli.",
   "problem.person-colours": "{file}: obrazek ma {count} kolorów. Najwyżej może mieć 15.",
+  "problem.bad-table": "{file}: {detail}",
+  "problem.table-enemy": "{file}: wroga {type} nie można zmienić.",
   "problem.unknown-page": "mod.json podaje stronę ustawień, która nie istnieje: {detail}",
   "install-file": "Zainstaluj z pliku",
   "install-file.hint": "Upuść tutaj plik .rmod albo kliknij, aby go wybrać.",

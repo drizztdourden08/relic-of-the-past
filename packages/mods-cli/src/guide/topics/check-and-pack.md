@@ -8,7 +8,7 @@ rotp-mod new <folder> [--from <kind>] [--id <id>] [--name "<name>"] [--author "<
 rotp-mod check <folder or .rmod> [--json]
 rotp-mod pack <folder> [--out <file>]
 rotp-mod guide [topic] [--all]
-rotp-mod list <names | sprites | songs | rooms | objects | doors | icons | hud-values | hud-pictures> [word]
+rotp-mod list <names | sprites | enemies | songs | rooms | objects | doors | icons | hud-values | hud-pictures> [word]
 rotp-mod draw <drawing.txt> --out <picture.png>
 rotp-mod --help
 rotp-mod --version

@@ -31,6 +31,7 @@ const TOP_FIELDS: Readonly<Record<string, FieldEntry>> = {
   rooms: { about: 'The names of the files `rooms/<name>.json`: new rooms, and rooms of the game you change.', allowed: KEY_WORDS },
   people: { about: 'The names of people and enemies with a picture of their own. Each has two files, `people/<name>.json` and `people/<name>.png`.', allowed: KEY_WORDS },
   items: { about: 'The names of items with a picture of their own. Each has two files, `items/<name>.json` and `items/<name>.png`.', allowed: KEY_WORDS },
+  tables: { about: 'The names of the files `tables/<name>.json`: enemies, prices and drops of the game, changed without code.' },
   'adds.values': { about: 'Values of your own that a HUD piece shows, each with its first value. `app.hud.set` changes them. The type of the first value stays.', allowed: 'names of small letters, digits and `_`, a letter first, 31 at most. A name the HUD has already is refused. Example: `{ "my_count": 0 }`' },
   'adds.settings[].key': { about: 'The name under which your code reads the setting.', allowed: KEY_WORDS },
 };

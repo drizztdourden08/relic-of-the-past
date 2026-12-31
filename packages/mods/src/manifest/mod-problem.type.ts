@@ -19,6 +19,8 @@ type ModProblem =
   | { kind: 'person-line'; file: string; line: string }
   | { kind: 'person-size'; file: string; size: string }
   | { kind: 'person-colours'; file: string; count: number }
+  | { kind: 'bad-table'; file: string; detail: string }
+  | { kind: 'table-enemy'; file: string; type: string }
   | { kind: 'too-large'; detail: string }
   | { kind: 'too-dark'; detail: string }
   | { kind: 'not-a-mod' }

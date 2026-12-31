@@ -1,6 +1,6 @@
 /* @layer packages @kind constants */
 import { REFUSED_SPRITES } from '@rotp/mod-rules/reference';
-import { FILE_ENDINGS, LEFT_OUT_FILES, LEFT_OUT_FOLDERS, MOD_API_VERSION, MOD_LANGUAGES, MOD_LOOK_TOKENS, MOD_NET_KEPT_HEADERS, MOD_NET_METHODS, MOD_SETTINGS_PAGES, TRIAL_FRAMES } from '@rotp/mods/reference';
+import { FILE_ENDINGS, LEFT_OUT_FILES, LEFT_OUT_FOLDERS, MOD_API_VERSION, MOD_LANGUAGES, MOD_LOOK_TOKENS, MOD_NET_KEPT_HEADERS, MOD_NET_METHODS, MOD_SETTINGS_PAGES, PRIZES, SELLERS, SHELF_GOODS, TRIAL_FRAMES } from '@rotp/mods/reference';
 import { APP_VERSION } from '../../facts/app-facts.constants';
 import { hexOf } from '../../reference/hex-of';
 import { typesText } from '../../reference/types-text';
@@ -26,6 +26,8 @@ const LISTS = new Map<string, () => string>([
   ['look', () => codes(MOD_LOOK_TOKENS)],
   ['methods', () => codes(MOD_NET_METHODS)],
   ['kept-headers', () => codes(MOD_NET_KEPT_HEADERS)],
+  ['prices', () => codes([...Object.keys(SHELF_GOODS), ...Object.keys(SELLERS)])],
+  ['prizes', () => codes(PRIZES)],
   ['refused-sprites', () => codes(REFUSED_SPRITES.map(hexOf))],
 ]);
 

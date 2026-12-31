@@ -5,6 +5,7 @@ import type { ModManifest } from '../manifest/mod-manifest.type';
 import type { ModProblem } from '../manifest/mod-problem.type';
 import type { ModItems } from '../items/mod-item.type';
 import type { ModPeople } from '../people/mod-person.type';
+import type { ModTables } from '../tables/mod-tables.type';
 import type { ModRooms } from '../rooms/mod-room.type';
 
 type ModFiles = Pick<FileStore, 'exists' | 'readBytes' | 'readText'>;
@@ -27,6 +28,7 @@ interface FoundMod {
   rooms: ModRooms;
   people: ModPeople;
   items: ModItems;
+  tables: ModTables;
 }
 
 type ReadMod = { ok: true; id: string; mod: FoundMod } | { ok: false; id: string; problem: ModProblem };

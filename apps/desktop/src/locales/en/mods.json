@@ -39,6 +39,8 @@
   "problem.person-line": "{file}: the line {line} is missing in lines/en.json.",
   "problem.person-size": "{file}: the picture must be a PNG with {size} pixels.",
   "problem.person-colours": "{file}: the picture has {count} colours. 15 are the most.",
+  "problem.bad-table": "{file}: {detail}",
+  "problem.table-enemy": "{file}: the enemy {type} cannot be changed.",
   "problem.unknown-page": "mod.json names a settings page that does not exist: {detail}",
   "install-file": "Install from a file",
   "install-file.hint": "Drop a .rmod file here, or click to choose one.",

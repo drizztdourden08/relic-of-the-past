@@ -19,6 +19,7 @@ my-mod/
   people/host.png
   items/charm.json      an item, two files for each name in "items"
   items/charm.png
+  tables/prices.json    a table, one file for each name in "tables"
   picture.png           field "picture"
   texts/en.json         the texts, one file for each language in "texts"
   texts/de.json
