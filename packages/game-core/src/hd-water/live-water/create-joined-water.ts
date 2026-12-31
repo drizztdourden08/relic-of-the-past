@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { areaTilesNow, isLandLoading, landsAround, layersReady } from '../../fluid/place-tiles';
 import { samePictures } from '../../land-builder';
+import { STILL_WORDS } from '../../land-builder/land-builder.constants';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { rectShared, SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
@@ -20,6 +21,8 @@ const isSameArea = ({ words, pictures, palette, cols, rows }: WaterArea, tiles: 
   return samePictures(pictures, tiles);
 };
 
+const hasMovedOn = ({ moving }: WaterArea, { vram, tileBase }: AreaTiles): boolean => moving?.some((word, at) => word !== vram[tileBase + STILL_WORDS + at]) ?? false;
+
 const isWithin = ({ home: [left, top], cols, rows }: WaterArea, window: Rect): boolean => rectShared(window, { left, top, right: left + cols * TILE_PX, bottom: top + rows * TILE_PX }) !== null;
 
 const createJoinedWater = (): JoinedWater => {
@@ -27,8 +30,10 @@ const createJoinedWater = (): JoinedWater => {
 
   const learn = (area: number, tiles: AreaTiles | null): void => {
     const before = known.get(area);
-    if (!tiles || (before && isSameArea(before, tiles))) return;
-    known.set(area, readWaterArea(area, tiles));
+    if (!tiles) return;
+    const isSame = before !== undefined && isSameArea(before, tiles);
+    if (isSame && !hasMovedOn(before, tiles)) return;
+    known.set(area, readWaterArea(area, tiles, isSame));
     now.version += 1;
   };
 
