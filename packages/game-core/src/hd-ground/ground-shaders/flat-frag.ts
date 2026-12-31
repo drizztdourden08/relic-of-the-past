@@ -2,8 +2,9 @@
 import { DIRT_TONE } from './dirt-tone';
 import { GROWTH_HEAD } from './growth-head';
 import { SEAM_TONE } from './seam-tone';
+import { STUB_TONE } from './stub-tone';
 
-const FLAT_FRAG = `${GROWTH_HEAD}${DIRT_TONE}${SEAM_TONE}
+const FLAT_FRAG = `${GROWTH_HEAD}${DIRT_TONE}${SEAM_TONE}${STUB_TONE}
 int placeTone(ivec2 world) {
   float slow = slowAt(world);
   return landAt(world) == BROW ? (slow > 0.52 ? B0 : B1) : toneOf(slow);
@@ -44,6 +45,13 @@ void main() {
     return;
   }
   if (isRimAt(world, field.r)) { put(isRimAt(world, field.r - 0.06) ? G3 : G2); return; }
+  if (kind == STUB) {
+    tone = strewnTone(world);
+    if (tone < 0) tone = stubbleTone(world);
+    if (tone < 0) put(stubGround(world));
+    else putRaised(tone);
+    return;
+  }
   if (kind != BROW) tone = crumbTone(world);
   if (tone >= 0) { putRaised(tone); return; }
   put(meadowTone(world));

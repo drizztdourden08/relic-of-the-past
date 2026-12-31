@@ -13,6 +13,13 @@ interface EdgeGlowLoopParams {
   setBufSize: (s: BufferSize) => void;
 }
 
+interface GlowFrame {
+  renderer: EdgeGlowRenderer;
+  gameCanvas: HTMLCanvasElement;
+  fxCanvas: HTMLCanvasElement;
+  time: number;
+}
+
 interface FadeState {
   prevBlackLeft: number;
   prevBlackRight: number;
@@ -23,4 +30,4 @@ interface FadeState {
   lastTime: number;
 }
 
-export type { EdgeGlowLoopParams, FadeState };
+export type { EdgeGlowLoopParams, FadeState, GlowFrame };
