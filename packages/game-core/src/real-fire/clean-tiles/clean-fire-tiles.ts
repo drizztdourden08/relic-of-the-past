@@ -1,9 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { decodeTile, tileHash } from '../../shadow-casting/area-tiles';
 import { cleanTile } from './clean-tile';
-import { ANIMATED_FROM, ANIMATED_TO, CLEAN_TILES, TILE_WORDS } from './clean-tiles.constants';
-
-const ROWS_OF = new Map(CLEAN_TILES.flatMap(({ frames, rows }) => frames.map((frame) => [frame, rows] as const)));
+import { ANIMATED_FROM, ANIMATED_TO, ROWS_OF, TILE_WORDS } from './clean-tiles.constants';
 
 const cleanFireTiles = (vram: Uint16Array, tileBase: number): (() => void) => {
   const before: { start: number; words: Uint16Array }[] = [];

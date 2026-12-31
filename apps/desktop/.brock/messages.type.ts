@@ -3286,6 +3286,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
     'data-manager:settings-sections.label.hd-weather': Record<never, never>;
     'data-manager:settings-sections.label.rain-showers': Record<never, never>;
+    'data-manager:settings-sections.label.flame-style': Record<never, never>;
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
@@ -12461,6 +12462,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.pictureParts.magicLight': Record<never, never>;
     'search-words:setting.pictureParts.swordGlow': Record<never, never>;
     'search-words:setting.pictureParts.realFire': Record<never, never>;
+    'search-words:setting.flameStyle': Record<never, never>;
     'search-words:setting.pictureParts.darkWorldColors': Record<never, never>;
     'search-words:setting.pictureParts.airLight': Record<never, never>;
     'search-words:setting.pictureParts.waterOpen': Record<never, never>;
@@ -13225,6 +13227,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:sword-glow.description': Record<never, never>;
     'settings-improvements:real-fire.label': Record<never, never>;
     'settings-improvements:real-fire.description': Record<never, never>;
+    'settings-improvements:flame-style.label': Record<never, never>;
+    'settings-improvements:flame-style.description': Record<never, never>;
+    'settings-improvements:flame-style.pixel': Record<never, never>;
+    'settings-improvements:flame-style.modern': Record<never, never>;
     'settings-improvements:dark-world-colors.label': Record<never, never>;
     'settings-improvements:dark-world-colors.description': Record<never, never>;
     'settings-improvements:air-light.label': Record<never, never>;

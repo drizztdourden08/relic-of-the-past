@@ -105,6 +105,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   postProcessingShadows: false,
   hdWeather: false,
   rainShowers: 'normal',
+  flameStyle: 'pixel',
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,

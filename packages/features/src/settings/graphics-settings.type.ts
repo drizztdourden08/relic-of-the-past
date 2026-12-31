@@ -21,6 +21,7 @@ interface GraphicsSettings {
   postProcessingShadows: boolean;
   hdWeather: boolean;
   rainShowers: 'off' | 'rare' | 'normal' | 'often';
+  flameStyle: 'pixel' | 'modern';
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;

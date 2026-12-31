@@ -121,6 +121,7 @@ const LIVE_SETTING_KEYS = [
   'postProcessingShadows',
   'hdWeather',
   'rainShowers',
+  'flameStyle',
   'lightTime',
   'lightHour',
   'lightDayMinutes',

@@ -82,6 +82,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   postProcessingShadows: false,
   hdWeather: false,
   rainShowers: 'off',
+  flameStyle: 'pixel',
   lightTime: 'story',
   lightHour: 12,
   lightDayMinutes: 24,

@@ -4,6 +4,7 @@ import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { asDayMinutes } from '@app/settings-controls/graphics/as-day-minutes';
 import { asHour } from '@app/settings-controls/graphics/as-hour';
 import { LIGHT_TIME_CHOICES } from '@app/settings-controls/graphics/light-time-choices.constants';
+import { FLAME_STYLE_CHOICES } from '@app/settings-controls/graphics/flame-style-choices.constants';
 import { RAIN_SHOWER_CHOICES } from '@app/settings-controls/graphics/rain-shower-choices.constants';
 import { SEASON_CHOICES } from '@app/settings-controls/graphics/season-choices.constants';
 import { asSwipeTime } from '@app/settings-controls/original-picture/as-swipe-time';
@@ -42,6 +43,7 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.magicLight', label: msg('settings-improvements:magic-light.label'), description: msg('settings-improvements:magic-light.description'), keywords: 'magic fire rod glow creature light' },
       { key: 'pictureParts.swordGlow', label: msg('settings-improvements:sword-glow.label'), description: msg('settings-improvements:sword-glow.description'), keywords: 'sword master tempered golden blade glow shine sparks light' },
       { key: 'pictureParts.realFire', label: msg('settings-improvements:real-fire.label'), description: msg('settings-improvements:real-fire.description'), keywords: 'fire flame torch hearth forge camp sparks smoke' },
+      { key: 'flameStyle', label: msg('settings-improvements:flame-style.label'), description: msg('settings-improvements:flame-style.description'), keywords: 'fire flame style pixel art modern realistic smooth', control: { kind: 'choice', options: FLAME_STYLE_CHOICES } },
       { key: 'pictureParts.darkWorldColors', label: msg('settings-improvements:dark-world-colors.label'), description: msg('settings-improvements:dark-world-colors.description'), keywords: 'dark world colours colors violet sun light' },
       { key: 'pictureParts.airLight', label: msg('settings-improvements:air-light.label'), description: msg('settings-improvements:air-light.description'), keywords: 'sunbeam beam dust glow bloom air' },
     ],

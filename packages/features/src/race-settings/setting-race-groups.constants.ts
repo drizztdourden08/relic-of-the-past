@@ -83,6 +83,7 @@ const SETTING_RACE_GROUPS = {
   postProcessingShadows: 'picture',
   hdWeather: 'picture',
   rainShowers: 'picture',
+  flameStyle: 'picture',
   lightTime: 'picture',
   lightHour: 'picture',
   lightDayMinutes: 'picture',

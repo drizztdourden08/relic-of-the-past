@@ -1,18 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import type { AddedLamp, RoomLight } from '@rotp/game-data';
+import type { AddedLamp } from '@rotp/game-data';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { FireSpot, FlameTile } from '../real-fire.type';
 import { TILE_PX } from '../real-fire.constants';
 import { fireTones } from './fire-tones';
 import { flameTile } from './flame-tile';
+import type { RoomFireSources } from './room-fires.type';
 import { standingFires } from './standing-fires';
 import { tileFires } from './tile-fires';
-
-interface RoomFireSources {
-  room: number;
-  lights: readonly RoomLight[];
-  added: readonly AddedLamp[];
-}
 
 const addedTiles = ({ words, left, top }: AddedLamp): FlameTile[] =>
   words.flatMap((row, down) => row.map((word, across) => flameTile(word, across + left / TILE_PX, down + top / TILE_PX)));
@@ -26,4 +21,3 @@ const roomFires = ({ words, cols, rows, cgram }: AreaTiles, { room, lights, adde
 };
 
 export { roomFires };
-export type { RoomFireSources };
