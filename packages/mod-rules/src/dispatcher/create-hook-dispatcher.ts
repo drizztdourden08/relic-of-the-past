@@ -34,7 +34,7 @@ const createHookDispatcher = ({ order, game, frame: firstFrame = 0, onStop, onTo
       if (asked === undefined) return value;
       const { hook, rows } = asked;
       if (hook === 'sprite') {
-        const taker = rows.findLast(({ box }) => box.sprites.includes(about >> SPRITE_TYPE_SHIFT));
+        const taker = [...rows].reverse().find(({ box }) => box.sprites.includes(about >> SPRITE_TYPE_SHIFT));
         return taker === undefined ? 0 : ask(taker, hook, value, about);
       }
       const answer = rows.reduce((current, row) => ask(row, hook, current, about), value);

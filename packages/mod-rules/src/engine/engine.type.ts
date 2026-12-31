@@ -24,7 +24,7 @@ interface EngineExports {
 interface Engine {
   stepsLeft: () => number;
   allowSteps: (steps: number) => void;
-  memory: () => ArrayBuffer;
+  memory: () => ArrayBufferLike;
   evaluate: (code: string, name: string) => number;
   call: (run: number, args?: readonly number[]) => number;
   property: (from: number, name: string) => number;
