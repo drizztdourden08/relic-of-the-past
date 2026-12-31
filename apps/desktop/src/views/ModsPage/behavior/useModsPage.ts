@@ -19,7 +19,7 @@ import { rowNotes } from './row-notes';
 
 const useModsPage = () => {
   const text = useText();
-  const { settings } = useSettings<AppSettings>();
+  const { settings, patch } = useSettings<AppSettings>();
   const profile = useProfilesStore((store) => store.active);
   const state = useModsStore();
   const { read, found, about, contents, crashed } = state;
@@ -46,7 +46,9 @@ const useModsPage = () => {
     void (async () => { for (const file of files) await askForFile(file.name, new Uint8Array(await file.arrayBuffer()), text); })();
   }, [text]);
   const { inUse: { choose } } = useHudLayoutSetting();
-  const take = useCallback((pack: ModPack) => void takePack(pack, choose), [choose]);
+  const take = useCallback((pack: ModPack) => {
+    void takePack(pack, { chooseLayout: choose, wear: (linkSprite) => patch({ linkSprite }) });
+  }, [choose, patch]);
   const lookAgain = useCallback(() => void readMods(), []);
   const addExample = useCallback(() => void addExampleMod().then(() => readMods()), []);
   const startOthers = useCallback(() => { void startWatch.begin(on).then(() => useModsStore.setState({ crashed: null })); }, [on]);
