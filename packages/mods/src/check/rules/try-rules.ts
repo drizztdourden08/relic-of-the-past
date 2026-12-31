@@ -1,7 +1,7 @@
 /* @layer packages @kind logic */
 import { RuleError } from '@rotp/mod-rules';
 import type { RuleHook, RulesBox } from '@rotp/mod-rules';
-import { GAME_BYTES, NO_CALL, NOTE_EVERY_FRAMES, SPRITE_TYPE_SHIFT, TRIAL_CALLS, TRIAL_FRAMES, TRIAL_MEMORY } from './trial.constants';
+import { GAME_BYTES, NO_CALL, NOTE_EVERY_FRAMES, SPRITE_TYPE_SHIFT, TRIAL_CALLS, TRIAL_FRAMES, TRIAL_PLACES } from './trial.constants';
 import type { Trial, TrialStop } from './trial.type';
 
 const callsOf = (box: RulesBox, hook: RuleHook): { value: number; about: number }[] =>
@@ -27,13 +27,17 @@ const runFrame = (box: RulesBox, hooks: readonly RuleHook[], frame: number, game
   return null;
 };
 
-const tryRules = (box: RulesBox, asked: readonly string[]): Trial => {
+const gameAt = (frame: number): Uint8Array => {
   const game = new Uint8Array(GAME_BYTES);
-  TRIAL_MEMORY.forEach(([at, value]) => { game[at] = value; });
+  TRIAL_PLACES[Math.floor(frame * TRIAL_PLACES.length / TRIAL_FRAMES)]?.forEach(([at, value]) => { game[at] = value; });
+  return game;
+};
+
+const tryRules = (box: RulesBox, asked: readonly string[]): Trial => {
   const hooks = box.hooks.filter((hook) => asked.includes(hook));
   let steps = 0;
   for (let frame = 0; frame < TRIAL_FRAMES; frame += 1) {
-    const stop = runFrame(box, hooks, frame, game);
+    const stop = runFrame(box, hooks, frame, gameAt(frame));
     if (stop !== null) return { steps, stop };
     if (hooks.length > 0) steps = Math.max(steps, box.steps());
     const full = frame % NOTE_EVERY_FRAMES === 0 ? memoryStop(box) : null;

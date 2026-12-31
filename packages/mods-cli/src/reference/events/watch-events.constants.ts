@@ -16,7 +16,7 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
 });`,
   },
   room: {
-    when: 'After the player arrived at another place.',
+    when: 'After the player arrived at another room or outdoor area. Not for the first place after a load or after the mod starts: read `game.room` or `game.area` in `frame` for that.',
     value: 'the new place: the number of the room indoors, 0x10000 plus the number of the area outdoors', about: 'the place before, written the same way', answer: NO_ANSWER,
     example: `defineRules({
   room: ({ memory, tell }, place) => {
@@ -35,10 +35,11 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
 });`,
   },
   killed: {
-    when: 'When a sprite is defeated.',
+    when: 'When a sprite is defeated. It is also called for a pot, a bush or a stone that breaks after a throw, which has the type 0xec. An enemy that falls into a pit or into deep water does not call it.',
     value: 'the type of the sprite', about: 'its place among the 16 sprites, 0 to 15', answer: NO_ANSWER,
     example: `defineRules({
-  killed: ({ memory, tell }) => {
+  killed: ({ memory, tell }, type) => {
+    if (type === 0xec) return;
     memory.defeated = (memory.defeated ?? 0) + 1;
     tell('defeated', memory.defeated);
   },
@@ -54,7 +55,7 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
 });`,
   },
   opened: {
-    when: 'When a stored file comes into play. `memory` already holds what was stored with it.',
+    when: 'When the player opens a file, also a new one. `memory` already holds what was stored with it, and is `{}` for a file without that. A loaded save state does not call it.',
     value: 'always 0', about: 'the place of the file, 0 to 2', answer: NO_ANSWER,
     example: `defineRules({
   opened: ({ memory, tell }) => {

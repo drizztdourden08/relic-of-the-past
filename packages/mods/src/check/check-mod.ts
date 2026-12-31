@@ -9,6 +9,7 @@ import { hudFindings } from './parts/hud-findings';
 import { missingFiles } from './parts/missing-files';
 import { pictureFindings } from './parts/picture-findings';
 import { rulesFindings } from './rules/rules-findings';
+import { nameFindings } from './scripts/name-findings';
 import { scriptFindings } from './scripts/script-findings';
 import { syntaxFindings } from './scripts/syntax-findings';
 import { textFindings } from './texts/text-findings';
@@ -26,6 +27,7 @@ const partFindings = async (input: CheckInput): Promise<ModFinding[]> => [
   ...await hudFindings(input),
   ...textFindings(input),
   ...scriptFindings(input),
+  ...nameFindings(input),
   ...rulesFindings(input),
 ];
 

@@ -4,6 +4,6 @@ interface CallEntry {
   about: string;
 }
 
-type CallEntries = Readonly<Record<string, CallEntry>>;
+type CallEntries<Name extends string = string> = Readonly<Record<Name, CallEntry>>;
 
 export type { CallEntries, CallEntry };

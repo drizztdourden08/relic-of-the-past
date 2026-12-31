@@ -29,6 +29,8 @@ const SAMPLES: { readonly [K in ProblemKind]: Extract<FindingProblem, { kind: K 
   'page-uses-app': { kind: 'page-uses-app' },
   'app-uses-page': { kind: 'app-uses-page', detail: 'document' },
   'net-not-asked': { kind: 'net-not-asked', detail: 'https://api.example.com' },
+  'unknown-call': { kind: 'unknown-call', detail: 'app.toast' },
+  'unknown-key': { kind: 'unknown-key', what: 'page', detail: 'note' },
   'web-closed': { kind: 'web-closed', detail: 'fetch' },
   'action-not-heard': { kind: 'action-not-heard', detail: 'roll' },
   'rules-load': { kind: 'rules-load', detail: 'rules.js never called defineRules.' },

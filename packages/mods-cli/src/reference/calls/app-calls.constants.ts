@@ -1,10 +1,11 @@
 /* @layer packages @kind constants */
 import { MOD_APP_LIMITS, MOD_NET_LIMITS } from '@rotp/mods/reference';
+import type { MOD_APP_CALLS } from '@rotp/mods/reference';
 import type { CallEntries } from './call-entry.type';
 
 const MEGABYTE = 1024 * 1024;
 
-const APP_CALLS: CallEntries = {
+const APP_CALLS: CallEntries<(typeof MOD_APP_CALLS)[number]> = {
   dataVersion: { signature: 'readonly dataVersion: string | null;', about: 'The version of the mod that last wrote its storage or its settings in this profile. `null` when nothing was written yet. Use it to bring old data into a new shape.' },
   'settings.get': { signature: 'get(key: string): string | number | boolean;', about: 'The value of a setting of this mod now. `key` stands in `adds.settings`.' },
   'settings.on': { signature: 'on(key: string, run: (value: string | number | boolean) => void): void;', about: 'Calls `run` each time the player changes the setting. It is not called at the start.' },

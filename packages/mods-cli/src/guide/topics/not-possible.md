@@ -19,4 +19,4 @@ In this version a mod cannot:
 - open a web page, or go online from a page or a rule.
 - import a script or a package at run time.
 
-A call that does not stand in this guide does not exist. The check finds most wrong names, but not all.
+A call that does not stand in this guide does not exist. The check finds a wrong name in most places, see "Check and pack".

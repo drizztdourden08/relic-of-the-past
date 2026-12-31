@@ -3,6 +3,8 @@ import type { CountedEngine } from '@rotp/mod-rules';
 import type { ModProblem } from '../manifest/mod-problem.type';
 import type { JsonReason } from './json/json-places.type';
 
+type NameKind = 'setting' | 'value' | 'page' | 'message' | 'text';
+
 type FindingProblem =
   | ModProblem
   | { kind: 'json-syntax'; reason: JsonReason; detail: string }
@@ -20,6 +22,8 @@ type FindingProblem =
   | { kind: 'net-not-asked'; detail: string }
   | { kind: 'web-closed'; detail: string }
   | { kind: 'action-not-heard'; detail: string }
+  | { kind: 'unknown-call'; detail: string }
+  | { kind: 'unknown-key'; what: NameKind; detail: string }
   | { kind: 'rules-load'; detail: string }
   | { kind: 'rules-unknown'; detail: string }
   | { kind: 'rules-not-asked'; detail: string }
@@ -45,4 +49,4 @@ type ModFileMap = ReadonlyMap<string, Uint8Array>;
 
 interface CheckOptions { engine?: CountedEngine }
 
-export type { CheckOptions, FindingLevel, FindingProblem, ModFileMap, ModFinding };
+export type { CheckOptions, FindingLevel, FindingProblem, ModFileMap, ModFinding, NameKind };

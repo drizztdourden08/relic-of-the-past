@@ -35,9 +35,11 @@ The file holds one node: a container with children, or one element. It is the fo
 ```
 
 - Every node needs an `id` of its own inside the piece: letters, digits, `_` and `-`.
-- `at` in `mod.json` puts the piece into a part of the picture. Move it from there with `margin`.
+- `at` in `mod.json` puts the piece into a part of the picture. Move it from there with `margin`. Two pieces at the same place lie over each other, and a piece lies over the HUD of the player, which you cannot know. So leave the choice to the player when it matters: two pieces with a `visible` that reads a value you set from a setting.
 - A value that is not a plain number is `{ "from": "data", "expr": "<expression>" }`. An expression has numbers, names, `+ - * / %`, `== != < > <= >=`, `and or not`, `a ? b : c`, brackets, and functions such as `floor`, `round`, `min` and `max`. `random` is refused.
-- A text may also be written as words with gaps: `"value": "{my_word} {my_count}"`.
+- An expression gives a number. A text value from `adds.values` cannot stand in it, only in words with gaps: `"value": "{my_word} {my_count}"`.
+- Words in more than one language stand in the piece itself: `"value": { "words": { "en": "Rooms: {my_count}", "de": "Räume: {my_count}" } }`. English is a must. The files in `texts/` are not read for a piece.
+- The font `"game"` has all Latin letters with their accents, and Cyrillic. `"sans"`, `"mono"` and `"title"` are the fonts of the app.
 - Names in expressions are your `adds.values` and the values of the HUD. The most used ones: `life_current` and `life_max` in eighths of a heart, `magic_current` from 0 to 128, `rupee_current`, `bomb_current`, `arrow_current`, `key_current`. `rotp-mod list hud-values` prints all.
 - `file` of a `"sprite"` is a name from `rotp-mod list hud-pictures`. The app takes the picture out of the player's own game file.
 
@@ -45,6 +47,6 @@ Change a value in `app.js` with `app.hud.set('my_count', 3)`. To show something 
 
 ## Types of a HUD piece
 
-The exact shape. `Value` is a number or an expression. Leave out what is named here without a definition: it belongs to the menu, the map and the moving parts of a whole HUD.
+The exact shape. `Value` is a number or an expression, `Paint` a colour or more.
 
 {{hud-types}}

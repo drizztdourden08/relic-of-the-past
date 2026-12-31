@@ -25,6 +25,8 @@ For the event `pad`. Held buttons are the sum of their bits. `(buttons & 0x100) 
 
 A sprite is anything that moves by itself: enemies, people, things to pick up. It has a type from 0 to 0xf2. `game.spawn` refuses these types, because they only work in the scene they were made for: {{list refused-sprites}}. The types from 0xd8 to 0xe3 are the drops above.
 
+The type 0xec is a pot, a bush or a stone the player throws.
+
 To learn a type, write a mod with the event `killed` or the rule below, and read the log.
 
 ```js

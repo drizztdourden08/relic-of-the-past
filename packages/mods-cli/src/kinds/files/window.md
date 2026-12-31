@@ -27,8 +27,11 @@ A window beside the game that counts defeated enemies. The rule counts, `app.js`
 ```
 
 ```js rules.js
+const THROWN_THING = 0xec;
+
 defineRules({
-  killed: ({ memory, tell }) => {
+  killed: ({ memory, tell }, type) => {
+    if (type === THROWN_THING) return;
     memory.defeated = (memory.defeated ?? 0) + 1;
     tell('defeated', memory.defeated);
   },

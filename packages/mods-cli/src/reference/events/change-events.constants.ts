@@ -23,7 +23,7 @@ defineRules({
 });`,
   },
   fall: {
-    when: 'When a fall into a pit or deep water takes health from the player.',
+    when: 'When a fall into a pit or deep water takes health from the player. The game does not say which of the two it was.',
     value: 'the health it takes, in eighths of a heart', about: 'always 0', answer: 'the health to take, 0 up to the health the player has',
     example: `defineRules({
   fall: () => 0,
@@ -68,15 +68,15 @@ defineRules({
 });`,
   },
   price: {
-    when: 'When one of the two sellers without a shelf names a price.',
-    value: 'the price in rupees', about: '0 the seller behind the waterfall, 1 the seller with the bottle', answer: 'the price, 0 to 999',
+    when: 'When one of the two sellers without a shelf names a price. The shelves of all shops are the event `shop`.',
+    value: 'the usual price in rupees', about: '0 the seller behind the waterfall, 1 the seller with the bottle', answer: 'the price, 0 to 999',
     example: `defineRules({
   price: (_, price) => Math.ceil(price / 2),
 });`,
   },
   shop: {
-    when: 'When a shelf in a shop shows its price. The changed price is shown and paid.',
-    value: 'the price in rupees', about: 'the type of the shelf times 256, plus the number of the good', answer: 'the price, 0 to 999. A shelf that a seed filled is not asked',
+    when: 'In every frame, for each shelf of a shop in sight. The answer is the price that is shown and paid, so a changed setting counts at once. The two sellers without a shelf are the event `price`.',
+    value: 'the usual price in rupees', about: 'the type of the shelf times 256, plus the number of the good', answer: 'the price, 0 to 999. A shelf that a seed filled is not asked',
     example: `defineRules({
   shop: (_, price) => Math.floor(price / 2),
 });`,

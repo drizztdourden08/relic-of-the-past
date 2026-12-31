@@ -18,7 +18,7 @@ A mod cannot find out why it is off, because nothing of it runs then. So never l
 
 The game can be played again from its buttons, for example to prove a run. The rules are played again with it and have to come to the same result. The box takes care of most of it: there is no clock, and `Math.sin` and the like are the same everywhere. What is left to you:
 
-- Take chance only from `random()`. The seed and the frame decide it, so the same frame gives the same numbers on every computer. Two calls in one frame give two different numbers.
+- Take chance only from `random()`. The number of the frame since the save began decides it, so the same buttons give the same numbers on every computer, and a loaded save goes on with the same row. Two calls in one frame give two different numbers.
 - Never write your own random numbers with a start value from outside.
 - Keep in `memory` what later frames need. A plain variable is gone after a load, and the result would differ from a run without the load.
 - Do not count on `tell`: it goes out to `app.js`, and nothing comes back.

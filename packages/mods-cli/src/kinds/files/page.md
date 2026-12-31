@@ -26,7 +26,7 @@ A page with a list of notes. `app.js` keeps the notes, the page draws them, and 
 ```js app.js
 /** @param {ModApp} app */
 export const start = async (app) => {
-  let notes = (await app.store.get('notes')) ?? [];
+  let notes = [];
 
   const show = () => app.pages.send('notes', notes);
 
@@ -37,6 +37,7 @@ export const start = async (app) => {
     await show();
   });
 
+  notes = (await app.store.get('notes')) ?? [];
   await show();
 };
 ```

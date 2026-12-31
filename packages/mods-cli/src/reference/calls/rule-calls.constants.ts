@@ -1,9 +1,10 @@
 /* @layer packages @kind constants */
 import { MOST_MOVES, MOST_NOTE_BYTES, MOST_TOLD, MOST_WRITES, OWN_SWITCHES } from '@rotp/mod-rules/reference';
+import type { RULE_CALL_NAMES } from '@rotp/mod-rules/reference';
 import { hexOf } from '../hex-of';
 import type { CallEntries } from './call-entry.type';
 
-const RULE_CALLS: CallEntries = {
+const RULE_CALLS: CallEntries<(typeof RULE_CALL_NAMES)[number]> = {
   'game.inPlay': { signature: 'readonly inPlay: boolean;', about: 'true while the player is in a room or outdoors and no load, menu or text box is open.' },
   'game.free': { signature: 'readonly free: boolean;', about: 'true while the player can act: in play, with nothing in hand and no scene. The moves `give`, `say`, `spawn` and `openDoor` only work then.' },
   'game.indoors': { signature: 'readonly indoors: boolean;', about: 'true in a room, a cave or a house.' },
@@ -22,8 +23,8 @@ const RULE_CALLS: CallEntries = {
   'ram.read': { signature: 'read(at: number, bytes?: 1 | 2): number;', about: 'Reads one byte, or two with the low byte first. `at` goes from 0 to 0x1ffff. It sees what this rule wrote before.' },
   'ram.write': { signature: 'write(at: number, value: number, bytes?: 1 | 2): void;', about: `Writes one byte, or two with the low byte first. At most ${MOST_WRITES} bytes in one call of an event. The places ${hexOf(OWN_SWITCHES.first)} to ${hexOf(OWN_SWITCHES.last)} belong to the app and are refused.` },
   'ram.bytes': { signature: 'bytes(at: number, length: number): Uint8Array;', about: 'A copy of a piece of memory. A change of the copy changes nothing in the game.' },
-  random: { signature: 'random(): number;', about: 'A number from 0 up to but not including 1. It comes from the seed and the frame, so it is the same on every computer. `Math.random` is the same function.' },
-  tell: { signature: 'tell(name: string, value?: unknown): void;', about: `Sends plain data to \`app.rules.on(name)\` in \`app.js\`. At most ${MOST_TOLD} messages in one call of an event.` },
+  random: { signature: 'random(): number;', about: 'A number from 0 up to but not including 1. The number of the frame since the save began decides it, so it is the same on every computer. `Math.random` is the same function.' },
+  tell: { signature: 'tell(name: string, value?: unknown): void;', about: `Sends plain data to \`app.rules.on(name)\` in \`app.js\`. At most ${MOST_TOLD} messages in one call of an event. A message that nobody listens to at that moment is lost.` },
   memory: { signature: 'readonly memory: Record<string, any>;', about: `Your own object. It is kept with every save and every save state, and it comes back with them. Plain data only, ${MOST_NOTE_BYTES} bytes as JSON at most. Change its fields, do not replace it.` },
   settings: { signature: 'readonly settings: Readonly<Record<string, string | number | boolean>>;', about: 'The values of `adds.settings` by key, always the newest ones.' },
 };

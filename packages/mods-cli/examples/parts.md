@@ -49,6 +49,8 @@ Pack: `a.rhud` from `packs/tiny-hud.rhud`
 
 ## tiny-hudpart
 
+It sets a value it does not have. Expected: `unknown-key`.
+
 ```js app.js
 export const start = async (app) => { app.rules.on('second', (n) => { app.hud.set('tiny_count', n); app.hud.set('tiny_word', n % 2 ? 'odd' : 'even'); }); try { await app.hud.set('nothing', 1); } catch (e) { await app.store.set('refused', String(e.message)); } };
 ```

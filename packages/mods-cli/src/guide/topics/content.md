@@ -34,7 +34,7 @@ The folder `packs/names.rnames/` holds one file, `names.json`:
 | `declares` | `[]` |
 | `values` | for each language key an object. Its keys are names of the game from `rotp-mod list names`. Each value is `{ "base": "..." }` |
 
-`base` has 64 letters at most. `"grammar": { "gender": "m", "number": "sg" }` helps sentences in German and French: `m`, `f` or `n`, `sg` or `pl`. Leave out every name you do not change.
+`base` has 64 letters at most. `"grammar": { "gender": "m", "number": "sg" }` helps sentences in German and French: `m`, `f` or `n`, `sg` or `pl`. `grammar` may be left out or hold one of the two, and a name for several things, such as boots, takes `"pl"`. Leave out every name you do not change. A name or a language that is not in the pack keeps the usual names.
 
 ## Inside a sprites pack
 

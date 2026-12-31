@@ -43,9 +43,24 @@ There is no `Date`, no clock, no `setTimeout`, no `fetch`, no `console`, no `doc
 A plain variable at the top of the script lives until the player loads a save or a state, then the script begins again from the top. Only `memory` comes back with the save:
 
 - Everything the mod has to know later goes into `memory`: counters, flags, what the player got.
-- It begins as `{}`. Write `memory.count = (memory.count ?? 0) + 1`.
-- It belongs to the moment. When the player loads an old state, the old `memory` comes back with it.
+- It begins as `{}` for a new file, for a file that was never saved with this mod, and when the mod is turned on for the first time. Write `memory.count = (memory.count ?? 0) + 1`.
+- It belongs to the moment. When the player loads an old state, the old `memory` comes back with it. So something "once in a save" can happen again after an older save is loaded. For a gift that is right, because the gift went back too. There is no number that names a save.
 - Plain data only, {{limit note}} as JSON at most. More stops the mod.
+
+## Messages to app.js
+
+`tell(name, value)` reaches `app.rules.on(name, run)` a moment later. A message is lost when `app.js` is not there yet or has not called `app.rules.on`, and which of the two scripts starts first is not fixed. So call `app.rules.on` at the top of `start`, before the first `await`, and send a state again from time to time instead of once:
+
+```js
+defineRules({
+  frame: ({ memory, tell }) => {
+    memory.frames = (memory.frames ?? 0) + 1;
+    if (memory.frames % 60 === 0) tell('state', { frames: memory.frames });
+  },
+});
+```
+
+For something that has to be told once, keep a flag in `memory`, send it with every state, and let `app.js` compare it with the state before.
 
 ## Moves
 
@@ -61,6 +76,8 @@ defineRules({
   },
 });
 ```
+
+`game.give` has no answer. A bottle is lost when the player has four full ones, so look at the four bottles in memory first, see "Places in memory".
 
 One gift for each frame is right here, because the scene of the first one makes the player busy.
 
