@@ -25,6 +25,7 @@ const useModsPage = () => {
   const { read, found, about, contents, crashed } = state;
   const on = profile?.mods ?? NO_MODS;
   const spritesShown = settings.spriteReplacement;
+  const isSeed = profile?.randomizer !== undefined;
 
   useEffect(() => { if (!read) void readMods(); }, [read]);
 
@@ -33,10 +34,10 @@ const useModsPage = () => {
     return listOfMods(found, on).map(({ mod, place }) => ({
       mod,
       place,
-      notes: rowNotes({ mod, on, clashes, state, spritesShown, text }),
+      notes: rowNotes({ mod, on, clashes, state, spritesShown, isSeed, text }),
       earlier: (about[mod.id]?.kept ?? []).filter(({ version }) => version !== mod.manifest.version),
     }));
-  }, [about, contents, found, on, spritesShown, state, text]);
+  }, [about, contents, found, on, spritesShown, isSeed, state, text]);
 
   const swapNext = useCallback((id: string, step: -1 | 1) => {
     const other = on[on.indexOf(id) + step];

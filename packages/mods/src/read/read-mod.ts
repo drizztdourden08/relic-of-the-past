@@ -4,6 +4,8 @@ import { MOD_MANIFEST_FILE } from '../manifest/mod-manifest.constants';
 import { parseModManifest } from '../manifest/parse-mod-manifest';
 import { ModReadError } from './mod-read-error';
 import { readModFile } from './read-mod-file';
+import { readModLines } from '../lines/read-mod-lines';
+import { readModRooms } from '../rooms/read-mod-rooms';
 import { readModTexts } from './read-mod-texts';
 import { MODS_DIR, MOD_SCRIPT_BYTES } from './read-mod.constants';
 import type { FoundMod, ModFiles, ReadMod } from './read-mod.type';
@@ -24,6 +26,8 @@ const readAll = async (files: ModFiles, id: string, text: string): Promise<Found
     pages: Object.fromEntries(pages),
     hud: await readHudParts(files, manifest),
     texts: await readModTexts(files, id, manifest.texts),
+    lines: await readModLines(files, id, manifest.lines),
+    rooms: await readModRooms(files, id, manifest.rooms),
   };
 };
 

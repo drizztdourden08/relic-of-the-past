@@ -98,5 +98,17 @@
   "touch.net-any": "Va online ovunque. Può inviare ciò che sa a chiunque. Perché: {why}",
   "touch.new": "Novità: {what}",
   "level.online.note": "Il suo codice gira in uno spazio chiuso: nessun file, nessun account.",
-  "ask.agree": "Permetti che vada online ovunque"
+  "ask.agree": "Permetti che vada online ovunque",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "Il gioco non ha una lettera per {letters}, nella riga {line} di {file}.",
+  "problem.letters-japanese": "Alle lettere giapponesi del gioco manca {letters}, nella riga {line}. Dai a questa riga un testo giapponese in lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: nessuna stanza può partire dalla stanza {room} del gioco.",
+  "problem.room-object": "{file}: l'oggetto {object} non si può mettere in una stanza.",
+  "problem.room-outside": "{file}: l'oggetto {object} in {at} esce dalla stanza.",
+  "problem.room-person": "{file}: il personaggio {type} funziona solo nella scena per cui è fatto.",
+  "adds.rooms": "{count, plural, one {# stanza} other {# stanze}}",
+  "room-gone": "La mod con questa stanza non c'è più. Sei di nuovo al punto di partenza.",
+  "rooms-rest": "Le stanze modificate restano ferme mentre giochi una seed.",
+  "rooms-full": "Il gioco ha spazio per 24 stanze di mod e sono occupate. Rimuovi prima una mod con stanze."
 }

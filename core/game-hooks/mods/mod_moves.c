@@ -1,6 +1,6 @@
 /* @layer core-game-hooks @kind native */
 // What the rules of a mod ask the game to do: give an item, open a box of text, put a sprite down, open a
-// door. The host writes the wishes into this list while a place is asked (mod_hooks.h), and the end of the
+// door, enter a room. The host writes the wishes into this list while a place is asked (mod_hooks.h), and the end of the
 // frame carries them out. They are no calls of the host, so the check of a race, which runs the same rules
 // again, does each one once.
 //
@@ -10,6 +10,7 @@
 #include "../receipt_now.h"
 #include "../shared_progress.h"
 #include "mod_hooks.h"
+#include "mod_lines.h"
 #include "src/player.h"
 #include "src/sprite.h"
 
@@ -19,7 +20,10 @@ enum { kMostMoves = 16,
        kMove_Give = 1,
        kMove_Say = 2,
        kMove_Spawn = 3,
-       kMove_OpenDoor = 4 };
+       kMove_OpenDoor = 4,
+       kMove_Enter = 5,
+       kModule_EnterRoom = 6,
+       kModule_CloseCurtain = 15 };
 
 // Sprites that work only in the scene they were made for. Put down anywhere else they stop the core or never
 // give the frame back, tried one by one in three places.
@@ -62,15 +66,29 @@ static void OpenDoor(int door) {
     SharedDraw_OpenDoor(door);
 }
 
+// The way through a door of the world, as Overworld_Entrance goes it. From outside the player comes back
+// out where he stood, from inside where he came in last.
+static void Enter(int entrance) {
+  if (entrance < 0 || (size_t)entrance >= kEntranceData_rooms_SIZE / sizeof(uint16)) return;
+  which_entrance = (uint16)entrance;
+  link_auxiliary_state = 0;
+  link_incapacitated_timer = 0;
+  main_module_index = kModule_CloseCurtain;
+  saved_module_for_menu = kModule_EnterRoom;
+  submodule_index = 0;
+  subsubmodule_index = 0;
+}
+
 static void Do(const ModMove *move) {
   if (!Receipt_PlayerIsFree()) return;
   switch (move->kind) {
     case kMove_Give: Receipt_GiveNow(move->a); break;
     case kMove_Say:
-      if (move->a >= 0 && DialogueLineExists(move->a)) Sprite_ShowMessageUnconditional((uint16)move->a);
+      if (Mods_LineExists(move->a) || (move->a >= 0 && DialogueLineExists(move->a))) Sprite_ShowMessageUnconditional((uint16)move->a);
       break;
     case kMove_Spawn: Spawn(move); break;
     case kMove_OpenDoor: OpenDoor(move->a); break;
+    case kMove_Enter: Enter(move->a); break;
   }
 }
 

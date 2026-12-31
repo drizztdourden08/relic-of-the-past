@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
+#include "mods/mod_shop.h"
 
 #include "src/features.h"
 #include "src/player.h"
@@ -81,14 +82,15 @@ bool GbaAlttp_StockShop(int k) {
 }
 
 static void Sale_Draw(int k, const uint8 *sale, bool is_mirror) {
-  DrawMultipleData parts[kSalePartCount];
+  DrawMultipleData record[kSalePartCount], parts[kSalePartCount];
   for (int i = 0; i < kSalePartCount; i++) {
     const uint8 *part = sale + kSaleParts + i * kSalePartSize;
-    parts[i].x = (int8)part[0];
-    parts[i].y = (int8)part[1];
-    parts[i].char_flags = (uint16)(part[2] | part[3] << 8);
-    parts[i].ext = part[4];
+    record[i].x = (int8)part[0];
+    record[i].y = (int8)part[1];
+    record[i].char_flags = (uint16)(part[2] | part[3] << 8);
+    record[i].ext = part[4];
   }
+  memcpy(parts, Mods_ShelfParts(k, sale[kSalePrice], record), sizeof(parts));
   if (!is_mirror) {
     Sprite_DrawMultiplePlayerDeferred(k, parts, kSalePartCount, NULL);
     return;

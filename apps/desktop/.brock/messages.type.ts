@@ -7563,6 +7563,18 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:touch.new': { what: string | number };
     'mods:level.online.note': Record<never, never>;
     'mods:ask.agree': Record<never, never>;
+    'mods:problem.bad-lines': { file: string | number; detail: string | number };
+    'mods:problem.letters': { letters: string | number; line: string | number; file: string | number };
+    'mods:problem.letters-japanese': { letters: string | number; line: string | number };
+    'mods:problem.bad-room': { file: string | number; detail: string | number };
+    'mods:problem.room-like': { file: string | number; room: string | number };
+    'mods:problem.room-object': { file: string | number; object: string | number };
+    'mods:problem.room-outside': { file: string | number; object: string | number; at: string | number };
+    'mods:problem.room-person': { file: string | number; type: string | number };
+    'mods:adds.rooms': { count: number };
+    'mods:room-gone': Record<never, never>;
+    'mods:rooms-rest': Record<never, never>;
+    'mods:rooms-full': Record<never, never>;
     'msu-studio:studio.title': Record<never, never>;
     'msu-studio:studio.details.title': Record<never, never>;
     'msu-studio:studio.tabs.music': Record<never, never>;

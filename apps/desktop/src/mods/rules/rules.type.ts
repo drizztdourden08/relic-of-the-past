@@ -1,7 +1,7 @@
 /* @layer renderer-other @kind logic */
 import type { StateStampMods } from '@rotp/game-core';
-import type { CountedEngine, HookDispatcher, RuleHook, RuleMove, RuleSettings } from '@rotp/mod-rules';
-import type { ReadMod } from '@rotp/mods';
+import type { CountedEngine, HookDispatcher, RuleHook, RuleLines, RuleMove, RuleSettings } from '@rotp/mod-rules';
+import type { ModLines, ReadMod } from '@rotp/mods';
 import type { ModValues } from '@app/stores/mods-store';
 
 interface WantedRules {
@@ -10,6 +10,7 @@ interface WantedRules {
   code: string;
   allowed: readonly RuleHook[];
   settings: RuleSettings;
+  lines: ModLines;
 }
 
 interface RulesFacts {
@@ -22,6 +23,7 @@ interface RulesFacts {
 interface RulesInput {
   engine: CountedEngine;
   wanted: readonly WantedRules[];
+  lines: readonly RuleLines[];
   kept: StateStampMods | null;
   game: () => Uint8Array;
   onMoves: (moves: readonly RuleMove[]) => void;

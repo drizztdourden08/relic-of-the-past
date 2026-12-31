@@ -98,5 +98,17 @@
   "touch.net-any": "Gaat overal online. Hij kan wat hij weet naar iedereen sturen. Waarom: {why}",
   "touch.new": "Nieuw: {what}",
   "level.online.note": "Zijn code draait in een gesloten ruimte: geen bestanden, geen account.",
-  "ask.agree": "Toestaan dat hij overal online gaat"
+  "ask.agree": "Toestaan dat hij overal online gaat",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "Het spel heeft geen letter voor {letters}, in de regel {line} van {file}.",
+  "problem.letters-japanese": "In de Japanse letters van het spel ontbreekt {letters}, in de regel {line}. Geef deze regel een Japanse tekst in lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: van kamer {room} van het spel kan geen nieuwe kamer worden gemaakt.",
+  "problem.room-object": "{file}: het voorwerp {object} kan niet in een kamer staan.",
+  "problem.room-outside": "{file}: het voorwerp {object} op {at} steekt buiten de kamer uit.",
+  "problem.room-person": "{file}: het personage {type} werkt alleen in de scène waarvoor het is gemaakt.",
+  "adds.rooms": "{count, plural, one {# kamer} other {# kamers}}",
+  "room-gone": "De mod met deze kamer is weg. Je bent terug op je beginpunt.",
+  "rooms-rest": "Gewijzigde kamers rusten zolang je een seed speelt.",
+  "rooms-full": "Het spel heeft plaats voor 24 kamers van mods, en die zijn bezet. Verwijder eerst een mod met kamers."
 }

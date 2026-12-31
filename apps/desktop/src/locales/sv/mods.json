@@ -98,5 +98,17 @@
   "touch.net-any": "Går online var som helst. Den kan skicka det den vet till vem som helst. Varför: {why}",
   "touch.new": "Nytt: {what}",
   "level.online.note": "Dess kod körs i en stängd miljö: inga filer, inget konto.",
-  "ask.agree": "Tillåt att den går online var som helst"
+  "ask.agree": "Tillåt att den går online var som helst",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "Spelet har ingen bokstav för {letters}, på raden {line} i {file}.",
+  "problem.letters-japanese": "Spelets japanska bokstäver saknar {letters}, på raden {line}. Ge raden en japansk text i lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: inget rum kan utgå från spelets rum {room}.",
+  "problem.room-object": "{file}: föremålet {object} kan inte ställas i ett rum.",
+  "problem.room-outside": "{file}: föremålet {object} vid {at} sticker ut ur rummet.",
+  "problem.room-person": "{file}: figuren {type} fungerar bara i scenen den gjordes för.",
+  "adds.rooms": "{count, plural, one {# rum} other {# rum}}",
+  "room-gone": "Modden med det här rummet är borta. Du är tillbaka vid din startpunkt.",
+  "rooms-rest": "Ändrade rum vilar medan du spelar en seed.",
+  "rooms-full": "Spelet har plats för 24 rum från moddar, och de är upptagna. Ta först bort en mod med rum."
 }

@@ -4,7 +4,10 @@
 #include "../game_hooks_internal.h"
 #include "../num_util.h"
 #include "../seller_prices.h"
+#include "../sound_hooks.h"
+#include "missing_room.h"
 #include "mod_hooks.h"
+#include "mod_tables.h"
 
 enum { kPadBits = 0xfff,
        kMostHarm = 248,       // the numbers above are orders to the sprite code
@@ -13,7 +16,10 @@ enum { kPadBits = 0xfff,
        kMostRupees = 999,
        kMostPace = 48,        // the fastest pace the tile collision holds on foot (walk_speed.c)
        kFirstSong = 1,
-       kLastSong = 0x22,
+       kLastSong = 0x1f,
+       kSoundBits = 0x3f,
+       kLastSound = 0x3f,
+       kLastBed = 0x18,
        kFullMeter = 0x80,
        kItems = 76,           // the entries of the game's own tables of items
        kChestsInRoom = 8,
@@ -35,6 +41,8 @@ static int Answer(uint32 hook, int value, int about, int least, int most) {
 }
 
 int Mods_FrameStart(int inputs) {
+  Mods_TakeTables();
+  MissingRoom_FrameStart();
   Mods_Open();
   g_asked_now = 0;
   return Mods_Wants(kModHook_Pad) ? Mods_Ask(kModHook_Pad, inputs, 0) & kPadBits : inputs;
@@ -118,6 +126,26 @@ uint8 Mods_EntranceMusic(int entrance, uint8 song) {
 
 uint8 Mods_MagicCost(uint8 item, uint8 cost) {
   return Mods_Wants(kModHook_Magic) ? (uint8)Answer(kModHook_Magic, cost, item, 0, kFullMeter) : cost;
+}
+
+// The song the chip begins with. The songs above belong to the credits and their own bank.
+uint8 Mods_Song(uint8 song) {
+  return Mods_WantsAtChip(kModHook_Song) ? (uint8)Answer(kModHook_Song, song, 0, kFirstSong, kLastSong) : song;
+}
+
+// The two upper bits say from which side a sound comes and stay as they are. 0 is silence, and a number
+// the chip has no sound for leaves the game's own.
+uint8 Mods_Sound(int channel, uint8 raw) {
+  if (raw == 0 || !Mods_WantsAtChip(kModHook_Sound)) return raw;
+  int answer = Mods_Ask(kModHook_Sound, raw & kSoundBits, channel);
+  if (answer == 0) return 0;
+  bool known = answer > 0 && (channel == kSoundChannel_Ambient ? answer <= kLastBed : answer <= kLastSound);
+  return known ? (uint8)((raw & ~kSoundBits) | answer) : raw;
+}
+
+int Mods_ShopPrice(int k, int price) {
+  if (!Mods_Wants(kModHook_Shop)) return price;
+  return Answer(kModHook_Shop, price, sprite_type[k] << 8 | sprite_subtype2[k], 0, kMostRupees);
 }
 
 // A chest that stays shut says so with the sign bit, and no mod opens it. An item the game has no entry

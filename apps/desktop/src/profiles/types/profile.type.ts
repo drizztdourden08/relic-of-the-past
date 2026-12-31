@@ -20,6 +20,7 @@ interface Profile {
   spritePacks?: string[];
   mods?: string[];
   modNamePacks?: string[];
+  modRooms?: Record<string, number>;
   automation?: boolean;
   randomizer?: ProfileRandomizerConfig;
   race?: RaceSetup;
@@ -67,6 +68,7 @@ interface ProfilePatch {
   spritePacks?: string[] | null;
   mods?: string[] | null;
   modNamePacks?: string[] | null;
+  modRooms?: Record<string, number> | null;
   randomizerConnection?: RandomizerConnectionPatch;
 }
 

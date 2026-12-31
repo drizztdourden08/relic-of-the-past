@@ -98,5 +98,17 @@
   "touch.net-any": "インターネットのどこにでも接続します。知っている内容を誰にでも送れます。理由: {why}",
   "touch.new": "新規: {what}",
   "level.online.note": "コードは閉じた場所で動きます。ファイルとアカウントには触れません。",
-  "ask.agree": "どこにでも接続することを許可する"
+  "ask.agree": "どこにでも接続することを許可する",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "ゲームに文字がありません: {letters} ({file} の {line})",
+  "problem.letters-japanese": "ゲームの日本語文字にありません: {letters} ({line})。この行の日本語を lines/ja.json に入れてください。",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: ゲームの部屋 {room} からは新しい部屋を作れません。",
+  "problem.room-object": "{file}: 物 {object} は部屋に置けません。",
+  "problem.room-outside": "{file}: {at} の物 {object} が部屋からはみ出しています。",
+  "problem.room-person": "{file}: 人物 {type} は専用の場面でしか動きません。",
+  "adds.rooms": "{count, plural, other {部屋#室}}",
+  "room-gone": "この部屋のMODがなくなりました。スタート地点に戻りました。",
+  "rooms-rest": "シードで遊んでいる間、変更された部屋は使われません。",
+  "rooms-full": "MODの部屋は24室までで、すべて使われています。先に部屋のあるMODを削除してください。"
 }

@@ -14,6 +14,7 @@ interface RowFacts {
   clashes: readonly Clash[];
   state: ModsState;
   spritesShown: boolean;
+  isSeed: boolean;
   text: (text: Text) => string;
 }
 

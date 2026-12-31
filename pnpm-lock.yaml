@@ -965,6 +965,12 @@ importers:
       '@drizztdourden08/brock-core':
         specifier: ^0.136.0
         version: 0.136.0
+      '@rotp/asset-extraction':
+        specifier: workspace:*
+        version: link:../asset-extraction
+      '@rotp/game-core':
+        specifier: workspace:*
+        version: link:../game-core
       '@rotp/hub-contracts':
         specifier: workspace:*
         version: link:../hub-contracts

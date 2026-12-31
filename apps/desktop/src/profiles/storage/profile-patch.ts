@@ -12,13 +12,14 @@ const applyPacks = (profile: Profile, { namePacks, spritePacks, mods, modNamePac
 };
 
 const applyProfilePatch = (profile: Profile, patch: ProfilePatch): Profile => {
-  const { name, language, msuPack, randomizerConnection } = patch;
+  const { name, language, msuPack, modRooms, randomizerConnection } = patch;
   if (randomizerConnection !== undefined) {
     profile.randomizer = applyConnectionPatch(profile.randomizer, randomizerConnection);
   }
   if (name != null) profile.name = name;
   if (language !== undefined) profile.language = language ?? undefined;
   if (msuPack !== undefined) profile.msuPack = msuPack ?? undefined;
+  if (modRooms !== undefined) profile.modRooms = modRooms ?? undefined;
   applyPacks(profile, patch);
   return profile;
 };

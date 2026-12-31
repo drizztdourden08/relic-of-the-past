@@ -17,6 +17,8 @@ const { freeze, keys } = Object;
 let rules = null;
 let memory = {};
 let settings = freeze({});
+let lines = new Map();
+let rooms = new Map();
 let writes = 0;
 let moves = 0;
 let told = [];
@@ -40,6 +42,12 @@ const move = (kind, a = 0, b = 0, c = 0) => {
   exchange.set([kind, a, b, c], ${FIRST_MOVE} + moves * ${MOVE_WORDS});
   moves += 1;
 };
+const numberOf = (list, what, key) => {
+  const number = list.get(key);
+  if (number === undefined) throw new RangeError('The mod has no ' + what + ' ' + key + '.');
+  return number;
+};
+const lineOf = (key) => numberOf(lines, 'line', key);
 const word = (at) => game[at] | game[at + 1] << 8;
 const ram = freeze({
   read: (at, bytes) => {
@@ -65,9 +73,11 @@ const facts = freeze({
   },
   heal: (amount) => { put(0xf36d, Math.min(game[0xf36d] + amount, game[0xf36c])); },
   give: (item) => { move(${MOVE.give}, item); },
-  say: (line) => { move(${MOVE.say}, line); },
+  say: (line) => { move(${MOVE.say}, typeof line === 'string' ? lineOf(line) : line); },
+  line: (key) => lineOf(key),
   spawn: (type, x, y) => { move(${MOVE.spawn}, type, x, y); },
   openDoor: (door) => { move(${MOVE.openDoor}, door); },
+  enter: (room) => { move(${MOVE.enter}, numberOf(rooms, 'room', room)); },
 });
 const random = () => {
   chance ^= chance << 13;
@@ -117,6 +127,8 @@ return {
   told: () => stringify(told),
   save: () => stringify(memory),
   load: (note) => { memory = parse(note); },
+  lines: (values) => { lines = new Map(Object.entries(parse(values))); },
+  rooms: (values) => { rooms = new Map(Object.entries(parse(values))); },
   set: (values) => { settings = freeze(parse(values)); },
 };
 })()`;

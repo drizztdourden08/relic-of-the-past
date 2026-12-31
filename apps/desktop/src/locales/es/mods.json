@@ -98,5 +98,17 @@
   "touch.net-any": "Se conecta a cualquier sitio de internet. Puede enviar lo que sabe a cualquiera. Por qué: {why}",
   "touch.new": "Nuevo: {what}",
   "level.online.note": "Su código se ejecuta en un espacio cerrado: sin archivos, sin cuenta.",
-  "ask.agree": "Permitir que se conecte a cualquier sitio"
+  "ask.agree": "Permitir que se conecte a cualquier sitio",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "El juego no tiene letra para {letters}, en la línea {line} de {file}.",
+  "problem.letters-japanese": "A las letras japonesas del juego les falta {letters}, en la línea {line}. Dale a esta línea un texto japonés en lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: no se puede hacer una sala a partir de la sala {room} del juego.",
+  "problem.room-object": "{file}: el objeto {object} no se puede poner en una sala.",
+  "problem.room-outside": "{file}: el objeto {object} en {at} se sale de la sala.",
+  "problem.room-person": "{file}: el personaje {type} solo funciona en la escena para la que se hizo.",
+  "adds.rooms": "{count, plural, one {# sala} other {# salas}}",
+  "room-gone": "El mod con esta sala ya no está. Has vuelto a tu punto de partida.",
+  "rooms-rest": "Las salas cambiadas descansan mientras juegas una seed.",
+  "rooms-full": "El juego tiene sitio para 24 salas de mods y están ocupadas. Quita antes un mod con salas."
 }

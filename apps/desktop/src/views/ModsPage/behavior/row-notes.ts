@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { asksMore, missingNeeds } from '@rotp/mods';
+import { asksMore, missingNeeds, restsInSeed } from '@rotp/mods';
 import type { Clash } from '@rotp/mods';
 import { clashText } from '@app/mods/text/clash-text';
 import type { RowFacts, RowNote } from './mod-list.type';
@@ -29,6 +29,10 @@ const clashNote = (facts: RowFacts, clash: Clash): RowNote => {
   return { tone: 'info', text: clashText(clash, { other: nameIn(facts, other), wins, text: facts.text }), swapWith: other };
 };
 
+const seedNotes = ({ mod: { rooms }, isSeed, text }: RowFacts): RowNote[] => (
+  isSeed && restsInSeed(rooms) ? [{ tone: 'info', text: text(msg('mods:rooms-rest')) }] : []
+);
+
 const rowNotes = (facts: RowFacts): RowNote[] => {
   const { mod: { id, manifest }, on, clashes, state, spritesShown, text } = facts;
   const stop = state.stops[id];
@@ -44,7 +48,7 @@ const rowNotes = (facts: RowFacts): RowNote[] => {
     const name = OFFER_NAMES[pack.kind];
     return name === undefined ? [] : [{ tone: 'info', text: text(msg(`mods:offer.${name}`)), offers: pack }];
   });
-  return [...needNotes(facts), ...plain, ...offers, ...clashes.filter(({ winner, loser }) => winner === id || loser === id).map((clash) => clashNote(facts, clash)), ...later];
+  return [...needNotes(facts), ...plain, ...seedNotes(facts), ...offers, ...clashes.filter(({ winner, loser }) => winner === id || loser === id).map((clash) => clashNote(facts, clash)), ...later];
 };
 
 export { rowNotes };

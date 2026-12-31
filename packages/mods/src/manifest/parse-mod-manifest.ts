@@ -1,8 +1,10 @@
 /* @layer packages @kind logic */
 import { tooDark } from '../colours/too-dark';
 import { wrongValue } from '../hud/wrong-value';
+import { BASE_LANGUAGE } from '../text/mod-text.constants';
 import { firstRepeat } from './first-repeat';
 import { fitsControl } from './fits-control';
+import { jsonOf } from './json-of';
 import { madeForLater } from './made-for-later';
 import { modManifestSchema } from './mod-manifest-schema';
 import type { ModManifest } from './mod-manifest.type';
@@ -11,14 +13,6 @@ import type { Parsed } from './parse-mod-manifest.type';
 import { wrongAction } from './wrong-action';
 
 const refuse = (problem: ModProblem): Parsed => ({ ok: false, problem });
-
-const jsonOf = (text: string): { value: unknown } | { detail: string } => {
-  try {
-    return { value: JSON.parse(text) };
-  } catch (error) {
-    return { detail: error instanceof Error ? error.message : String(error) };
-  }
-};
 
 const repeatIn = ({ adds }: ModManifest): ModProblem | null => {
   const setting = firstRepeat(adds.settings.map(({ key }) => key));
@@ -40,7 +34,15 @@ const rulesWithoutAccess = ({ rules, access }: ModManifest): ModProblem | null =
 const codeInContent = ({ level, access, app, rules, adds }: ModManifest): ModProblem | null =>
   (level === 'content' && (access.length > 0 || app !== undefined || rules !== undefined || adds.pages.length > 0 || adds.actions.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
 
-const problemIn = (manifest: ModManifest): ModProblem | null => repeatIn(manifest) ?? wrongStart(manifest) ?? wrongAction(manifest) ?? tooDark(manifest) ?? wrongValue(manifest) ?? codeInContent(manifest) ?? rulesWithoutAccess(manifest);
+const linesAlone = ({ rules, lines }: ModManifest): ModProblem | null => {
+  if (lines.length === 0 || (rules !== undefined && lines.includes(BASE_LANGUAGE))) return null;
+  return { kind: 'bad-field', field: 'lines', detail: rules === undefined ? 'rules' : BASE_LANGUAGE };
+};
+
+const CHECKS = [repeatIn, wrongStart, wrongAction, tooDark, wrongValue, codeInContent, rulesWithoutAccess, linesAlone];
+
+const problemIn = (manifest: ModManifest): ModProblem | null =>
+  CHECKS.reduce<ModProblem | null>((found, check) => found ?? check(manifest), null);
 
 const checked = (value: unknown): Parsed => {
   const read = modManifestSchema.safeParse(value);

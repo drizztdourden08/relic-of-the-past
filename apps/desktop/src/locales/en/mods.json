@@ -98,5 +98,17 @@
   "touch.net-any": "Goes online anywhere. It can send what it knows to anybody. Why: {why}",
   "touch.new": "New: {what}",
   "level.online.note": "Its code runs in a closed box: no files, no account.",
-  "ask.agree": "Allow it to go online anywhere"
+  "ask.agree": "Allow it to go online anywhere",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "The game has no letter for {letters}, in the line {line} of {file}.",
+  "problem.letters-japanese": "The game's Japanese letters lack {letters}, in the line {line}. Give this line a Japanese text in lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: no room can be started from room {room} of the game.",
+  "problem.room-object": "{file}: the object {object} cannot be placed in a room.",
+  "problem.room-outside": "{file}: the object {object} at {at} reaches out of the room.",
+  "problem.room-person": "{file}: the person {type} works only in the scene it was made for.",
+  "adds.rooms": "{count, plural, one {# room} other {# rooms}}",
+  "room-gone": "The mod with this room is gone. You are back at your starting point.",
+  "rooms-rest": "Changed rooms rest while you play a seed.",
+  "rooms-full": "The game has space for 24 rooms of mods, and they are taken. Remove a mod with rooms first."
 }

@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { aboutMod, changesTexts, colourClaims, listMods, prepareContent } from '@rotp/mods';
+import { aboutMod, changesTexts, claimsOfMod, listMods, prepareContent } from '@rotp/mods';
 import type { ModContent, ReadMod } from '@rotp/mods';
 import { changeText } from '@app/storage/assets-store';
 import { platformFiles } from '@app/storage/platform-files';
@@ -24,7 +24,7 @@ const readAll = async (prepares: boolean): Promise<void> => {
   const read: Awaited<ReturnType<typeof withContent>>[] = [];
   for (const one of await listMods(files)) read.push(await withContent(one, prepares));
   const about = await Promise.all(read.map(async ({ one }) => [one.id, await aboutMod.read(files, one.id)] as const));
-  const contents = Object.fromEntries(read.flatMap(({ one, content }) => (content === null || !one.ok ? [] : [[one.id, { ...content, claims: [...content.claims, ...colourClaims(one.mod.manifest)] }]])));
+  const contents = Object.fromEntries(read.flatMap(({ one, content }) => (content === null || !one.ok ? [] : [[one.id, { ...content, claims: [...content.claims, ...claimsOfMod(one.mod)] }]])));
   const before = useModsStore.getState().contents;
   const changed = Object.entries(contents).some(([id, { key }]) => before[id]?.key !== key);
   useModsStore.setState({

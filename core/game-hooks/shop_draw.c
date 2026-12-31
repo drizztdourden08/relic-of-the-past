@@ -37,7 +37,6 @@
 #include "src/sprite_main.h"
 
 #define SHOP_DIGIT_UNKNOWN 0xff
-#define SHOP_MAX_DIGITS 4
 // The price row's top, under the 16x16 item art. The vendored row sits at 16, touching
 // the art; this one leaves four pixels of counter between them.
 #define SHOP_PRICE_Y 20
@@ -66,13 +65,11 @@ static uint8 g_digit_tile[10] = {
   0x33,
 };
 
-// Splits |amount| into digits, most significant first. Returns the count, or 0 when any
-// digit it needs has no glyph, so the caller then draws the item alone.
-static int ShopPriceDigits(uint16 amount, uint8 *out) {
-  uint8 reversed[SHOP_MAX_DIGITS];
+int ShopPriceDigits(uint16 amount, uint8 *out) {
+  uint8 reversed[kShopMostDigits];
   int count = 0;
   do {
-    if (count == SHOP_MAX_DIGITS) return 0;
+    if (count == kShopMostDigits) return 0;
     uint8 digit = (uint8)(amount % 10);
     if (g_digit_tile[digit] == SHOP_DIGIT_UNKNOWN) return 0;
     reversed[count++] = g_digit_tile[digit];
@@ -112,7 +109,7 @@ static int ShopItemArtEntries(uint8 grant) {
 // exactly where the vendored one does). A bottle price is a thing, not a quantity, so it
 // shows the symbol alone. |art| is how many entries the art already took.
 static void DrawShopPrice(int k, int art, uint8 currency, uint16 amount) {
-  uint8 tiles[SHOP_MAX_DIGITS];
+  uint8 tiles[kShopMostDigits];
   int count = currency == kShopCurrency_Bottle ? 0 : ShopPriceDigits(amount, tiles);
   if (count == 0 && currency != kShopCurrency_Bottle) return;
   int symbol = ShopSymbolOf(currency, amount);

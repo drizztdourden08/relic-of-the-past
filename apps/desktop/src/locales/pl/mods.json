@@ -98,5 +98,17 @@
   "touch.net-any": "Łączy się z dowolnym miejscem w internecie. Może wysłać to, co wie, komukolwiek. Dlaczego: {why}",
   "touch.new": "Nowość: {what}",
   "level.online.note": "Jego kod działa w zamkniętym miejscu: bez plików, bez konta.",
-  "ask.agree": "Pozwól łączyć się z dowolnym miejscem"
+  "ask.agree": "Pozwól łączyć się z dowolnym miejscem",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "Gra nie ma litery dla {letters}, w wierszu {line} pliku {file}.",
+  "problem.letters-japanese": "W japońskich literach gry brakuje {letters}, w wierszu {line}. Dodaj japoński tekst tego wiersza do lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: z pokoju {room} gry nie da się zrobić nowego pokoju.",
+  "problem.room-object": "{file}: obiektu {object} nie da się postawić w pokoju.",
+  "problem.room-outside": "{file}: obiekt {object} w miejscu {at} wystaje poza pokój.",
+  "problem.room-person": "{file}: postać {type} działa tylko w scenie, dla której powstała.",
+  "adds.rooms": "{count, plural, one {# pokój} few {# pokoje} many {# pokoi} other {# pokoju}}",
+  "room-gone": "Moda z tym pokojem już nie ma. Wracasz do punktu startowego.",
+  "rooms-rest": "Zmienione pokoje są wyłączone, gdy grasz seed.",
+  "rooms-full": "Gra ma miejsce na 24 pokoje z modów i wszystkie są zajęte. Najpierw usuń mod z pokojami."
 }
