@@ -8,6 +8,7 @@ import { readModLines } from '../lines/read-mod-lines';
 import { readModItems } from '../items/read-mod-items';
 import { readModPeople } from '../people/read-mod-people';
 import { readModRooms } from '../rooms/read-mod-rooms';
+import { readModTables } from '../tables/read-mod-tables';
 import { readModTexts } from './read-mod-texts';
 import { MODS_DIR, MOD_SCRIPT_BYTES } from './read-mod.constants';
 import type { FoundMod, ModFiles, ReadMod } from './read-mod.type';
@@ -34,6 +35,7 @@ const readAll = async (files: ModFiles, id: string, text: string): Promise<Found
     rooms,
     people: await readModPeople(files, id, { names: manifest.people, lines }),
     items: await readModItems(files, id, { names: manifest.items, lines }),
+    tables: await readModTables(files, id, manifest.tables),
   };
 };
 

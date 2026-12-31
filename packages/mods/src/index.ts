@@ -40,6 +40,8 @@ export { createOwnedRegistry } from './registry/create-owned-registry';
 export type { ModItem, ModItems } from './items/mod-item.type';
 export { FIRST_ITEM_NUMBER, MOST_ITEMS } from './items/mod-items.constants';
 export { packItems } from './items/pack-items';
+export type { ModTables, PackedTables } from './tables/mod-tables.type';
+export { packTables } from './tables/pack-tables';
 export { packPeople } from './people/pack-people';
 export { MOST_PEOPLE } from './people/mod-people.constants';
 export { personCode } from './people/person-code';

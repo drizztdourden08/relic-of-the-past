@@ -37,6 +37,8 @@
   "problem.person-line": "{file}: Die Zeile {line} fehlt in lines/en.json.",
   "problem.person-size": "{file}: Das Bild muss ein PNG mit {size} Pixeln sein.",
   "problem.person-colours": "{file}: Das Bild hat {count} Farben. Höchstens 15 sind möglich.",
+  "problem.bad-table": "{file}: {detail}",
+  "problem.table-enemy": "{file}: Der Gegner {type} lässt sich nicht ändern.",
   "problem.unknown-page": "mod.json nennt eine Einstellungsseite, die es nicht gibt: {detail}",
   "install-file": "Aus einer Datei installieren",
   "install-file.hint": "Zieh eine .rmod-Datei hierher oder klicke, um eine zu wählen.",

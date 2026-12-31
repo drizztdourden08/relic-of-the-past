@@ -37,6 +37,8 @@
   "problem.person-line": "{file}: raden {line} saknas i lines/en.json.",
   "problem.person-size": "{file}: bilden måste vara en PNG med {size} pixlar.",
   "problem.person-colours": "{file}: bilden har {count} färger. Högst 15 går.",
+  "problem.bad-table": "{file}: {detail}",
+  "problem.table-enemy": "{file}: fienden {type} kan inte ändras.",
   "problem.unknown-page": "mod.json anger en inställningssida som inte finns: {detail}",
   "install-file": "Installera från en fil",
   "install-file.hint": "Släpp en .rmod-fil här eller klicka för att välja en.",
