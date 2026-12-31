@@ -11,7 +11,8 @@ typedef struct {
 } Part;
 
 bool Fluid_VeilIsOn(void) {
-  if (!Fluid_On(kFluid_Rooms) || main_module_index != MODULE_DUNGEON || Fluid_IsSleeping()) return false;
+  const int module = main_module_index == MODULE_MENU ? saved_module_for_menu : main_module_index;
+  if (!Fluid_On(kFluid_Rooms) || module != MODULE_DUNGEON || Fluid_IsSleeping()) return false;
   return Fluid_ViewIsKnown() || Fluid_SeesBeyond();
 }
 

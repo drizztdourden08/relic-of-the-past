@@ -92,6 +92,10 @@ static int Settle(int at, int goal) {
   return clampi(goal, at - step, at + step);
 }
 
+static uint16 s_place;
+
+void Fluid_ViewArrived(void) { s_place = Fluid_PlaceNow(); }
+
 // After a change of place the view comes to rest where the game's camera stands, and is the game's own again.
 static void SettleOnCamera(void) {
   if (!s_known || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
@@ -101,6 +105,10 @@ static void SettleOnCamera(void) {
 }
 
 void Fluid_ViewFollow(void) {
+  // A place that came any other way than through a change here, a loaded save for example, is seen from the game's
+  // camera at once.
+  if (s_place != Fluid_PlaceNow()) s_known = false;
+  Fluid_ViewArrived();
   if (main_module_index == MODULE_MENU) return;
   if (Fluid_OutdoorsInPlay()) FollowOverLand();
   else SettleOnCamera();

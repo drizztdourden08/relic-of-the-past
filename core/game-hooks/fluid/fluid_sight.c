@@ -130,7 +130,7 @@ const FluidRect *Fluid_SidePart(int side, int *share) {
 }
 
 bool Fluid_SeesBeyond(void) {
-  if (!Fluid_On(kFluid_Rooms) || !player_is_indoors) return false;
+  if (!Fluid_On(kFluid_Rooms) || !player_is_indoors || s_room != dungeon_room_index) return false;
   for (int i = 0; i < kFluid_Sides; i++)
     if (s_side[i].ready) return true;
   FluidRect own = Fluid_ShownPart();

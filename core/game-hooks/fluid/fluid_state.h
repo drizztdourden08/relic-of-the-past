@@ -35,6 +35,7 @@ bool Fluid_MovesView(void);
 bool Fluid_ViewIsKnown(void);
 void Fluid_ViewFollow(void);
 void Fluid_ViewGlide(int from_x, int from_y, float share);  // from a corner to where the game's camera stands
+void Fluid_ViewArrived(void);       // a change ran here, the view knows the new place
 void Fluid_ViewMove(int x, int y);  // the picture stays, the world under it is another one
 
 // fluid_sleep.c
