@@ -20,24 +20,27 @@ const ChecksTracker = (props: ChecksTrackerProps) => {
     groupTree, statuses, eventStatus, run, dimensions, notice, stickyHeader = true, className,
     panels, onPanelsChange, expandedGroups, onToggleGroup, path,
   } = props;
+  const hidesPlaces = run?.hidesPlaces === true;
 
   return (
     <Box className={`checks-tracker${className ? ` ${className}` : ''}`} data-sticky={stickyHeader ? 'yes' : 'no'}>
       <Box className="checks-tracker__header">
-        <TrackerSummary {...stats} />
-        <TrackerFilters
-          filter={filter}
-          onFilterChange={onFilterChange}
-          run={run}
-          grouping={grouping}
-          onGroupingChange={onGroupingChange}
-          viewMode={viewMode}
-          onViewModeChange={onViewModeChange}
-          dimensions={dimensions}
-          panels={panels}
-          onPanelsChange={onPanelsChange}
-        />
-        {isNarrowed(filter) && (
+        <TrackerSummary {...stats} hidesReach={hidesPlaces} />
+        {!hidesPlaces && (
+          <TrackerFilters
+            filter={filter}
+            onFilterChange={onFilterChange}
+            run={run}
+            grouping={grouping}
+            onGroupingChange={onGroupingChange}
+            viewMode={viewMode}
+            onViewModeChange={onViewModeChange}
+            dimensions={dimensions}
+            panels={panels}
+            onPanelsChange={onPanelsChange}
+          />
+        )}
+        {!hidesPlaces && isNarrowed(filter) && (
           <Box className="checks-tracker__subtotal">
             {t('compounds:checks-tracker.showing', { total: groupTree.stats.total })}
             <Text className="tracker-summary__stat--completed"> {t('compounds:checks-tracker.taken', { count: groupTree.stats.completed })}</Text>,

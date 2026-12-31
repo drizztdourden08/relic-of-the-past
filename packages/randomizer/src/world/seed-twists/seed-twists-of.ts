@@ -19,6 +19,7 @@ import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
 import { goalOfSeed } from '../goal';
 import { oneHitOfSeed } from '../one-hit';
+import { trackerTellsOfSeed } from '../tracker-tells';
 import { trapsOfSeed } from '../traps';
 import { startOfGame } from '../start-of-game';
 import { tellersOfSeed } from '../tellers';
@@ -55,6 +56,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     thieves: thievesOfSeed(seed, values),
     oneHit: oneHitOfSeed(seed, values),
     traps: trapsOfSeed(seed, values),
+    trackerTells: trackerTellsOfSeed(values),
   };
   return Object.fromEntries(Object.entries(twists).filter(isSet));
 };

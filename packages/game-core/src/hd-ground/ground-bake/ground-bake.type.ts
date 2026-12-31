@@ -5,13 +5,14 @@ import type { CellBox, GroundKinds } from '../ground-kinds';
 type PixelBox = readonly [x: number, y: number, width: number, height: number];
 
 type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot';
-type LayerName = 'kind' | 'field' | 'land' | 'baked';
+type LayerName = 'kind' | 'field' | 'land' | 'baked' | 'under';
 type GroundPasses = Record<PassName, GlPass>;
 
 interface BakeRule {
   pass: PassName;
   to: LayerName;
   reads: readonly LayerName[];
+  isAside?: boolean;
 }
 
 interface GroundBake {
@@ -19,6 +20,7 @@ interface GroundBake {
   height: number;
   kinds: WebGLTexture;
   entries: WebGLTexture;
+  clean: WebGLTexture;
   layers: Record<LayerName, Layer>;
 }
 

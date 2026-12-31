@@ -23,7 +23,7 @@ const groundTones = (palette: Uint16Array): FiveBitColor[] => {
   return [
     lifted(grass, [1, 1, 0.4]), grass, mixed(grass, edge, 0.3), mixed(grass, edge, 0.62), edge,
     mixed(edge, grass, 0.3), edge, mixed(edge, at(INK.rockLine), 0.25),
-    light, mixed(light, blade, 0.5), blade, root, mixed(light, grass, 0.6), root,
+    light, mixed(light, blade, 0.5), blade, root, mixed(light, grass, 0.6), mixed(root, [0, 0, 0], 0.14),
     paleSoil(soil, at(LIGHT_WOOD)), soil, mixed(soil, dark, 0.45), dark, mixed(dark, at(INK.rock), 0.55),
   ];
 };

@@ -10,6 +10,7 @@ import type { RoomStep } from '../room-scene';
 
 interface LiveView {
   picture: HTMLCanvasElement;
+  isClean: boolean;
   waterOver: WaterOver | null;
   left: number;
   top: number;

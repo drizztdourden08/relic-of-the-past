@@ -14,6 +14,9 @@
 // in the right half, but the vendored prep gives both the right one's. A seed holds a hint for each,
 // so the left half answers with the hint of 255. Without a seed both keep the vendored line.
 //
+// A line that is about to be shown is told to the host by its index in the table: what the player was
+// told, the tracker may show.
+//
 // The table is session state the host arms again from the seed. With the bit clear, nothing armed
 // for the index, or a line past the end of the table, the lookup keeps the vendored index.
 #include "game_hooks_internal.h"
@@ -48,6 +51,14 @@ int WasmAddTelepathicHint(int vanilla_id, int line_id, int room) {
   return 1;
 }
 
+static int Said(int line_id) {
+  EM_ASM({
+    if (typeof window !== 'undefined' && window.__onSeedLineSaid) {
+      window.__onSeedLineSaid($0);
+    } }, line_id);
+  return line_id;
+}
+
 static bool SaidHere(const HintLine *hint, int line) {
   bool here = hint->room < 0 || (player_is_indoors && dungeon_room_index == hint->room);
   return here && hint->vanilla_id == line;
@@ -65,7 +76,7 @@ int GameHook_TelepathicHint(int index) {
   int line = CartridgeLine(index);
   for (int i = 0; i < g_hint_count; i++) {
     if (SaidHere(&g_hints[i], line))
-      return DialogueLineExists(g_hints[i].line_id) ? g_hints[i].line_id : index;
+      return DialogueLineExists(g_hints[i].line_id) ? Said(g_hints[i].line_id) : index;
   }
   return index;
 }
