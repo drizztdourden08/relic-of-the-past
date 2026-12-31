@@ -7,6 +7,7 @@ const usage = {
   avoidWhen: [{ case: 'A pack from the Hookshop.', use: 'Card' }],
   rules: ['It draws ready texts only. The view turns a problem into a sentence.'],
   a11y: ['The switch carries the label of the row, and a stop is a callout with text.'],
+  tree: { path: ['data', 'a row in a list, with its actions'], rule: 'A mod in the list of mods.' },
   example: `import { ModRow } from '@app/compounds/ModRow';
 
 const Listed = () => (
