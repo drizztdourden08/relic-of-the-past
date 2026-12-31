@@ -30,8 +30,7 @@ import { shownHour } from './shown-hour';
 
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
-  const places = createLivePlaces(renderer, builder);
-  const mixer = createLightMixer(), clock = createClock(), airNow = createFireAir(), driftAt = createAirDrift();
+  const places = createLivePlaces(renderer, builder), mixer = createLightMixer(), clock = createClock(), airNow = createFireAir(), driftAt = createAirDrift();
   const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() }), blades = createBladeKeeper();
 
   const follow = ({ project, core, time }: LiveFrame): void => {
@@ -60,6 +59,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
 
   const drawInside = (frame: LiveFrame, room: CoreRoom): LitWhere => {
     leaveOutside();
+    places.lookAhead(frame.project, frame.core);
     if (!lightSwitches.roomLight) inside.rest();
     else if (inside.draw(frame, room, roomHour(frame, state.hour))) return 'room';
     renderer.clear();

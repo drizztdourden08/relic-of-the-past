@@ -25,7 +25,7 @@ const createWaterAhead = (builder: LandBuilder): WaterAhead => {
   return {
     look: (core: CoreLightFrame, project: ShadowCastingProject | null) => {
       now.sinceLook = (now.sinceLook + 1) % LOOK_AHEAD_FRAMES;
-      if (now.sinceLook !== 0 || core.submodule !== 0 || core.room) return;
+      if (now.sinceLook !== 0) return;
       nextLands(core).slice(0, LANDS_AHEAD).some(({ area, tiles }) => prepare(project, outsidePlace(area, tiles)));
     },
     take: (key: number, { words }: PlaceTiles) => now.known.find((place) => place.key === key && sameList(place.words, words)) ?? null,
