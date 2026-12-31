@@ -210,7 +210,7 @@
   "setting.pictureParts.addedLamps": "ランプ たいまつ 部屋, lamp lamps torch room indoors",
   "setting.pictureParts.carriedLamps": "ランプ 兵士 敵 持つ, lamp lantern guard people enemy carry",
   "setting.pictureParts.magicLight": "魔法 ファイアロッド 光 生き物, magic fire rod glow creature light",
-  "setting.pictureParts.swordGlow": "剣 刃 光 火花, sword blade glow sparks master tempered golden",
+  "setting.pictureParts.swordGlow": "剣 刃 光る 火花, sword, blade, glow, shine, sparks",
   "setting.pictureParts.realFire": "火 炎 たいまつ 暖炉 鍛冶場 たき火 煙, fire flame torch hearth forge camp sparks smoke",
   "setting.pictureParts.darkWorldColors": "闇の世界 色 紫 太陽 光, dark world colours colors violet sun light",
   "setting.pictureParts.airLight": "日ざし ほこり 輝き 空気, sunbeam beam dust glow bloom air",
