@@ -237,7 +237,7 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - Replacement music is mixed in the app, not the sound chip, so it needs the same volume push.
 - Hide space beyond walls stays off under Vanilla Safe, like the renderer effects buildPpuFlags hand-gates; the core decides per frame where it applies.
 - Turbo speed lives in the same pacing unit as vsync and has its own guard inside.
-- The native gameplay HUD and pause menu are hidden when the enhanced overlay draws them.
+- The native gameplay HUD and pause menu are hidden when the enhanced overlay draws them. The overlay draws ROM sprites, so until those are extracted (the first start of a new player, or an update that adds sprites) the game's own HUD, pause menu and classic controls stay. `subscribe-hud-pictures.ts` sends the settings again when the sprites are ready.
 - The extra dungeon export is guarded like its neighbours: an older WASM build has none, and the base game must not care. It reaches the core only through the live path, so without the reassert a boot that loads straight into a save state leaves the extra content off until a setting is touched.
 - features1/features2 have no INI path (config.c parses features0 only), so they become non-zero only through a ccall. Priming cannot ccall (the module is not running yet), so without the reassert the per-fix words stayed zero all session, and a state load that skipped them left every feature in those words off.
 - Without primed settings there is nothing truthful to send: rebuilding features0 from DEFAULT_SETTINGS would push a 4:3 non-extended word over the boot INI values.
@@ -645,6 +645,8 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 ## apps/desktop/src/game/randomizer-client/server-gifts/
 
 - The numbers in the item texts count what other players sent. The server sends its whole list on every connection, so the list is read from the socket, and the received index of the save says how much of it this save has taken.
+
+`giftsAfterStart` leaves out the items the server hands over at the start (location -2). The seed's own world already counts those, so the tracker must not add them again.
 
 ## apps/desktop/src/game/randomizer-client/server-delivery/
 

@@ -45,6 +45,7 @@
   "news.hidden.dig": "Há algo escondido aqui. Cave para achar.",
   "news.hidden.throw": "Há algo escondido aqui. Jogue algo na água.",
   "news.here": "Está bem aqui, neste lugar.",
+  "news.step": "O caminho continua bem aqui: {step}",
   "news.no-stand": "Deste ponto não dá para mostrar um caminho. Dê alguns passos.",
   "news.unknown": "Nenhum caminho é conhecido para este check.",
   "news.money": "Você precisa de mais rupias para chegar lá.",

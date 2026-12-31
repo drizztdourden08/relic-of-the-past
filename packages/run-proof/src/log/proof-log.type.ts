@@ -1,4 +1,5 @@
 /* @layer shared-run @kind types */
+import type { ProofMods } from './proof-mods.type';
 import type { SeenMarks } from '../marks/proof-mark.type';
 
 type CallArg = number | string | null;
@@ -30,6 +31,7 @@ interface ProofPart {
   runs: Uint32Array;
   checks: Uint32Array;
   blobs: Uint8Array[];
+  mods?: ProofMods;
 }
 
 interface ProofLog {

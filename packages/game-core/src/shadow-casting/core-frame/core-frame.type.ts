@@ -44,11 +44,13 @@ interface CoreLightFrame {
   nextTiles: (area: number) => AreaTiles | null;
   stage: number;
   isRaining: boolean;
+  hasRainLayer: boolean;
   isMisty: boolean;
   hasPendant: boolean;
   isFresh: boolean;
   isBlack: boolean;
   isDark: boolean;
+  brightness: number;
   mainModule: number;
   submodule: number;
   area: number;
@@ -79,6 +81,7 @@ interface CastView {
 interface TileAddresses {
   tiles: number;
   withoutShadows: () => number;
+  corrected: () => number;
   vram: number;
   cgram: number;
   isBig: boolean;

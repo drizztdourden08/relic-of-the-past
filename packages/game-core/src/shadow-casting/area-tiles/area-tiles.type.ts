@@ -1,4 +1,10 @@
 /* @layer bridge-wasm @kind types */
+interface CorrectedTiles {
+  places: Uint16Array;
+  drawn: Uint8Array;
+  bare: Uint8Array;
+}
+
 interface AreaTiles {
   cols: number;
   rows: number;
@@ -9,6 +15,7 @@ interface AreaTiles {
   attributes: Uint8Array;
   tileBase: number;
   withoutShadows: Uint16Array | null;
+  corrected: CorrectedTiles | null;
 }
 
 interface AreaPixels {
@@ -22,6 +29,7 @@ interface AreaPixels {
   hashes: Uint32Array;
   attributes: Uint8Array;
   laid: Uint8Array;
+  behind: Uint8Array | null;
 }
 
 interface GroundCells {
@@ -53,4 +61,4 @@ interface KnownTile {
   hash: number;
 }
 
-export type { AreaPixels, AreaTiles, GroundBeside, GroundCells, KnownTile, LaidCell, LaidPixels };
+export type { AreaPixels, AreaTiles, CorrectedTiles, GroundBeside, GroundCells, KnownTile, LaidCell, LaidPixels };

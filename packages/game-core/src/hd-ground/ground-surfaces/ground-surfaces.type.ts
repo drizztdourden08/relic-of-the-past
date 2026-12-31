@@ -21,9 +21,9 @@ interface Pairs {
 interface GroundParts {
   hasGrass: boolean;
   hasStone: boolean;
+  hasFloors: boolean;
   hasWalls: boolean;
   hasSpikes: boolean;
-  hasBlades: boolean;
 }
 
 interface FloorLand {

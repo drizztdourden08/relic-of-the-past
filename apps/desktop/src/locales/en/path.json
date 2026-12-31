@@ -52,6 +52,7 @@
   "news.hidden.dig": "Something is hidden here. Dig for it.",
   "news.hidden.throw": "Something is hidden here. Throw something into the water.",
   "news.here": "It is right here, in this place.",
+  "news.step": "The way goes on right here: {step}",
   "news.no-stand": "No way can be shown from this spot. Take a few steps.",
   "news.unknown": "No way is known for this check."
 }

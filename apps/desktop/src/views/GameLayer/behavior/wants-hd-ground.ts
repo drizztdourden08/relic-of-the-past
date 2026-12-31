@@ -1,12 +1,12 @@
 /* @layer renderer-components @kind logic */
-import type { GroundParts } from '@rotp/game-core';
+import type { GroundWish } from '@rotp/game-core';
 import { liveSettingsNow } from '@app/game/live-settings';
+import { groundWishNow } from '@app/game/picture-parts';
+import { hasHdGround } from '@app/game/picture-swap';
 
-const wantsHdGround = (): GroundParts | null => {
+const wantsHdGround = (): GroundWish | null => {
   const settings = liveSettingsNow();
-  if (!settings || settings.vanillaSafe) return null;
-  const hasGrass = settings.hdGround === true, hasStone = settings.hdStone === true, hasWalls = settings.hdWalls === true;
-  return hasGrass || hasStone || hasWalls ? { hasGrass, hasStone, hasWalls, hasSpikes: false, hasBlades: false } : null;
+  return settings && !settings.vanillaSafe && hasHdGround(settings) ? groundWishNow() : null;
 };
 
 export { wantsHdGround };

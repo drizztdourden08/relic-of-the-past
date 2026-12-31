@@ -3,28 +3,34 @@ import type { RoomLight } from '@rotp/game-data';
 import { lightSwitches } from '../../light-switches';
 import { withoutFire } from '../../real-fire';
 import type { AreaTiles } from '../area-tiles';
-import { emptyDraft, groundHeights, packScene, withSlopes } from '../height-scene';
-import type { GroundBase } from '../height-scene';
+import { emptyDraft, faceSteps, groundHeights, packScene, withSlopes } from '../height-scene';
+import type { BaseStep, GroundBase } from '../height-scene';
 import { addedLamps } from './added-lamps';
 import { addedPicture } from './added-picture';
 import { doorPixels } from './door-pixels';
 import { floorUnder } from './floor-under';
+import { fireGlow } from './fire-glow';
 import { flameLamps } from './flame-lamps';
+import { floorLift } from './floor-lift';
 import { forgeLamps } from './forge-lamps';
 import { glassPixels } from './glass-pixels';
 import { hangWalks } from './hang-walks';
+import { keepWalls } from './keep-walls';
 import { keepDoorways } from './keep-doorways';
 import { levelDoorways } from './level-doorways';
 import { longerPosts } from './longer-posts';
 import { darkOpenings } from './dark-openings';
 import { findFigures } from './find-figures';
 import { markFires } from './mark-fires';
+import { markOverhangs } from './mark-overhangs';
 import { markFigures } from './mark-figures';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
 import { outsideCells } from './outside-cells';
 import { outsidePixels } from './outside-pixels';
+import { overhangShade } from './overhang-shade';
 import { roomColorAt } from './room-color-at';
+import { roomFloors } from './room-floors';
 import { roomGlass } from './room-glass';
 import { roomLamps } from './room-lamps';
 import { roomLevels } from './room-levels';
@@ -35,13 +41,14 @@ import { roomWindows } from './room-windows';
 import { shownTiles } from './shown-tiles';
 import { shapeFigures } from './shape-figures';
 import { surroundPixels } from './surround-pixels';
+import { underWalks } from './under-walks';
 import { withStanding } from './with-standing';
 import { withoutFigures } from './without-figures';
 
 const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
   const { tiles, shown, kinds, lights, added, fix } = work, surround = surroundPixels(tiles, fix.surround ?? []);
   const draft = emptyDraft(ROOM_SIDE, ROOM_SIDE);
-  hangWalks(draft, work.room);
+  hangWalks(draft, levels);
   const outside = outsideCells(levels.isRoof, fix);
   markRoof(draft.sky, outside);
   outsidePixels(draft.sky, outside, shown.pictures);
@@ -54,19 +61,38 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   const figures = findFigures(tiles, shown.words, levels.isStanding);
   markStandingFeet(draft.feet, { ...levels, isStanding: withoutFigures(levels.isStanding, figures) }, floor);
   markFigures(draft.feet, figures);
-  markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
-  const packed = packScene(draft, shapeFigures(base, levels, figures), [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds), ...addedLamps(added, kinds)]);
-  return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
+  const shade = overhangShade(levels);
+  markOverhangs(draft.water, shade, draft.feet);
+  markFires(draft.glow, fireGlow(lights.filter(isFire), pixelsOf));
+  const packed = packScene(draft, underWalks(shapeFigures(base, levels, figures), levels), [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds), ...addedLamps(added, kinds)]);
+  return { scene: { ...packed, lift: floorLift(shade, levels), windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
+};
+
+const faceStep = (work: RoomWork, levels: RoomLevels, { plain, step }: { plain: GroundBase; step: BaseStep }): RoomStep => () => {
+  const made = step();
+  if (typeof made === 'function') return faceStep(work, levels, { plain, step: made });
+  const kept = underWalks(withStanding(keepWalls(made, plain, levels), levels), levels);
+  return packStep(work, levels, levelDoorways(kept, levels, { lights: work.lights, colorAt: roomColorAt(work.tiles) }));
 };
 
 const heightStep = (work: RoomWork, levels: RoomLevels): RoomStep => () => {
-  const floors = levels.tiles.map((level, cell) => (levels.isStanding[cell] === 1 && level !== null ? level - STANDING_HEIGHT : level));
-  const heights = groundHeights(ROOM_SIZE, floors);
-  return () => packStep(work, levels, levelDoorways(withStanding(withSlopes(ROOM_SIZE, floors, heights), levels), work.lights, roomColorAt(work.tiles)));
+  const { isStanding, isRoof, tiles } = levels;
+  const floors = tiles.map((level, cell) => (isStanding[cell] === 1 && typeof level === 'number' ? level - STANDING_HEIGHT : level));
+  const isFloor = (cell: number): boolean => typeof floors[cell] === 'number' && isRoof[cell] !== 1;
+  const level = floors.map((floor, cell) => {
+    if (isFloor(cell)) return 0;
+    return isRoof[cell] === 1 ? floor ?? null : null;
+  });
+  const flat = groundHeights(ROOM_SIZE, level);
+  return () => {
+    const plain = withSlopes(ROOM_SIZE, level, flat), walked = floors.map((floor, cell) => (isRoof[cell] === 1 ? null : floor));
+    const step = faceSteps(ROOM_SIZE, withSlopes(ROOM_SIZE, floors, groundHeights(ROOM_SIZE, floors)), walked);
+    return faceStep(work, levels, { plain, step });
+  };
 };
 
 const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => {
-  const levels = roomLevels(work.shown);
+  const levels = roomLevels(work.shown, roomFloors(work.room));
   const isKnown = known?.tiles.every((level, cell) => level === levels.tiles[cell]) ?? false;
   return known && isKnown ? packStep(work, levels, known) : heightStep(work, levels);
 };

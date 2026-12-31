@@ -1,50 +1,59 @@
 /* @layer packages @kind logic */
 import type { RuleHook } from '../box/rules-box.type';
-import { HOOK_BITS } from './hook-bits.constants';
-import { SPRITE_TYPE_SHIFT } from './sprite-about.constants';
-import type { ActiveRules, HookDispatcher, HookDispatcherInput } from './hook-dispatcher.type';
+import { checksumOfFile } from './checksum-of-file';
+import { HOOK_OF_BIT } from './create-hook-dispatcher.constants';
+import { createRulesInPlay } from './create-rules-in-play';
+import { eventsBetween } from './events-between';
+import type { HookDispatcher, HookDispatcherInput, RulesMemory } from './hook-dispatcher.type';
+import { lookAtGame } from './look-at-game';
 
-const createHookDispatcher = ({ order, game, frame: firstFrame = 0, onStop, onTold }: HookDispatcherInput): HookDispatcher => {
-  const hooks = Object.entries(HOOK_BITS) as [RuleHook, number][];
-  let running = order;
-  let frame = firstFrame;
-  const askedBy = ({ box, allowed }: ActiveRules, hook: RuleHook): boolean => box.hooks.includes(hook) && allowed.includes(hook);
-  const rowsOf = new Map<number, { hook: RuleHook; rows: readonly ActiveRules[] }>();
-  const sort = (): void => {
-    hooks.forEach(([hook, bit]) => rowsOf.set(bit, { hook, rows: running.filter((row) => askedBy(row, hook)) }));
+const createHookDispatcher = (input: HookDispatcherInput): HookDispatcher => {
+  const { game, kept: first, memoryOfFile, onSaved } = input;
+  let frame = 0;
+  let seen: RulesMemory['seen'] = null;
+  const rules = createRulesInPlay({ ...input, frame: () => frame });
+  const restore = (given: RulesMemory | null): void => {
+    const kept = given ?? memoryOfFile(checksumOfFile(game()));
+    frame = kept?.frame ?? 0;
+    seen = given?.seen ?? null;
+    rules.open(kept?.memory ?? {});
   };
-  const stop = (row: ActiveRules, why: 'steps' | 'fault', text: string): void => {
-    running = running.filter((one) => one !== row);
-    sort();
-    onStop({ modId: row.modId, why, text });
+  const memory = (): RulesMemory => ({ memory: rules.notes(), frame, seen });
+  const endFrame = (): void => {
+    const now = lookAtGame(game(), seen);
+    if (seen !== null) eventsBetween(seen, now, game()).forEach(({ hook, value, about }) => { rules.tell(hook, value, about); });
+    seen = now;
+    rules.tell('frame', 0, 0);
+    frame += 1;
   };
-  const ask = (row: ActiveRules, hook: RuleHook, value: number, about: number): number => {
-    const answer = row.box.run({ hook, value, about, frame, game: game() });
-    if (!answer.ok) {
-      stop(row, answer.why, answer.text);
-      return value;
-    }
-    answer.told.forEach((message) => { onTold(row.modId, message); });
-    return answer.value;
+  const watchers: Partial<Record<RuleHook, (about: number) => void>> = {
+    frame: endFrame,
+    saved: (about) => {
+      rules.tell('saved', 0, about);
+      onSaved(checksumOfFile(game()), memory());
+    },
+    opened: (about) => {
+      restore(null);
+      rules.tell('opened', 0, about);
+    },
   };
-  sort();
+
+  restore(first);
   return {
     answer: (bit, value, about) => {
-      const asked = rowsOf.get(bit);
-      if (asked === undefined) return value;
-      const { hook, rows } = asked;
-      if (hook === 'sprite') {
-        const taker = [...rows].reverse().find(({ box }) => box.sprites.includes(about >> SPRITE_TYPE_SHIFT));
-        return taker === undefined ? 0 : ask(taker, hook, value, about);
-      }
-      const answer = rows.reduce((current, row) => ask(row, hook, current, about), value);
-      if (hook === 'frame') frame += 1;
-      return answer;
+      const hook = HOOK_OF_BIT.get(bit);
+      if (hook === undefined) return value;
+      if (hook === 'sprite') return rules.takeOver(about);
+      const watch = watchers[hook];
+      if (watch === undefined) return rules.pass(hook, value, about);
+      watch(about);
+      return value;
     },
-    wanted: () => (running.length === 0 ? 0 : hooks.reduce((bits, [, bit]) => (rowsOf.get(bit)?.rows.length ? bits | bit : bits), HOOK_BITS.frame)),
-    sprites: () => [...new Set(rowsOf.get(HOOK_BITS.sprite)?.rows.flatMap(({ box }) => [...box.sprites]))],
-    frame: () => frame,
-    notes: () => Object.fromEntries(running.map(({ modId, box }) => [modId, box.note()])),
+    wanted: rules.wanted,
+    sprites: rules.sprites,
+    memory,
+    restore,
+    change: rules.change,
   };
 };
 

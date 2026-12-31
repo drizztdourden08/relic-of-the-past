@@ -26,6 +26,7 @@ interface PathShutProps {
   news: Exclude<PathNews, 'none' | 'looking' | 'shown' | 'trick' | 'fly'>;
   place: string;
   hiddenBy: PathNewsFacts['hiddenBy'];
+  step: PathNewsFacts['step'];
   tellsHow: boolean;
 }
 

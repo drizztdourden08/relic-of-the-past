@@ -22,6 +22,7 @@
   "off.experimental": "Zet experimentele functies aan om mods te gebruiken.",
   "stop.fault": "Gestopt, de code gaf een fout: {detail}",
   "stop.silent": "Gestopt, er kwam 10 seconden geen antwoord.",
+  "stop.too-slow": "Gestopt, de regels duurden te lang.",
   "problem.no-manifest": "mod.json ontbreekt.",
   "problem.not-json": "Een bestand is geen geldige JSON: {detail}",
   "problem.newer": "Gemaakt voor een nieuwere versie van de app: {detail}",

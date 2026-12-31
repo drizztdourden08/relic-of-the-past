@@ -9,7 +9,7 @@ const createBladeLife = (): ((look: GroundLook, place: GroundPlace | undefined) 
   const watchAt = createTrapWatch(), mend = createOwnerMend(), lampsIn = createSpikeLamps();
   return ({ core, parts, project, left, top, time }, place) => {
     const { room, mask } = core;
-    if (!room || !place || !parts.hasBlades) return null;
+    if (!room || !place || !parts.hasSpikes) return null;
     const view = [Math.floor(left - place.home[0]), Math.floor(top - place.home[1])] as const, found = watchAt({ core, tiles: room.tiles(), view, time });
     if (!found) return null;
     mend({ mask, view }, found);

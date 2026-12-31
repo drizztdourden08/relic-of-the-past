@@ -28,9 +28,10 @@ const createLegTeller = (core: EmscriptenModule, drawing: LegDrawing, watch: Pla
         return;
       }
       const leg = keepSecret(found, secret);
-      const { screens, lock, trick, landing, hiddenBy } = leg;
+      const { screens, lock, trick, landing, hiddenBy, step } = leg;
       const hasWay = drawing.show(leg, field.origin, stopsAtHidden);
-      tell(newsOf(leg, stopsAtHidden), { screens, palace: lock?.palace ?? null, trick, landing, hiddenBy, hasWay });
+      tell(newsOf(leg, stopsAtHidden), { screens, palace: lock?.palace ?? null, trick, landing, hiddenBy, step, hasWay });
+      if (!hasWay) watch.refuse();
     },
     hasAppeared: (target) => target !== null && watch.isTurn() && watch.isSettled() && goalSecret(core, target) !== secret,
   };

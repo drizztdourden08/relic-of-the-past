@@ -221,6 +221,8 @@
   "feature.mountainGraphics.message": "Death Mountain keeps its own graphics when you fly there while it still rains, or when you walk over its edge.",
   "feature.effectMemoryFix.label": "Overlapping effect memory",
   "feature.effectMemoryFix.message": "The ice rod, the lamp and the magic powder no longer change a boomerang in flight. Turns off the trick: remote control boomerang.",
+  "feature.environmentSprites.label": "Corrected environment sprites",
+  "feature.environmentSprites.message": "Trees on a cliff no longer cut straight lines into it, and the posts of house doors reach down to the threshold.",
   "controls.function.saveState": "Save State {slot}",
   "controls.function.loadState": "Load State {slot}",
   "controls.function.pause": "Pause",
