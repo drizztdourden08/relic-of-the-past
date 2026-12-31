@@ -81,7 +81,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.corner = mix(1.0, light.g, u_parts.x) * (1.0 - casts.g);
   spot.leaves = marks.r;
   spot.glow = glowOf(marks.g);
-  spot.feet = feetOf(marks.g, casts.a) * u_parts.y;
+  spot.feet = max(casts.a, feetOf(marks.g, 0.0) * u_landFeet) * u_parts.y;
   spot.water = marks.b;
   spot.lit = mix(spot.lit, 1.0, 0.3 * marks.r);
   spot.lamps = max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 2.0 + texture(u_live, frame / u_frame).rgb * 4.0 - 2.0);
