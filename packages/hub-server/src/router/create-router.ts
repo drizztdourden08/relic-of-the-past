@@ -4,6 +4,7 @@ import { ZodError } from 'zod';
 import { HttpError } from '../http/http-error';
 import type { HttpMethod, Route } from '../route.type';
 import { findRoute } from './find-route';
+import { guardNames } from './guard-names';
 import type { ErrorReply, RouterOptions } from './router.type';
 import { stripPrefix } from './strip-prefix';
 
@@ -21,6 +22,7 @@ const errorStatus = (err: unknown): ErrorReply => {
 
 const createRouter = (routes: Route[], options: RouterOptions) => async (req: Request, res: Response): Promise<void> => {
   const { origins, prefix } = options;
+  guardNames(res);
   const method = req.method.toUpperCase() as HttpMethod;
   const path = stripPrefix(req.path, prefix);
   const match = findRoute(routes, method, path);

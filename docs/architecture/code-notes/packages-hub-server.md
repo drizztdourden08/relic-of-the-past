@@ -108,7 +108,8 @@ GitHub's OAuth flow has no PKCE, so the verifier is ignored. The signed state st
 
 ## packages/hub-server/src/auth/providers/google.ts
 
-The subject is the stable `sub`. The handle is the email, the only name Google shows that a contributor recognises.
+The subject is the stable `sub`. The handle is the email, which only the account's own page shows.
+Google has no public name, so displayName is null and the new account gets a neutral one.
 
 ## packages/hub-server/src/auth/providers/provider.type.ts
 
@@ -220,6 +221,19 @@ The signed in session and the sign in flow in progress therefore share that one 
 Writes within one request merge through pendingJars, so a callback can clear the flow and set the session in the same response.
 The tokens carry their own expiry. The cookie only has to outlive the longest of them.
 
+## packages/hub-server/src/names/public-name.ts
+
+The one function a name passes before anybody but its owner sees it. A name that holds an email address becomes the account's neutral name.
+usersRepo passes every user it reads through here, so each copy of a name made from an account is already the public one.
+
+## packages/hub-server/src/names/player-name.ts
+
+The digits come from the account id, so the same account gets the same name each time without a write. A new account moves on to the next number while its name is taken.
+
+## packages/hub-server/src/names/public-identity.ts
+
+What an admin sees of another account's sign-in methods: no email, and the neutral name in place of a Google handle.
+
 ## packages/hub-server/src/route.type.ts
 
 A route path uses `:name` segments. The router matches it after stripping the prefix the Hosting rewrite leaves on the URL.
@@ -228,6 +242,10 @@ A route path uses `:name` segments. The router matches it after stripping the pr
 
 The Origin check runs on every call that is not a GET. A browser sends Origin on cross site and state changing requests, so a mismatch means a foreign page is driving the session cookie. The app's own fetch sends no Origin, which passes.
 Every thrown error renders as `{ error }`. An HttpError keeps its status, a ZodError is a 400, anything else is a logged 500.
+
+## packages/hub-server/src/router/guard-names.ts
+
+Every JSON answer passes withPublicNames on its way out, because items, files and reports hold their own copies of a name.
 
 ## packages/hub-server/src/routes/account-routes.ts
 

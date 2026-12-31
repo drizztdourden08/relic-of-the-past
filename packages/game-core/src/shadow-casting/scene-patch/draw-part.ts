@@ -8,11 +8,11 @@ import { cutValues } from './cut-values';
 import { inPixels } from './in-pixels';
 import type { DrawnPart, PatchPlan, TileBox } from './scene-patch.type';
 
-const cutArea = ({ cols, width, entries, hashes, attributes, isInk, palette }: AreaPixels, crop: TileBox): AreaPixels => {
+const cutArea = ({ cols, width, entries, hashes, attributes, isInk, palette, laid }: AreaPixels, crop: TileBox): AreaPixels => {
   const across = crop.right - crop.left, down = crop.bottom - crop.top;
   return {
     cols: across, rows: down, width: across * TILE_PX, height: down * TILE_PX, isInk, palette,
-    entries: cutValues(entries, width, inPixels(crop, TILE_PX)), hashes: cutValues(hashes, cols, crop), attributes: cutValues(attributes, cols, crop),
+    entries: cutValues(entries, width, inPixels(crop, TILE_PX)), laid: cutValues(laid, width, inPixels(crop, TILE_PX)), hashes: cutValues(hashes, cols, crop), attributes: cutValues(attributes, cols, crop),
   };
 };
 
