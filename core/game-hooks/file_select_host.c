@@ -4,6 +4,8 @@
 #include "game_hooks_internal.h"
 #include "src/load_gfx.h"
 #include "src/messaging.h"
+#include "handheld/saving.h"
+#include "handheld/start_question.h"
 
 enum {
   kModule_Files = 1,
@@ -53,6 +55,8 @@ typedef struct NameGridView {
 } NameGridView;
 
 // What a cell of the grid does. A letter carries kCell_Letter and the name word it writes.
+enum { kAsksSaved = 0x80 };
+
 enum {
   kCell_None,
   kCell_Back,
@@ -96,7 +100,7 @@ static void ReadFile(int k) {
 
 EMSCRIPTEN_KEEPALIVE
 const uint8 *WasmGetFileSelect(void) {
-  if (!On()) return NULL;
+  if (!On() || ChoiceScreen_IsAsking()) return NULL;
   g_view.module = main_module_index;
   g_view.submodule = submodule_index;
   g_view.brightness = INIDISP_copy;
@@ -112,7 +116,7 @@ const uint8 *WasmGetFileSelect(void) {
   g_view.grid_row = selectfile_var5;
   g_view.box = (uint8)NameEntryHost_Cursor();
   g_view.named = selectfile_R16;
-  g_view.start_places = ThreePlaces() ? 3 : 2;
+  g_view.start_places = SavedPlace_IsAsking() ? kAsksSaved | 2 : ThreePlaces() ? 3 : 2;
   g_view.start_choice = choice_in_multiselect_box;
   g_view.tile_letters = NameGridLatin_On();
   return (const uint8 *)&g_view;

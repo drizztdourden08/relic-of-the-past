@@ -10,6 +10,7 @@
 #include "cut_content.h"
 #include "light_scene.h"
 #include "other_players.h"
+#include "handheld/handheld_view.h"
 
 // A plain inline leaves the compiler free to keep one copy; these exist once per constant they are called with.
 #define ALWAYSINLINE inline __attribute__((always_inline))
@@ -218,6 +219,7 @@ static inline void ClearBackdrop(PpuPixelPrioBufs *buf) {
 
 
 void ppu_runLine(Ppu *ppu, int line) {
+  GameHook_HandheldViewLine(ppu, line);
   if(line != 0) {
     if (ppu->mosaicSize != ppu->lastMosaicModulo) {
       int mod = ppu->mosaicSize;

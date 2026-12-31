@@ -24,6 +24,7 @@ interface FileSelectFrame {
   box: number;
   named: number;
   startPlaces: number;
+  asksSavedPlace: boolean;
   startChoice: number;
   hasTileLetters: boolean;
   files: readonly SaveFileView[];

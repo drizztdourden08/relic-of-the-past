@@ -67,6 +67,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpTextPortJa', description: "The app's own Japanese lines for the messages the base game lacks, one entry per message, empty where the port shows none." },
   { name: 'kGbaPalaceRoomChests', description: "The chests of the dungeon's two side chambers, which the app adds: room word and item byte per chest." },
   { name: 'kGbaPalaceStaffRoll', description: "The cartridge's own staff roll (0x08197320), as words: line count, the line of each number of the quest history, the place of each line in this record (0 for an empty one), then per line its column, byte length and tiles." },
+  { name: 'kGbaAlttpTitle', description: "The title's logo, sword and line below: two colour rows of the logo, one of the sword, one of the line, the logo's ten map rows of 32 cells (tile, bit 15 for the second row), then as 4bpp tiles eight sword pieces and six of the line, four tiles each, and the logo's own tiles (0x083B37B4, 0x083C23D4, 0x083B4920)." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

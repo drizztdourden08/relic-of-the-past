@@ -1,5 +1,6 @@
 #include "misc.h"
 #include "game_hooks.h"
+#include "handheld/saving.h"
 #include "variables.h"
 #include "hud.h"
 #include "dungeon.h"
@@ -566,6 +567,7 @@ void Module05_LoadFile() {  // 828136
   sprite_gfx_subset_3 = 70;
   word_7E02CD = 0x200;
   virq_trigger = 48;
+  if (GameHook_OffersSavedPlace()) return;
   if (savegame_is_darkworld) {
     if (player_is_indoors) {
       LoadDungeonRoomRebuildHUD();

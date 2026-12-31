@@ -5,14 +5,13 @@
 #include "messaging.h"
 #include "game_hooks.h"
 #include "gba_alttp.h"
+#include "handheld/menus.h"
 
 uint8 g_hud_hide_mask;
 uint8 g_pause_hide_mask;
 
-enum {
-  kNewStyleInventory = 0,
-  kHudItemCount = kNewStyleInventory ? 24 : 20,
-};
+#define kNewStyleInventory GameHook_BottlesApart()
+#define kHudItemCount (kNewStyleInventory ? 24 : 20)
 
 typedef struct ItemBoxGfx {
   uint16 v[4];
@@ -562,10 +561,10 @@ static bool Hud_DoWeHaveThisItem(uint8 item) {  // 8ddeb0
     return true;  // for the x item, 0 is valid
 
   if (item == kHudItem_Flute && kNewStyleInventory)
-    return GameHook_SharedCellHeld(item, link_item_flute >= 2);
+    return GameHook_SplitCellValue(item, link_item_flute);
 
   if (item == kHudItem_Shovel && kNewStyleInventory)
-    return GameHook_SharedCellHeld(item, link_item_flute >= 1);
+    return GameHook_SplitCellValue(item, link_item_flute);
 
   if (item >= kHudItem_Bottle1)
     return link_bottle_info[item - kHudItem_Bottle1] != 0;
@@ -929,9 +928,9 @@ static const ItemBoxGfx *Hud_GetIconForItem(int i) {
   if (i >= kHudItem_Bottle1)
     return &kHudItemBottles[link_bottle_info[i - kHudItem_Bottle1]];
   if (i == kHudItem_Shovel && kNewStyleInventory)
-    return &kHudItemFlute[link_item_flute >= 1];
+    return &kHudItemFlute[GameHook_SplitCellValue(i, link_item_flute)];
 
-  uint8 item_val = (&link_item_bow)[i - 1];
+  uint8 item_val = GameHook_SplitCellValue(i, (&link_item_bow)[i - 1]);
   if (i == kHudItem_Bombs) // bombs
     item_val = (item_val != 0);
   else if (i == kHudItem_BottleOld && !kNewStyleInventory)

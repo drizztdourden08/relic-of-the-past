@@ -7,6 +7,7 @@
 #include "ending.h"
 #include "overworld.h"
 #include "game_hooks.h"
+#include "handheld/start_question.h"
 #include "gba_alttp.h"
 #include "player.h"
 #include "misc.h"
@@ -516,6 +517,7 @@ void Module00_Intro() {  // 8cc120
   skip_at = GameHook_TitleJaSkipAt(skip_at);
   // The host's title takes the press itself from the frame the pieces exist (title_skip.c).
   GameHook_TitleRestart();
+  if (GameHook_AsksHowToPlay()) return;
   int title_skip_floor = GameHook_TitleSkipFloor();
   if (title_skip_floor) {
     skip_early = true;

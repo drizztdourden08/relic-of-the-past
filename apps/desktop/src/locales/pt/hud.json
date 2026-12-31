@@ -297,6 +297,7 @@
   "variable.file-asked.note": "O número do arquivo da pergunta, ou 0.",
   "variable.file-target.note": "O número do arquivo que recebe a cópia, ou 0.",
   "variable.target-owned.note": "1 se a cópia substituiria um jogo que já existe.",
+  "variable.asks-saved.note": "1 se o menu inicial pergunta pelo lugar onde salvaste.",
   "variable.view-wide.note": "A largura da imagem, em pixels do SNES.",
   "variable.view-tall.note": "A altura da imagem, em pixels do SNES.",
   "variable.letters-wide.note": "Quantas letras de largura tem a grade do nome, 0 nas outras páginas.",

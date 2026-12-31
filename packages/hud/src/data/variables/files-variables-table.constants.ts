@@ -18,6 +18,7 @@ const FILES_PAGE_VARIABLES: readonly HudVariableDef[] = [
   { name: 'file_asked', note: { key: 'hud:variable.file-asked.note' } },
   { name: 'file_target', note: { key: 'hud:variable.file-target.note' } },
   { name: 'target_owned', note: { key: 'hud:variable.target-owned.note' } },
+  { name: 'asks_saved', note: { key: 'hud:variable.asks-saved.note' } },
   { name: 'view_wide', note: { key: 'hud:variable.view-wide.note' } },
   { name: 'view_tall', note: { key: 'hud:variable.view-tall.note' } },
   { name: 'letters_wide', note: { key: 'hud:variable.letters-wide.note' } },
