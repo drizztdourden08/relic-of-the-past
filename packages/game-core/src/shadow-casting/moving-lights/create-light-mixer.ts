@@ -16,7 +16,7 @@ const swayNow = ({ id }: MovingLight, { isFire, flicker }: LightKind, { time, fl
 const frameLight = ({ light, fade }: KeptLight, kind: LightKind, sway: Sway): FrameLight => ({
   id: light.id, x: light.x + sway.x, y: light.y + sway.y, height: kind.height + light.lift, reach: kind.reach * sway.reach,
   color: colorOf(kind.color, kind.strength * light.share * fade * sway.strength),
-  way: light.way ?? [0, 0], lean: light.way ? kind.lean : 0, castsShadows: kind.castsShadows, carrier: light.carrier, isItself: light.isItself, isPlain: light.isPlain,
+  way: light.way ?? [0, 0], lean: light.way ? kind.lean : 0, castsShadows: kind.castsShadows, carrier: light.carrier, isItself: light.isItself, isPlain: light.isPlain, isCovered: light.isCovered === true,
 });
 
 const fadeOf = ({ light, fade }: KeptLight, isWanted: boolean, step: number): number =>
