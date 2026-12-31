@@ -37,7 +37,7 @@ const keepWalls = (raised: GroundBase, plain: GroundBase, levels: RoomLevels): G
   const putWall = (at: number): void => put(at, keptPixel.wall(plain, at, { ground: groundAt(at % ROOM_SIDE, Math.floor(at / ROOM_SIDE)), look: lookAt(at) }));
   for (const [cell, tile] of tiles.entries()) {
     const pixels = cellPixels(cell), middle = pixels[(TILE_PX / 2) * (TILE_PX + 1)] ?? 0, level = floorOf(cell), isEdge = isMeeting[cell] === 1;
-    if (tile === 'cliff' || (!isEdge && far(middle) > (WALL_FOOT + 0.5) * TILE_PX)) continue;
+    if (tile === 'cliff' || (level === null && !isEdge && far(middle) > (WALL_FOOT + 0.5) * TILE_PX)) continue;
     if (level === null) pixels.forEach(putWall);
     else for (const at of pixels) put(at, keptPixel.floor(plain, at, { level, share: isEdge ? Math.min(1, far(at) / RUN_OUT_PX) : 0 }));
   }
