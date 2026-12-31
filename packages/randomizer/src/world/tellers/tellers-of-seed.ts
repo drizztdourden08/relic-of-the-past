@@ -8,12 +8,12 @@ import { sellsOnlyReadings } from './sells-only-readings';
 import { TELLER_BLOCK } from './teller-block.constants';
 import { MAJOR_ITEMS } from './teller-choices.constants';
 import { TELLER_AREA, TELLER_PLACES } from './teller-places.constants';
-import type { PartialOptionValues } from '../options.type';
+import type { OptionValues } from '../options.type';
 import type { SeedTellers, Teller, TellerChoice } from './teller.type';
 
 const isChoice = (value: string): value is TellerChoice => value === 'next' || value === 'nearest' || value === 'by-seed';
 
-const tellersOfSeed = (seed: string, values: PartialOptionValues): SeedTellers | undefined => {
+const tellersOfSeed = (seed: string, values: OptionValues): SeedTellers | undefined => {
   const setting = settingOfValues(TELLER_BLOCK, values);
   const refused = { pays: new Set(blockedCurrenciesOfValues(values)), bottles: new Set(blockedContentsOfValues(values)) };
   const tellers = TELLER_PLACES.flatMap(({ id }): Teller[] => {

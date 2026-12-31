@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { itemPowerOfValues } from '../item-power';
+import { itemPowerOfValues } from '../item-power/item-power-from-snapshot';
 import type { OptionValues } from '../options.type';
 import type { ShopBottleContent } from '../shops/shop-price.type';
 

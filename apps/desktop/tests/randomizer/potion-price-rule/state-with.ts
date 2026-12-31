@@ -4,8 +4,11 @@ import type { CollectionState, Region, World } from '@rotp/randomizer';
 
 const CATCHING_REGIONS = ['region-002', 'region-102'] as const;
 
+const placeOf = (id: Region['id']): Region =>
+  ({ id, name: id, type: 'light', locations: [], events: [], exits: [], entrances: [], isLightWorld: true, isDarkWorld: false });
+
 const regionsOf = (catching: boolean): World['regions'] =>
-  new Map((catching ? CATCHING_REGIONS : []).map((id) => [id, { id, isLightWorld: true, exits: [] } as unknown as Region]));
+  new Map((catching ? CATCHING_REGIONS : []).map((id) => [id, placeOf(id)]));
 
 const worldWith = (catching: boolean): World => ({
   start: REGION.start,
