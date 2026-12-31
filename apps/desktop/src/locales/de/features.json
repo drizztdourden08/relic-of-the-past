@@ -221,6 +221,8 @@
   "feature.mountainGraphics.message": "Der Todesberg behält seine eigene Grafik, wenn du hinfliegst, während es noch regnet, oder wenn du zu Fuß über seinen Rand gehst.",
   "feature.effectMemoryFix.label": "Überlappender Effektspeicher",
   "feature.effectMemoryFix.message": "Eisstab, Lampe und Zauberpulver verändern keinen fliegenden Bumerang mehr. Schaltet diesen Trick ab: ferngesteuerter Bumerang.",
+  "feature.environmentSprites.label": "Berichtigte Umgebungsgrafik",
+  "feature.environmentSprites.message": "Bäume an einer Klippe schneiden keine geraden Kanten mehr hinein, und die Pfosten der Haustüren reichen bis zur Schwelle.",
   "controls.function.saveState": "Spielstand speichern {slot}",
   "controls.function.loadState": "Spielstand laden {slot}",
   "controls.function.pause": "Pause",

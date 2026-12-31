@@ -7,6 +7,7 @@ const useTouchControlsStore = create<TouchControlsState>()((set) => ({
   menuOpen: false,
   covers: 0,
   dressed: [],
+  taps: null,
   setEditing: (editing) => set({ editing }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   addCover: () => {
@@ -14,6 +15,7 @@ const useTouchControlsStore = create<TouchControlsState>()((set) => ({
     return () => set(({ covers }) => ({ covers: covers - 1 }));
   },
   setDressed: (dressed) => set({ dressed }),
+  setTaps: (taps) => set({ taps }),
 }));
 
 export { useTouchControlsStore };

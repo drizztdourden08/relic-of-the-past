@@ -42,5 +42,7 @@
   "domain-description.link-sprites": "Custom player sprites in the Character Studio.",
   "domain-description.languages": "Extracted languages and your language sets.",
   "domain-description.msu": "MSU-1 music packs and the MSU Studio work files.",
-  "domain-description.logs": "Session and console logs, and debug captures."
+  "domain-description.logs": "Session and console logs, and debug captures.",
+  "domain.mods": "Mods",
+  "domain-description.mods": "The mods you added, one folder each."
 }
