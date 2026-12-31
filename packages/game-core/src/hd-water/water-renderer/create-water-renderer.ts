@@ -11,7 +11,7 @@ import { uploadPicture } from './upload-picture';
 import type { WaterRenderer } from './water-renderer.type';
 
 const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null => {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
   if (!gl) return null;
   const quad = screenQuad(gl), water = openWaterGl(gl, quad);
   if (!water) return null;

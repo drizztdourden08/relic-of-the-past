@@ -7,7 +7,7 @@ import { SEASON_FRAG } from './season-frag';
 import type { SeasonGl } from './season-paint.type';
 
 const openSeasonGl = (canvas: HTMLCanvasElement): SeasonGl | null => {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
   if (!gl) return null;
   const quad = screenQuad(gl), paint = createPass(gl, quad, SEASON_FRAG), leaves = createLeafPass(gl);
   if (!paint || !leaves) return null;

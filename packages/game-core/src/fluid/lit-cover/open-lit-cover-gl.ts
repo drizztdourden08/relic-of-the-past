@@ -6,7 +6,7 @@ import { litCoverFrag } from './lit-cover-frag';
 import type { LitCoverGl } from './open-lit-cover-gl.type';
 
 const openLitCoverGl = (canvas: HTMLCanvasElement): LitCoverGl | null => {
-  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
   if (!gl) return null;
   const quad = screenQuad(gl), pass = createPass(gl, quad, litCoverFrag);
   if (!pass) return null;

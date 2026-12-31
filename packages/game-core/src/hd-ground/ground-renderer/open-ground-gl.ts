@@ -10,7 +10,7 @@ import { openBlades } from './open-blades';
 import { openLiving } from './open-living';
 
 const openGroundGl = (canvas: HTMLCanvasElement): GroundGl | null => {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
   if (!gl) return null;
   const quad = screenQuad(gl), passes = createGroundPasses(gl, quad), show = createPass(gl, quad, SHOW_FRAG), spikes = createPass(gl, quad, SPIKE_FRAG), blades = openBlades(gl, quad);
   if (!passes || !show || !spikes || !blades) return null;
