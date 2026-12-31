@@ -45,4 +45,4 @@ interface FlameTile {
   palette: number;
 }
 
-export type { BurningFire, FireBox, FireCover, FireKeeper, FireShape, FireSpot, FireTone, FireWay, FlameTile };
+export type { BurningFire, FireCover, FireKeeper, FireShape, FireSpot, FireTone, FireWay, FlameTile };
