@@ -9,10 +9,11 @@
 #include "game_hooks_internal.h"
 #include "other_players.h"
 #include "light_scene.h"
+#include "fluid/smoke.h"
 
 enum {
   kMaxSprites = kOtherPlayers_Max * kPose_Entries,
-  kMaxRanges = 3,
+  kMaxRanges = 3 + kSmoke_Max,
   kOwnColor = 0x8000,
 };
 
@@ -36,10 +37,21 @@ OtherSprite *OtherLine_Add(void) {
   return s_sprite_count < kMaxSprites ? &s_sprites[s_sprite_count++] : NULL;
 }
 
-void OtherLine_Range(int at, int from, int to) {
-  if (from == to || s_range_count == kMaxRanges) return;
-  s_ranges[s_range_count++] = (OtherRange){at, from, to};
+// The PPU stops at each place once on its way through the OAM, so they stand in that order.
+static void AddRange(const OtherRange *range) {
+  if (s_range_count == kMaxRanges) return;
+  int slot = s_range_count++;
+  for (; slot > 0 && s_ranges[slot - 1].at > range->at; slot--) s_ranges[slot] = s_ranges[slot - 1];
+  s_ranges[slot] = *range;
   g_other_players_in_frame = true;
+}
+
+void OtherLine_Range(int at, int from, int to) {
+  if (from != to) AddRange(&(OtherRange){.at = at, .from = from, .to = to});
+}
+
+void OtherLine_Picture(int at, const OtherPicture *picture) {
+  AddRange(&(OtherRange){.at = at, .picture = *picture});
 }
 
 static void StartLine(void) {
@@ -68,6 +80,19 @@ static void DrawSprite(Ppu *ppu, const OtherSprite *sprite, int row, int x) {
   }
 }
 
+static void DrawPicture(Ppu *ppu, const OtherPicture *picture, int row, int x) {
+  if (row < 0 || row >= picture->side) return;
+  const uint8 *pixels = picture->pixels + row * picture->side;
+  const int from = x + kPpuExtraLeftRight;
+  for (int px = IntMax(-from, 0), end = IntMin(kPpuXPixels - from, picture->side); px < end; px++) {
+    PpuZbufType *dst = &ppu->objBuffer.data[from + px];
+    if (pixels[px] == 0 || (*dst & 0xff) != 0) continue;
+    StartLine();
+    *dst = (PpuZbufType)(picture->z + pixels[px]);
+    g_other_players_color[from + px] = kOwnColor | picture->colors[pixels[px]];
+  }
+}
+
 int GameHook_OtherPlayersLine(Ppu *ppu, int line, int at) {
   if (at == 0) g_other_players_on_line = false;
   int own = OtherPlayers_Own().slot;
@@ -76,6 +101,8 @@ int GameHook_OtherPlayersLine(Ppu *ppu, int line, int at) {
   for (int r = 0; r < s_range_count; r++) {
     if (s_ranges[r].at > at) return s_ranges[r].at;
     if (s_ranges[r].at < at) continue;
+    const OtherPicture *picture = &s_ranges[r].picture;
+    if (picture->pixels != NULL) DrawPicture(ppu, picture, line - picture->y - shift_y, picture->x + shift_x);
     for (int i = s_ranges[r].from; i < s_ranges[r].to; i++) {
       const OtherSprite *sprite = &s_sprites[i];
       int row = line - sprite->y - shift_y;

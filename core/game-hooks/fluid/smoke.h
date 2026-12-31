@@ -9,6 +9,7 @@
 #define GAME_HOOKS_FLUID_SMOKE_H
 
 #include "src/types.h"
+#include "snes/ppu.h"
 
 enum {
   kSmoke_Max = 16,
@@ -34,5 +35,9 @@ bool Smoke_IsOver(int smoke);
 // Once per shown picture, with the frames of the game that passed since the last one.
 void Smoke_Tick(int frames);
 void Smoke_Clear(void);
+
+// For the picture (other_players.c): whether there is a cloud to draw now, and the clouds themselves.
+bool Smoke_IsShown(void);
+void Smoke_HandOver(const Ppu *ppu);
 
 #endif  // GAME_HOOKS_FLUID_SMOKE_H
