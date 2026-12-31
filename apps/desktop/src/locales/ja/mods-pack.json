@@ -34,7 +34,6 @@
   "finding.bad-picture": "これは{detail}画像ではありません。",
   "finding.unknown-page": "設定ページ{detail}はありません。",
   "finding.unknown-target": "ゲームに画像{detail}はありません。",
-  "finding.unknown-key": "{detail}はここでは使えない名前です。書き方を確かめてください。",
   "finding.unknown-call": "{detail}という呼び出しはありません。",
   "finding.web-closed": "{detail}はMODの中では使えません。",
   "finding.script-syntax": "コードを読めません: {detail}",
@@ -55,5 +54,15 @@
   "finding.text-not-string": "{detail}の値は文章でなければなりません。",
   "finding.text-file": "このファイルには名前と文章が必要です。",
   "finding.text-language": "アプリに言語{detail}はありません。",
-  "finding.text-not-listed": "mod.jsonに言語{detail}が書かれていません。"
+  "finding.text-not-listed": "mod.jsonに言語{detail}が書かれていません。",
+  "music.file": "パックに音声ファイル{detail}がありません。",
+  "music.sound": "{detail}は音声ファイルではありません。",
+  "music.track": "ゲームに曲{detail}はありません。",
+  "music.mode": "レイヤーは{detail}では再生できません。",
+  "finding.rules-no-sprites": "ルールspriteは種類のリストがないと呼ばれません。",
+  "key.setting": "mod.jsonに設定{detail}がありません。",
+  "key.value": "mod.jsonに値{detail}がありません。",
+  "key.page": "mod.jsonにページ{detail}がありません。",
+  "key.message": "メッセージ{detail}を送るルールがありません。",
+  "key.text": "texts/en.jsonに文章{detail}がありません。"
 }

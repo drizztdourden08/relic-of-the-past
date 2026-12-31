@@ -34,7 +34,6 @@
   "finding.bad-picture": "Esta não é uma imagem {detail}.",
   "finding.unknown-page": "A página de configurações {detail} não existe.",
   "finding.unknown-target": "O jogo não tem a imagem {detail}.",
-  "finding.unknown-key": "{detail} não é conhecido aqui. Confira como está escrito.",
   "finding.unknown-call": "A chamada {detail} não existe.",
   "finding.web-closed": "{detail} está fechado em um mod.",
   "finding.script-syntax": "Não é possível ler o código: {detail}",
@@ -55,5 +54,15 @@
   "finding.text-not-string": "O valor de {detail} precisa ser texto.",
   "finding.text-file": "Este arquivo precisa conter nomes e textos.",
   "finding.text-language": "O aplicativo não tem o idioma {detail}.",
-  "finding.text-not-listed": "mod.json não lista o idioma {detail}."
+  "finding.text-not-listed": "mod.json não lista o idioma {detail}.",
+  "music.file": "O pacote não tem o arquivo de som {detail}.",
+  "music.sound": "{detail} não é um arquivo de som.",
+  "music.track": "O jogo não tem a música {detail}.",
+  "music.mode": "Uma camada não pode tocar como {detail}.",
+  "finding.rules-no-sprites": "A regra sprite nunca é chamada sem uma lista de tipos.",
+  "key.setting": "mod.json não tem a configuração {detail}.",
+  "key.value": "mod.json não tem o valor {detail}.",
+  "key.page": "mod.json não tem a página {detail}.",
+  "key.message": "Nenhuma regra envia a mensagem {detail}.",
+  "key.text": "texts/en.json não tem o texto {detail}."
 }

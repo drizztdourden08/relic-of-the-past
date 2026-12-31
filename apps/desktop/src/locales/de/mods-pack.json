@@ -34,7 +34,6 @@
   "finding.bad-picture": "Das ist kein {detail}-Bild.",
   "finding.unknown-page": "Die Einstellungsseite {detail} gibt es nicht.",
   "finding.unknown-target": "Das Spiel hat kein Bild {detail}.",
-  "finding.unknown-key": "{detail} ist hier nicht bekannt. Prüfe die Schreibweise.",
   "finding.unknown-call": "Den Aufruf {detail} gibt es nicht.",
   "finding.web-closed": "{detail} ist in einem Mod gesperrt.",
   "finding.script-syntax": "Der Code ist nicht lesbar: {detail}",
@@ -55,5 +54,15 @@
   "finding.text-not-string": "Der Wert von {detail} muss Text sein.",
   "finding.text-file": "Diese Datei muss Namen und Texte enthalten.",
   "finding.text-language": "Die App hat keine Sprache {detail}.",
-  "finding.text-not-listed": "mod.json nennt die Sprache {detail} nicht."
+  "finding.text-not-listed": "mod.json nennt die Sprache {detail} nicht.",
+  "music.file": "Das Paket hat keine Tondatei {detail}.",
+  "music.sound": "{detail} ist keine Tondatei.",
+  "music.track": "Das Spiel hat kein Lied {detail}.",
+  "music.mode": "Eine Ebene kann nicht als {detail} spielen.",
+  "finding.rules-no-sprites": "Die Regel sprite wird ohne eine Liste von Arten nie aufgerufen.",
+  "key.setting": "mod.json hat keine Einstellung {detail}.",
+  "key.value": "mod.json hat keinen Wert {detail}.",
+  "key.page": "mod.json hat keine Seite {detail}.",
+  "key.message": "Keine Regel meldet die Nachricht {detail}.",
+  "key.text": "texts/en.json hat keinen Text {detail}."
 }

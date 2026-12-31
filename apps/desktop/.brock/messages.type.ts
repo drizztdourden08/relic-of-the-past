@@ -7500,7 +7500,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:finding.bad-picture': { detail: string | number };
     'mods-pack:finding.unknown-page': { detail: string | number };
     'mods-pack:finding.unknown-target': { detail: string | number };
-    'mods-pack:finding.unknown-key': { detail: string | number };
     'mods-pack:finding.unknown-call': { detail: string | number };
     'mods-pack:finding.web-closed': { detail: string | number };
     'mods-pack:finding.script-syntax': { detail: string | number };
@@ -7522,6 +7521,16 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods-pack:finding.text-file': Record<never, never>;
     'mods-pack:finding.text-language': { detail: string | number };
     'mods-pack:finding.text-not-listed': { detail: string | number };
+    'mods-pack:music.file': { detail: string | number };
+    'mods-pack:music.sound': { detail: string | number };
+    'mods-pack:music.track': { detail: string | number };
+    'mods-pack:music.mode': { detail: string | number };
+    'mods-pack:finding.rules-no-sprites': Record<never, never>;
+    'mods-pack:key.setting': { detail: string | number };
+    'mods-pack:key.value': { detail: string | number };
+    'mods-pack:key.page': { detail: string | number };
+    'mods-pack:key.message': { detail: string | number };
+    'mods-pack:key.text': { detail: string | number };
     'mods:title': Record<never, never>;
     'mods:note': Record<never, never>;
     'mods:look-again': Record<never, never>;

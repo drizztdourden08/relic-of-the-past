@@ -34,7 +34,6 @@
   "finding.bad-picture": "To nie jest obraz {detail}.",
   "finding.unknown-page": "Nie ma strony ustawień {detail}.",
   "finding.unknown-target": "Gra nie ma obrazu {detail}.",
-  "finding.unknown-key": "Nazwa {detail} nie jest tu znana. Sprawdź pisownię.",
   "finding.unknown-call": "Nie ma wywołania {detail}.",
   "finding.web-closed": "{detail} jest zablokowane w modzie.",
   "finding.script-syntax": "Nie można odczytać kodu: {detail}",
@@ -55,5 +54,15 @@
   "finding.text-not-string": "Wartość {detail} musi być tekstem.",
   "finding.text-file": "Ten plik musi zawierać nazwy i teksty.",
   "finding.text-language": "Aplikacja nie ma języka {detail}.",
-  "finding.text-not-listed": "mod.json nie wymienia języka {detail}."
+  "finding.text-not-listed": "mod.json nie wymienia języka {detail}.",
+  "music.file": "Paczka nie ma pliku dźwiękowego {detail}.",
+  "music.sound": "{detail} nie jest plikiem dźwiękowym.",
+  "music.track": "Gra nie ma utworu {detail}.",
+  "music.mode": "Warstwa nie może grać jako {detail}.",
+  "finding.rules-no-sprites": "Reguła sprite nigdy nie jest wywoływana bez listy typów.",
+  "key.setting": "mod.json nie ma ustawienia {detail}.",
+  "key.value": "mod.json nie ma wartości {detail}.",
+  "key.page": "mod.json nie ma strony {detail}.",
+  "key.message": "Żadna reguła nie wysyła wiadomości {detail}.",
+  "key.text": "texts/en.json nie ma tekstu {detail}."
 }
