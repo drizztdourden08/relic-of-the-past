@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-import floorTiles from './floor-tiles.json';
+import floorTiles from '../../../data/floor-tiles.json';
 
 const FLOOR = { none: 0, earth: 1, tiles: 2, boards: 3, sand: 4 } as const;
 const KNOWN_FLOORS: ReadonlyMap<string, number> = new Map(Object.entries(floorTiles));
