@@ -6,7 +6,7 @@ import { readGroundLevels } from './read-ground-levels';
 
 const isChanged = (drawn: GroundLevels, changed: GroundLevels, attributes: Uint8Array): boolean => {
   const cells = [...changed.cells.keys()].filter((cell) => drawn.cells[cell] === 'cliff' && typeof changed.cells[cell] === 'number');
-  return cells.filter((cell) => OPEN_GROUND.has(attributes[cell])).length > cells.length * SHARE_OPEN;
+  return cells.filter((cell) => OPEN_GROUND.has(attributes[cell] ?? 0xff)).length > cells.length * SHARE_OPEN;
 };
 
 const groundNowOf = (area: number, attributes: Uint8Array): GroundLevels | null => {
