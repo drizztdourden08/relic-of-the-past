@@ -1,9 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import type { HiddenWay } from '@rotp/navigation';
-import { QUARTER_CELLS } from './goal-secret.constants';
-import type { PathLeg, PathSpot } from './path-guide.type';
-
-const quarterOf = ({ row, column }: PathSpot): string => `${Math.floor(row / QUARTER_CELLS)},${Math.floor(column / QUARTER_CELLS)}`;
+import type { PathLeg } from './path-guide.type';
+import { quarterOf } from './quarter-of';
 
 const keepSecret = (leg: PathLeg, secret: HiddenWay | null): PathLeg => {
   const goal = leg.cells.at(-1);

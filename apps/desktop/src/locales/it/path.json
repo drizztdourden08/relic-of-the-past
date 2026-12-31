@@ -54,6 +54,9 @@
   "news.key": "Prima ti serve una chiave.",
   "news.work": "La via è chiusa qui. Si può aprire.",
   "news.work-ahead": "La via è chiusa più avanti. Si può aprire.",
+  "news.pegs": "Questi blocchi sono sollevati. Colpisci un interruttore di cristallo.",
+  "news.switch": "Un interruttore a terra apre la via.",
+  "news.room": "Qualcosa in questa stanza apre la via.",
   "news.small-key": "Manca una chiave piccola su questa via: {place}.",
   "news.big-key": "Manca la chiave grande su questa via: {place}."
 }
