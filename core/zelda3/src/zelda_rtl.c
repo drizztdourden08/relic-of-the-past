@@ -715,6 +715,8 @@ void ZeldaViewStep(uint32 render_flags) {
   PpuBeginDrawing(g_zenv.ppu, unseen, 0, render_flags);
   if (g_zenv.ppu->extraLeftRight != 0 || g_zenv.ppu->extraTopBottom != 0 || render_flags & kPpuRenderFlags_Height240)
     ConfigurePpuSideSpace();
+  else
+    GameHook_OriginalView(g_zenv.ppu);
   if (irq_flag & 0x80) irq_flag = 0;
 }
 
@@ -749,6 +751,8 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
 
   if (g_zenv.ppu->extraLeftRight != 0 || g_zenv.ppu->extraTopBottom != 0 || render_flags & kPpuRenderFlags_Height240)
     ConfigurePpuSideSpace();
+  else
+    GameHook_OriginalView(g_zenv.ppu);
 
   // Indoors: black out the ceiling past a room's walls (hide_space_beyond_walls.c). Asked per frame
   // because PpuBeginDrawing just reset the flags, so the overworld never carries it. The ceiling words
