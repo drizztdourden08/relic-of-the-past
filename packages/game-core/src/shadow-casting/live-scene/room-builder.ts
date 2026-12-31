@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreRoom } from '../core-frame';
 import { roomSceneInSteps } from '../room-scene';
@@ -19,13 +20,14 @@ const roomBuilder = (now: RoomState, renderer: ShadowRenderer, arrival: Arrival)
     now.words = tiles.words.slice();
     now.colors = tiles.cgram.slice();
     now.isDark = room.isDark;
+    now.hasLamps = lightSwitches.addedLamps;
     now.added = sources.added;
     now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
   };
 
   const look = ({ core, project }: LiveFrame, room: CoreRoom): void => {
     if (!tilesReady(now, core, room)) return;
-    const isNew = !now.words || now.isDark !== room.isDark;
+    const isNew = !now.words || now.isDark !== room.isDark || now.hasLamps !== lightSwitches.addedLamps;
     now.sinceLook += 1;
     if (!isNew && now.sinceLook < LOOK_EVERY_FRAMES) return;
     now.sinceLook = 0;

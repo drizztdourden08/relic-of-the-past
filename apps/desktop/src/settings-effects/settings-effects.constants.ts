@@ -5,7 +5,7 @@ const HUD_STORE_KEYS: (keyof GameSettings)[] = [
   'hudMode', 'hudStyle', 'hudRatio', 'customHudAspectW', 'customHudAspectH', 'hudEnhancedParts',
   'hudHeartMode', 'hudMagicMode', 'hudCountLayout', 'hudCountdownStyle', 'hudStreamerMode',
   'hudButtonSize', 'hudMaps', 'worldMapWater', 'worldMapClouds', 'worldMapPins', 'mapMemory', 'minimap', 'minimapShape', 'minimapCorner', 'minimapSize', 'minimapZoom', 'minimapStrength', 'minimapSigns', 'minimapTurns',
-  'vanillaSafe', 'langPauseWords', 'showMaxItemsInYellow', 'itemSwitchLR',
+  'vanillaSafe', 'langPauseWords', 'showMaxItemsInYellow',
 ];
 
 const CONTROL_STORE_KEYS: (keyof GameSettings)[] = [
