@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { ItemKey } from '../item-ids';
 import type { ShopSlotFacts } from '../shops/shop-slot-facts';
 
 interface RetroBowSetting {
@@ -14,7 +15,7 @@ interface RetroCostCeilings {
 
 interface RetroShelfStock extends ShopSlotFacts {
   role: 'quiver' | 'refill';
-  refillItem: string;
+  refillItem: ItemKey;
   refillPrice: number;
   quiverPrice: number;
 }

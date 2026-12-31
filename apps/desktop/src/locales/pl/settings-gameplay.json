@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Trackery, powiadomienia i menu pauzy pokazują nazwy z pakietów nazw tego profilu, gdy nazwa istnieje w języku aplikacji. Wyłączone pokazuje zwykłe nazwy.",
   "section.extra-games.title": "Nowe gry",
   "grove-games.label": "Gry na polanie",
-  "grove-games.description": "Dwie nowe gry tam, gdzie siedział chłopiec z fletem, gdy flet się przebudzi: jego ojciec ma dla ciebie piłkę w Jasnym Świecie, a łobuz chowa przyjaciela w Mrocznym Świecie. W seedzie decydują opcje randomizera."
+  "grove-games.description": "Dwie nowe gry tam, gdzie siedział chłopiec z fletem, gdy flet się przebudzi: jego ojciec ma dla ciebie piłkę w Jasnym Świecie, a łobuz chowa przyjaciela w Mrocznym Świecie. W seedzie decydują opcje randomizera.",
+  "tracker-hides.label": "Ukryj nieodkryte przedmioty",
+  "tracker-hides.description": "Tracker pokazuje przedmiot, gdy gra już o nim powiedziała. Wyłączone pokazuje zawartość każdego checku seeda.",
+  "tracker-hides-to.label": "Co pozostaje widoczne",
+  "tracker-hides-to.description": "Ile tracker mówi, gdy ukrywa nieodkryte przedmioty."
 }

@@ -38102,7 +38102,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38135,7 +38135,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "frost",
@@ -38168,7 +38168,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": {
           "field": "phase",
           "every": 1,
@@ -38216,7 +38216,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": {
           "field": "phase",
           "every": 1,
@@ -38266,7 +38266,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": {
           "field": "phase",
           "every": 1,
@@ -38320,7 +38320,7 @@
         "share": 0.6,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38353,7 +38353,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38386,7 +38386,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38419,7 +38419,7 @@
         "share": 0.6,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": null
       },
@@ -38447,7 +38447,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38480,7 +38480,7 @@
         "share": 0.5,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": null
       },
@@ -38509,7 +38509,7 @@
         "share": 0.8,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38575,7 +38575,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38608,7 +38608,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38641,7 +38641,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "fire",
@@ -38674,7 +38674,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38707,7 +38707,7 @@
         "share": 1,
         "isItself": true,
         "way": "motion",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38740,7 +38740,7 @@
         "share": 0.45,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "soft",
@@ -38773,7 +38773,7 @@
         "share": 1,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",
@@ -38807,7 +38807,7 @@
         "share": 0.5,
         "isItself": true,
         "way": "none",
-        "inTheDark": "always",
+        "inTheDark": "faint",
         "curve": null,
         "glow": {
           "effect": "spark",

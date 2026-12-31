@@ -296,5 +296,6 @@
   "key-label.alt": "Alt",
   "home.load.reason.not-a-state": "Den här filen är inte en sparning.",
   "home.load.reason.unknown-format": "Den här sparningen gjordes av en version som använde ett annat sparformat.",
-  "home.load.reason.other-format": "Den här sparningen gjordes i {app}, som använde ett annat sparformat."
+  "home.load.reason.other-format": "Den här sparningen gjordes i {app}, som använde ett annat sparformat.",
+  "gba.extra-dungeon.by-seed": "Den här seeden innehåller fängelsehålan och slår på den."
 }

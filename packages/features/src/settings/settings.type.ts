@@ -14,6 +14,7 @@ import type { GraphicsSettings } from './graphics-settings.type';
 import type { HudSettings } from './hud-settings.type';
 import type { OriginalQuirkSettings } from './original-quirk-settings.type';
 import type { PathSettings } from './path-settings.type';
+import type { TrackerSettings } from './tracker-settings.type';
 
 interface GameSettings extends
   OnlineNoticeSettings,
@@ -29,6 +30,7 @@ interface GameSettings extends
   DialogSettings,
   HudSettings,
   PathSettings,
+  TrackerSettings,
   ControlSettings,
   DeveloperSettings {}
 

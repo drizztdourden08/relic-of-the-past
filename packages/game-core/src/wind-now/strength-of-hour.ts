@@ -1,24 +1,20 @@
 /* @layer bridge-wasm @kind logic */
 import { bellDice } from './bell-dice';
-import { KEEPS, LOOKBACK_HOURS, TURNS } from './wind-now.constants';
-
-const shareBelow = (value: number): number => {
-  const part = 1 / (1 + 0.2316419 * Math.abs(value)), height = 0.3989423 * Math.exp(-value * value / 2);
-  const above = height * part * (0.3193815 + part * (-0.3565638 + part * (1.781478 + part * (-1.821256 + part * 1.330274))));
-  return value > 0 ? 1 - above : above;
-};
+import { shareBelow } from './share-below';
+import { DICE, HOURS_BACK, KEPT_SHARE, MOST_STRENGTH, SPREADS } from './wind-now.constants';
 
 const strengthOfShare = (share: number): number => {
-  if (share < 0.7) return share / 0.7 * 2.5;
-  if (share < 0.9) return 2.5 + (share - 0.7) / 0.2 * 2;
-  if (share < 0.98) return 4.5 + (share - 0.9) / 0.08 * 2;
-  return 6.5 + (share - 0.98) / 0.02 * 3.5;
+  const at = SPREADS.findIndex(({ until }) => share < until), part = SPREADS[at];
+  if (!part) return MOST_STRENGTH;
+  const start = SPREADS[at - 1]?.until ?? 0;
+  return part.from + (share - start) / (part.until - start) * (part.to - part.from);
 };
 
 const strengthOfHour = (seed: number, hour: number): number => {
-  let walk = 0;
-  for (let back = LOOKBACK_HOURS; back >= 0; back -= 1) walk = walk * KEEPS + bellDice(seed, hour - back, TURNS.strength) * Math.sqrt(1 - KEEPS * KEEPS);
-  return strengthOfShare(shareBelow(walk));
+  const fresh = Math.sqrt(1 - KEPT_SHARE * KEPT_SHARE);
+  let level = 0;
+  for (let back = HOURS_BACK; back >= 0; back -= 1) level = level * KEPT_SHARE + bellDice(seed, hour - back, DICE.strength) * fresh;
+  return strengthOfShare(shareBelow(level));
 };
 
 export { strengthOfHour };

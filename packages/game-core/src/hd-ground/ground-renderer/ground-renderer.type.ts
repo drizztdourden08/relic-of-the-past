@@ -6,7 +6,7 @@ import type { BakeKeeper, GroundBake, GroundPlace } from '../ground-bake';
 import type { Cut } from '../ground-cuts';
 import type { Mover } from '../ground-movers';
 import type { GroundShade } from '../ground-shade';
-import type { WindState } from '../../wind-now';
+import type { WindUniforms } from '../../wind-now';
 import type { Press } from '../ground-sway';
 
 interface GroundScene {
@@ -19,7 +19,7 @@ interface GroundScene {
   time: number;
   movers: readonly Mover[];
   footRows: readonly number[];
-  wind: WindState;
+  wind: WindUniforms;
   isStill: boolean;
   shade: GroundShade;
   cuts: readonly Cut[];

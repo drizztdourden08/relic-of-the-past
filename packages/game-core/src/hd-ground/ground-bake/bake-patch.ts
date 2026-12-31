@@ -19,6 +19,7 @@ const bakePatch = (work: BakeWork, ground: GroundKinds, box: CellBox): void => {
   const { gl, bake } = work;
   upload(gl, bake.kinds, ground.kinds, { width: ground.width, box });
   upload(gl, bake.entries, ground.entries, { width: ground.width, box });
+  upload(gl, bake.clean, ground.clean, { width: ground.width, box });
   const left = Math.max(0, box.left * TILE_PX - REACH_PX), top = Math.max(0, box.top * TILE_PX - REACH_PX);
   const right = Math.min(ground.width, box.right * TILE_PX + REACH_PX), bottom = Math.min(ground.height, box.bottom * TILE_PX + REACH_PX);
   for (const rule of BAKE_RULES) runRule(work, rule, [left, top, right - left, bottom - top]);
