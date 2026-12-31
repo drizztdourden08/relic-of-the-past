@@ -6,6 +6,7 @@ import type { HudConfig, HudData, UseHudResult } from './hooks.type';
 const useHud = (scale: number): UseHudResult => {
   const hud = useGameUIStore((s) => s.hud);
   const items = useGameUIStore((s) => s.inventory.items);
+  const bottles = useGameUIStore((s) => s.inventory.bottles);
   const spritesBase = getSpritesBase();
 
   const data: HudData = {
@@ -19,6 +20,7 @@ const useHud = (scale: number): UseHudResult => {
     keys: hud.keys,
     equippedY: hud.equippedY,
     items,
+    bottles,
     maxRupees: hud.maxRupees,
     walletUpgrades: hud.walletUpgrades,
     holding: hud.holding,

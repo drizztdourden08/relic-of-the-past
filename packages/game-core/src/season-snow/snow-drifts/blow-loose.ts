@@ -8,12 +8,13 @@ import { massAt } from './mass-at';
 import { pileAt } from './pile-at';
 
 const liftedAt = (state: DriftState, cell: number, wind: number): number => {
-  const pile = pileAt(state, cell), isStrong = wind > LOOSE.strong;
+  const pile = pileAt(state, cell), isStrong = state.dice() < (wind - LOOSE.strong) / (LOOSE.strongest - LOOSE.strong);
   if (pile < LOOSE.leastPile && !isStrong) return 0;
   return Math.min(Math.max(0, pile) * LOOSE.share + (isStrong ? LOOSE.surface : 0), massAt(state, cell) * LOOSE.mostShare);
 };
 
-const blowLoose = (state: DriftState, { view, windAt }: FieldStep): void => {
+const blowLoose = (state: DriftState, { view, windAt, isWet }: FieldStep): void => {
+  if (isWet) return;
   const { dice, land, powder, field } = state;
   for (let look = 0; look < LOOSE.looks; look += 1) {
     const x = Math.floor(view.left + dice() * view.width), y = Math.floor(view.top + dice() * view.height);

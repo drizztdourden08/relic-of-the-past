@@ -3,6 +3,7 @@
 // for, what this frame holds, and the two exports the settings use. What each switch changes stands at
 // its one call site in the vendored code.
 #include "game_hooks_internal.h"
+#include "mods/mod_hooks.h"
 #include "original_quirks.h"
 
 static uint8 g_wanted_original_quirks;
@@ -21,6 +22,7 @@ enum {
 };
 
 int GameHook_PadDirections(int inputs) {
+  inputs = Mods_FrameStart(inputs);
   if (OriginalQuirks_WantedByte() & kOriginalQuirk_OppositeDirections)
     return inputs;
   if ((inputs & kPad_UpDown) == kPad_UpDown)

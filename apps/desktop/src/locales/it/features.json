@@ -221,6 +221,8 @@
   "feature.mountainGraphics.message": "Il Monte della Morte mantiene la propria grafica quando ci arrivi in volo mentre piove ancora, o quando ne superi il bordo a piedi.",
   "feature.effectMemoryFix.label": "Memoria degli effetti sovrapposta",
   "feature.effectMemoryFix.message": "Il Bastone del Ghiaccio, la lampada e la polvere magica non cambiano più un boomerang in volo. Disattiva il trucco: boomerang telecomandato.",
+  "feature.environmentSprites.label": "Grafica dell'ambiente corretta",
+  "feature.environmentSprites.message": "Gli alberi vicino a una scogliera non la tagliano più in linea retta, e gli stipiti delle porte arrivano fino alla soglia.",
   "controls.function.saveState": "Salva stato {slot}",
   "controls.function.loadState": "Carica stato {slot}",
   "controls.function.pause": "Pausa",

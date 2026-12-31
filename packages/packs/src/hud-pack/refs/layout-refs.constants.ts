@@ -5,7 +5,7 @@ const IMAGE_KEY = 'image';
 
 const GLYPH_PACK_KEYS: ReadonlySet<string> = new Set(['pack', 'glyphPack']);
 
-const DATA_MARK_RE = /^\{[A-Za-z][A-Za-z0-9.]*\}$/;
+const DATA_MARK_RE = /^(?:\{[A-Za-z][A-Za-z0-9.]*\}|@[A-Za-z][A-Za-z0-9]*)$/;
 
 const IMAGE_PATH_RE = /^(?!.*\.\.)[A-Za-z0-9_-][A-Za-z0-9_./ -]*$/;
 

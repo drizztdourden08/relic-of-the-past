@@ -1,6 +1,6 @@
 {
   "name": "relic-of-the-past",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "private": true,
   "description": "Relic of the Past, built with Electron, React and WASM",
   "author": {
@@ -73,6 +73,7 @@
     "@rotp/hud": "workspace:*",
     "@rotp/input-mapping": "workspace:*",
     "@rotp/languages": "workspace:*",
+    "@rotp/mods": "workspace:*",
     "@rotp/msu": "workspace:*",
     "@rotp/navigation": "workspace:*",
     "@rotp/packs": "workspace:*",

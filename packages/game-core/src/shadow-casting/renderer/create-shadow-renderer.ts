@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import { createFirePass } from '../../real-fire';
+import { createBladePass } from '../../sword-glow';
 import { createTexture } from '../../webgl/gl-helpers';
 import { openDoors } from '../doors';
 import { openCanvas } from '../gl-passes';
@@ -26,7 +28,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   const passes = createPasses(gl, quad, doors.air.length > 0), dust = createDust(gl);
   if (!passes || !dust) return null;
   const renderer: Renderer = {
-    gl, quad, dust, passes, doors, quality: 'high',
+    gl, quad, dust, passes, doors, fire: createFirePass(gl), blade: createBladePass(gl, quad), quality: 'high',
     slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)), ahead: null, meetsFrom: null,
     picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), plain: createTexture(gl),
     layers: { ...NO_LAYERS },

@@ -14,19 +14,11 @@
 // below re-reads the gate at its own call. Order of arrival therefore cannot strand anything. A
 // takeover requested before the gate opens starts holding on the frame the gate opens.
 //
-// The one thing that DOES need undoing is hud_cur_item: while the gate is open the host may park a
-// 24-entry id (a bottle, or the shovel) in it, and the 21-entry table the game falls back to has no
-// such row. HostMenu_Restore maps it back, and zelda_rtl.c calls that from GateWordSideEffects
-// after the bit clears, so the value is re-derived through the table it is landing on.
+// The number in hud_cur_item changes its meaning with this gate, in both directions. item_numbers.c
+// translates it whenever the gate words change.
 
 // The host's standing request. Never gated at the point it is recorded; see the note above.
 static bool g_wanted_takeover;
-
-// Set the moment the host drives the item register or takes the menu over, and cleared by the
-// teardown. It scopes the ONE mapping below that is not idempotent: a bottle id lands on
-// kHudItem_BottleOld, which is the very number the shovel rule maps to the flute, so without this
-// the next unrelated word-3 change would walk an already-mapped value a step further.
-static bool g_host_owns_item;
 
 // The host asks for the character to stay in the picture while its menu is up: a menu that draws no
 // portrait of its own, or one that still has to take a picture of the world. Off is the blank below.
@@ -95,28 +87,10 @@ bool GameHook_HostMenuNewStyleItems(void) {
   return HostMenuGate();
 }
 
-// Teardown, run from GateWordSideEffects once kFeatures2_HostMenu already reads clear. Drops the
-// request and maps hud_cur_item back onto a row the 21-entry table has, then re-derives
-// current_item_y from it through the fallback table, which is why this runs after the bit clears.
+// Teardown, run from GateWordSideEffects once kFeatures2_HostMenu already reads clear.
 void HostMenu_Restore(void) {
   g_wanted_takeover = false;
   g_player_shown = false;
-  // Read before clearing: the shovel rule is the session-scoped half. The out-of-range clamp is NOT
-  // scoped, on purpose. A state saved during a takeover and loaded in a fresh session carries a
-  // bottle id in WRAM with this flag false, and leaving it there would index the 21-entry table out
-  // of bounds the first time the game looked the item up.
-  bool shovel_was_ours = g_host_owns_item && hud_cur_item == kHudItem_Shovel;
-  g_host_owns_item = false;
-  // The two rules are exclusive, not sequential: a bottle id becomes the single shared bottle slot,
-  // and only an id that was ALREADY that number (the shovel shares it) becomes the flute.
-  if (hud_cur_item > 20)
-    hud_cur_item = kHudItem_BottleOld;
-  else if (shovel_was_ours)
-    hud_cur_item = kHudItem_Flute;
-  else
-    return;  // already an id the fallback table has a row for; nothing to re-derive
-  Hud_UpdateEquippedItem();
-  flag_update_hud_in_nmi++;
 }
 
 // ─── Suppressing the native player sprite while the host menu is up ───
@@ -180,7 +154,6 @@ void WasmHostMenuSetTakeover(int on) {
   g_wanted_takeover = (on != 0);
   if (!g_wanted_takeover)
     return;
-  g_host_owns_item = true;
   // Gated, unlike the record above: this one writes emulated WRAM, and a write made while the gate
   // is shut would be a divergence nobody asked for. The host re-asserts the takeover on every boot
   // and after every teardown (reassertHostMenu in packages/game-core/src/host-menu/), so a request
@@ -252,7 +225,6 @@ void WasmHostSetActiveItem(int hudItem) {
     return;
   if ((unsigned)hudItem > 24)
     return;
-  g_host_owns_item = true;
   if (hud_cur_item == (uint8)hudItem)
     return;  // only on change, since a per-frame rewrite would queue an NMI HUD copy every frame
   hud_cur_item = (uint8)hudItem;

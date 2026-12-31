@@ -1,8 +1,10 @@
 /* @layer bridge-wasm @kind types */
+import type { BurningFire, FireAir } from '../../real-fire';
 import type { ShadowMood } from '../../shadow-casting-types';
+import type { FlameNow } from '../flame-sway';
 import type { Layer } from '../gl-passes';
 import type { LampPicture, LightScene } from '../height-scene';
-import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
+import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
 interface StandingCast {
   number: number;
@@ -21,17 +23,14 @@ interface StandingCast {
   isRound: boolean;
 }
 
-interface FrameMask {
-  data: Uint8Array;
-  width: number;
-  height: number;
-}
+type FrameMask = PlainPicture;
 
 interface LitPlace {
   left: number;
   top: number;
   home: readonly [x: number, y: number];
   casts: readonly StandingCast[];
+  fires: readonly BurningFire[];
 }
 
 type LightColor = readonly [red: number, green: number, blue: number];
@@ -75,8 +74,11 @@ interface LightFrame {
   room?: RoomLook;
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
+  air?: FireAir;
+  blade?: FrameBlade | null;
   weather: FrameWeather;
   clock: FrameClock;
+  flame: FlameNow;
   time: number;
   strength: number;
 }
@@ -196,12 +198,6 @@ interface PictureLight {
   flash: FrameFlash | null;
 }
 
-interface WindowPower {
-  core: number;
-  halo: number;
-  glint: number;
-}
-
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
@@ -211,5 +207,5 @@ interface Dust {
 
 export type {
   CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver, WindowPower,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

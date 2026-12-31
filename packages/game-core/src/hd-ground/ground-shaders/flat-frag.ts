@@ -2,8 +2,9 @@
 import { DIRT_TONE } from './dirt-tone';
 import { GROWTH_HEAD } from './growth-head';
 import { SEAM_TONE } from './seam-tone';
+import { STUB_TONE } from './stub-tone';
 
-const FLAT_FRAG = `${GROWTH_HEAD}${DIRT_TONE}${SEAM_TONE}
+const FLAT_FRAG = `${GROWTH_HEAD}${DIRT_TONE}${SEAM_TONE}${STUB_TONE}
 int placeTone(ivec2 world) {
   float slow = slowAt(world);
   return landAt(world) == BROW ? (slow > 0.52 ? B0 : B1) : toneOf(slow);
@@ -35,7 +36,8 @@ void main() {
   vec4 field = fieldAt(world);
   o_color = vec4(0.0, 0.0, 0.0, kind == DETAIL ? 0.5 : 1.0);
   if (field.a > 0.0 || isBare(kind) || kind == SHADE) return;
-  int tone = field.r > 0.02 && field.r < 0.98 ? seamTone(world) : -1;
+  bool isDrift = isSandy(world);
+  int tone = field.r > 0.02 && field.r < 0.98 && !isDrift ? seamTone(world) : -1;
   if (tone >= 0) { put(tone); return; }
   if (kind == LEDGE) return;
   if (kind == DIRT) {
@@ -43,7 +45,14 @@ void main() {
     put(isSoil(landAt(above)) || isBare(kindAt(at - ivec2(0, 1))) ? dirtTone(world) : D3);
     return;
   }
-  if (isRimAt(world, field.r)) { put(isRimAt(world, field.r - 0.06) ? G3 : G2); return; }
+  if (!isDrift && isRimAt(world, field.r)) { put(isRimAt(world, field.r - 0.06) ? G3 : G2); return; }
+  if (kind == STUB) {
+    tone = strewnTone(world);
+    if (tone < 0) tone = stubbleTone(world);
+    if (tone < 0) put(stubGround(world));
+    else putRaised(tone);
+    return;
+  }
   if (kind != BROW) tone = crumbTone(world);
   if (tone >= 0) { putRaised(tone); return; }
   put(meadowTone(world));

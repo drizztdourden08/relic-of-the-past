@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { roomLightsOf } from '@rotp/game-data';
+import { roomLightsOf } from '@rotp/game-data/light-data';
 import type { RoomSettings } from '../../shadow-casting-types';
 import { nightShare } from '../day-cycle';
 import { CARRIED_LEVEL, MOST_CARRIED } from './live-scene.constants';

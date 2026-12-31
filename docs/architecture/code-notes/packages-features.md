@@ -116,6 +116,10 @@ Works out the technical side of a music pack from the pack itself. Each pack sha
 
 `resolveMsuPlayback` reads `isDeluxe` off the pack's own track numbers when it has them: a layered pack reports as `msul` but can still hold the extended slots, and dropping the remap would silence them.
 
+## packages/features/src/picture-parts/
+
+The single switches of the picture improvements. A part that came after a profile was saved is missing in it and counts as on. The preset Original turns only the groups off and keeps the parts, so turning a group on again brings the player's own choice back; the other two presets set all parts on. Three things have no part because a setting of theirs already has an off value: rain showers, the time of day and the soft edge of the map. The kinds of story weather (rain, fog, treetops) hand the game's own overlay back when off.
+
 ## packages/features/src/resolve-features/resolve-features.ts
 
 `resolveFeatures` prunes a requested set to a consistent one: a feature stays on only while every id in its `requires` is on. It runs to a fixpoint, since turning one off can invalidate a dependent. Ids with no registry entry pass through untouched, so a newer id never breaks an older registry. `autoDisabled` records what was pruned and which requirements were missing, so the UI can explain the change.
@@ -201,6 +205,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `archeryNeedsBow` lets the archery host refuse the fee when the shots it buys could not be fired.
 - `bugFixToggles.skipDungeonUpdateAfterModuleExit` starts on in every profile, also in one saved before (`STARTS_ON_FIXES`, read by `mergeSettings`), because without it the game stops for good in five places: the Skull Woods door button held by a block, the red potion at a door inside a room, any potion on a warp plate or at an edge that fades, and the mirror on the frame of the last heart. In the last four the change waits until the potion is done (`dead_end_guard.c`). A player who turns it off keeps it off. Vanilla Safe masks it and stops as the cartridge does.
 - A new profile starts with two more fixes on, set in `CUT_CONTENT_DEFAULTS` of packages/game-core: `bugFixToggles.kholdstareShellPaletteRange` (the melting shell of the Ice Palace boss) and `bugFixToggles.mountainGraphics` (Death Mountain reached before the story allows it, or over its edge).
+- `bugFixToggles.environmentSprites` (corrected tiles where a tree meets a cliff, and the posts of house doors) starts on for every profile through `STARTS_ON_FIXES`. The corrected tiles stand in the tile memory only while a frame is drawn; map, collision and saves keep the tiles of the game.
 - `wallmastersStayDefeated` stops the ceiling hands of a room once one is defeated, until the room is loaded again. Non vanilla, off by default.
 - `walkSpeed` multiplies the player's own walking: 1 (the default, the game as shipped), 1.5 or 2. The dash, swimming, ice, stairs, scripted walks and the rest of the world keep their pace. It is a number and not a toggle, so the feature registry entry of the same name is requested only above 1; sharing the name is what lets Vanilla Safe lock the row.
 - `extraDungeon` says whether the optional extra dungeon carried by the second cartridge is offered. It is separate from whether its data is present: owning the cartridge and leaving this off must give an untouched overworld. Off by default, so a profile that never sets it behaves like the base game.

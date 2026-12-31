@@ -1,9 +1,12 @@
 /* @layer bridge-wasm @kind types */
+import type { FireAir, FireSpot } from '../../real-fire';
 import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
-import type { GroundBase, LightScene } from '../height-scene';
+import type { FlameNow, FlameWish } from '../flame-sway';
+import type { BladeNow, BladeWish } from '../../sword-glow';
+import type { GroundBase, LightScene, SceneLamp } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer, WaterOver } from '../renderer';
 import type { RoomStep } from '../room-scene';
@@ -20,13 +23,23 @@ interface LiveView {
   goesOn: boolean;
 }
 
+interface SwordFrame {
+  wish: BladeWish;
+  colors: { entries: Uint8Array; palette: Uint16Array } | null;
+}
+
 interface LiveFrame {
   clock: ClockSetting;
   project: ShadowCastingProject;
   core: CoreLightFrame;
   view: LiveView;
+  flame: FlameNow;
+  sword?: SwordFrame | null;
+  blade?: BladeNow | null;
   time: number;
 }
+
+type LiveAsk = Omit<LiveFrame, 'flame'> & { flame: FlameWish };
 
 type LitWhere = 'none' | 'outside' | 'room';
 
@@ -40,11 +53,17 @@ interface PastRoom {
   index: number;
   words: Uint16Array | null;
   scene: LightScene;
+  fires: readonly FireSpot[];
 }
 
 interface LiveRoom {
   draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
   rest: () => void;
+}
+
+interface Ember {
+  lamp: SceneLamp;
+  since: number;
 }
 
 interface RoomState {
@@ -55,7 +74,12 @@ interface RoomState {
   before: PastRoom | null;
   scene: LightScene | null;
   added: readonly AddedLamp[];
+  fires: readonly FireSpot[];
+  burnt: Uint16Array | null;
+  embers: readonly Ember[];
   lampMark: number;
+  hasLamps: boolean;
+  hasFire: boolean;
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;
@@ -66,7 +90,7 @@ interface RoomState {
 }
 
 interface LiveScene {
-  draw: (frame: LiveFrame) => LitWhere;
+  draw: (ask: LiveAsk) => LitWhere;
   hour: () => number | null;
   rest: () => void;
 }
@@ -120,12 +144,13 @@ interface RoomParts {
 interface OutsideParts {
   state: LiveState;
   places: readonly LivePlace[];
+  air: FireAir;
   mixed: MixedLights;
 }
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  Arrival, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
-  OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
+  Arrival, FreshTiles, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
+  OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story, SwordFrame,
 };

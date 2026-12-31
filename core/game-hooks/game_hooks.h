@@ -884,6 +884,7 @@ void HudOverride_SetWantedDialogHidden(bool on);
 
 // ─── Host-owned pause menu (host_menu.c, host_menu_gear.c): host_menu_hooks.h ───
 #include "host_menu_hooks.h"
+#include "item_numbers.h"
 #include "host_bird_map.h"
 
 // ─── Language screens (language_screens.c, language_screens_assets.c): language_screens.h ───
@@ -1070,6 +1071,7 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 // ─── Open world (open_world*.c): the switches a play mode sets for the whole round ───
 #include "open_world.h"
 #include "area_graphics.h"
+#include "corrected_tiles.h"
 #include "original_quirks.h"
 #include "palace_way_out.h"
 #include "room_change_step.h"

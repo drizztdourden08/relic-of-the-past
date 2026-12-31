@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import type { WalkField } from '@rotp/game-core';
 import { overworldOrigin } from '../flood/world-origin';
 import { areaQuarters } from './area-quarters';
 import { entranceMats } from './exits/entrance-mats';
@@ -12,10 +13,17 @@ import { quarterScreen } from './quarter-screen';
 import { walkGround } from './routes/walk-ground';
 import type { NodeTest } from './routes/walk-routes.type';
 
+const matsAround = ({ nodes }: WalkField, screens: readonly number[]): NodeTest => {
+  const isMat = entranceMats(screens, null);
+  const [home] = nodes;
+  const ahead = (home?.edges ?? []).flatMap(({ to }) => (to === null ? [] : nodes[to] ?? []));
+  return home && ahead.length > 0 && ahead.every(isMat) ? entranceMats(screens, home.at) : isMat;
+};
+
 const readHandArea = (query: HandAreaQuery): HandArea => {
   const { field, view, room, indoors, index, world, whirlpools } = query;
   const { own, others } = areaQuarters(query);
-  const isMat: NodeTest = indoors ? () => false : entranceMats([own, ...others]);
+  const isMat: NodeTest = indoors ? () => false : matsAround(field, [own, ...others]);
   const live = whirlpools.filter((whirlpool) => !nearWhirlpool(world, whirlpool));
   const isBarred: NodeTest = (node) => isMat(node) || live.some((whirlpool) => nearWhirlpool(node.at, whirlpool));
   const ground = walkGround(field, isBarred);

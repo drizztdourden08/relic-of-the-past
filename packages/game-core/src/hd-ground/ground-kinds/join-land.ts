@@ -8,7 +8,7 @@ import { kindSet } from './kind-set';
 import { addKnownRim } from './known-rim';
 
 const joinLand = (draft: KindsDraft): KindsStep => {
-  const { kinds, looks, cols, width } = draft, soft = kindSet(KIND.grass, KIND.shade, KIND.edge, KIND.tall);
+  const { kinds, looks, cols, width } = draft, soft = kindSet(KIND.grass, KIND.shade, KIND.edge, KIND.tall, KIND.stub);
   const spread = createSpread({ draft, joins: soft, isWide: false });
   const isMeadow = (cell: number): boolean => looks[cell]?.isMeadow === true;
   const isInner = (cell: number): boolean => [cell, cell - 1, cell + 1, cell - cols, cell + cols].every(isMeadow);
@@ -23,7 +23,7 @@ const joinLand = (draft: KindsDraft): KindsStep => {
   const close = (): void => {
     for (let at = 0; at < kinds.length; at += 1) if (soft[kinds[at] ?? 0] && !spread.reached[at]) kinds[at] = kinds[at] === KIND.grass ? KIND.bush : KIND.solid;
   };
-  let isSeeded = false;
+  let isSeeded = false, isSpread = false;
   return () => {
     if (!isSeeded) {
       addKnownRim(draft, spread, soft);
@@ -31,9 +31,12 @@ const joinLand = (draft: KindsDraft): KindsStep => {
       isSeeded = true;
       return false;
     }
-    const isDone = spread.goOn(PIXELS_PER_STEP);
-    if (isDone) close();
-    return isDone;
+    if (isSpread) {
+      close();
+      return true;
+    }
+    isSpread = spread.goOn(PIXELS_PER_STEP);
+    return false;
   };
 };
 
