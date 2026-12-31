@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 import type { GroundParts, GrowthInks, SurfaceLook } from './ground-surfaces.type';
-import surfaceTiles from './surface-tiles.json';
+import surfaceTiles from '../../../data/surface-tiles.json';
 
 const ROLE = { none: 0, face: 1, joint: 2, slab: 3, plank: 4, gap: 5, sand: 6, small: 7, smallJoint: 8, waterline: 9, floorTile: 10, board: 12, boardLine: 13 } as const;
 const SURFACE = {
