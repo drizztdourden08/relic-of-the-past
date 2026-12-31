@@ -112,7 +112,7 @@ export default defineBrockConfig({
     ],
     icons: { brand: 'rotp', wordmark: { src: './logos/wordmark.svg', rendering: 'pixelated' } },
     dataDirs: ['assets', 'roms', 'profiles', 'config', 'msu', 'languages', 'names', 'sprites', 'link-sprites', 'hud-packs', 'sprite-packs', 'mods'],
-    schemes: [{ scheme: 'app-sprite', dir: 'sprites' }, { scheme: 'app-debug-capture', stream: true }],
+    schemes: [{ scheme: 'app-sprite', dir: 'sprites' }, { scheme: 'app-debug-capture', stream: true }, { scheme: 'rotp-mod', stream: true }],
     moduleOptions: { i18n: { fallback: 'base' } },
   },
   targets: ['desktop', 'android', 'web'],

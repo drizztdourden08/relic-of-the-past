@@ -21,6 +21,10 @@ enum { kMostMoves = 16,
        kMove_Spawn = 3,
        kMove_OpenDoor = 4 };
 
+// Sprites that work only in the scene they were made for. Put down anywhere else they stop the core or never
+// give the frame back, tried one by one in three places.
+static const uint8 kBoundToTheirScene[] = {0x03, 0x2d, 0x54, 0xae, 0xaf, 0xb0, 0xb1, 0xce, 0xed, 0xef, 0xf0, 0xf1};
+
 typedef struct ModMove {
   int32 kind, a, b, c;
 } ModMove;
@@ -36,8 +40,15 @@ void *WasmGetModMoves(void) {
   return WasmGetModRam() ? &g_wishes : NULL;
 }
 
+static bool StandsAlone(int type) {
+  if (type < 0 || type >= kSpriteTypes) return false;
+  for (int i = 0; i < countof(kBoundToTheirScene); i++)
+    if (kBoundToTheirScene[i] == type) return false;
+  return true;
+}
+
 static void Spawn(const ModMove *move) {
-  if (move->a < 0 || move->a >= kSpriteTypes) return;
+  if (!StandsAlone(move->a)) return;
   SpriteSpawnInfo info;
   int j = Sprite_SpawnDynamically(0, (uint8)move->a, &info);
   if (j < 0) return;

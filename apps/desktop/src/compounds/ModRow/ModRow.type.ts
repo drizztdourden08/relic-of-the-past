@@ -5,7 +5,7 @@ interface ModRowProps {
   level: string;
   levelNote: string;
   description: string;
-  adds: string;
+  adds: string | null;
   stop: string | null;
   on: boolean;
   disabled: boolean;

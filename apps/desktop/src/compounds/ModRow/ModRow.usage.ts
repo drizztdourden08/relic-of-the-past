@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'One mod in the list: who made it, its level, what it adds, why it stopped, and its switch.',
   useWhen: ['The Mods page lists what is in the mods folder.'],
-  avoidWhen: [{ case: 'A pack from the Hookshop.', use: 'InstalledOrigin' }],
+  avoidWhen: [{ case: 'A pack from the Hookshop.', use: 'Card' }],
   rules: ['It draws ready texts only. The view turns a problem into a sentence.'],
   a11y: ['The switch carries the label of the row, and a stop is a callout with text.'],
   example: `import { ModRow } from '@app/compounds/ModRow';

@@ -4,12 +4,11 @@ import type { FoundMod } from '@rotp/mods';
 import { log } from '@app/log-bus';
 import { useModsStore } from '@app/stores/mods-store';
 import { LOG_MAX, NOTICE_EVERY_MS, NOTICE_MAX, STORE_MAX_BYTES } from './answer-app.constants';
+import type { Method } from './answer-app.type';
 import { modPageId } from './mod-page-id';
 import { openModPage } from './open-mod-page';
 import { runningMods } from './running-mods';
 import { saveModRecord } from './save-mod-record';
-
-type Method = (...args: readonly unknown[]) => unknown;
 
 const nameIn = (value: unknown): string => {
   if (typeof value !== 'string' || value === '') throw new Error('The first value must be a name.');
@@ -53,7 +52,7 @@ const answerApp = (mod: FoundMod): ((method: string, args: readonly unknown[]) =
   return async (method, args) => {
     const run = methods.get(method);
     if (run === undefined) throw new Error(`"${method}" is not part of this mod API.`);
-    return run(...args);
+    return await run(...args);
   };
 };
 

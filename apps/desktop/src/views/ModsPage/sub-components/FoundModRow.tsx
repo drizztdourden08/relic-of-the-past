@@ -24,7 +24,7 @@ const FoundModRow = (props: FoundModRowProps) => {
       level={t(`mods:level.${level}`)}
       levelNote={t(`mods:level.${level}.note`)}
       description={description}
-      adds={t('mods:adds', { parts })}
+      adds={parts.length === 0 ? null : t('mods:adds', { parts })}
       stop={stop === undefined ? null : text(stopText(stop))}
       on={on}
       disabled={disabled}
