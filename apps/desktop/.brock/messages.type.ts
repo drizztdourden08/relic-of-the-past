@@ -7900,6 +7900,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:news.hidden.dig': Record<never, never>;
     'path:news.hidden.throw': Record<never, never>;
     'path:news.here': Record<never, never>;
+    'path:news.step': { step: string | number };
     'path:news.no-stand': Record<never, never>;
     'path:news.unknown': Record<never, never>;
     'play-lobby:title': Record<never, never>;
