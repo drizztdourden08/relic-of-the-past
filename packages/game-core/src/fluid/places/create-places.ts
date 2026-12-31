@@ -30,6 +30,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     const { x, y, width, height } = pictureNow(core).rect;
     return { left: x, top: y, right: x + width, bottom: y + height };
   };
+  placeSources.ahead = () => flight.lands();
   placeSources.around = (by) => neighbours.around(pictureNow(core), by);
 
   const drawCover = (picture: PictureNow, cover: Cover): void => {

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { isFlying } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import { rainGround } from '../rain-ground';
 import type { WeatherState } from '../weather-now';
@@ -32,7 +33,7 @@ const createPuddles = (): { of: (state: WeatherState) => PuddlesShown } => {
   return {
     of: ({ area, pools, time }) => {
       if (pools <= 0) return { ...NO_PUDDLES, grown: 0 };
-      if (shownLands().length > 0) return joined.follow(area, time);
+      if (shownLands().length > 0 || isFlying()) return joined.follow(area, time);
       joined.rest();
       if (time !== now.time) {
         now.time = time;

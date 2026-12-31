@@ -44,6 +44,8 @@ interface SeasonLands<Land = SeasonLand> {
   holds: (order: SeasonOrder) => boolean;
   keep: (areas: readonly number[]) => void;
   isWorking: () => boolean;
+  isFull: () => boolean;
+  isAsked: (area: number) => boolean;
   clear: () => void;
 }
 

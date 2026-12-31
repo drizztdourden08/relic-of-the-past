@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { placeSources, placeTiles } from '../../fluid/place-tiles';
+import { areaTilesNow, isLandLoading, landsAround, layersReady } from '../../fluid/place-tiles';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { rectShared, SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
@@ -9,7 +9,6 @@ import { TILE_PX } from '../../shadow-casting/area-tiles';
 import { joinedWaterGround, readWaterArea } from '../joined-water';
 import type { WaterArea } from '../joined-water';
 import type { WaterPlace } from '../water-ground';
-import { isWaterLoading } from './is-water-loading';
 import { BESIDE_WINDOW, FIRST_WATER_COLOR, LOOK_EVERY, WATER_COLORS_END } from './live-water.constants';
 import type { JoinedWater, JoinedWaterState, WaterLook } from './live-water.type';
 
@@ -33,12 +32,12 @@ const createJoinedWater = (): JoinedWater => {
   };
 
   const look = (core: CoreLightFrame, beside: readonly number[]): void => {
-    if (isWaterLoading(core)) return;
+    if (isLandLoading(core)) return;
     now.turn += 1;
     const next = beside.find((area) => !known.has(area)) ?? beside[Math.floor(now.turn / LOOK_EVERY) % Math.max(1, beside.length)];
     if (now.turn % LOOK_EVERY !== 0 && known.has(core.area)) return;
-    if (!known.has(core.area) || now.turn % (LOOK_EVERY * 2) === 0) learn(core.area, core.tiles());
-    else if (next !== undefined) learn(next, placeTiles(next) ?? (known.has(next) || core.submodule !== 0 ? null : core.nextTiles(next)));
+    if (!known.has(core.area) || now.turn % (LOOK_EVERY * 2) === 0) learn(core.area, areaTilesNow(core, core.area, false));
+    else if (next !== undefined) learn(next, areaTilesNow(core, next, known.has(next)));
   };
 
   const placeOver = (window: Rect, wanted: readonly number[]): WaterPlace | null => {
@@ -51,6 +50,7 @@ const createJoinedWater = (): JoinedWater => {
   };
 
   const rest = (): void => {
+    layersReady.delete('water');
     known.clear();
     Object.assign(now, { window: null, place: null, made: '', heights: [] });
   };
@@ -59,7 +59,8 @@ const createJoinedWater = (): JoinedWater => {
     isShown: () => now.window !== null,
     rest,
     follow: ({ core, left, top }: WaterLook) => {
-      const beside = placeSources.around(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      layersReady.set('water', (area) => known.has(area));
       look(core, beside);
       now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'near', now.window);
       const place = placeOver(now.window, wanted);

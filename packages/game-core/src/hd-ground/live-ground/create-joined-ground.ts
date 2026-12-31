@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { placeSources, placeTiles } from '../../fluid/place-tiles';
+import { areaTilesNow, isLandLoading, landsAround, layersReady } from '../../fluid/place-tiles';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
-import { isLoading } from '../../shadow-casting/live-scene/is-loading';
 import { SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
@@ -17,7 +16,7 @@ const createJoinedGround = (): JoinedGrounds => {
 
   const look = (core: CoreLightFrame, area: number): readonly CutSpot[] => {
     const isOwn = area === core.area, known = store.find(area);
-    const tiles = shownTiles(isOwn ? core.tiles() : placeTiles(area) ?? (known || core.submodule !== 0 ? null : core.nextTiles(area)));
+    const tiles = shownTiles(areaTilesNow(core, area, known !== undefined && known !== null));
     if (!tiles) return [];
     if (!isOwn) palettes.set(area, tiles.cgram.slice());
     const land = { key: area, isRoom: false, home: areaHome(area), tiles };
@@ -31,7 +30,7 @@ const createJoinedGround = (): JoinedGrounds => {
       store.goOn();
       return [];
     }
-    if (isLoading(core)) return [];
+    if (isLandLoading(core)) return [];
     const cut = look(core, core.area);
     if (store.isBuilding() || beside.length === 0) return cut;
     now.turn += 1;
@@ -41,6 +40,7 @@ const createJoinedGround = (): JoinedGrounds => {
   };
 
   const rest = (): void => {
+    layersReady.delete('ground');
     store.clear();
     palettes.clear();
     now.window = null;
@@ -50,7 +50,8 @@ const createJoinedGround = (): JoinedGrounds => {
     isShown: () => now.window !== null,
     rest,
     follow: ({ core, colors, parts, left, top }: GroundLook) => {
-      const beside = placeSources.around(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      layersReady.set('ground', (area) => store.places().some(({ key }) => key === area));
       store.take(parts);
       store.keep(wanted);
       const cut = step(core, beside);

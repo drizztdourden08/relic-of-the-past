@@ -143,7 +143,7 @@ interface JoinedState {
   window: Rect | null;
   scene: LightScene | null;
   laid: readonly LivePlace[];
-  asked: LandOrder | null;
+  asked: readonly LandOrder[];
   fresh: FreshTiles | null;
   area: number;
   turn: number;

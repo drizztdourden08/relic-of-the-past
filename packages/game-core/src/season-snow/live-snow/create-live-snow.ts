@@ -23,7 +23,7 @@ const footOf = ({ ground, bottom, height }: CoreCast): number => {
 const rainOver = ({ core, rain }: SnowView): number => (core.isRaining ? 1 : rain);
 
 const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
-  const watch = createLandWatch(lands), ticksAt = createTicks(), fields = new Map<number, CoverFieldNow>();
+  const watch = createLandWatch('snow', lands), ticksAt = createTicks(), fields = new Map<number, CoverFieldNow>();
 
   const moveField = (view: SnowView, amount: number): void => {
     const { core, left, top, time } = view, { area, submodule, mainModule, casts, mask: { width, height } } = core, land = lands.find(area), ticks = ticksAt(time);

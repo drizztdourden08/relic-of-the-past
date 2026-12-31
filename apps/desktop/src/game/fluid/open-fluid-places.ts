@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { createFlight, createFloorBelow, createLandPictures, createPlaces, openSecondCore } from '@rotp/game-core';
+import { createFlight, createFloorBelow, createLandPictures, createPlaces, landLimits, openSecondCore } from '@rotp/game-core';
 import type { EmscriptenModule, TrueCore } from '@rotp/game-core';
 import { borderSpots } from '@rotp/game-data';
 import { log } from '../../log-bus';
@@ -21,7 +21,8 @@ const openFluidPlaces = async (module: EmscriptenModule, parts: number): Promise
   if (parts === 0 || opening.of === module) return;
   opening.of = module;
   try {
-    const compiled = await precompiledCore(), { live, mostScreens } = isMobileHost() ? COPIES.small : COPIES.full;
+    const compiled = await precompiledCore(), { live, mostScreens, land } = isMobileHost() ? COPIES.small : COPIES.full;
+    Object.assign(landLimits, land);
     const [painter, ...seconds] = await Promise.all(Array.from({ length: live + 1 }, () => openSecondCore(compiled)));
     if (painter === undefined || opening.of !== module) return;
     const core = trueCoreOf(module), flags = (): number => core.call('WasmGetPpuRenderFlags');

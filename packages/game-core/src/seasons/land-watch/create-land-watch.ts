@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { besideTiles, joinsLands, placeSources, placeTiles } from '../../fluid/place-tiles';
+import { areaTilesNow, besideTiles, isFlying, isLandLoading, joinsLands, landsAround, layersReady } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import { nextLands } from '../../next-land';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
@@ -8,7 +8,7 @@ import type { SeasonLands } from '../season-land';
 import { JOINED_AHEAD_PX, LOOK_EVERY_PICTURES } from './land-watch.constants';
 import type { LandWatch, WatchState, WatchView } from './land-watch.type';
 
-const createLandWatch = <Land extends { area: number }>(lands: SeasonLands<Land>): LandWatch<Land> => {
+const createLandWatch = <Land extends { area: number }>(name: string, lands: SeasonLands<Land>): LandWatch<Land> => {
   const now: WatchState = { ahead: [], sinceLook: 0, area: NO_AREA, turn: 0, isShown: false }, palettes = new Map<number, Uint16Array>();
   const isJoined = ({ mainModule }: WatchView['core']): boolean => joinsLands(mainModule, now.isShown);
 
@@ -21,19 +21,20 @@ const createLandWatch = <Land extends { area: number }>(lands: SeasonLands<Land>
 
   const lookJoined = ({ core, project, hasLeaves }: WatchView): void => {
     now.isShown = true;
-    now.ahead = placeSources.around(JOINED_AHEAD_PX).filter((area) => project.screens[area]);
+    layersReady.set(name, (area) => !project.screens[area] || lands.find(area) !== null);
+    now.ahead = landsAround(JOINED_AHEAD_PX).filter((area) => project.screens[area]);
     lands.keep([core.area, ...now.ahead]);
     now.sinceLook += 1;
-    if (isLoading(core) || lands.isWorking()) return;
-    const missing = [core.area, ...now.ahead].find((area) => !lands.find(area));
+    if (isLandLoading(core) || lands.isFull()) return;
+    const missing = [core.area, ...now.ahead].find((area) => !lands.find(area) && !lands.isAsked(area));
     if (missing === undefined && now.sinceLook < LOOK_EVERY_PICTURES) return;
     now.sinceLook = 0;
     now.turn += 1;
     const all = [core.area, ...now.ahead], area = missing ?? (now.turn % 2 === 0 ? core.area : all[Math.floor(now.turn / 2) % all.length] ?? core.area);
-    const tiles = area === core.area ? core.tiles() : placeTiles(area) ?? (missing !== undefined && core.submodule === 0 ? core.nextTiles(area) : null);
+    const tiles = areaTilesNow(core, area, missing === undefined);
     if (!tiles) return;
     palettes.set(area, tiles.cgram.slice());
-    const order = { area, tiles, project, ...(hasLeaves === undefined ? {} : { hasLeaves }), beside: [] };
+    const order = { area, tiles, project, ...(hasLeaves === undefined ? {} : { hasLeaves: hasLeaves && !isFlying() }), beside: [] };
     if (!lands.holds(order)) lands.of({ ...order, beside: besideTiles(core, area) });
   };
 
@@ -62,10 +63,11 @@ const createLandWatch = <Land extends { area: number }>(lands: SeasonLands<Land>
       return true;
     },
     shown: (core) => {
-      if (isJoined(core)) return known(core).filter(({ area }) => area === core.area || shownLands().includes(area));
+      if (isJoined(core)) return known(core).filter(({ area }) => area === core.area || shownLands().includes(area) || isFlying());
       return core.submodule === 0 ? known(core).filter(({ area }) => area === core.area) : known(core);
     },
     rest: () => {
+      layersReady.delete(name);
       lands.clear();
       now.ahead = [];
       now.area = NO_AREA;

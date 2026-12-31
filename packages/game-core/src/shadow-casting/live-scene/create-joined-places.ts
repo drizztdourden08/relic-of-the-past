@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import type { LandBuilder } from '../../land-builder';
-import { samePictures } from '../../land-builder';
+import type { LandBuilder, LandOrder } from '../../land-builder';
+import { landLimits, samePictures } from '../../land-builder';
 import { copyTiles } from '../../land-builder/copy-tiles';
-import { besideTiles, placeSources, placeTiles } from '../../fluid/place-tiles';
+import { areaTilesNow, besideTiles, isFlying, landsAround, layersReady } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
@@ -15,7 +15,7 @@ import { areaHome } from './area-home';
 import { changedCells } from './changed-cells';
 import { changePlace } from './change-place';
 import { holdsGround } from './holds-ground';
-import { AHEAD_PX, KEPT_PLACES, LONGEST_WAIT_MS, LOOK_AHEAD_FRAMES, NO_AREA } from './live-scene.constants';
+import { AHEAD_PX, LONGEST_WAIT_MS, LOOK_AHEAD_FRAMES, NO_AREA } from './live-scene.constants';
 import type { FreshTiles, JoinedPlaces, JoinedState, LivePlace, LiveView } from './live-scene.type';
 import { landHeights } from './land-heights';
 import { madePlace } from './made-place';
@@ -25,7 +25,7 @@ const seenRect = ({ left, top, width, height }: LiveView): Rect => ({ left, top,
 
 const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): JoinedPlaces => {
   const known = new Map<number, LivePlace>(), anew = new Set<number>();
-  const now: JoinedState = { project: null, window: null, scene: null, laid: [], asked: null, fresh: null, area: NO_AREA, turn: 0, waitsFrom: null };
+  const now: JoinedState = { project: null, window: null, scene: null, laid: [], asked: [], fresh: null, area: NO_AREA, turn: 0, waitsFrom: null };
 
   const change = ({ place, ...fresh }: FreshTiles): void => {
     now.fresh = null;
@@ -45,17 +45,18 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     if (place && holdsGround(place, tiles)) return;
     const changed = !place || anew.has(area) || !samePictures(place.pictures, tiles) ? [] : changedCells(place.words, tiles);
     if (place && changed.length > 0) now.fresh = { place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed };
-    else if (now.asked === null || area === now.area) {
+    else if (now.asked.length < builder.atOnce() || area === now.area) {
       const order = { area, project, tiles: copyTiles(tiles) };
-      now.asked = { ...order, beside: besideTiles(core, area) };
+      now.asked = [...now.asked.filter((asked) => asked.area !== area), { ...order, beside: besideTiles(core, area) }];
     }
   };
 
-  const build = (): void => {
-    if (!now.asked) return;
-    const { area } = now.asked, place = madePlace(builder, now.asked, anew.has(area));
+  const isAsked = (area: number): boolean => now.asked.some((order) => order.area === area);
+
+  const build = (order: LandOrder): void => {
+    const { area } = order, place = madePlace(builder, order, anew.has(area));
     if (!place) return;
-    now.asked = null;
+    now.asked = now.asked.filter((asked) => asked !== order);
     anew.delete(area);
     known.set(area, place);
     if (place.aboveWater) landHeights.set(area, place.aboveWater);
@@ -63,14 +64,11 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
 
   const look = (project: ShadowCastingProject, core: CoreLightFrame, beside: readonly number[]): void => {
     if (now.fresh) return change(now.fresh);
-    if (now.asked?.area !== core.area) compare(project, core, core.area, core.tiles());
+    if (!isAsked(core.area)) compare(project, core, core.area, areaTilesNow(core, core.area, false));
     now.turn += 1;
-    const next = beside.find((area) => !known.has(area)) ?? beside[now.turn % Math.max(1, beside.length)];
-    if (next !== undefined && !now.asked && known.has(core.area)) {
-      const isAhead = !known.has(next) && core.submodule === 0 && now.turn % LOOK_AHEAD_FRAMES === 0;
-      compare(project, core, next, placeTiles(next) ?? (isAhead ? core.nextTiles(next) : null));
-    }
-    build();
+    const next = beside.find((area) => !known.has(area) && !isAsked(area)) ?? beside[now.turn % Math.max(1, beside.length)];
+    if (next !== undefined && !isAsked(next) && now.asked.length < builder.atOnce() && (known.has(core.area) || isFlying())) compare(project, core, next, areaTilesNow(core, next, known.has(next) || now.turn % LOOK_AHEAD_FRAMES !== 0));
+    for (const order of now.asked) build(order);
   };
 
   const forget = (area: number): void => {
@@ -79,7 +77,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   };
 
   const forgetFar = (wanted: readonly number[]): void => {
-    for (const area of known.keys()) if (known.size > KEPT_PLACES && !wanted.includes(area)) forget(area);
+    for (const area of known.keys()) if (known.size > landLimits.places && !wanted.includes(area)) forget(area);
   };
 
   const lay = (view: LiveView, wanted: readonly number[]): void => {
@@ -98,6 +96,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   };
 
   const clear = (): void => {
+    layersReady.delete('light');
     if (now.scene) renderer.setJoined(null);
     Object.assign(now, { window: null, scene: null, laid: [], waitsFrom: null });
   };
@@ -107,7 +106,8 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     follow: (project, core, view, time) => {
       if (now.project !== project) [...known.keys()].forEach(forget);
       Object.assign(now, { project, area: core.area });
-      const beside = placeSources.around(SEEN_BESIDE[renderer.quality() === 'low' ? 'near' : 'full'] + AHEAD_PX).filter((area) => project.screens[area]);
+      layersReady.set('light', (area) => !project.screens[area] || now.laid.some((place) => place.area === area));
+      const beside = landsAround(SEEN_BESIDE[renderer.quality() === 'low' ? 'near' : 'full'] + AHEAD_PX).filter((area) => project.screens[area]);
       look(project, core, beside);
       const wanted = [core.area, ...beside].sort((one, other) => one - other);
       forgetFar(wanted);
@@ -118,7 +118,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     drop: () => {
       clear();
       [...known.keys()].forEach(forget);
-      Object.assign(now, { asked: null, fresh: null });
+      Object.assign(now, { asked: [], fresh: null });
     },
   };
 };
