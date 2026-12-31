@@ -21,6 +21,9 @@ enum {
   kLinkSlots = 12,
   kHidden = 0xf0,
   kArmosKnight = 0x53,
+  kCampSprite = 0x2b,
+  kCampSprite_Flame = 2,
+  kCampSprite_Smoke = 3,
   kPixelShare = 64,
 };
 
@@ -173,6 +176,13 @@ static void AddOthers(const Ppu *ppu) {
   }
 }
 
+// The flame and the smoke of the camp below the bridge are sprites of the sleeper's kind.
+static bool IsCampfire(const uint8 *owner) {
+  if (owner[0] != kReplaceCast_Sprite || owner[1] != kCampSprite) return false;
+  const uint8 part = sprite_subtype2[owner[3] & 15];
+  return part == kCampSprite_Flame || part == kCampSprite_Smoke;
+}
+
 void LightCast_Begin(Ppu *ppu) {
   const int link = sort_sprites_offset_into_oam_buffer >> 2;
   s_count = s_hidden_count = 0;
@@ -196,6 +206,7 @@ void LightCast_Begin(Ppu *ppu) {
       if (g_light_scene_flags & kLightScene_HideOvals) Hide(ppu, slot);
       continue;
     }
+    if ((g_light_scene_flags & kLightScene_OwnFire) && IsCampfire(owner)) Hide(ppu, slot);
     s_of_slot[slot] = number;
   }
   AddOthers(ppu);

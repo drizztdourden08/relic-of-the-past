@@ -27,6 +27,8 @@ enum {
   kLightScene_Wading = 32,
   // The shadows painted into the ground's own pictures stay, for a light without shadows of the land.
   kLightScene_KeepPainted = 64,
+  // The host draws the fires that stand somewhere, so the game's own flames there go.
+  kLightScene_OwnFire = 128,
 };
 
 enum {
