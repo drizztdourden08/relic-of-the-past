@@ -21,11 +21,6 @@ interface GroundLevelFile {
   areas: Record<string, GroundLevelEntry | undefined>;
 }
 
-interface GroundMoveFile {
-  version: number;
-  areas: Record<string, GroundLevelEntry<number> | undefined>;
-}
-
 interface RoomGroundLevels {
   upper: GroundLevels<RoomGroundCell>;
   lower: GroundLevels<RoomGroundCell> | null;
@@ -42,5 +37,5 @@ interface RoomGroundFile {
 }
 
 export type {
-  GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels, GroundMoveFile, RoomGroundCell, RoomGroundFile, RoomGroundLevels,
+  GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels, RoomGroundCell, RoomGroundFile, RoomGroundLevels,
 };

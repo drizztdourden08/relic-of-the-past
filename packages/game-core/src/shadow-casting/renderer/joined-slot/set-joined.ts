@@ -15,8 +15,8 @@ const wholeOf = ({ width, height }: LightScene): Rect => ({ left: 0, top: 0, rig
 
 const rectOf = ({ left, top, scene }: ScenePiece): Rect => ({ left, top, right: left + scene.width, bottom: top + scene.height });
 
-const isLaid = (laid: readonly ScenePiece[], { left, top, scene, mark }: ScenePiece): boolean =>
-  laid.some((known) => known.scene === scene && known.left === left && known.top === top && known.mark === mark);
+const isLaid = (laid: readonly ScenePiece[], { left, top, scene }: ScenePiece): boolean =>
+  laid.some((known) => known.scene === scene && known.left === left && known.top === top);
 
 const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { width, height }: LightScene): void => {
   for (const { framebuffer, texture } of slot.sources ? Object.values(slot.sources) : []) {

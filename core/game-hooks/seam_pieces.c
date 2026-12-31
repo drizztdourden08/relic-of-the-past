@@ -2,6 +2,8 @@
 // Which cells of an area show another word so that its picture goes on over the border (seam_pieces.h).
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
+#include "fluid/fluid_world.h"
+#include "seam_moat.h"
 #include "seam_pieces.h"
 #include "seam_pieces_table.h"
 
@@ -11,10 +13,10 @@ enum {
   kPaletteShift = 10,
   kColorsInRow = 16,
   kAreaPyramid = 0x5b,
+  kAreaLostWoods = 0x00,
   kAreaSkullWoods = 0x40,
-  // The moat of the Pyramid ends at the backdrop in the upper rows. The two rows below it are its pattern.
-  kMoat_Rows = 20,
-  kMoat_Columns = 10,
+  kCrown_Rows = 4,
+  kCrown_Width = 6,
   // The trees of the Skull Woods whose feet stand in the area below have the palette row of that area.
   kTree_Rows = 6,
   kTree_NeighborPalette = 0x1000,
@@ -26,13 +28,8 @@ static int s_cell_count;
 static SeamPiece s_laid[kSeam_MaxLaid];
 static int s_laid_count;
 
-static bool s_is_asked;
-
-// Until the land without borders has its switch (fluid/fluid_world.h), a harness asks here.
-EMSCRIPTEN_KEEPALIVE
-void WasmSeamPiecesSet(int on) { s_is_asked = on != 0; }
-
-bool SeamPieces_On(void) { return s_is_asked && !player_is_indoors; }
+// The bird shows several areas at once too, also with the borders left as they are for walking.
+bool SeamPieces_On(void) { return Fluid_On(kFluid_Land | kFluid_Bird) && !player_is_indoors; }
 
 static void Add(int cell, uint16 was, uint16 word, int laid) {
   if (s_cell_count < kSeam_MaxCells) s_cells[s_cell_count++] = (SeamCell){(uint16)cell, was, word, (int16)laid};
@@ -55,14 +52,53 @@ static void FindPieces(const SeamArea *area, const uint16 *map, int across, int 
   }
 }
 
-static void FindMoat(const uint16 *map, int across, int down) {
-  if (across < kSeam_Side || down < kMoat_Rows + 2) return;
-  const uint16 backdrop = map[0];
-  for (int y = 0; y < kMoat_Rows; y++) {
-    for (int i = 0; i < 2 * kMoat_Columns; i++) {
-      const int x = i < kMoat_Columns ? i : kSeam_Side - 2 * kMoat_Columns + i;
-      if (map[y * across + x] == backdrop) Add(y * kSeam_Side + x, backdrop, map[(kMoat_Rows + (y & 1)) * across + x], -1);
+static bool IsTaken(int cell) {
+  for (int i = 0; i < s_cell_count; i++)
+    if (s_cells[i].cell == cell) return true;
+  return false;
+}
+
+static void FindRuns(const SeamArea *area, const uint16 *map, int across, int down) {
+  for (int i = 0; i < area->run_count; i++) {
+    const SeamRun *run = &area->runs[i];
+    const int x0 = run->cell % kSeam_Side, y0 = run->cell / kSeam_Side;
+    for (int k = 0; k < run->count; k++) {
+      const int x = run->is_down ? x0 : x0 + k, y = run->is_down ? y0 + k : y0;
+      if (x >= across || y >= down) break;
+      Add(y * kSeam_Side + x, map[y * across + x], (run->is_down ? y : x) & 1 ? run->odd : run->even, -1);
     }
+  }
+}
+
+static void FindMoat(const uint16 *map, int across, int down) {
+  if (across < kSeam_Side || down < kSeamMoat_Rows + 2) return;
+  const uint16 backdrop = map[kSeam_Side / 2];
+  for (int cell = 0; cell < kSeamMoat_Rows * kSeam_Side; cell++) {
+    const int x = cell % kSeam_Side, y = cell / kSeam_Side;
+    const uint16 word = SeamMoat_Word(map, across, x, y);
+    if (word != 0 && map[y * across + x] == backdrop) Add(cell, backdrop, word, -1);
+  }
+}
+
+static bool IsWay(int x) {
+  static const uint8 kWays[] = {12, 48, 114};
+  for (size_t i = 0; i < countof(kWays); i++)
+    if (x == kWays[i] || x + 1 == kWays[i]) return true;
+  return false;
+}
+
+// The trees below the two woods begin with the lower half of their crowns. The upper half stands in the woods, in front
+// of the last trees there. The ways between the areas stay open, two columns wide, so nobody is hidden for longer than in
+// the game.
+static void FindCrowns(const uint16 *map, int across, int down) {
+  static const uint16 kCrown[kCrown_Rows][kCrown_Width] = {
+    {0x3013, 0x3014, 0x3015, 0x7015, 0x7014, 0x7013}, {0x3000, 0x3001, 0x3002, 0x7002, 0x7001, 0x7000},
+    {0x3010, 0x3011, 0x3012, 0x7012, 0x7011, 0x7010}, {0x3020, 0x3021, 0x3022, 0x7022, 0x7021, 0x7020},
+  };
+  if (across < kSeam_Side || down < kSeam_Side) return;
+  for (int i = 0; i < kCrown_Rows * kSeam_Side; i++) {
+    const int x = i % kSeam_Side, y = kSeam_Side - kCrown_Rows + i / kSeam_Side, cell = y * kSeam_Side + x;
+    if (!IsTaken(cell) && !IsWay(x)) Add(cell, map[y * across + x], kCrown[i / kSeam_Side][x % kCrown_Width], -1);
   }
 }
 
@@ -79,12 +115,6 @@ static int TreeRowOf(uint16 word) {
   return -1;
 }
 
-static bool IsTaken(int cell) {
-  for (int i = 0; i < s_cell_count; i++)
-    if (s_cells[i].cell == cell) return true;
-  return false;
-}
-
 static void FindLastTrees(const uint16 *map, int across, int down) {
   if (across < kSeam_Side || down < kSeam_Side) return;
   for (int x = 0; x < kSeam_Side; x++) {
@@ -92,8 +122,8 @@ static void FindLastTrees(const uint16 *map, int across, int down) {
     for (int y = kSeam_Side - 1; y > kTree_FirstRow; y--) {
       const uint16 word = map[y * across + x];
       const int row = TreeRowOf(word), cell = y * kSeam_Side + x;
-      if (row < 0 || row >= before || IsTaken(cell)) break;
-      Add(cell, word, (uint16)((word & ~kPaletteMask) | kTree_NeighborPalette), -1);
+      if (row < 0 || row >= before) break;
+      if (!IsTaken(cell)) Add(cell, word, (uint16)((word & ~kPaletteMask) | kTree_NeighborPalette), -1);
       before = row;
     }
   }
@@ -104,8 +134,12 @@ int SeamPieces_Find(int area, const uint16 *map, int across, int down, const Sea
   *cells = s_cells;
   if (!SeamPieces_On()) return 0;
   for (size_t i = 0; i < countof(kSeamAreas); i++)
-    if (kSeamAreas[i].area == area) FindPieces(&kSeamAreas[i], map, across, down);
+    if (kSeamAreas[i].area == area) {
+      FindPieces(&kSeamAreas[i], map, across, down);
+      FindRuns(&kSeamAreas[i], map, across, down);
+    }
   if (area == kAreaPyramid) FindMoat(map, across, down);
+  if (area == kAreaLostWoods || area == kAreaSkullWoods) FindCrowns(map, across, down);
   if (area == kAreaSkullWoods) FindLastTrees(map, across, down);
   return s_cell_count;
 }

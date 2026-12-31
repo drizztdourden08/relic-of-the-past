@@ -12,7 +12,6 @@
 #include "fluid/fluid_world.h"
 #include "other_players.h"
 #include "seam_colors.h"
-#include "seam_mist.h"
 
 // A plain inline leaves the compiler free to keep one copy; these exist once per constant they are called with.
 #define ALWAYSINLINE inline __attribute__((always_inline))
@@ -1231,7 +1230,6 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
-  GameHook_SeamMistLine(ppu, y);
   uint8 *plain = GameHook_LightScenePlainRow(ppu, y);
   if (plain != NULL) {
     for (uint32 i = kPpuExtraLeftRight - ppu->extraLeftRight, end = i + 256 + ppu->extraLeftRight * 2; i < end; i++, plain += 4) {

@@ -8,13 +8,30 @@
 #include "src/overworld.h"
 #include "src/sprite.h"
 #include "../dev_teleport.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
-enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2 };
+enum { kSleep_No,
+       kSleep_Ahead,
+       kSleep_Left,
+       kFarAway = 0x4000,
+       kStateAlive = 9,
+       kLayerHud = 4,
+       kFramesToStand = 2,
+       kSpiralStairs = 0x0e,
+       kBeforeRight = 472,
+       kBeforeLeft = 24,
+       kBeforeDown = 460,
+       kBeforeUp = 20,
+       kMostSteps = 40,
+       kMostLoading = 400,
+       kLastBlinks = 0x27 };
 
 static int s_sleep, s_walked;
+static uint16 s_strangers;  // slots with something that belongs to nobody and was there when the player left
+static int32 s_part[4];
+static bool s_loading;  // the copy is on its way, and no part of the fluid world acts in it
 
-bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No; }
+bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No || s_loading; }
 
 static void CameraToView(void) {
   if (player_is_indoors) return;
@@ -27,10 +44,20 @@ static void CameraToView(void) {
 }
 
 static const FluidLeftSprite *LeftSprite(const FluidLeftPlace *left, int k) {
-  if (sprite_state[k] != kStateAlive || sprite_N_word[k] >= kFluid_OutdoorBlocks) return NULL;
+  if (sprite_state[k] != kStateAlive) return NULL;
   for (int i = 0; i < left->count; i++)
-    if (left->sprites[i].block == sprite_N_word[k]) return &left->sprites[i];
+    if (left->sprites[i].block == Fluid_BlockOf(k)) return &left->sprites[i];
   return NULL;
+}
+
+static bool IsStranger(int k) { return sprite_state[k] != 0 && Fluid_BlockOf(k) == 0xffff; }
+
+// Nobody is there to shoot at: what was in the air flies on, nothing new is thrown.
+static void NoNewShots(void) {
+  for (int k = 0; k < kFluid_Sprites; k++) {
+    if (!IsStranger(k)) s_strangers &= ~(1 << k);
+    else if (!(s_strangers & (1 << k))) sprite_state[k] = 0;
+  }
 }
 
 // The enemy's own code moves its legs; where it stands is the way home. The player is out of its reach.
@@ -41,9 +68,8 @@ static void WalkHome(const FluidLeftPlace *left) {
     const FluidLeftSprite *s = LeftSprite(left, k);
     walks[k] = s != NULL;
     if (s == NULL) continue;
-    int home_x, home_y;
+    const int home_x = s->home_x, home_y = s->home_y;
     bool there = Fluid_WalkHome(s, s_walked, &x[k], &y[k]);
-    Fluid_HomeOf(s->block, &home_x, &home_y);
     if (!there) sprite_D[k] = sprite_head_dir[k] = abs(home_x - x[k]) > abs(home_y - y[k]) ? (home_x < x[k]) : 2 + (home_y < y[k]);
     Sprite_SetX(k, (uint16)x[k]), Sprite_SetY(k, (uint16)y[k]);
   }
@@ -56,17 +82,24 @@ bool GameHook_FluidSleeps(void) {
   if (s_sleep == kSleep_No) return false;
   CameraToView();
   link_x_coord = (uint16)(BG2HOFS_copy2 + kFarAway), link_y_coord = (uint16)(BG2VOFS_copy2 + kFarAway);
-  const FluidLeftPlace *left = s_sleep == kSleep_Left && !player_is_indoors ? Fluid_LeftPlace(overworld_screen_index) : NULL;
+  const FluidLeftPlace *left = s_sleep == kSleep_Left && Fluid_SleepFrame() ? Fluid_LeftPlace(Fluid_PlaceNow()) : NULL;
   flag_unk1 = left == NULL;
   TM_copy &= ~kLayerHud;  // the HUD belongs to the true picture alone
   if (left != NULL) WalkHome(left);
   else Sprite_Main();
+  NoNewShots();
+  Fluid_ClimbOnOldFloor();
   return true;
 }
 
 static void FallAsleep(int kind) {
   s_sleep = kind;
   s_walked = 0;
+  s_strangers = 0;
+  for (int k = 0; k < kFluid_Sprites; k++) s_strangers |= IsStranger(k) << k;
+  // In the original a drop is gone with the change. Here it blinks out as one does whose time is over.
+  for (int k = 0; k < kFluid_Sprites; k++)
+    if (Fluid_IsPassingDrop(k)) sprite_stunned[k] = (uint8)FluidMin(sprite_stunned[k], kLastBlinks);
   main_module_index = player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
   submodule_index = subsubmodule_index = 0;
   follower_indicator = 0;
@@ -80,8 +113,10 @@ int WasmFluidSleepHere(int place) {
     dungeon_room_index = dungeon_room_index2 = (uint16)(place - kFluid_RoomPlace);
     Fluid_RestoreRoomView();
   }
-  if (!player_is_indoors && Fluid_LeftPlace(overworld_screen_index) == NULL) Fluid_NoteLeaving(overworld_screen_index);
+  if (player_is_indoors && submodule_index == kSpiralStairs) SpiralStairs_MakeNearbyWallsHighPriority_Entering();
+  if (Fluid_LeftPlace(Fluid_PlaceNow()) == NULL) Fluid_NoteLeaving(Fluid_PlaceNow());
   FallAsleep(kSleep_Left);
+  Fluid_SleepBegin(Fluid_PlaceNow());
   return 1;
 }
 
@@ -91,6 +126,7 @@ int WasmFluidSleepInArea(int area, int x, int y) {
   g_wanted_gate_words[0] |= kFeatures0_DeveloperTools;
   s_sleep = kSleep_No;
   submodule_index = 0;
+  Fluid_BirdForget();
   int code = WasmDevTeleportOverworld(area, -1, -1, 1, kDevTpFlag_KeepSprites);
   if (code != kDevTp_Ok) return code;
   Fluid_ViewSet(x, y);
@@ -101,12 +137,55 @@ int WasmFluidSleepInArea(int area, int x, int y) {
   return kDevTp_Ok;
 }
 
+void Fluid_SleepOnTheWay(bool on) {
+  s_sleep = kSleep_No, s_loading = on;
+}
+
+void Fluid_SleepAhead(void) { FallAsleep(kSleep_Ahead); }
+
+// Where the player stands to walk out on a side, |way| the first cell of the doorway along it.
+static void StandInWay(int side, int way, int *x, int *y) {
+  const int along = way * 8;
+  *x = side == kFluid_Right ? kBeforeRight : side == kFluid_Left ? kBeforeLeft
+                                                                 : along;
+  *y = side == kFluid_Down ? kBeforeDown : side == kFluid_Up ? kBeforeUp
+                                                             : along - 8;
+}
+
+// Brings this copy into the room behind the doorway on |side| that the player sees: he walks through it here, by
+// the game's own rules, with nobody in his way. Gives back the room, or -1.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepInRoom(int side) {
+  static const uint8 kPress[kFluid_Sides] = {128, 64, 32, 16}, kFacing[kFluid_Sides] = {3, 2, 1, 0};
+  int x, y, frames = 0;
+  g_wanted_gate_words[0] |= kFeatures0_DeveloperTools;
+  Fluid_SleepOnTheWay(true);
+  memset(sprite_state, 0, kFluid_Sprites);
+  StandInWay(side, Fluid_WayOf(side), &x, &y);
+  if (WasmDevPlaceLink(x, y, kFacing[side], kDevTpFlag_Force | (link_is_on_lower_level ? kDevTpFlag_LayerLower : kDevTpFlag_LayerUpper)) != kDevTp_Ok) return -1;
+  for (; frames < kMostSteps && submodule_index == 0; frames++) ZeldaRunFrame(kPress[side]);
+  if (main_module_index != MODULE_DUNGEON || submodule_index != 2) return -1;
+  for (; frames < kMostLoading && submodule_index != 0; frames++) ZeldaRunFrame(0);
+  s_loading = false;
+  if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return -1;
+  FluidRect part = Fluid_ShownPart();
+  s_part[0] = part.x, s_part[1] = part.y, s_part[2] = part.w, s_part[3] = part.h;
+  FallAsleep(kSleep_Ahead);
+  return kFluid_RoomPlace | dungeon_room_index;
+}
+
+// What of the room may be shown: left, top, width and height in pixels of the world.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepPart(void) { return (int)(uintptr_t)s_part; }
+
 // One shown frame of the sleeping place, |frames| further on, seen from (x, y); draws it into |pixels|.
 EMSCRIPTEN_KEEPALIVE
 int WasmFluidSleepFrame(int x, int y, int frames, uint8 *pixels, int pitch, int flags) {
   if (s_sleep == kSleep_No) return 0;
   Fluid_ViewSet(x, y);
   s_walked += frames;
+  Smoke_Tick(frames);
+  Fluid_PassFrames(frames);
   if (frames) ZeldaRunFrame(0);
   if (pixels != NULL) ZeldaDrawPpuFrame(pixels, (size_t)pitch, (uint32)flags);
   return 1;

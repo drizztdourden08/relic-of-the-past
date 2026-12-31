@@ -12,12 +12,20 @@
 enum {
   kSeam_Side = 128,
   kSeam_MaxLaid = 96,
-  kSeam_MaxCells = 1200,
+  kSeam_MaxCells = 1900,
 };
 
 typedef struct SeamPiece {
   uint16 cell, was, word, ground;
 } SeamPiece;
+
+// A row of cells, or a column of them, that shows two words in turn: |even| in the even columns (rows) of the world,
+// |odd| in the others. Only for places the game never changes.
+typedef struct SeamRun {
+  uint16 cell;
+  uint8 count, is_down;
+  uint16 even, odd;
+} SeamRun;
 
 // A cell that shows another word: the cell of the area, the game's own word, the new one, and the laid tile it needs
 // (an index for SeamLaid_*), or -1 where the new word is all there is to it.

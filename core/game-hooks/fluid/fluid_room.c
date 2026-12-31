@@ -7,7 +7,7 @@
 #include "src/player.h"
 #include "src/player_oam.h"
 #include "src/sprite.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kScrollHalf = 1, kScrollRoom = 2, kShutters = 5, kRoomCap = 400, kSlowest = 24, kStepShare = 3, kDashShare = 6 };
 
@@ -25,10 +25,9 @@ static bool IsScrolling(void) {
 // Runs the scroll. |shift|: how far the new room lies from where the old one stood in the world; a door that leads
 // to a room elsewhere has one, all others none.
 void Fluid_RunRoom(int *shift_x, int *shift_y) {
-  int x = link_x_coord_prev, y = link_y_coord_prev, room = dungeon_room_index;
+  int x = link_x_coord_prev, y = link_y_coord_prev;
   Fluid_ViewPlace(&s_view_x, &s_view_y);
   for (int i = 0; i < kRoomCap && IsScrolling(); i++) ZeldaRunFrame(0);
-  (void)room;
   *shift_x = abs(link_x_coord - x) < 0x100 ? 0 : (link_x_coord & ~0x1ff) - (x & ~0x1ff);
   *shift_y = abs(link_y_coord - y) < 0x100 ? 0 : (link_y_coord & ~0x1ff) - (y & ~0x1ff);
   s_from_x = x + *shift_x, s_from_y = y + *shift_y, s_to_x = link_x_coord, s_to_y = link_y_coord;
@@ -38,20 +37,20 @@ void Fluid_RunRoom(int *shift_x, int *shift_y) {
   s_view_x += *shift_x, s_view_y += *shift_y;
 }
 
+int Fluid_WalkedFrom(void) {
+  const int x = s_to_x - s_from_x, y = s_to_y - s_from_y;
+  if (abs(x) > abs(y)) return x > 0 ? kFluid_Left : kFluid_Right;
+  return y > 0 ? kFluid_Up : kFluid_Down;
+}
+
 bool Fluid_IsWalkingIn(void) { return s_step < s_steps; }
 
 static int Between(int from, int to, int part, int whole) { return from + (to - from) * part / whole; }
 
-static float Eased(float t) { return t * t * (3 - 2 * t); }
-
-// The view goes from where it stood to where the game's camera rests in the new room, while the player walks.
-static void MoveView(void) {
-  float t = Eased((float)s_step / s_steps);
-  Fluid_ViewSet(s_view_x + (int)(((int)BG2HOFS_copy2 - s_view_x) * t), s_view_y + (int)(((int)BG2VOFS_copy2 - s_view_y) * t));
-}
-
 bool GameHook_FluidWalksIn(void) {
-  if (!Fluid_IsWalkingIn() || Fluid_IsHidden() || Fluid_IsSleeping()) return false;
+  if (Fluid_IsHidden() || Fluid_IsSleeping()) return false;
+  if (Fluid_ClimbFrame()) return true;
+  if (!Fluid_IsWalkingIn()) return false;
   s_step++;
   uint8 frozen = flag_unk1, submodule = submodule_index;
   link_x_coord = (uint16)Between(s_from_x, s_to_x, s_step, s_steps);
@@ -61,6 +60,6 @@ bool GameHook_FluidWalksIn(void) {
   Sprite_Main();
   LinkOam_Main();
   flag_unk1 = frozen, submodule_index = submodule;
-  MoveView();
+  Fluid_ViewGlide(s_view_x, s_view_y, (float)s_step / s_steps);
   return true;
 }

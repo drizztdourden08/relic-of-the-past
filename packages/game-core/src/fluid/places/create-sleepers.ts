@@ -16,7 +16,7 @@ const createSleepers = (core: TrueCore, seconds: readonly SecondCore[]): Sleeper
   const copy = (place: number, needed: readonly number[], frame: number): Sleeper | null => {
     const sleeper = at(place) ?? pick(needed);
     if (sleeper === undefined) return null;
-    const pixels = sleeper.core.copyFrom(core.bytes(), core.call('WasmFluidMemoryEnd'), MOST_PICTURE_BYTES);
+    const pixels = sleeper.core.copyFrom(core.bytes(), core.call('WasmFluidMemoryEnd'), 2 * MOST_PICTURE_BYTES);
     count.uses += 1;
     return Object.assign(sleeper, { place, pixels, frame, usedAt: count.uses });
   };

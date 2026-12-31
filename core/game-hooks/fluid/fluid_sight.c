@@ -1,0 +1,164 @@
+/* @layer core-game-hooks @kind native */
+// What a player inside a building has uncovered. The room behind an open door, and the other half of a divided
+// room, lie in black until he can see through the way there. Then the black goes from all of it, and it stays
+// uncovered as long as any of it is in the picture. The sight stops at what stops his steps: walls, shut doors,
+// cracked walls. So a hidden way shows nothing before the game has opened it.
+#include "../game_hooks_internal.h"
+#include "src/dungeon.h"
+#include "fluid_sight.h"
+
+enum { kCells = 64, kCellPixels = 8, kHalf = 32, kFadeFrames = 20, kLookEvery = 3, kStep = 4, kClose = 10, kFeetDown = 20,
+       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000 };
+
+typedef struct {
+  bool seen, ready;  // seen from here; the host has the picture of it
+  uint8 cell;        // where along the side the way is
+  uint32 since;
+  FluidRect part;    // what of the room behind may be shown, in pixels of the world
+} Side;
+
+static Side s_side[kFluid_Sides];
+static bool s_quarter_seen[4];
+static uint32 s_quarter_since[4];
+static uint16 s_room;
+
+static const uint8 *Kinds(void) { return dung_bg2_attr_table + (link_is_on_lower_level ? kUpperFloor : 0); }
+
+static bool StopsSight(int x, int y) {
+  uint8 kind = Kinds()[(y & (kCells - 1)) * kCells + (x & (kCells - 1))];
+  return kind == 1 || kind == 3 || kind == 4 || kind >= kShutFirst;
+}
+
+static bool IsWay(int x, int y) {
+  uint8 kind = Kinds()[y * kCells + x];
+  return kind >= kDoorFirst && kind < kDoorEnd && kind != kWayOutside;
+}
+
+// A straight line from the player's feet to a cell of the room.
+static bool CanSee(int cell_x, int cell_y) {
+  int x = (link_x_coord & 0x1ff) + kFluid_FeetX, y = (link_y_coord & 0x1ff) + kFeetDown;
+  int way_x = cell_x * kCellPixels + kStep - x, way_y = cell_y * kCellPixels + kStep - y;
+  int steps = FluidMax(1, FluidMax(abs(way_x), abs(way_y)) / kStep);
+  for (int i = 1; i < steps - kClose / kStep; i++)
+    if (StopsSight((x + way_x * i / steps) >> 3, (y + way_y * i / steps) >> 3)) return false;
+  return true;
+}
+
+static void LookAtSide(int side) {
+  const bool across = side == kFluid_Right || side == kFluid_Left;
+  const int edge = side == kFluid_Right || side == kFluid_Down ? kCells - 1 : 0;
+  for (int i = 1; i < kCells - 1; i++) {
+    int x = across ? edge : i, y = across ? i : edge;
+    if (!IsWay(x, y) || !IsWay(across ? x : x + 1, across ? y + 1 : y) || !CanSee(x, y)) continue;
+    s_side[side] = (Side){ .seen = true, .cell = (uint8)i };
+    return;
+  }
+}
+
+static FluidRect QuarterRect(int quarter) {
+  FluidRect room = Fluid_RoomRect(dungeon_room_index);
+  return (FluidRect){ room.x + (quarter & 1) * 256, room.y + (quarter >> 1) * 256, 256, 256 };
+}
+
+static bool Meets(FluidRect a, FluidRect b) {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
+static void Uncover(int quarter, uint32 since) {
+  if (s_quarter_seen[quarter]) return;
+  s_quarter_seen[quarter] = true;
+  s_quarter_since[quarter] = since;
+}
+
+// A way in the wall between two halves of the room.
+static void LookAtHalves(void) {
+  const uint32 now = Fluid_ShownFrames();
+  for (int i = 1; i < kCells - 1; i++) {
+    if (IsWay(kHalf, i) && CanSee(kHalf, i)) Uncover(i / kHalf * 2, now), Uncover(i / kHalf * 2 + 1, now);
+    if (IsWay(i, kHalf) && CanSee(i, kHalf)) Uncover(i / kHalf, now), Uncover(i / kHalf + 2, now);
+  }
+}
+
+static FluidRect Picture(void) {
+  int x, y;
+  Fluid_ViewPlace(&x, &y);
+  const Ppu *ppu = g_zenv.ppu;
+  return (FluidRect){ x - ppu->extraLeftRight, y - ppu->extraTopBottom, 256 + 2 * ppu->extraLeftRight, 240 + 2 * ppu->extraTopBottom };
+}
+
+static void NoteOwnHalf(uint32 since) {
+  FluidRect shown = Fluid_ShownPart();
+  for (int q = 0; q < 4; q++)
+    if (Meets(shown, QuarterRect(q))) Uncover(q, since);
+}
+
+// The new half is there at once when it was uncovered before he went in, and comes out of the black otherwise.
+void Fluid_SightEnter(int from_side, FluidRect left) {
+  const bool was_seen = from_side < 0 || s_side[from_side ^ 1].ready;
+  memset(s_side, 0, sizeof(s_side));
+  memset(s_quarter_seen, 0, sizeof(s_quarter_seen));
+  s_room = dungeon_room_index;
+  NoteOwnHalf(Fluid_ShownFrames() - (was_seen ? kFadeFrames : 0));
+  if (from_side >= 0) s_side[from_side] = (Side){ .seen = true, .ready = true, .since = Fluid_ShownFrames() - kFadeFrames, .part = left };
+}
+
+void Fluid_SightFrame(void) {
+  if (!Fluid_On(kFluid_Rooms) || main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
+  if (s_room != dungeon_room_index) Fluid_SightEnter(-1, (FluidRect){ 0 });
+  FluidRect picture = Picture(), own = Fluid_ShownPart();
+  NoteOwnHalf(Fluid_ShownFrames());
+  for (int q = 0; q < 4; q++)
+    if (!Meets(own, QuarterRect(q)) && !Meets(picture, QuarterRect(q))) s_quarter_seen[q] = false;
+  for (int i = 0; i < kFluid_Sides; i++)
+    if (s_side[i].ready && !Meets(picture, s_side[i].part)) s_side[i].seen = s_side[i].ready = false;
+  if (Fluid_ShownFrames() % kLookEvery || hdr_dungeon_dark_with_lantern || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
+  for (int i = 0; i < kFluid_Sides; i++)
+    if (!s_side[i].seen) LookAtSide(i);
+  LookAtHalves();
+}
+
+static int ShareSince(uint32 since) {
+  uint32 passed = Fluid_ShownFrames() - since;
+  return passed >= kFadeFrames ? kFluid_Whole : (int)passed * kFluid_Whole / kFadeFrames;
+}
+
+int Fluid_QuarterShare(int quarter) { return s_quarter_seen[quarter] ? ShareSince(s_quarter_since[quarter]) : 0; }
+
+const FluidRect *Fluid_SidePart(int side, int *share) {
+  *share = s_side[side].ready ? ShareSince(s_side[side].since) : 0;
+  return &s_side[side].part;
+}
+
+bool Fluid_SeesBeyond(void) {
+  if (!Fluid_On(kFluid_Rooms) || !player_is_indoors || s_room != dungeon_room_index) return false;
+  for (int i = 0; i < kFluid_Sides; i++)
+    if (s_side[i].ready) return true;
+  FluidRect own = Fluid_ShownPart();
+  for (int q = 0; q < 4; q++)
+    if (s_quarter_seen[q] && !Meets(own, QuarterRect(q))) return true;
+  return false;
+}
+
+// For the host, five numbers a side (right, left, down, up). First: 0 nothing to do, 1 the room behind it is
+// wanted, 2 it is there. Then what of it is uncovered: left, top, width and height in pixels of the world.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSides(void) {
+  static int32 out[kFluid_Sides][5];
+  for (int i = 0; i < kFluid_Sides; i++) {
+    const Side *side = &s_side[i];
+    out[i][0] = side->ready ? 2 : side->seen;
+    out[i][1] = side->part.x, out[i][2] = side->part.y, out[i][3] = side->part.w, out[i][4] = side->part.h;
+  }
+  return (int)(uintptr_t)out;
+}
+
+// The host has the room behind |side|. From now on the black goes from this part of it.
+EMSCRIPTEN_KEEPALIVE
+void WasmFluidUncover(int side, int x, int y, int width, int height) {
+  if (side < 0 || side >= kFluid_Sides || !s_side[side].seen) return;
+  s_side[side].part = (FluidRect){ x, y, width, height };
+  s_side[side].since = Fluid_ShownFrames();
+  s_side[side].ready = true;
+}
+
+int Fluid_WayOf(int side) { return s_side[side].cell; }

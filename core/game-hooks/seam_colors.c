@@ -3,6 +3,7 @@
 #include "game_hooks_internal.h"
 #include "seam_colors.h"
 #include "seam_pieces.h"
+#include "seam_veil.h"
 #include "shown_area.h"
 #include "src/load_gfx.h"
 
@@ -23,17 +24,32 @@ enum {
   kColorMask = 0x7fff,
 };
 
-// |line| is the world x of the border, |from| and |to| the world y it runs along, |rock| and |edge| the places of the
-// palette rows 2 and 4 that both areas use for the same thing.
+// |line| is the world x of the border and |from| and |to| the world y it runs along, or the other way around for a border
+// with one area above the other. |rock| and |edge| are the places of the palette rows 2 and 4 that both areas use for the
+// same thing.
 typedef struct SeamColor {
+  bool is_flat;
   uint8 left, right;
   uint16 line, from, to, rock, edge;
 } SeamColor;
 
 static const SeamColor kSeamColors[] = {
-  {0x02, 0x03, 1536, 216, 512, 0x00be, 0},      {0x42, 0x43, 1536, 256, 512, 0x00be, 0},
-  {0x0a, 0x03, 1536, 512, 1024, 0x00fe, 0x46},  {0x4a, 0x43, 1536, 512, 1024, 0x00fe, 0x0e},
-  {0x05, 0x0f, 3584, 512, 976, 0x001e, 0},      {0x45, 0x4f, 3584, 512, 976, 0x009e, 0},
+  {false, 0x02, 0x03, 1536, 216, 512, 0x9e, 0x00},
+  {false, 0x42, 0x43, 1536, 256, 512, 0x9e, 0x00},
+  {false, 0x0a, 0x03, 1536, 512, 1024, 0x9e, 0x06},
+  {false, 0x4a, 0x43, 1536, 512, 1024, 0x9e, 0x0e},
+  {false, 0x05, 0x0f, 3584, 512, 976, 0x1e, 0x00},
+  {false, 0x45, 0x4f, 3584, 512, 976, 0x9e, 0x00},
+  {true, 0x03, 0x13, 1024, 1536, 2048, 0x9c, 0x00},
+  {true, 0x03, 0x14, 1024, 2048, 2560, 0x9c, 0x00},
+  {true, 0x05, 0x15, 1024, 2560, 3072, 0x9c, 0x00},
+  {true, 0x05, 0x16, 1024, 3072, 3584, 0x9c, 0x00},
+  {true, 0x07, 0x0f, 512, 3584, 4096, 0x9c, 0x00},
+  {true, 0x43, 0x53, 1024, 1536, 2048, 0x9c, 0x00},
+  {true, 0x43, 0x54, 1024, 2048, 2560, 0x9c, 0x00},
+  {true, 0x45, 0x55, 1024, 2560, 3072, 0x9c, 0x00},
+  {true, 0x45, 0x56, 1024, 3072, 3584, 0x9c, 0x00},
+  {true, 0x47, 0x4f, 512, 3584, 4096, 0x9c, 0x00},
 };
 
 typedef struct ShownSeam {
@@ -105,8 +121,8 @@ void SeamColors_Begin(const Ppu *ppu) {
   s_is_near = s_is_near && s_count > 0;
 }
 
-static int Along(const SeamColor *seam, int y) {
-  const int outside = IntMax(seam->from - y, y - seam->to + 1);
+static int Along(const SeamColor *seam, int at) {
+  const int outside = IntMax(seam->from - at, at - seam->to + 1);
   return IntMax(0, kPastEnd - IntMax(0, outside));
 }
 
@@ -117,23 +133,48 @@ static void Move(uint8 *pixel, const int16 *apart, int red, int part, int bright
   }
 }
 
-static void MoveLine(const Ppu *ppu, const ShownSeam *shown, int left, int along, uint8 *pixels, int red) {
-  const int width = 256 + 2 * ppu->extraLeftRight, middle = shown->seam->line - left;
+typedef struct SeamLine {
+  const Ppu *ppu;
+  const ShownSeam *shown;
+  uint8 *pixels;
+  int left, down, red;
+} SeamLine;
+
+static int Nearness(int at, int line) { return kReach - (at < line ? line - 1 - at : at - line); }
+
+// How far the colors have gone at a place, in parts of kWholeWay: half of the way right at the border.
+static int PartAt(const SeamLine *line, int x) {
+  const SeamColor *seam = line->shown->seam;
+  const int near = Nearness(seam->is_flat ? line->down : x, seam->line);
+  return near <= 0 ? 0 : near * Along(seam, seam->is_flat ? x : line->down);
+}
+
+static void MoveLine(const SeamLine *line) {
+  const Ppu *ppu = line->ppu;
+  const SeamColor *seam = line->shown->seam;
+  const int first = seam->is_flat ? seam->from - kPastEnd : seam->line - kReach, last = seam->is_flat ? seam->to + kPastEnd : seam->line + kReach;
   const PpuZbufType *drawn = ppu->bgBuffers[0].data + kPpuExtraLeftRight - ppu->extraLeftRight;
-  for (int x = IntMax(0, middle - kReach); x < IntMin(width, middle + kReach); x++) {
-    const int slot = drawn[x] & 0xff, away = x < middle ? middle - 1 - x : x - middle;
+  const int end = IntMin(256 + 2 * ppu->extraLeftRight, last - line->left);
+  for (int x = IntMax(0, first - line->left); x < end; x++) {
+    const int slot = drawn[x] & 0xff;
     // A color the game has just changed, for a flash or a fade, is not one of the two areas any more.
-    if (slot >= kSlots || !shown->is_moved[slot] || (ppu->cgram[slot] & kColorMask) != (s_own[slot] & kColorMask)) continue;
-    Move(pixels + x * 4, shown->apart[slot], red, (kReach - away) * along, ppu->brightness);
+    if (slot >= kSlots || !line->shown->is_moved[slot] || (ppu->cgram[slot] & kColorMask) != (s_own[slot] & kColorMask)) continue;
+    const int part = PartAt(line, line->left + x);
+    if (part > 0) Move(line->pixels + x * 4, line->shown->apart[slot], line->red, part, ppu->brightness);
+  }
+}
+
+static void MoveColors(const Ppu *ppu, int y, uint8 *pixels, int red) {
+  int left, top;
+  SeamColors_Corner(ppu, &left, &top);
+  for (int i = 0; i < s_count; i++) {
+    const SeamColor *seam = s_shown[i].seam;
+    const bool is_far = seam->is_flat ? Nearness(top + y, seam->line) <= 0 : Along(seam, top + y) <= 0;
+    if (!is_far) MoveLine(&(SeamLine){ppu, &s_shown[i], pixels, left, top + y, red});
   }
 }
 
 void GameHook_SeamColorLine(const Ppu *ppu, int y, uint8 *pixels, int red) {
-  if (!s_is_near) return;
-  int left, top;
-  SeamColors_Corner(ppu, &left, &top);
-  for (int i = 0; i < s_count; i++) {
-    const int along = Along(s_shown[i].seam, top + y);
-    if (along > 0) MoveLine(ppu, &s_shown[i], left, along, pixels, red);
-  }
+  if (red != 0) SeamVeil_Line(ppu, y, pixels);
+  if (s_is_near) MoveColors(ppu, y, pixels, red);
 }

@@ -1,34 +1,49 @@
 /* @layer core-game-hooks @kind native */
 // The way back into a place that is still in the picture. The game has put everything to its starting place, as
-// it always does. What had not walked home vanishes where it stands and appears at its place, a killed enemy
-// appears at its place, and cut ground is whole again. None of it counts, hits or drops before a change there and
-// back would have ended in the original, so nothing is quicker to win than it was.
+// it always does. What had not walked home vanishes in a cloud where it stands and comes out of one at its place.
+// A killed enemy the game brings back comes the same way. Nothing comes back on or right beside the player: it waits
+// until he has gone on. None of it counts, hits or drops before a change there and back would have ended in the
+// original, so nothing is quicker to win than it was.
+//
+// The sleeping copy beside the player runs the same way to its end, so a place he looks at long enough and the one
+// he then comes back to are the same.
 #include "../game_hooks_internal.h"
-#include "src/overworld.h"
 #include "src/sprite.h"
 #include "fluid_state.h"
 
-enum { kTwoCrossings = 103, kCloudCovers = 12, kPuffCovers = 8, kLeastWait = kCloudCovers + kPuffCovers, kStateAlive = 9,
-       kStateSpawning = 8, kNearHomePixels = 24, kNearPlayer = 24 };
+enum {
+  kCloudCovers = 12,
+  kPuffCovers = 8,
+  kLeastWait = kCloudCovers + kPuffCovers,
+  kStateAlive = 9,
+  kStateSpawning = 8,
+  kNearPlayer = 36,
+  kDropFades = 80,
+  kNobody = 0xffff,
+};
 
-typedef enum { kStep_Unseen, kStep_Free, kStep_Vanishing, kStep_Away } ReturnStep;
+typedef enum { kStep_Unseen,
+               kStep_Free,
+               kStep_Vanishing,
+               kStep_Away,
+               kStep_Coming } ReturnStep;
 
 typedef struct {
-  ReturnStep step;
+  uint8 step, ignores;  // |ignores|: the sprite's own mark that nothing thrown hits it
   uint16 block, home_x, home_y;
-  uint32 hidden_at, back_at;
-  bool shot_through;
+  int smoke;
 } Returning;
 
 static Returning s_back[kFluid_Sprites];
 static FluidLeftPlace *s_place;
-static uint32 s_arrived_at, s_ends_at;
-static uint16 s_whole_word[128];
-static bool s_cut_waits[128], s_drawing;
+static uint32 s_entered_at, s_arrived_at;  // the player changed the place, and he had walked in
+static bool s_drawing;
 
 static uint32 Now(void) { return Fluid_ShownFrames(); }
 
-static uint32 BackAt(void) { return (uint32)FluidMax((int)(s_arrived_at + kLeastWait), (int)(s_place->left_at + kTwoCrossings)); }
+static uint32 BackAt(void) { return (uint32)FluidMax((int)(s_arrived_at + kLeastWait), (int)(s_place->left_at + kFluid_TwoCrossings)); }
+
+static bool IsHere(void) { return s_place != NULL && s_place->place == Fluid_PlaceNow(); }
 
 static const FluidLeftSprite *Kept(uint16 block) {
   for (int i = 0; i < s_place->count; i++)
@@ -37,26 +52,6 @@ static const FluidLeftSprite *Kept(uint16 block) {
 }
 
 static bool WasThere(uint16 block) { return s_place->was_there[block >> 3] & (0x80 >> (block & 7)); }
-
-static void Begin(int k) {
-  Returning *r = &s_back[k];
-  *r = (Returning){ .step = kStep_Free, .block = sprite_N_word[k] };
-  if (r->block >= kFluid_OutdoorBlocks || !WasThere(r->block)) return;
-  const FluidLeftSprite *kept = Kept(r->block);
-  int x = 0, y = 0;
-  bool home = kept != NULL && Fluid_WalkHome(kept, (int)(s_arrived_at - s_place->left_at), &x, &y);
-  if (home) return;
-  int home_x, home_y;
-  Fluid_HomeOf(r->block, &home_x, &home_y);
-  r->home_x = (uint16)home_x, r->home_y = (uint16)home_y;
-  r->back_at = BackAt();
-  r->step = kStep_Away;
-  r->hidden_at = Now();
-  if (kept == NULL) return;
-  Sprite_SetX(k, (uint16)x), Sprite_SetY(k, (uint16)y);
-  r->step = kStep_Vanishing;
-  r->hidden_at = Now() + kPuffCovers;
-}
 
 // Drawn where it stands, without a will of its own.
 static void DrawStill(int k) {
@@ -68,69 +63,145 @@ static void DrawStill(int k) {
   flag_unk1 = frozen;
 }
 
+static FluidBody BodyOf(int k, bool hide) {
+  if (sprite_state[k] < kStateAlive) return Fluid_UsualBody(Sprite_GetX(k), Sprite_GetY(k));
+  DrawStill(k);
+  return Fluid_DrawnBody(k, hide);
+}
+
+static void Begin(int k) {
+  Returning *r = &s_back[k];
+  *r = (Returning){.step = kStep_Free, .block = Fluid_BlockOf(k), .ignores = sprite_ignore_projectile[k], .smoke = kSmoke_None};
+  if (r->block == kNobody || !WasThere(r->block)) return;
+  const FluidLeftSprite *kept = Kept(r->block);
+  int x = 0, y = 0;
+  if (kept != NULL && Fluid_WalkHome(kept, (int)(s_entered_at - s_place->left_at), &x, &y)) return;
+  r->home_x = Sprite_GetX(k), r->home_y = Sprite_GetY(k);
+  r->step = kept != NULL ? kStep_Vanishing : kStep_Away;
+  if (kept == NULL) return;
+  Sprite_SetX(k, (uint16)x), Sprite_SetY(k, (uint16)y);
+}
+
+static void GoHome(int k, Returning *r) {
+  r->step = kStep_Away;
+  Sprite_SetX(k, r->home_x), Sprite_SetY(k, r->home_y);
+}
+
+static void Vanish(int k, Returning *r) {
+  FluidBody body = BodyOf(k, false);
+  if (r->smoke == kSmoke_None) {
+    r->smoke = Fluid_Puff(kSmoke_Gone, sprite_floor[k], &body);
+    if (r->smoke == kSmoke_None) GoHome(k, r);
+    return;
+  }
+  if (Smoke_Covers(r->smoke)) GoHome(k, r);
+}
+
 static bool PlayerIsAt(const Returning *r) {
   return abs((int16)(link_x_coord - r->home_x)) < kNearPlayer && abs((int16)(link_y_coord + 8 - r->home_y)) < kNearPlayer;
 }
 
+// True once it stands there again. A player who has stepped to its place meanwhile sees an empty cloud.
+static bool Come(int k, Returning *r) {
+  if (r->step == kStep_Away) {
+    if (Now() + kCloudCovers < BackAt() || PlayerIsAt(r)) return false;
+    FluidBody body = BodyOf(k, true);
+    r->smoke = Fluid_Puff(kSmoke_Back, sprite_floor[k], &body);
+    r->step = kStep_Coming;
+    return false;
+  }
+  if (Now() < BackAt() || !Smoke_Covers(r->smoke)) return false;
+  r->step = PlayerIsAt(r) ? kStep_Away : kStep_Free;
+  return r->step == kStep_Free;
+}
+
 bool GameHook_FluidWaits(int k) {
-  if (s_place == NULL || s_drawing || Fluid_IsHidden() || sprite_state[k] < kStateSpawning) return false;
+  if (!IsHere() || s_drawing || Fluid_IsHidden() || sprite_state[k] < kStateSpawning) return false;
   Returning *r = &s_back[k];
-  if (r->step == kStep_Unseen || r->block != sprite_N_word[k]) Begin(k);
+  if (r->step == kStep_Unseen || r->block != Fluid_BlockOf(k)) Begin(k);
   if (r->step == kStep_Free) return false;
   sprite_ignore_projectile[k] = 1;
-  if (r->step == kStep_Vanishing) {
-    DrawStill(k);
-    if (Now() < r->hidden_at) return true;
-    r->step = kStep_Away;
-    Sprite_SetX(k, r->home_x), Sprite_SetY(k, r->home_y);
+  if (Fluid_IsWalkingIn()) {
+    if (r->step == kStep_Vanishing) DrawStill(k);
     return true;
   }
-  if (Now() < r->back_at || PlayerIsAt(r)) return true;
-  r->step = kStep_Free;
-  sprite_ignore_projectile[k] = 0;
+  if (r->step == kStep_Vanishing) {
+    Vanish(k, r);
+    return true;
+  }
+  if (!Come(k, r)) return true;
+  sprite_ignore_projectile[k] = r->ignores;
   return false;
 }
 
-static bool PlayerStandsOn(uint16 pos) {
-  FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
-  int x = a.x + ((pos >> 1) & 63) * 16, y = a.y + (pos >> 7) * 16;
-  return link_x_coord + 16 > x - 2 && link_x_coord < x + 18 && link_y_coord + 24 > y - 2 && link_y_coord + 8 < y + 18;
-}
+bool Fluid_IsAway(int k) { return IsHere() && s_back[k].block == Fluid_BlockOf(k) && s_back[k].step >= kStep_Away; }
 
-static void CutAgain(void) {
-  for (int i = 0; i < s_place->cut_count; i++) {
-    uint16 *cell = &dung_bg2[s_place->cut_pos[i] >> 1];
-    s_whole_word[i] = *cell;
-    s_cut_waits[i] = *cell != s_place->cut_word[i];
-    *cell = s_place->cut_word[i];
+// What still lay on the ground and faded when the player came back is gone at once in the original. It goes softly.
+static void PuffDrops(void) {
+  if (Now() - s_place->left_at >= kDropFades) return;
+  for (int i = 0; i < s_place->drop_count; i++) {
+    FluidBody body = {.x = (uint16)(s_place->drop_x[i] + 8), .y = (uint16)(s_place->drop_y[i] + 16), .width = 8, .height = 12};
+    Fluid_Puff(kSmoke_Grow, 0, &body);
   }
 }
 
-static bool GrowBack(void) {
-  bool waits = false;
-  for (int i = 0; i < s_place->cut_count; i++) {
-    if (!s_cut_waits[i]) continue;
-    if (Now() < BackAt() || PlayerStandsOn(s_place->cut_pos[i])) { waits = true; continue; }
-    dung_bg2[s_place->cut_pos[i] >> 1] = s_whole_word[i];
-    s_cut_waits[i] = false;
-  }
-  return waits;
+static void Forget(void) {
+  s_place->known = false;
+  s_place = NULL;
 }
 
-void Fluid_NoteArrival(uint16 place) {
-  s_place = Fluid_LeftPlace(place);
+void Fluid_NoteArrival(void) {
+  Smoke_Clear();
   memset(s_back, 0, sizeof(s_back));
+  Fluid_NoteWholeGround();
+  s_place = Fluid_LeftPlace(Fluid_PlaceNow());
   if (s_place == NULL) return;
-  s_arrived_at = Now();
-  s_ends_at = BackAt();
-  CutAgain();
+  s_entered_at = s_arrived_at = Now();
+  if (Now() >= s_place->settles_at + kCloudCovers) {
+    Forget();
+    return;
+  }
+  Fluid_RefreshCuts(s_place);
+  Fluid_RegrowBegin(s_place, true);
+  PuffDrops();
 }
 
 void Fluid_ReturnFrame(void) {
-  if (s_place == NULL || !Fluid_OutdoorsInPlay() || submodule_index != 0) return;
-  bool waits = GrowBack();
+  Fluid_WatchGround();
+  if (!IsHere() || submodule_index != 0) return;
+  if (Fluid_IsWalkingIn()) {
+    s_arrived_at = Now();
+    return;
+  }
+  bool waits = Fluid_RegrowFrame(s_place);
   for (int k = 0; k < kFluid_Sprites; k++) waits |= s_back[k].step > kStep_Free && sprite_state[k] != 0;
-  if (waits || Now() < s_ends_at) return;
-  s_place->known = false;
+  if (!waits && Now() >= BackAt()) Forget();
+}
+
+// In the sleeping copy the enemies walk home first. Then the place is loaded once more, as the game would do it for a
+// player who comes back, and what was killed comes out of its cloud.
+void Fluid_SleepBegin(uint16 place) {
   s_place = NULL;
+  FluidLeftPlace *p = Fluid_LeftPlace(place);
+  if (p != NULL) Fluid_RegrowBegin(p, false);
+}
+
+static void LoadAgain(FluidLeftPlace *p) {
+  if (player_is_indoors) {
+    Sprite_DisableAll();
+    Dungeon_LoadSprites();
+  } else {
+    Sprite_ReloadAll_Overworld();
+  }
+  memset(s_back, 0, sizeof(s_back));
+  s_place = p;
+  s_entered_at = s_arrived_at = Now();
+}
+
+bool Fluid_SleepFrame(void) {
+  FluidLeftPlace *p = Fluid_LeftPlace(Fluid_PlaceNow());
+  if (p == NULL) return false;
+  Fluid_RegrowFrame(p);
+  if (s_place == NULL && Now() >= p->settles_at) LoadAgain(p);
+  return s_place == NULL;
 }

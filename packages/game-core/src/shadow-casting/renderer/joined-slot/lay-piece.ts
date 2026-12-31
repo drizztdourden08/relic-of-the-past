@@ -1,10 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { ScenePiece } from '../../height-scene';
-import { rectMoved, rectShared } from '../../joined-land';
+import { rectShared } from '../../joined-land';
 import type { Rect } from '../../joined-land';
 import type { JoinedSources } from './joined-slot.type';
-import { liftedPart } from './lifted-part';
-import { sideStrips } from './side-strips';
 
 const layPiece = (gl: WebGL2RenderingContext, sources: JoinedSources, piece: ScenePiece, part: Rect): void => {
   const { left, top, scene } = piece, { surface, plan, marks, land, tint } = scene;
@@ -25,11 +23,6 @@ const layPiece = (gl: WebGL2RenderingContext, sources: JoinedSources, piece: Sce
   if (land) put(sources.marksAndLand.texture, gl.UNSIGNED_BYTE, new Uint8Array(land.buffer), cut, sources.surface.height);
   if (tint) put(sources.tint.texture, gl.UNSIGNED_BYTE, tint, cut);
   for (const name of [gl.UNPACK_ROW_LENGTH, gl.UNPACK_SKIP_PIXELS, gl.UNPACK_SKIP_ROWS]) gl.pixelStorei(name, 0);
-  for (const strip of sideStrips(piece, rectMoved(cut, -left, -top))) {
-    const lifted = liftedPart(piece, strip), box = rectMoved(strip, left, top);
-    put(sources.surface.texture, gl.FLOAT, lifted.surface, box);
-    put(sources.plan.texture, gl.FLOAT, lifted.plan, box);
-  }
 };
 
 export { layPiece };

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { RainGround } from '../rain-ground/rain-ground.type';
-import type { Standing } from '../woods/woods.type';
+import type { ColoredStanding, Standing } from '../woods/woods.type';
 
 type Cover = 'bare' | 'grown';
 
@@ -18,7 +18,7 @@ interface PlacedPuddle {
 }
 
 interface Land {
-  standing: Standing;
+  standing: ColoredStanding;
   ground: RainGround;
 }
 
@@ -40,9 +40,7 @@ interface PuddlesShown extends PuddleInputs {
 
 interface PuddleWork {
   area: number;
-  standing: (() => Standing | null) | null;
-  puddles: (() => PuddleInputs | null) | null;
-  ground: RainGround;
+  next: () => PuddleInputs | null;
 }
 
 interface JoinedPuddles {

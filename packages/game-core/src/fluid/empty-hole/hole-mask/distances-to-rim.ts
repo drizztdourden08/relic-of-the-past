@@ -3,31 +3,23 @@ import { FARTHEST } from './hole-mask.constants';
 
 const STRAIGHT = 3, SLANTED = 4;
 
-const reach = (near: Uint16Array, at: number, from: number, cost: number): void => {
-  if (near[from] + cost < near[at]) near[at] = near[from] + cost;
+const sweep = (near: Uint16Array, spots: Uint32Array, side: number, way: 1 | -1): void => {
+  const beside = -way, above = -side * way, count = spots.length;
+  for (let k = 0; k < count; k += 1) {
+    const at = spots[way > 0 ? k : count - 1 - k] ?? 0;
+    const straight = Math.min(near[at + beside] ?? 0, near[at + above] ?? 0) + STRAIGHT;
+    const slanted = Math.min(near[at + above - 1] ?? 0, near[at + above + 1] ?? 0) + SLANTED;
+    near[at] = Math.min(near[at] ?? 0, straight, slanted);
+  }
 };
 
-const distancesToRim = (isHole: Uint8Array, side: number): Uint8Array => {
-  const near = Uint16Array.from(isHole, (hole) => (hole ? FARTHEST * STRAIGHT : 0));
-  for (let y = 1; y < side - 1; y += 1) {
-    for (let x = 1; x < side - 1; x += 1) {
-      const at = y * side + x;
-      reach(near, at, at - 1, STRAIGHT);
-      reach(near, at, at - side, STRAIGHT);
-      reach(near, at, at - side - 1, SLANTED);
-      reach(near, at, at - side + 1, SLANTED);
-    }
-  }
-  for (let y = side - 2; y > 0; y -= 1) {
-    for (let x = side - 2; x > 0; x -= 1) {
-      const at = y * side + x;
-      reach(near, at, at + 1, STRAIGHT);
-      reach(near, at, at + side, STRAIGHT);
-      reach(near, at, at + side + 1, SLANTED);
-      reach(near, at, at + side - 1, SLANTED);
-    }
-  }
-  return Uint8Array.from(near, (cost) => Math.min(FARTHEST, Math.ceil(cost / STRAIGHT)));
+const distancesToRim = (isHole: Uint8Array, spots: Uint32Array, side: number): Uint8Array => {
+  const near = new Uint16Array(isHole.length), far = new Uint8Array(isHole.length);
+  for (const at of spots) near[at] = FARTHEST * STRAIGHT;
+  sweep(near, spots, side, 1);
+  sweep(near, spots, side, -1);
+  for (const at of spots) far[at] = Math.min(FARTHEST, Math.ceil((near[at] ?? 0) / STRAIGHT));
+  return far;
 };
 
 export { distancesToRim };

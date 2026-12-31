@@ -16,9 +16,10 @@ const NEVER_CALLS: readonly string[] = [
   'WasmReset', 'WasmSaveStudioEnterFile', 'WasmSimCloseDoor', 'WasmSimFollowerAttach', 'WasmSimFollowerRescue', 'WasmSimKillDrop',
   'WasmSimMarkMapIcons', 'WasmSimOpenCellLock', 'WasmSimPushMantle', 'WasmSimUnlockDoor', 'WasmStepFrames', 'WasmTriggerCheck',
   'WasmTriggerNpcCheck', 'WasmTriggerNpcCheckAssigned', 'WasmTriggerOverworldCheck',
-  'WasmFluidCloseBorder', 'WasmFluidCover', 'WasmFluidFrame', 'WasmFluidGroundBuffer', 'WasmFluidHiddenFrames', 'WasmFluidInfo', 'WasmFluidLightBegin',
-  'WasmFluidLightPlace', 'WasmFluidLightPlane', 'WasmFluidLightRoom', 'WasmFluidMemoryEnd', 'WasmFluidParts', 'WasmFluidSleepBudget',
-  'WasmFluidSleepFrame', 'WasmFluidSleepGround', 'WasmFluidSleepHere', 'WasmFluidSleepInArea', 'WasmFluidUnder', 'WasmFluidUnderReady',
+  'WasmFluidBelowShift', 'WasmFluidClimb', 'WasmFluidClimbSize', 'WasmFluidCloseBorder', 'WasmFluidCover', 'WasmFluidFrame', 'WasmFluidGroundBuffer', 'WasmFluidHiddenFrames', 'WasmFluidInfo', 'WasmFluidLightBegin',
+  'WasmFluidLightPlace', 'WasmFluidLightPlane', 'WasmFluidLightRoom', 'WasmFluidMemoryEnd', 'WasmFluidOwnFigures', 'WasmFluidParts', 'WasmFluidSleepBudget',
+  'WasmFluidSleepFrame', 'WasmFluidSleepGround', 'WasmFluidSleepHere', 'WasmFluidRoomBelow', 'WasmFluidSleepBelow', 'WasmFluidSleepInArea', 'WasmFluidSleepInRoom', 'WasmFluidSleepPart', 'WasmFluidSides', 'WasmFluidSleepUnder', 'WasmFluidUncover', 'WasmFluidUnder', 'WasmFluidUnderReady',
+  'WasmFluidWayBuffer', 'WasmFluidGrowView',
 ];
 
 export { NEVER_CALLS };

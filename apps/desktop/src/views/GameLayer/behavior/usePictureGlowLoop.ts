@@ -5,6 +5,7 @@ import type { EdgeGlowRenderer } from '@rotp/game-core';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { applyGlowViewport } from './apply-glow-viewport';
 import { edgeGlowFade } from './edge-glow-fade';
+import { showFlightZoom } from './show-flight-zoom';
 import { syncFxCanvasSize } from './sync-fx-canvas-size';
 import { picturePull } from './picture-pull';
 import { GLOW_MIN_FRAME_MS, PULLED_MS } from './useEdgeGlowLoop.constants';
@@ -22,6 +23,7 @@ const usePictureGlowLoop = (params: EdgeGlowLoopParams, source: GlowSource): voi
     const dt = fade.lastTime > 0 ? (time - fade.lastTime) / 1000 : 0;
     fade.lastTime = time;
     syncFxCanvasSize(gameCanvas, fxCanvas, setBufSize);
+    showFlightZoom(fxCanvas);
 
     const vp = source.viewport();
     applyGlowViewport(renderer, vp, edgeEffectRef.current, fade);

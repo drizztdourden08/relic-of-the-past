@@ -4,11 +4,11 @@
 // the open, without the stop at the area's edge. It stops where the next area does not fit the picture and at
 // the end of the world.
 #include "../game_hooks_internal.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
        kGlidePixels = 5, kBaseWidth = 256, kBaseHeight = 224, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
-       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024 };
+       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16 };
 
 static int s_x, s_y, s_closed_count;
 static bool s_known;
@@ -61,7 +61,7 @@ static int Follow(int at, int feet, int low, int high) {
 
 void Fluid_ViewSet(int x, int y) { s_x = x, s_y = y, s_known = true; }
 
-void Fluid_ViewPlace(int *x, int *y) { *x = s_x, *y = s_y; }
+void Fluid_ViewPlace(int *x, int *y) { *x = s_known ? s_x : BG2HOFS_copy2, *y = s_known ? s_y : BG2VOFS_copy2; }
 
 bool Fluid_ViewIsKnown(void) { return s_known; }
 
@@ -70,8 +70,13 @@ void Fluid_ViewMove(int x, int y) {
   Fluid_ViewSet(s_x + x, s_y + y);
 }
 
+void Fluid_ViewGlide(int from_x, int from_y, float t) {
+  t = t * t * (3 - 2 * t);
+  Fluid_ViewSet(from_x + (int)(((int)BG2HOFS_copy2 - from_x) * t), from_y + (int)(((int)BG2VOFS_copy2 - from_y) * t));
+}
+
 // The parts that ever draw a place from another corner than the game's camera.
-bool Fluid_MovesView(void) { return Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
+bool Fluid_MovesView(void) { return Fluid_IsFlying() || Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
 
 static void FollowOverLand(void) {
   if (!s_known) s_x = BG2HOFS_copy2, s_y = BG2VOFS_copy2;
@@ -87,15 +92,23 @@ static int Settle(int at, int goal) {
   return clampi(goal, at - step, at + step);
 }
 
+static uint16 s_place;
+
+void Fluid_ViewArrived(void) { s_place = Fluid_PlaceNow(); }
+
 // After a change of place the view comes to rest where the game's camera stands, and is the game's own again.
 static void SettleOnCamera(void) {
-  if (!s_known || Fluid_IsWalkingIn()) return;
+  if (!s_known || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
   bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD;
   Fluid_ViewSet(Settle(s_x, BG2HOFS_copy2), Settle(s_y, BG2VOFS_copy2));
   if (!played || hdr_dungeon_dark_with_lantern || (s_x == BG2HOFS_copy2 && s_y == BG2VOFS_copy2)) s_known = false;
 }
 
 void Fluid_ViewFollow(void) {
+  // A place that came any other way than through a change here, a loaded save for example, is seen from the game's
+  // camera at once.
+  if (s_place != Fluid_PlaceNow()) s_known = false;
+  Fluid_ViewArrived();
   if (main_module_index == MODULE_MENU) return;
   if (Fluid_OutdoorsInPlay()) FollowOverLand();
   else SettleOnCamera();
@@ -110,12 +123,15 @@ int GameHook_FluidMostShift(int budget) { return Fluid_MovesView() ? kMostShift 
 
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
   bool land = module == MODULE_OVERWORLD && overworld_screen_index < 0x80;
-  if (!Fluid_MovesView() || !s_known || !(land || module == MODULE_DUNGEON)) return;
+  if (!Fluid_MovesView() || !(land || module == MODULE_DUNGEON) || !(s_known || Fluid_SeesBeyond())) return;
   if (!land && !Fluid_LayRoom()) return;
+  int x, y;
+  Fluid_ViewPlace(&x, &y);
   g_zenv.ppu->shiftsUpperLayer = true;
-  g_zenv.ppu->cameraLockShiftX = (int)(int16)(BG2HOFS_copy2 - s_x);
-  g_zenv.ppu->cameraLockShiftY = (int)(int16)(BG2VOFS_copy2 - s_y);
+  g_zenv.ppu->cameraLockShiftX = (int)(int16)(BG2HOFS_copy2 - x);
+  g_zenv.ppu->cameraLockShiftY = (int)(int16)(BG2VOFS_copy2 - y);
   g_zenv.ppu->renderFlags |= kPpuRenderFlags_BlackBackdrop;
   *left = *right = g_zenv.ppu->extraLeftRight;
-  *top = *bottom = kLeastBudgetY;
+  *top = *bottom = g_zenv.ppu->extraTopBottom;
+  if (*top == 0 && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240)) *bottom = kRowsOf240;
 }

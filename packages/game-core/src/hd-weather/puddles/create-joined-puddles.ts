@@ -4,7 +4,7 @@ import { readCoreLight } from '../../shadow-casting/core-frame';
 import { SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
 import { rainGroundOf } from '../rain-ground/rain-ground-of';
-import { standingInSteps } from '../woods/standing-in-steps';
+import { woods } from '../woods';
 import { BESIDE_WINDOW, GROW_MS, LIST_LENGTH, NO_PUDDLES, ROOM, ROOMS_PER_NUMBER } from './puddles.constants';
 import type { JoinedPuddles, PuddleInputs, PuddlesShown, PuddleWork } from './puddles.type';
 import { puddlesInSteps } from './puddles-in-steps';
@@ -28,20 +28,13 @@ const joinedList = ({ left, top, right, bottom }: Rect, known: readonly PuddleIn
 const createJoinedPuddles = (): JoinedPuddles => {
   const known = new Map<number, PuddleInputs>(), now: { work: PuddleWork | null; window: Rect | null; shown: PuddleInputs; since: number | null; isChanged: boolean } = { work: null, window: null, shown: NO_PUDDLES, since: null, isChanged: false };
 
-  const begin = (all: readonly number[]): void => {
-    const core = readCoreLight(), area = all.find((one) => !known.has(one)), tiles = core && area !== undefined ? areaTilesNow(core, area, false) : null;
-    if (tiles && area !== undefined) now.work = { area, standing: standingInSteps(tiles, area), puddles: null, ground: rainGroundOf(tiles, area) };
-  };
-
-  const goOn = (work: PuddleWork): void => {
-    if (work.standing) {
-      const standing = work.standing();
-      if (standing) Object.assign(work, { standing: null, puddles: puddlesInSteps({ standing, ground: work.ground }) });
-      return;
-    }
-    const found = work.puddles?.();
-    if (!found) return;
-    known.set(work.area, found);
+  const goOn = (all: readonly number[]): void => {
+    const area = all.find((one) => !known.has(one) && woods.joined.known(one) !== null), standing = area === undefined ? null : woods.joined.known(area), core = now.work ? null : readCoreLight();
+    const tiles = core && standing && area !== undefined ? areaTilesNow(core, area, false) : null;
+    if (tiles && standing && area !== undefined) now.work = { area, next: puddlesInSteps({ standing, ground: rainGroundOf(tiles, area) }) };
+    const found = now.work?.next();
+    if (!now.work || !found) return;
+    known.set(now.work.area, found);
     Object.assign(now, { work: null, isChanged: true });
   };
 
@@ -52,8 +45,8 @@ const createJoinedPuddles = (): JoinedPuddles => {
     },
     follow: (area: number, time: number): PuddlesShown => {
       const view = placeSources.view(), all = [area, ...placeSources.around(SEEN_BESIDE.near + BESIDE_WINDOW)];
-      if (now.work) goOn(now.work);
-      else begin(all);
+      woods.standing(area, time);
+      goOn(all);
       const window = view ? windowOver(view, 'near', now.window) : now.window;
       if (window && known.has(area) && (now.isChanged || window !== now.window)) {
         now.shown = joinedList(window, all.flatMap((one) => known.get(one) ?? []));

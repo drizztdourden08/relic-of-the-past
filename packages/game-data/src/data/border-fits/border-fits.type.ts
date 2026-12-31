@@ -1,7 +1,7 @@
 /* @layer shared-game-data @kind types */
 type BorderSide = 'right' | 'below';
 
-type BorderMend = 'color' | 'mist' | 'piece' | 'edge';
+type BorderMend = 'color' | 'piece' | 'edge' | 'veil';
 
 type BorderStretch = readonly [first: number, last: number];
 
@@ -25,6 +25,7 @@ interface BorderSpot {
   rect: readonly [x: number, y: number, width: number, height: number];
   by: BorderMend;
   why: string;
+  mended: boolean;
 }
 
 interface BorderFitFile {

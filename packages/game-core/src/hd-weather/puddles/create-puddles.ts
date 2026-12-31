@@ -2,7 +2,7 @@
 import { shownLands } from '../../fluid/shown-lands';
 import { rainGround } from '../rain-ground';
 import type { WeatherState } from '../weather-now';
-import { woods } from '../woods';
+import { hasColors, woods } from '../woods';
 import { GROW_MS, NO_PUDDLES, OTHER_WORLD_BIT, STAY_MS } from './puddles.constants';
 import { createJoinedPuddles } from './create-joined-puddles';
 import { puddlesInSteps } from './puddles-in-steps';
@@ -23,7 +23,7 @@ const createPuddles = (): { of: (state: WeatherState) => PuddlesShown } => {
 
   const goOn = (area: number, time: number): void => {
     const standing = woods.standing(area, time);
-    if (standing && now.standing !== standing) Object.assign(now, { standing, next: puddlesInSteps({ standing, ground: rainGround.at(area, time) }) });
+    if (hasColors(standing) && now.standing !== standing) Object.assign(now, { standing, next: puddlesInSteps({ standing, ground: rainGround.at(area, time) }) });
     const coming = now.next?.() ?? null;
     if (coming) Object.assign(now, { coming, next: null });
     if (now.coming && time - now.changedAt > STAY_MS) show(now.coming, time);

@@ -12,8 +12,27 @@ interface Standing {
   height: number;
   home: readonly [x: number, y: number];
   rise: Uint8Array;
-  colors: Uint8ClampedArray<ArrayBuffer>;
+  colors: Uint8ClampedArray<ArrayBuffer> | null;
   shelter: Shelter;
+}
+
+interface ColoredStanding extends Standing {
+  colors: Uint8ClampedArray<ArrayBuffer>;
+}
+
+interface GroundLook {
+  area: number;
+  width: number;
+  height: number;
+  home: readonly [x: number, y: number];
+  ground: Uint8Array;
+  colors: Uint8ClampedArray<ArrayBuffer>;
+}
+
+interface WoodsWork {
+  area: number;
+  ground: InSteps<GroundLook> | null;
+  standing: InSteps<ColoredStanding> | null;
 }
 
 interface StandingDraft {
@@ -35,7 +54,14 @@ interface Growing<T> {
 }
 
 interface Woods {
+  joined: JoinedWoods;
   standing: (area: number, time: number) => Standing | null;
+}
+
+interface JoinedWoods {
+  follow: (area: number) => Standing | null;
+  known: (area: number) => ColoredStanding | null;
+  rest: () => void;
 }
 
 interface WoodsTextures {
@@ -43,4 +69,4 @@ interface WoodsTextures {
   dispose: () => void;
 }
 
-export type { Growing, InSteps, Shelter, Standing, StandingDraft, Woods, WoodsTextures };
+export type { ColoredStanding, GroundLook, Growing, InSteps, JoinedWoods, Shelter, Standing, StandingDraft, Woods, WoodsTextures, WoodsWork };

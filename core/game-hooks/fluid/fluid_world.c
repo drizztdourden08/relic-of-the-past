@@ -5,7 +5,7 @@
 // pictures.
 #include "../game_hooks_internal.h"
 #include "src/overworld.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kGridCells = 256, kUnknownGround = 0xffff, kCrossCap = 400, kStickPixels = 4, kFarTrigger = 484, kFarExtraX = 4,
        kSlopeFirst = 0x10, kSlopeEnd = 0x1c, kScreensAcross = 8 };
@@ -13,17 +13,18 @@ enum { kGridCells = 256, kUnknownGround = 0xffff, kCrossCap = 400, kStickPixels 
 typedef struct {
   uint16 x, y;
   uint8 x_vel, y_vel, facing, direction, last_direction, running, speed, sword, sword_frames, handler;
-} FluidPose;
+} BorderPose;
 
 static uint32 s_wanted, s_parts, s_shown_frames;
 static bool s_crossing, s_hidden;
 static uint16 s_ground[kGridCells * kGridCells];
-static FluidPose s_pose;
+static BorderPose s_pose;
 static int s_hidden_frames;
 
 bool Fluid_On(uint32 part) { return (s_parts & part) != 0; }
 bool Fluid_IsHidden(void) { return s_hidden; }
 uint32 Fluid_ShownFrames(void) { return s_shown_frames; }
+void Fluid_PassFrames(int frames) { s_shown_frames += (uint32)frames; }
 uint16 Fluid_PlaceNow(void) { return player_is_indoors ? kFluid_RoomPlace | dungeon_room_index : overworld_screen_index; }
 int Fluid_AreaNow(void) { return overworld_screen_index & 0x3f; }
 
@@ -55,7 +56,7 @@ static int SideLeft(void) {
 }
 
 static void KeepPose(void) {
-  s_pose = (FluidPose){ .x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel,
+  s_pose = (BorderPose){ .x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel,
                         .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last,
                         .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y,
                         .sword_frames = button_b_frames, .handler = link_player_handler_state };
@@ -90,6 +91,7 @@ static void AskHostToKeepPlace(int place) {
 
 // |x| and |y|: how far the new place lies from the old one, so that the player stands still in the picture.
 static void TellHostOfArrival(int x, int y) {
+  Fluid_ViewArrived();
   EM_ASM({ if (Module.fluidHost) Module.fluidHost.arrived($0, $1, $2); }, Fluid_PlaceNow(), x, y);
 }
 
@@ -103,8 +105,8 @@ bool GameHook_FluidBorder(void) {
   }
   int next = Fluid_AreaAt((int16)(link_x_coord + kFluid_FeetX), (int16)(link_y_coord + kFluid_FeetY));
   if (next >= 0 && Fluid_BorderIsOpen(Fluid_AreaNow(), next)) {
-    AskHostToKeepPlace(overworld_screen_index);
     Fluid_NoteLeaving(overworld_screen_index);
+    AskHostToKeepPlace(overworld_screen_index);
     KeepPose();
     s_crossing = true;
   }
@@ -124,25 +126,37 @@ uint8 GameHook_FluidTile(uint16 x, uint16 y, uint8 own) {
   return kind >= kSlopeFirst && kind < kSlopeEnd ? kind | ((word >> 14) & 1) : kind;
 }
 
+void Fluid_RunHidden(bool (*is_done)(void), int most) {
+  s_hidden = true;
+  for (s_hidden_frames = 0; !is_done() && s_hidden_frames < most; s_hidden_frames++) ZeldaRunFrame(0);
+  s_hidden = false;
+  Fluid_SoundAfterChange();
+}
+
+void Fluid_Arrived(void) { TellHostOfArrival(0, 0); }
+
 static void RunHiddenChange(void) {
   s_hidden = true;
   for (s_hidden_frames = 0; submodule_index != 0 && s_hidden_frames < kCrossCap; s_hidden_frames++) ZeldaRunFrame(0);
   s_hidden = s_crossing = false;
   RestorePose();
-  Fluid_NoteArrival(overworld_screen_index);
+  Fluid_NoteArrival();
   Fluid_SoundAfterChange();
   TellHostOfArrival(0, 0);
 }
 
-static void RunHiddenDoor(void) {
+// A change that leaves the old place as a cover over the new one. |run| says how far the two lie apart.
+static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   int x = 0, y = 0;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
-  AskHostToKeepPlace(Fluid_PlaceNow());
+  Fluid_NoteLeaving(Fluid_PlaceBefore());
+  AskHostToKeepPlace(Fluid_PlaceBefore());
   s_hidden = true;
-  bool through = Fluid_RunDoor(&x, &y);
+  bool through = run(&x, &y);
   s_hidden = false;
   Fluid_SoundAfterChange();
   if (!through) return;
+  Fluid_NoteArrival();
   Fluid_ViewMove(x, y);
   TellHostOfArrival(x, y);
 }
@@ -151,12 +165,20 @@ static void RunHiddenRoom(void) {
   int x = 0, y = 0;
   bool changes = submodule_index == 2;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
-  if (changes) AskHostToKeepPlace(kFluid_RoomPlace | dungeon_room_index_prev);
+  if (changes) {
+    Fluid_NoteLeaving(Fluid_PlaceBefore());
+    AskHostToKeepPlace(Fluid_PlaceBefore());
+  }
   s_hidden = true;
   Fluid_RunRoom(&x, &y);
   s_hidden = false;
   Fluid_SoundAfterChange();
-  if (changes) TellHostOfArrival(x, y);
+  if (!changes) return;
+  Fluid_NoteArrival();
+  FluidRect left = Fluid_PartBefore();
+  left.x += x, left.y += y;
+  Fluid_SightEnter(Fluid_WalkedFrom(), left);
+  TellHostOfArrival(x, y);
 }
 
 // The switches are taken over only where no change runs, so none is ever left half way.
@@ -174,12 +196,16 @@ void GameHook_FluidAfterFrame(void) {
   TakeSwitches();
   if (!s_parts) return;
   s_shown_frames++;
+  Smoke_Tick(1);
   Fluid_NoteRoomView();
   // A blow holds the player in his area: the game's own test then sends him back a step and changes nothing.
   if (submodule_index == 0) s_crossing = false;
   if (s_crossing) RunHiddenChange();
-  else if (Fluid_DoorBegins()) RunHiddenDoor();
+  else if (Fluid_DoorBegins()) RunHiddenCover(Fluid_RunDoor);
   else if (Fluid_RoomBegins()) RunHiddenRoom();
+  else if (Fluid_StairsBegin()) RunHiddenCover(Fluid_RunStairs);
+  Fluid_BirdFrame();
+  Fluid_SightFrame();
   Fluid_ReturnFrame();
   Fluid_ViewFollow();
 }
