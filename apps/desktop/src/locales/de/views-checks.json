@@ -12,6 +12,7 @@
   "closed.description": "Weiter benachrichtigen, auch wenn dieser Tracker geschlossen ist",
   "goal.all": "Ziel",
   "goal.some": "Ziel, {count} davon genügen",
+  "doors.unused": "{count, plural, one {# versetzte Tür in Reichweite wurde noch nie benutzt} other {# versetzte Türen in Reichweite wurden noch nie benutzt}}",
   "tells.label": "Unentdeckte Gegenstände verbergen",
   "tells.description": "Zeigt einen Gegenstand, sobald das Spiel dir davon erzählt hat.",
   "tells.revealed": "Enthüllt heißt: gefunden, offen liegend oder im Regal gesehen, durch einen Hinweis, einen Wahrsager oder eine Person erfahren, von einem Kompass gezeigt oder im Archipelago-Raum verraten.",

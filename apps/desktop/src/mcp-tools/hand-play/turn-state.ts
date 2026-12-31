@@ -2,7 +2,7 @@
 import { readGameState, readLiveSprites } from '@rotp/game-core';
 import type { DevCore, Point } from '@rotp/game-core';
 import { HEALTH_PER_HEART } from './link-bytes.constants';
-import { NEAREST_COUNT } from './play-turn.constants';
+import { NEAREST_COUNT, NO_SCREEN } from './play-turn.constants';
 import { bossFight } from './fight/boss-fight';
 import { heldBy } from './held-by';
 import { readLiveScreen } from './read-live-screen';
@@ -23,7 +23,7 @@ const exitsNear = (core: DevCore, link: Point): unknown => {
     const { quarters } = readLiveScreen(core);
     const loaded = quarters.map(({ screen }) => screen.screenIndex);
     const exits = quarters.flatMap(({ screen }) => screen.exits)
-      .filter(({ origin, target }) => origin !== 'ow-border' || target.overworld === null || !loaded.includes(target.overworld));
+      .filter(({ origin, target }) => origin !== 'ow-border' || !loaded.includes(target?.overworld ?? NO_SCREEN));
     return nearest(exits, (exit) => exit.position, link)
       .map(({ id, position, state }) => [id, position.x, position.y, state]);
   } catch (error) {

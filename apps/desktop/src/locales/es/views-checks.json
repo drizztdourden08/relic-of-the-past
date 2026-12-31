@@ -12,6 +12,7 @@
   "closed.description": "Sigue notificando mientras este tracker está cerrado",
   "goal.all": "Objetivo",
   "goal.some": "Objetivo, bastan {count}",
+  "doors.unused": "{count, plural, one {# puerta cambiada a tu alcance no se ha usado nunca} other {# puertas cambiadas a tu alcance no se han usado nunca}}",
   "tells.label": "Ocultar objetos sin descubrir",
   "tells.description": "Muestra un objeto cuando el juego ya te ha hablado de él.",
   "tells.revealed": "Revelado: encontrado, visto en el suelo o en un estante, contado por una pista, un adivino o una persona, mostrado por una brújula o dado como pista en la sala de Archipelago.",

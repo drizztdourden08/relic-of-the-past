@@ -32,6 +32,11 @@ interface AskedTricksInputs {
   assumed: readonly string[];
 }
 
+interface UnusedDoorsInputs extends Omit<AskedTricksInputs, 'checks'> {
+  gathersPlaces: boolean;
+  hidesPlaces: boolean;
+}
+
 interface TrackerStatusInputs {
   placement: Placement | null;
   reading: TrackerReading | null;
@@ -98,4 +103,5 @@ export type {
   TrackerStatusInputs,
   TrackerStatuses,
   UntoldPrizesInputs,
+  UnusedDoorsInputs,
 };

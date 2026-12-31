@@ -12,6 +12,7 @@
   "closed.description": "Continuer à notifier quand ce suivi est fermé",
   "goal.all": "But",
   "goal.some": "But, {count} au choix",
+  "doors.unused": "{count, plural, one {# porte déplacée à votre portée n'a jamais été utilisée} other {# portes déplacées à votre portée n'ont jamais été utilisées}}",
   "tells.label": "Cacher les objets non découverts",
   "tells.description": "Montre un objet dès que le jeu vous en a parlé.",
   "tells.revealed": "Révélé : trouvé, vu au sol ou sur une étagère, annoncé par un indice, un voyant ou un personnage, montré par une boussole ou donné dans la salle Archipelago.",
