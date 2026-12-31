@@ -7,6 +7,7 @@
 #include "../game_hooks_internal.h"
 #include "../other_players.h"
 #include "../sprite_replace_table.h"
+#include "src/player_oam.h"
 #include "src/sprite.h"
 #include "bird_picture.h"
 #include "fluid_bird_draw.h"
@@ -73,6 +74,16 @@ static void TakePose(void) {
   s_pose.wings = beat < round ? kBeats[beat / kFlapFrames] : 1;
 }
 
+// The map screen has put another picture of the player into his tiles. The game's own drawing code chooses the one he
+// has under the bird, for the rabbit too, and draws nothing itself.
+static void HoldPlayersPose(void) {
+  enum { kHoldsUp = 1, kUnseen = 12 };
+  const uint8 pose = link_pose_for_item, seen = link_visibility_status;
+  link_pose_for_item = kHoldsUp, link_visibility_status = kUnseen;
+  LinkOam_Main();
+  link_pose_for_item = pose, link_visibility_status = seen;
+}
+
 void BirdDraw_Begin(void) {
   s_pose = (BirdPose){.wings = 1, .to_left = s_pose.to_left};
   s_frames = s_swing = s_looked = 0;
@@ -84,6 +95,7 @@ void BirdDraw_Frame(void) {
   static const uint8 kPlayerChar[kPlayerCells] = {0, 2};
   const FluidWayEntry *at = FluidBird_WayAhead(0);
   TakePose();
+  HoldPlayersPose();
   const int side = s_pose.to_left ? -1 : 1, x = at->ground_x - BG2HOFS_copy2 - 8, ground = at->ground_y - BG2VOFS_copy2 - 20;
   const int feet = ground - at->height - BirdPicture_Lift(kFeetColumn, s_pose.lean);
   const uint8 mirror = s_pose.to_left ? kMirrored : 0;
