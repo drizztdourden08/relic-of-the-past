@@ -30,7 +30,7 @@ const wrongStart = ({ adds }: ModManifest): ModProblem | null => {
 };
 
 const rulesWithoutAccess = ({ rules, access }: ModManifest): ModProblem | null =>
-  ((rules !== undefined) === access.some(({ kind }) => kind === 'game.rules') ? null : { kind: 'bad-field', field: 'access', detail: 'game.rules' });
+  ((rules !== undefined) === (access.length > 0) ? null : { kind: 'bad-field', field: 'access', detail: 'game.rules' });
 
 const codeInContent = ({ level, app, rules, adds }: ModManifest): ModProblem | null =>
   (level === 'content' && (app !== undefined || rules !== undefined || adds.pages.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);

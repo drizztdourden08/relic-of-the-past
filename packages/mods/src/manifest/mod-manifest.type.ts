@@ -8,8 +8,6 @@ type ModSetting = ModManifest['adds']['settings'][number];
 
 type ModPage = ModManifest['adds']['pages'][number];
 
-type ModAccess = ModManifest['access'][number];
-
 type ModValue = ModSetting['initial'];
 
-export type { ModAccess, ModManifest, ModPage, ModSetting, ModValue };
+export type { ModManifest, ModPage, ModSetting, ModValue };

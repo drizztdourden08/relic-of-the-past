@@ -26,7 +26,7 @@ const loadStateFromBuffer = (buffer: ArrayBuffer, slot = SCRATCH_SLOT): boolean 
   mod.ccall('WasmLoadState', null, ['number'], [slot]);
   reassertLiveFlagsAfterLoad();
   resumeDialogAfterLoad(mod, verdict.stamp);
-  restoreRules(verdict.stamp.mods ?? null);
+  restoreRules(verdict.stamp.mods);
   notifyStateLoaded();
   reassertAfterSaveLoad();
   markStateLoaded();

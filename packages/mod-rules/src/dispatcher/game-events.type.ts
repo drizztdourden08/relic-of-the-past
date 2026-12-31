@@ -11,4 +11,4 @@ interface SeenGame {
   receipts: readonly number[];
 }
 
-export type { GameEvent, GameEventName, SeenGame };
+export type { GameEvent, SeenGame };
