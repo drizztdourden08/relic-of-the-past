@@ -22,7 +22,7 @@ const worldItemGrantIdOf = (vanillaItem: string): number | undefined => {
 
 const nativeGrantIdOf = (check: CheckRecord): number | undefined => {
   const { kind, gameId, vanillaItemIds } = check;
-  if (kind === 'npc') return npcGrantIdOf(gameId);
+  if (kind === 'npc' || kind === 'pond-slot') return npcGrantIdOf(gameId);
   if (kind === 'boss') return BOSS_PRIZE_GRANT_ID;
   const vanillaItem = vanillaItemIds[0];
   if (kind === 'prize') return vanillaItem === undefined ? undefined : dungeonRewardGrantIdOf(vanillaItem);

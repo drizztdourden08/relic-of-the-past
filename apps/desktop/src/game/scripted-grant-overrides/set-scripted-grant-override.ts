@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { seedRefusals } from '../seed-refusals';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { ScriptedGrantSurface } from '@rotp/randomizer';
 import { log } from '../../log-bus';
@@ -16,6 +17,7 @@ const setScriptedGrantOverride = (target: ScriptedGrantSurface, newItem: number,
   if (!isArmableOverrideId(newItem)) {
     log.error(`[Randomizer] Scripted grant override refused: item 0x${newItem.toString(16)} `
       + `is outside the grantable id range (${target.surface})`);
+    seedRefusals.note('items');
     return;
   }
   const mod = getModule();

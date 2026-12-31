@@ -124,7 +124,6 @@
   "impact.locItems": "{loc} か所 · アイテム {items} 個",
   "impact.note.unused": "未使用",
   "archipelago.not-allowed": "Archipelago を使うには、コントリビュート設定で試験的機能を有効にする必要があります",
-  "notice.refused.palace-off": "このスロットには「フォーソードの神殿」が含まれていますが、このプロファイルでは「追加ダンジョン」がオフです。GBAの設定で「追加ダンジョン」をオンにし、「オリジナルセーフ」はオフのまま、ゲームを起動し直してください。",
   "range.from-to": "{low}～{high}",
   "pond.name.capacity": "ハイリアの妖精",
   "pond.name.wishing": "滝の妖精",
@@ -254,5 +253,7 @@
   "arena.place": "{place}（{boss}）",
   "arena.beaten": "{place}：ボスを撃破",
   "arena.beaten-note": "{place}：ボスを撃破（{note}）",
-  "arena.pedestal": "{place} - 台座（{boss}）"
+  "arena.pedestal": "{place} - 台座（{boss}）",
+  "palace.files-missing": "このシードには「フォーソードの神殿」が含まれていますが、そのファイルがありません。「データ」の「ROM」でGBAのROMを読み込んでください。",
+  "palace.vanilla-safe": "このシードには「フォーソードの神殿」が含まれていますが、このプロファイルでは「オリジナルセーフ」がオンです。「オリジナルセーフ」をオフにしてください。"
 }
