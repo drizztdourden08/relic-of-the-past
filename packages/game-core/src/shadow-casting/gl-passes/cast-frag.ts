@@ -28,6 +28,8 @@ uniform float u_base;
 uniform float u_lift;
 uniform vec3 u_lamp;
 uniform float u_depth;
+const float FEET_FROM = -5.0;
+const float FEET_FULL = -0.5;
 const float FEET_BELOW[3] = float[3](1.0, 0.7, 0.3);
 const float FEET_ACROSS[3] = float[3](1.0, 0.6, 0.25);
 ${STANDS_AT}
@@ -35,7 +37,7 @@ ${LAND_PAST}
 ${BODY_SHADOW}
 float feetAt(vec2 at) {
   float down = at.y + u_view.y - u_base;
-  if (u_lift > 3.0 || down < -4.0 || down > 3.5 || abs(at.x + u_view.x - u_foot.x) > u_girth.x + 1.5) return 0.0;
+  if (u_lift > 3.0 || down < FEET_FROM || down > 3.5 || abs(at.x + u_view.x - u_foot.x) > u_girth.x + 1.5) return 0.0;
   float best = 0.0;
   for (int below = 1; below <= 3; below += 1) {
     for (int aside = -2; aside <= 2; aside += 1) {
@@ -43,7 +45,7 @@ float feetAt(vec2 at) {
       best = max(best, share * covered(at + vec2(float(aside), -float(below))));
     }
   }
-  return best * (1.0 - smoothstep(0.5, 3.0, u_lift));
+  return best * smoothstep(FEET_FROM, FEET_FULL, down) * (1.0 - smoothstep(0.5, 3.0, u_lift));
 }
 
 int layerAt(vec2 at) { return int(texelFetch(u_mask, clamp(ivec2(at), ivec2(0), textureSize(u_mask, 0) - 1), 0).r); }

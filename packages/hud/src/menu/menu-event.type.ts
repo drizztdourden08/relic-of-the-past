@@ -27,7 +27,10 @@ type HudWorldEffect =
   | { do: 'set-pin' | 'other-world' | 'fly' }
   | { do: 'step-landing'; by: 1 | -1 };
 
-type HudFilesEffect = { do: 'file-line'; line: number } | { do: 'letter'; row: number; column: number };
+type HudFilesEffect =
+  | { do: 'file-line'; line: number }
+  | { do: 'letter'; row: number; column: number }
+  | { do: 'name-key'; key: string };
 
 type HudMenuEffect =
   | HudMapEffect

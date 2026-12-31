@@ -1,6 +1,7 @@
 /* @layer core-wasm-build @kind native */
 // The current picture without the HUD the core draws itself, for the stream page that leaves the
-// HUD out. Every other layer, sprite, menu and text box stays. Nothing runs until the host asks.
+// HUD out. Every other layer, sprite, menu and text box stays, and what the host's light, water and
+// weather leave out of the drawn picture is in it too. Nothing runs until the host asks.
 
 #include <stdint.h>
 #include <stdlib.h>
@@ -53,7 +54,7 @@ int WasmRenderBareFrame(void) {
   uint16 *hud = &g_zenv.vram[word_7E0219];
   memcpy(kept, hud, sizeof(kept));
   for (int i = 0; i < kBareHudTiles; i++) hud[i] = kBareEmptyTile;
-  ZeldaDrawPpuFrame(g_bare_frame_buf, pitch, g_ppu_render_flags);
+  DrawOriginalPicture(g_bare_frame_buf, pitch, 0);
   memcpy(hud, kept, sizeof(kept));
   return (int)(uintptr_t)g_bare_frame_buf;
 }
