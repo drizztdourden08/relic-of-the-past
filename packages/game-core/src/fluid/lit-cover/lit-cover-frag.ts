@@ -9,8 +9,8 @@ out vec4 o_color;
 vec4 sharesAt(vec2 at) { return floor(texelFetch(u_shares, clamp(ivec2(at), ivec2(0), textureSize(u_shares, 0) - 1), 0) * 255.0 + 0.5); }
 float keptAt(vec2 was, vec2 size) {
   if (any(lessThan(was, vec2(0.0))) || any(greaterThanEqual(was, size)) || sharesAt(was).g > 254.5) return 0.0;
-  vec2 far = abs(was - u_link) / vec2(15.0, 19.0);
-  return smoothstep(0.8, 1.0, max(far.x, far.y));
+  vec2 far = abs(was - u_link) / vec2(11.0, 15.0);
+  return smoothstep(0.85, 1.0, max(far.x, far.y));
 }
 void main() {
   vec4 shares = sharesAt(v_at);
