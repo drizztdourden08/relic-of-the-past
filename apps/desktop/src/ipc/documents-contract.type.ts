@@ -26,8 +26,14 @@ interface FailedPackFile {
 
 type FailedDocument = FailedHudPack | FailedSpritePack | FailedPackFile;
 
-interface DocumentsInvokeContract {
-  'documents:takeFailed': () => Promise<FailedDocument[]>;
+interface OpenedModFile {
+  name: string;
+  bytes: Uint8Array | null;
 }
 
-export type { DocumentsInvokeContract, FailedDocument, FailedSpritePack };
+interface DocumentsInvokeContract {
+  'documents:takeFailed': () => Promise<FailedDocument[]>;
+  'documents:takeOpenedMods': () => Promise<OpenedModFile[]>;
+}
+
+export type { DocumentsInvokeContract, FailedDocument, FailedSpritePack, OpenedModFile };

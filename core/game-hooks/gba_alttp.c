@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
+#include "mods/missing_room.h"
 
 #include <string.h>
 #include <emscripten.h>
@@ -96,7 +97,7 @@ static const uint8 kVoidRoomHeader[14];
 
 const uint8 *GbaAlttp_GetRoomHeader(uint16 room) {
   if (!GbaAlttp_IsBankRoom(room))
-    return NULL;
+    return MissingRoom_Header(room);
   int index = GbaAlttpFindRoom(room);
   if (index >= 0)
     return FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomHeaders), index).ptr;
@@ -114,7 +115,7 @@ const uint8 *GbaAlttp_GetRoomHeader(uint16 room) {
  */
 const uint16 *GbaAlttp_GetRoomDoors(uint16 room) {
   if (!GbaAlttp_IsBankRoom(room))
-    return NULL;
+    return MissingRoom_Doors(room);
   int index = GbaAlttpFindRoom(room);
   if (index < 0)
     return kNoDoors;
@@ -133,8 +134,10 @@ static const uint8 kNoSprites[] = {0x00, 0xff};
 static const uint8 kNoSecrets[] = {0xff, 0xff};
 
 const uint8 *GbaAlttp_GetRoomSprites(uint16 room) {
-  if (!GbaAlttp_IsBankRoom(room))
-    return GbaAlttpQuestRoomSprites(room);
+  if (!GbaAlttp_IsBankRoom(room)) {
+    const uint8 *none = MissingRoom_Sprites(room);
+    return none != NULL ? none : GbaAlttpQuestRoomSprites(room);
+  }
   int index = GbaAlttpFindRoom(room);
   return index >= 0 ? FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomEntities), index).ptr : kNoSprites;
 }
@@ -142,7 +145,7 @@ const uint8 *GbaAlttp_GetRoomSprites(uint16 room) {
 /** This dungeon's secret/pot-drop list. Native format too, so also a pointer swap. */
 const uint8 *GbaAlttp_GetRoomSecrets(uint16 room) {
   if (!GbaAlttp_IsBankRoom(room))
-    return NULL;
+    return MissingRoom_Secrets(room);
   int index = GbaAlttpFindRoom(room);
   return index >= 0 ? FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomSecrets), index).ptr : kNoSecrets;
 }

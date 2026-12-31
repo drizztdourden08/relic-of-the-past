@@ -1,4 +1,4 @@
 /* @layer bridge-wasm @kind barrel */
 export {
-  appendSessionReceiptMessage, clearSessionDialogue, releaseSessionReceiptMessage, setSessionReceiptMessages,
+  appendSessionReceiptMessage, clearSessionDialogue, releaseSessionReceiptMessage, setModLines, setSessionReceiptMessages,
 } from './session-dialogue';

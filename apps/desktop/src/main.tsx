@@ -26,12 +26,13 @@ import { installAppShim } from './platform/api-shim';
 import { installPictureRepair } from './sprites/repair-pictures';
 import { installWidgetMirror } from './widget-mirror';
 import { linkStreamerMode } from './randomizer/streamer/link-streamer-mode';
-import { closeRunBeforeQuit } from './game/run';
+import { beforeQuit } from './shell/before-quit';
 import { rotpShellModule } from './shell/rotp-shell-module';
 import { rotpControllersModule } from './controller-report/rotp-controllers-module';
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
 import { useRaceWidgets } from './widget-gates/useRaceWidgets';
 import { useWidgetDisabled } from './widget-gates/useWidgetDisabled';
+import { shiftAtStart } from './launch-flags/shift-at-start';
 import { stopBadModule } from './mods/run/stop-bad-module';
 import { useAppWithMods } from './mods/shell/useAppWithMods';
 import { DEVELOPER_TOOLS, SETTINGS, VOLUME } from './main.constants';
@@ -57,6 +58,7 @@ import './theme/sprite-picker/sprite-picker.css';
 import './theme/store/store.css';
 
 installAppShim();
+shiftAtStart.listen();
 provideWebLocales(appLocales);
 setIssueMessages(englishHud);
 installPictureRepair();
@@ -86,7 +88,7 @@ const App = () => {
       developerTools={DEVELOPER_TOOLS}
       screenTree={app.screenTree}
       modules={app.modules}
-      onBeforeQuit={closeRunBeforeQuit}
+      onBeforeQuit={beforeQuit}
       bootTasks={rendererBootTasks}
       widgets={widgets}
       widgetLayout={appWidgetLayout}

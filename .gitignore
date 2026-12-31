@@ -29,6 +29,8 @@ __pycache__/
 
 # The Archipelago world package build (tooling/apworld): release assets, generated data, manifest.
 /build/archipelago/
+# The command line tool for mods (packages/mods-cli): a release asset.
+/build/mods-cli/
 /integrations/archipelago/relic_of_the_past/data/
 /integrations/archipelago/relic_of_the_past/archipelago.json
 

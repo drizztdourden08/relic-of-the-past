@@ -18,6 +18,7 @@ const stopMod = (id: string): void => {
   useModsStore.setState((state) => ({
     running: state.running.filter((one) => one !== id),
     values: without(state.values, (key) => key === id),
+    hud: without(state.hud, (key) => key === id),
     sent: without(state.sent, (key) => key.startsWith(modPageId(id, ''))),
   }));
 };
