@@ -1,11 +1,11 @@
 /* @layer bridge-wasm @kind logic */
-import { createFlight, createFloorBelow, createLandPictures, createPlaces, createSeamMist, openSecondCore } from '@rotp/game-core';
+import { createFlight, createFloorBelow, createLandPictures, createPlaces, openSecondCore } from '@rotp/game-core';
 import type { EmscriptenModule, TrueCore } from '@rotp/game-core';
 import { borderSpots } from '@rotp/game-data';
 import { log } from '../../log-bus';
 import { isMobileHost } from '../../platform/is-mobile-host';
 import { precompiledCore } from '../wasm-warmup';
-import { COPIES, FRAME_MS } from './fluid.constants';
+import { COPIES } from './fluid.constants';
 
 const trueCoreOf = (module: EmscriptenModule): TrueCore => ({
   call: (name, ...args) => module.ccall(name, 'number', args.map(() => 'number'), args),
@@ -28,14 +28,7 @@ const openFluidPlaces = async (module: EmscriptenModule, parts: number): Promise
     const pictures = createLandPictures({ core, second: painter, flags, mostScreens });
     const below = createFloorBelow({ core, second: painter, flags });
     const flight = createFlight({ core, spots: spotsOf });
-    const places = createPlaces({ core, seconds, pictures, below, isOpen: () => true, flags, flight }), mist = createSeamMist((right, down) => { core.call('WasmSeamMistDrift', right, down); });
-    module.fluidHost = {
-      ...places,
-      beforePicture: () => {
-        mist.step(core.call('WasmGetFramesRun') * FRAME_MS);
-        places.beforePicture();
-      },
-    };
+    module.fluidHost = createPlaces({ core, seconds, pictures, below, isOpen: () => true, flags, flight });
     log.wasm(`Fluid world: ${live} sleeping copies of the core stand by`);
   } catch (err) {
     opening.of = null;

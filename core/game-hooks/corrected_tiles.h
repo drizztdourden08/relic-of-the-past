@@ -19,7 +19,7 @@ enum {
   kCorrected_Side = 8,
   kCorrected_Pixels = kCorrected_Side * kCorrected_Side,
   kCorrected_TileWords = 16,
-  kCorrected_MaxPlaces = 1600,
+  kCorrected_MaxPlaces = 2000,
   // Set on a composed pixel that belongs to the ground behind the object, beside its color number.
   kCorrected_Behind = 0x80,
 };
