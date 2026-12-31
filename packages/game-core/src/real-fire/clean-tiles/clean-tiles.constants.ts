@@ -21,4 +21,4 @@ const KEEP = '.';
 
 const ROWS_OF = new Map(CLEAN_TILES.flatMap(({ frames, rows }) => frames.map((frame) => [frame, rows] as const)));
 
-export { ANIMATED_FROM, ANIMATED_TO, CLEAN_TILES, KEEP, ROWS_OF, TILE_WORDS };
+export { ANIMATED_FROM, ANIMATED_TO, KEEP, ROWS_OF, TILE_WORDS };

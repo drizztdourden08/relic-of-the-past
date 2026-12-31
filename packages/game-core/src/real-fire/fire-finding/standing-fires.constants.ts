@@ -12,4 +12,4 @@ const CAMP_FIRES: readonly FireSpot[] = [{
 const COAL_FIRES = [[-2.5, -4], [2.5, 3], [-1, 12]] as const;
 const CANDLES: ReadonlyMap<number, readonly (readonly [x: number, y: number])[]> = new Map([[0x122, [[108, 369], [148, 369]]]]);
 
-export { CAMP_AREA, CAMP_FIRES, CANDLES, COAL_FIRES, FLAME_HOT, FLAME_WARM, TONES };
+export { CAMP_AREA, CAMP_FIRES, CANDLES, COAL_FIRES, TONES };
