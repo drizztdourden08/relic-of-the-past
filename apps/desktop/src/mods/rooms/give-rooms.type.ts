@@ -1,4 +1,5 @@
 /* @layer renderer-app @kind types */
+import type { EmscriptenModule } from '@rotp/game-core';
 import type { PlacedRoom } from '@rotp/mods';
 
 interface GivenRooms {
@@ -7,6 +8,8 @@ interface GivenRooms {
 }
 
 interface HeldTables {
+  module: EmscriptenModule | null;
+  given: string;
   indexes: readonly number[];
   entrances: Readonly<Record<string, number>>;
 }

@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
 import type { EmscriptenModule } from '@rotp/game-core';
 import { entranceOf, roomBits, tablesWithRooms } from '@rotp/mods';
-import { ASSETS, NO_ROOMS } from './give-rooms.constants';
+import { ASSETS, NO_ROOMS, NOTHING_GIVEN } from './give-rooms.constants';
 import type { GivenRooms } from './give-rooms.type';
 import { heldTables } from './held-tables';
 
@@ -10,15 +10,16 @@ const setTable = (module: EmscriptenModule, index: number, bytes: Uint8Array): v
 };
 
 const giveRooms = (module: EmscriptenModule, { rooms, taken }: GivenRooms): void => {
-  const numbers = Object.values(taken);
-  if (rooms.length === 0 && numbers.length === 0 && heldTables.indexes.length === 0) return;
-  heldTables.indexes.forEach((index) => { setTable(module, index, new Uint8Array()); });
+  if (heldTables.module !== module) Object.assign(heldTables, { module, given: NOTHING_GIVEN, indexes: [], entrances: {} });
+  const given = JSON.stringify({ rooms, taken });
+  if (given === heldTables.given) return;
   const { tables, rooms: bits, firstEntrance } = rooms.length === 0 ? NO_ROOMS : tablesWithRooms(module.FS.readFile(ASSETS), rooms);
+  heldTables.indexes.forEach((index) => { setTable(module, index, new Uint8Array()); });
   tables.forEach(({ index, bytes }) => { setTable(module, index, bytes); });
+  module.ccall('WasmSetModRooms', null, ['number', 'number'], [bits, roomBits(Object.values(taken))]);
   const inPlay = new Set(rooms.map(({ number }) => number));
-  heldTables.indexes = tables.map(({ index }) => index);
-  heldTables.entrances = Object.fromEntries(Object.entries(taken).filter(([, number]) => inPlay.has(number)).map(([key, number]) => [key, entranceOf(firstEntrance, number)]));
-  module.ccall('WasmSetModRooms', null, ['number', 'number'], [bits, roomBits(numbers)]);
+  const entrances = Object.entries(taken).filter(([, number]) => inPlay.has(number)).map(([key, number]) => [key, entranceOf(firstEntrance, number)]);
+  Object.assign(heldTables, { given, indexes: tables.map(({ index }) => index), entrances: Object.fromEntries(entrances) });
 };
 
 export { giveRooms };

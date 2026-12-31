@@ -3,4 +3,6 @@ const ASSETS = '/zelda3_assets.dat';
 
 const NO_ROOMS = { tables: [], rooms: 0, firstEntrance: 0 } as const;
 
-export { ASSETS, NO_ROOMS };
+const NOTHING_GIVEN = JSON.stringify({ rooms: [], taken: {} });
+
+export { ASSETS, NO_ROOMS, NOTHING_GIVEN };

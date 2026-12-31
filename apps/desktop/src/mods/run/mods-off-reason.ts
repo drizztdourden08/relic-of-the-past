@@ -1,11 +1,11 @@
 /* @layer renderer-app @kind logic */
 import { experimentalFeaturesEnabled } from '@rotp/features';
+import type { GameSettings } from '@rotp/features';
 import type { Profile } from '@app/profiles/types';
-import type { AppSettings } from '@app/settings.type';
 import { isWithoutMods } from '@app/launch-flags/is-without-mods';
 import type { ModsOffReason } from './mods-off-reason.type';
 
-const modsOffReason = (profile: Pick<Profile, 'race'> | null, settings: AppSettings): ModsOffReason | null => {
+const modsOffReason = (profile: Pick<Profile, 'race'> | null, settings: GameSettings): ModsOffReason | null => {
   if (profile === null) return 'no-profile';
   if (!experimentalFeaturesEnabled(settings)) return 'experimental';
   if (isWithoutMods()) return 'started-without';

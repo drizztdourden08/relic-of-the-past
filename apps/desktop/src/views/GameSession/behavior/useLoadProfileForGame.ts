@@ -10,6 +10,7 @@ import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
 import { loadSpritePacks } from '@app/game/sprite-packs';
 import { resetSession } from '@app/game/randomizer-client';
+import { prepareRooms } from '@app/mods/rooms/prepare-rooms';
 import { NO_GAME_FILES, passesStartGate, settingsToPlay, tellNotStarted } from '@app/game/start-check';
 import type { LoadProfileForGameDeps } from './useProfileManagement.type';
 import { ensureProfileAssets } from './ensure-profile-assets';
@@ -39,6 +40,7 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     await loadPlayerSprite(settings);
     await loadJapaneseGraphics();
     await loadSpritePacks(profile, settings);
+    await prepareRooms(profile, settings);
 
     log.app(`Loaded profile settings (aspect: ${settings.aspectRatio}, viewport: ${settings.viewportConstraint}, renderer: ${settings.newRenderer ? 'new' : 'old'}, language: ${profile.language ?? 'us'})`);
 
