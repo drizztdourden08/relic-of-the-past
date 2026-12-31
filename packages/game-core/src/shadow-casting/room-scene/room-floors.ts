@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { roomGroundLevelsOf } from '@rotp/game-data';
+import { roomGroundLevelsOf } from '@rotp/game-data/light-data';
 import { DEEPEST_FLOOR, RAIL_LOOK } from './room-scene.constants';
 import type { RoomFloors } from './room-scene.type';
 

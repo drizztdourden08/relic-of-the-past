@@ -10,6 +10,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     msuPack?: string;
     namePacks?: string[];
     spritePacks?: string[];
+    mods?: string[];
     race?: RaceSetup;
     raceLobby?: ProfileRaceLobby;
     raceRoom?: ProfileRaceRoom;
@@ -30,6 +31,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     msuPack?: string | null;
     namePacks?: string[] | null;
     spritePacks?: string[] | null;
+    mods?: string[] | null;
     raceLobby?: ProfileRaceLobby;
   }
 }

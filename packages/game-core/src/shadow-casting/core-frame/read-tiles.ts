@@ -9,6 +9,7 @@ const readTiles = (header: Int32Array): AreaTiles | null => callWhenRunning<Area
   if (!tiles) return null;
   return tilesAt(mod.HEAPU8, header, {
     tiles, withoutShadows: () => mod.ccall('WasmLightTilesWithoutShadows', 'number', [], []),
+    corrected: () => mod.ccall('WasmLightTilesCorrected', 'number', [], []),
     vram: header[HEADER.vram] ?? 0, cgram: header[HEADER.cgram] ?? 0, isBig: (header[HEADER.isBig] ?? 0) !== 0,
   });
 });
