@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "Connectez-vous au Sanctuary dans Paramètres, Contribution, pour envoyer un rapport depuis l'application.",
   "sanctuary.report.fileFailed": "Impossible de déposer le rapport.",
   "sanctuary.report.badContact": "L'e-mail de contact n'est pas une adresse valide.",
+  "sanctuary.report.badName": "Le nom n'a pas été accepté. Corrigez-le ou laissez le champ vide.",
   "sanctuary.report.noUploadUrl": "L'envoi n'a pas pu démarrer.",
   "sanctuary.report.tooLarge": "Les fichiers de débogage étaient trop volumineux pour être joints.",
   "sanctuary.report.retryGone": "Les fichiers de débogage ne sont plus disponibles. Renvoyez le rapport.",

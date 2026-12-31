@@ -62,8 +62,11 @@ the platform, the game screen you were on when the game was running, the debug i
 the app collects, and, when you chose to attach them, a zip of the saves, controller capture
 sessions and logs. Each report opens a GitHub issue, and the issue links back to the report.
 
-When the app is signed in, the report is filed under your name. Otherwise it is anonymous, and
-the app asks for a contact email so a maintainer can follow up.
+The GitHub issue is public. You can give the name you use on a platform such as Discord or
+Reddit, and the issue shows that name. Left empty, it shows the name of your account.
+
+Signed out, the app opens a prefilled issue on GitHub instead. A controller report can be sent
+signed out too. It then asks for a contact email, so a maintainer can follow up.
 
 The **Reports** page lists every report with its issue, its state and the counts of what the
 zip holds. From there you can:

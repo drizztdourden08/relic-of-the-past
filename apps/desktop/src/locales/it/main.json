@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "Accedi al Sanctuary in Impostazioni, Contributi, per inviare una segnalazione dall'app.",
   "sanctuary.report.fileFailed": "Impossibile inoltrare la segnalazione.",
   "sanctuary.report.badContact": "L'email di contatto non è un indirizzo valido.",
+  "sanctuary.report.badName": "Il nome non è stato accettato. Correggilo o lascialo vuoto.",
   "sanctuary.report.noUploadUrl": "Impossibile avviare il caricamento.",
   "sanctuary.report.tooLarge": "I file di debug erano troppo grandi per essere allegati.",
   "sanctuary.report.retryGone": "I file di debug non sono più disponibili. Invia di nuovo la segnalazione.",

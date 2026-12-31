@@ -1,0 +1,11 @@
+{
+  "public.title": "Your report is public",
+  "public.text": "Everyone can read it on GitHub: the title, the text and the debug information, together with the name you give here.",
+  "platform.label": "Platform",
+  "platform.other": "Other",
+  "name.label": "Your name there",
+  "name.hint": "Optional. Left empty, your account name is shown instead: {account}",
+  "name.email": "This looks like an e-mail address. It would be public, so enter a name.",
+  "name.tooLong": "A name has at most {max} characters.",
+  "name.hidden": "This name holds characters that cannot be shown."
+}

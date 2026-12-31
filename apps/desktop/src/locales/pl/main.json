@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "Zaloguj się do Sanctuary w Ustawienia, Współtworzenie, aby wysłać zgłoszenie z aplikacji.",
   "sanctuary.report.fileFailed": "Nie udało się złożyć zgłoszenia.",
   "sanctuary.report.badContact": "Adres e-mail kontaktowy jest nieprawidłowy.",
+  "sanctuary.report.badName": "Nazwa nie została przyjęta. Popraw ją lub zostaw puste pole.",
   "sanctuary.report.noUploadUrl": "Nie udało się rozpocząć wysyłania.",
   "sanctuary.report.tooLarge": "Pliki debugowania były zbyt duże, by je dołączyć.",
   "sanctuary.report.retryGone": "Pliki debugowania nie są już dostępne. Wyślij zgłoszenie ponownie.",

@@ -1,0 +1,11 @@
+{
+  "public.title": "報告は公開されます",
+  "public.text": "題名、本文、デバッグ情報は、ここに入力した名前とともに GitHub で誰でも読めます。",
+  "platform.label": "プラットフォーム",
+  "platform.other": "その他",
+  "name.label": "そこでの名前",
+  "name.hint": "任意です。空欄の場合は、代わりにアカウント名が表示されます: {account}",
+  "name.email": "メールアドレスのようです。公開されるので、名前を入力してください。",
+  "name.tooLong": "名前は {max} 文字までです。",
+  "name.hidden": "この名前には表示できない文字が含まれています。"
+}

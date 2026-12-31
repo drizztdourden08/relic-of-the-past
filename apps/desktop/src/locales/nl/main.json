@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "Log in bij het Sanctuary via Instellingen, Bijdragen, om een rapport vanuit de app te versturen.",
   "sanctuary.report.fileFailed": "Het rapport kon niet worden ingediend.",
   "sanctuary.report.badContact": "Het contact-e-mailadres is geen geldig adres.",
+  "sanctuary.report.badName": "De naam is niet geaccepteerd. Verbeter hem of laat het veld leeg.",
   "sanctuary.report.noUploadUrl": "De upload kon niet starten.",
   "sanctuary.report.tooLarge": "De debugbestanden waren te groot om bij te voegen.",
   "sanctuary.report.retryGone": "De debugbestanden zijn niet meer beschikbaar. Verstuur het rapport opnieuw.",

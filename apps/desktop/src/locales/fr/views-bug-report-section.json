@@ -1,0 +1,11 @@
+{
+  "public.title": "Votre rapport est public",
+  "public.text": "Tout le monde peut le lire sur GitHub : le titre, le texte et les informations de débogage, avec le nom que vous indiquez ici.",
+  "platform.label": "Plateforme",
+  "platform.other": "Autre",
+  "name.label": "Votre nom là-bas",
+  "name.hint": "Facultatif. Si vous laissez ce champ vide, le nom de votre compte est affiché : {account}",
+  "name.email": "Cela ressemble à une adresse e-mail. Elle serait publique, indiquez donc un nom.",
+  "name.tooLong": "Un nom compte au plus {max} caractères.",
+  "name.hidden": "Ce nom contient des caractères impossibles à afficher."
+}
