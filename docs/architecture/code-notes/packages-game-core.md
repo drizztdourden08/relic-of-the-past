@@ -39,6 +39,8 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - lastRequestedVolume is kept so a gain node created on demand starts at the last volume anyone asked for.
 - getMasterAudioTarget creates the master gain when missing instead of handing out the raw destination. A caller connected to the destination stayed connected to it, so replacement audio attached early escaped the master volume slider for the whole session. It is null only while SDL2 has not created its audio context, and the caller retries after boot.
 - hushMaster silences both gains without touching lastRequestedVolume, so lifting it brings back the volume the player chose. The sleep of the handheld uses it.
+- Everything the app plays itself enters at packInputNode, before its gain. The rough sound of the handheld sits between the two and is only in the way while it is wanted. The game's own sound is made rough in the core (`handheld/sound_rough.c`), so it must not pass here a second time.
+- The rough step loads a worklet, which takes a moment and can fail. Until it is there the pack plays as it is.
 
 ## packages/game-core/src/bridge/announce-music.ts
 

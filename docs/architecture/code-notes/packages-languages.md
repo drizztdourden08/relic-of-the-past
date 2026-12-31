@@ -161,6 +161,18 @@ encoding uses the right config, then the result's `code` is set to the set's own
 - A set read through storage carries `variables`. One built in memory may not, so the code falls
   back to projecting the glossary and name table pair and still compiles.
 
+## packages/languages/src/messages/compile/lives-used/
+
+The words of the credits' last line for the option that counts lives. They are sent beside a set's
+screens, also for a set that brings none.
+
+- The large letters of the credits have no accents, and French and German write their own credits
+  without them. So the words here have none either, and hold only the letters A to Z.
+- The French and German cartridges draw the letter I with another tile than the US one, and the Japanese
+  cartridge keeps the whole alphabet elsewhere. The first byte tells the core which font it is.
+- The Japanese cartridge's own credits are in English, so its line is English too.
+- Credits without the Latin letters (a Cyrillic patch) get no words and keep their own line.
+
 ## packages/languages/src/messages/compile/quarter-magic-texts.ts
 
 The lines of quarter magic with the set's names in them. A name comes from the top layer of the set

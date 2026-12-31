@@ -7,6 +7,8 @@ import { clearPendingPoll } from './clear-pending-poll';
 import { getSDL2Audio } from './get-sdl2-audio';
 import { guardLateSound } from './guard-late-sound';
 import { handleResumeGesture } from './handle-resume-gesture';
+import { loadRoughNode } from './load-rough-node';
+import { routePack } from './route-pack';
 import { volumeState } from './volume-state';
 
 const startPendingPoll = (): void => {
@@ -48,6 +50,10 @@ const initMasterVolume = (volume: number): void => {
   const gainNode = ctx.createGain();
   volumeState.gainNode = gainNode;
   volumeState.packGainNode = ctx.createGain();
+  volumeState.packInputNode = ctx.createGain();
+  volumeState.roughNode = null;
+  routePack();
+  void loadRoughNode();
   applyMasterGain(volume);
   source.disconnect();
   guardLateSound(sdl2).connect(gainNode);
