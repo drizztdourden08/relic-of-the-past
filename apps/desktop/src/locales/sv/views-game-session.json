@@ -36,6 +36,8 @@
   "runRefused.stateLoad": "Körningsreglerna för den här profilen tillåter inte att ladda ett läge.",
   "runRefused.turbo": "Körningsreglerna för den här profilen tillåter inte Turbo.",
   "runRefused.seedMissing": "Rummets seed är inte aktiv, så inget sparas.",
+  "missingItems.handedBack": "Tillbakalämnat från kontroller som du öppnade tidigare: {items}.",
+  "missingItems.smallKeys": "Kontroller som du öppnade tidigare innehöll små nycklar som den här sparfilen inte visar. Platser: {places}.",
   "seedRefused.message": "Spelet tog inte emot en del av den här seeden: {tables}. Där kan kontroller saknas. Skapa en ny seed och rapportera den här.",
   "seedRefused.whole": "Spelet tog inte emot den här seeden och körs utan den. Skapa en ny seed och rapportera den här.",
   "seedRefused.table.items": "föremål",

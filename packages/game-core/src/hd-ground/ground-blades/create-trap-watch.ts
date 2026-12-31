@@ -13,6 +13,8 @@ const wayFrom = (before: KnownTrap | undefined, at: Point): Point => (before ? [
 
 const turnsBack = (way: Point, before: Point): boolean => way[0] * before[0] + way[1] * before[1] < 0;
 
+const isShaking = ({ turn }: KnownTrap, run: number): boolean => turn === 0 && run <= LEAST_WAY_PX;
+
 const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
   const known = new Map<number, KnownTrap>(), now: { hits: TrapHit[] } = { hits: [] };
 
@@ -36,8 +38,8 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
         return;
       }
     }
-    const run = pathOf(way) + (before && !turnsBack(way, before.way) ? before.run : 0);
-    known.set(slot, { at, way, time, run, seen: time, turn: before ? turnHub(before, way, now.hits.find((hit) => hit.slot === slot), time) : 0 });
+    const run = pathOf(way) + (before && !turnsBack(way, before.way) ? before.run : 0), isAtRest = !before || isShaking(before, run);
+    known.set(slot, { at, way, time, run, seen: time, turn: isAtRest ? 0 : turnHub(before, way, now.hits.find((hit) => hit.slot === slot), time) });
   };
 
   const shownNow = (trap: Trap, time: number): Trap => {

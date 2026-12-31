@@ -36,6 +36,8 @@
   "runRefused.stateLoad": "De runregels van dit profiel staan het laden van een state niet toe.",
   "runRefused.turbo": "De runregels van dit profiel staan Turbo niet toe.",
   "runRefused.seedMissing": "De seed van de kamer is niet actief, dus er wordt niets opgeslagen.",
+  "missingItems.handedBack": "Teruggegeven uit checks die je eerder hebt geopend: {items}.",
+  "missingItems.smallKeys": "Checks die je eerder hebt geopend bevatten kleine sleutels die deze save niet toont. Plaatsen: {places}.",
   "seedRefused.message": "Het spel heeft een deel van deze seed niet aangenomen: {tables}. Daar kunnen checks ontbreken. Maak een nieuwe seed en meld deze.",
   "seedRefused.whole": "Het spel heeft deze seed niet aangenomen en draait zonder. Maak een nieuwe seed en meld deze.",
   "seedRefused.table.items": "voorwerpen",

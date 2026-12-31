@@ -36,6 +36,8 @@
   "runRefused.stateLoad": "Le regole della partita di questo profilo non consentono di caricare uno stato.",
   "runRefused.turbo": "Le regole della partita di questo profilo non consentono il Turbo.",
   "runRefused.seedMissing": "Il seed della stanza non è attivo, quindi non viene salvato nulla.",
+  "missingItems.handedBack": "Restituito dai check aperti in precedenza: {items}.",
+  "missingItems.smallKeys": "I check aperti in precedenza contenevano chiavi piccole che questo salvataggio non mostra. Luoghi: {places}.",
   "seedRefused.message": "Il gioco non ha accettato una parte di questo seed: {tables}. Lì possono mancare dei check. Crea un nuovo seed e segnala questo.",
   "seedRefused.whole": "Il gioco non ha accettato questo seed e funziona senza. Crea un nuovo seed e segnala questo.",
   "seedRefused.table.items": "oggetti",

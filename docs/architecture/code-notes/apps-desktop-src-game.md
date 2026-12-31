@@ -247,6 +247,18 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - reassertFeatureFlags falls back to DEFAULT_SETTINGS when nothing was pushed or primed; buildFeatureFlags ORs the override in regardless.
 - primeLiveSettings seeds the last settings so a live override can recompute and re-push before the user changes a setting. It does not seed the ambient volume.
 
+## apps/desktop/src/game/missing-items/
+
+- Up to v0.24.1 an online game could run without its seed. A check opened then gave its original item, and the server counted it as collected, so the item of the seed never came.
+- After a seed is armed and after every change of the save, the items of the checks that are open in this save are compared with what Link holds. Gifts of the server and start items count as received.
+- Only things Link can never lose are handed back (packages/randomizer/src/kept-items). A check the server marked as collected but that is still closed in this save does not count.
+- Triforce pieces and capacity steps count too. Nothing in play lowers them. A native step at a pond, an upgrade taken ahead of its turn and a start above the seed's first step only raise a ladder, so they can hide a missing step and never invent one.
+- The cheat console can lower everything. What it takes from an opened check comes back at the next load.
+- Every hand over is preceded by a new comparison of the live save, so a state loaded in between cannot get an item twice. The number of the first comparison is the most one round hands over.
+- A check whose item the app delivers after an online room confirmed it is left out: its item travels with the received index of the save.
+- A small key that is used up cannot be proven, so it is only told: keys held plus doors opened are fewer than the opened checks held.
+- A race hands nothing back.
+
 ## apps/desktop/src/game/msu-pack-loader/
 
 - Starts, stops and restarts the replacement-audio session for a profile. It lives in lib, not beside the other profile-load helpers, because it is not app-shell work: it reads storage and drives the engine with no React, and the Data Manager must re-run it when the pack changes on a profile that is already playing.

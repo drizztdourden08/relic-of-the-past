@@ -14701,6 +14701,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:runRefused.stateLoad': Record<never, never>;
     'views-game-session:runRefused.turbo': Record<never, never>;
     'views-game-session:runRefused.seedMissing': Record<never, never>;
+    'views-game-session:missingItems.handedBack': { items: string | number };
+    'views-game-session:missingItems.smallKeys': { places: string | number };
     'views-game-session:seedRefused.message': { tables: string | number };
     'views-game-session:seedRefused.whole': Record<never, never>;
     'views-game-session:seedRefused.table.items': Record<never, never>;

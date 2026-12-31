@@ -10,7 +10,11 @@ export * as store from '../../profile-data';
 export { blockOffsetOf } from '../../save-file/block-offset-of';
 export { encodePlayerName } from '../../save-file/encode-player-name';
 export * as mirror from '../../save-file/hook-save-bytes';
-export { SRM_BEE_SHOP_SOLD, SRM_EVENT_LEDGER, SRM_GROVE_WON, SRM_MUSHROOM_BEHIND_POWDER, SRM_MINIGAME_ITEMS_GIVEN, SRM_RIDDLES, SRM_POND_THROWS, SRM_SHARED_SLOTS, SRM_SHOP_SOLD, SRM_SHOP_SOLD_COUNT, SRM_SWORD_AT_SMITHS, SRM_WISH_POND_THROWS } from '../../save-file/hook-save-bytes';
+export {
+  SRM_BEE_SHOP_SOLD, SRM_EMPTY_RUNG, SRM_EVENT_LEDGER, SRM_GEAR_OWNED, SRM_GOAL_PIECES, SRM_GROVE_WON, SRM_MINIGAME_ITEMS_GIVEN,
+  SRM_MUSHROOM_BEHIND_POWDER, SRM_POND_THROWS, SRM_RIDDLES, SRM_SHARED_SLOTS, SRM_SHOP_SOLD, SRM_SHOP_SOLD_COUNT, SRM_SWORD_AT_SMITHS,
+  SRM_WALLET_LADDER_INDEX, SRM_WISH_POND_THROWS,
+} from '../../save-file/hook-save-bytes';
 export { INVENTORY_OFFSETS } from '../../save-file/offline-inventory.constants';
 export { offlinePlayerName } from '../../save-file/offline-player-name';
 export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';
@@ -26,7 +30,7 @@ export {
   ALL_SAVE_FIELDS, INVENTORY_SLOT, fieldAtOffset, fieldById, fieldWidth, fieldsAtOffset, inventoryOffset, readField, writeField,
 } from '../../save-file/save-fields';
 export {
-  BIG_KEY_OFFSET, BOMB_UPGRADES_OFFSET, COMPASS_OFFSET, DUNGEON_KEYS_OFFSET, MAP_OFFSET,
+  ARROW_UPGRADES_OFFSET, BIG_KEY_OFFSET, BOMB_UPGRADES_OFFSET, COMPASS_OFFSET, DUNGEON_KEYS_OFFSET, MAGIC_USE_OFFSET, MAP_OFFSET,
 } from '../../save-file/save-fields/save-field-offsets.constants';
 export type { FieldWrite, SaveField, SaveFieldChoice, SaveFieldGroup, SaveFieldKind } from '../../save-file/save-fields';
 export { settleAbilities, settleBottles, slotOffset } from '../../save-file/save-links';
