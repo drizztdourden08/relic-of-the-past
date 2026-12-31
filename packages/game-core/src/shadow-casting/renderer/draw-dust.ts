@@ -11,7 +11,7 @@ const drawDust = ({ gl, dust }: Renderer, frame: LightFrame, { part, mood }: { p
   const { light } = slot.layers;
   const amount = mood.air.dust * strength;
   if (amount <= 0 || !light) return;
-  const { program, seeds, place, at } = dust;
+  const { program, seeds, at } = dust, place = dust.place();
   gl.useProgram(program);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, light.texture);

@@ -23,6 +23,7 @@ const useHdGround = ({ status, isWanted, canvasKey, canvasRef, fxCanvasRef, grou
 
   useCanvasOverlayLoop<GroundPicture>({
     status,
+    effect: 'ground',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
