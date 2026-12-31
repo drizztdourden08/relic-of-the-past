@@ -10,15 +10,15 @@ import { goalSecret } from './goal-secret';
 import { hasRoomTurned } from './has-room-turned';
 import { keepSecret } from './keep-secret';
 import { newsOf } from './news-of';
-import type { ArrivalGoal, LegDrawing, PathReply, PlaceWatch } from './path-guide.type';
+import type { LegDrawing, PathReply, PlaceWatch } from './path-guide.type';
+import type { LegTeller, StandReading } from './read-stand.type';
 import type { PathRoom } from './path-room.type';
 import { readPathRoom } from './read-path-room';
-import type { LegTeller, StandReading } from './read-stand.type';
 
 const createLegTeller = (core: EmscriptenModule, drawing: LegDrawing, watch: PlaceWatch): LegTeller => {
   let secret: HiddenWay | null = null;
   let facts: PathNewsFacts | null = null;
-  let goal: ArrivalGoal | null = null;
+  let goal: ReturnType<typeof arrivalGoal> = null;
   let shutIn: PathRoom | null = null;
   const arrival = createArrival();
   const { tell } = usePathGuideStore.getState();
