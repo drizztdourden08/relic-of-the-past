@@ -41,8 +41,11 @@ const wrongStart = ({ adds }: ModManifest): ModProblem | null => {
   return at < 0 ? null : { kind: 'bad-field', field: `adds.settings.${at}.initial`, detail: String(adds.settings[at]?.initial) };
 };
 
-const codeInContent = ({ level, app, adds }: ModManifest): ModProblem | null =>
-  (level === 'content' && (app !== undefined || adds.pages.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
+const rulesWithoutAccess = ({ rules, access }: ModManifest): ModProblem | null =>
+  ((rules !== undefined) === access.some(({ kind }) => kind === 'game.rules') ? null : { kind: 'bad-field', field: 'access', detail: 'game.rules' });
+
+const codeInContent = ({ level, app, rules, adds }: ModManifest): ModProblem | null =>
+  (level === 'content' && (app !== undefined || rules !== undefined || adds.pages.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
 
 const parseModManifest = (text: string): Parsed => {
   const json = jsonOf(text);
@@ -54,7 +57,7 @@ const parseModManifest = (text: string): Parsed => {
     const [issue] = read.error.issues;
     return refuse({ kind: 'bad-field', field: issue?.path.join('.') ?? '', detail: issue?.message ?? '' });
   }
-  const problem = repeatIn(read.data) ?? wrongStart(read.data) ?? codeInContent(read.data);
+  const problem = repeatIn(read.data) ?? wrongStart(read.data) ?? codeInContent(read.data) ?? rulesWithoutAccess(read.data);
   return problem === null ? { ok: true, manifest: read.data } : refuse(problem);
 };
 
