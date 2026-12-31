@@ -4,7 +4,7 @@ import type { DevCore, LiveSprite, TeleportReport } from '@rotp/game-core';
 import type { NodeTest } from '@rotp/navigation';
 import { BIG_ROCK, ARRIVE_PX } from '../hand-play.constants';
 import { heldBy } from '../held-by';
-import type { WalkOutcome, WalkStop } from '../hand-play.type';
+import type { Pad, WalkOutcome, WalkStop } from '../hand-play.type';
 import { linkHurt } from '../link-hurt';
 import { pixelGap } from '../pixel-gap';
 import { screenKey } from '../screen-key';
@@ -49,6 +49,10 @@ const detour = (order: WalkOrder, first: WalkPlan, isLearned: NodeTest): WalkPla
   return next && next.near.distance <= first.near.distance + DETOUR_PX ? next : null;
 };
 
+const mayTurn = (pad: Pad, turn: number): boolean => turn < REPLANS && !pad.isOutOfTime();
+
+const endOf = (pad: Pad): WalkStop => (pad.isOutOfTime() ? 'time-limit' : 'blocked');
+
 const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
   const { core, pad, live, point } = order;
   const { world, layer } = devTeleport.playState(core);
@@ -64,9 +68,8 @@ const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
     const { stop, leg } = await runLegs(run, plan.legs);
     if (stop !== 'blocked' && stop !== 'strayed') return { ...outcomeOf(order, run, plan, stop), ...holderOf(core, stop) };
     if (stop === 'blocked' && leg) by = blockerText(barred.learn(leg)) ?? by;
-    if (pad.isOutOfTime()) return { ...outcomeOf(order, run, plan, 'time-limit'), by };
-    const next = turn < REPLANS ? detour(order, first, barred.test) : null;
-    if (!next) return { ...outcomeOf(order, run, plan, 'blocked'), by };
+    const next = mayTurn(pad, turn) ? detour(order, first, barred.test) : null;
+    if (!next) return { ...outcomeOf(order, run, plan, endOf(pad)), by };
     plan = next;
     run.limit = run.frames + plan.limit;
   }
