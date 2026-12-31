@@ -56,6 +56,7 @@
   "finding.text-language": "Die App hat keine Sprache {detail}.",
   "finding.text-not-listed": "mod.json nennt die Sprache {detail} nicht.",
   "finding.line-unused": "Keine Regel nennt die Zeile {detail}.",
+  "finding.off-floor": "Der Platz {detail} liegt nicht auf dem Boden des Raums.",
   "music.file": "Das Paket hat keine Tondatei {detail}.",
   "music.sound": "{detail} ist keine Tondatei.",
   "music.track": "Das Spiel hat kein Lied {detail}.",

@@ -96,6 +96,8 @@ defineRules({
 });
 ```
 
+A wish that waits is not part of a save state. What must not get lost, such as the reward of a task, goes into `memory` first, and `frame` gives it when `game.free` is true. The example `quest` shows it.
+
 {{limit waiting}} at most for all mods together. What is too much is left out, and the log of the app names the mod.
 
 `game.give` has no answer. A bottle is lost when the player has four already, also empty ones, so look at the four bottles in memory first, see "Items" and "Places in memory".
@@ -104,7 +106,7 @@ What happens after a call of `game.give` or `game.say`, frame by frame:
 
 | Frame | `game.give(0x28)` | `game.say('hello')` |
 |---|---|---|
-| the same | The rule `frame` ends. The scene begins, and the event `item` is called. Bombs, arrows and tools are the player's at once | The box opens |
+| the same | The rule `frame` ends. The scene begins, and the event `item` is called. For an item of your own `found` comes first and `item` after it. Bombs, arrows and tools are the player's at once | The box opens |
 | the next | `game.free` is false. `game.inPlay` stays true | `game.free` and `game.inPlay` are false, `0x10` is 14 and `0x11` is 2 |
 | about 95 later | Most items open a text box now, which sets `game.inPlay` to false. Rupees open none: they are counted now, and the player is free | |
 | after the box | `game.free` is true one frame after `game.inPlay` | Both are true |

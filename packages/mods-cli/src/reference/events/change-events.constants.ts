@@ -114,7 +114,7 @@ defineRules({
   },
   sprite: {
     when: 'In every frame, for each sprite in play whose type stands in the list `sprites` beside the events. Without that list it is never called. It comes right before the game moves the sprite, so what you write to the places of the sprite counts in the same frame.',
-    value: 'always 0', about: 'the type of the sprite times 256, plus its place among the 16 sprites', answer: '1 to leave the sprite out for this frame: the game neither moves nor draws it, so it stands still and cannot be seen. 0 leaves it to the game',
+    value: 'always 0', about: 'the type of the sprite times 256, plus its place among the 16 sprites', answer: '1 to leave the sprite out for this frame: the game neither moves nor draws it, so it stands still, cannot be seen, and does not hurt, block or answer. 0 leaves it to the game',
     example: `defineRules({
   sprites: [0x41],
   sprite: ({ ram }) => {

@@ -1,7 +1,7 @@
 /* @layer packages @kind logic */
 import type { RgbaPicture } from '@rotp/packs';
 import { UseError } from '../say/use-error';
-import { CHANNEL_BYTES, CLEAR, COLOUR_LINE_RE, SOLID } from './drawing.constants';
+import { CHANNEL_BYTES, CLEAR, COLOUR_LINE_RE, MIRROR_RE, SOLID } from './drawing.constants';
 
 const colourOf = (hex: string): number[] => [0, 2, 4].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
 
@@ -11,7 +11,9 @@ const readDrawing = (text: string): RgbaPicture => {
   const rows: { row: string; line: number }[] = [];
   lines.forEach((row, at) => {
     const [, letter = '', hex = ''] = COLOUR_LINE_RE.exec(row) ?? [];
+    const [, back] = MIRROR_RE.exec(row) ?? [];
     if (letter !== '') colours.set(letter, colourOf(hex));
+    else if (back !== undefined) rows.push(...rows.slice(-Number(back)).map((one) => ({ row: [...one.row].reverse().join(''), line: at + 1 })));
     else if (row !== '') rows.push({ row, line: at + 1 });
   });
   const width = rows[0]?.row.length ?? 0;

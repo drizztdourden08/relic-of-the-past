@@ -54,6 +54,7 @@ const SAMPLES: { readonly [K in ProblemKind]: Extract<FindingProblem, { kind: K 
   'person-colours': { kind: 'person-colours', file: 'people/host.png', count: 40 },
   'bad-table': { kind: 'bad-table', file: 'tables/prices.json', detail: 'no field "potion"' },
   'table-enemy': { kind: 'table-enemy', file: 'tables/enemies.json', type: '0x54' },
+  'off-floor': { kind: 'off-floor', detail: '2, 2' },
   'line-unused': { kind: 'line-unused', detail: 'hello' },
   'bad-lines': { kind: 'bad-lines', file: 'lines/de.json', detail: 'helo' },
   letters: { kind: 'letters', file: 'lines/en.json', line: 'hello', letters: '\u2605' },

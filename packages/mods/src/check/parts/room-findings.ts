@@ -11,6 +11,7 @@ import { lineOfPath } from '../json/line-of-path';
 import { textIn } from '../json/text-in';
 import { shownValue } from '../manifest/shown-value';
 import type { ModFinding } from '../mod-finding.type';
+import { offFloor } from './off-floor';
 import { GOOD_ROOM } from './room-findings.constants';
 
 const problemsIn = (file: string, room: ModRoom, known: KnownNames): { path: string; problem: ModProblem }[] => {
@@ -33,7 +34,10 @@ const findingsOf = (file: string, text: string, known: KnownNames): ModFinding[]
   const json = jsonOf(text);
   if (fault !== null || 'detail' in json) return [];
   const read = modRoomSchema.safeParse(json.value);
-  if (read.success) return problemsIn(file, read.data, known).map(({ path, problem }) => ({ level: 'error', file, line: lineOfPath(lines, path), problem }));
+  if (read.success) return [
+    ...problemsIn(file, read.data, known).map(({ path, problem }): ModFinding => ({ level: 'error', file, line: lineOfPath(lines, path), problem })),
+    ...offFloor(read.data).map(({ path, at }): ModFinding => ({ level: 'warning', file, line: lineOfPath(lines, path), problem: { kind: 'off-floor', detail: at.join(', ') } })),
+  ];
   const faults = read.error.issues.flatMap((issue) => (issue.code === 'unrecognized_keys'
     ? issue.keys.map((key) => ({ path: [...issue.path, key], detail: `no field "${key}"` }))
     : [{ path: issue.path, detail: `${issue.path.join('.')} cannot be ${shownValue(json.value, issue.path) ?? 'missing'}` }]));

@@ -16,7 +16,7 @@ In `people/<name>.json` write `enemy` in the place of `says`:
 
 | Field of `enemy` | Allowed | What it is | When left out |
 |---|---|---|---|
-| `moves` | `"stays"`, `"wanders"`, `"follows"` | `"follows"` goes to the player while he is nearer than 112 pixels on the same floor, and wanders when he is not | `"wanders"` |
+| `moves` | `"stays"`, `"wanders"`, `"follows"` | `"follows"` goes to the player while he is nearer than 112 pixels, across and down each for itself, on the same floor, and wanders when he is not | `"wanders"` |
 | `speed` | 0 to 40 | sixteenths of a pixel for each frame. 16 is one pixel in every frame | 8 |
 | `health` | 1 to 240 | the first sword takes 4 in two blows and 8 in four | 4 |
 | `harm` | `"none"`, `"little"`, `"some"`, `"much"`, `"great"` | what its touch takes from the player. A better mail makes it less, as with every enemy | `"some"` |
@@ -30,23 +30,17 @@ In `people/<name>.json` write `enemy` in the place of `says`:
 - Leave some room around the way in. One that follows is at the player at once when it stands nearer than 112 pixels, which are 14 tiles.
 - An enemy in a room is there again each time the player comes in.
 
-**With rules.** Every person and enemy of a mod is a sprite of the type 0x03. So the events `harm`, `killed` and `sprite` work for them, and `game.spawn` does not. To learn which one it is, read its number at 0xe30:
+**With rules.** Every person and enemy of a mod is a sprite of the type 0x03. So the events `harm`, `killed` and `sprite` work for them, and `game.spawn` does not. Which one it is tells `game.nameAt`:
 
 ```js
-const OWN_SPRITE = 0x03;
-
-const nameAt = ({ game, ram }, at) => {
-  const code = ram.read(0xe30 + at) & 0x1f;
-  return game.nameOf(code - (code >> 3));
-};
-
 defineRules({
-  killed: (context, type, at) => {
-    if (type !== OWN_SPRITE || nameAt(context, at) !== 'blot') return;
-    context.memory.blots = (context.memory.blots ?? 0) + 1;
+  killed: ({ game, memory }, type, at) => {
+    if (game.nameAt(at) === 'blot') memory.blots = (memory.blots ?? 0) + 1;
   },
 });
 ```
+
+**Gone for good.** The room brings its people and enemies anew each time. To keep one away, note it in `memory`, and call `game.remove('blot')` in the event `frame`, before any question for `game.free` or `game.inPlay`. Then it is gone before the picture of the room gets light. The event `room` comes too late for that: the enemy would be seen for a moment. The example `quest` does it.
 
 An answer of the event `harm` cannot burn or freeze.
 

@@ -1,6 +1,7 @@
 /* @layer packages @kind barrel */
 export { FILE_ENDINGS, RMOD_LIMITS } from '../archive/rmod.constants';
 export { MOD_LINES_BYTES, MOST_LETTERS, MOST_LINES, MOST_PAGES } from '../lines/mod-lines.constants';
+export { START_ROOMS } from '../rooms/start-rooms.constants';
 export { LIKE_ROOMS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS } from '../rooms/mod-rooms.constants';
 export type { ObjectShape } from '../rooms/objects/object-shape.type';
 export { OBJECT_SHAPES } from '../rooms/objects/object-shapes.constants';

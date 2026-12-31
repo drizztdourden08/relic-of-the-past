@@ -41,7 +41,8 @@ type FindingProblem =
   | { kind: 'text-not-string'; detail: string }
   | { kind: 'text-language'; detail: string }
   | { kind: 'text-not-listed'; detail: string }
-  | { kind: 'line-unused'; detail: string };
+  | { kind: 'line-unused'; detail: string }
+  | { kind: 'off-floor'; detail: string };
 
 type FindingLevel = 'error' | 'warning';
 

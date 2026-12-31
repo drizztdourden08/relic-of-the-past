@@ -61,6 +61,10 @@ const ram = freeze({
   write: (at, value, bytes) => { put(at, value); if (bytes === 2) put(at + 1, value >> 8); },
   bytes: (at, length) => game.slice(inside(at), inside(at + length - 1) + 1),
 });
+const nameAt = (at) => {
+  const code = game[0xe30 + at] & 0x1f;
+  return game[0xdd0 + at] !== 0 && game[0xe20 + at] === 3 ? nameIn(people, code - (code >> 3)) : undefined;
+};
 const facts = freeze({
   get inPlay() { return (game[0x10] === 7 || game[0x10] === 9) && game[0x11] === 0; },
   get indoors() { return game[0x1b] !== 0; },
@@ -82,6 +86,11 @@ const facts = freeze({
   openDoor: (door) => { move(${MOVE.openDoor}, door); },
   place: (person, x, y) => { move(${MOVE.person}, numberOf(people, 'person', person), x, y); },
   nameOf: (number) => nameIn(people, number),
+  nameAt: (at) => nameAt(at),
+  remove: (person) => {
+    numberOf(people, 'person', person);
+    for (let at = 0; at < 16; at += 1) if ((game[0xdd0 + at] === 8 || game[0xdd0 + at] === 9) && nameAt(at) === person) put(0xdd0 + at, 0);
+  },
   itemOf: (number) => nameIn(items, number),
   enter: (room) => { move(${MOVE.enter}, numberOf(rooms, 'room', room)); },
   isIn: (room) => { const entrance = numberOf(rooms, 'room', room); return game[0x1b] !== 0 && game[0x10e] === entrance; },

@@ -439,7 +439,7 @@ defineRules({ frame: ({ game, memory }) => {
 ```
 
 ```json rooms/pond.json
-{"like": "0x104", "chests": [{"at": [44, 46], "item": 18}], "people": [{"type": "0x0b", "at": [36, 40]}], "dark": true}
+{"like": "0x104", "chests": [{"at": [44, 46], "item": 18}], "people": [{"type": "0x0b", "at": [40, 50]}], "dark": true}
 ```
 
 ## tiny-room-new
@@ -457,7 +457,7 @@ defineRules({ frame: ({ game, memory }) => {
 ```
 
 ```json rooms/pond.json
-{"like": "0x104", "chests": [{"at": [44, 46], "item": 18}], "people": [{"type": "0x0b", "at": [36, 40]}]}
+{"like": "0x104", "chests": [{"at": [44, 46], "item": 18}], "people": [{"type": "0x0b", "at": [40, 50]}]}
 ```
 
 ## tiny-rule-text

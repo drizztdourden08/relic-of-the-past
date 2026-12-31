@@ -56,6 +56,7 @@
   "finding.text-language": "L'app non ha la lingua {detail}.",
   "finding.text-not-listed": "mod.json non elenca la lingua {detail}.",
   "finding.line-unused": "Nessuna regola nomina la riga {detail}.",
+  "finding.off-floor": "Il punto {detail} è fuori dal pavimento della stanza.",
   "music.file": "Il pacchetto non ha il file audio {detail}.",
   "music.sound": "{detail} non è un file audio.",
   "music.track": "Il gioco non ha il brano {detail}.",

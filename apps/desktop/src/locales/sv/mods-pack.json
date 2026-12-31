@@ -56,6 +56,7 @@
   "finding.text-language": "Appen har inte språket {detail}.",
   "finding.text-not-listed": "mod.json nämner inte språket {detail}.",
   "finding.line-unused": "Ingen regel nämner repliken {detail}.",
+  "finding.off-floor": "Platsen {detail} ligger utanför rummets golv.",
   "music.file": "Paketet har ingen ljudfil {detail}.",
   "music.sound": "{detail} är inte en ljudfil.",
   "music.track": "Spelet har ingen låt {detail}.",

@@ -16,7 +16,8 @@ const ROOM_ADVICE: readonly (readonly [pattern: RegExp, write: string])[] = [
   [/^people /, 'even numbers in "at" of a person, such as [40, 50].'],
 ];
 
-const ROOM_SAYERS: Sayers<'bad-lines' | 'letters' | 'letters-japanese' | 'bad-room' | 'room-like' | 'room-object' | 'room-outside' | 'room-person' | 'line-unused'> = {
+const ROOM_SAYERS: Sayers<'bad-lines' | 'letters' | 'letters-japanese' | 'bad-room' | 'room-like' | 'room-object' | 'room-outside' | 'room-person' | 'line-unused' | 'off-floor'> = {
+  'off-floor': ({ detail }) => ({ wrong: `The place [${detail}] lies outside of the floor the player can walk on.`, write: 'a place inside of the floor that "rotp-mod list rooms" prints for this room, best one of its roomy places.' }),
   'line-unused': ({ detail }) => ({ wrong: `Nothing names the line "${detail}", so it is never said.`, write: `its key in rules.js, such as game.say('${detail}'), or as "says" of a person or an item. Look for the same key written otherwise. Or take the line out.` }),
   'bad-lines': ({ file, detail }) => ({ wrong: `${file}: this line cannot be used: ${detail}`, write: LINE_ADVICE }),
   letters: ({ line, letters }) => ({ wrong: `The text box cannot draw ${letters} in the line "${line}".`, write: 'other letters. Line breaks, emoji and drawn symbols do not work.' }),

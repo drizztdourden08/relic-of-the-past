@@ -45,12 +45,17 @@ krrrrk
 .kkkk.
 ```
 
+The line `mirror 24` repeats the 24 rows before it, turned from left to right. So the row of pictures for "right" can come from the one for "left". This works only with one frame, because it turns the whole row.
+
+To look at the small picture, make a large one beside it: `rotp-mod draw .drawings/people/host.txt --out .drawings/look.png --scale 12`.
+
 A folder that begins with a dot is not packed, so the drawing can stay beside the mod.
 
 **Into the world.** Two ways:
 
 - In a room of your own or one you change, see "Rooms": `"people": [{ "person": "host", "at": [30, 46] }]`. Both numbers are even.
-- With a rule: `game.place('host', x, y)` in pixels of the world. The person is gone when the player leaves the place, so do it in the event `room`, which comes each time he arrives. There the wish waits until he is free. In `frame` a new one would come in every frame.
+- With a rule: `game.place('host', x, y)` in pixels of the world, the top left corner of the 16 by 16 pixels it stands on. In a room the tile `[30, 46]` is `(game.x & ~511) + 30 * 8` and `(game.y & ~511) + 46 * 8`. The person is gone when the player leaves the place, so do it in the event `room`, which comes each time he arrives. There the wish waits until he is free. In `frame` a new one would come in every frame.
+- `game.remove('host')` takes it away again, see "Gone for good" in "Enemies of your own".
 
 **Another line.** The event `talk` comes before the box opens, and its answer is the line that is said:
 
@@ -91,4 +96,4 @@ defineRules({
 
 The line in the file of the person makes the offer. In the place of `0x20` return `game.line('poor')` and `game.line('sold')`. Set `memory.offered` back in the event `room`, so that every visit begins with the offer.
 
-All mods of a profile have {{limit people}} people and enemies together. Those over the limit are left out, and the log of the app names them. While the mod is off, its people are not there.
+All mods of a profile have {{limit people}} people and enemies together. Each has its own 15 colours. Three different ones were tried in one room. Those over the limit are left out, and the log of the app names them. While the mod is off, its people are not there.

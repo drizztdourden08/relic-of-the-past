@@ -56,6 +56,7 @@
   "finding.text-language": "アプリに言語{detail}はありません。",
   "finding.text-not-listed": "mod.jsonに言語{detail}が書かれていません。",
   "finding.line-unused": "セリフ{detail}を使うルールがありません。",
+  "finding.off-floor": "位置{detail}は部屋の床の外です。",
   "music.file": "パックに音声ファイル{detail}がありません。",
   "music.sound": "{detail}は音声ファイルではありません。",
   "music.track": "ゲームに曲{detail}はありません。",
