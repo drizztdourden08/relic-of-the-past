@@ -4,7 +4,8 @@ import { castLights } from './cast-lights';
 import { castList } from './cast-list';
 import { drawnOf } from './drawn-of';
 import type { Renderer } from './renderer-state.type';
-import type { LightFrame, RoomRun, ShownPlace } from './renderer.type';
+import type { RoomRun } from './joined-room.type';
+import type { LightFrame, ShownPlace } from './renderer.type';
 import { swayShare } from './sway-share';
 
 const on = (part: object | null): number => (part ? 1 : 0);
