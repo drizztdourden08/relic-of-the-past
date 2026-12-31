@@ -672,14 +672,14 @@ static void ConfigurePpuSideSpace() {
     extra_left = extra_right = extra_top = extra_bottom = kPpuExtraLeftRight;
     g_zenv.ppu->renderFlags |= kPpuRenderFlags_BlackBackdrop;
   }
-  GameHook_FluidView(&extra_left, &extra_right, &extra_top, &extra_bottom);
+  GameHook_FluidView(mod, &extra_left, &extra_right, &extra_top, &extra_bottom);
   PpuSetExtraSideSpace(g_zenv.ppu, extra_left, extra_right, extra_top, extra_bottom);
   // The shift is by definition how far the rendered view is inset from the game camera, so it cannot
   // exceed the budget: |shift| <= budget holds by construction. A larger value means the inputs the lock
   // was derived from did not describe this screen - a mode-7 map, for instance, whose BG2HOFS bears no
   // relation to ow_scroll_vars0. Clamping keeps a bad derivation from reaching ppu_evaluateSprites, which
   // adds the shift to every sprite and would otherwise throw whole sprite sets off the screen.
-  int budget_x = (int)g_zenv.ppu->extraLeftRight, budget_y = (int)g_zenv.ppu->extraTopBottom;
+  int budget_x = GameHook_FluidMostShift(g_zenv.ppu->extraLeftRight), budget_y = GameHook_FluidMostShift(g_zenv.ppu->extraTopBottom);
   g_zenv.ppu->cameraLockShiftX = IntMax(-budget_x, IntMin(budget_x, g_zenv.ppu->cameraLockShiftX));
   g_zenv.ppu->cameraLockShiftY = IntMax(-budget_y, IntMin(budget_y, g_zenv.ppu->cameraLockShiftY));
   g_camera_lock_shift_x = g_zenv.ppu->cameraLockShiftX;
@@ -748,7 +748,8 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
       PpuSetMode7PerspectiveCorrection(g_zenv.ppu, 0, 0);
   }
 
-  if (g_zenv.ppu->extraLeftRight != 0 || g_zenv.ppu->extraTopBottom != 0 || render_flags & kPpuRenderFlags_Height240)
+  GameHook_FluidUnder();
+  if (g_zenv.ppu->extraLeftRight != 0 || g_zenv.ppu->extraTopBottom != 0 || g_zenv.ppu->farView || render_flags & kPpuRenderFlags_Height240)
     ConfigurePpuSideSpace();
 
   // Indoors: black out the ceiling past a room's walls (hide_space_beyond_walls.c). Asked per frame
@@ -778,7 +779,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
 
   // Tall: hand this frame's per-sprite high Y bit to the PPU so ppu_evaluateSprites can place sprites
   // across the whole pan (OAM Y is only 8-bit). g_oam_y_high was filled by the OAM helpers this frame.
-  if (topBudget) {
+  if (topBudget || g_zenv.ppu->farView) {
     for (int s = 0; s < 128; s++)
       g_zenv.ppu->oamHighY[s] = g_oam_y_high[s];
   }
@@ -835,6 +836,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   GameHook_DimFlashesBegin(g_zenv.ppu);  // undone by the End call after the lines (dim_flashes.h)
   GameHook_HdWeatherBegin(g_zenv.ppu);  // undone by the End call after the lines (hd_weather.h)
   GameHook_LightSceneBegin(g_zenv.ppu, height);  // undone by the End call after the lines (light_scene.h)
+  GameHook_FluidCoverBegin();  // undone by the End call after the lines (fluid/fluid_cover.c)
   GameHook_CorrectedTilesBegin(g_zenv.ppu);  // undone by the End call after the lines (corrected_tiles.h)
   for (int i = 0; i <= height; i++) {
     if (irq_flag && i == GameHook_FileSelectSplitLine() + topBudget) {  // file-select BG3 split, content line shifted down by the top budget
@@ -859,6 +861,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     GameHook_WorldFetchFollowsScroll(i == height);
   }
   GameHook_CorrectedTilesEnd(g_zenv.ppu);
+  GameHook_FluidCoverEnd();
   GameHook_LightSceneEnd(g_zenv.ppu);
   GameHook_HdWeatherEnd(g_zenv.ppu);
   GameHook_DimFlashesEnd(g_zenv.ppu);

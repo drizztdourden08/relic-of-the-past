@@ -10,6 +10,7 @@ export { FEATURES_BY_ID } from './feature-registry/feature-registry.constants';
 export { FEATURES } from './feature-registry/features.constants';
 export type { GbaDifference, GbaGroup, GbaStatus } from './gba-difference.type';
 export { GBA_DIFFERENCES } from './gba-differences.constants';
+export { FLUID_WORLD_MASTER, FLUID_WORLD_PARTS } from './fluid-world/fluid-world-keys.constants';
 export { FLYING_TILE_DESIGNS } from './flying-tiles/flying-tile-designs.constants';
 export { flyingTileDesignsOn } from './flying-tiles/flying-tile-designs-on';
 export { FLYING_TILES_DEFAULTS } from './flying-tiles/flying-tiles.constants';

@@ -1,0 +1,22 @@
+/* @layer bridge-wasm @kind type */
+import type { SecondCore } from '../second-core';
+
+type Rect = { x: number; y: number; width: number; height: number };
+
+type TrueCore = { call: (name: string, ...args: number[]) => number; bytes: () => Uint8Array };
+
+type PictureNow = { parts: number; place: number; rect: Rect; viewX: number; viewY: number; frame: number; isBusy: boolean; isCovered: boolean; story: number };
+
+type Sleeper = {
+  core: SecondCore;
+  place: number | null;
+  pixels: number;
+  frame: number;
+  usedAt: number;
+};
+
+type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void };
+
+type Cover = { sleeper: Sleeper; x: number; y: number };
+
+export type { Cover, FluidHost, PictureNow, Rect, Sleeper, TrueCore };

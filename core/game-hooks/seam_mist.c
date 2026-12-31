@@ -2,6 +2,7 @@
 // The bank of clouds at the foot of Death Mountain (seam_mist.h). It is made of round puffs in a row along the border:
 // every third one lies on the line, the others stand out to both sides, and all of them drift along with the wind.
 #include "game_hooks_internal.h"
+#include "fluid/fluid_state.h"
 #include "seam_colors.h"
 #include "seam_mist.h"
 #include "seam_pieces.h"
@@ -110,7 +111,8 @@ static void ReadCloudColors(int world) {
 void SeamMist_Begin(Ppu *ppu) {
   s_count = 0;
   const int area = ShownArea();
-  if (!SeamColors_IsLand(ppu) || area < 0 || area >= 0x80) return;
+  // The clouds drift, so only the core in play draws them, also over what its copies have laid beside its own area.
+  if (!SeamColors_IsLand(ppu) || Fluid_IsSleeping() || area < 0 || area >= 0x80) return;
   const MistBank *banks = area & kDarkWorld ? kDarkBanks : kLightBanks;
   const int count = area & kDarkWorld ? countof(kDarkBanks) : countof(kLightBanks);
   SeamColors_Corner(ppu, &s_left, &s_top);

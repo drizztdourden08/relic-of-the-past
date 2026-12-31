@@ -89,7 +89,7 @@ static bool RoomDrawsEmptySurround(void) {
 
 // The request is on and the frame shows a room.
 static bool FrameShowsRoom(void) {
-  if (!g_wanted_hide_space_beyond_walls || !player_is_indoors) return false;
+  if (!(g_wanted_hide_space_beyond_walls || Fluid_On(kFluid_Doors | kFluid_Rooms)) || !player_is_indoors) return false;
   int mod = main_module_index;
   if (mod == MODULE_MENU) mod = saved_module_for_menu;
   return mod >= MODULE_PRE_DUNGEON && mod < MODULE_TRIFORCE_ROOM && mod != MODULE_ATTRACT;

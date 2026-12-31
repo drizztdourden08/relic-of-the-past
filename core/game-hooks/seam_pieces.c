@@ -2,6 +2,7 @@
 // Which cells of an area show another word so that its picture goes on over the border (seam_pieces.h).
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
+#include "fluid/fluid_world.h"
 #include "seam_moat.h"
 #include "seam_pieces.h"
 #include "seam_pieces_table.h"
@@ -24,13 +25,8 @@ static int s_cell_count;
 static SeamPiece s_laid[kSeam_MaxLaid];
 static int s_laid_count;
 
-static bool s_is_asked;
-
-// Until the land without borders has its switch (fluid/fluid_world.h), a harness asks here.
-EMSCRIPTEN_KEEPALIVE
-void WasmSeamPiecesSet(int on) { s_is_asked = on != 0; }
-
-bool SeamPieces_On(void) { return s_is_asked && !player_is_indoors; }
+// The bird shows several areas at once too, also with the borders left as they are for walking.
+bool SeamPieces_On(void) { return Fluid_On(kFluid_Land | kFluid_Bird) && !player_is_indoors; }
 
 static void Add(int cell, uint16 was, uint16 word, int laid) {
   if (s_cell_count < kSeam_MaxCells) s_cells[s_cell_count++] = (SeamCell){(uint16)cell, was, word, (int16)laid};

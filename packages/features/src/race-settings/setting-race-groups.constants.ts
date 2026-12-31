@@ -192,6 +192,13 @@ const SETTING_RACE_GROUPS = {
   devNavigationData: 'off',
   allowDebugLogging: 'off',
   vanillaSafe: 'off',
+  fluidWorld: 'off',
+  fluidLand: 'off',
+  fluidDoors: 'off',
+  fluidRooms: 'off',
+  fluidStairs: 'off',
+  fluidBird: 'off',
+  fluidPlaces: 'off',
 
   pathLook: 'own',
   pathColour: 'own',

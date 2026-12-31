@@ -1,0 +1,127 @@
+/* @layer core-game-hooks @kind native */
+// A sleeping copy of the core. The host has copied the whole memory of the true one into it. It decides nothing:
+// it stands in another place, moves what lives there and draws it. A place that was only looked at stands still
+// as the game loads it. A place the player has left lets its enemies walk back to where they began.
+#include "../game_hooks_internal.h"
+#include "src/dungeon.h"
+#include "src/load_gfx.h"
+#include "src/overworld.h"
+#include "src/sprite.h"
+#include "../dev_teleport.h"
+#include "fluid_state.h"
+
+enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2, kSpiralStairs = 0x0e };
+
+static int s_sleep, s_walked;
+
+bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No; }
+
+static void CameraToView(void) {
+  if (player_is_indoors) return;
+  int x, y;
+  Fluid_ViewPlace(&x, &y);
+  int cam_x = clampi(x, ow_scroll_vars0.xstart, ow_scroll_vars0.xend), cam_y = clampi(y, ow_scroll_vars0.ystart, ow_scroll_vars0.yend);
+  BG1HOFS_copy2 += cam_x - BG2HOFS_copy2, BG1VOFS_copy2 += cam_y - BG2VOFS_copy2;
+  BG1HOFS_copy = BG1HOFS_copy2, BG1VOFS_copy = BG1VOFS_copy2;
+  BG2HOFS_copy2 = BG2HOFS_copy = (uint16)cam_x, BG2VOFS_copy2 = BG2VOFS_copy = (uint16)cam_y;
+}
+
+static const FluidLeftSprite *LeftSprite(const FluidLeftPlace *left, int k) {
+  if (sprite_state[k] != kStateAlive || sprite_N_word[k] >= kFluid_OutdoorBlocks) return NULL;
+  for (int i = 0; i < left->count; i++)
+    if (left->sprites[i].block == sprite_N_word[k]) return &left->sprites[i];
+  return NULL;
+}
+
+// The enemy's own code moves its legs; where it stands is the way home. The player is out of its reach.
+static void WalkHome(const FluidLeftPlace *left) {
+  int x[kFluid_Sprites], y[kFluid_Sprites];
+  bool walks[kFluid_Sprites];
+  for (int k = 0; k < kFluid_Sprites; k++) {
+    const FluidLeftSprite *s = LeftSprite(left, k);
+    walks[k] = s != NULL;
+    if (s == NULL) continue;
+    int home_x, home_y;
+    bool there = Fluid_WalkHome(s, s_walked, &x[k], &y[k]);
+    Fluid_HomeOf(s->block, &home_x, &home_y);
+    if (!there) sprite_D[k] = sprite_head_dir[k] = abs(home_x - x[k]) > abs(home_y - y[k]) ? (home_x < x[k]) : 2 + (home_y < y[k]);
+    Sprite_SetX(k, (uint16)x[k]), Sprite_SetY(k, (uint16)y[k]);
+  }
+  Sprite_Main();
+  for (int k = 0; k < kFluid_Sprites; k++)
+    if (walks[k] && sprite_state[k]) Sprite_SetX(k, (uint16)x[k]), Sprite_SetY(k, (uint16)y[k]);
+}
+
+bool GameHook_FluidSleeps(void) {
+  if (s_sleep == kSleep_No) return false;
+  CameraToView();
+  link_x_coord = (uint16)(BG2HOFS_copy2 + kFarAway), link_y_coord = (uint16)(BG2VOFS_copy2 + kFarAway);
+  const FluidLeftPlace *left = s_sleep == kSleep_Left && !player_is_indoors ? Fluid_LeftPlace(overworld_screen_index) : NULL;
+  flag_unk1 = left == NULL;
+  TM_copy &= ~kLayerHud;  // the HUD belongs to the true picture alone
+  if (left != NULL) WalkHome(left);
+  else Sprite_Main();
+  Fluid_ClimbOnOldFloor();
+  return true;
+}
+
+static void FallAsleep(int kind) {
+  s_sleep = kind;
+  s_walked = 0;
+  main_module_index = player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
+  submodule_index = subsubmodule_index = 0;
+  follower_indicator = 0;
+}
+
+// The place the true core stood in when it was copied: its enemies go home from now on. A change of rooms has
+// already named the new one by then.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepHere(int place) {
+  if (place >= kFluid_RoomPlace) {
+    dungeon_room_index = dungeon_room_index2 = (uint16)(place - kFluid_RoomPlace);
+    Fluid_RestoreRoomView();
+  }
+  if (player_is_indoors && submodule_index == kSpiralStairs) SpiralStairs_MakeNearbyWallsHighPriority_Entering();
+  if (!player_is_indoors && Fluid_LeftPlace(overworld_screen_index) == NULL) Fluid_NoteLeaving(overworld_screen_index);
+  FallAsleep(kSleep_Left);
+  return 1;
+}
+
+// Brings this copy to an outdoor area as the game loads it, seen from the corner (x, y) of the picture.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepInArea(int area, int x, int y) {
+  g_wanted_gate_words[0] |= kFeatures0_DeveloperTools;
+  s_sleep = kSleep_No;
+  submodule_index = 0;
+  int code = WasmDevTeleportOverworld(area, -1, -1, 1, kDevTpFlag_KeepSprites);
+  if (code != kDevTp_Ok) return code;
+  Fluid_ViewSet(x, y);
+  FallAsleep(kSleep_Ahead);
+  CameraToView();
+  Sprite_ReloadAll_Overworld();
+  for (int i = 0; i < kFramesToStand; i++) ZeldaRunFrame(0);
+  return kDevTp_Ok;
+}
+
+// One shown frame of the sleeping place, |frames| further on, seen from (x, y); draws it into |pixels|.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepFrame(int x, int y, int frames, uint8 *pixels, int pitch, int flags) {
+  if (s_sleep == kSleep_No) return 0;
+  Fluid_ViewSet(x, y);
+  s_walked += frames;
+  if (frames) ZeldaRunFrame(0);
+  if (pixels != NULL) ZeldaDrawPpuFrame(pixels, (size_t)pitch, (uint32)flags);
+  return 1;
+}
+
+// The map16 words of the place it stands in, 64 by 64.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidSleepGround(void) { return (int)(uintptr_t)dung_bg2; }
+
+// The size of the pictures it draws from now on, in pixels beside and above the original one.
+EMSCRIPTEN_KEEPALIVE
+void WasmFluidSleepBudget(int beside, int above) {
+  g_zenv.ppu->extraLeftRight = (uint16)clampi(beside, 0, kPpuExtraLeftRight);
+  g_zenv.ppu->extraTopBottom = (uint16)clampi(above, 0, kPpuExtraTopBottom);
+  g_oam_wide_budget = g_zenv.ppu->extraLeftRight, g_oam_tall_budget = g_zenv.ppu->extraTopBottom;
+}

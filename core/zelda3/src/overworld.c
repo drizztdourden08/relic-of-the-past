@@ -708,6 +708,7 @@ void ResetAncillaAndCutscene() {  // 829e6e
 }
 
 void Module09_Overworld() {  // 82a475
+  if (GameHook_FluidSleeps()) return;
   kOverworldSubmodules[submodule_index]();
 
   int bg2x = BG2HOFS_copy2;

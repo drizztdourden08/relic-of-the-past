@@ -8,6 +8,7 @@ import { DEV_FEATURES } from './dev.constants';
 import { DIALOG_LANGUAGE_FEATURES } from './dialog-language.constants';
 import { LANGUAGE_GRAPHICS_FEATURES } from './language-graphics.constants';
 import { DISPLAY_FEATURES } from './display.constants';
+import { FLUID_WORLD_FEATURES } from './fluid-world.constants';
 import { GAMEPLAY_FEATURES } from './gameplay.constants';
 import { GAMEPLAY_RULE_FEATURES } from './gameplay-rules.constants';
 import { HOST_QUERY_FEATURES } from './host-query.constants';
@@ -24,6 +25,7 @@ const FEATURES: FeatureDef[] = [
   ...GAMEPLAY_FEATURES,
   ...GAMEPLAY_RULE_FEATURES,
   ...REWARD_RULE_FEATURES,
+  ...FLUID_WORLD_FEATURES,
   ...CUT_CONTENT_FEATURES,
   ...DIALOG_LANGUAGE_FEATURES,
   ...LANGUAGE_GRAPHICS_FEATURES,

@@ -244,6 +244,14 @@ struct Ppu {
   // lock, so they skip the shift. Only read while lockShiftSomeFixed is set, which PpuBeginDrawing clears.
   bool lockShiftSomeFixed;
   uint8_t oamLockFixed[128];
+  // The picture that lies under this one (game-hooks/fluid/fluid_under.c): the gap sentinel takes its colour from
+  // there, NULL leaves it black. |farView| says the sprites carry their full coordinates although the picture
+  // itself is no wider or taller than the original. Set before each frame, not part of a save state.
+  const uint32_t *underPixels;
+  int underWidth, underHeight;
+  bool farView;
+  // The view shift moves the upper background layer too, not only the ground.
+  bool shiftsUpperLayer;
   // While blendSomeSprites is set, color math reaches only the marked slots. PpuBeginDrawing clears it.
   bool blendSomeSprites;
   uint8_t oamBlends[128];

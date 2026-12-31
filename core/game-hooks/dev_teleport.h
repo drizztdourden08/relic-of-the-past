@@ -47,6 +47,9 @@ enum {
   kDevTpFlag_LayerLower = 0x80,   // rooms: put Link on the lower layer
 };
 
+// Brings Link to an overworld screen through the exit loader (dev_teleport_overworld.c).
+int WasmDevTeleportOverworld(int screen, int x, int y, int facing, int flags);
+
 // The area Link stands in, in world pixels: its top-left corner and its size. A room is
 // 512 by 512; an overworld area is one or four screens; a special area follows its own
 // camera limits.

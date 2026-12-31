@@ -1,0 +1,27 @@
+/* @layer bridge-wasm @kind constants */
+const SCREEN = 512;
+const SCREENS_ACROSS = 8;
+
+const LARGE_AREAS: ReadonlySet<number> = new Set([0x00, 0x03, 0x05, 0x18, 0x1b, 0x1e, 0x30, 0x35]);
+
+const AHEAD = 96;
+
+const MOST_FRAMES = 8;
+
+const PIXEL = 4;
+
+const LIGHT_PIXEL = 2;
+const FIGURE_WORDS = 12;
+
+const ACROSS_WORDS: readonly number[] = [4, 5, 9, 10];
+const DOWN_WORDS: readonly number[] = [6, 7, 8];
+
+const MOST_PICTURE_BYTES = 1024 * 544 * PIXEL;
+
+const ROOM_PLACES = 0x1000;
+const ROOMS_ACROSS = 16;
+
+const MOST_AT_ONCE = 8;
+const WORLD_BIT = 0x40;
+
+export { ACROSS_WORDS, AHEAD, DOWN_WORDS, FIGURE_WORDS, LARGE_AREAS, LIGHT_PIXEL, MOST_AT_ONCE, MOST_FRAMES, MOST_PICTURE_BYTES, PIXEL, ROOM_PLACES, ROOMS_ACROSS, SCREEN, SCREENS_ACROSS, WORLD_BIT };

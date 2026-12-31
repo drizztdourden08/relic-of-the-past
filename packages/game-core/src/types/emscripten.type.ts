@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { FluidHost } from '../fluid/places';
 interface EmscriptenFS {
   writeFile(path: string, data: Uint8Array | string): void;
   mkdir(path: string): void;
@@ -11,6 +12,7 @@ interface EmscriptenFS {
 interface EmscriptenModule {
   FS: EmscriptenFS;
   HEAPU8: Uint8Array;
+  fluidHost?: FluidHost;
   ccall(ident: string, returnType: 'number', argTypes: string[], args: unknown[]): number;
   ccall(ident: string, returnType: 'string', argTypes: string[], args: unknown[]): string;
   ccall(ident: string, returnType: string | null, argTypes: string[], args: unknown[]): unknown;
