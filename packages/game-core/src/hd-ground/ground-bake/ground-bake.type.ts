@@ -53,7 +53,7 @@ interface KeptBake {
 
 interface BakeKeeper {
   prepare: (places: readonly GroundPlace[]) => void;
-  shown: (place: GroundPlace) => GroundBake | null;
+  shown: (place: GroundPlace) => Pick<KeptBake, 'ground' | 'bake'> | null;
   dispose: () => void;
 }
 
