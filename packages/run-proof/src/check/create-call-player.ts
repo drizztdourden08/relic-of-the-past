@@ -1,12 +1,8 @@
 /* @layer shared-run @kind logic */
 import type { ProofCore } from '../core/proof-core.type';
 import type { ProofPart } from '../log/proof-log.type';
+import type { CallPlayer } from './create-call-player.type';
 import { repeatCall } from './repeat-call';
-
-interface CallPlayer {
-  upTo: (tick: number) => void;
-  nextTick: () => number;
-}
 
 const createCallPlayer = (core: ProofCore, { calls, blobs }: ProofPart): CallPlayer => {
   let next = 0;

@@ -1,13 +1,11 @@
 /* @layer packages @kind logic */
 import type { RuleHook } from '../box/rules-box.type';
 import { checksumOfFile } from './checksum-of-file';
+import { HOOK_OF_BIT } from './create-hook-dispatcher.constants';
 import { createRulesInPlay } from './create-rules-in-play';
 import { eventsBetween } from './events-between';
-import { HOOK_BITS } from './hook-bits.constants';
 import type { HookDispatcher, HookDispatcherInput, RulesMemory } from './hook-dispatcher.type';
 import { lookAtGame } from './look-at-game';
-
-const HOOK_OF_BIT = new Map((Object.entries(HOOK_BITS) as [RuleHook, number][]).map(([hook, bit]) => [bit, hook]));
 
 const createHookDispatcher = (input: HookDispatcherInput): HookDispatcher => {
   const { game, kept: first, memoryOfFile, onSaved } = input;
