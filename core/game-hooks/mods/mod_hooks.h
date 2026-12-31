@@ -25,7 +25,7 @@ enum {
   kModHook_Music = 1u << 8,   // the song behind a door; about: the entrance
   kModHook_Magic = 1u << 9,   // what an item takes from the meter; about: its row in the cost table
   kModHook_Chest = 1u << 10,  // what a chest holds; about: the room, times 8, plus the chest
-  kModHook_Sprite = 1u << 11, // whether a mod moves a sprite itself; about: its slot
+  kModHook_Sprite = 1u << 11, // whether a mod moves a sprite itself; about: its slot, and its type times 256
   kModHook_All = (1u << 12) - 1,
 };
 

@@ -97,5 +97,5 @@ uint8 Mods_ChestItem(uint16 room, int chest, uint8 item) {
 
 // Only a sprite in play. Its arrival, its fall and its end stay the game's own.
 bool Mods_TakesSprite(int k) {
-  return sprite_state[k] == kSpriteActive && Mods_WantsSprite(sprite_type[k]) && Mods_Ask(kModHook_Sprite, 0, k) != 0;
+  return sprite_state[k] == kSpriteActive && Mods_WantsSprite(sprite_type[k]) && Mods_Ask(kModHook_Sprite, 0, sprite_type[k] << 8 | k) != 0;
 }

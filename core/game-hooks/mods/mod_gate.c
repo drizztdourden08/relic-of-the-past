@@ -26,6 +26,12 @@ uint32 WasmGetModHooks(void) {
   return g_last_frame;
 }
 
+// The game's memory, which the rules read and write from the host. 0 while no mod asked for a place.
+EMSCRIPTEN_KEEPALIVE
+const uint8 *WasmGetModRam(void) {
+  return g_wanted ? g_ram : NULL;
+}
+
 // Whether a mod wants to move the sprites of |type| itself. It counts only with kModHook_Sprite.
 EMSCRIPTEN_KEEPALIVE
 void WasmSetModSprite(int type, int on) {
