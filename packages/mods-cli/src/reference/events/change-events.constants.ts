@@ -1,0 +1,119 @@
+/* @layer packages @kind constants */
+import type { EventEntry } from './event-entry.type';
+
+const CHANGE_EVENTS: Readonly<Record<string, EventEntry>> = {
+  pad: {
+    when: 'At the start of every frame, before the game reads the buttons.',
+    value: 'the held buttons as a sum of bits, see the table of buttons', about: 'always 0', answer: 'the buttons the game reads, as a sum of the same bits',
+    example: `const UP = 0x10;
+const DOWN = 0x20;
+
+defineRules({
+  pad: (_, buttons) => {
+    const rest = buttons & ~(UP | DOWN);
+    return rest | ((buttons & UP) !== 0 ? DOWN : 0) | ((buttons & DOWN) !== 0 ? UP : 0);
+  },
+});`,
+  },
+  hurt: {
+    when: 'When a touch or a shot takes health from the player.',
+    value: 'the health it takes, in eighths of a heart', about: 'always 0', answer: 'the health to take, 0 up to the health the player has',
+    example: `defineRules({
+  hurt: (_, loss) => Math.floor(loss / 2),
+});`,
+  },
+  fall: {
+    when: 'When a fall into a pit or deep water takes health from the player.',
+    value: 'the health it takes, in eighths of a heart', about: 'always 0', answer: 'the health to take, 0 up to the health the player has',
+    example: `defineRules({
+  fall: () => 0,
+});`,
+  },
+  harm: {
+    when: 'When a blow of the player hits a sprite.',
+    value: 'the health it takes from the sprite, in points', about: 'the type of the sprite', answer: 'the points to take, 0 to 248',
+    example: `defineRules({
+  harm: (_, points, type) => (type === 0x41 ? points * 2 : points),
+});`,
+  },
+  drop: {
+    when: 'When a defeated enemy leaves something behind.',
+    value: 'the type of the thing, see the table of drops', about: 'the place in the list the game took it from', answer: 'another type, 0xd8 to 0xe3',
+    example: `defineRules({
+  drop: ({ random }, thing) => (random() < 0.25 ? 0xe3 : thing),
+});`,
+  },
+  walk: {
+    when: 'In every frame in which the player walks on foot.',
+    value: 'the pace in sixteenths of a pixel for each frame. 24 is the usual one, 16 on a slant', about: 'always 0', answer: 'the pace, 0 to 48',
+    example: `defineRules({
+  walk: ({ settings }, pace) => (settings.fast ? pace * 1.5 : pace),
+});`,
+  },
+  magic: {
+    when: 'When an item takes magic. The full meter is 128.',
+    value: 'the magic it takes', about: 'the row of the item: 0 rods, 1 medallions, 2 powder, 4 the red cane, 6 lamp, 8 the blue cane', answer: 'the magic to take, 0 to 128',
+    example: `defineRules({
+  magic: (_, cost, row) => (row === 6 ? 0 : cost),
+});`,
+  },
+  chest: {
+    when: 'When the player opens a chest.',
+    value: 'the number of the item inside, see the table of items', about: 'the room times 8, plus the place of the chest in the room, 0 to 7', answer: 'another item, 0 to 0x4b. Any other number leaves the chest as it is. In a seed the item of the seed always wins',
+    example: `defineRules({
+  chest: (_, item, chest) => {
+    const room = chest >> 3;
+    return room === 0x104 ? 0x46 : item;
+  },
+});`,
+  },
+  price: {
+    when: 'When one of the two sellers without a shelf names a price.',
+    value: 'the price in rupees', about: '0 the seller behind the waterfall, 1 the seller with the bottle', answer: 'the price, 0 to 999',
+    example: `defineRules({
+  price: (_, price) => Math.ceil(price / 2),
+});`,
+  },
+  shop: {
+    when: 'When a shelf in a shop shows its price. The changed price is shown and paid.',
+    value: 'the price in rupees', about: 'the type of the shelf times 256, plus the number of the good', answer: 'the price, 0 to 999. A shelf that a seed filled is not asked',
+    example: `defineRules({
+  shop: (_, price) => Math.floor(price / 2),
+});`,
+  },
+  music: {
+    when: 'When the player goes through an entrance and the game chooses the song behind it.',
+    value: 'the number of the song', about: 'the number of the entrance', answer: 'another song, 1 to 31',
+    example: `defineRules({
+  music: (_, song, entrance) => (entrance === 1 ? 7 : song),
+});`,
+  },
+  song: {
+    when: 'When any song begins, wherever it comes from.',
+    value: 'the number of the song', about: 'always 0', answer: 'another song, 1 to 31',
+    example: `defineRules({
+  song: (_, song) => (song === 2 ? 7 : song),
+});`,
+  },
+  sound: {
+    when: 'When the game plays a sound.',
+    value: 'the number of the sound, 1 to 63', about: 'the channel: 0 the lasting sounds of a place, 1 and 2 single sounds. The same number is another sound on each channel', answer: '0 for silence, else 1 to 63, on channel 0 only 1 to 24. Any other number leaves the sound as it is',
+    example: `defineRules({
+  sound: (_, sound, channel) => (channel === 0 ? 0 : sound),
+});`,
+  },
+  sprite: {
+    when: 'In every frame, for each sprite in play whose type stands in the list `sprites` beside the events.',
+    value: 'always 0', about: 'the type of the sprite times 256, plus its place among the 16 sprites', answer: '1 when your rule moved it: the game then neither moves nor draws it in this frame. 0 leaves it to the game',
+    example: `defineRules({
+  sprites: [0x41],
+  sprite: ({ ram }, _, about) => {
+    const place = about & 0xff;
+    const state = ram.read(0xdd0 + place);
+    return state === 9 && ram.read(0x1a) % 2 === 0 ? 1 : 0;
+  },
+});`,
+  },
+};
+
+export { CHANGE_EVENTS };

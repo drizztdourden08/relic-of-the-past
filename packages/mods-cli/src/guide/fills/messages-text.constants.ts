@@ -1,0 +1,47 @@
+/* @layer packages @kind constants */
+import type { FindingProblem } from '@rotp/mods';
+import type { ProblemKind } from '../../say/said.type';
+
+const SAMPLES: { readonly [K in ProblemKind]: Extract<FindingProblem, { kind: K }> } = {
+  'no-manifest': { kind: 'no-manifest' },
+  'json-syntax': { kind: 'json-syntax', reason: 'comma-too-many', detail: '' },
+  'not-json': { kind: 'not-json', detail: '' },
+  'missing-field': { kind: 'missing-field', field: 'version' },
+  'unknown-field': { kind: 'unknown-field', field: 'autor' },
+  'bad-value': { kind: 'bad-value', field: 'id', detail: '"My Mod"' },
+  'bad-field': { kind: 'bad-field', field: 'access', detail: 'game.rules' },
+  newer: { kind: 'newer', detail: '2.0' },
+  'full-access': { kind: 'full-access' },
+  'wrong-folder': { kind: 'wrong-folder', detail: 'kind-winter' },
+  'unknown-page': { kind: 'unknown-page', detail: 'game' },
+  'too-dark': { kind: 'too-dark', detail: 'primary #102030' },
+  'missing-file': { kind: 'missing-file', detail: 'app.js' },
+  'too-large': { kind: 'too-large', detail: 'app.js' },
+  'not-a-mod': { kind: 'not-a-mod' },
+  damaged: { kind: 'damaged', detail: '' },
+  'bad-file': { kind: 'bad-file', detail: 'read me.pdf' },
+  'bad-content': { kind: 'bad-content', detail: 'This names pack cannot be used. values.en.bow.base: empty' },
+  'bad-picture': { kind: 'bad-picture', detail: 'png' },
+  'unknown-target': { kind: 'unknown-target', detail: 'target-nobody' },
+  'script-syntax': { kind: 'script-syntax', detail: "SyntaxError: expecting ';'" },
+  'script-import': { kind: 'script-import', detail: './help.js' },
+  'script-export': { kind: 'script-export', detail: 'start' },
+  'page-uses-app': { kind: 'page-uses-app' },
+  'app-uses-page': { kind: 'app-uses-page', detail: 'document' },
+  'net-not-asked': { kind: 'net-not-asked', detail: 'https://api.example.com' },
+  'web-closed': { kind: 'web-closed', detail: 'fetch' },
+  'action-not-heard': { kind: 'action-not-heard', detail: 'roll' },
+  'rules-load': { kind: 'rules-load', detail: 'rules.js never called defineRules.' },
+  'rules-unknown': { kind: 'rules-unknown', detail: 'hurtt' },
+  'rules-not-asked': { kind: 'rules-not-asked', detail: 'hurt' },
+  'rules-not-there': { kind: 'rules-not-there', detail: 'hurt' },
+  'rules-stop': { kind: 'rules-stop', hook: 'frame', detail: "TypeError: cannot read property 'x' of undefined" },
+  'rules-heavy': { kind: 'rules-heavy', steps: 42_000, most: 30_000 },
+  'text-missing': { kind: 'text-missing', language: 'de', detail: 'title' },
+  'text-unknown': { kind: 'text-unknown', detail: 'page-title' },
+  'text-not-string': { kind: 'text-not-string', detail: 'title' },
+  'text-language': { kind: 'text-language', detail: 'xx' },
+  'text-not-listed': { kind: 'text-not-listed', detail: 'de' },
+};
+
+export { SAMPLES };

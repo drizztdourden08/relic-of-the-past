@@ -1,0 +1,46 @@
+/* @layer packages @kind constants */
+import type { FieldEntry } from './field-row.type';
+import { COLOUR_WORDS, KEY_WORDS, LABEL_WORDS, SCRIPT_WORDS } from './words.constants';
+
+const ADDS_FIELDS: Readonly<Record<string, FieldEntry>> = {
+  'adds.settings': { about: 'Rows in the settings of the app. The value is kept for each profile.' },
+  'adds.settings[].label': { about: 'The words of the row.', allowed: LABEL_WORDS },
+  'adds.settings[].description': { about: 'A second line below it.', allowed: LABEL_WORDS },
+  'adds.settings[].control': { about: 'What the player moves.' },
+  'adds.settings[].control.kind': { about: '`"switch"` gives `true` or `false`, `"range"` a number, `"choice"` the `value` of one option.' },
+  'adds.settings[].control.min': { about: 'The smallest number.' },
+  'adds.settings[].control.max': { about: 'The largest number.' },
+  'adds.settings[].control.step': { about: 'The distance between two numbers.' },
+  'adds.settings[].control.options': { about: 'The options in their order.' },
+  'adds.settings[].control.options[].value': { about: 'What your code reads when this option is chosen.', allowed: KEY_WORDS },
+  'adds.settings[].control.options[].label': { about: 'The words of the option.', allowed: LABEL_WORDS },
+  'adds.settings[].initial': { about: 'The first value. It has to fit the control: `true` or `false` for a switch, a number from `min` to `max` for a range, the `value` of an option for a choice.' },
+  'adds.settings[].page': { about: 'The settings page the row stands on.', allowed: 'one name from the list of settings pages. Example: `"gameplay"`' },
+  'adds.pages': { about: 'Pages and windows that a script of yours draws. Level `"boxed"` only.' },
+  'adds.pages[].id': { about: 'The name of the page in your code.', allowed: KEY_WORDS },
+  'adds.pages[].title': { about: 'The title the player reads.', allowed: LABEL_WORDS },
+  'adds.pages[].as': { about: '`"page"` is a page in the section of the mod. `"window"` is a window beside the game that the player opens, docks and moves.' },
+  'adds.pages[].script': { about: 'The script that draws it. It exports `draw`.', allowed: SCRIPT_WORDS },
+  'adds.actions': { about: 'Commands. The player finds each one in the search of the app. Level `"boxed"` only.' },
+  'adds.actions[].id': { about: 'The name of the command in your code.', allowed: KEY_WORDS },
+  'adds.actions[].label': { about: 'The words of the command.', allowed: LABEL_WORDS },
+  'adds.actions[].description': { about: 'A second line below it.', allowed: LABEL_WORDS },
+  'adds.actions[].icon': { about: 'An icon of the app. An unknown name shows a box.', allowed: 'small letters, digits and `-`. Example: `"star"`, `"heart"`, `"gift"`, `"map"`, `"clock"`, `"music"`, `"trophy"`, `"flag"`, `"book"`, `"globe"`' },
+  'adds.actions[].opens': { about: 'The `id` of a page of this mod to open. Left out, the command calls the function you gave to `app.actions.on`.', allowed: KEY_WORDS },
+  'adds.actions[].in': { about: 'More places for the command: the menu of the app, the bar at the top.' },
+  'adds.content': { about: 'Packs that lie inside the mod.' },
+  'adds.content[].kind': { about: 'What the pack holds. The ending of `file` has to fit the kind.' },
+  'adds.content[].file': { about: 'The pack.', allowed: 'the path of a file: `.rspr` for `"sprites"`, `.msul` for `"music"`, `.rnames` for `"names"`, `.rhud` for `"hud"`, `.rlang` for `"language"`, `.rsp` for `"character"`' },
+  'adds.colours': { about: 'Colours of the app. Leave out what stays.' },
+  'adds.colours.primary': { about: 'The main colour: buttons, switches, the chosen row.', allowed: COLOUR_WORDS },
+  'adds.colours.secondary': { about: 'The second colour.', allowed: COLOUR_WORDS },
+  'adds.colours.tertiary': { about: 'The third colour.', allowed: COLOUR_WORDS },
+  'adds.colours.gradient-from': { about: 'Where the background of the app begins.', allowed: COLOUR_WORDS },
+  'adds.colours.gradient-to': { about: 'Where the background of the app ends.', allowed: COLOUR_WORDS },
+  'adds.hud': { about: 'Pieces that lie over the HUD the player uses.' },
+  'adds.hud[].id': { about: 'The name of the piece.', allowed: KEY_WORDS },
+  'adds.hud[].file': { about: 'The description of the piece.', allowed: 'the path of a `.json` file. Example: `"hud/count.json"`' },
+  'adds.hud[].at': { about: 'The part of the picture the piece stands in.' },
+};
+
+export { ADDS_FIELDS };

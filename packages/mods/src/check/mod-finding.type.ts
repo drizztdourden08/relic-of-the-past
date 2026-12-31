@@ -12,13 +12,13 @@ type FindingProblem =
   | { kind: 'bad-picture'; detail: string }
   | { kind: 'unknown-page'; detail: string }
   | { kind: 'unknown-target'; detail: string }
-  | { kind: 'unknown-name'; detail: string }
   | { kind: 'script-syntax'; detail: string }
   | { kind: 'script-import'; detail: string }
   | { kind: 'script-export'; detail: string }
   | { kind: 'page-uses-app' }
   | { kind: 'app-uses-page'; detail: string }
   | { kind: 'net-not-asked'; detail: string }
+  | { kind: 'web-closed'; detail: string }
   | { kind: 'action-not-heard'; detail: string }
   | { kind: 'rules-load'; detail: string }
   | { kind: 'rules-unknown'; detail: string }
