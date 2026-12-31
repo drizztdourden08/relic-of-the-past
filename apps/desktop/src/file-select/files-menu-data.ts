@@ -1,14 +1,14 @@
 /* @layer renderer-hud @kind logic */
 import { NO_FILES_PAGE, NO_MAP_PAGE } from '@rotp/hud';
 import type { HudMenuData, Size } from '@rotp/hud';
-import { NO_ENTRY } from './file-select.constants';
+import { NO_ENTRY, START_PAGES } from './file-select.constants';
 import { chosenFile } from './chosen-file';
 import { fileEntries } from './file-entries';
 import { nameListsOf } from './name-lists-of';
 import { startEntries } from './start-entries';
 import type { FilesView } from './file-select.type';
 
-const cursorLine = ({ page, frame }: FilesView): number => (page === 'start-from' ? frame.startChoice : frame.cursor);
+const cursorLine = ({ page, frame }: FilesView): number => (START_PAGES.has(page) ? frame.startChoice : frame.cursor);
 
 const filesMenuData = (view: FilesView, size: Size, scope: Readonly<Record<string, number>>): HudMenuData => {
   const { page, frame, pictures } = view;

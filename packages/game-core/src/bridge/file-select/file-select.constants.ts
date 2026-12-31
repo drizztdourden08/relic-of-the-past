@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-import type { FileSelectPictureKind, NameCellKind } from './file-select.type';
+import type { FileSelectPictureKind, NameCellKind, NewGamePage } from './file-select.type';
 
 const FILES_AT = 16;
 const FILE_VIEW_BYTES = 20;
@@ -26,9 +26,10 @@ const PICTURES: Readonly<Record<FileSelectPictureKind, { which: number; width: n
 
 const COLOR_BYTES = 4;
 const ASKS_SAVED = 0x80;
-const PLACES_MASK = 0x7f;
+const PLACES_MASK = 0x1f;
+const OFFER_BITS: Readonly<Record<NewGamePage, number>> = { question: 0x40, refused: 0x20 };
 
 export {
   ASKS_SAVED, CELL_KINDS, CELL_WORD_MASK, COLOR_BYTES, DEATHS_AT, FILES_AT, FILE_COUNT, FILE_VIEW_BYTES, GRID_CELLS_AT, LETTER_CELL, NOT_FINISHED,
-  PICTURES, PLACES_MASK, SMALL_SIDE, USED_AT,
+  OFFER_BITS, PICTURES, PLACES_MASK, SMALL_SIDE, USED_AT,
 };

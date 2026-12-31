@@ -4,7 +4,8 @@ import { gbaAddressToOffset } from '../../../rom/gba-rom';
 import type { GbaRomReader } from '../../../rom/gba-rom';
 import { readTitleLogo } from './read-title-logo';
 import { readTitlePieces } from './read-title-pieces';
-import { PRESS_START, ROW_BYTES, SWORD, TITLE_COLOUR_ROWS, TITLE_SPRITE_TILES } from './title-source.constants';
+import { readTitleTiles } from './read-title-tiles';
+import { MAKERS_LINE, PRESS_START, ROW_BYTES, SWORD, TITLE_COLOUR_ROWS, TITLE_SPRITE_TILES } from './title-source.constants';
 
 const extractTitleRecord = (rom: GbaRomReader): Buffer => {
   const sprites = decompressGbaLz77(rom, gbaAddressToOffset(TITLE_SPRITE_TILES)).data;
@@ -14,6 +15,7 @@ const extractTitleRecord = (rom: GbaRomReader): Buffer => {
     cells,
     ...readTitlePieces(sprites, SWORD),
     ...readTitlePieces(sprites, PRESS_START),
+    ...readTitleTiles(sprites, MAKERS_LINE),
     ...tiles,
   ]);
 };

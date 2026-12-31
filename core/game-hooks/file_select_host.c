@@ -26,8 +26,6 @@ enum {
   kGridColumns = 32,
   kGridRowsMost = 16,
   kPageRows = 4,
-  kButtonA = 1 << 8,
-  kButtonStart = 1 << 3,
 };
 
 // The cursor and the files a question is about, under the names select_file.c gives these bytes for itself.
@@ -55,8 +53,6 @@ typedef struct NameGridView {
 } NameGridView;
 
 // What a cell of the grid does. A letter carries kCell_Letter and the name word it writes.
-enum { kAsksSaved = 0x80 };
-
 enum {
   kCell_None,
   kCell_Back,
@@ -69,16 +65,10 @@ enum {
 static FileSelectView g_view;
 static NameGridView g_grid;
 static const uint8 *g_latin_grid;
-static bool g_press;
 static uint8 g_last_module, g_last_submodule;
 
-static bool On(void) {
+bool FileSelectHost_On(void) {
   return (enhanced_features2 & kFileSelectHost_Gate) != 0;
-}
-
-static bool ThreePlaces(void) {
-  int message = dialogue_message_index;
-  return message == 0x185 || (message >= 6 && message <= 8);
 }
 
 static bool HoldsGame(int k) {
@@ -100,7 +90,7 @@ static void ReadFile(int k) {
 
 EMSCRIPTEN_KEEPALIVE
 const uint8 *WasmGetFileSelect(void) {
-  if (!On() || ChoiceScreen_IsAsking() || NewGameOffer_IsAsking()) return NULL;
+  if (!FileSelectHost_On() || ChoiceScreen_IsAsking()) return NULL;
   g_view.module = main_module_index;
   g_view.submodule = submodule_index;
   g_view.brightness = INIDISP_copy;
@@ -116,8 +106,7 @@ const uint8 *WasmGetFileSelect(void) {
   g_view.grid_row = selectfile_var5;
   g_view.box = (uint8)NameEntryHost_Cursor();
   g_view.named = selectfile_R16;
-  g_view.start_places = SavedPlace_IsAsking() ? kAsksSaved | 2 : ThreePlaces() ? 3
-                                                                               : 2;
+  g_view.start_places = FileSelectHost_StartLines();
   g_view.start_choice = choice_in_multiselect_box;
   g_view.tile_letters = NameGridLatin_On();
   return (const uint8 *)&g_view;
@@ -152,7 +141,7 @@ void GameHook_NameFileNoteGrid(const int8 *grid) {
 
 EMSCRIPTEN_KEEPALIVE
 const uint8 *WasmGetNameGrid(void) {
-  if (!On()) return NULL;
+  if (!FileSelectHost_On()) return NULL;
   bool kana = SelectUsJaName_On();
   if (!kana && g_latin_grid == NULL) return NULL;
   g_grid.rows = kana ? SelectUsJaName_RowsShown() : kPageRows;
@@ -172,24 +161,11 @@ static bool LineOpen(int line) {
   return false;
 }
 
-static void PointAtPlace(int place) {
-  if (place == choice_in_multiselect_box) return;
-  bool three = ThreePlaces();
-  choice_in_multiselect_box = (uint8)place;
-  dialogue_message_index = (uint16)(place + (three ? 6 : 9));
-  Text_LoadCharacterBuffer();
-  Text_InitVwfState();
-}
-
 // The line under a pointer, counted from 0 as the game counts it. True when the cursor stands on it now.
 EMSCRIPTEN_KEEPALIVE
 int WasmFileSelectPoint(int line) {
-  if (!On() || line < 0) return 0;
-  if (main_module_index == kModule_Start) {
-    if (line >= (ThreePlaces() ? 3 : 2)) return 0;
-    PointAtPlace(line);
-    return 1;
-  }
+  if (!FileSelectHost_On() || line < 0) return 0;
+  if (main_module_index == kModule_Start) return FileSelectHost_PointAtStart(line);
   if (!LineOpen(line)) return 0;
   if (selectfile_R16 != line) sound_effect_2 = 0x20;
   selectfile_R16 = (uint8)line;
@@ -201,7 +177,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmFileSelectPointLetter(int row, int column) {
   bool open = main_module_index == kModule_Name && submodule_index == kName_Ready;
   int rows = SelectUsJaName_On() ? SelectUsJaName_RowsShown() : kPageRows;
-  if (!On() || !open || row < 0 || row >= rows || column < 0 || column >= kGridColumns) return 0;
+  if (!FileSelectHost_On() || !open || row < 0 || row >= rows || column < 0 || column >= kGridColumns) return 0;
   bool turns = row / kPageRows != selectfile_var5 / kPageRows;
   selectfile_var3 = (uint8)column;
   selectfile_var5 = (uint8)row;
@@ -210,19 +186,6 @@ int WasmFileSelectPointLetter(int row, int column) {
   selectfile_var9 = selectfile_var11 = 0;
   if (turns) SelectUsJaName_ShowPage();
   return 1;
-}
-
-EMSCRIPTEN_KEEPALIVE
-int WasmFileSelectPress(void) {
-  g_press = On();
-  return g_press;
-}
-
-int FileSelectHost_Input(int inputs) {
-  if (NameEntryHost_TakeEnd()) inputs |= kButtonStart;
-  if (!g_press) return inputs;
-  g_press = false;
-  return On() ? inputs | kButtonA : inputs;
 }
 
 // True on the questions whose first answer destroys a game.
@@ -235,6 +198,6 @@ void FileSelectHost_FrameEnd(void) {
   bool is_new = main_module_index != g_last_module || submodule_index != g_last_submodule;
   g_last_module = main_module_index;
   g_last_submodule = submodule_index;
-  if (is_new && On() && QuestionDestroys()) selectfile_R16 = 1;
+  if (is_new && FileSelectHost_On() && QuestionDestroys()) selectfile_R16 = 1;
   if (is_new) NameEntryHost_Open();
 }

@@ -17,10 +17,12 @@ const SAMPLE_PICTURES: FilePictures = {
 
 const SAMPLE_FRAME: Omit<FileSelectFrame, 'files'> = {
   module: 1, submodule: 5, brightness: 15, cursor: 0, source: 0, target: 2, lineFiles: [1, 2], erased: 0, gridColumn: 26, gridRow: 0,
-  box: 0, named: 0, startPlaces: 3, asksSavedPlace: false, startChoice: 0, hasTileLetters: false,
+  box: 0, named: 0, startPlaces: 3, asksSavedPlace: false, newGame: null, startChoice: 0, hasTileLetters: false,
 };
+
+const SAMPLE_LINES: Readonly<Record<string, number>> = { 'new-game': 2, 'new-game-refused': 1 };
 
 const KEEP_CURSOR = 1;
 const KEYBOARD_BOX = 4;
 
-export { KEEP_CURSOR, KEYBOARD_BOX, NO_FILE, SAMPLE_FRAME, SAMPLE_HEARTS, SAMPLE_NAMES, SAMPLE_PICTURES, SAMPLE_ROWS };
+export { KEEP_CURSOR, KEYBOARD_BOX, NO_FILE, SAMPLE_FRAME, SAMPLE_HEARTS, SAMPLE_LINES, SAMPLE_NAMES, SAMPLE_PICTURES, SAMPLE_ROWS };

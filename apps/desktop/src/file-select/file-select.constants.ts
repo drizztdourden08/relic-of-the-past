@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind constants */
-import type { FileSelectPictureKind, NameCellKind } from '@rotp/game-core';
+import type { FileSelectPictureKind, NameCellKind, NewGamePage } from '@rotp/game-core';
 import type { HudMenuEntry } from '@rotp/hud';
-import type { FilePictures, NameLists } from './file-select.type';
+import type { FilePictures, FilesPageId, NameLists } from './file-select.type';
 
 const MODULE = { files: 1, copy: 2, erase: 3, name: 4, startFrom: 27 } as const;
 
@@ -28,9 +28,13 @@ const NO_ENTRY: HudMenuEntry = { id: '', numbers: {}, texts: {} };
 
 const NO_NAME: NameLists = { letters: [], boxes: [], numbers: {} };
 
+const NEW_GAME_PAGES: Readonly<Record<NewGamePage, FilesPageId>> = { question: 'new-game', refused: 'new-game-refused' };
+
+const START_PAGES: ReadonlySet<FilesPageId> = new Set(['start-from', 'new-game', 'new-game-refused']);
+
 const START_PLACES: readonly string[] = ['house', 'sanctuary', 'mountain'];
 
 export {
-  EDGE_WIDTH, FILE_KINDS, GAP_WIDTH, GRID_START, LETTER_KIND, MODULE, NOTHING, NO_ENTRY, NO_NAME, NO_PICTURES, PAGE_ROWS,
-  PICTURE_SETTLES, READY_AT, SPACES, SPACE_WIDTH, START_PLACES,
+  EDGE_WIDTH, FILE_KINDS, GAP_WIDTH, GRID_START, LETTER_KIND, MODULE, NEW_GAME_PAGES, NOTHING, NO_ENTRY, NO_NAME, NO_PICTURES, PAGE_ROWS,
+  PICTURE_SETTLES, READY_AT, SPACES, SPACE_WIDTH, START_PAGES, START_PLACES,
 };

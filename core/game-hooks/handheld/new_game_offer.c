@@ -64,6 +64,15 @@ bool NewGameOffer_IsAsking(void) {
   return g_ram[kRam_Offer] >= kOffer_Asked && g_ram[kRam_Offer] <= kOffer_NotKept;
 }
 
+OfferPage NewGameOffer_Page(void) {
+  switch (g_ram[kRam_Offer]) {
+    case kOffer_Asked: return kOfferPage_Question;
+    case kOffer_Waits: return kOfferPage_Waits;
+    case kOffer_NotKept: return kOfferPage_Refused;
+    default: return kOfferPage_None;
+  }
+}
+
 bool NewGameOffer_Asks(void) {
   if (g_ram[kRam_Offer] == kOffer_Passed) {
     g_ram[kRam_Offer] = kOffer_None;

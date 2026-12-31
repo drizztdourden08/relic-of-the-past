@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
-// The logo, the sword and "Press Start" of the handheld version on the game's own title screen, which keeps
-// its steps, its fades and its landscape. Exchanged for the length of a draw (drawn_picture.h).
+// The logo, the sword, "Press Start" and the line of the makers of the handheld version on the game's own
+// title screen, which keeps its steps, its fades and its landscape. Exchanged for the length of a draw
+// (drawn_picture.h).
 #include "drawn_picture.h"
 #include "handheld.h"
 
@@ -26,12 +27,20 @@ enum {
   kLogoColors = 6 * kColors,
   kSwordColors = 128,
   kLineColors = 128 + 7 * kColors,
+  kMakersColors = 128 + 5 * kColors,  // the row of the original's line, which fades
   kBrightest = 31,
   kWingTile = 0x20,
   kLineTile = 0xc0,
   kLineFlags = 0x2f,
   kLineX = 80,
-  kLineY = 158,
+  kLineY = 151,
+  kMakersTiles = 14,
+  kMakersTile = 0xe0,
+  kMakersBlank = kMakersTile + kMakersTiles,
+  kMakersX = 72,   // where the cartridge puts the line on the landscape: on the water, one row above its end
+  kMakersY = 166,
+  kMakersGap = 8,  // the tile that ends the year is followed by a space
+  kBandFrom = 176,  // the black band below the landscape, which holds only the original's line
   kPiece = 16,
   kHiddenFrom = 0xe0,
   kSprites = 128,
@@ -45,6 +54,7 @@ typedef struct TitleRecord {
   uint16 cells[kLogoCells];
   uint16 sword[kSwordPieces][kPieceTiles][kTileWords];
   uint16 line[kLinePieces][kPieceTiles][kTileWords];
+  uint16 makers[kMakersTiles][kTileWords];
   uint16 logo[][kTileWords];
 } TitleRecord;
 
@@ -135,6 +145,36 @@ static void PutLine(Ppu *ppu, const TitleRecord *record) {
   }
 }
 
+static void PutSprite(Ppu *ppu, int slot, int x, int y, int tile) {
+  int shift = (slot & 7) * 2;
+  ppu->oam[slot * 2] = (uint16)(x | y << 8);
+  ppu->oam[slot * 2 + 1] = (uint16)(tile | kLineFlags << 8);
+  ppu->oam[0x100 + (slot >> 3)] &= (uint16)~(3 << shift);
+}
+
+// The sprites of the original's line carry the cartridge's, which is one letter longer. It comes and goes with it.
+static void PutMakers(Ppu *ppu, const TitleRecord *record) {
+  int spare = -1, placed = 0;
+  for (int slot = 0; slot < kSprites; slot++) {
+    int y = ppu->oam[slot * 2] >> 8;
+    if (y >= kHiddenFrom) spare = slot;
+    if (y < kBandFrom || y >= kHiddenFrom)
+      continue;
+    bool is_letter = placed < kMakersTiles;
+    PutSprite(ppu, slot, kMakersX + placed * 8 + (placed >= kMakersGap ? 8 : 0), kMakersY, is_letter ? kMakersTile + placed : kMakersBlank);
+    placed++;
+  }
+  if (placed == 0)
+    return;
+  for (; placed < kMakersTiles && spare >= 0; placed++, spare--) {
+    while (spare >= 0 && ppu->oam[spare * 2] >> 8 < kHiddenFrom) spare--;
+    if (spare >= 0) PutSprite(ppu, spare, kMakersX + placed * 8 + 8, kMakersY, kMakersTile + placed);
+  }
+  uint16 *tiles = &ppu->vram[(ppu->objTileAdr2 + kMakersTile * kTileWords) & 0x7fff];
+  memcpy(tiles, record->makers, sizeof(record->makers));
+  memset(tiles + kMakersTiles * kTileWords, 0, kTileWords * sizeof(uint16));
+}
+
 void TitlePicture_Draw(struct Ppu *ppu) {
   int logo_tiles = 0;
   const TitleRecord *record = Record(&logo_tiles);
@@ -149,6 +189,7 @@ void TitlePicture_Draw(struct Ppu *ppu) {
   }
   PutSword(ppu, record);
   PutColors(&ppu->cgram[kSwordColors], record->colors[2], BrightnessOf(&before[kSwordColors]));
+  PutMakers(ppu, record);
   PutLine(ppu, record);
-  PutColors(&ppu->cgram[kLineColors], record->colors[3], kBrightest);
+  PutColors(&ppu->cgram[kLineColors], record->colors[3], BrightnessOf(&before[kMakersColors]));
 }

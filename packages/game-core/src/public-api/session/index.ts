@@ -30,10 +30,11 @@ export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, was
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export {
   answerNewGame, letterOfWord, lettersOfWords, nameEntry, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmFileSelectRuns,
-  wasmGetFileSelect, wasmGetFileSelectPicture, wasmGetFileSelectRun, wasmGetNameGrid,
+  wasmFileSelectShown, wasmGetFileSelect, wasmGetFileSelectPicture, wasmGetFileSelectRun, wasmGetNameGrid,
 } from '../../bridge/file-select';
 export type {
-  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, SaveFileView,
+  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, NewGamePage,
+  SaveFileView,
 } from '../../bridge/file-select';
 export { wasmGetHeroPose } from '../../bridge/hero-pose';
 export type { HeroPoseKind, HeroPosePicture } from '../../bridge/hero-pose';
