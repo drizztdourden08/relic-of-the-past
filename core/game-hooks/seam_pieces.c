@@ -2,6 +2,7 @@
 // Which cells of an area show another word so that its picture goes on over the border (seam_pieces.h).
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
+#include "seam_moat.h"
 #include "seam_pieces.h"
 #include "seam_pieces_table.h"
 
@@ -12,9 +13,6 @@ enum {
   kColorsInRow = 16,
   kAreaPyramid = 0x5b,
   kAreaSkullWoods = 0x40,
-  // The moat of the Pyramid ends at the backdrop in the upper rows. The two rows below it are its pattern.
-  kMoat_Rows = 20,
-  kMoat_Columns = 10,
   // The trees of the Skull Woods whose feet stand in the area below have the palette row of that area.
   kTree_Rows = 6,
   kTree_NeighborPalette = 0x1000,
@@ -56,13 +54,12 @@ static void FindPieces(const SeamArea *area, const uint16 *map, int across, int 
 }
 
 static void FindMoat(const uint16 *map, int across, int down) {
-  if (across < kSeam_Side || down < kMoat_Rows + 2) return;
-  const uint16 backdrop = map[0];
-  for (int y = 0; y < kMoat_Rows; y++) {
-    for (int i = 0; i < 2 * kMoat_Columns; i++) {
-      const int x = i < kMoat_Columns ? i : kSeam_Side - 2 * kMoat_Columns + i;
-      if (map[y * across + x] == backdrop) Add(y * kSeam_Side + x, backdrop, map[(kMoat_Rows + (y & 1)) * across + x], -1);
-    }
+  if (across < kSeam_Side || down < kSeamMoat_Rows + 2) return;
+  const uint16 backdrop = map[kSeam_Side / 2];
+  for (int cell = 0; cell < kSeamMoat_Rows * kSeam_Side; cell++) {
+    const int x = cell % kSeam_Side, y = cell / kSeam_Side;
+    const uint16 word = SeamMoat_Word(map, across, x, y);
+    if (word != 0 && map[y * across + x] == backdrop) Add(cell, backdrop, word, -1);
   }
 }
 

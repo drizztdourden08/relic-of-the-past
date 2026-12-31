@@ -6,6 +6,7 @@
 #include "seam_pieces_desert.h"
 #include "seam_pieces_land.h"
 #include "seam_pieces_skull.h"
+#include "seam_pieces_woods.h"
 
 typedef struct SeamArea {
   uint8 area;
@@ -17,6 +18,7 @@ typedef struct SeamArea {
 static const SeamArea kSeamAreas[] = {
   {0x00, PIECES(kPieces00)},
   {0x03, PIECES(kPieces03)},
+  {0x0a, PIECES(kPieces0A)},
   {0x10, PIECES(kPieces10)},
   {0x16, PIECES(kPieces16)},
   {0x17, PIECES(kPieces17)},
@@ -30,6 +32,7 @@ static const SeamArea kSeamAreas[] = {
   {0x3a, PIECES(kPieces3A)},
   {0x40, PIECES(kPieces40)},
   {0x43, PIECES(kPieces43)},
+  {0x4a, PIECES(kPieces0A)},
   {0x50, PIECES(kPieces10)},
   {0x56, PIECES(kPieces16)},
   {0x57, PIECES(kPieces17)},
