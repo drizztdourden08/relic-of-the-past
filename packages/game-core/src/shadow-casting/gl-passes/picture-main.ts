@@ -115,9 +115,11 @@ void main() {
     mask = uvec2(1u, 0u);
     wet = u_doors.x > 0.5 ? waterPlace(area, low, high) : vec2(-1.0);
   }
+  vec3 drawn = art;
+  if (!isBeyond && !isGone && mask.r < 3u) art = groundLaid(art, area);
   vec4 paint = wet.x >= 0.0 ? texture(u_paint, wet / u_frame) : vec4(0.0);
   art = mix(art, paint.rgb, paint.a);
-  vec3 plain = art;
+  vec3 plain = mix(drawn, paint.rgb, paint.a);
   vec3 color;
   if (mask.r == 5u) {
     color = art * art * u_shadeColor;
