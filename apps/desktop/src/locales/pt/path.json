@@ -27,6 +27,7 @@
   "news.screens": "{count, plural, one {Falta # tela} other {Faltam # telas}}",
   "news.fly": "Voe daqui: {place}",
   "news.not-yet": "Você ainda não consegue chegar lá.",
+  "news.needs-trick": "É preciso um truque: {tricks}",
   "news.hidden": "Ainda há algo escondido aqui.",
   "news.hidden.bomb": "Há algo escondido aqui. Uma bomba abre.",
   "news.hidden.break": "Há algo escondido aqui. Uma bomba abre, ou uma investida.",

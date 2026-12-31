@@ -203,7 +203,7 @@ interface PictureLight {
 interface Dust {
   program: WebGLProgram;
   seeds: WebGLBuffer;
-  place: number;
+  place: () => number;
   at: (name: string) => WebGLUniformLocation | null;
 }
 

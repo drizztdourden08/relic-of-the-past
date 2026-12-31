@@ -12,7 +12,7 @@
   "screen.data.msu": "トラック, 音, 音楽パック, 編集, 音楽, 曲, サウンドトラック, おんがく, MSU Studio, msu music soundtrack pcm tracks sounds",
   "screen.game.contributing": "開発者, 手伝う, 貢献, ログ, デバッグ, アカウント, Sanctuary, Contributing, developer debug logs sanctuary account contributor",
   "setting.developerToolsEnabled": "開発, デバッグ, ツール, デベロッパー, Developer Mode, developer mode debug instrumentation transition event hook navigation auto flood",
-  "setting.experimentalFeaturesEnabled": "実験, ベータ, 開発中, 未完成, プレビュー, テスト, Experimental Features, experimental unfinished hud layout gba archipelago online",
+  "setting.experimentalFeaturesEnabled": "実験, ベータ, 開発中, 未完成, プレビュー, テスト, Experimental Features, experimental unfinished hud layout archipelago online",
   "setting.devNavigationData": "ナビ, 部屋, グリッド, マップ, シミュレーター, 開発者, Navigation Data, navigation room grid sprite flood fill simulator data reads widget",
   "setting.sanctuaryAccount": "ログイン, サインイン, ユーザー, デバイスコード, 接続, 報告, Sanctuary account, sanctuary account sign in hub contributor device code reports",
   "setting.allowDebugLogging": "ログ, 記録, エラー報告, クラッシュ, 不具合, パフォーマンス, Allow debugging logs tracking, debug logs tracking report crash performance capture titlebar floating button contributor",
