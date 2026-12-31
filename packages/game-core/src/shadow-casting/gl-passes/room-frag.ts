@@ -65,7 +65,7 @@ ${RECEIVE}
 ${FEET}
 vec3 lampsAt(vec2 area, vec3 more) {
   float flicker = mix(0.95 + 0.03 * sin(u_time * 9.0) + 0.02 * sin(u_time * 23.0 + 1.7), 0.95, u_sway);
-  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 4.0 * texture(u_live, v_at / u_frame).a * flicker + more) * u_lampShare;
+  return max(vec3(0.0), texture(u_lamps, area / u_size).rgb * 4.0 * texture(u_live, v_at / u_frame).a * flicker * u_flames + more) * u_lampShare;
 }
 
 vec3 softly(vec3 light) {

@@ -5,6 +5,8 @@ import { weatherNow } from '../../hd-weather/weather-now';
 import type { LandBuilder } from '../../land-builder';
 import type { CoreRoom } from '../core-frame';
 import { createClock, nightShare, storyHour } from '../day-cycle';
+import { createFireAir } from '../../real-fire';
+import type { FireAir } from '../../real-fire';
 import { flameClock } from '../flame-sway';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
@@ -25,7 +27,7 @@ import { roomHour } from './room-hour';
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
   const places = createLivePlaces(renderer, builder);
-  const mixer = createLightMixer(), clock = createClock();
+  const mixer = createLightMixer(), clock = createClock(), airNow = createFireAir();
   const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() });
 
   const follow = ({ project, core, time }: LiveFrame): void => {
@@ -43,6 +45,9 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     state.strength = 0;
     places.clear();
   };
+
+  const airOf = ({ core: { mainModule }, view: { left, top, width, height }, time }: LiveFrame): FireAir =>
+    airNow({ time, mainModule, middle: [left + width / 2, top + height / 2] });
 
   const drawInside = (frame: LiveFrame, room: CoreRoom): LitWhere => {
     leaveOutside();
@@ -72,7 +77,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       if (state.strength > 0 && mood) {
         state.mood = mood;
         const night = nightShare(state.shownHour ?? state.hour), clouded = cloudedMood(mood, weatherNow.at(frame.time).gloom);
-        renderer.render(outsideFrame(frame, clouded, { state, places: places.list(), mixed: mixer.mix({ ...frame, night }) }));
+        renderer.render(outsideFrame(frame, clouded, { state, air: airOf(frame), places: places.list(), mixed: mixer.mix({ ...frame, night }) }));
         return 'outside';
       }
       renderer.clear();

@@ -16,6 +16,9 @@ uniform vec2 u_view;
 uniform vec2 u_frame;
 uniform float u_time;
 uniform float u_strength;
+uniform vec2 u_trail[9];
+uniform float u_lean;
+uniform float u_tall;
 
 float hash(vec2 at) { return fract(sin(dot(at, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -23,6 +26,12 @@ float noise(vec2 at) {
   vec2 cell = floor(at), part = fract(at);
   part = part * part * (3.0 - 2.0 * part);
   return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), part.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), part.x), part.y);
+}
+
+vec2 driftOf(float seconds) {
+  float at = clamp(seconds / 0.4, 0.0, 7.999);
+  int low = int(at);
+  return mix(u_trail[low], u_trail[low + 1], fract(at)) * vec2(1.0, -1.0);
 }
 
 vec2 local(vec2 way) {
@@ -36,13 +45,13 @@ vec2 local(vec2 way) {
 float tongue(vec2 at, float middle, float wide, float tall, float seed) {
   float up = at.y / tall;
   if (up < 0.0 || up > 1.0) return -1.0;
-  float bend = v_hot.w * up * up * 1.1 + (noise(vec2(seed * 31.0, at.y * 0.16 - u_time * 3.1)) - 0.5) * 3.4 * up;
+  float bend = (v_hot.w * 1.1 + u_lean) * up * up + (noise(vec2(seed * 31.0, at.y * 0.16 - u_time * 3.1)) - 0.5) * 3.4 * up;
   float side = wide * (0.74 + 0.26 * smoothstep(0.0, 0.14, up)) * pow(1.0 - up, 0.72) * (0.72 + 0.5 * noise(vec2(seed * 7.0 + at.x * 0.2, at.y * 0.28 - u_time * 5.2)));
   return 1.0 - abs(at.x - middle - bend) / max(side, 0.35) - up * 0.18;
 }
 
 float heatOf(vec2 at, float size) {
-  float seed = v_root.w, wide = v_shape.x * (0.45 + 0.55 * size), tall = v_shape.y * size * (0.94 + 0.12 * mod(v_warm.w, 10.0));
+  float seed = v_root.w, wide = v_shape.x * (0.45 + 0.55 * size), tall = v_shape.y * size * u_tall * (0.94 + 0.12 * mod(v_warm.w, 10.0));
   if (wide < 3.5) return tongue(at, 0.0, wide, tall * (0.86 + 0.28 * noise(vec2(seed * 53.0, u_time * 2.3))), seed);
   float best = tongue(at, 0.0, wide * 0.72, tall * (0.8 + 0.3 * noise(vec2(seed * 53.0, u_time * 1.9))), seed);
   best = max(best, tongue(at, -wide * 0.5, wide * 0.52, tall * (0.34 + 0.42 * noise(vec2(seed * 17.0 + 3.0, u_time * 2.6))), seed + 0.31));
@@ -50,7 +59,7 @@ float heatOf(vec2 at, float size) {
 }
 
 float coreAt(vec2 at, float size) {
-  float wide = v_shape.x * (0.45 + 0.55 * size), tall = v_shape.y * size;
+  float wide = v_shape.x * (0.45 + 0.55 * size), tall = v_shape.y * size * u_tall;
   float flick = noise(vec2(v_root.w * 71.0, u_time * 3.3));
   return tongue(at - vec2((flick - 0.5) * wide * 0.3, 0.0), 0.0, wide * 0.5, tall * (0.3 + 0.24 * flick), v_root.w + 0.13);
 }
@@ -60,18 +69,24 @@ float sparkAt(vec2 at, float size) {
     float own = float(one) * 0.37 + v_root.w, turn = u_time * (0.42 + 0.17 * fract(own * 7.3)) + own * 5.0;
     float life = fract(turn), pick = hash(vec2(floor(turn), own));
     if (pick < 0.45) continue;
-    vec2 spark = vec2((pick - 0.72) * v_shape.x * 2.4 + sin(life * 7.0 + own * 40.0) * 1.6 + v_hot.w * life * 2.0, v_shape.y * (0.45 + 1.0 * life));
+    vec2 spark = vec2((pick - 0.72) * v_shape.x * 2.4 + sin(life * 7.0 + own * 40.0) * 1.6 + v_hot.w * life * 2.0, v_shape.y * (0.45 + 1.0 * life)) + driftOf(life * 1.9) * 0.8;
     if (all(equal(floor(at), floor(spark)))) return (1.0 - life * life) * size;
   }
   return 0.0;
 }
 
+float smokeWay(float up) {
+  return sin(up * 3.84 - u_time * 1.3 + v_root.w * 6.0) * (1.0 + 2.2 * up) + v_hot.w * up * 2.5 + driftOf(up * 3.0).x * 0.8 + u_lean * 0.6;
+}
+
 float smokeAt(vec2 at, float size) {
   float up = (at.y - v_shape.y * 0.85) / 24.0;
+  up = (at.y - driftOf(clamp(up, 0.0, 1.0) * 3.0).y * 0.7 - v_shape.y * 0.85) / 24.0;
   if (up < 0.0 || up > 1.0) return 0.0;
-  float drift = sin(at.y * 0.16 - u_time * 1.3 + v_root.w * 6.0) * (1.0 + 2.2 * up) + v_hot.w * up * 2.5;
-  float puff = noise(vec2((at.x - drift) * 0.42, at.y * 0.24 - u_time * 1.9)) - abs(at.x - drift) / (2.4 + 3.6 * up);
-  return step(0.12, puff) * (1.0 - up) * 0.3 * size * floor(v_warm.w / 10.0) / 4.0;
+  float way = smokeWay(up), slope = (smokeWay(up + 0.06) - way) / 1.44;
+  float away = abs(at.x - way) / sqrt(1.0 + slope * slope);
+  float puff = noise(vec2((at.x - way) * 0.42 + slope * 0.6, at.y * 0.24 - u_time * 1.9)) - away / (2.2 + 3.4 * up);
+  return step(0.1, puff) * (1.0 - up) * 0.36 * size * floor(v_warm.w / 10.0) / 4.0;
 }
 
 vec4 fireColor(float heat, float core) {

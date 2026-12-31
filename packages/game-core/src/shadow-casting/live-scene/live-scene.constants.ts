@@ -15,6 +15,7 @@ const LONGEST_COVER_MS = 2500;
 const HURRY_MS = 45;
 const FADE_PER_MS = 1 / 260;
 const LOOK_EVERY_FRAMES = 6;
+const BRIGHTENING_STEP = 0x0a;
 const LOOK_AHEAD_FRAMES = 15;
 const LANDS_AHEAD = 2;
 const MOST_CHANGED = 400;
@@ -30,7 +31,7 @@ const ROOM_MODULES: ReadonlySet<number> = new Set([DUNGEON_MODULE, 0x11]);
 const ROOM_GRID = 16;
 const PLAYED_MODULES: ReadonlySet<number> = new Set([0x07, 0x09, 0x0b]);
 const EMPTY_ROOM: RoomState = {
-  index: NO_AREA, words: null, seen: null, colors: null, before: null, scene: null, added: [], lampMark: 0, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
+  index: NO_AREA, words: null, seen: null, colors: null, before: null, scene: null, added: [], fires: [], burnt: null, lampMark: 0, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
 };
 
 const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, nightAlone: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };
@@ -51,7 +52,7 @@ const CLOUDED = { sun: 0.9, spread: 0.2, grey: '#9aa6b4', tint: 0.6, saturation:
 const OVERCAST_STEPS = 16;
 
 export {
-  AREA_GRID, AREA_PX, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS,
+  AREA_GRID, AREA_PX, BRIGHTENING_STEP, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRY_STAGE, DUNGEON_MODULE, EMPTY_ROOM, FADE_PER_MS,
   FIRST_SCROLL_STEP, FULL_MOON, FULL_SUN, HOUR_STEPS, HURRY_MS, IRIS_MODULES, LANDS_AHEAD, LAST_SCROLL_STEP,
   LIT_MODULES, LOADING_STEPS, LONGEST_COVER_MS, LONGEST_STEP_MS, LOOK_AHEAD_FRAMES, LOOK_EVERY_FRAMES, MOST_CARRIED, MOST_CHANGED, NO_AREA,
   NO_DAY, NO_ROOM_BASE, NO_SUN, OVERCAST_STEPS, PANE_TINT, PAUSE_MODULE, PLAYED_MODULES, RAIN_LIFT, 

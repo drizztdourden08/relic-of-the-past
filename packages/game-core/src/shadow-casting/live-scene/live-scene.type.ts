@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { FireAir, FireSpot } from '../../real-fire';
 import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
@@ -44,6 +45,7 @@ interface PastRoom {
   index: number;
   words: Uint16Array | null;
   scene: LightScene;
+  fires: readonly FireSpot[];
 }
 
 interface LiveRoom {
@@ -59,6 +61,8 @@ interface RoomState {
   before: PastRoom | null;
   scene: LightScene | null;
   added: readonly AddedLamp[];
+  fires: readonly FireSpot[];
+  burnt: Uint16Array | null;
   lampMark: number;
   base: GroundBase | null;
   coming: RoomStep | null;
@@ -124,6 +128,7 @@ interface RoomParts {
 interface OutsideParts {
   state: LiveState;
   places: readonly LivePlace[];
+  air: FireAir;
   mixed: MixedLights;
 }
 

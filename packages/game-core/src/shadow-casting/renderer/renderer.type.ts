@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { BurningFire } from '../../real-fire';
+import type { BurningFire, FireAir } from '../../real-fire';
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { FlameNow } from '../flame-sway';
 import type { Layer } from '../gl-passes';
@@ -78,6 +78,7 @@ interface LightFrame {
   room?: RoomLook;
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
+  air?: FireAir;
   weather: FrameWeather;
   clock: FrameClock;
   flame: FlameNow;

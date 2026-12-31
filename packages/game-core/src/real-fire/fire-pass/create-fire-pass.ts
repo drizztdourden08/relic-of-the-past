@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { createProgram } from '../../webgl/gl-helpers';
 import type { FlameNow } from '../../shadow-casting/flame-sway';
+import type { FireAir } from '../fire-air';
 import type { BurningFire } from '../real-fire.type';
 import { FIRE_FRAG } from './fire-frag';
 import { fireList } from './fire-list';
-import { CORNERS, CORNER_LIST, FIRE_FIELDS, FIRE_FLOATS, FLOAT_BYTES, PASS_LABEL, STEPS_PER_SECOND } from './fire-pass.constants';
+import { CALM_PACE, CORNERS, CORNER_LIST, FIRE_FIELDS, FIRE_FLOATS, FLOAT_BYTES, PASS_LABEL, STEPS_PER_SECOND } from './fire-pass.constants';
 import { FIRE_VERT } from './fire-vert';
 
 interface FireDraw {
@@ -16,12 +17,15 @@ interface FireDraw {
   corner: readonly [left: number, top: number];
   view: { width: number; height: number };
   strength: number;
+  air: FireAir;
 }
 
 interface FirePass {
   draw: (draw: FireDraw) => void;
   dispose: () => void;
 }
+
+const paceOf = ({ amount }: FlameNow): number => (amount > 0 && amount < 1 ? CALM_PACE : 1);
 
 const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
   const program = createProgram(gl, FIRE_VERT, FIRE_FRAG, PASS_LABEL);
@@ -43,7 +47,7 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
   }
   gl.bindVertexArray(null);
 
-  const fill = ({ flame, picture, mask, casts, corner: from, view, strength }: FireDraw): void => {
+  const fill = ({ flame, picture, mask, casts, corner: from, view, strength, air }: FireDraw): void => {
     for (const [unit, [name, texture]] of ([['u_picture', picture], ['u_mask', mask]] as const).entries()) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -52,8 +56,11 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
     gl.uniform4fv(place('u_cast'), casts);
     gl.uniform2f(place('u_view'), ...from);
     gl.uniform2f(place('u_frame'), view.width, view.height);
-    gl.uniform1f(place('u_time'), Math.floor(flame.time * STEPS_PER_SECOND) / STEPS_PER_SECOND);
+    gl.uniform1f(place('u_time'), Math.floor(flame.time * paceOf(flame) * STEPS_PER_SECOND) / STEPS_PER_SECOND);
     gl.uniform1f(place('u_strength'), strength);
+    gl.uniform2fv(place('u_trail'), air.trail);
+    gl.uniform1f(place('u_lean'), air.lean);
+    gl.uniform1f(place('u_tall'), air.tall);
   };
 
   return {
