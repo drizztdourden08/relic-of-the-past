@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind data */
 const PIXEL_FIRE_GLSL = `vec4 pixelSparks(vec2 at) {
   int row = int(v_root.w);
-  for (int one = 0; one < SPARKS && row >= 0; one += 1) {
-    vec4 spark = texelFetch(u_pieces, ivec2(PIECES * 2 + one, row), 0);
+  for (int one = 0; one < u_counts.y && row >= 0; one += 1) {
+    vec4 spark = texelFetch(u_pieces, ivec2(u_counts.x * 2 + one, row), 0);
     if (spark.z <= 0.0 || spark.w < 0.3) continue;
     vec2 way = floor(at) - floor(spark.xy);
     if (way == vec2(0.0)) return vec4(tinted(spark.w > 0.62 ? vec3(1.0, 0.8, 0.3) : vec3(0.94, 0.47, 0.17)), 1.0);

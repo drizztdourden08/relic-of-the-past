@@ -21,6 +21,8 @@ uniform float u_time;
 uniform float u_strength;
 uniform float u_iris;
 uniform float u_modern;
+uniform float u_simple;
+uniform ivec2 u_counts;
 
 float hash(vec2 at) { return fract(sin(dot(at, vec2(127.1, 311.7))) * 43758.5453); }
 

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { createProgram } from '../../webgl/gl-helpers';
 import type { FlameNow } from '../../shadow-casting/flame-sway';
+import { FULL_SET, setCounts, SMALL_SET } from '../pieces';
 import { createFireCorners } from './create-fire-corners';
 import type { FireDraw, FirePass } from './create-fire-pass.type';
 import { FIRE_FRAG } from './fire-frag';
@@ -21,11 +22,15 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
   const program = createProgram(gl, FIRE_VERT, FIRE_FRAG, PASS_LABEL);
   if (!program) return null;
   const { list, corners, shape } = createFireCorners(gl, program);
-  const place = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
+  const places = new Map<string, WebGLUniformLocation | null>();
+  const place = (name: string): WebGLUniformLocation | null => {
+    if (!places.has(name)) places.set(name, gl.getUniformLocation(program, name));
+    return places.get(name) ?? null;
+  };
 
   const living = piecesTexture(gl);
 
-  const fill = ({ picture, mask, casts, corner: from, view, drawn, strength, isIris, isModern }: FireDraw, time: number): void => {
+  const fill = ({ picture, mask, casts, corner: from, view, drawn, strength, isIris, isModern, isSimple }: FireDraw, time: number): void => {
     for (const [unit, [name, texture]] of ([['u_picture', picture], ['u_mask', mask], ['u_pieces', living.texture]] as const).entries()) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -37,15 +42,18 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
     gl.uniform4f(place('u_drawn'), ...drawn);
     gl.uniform1f(place('u_time'), time);
     gl.uniform1f(place('u_modern'), isModern ? 1 : 0);
+    gl.uniform1f(place('u_simple'), isSimple ? 1 : 0);
+    const { pieces, sparks } = setCounts(isSimple ? SMALL_SET : FULL_SET);
+    gl.uniform2i(place('u_counts'), pieces, sparks);
     gl.uniform1f(place('u_iris'), isIris ? 1 : 0);
     gl.uniform1f(place('u_strength'), strength);
   };
 
   return {
     draw: (draw) => {
-      const time = timeOf(draw), made = fireList(seenFires(draw), draw.flame, { air: draw.air, time });
+      const time = timeOf(draw), set = draw.isSimple ? SMALL_SET : FULL_SET, made = fireList(seenFires(draw), draw.flame, { air: draw.air, time, set });
       if (made.rows.length === 0) return;
-      living.fill(made);
+      living.fill(made, setCounts(set).texels);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       gl.useProgram(program);

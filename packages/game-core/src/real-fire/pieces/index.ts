@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind barrel */
 export { firePieces } from './fire-pieces';
 export { shareOf } from './share-of';
-export { PIECE_COUNT, ROW_TEXELS, SPARKS } from './pieces.constants';
-export type { PieceFire } from './pieces.type';
+export { setCounts } from './set-counts';
+export { FULL_SET, SMALL_SET } from './pieces.constants';
+export type { PieceSet } from './pieces.type';

@@ -17,6 +17,14 @@ interface PieceKind {
   rest: number;
 }
 
+interface PieceSet {
+  hearts: number;
+  bodies: PieceKind;
+  wisps: PieceKind;
+  smokes: PieceKind;
+  sparks: PieceKind;
+}
+
 interface Life {
   age: number;
   seconds: number;
@@ -27,4 +35,4 @@ type Piece = readonly [x: number, y: number, across: number, along: number, heat
 
 type Spark = readonly [x: number, y: number, size: number, light: number];
 
-export type { Life, Piece, PieceFire, PieceKind, Spark };
+export type { Life, Piece, PieceFire, PieceKind, PieceSet, Spark };
