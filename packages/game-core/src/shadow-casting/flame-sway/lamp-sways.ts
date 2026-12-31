@@ -6,7 +6,7 @@ import type { FlameNow, Sway } from './flame-sway.type';
 import { phaseOf } from './phase-of';
 import { swayOf } from './sway-of';
 
-const nameOf = ({ x, y, hours }: SceneLamp): string => (hours ? String(hours.seed) : `${x.toFixed(0)},${y.toFixed(0)}`);
+const nameOf = ({ x: ownX, y: ownY, at: [x, y] = [ownX, ownY], hours }: SceneLamp): string => (hours ? String(hours.seed) : `${x.toFixed(0)},${y.toFixed(0)}`);
 
 const coalSway = (coals: string, flame: FlameNow): Sway => {
   const { glow, lift } = coalsNow(flame, phaseOf(coals));

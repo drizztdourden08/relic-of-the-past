@@ -2,6 +2,9 @@
 import { areaRect } from '../places/area-rect';
 import { MOST_PICTURE_BYTES, SCREEN } from '../places/places.constants';
 import type { LandPicturesOptions } from './create-land-pictures.type';
+import { copyTiles } from '../../land-builder/copy-tiles';
+import { tilesOfCore } from '../../shadow-casting/core-frame/tiles-of-core';
+import { placeSources } from '../place-tiles';
 import { drawArea } from './draw-area';
 import { ABOVE, BESIDE } from './land-pictures.constants';
 import type { LandPicture, LandPictures } from './land-pictures.type';
@@ -28,10 +31,13 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
     second.call('WasmFluidSleepBudget', BESIDE, ABOVE);
     if (second.call('WasmFluidSleepInArea', area, rect.x + BESIDE, rect.y + ABOVE) !== 0) return false;
     now.uses += 1;
-    known.set(area, { area, usedAt: now.uses, ...drawArea(second, rect, pixels, flags()) });
+    const drawn = drawArea(second, rect, pixels, flags()), tiles = tilesOfCore(second);
+    known.set(area, { area, usedAt: now.uses, tiles: tiles && copyTiles(tiles), ...drawn });
     giveUpOld();
     return true;
   };
+
+  placeSources.kept = (area) => known.get(area)?.tiles ?? null;
 
   return {
     of: (area) => {

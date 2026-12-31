@@ -1,12 +1,14 @@
 /* @layer bridge-wasm @kind logic */
+import type { Rect } from '../joined-land';
 import { fitLayer } from '../gl-passes';
 import { colorOf } from './color-of';
 import { lampLevel } from './lamp-level';
+import { partOf } from './part-of';
 import { LAMP_LIMIT, LAMP_STEPS, NO_TOP, TOP_SOFTNESS } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { SceneSlot } from './renderer.type';
 
-const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }: SceneSlot, hour: number): void => {
+const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }: SceneSlot, hour: number, part?: Rect): void => {
   if (!scene) return;
   const { width, height } = scene;
   const lamps = scene.lamps.slice(0, LAMP_LIMIT);
@@ -20,7 +22,7 @@ const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }:
   }
   layers.lamps = fitLayer(gl, layers.lamps, width, height);
   passes.lamps.run({
-    target: layers.lamps, box: [0, 0, width, height],
+    target: layers.lamps, box: [0, 0, width, height], scissor: partOf(part, layers.lamps, scene),
     textures: { u_surface: textures.surface, u_plan: textures.plan },
     vectors: { u_size: [width, height] }, ints: { u_count: lamps.length }, lists: { u_lamps: places, u_colors: colors, u_tops: tops },
   });

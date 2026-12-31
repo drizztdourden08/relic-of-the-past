@@ -40,8 +40,8 @@ const createLandBuilder = (make: LandMaker): LandBuilder => {
       else start(job);
       return null;
     },
-    before: ({ area, project, tiles }) => {
-      const land = now.known.find(({ order }) => order.area === area && order.project === project && order.tiles.cols === tiles.cols);
+    before: ({ area, project, tiles, beside }) => {
+      const land = now.known.find(({ order }) => order.area === area && order.project === project && (order.beside === undefined) === (beside === undefined) && order.tiles.cols === tiles.cols);
       return land && samePictures(land.pictures, tiles) ? { scene: land.built.scene, words: land.order.tiles.words } : null;
     },
     renew: (before, scene, words) => { now.known = now.known.map((land) => (land.built.scene === before ? renewedLand(land, scene, words) : land)); },

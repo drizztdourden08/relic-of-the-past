@@ -3,6 +3,7 @@ import type { BurningFire, FireAir } from '../../real-fire';
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { FlameNow } from '../flame-sway';
 import type { Layer } from '../gl-passes';
+import type { JoinedLand } from '../joined-land';
 import type { LampPicture, LightScene } from '../height-scene';
 import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
@@ -25,12 +26,18 @@ interface StandingCast {
 
 type FrameMask = PlainPicture;
 
+interface LitPart {
+  home: readonly [x: number, y: number];
+  fires: readonly BurningFire[];
+}
+
 interface LitPlace {
   left: number;
   top: number;
   home: readonly [x: number, y: number];
   casts: readonly StandingCast[];
   fires: readonly BurningFire[];
+  parts?: readonly LitPart[];
 }
 
 type LightColor = readonly [red: number, green: number, blue: number];
@@ -89,6 +96,8 @@ type ShadowQuality = 'high' | 'low';
 
 interface ShadowRenderer {
   setScenes: (scenes: readonly LightScene[]) => void;
+  setJoined: (land: JoinedLand | null) => void;
+  quality: () => ShadowQuality;
   prepareScene: (scene: LightScene) => void;
   changeScene: (before: LightScene, now: LightScene, part: PixelPart) => void;
   setQuality: (quality: ShadowQuality) => void;
@@ -208,6 +217,6 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPart, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
   SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

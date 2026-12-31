@@ -5,6 +5,7 @@ import { copyPart } from './copy-part';
 import { createNeighbours } from './create-neighbours';
 import type { PlacesOptions } from './create-places.type';
 import { createSleepers } from './create-sleepers';
+import { placeSources } from '../place-tiles';
 import { handOverGround } from './hand-over-ground';
 import { layUnder } from './lay-under';
 import { liveSource } from './live-source';
@@ -17,6 +18,10 @@ import type { Cover, FluidHost, PictureNow, Sleeper } from './places.type';
 const createPlaces = (options: PlacesOptions): FluidHost => {
   const { core, seconds, pictures, flags } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers });
   const now: { isDark: boolean; isNew: boolean; left: Sleeper | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
+
+  placeSources.live = (area) => sleepers.at(area)?.core ?? null;
+  placeSources.isOpen = options.isOpen;
+  placeSources.around = (by) => neighbours.around(pictureNow(core), by);
 
   const drawCover = (picture: PictureNow, { sleeper, x, y }: Cover): void => {
     const { rect } = picture;

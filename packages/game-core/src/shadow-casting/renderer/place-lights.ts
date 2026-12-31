@@ -17,7 +17,7 @@ const placeLights = ({ scene, place }: ShownPlace, moving: readonly FrameLight[]
   ...scene.lamps.slice(0, LAMP_LIMIT).map(({ x, y, height, radius, strength, color, hours, isWindow = false, isDoor = false }, at): PlacedLight => {
     const sway = sways[at] ?? CALM, [red = 0, green = 0, blue = 0] = colorOf(color, strength * sway.strength * lampLevel({ hours, isWindow, isDoor }, hour));
     return {
-      id: `fixed-${at}`, x: x + sway.x, y: y + sway.y, height, reach: radius * sway.reach, color: [red, green, blue], way: [0, 0], lean: 0, castsShadows: true, carrier: 0,
+      id: scene.pieces ? `fixed-${String(x + place.home[0])},${String(y + place.home[1])}` : `fixed-${at}`, x: x + sway.x, y: y + sway.y, height, reach: radius * sway.reach, color: [red, green, blue], way: [0, 0], lean: 0, castsShadows: true, carrier: 0,
       isItself: false, isPlain: false, isFixed: true, isWindow,
     };
   }),

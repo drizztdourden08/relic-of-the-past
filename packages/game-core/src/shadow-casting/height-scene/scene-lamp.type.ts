@@ -8,6 +8,7 @@ interface SceneLamp {
   radius: number;
   strength: number;
   color: string;
+  at?: readonly [x: number, y: number];
   isWindow?: boolean;
   isDoor?: boolean;
   isFire?: boolean;

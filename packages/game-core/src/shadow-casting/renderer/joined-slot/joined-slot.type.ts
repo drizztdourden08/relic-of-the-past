@@ -1,0 +1,27 @@
+/* @layer bridge-wasm @kind types */
+import type { Layer } from '../../gl-passes';
+import type { LightScene, ScenePiece } from '../../height-scene';
+import type { Rect } from '../../joined-land';
+import type { SceneSlot } from '../renderer.type';
+
+type SkyLayer = 'light' | 'flash';
+
+interface JoinedSources {
+  surface: Layer;
+  plan: Layer;
+  marksAndLand: Layer;
+  tint: Layer;
+}
+
+interface JoinedSlot extends SceneSlot {
+  window: Rect | null;
+  sources: JoinedSources | null;
+  laid: readonly ScenePiece[];
+  changed: readonly Rect[];
+  baked: SceneSlot['baked'];
+  lit: Record<SkyLayer | 'lamps', Rect | null>;
+  spares: Map<string, Layer>;
+  panes: Map<LightScene, WebGLTexture>;
+}
+
+export type { JoinedSlot, JoinedSources, SkyLayer };

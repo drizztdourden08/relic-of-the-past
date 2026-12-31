@@ -2,8 +2,9 @@
 import { lightSwitches } from '../../light-switches';
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
+import { shownLands } from '../../fluid/shown-lands';
 import type { LandBuilder } from '../../land-builder';
-import type { CoreRoom } from '../core-frame';
+import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import { createBladeKeeper } from '../../sword-glow';
 import { createClock, nightShare } from '../day-cycle';
 import { createFireAir } from '../../real-fire';
@@ -13,14 +14,16 @@ import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
 import { createAirDrift } from './create-air-drift';
 import { createArrival } from './create-arrival';
+import { createJoinedPlaces } from './create-joined-places';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
+import { framePlaces } from './frame-places';
 import { isLit } from './is-lit';
 import { isSeen } from './is-seen';
 import { isSliding } from './is-sliding';
 import { isStormNight } from './is-storm-night';
-import { PLAYED_MODULES, WET_NIGHT_HOUR } from './live-scene.constants';
+import { LIT_MODULES, PLAYED_MODULES, WET_NIGHT_HOUR } from './live-scene.constants';
 import type { LitWhere, LiveAsk, LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
 import { outsideFrame } from './outside-frame';
@@ -29,24 +32,25 @@ import { shownHour } from './shown-hour';
 
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
-  const places = createLivePlaces(renderer, builder);
+  const places = createLivePlaces(renderer, builder), joined = createJoinedPlaces(renderer, builder), isJoined = ({ mainModule }: CoreLightFrame): boolean => shownLands().length > 0 || (!LIT_MODULES.has(mainModule) && joined.isThere());
   const mixer = createLightMixer(), clock = createClock(), airNow = createFireAir(), driftAt = createAirDrift();
   const inside = createLiveRoom(renderer, { mixer, arrival: createArrival() }), blades = createBladeKeeper();
-
-  const follow = ({ project, core, time }: LiveFrame): void => {
-    const isWanted = weatherNow.at(time).grove === 0 && isSeen(core);
-    if (isWanted) places.follow(project, core, time);
-    if (!places.isThere() && !isSliding(core)) {
-      state.strength = 0;
-      places.clear();
-    }
-    const clearness = core.isMisty && !isLayerHidden() ? project.mistStrength : 1;
-    fadeLight(state, isWanted && isLit(project, core) && places.list().length > 0, { clearness, isDark: core.isDark, time });
-  };
 
   const leaveOutside = (): void => {
     state.strength = 0;
     places.clear();
+    joined.clear();
+  };
+
+  const follow = ({ project, core, view, time }: LiveFrame): void => {
+    const isWanted = weatherNow.at(time).grove === 0 && isSeen(core);
+    const isFluid = isJoined(core), other = isFluid ? places : joined;
+    other.clear();
+    if (isWanted && isFluid) joined.follow(project, core, view, time);
+    if (isWanted && !isFluid) places.follow(project, core, time);
+    if (isFluid ? !joined.isThere() : !places.isThere() && !isSliding(core)) leaveOutside();
+    const clearness = core.isMisty && !isLayerHidden() ? project.mistStrength : 1;
+    fadeLight(state, isWanted && isLit(project, core) && (isFluid ? joined.isThere() : places.list().length > 0), { clearness, isDark: core.isDark, time });
   };
 
   const airOf = ({ view: { left, top, width, height }, time }: LiveFrame): FireAir => airNow({ time, middle: [left + width / 2, top + height / 2] });
@@ -69,6 +73,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     hour: () => state.shownHour,
     rest: () => {
       inside.rest();
+      joined.drop();
       if (state.strength === 0 && places.list().length === 0) return;
       leaveOutside();
       renderer.clear();
@@ -85,7 +90,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       if (state.strength > 0 && mood) {
         state.mood = mood;
         const night = nightShare(state.shownHour ?? state.hour), clouded = cloudedMood(mood, weatherNow.at(frame.time).gloom);
-        renderer.render(outsideFrame(frame, clouded, { state, air: airOf(frame), places: places.list(), mixed: mixer.mix({ ...frame, night }), drift: driftAt(frame) }));
+        renderer.render(outsideFrame(frame, clouded, { state, air: airOf(frame), places: isJoined(frame.core) ? joined.frame(frame) : framePlaces(places.list(), frame), mixed: mixer.mix({ ...frame, night }), drift: driftAt(frame) }));
         return 'outside';
       }
       renderer.clear();
