@@ -1,11 +1,9 @@
 /* @layer renderer-hud @kind logic */
-import type { HudData } from '../../../hooks/hooks.type';
 import { BOTTLE_SLOT, FIRST_SEPARATE_BOTTLE, SHOVEL, TOOL_SLOT } from '../HudView.constants';
 import type { BoxedItem } from '../HudView.type';
+import type { ChosenItem } from './boxed-item.type';
 
-type Chosen = Pick<HudData, 'equippedY' | 'items' | 'bottles' | 'separateBottles'>;
-
-const boxedItem = ({ equippedY, items, bottles, separateBottles }: Chosen): BoxedItem => {
+const boxedItem = ({ equippedY, items, bottles, separateBottles }: ChosenItem): BoxedItem => {
   if (equippedY >= FIRST_SEPARATE_BOTTLE) {
     return { itemId: BOTTLE_SLOT, itemValue: bottles[equippedY - FIRST_SEPARATE_BOTTLE] ?? 0 };
   }
