@@ -31,7 +31,8 @@ enum {
   // The first color of a palette row is never drawn, so the two stand there for the picture.
   kBodySlot = 48,
   kShadeSlot = 64,
-  kCloudEntry = 0xc100,
+  // As a part of the ground, like the clouds of the game, so both have the same light.
+  kCloudEntry = 0x7100,
   // What lies past the own area counts as well: the areas beside it are laid in there.
   kBesides = 0,
   kGroundLow = 7,
@@ -135,8 +136,7 @@ static void DrawPuffs(PpuZbufType *line, int width, int row, int down, int slot)
     const int half = HalfWidth(puff->radius, away), middle = puff->x - s_left;
     for (int x = IntMax(0, middle - half); x <= IntMin(width - 1, middle + half); x++) {
       const int layer = line[x] >> 12;
-      const bool is_cloud = (line[x] & 0xff00) == kCloudEntry && ((line[x] & 0xff) == kShadeSlot || (line[x] & 0xff) == kBodySlot);
-      if (layer == kBesides || layer == kGroundLow || layer == kGroundHigh || is_cloud) line[x] = (PpuZbufType)(kCloudEntry | slot);
+      if (layer == kBesides || layer == kGroundLow || layer == kGroundHigh) line[x] = (PpuZbufType)(kCloudEntry | slot);
     }
   }
 }
