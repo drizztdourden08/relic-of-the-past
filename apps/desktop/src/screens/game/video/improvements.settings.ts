@@ -40,6 +40,8 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.addedLamps', label: msg('settings-improvements:added-lamps.label'), description: msg('settings-improvements:added-lamps.description'), keywords: 'lamp lamps torch room indoors' },
       { key: 'pictureParts.carriedLamps', label: msg('settings-improvements:carried-lamps.label'), description: msg('settings-improvements:carried-lamps.description'), keywords: 'lamp lantern guard people enemy carry' },
       { key: 'pictureParts.magicLight', label: msg('settings-improvements:magic-light.label'), description: msg('settings-improvements:magic-light.description'), keywords: 'magic fire rod glow creature light' },
+      { key: 'pictureParts.swordGlow', label: msg('settings-improvements:sword-glow.label'), description: msg('settings-improvements:sword-glow.description'), keywords: 'sword blade glow sparks master tempered golden' },
+      { key: 'pictureParts.realFire', label: msg('settings-improvements:real-fire.label'), description: msg('settings-improvements:real-fire.description'), keywords: 'fire flame torch hearth forge camp sparks smoke' },
       { key: 'pictureParts.darkWorldColors', label: msg('settings-improvements:dark-world-colors.label'), description: msg('settings-improvements:dark-world-colors.description'), keywords: 'dark world colours colors violet sun light' },
       { key: 'pictureParts.airLight', label: msg('settings-improvements:air-light.label'), description: msg('settings-improvements:air-light.description'), keywords: 'sunbeam beam dust glow bloom air' },
     ],

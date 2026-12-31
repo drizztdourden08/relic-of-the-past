@@ -210,6 +210,8 @@
   "setting.pictureParts.addedLamps": "lampa, fackla, rum, lamp lamps torch room indoors",
   "setting.pictureParts.carriedLamps": "lampa, lykta, vakt, fiende, lamp lantern guard people enemy carry",
   "setting.pictureParts.magicLight": "magi, eldstav, sken, varelse, magic fire rod glow creature light",
+  "setting.pictureParts.swordGlow": "svärd, klinga, sken, gnistor, sword blade glow sparks master tempered golden",
+  "setting.pictureParts.realFire": "eld, låga, fackla, eldstad, smedja, lägereld, rök, fire flame torch hearth forge camp sparks smoke",
   "setting.pictureParts.darkWorldColors": "mörka världen, färger, violett, sol, ljus, dark world colours colors violet sun light",
   "setting.pictureParts.airLight": "solstråle, damm, sken, luft, sunbeam beam dust glow bloom air",
   "setting.pictureParts.waterOpen": "sjö, flod, hav, vågor, spegling, lake river sea waves ripples mirror reflection",

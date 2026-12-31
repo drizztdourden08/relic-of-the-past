@@ -11,6 +11,8 @@ const PART_GROUPS = {
   addedLamps: 'light',
   carriedLamps: 'light',
   magicLight: 'light',
+  swordGlow: 'light',
+  realFire: 'light',
   darkWorldColors: 'light',
   airLight: 'light',
   waterOpen: 'water',
