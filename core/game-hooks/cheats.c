@@ -2,6 +2,7 @@
 #include "game_hooks_internal.h"
 #include "cheat_inventory.h"
 #include "src/player.h"
+#include "mods/mod_hooks.h"
 
 // ─── Debug trace (read by the player control handler in player.c) ───
 int g_cheat_trace_frames = 0;
@@ -83,6 +84,7 @@ uint8 GameHook_GetExtraArmorPct(void) {
 // stacking with the game's normal armor. Keeps this arithmetic out of the
 // vendored core (player.c just calls this hook).
 uint8 GameHook_ApplyExtraArmor(uint8 dmg) {
+  dmg = Mods_Hurt(dmg);
   uint8 pct = GameHook_GetExtraArmorPct();
   if (pct == 0 || dmg == 0) return dmg;
   uint8 reduced = (uint8)((uint16)dmg * (100 - pct) / 100);

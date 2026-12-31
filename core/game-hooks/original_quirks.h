@@ -36,7 +36,7 @@ bool GameHook_OriginalQuirk(uint8 quirk);
 
 // The pad of the next frame, without the opposite directions unless their switch is on. It asks for the
 // wanted byte, since the pad is read before the frame takes its switches over. A replay holds the pad as
-// it left here. Call site: ZeldaRunFrame (zelda_rtl.c).
+// it left here. The rules of the mods see the buttons first (mods/mod_hooks.h). Call site: ZeldaRunFrame (zelda_rtl.c).
 int GameHook_PadDirections(int inputs);
 
 // The byte this frame should hold: what the host asked for, or 0 under Vanilla Safe. Read by the

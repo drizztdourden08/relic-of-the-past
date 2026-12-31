@@ -6,11 +6,11 @@
 #include "src/overworld.h"
 #include <stdlib.h>
 
-enum { kStepCap = 40,
+enum { kStepCap = 60,
        kHopCap = 260,
        kLedgePatience = 26,
        kSwimPatience = 64,
-       kStillLimit = 3,
+       kStillLimit = 6,
        kSnapPx = 2,
        kEdgeRoomLeft = 8,
        kEdgeRoomRight = 489,

@@ -45,7 +45,7 @@ const ATTRIBUTE_BYTES = 0x200;
 const ROOM_FLOORS = 2;
 const ROOM_LIGHT = { isDark: 1, hasCone: 2, hasTorches: 4 } as const;
 const LIGHT_SCENE_FLAGS = {
-  off: 0, record: 1, recordWithoutOvals: 3, recordWithEntries: 17, recordBlades: 145, recordAll: 13, recordAllWithoutOvals: 15, recordAllWithPainted: 79, recordAllWithEntries: 21,
+  off: 0, record: 1, recordWithoutOvals: 3, recordWithEntries: 17, recordBlades: 145, recordAll: 13, recordAllWithoutOvals: 15, recordAllWithPainted: 79, recordAllKeepingOvals: 271, recordAllWithEntries: 21,
   recordAllWading: 53,
 } as const;
 const LEFT_OUT_FLAG = 2;
