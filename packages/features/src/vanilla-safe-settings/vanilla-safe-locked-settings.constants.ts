@@ -63,6 +63,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'seasons',
   'seasonLeaves',
   'hdGround',
+  'hdStone',
   'hdWater',
   'pictureSwipe',
   'picturePreset',

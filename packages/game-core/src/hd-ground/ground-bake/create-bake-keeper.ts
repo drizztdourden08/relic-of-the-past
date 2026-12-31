@@ -56,7 +56,7 @@ const createBakeKeeper = (gl: WebGL2RenderingContext, passes: GroundPasses): Bak
       places.some(follow);
       forget(places);
     },
-    shown: ({ key }) => kept.get(key)?.bake ?? null,
+    shown: ({ key }) => kept.get(key) ?? null,
     dispose: () => {
       for (const list of [kept, coming]) for (const key of [...list.keys()]) drop(list, key);
       for (const pass of Object.values(passes)) pass.dispose();

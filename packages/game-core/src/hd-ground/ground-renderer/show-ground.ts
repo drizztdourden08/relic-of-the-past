@@ -1,10 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import { footList } from './foot-list';
 import type { GroundGl, GroundScene, PictureSize, ShownLayers } from './ground-renderer.type';
+import { placeTones } from './place-tones';
+import { tonesTexture } from './tones-texture';
 
-const showGround = ({ show, textures }: GroundGl, scene: GroundScene, size: PictureSize, { bakes, living }: ShownLayers): void => {
+const showGround = ({ gl, show, textures }: GroundGl, scene: GroundScene, size: PictureSize, { bakes, living }: ShownLayers): void => {
   const { width, height } = scene.mask, lists = { u_footRows: footList(scene.footRows) };
-  for (const [at, { home, bake }] of bakes.entries()) {
+  for (const [at, { home, surface, bake }] of bakes.entries()) {
+    tonesTexture(gl, placeTones(scene.colors.palette, surface), textures.tones);
     show.run({
       target: { framebuffer: null, ...size }, box: [0, 0, width, height], isFlipped: true, lists,
       textures: {
