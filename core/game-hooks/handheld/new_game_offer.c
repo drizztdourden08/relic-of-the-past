@@ -27,6 +27,7 @@ enum {
   kOffer_Passed = 4,
   kChoice_NewGame = 1,
   kModule_LoadFile = 5,
+  kModule_StartMenu = 27,
   kFileBytes = 0x500,
   kMirrorAt = 0xf00,
   kNameBytes = 12,
@@ -116,6 +117,7 @@ bool NewGameOffer_Answered(void) {
     return true;
   }
   g_ram[kRam_Offer] = kOffer_Waits;
+  main_module_index = kModule_StartMenu;  // the text box has already gone back to loading the file
   g_app_answer = 0;
   g_asked_app = true;
   EM_ASM({ if (typeof window !== 'undefined' && window.__onKeepFinishedGame) window.__onKeepFinishedGame(); });
