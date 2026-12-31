@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { roomTarget } from '../../crossings/resolve-target';
-import { ROOM_EDGE_ADJ } from '../../simulator/room-doorways';
 import type { SimDoor } from '../../simulation/types/interactable.type';
 import { doorOpener } from '../room/door-opener';
 import type { RoomFacts } from '../room/room.type';
 import { FROM_BEYOND } from '../room/room-tags.constants';
+import { ADDED_ROOMS_FROM, ADDED_WARP_DOOR_TYPE } from './beyond-door.constants';
+import { beyondDoor } from './beyond-door';
 import { doorFront } from './door-front';
 import { doorFronts } from './door-fronts';
 import { doorKey } from './door-key';
@@ -14,7 +15,6 @@ import { CRACKED_DOOR_TYPE, EXIT_DOOR_TYPES, WARP_DOOR_TYPE } from './exits.cons
 import type { ExitPass, ExitSource } from './exits.type';
 import { handTarget } from './hand-target';
 import { isDoorShut } from './is-door-shut';
-import { isOuterDoor } from './is-outer-door';
 import { isShelved } from './is-shelved';
 import { wayApproach } from './way-approach';
 
@@ -28,7 +28,7 @@ const openerOf = (door: SimDoor, room: RoomFacts | null, hasShelf: boolean): str
 
 const doorSource = (door: SimDoor, { ground, room, here }: ExitPass): ExitSource => {
   const { side, tile, walk } = doorFront(door);
-  const beyond = isOuterDoor(door) ? ROOM_EDGE_ADJ[side](door.roomId) : null;
+  const beyond = beyondDoor(door);
   const hasShelf = isShelved(tile, { ground, room });
   const isShut = hasShelf || isDoorShut(ground.field, door);
   const target = handTarget(roomTarget(beyond ?? door.roomId).target);
@@ -51,9 +51,12 @@ const doorSource = (door: SimDoor, { ground, room, here }: ExitPass): ExitSource
   };
 };
 
+const leadsOut = ({ nativeType, roomId }: SimDoor): boolean =>
+  EXIT_DOOR_TYPES.includes(nativeType ?? 0) && !(roomId >= ADDED_ROOMS_FROM && nativeType === ADDED_WARP_DOOR_TYPE);
+
 const doorSources = (pass: ExitPass): ExitSource[] => {
   const ways = new Set(pass.doors
-    .filter(({ nativeType }) => EXIT_DOOR_TYPES.includes(nativeType ?? 0))
+    .filter(leadsOut)
     .map(doorKey));
   return doorSet(pass.doors.filter((door) => !ways.has(doorKey(door)) && door.nativeType !== WARP_DOOR_TYPE))
     .map((door) => doorSource(door, pass));
