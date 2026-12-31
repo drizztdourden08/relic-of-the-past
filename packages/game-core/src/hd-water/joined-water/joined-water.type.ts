@@ -7,6 +7,8 @@ interface WaterArea {
   cols: number;
   rows: number;
   words: Uint16Array;
+  pictures: Uint16Array;
+  moving: Uint16Array | null;
   atlas: Uint8Array;
   attributes: Uint8Array;
   palette: Uint16Array;
