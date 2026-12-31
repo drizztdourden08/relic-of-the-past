@@ -15,6 +15,7 @@ interface SnowView {
   isLit: boolean;
   hour: number;
   shower: number;
+  rain: number;
   left: number;
   top: number;
   time: number;
@@ -35,6 +36,7 @@ interface FieldMoment {
   view: { left: number; top: number; width: number; height: number };
   amount: number;
   ticks: number;
+  isWet: boolean;
 }
 
 type CoverFieldNow = ReturnType<typeof createCoverField>;

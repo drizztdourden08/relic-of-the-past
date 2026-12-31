@@ -2,5 +2,6 @@
   "screen.title": "Notificaciones",
   "section.notifications.title": "Notificaciones",
   "notifications.label": "Mostrar",
-  "option.check-found": "Checks encontrados"
+  "option.check-found": "Checks encontrados",
+  "option.pack-review": "Packs por revisar"
 }

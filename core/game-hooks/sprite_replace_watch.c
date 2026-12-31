@@ -67,7 +67,7 @@ static void Listen(bool tool, bool light) {
 }
 
 void ReplaceWatch_SetLight(bool on) {
-  if (on != s_light) Listen(s_tool, on);
+  if (on && !s_light) Listen(s_tool, true);
 }
 
 const uint8 *ReplaceWatch_Owner(int slot) { return &s_last[slot].kind; }

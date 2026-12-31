@@ -6,4 +6,10 @@ interface Wind {
   drift: Push;
 }
 
-export type { Wind };
+interface Air {
+  strength: number;
+  way: Push;
+  wave: number;
+}
+
+export type { Air, Wind };

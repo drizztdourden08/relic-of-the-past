@@ -22,11 +22,11 @@ const createCoverField = (land: SnowLand) => {
 
   const inArea = <Placed extends { x: number; y: number }>(placed: Placed): Placed => ({ ...placed, x: placed.x - home[0], y: placed.y - home[1] });
 
-  const step = ({ casts, view, amount, ticks }: FieldMoment): void => {
+  const step = ({ casts, view, amount, ticks, isWet }: FieldMoment): void => {
     const steps = Math.min(MOST_TICKS, ticks), { left, top } = view, { movers, blade, bangs } = stir({ casts, left, top, ticks });
     const bodies = asBodies(movers, home);
     const plain: Omit<FieldStep, 'bodies' | 'bangs'> = {
-      blade: blade && inArea(blade), windAt: (x, y) => windNow.at(x + home[0], y + home[1]), view: { ...view, left: left - home[0], top: top - home[1] },
+      isWet, blade: blade && inArea(blade), windAt: (x, y) => windNow.at(x + home[0], y + home[1]), view: { ...view, left: left - home[0], top: top - home[1] },
     };
     moved?.grow(land.cover === 'snow' ? Math.min(1, amount ** DEPTH_GROWS.power * DEPTH_GROWS.over) : amount);
     for (let before = steps - 1; before >= 0; before -= 1) moved?.step({ ...plain, bodies: bodiesBefore(bodies, before), bangs: before === 0 ? bangs.map(inArea) : [] });

@@ -1,17 +1,19 @@
 /* @layer bridge-wasm @kind types */
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { CellBox, GroundKinds } from '../ground-kinds';
+import type { GroundParts } from '../ground-surfaces';
 
 type PixelBox = readonly [x: number, y: number, width: number, height: number];
 
-type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot';
-type LayerName = 'kind' | 'field' | 'land' | 'baked' | 'under';
+type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot' | 'close' | 'sand' | 'stone' | 'shore' | 'floor';
+type LayerName = 'kind' | 'field' | 'land' | 'close' | 'baked' | 'under';
 type GroundPasses = Record<PassName, GlPass>;
 
 interface BakeRule {
   pass: PassName;
   to: LayerName;
   reads: readonly LayerName[];
+  part?: keyof GroundParts;
   isAside?: boolean;
 }
 
@@ -21,6 +23,10 @@ interface GroundBake {
   kinds: WebGLTexture;
   entries: WebGLTexture;
   clean: WebGLTexture;
+  surface: WebGLTexture;
+  hasSand: boolean;
+  isRoom: boolean;
+  parts: GroundParts;
   layers: Record<LayerName, Layer>;
 }
 
@@ -48,7 +54,7 @@ interface KeptBake {
 
 interface BakeKeeper {
   prepare: (places: readonly GroundPlace[]) => void;
-  shown: (place: GroundPlace) => GroundBake | null;
+  shown: (place: GroundPlace) => Pick<KeptBake, 'ground' | 'bake'> | null;
   dispose: () => void;
 }
 
