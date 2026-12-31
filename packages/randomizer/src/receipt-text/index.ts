@@ -13,6 +13,7 @@ export { receiptLineKey } from './receipt-line.type/receipt-line-key';
 export { arrivalLineOf,renderFromServer, renderJunk, renderOnline, renderProgressive } from './receipt-templates';
 export { renderReceiptMessage } from './render-receipt-message';
 export { receiptVoiceOf } from './receipt-voice';
+export { seedTextsOf } from './seed-texts';
 export { tellerRow, tellerTale, tellerWords } from './teller-lines';
 export type { ReceiptLanguage } from './receipt-texts/receipt-language.type';
 export type { ReceiptVoice, RecordNameOf } from './receipt-voice';

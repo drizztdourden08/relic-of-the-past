@@ -59,5 +59,7 @@
   "sprite.hint": "Manage sprites in Data > Character Studio. Applies right away.",
   "sprite.loading": "Loading sprites...",
   "disabled.language-graphics": "Needs a ROM in this language imported",
-  "hud.layout.edit": "Edit layouts"
+  "hud.layout.edit": "Edit layouts",
+  "disabled.second-cartridge": "Needs a GBA ROM imported",
+  "disabled.gba-seed": "Set by the options of the seed"
 }

@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
-import { CLASSIC_SETTINGS } from '@rotp/features';
+import { CLASSIC_SETTINGS, wantsSecondCartridge } from '@rotp/features';
+import { DEFAULT_SETTINGS } from '@rotp/game-core';
 import type { RaceHere } from '@rotp/race-lobby';
 import { appVersion } from '@app/game/run/app-version';
 import { romSha1Of } from '@app/game/run/rom-sha1-of';
@@ -12,6 +13,7 @@ const raceHereOf = async (romFile: string): Promise<RaceHere> => {
   return {
     app, romSha1, hasPack,
     hasPalaceRom: supplements.length > 0,
+    needsPalaceRom: (settings) => wantsSecondCartridge({ ...DEFAULT_SETTINGS, ...settings }),
     knowsSetting: (key) => key === PALACE_SETTING || key in CLASSIC_SETTINGS,
   };
 };

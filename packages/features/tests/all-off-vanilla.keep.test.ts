@@ -14,7 +14,7 @@ const allOff = {
   turnWhileDashing: false,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
-  breakPotsWithSword: false,
+  breakPotsWithSword: [],
   disableLowHealthBeep: false,
   skipIntroOnKeypress: false,
   showMaxItemsInYellow: false,

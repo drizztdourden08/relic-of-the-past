@@ -22,7 +22,9 @@ const usePathNews = (): PathNewsRead => {
     return () => clearTimeout(timer);
   }, [news, asked, target]);
 
-  return { news, tricks, screens, place: palaceNameOf(palace), trick, landing, hiddenBy, step, hasWay, stays: isFresh || (target !== null && !hasWay) };
+  const stays = isFresh || (target !== null && !hasWay);
+  const shown = news === 'step' && !stays ? 'shown' : news;
+  return { news: shown, tricks, screens, place: palaceNameOf(palace), trick, landing, hiddenBy, step, hasWay, stays };
 };
 
 export { usePathNews };

@@ -38,7 +38,7 @@
   "desc.death_link": "Śmierć wysyła na śmierć także wszystkich pozostałych w sesji.",
   "desc.dungeon_prize_shuffle": "Wisiory i kryształy wędrują między lochami.",
   "desc.flute_dig_spot": "Seed wybiera pole w Nawiedzonym zagajniku, na którym łopata wykopuje przedmiot. Gdy wyłączone, zostaje na swoim pierwotnym polu.",
-  "desc.four_sword_palace": "Dodaje do seeda dodatkowy loch z wersji GBA i jego pięć miejsc. Wymaga zaimportowanego ROM-u GBA i ustawienia Dodatkowy loch.",
+  "desc.four_sword_palace": "Dodaje do seeda dodatkowy loch z wersji GBA i jego miejsca. Wymaga zaimportowanego ROM-u GBA.",
   "desc.heart_cap": "Serca, które niższy limit usuwa z seeda, wracają jako rupie do zebrania.",
   "desc.hints": "Telepatyczne płytki i bajarze Mrocznego Świata mówią ci, gdzie są przedmioty. Włączone dodaje zdania bez wskazówek, Pełna daje same wskazówki.",
   "desc.include_npc_checks": "Nagrody od postaci, bossów i wydarzeń fabularnych trafiają do tasowania.",

@@ -38,7 +38,7 @@
   "desc.death_link": "Mourir envoie aussi tous les autres joueurs de la session à la mort.",
   "desc.dungeon_prize_shuffle": "Les pendentifs et les cristaux passent d'un donjon à l'autre.",
   "desc.flute_dig_spot": "La seed choisit la case du Bosquet hanté où la pelle déterre l'objet. Désactivé, il reste sur sa case d'origine.",
-  "desc.four_sword_palace": "Ajoute à la seed le donjon supplémentaire de la version GBA et ses cinq emplacements. Demande une ROM GBA importée et le réglage Donjon supplémentaire.",
+  "desc.four_sword_palace": "Ajoute à la seed le donjon supplémentaire de la version GBA et ses emplacements. Demande une ROM GBA importée.",
   "desc.heart_cap": "Les cœurs qu'un plafond plus bas retire de la seed reviennent sous forme de rubis à ramasser.",
   "desc.hints": "Les dalles télépathiques et les conteurs du Monde des Ténèbres vous disent où sont les objets. Activé y mêle des phrases sans indice, Complet ne donne que des indices.",
   "desc.include_npc_checks": "Les récompenses des personnages, des boss et des événements de l'histoire entrent dans le mélange.",

@@ -59,5 +59,7 @@
   "sprite.hint": "Hantera sprites i Data > Karaktärsstudio. Tillämpas direkt.",
   "sprite.loading": "Läser in sprites...",
   "disabled.language-graphics": "Kräver en importerad ROM på detta språk",
-  "hud.layout.edit": "Redigera layouter"
+  "hud.layout.edit": "Redigera layouter",
+  "disabled.second-cartridge": "Kräver en importerad GBA-ROM",
+  "disabled.gba-seed": "Bestäms av seedens alternativ"
 }

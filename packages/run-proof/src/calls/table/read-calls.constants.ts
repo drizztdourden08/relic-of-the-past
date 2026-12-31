@@ -12,7 +12,7 @@ const READ_CALLS: readonly string[] = [
   'WasmGetFeatures2', 'WasmGetFps', 'WasmGetFramesRun', 'WasmGetGameUIState', 'WasmGetGateWord', 'WasmGetHostGateWord', 'WasmGetIndoorAttrTable',
   'WasmGetIndoorUncleBlockers', 'WasmGetInventoryState', 'WasmGetLastRoomTilemap', 'WasmGetLayerProbe', 'WasmGetLinkIsOnLowerLevel',
   'WasmGetLiveRoomFlags', 'WasmGetLiveSprites', 'WasmGetMenuState', 'WasmGetModHooks', 'WasmGetModMoves', 'WasmGetModRam', 'WasmGetNavigationBlockers', 'WasmGetOamRing', 'WasmGetOamRingBuffer',
-  'WasmGetOamSnapshot', 'WasmGetOpenWorld', 'WasmGetOriginalQuirks', 'WasmGetOverworldEntrances', 'WasmGetOverworldFlags',
+  'WasmGetOamSnapshot', 'WasmGetOpenWorld', 'WasmGetHandheldOption', 'WasmGetOriginalQuirks', 'WasmGetOverworldEntrances', 'WasmGetOverworldFlags',
   'WasmGetOverworldGuardSpawns', 'WasmGetOverworldSpriteSpawns', 'WasmGetPalaceGateOpen', 'WasmGetPalaceRoomFlags', 'WasmGetPaused',
   'WasmGetPendingSteps', 'WasmGetPieceFrameHeight', 'WasmGetPieceFrameWidth', 'WasmGetPlayerPose', 'WasmGetPlayerStateInfo', 'WasmGetPoseRing',
   'WasmGetPpuRenderFlags', 'WasmGetProgressFlags', 'WasmGetReceiveCount', 'WasmGetReceiveSite', 'WasmGetReplacementTileState',
