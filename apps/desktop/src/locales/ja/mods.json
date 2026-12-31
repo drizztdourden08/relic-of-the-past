@@ -14,6 +14,7 @@
   "adds": "追加: {parts, list}",
   "adds.settings": "{count, plural, other {設定#件}}",
   "adds.pages": "{count, plural, other {ページ#件}}",
+  "adds.actions": "{count, plural, other {コマンド#個}}",
   "on": "このプロフィールで有効",
   "off.vanilla-safe": "「オリジナルセーフ」がオンなので、MODはすべてオフです。",
   "off.race": "このプロフィールはレース中なので、MODはすべてオフです。",

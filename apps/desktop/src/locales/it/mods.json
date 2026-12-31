@@ -14,6 +14,7 @@
   "adds": "Aggiunge {parts, list}",
   "adds.settings": "{count, plural, one {# impostazione} other {# impostazioni}}",
   "adds.pages": "{count, plural, one {# pagina} other {# pagine}}",
+  "adds.actions": "{count, plural, one {# comando} other {# comandi}}",
   "on": "Attiva per questo profilo",
   "off.vanilla-safe": "\"Originale sicuro\" è attivo, quindi tutte le mod sono spente.",
   "off.race": "Questo profilo gioca una gara, quindi tutte le mod sono spente.",

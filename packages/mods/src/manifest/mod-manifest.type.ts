@@ -8,10 +8,12 @@ type ModSetting = ModManifest['adds']['settings'][number];
 
 type ModPage = ModManifest['adds']['pages'][number];
 
+type ModAction = ModManifest['adds']['actions'][number];
+
 type ModContentFile = ModManifest['adds']['content'][number];
 
 type ModNeed = ModManifest['needs'][number];
 
 type ModValue = ModSetting['initial'];
 
-export type { ModContentFile, ModManifest, ModNeed, ModPage, ModSetting, ModValue };
+export type { ModAction, ModContentFile, ModManifest, ModNeed, ModPage, ModSetting, ModValue };

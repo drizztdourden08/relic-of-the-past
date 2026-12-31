@@ -14,6 +14,7 @@
   "adds": "Dodaje: {parts, list}",
   "adds.settings": "{count, plural, one {# ustawienie} few {# ustawienia} many {# ustawień} other {# ustawienia}}",
   "adds.pages": "{count, plural, one {# stronę} few {# strony} many {# stron} other {# strony}}",
+  "adds.actions": "{count, plural, one {# polecenie} few {# polecenia} many {# poleceń} other {# polecenia}}",
   "on": "Włączony w tym profilu",
   "off.vanilla-safe": "\"Bezpieczny oryginalny\" jest włączone, więc wszystkie mody są wyłączone.",
   "off.race": "Ten profil gra w wyścigu, więc wszystkie mody są wyłączone.",

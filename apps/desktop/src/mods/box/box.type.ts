@@ -21,6 +21,7 @@ type BoxNote =
   | { kind: 'setting'; key: string; value: unknown }
   | { kind: 'page'; page: string; value: unknown }
   | { kind: 'rules'; name: string; value: unknown }
+  | { kind: 'action'; id: string }
   | { kind: 'ping' };
 
 type FromBox = BoxCall | { ready: true } | { pong: true } | { fault: string; atStart: boolean } | { sent: unknown } | { escape: true };

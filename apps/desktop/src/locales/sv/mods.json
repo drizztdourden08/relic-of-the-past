@@ -14,6 +14,7 @@
   "adds": "Lägger till {parts, list}",
   "adds.settings": "{count, plural, one {# inställning} other {# inställningar}}",
   "adds.pages": "{count, plural, one {# sida} other {# sidor}}",
+  "adds.actions": "{count, plural, one {# kommando} other {# kommandon}}",
   "on": "På för den här profilen",
   "off.vanilla-safe": "\"Original säker\" är på, så alla moddar är av.",
   "off.race": "Den här profilen spelar ett lopp, så alla moddar är av.",

@@ -14,6 +14,7 @@
   "adds": "Fügt hinzu: {parts, list}",
   "adds.settings": "{count, plural, one {# Einstellung} other {# Einstellungen}}",
   "adds.pages": "{count, plural, one {# Seite} other {# Seiten}}",
+  "adds.actions": "{count, plural, one {# Befehl} other {# Befehle}}",
   "on": "Für dieses Profil an",
   "off.vanilla-safe": "\"Original-sicher\" ist an, also sind alle Mods aus.",
   "off.race": "Dieses Profil spielt ein Rennen, also sind alle Mods aus.",

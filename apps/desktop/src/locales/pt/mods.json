@@ -14,6 +14,7 @@
   "adds": "Adiciona {parts, list}",
   "adds.settings": "{count, plural, one {# configuração} other {# configurações}}",
   "adds.pages": "{count, plural, one {# página} other {# páginas}}",
+  "adds.actions": "{count, plural, one {# comando} other {# comandos}}",
   "on": "Ativado para este perfil",
   "off.vanilla-safe": "\"Original seguro\" está ativado, então todos os mods estão desativados.",
   "off.race": "Este perfil joga uma corrida, então todos os mods estão desativados.",

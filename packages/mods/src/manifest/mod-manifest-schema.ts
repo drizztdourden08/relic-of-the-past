@@ -2,8 +2,8 @@
 import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
 import {
-  MOD_API_VERSION, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE, MOD_LEVELS, MOD_LIST_LIMITS,
-  MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
+  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
+  MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
 } from './mod-manifest.constants';
 
 const short = z.string().trim().min(1).max(MOD_TEXT_LIMITS.short);
@@ -27,6 +27,15 @@ const setting = z.strictObject({
 });
 
 const page = z.strictObject({ id: key, title: short, as: z.enum(MOD_PLACES), script: file });
+
+const action = z.strictObject({
+  id: key,
+  label: short,
+  description: short.optional(),
+  icon: z.string().regex(MOD_ICON_RE).optional(),
+  opens: key.optional(),
+  in: z.array(z.enum(MOD_ACTION_PLACES)).default([]),
+});
 
 const content = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('sprites'), file: z.string().regex(MOD_PACK_RE.sprites) }),
@@ -54,6 +63,7 @@ const modManifestSchema = z.strictObject({
   adds: z.strictObject({
     settings: z.array(setting).max(MOD_LIST_LIMITS.settings).default([]),
     pages: z.array(page).max(MOD_LIST_LIMITS.pages).default([]),
+    actions: z.array(action).max(MOD_LIST_LIMITS.actions).default([]),
     content: z.array(content).max(MOD_LIST_LIMITS.content).default([]),
   }),
   app: file.optional(),

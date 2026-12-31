@@ -8,6 +8,7 @@ const addsParts = ({ adds }: FoundMod['manifest']): Text[] => {
   return [
     ...(adds.settings.length > 0 ? [msg('mods:adds.settings', { count: adds.settings.length })] : []),
     ...(adds.pages.length > 0 ? [msg('mods:adds.pages', { count: adds.pages.length })] : []),
+    ...(adds.actions.length > 0 ? [msg('mods:adds.actions', { count: adds.actions.length })] : []),
     ...(has('sprites') ? [msg('mods:adds.sprites')] : []),
     ...(has('music') ? [msg('mods:adds.music')] : []),
     ...(has('names') ? [msg('mods:adds.names')] : []),

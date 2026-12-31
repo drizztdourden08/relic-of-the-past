@@ -14,6 +14,7 @@
   "adds": "Ajoute {parts, list}",
   "adds.settings": "{count, plural, one {# réglage} other {# réglages}}",
   "adds.pages": "{count, plural, one {# page} other {# pages}}",
+  "adds.actions": "{count, plural, one {# commande} other {# commandes}}",
   "on": "Activé pour ce profil",
   "off.vanilla-safe": "\"Original sécurisé\" est activé, donc tous les mods sont désactivés.",
   "off.race": "Ce profil joue une course, donc tous les mods sont désactivés.",

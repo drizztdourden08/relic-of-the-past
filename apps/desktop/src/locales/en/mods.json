@@ -14,6 +14,7 @@
   "adds": "Adds {parts, list}",
   "adds.settings": "{count, plural, one {# setting} other {# settings}}",
   "adds.pages": "{count, plural, one {# page} other {# pages}}",
+  "adds.actions": "{count, plural, one {# command} other {# commands}}",
   "on": "On for this profile",
   "off.vanilla-safe": "Vanilla Safe is on, so all mods are off.",
   "off.race": "This profile plays a race, so all mods are off.",

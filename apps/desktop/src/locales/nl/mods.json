@@ -14,6 +14,7 @@
   "adds": "Voegt toe: {parts, list}",
   "adds.settings": "{count, plural, one {# instelling} other {# instellingen}}",
   "adds.pages": "{count, plural, one {# pagina} other {# pagina's}}",
+  "adds.actions": "{count, plural, one {# opdracht} other {# opdrachten}}",
   "on": "Aan voor dit profiel",
   "off.vanilla-safe": "\"Origineel veilig\" staat aan, dus alle mods staan uit.",
   "off.race": "Dit profiel speelt een race, dus alle mods staan uit.",

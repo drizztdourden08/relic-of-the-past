@@ -6,6 +6,7 @@ import { modManifestSchema } from './mod-manifest-schema';
 import type { ModManifest } from './mod-manifest.type';
 import type { ModProblem } from './mod-problem.type';
 import type { Parsed } from './parse-mod-manifest.type';
+import { wrongAction } from './wrong-action';
 
 const refuse = (problem: ModProblem): Parsed => ({ ok: false, problem });
 
@@ -21,7 +22,9 @@ const repeatIn = ({ adds }: ModManifest): ModProblem | null => {
   const setting = firstRepeat(adds.settings.map(({ key }) => key));
   if (setting !== null) return { kind: 'bad-field', field: 'adds.settings', detail: setting };
   const page = firstRepeat(adds.pages.map(({ id }) => id));
-  return page === null ? null : { kind: 'bad-field', field: 'adds.pages', detail: page };
+  if (page !== null) return { kind: 'bad-field', field: 'adds.pages', detail: page };
+  const action = firstRepeat(adds.actions.map(({ id }) => id));
+  return action === null ? null : { kind: 'bad-field', field: 'adds.actions', detail: action };
 };
 
 const wrongStart = ({ adds }: ModManifest): ModProblem | null => {
@@ -33,9 +36,9 @@ const rulesWithoutAccess = ({ rules, access }: ModManifest): ModProblem | null =
   ((rules !== undefined) === (access.length > 0) ? null : { kind: 'bad-field', field: 'access', detail: 'game.rules' });
 
 const codeInContent = ({ level, app, rules, adds }: ModManifest): ModProblem | null =>
-  (level === 'content' && (app !== undefined || rules !== undefined || adds.pages.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
+  (level === 'content' && (app !== undefined || rules !== undefined || adds.pages.length > 0 || adds.actions.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
 
-const problemIn = (manifest: ModManifest): ModProblem | null => repeatIn(manifest) ?? wrongStart(manifest) ?? codeInContent(manifest) ?? rulesWithoutAccess(manifest);
+const problemIn = (manifest: ModManifest): ModProblem | null => repeatIn(manifest) ?? wrongStart(manifest) ?? wrongAction(manifest) ?? codeInContent(manifest) ?? rulesWithoutAccess(manifest);
 
 const checked = (value: unknown): Parsed => {
   const read = modManifestSchema.safeParse(value);
