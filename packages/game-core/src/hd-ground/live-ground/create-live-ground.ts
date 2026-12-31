@@ -41,8 +41,9 @@ const createLiveGround = (): LiveGround => {
     follow: (wanted) => {
       now.area = wanted.core.area;
       if (!canShow(wanted)) return null;
-      const { core, colors, project, hour, isStill, left, top, time } = wanted, ahead = now.ahead.map(({ area }) => area);
+      const { core, colors, parts, project, hour, isStill, left, top, time } = wanted, ahead = now.ahead.map(({ area }) => area);
       if (core.submodule === 0) now.from = core.area;
+      store.take(parts);
       store.keep([core.area, now.from, ...ahead]);
       if (store.isBuilding()) store.goOn();
       else look(core, time);

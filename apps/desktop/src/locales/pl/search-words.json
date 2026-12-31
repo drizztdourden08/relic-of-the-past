@@ -197,6 +197,8 @@
   "setting.lightTime": "pora, dzień, noc, zegar, słońce, księżyc, światło, fabuła, stała, Time of day, time day night clock sun moon light story fixed",
   "setting.lightDayMinutes": "dzień, noc, długość, minuty, słońce, księżyc, Length of a day, time day night length minutes speed sun moon light",
   "setting.lightHour": "godzina, południe, noc, świt, stała, Hour, time hour clock fixed noon night dawn light",
+  "setting.hdGround": "podłoże, trawa, łąka, ziemia, ścieżka, HD ground, ground grass tall meadow dirt path earth soil hd shader",
+  "setting.hdStone": "podłoże, kamień, bruk, most, płyty, deski, piasek, pustynia, HD stone, ground stone paving cobble bridge slab brick planks sand desert dune hd shader",
   "setting.hdWater": "woda, jezioro, rzeka, wodospad, bagno, fale, HD water, water lake river waterfall swamp waves hd",
   "setting.picturePreset": "zestaw, oryginał, spokojny, wszystko, efekty, preset original calm everything all effects",
   "setting.pictureParts.sunShadows": "słońce, cień, drzewo, dom, urwisko, kraina, sun shadow shadows tree trees house cliff land",
