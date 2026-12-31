@@ -21,9 +21,6 @@ const DrawMultipleData *GameHook_FountainFloats(const DrawMultipleData *cells);
 /** True when the dust of a wall that a bomb opened stays away. Call site: DoorDebris_Draw (ancilla.c). */
 bool GameHook_WallDustStaysAway(void);
 
-/** The digits of the big bomb's countdown. Call site: Hud_SuperBombIndicator (hud.c). */
-void GameHook_BombCountdown(void);
-
 /** The kind of guard a scene of the opening story shows. Call site: Sprite_SimulateSoldier (attract.c). */
 uint8 GameHook_StoryGuard(uint8 type);
 

@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "Królik zachowuje kolor zbroi",
   "bunnyKeepsMail.description": "Królik nosi kolor zbroi.",
   "bigBombPulses.label": "Wielka bomba pulsuje",
-  "bigBombPulses.description": "Wielka bomba pulsuje, gdy idzie za Linkiem, a jej odliczanie ma inne cyfry.",
+  "bigBombPulses.description": "Wielka bomba pulsuje, gdy idzie za Linkiem albo leży na ziemi, i rośnie, zanim wybuchnie.",
   "fountainItemsBob.label": "Przedmioty kołyszą się w fontannie",
   "fountainItemsBob.description": "Przedmioty w fontannie Wielkiej Wróżki unoszą się i opadają.",
   "noBombDust.label": "Bez pyłu z wysadzonej ściany",

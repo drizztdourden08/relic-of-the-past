@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "Konijn houdt de kleur van de tuniek",
   "bunnyKeepsMail.description": "Het konijn draagt de kleur van de tuniek.",
   "bigBombPulses.label": "Grote bom klopt",
-  "bigBombPulses.description": "De grote bom klopt terwijl hij Link volgt, en het aftellen heeft andere cijfers.",
+  "bigBombPulses.description": "De grote bom klopt terwijl hij Link volgt of op de grond ligt, en groeit voordat hij ontploft.",
   "fountainItemsBob.label": "Voorwerpen dobberen in de fontein",
   "fountainItemsBob.description": "Voorwerpen in de fontein van de Grote Fee zweven op en neer.",
   "noBombDust.label": "Geen stof van een opgeblazen muur",

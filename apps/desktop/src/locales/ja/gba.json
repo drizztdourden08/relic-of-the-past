@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "ウサギも服の色になる",
   "bunnyKeepsMail.description": "ウサギが服の色になります。",
   "bigBombPulses.label": "大爆弾が脈打つ",
-  "bigBombPulses.description": "リンクについてくる大爆弾が脈打ち、カウントダウンの数字も変わります。",
+  "bigBombPulses.description": "リンクについてくるときも地面に置いたときも大爆弾が脈打ち、爆発の前に大きくなります。",
   "fountainItemsBob.label": "泉のアイテムがゆれる",
   "fountainItemsBob.description": "大妖精の泉のアイテムが上下にゆれます。",
   "noBombDust.label": "壁を爆破しても砂ぼこりなし",

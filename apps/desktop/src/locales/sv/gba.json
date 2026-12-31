@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "Kaninen behåller tunikans färg",
   "bunnyKeepsMail.description": "Kaninen har tunikans färg.",
   "bigBombPulses.label": "Stora bomben pulserar",
-  "bigBombPulses.description": "Den stora bomben pulserar när den följer Link, och nedräkningen har andra siffror.",
+  "bigBombPulses.description": "Den stora bomben pulserar när den följer Link eller ligger på marken, och växer innan den exploderar.",
   "fountainItemsBob.label": "Föremål guppar i fontänen",
   "fountainItemsBob.description": "Föremål i den stora feens fontän svävar upp och ner.",
   "noBombDust.label": "Inget damm från en sprängd vägg",

@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "Le lapin garde la couleur de la cotte",
   "bunnyKeepsMail.description": "Le lapin porte la couleur de la cotte.",
   "bigBombPulses.label": "La grosse bombe palpite",
-  "bigBombPulses.description": "La grosse bombe palpite pendant qu'elle suit Link, et son compte à rebours a d'autres chiffres.",
+  "bigBombPulses.description": "La grosse bombe palpite pendant qu'elle suit Link ou qu'elle est au sol, et grossit avant d'exploser.",
   "fountainItemsBob.label": "Les objets flottent dans la fontaine",
   "fountainItemsBob.description": "Les objets de la fontaine de la Grande Fée montent et descendent.",
   "noBombDust.label": "Pas de poussière au dynamitage d'un mur",

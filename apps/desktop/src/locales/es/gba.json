@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "El conejo conserva el color de la túnica",
   "bunnyKeepsMail.description": "El conejo lleva el color de la túnica.",
   "bigBombPulses.label": "La bomba grande late",
-  "bigBombPulses.description": "La bomba grande late mientras sigue a Link, y su cuenta atrás tiene otras cifras.",
+  "bigBombPulses.description": "La bomba grande late mientras sigue a Link o está en el suelo, y crece antes de explotar.",
   "fountainItemsBob.label": "Los objetos flotan en la fuente",
   "fountainItemsBob.description": "Los objetos de la fuente de la Gran Hada suben y bajan.",
   "noBombDust.label": "Sin polvo al volar un muro",

@@ -5,7 +5,6 @@
 #include "messaging.h"
 #include "game_hooks.h"
 #include "gba_alttp.h"
-#include "handheld/looks.h"
 
 uint8 g_hud_hide_mask;
 uint8 g_pause_hide_mask;
@@ -368,7 +367,6 @@ remove:
   j = sign8(q - 1) ? 10 : q - 1;
   hud_tile_indices_buffer[0xf2 / 2] = kDungFloorIndicator_Gfx0[j];
   hud_tile_indices_buffer[0x132 / 2] = kDungFloorIndicator_Gfx1[j];
-  GameHook_BombCountdown();
 }
 
 static int MaxRupees() {

@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "Hase behält die Farbe des Gewands",
   "bunnyKeepsMail.description": "Der Hase trägt die Farbe des Gewands.",
   "bigBombPulses.label": "Große Bombe pulsiert",
-  "bigBombPulses.description": "Die große Bombe pulsiert, während sie Link folgt, und ihr Countdown hat andere Ziffern.",
+  "bigBombPulses.description": "Die große Bombe pulsiert, während sie Link folgt oder am Boden liegt, und wächst, bevor sie explodiert.",
   "fountainItemsBob.label": "Gegenstände schaukeln im Brunnen",
   "fountainItemsBob.description": "Gegenstände im Brunnen der Großen Fee schweben auf und ab.",
   "noBombDust.label": "Kein Staub von gesprengten Wänden",

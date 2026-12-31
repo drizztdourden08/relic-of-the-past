@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "Bunny keeps the mail color",
   "bunnyKeepsMail.description": "The bunny wears the color of the mail.",
   "bigBombPulses.label": "Big bomb pulses",
-  "bigBombPulses.description": "The big bomb pulses while it follows Link, and its countdown has other digits.",
+  "bigBombPulses.description": "The big bomb pulses while it follows Link or lies on the ground, and grows before it goes off.",
   "fountainItemsBob.label": "Items bob in the fountain",
   "fountainItemsBob.description": "Items in the Great Fairy's fountain float up and down.",
   "noBombDust.label": "No dust from a bombed wall",

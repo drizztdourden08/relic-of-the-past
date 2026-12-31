@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "O coelho mantém a cor da túnica",
   "bunnyKeepsMail.description": "O coelho usa a cor da túnica.",
   "bigBombPulses.label": "A bomba grande pulsa",
-  "bigBombPulses.description": "A bomba grande pulsa enquanto segue Link, e a contagem dela tem outros números.",
+  "bigBombPulses.description": "A bomba grande pulsa enquanto segue Link ou fica no chão, e cresce antes de explodir.",
   "fountainItemsBob.label": "Os itens balançam na fonte",
   "fountainItemsBob.description": "Os itens na fonte da Grande Fada sobem e descem.",
   "noBombDust.label": "Sem poeira de parede explodida",

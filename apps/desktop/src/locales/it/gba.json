@@ -140,7 +140,7 @@
   "bunnyKeepsMail.label": "Il coniglio mantiene il colore della tunica",
   "bunnyKeepsMail.description": "Il coniglio porta il colore della tunica.",
   "bigBombPulses.label": "La bomba grande pulsa",
-  "bigBombPulses.description": "La bomba grande pulsa mentre segue Link, e il suo conto alla rovescia ha altre cifre.",
+  "bigBombPulses.description": "La bomba grande pulsa mentre segue Link o sta a terra, e cresce prima di esplodere.",
   "fountainItemsBob.label": "Gli oggetti ondeggiano nella fontana",
   "fountainItemsBob.description": "Gli oggetti nella fontana della Grande Fata salgono e scendono.",
   "noBombDust.label": "Niente polvere dai muri fatti saltare",
