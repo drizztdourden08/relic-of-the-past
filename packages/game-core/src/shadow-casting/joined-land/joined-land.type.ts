@@ -20,6 +20,6 @@ interface JoinedLand {
   isInside?: boolean;
 }
 
-type LandReach = 'full' | 'near';
+type LandReach = 'full' | 'near' | 'rainGround' | 'ground' | 'puddles' | 'water' | 'woods';
 
 export type { JoinedLand, LandPiece, LandReach, Rect };

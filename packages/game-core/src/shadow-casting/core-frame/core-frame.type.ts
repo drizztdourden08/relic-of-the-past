@@ -28,6 +28,7 @@ interface OriginalRoom {
 }
 
 interface CoreRoom {
+  kinds: () => Uint8Array;
   index: number;
   isDark: boolean;
   hasCone: boolean;

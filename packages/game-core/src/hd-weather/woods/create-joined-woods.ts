@@ -49,11 +49,11 @@ const createJoinedWoods = (): JoinedWoods => {
       Object.assign(now, { work: null, window: null, shown: null });
     },
     follow: (area) => {
-      const view = placeSources.view(), all = [area, ...landsAround(SEEN_BESIDE.near + BESIDE_WINDOW)];
+      const view = placeSources.view(), all = [area, ...landsAround(SEEN_BESIDE.woods + BESIDE_WINDOW)];
       if (now.work) goOn(now.work);
       else begin(all);
       forget(all);
-      const window = view ? windowOver(view, 'near', now.window) : now.window;
+      const window = view ? windowOver(view, 'woods', now.window) : now.window;
       if (window && known.has(area) && (now.isChanged || window !== now.window)) {
         now.shown = joinedStanding(window, all.flatMap((one) => known.get(one) ?? []));
         now.isChanged = false;

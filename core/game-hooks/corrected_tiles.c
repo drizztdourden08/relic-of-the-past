@@ -125,7 +125,7 @@ static void ScallopShade(const CorrectedRow *row, const uint16 *pictures, uint8 
     const int x = row->side == kLeft ? line : kCorrected_Side - 1 - line;
     for (int y = 0; y < kCorrected_Side; y++) {
       uint8 *pixel = &out[y * kCorrected_Side + x];
-      const bool is_open = PixelOf(pictures, row->ground, y, kFringe_FirstLine + line) != kColor_Fringe;
+      const bool is_open = CorrectedTiles_Pixel(pictures, row->ground, y, kFringe_FirstLine + line) != kColor_Fringe;
       if (is_open && *pixel == kColor_Fringe) *pixel = kColor_Grass;
     }
   }

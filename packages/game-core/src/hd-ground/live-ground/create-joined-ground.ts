@@ -50,18 +50,18 @@ const createJoinedGround = (): JoinedGrounds => {
     isShown: () => now.window !== null,
     rest,
     prepare: ({ core, parts }: GroundLook) => {
-      const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW);
+      const beside = landsAround(SEEN_BESIDE.ground + BESIDE_WINDOW);
       store.take(parts);
       store.keep([core.area, ...beside]);
       step(core, beside);
     },
     follow: ({ core, colors, parts, left, top }: GroundLook) => {
-      const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      const beside = landsAround(SEEN_BESIDE.ground + BESIDE_WINDOW), wanted = [core.area, ...beside];
       layersReady.set('ground', (area) => store.places().some(({ key }) => key === area));
       store.take(parts);
       store.keep(wanted);
       const cut = step(core, beside);
-      now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'near', now.window);
+      now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'ground', now.window);
       const window = now.window, joined: JoinedGround = {
         window,
         parts: store.places().flatMap((place) => {

@@ -42,6 +42,7 @@ enum {
   kHeader_FromArea,
   kHeader_IsFromBig,
   kHeader_FrontShift,
+  kHeader_RoomKinds,
   kHeader_Words,
 };
 
@@ -136,6 +137,8 @@ int WasmLightSceneFrame(void) {
   // cannot show them either.
   s_header[kHeader_RoomTiles] = (int32)(uintptr_t)dung_bg2;
   s_header[kHeader_RoomAttributes] = (int32)(uintptr_t)attributes_for_tile;
+  // What may be walked on, both floors. The host reads only the open ways to the next rooms from it.
+  s_header[kHeader_RoomKinds] = (int32)(uintptr_t)dung_bg2_attr_table;
   const LightPlain *plain = LightPlain_Last();
   s_header[kHeader_Plain] = plain->fresh ? (int32)(uintptr_t)plain->data : 0;
   s_header[kHeader_IsFresh] = mask->fresh && mask->data != NULL;

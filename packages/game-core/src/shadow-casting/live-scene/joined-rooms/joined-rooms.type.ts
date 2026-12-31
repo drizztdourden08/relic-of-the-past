@@ -20,6 +20,12 @@ interface RoomKeeper {
   build: (frame: LiveFrame, room: CoreRoom) => void;
   shown: { from: readonly FireSpot[] | null; mark: string; fires: readonly FireSpot[] };
   isPlayed: boolean;
+  opened: { from: LightScene | null; mark: string; scene: LightScene | null };
+}
+
+interface RoomWay {
+  cells: readonly number[];
+  before: readonly number[];
 }
 
 interface KeptRoom {
@@ -54,4 +60,4 @@ interface RoomsNow {
   laid: readonly LightScene[];
 }
 
-export type { JoinedRooms, KeptRoom, LitRoom, RoomKeeper, RoomsNow, SeenRoom };
+export type { JoinedRooms, KeptRoom, LitRoom, RoomKeeper, RoomsNow, RoomWay, SeenRoom };

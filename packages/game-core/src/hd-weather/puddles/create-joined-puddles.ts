@@ -44,10 +44,10 @@ const createJoinedPuddles = (): JoinedPuddles => {
       Object.assign(now, { work: null, window: null, shown: NO_PUDDLES, since: null });
     },
     follow: (area: number, time: number): PuddlesShown => {
-      const view = placeSources.view(), all = [area, ...landsAround(SEEN_BESIDE.near + BESIDE_WINDOW)];
+      const view = placeSources.view(), all = [area, ...landsAround(SEEN_BESIDE.puddles + BESIDE_WINDOW)];
       woods.standing(area, time);
       goOn(all);
-      const window = view ? windowOver(view, 'near', now.window) : now.window;
+      const window = view ? windowOver(view, 'puddles', now.window) : now.window;
       if (window && known.has(area) && (now.isChanged || window !== now.window)) {
         now.shown = joinedList(window, all.flatMap((one) => known.get(one) ?? []));
         now.since ??= time;

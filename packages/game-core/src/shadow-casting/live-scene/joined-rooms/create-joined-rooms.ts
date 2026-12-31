@@ -25,7 +25,7 @@ const createJoinedRooms = (renderer: ShadowRenderer, arrival: Arrival): JoinedRo
   const keepers = new Map<number, RoomKeeper>(), now: RoomsNow = { rooms: [], window: null, scene: null, mark: '', laid: [] }, mergePlain = createPlainMerger();
 
   const lay = (rooms: readonly LitRoom[], window: Rect): LightScene => {
-    const scene = joinedRoomsScene(window, rooms), laid = rooms.flatMap(({ keeper }) => keeper.state.scene ?? []);
+    const scene = joinedRoomsScene(window, rooms), laid = rooms.flatMap(({ keeper }) => keeper.opened.scene ?? []);
     const mark = [scene.lamps.map(({ x, y, strength }) => `${String(x)} ${String(y)} ${strength.toFixed(3)}`).join(), scene.windows.map(({ x, y, share }) => `${String(x)} ${String(y)} ${share.toFixed(2)}`).join()].join('|');
     if (now.scene && window === now.window && mark === now.mark && laid.length === now.laid.length && laid.every((one, at) => one === now.laid[at])) return now.scene;
     if (window !== now.window || laid.some((one, at) => one !== now.laid[at])) for (const { keeper } of rooms) keeper.state.lampMark = 0;

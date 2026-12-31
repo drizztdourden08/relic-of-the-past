@@ -14,6 +14,7 @@ const readCoreRoom = (heap: Uint8Array, at: HeaderReader): CoreRoom | null => {
     index, colors, darkness: at('darkness') / DARKEST,
     original: plain === 0 ? null : { data: heap.subarray(plain, plain + width * height * 4), width, height },
     isDark, hasCone: (light & ROOM_LIGHT.hasCone) !== 0, hasTorches: (light & ROOM_LIGHT.hasTorches) !== 0,
+    kinds: () => heap.subarray(at('roomKinds'), at('roomKinds') + SCREEN_TILES * SCREEN_TILES * ROOM_FLOORS),
     tiles: () => {
       const tiles = {
         cols: SCREEN_TILES, rows: SCREEN_TILES, stride: SCREEN_TILES,

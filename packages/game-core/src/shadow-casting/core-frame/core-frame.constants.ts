@@ -2,9 +2,9 @@
 const HEADER = {
   mask: 0, width: 1, height: 2, cast: 4, castCount: 5, vram: 6, cgram: 7, groundTiles: 8, attributes: 9, brightness: 10,
   stage: 11, overlay: 12, mainModule: 13, submodule: 14, area: 15, isBig: 16, isFresh: 17, pendants: 18,
-  room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26, fromArea: 27, isFromBig: 28, frontShift: 29,
+  room: 19, roomLight: 20, facing: 21, roomTiles: 22, roomAttributes: 23, plain: 24, darkness: 25, linkLight: 26, fromArea: 27, isFromBig: 28, frontShift: 29, roomKinds: 30,
 } as const;
-const HEADER_WORDS = 30;
+const HEADER_WORDS = 31;
 const FULL_BRIGHTNESS = 15;
 const FRONT_BIT = 0x2000;
 const TILE_NUMBER = 0x1ff;
