@@ -1,0 +1,32 @@
+/* @layer packages @kind constants */
+import { MOST_NOTE_BYTES, MOST_TOLD, MOST_WRITES, OWN_SWITCHES } from '@rotp/mod-rules/reference';
+import type { RULE_CALL_NAMES } from '@rotp/mod-rules/reference';
+import { hexOf } from '../hex-of';
+import type { CallEntries } from './call-entry.type';
+
+const RULE_CALLS: CallEntries<(typeof RULE_CALL_NAMES)[number]> = {
+  'game.inPlay': { signature: 'readonly inPlay: boolean;', about: 'true while the player is in a room or outdoors and no load, menu or text box is open.' },
+  'game.free': { signature: 'readonly free: boolean;', about: 'true while the player can act: in play, with nothing lifted over the head, no item shown, and no scene. A drawn sword does not matter. The moves `give`, `say`, `spawn` and `openDoor` only work then.' },
+  'game.indoors': { signature: 'readonly indoors: boolean;', about: 'true in a room, a cave or a house.' },
+  'game.room': { signature: 'readonly room: number;', about: 'The number of the room, 0 to 0x127. Good only while `indoors` is true.' },
+  'game.area': { signature: 'readonly area: number;', about: 'The number of the outdoor area, 0 to 0x3f in the light world, 0x40 to 0x7f in the dark world. Good only while `indoors` is false.' },
+  'game.x': { signature: 'readonly x: number;', about: 'Where the player stands from the left, in pixels of the world.' },
+  'game.y': { signature: 'readonly y: number;', about: 'Where the player stands from the top, in pixels of the world.' },
+  'game.health': { signature: 'readonly health: number;', about: 'Health in eighths of a heart: 8 is one heart.' },
+  'game.maxHealth': { signature: 'readonly maxHealth: number;', about: 'The most health the player can have, in eighths of a heart. 24 at the start, 160 at most.' },
+  'game.rupees': { signature: 'readonly rupees: number;', about: 'The rupees of the player.' },
+  'game.heal': { signature: 'heal(amount: number): void;', about: 'Adds health in eighths of a heart, up to `maxHealth`. It is a write to memory, so it works at once and in every event.' },
+  'game.give': { signature: 'give(item: number): void;', about: 'Gives an item with the usual scene. `item` is a number from the table of items, 0 to 0x4b.' },
+  'game.say': { signature: 'say(line: number): void;', about: 'Opens the text box with a line of the game. `line` is the number of the line. A number without a line does nothing.' },
+  'game.spawn': { signature: 'spawn(type: number, x: number, y: number): void;', about: 'Puts a sprite of this type at a place in pixels of the world. The things from the table of drops work too, and the player can pick them up. The game holds 16 sprites at once and drops the wish when all places are taken. It does not look for a wall, water or the edge of the picture at that place. The sprite stands on the floor of the player.' },
+  'game.openDoor': { signature: 'openDoor(door: number): void;', about: 'Opens a door of the room for good. `door` is its place in the room, 0 to 15. Nothing happens outdoors or without such a door.' },
+  'ram.read': { signature: 'read(at: number, bytes?: 1 | 2): number;', about: 'Reads one byte, or two with the low byte first. `at` goes from 0 to 0x1ffff. It sees what this rule wrote before.' },
+  'ram.write': { signature: 'write(at: number, value: number, bytes?: 1 | 2): void;', about: `Writes one byte, or two with the low byte first. At most ${MOST_WRITES} bytes in one call of an event. The places ${hexOf(OWN_SWITCHES.first)} to ${hexOf(OWN_SWITCHES.last)} belong to the app and are refused.` },
+  'ram.bytes': { signature: 'bytes(at: number, length: number): Uint8Array;', about: 'A copy of a piece of memory. A change of the copy changes nothing in the game.' },
+  random: { signature: 'random(): number;', about: 'A number from 0 up to but not including 1. The number of the frame since the save began decides it, so it is the same on every computer. `Math.random` is the same function.' },
+  tell: { signature: 'tell(name: string, value?: unknown): void;', about: `Sends plain data to \`app.rules.on(name)\` in \`app.js\`. At most ${MOST_TOLD} messages in one call of an event. A message that nobody listens to at that moment is lost.` },
+  memory: { signature: 'readonly memory: Record<string, any>;', about: `Your own object. It is kept with every save and every save state, and it comes back with them. Plain data only, ${MOST_NOTE_BYTES} bytes as JSON at most. Change its fields, do not replace it.` },
+  settings: { signature: 'readonly settings: Readonly<Record<string, string | number | boolean>>;', about: 'The values of `adds.settings` by key, always the newest ones.' },
+};
+
+export { RULE_CALLS };

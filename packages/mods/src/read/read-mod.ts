@@ -18,6 +18,7 @@ const readAll = async (files: ModFiles, id: string, text: string): Promise<Found
   const script = (file: string): Promise<string> => readModFile(files, id, file, MOD_SCRIPT_BYTES);
   const pages = await Promise.all(manifest.adds.pages.map(async (page): Promise<[string, string]> => [page.id, await script(page.script)]));
   for (const { file } of manifest.adds.content) if (!await files.exists(`${MODS_DIR}/${id}/${file}`)) throw new ModReadError({ kind: 'missing-file', detail: file });
+  if (manifest.picture !== undefined && !await files.exists(`${MODS_DIR}/${id}/${manifest.picture}`)) throw new ModReadError({ kind: 'missing-file', detail: manifest.picture });
   return {
     id,
     manifest,

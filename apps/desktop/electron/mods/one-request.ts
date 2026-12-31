@@ -1,7 +1,7 @@
 /* @layer electron-main @kind logic */
 import { request as ask } from 'https';
 import type { IncomingMessage } from 'http';
-import { ANSWER_MS, KEPT_HEADERS, RESPONSE_BYTES } from './mod-net.constants';
+import { MOD_NET_KEPT_HEADERS, MOD_NET_LIMITS } from '@rotp/mods';
 import type { OneAnswer, OneRequest } from './one-request.type';
 import { publicLookup } from './public-lookup';
 
@@ -13,7 +13,7 @@ const bodyOf = (answer: IncomingMessage): Promise<Uint8Array> => new Promise((re
   let size = 0;
   answer.on('data', (part: Buffer) => {
     size += part.length;
-    if (size > RESPONSE_BYTES) answer.destroy(new Error('The answer is larger than 20 MB.'));
+    if (size > MOD_NET_LIMITS.responseBytes) answer.destroy(new Error('The answer is larger than 20 MB.'));
     else parts.push(part);
   });
   answer.on('end', () => resolve(new Uint8Array(Buffer.concat(parts))));
@@ -21,9 +21,9 @@ const bodyOf = (answer: IncomingMessage): Promise<Uint8Array> => new Promise((re
 });
 
 const oneRequest = ({ modId, url, request }: OneRequest): Promise<OneAnswer> => new Promise((resolve, reject) => {
-  const own = Object.fromEntries(Object.entries(request.headers).filter(([name]) => !KEPT_HEADERS.has(name.toLowerCase())));
+  const own = Object.fromEntries(Object.entries(request.headers).filter(([name]) => !MOD_NET_KEPT_HEADERS.has(name.toLowerCase())));
   const sent = ask(url, {
-    method: request.method, headers: { ...own, 'user-agent': `RelicOfThePast mod ${modId}` }, lookup: publicLookup, agent: false, signal: AbortSignal.timeout(ANSWER_MS),
+    method: request.method, headers: { ...own, 'user-agent': `RelicOfThePast mod ${modId}` }, lookup: publicLookup, agent: false, signal: AbortSignal.timeout(MOD_NET_LIMITS.answerMs),
   }, (answer) => {
     bodyOf(answer).then((body) => {
       const headers = headersOf(answer);
