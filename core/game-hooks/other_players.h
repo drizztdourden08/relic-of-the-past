@@ -88,9 +88,21 @@ typedef struct OtherSprite {
   const uint16 *colors;
 } OtherSprite;
 
-// Sprites |from|..|to| of the list, drawn just before OAM word |at|.
+// A finished square picture, one color number a pixel, 0 for clear: the smoke (fluid/smoke.h). A pixel with the
+// bit kSmoke_Over shows over everything of the ground layers.
+typedef struct OtherPicture {
+  int16 x, y;
+  uint8 side;
+  PpuZbufType z;
+  const uint8 *pixels;
+  const uint16 *colors;
+} OtherPicture;
+
+// Sprites |from|..|to| of the list, or a picture where |picture| has pixels, drawn just before OAM word |at|.
 typedef struct OtherRange {
   int at, from, to;
+  uint8 step;  // what happens to the pictures drawn so far: nothing, lifted off the line, laid back
+  OtherPicture picture;
 } OtherRange;
 
 void OtherLine_Begin(void);
@@ -98,6 +110,9 @@ OtherSprite *OtherLine_Add(void);
 int OtherLine_Count(void);
 OtherSprite *OtherLine_All(void);
 void OtherLine_Range(int at, int from, int to);
+void OtherLine_Picture(int at, const OtherPicture *picture);
+// The |words| OAM words from |at| stand in front of every picture, wherever those are drawn.
+void OtherLine_KeepInFront(int at, int words);
 
 // ── Call sites ──
 // LinkOam_Main built its entries around screen column |x|, of which it keeps the low byte.
