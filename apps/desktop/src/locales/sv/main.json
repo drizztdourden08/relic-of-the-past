@@ -6,6 +6,7 @@
   "documents.tooLarge": "Filen är större än ett paket får vara",
   "hub.signIn.cannotStore": "Detta system kan inte lagra en inloggning krypterad.",
   "hub.token.noContext": "Inloggningslagret är inte klart än.",
+  "hub.moved": "Den här tjänsten har flyttat. Uppdatera Relic of the Past för att fortsätta använda den: välj \"Sök efter uppdateringar\" i appens meny.",
   "hub.requestFailed": "Begäran misslyckades ({status})",
   "msu.optimize.noManifest": "Inget i detta paket är kopplat till en plats, så det finns inget att konvertera.",
   "msu.optimize.toolMissing": "Ljudverktyget är inte installerat, så inget kan mätas eller konverteras.",

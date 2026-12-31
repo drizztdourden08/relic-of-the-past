@@ -2,7 +2,7 @@
 # The Sanctuary
 
 The Sanctuary is the contributor site at
-[sanctuary.relic-of-the-past.com](https://sanctuary.relic-of-the-past.com). It holds the
+[sanctuary.reslotted.dev](https://sanctuary.reslotted.dev). It holds the
 files contributors trade (test builds, save states, sprites, music, documents) and the bug
 reports the app files. It is private: you sign in, and you see it once access is granted.
 

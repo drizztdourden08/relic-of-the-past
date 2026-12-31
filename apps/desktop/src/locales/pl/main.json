@@ -6,6 +6,7 @@
   "documents.tooLarge": "Plik jest większy, niż może być paczka",
   "hub.signIn.cannotStore": "Ten system nie może przechowywać logowania w postaci szyfrowanej.",
   "hub.token.noContext": "Magazyn logowania nie jest jeszcze gotowy.",
+  "hub.moved": "Ta usługa została przeniesiona. Zaktualizuj Relic of the Past, aby dalej z niej korzystać: wybierz \"Sprawdź aktualizacje\" w menu aplikacji.",
   "hub.requestFailed": "Żądanie nie powiodło się ({status})",
   "msu.optimize.noManifest": "Nic w tej paczce nie jest przypisane do slotu, więc nie ma czego konwertować.",
   "msu.optimize.toolMissing": "Narzędzie audio nie jest zainstalowane, więc nic nie da się zmierzyć ani przekonwertować.",

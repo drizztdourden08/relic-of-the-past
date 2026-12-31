@@ -6,6 +6,7 @@
   "documents.tooLarge": "Il file è più grande di quanto un pacchetto consenta",
   "hub.signIn.cannotStore": "Questo sistema non può conservare un accesso in forma cifrata.",
   "hub.token.noContext": "L'archivio degli accessi non è ancora pronto.",
+  "hub.moved": "Questo servizio si è trasferito. Aggiorna Relic of the Past per continuare a usarlo: scegli \"Cerca aggiornamenti\" nel menu dell'app.",
   "hub.requestFailed": "Richiesta non riuscita ({status})",
   "msu.optimize.noManifest": "Nulla in questo pacchetto è collegato a uno slot, quindi non c'è nulla da convertire.",
   "msu.optimize.toolMissing": "Lo strumento audio non è installato, quindi non si può misurare né convertire nulla.",

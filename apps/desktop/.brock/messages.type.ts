@@ -7423,6 +7423,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'main:documents.tooLarge': Record<never, never>;
     'main:hub.signIn.cannotStore': Record<never, never>;
     'main:hub.token.noContext': Record<never, never>;
+    'main:hub.moved': Record<never, never>;
     'main:hub.requestFailed': { status: string | number };
     'main:msu.optimize.noManifest': Record<never, never>;
     'main:msu.optimize.toolMissing': Record<never, never>;

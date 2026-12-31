@@ -83,7 +83,7 @@ Every file the app is opened with arrives through Brock's `onOpen` (`handlers/do
 
 ## apps/desktop/electron/hub/client/
 
-One JSON call to a site's API. The device token rides as a Bearer header when one is given. A non 2xx answer becomes an error carrying the status and the API's own message, so callers can tell a revoked token (401) from a network failure.
+One JSON call to a site's API. The device token rides as a Bearer header when one is given. A non 2xx answer becomes an error carrying the status and the API's own message, so callers can tell a revoked token (401) from a network failure. 410 is the answer of an address whose service has moved for good. Its message is the app's own in the player's language (`SERVICE_MOVED`), because the service answers in English only. `hubFetch` of the Hookshop does the same.
 
 ## apps/desktop/electron/hub/device/
 
@@ -91,11 +91,11 @@ One JSON call to a site's API. The device token rides as a Bearer header when on
 
 ## apps/desktop/electron/hub/endpoints/
 
-Where the sites' APIs live. Each answers under `/api` on its own origin, through its hosting rewrite, so the device token never crosses an origin. The origins are public, the same trust model as the GitHub URL in the updater. Every call names the API it goes to; one device token serves them all. The Hookshop origin is a placeholder until the store's domain exists. A query value that is empty or absent is left out of the URL.
+Where the sites' APIs live. Each answers under `/api` on its own origin, through its hosting rewrite, so the device token never crosses an origin. The origins are public, the same trust model as the GitHub URL in the updater. Every call names the API it goes to; one device token serves them all. The token is stored without an address, so a sign-in outlives a change of the origins as long as the service still knows it. A query value that is empty or absent is left out of the URL.
 
 ## apps/desktop/electron/hub/identity.ts
 
-Who this device is signed in as: `GET /me` with the stored token. A 401 means the token was revoked on the site or the device row is gone, so the token is dropped and the app reads as signed out. Any other failure (offline, 5xx) keeps the token and reports null this time.
+Who this device is signed in as: `GET /me` with the stored token. A 401 means the token was revoked on the site or the device row is gone, so the token is dropped and the app reads as signed out. Any other failure (offline, 5xx) keeps the token and reports no account this time. A 410 keeps it too and adds a `notice`, which the account cards show, so the player learns why the app reads as signed out.
 
 ## apps/desktop/electron/hub/ipc-handlers.ts
 

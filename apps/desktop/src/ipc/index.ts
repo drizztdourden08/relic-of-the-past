@@ -11,7 +11,7 @@ export type {
 export type { FailedDocument, FailedSpritePack } from './documents-contract.type';
 export type { FirewallStatus } from './lan-contract.type';
 export type { StreamViewsApi } from './stream-views-contract.type';
-export type { HubMe } from './hub-contract.type';
+export type { HubLookup, HubMe } from './hub-contract.type';
 export type { StoreResult, StoreDuplicateResult } from './store-contract.type';
 export type {
   RecommendationPassRequest,

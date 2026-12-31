@@ -1,15 +1,16 @@
 /* @layer electron-main @kind logic */
 import { mainText } from '../../../lib/main-text';
-import { reachHub } from '../../../hub/client';
+import { MOVED_STATUS, reachHub, SERVICE_MOVED } from '../../../hub/client';
 import { SIGNED_OUT_MESSAGE, SITE_SIGNED_OUT_MESSAGE, UNAUTHORIZED } from '../hookshop.constants';
 
-const signedOut = (message: string): Response =>
-  new Response(JSON.stringify({ error: message }), { status: UNAUTHORIZED, headers: { 'content-type': 'application/json' } });
+const refusal = (status: number, message: string): Response =>
+  new Response(JSON.stringify({ error: message }), { status, headers: { 'content-type': 'application/json' } });
 
 const hubFetch = async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
-  if (!new Headers(init?.headers).has('authorization')) return signedOut(mainText(SIGNED_OUT_MESSAGE));
+  if (!new Headers(init?.headers).has('authorization')) return refusal(UNAUTHORIZED, mainText(SIGNED_OUT_MESSAGE));
   const response = await reachHub(input, init);
-  return response.status === UNAUTHORIZED ? signedOut(mainText(SITE_SIGNED_OUT_MESSAGE)) : response;
+  if (response.status === UNAUTHORIZED) return refusal(UNAUTHORIZED, mainText(SITE_SIGNED_OUT_MESSAGE));
+  return response.status === MOVED_STATUS ? refusal(MOVED_STATUS, mainText(SERVICE_MOVED)) : response;
 };
 
 export { hubFetch };
