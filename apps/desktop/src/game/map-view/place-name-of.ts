@@ -1,14 +1,8 @@
 /* @layer renderer-lib @kind logic */
-import { getRegion, resolveCurrentScreen } from '@rotp/game-data';
-import type { ScreenQuery, SpecialPlace } from '@rotp/game-data';
-import { placeName, screenName } from '@app/game/record-text';
-import { inGameLanguage } from '@app/shell/game-locale';
+import type { MapState, SpecialPlace } from '@rotp/game-data';
+import { nameOfPlace } from './name-of-place';
+import { screenHere } from './screen-here';
 
-const placeNameOf = (query: ScreenQuery, special: SpecialPlace | null): string => {
-  const regionId = special?.regionId;
-  if (regionId) return inGameLanguage(() => placeName(getRegion(regionId)));
-  const screen = resolveCurrentScreen(special ? { ...query, overworldScreenIndex: special.screens[0] ?? query.overworldScreenIndex } : query);
-  return screen ? inGameLanguage(() => screenName(screen)) : '';
-};
+const placeNameOf = (map: MapState, special: SpecialPlace | null): string => nameOfPlace(screenHere(map, special), special);
 
 export { placeNameOf };

@@ -13,6 +13,7 @@ const LOWEST_SUN = 18;
 const DEGREES = 180 / Math.PI;
 const DEPTH_GROWS = { power: 1.6, over: 1.12 } as const;
 const STILL_FALL: Record<CoverKind, number> = { snow: 0.3, ash: 0.6 };
+const RAIN = { stops: 10, wets: 0.05 } as const;
 const COLD = { from: 0.4, to: 0.6 } as const;
 
-export { COLD, DEGREES, DEPTH_GROWS, FIRST_FALL, FRAME_MS, GROWS_HOURS, LEAST_AMOUNT, LOWEST_SUN, MELTS_HOURS, MOST_TICKS, OVAL_REACH, STILL_FALL, TICK_SLACK };
+export { COLD, DEGREES, DEPTH_GROWS, FIRST_FALL, FRAME_MS, GROWS_HOURS, LEAST_AMOUNT, LOWEST_SUN, MELTS_HOURS, MOST_TICKS, OVAL_REACH, RAIN, STILL_FALL, TICK_SLACK };

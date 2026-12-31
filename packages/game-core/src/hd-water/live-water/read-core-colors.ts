@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr } from '../../bridge/wasm-call';
+import { isLayerHidden } from '../../hd-weather/core-weather';
 import { CORE_WORD_COUNT, CORE_WORDS, FULL_BRIGHTNESS, HALF_VEIL, PALETTE_WORDS } from './live-water.constants';
 import type { CoreColors } from './live-water.type';
 
@@ -11,7 +12,7 @@ const readCoreColors = (): CoreColors | null => callPtr<CoreColors>('WasmLightSc
     entries: heap.subarray(at('data'), at('data') + at('size')),
     palette: new Uint16Array(heap.buffer, heap.byteOffset + at('colors'), PALETTE_WORDS),
     brightness: at('brightness') / FULL_BRIGHTNESS,
-    veilShare: at('isVeilHalf') ? HALF_VEIL : 1,
+    veilShare: at('isVeilHalf') && !isLayerHidden() ? HALF_VEIL : 1,
     veilShift: [at('shiftX'), at('shiftY')],
   };
 });
