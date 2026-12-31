@@ -42,6 +42,7 @@ export { ALTTP_GBA_US_SHA256 } from './rom/gba-rom/gba-rom.constants';
 export { PALACE_ROOM_IDS } from './sources/gba-alttp/dungeon-source/dungeon-source.constants';
 export type { AlttpAssetSources, CompiledAlttpAssetSet } from './compile-alttp-asset-set';
 export { isCurrentBakeVersion } from './bake-version/is-current-bake-version';
+export { datAssetNames } from './dat-container/dat-asset-names';
 export { findDatAsset } from './dat-container/find-dat-asset';
 export { readDatEntry } from './dat-reader/read-dat-entry';
 export { convertGbaMapWordToSnes } from './graphics/gba-native/convert-gba-map-word-to-snes';

@@ -34,5 +34,10 @@
   "problem.bad-lines": "{file}: {detail}",
   "problem.letters": "Das Spiel hat keinen Buchstaben für {letters}, in der Zeile {line} von {file}.",
   "problem.letters-japanese": "Den japanischen Buchstaben des Spiels fehlt {letters}, in der Zeile {line}. Gib dieser Zeile in lines/ja.json einen japanischen Text.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: Aus Raum {room} des Spiels lässt sich kein neuer Raum machen.",
+  "problem.room-object": "{file}: Das Objekt {object} lässt sich nicht in einen Raum stellen.",
+  "problem.room-outside": "{file}: Das Objekt {object} bei {at} ragt aus dem Raum.",
+  "problem.room-person": "{file}: Die Figur {type} geht nur in der Szene, für die sie gemacht ist.",
   "problem.unknown-page": "mod.json nennt eine Einstellungsseite, die es nicht gibt: {detail}"
 }

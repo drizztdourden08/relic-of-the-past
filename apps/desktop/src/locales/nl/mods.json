@@ -34,5 +34,10 @@
   "problem.bad-lines": "{file}: {detail}",
   "problem.letters": "Het spel heeft geen letter voor {letters}, in de regel {line} van {file}.",
   "problem.letters-japanese": "In de Japanse letters van het spel ontbreekt {letters}, in de regel {line}. Geef deze regel een Japanse tekst in lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: van kamer {room} van het spel kan geen nieuwe kamer worden gemaakt.",
+  "problem.room-object": "{file}: het voorwerp {object} kan niet in een kamer staan.",
+  "problem.room-outside": "{file}: het voorwerp {object} op {at} steekt buiten de kamer uit.",
+  "problem.room-person": "{file}: het personage {type} werkt alleen in de scène waarvoor het is gemaakt.",
   "problem.unknown-page": "mod.json noemt een instellingenpagina die niet bestaat: {detail}"
 }

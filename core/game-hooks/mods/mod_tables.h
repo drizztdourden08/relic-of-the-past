@@ -7,9 +7,11 @@
 
 // The rooms that mods may add. The save block has a word for each, and the game uses none of them.
 enum { kFirstModRoom = 0x128,
-       kEndOfModRooms = 0x140 };
+       kEndOfModRooms = 0x140,
+       kEndOfRoomNumbers = 0x200 };
 
-// Whether |room| was given to a mod on this profile and has no data now.
+// Whether |room| has no data, asked only on a profile that ever gave a room to a mod. That holds for the
+// numbers of the mods' rooms and for the ones behind them, where a step past the edge of such a room leads.
 bool Mods_LostRoom(int room);
 
 // Whether this profile ever gave a room to a mod.

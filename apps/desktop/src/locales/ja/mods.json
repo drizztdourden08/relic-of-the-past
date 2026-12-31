@@ -34,5 +34,10 @@
   "problem.bad-lines": "{file}: {detail}",
   "problem.letters": "ゲームに文字がありません: {letters} ({file} の {line})",
   "problem.letters-japanese": "ゲームの日本語文字にありません: {letters} ({line})。この行の日本語を lines/ja.json に入れてください。",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: ゲームの部屋 {room} からは新しい部屋を作れません。",
+  "problem.room-object": "{file}: 物 {object} は部屋に置けません。",
+  "problem.room-outside": "{file}: {at} の物 {object} が部屋からはみ出しています。",
+  "problem.room-person": "{file}: 人物 {type} は専用の場面でしか動きません。",
   "problem.unknown-page": "mod.jsonに存在しない設定ページがあります: {detail}"
 }

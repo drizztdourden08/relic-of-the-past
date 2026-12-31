@@ -72,8 +72,8 @@ void WasmSetModRooms(uint32 rooms, uint32 given) {
 }
 
 bool Mods_LostRoom(int room) {
-  if (room < kFirstModRoom || room >= kEndOfModRooms) return false;
-  return ((g_rooms_given & ~g_rooms_now) >> (room - kFirstModRoom) & 1) != 0;
+  if (g_rooms_given == 0 || room < kFirstModRoom || room >= kEndOfRoomNumbers) return false;
+  return room >= kEndOfModRooms || (g_rooms_now >> (room - kFirstModRoom) & 1) == 0;
 }
 
 bool Mods_EverHadRooms(void) {

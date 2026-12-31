@@ -9,7 +9,7 @@ const logRules = ({ sha256 }: CountedEngine, wanted: readonly WantedRules[], lin
   liveProof.current?.recorder.mods({
     engine: sha256,
     seed: RULES_SEED,
-    list: wanted.map(({ id, version, code, allowed, settings }, at) => ({ id, version, code: new TextEncoder().encode(code), allowed, settings, lines: lines[at] ?? {} })),
+    list: wanted.map(({ id, version, code, allowed, settings }, at) => ({ id, version, code: new TextEncoder().encode(code), allowed, settings, lines: lines[at] ?? {}, rooms: {} })),
     files: savedMemory.files(),
   });
 };

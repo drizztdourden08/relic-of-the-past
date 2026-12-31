@@ -34,5 +34,10 @@
   "problem.bad-lines": "{file}: {detail}",
   "problem.letters": "Spelet har ingen bokstav för {letters}, på raden {line} i {file}.",
   "problem.letters-japanese": "Spelets japanska bokstäver saknar {letters}, på raden {line}. Ge raden en japansk text i lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: inget rum kan utgå från spelets rum {room}.",
+  "problem.room-object": "{file}: föremålet {object} kan inte ställas i ett rum.",
+  "problem.room-outside": "{file}: föremålet {object} vid {at} sticker ut ur rummet.",
+  "problem.room-person": "{file}: figuren {type} fungerar bara i scenen den gjordes för.",
   "problem.unknown-page": "mod.json anger en inställningssida som inte finns: {detail}"
 }

@@ -5,6 +5,7 @@ import { parseModManifest } from '../manifest/parse-mod-manifest';
 import { ModReadError } from './mod-read-error';
 import { readModFile } from './read-mod-file';
 import { readModLines } from '../lines/read-mod-lines';
+import { readModRooms } from '../rooms/read-mod-rooms';
 import { readModTexts } from './read-mod-texts';
 import { MODS_DIR, MOD_SCRIPT_BYTES } from './read-mod.constants';
 import type { FoundMod, ReadMod } from './read-mod.type';
@@ -24,6 +25,7 @@ const readAll = async (files: FileStore, id: string, text: string): Promise<Foun
     pages: Object.fromEntries(pages),
     texts: await readModTexts(files, id, manifest.texts),
     lines: await readModLines(files, id, manifest.lines),
+    rooms: await readModRooms(files, id, manifest.rooms),
   };
 };
 

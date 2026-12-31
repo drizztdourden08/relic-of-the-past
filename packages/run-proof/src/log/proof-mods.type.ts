@@ -10,6 +10,7 @@ interface ProofMod {
   allowed: readonly string[];
   settings: ModSettings;
   lines: Readonly<Record<string, number>>;
+  rooms: Readonly<Record<string, number>>;
 }
 
 interface ProofMods {

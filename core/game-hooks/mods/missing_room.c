@@ -10,9 +10,9 @@
 // and nothing hidden. As soon as the player could move in it, the game puts him to the starting point the
 // way it does after a defeat, and what he has stays his. An entrance without data goes there at once.
 //
-// Only a room that this profile gave to a mod is looked at (mod_tables.h). The game's own rubbish behind the
-// other numbers stays as it is: some of it can be walked through, and players of glitches do. The added
-// palace has its own numbers and its own answer.
+// A profile that never gave a room to a mod keeps the game's own rubbish behind these numbers: some of it
+// can be walked through, and players of glitches do. The added palace has its own numbers and its own
+// answer.
 #include "../game_hooks_internal.h"
 #include "missing_room.h"
 #include "mod_tables.h"

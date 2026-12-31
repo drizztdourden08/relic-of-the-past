@@ -34,5 +34,10 @@
   "problem.bad-lines": "{file}: {detail}",
   "problem.letters": "O jogo não tem letra para {letters}, na linha {line} de {file}.",
   "problem.letters-japanese": "Falta {letters} às letras japonesas do jogo, na linha {line}. Dê a esta linha um texto japonês em lines/ja.json.",
+  "problem.bad-room": "{file}: {detail}",
+  "problem.room-like": "{file}: nenhuma sala pode partir da sala {room} do jogo.",
+  "problem.room-object": "{file}: o objeto {object} não pode ser posto numa sala.",
+  "problem.room-outside": "{file}: o objeto {object} em {at} sai da sala.",
+  "problem.room-person": "{file}: o personagem {type} só funciona na cena para a qual foi feito.",
   "problem.unknown-page": "O mod.json indica uma página de configurações que não existe: {detail}"
 }

@@ -10,6 +10,11 @@ type ModProblem =
   | { kind: 'bad-lines'; file: string; detail: string }
   | { kind: 'letters'; file: string; line: string; letters: string }
   | { kind: 'letters-japanese'; line: string; letters: string }
+  | { kind: 'bad-room'; file: string; detail: string }
+  | { kind: 'room-like'; file: string; room: string }
+  | { kind: 'room-object'; file: string; object: string }
+  | { kind: 'room-outside'; file: string; object: string; at: string }
+  | { kind: 'room-person'; file: string; type: string }
   | { kind: 'too-large'; detail: string };
 
 export type { ModProblem };
