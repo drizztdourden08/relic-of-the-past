@@ -63,7 +63,9 @@ enum {
   kNinth_Place = 16,  // its number for the host, behind the eight places of both worlds
 };
 
-/** Whether the bird goes to Turtle Rock from where the player stands. */
+/** Whether the bird of the Light World goes to Turtle Rock. */
+bool NinthLanding_Open(void);
+/** The same, from where the player stands. */
 bool NinthLanding_Offered(void);
 /** The place after a step on the bird map. Call site: FluteMenu_HandleSelection (messaging.c). */
 uint8 GameHook_TurnLanding(uint8 cursor);

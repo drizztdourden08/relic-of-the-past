@@ -246,7 +246,7 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - `wasmGetWorldMapFacts` reads what the game's own world map would show: Link's place, the marks of the story stage, the mirror's way back and whether the bird comes. Null while the map memory is off, under Vanilla Safe included. The layout is written in `core/game-hooks/world_map_facts.c`.
 - Positions are outdoor pixels of the whole world, as the game counts them.
 - `hero` is null after a file that starts indoors, because the game knows no door then. The app takes the entrance from the map data in that case.
-- `wasmHostBirdSetWanted` holds the flute's map screen before it changes anything. `wasmHostBirdAsked` is true while the game waits, `wasmHostBirdChoose` gives it a landing from 1 to 8, or null to stay. Only a page that can take the choice may set the wish, or the game waits for ever.
+- `wasmHostBirdSetWanted` holds the flute's map screen before it changes anything. `wasmHostBirdAsked` is true while the game waits, `wasmHostBirdChoose` gives it a landing from 1 to 9, or null to stay. Only a page that can take the choice may set the wish, or the game waits for ever.
 
 ## packages/game-core/src/canvas-context.ts
 
@@ -1077,7 +1077,7 @@ prefixes compile and link errors.
 
 ## packages/game-core/src/world-map-signs/
 
-- The pictures of the signs on the world map: pendants, crystal, sword, tower, mirror, story spot, the bird and the numbers 1 to 8. They come from the asset file of the running core, so from the player's own ROM; nothing is stored.
+- The pictures of the signs on the world map: pendants, crystal, sword, tower, mirror, story spot, the bird and the numbers 1 to 9. They come from the asset file of the running core, so from the player's own ROM; nothing is stored.
 - The signs lie in the second half of sprite sheet 5, the sheet the game loads for its map. The bird is sheet 0x58, which is compressed. The map sheet uses the upper half of a palette row, the bird the lower half.
 - `heroHeadPicture` takes the head tile of a player sheet, the one the maps of the game use, so it follows the mail and a chosen player sprite.
 - Every picture is 18 pixels wide and tall: the sign in the middle and one dark pixel around it.

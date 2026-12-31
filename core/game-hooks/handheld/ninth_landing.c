@@ -32,8 +32,12 @@ enum {
   kNotPicked = 0x32,
 };
 
+bool NinthLanding_Open(void) {
+  return Handheld(kHandheld_NinthLanding) != 0 && !Flight_On() && (save_ow_event_info[kGateArea] & kGateOpen) != 0;
+}
+
 bool NinthLanding_Offered(void) {
-  return Handheld(kHandheld_NinthLanding) != 0 && !Flight_On() && !savegame_is_darkworld && (save_ow_event_info[kGateArea] & kGateOpen) != 0;
+  return NinthLanding_Open() && !savegame_is_darkworld;
 }
 
 uint8 GameHook_TurnLanding(uint8 cursor) {

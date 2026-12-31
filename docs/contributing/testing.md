@@ -351,7 +351,7 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 ### Flying
 
-`rotp_fly` with a `landing` from 1 to 8 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia. With the map open already it goes on from there. `selected` is the number it flew to.
+`rotp_fly` with a `landing` from 1 to 9 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia, 9 the light side of Turtle Rock. The ninth is there only with the option Ninth landing place, once Turtle Rock is open, and not in a seed with flight rules of its own. With the map open already it goes on from there. `selected` is the number it flew to.
 
 In a seed with the option Flying, `world` picks `light` or `dark`, and the same numbers stand for the same spots of the Dark World. Without `world` it is the one Link is in. On the game's own map L, R and Select turn to the other world, and the arrows go on into it after the last number.
 
