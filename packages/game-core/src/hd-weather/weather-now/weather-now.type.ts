@@ -60,6 +60,11 @@ interface NextFrame {
   cold: number;
 }
 
+interface FrameMark {
+  set: (time: number, share: number) => void;
+  of: (time: number) => number;
+}
+
 interface WeatherNow {
   at: (time: number) => WeatherState;
   latest: () => WeatherState;
@@ -77,4 +82,4 @@ interface WeatherNow {
 
 type WeatherWish = Omit<NextFrame, 'time'>;
 
-export type { NextFrame, SkyWish, WeatherNow, WeatherParts, WeatherState, WeatherWish };
+export type { FrameMark, NextFrame, SkyWish, WeatherNow, WeatherParts, WeatherState, WeatherWish };
