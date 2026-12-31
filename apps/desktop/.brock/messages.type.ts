@@ -10442,6 +10442,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:toast.oldText': { reason: string | number };
     'views-game-session:toast.restartNeeded': Record<never, never>;
     'views-game-session:toast.enhancedFallback': Record<never, never>;
+    'views-game-session:toast.notStarted': { reason: string | number };
+    'views-game-session:toast.roomSilent': Record<never, never>;
     'views-game-session:openFailed.message': { name: string | number; reason: string | number };
     'views-game-session:openFailed.unreadable': Record<never, never>;
     'views-game-session:openFailed.wrongKind': Record<never, never>;

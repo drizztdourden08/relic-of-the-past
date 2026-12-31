@@ -7,7 +7,6 @@ import { log } from '@app/log-bus';
 import { textOf } from '@app/shell/text-bridge';
 import { ROOM_REFUSED_TOAST_ID } from './room-refuses-start.constants';
 
-/** An online game has its seed only from the room, so without the room the game must not start. */
 const roomRefusesStart = async ({ mode, serverUrl, slotName, password }: NonNullable<Profile['randomizer']>): Promise<boolean> => {
   toast.dismiss(ROOM_REFUSED_TOAST_ID);
   if (mode !== 'online') return false;
