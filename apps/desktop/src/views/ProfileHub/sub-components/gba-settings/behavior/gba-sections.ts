@@ -12,8 +12,13 @@ const itemOf = (entry: GbaEntry): SettingItemDef => ({
   description: msg(gbaTextKey(`${entry.id}.description`)),
 });
 
+const choiceKeysOf = ({ control }: GbaEntry): string[] => {
+  if (control.kind === 'switch') return [];
+  return control.of.map((name) => `${control.kind === 'tiers' ? 'tier' : 'choice'}.${name}`);
+};
+
 const matches = (entry: GbaEntry, search: string, t: I18n['t']): boolean => {
-  const text = [`group.${entry.group}`, `${entry.id}.label`, `${entry.id}.description`].map((name) => t(gbaTextKey(name))).join(' ').toLowerCase();
+  const text = [`group.${entry.group}`, `${entry.id}.label`, `${entry.id}.description`, ...choiceKeysOf(entry)].map((name) => t(gbaTextKey(name))).join(' ').toLowerCase();
   return search.toLowerCase().split(/\s+/).every((word) => text.includes(word));
 };
 
