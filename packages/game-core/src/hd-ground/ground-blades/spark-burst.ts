@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { diceOf } from '../ground-surfaces';
-import { DICE_SPAN, FRAME_MS, SPARK, SPARK_INKS } from './ground-blades.constants';
+import { DICE_SPAN, FRAME_MS, SPARK, SPARK_INKS, TIP_PX } from './ground-blades.constants';
 import type { SparkBurst, SparkDot, TrapHit } from './ground-blades.type';
 
 const inkAt = (share: number): number => {
@@ -10,12 +10,12 @@ const inkAt = (share: number): number => {
 
 const sparkBurst = ({ at, way, size, time: start }: TrapHit, time: number): SparkBurst => {
   const back = Math.atan2(-way[1], -way[0]), half = size / 2;
-  const from = [at[0] + half + Math.sign(way[0]) * half, at[1] + half + Math.sign(way[1]) * half] as const;
+  const from = [at[0] + half + Math.sign(way[0]) * (half - TIP_PX), at[1] + half + Math.sign(way[1]) * (half - TIP_PX)] as const;
   const dice = (spark: number, turn: number): number => diceOf(Math.floor(at[0]) + spark * 131 + turn * 17, Math.floor(at[1] + start)) / DICE_SPAN;
   const dotsOf = (spark: number): SparkDot[] => {
     const age = (time - start) / FRAME_MS - dice(spark, 4) * SPARK.late, lives = SPARK.livesLeast + dice(spark, 0) * (SPARK.lives - SPARK.late - SPARK.livesLeast);
     if (age < 0 || age >= lives) return [];
-    const turn = back + (dice(spark, 1) * 2 - 1) * SPARK.spread, speed = SPARK.speedLeast + dice(spark, 2) * (SPARK.speed - SPARK.speedLeast);
+    const turn = back + (spark % 2 ? 1 : -1) * (SPARK.least + dice(spark, 1) * (SPARK.spread - SPARK.least)), speed = SPARK.speedLeast + dice(spark, 2) * (SPARK.speed - SPARK.speedLeast);
     const far = speed * (1 - SPARK.drag ** (age + 1)) / (1 - SPARK.drag), aside = (dice(spark, 3) - 0.5) * half * SPARK.aside, ink = inkAt(age / lives);
     const dotAt = (reach: number): SparkDot => ({
       x: Math.round(from[0] + Math.cos(turn) * reach + Math.sign(way[1]) * aside), y: Math.round(from[1] + Math.sin(turn) * reach + Math.sign(way[0]) * aside), ink,

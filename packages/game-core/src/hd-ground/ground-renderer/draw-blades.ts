@@ -13,10 +13,10 @@ const drawBlades = ({ gl, blades, textures }: GroundGl, scene: GroundScene, size
     [(Math.floor(x) - view[0]) * zoom[0], size.height - (Math.floor(y) - view[1] + wide) * zoom[1], wide * zoom[0], wide * zoom[1]];
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  for (const { at, size: side, number } of found.traps) {
+  for (const { at, size: side, number, step } of found.traps) {
     (side === LARGE_TRAP ? blades.brass : blades.hedgehog).run({
       ...shared, scissor: boxAt([at[0] - SHADE_REACH, at[1] - SHADE_REACH], side + SHADE_REACH * 2), lists: { u_lamps: lampList(found.lamps) },
-      textures: { u_mask: textures.mask, u_shown: textures.entries, u_palette: textures.palette }, vectors: { u_view: view, u_trap: [...at, side, number] },
+      textures: { u_mask: textures.mask, u_shown: textures.entries, u_palette: textures.palette, u_hub: blades.hub }, vectors: { u_view: view, u_trap: [...at, step, number] },
     });
   }
   for (const { from, dots } of found.bursts) {

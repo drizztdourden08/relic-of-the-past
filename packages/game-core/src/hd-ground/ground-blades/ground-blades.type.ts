@@ -10,15 +10,24 @@ interface Trap {
   slot: number;
   size: number;
   at: Point;
+  step: number;
 }
 
 interface KnownTrap {
   at: Point;
   way: Point;
   time: number;
+  turn: number;
+  run: number;
+}
+
+interface HubPoint {
+  part: number;
+  angle: number;
 }
 
 interface TrapHit {
+  slot: number;
   at: Point;
   way: Point;
   size: number;
@@ -52,4 +61,4 @@ interface BladeScene extends FoundTraps {
   lamps: readonly SpikeLamp[];
 }
 
-export type { BladeScene, FoundTraps, KnownTrap, Point, SparkBurst, SparkDot, Trap, TrapHit, TrapLook };
+export type { BladeScene, FoundTraps, HubPoint, KnownTrap, Point, SparkBurst, SparkDot, Trap, TrapHit, TrapLook };

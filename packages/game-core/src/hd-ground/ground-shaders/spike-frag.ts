@@ -36,7 +36,7 @@ void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
   uint shown = shownAt(frame), entry = entryAt(at);
   bool isBare = isLifted(texelFetch(u_mask, frame, 0).r, shown);
-  if (at != inside(at) || texelFetch(u_mask, frame, 0).r > 2u || !(isBare || isDrawn(shown, entry))) discard;
+  if (at != inside(at) || entry == NEVER || texelFetch(u_mask, frame, 0).r > 2u || !(isBare || isDrawn(shown, entry))) discard;
   vec4 spike = entry > SPIKES ? blockAt(at, entry, shown & 15u) : fieldAt(at);
   if (spike.a <= 0.0) discard;
   vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;

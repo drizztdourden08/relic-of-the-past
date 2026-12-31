@@ -1,13 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import { FORGET_MS, FRAME_MS, LARGE_TRAP, LEAST_WAY_PX, LONGEST_WAY_PX, SPARK, SPRITE_CAST, STOPPED_MS, TRAP_SIZE } from './ground-blades.constants';
+import { FORGET_MS, FRAME_MS, JOLT_FRAMES, LARGE_TRAP, LEAST_RUN_PX, LEAST_WAY_PX, LONGEST_WAY_PX, SPARK, SPRITE_CAST, STOPPED_MS, TRAP_SIZE } from './ground-blades.constants';
 import type { FoundTraps, KnownTrap, Point, Trap, TrapHit, TrapLook } from './ground-blades.type';
+import { HUB_STEPS } from './hub-steps.constants';
 import { isWallAhead } from './is-wall-ahead';
 import { sparkBurst } from './spark-burst';
 import { trapPlace } from './trap-place';
+import { turnHub } from './turn-hub';
 
-const isMoving = (way: Point): boolean => Math.abs(way[0]) + Math.abs(way[1]) >= LEAST_WAY_PX;
-
-const isJump = (way: Point): boolean => Math.abs(way[0]) + Math.abs(way[1]) > LONGEST_WAY_PX;
+const pathOf = (way: Point): number => Math.abs(way[0]) + Math.abs(way[1]);
 
 const wayFrom = (before: KnownTrap | undefined, at: Point): Point => (before ? [at[0] - before.at[0], at[1] - before.at[1]] : [0, 0]);
 
@@ -18,18 +18,29 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
 
   const knownAt = (slot: number, at: Point): KnownTrap | undefined => {
     const last = known.get(slot);
-    return isJump(wayFrom(last, at)) ? undefined : last;
+    return pathOf(wayFrom(last, at)) > LONGEST_WAY_PX ? undefined : last;
   };
 
-  const watch = ({ slot, size, at }: Trap, { tiles, time }: TrapLook): void => {
-    const before = knownAt(slot, at), way = wayFrom(before, at);
-    if (before && isMoving(before.way)) {
-      const isStopped = !isMoving(way) && time - before.time >= STOPPED_MS;
-      const isHit = size === LARGE_TRAP ? isStopped && isWallAhead(tiles, { at, size }, before.way) : turnsBack(way, before.way);
-      if (isHit) now.hits.push({ at: before.at, way: before.way, size, time });
-      else if (!isMoving(way)) return;
+  const isHit = ({ size, at }: Trap, way: Point, before: KnownTrap, { tiles, time }: TrapLook): boolean => {
+    if (before.run < LEAST_RUN_PX) return false;
+    if (size !== LARGE_TRAP && turnsBack(way, before.way)) return true;
+    return pathOf(way) < LEAST_WAY_PX && time - before.time >= STOPPED_MS && isWallAhead(tiles, { at, size }, before.way);
+  };
+
+  const watch = (trap: Trap, look: TrapLook): void => {
+    const { slot, size, at } = trap, { time } = look, before = knownAt(slot, at), way = wayFrom(before, at);
+    if (before && pathOf(before.way) >= LEAST_WAY_PX) {
+      if (isHit(trap, way, before, look)) now.hits.push({ slot, at: before.at, way: before.way, size, time });
+      else if (pathOf(way) < LEAST_WAY_PX) return;
     }
-    known.set(slot, { at, way, time });
+    const run = pathOf(way) + (before && !turnsBack(way, before.way) ? before.run : 0);
+    known.set(slot, { at, way, time, run, turn: before ? turnHub(before, way, now.hits.findLast((hit) => hit.slot === slot), time) : 0 });
+  };
+
+  const shownNow = (trap: Trap, time: number): Trap => {
+    const step = (Math.floor(known.get(trap.slot)?.turn ?? 0) + HUB_STEPS) % HUB_STEPS, hit = now.hits.findLast(({ slot }) => slot === trap.slot);
+    if (!hit || trap.size === LARGE_TRAP || time - hit.time >= JOLT_FRAMES * FRAME_MS) return { ...trap, step };
+    return { ...trap, step, at: [trap.at[0] + Math.sign(hit.way[0]), trap.at[1] + Math.sign(hit.way[1])] };
   };
 
   return (look) => {
@@ -37,11 +48,11 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
     for (const [slot, { time: seen }] of known) if (time - seen > FORGET_MS) known.delete(slot);
     const traps = casts.flatMap((cast, index): Trap[] => {
       const size = cast.kind === SPRITE_CAST ? TRAP_SIZE.get(cast.id) : undefined;
-      return size && cast.right >= cast.left ? [{ number: index + 1, slot: cast.slot, size, at: trapPlace(cast, size, { view, before: known.get(cast.slot)?.at ?? null }) }] : [];
+      return size && cast.right >= cast.left ? [{ number: index + 1, slot: cast.slot, size, step: 0, at: trapPlace(cast, size, { view, before: known.get(cast.slot)?.at ?? null }) }] : [];
     });
     for (const trap of traps) watch(trap, look);
     now.hits = now.hits.filter((hit) => time - hit.time < SPARK.lives * FRAME_MS && time >= hit.time);
-    return traps.length + now.hits.length > 0 ? { traps, bursts: now.hits.map((hit) => sparkBurst(hit, time)) } : null;
+    return traps.length + now.hits.length > 0 ? { traps: traps.map((trap) => shownNow(trap, time)), bursts: now.hits.map((hit) => sparkBurst(hit, time)) } : null;
   };
 };
 
