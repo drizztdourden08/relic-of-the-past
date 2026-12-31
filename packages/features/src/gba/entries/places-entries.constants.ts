@@ -2,8 +2,8 @@
 import type { GbaEntry } from '../gba.type';
 
 const GBA_PLACES_ENTRIES: readonly GbaEntry[] = [
-  { id: 'beeShop', group: 'places', needs: 'cartridge', seeds: 'seed', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 4, isBuilt: false },
-  { id: 'mirrorShieldShop', group: 'places', needs: 'cartridge', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 5, isBuilt: false },
+  { id: 'beeShop', group: 'places', needs: 'cartridge', seeds: 'seed', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 4, isBuilt: true },
+  { id: 'mirrorShieldShop', group: 'places', needs: 'cartridge', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 5, isBuilt: true },
   { id: 'ninthLanding', group: 'places', needs: 'nothing', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 6, isBuilt: false },
   { id: 'mimicCaveEyegores', group: 'places', needs: 'nothing', seeds: 'seed', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 7, isBuilt: false },
   { id: 'sparklingRocks', group: 'places', needs: 'nothing', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 8, isBuilt: false },

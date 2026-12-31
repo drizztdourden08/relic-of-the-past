@@ -230,7 +230,9 @@
 // ─── 0xF4EA-0xF4EB: the riddles of the second cartridge and the sword technique ───
 // SRM_RIDDLES: bits 0-3, the riddle that is asked (0 none yet, 11 all solved); bit 4, Link knows the
 // technique; bits 5-7, what a spin under way is doing (handheld/sword_technique.c). SRM_RIDDLE_BASKET:
-// 0 no basket, 1 an empty one, 2 and up the catch in it. Zero while the options are off.
+// bits 0-3, 0 no basket, 1 an empty one, 2 and up the catch in it; bit 6, the seller of the bee
+// shop has seen a Golden Bee (handheld/bee_shop_seller.c); bit 7, a Like Like has the Mirror Shield
+// (handheld/eaten_shield.c). Zero while the options are off.
 #define SRM_RIDDLES 0xF4EA
 #define SRM_RIDDLE_BASKET 0xF4EB
 

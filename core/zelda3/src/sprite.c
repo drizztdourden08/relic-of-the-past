@@ -14,6 +14,8 @@
 #include "sprite_main.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "handheld/bee_shop.h"
+#include "handheld/outdoor_like_likes.h"
 #include "game_hooks.h"
 
 // True once a sprite is confirmed to sit in the wide/tall extra band (Sprite_PrepOamCoordOrDoubleRet)
@@ -3961,6 +3963,8 @@ void Overworld_LoadSprites() {  // 89c4ac
     sprite_where_in_overworld[r5 | r6 << 8] = type + 1;
   }
   GameHook_GroveHostPlace();
+  GameHook_OutdoorLikeLikesPlace();
+  GameHook_BeeShopVillage();
 }
 
 void Sprite_ActivateAllProxima() {  // 89c55e

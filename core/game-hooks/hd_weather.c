@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // Leaves the game's overlay out of a drawn frame and keeps what the host needs to draw its own (hd_weather.h).
 #include "game_hooks_internal.h"
+#include "handheld/bee_shop.h"
 #include "hd_weather.h"
 #include "shown_area.h"
 
@@ -84,7 +85,7 @@ static bool IsPlayed(uint8 module) {
 // The rooms of the opening that hear the rain: from the ground floor up, without its two silent ones. A dungeon hears it at its door only.
 static bool HearsOutside(void) {
   if (sign8(dung_cur_floor) || dungeon_room_index == 2 || dungeon_room_index == 18) return false;
-  return BYTE(cur_palace_index_x2) == kPalaceNone || dungeon_room_index == kEntranceData_rooms[which_entrance];
+  return BYTE(cur_palace_index_x2) == kPalaceNone || dungeon_room_index == kEntranceData_rooms[GameHook_EntranceRow(which_entrance)];
 }
 
 static int32 PlaceOf(const Ppu *ppu) {

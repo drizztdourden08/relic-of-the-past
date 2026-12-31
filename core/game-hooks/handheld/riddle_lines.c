@@ -5,7 +5,7 @@
 #include "gba_alttp_internal.h"
 
 enum {
-  kLineBase = kReceiptMsgBase + 37,  // behind the hosts of the grove (grove/grove_talk.c)
+  kLineBase = kReceiptMsgBase + 51,  // behind the lines of the palace (gba_dialogue.c)
   kFirstEntry = 424,
   kEntries = 31,
 };

@@ -5,11 +5,12 @@ import { objPaletteRecords } from '../../extensions/second-cartridge-palettes';
 import { torchTableRecord } from '../../extensions/second-cartridge-torches';
 import { readEnemyDamageClasses } from '../../compile-dungeons';
 import {
-  extractAddedFallingPath, extractAltarSwordRecord, extractAnimatedTiles, extractDarkLinkRecord, extractEndingRecord,
+  extractAddedFallingPath, extractAltarSwordRecord, extractAnimatedTiles, extractDarkLinkRecord, extractEasternSymbol,
+  extractEndingRecord,
   extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
   extractMenuPartsRecord, extractPalaceEntrancePalace,
   extractRoomSpritePaletteSet, extractRoomSpriteRows, extractShieldShop, extractStaffRoll,
-  extractTones,
+  extractTones, extractWitchHelper,
 } from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
 import { roomMajorLayerBuffers } from '../room-major-layer-buffers';
@@ -51,6 +52,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceShieldShop: () => assets.addUint8('kGbaPalaceShieldShop', extractShieldShop(rom)),
     kGbaPalaceTones: () => assets.addPacked('kGbaPalaceTones', extractTones(rom)),
     kGbaPalaceEnding: () => assets.addUint8('kGbaPalaceEnding', [...extractEndingRecord(rom)]),
+    kGbaAlttpChangedPictures: () => assets.addPacked('kGbaAlttpChangedPictures', [extractWitchHelper(rom), extractEasternSymbol(rom)]),
     kGbaPalaceStaffRoll: () => assets.addUint16('kGbaPalaceStaffRoll', extractStaffRoll(rom)),
   };
 };

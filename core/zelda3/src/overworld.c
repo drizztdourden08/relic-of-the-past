@@ -14,6 +14,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "companions.h"
+#include "handheld/bee_shop.h"
 
 const uint16 kOverworld_OffsetBaseX[64] = {
   0,     0, 0x400, 0x600, 0x600, 0xa00, 0xa00, 0xe00,
@@ -2122,6 +2123,7 @@ void Overworld_HandleOverlaysAndBombDoors() {  // 82ef29
     dung_bg2[pos + 1] = 0xdb5;
   }
   GbaAlttp_ApplyPyramidEntrance();
+  GameHook_BeeShopHouse(dung_bg2, overworld_screen_index);
   GameHook_MazeFieldApply(dung_bg2, overworld_screen_index);
 }
 
@@ -3288,10 +3290,10 @@ after:
   }
 
   int lx = LookupInOwEntranceTab2(pos);
-  if (lx < 0)
+  uint8 entrance = lx >= 0 ? GameHook_EntranceBehind(lx) : GameHook_BeeShopDoor(pos);
+  if (lx < 0 && entrance == 0)
     return;
 
-  uint8 entrance = GameHook_EntranceBehind(lx);
   if (!follower_dropped && (link_pose_for_item == 1 || !GameHook_CompanyLetsIn(CanEnterWithTagalong(entrance - 1)))) {
     if (!big_key_door_message_triggered) {
       big_key_door_message_triggered = 1;

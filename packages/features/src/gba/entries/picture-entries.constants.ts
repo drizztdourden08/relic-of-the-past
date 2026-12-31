@@ -12,8 +12,8 @@ const GBA_PICTURE_ENTRIES: readonly GbaEntry[] = [
   { id: 'noBombDust', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 48, isBuilt: false },
   { id: 'lampConeStays', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 49, isBuilt: false },
   { id: 'spearsInOpening', group: 'picture', needs: 'nothing', seeds: 'free', control: { kind: 'switch' }, home: { in: 'gbaRules' }, slot: 50, isBuilt: false },
-  { id: 'newWitchHelper', group: 'picture', needs: 'cartridge', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 51, isBuilt: false },
-  { id: 'easternFloor', group: 'picture', needs: 'cartridge', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 52, isBuilt: false },
+  { id: 'newWitchHelper', group: 'picture', needs: 'cartridge', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 51, isBuilt: true },
+  { id: 'easternFloor', group: 'picture', needs: 'cartridge', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 52, isBuilt: true },
   { id: 'towerStairsWalk', group: 'picture', needs: 'nothing', seeds: 'none', control: { kind: 'switch' }, home: { in: 'gbaLook' }, slot: 53, isBuilt: false },
 ];
 
