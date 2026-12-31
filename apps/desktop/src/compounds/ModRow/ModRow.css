@@ -5,6 +5,14 @@
   border-block-end: var(--border-width-thin) solid var(--c-border);
 }
 
+.mod-row__lead {
+  block-size: var(--control-h-sm);
+}
+
 .mod-row__more {
   flex: 1;
+}
+
+.mod-row__more > summary {
+  min-block-size: var(--control-h-sm);
 }

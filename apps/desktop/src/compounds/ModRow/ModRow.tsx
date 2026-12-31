@@ -12,8 +12,10 @@ const ModRow = (props: ModRowProps) => {
   return (
     <Stack gap="xs" className="mod-row">
       <Flex gap="sm" align="start">
-        {handle}
-        <Toggle checked={on} disabled={disabled} onChange={onChange} aria-label={switchLabel} />
+        <Flex gap="sm" align="center" className="mod-row__lead">
+          {handle}
+          <Toggle checked={on} disabled={disabled} onChange={onChange} aria-label={switchLabel} />
+        </Flex>
         <Disclosure
           className="mod-row__more"
           wrapEnd

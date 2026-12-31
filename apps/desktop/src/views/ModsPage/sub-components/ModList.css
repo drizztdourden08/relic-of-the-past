@@ -25,6 +25,10 @@
   touch-action: none;
 }
 
+.mod-list__gap {
+  inline-size: var(--control-h-sm);
+}
+
 .mod-list__said {
   position: absolute;
   inline-size: var(--border-width-thin);

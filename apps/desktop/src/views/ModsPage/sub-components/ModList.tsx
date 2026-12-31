@@ -34,7 +34,7 @@ const ModList = (props: ModListProps) => {
         ))}
       </Box>
       <Box role="list">
-        {rows.filter(({ place }) => place === null).map((row) => <Box key={row.mod.id} role="listitem"><FoundModRow {...row} {...common} /></Box>)}
+        {rows.filter(({ place }) => place === null).map((row) => <Box key={row.mod.id} role="listitem"><FoundModRow {...row} {...common} handle={isOrdered && <Box className="mod-list__gap" />} /></Box>)}
       </Box>
       <Text as="p" className="mod-list__said" aria-live="polite">{message}</Text>
     </Box>
