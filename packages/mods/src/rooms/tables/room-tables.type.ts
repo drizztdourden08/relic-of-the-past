@@ -30,4 +30,4 @@ interface BuiltTables {
   unseen: readonly UnseenPeople[];
 }
 
-export type { BuiltTables, ChestInRoom, EntranceTable, PlacedRoom, RoomTables, TableName, UnseenPeople };
+export type { BuiltTables, ChestInRoom, PlacedRoom, RoomTables, TableName, UnseenPeople };

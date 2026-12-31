@@ -3,7 +3,7 @@ import { HudBox } from '@app/primitives/HudBox';
 import { useHudViewport } from '@app/views/HudLayoutView/behavior/useHudViewport';
 import type { ModHudPictureProps } from '../ModHud.type';
 import { ModPieces } from './ModPieces';
-import '../ModHud.css';
+import './ModHudPicture.css';
 
 const ModHudPicture = (props: ModHudPictureProps) => {
   const { pieces, values } = props;
@@ -11,7 +11,7 @@ const ModHudPicture = (props: ModHudPictureProps) => {
   const owners = [...new Set(pieces.map(({ modId }) => modId))];
 
   return (
-    <HudBox ref={containerRef} className="mod-hud">
+    <HudBox ref={containerRef} className="mod-hud-picture">
       {isMeasured && owners.map((id) => (
         <ModPieces key={id} viewport={{ scale, view }} values={values[id] ?? {}} pieces={pieces.flatMap(({ modId, piece }) => (modId === id ? [piece] : []))} />
       ))}
