@@ -1,17 +1,14 @@
 /* @layer bridge-wasm @kind logic */
 import type { HubPoint } from './ground-blades.type';
 import { hubPoint } from './hub-point';
-import { HUB, HUB_PART, HUB_SAMPLES, HUB_SIDE, HUB_SPIKES, HUB_STEPS, HUB_WAYS } from './hub-steps.constants';
-
-const MIDDLE = HUB_SIDE / 2;
-const STEP_TURN = Math.PI * 2 / HUB_SPIKES / HUB_STEPS;
+import { HUB, HUB_MIDDLE, HUB_PART, HUB_SAMPLES, HUB_SIDE, HUB_STEPS, HUB_WAYS, STEP_TURN } from './hub-steps.constants';
 
 const codeOf = ({ part, angle }: HubPoint): number => part * HUB_WAYS + ((Math.round(angle / (Math.PI * 2) * HUB_WAYS) % HUB_WAYS) + HUB_WAYS) % HUB_WAYS;
 
 const pixelCode = (x: number, y: number, turn: number): number => {
   const counts = new Map<number, number>();
   for (let sample = 0; sample < HUB_SAMPLES * HUB_SAMPLES; sample += 1) {
-    const at = [x + ((sample % HUB_SAMPLES) + 0.5) / HUB_SAMPLES - MIDDLE, y + (Math.floor(sample / HUB_SAMPLES) + 0.5) / HUB_SAMPLES - MIDDLE] as const, point = hubPoint(at, turn);
+    const at = [x + ((sample % HUB_SAMPLES) + 0.5) / HUB_SAMPLES - HUB_MIDDLE, y + (Math.floor(sample / HUB_SAMPLES) + 0.5) / HUB_SAMPLES - HUB_MIDDLE] as const, point = hubPoint(at, turn);
     if (point.part !== HUB_PART.none) counts.set(codeOf(point), (counts.get(codeOf(point)) ?? 0) + 1);
   }
   const all = [...counts.values()].reduce((sum, count) => sum + count, 0);

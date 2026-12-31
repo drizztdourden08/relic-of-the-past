@@ -30,15 +30,15 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
   const watch = (trap: Trap, look: TrapLook): void => {
     const { slot, size, at } = trap, { time } = look, before = knownAt(slot, at), way = wayFrom(before, at);
     if (before && pathOf(before.way) >= LEAST_WAY_PX) {
-      if (isHit(trap, way, before, look)) now.hits.push({ slot, at: before.at, way: before.way, size, time });
+      if (isHit(trap, way, before, look)) now.hits.unshift({ slot, at: before.at, way: before.way, size, time });
       else if (pathOf(way) < LEAST_WAY_PX) return;
     }
     const run = pathOf(way) + (before && !turnsBack(way, before.way) ? before.run : 0);
-    known.set(slot, { at, way, time, run, turn: before ? turnHub(before, way, now.hits.findLast((hit) => hit.slot === slot), time) : 0 });
+    known.set(slot, { at, way, time, run, turn: before ? turnHub(before, way, now.hits.find((hit) => hit.slot === slot), time) : 0 });
   };
 
   const shownNow = (trap: Trap, time: number): Trap => {
-    const step = (Math.floor(known.get(trap.slot)?.turn ?? 0) + HUB_STEPS) % HUB_STEPS, hit = now.hits.findLast(({ slot }) => slot === trap.slot);
+    const step = (Math.floor(known.get(trap.slot)?.turn ?? 0) + HUB_STEPS) % HUB_STEPS, hit = now.hits.find(({ slot }) => slot === trap.slot);
     if (!hit || trap.size === LARGE_TRAP || time - hit.time >= JOLT_FRAMES * FRAME_MS) return { ...trap, step };
     return { ...trap, step, at: [trap.at[0] + Math.sign(hit.way[0]), trap.at[1] + Math.sign(hit.way[1])] };
   };
