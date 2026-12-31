@@ -15,6 +15,7 @@ enum {
   kUndo_Max = 256,
   kOverlayBridgeShade = 0x94,
   kLayerOverlay = 1,
+  kDarkWorldBit = 0x40,
 };
 
 typedef struct Undo {
@@ -43,6 +44,17 @@ static uint32 HashOf(const uint16 *words) {
     }
   }
   return hash;
+}
+
+// On the mountain the white of the clouds is a plain square, the same picture as a square of shade elsewhere.
+static bool IsCloud(const uint16 *words) {
+  const uint8 place = s_area & ~kDarkWorldBit;
+  if (player_is_indoors || (place != 3 && place != 5 && place != 7)) return false;
+  for (int y = 0; y < kTileWords; y++) {
+    const uint8 low = (uint8)words[y], high = (uint8)(words[y] >> 8);
+    if (words[y] != words[y & 8] || (low != 0 && low != 0xff) || (high != 0 && high != 0xff)) return false;
+  }
+  return true;
 }
 
 static bool IsHere(const UnpaintTile *tile) { return tile->area == 0 || tile->area == s_area; }
@@ -83,7 +95,7 @@ static void UnpaintAll(Ppu *ppu, int first, int count, int start, int groups) {
     const int tile = first + i;
     if (s_is_new_area || memcmp(s_seen[tile], words, sizeof(s_seen[tile])) != 0) {
       memcpy(s_seen[tile], words, sizeof(s_seen[tile]));
-      s_row[tile] = RowOf(words, groups);
+      s_row[tile] = IsCloud(words) ? 0 : RowOf(words, groups);
     }
     if (s_row[tile] == 0) continue;
     const UnpaintTile *found = &kUnpaintTiles[s_row[tile] - 1];

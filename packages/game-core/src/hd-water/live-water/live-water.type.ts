@@ -48,6 +48,7 @@ interface WaterLook {
 }
 
 interface JoinedWaterState {
+  next: (() => WaterGround | null) | null;
   window: Rect | null;
   place: WaterPlace | null;
   made: string;

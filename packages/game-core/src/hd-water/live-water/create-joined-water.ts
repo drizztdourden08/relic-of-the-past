@@ -26,7 +26,7 @@ const hasMovedOn = ({ moving }: WaterArea, { vram, tileBase }: AreaTiles): boole
 const isWithin = ({ home: [left, top], cols, rows }: WaterArea, window: Rect): boolean => rectShared(window, { left, top, right: left + cols * TILE_PX, bottom: top + rows * TILE_PX }) !== null;
 
 const createJoinedWater = (): JoinedWater => {
-  const known = new Map<number, WaterArea>(), now: JoinedWaterState = { window: null, place: null, made: '', version: 0, turn: 0, heights: [] };
+  const known = new Map<number, WaterArea>(), now: JoinedWaterState = { window: null, place: null, made: '', version: 0, turn: 0, heights: [], next: null };
 
   const learn = (area: number, tiles: AreaTiles | null): void => {
     const before = known.get(area);
@@ -46,19 +46,29 @@ const createJoinedWater = (): JoinedWater => {
     else if (next !== undefined) learn(next, areaTilesNow(core, next, known.has(next)));
   };
 
+  const goOn = (window: Rect): WaterPlace | null => {
+    const { next } = now;
+    if (!next) return now.place;
+    let ground = next();
+    while (!ground && !now.place) ground = next();
+    if (ground) Object.assign(now, { next: null, place: { ground, home: [window.left, window.top], isRoom: false } });
+    return now.place;
+  };
+
   const placeOver = (window: Rect, wanted: readonly number[]): WaterPlace | null => {
     const areas = wanted.flatMap((area) => known.get(area) ?? []).filter((area) => isWithin(area, window)), heights = areas.map(({ area }) => landHeights.get(area));
     const made = [now.version, window.left, window.top, window.right, window.bottom, ...areas.map(({ area }) => area)].join(), isHigher = heights.some((own, at) => own !== now.heights[at]);
-    if (now.made === made && !isHigher) return now.place;
-    const ground = joinedWaterGround(areas, window);
-    Object.assign(now, { made, heights, place: ground && { ground, home: [window.left, window.top], isRoom: false } });
-    return now.place;
+    if (now.made !== made || isHigher) {
+      const isWet = areas.some(({ hasWater }) => hasWater);
+      Object.assign(now, { made, heights, next: isWet ? joinedWaterGround(areas, window) : null, place: isWet ? now.place : null });
+    }
+    return goOn(window);
   };
 
   const rest = (): void => {
     layersReady.delete('water');
     known.clear();
-    Object.assign(now, { window: null, place: null, made: '', heights: [] });
+    Object.assign(now, { window: null, place: null, made: '', heights: [], next: null });
   };
 
   return {
