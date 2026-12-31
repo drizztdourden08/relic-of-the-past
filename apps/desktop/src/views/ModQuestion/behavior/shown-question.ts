@@ -41,9 +41,11 @@ const needWarnings = (facts: QuestionFacts): Text[] => {
 
 const clashWarnings = (facts: QuestionFacts): string[] => {
   const { question: { mod: { id }, claims }, state: { contents }, on, text } = facts;
-  const others = on.filter((one) => one !== id).map((one) => ({ id: one, claims: contents[one]?.claims ?? [] }));
+  const order = on.includes(id) ? on : [...on, id];
   const nameOf = (one: string): string => manifestsIn(facts).find((manifest) => manifest.id === one)?.name ?? one;
-  return clashesOf([...others, { id, claims }]).filter(({ winner }) => winner === id).map((clash) => clashText(clash, { other: nameOf(clash.loser), wins: true, text }));
+  return clashesOf(order.map((one) => ({ id: one, claims: one === id ? claims : contents[one]?.claims ?? [] })))
+    .filter(({ winner, loser }) => winner === id || loser === id)
+    .map((clash) => clashText(clash, { other: nameOf(clash.winner === id ? clash.loser : clash.winner), wins: clash.winner === id, text }));
 };
 
 const shownQuestion = (facts: QuestionFacts): ShownQuestion => {
