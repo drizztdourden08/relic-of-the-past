@@ -4511,7 +4511,7 @@
                   "id": "keys-each",
                   "element": {
                     "type": "repeat",
-                    "list": {"from": "letters", "max": 128},
+                    "list": {"from": "letters", "max": 64},
                     "child": {
                       "kind": "container",
                       "id": "key-place",
@@ -4567,7 +4567,27 @@
                               "alignSelf": "center",
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 0"}
+                              "visible": {"from": "data", "expr": "letter_kind == 0"},
+                              "states": [{"if": "letter_page == 4 or letter_page == 5", "scale": 0.76}]
+                            },
+                            {
+                              "kind": "element",
+                              "id": "key-voicing",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "game", "size": 23.8},
+                                "color": "#f8f8f8",
+                                "stroke": {"width": 1.05, "color": "#000073"},
+                                "even": true,
+                                "align": "center"
+                              },
+                              "size": {"w": "fill"},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "margin": {"left": 13.3, "top": 13.3},
+                              "visible": {"from": "data", "expr": "letter_kind == 9"}
                             },
                             {
                               "kind": "container",
@@ -4579,7 +4599,7 @@
                               "alignItems": "start",
                               "size": {"w": "fill", "h": "fill"},
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 6"},
+                              "visible": {"from": "data", "expr": "letter_kind == 6 and letter_page < 4"},
                               "children": [
                                 {
                                   "kind": "container",
@@ -4641,6 +4661,87 @@
                                           "style": {"background": "#f8f8f8"}
                                         }
                                       ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "container",
+                              "id": "key-syllabary",
+                              "layout": "grid",
+                              "columns": ["fill"],
+                              "rows": ["fill"],
+                              "justifyItems": "start",
+                              "alignItems": "start",
+                              "size": {"w": "fill", "h": "fill"},
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 6 and letter_page >= 4"},
+                              "children": [
+                                {
+                                  "kind": "container",
+                                  "id": "key-syllabary-pair",
+                                  "direction": "row",
+                                  "align": "center",
+                                  "gap": {"x": 3.4},
+                                  "alignSelf": "center",
+                                  "justifySelf": "center",
+                                  "place": {"column": 1, "row": 1},
+                                  "children": [
+                                    {
+                                      "kind": "element",
+                                      "id": "key-syllabary-button",
+                                      "element": {"type": "glyph", "press": "face-top"},
+                                      "size": {"w": {"px": 7.4}, "h": {"px": 7.4}}
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "id": "key-kana-face",
+                                      "element": {
+                                        "type": "switch",
+                                        "cases": [
+                                          {
+                                            "when": "letter_page == 5",
+                                            "node": {
+                                              "kind": "element",
+                                              "id": "key-hiragana",
+                                              "element": {
+                                                "type": "text",
+                                                "value": "かな",
+                                                "face": {"from": "font", "family": "game", "size": 9.52},
+                                                "color": "#f8f8f8",
+                                                "stroke": {"width": 1.05, "color": "#000073"},
+                                                "even": true,
+                                                "align": "center"
+                                              },
+                                              "size": {"w": "fill"},
+                                              "alignSelf": "center",
+                                              "justifySelf": "center",
+                                              "place": {"column": 1, "row": 1},
+                                              "states": [{"if": "letter_page >= 4", "scale": 0.74}]
+                                            }
+                                          }
+                                        ],
+                                        "otherwise": {
+                                          "kind": "element",
+                                          "id": "key-katakana",
+                                          "element": {
+                                            "type": "text",
+                                            "value": "カナ",
+                                            "face": {"from": "font", "family": "game", "size": 9.52},
+                                            "color": "#f8f8f8",
+                                            "stroke": {"width": 1.05, "color": "#000073"},
+                                            "even": true,
+                                            "align": "center"
+                                          },
+                                          "size": {"w": "fill"},
+                                          "alignSelf": "center",
+                                          "justifySelf": "center",
+                                          "place": {"column": 1, "row": 1},
+                                          "states": [{"if": "letter_page >= 4", "scale": 0.74}]
+                                        }
+                                      },
+                                      "size": {"w": {"px": 34}}
                                     }
                                   ]
                                 }
@@ -4734,13 +4835,33 @@
                                         "type": "switch",
                                         "cases": [
                                           {
-                                            "when": "letter_page == 3",
+                                            "when": "letter_page >= 3 and letter_page <= 5",
                                             "node": {
                                               "kind": "element",
                                               "id": "key-abc",
                                               "element": {
                                                 "type": "text",
                                                 "value": "ABC",
+                                                "face": {"from": "font", "family": "game", "size": 9.52},
+                                                "color": "#f8f8f8",
+                                                "stroke": {"width": 1.05, "color": "#000073"},
+                                                "even": true,
+                                                "align": "center"
+                                              },
+                                              "size": {"w": "fill"},
+                                              "alignSelf": "center",
+                                              "justifySelf": "center",
+                                              "place": {"column": 1, "row": 1}
+                                            }
+                                          },
+                                          {
+                                            "when": "letter_page == 6",
+                                            "node": {
+                                              "kind": "element",
+                                              "id": "key-kana",
+                                              "element": {
+                                                "type": "text",
+                                                "value": "かな",
                                                 "face": {"from": "font", "family": "game", "size": 9.52},
                                                 "color": "#f8f8f8",
                                                 "stroke": {"width": 1.05, "color": "#000073"},
@@ -4831,7 +4952,8 @@
                                         "even": true,
                                         "align": "center"
                                       },
-                                      "size": {"w": {"px": 34}}
+                                      "size": {"w": {"px": {"from": "data", "expr": "letter_page >= 4 ? 42 : 34"}}},
+                                      "states": [{"if": "letter_page >= 4", "scale": 0.78}]
                                     }
                                   ]
                                 }

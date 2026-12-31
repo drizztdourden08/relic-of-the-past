@@ -4,7 +4,7 @@ import type { FilesView, NameLists } from '../file-select.type';
 import { nameBoxes } from '../name-boxes';
 import { BOX_KEY, FRESH_KEYBOARD, PLAIN_LETTERS } from './name-keyboard.constants';
 import { nameKeyboardOf } from './name-keyboard-of';
-import type { NameKey } from './name-keyboard.type';
+import type { KeyboardState, NameKey } from './name-keyboard.type';
 
 const firstLetter = (keys: readonly NameKey[]): number => Math.max(0, keys.findIndex(({ letter }) => PLAIN_LETTERS.has(letter.toLowerCase())));
 
@@ -19,9 +19,15 @@ const keyEntry = ({ id, kind, letter, x, y, wide, isOn }: NameKey, isStart: bool
   texts: { name: letter },
 });
 
+const boxEntry = (box: HudMenuEntry, { at, pending }: KeyboardState): HudMenuEntry => ({
+  ...box,
+  numbers: { ...box.numbers, chosen: box.id === at ? 1 : 0 },
+  texts: { ...box.texts, name: box.numbers.here === 1 && pending !== '' ? pending : box.texts.name ?? '' },
+});
+
 const keyboardEntries = (view: FilesView): NameLists => {
   const { grid, language, keyboard = FRESH_KEYBOARD } = view;
-  const boxes = nameBoxes(view).map((box) => ({ ...box, numbers: { ...box.numbers, chosen: box.id === keyboard.at ? 1 : 0 } }));
+  const boxes = nameBoxes(view).map((box) => boxEntry(box, keyboard));
   if (!grid) return { letters: [], boxes, numbers: {} };
   const { keys, wide, tall, page } = nameKeyboardOf(grid, language, keyboard);
   const start = startAt(keys, keyboard.at);

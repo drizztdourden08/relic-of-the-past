@@ -24,7 +24,7 @@ const rotpProfileHooks: ProfileStoreHooks = {
       ...raceOf({ race, raceLobby, raceRoom }),
     };
   },
-  patchable: ['language', 'msuPack', 'namePacks', 'spritePacks', 'raceLobby'],
+  patchable: ['language', 'msuPack', 'namePacks', 'spritePacks', 'mods', 'raceLobby'],
   onCreate: async (profile, files) => {
     await files.mkdir(`profiles/${profile.id}/saves`);
   },
