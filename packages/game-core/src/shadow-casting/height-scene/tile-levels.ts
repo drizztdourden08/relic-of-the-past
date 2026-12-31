@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { groundLevelsOf } from '@rotp/game-data';
+import { groundLevelsOf } from '@rotp/game-data/light-data';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import { bridgeCells } from './bridge-cells';

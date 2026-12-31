@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { outdoorDoorsOf, outdoorWindowsOf } from '@rotp/game-data';
+import { outdoorDoorsOf, outdoorWindowsOf } from '@rotp/game-data/light-data';
 import type { PixelBox } from './windows.type';
 import { WIDE_HOLE_BOX } from './windows.constants';
 

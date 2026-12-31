@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { addedLampsOf, roomLightsOf } from '@rotp/game-data';
+import { addedLampsOf, roomLightsOf } from '@rotp/game-data/light-data';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreRoom } from '../core-frame';
 import type { RoomSources } from '../room-scene';
