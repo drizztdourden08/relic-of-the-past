@@ -18,6 +18,7 @@ enum { kPadBits = 0xfff,
        kItems = 76,           // the entries of the game's own tables of items
        kChestsInRoom = 8,
        kSellers = 2,
+       kFileBytes = 0x500,
        kSpriteActive = 9,
        kSpriteSlots = 16,
        kMerchantType = 0x75,
@@ -40,8 +41,19 @@ int Mods_FrameStart(int inputs) {
 }
 
 void Mods_FrameEnd(void) {
-  if (Mods_Wants(kModHook_Frame)) Mods_Ask(kModHook_Frame, 0, 0);
+  if (Mods_Wants(kModHook_Frame)) {
+    Mods_Ask(kModHook_Frame, 0, 0);
+    Mods_RunMoves();
+  }
   Mods_Close();
+}
+
+void Mods_FileSaved(int sram_offset) {
+  if (Mods_Wants(kModHook_Saved)) Mods_Ask(kModHook_Saved, 0, sram_offset / kFileBytes);
+}
+
+void Mods_FileOpened(int sram_offset) {
+  if (Mods_Wants(kModHook_Opened)) Mods_Ask(kModHook_Opened, 0, sram_offset / kFileBytes);
 }
 
 // The game subtracts without a look at what is left, so no more than that can go.

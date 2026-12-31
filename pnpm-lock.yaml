@@ -351,6 +351,9 @@ importers:
       '@rotp/languages':
         specifier: workspace:*
         version: link:../../packages/languages
+      '@rotp/mod-rules':
+        specifier: workspace:*
+        version: link:../../packages/mod-rules
       '@rotp/mods':
         specifier: workspace:*
         version: link:../../packages/mods
@@ -432,6 +435,9 @@ importers:
       prism-react-renderer:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)
+      quickjs-wasi:
+        specifier: 3.10.0
+        version: 3.10.0
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -959,6 +965,9 @@ importers:
       '@drizztdourden08/brock-core':
         specifier: ^0.136.0
         version: 0.136.0
+      '@rotp/mod-rules':
+        specifier: workspace:*
+        version: link:../mod-rules
       zod:
         specifier: 'catalog:'
         version: 3.25.76
@@ -1707,6 +1716,9 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
       typescript: '>=5.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@electron-internal/extract-zip@1.0.2':
     resolution: {integrity: sha512-VJuNETNPEhrmQEZezeTZO5TZMV+dobBRyJ7zHjGJWIhMS7m7W1UeClt69u4hkUxv9ZZVxuli/E9Yvc4gDNHGsg==}
@@ -6497,6 +6509,10 @@ packages:
     resolution: {integrity: sha512-WuyALRjWPDGtt/wzJiadO5AXY+8hZ80hVpe6MyivgraREW751X3SbhRvG3eLKOYN+8VEvqLcf3wdnt44Z4S4SA==}
     engines: {node: '>=10'}
 
+  quickjs-wasi@3.10.0:
+    resolution: {integrity: sha512-+qCDxjbYcxIuIeIv0M/LTL7tePYFwvEhmuhZzhAzjLUtWQLkNE+UVOC+rBQXUXiK0hl4E8gAYk9UjWYSWk8Vqw==}
+    engines: {node: '>=20'}
+
   randombytes@2.1.0:
     resolution: {integrity: sha512-vYl3iOX+4CKUWuxGi9Ukhie6fsqXqS9FE2Zaic4tNFD2N2QQaXOMFbuKK4QmDHC0JO6B1Zp41J0LpT0oR68amQ==}
 
@@ -8507,6 +8523,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-markdown: 10.1.0(@types/react@19.3.4)(react@19.3.1)
       remark-gfm: 4.0.1
+    optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@types/react'
@@ -13907,6 +13924,8 @@ snapshots:
   quick-lru@4.0.1: {}
 
   quick-lru@5.1.1: {}
+
+  quickjs-wasi@3.10.0: {}
 
   randombytes@2.1.0:
     dependencies:

@@ -8,6 +8,7 @@ import { RULE_HOOKS } from './hooks.constants';
 import { insideOf } from './inside-of';
 import { loaded } from './loaded';
 import { messagesIn } from './messages-in';
+import { movesIn } from './moves-in';
 import { noteIn } from './note-in';
 import type { RuleAnswer, RulesBox, RulesBoxInput, RuleWishes } from './rules-box.type';
 import { sharedMemory } from './shared-memory';
@@ -36,6 +37,11 @@ const openRulesBox = ({ module, code, seed, settings, note }: RulesBoxInput): Ru
       frameOfSteps = -1;
       return noteIn(inside.read('save'));
     },
+    change: (values) => {
+      engine.allowSteps(STEPS_TO_LOAD);
+      frameOfSteps = -1;
+      inside.give('set', JSON.stringify(values));
+    },
     run: ({ hook, value, about, frame, game }) => {
       if (stopped !== null) return stopped;
       if (frame !== frameOfSteps) {
@@ -50,7 +56,7 @@ const openRulesBox = ({ module, code, seed, settings, note }: RulesBoxInput): Ru
         const { exchange } = shared();
         const told = exchange[SLOT.told] === 0 ? [] : messagesIn(inside.read('told'));
         applyWrites(exchange, game);
-        return { ok: true, value: exchange[SLOT.answered] === 0 ? value : exchange[SLOT.answer] ?? value, told };
+        return { ok: true, value: exchange[SLOT.answered] === 0 ? value : exchange[SLOT.answer] ?? value, told, moves: movesIn(exchange) };
       } catch (error) {
         stopped = stopOf(error, engine.stepsLeft());
         return stopped;
