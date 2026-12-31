@@ -1,13 +1,12 @@
 /* @layer bridge-wasm @kind logic */
-import type { ScreenShadowData } from '../../shadow-casting-types';
 import { TILE_PX } from '../area-tiles';
 import type { AreaPixels } from '../area-tiles';
 import { FULL_MARK } from './height-scene.constants';
-import type { SceneDraft } from './height-scene.type';
+import type { GroundScreen, SceneDraft } from './height-scene.type';
 import { skyCells } from './sky-cells';
 import { spreadSky } from './spread-sky';
 
-const markSky = ({ sky, water }: SceneDraft, screen: ScreenShadowData, skyColors: readonly number[], area: AreaPixels): void => {
+const markSky = ({ sky, water }: SceneDraft, screen: GroundScreen, skyColors: readonly number[], area: AreaPixels): void => {
   const { entries, cols, rows, width } = area, cells = skyCells(screen, cols, rows);
   if (!cells) return;
   const colors = new Set(skyColors);

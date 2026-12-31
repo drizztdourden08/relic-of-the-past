@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { JoinedBake, JoinedGround } from '../joined-ground';
 import type { CoreColors } from '../../hd-water/live-water/live-water.type';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { FrameMask, PlainPicture } from '../../shadow-casting/renderer';
@@ -11,6 +12,7 @@ import type { WindUniforms } from '../../wind-now';
 import type { Press } from '../ground-sway';
 
 interface GroundScene {
+  joined?: JoinedGround;
   shown: readonly GroundPlace[];
   ahead: readonly GroundPlace[];
   mask: FrameMask;
@@ -63,6 +65,7 @@ interface GroundGl {
   quad: WebGLBuffer;
   show: GlPass;
   keeper: BakeKeeper;
+  joined: JoinedBake;
   living: Living | null;
   textures: GroundTextures;
 }

@@ -1,4 +1,8 @@
 /* @layer bridge-wasm @kind logic */
+import { copyTiles } from '../../land-builder/copy-tiles';
+import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import { tilesOfCore } from '../../shadow-casting/core-frame/tiles-of-core';
+import { placeSources } from '../place-tiles';
 import { areaRect } from '../places/area-rect';
 import { MOST_PICTURE_BYTES, SCREEN, VIEW } from '../places/places.constants';
 import { raised } from '../places/raised';
@@ -6,9 +10,11 @@ import type { LandPicturesOptions } from './create-land-pictures.type';
 import { createPictureRooms } from './create-picture-rooms';
 import { drawPart } from './draw-part';
 import type { Drawing } from './drawing.type';
+import { fitting } from './fitting';
 import { ABOVE } from './land-pictures.constants';
 import type { LandPicture, LandPictures } from './land-pictures.type';
 import { partsOf } from './parts-of';
+import { screensOf } from './screens-of';
 
 const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOptions): LandPictures => {
   const known = new Map<number, LandPicture>(), rooms = createPictureRooms();
@@ -39,15 +45,20 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
     const rect = raised(areaRect(area)), at = second.copyFrom(core.bytes(), core.call('WasmFluidMemoryEnd'), MOST_PICTURE_BYTES), beside = (rect.width - VIEW.width) / 2;
     second.call('WasmFluidSleepBudget', beside, ABOVE);
     if (second.call('WasmFluidSleepInArea', area, rect.x + beside, rect.y + ABOVE) !== 0) return null;
-    return { area, rect, room: rooms.take(rect.width * rect.height), at, rest: partsOf(rect), figures: [], hasLight: false, hasEntries: false };
+    return { area, tiles: null, rect, room: rooms.take(rect.width * rect.height), at, rest: partsOf(rect), figures: [], hasLight: false, hasEntries: false };
   };
 
-  const finish = ({ area, rect, room, figures, hasLight, hasEntries }: Drawing): void => {
+  const finish = ({ area, tiles, rect, room, figures, hasLight, hasEntries }: Drawing): void => {
     const light = hasLight ? { mask: room.mask, entries: hasEntries ? room.entries : null, figures: Int16Array.from(figures) } : null;
     now.uses += 1;
     now.drawing = null;
-    known.set(area, { area, usedAt: now.uses, room, rect, pixels: room.pixels, light });
+    known.set(area, { area, tiles, usedAt: now.uses, room, rect, pixels: room.pixels, light });
     giveUpOld();
+  };
+
+  const tilesNow = (): AreaTiles | null => {
+    const tiles = tilesOfCore(second);
+    return tiles && copyTiles(tiles);
   };
 
   const clear = (): void => {
@@ -55,13 +66,15 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
     [...known.values()].forEach(giveUp);
   };
 
+  placeSources.kept = (area) => known.get(area)?.tiles ?? (now.drawing?.area === area ? now.drawing.tiles : null);
+
   return {
     of: (area) => {
       const picture = known.get(area);
       if (picture) picture.usedAt = now.uses += 1;
       return picture;
     },
-    want: (areas) => { now.wanted = areas; },
+    want: (areas, alsoWhenRoom = []) => { now.wanted = [...areas, ...fitting(alsoWhenRoom.filter((area) => !areas.includes(area)), mostScreens - screensOf(areas))]; },
     step: (story) => {
       if (story !== now.story) clear();
       now.story = story;
@@ -70,6 +83,7 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
       const { drawing } = now, drawn = drawing?.rest.shift();
       if (drawing === null || drawn === undefined) return false;
       drawPart(second, drawing, { drawn, flags: flags() });
+      drawing.tiles ??= tilesNow();
       if (drawing.rest.length === 0) finish(drawing);
       return true;
     },

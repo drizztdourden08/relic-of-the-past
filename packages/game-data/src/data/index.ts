@@ -85,7 +85,7 @@ export { pairLinksScreens } from './connections/pair-join';
 export { pendingPartnerId, pendingPartnerScreenId } from './connections/pending-partner';
 export { POT_SECRET, potRooms } from './pots';
 export type { PotRecord, PotRoom } from './pots';
-export { borderFitOf, borderSpots } from './border-fits';
+export { borderFitOf, borderSpots, levelMeetsOf } from './border-fits';
 export type { BorderFit, BorderMend, BorderSide, BorderSpot, BorderStretch, MendedStretch } from './border-fits';
 export { groundLevelsOf, roomGroundLevelsOf } from './ground-levels';
 export type { GroundCell, GroundLevels, RoomGroundCell, RoomGroundLevels } from './ground-levels';

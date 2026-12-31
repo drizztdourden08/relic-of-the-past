@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import { areaHome } from '../../shadow-casting/live-scene/area-home';
+import type { SnowLand } from '../snow-land';
 import { HOLD } from '../snow-land';
 import { isShownAt } from './is-shown-at';
 import { layerAt } from './layer-at';
@@ -8,8 +10,17 @@ import type { FallFrame, Flake, FlakePlace } from './snow-fall.type';
 const isOut = ({ left, top, width, height }: FallFrame, { x, y, z }: Flake): boolean =>
   x < left - OUT.beside || x > left + width + OUT.beside || z > OUT.highest || (y - z > top + height + OUT.below && z < OUT.low);
 
-const riseBelow = ({ scene: { land } }: FallFrame, col: number, row: number): number =>
+const riseIn = (land: SnowLand, col: number, row: number): number =>
   (col < 0 || row < 0 || col >= land.width || row >= land.height ? 0 : land.hold[(row * land.width + col) * HOLD.channels + HOLD.order] ?? 0);
+
+const riseBelow = ({ scene: { land, around } }: FallFrame, col: number, row: number): number => {
+  if (!around || (col >= 0 && row >= 0 && col < land.width && row < land.height)) return riseIn(land, col, row);
+  const [homeX, homeY] = areaHome(land.area);
+  return around.reduce((rise, other) => {
+    const [x, y] = areaHome(other.area);
+    return Math.max(rise, riseIn(other, col + homeX - x, row + homeY - y));
+  }, 0);
+};
 
 const placeOver = (rise: number, row: number, { y, z }: Flake): FlakePlace => {
   if (row + rise > y + LANDS.behind) return z < rise - LANDS.hidden ? 'hidden' : 'seen';

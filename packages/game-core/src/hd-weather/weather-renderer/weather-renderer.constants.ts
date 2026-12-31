@@ -17,7 +17,10 @@ const LINK_MIDDLE = { x: 8, y: 14 } as const;
 const LAMP_FLICKER = { least: 0.9, share: 0.1, perMs: 1 / 90 } as const;
 const LINK_FLAME = 'link';
 const LIT_SHARE = 2;
+const EVERYWHERE: readonly number[] = [-1e6, -1e6, 1e6, 1e6];
+const WOODS_PX = 1024;
 
 export {
+  EVERYWHERE, WOODS_PX,
   CANOPY_SHADE, CLOUD_DEEP, CLOUD_REACH, DAMP, DARK_WORLD_MIST, DARK_WORLD_NIGHT, GLOOM_COLOR, LAMP_COLOR, LAMP_FLICKER, LAMP_REACH, LINK_FLAME, LINK_MIDDLE, LIT_SHARE, MIST_COLOR, NIGHT_COLOR, THICKNESS,
 };

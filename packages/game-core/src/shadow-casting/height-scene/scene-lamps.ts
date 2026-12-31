@@ -4,7 +4,7 @@ import { TILE_PX } from '../area-tiles';
 import { isFlameColor } from '../flame-sway';
 import type { FoundObject } from '../object-finding';
 import type { LightSpot } from '../windows';
-import type { SceneLamp } from './height-scene.type';
+import type { SceneLamp } from './scene-lamp.type';
 
 const sceneLamps = (objects: readonly FoundObject[], screen: ScreenShadowData, spots: readonly LightSpot[]): SceneLamp[] => {
   const hoursOf = new Map(spots.map(({ key, habit, seed }) => [key, { habit, seed }]));

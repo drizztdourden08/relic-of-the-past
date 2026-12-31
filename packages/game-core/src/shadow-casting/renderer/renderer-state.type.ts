@@ -2,6 +2,7 @@
 import type { FirePass } from '../../real-fire';
 import type { BladePass } from '../../sword-glow';
 import type { Doors } from '../doors';
+import type { JoinedSlot } from './joined-slot';
 import type { LightScene } from '../height-scene';
 import type { ShadowPicks } from './frame-light.type';
 import type { Passes } from './passes.type';
@@ -13,9 +14,11 @@ interface Renderer {
   dust: Dust;
   passes: Passes;
   doors: Doors;
-  fire: FirePass | null;
+  fire: FirePass;
   blade: BladePass | null;
   slots: SceneSlot[];
+  joined: JoinedSlot;
+  isJoined: boolean;
   ahead: LightScene | null;
   meetsFrom: number | null;
   picture: WebGLTexture;

@@ -25,10 +25,15 @@ interface WaterField {
   height: number;
 }
 
+interface FieldSteps {
+  field: WaterField;
+  steps: readonly (() => void)[];
+}
+
 interface ByteTexture {
   data: Uint8Array | Uint16Array;
   width: number;
   height: number;
 }
 
-export type { ByteTexture, FieldPasses, WaterField };
+export type { ByteTexture, FieldPasses, FieldSteps, WaterField };

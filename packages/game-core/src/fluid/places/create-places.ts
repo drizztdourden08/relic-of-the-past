@@ -6,6 +6,7 @@ import { createNeighbours } from './create-neighbours';
 import type { PlacesOptions } from './create-places.type';
 import { createRoomSides } from './create-room-sides';
 import { createSleepers } from './create-sleepers';
+import { placeSources } from '../place-tiles';
 import { handOverClimb } from './hand-over-climb';
 import { handOverGround } from './hand-over-ground';
 import { layUnder } from './lay-under';
@@ -22,6 +23,14 @@ import type { Cover, FluidHost, Frame, Left, PictureNow } from './places.type';
 const createPlaces = (options: PlacesOptions): FluidHost => {
   const { core, seconds, pictures, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
   const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
+
+  placeSources.live = (area) => sleepers.at(area)?.core ?? null;
+  placeSources.isOpen = options.isOpen;
+  placeSources.view = () => {
+    const { x, y, width, height } = pictureNow(core).rect;
+    return { left: x, top: y, right: x + width, bottom: y + height };
+  };
+  placeSources.around = (by) => neighbours.around(pictureNow(core), by);
 
   const drawCover = (picture: PictureNow, cover: Cover): void => {
     const { rect } = picture, { sleeper, x, y } = cover;
@@ -76,6 +85,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const beforePicture = (): void => {
     const picture = pictureNow(core), isFirst = notePicture(picture) || now.isDark || now.isNew;
+    if (picture.place >= 0 && picture.shown === 0) flight.end();
     if (now.cover !== null) drawCover(picture, now.cover);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);

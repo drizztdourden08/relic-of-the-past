@@ -5,8 +5,8 @@ import { stillPictures } from '../../land-builder/still-pictures';
 import { sameWords } from '../../shadow-casting/live-scene/same-words';
 import type { KnownSeasonLand, SeasonLandMaker, SeasonLands, SeasonOrder } from './season-land.type';
 
-const isStill = ({ order, pictures }: Omit<KnownSeasonLand<unknown>, 'land'>, { tiles, project, hasLeaves }: SeasonOrder): boolean =>
-  order.project === project && order.hasLeaves === hasLeaves && sameWords(order.tiles.words, tiles) && samePictures(pictures, tiles);
+const isStill = ({ order, pictures }: Omit<KnownSeasonLand<unknown>, 'land'>, { tiles, project, hasLeaves, beside }: SeasonOrder): boolean =>
+  order.project === project && order.hasLeaves === hasLeaves && (order.beside === undefined) === (beside === undefined) && sameWords(order.tiles.words, tiles) && samePictures(pictures, tiles);
 
 const createSeasonLands = <Land extends { area: number }>(make: SeasonLandMaker<Land>): SeasonLands<Land> => {
   const now: { known: readonly KnownSeasonLand<Land>[]; isWorking: boolean; round: number } = { known: [], isWorking: false, round: 0 };
@@ -25,6 +25,10 @@ const createSeasonLands = <Land extends { area: number }>(make: SeasonLandMaker<
   return {
     isWorking: () => now.isWorking,
     find: (area) => find(area)?.land ?? null,
+    holds: (order) => {
+      const found = find(order.area);
+      return found !== undefined && isStill(found, order);
+    },
     keep: (areas) => { now.known = now.known.filter(({ land }) => areas.includes(land.area)); },
     clear: () => {
       now.known = [];

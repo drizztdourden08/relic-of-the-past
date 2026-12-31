@@ -2,7 +2,7 @@
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import { IS_GROUND, IS_HOME_GROUND } from './woods.constants';
 
-const floodGround = ({ entries, width }: AreaPixels, open: Uint8Array, kinds: Uint8Array): Uint8Array => {
+const floodGround = ({ entries, width }: AreaPixels, open: Uint8Array, kinds: Uint8Array, isFromOpen = false): Uint8Array => {
   const ground = new Uint8Array(entries.length), waiting = new Int32Array(entries.length);
   const kindAt = (at: number): number => {
     const kind = kinds[entries[at] ?? 0] ?? 0;
@@ -16,7 +16,7 @@ const floodGround = ({ entries, width }: AreaPixels, open: Uint8Array, kinds: Ui
     waiting[count] = at;
     count += 1;
   };
-  for (let at = 0; at < entries.length; at += 1) if (kindAt(at) === IS_HOME_GROUND) reach(at);
+  for (let at = 0; at < entries.length; at += 1) if (kindAt(at) === IS_HOME_GROUND && (!isFromOpen || open[at] === 1)) reach(at);
   while (count > 0) {
     count -= 1;
     const at = waiting[count] ?? 0, x = at % width;

@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import { groundLevelsOf } from '@rotp/game-data/light-data';
-import type { ScreenShadowData } from '../../shadow-casting-types';
 import { SKY_RIM } from './height-scene.constants';
+import type { GroundScreen } from './height-scene.type';
 
-const skyCells = ({ screenId, levels }: ScreenShadowData, cols: number, rows: number): Uint8Array | null => {
-  const known = groundLevelsOf(screenId)?.cells ?? [];
+const skyCells = ({ screenId, grid, levels }: GroundScreen, cols: number, rows: number): Uint8Array | null => {
+  const known = (grid ?? groundLevelsOf(screenId))?.cells ?? [];
   const isSky = Uint8Array.from({ length: cols * rows }, (_, cell) => (known[cell] === 'sky' ? 1 : 0));
   for (const { level, runs } of levels) if (level === 'sky') for (const [row, from, to] of runs) isSky.fill(1, row * cols + from, row * cols + to + 1);
   if (!isSky.includes(1)) return null;
