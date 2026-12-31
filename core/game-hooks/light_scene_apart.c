@@ -1,7 +1,8 @@
 /* @layer core-game-hooks @kind native */
 // Which entries of a sprite are one figure (light_scene_apart.h): the ones that touch, or nearly do. An
-// oval belongs to the figure above it.
+// oval belongs to the figure above it. What lies beside the picture is nobody.
 #include "game_hooks_internal.h"
+#include "light_parts.h"
 #include "light_scene.h"
 #include "light_scene_apart.h"
 #include "light_scene_bodies.h"
@@ -13,6 +14,7 @@ enum {
   kSprites = 16,
   kNobody = 0xff,
   kHiddenRow = 0xf0,
+  kPictureColumns = 256,
   kApart = 8,       // empty pixels between two figures
   kOvalSide = 4,    // how far an oval may stick out beside its figure
   kOvalRise = 6,    // an oval's top above the feet that stand on it
@@ -37,30 +39,19 @@ static Piece Read(const Ppu *ppu, int slot) {
   const int high = ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2);
   if (owner[0] != kReplaceCast_Sprite || LightBodies_Knows(owner[1])) return (Piece){.sprite = kNobody};
   if (entry->y == kHiddenRow && !ppu->oamHighY[slot]) return (Piece){.sprite = kNobody};
-  return (Piece){
-    .x = (int16)(entry->x + ((high & 1) ? 256 : 0) + (int8_t)ppu->oamHighX[slot] * 512),
-    .y = (int16)(entry->y + (ppu->oamHighY[slot] ? (int8_t)(uint8_t)(ppu->oamHighY[slot] - 0x80) * 256 : 0)),
-    .sprite = owner[3] & (kSprites - 1),
-    .size = (high & 2) ? 16 : 8,
-    .is_oval = LightCast_IsOval(entry, owner),
-  };
-}
-
-// Without a wide view the places run around the edge of the picture, so the short way counts.
-static int Way(int from, int to, int round) {
-  const int way = to - from;
-  return round ? ((way + round / 2) & (round - 1)) - round / 2 : way;
+  const int size = (high & 2) ? 16 : 8, x = LightParts_X(ppu, slot), y = LightParts_Y(ppu, slot);
+  if (x <= -size || x >= kPictureColumns + 2 * ppu->extraLeftRight) return (Piece){.sprite = kNobody};
+  return (Piece){.x = (int16)x, .y = (int16)y, .sprite = owner[3] & (kSprites - 1), .size = (uint8)size, .is_oval = LightCast_IsOval(entry, owner)};
 }
 
 static int Gap(int way, int size, int other) { return way >= 0 ? way - size : -way - other; }
 
-static bool Touch(const Ppu *ppu, const Piece *a, const Piece *b) {
-  const int across = Way(a->x, b->x, ppu->extraLeftRight ? 0 : 512), down = Way(a->y, b->y, ppu->extraTopBottom ? 0 : 256);
-  return Gap(across, a->size, b->size) < kApart && Gap(down, a->size, b->size) < kApart;
+static bool Touch(const Piece *a, const Piece *b) {
+  return Gap(b->x - a->x, a->size, b->size) < kApart && Gap(b->y - a->y, a->size, b->size) < kApart;
 }
 
 // Gives |slot| and all that hang together with it the number |figure|.
-static void Spread(const Ppu *ppu, int slot, uint8 figure) {
+static void Spread(int slot, uint8 figure) {
   int count = 0;
   s_waiting[count++] = (uint8)slot;
   s_figure[slot] = figure;
@@ -68,7 +59,7 @@ static void Spread(const Ppu *ppu, int slot, uint8 figure) {
     const Piece *from = &s_piece[s_waiting[--count]];
     for (int i = 0; i < kSlots; i++) {
       const Piece *p = &s_piece[i];
-      if (s_figure[i] || p->is_oval || p->sprite != from->sprite || !Touch(ppu, from, p)) continue;
+      if (s_figure[i] || p->is_oval || p->sprite != from->sprite || !Touch(from, p)) continue;
       s_figure[i] = figure;
       s_waiting[count++] = (uint8)i;
     }
@@ -105,10 +96,10 @@ static void NameOval(int slot, int figures, int16 *height) {
   s_figure[slot] = (uint8)best;
 }
 
-static void NameSprite(const Ppu *ppu, int sprite, uint8 *body, int16 *height) {
+static void NameSprite(int sprite, uint8 *body, int16 *height) {
   int figures = 0;
   for (int i = 0; i < kSlots; i++)
-    if (s_piece[i].sprite == sprite && !s_piece[i].is_oval && !s_figure[i]) Spread(ppu, i, (uint8)++figures);
+    if (s_piece[i].sprite == sprite && !s_piece[i].is_oval && !s_figure[i]) Spread(i, (uint8)++figures);
   if (figures < 2) return;
   for (int i = 0; i < kSlots; i++)
     if (s_piece[i].sprite == sprite && s_piece[i].is_oval) NameOval(i, figures, height);
@@ -124,5 +115,5 @@ void LightApart_Name(const Ppu *ppu, uint8 *body, int16 *height) {
     if (s_piece[slot].sprite != kNobody) sprites |= (uint16)(1 << s_piece[slot].sprite);
   }
   for (int sprite = 0; sprite < kSprites; sprite++)
-    if (sprites >> sprite & 1) NameSprite(ppu, sprite, body, height);
+    if (sprites >> sprite & 1) NameSprite(sprite, body, height);
 }
