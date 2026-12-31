@@ -175,8 +175,8 @@
   "show-max-items-in-yellow.description": "Highlight rupees, bombs, and arrows in yellow when you're carrying the maximum amount",
   "carry-more-rupees.label": "Larger Wallet",
   "carry-more-rupees.description": "Increase the maximum rupee capacity from 999 to 9999",
-  "prefill-file-name.label": "Prefill File Name",
-  "prefill-file-name.description": "New files start named Link, with the cursor on End.",
+  "prefill-file-name.label": "Start with the name Link",
+  "prefill-file-name.description": "A new file already holds the name Link when you choose a name.",
   "archery-needs-bow.label": "Archery Game Asks For A Bow",
   "archery-needs-bow.description": "Stop the archery game from taking your money when you have nothing to shoot with; the owner tells you why instead.",
   "map-on-select.label": "Open Map with Select",
@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Trackers, notifications and the pause menu show the names of this profile's names packs, when a name exists in the app's language. Off shows the usual names.",
   "section.extra-games.title": "New Games",
   "grove-games.label": "Games in the Grove",
-  "grove-games.description": "Two new games where the flute boy sat, once the flute is awake: his father has a ball for you in the Light World, and the bully hides his friend in the Dark World. In a seed, the randomizer options decide."
+  "grove-games.description": "Two new games where the flute boy sat, once the flute is awake: his father has a ball for you in the Light World, and the bully hides his friend in the Dark World. In a seed, the randomizer options decide.",
+  "tracker-hides.label": "Hide Undiscovered Items",
+  "tracker-hides.description": "The tracker shows an item once the game has told you about it. Off, it shows what lies in every check of a seed.",
+  "tracker-hides-to.label": "What Stays Visible",
+  "tracker-hides-to.description": "How much the tracker tells while it hides undiscovered items."
 }

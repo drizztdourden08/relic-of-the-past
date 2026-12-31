@@ -6,6 +6,7 @@ export type { Device, DevicePlatform } from '../../hub/device-types/device-types
 export { DEFAULT_GROUP_ID } from '../../hub/group-types/group-types.constants';
 export type { DiscordRole, Group, GroupRights, Rights } from '../../hub/group-types/group-types.type';
 export { HUB_LIMITS } from '../../hub/limits/limits.constants';
+export { holdsEmail } from '../../hub/names/holds-email';
 export { isProvider } from '../../hub/providers/is-provider';
 export { PROVIDERS, PROVIDER_LABELS } from '../../hub/providers/providers.constants';
 export type { Provider } from '../../hub/providers/providers.type';

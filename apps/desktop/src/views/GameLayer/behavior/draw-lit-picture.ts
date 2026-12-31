@@ -16,6 +16,7 @@ const drawLitPicture = ({ lit, project, picture, isClean, roomWater, step, time 
   const { viewLeft, viewTop } = viewOrigin(viewport);
   const { blackLeft, blackTop, blackRight, blackBottom } = viewport;
   const { width: across, height: down } = core.mask;
+  if (across === 0 || down === 0) return 'none';
   const { width, height } = litSize(picture, pictureStep.longestSide);
   lit.renderer.resize(width, height);
   lit.renderer.setQuality(pictureStep.quality);

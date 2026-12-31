@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "Flockar",
   "block.enemies.preset.packs.help": "Varje rum är fullt av en ny sort.",
   "block.enemies.preset.heavy": "Tungt sällskap",
-  "block.enemies.preset.heavy.help": "Mest soldater och stora fiender, och nycklarna byter bärare."
+  "block.enemies.preset.heavy.help": "Mest soldater och stora fiender, och nycklarna byter bärare.",
+  "block.tracker": "Vad spåraren berättar",
+  "block.tracker.help": "Hur mycket den här seeden låter spåraren säga. Spelaren kan bara välja mindre.",
+  "block.tracker.tells": "Spåraren berättar",
+  "block.tracker.tells.everything": "Allt",
+  "block.tracker.tells.revealed": "Det som har avslöjats",
+  "block.tracker.tells.kinds": "Bara slaget",
+  "block.tracker.tells.places": "Bara platserna",
+  "block.tracker.tells.counts": "Bara hur många",
+  "block.tracker.tells.everything.help": "Spelaren bestämmer. Alla föremål kan visas.",
+  "block.tracker.tells.revealed.help": "Föremål du hittat, sett eller hört om, med namn och bild.",
+  "block.tracker.tells.kinds.help": "Hittade föremål med namn. Det du sett eller hört om bara som viktigt, användbart eller annat.",
+  "block.tracker.tells.places.help": "Kontrollerna och om de är öppna eller klara, aldrig ett föremål.",
+  "block.tracker.tells.counts.help": "Hur många kontroller som är kvar i varje område. Inga namn och inte vad du kan nå.",
+  "block.tracker.preview.locked": "Spoilerloggen är stängd tills målet är nått."
 }

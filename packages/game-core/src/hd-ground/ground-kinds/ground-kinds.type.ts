@@ -2,7 +2,15 @@
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { GroundParts, Pairs, SurfaceMap } from '../ground-surfaces';
 
-type TileSort = 'tall' | 'soil' | 'bush' | 'plain';
+type TileSort = 'cut' | 'tall' | 'soil' | 'bush' | 'plain';
+
+type InkCount = (...inks: number[]) => number;
+
+interface TileFill {
+  all: number;
+  grass: number;
+  hasDry: boolean;
+}
 
 interface PaletteFacts {
   hasDry: boolean;
@@ -88,15 +96,6 @@ interface SurfaceWanted extends Looks, Pick<LookRules, 'pairs' | 'parts'> {
   known: SurfaceMap | undefined;
 }
 
-interface TilePictures {
-  count: (...inks: number[]) => number;
-  hasBlades: boolean;
-  isTall: boolean;
-  isSoil: boolean;
-  isBush: boolean;
-  isRim: boolean;
-}
-
 type KindsStep = () => boolean;
 
-export type { CellBox, GroundKinds, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileLook, TilePictures, TileSort };
+export type { CellBox, GroundKinds, InkCount, KindsAround, KindsDraft, KindsStep, LookRules, Looks, LooksWanted, PaletteFacts, Spread, SpreadRules, SurfaceWanted, TileFill, TileLook, TileSort };

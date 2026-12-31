@@ -14,6 +14,20 @@ These are the Enhancements group in Settings.
 
 **HD ground: stone and sand:** a toggle of its own, off by default. It draws paving, bridges, slabs and stepping stones anew: every stone gets a shade of its own, with small chips, a little moss in the joints and a few blades over a straight border. The desert gets ripples that never repeat. Joints stay where the game has them, and it works with and without the grass and earth setting.
 
+**Seasons:** off by default. Trees, bushes, hedges and grass outdoors take the colours of the time of year, and the whole picture leans a little toward it. In autumn every tree gets its own mix of gold, orange, red and rust, always the same one; in spring some bloom in pink or white and small flowers stand in the grass. The Dark World has its own colours for both.
+
+| Choice | What it does |
+|---|---|
+| Off | The game's own colours |
+| Changing | Summer, autumn, winter and spring in turn, five days of the game each. The change from one to the next takes about a day |
+| Summer, Autumn, Winter, Spring | The same season all the time. Summer is the game's own look |
+
+**Length of a day** says how long a day of the game takes. The day and the hour are kept in the save file, so the year goes on where it stood, and a save state brings back its own time. Nothing in the game itself changes with the season.
+
+A wind goes with it. Its strength and direction change with every hour of the game, mostly a little, and most hours are calm. It comes in waves that run over the land: flowers nod and leaves stir in the crowns. Every file has its own wind, and it is the same after loading.
+
+**Leaves and petals:** on by default, and shown when Seasons is on. In autumn leaves lie round the trees and along walls and hedges, in spring petals lie under the trees in bloom. The wind carries them, and Link, everybody else who runs past, a swing of the sword and a bomb blow them about. They are only a picture: nobody slips, and nothing hides under them. On a slow device fewer of them are drawn.
+
 **HD water:** a toggle, off by default. It draws lakes, rivers, falls and the water of rooms as one moving surface in the game's own colours. Deep and shallow water, shores and currents stay where the game has them, and it works with and without Light and shadows. The surface stands still when the system asks for less motion.
 
 ## Indoor / Dungeons

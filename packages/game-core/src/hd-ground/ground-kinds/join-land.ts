@@ -8,7 +8,7 @@ import { kindSet } from './kind-set';
 import { addKnownRim } from './known-rim';
 
 const joinLand = (draft: KindsDraft): KindsStep => {
-  const { kinds, looks, cols, width } = draft, soft = kindSet(KIND.grass, KIND.shade, KIND.edge, KIND.tall);
+  const { kinds, looks, cols, width } = draft, soft = kindSet(KIND.grass, KIND.shade, KIND.edge, KIND.tall, KIND.stub);
   const spread = createSpread({ draft, joins: soft, isWide: false });
   const isMeadow = (cell: number): boolean => looks[cell]?.isMeadow === true;
   const isInner = (cell: number): boolean => [cell, cell - 1, cell + 1, cell - cols, cell + cols].every(isMeadow);

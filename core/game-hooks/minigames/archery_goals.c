@@ -7,6 +7,7 @@
 // room) comes at the end of the next round. The hits of the round are counted in a byte of the host's
 // sprite that the game never uses for him, so a save state keeps them.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "src/sprite.h"
 #include "save_bytes.h"
 #include "seed_tables.h"
@@ -53,7 +54,7 @@ void WasmClearArchery(void) {
 
 EMSCRIPTEN_KEEPALIVE
 int WasmSetArchery(int arrows, int good, int bad, int speed) {
-  if (arrows < 1 || arrows > 10 || good < 1 || good > 4 || bad < 0 || bad > 5 || speed < 50 || speed > 200) return 0;
+  if (arrows < 1 || arrows > 10 || good < 1 || good > 4 || bad < 0 || bad > 5 || speed < 50 || speed > 200) return SeedRefusal_Tell(kSeedTable_Minigames);
   g_arrows = (uint8)arrows;
   g_good = (uint8)good;
   g_bad = (uint8)bad;

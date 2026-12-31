@@ -1,9 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
-import { kindsInSteps, patchKinds } from '../ground-kinds';
+import { spotsOfKind } from '../ground-cuts';
+import { KIND, kindsInSteps, patchKinds } from '../ground-kinds';
 import type { GroundParts } from '../ground-surfaces';
 import { changedCells } from './changed-cells';
+import { isMarked } from './is-marked';
 import { ALL_PARTS, KEPT_GROUNDS, STEP_BUDGET_MS } from './live-ground.constants';
 import type { ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
@@ -36,15 +38,19 @@ const createGroundStore = (): GroundStore => {
       now.coming = null;
     },
     compare: (here, tiles) => {
+      if (isMarked(here.mark, tiles)) return [];
       const mark = markOf(tiles), { key, ground, version } = here.place;
       const changed = mark.inks === here.mark.inks ? changedCells(here.mark.words, mark.words, tiles.cols) : 'all';
-      if (changed === 'none') return;
+      if (changed === 'none') return [];
       if (changed === 'all') {
         build(key, tiles);
-        return;
+        return [];
       }
+      const stood = spotsOfKind(ground, changed, KIND.tall);
       here.mark = mark;
       here.place = { ...here.place, version: version + 1, changed: patchKinds(ground, tiles, changed) };
+      const cut = spotsOfKind(ground, changed, KIND.stub);
+      return stood.filter(({ x, y }) => cut.some((spot) => spot.x === x && spot.y === y));
     },
     clear,
     take: (parts) => {

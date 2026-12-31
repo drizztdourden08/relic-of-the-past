@@ -5,7 +5,7 @@ const FOOT_FRAG = `${GROWTH_HEAD}
 int footAbove(ivec2 at) {
   for (int up = 1; up <= 4; up += 1) {
     int kind = kindAt(at - ivec2(0, up));
-    if (stands(kind)) return up;
+    if (stands(kind)) return footUnder(at + ivec2(u_home) - ivec2(0, up)) >= 0 ? up : 0;
     if (up < 3 && kind != GRASS && kind != SHADE) return 0;
   }
   return 0;
@@ -40,14 +40,15 @@ int besideTone(ivec2 world, ivec2 root, ivec2 cell) {
 
 void main() {
   ivec2 world = ivec2(v_at) + ivec2(u_home);
+  bool isOnThing = stands(kindAt(ivec2(v_at)));
   if (fieldAt(world).a > 0.0) discard;
   for (int row = 7; row >= 0; row -= 1) {
     for (int col = -2; col <= 2; col += 1) {
       ivec2 root = world + ivec2(col, row), cell = ivec2(int(floor(float(root.x) / 3.0)), root.y / 5);
-      if (root.x != cell.x * 3 + pick(cell, 104, 3)) continue;
+      if (root.x != cell.x * 3 + pick(cell, 104, 3) || !mayCover(world, root)) continue;
       int kind = landAt(root);
       if ((!isGreen(kind) && kind != SHADE) || fieldAt(root).a > 0.0 || (meadowAt(toArea(root)) == DRY && chance(cell, 107) < 0.5)) continue;
-      int foot = footAbove(toArea(root)), tone = foot > 0 ? beforeTone(world, root, cell, foot) : besideTone(world, root, cell);
+      int foot = footAbove(toArea(root)), tone = foot > 0 ? beforeTone(world, root, cell, foot) : isOnThing ? -1 : besideTone(world, root, cell);
       if (tone >= 0) { putRaised(tone); return; }
     }
   }

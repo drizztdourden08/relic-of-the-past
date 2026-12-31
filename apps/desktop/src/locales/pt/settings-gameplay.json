@@ -175,8 +175,8 @@
   "show-max-items-in-yellow.description": "Destaca rupias, bombas e flechas em amarelo quando você carrega a quantidade máxima",
   "carry-more-rupees.label": "Carteira maior",
   "carry-more-rupees.description": "Aumenta a capacidade máxima de rupias de 999 para 9999",
-  "prefill-file-name.label": "Preencher nome do arquivo",
-  "prefill-file-name.description": "Novos arquivos começam com o nome Link, com o cursor em Fim.",
+  "prefill-file-name.label": "Começar com o nome Link",
+  "prefill-file-name.description": "Um arquivo novo já traz o nome Link quando você escolhe um nome.",
   "archery-needs-bow.label": "Tiro ao alvo pede um arco",
   "archery-needs-bow.description": "Impede que o jogo de tiro ao alvo leve seu dinheiro quando você não tem com o que atirar; o dono explica o motivo.",
   "map-on-select.label": "Abrir mapa com Select",
@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Os trackers, as notificações e o menu de pausa mostram os nomes dos pacotes de nomes deste perfil, quando existe um nome no idioma da aplicação. Desligado mostra os nomes habituais.",
   "section.extra-games.title": "Jogos novos",
   "grove-games.label": "Jogos na clareira",
-  "grove-games.description": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo Sombrio. Em uma seed, as opções do randomizer decidem."
+  "grove-games.description": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo Sombrio. Em uma seed, as opções do randomizer decidem.",
+  "tracker-hides.label": "Esconder itens não descobertos",
+  "tracker-hides.description": "O rastreador mostra um item quando o jogo já falou dele. Desativado, mostra o que há em cada check de uma seed.",
+  "tracker-hides-to.label": "O que continua visível",
+  "tracker-hides-to.description": "Quanto o rastreador diz enquanto esconde itens não descobertos."
 }

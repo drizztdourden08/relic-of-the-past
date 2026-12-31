@@ -2,6 +2,7 @@
 import { tellerWords } from '@rotp/randomizer';
 import { showWay } from './show-way';
 import { taleLine } from './tale-line';
+import { tellHelp } from './tell-help';
 import { tellerMemory } from './teller-memory';
 import { tellerOrder } from './teller-order';
 import type { TellerEntry, TellerRound, TellerVisit } from './tellers.type';
@@ -21,6 +22,7 @@ const sellHelp = (round: TellerRound, visit: TellerVisit, { help, price, amount,
   }
   if (help === 'way') showWay(spot.check, round.plan.stays);
   else tellerMemory.addTold(spot.check);
+  tellHelp(help, spot);
   visitLine.say(taleLine(round, help, spot), true);
 };
 

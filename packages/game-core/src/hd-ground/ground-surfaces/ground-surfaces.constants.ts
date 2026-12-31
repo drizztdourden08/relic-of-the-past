@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind constants */
-import type { GrowthInks, SurfaceLook } from './ground-surfaces.type';
+import type { GroundParts, GrowthInks, SurfaceLook } from './ground-surfaces.type';
 import surfaceTiles from './surface-tiles.json';
 
 const ROLE = { none: 0, face: 1, joint: 2, slab: 3, plank: 4, gap: 5, sand: 6, small: 7, smallJoint: 8, waterline: 9 } as const;
 const SURFACE = {
-  villagePale: 1, villageBrown: 2, cobbles: 3, steppingStones: 4, castleSlab: 5, castleBlocks: 6, graveBricks: 7, ruinSlabs: 8, ruinStones: 9,
+  none: 0, villagePale: 1, villageBrown: 2, cobbles: 3, steppingStones: 4, castleSlab: 5, castleBlocks: 6, graveBricks: 7, ruinSlabs: 8, ruinStones: 9,
   outcastPale: 10, outcastGreen: 11, pyramidSlabs: 12, darkTan: 13, darkGreen: 14, pads: 15, planks: 16, forestFloor: 17, thicket: 18, paleThicket: 19, altar: 20, plainSand: 98, sand: 99,
 } as const;
 const LAID = { face: ROLE.face, joint: ROLE.joint }, SMALL = { face: ROLE.small, joint: ROLE.smallJoint }, WHOLE = { face: ROLE.slab, joint: ROLE.none }, WOOD = { face: ROLE.plank, joint: ROLE.gap };
@@ -34,6 +34,7 @@ const CALM_STONE = 255;
 const WHOLE_STONE_PX = 400;
 const GRASSY_SURFACES: ReadonlySet<number> = new Set([SURFACE.sand, SURFACE.forestFloor]);
 const FNV = { start: 2166136261, step: 16777619 } as const;
+const NO_PARTS: GroundParts = { hasGrass: false, hasStone: false };
 const TILE_TURNS = [[0, 0], [7, 0], [0, 7], [7, 7]] as const;
 const UNKNOWN_LAND = 255;
 const PIXELS_PER_MARK_STEP = 260000;
@@ -42,6 +43,6 @@ const PIXELS_PER_STONE_STEP = 90000;
 const STONE_PIXEL_WEIGHT = 4;
 
 export {
-  BANK_INKS, CALM_STONE, DRY_INK, FNV, GRASSY_SURFACES, GROWTH_INKS, KNOWN_TILES, LAND, LEAST_DRY_TILES, PIXELS_PER_LAND_STEP, PIXELS_PER_MARK_STEP, PIXELS_PER_STONE_STEP, ROLE,
+  BANK_INKS, CALM_STONE, DRY_INK, FNV, GRASSY_SURFACES, GROWTH_INKS, KNOWN_TILES, LAND, LEAST_DRY_TILES, NO_PARTS, PIXELS_PER_LAND_STEP, PIXELS_PER_MARK_STEP, PIXELS_PER_STONE_STEP, ROLE,
   SAND_INK, STONE_PIXEL_WEIGHT, SURFACE, SURFACE_BYTES, SURFACE_LOOKS, TILE_TURNS, UNKNOWN_LAND, WATERLINE_INK, WHOLE_STONE_PX,
 };

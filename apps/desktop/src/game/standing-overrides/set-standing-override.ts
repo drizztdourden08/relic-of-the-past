@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { seedRefusals } from '../seed-refusals';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { StandingOverrideTarget } from '@rotp/randomizer';
 import { log } from '../../log-bus';
@@ -11,6 +12,7 @@ const setStandingOverride = (target: StandingOverrideTarget, newItem: number, me
   if (!isArmableOverrideId(newItem)) {
     log.error(`[Randomizer] Standing override refused: item 0x${newItem.toString(16)} `
       + `is outside the native grant table (area ${area})`);
+    seedRefusals.note('items');
     return;
   }
   const mod = getModule();
