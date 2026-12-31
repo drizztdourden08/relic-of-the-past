@@ -25,7 +25,7 @@ const pictureBelow = (water: HTMLCanvasElement | null, plain: HTMLCanvasElement 
   (water?.hidden === false ? water : plain);
 
 const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
-  const { status, isWanted, canvasKey, canvasRef, fxCanvasRef, waterCanvasRef, weatherCanvasRef } = params;
+  const { status, isWanted, canvasKey, canvasRef, pictureNow, waterCanvasRef, weatherCanvasRef } = params;
   const weatherRef = useRef<WeatherPicture | null>(null);
   const armedRef = useRef(false);
   const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
@@ -53,7 +53,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
         fxCanvas.hidden = true;
         return;
       }
-      const pace = paceRef.current, step = PICTURE_STEPS[pace.step], picture = pictureBelow(waterCanvasRef.current, fxCanvasRef.current);
+      const pace = paceRef.current, step = PICTURE_STEPS[pace.step], picture = pictureBelow(waterCanvasRef.current, pictureNow(time));
       if (!isAsked() || !step || !picture) {
         if (isAsked()) keepPace(pace, time);
         arm(false);
