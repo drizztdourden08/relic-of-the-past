@@ -16,8 +16,8 @@ vec4 coalSparks(vec2 at) {
     float own = v_slot.y * 57.0 + float(one) * 3.3;
     if (one > 0 && hash(vec2(own, 2.0)) < 0.45) continue;
     float age = clamp(v_slot.x * (1.0 + 0.5 * hash(vec2(own, 5.0))), 0.0, 1.0), rise = 1.0 - (1.0 - age) * (1.0 - age);
-    vec2 spark = vec2((hash(vec2(own, 1.0)) - 0.5) * 11.0 + (hash(vec2(own, 3.0)) - 0.5) * 9.0 * age + sin(age * 9.0 + own) * 0.8, hash(vec2(own, 4.0)) * 16.0 - 11.0 + rise * (11.0 + 8.0 * hash(vec2(own, 6.0))));
-    vec4 tone = vec4(mix(min(v_hot.rgb * 1.2, 1.0), v_hot.rgb * vec3(1.0, 0.4, 0.2), age), 1.0) * (1.0 - age * age);
+    vec2 spark = vec2((hash(vec2(own, 1.0)) - 0.5) * 11.0 + (hash(vec2(own, 3.0)) - 0.5) * 9.0 * age + sin(age * 9.0 + own) * 0.8, hash(vec2(own, 4.0)) * 14.0 - 3.0 + rise * (12.0 + 9.0 * hash(vec2(own, 6.0))));
+    vec4 tone = vec4(tinted(mix(vec3(1.0, 0.95, 0.74), vec3(1.0, 0.5, 0.14), smoothstep(0.1, 0.8, age))), 1.0) * (1.0 - age * age * age * age);
     float away = length(at - spark);
     all = max(all, tone * (u_modern > 0.5 ? 1.0 - smoothstep(0.16 + 0.24 * hash(vec2(own, 8.0)), 0.36 + 0.4 * hash(vec2(own, 8.0)), away) : (floor(at) == floor(spark) ? 1.0 : 0.0)));
   }
