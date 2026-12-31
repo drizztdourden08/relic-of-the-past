@@ -149,7 +149,7 @@ static void PutSprite(Ppu *ppu, int slot, int x, int y, int tile) {
   int shift = (slot & 7) * 2;
   ppu->oam[slot * 2] = (uint16)(x | y << 8);
   ppu->oam[slot * 2 + 1] = (uint16)(tile | kLineFlags << 8);
-  ppu->oam[0x100 + (slot >> 3)] &= (uint16)~(3 << shift);
+  ppu->oam[0x100 + (slot >> 3)] &= (uint16) ~(3 << shift);
 }
 
 // The sprites of the original's line carry the cartridge's, which is one letter longer. It comes and goes with it.
