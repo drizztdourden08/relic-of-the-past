@@ -2,6 +2,7 @@
 import type { PotKind, StatueKind } from './figures.type';
 
 const POT_PX = 16;
+const POT_SIZE = { width: POT_PX, height: POT_PX } as const;
 const TURNED = 0x4000;
 const GROUND_PART = 0;
 const PLATE_PART = 1;
@@ -24,5 +25,5 @@ const BODY_SHADE = { reach: 4, share: 0.6 } as const;
 const PLATE_SHADE = { reach: 2, share: 0.34 } as const;
 
 export {
-  BODY_PART, BODY_SHADE, FRAME_SHARE, GROUND_PART, PLATE_CORNER_PX, PLATE_HEIGHT, PLATE_PART, PLATE_SHADE, POT_HEIGHT, POT_KINDS, POT_PX, STATUES, TURNED,
+  BODY_PART, BODY_SHADE, FRAME_SHARE, GROUND_PART, PLATE_CORNER_PX, PLATE_HEIGHT, PLATE_PART, PLATE_SHADE, POT_HEIGHT, POT_KINDS, POT_PX, POT_SIZE, STATUES, TURNED,
 };

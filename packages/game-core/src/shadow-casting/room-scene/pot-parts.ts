@@ -1,9 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { BODY_PART, GROUND_PART, PLATE_PART, POT_PX } from './figures.constants';
+import { BODY_PART, GROUND_PART, PLATE_PART, POT_PX, POT_SIZE } from './figures.constants';
 import type { PotKind } from './figures.type';
 import { floodFrom } from './flood-from';
-
-const POT_SIZE = { width: POT_PX, height: POT_PX };
 
 const edgeOf = (at: number): number => {
   const x = at % POT_PX, y = Math.floor(at / POT_PX);
