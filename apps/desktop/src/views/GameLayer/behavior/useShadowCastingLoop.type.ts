@@ -10,7 +10,7 @@ interface ShadowLoopParams {
   canvasKey: number;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   pictureNow: PictureNow;
-  groundCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   roomWaterRef: RoomWaterRef;
 }
