@@ -5,7 +5,8 @@
 #include "save_bytes.h"
 #include "src/variables.h"
 
-enum { kRiddleBits = 0xf, kBasketBits = 0xf };
+enum { kRiddleBits = 0xf,
+       kBasketBits = 0xf };
 
 int RiddleFile_Current(void) {
   return GbaAlttpQuestOn() ? g_ram[SRM_RIDDLES] & kRiddleBits : 0;

@@ -7,7 +7,12 @@
 #include "src/assets.h"
 #include "src/hud.h"
 
-enum { kLanguages = 5, kCodeLetters = 2, kBaseOfMap = 2, kPlaces = 21, kBow = 1, kMirror = 20 };
+enum { kLanguages = 5,
+       kCodeLetters = 2,
+       kBaseOfMap = 2,
+       kPlaces = 21,
+       kBow = 1,
+       kMirror = 20 };
 
 // The order of MENU_LANGUAGES (menu-words-source.constants.ts).
 static const char kCodes[kLanguages][kCodeLetters + 1] = {"us", "fr", "de", "es", "it"};
@@ -55,7 +60,8 @@ static const uint16 *BottleName(const MenuWords *words, int bottle) {
 const uint16 *MenuWords_NameOf(const MenuWords *words, int item) {
   // The cartridge's list has six names a row, a bottle at the end of each and the shovel before the canes.
   static const uint8 kPlace[kPlaces] = {0, 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22};
-  enum { kFluteName = 14, kShovelName = 18 };
+  enum { kFluteName = 14,
+         kShovelName = 18 };
   if (item >= kHudItem_Bottle1)
     return BottleName(words, item - kHudItem_Bottle1 + 1);
   if (item <= 0 || item >= kPlaces)

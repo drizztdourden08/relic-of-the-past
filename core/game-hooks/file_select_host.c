@@ -116,7 +116,8 @@ const uint8 *WasmGetFileSelect(void) {
   g_view.grid_row = selectfile_var5;
   g_view.box = (uint8)NameEntryHost_Cursor();
   g_view.named = selectfile_R16;
-  g_view.start_places = SavedPlace_IsAsking() ? kAsksSaved | 2 : ThreePlaces() ? 3 : 2;
+  g_view.start_places = SavedPlace_IsAsking() ? kAsksSaved | 2 : ThreePlaces() ? 3
+                                                                               : 2;
   g_view.start_choice = choice_in_multiselect_box;
   g_view.tile_letters = NameGridLatin_On();
   return (const uint8 *)&g_view;

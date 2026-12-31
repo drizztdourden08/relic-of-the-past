@@ -26,8 +26,14 @@ enum {
 };
 
 static const FileRunStep kSteps[kFileRun_Steps] = {
-  {0x8500, 0, 2, true}, {0x8540, -1, 3, false}, {0xc940, -2, 2, false}, {0xc980, 0, 2, false},
-  {0x8500, 0, 2, true}, {0x8540, -1, 3, true}, {0xc940, -2, 2, true}, {0xc980, 0, 1, true},
+  {0x8500, 0, 2, true},
+  {0x8540, -1, 3, false},
+  {0xc940, -2, 2, false},
+  {0xc980, 0, 2, false},
+  {0x8500, 0, 2, true},
+  {0x8540, -1, 3, true},
+  {0xc940, -2, 2, true},
+  {0xc980, 0, 1, true},
 };
 
 const FileRunStep *FileRun_Step(int step) {

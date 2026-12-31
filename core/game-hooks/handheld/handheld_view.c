@@ -29,7 +29,10 @@ enum {
   kIsWindow = 1 << 16,
 };
 
-enum { kItemMenu = 1, kDungeonMap = 3, kWorldMap = 7, kBirdMap = 10 };
+enum { kItemMenu = 1,
+       kDungeonMap = 3,
+       kWorldMap = 7,
+       kBirdMap = 10 };
 
 static int g_window;
 static uint16 g_scroll_x, g_scroll_y;
@@ -41,10 +44,20 @@ static bool IsMenuOrMap(void) {
 
 static bool ShowsPlay(void) {
   switch (main_module_index) {
-    case MODULE_PRE_DUNGEON: case MODULE_DUNGEON: case MODULE_PRE_OVERWORLD: case MODULE_OVERWORLD: case 10:
-    case MODULE_OVERWORLD_SPECIAL_AREA: case MODULE_SPOTLIGHT_CLOSE: case MODULE_SPOTLIGHT_OPEN:
-    case MODULE_PIT_FALL_ENTRANCE: case MODULE_BOSS_VICTORY_PENDANT: case MODULE_MIRROR_WARP:
-    case MODULE_BOSS_VICTORY_CRYSTAL: case MODULE_SAVE_AND_QUIT: case MODULE_GANON_EMERGES:
+    case MODULE_PRE_DUNGEON:
+    case MODULE_DUNGEON:
+    case MODULE_PRE_OVERWORLD:
+    case MODULE_OVERWORLD:
+    case 10:
+    case MODULE_OVERWORLD_SPECIAL_AREA:
+    case MODULE_SPOTLIGHT_CLOSE:
+    case MODULE_SPOTLIGHT_OPEN:
+    case MODULE_PIT_FALL_ENTRANCE:
+    case MODULE_BOSS_VICTORY_PENDANT:
+    case MODULE_MIRROR_WARP:
+    case MODULE_BOSS_VICTORY_CRYSTAL:
+    case MODULE_SAVE_AND_QUIT:
+    case MODULE_GANON_EMERGES:
       return true;
     case MODULE_MENU:
       return !IsMenuOrMap();
@@ -74,7 +87,8 @@ void GameHook_HandheldViewLine(struct Ppu *ppu, int line) {
   int row = line - 1 - ppu->extraTopBottom;
   int in_window = row - (g_window >> 8 & 0xff);
   bool is_low = (text_msgbox_topleft & kPlaceMask) >= kLowBox;
-  int down = in_window < kHudLines ? kHudFrom : is_low ? kTextFromLow : kTextFromTop;
+  int down = in_window < kHudLines ? kHudFrom : is_low ? kTextFromLow
+                                                       : kTextFromTop;
   layer->hScroll = (uint16)(g_scroll_x + kTextColumn - (g_window & 0xff));
   layer->vScroll = (uint16)(g_scroll_y + in_window + down - row);
 }

@@ -13,8 +13,15 @@ enum {
   kMenuWord_HeadingWide = 8,
 };
 
-enum { kMenuAction_Lift, kMenuAction_Read, kMenuAction_Talk, kMenuAction_Pull, kMenuAction_Run, kMenuAction_Swim,
-       kMenuAction_Lift2, kMenuAction_Lift3, kMenuAction_Count };
+enum { kMenuAction_Lift,
+       kMenuAction_Read,
+       kMenuAction_Talk,
+       kMenuAction_Pull,
+       kMenuAction_Run,
+       kMenuAction_Swim,
+       kMenuAction_Lift2,
+       kMenuAction_Lift3,
+       kMenuAction_Count };
 
 typedef struct MenuWords {
   uint16 items[24][16];

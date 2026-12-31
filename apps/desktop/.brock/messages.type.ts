@@ -4408,6 +4408,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'gba:choice.riddles': Record<never, never>;
     'gba:choice.master': Record<never, never>;
     'gba:choice.start': Record<never, never>;
+    'gba:choice.red': Record<never, never>;
+    'gba:choice.both': Record<never, never>;
     'gba:extraDungeon.label': Record<never, never>;
     'gba:extraDungeon.description': Record<never, never>;
     'gba:lumberjackRiddles.label': Record<never, never>;
@@ -4462,8 +4464,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'gba:lampHurts.description': Record<never, never>;
     'gba:newItemFillsMagic.label': Record<never, never>;
     'gba:newItemFillsMagic.description': Record<never, never>;
+    'gba:bowBringsArrows.label': Record<never, never>;
+    'gba:bowBringsArrows.description': Record<never, never>;
     'gba:shovelAllWays.label': Record<never, never>;
     'gba:shovelAllWays.description': Record<never, never>;
+    'gba:buriedTreasure.label': Record<never, never>;
+    'gba:buriedTreasure.description': Record<never, never>;
+    'gba:shovelFinds.label': Record<never, never>;
+    'gba:shovelFinds.description': Record<never, never>;
     'gba:keepBothItems.label': Record<never, never>;
     'gba:keepBothItems.description': Record<never, never>;
     'gba:allowDiving.label': Record<never, never>;

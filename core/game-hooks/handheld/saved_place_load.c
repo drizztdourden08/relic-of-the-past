@@ -52,7 +52,8 @@ void SavedPlace_EnterDungeon(uint8 world, uint16 entrance) {
 }
 
 static int Between(int value, int least, int most) {
-  return value < least ? least : value > most ? most : value;
+  return value < least ? least : value > most ? most
+                                              : value;
 }
 
 static void FillRecord(uint8 area, uint16 x, uint16 y) {
@@ -72,7 +73,7 @@ static void FillRecord(uint8 area, uint16 x, uint16 y) {
   map16_load_src_off_exit = (uint16)((down / kStep) << 7 | (right / kStep) << 1);
   overworld_unk1_exit = (uint16)(is_at_end ? 0 : -(down & kStepBits));
   overworld_unk1_neg_exit = (uint16)-overworld_unk1_exit;
-  overworld_unk3_exit = (uint16)-(right & kStepBits);
+  overworld_unk3_exit = (uint16) - (right & kStepBits);
   overworld_unk3_neg_exit = (uint16)-overworld_unk3_exit;
 }
 

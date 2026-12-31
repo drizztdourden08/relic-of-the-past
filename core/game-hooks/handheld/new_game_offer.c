@@ -51,7 +51,7 @@ static int g_app_answer;
 static bool g_asked_app;
 
 static bool MayOffer(void) {
-  return !Calculation_IsRunning() && EM_ASM_INT({ return typeof window !== 'undefined' && window.__mayOfferNewGame && window.__mayOfferNewGame() ? 1 : 0; });
+  return !Calculation_IsRunning() && EM_ASM_INT({ return typeof window != = 'undefined' && window.__mayOfferNewGame && window.__mayOfferNewGame() ? 1 : 0; });
 }
 
 static void Show(uint8 state, int line) {

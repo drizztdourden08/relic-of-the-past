@@ -47,7 +47,8 @@ static void MoveItemBox(uint16 *tiles) {
   for (int y = 0; y < kBoxHigh; y++) {
     uint16 *from = tiles + y * kRow + kBoxOldColumn;
     memcpy(box[y], from, sizeof(box[y]));
-    box[y][0] = y == 0 ? kBoxCorner : y == kBoxHigh - 1 ? kBoxCornerLow : kBoxSide;
+    box[y][0] = y == 0 ? kBoxCorner : y == kBoxHigh - 1 ? kBoxCornerLow
+                                                        : kBoxSide;
     from[0] = y == 0 ? kMeterCorner : kMeterSide;
     for (int x = 1; x < kBoxWide; x++) from[x] = kBlank;
   }
