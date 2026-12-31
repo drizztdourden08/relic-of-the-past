@@ -79,6 +79,7 @@ interface LightFrame {
   weather: FrameWeather;
   clock: FrameClock;
   flame: FlameNow;
+  drift?: readonly [x: number, y: number];
   time: number;
   strength: number;
 }

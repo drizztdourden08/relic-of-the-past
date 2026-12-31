@@ -1,34 +1,46 @@
 /* @layer bridge-wasm @kind logic */
+import { drawnFloors } from './drawn-floors';
+import { enclosedLedges } from './enclosed-ledges';
 import { joinedFloors } from './joined-floors';
+import { ledgeCells } from './ledge-cells';
+import { ledgeRims } from './ledge-rims';
+import { nearestFloor } from './nearest-floor';
 import { openingCells } from './opening-cells';
 import { roofTiles } from './roof-tiles';
-import { roomGroups } from './room-groups';
-import { LARGEST_STANDING, LOWER_FLOOR, ROOF_HEIGHT, ROOM_CELLS, STANDING_HEIGHT } from './room-scene.constants';
-import type { RoomLevels, ShownTiles } from './room-scene.type';
+import { LOWER_FLOOR, ROOF_HEIGHT, ROOM_CELLS, STANDING_HEIGHT } from './room-scene.constants';
+import type { RoomFloors, RoomLevels, ShownTiles } from './room-scene.type';
+import { wallCells } from './wall-cells';
 import { wallDepths } from './wall-depths';
+import { withoutThinRails } from './without-thin-rails';
 
-const roomLevels = ({ pictures, kinds, isLower }: ShownTiles): RoomLevels => {
-  const isWall = Uint8Array.from(kinds, (kind) => (kind === 'wall' ? 1 : 0));
-  const isStanding = Uint8Array.from(kinds, (kind) => (kind === 'standing' ? 1 : 0));
-  for (const group of roomGroups((cell) => isWall[cell] === 1)) {
-    if (group.length > LARGEST_STANDING) continue;
-    for (const cell of group) {
-      isWall[cell] = 0;
-      isStanding[cell] = 1;
-    }
-  }
+const roomLevels = ({ pictures, kinds, isLower, covered, isBasin }: ShownTiles, known: RoomFloors | null): RoomLevels => {
+  const floors = known && withoutThinRails(known, covered);
+  const isRail = (cell: number): boolean => known?.isRail[cell] === true;
+  const { isWall, isStanding } = wallCells(kinds, isRail);
   const isRoof = roofTiles(pictures, wallDepths(isWall)), openings = openingCells(isRoof);
   for (const cell of openings.flat()) isRoof[cell] = 0;
   const lower = joinedFloors(kinds, isLower);
-  const floorAt = (cell: number): number => (lower[cell] ? LOWER_FLOOR : 0);
-  return {
-    isRoof, isStanding, isWall, openings,
+  const floorAt = (cell: number): number | null => {
+    if (!floors) return lower[cell] ? LOWER_FLOOR : 0;
+    if (floors.isStair[cell] && isStanding[cell] !== 1) return null;
+    return floors.shown[cell] ?? nearestFloor(floors, cell);
+  };
+  const levels: RoomLevels = {
+    isRoof, isStanding, isWall, isBasin, openings, below: floors?.below ?? [], ledges: [],
     tiles: Array.from({ length: ROOM_CELLS }, (_, cell) => {
       if (isWall[cell]) return isRoof[cell] ? ROOF_HEIGHT : null;
       if (kinds[cell] === 'black') return null;
-      return floorAt(cell) + (isStanding[cell] ? STANDING_HEIGHT : 0);
+      const floor = floorAt(cell);
+      return floor === null ? null : floor + (isStanding[cell] ? STANDING_HEIGHT : 0);
     }),
   };
+  const seen = floors ? ledgeCells(levels) : [], drawn = new Map(drawnFloors(seen, levels, pictures).map(({ cell, low }) => [cell, low]));
+  for (const [cell, low] of drawn) levels.tiles[cell] = low;
+  const ledges = seen.filter(({ cell }) => !drawn.has(cell)), rims = ledgeRims(ledges, levels);
+  for (const { cell } of ledges) levels.tiles[cell] = 'cliff';
+  for (const [cell, high] of rims) levels.tiles[cell] = high;
+  for (const { cell, high } of enclosedLedges(ledges, levels.tiles)) levels.tiles[cell] = high;
+  return { ...levels, ledges };
 };
 
 export { roomLevels };
