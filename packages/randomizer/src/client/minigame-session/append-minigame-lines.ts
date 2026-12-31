@@ -10,13 +10,13 @@ import { MINIGAME_IDS } from '../../world/minigames/minigame-games.constants';
 import type { MinigameId } from '../../world/minigames/minigame.type';
 import type { MinigameSettings } from '../../world/minigames/settings';
 import { minigameTablesOfSeed } from '../../world/minigames/tables';
-import { ORIGINAL_ROUND } from './minigame-session.constants';
+import { GROVE_RULES, ORIGINAL_ROUND } from './minigame-session.constants';
 import type { MinigamePriceLines, PlanMinigameLines } from './minigame-session.type';
 import { minigamePriceKey } from './minigame-price-key';
 
-const winsForPrize = (game: MinigameId, lists: MinigameSettings['lists'], groveGames: Placement['groveGames']): number => {
-  if (game === 'grove-ball') return lists[game] ? groveGames?.ball?.prizeEvery ?? 1 : 1;
-  return game === 'grove-pots' && lists[game] ? groveGames?.pots?.prizeEvery ?? 1 : 1;
+const winsForPrize = (game: MinigameId, groveGames: Placement['groveGames']): number => {
+  const rules = GROVE_RULES[game];
+  return (rules && groveGames?.[rules]?.prizeEvery) ?? 1;
 };
 
 const roundOf = (game: MinigameId, { lists, archery }: MinigameSettings, groveGames: Placement['groveGames']): MinigameRound => {
@@ -24,7 +24,7 @@ const roundOf = (game: MinigameId, { lists, archery }: MinigameSettings, groveGa
   const { chests, seconds, shots } = ORIGINAL_ROUND;
   return {
     game, chests: list?.chests ?? chests[game], seconds: list?.seconds ?? seconds, shots: archery?.shots ?? shots,
-    wins: winsForPrize(game, lists, groveGames),
+    wins: list ? winsForPrize(game, groveGames) : 1,
   };
 };
 
