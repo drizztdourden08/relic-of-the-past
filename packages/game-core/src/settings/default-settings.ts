@@ -21,6 +21,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   turboSpeed: DEFAULT_TURBO_SPEED,
   pauseWhenAway: true,
   notifyCheckFound: true,
+  notifyPackReview: true,
 
   extendedRendering: false,
   aspectRatio: '16:9',
@@ -111,6 +112,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   seasons: 'off',
   seasonLeaves: true,
   hdGround: false,
+  hdStone: false,
   hdWater: false,
   pictureParts: ALL_PICTURE_PARTS,
   pictureSwipeSeconds: 1.6,

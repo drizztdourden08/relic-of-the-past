@@ -5,6 +5,7 @@ import { HookshopHighlight } from '@rotp/design/packs';
 import type { StoreHomeWelcomeProps } from '../Store.type';
 import { HIGHLIGHT_PIXEL } from '../Store.constants';
 import { updatesLine } from '../behavior/updates-line';
+import { PacksWaiting } from './PacksWaiting';
 
 const StoreHomeWelcome = (props: StoreHomeWelcomeProps) => {
   const t = useT();
@@ -21,6 +22,7 @@ const StoreHomeWelcome = (props: StoreHomeWelcomeProps) => {
             <Button variant="secondary" size="sm" onClick={onShowUpdates}>{updatesLine(t, updateCount)}</Button>
           </Flex>
         )}
+        <PacksWaiting />
       </Stack>
     </Flex>
   );
