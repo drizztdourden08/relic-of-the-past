@@ -221,6 +221,8 @@
   "feature.mountainGraphics.message": "La Montagne de la Mort garde ses propres graphismes quand vous y arrivez en volant alors qu'il pleut encore, ou quand vous franchissez son bord à pied.",
   "feature.effectMemoryFix.label": "Mémoire d'effets qui se chevauche",
   "feature.effectMemoryFix.message": "La Baguette de glace, la lampe et la poudre magique ne modifient plus un boomerang en vol. Désactive l'astuce : boomerang télécommandé.",
+  "feature.environmentSprites.label": "Décors corrigés",
+  "feature.environmentSprites.message": "Les arbres au bord d'une falaise n'y laissent plus de coupures droites, et les montants des portes descendent jusqu'au seuil.",
   "controls.function.saveState": "Sauvegarder l'état {slot}",
   "controls.function.loadState": "Charger l'état {slot}",
   "controls.function.pause": "Pause",

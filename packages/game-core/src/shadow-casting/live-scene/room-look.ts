@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { roomLightsOf } from '@rotp/game-data';
+import { roomLightsOf } from '@rotp/game-data/light-data';
 import { weatherNow } from '../../hd-weather/weather-now';
 import { lightSwitches } from '../../light-switches';
 import type { CoreRoom } from '../core-frame';
