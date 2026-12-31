@@ -12,4 +12,7 @@ const FIRST_ENTRY_REFUSALS: Record<FirstEntryFailure, string> = {
   json: 'The manifest is not valid JSON.',
 };
 
-export { FIRST_ENTRY_REFUSALS };
+const CREDIT_REFUSAL =
+  'The pack credits its original with an email address. Install the original again, copy it again in the app and upload that copy.';
+
+export { CREDIT_REFUSAL, FIRST_ENTRY_REFUSALS };

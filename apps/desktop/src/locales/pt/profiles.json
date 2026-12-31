@@ -296,5 +296,6 @@
   "key-label.alt": "Alt",
   "home.load.reason.not-a-state": "Este arquivo não é um estado salvo.",
   "home.load.reason.unknown-format": "Este estado salvo foi feito por uma versão que usava outro formato.",
-  "home.load.reason.other-format": "Este estado salvo foi feito com {app}, que usava outro formato."
+  "home.load.reason.other-format": "Este estado salvo foi feito com {app}, que usava outro formato.",
+  "gba.extra-dungeon.by-seed": "Esta seed inclui a masmorra e a ativa."
 }

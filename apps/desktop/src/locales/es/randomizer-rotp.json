@@ -124,7 +124,6 @@
   "impact.locItems": "{loc} ubic. · {items} objetos",
   "impact.note.unused": "sin usar",
   "archipelago.not-allowed": "Archipelago requiere las funciones experimentales en los ajustes de colaboración",
-  "notice.refused.palace-off": "Este slot incluye el Palacio de la Espada Cuádruple, pero la opción Mazmorra extra está desactivada en este perfil. Actívala en los ajustes de GBA, deja Original seguro desactivado y vuelve a iniciar el juego.",
   "range.from-to": "de {low} a {high}",
   "pond.name.capacity": "Hada de Hylia",
   "pond.name.wishing": "Hada de la Cascada",
@@ -254,5 +253,7 @@
   "arena.place": "{place} ({boss})",
   "arena.beaten": "{place}: jefe derrotado",
   "arena.beaten-note": "{place}: jefe derrotado ({note})",
-  "arena.pedestal": "{place} - Pedestal ({boss})"
+  "arena.pedestal": "{place} - Pedestal ({boss})",
+  "palace.files-missing": "Esta seed incluye el Palacio de la Espada Cuádruple y faltan sus archivos. Importa una ROM de GBA en Datos, ROM.",
+  "palace.vanilla-safe": "Esta seed incluye el Palacio de la Espada Cuádruple y Original seguro está activado en este perfil. Desactiva Original seguro."
 }

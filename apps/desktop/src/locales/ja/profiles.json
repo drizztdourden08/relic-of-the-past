@@ -296,5 +296,6 @@
   "key-label.alt": "Alt",
   "home.load.reason.not-a-state": "このファイルはセーブステートではありません。",
   "home.load.reason.unknown-format": "このセーブステートは、別の形式を使うバージョンで作られました。",
-  "home.load.reason.other-format": "このセーブステートは、別の形式を使う{app}で作られました。"
+  "home.load.reason.other-format": "このセーブステートは、別の形式を使う{app}で作られました。",
+  "gba.extra-dungeon.by-seed": "このシードにはこのダンジョンが含まれるため、オンになっています。"
 }

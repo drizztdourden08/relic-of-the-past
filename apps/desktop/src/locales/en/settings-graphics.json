@@ -35,6 +35,8 @@
   "light-day-minutes.description": "How many minutes of play a whole day and night take. Only with a time that moves",
   "light-hour.label": "Hour",
   "light-hour.description": "The time of day that stays. Only with a fixed time",
+  "hd-ground.label": "HD ground",
+  "hd-ground.description": "Draw grass, tall grass and dirt anew, in the colours of the game, with soft borders and no repeats. Paths and everything on them stay where they are. It works with and without Light and shadows.",
   "hd-water.label": "HD water",
   "hd-water.description": "Draw lakes, rivers and falls as one moving surface, in the colours of the game. Deep and shallow water stay where they are. It works with and without Light and shadows.",
   "picture-swipe.label": "Original picture",

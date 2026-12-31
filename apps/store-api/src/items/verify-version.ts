@@ -1,11 +1,11 @@
 /* @layer store-api @kind logic */
-import { readFirstEntry, CONTAINER_MANIFEST, STORE_LIMITS } from '@rotp/hub-contracts';
+import { creditHoldsEmail, readFirstEntry, CONTAINER_MANIFEST, STORE_LIMITS } from '@rotp/hub-contracts';
 import { factsFor } from '@rotp/languages';
 import type { KindFacts, StoreItem, StoreVersion } from '@rotp/hub-contracts';
 import { badRequest, verifyUpload } from '@rotp/hub-server';
 import { storeBucket } from '../storage/store-bucket';
 import { hashObject } from '../storage/hash-object';
-import { FIRST_ENTRY_REFUSALS } from './verify-version.constants';
+import { CREDIT_REFUSAL, FIRST_ENTRY_REFUSALS } from './verify-version.constants';
 import type { VerifiedVersion } from './verify-version.type';
 
 const headOf = async (key: string, bytes: number): Promise<Uint8Array> =>
@@ -18,6 +18,7 @@ const factsOf = async (version: StoreVersion, bytes: number): Promise<KindFacts>
   if (!facts) {
     throw badRequest(`The pack's first entry must be ${CONTAINER_MANIFEST[version.container]} with a manifest the app can open.`);
   }
+  if (creditHoldsEmail(read.entry.manifest)) throw badRequest(CREDIT_REFUSAL);
   return facts;
 };
 

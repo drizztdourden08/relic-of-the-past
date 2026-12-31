@@ -33,7 +33,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, 
     vectors: {
       ...wet.vectors,
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),
-      u_parts: [lightSwitches.sunShadows ? 1 : 0, lightSwitches.feetLine ? 1 : 0],
+      u_parts: [lightSwitches.sunShadows ? 1 : 0, lightSwitches.feetLine ? 1 : 0, frame.isClean ? 1 : 0],
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
       u_drawn: drawnOf(frame),
       u_view: [place.left, place.top], u_home: place.home, u_frame: [view.width, view.height], u_size: [scene.width, scene.height],

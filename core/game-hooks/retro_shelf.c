@@ -22,6 +22,7 @@
 // the armed-shop seam so a shelf the table owns is never handled twice. Gate off, or no
 // shelf armed for this spot, and the vendored handler runs byte for byte.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "shop_payment.h"
 #include "shop_draw.h"
 #include "src/sprite.h"
@@ -116,6 +117,7 @@ void WasmSetRetroShelf(int room_id, int ow_area, int subtype, int quiver_price,
                        int refill_item, int refill_price) {
   if (g_retro_shelf_count >= MAX_RETRO_SHELVES) {
     printf("[Randomizer] Retro shelf table full, ignoring room 0x%03x sub %d\n", room_id, subtype);
+    SeedRefusal_Tell(kSeedTable_Shops);
     return;
   }
   g_retro_shelves[g_retro_shelf_count++] = (RetroShelf){

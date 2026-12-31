@@ -35,13 +35,18 @@ const CGRAM_WORDS = 0x100;
 const ATTRIBUTE_BYTES = 0x200;
 const ROOM_FLOORS = 2;
 const ROOM_LIGHT = { isDark: 1, hasCone: 2, hasTorches: 4 } as const;
-const LIGHT_SCENE_FLAGS = { off: 0, record: 1, recordWithoutOvals: 3, recordAll: 13, recordAllWithoutOvals: 15, recordAllWithPainted: 79, recordAllKeepingOvals: 271, recordAllWithEntries: 21, recordAllWading: 53 } as const;
+const LIGHT_SCENE_FLAGS = {
+  off: 0, record: 1, recordWithoutOvals: 3, recordWithEntries: 17, recordBlades: 145, recordAll: 13, recordAllWithoutOvals: 15, recordAllWithPainted: 79, recordAllKeepingOvals: 271, recordAllWithEntries: 21,
+  recordAllWading: 53,
+} as const;
+const LEFT_OUT_FLAG = 2;
+const KEPT_FLAG = 64;
 const WORLD_CAST = 0;
 const THROWN_CAST = 5;
 const SOLID_THROWN: ReadonlySet<number> = new Set([0x05, 0x07, 0x09, 0x0a, 0x1f, 0x2c]);
 const FLAT_SPRITES: ReadonlySet<number> = new Set([0x55, 0x6c, 0xba]);
 const LYING_SPRITES: ReadonlySet<number> = new Set([
-  0xd8, 0xd9, 0xda, 0xdb, 0xdc, 0xdd, 0xde, 0xdf, 0xe0, 0xe1, 0xe2, 0xe4, 0xe5, 0xe6, 0xe7, 0xea, 0xeb,
+  0xac, 0xd8, 0xd9, 0xda, 0xdb, 0xdc, 0xdd, 0xde, 0xdf, 0xe0, 0xe1, 0xe2, 0xe3, 0xe4, 0xe5, 0xe6, 0xe7, 0xea, 0xeb,
 ]);
 const AIRBORNE_SPRITES: ReadonlySet<number> = new Set([
   0x0c, 0x15, 0x1b, 0x50, 0x55, 0x5b, 0x5c, 0x70, 0x77, 0x7b, 0x7e, 0x7f, 0x82, 0x87, 0x89, 0x94, 0xbf, 0xd1,
@@ -56,7 +61,7 @@ const IN_WATER_SHARE = 0.4;
 export {
   FIRST_SPECIAL_AREA, NEXT_LAND, NEXT_LAND_WORDS, SCREEN_PX,
   DRAWN_OVER, FEET_ROWS, FEET_SHARE, FEWEST_COVERED, FLOOR_LAYERS, GROUND_LAYERS, HALF_STOREY_PX, LOOKS_BELOW, LOWER_LAYERS, LOW_PX, PLAIN_LAYER, VEIL_LAYER, SPRITE_LAYER,
-  AIRBORNE_SPRITES, AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, DARKEST, FLAT_SPRITES, GROUND_TILE_WORDS, HEADER, HEADER_WORDS, IN_THE_AIR, IN_WATER_SHARE,
+  AIRBORNE_SPRITES, AREA_STRIDE, ATTRIBUTE_BYTES, CAST_FIELDS, CGRAM_WORDS, DARKEST, FLAT_SPRITES, GROUND_TILE_WORDS, HEADER, HEADER_WORDS, IN_THE_AIR, IN_WATER_SHARE, KEPT_FLAG, LEFT_OUT_FLAG,
   LIGHT_SCENE_FLAGS, LYING_SHARE, LYING_SPRITES, MIST_OVERLAYS, RAIN_OVERLAY, ROOM_FLOORS, ROOM_LIGHT, ROUND_SPRITES, SCREEN_TILES, SOLID_THROWN, STANDING_SHARE, STOREY_PX, STRETCH_PX, THROWN_CAST,
   VRAM_WORDS, WORLD_CAST,
 };

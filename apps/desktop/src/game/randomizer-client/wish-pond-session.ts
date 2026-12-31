@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
+import { seedRefusals } from '../seed-refusals';
 import { log } from '../../log-bus';
 import { setWishPondLines, setWishPondRungs } from '../wish-pond-plan';
 import type { WishPondSessionPlan, WishPondWaterPlan } from '@rotp/randomizer';
@@ -10,6 +11,7 @@ const logWater = (water: WishPondWaterPlan, tag: string): void => {
   const { label, pond, mode, rungs, refusal } = water;
   if (refusal !== undefined) {
     log.randomizer(`${tag} ${label}: NOT armed (${mode}), ${refusal}; the native branches stay`, 'warn');
+    seedRefusals.note('ponds');
     return;
   }
   if (rungs.length === 0) {

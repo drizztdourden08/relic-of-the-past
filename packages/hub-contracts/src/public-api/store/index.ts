@@ -3,6 +3,7 @@ export { STORE_ROUTES } from '../../store/api-contract';
 export type { AuthorResponse, BanResponse, DailyJobResponse, DownloadResponse, FeaturedResponse, HomeResponse, ItemChangeResponse, ItemCreateResponse, ItemResponse, ItemsListResponse, MediaUploadResponse, PackLinkResponse, PublicationsResponse, RatingResponse, ReviewEntry, ReviewQueueResponse, ReviewTarget, SignPartsResponse, UnsubmittedResponse, UploadedPartsResponse, VersionBeginResponse, VersionCompleteResponse, VersionRef, WelcomeResponse } from '../../store/api-types/api-types.type';
 export { CONTAINERS, CONTAINER_KIND, CONTAINER_MANIFEST, KIND_CONTAINER } from '../../store/containers/containers.constants';
 export { isContainer } from '../../store/containers/is-container';
+export { creditHoldsEmail } from '../../store/credit/credit-holds-email';
 export { INSTALL_SCHEME } from '../../store/deep-link/deep-link.constants';
 export { formatInstallLink } from '../../store/deep-link/format-install-link';
 export { cardViewOf } from '../../store/home-types/card-view-of';

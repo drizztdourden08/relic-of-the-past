@@ -43,6 +43,13 @@ const sections: SectionDef[] = [
     ],
   },
   {
+    id: 'improvements-ground',
+    title: msg('settings-improvements:section.ground'),
+    items: [
+      { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground grass tall meadow dirt path earth soil hd shader' },
+    ],
+  },
+  {
     id: 'improvements-water',
     title: msg('settings-improvements:section.water'),
     items: [

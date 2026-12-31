@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
 import type { LiveScene, ShadowCastingProject, ShadowQuality, ShadowRenderer } from '@rotp/game-core';
+import type { PictureNow } from './useHdGround.type';
 import type { RoomWater, RoomWaterRef } from './useHdWater.type';
 
 interface ShadowLoopParams {
@@ -8,7 +9,8 @@ interface ShadowLoopParams {
   isWanted: boolean;
   canvasKey: number;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
-  fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  pictureNow: PictureNow;
+  groundCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   roomWaterRef: RoomWaterRef;
 }
@@ -35,6 +37,7 @@ interface LitFrame {
   lit: LitPicture;
   project: ShadowCastingProject;
   picture: HTMLCanvasElement;
+  isClean: boolean;
   roomWater: RoomWater | null;
   step: number;
   time: number;

@@ -24,6 +24,7 @@ interface GraphicsSettings {
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;
+  hdGround: boolean;
   hdWater: boolean;
   pictureParts: Partial<PictureParts>;
   pictureSwipeSeconds: number;

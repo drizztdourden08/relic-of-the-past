@@ -49,6 +49,8 @@ export {
   ALL_PICTURE_PARTS, isPictureGroupOn, isPicturePartOn, PART_GROUPS, PICTURE_PARTS, PICTURE_PRESET_KEY, picturePresetOf, picturePresetPatch,
 } from './picture-parts';
 export type { PicturePart, PicturePartGroup, PictureParts, PicturePreset } from './picture-parts';
+export { TRACKER_DEFAULTS } from './settings/tracker-settings.constants';
+export type { TrackerHidesTo, TrackerSettings } from './settings/tracker-settings.type';
 export { PATH_DEFAULTS } from './settings/path-settings.constants';
 export type { PathColour, PathHidden, PathLook, PathSettings } from './settings/path-settings.type';
 export type {

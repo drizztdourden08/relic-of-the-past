@@ -296,5 +296,6 @@
   "key-label.alt": "Alt",
   "home.load.reason.not-a-state": "Diese Datei ist kein Speicherstand.",
   "home.load.reason.unknown-format": "Dieser Speicherstand stammt aus einer Version mit einem anderen Speicherstandformat.",
-  "home.load.reason.other-format": "Dieser Speicherstand wurde mit {app} erstellt, das ein anderes Speicherstandformat verwendete."
+  "home.load.reason.other-format": "Dieser Speicherstand wurde mit {app} erstellt, das ein anderes Speicherstandformat verwendete.",
+  "gba.extra-dungeon.by-seed": "Dieser Seed enthält den Dungeon und schaltet ihn ein."
 }
