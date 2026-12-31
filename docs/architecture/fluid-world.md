@@ -22,11 +22,21 @@ The sleeping places are laid into a buffer of the true core (`WasmFluidUnder`), 
 
 The second byte of a pixel in the light's mask names a figure by its place in the list. Figures of several pictures are numbered on (`shift-names`, `Fluid_MergeLight`).
 
+The hardware shows a background from its second line on: the first row of a picture is the world row below the view's own. So a place's rectangle is raised by one row before it is laid (`raised`).
+
 Behind a door the old place is a cover over the new one (`fluid_cover.c`). It opens around Link and sinks into black.
 
 ## The view
 
 The game's camera stays clamped to the area, because enemies wake by it. The drawn view follows Link freely and is only a shift of what is drawn (`fluid_view.c`). Sprites are kept as far beside the original picture as the widest shift needs.
+
+## What Link has not seen
+
+Inside a building the next room and the other half of a divided room are black until Link can see through the way there (`fluid_sight.c`). The sight is a straight line over the room's own walking kinds, so it ends at walls, shut doors and cracked walls, and a hidden way shows nothing before the game has opened it. Then the black goes from all of it within 20 frames (`fluid_veil.c`), and it stays uncovered as long as any of it is in the picture. A copy walks through that door by the game's own rules to load the room (`WasmFluidSleepInRoom`).
+
+## Stairs
+
+The steps the game takes with Link in the dark are kept while they run hidden and shown afterwards (`fluid_stairs.c`): on the old floor, drawn by a copy, until the turn of the stairs, then on the new one. A fall through a hole is the same with his landing only.
 
 ## The rule for enemies
 

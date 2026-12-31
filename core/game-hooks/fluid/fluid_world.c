@@ -5,7 +5,7 @@
 // pictures.
 #include "../game_hooks_internal.h"
 #include "src/overworld.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kGridCells = 256, kUnknownGround = 0xffff, kCrossCap = 400, kStickPixels = 4, kFarTrigger = 484, kFarExtraX = 4,
        kSlopeFirst = 0x10, kSlopeEnd = 0x1c, kScreensAcross = 8 };
@@ -91,6 +91,7 @@ static void AskHostToKeepPlace(int place) {
 
 // |x| and |y|: how far the new place lies from the old one, so that the player stands still in the picture.
 static void TellHostOfArrival(int x, int y) {
+  Fluid_ViewArrived();
   EM_ASM({ if (Module.fluidHost) Module.fluidHost.arrived($0, $1, $2); }, Fluid_PlaceNow(), x, y);
 }
 
@@ -139,8 +140,8 @@ static void RunHiddenChange(void) {
 static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   int x = 0, y = 0;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
-  Fluid_NoteLeaving(Fluid_PlaceNow());
-  AskHostToKeepPlace(Fluid_PlaceNow());
+  Fluid_NoteLeaving(Fluid_PlaceBefore());
+  AskHostToKeepPlace(Fluid_PlaceBefore());
   s_hidden = true;
   bool through = run(&x, &y);
   s_hidden = false;
@@ -156,8 +157,8 @@ static void RunHiddenRoom(void) {
   bool changes = submodule_index == 2;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
   if (changes) {
-    Fluid_NoteLeaving(kFluid_RoomPlace | dungeon_room_index_prev);
-    AskHostToKeepPlace(kFluid_RoomPlace | dungeon_room_index_prev);
+    Fluid_NoteLeaving(Fluid_PlaceBefore());
+    AskHostToKeepPlace(Fluid_PlaceBefore());
   }
   s_hidden = true;
   Fluid_RunRoom(&x, &y);
@@ -165,6 +166,9 @@ static void RunHiddenRoom(void) {
   Fluid_SoundAfterChange();
   if (!changes) return;
   Fluid_NoteArrival();
+  FluidRect left = Fluid_PartBefore();
+  left.x += x, left.y += y;
+  Fluid_SightEnter(Fluid_WalkedFrom(), left);
   TellHostOfArrival(x, y);
 }
 
@@ -191,6 +195,7 @@ void GameHook_FluidAfterFrame(void) {
   else if (Fluid_DoorBegins()) RunHiddenCover(Fluid_RunDoor);
   else if (Fluid_RoomBegins()) RunHiddenRoom();
   else if (Fluid_StairsBegin()) RunHiddenCover(Fluid_RunStairs);
+  Fluid_SightFrame();
   Fluid_ReturnFrame();
   Fluid_ViewFollow();
 }

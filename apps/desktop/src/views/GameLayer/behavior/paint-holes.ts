@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { armLightScene, readCoreColors, readCoreLight, viewOrigin } from '@rotp/game-core';
+import { armLightScene, floorBelow, readCoreColors, readCoreLight, viewOrigin } from '@rotp/game-core';
 import type { HoleScene } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { effectsRest } from '@app/game/picture-swap';
@@ -14,7 +14,7 @@ const paintHoles = ({ renderer, live, picture, time }: HoleFrame): HoleScene | n
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport) return null;
   const { viewLeft, viewTop } = viewOrigin(viewport);
-  const scene = live.follow({ core, colors, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, time, below: null });
+  const scene = live.follow({ core, colors, left: viewLeft, top: viewTop + FIRST_GROUND_ROW, time, below: floorBelow() });
   return scene && renderer.render(picture, scene) ? scene : null;
 };
 

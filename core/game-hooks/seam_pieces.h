@@ -12,7 +12,7 @@
 enum {
   kSeam_Side = 128,
   kSeam_MaxLaid = 96,
-  kSeam_MaxCells = 1200,
+  kSeam_MaxCells = 1500,
 };
 
 typedef struct SeamPiece {

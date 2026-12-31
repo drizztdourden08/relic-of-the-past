@@ -17,8 +17,7 @@ int WasmFluidInfo(void) {
   int x, y, module = main_module_index == MODULE_MENU ? saved_module_for_menu : main_module_index;
   Fluid_ViewPlace(&x, &y);
   bool land = Fluid_On(kFluid_Land) && module == MODULE_OVERWORLD && overworld_screen_index < 0x80;
-  bool shown = Fluid_ViewIsKnown() && (land || (Fluid_On(kFluid_Rooms) && module == MODULE_DUNGEON));
-  if (!Fluid_ViewIsKnown()) x = BG2HOFS_copy2, y = BG2VOFS_copy2;
+  bool shown = land ? Fluid_ViewIsKnown() : Fluid_On(kFluid_Rooms) && module == MODULE_DUNGEON;
   s_info[kInfo_Parts] = Fluid_On(kFluid_All);
   s_info[kInfo_Place] = shown ? Fluid_PlaceNow() : -1;
   s_info[kInfo_Left] = x - ppu->extraLeftRight;
