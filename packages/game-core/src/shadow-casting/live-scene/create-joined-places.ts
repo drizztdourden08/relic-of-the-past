@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import type { LandBeside, LandBuilder } from '../../land-builder';
+import type { LandBuilder } from '../../land-builder';
 import { samePictures } from '../../land-builder';
 import { copyTiles } from '../../land-builder/copy-tiles';
-import { openBeside, placeSources, placeTiles } from '../../fluid/place-tiles';
+import { besideTiles, placeSources, placeTiles } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
@@ -39,11 +39,6 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     } else anew.add(place.area);
   };
 
-  const besideOf = (core: CoreLightFrame, area: number): readonly LandBeside[] => openBeside(area).flatMap((next): LandBeside[] => {
-    const tiles = next === core.area ? core.tiles() : placeTiles(next) ?? core.nextTiles(next);
-    return tiles ? [{ area: next, tiles: copyTiles(tiles) }] : [];
-  });
-
   const compare = (project: ShadowCastingProject, core: CoreLightFrame, area: number, tiles: AreaTiles | null): void => {
     if (!tiles) return;
     const place = known.get(area);
@@ -52,7 +47,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     if (place && changed.length > 0) now.fresh = { place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed };
     else if (now.asked === null || area === now.area) {
       const order = { area, project, tiles: copyTiles(tiles) };
-      now.asked = { ...order, beside: besideOf(core, area) };
+      now.asked = { ...order, beside: besideTiles(core, area) };
     }
   };
 

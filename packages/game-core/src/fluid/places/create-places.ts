@@ -21,6 +21,10 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   placeSources.live = (area) => sleepers.at(area)?.core ?? null;
   placeSources.isOpen = options.isOpen;
+  placeSources.view = () => {
+    const { x, y, width, height } = pictureNow(core).rect;
+    return { left: x, top: y, right: x + width, bottom: y + height };
+  };
   placeSources.around = (by) => neighbours.around(pictureNow(core), by);
 
   const drawCover = (picture: PictureNow, { sleeper, x, y }: Cover): void => {

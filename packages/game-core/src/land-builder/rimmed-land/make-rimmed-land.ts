@@ -1,33 +1,23 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowCastingProject } from '../../shadow-casting-types';
-import { areaColors, readAreaPixels, TILE_PX } from '../../shadow-casting/area-tiles';
+import { areaColors, TILE_PX } from '../../shadow-casting/area-tiles';
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import {
   cleanEdges, cliffSteps, drawMoreObjects, emptyDraft, flatDecks, groundHeights, hangBridges, markSky, markWater, packScene, sceneLamps, sceneMemory, screenGround, tileLevels, TINT_CHANNELS, withSlopes,
 } from '../../shadow-casting/height-scene';
 import type { GroundBase, GroundScreen, LightScene, SceneDraft } from '../../shadow-casting/height-scene';
-import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { lightSpots, sceneWindows } from '../../shadow-casting/windows';
 import type { LandOrder } from '../land-builder.type';
 import { croppedBase } from './cropped-base';
 import { croppedScene } from './cropped-scene';
 import { RIM_TILES } from './rimmed-land.constants';
-import type { LandPart } from './rimmed-land.type';
+import { landParts } from './land-parts';
 import { rimLook } from './rim-look';
 import { rimmedObjects } from './rimmed-objects';
 import { rimmedPixels } from './rimmed-pixels';
 import { rimmedScreen } from './rimmed-screen';
 
 const RIM_PX = RIM_TILES * TILE_PX;
-
-const landParts = ({ area, project, tiles, beside = [] }: LandOrder): readonly [LandPart, ...LandPart[]] | null => {
-  const [homeX, homeY] = areaHome(area), screen = project.screens[area];
-  const parts = beside.flatMap((next): LandPart[] => {
-    const [x, y] = areaHome(next.area), own = project.screens[next.area];
-    return own ? [{ area: next.area, screen: own, pixels: readAreaPixels(next.tiles), across: (x - homeX) / TILE_PX, down: (y - homeY) / TILE_PX }] : [];
-  });
-  return screen ? [{ area, screen, pixels: readAreaPixels(tiles), across: 0, down: 0 }, ...parts] : null;
-};
 
 const groundOf = (area: AreaPixels, screen: GroundScreen, { waterLevel, ground }: ShadowCastingProject): GroundBase => {
   const tiles = tileLevels(area, screen, waterLevel);

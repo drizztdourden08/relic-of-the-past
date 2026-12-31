@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind types */
 import type { LandBuilder } from '../../land-builder';
-import type { ShoreBox } from '../../land-end';
+import type { LandPlace, ShoreBox } from '../../land-end';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
+import type { Rect } from '../../shadow-casting/joined-land';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { WaterGround, WaterPlace } from '../water-ground';
 import type { WaterLife } from '../water-life';

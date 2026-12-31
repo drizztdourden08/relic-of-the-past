@@ -38,6 +38,18 @@ interface PuddlesShown extends PuddleInputs {
   grown: number;
 }
 
+interface PuddleWork {
+  area: number;
+  standing: (() => Standing | null) | null;
+  puddles: (() => PuddleInputs | null) | null;
+  ground: RainGround;
+}
+
+interface JoinedPuddles {
+  follow: (area: number, time: number) => PuddlesShown;
+  rest: () => void;
+}
+
 interface PuddlesNow {
   standing: Standing | null;
   area: number;
@@ -50,4 +62,4 @@ interface PuddlesNow {
   found: PuddleInputs;
 }
 
-export type { Cover, Land, Puddle, PuddleDraft, PuddleInputs, PuddlesNow, PuddlesShown };
+export type { Cover, JoinedPuddles, Land, Puddle, PuddleDraft, PuddleInputs, PuddlesNow, PuddlesShown, PuddleWork };

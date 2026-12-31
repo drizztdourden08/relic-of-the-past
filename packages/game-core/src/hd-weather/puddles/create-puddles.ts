@@ -1,13 +1,15 @@
 /* @layer bridge-wasm @kind logic */
+import { shownLands } from '../../fluid/shown-lands';
 import { rainGround } from '../rain-ground';
 import type { WeatherState } from '../weather-now';
 import { woods } from '../woods';
 import { GROW_MS, NO_PUDDLES, OTHER_WORLD_BIT, STAY_MS } from './puddles.constants';
+import { createJoinedPuddles } from './create-joined-puddles';
 import { puddlesInSteps } from './puddles-in-steps';
 import type { PuddleInputs, PuddlesNow, PuddlesShown } from './puddles.type';
 
 const createPuddles = (): { of: (state: WeatherState) => PuddlesShown } => {
-  const now: PuddlesNow = { standing: null, area: -1, time: -1, changedAt: 0, shownArea: -1, shownAt: 0, next: null, coming: null, found: NO_PUDDLES };
+  const now: PuddlesNow = { standing: null, area: -1, time: -1, changedAt: 0, shownArea: -1, shownAt: 0, next: null, coming: null, found: NO_PUDDLES }, joined = createJoinedPuddles();
 
   const enter = (area: number, time: number): void => {
     const isOtherWorld = now.area < 0 || ((area ^ now.area) & OTHER_WORLD_BIT) !== 0;
@@ -30,6 +32,8 @@ const createPuddles = (): { of: (state: WeatherState) => PuddlesShown } => {
   return {
     of: ({ area, pools, time }) => {
       if (pools <= 0) return { ...NO_PUDDLES, grown: 0 };
+      if (shownLands().length > 0) return joined.follow(area, time);
+      joined.rest();
       if (time !== now.time) {
         now.time = time;
         if (now.area !== area) enter(area, time);
