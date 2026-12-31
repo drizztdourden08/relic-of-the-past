@@ -26,8 +26,8 @@ const showsAt = ({ tiles, cols }: ShadowObject, { hashes, cols: across, rows: do
   const near = before.filter(([left, top, right, bottom]) => bottom >= row + COVERED_TREE.rows && left < col + cols && right > col && top < row + COVERED_TREE.rows), land: TreeBox = [0, 0, across, down];
   const open = tiles.flatMap((tile, cell) => (tile === null ? [] : [{ tile, x: col + (cell % cols), y: row + Math.floor(cell / cols) }]))
     .filter(({ x, y }) => holds(land, x, y) && !near.some((box) => holds(box, x, y)));
-  const shown = open.filter(({ tile, x, y }) => tileKey(hashes[y * across + x] ?? 0) === tile).length;
-  return shown >= COVERED_TREE.leastShown && open.length - shown <= shown * COVERED_TREE.mostOther;
+  const shown = open.filter(({ tile, x, y }) => tileKey(hashes[y * across + x] ?? 0) === tile).length, other = open.length - shown;
+  return shown >= (other > 0 ? COVERED_TREE.leastBesideWay : COVERED_TREE.leastShown) && other <= shown * COVERED_TREE.mostOther;
 };
 
 const coveredTrees = (objects: readonly ShadowObject[], rimmed: AreaPixels, found: readonly FoundObject[]): readonly FoundObject[] => {
@@ -35,7 +35,7 @@ const coveredTrees = (objects: readonly ShadowObject[], rimmed: AreaPixels, foun
   const index = tileIndex(rimmed), guesses = trees.flatMap((object) => tileCorners(object, index, rimmed.cols, COVERED_TREE.leastShown).filter((corner) => isByBorder(corner, rimmed)).map((corner) => ({ object, corner })));
   for (const { object, corner } of guesses.sort((one, other) => other.corner[1] - one.corner[1])) {
     if (!showsAt(object, rimmed, corner, before)) continue;
-    const x = (corner[0] - RIM_TILES) * TILE_PX, y = (corner[1] - RIM_TILES) * TILE_PX, tree: FoundObject = { key: `behind ${object.id}@${String(x)},${String(y)}`, object, x, y, isMirrored: false };
+    const x = (corner[0] - RIM_TILES) * TILE_PX, y = (corner[1] - RIM_TILES) * TILE_PX, tree: FoundObject = { key: `behind ${object.id}@${String(x)},${String(y)}`, object, x, y, isMirrored: false, isCovered: true };
     covered.push(tree);
     before.push(boxOf(tree));
   }

@@ -7,6 +7,7 @@ interface FoundObject {
   x: number;
   y: number;
   isMirrored: boolean;
+  isCovered?: boolean;
 }
 
 type TileIndex = ReadonlyMap<string, readonly number[]>;
