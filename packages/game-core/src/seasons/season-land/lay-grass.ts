@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 import type { GroundKinds } from '../../hd-ground/ground-kinds';
-import { GREEN_KINDS, LAND_CLASS, LINE_SLACK_PX, MARK_CHANNELS, OPEN_GRASS, STANDING_KINDS } from './season-land.constants';
+import { GREEN_KINDS, LAND_CLASS, LINE_SLACK_PX, MARK_CHANNELS, OPEN_GRASS, OPEN_KINDS, STANDING_KINDS } from './season-land.constants';
 import type { LandDraft } from './season-land.type';
 
 const layGrass = ({ width, height, marks }: LandDraft, { kinds }: GroundKinds): void => {
@@ -14,7 +14,7 @@ const layGrass = ({ width, height, marks }: LandDraft, { kinds }: GroundKinds): 
     const isGreen = GREEN_KINDS.has(kind), isStanding = STANDING_KINDS.has(kind);
     if (isStanding) marks[at] = LAND_CLASS.standing;
     else if (isGreen || isNearGreen(cell % width, Math.floor(cell / width))) marks[at] = LAND_CLASS.grass;
-    if (kind === KIND.grass) marks[at + 1] = OPEN_GRASS;
+    if (OPEN_KINDS.has(kind)) marks[at + 1] = OPEN_GRASS;
   }
 };
 
