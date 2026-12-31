@@ -5,6 +5,9 @@ const UI_STATE_OFFSETS = {
   overworldScreenIndex: 109,
   isIndoors: 111,
   whichEntrance: 119,
+  linkX: 121,
+  linkY: 123,
+  doorArea: 147,
 } as const;
 
 const NO_PALACE = 0xFF;

@@ -6,6 +6,7 @@ import { renderBugFixControl } from './bugfixes/render-bug-fix-control';
 import { renderDisplayControl } from './display/render-display-control';
 import { renderGameplayControl } from './gameplay/render-gameplay-control';
 import { renderGraphicsControl } from './graphics/render-graphics-control';
+import { renderImprovementsControl } from './improvements/render-improvements-control';
 import { renderHapticsControl } from './haptics/render-haptics-control';
 import { renderHudControl } from './hud/render-hud-control';
 import { renderContributingControl } from './contributing/render-contributing-control';
@@ -19,7 +20,7 @@ import type { SettingsPatch } from './settings-controls.type';
 const renderSettingControl = (key: string, settings: GameSettings, onChange: SettingsPatch): ReactNode | null => {
   const ctx = { settings, onChange, disabled: isSettingDisabled(key, settings) };
   const renderers = [
-    renderDisplayControl, renderGraphicsControl, renderOriginalPictureControl, renderGameplayControl, renderAudioControl,
+    renderDisplayControl, renderGraphicsControl, renderImprovementsControl, renderOriginalPictureControl, renderGameplayControl, renderAudioControl,
     renderHudControl, renderHapticsControl, renderBugFixControl, renderOnlineControl,
     renderNotificationsControl, renderContributingControl, renderStartupControl,
   ];

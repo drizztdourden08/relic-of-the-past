@@ -3,7 +3,7 @@ type KeyboardSide = 'letters' | 'numbers';
 
 type ShiftState = 'off' | 'once' | 'held';
 
-interface KeyboardState { side: KeyboardSide; shift: ShiftState; at: string | null; isTyped: boolean }
+interface KeyboardState { side: KeyboardSide; shift: ShiftState; at: string | null; isTyped: boolean; pending: string }
 
 interface NameKey {
   id: string;

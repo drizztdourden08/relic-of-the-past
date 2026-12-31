@@ -43,5 +43,8 @@
   "kind.names": "名前パック",
   "unavailable": "このバージョンのアプリではフックショップを利用できません。",
   "kind.hud": "ステータス表示パック",
-  "kind.sprites": "スプライトパック"
+  "kind.sprites": "スプライトパック",
+  "review.waiting": "{count, plural, other {#件のパックが審査を待っています}}",
+  "review.open": "審査ページを開く",
+  "review.count": "審査待ち {count}"
 }

@@ -22,6 +22,9 @@ enum {
   kLinkSlots = 12,
   kHidden = 0xf0,
   kArmosKnight = 0x53,
+  kCampSprite = 0x2b,
+  kCampSprite_Flame = 2,
+  kCampSprite_Smoke = 3,
   kPixelShare = 64,
 };
 
@@ -159,6 +162,10 @@ static int OtherOvalRow(const Ppu *ppu, const OtherSprite *oval) {
   return -1;
 }
 
+static bool HidesOvals(void) {
+  return (g_light_scene_flags & (kLightScene_HideOvals | kLightScene_KeepOvals)) == kLightScene_HideOvals;
+}
+
 // They are drawn beside the OAM, so they get their numbers here; their ovals go like all others.
 static void AddOthers(const Ppu *ppu) {
   if (!g_other_players_in_frame) return;
@@ -170,8 +177,15 @@ static void AddOthers(const Ppu *ppu) {
     s_cast[number - 1].height = (int16)JumpHeight(sprite->height);
     if (!IsOvalCell(sprite->tile)) continue;
     s_cast[number - 1].ground = (int16)OtherOvalRow(ppu, sprite);
-    if (g_light_scene_flags & kLightScene_HideOvals) sprite->size = 0;
+    if (HidesOvals()) sprite->size = 0;
   }
+}
+
+// The flame and the smoke of the camp below the bridge are sprites of the sleeper's kind.
+static bool IsCampfire(const uint8 *owner) {
+  if (owner[0] != kReplaceCast_Sprite || owner[1] != kCampSprite) return false;
+  const uint8 part = sprite_subtype2[owner[3] & 15];
+  return part == kCampSprite_Flame || part == kCampSprite_Smoke;
 }
 
 void LightCast_Begin(Ppu *ppu) {
@@ -198,9 +212,10 @@ void LightCast_Begin(Ppu *ppu) {
         s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
         GrowOval(number, OvalLeft(ppu, slot), size);
       }
-      if (g_light_scene_flags & kLightScene_HideOvals) Hide(ppu, slot);
+      if (HidesOvals()) Hide(ppu, slot);
       continue;
     }
+    if ((g_light_scene_flags & kLightScene_OwnFire) && IsCampfire(owner)) Hide(ppu, slot);
     s_of_slot[slot] = number;
   }
   AddOthers(ppu);

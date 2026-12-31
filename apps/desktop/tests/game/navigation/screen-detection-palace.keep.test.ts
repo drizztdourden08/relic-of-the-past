@@ -12,7 +12,7 @@ const BASELINES = {
 const resolve = (state: typeof BASELINES[keyof typeof BASELINES]) =>
   resolveCurrentScreenDetailed({
     isIndoors: state.isIndoors, palaceIndex: state.palaceIndex, roomIndex: state.roomIndex,
-    overworldScreenIndex: state.overworldScreenIndex, whichEntrance: state.whichEntrance,
+    overworldScreenIndex: state.overworldScreenIndex,
   });
 
 describeDataset('screen detection resolves the blessed nav baselines without the palace fallback', () => {
