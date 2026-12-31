@@ -27,6 +27,7 @@ import { installPictureRepair } from './sprites/repair-pictures';
 import { installWidgetMirror } from './widget-mirror';
 import { linkStreamerMode } from './randomizer/streamer/link-streamer-mode';
 import { closeRunBeforeQuit } from './game/run';
+import { withOwnWords } from './shell/own-words';
 import { rotpShellModule } from './shell/rotp-shell-module';
 import { rotpControllersModule } from './controller-report/rotp-controllers-module';
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
@@ -56,8 +57,10 @@ import './theme/navigation-widget/minimap.css';
 import './theme/sprite-picker/sprite-picker.css';
 import './theme/store/store.css';
 
+const locales = withOwnWords(appLocales);
+
 installAppShim();
-provideWebLocales(appLocales);
+provideWebLocales(locales);
 setIssueMessages(englishHud);
 installPictureRepair();
 installWidgetMirror();
@@ -77,7 +80,7 @@ const App = () => {
   const widgets = useRaceWidgets(app.widgets);
   return (
     <BrockApp<AppSettings>
-      locales={appLocales}
+      locales={locales}
       product={product}
       restoreNavigation={false}
       settings={settings}

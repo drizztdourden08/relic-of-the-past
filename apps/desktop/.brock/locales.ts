@@ -30,7 +30,6 @@ import app_en_race_lobby from '../src/locales/en/race-lobby.json';
 import app_en_race from '../src/locales/en/race.json';
 import app_en_randomizer_rotp from '../src/locales/en/randomizer-rotp.json';
 import app_en_randomizer_world from '../src/locales/en/randomizer-world.json';
-import app_en_randomizer from '../src/locales/en/randomizer.json';
 import app_en_record_checks from '../src/locales/en/record-checks.json';
 import app_en_record_items from '../src/locales/en/record-items.json';
 import app_en_record_places from '../src/locales/en/record-places.json';
@@ -125,7 +124,6 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'race', kind: 'app', messages: app_en_race },
   { locale: 'en', namespace: 'randomizer-rotp', kind: 'app', messages: app_en_randomizer_rotp },
   { locale: 'en', namespace: 'randomizer-world', kind: 'app', messages: app_en_randomizer_world },
-  { locale: 'en', namespace: 'randomizer', kind: 'app', messages: app_en_randomizer },
   { locale: 'en', namespace: 'record-checks', kind: 'app', messages: app_en_record_checks },
   { locale: 'en', namespace: 'record-items', kind: 'app', messages: app_en_record_items },
   { locale: 'en', namespace: 'record-places', kind: 'app', messages: app_en_record_places },

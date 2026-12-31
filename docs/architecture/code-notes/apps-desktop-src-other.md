@@ -261,6 +261,11 @@ Vanilla Safe brings the native HUD back in the core (its HudOverride bit is mask
 
 Mirrors the title screen settings into the overlay's store. Vanilla Safe masks the bit the native title is hidden through, so the overlay reads original while the saved preference stays put.
 
+## apps/desktop/src/shell/own-words/
+
+- English lines of a Brock module that our app words in its own way. They lie over the module's lines, because an `app` layer outranks a `module` layer.
+- They cannot stand in `locales/en`: a base file there has to hold every key of the module. The other nine languages stand in their `randomizer.json` as always.
+
 ## apps/desktop/src/shell/show-rules/
 
 Show rules for pages, buckets and menu entries. `isRandomizerProfile` reads the active profile. `isSignedIn` reads the `signedIn` show flag, which `main.tsx` passes to `<BrockApp showFlags>` from the hub session store (`useHubShowFlags`). `show-flags.type.ts` declares the flag on Brock's `ShowFlags`, so `ctx.flags.signedIn` is typed.
