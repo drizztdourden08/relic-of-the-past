@@ -2,6 +2,7 @@
 import { ATTRIBUTE_MASK, PALETTE_ROW_MASK, PALETTE_SHIFT, TILE_PX } from './area-tiles.constants';
 import type { AreaPixels, AreaTiles } from './area-tiles.type';
 import { inkEntries } from './ink-entries';
+import { layCorrected } from './lay-corrected';
 import { layGroundBeside } from './lay-ground-beside';
 import { tileReader } from './tile-reader';
 
@@ -30,6 +31,7 @@ const readAreaPixels = (area: AreaTiles): AreaPixels => {
       out.entries[y * width + x] = pixel ? palette | pixel : 0;
     }
   }
+  layCorrected(area, out);
   layGroundBeside(area, out);
   return out;
 };

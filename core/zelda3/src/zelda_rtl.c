@@ -834,6 +834,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   GameHook_DimFlashesBegin(g_zenv.ppu);  // undone by the End call after the lines (dim_flashes.h)
   GameHook_HdWeatherBegin(g_zenv.ppu);  // undone by the End call after the lines (hd_weather.h)
   GameHook_LightSceneBegin(g_zenv.ppu, height);  // undone by the End call after the lines (light_scene.h)
+  GameHook_CorrectedTilesBegin(g_zenv.ppu);  // undone by the End call after the lines (corrected_tiles.h)
   for (int i = 0; i <= height; i++) {
     if (irq_flag && i == GameHook_FileSelectSplitLine() + topBudget) {  // file-select BG3 split, content line shifted down by the top budget
       zelda_ppu_write(BG3HOFS, selectfile_var8);
@@ -856,6 +857,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     // The world fetch follows a scroll the transfers just moved across a 1024 px block (world_scroll_carry.c).
     GameHook_WorldFetchFollowsScroll(i == height);
   }
+  GameHook_CorrectedTilesEnd(g_zenv.ppu);
   GameHook_LightSceneEnd(g_zenv.ppu);
   GameHook_HdWeatherEnd(g_zenv.ppu);
   GameHook_DimFlashesEnd(g_zenv.ppu);
@@ -1380,6 +1382,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_FixPortalMusicRestart | kFeatures2_IcePortalRevealChime |
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
   kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics | kFeatures2_EffectMemoryFix |
+  kFeatures2_EnvironmentSprites |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
   kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 

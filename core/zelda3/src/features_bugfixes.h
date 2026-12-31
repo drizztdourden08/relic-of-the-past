@@ -54,6 +54,7 @@ enum {
   kFeatures2_FixBunnyPaletteAfterMap = 1024u,      // visual-only: Bunny colors after the map
   kFeatures2_MountainGraphics = 2048u,             // visual-only: Death Mountain graphics
   kFeatures2_EffectMemoryFix = 4096u,              // gameplay-affecting: Overlapping effect memory
+  kFeatures2_EnvironmentSprites = 8192u,           // visual-only: Corrected environment sprites
 };
 
 #endif  // ZELDA3_FEATURES_BUGFIXES_H_
