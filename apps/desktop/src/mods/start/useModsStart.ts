@@ -4,7 +4,7 @@ import { useProfilesStore } from '@drizztdourden08/brock-react';
 import { useModsStore } from '@app/stores/mods-store';
 import { checkStart } from './check-start';
 import { startWatch } from './start-watch';
-import type { ModsStartFacts } from './useModsStart.type';
+import type { ModsStartFacts } from './mods-start.type';
 
 const begin = async (): Promise<void> => {
   const { active } = useProfilesStore.getState();

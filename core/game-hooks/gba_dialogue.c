@@ -18,11 +18,8 @@
  * entry there and shows the cartridge's line.
  */
 #include "gba_alttp_internal.h"
-<<<<<<< HEAD
 #include "mods/mod_lines.h"
-=======
 #include "game_hooks_internal.h"
->>>>>>> origin/master
 
 #include "src/variables.h"
 
