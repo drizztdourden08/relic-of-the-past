@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind types */
+import type { LandBuilder } from '../../land-builder';
 import type { ShoreBox } from '../../land-end';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
+import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { WaterGround, WaterPlace } from '../water-ground';
@@ -48,9 +50,8 @@ interface LiveWater {
   rest: () => void;
 }
 
-type HeightStep = () => Uint8Array | null;
-
 interface PlaceTiles {
+  tiles: AreaTiles | null;
   words: Uint16Array;
   classes: Uint8Array;
   grounds: () => WaterGround[];
@@ -67,7 +68,18 @@ interface KnownPlace extends Pick<PlaceNow, 'key' | 'isRoom' | 'home'> {
   words: Uint16Array;
   classes: Uint8Array;
   grounds: readonly WaterGround[];
-  nextHeights: HeightStep | null;
+  hasHeights: boolean;
 }
 
-export type { CoreColors, HeightStep, KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook, WaterScene };
+interface HeightSource {
+  project: ShadowCastingProject | null;
+  builder: LandBuilder;
+  isAhead?: boolean;
+}
+
+interface WaterAhead {
+  look: (core: CoreLightFrame, project: ShadowCastingProject | null) => void;
+  take: (key: number, found: PlaceTiles) => KnownPlace | null;
+}
+
+export type { CoreColors, HeightSource, KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterAhead, WaterLook, WaterScene };

@@ -48,6 +48,11 @@ interface FloorColors {
 type TileColors = (word: number) => TilePixel[];
 type IsPixel = (x: number, y: number) => boolean;
 
+interface FloorBeside {
+  isFloor: IsPixel;
+  isOpen: IsPixel;
+}
+
 interface StandingBase {
   left: number;
   right: number;
@@ -73,6 +78,13 @@ interface CornerLook {
   down: number;
   away: number;
   share: number;
+}
+
+interface KeptPixel {
+  height: number;
+  normalX: number;
+  normalY: number;
+  faces: number | null;
 }
 
 interface Ledge {
@@ -113,5 +125,6 @@ type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' 
 type RoomStep = () => RoomStep | RoomScene;
 
 export type {
-  ColorAt, CornerLook, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, Ledge, PictureKind, RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel,
+  ColorAt, CornerLook, FloorBeside, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, KeptPixel, Ledge, PictureKind, RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork,
+  SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel,
 };

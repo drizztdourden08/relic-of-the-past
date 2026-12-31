@@ -1,12 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import { OWN_MARK, SHADE_MARKS } from './room-scene.constants';
+import { FULL_CHANNEL, OWN_MARK } from './room-scene.constants';
 
-const markOverhangs = (feet: Uint8Array, shade: Float32Array): void => {
-  for (const [at, over] of shade.entries()) {
-    const mark = feet[at] ?? 0;
-    if (over <= 0 || mark >= OWN_MARK) continue;
-    feet[at] = Math.round((1 - (1 - mark / SHADE_MARKS) * (1 - over)) * SHADE_MARKS);
-  }
+const markOverhangs = (band: Uint8Array, shade: Float32Array, feet: Uint8Array): void => {
+  for (const [at, over] of shade.entries()) if (over > 0 && (feet[at] ?? 0) < OWN_MARK) band[at] = Math.round(over * FULL_CHANNEL);
 };
 
 export { markOverhangs };

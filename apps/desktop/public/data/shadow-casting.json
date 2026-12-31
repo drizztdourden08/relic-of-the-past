@@ -25768,38 +25768,38 @@
         "k0egbk"
       ],
       "outline": [
+        "00399c00",
+        "007ffe00",
+        "3ffffffc",
+        "7ffffffe",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "ffffffff",
+        "7ffffffe",
+        "7ffffffe",
+        "3ffffffc",
+        "1ffffff8",
+        "3ffffffc",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
         "ffffffff",
         "ffffffff",
         "ffffffff",
+        "7ffffffe",
+        "7ffffffe",
+        "3ffffffc",
+        "3ffffffc",
+        "7ffffffe",
         "ffffffff",
         "ffffffff",
         "ffffffff",
         "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff",
-        "ffffffff"
+        "fc7e7e3f",
+        "f87c3e1f",
+        "70381c0e"
       ],
       "lamps": [],
       "parts": [
@@ -29566,6 +29566,58 @@
       ]
     },
     {
+      "id": "gate-passage",
+      "name": "Way through the open gate",
+      "cols": 8,
+      "rows": 3,
+      "tiles": [
+        "1wy61w9",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "2q2ykl",
+        "2q2ykl",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "1wy61w9",
+        "1wy61w9",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "s8kqmd",
+        "2q2ykl"
+      ],
+      "outline": null,
+      "lamps": [],
+      "parts": [
+        {
+          "id": "part-1",
+          "x": 0,
+          "y": -40,
+          "width": 64,
+          "height": 64,
+          "shape": "flat",
+          "outline": "box",
+          "material": "solid",
+          "front": 0,
+          "rise": 6,
+          "flatTop": 0,
+          "lift": 0,
+          "gap": 22,
+          "above": 0
+        }
+      ]
+    },
+    {
       "id": "weathercock-base",
       "name": "Weathercock base",
       "cols": 4,
@@ -31093,6 +31145,14 @@
     },
     "27": {
       "screenId": 27,
+      "doorways": [
+        {
+          "x": 60,
+          "y": 79,
+          "width": 8,
+          "height": 3
+        }
+      ],
       "bridges": [
         {
           "x": 56,
@@ -31138,6 +31198,8 @@
         {
           "level": null,
           "runs": [
+            [77, 60, 67],
+            [78, 60, 67],
             [0, 22, 23],
             [0, 25, 26],
             [0, 51, 52],
@@ -36957,6 +37019,7 @@
             "to": 3
           }
         ],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37034,6 +37097,7 @@
           25
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37067,6 +37131,7 @@
           195
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37095,6 +37160,7 @@
           2
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37123,6 +37189,7 @@
           124
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37151,6 +37218,7 @@
           122
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
@@ -37184,6 +37252,7 @@
           162
         ],
         "states": [],
+        "isSteady": true,
         "spot": {
           "rows": [],
           "colors": [],
