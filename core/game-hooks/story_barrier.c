@@ -8,6 +8,7 @@
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
 #include "src/sprite.h"
+#include "mods/mod_hooks.h"
 
 // sprite.c kSprite_Func14_Damage[link_sword_type - 1]: the damage class of a plain beam-blade slash.
 #define BEAM_BLADE_DAMAGE_CLASS 2
@@ -18,8 +19,12 @@ static uint32 BarrierMode(void) {
 }
 
 // sprite.c Sprite_ApplyCalculatedDamage: |dmg| is what the table computed for this blow.
-uint8 GameHook_BarrierDamage(int k, uint8 dmg) {
+static uint8 BlowAfterBarrier(int k, uint8 dmg) {
   if (sprite_type[k] != BARRIER_SPRITE || BarrierMode() == 0 || GbaAlttp_IsBakedRoomActive()) return dmg;
   if (!GameHook_StoryGate(kGate_Barrier, false)) return 0;
   return kEnemyDamages[BEAM_BLADE_DAMAGE_CLASS * 8 | enemy_damage_data[BARRIER_SPRITE * 16 | BEAM_BLADE_DAMAGE_CLASS]];
+}
+
+uint8 GameHook_BarrierDamage(int k, uint8 dmg) {
+  return Mods_Harm(k, BlowAfterBarrier(k, dmg));
 }
