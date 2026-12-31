@@ -36,7 +36,8 @@ void main() {
   vec4 field = fieldAt(world);
   o_color = vec4(0.0, 0.0, 0.0, kind == DETAIL ? 0.5 : 1.0);
   if (field.a > 0.0 || isBare(kind) || kind == SHADE) return;
-  int tone = field.r > 0.02 && field.r < 0.98 ? seamTone(world) : -1;
+  bool isDrift = isSandy(world);
+  int tone = field.r > 0.02 && field.r < 0.98 && !isDrift ? seamTone(world) : -1;
   if (tone >= 0) { put(tone); return; }
   if (kind == LEDGE) return;
   if (kind == DIRT) {
@@ -44,7 +45,7 @@ void main() {
     put(isSoil(landAt(above)) || isBare(kindAt(at - ivec2(0, 1))) ? dirtTone(world) : D3);
     return;
   }
-  if (isRimAt(world, field.r)) { put(isRimAt(world, field.r - 0.06) ? G3 : G2); return; }
+  if (!isDrift && isRimAt(world, field.r)) { put(isRimAt(world, field.r - 0.06) ? G3 : G2); return; }
   if (kind == STUB) {
     tone = strewnTone(world);
     if (tone < 0) tone = stubbleTone(world);
