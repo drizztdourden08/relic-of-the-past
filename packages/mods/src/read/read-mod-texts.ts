@@ -1,9 +1,8 @@
 /* @layer packages @kind logic */
-import type { FileStore } from '@drizztdourden08/brock-core';
 import { ModReadError } from './mod-read-error';
 import { readModFile } from './read-mod-file';
 import { MOD_TEXT_BYTES } from './read-mod.constants';
-import type { ModTexts } from './read-mod.type';
+import type { ModFiles, ModTexts } from './read-mod.type';
 
 const textsIn = (file: string, text: string): Record<string, string> => {
   try {
@@ -15,7 +14,7 @@ const textsIn = (file: string, text: string): Record<string, string> => {
   throw new ModReadError({ kind: 'bad-field', field: file, detail: '' });
 };
 
-const readModTexts = async (files: FileStore, id: string, languages: readonly string[]): Promise<ModTexts> => {
+const readModTexts = async (files: ModFiles, id: string, languages: readonly string[]): Promise<ModTexts> => {
   const read = async (language: string): Promise<[string, Record<string, string>]> => {
     const file = `texts/${language}.json`;
     return [language, textsIn(file, await readModFile(files, id, file, MOD_TEXT_BYTES))];

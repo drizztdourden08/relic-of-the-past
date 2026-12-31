@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useState, useEffect, useCallback } from 'react';
 import type { LanguageSetSummary } from '@rotp/languages';
+import { isModPack } from '@rotp/mods';
 import * as languagesStore from '@app/storage/languages-store';
 
 const useLanguageSets = () => {
@@ -10,7 +11,7 @@ const useLanguageSets = () => {
 
   const refresh = useCallback(async () => {
     const langs = await languagesStore.listLanguageSets();
-    setLanguages(langs);
+    setLanguages(langs.filter(({ id }) => !isModPack(id)));
     setLoading(false);
   }, []);
 

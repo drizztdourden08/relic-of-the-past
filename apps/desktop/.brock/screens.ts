@@ -13,6 +13,7 @@ import { meta as dataStoragePageMeta } from '../src/screens/data/storage.page';
 import { meta as dataStudiosCharactersPageMeta } from '../src/screens/data/studios/characters.page';
 import { meta as dataStudiosLanguagesPageMeta } from '../src/screens/data/studios/languages.page';
 import { meta as dataStudiosLightPageMeta } from '../src/screens/data/studios/light.page';
+import { meta as dataStudiosModsManagerPageMeta } from '../src/screens/data/studios/mods-manager.page';
 import { meta as dataStudiosMsuPageMeta } from '../src/screens/data/studios/msu.page';
 import { meta as dataStudiosSavesPageMeta } from '../src/screens/data/studios/saves.page';
 import { meta as dataStudiosSpritePacksPageMeta } from '../src/screens/data/studios/sprite-packs.page';
@@ -32,6 +33,7 @@ import { meta as gameGameplayTricksCustomMeta } from '../src/screens/game/gamepl
 import { meta as gameHomeHeroMeta } from '../src/screens/game/home.hero';
 import GameVideoCameraSettings, { meta as gameVideoCameraSettingsMeta } from '../src/screens/game/video/camera.settings';
 import GameVideoGraphicsSettings, { meta as gameVideoGraphicsSettingsMeta } from '../src/screens/game/video/graphics.settings';
+import GameVideoImprovementsSettings, { meta as gameVideoImprovementsSettingsMeta } from '../src/screens/game/video/improvements.settings';
 import GameVideoPictureSettings, { meta as gameVideoPictureSettingsMeta } from '../src/screens/game/video/picture.settings';
 import GameVideoWindowSettings, { meta as gameVideoWindowSettingsMeta } from '../src/screens/game/video/window.settings';
 import { meta as gameViewBaseMeta } from '../src/screens/game-view.base';
@@ -60,6 +62,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'page', bucket: 'data', group: 'studios', id: 'characters', component: lazyComponent(() => import('../src/screens/data/studios/characters.page')), meta: dataStudiosCharactersPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'languages', component: lazyComponent(() => import('../src/screens/data/studios/languages.page')), meta: dataStudiosLanguagesPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'light', component: lazyComponent(() => import('../src/screens/data/studios/light.page')), meta: dataStudiosLightPageMeta },
+  { kind: 'page', bucket: 'data', group: 'studios', id: 'mods-manager', component: lazyComponent(() => import('../src/screens/data/studios/mods-manager.page')), meta: dataStudiosModsManagerPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'msu', component: lazyComponent(() => import('../src/screens/data/studios/msu.page')), meta: dataStudiosMsuPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'saves', component: lazyComponent(() => import('../src/screens/data/studios/saves.page')), meta: dataStudiosSavesPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'sprite-packs', component: lazyComponent(() => import('../src/screens/data/studios/sprite-packs.page')), meta: dataStudiosSpritePacksPageMeta },
@@ -80,6 +83,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'hero', bucket: 'game', id: 'home', component: lazyComponent(() => import('../src/screens/game/home.hero')), meta: gameHomeHeroMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'camera', sections: GameVideoCameraSettings, meta: gameVideoCameraSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'graphics', sections: GameVideoGraphicsSettings, meta: gameVideoGraphicsSettingsMeta },
+  { kind: 'settings', bucket: 'game', group: 'video', id: 'improvements', sections: GameVideoImprovementsSettings, meta: gameVideoImprovementsSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'picture', sections: GameVideoPictureSettings, meta: gameVideoPictureSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'window', sections: GameVideoWindowSettings, meta: gameVideoWindowSettingsMeta },
   { kind: 'base', id: 'game-view', component: lazyComponent(() => import('../src/screens/game-view.base')), meta: gameViewBaseMeta },

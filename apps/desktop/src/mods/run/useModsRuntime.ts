@@ -2,27 +2,34 @@
 import { useEffect } from 'react';
 import { useLocale, useWindowKind } from '@drizztdourden08/brock-react';
 import { useModsStore } from '@app/stores/mods-store';
-import { readMods } from './read-mods';
-import { syncMods } from './sync-mods';
+import { useModPacks } from '../content/useModPacks';
 import { useModRooms } from '../rooms/useModRooms';
 import { useModRules } from '../rules/useModRules';
+import { useModColours } from '../shell/useModColours';
+import { useModsStart } from '../start/useModsStart';
+import { readMods } from './read-mods';
+import { syncMods } from './sync-mods';
 import { useAskedMods } from './useAskedMods';
 import { useSentToWindows } from './useSentToWindows';
 
 const useModsRuntime = (): void => {
   const { locale } = useLocale();
   const main = useWindowKind().kind === 'main';
-  const asked = useAskedMods(main);
+  const allowed = useAskedMods(main);
   const { read, found } = useModsStore();
-  const wanted = asked !== null;
+  const wanted = allowed !== null;
+  const checked = useModsStart({ main, off: !wanted, read });
+  const asked = checked ? allowed : null;
 
   useSentToWindows();
   useModRooms(main);
   useModRules(main);
+  useModPacks(main);
+  useModColours();
 
   useEffect(() => { useModsStore.setState({ language: locale.slice(0, 2) }); }, [locale]);
 
-  useEffect(() => { if (wanted && !read) void readMods(); }, [wanted, read]);
+  useEffect(() => { if (wanted && !read) void readMods({ prepares: main }); }, [main, wanted, read]);
 
   useEffect(() => {
     if (main) useModsStore.setState({ asked });

@@ -6,6 +6,7 @@ import { resetGame, setAutoSaveConfig } from '@app/game';
 import { serializeToIni } from '@rotp/game-core';
 import type { AppSettings } from '@app/settings.type';
 import { raceTamper, withRacePacks } from '@app/game/race';
+import { withModPacks } from '@app/mods/content/with-mod-packs';
 import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
 import { loadSpritePacks } from '@app/game/sprite-packs';
@@ -26,12 +27,13 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     await resetGame();
 
     const stored = (await profileStore.listProfiles()).find((p) => p.id === staleProfile.id) ?? staleProfile;
-    const { profile, changed } = withRacePacks(stored);
-    if (changed) raceTamper.note(profile.id);
+    const { profile: chosen, changed } = withRacePacks(stored);
+    if (changed) raceTamper.note(chosen.id);
 
     setActiveProfile(staleProfile);
-    const settings = await settingsToPlay(profile, store);
+    const settings = await settingsToPlay(chosen, store);
     if (settings === null) return;
+    const profile = await withModPacks(chosen, settings);
     setLoadingProfile(profile.name);
     log.app(`Loading profile: ${profile.name} (${profile.romFile})`);
 

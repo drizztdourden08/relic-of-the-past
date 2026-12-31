@@ -14,6 +14,7 @@ const LATE = { dice: 0.16, diceTurn: 6, wide: 0.5, wideSize: 7, stretch: 1.3, sm
 const JOINT = { reach: 3, step: 0.035, full: 255 } as const;
 const LOOK_SCALE = { wall: 16, middle: 128, shade: 40, most: 255 } as const;
 const SLOPE = { lean: 0.25, aside: 0.3, down: 0.2, step: 6, turn: 0.2 } as const;
+const STEADY = { reach: 3 } as const;
 const SLOPE_SHADE = { right: 1.75, left: 0.15, front: 1, back: -0.2 } as const;
 const RIM_SHADE = { ridge: -1.1, foot: 0.35, left: 0.5, right: 1.7, nearRight: 0.8, border: 2 } as const;
 const VEIL_WIDE = { size: 34, turn: 31, stretch: 1.5, share: 0.6, small: 12, smallTurn: 32, smallStretch: 1.4, smallShare: 0.4 } as const;
@@ -23,6 +24,6 @@ const VEIL_WALL = { from: 8, to: 1, least: 0.45, wander: 0.6, size: 8, turn: 34 
 const VEIL_SORT = 4;
 
 export {
-  COVERED, DRIFT, EAVES, GROUND, HILL, JOINT, LATE, LEAVES, LEE, LOOK_SCALE, LOW_TOP, RIM_SHADE, ROOF, ROOF_TOP, SLOPE, SLOPE_SHADE, THING_DEPTH,
+  COVERED, DRIFT, EAVES, GROUND, HILL, JOINT, LATE, LEAVES, LEE, LOOK_SCALE, LOW_TOP, RIM_SHADE, ROOF, ROOF_TOP, SLOPE, SLOPE_SHADE, STEADY, THING_DEPTH,
   VEIL_DEPTH, VEIL_SORT, VEIL_SWEPT, VEIL_WALL, VEIL_WIDE,
 };

@@ -1,5 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "door_spots.h"
+#include "gba_alttp.h"
 
 // ─── Navigation Table Exports ───
 // Expose static game tables for the navigation system (entrance positions,
@@ -7,8 +9,9 @@
 // count-prefixed list via the BufW append cursor (see wasm_buf.h).
 
 // Overworld entrances: area(u16) + pos(u16) + id(u8) per entry, count prefix.
-// 129 entries max → 2 + 129*5 = 647 bytes.
-static uint8 g_ow_entrances_buf[2 + 129 * 5];
+// The last of the kDoorSpots doors is the gate of the added palace. It is listed only while the player
+// has that palace, because without it the wall there is shut.
+static uint8 g_ow_entrances_buf[2 + kDoorSpots * 5];
 
 EMSCRIPTEN_KEEPALIVE
 int WasmGetOverworldEntrances(void) {
@@ -17,7 +20,8 @@ int WasmGetOverworldEntrances(void) {
     return (int)g_ow_entrances_buf;
   }
   uint16 count = kOverworld_Entrance_Area_SIZE / 2;
-  if (count > 129) count = 129;
+  int doors = GbaAlttp_IsAvailable() && GbaAlttp_IsExtraDungeonEnabled() ? kDoorSpots : kDoorSpots - 1;
+  if (count > doors) count = (uint16)doors;
   BufW b = BufW_Init(g_ow_entrances_buf);
   BufW_U16(&b, count);
   for (uint16 i = 0; i < count; i++) {

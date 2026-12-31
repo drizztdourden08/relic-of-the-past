@@ -12,10 +12,9 @@ export {
   TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, entryAt, evenAdvance, expand, fillWords,
   gateTruthy, gridCellRects, intrinsicSize, layoutHud, layoutHudBands, measureBox, placedById, resolveStates,
   resolveTextContent, rowCountOf, sampleAnimation, sampleKeyframes, snapGameFontSize, stemForSpriteChar,
-  textIntrinsicSize, withPalette, textLineHeight, wrapText,
+  textIntrinsicSize, withPalette, textLineHeight, wrapText, controlNodes,
 } from './engine';
 export type { MeasureContext, PlacedNode } from './engine';
-export { controlNodes } from './engine/control-nodes';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';
 export {
@@ -79,3 +78,4 @@ export type {
   HudRupeeSpec, HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
   HudTextSpriteSet, HudTextStroke, HudTint, HudTintMode, HudTransition, HudTransitionProperty, HudWords,
 } from './types';
+export * from './pieces';

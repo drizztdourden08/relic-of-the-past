@@ -1,6 +1,5 @@
 /* @layer renderer-hud @kind hook */
 import { useGameUIStore } from '../stores/game-ui-store';
-import { useHudSettingsStore } from '../stores/hud-settings-store';
 import { getSpritesBase } from '@rotp/game-data';
 import type { HudConfig, HudData, UseHudResult } from './hooks.type';
 
@@ -8,7 +7,6 @@ const useHud = (scale: number): UseHudResult => {
   const hud = useGameUIStore((s) => s.hud);
   const items = useGameUIStore((s) => s.inventory.items);
   const bottles = useGameUIStore((s) => s.inventory.bottles);
-  const separateBottles = useHudSettingsStore((s) => s.separateBottles);
   const spritesBase = getSpritesBase();
 
   const data: HudData = {
@@ -23,7 +21,6 @@ const useHud = (scale: number): UseHudResult => {
     equippedY: hud.equippedY,
     items,
     bottles,
-    separateBottles,
     maxRupees: hud.maxRupees,
     walletUpgrades: hud.walletUpgrades,
     holding: hud.holding,

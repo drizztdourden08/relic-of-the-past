@@ -1,9 +1,8 @@
 /* @layer packages @kind logic */
-import type { FileStore } from '@drizztdourden08/brock-core';
 import { jsonOf } from '../manifest/json-of';
 import { ModReadError } from '../read/mod-read-error';
 import { readModFile } from '../read/read-mod-file';
-import type { LinesOfLanguage, ModLines } from '../read/read-mod.type';
+import type { LinesOfLanguage, ModFiles, ModLines } from '../read/read-mod.type';
 import { fileOfLines } from './file-of-lines';
 import { linesProblem } from './lines-problem';
 import { modLinesSchema } from './mod-lines-schema';
@@ -18,7 +17,7 @@ const linesIn = (file: string, text: string): LinesOfLanguage => {
   throw new ModReadError({ kind: 'bad-lines', file: [file, ...(issue?.path ?? [])].join(' '), detail: issue?.message ?? '' });
 };
 
-const readModLines = async (files: FileStore, id: string, languages: readonly string[]): Promise<ModLines> => {
+const readModLines = async (files: ModFiles, id: string, languages: readonly string[]): Promise<ModLines> => {
   const read = async (language: string): Promise<[string, LinesOfLanguage]> => {
     const file = fileOfLines(language);
     return [language, linesIn(file, await readModFile(files, id, file, MOD_LINES_BYTES))];
