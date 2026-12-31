@@ -70,6 +70,7 @@ import app_fr_settings_gameplay from '../../src/locales/fr/settings-gameplay.jso
 import app_fr_settings_graphics from '../../src/locales/fr/settings-graphics.json';
 import app_fr_settings_haptics from '../../src/locales/fr/settings-haptics.json';
 import app_fr_settings_hud from '../../src/locales/fr/settings-hud.json';
+import app_fr_settings_improvements from '../../src/locales/fr/settings-improvements.json';
 import app_fr_settings_mobile from '../../src/locales/fr/settings-mobile.json';
 import app_fr_settings_notifications from '../../src/locales/fr/settings-notifications.json';
 import app_fr_settings_online from '../../src/locales/fr/settings-online.json';
@@ -176,6 +177,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'settings-graphics', kind: 'app', messages: app_fr_settings_graphics },
   { locale: 'fr', namespace: 'settings-haptics', kind: 'app', messages: app_fr_settings_haptics },
   { locale: 'fr', namespace: 'settings-hud', kind: 'app', messages: app_fr_settings_hud },
+  { locale: 'fr', namespace: 'settings-improvements', kind: 'app', messages: app_fr_settings_improvements },
   { locale: 'fr', namespace: 'settings-mobile', kind: 'app', messages: app_fr_settings_mobile },
   { locale: 'fr', namespace: 'settings-notifications', kind: 'app', messages: app_fr_settings_notifications },
   { locale: 'fr', namespace: 'settings-online', kind: 'app', messages: app_fr_settings_online },

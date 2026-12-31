@@ -12,9 +12,9 @@ const flameLamps = (words: Uint16Array, kinds: readonly LightKind[]): SceneLamp[
   return [...FLAMES].flatMap(([flame, id]) => {
     const kind = kinds.find((known) => known.id === id);
     if (!kind) return [];
-    const { color, strength, reach, height } = kind;
+    const { color, strength, reach, height, isFire } = kind;
     return roomGroups((cell) => numberAt(cell) === flame).map((group): SceneLamp => ({
-      color, strength, height, radius: reach,
+      color, strength, height, isFire, radius: reach,
       x: (middleOf(group.map((cell) => cell % ROOM_TILES)) + 0.5) * TILE_PX,
       y: (middleOf(group.map((cell) => Math.floor(cell / ROOM_TILES))) + 0.5) * TILE_PX,
     }));

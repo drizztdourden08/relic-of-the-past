@@ -28,6 +28,7 @@
 // and a half times, 2 is double. A clear field returns the argument untouched.
 #include "game_hooks_internal.h"
 #include "src/player.h"
+#include "mods/mod_hooks.h"
 
 enum {
   kWalkSpeedHalfAgain = 1,
@@ -72,9 +73,12 @@ static bool LastMoveWentNowhere(void) {
 // player.c Link_HandleVelocity: the velocity built from the speed table (vanilla: the argument).
 uint8 GameHook_WalkSpeed(uint8 vel) {
   uint32 mode = (enhanced_features4 & kFeatures4_WalkSpeedMask) >> kFeatures4_WalkSpeedShift;
-  if (mode != kWalkSpeedHalfAgain && mode != kWalkSpeedDouble)
+  bool scaled = mode == kWalkSpeedHalfAgain || mode == kWalkSpeedDouble;
+  if (!scaled && !Mods_Wants(kModHook_Walk))
     return vel;
   if (!InFreePlay() || !OnFoot() || !PaceIsThePlayers() || LastMoveWentNowhere())
     return vel;
-  return mode == kWalkSpeedDouble ? vel * 2 : vel + vel / 2;
+  if (scaled)
+    vel = mode == kWalkSpeedDouble ? vel * 2 : vel + vel / 2;
+  return Mods_WalkSpeed(vel);
 }

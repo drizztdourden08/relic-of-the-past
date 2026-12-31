@@ -26,6 +26,11 @@ interface HudCountsProps {
   spritesBase: string;
 }
 
+interface BoxedItem {
+  itemId: number;
+  itemValue: number;
+}
+
 interface HudLeftClusterProps {
   data: HudData;
   magicMode: 'original' | 'accurate';
@@ -35,4 +40,4 @@ interface HudLeftClusterProps {
   spritesBase: string;
 }
 
-export type { HudCountsProps, HudLeftClusterProps, HudScale, HudScaleParams, HudViewProps };
+export type { BoxedItem, HudCountsProps, HudLeftClusterProps, HudScale, HudScaleParams, HudViewProps };
