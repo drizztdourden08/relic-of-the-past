@@ -30,7 +30,7 @@ const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
   const watch = (trap: Trap, look: TrapLook): void => {
     const { slot, size, at } = trap, { time } = look, before = knownAt(slot, at), way = wayFrom(before, at);
     if (before && pathOf(before.way) >= LEAST_WAY_PX) {
-      if (isHit(trap, way, before, look)) now.hits.unshift({ slot, at: before.at, way: before.way, size, time, isStuck: size !== LARGE_TRAP && pathOf(way) < LEAST_WAY_PX });
+      if (isHit(trap, way, before, look)) now.hits.unshift({ slot, at: before.at, way: before.way, size, time, isStuck: pathOf(way) < LEAST_WAY_PX });
       else if (pathOf(way) < LEAST_WAY_PX) return;
     }
     const run = pathOf(way) + (before && !turnsBack(way, before.way) ? before.run : 0);

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { diceOf } from '../ground-surfaces';
-import { DICE_SPAN, FRAME_MS, SPARK, SPARK_INKS, TIP_PX } from './ground-blades.constants';
+import { DICE_SPAN, FRAME_MS, LARGE_TRAP, SPARK, SPARK_INKS, TIP_PX } from './ground-blades.constants';
 import type { SparkBurst, SparkDot, TrapHit } from './ground-blades.type';
 
 const inkAt = (share: number): number => {
@@ -22,7 +22,7 @@ const sparkBurst = ({ at, way, size, isStuck, time: start }: TrapHit, time: numb
     });
     return age < lives * SPARK.warm ? [dotAt(far), dotAt(Math.max(0, far - 1.3))] : [dotAt(far)];
   };
-  const isClear = ({ x, y }: SparkDot): boolean => !isStuck || Math.hypot(x + 0.5 - at[0] - half, y + 0.5 - at[1] - half) > half * SPARK.clear;
+  const isClear = ({ x, y }: SparkDot): boolean => !isStuck || size === LARGE_TRAP || Math.hypot(x + 0.5 - at[0] - half, y + 0.5 - at[1] - half) > half * SPARK.clear;
   return { from, dots: Array.from({ length: SPARK.count }, (_, spark) => dotsOf(spark)).flat().filter(isClear) };
 };
 
