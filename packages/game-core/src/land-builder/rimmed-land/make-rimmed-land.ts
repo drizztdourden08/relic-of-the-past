@@ -8,12 +8,13 @@ import {
 import type { GroundBase, GroundScreen, LightScene, SceneDraft } from '../../shadow-casting/height-scene';
 import { lightSpots, sceneWindows } from '../../shadow-casting/windows';
 import type { LandOrder } from '../land-builder.type';
-import { levelSlopeOf, liftGround, sideLifts } from '../level-slope';
+import { liftGround } from '../level-slope';
 import { croppedBase } from './cropped-base';
 import { croppedScene } from './cropped-scene';
 import { RIM_TILES } from './rimmed-land.constants';
 import { landParts } from './land-parts';
 import { rimLook } from './rim-look';
+import { rimmedGrid } from './rimmed-grid';
 import { rimmedObjects } from './rimmed-objects';
 import { rimmedPixels } from './rimmed-pixels';
 import { rimmedScreen } from './rimmed-screen';
@@ -39,8 +40,8 @@ const openDraft = (area: AreaPixels, screen: GroundScreen, { skyColors }: Shadow
 const makeRimmedLand = (order: LandOrder): { scene: LightScene; pixels: AreaPixels } | null => {
   const { project } = order, parts = landParts(order);
   if (!parts) return null;
-  const [{ screen, pixels }] = parts, look = rimLook(parts), area = rimmedPixels(parts[0], look), lifts = sideLifts(order.area, pixels.cols), wide = rimmedScreen(parts, look, lifts);
-  const base = liftGround(groundOf(area, wide, project), levelSlopeOf(lifts, pixels.cols), { width: area.width, rim: RIM_PX }), draft = openDraft(area, wide, project), objects = rimmedObjects(project, parts, area), ground = screenGround(project, screen);
+  const [{ screen, pixels }] = parts, look = rimLook(parts), area = rimmedPixels(parts[0], look), grid = rimmedGrid(parts, look), wide = rimmedScreen(parts, grid);
+  const ownBase = groundOf(area, wide, project), base = grid ? liftGround(ownBase, grid) : ownBase, draft = openDraft(area, wide, project), objects = rimmedObjects(project, parts, area), ground = screenGround(project, screen);
   drawMoreObjects({ draft, objects: objects.map((found) => ({ ...found, x: found.x + RIM_PX, y: found.y + RIM_PX })), ground, done: 0 }, area, objects.length);
   cleanEdges(draft, area, ground);
   const own = objects.filter(({ x, y }) => x > -RIM_PX && y > -RIM_PX), spots = lightSpots(screen.screenId, own, pixels);

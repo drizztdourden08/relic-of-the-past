@@ -1,29 +1,32 @@
 /* @layer bridge-wasm @kind logic */
 import { joinedLevelsOf } from '@rotp/game-data/light-data';
-import type { GroundLevels } from '@rotp/game-data';
-import { nearestLift } from '../level-slope';
-import type { SideLifts } from '../level-slope';
+import { levelSlopeOf } from '../level-slope';
+import type { SideLifts, WideLevels } from '../level-slope';
 import { grownOver } from './grown-over';
 import { RIM_TILES } from './rimmed-land.constants';
 import type { LandPart, RimLook } from './rimmed-land.type';
 
-const liftBeside = ({ left, right, top, bottom }: SideLifts, col: number, row: number, size: number): number => {
-  if (col < 0) return nearestLift(left, row);
-  if (col >= size) return nearestLift(right, row);
-  if (row < 0) return nearestLift(top, col);
-  return row >= size ? nearestLift(bottom, col) : 0;
+const ownLift = ({ left, right, top, bottom }: SideLifts, col: number, row: number, size: number): number => {
+  const inside = (at: number): number => Math.min(size - 1, Math.max(0, at));
+  if (col < 0) return left[inside(row)] ?? 0;
+  if (col >= size) return right[inside(row)] ?? 0;
+  return (row < 0 ? top : bottom)[inside(col)] ?? 0;
 };
 
-const rimmedGrid = (parts: readonly [LandPart, ...LandPart[]], look: RimLook, lifts: SideLifts): GroundLevels | undefined => {
-  const [{ area, pixels }] = parts, own = joinedLevelsOf(area), size = pixels.cols + 2 * RIM_TILES;
-  if (own?.size !== pixels.cols) return undefined;
-  const known = new Map(parts.map((part) => [part.area, joinedLevelsOf(part.area)]));
+const rimmedGrid = (parts: readonly [LandPart, ...LandPart[]], look: RimLook): WideLevels | undefined => {
+  const [{ area, pixels }] = parts, own = joinedLevelsOf(area), slope = levelSlopeOf(area), size = pixels.cols + 2 * RIM_TILES;
+  if (own?.size !== pixels.cols || !slope) return undefined;
+  const known = new Map(parts.map((part) => [part.area, { levels: joinedLevelsOf(part.area), slope: levelSlopeOf(part.area) }])), lifts = new Float32Array(size * size), isSolved = new Uint8Array(size * size);
   const cells = Array.from({ length: size * size }, (_, cell) => {
-    const { part, col, row } = look(cell % size, Math.floor(cell / size)), levels = known.get(part.area), level = levels?.cells[row * levels.size + col] ?? null;
-    const step = part.area === area ? 0 : 2 * liftBeside(lifts, (cell % size) - RIM_TILES, Math.floor(cell / size) - RIM_TILES, pixels.cols);
-    return { level: typeof level === 'number' ? level - step : level, picture: part.pixels.hashes[row * part.pixels.cols + col] ?? 0, area: part.area };
+    const { part, col, row, isReal } = look(cell % size, Math.floor(cell / size)), { levels, slope: theirs } = known.get(part.area) ?? {}, at = row * part.pixels.cols + col, level = levels?.cells[at] ?? null;
+    const lift = theirs?.lifts[at] ?? 0, mine = part.area === area ? lift : ownLift(slope.sides, (cell % size) - RIM_TILES, Math.floor(cell / size) - RIM_TILES, pixels.cols);
+    if (typeof level === 'number' && isReal) {
+      isSolved[cell] = 1;
+      lifts[cell] = mine;
+    }
+    return { level: typeof level === 'number' ? level + lift - mine : level, picture: part.pixels.hashes[at] ?? 0, area: part.area };
   });
-  return { size, base: 0, cells: grownOver(cells, size) };
+  return { size, cells: grownOver(cells, size), lifts, isSolved };
 };
 
 export { rimmedGrid };
