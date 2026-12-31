@@ -12,6 +12,7 @@ enum {
   kWatchSlots = 128,
   kWatchBytes = kWatchSlots * 4,
   kWatchNobody = 0xff,
+  kWatchAncillae = 16,
 };
 
 typedef struct WatchOwner {
@@ -47,12 +48,19 @@ void ReplaceWatch_Close(void) {
   s_open = false;
 }
 
+// Several items can lie side by side, as on a shelf, so each keeps the slot of the draw that made it. The slots
+// of the ancillae follow those of the sprites.
+static uint8 ItemSlot(void) {
+  if (!s_open) return 0;
+  return s_open_owner.kind == kReplaceCast_Ancilla ? kWatchAncillae + s_open_owner.slot : s_open_owner.slot;
+}
+
 void ReplaceWatch_Item(const OamEnt *from, const OamEnt *to) {
   if (!s_on) return;
   for (const OamEnt *e = from; e < to; e++) {
     int slot = (int)(e - oam_buf);
     if (slot < 0 || slot >= kWatchSlots) continue;
-    s_now[slot] = (WatchOwner){kReplaceCast_Item, 0, 0xff, 0};
+    s_now[slot] = (WatchOwner){kReplaceCast_Item, 0, 0xff, ItemSlot()};
     memcpy(s_item_bytes[slot], e, 4);
   }
 }
