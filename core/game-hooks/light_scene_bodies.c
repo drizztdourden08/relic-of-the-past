@@ -3,6 +3,7 @@
 // every other large entry is its own, and a small one belongs to the large one it lies on. A trooper with a
 // ball keeps his own body; only the ball and the links of its chain leave it.
 #include "game_hooks_internal.h"
+#include "light_scene_apart.h"
 #include "light_scene_bodies.h"
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
@@ -28,7 +29,7 @@ static Piece s_piece[kSlots];
 static uint8 s_body[kSlots], s_next[16];
 static int16 s_height[kSlots];
 
-static bool HasBodies(uint8 sprite) {
+bool LightBodies_Knows(uint8 sprite) {
   switch (sprite) {
     case 0x09:
     case 0x18:
@@ -77,7 +78,7 @@ static void Read(const Ppu *ppu, int slot) {
   const int high = ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2);
   Piece *p = &s_piece[slot];
   *p = (Piece){.sprite = 0xff};
-  if (owner[0] != kReplaceCast_Sprite || !HasBodies(owner[1])) return;
+  if (owner[0] != kReplaceCast_Sprite || !LightBodies_Knows(owner[1])) return;
   p->x = (int16)(entry->x + ((high & 1) ? 256 : 0) + (int8_t)ppu->oamHighX[slot] * 512);
   p->y = (int16)(entry->y + (ppu->oamHighY[slot] ? (int8_t)(uint8_t)(ppu->oamHighY[slot] - 0x80) * 256 : 0));
   p->sprite = owner[1];
@@ -149,6 +150,7 @@ void LightBodies_Begin(const Ppu *ppu) {
   NameLarge();
   NameSmall();
   NameOvals();
+  LightApart_Name(ppu, s_body, s_height);
 }
 
 uint8 LightBodies_Of(int slot) { return s_body[slot]; }

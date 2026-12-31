@@ -107,7 +107,7 @@ static bool IsArmosDisc(const OamEnt *entry, const uint8 *owner) {
   return entry->charnum == 0xe4 && owner[0] == kReplaceCast_Sprite && owner[1] == kArmosKnight;
 }
 
-static bool IsOval(const OamEnt *entry, const uint8 *owner) {
+bool LightCast_IsOval(const OamEnt *entry, const uint8 *owner) {
   return (entry->flags & 1) ? IsArmosDisc(entry, owner) : IsOvalCell(entry->charnum) && !GameHook_IsLentArtTile(entry->charnum);
 }
 
@@ -192,7 +192,7 @@ void LightCast_Begin(Ppu *ppu) {
       Hide(ppu, slot);
       continue;
     }
-    if (IsOval(entry, owner)) {
+    if (LightCast_IsOval(entry, owner)) {
       if (number != kLightCast_None) {
         const int size = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2 + 1)) & 1 ? 16 : 8;
         s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
