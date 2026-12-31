@@ -15,11 +15,12 @@ const FULL = 255;
 const SUNNY = { middle: 128, down: 0.42, reach: 190 } as const;
 const LINE_SLACK_PX = 2;
 const OPEN_GRASS = 255;
-const GREEN_KINDS: ReadonlySet<number> = new Set([KIND.grass, KIND.tall, KIND.edge, KIND.shade, KIND.detail]);
+const GREEN_KINDS: ReadonlySet<number> = new Set([KIND.grass, KIND.tall, KIND.stub, KIND.edge, KIND.shade, KIND.detail]);
+const OPEN_KINDS: ReadonlySet<number> = new Set([KIND.grass, KIND.stub]);
 const STANDING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush]);
 const GRASS_ENTRIES: ReadonlySet<number> = new Set([0, INK.grass]);
 const DICE_TURNS ={ first: 1, second: 2 } as const;
 
 export {
-  BUSH_ID, CROWN_COLS, DARK_WORLD_BIT, DICE_TURNS, FULL, GRASS_ENTRIES, GREEN_KINDS, HEDGE_PARTS, LAND_CLASS, LINE_SLACK_PX, LONG_HEDGE, MARK_CHANNELS, OPEN_GRASS, STANDING_KINDS, SUNNY,
+  BUSH_ID, CROWN_COLS, DARK_WORLD_BIT, DICE_TURNS, FULL, GRASS_ENTRIES, GREEN_KINDS, HEDGE_PARTS, LAND_CLASS, LINE_SLACK_PX, LONG_HEDGE, MARK_CHANNELS, OPEN_GRASS, OPEN_KINDS, STANDING_KINDS, SUNNY,
 };
