@@ -5,6 +5,7 @@ import type { GroundParts } from '../ground-surfaces';
 
 interface FloorPicture {
   entries: Uint8Array;
+  wall: number;
   floor: number;
   row: number;
 }

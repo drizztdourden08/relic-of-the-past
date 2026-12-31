@@ -910,11 +910,15 @@ Grass, tall grass, dirt, stone and sand, drawn anew. `ground-kinds` tells on the
 
 The work is cut into steps, run for two milliseconds a picture. When few tiles change (a cut bush, a lifted rock), only the tiles around them are told again, in the same picture.
 
-`ground-bake` turns the kinds into one texture per area on the graphics card. It holds the number of a tone for every game pixel, so the colours follow the palette of the moment. The passes run in the order of `BAKE_RULES`, each over the one before: sort, field, land, close, flat, tuft, sand, stone, high, foot, shore. A rule that names a part runs only while its setting is on (`hasGrass`, `hasStone`). All chance comes from the world position, so nothing depends on the camera or on time.
+`ground-bake` turns the kinds into one texture per area on the graphics card. It holds the number of a tone for every game pixel, so the colours follow the palette of the moment. The passes run in the order of `BAKE_RULES`, each over the one before: sort, field, land, close, the stages of the walls, flat, cliff, tuft, sand, stone, high, foot, shore. A rule that names a part runs only while its setting is on (`hasGrass`, `hasStone`, `hasWalls`). All chance comes from the world position, so nothing depends on the camera or on time.
 
 `show-frag.ts` adds the difference between the new tone and the pixel's own palette colour to the drawn picture, times brightness and half mixing, like the water. It does so only where the pixel still shows the colour number it had when the texture was made. Fades, rain and mist stay, and a changed tile shows itself at once.
 
 `ground-surfaces` holds the other surfaces: paving, bridges, slabs, stepping stones, planks, sand, undergrowth, the altar. `surface-tiles.json` maps the picture of a tile, a number made of its 64 colour numbers with all mirrored forms alike, to a surface. No place and no attribute is read there either. Four bytes per pixel tell the shaders the role (face, joint, slab, plank, sand, water line), the pair of colours, the number of the stone and which land is beside it (green, dry, thicket). Undergrowth also checks its palette colour, because the same colour numbers mean something else in other areas.
+
+`ground-walls` tells which pixels are rock, again by the picture of a tile (`cliff-tiles.json`, `cave-tiles.json`). A picture that is not listed keeps every pixel: cracks, doors, ladders and the walls a bomb opens are not listed. A "still" picture keeps its form and only gets shades. The role goes into the same four bytes, with one code for each round stone or block. Soil that joins the ground beside a cliff is no rock.
+
+The shaders in `ground-shaders/walls` work on the step of a colour ramp, never on a colour. The stages are calm (the dots of the pattern go), bend (each pixel is read a little beside its place), settle, tone, and join twice (no pixel stands alone). They share two textures and each writes channels of its own, so a patch of a few tiles finds every stage as it was. New black appears only where the game is black already.
 
 The tone texture has one row for the three kinds of land, 32 tones each, and three rows for pairs of colours, 8 tones each. It is made for every place, because two areas are on the picture while they slide.
 

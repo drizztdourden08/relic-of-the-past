@@ -49,6 +49,8 @@
   "hd-ground.description": "Dibuja de nuevo la hierba, la hierba alta, la tierra y el suelo de las cuevas con los colores del juego, con bordes suaves y sin repeticiones. Los caminos y todo lo que hay en ellos siguen en su sitio. Funciona con y sin Luz y sombras.",
   "hd-stone.label": "Suelo HD: piedra y arena",
   "hd-stone.description": "Dibuja de nuevo el empedrado, los puentes, la arena y los suelos de casas y mazmorras con los colores del juego: cada piedra con su propio tono, algunas briznas sobre los bordes rectos y ondas en el desierto que nunca se repiten. Las juntas siguen en su sitio. Funciona con y sin los demás ajustes HD.",
+  "hd-walls.label": "Suelo HD: paredes y acantilados",
+  "hd-walls.description": "Dibuja de nuevo los acantilados, las piedras del borde, las paredes de las cuevas y los muros de las mazmorras con los colores del juego: capas de roca que nunca se repiten, piedras redondas con su propio tono y un poco de musgo bajo la hierba. Cada borde, grieta y puerta sigue igual y en su sitio. Funciona con y sin los demás ajustes HD.",
   "hd-water.label": "Agua HD",
   "hd-water.description": "Dibuja lagos, ríos y cascadas como una sola superficie en movimiento, con los colores del juego. El agua honda y la poco profunda siguen en su sitio. Funciona con y sin Luz y sombras.",
   "picture-swipe.label": "Imagen original",

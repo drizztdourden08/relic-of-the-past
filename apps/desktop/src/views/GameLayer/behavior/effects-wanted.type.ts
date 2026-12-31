@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { GameSettings } from '@rotp/features';
 
-type EffectSettings = Pick<GameSettings, 'vanillaSafe' | 'postProcessingShadows' | 'hdGround' | 'hdStone' | 'seasons' | 'hdWater' | 'hdWeather'>;
+type EffectSettings = Pick<GameSettings, 'vanillaSafe' | 'postProcessingShadows' | 'hdGround' | 'hdStone' | 'hdWalls' | 'seasons' | 'hdWater' | 'hdWeather'>;
 
 interface WantedEffects {
   hasLight: boolean;

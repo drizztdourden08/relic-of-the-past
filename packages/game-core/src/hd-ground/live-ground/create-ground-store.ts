@@ -9,6 +9,8 @@ import { ALL_PARTS, KEPT_GROUNDS, STEP_BUDGET_MS } from './live-ground.constants
 import type { BuildLand, ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
 
+const isOtherParts = (one: GroundParts, other: GroundParts): boolean => one.hasGrass !== other.hasGrass || one.hasStone !== other.hasStone || one.hasWalls !== other.hasWalls;
+
 const createGroundStore = (): GroundStore => {
   const now: { known: KnownGround[]; coming: ComingGround | null; parts: GroundParts } = { known: [], coming: null, parts: ALL_PARTS };
   const clear = (): void => {
@@ -56,7 +58,7 @@ const createGroundStore = (): GroundStore => {
     },
     clear,
     take: (parts) => {
-      if (parts.hasGrass !== now.parts.hasGrass || parts.hasStone !== now.parts.hasStone) clear();
+      if (isOtherParts(parts, now.parts)) clear();
       now.parts = parts;
     },
   };

@@ -90,6 +90,7 @@ const SETTING_RACE_GROUPS = {
   seasonLeaves: 'picture',
   hdGround: 'picture',
   hdStone: 'picture',
+  hdWalls: 'picture',
   hdWater: 'picture',
   hideSpaceBeyondWalls: 'picture',
   clearOldRoomEnemies: 'picture',
