@@ -17,8 +17,10 @@ type Sleeper = {
 
 type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void };
 
-type Cover = { sleeper: Sleeper; x: number; y: number };
+type Left = { sleeper: Sleeper; from: Rect };
+
+type Cover = Left & { x: number; y: number };
 
 type Frame = { under: number; isLit: boolean };
 
-export type { Cover, FluidHost, Frame, PictureNow, Rect, Sleeper, TrueCore };
+export type { Cover, FluidHost, Frame, Left, PictureNow, Rect, Sleeper, TrueCore };

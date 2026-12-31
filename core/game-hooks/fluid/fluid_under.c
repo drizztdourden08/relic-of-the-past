@@ -8,7 +8,7 @@
 
 static uint32 *s_under;
 static int s_width, s_height;
-static bool s_filled;
+static bool s_filled, s_lent;
 
 // The buffer for a picture of |width| x |height| pixels (BGRA), black until the host fills it.
 EMSCRIPTEN_KEEPALIVE
@@ -25,9 +25,14 @@ int WasmFluidUnder(int width, int height) {
 EMSCRIPTEN_KEEPALIVE
 void WasmFluidUnderReady(int filled) { s_filled = filled != 0; }
 
+// For a sleeping copy whose place gives way as a cover: what lay under the picture when the player left it, moved by
+// the host as the view moves. |pixels| has the size of the buffer it takes the place of.
+EMSCRIPTEN_KEEPALIVE
+void WasmFluidSleepUnder(uint32 *pixels) { s_under = pixels, s_lent = true; }
+
 void GameHook_FluidUnder(void) {
   Ppu *ppu = g_zenv.ppu;
-  bool used = s_filled && s_under != NULL && Fluid_On(kFluid_All) && !Fluid_IsSleeping()
+  bool used = s_filled && s_under != NULL && Fluid_On(kFluid_All) && (s_lent || !Fluid_IsSleeping())
       && s_width == 256 + 2 * ppu->extraLeftRight;
   ppu->underPixels = used ? s_under : NULL;
   ppu->underWidth = s_width, ppu->underHeight = s_height;

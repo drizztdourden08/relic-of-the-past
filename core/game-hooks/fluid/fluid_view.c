@@ -8,7 +8,7 @@
 
 enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
        kGlidePixels = 5, kBaseWidth = 256, kBaseHeight = 224, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
-       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024 };
+       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16 };
 
 static int s_x, s_y, s_closed_count;
 static bool s_known;
@@ -133,4 +133,5 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
   g_zenv.ppu->renderFlags |= kPpuRenderFlags_BlackBackdrop;
   *left = *right = g_zenv.ppu->extraLeftRight;
   *top = *bottom = g_zenv.ppu->extraTopBottom;
+  if (*top == 0 && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240)) *bottom = kRowsOf240;
 }

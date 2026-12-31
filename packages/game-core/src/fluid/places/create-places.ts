@@ -9,26 +9,28 @@ import { createSleepers } from './create-sleepers';
 import { handOverClimb } from './hand-over-climb';
 import { handOverGround } from './hand-over-ground';
 import { layUnder } from './lay-under';
+import { lendUnder } from './lend-under';
 import { liveSource } from './live-source';
 import { overlap } from './overlap';
 import { paintSleeper } from './paint-sleeper';
 import { pictureNow } from './picture-now';
 import { MOST_AT_ONCE, PIXEL, ROOM_PLACES } from './places.constants';
 import { raised } from './raised';
-import type { Cover, FluidHost, Frame, PictureNow, Sleeper } from './places.type';
+import type { Cover, FluidHost, Frame, Left, PictureNow } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
   const { core, seconds, pictures, below, flags } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
-  const now: { isDark: boolean; isNew: boolean; left: Sleeper | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
+  const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
-  const drawCover = (picture: PictureNow, { sleeper, x, y }: Cover): void => {
-    const { rect } = picture;
+  const drawCover = (picture: PictureNow, cover: Cover): void => {
+    const { rect } = picture, { sleeper, x, y } = cover;
     if (!picture.isCovered) {
       sleeper.place = null;
       now.cover = null;
       return;
     }
     handOverClimb(core, sleeper.core);
+    lendUnder(core, cover, rect);
     paintSleeper(sleeper, picture, { x, y, flags: flags() });
     const toAt = core.call('WasmFluidCover', rect.width, rect.height);
     copyPart({ from: liveSource(sleeper.core, sleeper.pixels, rect).pixels, fromRect: rect, to: core.bytes(), toAt, toRect: rect, part: rect, unit: PIXEL });
@@ -91,14 +93,14 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     const sleeper = sleepers.copy(place, needed, picture.frame);
     if (sleeper === null) return;
     if (sleeper.core.call('WasmFluidSleepHere', place) === 0) return void sleepers.release(place);
-    now.left = sleeper;
+    now.left = { sleeper, from: picture.rect };
     if (place < ROOM_PLACES) handOverGround(core, sleeper);
   };
 
   const arrived = (place: number, x: number, y: number): void => {
     sleepers.release(place);
-    now.cover = now.left !== null && pictureNow(core).isCovered ? { sleeper: now.left, x, y } : null;
-    if (place >= ROOM_PLACES && now.cover === null) sides.enter(now.left, x, y);
+    now.cover = now.left !== null && pictureNow(core).isCovered ? { ...now.left, x, y } : null;
+    if (place >= ROOM_PLACES && now.cover === null) sides.enter(now.left?.sleeper ?? null, x, y);
     else sides.leave();
     now.left = null;
     now.isNew = now.cover !== null;

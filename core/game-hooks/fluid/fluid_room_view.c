@@ -8,7 +8,7 @@
 enum { kRoomTiles = 64, kScrollBlock = 1024, kTilePixels = 8, kPictureWidth = 256, kPictureHeight = 240 };
 
 FluidRect Fluid_RoomRect(uint16 room) {
-  return (FluidRect){ (room & 15) * kFluid_AreaPixels, (room >> 4 & 15) * kFluid_AreaPixels, kFluid_AreaPixels, kFluid_AreaPixels };
+  return (FluidRect){ (room & 15) * kFluid_AreaPixels, (room >> 4) * kFluid_AreaPixels, kFluid_AreaPixels, kFluid_AreaPixels };
 }
 
 // A wall can divide a room into halves that are strange to each other. On the way from one into the other both are
