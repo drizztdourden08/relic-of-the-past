@@ -12,7 +12,7 @@
   "screen.data.msu": "msu music soundtrack pcm tracks sounds",
   "screen.game.contributing": "developer debug logs sanctuary account contributor",
   "setting.developerToolsEnabled": "developer mode debug instrumentation transition event hook navigation auto flood",
-  "setting.experimentalFeaturesEnabled": "experimental unfinished hud layout modern gba archipelago online",
+  "setting.experimentalFeaturesEnabled": "experimental unfinished hud layout gba archipelago online",
   "setting.devNavigationData": "navigation room grid sprite flood fill simulator data reads widget",
   "setting.sanctuaryAccount": "sanctuary account sign in hub contributor device code reports",
   "setting.allowDebugLogging": "debug logs tracking report crash performance capture titlebar floating button contributor",
