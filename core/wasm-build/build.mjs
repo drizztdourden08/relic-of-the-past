@@ -1,6 +1,6 @@
 /* @layer core-wasm-build @kind build */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -8,6 +8,7 @@ const here = import.meta.dirname;
 const zelda3 = resolve(here, '..', 'zelda3');
 const hooks = resolve(here, '..', 'game-hooks');
 const outputDir = resolve(here, '..', '..', 'apps', 'desktop', 'public', 'wasm');
+const callTables = 'packages/run-proof/src/calls/table';
 
 const z = (...p) => join(zelda3, ...p);
 const h = (...p) => join(hooks, ...p);
@@ -76,7 +77,7 @@ const hookSrcs = [
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own', 'gba_staff_roll',
-  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'light_scene_plain', 'light_scene_price', 'light_unpaint', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
+  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_places', 'map_live_pits', 'world_map_facts', 'host_bird_map', 'light_scene', 'light_scene_mask', 'light_scene_entries', 'wading_pose', 'light_scene_cast', 'light_scene_bodies', 'light_scene_tiles', 'next_land', 'light_scene_plain', 'light_scene_price', 'light_unpaint', 'light_unpaint_map', 'light_unpaint_table', 'hd_weather', 'dim_flashes', 'dim_flashes_veil', 'light_parts',
 ].map((f) => h(`${f}.c`));
 
 const emMain = [
@@ -106,6 +107,30 @@ const emflags = [
   "-sEXPORTED_FUNCTIONS=['_main','_malloc','_free']",
   "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS','HEAPU8']",
 ];
+
+const callsWithoutGroup = () => {
+  const folder = resolve(here, '..', '..', callTables);
+  const tables = readdirSync(folder).map((name) => readFileSync(join(folder, name), 'utf8')).join('\n');
+  const glue = readFileSync(join(outputDir, 'zelda3.js'), 'utf8');
+  const calls = new Set([...glue.matchAll(/\b_(Wasm[A-Z]\w*)/g)].map(([, name]) => name));
+  return [...calls].filter((name) => !tables.includes(`'${name}'`)).sort();
+};
+
+const checkRaceCalls = () => {
+  const missing = callsWithoutGroup();
+  if (missing.length === 0) return;
+  const text = [
+    `The check of a race does not know: ${missing.join(', ')}.`,
+    `Name each one in the file of its group in ${callTables}/ (read-calls when it changes nothing in the game).`,
+    'The groups stand in docs/architecture/run-proof.md. Until then a race that uses the call ends as "Not certain".',
+  ].join('\n');
+  if (!process.env.CI) {
+    console.warn(`\nWARNING. ${text}\nGitHub refuses it.`);
+    return;
+  }
+  console.error(`\n${text}`);
+  process.exit(1);
+};
 
 const run = () => {
   if (!existsSync(outputDir)) mkdirSync(outputDir, { recursive: true });
@@ -156,6 +181,7 @@ const run = () => {
     console.error('\nSave state layout probe FAILED. The format id was not refreshed.');
     process.exit(probe.status ?? 1);
   }
+  checkRaceCalls();
 };
 
 run();

@@ -54,11 +54,12 @@ The check compares the player's own marks with the log. The marks of the others 
 |---|---|---|
 | read, quiet, pad, memory | no | they change nothing, or the ticks hold them |
 | play | yes | played again |
+| own | yes | played again, and not compared with the setup: what the player's interface draws, where a mouse or a finger points in the file select, the typed name, the time of the world |
 | setup | yes | played again; a new value after the start is a changed setting |
 | never | yes | after the start it is a finding of its own |
 | grant | yes | an item handed out by the app; after the start it is a finding, because the items of these races lie in the game |
 
-An export that nobody listed falls into `play`: it is logged and played again, so a forgotten one cannot break the proof of an honest run. A new export that cheats has to be listed as `never`.
+An export that nobody listed is logged and played again too, and the verdict is then "not certain" with its name, never "different". An honest race can come out like that, so a new export goes into the file of its group in `packages/run-proof/src/calls/table/` in the same change. The build of the core names every call that is missing there, and GitHub refuses the change.
 
 ## What the check says
 

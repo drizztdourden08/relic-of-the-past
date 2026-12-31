@@ -2,6 +2,7 @@
 import { ATTRIBUTE_MASK, PALETTE_ROW_MASK, PALETTE_SHIFT, TILE_PX } from './area-tiles.constants';
 import type { AreaPixels, AreaTiles } from './area-tiles.type';
 import { inkEntries } from './ink-entries';
+import { layGroundBeside } from './lay-ground-beside';
 import { tileReader } from './tile-reader';
 
 const readAreaPixels = (area: AreaTiles): AreaPixels => {
@@ -14,6 +15,7 @@ const readAreaPixels = (area: AreaTiles): AreaPixels => {
     palette: area.cgram.slice(),
     hashes: new Uint32Array(cols * rows),
     attributes: new Uint8Array(cols * rows),
+    laid: new Uint8Array(width * rows * TILE_PX),
   };
   const tileOf = tileReader(area);
   for (let cell = 0; cell < cols * rows; cell += 1) {
@@ -28,6 +30,7 @@ const readAreaPixels = (area: AreaTiles): AreaPixels => {
       out.entries[y * width + x] = pixel ? palette | pixel : 0;
     }
   }
+  layGroundBeside(area, out);
   return out;
 };
 
