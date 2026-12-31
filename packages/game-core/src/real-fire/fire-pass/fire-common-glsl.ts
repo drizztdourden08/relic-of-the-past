@@ -15,6 +15,7 @@ uniform usampler2D u_mask;
 uniform vec4 u_cast[49];
 uniform vec2 u_view;
 uniform vec2 u_frame;
+uniform vec4 u_drawn;
 uniform float u_time;
 uniform float u_strength;
 uniform vec2 u_trail[9];
@@ -55,7 +56,9 @@ float smokeWay(float up) {
 }
 
 bool isHidden(vec2 area) {
-  uvec2 mask = texelFetch(u_mask, ivec2(clamp(floor(area - u_view), vec2(0.0), u_frame - 1.0)), 0).rg;
+  vec2 seen = area - u_view;
+  if (any(lessThan(seen, u_drawn.xy)) || any(greaterThanEqual(seen, u_drawn.zw))) return true;
+  uvec2 mask = texelFetch(u_mask, ivec2(clamp(floor(seen), vec2(0.0), u_frame - 1.0)), 0).rg;
   if (mask.r == 4u || mask.r == 5u) return true;
   return mask.r == 6u && (mask.g == 0u || u_cast[int(mask.g)].y > v_shape.w);
 }
