@@ -8,7 +8,7 @@ import type { LightFrame, ShownPlace } from './renderer.type';
 
 const ownDrift = (time: number): readonly [x: number, y: number] => [(DUST_DRIFT.x * time) / 1000, (DUST_DRIFT.y * time) / 1000];
 
-const drawDust = ({ gl, dust }: Renderer, frame: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
+const drawDust = ({ gl, dust, mask }: Renderer, frame: LightFrame, { part, mood }: { part: ShownPlace; mood: ShadowMood }): void => {
   const { view, time, strength, drift = ownDrift(time) } = frame, { slot, scene, place: here } = part;
   const { light } = slot.layers;
   const amount = mood.air.dust * strength;
@@ -18,6 +18,10 @@ const drawDust = ({ gl, dust }: Renderer, frame: LightFrame, { part, mood }: { p
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, light.texture);
   gl.uniform1i(at('u_light'), 0);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, mask);
+  gl.uniform1i(at('u_mask'), 1);
+  gl.uniform1f(at('u_goesOn'), frame.goesOn ? 1 : 0);
   gl.uniform2f(at('u_view'), here.left, here.top);
   gl.uniform2f(at('u_home'), ...here.home);
   gl.uniform2f(at('u_frame'), view.width, view.height);

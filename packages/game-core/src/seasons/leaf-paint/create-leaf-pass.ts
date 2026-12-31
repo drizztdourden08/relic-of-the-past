@@ -27,18 +27,21 @@ const createLeafPass = (gl: WebGL2RenderingContext): LeafPass | null => {
 
   return {
     draw: (frame) => {
-      const { patches, lying, width, height, scale } = frame;
+      const { patches, lying, width, height, scale, drawnBox: [boxLeft, boxTop, boxRight, boxBottom] } = frame;
       forget(patches);
       if (patches.length === 0 || lying <= 0) return;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, width * scale, height * scale);
       gl.useProgram(leaves.program);
       gl.bindVertexArray(leaves.vertices);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(boxLeft * scale, (height - boxBottom) * scale, Math.max(0, boxRight - boxLeft) * scale, Math.max(0, boxBottom - boxTop) * scale);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       setLeafFrame(leaves, frame);
       for (const patch of patches) drawLeafPatch(leaves, patch, texturesOf(patch.land), frame);
       gl.disable(gl.BLEND);
+      gl.disable(gl.SCISSOR_TEST);
       gl.bindVertexArray(null);
     },
     dispose: () => {
