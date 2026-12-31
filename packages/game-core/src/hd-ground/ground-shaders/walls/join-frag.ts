@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind data */
+/* @layer bridge-wasm @kind logic */
 import { WALL_HEAD } from './wall-head';
 
 const joinFrag = (isSecond: boolean): string => `${WALL_HEAD}

@@ -2,7 +2,7 @@
 export { createPairs } from './create-pairs';
 export { brightness } from './brightness';
 export { DRY_INK, GROWTH_INKS, LAND, ROLE, SAND_INK, SURFACE, SURFACE_BYTES, UNKNOWN_LAND } from './ground-surfaces.constants';
-export type { FloodRules, FloorLand, GroundParts, InkPair, Pairs, SurfaceDraft, SurfaceMap, SurfaceStep } from './ground-surfaces.type';
+export type { FloorLand, GroundParts, InkPair, Pairs, SurfaceDraft, SurfaceMap, SurfaceStep } from './ground-surfaces.type';
 export { diceOf } from './dice-of';
 export { floodRoles } from './flood-roles';
 export { hasDryLand } from './has-dry-land';

@@ -9,4 +9,11 @@ interface RoomWallDraft extends Pick<SurfaceDraft, 'width' | 'entries' | 'bytes'
   walls: Uint8Array;
 }
 
-export type { RoomWallDraft, WallDraft };
+interface StoneShape {
+  middle: readonly [x: number, y: number];
+  slant: number;
+  isLow: boolean;
+  isCrown: boolean;
+}
+
+export type { RoomWallDraft, StoneShape, WallDraft };

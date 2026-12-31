@@ -29,7 +29,7 @@ const BAKE_RULES: readonly BakeRule[] = [
   { pass: 'cliff', to: 'under', reads: ['rock', 'bent'], part: 'hasWalls' },
   { pass: 'sand', to: 'under', reads: SURFACE_READS, part: 'hasStone' },
   { pass: 'stone', to: 'under', reads: SURFACE_READS, part: 'hasStone' },
-  { pass: 'foot', to: 'under', reads: GROWTH_READS, part: 'hasGrass', isAside: true },
+  { pass: 'foot', to: 'under', reads: GROWTH_READS, part: 'hasGrass', isAside: true, writes: 'b' },
   { pass: 'shore', to: 'under', reads: SURFACE_READS, part: 'hasGrass' },
 ];
 const ROOM_RULES: readonly BakeRule[] = [

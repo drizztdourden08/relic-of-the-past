@@ -2,14 +2,7 @@
 import { diceOf, floodRoles, ROLE, SURFACE_BYTES } from '../ground-surfaces';
 import type { SurfaceStep } from '../ground-surfaces';
 import { DICE_SPAN, ROCK_INKS, STONE_CODE, STONE_PX, STONE_SHARES } from './ground-walls.constants';
-import type { WallDraft } from './ground-walls.type';
-
-interface StoneShape {
-  middle: readonly [x: number, y: number];
-  slant: number;
-  isLow: boolean;
-  isCrown: boolean;
-}
+import type { StoneShape, WallDraft } from './ground-walls.type';
 
 const shadeOf = (share: number): number => {
   if (share < STONE_SHARES.darker) return STONE_CODE.darker;

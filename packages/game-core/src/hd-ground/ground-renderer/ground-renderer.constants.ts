@@ -16,6 +16,9 @@ const FOOT_TONE_STEP = 0.2;
 const LIP_SHARES: readonly number[] = [0.85, 0.5, 0.75];
 const MOSS_STEPS: readonly number[] = [2.5, 3, 3.5, 4];
 const MOSS_SHARES: readonly number[] = [0.38, 0.6];
+const ROOM_WALL_RAMP: readonly number[] = [0x29, 0x2a, 0x2b, 0x2c, 0x2d];
+const FOOT_RAMP: readonly number[] = [9, 13, 15, 14];
+const EARTH_RAMP: readonly number[] = [10, 11, 12];
 const WALL_SLOT = 4;
 const FOOT_LANDS = [{ slot: 6, row: 3 }, { slot: 7, row: 4 }] as const;
 const FOOT_ROWS = 49;
@@ -30,6 +33,6 @@ const SAND_MIXES: readonly ToneMix[] = [
 const NO_ROW = 1e4;
 
 export {
-  CREST_LIFT, EARTH_MIXES, FOOT_LANDS, FOOT_ROWS, FOOT_STEPS, FOOT_TONE_STEP, LIGHT_WOOD, LIP_SHARES, MOSS_SHARES, MOSS_STEPS, NO_ROW, PAIRS_PER_ROW, PALE_SOIL, PARTS, SAME_BLUE_SHARE, SAND_MIXES,
+  CREST_LIFT, EARTH_MIXES, EARTH_RAMP, FOOT_LANDS, FOOT_RAMP, FOOT_ROWS, FOOT_STEPS, FOOT_TONE_STEP, LIGHT_WOOD, LIP_SHARES, MOSS_SHARES, MOSS_STEPS, NO_ROW, PAIRS_PER_ROW, PALE_SOIL, PARTS, ROOM_WALL_RAMP, SAME_BLUE_SHARE, SAND_MIXES,
   TONES_PER_LAND, TONES_PER_PAIR, WALL_SLOT, WALL_STEPS, WALL_TONE_STEP,
 };

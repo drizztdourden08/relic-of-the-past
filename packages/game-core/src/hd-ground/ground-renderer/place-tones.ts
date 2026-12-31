@@ -4,10 +4,12 @@ import { DRY_INK } from '../ground-surfaces';
 import type { SurfaceMap } from '../ground-surfaces';
 import { FOOT_LANDS, PAIRS_PER_ROW, TONES_PER_LAND, TONES_PER_PAIR, WALL_SLOT } from './ground-renderer.constants';
 import type { FiveBitColor } from './ground-renderer.type';
+import { cliffTones } from './cliff-tones';
 import { floorTones } from './floor-tones';
+import { footTones } from './foot-tones';
 import { groundTones } from './ground-tones';
+import { roomWallTones } from './room-wall-tones';
 import { surfaceTones } from './surface-tones';
-import { cliffTones, footTones, roomWallTones } from './wall-tones';
 
 const placeTones = (palette: Uint16Array, { pairs, growth, floors, parts: { hasWalls } }: SurfaceMap): Map<number, FiveBitColor> => {
   const tones = new Map<number, FiveBitColor>();
