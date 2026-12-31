@@ -10,7 +10,6 @@
 // Without a way from the host, to and from the mountain, and into the other world the game's own flight runs.
 #include "../game_hooks_internal.h"
 #include "src/assets.h"
-#include "src/load_gfx.h"
 #include "src/messaging.h"
 #include "src/misc.h"
 #include "src/sprite.h"
@@ -149,14 +148,9 @@ static void RiseFromHere(void) {
   }
 }
 
-// The map screen leaves the player's own colors behind, also for a rabbit.
-static void KeepRabbitColors(void) {
-  if (link_is_bunny_mirror) LoadGearPalettes_bunny();
-}
-
 static void Begin(void) {
   Fluid_RunHidden(&LandIsBack, kLandingCap);
-  KeepRabbitColors();
+  GameHook_MapClosed();
   s_way[0] = (FluidWayEntry){ .shown = kWhole };
   s_count = 1, s_at = s_frames = s_waited = 0;
   s_land_is_drawn = false;
@@ -182,7 +176,7 @@ static void Land(void) {
   overworld_map_state = kState_LoadLand;
   Fluid_RunHidden(&IsLetGo, kLandingCap);
   RiseFromHere();
-  KeepRabbitColors();
+  GameHook_MapClosed();
   s_state = kBird_Rests;
   INIDISP_copy = kFullLight;
   Fluid_Arrived();
