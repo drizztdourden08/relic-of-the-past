@@ -81,8 +81,15 @@ static int StepKind(const DevWalkSpot *from, const DevWalkSpot *to, int cell) {
   return DevWalkSim_CellAt(from->x, from->y, from->layer) == kDevWalkCell_Free ? kDevWalk_Step : kUnknown;
 }
 
+// The frame of a door counts as wall, and on the threshold he stands in it. There only the walk itself can
+// tell where he gets.
+static bool StandsInWall(const DevWalkSpot *from) {
+  return DevWalkSim_CellAt(from->x, from->y, from->layer) == kDevWalkCell_Wall;
+}
+
 static int PlainKind(const DevWalkSpot *from, const DevWalkSpot *to, int cell) {
-  if (cell == kDevWalkCell_Wall || cell == kDevWalkCell_DeepWater) return kDevWalk_None;
+  if (cell == kDevWalkCell_Wall) return StandsInWall(from) ? kUnknown : kDevWalk_None;
+  if (cell == kDevWalkCell_DeepWater) return kDevWalk_None;
   if (!player_is_indoors && DevWalkSim_IsSpecialTile(to->x, to->y)) return kUnknown;
   if (IsPastArea(to->x, to->y)) return kDevWalk_Edge;
   if (cell == kDevWalkCell_Pit) return kDevWalk_Pit;
