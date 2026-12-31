@@ -16,6 +16,12 @@ void GameHook_TilemapUploaded(uint16 *tiles);
 /** True when the item menu has a cell for each bottle. The answer behind kNewStyleInventory (hud.c). */
 bool GameHook_BottlesApart(void);
 
+/** The order of the cells: the player's own, or with single bottles the cartridge's, a bottle at the end of each row. (hud.c) */
+uint8 *GameHook_InventoryOrder(void);
+
+/** The player is about to change the order. Call site: Hud_ReorderItem (hud.c). */
+void GameHook_KeepInventoryOrder(void);
+
 /** Shovel and flute have a cell each beside single bottles: the value to draw in |cell|. (hud.c) */
 uint8 GameHook_SplitCellValue(uint8 cell, uint8 value);
 

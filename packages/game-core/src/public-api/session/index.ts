@@ -27,7 +27,7 @@ export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryBytes } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export {
-  letterOfWord, lettersOfWords, nameEntry, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmFileSelectRuns,
+  answerNewGame, letterOfWord, lettersOfWords, nameEntry, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmFileSelectRuns,
   wasmGetFileSelect, wasmGetFileSelectPicture, wasmGetFileSelectRun, wasmGetNameGrid,
 } from '../../bridge/file-select';
 export type {

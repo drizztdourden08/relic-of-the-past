@@ -10,6 +10,7 @@
 // and the name grid accept their own length, see kTableMaxBytes).
 #include "game_hooks_internal.h"
 #include "src/features.h"
+#include "handheld/menu_words.h"
 #include <stdlib.h>
 
 LanguageScreens g_language_screens;
@@ -170,7 +171,7 @@ int GameHook_TilemapFont(void) {
 }
 
 void GameHook_LanguageScreens(const char *language) {
-  (void)language;
+  MenuWords_NoteLanguage(language);
   JaGraphics_DialogueFontSync();
   LanguageScreensAssets_Apply(AnyPieceOn());
 }

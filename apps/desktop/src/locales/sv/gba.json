@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Fulla räknare blir gula",
   "showMaxItemsInYellow.description": "Rupier, bomber och pilar blir gula vid maxvärdet.",
   "tightMenu.label": "Tät föremålsmeny",
-  "tightMenu.description": "Rutorna i originalets föremålsmeny står utan mellanrum.",
+  "tightMenu.description": "Rutorna i originalets föremålsmeny står utan mellanrum. Med din andra kassett får alla ord ett enda typsnitt.",
   "bracketCursor.label": "Hakar som markör",
   "bracketCursor.description": "Gröna hakar markerar föremålet i originalets föremålsmeny.",
   "bottlesApart.label": "Flaskorna en och en",
@@ -200,7 +200,7 @@
   "quitIsFree.label": "Att avsluta räknas inte",
   "quitIsFree.description": "Siffran bakom en fil ökar bara när Link dör.",
   "newGameOffer.label": "Nytt spel efter palatset",
-  "newGameOffer.description": "Titelbilden erbjuder \"Continue\" eller \"New Game\" när De fyra svärdens palats är klarat.",
+  "newGameOffer.description": "En fil som har klarat De fyra svärdens palats erbjuder \"Fortsätt\" eller \"Nytt spel\". Ett nytt spel lägger först en kopia av det avklarade bland dina sparningar.",
   "sleepButtons.label": "Viloläge",
   "sleepButtons.description": "L, R och Select tillsammans försätter spelet i vila: ingen bild, inget ljud. Samma knappar väcker det."
 }

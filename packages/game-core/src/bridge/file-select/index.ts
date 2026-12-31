@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { answerNewGame } from './answer-new-game';
 export { letterOfWord } from './letter-of-word';
 export { lettersOfWords } from './letters-of-words';
 export { nameEntry } from './name-entry';

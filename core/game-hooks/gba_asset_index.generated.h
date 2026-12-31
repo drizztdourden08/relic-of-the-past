@@ -76,6 +76,7 @@ enum {
   kGbaAssetRoomChests,  // kGbaPalaceRoomChests: The chests of the dungeon's two side chambers, which the app adds: room word and item byte per chest.
   kGbaAssetStaffRoll,  // kGbaPalaceStaffRoll: The cartridge's own staff roll (0x08197320), as words: line count, the line of each number of the quest history, the place of each line in this record (0 for an empty one), then per line its column, byte length and tiles.
   kGbaAssetTitle,  // kGbaAlttpTitle: The title's logo, sword and line below: two colour rows of the logo, one of the sword, one of the line, the logo's ten map rows of 32 cells (tile, bit 15 for the second row), then as 4bpp tiles eight sword pieces and six of the line, four tiles each, and the logo's own tiles (0x083B37B4, 0x083C23D4, 0x083B4920).
+  kGbaAssetMenuWords,  // kGbaAlttpMenuWords: The words of the item menu in its one font, an entry each for English, French, German, Spanish and Italian: the names (39 of 16 cells), eight actions of 5 cells, five headings of 8 cells, each cell the place of its tile or 0xffff, then the tiles as 2bpp.
   kGbaAlttpAssetCount,
 };
 // clang-format on

@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "I contatori pieni diventano gialli",
   "showMaxItemsInYellow.description": "Rupie, bombe e frecce diventano gialle al massimo.",
   "tightMenu.label": "Menu degli oggetti compatto",
-  "tightMenu.description": "I riquadri del menu degli oggetti originale stanno senza spazi.",
+  "tightMenu.description": "I riquadri del menu degli oggetti originale stanno senza spazi. Con la tua seconda cartuccia tutte le parole usano un solo carattere.",
   "bracketCursor.label": "Parentesi come cursore",
   "bracketCursor.description": "Parentesi verdi segnano l'oggetto nel menu degli oggetti originale.",
   "bottlesApart.label": "Bottiglie una per una",
@@ -200,7 +200,7 @@
   "quitIsFree.label": "Uscire non conta",
   "quitIsFree.description": "Il numero accanto a un file cresce solo quando Link muore.",
   "newGameOffer.label": "Nuova partita dopo il palazzo",
-  "newGameOffer.description": "Il titolo offre \"Continue\" o \"New Game\" quando il Palazzo della Spada Quadrupla è stato completato.",
+  "newGameOffer.description": "Una partita che ha completato il Palazzo della Spada Quadrupla offre \"Continua\" o \"Nuova partita\". Prima di iniziare, una copia di quella finita va tra i tuoi salvataggi.",
   "sleepButtons.label": "Modalità riposo",
   "sleepButtons.description": "L, R e Select insieme mettono il gioco a riposo: niente immagine, niente suono. Gli stessi pulsanti lo risvegliano."
 }

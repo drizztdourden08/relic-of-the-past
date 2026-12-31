@@ -396,6 +396,7 @@ void Module0E_0B_SaveMenu() {  // 80f9fa
 }
 
 void Module1B_SpawnSelect() {  // 828586
+  if (GameHook_StartQuestionWaits()) return;
   RenderText();
   if (submodule_index)
     return;

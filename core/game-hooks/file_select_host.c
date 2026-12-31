@@ -100,7 +100,7 @@ static void ReadFile(int k) {
 
 EMSCRIPTEN_KEEPALIVE
 const uint8 *WasmGetFileSelect(void) {
-  if (!On() || ChoiceScreen_IsAsking()) return NULL;
+  if (!On() || ChoiceScreen_IsAsking() || NewGameOffer_IsAsking()) return NULL;
   g_view.module = main_module_index;
   g_view.submodule = submodule_index;
   g_view.brightness = INIDISP_copy;

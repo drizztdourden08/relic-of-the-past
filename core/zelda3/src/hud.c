@@ -12,6 +12,8 @@ uint8 g_pause_hide_mask;
 
 #define kNewStyleInventory GameHook_BottlesApart()
 #define kHudItemCount (kNewStyleInventory ? 24 : 20)
+#undef hud_inventory_order
+#define hud_inventory_order GameHook_InventoryOrder()
 
 typedef struct ItemBoxGfx {
   uint16 v[4];
@@ -1563,6 +1565,7 @@ void Hud_HandleItemSwitchInputs() {
 }
 
 static void Hud_ReorderItem(int direction) {
+  GameHook_KeepInventoryOrder();
   // Initialize inventory order on first use
   if (hud_inventory_order[0] == 0) {
     for (int i = 0; i < 24; i++)

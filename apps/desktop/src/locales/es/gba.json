@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Los contadores llenos se ponen amarillos",
   "showMaxItemsInYellow.description": "Rupias, bombas y flechas se ponen amarillas al llegar al máximo.",
   "tightMenu.label": "Menú de objetos compacto",
-  "tightMenu.description": "Los cuadros del menú de objetos original van sin huecos.",
+  "tightMenu.description": "Los cuadros del menú de objetos original van sin huecos. Con tu segundo cartucho todas sus palabras usan una sola letra.",
   "bracketCursor.label": "Corchetes como cursor",
   "bracketCursor.description": "Unos corchetes verdes marcan el objeto en el menú de objetos original.",
   "bottlesApart.label": "Botellas una a una",
@@ -200,7 +200,7 @@
   "quitIsFree.label": "Salir no cuenta",
   "quitIsFree.description": "El número junto a una partida solo sube cuando Link muere.",
   "newGameOffer.label": "Partida nueva tras el palacio",
-  "newGameOffer.description": "El título ofrece \"Continue\" o \"New Game\" cuando el Palacio de la Espada Cuádruple está superado.",
+  "newGameOffer.description": "Una partida que ha superado el Palacio de la Espada Cuádruple ofrece \"Continuar\" o \"Partida nueva\". La partida nueva guarda antes una copia de la terminada.",
   "sleepButtons.label": "Modo de reposo",
   "sleepButtons.description": "L, R y Select a la vez duermen el juego: sin imagen y sin sonido. Los mismos botones lo despiertan."
 }

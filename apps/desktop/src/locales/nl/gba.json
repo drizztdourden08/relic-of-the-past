@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Volle tellers worden geel",
   "showMaxItemsInYellow.description": "Roepies, bommen en pijlen worden geel bij het maximum.",
   "tightMenu.label": "Compact voorwerpenmenu",
-  "tightMenu.description": "De vakken van het originele voorwerpenmenu staan zonder tussenruimte.",
+  "tightMenu.description": "De vakken van het originele voorwerpenmenu staan zonder tussenruimte. Met je tweede cartridge krijgen alle woorden één lettertype.",
   "bracketCursor.label": "Haken als cursor",
   "bracketCursor.description": "Groene haken wijzen het voorwerp aan in het originele voorwerpenmenu.",
   "bottlesApart.label": "Flessen één voor één",
@@ -200,7 +200,7 @@
   "quitIsFree.label": "Stoppen telt niet mee",
   "quitIsFree.description": "Het getal achter een bestand groeit alleen als Link sterft.",
   "newGameOffer.label": "Nieuw spel na het paleis",
-  "newGameOffer.description": "De titel biedt \"Continue\" of \"New Game\" aan zodra het Paleis van het Vierzwaard is uitgespeeld.",
+  "newGameOffer.description": "Een bestand dat het Paleis van het Vierzwaard heeft uitgespeeld biedt \"Doorspelen\" of \"Nieuw spel\". Een nieuw spel zet eerst een kopie van het oude bij je saves.",
   "sleepButtons.label": "Slaapstand",
   "sleepButtons.description": "L, R en Select samen zetten het spel in de slaapstand: geen beeld, geen geluid. Dezelfde knoppen wekken het."
 }

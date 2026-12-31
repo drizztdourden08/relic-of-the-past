@@ -56,4 +56,5 @@ export type {
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';
 export { compareSpriteSheets } from './sprite-sheet-identity';
+export { extractMenuWordsRecord } from './menu-words-source';
 export { extractTitleRecord } from './title-source';

@@ -5,6 +5,12 @@
 
 #include "src/types.h"
 
+/** A file is entered: true when a question comes first. Call site: Module05_LoadFile (misc.c). */
+bool GameHook_AsksBeforeStart(void);
+
+/** True while the app still works on an answer. Call site: Module1B_SpawnSelect (messaging.c). */
+bool GameHook_StartQuestionWaits(void);
+
 /** An answer was given on that screen. True when the question was one of these. Call site: Module1B_SpawnSelect (messaging.c). */
 bool GameHook_StartQuestionAnswered(void);
 
@@ -18,5 +24,13 @@ bool GameHook_AsksHowToPlay(void);
 bool ChoiceScreen_IsAsking(void);
 
 bool ChoiceScreen_Answered(void);
+
+/** Continue, or a new game on a file that has beaten the extra dungeon (new_game_offer.c). */
+bool NewGameOffer_Asks(void);
+bool NewGameOffer_Answered(void);
+bool NewGameOffer_Waits(void);
+
+/** True while that question, or the wait after it, is on the screen. */
+bool NewGameOffer_IsAsking(void);
 
 #endif  // HANDHELD_START_QUESTION_H

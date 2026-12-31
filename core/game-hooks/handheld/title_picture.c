@@ -1,9 +1,8 @@
 /* @layer core-game-hooks @kind native */
-// The title keeps its own steps, its fades and its landscape. Only while a picture is drawn, the tiles, the
-// cells and the colours of the logo and of the sword are exchanged for those of the cartridge, and a line
-// is added below them. Everything goes back after the draw, so the game never sees any of it.
+// The logo, the sword and "Press Start" of the handheld version on the game's own title screen, which keeps
+// its steps, its fades and its landscape. Exchanged for the length of a draw (drawn_picture.h).
+#include "drawn_picture.h"
 #include "handheld.h"
-#include "title_picture.h"
 
 #include "game_hooks_internal.h"
 #include "gba_alttp_internal.h"
@@ -39,7 +38,6 @@ enum {
   kFirstStep = 5,  // the title's pictures are loaded
   kReadyStep = 8,
   kBlinkBit = 0x20,
-  kSpriteWords = (kPieceTiles * kTileWords),
 };
 
 typedef struct TitleRecord {
@@ -49,9 +47,6 @@ typedef struct TitleRecord {
   uint16 line[kLinePieces][kPieceTiles][kTileWords];
   uint16 logo[][kTileWords];
 } TitleRecord;
-
-static uint16 g_vram[0x8000], g_cgram[256], g_oam[0x110];
-static bool g_changed;
 
 static const TitleRecord *Record(int *logo_tiles) {
   if (!Handheld(kHandheld_HandheldTitle) || !GbaAlttp_IsAvailable())
@@ -140,31 +135,20 @@ static void PutLine(Ppu *ppu, const TitleRecord *record) {
   }
 }
 
-void GameHook_TitlePictureBegin(struct Ppu *ppu) {
+void TitlePicture_Draw(struct Ppu *ppu) {
   int logo_tiles = 0;
   const TitleRecord *record = Record(&logo_tiles);
   if (record == NULL)
     return;
-  memcpy(g_vram, ppu->vram, sizeof(g_vram));
-  memcpy(g_cgram, ppu->cgram, sizeof(g_cgram));
-  memcpy(g_oam, ppu->oam, sizeof(g_oam));
-  g_changed = true;
-  int light = BrightnessOf(&g_cgram[kLogoColors]);
+  DrawnPicture_Keep(ppu);
+  const uint16 *before = DrawnPicture_Colors();
+  int light = BrightnessOf(&before[kLogoColors]);
   if (PutLogo(ppu, record, logo_tiles)) {
     PutColors(&ppu->cgram[kLogoColors], record->colors[0], light);
     PutColors(&ppu->cgram[kLogoColors + kColors], record->colors[1], light);
   }
   PutSword(ppu, record);
-  PutColors(&ppu->cgram[kSwordColors], record->colors[2], BrightnessOf(&g_cgram[kSwordColors]));
+  PutColors(&ppu->cgram[kSwordColors], record->colors[2], BrightnessOf(&before[kSwordColors]));
   PutLine(ppu, record);
   PutColors(&ppu->cgram[kLineColors], record->colors[3], kBrightest);
-}
-
-void GameHook_TitlePictureEnd(struct Ppu *ppu) {
-  if (!g_changed)
-    return;
-  memcpy(ppu->vram, g_vram, sizeof(g_vram));
-  memcpy(ppu->cgram, g_cgram, sizeof(g_cgram));
-  memcpy(ppu->oam, g_oam, sizeof(g_oam));
-  g_changed = false;
 }

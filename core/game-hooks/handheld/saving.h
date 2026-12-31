@@ -12,6 +12,8 @@ enum {
   kSaveMenuLine_Menu = 397 + 100,
   kSaveMenuLine_Start,
   kSaveMenuLine_Choice,
+  kSaveMenuLine_NewGame,
+  kSaveMenuLine_NotKept,
   kSaveMenuLine_Cards,
 };
 
@@ -27,8 +29,8 @@ void GameHook_QuitCounted(bool count_as_death);
 /** Notes where Link stands, for the file that is about to be written. */
 void SavedPlace_Note(void);
 
-/** Asks where to start. True when it does. Call site: Module05_LoadFile (misc.c). */
-bool GameHook_OffersSavedPlace(void);
+/** Asks where to start. True when it does. */
+bool SavedPlace_Asks(void);
 
 /** True while the question is on the screen. For the host's own start menu. */
 bool SavedPlace_IsAsking(void);

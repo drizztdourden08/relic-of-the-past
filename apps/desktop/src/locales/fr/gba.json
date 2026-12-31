@@ -162,7 +162,7 @@
   "showMaxItemsInYellow.label": "Les compteurs pleins passent au jaune",
   "showMaxItemsInYellow.description": "Rubis, bombes et flèches passent au jaune au maximum.",
   "tightMenu.label": "Menu des objets resserré",
-  "tightMenu.description": "Les cases du menu des objets original se touchent.",
+  "tightMenu.description": "Les cases du menu des objets original se touchent. Avec ta seconde cartouche, tous ses mots ont une seule police.",
   "bracketCursor.label": "Crochets comme curseur",
   "bracketCursor.description": "Des crochets verts marquent l'objet dans le menu des objets original.",
   "bottlesApart.label": "Bouteilles une par une",
@@ -200,7 +200,7 @@
   "quitIsFree.label": "Quitter ne compte pas",
   "quitIsFree.description": "Le nombre à côté d'un fichier n'augmente que lorsque Link meurt.",
   "newGameOffer.label": "Nouvelle partie après le palais",
-  "newGameOffer.description": "Le titre propose \"Continue\" ou \"New Game\" une fois le Palais de l'Épée de Quatre terminé.",
+  "newGameOffer.description": "Une partie qui a terminé le Palais de l'Épée de Quatre propose \"Continuer\" ou \"Nouvelle partie\". Une nouvelle partie garde d'abord une copie de l'ancienne dans tes sauvegardes.",
   "sleepButtons.label": "Mode veille",
   "sleepButtons.description": "L, R et Select ensemble endorment le jeu : plus d'image, plus de son. Les mêmes boutons le réveillent."
 }

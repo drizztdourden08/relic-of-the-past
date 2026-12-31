@@ -20,5 +20,13 @@ void StartQuestion_Open(int message) {
 }
 
 bool GameHook_StartQuestionAnswered(void) {
-  return ChoiceScreen_Answered() || SavedPlace_Answered();
+  return ChoiceScreen_Answered() || NewGameOffer_Answered() || SavedPlace_Answered();
+}
+
+bool GameHook_AsksBeforeStart(void) {
+  return NewGameOffer_Asks() || SavedPlace_Asks();
+}
+
+bool GameHook_StartQuestionWaits(void) {
+  return NewGameOffer_Waits();
 }

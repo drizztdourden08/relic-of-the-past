@@ -2,6 +2,7 @@
 export { check } from './check';
 export { datName } from './dat-name';
 export { load } from './load';
+export { lostSupplements } from './lost-supplements';
 export { readJapaneseGraphics } from './read-japanese-graphics';
 export { readRomBytes } from './read-rom-bytes';
 export { readSupplementRoms } from './read-supplement-roms';

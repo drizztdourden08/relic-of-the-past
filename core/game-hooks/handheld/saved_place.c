@@ -62,7 +62,7 @@ void SavedPlace_Note(void) {
 
 // Asked once, as a file is entered. A death goes on by the original's own rules, and so does the old
 // man, who waits where he was left.
-bool GameHook_OffersSavedPlace(void) {
+bool SavedPlace_Asks(void) {
   uint8 *b = Bytes();
   if (b[0] & kSavedPlace_Asked) {
     b[0] &= ~kSavedPlace_Asked;
