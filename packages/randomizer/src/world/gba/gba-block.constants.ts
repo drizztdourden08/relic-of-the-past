@@ -1,6 +1,7 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
+import { GBA_KEY } from './gba-keys.constants';
 import { gbaPreview } from './gba-preview';
 import { gbaProblem } from './gba-problem';
 import { gbaText } from './gba-texts';
@@ -13,7 +14,7 @@ const switchOf = (label: GbaTextKey, help: GbaTextKey): SwitchField =>
   ({ kind: 'switch', label: gbaText(label), help: gbaText(help), start: false });
 
 const GBA_BLOCK: SettingBlock<GbaFields, GbaCommon> = {
-  key: 'gba',
+  key: GBA_KEY,
   label: msg('randomizer-world:block.gba'),
   help: gbaText('help'),
   group: 'world',

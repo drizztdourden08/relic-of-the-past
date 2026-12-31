@@ -21,7 +21,7 @@ const WIDEST_FLYING: Flying = {
   light: { landings: [], onlyBeen: false }, dark: { landings: [], onlyBeen: false },
 };
 
-const WIDEST_GBA: SeedGba = { technique: 'pool', riddles: Array.from({ length: RIDDLE_COUNT }, (_unused, index) => index + 1) };
+const WIDEST_GBA: SeedGba = { technique: 'pool', beeShop: true, riddles: Array.from({ length: RIDDLE_COUNT }, (_unused, index) => index + 1) };
 
 const WIDEST_STORY_GATES: StoryGateSetting = { ...DEFAULT_STORY_GATES, pedestal: 'lightWorldDungeons' };
 

@@ -6,7 +6,7 @@ import { worldEventsOf } from '../events/world-events';
 import { regionRecords } from '../world-from-records';
 import { palaceKeepsLocation, palacePassagesOf } from '../four-sword-palace';
 import { flyingPassagesOf } from '../flying';
-import { riddleSlotsOfRegion } from '../gba';
+import { gbaPassagesOf, riddleSlotsOfRegion } from '../gba';
 import { minigameKeepsLocation, minigameSlotsOfRegion } from '../minigames/world-part';
 import { gateEventsOfRegion } from '../gate-events';
 import { goalEventsOfRegion } from '../goal';
@@ -48,6 +48,7 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
       ...palacePassagesOf(options, record.id),
       ...trickPassagesOf(options.tricks, record.id),
       ...flyingPassagesOf(options, record.id),
+      ...gbaPassagesOf(options.gba, record.id),
     ].map((row) => ({ name: row.exit, source: record.id, target: moved.get(row.exit) ?? row.to }));
     regions.set(record.id, {
       id: record.id,

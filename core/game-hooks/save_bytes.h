@@ -243,6 +243,11 @@
 // 1 once it was heard on this file.
 #define SRM_HARP_HEARD 0xF4F2
 
+// ─── 0xF4F3-0xF4F5: shop_table.c, the sold counters of the second cartridge's shop ───
+// Its three shelves are the slots behind the ones 0xF420 has room for. Zero without that shop.
+#define SRM_BEE_SHOP_SOLD 0xF4F3
+#define SRM_BEE_SHOP_SOLD_COUNT 3
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -325,8 +330,10 @@ _Static_assert(SRM_SAVED_PLACE >= SRM_RIDDLE_BASKET + 1,
                "the saved place overlaps the riddles");
 _Static_assert(SRM_HARP_HEARD >= SRM_SAVED_PLACE + SRM_SAVED_PLACE_COUNT,
                "the heard harp overlaps the saved place");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_HARP_HEARD + 1,
-               "the Four Sword parts overlap the heard harp");
+_Static_assert(SRM_BEE_SHOP_SOLD >= SRM_HARP_HEARD + 1,
+               "the sold counters of the bee shop overlap the heard harp");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_BEE_SHOP_SOLD + SRM_BEE_SHOP_SOLD_COUNT,
+               "the Four Sword parts overlap the sold counters of the bee shop");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

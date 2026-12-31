@@ -2,6 +2,7 @@
 export { GBA_BLOCK } from './gba-block.constants';
 export { gbaNeedsCartridge } from './gba-needs-cartridge';
 export { gbaOfSeed } from './gba-of-seed';
+export { gbaPassagesOf } from './gba-passages-of';
 export { gbaPoolItems } from './gba-pool-items';
 export { gbaValuesOf } from './gba-values-of';
 export { riddleOfLocation } from './riddle-of-location';

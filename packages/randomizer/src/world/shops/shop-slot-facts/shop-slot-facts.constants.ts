@@ -8,13 +8,19 @@ const CANONICAL_SLOTS: readonly ShopSlotFacts[] = all('check')
   .map(shopSlotFactsOf)
   .sort((a, b) => a.canonicalIndex - b.canonicalIndex);
 
-const SHOP_IDS: readonly string[] = [...new Set(CANONICAL_SLOTS.map((row) => row.shopId))];
+const BEE_SHOP_ID = 'bee-and-fairy-shop';
 
-const STANDARD_SHOP_SLOT_COUNT = CANONICAL_SLOTS.length;
+const STANDARD_SLOTS: readonly ShopSlotFacts[] = CANONICAL_SLOTS.filter(({ shopId }) => shopId !== BEE_SHOP_ID);
+
+const BEE_SHOP_SHELVES: readonly number[] = CANONICAL_SLOTS.filter(({ shopId }) => shopId === BEE_SHOP_ID).map(({ canonicalIndex }) => canonicalIndex);
+
+const SHOP_IDS: readonly string[] = [...new Set(STANDARD_SLOTS.map((row) => row.shopId))];
+
+const STANDARD_SHOP_SLOT_COUNT = STANDARD_SLOTS.length;
 
 const SHOP_WORLD_LABELS: Readonly<Record<ShopWorld, string>> = {
   light: 'Light World',
   dark: 'Dark World',
 };
 
-export { CANONICAL_SLOTS, SHOP_IDS, SHOP_WORLD_LABELS, STANDARD_SHOP_SLOT_COUNT };
+export { BEE_SHOP_SHELVES, CANONICAL_SLOTS, SHOP_IDS, SHOP_WORLD_LABELS, STANDARD_SHOP_SLOT_COUNT, STANDARD_SLOTS };
