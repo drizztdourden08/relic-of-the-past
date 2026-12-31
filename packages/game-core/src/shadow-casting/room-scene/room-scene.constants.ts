@@ -72,7 +72,11 @@ const PAINTED_MARK = 128;
 const BLACK_PIXEL = [0, 0, 0, FULL_CHANNEL] as const;
 const PANE_GAIN = { goal: 0.62, most: 2.6 };
 const DEEPEST_WINDOW = 56;
-const DOOR_OPENING = { halfWidth: 13, sure: 12, from: -4, to: 13, dimmest: 0.32, brightest: 0.92 } as const;
+const DOOR_POSTS = { foot: 11, lowest: 15, width: 5 } as const;
+const DOOR_ROWS = { post: 9, widens: 8, threshold: 13, end: 20, least: 0.6, wide: 14 } as const;
+const DOOR_OPENING = { halfWidth: 11, from: -4, to: 15, brightest: 0.78 } as const;
+const DOORWAY_FRAME = 18;
+const FLOOR_BEFORE = { halfWidth: 16, from: 18, to: 42, brightest: 215, plain: 0.5 } as const;
 const DARKEST_FLOOR = 64;
 const LEAST_OPENING = 120;
 const DOORWAY_WIDTHS: ReadonlyMap<RoomLightKind, number> = new Map([['door', 13], ['daylight', 11]]);
@@ -85,7 +89,7 @@ const LIVE_KINDS: ReadonlySet<RoomLightKind> = new Set(['torch', 'brazier', 'wal
 const FLAMES: ReadonlyMap<number, string> = new Map([[0x1c0, 'torch'], [0x1c2, 'brazier'], [0x1c6, 'wall-lamp'], [0x1c7, 'wall-lamp']]);
 
 export {
-  DARKEST_FLOOR, DOOR_OPENING, DOORWAY_WIDTHS, LEAST_OPENING,
+  DARKEST_FLOOR, DOOR_OPENING, DOORWAY_FRAME, DOOR_POSTS, DOOR_ROWS, FLOOR_BEFORE, DOORWAY_WIDTHS, LEAST_OPENING,
   BASE_DEPTH, BASE_FADE, BASE_FALL, BASE_REACH, BASE_ROUND, LEAST_BASE_SHADE, NEAR_CELLS, OWN_MARK, SHADE_MARKS, SIDE_LENGTH, SIDE_SHARE, SIDE_SOFT_PX, SIDE_TAPS, SIDE_WAY, UNDER_TOP,
   DOOR_NEAR, LARGEST_OPENING, OPENING,
   BLACK_PICTURE, BLACK_PIXEL, DAYLIGHT_SHARES, DEEPEST_WALL, DEEPEST_WINDOW, DIMMEST_GLASS, FILLER_SHARE, FIVE_BITS, FULL_CHANNEL, FLAMES, GLASS_CHANNELS, GLASS_COLORS, GLASS_GAIN, HEARTH_FRONT, LARGEST_STANDING, LIVE_KINDS, LOWER_FLOOR, MARK_FACTOR, NOTHING, OPEN_REACH, PAINTED_MARK, PALETTE_COLORS, PANE_GAIN, PIXEL_WAYS, PALETTE_MASK,
