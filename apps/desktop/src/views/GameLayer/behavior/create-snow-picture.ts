@@ -8,7 +8,7 @@ const createSnowPicture = (canvas: HTMLCanvasElement, fallCanvas: HTMLCanvasElem
   if (!fall || !renderer) return null;
   return {
     renderer, fall,
-    live: createLiveSnow(createSeasonLands(askSnowWorker())),
+    live: createLiveSnow(createSeasonLands(askSnowWorker)),
     dispose: () => {
       armLightScene(SNOW_USER, 'off');
       weatherNow.setCold(0);
