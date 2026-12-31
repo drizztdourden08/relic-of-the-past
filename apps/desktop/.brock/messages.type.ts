@@ -3293,6 +3293,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.seasons': Record<never, never>;
     'data-manager:settings-sections.label.season-leaves': Record<never, never>;
     'data-manager:settings-sections.label.hd-ground': Record<never, never>;
+    'data-manager:settings-sections.label.hd-stone': Record<never, never>;
     'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
     'data-manager:settings-sections.label.reset-msu-at-title': Record<never, never>;
@@ -12447,6 +12448,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.lightTime': Record<never, never>;
     'search-words:setting.lightDayMinutes': Record<never, never>;
     'search-words:setting.lightHour': Record<never, never>;
+    'search-words:setting.hdGround': Record<never, never>;
+    'search-words:setting.hdStone': Record<never, never>;
     'search-words:setting.hdWater': Record<never, never>;
     'search-words:setting.picturePreset': Record<never, never>;
     'search-words:setting.pictureParts.sunShadows': Record<never, never>;
@@ -12915,6 +12918,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:season-leaves.description': Record<never, never>;
     'settings-graphics:hd-ground.label': Record<never, never>;
     'settings-graphics:hd-ground.description': Record<never, never>;
+    'settings-graphics:hd-stone.label': Record<never, never>;
+    'settings-graphics:hd-stone.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;
     'settings-graphics:hd-water.description': Record<never, never>;
     'settings-graphics:picture-swipe.label': Record<never, never>;

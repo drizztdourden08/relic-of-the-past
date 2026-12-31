@@ -7,10 +7,12 @@ import type { GroundPlace } from '../ground-bake';
 import type { CutSpot } from '../ground-cuts';
 import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
+import type { GroundParts } from '../ground-surfaces';
 
 interface GroundLook {
   core: CoreLightFrame;
   colors: CoreColors;
+  parts: GroundParts;
   project: ShadowCastingProject | null;
   hour: number | null;
   isStill: boolean;
@@ -46,6 +48,7 @@ interface GroundStore {
   goOn: () => void;
   compare: (here: KnownGround, tiles: AreaTiles) => readonly CutSpot[];
   clear: () => void;
+  take: (parts: GroundParts) => void;
 }
 
 interface LiveGround {
