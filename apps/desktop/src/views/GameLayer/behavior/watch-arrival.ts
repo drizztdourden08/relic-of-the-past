@@ -1,16 +1,11 @@
 /* @layer renderer-components @kind logic */
-import { buildInBackground, buildRecordOf, buildStateOf, stepBuilds } from '@rotp/game-core';
+import { buildRecordOf, buildStateOf, stepBuilds } from '@rotp/game-core';
 import { log } from '@app/log-bus';
 import { ARRIVAL_MS, EFFECT_WORDS, MS_PER_SECOND } from './effect-arrival.constants';
 import { tellEffectOff } from './tell-effect-off';
 import type { EffectArrival, EffectName } from './useCanvasOverlayLoop.type';
 
 const seconds = (ms: number): string => `${(ms / MS_PER_SECOND).toFixed(1)} s`;
-
-const openArrival = (canvas: HTMLCanvasElement): void => {
-  buildInBackground(canvas);
-  canvas.hidden = true;
-};
 
 const watchArrival = (effect: EffectName | undefined, canvas: HTMLCanvasElement): EffectArrival => {
   if (!effect) return () => 'ready';
@@ -30,4 +25,4 @@ const watchArrival = (effect: EffectName | undefined, canvas: HTMLCanvasElement)
   };
 };
 
-export { openArrival, watchArrival };
+export { watchArrival };
