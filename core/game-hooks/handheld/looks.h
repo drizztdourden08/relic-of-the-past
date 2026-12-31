@@ -18,6 +18,9 @@ void GameHook_LooksEnd(struct Ppu *ppu);
 /** True for a flame that the darkness of the room covers, so it gives no light either. */
 bool LookFlames_IsInTheDark(uint8 type);
 
+/** The OAM slot whose drawing |slot| is a part of in this picture, |slot| itself when no look borrowed it. */
+int Looks_DrawnFor(int slot);
+
 /** The four cells of an item in the hands of a Great Fairy. Call site: WishPond2_Draw (sprite_main.c). */
 const DrawMultipleData *GameHook_FountainFloats(const DrawMultipleData *cells);
 

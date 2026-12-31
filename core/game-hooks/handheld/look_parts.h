@@ -20,6 +20,7 @@ void LookColors_Apply(Ppu *ppu);
 void LookHitFlash_Apply(Ppu *ppu);
 void LookFlames_Apply(Ppu *ppu);
 void LookBigBomb_Apply(Ppu *ppu);
+void LookBigBomb_End(void);
 void LookLampCone_Apply(Ppu *ppu);
 
 // ─── Who drew an entry (look_watch.c) ───
