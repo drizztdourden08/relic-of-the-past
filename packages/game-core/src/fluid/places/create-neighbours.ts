@@ -4,6 +4,7 @@ import type { Neighbours } from './create-neighbours.type';
 import type { PlacesParts } from './create-places.type';
 import { handOverGround } from './hand-over-ground';
 import { AHEAD } from './places.constants';
+import { prepareChoice } from './prepare-choice';
 import { prepareFlight } from './prepare-flight';
 import type { PictureNow, Rect } from './places.type';
 
@@ -28,7 +29,7 @@ const createNeighbours = (parts: PlacesParts): Neighbours => {
 
   const prepare = (picture: PictureNow, covering: number | null): boolean => {
     if (picture.shown > 0) return prepareFlight(parts, picture);
-    if (picture.isBusy) return false;
+    if (picture.isBusy) return prepareChoice(parts, picture);
     const all = around(picture, AHEAD), needed = all.slice(0, seconds.length - 1), missing = needed.find((place) => sleepers.at(place) === undefined);
     if (missing !== undefined) return load(missing, covering === null ? needed : [...needed, covering], picture);
     pictures.want(all.filter((place) => sleepers.at(place) === undefined));

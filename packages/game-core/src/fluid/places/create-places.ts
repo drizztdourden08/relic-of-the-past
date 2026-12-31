@@ -17,7 +17,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   const drawBeside = createBesidePainter({ ...options, sleepers, neighbours, sides });
   const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
-  tellPlaceSources({ ...options, sleepers }, neighbours);
+  tellPlaceSources({ ...options, sleepers }, neighbours, flight);
 
   const keepCover = (picture: PictureNow): void => {
     if (now.cover === null) return;
@@ -76,7 +76,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     Object.assign(now, { isDark: true, isNew: false, left: null, cover: null });
   };
 
-  return { leaving, arrived, beforePicture, forget, way: flight.way };
+  return { leaving, arrived, beforePicture, forget, way: flight.way, choice: flight.choice };
 };
 
 export { createPlaces };

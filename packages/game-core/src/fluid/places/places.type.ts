@@ -15,7 +15,7 @@ type Sleeper = {
   usedAt: number;
 };
 
-type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void; forget: () => void; way: (...ask: number[]) => number };
+type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void; forget: () => void; way: (...ask: number[]) => number; choice: (...ask: number[]) => void };
 
 type Left = { sleeper: Sleeper; from: Rect };
 
