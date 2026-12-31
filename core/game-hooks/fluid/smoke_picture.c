@@ -1,18 +1,21 @@
 /* @layer core-game-hooks @kind native */
-// A cloud is a handful of round puffs. Each is born at its own moment, swells, drifts outwards and is eaten away from
-// one side, until a thin crescent of it is left. Big ones stand close together over the body and hide it, small loose
-// ones leave from the rim. Every puff is a ball in three flat tones, lit from above left.
+// A cloud is a calm middle with a ring of round puffs around it, so that its outline is made of circles. A few small
+// loose puffs stand off from it. Everything swells and drifts outwards; only after its full moment is each puff eaten
+// away from one side, until a thin crescent of it is left. Every puff is a ball in three flat tones, lit from above left.
 #include "smoke_picture.h"
 #include "smoke.h"
 #include <math.h>
 #include <string.h>
 
 enum {
-  kMaxPuffs = 34,
-  kLooseShare = 3,  // one loose puff to this many of the body
+  kMiddle = 3,
+  kLoose = 3,
+  kFewestRing = 7,
+  kMostRing = 12,
   // In pixels, so that a cloud around a big body stays inside its picture.
-  kMostDrift = 14,
+  kMostDrift = 9,
   kMostRadius = 12,
+  kFarthest = 46,
 };
 
 typedef struct Puff {
@@ -27,14 +30,14 @@ typedef struct Ball {
 } Ball;
 
 typedef struct KindLook {
-  int steps, puffs;    // for a body of 16 x 16
-  float spread, size;  // how far the puffs drift, how big they grow, in shares of the body
+  int steps;
+  float spread, size;  // how far the puffs drift, how big those of the ring grow, in shares of the body
 } KindLook;
 
 static const KindLook kLooks[] = {
-  [kSmoke_Gone] = {8, 14, 0.34f, 0.30f},
-  [kSmoke_Back] = {9, 14, 0.34f, 0.30f},
-  [kSmoke_Grow] = {5, 13, 0.24f, 0.31f},
+  [kSmoke_Gone] = {8, 0.28f, 0.29f},
+  [kSmoke_Back] = {9, 0.28f, 0.29f},
+  [kSmoke_Grow] = {5, 0.20f, 0.315f},
 };
 
 static uint32 Hash(uint32 value) {
@@ -54,48 +57,61 @@ int SmokePicture_Steps(int kind) { return kLooks[kind].steps; }
 // A very small thing still gets a cloud one can see.
 static float BodyOf(const SmokeShape *shape) { return fmaxf(shape->width * 0.65f + shape->height * 0.35f, 12.0f); }
 
-static int BodyPuffs(const SmokeShape *shape) {
-  const int most = kMaxPuffs * kLooseShare / (kLooseShare + 1), count = kLooks[shape->kind].puffs * (shape->width + shape->height) / 32;
-  return count < 9 ? 9 : count > most ? most
-                                      : count;
+static int RingPuffs(const SmokeShape *shape) {
+  const int count = 5 + (shape->width + shape->height) / 11;
+  return count < kFewestRing ? kFewestRing : count > kMostRing ? kMostRing
+                                                               : count;
 }
 
-// The puffs of the body wind outwards over it, the first in the middle.
-static Puff BodyPuff(const SmokeShape *shape, int number, int count) {
-  const KindLook *look = &kLooks[shape->kind];
+static float DriftOf(const SmokeShape *shape) { return fminf(BodyOf(shape) * kLooks[shape->kind].spread, kMostDrift); }
+
+// The middle fills what the ring leaves open: one big puff, one to each side along the longer way.
+static Puff MiddlePuff(const SmokeShape *shape, int number) {
   const uint32 seed = shape->seed * 131u + (uint32)number * 17u;
-  const float body = BodyOf(shape), out = sqrtf((number + 0.3f) / count), drift = fminf(body * look->spread, kMostDrift);
-  const float angle = number * 2.4f + shape->seed * 0.77f + (Chance(seed, 1) - 0.5f) * 0.6f;
-  const float x = cosf(angle) * out, y = sinf(angle) * out, reach = Between(0.6f, 1.3f, Chance(seed, 3));
-  Puff puff;
-  puff.x = x * shape->width * 0.46f;
-  puff.y = -shape->height * 0.48f + y * shape->height * 0.43f;
-  puff.across = x * drift * reach;
-  puff.up = (0.35f - y * 0.55f) * drift * reach;
-  puff.radius = fminf(body * look->size * Between(1.12f, 0.84f, out) * Between(0.92f, 1.12f, Chance(seed, 5)), kMostRadius);
-  puff.eaten_from = 0.8f + (Chance(seed, 6) - 0.5f) * 2.4f;
-  puff.eaten_at = 0.34f + Chance(seed, 7) * 0.24f;
-  puff.born = 0;
-  puff.life = look->steps - (int)(Chance(seed, 9) * 3.6f);
+  const float side = (Chance(seed, 1) - 0.5f) * shape->width * 0.2f, half = (fminf(shape->width, shape->height) * 0.7f + fmaxf(shape->width, shape->height) * 0.3f) * 0.5f;
+  static const float kAway[kMiddle] = {0.0f, 0.18f, -0.18f};
+  const float longer = fmaxf(shape->width, shape->height) * kAway[number];
+  const bool wide = shape->width > shape->height;
+  Puff puff = {.x = side + (wide ? longer : 0), .y = -shape->height * 0.5f - (wide ? 0 : longer), .across = side * 0.4f, .up = DriftOf(shape) * 0.25f};
+  puff.radius = half * Between(0.84f, 0.98f, Chance(seed, 5)) * (number == 0 ? 1.0f : 0.86f);
+  puff.eaten_from = Chance(seed, 6) * 6.283f;
+  puff.eaten_at = 0.5f + Chance(seed, 7) * 0.12f;
+  puff.life = kLooks[shape->kind].steps - 1 - (int)(Chance(seed, 9) * 2.0f);
   return puff;
 }
 
-// A loose one starts at the rim and goes its own way, small and early.
-static Puff LoosePuff(const SmokeShape *shape, int number, int count) {
+// The ring: round puffs side by side, big and small ones in turn, so that each shows as a circle of its own.
+static Puff RingPuff(const SmokeShape *shape, int number, int count) {
+  const KindLook *look = &kLooks[shape->kind];
+  const uint32 seed = shape->seed * 151u + (uint32)number * 23u + 3u;
+  const float angle = (number + (Chance(seed, 1) - 0.5f) * 0.6f) / count * 6.283f + shape->seed * 0.77f, x = cosf(angle), y = sinf(angle);
+  const float reach = Between(0.3f, 1.8f, Chance(seed, 3)), away = Between(0.84f, 1.04f, Chance(seed, 2));
+  const float size = number % 2 ? Between(0.7f, 0.95f, Chance(seed, 5)) : Between(1.0f, 1.32f, Chance(seed, 5));
+  Puff puff = {.x = x * away * shape->width * 0.44f, .y = -shape->height * 0.49f + y * away * shape->height * 0.4f};
+  puff.across = x * DriftOf(shape) * reach;
+  puff.up = (y > 0.5f ? -0.1f : 0.3f - y * 0.55f) * DriftOf(shape) * reach;
+  puff.radius = fminf(BodyOf(shape) * look->size * size, kMostRadius);
+  puff.eaten_from = angle + 3.14f + (Chance(seed, 6) - 0.5f) * 1.6f;
+  puff.eaten_at = 0.44f + Chance(seed, 7) * 0.24f;
+  puff.life = look->steps - (int)(Chance(seed, 9) * 3.9f);
+  return puff;
+}
+
+// A loose one stands off from the ring from the start and goes its own way.
+static Puff LoosePuff(const SmokeShape *shape, int number) {
   const KindLook *look = &kLooks[shape->kind];
   const uint32 seed = shape->seed * 173u + (uint32)number * 29u + 5u;
-  const float body = BodyOf(shape), drift = fminf(body * look->spread, kMostDrift);
-  const float angle = (number + Chance(seed, 1) * 0.8f) / count * 6.283f + shape->seed * 1.3f, x = cosf(angle), y = sinf(angle);
-  Puff puff;
-  puff.x = x * (shape->width * 0.5f + 2.0f);
-  puff.y = fminf(-shape->height * 0.48f + y * (shape->height * 0.5f + 1.0f), -1.0f);
-  puff.across = x * drift * Between(0.9f, 1.8f, Chance(seed, 3));
-  puff.up = y > 0.2f ? 0.0f : drift * Between(0.5f, 1.5f, Chance(seed, 4));
-  puff.radius = fmaxf(fminf(body * look->size * Between(0.34f, 0.58f, Chance(seed, 5)), 6.0f), 1.6f);
+  const float ring = fminf(BodyOf(shape) * look->size, kMostRadius), angle = (number + Chance(seed, 1) * 0.7f) / kLoose * 6.283f + shape->seed * 1.3f;
+  const float radius = fmaxf(ring * Between(0.4f, 0.62f, Chance(seed, 5)), 1.9f), x = cosf(angle), y = -fabsf(sinf(angle)) * 0.9f + 0.25f;
+  Puff puff = {.x = x * (shape->width * 0.45f + ring + radius * 1.15f), .y = -shape->height * 0.49f + y * (shape->height * 0.4f + ring + radius * 1.15f)};
+  puff.x = fminf(fmaxf(puff.x, -kFarthest), kFarthest);
+  puff.across = x * DriftOf(shape) * Between(0.8f, 1.6f, Chance(seed, 3));
+  puff.up = DriftOf(shape) * Between(0.3f, 1.2f, Chance(seed, 4));
+  puff.radius = radius;
   puff.eaten_from = angle + 3.1f;
-  puff.eaten_at = 0.4f;
-  puff.born = 1 + (Chance(seed, 8) < 0.5f);
-  puff.life = look->steps - puff.born - (int)(Chance(seed, 9) * 3.0f);
+  puff.eaten_at = 0.55f;
+  puff.born = number == 0 ? 0 : 1;
+  puff.life = look->steps - puff.born - (int)(Chance(seed, 9) * 2.5f);
   return puff;
 }
 
@@ -153,17 +169,19 @@ static void DrawPuff(const Puff *puff, const SmokeShape *shape, int step, uint8 
   if (BallOf(puff, step, &ball)) DrawBall(&ball, shape, pixels);
 }
 
-// The loose ones first, then the body from its rim to its middle: the big puffs lie over the others.
+// The loose ones and the upper half of the ring first, then the middle, then the lower half: it is the nearest.
 void SmokePicture_Draw(const SmokeShape *shape, int step, uint8 *pixels) {
   memset(pixels, 0, kSmoke_Side * kSmoke_Side);
-  const int count = BodyPuffs(shape), loose = count / kLooseShare;
-  for (int i = 0; i < loose; i++) {
-    const Puff puff = LoosePuff(shape, i, loose);
+  const int count = RingPuffs(shape);
+  for (int i = 0; i < kLoose; i++) {
+    const Puff puff = LoosePuff(shape, i);
     DrawPuff(&puff, shape, step, pixels);
   }
-  for (int i = count - 1; i >= 0; i--) {
-    const Puff puff = BodyPuff(shape, i, count);
-    DrawPuff(&puff, shape, step, pixels);
+  for (int part = 0; part < 3; part++) {
+    for (int i = 0; i < (part == 1 ? kMiddle : count); i++) {
+      const Puff puff = part == 1 ? MiddlePuff(shape, kMiddle - 1 - i) : RingPuff(shape, i, count);
+      if (part == 1 || (puff.y > -shape->height * 0.49f) == (part == 2)) DrawPuff(&puff, shape, step, pixels);
+    }
   }
   DrawOutline(pixels);
 }
