@@ -92,5 +92,6 @@
   "offer.language": "Den har med ett språk. Det ändras när spelet startar igen.",
   "offer.character": "Den har med en figur. Du hittar den i grafikinställningarna.",
   "offer.take": "Använd",
-  "problem.too-dark": "En färg är för mörk för att läsa: {detail}"
+  "problem.too-dark": "En färg är för mörk för att läsa: {detail}",
+  "adds.hud-parts": "{count, plural, one {# HUD-del} other {# HUD-delar}}"
 }

@@ -92,5 +92,6 @@
   "offer.language": "Porta una lingua. Cambia quando il gioco riparte.",
   "offer.character": "Porta un personaggio. Lo trovi nelle impostazioni grafiche.",
   "offer.take": "Usalo",
-  "problem.too-dark": "Un colore è troppo scuro per leggere: {detail}"
+  "problem.too-dark": "Un colore è troppo scuro per leggere: {detail}",
+  "adds.hud-parts": "{count, plural, one {# elemento dell'HUD} other {# elementi dell'HUD}}"
 }

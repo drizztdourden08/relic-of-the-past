@@ -16,6 +16,8 @@ type ModContentFile = ModManifest['adds']['content'][number];
 
 type ModNeed = ModManifest['needs'][number];
 
+type ModHudValues = ModManifest['adds']['values'];
+
 type ModValue = ModSetting['initial'];
 
-export type { ModAction, ModColours, ModContentFile, ModManifest, ModNeed, ModPage, ModSetting, ModValue };
+export type { ModAction, ModColours, ModContentFile, ModHudValues, ModManifest, ModNeed, ModPage, ModSetting, ModValue };

@@ -4,6 +4,7 @@ import { useLocationNotification } from '../../hooks/useLocationNotification';
 import { useDeliveryQueueSync } from './behavior/useDeliveryQueueSync';
 import { useEnhancedAspectWatch } from './behavior/useEnhancedAspectWatch';
 import { HideRoundLayer } from '../HideRoundLayer';
+import { ModHud } from '../ModHud';
 import { PlayerNames } from '../PlayerNames';
 import { MainHudLayer } from './sub-components/MainHudLayer';
 import { PictureLayers } from './sub-components/PictureLayers';
@@ -23,6 +24,7 @@ const GameOverlay = ({ width, height, profileId }: GameOverlayProps) => {
     <PictureLayers width={width} height={height} profileId={profileId ?? null} mainHud={mainHud}>
       <PlayerNames width={width} height={height} />
       <HideRoundLayer height={height} />
+      <ModHud />
     </PictureLayers>
   );
 };

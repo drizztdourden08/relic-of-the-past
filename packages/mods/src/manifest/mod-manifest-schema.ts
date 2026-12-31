@@ -2,8 +2,8 @@
 import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
 import {
-  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
-  MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VERSION_RE,
+  MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_HUD_FILE_RE, MOD_HUD_SPOTS, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
+  MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VALUE_RE, MOD_VERSION_RE,
 } from './mod-manifest.constants';
 
 const short = z.string().trim().min(1).max(MOD_TEXT_LIMITS.short);
@@ -50,6 +50,11 @@ const colour = z.string().toLowerCase().regex(MOD_COLOUR_RE).optional();
 
 const colours = z.strictObject({ primary: colour, secondary: colour, tertiary: colour, 'gradient-from': colour, 'gradient-to': colour });
 
+const hudPart = z.strictObject({ id: key, file: z.string().regex(MOD_HUD_FILE_RE), at: z.enum(MOD_HUD_SPOTS) });
+
+const values = z.record(z.string().regex(MOD_VALUE_RE), z.union([z.number(), z.string().max(MOD_TEXT_LIMITS.value)]))
+  .refine((all) => Object.keys(all).length <= MOD_LIST_LIMITS.values);
+
 const need = z.strictObject({ id: z.string().regex(MOD_ID_RE), version: z.string().regex(MOD_VERSION_RE) });
 
 const access = z.discriminatedUnion('kind', [
@@ -73,6 +78,8 @@ const modManifestSchema = z.strictObject({
     actions: z.array(action).max(MOD_LIST_LIMITS.actions).default([]),
     content: z.array(content).max(MOD_LIST_LIMITS.content).default([]),
     colours: colours.default({}),
+    hud: z.array(hudPart).max(MOD_LIST_LIMITS.hud).default([]),
+    values: values.default({}),
   }),
   app: file.optional(),
   rules: file.optional(),

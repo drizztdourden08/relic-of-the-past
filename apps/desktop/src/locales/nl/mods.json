@@ -92,5 +92,6 @@
   "offer.language": "Hij brengt een taal mee. Die verandert als het spel opnieuw start.",
   "offer.character": "Hij brengt een personage mee. Je vindt het in de grafische instellingen.",
   "offer.take": "Gebruiken",
-  "problem.too-dark": "Een kleur is te donker om te lezen: {detail}"
+  "problem.too-dark": "Een kleur is te donker om te lezen: {detail}",
+  "adds.hud-parts": "{count, plural, one {# HUD-onderdeel} other {# HUD-onderdelen}}"
 }

@@ -12,6 +12,7 @@
   "dependencies": {
     "@drizztdourden08/brock-core": "^0.136.0",
     "@rotp/hub-contracts": "workspace:*",
+    "@rotp/hud": "workspace:*",
     "@rotp/languages": "workspace:*",
     "@rotp/mod-rules": "workspace:*",
     "@rotp/msu": "workspace:*",

@@ -92,5 +92,6 @@
   "offer.language": "Er bringt eine Sprache mit. Sie wechselt, wenn das Spiel neu startet.",
   "offer.character": "Er bringt eine Figur mit. Du findest sie in den Grafikeinstellungen.",
   "offer.take": "Benutzen",
-  "problem.too-dark": "Eine Farbe ist zu dunkel zum Lesen: {detail}"
+  "problem.too-dark": "Eine Farbe ist zu dunkel zum Lesen: {detail}",
+  "adds.hud-parts": "{count, plural, one {# HUD-Teil} other {# HUD-Teile}}"
 }

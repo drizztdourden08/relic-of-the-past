@@ -41,7 +41,7 @@ const startMod = async (mod: FoundMod, profileId: string, runsCode: boolean): Pr
   }
   boxRounds.next(id);
   const record = await modRecords.load(profileId, id);
-  useModsStore.setState(({ values, running }) => ({ values: { ...values, [id]: valuesOf(mod, record) }, running: [...running, id] }));
+  useModsStore.setState(({ values, hud, running }) => ({ values: { ...values, [id]: valuesOf(mod, record) }, hud: { ...hud, [id]: mod.manifest.adds.values }, running: [...running, id] }));
   runningMods.set(id, { profileId, version, record, box: null });
   modRows.add(id, rowsOfMod(mod));
   if (runsCode && app !== null) runningMods.set(id, { profileId, version, record, box: openBox(mod, app, record.version) });

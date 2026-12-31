@@ -1,5 +1,6 @@
 /* @layer packages @kind types */
 import type { FileStore } from '@drizztdourden08/brock-core';
+import type { HudPiece } from '@rotp/hud';
 import type { ModManifest } from '../manifest/mod-manifest.type';
 import type { ModProblem } from '../manifest/mod-problem.type';
 
@@ -13,6 +14,7 @@ interface FoundMod {
   app: string | null;
   rules: string | null;
   pages: Readonly<Record<string, string>>;
+  hud: readonly HudPiece[];
   texts: ModTexts;
 }
 

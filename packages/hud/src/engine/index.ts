@@ -28,3 +28,4 @@ export {
   sampleAnimation,
   sampleKeyframes,
 } from './motion';
+export { controlNodes } from './control-nodes';

@@ -1,4 +1,5 @@
 /* @layer packages @kind logic */
+import { readHudParts } from '../hud/read-hud-parts';
 import { MOD_MANIFEST_FILE } from '../manifest/mod-manifest.constants';
 import { parseModManifest } from '../manifest/parse-mod-manifest';
 import { ModReadError } from './mod-read-error';
@@ -21,6 +22,7 @@ const readAll = async (files: ModFiles, id: string, text: string): Promise<Found
     app: manifest.app === undefined ? null : await script(manifest.app),
     rules: manifest.rules === undefined ? null : await script(manifest.rules),
     pages: Object.fromEntries(pages),
+    hud: await readHudParts(files, manifest),
     texts: await readModTexts(files, id, manifest.texts),
   };
 };

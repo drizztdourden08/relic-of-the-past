@@ -92,5 +92,6 @@
   "offer.language": "Il apporte une langue. Elle change au prochain démarrage du jeu.",
   "offer.character": "Il apporte un personnage. Tu le trouves dans les réglages graphiques.",
   "offer.take": "L'utiliser",
-  "problem.too-dark": "Une couleur est trop sombre pour être lue : {detail}"
+  "problem.too-dark": "Une couleur est trop sombre pour être lue : {detail}",
+  "adds.hud-parts": "{count, plural, one {# élément du HUD} other {# éléments du HUD}}"
 }

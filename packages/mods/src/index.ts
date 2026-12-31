@@ -19,7 +19,7 @@ export { installMod } from './library/install-mod';
 export type { KeptVersion, ModAbout } from './library/mod-library.type';
 export { removeMod } from './library/remove-mod';
 export { fitsControl } from './manifest/fits-control';
-export type { ModAction, ModColours, ModPage, ModSetting, ModValue } from './manifest/mod-manifest.type';
+export type { ModAction, ModColours, ModHudValues, ModPage, ModSetting, ModValue } from './manifest/mod-manifest.type';
 export type { ModProblem } from './manifest/mod-problem.type';
 export { clashesOf } from './order/clashes-of';
 export type { Clash } from './order/clashes-of.type';

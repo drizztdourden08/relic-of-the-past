@@ -968,6 +968,9 @@ importers:
       '@rotp/hub-contracts':
         specifier: workspace:*
         version: link:../hub-contracts
+      '@rotp/hud':
+        specifier: workspace:*
+        version: link:../hud
       '@rotp/languages':
         specifier: workspace:*
         version: link:../languages

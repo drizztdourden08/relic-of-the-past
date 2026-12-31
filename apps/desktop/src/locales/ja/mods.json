@@ -92,5 +92,6 @@
   "offer.language": "言語が含まれています。ゲームを次に始めたときに変わります。",
   "offer.character": "キャラクターが含まれています。グラフィックの設定で選べます。",
   "offer.take": "使う",
-  "problem.too-dark": "色が暗すぎて読めません: {detail}"
+  "problem.too-dark": "色が暗すぎて読めません: {detail}",
+  "adds.hud-parts": "{count, plural, other {HUDの部品#個}}"
 }

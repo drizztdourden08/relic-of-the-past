@@ -92,5 +92,6 @@
   "offer.language": "Zawiera język. Zmieni się po ponownym uruchomieniu gry.",
   "offer.character": "Zawiera postać. Znajdziesz ją w ustawieniach grafiki.",
   "offer.take": "Użyj",
-  "problem.too-dark": "Kolor jest zbyt ciemny, aby go czytać: {detail}"
+  "problem.too-dark": "Kolor jest zbyt ciemny, aby go czytać: {detail}",
+  "adds.hud-parts": "{count, plural, one {# element HUD} few {# elementy HUD} many {# elementów HUD} other {# elementu HUD}}"
 }
