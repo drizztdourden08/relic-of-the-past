@@ -64,8 +64,6 @@
   "streamer.spoiler": "Spoilerloggen är dold så länge streamerläget är på.",
   "queue.incoming": "Inkommande",
   "queue.more": "{count, plural, one {...# till i kön} other {...# till i kön}}",
-  "hudUnavailable.headline": "HUD-sprites är inte extraherade för denna ROM.",
-  "hudUnavailable.caption": "Ställ HUD-läge på Original eller extrahera sprites i Datahanteraren.",
   "saveHint.tapLoad": "Tryck för att läsa in",
   "saveHint.holdSave": "Håll för att spara",
   "saveHint.holdingSave": "Sparar...",

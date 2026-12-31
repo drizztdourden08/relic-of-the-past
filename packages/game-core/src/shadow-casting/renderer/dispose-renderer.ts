@@ -6,7 +6,7 @@ const disposeRenderer = ({ gl, quad, dust, passes, doors, fire, blade, slots, pi
   gl.deleteBuffer(quad);
   gl.deleteBuffer(dust.seeds);
   gl.deleteProgram(dust.program);
-  fire?.dispose();
+  fire.dispose();
   blade?.dispose();
   for (const pass of [...Object.values(passes), ...doors.ground, ...doors.sky, ...doors.glow, ...doors.air]) pass?.dispose();
   for (const texture of [...slots.flatMap(({ textures }) => Object.values(textures)), picture, mask, plain]) gl.deleteTexture(texture);

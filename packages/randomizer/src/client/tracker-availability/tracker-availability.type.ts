@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { CheckId, CheckRecord, CheckStatus, ItemId } from '@rotp/game-data';
+import type { ItemKey } from '../../world/item-ids';
 import type { LocationKey } from '../../world/location-key';
 import type { Placement } from '../../world/fill/placement.type';
 
@@ -15,7 +16,9 @@ interface TrackerReadingRequest {
   firedLocationKeys?: ReadonlySet<LocationKey>;
   darkRoomsNeedLight?: boolean;
   heldItemIds?: ReadonlySet<ItemId>;
-  hearts?: number;
+  hearts?: number | undefined;
+  bottles?: number | undefined;
+  gifts?: readonly ItemKey[] | undefined;
   bigKeyDoors?: boolean;
   smallKeyDoors?: boolean;
 }

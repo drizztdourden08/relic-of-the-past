@@ -5,6 +5,7 @@ import { pollInventoryState } from '../tracker';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { notifyStateLoaded } from '@app/randomizer/rotp-randomizer/notify-state-loaded';
 import { resumeDialogAfterLoad } from '../state-dialog';
+import { restoreRules } from '@app/mods/rules/restore-rules';
 
 const loadStateFromBuffer = (buffer: ArrayBuffer, slot = SCRATCH_SLOT): boolean => {
   if (!isCoreReady()) {
@@ -25,6 +26,7 @@ const loadStateFromBuffer = (buffer: ArrayBuffer, slot = SCRATCH_SLOT): boolean 
   mod.ccall('WasmLoadState', null, ['number'], [slot]);
   reassertLiveFlagsAfterLoad();
   resumeDialogAfterLoad(mod, verdict.stamp);
+  restoreRules(verdict.stamp.mods);
   notifyStateLoaded();
   reassertAfterSaveLoad();
   markStateLoaded();

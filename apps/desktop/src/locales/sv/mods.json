@@ -22,6 +22,7 @@
   "off.experimental": "Slå på experimentella funktioner för att använda moddar.",
   "stop.fault": "Stoppad, koden gav ett fel: {detail}",
   "stop.silent": "Stoppad, den svarade inte på 10 sekunder.",
+  "stop.too-slow": "Stoppad, reglerna tog för lång tid.",
   "problem.no-manifest": "mod.json saknas.",
   "problem.not-json": "En fil är inte giltig JSON: {detail}",
   "problem.newer": "Gjord för en nyare version av appen: {detail}",

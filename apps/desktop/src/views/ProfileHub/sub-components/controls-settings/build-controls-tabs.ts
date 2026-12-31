@@ -39,7 +39,7 @@ const modernTab = (args: BuildControlsTabsArgs, disabledReason: string | null): 
 };
 
 const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef[] => {
-  const { settings, scheme, experimental, touch, mobile, clashes, onChange, cheatsOffMessage, t, text } = args;
+  const { settings, scheme, touch, mobile, clashes, onChange, cheatsOffMessage, t, text } = args;
   const { cheatsEnabled, hapticsEnabled, inputWhileUnfocused } = settings;
   return [
     {
@@ -52,7 +52,7 @@ const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef
       acceptsDeviceDrop: true,
       disabledReason: scheme === 'modern' ? t('profiles:controls.tabs.vanilla-only') : null,
     },
-    ...(experimental ? [modernTab(args, scheme === 'classic' ? t('profiles:controls.tabs.modern-only') : null)] : []),
+    modernTab(args, scheme === 'classic' ? t('profiles:controls.tabs.modern-only') : null),
     {
       id: 'shortcuts',
       label: t('profiles:controls.tabs.shortcuts'),

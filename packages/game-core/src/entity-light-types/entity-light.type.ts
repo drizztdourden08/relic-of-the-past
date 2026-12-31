@@ -61,6 +61,7 @@ interface EntityLight {
   states: readonly EntityState[];
   isCarried?: boolean;
   isSteady?: boolean;
+  isPerFigure?: boolean;
   noticed?: readonly EntityState[];
   spot: EntitySpot;
   kind: string | null;

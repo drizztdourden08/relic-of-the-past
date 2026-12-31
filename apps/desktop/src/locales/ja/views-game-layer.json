@@ -64,8 +64,6 @@
   "streamer.spoiler": "配信者モードがオンの間、ネタバレログは表示されません。",
   "queue.incoming": "受信待ち",
   "queue.more": "{count, plural, other {...他 # 件が待機中}}",
-  "hudUnavailable.headline": "このROMのステータス表示スプライトは抽出されていません。",
-  "hudUnavailable.caption": "ステータス表示モードをオリジナルにするか、データマネージャーでスプライトを抽出してください。",
   "saveHint.tapLoad": "タップでロード",
   "saveHint.holdSave": "長押しでセーブ",
   "saveHint.holdingSave": "セーブ中...",

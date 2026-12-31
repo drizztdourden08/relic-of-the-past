@@ -64,8 +64,6 @@
   "streamer.spoiler": "Il registro degli spoiler è nascosto finché la modalità streamer è attiva.",
   "queue.incoming": "In arrivo",
   "queue.more": "{count, plural, one {...# altro in coda} other {...# altri in coda}}",
-  "hudUnavailable.headline": "Gli sprite dell'HUD non sono estratti per questa ROM.",
-  "hudUnavailable.caption": "Imposta Modalità HUD su Originale o estrai gli sprite in Gestione dati.",
   "saveHint.tapLoad": "Tocca per caricare",
   "saveHint.holdSave": "Tieni premuto per salvare",
   "saveHint.holdingSave": "Salvataggio...",

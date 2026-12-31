@@ -64,8 +64,6 @@
   "streamer.spoiler": "El registro de spoilers está oculto mientras el modo streamer está activado.",
   "queue.incoming": "Entrantes",
   "queue.more": "{count, plural, one {...# más en cola} other {...# más en cola}}",
-  "hudUnavailable.headline": "Los sprites del HUD no están extraídos para esta ROM.",
-  "hudUnavailable.caption": "Cambia el modo del HUD a Original o extrae los sprites en Gestor de datos.",
   "saveHint.tapLoad": "Toca para cargar",
   "saveHint.holdSave": "Mantén para guardar",
   "saveHint.holdingSave": "Guardando...",

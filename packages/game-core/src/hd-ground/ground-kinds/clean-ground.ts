@@ -14,8 +14,7 @@ const pixelsOf = ({ cols, rows, width, height, clean, looks, tiles: { stride, wo
 });
 
 const cleanGround = (draft: KindsDraft): KindsStep => {
-  const { kinds, clean, entries, tiles, surface: { bytes } } = draft;
-  clean.set(entries);
+  const { kinds, tiles, surface: { bytes } } = draft;
   const { cells, sourceOf, lay } = groundBeside(tiles, pixelsOf(draft));
   let done = 0;
   return () => {
