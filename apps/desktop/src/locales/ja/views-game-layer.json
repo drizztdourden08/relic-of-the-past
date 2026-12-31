@@ -53,6 +53,7 @@
   "controller.switchProfile": "入力プロフィールを切り替え",
   "picture.lost.title": "画面の表示が失われました",
   "picture.lost.message": "グラフィックドライバーが再起動し、画面の表示が戻りませんでした。ゲームは一時停止中で、進行状況は失われていません。",
+  "picture.effectOff": "この画質向上機能はお使いのグラフィックカードで開始できませんでした：{effect}。ゲームはこの機能なしで続きます。",
   "picture.lost.reload": "画面を再読み込み",
   "notice.dismiss": "閉じる",
   "streamer.chat": "新しいチャットメッセージ",

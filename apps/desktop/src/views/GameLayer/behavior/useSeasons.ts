@@ -26,6 +26,7 @@ const useSeasons = ({ status, isWanted, canvasKey, canvasRef, seasonCanvasRef, p
 
   useCanvasOverlayLoop<SeasonPicture>({
     status,
+    effect: 'seasons',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,
