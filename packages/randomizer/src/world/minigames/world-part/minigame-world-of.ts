@@ -14,6 +14,7 @@ const minigameWorldOf = (seed: string, settings: MinigameSettings = ORIGINAL_SET
     pricesOfGame(seed, game, settings)?.prices ?? [{ currency: 'rupees', amount: entryOf(MINIGAME_FEE, game) }],
   )])) as MinigameWorld['prices'],
   opens: settings.opens ?? {},
+  ...(settings.maze?.onlyInTime === true ? { mazeFindWaits: true } : {}),
 });
 
 export { minigameWorldOf };
