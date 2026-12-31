@@ -10,7 +10,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@drizztdourden08/brock-core": "^0.136.0",
+    "@drizztdourden08/brock-core": "^0.137.1",
     "@rotp/mod-rules": "workspace:*",
     "zod": "catalog:"
   }
