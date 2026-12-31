@@ -169,6 +169,7 @@ const LIVE_SETTING_KEYS = [
   'resumeMSU',
   'resetMSUAtTitle',
   'notifyCheckFound',
+  'notifyPackReview',
   'runTimerEnabled',
   'runSaveStatesAllowed',
   'runLoadPenaltySeconds',
