@@ -20,6 +20,7 @@ interface HoleScene {
   drawnBox: readonly [left: number, top: number, right: number, bottom: number];
   camera: readonly [x: number, y: number];
   bright: number;
+  shown: number;
   step: number;
   below: FloorBelow | null;
 }

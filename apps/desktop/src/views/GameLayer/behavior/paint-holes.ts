@@ -10,7 +10,10 @@ import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 const paintHoles = ({ renderer, live, picture, time }: HoleFrame): HoleScene | null => {
   const isResting = effectsRest();
   armLightScene(HOLES_USER, isResting ? 'off' : 'recordAllWithEntries');
-  if (isResting || givesWay()) return null;
+  if (isResting || givesWay()) {
+    live.hide();
+    return null;
+  }
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport) return null;
   const { viewLeft, viewTop } = viewOrigin(viewport);
