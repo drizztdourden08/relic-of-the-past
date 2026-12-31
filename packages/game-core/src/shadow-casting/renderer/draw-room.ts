@@ -7,6 +7,7 @@ import { castLights } from './cast-lights';
 import { castList } from './cast-list';
 import { doorInputs } from './door-inputs';
 import { drawCasts } from './draw-casts';
+import { drawFires } from './draw-fires';
 import { drawGlow } from './draw-glow';
 import { drawLive } from './draw-live';
 import { drawnOf } from './drawn-of';
@@ -49,6 +50,7 @@ const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
     },
     lists: { u_cast: castList(place), u_castLight: castLights(part, frame.lights) },
   });
+  drawFires(renderer, frame, part);
   drawGlow(renderer, doorInputs(renderer, frame, [part]), frame.glows);
 };
 

@@ -5,6 +5,7 @@ interface LightSwitches {
   sunShadows: boolean;
   feetLine: boolean;
   roomLight: boolean;
+  realFire: boolean;
 }
 
 export type { LightSwitches };

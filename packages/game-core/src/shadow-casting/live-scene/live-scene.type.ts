@@ -3,6 +3,7 @@ import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
+import type { BurningFire } from '../../real-fire';
 import type { FlameNow, FlameWish } from '../flame-sway';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
@@ -103,12 +104,14 @@ interface RoomParts {
   hour: number;
   state: RoomState;
   scene: LightScene;
+  fires: readonly BurningFire[];
   mixed: MixedLights;
 }
 
 interface OutsideParts {
   state: LiveState;
   places: readonly LivePlace[];
+  fires: readonly BurningFire[];
   mixed: MixedLights;
 }
 

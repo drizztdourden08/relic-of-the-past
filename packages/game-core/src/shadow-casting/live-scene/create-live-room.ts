@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import { lightSwitches } from '../../light-switches';
+import { createFireKeeper, roomFires, withoutFire } from '../../real-fire';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
@@ -16,6 +18,7 @@ const isSettled = ({ mainModule, submodule }: CoreLightFrame): boolean => mainMo
 
 const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom => {
   const now: RoomState = { ...EMPTY_ROOM };
+  const fires = createFireKeeper();
 
   const look = (room: CoreRoom, project: ShadowCastingProject): void => {
     now.sinceLook += 1;
@@ -25,9 +28,10 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
     if (now.words && now.isDark === room.isDark && sameRoom(now.words, tiles.words)) return;
     now.words = tiles.words.slice();
     now.isDark = room.isDark;
-    const sources = roomSources(project, room);
+    const sources = roomSources(project, room), clean = lightSwitches.realFire ? withoutFire(tiles) : tiles;
+    fires.light(lightSwitches.realFire ? roomFires(tiles, sources) : [], !now.scene);
     now.added = sources.added;
-    now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
+    now.coming = roomSceneInSteps({ ...clean, words: now.words }, sources, now.base);
   };
 
   const goOn = (step: RoomStep): void => {
@@ -42,7 +46,7 @@ const createLiveRoom = (renderer: ShadowRenderer, mixer: LightMixer): LiveRoom =
 
   const show = (frame: LiveFrame, room: CoreRoom, hour: number): boolean => {
     if (!now.scene) return false;
-    renderer.render(roomFrame(frame, { room, hour, state: now, scene: now.scene, mixed: mixer.mix({ ...frame, night: carriedShare(frame.project.rooms, room.index, hour) }) }));
+    renderer.render(roomFrame(frame, { room, hour, state: now, scene: now.scene, fires: fires.tick(frame.time), mixed: mixer.mix({ ...frame, night: carriedShare(frame.project.rooms, room.index, hour) }) }));
     return true;
   };
 
