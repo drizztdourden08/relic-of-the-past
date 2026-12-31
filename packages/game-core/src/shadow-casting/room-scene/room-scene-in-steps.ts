@@ -14,7 +14,9 @@ import { keepDoorways } from './keep-doorways';
 import { levelDoorways } from './level-doorways';
 import { longerPosts } from './longer-posts';
 import { darkOpenings } from './dark-openings';
+import { findPots } from './find-pots';
 import { markFires } from './mark-fires';
+import { markPots } from './mark-pots';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
 import { outsideCells } from './outside-cells';
@@ -28,8 +30,10 @@ import type { GlassPixel, RoomLevels, RoomSources, RoomStep, RoomWork } from './
 import { roomOpenness } from './room-openness';
 import { roomWindows } from './room-windows';
 import { shownTiles } from './shown-tiles';
+import { shapePots } from './shape-pots';
 import { surroundPixels } from './surround-pixels';
 import { withStanding } from './with-standing';
+import { withoutPots } from './without-pots';
 
 const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
   const { tiles, shown, kinds, lights, added, fix } = work, surround = surroundPixels(tiles, fix.surround ?? []);
@@ -44,9 +48,11 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, colorAt)];
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
   const floor = floorUnder(tiles, shown, levels.isStanding);
-  markStandingFeet(draft.feet, levels, floor);
+  const pots = findPots(tiles, shown.words);
+  markStandingFeet(draft.feet, { ...levels, isStanding: withoutPots(levels.isStanding, pots) }, floor);
+  markPots(draft.feet, pots);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
-  const packed = packScene(draft, base, [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
+  const packed = packScene(draft, shapePots(base, levels, pots), [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)]);
   return { scene: { ...packed, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
 };
 
