@@ -6,8 +6,8 @@ import type { CheckId, ItemId } from '@rotp/game-data';
 import { placementAsKnown } from '@app/game/moved-entrances';
 import type { UnusedDoorsInputs } from './use-tracker-data.type';
 
-const useUnusedDoors = ({ placement, feed, assumed }: UnusedDoorsInputs): number => useMemo(() => {
-  if (placement?.entrances === undefined || !feed) return 0;
+const useUnusedDoors = ({ placement, feed, assumed, gathersPlaces, hidesPlaces }: UnusedDoorsInputs): number => useMemo(() => {
+  if (!gathersPlaces || hidesPlaces || placement?.entrances === undefined || !feed) return 0;
   return unusedDoorsInReach({
     placement: placementAsKnown(placement),
     completedChecks: feed.completed as ReadonlySet<CheckId>,
@@ -17,6 +17,6 @@ const useUnusedDoors = ({ placement, feed, assumed }: UnusedDoorsInputs): number
     bigKeyDoors: assumed.includes(BIG_KEY_DOORS),
     smallKeyDoors: assumed.includes(SMALL_KEY_DOORS),
   }).length;
-}, [placement, feed, assumed]);
+}, [placement, feed, assumed, gathersPlaces, hidesPlaces]);
 
 export { useUnusedDoors };

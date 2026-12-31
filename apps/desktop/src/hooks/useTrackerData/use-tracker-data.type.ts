@@ -32,7 +32,10 @@ interface AskedTricksInputs {
   assumed: readonly string[];
 }
 
-type UnusedDoorsInputs = Omit<AskedTricksInputs, 'checks'>;
+interface UnusedDoorsInputs extends Omit<AskedTricksInputs, 'checks'> {
+  gathersPlaces: boolean;
+  hidesPlaces: boolean;
+}
 
 interface TrackerStatusInputs {
   placement: Placement | null;

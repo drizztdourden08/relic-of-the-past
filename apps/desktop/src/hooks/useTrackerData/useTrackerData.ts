@@ -59,7 +59,7 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
 
   const hidesPlaces = wholeRun.hidesPlaces === true;
   const snapshot = useMemo(() => (hidesPlaces ? withoutReach(wholeSnapshot) : wholeSnapshot), [hidesPlaces, wholeSnapshot]);
-  const unusedDoors = useUnusedDoors({ placement: gathersPlaces && !hidesPlaces ? placement : null, feed, assumed });
+  const unusedDoors = useUnusedDoors({ placement, feed, assumed, gathersPlaces, hidesPlaces });
   const tricks = useAskedTricks({ placement, feed, checks: effectiveCheckRecords, assumed });
   const run: RunContext = useMemo(
     () => ({ ...wholeRun, tricks, ...(gathersPlaces ? { places: placeCountsOf(effectiveCheckRecords, snapshot) } : {}) }),
