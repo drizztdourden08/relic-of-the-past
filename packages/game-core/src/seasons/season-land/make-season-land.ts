@@ -5,6 +5,7 @@ import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { screenObjects } from '../../shadow-casting/height-scene';
 import type { ScreenShadowData } from '../../shadow-casting-types';
+import { makeLeafLand } from '../leaf-land';
 import { growingObjects } from './growing-objects';
 import { layGrass } from './lay-grass';
 import { layObject } from './lay-object';
@@ -20,10 +21,10 @@ const marksOf = ({ area, tiles, project }: SeasonOrder, pixels: AreaPixels, scre
 };
 
 const makeSeasonLand = (order: SeasonOrder): SeasonLand | null => {
-  const { area, tiles, project } = order, screen = project.screens[area];
+  const { area, tiles, project, hasLeaves } = order, screen = project.screens[area];
   if (!screen) return null;
   const pixels = readAreaPixels(tiles), { width, height } = pixels;
-  return { area, width, height, marks: marksOf(order, pixels, screen) };
+  return { area, width, height, marks: marksOf(order, pixels, screen), leaves: hasLeaves ? makeLeafLand(area, pixels, project, screen) : null };
 };
 
 export { makeSeasonLand };

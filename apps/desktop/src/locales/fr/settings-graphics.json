@@ -44,6 +44,8 @@
   "seasons.autumn": "Automne",
   "seasons.winter": "Hiver",
   "seasons.spring": "Printemps",
+  "season-leaves.label": "Feuilles et pétales",
+  "season-leaves.description": "En automne, des feuilles entourent les arbres ; au printemps, des pétales. Le vent les emporte, et quiconque passe en courant, un coup d'épée ou une bombe les fait voler. Nécessite Saisons",
   "hd-ground.label": "Sol HD",
   "hd-ground.description": "Redessine l'herbe, les hautes herbes et la terre dans les couleurs du jeu, avec des bords doux et sans répétition. Les chemins et tout ce qui s'y trouve restent en place. Fonctionne avec ou sans Lumière et ombres.",
   "hd-water.label": "Eau HD",

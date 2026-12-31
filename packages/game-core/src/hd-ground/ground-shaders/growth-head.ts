@@ -30,6 +30,17 @@ ivec2 toArea(ivec2 world) { return world - ivec2(u_home); }
 vec4 fieldAt(ivec2 world) { return texelFetch(u_field, inside(toArea(world)), 0); }
 int landAt(ivec2 world) { return int(texelFetch(u_land, inside(toArea(world)), 0).r * 255.0 + 0.5); }
 float slowAt(ivec2 world) { return texelFetch(u_land, inside(toArea(world)), 0).g; }
+int footUnder(ivec2 world) {
+  int mark = int(texelFetch(u_land, inside(toArea(world)), 0).a * 255.0 + 0.5);
+  return mark == 0 ? -1 : world.y + mark - 1;
+}
+
+bool mayCover(ivec2 world, ivec2 root) {
+  if (!stands(kindAt(toArea(world)))) return true;
+  int foot = footUnder(world);
+  return foot >= world.y && root.y > foot;
+}
+
 void mark(int tone, float flatness) {
   float own = float(tone + 1) / 255.0;
   o_color = u_isAside > 0.5 ? vec4(0.0, 0.0, own, flatness) : vec4(own, 0.0, 0.0, flatness);

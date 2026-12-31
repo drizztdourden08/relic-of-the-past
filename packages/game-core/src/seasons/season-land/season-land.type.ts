@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import type { LeafLand } from '../leaf-land';
 
 type LandClass = 'none' | 'crown' | 'shrub' | 'bush' | 'hedge' | 'grass' | 'standing';
 
@@ -9,6 +10,7 @@ interface SeasonLand {
   width: number;
   height: number;
   marks: Uint8Array;
+  leaves: LeafLand | null;
 }
 
 interface LandDraft {
@@ -23,6 +25,7 @@ interface SeasonOrder {
   area: number;
   tiles: AreaTiles;
   project: ShadowCastingProject;
+  hasLeaves?: boolean;
 }
 
 interface KnownSeasonLand<Land> {

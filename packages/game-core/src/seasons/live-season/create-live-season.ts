@@ -4,27 +4,34 @@ import { HOURS } from '../../shadow-casting/day-cycle/day-cycle.constants';
 import { PLAYED_MODULES } from '../../shadow-casting/live-scene/live-scene.constants';
 import { windNow } from '../../wind-now';
 import { createLandWatch, isUnderSky } from '../land-watch';
-import { seasonAt } from '../season-calendar';
+import { sunFall } from '../leaf-paint';
+import { lyingAt, seasonAt } from '../season-calendar';
 import { DARK_WORLD_BIT } from '../season-land';
 import type { SeasonLands } from '../season-land';
+import { createLiveLeaves } from './create-live-leaves';
 import type { LiveSeason } from './live-season.type';
 
 const createLiveSeason = (lands: SeasonLands): LiveSeason => {
-  const watch = createLandWatch(lands);
+  const watch = createLandWatch(lands), leaves = createLiveLeaves();
   return {
-    rest: watch.rest,
+    rest: () => {
+      watch.rest();
+      leaves.rest();
+    },
     follow: (view) => {
-      const { core, colors, setting, dayMinutes, left, top, time } = view;
-      const hours = gameTime.tick({ time, dayMinutes, isPlaying: PLAYED_MODULES.has(core.mainModule) });
+      const { core, colors, setting, litHour, dayMinutes, left, top, time } = view, { mask, casts, mainModule } = core, isPlaying = PLAYED_MODULES.has(mainModule);
+      const days = gameTime.tick({ time, dayMinutes, isPlaying }) / HOURS;
       if (!isUnderSky(view)) return null;
       watch.arrive(core);
-      const { autumn, winter, spring } = seasonAt(setting, hours / HOURS);
+      const { autumn, winter, spring } = seasonAt(setting, days);
       if (autumn + winter + spring === 0) return null;
       watch.look(view);
-      windNow.step({ time, mainModule: core.mainModule, middle: [left + core.mask.width / 2, top + core.mask.height / 2] });
+      windNow.step({ time, mainModule, middle: [left + mask.width / 2, top + mask.height / 2] });
+      const known = watch.known(core), shown = watch.shown(core), isSpring = spring > autumn, lying = lyingAt(setting, days);
+      const { patches, kept } = leaves.follow({ core, lands: known, shown, left, top, time, isSpring, isPlaying, share: Math.max(autumn, spring) });
       return {
-        lands: watch.shown(core), shares: { autumn, winter, spring },
-        isDark: (core.area & DARK_WORLD_BIT) !== 0, mask: core.mask, colors, wind: windNow.uniforms(), seconds: time / 1000, left, top,
+        lands: shown, shares: { autumn, winter, spring }, isDark: (core.area & DARK_WORLD_BIT) !== 0, mask, colors, casts, left, top,
+        wind: windNow.uniforms(), seconds: time / 1000, patches, lying: Math.min(lying, kept), sun: sunFall(litHour),
       };
     },
   };

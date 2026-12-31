@@ -19,9 +19,9 @@ const drawSnow = ({ renderer, live, picture, time }: SnowFrame, view: SnowView):
 };
 
 const paintSnow = (frame: SnowFrame): boolean => {
-  const { live, fall, fallCanvas } = frame, setting = askedSeason(live), isAsked = setting !== 'off';
+  const { live, fall, fallCanvas } = frame, { setting } = askedSeason(live), isAsked = setting !== 'off';
   armLightScene(SNOW_USER, isAsked ? 'recordWithEntries' : 'off');
-  weatherNow.setCold(coldShare(seasonWanted()));
+  weatherNow.setCold(coldShare(seasonWanted().setting));
   const view = isAsked ? snowViewNow(setting, frame) : null, shown = view && drawSnow(frame, view);
   fallCanvas.hidden = !shown || !fall.draw(shown.fall, zoomOf(fallCanvas, shown.scene.mask.width));
   return shown !== null;

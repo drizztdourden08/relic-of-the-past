@@ -44,6 +44,8 @@
   "seasons.autumn": "Höst",
   "seasons.winter": "Vinter",
   "seasons.spring": "Vår",
+  "season-leaves.label": "Löv och kronblad",
+  "season-leaves.description": "På hösten ligger löv runt träden, på våren kronblad. Vinden bär dem, och den som springer förbi, ett svärdshugg eller en bomb virvlar upp dem. Kräver Årstider",
   "hd-ground.label": "HD-mark",
   "hd-ground.description": "Ritar gräs, högt gräs och jord på nytt i spelets färger, med mjuka kanter och utan upprepning. Stigar och allt på dem ligger kvar. Fungerar med och utan Ljus och skuggor.",
   "hd-water.label": "HD-vatten",

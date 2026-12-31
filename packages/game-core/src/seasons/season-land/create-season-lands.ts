@@ -5,8 +5,8 @@ import { stillPictures } from '../../land-builder/still-pictures';
 import { sameWords } from '../../shadow-casting/live-scene/same-words';
 import type { KnownSeasonLand, SeasonLandMaker, SeasonLands, SeasonOrder } from './season-land.type';
 
-const isStill = ({ order, pictures }: Omit<KnownSeasonLand<unknown>, 'land'>, { tiles, project }: SeasonOrder): boolean =>
-  order.project === project && sameWords(order.tiles.words, tiles) && samePictures(pictures, tiles);
+const isStill = ({ order, pictures }: Omit<KnownSeasonLand<unknown>, 'land'>, { tiles, project, hasLeaves }: SeasonOrder): boolean =>
+  order.project === project && order.hasLeaves === hasLeaves && sameWords(order.tiles.words, tiles) && samePictures(pictures, tiles);
 
 const createSeasonLands = <Land extends { area: number }>(make: SeasonLandMaker<Land>): SeasonLands<Land> => {
   const now: { known: readonly KnownSeasonLand<Land>[]; isWorking: boolean; round: number } = { known: [], isWorking: false, round: 0 };
