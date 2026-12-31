@@ -17,7 +17,7 @@ interface ScreenLookup {
   byRoomAny: Map<number, ScreenRecord>;
 }
 
-type ScreenMatchMethod = 'exact' | 'entrance' | 'palace-scan' | 'cave-single' | 'cave-ambiguous' | 'variant' | 'overworld';
+type ScreenMatchMethod = 'exact' | 'part' | 'palace-scan' | 'cave-single' | 'cave-ambiguous' | 'variant' | 'overworld';
 
 interface ScreenMatchResult {
   screen: ScreenRecord;
@@ -29,7 +29,9 @@ interface ScreenMatchResult {
 interface IndoorQuery {
   palaceIndex: number;
   roomIndex: number;
-  whichEntrance?: number;
+  linkX?: number;
+  linkY?: number;
+  doorArea?: number;
   variantState?: VariantGameState;
 }
 
