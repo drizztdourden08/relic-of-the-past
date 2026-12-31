@@ -1,0 +1,9 @@
+{
+  "goals": "Goals",
+  "show-done.label": "Show finished goals",
+  "show-done.text": "Goals you ticked off stay in the list.",
+  "placeholder": "A new goal",
+  "add": "Add",
+  "remove": "Remove",
+  "empty": "Nothing to do yet."
+}

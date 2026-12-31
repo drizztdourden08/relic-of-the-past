@@ -10,6 +10,7 @@ const pixelsOf = ({ cols, rows, width, height, clean, looks, tiles: { stride, wo
   cols, rows, width, height, entries: clean, isInk: inkEntries(cgram), palette: cgram, hashes: Uint32Array.from(looks, ({ hash }) => hash),
   attributes: Uint8Array.from(looks, (_, cell) => attributes[(words[Math.floor(cell / cols) * stride + (cell % cols)] ?? 0) & ATTRIBUTE_MASK] ?? 0),
   laid: new Uint8Array(clean.length),
+  behind: null,
 });
 
 const cleanGround = (draft: KindsDraft): KindsStep => {

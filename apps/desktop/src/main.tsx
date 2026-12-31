@@ -32,6 +32,8 @@ import { rotpControllersModule } from './controller-report/rotp-controllers-modu
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
 import { useRaceWidgets } from './widget-gates/useRaceWidgets';
 import { useWidgetDisabled } from './widget-gates/useWidgetDisabled';
+import { stopBadModule } from './mods/run/stop-bad-module';
+import { useAppWithMods } from './mods/shell/useAppWithMods';
 import { DEVELOPER_TOOLS, SETTINGS, VOLUME } from './main.constants';
 import { LEGAL_TEXT } from './legal.constants';
 import { ROTP_DATA_DOMAINS } from './storage/data-domains.constants';
@@ -62,16 +64,17 @@ installWidgetMirror();
 linkStreamerMode();
 
 const appTree = withSearchWords(withOwnRowTabs(screenTree));
-const modules = [...rendererModules, rotpShellModule, rotpControllersModule];
+const ownModules = [...rendererModules, rotpShellModule, rotpControllersModule];
 
 const root = document.getElementById('root');
 if (!root) throw new Error('index.html has no #root element');
 
 const App = () => {
+  const app = useAppWithMods({ modules: ownModules, screenTree: appTree, widgets: appWidgets });
   const showFlags = useHubShowFlags();
   const inputProfileMenu = useInputProfileMenu();
   const settings = useLiveSettings(SETTINGS);
-  const widgets = useRaceWidgets(appWidgets);
+  const widgets = useRaceWidgets(app.widgets);
   return (
     <BrockApp<AppSettings>
       locales={appLocales}
@@ -81,8 +84,8 @@ const App = () => {
       profileModes={APP_PROFILE_MODES}
       volume={VOLUME}
       developerTools={DEVELOPER_TOOLS}
-      screenTree={appTree}
-      modules={modules}
+      screenTree={app.screenTree}
+      modules={app.modules}
       onBeforeQuit={closeRunBeforeQuit}
       bootTasks={rendererBootTasks}
       widgets={widgets}
@@ -99,6 +102,8 @@ const App = () => {
       bugReport={rotpBugReport}
       startupPrompts={appStartupPrompts}
       toolbars={appToolbars}
+      toolbarPlacement="widgets"
+      onModuleProblem={stopBadModule}
       menu={inputProfileMenu}
     />
   );

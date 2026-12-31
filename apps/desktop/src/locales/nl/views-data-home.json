@@ -42,5 +42,7 @@
   "domain-description.link-sprites": "Eigen spelersprites in de Karakterstudio.",
   "domain-description.languages": "Uitgepakte talen en je taalsets.",
   "domain-description.msu": "MSU-1-muziekpakketten en de werkbestanden van de MSU Studio.",
-  "domain-description.logs": "Sessie- en consolelogboeken en debugopnamen."
+  "domain-description.logs": "Sessie- en consolelogboeken en debugopnamen.",
+  "domain.mods": "Mods",
+  "domain-description.mods": "De mods die je hebt toegevoegd, elk in een eigen map."
 }

@@ -41,7 +41,7 @@ const standingCasts = (casts: readonly CoreCast[], view: CastView, scene: LightS
     if (right < left) return [];
     const hasOval = ovalRight > ovalLeft, from = hasOval ? ovalLeft : left, to = hasOval ? ovalRight : right;
     const middle = (from + to + 1) / 2, x = view.left + middle, foot = view.top + (ground >= 0 ? ground : bottom + 1 + height);
-    const covering = groundUnder(scene, x, foot), isInWater = isWaterAt(scene, x, foot - 2);
+    const covering = groundUnder(scene, x, foot), isInWater = view.isRoom !== true && isWaterAt(scene, x, foot - 2);
     const { ground: standsOn, neverOn } = view.isRoom === true ? inRoom(cast, view, covering, at + 1) : outside(cast, covering);
     return [{
       number: at + 1, x, foot, ground: standsOn, neverOn, halfWidth: Math.max(middle - left, right + 1 - middle), girth: (to - from + 1) / 2, lowest: view.top + lowestOf(cast), height, top: view.top + top,

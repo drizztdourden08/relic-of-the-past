@@ -19,6 +19,7 @@ import app_en_hud from '../src/locales/en/hud.json';
 import app_en_language_editor from '../src/locales/en/language-editor.json';
 import app_en_language_names from '../src/locales/en/language-names.json';
 import app_en_light_studio from '../src/locales/en/light-studio.json';
+import app_en_mods from '../src/locales/en/mods.json';
 import app_en_msu_studio from '../src/locales/en/msu-studio.json';
 import app_en_nav_labels from '../src/locales/en/nav-labels.json';
 import app_en_path from '../src/locales/en/path.json';
@@ -112,6 +113,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'language-editor', kind: 'app', messages: app_en_language_editor },
   { locale: 'en', namespace: 'language-names', kind: 'app', messages: app_en_language_names },
   { locale: 'en', namespace: 'light-studio', kind: 'app', messages: app_en_light_studio },
+  { locale: 'en', namespace: 'mods', kind: 'app', messages: app_en_mods },
   { locale: 'en', namespace: 'msu-studio', kind: 'app', messages: app_en_msu_studio },
   { locale: 'en', namespace: 'nav-labels', kind: 'app', messages: app_en_nav_labels },
   { locale: 'en', namespace: 'path', kind: 'app', messages: app_en_path },

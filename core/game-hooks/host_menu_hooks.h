@@ -32,9 +32,8 @@ bool GameHook_HostMenuSkipsBottleMenu(void);
 // Called from Hud_LookupInventoryItem: true selects the 24-entry inventory table.
 bool GameHook_HostMenuNewStyleItems(void);
 
-// Drop the takeover and map hud_cur_item back onto an id the 21-entry table has, re-deriving
-// current_item_y from it. Called from GateWordSideEffects the instant kFeatures2_HostMenu reads
-// clear. It runs AFTER the bit clears, so the lookup resolves through the table being landed on.
+// Drop the takeover. Called from GateWordSideEffects the instant kFeatures2_HostMenu reads clear.
+// The number of the chosen item is translated by ItemNumbers_Follow (item_numbers.c).
 void HostMenu_Restore(void);
 
 // Blank the player character's OAM entries for this frame while the host owns the menu, so the host's
