@@ -451,6 +451,16 @@
       "sites": [
         "core/zelda3/src/variables.h (ancilla_arr25), used by ancilla.c for the ice rod shot, the powder, the lamp and door debris"
       ]
+    },
+    "environmentSprites": {
+      "flag": "kFeatures2_EnvironmentSprites",
+      "word": 2,
+      "bit": 8192,
+      "bundleFlag": "MiscBugFixes",
+      "category": "visual-only",
+      "sites": [
+        "core/zelda3/src/zelda_rtl.c (ZeldaDrawPpuFrame) via corrected_tiles_draw.c"
+      ]
     }
   }
 }

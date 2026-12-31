@@ -767,6 +767,23 @@ const BUNDLE_FIXES: FeatureDef[] = [
     affectsVanillaParity: true,
     live: true,
   },
+  {
+    id: 'environmentSprites',
+    label: { key: 'features:feature.environmentSprites.label' },
+    description: 'Added here, not upstream. Sites: core/zelda3/src/zelda_rtl.c (ZeldaDrawPpuFrame) via corrected_tiles_draw.c, and the posts of house doors in packages/game-core/src/shadow-casting/room-scene',
+    userMessage: { key: 'features:feature.environmentSprites.message' },
+    group: 'Bug fixes',
+    kind: 'features0-bit',
+    origin: 'snesrev',
+    bundleOrigin: 'MiscBugFixes',
+    flag: 'kFeatures2_EnvironmentSprites',
+    word: 2,
+    bit: 8192,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
 ];
 
 export { BUNDLE_FIXES };
