@@ -2,7 +2,7 @@
 import type { FireShape, FireSpot } from './real-fire.type';
 
 const TILE_PX = 8;
-const TALL: FireShape = { halfWidth: 5.4, height: 16.5, smoke: 0, sparks: 1, isBehind: false };
+const TALL: FireShape = { halfWidth: 6, height: 21, smoke: 0, sparks: 1, isBehind: false };
 const SMALL: FireShape = { halfWidth: 5.2, height: 17, smoke: 0.25, sparks: 1, isBehind: false };
 const WALL: FireShape = { halfWidth: 2.9, height: 10.5, smoke: 0, sparks: 0, isBehind: false };
 const HEARTH: FireShape = { halfWidth: 6, height: 11, smoke: 0, sparks: 1, isBehind: true };

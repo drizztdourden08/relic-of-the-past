@@ -37,7 +37,7 @@ float tongue(vec2 at, float middle, float wide, float tall, float seed) {
   float up = at.y / tall;
   if (up < 0.0 || up > 1.0) return -1.0;
   float bend = v_hot.w * up * up * 1.1 + (noise(vec2(seed * 31.0, at.y * 0.16 - u_time * 3.1)) - 0.5) * 3.4 * up;
-  float side = wide * pow(1.0 - up, 0.72) * (0.72 + 0.5 * noise(vec2(seed * 7.0 + at.x * 0.2, at.y * 0.28 - u_time * 5.2)));
+  float side = wide * (0.74 + 0.26 * smoothstep(0.0, 0.14, up)) * pow(1.0 - up, 0.72) * (0.72 + 0.5 * noise(vec2(seed * 7.0 + at.x * 0.2, at.y * 0.28 - u_time * 5.2)));
   return 1.0 - abs(at.x - middle - bend) / max(side, 0.35) - up * 0.18;
 }
 
@@ -47,6 +47,12 @@ float heatOf(vec2 at, float size) {
   float best = tongue(at, 0.0, wide * 0.72, tall * (0.8 + 0.3 * noise(vec2(seed * 53.0, u_time * 1.9))), seed);
   best = max(best, tongue(at, -wide * 0.5, wide * 0.52, tall * (0.34 + 0.42 * noise(vec2(seed * 17.0 + 3.0, u_time * 2.6))), seed + 0.31));
   return max(best, tongue(at, wide * 0.5, wide * 0.52, tall * (0.34 + 0.42 * noise(vec2(seed * 29.0 + 8.0, u_time * 2.4))), seed + 0.67));
+}
+
+float coreAt(vec2 at, float size) {
+  float wide = v_shape.x * (0.45 + 0.55 * size), tall = v_shape.y * size;
+  float flick = noise(vec2(v_root.w * 71.0, u_time * 3.3));
+  return tongue(at - vec2((flick - 0.5) * wide * 0.3, 0.0), 0.0, wide * 0.5, tall * (0.3 + 0.24 * flick), v_root.w + 0.13);
 }
 
 float sparkAt(vec2 at, float size) {
@@ -68,10 +74,10 @@ float smokeAt(vec2 at, float size) {
   return step(0.12, puff) * (1.0 - up) * 0.3 * size * floor(v_warm.w / 10.0) / 4.0;
 }
 
-vec4 fireColor(float heat, float up) {
-  vec3 hot = v_hot.rgb, core = mix(hot, vec3(1.0), 0.74), inner = min(hot * vec3(1.2, 1.16, 1.0), 1.0);
+vec4 fireColor(float heat, float core) {
+  vec3 hot = v_hot.rgb, white = mix(hot, vec3(1.0), 0.74), inner = min(hot * vec3(1.2, 1.16, 1.0), 1.0);
   vec3 middle = min(vec3(hot.r * 1.17, hot.g * 0.72, hot.b * 0.45), 1.0), outer = vec3(hot.r * 0.86, hot.g * 0.31, hot.b * 0.36);
-  if (heat > 0.66 && up < 0.52) return vec4(core, 1.0);
+  if (heat > 0.3 && core > 0.12) return vec4(white, 1.0);
   if (heat > 0.42) return vec4(inner, 1.0);
   if (heat > 0.19) return vec4(middle, 1.0);
   return heat > 0.0 ? vec4(outer, 1.0) : vec4(0.0);
@@ -90,7 +96,7 @@ void main() {
   vec3 art = texture(u_picture, (area - u_view) / u_frame).rgb;
   if (look >= 2.0 && max(art.r, max(art.g, art.b)) > 0.25) discard;
   float heat = heatOf(at, size);
-  vec4 color = fireColor(heat, at.y / v_shape.y);
+  vec4 color = fireColor(heat, coreAt(at, size));
   if (color.a == 0.0 && mod(look, 2.0) >= 1.0) {
     float spark = sparkAt(at, size);
     if (spark > 0.05) color = vec4(mix(v_hot.rgb * vec3(1.0, 0.5, 0.3), v_hot.rgb * 1.15, spark), 1.0);
