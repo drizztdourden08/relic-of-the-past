@@ -7,6 +7,12 @@
 #include "src/types.h"
 #include "shop_payment.h"
 
+enum { kShopMostDigits = 4 };
+
+// Splits |amount| into the tiles of its digits, most significant first. Returns how many, or 0 when one of
+// them has no tile.
+int ShopPriceDigits(uint16 amount, uint8 *out);
+
 // Draws the shelf as |grant| (the entry's own id, virtual ids included) with |amount|
 // of |currency| priced under it. False when the assigned item has no art, leaving the
 // caller to fall back to the vendored draw.
