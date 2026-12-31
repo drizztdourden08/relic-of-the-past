@@ -130,6 +130,7 @@ const LIVE_SETTING_KEYS = [
   'hdStone',
   'hdWalls',
   'hdWater',
+  'pictureParts',
   'pictureSwipeSeconds',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',

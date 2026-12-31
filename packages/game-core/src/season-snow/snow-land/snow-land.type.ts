@@ -33,6 +33,7 @@ interface TileFacts {
   isHole: Uint8Array;
   isFloor: Uint8Array;
   isByWater: Uint8Array;
+  isWoods: Uint8Array;
 }
 
 interface SnowDraft extends LandFacts {
@@ -47,6 +48,11 @@ interface SnowDraft extends LandFacts {
   walls: Uint8Array;
   own: Float32Array;
   veils: Float32Array;
+}
+
+interface SteadyLeans {
+  across: Float32Array;
+  down: Float32Array;
 }
 
 interface CellPlace {
@@ -65,4 +71,4 @@ interface Facing {
   rise: number;
 }
 
-export type { CellPlace, CoverKind, Facing, LandFacts, SizedLand, SnowDraft, SnowLand, TileFacts };
+export type { CellPlace, CoverKind, Facing, LandFacts, SizedLand, SnowDraft, SnowLand, SteadyLeans, TileFacts };
