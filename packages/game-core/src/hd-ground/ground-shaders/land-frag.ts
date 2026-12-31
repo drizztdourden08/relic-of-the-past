@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind data */
 import { DICE } from './dice';
+import { FOOT_MARK } from './foot-mark';
 import { SHADER_HEAD } from './shader-head';
 import { SORTED_KIND } from './sorted-kind';
 
-const LAND_FRAG = `${SHADER_HEAD}${SORTED_KIND}${DICE}
+const LAND_FRAG = `${SHADER_HEAD}${SORTED_KIND}${DICE}${FOOT_MARK}
 uniform sampler2D u_field;
 
 bool isCutNear(ivec2 at) {
@@ -49,7 +50,7 @@ void main() {
     else if (kind != BROW && kind != RIM) kind = field.g > 0.0 && isCutNear(at) ? STUB : kind == STUB ? STUB : GRASS;
   }
   float slow = drift(world, 52.0, 51) * 0.55 + drift(world, 21.0, 52) * 0.3 + drift(world, 8.0, 53) * 0.15;
-  o_color = vec4(float(kind) / 255.0, slow, clamp(under, 0.0, 1.0), 1.0);
+  o_color = vec4(float(kind) / 255.0, slow, clamp(under, 0.0, 1.0), stands(kindAt(at)) ? footMark(at) : 1.0);
 }
 `;
 
