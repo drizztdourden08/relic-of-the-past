@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 import { ROLE } from '../ground-surfaces/ground-surfaces.constants';
-import caveTiles from './cave-tiles.json';
-import cliffTiles from './cliff-tiles.json';
+import caveTiles from '../../../data/cave-tiles.json';
+import cliffTiles from '../../../data/cliff-tiles.json';
 
 const WALL = { none: 0, plain: 1, still: 2, round: 3, rung: 4 } as const;
 const CLIFF_TILES: ReadonlyMap<string, number> = new Map(Object.entries(cliffTiles));
