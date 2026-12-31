@@ -60,6 +60,7 @@ interface PastRoom {
 }
 
 interface LiveRoom {
+  leave: () => void;
   draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
   rest: () => void;
 }

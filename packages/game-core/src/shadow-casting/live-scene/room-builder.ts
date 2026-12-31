@@ -18,7 +18,7 @@ import { tilesReady } from './tiles-ready';
 
 const hasNewParts = ({ hasLamps, hasFire }: RoomState): boolean => hasLamps !== lightSwitches.addedLamps || hasFire !== lightSwitches.realFire;
 
-const roomBuilder = (now: RoomState, renderer: ShadowRenderer, arrival: Arrival): ((frame: LiveFrame, room: CoreRoom) => void) => {
+const roomBuilder = (now: RoomState, renderer: Pick<ShadowRenderer, 'setScenes'>, arrival: Arrival): ((frame: LiveFrame, room: CoreRoom) => void) => {
   const build = (room: CoreRoom, project: ShadowCastingProject): void => {
     const tiles = room.tiles(), sources = roomSources(project, room);
     now.words = tiles.words.slice();

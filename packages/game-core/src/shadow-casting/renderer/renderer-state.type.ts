@@ -18,6 +18,8 @@ interface Renderer {
   blade: BladePass | null;
   slots: SceneSlot[];
   joined: JoinedSlot;
+  joinedLand: JoinedSlot;
+  joinedRooms: JoinedSlot;
   isJoined: boolean;
   ahead: LightScene | null;
   meetsFrom: number | null;

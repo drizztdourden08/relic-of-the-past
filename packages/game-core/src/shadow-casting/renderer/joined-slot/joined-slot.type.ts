@@ -11,10 +11,14 @@ interface JoinedSources {
   plan: Layer;
   marksAndLand: Layer;
   tint: Layer;
+  marks: Layer | null;
+  glass: Layer | null;
+  added: Layer | null;
 }
 
 interface JoinedSlot extends SceneSlot {
   window: Rect | null;
+  isInside: boolean;
   sources: JoinedSources | null;
   laid: readonly ScenePiece[];
   changed: readonly Rect[];

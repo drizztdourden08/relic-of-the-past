@@ -18,8 +18,8 @@ const rectOf = ({ left, top, scene }: ScenePiece): Rect => ({ left, top, right: 
 const isLaid = (laid: readonly ScenePiece[], { left, top, scene }: ScenePiece): boolean =>
   laid.some((known) => known.scene === scene && known.left === left && known.top === top);
 
-const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { width, height }: LightScene): void => {
-  for (const { framebuffer, texture } of slot.sources ? Object.values(slot.sources) : []) {
+const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { scene: { width, height } }: JoinedLand): void => {
+  for (const { framebuffer, texture } of slot.sources ? Object.values(slot.sources).filter((layer) => layer !== null) : []) {
     gl.deleteFramebuffer(framebuffer);
     gl.deleteTexture(texture);
   }
@@ -29,13 +29,14 @@ const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { width, height 
   }
   slot.spares.clear();
   Object.assign(slot, { laid: [], changed: [], waiting: [], lit: { light: null, flash: null, lamps: null } });
-  showSources(gl, slot, openSources(gl, width, height));
+  showSources(gl, slot, openSources(gl, width, height, slot.isInside));
 };
 
-const moveOver = (gl: WebGL2RenderingContext, slot: JoinedSlot, { window, scene }: JoinedLand): Rect | null => {
+const moveOver = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLand): Rect | null => {
+  const { window, scene } = land;
   const whole = wholeOf(scene), before = slot.window, { sources } = slot;
   if (!sources || !before || sources.surface.width !== scene.width || sources.surface.height !== scene.height || !canCopyHeights(gl)) {
-    openAnew(gl, slot, scene);
+    openAnew(gl, slot, land);
     return null;
   }
   const across = window.left - before.left, down = window.top - before.top;
@@ -57,6 +58,10 @@ const setJoined = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLan
   layPanes(gl, slot, pieces);
   Object.assign(slot, { scene: land.scene, window: land.window, laid: pieces });
   slot.lit.lamps = null;
+  slot.baked.beams = '';
+  if (!sources.glass) return;
+  gl.bindTexture(gl.TEXTURE_2D, sources.glass.texture);
+  gl.generateMipmap(gl.TEXTURE_2D);
 };
 
 export { setJoined };

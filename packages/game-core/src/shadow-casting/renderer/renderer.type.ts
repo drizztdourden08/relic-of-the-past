@@ -2,8 +2,8 @@
 import type { BurningFire, FireAir } from '../../real-fire';
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { FlameNow } from '../flame-sway';
-import type { Layer } from '../gl-passes';
-import type { JoinedLand } from '../joined-land';
+import type { Box, Layer } from '../gl-passes';
+import type { JoinedLand, Rect } from '../joined-land';
 import type { LampPicture, LightScene } from '../height-scene';
 import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
@@ -68,6 +68,19 @@ interface RoomLook {
   movedLamps: readonly LampPicture[];
 }
 
+interface JoinedRoom {
+  look: RoomLook;
+  rect: Rect;
+  lift: number;
+}
+
+interface RoomRun {
+  look: RoomLook;
+  lift: number;
+  isFirst: boolean;
+  scissor?: Box;
+}
+
 interface LightFrame {
   picture: TexImageSource;
   isClean?: boolean;
@@ -79,6 +92,7 @@ interface LightFrame {
   mask: FrameMask | null;
   mood: ShadowMood | null;
   room?: RoomLook;
+  rooms?: readonly JoinedRoom[];
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
   air?: FireAir;
@@ -217,6 +231,7 @@ interface Dust {
 }
 
 export type {
+  JoinedRoom, RoomRun,
   CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPart, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
   SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };
