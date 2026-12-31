@@ -9,6 +9,7 @@ enum {
   kSavedPlace_None = 0,
   kSavedPlace_Outdoors = 1,
   kSavedPlace_Dungeon = 2,
+  kSavedPlace_Arrives = 0x40,  // the spot is loading
   kSavedPlace_Asked = 0x80,  // the question is on the screen
 };
 

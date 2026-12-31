@@ -36,4 +36,7 @@ bool SavedPlace_IsAsking(void);
 /** The answer to that question. True when it was one. */
 bool SavedPlace_Answered(void);
 
+/** True when Link stands at a saved spot as the picture opens, so he does not step out of a door. Call site: OpenSpotlight_Next2 (overworld.c). */
+bool GameHook_ArrivesStanding(void);
+
 #endif  // HANDHELD_SAVING_H

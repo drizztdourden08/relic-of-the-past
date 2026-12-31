@@ -7,6 +7,7 @@
 #include "ancilla.h"
 #include "player.h"
 #include "game_hooks.h"
+#include "handheld/saving.h"
 #include "misc.h"
 #include "messaging.h"
 #include "player_oam.h"
@@ -644,7 +645,7 @@ void OpenSpotlight_Next2() {  // 829a37
   }
 
   if (main_module_index == 9) {
-    if (dungeon_room_index != 0x20)
+    if (dungeon_room_index != 0x20 && !GameHook_ArrivesStanding())
       submodule_index = link_direction_facing ? 0xa : 0xb;
 
     ow_countdown_transition = 16;

@@ -24,6 +24,7 @@ enum {
   kStart_OldMan = 5,
   kFollower_OldMan = 4,
   kModule_LoadFile = 5,
+  kRoom_Home = 0x104,
 };
 
 static uint8 *Bytes(void) { return g_ram + SRM_SAVED_PLACE; }
@@ -91,7 +92,21 @@ bool SavedPlace_Answered(void) {
     return true;
   }
   b[0] &= ~kSavedPlace_Asked;
-  if (b[0] == kSavedPlace_Dungeon) SavedPlace_EnterDungeon(b[1], WORD(b[2]));
-  else SavedPlace_EnterArea(b[1], WORD(b[2]), WORD(b[4]));
+  if (b[0] == kSavedPlace_Dungeon) {
+    SavedPlace_EnterDungeon(b[1], WORD(b[2]));
+  } else {
+    b[0] |= kSavedPlace_Arrives;
+    SavedPlace_EnterArea(b[1], WORD(b[2]), WORD(b[4]));
+  }
+  return true;
+}
+
+// The room he came from is his house from here on, since the loader was told of none that exists.
+bool GameHook_ArrivesStanding(void) {
+  uint8 *b = Bytes();
+  if (!(b[0] & kSavedPlace_Arrives))
+    return false;
+  b[0] &= ~kSavedPlace_Arrives;
+  dungeon_room_index = kRoom_Home;
   return true;
 }
