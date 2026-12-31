@@ -4,7 +4,7 @@ import { effectsRest } from '@app/game/picture-swap';
 import { seasonWanted } from './season-wanted';
 import type { WantedSeason } from './useSeasons.type';
 
-const askedSeason = (live: LiveSeason): WantedSeason => {
+const askedSeason = (live: Pick<LiveSeason, 'rest'>): WantedSeason => {
   const wanted = seasonWanted();
   if (wanted.setting === 'off') live.rest();
   return effectsRest() ? { ...wanted, setting: 'off' } : wanted;
