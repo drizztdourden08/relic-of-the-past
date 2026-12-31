@@ -29,5 +29,18 @@
   "openFailed.unknown": "O app não conseguiu usar este arquivo ou salvá-lo.",
   "runRefused.stateSave": "As regras de partida deste perfil não permitem salvar um estado.",
   "runRefused.stateLoad": "As regras de partida deste perfil não permitem carregar um estado.",
-  "runRefused.turbo": "As regras de partida deste perfil não permitem o Turbo."
+  "runRefused.turbo": "As regras de partida deste perfil não permitem o Turbo.",
+  "seedRefused.message": "O jogo não aceitou uma parte desta seed: {tables}. Podem faltar checks ali. Crie uma nova seed e relate esta.",
+  "seedRefused.whole": "O jogo não aceitou esta seed e está rodando sem ela. Crie uma nova seed e relate esta.",
+  "seedRefused.table.items": "itens",
+  "seedRefused.table.shops": "lojas",
+  "seedRefused.table.ponds": "lagos das fadas",
+  "seedRefused.table.minigames": "minijogos",
+  "seedRefused.table.pots": "potes",
+  "seedRefused.table.entrances": "entradas",
+  "seedRefused.table.enemies": "inimigos",
+  "seedRefused.table.hints": "dicas",
+  "seedRefused.table.start": "itens iniciais",
+  "seedRefused.table.maze": "a corrida do labirinto",
+  "seedRefused.table.dig": "o local de escavação da flauta"
 }

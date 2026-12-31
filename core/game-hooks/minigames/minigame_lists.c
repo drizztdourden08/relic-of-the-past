@@ -13,6 +13,7 @@
 // The lists are session state the host arms again from the seed. With the gate closed or no list armed,
 // nothing here is read and the vendored roll runs.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "save_bytes.h"
 #include "seed_tables.h"
 #include "minigame_lists.h"
@@ -64,12 +65,12 @@ void WasmClearMinigameLists(void) {
 // One byte per result (minigame_lists.h), and how many of the last ones repeat after the end.
 EMSCRIPTEN_KEEPALIVE
 int WasmSetMinigameList(int game, const uint8 *bytes, int len, int tail) {
-  if (game < 0 || game >= kMinigames || bytes == NULL) return 0;
-  if (len <= 0 || len > kMaxResults || tail <= 0 || tail > len) return 0;
-  if (Minigame_InGrove(game) && (len > kGrove_MaxResults || kGrove_Tail % tail != 0)) return 0;
+  if (game < 0 || game >= kMinigames || bytes == NULL) return SeedRefusal_Tell(kSeedTable_Minigames);
+  if (len <= 0 || len > kMaxResults || tail <= 0 || tail > len) return SeedRefusal_Tell(kSeedTable_Minigames);
+  if (Minigame_InGrove(game) && (len > kGrove_MaxResults || kGrove_Tail % tail != 0)) return SeedRefusal_Tell(kSeedTable_Minigames);
   for (int i = 0; i < len; i++) {
     bool gives = bytes[i] < kResult_Ids || bytes[i] >= kResult_Bee;
-    if (!gives && !(Result_IsItem(bytes[i]) && i < len - tail)) return 0;
+    if (!gives && !(Result_IsItem(bytes[i]) && i < len - tail)) return SeedRefusal_Tell(kSeedTable_Minigames);
   }
   memcpy(g_lists[game].results, bytes, (size_t)len);
   g_lists[game].length = len;
@@ -79,9 +80,9 @@ int WasmSetMinigameList(int game, const uint8 *bytes, int len, int tail) {
 
 EMSCRIPTEN_KEEPALIVE
 int WasmSetMinigameItem(int game, int number, int new_item, int msg, int fire_id) {
-  if (game < 0 || game >= kMinigames || number < 0 || number >= kMinigame_MaxItems) return 0;
+  if (game < 0 || game >= kMinigames || number < 0 || number >= kMinigame_MaxItems) return SeedRefusal_Tell(kSeedTable_Minigames);
   // The item of another player is asked on the requested gate: the latched one follows a frame later.
-  if (new_item >= kResult_Ids && !GameHook_IsVirtualGrantId(new_item) && !GameHook_ForeignSentinelRequested(new_item)) return 0;
+  if (new_item >= kResult_Ids && !GameHook_IsVirtualGrantId(new_item) && !GameHook_ForeignSentinelRequested(new_item)) return SeedRefusal_Tell(kSeedTable_Minigames);
   g_items[game][number] = (MinigameItem){true, (uint8)new_item, (int16)msg, (int16)fire_id};
   return 1;
 }

@@ -62,6 +62,10 @@ An approval site takes the chain's answer as it stands.
 An open site lets anyone signed in through: a ban on that site stays a ban, the admin list still makes an admin, and everyone else is a member.
 The chain runs on both kinds of site, since the groups it reads from Discord and GitHub are the person's on every site.
 
+## packages/hub-server/src/access/shown-user.ts
+
+What an admin gets of another account. The picture stays out, because the page shows none and it can be a photo from the provider.
+
 ## packages/hub-server/src/access/site-user.ts
 
 The site's own record is lifted to `access`, so a page reads one field whichever site it is on.

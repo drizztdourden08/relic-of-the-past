@@ -137,6 +137,7 @@
   "setting.titleFollowsProgress": "進行状況, セーブデータ, 剣, 闇の世界, タイトル, タイトル画面, オープニング, イントロ, Follows Progress, title progress save sword tier dark world",
   "setting.langMenuScreens": "ファイル選択, 名前入力, コピー, 消す, メニュー, 言語, 翻訳, 日本語, ことば, File Select Screens, language file select name entry copy erase menu screens translation graphics",
   "setting.fileSelectLook": "ファイル選択, セーブ, コピー, 消す, 名前, 見た目, 日本版, file select look",
+  "setting.nameKeyboard": "名前, キーボード, 入力, 文字, モダン, クラシック, name keyboard",
   "setting.langPauseWords": "文字, 用語, 言語, 翻訳, 日本語, ことば, ポーズ, ポーズ画面, メニュー, 持ち物, HUD and Pause Words, language pause menu words text translation graphics",
   "setting.langMapLabels": "マップ, 地図, 階, フロア, 表記, 言語, 翻訳, 日本語, ことば, ダンジョン, 迷宮, Map Labels, language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "スタッフロール, エンディング, クレジット, 言語, 翻訳, 日本語, ことば, Ending and Credits, language ending credits captions translation graphics",
@@ -253,5 +254,7 @@
   "setting.pathStrength": "道, ルート, 案内, 光の帯, 明るさ, 濃い, 薄い, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "道, ルート, 案内, 光の帯, 動き, 静止, アニメーション, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "道, ルート, 案内, 光の帯, 隠し, 秘密, 壁, 爆弾, 岩, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "道, ルート, 案内, 光の帯, 画面, 数, 距離, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "道, ルート, 案内, 光の帯, 画面, 数, 距離, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "トラッカー, チェック, 隠す, 未発見, アイテム, ヒント, シード, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "トラッカー, チェック, 名前, 種類, 場所, 数, tracker checks level names kinds places counts"
 }

@@ -175,8 +175,8 @@
   "show-max-items-in-yellow.description": "ルピー、爆弾、矢が最大数のとき、黄色で強調します",
   "carry-more-rupees.label": "大きな財布",
   "carry-more-rupees.description": "ルピーの最大所持数を999から9999に増やします",
-  "prefill-file-name.label": "ファイル名を事前入力",
-  "prefill-file-name.description": "新しいファイルは「リンク」の名前で始まり、カーソルは「おわり」にあります。",
+  "prefill-file-name.label": "リンクの名前で始める",
+  "prefill-file-name.description": "新しいファイルの名前を決めるとき、最初から「リンク」と入っています。",
   "archery-needs-bow.label": "弓矢の的当てで弓を確認",
   "archery-needs-bow.description": "撃つものがないときに的当てがお金を取らないようにし、店の人が理由を教えてくれます。",
   "map-on-select.label": "セレクトでマップを開く",
@@ -196,5 +196,9 @@
   "names-in-trackers.description": "アプリの言語に名前がある場合、トラッカー、通知、ポーズメニューにこのプロフィールの名前パックの名前を表示します。オフでは通常の名前を表示します。",
   "section.extra-games.title": "新しいゲーム",
   "grove-games.label": "森の広場のゲーム",
-  "grove-games.description": "オカリナの少年がいた場所の新しいゲーム2つです。オカリナが目ざめると遊べます。光の世界では父親とのボール遊び、闇の世界ではいじめっ子が隠した友だちさがしです。シードではランダマイザーの設定で決まります。"
+  "grove-games.description": "オカリナの少年がいた場所の新しいゲーム2つです。オカリナが目ざめると遊べます。光の世界では父親とのボール遊び、闇の世界ではいじめっ子が隠した友だちさがしです。シードではランダマイザーの設定で決まります。",
+  "tracker-hides.label": "未発見のアイテムを隠す",
+  "tracker-hides.description": "ゲームで知ったアイテムだけをトラッカーに表示します。オフでは、シードのすべてのチェックの中身を表示します。",
+  "tracker-hides-to.label": "表示しておくもの",
+  "tracker-hides-to.description": "未発見のアイテムを隠している間に、トラッカーが教える範囲です。"
 }

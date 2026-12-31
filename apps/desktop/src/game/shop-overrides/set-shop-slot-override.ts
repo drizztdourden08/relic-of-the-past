@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { seedRefusals } from '../seed-refusals';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { ShopSlotTarget } from '@rotp/randomizer';
 import { log } from '../../log-bus';
@@ -13,6 +14,7 @@ const setShopSlotOverride = (
   if (!isArmableOverrideId(newItem)) {
     log.error(`[Randomizer] Shop slot override refused: item 0x${newItem.toString(16)} `
       + `is outside the grantable id range (room 0x${roomId.toString(16)} subtype ${subtype})`);
+    seedRefusals.note('shops');
     return;
   }
   const mod = getModule();

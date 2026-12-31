@@ -137,6 +137,7 @@
   "setting.titleFollowsProgress": "postęp, zapis gry, miecz, Mroczny Świat, ekran tytułowy, intro, wstęp, Follows Progress, title progress save sword tier dark world",
   "setting.langMenuScreens": "wybór pliku, wybór zapisu, wpisywanie imienia, kopiuj, usuń, menu, język, tłumaczenie, przekład, File Select Screens, language file select name entry copy erase menu screens translation graphics",
   "setting.fileSelectLook": "wybór pliku, zapis, kopiuj, usuń, imię, wygląd, japoński, file select look",
+  "setting.nameKeyboard": "klawiatura imienia, klawiatura, imię, pisanie, litery, nowoczesna, klasyczna, name keyboard",
   "setting.langPauseWords": "słowa, tekst, język, tłumaczenie, przekład, pauza, menu pauzy, ekwipunek, HUD and Pause Words, language pause menu words text translation graphics",
   "setting.langMapLabels": "mapa, piętro, etykiety, podpisy, język, tłumaczenie, przekład, loch, lochy, podziemia, Map Labels, language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "napisy końcowe, zakończenie, twórcy, język, tłumaczenie, przekład, Ending and Credits, language ending credits captions translation graphics",
@@ -253,5 +254,7 @@
   "setting.pathStrength": "droga, ścieżka, trasa, przewodnik, wstęga światła, siła, jasny, słaby, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "droga, ścieżka, trasa, przewodnik, wstęga światła, ruch, nieruchomy, animacja, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "droga, ścieżka, trasa, przewodnik, wstęga światła, ukryte, sekret, ściana, bomba, kamień, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "droga, ścieżka, trasa, przewodnik, wstęga światła, ekrany, liczba, odległość, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "droga, ścieżka, trasa, przewodnik, wstęga światła, ekrany, liczba, odległość, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "tracker, checki, ukryj, nieodkryte, przedmioty, wskazówki, ujawnione, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "tracker, checki, poziom, nazwy, rodzaj, miejsca, ile, tracker checks level names kinds places counts"
 }

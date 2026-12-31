@@ -68,7 +68,7 @@ const createEntitySource = (): LightSource => {
       const source: SourceFrame = { core, entities: project.entities, kinds: known.kinds, frame, time, night };
       for (const body of bodiesOf(source)) follow(body, source);
       burnOn(time);
-      const shining = [...burnings].map(([key, burning]) => shineOf(key, burning, project.entities));
+      const shining = [...burnings].map(([key, burning]) => shineOf(key, burning, { entities: project.entities, isDark: core.room?.isDark === true }));
       return {
         lights: shining.flatMap(({ light }) => light ?? []),
         glows: shining.flatMap(({ glow }) => glow ?? []).sort((one, other) => other.strength - one.strength).slice(0, MOST_GLOWS),

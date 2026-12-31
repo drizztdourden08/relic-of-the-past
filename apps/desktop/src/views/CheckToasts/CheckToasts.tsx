@@ -29,10 +29,10 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   const notify = settings.notifyCheckFound;
   const [notifyWhenClosed] = useWidgetPref<boolean>(CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF, true);
   const trackerOpen = useTrackerOpen();
-  const { entries, dismiss } = useCheckToasts(notify && (trackerOpen || notifyWhenClosed));
   const notices = useOnlineNoticeToasts();
   const shownNotices = useShownNotices(notices.entries);
   const run = useRunContext();
+  const { entries, dismiss } = useCheckToasts(notify && run.hidesPlaces !== true && (trackerOpen || notifyWhenClosed));
   const skin = useLayoutNotices(height);
 
   const toasts: PlayAreaNoticeItem[] = useMemo(() => entries.map((moment) => ({

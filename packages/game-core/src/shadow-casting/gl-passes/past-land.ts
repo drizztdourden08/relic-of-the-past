@@ -5,7 +5,12 @@ const PAST_LAND = `
 const float STARTS_BEFORE = 9.0;
 const float BESIDE[5] = float[5](0.0, 20.0, -20.0, 36.0, -36.0);
 ${LAND_FOLD}
-vec3 landAt(vec2 area) { return texelFetch(u_marks, ivec2(area.x, area.y + u_size.y), 0).rgb; }
+vec4 landOf(vec2 area) {
+  vec2 inside = clamp(area, vec2(0.5), u_size - 0.5);
+  return texelFetch(u_marks, ivec2(inside.x, inside.y + u_size.y), 0);
+}
+
+vec3 landAt(vec2 area) { return landOf(area).rgb; }
 
 bool isGround(vec2 frame) {
   if (any(lessThan(frame, vec2(0.0))) || any(greaterThanEqual(frame, u_frame))) return false;
@@ -25,8 +30,8 @@ vec3 drawnShare(vec2 area) {
 }
 
 vec3 groundLaid(vec3 art, vec2 area) {
-  vec4 land = texelFetch(u_marks, ivec2(area.x, area.y + u_size.y), 0);
-  if (land.a > 0.75) return art;
+  vec4 land = landOf(area);
+  if (land.a > 0.75 || u_parts.z > 0.5) return art;
   vec3 share = drawnShare(area);
   return land.rgb * (topOf(abs(share - 1.0)) < 0.12 ? vec3(1.0) : min(share, 1.0));
 }
