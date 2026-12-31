@@ -2,10 +2,10 @@
 import { drawRange, drawTicked } from '../setting-pattern';
 import { HELP_CHOICES, MAJOR_ITEMS, PAY_CHOICES } from './teller-choices.constants';
 import { priceIn } from './price-in';
-import { PRICE_RANGE, READING_PRICES } from './teller-prices.constants';
+import { PAID_BOTTLES, PRICE_RANGE, READING_PRICES } from './teller-prices.constants';
 import type { Rng } from '../../rng';
 import type { SettingRange } from '../setting-pattern/setting-field.type';
-import type { TellerHelp, TellerOffer, TellerPay, TellerSetting } from './teller.type';
+import type { TellerHelp, TellerOffer, TellerPay, TellerRefusals, TellerSetting } from './teller.type';
 
 const rangesOf = ({ hint, clear, minorWay, majorWay }: TellerSetting): Readonly<Record<Exclude<TellerHelp, 'reading'>, readonly [SettingRange, SettingRange]>> => ({
   hint: [hint, hint], clear: [clear, clear], way: [minorWay, majorWay],
@@ -22,16 +22,17 @@ const readingOffer = (rng: Rng): TellerOffer => {
   return { help: 'reading', minor: asked, major: asked, stock: null };
 };
 
-const paysOf = ({ pays, shows }: TellerSetting): readonly TellerPay[] =>
-  PAY_CHOICES.map(({ value }) => value as TellerPay).filter((pay) => pays.includes(pay) && (pay !== 'item' || shows.length > 0));
+const paysOf = ({ pays, shows }: TellerSetting, refused: TellerRefusals): readonly TellerPay[] =>
+  PAY_CHOICES.map(({ value }) => value as TellerPay).filter((pay) => pays.includes(pay) && !refused.pays.has(pay) && (pay !== 'item' || shows.length > 0));
 
-const offersOfTeller = (rng: Rng, setting: TellerSetting): readonly TellerOffer[] => {
+const offersOfTeller = (rng: Rng, setting: TellerSetting, refused: TellerRefusals): readonly TellerOffer[] => {
   const ranges = rangesOf(setting);
-  const pays = paysOf(setting);
+  const pays = paysOf(setting, refused);
+  const bottles = PAID_BOTTLES.filter((content) => !refused.bottles.has(content));
   const shows = setting.shows.flatMap((item) => MAJOR_ITEMS[item]?.slice(0, 1) ?? []);
   const asked = (pay: TellerPay, range: SettingRange) => {
     const price = drawRange(rng, range, PRICE_RANGE.step);
-    return priceIn(rng, { pay, range: setting.rises ? range : [price, price], shows });
+    return priceIn(rng, { pay, range: setting.rises ? range : [price, price], shows, bottles });
   };
   return HELP_CHOICES.map(({ value }) => value as TellerHelp).filter((help) => setting.sells.includes(help)).map((help) => {
     if (help === 'reading') return readingOffer(rng);

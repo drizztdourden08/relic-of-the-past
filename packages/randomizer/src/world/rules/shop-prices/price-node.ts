@@ -1,12 +1,14 @@
 /* @layer shared-game @kind logic */
 import { itemKeyOfName } from '../../display-names/item-key-name';
-import { has, helper } from '../rule-node-build';
+import { bottledFindNode } from '../bottled-finds';
+import { all, has, helper } from '../rule-node-build';
 import { shopBottleNode } from './shop-bottle-node';
 import type { RuleNode } from '../rule-node.type';
 import type { ShopPrice } from '../../shops/shop-price.type';
+import type { World } from '../../world.type';
 
-const priceNode = (price: ShopPrice): RuleNode => {
-  if (price.currency === 'bottle') return shopBottleNode(price.content, price.amount ?? 1);
+const priceNode = (price: ShopPrice, world: World): RuleNode => {
+  if (price.currency === 'bottle') return all(bottledFindNode(world, price), shopBottleNode(price.content, price.amount ?? 1));
   if (price.currency === 'item') return has(itemKeyOfName(price.itemName));
   const { amount } = price;
   if (price.currency === 'rupees') return helper('walletAtLeast', amount);

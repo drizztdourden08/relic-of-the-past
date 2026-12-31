@@ -165,6 +165,7 @@
   "wallet.reason": "{label} puede pedir {need} de una vez",
   "wallet.shots": "los disparos de pago",
   "shop.arrows-off": "Desactivado mientras el arco retro está activo: no hay flechas con las que pagar",
+  "shop.fairies-off": "Desactivado mientras no se puedan atrapar hadas: no hay hadas con las que pagar",
   "progressive.required.bow": "Arco progresivo, \"Arco de plata\" está desmarcado: el combate final pide flechas de plata y nada más puede terminarlo.",
   "progressive.required.glove": "Guante progresivo, \"Guante de titán\" está desmarcado: levantar lo más pesado es la única entrada a varios lugares que la semilla debe poder alcanzar.",
   "progressive.required.ocarina": "La flauta está desmarcada en sus dos niveles: solo el pájaro lleva a Link al suroeste del Mundo Oscuro.",

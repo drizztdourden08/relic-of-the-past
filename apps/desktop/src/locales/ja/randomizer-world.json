@@ -165,6 +165,7 @@
   "wallet.reason": "{label}は一度に{need}を要求することがある",
   "wallet.shots": "有料の射撃",
   "shop.arrows-off": "レトロ弓がオンのときは無効です。支払いに使う矢がありません",
+  "shop.fairies-off": "妖精をつかまえられないときは無効です。支払いに使う妖精がいません",
   "progressive.required.bow": "段階式弓「銀の弓」がオフです。最後の戦いには銀の矢が必要で、ほかの手段では倒せません。",
   "progressive.required.glove": "段階式グローブ「タイタンのグローブ」がオフです。シードが到達できなければならない場所のいくつかは、重い物を持ち上げないと入れません。",
   "progressive.required.ocarina": "オカリナが2段階ともオフです。闇の世界の南西へは鳥に運んでもらうしかありません。",

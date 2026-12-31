@@ -5,7 +5,8 @@ import { pondPlanOf } from '../pond/pond-plan';
 import { selfLockRuleOf } from '../shops/shop-self-lock';
 import { compileRule } from './rule-eval';
 import { TRUE, all, seedIs, when } from './rule-node-build';
-import { seedKey, seededPriceNode } from './seeded-price';
+import { payNode } from './bottled-finds';
+import { seedKey } from './seeded-price';
 import { allOf } from './combinators';
 import type { World } from '../world.type';
 import type { LocationKey } from '../location-key.type';
@@ -25,7 +26,7 @@ const applySelfLock = (world: World, key: LocationKey, demand: ShopPrice): void 
 const registerLadder = (world: World, rungs: readonly LocationKey[]): void => {
   const climb: RuleNode[] = [];
   for (const key of rungs) {
-    climb.push(seededPriceNode(seedKey.pondDemand(key), world.options.pricesAskHeld));
+    climb.push(payNode(world, seedKey.pondDemand(key), world.options.pondDemands?.[key]));
     const existing = world.locationRules.get(key);
     if (existing === undefined) continue;
     const gate = when(seedIs(seedKey.pondGated(key), true), all(...climb), TRUE);
