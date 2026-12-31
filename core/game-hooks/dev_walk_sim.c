@@ -63,6 +63,9 @@ static void PutLink(const DevWalkSpot *spot) {
   link_auxiliary_state = link_incapacitated_timer = link_is_running = link_item_in_hand = link_position_mode = 0;
   link_cant_change_direction = button_mask_b_y = link_moving_against_diag_tile = about_to_jump_off_ledge = 0;
   force_move_any_direction = 0;
+  // On stairs and ladders the game sets this in every frame. Kept for a step elsewhere it holds him still for
+  // some frames, as when he leaves them, and the step counts as blocked.
+  link_speed_modifier = 0;
   flag_is_link_immobilized = player_near_pit_state = 0;
   link_timer_push_get_tired = 32;
   link_timer_jump_ledge = 19;
