@@ -10,12 +10,13 @@ float open(vec3 from, vec3 to, int steps) {
     vec4 there = texture(u_plan, at.xy / u_size);
     float above = at.z + 1.0 - there.r, beside = max(at.z + 1.0 - there.b, there.g - at.z);
     lowest = min(lowest, smoothstep(-4.0, 1.5, min(above, beside)));
+    if (lowest <= 0.0) return 0.0;
   }
   return lowest;
 }
 
 float openTo(vec3 from, vec3 lamp, float reach) {
-  if (reach > 0.0) return open(from, lamp, TORCH_STEPS);
+  if (reach > 0.0) return open(from, lamp, clamp(int(length(lamp.xy - from.xy)), 30, TORCH_STEPS));
   float sum = 0.0;
   for (int at = -2; at <= 2; at += 1) sum += open(from, lamp + vec3(float(at) * 9.0, abs(float(at)) * 2.0, 0.0), 30);
   return sum * 0.2;
