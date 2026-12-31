@@ -44,6 +44,7 @@ interface CoreLightFrame {
   nextTiles: (area: number) => AreaTiles | null;
   stage: number;
   isRaining: boolean;
+  hasRainLayer: boolean;
   isMisty: boolean;
   hasPendant: boolean;
   isFresh: boolean;
