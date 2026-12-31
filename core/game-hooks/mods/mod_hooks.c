@@ -3,6 +3,7 @@
 // with is brought into its range here, so no rule can break the code behind it.
 #include "../game_hooks_internal.h"
 #include "../num_util.h"
+#include "../seller_prices.h"
 #include "mod_hooks.h"
 
 enum { kPadBits = 0xfff,
@@ -17,12 +18,14 @@ enum { kPadBits = 0xfff,
        kItems = 76,           // the entries of the game's own tables of items
        kChestsInRoom = 8,
        kSellers = 2,
-       kSpriteActive = 9 };
+       kSpriteActive = 9,
+       kSpriteSlots = 16,
+       kMerchantType = 0x75,
+       kMerchantGives = 2 };
 
-static struct {
-  bool asked;
-  uint16 price;
-} g_priced[kSellers];
+// The price a seller named, with one bit per seller: asked in this frame, and not paid yet.
+static uint16 g_price[kSellers];
+static uint8 g_asked_now, g_agreed;
 
 // Between |least| and |most|. The game's own value passes as it is.
 static int Answer(uint32 hook, int value, int about, int least, int most) {
@@ -32,7 +35,7 @@ static int Answer(uint32 hook, int value, int about, int least, int most) {
 
 int Mods_FrameStart(int inputs) {
   Mods_Open();
-  if (Mods_Wants(kModHook_Price)) memset(g_priced, 0, sizeof(g_priced));
+  g_asked_now = 0;
   return Mods_Wants(kModHook_Pad) ? Mods_Ask(kModHook_Pad, inputs, 0) & kPadBits : inputs;
 }
 
@@ -64,14 +67,32 @@ uint8 Mods_Drop(uint8 at, uint8 drop) {
   return (uint8)Answer(kModHook_Drop, drop, at, kFirstDrop, kLastDrop);
 }
 
-// The game compares with the price and then takes it, so a seller keeps the first price of a frame.
+// The bottle merchant compares when the player says yes and takes the rupees after his line.
+static bool TakesThePay(int seller) {
+  if (seller != kSeller_BottleMerchant) return false;
+  for (int k = 0; k < kSpriteSlots; k++)
+    if (sprite_state[k] == kSpriteActive && sprite_type[k] == kMerchantType && sprite_ai_state[k] == kMerchantGives) return true;
+  return false;
+}
+
+// The game compares with the price and then takes it without another look, so the seller stays with the
+// price he named, also when the mod is gone by then, and never takes more than the player has.
 uint16 Mods_Price(int seller, uint16 price) {
-  if ((unsigned)seller >= kSellers || !Mods_Wants(kModHook_Price)) return price;
-  if (!g_priced[seller].asked) {
-    g_priced[seller].asked = true;
-    g_priced[seller].price = (uint16)Answer(kModHook_Price, price, seller, 0, kMostRupees);
+  if ((unsigned)seller >= kSellers) return price;
+  uint8 bit = (uint8)(1 << seller);
+  if (TakesThePay(seller)) {
+    if (g_agreed & bit) price = g_price[seller];
+    g_agreed &= ~bit;
+    return price < link_rupees_goal ? price : link_rupees_goal;
   }
-  return g_priced[seller].price;
+  if (!Mods_Wants(kModHook_Price)) {
+    g_agreed &= ~bit;
+    return price;
+  }
+  if (!(g_asked_now & bit)) g_price[seller] = (uint16)Answer(kModHook_Price, price, seller, 0, kMostRupees);
+  g_asked_now |= bit;
+  g_agreed |= bit;
+  return g_price[seller];
 }
 
 uint8 Mods_WalkSpeed(uint8 vel) {
