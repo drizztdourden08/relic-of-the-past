@@ -7495,6 +7495,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'mods:problem.wrong-folder': { detail: string | number };
     'mods:problem.missing-file': { detail: string | number };
     'mods:problem.too-large': { detail: string | number };
+    'mods:problem.bad-lines': { file: string | number; detail: string | number };
+    'mods:problem.letters': { letters: string | number; line: string | number; file: string | number };
+    'mods:problem.letters-japanese': { letters: string | number; line: string | number };
     'mods:problem.unknown-page': { detail: string | number };
     'msu-studio:studio.title': Record<never, never>;
     'msu-studio:studio.details.title': Record<never, never>;

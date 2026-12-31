@@ -5,11 +5,14 @@ type RuleHook = (typeof RULE_HOOKS)[number];
 
 type RuleSettings = Readonly<Record<string, string | number | boolean>>;
 
+type RuleLines = Readonly<Record<string, number>>;
+
 interface RulesBoxInput {
   module: WebAssembly.Module;
   code: string;
   seed: number;
   settings: RuleSettings;
+  lines?: RuleLines;
   note?: string;
 }
 
@@ -46,4 +49,4 @@ interface RulesBox {
   change: (settings: RuleSettings) => void;
 }
 
-export type { BoxInside, RuleAnswer, RuleHook, RuleMessage, RuleMove, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes, SharedMemory };
+export type { BoxInside, RuleAnswer, RuleHook, RuleLines, RuleMessage, RuleMove, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes, SharedMemory };

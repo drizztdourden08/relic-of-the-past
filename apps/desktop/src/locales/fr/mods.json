@@ -31,5 +31,8 @@
   "problem.wrong-folder": "Le dossier doit porter le nom du mod : {detail}",
   "problem.missing-file": "Un fichier est absent : {detail}",
   "problem.too-large": "Un fichier est trop grand : {detail}",
+  "problem.bad-lines": "{file} : {detail}",
+  "problem.letters": "Le jeu n'a pas de lettre pour {letters}, dans la ligne {line} de {file}.",
+  "problem.letters-japanese": "Les lettres japonaises du jeu n'ont pas {letters}, dans la ligne {line}. Donnez à cette ligne un texte japonais dans lines/ja.json.",
   "problem.unknown-page": "mod.json nomme une page de réglages qui n'existe pas : {detail}"
 }

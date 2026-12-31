@@ -8,11 +8,11 @@ import { savedMemory } from './saved-memory';
 import { settingsOf } from './settings-of';
 import { stopRules } from './stop-rules';
 
-const openRules = ({ engine, wanted, kept, game, onMoves }: RulesInput): RunningRules => {
-  const sources = wanted.map(({ id, code, allowed }): RulesSource => ({
+const openRules = ({ engine, wanted, lines, kept, game, onMoves }: RulesInput): RunningRules => {
+  const sources = wanted.map(({ id, code, allowed }, at): RulesSource => ({
     modId: id,
     allowed,
-    open: (note) => openRulesBox({ module: engine.module, code, seed: RULES_SEED, settings: settingsOf(id), note }),
+    open: (note) => openRulesBox({ module: engine.module, code, seed: RULES_SEED, settings: settingsOf(id), lines: lines[at], note }),
   }));
   const dispatcher = createHookDispatcher({
     sources,

@@ -965,6 +965,9 @@ importers:
       '@drizztdourden08/brock-core':
         specifier: ^0.135.1
         version: 0.135.1
+      '@rotp/game-core':
+        specifier: workspace:*
+        version: link:../game-core
       '@rotp/mod-rules':
         specifier: workspace:*
         version: link:../mod-rules

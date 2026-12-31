@@ -7,6 +7,9 @@ type ModProblem =
   | { kind: 'bad-field'; field: string; detail: string }
   | { kind: 'wrong-folder'; detail: string }
   | { kind: 'missing-file'; detail: string }
+  | { kind: 'bad-lines'; file: string; detail: string }
+  | { kind: 'letters'; file: string; line: string; letters: string }
+  | { kind: 'letters-japanese'; line: string; letters: string }
   | { kind: 'too-large'; detail: string };
 
 export type { ModProblem };

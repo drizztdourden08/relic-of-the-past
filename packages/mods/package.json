@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@drizztdourden08/brock-core": "^0.135.1",
+    "@rotp/game-core": "workspace:*",
     "@rotp/mod-rules": "workspace:*",
     "zod": "catalog:"
   }

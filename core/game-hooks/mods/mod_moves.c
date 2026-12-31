@@ -10,6 +10,7 @@
 #include "../receipt_now.h"
 #include "../shared_progress.h"
 #include "mod_hooks.h"
+#include "mod_lines.h"
 #include "src/player.h"
 #include "src/sprite.h"
 
@@ -67,7 +68,7 @@ static void Do(const ModMove *move) {
   switch (move->kind) {
     case kMove_Give: Receipt_GiveNow(move->a); break;
     case kMove_Say:
-      if (move->a >= 0 && DialogueLineExists(move->a)) Sprite_ShowMessageUnconditional((uint16)move->a);
+      if (Mods_LineExists(move->a) || (move->a >= 0 && DialogueLineExists(move->a))) Sprite_ShowMessageUnconditional((uint16)move->a);
       break;
     case kMove_Spawn: Spawn(move); break;
     case kMove_OpenDoor: OpenDoor(move->a); break;

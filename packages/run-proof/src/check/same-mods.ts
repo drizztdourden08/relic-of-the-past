@@ -1,13 +1,14 @@
 /* @layer shared-run @kind logic */
 import type { NamedMod, NamedMods } from '../log/proof-mods.type';
 
-const settingsText = (settings: NamedMod['settings']): string => JSON.stringify(Object.entries(settings).sort(([one], [other]) => (one < other ? -1 : 1)));
+const sortedText = (values: NamedMod['settings' | 'lines']): string => JSON.stringify(Object.entries(values).sort(([one], [other]) => (one < other ? -1 : 1)));
 
 const sameBytes = (one: Uint8Array, other: Uint8Array): boolean => one.length === other.length && one.every((byte, at) => byte === other[at]);
 
 const sameMod = (one: NamedMod, other: NamedMod | undefined): boolean =>
   one.id === other?.id && one.version === other.version && sameBytes(one.code, other.code)
-  && one.allowed.join() === other.allowed.join() && settingsText(one.settings) === settingsText(other.settings);
+  && one.allowed.join() === other.allowed.join() && sortedText(one.settings) === sortedText(other.settings)
+  && sortedText(one.lines) === sortedText(other.lines);
 
 const sameMods = (one: NamedMods | null, other: NamedMods | null): boolean => {
   if (one === null || other === null) return one === other;

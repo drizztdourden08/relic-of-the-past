@@ -17,6 +17,7 @@ const { freeze, keys } = Object;
 let rules = null;
 let memory = {};
 let settings = freeze({});
+let lines = new Map();
 let writes = 0;
 let moves = 0;
 let told = [];
@@ -39,6 +40,11 @@ const move = (kind, a = 0, b = 0, c = 0) => {
   if (moves >= ${MOST_MOVES}) throw new RangeError('A rule may ask for ${MOST_MOVES} moves in one go.');
   exchange.set([kind, a, b, c], ${FIRST_MOVE} + moves * ${MOVE_WORDS});
   moves += 1;
+};
+const lineOf = (key) => {
+  const line = lines.get(key);
+  if (line === undefined) throw new RangeError('The mod has no line ' + key + '.');
+  return line;
 };
 const word = (at) => game[at] | game[at + 1] << 8;
 const ram = freeze({
@@ -65,7 +71,7 @@ const facts = freeze({
   },
   heal: (amount) => { put(0xf36d, Math.min(game[0xf36d] + amount, game[0xf36c])); },
   give: (item) => { move(${MOVE.give}, item); },
-  say: (line) => { move(${MOVE.say}, line); },
+  say: (line) => { move(${MOVE.say}, typeof line === 'string' ? lineOf(line) : line); },
   spawn: (type, x, y) => { move(${MOVE.spawn}, type, x, y); },
   openDoor: (door) => { move(${MOVE.openDoor}, door); },
 });
@@ -117,6 +123,7 @@ return {
   told: () => stringify(told),
   save: () => stringify(memory),
   load: (note) => { memory = parse(note); },
+  lines: (values) => { lines = new Map(Object.entries(parse(values))); },
   set: (values) => { settings = freeze(parse(values)); },
 };
 })()`;

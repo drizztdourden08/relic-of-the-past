@@ -5,9 +5,9 @@ const wantedRules = ({ order, running, found, values }: RulesFacts): WantedRules
   order.filter((id) => running.includes(id)).flatMap((id) => {
     const one = found.find((read) => read.id === id);
     if (one === undefined || !one.ok || one.mod.rules === null) return [];
-    const { rules: code, manifest } = one.mod;
+    const { rules: code, manifest, lines } = one.mod;
     const allowed = manifest.access.flatMap(({ hooks }) => hooks);
-    return [{ id, version: manifest.version, code, allowed, settings: values[id] ?? {} }];
+    return [{ id, version: manifest.version, code, allowed, settings: values[id] ?? {}, lines }];
   });
 
 export { wantedRules };

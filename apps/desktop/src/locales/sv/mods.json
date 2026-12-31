@@ -31,5 +31,8 @@
   "problem.wrong-folder": "Mappen måste ha moddens namn: {detail}",
   "problem.missing-file": "En fil saknas: {detail}",
   "problem.too-large": "En fil är för stor: {detail}",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "Spelet har ingen bokstav för {letters}, på raden {line} i {file}.",
+  "problem.letters-japanese": "Spelets japanska bokstäver saknar {letters}, på raden {line}. Ge raden en japansk text i lines/ja.json.",
   "problem.unknown-page": "mod.json anger en inställningssida som inte finns: {detail}"
 }

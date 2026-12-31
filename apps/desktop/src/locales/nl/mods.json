@@ -31,5 +31,8 @@
   "problem.wrong-folder": "De map moet de naam van de mod hebben: {detail}",
   "problem.missing-file": "Een bestand ontbreekt: {detail}",
   "problem.too-large": "Een bestand is te groot: {detail}",
+  "problem.bad-lines": "{file}: {detail}",
+  "problem.letters": "Het spel heeft geen letter voor {letters}, in de regel {line} van {file}.",
+  "problem.letters-japanese": "In de Japanse letters van het spel ontbreekt {letters}, in de regel {line}. Geef deze regel een Japanse tekst in lines/ja.json.",
   "problem.unknown-page": "mod.json noemt een instellingenpagina die niet bestaat: {detail}"
 }
