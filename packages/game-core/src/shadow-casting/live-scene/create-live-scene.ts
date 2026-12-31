@@ -2,6 +2,7 @@
 import { lightSwitches } from '../../light-switches';
 import { isLayerHidden } from '../../hd-weather/core-weather';
 import { weatherNow } from '../../hd-weather/weather-now';
+import type { LandBuilder } from '../../land-builder';
 import type { CoreRoom } from '../core-frame';
 import { createBladeKeeper } from '../../sword-glow';
 import { createClock, nightShare, storyHour } from '../day-cycle';
@@ -10,8 +11,9 @@ import { cloudedMood } from './clouded-mood';
 import { createLivePlaces } from './create-live-places';
 import { createLiveRoom } from './create-live-room';
 import { fadeLight } from './fade-light';
-import { isCut } from './is-cut';
 import { isLit } from './is-lit';
+import { isSeen } from './is-seen';
+import { isSliding } from './is-sliding';
 import { PLAYED_MODULES } from './live-scene.constants';
 import type { LitWhere, LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
@@ -19,20 +21,21 @@ import { pickMood } from './pick-mood';
 import { outsideFrame } from './outside-frame';
 import { roomHour } from './room-hour';
 
-const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
+const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
-  const places = createLivePlaces(renderer);
+  const places = createLivePlaces(renderer, builder);
   const mixer = createLightMixer(), clock = createClock();
   const inside = createLiveRoom(renderer, mixer), blades = createBladeKeeper();
 
   const follow = ({ project, core, time }: LiveFrame): void => {
-    const isWanted = weatherNow.at(time).grove === 0 && isLit(project, core);
-    if (isCut(places.area(), core)) {
+    const isWanted = weatherNow.at(time).grove === 0 && isSeen(core);
+    if (isWanted) places.follow(project, core, time);
+    if (!places.isThere() && !isSliding(core)) {
       state.strength = 0;
       places.clear();
     }
-    if (isWanted) places.follow(project, core, time);
-    fadeLight(state, isWanted && places.list().length > 0, { clearness: core.isMisty && !isLayerHidden() ? project.mistStrength : 1, time });
+    const clearness = core.isMisty && !isLayerHidden() ? project.mistStrength : 1;
+    fadeLight(state, isWanted && isLit(project, core) && places.list().length > 0, { clearness, isDark: core.isDark, time });
   };
 
   const leaveOutside = (): void => {

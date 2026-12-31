@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { armLightScene, createLiveScene, createShadowRenderer } from '@rotp/game-core';
+import { armLightScene, createLiveScene, createShadowRenderer, landBuilder } from '@rotp/game-core';
 import { createSwordWatch } from './create-sword-watch';
 import { tellDayClock } from './tell-day-clock';
 import type { LitPicture } from './useShadowCastingLoop.type';
@@ -11,7 +11,7 @@ const createLitPicture = (canvas: HTMLCanvasElement): LitPicture | null => {
   return {
     renderer,
     sword,
-    live: createLiveScene(renderer),
+    live: createLiveScene(renderer, landBuilder),
     dispose: () => {
       armLightScene('picture', 'off');
       sword.rest();

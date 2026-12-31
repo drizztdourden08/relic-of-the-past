@@ -1,8 +1,10 @@
 /* @layer bridge-wasm @kind types */
 import type { BladePass } from '../../sword-glow';
 import type { Doors } from '../doors';
+import type { LightScene } from '../height-scene';
 import type { ShadowPicks } from './frame-light.type';
-import type { Dust, FrameLayers, Passes, SceneSlot, ShadowQuality } from './renderer.type';
+import type { Passes } from './passes.type';
+import type { Dust, FrameLayers, SceneSlot, ShadowQuality } from './renderer.type';
 
 interface Renderer {
   gl: WebGL2RenderingContext;
@@ -12,6 +14,8 @@ interface Renderer {
   doors: Doors;
   blade: BladePass | null;
   slots: SceneSlot[];
+  ahead: LightScene | null;
+  meetsFrom: number | null;
   picture: WebGLTexture;
   mask: WebGLTexture;
   plain: WebGLTexture;

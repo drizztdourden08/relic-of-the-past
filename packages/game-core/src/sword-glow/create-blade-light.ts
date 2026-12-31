@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { LightKind } from '../shadow-casting-types';
+import { DARK_ROOM_REACH } from '../shadow-casting/moving-lights/moving-lights.constants';
 import type { LightSource, MovingLight } from '../shadow-casting/moving-lights/moving-lights.type';
-import { BLADE_KIND, DARK_ROOM_SHARE, LIGHT, RISE, SHINE_SHARE, SPOTS } from './create-blade-light.constants';
+import { BLADE_KIND, LIGHT, RISE, SHINE_SHARE, SPOTS } from './create-blade-light.constants';
 import type { BladeLook, Point, Tone } from './sword-glow.type';
 
 const hexOf = (tone: Tone): string => `#${tone.map((value) => Math.round(value * 255).toString(16).padStart(2, '0')).join('')}`;
@@ -11,12 +12,12 @@ const mixed = ({ edge, shine }: BladeLook): Tone => {
   return [red, green, blue];
 };
 
-const kindOf = (id: string, tone: Tone, share: number): LightKind => ({
-  id, name: id, color: hexOf(tone), height: LIGHT.height, strength: LIGHT.strength, reach: LIGHT.reach * share,
+const kindOf = (id: string, tone: Tone, reach: number): LightKind => ({
+  id, name: id, color: hexOf(tone), height: LIGHT.height, strength: LIGHT.strength, reach,
   flicker: { amount: 0.04, speed: 0.4 }, lean: 0, castsShadows: true,
 });
 
-const kindsOf = (tone: Tone): readonly LightKind[] => [kindOf(BLADE_KIND.usual, tone, 1), kindOf(BLADE_KIND.inTheDark, tone, DARK_ROOM_SHARE)];
+const kindsOf = (tone: Tone): readonly LightKind[] => [kindOf(BLADE_KIND.usual, tone, LIGHT.reach), kindOf(BLADE_KIND.inTheDark, tone, DARK_ROOM_REACH)];
 
 const between = (from: Point, to: Point, share: number): Point => [from[0] + (to[0] - from[0]) * share, from[1] + (to[1] - from[1]) * share];
 

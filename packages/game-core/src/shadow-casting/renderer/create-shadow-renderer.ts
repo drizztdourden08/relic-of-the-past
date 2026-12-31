@@ -10,6 +10,7 @@ import { disposeRenderer } from './dispose-renderer';
 import { drawOutside } from './draw-outside';
 import { drawRoom } from './draw-room';
 import { NO_LAYERS, SLOT_COUNT } from './renderer.constants';
+import { prepareScene } from './prepare-scene';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShadowRenderer } from './renderer.type';
 import { setScenes } from './set-scenes';
@@ -26,7 +27,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   if (!passes || !dust) return null;
   const renderer: Renderer = {
     gl, quad, dust, passes, doors, blade: createBladePass(gl, quad), quality: 'high',
-    slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)),
+    slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)), ahead: null, meetsFrom: null,
     picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST), plain: createTexture(gl),
     layers: { ...NO_LAYERS },
     picks: Array.from({ length: SLOT_COUNT }, () => ({ lights: new Set<string>(), pairs: new Map<string, number>(), lastTime: 0 })),
@@ -38,6 +39,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   };
   return {
     setScenes: (scenes) => setScenes(renderer, scenes),
+    prepareScene: (scene) => prepareScene(renderer, scene),
     changeScene: (before, now, part) => {
       const slot = renderer.slots.find(({ scene }) => scene === before);
       if (slot) uploadPart(gl, Object.assign(slot, { scene: now }), now, part);
