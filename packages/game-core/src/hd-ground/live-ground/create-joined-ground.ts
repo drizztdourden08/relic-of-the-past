@@ -15,10 +15,10 @@ const createJoinedGround = (): JoinedGrounds => {
   const store = createGroundStore(), palettes = new Map<number, Uint16Array>(), now: { window: Rect | null; turn: number } = { window: null, turn: 0 };
 
   const look = (core: CoreLightFrame, area: number): readonly CutSpot[] => {
-    const isOwn = area === core.area, known = store.find(area);
+    const known = store.find(area);
     const tiles = shownTiles(areaTilesNow(core, area, known !== undefined && known !== null));
     if (!tiles) return [];
-    if (!isOwn) palettes.set(area, tiles.cgram.slice());
+    palettes.set(area, tiles.cgram.slice());
     const land = { key: area, isRoom: false, home: areaHome(area), tiles };
     if (known) return store.compare(known, land);
     store.build(land);
@@ -49,6 +49,12 @@ const createJoinedGround = (): JoinedGrounds => {
   return {
     isShown: () => now.window !== null,
     rest,
+    prepare: ({ core, parts }: GroundLook) => {
+      const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW);
+      store.take(parts);
+      store.keep([core.area, ...beside]);
+      step(core, beside);
+    },
     follow: ({ core, colors, parts, left, top }: GroundLook) => {
       const beside = landsAround(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
       layersReady.set('ground', (area) => store.places().some(({ key }) => key === area));

@@ -57,6 +57,7 @@ interface JoinedWaterState {
 }
 
 interface JoinedWater {
+  prepare: (core: CoreLightFrame) => void;
   isShown: () => boolean;
   follow: (look: WaterLook) => { places: readonly WaterPlace[]; shores: readonly LandPlace[] };
   rest: () => void;

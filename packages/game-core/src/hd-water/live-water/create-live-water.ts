@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { joinsLands } from '../../fluid/place-tiles';
+import { isPreparing, joinsLands } from '../../fluid/place-tiles';
 import { shoresInView } from '../../land-end';
 import type { LandBuilder } from '../../land-builder';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
@@ -51,6 +51,10 @@ const createLiveWater = (builder: LandBuilder): LiveWater => {
     },
     follow: (wanted: WaterLook) => {
       const { core, colors, drawnBox, goesOn, left, parts, project, top, time } = wanted;
+      if (isPreparing()) {
+        joined.prepare(core);
+        return null;
+      }
       const here = placeNow(core, [left + core.mask.width / 2, top + core.mask.height / 2]);
       if (!here || !core.isFresh || colors.entries.length !== core.mask.width * core.mask.height * ENTRY_PLANES) return null;
       const land = !here.isRoom && joinsLands(core.mainModule, joined.isShown()) ? joined.follow(wanted) : null;

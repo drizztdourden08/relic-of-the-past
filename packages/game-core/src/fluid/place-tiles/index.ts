@@ -4,6 +4,7 @@ export { areaTilesNow } from './area-tiles-now';
 export { besideTiles } from './beside-tiles';
 export { isFlying } from './is-flying';
 export { isLandLoading } from './is-land-loading';
+export { isPreparing } from './is-preparing';
 export { joinsLands } from './joins-lands';
 export { landsAround } from './lands-around';
 export { layersReady } from './layers-ready';
