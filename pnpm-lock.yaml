@@ -1681,7 +1681,7 @@ packages:
     engines: {node: '>=24'}
 
   '@drizztdourden08/standards@0.21.1':
-    resolution: {integrity: sha512-IaxnCmtv/PrMXgpCfV9VvlVaXYzNK8By3D5KnkdntZNEMTxqhGCUSXvWPOm/TUJZIqcA2cAu+VT7tVQtVGJtJA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/standards/0.21.0/47bc62ef9d5ac3bc71133da5500a26f9eb6d8160}
+    resolution: {integrity: sha512-IaxnCmtv/PrMXgpCfV9VvlVaXYzNK8By3D5KnkdntZNEMTxqhGCUSXvWPOm/TUJZIqcA2cAu+VT7tVQtVGJtJA==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/standards/0.21.1/4d59f81c51e19129830ec7b7aac131178f8a9a57}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
