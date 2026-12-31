@@ -42,5 +42,7 @@
   "domain-description.link-sprites": "Egna spelarsprites i Karaktärsstudion.",
   "domain-description.languages": "Extraherade språk och dina språkuppsättningar.",
   "domain-description.msu": "MSU-1-musikpaket och MSU-studions arbetsfiler.",
-  "domain-description.logs": "Session- och konsolloggar samt felsökningsinspelningar."
+  "domain-description.logs": "Session- och konsolloggar samt felsökningsinspelningar.",
+  "domain.mods": "Moddar",
+  "domain-description.mods": "Moddarna du har lagt till, en mapp var."
 }

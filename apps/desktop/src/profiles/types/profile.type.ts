@@ -18,6 +18,7 @@ interface Profile {
   msuPack?: string;
   namePacks?: string[];
   spritePacks?: string[];
+  mods?: string[];
   automation?: boolean;
   randomizer?: ProfileRandomizerConfig;
   race?: RaceSetup;
@@ -63,6 +64,7 @@ interface ProfilePatch {
   msuPack?: string | null;
   namePacks?: string[] | null;
   spritePacks?: string[] | null;
+  mods?: string[] | null;
   randomizerConnection?: RandomizerConnectionPatch;
 }
 
