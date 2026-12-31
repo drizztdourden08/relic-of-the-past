@@ -21,6 +21,7 @@
 #include "game_hooks_internal.h"
 #include "calculation.h"
 #include "run_clock.h"
+#include "fluid/fluid_state.h"
 
 #define SLOT_BYTES 0x500
 #define SLOT_COUNT 3
@@ -150,7 +151,8 @@ void RunClock_FrameEnd(void) {
   }
   if (in_file) {
     if (module != s_prev_module) ModuleEdge(module);
-    if (module != MODULE_TRIFORCE_ROOM) s_frames++;
+    // A change of place that ran between two pictures took no time.
+    if (module != MODULE_TRIFORCE_ROOM && !Fluid_IsHidden()) s_frames++;
     WatchSave();
     if (module == MODULE_DUNGEON || module == MODULE_OVERWORLD) WatchLevels();
   }

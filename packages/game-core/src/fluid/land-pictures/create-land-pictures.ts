@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { areaInPicture } from '../places/area-in-picture';
+import { areaRect } from '../places/area-rect';
 import { MOST_PICTURE_BYTES, SCREEN } from '../places/places.constants';
+import { raised } from '../places/raised';
 import type { LandPicturesOptions } from './create-land-pictures.type';
 import { drawArea } from './draw-area';
 import { ABOVE, BESIDE } from './land-pictures.constants';
@@ -24,7 +25,7 @@ const createLandPictures = ({ core, second, flags, mostScreens }: LandPicturesOp
   };
 
   const make = (area: number): boolean => {
-    const rect = areaInPicture(area), pixels = second.copyFrom(core.bytes(), core.call('WasmFluidMemoryEnd'), MOST_PICTURE_BYTES);
+    const rect = raised(areaRect(area)), pixels = second.copyFrom(core.bytes(), core.call('WasmFluidMemoryEnd'), MOST_PICTURE_BYTES);
     second.call('WasmFluidSleepBudget', BESIDE, ABOVE);
     if (second.call('WasmFluidSleepInArea', area, rect.x + BESIDE, rect.y + ABOVE) !== 0) return false;
     now.uses += 1;

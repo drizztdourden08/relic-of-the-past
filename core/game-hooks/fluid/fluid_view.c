@@ -4,7 +4,7 @@
 // the open, without the stop at the area's edge. It stops where the next area does not fit the picture and at
 // the end of the world.
 #include "../game_hooks_internal.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
 enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
        kGlidePixels = 5, kBaseWidth = 256, kBaseHeight = 224, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
@@ -61,7 +61,7 @@ static int Follow(int at, int feet, int low, int high) {
 
 void Fluid_ViewSet(int x, int y) { s_x = x, s_y = y, s_known = true; }
 
-void Fluid_ViewPlace(int *x, int *y) { *x = s_x, *y = s_y; }
+void Fluid_ViewPlace(int *x, int *y) { *x = s_known ? s_x : BG2HOFS_copy2, *y = s_known ? s_y : BG2VOFS_copy2; }
 
 bool Fluid_ViewIsKnown(void) { return s_known; }
 
@@ -115,12 +115,14 @@ int GameHook_FluidMostShift(int budget) { return Fluid_MovesView() ? kMostShift 
 
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
   bool land = module == MODULE_OVERWORLD && overworld_screen_index < 0x80;
-  if (!Fluid_MovesView() || !s_known || !(land || module == MODULE_DUNGEON)) return;
+  if (!Fluid_MovesView() || !(land || module == MODULE_DUNGEON) || !(s_known || Fluid_SeesBeyond())) return;
   if (!land && !Fluid_LayRoom()) return;
+  int x, y;
+  Fluid_ViewPlace(&x, &y);
   g_zenv.ppu->shiftsUpperLayer = true;
-  g_zenv.ppu->cameraLockShiftX = (int)(int16)(BG2HOFS_copy2 - s_x);
-  g_zenv.ppu->cameraLockShiftY = (int)(int16)(BG2VOFS_copy2 - s_y);
+  g_zenv.ppu->cameraLockShiftX = (int)(int16)(BG2HOFS_copy2 - x);
+  g_zenv.ppu->cameraLockShiftY = (int)(int16)(BG2VOFS_copy2 - y);
   g_zenv.ppu->renderFlags |= kPpuRenderFlags_BlackBackdrop;
   *left = *right = g_zenv.ppu->extraLeftRight;
-  *top = *bottom = kLeastBudgetY;
+  *top = *bottom = g_zenv.ppu->extraTopBottom;
 }

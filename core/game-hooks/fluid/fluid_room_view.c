@@ -3,53 +3,72 @@
 // past the room's edge would show its other end. Both floors are laid out once, and what lies beyond them has no
 // tiles: there the picture under this one shows, or black.
 #include "../game_hooks_internal.h"
-#include "fluid_state.h"
+#include "fluid_sight.h"
 
-enum { kRoomTiles = 64, kScrollBlock = 1024, kTilePixels = 8 };
+enum { kRoomTiles = 64, kScrollBlock = 1024, kTilePixels = 8, kPictureWidth = 256, kPictureHeight = 240 };
 
-// The part of the room the game's camera may show, in tiles: a wall can divide a room into halves that are strange
-// to each other. On the way from one half into the other both are there.
-static void ShownPart(int room_x, int room_y, int *left, int *top, int *right, int *bottom) {
-  int across = quadrant_fullsize_x >> 1, down = quadrant_fullsize_y >> 1;
-  bool both = Fluid_IsWalkingIn();
-  *left = both ? 0 : clampi((room_bounds_x.v[across] - room_x) / kTilePixels, 0, kRoomTiles);
-  *right = both ? kRoomTiles : clampi((room_bounds_x.v[across + 2] - room_x + 256) / kTilePixels, *left, kRoomTiles);
-  *top = both ? 0 : clampi((room_bounds_y.v[down] - room_y) / kTilePixels, 0, kRoomTiles);
-  *bottom = both ? kRoomTiles : clampi((room_bounds_y.v[down + 2] - room_y + 240) / kTilePixels, *top, kRoomTiles);
+FluidRect Fluid_RoomRect(uint16 room) {
+  return (FluidRect){ (room & 15) * kFluid_AreaPixels, (room >> 4 & 15) * kFluid_AreaPixels, kFluid_AreaPixels, kFluid_AreaPixels };
+}
+
+// A wall can divide a room into halves that are strange to each other. On the way from one into the other both are
+// there.
+FluidRect Fluid_ShownPart(void) {
+  const FluidRect room = Fluid_RoomRect(dungeon_room_index);
+  if (Fluid_IsWalkingIn() || Fluid_ShowsWholeRoom()) return room;
+  const int across = quadrant_fullsize_x >> 1, down = quadrant_fullsize_y >> 1;
+  const int left = clampi(room_bounds_x.v[across], room.x, room.x + room.w), top = clampi(room_bounds_y.v[down], room.y, room.y + room.h);
+  const int right = clampi(room_bounds_x.v[across + 2] + kPictureWidth, left, room.x + room.w);
+  const int bottom = clampi(room_bounds_y.v[down + 2] + kPictureHeight, top, room.y + room.h);
+  return (FluidRect){ left, top, right - left, bottom - top };
 }
 
 typedef struct {
+  uint16 place;
   RoomBounds x, y;
   uint8 across, down;
+  FluidRect part;
 } RoomView;
 
 static RoomView s_view;
 
 void Fluid_NoteRoomView(void) {
-  if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
-  s_view = (RoomView){ .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y };
+  if (submodule_index != 0 || (main_module_index != MODULE_DUNGEON && main_module_index != MODULE_OVERWORLD)) return;
+  if (!player_is_indoors) {
+    s_view.place = overworld_screen_index;
+    return;
+  }
+  s_view = (RoomView){ .place = Fluid_PlaceNow(), .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y, .part = Fluid_ShownPart() };
 }
+
+uint16 Fluid_PlaceBefore(void) { return s_view.place; }
+FluidRect Fluid_PartBefore(void) { return s_view.part; }
 
 void Fluid_RestoreRoomView(void) {
   room_bounds_x = s_view.x, room_bounds_y = s_view.y;
   quadrant_fullsize_x = s_view.across, quadrant_fullsize_y = s_view.down;
 }
 
-static bool Lay(BgLayer *bg, const uint16 *words, int room_x, int room_y) {
+static void LayPart(BgLayer *bg, const uint16 *words, FluidRect part, FluidRect room) {
+  const int left = (part.x - room.x) / kTilePixels, top = (part.y - room.y) / kTilePixels;
+  for (int y = top; y < top + part.h / kTilePixels; y++)
+    memcpy(bg->world + y * kRoomTiles + left, words + y * kRoomTiles + left, (size_t)(part.w / kTilePixels) * sizeof(uint16));
+}
+
+static bool Lay(BgLayer *bg, const uint16 *words, FluidRect room) {
   if (!PpuEnsureWorldTilemap(bg)) return false;
-  int left, top, right, bottom;
-  ShownPart(room_x, room_y, &left, &top, &right, &bottom);
   memset(bg->world, 0, kRoomTiles * kRoomTiles * sizeof(uint16));
-  for (int y = top; y < bottom; y++)
-    memcpy(bg->world + y * kRoomTiles + left, words + y * kRoomTiles + left, (size_t)(right - left) * sizeof(uint16));
+  LayPart(bg, words, Fluid_ShownPart(), room);
+  for (int q = 0; q < 4 && !Fluid_IsSleeping(); q++)
+    if (Fluid_QuarterShare(q)) LayPart(bg, words, (FluidRect){ room.x + (q & 1) * room.w / 2, room.y + (q >> 1) * room.h / 2, room.w / 2, room.h / 2 }, room);
   bg->worldW = bg->worldH = kRoomTiles;
-  bg->worldOffX = ((int)BG2HOFS_copy2 & ~(kScrollBlock - 1)) - room_x;
-  bg->worldOffY = ((int)BG2VOFS_copy2 & ~(kScrollBlock - 1)) - room_y;
+  bg->worldOffX = ((int)BG2HOFS_copy2 & ~(kScrollBlock - 1)) - room.x;
+  bg->worldOffY = ((int)BG2VOFS_copy2 & ~(kScrollBlock - 1)) - room.y;
   bg->useWorld = true;
   return true;
 }
 
 bool Fluid_LayRoom(void) {
-  int x = (dungeon_room_index & 15) << 9, y = (dungeon_room_index >> 4) << 9 & 0xffff;
-  return Lay(&g_zenv.ppu->bgLayer[1], dung_bg2, x, y) && Lay(&g_zenv.ppu->bgLayer[0], dung_bg1, x, y);
+  const FluidRect room = Fluid_RoomRect(dungeon_room_index);
+  return Lay(&g_zenv.ppu->bgLayer[1], dung_bg2, room) && Lay(&g_zenv.ppu->bgLayer[0], dung_bg1, room);
 }
