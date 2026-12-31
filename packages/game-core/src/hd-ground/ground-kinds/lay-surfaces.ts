@@ -1,7 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX } from '../../shadow-casting/area-tiles';
-import { GROWTH_INKS, LAND, layLand, markWaterline, numberStones, UNKNOWN_LAND } from '../ground-surfaces';
+import { GROWTH_INKS, LAND, layLand, markWaterline, numberStones, ROLE, SURFACE_BYTES, UNKNOWN_LAND } from '../ground-surfaces';
 import type { SurfaceDraft, SurfaceStep } from '../ground-surfaces';
+import { codeStones, freeSoil } from '../ground-walls';
+import type { WallDraft } from '../ground-walls';
 import { INK, KIND } from './ground-kinds.constants';
 import type { KindsDraft, KindsStep } from './ground-kinds.type';
 
@@ -25,10 +27,17 @@ const landReader = (draft: KindsDraft): ((at: number) => number) => {
   };
 };
 
+const knownRoles = ({ around, width }: KindsDraft) => (at: number): number => {
+  if (!around) return ROLE.rock;
+  const { ground, box } = around, row = box.top * TILE_PX + Math.floor(at / width), col = box.left * TILE_PX + (at % width);
+  return ground.surface.bytes[(row * ground.width + col) * SURFACE_BYTES] ?? ROLE.none;
+};
+
 const laySurfaces = (draft: KindsDraft): KindsStep => {
   const { width, clean, palette, surface, around } = draft;
   const own: SurfaceDraft = { width, entries: clean, palette, bytes: surface.bytes, from: around ? [around.box.left * TILE_PX, around.box.top * TILE_PX] : [0, 0] };
-  const makers = [() => markWaterline(own), () => numberStones(own), () => layLand(own, landReader(draft))];
+  const walls: WallDraft = { ...own, knownRole: knownRoles(draft) };
+  const makers = [...(surface.parts.hasWalls ? [() => freeSoil(walls), () => codeStones(walls)] : []), () => markWaterline(own), () => numberStones(own), () => layLand(own, landReader(draft))];
   let step: SurfaceStep | null = null;
   return () => {
     step ??= makers.shift()?.() ?? null;

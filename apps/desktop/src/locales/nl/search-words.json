@@ -199,6 +199,7 @@
   "setting.lightHour": "uur, middag, nacht, ochtend, vast, Hour, time hour clock fixed noon night dawn light",
   "setting.hdGround": "grond, gras, weide, aarde, pad, HD ground, ground grass tall meadow dirt path earth soil hd shader",
   "setting.hdStone": "grond, steen, bestrating, brug, tegels, planken, zand, woestijn, HD stone, ground stone paving cobble bridge slab brick planks sand desert dune hd shader",
+  "setting.hdWalls": "grond, muur, klif, rots, grot, mos, HD walls, ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader",
   "setting.hdWater": "water, meer, rivier, waterval, moeras, golven, HD water, lake river waterfall swamp waves hd",
   "setting.pictureSwipe": "origineel, vergelijken, vegen, voor, na, effecten uit, original vanilla compare swipe before after effects off",
   "setting.pictureSwipeSeconds": "duur, snelheid, seconden, vegen, swipe time speed seconds original",

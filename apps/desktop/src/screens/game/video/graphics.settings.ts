@@ -53,6 +53,7 @@ const sections: SectionDef[] = [
           { key: 'seasonLeaves', label: msg('settings-graphics:season-leaves.label'), description: msg('settings-graphics:season-leaves.description'), keywords: 'leaves leaf petals blossom wind autumn fall spring seasons ground physics' },
           { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground grass tall meadow dirt path earth soil hd shader' },
           { key: 'hdStone', label: msg('settings-graphics:hd-stone.label'), description: msg('settings-graphics:hd-stone.description'), keywords: 'ground stone paving cobble bridge slab brick planks sand desert dune hd shader' },
+          { key: 'hdWalls', label: msg('settings-graphics:hd-walls.label'), description: msg('settings-graphics:hd-walls.description'), keywords: 'ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader' },
           { key: 'hdWater', label: msg('settings-graphics:hd-water.label'), description: msg('settings-graphics:hd-water.description'), keywords: 'water lake river sea fall falls waterfall swamp waves hd shader' },
         ],
       },

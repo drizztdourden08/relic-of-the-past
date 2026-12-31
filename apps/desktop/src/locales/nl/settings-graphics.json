@@ -50,6 +50,8 @@
   "hd-ground.description": "Tekent gras, hoog gras, aarde en de grond van grotten opnieuw, in de kleuren van het spel, met zachte randen en zonder herhaling. Paden en alles erop blijven waar ze zijn. Werkt met en zonder Licht en schaduw.",
   "hd-stone.label": "HD-grond: steen en zand",
   "hd-stone.description": "Tekent bestrating, bruggen, zand en de vloeren van huizen en dungeons opnieuw, in de kleuren van het spel: elke steen een eigen tint, een paar sprieten over rechte randen en ribbels in de woestijn die zich nooit herhalen. Voegen blijven waar ze zijn. Werkt met en zonder de andere HD-instellingen.",
+  "hd-walls.label": "HD-grond: muren en kliffen",
+  "hd-walls.description": "Tekent kliffen, randstenen, grotwanden en dungeonmuren opnieuw, in de kleuren van het spel: lagen rots die zich nooit herhalen, ronde stenen met een eigen tint, een beetje mos onder het gras. Elke rand, scheur en deur ziet er hetzelfde uit en blijft waar die is. Werkt met en zonder de andere HD-instellingen.",
   "hd-water.label": "HD-water",
   "hd-water.description": "Tekent meren, rivieren en watervallen als één bewegend oppervlak, in de kleuren van het spel. Diep en ondiep water blijven waar ze zijn. Werkt met en zonder Licht en schaduw.",
   "section.enhancements-original.title": "Origineel beeld",

@@ -5,8 +5,8 @@ import type { GroundParts } from '../ground-surfaces';
 
 type PixelBox = readonly [x: number, y: number, width: number, height: number];
 
-type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot' | 'close' | 'sand' | 'stone' | 'shore' | 'floor';
-type LayerName = 'kind' | 'field' | 'land' | 'close' | 'baked' | 'under';
+type PassName = 'sort' | 'field' | 'land' | 'flat' | 'tuft' | 'high' | 'foot' | 'close' | 'sand' | 'stone' | 'shore' | 'floor' | 'calm' | 'bend' | 'settle' | 'tone' | 'joinFirst' | 'joinLast' | 'cliff' | 'roomWall';
+type LayerName = 'kind' | 'field' | 'land' | 'close' | 'rock' | 'bent' | 'baked' | 'under';
 type GroundPasses = Record<PassName, GlPass>;
 
 interface BakeRule {
@@ -15,6 +15,7 @@ interface BakeRule {
   reads: readonly LayerName[];
   part?: keyof GroundParts;
   isAside?: boolean;
+  writes?: string;
 }
 
 interface GroundBake {

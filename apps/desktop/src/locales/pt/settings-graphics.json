@@ -50,6 +50,8 @@
   "hd-ground.description": "Redesenha a relva, a relva alta, a terra e o chão das grutas nas cores do jogo, com bordas suaves e sem repetições. Os caminhos e tudo o que está neles ficam no lugar. Funciona com e sem Luz e sombras.",
   "hd-stone.label": "Solo HD: pedra e areia",
   "hd-stone.description": "Redesenha a calçada, as pontes, a areia e os pisos das casas e masmorras nas cores do jogo: cada pedra tem o seu tom, algumas folhas passam por cima das bordas retas e as ondas do deserto nunca se repetem. As juntas ficam no lugar. Funciona com e sem as outras opções HD.",
+  "hd-walls.label": "Solo HD: paredes e falésias",
+  "hd-walls.description": "Redesenha as falésias, as pedras de borda, as paredes das grutas e os muros das masmorras nas cores do jogo: camadas de rocha que nunca se repetem, pedras redondas com tom próprio, um pouco de musgo por baixo da relva. Cada borda, fenda e porta mantém o aspeto e o lugar. Funciona com e sem as outras opções HD.",
   "hd-water.label": "Água HD",
   "hd-water.description": "Desenha lagos, rios e cascatas como uma única superfície em movimento, nas cores do jogo. A água funda e a água rasa ficam onde estão. Funciona com e sem Luz e sombras.",
   "section.enhancements-original.title": "Imagem original",

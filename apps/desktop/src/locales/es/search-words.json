@@ -199,6 +199,7 @@
   "setting.lightHour": "hora, mediodía, noche, amanecer, fija, Hour, time hour clock fixed noon night dawn light",
   "setting.hdGround": "suelo, hierba, prado, tierra, camino, HD ground, ground grass tall meadow dirt path earth soil hd shader",
   "setting.hdStone": "suelo, piedra, empedrado, puente, losas, tablas, arena, desierto, HD stone, ground stone paving cobble bridge slab brick planks sand desert dune hd shader",
+  "setting.hdWalls": "suelo, pared, acantilado, roca, cueva, muro, musgo, HD walls, ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader",
   "setting.hdWater": "agua, lago, río, cascada, pantano, olas, HD water, water lake river waterfall swamp waves hd",
   "setting.pictureSwipe": "original, comparar, deslizar, antes, después, sin efectos, original vanilla compare swipe before after effects off",
   "setting.pictureSwipeSeconds": "duración, velocidad, segundos, deslizar, swipe time speed seconds original",

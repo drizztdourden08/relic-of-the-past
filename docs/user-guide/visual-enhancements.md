@@ -14,6 +14,8 @@ These are the Enhancements group in Settings.
 
 **HD ground: stone and sand:** a toggle of its own, off by default. It draws paving, bridges, slabs and stepping stones anew: every stone gets a shade of its own, with small chips, a little moss in the joints and a few blades over a straight border. The desert and the sand of the Desert Palace get ripples that never repeat. Indoors the boards of houses and the patterned floors of dungeons stay quiet: each tile and board gets a shade of its own, the pattern is a little worn and dust lies along the walls. Joints stay where the game has them, and it works with and without the grass and earth setting.
 
+**HD ground: walls and cliffs:** a toggle of its own, off by default. It draws cliffs, the stones along their edges, cave walls and dungeon walls anew: the layers of rock bend and never repeat, every round stone of the Dark World has a shade of its own, and a little moss sits under the grass at the top. At the foot of a cave wall the earth climbs between the stones. Dungeon walls stay quiet: no line moves, and each block gets a shade of its own. Edges, cracks, doors and ladders look and stand exactly as in the game, so a wall that opens looks as different from its neighbours as before.
+
 **Seasons:** off by default. Trees, bushes, hedges and grass outdoors take the colours of the time of year, and the whole picture leans a little toward it. In autumn every tree gets its own mix of gold, orange, red and rust, always the same one; in spring some bloom in pink or white and small flowers stand in the grass. The Dark World has its own colours for both.
 
 | Choice | What it does |

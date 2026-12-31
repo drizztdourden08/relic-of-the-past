@@ -206,6 +206,7 @@
   "setting.lightHour": "time hour clock fixed noon night dawn light",
   "setting.hdGround": "ground grass tall meadow dirt path earth soil hd shader",
   "setting.hdStone": "ground stone paving cobble bridge slab brick planks sand desert dune hd shader",
+  "setting.hdWalls": "ground wall walls cliff cliffs rock cave dungeon masonry moss ledge border hd shader",
   "setting.hdWater": "water lake river sea fall falls waterfall swamp waves hd shader",
   "setting.pictureSwipe": "original vanilla compare swipe before after effects off",
   "setting.pictureSwipeSeconds": "swipe time speed seconds original",

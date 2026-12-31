@@ -50,6 +50,8 @@
   "hd-ground.description": "Ridisegna erba, erba alta, terra e il suolo delle grotte nei colori del gioco, con bordi morbidi e senza ripetizioni. I sentieri e tutto ciò che c'è sopra restano dove sono. Funziona con e senza Luce e ombre.",
   "hd-stone.label": "Terreno HD: pietra e sabbia",
   "hd-stone.description": "Ridisegna selciato, ponti, sabbia e i pavimenti di case e dungeon nei colori del gioco: ogni pietra ha la sua tonalità, qualche filo d'erba passa sui bordi dritti e le onde del deserto non si ripetono mai. Le fughe restano dove sono. Funziona con e senza le altre impostazioni HD.",
+  "hd-walls.label": "Terreno HD: pareti e scogliere",
+  "hd-walls.description": "Ridisegna scogliere, pietre di bordo, pareti delle grotte e muri dei dungeon nei colori del gioco: strati di roccia che non si ripetono mai, pietre tonde con una tonalità propria, un po' di muschio sotto l'erba. Ogni bordo, crepa e porta mantiene aspetto e posizione. Funziona con e senza le altre impostazioni HD.",
   "hd-water.label": "Acqua HD",
   "hd-water.description": "Disegna laghi, fiumi e cascate come un'unica superficie in movimento, con i colori del gioco. L'acqua profonda e quella bassa restano dove sono. Funziona con e senza Luce e ombre.",
   "section.enhancements-original.title": "Immagine originale",
