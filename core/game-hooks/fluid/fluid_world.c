@@ -126,6 +126,15 @@ uint8 GameHook_FluidTile(uint16 x, uint16 y, uint8 own) {
   return kind >= kSlopeFirst && kind < kSlopeEnd ? kind | ((word >> 14) & 1) : kind;
 }
 
+void Fluid_RunHidden(bool (*is_done)(void), int most) {
+  s_hidden = true;
+  for (s_hidden_frames = 0; !is_done() && s_hidden_frames < most; s_hidden_frames++) ZeldaRunFrame(0);
+  s_hidden = false;
+  Fluid_SoundAfterChange();
+}
+
+void Fluid_Arrived(void) { TellHostOfArrival(0, 0); }
+
 static void RunHiddenChange(void) {
   s_hidden = true;
   for (s_hidden_frames = 0; submodule_index != 0 && s_hidden_frames < kCrossCap; s_hidden_frames++) ZeldaRunFrame(0);
@@ -195,6 +204,7 @@ void GameHook_FluidAfterFrame(void) {
   else if (Fluid_DoorBegins()) RunHiddenCover(Fluid_RunDoor);
   else if (Fluid_RoomBegins()) RunHiddenRoom();
   else if (Fluid_StairsBegin()) RunHiddenCover(Fluid_RunStairs);
+  Fluid_BirdFrame();
   Fluid_SightFrame();
   Fluid_ReturnFrame();
   Fluid_ViewFollow();

@@ -76,7 +76,7 @@ void Fluid_ViewGlide(int from_x, int from_y, float t) {
 }
 
 // The parts that ever draw a place from another corner than the game's camera.
-bool Fluid_MovesView(void) { return Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
+bool Fluid_MovesView(void) { return Fluid_IsFlying() || Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
 
 static void FollowOverLand(void) {
   if (!s_known) s_x = BG2HOFS_copy2, s_y = BG2VOFS_copy2;

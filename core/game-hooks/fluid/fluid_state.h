@@ -24,6 +24,8 @@ int Fluid_AreaNow(void);         // head of the loaded area without its world bi
 int Fluid_AreaAt(int x, int y);  // head of the area that holds a point of the world, -1 outside the map
 bool Fluid_OutdoorsInPlay(void);
 bool Fluid_IsHidden(void);       // true while the frames of a change run between two pictures
+void Fluid_RunHidden(bool (*is_done)(void), int most);  // frames of the game between two pictures
+void Fluid_Arrived(void);                              // tells the host that another place is in play
 uint32 Fluid_ShownFrames(void);  // frames of the game a player has seen
 void Fluid_PassFrames(int frames);  // the sleeping copy's part of them
 
@@ -122,6 +124,17 @@ bool Fluid_RoomBegins(void);
 void Fluid_RunRoom(int *shift_x, int *shift_y);
 int Fluid_WalkedFrom(void);  // the side of the new room he came in by (kFluid_Right and so on)
 bool Fluid_IsWalkingIn(void);
+
+// fluid_bird.c
+bool Fluid_IsFlying(void);
+int Fluid_FlightShown(void);  // the part of the picture that is shown, 256 for all of it
+int Fluid_FlightCloud(void);  // 0 to 256
+int Fluid_FlightAt(void);     // the entry of the way
+void Fluid_BirdFrame(void);
+void Fluid_BirdForget(void);  // in a copy made in the air
+
+// core/wasm-build/emscripten_view.c
+void Fluid_ShrinkView(void);  // the view of play again, after the flight
 
 // fluid_stairs.c
 bool Fluid_StairsBegin(void);

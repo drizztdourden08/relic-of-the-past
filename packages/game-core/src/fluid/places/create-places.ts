@@ -11,6 +11,7 @@ import { handOverGround } from './hand-over-ground';
 import { layUnder } from './lay-under';
 import { lendUnder } from './lend-under';
 import { liveSource } from './live-source';
+import { notePicture } from './note-picture';
 import { overlap } from './overlap';
 import { paintSleeper } from './paint-sleeper';
 import { pictureNow } from './picture-now';
@@ -19,7 +20,7 @@ import { raised } from './raised';
 import type { Cover, FluidHost, Frame, Left, PictureNow } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
-  const { core, seconds, pictures, below, flags } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
+  const { core, seconds, pictures, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
   const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
   const drawCover = (picture: PictureNow, cover: Cover): void => {
@@ -73,9 +74,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   };
 
   const beforePicture = (): void => {
-    const picture = pictureNow(core), isFirst = now.isDark || now.isNew;
-    fluidNow.parts = picture.parts;
-    fluidNow.lands = [];
+    const picture = pictureNow(core), isFirst = notePicture(picture) || now.isDark || now.isNew;
     if (now.cover !== null) drawCover(picture, now.cover);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);
@@ -106,7 +105,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     now.isNew = now.cover !== null;
   };
 
-  return { leaving, arrived, beforePicture };
+  return { leaving, arrived, beforePicture, way: flight.way };
 };
 
 export { createPlaces };
