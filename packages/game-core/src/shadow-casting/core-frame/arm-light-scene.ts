@@ -1,9 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { callWhenRunning } from '../../bridge/wasm-call';
+import type { LightRecord } from './arm-light-scene.type';
 import { LIGHT_SCENE_FLAGS } from './core-frame.constants';
 import { lightWants } from './light-wants';
-
-type LightRecord = keyof typeof LIGHT_SCENE_FLAGS;
 
 const wanted = new Map<string, number>(), whenLit = new Map<string, number>();
 
