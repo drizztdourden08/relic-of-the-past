@@ -8,7 +8,6 @@ interface FireAir {
 interface AirStep {
   time: number;
   middle: readonly [x: number, y: number];
-  mainModule: number;
 }
 
 interface PathPoint {

@@ -47,8 +47,8 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     places.clear();
   };
 
-  const airOf = ({ core: { mainModule }, view: { left, top, width, height }, time }: LiveFrame): FireAir =>
-    airNow({ time, mainModule, middle: [left + width / 2, top + height / 2] });
+  const airOf = ({ view: { left, top, width, height }, time }: LiveFrame): FireAir =>
+    airNow({ time, middle: [left + width / 2, top + height / 2] });
 
   const bladeNow = ({ sword, core, view, time }: LiveAsk): LiveFrame['blade'] => {
     if (sword && lightSwitches.swordGlow) return blades.follow({ core, colors: sword.colors, world: [view.left, view.top], time, night: nightShare(state.shownHour ?? state.hour), wish: sword.wish });
