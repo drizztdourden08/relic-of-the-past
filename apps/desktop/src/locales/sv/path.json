@@ -45,6 +45,7 @@
   "news.hidden.dig": "Något är dolt här. Gräv efter det.",
   "news.hidden.throw": "Något är dolt här. Kasta något i vattnet.",
   "news.here": "Det är precis här, på den här platsen.",
+  "news.step": "Vägen fortsätter precis här: {step}",
   "news.no-stand": "Ingen väg kan visas från den här punkten. Ta några steg.",
   "news.unknown": "Ingen väg är känd till den här kontrollen.",
   "news.money": "Du behöver fler rupier för att komma dit.",
