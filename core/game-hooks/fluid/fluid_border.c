@@ -5,7 +5,7 @@
 #include "src/overworld.h"
 #include "fluid_state.h"
 
-enum { kGridCells = 256, kUnknownGround = 0xffff, kStickPixels = 4, kFarTrigger = 484, kFarExtraX = 4, kSlopeFirst = 0x10, kSlopeEnd = 0x1c };
+enum { kGridCells = 256, kUnknownGround = 0xffff, kStickPixels = 4, kStrange = 64, kFarTrigger = 484, kFarExtraX = 4, kSlopeFirst = 0x10, kSlopeEnd = 0x1c };
 
 typedef struct {
   uint16 x, y;
@@ -18,9 +18,12 @@ static BorderPose s_pose;
 
 // The side the feet have left the area by, as the game's direction bit, or 0. A few pixels have to be crossed
 // before the area changes, so a player who stands on the line never flips between two.
+// Nobody walks further than a step past the line. Farther out he was put there, and the game's scroll would never
+// find an end from such a spot.
 static int SideLeft(void) {
   FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
   int x = (int16)(link_x_coord + kFluid_FeetX) - a.x, y = (int16)(link_y_coord + kFluid_FeetY) - a.y;
+  if (x < -kStrange || y < -kStrange || x >= a.w + kStrange || y >= a.h + kStrange) return 0;
   if (y < -kStickPixels) return 8;
   if (y >= a.h + kStickPixels) return 4;
   if (x < -kStickPixels) return 2;
