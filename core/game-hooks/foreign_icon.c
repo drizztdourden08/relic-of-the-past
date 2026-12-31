@@ -24,6 +24,7 @@
 // (foreign_item.c), no picture is ever armed or bound, and every read answers |native|, so the
 // refill shows byte for byte. Nothing here touches the save block.
 #include "game_hooks_internal.h"
+#include "handheld/technique_item.h"
 #include "seed_goal.h"
 #include "session_marks.h"
 #include "src/util.h"
@@ -60,13 +61,19 @@ static SESSION_MARK int g_armed_icon = -1;  // the picture of the foreign grant 
 static SESSION_MARK int g_live_icon = -1;   // the picture bound to the live hold-up receipt
 static SESSION_MARK int g_written_icon = -1;  // the picture written into the decode slot last
 
+// The pictures drawn in this folder on an ordinary sprite row, whatever the host loaded.
+static bool HasOwnPicture(int icon) {
+  return icon == FOREIGN_ICON_PIECE || icon == FOREIGN_ICON_TECHNIQUE;
+}
+
 static bool IconReady(int icon) {
-  if (icon == FOREIGN_ICON_PIECE) return true;
+  if (HasOwnPicture(icon)) return true;
   return icon >= 0 && icon < g_icon_count && (enhanced_features5 & kFeatures5_ApOnline) != 0;
 }
 
-// The piece of the Triforce has a picture of its own on an ordinary sprite row (seed_goal_picture.c).
+// seed_goal_picture.c and handheld/technique_picture.c hold the two pictures of the game's own.
 static const uint8 *PictureOf(int icon) {
+  if (icon == FOREIGN_ICON_TECHNIQUE) return TechniqueItem_Picture();
   return icon == FOREIGN_ICON_PIECE ? SeedGoal_PiecePicture() : g_icons + icon * FOREIGN_ICON_BYTES;
 }
 
@@ -121,11 +128,11 @@ void GameHook_ForeignIconFrameEnd(void) {
 }
 
 void GameHook_ForeignIconHoldUpOam(uint8 item, const OamEnt *from, const OamEnt *to) {
-  if (HoldUpShown(item) && g_live_icon != FOREIGN_ICON_PIECE) GameHook_ForeignIconMarkOam(from, to);
+  if (HoldUpShown(item) && !HasOwnPicture(g_live_icon)) GameHook_ForeignIconMarkOam(from, to);
 }
 
 void GameHook_ForeignIconWorldOam(uint8 grant_id, const OamEnt *from, const OamEnt *to) {
-  if (WorldShown(grant_id) && !SeedGoal_IsPieceId(grant_id)) GameHook_ForeignIconMarkOam(from, to);
+  if (WorldShown(grant_id) && !SeedGoal_IsPieceId(grant_id) && !TechniqueItem_IsId(grant_id)) GameHook_ForeignIconMarkOam(from, to);
 }
 
 void GameHook_WriteForeignIconFor(uint8 grant_id) {

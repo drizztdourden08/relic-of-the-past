@@ -1309,6 +1309,19 @@ The numbers the setting is built from, each read off something real.
 
 `asCopyMultiplier` brings a stored number back to the three stops; `asHeartCap` brings it back inside the range the game can honour. `isReferenceDifficulty` is true while the setting still describes the reference pool.
 
+## packages/randomizer/src/world/gba/
+
+The changes of the GBA version a seed can hold, as one setting block (`gba`). Everything is off at the start, and a seed with everything off is the same as before this folder existed. `gbaOfSeed` answers what the seed holds, `gbaValuesOf` turns that into the values the core gets for its options (`packages/features/src/gba/`).
+
+- The Hurricane Spin has five answers. With `pool` it is an item of its own (`item-212`), and the core gets the value `riddles`, because only that value reads the bit in the save. `riddles` without the riddles is refused by the preview and leaves the seed without the technique.
+- A switch counts only when its part of the game is built (`isBuilt` in the list of the GBA options). Until then the setting is hidden, and a value from elsewhere, a preset or a player file, changes nothing.
+- The riddles are ten places in the house of the lumberjack (`slot-riddle-1` to `slot-riddle-10`). The seed draws which of them hold an item. When the last one teaches the technique, it holds none.
+- With the riddles on, the shuffle of the enemies leaves Buzzblobs, Crabs and Zols where they are, or an answer could be missing from the world.
+- "Palace for heroes only" counts only in a seed that holds the palace. The entrance then opens after Ganon, for 20 Rupees.
+- The other cave of the mimics and the closed hidden room change no rule: a green Eyegore falls to every weapon a mimic falls to while its eye is open, and no place and no hint of a seed lies in the hidden room.
+- The bee shop brings three shelves (`check-666` to `check-668`, slots 31 to 33). They have no switch of their own among the shops: they are open whenever the shop is, and the shop settings treat them like any other open shelf. `STANDARD_SLOTS` are the 31 shelves with a switch, `CANONICAL_SLOTS` all 34. Their sold counters lie at 0xF4F3, because the span at 0xF420 is full.
+- The riddles and the bee shop need the player's own second cartridge. The rest needs none.
+
 ## packages/randomizer/src/world/minigames/
 
 - Each chest game, the Digging Game and archery has at most two tables, drawn from the seed: `tables/results-of-game` lists what every opened chest or dig holds, `tables/prices-of-game` what every round costs. A way to win (a chance, a sure place, a chance with a limit) is only a way to fill the list. The game with no table keeps the original rules, so `original luck` has no list and no added places.
@@ -2052,6 +2065,31 @@ The combat helpers as trees, same contract as the gear helpers: the body is the 
 ## packages/randomizer/src/world/rules/combinators/
 
 The small combinator set the rule tables are written in. Each mirrors one reference construct: `hasItem` and `hasKeys` are `state.has` and `_lttp_has_key` (baseline: no universal keys, so a plain count check); `canReach` is `state.can_reach(region)`; `canCollect` is `Location.can_reach`; `placedAt` and `placedIn` are `location_item_name` and `item_name_in_location_names` against the fill seam; `either` is the python conditional-expression rules; `exitRule` is the rule registered on an exit, read when asked (an unruled exit holds); `helperRule` is a named helper asked with its arguments. Which item or location a rule means comes from the data tables, as an id. Every combinator returns a rule that carries its tree. A leaf is compiled from its tree; a composite reuses its children's compiled closures, so a rule built from rules is never compiled twice.
+
+## packages/randomizer/src/world/rules/gba-rules/
+
+The rules that hang on the `gba` block.
+
+Where each answer to a riddle is found, read from the sprite lists of the ROM for both later stages of the story:
+
+| Riddle | Answer | Where | Needs beside the net |
+| --- | --- | --- | --- |
+| 1 | Cucco | Kakariko | nothing |
+| 2 | Crab | shore east of Lake Hylia | nothing |
+| 3 | red Rupee | a stranded fish put back into the water gives one | the lever of the dam |
+| 4 | fish | on the drained ground before the dam | the lever of the dam |
+| 5 | young Octoballoon | south-east of Lake Hylia, over water | Flippers |
+| 6 | Zol | Magic Powder on a Crab, or the entrance of Thieves' Town | Magic Powder, or a way there with the Moon Pearl |
+| 7 | squirrel | clearing of the Master Sword | nothing |
+| 8 | false Master Sword | Lost Woods | nothing |
+| 9 | apple | falls when Link runs into a tree | Pegasus Boots |
+| 10 | Buzzblob | near the witch's hut | nothing |
+
+The riddles come in order, so each place asks for the answers of all riddles before it. A red Rupee can also drop from an enemy, but the shuffled drops may leave it out, so the rule names the fish.
+
+`canClearSmallRocks` is the Power Glove, or the Hammer when the seed says so. It stands only where the way is closed by the small light rock (map tile 0x20F): the three warp tiles in the Light World and the rocks at the north ledge of the desert. The rocks before Zora, the Catfish, Death Mountain, the Hookshot Cave and the Rupee caves are the large ones, which the Hammer leaves alone.
+
+With the other block puzzle of the Ice Palace the switch in room 0xBE is gone and its south door stands open, so five small keys are enough without the Cane of Somaria.
 
 ## packages/randomizer/src/world/rules/gear-helpers.constants.ts
 

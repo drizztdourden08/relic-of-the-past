@@ -11,6 +11,7 @@
 enum {
   kRiddleLine_LastRupees,
   kRiddleLine_NoMoreRiddles,
+  kRiddleLine_LastPlain,  // a seed's file: the last answer without the Rupees
 };
 
 /** The message to show for the cartridge's line |entry|: the language's own one where it has one. */

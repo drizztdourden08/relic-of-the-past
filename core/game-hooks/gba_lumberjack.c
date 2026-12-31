@@ -99,7 +99,7 @@ static void JudgeRight(int k, const uint8 *record) {
 
 static void JudgeLastRight(int k, const uint8 *record) {
   bool teaches = RiddleReward_IsTechnique();
-  if (!Asked(k, teaches ? GbaLumberjack_Text(record, kLumberjackText_LastRight) : RiddleLine_Own(kRiddleLine_LastRupees)))
+  if (!Asked(k, teaches ? GbaLumberjack_Text(record, kLumberjackText_LastRight) : RiddleLine_Own(RiddleReward_LastLine())))
     return;
   RiddleReward_Solved();
   RiddleReward_Last();

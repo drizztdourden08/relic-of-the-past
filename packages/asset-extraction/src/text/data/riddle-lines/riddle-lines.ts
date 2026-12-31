@@ -11,10 +11,13 @@ const inCartridgeOrder = (texts: RiddleTexts): readonly string[] => [
   ...texts.catches.map((line) => line + texts.choice),
 ];
 
+const plainLast = (last: string): string => last.split('[Waitkey]')[0] ?? last;
+
 const riddleLines = (language: RiddleLanguage): readonly string[] => {
   const texts = RIDDLE_TEXTS[language];
   const lines = texts === undefined ? Array.from({ length: CARTRIDGE_RIDDLE_LINES }, () => '') : inCartridgeOrder(texts);
-  return [...lines, ...RIDDLE_RUPEE_LINES[language]];
+  const [last, noMore] = RIDDLE_RUPEE_LINES[language];
+  return [...lines, last, noMore, plainLast(last)];
 };
 
 export { riddleLines };

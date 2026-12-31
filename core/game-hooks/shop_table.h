@@ -27,7 +27,7 @@
 #include "save_bytes.h"
 
 #define SHOP_OW_AREA_ANY (-1)
-#define SHOP_SLOT_COUNT SRM_SHOP_SOLD_COUNT
+#define SHOP_SLOT_COUNT (SRM_SHOP_SOLD_COUNT + SRM_BEE_SHOP_SOLD_COUNT)
 
 typedef struct {
   uint8 armed;
@@ -45,8 +45,13 @@ typedef struct {
 } ShopSlotOverride;
 
 // One byte per canonical slot: how many of that slot's armed steps have been bought.
-// Address allocated in save_bytes.h, see the header note.
-#define srm_shop_sold(slot) (*(uint8 *)(g_ram + SRM_SHOP_SOLD + (slot)))
+// Address allocated in save_bytes.h, see the header note. The last three slots, the shelves of the
+// second cartridge's shop, count in a span of their own.
+static inline int ShopSoldAddress(int slot) {
+  int past = slot - SRM_SHOP_SOLD_COUNT;
+  return past < 0 ? SRM_SHOP_SOLD + slot : SRM_BEE_SHOP_SOLD + past;
+}
+#define srm_shop_sold(slot) (*(uint8 *)(g_ram + ShopSoldAddress(slot)))
 
 // The armed entry for the spot the player is standing at, or NULL. |sold_out| is set when
 // the table OWNS this spot but every step has already been bought, so the caller then

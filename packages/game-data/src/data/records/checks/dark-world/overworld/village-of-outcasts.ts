@@ -179,6 +179,36 @@ const DW_OVERWORLD_VILLAGE_OF_OUTCASTS_CHECKS: CheckRecord[] = [
     price: 50,
     shop: { shopId: 'dark-world-potion-shop', slot: 26, position: 'Right', seam: 'shelf' },
   },
+  {
+    id: 'check-666',
+    gameId: { shopSeam: { roomId: 296, entrance: 136, owArea: 88, subtype: 13 } },
+    kind: 'shop-slot',
+    regionId: 'region-247',
+    name: 'Bee and Fairy Shop Left',
+    vanillaItemIds: ['item-015'],
+    price: 10,
+    shop: { shopId: 'bee-and-fairy-shop', slot: 31, position: 'Left', seam: 'shelf' },
+  },
+  {
+    id: 'check-667',
+    gameId: { shopSeam: { roomId: 296, entrance: 136, owArea: 88, subtype: 16 } },
+    kind: 'shop-slot',
+    regionId: 'region-247',
+    name: 'Bee and Fairy Shop Center',
+    vanillaItemIds: [],
+    price: 88,
+    shop: { shopId: 'bee-and-fairy-shop', slot: 32, position: 'Center', seam: 'shelf' },
+  },
+  {
+    id: 'check-668',
+    gameId: { shopSeam: { roomId: 296, entrance: 136, owArea: 88, subtype: 17 } },
+    kind: 'shop-slot',
+    regionId: 'region-247',
+    name: 'Bee and Fairy Shop Right',
+    vanillaItemIds: [],
+    price: 50,
+    shop: { shopId: 'bee-and-fairy-shop', slot: 33, position: 'Right', seam: 'shelf' },
+  },
 ];
 
 export { DW_OVERWORLD_VILLAGE_OF_OUTCASTS_CHECKS };

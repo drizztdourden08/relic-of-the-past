@@ -40,6 +40,7 @@ export {
 export {
   isProgressiveReceiveId, progressiveReceiveIdOfItem, progressiveReceiveIdOfName,
 } from './progressive-receive-id';
+export { SWORD_TECHNIQUE_ITEM, SWORD_TECHNIQUE_RECEIVE_ID, swordTechniqueReceiveIdOf } from './sword-technique';
 export { fourSwordReceiveIdOfItem, fourSwordReceiveIdOfName, isFourSwordReceiveId } from './four-sword-receive-id';
 export {
   isPrizeReceiveId, prizeReceiveIdOfName, vanillaPrizeGrantIdOfName,

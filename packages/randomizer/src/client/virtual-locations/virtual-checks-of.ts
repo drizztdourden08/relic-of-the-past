@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { shopSlotLocationOf } from '../../world/shops/shop-slots';
+import { riddleOfLocation } from '../../world/gba';
 import { MINIGAME_PLACE_BY_LOCATION } from '../../world/minigames/places';
 import { KEY_DROP_LOCATIONS } from '../../world/scope-tables';
 import { checkIdOfLocation } from '../../world/location-record';
@@ -20,6 +21,7 @@ const vanillaItemIdsOf = (location: LocationKey): ItemId[] => {
 
 const virtualKindOf = (location: LocationKey): CheckRecord['kind'] => {
   if (shopSlotLocationOf(location) !== undefined) return 'shop-slot';
+  if (riddleOfLocation(location) !== undefined) return 'npc';
   const game = MINIGAME_PLACE_BY_LOCATION.get(location)?.game.id;
   if (game === undefined) return 'pond-slot';
   return game === 'digging' ? 'dig' : 'chest';
