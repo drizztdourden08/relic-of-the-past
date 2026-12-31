@@ -43,6 +43,8 @@ The file holds one node: a container with children, or one element. It is the fo
 - Names in expressions are your `adds.values` and the values of the HUD. The most used ones: `life_current` and `life_max` in eighths of a heart, `magic_current` from 0 to 128, `rupee_current`, `bomb_current`, `arrow_current`, `key_current`. `rotp-mod list hud-values` prints all.
 - `file` of a `"sprite"` is a name from `rotp-mod list hud-pictures`. The app takes the picture out of the player's own game file.
 
+A piece is shown for as long as the picture of the game is there, also over its menus and the title screen. Hide it with `visible` and a value of your own when it has nothing to say.
+
 Change a value in `app.js` with `app.hud.set('my_count', 3)`. To show something from the game, let a rule `tell` it to `app.js`. The example of the kind `hud-piece` does that.
 
 ## Types of a HUD piece

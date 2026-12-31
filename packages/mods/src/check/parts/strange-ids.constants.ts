@@ -3,6 +3,7 @@ import { allSpriteTargets } from '@rotp/game-data';
 import { readSpritePack } from '@rotp/packs';
 import type { ContentKind } from '../../content/mod-content.type';
 import type { FindingProblem } from '../mod-finding.type';
+import { musicFaults } from './music-faults';
 
 const STRANGE_IDS: Readonly<Partial<Record<ContentKind, (bytes: Uint8Array) => Promise<FindingProblem[]>>>> = {
   sprites: async (bytes) => {
@@ -14,6 +15,7 @@ const STRANGE_IDS: Readonly<Partial<Record<ContentKind, (bytes: Uint8Array) => P
       return Object.keys(palettes).filter((id) => !own.has(id)).map((id) => ({ kind: 'unknown-target', detail: `${target} ${id}` }));
     });
   },
+  music: musicFaults,
 };
 
 export { STRANGE_IDS };

@@ -30,11 +30,11 @@ The folder `packs/names.rnames/` holds one file, `names.json`:
 |---|---|
 | `format` | always 1 |
 | `id`, `title`, `author`, `version`, `description` | about the pack. `id` has small letters, digits and `-` |
-| `languages` | list of `{ "key", "label", "family" }`. `key` is the language, `label` its name. `family` says whose grammar it follows: `"en"`, `"de"`, `"fr"` or `"ja"`, and it may be left out |
+| `languages` | list of `{ "key", "label", "family" }`. `key` is the language, `label` its name. `family` says whose grammar it follows: `"en"`, `"de"`, `"fr"` or `"ja"`, and it may be left out: then `key` decides |
 | `declares` | `[]` |
 | `values` | for each language key an object. Its keys are names of the game from `rotp-mod list names`. Each value is `{ "base": "..." }` |
 
-`base` has 64 letters at most. `"grammar": { "gender": "m", "number": "sg" }` helps sentences in German and French: `m`, `f` or `n`, `sg` or `pl`. English looks only at the number. `grammar` may be left out or hold one of the two, and what is left out stays as it was for the usual name. So give it when the new word has another gender or number. and a name for several things, such as boots, takes `"pl"`. Leave out every name you do not change. A name or a language that is not in the pack keeps the usual names.
+`base` has 64 letters at most. `"grammar": { "gender": "m", "number": "sg" }` helps sentences in German and French: `m`, `f` or `n`, `sg` or `pl`. English looks only at the number. `grammar` may be left out or hold one of the two, and what is left out stays as it was for the usual name. So give it when the new word has another gender or number. A name for several things, such as boots, takes `"pl"`. Leave out every name you do not change. A name or a language that is not in the pack keeps the usual names.
 
 ## Inside a sprites pack
 
@@ -61,4 +61,6 @@ The folder `packs/music.msul/` holds `pack.json` and the sound files beside it. 
 | `layers[]` | `{ "id", "name", "files", "mode", "volume" }`. All layers of a track play together. `volume` goes from 0 to 1 |
 | `mode` | `{ "kind": "loop", "order": "single" }` repeats the first file. `"sequential"` and `"random"` go through all files. `{ "kind": "once" }` plays one time |
 
-Songs that no track names stay as they are.
+The sounds: any rate, one or two channels, whatever a browser can play. `.wav` with 16 bit at 44100 Hz always works. An `.mp3` adds a short silence at each repeat, `.ogg` and `.wav` do not. A `.pcm` file is the MSU-1 form: the four letters `MSU1`, the first sample of the loop as four bytes with the low one first, then 16 bit samples for left and right at 44100 Hz.
+
+`rotp-mod list songs` prints the numbers. The numbers above 34 are single places: when a pack has no track for one, the song of the original plays there. Songs that no track names stay as they are.

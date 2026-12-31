@@ -1,11 +1,12 @@
 /* @layer packages @kind logic */
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RULE_HOOKS } from '@rotp/mod-rules';
 import { eventEntryOf } from '../reference/events/event-entry-of';
 import type { ExampleMod } from './example-mods.type';
 
 const FILE_RE = /^```[a-z]+ (\S+)\n([\s\S]*?)^```$/gm;
+const CODE_RE = /^```js\n([\s\S]*?)^```$/gm;
 const PACK_RE = /^Pack: `([^`]+)` from `([^`]+)`$/gm;
 const EXPECTED_RE = /^It .+\. Expected: `([^`]+)`\.$/m;
 
@@ -18,15 +19,22 @@ const modsIn = (folder: string, file: string): ExampleMod[] => readFileSync(join
   expected: EXPECTED_RE.exec(part)?.slice(1) ?? [],
 }));
 
-const eventMods = (): ExampleMod[] => RULE_HOOKS.map((hook) => {
+const ruleMod = (name: string, code: string): ExampleMod => {
+  const hooks = RULE_HOOKS.filter((hook) => new RegExp(`^  ${hook}: `, 'm').test(code));
   const manifest = {
-    format: 'rotp-mod', formatVersion: 1, id: `event-${hook}`, name: hook, author: 'rotp-mod', version: '1.0.0', license: 'MIT', description: '', level: 'boxed', api: '0.1',
+    format: 'rotp-mod', formatVersion: 1, id: name, name, author: 'rotp-mod', version: '1.0.0', license: 'MIT', description: '', level: 'boxed', api: '0.1',
     adds: { settings: [{ key: 'fast', label: 'fast', control: { kind: 'switch' }, initial: true, page: 'gameplay' }] },
-    rules: 'rules.js', access: [{ kind: 'game.rules', hooks: [hook] }],
+    rules: 'rules.js', access: [{ kind: 'game.rules', hooks }],
   };
-  return { name: `event-${hook}`, files: new Map([['mod.json', JSON.stringify(manifest)], ['rules.js', eventEntryOf(hook)?.example ?? '']]), expected: [] };
-});
+  return { name, files: new Map([['mod.json', JSON.stringify(manifest)], ['rules.js', code]]), expected: [] };
+};
 
-const exampleMods = (folder: string): ExampleMod[] => [...eventMods(), ...modsIn(folder, 'rules.md'), ...modsIn(folder, 'parts.md')];
+const eventMods = (): ExampleMod[] => RULE_HOOKS.map((hook) => ruleMod(`event-${hook}`, eventEntryOf(hook)?.example ?? ''));
+
+const topicMods = (folder: string): ExampleMod[] => globSync('*.md', { cwd: folder }).sort().flatMap((file) =>
+  [...readFileSync(join(folder, file), 'utf8').replaceAll('\r\n', '\n').matchAll(CODE_RE)].flatMap(([, code = ''], at) =>
+    (code.includes('defineRules(') ? [ruleMod(`topic-${file.replace('.md', '')}-${at + 1}`, code)] : [])));
+
+const exampleMods = (folder: string): ExampleMod[] => [...eventMods(), ...topicMods(join(folder, '../src/guide/topics')), ...modsIn(folder, 'rules.md'), ...modsIn(folder, 'parts.md')];
 
 export { exampleMods };
