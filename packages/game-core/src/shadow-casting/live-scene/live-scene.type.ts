@@ -3,6 +3,7 @@ import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
+import type { BladeNow, BladeWish } from '../../sword-glow';
 import type { GroundBase, LightScene } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
 import type { ShadowRenderer, WaterOver } from '../renderer';
@@ -20,15 +21,34 @@ interface LiveView {
   goesOn: boolean;
 }
 
+interface SwordFrame {
+  wish: BladeWish;
+  colors: { entries: Uint8Array; palette: Uint16Array } | null;
+}
+
 interface LiveFrame {
   clock: ClockSetting;
   project: ShadowCastingProject;
   core: CoreLightFrame;
   view: LiveView;
+  sword?: SwordFrame | null;
+  blade?: BladeNow | null;
   time: number;
 }
 
 type LitWhere = 'none' | 'outside' | 'room';
+
+interface Arrival {
+  start: () => void;
+  isComing: () => boolean;
+  step: (core: CoreLightFrame, isReady: boolean, time: number) => 'covers' | 'opens' | 'passes';
+}
+
+interface PastRoom {
+  index: number;
+  words: Uint16Array | null;
+  scene: LightScene;
+}
 
 interface LiveRoom {
   draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
@@ -38,6 +58,9 @@ interface LiveRoom {
 interface RoomState {
   index: number;
   words: Uint16Array | null;
+  seen: Uint16Array | null;
+  colors: Uint16Array | null;
+  before: PastRoom | null;
   scene: LightScene | null;
   added: readonly AddedLamp[];
   lampMark: number;
@@ -99,7 +122,6 @@ interface RoomParts {
   room: CoreRoom;
   hour: number;
   state: RoomState;
-  scene: LightScene;
   mixed: MixedLights;
 }
 
@@ -112,5 +134,6 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
+  Arrival, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
+  OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story, SwordFrame,
 };

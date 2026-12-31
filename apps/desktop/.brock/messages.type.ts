@@ -3267,6 +3267,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.input-while-unfocused': Record<never, never>;
     'data-manager:settings-sections.label.item-sheen': Record<never, never>;
     'data-manager:settings-sections.label.file-select-look': Record<never, never>;
+    'data-manager:settings-sections.label.name-keyboard': Record<never, never>;
     'data-manager:settings-sections.label.linear-filtering': Record<never, never>;
     'data-manager:settings-sections.label.link-sprite': Record<never, never>;
     'data-manager:settings-sections.label.sprite-replacement': Record<never, never>;
@@ -6631,6 +6632,17 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.action.line': Record<never, never>;
     'hud:schema.action.letter': Record<never, never>;
     'hud:schema.action.letter.note': Record<never, never>;
+    'hud:schema.action.name-key': Record<never, never>;
+    'hud:schema.action.name-key.note': Record<never, never>;
+    'hud:schema.action.key': Record<never, never>;
+    'hud:schema.name-key.shift': Record<never, never>;
+    'hud:schema.name-key.numbers': Record<never, never>;
+    'hud:schema.name-key.erase': Record<never, never>;
+    'hud:schema.name-key.space': Record<never, never>;
+    'hud:schema.name-key.left': Record<never, never>;
+    'hud:schema.name-key.right': Record<never, never>;
+    'hud:schema.name-key.end': Record<never, never>;
+    'hud:schema.name-key.back': Record<never, never>;
     'hud:schema.action.step-zoom': Record<never, never>;
     'hud:schema.action.step-zoom.note': Record<never, never>;
     'hud:schema.action.set-pin': Record<never, never>;
@@ -12406,6 +12418,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.titleFollowsProgress': Record<never, never>;
     'search-words:setting.langMenuScreens': Record<never, never>;
     'search-words:setting.fileSelectLook': Record<never, never>;
+    'search-words:setting.nameKeyboard': Record<never, never>;
     'search-words:setting.langPauseWords': Record<never, never>;
     'search-words:setting.langMapLabels': Record<never, never>;
     'search-words:setting.langEndingCredits': Record<never, never>;
@@ -13119,6 +13132,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:lang-menu-screens.description': Record<never, never>;
     'settings-hud:file-select-look.label': Record<never, never>;
     'settings-hud:file-select-look.description': Record<never, never>;
+    'settings-hud:name-keyboard.label': Record<never, never>;
+    'settings-hud:name-keyboard.description': Record<never, never>;
+    'settings-hud:option.name-keyboards.modern.label': Record<never, never>;
+    'settings-hud:option.name-keyboards.classic.label': Record<never, never>;
     'settings-hud:lang-pause-words.label': Record<never, never>;
     'settings-hud:lang-pause-words.description': Record<never, never>;
     'settings-hud:lang-map-labels.label': Record<never, never>;

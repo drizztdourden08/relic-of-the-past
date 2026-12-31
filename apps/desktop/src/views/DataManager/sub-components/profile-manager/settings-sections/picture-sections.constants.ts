@@ -61,6 +61,7 @@ const HUD_SECTION: SettingsSection = {
     { key: 'mapMemory', label: msg('data-manager:settings-sections.label.map-memory') },
     { key: 'hudStreamerMode', label: msg('data-manager:settings-sections.label.hud-streamer-mode') },
     { key: 'fileSelectLook', label: msg('data-manager:settings-sections.label.file-select-look'), format: fileSelectLookName },
+    { key: 'nameKeyboard', label: msg('data-manager:settings-sections.label.name-keyboard'), format: (v, t) => capitalizeSetting(v, 'modern', t) },
     { key: 'titleScreen', label: msg('data-manager:settings-sections.label.title-screen'), format: (v, t) => capitalizeSetting(v, 'original', t) },
     { key: 'titleMotion', label: msg('data-manager:settings-sections.label.title-motion'), format: (v, t) => capitalizeSetting(v, 'still', t) },
     { key: 'titleFollowsProgress', label: msg('data-manager:settings-sections.label.title-follows-progress') },

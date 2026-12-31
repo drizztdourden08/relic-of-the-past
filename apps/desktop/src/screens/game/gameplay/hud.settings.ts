@@ -25,6 +25,7 @@ const textures = [
   { value: 'none', label: msg('settings-hud:option.textures.none.label') }, { value: 'triforce-outline', label: msg('settings-hud:option.textures.triforce-outline.label') }, { value: 'triforce-filled', label: msg('settings-hud:option.textures.triforce-filled.label') },
   { value: 'hex', label: msg('settings-hud:option.textures.hex.label') }, { value: 'scanlines', label: msg('settings-hud:option.textures.scanlines.label') }, { value: 'stripes', label: msg('settings-hud:option.textures.stripes.label') },
 ];
+const nameKeyboards = [{ value: 'modern', label: msg('settings-hud:option.name-keyboards.modern.label') }, { value: 'classic', label: msg('settings-hud:option.name-keyboards.classic.label') }];
 const animations = [{ value: 'none', label: msg('settings-hud:option.animations.none.label') }, { value: 'scroll', label: msg('settings-hud:option.animations.scroll.label') }, { value: 'drift', label: msg('settings-hud:option.animations.drift.label') }, { value: 'twinkle', label: msg('settings-hud:option.animations.twinkle.label') }, { value: 'pulse', label: msg('settings-hud:option.animations.pulse.label') }];
 const speeds = [{ value: 'slow', label: msg('settings-hud:option.speeds.slow.label') }, { value: 'normal', label: msg('settings-hud:option.speeds.normal.label') }, { value: 'fast', label: msg('settings-hud:option.speeds.fast.label') }];
 
@@ -43,6 +44,8 @@ const sections: SectionDef[] = [
       { key: 'titleSword', label: msg('settings-hud:title-sword.label'), description: msg('settings-hud:title-sword.description'), hint: msg('settings-hud:title-sword.hint'), keywords: 'title sword fighter master tempered golden progress' },
       { key: 'titleFollowsProgress', label: msg('settings-hud:title-follows-progress.label'), description: msg('settings-hud:title-follows-progress.description'), keywords: 'title progress save sword tier dark world' },
       { key: 'fileSelectLook', label: msg('settings-hud:file-select-look.label'), description: msg('settings-hud:file-select-look.description'), keywords: 'file select save copy erase name entry enhanced majora modern relic original japanese look menu' },
+      { key: 'nameKeyboard', label: msg('settings-hud:name-keyboard.label'), description: msg('settings-hud:name-keyboard.description'), keywords: 'name keyboard type letters modern classic grid', control: { kind: 'choice', options: nameKeyboards } },
+      { key: 'prefillFileName', label: msg('settings-gameplay:prefill-file-name.label'), description: msg('settings-gameplay:prefill-file-name.description'), keywords: 'name file link new save naming end default' },
     ],
   },
   {

@@ -2,8 +2,10 @@
 import type { GameSettings } from '@rotp/features';
 import { useFileSelectStore } from '@app/stores/file-select-store';
 
-const syncFileSelectStore = ({ vanillaSafe, fileSelectLook }: GameSettings): void => {
-  useFileSelectStore.getState().setLook(vanillaSafe === true ? 'original' : fileSelectLook);
+const syncFileSelectStore = ({ vanillaSafe, fileSelectLook, nameKeyboard }: GameSettings): void => {
+  const store = useFileSelectStore.getState();
+  store.setLook(vanillaSafe === true ? 'original' : fileSelectLook);
+  store.setNameKeyboard(nameKeyboard);
 };
 
 export { syncFileSelectStore };
