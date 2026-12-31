@@ -15,7 +15,7 @@ const heldTiles = (tiles: AreaTiles, box: TileBox | null): AreaTiles => {
     const col = at % stride, row = Math.floor(at / stride), fromCol = heldTo(col, left, right), fromRow = heldTo(row, top, bottom);
     return (words[fromRow * stride + fromCol] ?? 0) ^ (fromCol === col ? 0 : MIRROR_X) ^ (fromRow === row ? 0 : MIRROR_Y);
   });
-  return { cols, rows, stride, vram, cgram, attributes, tileBase, withoutShadows: null, words: held };
+  return { cols, rows, stride, vram, cgram, attributes, tileBase, withoutShadows: null, corrected: null, words: held };
 };
 
 export { heldTiles };

@@ -3766,6 +3766,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.mountainGraphics.message': Record<never, never>;
     'features:feature.effectMemoryFix.label': Record<never, never>;
     'features:feature.effectMemoryFix.message': Record<never, never>;
+    'features:feature.environmentSprites.label': Record<never, never>;
+    'features:feature.environmentSprites.message': Record<never, never>;
     'features:controls.function.saveState': { slot: string | number };
     'features:controls.function.loadState': { slot: string | number };
     'features:controls.function.pause': Record<never, never>;
