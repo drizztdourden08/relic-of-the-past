@@ -27,8 +27,8 @@ export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryBytes } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export {
-  letterOfWord, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmGetFileSelect, wasmGetFileSelectPicture,
-  wasmGetNameGrid,
+  letterOfWord, lettersOfWords, nameEntry, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmGetFileSelect,
+  wasmGetFileSelectPicture, wasmGetNameGrid,
 } from '../../bridge/file-select';
 export type {
   FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, SaveFileView,
@@ -58,7 +58,7 @@ export { getCompiledModule } from '../../wasm-warmup/get-compiled-module';
 export { loadGlueScript } from '../../wasm-warmup/load-glue-script';
 export { warmupState } from '../../wasm-warmup/warmup-state';
 export type { ByteProgress, WarmPhase, WarmReport } from '../../wasm-warmup/wasm-warmup.type';
-export { wasmGetRunFrames, wasmGetRunSlot, wasmGetRunSlotHash, wasmRunClockResync, wasmSetRunClock } from '../../wasm-bridge';
+export { isExtraDungeonAvailable, wasmGetRunFrames, wasmGetRunSlot, wasmGetRunSlotHash, wasmRunClockResync, wasmSetRunClock } from '../../wasm-bridge';
 export { readWorldMap } from '../../world-map';
 export type { WorldMapPicture, WorldMapSide } from '../../world-map';
 export { createWorldMapPainter } from '../../world-map-painter';

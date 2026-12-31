@@ -121,5 +121,6 @@
   "presets.own-setting": "Votre propre réglage",
   "presets.more": "Actions des préréglages",
   "tracker.trick.title": "Ouvert seulement avec une astuce : {tricks}",
-  "tracker.badge.trick": "astuce"
+  "tracker.badge.trick": "astuce",
+  "spoiler.locked": "Cette seed garde son journal des spoilers fermé jusqu'à ce que vous atteigniez l'objectif."
 }

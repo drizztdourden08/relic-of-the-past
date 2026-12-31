@@ -40,6 +40,23 @@ int meadowAt(ivec2 at) { return int(surfaceAt(at).a); }
 bool isSandy(ivec2 world) { return u_hasSand > 0.5 && meadowAt(toArea(world)) == DRY; }
 float byteFor(int tone) { return float(tone + 1 + 32 * meadowAt(ivec2(v_at) + ivec2(u_shift))) / 255.0; }
 
+float underAt(ivec2 world) { return texelFetch(u_land, inside(toArea(world)), 0).b; }
+int footUnder(ivec2 world) {
+  int mark = int(texelFetch(u_land, inside(toArea(world)), 0).a * 255.0 + 0.5);
+  return mark == 0 ? -1 : world.y + mark - 1;
+}
+
+bool mayCover(ivec2 world, ivec2 root) {
+  if (!stands(kindAt(toArea(world)))) return true;
+  int foot = footUnder(world);
+  return foot >= world.y && root.y > foot;
+}
+
+bool isHidingAt(ivec2 world) {
+  int kind = kindAt(toArea(world));
+  return stands(kind) || kind == LEDGE;
+}
+
 void mark(int tone, float flatness) {
   float own = byteFor(tone);
   o_color = u_isAside > 0.5 ? vec4(0.0, 0.0, own, flatness) : vec4(own, 0.0, 0.0, flatness);

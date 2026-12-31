@@ -1,8 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { kindsInSteps, patchKinds } from '../ground-kinds';
+import { spotsOfKind } from '../ground-cuts';
+import { KIND, kindsInSteps, patchKinds } from '../ground-kinds';
 import type { GroundParts } from '../ground-surfaces';
 import { roomInSteps } from '../room-floors';
 import { changedCells } from './changed-cells';
+import { isMarked } from './is-marked';
 import { ALL_PARTS, KEPT_GROUNDS, STEP_BUDGET_MS } from './live-ground.constants';
 import type { BuildLand, ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
@@ -37,15 +39,20 @@ const createGroundStore = (): GroundStore => {
       now.coming = null;
     },
     compare: (here, land) => {
-      const { tiles, isRoom } = land, mark = markOf(tiles, isRoom), { ground, version } = here.place;
+      const { tiles, isRoom } = land, { ground, version } = here.place;
+      if (!isRoom && isMarked(here.mark, tiles)) return [];
+      const mark = markOf(tiles, isRoom);
       const changed = mark.inks === here.mark.inks ? changedCells(here.mark.words, mark.words, tiles.cols) : 'all';
-      if (changed === 'none') return;
+      if (changed === 'none') return [];
       if (changed === 'all' || isRoom) {
         build(land);
-        return;
+        return [];
       }
+      const stood = spotsOfKind(ground, changed, KIND.tall);
       here.mark = mark;
       here.place = { ...here.place, version: version + 1, changed: patchKinds(ground, tiles, changed) };
+      const cut = spotsOfKind(ground, changed, KIND.stub);
+      return stood.filter(({ x, y }) => cut.some((spot) => spot.x === x && spot.y === y));
     },
     clear,
     take: (parts) => {

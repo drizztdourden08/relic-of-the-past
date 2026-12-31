@@ -44,7 +44,7 @@ interface EntityCurve {
   shares: readonly number[];
 }
 
-type InTheDark = 'shown' | 'noticed' | 'always';
+type InTheDark = 'shown' | 'noticed' | 'faint' | 'always';
 
 type LightWay = 'none' | 'looking' | 'motion';
 

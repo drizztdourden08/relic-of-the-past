@@ -144,6 +144,7 @@
   "setting.titleFollowsProgress": "title progress save sword tier dark world",
   "setting.langMenuScreens": "language file select name entry copy erase menu screens translation graphics",
   "setting.fileSelectLook": "file select save copy erase name entry look enhanced majora modern relic original japanese layout",
+  "setting.nameKeyboard": "name keyboard type letters modern classic grid",
   "setting.langPauseWords": "language pause menu words text translation graphics",
   "setting.langMapLabels": "language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "language ending credits captions translation graphics",
@@ -255,5 +256,7 @@
   "setting.minimapSigns": "map minimap signs doors caves stairs chests name",
   "setting.minimapTurns": "map minimap turn rotate north",
   "setting.hudButtonSize": "button size buttons controller large small scale",
-  "setting.groveGames": "grove games minigame ball pots flute boy father bully friend rupees new"
+  "setting.groveGames": "grove games minigame ball pots flute boy father bully friend rupees new",
+  "setting.trackerHides": "tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "tracker checks level names kinds places counts"
 }

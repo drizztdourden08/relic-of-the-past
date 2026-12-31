@@ -2,20 +2,21 @@
 import { useCallback, useRef } from 'react';
 import { createGroundPicture } from './create-ground-picture';
 import { paintHdGround } from './paint-hd-ground';
+import { pullPicture } from './pull-picture';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
-import type { GroundParams, GroundPicture, HdGround, PictureNow, PlainNow, ShownPicture } from './useHdGround.type';
+import type { GroundParams, GroundPicture, HdGround, PictureNow, PlainNow, ShownGround } from './useHdGround.type';
 
 const useHdGround = ({ status, isWanted, canvasKey, canvasRef, fxCanvasRef, groundCanvasRef }: GroundParams): HdGround => {
   const groundRef = useRef<GroundPicture | null>(null);
-  const shownRef = useRef<ShownPicture>({ time: -1, canvas: null, scene: null });
+  const shownRef = useRef<ShownGround>({ time: -1, frame: -1, canvas: null, scene: null });
 
   const pictureNow = useCallback<PictureNow>((time) => {
-    const ground = groundRef.current, canvas = groundCanvasRef.current, picture = fxCanvasRef.current;
+    const frame = pullPicture(time), ground = groundRef.current, canvas = groundCanvasRef.current, picture = fxCanvasRef.current;
     if (!ground || !canvas || !picture) return picture;
-    if (shownRef.current.time !== time) {
+    if (shownRef.current.time !== time || shownRef.current.frame !== frame) {
       const scene = paintHdGround({ ...ground, picture, time });
       canvas.hidden = scene === null;
-      shownRef.current = { time, canvas: scene ? canvas : picture, scene };
+      shownRef.current = { time, frame, canvas: scene ? canvas : picture, scene };
     }
     return shownRef.current.canvas;
   }, [fxCanvasRef, groundCanvasRef]);

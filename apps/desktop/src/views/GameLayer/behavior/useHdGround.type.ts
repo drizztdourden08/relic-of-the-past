@@ -30,7 +30,11 @@ interface GroundFrame extends Omit<GroundPicture, 'dispose' | 'pace'> {
 
 interface ShownPicture {
   time: number;
+  frame: number;
   canvas: HTMLCanvasElement | null;
+}
+
+interface ShownGround extends ShownPicture {
   scene: GroundScene | null;
 }
 
@@ -39,4 +43,4 @@ interface HdGround {
   plainNow: PlainNow;
 }
 
-export type { GroundFrame, GroundParams, GroundPicture, HdGround, PictureNow, PlainNow, ShownPicture };
+export type { GroundFrame, GroundParams, GroundPicture, HdGround, PictureNow, PlainNow, ShownGround, ShownPicture };

@@ -21,11 +21,11 @@ void main() {
   const ivec2 ROOM = ivec2(9, 7);
   ivec2 world = areaPlace() + ivec2(u_home), here = cellOf(world, ROOM);
   vec4 field = fieldAt(world);
-  if (field.a > 0.0 || isSandy(world) || !isGreen(landAt(world)) || isRimAt(world, field.r)) discard;
+  if (field.a > 0.0 || isSandy(world) || !isGreen(landAt(world)) || landAt(world) == STUB || isRimAt(world, field.r)) discard;
   for (int row = 1; row >= 0; row -= 1) {
     for (int col = -1; col <= 1; col += 1) {
       ivec2 cell = here + ivec2(col, row), root = cell * ROOM + ivec2(pick(cell, 44, 8), pick(cell, 45, 6));
-      if (!isGreen(landAt(root)) || stands(landAt(root + ivec2(0, 1)))) continue;
+      if (!isGreen(landAt(root)) || landAt(root) == STUB || stands(landAt(root + ivec2(0, 1)))) continue;
       float many = drift(root, 30.0, 46) * 0.65 + drift(root, 11.0, 47) * 0.35;
       if (chance(cell, 48) > smoothstep(0.47, 0.72, many) * 0.75 + 0.04) continue;
       int tone = strandTone(world, cell, root, 2 + pick(cell, 49, 3) + (many > 0.66 ? 1 : 0), toneOf(slowAt(root)) == G1 ? G3 : G2);

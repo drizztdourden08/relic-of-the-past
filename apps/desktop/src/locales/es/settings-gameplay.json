@@ -175,8 +175,8 @@
   "show-max-items-in-yellow.description": "Resalta en amarillo las rupias, bombas y flechas cuando llevas la cantidad máxima",
   "carry-more-rupees.label": "Bolsa más grande",
   "carry-more-rupees.description": "Sube la capacidad máxima de rupias de 999 a 9999",
-  "prefill-file-name.label": "Rellenar nombre de archivo",
-  "prefill-file-name.description": "Los archivos nuevos empiezan con el nombre Link, con el cursor en Fin.",
+  "prefill-file-name.label": "Empezar con el nombre Link",
+  "prefill-file-name.description": "Una partida nueva ya lleva el nombre Link al elegir un nombre.",
   "archery-needs-bow.label": "El tiro con arco pide un arco",
   "archery-needs-bow.description": "Evita que el juego de tiro con arco te cobre cuando no tienes con qué disparar; el dueño te explica por qué.",
   "map-on-select.label": "Abrir mapa con Select",
@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Los rastreadores, las notificaciones y el menú de pausa muestran los nombres de los paquetes de nombres de este perfil, cuando existe un nombre en el idioma de la aplicación. Desactivado muestra los nombres habituales.",
   "section.extra-games.title": "Juegos nuevos",
   "grove-games.label": "Juegos en el claro",
-  "grove-games.description": "Dos juegos nuevos donde se sentaba el niño de la flauta, cuando la flauta ha despertado: su padre tiene una pelota para ti en el Mundo de la Luz, y el matón esconde a su amigo en el Mundo Oscuro. En una semilla deciden las opciones del randomizer."
+  "grove-games.description": "Dos juegos nuevos donde se sentaba el niño de la flauta, cuando la flauta ha despertado: su padre tiene una pelota para ti en el Mundo de la Luz, y el matón esconde a su amigo en el Mundo Oscuro. En una semilla deciden las opciones del randomizer.",
+  "tracker-hides.label": "Ocultar objetos sin descubrir",
+  "tracker-hides.description": "El tracker muestra un objeto cuando el juego ya te ha hablado de él. Desactivado, muestra lo que hay en cada check de una seed.",
+  "tracker-hides-to.label": "Lo que sigue visible",
+  "tracker-hides-to.description": "Cuánto dice el tracker mientras oculta los objetos sin descubrir."
 }

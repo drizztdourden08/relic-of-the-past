@@ -124,7 +124,6 @@
   "impact.locItems": "{loc} pos. · {items} oggetti",
   "impact.note.unused": "non usato",
   "archipelago.not-allowed": "Archipelago richiede le funzioni sperimentali nelle impostazioni di contribuzione",
-  "notice.refused.palace-off": "Questo slot include il Palazzo della Spada Quadrupla, ma in questo profilo l'opzione Dungeon extra è disattivata. Attivala nelle impostazioni GBA, lascia Originale sicuro disattivato e riavvia il gioco.",
   "range.from-to": "da {low} a {high}",
   "pond.name.capacity": "Fata di Hylia",
   "pond.name.wishing": "Fata della Cascata",
@@ -254,5 +253,7 @@
   "arena.place": "{place} ({boss})",
   "arena.beaten": "{place}: boss sconfitto",
   "arena.beaten-note": "{place}: boss sconfitto ({note})",
-  "arena.pedestal": "{place} - Piedistallo ({boss})"
+  "arena.pedestal": "{place} - Piedistallo ({boss})",
+  "palace.files-missing": "Questo seed include il Palazzo della Spada Quadrupla e i suoi file mancano. Importa una ROM GBA in Dati, ROM.",
+  "palace.vanilla-safe": "Questo seed include il Palazzo della Spada Quadrupla e in questo profilo Originale sicuro è attivo. Disattiva Originale sicuro."
 }

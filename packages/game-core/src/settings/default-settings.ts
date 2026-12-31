@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
-import { DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS, PATH_DEFAULTS } from '@rotp/features';
+import { DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS, PATH_DEFAULTS, TRACKER_DEFAULTS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
@@ -53,7 +53,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   renderIntoNotch: true,
 
   autoSkipDialog: false,
-  prefillFileName: false,
+  prefillFileName: true,
   extendedLetters: true,
   namesInTrackers: false,
   langMenuScreens: true,
@@ -108,6 +108,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   lightTime: 'moves',
   lightHour: 12,
   lightDayMinutes: 24,
+  seasons: 'off',
+  seasonLeaves: true,
   hdGround: false,
   hdStone: false,
   hdWater: false,
@@ -170,6 +172,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
 
   fileSelectLook: 'match',
+  nameKeyboard: 'modern',
   titleScreen: 'reimagined',
   originalTitle: 'us',
   titleMotion: 'drifting',
@@ -210,6 +213,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDebugLogging: false,
   trackerEnabled: true,
   ...PATH_DEFAULTS,
+  ...TRACKER_DEFAULTS,
   ...CUT_CONTENT_DEFAULTS,
   ...ORIGINAL_QUIRK_DEFAULTS,
   ...ONLINE_NOTICE_DEFAULTS,

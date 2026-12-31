@@ -5,10 +5,10 @@ import type { RoomWork, TilePixel } from './room-scene.type';
 import { paintedLight } from './painted-light';
 import { tileColors } from './tile-colors';
 
-const addedPicture = ({ tiles, added, painted }: RoomWork, { surround, floor }: { surround: readonly number[]; floor: readonly TilePixel[] }): Uint8Array | null => {
-  if (added.length + surround.length + floor.length === 0 && !painted) return null;
+const addedPicture = ({ tiles, added, painted }: RoomWork, { surround, floor, posts }: { surround: readonly number[]; floor: readonly TilePixel[]; posts: readonly TilePixel[] }): Uint8Array | null => {
+  if (added.length + surround.length + floor.length + posts.length === 0 && !painted) return null;
   const out = new Uint8Array(ROOM_SIDE * ROOM_SIDE * GLASS_CHANNELS);
-  for (const { x, y, color } of floor) out.set([...color, FULL_CHANNEL], (y * ROOM_SIDE + x) * GLASS_CHANNELS);
+  for (const { x, y, color } of [...floor, ...posts]) out.set([...color, FULL_CHANNEL], (y * ROOM_SIDE + x) * GLASS_CHANNELS);
   if (painted) paintedLight(out, tiles, painted);
   for (const pixel of surround) out.set(BLACK_PIXEL, pixel * GLASS_CHANNELS);
   const colorsOf = tileColors(tiles);

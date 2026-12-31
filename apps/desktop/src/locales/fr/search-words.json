@@ -137,6 +137,7 @@
   "setting.titleFollowsProgress": "progression, sauvegarde, épée, Monde des Ténèbres, écran-titre, intro, introduction, Follows Progress, title progress save sword tier dark world",
   "setting.langMenuScreens": "choix de fichier, choix de partie, saisie du nom, copier, effacer, menu, langue, traduction, traduit, File Select Screens, language file select name entry copy erase menu screens translation graphics",
   "setting.fileSelectLook": "choix du fichier, sauvegarde, copier, effacer, nom, style, japonais, file select look",
+  "setting.nameKeyboard": "clavier du nom, clavier, nom, écrire, lettres, moderne, classique, name keyboard",
   "setting.langPauseWords": "mots, texte, langue, traduction, traduit, pause, menu de pause, inventaire, HUD and Pause Words, language pause menu words text translation graphics",
   "setting.langMapLabels": "carte, étage, niveau, étiquettes, langue, traduction, traduit, donjon, Map Labels, language map dungeon floor labels translation graphics",
   "setting.langEndingCredits": "générique, fin, crédits, langue, traduction, traduit, Ending and Credits, language ending credits captions translation graphics",
@@ -255,5 +256,7 @@
   "setting.pathStrength": "chemin, route, guide, ruban de lumière, intensité, éclat, faible, path way route guide light ribbon band strength bright faint",
   "setting.pathMoves": "chemin, route, guide, ruban de lumière, mouvement, immobile, animation, path way route guide light ribbon band moving still motion animation",
   "setting.pathHidden": "chemin, route, guide, ruban de lumière, caché, secret, mur, bombe, rocher, path way route guide light ribbon band hidden secret bomb wall rock",
-  "setting.pathScreens": "chemin, route, guide, ruban de lumière, écrans, nombre, distance, path way route guide light ribbon band screens count distance"
+  "setting.pathScreens": "chemin, route, guide, ruban de lumière, écrans, nombre, distance, path way route guide light ribbon band screens count distance",
+  "setting.trackerHides": "suivi, checks, cacher, objets, non découverts, indices, révélé, seed, tracker checks hide undiscovered items spoiler hints revealed randomizer",
+  "setting.trackerHidesTo": "suivi, checks, niveau, noms, genre, lieux, nombre, tracker checks level names kinds places counts"
 }

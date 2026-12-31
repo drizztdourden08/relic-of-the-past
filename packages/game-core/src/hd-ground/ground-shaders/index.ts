@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { CHIP_FRAG } from './chip-frag';
 export { CLOSE_FRAG } from './close-frag';
 export { FLAT_FRAG } from './flat-frag';
 export { FLOOR_FRAG } from './floor-frag';
