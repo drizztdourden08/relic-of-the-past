@@ -24,7 +24,6 @@ const checkKept = (kept: KeptGreeting | null): RoomCheck => {
   return { why, kept: why === null ? kept : null };
 };
 
-/** Asks the room of an online profile before the game starts. A silent room leaves the seed of the last connection. */
 const roomStartProblem = async ({ id, randomizer }: Pick<Profile, 'id' | 'randomizer'>): Promise<RoomCheck> => {
   if (randomizer?.mode !== 'online') return FREE;
   const answer = await askRoom(randomizer);

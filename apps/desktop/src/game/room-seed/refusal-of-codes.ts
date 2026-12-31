@@ -3,7 +3,6 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { AP_GAME } from '@rotp/randomizer';
 
-/** What the server says when it does not let a slot in, for the player. */
 const refusalOfCodes = (codes: readonly string[], name: string): Text => {
   const [code] = codes;
   switch (code) {

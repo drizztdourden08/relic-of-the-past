@@ -11,7 +11,6 @@ interface RoomTrouble {
   onNoSeed(): void;
 }
 
-/** Tells when the room refuses the running game, and when a running game still has no seed after a while. */
 const followRoomTrouble = ({ onRefused, onNoSeed }: RoomTrouble): (() => void) => {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const hear = (event: ClientEvent): void => {

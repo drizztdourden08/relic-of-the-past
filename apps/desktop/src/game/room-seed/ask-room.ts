@@ -7,7 +7,6 @@ import type { RoomAnswer } from './room-seed.type';
 
 type RoomSettings = Pick<NonNullable<Profile['randomizer']>, 'serverUrl' | 'slotName' | 'password'>;
 
-/** Knocks at the room with the slot of the profile, and leaves again. */
 const askRoom = async (randomizer: RoomSettings): Promise<RoomAnswer> => {
   const { serverUrl, slotName } = roomAddressOf(randomizer);
   const probe = await probeSlotData({

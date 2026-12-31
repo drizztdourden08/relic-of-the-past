@@ -38,7 +38,7 @@ const probeSlotAttempt = (target: ProbeTarget): Promise<ProbeAttempt> =>
       opened = true;
       if (packet.cmd === 'RoomInfo') socket?.send(connectLine(packet, target));
       else if (packet.cmd === 'Connected') finish(slotDataResult(packet));
-      else if (packet.cmd === 'ConnectionRefused') finish(refusedResult(packet.errors ?? [], target.slot));
+      else if (packet.cmd === 'ConnectionRefused') finish(refusedResult(packet.errors, target.slot));
     };
 
     try {

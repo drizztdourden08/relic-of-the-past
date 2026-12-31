@@ -15,7 +15,6 @@ const speak = (act: () => void): void => {
   }
 };
 
-/** Answers a session with the greeting of the last connection, then drops the line like a server that went away. */
 const replaySocket = ({ roomInfo, connected, scouts }: KeptGreeting): ArchipelagoSocket => {
   let isOpen = true;
   let hear: (text: string) => void = () => undefined;

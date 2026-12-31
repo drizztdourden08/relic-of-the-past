@@ -6,32 +6,33 @@ import { parseSlotData } from '@rotp/randomizer';
 import { log } from '@app/log-bus';
 import { saveRoomGreeting } from '@app/storage/profile-data-store';
 import { roomAddressOf } from './room-address-of';
-import type { GreetingLines } from './room-seed.type';
+import type { GreetingLines, HeardGreeting } from './room-seed.type';
 
 const lineOf = (packet: ApServerPacket): string => JSON.stringify([packet]);
 
-const keep = (lines: GreetingLines): void => {
+const keep = ({ roomInfo, connected, scouts }: GreetingLines): void => {
   const { active } = useProfilesStore.getState();
-  const { roomInfo, connected, scouts } = lines;
   if (active?.randomizer === undefined || roomInfo === undefined || connected === undefined || scouts === undefined) return;
   void saveRoomGreeting(active.id, { ...roomAddressOf(active.randomizer), roomInfo, connected, scouts });
   log.randomizer('[Online] The seed of this room is kept for a start without the server');
 };
 
-const hearPacket = (lines: GreetingLines, packet: ApServerPacket): void => {
+const hearPacket = (heard: HeardGreeting, packet: ApServerPacket): void => {
+  const { lines } = heard;
   if (packet.cmd === 'RoomInfo') lines.roomInfo = lineOf(packet);
-  else if (packet.cmd === 'Connected' && parseSlotData(packet.slot_data).kind === 'ok') lines.connected = lineOf(packet);
-  else if (packet.cmd === 'LocationInfo' && lines.scouts === undefined) {
+  else if (packet.cmd === 'Connected' && parseSlotData(packet.slot_data).kind === 'ok') {
+    lines.connected = lineOf(packet);
+    heard.locations = packet.checked_locations.length + packet.missing_locations.length;
+  } else if (packet.cmd === 'LocationInfo' && heard.locations > 0 && packet.locations.length === heard.locations) {
     lines.scouts = lineOf(packet);
     keep(lines);
   }
 };
 
-/** Follows one line to the server and keeps what a later start without the server needs. */
 const hearGreeting = (): ((text: string) => void) => {
-  const lines: GreetingLines = {};
+  const heard: HeardGreeting = { lines: {}, locations: 0 };
   return (text) => {
-    for (const packet of parseServerPackets(text)) hearPacket(lines, packet);
+    for (const packet of parseServerPackets(text)) hearPacket(heard, packet);
   };
 };
 
