@@ -40,6 +40,7 @@ enum {
   kHeader_LinkLight,
   kHeader_FromArea,
   kHeader_IsFromBig,
+  kHeader_FrontShift,
   kHeader_Words,
 };
 
@@ -56,6 +57,24 @@ enum {
 };
 
 static int32 s_header[kHeader_Words];
+
+// The tasks of a room that slide a wall, and what the header says once the wall is out of the way.
+enum {
+  kTag_WallEast = 0x1c,
+  kTag_WallWest = 0x1d,
+  kFrontShift_Gone = 0x7fff,
+};
+
+static bool SlidesWall(uint8 tag) {
+  return tag == kTag_WallEast || tag == kTag_WallWest;
+}
+
+// A moving wall is drawn on a layer of its own that slides over the room. Its tiles keep their place in the
+// room's map, so the host needs the pixels it has moved. The game clears the task when the wall has arrived.
+static int32 FrontShift(void) {
+  const int32 moved = (int16)dung_floor_x_offs;
+  return moved == 0 || SlidesWall(dung_hdr_tag[0]) || SlidesWall(dung_hdr_tag[1]) ? moved : kFrontShift_Gone;
+}
 
 // The area Link stood in when the last screen change began. The picture of the change shows both.
 static void KeepFromArea(void) {
@@ -90,6 +109,7 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Facing] = link_direction_facing >> 1;
   s_header[kHeader_Darkness] = dung_want_lights_out ? overworld_fixed_color_plusminus : 0;
   s_header[kHeader_LinkLight] = GameHook_CarriesDarkRoomLight();
+  s_header[kHeader_FrontShift] = FrontShift();
   KeepFromArea();
 }
 
