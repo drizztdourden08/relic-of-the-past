@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowMood } from '../../shadow-casting-types';
-import type { GlPass, Layer } from '../gl-passes';
+import type { Layer } from '../gl-passes';
 import type { LampPicture, LightScene } from '../height-scene';
 import type { FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
@@ -84,6 +84,7 @@ type ShadowQuality = 'high' | 'low';
 
 interface ShadowRenderer {
   setScenes: (scenes: readonly LightScene[]) => void;
+  prepareScene: (scene: LightScene) => void;
   changeScene: (before: LightScene, now: LightScene, part: PixelPart) => void;
   setQuality: (quality: ShadowQuality) => void;
   resize: (width: number, height: number) => void;
@@ -91,24 +92,6 @@ interface ShadowRenderer {
   clear: () => void;
   dispose: () => void;
 }
-
-type Passes = {
-  sun: GlPass;
-  soften: GlPass;
-  shade: GlPass;
-  lamps: GlPass;
-  cast: GlPass;
-  small: GlPass;
-  blur: GlPass;
-  picture: GlPass;
-  room: GlPass;
-  live: GlPass;
-  beam: GlPass;
-  lit: GlPass | null;
-  tint: GlPass;
-  tintView: GlPass;
-  windows: GlPass;
-};
 
 type SceneTextures = {
   surface: WebGLTexture;
@@ -124,6 +107,8 @@ type SceneTextures = {
 type BakedLayers = {
   raw: Layer | null;
   light: Layer | null;
+  seam: Layer | null;
+  shape: Layer | null;
   flash: Layer | null;
   shade: Layer | null;
   tint: Layer | null;
@@ -152,7 +137,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { light: string; flash: string; lamps: string; beams: string };
+  baked: { light: string; seam: string; flash: string; lamps: string; beams: string };
   shownFrom: number | null;
   goneFrom: number | null;
 }
@@ -162,6 +147,7 @@ interface ShownPlace {
   scene: LightScene;
   place: LitPlace;
   share: number;
+  seam: number;
   isGone: boolean;
 }
 
@@ -222,6 +208,6 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, Passes, PictureLight, RoomDay, RoomLook,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
   SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver, WindowPower,
 };
