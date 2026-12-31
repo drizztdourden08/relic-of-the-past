@@ -12,10 +12,10 @@ const useAskedMods = (main: boolean): AskedMods | null => {
   const relayed = useWidgetSlice<AskedMods | null>(MOD_ASKED_SLICE) ?? null;
   const { settings } = useSettings<AppSettings>();
   const profile = useProfilesStore((state) => state.active);
-  const { found, stops } = useModsStore();
-  const own = useMemo((): AskedMods | null => (profile === null || modsOffReason(profile, settings) !== null
+  const { found, about, stops, crashed } = useModsStore();
+  const own = useMemo((): AskedMods | null => (profile === null || modsOffReason(profile, settings, crashed !== null) !== null
     ? null
-    : { profileId: profile.id, ids: wantedMods(found, profile.mods ?? [], stops).map(({ id }) => id) }), [found, profile, settings, stops]);
+    : { profileId: profile.id, ids: wantedMods({ found, about, stops }, profile.mods ?? []).map(({ id }) => id) }), [about, crashed, found, profile, settings, stops]);
   return main ? own : relayed;
 };
 

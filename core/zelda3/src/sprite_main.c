@@ -16,6 +16,7 @@
 #include "companions.h"
 #include "handheld/keep_both.h"
 #include "handheld/looks.h"
+#include "mods/mod_shop.h"
 
 #define byte_7FFE01 (*(uint8*)(g_ram+0x1FE01))
 static const int8 kSpriteKeese_Tab2[16] = {0, 8, 11, 14, 16, 14, 11, 8, 0, -8, -11, -14, -16, -14, -11, -8};
@@ -25448,6 +25449,7 @@ bool ShopItem_CheckForAPress(int k) {  // 9ef391
 }
 
 bool ShopItem_HandleCost(int amt) {  // 9ef39e
+  amt = GameHook_ShopCost(amt);
   if (amt > link_rupees_goal)
     return false;
   link_rupees_goal -= amt;
@@ -25492,7 +25494,7 @@ void SpriteDraw_ShopItem(int k) {  // 9ef4ce
     { 4,  8, 0x0ff4, 0},
     { 4, 11, 0x0338, 0},
   };
-  Sprite_DrawMultiplePlayerDeferred(k, &kShopKeeper_ItemWithPrice_Dmd[(sprite_subtype2[k] - 7) * 5], 5, NULL);
+  Sprite_DrawMultiplePlayerDeferred(k, GameHook_ShelfParts(k, &kShopKeeper_ItemWithPrice_Dmd[(sprite_subtype2[k] - 7) * 5]), 5, NULL);
 }
 
 void Sprite_AC_Apple(int k) {  // 9ef515

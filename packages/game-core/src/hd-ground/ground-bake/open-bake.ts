@@ -24,7 +24,7 @@ const openBake = (gl: WebGL2RenderingContext, ground: GroundKinds): GroundBake =
     kinds: numberTexture(gl, { data: kinds, width, height }), entries,
     clean: numberTexture(gl, { data: clean, width, height }),
     wallInks: ground.wallInks === ground.entries ? entries : numberTexture(gl, { data: ground.wallInks, width, height }),
-    surface: surfaceTexture(gl, ground), hasSand: ground.surface.hasSand, parts: ground.surface.parts, isRoom: ground.surface.floors !== null,
+    surface: surfaceTexture(gl, ground), hasSand: ground.surface.hasSand, parts: ground.surface.parts, isRoom: ground.surface.floors !== null, hasSpikes: ground.hasSpikes,
     layers: { kind: layer(), field: layer(), land: layer(), close: layer(), rock: wall(), bent: wall(), baked: layer(), under: layer() },
   };
 };

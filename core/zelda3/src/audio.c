@@ -8,6 +8,7 @@
 #include "assets.h"
 #include "game_hooks.h"
 #include "handheld/bee_shop.h"
+#include "song_banks.h"
 
 bool ZeldaIsPlayingMusicTrack(uint8 track) {
   int host = GameHook_MusicIsPlayingRemapped(track);
@@ -28,6 +29,7 @@ uint8 ZeldaGetEntranceMusicTrack(int i) {
 }
 
 void ZeldaPlayMsuAudioTrack(uint8 music_ctrl) {
+  music_ctrl = GameHook_SongToPlay(music_ctrl);
   GameHook_MusicCtrl(music_ctrl);
   if (GameHook_MusicExternal()) {
     // Keep the SPC music channel silent; JS is producing the music. A real track select

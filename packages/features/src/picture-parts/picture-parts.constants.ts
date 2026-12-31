@@ -21,6 +21,7 @@ const PART_GROUPS = {
   groundStone: 'ground',
   groundFloors: 'ground',
   groundWalls: 'ground',
+  groundSpikes: 'ground',
   waterOpen: 'water',
   waterFalls: 'water',
   waterPools: 'water',

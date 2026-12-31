@@ -11,6 +11,7 @@ const ROTP_DATA_DOMAINS: DataDomainDef[] = [
   { domain: 'languages', label: msg('views-data-home:domain.languages'), dir: 'languages', description: msg('views-data-home:domain-description.languages') },
   { domain: 'msu', label: msg('views-data-home:domain.msu'), dir: 'msu', description: msg('views-data-home:domain-description.msu') },
   { domain: 'mods', label: msg('views-data-home:domain.mods'), dir: 'mods', description: msg('views-data-home:domain-description.mods') },
+  { domain: 'mod-files', label: msg('views-data-home:domain.mod-files'), dir: 'mod-files', description: msg('views-data-home:domain-description.mod-files') },
   { domain: 'logs', label: msg('views-data-home:domain.logs'), dir: 'debug', description: msg('views-data-home:domain-description.logs'), cleanOlderThanDays: [7, 30], portable: false },
 ];
 

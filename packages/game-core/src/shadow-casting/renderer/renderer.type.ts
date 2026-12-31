@@ -23,6 +23,13 @@ interface StandingCast {
   isRound: boolean;
 }
 
+interface LampSpot {
+  x: number;
+  y: number;
+  isCovered: boolean;
+  body: StandingCast | undefined;
+}
+
 type FrameMask = PlainPicture;
 
 interface LitPlace {
@@ -209,6 +216,6 @@ interface Dust {
 }
 
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
   SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
 };

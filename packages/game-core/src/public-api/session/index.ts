@@ -25,7 +25,7 @@ export { readActiveDialogue } from '../../session-dialogue/active-dialogue';
 export type { ActiveDialogue } from '../../session-dialogue/active-dialogue.type';
 export { ARRIVAL_SLOTS, releaseSlot, takeSlot } from '../../session-dialogue/arrival-ring';
 export { toDialogueText } from '../../session-dialogue/dialogue-text';
-export { sessionCharset } from '../../session-dialogue/extra-glyphs';
+export { clearExtraGlyphs, sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryBytes } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export {

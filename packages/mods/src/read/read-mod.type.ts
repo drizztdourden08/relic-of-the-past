@@ -1,8 +1,17 @@
 /* @layer packages @kind types */
+import type { FileStore } from '@drizztdourden08/brock-core';
+import type { HudPiece } from '@rotp/hud';
 import type { ModManifest } from '../manifest/mod-manifest.type';
 import type { ModProblem } from '../manifest/mod-problem.type';
+import type { ModRooms } from '../rooms/mod-room.type';
+
+type ModFiles = Pick<FileStore, 'exists' | 'readText'>;
 
 type ModTexts = Readonly<Record<string, Readonly<Record<string, string>>>>;
+
+type LinesOfLanguage = Readonly<Record<string, readonly string[]>>;
+
+type ModLines = Readonly<Record<string, LinesOfLanguage>>;
 
 interface FoundMod {
   id: string;
@@ -10,9 +19,12 @@ interface FoundMod {
   app: string | null;
   rules: string | null;
   pages: Readonly<Record<string, string>>;
+  hud: readonly HudPiece[];
   texts: ModTexts;
+  lines: ModLines;
+  rooms: ModRooms;
 }
 
 type ReadMod = { ok: true; id: string; mod: FoundMod } | { ok: false; id: string; problem: ModProblem };
 
-export type { FoundMod, ModTexts, ReadMod };
+export type { FoundMod, LinesOfLanguage, ModFiles, ModLines, ModTexts, ReadMod };

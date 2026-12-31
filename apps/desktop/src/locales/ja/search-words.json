@@ -220,6 +220,7 @@
   "setting.pictureParts.groundStone": "石 石だたみ 橋 板 砂 砂漠, ground stone paving cobble bridge slab brick planks sand desert dune",
   "setting.pictureParts.groundFloors": "床 部屋 家 洞窟 ダンジョン, floor floors room house cave dungeon boards tiles indoors",
   "setting.pictureParts.groundWalls": "壁 崖 岩 洞窟 こけ, wall walls cliff cliffs rock cave dungeon masonry moss ledge border",
+  "setting.pictureParts.groundSpikes": "トゲ 仕掛け 刃 火花, spike spikes trap traps blade sliding sparks floor steel brass",
   "setting.pictureParts.waterOpen": "湖 川 海 波 反射, lake river sea waves ripples mirror reflection",
   "setting.pictureParts.waterFalls": "滝 しぶき 泡, waterfall fall spray foam",
   "setting.pictureParts.waterPools": "水場 水路 洞窟 ダンジョン, pool canal water indoors cave dungeon",

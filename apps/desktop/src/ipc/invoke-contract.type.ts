@@ -14,11 +14,12 @@ import type { BxelInvokeContract } from './bxel-contract.type';
 import type { BuildCodeInvokeContract } from './build-code-contract.type';
 import type { RaceKeysInvokeContract } from './race-keys-contract.type';
 import type { HomeLinkInvokeContract } from './home-link-contract.type';
+import type { ModsInvokeContract } from './mods-contract.type';
 
 interface InvokeContract extends
   DevToolsInvokeContract, ScreenEditorInvokeContract, MsuInvokeContract,
   FfmpegInvokeContract, SanctuaryInvokeContract, HubInvokeContract, StoreInvokeContract, LanInvokeContract,
   DocumentsInvokeContract, StreamViewsInvokeContract, BxelInvokeContract, PlayViewInvokeContract, BuildCodeInvokeContract,
-  RaceKeysInvokeContract, HomeLinkInvokeContract {}
+  RaceKeysInvokeContract, HomeLinkInvokeContract, ModsInvokeContract {}
 
 export type { InvokeContract };

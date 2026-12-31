@@ -113,7 +113,11 @@ const LIVE_KINDS: ReadonlySet<RoomLightKind> = new Set(['torch', 'brazier', 'wal
 
 const FLAMES: ReadonlyMap<number, string> = new Map([[0x1c0, 'torch'], [0x1c2, 'brazier'], [0x1c6, 'wall-lamp'], [0x1c7, 'wall-lamp']]);
 
+const LEDGE_LAMP = { higher: 10, farther: 0.7, few: 2, fills: 2.5, dims: 0.6 } as const;
+const LAMP_FLOOR_TILES = 6;
+
 export {
+  LAMP_FLOOR_TILES, LEDGE_LAMP,
   DARKEST_FLOOR, DOOR_OPENING, DOORWAY_FRAME, DOOR_POSTS, DOOR_ROWS, FLOOR_BEFORE, DOORWAY_WIDTHS, LEAST_OPENING,
   BASE_DEPTH, BASE_FADE, BASE_FALL, BASE_REACH, BASE_ROUND, LEAST_BASE_SHADE, NEAR_CELLS, OWN_MARK, SHADE_MARKS, SIDE_LENGTH, SIDE_SHARE, SIDE_SOFT_PX, SIDE_TAPS, SIDE_WAY, UNDER_TOP,
   DOOR_NEAR, LARGEST_OPENING, OPENING,

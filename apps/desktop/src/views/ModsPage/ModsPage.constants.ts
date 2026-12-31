@@ -1,4 +1,8 @@
 /* @layer renderer-components @kind constants */
-const MODS_DOMAIN = 'mods';
+import { RMOD_EXTENSION } from '@rotp/mods';
 
-export { MODS_DOMAIN };
+const MODS_DOMAIN = 'mods';
+const RMOD_ENDINGS = [`.${RMOD_EXTENSION}`];
+const NO_MODS: readonly string[] = [];
+
+export { MODS_DOMAIN, NO_MODS, RMOD_ENDINGS };

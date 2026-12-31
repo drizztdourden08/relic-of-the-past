@@ -57,6 +57,8 @@
   "ground-floors.description": "Golv i hus, grottor och hålor",
   "ground-walls.label": "Väggar och klippor",
   "ground-walls.description": "Klippor, grottväggar och hålornas murar, med lite mossa under gräset",
+  "ground-spikes.label": "Golvspikar och glidande fällor",
+  "ground-spikes.description": "Spikarna kommer upp ur rummets golv, fällorna är av stål och mässing, med gnistor vid väggen",
   "water-open.label": "Sjöar och floder",
   "water-open.description": "Vågor, ringar och spegelbilder utomhus",
   "water-falls.label": "Vattenfall",
