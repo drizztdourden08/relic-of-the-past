@@ -19,6 +19,8 @@ const shelfState = ({ bought, onSale }: SeedShelf, state: SeedCheckState): SeedC
 const stateAt = (status: CheckStatus = 'blocked', opens?: string): SeedCheckState =>
   (status === 'blocked' && opens !== undefined ? 'after-step' : STATE_OF[status]);
 
+const openedBy = (state: SeedCheckState, opens = ''): Pick<SeedCheck, 'opens'> => (state === 'after-step' ? { opens } : {});
+
 const seedChecks = (core: DevCore, placement: Placement): SeedCheck[] | null => {
   const completed = readCompletedChecks(core);
   if (!completed) return null;
@@ -45,7 +47,7 @@ const seedChecks = (core: DevCore, placement: Placement): SeedCheck[] | null => 
       area: areas.get(region ?? '') ?? stemOf(name),
       screenId: screenId ?? null,
       state: shelf ? shelfState(shelf, state) : state,
-      ...(state === 'after-step' && opens !== undefined ? { opens } : {}),
+      ...openedBy(state, opens),
       ...(shelf ? { shelf } : {}),
     };
   });
