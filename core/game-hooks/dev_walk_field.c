@@ -140,6 +140,9 @@ const uint8 *DevWalkField_Build(void) {
   g_count = g_sims = 0;
   memset(g_index, 0xff, kIndexCells * sizeof(uint16));
   DevWalkSpot here = DevWalkSim_Here();
+  // A step ends on the grid. From between two points of it the first step would pass over the nearer one,
+  // and in front of a wall that one is the only place he gets to.
+  Align(&here);
   AddNode(&here, 0);
   for (int at = 0; at < g_count; at++) Expand(at);
   DevWalkGrid_Fill(&g_area);
