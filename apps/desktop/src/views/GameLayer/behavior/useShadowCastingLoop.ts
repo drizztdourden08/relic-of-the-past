@@ -49,6 +49,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       if (effectsRest()) {
         arm('off');
         lit.sword.rest();
+        lit.fire.rest();
         fxCanvas.hidden = true;
         return;
       }
@@ -58,6 +59,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       if (!mayDraw(pace, time) || !project || !picture) {
         arm('off');
         lit.sword.rest();
+        lit.fire.rest();
         tellDayClock(true);
         lit.live.rest();
         fxCanvas.hidden = true;
@@ -68,6 +70,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const where = drawLitPicture({ lit, project, picture, isClean: picture !== fxCanvasRef.current, roomWater: roomPicture(roomWaterRef.current, plainNow), step: pace.step, time });
       tellDayClock(true, lit.live.hour());
       fxCanvas.hidden = where === 'none';
+      lit.fire.after(where);
       arm(where === 'none' ? 'recordAll' : litRecord());
       if (where !== 'none') keepPace(pace, time);
     },

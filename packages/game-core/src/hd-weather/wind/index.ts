@@ -1,4 +1,4 @@
 /* @layer bridge-wasm @kind barrel */
-export { blowOn } from './blow-on';
-export { STILL } from './wind.constants';
-export type { Wind } from './wind.type';
+export { followWind } from './follow-wind';
+export { CALM_AIR, STILL } from './wind.constants';
+export type { Air, Wind } from './wind.type';

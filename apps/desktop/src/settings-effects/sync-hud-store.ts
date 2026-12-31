@@ -29,7 +29,6 @@ const syncHudStore = (s: GameSettings): void => {
     mapPins: s.worldMapPins,
     hasOwnMaps: !vanilla && s.mapMemory && s.hudMaps === 'hud',
     showMaxInYellow: s.showMaxItemsInYellow,
-    separateBottles: !vanilla && s.itemSwitchLR,
     pauseWords: !vanilla && s.langPauseWords,
   });
 };
