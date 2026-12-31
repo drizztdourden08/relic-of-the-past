@@ -21,6 +21,9 @@ void ApplyExtendedView(void);
 void ApplyRenderFlags(int flags);
 extern int g_ppu_render_flags;
 
+// ── The picture with every effect's arming off (defined in emscripten_original_frame.c) ──
+void DrawOriginalPicture(uint8 *pixels, size_t pitch, uint32 more_flags);
+
 // ── Input (defined in emscripten_main.c) ──
 extern int g_input1_state;
 extern uint8 g_paused;
