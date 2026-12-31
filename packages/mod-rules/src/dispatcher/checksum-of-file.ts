@@ -1,10 +1,10 @@
 /* @layer packages @kind logic */
-import { CHECKSUM_START, FILE_BYTES, HIGH_BYTE, PLACE, WORD } from './game-places.constants';
+import { FILE_BYTES, HASH_PRIME, HASH_START, PLACE } from './game-places.constants';
 
 const checksumOfFile = (game: Uint8Array): number => {
-  let sum = CHECKSUM_START;
-  for (let at = PLACE.file; at < PLACE.file + FILE_BYTES; at += 2) sum = (sum - ((game[at] ?? 0) | (game[at + 1] ?? 0) << HIGH_BYTE)) & WORD;
-  return sum;
+  let sum = HASH_START;
+  for (const byte of game.subarray(PLACE.file, PLACE.file + FILE_BYTES)) sum = Math.imul(sum ^ byte, HASH_PRIME);
+  return sum >>> 0;
 };
 
 export { checksumOfFile };

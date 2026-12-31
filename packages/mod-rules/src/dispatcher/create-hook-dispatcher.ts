@@ -30,9 +30,10 @@ const createHookDispatcher = (input: HookDispatcherInput): HookDispatcher => {
     onStop({ modId, why, text });
   };
   const fault = (modId: string, text: string): void => { stop(modId, 'fault', text); };
-  const restore = (kept: RulesMemory | null): void => {
+  const restore = (given: RulesMemory | null): void => {
+    const kept = given ?? memoryOfFile(checksumOfFile(game()));
     frame = kept?.frame ?? 0;
-    seen = kept?.seen ?? null;
+    seen = given?.seen ?? null;
     set(openRows({ sources: sources.filter(({ modId }) => !stopped.has(modId)), memory: kept?.memory ?? {}, onFault: fault }));
   };
   const memory = (): RulesMemory => ({ memory: notesOf(running, (row, text) => { fault(row.modId, text); }), frame, seen });
@@ -68,7 +69,7 @@ const createHookDispatcher = (input: HookDispatcherInput): HookDispatcher => {
       onSaved(checksumOfFile(game()), memory());
     },
     opened: (about) => {
-      restore(memoryOfFile(checksumOfFile(game())));
+      restore(null);
       tell('opened', 0, about);
     },
   };

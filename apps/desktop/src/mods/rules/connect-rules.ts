@@ -1,6 +1,6 @@
 /* @layer renderer-other @kind logic */
-import { connectModHooks, disconnectModHooks } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
+import { connectModHooks, disconnectModHooks } from '@rotp/mod-rules';
 import { log } from '@app/log-bus';
 import type { RunningRules } from './rules.type';
 
