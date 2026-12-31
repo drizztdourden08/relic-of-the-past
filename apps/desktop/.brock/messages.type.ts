@@ -14230,8 +14230,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:streamer.spoiler': Record<never, never>;
     'views-game-layer:queue.incoming': Record<never, never>;
     'views-game-layer:queue.more': { count: number };
-    'views-game-layer:hudUnavailable.headline': Record<never, never>;
-    'views-game-layer:hudUnavailable.caption': Record<never, never>;
     'views-game-layer:saveHint.tapLoad': Record<never, never>;
     'views-game-layer:saveHint.holdSave': Record<never, never>;
     'views-game-layer:saveHint.holdingSave': Record<never, never>;
