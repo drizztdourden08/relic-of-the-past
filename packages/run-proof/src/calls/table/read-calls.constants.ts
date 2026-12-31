@@ -30,6 +30,8 @@ const READ_CALLS: readonly string[] = [
   'WasmReadSharedProgress', 'WasmRenderBareFrame', 'WasmRenderCleanFrame', 'WasmRenderOriginalFrame', 'WasmRenderPieceFrame', 'WasmReplayGet', 'WasmSetLayerProbeRow',
   'WasmSetPathView', 'WasmSharedDoorTwin', 'WasmSoundPreviewBank', 'WasmSoundPreviewBuffer', 'WasmSoundPreviewMaxFrames', 'WasmSoundPreviewRate',
   'WasmSoundPreviewReady', 'WasmStreamFrameInfo', 'WasmTellerSees', 'WasmTrapsWaiting', 'WasmWishPondThrowsTaken', 'WasmWorldMapFacts',
+  'WasmGetFileSelect', 'WasmGetFileSelectPicture', 'WasmGetHeroPose', 'WasmGetNameGrid', 'WasmPathHasSprite', 'WasmPathLayout',
+  'WasmPathRoomSecret', 'WasmBlowFacts', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
 ];
 
 export { READ_CALLS };

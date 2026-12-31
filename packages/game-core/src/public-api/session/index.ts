@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export { restoreLostContext } from '../../canvas-context';
 export { createPictureRecovery, pictureIsLost, watchPictureLoss, webglReady } from '../../picture-recovery';
-export { captureGameFrameBlob, fulfillFrameCapture } from '../../capture-frame';
+export { captureGameFrameBlob, fulfillFrameCapture, setPictureLayers } from '../../capture-frame';
 export { isCoreReady, whenCoreReady } from '../../core-ready';
 export { bumpDataRevision, dataRevision, subscribeDataRevision } from '../../data-revision';
 export { pollHapticState } from '../../haptic-polling';

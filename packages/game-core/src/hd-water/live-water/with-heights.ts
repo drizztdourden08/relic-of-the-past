@@ -1,9 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import type { KnownPlace } from './live-water.type';
+import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import type { HeightSource, KnownPlace } from './live-water.type';
 
-const withHeights = (place: KnownPlace): KnownPlace => {
-  const heights = place.nextHeights?.() ?? null;
-  return heights ? { ...place, nextHeights: null, grounds: place.grounds.map((ground) => ({ ...ground, heights })) } : place;
+const withHeights = (place: KnownPlace, tiles: AreaTiles | null, { project, builder, isAhead = false }: HeightSource): KnownPlace => {
+  const screen = place.isRoom ? undefined : project?.screens[place.key];
+  if (!project || !tiles || !screen?.isFinished) return { ...place, hasHeights: true };
+  const built = builder.of({ area: place.key, project, tiles, isAhead });
+  if (!built) return place;
+  return { ...place, hasHeights: true, grounds: place.grounds.map((ground) => ({ ...ground, heights: built.aboveWater })) };
 };
 
 export { withHeights };

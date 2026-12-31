@@ -25,6 +25,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetRoomPatches', 'WasmSetRunClock', 'WasmSetSeedGoal', 'WasmSetSellerPrices', 'WasmSetShopDigitTile', 'WasmSetShopSlotOverride',
   'WasmSetSpriteReplaceTable', 'WasmSetStandingOverride', 'WasmSetStartAmmo', 'WasmSetStartRupees', 'WasmSetTellers', 'WasmSetThiefTakes',
   'WasmSetThieves', 'WasmSetTraps', 'WasmSetUniversalKeys', 'WasmSetWalletJumpTable', 'WasmSetWishPondLines', 'WasmStartGroveRules',
+  'WasmClearJapaneseLayout',
 ];
 
 export { SETUP_CALLS };
