@@ -16,7 +16,7 @@ const createJoinedGround = (): JoinedGrounds => {
 
   const look = (core: CoreLightFrame, area: number): readonly CutSpot[] => {
     const known = store.find(area);
-    const tiles = shownTiles(areaTilesNow(core, area, known !== undefined && known !== null));
+    const tiles = shownTiles(areaTilesNow(core, area, known !== undefined));
     if (!tiles) return [];
     palettes.set(area, tiles.cgram.slice());
     const land = { key: area, isRoom: false, home: areaHome(area), tiles };

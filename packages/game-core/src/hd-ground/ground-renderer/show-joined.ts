@@ -1,17 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { paletteTexture } from '../../hd-water/water-renderer/palette-texture';
-import type { GroundBake } from '../ground-bake';
-import type { JoinedGround } from '../joined-ground';
 import { footList } from './foot-list';
 import type { GroundGl, GroundScene, PictureSize } from './ground-renderer.type';
 import { partScissor } from './part-scissor';
 import { placeTones } from './place-tones';
+import type { JoinedLayers } from './show-joined.type';
 import { tonesTexture } from './tones-texture';
-
-interface JoinedLayers extends JoinedGround {
-  bake: GroundBake;
-  living: WebGLTexture | null;
-}
 
 const showJoined = ({ gl, show, textures }: GroundGl, scene: GroundScene, size: PictureSize, { bake, living, window, parts }: JoinedLayers): void => {
   const { mask, colors, left, top } = scene, lists = { u_footRows: footList(scene.footRows) };

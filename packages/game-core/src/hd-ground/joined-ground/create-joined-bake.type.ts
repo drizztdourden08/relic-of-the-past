@@ -18,9 +18,20 @@ interface JoinedState {
   spares: Map<string, Layer>;
 }
 
+interface LaidParts extends Pick<JoinedState, 'laid'> {
+  gl: WebGL2RenderingContext;
+  bake: GroundBake;
+  hasMoved: boolean;
+}
+
+interface BakeMove extends Pick<JoinedState, 'spares'> {
+  gl: WebGL2RenderingContext;
+  bake: GroundBake;
+}
+
 interface JoinedBake {
   follow: (joined: JoinedGround) => GroundBake | null;
   dispose: () => void;
 }
 
-export type { BakeJob, JoinedBake, JoinedState };
+export type { BakeJob, BakeMove, JoinedBake, JoinedState, LaidParts };
