@@ -8,6 +8,7 @@ import { drawEmbers } from './draw-embers';
 import { drawFlakes } from './draw-flakes';
 import type { FallFrame, FlakeSky, SnowFall, SnowFallScene } from './snow-fall.type';
 import { drawPowder } from './draw-powder';
+import { keepInside } from './keep-inside';
 import { DICE_START, FRAME_MS, MOST_STEPS } from './snow-fall.constants';
 
 const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
@@ -36,7 +37,7 @@ const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
   };
 
   return {
-    draw: (scene, zoom) => {
+    draw: (scene, zoom, part) => {
       if (!scene || (scene.amount === 0 && scene.powder.length === 0 && scene.specks.length === 0)) return rest();
       if (now.area !== scene.land.area) rest();
       now.area = scene.land.area;
@@ -45,12 +46,15 @@ const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
       if (canvas.height !== height) canvas.height = height;
       pen.globalAlpha = 1;
       pen.clearRect(0, 0, width, height);
+      pen.save();
+      if (part) keepInside(pen, part, zoom);
       pen.globalAlpha = scene.brightness;
       const frame = frameOf(scene, zoom);
       drawPowder(frame);
       drawCloud(frame);
       drawEmbers(frame, sky.embers);
       drawFlakes(frame, sky);
+      pen.restore();
       return true;
     },
   };
