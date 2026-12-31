@@ -3,7 +3,7 @@ import type { FlameNow } from '../../shadow-casting/flame-sway';
 import type { Trail } from '../mist';
 import type { ShowerChance, ShowerPlace, ShowerState } from '../showers';
 import type { Flash, StormClock } from '../storm';
-import type { Wind } from '../wind';
+import type { Air, Wind } from '../wind';
 
 interface WeatherState {
   time: number;
@@ -61,6 +61,7 @@ interface NextFrame {
   chance: ShowerChance;
   parts: WeatherParts;
   cold: number;
+  air: Air;
   flame: FlameNow;
 }
 
@@ -75,6 +76,7 @@ interface WeatherNow {
   setShowers: (chance: ShowerChance) => void;
   setCold: (share: number) => void;
   setParts: (parts: Partial<WeatherParts>) => void;
+  setAir: (air: Air) => void;
   markLit: (time: number, strength: number) => void;
   litShare: (time: number) => number;
   reset: () => void;

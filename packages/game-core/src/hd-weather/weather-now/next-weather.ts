@@ -6,7 +6,7 @@ import { nextGrove, NO_GROVE } from '../grove';
 import { nextTrail } from '../mist';
 import { nextShower } from '../showers';
 import { flashOf, mountainFlash, nextStormClock, NO_FLASH } from '../storm';
-import { blowOn } from '../wind';
+import { followWind } from '../wind';
 import { cloudShare } from './cloud-share';
 import { layerShare } from './layer-share';
 import { showerFlash } from './shower-flash';
@@ -15,7 +15,7 @@ import { strongerFlash } from './stronger-flash';
 import { DARK_WORLD_BIT, LONGEST_STEP_MS, NO_AREA } from './weather-now.constants';
 import type { NextFrame, WeatherState } from './weather-now.type';
 
-const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, hour, chance, parts, cold, flame }: NextFrame): WeatherState => {
+const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, hour, chance, parts, cold, air, flame }: NextFrame): WeatherState => {
   const { area, around, brightness, clock, hasLamp, hasOwnBed, hidden, link, place, stage } = core;
   const passed = Math.min(LONGEST_STEP_MS, Math.max(0, time - before.time));
   const dark = layerShare('rain', before.dark, core, passed), storm = nextStormClock(before.storm, clock);
@@ -33,7 +33,7 @@ const nextWeather = (before: WeatherState, core: CoreWeather, { time, isGentle, 
     trail: nextTrail(before.trail, link, passed),
     open: brightness,
     isDarkWorld: area !== NO_AREA && (area & DARK_WORLD_BIT) !== 0,
-    wind: blowOn(before.wind, sky.rain, { time, passed }),
+    wind: followWind(before.wind, air, passed),
     flash: parts.lightning ? strongerFlash(storyFlash, showerBolt) : NO_FLASH,
   };
 };

@@ -253,7 +253,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmGetRoomDoorInfo(int room_id) {
   memset(g_sim_doors_buf, 0, sizeof(g_sim_doors_buf));
   if (!SimQueryGate()) return (int)g_sim_doors_buf;
-  if (!SimRoomValid(room_id)) return (int)g_sim_doors_buf;
+  if (!SimRoomValid(room_id) && !GbaAlttp_IsBankRoom((uint16)room_id)) return (int)g_sim_doors_buf;
   g_sim_doors_buf[0] = 1;
 
   int current = SimIsCurrentRoom(room_id);
