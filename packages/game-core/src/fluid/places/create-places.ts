@@ -13,7 +13,7 @@ import { tellPlaceSources } from './tell-place-sources';
 import type { Cover, FluidHost, Left, PictureNow } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
-  const { core, seconds, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
+  const { core, seconds, pictures, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
   const drawBeside = createBesidePainter({ ...options, sleepers, neighbours, sides });
   const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
