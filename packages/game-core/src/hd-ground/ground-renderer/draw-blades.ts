@@ -2,12 +2,12 @@
 import { LARGE_TRAP, SHADE_REACH, SPARK_REACH, sparkList } from '../ground-blades';
 import type { Point } from '../ground-blades';
 import { lampList } from '../ground-spikes';
-import type { GroundGl, GroundScene, PictureSize, ShownBake } from './ground-renderer.type';
+import type { GroundGl, GroundScene, PictureSize } from './ground-renderer.type';
 
-const drawBlades = ({ gl, blades, textures }: GroundGl, scene: GroundScene, size: PictureSize, bakes: readonly ShownBake[]): void => {
-  const { mask: { width, height }, colors, left, top, blades: found } = scene, home = bakes[0]?.home;
-  if (!found || !home) return;
-  const view = [Math.floor(left - home[0]), Math.floor(top - home[1])] as const, zoom = [size.width / width, size.height / height] as const;
+const drawBlades = ({ gl, blades, textures }: GroundGl, scene: GroundScene, size: PictureSize): void => {
+  const { mask: { width, height }, colors, blades: found } = scene;
+  if (!found) return;
+  const { view } = found, zoom = [size.width / width, size.height / height] as const;
   const shared = { target: { framebuffer: null, ...size }, box: [0, 0, width, height] as const, isFlipped: true, floats: { u_bright: colors.brightness } };
   const boxAt = ([x, y]: Point, wide: number): [number, number, number, number] =>
     [(Math.floor(x) - view[0]) * zoom[0], size.height - (Math.floor(y) - view[1] + wide) * zoom[1], wide * zoom[0], wide * zoom[1]];
