@@ -9,7 +9,7 @@
  * read, and this picks the copy the active language reads. The cartridge has no Japanese, so a
  * Japanese set, which writes its letters as byte pairs, reads a third copy the app wrote itself.
  *
- * A request the base set answers is left alone, except the gatekeeper's offer inside the
+ * A line of a mod is served first (mods/mod_lines.h). A request the base set answers is left alone, except the gatekeeper's offer inside the
  * extra dungeon, which may have to name another price.
  *
  * The cartridge speaks English only. The name cards and the gatekeeper have lines of this project
@@ -18,6 +18,7 @@
  * entry there and shows the cartridge's line.
  */
 #include "gba_alttp_internal.h"
+#include "mods/mod_lines.h"
 #include "game_hooks_internal.h"
 
 #include "src/variables.h"
@@ -66,6 +67,8 @@ static MemBlk ActiveMessages(void) {
 }
 
 void GbaAlttp_ServeDialogueText(MemBlk *text) {
+  if (Mods_ServeLine(dialogue_message_index, text))
+    return;
   if (!GbaAlttp_IsAvailable() || !GbaAlttp_IsExtraDungeonEnabled())
     return;
   if (!(dialogue_message_index & kCartridgeLineBit)) {

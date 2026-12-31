@@ -21,11 +21,13 @@ interface EngineExports {
   wasm_free: (at: number) => void;
 }
 
+type EvaluateWay = 'run' | 'read-module';
+
 interface Engine {
   stepsLeft: () => number;
   allowSteps: (steps: number) => void;
   memory: () => ArrayBufferLike;
-  evaluate: (code: string, name: string) => number;
+  evaluate: (code: string, name: string, way?: EvaluateWay) => number;
   call: (run: number, args?: readonly number[]) => number;
   property: (from: number, name: string) => number;
   text: (value: number) => string;
@@ -34,8 +36,10 @@ interface Engine {
   free: (value: number) => void;
 }
 
+interface EngineRoom { memoryBytes: number }
+
 interface EngineText { put: (text: string) => { at: number; length: number }; read: (at: number) => string }
 
 interface CountedEngine { module: WebAssembly.Module; sha256: string }
 
-export type { CountedEngine, Engine, EngineExports, EngineText };
+export type { CountedEngine, Engine, EngineExports, EngineRoom, EngineText };

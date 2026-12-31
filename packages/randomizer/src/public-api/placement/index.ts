@@ -4,6 +4,8 @@ export * from '../../capacity-fixed-lines';
 export { MIN_JUMP, NO_MESSAGE } from '../../capacity-plan/capacity-plan.constants';
 export * from '../../capacity-profile';
 export { generateFromSnapshot } from '../../generate';
+export { missingKeptItems } from '../../kept-items';
+export type { KeptHoldings, OwedItems } from '../../kept-items';
 export { buildNormalPlacement, normalPlayNeeds, normalPlayOpens, normalPlayOrder, normalWorldOptions } from '../../normal-placement';
 export { buildOptionsSnapshot, normalizeRandomizerOptions } from '../../options-snapshot';
 export {

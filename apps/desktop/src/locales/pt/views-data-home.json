@@ -8,6 +8,7 @@
   "library.roms.description": "Importar uma ROM e extrair seus recursos.",
   "library.sprites.title": "Sprites",
   "library.sprites.description": "Ver as imagens extraídas de HUD, itens e menus.",
+  "mods.description": "Instalar, atualizar, ordenar e remover mods.",
   "studios.label": "Estúdios",
   "studios.characters.title": "Estúdio de personagens",
   "studios.characters.description": "Importar, criar e editar sprites do jogador.",
@@ -44,5 +45,7 @@
   "domain-description.msu": "Pacotes de música MSU-1 e arquivos de trabalho do Estúdio MSU.",
   "domain-description.logs": "Registros de sessão e de console, e capturas de depuração.",
   "domain.mods": "Mods",
-  "domain-description.mods": "Os mods que você adicionou, cada um em sua pasta."
+  "domain-description.mods": "Os mods que você adicionou, cada um em sua pasta.",
+  "domain.mod-files": "Arquivos de mods",
+  "domain-description.mod-files": "Os arquivos dos mods instalados, com as duas versões anteriores."
 }
