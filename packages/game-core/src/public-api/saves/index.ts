@@ -10,7 +10,11 @@ export * as store from '../../profile-data';
 export { blockOffsetOf } from '../../save-file/block-offset-of';
 export { encodePlayerName } from '../../save-file/encode-player-name';
 export * as mirror from '../../save-file/hook-save-bytes';
-export { SRM_EMPTY_RUNG, SRM_EVENT_LEDGER, SRM_GEAR_OWNED, SRM_GOAL_PIECES, SRM_GROVE_WON, SRM_MUSHROOM_BEHIND_POWDER, SRM_MINIGAME_ITEMS_GIVEN, SRM_POND_THROWS, SRM_SHARED_SLOTS, SRM_SHOP_SOLD, SRM_SWORD_AT_SMITHS, SRM_WALLET_LADDER_INDEX, SRM_WISH_POND_THROWS } from '../../save-file/hook-save-bytes';
+export {
+  SRM_BEE_SHOP_SOLD, SRM_EMPTY_RUNG, SRM_EVENT_LEDGER, SRM_GEAR_OWNED, SRM_GOAL_PIECES, SRM_GROVE_WON, SRM_MINIGAME_ITEMS_GIVEN,
+  SRM_MUSHROOM_BEHIND_POWDER, SRM_POND_THROWS, SRM_RIDDLES, SRM_SHARED_SLOTS, SRM_SHOP_SOLD, SRM_SHOP_SOLD_COUNT, SRM_SWORD_AT_SMITHS,
+  SRM_WALLET_LADDER_INDEX, SRM_WISH_POND_THROWS,
+} from '../../save-file/hook-save-bytes';
 export { INVENTORY_OFFSETS } from '../../save-file/offline-inventory.constants';
 export { offlinePlayerName } from '../../save-file/offline-player-name';
 export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';

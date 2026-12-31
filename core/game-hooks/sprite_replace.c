@@ -115,7 +115,7 @@ static void DropTarget(Ppu *ppu, int target) {
 
 void GameHook_ReplaceHandOver(Ppu *ppu, uint32 render_flags) {
   bool open = ReplaceTags_GateOpen();
-  ReplaceIcons_HandOver(ppu, open && (render_flags & kPpuRenderFlags_NewRenderer) != 0);
+  ReplaceIcons_HandOver(ppu, (render_flags & kPpuRenderFlags_NewRenderer) != 0, open);
   if (!ReplaceTags_Any() || !open) {
     if (ppu->replaceActive) {
       ppu->replaceActive = false;

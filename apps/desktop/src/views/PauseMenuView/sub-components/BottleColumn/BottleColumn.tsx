@@ -5,7 +5,7 @@ import { BOTTLE_PHASE_CLASS } from '../../PauseMenuView.constants';
 import type { BottleColumnProps } from '../../PauseMenuView.type';
 import './BottleColumn.css';
 
-const BottleColumn = ({ data, bottleSlot, bottle, scale, spritesBase }: BottleColumnProps) => {
+const BottleColumn = ({ data, bottleSlot, bottle, brackets, scale, spritesBase }: BottleColumnProps) => {
   if (!bottle.showBottlePanel) return null;
 
   return (
@@ -16,6 +16,7 @@ const BottleColumn = ({ data, bottleSlot, bottle, scale, spritesBase }: BottleCo
       <PauseBottlePanel
         bottles={data.bottles}
         selectedIndex={bottleSlot - 1}
+        brackets={brackets}
         scale={scale}
         spritesBase={spritesBase}
       />

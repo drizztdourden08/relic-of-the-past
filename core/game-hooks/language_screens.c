@@ -10,6 +10,7 @@
 // and the name grid accept their own length, see kTableMaxBytes).
 #include "game_hooks_internal.h"
 #include "src/features.h"
+#include "handheld/menu_words.h"
 #include <stdlib.h>
 
 LanguageScreens g_language_screens;
@@ -43,6 +44,7 @@ static const uint16 kTableBytes[kLangTbl_Count] = {
   15,                                         // copy screen columns and digits
   12,
   1536,                                   // HUD label above the hearts, extra HUD tiles
+  24,                                     // the words of the credits' last line
 };
 
 // Largest byte length the host may give a variable table (0 = the length must match kTableBytes). The
@@ -91,7 +93,7 @@ void LanguageScreens_HoldMenus(void) {
 uint32 LanguageScreens_PieceOfTable(int id) {
   if (id == kLangTbl_PauseHeaders || id == kLangTbl_HudLifeRow || id == kLangTbl_HudExtraTiles || id <= kLangTbl_HudEquipDungeon) return kLangGfx_Pause;
   if (id == kLangTbl_DungMapTab23 || id == kLangTbl_FloorLabels) return kLangGfx_Maps;
-  if (id == kLangTbl_CreditsDigits || id == kLangTbl_CreditsScrollY) return kLangGfx_Ending;
+  if (id == kLangTbl_CreditsDigits || id == kLangTbl_CreditsScrollY || id == kLangTbl_LivesUsed) return kLangGfx_Ending;
   return kLangGfx_Menus;
 }
 
@@ -170,7 +172,7 @@ int GameHook_TilemapFont(void) {
 }
 
 void GameHook_LanguageScreens(const char *language) {
-  (void)language;
+  MenuWords_NoteLanguage(language);
   JaGraphics_DialogueFontSync();
   LanguageScreensAssets_Apply(AnyPieceOn());
 }

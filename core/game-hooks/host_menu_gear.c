@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "handheld/keep_both.h"
 #include "save_bytes.h"
 #include "src/load_gfx.h"
 
@@ -46,16 +47,16 @@ static bool SwapHeld(uint8 *held, int tier, int max) {
   return true;
 }
 
-// In a seed the two boomerangs are items of their own (shared_slots.c): only one the player found
+// In a seed, or with both items of a slot kept, the two boomerangs are items of their own (shared_slots.c): only one the player found
 // can be taken in hand.
 static bool SwapBoomerang(int tier) {
-  if (GrantSeamOpen())
+  if (SharedSlot_KeepsBoth(kHudItem_Boomerang))
     return GameHook_SetSharedSlot(kHudItem_Boomerang, clampi(tier, 1, kMaxBoomerang));
   return SwapHeld(&link_item_boomerang, tier, kMaxBoomerang);
 }
 
 static uint8 BestBoomerang(void) {
-  if (GrantSeamOpen() && (GameHook_SharedSlotsHeld() & kShared_RedBoomerang) != 0)
+  if (SharedSlot_KeepsBoth(kHudItem_Boomerang) && (GameHook_SharedSlotsHeld() & kShared_RedBoomerang) != 0)
     return kMaxBoomerang;
   return link_item_boomerang <= kMaxBoomerang ? link_item_boomerang : 0;
 }

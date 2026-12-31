@@ -7,6 +7,8 @@
 #include "ending.h"
 #include "overworld.h"
 #include "game_hooks.h"
+#include "handheld/text.h"
+#include "handheld/start_question.h"
 #include "gba_alttp.h"
 #include "player.h"
 #include "misc.h"
@@ -516,6 +518,7 @@ void Module00_Intro() {  // 8cc120
   skip_at = GameHook_TitleJaSkipAt(skip_at);
   // The host's title takes the press itself from the frame the pieces exist (title_skip.c).
   GameHook_TitleRestart();
+  if (GameHook_AsksHowToPlay()) return;
   int title_skip_floor = GameHook_TitleSkipFloor();
   if (title_skip_floor) {
     skip_early = true;
@@ -2575,6 +2578,7 @@ void Credits_AddNextAttribution() {  // 8ebe24
       do {
         *dst++ = kEnding_MapData[*src++];
       } while (--n);
+      dst = LivesUsed_Row(dst);
     }
 
     if ((ending_which_dung & 1) || R18 * 2 == kEnding_Digits_ScrollY[ending_which_dung >> 1]) {

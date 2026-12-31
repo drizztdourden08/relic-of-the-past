@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { buildAlwaysAllowEntries } from '../tables/item-rules';
 import { registerBunnyRules } from '../bunny';
+import { registerRiddles } from '../gba-rules';
 import { registerMinigamePrices, registerMinigameSlots } from '../minigame-rules';
 import { registerPearllessRules } from '../pearlless-rules';
 import { registerPriceRules } from '../prices';
@@ -23,6 +24,7 @@ const registerRules = (world: World): RuleCoverageReport => {
     for (const entry of table) applyEntry(world, exitNames, entry);
   }
   registerMinigameSlots(world);
+  registerRiddles(world);
   registerBunnyRules(world);
   registerPearllessRules(world);
   registerItemRules(world);

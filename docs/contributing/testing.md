@@ -75,7 +75,7 @@ Five more flags let a run play the game, reach a multiworld and report what happ
 - Without it: the active profile when that already is an online profile; otherwise the profile called after the slot; otherwise one created with the slot's name.
 - A created profile shares the ROM, language and sound pack of the profile the launch started on, has Developer Tools and Experimental Features on, and is selected for the launch. Its options come from the server: the launch connects once as the slot (and leaves), reads the Connected packet's `slot_data`, and stores that as the profile's options, seed and Death Link setting. A server that is unreachable, refuses the slot or holds slot data from another world version stops the launch with the reason in the app log.
 
-The slot data RotP reads (`parseSlotData`): `worldVersion` (must equal the app's), `seed`, `options` (a flat map of option name to string, number or boolean), `medallions` (`mire`, `turtleRock`), `deathLink` and `preRolled`. Every name in `options` is a key of the option catalog (`packages/randomizer/src/world/options/`); a name missing from the slot data keeps its baseline value. The keys:
+The slot data RotP reads (`parseSlotData`): `worldVersion` (the app's, or an older one listed as playing the same), `seed`, `options` (a flat map of option name to string, number or boolean), `medallions` (`mire`, `turtleRock`), `deathLink` and `preRolled`. Every name in `options` is a key of the option catalog (`packages/randomizer/src/world/options/`); a name missing from the slot data keeps its baseline value. The keys:
 
 ```text
 accessibility big_key_shuffle compass_shuffle dark_room_light_required death_link
@@ -354,7 +354,7 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 ### Flying
 
-`rotp_fly` with a `landing` from 1 to 8 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia. With the map open already it goes on from there. `selected` is the number it flew to.
+`rotp_fly` with a `landing` from 1 to 9 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia, 9 the light side of Turtle Rock. The ninth is there only with the option Ninth landing place, once Turtle Rock is open, and not in a seed with flight rules of its own. With the map open already it goes on from there. `selected` is the number it flew to.
 
 In a seed with the option Flying, `world` picks `light` or `dark`, and the same numbers stand for the same spots of the Dark World. Without `world` it is the one Link is in. On the game's own map L, R and Select turn to the other world, and the arrows go on into it after the last number.
 

@@ -11,6 +11,7 @@ import { useKeyGlyph } from '../../behavior/useKeyGlyph';
 import { useNameKeys } from '../../behavior/useNameKeys';
 import { useNamePad } from '../../behavior/useNamePad';
 import { useNameTyping } from '../../behavior/useNameTyping';
+import { useOfferShown } from '../../behavior/useOfferShown';
 import { KEYBOARD_PAGE, LEAST_WIDE } from '../../FileSelectView.constants';
 import type { FilesSessionProps } from '../../FileSelectView.type';
 
@@ -25,6 +26,7 @@ const FilesSession = ({ files, view, open, fade, glyphPack }: FilesSessionProps)
   const { onKey, onPress, onTyped } = useNameKeys({ view, engine });
   useNamePad(isTyping, onPress);
   useNameTyping(isTyping, onTyped);
+  useOfferShown(view.frame.newGame, open && isMeasured && !isCovered && !isFed);
   const pressGlyph = useKeyGlyph(view.keyboard?.isTyped ?? false);
   const pointed = { ...engine, files, scale, open, onNameKey: onKey };
   const { reacts, handlers } = useFilesPointer(pointed);

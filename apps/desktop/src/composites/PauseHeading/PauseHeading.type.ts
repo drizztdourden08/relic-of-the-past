@@ -6,6 +6,7 @@ interface PauseHeadingProps {
   tiles: number;
   word?: string;
   fit: number;
+  isOnFrame?: boolean;
   scale: number;
   spritesBase: string;
 }

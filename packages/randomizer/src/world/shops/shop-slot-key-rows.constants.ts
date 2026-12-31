@@ -33,6 +33,9 @@ const SHOP_SLOT_KEY_ROWS: readonly ShopSlotKeyRow[] = [
   { shop: 'potion-shop', side: 'center' },
   { shop: 'potion-shop', side: 'right' },
   { shop: 'big-bomb-shop', side: 'center' },
+  { shop: 'bee-and-fairy-shop', side: 'left' },
+  { shop: 'bee-and-fairy-shop', side: 'center' },
+  { shop: 'bee-and-fairy-shop', side: 'right' },
 ];
 
 export { SHOP_SLOT_KEY_ROWS };

@@ -6,6 +6,7 @@ import { PRIZE_BLOCK } from '../dungeon-prizes';
 import { FLUTE_BLOCK } from '../flute-dig-spot';
 import { DUNGEON_KEY_BLOCK } from '../dungeon-keys/dungeon-key-block.constants';
 import { ENTRANCE_BLOCK } from '../entrances/entrance-block.constants';
+import { GBA_BLOCK } from '../gba';
 import { GROVE_BLOCKS } from '../grove';
 import { MEDALLION_BLOCK } from '../medallions/medallion-block.constants';
 import { MINIGAME_BLOCKS } from '../minigames/blocks';
@@ -36,7 +37,7 @@ const SETTING_BLOCKS: readonly SettingBlock[] = [
   GOAL_BLOCK, START_BLOCK, GEAR_BLOCK, ENTRANCE_BLOCK, ...CHECK_SCOPES.map(({ block }) => block), PRIZE_BLOCK, FLUTE_BLOCK, BUSH_BLOCK, POT_BLOCK,
   DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK, TELLER_BLOCK, FLYING_BLOCK,
   ...MINIGAME_BLOCKS, ...GROVE_BLOCKS, TRICK_BLOCK, ENEMY_SHUFFLE_BLOCK, HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK, ARENA_BLOCK,
-  ONE_HIT_BLOCK, TRAP_BLOCK, TRACKER_TELLS_BLOCK,
+  ONE_HIT_BLOCK, TRAP_BLOCK, TRACKER_TELLS_BLOCK, GBA_BLOCK,
 ];
 
 const SETTING_BLOCK_SEEDS: readonly OptionSeed[] = SETTING_BLOCKS.flatMap(settingSeedsOf);

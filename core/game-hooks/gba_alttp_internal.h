@@ -73,6 +73,10 @@ bool GbaAlttpQuestOn(void);
 /** The cartridge's sprite list of a base room it changes, or NULL for the room's own. */
 const uint8 *GbaAlttpQuestRoomSprites(uint16 room);
 
+/** Takes a person of such a room away when the riddles were switched off while he stood there.
+ *  False when he may stay. */
+bool GbaAlttpQuestGuestLeaves(int k);
+
 /** The riddle quest's giver, hosted by the gatekeeper's engine type. False when the sprite
  *  is not him. */
 bool GbaAlttpLumberjackPrep(int k);

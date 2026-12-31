@@ -7,6 +7,7 @@
 #include "messaging.h"
 #include "sprite.h"
 #include "game_hooks.h"
+#include "handheld/file_run.h"
 #include "gba_alttp.h"
 
 #define selectfile_R16 g_ram[0xc8]
@@ -61,6 +62,7 @@ void SelectFile_Func5_DrawOams(int k) {
     oam[2].y = 0xf0;
   SetOamPlain(oam + 3, x, y + 0, 0, kSelectFile_Draw_Flags3[k], 2);
   SetOamPlain(oam + 4, x, y + 8, 2, kSelectFile_Draw_Flags3[k] | 0x40, 2);
+  GameHook_FileSelectRuns(k, oam);
 }
 
 void SelectFile_Func6_DrawOams2(int k) {

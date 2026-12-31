@@ -5689,16 +5689,30 @@
                   "kind": "element",
                   "id": "files-book",
                   "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": {"px": 200}},
+                  "size": {"w": "fill", "h": {"px": {"from": "data", "expr": "asks_new_game == 1 ? 74 : 200"}}},
                   "place": {"column": 1, "row": 1},
                   "margin": {"top": -1},
                   "style": {"picture": {"file": "art/relic/frame", "zoom": 0.66}}
                 },
                 {
                   "kind": "element",
+                  "id": "files-foot",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": {"px": 7.1}},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"left": 3.6, "right": 3.6, "top": 71.5},
+                  "visible": {"from": "data", "expr": "asks_new_game == 1"},
+                  "style": {
+                    "background": "#221a18",
+                    "border": {"width": 0.73, "color": "#ead9ab", "sides": {"top": false, "right": true, "bottom": true, "left": true}},
+                    "radius": [0, 0, 4.4, 4.4]
+                  }
+                },
+                {
+                  "kind": "element",
                   "id": "files-inset",
                   "element": {"type": "spacer"},
-                  "size": {"w": "fill", "h": {"px": {"from": "data", "expr": "letters_tall > 4 ? 133 : 100.8"}}},
+                  "size": {"w": "fill", "h": {"px": {"from": "data", "expr": "letters_tall > 4 ? 133 : (asks_new_game == 1 ? 69.5 : 100.8)"}}},
                   "place": {"column": 1, "row": 1},
                   "margin": {"left": 8.7, "right": 8.7, "top": 4.6},
                   "style": {
@@ -7325,6 +7339,72 @@
                             "type": "switch",
                             "cases": [
                               {
+                                "when": "asks_saved == 1 and index == 0",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "start-saved",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "Where I saved",
+                                        "de": "Wo ich gespeichert habe",
+                                        "es": "Donde guardé",
+                                        "fr": "Là où j'ai sauvegardé",
+                                        "it": "Dove ho salvato",
+                                        "ja": "セーブした場所",
+                                        "nl": "Waar ik opsloeg",
+                                        "pl": "Tam, gdzie zapisałem",
+                                        "pt": "Onde salvei",
+                                        "sv": "Där jag sparade"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "title", "size": 11.6, "weight": 700},
+                                    "color": "$cream",
+                                    "letterCase": "small-caps",
+                                    "tracking": 0.4
+                                  },
+                                  "margin": {"left": 14},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "states": [{"if": "here == 1", "color": "$ink"}],
+                                  "place": {"column": 1, "row": 1}
+                                }
+                              },
+                              {
+                                "when": "asks_saved == 1 and index == 1",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "start-usual",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "The usual place",
+                                        "de": "Am üblichen Ort",
+                                        "es": "En el lugar de siempre",
+                                        "fr": "Au lieu habituel",
+                                        "it": "Nel solito posto",
+                                        "ja": "いつもの場所",
+                                        "nl": "Op de gewone plek",
+                                        "pl": "W zwykłym miejscu",
+                                        "pt": "No lugar de sempre",
+                                        "sv": "På den vanliga platsen"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "title", "size": 11.6, "weight": 700},
+                                    "color": "$cream",
+                                    "letterCase": "small-caps",
+                                    "tracking": 0.4
+                                  },
+                                  "margin": {"left": 14},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "states": [{"if": "here == 1", "color": "$ink"}],
+                                  "place": {"column": 1, "row": 1}
+                                }
+                              },
+                              {
                                 "when": "index == 0",
                                 "node": {
                                   "kind": "element",
@@ -7429,6 +7509,286 @@
                   }
                 }
               ]
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "new-game",
+        "title": {
+          "words": {
+            "en": "Quest complete",
+            "de": "Geschafft!",
+            "es": "¡Completado!",
+            "fr": "Aventure finie",
+            "it": "Avventura finita",
+            "ja": "冒険クリア",
+            "nl": "Voltooid!",
+            "pl": "Ukończono!",
+            "pt": "Concluído!",
+            "sv": "Avklarat!"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "new-game-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "container",
+              "id": "offer-lines",
+              "direction": "column",
+              "gap": {"y": 3.3},
+              "size": {"w": {"px": {"from": "data", "expr": "min(214.9, view_wide - 54.4)"}}},
+              "margin": {"left": 35.3, "top": 9.5},
+              "place": {"column": 1, "row": 1},
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "offer-lines-each",
+                  "element": {
+                    "type": "repeat",
+                    "list": {"from": "start-places", "max": 2},
+                    "child": {
+                      "kind": "container",
+                      "id": "offer-line",
+                      "layout": "grid",
+                      "columns": ["fill"],
+                      "rows": ["fill"],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": "fill", "h": {"px": 28.2}},
+                      "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "file-line", "line": {"from": "data", "expr": "focus_file_line"}}}]},
+                      "children": [
+                        {"kind": "element", "id": "offer-well", "element": {"type": "part", "name": "well"}},
+                        {
+                          "kind": "element",
+                          "id": "offer-card",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 1, "row": 1},
+                          "margin": {"left": -1.9, "right": -1.9, "top": -1.9, "bottom": -1.9},
+                          "visible": {"from": "data", "expr": "here == 1"},
+                          "style": {"picture": {"file": "art/relic/card", "zoom": 0.78}, "shadow": [{"x": 0, "y": 1.5, "blur": 2.9, "color": "rgba(0, 0, 0, 0.75)"}]}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "offer-line-words",
+                          "element": {
+                            "type": "switch",
+                            "cases": [
+                              {
+                                "when": "index == 0",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "new-game-go-on",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "Continue",
+                                        "de": "Weiterspielen",
+                                        "es": "Continuar",
+                                        "fr": "Continuer",
+                                        "it": "Continua",
+                                        "ja": "つづける",
+                                        "nl": "Doorspelen",
+                                        "pl": "Graj dalej",
+                                        "pt": "Continuar",
+                                        "sv": "Fortsätt"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "title", "size": 11.6, "weight": 700},
+                                    "color": "$cream",
+                                    "letterCase": "small-caps",
+                                    "tracking": 0.4
+                                  },
+                                  "margin": {"left": 14},
+                                  "alignSelf": "center",
+                                  "justifySelf": "start",
+                                  "states": [{"if": "here == 1", "color": "$ink"}],
+                                  "place": {"column": 1, "row": 1}
+                                }
+                              }
+                            ],
+                            "otherwise": {
+                              "kind": "element",
+                              "id": "new-game-start",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "New Game",
+                                    "de": "Neues Spiel",
+                                    "es": "Partida nueva",
+                                    "fr": "Nouvelle partie",
+                                    "it": "Nuova partita",
+                                    "ja": "はじめから",
+                                    "nl": "Nieuw spel",
+                                    "pl": "Nowa gra",
+                                    "pt": "Novo jogo",
+                                    "sv": "Nytt spel"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "title", "size": 11.6, "weight": 700},
+                                "color": "$cream",
+                                "letterCase": "small-caps",
+                                "tracking": 0.4
+                              },
+                              "margin": {"left": 14},
+                              "alignSelf": "center",
+                              "justifySelf": "start",
+                              "states": [{"if": "here == 1", "color": "$ink"}],
+                              "place": {"column": 1, "row": 1}
+                            }
+                          },
+                          "place": {"column": 1, "row": 1}
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "presses": []
+      },
+      {
+        "id": "new-game-refused",
+        "title": {
+          "words": {
+            "en": "No copy made",
+            "de": "Keine Kopie",
+            "es": "Sin copia",
+            "fr": "Pas de copie",
+            "it": "Nessuna copia",
+            "ja": "コピー失敗",
+            "nl": "Geen kopie",
+            "pl": "Brak kopii",
+            "pt": "Sem cópia",
+            "sv": "Ingen kopia"
+          }
+        },
+        "root": {
+          "kind": "container",
+          "id": "new-game-refused-page",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "justifyItems": "start",
+          "alignItems": "start",
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "container",
+              "id": "refused-lines",
+              "direction": "column",
+              "gap": {"y": 3.3},
+              "size": {"w": {"px": {"from": "data", "expr": "min(214.9, view_wide - 54.4)"}}},
+              "margin": {"left": 35.3, "top": 9.5},
+              "place": {"column": 1, "row": 1},
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "refused-lines-each",
+                  "element": {
+                    "type": "repeat",
+                    "list": {"from": "start-places", "max": 1},
+                    "child": {
+                      "kind": "container",
+                      "id": "refused-line",
+                      "layout": "grid",
+                      "columns": ["fill"],
+                      "rows": ["fill"],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": "fill", "h": {"px": 28.2}},
+                      "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "file-line", "line": {"from": "data", "expr": "focus_file_line"}}}]},
+                      "children": [
+                        {"kind": "element", "id": "refused-well", "element": {"type": "part", "name": "well"}},
+                        {
+                          "kind": "element",
+                          "id": "refused-card",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 1, "row": 1},
+                          "margin": {"left": -1.9, "right": -1.9, "top": -1.9, "bottom": -1.9},
+                          "visible": {"from": "data", "expr": "here == 1"},
+                          "style": {"picture": {"file": "art/relic/card", "zoom": 0.78}, "shadow": [{"x": 0, "y": 1.5, "blur": 2.9, "color": "rgba(0, 0, 0, 0.75)"}]}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "new-game-back",
+                          "element": {
+                            "type": "text",
+                            "value": {
+                              "words": {
+                                "en": "Continue",
+                                "de": "Weiterspielen",
+                                "es": "Continuar",
+                                "fr": "Continuer",
+                                "it": "Continua",
+                                "ja": "つづける",
+                                "nl": "Doorspelen",
+                                "pl": "Graj dalej",
+                                "pt": "Continuar",
+                                "sv": "Fortsätt"
+                              }
+                            },
+                            "face": {"from": "font", "family": "title", "size": 11.6, "weight": 700},
+                            "color": "$cream",
+                            "letterCase": "small-caps",
+                            "tracking": 0.4
+                          },
+                          "margin": {"left": 14},
+                          "alignSelf": "center",
+                          "justifySelf": "start",
+                          "states": [{"if": "here == 1", "color": "$ink"}],
+                          "place": {"column": 1, "row": 1}
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "id": "new-game-kept",
+              "element": {
+                "type": "text",
+                "value": {
+                  "words": {
+                    "en": "Your game stays as it is.",
+                    "de": "Dein Spiel bleibt, wie es ist.",
+                    "es": "Tu partida queda igual.",
+                    "fr": "Ta partie reste telle quelle.",
+                    "it": "La tua partita resta com'è.",
+                    "ja": "データはそのままです。",
+                    "nl": "Je spel blijft zoals het is.",
+                    "pl": "Gra zostaje bez zmian.",
+                    "pt": "O teu jogo fica igual.",
+                    "sv": "Ditt spel är som det var."
+                  }
+                },
+                "face": {"from": "font", "family": "title", "size": 11.6, "weight": 700},
+                "color": "$cream",
+                "letterCase": "small-caps",
+                "tracking": 0.4
+              },
+              "margin": {"left": 35.3, "top": 47.7},
+              "alignSelf": "start",
+              "justifySelf": "start",
+              "place": {"column": 1, "row": 1}
             }
           ]
         },

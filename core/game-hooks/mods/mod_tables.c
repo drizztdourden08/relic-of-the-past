@@ -11,6 +11,7 @@
 // a copy goes in is what comes back when it goes out.
 #include <stdlib.h>
 #include "../game_hooks_internal.h"
+#include "../handheld/bee_shop.h"
 #include "mod_tables.h"
 
 typedef struct ModTable {
@@ -73,6 +74,7 @@ void WasmSetModRooms(uint32 rooms, uint32 given) {
 
 bool Mods_LostRoom(int room) {
   if (g_rooms_given == 0 || room < kFirstModRoom || room >= kEndOfRoomNumbers) return false;
+  if (room == kBeeShop_Room && BeeShop_IsOpen()) return false;
   return room >= kEndOfModRooms || (g_rooms_now >> (room - kFirstModRoom) & 1) == 0;
 }
 

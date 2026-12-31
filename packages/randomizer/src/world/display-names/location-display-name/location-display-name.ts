@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { getCheck, standardNameOfCheck } from '@rotp/game-data';
 import { itemAt } from '../../../checked-access';
+import { RIDDLE_NAME, riddleOfLocation } from '../../gba';
 import { MINIGAME_PLACE_BY_LOCATION } from '../../minigames/places';
 import { isSlotKey } from '../../location-key';
 import { shopSlotLocationOf } from '../../shops/shop-slots';
@@ -8,6 +9,8 @@ import { POND_LABEL_BY_ID, POND_RUNG, RESTOCK_ORDINALS } from './location-displa
 import type { LocationKey } from '../../location-key';
 
 const slotName = (key: LocationKey): string => {
+  const riddle = riddleOfLocation(key);
+  if (riddle !== undefined) return `${RIDDLE_NAME} ${riddle}`;
   const place = MINIGAME_PLACE_BY_LOCATION.get(key);
   if (place !== undefined) return `${place.game.label} ${place.number}`;
   const rung = POND_RUNG.exec(key);

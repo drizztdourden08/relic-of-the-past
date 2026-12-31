@@ -7,7 +7,7 @@ const WORLD_CELLS = 512;
 const LIGHT_WORLD_AREAS = 0x40;
 const WORLD_AREAS = 0x80;
 const NO_PALACE = 255;
-const LANDINGS = 16;
+const LANDINGS = 17;
 
 const STEP_COST = 1;
 const SWIM_COST = 2;

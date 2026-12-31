@@ -3,6 +3,7 @@
 #include "handheld.h"
 
 #include "game_hooks_internal.h"
+#include "item_numbers.h"
 
 _Static_assert(kHandheld_Count <= kRam_HandheldEnd - kRam_Handheld, "the options have outgrown their WRAM");
 
@@ -14,8 +15,10 @@ uint8 Handheld(int slot) {
 
 void Handheld_Sync(void) {
   bool is_vanilla = (g_wanted_gate_words[3] & kFeatures3_VanillaSafe) != 0;
+  bool were_items_split = ItemNumbers_Split();
   for (int slot = 0; slot < kHandheld_Count; slot++)
     ZeldaWriteCheatByte(kRam_Handheld + slot, is_vanilla ? 0 : g_wanted[slot]);
+  ItemNumbers_Follow(were_items_split);
 }
 
 // |value| is 0 for the original game. It takes effect with the next frame.

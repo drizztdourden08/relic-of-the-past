@@ -297,6 +297,8 @@
   "variable.file-asked.note": "Numret på filen frågan gäller, annars 0.",
   "variable.file-target.note": "Numret på filen kopian hamnar i, annars 0.",
   "variable.target-owned.note": "1 när en kopia skulle ersätta ett spel som finns.",
+  "variable.asks-saved.note": "1 när startmenyn frågar efter platsen där du sparade.",
+  "variable.asks-new-game.note": "1 på sidan som erbjuder ett nytt spel efter palatset.",
   "variable.view-wide.note": "Hur bred bilden är, i SNES-pixlar.",
   "variable.view-tall.note": "Hur hög bilden är, i SNES-pixlar.",
   "variable.letters-wide.note": "Hur många bokstäver brett rutnätet är, 0 på andra sidor.",

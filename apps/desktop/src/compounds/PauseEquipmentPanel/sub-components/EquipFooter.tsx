@@ -8,7 +8,7 @@ import { PauseEquipSlot } from '../../../composites/PauseEquipSlot';
 import type { EquipFooterProps } from '../PauseEquipmentPanel.type';
 
 const EquipFooter = (props: EquipFooterProps) => {
-  const { isInDungeon, heartPieces, basket, hasMap, hasCompass, hasBigKey, headingWord, scale, spritesBase } = props;
+  const { isInDungeon, heartPieces, basket, hasMap, hasCompass, hasBigKey, headingWord, hidesHeading = false, scale, spritesBase } = props;
   const tile = 8 * scale;
 
   if (!isInDungeon) {
@@ -28,12 +28,14 @@ const EquipFooter = (props: EquipFooterProps) => {
 
   return (
     <>
-      <HudBox style={{ position: 'absolute', top: tile * 4, left: 0 }}>
-        <PauseHeading
-          name="dungeon-item" tiles={7} word={headingWord} fit={PANEL_COLS * GLYPH_SIZE}
-          scale={scale} spritesBase={spritesBase}
-        />
-      </HudBox>
+      {!hidesHeading && (
+        <HudBox style={{ position: 'absolute', top: tile * 4, left: 0 }}>
+          <PauseHeading
+            name="dungeon-item" tiles={7} word={headingWord} fit={PANEL_COLS * GLYPH_SIZE}
+            scale={scale} spritesBase={spritesBase}
+          />
+        </HudBox>
+      )}
       {hasMap && (
         <HudBox style={{ position: 'absolute', top: tile * 5, left: 0 }}>
           <PauseEquipSlot type="dungeonMap" level={1} scale={scale} spritesBase={spritesBase} />

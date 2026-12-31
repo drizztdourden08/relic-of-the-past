@@ -157,7 +157,14 @@ with the code a local seed uses (`packages/randomizer/src/world/seed-twists/`). 
 result depends on where the items of every world ended up (`hints`) has a part in Python: the app
 sends the plan in `pre_rolled`, and the package fills it in after the fill (see the telepathic hints
 below). When a row is added or changed, raise `AP_WORLD_VERSION`: the app refuses slot data of
-another world version.
+another world version, except the older ones named in `packages/randomizer/src/archipelago/playable-worlds.constants.ts`.
+Those are proven to play the same, so a room that is already running goes on after an app update.
+
+Before an older version goes on that list, compare the code of its release with the new code on
+rooms the old world file generated, with many different options. Every id and name of a location and
+an item must be the old one. From the same slot data both must build the same placement, the same
+overrides and lines, the same logic for any set of items and the same tracker, and report the same
+checks. One difference keeps the version off the list.
 
 ### The telepathic hints in the slot data
 

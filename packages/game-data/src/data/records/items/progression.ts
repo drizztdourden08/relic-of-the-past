@@ -40,6 +40,14 @@ const PROGRESSION_ITEMS: ItemRecord[] = [
     name: 'Triforce Piece',
     spriteId: 'sprite-triforce-piece',
   },
+  {
+    id: 'item-212',
+    origin: 'randomizer',
+    category: 'event',
+    name: 'Hurricane Spin',
+    spriteId: 'sprite-hud-master-sword',
+    poolClass: 'useful',
+  },
 ];
 
 export { PROGRESSION_ITEMS };

@@ -7,6 +7,7 @@
 #include "sprite.h"
 #include "assets.h"
 #include "gba_alttp.h"
+#include "handheld/changed_pictures.h"
 #include "game_hooks.h"
 
 // Allow this to be overwritten
@@ -1037,7 +1038,9 @@ int Decomp_spr(uint8 *dst, int gfx) {  // 80e772
 }
 
 int Decomp_bg(uint8 *dst, int gfx) {  // 80e78f
-  return Decompress(dst, kBgGfx(gfx).ptr);
+  int len = Decompress(dst, kBgGfx(gfx).ptr);
+  GameHook_ChangeBgSheet(dst, gfx);
+  return len;
 }
 
 int Decompress(uint8 *dst, const uint8 *src) {  // 80e79e

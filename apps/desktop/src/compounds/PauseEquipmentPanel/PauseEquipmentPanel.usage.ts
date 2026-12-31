@@ -8,6 +8,7 @@ const usage = {
   rules: [
     'Pass the equipment levels and the dungeon flags from the pause data.',
     'Pass headings in the interface language; without them the game art words are drawn.',
+    'Pass headingOnFrame to put the heading on the frame.',
   ],
   a11y: ['It draws game art over the game picture.'],
   buildingBlock: true,
@@ -16,7 +17,7 @@ import { PauseEquipmentPanel } from '@app/compounds/PauseEquipmentPanel';
 
 const Mounted = (props: ComponentProps<typeof PauseEquipmentPanel>) => <PauseEquipmentPanel {...props} />;
 `,
-  propsHash: '93dc8dcd53b55542',
+  propsHash: '5bc250e6860b7b27',
 } satisfies ComponentUsage;
 
 export { usage };

@@ -87,8 +87,13 @@ export { extractLangEntry } from './text/build-language-entry/extract-lang-entry
 export { kFontTypes } from './text/data/font-data';
 export { GLYPH_RAMP } from './text/data/glyph-ramp';
 export { usesNewFormat } from './text/data/language-data/uses-new-format';
+export { dungeonCardText } from './text/data/handheld-menu-lines/dungeon-card-text';
+export { plainDungeonCards } from './text/data/handheld-menu-lines/plain-dungeon-cards';
+export { withHandheldMenuLines } from './text/data/handheld-menu-lines/with-handheld-menu-lines';
+export { withBeeShopLines } from './text/data/bee-shop-lines/with-bee-shop-lines';
 export { groveLines } from './text/data/grove-lines/grove-lines';
 export { palaceLines } from './text/data/palace-lines/palace-lines';
+export { riddleLines } from './text/data/riddle-lines/riddle-lines';
 export { plainQuarterMagicLines } from './text/data/quarter-magic-lines/plain-quarter-magic-lines';
 export type { QuarterMagicLanguage } from './text/data/quarter-magic-lines/quarter-magic-lines.type';
 export { quarterMagicText } from './text/data/quarter-magic-lines/quarter-magic-text';
@@ -113,7 +118,7 @@ export { HUD_TILE_BYTES, PORT_EXTRA_FIRST_TILE, PORT_EXTRA_TILE_COUNT } from './
 export {
   COPY_SCREEN_ID, CREDITS_DIGITS_ID, CREDITS_MAP_ID, CREDITS_OFFSETS_ID, CREDITS_SCROLL_Y_ID, CREDITS_TEXT_ID,
   DUNGEON_MAP_LABELS_ID, ENDING_CAPTION_DATA_ID, ENDING_CAPTION_OFFSETS_ID, FLOOR_LABELS_ID, HUD_EXTRA_TILES_ID, HUD_LIFE_ROW_ID, NAME_GRID_ID,
-  PAUSE_HEADERS_ID, TILEMAP_FONT_DATA_ID,
+  LIVES_USED_BYTES, LIVES_USED_ID, PAUSE_HEADERS_ID, TILEMAP_FONT_DATA_ID,
   TILEMAP_FONT_ID, menuTilemapId, pauseTableId, selectFileTableId, sheetPatchTableId, sheetTableId,
 } from './screens/screen-table-ids.constants';
 export type { ScreenTable } from './screens/screen-table.type';

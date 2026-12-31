@@ -55,6 +55,7 @@ const worldFromPlacement = (
     goal: placement.goal,
     enemyNumbers: placement.enemyNumbers,
     flying: placement.flying,
+    gba: placement.gba,
     oneHit: placement.oneHit,
     bossArenas: placement.bossArenas,
     deliverableCapacityLocations: placementPondSpots(placement),

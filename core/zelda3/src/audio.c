@@ -7,6 +7,7 @@
 #include "config.h"
 #include "assets.h"
 #include "game_hooks.h"
+#include "handheld/bee_shop.h"
 #include "song_banks.h"
 
 bool ZeldaIsPlayingMusicTrack(uint8 track) {
@@ -24,7 +25,7 @@ bool ZeldaIsPlayingMusicTrackWithBug(uint8 track) {
 }
 
 uint8 ZeldaGetEntranceMusicTrack(int i) {
-  return GameHook_EntranceMusic(i, kEntranceData_musicTrack[i]);
+  return GameHook_EntranceMusic(i, kEntranceData_musicTrack[GameHook_EntranceRow(i)]);
 }
 
 void ZeldaPlayMsuAudioTrack(uint8 music_ctrl) {

@@ -40,6 +40,7 @@ export {
 export {
   isProgressiveReceiveId, progressiveReceiveIdOfItem, progressiveReceiveIdOfName,
 } from './progressive-receive-id';
+export { SWORD_TECHNIQUE_ITEM, SWORD_TECHNIQUE_RECEIVE_ID, swordTechniqueReceiveIdOf } from './sword-technique';
 export { fourSwordReceiveIdOfItem, fourSwordReceiveIdOfName, isFourSwordReceiveId } from './four-sword-receive-id';
 export {
   isPrizeReceiveId, prizeReceiveIdOfName, vanillaPrizeGrantIdOfName,
@@ -77,6 +78,7 @@ export type { InventoryCategory, InventorySlot, InventoryViewMode } from './type
 export { COMPACT_LAYOUT, INGAME_EQUIPMENT, INGAME_ITEMS_GRID, INGAME_PASSIVES, INVENTORY_LAYOUT } from './inventory-layouts';
 export { CATEGORY_LABELS, CATEGORY_ORDER, SPRITE_MANIFEST } from './sprite-manifest/manifest';
 export type { SpriteCategory, SpriteManifestEntry } from './sprite-manifest/manifest';
+export { cartridgeItemFileOf } from './sprite-manifest/cartridge-item-files';
 export { POOL_ICON_FALLBACK, poolIconFileOf } from './sprite-manifest/pool-game-icons';
 export { PICTURE_GLYPH_SPRITES, pictureGlyphSpriteByName } from './sprite-manifest/picture-glyph-sprites';
 export type { GlyphSpan, PictureGlyphSprite } from './sprite-manifest/picture-glyph-sprites';

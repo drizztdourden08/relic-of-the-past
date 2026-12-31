@@ -9,6 +9,8 @@
 #include "attract.h"
 #include "sprite_main.h"
 #include "game_hooks.h"
+#include "handheld/looks.h"
+#include "handheld/story.h"
 
 const uint16 kMapMode_Zooms1[240] = {
   375, 374, 373, 373, 372, 371, 371, 370, 369, 369, 368, 367, 367, 366, 365, 365,
@@ -378,7 +380,7 @@ void Dungeon_SaveAndLoadLoadAllPalettes(uint8 a, uint8 k) {  // 82c546
 
 void Module14_Attract() {  // 8cedad
   uint8 st = attract_state;
-  if (INIDISP_copy && INIDISP_copy != 128 && st && st != 2 && st != 6 && filtered_joypad_H & 0x90)
+  if (INIDISP_copy && INIDISP_copy != 128 && st && st != 2 && st != 6 && filtered_joypad_H & 0x90 && !StoryAtStart_Runs())
     attract_state = st = 9;
 
   switch (st) {
@@ -635,6 +637,7 @@ void Attract_PrepMaidenWarp() {  // 8cf058
 
 void AttractScene_EndOfStory() {  // 8cf0dc
   Attract_SetUpConclusionHDMA();
+  if (StoryAtStart_Ends()) return;
   Death_Func31();
 }
 
@@ -1065,7 +1068,7 @@ void Sprite_SimulateSoldier(int k, uint16 x, uint16 y, uint8 dir, uint8 flags, u
   sprite_flags3[k] = 16;
   sprite_obj_prio[k] = 0;
   sprite_oam_flags[k] = flags | 0x30;
-  sprite_type[k] = (flags == 9) ? 0x41 : 0x43;
+  sprite_type[k] = GameHook_StoryGuard((flags == 9) ? 0x41 : 0x43);
   sprite_flags2[k] = 7;
   int oam_idx = k * 8;
   oam_cur_ptr = 0x800 + oam_idx * 4;

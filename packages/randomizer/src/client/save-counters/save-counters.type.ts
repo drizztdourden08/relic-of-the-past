@@ -5,6 +5,7 @@ interface SaveCounters {
   soldAt: (shelf: number) => number;
   throwsAt: (pond: PondId) => number;
   minigameItemsAt: (game: number) => number;
+  riddlesSolved: () => number;
 }
 
 interface CounterCore {
