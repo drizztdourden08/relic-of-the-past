@@ -167,6 +167,7 @@ void Fluid_NoteArrival(void) {
 }
 
 void Fluid_ReturnFrame(void) {
+  Fluid_WatchGround();
   if (!IsHere() || submodule_index != 0) return;
   if (Fluid_IsWalkingIn()) {
     s_arrived_at = Now();
