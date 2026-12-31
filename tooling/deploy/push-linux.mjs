@@ -2,11 +2,16 @@
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadConfig, VM_CONFIG_PATH } from './config.mjs';
-import { log, fail, run, runAllowingFailure } from './run.mjs';
+import { log, fail, readArgs, run, runAllowingFailure } from './run.mjs';
 
 const VBOXMANAGE = process.env.VBOXMANAGE || 'C:\\Program Files\\Oracle\\VirtualBox\\VBoxManage.exe';
 const ROMS_DIR = 'test-roms';
 const SRC_SHARE = 'relic-src';
+
+const HELP = `Builds the app in the Linux VM named in vm.json and starts it there.
+  pnpm push:linux                 build and launch on the VM
+  pnpm push:linux --build-only    build the AppImage only
+  pnpm push:linux --help          this text, nothing else happens`;
 
 const toUnc = (distro, wslPath) =>
   `\\\\wsl.localhost\\${distro}${wslPath.replace(/\//g, '\\')}`;
@@ -54,8 +59,8 @@ const buildInVm = (sshArgs, target) => {
 };
 
 const main = () => {
+  const { 'build-only': buildOnly } = readArgs({ 'build-only': { type: 'boolean' } }, HELP);
   const config = loadConfig();
-  const buildOnly = process.argv.slice(2).includes('--build-only');
 
   if (!config.vm) {
     fail(`No VM target in ${VM_CONFIG_PATH}. Copy vm.example.json -> vm.json and fill the "vm" block.`);

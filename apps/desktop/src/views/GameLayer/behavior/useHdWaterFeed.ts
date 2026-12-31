@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
-import { ALL_WATER, armLightScene, createLiveWater, waterFeed } from '@rotp/game-core';
+import { ALL_WATER, armLightScene, createLiveWater, landBuilder, waterFeed } from '@rotp/game-core';
+import { effectsRest } from '@app/game/picture-swap';
 import { loadLightProject } from '@app/light-project';
 import { LESS_MOTION_QUERY, STILL_TIME } from './useHdWater.constants';
 import type { WaterFeedParams, WaterRecord } from './useHdWater.type';
@@ -12,18 +13,18 @@ const useHdWaterFeed = ({ status, isWanted, canvasKey }: WaterFeedParams): void 
   useEffect(() => {
     if (status !== 'running' || !isWanted) return;
     void loadLightProject();
-    const live = createLiveWater(), stillness = window.matchMedia(LESS_MOTION_QUERY);
+    const live = createLiveWater(landBuilder), stillness = window.matchMedia(LESS_MOTION_QUERY);
     let frame = 0, armed: WaterRecord = 'off';
     const arm = (record: WaterRecord): void => {
       if (armed === record) return;
       armed = record;
       armLightScene('water', record);
-      if (record === 'off') live.rest();
+      if (record === 'off' && !effectsRest()) live.rest();
     };
     const follow = (time: number): void => {
       frame = requestAnimationFrame(follow);
       const parts = ALL_WATER;
-      arm(wantsHdWater() ? waterRecord(parts, waterFeed.scene) : 'off');
+      arm(wantsHdWater() && !effectsRest() ? waterRecord(parts, waterFeed.scene) : 'off');
       waterFeed.scene = armed === 'off' ? null : waterSceneNow(live, parts, stillness.matches ? STILL_TIME : time);
     };
     frame = requestAnimationFrame(follow);
