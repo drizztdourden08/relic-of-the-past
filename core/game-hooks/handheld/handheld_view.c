@@ -4,6 +4,9 @@
 // every corner of a room can be seen. The layer with the HUD and the text is drawn shifted into the
 // window. Menus and maps need the whole frame, so they have no window.
 //
+// The window is measured in the game's own 256 by 224 dots. A camera lock shows that part of the scene
+// elsewhere in a wide or tall picture, and the window goes with it: one place shows the same at every ratio.
+//
 // Nothing here writes to the memory of the game, only to the scroll of the layer while it is drawn.
 #include "handheld.h"
 #include "handheld_view.h"
@@ -26,7 +29,9 @@ enum {
   kTextFromLow = 56,  // the same for a box at the foot of the frame
   kLowBox = 0x200,    // places on the layer from here on belong to such a box
   kPlaceMask = 0x3ff,
-  kIsWindow = 1 << 16,
+  kPlaceBits = 12,  // a place in the answer to the host: its sign is taken out by kPlaceZero
+  kPlaceZero = 1 << (kPlaceBits - 1),
+  kIsWindow = 1 << (kPlaceBits * 2),
 };
 
 enum { kItemMenu = 1,
@@ -34,7 +39,11 @@ enum { kItemMenu = 1,
        kWorldMap = 7,
        kBirdMap = 10 };
 
-static int g_window;
+// Where the window and the game's own frame stand in the picture, by the first dot of that frame when nothing
+// is shifted.
+static bool g_is_window;
+static int g_window_x, g_window_y;
+static int g_frame_x, g_frame_y;
 static uint16 g_scroll_x, g_scroll_y;
 static bool g_moved;
 
@@ -66,30 +75,32 @@ static bool ShowsPlay(void) {
   }
 }
 
-static int WindowNow(void) {
-  if (!Handheld(kHandheld_HandheldView) || !ShowsPlay())
-    return 0;
-  int x = (int16)(link_x_coord - BG2HOFS_copy2) + g_camera_lock_shift_x + kLinkMiddleX - kWide / 2;
-  int y = (int16)(link_y_coord - BG2VOFS_copy2) + g_camera_lock_shift_y + kLinkMiddleY - kTall / 2;
-  return kIsWindow | clampi(y, 0, kFrameTall - kTall) << 8 | clampi(x, 0, kFrameWide - kWide);
+static void PlaceWindow(const Ppu *ppu) {
+  g_is_window = Handheld(kHandheld_HandheldView) && ShowsPlay();
+  g_frame_x = g_is_window ? ppu->cameraLockShiftX : 0;
+  g_frame_y = g_is_window ? ppu->cameraLockShiftY : 0;
+  int x = (int16)(link_x_coord - BG2HOFS_copy2) + kLinkMiddleX - kWide / 2;
+  int y = (int16)(link_y_coord - BG2VOFS_copy2) + kLinkMiddleY - kTall / 2;
+  g_window_x = g_frame_x + clampi(x, 0, kFrameWide - kWide);
+  g_window_y = g_frame_y + clampi(y, 0, kFrameTall - kTall);
 }
 
 void GameHook_HandheldViewLine(struct Ppu *ppu, int line) {
   BgLayer *layer = &ppu->bgLayer[kTextLayer];
   if (line == 0) {
-    g_window = WindowNow();
+    PlaceWindow(ppu);
     g_scroll_x = layer->hScroll;
     g_scroll_y = layer->vScroll;
-    g_moved = g_window != 0;
+    g_moved = g_is_window;
   }
-  if (g_window == 0)
+  if (!g_is_window)
     return;
   int row = line - 1 - ppu->extraTopBottom;
-  int in_window = row - (g_window >> 8 & 0xff);
+  int in_window = row - g_window_y;
   bool is_low = (text_msgbox_topleft & kPlaceMask) >= kLowBox;
   int down = in_window < kHudLines ? kHudFrom : is_low ? kTextFromLow
                                                        : kTextFromTop;
-  layer->hScroll = (uint16)(g_scroll_x + kTextColumn - (g_window & 0xff));
+  layer->hScroll = (uint16)(g_scroll_x + kTextColumn - g_window_x);
   layer->vScroll = (uint16)(g_scroll_y + in_window + down - row);
 }
 
@@ -101,9 +112,18 @@ void GameHook_HandheldViewEnd(struct Ppu *ppu) {
   g_moved = false;
 }
 
-// The window of the picture drawn last: bit 16 set, the first line in bits 8 to 15, the first column
-// below. 0 for the whole frame.
+int GameHook_TextLayerColumn(void) {
+  return g_frame_x;
+}
+
+int GameHook_TextLayerRow(void) {
+  return g_frame_y;
+}
+
+// The window of the picture drawn last: bit 24 set, its first line in bits 12 to 23, its first column below,
+// each plus 0x800. Both count from the game's own frame and are negative left of it and above it. 0 for the
+// whole frame.
 EMSCRIPTEN_KEEPALIVE
 int WasmGetHandheldWindow(void) {
-  return g_window;
+  return g_is_window ? kIsWindow | (g_window_y + kPlaceZero) << kPlaceBits | (g_window_x + kPlaceZero) : 0;
 }
