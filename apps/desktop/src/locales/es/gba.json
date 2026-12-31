@@ -174,7 +174,7 @@
   "bracketCursor.label": "Corchetes como cursor",
   "bracketCursor.description": "Unos corchetes verdes marcan el objeto en el menú de objetos original.",
   "bottlesApart.label": "Botellas una a una",
-  "bottlesApart.description": "El menú de objetos original muestra cuatro botellas. Los demás HUD siempre lo hacen.",
+  "bottlesApart.description": "El menú de objetos original muestra cuatro botellas.",
   "fewerButtons.label": "Botones de la consola portátil",
   "fewerButtons.description": "Dos botones y los superiores lo hacen todo: el derecho corre, levanta y habla, el izquierdo abre el mapa.",
   "secondCartridgeText.label": "Texto en inglés del segundo cartucho",

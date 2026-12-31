@@ -174,7 +174,7 @@
   "bracketCursor.label": "Hakar som markör",
   "bracketCursor.description": "Gröna hakar markerar föremålet i originalets föremålsmeny.",
   "bottlesApart.label": "Flaskorna en och en",
-  "bottlesApart.description": "Originalets föremålsmeny visar fyra flaskor. De andra HUD:arna gör det alltid.",
+  "bottlesApart.description": "Originalets föremålsmeny visar fyra flaskor.",
   "fewerButtons.label": "Den bärbara konsolens knappar",
   "fewerButtons.description": "Två knappar och axelknapparna gör allt: den högra springer, lyfter och talar, den vänstra öppnar kartan.",
   "secondCartridgeText.label": "Andra kassettens engelska text",

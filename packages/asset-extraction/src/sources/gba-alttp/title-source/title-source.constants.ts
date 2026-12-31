@@ -15,10 +15,8 @@ const TILE_BYTES = 32;
 const MAP_SIDE = 32;
 const END_OF_PATCH = 0xffff;
 
-/** The rows of the map that hold the logo. */
 const LOGO_ROWS = { first: 9, count: 10 } as const;
 
-/** Rows 8 and 9 of the background, from the block that starts at row 2, then the sprite rows of the sword and of the line below. */
 const TITLE_COLOUR_ROWS: readonly number[] = [
   TITLE_BACKGROUND_COLOURS + 6 * ROW_BYTES, TITLE_BACKGROUND_COLOURS + 7 * ROW_BYTES,
   TITLE_SPRITE_COLOURS + 6 * ROW_BYTES, TITLE_SPRITE_COLOURS + 5 * ROW_BYTES,

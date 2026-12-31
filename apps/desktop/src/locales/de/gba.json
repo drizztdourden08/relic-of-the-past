@@ -174,7 +174,7 @@
   "bracketCursor.label": "Klammern als Cursor",
   "bracketCursor.description": "Grüne Klammern markieren den Gegenstand im originalen Gegenstandsmenü.",
   "bottlesApart.label": "Flaschen einzeln",
-  "bottlesApart.description": "Das originale Gegenstandsmenü zeigt vier Flaschen. Die anderen HUDs tun das immer.",
+  "bottlesApart.description": "Das originale Gegenstandsmenü zeigt vier Flaschen.",
   "fewerButtons.label": "Tasten des Handhelds",
   "fewerButtons.description": "Zwei Tasten und die Schultertasten machen alles: Die rechte rennt, hebt und spricht, die linke öffnet die Karte.",
   "secondCartridgeText.label": "Englischer Text des zweiten Moduls",

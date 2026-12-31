@@ -174,7 +174,7 @@
   "bracketCursor.label": "Crochets comme curseur",
   "bracketCursor.description": "Des crochets verts marquent l'objet dans le menu des objets original.",
   "bottlesApart.label": "Bouteilles une par une",
-  "bottlesApart.description": "Le menu des objets original montre quatre bouteilles. Les autres HUD le font toujours.",
+  "bottlesApart.description": "Le menu des objets original montre quatre bouteilles.",
   "fewerButtons.label": "Boutons de la console portable",
   "fewerButtons.description": "Deux boutons et les gâchettes font tout : la droite court, soulève et parle, la gauche ouvre la carte.",
   "secondCartridgeText.label": "Texte anglais de la seconde cartouche",

@@ -4,6 +4,7 @@ interface PauseItemSlotProps {
   itemValue: number;
   selected: boolean;
   animate?: boolean;
+  brackets?: boolean;
   scale: number;
   spritesBase: string;
 }

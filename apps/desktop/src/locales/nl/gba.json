@@ -174,7 +174,7 @@
   "bracketCursor.label": "Haken als cursor",
   "bracketCursor.description": "Groene haken wijzen het voorwerp aan in het originele voorwerpenmenu.",
   "bottlesApart.label": "Flessen één voor één",
-  "bottlesApart.description": "Het originele voorwerpenmenu toont vier flessen. De andere HUD's doen dat altijd.",
+  "bottlesApart.description": "Het originele voorwerpenmenu toont vier flessen.",
   "fewerButtons.label": "Knoppen van de handheld",
   "fewerButtons.description": "Twee knoppen en de schouderknoppen doen alles: de rechter rent, tilt en praat, de linker opent de kaart.",
   "secondCartridgeText.label": "Engelse tekst van de tweede cartridge",

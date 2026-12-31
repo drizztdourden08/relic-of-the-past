@@ -9,7 +9,7 @@ import { CRYSTAL_POSITIONS } from './PauseProgressPanel.constants';
 import type { PauseProgressPanelProps } from './PauseProgressPanel.type';
 
 const PauseProgressPanel = (props: PauseProgressPanelProps) => {
-  const { pendants, crystals, showCrystals, headings, scale, spritesBase, className } = props;
+  const { pendants, crystals, showCrystals, headings, headingOnFrame, scale, spritesBase, className } = props;
   const tile = 8 * scale;
   const innerCols = 8;
   const innerRows = 7;
@@ -18,7 +18,7 @@ const PauseProgressPanel = (props: PauseProgressPanelProps) => {
     return (
       <PauseBorderBox color="yellow" cols={innerCols} rows={innerRows} scale={scale} spritesBase={spritesBase} className={className}>
         <PauseHeading
-          name="crystals" tiles={5} word={headings?.crystals} fit={innerCols * GLYPH_SIZE}
+          name="crystals" tiles={5} word={headings?.crystals} fit={innerCols * GLYPH_SIZE} isOnFrame={headingOnFrame}
           scale={scale} spritesBase={spritesBase}
         />
 
@@ -42,7 +42,7 @@ const PauseProgressPanel = (props: PauseProgressPanelProps) => {
   return (
     <PauseBorderBox color="yellow" cols={innerCols} rows={innerRows} scale={scale} spritesBase={spritesBase} className={className}>
       <PauseHeading
-        name="pendants" tiles={5} word={headings?.pendants} fit={innerCols * GLYPH_SIZE}
+        name="pendants" tiles={5} word={headings?.pendants} fit={innerCols * GLYPH_SIZE} isOnFrame={headingOnFrame}
         scale={scale} spritesBase={spritesBase}
       />
 
