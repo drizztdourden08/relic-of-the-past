@@ -5,6 +5,7 @@
 #include "../other_players.h"
 #include "../sprite_replace_table.h"
 #include "smoke.h"
+#include "smoke_cover.h"
 #include "smoke_picture.h"
 
 enum {
@@ -37,9 +38,9 @@ static int s_count, s_given;
 
 // From the outline to the brightest, as the game keeps its colors.
 #define SMOKE_RGB(r, g, b) ((r) >> 3 | (g) >> 3 << 5 | (b) >> 3 << 10)
-static const uint16 kSmokeIndoors[kSmoke_Colors] = {0, SMOKE_RGB(58, 58, 76), SMOKE_RGB(108, 108, 126), SMOKE_RGB(160, 160, 172), SMOKE_RGB(206, 206, 212), SMOKE_RGB(240, 240, 240)};
-static const uint16 kSmokeLight[kSmoke_Colors] = {0, SMOKE_RGB(74, 66, 82), SMOKE_RGB(126, 118, 128), SMOKE_RGB(178, 170, 168), SMOKE_RGB(222, 214, 200), SMOKE_RGB(250, 246, 232)};
-static const uint16 kSmokeDark[kSmoke_Colors] = {0, SMOKE_RGB(58, 44, 74), SMOKE_RGB(104, 86, 124), SMOKE_RGB(152, 134, 166), SMOKE_RGB(200, 184, 204), SMOKE_RGB(236, 226, 238)};
+static const uint16 kSmokeIndoors[kSmoke_Colors] = {0, SMOKE_RGB(110, 110, 130), SMOKE_RGB(166, 166, 180), SMOKE_RGB(210, 210, 218), SMOKE_RGB(242, 242, 244)};
+static const uint16 kSmokeLight[kSmoke_Colors] = {0, SMOKE_RGB(118, 112, 126), SMOKE_RGB(176, 170, 176), SMOKE_RGB(222, 217, 212), SMOKE_RGB(250, 247, 238)};
+static const uint16 kSmokeDark[kSmoke_Colors] = {0, SMOKE_RGB(108, 92, 130), SMOKE_RGB(162, 146, 180), SMOKE_RGB(206, 194, 214), SMOKE_RGB(238, 230, 242)};
 static uint16 s_colors[kRowColors];
 
 // A number is given out once, so an old one never means the cloud that took its place.
@@ -90,13 +91,14 @@ bool Smoke_IsShown(void) {
   return main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD;
 }
 
-static const uint8 *PictureOf(int index) {
+static const uint8 *PictureOf(const Ppu *ppu, int index) {
   Cloud *cloud = &s_clouds[index];
   const SmokeWish *wish = &cloud->wish;
   const int step = IntMin(cloud->age / kPictureFrames, SmokePicture_Steps(wish->kind) - 1);
   if (cloud->step == step) return s_pixels[index];
   const SmokeShape shape = {.kind = wish->kind, .width = wish->width, .height = wish->height, .seed = wish->seed};
   SmokePicture_Draw(&shape, step, s_pixels[index]);
+  SmokeCover_Mark(ppu, wish, s_pixels[index]);
   cloud->step = (uint8)step;
   return s_pixels[index];
 }
@@ -136,6 +138,7 @@ void Smoke_HandOver(const Ppu *ppu) {
     const SmokeWish *wish = &s_clouds[i].wish;
     const int x = (int16)(wish->x - BG2HOFS_copy2) - kSmoke_FeetX, y = (int16)(wish->y - BG2VOFS_copy2) - kSmoke_FeetY;
     const PpuZbufType z = (PpuZbufType)(((FloorPriority(wish->floor) * 4 + 2) << 12) | (layer << 8) | (0x80 + row * kRowColors));
-    OtherLine_Picture(PlaceInOrder(wish), &(OtherPicture){.x = (int16)x, .y = (int16)y, .side = kSmoke_Side, .z = z, .pixels = PictureOf(i), .colors = s_colors});
+    OtherLine_Picture(PlaceInOrder(wish), &(OtherPicture){.x = (int16)x, .y = (int16)y, .side = kSmoke_Side, .z = z, .pixels = PictureOf(ppu, i), .colors = s_colors});
   }
+  OtherLine_KeepInFront(sort_sprites_offset_into_oam_buffer / 2, kLinkEntries * kEntryWords);
 }

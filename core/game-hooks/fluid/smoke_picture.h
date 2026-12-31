@@ -10,7 +10,7 @@ enum {
   // The feet stand here in the picture; below them the dust spreads over the ground.
   kSmoke_FeetX = kSmoke_Side / 2,
   kSmoke_FeetY = kSmoke_Side - 26,
-  kSmoke_Colors = 6,  // 0 is clear, 1 the outline, 5 the brightest
+  kSmoke_Colors = 5,  // 0 is clear, 1 the outline, 4 the brightest
 };
 
 typedef struct SmokeShape {
