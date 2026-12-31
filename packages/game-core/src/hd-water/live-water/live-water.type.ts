@@ -20,6 +20,7 @@ interface CoreColors {
 type DrawnBox = readonly [left: number, top: number, right: number, bottom: number];
 
 interface WaterScene {
+  area?: number;
   places: readonly WaterPlace[];
   mask: FrameMask;
   colors: CoreColors;
@@ -43,6 +44,21 @@ interface WaterLook {
   left: number;
   top: number;
   time: number;
+}
+
+interface JoinedWaterState {
+  window: Rect | null;
+  place: WaterPlace | null;
+  made: string;
+  version: number;
+  turn: number;
+  heights: readonly (Uint8Array | undefined)[];
+}
+
+interface JoinedWater {
+  isShown: () => boolean;
+  follow: (look: WaterLook) => { places: readonly WaterPlace[]; shores: readonly LandPlace[] };
+  rest: () => void;
 }
 
 interface LiveWater {
@@ -85,4 +101,4 @@ interface WaterAhead {
 type ViewMiddle = readonly [x: number, y: number];
 type TileBox = readonly [left: number, top: number, right: number, bottom: number];
 
-export type { CoreColors, DrawnBox, HeightSource, KnownPlace, LiveWater, PlaceNow, PlaceTiles, TileBox, ViewMiddle, WaterAhead, WaterLook, WaterScene };
+export type { CoreColors, DrawnBox, HeightSource, JoinedWater, JoinedWaterState, KnownPlace, LiveWater, PlaceNow, PlaceTiles, TileBox, ViewMiddle, WaterAhead, WaterLook, WaterScene };

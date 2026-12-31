@@ -113,6 +113,7 @@ interface LivePlace {
   scene: LightScene;
   words: Uint16Array;
   pictures: Uint16Array;
+  aboveWater?: Uint8Array;
 }
 
 interface FreshTiles {

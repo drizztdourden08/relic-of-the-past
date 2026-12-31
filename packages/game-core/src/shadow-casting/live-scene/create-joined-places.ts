@@ -17,6 +17,7 @@ import { changePlace } from './change-place';
 import { holdsGround } from './holds-ground';
 import { AHEAD_PX, KEPT_PLACES, LONGEST_WAIT_MS, LOOK_AHEAD_FRAMES, NO_AREA } from './live-scene.constants';
 import type { FreshTiles, JoinedPlaces, JoinedState, LivePlace, LiveView } from './live-scene.type';
+import { landHeights } from './land-heights';
 import { madePlace } from './made-place';
 import { joinedFrame } from './joined-frame';
 
@@ -62,6 +63,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     now.asked = null;
     anew.delete(area);
     known.set(area, place);
+    if (place.aboveWater) landHeights.set(area, place.aboveWater);
   };
 
   const look = (project: ShadowCastingProject, core: CoreLightFrame, beside: readonly number[]): void => {
@@ -76,8 +78,13 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     build();
   };
 
+  const forget = (area: number): void => {
+    known.delete(area);
+    landHeights.delete(area);
+  };
+
   const forgetFar = (wanted: readonly number[]): void => {
-    for (const area of known.keys()) if (known.size > KEPT_PLACES && !wanted.includes(area)) known.delete(area);
+    for (const area of known.keys()) if (known.size > KEPT_PLACES && !wanted.includes(area)) forget(area);
   };
 
   const lay = (view: LiveView, wanted: readonly number[]): void => {
@@ -103,7 +110,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   return {
     isThere: () => now.scene !== null && known.has(now.area),
     follow: (project, core, view, time) => {
-      if (now.project !== project) known.clear();
+      if (now.project !== project) [...known.keys()].forEach(forget);
       Object.assign(now, { project, area: core.area });
       const beside = placeSources.around(SEEN_BESIDE[renderer.quality() === 'low' ? 'near' : 'full'] + AHEAD_PX).filter((area) => project.screens[area]);
       look(project, core, beside);
@@ -115,7 +122,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     clear,
     drop: () => {
       clear();
-      known.clear();
+      [...known.keys()].forEach(forget);
       Object.assign(now, { asked: null, fresh: null });
     },
   };

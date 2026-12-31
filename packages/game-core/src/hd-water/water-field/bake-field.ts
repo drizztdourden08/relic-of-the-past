@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { rectShared } from '../../shadow-casting/joined-land';
 import { fitLayer } from '../../shadow-casting/gl-passes';
 import type { Box, GlPass, Layer } from '../../shadow-casting/gl-passes';
 import { TILE_PX } from '../../shadow-casting/area-tiles';
@@ -31,6 +32,13 @@ const bakeField = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: Wate
   const heights = nearestLayer(gl, width, height), found = nearestLayer(gl, width, height), mirror = nearestLayer(gl, width, height);
   const given = numberTexture(gl, ground.heights ? { data: ground.heights, width, height } : NO_HEIGHTS);
   passes.classes.run({ target: classes, box, textures: { u_words: words, u_atlas: atlas, u_kinds: kinds, u_natures: natures } });
+  for (const part of ground.parts?.slice(1) ?? []) {
+    const cut = rectShared({ left: 0, top: 0, right: width, bottom: height }, { left: part.left, top: part.top, right: part.left + part.width, bottom: part.top + part.height });
+    if (!cut) continue;
+    const own = numberTexture(gl, { data: part.kinds.classes, width: ENTRY_COUNT, height: 1 });
+    passes.classes.run({ target: classes, box, scissor: [cut.left, cut.top, cut.right - cut.left, cut.bottom - cut.top], textures: { u_words: words, u_atlas: atlas, u_kinds: own, u_natures: natures } });
+    gl.deleteTexture(own);
+  }
   for (let round = 0; round < JOIN_ROUNDS; round += 1) {
     const [from, to] = round % 2 === 0 ? [classes, half] : [half, classes];
     passes.join.run({ target: to, box, textures: { u_from: from.texture } });

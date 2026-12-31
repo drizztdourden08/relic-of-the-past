@@ -17,6 +17,7 @@ interface WaterGl {
   entries: WebGLTexture;
   palette: WebGLTexture;
   stamps: WebGLTexture;
+  kinds: WebGLTexture;
   ripples: Ripples | null;
   effects: WaterEffects;
   fields: Map<WaterGround, WaterField>;
