@@ -8,6 +8,7 @@
   "library.roms.description": "Importera en ROM och extrahera dess resurser.",
   "library.sprites.title": "Sprites",
   "library.sprites.description": "Bläddra bland extraherade HUD-, föremåls- och menybilder.",
+  "mods.description": "Installera, uppdatera, ordna och ta bort moddar.",
   "studios.label": "Studior",
   "studios.characters.title": "Karaktärsstudio",
   "studios.characters.description": "Importera, skapa och redigera spelarsprites.",
