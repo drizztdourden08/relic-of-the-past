@@ -9,6 +9,7 @@ import { startItemsOf } from '../world/fill/start-items-of';
 import { placementStatsOf } from '../world/fill/placement-stats';
 import { sweepPlacementSpheres } from '../world/fill/verify-placement';
 import { seedTwistsOf } from '../world/seed-twists';
+import { kindOfFlags } from './kind-of-flags';
 import { onlineHintsOf } from './online-hints-of';
 import {
   probeDeliverableNpcLocations, probeDeliverablePondLocations, probeDeliverableWorldLocations,
@@ -44,6 +45,14 @@ const withDefaults = (
 const itemOfScout = (input: ScoutsToPlacementInput, scout: ApNetworkItem): ItemKey =>
   (scout.player === input.slot ? input.idToItemKey(scout.item) : undefined) ?? FOREIGN_ITEM_KEY;
 
+const foreignKindsOf = ({ scouts, slot, idToLocationKey }: ScoutsToPlacementInput): Pick<Placement, 'foreignKinds'> => {
+  const rows = scouts.flatMap(({ location, player, flags }) => {
+    const key = player === slot ? undefined : idToLocationKey(location);
+    return key === undefined ? [] : [[key, kindOfFlags(flags)] as const];
+  });
+  return rows.length === 0 ? {} : { foreignKinds: Object.fromEntries(rows) };
+};
+
 const scoutsToPlacement = (input: ScoutsToPlacementInput): Placement => {
   const { scouts, slotData, idToLocationKey, fallbackSeed = '' } = input;
   const snapshot = snapshotOfSlot(slotData);
@@ -75,6 +84,7 @@ const scoutsToPlacement = (input: ScoutsToPlacementInput): Placement => {
     seed,
     medallions: world.options.medallions,
     locations: placed,
+    ...foreignKindsOf(input),
     ownItems: ownItemsOf(fillWorld),
     ...startItemsOf(fillWorld, 'server'),
     shopPrices,

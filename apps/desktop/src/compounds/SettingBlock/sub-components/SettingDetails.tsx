@@ -11,8 +11,9 @@ import type { BlockPartProps } from '../SettingBlock.type';
 
 const SettingDetails = ({ block, setting, onChange }: BlockPartProps) => {
   const t = useT();
-  const { places } = block;
+  const { places, fields: placeFields } = block;
   const fields = followingFields(block, setting);
+  if (fields === undefined && Object.keys(placeFields).length === 0) return null;
 
   return (
     <Disclosure size="sm" summary={t('compounds:setting-block.details')} defaultOpen={places.length <= OPEN_PLACE_LIMIT}>

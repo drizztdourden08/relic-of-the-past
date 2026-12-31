@@ -1050,5 +1050,19 @@
   "block.enemies.preset.packs": "Roedels",
   "block.enemies.preset.packs.help": "Elke kamer zit vol met één nieuwe soort.",
   "block.enemies.preset.heavy": "Zwaar gezelschap",
-  "block.enemies.preset.heavy.help": "Vooral soldaten en grote vijanden, en de sleutels wisselen van drager."
+  "block.enemies.preset.heavy.help": "Vooral soldaten en grote vijanden, en de sleutels wisselen van drager.",
+  "block.tracker": "Wat de tracker vertelt",
+  "block.tracker.help": "Hoeveel deze seed de tracker laat zeggen. De speler kan alleen minder kiezen.",
+  "block.tracker.tells": "De tracker vertelt",
+  "block.tracker.tells.everything": "Alles",
+  "block.tracker.tells.revealed": "Wat onthuld is",
+  "block.tracker.tells.kinds": "Alleen de soort",
+  "block.tracker.tells.places": "Alleen de plekken",
+  "block.tracker.tells.counts": "Alleen hoeveel",
+  "block.tracker.tells.everything.help": "De speler beslist. Alle voorwerpen kunnen getoond worden.",
+  "block.tracker.tells.revealed.help": "Voorwerpen die je vond, zag of hoorde noemen, met naam en plaatje.",
+  "block.tracker.tells.kinds.help": "Gevonden voorwerpen met naam. Wat je zag of hoorde alleen als belangrijk, nuttig of iets anders.",
+  "block.tracker.tells.places.help": "De checks en of ze open of gedaan zijn, nooit een voorwerp.",
+  "block.tracker.tells.counts.help": "Hoeveel checks er in elk gebied over zijn. Geen namen en niet wat bereikbaar is.",
+  "block.tracker.preview.locked": "Het spoilerlogboek blijft dicht tot het doel is bereikt."
 }

@@ -306,5 +306,8 @@
   "sprite-picker.group": "Sprite-Gruppe",
   "setting-block.details": "Einzelheiten",
   "setting-block.place": "Ort",
-  "setting-block.shared": "Eine Einstellung für alle Orte"
+  "setting-block.shared": "Eine Einstellung für alle Orte",
+  "tracker.kind.important": "Etwas Wichtiges",
+  "tracker.kind.useful": "Etwas Nützliches",
+  "tracker.kind.other": "Etwas anderes"
 }

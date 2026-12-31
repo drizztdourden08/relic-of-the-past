@@ -2,8 +2,9 @@
 export { FLAT_FRAG } from './flat-frag';
 export { FOOT_FRAG } from './foot-frag';
 export { GROUND_FIELD_FRAG } from './field-frag';
-export { HIGH_FRAG } from './high-frag';
+export { highFrag } from './high-frag';
 export { LAND_FRAG } from './land-frag';
 export { SHOW_FRAG } from './show-frag';
 export { SORT_FRAG } from './sort-frag';
-export { TUFT_FRAG } from './tuft-frag';
+export { PRESS_FRAG } from './press-frag';
+export { tuftFrag } from './tuft-frag';

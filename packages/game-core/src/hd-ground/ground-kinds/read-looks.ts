@@ -12,7 +12,9 @@ const readLooks = (tiles: AreaTiles): TileLook[] => {
   const known = new Map<number, TileLook>();
   const lookOf = (word: number): TileLook => {
     const row = ((word >> PALETTE_SHIFT) & PALETTE_ROW_MASK) * ROW_COLORS;
-    const look = known.get(word) ?? tileLook(tileOf(word).pixels.map((pixel) => (pixel ? row + pixel : 0)), facts);
+    const before = known.get(word);
+    if (before) return before;
+    const { pixels, hash } = tileOf(word), look = { hash, ...tileLook(pixels.map((pixel) => (pixel ? row + pixel : 0)), facts) };
     known.set(word, look);
     return look;
   };

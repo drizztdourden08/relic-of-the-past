@@ -53,7 +53,7 @@ const groupRecursive = (checks: CheckRecord[], depth: number, pass: GroupingPass
       key: `${dim}:${label}`,
       label,
       children: isLeaf ? [] : groupRecursive(groupChecks, depth + 1, pass),
-      checks: isLeaf ? groupChecks : [],
+      checks: isLeaf && run?.hidesPlaces !== true ? groupChecks : [],
       stats: computeStats(groupChecks, statuses),
     });
   }
