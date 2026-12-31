@@ -18,7 +18,7 @@ const SEED_WAIT_MS = 30_000;
 
 const LINE_LOST = 1006;
 
-const GREETING_KEYS = ['serverUrl', 'slotName', 'roomInfo', 'connected', 'scouts'] as const;
+const GREETING_KEYS = ['serverUrl', 'slotName', 'roomInfo', 'names', 'connected', 'scouts'] as const;
 
 const ROOM_FREE: RoomCheck = { why: null, kept: null };
 
