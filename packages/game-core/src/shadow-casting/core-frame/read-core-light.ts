@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { callPtr } from '../../bridge/wasm-call';
-import { HEADER, HEADER_WORDS, MIST_OVERLAYS, RAIN_OVERLAY } from './core-frame.constants';
+import { FULL_BRIGHTNESS, HEADER, HEADER_WORDS, MIST_OVERLAYS, OVERLAY_BYTE, RAIN_OVERLAY } from './core-frame.constants';
 import type { CoreLightFrame } from './core-frame.type';
 import { isBlackPicture } from './is-black-picture';
 import { landsOf } from './lands-of';
@@ -21,11 +21,13 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     nextTiles: (area) => readNextTiles(header, area),
     stage: at('stage'),
     isRaining: at('overlay') === RAIN_OVERLAY,
+    hasRainLayer: (at('overlay') & OVERLAY_BYTE) === RAIN_OVERLAY,
     isMisty: MIST_OVERLAYS.has(at('overlay')),
     hasPendant: at('pendants') !== 0,
     isFresh: at('isFresh') !== 0,
     isBlack: isBlackPicture(heap, at),
     isDark: at('brightness') === 0,
+    brightness: Math.min(1, at('brightness') / FULL_BRIGHTNESS),
     mainModule: at('mainModule'),
     submodule: at('submodule'),
     area: at('area'),

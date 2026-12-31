@@ -11,6 +11,7 @@ import { leaveOpen } from './leave-open';
 import { ownThings } from './own-things';
 import { profileOfThing } from './profile-of-thing';
 import type { ThingWork } from './snow-things.type';
+import { standFree } from './stand-free';
 import { thingRules } from './thing-rules';
 
 const dressThing = (work: ThingWork, found: FoundObject, number: number): void => {
@@ -27,7 +28,10 @@ const dressThings = (draft: SnowDraft): void => {
   const work: ThingWork = { draft, owners: new Int16Array(draft.sorts.length).fill(-1), rules: thingRules(draft) };
   ownThings(work);
   for (const [number, found] of draft.found.entries()) dressThing(work, found, number);
-  for (const found of draft.found) leaveOpen(work, found);
+  for (const found of draft.found) {
+    leaveOpen(work, found);
+    standFree(work, found);
+  }
 };
 
 export { dressThings };

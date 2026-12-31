@@ -14,6 +14,16 @@ interface Body {
   parts: readonly LightPart[];
 }
 
+interface NamedFigure {
+  of: string;
+  key: string;
+  x: number;
+  y: number;
+  lastSeen: number;
+}
+
+type FigureNames = (bodies: readonly Body[], frame: LightParts, time: number) => Body[];
+
 interface WholeBody {
   cast: CoreCast;
   at: number;
@@ -50,4 +60,4 @@ interface FlashGuard {
   forget: (key: string) => void;
 }
 
-export type { Body, Burning, FlashGuard, ShineIn, SourceFrame, WholeBody };
+export type { Body, Burning, FigureNames, FlashGuard, NamedFigure, ShineIn, SourceFrame, WholeBody };
