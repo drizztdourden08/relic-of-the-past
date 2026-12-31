@@ -64,6 +64,7 @@ interface RoomLook {
 
 interface LightFrame {
   picture: TexImageSource;
+  isClean?: boolean;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
   goesOn?: boolean;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];

@@ -14,6 +14,7 @@ import { disarmPrizeShuffle } from '../prize-shuffle';
 import { disarmDungeonItemGrants } from '../dungeon-item-grants';
 import { clearSessionDialogue } from '../session-dialogue';
 import { clearGroveGames } from '../grove-games';
+import { holdSeedPalace } from '../seed-palace/hold-seed-palace';
 import { clearTellers } from '../tellers';
 import { stopTelling } from '../told';
 import { clearGearIcons } from '../gear-icons';
@@ -44,6 +45,7 @@ const disarmSession = (): void => {
   disarmItemBehavior();
   clearGroveGames();
   clearTellers();
+  holdSeedPalace(false);
   stopTelling();
   clearGearIcons();
   clearQuiverIcon();

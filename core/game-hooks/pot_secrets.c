@@ -7,6 +7,7 @@
 // that hold nothing, and the memory of a pot is its place in that list. With the gate clear or no pot
 // of the room in the table the game's own list is handed back.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "minigames/seed_tables.h"
 #include "pot_secrets.h"
 
@@ -33,7 +34,7 @@ void WasmClearSeedPots(void) {
 
 EMSCRIPTEN_KEEPALIVE
 int WasmAddSeedPot(int room, int pos, int secret) {
-  if (g_count >= kMostPots || room < 0 || pos < 0 || pos >= 0x8000 || secret < 0 || secret > 0xff) return 0;
+  if (g_count >= kMostPots || room < 0 || pos < 0 || pos >= 0x8000 || secret < 0 || secret > 0xff) return SeedRefusal_Tell(kSeedTable_Pots);
   g_pots[g_count++] = (SeedPot){(uint16)room, (uint16)pos, (uint8)secret};
   return 1;
 }
