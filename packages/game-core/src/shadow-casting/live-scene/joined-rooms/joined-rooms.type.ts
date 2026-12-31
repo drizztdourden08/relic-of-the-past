@@ -55,6 +55,7 @@ interface JoinedRooms {
 interface RoomsNow {
   rooms: readonly KeptRoom[];
   window: Rect | null;
+  wished: Rect | null;
   scene: LightScene | null;
   mark: string;
   laid: readonly LightScene[];

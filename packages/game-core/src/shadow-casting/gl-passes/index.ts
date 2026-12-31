@@ -14,6 +14,7 @@ export type { Box, GlPass, Layer, PassRun, PassTarget } from './gl-pass.type';
 export { FIELD_STEP_MS, PASS_LABEL, QUAD_STRIP } from './gl-passes.constants';
 export { LAMPS_FRAG } from './lamps-frag';
 export { LIVE_FRAG } from './live-frag';
+export { copyMoved } from './copy-moved';
 export { movedLayer } from './moved-layer';
 export { openCanvas } from './open-canvas';
 export { pictureFrag } from './picture-frag';

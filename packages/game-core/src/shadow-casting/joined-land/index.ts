@@ -11,4 +11,5 @@ export { rectMoved } from './rect-moved';
 export { rectOfPiece } from './rect-of-piece';
 export { rectShared } from './rect-shared';
 export { rectsWithout } from './rects-without';
+export { windowInTime } from './window-in-time';
 export { windowOver } from './window-over';

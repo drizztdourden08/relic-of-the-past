@@ -84,6 +84,7 @@ type ShadowQuality = 'high' | 'low';
 interface ShadowRenderer {
   setScenes: (scenes: readonly LightScene[]) => void;
   setJoined: (land: JoinedLand | null) => void;
+  prepareJoined: (land: Pick<JoinedLand, 'window' | 'isInside'>) => boolean;
   quality: () => ShadowQuality;
   prepareScene: (scene: LightScene) => void;
   changeScene: (before: LightScene, now: LightScene, part: PixelPart) => void;

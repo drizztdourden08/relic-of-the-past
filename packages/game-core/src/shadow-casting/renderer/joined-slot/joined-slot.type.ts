@@ -16,6 +16,17 @@ interface JoinedSources {
   added: Layer | null;
 }
 
+interface LayerCopy {
+  copy: Layer;
+  stamp: number;
+}
+
+interface LayerToMove {
+  layer: Layer;
+  sort: 'heights' | 'colors';
+  halves?: number;
+}
+
 interface JoinedSlot extends SceneSlot {
   window: Rect | null;
   isInside: boolean;
@@ -25,8 +36,10 @@ interface JoinedSlot extends SceneSlot {
   waiting: readonly Rect[];
   baked: SceneSlot['baked'];
   lit: Record<SkyLayer | 'lamps', Rect | null>;
-  spares: Map<string, Layer>;
+  spares: Map<string, Layer[]>;
+  ahead: { window: Rect; copies: Map<Layer, LayerCopy> } | null;
+  stamps: WeakMap<Layer, number>;
   panes: Map<LightScene, WebGLTexture>;
 }
 
-export type { JoinedSlot, JoinedSources, SkyLayer };
+export type { JoinedSlot, JoinedSources, LayerCopy, LayerToMove, SkyLayer };

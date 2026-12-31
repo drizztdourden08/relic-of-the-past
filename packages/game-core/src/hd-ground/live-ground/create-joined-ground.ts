@@ -61,9 +61,10 @@ const createJoinedGround = (): JoinedGrounds => {
       store.take(parts);
       store.keep(wanted);
       const cut = step(core, beside);
-      now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'ground', now.window);
+      const seen: Rect = { left, top, right: left + core.mask.width, bottom: top + core.mask.height };
+      now.window = windowOver(seen, 'ground', now.window);
       const window = now.window, joined: JoinedGround = {
-        window,
+        window, seen,
         parts: store.places().flatMap((place) => {
           const palette = place.key === core.area ? colors.palette : palettes.get(place.key);
           return palette && wanted.includes(place.key) ? [{ ...place, palette }] : [];

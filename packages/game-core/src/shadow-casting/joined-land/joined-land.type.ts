@@ -22,4 +22,10 @@ interface JoinedLand {
 
 type LandReach = 'full' | 'near' | 'rainGround' | 'ground' | 'puddles' | 'water' | 'woods';
 
-export type { JoinedLand, LandPiece, LandReach, Rect };
+interface WindowWish {
+  reach: LandReach;
+  world?: number;
+  isReady: (window: Rect) => boolean;
+}
+
+export type { JoinedLand, LandPiece, LandReach, Rect, WindowWish };

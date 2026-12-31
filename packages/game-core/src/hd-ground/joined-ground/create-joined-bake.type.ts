@@ -1,5 +1,4 @@
 /* @layer bridge-wasm @kind types */
-import type { Layer } from '../../shadow-casting/gl-passes';
 import type { Rect } from '../../shadow-casting/joined-land';
 import type { BakeRule, GroundBake, GroundPlace } from '../ground-bake';
 import type { JoinedGround } from './joined-ground.type';
@@ -15,23 +14,30 @@ interface JoinedState {
   laid: ReadonlyMap<number, Pick<GroundPlace, 'ground' | 'version'>>;
   jobs: BakeJob[];
   isWhole: boolean;
-  spares: Map<string, Layer>;
+  other: GroundBake | null;
+  ahead: { window: Rect; steps: (() => void)[] } | null;
 }
 
 interface LaidParts extends Pick<JoinedState, 'laid'> {
   gl: WebGL2RenderingContext;
   bake: GroundBake;
-  hasMoved: boolean;
 }
 
-interface BakeMove extends Pick<JoinedState, 'spares'> {
+interface BakeMove {
   gl: WebGL2RenderingContext;
+  from: GroundBake;
+  to: GroundBake;
+  before: Rect;
+}
+
+interface ShownBakeNow {
   bake: GroundBake;
+  window: Rect;
 }
 
 interface JoinedBake {
-  follow: (joined: JoinedGround) => GroundBake | null;
+  follow: (joined: JoinedGround) => ShownBakeNow | null;
   dispose: () => void;
 }
 
-export type { BakeJob, BakeMove, JoinedBake, JoinedState, LaidParts };
+export type { BakeJob, BakeMove, JoinedBake, JoinedState, LaidParts, ShownBakeNow };
