@@ -18,6 +18,7 @@ const worldFromPlacement = (
     : { ...stats.darkRooms, requireLight: false };
   const { world } = buildFillWorld({
     isFinished: true,
+    pricesAskHeld: true,
     keyDropShuffle: stats.keyDropShuffle,
     includeNpcChecks: stats.includeNpcChecks,
     includeWorldItems: stats.includeWorldItems,
