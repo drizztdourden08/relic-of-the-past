@@ -81,6 +81,10 @@ Real-time game UI state, updated every frame by the ui-bridge polling loop. `_se
 Who the app is signed in as, on the shared accounts. One store, because two surfaces read it at once: the account card (sign in, the code, sign out) and the bug report forms (the reporter line, and whether an email is asked). `refresh` runs at boot and after every sign-in or sign-out. A token the site revoked reads as signed out on the next refresh. `userCode` is the code to type on the site while waiting, `null` otherwise. `signIn` opens the confirm page on the given site, or on the Sanctuary when none is given. The sign in itself runs on the Brock secrets module's sign-in store (`useSignInStore`); this store adds the account the site answers with.
 `useHubShowFlags` turns it into the app's one show flag, `signedIn`, for `<BrockApp showFlags>`, and refreshes the session once at start so the flag is right before the Hookshop opens. `signedIn` means the state is signed in and the account is known; while a sign in waits on the browser it is false.
 
+## apps/desktop/src/stores/pack-review-store/
+
+How many packs wait for a review, for an account with the review right. The app asks ten seconds after the start and then every six hours, never while a game loads. `store:packReviews` first reads the rights of the account and asks for the queue only when it has the right. Every error counts as nothing waiting, and none of them touches the sign in. With the switch off only the right is read, so the switch stays in the list.
+
 ## apps/desktop/src/stores/hookshop-catalog/
 
 The Hookshop's home page and its whole catalogue, loaded together once signed in. It is a store because every Hookshop page reads it and only one page is mounted at a time, so a state kept in a page would load again on each move between pages. `loaded` says the answer is in, and a page asks for a load only when it is neither loaded nor loading. `clear` runs when the account signs out and bumps `generation`, so an answer that arrives after the sign out is dropped.

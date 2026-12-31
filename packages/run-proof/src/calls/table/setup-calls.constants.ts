@@ -19,6 +19,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetGroveBallRules', 'WasmSetGroveGames', 'WasmSetGrovePotRules', 'WasmSetGrovePrizeEvery', 'WasmSetHarmRules', 'WasmSetHostGateWord',
   'WasmSetJapaneseGraphic', 'WasmSetMazeFinds', 'WasmSetMazeMoves', 'WasmSetMazeRace', 'WasmSetMazeTiles', 'WasmSetMedallionGates',
   'WasmSetMinigameChests', 'WasmSetMinigameItem', 'WasmSetMinigameList', 'WasmSetMinigamePrices', 'WasmSetMinigamePrizeOverride',
+  'WasmSetModHooks', 'WasmSetModSprite',
   'WasmSetNpcGrantOverride', 'WasmSetNpcGrantSpriteOverride', 'WasmSetOneHit', 'WasmSetOpenStart', 'WasmSetOpenWorld', 'WasmSetOriginalQuirks',
   'WasmSetPalaceGateOpen', 'WasmSetPlayTogether', 'WasmSetPondAwardMessage', 'WasmSetPondClosedMessage', 'WasmSetPondDemandLines',
   'WasmSetPondPrize', 'WasmSetPondThrow', 'WasmSetProgressiveIndependent', 'WasmSetProgressiveTiers', 'WasmSetRetroBow', 'WasmSetRetroShelf',

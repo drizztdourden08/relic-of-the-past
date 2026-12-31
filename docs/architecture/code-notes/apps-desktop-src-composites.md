@@ -9,7 +9,7 @@ A vertical stack with the icon on top and the digits below, with no absolute pos
 
 ## apps/desktop/src/composites/HudCurrentItem/
 
-The equipped item inside a bordered item box: the eight tile frame (corners, top, sides, bottom) around a black interior, with the 16 by 16 item sprite centred. The box is 4 by 4 tiles (32 SNES pixels): a one tile border round a 2 by 2 interior. The black fill is inset 0.8 tiles from each edge. `itemId` is the equipped slot id (1 to 20) and `itemValue` the slot's inventory value, its upgrade tier (see `getSlotSprite`).
+The equipped item inside a bordered item box: the eight tile frame (corners, top, sides, bottom) around a black interior, with the 16 by 16 item sprite centred. The box is 4 by 4 tiles (32 SNES pixels): a one tile border round a 2 by 2 interior. The black fill is inset 0.8 tiles from each edge. `itemId` is the equipped slot id (1 to 20) and `itemValue` the slot's inventory value, its upgrade tier (see `getSlotSprite`). For the bottle slot the value is what the bottle holds: the save keeps the number of the chosen bottle there, so `HudView` looks the contents up first (`boxedItem`).
 
 ## apps/desktop/src/composites/HudGlyph/
 

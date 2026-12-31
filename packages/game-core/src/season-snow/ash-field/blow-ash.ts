@@ -6,7 +6,8 @@ import type { AshState } from './ash-field.type';
 import { liftAsh } from './lift-ash';
 import { isSheltered } from './is-sheltered';
 
-const blowAsh = (state: AshState, { view, windAt }: FieldStep): void => {
+const blowAsh = (state: AshState, { view, windAt, isWet }: FieldStep): void => {
+  if (isWet) return;
   const { dice, land, specks } = state;
   for (let look = 0; look < WIND.looks; look += 1) {
     const x = Math.floor(view.left + dice() * view.width), y = Math.floor(view.top + dice() * view.height);

@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { RoomLight } from '@rotp/game-data';
+import { lightSwitches } from '../../light-switches';
+import { withoutFire } from '../../real-fire';
 import type { AreaTiles } from '../area-tiles';
 import { emptyDraft, faceSteps, groundHeights, packScene, withSlopes } from '../height-scene';
 import type { BaseStep, GroundBase } from '../height-scene';
@@ -9,6 +11,7 @@ import { doorPixels } from './door-pixels';
 import { floorUnder } from './floor-under';
 import { flameLamps } from './flame-lamps';
 import { floorLift } from './floor-lift';
+import { forgeLamps } from './forge-lamps';
 import { glassPixels } from './glass-pixels';
 import { hangWalks } from './hang-walks';
 import { keepWalls } from './keep-walls';
@@ -17,8 +20,10 @@ import { keepDoorways } from './keep-doorways';
 import { levelDoorways } from './level-doorways';
 import { longerPosts } from './longer-posts';
 import { darkOpenings } from './dark-openings';
+import { findFigures } from './find-figures';
 import { markFires } from './mark-fires';
 import { markOverhangs } from './mark-overhangs';
+import { markFigures } from './mark-figures';
 import { markRoof } from './mark-roof';
 import { markStandingFeet } from './mark-standing-feet';
 import { openLedges } from './open-ledges';
@@ -36,9 +41,11 @@ import type { GlassPixel, RoomLevels, RoomSources, RoomStep, RoomWork } from './
 import { roomOpenness } from './room-openness';
 import { roomWindows } from './room-windows';
 import { shownTiles } from './shown-tiles';
+import { shapeFigures } from './shape-figures';
 import { surroundPixels } from './surround-pixels';
 import { underWalks } from './under-walks';
 import { withStanding } from './with-standing';
+import { withoutFigures } from './without-figures';
 
 const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomStep => () => {
   const { tiles, shown, kinds, lights, added, fix } = work, surround = surroundPixels(tiles, fix.surround ?? []);
@@ -53,13 +60,15 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, colorAt)];
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
   const floor = floorUnder(tiles, shown, levels.isStanding);
-  markStandingFeet(draft.feet, levels, floor);
+  const figures = findFigures(tiles, shown.words, levels.isStanding);
+  markStandingFeet(draft.feet, { ...levels, isStanding: withoutFigures(levels.isStanding, figures) }, floor);
+  markFigures(draft.feet, figures);
   const shade = overhangShade(levels);
   markOverhangs(draft.water, shade, draft.feet);
   markFires(draft.glow, lights.filter(isFire).flatMap(pixelsOf));
-  const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...addedLamps(added, kinds)];
+  const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds), ...addedLamps(added, kinds)];
   const reaching = lampsOverLedges(lamps, levels), gain = reachGain(lamps, reaching, levels);
-  const packed = packScene(draft, openLedges(base), reaching), lift = floorLift(shade, levels) / (1 + LEDGE_LAMP.dims * gain);
+  const packed = packScene(draft, underWalks(shapeFigures(openLedges(base), levels, figures), levels), reaching), lift = floorLift(shade, levels) / (1 + LEDGE_LAMP.dims * gain);
   return { scene: { ...packed, lift, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
 };
 
@@ -92,7 +101,9 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
   return known && isKnown ? packStep(work, levels, known) : heightStep(work, levels);
 };
 
-const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep =>
-  () => levelStep({ tiles, shown: shownTiles(tiles), ...sources }, known);
+const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep => () => {
+  const clean = lightSwitches.realFire ? withoutFire(tiles) : tiles;
+  return levelStep({ tiles: clean, shown: shownTiles(clean), ...sources }, known);
+};
 
 export { roomSceneInSteps };
