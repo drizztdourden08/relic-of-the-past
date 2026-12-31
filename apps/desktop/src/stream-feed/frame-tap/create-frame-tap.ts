@@ -23,7 +23,7 @@ const createFrameTap = (port: FeedPort): FrameTap => {
     const glow = glowFrameNow();
     if (glow === null || glow.serial === state.glowSerial) return;
     state.glowSerial = glow.serial;
-    post(BINARY_KIND.clean, glow);
+    post(BINARY_KIND.clean, wholeFrame(glow, true));
   };
   const onBeat = (): void => {
     const drawn = wasmStreamFrame();

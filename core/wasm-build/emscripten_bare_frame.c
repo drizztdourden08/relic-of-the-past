@@ -54,7 +54,7 @@ int WasmRenderBareFrame(void) {
   uint16 *hud = &g_zenv.vram[word_7E0219];
   memcpy(kept, hud, sizeof(kept));
   for (int i = 0; i < kBareHudTiles; i++) hud[i] = kBareEmptyTile;
-  DrawOriginalPicture(g_bare_frame_buf, pitch);
+  DrawOriginalPicture(g_bare_frame_buf, pitch, 0);
   memcpy(hud, kept, sizeof(kept));
   return (int)(uintptr_t)g_bare_frame_buf;
 }

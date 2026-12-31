@@ -31,22 +31,24 @@ static bool EnsureOriginalFrameBuffer(size_t size) {
 }
 
 // The effects are as before when this returns.
-void DrawOriginalPicture(uint8 *pixels, size_t pitch) {
-  uint8 light = g_light_scene_flags, weather = HdWeather_Swap(0);
+void DrawOriginalPicture(uint8 *pixels, size_t pitch, uint32 more_flags) {
+  uint16 light = g_light_scene_flags;
+  uint8 weather = HdWeather_Swap(0);
   g_light_scene_flags = 0;
-  ZeldaDrawPpuFrame(pixels, pitch, g_ppu_render_flags);
+  ZeldaDrawPpuFrame(pixels, pitch, g_ppu_render_flags | more_flags);
   g_light_scene_flags = light;
   HdWeather_Swap(weather);
 }
 
-// Buffer pointer in the layout of the drawn picture with tight rows.
+// Buffer pointer in the layout of the drawn picture with tight rows. |clean| leaves out the HUD and the sprites, for the
+// blurred frame around a wide picture (emscripten_clean_frame.c). Both share the buffer, so read one before asking for the other.
 EMSCRIPTEN_KEEPALIVE
-int WasmRenderOriginalFrame(void) {
+int WasmRenderOriginalFrame(int clean) {
   int render_scale = PpuGetCurrentRenderScale(g_zenv.ppu, g_ppu_render_flags);
   size_t pitch = (size_t)(g_snes_width * render_scale) * kBytesPerPixel;
   if (!EnsureOriginalFrameBuffer(pitch * (size_t)(g_snes_height * render_scale))) return 0;
 
-  DrawOriginalPicture(g_original_frame_buf, pitch);
+  DrawOriginalPicture(g_original_frame_buf, pitch, clean ? kPpuRenderFlags_NoBG3 | kPpuRenderFlags_NoSprites : 0);
   return (int)(uintptr_t)g_original_frame_buf;
 }
 
