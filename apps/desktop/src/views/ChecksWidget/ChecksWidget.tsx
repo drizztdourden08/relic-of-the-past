@@ -4,6 +4,7 @@ import { ChecksTracker } from '@app/compounds/ChecksTracker';
 import { useTrackerPresenceStore } from '@app/stores/tracker-presence-store';
 import { useTrackerData } from '../../hooks/useTrackerData';
 import { GoalLine } from './sub-components/GoalLine';
+import { TellsSwitch } from './sub-components/TellsSwitch';
 import { useStickyHeader } from './behavior/useStickyHeader';
 import { useTrackerPath } from './behavior/useTrackerPath';
 
@@ -40,7 +41,12 @@ const ChecksWidgetContent = () => {
       expandedGroups={expandedGroups}
       onToggleGroup={toggleGroup}
       stickyHeader={stickyHeader}
-      notice={<GoalLine />}
+      notice={(
+        <>
+          <TellsSwitch />
+          <GoalLine />
+        </>
+      )}
       path={path}
     />
   );

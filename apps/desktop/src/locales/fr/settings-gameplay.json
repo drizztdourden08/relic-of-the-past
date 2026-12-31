@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Les trackers, les notifications et le menu pause affichent les noms des packs de noms de ce profil, quand un nom existe dans la langue de l'application. Désactivé affiche les noms habituels.",
   "section.extra-games.title": "Nouveaux jeux",
   "grove-games.label": "Jeux dans la clairière",
-  "grove-games.description": "Deux nouveaux jeux là où jouait le garçon à la flûte, une fois la flûte éveillée : son père a un ballon pour vous dans le Monde de la Lumière, et la brute cache son ami dans le Monde des Ténèbres. Dans une seed, les options du randomizer décident."
+  "grove-games.description": "Deux nouveaux jeux là où jouait le garçon à la flûte, une fois la flûte éveillée : son père a un ballon pour vous dans le Monde de la Lumière, et la brute cache son ami dans le Monde des Ténèbres. Dans une seed, les options du randomizer décident.",
+  "tracker-hides.label": "Cacher les objets non découverts",
+  "tracker-hides.description": "Le suivi montre un objet dès que le jeu vous en a parlé. Désactivé, il montre ce que contient chaque check d'une seed.",
+  "tracker-hides-to.label": "Ce qui reste visible",
+  "tracker-hides-to.description": "Ce que le suivi dit pendant qu'il cache les objets non découverts."
 }

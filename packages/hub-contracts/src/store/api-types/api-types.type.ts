@@ -14,7 +14,7 @@ type ItemResponse = {
 };
 
 type AuthorResponse = {
-  author: Person & { avatarUrl: string | null; joinedAt: number; installs: number; ratingCount: number; ratingAverage: number | null };
+  author: Person & { joinedAt: number; installs: number; ratingCount: number; ratingAverage: number | null };
   items: ItemCardView[];
 };
 

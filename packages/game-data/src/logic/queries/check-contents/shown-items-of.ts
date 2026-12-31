@@ -11,6 +11,7 @@ const isUnknown = (id: string, run?: RunContext): boolean =>
 
 const shownItemsOf = (params: ShownItemsParams): (ItemId | undefined)[] => {
   const { check, run, override, receipt, expand = false } = params;
+  if (run?.hidesItems === true) return [undefined];
   if (override !== undefined) return [override];
   const recorded = recordedItemOf(check.id, run);
   if (recorded !== undefined) return [recorded];

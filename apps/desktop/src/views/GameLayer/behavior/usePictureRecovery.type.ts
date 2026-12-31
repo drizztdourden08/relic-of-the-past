@@ -8,6 +8,8 @@ interface PictureRecoveryParams {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  groundCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  seasonCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   waterCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   weatherCanvasRef: React.RefObject<HTMLCanvasElement | null>;
 }

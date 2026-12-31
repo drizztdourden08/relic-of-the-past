@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4AF, 0xF4D4-0xF4D7, 0xF4EA-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4AF, 0xF4EA-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -195,6 +195,12 @@
 #define SRM_TELLER 0xF4C8
 #define SRM_TELLER_COUNT 12
 
+// ─── 0xF4D4-0xF4D7: game_time.c, the time that has passed in this file's world ───
+// A 32-bit count, little-endian, a thousand units an hour of the game's day. The host counts and writes it
+// for the calendar of the seasons and the light. Zero on a file that never ran with a calendar.
+#define SRM_GAME_TIME 0xF4D4
+#define SRM_GAME_TIME_COUNT 4
+
 // ─── 0xF4D8-0xF4DA: flight/flight_rules.c, where the bird may bring the player back to ───
 // SRM_FLIGHT_BEEN: one bit per landing place he has been to, a byte per world, the Light World first.
 // SRM_FLIGHT_DARK_SEEN: 1 once he has stood in the Dark World. Only written while a seed asks for it.
@@ -287,8 +293,10 @@ _Static_assert(SRM_GROVE_TRIES >= SRM_GROVE_WON + SRM_GROVE_WON_COUNT && SRM_GRO
                "the bytes of the games in the grove overlap each other");
 _Static_assert(SRM_TELLER >= SRM_GROVE_RESULTS_READ + SRM_GROVE_RESULTS_READ_COUNT,
                "what the fortune tellers sold overlaps the games in the grove");
-_Static_assert(SRM_FLIGHT_BEEN >= SRM_TELLER + SRM_TELLER_COUNT && SRM_FLIGHT_DARK_SEEN >= SRM_FLIGHT_BEEN + SRM_FLIGHT_BEEN_COUNT,
-               "the bytes of the flights overlap what the fortune tellers sold or each other");
+_Static_assert(SRM_GAME_TIME >= SRM_TELLER + SRM_TELLER_COUNT,
+               "the game time overlaps what the fortune tellers sold");
+_Static_assert(SRM_FLIGHT_BEEN >= SRM_GAME_TIME + SRM_GAME_TIME_COUNT && SRM_FLIGHT_DARK_SEEN >= SRM_FLIGHT_BEEN + SRM_FLIGHT_BEEN_COUNT,
+               "the bytes of the flights overlap the game time or each other");
 _Static_assert(SRM_ONE_HIT_SECONDS >= SRM_FLIGHT_DARK_SEEN + 1,
                "the wait of the one hit overlaps the bytes of the flights");
 _Static_assert(SRM_TRAPS_WAITING >= SRM_ONE_HIT_SECONDS + 2 && SRM_TRAP_HELD >= SRM_TRAPS_WAITING + SRM_TRAPS_WAITING_COUNT && SRM_TRAP_SENT > SRM_TRAP_HELD && SRM_TRAP_SENT_AT > SRM_TRAP_SENT,

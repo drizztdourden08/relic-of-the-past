@@ -40,9 +40,14 @@ interface SourceFrame {
   night: number;
 }
 
+interface ShineIn {
+  entities: EntityLights;
+  isDark: boolean;
+}
+
 interface FlashGuard {
   limit: (kind: LightKind | undefined, key: string, time: number, isCalm: boolean) => number;
   forget: (key: string) => void;
 }
 
-export type { Body, Burning, FlashGuard, SourceFrame, WholeBody };
+export type { Body, Burning, FlashGuard, ShineIn, SourceFrame, WholeBody };

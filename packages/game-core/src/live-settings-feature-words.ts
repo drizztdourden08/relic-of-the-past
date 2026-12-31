@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
+import { palaceInPlay } from './seed-palace';
 import type { GameSettings } from '@rotp/features';
-import { BUNDLE_FIXES, controlSchemeOf, extraDungeonOn, hostDrawnHud } from '@rotp/features';
+import { BUNDLE_FIXES, controlSchemeOf, hostDrawnHud } from '@rotp/features';
 import { effectiveFeatureIds } from './live-settings-gate';
 import { rendersWide } from './ratio-capability';
 import { offscreenEnemyMode } from './settings';
@@ -41,7 +42,7 @@ const buildFeatureWords = (s: GameSettings): { features1: number; features2: num
   let f2 = fixBits | wideViewBits(s, effective);
   if (modernControlsWanted(s)) f2 |= FEATURES2_FLAGS.modernControls;
   if (hostMenuWanted(s)) f2 |= FEATURES2_FLAGS.hostMenu;
-  if ((s.allowDiving && !s.vanillaSafe) || extraDungeonOn(s)) f2 |= FEATURES2_FLAGS.allowDiving;
+  if ((s.allowDiving && !s.vanillaSafe) || palaceInPlay(s)) f2 |= FEATURES2_FLAGS.allowDiving;
   return { features1, features2: f2 | switchBits(effective) };
 };
 

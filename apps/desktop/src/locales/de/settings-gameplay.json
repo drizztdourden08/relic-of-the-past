@@ -196,5 +196,9 @@
   "names-in-trackers.description": "Tracker, Benachrichtigungen und das Pausenmenü zeigen die Namen aus den Namenspaketen dieses Profils, wenn es einen Namen in der Sprache der App gibt. Aus zeigt die üblichen Namen.",
   "section.extra-games.title": "Neue Spiele",
   "grove-games.label": "Spiele auf der Lichtung",
-  "grove-games.description": "Zwei neue Spiele, wo der Flötenjunge saß, sobald die Flöte erwacht ist: Sein Vater hat in der Lichtwelt einen Ball für dich, und der Rüpel versteckt in der Schattenwelt seinen Freund. In einem Seed entscheiden die Randomizer-Optionen."
+  "grove-games.description": "Zwei neue Spiele, wo der Flötenjunge saß, sobald die Flöte erwacht ist: Sein Vater hat in der Lichtwelt einen Ball für dich, und der Rüpel versteckt in der Schattenwelt seinen Freund. In einem Seed entscheiden die Randomizer-Optionen.",
+  "tracker-hides.label": "Unentdeckte Gegenstände verbergen",
+  "tracker-hides.description": "Der Tracker zeigt einen Gegenstand, sobald das Spiel dir davon erzählt hat. Aus zeigt er, was in jedem Check eines Seeds liegt.",
+  "tracker-hides-to.label": "Was sichtbar bleibt",
+  "tracker-hides-to.description": "Wie viel der Tracker verrät, während er unentdeckte Gegenstände verbirgt."
 }

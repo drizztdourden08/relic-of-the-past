@@ -1,0 +1,19 @@
+/* @layer renderer-components @kind types */
+import type React from 'react';
+import type { WantedEffects } from './effects-wanted.type';
+
+type CanvasRef = React.RefObject<HTMLCanvasElement | null>;
+
+interface PictureEffectsParams extends WantedEffects {
+  status: string;
+  canvasKey: number;
+  canvasRef: CanvasRef;
+  fxCanvasRef: CanvasRef;
+  shadowCanvasRef: CanvasRef;
+  groundCanvasRef: CanvasRef;
+  seasonCanvasRef: CanvasRef;
+  waterCanvasRef: CanvasRef;
+  weatherCanvasRef: CanvasRef;
+}
+
+export type { PictureEffectsParams };

@@ -22,6 +22,9 @@ interface GraphicsSettings {
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;
+  seasons: 'off' | 'changing' | 'summer' | 'autumn' | 'winter' | 'spring';
+  seasonLeaves: boolean;
+  hdGround: boolean;
   hdWater: boolean;
   pictureSwipeSeconds: number;
   hideSpaceBeyondWalls: boolean;

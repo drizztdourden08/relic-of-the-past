@@ -124,7 +124,6 @@
   "impact.locItems": "{loc} locais · {items} itens",
   "impact.note.unused": "não usado",
   "archipelago.not-allowed": "O Archipelago exige os recursos experimentais nas configurações de contribuição",
-  "notice.refused.palace-off": "Este slot inclui o Palácio da Espada Quádrupla, mas a opção Masmorra extra está desativada neste perfil. Ative-a nas configurações de GBA, deixe Original seguro desativado e inicie o jogo novamente.",
   "range.from-to": "{low} a {high}",
   "pond.name.capacity": "Fada de Hylia",
   "pond.name.wishing": "Fada da Cachoeira",
@@ -254,5 +253,7 @@
   "arena.place": "{place} ({boss})",
   "arena.beaten": "{place}: chefe derrotado",
   "arena.beaten-note": "{place}: chefe derrotado ({note})",
-  "arena.pedestal": "{place} - Pedestal ({boss})"
+  "arena.pedestal": "{place} - Pedestal ({boss})",
+  "palace.files-missing": "Esta seed inclui o Palácio da Espada Quádrupla, e os arquivos dele estão faltando. Importe uma ROM de GBA em Dados, ROMs.",
+  "palace.vanilla-safe": "Esta seed inclui o Palácio da Espada Quádrupla, e Original seguro está ativado neste perfil. Desative Original seguro."
 }

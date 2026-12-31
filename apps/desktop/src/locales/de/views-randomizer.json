@@ -121,5 +121,6 @@
   "presets.own-setting": "Eigene Einstellung",
   "presets.more": "Aktionen für Vorlagen",
   "tracker.trick.title": "Nur mit einem Trick offen: {tricks}",
-  "tracker.badge.trick": "Trick"
+  "tracker.badge.trick": "Trick",
+  "spoiler.locked": "Dieser Seed hält sein Spoiler-Log zu, bis du das Ziel erreichst."
 }
