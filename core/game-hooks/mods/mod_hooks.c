@@ -5,7 +5,9 @@
 #include "../num_util.h"
 #include "../seller_prices.h"
 #include "../sound_hooks.h"
+#include "missing_room.h"
 #include "mod_hooks.h"
+#include "mod_tables.h"
 
 enum { kPadBits = 0xfff,
        kMostHarm = 248,       // the numbers above are orders to the sprite code
@@ -39,6 +41,8 @@ static int Answer(uint32 hook, int value, int about, int least, int most) {
 }
 
 int Mods_FrameStart(int inputs) {
+  Mods_TakeTables();
+  MissingRoom_FrameStart();
   Mods_Open();
   g_asked_now = 0;
   return Mods_Wants(kModHook_Pad) ? Mods_Ask(kModHook_Pad, inputs, 0) & kPadBits : inputs;
