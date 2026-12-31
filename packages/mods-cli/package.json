@@ -1,0 +1,26 @@
+{
+  "name": "@rotp/mods-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The command line tool for people who make mods: a new mod, the checks, the packed file and the guide.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && node ../../build/mods-cli/rotp-mod.mjs --version"
+  },
+  "dependencies": {
+    "@rotp/hud": "workspace:*",
+    "@rotp/mod-rules": "workspace:*",
+    "@rotp/mods": "workspace:*",
+    "@rotp/roms": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "quickjs-wasi": "3.10.0",
+    "tsx": "^4.23.12",
+    "vite": "catalog:"
+  }
+}

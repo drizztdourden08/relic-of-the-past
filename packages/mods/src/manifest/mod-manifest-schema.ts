@@ -3,7 +3,7 @@ import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
 import {
   MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_HOST_RE, MOD_HUD_FILE_RE, MOD_HUD_SPOTS, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
-  MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VALUE_RE, MOD_VERSION_RE,
+  MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PICTURE_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VALUE_RE, MOD_VERSION_RE,
 } from './mod-manifest.constants';
 
 const short = z.string().trim().min(1).max(MOD_TEXT_LIMITS.short);
@@ -72,6 +72,8 @@ const modManifestSchema = z.strictObject({
   version: z.string().regex(MOD_VERSION_RE),
   license: short,
   description: long,
+  picture: z.string().regex(MOD_PICTURE_RE).optional(),
+  changes: z.string().trim().max(MOD_TEXT_LIMITS.changes).optional(),
   level: z.enum(MOD_LEVELS),
   api: z.literal(MOD_API_VERSION),
   adds: z.strictObject({

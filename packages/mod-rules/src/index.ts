@@ -1,6 +1,7 @@
 /* @layer packages @kind barrel */
 export { RULE_HOOKS } from './box/hooks.constants';
 export { openRulesBox } from './box/open-rules-box';
+export { scriptFault } from './box/script-fault';
 export { connectModHooks } from './core/connect-mod-hooks';
 export { disconnectModHooks } from './core/disconnect-mod-hooks';
 export { modGameMemory } from './core/mod-game-memory';
