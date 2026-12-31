@@ -135,7 +135,17 @@ static void ParkOnEnd(bool ja) {
   selectfile_var4 = ja ? kJaNextLetterBox : kNextLetterBox;
 }
 
+void FileName_DrawBoxes(const uint16 *words) {
+  bool ja = SelectUsJaName_On();
+  uint16 *dst = vram_upload_data;
+  for (int i = 0; i < 6; i++)
+    dst = AppendNameTile(dst, i, BoxTile(ja, words[i]));
+  BYTE(dst[0]) = 0xff;
+  nmi_load_bg_from_vram = 1;
+}
+
 void GameHook_PrefillFileName(void) {
+  NameEntryHost_Draw();
   if (!g_prefill_armed)
     return;
   g_prefill_armed = false;
