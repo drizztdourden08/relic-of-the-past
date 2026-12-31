@@ -5,7 +5,7 @@ import { weatherNow } from '../../hd-weather/weather-now';
 import type { LandBuilder } from '../../land-builder';
 import type { CoreRoom } from '../core-frame';
 import { createBladeKeeper } from '../../sword-glow';
-import { createClock, nightShare, storyHour } from '../day-cycle';
+import { createClock, nightShare } from '../day-cycle';
 import { createFireAir } from '../../real-fire';
 import type { FireAir } from '../../real-fire';
 import { flameClock } from '../flame-sway';
@@ -18,12 +18,13 @@ import { fadeLight } from './fade-light';
 import { isLit } from './is-lit';
 import { isSeen } from './is-seen';
 import { isSliding } from './is-sliding';
-import { PLAYED_MODULES } from './live-scene.constants';
+import { isStormNight } from './is-storm-night';
+import { PLAYED_MODULES, WET_NIGHT_HOUR } from './live-scene.constants';
 import type { LitWhere, LiveAsk, LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { moodNow } from './mood-now';
-import { pickMood } from './pick-mood';
 import { outsideFrame } from './outside-frame';
 import { roomHour } from './room-hour';
+import { shownHour } from './shown-hour';
 
 const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveScene => {
   const state: LiveState = { strength: 0, clearness: 1, mood: null, hour: 0, shownHour: null, lastTime: 0 };
@@ -47,8 +48,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     places.clear();
   };
 
-  const airOf = ({ view: { left, top, width, height }, time }: LiveFrame): FireAir =>
-    airNow({ time, middle: [left + width / 2, top + height / 2] });
+  const airOf = ({ view: { left, top, width, height }, time }: LiveFrame): FireAir => airNow({ time, middle: [left + width / 2, top + height / 2] });
 
   const bladeNow = ({ sword, core, view, time }: LiveAsk): LiveFrame['blade'] => {
     if (sword && lightSwitches.swordGlow) return blades.follow({ core, colors: sword.colors, world: [view.left, view.top], time, night: nightShare(state.shownHour ?? state.hour), wish: sword.wish });
@@ -74,8 +74,9 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     },
     draw: (ask) => {
       const { room, mainModule } = ask.core, frame: LiveFrame = { ...ask, flame: flameClock.tick(ask.flame, ask.time), blade: bladeNow(ask) };
-      state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
-      state.shownHour = frame.clock.mode === 'story' ? storyHour(frame.project.cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
+      const hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time), isStorm = isStormNight(frame.project, frame.core);
+      state.hour = isStorm ? WET_NIGHT_HOUR : hour;
+      state.shownHour = shownHour(frame, { hour: state.hour, isStorm });
       if (room) return drawInside(frame, room);
       inside.rest();
       follow(frame);

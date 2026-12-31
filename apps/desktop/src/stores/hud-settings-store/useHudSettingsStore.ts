@@ -17,7 +17,6 @@ const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
   streamer: false,
   buttonSize: 100,
   showMaxInYellow: false,
-  separateBottles: false,
   pauseWords: true,
   minimap: USUAL_MINIMAP,
   hasOwnMaps: false,
