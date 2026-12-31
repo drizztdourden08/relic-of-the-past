@@ -49,6 +49,7 @@ interface CoreLightFrame {
   isFresh: boolean;
   isBlack: boolean;
   isDark: boolean;
+  brightness: number;
   mainModule: number;
   submodule: number;
   area: number;
