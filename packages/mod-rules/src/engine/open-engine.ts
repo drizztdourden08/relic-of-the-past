@@ -3,6 +3,7 @@ import { ENGINE_PARTS, MOST_MEMORY_BYTES, MOST_STACK_BYTES, POINTER_BYTES } from
 import { engineImports } from './engine-imports';
 import { engineText } from './engine-text';
 import type { Engine, EngineExports } from './engine.type';
+import { isEngine } from './is-engine';
 import { RuleError } from './rule-error';
 
 const started = (module: WebAssembly.Module, steps: number): EngineExports => {
@@ -11,7 +12,9 @@ const started = (module: WebAssembly.Module, steps: number): EngineExports => {
     if (engine === null) throw new Error('The engine is not there yet.');
     return engine.memory;
   };
-  engine = new WebAssembly.Instance(module, engineImports(memory)).exports as unknown as EngineExports;
+  const { exports } = new WebAssembly.Instance(module, engineImports(memory));
+  if (!isEngine(exports)) throw new Error('The engine has not the calls this app needs.');
+  engine = exports;
   engine.stepsLeft.value = steps;
   engine._initialize();
   if (engine.qjs_init2(ENGINE_PARTS) !== 0) throw new Error('The engine did not start.');
@@ -35,14 +38,14 @@ const openEngine = (module: WebAssembly.Module, steps: number): Engine => {
     const problem = engine.qjs_get_exception();
     throw new RuleError(text(problem));
   };
-  const withText = <T>(value: string, use: (at: number, length: number) => T): T => {
+  const withText = <T>(value: string, run: (at: number, length: number) => T): T => {
     const { at, length } = texts.put(value);
-    try { return use(at, length); } finally { engine.wasm_free(at); }
+    try { return run(at, length); } finally { engine.wasm_free(at); }
   };
   return {
     stepsLeft: () => engine.stepsLeft.value,
     allowSteps: (steps) => { engine.stepsLeft.value = steps; },
-    memory: () => engine.memory.buffer as ArrayBuffer,
+    memory: () => engine.memory.buffer,
     evaluate: (code, name) => checked(withText(code, (at, length) => withText(name, (nameAt) => engine.qjs_eval(at, length, nameAt, 0)))),
     call: (run, args = []) => {
       const list = args.length === 0 ? 0 : engine.wasm_malloc(args.length * POINTER_BYTES);

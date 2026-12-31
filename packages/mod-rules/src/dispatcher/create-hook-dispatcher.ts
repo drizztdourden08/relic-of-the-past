@@ -35,7 +35,7 @@ const createHookDispatcher = ({ order, game, kept, onStop, onTold, onMoves }: Ho
   const pass = (hook: RuleHook, value: number, about: number): number =>
     rowsOf(hook).reduce((current, row) => ask(row, hook, current, about), value);
   const takeOver = (about: number): number => {
-    const taker = rowsOf('sprite').findLast(({ box }) => box.sprites.includes(about >> SPRITE_TYPE_SHIFT));
+    const taker = [...rowsOf('sprite')].reverse().find(({ box }) => box.sprites.includes(about >> SPRITE_TYPE_SHIFT));
     return taker === undefined ? 0 : ask(taker, 'sprite', 0, about);
   };
   const endFrame = (): void => {

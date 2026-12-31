@@ -13,6 +13,16 @@ interface RulesBoxInput {
   note?: string;
 }
 
+interface BoxInside {
+  gameAt: number;
+  exchangeAt: number;
+  run: () => void;
+  read: (name: string) => string;
+  give: (name: string, text: string) => void;
+}
+
+interface SharedMemory { game: Uint8Array; exchange: Int32Array }
+
 interface RuleWishes { hooks: RuleHook[]; sprites: number[] }
 
 interface RuleCall { hook: RuleHook; value: number; about: number; frame: number; game: Uint8Array }
@@ -36,4 +46,4 @@ interface RulesBox {
   change: (settings: RuleSettings) => void;
 }
 
-export type { RuleAnswer, RuleCall, RuleHook, RuleMessage, RuleMove, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes };
+export type { BoxInside, RuleAnswer, RuleHook, RuleMessage, RuleMove, RuleSettings, RulesBox, RulesBoxInput, RuleStop, RuleWishes, SharedMemory };
