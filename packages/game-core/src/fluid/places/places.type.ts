@@ -5,7 +5,7 @@ type Rect = { x: number; y: number; width: number; height: number };
 
 type TrueCore = { call: (name: string, ...args: number[]) => number; bytes: () => Uint8Array };
 
-type PictureNow = { parts: number; place: number; rect: Rect; viewX: number; viewY: number; frame: number; isBusy: boolean; isCovered: boolean; story: number; shown: number; cloud: number; flightAt: number };
+type PictureNow = { parts: number; place: number; rect: Rect; viewX: number; viewY: number; frame: number; isBusy: boolean; isCovered: boolean; story: number; shown: number; cloud: number; flightAt: number; linkX: number; linkY: number };
 
 type Sleeper = {
   core: SecondCore;
@@ -15,7 +15,7 @@ type Sleeper = {
   usedAt: number;
 };
 
-type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void; way: (...ask: number[]) => number };
+type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x: number, y: number) => void; beforePicture: () => void; forget: () => void; way: (...ask: number[]) => number };
 
 type Left = { sleeper: Sleeper; from: Rect };
 

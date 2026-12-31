@@ -63,3 +63,5 @@ bool GameHook_FluidWalksIn(void) {
   Fluid_ViewGlide(s_view_x, s_view_y, (float)s_step / s_steps);
   return true;
 }
+
+void Fluid_RoomForget(void) { s_step = s_steps = 0; }

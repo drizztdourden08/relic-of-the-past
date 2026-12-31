@@ -17,6 +17,7 @@ interface PictureEffectsParams extends WantedEffects {
   snowfallCanvasRef: CanvasRef;
   waterCanvasRef: CanvasRef;
   weatherCanvasRef: CanvasRef;
+  coverCanvasRef: CanvasRef;
 }
 
 export type { PictureEffectsParams };

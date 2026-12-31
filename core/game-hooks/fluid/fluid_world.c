@@ -198,8 +198,25 @@ static void TakeSwitches(void) {
   memset(s_ground, 0xff, sizeof(s_ground));
 }
 
+void GameHook_FluidForget(void) {
+  s_crossing = false;
+  memset(s_ground, 0xff, sizeof(s_ground));
+  Fluid_LeftForget(), Fluid_ReturnForget(), Fluid_CoverForget(), Fluid_StairsForget(), Fluid_RoomForget();
+  Fluid_ViewForget(), Fluid_SightForget(), Fluid_SoundForget(), Fluid_BirdForget();
+  EM_ASM({ if (Module.fluidHost) Module.fluidHost.forget(); });
+}
+
+// Nothing of a run is left while the title or the file select is up.
+static void ForgetBetweenRuns(void) {
+  static bool s_between;
+  const bool between = main_module_index < MODULE_PRE_DUNGEON;
+  if (between && !s_between) GameHook_FluidForget();
+  s_between = between;
+}
+
 void GameHook_FluidAfterFrame(void) {
   if (s_hidden || Fluid_IsSleeping()) return;
+  ForgetBetweenRuns();
   TakeSwitches();
   if (!s_parts) return;
   s_shown_frames++;

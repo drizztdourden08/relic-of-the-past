@@ -189,6 +189,7 @@ void WasmLoadState(int slot) {
   LanguageScreensAssets_Apply(LanguageScreens_On());
   SelectLayout_ReopenAfterLoad();
   SeedTraps_StateLoaded();
+  GameHook_FluidForget();
   printf("*** Load state: slot %d\n", slot);
 }
 

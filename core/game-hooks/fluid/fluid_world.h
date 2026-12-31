@@ -17,6 +17,9 @@ enum {
   kFluid_All = 0x3f,
 };
 
+// Another game begins: a loaded state, the title, the file select.
+void GameHook_FluidForget(void);
+
 bool Fluid_On(uint32 part);
 
 // ─── The border of two areas (fluid_world.c) ───

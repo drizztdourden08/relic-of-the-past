@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include "fluid_state.h"
 
-enum { kInfo_Parts, kInfo_Place, kInfo_Left, kInfo_Top, kInfo_Width, kInfo_Height, kInfo_ViewX, kInfo_ViewY, kInfo_Frames, kInfo_Busy, kInfo_Covered, kInfo_Story, kInfo_Shown, kInfo_Cloud, kInfo_FlightAt, kInfo_Count };
+enum { kInfo_Parts, kInfo_Place, kInfo_Left, kInfo_Top, kInfo_Width, kInfo_Height, kInfo_ViewX, kInfo_ViewY, kInfo_Frames, kInfo_Busy, kInfo_Covered, kInfo_Story, kInfo_Shown, kInfo_Cloud, kInfo_FlightAt, kInfo_LinkX, kInfo_LinkY, kInfo_Count };
 
 static int32 s_info[kInfo_Count];
 
@@ -30,6 +30,7 @@ int WasmFluidInfo(void) {
   s_info[kInfo_Covered] = Fluid_IsCovered();
   s_info[kInfo_Story] = sram_progress_indicator | sram_progress_flags << 8 | (savegame_is_darkworld ? 1 << 16 : 0);
   s_info[kInfo_Shown] = Fluid_FlightShown(), s_info[kInfo_Cloud] = Fluid_FlightCloud(), s_info[kInfo_FlightAt] = Fluid_FlightAt();
+  s_info[kInfo_LinkX] = link_x_coord, s_info[kInfo_LinkY] = link_y_coord;
   s_info[kInfo_Busy] = submodule_index != 0 || module != main_module_index;
   return (int)(uintptr_t)s_info;
 }

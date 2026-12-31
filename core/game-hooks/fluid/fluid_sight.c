@@ -189,3 +189,5 @@ void WasmFluidUncover(int side, int x, int y, int width, int height) {
 }
 
 int Fluid_WayOf(int side) { return s_side[side].cell; }
+
+void Fluid_SightForget(void) { s_room = kOutside; }

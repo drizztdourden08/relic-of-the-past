@@ -102,3 +102,5 @@ int WasmFluidClimb(void) { return (int)(uintptr_t)&s_climb; }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmFluidClimbSize(void) { return s_climb.steps ? (int)sizeof(s_climb) : 0; }
+
+void Fluid_StairsForget(void) { s_climb.step = s_climb.steps = s_dead_way = 0; }

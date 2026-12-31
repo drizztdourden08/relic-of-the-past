@@ -68,7 +68,15 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     now.isNew = now.cover !== null;
   };
 
-  return { leaving, arrived, beforePicture, way: flight.way };
+  const forget = (): void => {
+    sides.leave();
+    below.rest();
+    pictures.clear();
+    seconds.forEach((_, at) => sleepers.free(at));
+    Object.assign(now, { isDark: true, isNew: false, left: null, cover: null });
+  };
+
+  return { leaving, arrived, beforePicture, forget, way: flight.way };
 };
 
 export { createPlaces };
