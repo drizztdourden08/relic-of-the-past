@@ -6,6 +6,7 @@ type FireWay = 'up' | 'right' | 'down' | 'left';
 
 interface FireShape {
   halfWidth: number;
+  below?: number;
   height: number;
   cover: FireCover;
 }

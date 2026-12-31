@@ -66,7 +66,7 @@ bool mayBurn(vec2 cell, vec3 art) {
   int cover = coverOf();
   if (cover == 1) return topOf(art) < 0.25 && !isPot(cell) && at.y < 4.6 && at.y > -1.0;
   if (cover == 2) return !(art.r > art.g * 1.05 && topOf(art) > 0.36 && at.y < 3.5 + 4.0 * hash(vec2(floor(cell.x), seedOf())));
-  if (cover == 4) return cell.y < v_bed.y + 1.0 || (isInside(cell, v_bed) && topOf(art) < 0.45);
+  if (cover == 4) return cell.y < v_bed.y + 1.0 || ((isInside(cell, v_bed) || isInside(cell, v_slot)) && topOf(art) < 0.45);
   return at.y > -0.8;
 }
 `;

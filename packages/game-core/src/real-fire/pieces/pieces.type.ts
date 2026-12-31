@@ -3,6 +3,7 @@ interface PieceFire {
   seed: number;
   wide: number;
   tall: number;
+  below: number;
   size: number;
   lean: number;
   isRow: boolean;

@@ -14,8 +14,8 @@ const fireList = (fires: readonly BurningFire[], flame: FlameNow, { air, time }:
   const rows: number[] = [], pieces: number[] = [], driftAt = drifting(air.trail);
   let made = 0;
   const burn = ({ spot, size }: BurningFire): void => {
-    const { id, beat, shape: { halfWidth, height, cover } } = spot;
-    const texels = firePieces({ seed: phaseOf(id), wide: halfWidth, tall: height * air.tall, size, lean: air.lean, isRow: cover === 'pot', driftAt }, time);
+    const { id, beat, shape: { halfWidth, height, below = 0, cover } } = spot;
+    const texels = firePieces({ seed: phaseOf(id), wide: halfWidth, tall: height * air.tall, below, size, lean: air.lean, isRow: cover === 'pot', driftAt }, time);
     rows.push(...fireRow(spot, { size, row: made, power: powerOf(texels, beat, flame) }));
     pieces.push(...texels);
     made += 1;

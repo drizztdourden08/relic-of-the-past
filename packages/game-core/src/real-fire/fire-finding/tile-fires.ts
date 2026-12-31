@@ -11,7 +11,7 @@ const bowl = ({ x, y, isMirrored }: FlameTile): FoundFire[] => (isMirrored ? [] 
 }]);
 
 const box = ({ x, y, isMirrored }: FlameTile): FoundFire[] => (isMirrored ? [] : [{
-  beat: beatAt(x + 8, y + 4), x: x + 8, y: y + 7.6, way: 'up', shape: TALL, box: [x - 14, y - 34, x + 30, y + 24], bed: [x + 2, y + 2, x + 14, y + 10], slot: [x + 3, y + 14, x + 13, y + 17], foot: y + 22,
+  beat: beatAt(x + 8, y + 4), x: x + 8, y: y + 13, way: 'up', shape: TALL, box: [x - 14, y - 34, x + 30, y + 24], bed: [x + 2, y + 2, x + 14, y + 10], slot: [x + 3, y + 14, x + 13, y + 17], foot: y + 22,
 }]);
 
 const onWall = ({ x, y, isMirrored, isFlipped }: FlameTile): FoundFire[] => [{
