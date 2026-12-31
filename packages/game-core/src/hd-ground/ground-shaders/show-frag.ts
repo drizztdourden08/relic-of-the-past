@@ -69,7 +69,7 @@ void main() {
   int tone = at == inside(at) ? toneOf(at, frame, owner) : 0;
   uint shown = shownAt(frame), clean = texelFetch(u_clean, inside(at), 0).r;
   if (at == inside(at) && isLifted(owner.r, shown)) {
-    o_color.rgb = texelFetch(u_entries, at, 0).r >= SLIDING ? slidingAt(frame, owner, color) : (tone == 0 ? texelFetch(u_palette, ivec2(int(clean), 0), 0).rgb : toneAt(tone - 1)) * u_bright;
+    o_color.rgb = texelFetch(u_entries, at, 0).r >= SLIDING ? slidingAt(frame, at, owner, color) : (tone == 0 ? texelFetch(u_palette, ivec2(int(clean), 0), 0).rgb : toneAt(tone - 1)) * u_bright;
     return;
   }
   bool isLaid = owner.r <= 2u && at == inside(at) && clean != texelFetch(u_entries, at, 0).r;
@@ -78,7 +78,7 @@ void main() {
     return;
   }
   if (texelFetch(u_entries, inside(at), 0).r >= SLIDING) {
-    o_color.rgb = slidingAt(frame, owner, color);
+    o_color.rgb = slidingAt(frame, at, owner, color);
     return;
   }
   vec3 before = texelFetch(u_palette, ivec2(int(shown), 0), 0).rgb;
