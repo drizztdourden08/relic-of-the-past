@@ -7,6 +7,7 @@ import { frameInRun } from './frame-in-run';
 import { partFindings } from './part-findings';
 import type { FindingKind, ProofFinding, ProofResult, ProofState } from './proof-result.type';
 import { replayPart } from './replay-part';
+import type { ReplayedPart } from './replay-part.type';
 import { slowPercentOf } from './slow-percent-of';
 import { UNKNOWN_KINDS } from './unknown-kinds.constants';
 
@@ -31,11 +32,13 @@ const checkProof = async (input: CheckInput): Promise<ProofResult> => {
   const totals = { frames: 0, checks: 0 };
   const parts = findings.length > 0 ? [] : log.parts;
   let savesBefore = new Set<number>();
+  let modFilesBefore: ReplayedPart['modFiles'] = [];
   for (const [index, part] of parts.entries()) {
     if (index === 0) ({ saves: savesBefore } = await replayPart({ ...input, part: blankPart(part) }));
     const played = await replayPart({ ...input, part });
-    findings.push(...partFindings({ part, index, played, savesBefore, setup: setups[index] ?? null }));
+    findings.push(...partFindings({ part, index, played, savesBefore, setup: setups[index] ?? null, mods: input.mods ?? null, modFilesBefore }));
     savesBefore = played.saves;
+    modFilesBefore = played.modFiles;
     totals.frames += played.frames;
     totals.checks += part.checks.length / CHECK_WORDS;
   }

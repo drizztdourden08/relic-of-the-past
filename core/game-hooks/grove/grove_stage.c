@@ -3,6 +3,7 @@
 // list is drawn from the front to the back: a lower OAM slot lies in front, and the pictures close to
 // Link go into the region before or behind his own slots, as the game does with its own people.
 #include "grove_internal.h"
+#include "sprite_replace_table.h"
 
 enum {
   kMaxPictures = 64,
@@ -18,15 +19,24 @@ enum {
 typedef struct Picture {
   int16 x, y, depth;  // the picture's corner in the area, and the line it stands on
   uint8 tile, flags, big;
+  uint8 figure, height;  // whose it is, and how high he is above the ground
 } Picture;
 
 static Picture g_list[kMaxPictures];
 static int g_count;
+static uint8 g_figure, g_height;
 
-void Grove_StageBegin(void) { g_count = 0; }
+void Grove_StageBegin(void) { g_count = g_figure = g_height = 0; }
+
+// Everything up to the next call is one figure, |z| above the ground. All of them are one sprite of the game,
+// so the light would take them for one body.
+void Grove_Figure(int z) {
+  g_figure++;
+  g_height = (uint8)IntMax(z, 0);
+}
 
 static void Add(int x, int y, int depth, uint8 tile, uint8 flags, uint8 big) {
-  if (g_count < kMaxPictures) g_list[g_count++] = (Picture){(int16)x, (int16)y, (int16)depth, tile, flags, big};
+  if (g_count < kMaxPictures) g_list[g_count++] = (Picture){(int16)x, (int16)y, (int16)depth, tile, flags, big, g_figure, g_height};
 }
 
 // A 16x16 picture that stands on (x, y), |z| above the ground.
@@ -49,6 +59,7 @@ static void Emit(const Picture *p) {
   else if (p->depth != 0 && dy > 0) Oam_AllocateFromRegionC(kSlotBytes);
   else Oam_AllocateFromRegionB(kSlotBytes);
   uint16 x = (uint16)(p->x + kGrove_OriginX - BG2HOFS_copy2), y = (uint16)(p->y + kGrove_OriginY - BG2VOFS_copy2);
+  ReplaceWatch_Figure(GetOamCurPtr(), p->figure, p->height);
   SetOamHelper0(GetOamCurPtr(), x, y, p->tile, p->flags, p->big);
 }
 

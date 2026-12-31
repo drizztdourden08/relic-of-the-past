@@ -22,6 +22,7 @@
   "off.experimental": "MODを使うには試験的機能をオンにしてください。",
   "stop.fault": "停止しました。コードでエラーが起きました: {detail}",
   "stop.silent": "停止しました。10秒間応答がありませんでした。",
+  "stop.too-slow": "停止しました。ルールの処理に時間がかかりすぎました。",
   "problem.no-manifest": "mod.jsonがありません。",
   "problem.not-json": "ファイルが正しいJSONではありません: {detail}",
   "problem.newer": "新しいバージョンのアプリ用です: {detail}",

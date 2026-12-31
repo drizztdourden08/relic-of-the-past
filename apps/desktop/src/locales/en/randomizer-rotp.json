@@ -220,7 +220,9 @@
   "notice.refused.slot-data": "Session refused: the slot data is missing or not this world's shape",
   "notice.refused.other-room": "This save belongs to another Archipelago room",
   "notice.refused.no-data-package": "Server data package has no entry for {game}",
-  "notice.refused.world-version": "World package version {world} does not match this app ({app}). Regenerate the game with the package this app saves.",
+  "notice.refused.world-older-release": "This room was made with world version {world}. This version of the game needs {app}. Finish the room with Relic of the Past v{release}, or have a new room made.",
+  "notice.refused.world-older": "This room was made with world version {world}. This version of the game needs {app}. Finish the room with the version of Relic of the Past it was made for, or have a new room made.",
+  "notice.refused.world-newer": "This room was made with world version {world}. This version of the game knows {app}. Update Relic of the Past to play in it.",
   "notice.death.sent": "Your death was sent to the room.",
   "notice.death.took-you": "{player} died, and took you along.",
   "notice.death.while-down": "{player} died (already down)",
@@ -255,5 +257,9 @@
   "arena.beaten-note": "{place}: boss beaten ({note})",
   "arena.pedestal": "{place} - Pedestal ({boss})",
   "palace.files-missing": "This seed includes the Palace of the Four Sword, and the files for it are missing. Import a GBA ROM under Data, ROMs.",
-  "palace.vanilla-safe": "This seed includes the Palace of the Four Sword, and Vanilla Safe is on in this profile. Turn Vanilla Safe off."
+  "palace.vanilla-safe": "This seed includes the Palace of the Four Sword, and Vanilla Safe is on in this profile. Turn Vanilla Safe off.",
+  "palace.state.files-missing": "This save was made in the Palace of the Four Sword, and the files for it are missing. Import a GBA ROM under Data, ROMs, then load it again.",
+  "palace.state.off": "This save was made in the Palace of the Four Sword, and the palace is off in this profile. Turn it on in the settings, on the GBA page, then load the save again.",
+  "palace.state.vanilla-safe": "This save was made in the Palace of the Four Sword, and Vanilla Safe is on in this profile. Turn Vanilla Safe off, then load it again.",
+  "palace.file.files-missing": "The files for the Palace of the Four Sword are missing. The game starts without the palace, and your progress there is kept. Import a GBA ROM under Data, ROMs."
 }

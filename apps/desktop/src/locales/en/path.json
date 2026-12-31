@@ -27,6 +27,7 @@
   "news.screens": "{count, plural, one {# screen ahead} other {# screens ahead}}",
   "news.fly": "Fly from here: {place}",
   "news.not-yet": "You cannot get there yet.",
+  "news.needs-trick": "Needs a trick: {tricks}",
   "news.money": "You need more Rupees to get there.",
   "news.key": "You need a key first.",
   "news.small-key": "A small key is missing on this way: {place}.",
@@ -52,6 +53,7 @@
   "news.hidden.dig": "Something is hidden here. Dig for it.",
   "news.hidden.throw": "Something is hidden here. Throw something into the water.",
   "news.here": "It is right here, in this place.",
+  "news.step": "The way goes on right here: {step}",
   "news.no-stand": "No way can be shown from this spot. Take a few steps.",
   "news.unknown": "No way is known for this check."
 }

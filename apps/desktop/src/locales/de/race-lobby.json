@@ -91,7 +91,7 @@
   "refusal.unreadable": "Die Vorgaben des Rennens kamen nicht vollständig an.",
   "refusal.rules": "Die Regeln dieses Rennens passen nicht zu dieser App.",
   "refusal.rom": "Dieses Rennen wurde mit einem anderen ROM erstellt.",
-  "refusal.palace": "Dieses Rennen enthält den Palast des Schwerts der Vier. Importiere zuerst ein GBA-ROM.",
+  "refusal.palace": "Dieses Rennen enthält den Palast des Schwerts der Vier. Importiere zuerst unter Daten, ROMs ein GBA-ROM.",
   "refusal.packs": "Diese Pakete fehlen: {packs}. Hol sie dir im Hookshop.",
   "refusal.seed": "Diese App verteilt andere Gegenstände als das Rennen.",
   "failure.auth-failed": "Der Server hat deinen Rennschlüssel nicht angenommen.",

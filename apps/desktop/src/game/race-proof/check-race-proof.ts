@@ -3,6 +3,7 @@ import { useProfilesStore } from '@drizztdourden08/brock-react';
 import { raceCode } from '@rotp/run-record';
 import type { RunProof } from '@rotp/run-record';
 import { log } from '@app/log-bus';
+import { ruleEngine } from '@app/mods/rules/rule-engine';
 import { loadWasmBytes } from '../wasm-warmup/load-wasm-bytes';
 import { precompiledCore } from '../wasm-warmup';
 import { bytesDigest } from './bytes-digest';
@@ -24,7 +25,8 @@ const checkRaceProof = async (): Promise<RunProof | null> => {
   const { assets } = current;
   const setups = await setupsOfLog(proof, { profile, assets, core: await loadWasmBytes() });
   const here = { race: raceCode(profile.race), core: await bytesDigest(await loadWasmBytes()), assets: await bytesDigest(assets.slice()) };
-  const answer = await runCheckWorker({ log: proof, here, setups, assets, glue: new URL(CORE_GLUE, window.location.href).href, core: await precompiledCore() });
+  const rules = proof.parts.some(({ mods }) => mods !== undefined) ? await ruleEngine() : null;
+  const answer = await runCheckWorker({ rules, log: proof, here, setups, assets, glue: new URL(CORE_GLUE, window.location.href).href, core: await precompiledCore() });
   log.app(proofLine(answer), answer.ok && answer.result.state === 'confirmed' ? undefined : 'warn');
   return proofOfResult(answer);
 };

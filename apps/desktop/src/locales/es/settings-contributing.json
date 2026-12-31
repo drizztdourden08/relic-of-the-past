@@ -3,7 +3,7 @@
   "developer-tools-enabled.label": "Modo desarrollador",
   "developer-tools-enabled.description": "Activa las herramientas de desarrollo.",
   "experimental-features-enabled.label": "Funciones experimentales",
-  "experimental-features-enabled.description": "Activa funciones sin terminar: el editor de diseño del HUD, el HUD y los controles modernos y el juego en línea de Archipelago. Al desactivarlo también se desactiva el HUD moderno.",
+  "experimental-features-enabled.description": "Activa funciones sin terminar: el editor de diseño del HUD y el juego en línea de Archipelago.",
   "experimental-features-enabled.hint": "Requiere Modo desarrollador.",
   "dev-navigation-data.label": "Datos de navegación",
   "dev-navigation-data.description": "Datos de salas, cuadrículas y sprites para el widget Ubicación y navegación, el relleno de inundación y el simulador.",

@@ -34,8 +34,8 @@ const roomInSteps = (tiles: AreaTiles, parts: GroundParts): (() => GroundKinds |
       if (now.step()) now.step = null;
       return null;
     }
-    const { width, height, kinds, entries, clean, surface } = now.draft;
-    return { width, height, kinds, entries, clean, surface };
+    const { width, height, kinds, entries, clean, wallInks, surface } = now.draft;
+    return { width, height, kinds, entries, clean, wallInks, surface };
   };
 };
 

@@ -15,15 +15,16 @@ const priceTextOf = (price: ShopPrice, { cost, show, free }: MinigameTexts, voic
   return fillText(price.currency === 'item' ? show : cost, { want: primary(demandLabelOf(price, voice)) });
 };
 
-const minigameRoundLine = ({ game, chests, seconds, shots }: MinigameRound, price: ShopPrice, voice: ReceiptVoice): ReceiptLine => {
+const minigameRoundLine = ({ game, chests, seconds, shots, wins }: MinigameRound, price: ShopPrice, voice: ReceiptVoice): ReceiptLine => {
   const texts = MINIGAME_TEXTS[voice.language];
   const offer = texts[OFFER_TEXT[game] ?? 'chest'];
   const cost = priceTextOf(price, texts, voice);
   const given = fillText(offer, {
     chests: pluralText(texts.chests, chests, voice), seconds: String(seconds), shots: pluralText(texts.shots, shots, voice),
   });
+  const told = wins > 1 ? [`${given} ${pluralText(texts.wins, wins, voice)} ${cost}`] : [];
   return {
-    ask: drawableLines([`${given} ${cost}`, cost], voice), prompt: drawableLines([texts.prompt], voice), yes: texts.yes, no: texts.no,
+    ask: drawableLines([...told, `${given} ${cost}`, cost], voice), prompt: drawableLines([texts.prompt], voice), yes: texts.yes, no: texts.no,
   };
 };
 

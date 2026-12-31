@@ -1,6 +1,6 @@
 {
   "title": "GBA",
-  "intro": "Wat de versie voor Game Boy Advance veranderde. Alles staat uit tot je het aanzet.",
+  "intro": "Wat de versie voor Game Boy Advance veranderde. Elke verandering is een eigen optie.",
   "search": "Doorzoek de verschillen",
   "empty": "Geen verschil gevonden.",
   "preset.label": "Alles tegelijk",
@@ -32,7 +32,7 @@
   "choice.red": "Rode boemerang",
   "choice.both": "Beide boemerangs",
   "extraDungeon.label": "Paleis van het Vierzwaard",
-  "extraDungeon.description": "De extra dungeon met zijn vier bazen, de Donkere Links en een eigen einde. De ingang ligt op de Piramide.",
+  "extraDungeon.description": "De extra dungeon op de Piramide, met eigen bazen en een eigen einde.",
   "lumberjackRiddles.label": "Raadsels van de houthakker",
   "lumberjackRiddles.description": "Tien raadsels voor het Insectennet, met de mand en het houtsnijwerk in Links huis.",
   "swordTechnique.label": "Orkaandraai",

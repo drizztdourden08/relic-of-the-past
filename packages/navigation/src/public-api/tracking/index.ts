@@ -1,6 +1,6 @@
 /* @layer package @kind barrel */
 export { collectRealTransitions } from '../../observations/real-transitions';
-export { offlineInventory } from '../../save-file/offline-inventory';
+export { offlineHoldings } from '../../save-file/offline-holdings';
 export { offlineCompletedChecks } from '../../save-file/offline-progress';
 export type { TrackerStateBlob } from '../../tracker-state-io/tracker-state-io.type';
 export { POLL_INTERVAL_MS } from '../../tracker/bridge/bridge.constants';
@@ -8,7 +8,7 @@ export type { UnknownItemEntry } from '../../tracker/bridge/bridge.type';
 export { destroyTrackerBridge } from '../../tracker/bridge/destroy-tracker-bridge';
 export { getCompletedChecks } from '../../tracker/bridge/get-completed-checks';
 export { getCurrentInventory } from '../../tracker/bridge/get-current-inventory';
-export { getHeldHearts } from '../../tracker/bridge/get-held-hearts';
+export { liveHoldings } from '../../tracker/bridge/live-holdings';
 export { getEventStatus } from '../../tracker/bridge/get-event-status';
 export { getUnknownItems } from '../../tracker/bridge/get-unknown-items';
 export { loadUnknownItems } from '../../tracker/bridge/load-unknown-items';
@@ -27,7 +27,7 @@ export { computeCompletedChecks } from '../../tracker/completed-checks-core';
 export type { ProgressReaders } from '../../tracker/completed-checks-core';
 export { computeEventStatus } from '../../tracker/event-status';
 export { readCompletedChecks } from '../../tracker/flag-polling';
-export { inventoryToItemSet, parseInventoryBuffer, setsEqual } from '../../tracker/inventory';
+export { bottlesOf, inventoryToItemSet, parseInventoryBuffer, setsEqual } from '../../tracker/inventory';
 export type { RawInventoryState } from '../../tracker/inventory';
 export { BY_VALUE, LADDERS, MIRROR, SIMPLE } from '../../tracker/item-ids';
 export { normalPlacement } from '../../tracker/normal-placement-ref';

@@ -29,10 +29,13 @@ const wrongStart = ({ adds }: ModManifest): ModProblem | null => {
   return at < 0 ? null : { kind: 'bad-field', field: `adds.settings.${at}.initial`, detail: String(adds.settings[at]?.initial) };
 };
 
-const codeInContent = ({ level, app, adds }: ModManifest): ModProblem | null =>
-  (level === 'content' && (app !== undefined || adds.pages.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
+const rulesWithoutAccess = ({ rules, access }: ModManifest): ModProblem | null =>
+  ((rules !== undefined) === (access.length > 0) ? null : { kind: 'bad-field', field: 'access', detail: 'game.rules' });
 
-const problemIn = (manifest: ModManifest): ModProblem | null => repeatIn(manifest) ?? wrongStart(manifest) ?? codeInContent(manifest);
+const codeInContent = ({ level, app, rules, adds }: ModManifest): ModProblem | null =>
+  (level === 'content' && (app !== undefined || rules !== undefined || adds.pages.length > 0) ? { kind: 'bad-field', field: 'level', detail: level } : null);
+
+const problemIn = (manifest: ModManifest): ModProblem | null => repeatIn(manifest) ?? wrongStart(manifest) ?? codeInContent(manifest) ?? rulesWithoutAccess(manifest);
 
 const checked = (value: unknown): Parsed => {
   const read = modManifestSchema.safeParse(value);

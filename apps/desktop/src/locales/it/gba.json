@@ -1,6 +1,6 @@
 {
   "title": "GBA",
-  "intro": "Che cosa ha cambiato la versione per Game Boy Advance. Tutto è disattivato finché non lo attivi.",
+  "intro": "Che cosa ha cambiato la versione per Game Boy Advance. Ogni modifica è un'opzione a sé.",
   "search": "Cerca nelle differenze",
   "empty": "Nessuna differenza corrisponde.",
   "preset.label": "Tutto insieme",
@@ -32,7 +32,7 @@
   "choice.red": "Boomerang rosso",
   "choice.both": "Entrambi i boomerang",
   "extraDungeon.label": "Palazzo della Spada Quadrupla",
-  "extraDungeon.description": "Il dungeon extra con i suoi quattro boss, i Link Oscuri e un finale proprio. L'ingresso è sulla Piramide.",
+  "extraDungeon.description": "Il dungeon extra sulla Piramide, con boss e finale propri.",
   "lumberjackRiddles.label": "Indovinelli del boscaiolo",
   "lumberjackRiddles.description": "Dieci indovinelli per il Retino, con il cesto e gli intagli nella casa di Link.",
   "swordTechnique.label": "Turbine uragano",

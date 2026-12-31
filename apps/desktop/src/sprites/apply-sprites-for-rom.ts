@@ -28,13 +28,10 @@ const isStillActiveRom = (romFile: string): boolean => useSpriteAvailabilityStor
 
 const extractInBackground = async (romFile: string): Promise<void> => {
   const changed = await ensureSpritesExtracted(romFile);
-  if (!isStillActiveRom(romFile)) return;
-  if (changed) await publishRewrittenSet(romFile);
-  useSpriteAvailabilityStore.getState().setPending(false);
+  if (changed && isStillActiveRom(romFile)) await publishRewrittenSet(romFile);
 };
 
 const applySpritesForRom = async (romFile: string): Promise<void> => {
-  useSpriteAvailabilityStore.getState().setPending(true);
   const base = await spritesStore.getSpritesBaseUrl(shownSpriteSet.of(romFile));
   setSpritesBase(base);
   const count = await recordAvailability(romFile);

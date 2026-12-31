@@ -1,6 +1,6 @@
 {
   "title": "GBA",
-  "intro": "What the Game Boy Advance version changed. Everything is off until you turn it on.",
+  "intro": "What the Game Boy Advance version changed. Each change is an option of its own.",
   "search": "Search the differences",
   "empty": "No difference matches.",
   "preset.label": "All at once",
@@ -32,7 +32,7 @@
   "choice.red": "Red boomerang",
   "choice.both": "Both boomerangs",
   "extraDungeon.label": "Palace of the Four Sword",
-  "extraDungeon.description": "The extra dungeon with its four bosses, the Dark Links and its own ending. The entrance is on the Pyramid.",
+  "extraDungeon.description": "The extra dungeon on the Pyramid, with its own bosses and ending.",
   "lumberjackRiddles.label": "Riddles of the Lumberjack",
   "lumberjackRiddles.description": "Ten riddles for the Bug-Catching Net, with the basket and the carvings in Link's house.",
   "swordTechnique.label": "Hurricane Spin",
