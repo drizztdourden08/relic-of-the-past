@@ -3,6 +3,7 @@
 // that wrote it: the buffer is read before and after, as the sprite packs do it (sprite_replace_tags.c).
 #include "look_parts.h"
 #include "handheld.h"
+#include "looks.h"
 
 #include "src/sprite.h"
 #include "src/variables.h"
@@ -13,7 +14,6 @@ enum {
   kWhiteUntil = 0x14,  // the handheld shows the hit in white while the timer is above this
   kNeverFlashes = 251,
   kRowBits = 0xe,
-  kSprite_KodongoFire = 0x87,
   kFollower_BigBomb = 13,
   kBombCell = 0x22,
 };
@@ -43,8 +43,7 @@ void LookWatch_OpenSprite(int k) {
   uint8 marks = MarksOfHit(k);
   s_own_row = sprite_oam_flags[k] & kRowBits;
   s_hit_row = (sprite_oam_flags[k] ^ sprite_obj_prio[k]) & kRowBits;
-  if (sprite_type[k] == kSprite_KodongoFire && Handheld(kHandheld_FlamesInLampOnly) && player_is_indoors && dung_want_lights_out)
-    marks |= kLookMark_Flame;
+  if (LookFlames_IsInTheDark(sprite_type[k])) marks |= kLookMark_Flame;
   Open(marks);
 }
 
