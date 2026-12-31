@@ -57,6 +57,8 @@
   "ground-floors.description": "Pisos de casas, cavernas e masmorras",
   "ground-walls.label": "Paredes e penhascos",
   "ground-walls.description": "Penhascos, paredes de cavernas e muros de masmorras, com um pouco de musgo sob a grama",
+  "ground-spikes.label": "Espinhos no piso e armadilhas deslizantes",
+  "ground-spikes.description": "Os espinhos saem do próprio piso da sala; as armadilhas são de aço e latão, com faíscas na parede",
   "water-open.label": "Lagos e rios",
   "water-open.description": "Ondas, círculos e reflexos ao ar livre",
   "water-falls.label": "Cachoeiras",

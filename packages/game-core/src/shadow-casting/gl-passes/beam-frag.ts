@@ -57,7 +57,7 @@ vec3 doorLight(vec3 from, vec3 normal) {
   float share = cover * (1.0 - smoothstep(-24.0, DOOR_REACH, into)) * smoothstep(-34.0, -26.0, into);
   if (share < 0.004) return vec3(0.0);
   vec3 way = normalize(vec3(-u_face, 0.7)), door = vec3(along * u_middle + u_face * (u_foot + 1.0), 14.0);
-  return u_doorlight * share * clamp(dot(normal, way) / way.z, 0.0, STEEPEST) * (into > 2.0 ? open(from, door) : 1.0);
+  return u_doorlight * share * clamp(dot(normal, way) / way.z, 0.0, STEEPEST) * (into > 2.0 ? open(from, door, 30) : 1.0);
 }
 
 void main() {
@@ -69,7 +69,7 @@ void main() {
   if (u_hasGlass > 0.5) {
     beam = paneAt(from.xy, from.z, pane, into);
     vec3 way = normalize(vec3(-u_face - abs(u_face.yx) * u_lean, u_steep));
-    if (max(beam.r, max(beam.g, beam.b)) > 0.004) beam *= clamp(dot(normal, way) / way.z, 0.0, STEEPEST) * open(from, pane);
+    if (max(beam.r, max(beam.g, beam.b)) > 0.004) beam *= clamp(dot(normal, way) / way.z, 0.0, STEEPEST) * open(from, pane, 30);
     for (int step = 1; step <= 7; step += 1) {
       float height = float(step) * 5.0;
       vec3 there;

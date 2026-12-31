@@ -57,6 +57,8 @@
   "ground-floors.description": "Suelos de casas, cuevas y mazmorras",
   "ground-walls.label": "Paredes y acantilados",
   "ground-walls.description": "Acantilados, paredes de cuevas y muros de mazmorras, con algo de musgo bajo la hierba",
+  "ground-spikes.label": "Púas del suelo y trampas deslizantes",
+  "ground-spikes.description": "Las púas salen del propio suelo de la sala; las trampas son de acero y latón, con chispas en la pared",
   "water-open.label": "Lagos y ríos",
   "water-open.description": "Olas, ondas y reflejos al aire libre",
   "water-falls.label": "Cascadas",

@@ -17,6 +17,7 @@ interface FrameLight {
   carrier: number;
   isItself: boolean;
   isPlain: boolean;
+  isCovered?: boolean;
 }
 
 interface SpriteGlow {

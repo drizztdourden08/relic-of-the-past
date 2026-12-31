@@ -45,15 +45,6 @@ enum {
   kHeader_Words,
 };
 
-enum {
-  kModuleDungeon = 7,
-  kModuleInterface = 14,
-  // The black circle that closes as Link leaves; the room is still the one he stands in.
-  kModuleCircle = 15,
-  // The fall through a hole outdoors; the room below is loaded before Link lands in it.
-  kModuleFall = 17,
-};
-
 // What the game itself does about the light of a room.
 enum {
   kRoomLight_Dark = 1,
@@ -93,12 +84,6 @@ static int RoomLight(void) {
   return kRoomLight_Dark | (hdr_dungeon_dark_with_lantern ? kRoomLight_LampCone : 0) | (dung_num_lit_torches ? kRoomLight_Torches : 0);
 }
 
-static bool NamesRoom(void) {
-  return (g_light_scene_flags & kLightScene_Rooms) && player_is_indoors
-      && (main_module_index == kModuleDungeon || main_module_index == kModuleInterface
-          || main_module_index == kModuleCircle || main_module_index == kModuleFall);
-}
-
 // Where and when the drawn picture is. Kept with the frame, because a loaded state changes the memory a
 // moment before the first picture of it is drawn.
 void LightScene_KeepPlace(const Ppu *ppu) {
@@ -110,7 +95,7 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Area] = ShownArea();
   s_header[kHeader_IsBig] = BYTE(overworld_area_is_big) != 0;
   s_header[kHeader_Pendants] = link_which_pendants;
-  s_header[kHeader_Room] = NamesRoom() ? dungeon_room_index : -1;
+  s_header[kHeader_Room] = g_light_scene_flags & kLightScene_Rooms ? ShownRoom() : -1;
   s_header[kHeader_RoomLight] = RoomLight();
   s_header[kHeader_Facing] = link_direction_facing >> 1;
   s_header[kHeader_Darkness] = dung_want_lights_out ? overworld_fixed_color_plusminus : 0;

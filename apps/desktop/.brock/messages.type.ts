@@ -12646,6 +12646,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.pictureParts.groundStone': Record<never, never>;
     'search-words:setting.pictureParts.groundFloors': Record<never, never>;
     'search-words:setting.pictureParts.groundWalls': Record<never, never>;
+    'search-words:setting.pictureParts.groundSpikes': Record<never, never>;
     'search-words:setting.pictureParts.waterOpen': Record<never, never>;
     'search-words:setting.pictureParts.waterFalls': Record<never, never>;
     'search-words:setting.pictureParts.waterPools': Record<never, never>;
@@ -13432,6 +13433,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:ground-floors.description': Record<never, never>;
     'settings-improvements:ground-walls.label': Record<never, never>;
     'settings-improvements:ground-walls.description': Record<never, never>;
+    'settings-improvements:ground-spikes.label': Record<never, never>;
+    'settings-improvements:ground-spikes.description': Record<never, never>;
     'settings-improvements:water-open.label': Record<never, never>;
     'settings-improvements:water-open.description': Record<never, never>;
     'settings-improvements:water-falls.label': Record<never, never>;

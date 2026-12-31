@@ -5,7 +5,7 @@ import { partIsOn } from './part-is-on';
 const groundWishNow = (): GroundWish => {
   const hasGrass = partIsOn('groundGrass');
   return {
-    parts: { hasGrass, hasStone: partIsOn('groundStone'), hasFloors: partIsOn('groundFloors'), hasWalls: partIsOn('groundWalls') },
+    parts: { hasGrass, hasStone: partIsOn('groundStone'), hasFloors: partIsOn('groundFloors'), hasWalls: partIsOn('groundWalls'), hasSpikes: partIsOn('groundSpikes') },
     isMoving: hasGrass && partIsOn('groundMoves'), hasShades: partIsOn('groundShades'),
   };
 };

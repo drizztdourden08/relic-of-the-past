@@ -16,6 +16,7 @@ interface MovingLight {
   carrier: number;
   isItself: boolean;
   isPlain: boolean;
+  isCovered?: boolean;
   quickness?: number;
 }
 

@@ -57,6 +57,8 @@
   "ground-floors.description": "Vloeren in huizen, grotten en kerkers",
   "ground-walls.label": "Muren en kliffen",
   "ground-walls.description": "Kliffen, grotwanden en kerkermuren, met een beetje mos onder het gras",
+  "ground-spikes.label": "Vloerspiesen en schuivende vallen",
+  "ground-spikes.description": "Spiesen komen uit de vloer van de kamer, vallen zijn van staal en messing, met vonken bij de muur",
   "water-open.label": "Meren en rivieren",
   "water-open.description": "Golven, kringen en spiegelbeelden buiten",
   "water-falls.label": "Watervallen",
