@@ -68,7 +68,7 @@ const BUILT_IN_PRESETS: readonly BuiltInPreset[] = [
     id: 'race-ready',
     label: msg('randomizer-world:preset.race-ready'),
     help: msg('randomizer-world:preset.race-ready.help'),
-    values: { ...NEW_SEED_VALUES, ...plainShopsAndPonds, ...medallionsBySeed },
+    values: { ...NEW_SEED_VALUES, ...plainShopsAndPonds, ...medallionsBySeed, tracker_tells: 'revealed' },
   },
 ];
 

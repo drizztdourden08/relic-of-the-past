@@ -20,6 +20,7 @@ import { usePictureSwipeStore } from '@app/stores/picture-swipe-store';
 import { useRunStore } from '@app/stores/run-store';
 import { useShownSavesStore } from '@app/stores/shown-saves-store';
 import { useShownToastsStore } from '@app/stores/shown-toasts-store';
+import { useToldStore } from '@app/stores/told-store';
 import { useTitleSettingsStore } from '@app/stores/title-settings-store';
 import { watchStores } from '@app/stream-stores';
 import { sliceSource } from '@app/widget-mirror/slice-source';
@@ -79,6 +80,7 @@ const sliceSources: SliceSources = {
   seed: sliceSource(readStreamSeed, [seedBook.watch, useHudSettingsStore.subscribe, gameI18n.subscribe]),
   tracker: sliceSource(readStreamTracker, [
     onInventoryChanged, onCompletedChecksChanged, onFiredLocation, subscribeSessionStore, useHudSettingsStore.subscribe, gameI18n.subscribe,
+    useToldStore.subscribe,
   ]),
   input: sliceSource(readStreamInput, [inputDisplaySource.subscribe]),
   mapping: sliceSource(readStreamMapping, [inputDisplaySource.subscribe]),

@@ -2,6 +2,7 @@
 import type { ShadowCastingProject } from '../shadow-casting-types';
 import type { AreaTiles } from '../shadow-casting/area-tiles';
 import type { BuiltFrom, LightScene } from '../shadow-casting/height-scene';
+import type { WorkerAnswer, WorkerSlip } from '../worker-maker';
 
 interface BuiltLand {
   scene: LightScene;
@@ -24,16 +25,8 @@ interface KnownLand extends LandJob {
   built: BuiltLand;
 }
 
-interface LandSlip extends Omit<LandOrder, 'project'> {
-  id: number;
-  project: ShadowCastingProject | null;
-}
-
-interface LandAnswer {
-  id: number;
-  built: BuiltLand | null;
-}
-
+type LandSlip = WorkerSlip<LandOrder>;
+type LandAnswer = WorkerAnswer<BuiltLand>;
 type Shore = 'bank' | 'cliff' | 'post';
 
 interface LandColumn {

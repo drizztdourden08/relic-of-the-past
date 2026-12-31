@@ -4,6 +4,7 @@
 // APPLICATION site in shop_overrides.c, the SyncGateWords latching contract every
 // override table in this tree follows.
 #include "game_hooks_internal.h"
+#include "seed_refusal.h"
 #include "shop_table.h"
 #include "src/assets.h"
 
@@ -58,10 +59,12 @@ void WasmSetShopSlotOverride(int slot_index, int room_id, int ow_area, int subty
                              int new_item, int msg, int fire_id) {
   if (g_shop_override_count >= MAX_SHOP_OVERRIDES) {
     printf("[Randomizer] Shop slot override table full, ignoring room 0x%03x sub %d\n", room_id, subtype);
+    SeedRefusal_Tell(kSeedTable_Shops);
     return;
   }
   if (slot_index < 0 || slot_index >= SHOP_SLOT_COUNT) {
     printf("[Randomizer] Shop slot override refused: slot %d out of range\n", slot_index);
+    SeedRefusal_Tell(kSeedTable_Shops);
     return;
   }
   g_shop_overrides[g_shop_override_count++] = (ShopSlotOverride){

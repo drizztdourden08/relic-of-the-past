@@ -28,6 +28,10 @@ const GIVER_LINES: readonly GiverLine[] = [
   { messageId: 280, location: 'big-bomb-shop-shelf_center-slot_1', says: 'bombShopWithSuperBomb' },
 ];
 
+const NAMELESS_GIVER_LINES: ReadonlySet<GiverTextKey> = new Set([
+  'zoraGreets', 'merchantSoldOut', 'smithsWelcome', 'smithsAlone', 'smithsTogether', 'smithsAskAgain', 'bombShop', 'bombShopWithSuperBomb',
+]);
+
 const FREE_WORDS: Readonly<Partial<Record<GiverTextKey, GiverTextKey>>> = { zoraPrice: 'zoraFree', merchantOffers: 'merchantFree' };
 
-export { FREE_WORDS, GIVER_LINES };
+export { FREE_WORDS, GIVER_LINES, NAMELESS_GIVER_LINES };

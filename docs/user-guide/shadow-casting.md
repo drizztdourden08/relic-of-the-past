@@ -38,7 +38,7 @@ Between two finished areas the light goes on while the picture scrolls. On the w
 | Follows the story | Dawn after the rain, a clear day once you own a pendant, a late afternoon after the castle tower. |
 | Fixed | The light stays at the **Hour** you pick. |
 
-The time stands still in menus and texts, and it is not part of a save. It changes nothing in the rules of the game. The rainy night at the
+The time stands still in menus and texts. The save file keeps it, so a new file begins at eight in the morning and a loaded one goes on where it stood. It changes nothing in the rules of the game. The rainy night at the
 start keeps its own light in all three.
 
 In the mist of the Lost Woods the light holds back, so that enemies stay easy to see.

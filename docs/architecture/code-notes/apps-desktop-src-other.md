@@ -103,6 +103,10 @@ failed dump never makes a crash worse, and the in-app log still has everything.
 
 - `FFMPEG_TOOL_ID` is the id ffmpeg is registered under in the Brock tools module, shared so the main process and the renderer name the same tool. ffmpeg is not bundled: it is fetched on request into the app's data root, so a user who never asks never downloads 140 MB.
 
+## apps/desktop/src/stream-feed/frame-tap/
+
+The stream page draws the core's picture and none of the host's light, ground, water or weather. While those run, the core leaves things out of the drawn picture (the oval shadows, the grass over Link's feet, rain, mist, forest cover), so `wholeFrame` sends a second picture with every effect's arming off. It costs one more draw in the core per frame, only while a page watches and one of them is on. The picture without the HUD and the source of the blurred frame around a wide picture are drawn the same way; without the latter the frame stays green beside the blue fog of the woods.
+
 ## apps/desktop/src/studio/
 
 What the three studios (character, language, music) share. Each studio is a `ListDetailLayout`, the same as every other list screen: the item list on the left, folding to the dark rail, and the work area as the detail. The work area is Tessera's `StudioLayout` inside a `StudioPane`.
