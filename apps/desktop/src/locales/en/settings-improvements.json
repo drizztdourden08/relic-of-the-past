@@ -57,6 +57,8 @@
   "ground-floors.description": "Floors in houses, caves and dungeons",
   "ground-walls.label": "Walls and cliffs",
   "ground-walls.description": "Cliffs, walls of caves and masonry of dungeons, with a little moss below the grass",
+  "ground-spikes.label": "Floor spikes and sliding traps",
+  "ground-spikes.description": "Spikes come out of the room's own floor, traps are steel and brass, with sparks at the wall",
   "water-open.label": "Lakes and rivers",
   "water-open.description": "Waves, ripples and mirror images outdoors",
   "water-falls.label": "Waterfalls",
