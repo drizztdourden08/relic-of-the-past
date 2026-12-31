@@ -44,5 +44,5 @@ interface GbaEntry {
 type GbaPreset = 'original' | 'cartridge' | 'everything';
 
 export type {
-  GbaControl, GbaEntry, GbaGroup, GbaHome, GbaNeed, GbaPreset, GbaSeedRole, GbaSettings, GbaStore, GbaValue, GbaValues, SharedGbaKey,
+  GbaControl, GbaEntry, GbaGroup, GbaNeed, GbaPreset, GbaSettings, GbaStore, GbaValue, GbaValues,
 };
