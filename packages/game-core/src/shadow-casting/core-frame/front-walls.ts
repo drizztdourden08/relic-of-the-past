@@ -1,9 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX, tileReader } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
-import { FEWEST_FRONT, FRONT_BIT, ROOM_FLOORS, SCREEN_TILES, SOLID_WALL, TILE_NUMBER, TILE_PICTURE, WALL_GONE } from './core-frame.constants';
-
-const CELLS = Array.from({ length: SCREEN_TILES * SCREEN_TILES }, (_, cell) => cell);
+import { CELLS, FEWEST_FRONT, FRONT_BIT, ROOM_FLOORS, SCREEN_TILES, SOLID_WALL, TILE_NUMBER, TILE_PICTURE, WALL_GONE } from './core-frame.constants';
 
 const isMarkedFront = (word: number): boolean => (word & FRONT_BIT) !== 0;
 
