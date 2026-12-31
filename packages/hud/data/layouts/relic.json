@@ -6432,7 +6432,17 @@
                               "alignSelf": "center",
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 1"}
+                              "visible": {"from": "data", "expr": "letter_kind == 1 and here == 0"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "letter-back-lit",
+                              "element": {"type": "sprite", "file": "art/relic/pointer-left-dark", "box": {"w": 24, "h": 16}, "outline": false},
+                              "size": {"w": {"px": 7.6}, "h": {"px": 5.07}},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 1 and here == 1"}
                             },
                             {
                               "kind": "element",
@@ -6442,7 +6452,17 @@
                               "alignSelf": "center",
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 2"}
+                              "visible": {"from": "data", "expr": "letter_kind == 2 and here == 0"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "letter-forward-lit",
+                              "element": {"type": "sprite", "file": "art/relic/pointer-right-dark", "box": {"w": 24, "h": 16}, "outline": false},
+                              "size": {"w": {"px": 7.6}, "h": {"px": 5.07}},
+                              "alignSelf": "center",
+                              "justifySelf": "center",
+                              "place": {"column": 1, "row": 1},
+                              "visible": {"from": "data", "expr": "letter_kind == 2 and here == 1"}
                             },
                             {
                               "kind": "element",
@@ -6473,7 +6493,8 @@
                               "alignSelf": "center",
                               "justifySelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "visible": {"from": "data", "expr": "letter_kind == 3"}
+                              "visible": {"from": "data", "expr": "letter_kind == 3"},
+                              "states": [{"if": "here == 1", "color": "$ink"}]
                             },
                             {
                               "kind": "element",
