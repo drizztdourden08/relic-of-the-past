@@ -3,6 +3,8 @@
 // (corrected_tiles.h). They stand in tiles that nothing on the two ground layers shows in this frame.
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
+#include "seam_pieces.h"
+#include "shown_area.h"
 
 enum {
   kGroundTiles = 512,
@@ -12,6 +14,8 @@ enum {
   kNumberMask = 0x3ff,
   kPriorityAndPalette = 0x3c00,
   kNone = 0xffff,
+  // A place whose new word needs no tile of its own.
+  kNoRow = -1,
 };
 
 // The map a layer is drawn from: the game's own in the video memory, or the whole area of the wide view.
@@ -34,10 +38,10 @@ typedef struct KeptTile {
 
 static Place s_places[kCorrected_MaxPlaces];
 static int s_place_count;
-static KeptTile s_kept[kCorrected_Rows];
+static KeptTile s_kept[kCorrected_AllRows];
 static int s_kept_count;
 static bool s_is_used[kGroundTiles];
-static uint16 s_number[kCorrected_Rows];
+static uint16 s_number[kCorrected_AllRows];
 
 static TileMap MapOf(Ppu *ppu, const BgLayer *layer) {
   if (layer->useWorld && layer->world != NULL) return (TileMap){layer->world, layer->worldW, layer->worldH, 0, true};
@@ -57,6 +61,18 @@ static uint16 *WordAt(const TileMap *map, int x, int y) {
 static uint16 Look(const TileMap *map, int x, int y) {
   const uint16 *word = WordAt(map, x, y);
   return word != NULL ? *word : kNone;
+}
+
+// The finished border of the area. Only the wide picture holds the area as a whole, and only there a border shows.
+static void LayBorder(const TileMap *map) {
+  if (!map->is_world || !SeamPieces_On()) return;
+  const SeamCell *cells;
+  const int count = SeamPieces_Find(ShownArea(), map->words, map->across, map->down, &cells);
+  for (int i = 0; i < count && s_place_count < kCorrected_MaxPlaces; i++) {
+    uint16 *word = WordAt(map, cells[i].cell % kSeam_Side, cells[i].cell / kSeam_Side);
+    s_places[s_place_count++] = (Place){word, *word, cells[i].laid >= 0 ? kCorrected_Rows + cells[i].laid : kNoRow};
+    *word = cells[i].word;
+  }
 }
 
 static void FindPlaces(const TileMap *map) {
@@ -126,13 +142,15 @@ static void MarkAllUsed(Ppu *ppu) {
 
 void GameHook_CorrectedTilesBegin(Ppu *ppu) {
   s_place_count = s_kept_count = 0;
-  if (!CorrectedTiles_On() || ppu->forcedBlank || ppu->mode == 7) return;
+  if ((!CorrectedTiles_On() && !SeamPieces_On()) || ppu->forcedBlank || ppu->mode == 7) return;
   const TileMap map = MapOf(ppu, &ppu->bgLayer[1]);
-  FindPlaces(&map);
+  LayBorder(&map);
+  if (CorrectedTiles_On()) FindPlaces(&map);
   if (s_place_count == 0) return;
   MarkAllUsed(ppu);
   memset(s_number, 0, sizeof(s_number));
   for (int i = 0; i < s_place_count; i++) {
+    if (s_places[i].row == kNoRow) continue;
     const uint16 word = LayRow(&ppu->vram[ppu->bgLayer[1].tileAdr], s_places[i].row);
     if (word != 0) *s_places[i].word = word;
   }

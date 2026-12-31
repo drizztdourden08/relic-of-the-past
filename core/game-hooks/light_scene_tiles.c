@@ -4,6 +4,7 @@
 #include "game_hooks_internal.h"
 #include "light_scene.h"
 #include "minigames/maze_field.h"
+#include "seam_pieces.h"
 
 enum {
   kBlocks = 64,
@@ -32,5 +33,6 @@ EMSCRIPTEN_KEEPALIVE
 int WasmLightSceneTiles(void) {
   if (!(g_light_scene_flags & kLightScene_Record) || player_is_indoors) return 0;
   LightTiles_Write(s_tiles);
+  SeamPieces_Lay(s_tiles, BYTE(overworld_area_index));
   return (int)(uintptr_t)s_tiles;
 }
