@@ -19,12 +19,17 @@ const createBesidePainter = ({ core, pictures, flags, sleepers, neighbours, side
     if (source) layUnder({ core, source, picture: rect, part, ...frame });
   };
 
-  const drawRooms = (picture: PictureNow, frame: Frame): void => sides.shown().forEach(({ sleeper, x, y, part: shown }) => {
-    const part = overlap(picture.rect, raised(shown));
-    if (part === null) return;
-    paintSleeper(sleeper, picture, { x, y, flags: flags() });
-    layUnder({ core, source: liveSource(sleeper.core, sleeper.pixels, picture.rect), picture: picture.rect, part, ...frame });
-  });
+  const drawRooms = (picture: PictureNow, frame: Frame): void => {
+    const inView = sides.shown().flatMap((room) => {
+      const cut = overlap(picture.rect, raised(room.part));
+      return cut === null ? [] : [{ ...room, cut }];
+    });
+    fluidNow.rooms = inView.map(({ place, sleeper, x, y, part }) => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y], part }));
+    for (const { sleeper, x, y, cut } of inView) {
+      paintSleeper(sleeper, picture, { x, y, flags: flags() });
+      layUnder({ core, source: liveSource(sleeper.core, sleeper.pixels, picture.rect), picture: picture.rect, part: cut, ...frame });
+    }
+  };
 
   return (picture) => {
     const { width, height } = picture.rect, under = core.call('WasmFluidUnder', width, height), isLit = core.call('WasmFluidLightBegin', width, height) !== 0;

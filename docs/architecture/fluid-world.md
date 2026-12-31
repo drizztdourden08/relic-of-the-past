@@ -48,4 +48,4 @@ A place starts anew when Link enters it, as in the original. What he killed or d
 
 ## Places by number
 
-An outdoor area has its own number, a room its number plus `0x1000`. `shownLands()` lists the areas in the picture, the one in play first, `fluidParts()` the parts that are on, and `givesWay()` whether an old place still lies over the new one: a layer that knows only the new place rests until then.
+An outdoor area has its own number, a room its number plus `0x1000`. `shownLands()` lists the areas in the picture, the one in play first, `roomsBeside()` the rooms beside the loaded one that are in the picture, `fluidParts()` the parts that are on, and `givesWay()` whether an old place still lies over the new one: a layer that knows only the new place rests until then.

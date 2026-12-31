@@ -14,3 +14,5 @@ export { shownLands } from './shown-lands';
 export { createFloorBelow, floorBelow } from './floor-below';
 export { givesWay } from './gives-way';
 export { quartersShown } from './quarters-shown';
+export { roomsBeside } from './rooms-beside';
+export type { RoomBeside } from './room-beside.type';
