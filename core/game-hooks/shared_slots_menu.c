@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "handheld/keep_both.h"
 
 enum {
   kFirstSilverBow = 3,
@@ -13,7 +14,7 @@ enum {
 };
 
 bool GameHook_SharedCellHeld(uint8 hud_item, bool vanilla_held) {
-  if (!GrantSeamOpen()) return vanilla_held;
+  if (!SharedSlot_KeepsBoth(hud_item)) return vanilla_held;
   return (GameHook_SharedSlotsHeld() & (hud_item == kHudItem_Shovel ? kShared_Shovel : kShared_Flute)) != 0;
 }
 
@@ -42,7 +43,7 @@ static bool CanSwap(uint8 hud_item) {
 }
 
 void GameHook_MarkSwappableItem(uint16 *menu) {
-  if (!GrantSeamOpen() || !CanSwap(hud_cur_item)) return;
+  if (!SharedSlot_KeepsBoth(hud_cur_item) || !CanSwap(hud_cur_item)) return;
   menu[kMarkColumn + kMarkRow * kMenuColumns] = kTile_LetterA_Top;
   menu[kMarkColumn + (kMarkRow + 1) * kMenuColumns] = kTile_LetterA_Bottom;
 }
@@ -53,7 +54,7 @@ static bool SwapPressed(void) {
 }
 
 void GameHook_MenuSwapsSharedSlot(void) {
-  if (!GrantSeamOpen() || !SwapPressed() || !SwapItem(hud_cur_item)) return;
+  if (!SharedSlot_KeepsBoth(hud_cur_item) || !SwapPressed() || !SwapItem(hud_cur_item)) return;
   timer_for_flashing_circle = kCursorShown;
   sound_effect_2 = kSfx_Cursor;
 }

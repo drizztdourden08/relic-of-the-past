@@ -16,6 +16,9 @@
 #include "game_hooks.h"
 #include "message_items.h"
 #include "gba_alttp.h"
+#include "handheld/ground_finds.h"
+#include "handheld/tool_reach.h"
+#include "handheld/shovel.h"
 
 static bool g_ApplyLinksMovementToCamera_called;
 
@@ -2726,6 +2729,7 @@ void LinkItem_Shovel() {  // 87a32c
       AncillaAdd_ShovelDirt(23, 0); // shovel dirt
       if (is_archer_or_shovel_game)
         DiggingGameGuy_AttemptPrizeSpawn();
+      GameHook_ShovelFinds();
       Ancilla_Sfx2_Near(18);
     }
   }
@@ -3034,6 +3038,7 @@ void LinkState_SpinAttack() {  // 87a804
     state_for_spin_attack = kLinkSpinGraphicsByDir[step_counter_for_spin_attack + link_spin_offsets];
     link_delay_timer_spin_attack = kLinkSpinDelays[step_counter_for_spin_attack];
     TileDetect_MainHandler(8);
+    GameHook_SpinCutsUnder();
   }
 }
 
@@ -5458,6 +5463,7 @@ void TileDetect_MainHandler(uint8 item) {  // 87d077
   static const int8 kDoSwordInteractionWithTiles_y[] = { 20, 20, 20, 20, 4, 28, 16, 16, 22, 22, 22, 22, 4, 24, 16, 16, 16, 16, 16, 16, 20, 20, 23, 23, -4, 36, 16, 16, 4, 28, 16, 16, 4, 28, 16, 16, 4, 4, 28, 28 };
   uint16 x = ((link_x_coord + kDoSwordInteractionWithTiles_x[o]) & tilemap_location_calc_mask) >> 3;
   uint16 y = ((link_y_coord + kDoSwordInteractionWithTiles_y[o]) & tilemap_location_calc_mask);
+  GameHook_ShovelPoint(item, &x, &y);
 
   if (item == 1 || item == 2 || item == 3 || item == 6 || item == 7 || item == 8) {
     TileBehavior_HandleItemAndExecute(x, y);
@@ -6804,6 +6810,7 @@ void DiggingGameGuy_AttemptPrizeSpawn() {  // 9dfd5c
     sprite_delay_aux4[j] = 48;
     Sprite_SetX(j, (link_x_coord + kDiggingGameGuy_X[i]) & ~0xf);
     Sprite_SetY(j, (link_y_coord + 22) & ~0xf);
+    GameHook_ShovelThrows(j);
     sprite_floor[j] = 0;
     SpriteSfx_QueueSfx3WithPan(j, 0x30);
   }

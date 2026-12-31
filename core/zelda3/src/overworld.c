@@ -14,6 +14,8 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "companions.h"
+#include "handheld/ground_finds.h"
+#include "handheld/tool_reach.h"
 
 const uint16 kOverworld_OffsetBaseX[64] = {
   0,     0, 0x400, 0x600, 0x600, 0xa00, 0xa00, 0xe00,
@@ -709,6 +711,7 @@ void ResetAncillaAndCutscene() {  // 829e6e
 
 void Module09_Overworld() {  // 82a475
   kOverworldSubmodules[submodule_index]();
+  GameHook_SparklingRock();
 
   int bg2x = BG2HOFS_copy2;
   int bg2y = BG2VOFS_copy2;
@@ -2123,6 +2126,7 @@ void Overworld_HandleOverlaysAndBombDoors() {  // 82ef29
   }
   GbaAlttp_ApplyPyramidEntrance();
   GameHook_MazeFieldApply(dung_bg2, overworld_screen_index);
+  GameHook_AreaMayHaveSparkle();
 }
 
 void TriggerAndFinishMapLoadStripe_Y(int n) {  // 82ef7a
@@ -3315,6 +3319,7 @@ uint16 Overworld_ToolAndTileInteraction(uint16 x, uint16 y) {  // 9bbd82
   uint16 pos = ((y - overworld_offset_base_y) & overworld_offset_mask_y) * 8 +
     ((x - overworld_offset_base_x) & overworld_offset_mask_x);
   uint16 attr = overworld_tileattr[pos >> 1], yv;
+  if (GameHook_ToolBreaksTile(&attr, x, y)) return attr;
 
   if (!(link_item_in_hand & 2)) {
     if (!(link_item_in_hand & 0x40)) {
