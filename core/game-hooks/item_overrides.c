@@ -8,6 +8,7 @@
 // room with identical vanilla contents carry two different overrides.
 #include "game_hooks_internal.h"
 #include "mods/mod_hooks.h"
+#include "seed_refusal.h"
 
 #define MAX_OVERRIDES 256
 
@@ -71,6 +72,7 @@ EMSCRIPTEN_KEEPALIVE
 void WasmSetChestSlotOverride(int room_id, int slot, int new_item, int msg) {
   if (g_override_count >= MAX_OVERRIDES) {
     printf("[Randomizer] Override table full!\n");
+    SeedRefusal_Tell(kSeedTable_Items);
     return;
   }
   // Update existing entry if one matches

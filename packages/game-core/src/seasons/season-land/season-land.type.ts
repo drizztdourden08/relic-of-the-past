@@ -1,0 +1,47 @@
+/* @layer bridge-wasm @kind types */
+import type { ShadowCastingProject } from '../../shadow-casting-types';
+import type { AreaTiles } from '../../shadow-casting/area-tiles';
+import type { LeafLand } from '../leaf-land';
+
+type LandClass = 'none' | 'crown' | 'shrub' | 'bush' | 'hedge' | 'grass' | 'standing';
+
+interface SeasonLand {
+  area: number;
+  width: number;
+  height: number;
+  marks: Uint8Array;
+  leaves: LeafLand | null;
+}
+
+interface LandDraft {
+  home: readonly [x: number, y: number];
+  width: number;
+  height: number;
+  entries: Uint8Array;
+  marks: Uint8Array;
+}
+
+interface SeasonOrder {
+  area: number;
+  tiles: AreaTiles;
+  project: ShadowCastingProject;
+  hasLeaves: boolean;
+}
+
+interface KnownSeasonLand {
+  land: SeasonLand;
+  order: SeasonOrder;
+  pictures: Uint16Array;
+}
+
+type SeasonLandMaker = (order: SeasonOrder) => Promise<SeasonLand | null>;
+
+interface SeasonLands {
+  of: (order: SeasonOrder) => SeasonLand | null;
+  find: (area: number) => SeasonLand | null;
+  keep: (areas: readonly number[]) => void;
+  isWorking: () => boolean;
+  clear: () => void;
+}
+
+export type { KnownSeasonLand, LandClass, LandDraft, SeasonLand, SeasonLandMaker, SeasonLands, SeasonOrder };

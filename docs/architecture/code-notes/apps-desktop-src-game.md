@@ -759,6 +759,17 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - `messageId` is the pre rendered contextual receipt line for the grant, or -1 for the core's item class template fallback. `fireId` is the host assigned completion id reported when the entry substitutes, or -1 for none.
 - kFeatures3_ScriptedGrants is armed alongside the record only write, so the gate has latched into WRAM (SyncGateWords, next frame) by the time a handler applies it. A pond prize rides the pond plan's own gate, armed with the plan itself; the three fixed slots ride the scripted grant gate.
 
+## apps/desktop/src/game/seed-palace/
+
+- A seed that holds the Palace of the Four Sword puts it in play by itself: `holdSeedPalace` is called before any table of the seed is armed, and `palaceInPlay` (game-core) answers for the setting and the seed together. The core takes a sword part only while the palace is offered, so the order matters.
+- The switch Extra Dungeon then shows as set by the seed. Vanilla Safe keeps the palace out, and a start with it is refused.
+- Without the GBA files nothing starts. The start check, the roll of a new seed and the connection to a room each say it in one sentence.
+
+## apps/desktop/src/game/seed-refusals/
+
+- Every setter of a seed in the core calls `SeedRefusal_Tell` when it refuses an entry, and the checks on this side call `seedRefusals.note`. `armSessionFromPlacement` collects them and shows one message. A refused minigame item is replaced by a Piece of Heart, so its check still counts and the rest of the table stands.
+- The names in `SEED_TABLES` stand in the order of the enum in `seed_refusal.h`.
+
 ## apps/desktop/src/game/session-dialogue/
 
 Owns the per-session pool of pre-rendered receipt lines and pushes them into the core's live
