@@ -39,6 +39,7 @@ interface LiveFrame {
   time: number;
 }
 
+type AirDrift = (frame: LiveFrame) => readonly [x: number, y: number];
 type LiveAsk = Omit<LiveFrame, 'flame'> & { flame: FlameWish };
 
 type LitWhere = 'none' | 'outside' | 'room';
@@ -146,11 +147,12 @@ interface OutsideParts {
   places: readonly LivePlace[];
   air: FireAir;
   mixed: MixedLights;
+  drift: ReturnType<AirDrift>;
 }
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  Arrival, FreshTiles, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
+  AirDrift, Arrival, FreshTiles, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
   OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story, SwordFrame,
 };
