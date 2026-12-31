@@ -36,6 +36,8 @@ typedef enum SparklePhase {
   kSparkle_Struck,
 } SparklePhase;
 
+_Static_assert(kRam_Handheld + kHandheld_Count <= kRam_Sparkle, "the options have reached the sparkling rock");
+
 #define sparkle_pos (*(uint16 *)(g_ram + kRam_Sparkle))
 #define sparkle_phase (*(uint8 *)(g_ram + kRam_Sparkle + 2))
 
