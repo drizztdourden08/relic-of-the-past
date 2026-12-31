@@ -27,6 +27,7 @@
   "news.screens": "{count, plural, one {Nog # scherm} other {Nog # schermen}}",
   "news.fly": "Vlieg vanaf hier: {place}",
   "news.not-yet": "Je kunt daar nog niet komen.",
+  "news.needs-trick": "Hiervoor is een truc nodig: {tricks}",
   "news.hidden": "Hier is nog iets verborgen.",
   "news.hidden.bomb": "Hier is iets verborgen. Een bom opent het.",
   "news.hidden.break": "Hier is iets verborgen. Een bom opent het, of een aanloop.",
