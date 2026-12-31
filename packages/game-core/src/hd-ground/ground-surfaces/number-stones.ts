@@ -3,7 +3,7 @@ import { brightness } from './brightness';
 import { PIXELS_PER_STONE_STEP, ROLE, STONE_PIXEL_WEIGHT, SURFACE_BYTES, WHOLE_STONE_PX } from './ground-surfaces.constants';
 import type { SurfaceDraft, SurfaceStep } from './ground-surfaces.type';
 
-const isStone = (role: number): boolean => role === ROLE.face || role === ROLE.plank || role === ROLE.small;
+const isStone = (role: number): boolean => role === ROLE.face || role === ROLE.plank || role === ROLE.small || role === ROLE.board;
 
 const diceOf = (x: number, y: number): number => {
   let seed = Math.imul(x + 7, 0x9e3779b1) ^ Math.imul(y + 13, 0x85ebca77);
@@ -30,7 +30,7 @@ const numberStones = ({ width, entries, palette, bytes, from: [left, top] }: Sur
       const at = queue[next] ?? 0;
       for (const step of [1, -1, width, -width]) reach(at, at + step, role);
     }
-    const own = end > WHOLE_STONE_PX ? 0 : diceOf(left + (first % width), top + Math.floor(first / width));
+    const own = end > WHOLE_STONE_PX && role !== ROLE.board ? 0 : diceOf(left + (first % width), top + Math.floor(first / width));
     for (let next = 0; next < end; next += 1) bytes[(queue[next] ?? 0) * SURFACE_BYTES + 2] = own;
   };
   return () => {

@@ -2,6 +2,7 @@
 export { CHIP_FRAG } from './chip-frag';
 export { CLOSE_FRAG } from './close-frag';
 export { FLAT_FRAG } from './flat-frag';
+export { FLOOR_FRAG } from './floor-frag';
 export { FOOT_FRAG } from './foot-frag';
 export { GROUND_FIELD_FRAG } from './field-frag';
 export { highFrag } from './high-frag';
