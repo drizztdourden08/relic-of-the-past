@@ -97,7 +97,7 @@ export default defineBrockConfig({
     author: { name: 'drizztdourden_', email: 'drizztdourden08@users.noreply.github.com' },
     copyright: 'Copyright (c) 2026 drizztdourden_',
     linuxCategory: 'Game',
-    window: { titleBar: { mobile: false } },
+    window: { sandbox: true, titleBar: { mobile: false } },
     profilesRoute: 'data/profiles',
     repo: { owner: 'drizztdourden08', name: 'relic-of-the-past' },
     artifactPrefix: 'rotp-',
