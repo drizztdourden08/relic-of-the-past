@@ -4,10 +4,8 @@ import { areaRect } from '../places/area-rect';
 import { PIXEL, ROOM_PLACES, SCREEN } from '../places/places.constants';
 import { raised } from '../places/raised';
 import type { PictureNow } from '../places/places.type';
-import { ABOVE, BESIDE, DRAW_EVERY } from './floor-below.constants';
+import { ABOVE, BESIDE, DRAW_EVERY, SIZE } from './floor-below.constants';
 import type { FloorBelowKeeper, FloorBelowOptions } from './floor-below.type';
-
-const SIZE = SCREEN * SCREEN * PIXEL;
 
 const createFloorBelow = ({ core, second, flags }: FloorBelowOptions): FloorBelowKeeper => {
   const now = { above: -1, below: -1, pixels: 0, drawnAt: 0, serial: 0, shift: [0, 0] as readonly [number, number] };

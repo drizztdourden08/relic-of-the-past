@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { AIR_CAST } from '../../shadow-casting/gl-passes';
 import { leafArt } from './leaf-art';
 import { DRAWN_ROWS, FEET, TONES } from './leaf-paint.constants';
 
@@ -31,7 +32,7 @@ bool isHidden(ivec2 frame) {
   float standing = float(texelFetch(u_foot, at, 0).r);
   if (standing > v_foot + 1.0) return true;
   if (owner.r != SPRITE) return u_isShade > 0.5 && standing > 0.0;
-  return u_isShade > 0.5 || (owner.g > 0u && owner.g < ${FEET}u && u_feet[owner.g].x > v_foot + 1.0);
+  return u_isShade > 0.5 || owner.g == ${AIR_CAST} || (owner.g > 0u && owner.g < ${FEET}u && u_feet[owner.g].x > v_foot + 1.0);
 }
 
 void main() {

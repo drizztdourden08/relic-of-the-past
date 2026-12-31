@@ -75,12 +75,20 @@ bool Fluid_IsPassingDrop(int k) {
   return sprite_state[k] == kStateAlive && sprite_type[k] >= kFirstDrop && sprite_type[k] <= kLastDrop && sprite_stunned[k] != 0;
 }
 
+bool Fluid_IsThing(int type) {
+  // Antifairies, sparks, rollers, fire bars, spikes, cannons, eyes, pipes, switches, platforms and the like.
+  static const uint8 kThings[][2] = {{0x14, 0x15}, {0x1c, 0x1c}, {0x1e, 0x1e}, {0x21, 0x21}, {0x33, 0x33}, {0x37, 0x38}, {0x57, 0x57}, {0x5b, 0x61}, {0x63, 0x63}, {0x66, 0x69}, {0x6c, 0x6c}, {0x72, 0x72}, {0x77, 0x77}, {0x7d, 0x80}, {0x82, 0x82}, {0x8a, 0x8a}, {0x93, 0x93}, {0x95, 0x98}, {0xa4, 0xa4}, {0xae, 0xb1}, {0xba, 0xba}, {0xbf, 0xbf}, {0xc2, 0xc2}, {0xc5, 0xc6}, {0xd1, 0xd1}, {0xd4, 0xd4}, {0xed, 0xf2}};
+  for (int i = 0; i < countof(kThings); i++)
+    if (type >= kThings[i][0] && type <= kThings[i][1]) return true;
+  return false;
+}
+
 static int NoteSprite(FluidLeftPlace *p, int k, uint16 block) {
   int x = Sprite_GetX(k), y = Sprite_GetY(k), home_x = x, home_y = y;
   if (p->place & kFluid_RoomPlace) RoomHome(p->place & ~kFluid_RoomPlace, block, &home_x, &home_y);
   else OutdoorHome(block, &home_x, &home_y);
   p->sprites[p->count++] = (FluidLeftSprite){.block = block, .x = (uint16)x, .y = (uint16)y, .home_x = (uint16)home_x, .home_y = (uint16)home_y, .type = sprite_type[k]};
-  return FluidMax(abs(home_x - x), abs(home_y - y)) * kFramesPerPixel;
+  return Fluid_IsThing(sprite_type[k]) ? 0 : FluidMax(abs(home_x - x), abs(home_y - y)) * kFramesPerPixel;
 }
 
 // Returns how many frames the longest way home takes.

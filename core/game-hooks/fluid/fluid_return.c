@@ -72,7 +72,7 @@ static FluidBody BodyOf(int k, bool hide) {
 static void Begin(int k) {
   Returning *r = &s_back[k];
   *r = (Returning){.step = kStep_Free, .block = Fluid_BlockOf(k), .ignores = sprite_ignore_projectile[k], .smoke = kSmoke_None};
-  if (r->block == kNobody || !WasThere(r->block)) return;
+  if (r->block == kNobody || Fluid_IsThing(sprite_type[k]) || !WasThere(r->block)) return;
   const FluidLeftSprite *kept = Kept(r->block);
   int x = 0, y = 0;
   if (kept != NULL && Fluid_WalkHome(kept, (int)(s_entered_at - s_place->left_at), &x, &y)) return;
@@ -145,6 +145,13 @@ static void PuffDrops(void) {
   }
 }
 
+// In the original a drop is out of the picture after the change, and gone with it. In sight of the player it blinks
+// out in the sleeping copy (fluid_sleep.c), so the place he comes into does not keep it as well.
+static void LeaveDrops(void) {
+  for (int k = 0; k < kFluid_Sprites; k++)
+    if (Fluid_IsPassingDrop(k)) sprite_state[k] = 0;
+}
+
 static void Forget(void) {
   s_place->known = false;
   s_place = NULL;
@@ -152,6 +159,7 @@ static void Forget(void) {
 
 void Fluid_NoteArrival(void) {
   Smoke_Clear();
+  LeaveDrops();
   memset(s_back, 0, sizeof(s_back));
   Fluid_NoteWholeGround();
   s_place = Fluid_LeftPlace(Fluid_PlaceNow());
@@ -187,21 +195,17 @@ void Fluid_SleepBegin(uint16 place) {
 }
 
 static void LoadAgain(FluidLeftPlace *p) {
-  if (player_is_indoors) {
-    Sprite_DisableAll();
-    Dungeon_LoadSprites();
-  } else {
-    Sprite_ReloadAll_Overworld();
-  }
+  Sprite_ReloadAll_Overworld();
   memset(s_back, 0, sizeof(s_back));
   s_place = p;
   s_entered_at = s_arrived_at = Now();
 }
 
+// A room is not loaded again: its dead stay dead for a while, and its traps go on turning.
 bool Fluid_SleepFrame(void) {
   FluidLeftPlace *p = Fluid_LeftPlace(Fluid_PlaceNow());
   if (p == NULL) return false;
   Fluid_RegrowFrame(p);
-  if (s_place == NULL && Now() >= p->settles_at) LoadAgain(p);
+  if (!player_is_indoors && s_place == NULL && Now() >= p->settles_at) LoadAgain(p);
   return s_place == NULL;
 }

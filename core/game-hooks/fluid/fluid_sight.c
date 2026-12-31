@@ -8,7 +8,7 @@
 #include "fluid_sight.h"
 
 enum { kCells = 64, kCellPixels = 8, kHalf = 32, kFadeFrames = 20, kLookEvery = 3, kStep = 4, kClose = 10, kFeetDown = 20,
-       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000 };
+       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000, kOutside = 0xffff, kSlack = 18 };
 
 typedef struct {
   bool seen, ready;  // seen from here; the host has the picture of it
@@ -86,10 +86,11 @@ static FluidRect Picture(void) {
   return (FluidRect){ x - ppu->extraLeftRight, y - ppu->extraTopBottom, 256 + 2 * ppu->extraLeftRight, 240 + 2 * ppu->extraTopBottom };
 }
 
+// The half he stands in, and whatever the game's own frame shows: in two rooms it stands across both halves.
 static void NoteOwnHalf(uint32 since) {
-  FluidRect shown = Fluid_ShownPart();
+  const FluidRect shown = Fluid_ShownPart(), frame = { BG2HOFS_copy2 + kSlack, BG2VOFS_copy2 + kSlack, 256 - 2 * kSlack, 224 - 2 * kSlack };
   for (int q = 0; q < 4; q++)
-    if (Meets(shown, QuarterRect(q))) Uncover(q, since);
+    if (Meets(shown, QuarterRect(q)) || Meets(frame, QuarterRect(q))) Uncover(q, since);
 }
 
 // The new half is there at once when it was uncovered before he went in, and comes out of the black otherwise.
@@ -103,8 +104,13 @@ void Fluid_SightEnter(int from_side, FluidRect left) {
 }
 
 void Fluid_SightFrame(void) {
-  if (!Fluid_On(kFluid_Rooms) || main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
+  if (!Fluid_On(kFluid_Rooms)) return;
+  if (!player_is_indoors) {
+    s_room = kOutside;
+    return;
+  }
   if (s_room != dungeon_room_index) Fluid_SightEnter(-1, (FluidRect){ 0 });
+  if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
   FluidRect picture = Picture(), own = Fluid_ShownPart();
   NoteOwnHalf(Fluid_ShownFrames());
   for (int q = 0; q < 4; q++)
@@ -122,7 +128,19 @@ static int ShareSince(uint32 since) {
   return passed >= kFadeFrames ? kFluid_Whole : (int)passed * kFluid_Whole / kFadeFrames;
 }
 
-int Fluid_QuarterShare(int quarter) { return s_quarter_seen[quarter] ? ShareSince(s_quarter_since[quarter]) : 0; }
+int Fluid_QuarterShare(int quarter) { return s_room == dungeon_room_index && s_quarter_seen[quarter] ? ShareSince(s_quarter_since[quarter]) : 0; }
+
+FluidRect Fluid_UncoveredPart(void) {
+  FluidRect part = Fluid_ShownPart();
+  for (int q = 0; q < 4; q++) {
+    if (!Fluid_QuarterShare(q)) continue;
+    const FluidRect r = QuarterRect(q);
+    const int right = FluidMax(part.x + part.w, r.x + r.w), bottom = FluidMax(part.y + part.h, r.y + r.h);
+    part.x = FluidMin(part.x, r.x), part.y = FluidMin(part.y, r.y);
+    part.w = right - part.x, part.h = bottom - part.y;
+  }
+  return part;
+}
 
 const FluidRect *Fluid_SidePart(int side, int *share) {
   *share = s_side[side].ready ? ShareSince(s_side[side].since) : 0;
@@ -149,6 +167,15 @@ int WasmFluidSides(void) {
     out[i][0] = side->ready ? 2 : side->seen;
     out[i][1] = side->part.x, out[i][2] = side->part.y, out[i][3] = side->part.w, out[i][4] = side->part.h;
   }
+  return (int)(uintptr_t)out;
+}
+
+// How much of the black is gone from each quarter of the loaded room, 0 to 256: upper left, upper right, lower left,
+// lower right, 256 pixels each. All of it while no part of the fluid world covers rooms.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidUncovered(void) {
+  static int32 out[4];
+  for (int q = 0; q < 4; q++) out[q] = Fluid_On(kFluid_Rooms) && s_room == dungeon_room_index ? Fluid_QuarterShare(q) : kFluid_Whole;
   return (int)(uintptr_t)out;
 }
 

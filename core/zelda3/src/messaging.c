@@ -2,6 +2,7 @@
 #include "gba_alttp.h"
 #include "zelda_rtl.h"
 #include "variables.h"
+#include "snes/ppu.h"
 #include "snes/snes_regs.h"
 #include "dungeon.h"
 #include "hud.h"
@@ -27,8 +28,8 @@ static bool WorldMap_CalculateOamCoordinates(Point16U *pt);
 static void WorldMap_ShiftMarkerForWideView(Point16U *pt) {
   if (GameHook_FluteMapHoldsMapFrame())
     return;
-  pt->x += (uint16)g_oam_wide_budget;
-  pt->y += (uint16)g_oam_tall_budget;
+  pt->x += g_zenv.ppu->extraLeftRight;
+  pt->y += g_zenv.ppu->extraTopBottom;
 }
 
 static const int8 kDungMap_Tab0[15] = {-1, -1, -1, -1, -1, 2, 0, 10, 4, 8, -1, 6, 12, 14, -1};

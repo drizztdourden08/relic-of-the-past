@@ -33,6 +33,8 @@ static bool s_loading;  // the copy is on its way, and no part of the fluid worl
 
 bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No || s_loading; }
 
+bool Fluid_IsLeftPlace(void) { return s_sleep == kSleep_Left; }
+
 static void CameraToView(void) {
   if (player_is_indoors) return;
   int x, y;
@@ -44,7 +46,7 @@ static void CameraToView(void) {
 }
 
 static const FluidLeftSprite *LeftSprite(const FluidLeftPlace *left, int k) {
-  if (sprite_state[k] != kStateAlive) return NULL;
+  if (sprite_state[k] != kStateAlive || Fluid_IsThing(sprite_type[k])) return NULL;
   for (int i = 0; i < left->count; i++)
     if (left->sprites[i].block == Fluid_BlockOf(k)) return &left->sprites[i];
   return NULL;

@@ -108,6 +108,13 @@ Spot openSpot(vec2 area, vec2 frame) {
   return Spot(vec3(0.0, 0.0, 1.0), 1.0, 1.0, 0.0, 0.0, 0.0, vec3(0.0), skyAt(area, frame), 0.0, 0.0, 1.0, vec3(0.0));
 }
 
+Spot airSpot(vec2 area, vec2 frame) {
+  Spot spot = openSpot(area, frame);
+  spot.normal = normalize(vec3(0.0, 0.45, 0.8));
+  spot.lamps = texture(u_lamps, area / u_size).rgb * 4.0 * texture(u_live, frame / u_frame).a;
+  return spot;
+}
+
 Spot castSpot(vec2 area, vec2 frame, int number) {
   Spot spot;
   vec4 stand = u_cast[number];
