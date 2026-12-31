@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { AirPass, MakePass } from '../../shadow-casting/doors/doors.type';
 import { createProgram } from '../../webgl/gl-helpers';
+import { keepToBox } from '../../webgl/keep-to-box';
 import { PETAL_GLOW_FRAG } from './petal-glow-frag';
 import { PETAL_GLOW_VERT } from './petal-glow-vert';
 import { POINT_PARTS } from './petal-glow.constants';
@@ -19,7 +20,7 @@ const makePetalAir: MakePass<AirPass> = (gl) => {
   gl.bindVertexArray(null);
   return {
     isNeeded: ({ clock, time }) => clock.night > 0 && petalOffer.at(time) !== null,
-    draw: ({ clock: { night }, time, view, mask }) => {
+    draw: ({ clock: { night }, time, view, mask, drawnBox }) => {
       const offer = petalOffer.at(time), { points, count } = offer ? find(offer) : { points: null, count: 0 };
       if (!points || count === 0) return;
       gl.useProgram(program);
@@ -33,10 +34,12 @@ const makePetalAir: MakePass<AirPass> = (gl) => {
       gl.uniform1f(places.zoom, gl.drawingBufferWidth / view.width);
       gl.uniform1f(places.seconds, time / 1000);
       gl.uniform1f(places.night, night);
+      keepToBox(gl, drawnBox, { height: view.height, scale: gl.drawingBufferWidth / view.width });
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE);
       gl.drawArrays(gl.POINTS, 0, count);
       gl.disable(gl.BLEND);
+      gl.disable(gl.SCISSOR_TEST);
       gl.bindVertexArray(null);
     },
     dispose: () => {

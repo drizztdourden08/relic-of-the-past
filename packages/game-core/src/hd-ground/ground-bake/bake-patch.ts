@@ -4,6 +4,7 @@ import type { CellBox, GroundKinds } from '../ground-kinds';
 import { SURFACE_BYTES } from '../ground-surfaces';
 import { REACH_PX } from './ground-bake.constants';
 import type { BakeWork } from './ground-bake.type';
+import { clearBox } from './clear-box';
 import { rulesFor } from './rules-for';
 import { runRule } from './run-rule';
 
@@ -25,7 +26,8 @@ const bakePatch = (work: BakeWork, ground: GroundKinds, box: CellBox): void => {
   upload(gl, bake.surface, ground.surface.bytes, { width: ground.width, box, parts: SURFACE_BYTES });
   const left = Math.max(0, box.left * TILE_PX - REACH_PX), top = Math.max(0, box.top * TILE_PX - REACH_PX);
   const right = Math.min(ground.width, box.right * TILE_PX + REACH_PX), bottom = Math.min(ground.height, box.bottom * TILE_PX + REACH_PX);
-  for (const rule of rulesFor(bake.parts)) runRule(work, rule, [left, top, right - left, bottom - top]);
+  clearBox(gl, bake, [left, top, right - left, bottom - top]);
+  for (const rule of rulesFor(bake)) runRule(work, rule, [left, top, right - left, bottom - top]);
 };
 
 export { bakePatch };

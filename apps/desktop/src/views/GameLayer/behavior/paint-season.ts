@@ -5,6 +5,7 @@ import { useDayClockStore } from '@app/stores/day-clock-store';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { askedSeason } from './asked-season';
 import { clockNow } from './clock-now';
+import { drawnPart } from './drawn-part';
 import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 import { SEASON_USER } from './useSeasons.constants';
 import type { SeasonFrame } from './useSeasons.type';
@@ -17,7 +18,7 @@ const paintSeason = ({ renderer, live, picture, time }: SeasonFrame): boolean =>
   if (!core || !colors || !viewport) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport), { dayMinutes } = clockNow(), litHour = useDayClockStore.getState().hour;
   const scene = live.follow({ ...wanted, core, colors, project, litHour, dayMinutes, time, left: viewLeft, top: viewTop + FIRST_GROUND_ROW });
-  return scene !== null && renderer.render(picture, scene);
+  return scene !== null && renderer.render(picture, scene, drawnPart(viewport, core.mask));
 };
 
 export { paintSeason };

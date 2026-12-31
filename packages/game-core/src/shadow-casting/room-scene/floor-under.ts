@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { furnitureShadeOf } from '@rotp/game-data';
+import { furnitureShadeOf } from '@rotp/game-data/light-data';
 import { TILE_PX, tileReader } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
 import { floorCells } from './floor-cells';

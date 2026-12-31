@@ -42,5 +42,7 @@
   "domain-description.link-sprites": "Własne sprite'y gracza w Studiu postaci.",
   "domain-description.languages": "Wyodrębnione języki i Twoje zestawy językowe.",
   "domain-description.msu": "Paczki muzyczne MSU-1 i pliki robocze Studia MSU.",
-  "domain-description.logs": "Dzienniki sesji i konsoli oraz zrzuty debugowania."
+  "domain-description.logs": "Dzienniki sesji i konsoli oraz zrzuty debugowania.",
+  "domain.mods": "Mody",
+  "domain-description.mods": "Dodane mody, każdy w osobnym folderze."
 }

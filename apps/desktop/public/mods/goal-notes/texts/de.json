@@ -1,0 +1,9 @@
+{
+  "goals": "Ziele",
+  "show-done.label": "Erledigte Ziele zeigen",
+  "show-done.text": "Abgehakte Ziele bleiben in der Liste.",
+  "placeholder": "Ein neues Ziel",
+  "add": "Hinzufügen",
+  "remove": "Entfernen",
+  "empty": "Noch nichts zu tun."
+}

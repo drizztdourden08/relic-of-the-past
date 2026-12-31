@@ -20,6 +20,7 @@ uniform vec4 u_tones[5];
 uniform vec2 u_view;
 uniform vec2 u_home;
 uniform vec2 u_flow;
+uniform vec2 u_skyWay;
 uniform vec2 u_frame;
 uniform vec4 u_drawn;
 uniform vec2 u_size;

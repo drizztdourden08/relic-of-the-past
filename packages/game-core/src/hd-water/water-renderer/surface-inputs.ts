@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { airWays } from '../../air-ways';
 import type { SurfaceDraw, SurfaceInputs, SurfacePart, WaterGl } from './water-renderer.type';
 import { NO_GLOW, NO_SHIFT } from './water-renderer.constants';
 import { waterTones } from './water-tones';
@@ -19,7 +20,7 @@ const surfaceInputs = (water: WaterGl, draw: SurfaceDraw, { place, field, ripple
       u_still: share(shown.hasStill), u_falling: share(shown.hasFalls),
     },
     vectors: {
-      u_view: [scene.left - home[0] + shift[0], scene.top - home[1] + shift[1]], u_home: home, u_flow: ground.flow,
+      u_view: [scene.left - home[0] + shift[0], scene.top - home[1] + shift[1]], u_home: home, u_flow: ground.flow, u_skyWay: airWays.at(scene.time).sky,
       u_moon: glow.moon, u_frame: [width, height], u_drawn: scene.drawnBox, u_size: [field.width, field.height],
     },
     lists: {

@@ -42,13 +42,13 @@ flowchart TD
 ```
 
 Packages are imported by name, through their barrel (`@rotp/<subject>`) or one of the
-few subpaths a package exports (`@rotp/build-code/node`, `@rotp/asset-extraction/buffer`, `@rotp/asset-extraction/node`, `@rotp/asset-extraction/rom-release`, `@rotp/hub-contracts/node`,
+few subpaths a package exports (`@rotp/build-code/node`, `@rotp/asset-extraction/buffer`, `@rotp/asset-extraction/node`, `@rotp/asset-extraction/rom-release`, `@rotp/game-data/light-data`, `@rotp/hub-contracts/node`,
 `@rotp/design/packs`). Inside the desktop app, `@app/*` points at `apps/desktop/src/`.
 
 ## Dependency invariants
 
 1. Apps depend on packages, packages on lower packages, and nothing depends on an app.
-   The package order is play-modes, asset-extraction, run-record, run-proof, build-code, race-lobby, game-data, hub-contracts, features,
+   The package order is play-modes, mods, asset-extraction, run-record, run-proof, build-code, race-lobby, game-data, hub-contracts, features,
    input-mapping, game-core, roms, languages, msu, hud, packs, randomizer, navigation,
    hub-server, hub-client, design.
 2. Domain packages hold no React and no Electron. React that two apps share lives in
@@ -85,6 +85,7 @@ If a change would break an invariant, the code is in the wrong zone. Re-place it
 | Parses a ROM / builds assets | `packages/asset-extraction/src/` | One `compile-*` per domain; Node readers on `./node`. |
 | What a race records and how it is played again to compare | `packages/run-proof/` | See [run-proof.md](run-proof.md). |
 | Rules of a game mode for several players (rounds, points, who hides next) | `packages/play-modes/` | Imports nothing, takes time and seed as values, so a server can run it. |
+| Reads, checks or orders a mod | `packages/mods/` | Plain logic. The closed page, the runtime and the shell parts stay in `apps/desktop/src/mods/`. |
 | Contract read by the desktop app, a site and an API | `packages/hub-contracts/` | Types, schemas, rights, routes. |
 | Generic UI atom (Button, Select) | Tessera `@drizztdourden08/tessera/primitives` | use the part; a missing one is a Tessera proposal |
 | Generic structural combo (Card, Dialog, Overlay) | Tessera `@drizztdourden08/tessera/composites` | use the part; a missing one is a Tessera proposal |

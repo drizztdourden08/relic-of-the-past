@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { outdoorDoorsOf } from '@rotp/game-data';
+import { outdoorDoorsOf } from '@rotp/game-data/light-data';
 import type { AreaPixels } from '../area-tiles';
 import { isFlameColor } from '../flame-sway';
 import type { FoundObject } from '../object-finding';
