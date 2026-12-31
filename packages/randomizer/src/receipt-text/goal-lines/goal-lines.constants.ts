@@ -69,7 +69,7 @@ const GOAL_PHRASES: Readonly<Record<ReceiptVoice['language'], GoalPhrases>> = {
   ja: {
     all: [['この せかいが もとめるのは {goal}。']],
     some: [['この せかいが もとめるのは つぎの うち {count}つ、 {goal}。']],
-    handIn: [['もとめられた ことを すべて はたしたな。 おうごんの ちからは そなたの もの。 めを とじよ…']],
+    handIn: [['もとめられた ことを すべて はたしたな。 おうごんの ちからは そなたの もの。 めを とじよ。']],
     atSage: [['はたしたら サハスラーラの ところへ いきなさい。']],
     names: { pieces: 'トライフォースの かけら', crystals: 'クリスタル', pendants: 'もんしょう', bosses: 'ボス', pedestal: 'もりの だいざ', ganon: 'ガノン' },
   },
