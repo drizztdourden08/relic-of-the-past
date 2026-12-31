@@ -4,7 +4,7 @@ import { MOD_APP_CALLS, MOD_PAGE_CALLS } from '../../limits/known-calls.constant
 import { BASE_LANGUAGE } from '../../text/mod-text.constants';
 import type { CheckInput } from '../check-input.type';
 import { textIn } from '../json/text-in';
-import type { ModFinding, NameKind } from '../mod-finding.type';
+import type { ModFinding } from '../mod-finding.type';
 import { textsIn } from '../texts/texts-in';
 import { marksIn } from './marks-in';
 import { APP_NAME_MARKS, PAGE_NAME_MARKS, RULE_NAME_MARKS, SPAWN_RE, callsPattern } from './name-marks.constants';

@@ -1,5 +1,4 @@
 /* @layer packages @kind constants */
-import type { FindingProblem } from '@rotp/mods';
 import type { Said } from './said.type';
 import type { JsonReason } from './json-said.type';
 

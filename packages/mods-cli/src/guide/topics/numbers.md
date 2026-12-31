@@ -88,12 +88,10 @@ defineRules({
 
 `before` may be a plain variable here, because nothing is lost when it begins again.
 
-**Every enemy leaves a heart.** `killed` comes first, then the enemy fades, then it leaves something or nothing. So wait until its place among the sprites is empty, or holds a drop:
+**Every enemy leaves a heart.** `killed` comes first, then the enemy fades, then it leaves something or nothing. So wait until its place among the sprites is empty. When it is in play again, it holds the drop:
 
 ```js
 const HEART = 0xd8;
-const FIRST_DROP = 0xd8;
-const LAST_DROP = 0xe3;
 const THROWN_THING = 0xec;
 const dying = new Map();
 
@@ -108,12 +106,10 @@ defineRules({
   frame: ({ game, ram }) => {
     for (const [at, { x, y }] of dying) {
       const state = ram.read(0xdd0 + at);
-      const type = ram.read(0xe20 + at);
-      const isDrop = state === 9 && type >= FIRST_DROP && type <= LAST_DROP;
       if (state === 6 || state === 7) continue;
       if (state === 0 && !game.free) continue;
       dying.delete(at);
-      if (state === 0 && !isDrop) game.spawn(HEART, x, y);
+      if (state === 0) game.spawn(HEART, x, y);
     }
   },
   room: () => dying.clear(),
