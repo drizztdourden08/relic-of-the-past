@@ -8,6 +8,7 @@ interface LightSwitches {
   darkWorldColors: boolean;
   swordGlow: boolean;
   realFire: boolean;
+  modernFire: boolean;
 }
 
 export type { LightSwitches };

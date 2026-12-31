@@ -13,6 +13,7 @@ interface FireDraw {
   view: { width: number; height: number };
   strength: number;
   air: FireAir;
+  isModern: boolean;
 }
 
 interface FirePass {

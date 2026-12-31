@@ -11,6 +11,7 @@ uniform vec2 u_view;
 uniform vec2 u_frame;
 out vec2 v_at;
 flat out vec4 v_root;
+flat out vec4 v_box;
 flat out vec4 v_shape;
 flat out vec4 v_bed;
 flat out vec4 v_hot;
@@ -19,6 +20,7 @@ flat out vec4 v_warm;
 void main() {
   v_at = mix(a_box.xy, a_box.zw, a_corner);
   v_root = a_root;
+  v_box = a_box;
   v_shape = a_shape;
   v_bed = a_bed;
   v_hot = a_hot;

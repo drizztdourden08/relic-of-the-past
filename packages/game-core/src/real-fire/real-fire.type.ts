@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 type FireTone = readonly [red: number, green: number, blue: number];
 type FireBox = readonly [left: number, top: number, right: number, bottom: number];
+type FireCover = 'none' | 'grate' | 'wood';
 type FireWay = 'up' | 'right' | 'down' | 'left';
 
 interface FireShape {
@@ -8,7 +9,7 @@ interface FireShape {
   height: number;
   smoke: number;
   sparks: number;
-  isBehind: boolean;
+  cover: FireCover;
 }
 
 interface FireSpot {
@@ -44,4 +45,4 @@ interface FlameTile {
   palette: number;
 }
 
-export type { BurningFire, FireBox, FireKeeper, FireShape, FireSpot, FireTone, FireWay, FlameTile };
+export type { BurningFire, FireBox, FireCover, FireKeeper, FireShape, FireSpot, FireTone, FireWay, FlameTile };
