@@ -53,6 +53,7 @@
   "controller.switchProfile": "Invoerprofiel wisselen",
   "picture.lost.title": "Het beeld is weggevallen",
   "picture.lost.message": "Het grafische stuurprogramma is opnieuw gestart en het beeld kwam niet terug. Het spel is gepauzeerd en er is niets verloren.",
+  "picture.effectOff": "Deze beeldverbetering kon niet starten op je grafische kaart: {effect}. Het spel gaat zonder verder.",
   "picture.lost.reload": "Beeld opnieuw laden",
   "notice.dismiss": "Sluiten",
   "streamer.chat": "Nieuw chatbericht",

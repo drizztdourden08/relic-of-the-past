@@ -53,6 +53,7 @@
   "controller.switchProfile": "Przełącz profil wejścia",
   "picture.lost.title": "Obraz został utracony",
   "picture.lost.message": "Sterownik graficzny uruchomił się ponownie, a obraz nie wrócił. Gra jest wstrzymana i nic nie przepadło.",
+  "picture.effectOff": "Tego ulepszenia obrazu nie udało się uruchomić na twojej karcie graficznej: {effect}. Gra działa dalej bez niego.",
   "picture.lost.reload": "Wczytaj obraz ponownie",
   "notice.dismiss": "Zamknij",
   "streamer.chat": "Nowa wiadomość na czacie",

@@ -4,6 +4,8 @@
 
 These are the Enhancements group in Settings.
 
+After an install or an update the graphics card has to prepare these effects once. The app does that in the background, in the menus or while you already play, and each effect fades in when it is ready. If a card refuses one, it stays off with a message and the game goes on without it.
+
 ## Overworld
 
 **Edge Effect:** a toggle, on by default. It fills the black border around the play area with a blurred, gently animated mirror of the scene instead of solid black.
