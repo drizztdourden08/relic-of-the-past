@@ -27,7 +27,7 @@ const swing = (state: DriftState, { blade }: FieldStep): SettlePlace[] => {
 const explode = (state: DriftState, { bangs }: FieldStep): SettlePlace[] => bangs.map(({ x, y }) => {
   ringWall(state, { x, y, ...BANG });
   throwPowder(state, { x, y, many: BANG.powder, up: BANG.up, spread: BANG.spread });
-  return { x, y, reach: BANG.reach, flat: WAY.flat };
+  return { x, y, reach: BANG.reach, flat: WAY.flat, rounds: BANG.rounds };
 });
 
 const createDrifts = (land: SnowLand) => {

@@ -80,6 +80,7 @@ interface SettlePlace {
   y: number;
   reach: number;
   flat: number;
+  rounds?: number;
 }
 
 export type { Burst, Dent, DriftState, Drifts, Plough, PloughBlade, Powder, Print, SettlePlace, Tread };

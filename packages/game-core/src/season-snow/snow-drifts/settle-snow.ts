@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { isOpenAt } from '../snow-field';
 import { SETTLE, SLANT } from './snow-drifts.constants';
-import type { DriftState } from './snow-drifts.type';
+import type { DriftState, SettlePlace } from './snow-drifts.type';
 import { addPile } from './add-pile';
 import { loosen } from './loosen';
 import { massAt } from './mass-at';
@@ -33,9 +33,9 @@ const settleCell = (state: DriftState, x: number, y: number): void => {
   addPile(state, cell + 1, SETTLE.spill);
 };
 
-const settleSnow = (state: DriftState, { x, y, reach, flat }: { x: number; y: number; reach: number; flat: number }): void => {
+const settleSnow = (state: DriftState, { x, y, reach, flat, rounds = SETTLE.rounds }: SettlePlace): void => {
   const { width, height } = state.land, left = Math.max(0, Math.floor(x - reach)), right = Math.min(width - 1, Math.ceil(x + reach)), top = Math.max(0, Math.floor(y - reach * flat)), bottom = Math.min(height - 1, Math.ceil(y + reach * flat));
-  for (let round = 0; round < SETTLE.rounds; round += 1) for (let row = top; row < bottom; row += 1) for (let col = left; col < right; col += 1) settleCell(state, col, row);
+  for (let round = 0; round < rounds; round += 1) for (let row = top; row < bottom; row += 1) for (let col = left; col < right; col += 1) settleCell(state, col, row);
 };
 
 export { settleSnow };
