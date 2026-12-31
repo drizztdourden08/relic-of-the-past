@@ -6,6 +6,7 @@ import type { ModValues } from '@app/stores/mods-store';
 
 interface WantedRules {
   id: string;
+  version: string;
   code: string;
   allowed: readonly RuleHook[];
   settings: RuleSettings;

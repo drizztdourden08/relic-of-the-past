@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind logic */
+import type { FileMemory } from '@rotp/mod-rules';
 import { platformFiles } from '../platform-files';
-import type { FileMemory } from './rules-memory-files.type';
 
 const memoryFile = (profileId: string): string => `profiles/${profileId}/mods/rules-memory/files.json`;
 

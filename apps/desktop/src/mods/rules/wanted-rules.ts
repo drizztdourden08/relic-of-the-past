@@ -7,7 +7,7 @@ const wantedRules = ({ order, running, found, values }: RulesFacts): WantedRules
     if (one === undefined || !one.ok || one.mod.rules === null) return [];
     const { rules: code, manifest } = one.mod;
     const allowed = manifest.access.flatMap((access) => (access.kind === 'game.rules' ? access.hooks : []));
-    return [{ id, code, allowed, settings: values[id] ?? {} }];
+    return [{ id, version: manifest.version, code, allowed, settings: values[id] ?? {} }];
   });
 
 export { wantedRules };

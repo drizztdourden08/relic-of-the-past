@@ -1,24 +1,24 @@
 /* @layer renderer-app @kind logic */
 import { getProfileId } from '@rotp/game-core';
-import type { StateStampMods } from '@rotp/game-core';
+import { fileMemories } from '@rotp/mod-rules';
+import type { FileMemory, RulesMemory } from '@rotp/mod-rules';
 import { log } from '@app/log-bus';
 import { rulesMemoryFiles } from '@app/storage/mod-records';
-import type { FileMemory } from '@app/storage/mod-records';
-import { FILES_REMEMBERED } from './rules.constants';
 
-const kept: { files: readonly FileMemory[] } = { files: [] };
+const kept = { memories: fileMemories([]) };
 
 const savedMemory = {
   load: async (): Promise<void> => {
     const profileId = getProfileId();
-    kept.files = profileId === null ? [] : await rulesMemoryFiles.load(profileId);
+    kept.memories = fileMemories(profileId === null ? [] : await rulesMemoryFiles.load(profileId));
   },
-  of: (checksum: number): StateStampMods | null => kept.files.find((one) => one.checksum === checksum)?.mods ?? null,
-  keep: (checksum: number, mods: StateStampMods): void => {
-    kept.files = [{ checksum, mods }, ...kept.files.filter((one) => one.checksum !== checksum)].slice(0, FILES_REMEMBERED);
+  files: (): readonly FileMemory[] => kept.memories.files(),
+  of: (checksum: number): RulesMemory | null => kept.memories.of(checksum),
+  keep: (checksum: number, mods: RulesMemory): void => {
+    kept.memories.keep(checksum, mods);
     const profileId = getProfileId();
     if (profileId === null) return;
-    rulesMemoryFiles.save(profileId, kept.files).catch((error: unknown) => { log.app(`The memory of the rules was not saved: ${String(error)}`, 'error'); });
+    rulesMemoryFiles.save(profileId, kept.memories.files()).catch((error: unknown) => { log.app(`The memory of the rules was not saved: ${String(error)}`, 'error'); });
   },
 };
 
