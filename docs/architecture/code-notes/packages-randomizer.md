@@ -2289,6 +2289,11 @@ Which rows of the dataset a seed fills, read off the record and nothing else. A 
 - A new option of this kind adds a field to `SeedTwists`, a draw in `seedTwistsOf` and a row in the option catalog. The hint option is not of this kind: its result depends on where the items of every world are, so the world package writes it (`world/telepathic-hints/`). The world package, the slot data and the player file take the row from the catalog. `AP_WORLD_VERSION` goes up when the rows change.
 - A field is present only when its option is on, so a seed without the options is the same as one made before they existed.
 
+## packages/randomizer/src/world/tracker-tells/
+
+- The option `tracker_tells`: the most the tracker of a seed may tell. The five levels stand in `TRACKER_TELLS` from the most to the least, and `leastTelling` picks the strictest of several. The seed, the player's own setting and a race each give one level.
+- The level is a field of `SeedTwists`, so a local seed, an Archipelago room and an Archipelia room carry it the same way.
+
 ## packages/randomizer/src/world/shops/shop-list-name.ts
 
 The name a shop is listed under inside its own world's section. A world-titled heading already says which half of the overworld it covers, so the listed name drops those words. That is a presentation rule, not a fact about the shop, so it is derived here and not stored. The words are taken out anywhere in the name, because one shop wears its half inside a parenthesis; the parenthesised area that tells two same-named shops apart survives. One shop needs an exception: stripping the world words off the dark-world potion shop and the potion seller's hut leaves both reading "Potion Shop", so the hut is listed under its own name.

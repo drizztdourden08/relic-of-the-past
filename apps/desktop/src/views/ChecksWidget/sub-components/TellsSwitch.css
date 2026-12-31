@@ -1,0 +1,12 @@
+/* @layer renderer-widgets @kind style */
+.tells-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.tells-switch__line {
+  color: var(--c-text-muted);
+}

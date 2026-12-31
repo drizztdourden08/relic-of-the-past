@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Text } from '@drizztdourden08/tessera/primitives';
+import { TELLS_EVERYTHING } from '@rotp/randomizer';
 import { ChecksTracker } from '@app/compounds/ChecksTracker';
 import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { useTrackerData } from '../../../hooks/useTrackerData';
@@ -14,8 +15,8 @@ const SpoilerPanel = () => {
   const streaming = useStreamerMode();
   const {
     viewMode, setViewMode, grouping, setGrouping, filter, setFilter,
-    snapshot, stats, groupTree, run, placement, placementView,
-  } = useTrackerData({ initialGrouping: ['sphere'], initialViewMode: 'detailed', tellsPrizes: true });
+    snapshot, stats, groupTree, run, placement, placementView, telling,
+  } = useTrackerData({ initialGrouping: ['sphere'], initialViewMode: 'detailed', tellsAll: true });
 
   const unplacedNotice = useMemo(() => {
     const { unmatchedLocations, unmatchedItems } = placementView;
@@ -38,6 +39,8 @@ const SpoilerPanel = () => {
 
   if (!placement) return <SpoilerHint text={t('views-randomizer:spoiler.noPlacement')} />;
   if (streaming) return <SpoilerHint text={t('views-game-layer:streamer.spoiler')} />;
+
+  if (telling.allowed !== TELLS_EVERYTHING) return <SpoilerHint text={t('views-randomizer:spoiler.locked')} />;
 
   return (
     <ChecksTracker

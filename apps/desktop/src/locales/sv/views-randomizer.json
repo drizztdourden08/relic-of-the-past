@@ -121,5 +121,6 @@
   "presets.own-setting": "Din egen inställning",
   "presets.more": "Förvalsåtgärder",
   "tracker.trick.title": "Bara öppen med ett trick: {tricks}",
-  "tracker.badge.trick": "trick"
+  "tracker.badge.trick": "trick",
+  "spoiler.locked": "Den här seeden håller spoilerloggen stängd tills du når målet."
 }
