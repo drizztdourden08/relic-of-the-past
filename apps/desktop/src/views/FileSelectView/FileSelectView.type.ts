@@ -37,6 +37,8 @@ interface FilesPointerInput extends Pick<FilesEngine, 'placed' | 'effectAt' | 'f
   onNameKey: (key: string, presses: boolean) => void;
 }
 
+interface ScreenPoint { clientX: number; clientY: number }
+
 interface NameKeys {
   onKey: (key: string, presses: boolean) => void;
   onPress: (on: HudMenuPress) => boolean;
@@ -48,4 +50,4 @@ interface NameInput {
   engine: FilesEngine;
 }
 
-export type { FilesEngine, FilesEngineInput, FilesPointerInput, FilesSessionProps, FilesStep, NameInput, NameKeys };
+export type { FilesEngine, FilesEngineInput, FilesPointerInput, FilesSessionProps, FilesStep, NameInput, NameKeys, ScreenPoint };

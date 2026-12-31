@@ -13,11 +13,13 @@ import { sameView } from './same-view';
 import { sessionAt } from './session-at';
 import { startSession } from './start-session';
 import type { PointerOptions } from './useTouchPointers.type';
+import { useTouchTaps } from './useTouchTaps';
 
 const useTouchPointers = (options: PointerOptions) => {
   const { layout, box, enabled, hold, onPress } = options;
   const sessions = useRef(new Map<number, TouchSession>());
   const [view, setView] = useState<TouchViewState>(IDLE_VIEW);
+  const taps = useTouchTaps();
   const dpadIsStick = useControlSchemeStore((s) => s.scheme === 'modern');
 
   const apply = useCallback(() => {
@@ -29,10 +31,11 @@ const useTouchPointers = (options: PointerOptions) => {
   const { cancel: cancelHold } = hold;
   const reset = useCallback(() => {
     sessions.current.clear();
+    taps.clear();
     cancelHold();
     setView(IDLE_VIEW);
     clearTouchPad();
-  }, [cancelHold]);
+  }, [cancelHold, taps]);
 
   useEffect(() => {
     reset();
@@ -55,6 +58,7 @@ const useTouchPointers = (options: PointerOptions) => {
     const point = localPoint(event);
     const movementTaken = [...sessions.current.values()].some((s) => s.kind === 'movement');
     const session = startSession(point, layout, box, movementTaken);
+    if (taps.begin(event, session.kind === 'button')) return;
     sessions.current.set(event.pointerId, session);
     if (session.kind === 'empty') hold.begin(event.pointerId, point);
     apply();
@@ -72,7 +76,7 @@ const useTouchPointers = (options: PointerOptions) => {
   };
 
   const onPointerUp = (event: PointerEvent<HTMLElement>): void => {
-    if (!sessions.current.delete(event.pointerId)) return;
+    if (taps.end(event) || !sessions.current.delete(event.pointerId)) return;
     hold.end(event.pointerId);
     apply();
   };

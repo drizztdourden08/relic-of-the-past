@@ -27,6 +27,7 @@ enum {
   kDividerCol = 15,
   kDividerTile = 0x495,
   kEmptyTile = 0x7f,
+  kLastGroundRow = 28,
 };
 
 static uint8 RawCell(int row, int col) {
@@ -97,10 +98,19 @@ static void ClearDivider(void) {
   }
 }
 
+// The cartridge's tilemap ends with one row of ground under the box, enough for 224 lines. A picture of
+// 240 lines shows the rows below it too, so they take the same ground.
+static void ExtendGround(void) {
+  const uint16 *ground = &g_zenv.vram[kGridMapVram + kLastGroundRow * kMapCols];
+  for (int row = kLastGroundRow + 1; row < kMapRows; row++)
+    memcpy(&g_zenv.vram[kGridMapVram + row * kMapCols], ground, kMapCols * sizeof(*ground));
+}
+
 bool GameHook_NameFileJapanese(void) {
   if (!LanguageJa_On())
     return SelectUsJaName_Frame();
   ClearDivider();
+  ExtendGround();
   NameGrid_ScrollX(kScrollX0);
   NameGrid_ScrollY(BarY, InputY);
   NameGrid_DrawSprites((uint8)(kCursorX0 + selectfile_var4 * kCursorStep), kCursorY);
