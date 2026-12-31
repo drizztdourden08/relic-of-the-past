@@ -43,7 +43,7 @@ const useModsPage = () => {
     void (async () => { for (const file of files) await askForFile(file.name, new Uint8Array(await file.arrayBuffer()), text); })();
   }, [text]);
   const lookAgain = useCallback(() => void readMods(), []);
-  const addExample = useCallback(() => void addExampleMod().then(readMods), []);
+  const addExample = useCallback(() => void addExampleMod().then(() => readMods()), []);
   const startOthers = useCallback(() => { void startWatch.begin(on).then(() => useModsStore.setState({ crashed: null })); }, [on]);
   const api = hostApi();
   const openFolder = api === null ? null : () => void api.revealDataDomain(MODS_DOMAIN);
