@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import type { CoreCast, CoreLightFrame } from '../core-frame';
 import { FACING_ANGLES, FOLLOW_MS, HAND_AHEAD_PX, LINK_CAST, LINK_LIGHT, NO_LIGHTS, SWING_MS, WHOLE_TURN } from './moving-lights.constants';
 import type { LightSource, LightSourceFrame, LinkFlame, MovingLight } from './moving-lights.type';
 
@@ -24,13 +25,16 @@ const lightOf = ({ angle, x, y }: LinkFlame, spot: { x: number; y: number }, car
   };
 };
 
+const isLampLit = ({ room, hasLinkLight }: CoreLightFrame): boolean => (room?.isDark ? room.hasCone : hasLinkLight);
+
+const isUnderCover = ({ room }: CoreLightFrame, { isUnder }: CoreCast): boolean => room === null && isUnder;
+
 const createLinkLight = (): LightSource => {
   let flame: LinkFlame | null = null, last = { x: 0, y: 0, time: 0 };
 
   const find = ({ core, time }: LightSourceFrame) => {
     const at = core.casts.findIndex(({ kind }) => kind === LINK_CAST), link = core.casts[at];
-    const isLit = core.room?.isDark ? core.room.hasCone : core.hasLinkLight;
-    if (!isLit || !link || link.right < link.left) {
+    if (!isLampLit(core) || !link || link.right < link.left) {
       flame = null;
       return NO_LIGHTS;
     }
@@ -41,7 +45,7 @@ const createLinkLight = (): LightSource => {
     const before = flame ?? { angle, x: 0, y: 0 };
     flame = goToward(isNear ? { ...before, x: before.x + moved.x * 0.5, y: before.y + moved.y * 0.5 } : before, angle, { x: 0, y: 0 }, step);
     last = { ...spot, time };
-    return { lights: [{ ...lightOf(flame, spot, at + 1), isCovered: core.room === null && link.isUnder }], glows: [] };
+    return { lights: [{ ...lightOf(flame, spot, at + 1), isCovered: isUnderCover(core, link) }], glows: [] };
   };
 
   return { kinds: () => [], find };

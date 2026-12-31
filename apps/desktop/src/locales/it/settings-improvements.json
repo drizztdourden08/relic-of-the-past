@@ -57,6 +57,8 @@
   "ground-floors.description": "Pavimenti di case, grotte e dungeon",
   "ground-walls.label": "Pareti e scogliere",
   "ground-walls.description": "Scogliere, pareti delle grotte e muri dei dungeon, con un po' di muschio sotto l'erba",
+  "ground-spikes.label": "Spuntoni nel pavimento e trappole scorrevoli",
+  "ground-spikes.description": "Gli spuntoni escono dal pavimento della stanza, le trappole sono di acciaio e ottone, con scintille sul muro",
   "water-open.label": "Laghi e fiumi",
   "water-open.description": "Onde, cerchi e riflessi all'aperto",
   "water-falls.label": "Cascate",

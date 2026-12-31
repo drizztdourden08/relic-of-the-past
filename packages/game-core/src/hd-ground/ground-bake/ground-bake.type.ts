@@ -28,6 +28,7 @@ interface GroundBake {
   surface: WebGLTexture;
   hasSand: boolean;
   isRoom: boolean;
+  hasSpikes: boolean;
   parts: GroundParts;
   layers: Record<LayerName, Layer>;
 }
