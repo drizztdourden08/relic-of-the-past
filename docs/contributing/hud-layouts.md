@@ -298,7 +298,7 @@ width of the picture, so a layout can put the hearts under the name on an uprigh
 running game (`apps/desktop/src/file-select/ground-pieces.ts`) and shows plain drawings of our own where no game runs.
 
 A finger picks a line with the first tap and presses it with the second. A letter or a key it writes at once. The on-screen
-buttons let a tap through that hits a line and no button. A picture narrower than 224 is drawn smaller, so the lines fit.
+buttons let a tap through that hits a line and no button. A picture narrower than 200 is drawn smaller, so the lines fit.
 
 The setting File select chooses the look. Enhanced lives in the file of Compact. A layout without `files` shows the one it
 is based on. The core side is `core/game-hooks/file_select_host.c`.

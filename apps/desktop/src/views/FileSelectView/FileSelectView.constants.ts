@@ -7,7 +7,7 @@ const LINE_KINDS: readonly HudTouchTarget['kind'][] = ['node'];
 
 const FINGER_REACH = 8;
 
-const LEAST_WIDE = 224;
+const LEAST_WIDE = 200;
 
 const REPEATED_PRESSES: ReadonlySet<HudMenuPress> = new Set<HudMenuPress>(['up', 'down', 'left', 'right', 'face-left', 'shoulder-left', 'shoulder-right']);
 const REPEAT_AFTER_MS = 380;
