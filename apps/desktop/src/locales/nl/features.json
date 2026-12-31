@@ -221,6 +221,8 @@
   "feature.mountainGraphics.message": "De Dodenberg houdt zijn eigen beelden als je erheen vliegt terwijl het nog regent, of als je te voet over de rand loopt.",
   "feature.effectMemoryFix.label": "Overlappend effectgeheugen",
   "feature.effectMemoryFix.message": "De IJsstaf, de lamp en het magisch poeder veranderen een vliegende boemerang niet meer. Zet deze truc uit: op afstand bestuurde boemerang.",
+  "feature.environmentSprites.label": "Verbeterde omgevingsbeelden",
+  "feature.environmentSprites.message": "Bomen bij een klif snijden er geen rechte randen meer in, en de posten van huisdeuren reiken tot de drempel.",
   "controls.function.saveState": "Savestate {slot} opslaan",
   "controls.function.loadState": "Savestate {slot} laden",
   "controls.function.pause": "Pauze",

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { roomGroundLevelsOf } from '@rotp/game-data';
+import { roomGroundLevelsOf } from '@rotp/game-data/light-data';
 import { hangDeck } from '../height-scene';
 import type { SceneDraft } from '../height-scene';
 import { WALK_FROM, WALK_TO } from './room-scene.constants';

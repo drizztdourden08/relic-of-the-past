@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { groundLevelsOf } from '@rotp/game-data';
+import { groundLevelsOf } from '@rotp/game-data/light-data';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import { SKY_RIM } from './height-scene.constants';
 
