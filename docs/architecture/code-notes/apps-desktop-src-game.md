@@ -646,6 +646,8 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 
 - The numbers in the item texts count what other players sent. The server sends its whole list on every connection, so the list is read from the socket, and the received index of the save says how much of it this save has taken.
 
+`giftsAfterStart` leaves out the items the server hands over at the start (location -2). The seed's own world already counts those, so the tracker must not add them again.
+
 ## apps/desktop/src/game/randomizer-client/server-delivery/
 
 - Hands one server item to the delivery queue. Which items reach here (the received index, the echo of an in-world pickup, the room check) is decided by apps/desktop/src/game/randomizer-client/online-received; this resolves, queues and keeps track of what it queued.
