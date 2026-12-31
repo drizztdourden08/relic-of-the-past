@@ -33,6 +33,7 @@ void Fluid_ViewSet(int x, int y);
 bool Fluid_MovesView(void);
 bool Fluid_ViewIsKnown(void);
 void Fluid_ViewFollow(void);
+void Fluid_ViewGlide(int from_x, int from_y, float share);  // from a corner to where the game's camera stands
 void Fluid_ViewMove(int x, int y);  // the picture stays, the world under it is another one
 
 // fluid_sleep.c
@@ -65,7 +66,13 @@ void Fluid_NoteArrival(uint16 place);
 void Fluid_ReturnFrame(void);
 
 // fluid_cover.c
-void Fluid_CoverStart(int x, int y, int frames);  // the new place opens around this point of the world
+typedef struct {
+  int x, y;           // the new place opens around this point of the world
+  int delay, frames;  // how long the old one stays whole, and how long it takes to give way
+  int zoom;           // by how many percent the old one grows (or shrinks) meanwhile
+} FluidCover;
+
+void Fluid_CoverStart(const FluidCover *cover);
 bool Fluid_IsCovered(void);
 
 // fluid_door.c
@@ -85,7 +92,23 @@ int Fluid_FlightAt(void);     // the entry of the way
 void Fluid_BirdFrame(void);
 void Fluid_BirdForget(void);  // in a copy made in the air
 
+// core/wasm-build/emscripten_view.c
+void Fluid_ShrinkView(void);  // the view of play again, after the flight
+
+// fluid_stairs.c
+bool Fluid_StairsBegin(void);
+bool Fluid_RunStairs(int *shift_x, int *shift_y);
+bool Fluid_IsClimbing(void);
+bool Fluid_ClimbFrame(void);     // the true core's frame while the player is on the stairs
+void Fluid_ClimbOnOldFloor(void);  // the same in the sleeping copy of the floor he comes from
+
 // fluid_player.c
+enum { kFluid_PoseBytes = 0x50 };
+typedef struct {
+  uint8 bytes[kFluid_PoseBytes], floor;
+} FluidPose;
+void Fluid_KeepPose(FluidPose *pose);
+void Fluid_DrawPose(const FluidPose *pose);  // draws the player as he stood then
 void Fluid_HidePlayer(bool hidden);
 
 // fluid_room_view.c

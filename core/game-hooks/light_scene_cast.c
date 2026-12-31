@@ -230,6 +230,8 @@ int LightCast_Append(const LightCast *more, int count) {
   return first;
 }
 
+int LightCast_Own(void) { return s_own; }
+
 void LightCast_End(Ppu *ppu) {
   for (int i = 0; i < s_own; i++) s_cast[i].under = s_feet[i].covered * 2 > s_feet[i].pixels;
   for (int i = 0; i < s_hidden_count; i++) {

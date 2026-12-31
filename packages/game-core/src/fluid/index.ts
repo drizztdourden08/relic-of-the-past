@@ -7,5 +7,6 @@ export { createPlaces } from './places';
 export type { FluidHost, TrueCore } from './places';
 export { openSecondCore } from './second-core';
 export type { SecondCore } from './second-core';
+export { flightZoom } from './flight-zoom';
 export { fluidParts } from './fluid-parts';
 export { shownLands } from './shown-lands';

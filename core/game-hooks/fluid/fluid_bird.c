@@ -16,10 +16,10 @@
 #include "../flight/flight.h"
 #include "fluid_state.h"
 
-enum { kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kMountainPlace = 0,
+enum { kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kInTheAir = 0x20, kMountainPlace = 0,
        kMostEntries = 480, kFullLight = 15, kHurry = 4, kLandingCap = 400, kHudLayer = 4, kBirdKind = 0x27,
        kBirdCells = 3, kCellWords = 4, kFlapFrames = 4, kGlideFrames = 26, kCallFrames = 40, kCall = 0x1e,
-       kMirrored = 0x40, kFront = 0x30, kShadowBelow = 28, kTurnPixels = 2, kShadowChar = 0x6c, kShadowFlags = 0x28, kCellReach = 32, kBig = 2, kAway = 0xf0, kWhole = 256 };
+       kMirrored = 0x40, kFront = 0x30, kShadowBelow = 28, kTurnPixels = 2, kShadowChar = 0x6c, kShadowFlags = 0x28, kCellReach = 32, kBig = 2, kAway = 0xf0, kWhole = 256, kAncillas = 10 };
 
 typedef enum { kBird_Rests,
                kBird_Asks,
@@ -135,12 +135,23 @@ static void FlyOn(void) {
   s_at += (filtered_joypad_H | filtered_joypad_L | joypad1H_last | joypad1L_last) & 0xc0 ? kHurry : 1;
 }
 
+// A state that was saved in the air knows the chosen place and where he stood: the flight begins once more there.
+static void StartOver(void) {
+  int x = clampi(link_x_coord - 120, ow_scroll_vars0.xstart, ow_scroll_vars0.xend);
+  int y = clampi(link_y_coord - 108, ow_scroll_vars0.ystart, ow_scroll_vars0.yend);
+  BG1HOFS_copy = BG1HOFS_copy2 = BG2HOFS_copy = BG2HOFS_copy2 = (uint16)x;
+  BG1VOFS_copy = BG1VOFS_copy2 = BG2VOFS_copy = BG2VOFS_copy2 = (uint16)y;
+  some_menu_ctr = 0;
+  overworld_map_state = kState_LoadLand;
+}
+
 // Runs once in each frame of the flute's map screen. True when that frame is taken.
 bool GameHook_FluidFlight(void) {
+  if (s_state == kBird_Rests && overworld_map_state == kState_FadeIn && some_menu_ctr & kInTheAir) StartOver();
   if (s_state == kBird_Rests && overworld_map_state == kState_LoadLand && CanFly()) {
     s_place = birdtravel_var1[0];
     s_state = kBird_Asks;
-    some_menu_ctr |= kButton_Cancel;
+    some_menu_ctr |= kButton_Cancel | kInTheAir;
   }
   if (s_state != kBird_Flies || overworld_map_state != kState_FadeIn) return false;
   if (s_at < s_count) FlyOn();
@@ -152,9 +163,18 @@ static bool LandIsBack(void) { return overworld_map_state == kState_FadeIn; }
 // The game's bird holds the player until it stands over his landing place.
 static bool IsLetGo(void) {
   if (main_module_index != MODULE_OVERWORLD || submodule_index != 0) return false;
-  for (int k = 0; k < 10; k++)
+  for (int k = 0; k < kAncillas; k++)
     if (ancilla_type[k] == kBirdKind && ancilla_step[k]) return false;
   return link_visibility_status == 0;
+}
+
+// The game's bird comes in on an arc made for the narrow view. It leaves from where the player was let go.
+static void RiseFromHere(void) {
+  for (int k = 0; k < kAncillas; k++) {
+    if (ancilla_type[k] != kBirdKind) continue;
+    ancilla_z[k] = ancilla_z_vel[k] = ancilla_z_subpixel[k] = 0;
+    ancilla_x_lo[k] = (uint8)link_x_coord, ancilla_x_hi[k] = (uint8)(link_x_coord >> 8);
+  }
 }
 
 static void Begin(void) {
@@ -163,7 +183,10 @@ static void Begin(void) {
   s_count = 1, s_at = s_frames = 0;
   s_state = kBird_Flies;
   s_count = FluidMin(AskForWay(), kMostEntries);
-  if (s_count <= 0) s_state = kBird_Rests;
+  if (s_count <= 0) {
+    s_state = kBird_Rests;
+    Fluid_ShrinkView();
+  }
   INIDISP_copy = 0;
   if (s_state == kBird_Flies) return;
   birdtravel_var1[0] = s_place;
@@ -173,10 +196,12 @@ static void Begin(void) {
 
 static void Land(void) {
   s_state = kBird_Lands;
+  Fluid_ShrinkView();
   birdtravel_var1[0] = s_place;
   some_menu_ctr = 0;
   overworld_map_state = kState_LoadLand;
   Fluid_RunHidden(&IsLetGo, kLandingCap);
+  RiseFromHere();
   s_state = kBird_Rests;
   INIDISP_copy = kFullLight;
   Fluid_Arrived();
@@ -197,6 +222,7 @@ void Fluid_BirdFrame(void) {
   if (s_state == kBird_Rests) return;
   if (main_module_index != MODULE_MENU || submodule_index != kSubmodule_BirdMap) {
     s_state = kBird_Rests;
+    Fluid_ShrinkView();
     return;
   }
   if (s_state == kBird_Asks) Begin();

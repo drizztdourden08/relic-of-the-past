@@ -100,6 +100,39 @@ void WasmSetExtendedAspect(int extra_cols, int extra_rows) {
     ResizeDisplay();
 }
 
+// The bird flies high: the core draws more of the land than the view shows, |cols| and |rows| beyond the 256 x 224
+// picture on each side, whatever the features allow for play. The kept size comes back with Fluid_ShrinkView.
+static struct {
+  bool grown;
+  int cols, rows, wide, tall, width, height;
+} s_view;
+
+EMSCRIPTEN_KEEPALIVE
+void WasmFluidGrowView(int cols, int rows) {
+  Ppu *ppu = g_zenv.ppu;
+  if (!s_view.grown) {
+    s_view.cols = ppu->extraLeftRight, s_view.rows = ppu->extraTopBottom;
+    s_view.wide = g_oam_wide_budget, s_view.tall = g_oam_tall_budget;
+    s_view.width = g_snes_width, s_view.height = g_snes_height;
+  }
+  s_view.grown = true;
+  ppu->extraLeftRight = (uint16)IntMin(IntMax(cols, 0), kPpuExtraLeftRight);
+  ppu->extraTopBottom = (uint16)IntMin(IntMax(rows, 0), kPpuExtraTopBottom);
+  g_oam_wide_budget = (uint16)GameHook_FluidShiftBudget(false, ppu->extraLeftRight);
+  g_oam_tall_budget = (uint16)GameHook_FluidShiftBudget(true, ppu->extraTopBottom);
+  g_snes_width = 256 + 2 * ppu->extraLeftRight, g_snes_height = 224 + 2 * ppu->extraTopBottom;
+  if (g_window != NULL) ResizeDisplay();
+}
+
+void Fluid_ShrinkView(void) {
+  if (!s_view.grown) return;
+  s_view.grown = false;
+  g_zenv.ppu->extraLeftRight = (uint16)s_view.cols, g_zenv.ppu->extraTopBottom = (uint16)s_view.rows;
+  g_oam_wide_budget = (uint16)s_view.wide, g_oam_tall_budget = (uint16)s_view.tall;
+  g_snes_width = s_view.width, g_snes_height = s_view.height;
+  if (g_window != NULL) ResizeDisplay();
+}
+
 void ApplyRenderFlags(int flags) {
   int previous = g_ppu_render_flags;
   flags &= ~kPpuRenderFlags_Height240;

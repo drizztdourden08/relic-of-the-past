@@ -42,16 +42,10 @@ bool Fluid_IsWalkingIn(void) { return s_step < s_steps; }
 
 static int Between(int from, int to, int part, int whole) { return from + (to - from) * part / whole; }
 
-static float Eased(float t) { return t * t * (3 - 2 * t); }
-
-// The view goes from where it stood to where the game's camera rests in the new room, while the player walks.
-static void MoveView(void) {
-  float t = Eased((float)s_step / s_steps);
-  Fluid_ViewSet(s_view_x + (int)(((int)BG2HOFS_copy2 - s_view_x) * t), s_view_y + (int)(((int)BG2VOFS_copy2 - s_view_y) * t));
-}
-
 bool GameHook_FluidWalksIn(void) {
-  if (!Fluid_IsWalkingIn() || Fluid_IsHidden() || Fluid_IsSleeping()) return false;
+  if (Fluid_IsHidden() || Fluid_IsSleeping()) return false;
+  if (Fluid_ClimbFrame()) return true;
+  if (!Fluid_IsWalkingIn()) return false;
   s_step++;
   uint8 frozen = flag_unk1, submodule = submodule_index;
   link_x_coord = (uint16)Between(s_from_x, s_to_x, s_step, s_steps);
@@ -61,6 +55,6 @@ bool GameHook_FluidWalksIn(void) {
   Sprite_Main();
   LinkOam_Main();
   flag_unk1 = frozen, submodule_index = submodule;
-  MoveView();
+  Fluid_ViewGlide(s_view_x, s_view_y, (float)s_step / s_steps);
   return true;
 }

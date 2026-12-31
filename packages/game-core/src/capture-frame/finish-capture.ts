@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { captureState } from './capture-state';
 import { clearPending } from './clear-pending';
+import { drawShown } from './draw-shown';
 import { encodePicture } from './encode-picture';
 
 const finishCapture = (): void => {
@@ -12,7 +13,7 @@ const finishCapture = (): void => {
     return;
   }
   const { canvas, pen } = base;
-  for (const layer of layers?.() ?? []) pen.drawImage(layer, 0, 0, canvas.width, canvas.height);
+  for (const layer of layers?.() ?? []) drawShown(pen, layer);
   void encodePicture(canvas).then(pending);
 };
 

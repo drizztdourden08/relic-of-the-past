@@ -56,6 +56,10 @@ void WasmFluidLightPlace(int x, int y, int width, int height, int count) {
   s_cast_count += count;
 }
 
+// The figures of the true picture stand first in the list of the last frame, this many.
+EMSCRIPTEN_KEEPALIVE
+int WasmFluidOwnFigures(void) { return LightCast_Own(); }
+
 void Fluid_MergeLight(uint8 *mask, uint8 *entries, int width, int height) {
   bool used = g_zenv.ppu->underPixels != NULL && s_mask != NULL && width == s_width && height == s_height;
   int first = LightCast_Append(s_casts, used ? s_cast_count : 0);

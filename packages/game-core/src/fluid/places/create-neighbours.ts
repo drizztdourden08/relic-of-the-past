@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { areaRect } from './area-rect';
+import { areaInPicture } from './area-in-picture';
 import { areasIn } from './areas-in';
 import type { Neighbours } from './create-neighbours.type';
 import type { PlacesParts } from './create-places.type';
@@ -15,7 +15,7 @@ const createNeighbours = ({ core, seconds, pictures, sleepers, isOpen, flight }:
 
   const roomAround = (picture: PictureNow): readonly number[] => {
     const { before } = rooms;
-    return before !== null && overlap(picture.rect, areaRect(before)) !== null && sleepers.at(before) ? [before] : [];
+    return before !== null && overlap(picture.rect, areaInPicture(before)) !== null && sleepers.at(before) ? [before] : [];
   };
 
   const around = (picture: PictureNow, by: number): readonly number[] =>

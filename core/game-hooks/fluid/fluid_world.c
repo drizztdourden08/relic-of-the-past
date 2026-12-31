@@ -13,12 +13,12 @@ enum { kGridCells = 256, kUnknownGround = 0xffff, kCrossCap = 400, kStickPixels 
 typedef struct {
   uint16 x, y;
   uint8 x_vel, y_vel, facing, direction, last_direction, running, speed, sword, sword_frames, handler;
-} FluidPose;
+} BorderPose;
 
 static uint32 s_wanted, s_parts, s_shown_frames;
 static bool s_crossing, s_hidden;
 static uint16 s_ground[kGridCells * kGridCells];
-static FluidPose s_pose;
+static BorderPose s_pose;
 static int s_hidden_frames;
 
 bool Fluid_On(uint32 part) { return (s_parts & part) != 0; }
@@ -55,7 +55,7 @@ static int SideLeft(void) {
 }
 
 static void KeepPose(void) {
-  s_pose = (FluidPose){ .x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel,
+  s_pose = (BorderPose){ .x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel,
                         .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last,
                         .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y,
                         .sword_frames = button_b_frames, .handler = link_player_handler_state };
@@ -143,12 +143,13 @@ static void RunHiddenChange(void) {
   TellHostOfArrival(0, 0);
 }
 
-static void RunHiddenDoor(void) {
+// A change that leaves the old place as a cover over the new one. |run| says how far the two lie apart.
+static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   int x = 0, y = 0;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
   AskHostToKeepPlace(Fluid_PlaceNow());
   s_hidden = true;
-  bool through = Fluid_RunDoor(&x, &y);
+  bool through = run(&x, &y);
   s_hidden = false;
   Fluid_SoundAfterChange();
   if (!through) return;
@@ -187,8 +188,9 @@ void GameHook_FluidAfterFrame(void) {
   // A blow holds the player in his area: the game's own test then sends him back a step and changes nothing.
   if (submodule_index == 0) s_crossing = false;
   if (s_crossing) RunHiddenChange();
-  else if (Fluid_DoorBegins()) RunHiddenDoor();
+  else if (Fluid_DoorBegins()) RunHiddenCover(Fluid_RunDoor);
   else if (Fluid_RoomBegins()) RunHiddenRoom();
+  else if (Fluid_StairsBegin()) RunHiddenCover(Fluid_RunStairs);
   Fluid_BirdFrame();
   Fluid_ReturnFrame();
   Fluid_ViewFollow();
