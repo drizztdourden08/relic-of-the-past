@@ -32,6 +32,12 @@ int WasmPathRoomSecret(void) {
   return ChestsStanding() | dung_hdr_tag[0] << kTagShift | dung_hdr_tag[1] << kTagShift * 2 | kRoomRead;
 }
 
+// The live tiles of the room he stands in, a byte each: the upper floor, then the lower one. 0 outdoors.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathRoomTiles(void) {
+  return PathView_IsOn() && player_is_indoors ? (int)(uintptr_t)dung_bg2_attr_table : 0;
+}
+
 // 1 when a sprite of |type| is on the screen.
 EMSCRIPTEN_KEEPALIVE
 int WasmPathHasSprite(int type) {

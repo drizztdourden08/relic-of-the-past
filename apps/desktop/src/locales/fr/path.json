@@ -54,6 +54,9 @@
   "news.key": "Il vous faut d'abord une clé.",
   "news.work": "Le chemin est fermé ici. On peut l'ouvrir.",
   "news.work-ahead": "Le chemin est fermé plus loin. On peut l'ouvrir.",
+  "news.pegs": "Ces blocs sont levés. Frappez un interrupteur de cristal.",
+  "news.switch": "Un interrupteur au sol ouvre le chemin.",
+  "news.room": "Quelque chose dans cette salle ouvre le chemin.",
   "news.small-key": "Il manque une petite clé sur ce chemin : {place}.",
   "news.big-key": "Il manque la grande clé sur ce chemin : {place}."
 }

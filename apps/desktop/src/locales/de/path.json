@@ -54,6 +54,9 @@
   "news.key": "Du brauchst erst einen Schlüssel.",
   "news.work": "Der Weg ist hier zu. Er lässt sich öffnen.",
   "news.work-ahead": "Der Weg ist weiter vorn zu. Er lässt sich öffnen.",
+  "news.pegs": "Diese Blöcke stehen oben. Schlag einen Kristallschalter.",
+  "news.switch": "Ein Bodenschalter öffnet den Weg.",
+  "news.room": "Etwas in diesem Raum öffnet den Weg.",
   "news.small-key": "Auf diesem Weg fehlt ein kleiner Schlüssel: {place}.",
   "news.big-key": "Auf diesem Weg fehlt der große Schlüssel: {place}."
 }
