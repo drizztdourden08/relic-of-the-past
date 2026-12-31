@@ -132,6 +132,7 @@ interface LivePlaces {
   list: () => readonly LivePlace[];
   area: () => number;
   isThere: () => boolean;
+  lookAhead: (project: ShadowCastingProject, core: CoreLightFrame) => void;
   follow: (project: ShadowCastingProject, core: CoreLightFrame, time: number) => void;
   clear: () => void;
 }

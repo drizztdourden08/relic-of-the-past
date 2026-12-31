@@ -61,6 +61,8 @@ ${SPIKE_INK}
 ${SLIDING_FLOOR}
 float mostOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
 
+bool isCovered(vec3 color, vec3 before) { return mostOf(color) < 0.002 && mostOf(before * u_bright) > 0.03; }
+
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
   vec3 color = pictureAt(v_at);
@@ -83,6 +85,7 @@ void main() {
   }
   vec3 before = texelFetch(u_palette, ivec2(int(shown), 0), 0).rgb;
   float share = distance(color, before * u_bright) > 0.03 ? u_mixed : 1.0;
+  if (isCovered(color, before)) share = 0.0;
   if (u_isRoom > 0.5) share *= clamp(mostOf(color) / max(mostOf(before * u_bright), 0.004), 0.0, 1.0);
   vec3 ground = tone == 0 ? texelFetch(u_palette, ivec2(int(clean), 0), 0).rgb : toneAt(tone - 1);
   vec3 after = ground * (owner.r <= 2u ? shadeAt(at, frame) : 1.0);
