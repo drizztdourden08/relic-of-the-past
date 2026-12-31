@@ -8,6 +8,8 @@
   background: var(--c-bg);
   z-index: 0;
   overflow: hidden;
+  --flight-zoom: 1;
+  --flight-cut: 0%;
   outline: none;
 }
 
