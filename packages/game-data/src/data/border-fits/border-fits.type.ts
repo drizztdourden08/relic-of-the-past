@@ -19,9 +19,18 @@ interface BorderFit {
   mends?: readonly MendedStretch[];
 }
 
+interface BorderSpot {
+  from: number;
+  to: number;
+  rect: readonly [x: number, y: number, width: number, height: number];
+  by: BorderMend;
+  why: string;
+}
+
 interface BorderFitFile {
   version: number;
   borders: readonly BorderFit[];
+  spots: readonly BorderSpot[];
 }
 
-export type { BorderFit, BorderFitFile, BorderMend, BorderSide, BorderStretch, MendedStretch };
+export type { BorderFit, BorderFitFile, BorderMend, BorderSide, BorderSpot, BorderStretch, MendedStretch };

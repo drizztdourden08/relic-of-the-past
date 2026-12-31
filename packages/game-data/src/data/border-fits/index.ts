@@ -1,3 +1,4 @@
 /* @layer shared-game-data @kind barrel */
 export { borderFitOf } from './border-fit-of';
-export type { BorderFit, BorderMend, BorderSide, BorderStretch, MendedStretch } from './border-fits.type';
+export { borderSpots } from './border-spots';
+export type { BorderFit, BorderMend, BorderSide, BorderSpot, BorderStretch, MendedStretch } from './border-fits.type';
