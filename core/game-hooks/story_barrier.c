@@ -9,6 +9,7 @@
 #include "gba_alttp.h"
 #include "src/sprite.h"
 #include "mods/mod_hooks.h"
+#include "mods/mod_people.h"
 
 // sprite.c kSprite_Func14_Damage[link_sword_type - 1]: the damage class of a plain beam-blade slash.
 #define BEAM_BLADE_DAMAGE_CLASS 2
@@ -26,5 +27,5 @@ static uint8 BlowAfterBarrier(int k, uint8 dmg) {
 }
 
 uint8 GameHook_BarrierDamage(int k, uint8 dmg) {
-  return Mods_Harm(k, BlowAfterBarrier(k, dmg));
+  return Mods_Harm(k, BlowAfterBarrier(k, ModPeople_Blow(k, damage_type_determiner, dmg)));
 }

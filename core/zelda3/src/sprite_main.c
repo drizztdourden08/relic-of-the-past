@@ -11,6 +11,7 @@
 #include "misc.h"
 #include "gba_alttp.h"
 #include "companions.h"
+#include "mods/mod_people.h"
 #include "mods/mod_shop.h"
 
 #define byte_7FFE01 (*(uint8*)(g_ram+0x1FE01))
@@ -470,7 +471,7 @@ static HandlerFuncK *const kSpriteActiveRoutines[243] = {
   &Sprite_Raven,
   &Sprite_01_Vulture_bounce,
   &Sprite_02_StalfosHead,
-  NULL,
+  &GameHook_RunModPerson,
   &Sprite_PullSwitch_bounce,
   &Sprite_PullSwitch_bounce,
   &Sprite_PullSwitch_bounce,
@@ -718,7 +719,7 @@ static HandlerFuncK *const kSpritePrep_Main[243] = {
   &SpritePrep_Raven,
   &SpritePrep_Vulture,
   &SpritePrep_DoNothingA,
-  NULL,
+  &GameHook_PrepareModPerson,
   &SpritePrep_Switch,
   &SpritePrep_DoNothingA,
   &SpritePrep_Switch,

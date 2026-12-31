@@ -17,10 +17,18 @@ const TILE_BYTES = 32;
 const ALPHA_SEEN = 128;
 
 const PERSON_TYPE = 0x03;
-const PERSON_BYTES = 8;
 const LOW_CODES = 7;
 
+const ENEMY_MOVES = ['stays', 'wanders', 'follows'] as const;
+const ENEMY_KINDS = { stays: 1, wanders: 2, follows: 3 } as const;
+const HARMS = ['none', 'little', 'some', 'much', 'great'] as const;
+const HARM_CLASSES = { none: 2, little: 0, some: 3, much: 5, great: 6 } as const;
+const DROPS = ['nothing', 'hearts', 'rupees', 'magic', 'bombs', 'arrows', 'mixed', 'rich'] as const;
+const MOST_SPEED = 40;
+const MOST_HEALTH = 240;
+
 export {
-  ALPHA_SEEN, FRAMES_ACROSS, LOW_CODES, MOST_COLOURS, MOST_FRAMES, MOST_PEOPLE, PERSON_BYTES, PERSON_FILE_BYTES, PERSON_HEIGHTS, PERSON_TYPE,
+  ALPHA_SEEN, DROPS, ENEMY_KINDS, ENEMY_MOVES, FRAMES_ACROSS, HARM_CLASSES, HARMS, LOW_CODES, MOST_COLOURS, MOST_FRAMES, MOST_HEALTH, MOST_PEOPLE,
+  MOST_SPEED, PERSON_FILE_BYTES, PERSON_HEIGHTS, PERSON_TYPE,
   PERSON_WIDTH, PICTURE_BYTES, TILE_BYTES, TILE_PIXELS, TILES_ACROSS, WAY_CODES, WAYS_IN_FILE,
 };

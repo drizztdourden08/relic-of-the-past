@@ -19,7 +19,8 @@ const personIn = (file: string, text: string, lines: ModLines): PersonFile => {
     const [issue] = read.error.issues;
     throw new ModReadError({ kind: 'bad-person', file, detail: [...(issue?.path ?? []), issue?.message ?? ''].join(' ') });
   }
-  if (!Object.hasOwn(lines[BASE_LANGUAGE] ?? {}, read.data.says)) throw new ModReadError({ kind: 'person-line', file, line: read.data.says });
+  const { says } = read.data;
+  if (says !== undefined && !Object.hasOwn(lines[BASE_LANGUAGE] ?? {}, says)) throw new ModReadError({ kind: 'person-line', file, line: says });
   return read.data;
 };
 

@@ -1,17 +1,19 @@
 /* @layer core-game-hooks @kind native */
-// People that mods bring along, with a picture and words of their own.
+// People and enemies that mods bring along, with a picture of their own.
 //
-// They are sprites of a type the game never uses: it has no handler for it and would stop there. So every
-// sprite of that type is one of these. Which one it is stands in its subtype, which a room's list of
-// sprites can hold. Without its mod the sprite is taken off the screen.
+// They are sprites of a type no room of the game uses, so every sprite of that type is one of these. Which
+// one it is stands in its subtype, which a room's list of sprites can hold. Without its mod the sprite is
+// taken off the screen. Freezing, falling, drowning and dying are the game's own.
 //
-// The person stands, turns to the player when it has pictures for that, blocks his way and speaks when he
-// presses the button in front of it. The words are a line of the mod (mod_lines.h). A rule may choose
-// another line at that moment, or move the person itself (kModHook_Sprite).
+// A person stands, turns to the player when it has pictures for that, blocks his way and speaks a line of the
+// mod (mod_lines.h) when he presses the button in front of it. An enemy stays, wanders or follows him, hurts
+// by touch, takes blows as a common soldier does and leaves what its pack of prizes holds. A rule may choose
+// another line, or move either of them itself (kModHook_Sprite).
 //
 // The picture is a cast member of the sprite pack table (sprite_replace.h): its cells are numbered like a
 // page of sixteen tiles across, frame beside frame, so it takes no room in the game's own picture memory.
 #include "../game_hooks_internal.h"
+#include "mod_enemy.h"
 #include "mod_hooks.h"
 #include "mod_lines.h"
 #include "mod_people.h"
@@ -20,8 +22,8 @@
 #include "src/sprite_main.h"
 
 enum { kPersonType = 0x03,
+       kCommonSoldier = 0x41,
        kMostPeople = 28,
-       kPersonBytes = 8,
        kLowCodes = 7,
        kFramesAcross = 8,
        kTilesAcross = 16,
@@ -31,34 +33,31 @@ enum { kPersonType = 0x03,
        kPaletteRow = 3 << 1,
        kSolidBox = 0x07,
        kHasShadow = 0x10,
-       kLives = 255,
-       kNoHarm = 0x40,
+       kNeverHurt = 0x40,
+       kHarmless = 0x80,
        kStaysWhenAway = 0x80,
+       kLives = 255,
        kSaid = 0x100,
        kFacesDown = 2 };
 
-// One person as the host packs it: the line, the height in pixels (16, 24 or 32), the ways it has
-// pictures for (1 or 4: right, left, down, up), the frames of each way, how long a frame stays, and two spare.
-typedef struct Person {
-  uint16 line;
-  uint8 height, ways, frames, pace, spare[2];
-} Person;
-
-static Person g_people[kMostPeople];
+static ModPerson g_people[kMostPeople];
 static int g_count;
+
+static bool IsSound(const ModPerson *p) {
+  if ((p->height != 16 && p->height != 24 && p->height != 32) || (p->ways != 1 && p->ways != 4)) return false;
+  if (p->frames == 0 || p->pace == 0 || p->kind >= kKinds || p->health == 0 || p->harm > 7 || p->prizes > 7) return false;
+  return p->ways * p->frames <= (p->height == 32 ? kFramesAcross : 2 * kFramesAcross);
+}
 
 EMSCRIPTEN_KEEPALIVE
 int WasmSetModPeople(const uint8 *bytes, int size) {
+  int count = size / (int)sizeof(ModPerson);
   g_count = 0;
-  if (bytes == NULL || size <= 0 || size % kPersonBytes != 0 || size / kPersonBytes > kMostPeople) return 0;
+  if (bytes == NULL || size <= 0 || size % sizeof(ModPerson) != 0 || count > kMostPeople) return 0;
   memcpy(g_people, bytes, (size_t)size);
-  for (int i = 0; i < size / kPersonBytes; i++) {
-    const Person *p = &g_people[i];
-    int frames = p->ways * p->frames;
-    if ((p->height != 16 && p->height != 24 && p->height != 32) || (p->ways != 1 && p->ways != 4)) return 0;
-    if (p->frames == 0 || p->pace == 0 || frames > (p->height == 32 ? kFramesAcross : 2 * kFramesAcross)) return 0;
-  }
-  return g_count = size / kPersonBytes;
+  for (int i = 0; i < count; i++)
+    if (!IsSound(&g_people[i])) return 0;
+  return g_count = count;
 }
 
 bool ModPeople_Any(void) {
@@ -75,23 +74,29 @@ int ModPeople_Number(int k) {
 
 static uint8 CodeOf(int number) { return (uint8)(number + number / kLowCodes); }
 
-static void Settle(int k) {
-  sprite_state[k] = kActive;
-  sprite_D[k] = kFacesDown;
-  sprite_flags2[k] = kMostParts;
-  sprite_flags3[k] = kNoHarm | kHasShadow | kPaletteRow;
-  sprite_oam_flags[k] = kPaletteRow;
-  sprite_flags4[k] = kSolidBox;
-  sprite_flags5[k] = 0;
-  sprite_defl_bits[k] = kStaysWhenAway;
-  sprite_bump_damage[k] = 0;
-  sprite_health[k] = kLives;
-  sprite_ignore_projectile[k] = 1;
+static const ModPerson *PersonOf(int k) {
+  int number = ModPeople_Number(k);
+  return ModPeople_Any() && number < g_count ? &g_people[number] : NULL;
 }
 
-static void Draw(int k, const Person *p) {
+static void Settle(int k, const ModPerson *p) {
+  bool friendly = p->kind == kPerson;
+  sprite_D[k] = kFacesDown;
+  sprite_flags2[k] = kMostParts | (friendly ? kHarmless : 0);
+  sprite_flags3[k] = kHasShadow | kPaletteRow | (friendly ? kNeverHurt : 0);
+  sprite_oam_flags[k] = kPaletteRow;
+  sprite_flags4[k] = friendly ? kSolidBox : 0;
+  sprite_flags5[k] = p->prizes;
+  sprite_defl_bits[k] = friendly ? kStaysWhenAway : 0;
+  sprite_bump_damage[k] = p->harm;
+  sprite_health[k] = friendly ? kLives : p->health;
+  sprite_ignore_projectile[k] = friendly;
+}
+
+static void Draw(int k, const ModPerson *p) {
   int way = p->ways == 1 ? 0 : sprite_D[k] & 3;
-  int frame = way * p->frames + (frame_counter / p->pace) % p->frames;
+  bool still = p->kind != kPerson && (sprite_x_vel[k] | sprite_y_vel[k]) == 0;
+  int frame = way * p->frames + (still ? 0 : (frame_counter / p->pace) % p->frames);
   int first = (frame / kFramesAcross) * (p->height / 8) * kTilesAcross + frame % kFramesAcross * 2;
   DrawMultipleData parts[kMostParts] = {{0, (int8)(16 - p->height), (uint16)first, kLarge}};
   int count = 1, below = first + 2 * kTilesAcross;
@@ -106,30 +111,38 @@ static void Draw(int k, const Person *p) {
   SpriteDraw_Shadow(k, &info);
 }
 
-static void Speak(int k, const Person *p) {
+static void Speak(int k, const ModPerson *p) {
   if (!Mods_LineExists(p->line) || !(Sprite_ShowSolicitedMessage(k, p->line) & kSaid)) return;
   int line = Mods_Talk(ModPeople_Number(k), p->line);
   if (Mods_LineExists(line) || DialogueLineExists(line)) dialogue_message_index = (uint16)line;
 }
 
-void ModPeople_Run(int k) {
-  if (sprite_state[k] == 0) return;
-  int number = ModPeople_Number(k);
-  if (!ModPeople_Any() || number >= g_count) {
-    sprite_state[k] = 0;
-    return;
-  }
-  if (sprite_state[k] != kActive || sprite_health[k] != kLives) Settle(k);
-  const Person *p = &g_people[number];
-  Draw(k, p);
-  if (Sprite_ReturnIfInactive(k)) return;
+static void StandAsPerson(int k, const ModPerson *p) {
   if (p->ways != 1) sprite_D[k] = Sprite_DirectionToFaceLink(k, NULL);
   Sprite_BehaveAsBarrier(k);
   Speak(k, p);
 }
 
+void GameHook_PrepareModPerson(int k) {
+  const ModPerson *p = PersonOf(k);
+  if (p == NULL) sprite_state[k] = 0;
+  else Settle(k, p);
+}
+
+void GameHook_RunModPerson(int k) {
+  const ModPerson *p = PersonOf(k);
+  if (p == NULL) {
+    sprite_state[k] = 0;
+    return;
+  }
+  Draw(k, p);
+  if (Sprite_ReturnIfInactive(k)) return;
+  if (p->kind == kPerson) StandAsPerson(k, p);
+  else ModEnemy_Move(k, p);
+}
+
 void ModPeople_Place(int number, int x, int y) {
-  if (number < 0 || number >= g_count) return;
+  if (!ModPeople_Any() || number < 0 || number >= g_count) return;
   SpriteSpawnInfo info;
   int k = Sprite_SpawnDynamically(0, kPersonType, &info);
   if (k < 0) return;
@@ -137,5 +150,10 @@ void ModPeople_Place(int number, int x, int y) {
   Sprite_SetY(k, (uint16)y);
   sprite_subtype[k] = CodeOf(number);
   sprite_floor[k] = link_is_on_lower_level;
-  Settle(k);
+  Settle(k, &g_people[number]);
+}
+
+uint8 ModPeople_Blow(int k, int weapon, uint8 damage) {
+  if (!ModPeople_Is(k)) return damage;
+  return kEnemyDamages[weapon * 8 | enemy_damage_data[kCommonSoldier * 16 | weapon]];
 }
