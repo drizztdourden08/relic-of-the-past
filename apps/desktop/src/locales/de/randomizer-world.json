@@ -38,7 +38,7 @@
   "desc.death_link": "Wer stirbt, schickt alle anderen der Sitzung ebenfalls in den Tod.",
   "desc.dungeon_prize_shuffle": "Amulette und Kristalle wandern zwischen den Dungeons.",
   "desc.flute_dig_spot": "Der Seed wählt das Feld im Spukhain, auf dem die Schaufel den Gegenstand ausgräbt. Aus: Er bleibt auf seinem ursprünglichen Feld.",
-  "desc.four_sword_palace": "Fügt dem Seed den Zusatz-Dungeon der GBA-Version und seine fünf Fundorte hinzu. Braucht ein importiertes GBA-ROM und die Einstellung Zusatz-Dungeon.",
+  "desc.four_sword_palace": "Fügt dem Seed den Zusatz-Dungeon der GBA-Version und seine Fundorte hinzu. Braucht ein importiertes GBA-ROM.",
   "desc.heart_cap": "Herzen, die eine niedrigere Obergrenze aus dem Seed nimmt, kommen als Rubine zum Aufsammeln zurück.",
   "desc.hints": "Die telepathischen Kacheln und die Geschichtenerzähler der Schattenwelt sagen dir, wo Gegenstände liegen. Bei An sind Sätze ohne Hinweis dabei, Vollständig gibt nur Hinweise.",
   "desc.include_npc_checks": "Belohnungen von Figuren, Bossen und Story-Ereignissen kommen in die Mischung.",

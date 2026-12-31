@@ -1,9 +1,9 @@
 /* @layer renderer-app @kind logic */
 import type { SectionDef, SettingItemDef } from '@drizztdourden08/brock-react';
 import { rowWithSearchWords } from '@app/search-words';
-import { HAPTICS_PREFIX, OWN_ROW_KEYS } from './own-row-sections.constants';
+import { OWN_ROW_KEYS, OWN_ROW_PREFIXES } from './own-row-sections.constants';
 
-const drawsOwnRow = (key: string): boolean => OWN_ROW_KEYS.has(key) || key.startsWith(HAPTICS_PREFIX);
+const drawsOwnRow = (key: string): boolean => OWN_ROW_KEYS.has(key) || OWN_ROW_PREFIXES.some((prefix) => key.startsWith(prefix));
 
 const ownRow = (item: SettingItemDef): SettingItemDef => (drawsOwnRow(item.key) ? { ...item, chrome: false } : item);
 

@@ -259,7 +259,7 @@
   "palace.files-missing": "Deze seed bevat het Paleis van het Vierzwaard, en de bestanden ervoor ontbreken. Importeer een GBA-ROM onder Data, ROM's.",
   "palace.vanilla-safe": "Deze seed bevat het Paleis van het Vierzwaard, en in dit profiel staat Origineel veilig aan. Zet Origineel veilig uit.",
   "palace.state.files-missing": "Deze save is gemaakt in het Paleis van het Vierzwaard, en de bestanden ervoor ontbreken. Importeer een GBA-ROM onder Data, ROM's en laad hem daarna opnieuw.",
-  "palace.state.off": "Deze save is gemaakt in het Paleis van het Vierzwaard, en het paleis staat uit in dit profiel. Zet Extra dungeon aan op de pagina GBA van de instellingen en laad hem daarna opnieuw.",
+  "palace.state.off": "Deze save is gemaakt in het Paleis van het Vierzwaard, en het paleis staat uit in dit profiel. Zet het aan op de pagina GBA van de instellingen en laad de save daarna opnieuw.",
   "palace.state.vanilla-safe": "Deze save is gemaakt in het Paleis van het Vierzwaard, en in dit profiel staat Origineel veilig aan. Zet Origineel veilig uit en laad hem daarna opnieuw.",
   "palace.file.files-missing": "De bestanden voor het Paleis van het Vierzwaard ontbreken. Het spel start zonder het paleis, en je voortgang daar blijft bewaard. Importeer een GBA-ROM onder Data, ROM's."
 }

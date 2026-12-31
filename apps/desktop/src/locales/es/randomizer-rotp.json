@@ -259,7 +259,7 @@
   "palace.files-missing": "Esta seed incluye el Palacio de la Espada Cuádruple y faltan sus archivos. Importa una ROM de GBA en Datos, ROM.",
   "palace.vanilla-safe": "Esta seed incluye el Palacio de la Espada Cuádruple y Original seguro está activado en este perfil. Desactiva Original seguro.",
   "palace.state.files-missing": "Esta partida se guardó en el Palacio de la Espada Cuádruple y faltan sus archivos. Importa una ROM de GBA en Datos, ROM y vuelve a cargarla.",
-  "palace.state.off": "Esta partida se guardó en el Palacio de la Espada Cuádruple y el palacio está desactivado en este perfil. Activa Mazmorra extra en la página GBA de los ajustes y vuelve a cargarla.",
+  "palace.state.off": "Esta partida se guardó en el Palacio de la Espada Cuádruple y el palacio está desactivado en este perfil. Actívalo en la página GBA de los ajustes y vuelve a cargar la partida.",
   "palace.state.vanilla-safe": "Esta partida se guardó en el Palacio de la Espada Cuádruple y Original seguro está activado en este perfil. Desactiva Original seguro y vuelve a cargarla.",
   "palace.file.files-missing": "Faltan los archivos del Palacio de la Espada Cuádruple. El juego empieza sin el palacio y tu progreso en él se conserva. Importa una ROM de GBA en Datos, ROM."
 }

@@ -35,6 +35,12 @@ enum {
   kRam_Features3 = 0x664,
   kRam_Features4 = 0x668,
   kRam_Features5 = 0x66c,
+
+  // The options of the handheld version's differences, one byte each (core/game-hooks/handheld). They stand
+  // behind the save words of the extra dungeon (0xe200 to 0xe401) in WRAM no symbol of variables.h names,
+  // and end before the 3D buffers at 0xe800. Reconciled each frame by Handheld_Sync.
+  kRam_Handheld = 0xe420,
+  kRam_HandheldEnd = 0xe4a0,
 };
 
 // Every gate bit lives in one of these recorded WRAM words. The count and the address of each index are

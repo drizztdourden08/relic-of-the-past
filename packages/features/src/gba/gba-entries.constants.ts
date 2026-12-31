@@ -1,0 +1,29 @@
+/* @layer shared-features @kind constants */
+import {
+  GBA_ENEMIES_ENTRIES,
+  GBA_ITEMS_ENTRIES,
+  GBA_MENUS_ENTRIES,
+  GBA_PICTURE_ENTRIES,
+  GBA_PLACES_ENTRIES,
+  GBA_QUEST_ENTRIES,
+  GBA_SAVING_ENTRIES,
+  GBA_SOUND_ENTRIES,
+  GBA_TEXT_ENTRIES,
+  GBA_WORLD_ENTRIES,
+} from './entries';
+import type { GbaEntry } from './gba.type';
+
+const GBA_ENTRIES: readonly GbaEntry[] = [
+  ...GBA_QUEST_ENTRIES,
+  ...GBA_PLACES_ENTRIES,
+  ...GBA_ITEMS_ENTRIES,
+  ...GBA_WORLD_ENTRIES,
+  ...GBA_ENEMIES_ENTRIES,
+  ...GBA_PICTURE_ENTRIES,
+  ...GBA_MENUS_ENTRIES,
+  ...GBA_TEXT_ENTRIES,
+  ...GBA_SOUND_ENTRIES,
+  ...GBA_SAVING_ENTRIES,
+];
+
+export { GBA_ENTRIES };

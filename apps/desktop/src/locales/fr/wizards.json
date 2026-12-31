@@ -111,7 +111,6 @@
   "profile.palace.label": "Palais de l'Épée de Quatre",
   "profile.palace.description": "Ajoute le donjon supplémentaire de la version GBA.",
   "profile.palace.no-rom": "Importez une ROM GBA pour ajouter le donjon supplémentaire.",
-  "profile.palace.no-experimental": "Activez les fonctions expérimentales pour ajouter le donjon supplémentaire.",
   "profile.palace.vanilla": "Le préréglage Vanilla laisse le donjon supplémentaire désactivé.",
   "profile.preset.enhanced": "Amélioré",
   "profile.preset.vanilla": "Original",

@@ -4,6 +4,7 @@ import { ViewStorageProvider } from '@drizztdourden08/tessera/data';
 import { useOptionTextBridge } from '@app/shell/option-text-bridge';
 import { useTextBridge } from '@app/shell/text-bridge-hook';
 import { useJapaneseGraphicsRefresh } from '@app/hooks/useJapaneseGraphicsRefresh';
+import { useSecondCartridgeRefresh } from '@app/hooks/useSecondCartridgeRefresh';
 import { useLanguageGraphicsRefresh } from '@app/hooks/useLanguageGraphicsRefresh';
 import { useModsRuntime } from '@app/mods/run/useModsRuntime';
 import { MainWindowSession } from './sub-components/MainWindowSession';
@@ -15,6 +16,7 @@ const GameSession = (props: GameSessionProps) => {
   useOptionTextBridge();
   useTextBridge();
   useJapaneseGraphicsRefresh();
+  useSecondCartridgeRefresh();
   useLanguageGraphicsRefresh();
   useModsRuntime();
   const kind = useWindowKind();

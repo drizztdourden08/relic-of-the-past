@@ -38,7 +38,7 @@
   "desc.death_link": "En död skickar även alla andra i sessionen i döden.",
   "desc.dungeon_prize_shuffle": "Hängen och kristaller växlar mellan fängelsehålorna.",
   "desc.flute_dig_spot": "Seeden väljer rutan i Hemsökt lund där spaden gräver upp föremålet. Av: det ligger kvar på sin ursprungliga ruta.",
-  "desc.four_sword_palace": "Lägger till GBA-versionens extra fängelsehåla och dess fem platser i seeden. Kräver en importerad GBA-ROM och inställningen Extra fängelsehåla.",
+  "desc.four_sword_palace": "Lägger till GBA-versionens extra fängelsehåla och dess platser i seeden. Kräver en importerad GBA-ROM.",
   "desc.heart_cap": "Hjärtan som en lägre gräns tar bort ur seeden kommer tillbaka som rupier att plocka upp.",
   "desc.hints": "De telepatiska plattorna och berättarna i Mörka världen berättar var föremål finns. På blandar in rader utan tips, Fullt ger bara tips.",
   "desc.include_npc_checks": "Belöningar från karaktärer, bossar och berättelsehändelser går in i blandningen.",
