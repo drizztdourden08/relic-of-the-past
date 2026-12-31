@@ -66,6 +66,7 @@ const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LiveP
     list: shelf.shown,
     area: () => shelf.shown().at(-1)?.area ?? NO_AREA,
     isThere: () => now.isThere,
+    lookAhead,
     follow: (project, core, time) => {
       if (now.fresh) change(now.fresh);
       else look(project, core);

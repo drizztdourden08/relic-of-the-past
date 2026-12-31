@@ -1,4 +1,4 @@
 /* @layer bridge-wasm @kind constants */
-const MOST_LANDS = 4;
+const MOST_LANDS = 5;
 
 export { MOST_LANDS };

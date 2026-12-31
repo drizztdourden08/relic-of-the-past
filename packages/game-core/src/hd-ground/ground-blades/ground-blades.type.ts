@@ -22,6 +22,23 @@ interface KnownTrap {
   seen: number;
 }
 
+interface HubShape {
+  straight: number;
+  slanted: number;
+  body: number;
+  rim: number;
+  bolt: number;
+  root: number;
+  wide: number;
+  tip: number;
+  least: number;
+}
+
+interface HubWanted {
+  turn: number;
+  shape: HubShape;
+}
+
 interface HubPoint {
   part: number;
   angle: number;
@@ -65,4 +82,4 @@ interface BladeScene extends FoundTraps {
   lamps: readonly SpikeLamp[];
 }
 
-export type { BladeScene, FoundTraps, HubPoint, KnownTrap, Point, SparkBurst, SparkDot, Trap, TrapHit, TrapLook };
+export type { BladeScene, FoundTraps, HubPoint, HubShape, HubWanted, KnownTrap, Point, SparkBurst, SparkDot, Trap, TrapHit, TrapLook };

@@ -34,6 +34,8 @@
   "runRefused.stateLoad": "The run rules of this profile do not allow loading a state.",
   "runRefused.turbo": "The run rules of this profile do not allow Turbo.",
   "runRefused.seedMissing": "The seed of the room is not active, so nothing is saved.",
+  "missingItems.handedBack": "Handed back from checks you opened before: {items}.",
+  "missingItems.smallKeys": "Checks you opened before held small keys that this save does not show. Places: {places}.",
   "seedRefused.message": "The game did not take a part of this seed: {tables}. Checks can be missing there. Make a new seed, and report this one.",
   "seedRefused.whole": "The game did not take this seed and runs without it. Make a new seed, and report this one.",
   "seedRefused.table.items": "items",

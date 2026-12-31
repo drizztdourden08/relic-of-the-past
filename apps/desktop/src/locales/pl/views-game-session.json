@@ -34,6 +34,8 @@
   "runRefused.stateLoad": "Zasady przejścia w tym profilu nie pozwalają wczytać stanu.",
   "runRefused.turbo": "Zasady przejścia w tym profilu nie pozwalają na Turbo.",
   "runRefused.seedMissing": "Seed pokoju nie jest aktywny, więc nic nie jest zapisywane.",
+  "missingItems.handedBack": "Zwrócono z wcześniej otwartych checków: {items}.",
+  "missingItems.smallKeys": "Wcześniej otwarte checki zawierały małe klucze, których ten zapis nie pokazuje. Miejsca: {places}.",
   "seedRefused.message": "Gra nie przyjęła części tego seeda: {tables}. Może tam brakować checków. Utwórz nowy seed i zgłoś ten.",
   "seedRefused.whole": "Gra nie przyjęła tego seeda i działa bez niego. Utwórz nowy seed i zgłoś ten.",
   "seedRefused.table.items": "przedmioty",

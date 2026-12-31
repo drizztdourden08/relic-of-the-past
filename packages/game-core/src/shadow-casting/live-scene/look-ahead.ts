@@ -10,11 +10,11 @@ const createLookAhead = (renderer: ShadowRenderer, builder: LandBuilder): ((proj
   const now = { sinceLook: 0 };
   return (project, core) => {
     now.sinceLook = (now.sinceLook + 1) % LOOK_AHEAD_FRAMES;
-    if (now.sinceLook !== 0 || core.submodule !== 0) return;
+    if (now.sinceLook !== 0) return;
     for (const [at, { area, tiles: read }] of nextLands(core).slice(0, LANDS_AHEAD).entries()) {
       const tiles = read(), built = tiles ? builder.of({ area, project, tiles, isAhead: true }) : null;
       if (!built) return;
-      if (at === 0) renderer.prepareScene(built.scene);
+      if (at === 0 && !core.room) renderer.prepareScene(built.scene);
     }
   };
 };

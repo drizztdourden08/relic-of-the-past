@@ -55,6 +55,10 @@ bool Mods_Wants(uint32 hook) {
   return (g_live & hook) != 0 && !Calculation_IsRunning() && !Fluid_IsSleeping();
 }
 
+bool Mods_WantsAtChip(uint32 hook) {
+  return (g_last_frame & hook) != 0 && !Calculation_IsRunning();
+}
+
 bool Mods_WantsSprite(uint8 type) {
   return Mods_Wants(kModHook_Sprite) && (g_sprite_types[type / kWordBits] & (1u << (type % kWordBits))) != 0;
 }

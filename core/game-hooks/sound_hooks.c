@@ -1,7 +1,9 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "calculation.h"
+#include "mods/mod_hooks.h"
 #include "session_marks.h"
+#include "snes/snes_regs.h"
 
 // ─── Sound Effect Claims ───
 //
@@ -68,7 +70,7 @@ void GameHook_TraceSound(int channel, uint8 id, uint8 pan, bool claimed) {
     } }, channel, id, pan, claimed ? 1 : 0);
 }
 
-bool GameHook_Sound(int channel, uint8 raw) {
+static bool HostTakes(int channel, uint8 raw) {
   // Id 0 is the game's "nothing to play" write, which every frame without a sound effect makes.
   // There is no sound there to replace, and the port still needs it to clear the previous one.
   if (raw == 0)
@@ -110,4 +112,15 @@ bool GameHook_Sound(int channel, uint8 raw) {
     } }, channel, id, raw & 0xc0);
 
   return claimed;
+}
+
+// A sound a mod exchanged is written here, since the caller only knows the one the game asked for.
+bool GameHook_Sound(int channel, uint8 raw) {
+  uint8 wanted = Mods_Sound(channel, raw);
+  bool taken = HostTakes(channel, wanted);
+  if (wanted == raw) return taken;
+  if (channel == kSoundChannel_Ambient) sound_effect_ambient_last = wanted;
+  if (taken) return true;
+  zelda_apu_write(APUI01 + channel, wanted);
+  return true;
 }

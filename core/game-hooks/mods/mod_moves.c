@@ -1,6 +1,6 @@
 /* @layer core-game-hooks @kind native */
 // What the rules of a mod ask the game to do: give an item, open a box of text, put a sprite down, open a
-// door. The host writes the wishes into this list while a place is asked (mod_hooks.h), and the end of the
+// door, enter a room. The host writes the wishes into this list while a place is asked (mod_hooks.h), and the end of the
 // frame carries them out. They are no calls of the host, so the check of a race, which runs the same rules
 // again, does each one once.
 //
@@ -9,7 +9,9 @@
 #include "../game_hooks_internal.h"
 #include "../receipt_now.h"
 #include "../shared_progress.h"
+#include "mod_enter.h"
 #include "mod_hooks.h"
+#include "mod_lines.h"
 #include "src/player.h"
 #include "src/sprite.h"
 
@@ -19,7 +21,8 @@ enum { kMostMoves = 16,
        kMove_Give = 1,
        kMove_Say = 2,
        kMove_Spawn = 3,
-       kMove_OpenDoor = 4 };
+       kMove_OpenDoor = 4,
+       kMove_Enter = 5 };
 
 // Sprites that work only in the scene they were made for. Put down anywhere else they stop the core or never
 // give the frame back, tried one by one in three places.
@@ -67,10 +70,11 @@ static void Do(const ModMove *move) {
   switch (move->kind) {
     case kMove_Give: Receipt_GiveNow(move->a); break;
     case kMove_Say:
-      if (move->a >= 0 && DialogueLineExists(move->a)) Sprite_ShowMessageUnconditional((uint16)move->a);
+      if (Mods_LineExists(move->a) || (move->a >= 0 && DialogueLineExists(move->a))) Sprite_ShowMessageUnconditional((uint16)move->a);
       break;
     case kMove_Spawn: Spawn(move); break;
     case kMove_OpenDoor: OpenDoor(move->a); break;
+    case kMove_Enter: Mods_Enter(move->a); break;
   }
 }
 

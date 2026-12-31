@@ -3,6 +3,7 @@ import { packPackedBytes } from '@rotp/asset-extraction';
 import { log } from '../../../log-bus';
 import { charsetOf } from './charset-of';
 import { hasSessionEncoder } from './has-session-encoder';
+import { sendModLines } from './send-mod-lines';
 import { getModule, readActiveDialogue, baseChunksOf, encodeLines, prepareLine, SESSION_FILE, sessionPool } from '@rotp/game-core';
 
 const compose = (): boolean => {
@@ -25,7 +26,7 @@ const compose = (): boolean => {
   }
   const pool = [...sessionPool.arrivals.lines, ...sessionPool.plannedLines];
   try {
-    const charset = charsetOf(mod, dialogue, pool);
+    const charset = charsetOf(mod, dialogue, [...pool, ...sessionPool.modLines]);
     const prepared = pool.map((line) => prepareLine(line, charset));
     const blob = packPackedBytes([
       dialogue.dictPacked,
@@ -35,6 +36,7 @@ const compose = (): boolean => {
     const adopted = mod.ccall('WasmLoadSessionDialogue', 'number', [], []);
     if (adopted < baseChunks.length + pool.length) return false;
     sessionPool.baseId = adopted - pool.length;
+    sendModLines(mod, charset, dialogue.code);
     return true;
   } catch (error) {
     log.randomizer(`[Randomizer] Session dialogue compose failed: ${String(error)}`, 'warn');

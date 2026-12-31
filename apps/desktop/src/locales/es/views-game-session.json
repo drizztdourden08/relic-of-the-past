@@ -34,6 +34,8 @@
   "runRefused.stateLoad": "Las reglas de partida de este perfil no permiten cargar un estado.",
   "runRefused.turbo": "Las reglas de partida de este perfil no permiten el Turbo.",
   "runRefused.seedMissing": "La semilla de la sala no está activa, así que no se guarda nada.",
+  "missingItems.handedBack": "Devuelto de checks que abriste antes: {items}.",
+  "missingItems.smallKeys": "Checks que abriste antes tenían llaves pequeñas que esta partida no muestra. Lugares: {places}.",
   "seedRefused.message": "El juego no ha aceptado una parte de esta seed: {tables}. Allí pueden faltar checks. Crea una seed nueva e informa de esta.",
   "seedRefused.whole": "El juego no ha aceptado esta seed y funciona sin ella. Crea una seed nueva e informa de esta.",
   "seedRefused.table.items": "objetos",

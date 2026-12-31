@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { airWays } from '../../air-ways';
 import { lightSwitches } from '../../light-switches';
+import { irisShare } from './iris-share';
 import { swayShare } from './sway-share';
 import { wetInputs } from '../../hd-weather/door-passes';
 import { landFeet } from '../../season-snow/snow-now';
@@ -33,7 +34,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, 
   const { colors } = mood, air = airOf(mood), wet = wetInputs(time), { crown, sky, more } = airWays.at(time);
   return {
     textures: layerTextures(renderer, slot),
-    floats: { u_time: time / 1000, u_sway: swayShare(frame), u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, u_landFeet: landFeet(time), u_windMore: more, ...wet.floats },
+    floats: { u_time: time / 1000, u_sway: swayShare(frame), u_strength: strength, u_dusk: colors.drain, u_isGone: isGone ? 1 : 0, u_isIris: irisShare(frame), u_landFeet: landFeet(time), u_windMore: more, ...wet.floats },
     vectors: {
       ...wet.vectors, ...windNow.uniforms(), u_crownWay: crown, u_skyWay: sky,
       u_doors: [hasGround ? 1 : 0, hasSky ? 1 : 0], ...flashVectors(flash),

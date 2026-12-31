@@ -8,6 +8,7 @@ import { isMarked } from './is-marked';
 import { ALL_PARTS, KEPT_GROUNDS, PART_NAMES, STEP_BUDGET_MS } from './live-ground.constants';
 import type { BuildLand, ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
+import { movesBlocksOnly } from './moves-blocks-only';
 
 const isOtherParts = (one: GroundParts, other: GroundParts): boolean => PART_NAMES.some((name) => one[name] !== other[name]);
 
@@ -47,7 +48,7 @@ const createGroundStore = (): GroundStore => {
       const changed = mark.inks === here.mark.inks ? changedCells(here.mark.words, mark.words, tiles.cols) : 'all';
       if (changed === 'none') return [];
       if (changed === 'all' || isRoom) {
-        build(land);
+        if (!isRoom || !movesBlocksOnly(ground, here.mark, mark)) build(land);
         return [];
       }
       const stood = spotsOfKind(ground, changed, KIND.tall);
