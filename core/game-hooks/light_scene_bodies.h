@@ -11,8 +11,6 @@ struct Ppu;
 
 enum { kLightBody_Whole = 0 };
 
-// Whether |sprite| is one of the creatures this file splits.
-bool LightBodies_Knows(uint8 sprite);
 // Sorts the entries of the frame. Call once a frame, before the two below.
 void LightBodies_Begin(const struct Ppu *ppu);
 // The body an OAM slot belongs to, 1 and up, or kLightBody_Whole for a sprite of one body.

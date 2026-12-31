@@ -24,9 +24,6 @@ typedef struct LightPart {
   uint8 cast, size, row, flip;
 } LightPart;
 
-// The place of an entry in pixels of the picture, as the picture unit reads it.
-int LightParts_X(const struct Ppu *ppu, int slot);
-int LightParts_Y(const struct Ppu *ppu, int slot);
 // Between the numbers of the cast and the draw of the frame (light_scene_cast.c).
 void LightParts_Keep(const struct Ppu *ppu);
 

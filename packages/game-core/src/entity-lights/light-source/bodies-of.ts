@@ -22,7 +22,13 @@ const groundOf = ({ ground, bottom, height }: CoreCast): number => (ground >= 0 
 
 const isOf = ({ cast, types }: EntityLight, { kind, id }: CoreCast): boolean => cast === CAST_KINDS[kind] && types.includes(id);
 
+const figuresOf = (body: Body): Body[] => {
+  const asked = body.parts.filter((part) => isAsked(body.light.spot, part));
+  return [...partsByCast(asked)].map(([carrier, parts], at) => ({ ...body, key: `${body.key}-${String(at)}`, carrier, parts }));
+};
+
 const splitBody = (body: Body): Body[] => {
+  if (body.light.isPerFigure) return figuresOf(body);
   if (!body.light.spot.isSplit) return [body];
   return body.parts.filter((part) => isAsked(body.light.spot, part)).map((part, at) => ({ ...body, key: `${body.key}-${at}`, parts: [part] }));
 };

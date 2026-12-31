@@ -18,7 +18,13 @@ typedef struct WatchOwner {
   uint8 kind, id, subtype, slot;
 } WatchOwner;
 
+// One of several figures a single draw makes: its number, 1 and up, and how high it is above the ground.
+typedef struct WatchFigure {
+  uint8 number, height;
+} WatchFigure;
+
 static WatchOwner s_now[kWatchSlots], s_last[kWatchSlots], s_open_owner;
+static WatchFigure s_figure_now[kWatchSlots], s_figure_last[kWatchSlots];
 static uint8 s_before[kWatchBytes], s_item_bytes[kWatchSlots][4];
 static bool s_on, s_open, s_tool, s_light;
 
@@ -51,10 +57,22 @@ void ReplaceWatch_Item(const OamEnt *from, const OamEnt *to) {
   }
 }
 
+void ReplaceWatch_Figure(const OamEnt *entry, uint8 number, uint8 height) {
+  const int slot = (int)(entry - oam_buf);
+  if (s_on && slot >= 0 && slot < kWatchSlots) s_figure_now[slot] = (WatchFigure){number, height};
+}
+
+uint8 ReplaceWatch_FigureOf(int slot, int *height) {
+  *height = s_figure_last[slot].height;
+  return s_figure_last[slot].number;
+}
+
 void ReplaceWatch_FrameEnd(void) {
   if (!s_on) return;
   memcpy(s_last, s_now, sizeof(s_last));
   memset(s_now, kWatchNobody, sizeof(s_now));
+  memcpy(s_figure_last, s_figure_now, sizeof(s_figure_last));
+  memset(s_figure_now, 0, sizeof(s_figure_now));
 }
 
 static void Listen(bool tool, bool light) {
@@ -64,6 +82,8 @@ static void Listen(bool tool, bool light) {
   s_open = false;
   memset(s_now, kWatchNobody, sizeof(s_now));
   memset(s_last, kWatchNobody, sizeof(s_last));
+  memset(s_figure_now, 0, sizeof(s_figure_now));
+  memset(s_figure_last, 0, sizeof(s_figure_last));
 }
 
 void ReplaceWatch_SetLight(bool on) {

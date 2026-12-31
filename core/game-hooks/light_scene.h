@@ -13,7 +13,6 @@
 #include "src/types.h"
 
 struct Ppu;
-struct OamEnt;
 
 enum {
   kLightScene_Record = 1,
@@ -79,8 +78,6 @@ void LightCast_Begin(struct Ppu *ppu);
 void LightCast_End(struct Ppu *ppu);
 // The cast number of an OAM slot, 1 and up, or kLightCast_None.
 uint8 LightCast_OfSlot(int slot);
-// Whether the entry is one of the ovals the game draws under a character. |owner| is its record of ReplaceWatch.
-bool LightCast_IsOval(const struct OamEnt *entry, const uint8 *owner);
 void LightCast_Grow(uint8 cast, int x, int y, bool is_covered);
 const LightCast *LightCast_All(int *count);
 

@@ -45,23 +45,17 @@ static int PictureY(const Ppu *ppu, int slot, int low) {
   return y + LockShift(ppu, slot, ppu->cameraLockShiftY) + ppu->extraTopBottom;
 }
 
-int LightParts_X(const Ppu *ppu, int slot) {
-  return PictureX(ppu, slot, ppu->oam[slot * 2] & 0xff, ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2) & 1);
-}
-
-int LightParts_Y(const Ppu *ppu, int slot) { return PictureY(ppu, slot, ppu->oam[slot * 2] >> 8); }
-
 static bool IsHidden(const Ppu *ppu, int slot, int low) {
   const bool has_marker = (ppu->extraTopBottom != 0 || ppu->cameraLockShiftY) && ppu->oamHighY[slot] != 0;
   return low == kHiddenRow && !has_marker;
 }
 
 static LightPart PartOf(const Ppu *ppu, int slot) {
-  const uint16 look = ppu->oam[slot * 2 + 1];
+  const uint16 place = ppu->oam[slot * 2], look = ppu->oam[slot * 2 + 1];
   const int high = ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2);
   return (LightPart){
-    .x = (int16)LightParts_X(ppu, slot),
-    .y = (int16)LightParts_Y(ppu, slot),
+    .x = (int16)PictureX(ppu, slot, place & 0xff, high & 1),
+    .y = (int16)PictureY(ppu, slot, place >> 8),
     .tile = look & 0x1ff,
     .cell = (uint16)(((look & 0x100) ? ppu->objTileAdr2 : ppu->objTileAdr1) + (look & 0xff) * 16),
     .cast = LightCast_OfSlot(slot),

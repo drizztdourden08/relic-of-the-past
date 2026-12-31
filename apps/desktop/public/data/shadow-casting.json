@@ -39165,6 +39165,46 @@
         "inTheDark": "always",
         "curve": null,
         "glow": null
+      },
+      {
+        "id": "grove-tree-lights",
+        "target": "target-flute-boys-father",
+        "cast": "sprite",
+        "types": [
+          184
+        ],
+        "states": [],
+        "isPerFigure": true,
+        "spot": {
+          "rows": [
+            6
+          ],
+          "colors": [],
+          "tiles": [
+            [
+              128,
+              128
+            ],
+            [
+              170,
+              170
+            ]
+          ],
+          "ahead": 0,
+          "up": 0,
+          "isSplit": false
+        },
+        "kind": "fairy",
+        "own": {
+          "color": "#ffd98a",
+          "reach": 44
+        },
+        "share": 0.6,
+        "isItself": true,
+        "way": "none",
+        "inTheDark": "always",
+        "curve": null,
+        "glow": null
       }
     ]
   },
