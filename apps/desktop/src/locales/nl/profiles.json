@@ -197,6 +197,7 @@
   "home.saves.title": "Saves",
   "home.session.active": "Actief",
   "home.session.error": "Fout",
+  "home.session.error-why": "Fout: {reason}",
   "home.session.idle": "Inactief",
   "home.session.not-started": "Niet gestart",
   "home.session.reconnecting": "Opnieuw verbinden...",
