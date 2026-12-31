@@ -6,6 +6,7 @@ import { devSearchSeeds } from './screens.dev';
 const searchIndex = buildSearchIndex(config, [
   {"kind":"card","id":"credits","title":{"key":"compounds:credits.screen.title"},"icon":"trophy","keywords":["thanks","contributors","authors","licence"]},
   {"kind":"hero","id":"home","bucket":"data","title":{"key":"views-mobile-shell:menu.home"},"icon":"house","keywords":["data","overview","disk","folder","total","library"]},
+  {"kind":"page","id":"mods","bucket":"data","group":"library","title":{"key":"mods:title"},"icon":"package","keywords":["mod","mods","addon","extension","plugin","script"]},
   {"kind":"page","id":"profiles","bucket":"data","group":"library","title":{"key":"views-data-home:library.profiles.title"},"icon":"users","keywords":["profile","create","delete","preset","language","msu","randomizer","archipelago"]},
   {"kind":"page","id":"roms","bucket":"data","group":"library","title":{"key":"views-data-home:library.roms.title"},"icon":"gamepad-2","keywords":["rom","import","extract","assets","sfc","cartridge"]},
   {"kind":"page","id":"sprites","bucket":"data","group":"library","title":{"key":"views-data-home:library.sprites.title"},"icon":"image","keywords":["sprite","extract","hud","items","graphics"]},

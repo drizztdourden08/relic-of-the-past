@@ -73,6 +73,7 @@
     "@rotp/hud": "workspace:*",
     "@rotp/input-mapping": "workspace:*",
     "@rotp/languages": "workspace:*",
+    "@rotp/mods": "workspace:*",
     "@rotp/msu": "workspace:*",
     "@rotp/navigation": "workspace:*",
     "@rotp/packs": "workspace:*",
