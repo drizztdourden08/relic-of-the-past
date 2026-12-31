@@ -7,10 +7,10 @@ import { IRIS_MODULES } from './live-scene.constants';
 import type { LiveFrame, OutsideParts } from './live-scene.type';
 
 const outsideFrame = (frame: LiveFrame, mood: ShadowMood, { state, places, mixed }: OutsideParts): LightFrame => {
-  const { project, core, view, time } = frame;
+  const { project, core, view, flame, time } = frame;
   return {
     picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox, goesOn: view.goesOn && !IRIS_MODULES.has(core.mainModule),
-    mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
+    mask: core.mask, mood, flame, time, strength: state.strength * state.clearness * project.strength,
     places: framePlaces(places, frame), ...mixed, ...frameState(core, state.hour),
   };
 };

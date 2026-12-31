@@ -5,6 +5,7 @@ import { weatherNow } from '../../hd-weather/weather-now';
 import type { LandBuilder } from '../../land-builder';
 import type { CoreRoom } from '../core-frame';
 import { createClock, nightShare, storyHour } from '../day-cycle';
+import { flameClock } from '../flame-sway';
 import { createLightMixer } from '../moving-lights';
 import { cloudedMood } from './clouded-mood';
 import { createLivePlaces } from './create-live-places';
@@ -58,8 +59,8 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
       leaveOutside();
       renderer.clear();
     },
-    draw: (frame) => {
-      const { room, mainModule } = frame.core;
+    draw: (ask) => {
+      const frame = { ...ask, flame: flameClock.tick(ask.flame, ask.time) }, { room, mainModule } = frame.core;
       state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
       const { cycles } = frame.project;
       state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
