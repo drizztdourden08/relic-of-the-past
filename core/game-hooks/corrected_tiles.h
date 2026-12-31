@@ -13,7 +13,7 @@
 struct Ppu;
 
 enum {
-  kCorrected_Rows = 46,
+  kCorrected_Rows = 50,
   kCorrected_Side = 8,
   kCorrected_Pixels = kCorrected_Side * kCorrected_Side,
   kCorrected_TileWords = 16,

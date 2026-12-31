@@ -63,8 +63,6 @@
   "streamer.spoiler": "Dziennik spoilerów jest ukryty, gdy tryb streamera jest włączony.",
   "queue.incoming": "Przychodzące",
   "queue.more": "{count, plural, one {...# więcej w kolejce} few {...# więcej w kolejce} many {...# więcej w kolejce} other {...# więcej w kolejce}}",
-  "hudUnavailable.headline": "Sprity HUD nie zostały wyodrębnione dla tego ROM-u.",
-  "hudUnavailable.caption": "Ustaw tryb HUD na Oryginalny lub wyodrębnij sprity w Menedżerze danych.",
   "saveHint.tapLoad": "Dotknij, aby wczytać",
   "saveHint.holdSave": "Przytrzymaj, aby zapisać",
   "saveHint.holdingSave": "Zapisywanie...",

@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { GroundBase, LightScene, SceneDraft, SceneLamp } from './height-scene.type';
+import type { GroundBase, LightScene, SceneDraft } from './height-scene.type';
+import type { SceneLamp } from './scene-lamp.type';
 import { FEET_MARKS, FULL_MARK, MARK_CHANNELS, NO_CROWN, PLAN_CHANNELS, SURFACE_CHANNELS } from './height-scene.constants';
 import { packLamps } from './pack-lamps';
 

@@ -157,6 +157,7 @@
   "timer.chip.turbo": "Turbo usado",
   "timer.chip.no-cheats": "Sin trucos",
   "timer.chip.cheats": "Trucos activos",
+  "timer.chip.mods": "Con mods",
   "timer.chip.started-late": "Empezada tarde",
   "timer.chip.save-edited": "Guardado cambiado fuera del juego",
   "timer.chip.crash": "App cerrada sin guardar",

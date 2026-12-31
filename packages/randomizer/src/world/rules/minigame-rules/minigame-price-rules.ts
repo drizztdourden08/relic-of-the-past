@@ -9,7 +9,7 @@ import { seedKey, seededPriceNode } from '../seeded-price';
 
 const registerMinigamePrices = (world: World): void => {
   for (const { id, locations } of MINIGAME_PLACES) {
-    const payable = compileRule(all(...PRICE_SLOTS.map((slot) => seededPriceNode(seedKey.minigamePrice(id, slot)))));
+    const payable = compileRule(all(...PRICE_SLOTS.map((slot) => seededPriceNode(seedKey.minigamePrice(id, slot), world.options.pricesAskHeld))));
     for (const key of locations) {
       const existing = world.locationRules.get(key);
       if (existing !== undefined && world.locationsByKey.has(key)) world.locationRules.set(key, allOf(existing, payable));

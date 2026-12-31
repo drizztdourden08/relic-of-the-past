@@ -1,4 +1,5 @@
 /* @layer packages @kind logic */
+import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
 import {
   MOD_API_VERSION, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE, MOD_LEVELS, MOD_LIST_LIMITS,
@@ -27,6 +28,10 @@ const setting = z.strictObject({
 
 const page = z.strictObject({ id: key, title: short, as: z.enum(MOD_PLACES), script: file });
 
+const access = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('game.rules'), hooks: z.array(z.enum(RULE_HOOKS)).min(1) }),
+]);
+
 const modManifestSchema = z.strictObject({
   format: z.literal(MOD_FORMAT),
   formatVersion: z.literal(MOD_FORMAT_VERSION),
@@ -43,6 +48,8 @@ const modManifestSchema = z.strictObject({
     pages: z.array(page).max(MOD_LIST_LIMITS.pages).default([]),
   }),
   app: file.optional(),
+  rules: file.optional(),
+  access: z.array(access).max(MOD_LIST_LIMITS.access).default([]),
   texts: z.array(z.string().regex(MOD_LANGUAGE_RE)).default([]),
 });
 

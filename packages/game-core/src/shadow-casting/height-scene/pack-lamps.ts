@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { doorLamp } from './door-lamp';
-import type { GroundBase, SceneDraft, SceneLamp } from './height-scene.type';
+import type { GroundBase, SceneDraft } from './height-scene.type';
+import type { SceneLamp } from './scene-lamp.type';
 
 const packLamps = (lamps: readonly SceneLamp[], draft: SceneDraft, base: GroundBase): SceneLamp[] => {
   const { width, height } = draft;

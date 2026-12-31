@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind types */
 import type { SessionStatus } from '@drizztdourden08/brock-randomizer/session';
 import type { CheckId, ItemId } from '@rotp/game-data';
-import type { ForeignOwners, Placement } from '@rotp/randomizer';
+import type { ForeignOwners, ItemKey, Placement } from '@rotp/randomizer';
 
 type TrackerSlice = {
   items: readonly ItemId[];
@@ -12,6 +12,8 @@ type TrackerSlice = {
   leftOpen: readonly string[];
   bottleMarks: readonly string[];
   hearts: number;
+  bottles: number;
+  gifts: readonly ItemKey[];
 };
 
 type SessionSlice = {

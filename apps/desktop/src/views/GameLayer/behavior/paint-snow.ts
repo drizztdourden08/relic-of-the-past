@@ -1,12 +1,13 @@
 /* @layer renderer-components @kind logic */
-import { armLightScene, coldShare, snowNow, weatherNow } from '@rotp/game-core';
+import { armLightScene, snowNow } from '@rotp/game-core';
 import type { SnowShown, SnowView } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { askedSeason } from './asked-season';
 import { drawnPart } from './drawn-part';
+import { hasWinter } from './has-winter';
 import { landGoesOn } from './land-goes-on';
-import { seasonWanted } from './season-wanted';
 import { snowViewNow } from './snow-view-now';
+import { tellCold } from './tell-cold';
 import { MOST_ZOOM, SNOW_USER } from './useSeasonSnow.constants';
 import type { SnowFrame } from './useSeasonSnow.type';
 
@@ -29,8 +30,8 @@ const fallPart = (mask: SnowShown['scene']['mask']): ReturnType<typeof drawnPart
 const paintSnow = (frame: SnowFrame): boolean => {
   const { live, fall, fallCanvas } = frame, { setting } = askedSeason(live), isAsked = setting !== 'off';
   armLightScene(SNOW_USER, isAsked ? 'recordWithEntries' : 'off');
-  weatherNow.setCold(coldShare(seasonWanted().setting));
-  const view = isAsked ? snowViewNow(setting, frame) : null, shown = view && drawSnow(frame, view);
+  const view = isAsked ? snowViewNow(setting, frame) : null, shown = view && hasWinter(view.core.area) ? drawSnow(frame, view) : null;
+  tellCold(view);
   fallCanvas.hidden = !shown || !fall.draw(shown.fall, zoomOf(fallCanvas, shown.scene.mask.width), fallPart(shown.scene.mask));
   return shown !== null;
 };

@@ -9,14 +9,14 @@ import { PathTrickLine } from './PathTrickLine';
 
 const PathNewsLine = ({ showsScreens, tellsHow }: PathNewsProps) => {
   const t = useT();
-  const { news, screens, place, trick, landing, hiddenBy, stays } = usePathNews();
+  const { news, screens, place, trick, landing, hiddenBy, step, stays } = usePathNews();
   if (news === 'trick') return <PathTrickLine trick={trick} />;
   if (news === 'fly') return <PathFlyLine landing={landing} />;
   if (news === 'shown') {
     return showsScreens && screens > 0 ? <Text className="path-ribbon__news">{t('path:news.screens', { count: screens })}</Text> : null;
   }
   if (!stays || news === 'none' || news === 'looking') return null;
-  return <PathShutLine news={news} place={place} hiddenBy={hiddenBy} tellsHow={tellsHow} />;
+  return <PathShutLine news={news} place={place} hiddenBy={hiddenBy} step={step} tellsHow={tellsHow} />;
 };
 
 export { PathNewsLine };
