@@ -37,7 +37,7 @@ const HomeHeroContent = (props: HomeHeroContentProps) => {
   const saves = useHomeTabSaves({ profileId, isGameRunning, onStartGame });
   const { heroSave, normalScreenshots, busyNormal, handleLoadNormal, handleImportSram } = saves;
   const { reveal, canReveal } = useRevealProfileFolder(profileId);
-  const randomizerStatus = useHomeRandomizerStatus();
+  const randomizerStatus = useHomeRandomizerStatus(profileId);
   const mode = deriveProfileMode(randomizer, vanillaSafe);
   const progress = useHomeSaveFileChecks(profileId, mode, isGameRunning);
   const art = heroArtSrc(mode);

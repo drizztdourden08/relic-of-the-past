@@ -53,6 +53,7 @@
   "controller.switchProfile": "Changer de profil d'entrée",
   "picture.lost.title": "L'image a été perdue",
   "picture.lost.message": "Le pilote graphique a redémarré et l'image n'est pas revenue. Le jeu est en pause et rien n'est perdu.",
+  "picture.effectOff": "Cette amélioration de l'image n'a pas pu démarrer sur ta carte graphique : {effect}. Le jeu continue sans elle.",
   "picture.lost.reload": "Recharger l'image",
   "notice.dismiss": "Fermer",
   "streamer.chat": "Nouveau message dans le chat",

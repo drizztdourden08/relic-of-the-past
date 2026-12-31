@@ -6,6 +6,7 @@ interface MinigameRound {
   chests: number;
   seconds: number;
   shots: number;
+  wins: number;
 }
 
 export type { MinigameRound };
