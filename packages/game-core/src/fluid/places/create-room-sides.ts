@@ -3,7 +3,8 @@ import type { Sleepers } from './create-sleepers.type';
 import { loadBeside } from './load-beside';
 import { overlap } from './overlap';
 import type { PictureNow, Sleeper, TrueCore } from './places.type';
-import { SIDE_STATE } from './room-sides.constants';
+import { nextSide } from './next-side';
+import { SIDE_STATE, SPARE_COPIES } from './room-sides.constants';
 import type { BesideRoom, RoomSides, ShownRoom } from './room-sides.type';
 import { sidesNow } from './sides-now';
 
@@ -63,9 +64,15 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
       now.further.filter(({ part }) => overlap(picture.rect, part) === null).forEach(free);
       now.further = now.further.filter(isThere);
       sides.forEach(({ state }, side) => { if (state === SIDE_STATE.none) forget(side); });
-      const wanted = sides.findIndex(({ state }, side) => state === SIDE_STATE.wanted && !beside.has(side) && !refused.has(side));
-      return !picture.isBusy && wanted >= 0 && load(wanted, picture, covering);
+      const next = nextSide(sides, { has: (side) => beside.has(side), isRefused: (side) => refused.has(side), mayLoadAhead: sleepers.count >= SPARE_COPIES });
+      if (picture.isBusy || next < 0) return false;
+      forget(next);
+      return load(next, picture, covering);
     },
+    covered: () => sidesNow(core).flatMap(({ state }, side) => {
+      const room = beside.get(side);
+      return room && isThere(room) && state === SIDE_STATE.held ? [room] : [];
+    }),
     shown: () => {
       now.seen = [...now.further, ...shownBeside()];
       return now.seen;

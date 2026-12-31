@@ -8,10 +8,14 @@
 #include "fluid_sight.h"
 
 enum { kCells = 64, kCellPixels = 8, kHalf = 32, kFadeFrames = 20, kLookEvery = 3, kStep = 4, kClose = 10, kFeetDown = 20,
-       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000, kOutside = 0xffff, kSlack = 18 };
+       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000, kOutside = 0xffff, kSlack = 18,
+       kNear = 160, kNoLongerNear = 224 };
+
+enum { kSide_None, kSide_Wanted, kSide_Shown, kSide_Near, kSide_Held };
 
 typedef struct {
   bool seen, ready;  // seen from here; the host has the picture of it
+  bool near, held;   // he is close to the way, so the host loads the room ahead; it has it, still under the black
   uint8 cell;        // where along the side the way is
   uint32 since;
   FluidRect part;    // what of the room behind may be shown, in pixels of the world
@@ -44,15 +48,35 @@ static bool CanSee(int cell_x, int cell_y) {
   return true;
 }
 
+static int DistanceTo(int cell_x, int cell_y) {
+  return FluidMax(abs(cell_x * kCellPixels - (link_x_coord & 0x1ff)), abs(cell_y * kCellPixels - (link_y_coord & 0x1ff)));
+}
+
+static void NoteSeen(Side *side, uint8 cell) {
+  const bool ready = side->held && side->cell == cell;
+  *side = (Side){ .seen = true, .ready = ready, .cell = cell, .since = Fluid_ShownFrames(), .part = side->part };
+}
+
+static void NoteNear(Side *side, int cell, int distance) {
+  if (!side->near && cell >= 0 && distance < kNear) *side = (Side){ .near = true, .cell = (uint8)cell };
+  else if (side->near && distance > kNoLongerNear) memset(side, 0, sizeof(*side));
+}
+
 static void LookAtSide(int side) {
   const bool across = side == kFluid_Right || side == kFluid_Left;
   const int edge = side == kFluid_Right || side == kFluid_Down ? kCells - 1 : 0;
+  int nearest = kNoLongerNear + 1, cell = -1;
   for (int i = 1; i < kCells - 1; i++) {
     int x = across ? edge : i, y = across ? i : edge;
-    if (!IsWay(x, y) || !IsWay(across ? x : x + 1, across ? y + 1 : y) || !CanSee(x, y)) continue;
-    s_side[side] = (Side){ .seen = true, .cell = (uint8)i };
-    return;
+    if (!IsWay(x, y) || !IsWay(across ? x : x + 1, across ? y + 1 : y)) continue;
+    if (CanSee(x, y)) {
+      NoteSeen(&s_side[side], (uint8)i);
+      return;
+    }
+    const int distance = DistanceTo(x, y);
+    if (distance < nearest) nearest = distance, cell = i;
   }
+  NoteNear(&s_side[side], cell, nearest);
 }
 
 static FluidRect QuarterRect(int quarter) {
@@ -158,14 +182,14 @@ bool Fluid_SeesBeyond(void) {
 }
 
 // For the host, six numbers a side (right, left, down, up). First: 0 nothing to do, 1 the room behind it is
-// wanted, 2 it is there. Then what of it is uncovered: left, top, width and height in pixels of the world, and how much of
+// wanted, 2 it is there and shown, 3 it will be wanted soon, 4 it is there and stays under the black. Then what of it is uncovered: left, top, width and height in pixels of the world, and how much of
 // the black is gone, 0 to 256.
 EMSCRIPTEN_KEEPALIVE
 int WasmFluidSides(void) {
   static int32 out[kFluid_Sides][6];
   for (int i = 0; i < kFluid_Sides; i++) {
     const Side *side = &s_side[i];
-    out[i][0] = side->ready ? 2 : side->seen;
+    out[i][0] = side->ready ? kSide_Shown : side->seen ? kSide_Wanted : side->held ? kSide_Held : side->near ? kSide_Near : kSide_None;
     out[i][1] = side->part.x, out[i][2] = side->part.y, out[i][3] = side->part.w, out[i][4] = side->part.h;
     out[i][5] = side->ready ? ShareSince(side->since) : 0;
   }
@@ -181,13 +205,13 @@ int WasmFluidUncovered(void) {
   return (int)(uintptr_t)out;
 }
 
-// The host has the room behind |side|. From now on the black goes from this part of it.
+// The host has the room behind |side|. The black goes from this part of it, at once or as soon as he sees it.
 EMSCRIPTEN_KEEPALIVE
 void WasmFluidUncover(int side, int x, int y, int width, int height) {
-  if (side < 0 || side >= kFluid_Sides || !s_side[side].seen) return;
+  if (side < 0 || side >= kFluid_Sides || (!s_side[side].seen && !s_side[side].near)) return;
   s_side[side].part = (FluidRect){ x, y, width, height };
   s_side[side].since = Fluid_ShownFrames();
-  s_side[side].ready = true;
+  s_side[side].ready = s_side[side].seen, s_side[side].held = !s_side[side].seen;
 }
 
 int Fluid_WayOf(int side) { return s_side[side].cell; }

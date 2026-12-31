@@ -7,7 +7,7 @@ import { layUnder } from './lay-under';
 import { liveSource } from './live-source';
 import { overlap } from './overlap';
 import { paintSleeper } from './paint-sleeper';
-import { PIXEL, ROOM_PLACES } from './places.constants';
+import { NOTHING, PIXEL, ROOM_PLACES } from './places.constants';
 import type { Frame, PictureNow } from './places.type';
 import { raised } from './raised';
 
@@ -25,7 +25,8 @@ const createBesidePainter = ({ core, pictures, flags, sleepers, neighbours, side
       const cut = overlap(picture.rect, raised(room.part));
       return cut === null ? [] : [{ ...room, cut }];
     });
-    fluidNow.rooms = inView.map(({ place, sleeper, x, y, part, share }) => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y], part, share: shareForLayers(share) }));
+    const ahead = sides.covered().map(({ place, sleeper, x, y }) => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y] as const, part: NOTHING, share: 0 }));
+    fluidNow.rooms = [...inView.map(({ place, sleeper, x, y, part, share }) => ({ room: place - ROOM_PLACES, core: sleeper.core, shift: [x, y], part, share: shareForLayers(share) })), ...ahead];
     for (const { sleeper, x, y, cut } of inView) {
       paintSleeper(sleeper, picture, { x, y, flags: flags() });
       layUnder({ core, source: liveSource(sleeper.core, sleeper.pixels, picture.rect), picture: picture.rect, part: cut, ...frame });
