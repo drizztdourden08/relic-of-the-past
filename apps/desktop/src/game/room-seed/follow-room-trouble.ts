@@ -1,15 +1,11 @@
 /* @layer renderer-app @kind logic */
 import { onlineEvents } from '@drizztdourden08/brock-randomizer/session';
-import type { ClientEvent, OnlineNotice } from '@drizztdourden08/brock-randomizer/archipelago';
+import type { ClientEvent } from '@drizztdourden08/brock-randomizer/archipelago';
 import { subscribeGameState } from '@rotp/game-core';
 import { getSessionState } from '../randomizer-client/session-store/get-session-state';
+import type { RoomTrouble } from './follow-room-trouble.type';
 import { isSeedMissing } from './is-seed-missing';
 import { SEED_WAIT_MS } from './room-seed.constants';
-
-interface RoomTrouble {
-  onRefused(notice: OnlineNotice): void;
-  onNoSeed(): void;
-}
 
 const followRoomTrouble = ({ onRefused, onNoSeed }: RoomTrouble): (() => void) => {
   let timer: ReturnType<typeof setTimeout> | undefined;

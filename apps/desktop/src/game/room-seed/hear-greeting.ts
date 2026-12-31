@@ -23,7 +23,7 @@ const hearPacket = (heard: HeardGreeting, packet: ApServerPacket): void => {
   else if (packet.cmd === 'Connected' && parseSlotData(packet.slot_data).kind === 'ok') {
     lines.connected = lineOf(packet);
     heard.locations = packet.checked_locations.length + packet.missing_locations.length;
-  } else if (packet.cmd === 'LocationInfo' && heard.locations > 0 && packet.locations.length === heard.locations) {
+  } else if (packet.cmd === 'LocationInfo' && heard.locations > 0 && packet.locations?.length === heard.locations) {
     lines.scouts = lineOf(packet);
     keep(lines);
   }
