@@ -10,7 +10,7 @@ const grown = ({ x, y, width, height }: Rect, by: number): Rect => ({ x: x - by,
 
 const createNeighbours = ({ core, seconds, pictures, sleepers, isOpen, flight }: PlacesParts): Neighbours => {
   const around = ({ rect, place, shown }: PictureNow, by: number): readonly number[] =>
-    areasIn(grown(rect, by), place).filter((next) => shown > 0 || isOpen(place, next));
+    place < 0 ? [] : areasIn(grown(rect, by), place).filter((next) => shown > 0 || isOpen(place, next));
 
   const load = (place: number, needed: readonly number[], picture: PictureNow): boolean => {
     const sleeper = sleepers.copy(place, needed, picture.frame);

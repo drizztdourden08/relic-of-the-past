@@ -8,7 +8,7 @@ import { drawCover } from './draw-cover';
 import { handOverGround } from './hand-over-ground';
 import { notePicture } from './note-picture';
 import { pictureNow } from './picture-now';
-import { MOST_AT_ONCE, ROOM_PLACES } from './places.constants';
+import { MOST_AT_ONCE, ROOM_PLACES, SPECIAL_PLACES } from './places.constants';
 import type { Cover, FluidHost, Left, PictureNow } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
@@ -52,7 +52,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
     if (sleeper === null) return;
     if (sleeper.core.call('WasmFluidSleepHere', place) === 0) return void sleepers.release(place);
     now.left = { sleeper, from: picture.rect };
-    if (place < ROOM_PLACES) handOverGround(core, sleeper);
+    if (place < SPECIAL_PLACES) handOverGround(core, sleeper);
   };
 
   const arrived = (place: number, x: number, y: number): void => {

@@ -140,6 +140,7 @@ static void RunHiddenChange(void) {
   for (s_hidden_frames = 0; submodule_index != 0 && s_hidden_frames < kCrossCap; s_hidden_frames++) ZeldaRunFrame(0);
   s_hidden = s_crossing = false;
   RestorePose();
+  Fluid_RedrawPlayer();
   Fluid_NoteArrival();
   Fluid_SoundAfterChange();
   TellHostOfArrival(0, 0);
@@ -158,6 +159,7 @@ static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   if (!through) return;
   Fluid_NoteArrival();
   Fluid_ViewMove(x, y);
+  if (player_is_indoors) Fluid_SightEnter(-1, (FluidRect){ 0 });
   TellHostOfArrival(x, y);
 }
 
@@ -204,6 +206,7 @@ void GameHook_FluidAfterFrame(void) {
   else if (Fluid_DoorBegins()) RunHiddenCover(Fluid_RunDoor);
   else if (Fluid_RoomBegins()) RunHiddenRoom();
   else if (Fluid_StairsBegin()) RunHiddenCover(Fluid_RunStairs);
+  else if (Fluid_PlaceBegins()) RunHiddenCover(Fluid_RunPlace);
   Fluid_BirdFrame();
   Fluid_SightFrame();
   Fluid_ReturnFrame();

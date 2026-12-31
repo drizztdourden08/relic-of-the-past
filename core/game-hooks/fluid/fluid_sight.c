@@ -8,7 +8,7 @@
 #include "fluid_sight.h"
 
 enum { kCells = 64, kCellPixels = 8, kHalf = 32, kFadeFrames = 20, kLookEvery = 3, kStep = 4, kClose = 10, kFeetDown = 20,
-       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000 };
+       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000, kOutside = 0xffff };
 
 typedef struct {
   bool seen, ready;  // seen from here; the host has the picture of it
@@ -103,8 +103,13 @@ void Fluid_SightEnter(int from_side, FluidRect left) {
 }
 
 void Fluid_SightFrame(void) {
-  if (!Fluid_On(kFluid_Rooms) || main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
+  if (!Fluid_On(kFluid_Rooms)) return;
+  if (!player_is_indoors) {
+    s_room = kOutside;
+    return;
+  }
   if (s_room != dungeon_room_index) Fluid_SightEnter(-1, (FluidRect){ 0 });
+  if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
   FluidRect picture = Picture(), own = Fluid_ShownPart();
   NoteOwnHalf(Fluid_ShownFrames());
   for (int q = 0; q < 4; q++)
