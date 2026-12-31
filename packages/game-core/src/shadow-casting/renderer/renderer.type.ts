@@ -55,6 +55,7 @@ interface RoomLook {
   lamps: number;
   fire: number;
   hidesBeyond: boolean;
+  isClosing: boolean;
   day: RoomDay;
   plain: PlainPicture | null;
   waterOver: WaterOver | null;
