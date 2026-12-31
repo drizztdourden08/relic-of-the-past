@@ -1,5 +1,6 @@
 /* @layer packages @kind logic */
 import type { RuleHook, RuleStop } from '../box/rules-box.type';
+import { ALWAYS_ASKED } from './create-rules-in-play.constants';
 import { HOOK_BITS } from './hook-bits.constants';
 import type { ActiveRules, RulesMemory } from './hook-dispatcher.type';
 import { notesOf } from './notes-of';
@@ -7,8 +8,6 @@ import { openRows } from './open-rows';
 import { rowsByHook } from './rows-by-hook';
 import type { RulesInPlay, RulesInPlayInput } from './rules-in-play.type';
 import { SPRITE_TYPE_SHIFT } from './sprite-about.constants';
-
-const ALWAYS_ASKED = HOOK_BITS.frame | HOOK_BITS.saved | HOOK_BITS.opened;
 
 const createRulesInPlay = (input: RulesInPlayInput): RulesInPlay => {
   const { sources, game, frame, onStop, onTold, onMoves } = input;
