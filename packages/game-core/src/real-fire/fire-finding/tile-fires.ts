@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { SMALL, TALL, TILE_PX, WALL } from '../real-fire.constants';
-import type { FireSpot, FlameTile } from '../real-fire.type';
-
-type FoundFire = Omit<FireSpot, 'id' | 'hot' | 'warm'>;
+import type { FlameTile } from '../real-fire.type';
+import { BESIDE_TILE, BOWL_TILE, BOX_TILE, WALL_TILE } from './tile-fires.constants';
+import type { FoundFire } from './tile-fires.type';
 
 const beatAt = (x: number, y: number): string => `${x.toFixed(0)},${y.toFixed(0)}`;
 
@@ -24,8 +24,11 @@ const beside = ({ x, y, isMirrored, isFlipped }: FlameTile): FoundFire[] => [{
   boxes: [isMirrored ? [x - 3, y, x + TILE_PX, y + TILE_PX] : [x, y, x + 11, y + TILE_PX]], bed: null, foot: y,
 }];
 
-const TILE_FIRES: ReadonlyMap<number, (tile: FlameTile) => FoundFire[]> = new Map([[0x1c0, bowl], [0x1c2, box], [0x1c6, onWall], [0x1c7, beside]]);
-
-const tileFires = (tile: FlameTile): FoundFire[] => TILE_FIRES.get(tile.number)?.(tile) ?? [];
+const tileFires = (tile: FlameTile): FoundFire[] => {
+  if (tile.number === BOWL_TILE) return bowl(tile);
+  if (tile.number === BOX_TILE) return box(tile);
+  if (tile.number === WALL_TILE) return onWall(tile);
+  return tile.number === BESIDE_TILE ? beside(tile) : [];
+};
 
 export { tileFires };

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind barrel */
 export { cleanFireTiles, withoutFire } from './clean-tiles';
-export { areaFireKeepers, roomFireKeepers } from './fire-keepers';
+export { areaFireKeepers } from './area-fire-keepers';
+export { roomFireKeepers } from './room-fire-keepers';
 export { areaFires, roomFires } from './fire-finding';
 export { createFirePass } from './fire-pass';
 export type { FirePass } from './fire-pass';

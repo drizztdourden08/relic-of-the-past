@@ -19,4 +19,6 @@ const ANIMATED_TO = 0x200;
 const TILE_WORDS = 16;
 const KEEP = '.';
 
-export { ANIMATED_FROM, ANIMATED_TO, CLEAN_TILES, KEEP, TILE_WORDS };
+const ROWS_OF = new Map(CLEAN_TILES.flatMap(({ frames, rows }) => frames.map((frame) => [frame, rows] as const)));
+
+export { ANIMATED_FROM, ANIMATED_TO, CLEAN_TILES, KEEP, ROWS_OF, TILE_WORDS };

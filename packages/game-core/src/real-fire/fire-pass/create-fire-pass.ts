@@ -1,29 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { createProgram } from '../../webgl/gl-helpers';
 import type { FlameNow } from '../../shadow-casting/flame-sway';
-import type { FireAir } from '../fire-air';
-import type { BurningFire } from '../real-fire.type';
+import type { FireDraw, FirePass } from './create-fire-pass.type';
 import { FIRE_FRAG } from './fire-frag';
 import { fireList } from './fire-list';
 import { CALM_PACE, CORNERS, CORNER_LIST, FIRE_FIELDS, FIRE_FLOATS, FLOAT_BYTES, PASS_LABEL, STEPS_PER_SECOND } from './fire-pass.constants';
 import { FIRE_VERT } from './fire-vert';
-
-interface FireDraw {
-  fires: readonly BurningFire[];
-  flame: FlameNow;
-  picture: WebGLTexture;
-  mask: WebGLTexture;
-  casts: Float32Array;
-  corner: readonly [left: number, top: number];
-  view: { width: number; height: number };
-  strength: number;
-  air: FireAir;
-}
-
-interface FirePass {
-  draw: (draw: FireDraw) => void;
-  dispose: () => void;
-}
 
 const paceOf = ({ amount }: FlameNow): number => (amount > 0 && amount < 1 ? CALM_PACE : 1);
 
@@ -90,4 +72,3 @@ const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
 };
 
 export { createFirePass };
-export type { FirePass };

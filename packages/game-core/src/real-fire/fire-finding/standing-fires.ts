@@ -1,12 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { RoomLight } from '@rotp/game-data';
 import { CANDLE, FORGE, HEARTH } from '../real-fire.constants';
-import type { FireSpot } from '../real-fire.type';
-import { CANDLES, COAL_FIRES, FLAME_HOT, FLAME_WARM } from './standing-fires.constants';
-
-type StandingFire = Omit<FireSpot, 'id'>;
-
-const TONES = { hot: FLAME_HOT, warm: FLAME_WARM };
+import { CANDLES, COAL_FIRES, TONES } from './standing-fires.constants';
+import type { StandingFire } from './standing-fires.type';
 
 const hearth = ({ left, top }: RoomLight): StandingFire =>
   ({ ...TONES, beat: `${String(left + 16)},${String(top + 36)}`, x: left + 16, y: top + 29, way: 'up', shape: HEARTH, boxes: [[left + 9, top + 14, left + 23, top + 29]], bed: null, foot: top });

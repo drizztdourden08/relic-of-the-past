@@ -75,8 +75,7 @@ const createLiveScene = (renderer: ShadowRenderer, builder: LandBuilder): LiveSc
     draw: (ask) => {
       const { room, mainModule } = ask.core, frame: LiveFrame = { ...ask, flame: flameClock.tick(ask.flame, ask.time), blade: bladeNow(ask) };
       state.hour = clock.tick(frame.clock, PLAYED_MODULES.has(mainModule), frame.time);
-      const { cycles } = frame.project;
-      state.shownHour = frame.clock.mode === 'story' ? storyHour(cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
+      state.shownHour = frame.clock.mode === 'story' ? storyHour(frame.project.cycles.light, pickMood(frame.project, frame.core)?.id) : state.hour;
       if (room) return drawInside(frame, room);
       inside.rest();
       follow(frame);
