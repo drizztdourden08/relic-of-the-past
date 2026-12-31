@@ -15,7 +15,7 @@ import type { SeedCheckState } from './seed-checks/seed-checks.type';
 const listSeedChecksTool = defineMcpTool({
   name: MCP_TOOL_NAMES.listSeedChecks,
   description: 'Lists the checks of the seed over the whole world, by area, as this save has them. state is opened, open-now (the '
-    + 'logic of the seed says Link can reach it with what he has) or closed. show picks left (not opened yet, the '
+    + 'logic of the seed says Link can reach it with what he has), after-step (it opens once he does a story step he can do now, named in opens) or closed. show picks left (not opened yet, the '
     + 'default), open-now, opened, shops or all; area keeps the areas whose name has that text. counts always covers the whole '
     + 'seed. Every good of a shop shelf is a check of its own and carries shelf: place (1 is sold first), item and price (null until Link has seen the shelf with '
     + 'it, in this run of the app; a disguised trap goes by what it looks like until it is bought), bought, '
@@ -40,7 +40,7 @@ const listSeedChecksTool = defineMcpTool({
     const unused = unusedDoorCount(core, placement);
     return {
       ok: true,
-      counts: { opened: countOf('opened'), openNow: countOf('open-now'), closed: countOf('closed'), total: checks.length },
+      counts: { opened: countOf('opened'), openNow: countOf('open-now'), afterStep: countOf('after-step'), closed: countOf('closed'), total: checks.length },
       show,
       areas: wanted === undefined ? areas : areas.filter(({ area }) => area.toLowerCase().includes(wanted)),
       ...(unused === 0 ? {} : { note: unusedDoorNote(unused) }),

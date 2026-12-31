@@ -3,7 +3,7 @@ import type { SeedCheck, ShowName, StateOf } from './seed-checks.type';
 
 const SHOW_OPTIONS = [
   { value: 'left', label: 'not opened yet' },
-  { value: 'open-now', label: 'not opened, and the logic says Link can reach them now' },
+  { value: 'open-now', label: 'not opened, and the logic says Link can reach them now, or once he does a story step he can do now' },
   { value: 'opened', label: 'opened in this save' },
   { value: 'shops', label: 'shop shelves, sold out or not' },
   { value: 'all', label: 'every check of the seed' },
@@ -11,7 +11,7 @@ const SHOW_OPTIONS = [
 
 const SHOWS: Readonly<Record<ShowName, (check: SeedCheck) => boolean>> = {
   'left': ({ state }) => state !== 'opened',
-  'open-now': ({ state }) => state === 'open-now',
+  'open-now': ({ state }) => state === 'open-now' || state === 'after-step',
   'opened': ({ state }) => state === 'opened',
   'shops': ({ shelf }) => shelf !== undefined,
   'all': () => true,

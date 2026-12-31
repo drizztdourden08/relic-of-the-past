@@ -122,5 +122,7 @@
   "presets.more": "Acciones de los ajustes",
   "tracker.trick.title": "Abierto solo con un truco: {tricks}",
   "tracker.badge.trick": "truco",
+  "tracker.step.title": "Se abre después de: {steps}",
+  "tracker.badge.step": "historia",
   "spoiler.locked": "Esta seed mantiene cerrado su registro de spoilers hasta que alcances el objetivo."
 }

@@ -23,6 +23,7 @@ interface RunContext {
   hidesPlaces?: boolean;
   leftOpen?: ReadonlySet<string>;
   tricks?: ReadonlyMap<string, string>;
+  steps?: ReadonlyMap<string, string>;
   places?: PlaceCounts;
   shownTexts?: (check: CheckRecord, items: readonly ItemId[]) => readonly string[];
 }

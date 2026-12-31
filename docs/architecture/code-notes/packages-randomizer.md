@@ -1395,6 +1395,12 @@ A world built with `actTokens` answers from that record: an act it does not list
 
 An event is done once its region is reachable and its own rule holds, and doing it can open more, so a sweep grants events as it goes, beside the items it collects. `collectReachableEvents` repeats until one pass grants nothing. A world reading a save's record never infers an event: whether the floodgate lever was pulled is a fact the game wrote down, so such a world holds exactly the events its record lists.
 
+## packages/randomizer/src/world/events/steps-in-reach.ts
+
+The tracker reads what happened from the save, so a check behind a story event stays closed until the event is recorded, also when Link could make it happen this minute. A fill has no record and takes such events. That is right for both, but it left the player with a closed check and no word on why.
+
+`stepsInReach` lists the events Link can bring about now, and `placesAfterStep` tells what a step opens, with the steps that follow from it. Three acts have no rule of their own (`steps-in-reach.constants.ts`): the two gates opened by a helper or by hand need Link in his own shape, and the first bombs need nothing. A place that needs two unrelated steps at once is not listed. Doors never used are unknown here too, so a step behind one is not named.
+
 ## packages/randomizer/src/world/events/story-event-rule.ts
 
 A rule asks for a story event by holding it: the sweep grants it where it happens, and the record grants it on a live file. An id that is not one of those events throws at build time.

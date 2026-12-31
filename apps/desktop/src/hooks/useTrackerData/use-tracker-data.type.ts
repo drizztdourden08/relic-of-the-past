@@ -25,6 +25,8 @@ interface TrackerStats {
 
 type RunKind = ReturnType<typeof runKindOfSession>;
 
+type TrackerFeedNow = NonNullable<ReturnType<typeof useTrackerFeed>>;
+
 interface AskedTricksInputs {
   placement: Placement | null;
   feed: ReturnType<typeof useTrackerFeed>;
@@ -34,6 +36,10 @@ interface AskedTricksInputs {
 
 interface UnusedDoorsInputs extends Omit<AskedTricksInputs, 'checks'> {
   gathersPlaces: boolean;
+  hidesPlaces: boolean;
+}
+
+interface StoryStepsInputs extends AskedTricksInputs {
   hidesPlaces: boolean;
 }
 
@@ -93,6 +99,8 @@ interface TrackerRun {
 export type {
   AskedTricksInputs,
   RunFactsInputs,
+  StoryStepsInputs,
+  TrackerFeedNow,
   ShownTree,
   ShownTreeInputs,
   RunKind,
