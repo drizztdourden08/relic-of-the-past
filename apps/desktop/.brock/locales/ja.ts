@@ -26,6 +26,7 @@ import app_ja_language_editor from '../../src/locales/ja/language-editor.json';
 import app_ja_language_names from '../../src/locales/ja/language-names.json';
 import app_ja_light_studio from '../../src/locales/ja/light-studio.json';
 import app_ja_mcp from '../../src/locales/ja/mcp.json';
+import app_ja_mods from '../../src/locales/ja/mods.json';
 import app_ja_msu_studio from '../../src/locales/ja/msu-studio.json';
 import app_ja_msu from '../../src/locales/ja/msu.json';
 import app_ja_nav_labels from '../../src/locales/ja/nav-labels.json';
@@ -132,6 +133,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'language-names', kind: 'app', messages: app_ja_language_names },
   { locale: 'ja', namespace: 'light-studio', kind: 'app', messages: app_ja_light_studio },
   { locale: 'ja', namespace: 'mcp', kind: 'app', messages: app_ja_mcp },
+  { locale: 'ja', namespace: 'mods', kind: 'app', messages: app_ja_mods },
   { locale: 'ja', namespace: 'msu-studio', kind: 'app', messages: app_ja_msu_studio },
   { locale: 'ja', namespace: 'msu', kind: 'app', messages: app_ja_msu },
   { locale: 'ja', namespace: 'nav-labels', kind: 'app', messages: app_ja_nav_labels },

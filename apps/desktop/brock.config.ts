@@ -111,7 +111,7 @@ export default defineBrockConfig({
       { ext: 'rspr', name: 'Sprite Pack', description: 'Relic of the Past sprite pack', progId: 'RelicOfThePast.SpriteReplacementPack', mimeType: 'application/x-rspr' },
     ],
     icons: { brand: 'rotp', wordmark: { src: './logos/wordmark.svg', rendering: 'pixelated' } },
-    dataDirs: ['assets', 'roms', 'profiles', 'config', 'msu', 'languages', 'names', 'sprites', 'link-sprites', 'hud-packs', 'sprite-packs'],
+    dataDirs: ['assets', 'roms', 'profiles', 'config', 'msu', 'languages', 'names', 'sprites', 'link-sprites', 'hud-packs', 'sprite-packs', 'mods'],
     schemes: [{ scheme: 'app-sprite', dir: 'sprites' }, { scheme: 'app-debug-capture', stream: true }],
     moduleOptions: { i18n: { fallback: 'base' } },
   },

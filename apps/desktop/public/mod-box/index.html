@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VfCMhZzHiw/H3OsFcn92wjlab25x/ltXZTcTnWlfid8=' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'" />
+<style>
+html, body { height: 100%; }
+body { margin: 0; padding: var(--space-md); box-sizing: border-box; background: var(--c-surface); color: var(--c-text); font: var(--text-base)/1.5 var(--font-sans); overflow: auto; }
+h1, h2, h3 { font-family: var(--font-title); margin: 0 0 var(--space-sm); font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; background: var(--c-field); border: 1px solid var(--c-border-strong); border-radius: var(--radius-sm); padding: var(--space-xs) var(--space-sm); }
+button { cursor: pointer; }
+button.primary { background: var(--c-primary); border-color: var(--c-primary-bright); color: var(--c-on-primary); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<script>
+(() => {
+  const addressOf = (code) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  const errorText = (error) => String(error?.stack ?? error).slice(0, 2000);
+  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
+
+  const appWorker = (fill, errorText) => {
+    addEventListener('message', async ({ data, ports: [port] }) => {
+      const waiting = new Map();
+      const settings = { ...data.settings };
+      const ears = { setting: new Map(), page: new Map() };
+      let last = 0;
+      const listen = (kind, name, run) => ears[kind].set(name, [...(ears[kind].get(name) ?? []), run]);
+      const ask = (method, ...args) => new Promise((resolve, reject) => {
+        last += 1;
+        waiting.set(last, { resolve, reject });
+        port.postMessage({ id: last, method, args });
+      });
+      const hear = {
+        answer: ({ id, value, error }) => {
+          const { resolve, reject } = waiting.get(id) ?? {};
+          waiting.delete(id);
+          if (error === undefined) resolve?.(value);
+          else reject?.(new Error(error));
+        },
+        setting: ({ key, value }) => { settings[key] = value; (ears.setting.get(key) ?? []).forEach((run) => run(value)); },
+        page: ({ page, value }) => (ears.page.get(page) ?? []).forEach((run) => run(value)),
+        ping: () => port.postMessage({ pong: true }),
+      };
+      const app = {
+        settings: { get: (key) => settings[key], on: (key, run) => listen('setting', key, run) },
+        store: { get: (key) => ask('store.get', key), set: (key, value) => ask('store.set', key, value) },
+        pages: { send: (page, value) => ask('pages.send', page, value), on: (page, run) => listen('page', page, run), open: (page) => ask('pages.open', page) },
+        notify: (text) => ask('notify', text),
+        text: (key, values = {}) => fill(data.texts[key] ?? key, values),
+        log: (...facts) => ask('log', facts.map(String).join(' ')),
+      };
+      let atStart = true;
+      const fault = (error) => port.postMessage({ fault: errorText(error), atStart });
+      addEventListener('error', (event) => fault(event.error ?? event.message));
+      addEventListener('unhandledrejection', (event) => fault(event.reason));
+      port.onmessage = ({ data: note }) => hear[note.kind]?.(note);
+      try {
+        const { default: start } = await import(data.address);
+        await start(app);
+        atStart = false;
+        port.postMessage({ ready: true });
+      } catch (error) { fault(error); }
+    }, { once: true });
+  };
+
+  const startApp = (data, port) => {
+    const worker = new Worker(addressOf(`(${appWorker})(${fill}, ${errorText})`));
+    worker.addEventListener('error', (event) => event.preventDefault());
+    worker.postMessage({ texts: data.texts, settings: data.settings, address: addressOf(data.code) }, [port]);
+  };
+
+  const startPage = async (data, port) => {
+    const ears = [];
+    let latest;
+    const page = {
+      root: document.body.appendChild(document.createElement('main')),
+      text: (key, values = {}) => fill(data.texts[key] ?? key, values),
+      on: (run) => { ears.push(run); if (latest !== undefined) run(latest); },
+      send: (value) => port.postMessage({ sent: value }),
+    };
+    port.onmessage = ({ data: note }) => {
+      if (note.kind !== 'page') return;
+      latest = note.value;
+      ears.forEach((run) => run(latest));
+    };
+    addEventListener('keydown', (event) => { if (event.key === 'Escape' && !event.defaultPrevented) port.postMessage({ escape: true }); });
+    addEventListener('error', (event) => port.postMessage({ fault: errorText(event.error ?? event.message), atStart: false }));
+    try {
+      const { default: draw } = await import(addressOf(data.code));
+      await draw(page);
+      port.postMessage({ ready: true });
+    } catch (error) { port.postMessage({ fault: errorText(error), atStart: true }); }
+  };
+
+  addEventListener('message', ({ data, ports: [port] }) => {
+    const look = document.createElement('style');
+    look.textContent = data.look;
+    document.head.append(look);
+    if (data.kind === 'app') startApp(data, port);
+    else void startPage(data, port);
+  }, { once: true });
+})();
+</script>
+</body>
+</html>

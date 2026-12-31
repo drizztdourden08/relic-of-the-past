@@ -1,0 +1,18 @@
+/* @layer renderer-stores @kind types */
+import type { ModValue, ReadMod } from '@rotp/mods';
+
+type ModStop = { kind: 'fault' | 'unknown-page'; detail: string } | { kind: 'silent' };
+
+type ModValues = Readonly<Record<string, ModValue>>;
+
+interface ModsState {
+  read: boolean;
+  language: string;
+  found: readonly ReadMod[];
+  running: readonly string[];
+  stops: Readonly<Record<string, ModStop>>;
+  values: Readonly<Record<string, ModValues>>;
+  sent: Readonly<Record<string, unknown>>;
+}
+
+export type { ModStop, ModsState, ModValues };

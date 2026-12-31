@@ -42,5 +42,7 @@
   "domain-description.link-sprites": "キャラクタースタジオのカスタムプレイヤースプライト。",
   "domain-description.languages": "取り出した言語と言語セット。",
   "domain-description.msu": "MSU-1の音楽パックとMSUスタジオの作業ファイル。",
-  "domain-description.logs": "セッションとコンソールのログ、デバッグキャプチャ。"
+  "domain-description.logs": "セッションとコンソールのログ、デバッグキャプチャ。",
+  "domain.mods": "MOD",
+  "domain-description.mods": "追加したMOD。1つにつき1フォルダーです。"
 }
