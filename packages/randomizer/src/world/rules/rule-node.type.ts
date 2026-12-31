@@ -19,6 +19,7 @@ type RuleOptionKey =
   | 'itemPower.hammerLastFight' | 'itemPower.hammerTowerSeal'
   | 'progressive.swordless' | 'dungeonItems.keyFamilyPinned'
   | 'retroBow.enabled' | 'retroBow.quiverInPool' | 'retroBow.shotWalletNeed' | 'retroBow.walletNeed'
+  | 'gba.hammerRocks' | 'gba.icePuzzle' | 'gba.palaceHeroes'
   | 'start.open' | 'oneHit.caves' | 'oneHit.dungeons' | 'medallions.mire' | 'medallions.turtleRock'
   | `tricks.${LogicTrickId}`;
 
@@ -35,7 +36,7 @@ type DerivedHelperName =
   | 'hasFireSource' | 'canMeltThings' | 'canShootArrows' | 'canUseBombs' | 'canBombOrBonk'
   | 'hasCrystals' | 'canActivateCrystalSwitch' | 'canKillMostThings' | 'canKillStandardStart'
   | 'canGetGoodBee' | 'canRetrieveTablet' | 'canUseMedallion' | 'hasMireMedallion'
-  | 'hasTurtleRockMedallion' | 'canBuyKeys';
+  | 'hasTurtleRockMedallion' | 'canBuyKeys' | 'canClearSmallRocks';
 
 type HelperName = PrimitiveHelperName | DerivedHelperName;
 

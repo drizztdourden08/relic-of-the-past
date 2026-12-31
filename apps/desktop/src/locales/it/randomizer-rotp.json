@@ -241,6 +241,7 @@
   "notice.many.deaths": "{count, plural, one {# morte} other {# morti}}",
   "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}",
   "group.minigames": "Minigiochi",
+  "riddle.name": "Indovinello del taglialegna",
   "minigame.name.chest": "Gioco dei forzieri, Villaggio dei Reietti",
   "minigame.name.kakariko": "Gioco dei forzieri, Calbarico",
   "minigame.name.lost-woods": "Gioco dei forzieri, Bosco perduto",
@@ -254,6 +255,8 @@
   "arena.beaten": "{place}: boss sconfitto",
   "arena.beaten-note": "{place}: boss sconfitto ({note})",
   "arena.pedestal": "{place} - Piedistallo ({boss})",
+  "gba.files-missing": "Questo seed include gli indovinelli o il negozio delle api della versione GBA e i suoi file mancano. Importa una ROM GBA in Dati, ROM.",
+  "gba.vanilla-safe": "Questo seed include modifiche della versione GBA e in questo profilo Originale sicuro è attivo. Disattiva Originale sicuro.",
   "palace.files-missing": "Questo seed include il Palazzo della Spada Quadrupla e i suoi file mancano. Importa una ROM GBA in Dati, ROM.",
   "palace.vanilla-safe": "Questo seed include il Palazzo della Spada Quadrupla e in questo profilo Originale sicuro è attivo. Disattiva Originale sicuro."
 }

@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { PALACE_LOCATIONS } from '../../world/four-sword-palace';
+import { riddleOfLocation } from '../../world/gba';
 import { MINIGAME_PLACE_BY_LOCATION } from '../../world/minigames/places';
 import { isShopSlotLocation } from '../../world/shops/shop-slots';
 import { isRotpLocation } from './is-rotp-location';
@@ -12,6 +13,7 @@ const locationRequiresOf = (location: BaseWorldLocation<RotpKeys>): LocationRequ
   if (isShopSlotLocation(location.key)) return { present: 'shop' };
   if (PALACE_LOCATIONS.has(location.key)) return { present: 'palace' };
   if (MINIGAME_PLACE_BY_LOCATION.has(location.key)) return { present: 'minigame' };
+  if (riddleOfLocation(location.key) !== undefined) return { present: 'riddle' };
   return location.pondSlot ? { present: 'pond' } : { always: true };
 };
 

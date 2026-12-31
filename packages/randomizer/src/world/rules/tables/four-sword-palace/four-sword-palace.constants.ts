@@ -1,7 +1,9 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
 import { canCrossDarkRoom } from '../../../dark-rooms/can-cross-dark-room';
-import { PALACE_ENTRY_PRICE, PALACE_LOCATION, PALACE_SWORDS } from '../../../four-sword-palace';
+import { HERO_ENTRY_PRICE, PALACE_ENTRY_PRICE, PALACE_LOCATION, PALACE_SWORDS } from '../../../four-sword-palace';
+import { STORY_EVENT, storyEvent } from '../../../events';
+import { PALACE_FOR_ALL, PALACE_FOR_HEROES } from '../../gba-rules/gba-conditions.constants';
 import { allOf, anyOf, hasItem } from '../../combinators';
 import { arrows, canActivateCrystalSwitch, hasFireSource, kill } from '../../helper-rules';
 import { canAfford } from '../../prices/can-afford';
@@ -14,7 +16,13 @@ const MAP_CHAMBER_GUARDS = 2;
 const DARK_LINKS_DEFEAT = anyOf(hasItem(ITEM.temperedSword), hasItem(ITEM.goldenSword), hasItem(ITEM.hammer));
 
 const PALACE_RULES: readonly RuleEntry[] = [
-  { kind: 'exit', target: 'Palace of the Four Sword', mode: 'set', rule: canAfford(PALACE_ENTRY_PRICE) },
+  {
+    kind: 'exit', target: 'Palace of the Four Sword', mode: 'set',
+    rule: anyOf(
+      allOf(PALACE_FOR_ALL, canAfford(PALACE_ENTRY_PRICE)),
+      allOf(PALACE_FOR_HEROES, storyEvent(STORY_EVENT.ganonBeaten), canAfford(HERO_ENTRY_PRICE)),
+    ),
+  },
   { kind: 'exit', target: 'Palace of the Four Sword Water Wing', mode: 'set', rule: hasItem(ITEM.flippers) },
   {
     kind: 'exit', target: 'Palace of the Four Sword East Dark Wing', mode: 'set',

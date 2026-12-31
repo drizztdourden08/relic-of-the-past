@@ -10,6 +10,7 @@ import { armPots } from '../../pots';
 import { armEnemies } from '../../enemies';
 import { armFlying } from '../../flying';
 import { armOneHit } from '../../one-hit';
+import { armSeedRiddles } from '../../seed-gba';
 import { armTraps } from '../../traps';
 import { armOpenStart } from '../../open-start';
 import { armSellerPrices } from '../../seller-prices';
@@ -41,6 +42,7 @@ const disarmItemBehavior = (): void => {
   armFlying();
   armOneHit();
   armTraps();
+  armSeedRiddles();
   armStartItems({});
   armUniversalKeys();
   armSeedGoal();

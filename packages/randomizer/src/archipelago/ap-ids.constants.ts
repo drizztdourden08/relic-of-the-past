@@ -545,6 +545,16 @@ const AP_LOCATION_IDS: Readonly<Record<LocationKey, number>> = {
   'slot-minigame-grove-pots-10': 0x5250021B,
   'check-664': 0x52500220,
   'check-665': 0x52500221,
+  'slot-riddle-1': 0x52500222,
+  'slot-riddle-2': 0x52500223,
+  'slot-riddle-3': 0x52500224,
+  'slot-riddle-4': 0x52500225,
+  'slot-riddle-5': 0x52500226,
+  'slot-riddle-6': 0x52500227,
+  'slot-riddle-7': 0x52500228,
+  'slot-riddle-8': 0x52500229,
+  'slot-riddle-9': 0x5250022A,
+  'slot-riddle-10': 0x5250022B,
 };
 
 const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
@@ -1090,6 +1100,16 @@ const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
   0x5250021B: 'Grove Pot Game 10',
   0x52500220: 'Palace of the Four Sword - Map Chest',
   0x52500221: 'Palace of the Four Sword - Compass Chest',
+  0x52500222: 'Lumberjack Riddle 1',
+  0x52500223: 'Lumberjack Riddle 2',
+  0x52500224: 'Lumberjack Riddle 3',
+  0x52500225: 'Lumberjack Riddle 4',
+  0x52500226: 'Lumberjack Riddle 5',
+  0x52500227: 'Lumberjack Riddle 6',
+  0x52500228: 'Lumberjack Riddle 7',
+  0x52500229: 'Lumberjack Riddle 8',
+  0x5250022A: 'Lumberjack Riddle 9',
+  0x5250022B: 'Lumberjack Riddle 10',
 };
 
 const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
@@ -1400,6 +1420,7 @@ const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
   'item-209': 0x52510133,
   'item-210': 0x52510134,
   'item-211': 0x52510135,
+  'item-212': 0x52510136,
 };
 
 const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
@@ -1710,6 +1731,7 @@ const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
   0x52510133: 'Thief Trap',
   0x52510134: 'Magic Trap',
   0x52510135: 'Empty Bag Trap',
+  0x52510136: 'Hurricane Spin',
 };
 
 export { AP_ITEM_IDS, AP_ITEM_NAMES, AP_LOCATION_IDS, AP_LOCATION_NAMES };

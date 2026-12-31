@@ -11,6 +11,7 @@ import { enemyNumbersOfSeed } from '../enemy-numbers';
 import { enemiesOfSeed } from '../enemy-shuffle';
 import { thievesOfSeed } from '../thieves';
 import { flyingOfSeed } from '../flying';
+import { gbaOfSeed } from '../gba';
 import { groveGamesOfSeed } from '../grove';
 import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
@@ -57,6 +58,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     oneHit: oneHitOfSeed(seed, values),
     traps: trapsOfSeed(seed, values),
     trackerTells: trackerTellsOfSeed(values),
+    gba: gbaOfSeed(seed, values),
   };
   return Object.fromEntries(Object.entries(twists).filter(isSet));
 };

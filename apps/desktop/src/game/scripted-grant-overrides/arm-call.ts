@@ -13,6 +13,11 @@ const armCall = (params: ArmCallParams): void => {
       [target.kind, newItem, messageId, fireId]);
     return;
   }
+  if (target.surface === 'riddle') {
+    mod.ccall('WasmSetRiddleItem', null, ['number', 'number', 'number', 'number'],
+      [target.riddle, newItem, messageId, fireId]);
+    return;
+  }
   if (target.surface === 'bat') {
     mod.ccall('WasmSetBatGrantOverride', null, ['number', 'number', 'number'],
       [newItem, messageId, fireId]);

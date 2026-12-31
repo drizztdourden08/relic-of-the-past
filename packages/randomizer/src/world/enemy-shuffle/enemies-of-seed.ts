@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { ENEMY_PLACES } from '@rotp/game-data';
+import { RIDDLE_ENEMIES, gbaOfSeed } from '../gba';
 import { createRng } from '../../rng';
 import { drawRange, settingOfPlace, settingOfValues } from '../setting-pattern';
 import { AREA_OF_ROOMS, OUTDOORS } from './enemy-areas.constants';
@@ -17,6 +18,9 @@ const castOf = ({ kinds, often }: EnemyShuffleShared): EnemyCast => ({
   often,
 });
 
+const withoutTypes = (room: EnemyRoom, kept: readonly number[]): EnemyRoom =>
+  ({ ...room, places: room.places.filter(({ type }) => !kept.includes(type)) });
+
 const roomsOf = (): readonly (readonly [number, EnemyRoom])[] => [
   ...Object.entries(ENEMY_PLACES.rooms).map(([room, held]) => [Number(room), held] as const),
   ...Object.entries(ENEMY_PLACES.outdoors).map(([screen, held]) => [OUTDOORS | Number(screen), held] as const),
@@ -25,7 +29,9 @@ const roomsOf = (): readonly (readonly [number, EnemyRoom])[] => [
 const enemiesOfSeed = (seed: string, values: PartialOptionValues): SeedEnemies | undefined => {
   const setting = settingOfValues(ENEMY_SHUFFLE_BLOCK, values);
   const cast = castOf(setting.common);
-  const drawn = roomsOf().flatMap(([place, room]) => {
+  const kept = gbaOfSeed(seed, values)?.riddles === undefined ? [] : RIDDLE_ENEMIES;
+  const drawn = roomsOf().flatMap(([place, given]) => {
+    const room = withoutTypes(given, kept);
     const area = AREA_OF_ROOMS.get(room.area) ?? '';
     const { way, share, room: roomWay } = settingOfPlace(setting, area);
     if (way !== ENEMY_WAY.fit) return [];

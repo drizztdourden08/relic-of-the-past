@@ -1,6 +1,6 @@
 /* @layer shared-game @kind barrel */
 export {
-  canActivateCrystalSwitch, canBombOrBonk, canGetGoodBee, canLiftHeavyRocks, canLiftRocks, canMeltThings,
+  canActivateCrystalSwitch, canBombOrBonk, canClearSmallRocks, canGetGoodBee, canLiftHeavyRocks, canLiftRocks, canMeltThings,
   canRetrieveTablet, hasBeamSword, hasFireSource, hasMeleeWeapon, hasSword,
 } from './helper-rules.constants';
 export { arrows } from './arrows';

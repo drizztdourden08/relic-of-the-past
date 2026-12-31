@@ -6,6 +6,7 @@ import { worldEventsOf } from '../events/world-events';
 import { regionRecords } from '../world-from-records';
 import { palaceKeepsLocation, palacePassagesOf } from '../four-sword-palace';
 import { flyingPassagesOf } from '../flying';
+import { riddleSlotsOfRegion } from '../gba';
 import { minigameKeepsLocation, minigameSlotsOfRegion } from '../minigames/world-part';
 import { gateEventsOfRegion } from '../gate-events';
 import { goalEventsOfRegion } from '../goal';
@@ -35,7 +36,10 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
         && (!location.pondSlot || pondPresent.has(location.key))
         && palaceKeepsLocation(options, location.key)
         && minigameKeepsLocation(options.minigames, location.key));
-    const slots = [...minigameSlotsOfRegion(options.minigames, record.id), ...startSpotsOfRegion(options.startGear, record.id)];
+    const slots = [
+      ...minigameSlotsOfRegion(options.minigames, record.id), ...riddleSlotsOfRegion(options.gba, record.id),
+      ...startSpotsOfRegion(options.startGear, record.id),
+    ];
     for (const key of [...shopLocations.get(record.id) ?? [], ...slots]) {
       locations.push(buildShopLocation(key, record.id));
     }

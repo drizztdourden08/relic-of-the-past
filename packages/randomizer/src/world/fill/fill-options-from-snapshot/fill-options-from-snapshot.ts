@@ -7,6 +7,7 @@ import { minigameWorldOf } from '../../minigames/world-part';
 import { sellerTermsOfSeed } from '../../sellers';
 import { goalOfSeed, goalPiecesOfSeed } from '../../goal';
 import { flyingOfSeed } from '../../flying';
+import { gbaOfSeed } from '../../gba';
 import { elsewhereOfSeed } from '../../elsewhere';
 import { enemyNumbersOfSeed } from '../../enemy-numbers';
 import { oneHitOfSeed } from '../../one-hit';
@@ -42,6 +43,7 @@ const fillOptionsFromSnapshot = (
     goal: goalOfSeed(seed, snapshot.values),
     goalPieces: goalPiecesOfSeed(seed, snapshot.values),
     flying: flyingOfSeed(seed, snapshot.values),
+    gba: gbaOfSeed(seed, snapshot.values),
     oneHit: oneHitOfSeed(seed, snapshot.values),
     traps: trapsOfSeed(seed, snapshot.values),
     bossArenas: arenasOfSeed(seed, snapshot.values),

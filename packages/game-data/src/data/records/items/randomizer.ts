@@ -143,6 +143,14 @@ const RANDOMIZER_ITEMS: ItemRecord[] = [
     name: 'Empty Bag Trap',
     spriteId: 'sprite-receipt-arrows',
   },
+  {
+    id: 'item-212',
+    origin: 'randomizer',
+    category: 'event',
+    name: 'Hurricane Spin',
+    spriteId: 'sprite-hud-master-sword',
+    poolClass: 'useful',
+  },
 ];
 
 export { RANDOMIZER_ITEMS };

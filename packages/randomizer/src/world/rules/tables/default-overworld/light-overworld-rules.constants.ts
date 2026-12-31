@@ -4,7 +4,7 @@ import {
   allOf, anyOf, hasItem, never,
 } from '../../combinators';
 import {
-  bombs, canLiftHeavyRocks, canLiftRocks,
+  bombs, canClearSmallRocks, canLiftHeavyRocks, canLiftRocks,
 } from '../../helper-rules';
 import { STORY_EVENT, actGate, storyEvent } from '../../../events';
 import { canCallTheBird, landsInLight } from '../../flying-rules';
@@ -41,15 +41,15 @@ const LIGHT_OVERWORLD_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'exit', target: 'East Hyrule Teleporter', mode: 'set',
-    rule: allOf(hasItem(ITEM.hammer), canLiftRocks, hasItem(ITEM.moonPearl)),
+    rule: allOf(hasItem(ITEM.hammer), canClearSmallRocks, hasItem(ITEM.moonPearl)),
   },
   {
     kind: 'exit', target: 'South Hyrule Teleporter', mode: 'set',
-    rule: allOf(hasItem(ITEM.hammer), canLiftRocks, hasItem(ITEM.moonPearl)),
+    rule: allOf(hasItem(ITEM.hammer), canClearSmallRocks, hasItem(ITEM.moonPearl)),
   },
   {
     kind: 'exit', target: 'Kakariko Teleporter', mode: 'set',
-    rule: allOf(anyOf(allOf(hasItem(ITEM.hammer), canLiftRocks), canLiftHeavyRocks), hasItem(ITEM.moonPearl)),
+    rule: allOf(anyOf(allOf(hasItem(ITEM.hammer), canClearSmallRocks), canLiftHeavyRocks), hasItem(ITEM.moonPearl)),
   },
   { kind: 'location', target: 'check-008', mode: 'set', rule: hasItem(ITEM.shovel) },
   { kind: 'exit', target: 'Bat Cave Drop Ledge', mode: 'set', rule: hasItem(ITEM.hammer) },
