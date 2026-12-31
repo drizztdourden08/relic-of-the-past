@@ -284,6 +284,11 @@ telling what a key does and `letter_page` which side is up. The page moves its o
 - `{"do": "name-key"}` presses the key under the cursor. `{"do": "name-key", "key": "erase"}` does what that key does, so a
   button of the pad can do it too: `shift`, `numbers`, `erase`, `space`, `left`, `right`, `end` and `back`.
 - The game writes the name. It takes a letter only when its own grid holds it, so every name fits into a save.
+- With the Japanese letter grid the keys are kana: `letter_page` is 4 for hiragana, 5 for katakana and 6 for the Latin
+  letters. `shift` switches between the first two, `numbers` goes to the third. Three more keys change the letter before
+  the cursor: `voiced`, `half-voiced` and `small`. The first two have the `letter_kind` 9.
+- A real keyboard writes kana from Latin letters, as in `kya` or `kitte`. Shift alone switches the kana, Tab goes to the
+  Latin letters.
 
 The list `save-files` holds the files, `letters` the visible page of the letter grid of the language, `name-boxes` the name
 so far and `start-places` the places to start from. A part with `"follows": "cursor"` is the fairy. `view_wide` is the

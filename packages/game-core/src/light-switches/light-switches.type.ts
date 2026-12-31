@@ -15,6 +15,8 @@ interface LightSwitches {
   roomLight: boolean;
   darkWorldColors: boolean;
   swordGlow: boolean;
+  realFire: boolean;
+  modernFire: boolean;
 }
 
 export type { LightSwitches };

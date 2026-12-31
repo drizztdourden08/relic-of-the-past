@@ -16,6 +16,7 @@ const NOTIFICATION_OPTIONS: readonly NotificationOption[] = [
   { key: 'apNotifyRelease', label: msg('settings-online:ap-notify-release.label'), online: true },
   { key: 'apNotifyDeathLink', label: msg('settings-online:ap-notify-death-link.label'), online: true },
   { key: 'apNotifyChat', label: msg('settings-online:ap-notify-chat.label'), online: true },
+  { key: 'notifyPackReview', label: msg('settings-notifications:option.pack-review'), online: false, reviewer: true },
 ];
 
 export { NOTIFICATION_OPTIONS };

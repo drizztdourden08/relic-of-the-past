@@ -351,6 +351,9 @@ importers:
       '@rotp/languages':
         specifier: workspace:*
         version: link:../../packages/languages
+      '@rotp/mods':
+        specifier: workspace:*
+        version: link:../../packages/mods
       '@rotp/msu':
         specifier: workspace:*
         version: link:../../packages/msu
@@ -950,6 +953,15 @@ importers:
         version: link:../roms
 
   packages/mod-rules: {}
+
+  packages/mods:
+    dependencies:
+      '@drizztdourden08/brock-core':
+        specifier: ^0.135.1
+        version: 0.135.1
+      zod:
+        specifier: 'catalog:'
+        version: 3.25.76
 
   packages/msu:
     dependencies:

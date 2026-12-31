@@ -42,5 +42,7 @@
   "domain-description.link-sprites": "Sprite del giocatore personalizzati nello Studio personaggi.",
   "domain-description.languages": "Le lingue estratte e i tuoi set di lingue.",
   "domain-description.msu": "Pacchetti musicali MSU-1 e file di lavoro dello Studio MSU.",
-  "domain-description.logs": "Registri di sessione e di console, e acquisizioni di debug."
+  "domain-description.logs": "Registri di sessione e di console, e acquisizioni di debug.",
+  "domain.mods": "Mod",
+  "domain-description.mods": "Le mod che hai aggiunto, una cartella ciascuna."
 }

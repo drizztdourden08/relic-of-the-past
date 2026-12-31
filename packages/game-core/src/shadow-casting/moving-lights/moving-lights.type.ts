@@ -2,6 +2,7 @@
 import type { LightKind, ShadowCastingProject } from '../../shadow-casting-types';
 import type { BladeNow } from '../../sword-glow';
 import type { CoreLightFrame } from '../core-frame';
+import type { FlameNow } from '../flame-sway';
 import type { FrameLight, SpriteGlow } from '../renderer';
 
 interface MovingLight {
@@ -23,6 +24,7 @@ interface LightSourceFrame {
   night: number;
   core: CoreLightFrame;
   project: ShadowCastingProject;
+  flame: FlameNow;
   time: number;
 }
 
