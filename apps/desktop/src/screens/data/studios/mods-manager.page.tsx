@@ -4,7 +4,7 @@ import type { ScreenMeta } from '@drizztdourden08/brock-react';
 import { isExperimental } from '@app/shell/show-rules';
 import { ModsPage } from '@app/views/ModsPage';
 
-const meta: ScreenMeta = { title: msg('mods:title'), icon: 'package', showHeader: true, order: 7, when: isExperimental };
+const meta: ScreenMeta = { title: msg('mods:title'), icon: 'package', showHeader: true, order: 7, menu: false, when: isExperimental };
 
 const StudiosModsPage = () => <ModsPage />;
 
