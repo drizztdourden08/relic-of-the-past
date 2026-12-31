@@ -6,4 +6,4 @@ interface CallEntry {
 
 type CallEntries<Name extends string = string> = Readonly<Record<Name, CallEntry>>;
 
-export type { CallEntries, CallEntry };
+export type { CallEntries };

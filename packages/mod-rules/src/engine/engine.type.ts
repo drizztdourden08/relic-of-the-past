@@ -42,4 +42,4 @@ interface EngineText { put: (text: string) => { at: number; length: number }; re
 
 interface CountedEngine { module: WebAssembly.Module; sha256: string }
 
-export type { CountedEngine, Engine, EngineExports, EngineRoom, EngineText, EvaluateWay };
+export type { CountedEngine, Engine, EngineExports, EngineRoom, EngineText };
