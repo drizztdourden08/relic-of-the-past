@@ -40,6 +40,7 @@ export { landBuilder } from '../../land-builder';
 export * from '../../hd-weather';
 export * from '../../light-switches';
 export * from '../../seasons';
+export * from '../../season-snow';
 export * from '../../wind-now';
 export * from '../../shadow-casting';
 export { bgr555ToHex, bgr555ToRgba, hexToBgr555, isExactColor } from '../../snes-color';

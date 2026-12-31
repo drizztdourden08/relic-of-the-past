@@ -27,8 +27,8 @@ export { sessionCharset } from '../../session-dialogue/extra-glyphs';
 export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryBytes } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export {
-  letterOfWord, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmGetFileSelect, wasmGetFileSelectPicture,
-  wasmGetNameGrid,
+  letterOfWord, lettersOfWords, nameEntry, nameOfWords, wasmFileSelectPoint, wasmFileSelectPointLetter, wasmFileSelectPress, wasmGetFileSelect,
+  wasmGetFileSelectPicture, wasmGetNameGrid,
 } from '../../bridge/file-select';
 export type {
   FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, SaveFileView,

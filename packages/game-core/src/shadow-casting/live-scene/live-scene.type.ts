@@ -30,6 +30,18 @@ interface LiveFrame {
 
 type LitWhere = 'none' | 'outside' | 'room';
 
+interface Arrival {
+  start: () => void;
+  isComing: () => boolean;
+  step: (core: CoreLightFrame, isReady: boolean, time: number) => 'covers' | 'opens' | 'passes';
+}
+
+interface PastRoom {
+  index: number;
+  words: Uint16Array | null;
+  scene: LightScene;
+}
+
 interface LiveRoom {
   draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
   rest: () => void;
@@ -38,6 +50,9 @@ interface LiveRoom {
 interface RoomState {
   index: number;
   words: Uint16Array | null;
+  seen: Uint16Array | null;
+  colors: Uint16Array | null;
+  before: PastRoom | null;
   scene: LightScene | null;
   added: readonly AddedLamp[];
   lampMark: number;
@@ -100,7 +115,6 @@ interface RoomParts {
   room: CoreRoom;
   hour: number;
   state: RoomState;
-  scene: LightScene;
   mixed: MixedLights;
 }
 
@@ -113,5 +127,6 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
+  Arrival, FreshTiles, LitWhere, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
+  OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story,
 };
