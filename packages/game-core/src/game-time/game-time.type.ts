@@ -14,6 +14,7 @@ interface GameTime {
 interface TimeKeeper {
   read: () => number | null;
   write: (units: number) => void;
+  isWaiting: () => boolean;
   seed: () => number;
 }
 
