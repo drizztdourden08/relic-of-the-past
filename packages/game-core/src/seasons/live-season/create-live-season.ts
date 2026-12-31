@@ -32,7 +32,7 @@ const createLiveSeason = (lands: SeasonLands): LiveSeason => {
       const { patches, kept } = leaves.follow({ core, lands: known, shown, left, top, time, isSpring, isPlaying, share: Math.max(autumn, spring) });
       petalOffer.make(isSpring && isDark ? { patches, left, top, width: mask.width, height: mask.height, lying: Math.min(lying, kept), time } : null);
       return {
-        lands: shown, shares: { autumn, winter, spring }, isDark, mask, colors, casts, left, top,
+        paletteOf: watch.isJoined(core) ? watch.palette : null, lands: shown, shares: { autumn, winter, spring }, isDark, mask, colors, casts, left, top,
         wind: windNow.uniforms(), seconds: time / 1000, patches, lying: Math.min(lying, kept), sun: sunFall(litHour),
       };
     },

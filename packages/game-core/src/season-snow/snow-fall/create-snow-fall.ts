@@ -11,6 +11,13 @@ import { drawPowder } from './draw-powder';
 import { keepInside } from './keep-inside';
 import { DICE_START, FRAME_MS, MOST_STEPS } from './snow-fall.constants';
 
+const moveOver = ({ flakes, embers }: FlakeSky, before: number, area: number): boolean => {
+  if (before < 0) return false;
+  const [fromX, fromY] = areaHome(before), [toX, toY] = areaHome(area);
+  for (const placed of [...flakes, ...embers]) Object.assign(placed, { x: placed.x + fromX - toX, y: placed.y + fromY - toY });
+  return true;
+};
+
 const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
   const pen = canvas.getContext('2d'), drawCloud = createAshCloud(), sky: FlakeSky = { flakes: [], embers: [], dice: createDice(DICE_START) }, now = { area: -1, time: -1 };
   if (!pen) return null;
@@ -39,7 +46,7 @@ const createSnowFall = (canvas: HTMLCanvasElement): SnowFall | null => {
   return {
     draw: (scene, zoom, part) => {
       if (!scene || (scene.amount === 0 && scene.powder.length === 0 && scene.specks.length === 0)) return rest();
-      if (now.area !== scene.land.area) rest();
+      if (now.area !== scene.land.area && !(scene.around && moveOver(sky, now.area, scene.land.area))) rest();
       now.area = scene.land.area;
       const width = scene.mask.width * zoom, height = scene.mask.height * zoom;
       if (canvas.width !== width) canvas.width = width;

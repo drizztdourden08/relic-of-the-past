@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { sceneValue } from '../height-scene';
 import type { LightScene } from '../height-scene';
 import type { StandingCast } from '../renderer';
 import type { CastView, CoreCast, Standing } from './core-frame.type';
@@ -8,15 +9,15 @@ import { layersOver } from './layers-over';
 import { liftOf } from './lift-of';
 import { neverOnOf } from './never-on-of';
 
-const groundUnder = ({ width, height, surface }: LightScene, x: number, y: number): number => {
+const groundUnder = (scene: LightScene, x: number, y: number): number => {
+  const { width, height } = scene;
   const col = Math.min(width - 1, Math.max(0, Math.round(x))), row = Math.min(height - 1, Math.max(0, Math.round(y)));
-  const cell = (row * width + col) * 4;
-  return (surface[cell + 1] ?? 0) - Math.max(0, surface[cell] ?? 0);
+  return sceneValue(scene, 'surface', 1, col, row) - Math.max(0, sceneValue(scene, 'surface', 0, col, row));
 };
 
-const isWaterAt = ({ width, height, marks }: LightScene, x: number, y: number): boolean => {
+const isWaterAt = (scene: LightScene, x: number, y: number): boolean => {
   const col = Math.round(x), row = Math.round(y);
-  return col >= 0 && row >= 0 && col < width && row < height && (marks[(row * width + col) * 4 + 2] ?? 0) > 0;
+  return col >= 0 && row >= 0 && col < scene.width && row < scene.height && sceneValue(scene, 'marks', 2, col, row) > 0;
 };
 
 const lowestOf = ({ height, bottom, ground }: CoreCast): number => {

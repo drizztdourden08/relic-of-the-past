@@ -9,6 +9,7 @@ import type { SeasonShares } from '../season-calendar';
 import type { SeasonLand } from '../season-land';
 
 interface SeasonScene {
+  paletteOf?: ((area: number) => Uint16Array | null) | null;
   lands: readonly SeasonLand[];
   shares: SeasonShares;
   isDark: boolean;

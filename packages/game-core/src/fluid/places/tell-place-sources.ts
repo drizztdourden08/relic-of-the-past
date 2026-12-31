@@ -1,0 +1,17 @@
+/* @layer bridge-wasm @kind logic */
+import { placeSources } from '../place-tiles';
+import type { Neighbours } from './create-neighbours.type';
+import type { PlacesParts } from './create-places.type';
+import { pictureNow } from './picture-now';
+
+const tellPlaceSources = ({ core, sleepers, isOpen }: PlacesParts, neighbours: Neighbours): void => {
+  placeSources.live = (area) => sleepers.at(area)?.core ?? null;
+  placeSources.isOpen = isOpen;
+  placeSources.view = () => {
+    const { x, y, width, height } = pictureNow(core).rect;
+    return { left: x, top: y, right: x + width, bottom: y + height };
+  };
+  placeSources.around = (by) => neighbours.around(pictureNow(core), by);
+};
+
+export { tellPlaceSources };

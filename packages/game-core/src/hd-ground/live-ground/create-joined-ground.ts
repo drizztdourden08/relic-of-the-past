@@ -1,0 +1,70 @@
+/* @layer bridge-wasm @kind logic */
+import { placeSources, placeTiles } from '../../fluid/place-tiles';
+import { areaHome } from '../../shadow-casting/live-scene/area-home';
+import { isLoading } from '../../shadow-casting/live-scene/is-loading';
+import { SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
+import type { Rect } from '../../shadow-casting/joined-land';
+import type { CoreLightFrame } from '../../shadow-casting/core-frame';
+import type { CutSpot } from '../ground-cuts';
+import type { JoinedGround } from '../joined-ground';
+import { createGroundStore } from './create-ground-store';
+import { BESIDE_WINDOW } from './live-ground.constants';
+import type { GroundLook, JoinedGrounds } from './live-ground.type';
+import { shownTiles } from './shown-tiles';
+
+const createJoinedGround = (): JoinedGrounds => {
+  const store = createGroundStore(), palettes = new Map<number, Uint16Array>(), now: { window: Rect | null; turn: number } = { window: null, turn: 0 };
+
+  const look = (core: CoreLightFrame, area: number): readonly CutSpot[] => {
+    const isOwn = area === core.area, known = store.find(area);
+    const tiles = shownTiles(isOwn ? core.tiles() : placeTiles(area) ?? (known || core.submodule !== 0 ? null : core.nextTiles(area)));
+    if (!tiles) return [];
+    if (!isOwn) palettes.set(area, tiles.cgram.slice());
+    const land = { key: area, isRoom: false, home: areaHome(area), tiles };
+    if (known) return store.compare(known, land);
+    store.build(land);
+    return [];
+  };
+
+  const step = (core: CoreLightFrame, beside: readonly number[]): readonly CutSpot[] => {
+    if (store.isBuilding()) {
+      store.goOn();
+      return [];
+    }
+    if (isLoading(core)) return [];
+    const cut = look(core, core.area);
+    if (store.isBuilding() || beside.length === 0) return cut;
+    now.turn += 1;
+    const next = beside.find((area) => !store.find(area)) ?? beside[now.turn % beside.length];
+    if (next !== undefined) look(core, next);
+    return cut;
+  };
+
+  const rest = (): void => {
+    store.clear();
+    palettes.clear();
+    now.window = null;
+  };
+
+  return {
+    isShown: () => now.window !== null,
+    rest,
+    follow: ({ core, colors, parts, left, top }: GroundLook) => {
+      const beside = placeSources.around(SEEN_BESIDE.near + BESIDE_WINDOW), wanted = [core.area, ...beside];
+      store.take(parts);
+      store.keep(wanted);
+      const cut = step(core, beside);
+      now.window = windowOver({ left, top, right: left + core.mask.width, bottom: top + core.mask.height }, 'near', now.window);
+      const window = now.window, joined: JoinedGround = {
+        window,
+        parts: store.places().flatMap((place) => {
+          const palette = place.key === core.area ? colors.palette : palettes.get(place.key);
+          return palette && wanted.includes(place.key) ? [{ ...place, palette }] : [];
+        }),
+      };
+      return { joined, cut, home: areaHome(core.area) };
+    },
+  };
+};
+
+export { createJoinedGround };

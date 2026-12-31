@@ -10,7 +10,13 @@ interface BuiltLand {
   aboveWater: Uint8Array;
 }
 
+interface LandBeside {
+  area: number;
+  tiles: AreaTiles;
+}
+
 interface LandOrder {
+  beside?: readonly LandBeside[];
   area: number;
   project: ShadowCastingProject;
   tiles: AreaTiles;
@@ -43,4 +49,4 @@ interface LandBuilder {
   renew: (before: LightScene, scene: LightScene, words: Uint16Array) => void;
 }
 
-export type { BuiltLand, KnownLand, LandAnswer, LandBuilder, LandColumn, LandJob, LandMaker, LandOrder, LandSlip, Shore };
+export type { BuiltLand, KnownLand, LandAnswer, LandBeside, LandBuilder, LandColumn, LandJob, LandMaker, LandOrder, LandSlip, Shore };

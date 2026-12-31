@@ -8,6 +8,7 @@ import type { CoverKind, SnowLand } from '../snow-land';
 type Shade = readonly [red: number, green: number, blue: number];
 
 interface SnowFallScene {
+  around?: readonly SnowLand[] | null;
   land: SnowLand;
   mask: FrameMask;
   feet: readonly number[];

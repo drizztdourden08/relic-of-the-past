@@ -7,12 +7,18 @@ import type { GroundPlace } from '../ground-bake';
 import type { CutSpot } from '../ground-cuts';
 import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
+import type { JoinedGround } from '../joined-ground';
 import type { GroundParts } from '../ground-surfaces';
 
-interface GroundLook {
+interface GroundWish {
+  parts: GroundParts;
+  isMoving: boolean;
+  hasShades: boolean;
+}
+
+interface GroundLook extends Omit<GroundWish, 'isMoving'> {
   core: CoreLightFrame;
   colors: CoreColors;
-  parts: GroundParts;
   project: ShadowCastingProject | null;
   hour: number | null;
   isStill: boolean;
@@ -60,10 +66,16 @@ interface GroundStore {
   take: (parts: GroundParts) => void;
 }
 
+interface JoinedGrounds {
+  isShown: () => boolean;
+  follow: (look: GroundLook) => { joined: JoinedGround; cut: readonly CutSpot[]; home: readonly [x: number, y: number] };
+  rest: () => void;
+}
+
 interface LiveGround {
   isLeftAlone: () => boolean;
   follow: (look: GroundLook) => GroundScene | null;
   rest: () => void;
 }
 
-export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, KnownGround, LandNow, LiveGround, TileMark };
+export type { BuildLand, ComingGround, GroundLife, GroundLook, GroundStore, GroundWish, JoinedGrounds, KnownGround, LandNow, LiveGround, TileMark };

@@ -10,6 +10,8 @@ interface FlightOptions {
 interface Flight {
   way: (...ask: number[]) => number;
   ahead: (picture: PictureNow) => readonly number[];
+  lands: () => readonly number[];
+  end: () => void;
 }
 
 export type { Flight, FlightOptions };

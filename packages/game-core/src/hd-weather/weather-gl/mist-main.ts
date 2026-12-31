@@ -60,7 +60,7 @@ void main() {
   vec3 lit = litAt(clamp(isLand ? v_at : v_at + inside - area, vec2(1.0), u_frame - 1.0));
   vec3 color = sqrt(min(vec3(1.0), u_mistColor * (0.3 + lit * 0.8))) * (0.88 + 0.12 * noise(world / vec2(19.0, 8.0)));
   color = mix(color, DEEP_MIST, u_goesOn > 0.5 ? 0.0 : deepness(past, wall));
-  float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0, whole = u_mist * u_open * u_share;
+  float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0, whole = u_mist * u_open * u_share * nearWoods(world);
   if (!isBeyond) { o_color = vec4(color * veil + grain * step(0.01, veil), veil) * whole; return; }
   vec3 land = texelFetch(u_landColors, ivec2(inside), 0).rgb;
   o_color = vec4(mix(sqrt(land * land * lit * (1.0 - 0.45 * smoothstep(0.0, 95.0, past))), color, veil) + grain, 1.0) * whole;

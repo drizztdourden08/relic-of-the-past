@@ -6,9 +6,9 @@ import { makeLand } from './make-land';
 
 const now: { project: ShadowCastingProject | null } = { project: null };
 
-addEventListener('message', ({ data: { id, area, tiles, project } }: MessageEvent<LandSlip>) => {
+addEventListener('message', ({ data: { id, area, tiles, beside, project } }: MessageEvent<LandSlip>) => {
   now.project = project ?? now.project;
-  const built = now.project && makeLand({ area, tiles, project: now.project });
+  const built = now.project && makeLand({ area, tiles, project: now.project, ...(beside ? { beside } : {}) });
   const answer: LandAnswer = { id, built };
   postMessage(answer, { transfer: built ? landMoves(built) : [] });
 });

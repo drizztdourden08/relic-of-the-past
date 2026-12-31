@@ -23,41 +23,43 @@ const footOf = ({ ground, bottom, height }: CoreCast): number => {
 const rainOver = ({ core, rain }: SnowView): number => (core.isRaining ? 1 : rain);
 
 const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
-  const watch = createLandWatch(lands), ticksAt = createTicks(), now: { field: CoverFieldNow | null } = { field: null };
+  const watch = createLandWatch(lands), ticksAt = createTicks(), fields = new Map<number, CoverFieldNow>();
 
   const moveField = (view: SnowView, amount: number): void => {
     const { core, left, top, time } = view, { area, submodule, mainModule, casts, mask: { width, height } } = core, land = lands.find(area), ticks = ticksAt(time);
     if (!land || submodule !== 0) return;
-    now.field ??= createCoverField(land);
-    now.field.follow(land);
-    if (ticks > 0 && PLAYED_MODULES.has(mainModule)) now.field.step({ casts, view: { left, top, width, height }, amount, ticks, isWet: rainOver(view) > RAIN.wets });
+    const field = fields.get(area) ?? createCoverField(land);
+    fields.set(area, field);
+    field.follow(land);
+    if (ticks > 0 && PLAYED_MODULES.has(mainModule)) field.step({ casts, view: { left, top, width, height }, amount, ticks, isWet: rainOver(view) > RAIN.wets });
   };
 
   const shown = (view: SnowView, { shares, amount, firstFall }: SnowDay): SnowShown => {
-    const { core, colors, left, top, hour, isLit, shower, time } = view, { mask, casts, area } = core, cover = coverOf(area), land = lands.find(area), feet = casts.map((cast) => footOf(cast) + top), { powder, specks } = now.field?.loose() ?? { powder: [], specks: [] };
-    const covers = watch.shown(core).filter((known) => known.cover === cover).map((known) => ({ land: known, field: known.area === watch.area() ? now.field?.field() ?? null : null }));
+    const { core, colors, left, top, hour, isLit, shower, time } = view, { mask, casts, area } = core, cover = coverOf(area), land = lands.find(area), own = fields.get(area), feet = casts.map((cast) => footOf(cast) + top), { powder, specks } = own?.loose() ?? { powder: [], specks: [] };
+    const covers = watch.shown(core).filter((known) => known.cover === cover).map((known) => ({ land: known, field: fields.get(known.area)?.field() ?? null })), isJoined = watch.isJoined(core);
     const fall = Math.max(firstFall, shower, STILL_FALL[cover]) * Math.min(1, shares.winter * 2) * Math.max(0, 1 - rainOver(view) * RAIN.stops);
     return {
-      scene: { covers, cover, amount, shares, sun: sunWay(hour), isMarked: isLit, feet, sinks: now.field?.sinks() ?? [], mask, colors, left, top },
-      fall: land && { land, mask, feet, left, top, time, hour, cover, brightness: colors.brightness, amount: fall, powder, specks },
+      scene: { paletteOf: isJoined ? watch.palette : null, covers, cover, amount, shares, sun: sunWay(hour), isMarked: isLit, feet, sinks: own?.sinks() ?? [], mask, colors, left, top },
+      fall: land && { around: isJoined ? watch.known(core).filter((known) => known !== land) : null, land, mask, feet, left, top, time, hour, cover, brightness: colors.brightness, amount: fall, powder, specks },
     };
   };
 
   const rest = (): void => {
     watch.rest();
-    now.field = null;
+    fields.clear();
   };
 
   return {
     rest,
     follow: (view) => {
       const { core } = view, hours = gameTime.hours(), setting = seasonGate.pass(view.setting, core, hours);
-      if (core.room) now.field = null;
+      if (core.room) fields.clear();
       if (!isUnderSky(view) || core.area === SWORD_GROVE) return null;
       const day = snowDay(setting, hours);
       if (!day.isNear && day.amount === 0) return null;
-      if (watch.arrive(core)) now.field = null;
+      if (watch.arrive(core) && !watch.isJoined(core)) fields.clear();
       watch.look(view);
+      for (const area of fields.keys()) if (!lands.find(area)) fields.delete(area);
       if (day.amount < LEAST_AMOUNT && day.firstFall === 0) return null;
       moveField(view, day.amount);
       return shown(view, day);

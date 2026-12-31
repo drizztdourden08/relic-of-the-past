@@ -14,6 +14,7 @@ interface ShownCover {
 }
 
 interface SnowScene {
+  paletteOf?: ((area: number) => Uint16Array | null) | null;
   covers: readonly ShownCover[];
   cover: CoverKind;
   amount: number;

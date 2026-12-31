@@ -13,7 +13,7 @@
 
 enum {
   kMaxSprites = kOtherPlayers_Max * kPose_Entries,
-  kMaxRanges = 3 + kSmoke_Max + 2,
+  kMaxRanges = 3 + kSmoke_Max + 2 + 1,  // the last for the bird
   kOwnColor = 0x8000,
   kFrontmost = 0xe000,
 };

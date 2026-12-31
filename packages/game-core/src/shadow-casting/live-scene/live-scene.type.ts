@@ -2,13 +2,15 @@
 import type { FireAir, FireSpot } from '../../real-fire';
 import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
+import type { LandOrder } from '../../land-builder';
 import type { AreaPixels } from '../area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../core-frame';
 import type { FlameNow, FlameWish } from '../flame-sway';
 import type { BladeNow, BladeWish } from '../../sword-glow';
 import type { GroundBase, LightScene, SceneLamp } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
-import type { ShadowRenderer, WaterOver } from '../renderer';
+import type { Rect } from '../joined-land';
+import type { LightFrame, ShadowRenderer, WaterOver } from '../renderer';
 import type { RoomStep } from '../room-scene';
 
 interface LiveView {
@@ -111,6 +113,7 @@ interface LivePlace {
   scene: LightScene;
   words: Uint16Array;
   pictures: Uint16Array;
+  aboveWater?: Uint8Array;
 }
 
 interface FreshTiles {
@@ -135,6 +138,26 @@ interface LivePlaces {
   clear: () => void;
 }
 
+interface JoinedState {
+  project: ShadowCastingProject | null;
+  window: Rect | null;
+  scene: LightScene | null;
+  laid: readonly LivePlace[];
+  asked: LandOrder | null;
+  fresh: FreshTiles | null;
+  area: number;
+  turn: number;
+  waitsFrom: number | null;
+}
+
+interface JoinedPlaces {
+  isThere: () => boolean;
+  follow: (project: ShadowCastingProject, core: CoreLightFrame, view: LiveView, time: number) => void;
+  frame: (frame: LiveFrame) => LightFrame['places'];
+  clear: () => void;
+  drop: () => void;
+}
+
 interface RoomParts {
   room: CoreRoom;
   hour: number;
@@ -144,7 +167,7 @@ interface RoomParts {
 
 interface OutsideParts {
   state: LiveState;
-  places: readonly LivePlace[];
+  places: LightFrame['places'];
   air: FireAir;
   mixed: MixedLights;
   drift: ReturnType<AirDrift>;
@@ -153,6 +176,6 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  AirDrift, Arrival, FreshTiles, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
+  AirDrift, Arrival, FreshTiles, JoinedPlaces, JoinedState, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState, LiveView,
   OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story, SwordFrame,
 };
