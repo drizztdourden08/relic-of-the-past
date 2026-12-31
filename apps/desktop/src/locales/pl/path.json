@@ -45,6 +45,7 @@
   "news.hidden.dig": "Coś jest tu ukryte. Wykop to.",
   "news.hidden.throw": "Coś jest tu ukryte. Wrzuć coś do wody.",
   "news.here": "To jest właśnie tutaj, w tym miejscu.",
+  "news.step": "Droga prowadzi dalej dokładnie stąd: {step}",
   "news.no-stand": "Z tego punktu nie można pokazać drogi. Zrób kilka kroków.",
   "news.unknown": "Nie znamy drogi do tej kontroli.",
   "news.money": "Potrzebujesz więcej rupii, żeby się tam dostać.",

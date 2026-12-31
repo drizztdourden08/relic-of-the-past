@@ -207,6 +207,7 @@ int Grove_LinkY(void);
 
 // grove_stage.c: one list of pictures a frame, drawn back to front around Link.
 void Grove_StageBegin(void);
+void Grove_Figure(int z);
 void Grove_Picture(int x, int y, int z, uint8 tile, uint8 flags);
 void Grove_Shadow(int x, int y, bool large);
 void Grove_Small(int x, int y, int z, uint8 tile, uint8 flags);

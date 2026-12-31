@@ -1,5 +1,7 @@
 /* @layer packages @kind logic */
-import { EXCHANGE_WORDS, GAME_MEMORY_BYTES, MOST_WRITES, OWN_SWITCHES, SLOT, WRITE_VALUE_SHIFT } from './exchange.constants';
+import {
+  EXCHANGE_WORDS, FIRST_MOVE, GAME_MEMORY_BYTES, MOST_MOVES, MOST_WRITES, MOVE, MOVE_WORDS, OWN_SWITCHES, SLOT, WRITE_VALUE_SHIFT,
+} from './exchange.constants';
 import { RULE_HOOKS } from './hooks.constants';
 
 const MOST_TOLD = 32;
@@ -16,8 +18,10 @@ let rules = null;
 let memory = {};
 let settings = freeze({});
 let writes = 0;
+let moves = 0;
 let told = [];
 let chance = 1;
+let chanceFrame = -1;
 
 const inside = (at) => {
   if (!(at >= 0 && at < ${GAME_MEMORY_BYTES})) throw new RangeError('The game has no memory at ' + at + '.');
@@ -30,6 +34,11 @@ const put = (place, value) => {
   game[at] = value;
   exchange[SLOT.firstWrite + writes] = at | (value & 255) << ${WRITE_VALUE_SHIFT};
   writes += 1;
+};
+const move = (kind, a = 0, b = 0, c = 0) => {
+  if (moves >= ${MOST_MOVES}) throw new RangeError('A rule may ask for ${MOST_MOVES} moves in one go.');
+  exchange.set([kind, a, b, c], ${FIRST_MOVE} + moves * ${MOVE_WORDS});
+  moves += 1;
 };
 const word = (at) => game[at] | game[at + 1] << 8;
 const ram = freeze({
@@ -51,7 +60,14 @@ const facts = freeze({
   get health() { return game[0xf36d]; },
   get maxHealth() { return game[0xf36c]; },
   get rupees() { return word(0xf360); },
+  get free() {
+    return (game[0x10] === 7 || game[0x10] === 9) && (game[0x11] | game[0x2e4] | game[0x301] | game[0x37a]) === 0;
+  },
   heal: (amount) => { put(0xf36d, Math.min(game[0xf36d] + amount, game[0xf36c])); },
+  give: (item) => { move(${MOVE.give}, item); },
+  say: (line) => { move(${MOVE.say}, line); },
+  spawn: (type, x, y) => { move(${MOVE.spawn}, type, x, y); },
+  openDoor: (door) => { move(${MOVE.openDoor}, door); },
 });
 const random = () => {
   chance ^= chance << 13;
@@ -67,11 +83,16 @@ const context = freeze({ game: facts, ram, random, tell, get memory() { return m
 
 const run = () => {
   writes = 0;
+  moves = 0;
   told = [];
-  chance = Math.imul(exchange[SLOT.frame] + 1, 0x9e3779b1) ^ Math.imul(exchange[SLOT.hook] + 1, 0x85ebca6b) ^ exchange[SLOT.seed] | 1;
+  if (chanceFrame !== exchange[SLOT.frame]) {
+    chanceFrame = exchange[SLOT.frame];
+    chance = Math.imul(chanceFrame + 1, 0x9e3779b1) ^ exchange[SLOT.seed] | 1;
+  }
   const answer = rules[HOOKS[exchange[SLOT.hook]]](context, exchange[SLOT.value], exchange[SLOT.about]);
   exchange[SLOT.writes] = writes;
   exchange[SLOT.told] = told.length;
+  exchange[SLOT.moves] = moves;
   exchange[SLOT.answered] = answer === undefined ? 0 : 1;
   exchange[SLOT.answer] = answer;
 };

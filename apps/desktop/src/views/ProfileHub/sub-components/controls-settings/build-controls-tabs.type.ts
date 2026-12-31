@@ -9,7 +9,6 @@ import type { SlotClash } from './slot-clashes.type';
 interface BuildControlsTabsArgs {
   settings: GameSettings;
   scheme: ControlSchemeId;
-  experimental: boolean;
   touch: TouchControlsSettings;
   mobile: boolean;
   assignments: Readonly<Record<SlotIndex, SlotAssignment>>;

@@ -6,9 +6,10 @@ import { readLightParts } from '../light-parts';
 import { findSpot } from '../spot-finding';
 import type { FoundSpot } from '../spot-finding';
 import { bodiesOf } from './bodies-of';
+import { createFigureNames } from './create-figure-names';
 import { createFlashGuard } from './create-flash-guard';
 import { entityKinds } from './entity-kinds';
-import { FAINTEST, HOLD_MS, LONGEST_STEP_MS, MOST_GLOWS, NOT_YET } from './light-source.constants';
+import { FAINTEST, HOLD_MS, LONGEST_STEP_MS, MOST_GLOWS, NOBODY, NOT_YET } from './light-source.constants';
 import type { Body, Burning, SourceFrame } from './light-source.type';
 import { ownKindId } from './own-kind-id';
 import { shineOf } from './shine-of';
@@ -18,7 +19,7 @@ import { wantOf } from './want-of';
 
 const createEntitySource = (): LightSource => {
   const burnings = new Map<string, Burning>();
-  const guard = createFlashGuard();
+  const guard = createFlashGuard(), nameFigures = createFigureNames();
   const known = { project: null as ShadowCastingProject | null, own: [] as LightKind[], kinds: new Map<string, LightKind>() };
   let lastTime = 0;
 
@@ -39,11 +40,8 @@ const createEntitySource = (): LightSource => {
 
   const follow = (body: Body, source: SourceFrame): void => {
     const want = wantOf(body, source), burning = burnings.get(body.key);
-    if (want === 0) {
-      if (burning) burning.want = 0;
-      return;
-    }
-    const spot = findSpot(source.frame.vram, body.parts, body.light.spot);
+    if (burning) Object.assign(burning, { carrier: body.carrier, want: want === 0 ? 0 : burning.want });
+    const spot = want === 0 ? null : findSpot(source.frame.vram, body.parts, body.light.spot);
     if (spot) keepOn(body, source, want, spot);
   };
 
@@ -66,7 +64,8 @@ const createEntitySource = (): LightSource => {
       const frame = core.isFresh ? readLightParts(core.mask.height) : null;
       if (!frame) return { lights: [], glows: [] };
       const source: SourceFrame = { core, entities: project.entities, kinds: known.kinds, frame, time, night };
-      for (const body of bodiesOf(source)) follow(body, source);
+      for (const burning of burnings.values()) burning.carrier = NOBODY;
+      for (const body of nameFigures(bodiesOf(source), frame, time)) follow(body, source);
       burnOn(time);
       const shining = [...burnings].map(([key, burning]) => shineOf(key, burning, { entities: project.entities, isDark: core.room?.isDark === true }));
       return {

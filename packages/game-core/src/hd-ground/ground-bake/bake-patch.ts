@@ -22,6 +22,7 @@ const bakePatch = (work: BakeWork, ground: GroundKinds, box: CellBox): void => {
   const { gl, bake } = work;
   upload(gl, bake.kinds, ground.kinds, { width: ground.width, box });
   upload(gl, bake.entries, ground.entries, { width: ground.width, box });
+  if (bake.wallInks !== bake.entries) upload(gl, bake.wallInks, ground.wallInks, { width: ground.width, box });
   upload(gl, bake.clean, ground.clean, { width: ground.width, box });
   upload(gl, bake.surface, ground.surface.bytes, { width: ground.width, box, parts: SURFACE_BYTES });
   const left = Math.max(0, box.left * TILE_PX - REACH_PX), top = Math.max(0, box.top * TILE_PX - REACH_PX);

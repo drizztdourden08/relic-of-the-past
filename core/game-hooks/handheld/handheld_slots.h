@@ -96,7 +96,11 @@ enum {
   kHandheld_QuitIsFree = 77,
   kHandheld_NewGameOffer = 78,
   kHandheld_SleepButtons = 79,
-  kHandheld_Count = 80,
+  // items, found later
+  kHandheld_BuriedTreasure = 80,
+  kHandheld_ShovelFinds = 81,
+  kHandheld_BowBringsArrows = 82,
+  kHandheld_Count = 83,
 };
 
 #endif  // HANDHELD_SLOTS_H

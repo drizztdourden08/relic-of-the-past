@@ -157,6 +157,7 @@
   "timer.chip.turbo": "Turbo använd",
   "timer.chip.no-cheats": "Inga fusk",
   "timer.chip.cheats": "Fusk på",
+  "timer.chip.mods": "Med moddar",
   "timer.chip.started-late": "Startad sent",
   "timer.chip.save-edited": "Sparfil ändrad utanför spelet",
   "timer.chip.crash": "Appen stängd utan att spara",
