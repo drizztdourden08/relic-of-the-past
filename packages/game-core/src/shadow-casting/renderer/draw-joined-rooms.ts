@@ -30,7 +30,7 @@ const drawJoinedRooms = (renderer: Renderer, frame: LightFrame, part: ShownPlace
   for (const [at, room] of rooms.entries()) {
     const { look, lift } = room, scissor = at === 0 ? undefined : boxOf(room);
     if (scissor === null) continue;
-    runRoom(renderer, frame, part, { look, lift, isFirst: at === 0, ...(scissor ? { scissor } : {}) });
+    runRoom(renderer, frame, part, { look, lift, isFirst: at === 0, isJoined: true, ...(scissor ? { scissor } : {}) });
   }
 };
 

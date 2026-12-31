@@ -28,6 +28,7 @@ uniform sampler2D u_added;
 uniform float u_hasAdded;
 uniform float u_fire;
 uniform float u_hidesBeyond;
+uniform float u_brightBeyond;
 uniform float u_isClosing;
 uniform float u_bright;
 uniform float u_isFirst;
@@ -158,7 +159,7 @@ void main() {
     if (!isSprite && isThing(area)) beams *= BEAM_ON_THINGS;
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }
-  if (isBeyond) color = u_isDark > 0.5 ? min(game, color) : art * (1.0 - u_hidesBeyond);
+  if (isBeyond) color = u_isDark > 0.5 ? min(game, color) : mix(color, art, u_brightBeyond) * (1.0 - u_hidesBeyond);
   if (isSprite && !isAir && u_castLight[number].a > 0.5) color = u_isDark > 0.5 ? plain : art;
   float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire * u_bright;
   float band = texture(u_marks, area / u_size).b;
