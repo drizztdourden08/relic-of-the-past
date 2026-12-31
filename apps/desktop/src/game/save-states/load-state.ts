@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { checkLoadable, stripStamp, getModule, getProfileId, whenCoreReady, markStateLoaded, reassertAfterSaveLoad, memfsSavePath } from '@rotp/game-core';
+import { stripStamp, getModule, getProfileId, whenCoreReady, markStateLoaded, reassertAfterSaveLoad, memfsSavePath } from '@rotp/game-core';
 import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
 import { keepFilesBeforeLoad } from '../../storage/sram-backups';
@@ -8,7 +8,7 @@ import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { notifyStateLoaded } from '@app/randomizer/rotp-randomizer/notify-state-loaded';
 import { restoreMusicPosition } from '../msu-save-glue';
 import { noteStateLoaded, stateLoadRefused } from '../run';
-import { refusesPalaceState } from '../seed-palace';
+import { stampToLoad } from '../state-buffers/stamp-to-load';
 import { resumeDialogAfterLoad } from '../state-dialog';
 
 const loadSlot = async (slot: number): Promise<boolean> => {
@@ -32,13 +32,8 @@ const loadSlot = async (slot: number): Promise<boolean> => {
     }
     log.app(`[LoadState] Got ${buffer.byteLength} bytes from disk`);
 
-    const verdict = checkLoadable(buffer);
-    if (!verdict.ok) {
-      log.error(`[LoadState] Refusing slot ${slot}: ${verdict.message}`);
-      return false;
-    }
-
-    if (refusesPalaceState(buffer)) return false;
+    const stamp = stampToLoad(buffer, `slot ${slot}`);
+    if (!stamp) return false;
 
     await keepFilesBeforeLoad(profileId);
 
@@ -55,11 +50,11 @@ const loadSlot = async (slot: number): Promise<boolean> => {
     log.app(`[LoadState] ccall returned; state loaded`);
 
     reassertLiveFlagsAfterLoad();
-    resumeDialogAfterLoad(mod, verdict.stamp);
+    resumeDialogAfterLoad(mod, stamp);
     notifyStateLoaded();
     reassertAfterSaveLoad();
     markStateLoaded();
-    noteStateLoaded(verdict.stamp.run);
+    noteStateLoaded(stamp.run);
     await restoreMusicPosition(profileId, 'quick', slot);
     pollInventoryState(true);
 
