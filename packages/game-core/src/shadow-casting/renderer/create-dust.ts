@@ -12,7 +12,7 @@ const createDust = (gl: WebGL2RenderingContext): Dust | null => {
   gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: DUST_COUNT }, (_, at) => at + 1), gl.STATIC_DRAW);
   return {
     program, seeds,
-    place: gl.getAttribLocation(program, 'a_seed'),
+    place: () => gl.getAttribLocation(program, 'a_seed'),
     at: (name) => gl.getUniformLocation(program, name),
   };
 };

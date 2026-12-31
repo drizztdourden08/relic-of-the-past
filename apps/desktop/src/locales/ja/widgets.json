@@ -157,6 +157,7 @@
   "timer.chip.turbo": "ターボ使用",
   "timer.chip.no-cheats": "チートなし",
   "timer.chip.cheats": "チートあり",
+  "timer.chip.mods": "MODあり",
   "timer.chip.started-late": "途中から開始",
   "timer.chip.save-edited": "セーブがゲーム外で変更",
   "timer.chip.crash": "保存せずにアプリ終了",

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings, RaceSettingRules } from '@rotp/features';
-import { hostDrawnHud, hudStylesOpen, lockedSettingsOf, tallHud } from '@rotp/features';
+import { hostDrawnHud, lockedSettingsOf, tallHud } from '@rotp/features';
 import { DEFAULT_SETTINGS } from './default-settings';
 import { STARTS_ON_FIXES } from './starts-on-fixes.constants';
 
@@ -21,10 +21,6 @@ const mergeSettings = (partial: Partial<GameSettings>, race?: RaceSettingRules):
 
   if (!merged.developerToolsEnabled) merged.experimentalFeaturesEnabled = false;
   keepKnownHud(merged);
-  if (!hudStylesOpen(merged)) {
-    if (merged.hudStyle === 'modern') merged.hudStyle = 'vanilla';
-    merged.hudStyleWaits = false;
-  }
 
   Object.assign(merged, tallHud(merged));
   forceOverlayForHostDrawnStyle(merged);

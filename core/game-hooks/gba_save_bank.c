@@ -18,6 +18,7 @@
  */
 #include "game_hooks_internal.h"
 #include "gba_alttp_internal.h"
+#include "mods/mod_hooks.h"
 
 #include <string.h>
 
@@ -102,6 +103,7 @@ static int BankRoomList(const uint16 **rooms) {
 }
 
 void GameHook_BankSaveStore(int sram_offset) {
+  Mods_FileSaved(sram_offset);
   // Fully inert when the dungeon is absent or disabled: no write anywhere, so a vanilla
   // profile's SRAM image is byte-identical to one produced without this code.
   if (!GbaAlttp_IsBankRoom(kBankFirstRoom))
@@ -117,6 +119,7 @@ void GameHook_BankSaveStore(int sram_offset) {
 }
 
 void GameHook_BankSaveLoad(int sram_offset) {
+  Mods_FileOpened(sram_offset);
   if (!GbaAlttp_IsBankRoom(kBankFirstRoom))
     return;
   /* The whole bank clears first: a slot that never visited the dungeon must not inherit

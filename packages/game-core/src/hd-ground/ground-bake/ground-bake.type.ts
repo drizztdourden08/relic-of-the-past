@@ -24,6 +24,7 @@ interface GroundBake {
   kinds: WebGLTexture;
   entries: WebGLTexture;
   clean: WebGLTexture;
+  wallInks: WebGLTexture;
   surface: WebGLTexture;
   hasSand: boolean;
   isRoom: boolean;

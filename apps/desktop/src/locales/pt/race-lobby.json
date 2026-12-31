@@ -91,7 +91,7 @@
   "refusal.unreadable": "Os dados da corrida não chegaram inteiros.",
   "refusal.rules": "As regras desta corrida não servem para este app.",
   "refusal.rom": "Esta corrida foi feita com outra ROM.",
-  "refusal.palace": "Esta corrida tem o Palácio da Espada Quádrupla. Importe antes uma ROM de GBA.",
+  "refusal.palace": "Esta corrida tem o Palácio da Espada Quádrupla. Importe antes uma ROM de GBA em Dados, ROMs.",
   "refusal.packs": "Faltam estes pacotes: {packs}. Pegue no Hookshop.",
   "refusal.seed": "Este app sorteia outros itens que a corrida.",
   "failure.auth-failed": "O servidor não aceitou sua chave de corrida.",

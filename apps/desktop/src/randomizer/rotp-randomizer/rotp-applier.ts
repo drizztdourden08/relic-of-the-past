@@ -10,6 +10,7 @@ import { noteRoomPlacement } from '@app/game/randomizer-client/room-record';
 import { armSessionFromPlacement } from '@app/game/randomizer-client/session-start';
 import { noteArmed } from '@app/game/race-proof/note-armed';
 import { disarmSession } from '@app/game/randomizer-client/session-stop';
+import { seedRun } from '@app/game/room-seed/seed-run';
 import { armedSeedOf } from './armed-seed-of';
 import { rotpApForeignHooks } from './rotp-ap-foreign';
 import { rotpApGrantedInWorld } from './rotp-ap-granted-in-world';
@@ -29,6 +30,7 @@ const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
       logLocalArmed(armed.plan.counts);
       return { ok: true, armed: armedSeedOf(armed) };
     }
+    seedRun.isArmed = true;
     noteRoomPlacement(placement);
     scoutedTextsState.active = armed.receiptTexts;
     const seed = armedSeedOf({ ...armed, pollEntries: [...armed.pollEntries, ...baselineEntriesOf(armed.plan)] });

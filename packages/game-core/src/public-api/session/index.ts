@@ -1,5 +1,7 @@
 /* @layer package @kind barrel */
 export { restoreLostContext } from '../../canvas-context';
+export { buildInBackground, buildRecordOf, buildStateOf, forgetBuilds, hasOpenBuilds, stepBuilds, stopWaiting } from '../../webgl/program-build';
+export type { BuildRecord } from '../../webgl/program-build';
 export { createPictureRecovery, pictureIsLost, watchPictureLoss, webglReady } from '../../picture-recovery';
 export { captureGameFrameBlob, fulfillFrameCapture, setPictureLayers } from '../../capture-frame';
 export { isCoreReady, whenCoreReady } from '../../core-ready';

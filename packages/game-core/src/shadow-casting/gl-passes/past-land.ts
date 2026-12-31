@@ -3,6 +3,7 @@ import { LAND_FOLD } from '../../land-end/land-fold';
 
 const PAST_LAND = `
 const float STARTS_BEFORE = 9.0;
+const float SNOW_SHARE = 6.0;
 const float BESIDE[5] = float[5](0.0, 20.0, -20.0, 36.0, -36.0);
 ${LAND_FOLD}
 vec4 landOf(vec2 area) {
@@ -26,7 +27,7 @@ vec3 drawnShare(vec2 area) {
     shown += artAt(there - u_view);
     known += landAt(there);
   }
-  return clamp(shown / known, 0.2, 1.4);
+  return clamp(shown / known, 0.2, mix(SNOW_SHARE, 1.4, u_landFeet));
 }
 
 vec3 groundLaid(vec3 art, vec2 area) {
@@ -38,7 +39,7 @@ vec3 groundLaid(vec3 art, vec2 area) {
 
 vec3 artOfLand(vec2 area) {
   if (isGround(area - u_view)) return groundLaid(artAt(area - u_view), area);
-  return landAt(area) * drawnShare(area);
+  return min(landAt(area) * drawnShare(area), vec3(mix(0.95, 1.4, u_landFeet)));
 }
 
 vec2 waterPlace(vec2 area, vec2 low, vec2 high) {

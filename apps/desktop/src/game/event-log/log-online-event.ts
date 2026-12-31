@@ -4,6 +4,7 @@ import type { ClientEvent } from '@drizztdourden08/brock-randomizer/archipelago'
 import { AP_LOCATION_NAMES } from '@rotp/randomizer';
 import { wasmGetFramesRun } from '@rotp/game-core';
 import type { EventLogEntry } from '@app/ipc';
+import { replaySlot } from '../room-seed/replay-slot';
 import { appendEvent } from './append-event';
 
 const entryOfEvent = (event: ClientEvent): EventLogEntry | null => {
@@ -27,6 +28,7 @@ const entryOfEvent = (event: ClientEvent): EventLogEntry | null => {
 };
 
 const logOnlineEvent = (event: ClientEvent): void => {
+  if (replaySlot.isSpeaking) return;
   const entry = entryOfEvent(event);
   if (entry !== null) appendEvent(entry);
 };

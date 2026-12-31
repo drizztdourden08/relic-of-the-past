@@ -1,6 +1,6 @@
 {
   "title": "GBA",
-  "intro": "ゲームボーイアドバンス版で変わったところです。オンにするまで、すべてオフです。",
+  "intro": "ゲームボーイアドバンス版で変わったところです。ひとつずつ選べます。",
   "search": "違いを検索",
   "empty": "一致する違いはありません。",
   "preset.label": "まとめて設定",
@@ -30,7 +30,7 @@
   "choice.master": "マスターソードで",
   "choice.start": "最初から",
   "extraDungeon.label": "フォーソードの神殿",
-  "extraDungeon.description": "4体のボスとダークリンク、専用のエンディングがある追加ダンジョンです。入り口はピラミッドにあります。",
+  "extraDungeon.description": "ピラミッドの追加ダンジョン。専用のボスとエンディングがあります。",
   "lumberjackRiddles.label": "きこりのなぞなぞ",
   "lumberjackRiddles.description": "虫取り網のための10のなぞなぞです。リンクの家にはカゴと彫り物が置かれます。",
   "swordTechnique.label": "大回転斬り",

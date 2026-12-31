@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import type { GameSettings } from '@rotp/features';
-import { hudStylesOpen } from '@rotp/features';
 import { SegmentedControl, Button, Box, Text } from '@drizztdourden08/tessera/primitives';
 import { useSpriteExtraction } from '@app/hooks/useSpriteExtraction';
 import { isMobileHost } from '@app/platform/is-mobile-host';
@@ -16,7 +15,6 @@ const HudStyleControl = ({ value, settings, onChange }: HudStyleControlProps) =>
   const { available, romFile, extracting, extract: handleExtract, setAvailability } = useSpriteExtraction();
   const wideEnough = enhancedAspectAllowed(settings);
   const canWait = settings.hudStyleWaits || isMobileHost();
-  const isOpen = hudStylesOpen(settings);
 
   useEffect(() => {
     if (!romFile) return;
@@ -25,8 +23,8 @@ const HudStyleControl = ({ value, settings, onChange }: HudStyleControlProps) =>
 
   const options = useMemo(() => [
     { value: 'vanilla' as const, label: t('settings-controls:hud.style.original'), disabled: !available },
-    { value: 'modern' as const, label: t('settings-controls:hud.style.modern'), disabled: !available || !(wideEnough || canWait) || !isOpen },
-  ], [available, wideEnough, canWait, isOpen, t]);
+    { value: 'modern' as const, label: t('settings-controls:hud.style.modern'), disabled: !available || !(wideEnough || canWait) },
+  ], [available, wideEnough, canWait, t]);
 
   const tooNarrow = wideEnough ? null : t(canWait ? 'settings-controls:hud.style.waits' : 'settings-controls:hud.style.too-narrow');
   const notice = available ? tooNarrow : t('settings-controls:hud.style.no-sprites');

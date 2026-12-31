@@ -22,6 +22,10 @@ interface LitDoorInputs extends DoorInputs {
   lit: WebGLTexture;
 }
 
+interface DoorPass {
+  isNeeded: (inputs: DoorInputs) => boolean;
+}
+
 interface GroundPass {
   isNeeded: (inputs: DoorInputs) => boolean;
   draw: (inputs: DoorInputs, targets: { paint: Layer; relief: Layer }) => void;
@@ -55,4 +59,4 @@ interface Doors {
   air: readonly AirPass[];
 }
 
-export type { AirPass, DoorInputs, Doors, GlowPass, GroundPass, MakePass, SkyPass };
+export type { AirPass, DoorInputs, DoorPass, Doors, GlowPass, GroundPass, MakePass, SkyPass };
