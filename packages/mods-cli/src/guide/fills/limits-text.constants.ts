@@ -1,7 +1,7 @@
 /* @layer packages @kind constants */
 import { GAME_MEMORY_BYTES, MOST_MEMORY_BYTES, MOST_MOVES, MOST_NOTE_BYTES, MOST_TOLD, MOST_WRITES, STEPS_PER_FRAME, STEPS_TO_LOAD } from '@rotp/mod-rules/reference';
 import {
-  HEAVY_STEPS, MOD_APP_LIMITS, MOD_LINES_BYTES, MOD_LIST_LIMITS, MOD_NET_LIMITS, MOD_SCRIPT_BYTES, MOD_TEXT_BYTES, MOD_TEXT_LIMITS, MOST_LETTERS, MOST_LINES, MOST_PAGES, MOST_PEOPLE, PICTURE_BYTES, RMOD_LIMITS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS,
+  HEAVY_STEPS, MOD_APP_LIMITS, MOD_LINES_BYTES, MOD_LIST_LIMITS, MOD_NET_LIMITS, MOD_SCRIPT_BYTES, MOD_TEXT_BYTES, MOD_TEXT_LIMITS, MOST_ITEMS, MOST_LETTERS, MOST_LINES, MOST_PAGES, MOST_PEOPLE, PICTURE_BYTES, RMOD_LIMITS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS,
 } from '@rotp/mods/reference';
 
 const MEGABYTE = 1024 * 1024;
@@ -38,6 +38,7 @@ const LIMITS: ReadonlyMap<string, readonly [about: string, limit: string]> = new
   ['room-parts', ['In one room', `${ROOM_LIMITS.objects} objects, ${ROOM_LIMITS.chests} chests and ${ROOM_LIMITS.people} people, together with those the room has already`]],
   ['new-rooms', ['New rooms of all mods of a profile together', `${ROOM_NUMBERS.count}`]],
   ['people', ['People and enemies of all mods of a profile together', `${MOST_PEOPLE}`]],
+  ['items', ['Items of all mods of a profile together', `${MOST_ITEMS}`]],
   ['short', ['Names, labels and reasons', `${MOD_TEXT_LIMITS.short} letters`]],
   ...Object.entries(MOD_LIST_LIMITS).map(([name, most]): [string, [string, string]] => [`list-${name}`, [`Entries in \`${name}\` of mod.json`, `${most}`]]),
 ]);

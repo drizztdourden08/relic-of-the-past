@@ -26,7 +26,7 @@ A room begins from a room the game has. With `like` it is a new room, with `chan
 | `changes` | number of a room, below 0x128 | This room of the game itself, with everything it has. What you write comes on top. Either `like` or `changes` |
 | `door` | 0 to 128 | Only with `like`. This door outdoors leads into the new room, and no longer into the room behind it. `rotp-mod list doors` names the doors |
 | `people` | list of `{ "type", "at", "below" }` | People, animals and enemies. `type` is a type of sprite. For one of your own write `"person": "<name>"` in the place of `type`. `at` takes even numbers. `"below": true` puts them on the lower floor. With `changes` this list stands in for all people of the room, and without the field they stay |
-| `chests` | list of `{ "at", "item", "big" }` | Chests, 2 by 2 tiles, or 4 by 3 for a big one. The player opens them from below. `item` is a number from the table of items, plain such as 54, or a text such as `"0x36"`. `"big": true` is one for the big key |
+| `chests` | list of `{ "at", "item", "big" }` | Chests, 2 by 2 tiles, or 4 by 3 for a big one. The player opens them from below. `item` is a number from the table of items, plain such as 54, or a text such as `"0x36"`. For one of your own write its name, see "Items of your own". `"big": true` is one for the big key |
 | `objects` | list of `{ "object", "at", "size", "layer" }` | Furniture, walls and floor. `size` is 0 to 15, 0 when left out. `layer` is 1, 2 or 3, 1 when left out, and the later ones are drawn over it |
 | `without` | list of places | Takes away the objects of the room that begin at exactly these places |
 | `bare` | `true` or `false` | Only with `like`. Nothing of the room comes along, also no wall. Then build all of it from objects |

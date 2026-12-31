@@ -13,10 +13,14 @@ const PERSON_ADVICE: readonly (readonly [pattern: RegExp, write: string])[] = [
   [/^no field /, 'one of height, turns, frames, pace, says, enemy. Inside of enemy: moves, speed, health, harm, drops.'],
 ];
 
+const isItem = (file: string): boolean => file.startsWith('items/');
+
 const PERSON_SAYERS: Sayers<'bad-person' | 'person-line' | 'person-size' | 'person-colours'> = {
-  'bad-person': ({ detail }) => ({ wrong: `This person cannot be used: ${detail}`, write: PERSON_ADVICE.find(([pattern]) => pattern.test(detail))?.[1] ?? 'what "rotp-mod guide people" says about this field.' }),
+  'bad-person': ({ file, detail }) => (isItem(file)
+    ? { wrong: `This item cannot be used: ${detail}`, write: '{ "says": "<key of a line>" } and no other field.' }
+    : { wrong: `This person cannot be used: ${detail}`, write: PERSON_ADVICE.find(([pattern]) => pattern.test(detail))?.[1] ?? 'what "rotp-mod guide people" says about this field.' }),
   'person-line': ({ line }) => ({ wrong: `lines/en.json has no line "${line}".`, write: 'the line into lines/en.json, and "en" into "lines" of mod.json.' }),
-  'person-size': ({ size }) => ({ wrong: `The picture is not a png file with ${size} pixels.`, write: `a png of ${size} pixels, or other values for "height", "turns" and "frames" beside it. It is 16 pixels wide for each frame, and as high as "height", times 4 with "turns".` }),
+  'person-size': ({ file, size }) => ({ wrong: `The picture is not a png file with ${size} pixels.`, write: isItem(file) ? `a png of ${size} pixels.` : `a png of ${size} pixels, or other values for "height", "turns" and "frames" beside it. It is 16 pixels wide for each frame, and as high as "height", times 4 with "turns".` }),
   'person-colours': ({ count }) => ({ wrong: `The picture has ${count} colours.`, write: `${MOST_COLOURS} colours at most. Clear pixels do not count. Save it without soft edges, because each shade is a colour.` }),
 };
 

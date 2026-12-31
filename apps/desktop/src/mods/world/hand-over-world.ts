@@ -4,7 +4,7 @@ import { roomsInPlay } from '@rotp/mods';
 import { log } from '@app/log-bus';
 import { giveRooms } from './give-rooms';
 import { placeLines } from './place-lines';
-import { placePeople } from './place-people';
+import { placeNamed } from './place-named';
 import { placedNames } from './placed-names';
 import { worldToGive } from './world-to-give';
 
@@ -14,9 +14,9 @@ const handOverWorld = (): void => {
   const { mods, taken, isSeed } = world;
   try {
     const lines = placeLines(module, mods);
-    const people = placePeople(module, mods, lines);
-    Object.assign(placedNames, { lines, people });
-    giveRooms(module, { rooms: roomsInPlay({ mods, taken, isSeed, people }), taken });
+    const named = placeNamed(module, mods, lines);
+    Object.assign(placedNames, { lines, ...named });
+    giveRooms(module, { rooms: roomsInPlay({ mods, taken, isSeed, ...named }), taken });
   } catch (error) {
     log.app(`What the mods bring could not be placed: ${error instanceof Error ? error.message : String(error)}`, 'error');
   }

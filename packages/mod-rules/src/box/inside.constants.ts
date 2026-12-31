@@ -20,6 +20,7 @@ let settings = freeze({});
 let lines = new Map();
 let rooms = new Map();
 let people = new Map();
+let items = new Map();
 let writes = 0;
 let moves = 0;
 let told = [];
@@ -48,6 +49,7 @@ const numberOf = (list, what, key) => {
   if (number === undefined) throw new RangeError('The mod has no ' + what + ' ' + key + '.');
   return number;
 };
+const nameIn = (list, number) => [...list].find(([, one]) => one === number)?.[0];
 const lineOf = (key) => numberOf(lines, 'line', key);
 const word = (at) => game[at] | game[at + 1] << 8;
 const ram = freeze({
@@ -73,13 +75,14 @@ const facts = freeze({
     return (game[0x10] === 7 || game[0x10] === 9) && (game[0x11] | game[0x2e4] | game[0x301] | game[0x37a]) === 0;
   },
   heal: (amount) => { put(0xf36d, Math.min(game[0xf36d] + amount, game[0xf36c])); },
-  give: (item) => { move(${MOVE.give}, item); },
+  give: (item) => { if (typeof item === 'string') move(${MOVE.item}, numberOf(items, 'item', item)); else move(${MOVE.give}, item); },
   say: (line) => { move(${MOVE.say}, typeof line === 'string' ? lineOf(line) : line); },
   line: (key) => lineOf(key),
   spawn: (type, x, y) => { move(${MOVE.spawn}, type, x, y); },
   openDoor: (door) => { move(${MOVE.openDoor}, door); },
   place: (person, x, y) => { move(${MOVE.person}, numberOf(people, 'person', person), x, y); },
-  nameOf: (number) => [...people].find(([, one]) => one === number)?.[0],
+  nameOf: (number) => nameIn(people, number),
+  itemOf: (number) => nameIn(items, number),
   enter: (room) => { move(${MOVE.enter}, numberOf(rooms, 'room', room)); },
   isIn: (room) => { const entrance = numberOf(rooms, 'room', room); return game[0x1b] !== 0 && game[0x10e] === entrance; },
 });
@@ -134,6 +137,7 @@ return {
   lines: (values) => { lines = new Map(Object.entries(parse(values))); },
   rooms: (values) => { rooms = new Map(Object.entries(parse(values))); },
   people: (values) => { people = new Map(Object.entries(parse(values))); },
+  items: (values) => { items = new Map(Object.entries(parse(values))); },
   set: (values) => { settings = freeze(parse(values)); },
 };
 })()`;

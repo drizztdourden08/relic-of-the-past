@@ -4,6 +4,7 @@ export { MOD_LINES_BYTES, MOST_LETTERS, MOST_LINES, MOST_PAGES } from '../lines/
 export { LIKE_ROOMS, ROOM_FILE_BYTES, ROOM_LIMITS, ROOM_NUMBERS } from '../rooms/mod-rooms.constants';
 export type { ObjectShape } from '../rooms/objects/object-shape.type';
 export { OBJECT_SHAPES } from '../rooms/objects/object-shapes.constants';
+export { ITEM_PIXELS, MOST_ITEMS } from '../items/mod-items.constants';
 export { DROPS, ENEMY_MOVES, HARMS, MOST_COLOURS, MOST_FRAMES, MOST_HEALTH, MOST_PEOPLE, MOST_SPEED, PERSON_HEIGHTS } from '../people/mod-people.constants';
 export { PICTURE_BYTES } from '../check/parts/picture-findings.constants';
 export { HEAVY_STEPS, TRIAL_FRAMES } from '../check/rules/trial.constants';

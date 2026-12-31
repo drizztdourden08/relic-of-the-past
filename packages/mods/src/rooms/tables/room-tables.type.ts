@@ -19,6 +19,7 @@ interface PlacedRoom {
   number: number;
   room: ModRoom;
   people?: readonly PlacedPerson[];
+  items?: Readonly<Record<string, number>>;
 }
 
 interface ChestInRoom {

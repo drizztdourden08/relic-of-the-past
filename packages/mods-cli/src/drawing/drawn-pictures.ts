@@ -5,7 +5,7 @@ import { readDrawing } from './read-drawing';
 
 const drawnPictures = (files: ReadonlyMap<string, string>): [path: string, png: Uint8Array][] => [...files].flatMap(([path, text]) => {
   const name = DRAWING_RE.exec(path)?.[1];
-  return name === undefined ? [] : [[`people/${name}.png`, encodePng(readDrawing(text))]];
+  return name === undefined ? [] : [[`${name}.png`, encodePng(readDrawing(text))]];
 });
 
 export { drawnPictures };

@@ -3,7 +3,7 @@
 
 Words of your own, said by the game.
 
-Write a file `lines/<language>.json` for each language, and name the languages in `lines` of `mod.json`. English is a must. A rule shows the lines, or a person of your own says one (see "People of your own"), so `rules` or `people` is needed too:
+Write a file `lines/<language>.json` for each language, and name the languages in `lines` of `mod.json`. English is a must. A rule shows the lines, or a person or an item of your own says one, so `rules`, `people` or `items` is needed too:
 
 ```json
 { "rules": "rules.js", "lines": ["en", "de"] }

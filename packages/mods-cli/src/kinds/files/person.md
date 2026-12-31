@@ -3,7 +3,7 @@
 
 A person with a picture and words of your own, in a new room. No code.
 
-The command `new` makes `people/host.png` from the drawing. After a change of the drawing run `rotp-mod draw .drawings/host.txt --out people/host.png`.
+The command `new` makes `people/host.png` from the drawing. After a change of the drawing run `rotp-mod draw .drawings/people/host.txt --out people/host.png`.
 
 ```json mod.json
 {
@@ -48,7 +48,7 @@ The command `new` makes `people/host.png` from the drawing. After a change of th
 }
 ```
 
-```text .drawings/host.txt
+```text .drawings/people/host.txt
 k #201820
 h #e8c860
 H #b08830

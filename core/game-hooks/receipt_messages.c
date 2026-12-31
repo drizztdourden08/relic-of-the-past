@@ -8,6 +8,7 @@
 // silently drop every arm made in the same burst); kFeatures3_ReceiptMessages is
 // enforced at the application site alone.
 #include "game_hooks_internal.h"
+#include "mods/mod_items.h"
 #include "session_marks.h"
 
 // The armed one-shot: a dialogue message index, or -1 for none. Consumed by every
@@ -104,6 +105,7 @@ int GameHook_ReceiptMessageOverride(uint8 item_id, int vanilla_msg) {
   int armed = g_next_receipt_msg;
   g_next_receipt_msg = -1;
   g_receipt_msg_claimed = false;
+  if (ModItems_StandsIn(item_id)) return ModItems_LineOf(item_id);
   if (armed < 0) return vanilla_msg;
   if (!(enhanced_features3 & kFeatures3_ReceiptMessages)) return vanilla_msg;
   // Quiet receipts: the silent line keeps the pickup's own message, the game's nothing for these.

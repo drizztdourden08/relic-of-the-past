@@ -27,9 +27,10 @@ const TOP_FIELDS: Readonly<Record<string, FieldEntry>> = {
   'needs[].id': { about: 'The `id` of the other mod.', allowed: '3 to 40 small letters, digits and `-`, a letter first' },
   'needs[].version': { about: 'The oldest version that is good enough.', allowed: VERSION_WORDS },
   texts: { about: 'The languages of the files `texts/<language>.json`. Always list `"en"` when there are any, because English stands in for a missing text.', allowed: 'two small letters. Example: `"en"`' },
-  lines: { about: 'The languages of the files `lines/<language>.json`: words of your own for the text box of the game. `rules` or `people` is needed, and `"en"` has to be in the list.', allowed: 'two small letters. Example: `"en"`' },
+  lines: { about: 'The languages of the files `lines/<language>.json`: words of your own for the text box of the game. `rules`, `people` or `items` is needed, and `"en"` has to be in the list.', allowed: 'two small letters. Example: `"en"`' },
   rooms: { about: 'The names of the files `rooms/<name>.json`: new rooms, and rooms of the game you change.', allowed: KEY_WORDS },
   people: { about: 'The names of people and enemies with a picture of their own. Each has two files, `people/<name>.json` and `people/<name>.png`.', allowed: KEY_WORDS },
+  items: { about: 'The names of items with a picture of their own. Each has two files, `items/<name>.json` and `items/<name>.png`.', allowed: KEY_WORDS },
   'adds.values': { about: 'Values of your own that a HUD piece shows, each with its first value. `app.hud.set` changes them. The type of the first value stays.', allowed: 'names of small letters, digits and `_`, a letter first, 31 at most. A name the HUD has already is refused. Example: `{ "my_count": 0 }`' },
   'adds.settings[].key': { about: 'The name under which your code reads the setting.', allowed: KEY_WORDS },
 };

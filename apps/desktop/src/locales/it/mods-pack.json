@@ -69,6 +69,7 @@
   "key.line": "lines/en.json non ha la riga {detail}.",
   "key.room": "La mod non ha una nuova stanza {detail}.",
   "key.person": "mod.json non ha il personaggio {detail}.",
+  "key.item": "mod.json non ha l'oggetto {detail}.",
   "finding.palette-fault": "La tavolozza {detail} di {target} deve essere un elenco di 15 colori.",
   "finding.spawn-refused": "Il gioco rifiuta di mettere lo sprite {detail}."
 }

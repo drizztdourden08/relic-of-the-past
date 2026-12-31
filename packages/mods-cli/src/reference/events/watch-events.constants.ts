@@ -27,10 +27,19 @@ const WATCH_EVENTS: Readonly<Record<string, EventEntry>> = {
   },
   item: {
     when: 'When the scene of a received item begins.',
-    value: 'the number of the item, see the table of items', about: 'a place in a list of the game, of no use here', answer: NO_ANSWER,
+    value: 'the number of the item, see the table of items. It is 0x31 for an item of a mod', about: 'a place in a list of the game, of no use here', answer: NO_ANSWER,
     example: `defineRules({
   item: ({ game }, item) => {
     if (item === 0x17) game.heal(16);
+  },
+});`,
+  },
+  found: {
+    when: 'When the player gets an item of a mod, from a chest or from `game.give`, as he holds it up. Items of the game do not call it: that is the event `item`.',
+    value: 'the number of the item, for `game.itemOf`. Items of other mods call it too', about: 'always 0', answer: NO_ANSWER,
+    example: `defineRules({
+  found: ({ game, memory }, item) => {
+    if (game.itemOf(item) === 'charm') memory.charm = true;
   },
 });`,
   },

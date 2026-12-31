@@ -33,7 +33,7 @@ A person stands still, turns to the player, blocks the way, and says the line wh
 - 15 colours at most. Clear pixels do not count, and a pixel is clear or solid, nothing between. The game knows 32 steps of each of red, green and blue, so two colours that are nearly the same become one.
 - The feet stand on the lowest row. A picture of 24 or 32 reaches up from its place.
 
-**A picture without a paint program.** Write it as a text, one letter for each pixel, and let `rotp-mod draw .drawings/host.txt --out people/host.png` make the PNG. First comes one line for each letter with its colour, then the rows. `.` is clear, and empty lines are left out:
+**A picture without a paint program.** Write it as a text, one letter for each pixel, and let `rotp-mod draw .drawings/people/host.txt --out people/host.png` make the PNG. First comes one line for each letter with its colour, then the rows. `.` is clear, and empty lines are left out:
 
 ```text
 k #201820
@@ -64,6 +64,31 @@ defineRules({
 });
 ```
 
-`0x20` is a line of the game here. For one of your own return `game.line('later')`. This is easier than the way in "Own lines in the text box", which is for people of the game: `talk` comes only for a talk, never for the text of an item. To sell something, answer with the line here, note in `memory` what is owed, and pay in `frame` when `game.free` is true again, as the example `shop` does.
+`0x20` is a line of the game here. For one of your own return `game.line('later')`. This is easier than the way in "Own lines in the text box", which is for people of the game: `talk` comes only for a talk, never for the text of an item.
+
+**A person who sells or gives.** What a rule asks for in `talk`, such as `game.give`, waits until the player has read the line. So the whole deal stands in one place:
+
+```js
+const RUPEES = 0xf360;
+const TEN_ARROWS = 0x44;
+const PRICE = 20;
+
+defineRules({
+  talk: ({ game, ram, memory }, line, person) => {
+    if (game.nameOf(person) !== 'host') return line;
+    if (!memory.offered) {
+      memory.offered = true;
+      return line;
+    }
+    memory.offered = false;
+    if (game.rupees < PRICE) return 0x20;
+    ram.write(RUPEES, game.rupees - PRICE, 2);
+    game.give(TEN_ARROWS);
+    return 0x20;
+  },
+});
+```
+
+The line in the file of the person makes the offer. In the place of `0x20` return `game.line('poor')` and `game.line('sold')`. Set `memory.offered` back in the event `room`, so that every visit begins with the offer.
 
 All mods of a profile have {{limit people}} people and enemies together. Those over the limit are left out, and the log of the app names them. While the mod is off, its people are not there.

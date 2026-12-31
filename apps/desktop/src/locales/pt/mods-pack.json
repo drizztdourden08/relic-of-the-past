@@ -69,6 +69,7 @@
   "key.line": "lines/en.json não tem a linha {detail}.",
   "key.room": "O mod não tem uma sala nova {detail}.",
   "key.person": "mod.json não tem a pessoa {detail}.",
+  "key.item": "mod.json não tem o item {detail}.",
   "finding.palette-fault": "A paleta {detail} de {target} precisa ser uma lista de 15 cores.",
   "finding.spawn-refused": "O jogo se recusa a colocar o sprite {detail}."
 }

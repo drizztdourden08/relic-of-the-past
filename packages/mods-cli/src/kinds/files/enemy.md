@@ -3,7 +3,7 @@
 
 An enemy with a picture of your own, two of them in a new room with a chest. No code.
 
-The command `new` makes `people/blot.png` from the drawing. After a change of the drawing run `rotp-mod draw .drawings/blot.txt --out people/blot.png`.
+The command `new` makes `people/blot.png` from the drawing. After a change of the drawing run `rotp-mod draw .drawings/people/blot.txt --out people/blot.png`.
 
 ```json mod.json
 {
@@ -45,7 +45,7 @@ The command `new` makes `people/blot.png` from the drawing. After a change of th
 }
 ```
 
-```text .drawings/blot.txt
+```text .drawings/people/blot.txt
 k #281838
 l #d8b0f8
 m #a060d8

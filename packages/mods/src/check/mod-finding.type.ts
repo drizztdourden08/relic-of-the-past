@@ -5,7 +5,7 @@ import type { JsonReason } from './json/json-places.type';
 
 type MusicFault = 'file' | 'sound' | 'track' | 'mode';
 
-type NameKind = 'setting' | 'value' | 'page' | 'message' | 'text' | 'line' | 'room' | 'person';
+type NameKind = 'setting' | 'value' | 'page' | 'message' | 'text' | 'line' | 'room' | 'person' | 'item';
 
 type FindingProblem =
   | ModProblem

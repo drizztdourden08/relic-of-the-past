@@ -17,7 +17,7 @@ import { withoutComments } from './without-comments';
 import type { Knows } from './name-findings.type';
 
 const knownIn = (input: CheckInput, rules: string): Knows => {
-  const { manifest: { adds, people } } = input;
+  const { manifest: { adds, people, items } } = input;
   const rooms = newRooms(input);
   const english = textsIn(input).find(({ language }) => language === BASE_LANGUAGE)?.values ?? {};
   return {
@@ -29,6 +29,7 @@ const knownIn = (input: CheckInput, rules: string): Knows => {
     line: (name) => lineKeys(input.files).includes(name),
     room: (name) => rooms.includes(name),
     person: (name) => people.includes(name),
+    item: (name) => items.includes(name),
   };
 };
 

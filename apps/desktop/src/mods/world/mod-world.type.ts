@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind types */
-import type { RuleLines, RulePeople, RuleRooms } from '@rotp/mod-rules';
+import type { RuleItems, RuleLines, RulePeople, RuleRooms } from '@rotp/mod-rules';
 import type { FoundMod } from '@rotp/mods';
 
 interface ModWorld {
@@ -8,10 +8,16 @@ interface ModWorld {
   isSeed: boolean;
 }
 
+interface NamedNumbers {
+  people: Readonly<Record<string, RulePeople>>;
+  items: Readonly<Record<string, RuleItems>>;
+}
+
 interface WorldNumbers {
   lines: RuleLines;
   people: RulePeople;
+  items: RuleItems;
   rooms: RuleRooms;
 }
 
-export type { ModWorld, WorldNumbers };
+export type { ModWorld, NamedNumbers, WorldNumbers };

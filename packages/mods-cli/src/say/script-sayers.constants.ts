@@ -10,6 +10,7 @@ const NAME_PLACES: Readonly<Record<NameKind, Said>> = {
   line: { wrong: 'lines/en.json has no line', write: 'the line into lines/en.json, and "en" into "lines" of mod.json.' },
   room: { wrong: 'The mod has no new room', write: 'a name under "rooms" of mod.json whose file begins with "like".' },
   person: { wrong: 'mod.json has no person', write: 'a name under "people" of mod.json.' },
+  item: { wrong: 'mod.json has no item', write: 'a name under "items" of mod.json, or the number of an item of the game without quotes.' },
   text: { wrong: 'texts/en.json has no text', write: 'the text into texts/en.json, and "en" into "texts" of mod.json.' },
 };
 

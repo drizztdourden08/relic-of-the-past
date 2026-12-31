@@ -69,6 +69,7 @@
   "key.line": "lines/en.json har ingen replik {detail}.",
   "key.room": "Modden har inget nytt rum {detail}.",
   "key.person": "mod.json har ingen person {detail}.",
+  "key.item": "mod.json har inget föremål {detail}.",
   "finding.palette-fault": "Paletten {detail} för {target} måste vara en lista med 15 färger.",
   "finding.spawn-refused": "Spelet vägrar att sätta ut spriten {detail}."
 }

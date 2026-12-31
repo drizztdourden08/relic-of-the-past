@@ -32,7 +32,8 @@ enum {
   kModHook_Sound = 1u << 15,  // a sound the game asks for; about: its channel (sound_hooks.h)
   kModHook_Shop = 1u << 16,   // what a shop asks; about: the type of its sprite times 256, plus the good
   kModHook_Talk = 1u << 17,   // the line a person of a mod says now; about: its number
-  kModHook_All = (1u << 18) - 1,
+  kModHook_Found = 1u << 18,  // told as the player gets an item of a mod; its number
+  kModHook_All = (1u << 19) - 1,
 };
 
 // The two ends of the time in which mods may answer: the frame takes over what the host asked for, and
@@ -63,6 +64,10 @@ void Mods_FileOpened(int sram_offset);
 // Carries out what the rules asked for in this frame (mod_moves.c).
 void Mods_RunMoves(void);
 
+// The same question as Mods_Ask, at a moment in which the player is not free: what the rules ask for in it
+// is carried out once he is.
+int Mods_AskThenLater(uint32 hook, int value, int about);
+
 // The game's memory, or NULL while no mod asked for a place.
 const uint8 *WasmGetModRam(void);
 
@@ -78,6 +83,7 @@ uint8 Mods_Song(uint8 song);
 uint8 Mods_Sound(int channel, uint8 raw);
 int Mods_ShopPrice(int k, int price);
 int Mods_Talk(int person, int line);
+void Mods_Found(int item);
 uint8 Mods_ChestItem(uint16 room, int chest, uint8 item);
 
 // True when a mod moved and drew sprite |k| itself, so the game leaves it alone for this frame.

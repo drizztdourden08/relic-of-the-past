@@ -69,6 +69,7 @@
   "key.line": "lines/en.jsonにセリフ{detail}がありません。",
   "key.room": "このModに新しい部屋{detail}はありません。",
   "key.person": "mod.jsonに人物{detail}がありません。",
+  "key.item": "mod.jsonにアイテム{detail}がありません。",
   "finding.palette-fault": "{target}のパレット{detail}は15色のリストでなければなりません。",
   "finding.spawn-refused": "ゲームはスプライト{detail}を置けません。"
 }

@@ -1,5 +1,5 @@
 /* @layer packages @kind types */
-import type { RuleHook, RuleLines, RulePeople, RuleRooms, RuleSettings } from '../box/rules-box.type';
+import type { RuleHook, RuleItems, RuleLines, RulePeople, RuleRooms, RuleSettings } from '../box/rules-box.type';
 import type { FileMemory } from './file-memories.type';
 
 interface ReplayedMod {
@@ -10,6 +10,7 @@ interface ReplayedMod {
   lines: RuleLines;
   rooms: RuleRooms;
   people: RulePeople;
+  items: RuleItems;
 }
 
 interface ReplayRulesInput {

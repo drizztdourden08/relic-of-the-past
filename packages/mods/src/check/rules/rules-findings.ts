@@ -20,7 +20,7 @@ const askedHooks = ({ access }: ModManifest): string[] => access.flatMap((one) =
 const numbered = (names: readonly string[], first: number): Record<string, number> => Object.fromEntries(names.map((name, at) => [name, first + at]));
 
 const openerOf = (input: CheckInput, { module }: CountedEngine, settings: RuleSettings): ((code: string) => RulesBox) =>
-  (code) => openRulesBox({ module, code, seed: TRIAL_SEED, settings, lines: numbered(lineKeys(input.files), TRIAL_LINE), rooms: numbered(newRooms(input), TRIAL_ENTRANCE), people: numbered(input.manifest.people, 0) });
+  (code) => openRulesBox({ module, code, seed: TRIAL_SEED, settings, lines: numbered(lineKeys(input.files), TRIAL_LINE), rooms: numbered(newRooms(input), TRIAL_ENTRANCE), people: numbered(input.manifest.people, 0), items: numbered(input.manifest.items, 0) });
 
 const accessFindings = ({ manifest, lines }: CheckInput, file: string, { hooks, sprites }: RulesBox): ModFinding[] => {
   const asked = askedHooks(manifest);

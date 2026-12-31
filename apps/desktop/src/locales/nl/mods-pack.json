@@ -69,6 +69,7 @@
   "key.line": "lines/en.json heeft geen regel tekst {detail}.",
   "key.room": "De mod heeft geen nieuwe kamer {detail}.",
   "key.person": "mod.json heeft geen persoon {detail}.",
+  "key.item": "mod.json heeft geen voorwerp {detail}.",
   "finding.palette-fault": "Het palet {detail} van {target} moet een lijst van 15 kleuren zijn.",
   "finding.spawn-refused": "Het spel weigert de sprite {detail} neer te zetten."
 }

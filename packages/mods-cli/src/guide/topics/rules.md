@@ -101,7 +101,9 @@ What happens after a call of `game.give` or `game.say`, frame by frame:
 | about 95 later | Most items open a text box now, which sets `game.inPlay` to false. Rupees open none: they are counted now, and the player is free | |
 | after the box | `game.free` is true one frame after `game.inPlay` | Both are true |
 
-So a line after a gift waits for `game.free` too. When two mods ask for something in the same frame, the second wish is lost, and no rule can see that beforehand. It is rare.
+So a line after a gift waits for `game.free` too.
+
+**Moves in `talk` and `found`.** In these two events the player is never free, so their moves wait. They are done once he is free again, one after the other. A person can say a line and give something after it, all in one call of `talk`. This is the easiest way. When two mods ask for something in the same frame, the second wish is lost, and no rule can see that beforehand. It is rare.
 
 When the player is defeated and goes on without loading, `memory` goes on as it is, as the rupees do.
 

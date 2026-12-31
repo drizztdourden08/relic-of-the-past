@@ -3,6 +3,7 @@ import type { FileStore } from '@drizztdourden08/brock-core';
 import type { HudPiece } from '@rotp/hud';
 import type { ModManifest } from '../manifest/mod-manifest.type';
 import type { ModProblem } from '../manifest/mod-problem.type';
+import type { ModItems } from '../items/mod-item.type';
 import type { ModPeople } from '../people/mod-person.type';
 import type { ModRooms } from '../rooms/mod-room.type';
 
@@ -25,6 +26,7 @@ interface FoundMod {
   lines: ModLines;
   rooms: ModRooms;
   people: ModPeople;
+  items: ModItems;
 }
 
 type ReadMod = { ok: true; id: string; mod: FoundMod } | { ok: false; id: string; problem: ModProblem };

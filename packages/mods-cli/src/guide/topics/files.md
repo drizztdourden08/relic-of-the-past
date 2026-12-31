@@ -17,6 +17,8 @@ my-mod/
   rooms/shop.json       a room, one file for each name in "rooms"
   people/host.json      a person or an enemy, two files for each name in "people"
   people/host.png
+  items/charm.json      an item, two files for each name in "items"
+  items/charm.png
   picture.png           field "picture"
   texts/en.json         the texts, one file for each language in "texts"
   texts/de.json

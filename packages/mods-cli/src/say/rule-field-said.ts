@@ -1,8 +1,8 @@
 /* @layer packages @kind logic */
 import type { ProblemOf, Said } from './said.type';
 
-const linesSaid = (detail: string): Said => (detail === 'rules, people'
-  ? { wrong: 'Nothing can say the lines.', write: '"people" with a person who "says" one, or "rules": "rules.js" with game.say(key). Or take "lines" out.' }
+const linesSaid = (detail: string): Said => (detail === 'rules, people, items'
+  ? { wrong: 'Nothing can say the lines.', write: '"people" or "items" with a file that "says" one, or "rules": "rules.js" with game.say(key). Or take "lines" out.' }
   : { wrong: 'The lines have no English.', write: '"en" into "lines", and the file lines/en.json.' });
 
 const ruleFieldSaid = ({ field, detail }: ProblemOf<'bad-field'>): Said => {
