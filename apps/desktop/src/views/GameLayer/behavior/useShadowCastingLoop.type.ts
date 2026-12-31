@@ -15,6 +15,8 @@ interface ShadowLoopParams {
   roomWaterRef: RoomWaterRef;
 }
 
+type LitRecord = 'off' | 'recordAll' | 'recordAllWithoutOvals' | 'recordAllWithPainted' | 'recordAllKeepingOvals';
+
 interface SwordWatch {
   now: () => SwordFrame | null;
   rest: () => void;
@@ -52,4 +54,4 @@ interface PictureStep {
   longestSide: number;
 }
 
-export type { LitFrame, LitPace, LitPicture, PictureStep, ShadowLoopParams, SwordWatch };
+export type { LitFrame, LitPace, LitPicture, LitRecord, PictureStep, ShadowLoopParams, SwordWatch };

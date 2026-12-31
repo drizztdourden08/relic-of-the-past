@@ -29,6 +29,8 @@ enum {
   kLightScene_KeepPainted = 64,
   // Leaves out the grass drawn over Link's feet; the host draws the blades in front of him (light_blades.h).
   kLightScene_Blades = 128,
+  // With HideOvals: the painted shadows go, the ovals stay, for a host that casts no shadows of characters.
+  kLightScene_KeepOvals = 256,
 };
 
 enum {
@@ -56,7 +58,7 @@ typedef struct LightCast {
   int16 under;
 } LightCast;
 
-extern uint8 g_light_scene_flags;
+extern uint16 g_light_scene_flags;
 // The owner of each pixel of the sprite line being evaluated, or NULL while nothing is recorded.
 extern uint8 *g_light_owner_line;
 
