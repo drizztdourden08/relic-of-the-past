@@ -32,14 +32,10 @@ typedef struct Shelf {
 } Shelf;
 
 static const Shelf kShelves[] = {
-  {kShelf_Bee, 8, kHoldsBee, 0x16b,
-   {{4, 16, 0x0232, 0}, {4, 16, 0x0232, 0}, {4, 16, 0x0232, 0}, {4, 8, 0x0ff4, 0}, {4, 11, 0x0338, 0}}},
-  {kShelf_Shown, 0, 0, 0,
-   {{4, 8, 0x0ff4, 0}, {4, 8, 0x0ff4, 0}, {4, 8, 0x0ff4, 0}, {4, 8, 0x0ff4, 0}, {4, 11, 0x0338, 0}}},
-  {kShelf_Fairy, 77, kHoldsFairy, kText_FairySold,
-   {{0, 16, 0x0223, 0}, {0, 16, 0x0223, 0}, {8, 16, 0x0223, 0}, {0, 0, 0x09ea, 2}, {4, 12, 0x0338, 0}}},
-  {kShelf_GoldenBee, 88, kHoldsGoldenBee, kText_GoldenBeeSold,
-   {{0, 16, 0x0232, 0}, {0, 16, 0x0232, 0}, {8, 16, 0x0232, 0}, {4, 8, 0x0ff4, 0}, {4, 11, 0x0338, 0}}},
+  {kShelf_Bee, 8, kHoldsBee, 0x16b, {{4, 16, 0x0232, 0}, {4, 16, 0x0232, 0}, {4, 16, 0x0232, 0}, {4, 8, 0x0ff4, 0}, {4, 11, 0x0338, 0}}},
+  {kShelf_Shown, 0, 0, 0, {{4, 8, 0x0ff4, 0}, {4, 8, 0x0ff4, 0}, {4, 8, 0x0ff4, 0}, {4, 8, 0x0ff4, 0}, {4, 11, 0x0338, 0}}},
+  {kShelf_Fairy, 77, kHoldsFairy, kText_FairySold, {{0, 16, 0x0223, 0}, {0, 16, 0x0223, 0}, {8, 16, 0x0223, 0}, {0, 0, 0x09ea, 2}, {4, 12, 0x0338, 0}}},
+  {kShelf_GoldenBee, 88, kHoldsGoldenBee, kText_GoldenBeeSold, {{0, 16, 0x0232, 0}, {0, 16, 0x0232, 0}, {8, 16, 0x0232, 0}, {4, 8, 0x0ff4, 0}, {4, 11, 0x0338, 0}}},
 };
 
 #endif  // BEE_SHOP_SHELVES_H

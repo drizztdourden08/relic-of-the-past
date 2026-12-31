@@ -139,6 +139,21 @@ const DW_INTERIORS_VILLAGE_OF_OUTCASTS_SCREENS: ScreenRecord[] = [
       { actorId: 'actor-230', tile: { x: 14, y: 42 } },
     ],
   },
+  {
+    id: 'screen-510',
+    gameId: { roomIndex: 296, entranceId: 136 },
+    kind: 'interior',
+    world: 'dark',
+    interiorKind: 'shop',
+    name: 'Bee and Fairy Shop',
+    areaId: 'area-017',
+    locationId: 'location-031',
+    regionId: 'region-247',
+    tags: ['tag-002'],
+    spawns: [
+      { actorId: 'actor-230', tile: { x: 46, y: 44 } },
+    ],
+  },
 ];
 
 export { DW_INTERIORS_VILLAGE_OF_OUTCASTS_SCREENS };
