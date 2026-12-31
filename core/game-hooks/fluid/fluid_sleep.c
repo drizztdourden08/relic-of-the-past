@@ -11,7 +11,7 @@
 #include "fluid_sight.h"
 
 enum { kSleep_No, kSleep_Ahead, kSleep_Left, kFarAway = 0x4000, kStateAlive = 9, kLayerHud = 4, kFramesToStand = 2, kSpiralStairs = 0x0e,
-       kBeforeRight = 472, kBeforeLeft = 24, kBeforeDown = 460, kBeforeUp = 20, kMostSteps = 40, kMostLoading = 400 };
+       kBeforeRight = 472, kBeforeLeft = 24, kBeforeDown = 460, kBeforeUp = 20, kMostSteps = 40, kMostLoading = 400, kLastBlinks = 0x27 };
 
 static int s_sleep, s_walked;
 static int32 s_part[4];
@@ -30,9 +30,9 @@ static void CameraToView(void) {
 }
 
 static const FluidLeftSprite *LeftSprite(const FluidLeftPlace *left, int k) {
-  if (sprite_state[k] != kStateAlive || sprite_N_word[k] >= kFluid_OutdoorBlocks) return NULL;
+  if (sprite_state[k] != kStateAlive) return NULL;
   for (int i = 0; i < left->count; i++)
-    if (left->sprites[i].block == sprite_N_word[k]) return &left->sprites[i];
+    if (left->sprites[i].block == Fluid_BlockOf(k)) return &left->sprites[i];
   return NULL;
 }
 
@@ -44,9 +44,8 @@ static void WalkHome(const FluidLeftPlace *left) {
     const FluidLeftSprite *s = LeftSprite(left, k);
     walks[k] = s != NULL;
     if (s == NULL) continue;
-    int home_x, home_y;
+    const int home_x = s->home_x, home_y = s->home_y;
     bool there = Fluid_WalkHome(s, s_walked, &x[k], &y[k]);
-    Fluid_HomeOf(s->block, &home_x, &home_y);
     if (!there) sprite_D[k] = sprite_head_dir[k] = abs(home_x - x[k]) > abs(home_y - y[k]) ? (home_x < x[k]) : 2 + (home_y < y[k]);
     Sprite_SetX(k, (uint16)x[k]), Sprite_SetY(k, (uint16)y[k]);
   }
@@ -59,7 +58,7 @@ bool GameHook_FluidSleeps(void) {
   if (s_sleep == kSleep_No) return false;
   CameraToView();
   link_x_coord = (uint16)(BG2HOFS_copy2 + kFarAway), link_y_coord = (uint16)(BG2VOFS_copy2 + kFarAway);
-  const FluidLeftPlace *left = s_sleep == kSleep_Left && !player_is_indoors ? Fluid_LeftPlace(overworld_screen_index) : NULL;
+  const FluidLeftPlace *left = s_sleep == kSleep_Left && Fluid_SleepFrame() ? Fluid_LeftPlace(Fluid_PlaceNow()) : NULL;
   flag_unk1 = left == NULL;
   TM_copy &= ~kLayerHud;  // the HUD belongs to the true picture alone
   if (left != NULL) WalkHome(left);
@@ -71,6 +70,9 @@ bool GameHook_FluidSleeps(void) {
 static void FallAsleep(int kind) {
   s_sleep = kind;
   s_walked = 0;
+  // In the original a drop is gone with the change. Here it blinks out as one does whose time is over.
+  for (int k = 0; k < kFluid_Sprites; k++)
+    if (Fluid_IsPassingDrop(k)) sprite_stunned[k] = (uint8)FluidMin(sprite_stunned[k], kLastBlinks);
   main_module_index = player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
   submodule_index = subsubmodule_index = 0;
   follower_indicator = 0;
@@ -85,8 +87,9 @@ int WasmFluidSleepHere(int place) {
     Fluid_RestoreRoomView();
   }
   if (player_is_indoors && submodule_index == kSpiralStairs) SpiralStairs_MakeNearbyWallsHighPriority_Entering();
-  if (!player_is_indoors && Fluid_LeftPlace(overworld_screen_index) == NULL) Fluid_NoteLeaving(overworld_screen_index);
+  if (Fluid_LeftPlace(Fluid_PlaceNow()) == NULL) Fluid_NoteLeaving(Fluid_PlaceNow());
   FallAsleep(kSleep_Left);
+  Fluid_SleepBegin(Fluid_PlaceNow());
   return 1;
 }
 
@@ -145,6 +148,8 @@ int WasmFluidSleepFrame(int x, int y, int frames, uint8 *pixels, int pitch, int 
   if (s_sleep == kSleep_No) return 0;
   Fluid_ViewSet(x, y);
   s_walked += frames;
+  Smoke_Tick(frames);
+  Fluid_PassFrames(frames);
   if (frames) ZeldaRunFrame(0);
   if (pixels != NULL) ZeldaDrawPpuFrame(pixels, (size_t)pitch, (uint32)flags);
   return 1;

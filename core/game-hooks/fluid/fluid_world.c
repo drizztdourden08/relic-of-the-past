@@ -24,6 +24,7 @@ static int s_hidden_frames;
 bool Fluid_On(uint32 part) { return (s_parts & part) != 0; }
 bool Fluid_IsHidden(void) { return s_hidden; }
 uint32 Fluid_ShownFrames(void) { return s_shown_frames; }
+void Fluid_PassFrames(int frames) { s_shown_frames += (uint32)frames; }
 uint16 Fluid_PlaceNow(void) { return player_is_indoors ? kFluid_RoomPlace | dungeon_room_index : overworld_screen_index; }
 int Fluid_AreaNow(void) { return overworld_screen_index & 0x3f; }
 
@@ -103,8 +104,8 @@ bool GameHook_FluidBorder(void) {
   }
   int next = Fluid_AreaAt((int16)(link_x_coord + kFluid_FeetX), (int16)(link_y_coord + kFluid_FeetY));
   if (next >= 0 && Fluid_BorderIsOpen(Fluid_AreaNow(), next)) {
-    AskHostToKeepPlace(overworld_screen_index);
     Fluid_NoteLeaving(overworld_screen_index);
+    AskHostToKeepPlace(overworld_screen_index);
     KeepPose();
     s_crossing = true;
   }
@@ -129,7 +130,7 @@ static void RunHiddenChange(void) {
   for (s_hidden_frames = 0; submodule_index != 0 && s_hidden_frames < kCrossCap; s_hidden_frames++) ZeldaRunFrame(0);
   s_hidden = s_crossing = false;
   RestorePose();
-  Fluid_NoteArrival(overworld_screen_index);
+  Fluid_NoteArrival();
   Fluid_SoundAfterChange();
   TellHostOfArrival(0, 0);
 }
@@ -138,12 +139,14 @@ static void RunHiddenChange(void) {
 static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   int x = 0, y = 0;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
+  Fluid_NoteLeaving(Fluid_PlaceBefore());
   AskHostToKeepPlace(Fluid_PlaceBefore());
   s_hidden = true;
   bool through = run(&x, &y);
   s_hidden = false;
   Fluid_SoundAfterChange();
   if (!through) return;
+  Fluid_NoteArrival();
   Fluid_ViewMove(x, y);
   TellHostOfArrival(x, y);
 }
@@ -152,12 +155,16 @@ static void RunHiddenRoom(void) {
   int x = 0, y = 0;
   bool changes = submodule_index == 2;
   if (!Fluid_ViewIsKnown()) Fluid_ViewSet(BG2HOFS_copy2, BG2VOFS_copy2);
-  if (changes) AskHostToKeepPlace(Fluid_PlaceBefore());
+  if (changes) {
+    Fluid_NoteLeaving(Fluid_PlaceBefore());
+    AskHostToKeepPlace(Fluid_PlaceBefore());
+  }
   s_hidden = true;
   Fluid_RunRoom(&x, &y);
   s_hidden = false;
   Fluid_SoundAfterChange();
   if (!changes) return;
+  Fluid_NoteArrival();
   FluidRect left = Fluid_PartBefore();
   left.x += x, left.y += y;
   Fluid_SightEnter(Fluid_WalkedFrom(), left);
@@ -179,6 +186,7 @@ void GameHook_FluidAfterFrame(void) {
   TakeSwitches();
   if (!s_parts) return;
   s_shown_frames++;
+  Smoke_Tick(1);
   Fluid_NoteRoomView();
   // A blow holds the player in his area: the game's own test then sends him back a step and changes nothing.
   if (submodule_index == 0) s_crossing = false;

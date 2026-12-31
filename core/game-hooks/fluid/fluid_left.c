@@ -3,10 +3,19 @@
 // two readers: the sleeping copy, where the enemies walk home, and the way back, where the game puts everything
 // to its starting place and the player shall see how.
 #include "../game_hooks_internal.h"
+#include "src/assets.h"
 #include "src/sprite.h"
+#include "../gba_alttp.h"
 #include "fluid_state.h"
 
-enum { kMostPlaces = 8, kStateAlive = 9, kFramesPerPixel = 1 };
+enum { kMostPlaces = 8,
+       kStateAlive = 9,
+       kFramesPerPixel = 1,
+       kFirstDrop = 0xd8,
+       kLastDrop = 0xe6,
+       kKeyMark = 0xe4,
+       kOverlordColumn = 0xe0,
+       kNobody = 0xffff };
 
 static FluidLeftPlace s_places[kMostPlaces];
 
@@ -27,9 +36,29 @@ static FluidLeftPlace *RoomFor(uint16 place) {
   return found;
 }
 
-void Fluid_HomeOf(uint16 block, int *x, int *y) {
+static void OutdoorHome(uint16 block, int *x, int *y) {
   *x = (block << 4 & 0xf0) + ((block >> 8 & 3) << 8) + sprcoll_x_base;
   *y = (block & 0xf0) + ((block >> 10) << 8) + sprcoll_y_base;
+}
+
+// The room's own list, counted as Dungeon_LoadSprites does: overlords and the marks for keys take no number.
+static bool RoomHome(uint16 room, int number, int *x, int *y) {
+  const uint8 *src = GbaAlttp_GetRoomSprites(room);
+  if (src == NULL) src = kDungeonSprites + kDungeonSpriteOffs[room];
+  src = GameHook_ArenaSprites(room, src) + 1;
+  for (int k = 0; *src != 0xff; src += 3) {
+    const uint8 row = src[0], column = src[1], type = src[2];
+    if (type == kKeyMark ? row == 0xfe || row == 0xfd : column >= kOverlordColumn) continue;
+    if (k++ != number) continue;
+    *x = ((column << 4) & 0x1ff) + ((room & 0xf) << 9), *y = ((row << 4) & 0x1ff) + ((room >> 4) << 9);
+    return true;
+  }
+  return false;
+}
+
+uint16 Fluid_BlockOf(int k) {
+  if (player_is_indoors) return sprite_N[k] < kFluid_Sprites ? sprite_N[k] : kNobody;
+  return sprite_N_word[k] < kFluid_OutdoorBlocks ? sprite_N_word[k] : kNobody;
 }
 
 static int Toward(int from, int to, int steps) {
@@ -37,26 +66,35 @@ static int Toward(int from, int to, int steps) {
 }
 
 bool Fluid_WalkHome(const FluidLeftSprite *s, int frames, int *x, int *y) {
-  int home_x, home_y;
-  Fluid_HomeOf(s->block, &home_x, &home_y);
-  *x = Toward(s->x, home_x, frames / kFramesPerPixel);
-  *y = Toward(s->y, home_y, frames / kFramesPerPixel);
-  return *x == home_x && *y == home_y;
+  *x = Toward(s->x, s->home_x, frames / kFramesPerPixel);
+  *y = Toward(s->y, s->home_y, frames / kFramesPerPixel);
+  return *x == s->home_x && *y == s->home_y;
 }
 
-static void NoteSprites(FluidLeftPlace *p) {
-  p->count = 0;
+bool Fluid_IsPassingDrop(int k) {
+  return sprite_state[k] == kStateAlive && sprite_type[k] >= kFirstDrop && sprite_type[k] <= kLastDrop && sprite_stunned[k] != 0;
+}
+
+static int NoteSprite(FluidLeftPlace *p, int k, uint16 block) {
+  int x = Sprite_GetX(k), y = Sprite_GetY(k), home_x = x, home_y = y;
+  if (p->place & kFluid_RoomPlace) RoomHome(p->place & ~kFluid_RoomPlace, block, &home_x, &home_y);
+  else OutdoorHome(block, &home_x, &home_y);
+  p->sprites[p->count++] = (FluidLeftSprite){.block = block, .x = (uint16)x, .y = (uint16)y, .home_x = (uint16)home_x, .home_y = (uint16)home_y, .type = sprite_type[k]};
+  return FluidMax(abs(home_x - x), abs(home_y - y)) * kFramesPerPixel;
+}
+
+// Returns how many frames the longest way home takes.
+static int NoteSprites(FluidLeftPlace *p) {
+  int longest = 0;
+  p->count = p->drop_count = 0;
   for (int k = 0; k < kFluid_Sprites; k++) {
-    if (sprite_state[k] < kStateAlive || sprite_N_word[k] >= kFluid_OutdoorBlocks) continue;
-    p->sprites[p->count++] = (FluidLeftSprite){ .block = sprite_N_word[k], .x = Sprite_GetX(k), .y = Sprite_GetY(k), .type = sprite_type[k] };
+    if (Fluid_IsPassingDrop(k)) p->drop_x[p->drop_count] = Sprite_GetX(k), p->drop_y[p->drop_count++] = Sprite_GetY(k);
+    if (sprite_state[k] < kStateAlive || Fluid_BlockOf(k) == kNobody || Fluid_IsAway(k)) continue;
+    longest = FluidMax(longest, NoteSprite(p, k, Fluid_BlockOf(k)));
   }
-  memcpy(p->was_there, overworld_sprite_was_loaded, sizeof(p->was_there));
-}
-
-static void NoteCutGround(FluidLeftPlace *p) {
-  p->cut_count = FluidMin(num_memorized_tiles >> 1, countof(p->cut_pos));
-  for (int i = 0; i < p->cut_count; i++)
-    p->cut_pos[i] = memorized_tile_addr[i], p->cut_word[i] = memorized_tile_value[i];
+  if (p->place & kFluid_RoomPlace) memset(p->was_there, 0xff, sizeof(p->was_there));
+  else memcpy(p->was_there, overworld_sprite_was_loaded, sizeof(p->was_there));
+  return longest;
 }
 
 void Fluid_NoteLeaving(uint16 place) {
@@ -64,6 +102,6 @@ void Fluid_NoteLeaving(uint16 place) {
   p->known = true;
   p->place = place;
   p->left_at = Fluid_ShownFrames();
-  NoteSprites(p);
-  NoteCutGround(p);
+  p->settles_at = p->left_at + (uint32)FluidMax(NoteSprites(p), kFluid_TwoCrossings);
+  Fluid_NoteCuts(p);
 }
