@@ -28,6 +28,7 @@ enum {
   kSfx2_Spin = 0x23,
 
   kSpinStep = 2,
+  kNextTurnStep = 3,  // the sword technique starts each further turn here (0x0809CD30)
   kScreenWidth = 256,
 };
 
@@ -48,7 +49,8 @@ static int ShoutOnFirst(uint8 id) {
 
 static int ShoutOnSecond(uint8 id) {
   if (id == kSfx2_Fall) return kShout_Fall;
-  bool spins = link_player_handler_state == kPlayerState_SpinAttacking && step_counter_for_spin_attack == kSpinStep;
+  uint8 step = step_counter_for_spin_attack;
+  bool spins = link_player_handler_state == kPlayerState_SpinAttacking && (step == kSpinStep || step == kNextTurnStep);
   return id == kSfx2_Spin && spins ? kShout_Spin : kNoShout;
 }
 

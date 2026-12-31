@@ -51,6 +51,7 @@ enum {
   kLangTbl_CopyScreen,         // language_screens_copy.c copy screen columns and digits uint8[15]
   kLangTbl_HudLifeRow,         // language_screens_latin.c the HUD's label above the hearts uint16[6]
   kLangTbl_HudExtraTiles,      // language_screens_hud_extra.c the 2bpp tiles a cartridge keeps past its HUD sheets uint8[1536]
+  kLangTbl_LivesUsed,          // handheld/lives_used.c the font of the credits, then the words of their last line uint8[24]
   kLangTbl_Count
 };
 

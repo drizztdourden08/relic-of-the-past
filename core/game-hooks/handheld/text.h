@@ -19,7 +19,10 @@ MemBlk SessionDialogue_Baked(void);
 /** Puts the second cartridge's English message in the place of an untouched one of the original. */
 void SecondText_Serve(MemBlk *text);
 
-/** A line of the credits, or the line that takes its place. Call site: Credits_AddNextAttribution (ending.c). */
-const uint8 *LivesUsed_Line(const uint8 *line);
+/**
+ * A row of the credits is written up to |end|. On the row of the last counter other words take its place.
+ * Returns where the row ends now. Call site: Credits_AddNextAttribution (ending.c).
+ */
+uint16 *LivesUsed_Row(uint16 *end);
 
 #endif  // HANDHELD_TEXT_H
