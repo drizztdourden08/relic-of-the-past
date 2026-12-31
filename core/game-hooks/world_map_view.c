@@ -115,7 +115,7 @@ static void WorldMap_WriteSideColumns(Ppu *ppu, bool clouds) {
 
 void GameHook_WorldMapSidePlane(Ppu *ppu) {
   bool loaded = WorldMap_TilemapIsLoaded(ppu);
-  bool wanted = loaded && (enhanced_features0 & kFeatures0_WidescreenVisualFixes) && Wide_Active();
+  bool wanted = loaded && (enhanced_features0 & kFeatures0_WidescreenVisualFixes) && g_zenv.ppu->extraLeftRight != 0;
   ppu->m7largeField = !wanted;
   if (wanted) {
     // Every frame, so the columns come back after a loaded state rewrites the plane.

@@ -122,7 +122,19 @@ static int ShareSince(uint32 since) {
   return passed >= kFadeFrames ? kFluid_Whole : (int)passed * kFluid_Whole / kFadeFrames;
 }
 
-int Fluid_QuarterShare(int quarter) { return s_quarter_seen[quarter] ? ShareSince(s_quarter_since[quarter]) : 0; }
+int Fluid_QuarterShare(int quarter) { return s_room == dungeon_room_index && s_quarter_seen[quarter] ? ShareSince(s_quarter_since[quarter]) : 0; }
+
+FluidRect Fluid_UncoveredPart(void) {
+  FluidRect part = Fluid_ShownPart();
+  for (int q = 0; q < 4; q++) {
+    if (!Fluid_QuarterShare(q)) continue;
+    const FluidRect r = QuarterRect(q);
+    const int right = FluidMax(part.x + part.w, r.x + r.w), bottom = FluidMax(part.y + part.h, r.y + r.h);
+    part.x = FluidMin(part.x, r.x), part.y = FluidMin(part.y, r.y);
+    part.w = right - part.x, part.h = bottom - part.y;
+  }
+  return part;
+}
 
 const FluidRect *Fluid_SidePart(int side, int *share) {
   *share = s_side[side].ready ? ShareSince(s_side[side].since) : 0;

@@ -20,6 +20,8 @@
 // The ending keeps the original frame's width, and the rows below it are already in its tilemaps: a scene
 // builds its area as play does, and the staff roll writes each line 32 rows below the picture.
 //
+// With the land joined (fluid/fluid_world.h) the rows past the edge show the area below, so nothing moves.
+//
 // Indoors nothing has to move. A room section is 256 rows and the camera's limit is 16 past its top, so the
 // picture ends 16 rows above the section's foot. The extra rows are the room's own.
 
@@ -46,8 +48,11 @@ extern const uint16 kOverworld_Size1[2];
 // The last frame that was not a scroll: what a scroll starts from.
 static int s_settled_rows, s_settled_cam_x, s_settled_cam_y, s_settled_area;
 
+// Whether the picture itself is tall. The budget for figures can be larger than the picture (fluid/fluid_view.c).
+static bool DrawsTall(void) { return g_zenv.ppu->extraTopBottom != 0; }
+
 static bool SouthRowsGate(void) {
-  bool more = Tall_Active() || (Wide_Active() && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240));
+  bool more = DrawsTall() || (Wide_Active() && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240));
   return more && (enhanced_features0 & (kFeatures0_CameraLockToViewport | kFeatures0_WidescreenVisualFixes));
 }
 
@@ -121,11 +126,11 @@ void GameHook_SouthRowsView(bool outdoors, bool indoors) {
   if (!SouthRowsGate())
     return;
   if (indoors && !GameHook_LightConeSuppressesExtraWidth()) {
-    int budget = Tall_Active() ? ppu->extraTopBottom : kSouthRows;
+    int budget = DrawsTall() ? ppu->extraTopBottom : kSouthRows;
     ppu->extraBottomCur = IntMin(ppu->extraBottomCur + kSouthRows, budget);
-  } else if (main_module_index == MODULE_CREDITS && !Tall_Active()) {
+  } else if (main_module_index == MODULE_CREDITS && !DrawsTall()) {
     ppu->extraBottomCur = kSouthRows;
-  } else if (outdoors && !Tall_Active() && !GameHook_WorldMapPictureIsUp()) {
+  } else if (outdoors && !DrawsTall() && !GameHook_WorldMapPictureIsUp() && !Fluid_On(kFluid_Land)) {
     int rows = RowsPastArea();
     if (rows != 0)
       ShowRowsAbove(ppu, rows);

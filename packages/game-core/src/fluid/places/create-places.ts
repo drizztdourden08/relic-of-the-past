@@ -1,67 +1,26 @@
 /* @layer bridge-wasm @kind logic */
-import { fluidNow } from '../fluid-now';
-import { areaRect } from './area-rect';
-import { copyPart } from './copy-part';
+import { createBesidePainter } from './create-beside-painter';
 import { createNeighbours } from './create-neighbours';
 import type { PlacesOptions } from './create-places.type';
 import { createRoomSides } from './create-room-sides';
 import { createSleepers } from './create-sleepers';
-import { handOverClimb } from './hand-over-climb';
+import { drawCover } from './draw-cover';
 import { handOverGround } from './hand-over-ground';
-import { layUnder } from './lay-under';
-import { lendUnder } from './lend-under';
-import { liveSource } from './live-source';
 import { notePicture } from './note-picture';
-import { overlap } from './overlap';
-import { paintSleeper } from './paint-sleeper';
 import { pictureNow } from './picture-now';
-import { MOST_AT_ONCE, PIXEL, ROOM_PLACES } from './places.constants';
-import { raised } from './raised';
-import type { Cover, FluidHost, Frame, Left, PictureNow } from './places.type';
+import { MOST_AT_ONCE, ROOM_PLACES } from './places.constants';
+import type { Cover, FluidHost, Left, PictureNow } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
-  const { core, seconds, pictures, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
+  const { core, seconds, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
+  const drawBeside = createBesidePainter({ ...options, sleepers, neighbours, sides });
   const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
 
-  const drawCover = (picture: PictureNow, cover: Cover): void => {
-    const { rect } = picture, { sleeper, x, y } = cover;
-    if (!picture.isCovered) {
-      sleeper.place = null;
-      now.cover = null;
-      return;
-    }
-    handOverClimb(core, sleeper.core);
-    lendUnder(core, cover, rect);
-    paintSleeper(sleeper, picture, { x, y, flags: flags() });
-    const toAt = core.call('WasmFluidCover', rect.width, rect.height);
-    copyPart({ from: liveSource(sleeper.core, sleeper.pixels, rect).pixels, fromRect: rect, to: core.bytes(), toAt, toRect: rect, part: rect, unit: PIXEL });
-  };
-
-  const drawLand = (place: number, picture: PictureNow, frame: Frame): void => {
-    const { rect } = picture, part = overlap(rect, raised(areaRect(place))), sleeper = sleepers.at(place);
-    if (part === null) return;
-    if (sleeper) paintSleeper(sleeper, picture, { x: 0, y: 0, flags: flags() });
-    const source = sleeper ? liveSource(sleeper.core, sleeper.pixels, rect) : pictures.of(place);
-    if (source) layUnder({ core, source, picture: rect, part, ...frame });
-  };
-
-  const drawRooms = (picture: PictureNow, frame: Frame): void => sides.shown().forEach(({ sleeper, x, y, part: shown }) => {
-    const part = overlap(picture.rect, raised(shown));
-    if (part === null) return;
-    paintSleeper(sleeper, picture, { x, y, flags: flags() });
-    layUnder({ core, source: liveSource(sleeper.core, sleeper.pixels, picture.rect), picture: picture.rect, part, ...frame });
-  });
-
-  const drawBeside = (picture: PictureNow): void => {
-    const { width, height } = picture.rect, under = core.call('WasmFluidUnder', width, height), isLit = core.call('WasmFluidLightBegin', width, height) !== 0;
-    core.bytes().fill(0, under, under + width * height * PIXEL);
-    if (picture.place >= ROOM_PLACES) drawRooms(picture, { under, isLit });
-    else {
-      const beside = neighbours.around(picture, 0);
-      for (const place of beside) drawLand(place, picture, { under, isLit });
-      fluidNow.lands = [picture.place, ...beside];
-    }
-    core.call('WasmFluidUnderReady', 1);
+  const keepCover = (picture: PictureNow): void => {
+    if (now.cover === null) return;
+    if (picture.isCovered) return drawCover(core, picture, now.cover, flags());
+    now.cover.sleeper.place = null;
+    now.cover = null;
   };
 
   const prepare = (picture: PictureNow): boolean => {
@@ -75,7 +34,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const beforePicture = (): void => {
     const picture = pictureNow(core), isFirst = notePicture(picture) || now.isDark || now.isNew;
-    if (now.cover !== null) drawCover(picture, now.cover);
+    keepCover(picture);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);
       below.rest();
@@ -88,7 +47,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
   };
 
   const leaving = (place: number): void => {
-    const picture = pictureNow(core), needed = place >= ROOM_PLACES ? sides.held() : neighbours.around(picture, 0);
+    const picture = pictureNow(core), needed = place >= ROOM_PLACES ? sides.near() : neighbours.around(picture, 0);
     const sleeper = sleepers.copy(place, needed, picture.frame);
     if (sleeper === null) return;
     if (sleeper.core.call('WasmFluidSleepHere', place) === 0) return void sleepers.release(place);

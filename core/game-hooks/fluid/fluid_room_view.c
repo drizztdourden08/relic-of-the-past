@@ -38,7 +38,7 @@ void Fluid_NoteRoomView(void) {
     s_view.place = overworld_screen_index;
     return;
   }
-  s_view = (RoomView){ .place = Fluid_PlaceNow(), .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y, .part = Fluid_ShownPart() };
+  s_view = (RoomView){ .place = Fluid_PlaceNow(), .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y, .part = Fluid_UncoveredPart() };
 }
 
 uint16 Fluid_PlaceBefore(void) { return s_view.place; }
@@ -59,7 +59,7 @@ static bool Lay(BgLayer *bg, const uint16 *words, FluidRect room) {
   if (!PpuEnsureWorldTilemap(bg)) return false;
   memset(bg->world, 0, kRoomTiles * kRoomTiles * sizeof(uint16));
   LayPart(bg, words, Fluid_ShownPart(), room);
-  for (int q = 0; q < 4 && !Fluid_IsSleeping(); q++)
+  for (int q = 0; q < 4; q++)
     if (Fluid_QuarterShare(q)) LayPart(bg, words, (FluidRect){ room.x + (q & 1) * room.w / 2, room.y + (q >> 1) * room.h / 2, room.w / 2, room.h / 2 }, room);
   bg->worldW = bg->worldH = kRoomTiles;
   bg->worldOffX = ((int)BG2HOFS_copy2 & ~(kScrollBlock - 1)) - room.x;

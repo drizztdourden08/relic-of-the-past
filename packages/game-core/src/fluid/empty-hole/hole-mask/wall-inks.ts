@@ -1,9 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { decodeTile } from '../../../shadow-casting/area-tiles';
 import type { AreaTiles } from '../../../shadow-casting/area-tiles';
-import { TILE, WALL_ROW, WALL_SIDE, WALL_TILES } from './hole-mask.constants';
-
-const INKS_PER_ROW = 16;
+import { INKS_PER_ROW, TILE, WALL_ROW, WALL_SIDE, WALL_TILES } from './hole-mask.constants';
 
 const wallInks = ({ vram, tileBase }: AreaTiles): Uint8Array => {
   const inks = new Uint8Array(WALL_SIDE * WALL_SIDE);
