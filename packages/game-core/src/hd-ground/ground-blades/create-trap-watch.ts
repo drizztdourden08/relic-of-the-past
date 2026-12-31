@@ -9,13 +9,20 @@ const isMoving = (way: Point): boolean => Math.abs(way[0]) + Math.abs(way[1]) >=
 
 const isJump = (way: Point): boolean => Math.abs(way[0]) + Math.abs(way[1]) > LONGEST_WAY_PX;
 
+const wayFrom = (before: KnownTrap | undefined, at: Point): Point => (before ? [at[0] - before.at[0], at[1] - before.at[1]] : [0, 0]);
+
 const turnsBack = (way: Point, before: Point): boolean => way[0] * before[0] + way[1] * before[1] < 0;
 
 const createTrapWatch = (): ((look: TrapLook) => FoundTraps | null) => {
   const known = new Map<number, KnownTrap>(), now: { hits: TrapHit[] } = { hits: [] };
 
+  const knownAt = (slot: number, at: Point): KnownTrap | undefined => {
+    const last = known.get(slot);
+    return isJump(wayFrom(last, at)) ? undefined : last;
+  };
+
   const watch = ({ slot, size, at }: Trap, { tiles, time }: TrapLook): void => {
-    const last = known.get(slot), before = last && isJump([at[0] - last.at[0], at[1] - last.at[1]]) ? undefined : last, way: Point = before ? [at[0] - before.at[0], at[1] - before.at[1]] : [0, 0];
+    const before = knownAt(slot, at), way = wayFrom(before, at);
     if (before && isMoving(before.way)) {
       const isStopped = !isMoving(way) && time - before.time >= STOPPED_MS;
       const isHit = size === LARGE_TRAP ? isStopped && isWallAhead(tiles, { at, size }, before.way) : turnsBack(way, before.way);
