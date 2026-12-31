@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { createProgram } from '../../webgl/gl-helpers';
 import type { FlameNow } from '../../shadow-casting/flame-sway';
+import { createFireCorners } from './create-fire-corners';
 import type { FireDraw, FirePass } from './create-fire-pass.type';
 import { FIRE_FRAG } from './fire-frag';
 import { fireList } from './fire-list';
-import { CALM_PACE, CORNERS, CORNER_LIST, FIRE_FIELDS, FIRE_FLOATS, FLOAT_BYTES, PASS_LABEL, STEPS_PER_SECOND } from './fire-pass.constants';
+import { CALM_PACE, CORNERS, FIRE_FLOATS, PASS_LABEL, STEPS_PER_SECOND } from './fire-pass.constants';
 import { FIRE_VERT } from './fire-vert';
 
 const paceOf = ({ amount }: FlameNow): number => (amount > 0 && amount < 1 ? CALM_PACE : 1);
@@ -12,22 +13,8 @@ const paceOf = ({ amount }: FlameNow): number => (amount > 0 && amount < 1 ? CAL
 const createFirePass = (gl: WebGL2RenderingContext): FirePass | null => {
   const program = createProgram(gl, FIRE_VERT, FIRE_FRAG, PASS_LABEL);
   if (!program) return null;
-  const list = gl.createBuffer(), corners = gl.createBuffer(), shape = gl.createVertexArray();
+  const { list, corners, shape } = createFireCorners(gl, program);
   const place = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
-  gl.bindVertexArray(shape);
-  gl.bindBuffer(gl.ARRAY_BUFFER, corners);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(CORNER_LIST), gl.STATIC_DRAW);
-  const corner = gl.getAttribLocation(program, 'a_corner');
-  gl.enableVertexAttribArray(corner);
-  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  gl.bindBuffer(gl.ARRAY_BUFFER, list);
-  for (const [at, [name, size]] of FIRE_FIELDS.entries()) {
-    const field = gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(field);
-    gl.vertexAttribPointer(field, size, gl.FLOAT, false, FIRE_FLOATS * FLOAT_BYTES, at * 4 * FLOAT_BYTES);
-    gl.vertexAttribDivisor(field, 1);
-  }
-  gl.bindVertexArray(null);
 
   const fill = ({ flame, picture, mask, casts, corner: from, view, strength, air, isModern }: FireDraw): void => {
     for (const [unit, [name, texture]] of ([['u_picture', picture], ['u_mask', mask]] as const).entries()) {
