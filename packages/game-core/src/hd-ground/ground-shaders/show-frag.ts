@@ -1,5 +1,7 @@
 /* @layer bridge-wasm @kind data */
 import { SHADER_HEAD } from './shader-head';
+import { SLIDING_FLOOR } from './sliding-floor';
+import { SPIKE_INK } from './spike-ink';
 
 const SHOW_FRAG = `${SHADER_HEAD}
 uniform sampler2D u_picture;
@@ -55,18 +57,24 @@ float shadeAt(ivec2 at, ivec2 frame) {
   return isHighAt(frame + way * 2) ? 1.0 - u_shade.z * 0.55 : 1.0;
 }
 
+${SPIKE_INK}
+${SLIDING_FLOOR}
 float mostOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
 
 void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
-  vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
+  vec3 color = pictureAt(v_at);
   o_color = vec4(color, 1.0);
   uvec2 owner = texelFetch(u_mask, frame, 0).rg;
   int tone = at == inside(at) ? toneOf(at, frame, owner) : 0;
-  uint shown = texelFetch(u_shown, frame, 0).r, clean = texelFetch(u_clean, inside(at), 0).r;
+  uint shown = shownAt(frame), clean = texelFetch(u_clean, inside(at), 0).r;
   bool isLaid = owner.r <= 2u && at == inside(at) && clean != texelFetch(u_entries, at, 0).r;
-  if ((tone == 0 && !isLaid) || (owner.r <= 2u && shown != texelFetch(u_entries, inside(at), 0).r)) {
+  if ((tone == 0 && !isLaid) || (owner.r <= 2u && !isDrawn(shown, texelFetch(u_entries, inside(at), 0).r))) {
     if (u_isFirst < 0.5) discard;
+    return;
+  }
+  if (texelFetch(u_entries, inside(at), 0).r >= SLIDING) {
+    o_color.rgb = slidingAt(frame, owner, color);
     return;
   }
   vec3 before = texelFetch(u_palette, ivec2(int(shown), 0), 0).rgb;

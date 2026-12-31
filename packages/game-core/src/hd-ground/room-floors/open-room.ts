@@ -11,7 +11,7 @@ const openRoom = ({ cells, inks }: RoomPictures, parts: GroundParts): RoomDraft 
   const width = ROOM_COLS * TILE_PX, pixels = width * width, floors = floorLands(inks.values());
   const surface = { bytes: new Uint8Array(pixels * SURFACE_BYTES), pairs: createPairs(), parts, floors, hasDry: false, hasSand: floors.some(({ isSand }) => isSand), growth: null };
   const entries = new Uint8Array(pixels);
-  return { cells, inks, width, height: width, kinds: new Uint8Array(pixels).fill(KIND.solid), entries, clean: entries, surface };
+  return { cells, inks, width, height: width, kinds: new Uint8Array(pixels).fill(KIND.solid), entries, clean: entries, hasSpikes: false, surface };
 };
 
 export { openRoom };

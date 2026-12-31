@@ -37,6 +37,7 @@ interface GroundKinds {
   kinds: Uint8Array;
   entries: Uint8Array;
   clean: Uint8Array;
+  hasSpikes: boolean;
   surface: SurfaceMap;
 }
 

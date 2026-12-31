@@ -8,6 +8,7 @@ import type { Mover } from '../ground-movers';
 import type { SurfaceMap } from '../ground-surfaces';
 import type { GroundShade } from '../ground-shade';
 import type { WindUniforms } from '../../wind-now';
+import type { SpikeScene } from '../ground-spikes';
 import type { Press } from '../ground-sway';
 
 interface GroundScene {
@@ -24,9 +25,11 @@ interface GroundScene {
   isStill: boolean;
   shade: GroundShade;
   cuts: readonly Cut[];
+  spikes: SpikeScene | null;
 }
 
 interface ShownBake {
+  key: number;
   home: GroundPlace['home'];
   surface: SurfaceMap;
   bake: GroundBake;
@@ -62,6 +65,7 @@ interface GroundGl {
   gl: WebGL2RenderingContext;
   quad: WebGLBuffer;
   show: GlPass;
+  spikes: GlPass;
   keeper: BakeKeeper;
   living: Living | null;
   textures: GroundTextures;

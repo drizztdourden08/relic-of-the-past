@@ -20,7 +20,7 @@ const draftInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround 
     const read = next();
     if (!read) return null;
     const surface = openSurface({ ...read, pixels, pairs, parts, known });
-    return { ...read, around, cols, rows, width, height, surface, palette, tiles, kinds: new Uint8Array(pixels), entries: new Uint8Array(pixels), clean: new Uint8Array(pixels) };
+    return { ...read, around, cols, rows, width, height, surface, palette, tiles, kinds: new Uint8Array(pixels), entries: new Uint8Array(pixels), clean: new Uint8Array(pixels), hasSpikes: false };
   };
 };
 
@@ -37,7 +37,7 @@ const kindsInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround 
     now.step ??= makers.shift()?.(now.draft) ?? null;
     if (!now.step) {
       const { width, height, kinds, entries, clean, surface } = now.draft;
-      return { width, height, kinds, entries, clean, surface };
+      return { width, height, kinds, entries, clean, hasSpikes: false, surface };
     }
     if (now.step()) now.step = null;
     return null;

@@ -6,7 +6,7 @@ const wantsHdGround = (): GroundParts | null => {
   const settings = liveSettingsNow();
   if (!settings || settings.vanillaSafe) return null;
   const hasGrass = settings.hdGround === true, hasStone = settings.hdStone === true, hasWalls = settings.hdWalls === true;
-  return hasGrass || hasStone || hasWalls ? { hasGrass, hasStone, hasWalls } : null;
+  return hasGrass || hasStone || hasWalls ? { hasGrass, hasStone, hasWalls, hasSpikes: false } : null;
 };
 
 export { wantsHdGround };

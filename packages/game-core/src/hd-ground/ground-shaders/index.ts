@@ -8,6 +8,7 @@ export { GROUND_FIELD_FRAG } from './field-frag';
 export { highFrag } from './high-frag';
 export { LAND_FRAG } from './land-frag';
 export { SHOW_FRAG } from './show-frag';
+export { SPIKE_FRAG } from './spike-frag';
 export { SAND_FRAG } from './sand-frag';
 export { SHORE_FRAG } from './shore-frag';
 export { STONE_FRAG } from './stone-frag';
