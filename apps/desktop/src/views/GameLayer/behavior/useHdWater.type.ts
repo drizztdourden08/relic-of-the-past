@@ -3,7 +3,7 @@ import type React from 'react';
 import type { PlainPicture, WaterRenderer } from '@rotp/game-core';
 import type { PictureNow } from './useHdGround.type';
 
-type RoomWater = (plain?: PlainPicture) => HTMLCanvasElement | null;
+type RoomWater = (plain?: PlainPicture | HTMLCanvasElement) => HTMLCanvasElement | null;
 type WaterRecord = 'off' | 'recordAllWading' | 'recordAllWithEntries';
 type RoomWaterRef = React.RefObject<RoomWater | null>;
 
@@ -25,7 +25,7 @@ interface WaterDraw {
   renderer: WaterRenderer;
   canvas: HTMLCanvasElement;
   picture: HTMLCanvasElement | null;
-  plain?: PlainPicture;
+  plain?: PlainPicture | HTMLCanvasElement;
   isLit: boolean;
   step: number;
 }

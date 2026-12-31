@@ -1,6 +1,6 @@
 /* @layer electron-main @kind types */
-import type { Identity, SiteUser } from '@rotp/hub-contracts';
+import type { Identity, Rights, SiteUser } from '@rotp/hub-contracts';
 
-type MeResponse = { user: SiteUser; identities: Identity[]; via: 'session' | 'device'; deviceId: string | null };
+type MeResponse = { user: SiteUser; identities: Identity[]; rights: Rights; via: 'session' | 'device'; deviceId: string | null };
 
 export type { MeResponse };

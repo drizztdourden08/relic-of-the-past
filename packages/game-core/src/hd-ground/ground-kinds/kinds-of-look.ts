@@ -1,15 +1,16 @@
 /* @layer bridge-wasm @kind logic */
+import { DRY_INK } from '../ground-surfaces/ground-surfaces.constants';
 import { INK, KIND, ROW_COLORS, WATER_ROW } from './ground-kinds.constants';
 import type { PaletteFacts, TileSort } from './ground-kinds.type';
 
 const soilKind = (ink: number, sort: TileSort): number | null => {
-  if (sort === 'soil' && (ink === INK.soil || ink === INK.soilDark)) return KIND.dirt;
+  if (sort === 'soil' && (ink === INK.soil || ink === INK.soilDark || ink === DRY_INK.soil || ink === DRY_INK.dark)) return KIND.dirt;
   return ink === INK.soil ? KIND.ledge : null;
 };
 
-const inkKind = (ink: number, sort: TileSort, { isGrass, isShade }: PaletteFacts): number => {
+const inkKind = (ink: number, sort: TileSort, { hasDry, isGrass, isShade }: PaletteFacts): number => {
   if (isGrass[ink]) return KIND.grass;
-  if (ink === INK.edge) return KIND.edge;
+  if (ink === INK.edge || (hasDry && ink === DRY_INK.edge)) return KIND.edge;
   if (ink === 0 || Math.floor(ink / ROW_COLORS) === WATER_ROW) return KIND.none;
   if (isShade[ink]) return KIND.shade;
   return soilKind(ink, sort) ?? (sort === 'bush' ? KIND.bush : KIND.solid);
