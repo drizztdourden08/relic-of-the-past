@@ -10,4 +10,4 @@ export { isProgramReady } from './is-program-ready';
 export { queueProgram } from './queue-program';
 export { stepBuilds } from './step-builds';
 export { stopWaiting } from './stop-waiting';
-export type { BuildRecord, BuildState } from './program-build.type';
+export type { BuildRecord } from './program-build.type';
