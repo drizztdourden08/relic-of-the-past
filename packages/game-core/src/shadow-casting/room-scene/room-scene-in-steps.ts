@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { RoomLight } from '@rotp/game-data';
-import { lightSwitches } from '../../light-switches';
-import { withoutFire } from '../../real-fire';
+import { withoutFire } from '../../real-fire/clean-tiles';
 import type { AreaTiles } from '../area-tiles';
 import { emptyDraft, faceSteps, groundHeights, packScene, withSlopes } from '../height-scene';
 import type { BaseStep, GroundBase } from '../height-scene';
@@ -66,11 +65,11 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   markFigures(draft.feet, figures);
   const shade = overhangShade(levels);
   markOverhangs(draft.water, shade, draft.feet);
-  markFires(draft.glow, fireGlow(lights.filter(isFire), pixelsOf));
-  const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds), ...addedLamps(added, kinds)];
+  markFires(draft.glow, fireGlow(lights.filter(isFire), pixelsOf, work.realFire));
+  const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds, work.realFire), ...addedLamps(added, kinds)];
   const reaching = lampsOverLedges(lamps, levels), gain = reachGain(lamps, reaching, levels);
   const packed = packScene(draft, underWalks(shapeFigures(openLedges(base), levels, figures), levels), reaching), lift = floorLift(shade, levels) / (1 + LEDGE_LAMP.dims * gain);
-  return { scene: { ...packed, lift, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
+  return { scene: { ...packed, lift, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt, work.correctsSprites)) }) }, base };
 };
 
 const faceStep = (work: RoomWork, levels: RoomLevels, { plain, step }: { plain: GroundBase; step: BaseStep }): RoomStep => () => {
@@ -103,7 +102,7 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
 };
 
 const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep => () => {
-  const clean = lightSwitches.realFire ? withoutFire(tiles) : tiles;
+  const clean = sources.realFire ? withoutFire(tiles) : tiles;
   return levelStep({ tiles: clean, shown: shownTiles(clean), ...sources }, known);
 };
 
