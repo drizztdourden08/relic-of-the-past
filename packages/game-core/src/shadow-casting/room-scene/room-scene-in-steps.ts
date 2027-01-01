@@ -105,7 +105,7 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
 };
 
 const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep => () => {
-  const clean = sources.realFire ? withoutFire(tiles) : tiles;
+  const clean = sources.realFire && !sources.lights.some(({ kind }) => kind === 'furnace') ? withoutFire(tiles) : tiles;
   return levelStep({ tiles: clean, shown: shownTiles(clean), ...sources }, known);
 };
 

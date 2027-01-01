@@ -5,8 +5,7 @@ vec4 coalBed(vec2 cell, vec3 art, vec2 at) {
   if (abs(at.x) > v_shape.x || abs(at.y) > v_shape.y || !isCoal(art)) return vec4(0.0);
   float live = noise(cell * 0.31 + vec2(seedOf(), u_time * 0.32)), warm = 0.4 * v_hot.w + 0.6 * live;
   float level = floor(smoothstep(0.22, 0.78, warm) * 4.0 + 0.5) / 4.0;
-  vec3 tone = mix(art * vec3(0.84, 0.6, 0.5), min(art * vec3(1.12, 1.24, 1.1) + vec3(0.05, 0.05, 0.0), 1.0), level);
-  return vec4(tone, 1.0) * (0.66 + 0.2 * level);
+  return vec4(art * vec3(0.12, 0.09, 0.03) * level, 0.0);
 }
 
 vec4 coalSparks(vec2 at) {

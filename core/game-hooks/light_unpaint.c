@@ -16,6 +16,7 @@ enum {
   kOverlayBridgeShade = 0x94,
   kLayerOverlay = 1,
   kDarkWorldBit = 0x40,
+  kSmithyRoom = 0x121,
 };
 
 typedef struct Undo {
@@ -125,7 +126,8 @@ void LightUnpaint_Begin(Ppu *ppu, bool ground) {
 }
 
 void LightUnpaint_Fire(Ppu *ppu) {
-  if (player_is_indoors) UnpaintAll(ppu, 0, kGroundTiles, ppu->bgLayer[1].tileAdr, kUnpaint_Fire);
+  // The forge already animates its coals. Its fire pass lights the existing art.
+  if (player_is_indoors && dungeon_room_index != kSmithyRoom) UnpaintAll(ppu, 0, kGroundTiles, ppu->bgLayer[1].tileAdr, kUnpaint_Fire);
 }
 
 void LightUnpaint_End(Ppu *ppu) {
