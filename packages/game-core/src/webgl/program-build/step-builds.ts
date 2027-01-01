@@ -20,6 +20,7 @@ const nextJob = (): BuildJob | null => {
 };
 
 const stepBuilds = (): void => {
+  if (!buildQueue.running.length && !buildQueue.waiting.length) return;
   const done = buildQueue.running.filter(isComplete);
   buildQueue.running = buildQueue.running.filter((job) => !done.includes(job));
   done.forEach(finishBuild);
