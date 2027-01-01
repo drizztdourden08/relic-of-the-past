@@ -98,12 +98,18 @@ test.skipIf(!assetBlobPath())('continues the neighbouring tree crowns above all 
   const record = core.heap(core.call('WasmNextLandTiles', 0), 4);
   const pointer = new DataView(record.buffer, record.byteOffset).getUint32(0, true);
   const map = new Uint16Array(record.buffer, pointer, 128 * 128);
+  const roof = [0x303c, 0x3000, 0x3010, 0x3020];
   for (const mouth of [12, 48, 114]) {
-    for (let row = 124; row < 128; row += 1) {
-      for (const column of [mouth - 1, mouth]) {
-        const tile = row * 128 + column;
-        expect(map[tile]).toBe(map[tile + 6]);
-      }
-    }
+    roof.forEach((word, row) => {
+      const center = (124 + row) * 128 + mouth;
+      expect(map[center]).toBe(word);
+      expect(map[center - 1]).toBe(word | 0x4000);
+    });
   }
+  // Two crowns beside the eastern tunnel start at different heights and both continue below the border.
+  const southRecord = core.heap(core.call('WasmNextLandTiles', 17), 4);
+  const southPointer = new DataView(southRecord.buffer, southRecord.byteOffset).getUint32(0, true);
+  const south = new Uint16Array(southRecord.buffer, southPointer, 64 * 128);
+  expect(south[104 - 64]).toBe(0x3012);
+  expect(south[122 - 64]).toBe(0x3022);
 });

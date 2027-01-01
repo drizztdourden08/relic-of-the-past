@@ -4,6 +4,7 @@
 #include "corrected_tiles.h"
 #include "fluid/fluid_world.h"
 #include "seam_corner.h"
+#include "seam_crowns.h"
 #include "seam_moat.h"
 #include "seam_pieces.h"
 #include "seam_pieces_table.h"
@@ -26,7 +27,7 @@ enum {
 
 static SeamCell s_cells[kSeam_MaxCells];
 static int s_cell_count;
-static SeamPiece s_laid[kSeam_MaxLaid];
+static SeamLayers s_laid[kSeam_MaxLaid];
 static int s_laid_count;
 
 // The bird shows several areas at once too, also with the borders left as they are for walking.
@@ -36,12 +37,16 @@ static void Add(int cell, uint16 was, uint16 word, int laid) {
   if (s_cell_count < kSeam_MaxCells) s_cells[s_cell_count++] = (SeamCell){(uint16)cell, was, word, (int16)laid};
 }
 
-static int LaidFor(const SeamPiece *piece) {
+static int LaidLayers(SeamLayers layers) {
   for (int i = 0; i < s_laid_count; i++)
-    if (s_laid[i].word == piece->word && s_laid[i].ground == piece->ground) return i;
+    if (s_laid[i].word == layers.word && s_laid[i].ground == layers.ground && s_laid[i].middle == layers.middle) return i;
   if (s_laid_count == kSeam_MaxLaid) return -1;
-  s_laid[s_laid_count] = *piece;
+  s_laid[s_laid_count] = layers;
   return s_laid_count++;
+}
+
+static int LaidFor(const SeamPiece *piece) {
+  return LaidLayers((SeamLayers){piece->word, piece->ground, 0});
 }
 
 static void FindPieces(const SeamArea *area, const uint16 *map, int across, int down) {
@@ -114,6 +119,24 @@ static void FindCrowns(const uint16 *map, int across, int down) {
   }
 }
 
+static void FindStaggeredCrowns(int area, const uint16 *map, int across, int down) {
+  const bool woods = area == kAreaLostWoods;
+  const int first = woods ? kSeam_Side - kCrown_Rows : 0;
+  const int width = woods ? kSeam_Side : kSeam_Side / 2;
+  const int end = first + (woods ? kCrown_Rows : 3);
+  const int left = area == 0x11 ? width : 0;
+  if (across < width || down < end) return;
+  for (int y = first; y < end; y++) {
+    for (int x = 0; x < width; x++) {
+      const int cell = y * kSeam_Side + x;
+      const uint16 was = map[y * across + x];
+      SeamLayers layers;
+      if (!SeamCrowns_At(left + x, woods ? y - first : y + kCrown_Rows, was, &layers) || IsTaken(cell)) continue;
+      Add(cell, was, layers.word, layers.ground ? LaidLayers(layers) : -1);
+    }
+  }
+}
+
 // The row of a tree a tile belongs to, from the top of its crown, or -1.
 static int TreeRowOf(uint16 word) {
   static const uint8 kNumbers[kTree_Rows][6] = {
@@ -152,6 +175,7 @@ int SeamPieces_Find(int area, const uint16 *map, int across, int down, const Sea
     }
   FindCorners(area, map, across, down);
   if (area == kAreaPyramid) FindMoat(map, across, down);
+  if (area == kAreaLostWoods || area == 0x10 || area == 0x11) FindStaggeredCrowns(area, map, across, down);
   if (area == kAreaLostWoods || area == kAreaSkullWoods) FindCrowns(map, across, down);
   if (area == kAreaSkullWoods) FindLastTrees(map, across, down);
   return s_cell_count;
@@ -167,7 +191,8 @@ uint16 SeamLaid_Word(int laid) { return s_laid[laid].word; }
 
 bool SeamLaid_IsSource(int number) {
   for (int i = 0; i < s_laid_count; i++)
-    if ((s_laid[i].word & kNumberMask) == number || (s_laid[i].ground & kNumberMask) == number) return true;
+    if ((s_laid[i].word & kNumberMask) == number || (s_laid[i].ground & kNumberMask) == number ||
+        (s_laid[i].middle && (s_laid[i].middle & kNumberMask) == number)) return true;
   return false;
 }
 
@@ -196,6 +221,8 @@ void SeamLaid_Compose(int laid, const uint16 *pictures, uint8 *out) {
   for (int i = 0; i < kCorrected_Pixels; i++) {
     const int x = i % kCorrected_Side, y = i / kCorrected_Side;
     out[i] = CorrectedTiles_Pixel(pictures, object, x, y);
+    if (out[i] == 0 && s_laid[laid].middle)
+      out[i] = CorrectedTiles_Pixel(pictures, s_laid[laid].middle, x, y);
     if (out[i] != 0) continue;
     const uint8 behind = CorrectedTiles_Pixel(pictures, ground, x, y);
     const uint16 color = behind != 0 ? main_palette_buffer[ground_row * kColorsInRow + behind] : main_palette_buffer[0];
