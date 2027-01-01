@@ -31,7 +31,7 @@ const changes = (core: Core): number => {
   return count;
 };
 
-test.skipIf(!assetBlobPath())('keeps wind subtle, bends a brushed bush farther and stops drawing it when cut', async () => {
+test.skipIf(!assetBlobPath())('keeps wind subtle, bends a brushed bush farther and stops drawing it when cut', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'round bush');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(32);
