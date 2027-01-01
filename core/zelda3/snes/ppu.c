@@ -13,6 +13,7 @@
 #include "other_players.h"
 #include "seam_colors.h"
 #include "handheld/handheld_view.h"
+#include "enemies/enemy_burn.h"
 
 // A plain inline leaves the compiler free to keep one copy; these exist once per constant they are called with.
 #define ALWAYSINLINE inline __attribute__((always_inline))
@@ -1709,6 +1710,44 @@ int g_ppu_probe_row = -1;   // physical buffer row to probe, -1 = off
 uint8 g_ppu_probe_prio[256];
 uint16 g_ppu_sprite_budget_hits, g_ppu_tile_budget_hits;
 
+static uint32 BurnNoise(uint32 x, uint32 y) {
+  uint32 bits = x * 0x9e3779b1u + y * 0x85ebca77u;
+  bits = (bits ^ (bits >> 16)) * 0x7feb352du;
+  return bits ^ (bits >> 15);
+}
+
+// Shade only the dying sprite's occupied texels. Local coordinates keep the burn front in
+// place across animation cells and across camera movement. Holes expose lower-priority layers.
+static NOINLINE void PpuDrawBurningTile(const Ppu *ppu, const EnemyBurn *burn,
+    int index, int row, int col, int oam1, uint32 plane, PpuZbufType z,
+    PpuZbufType *dst, int left, int right) {
+  const int y = burn->y + row;
+  const int sweep = IntMin(IntMax(y + 14, 0), 31);
+  const int fire_base = (oam1 & 0x800) ? 0xc0 : 0x80;
+  const PpuZbufType fire = (z & 0xf600) | fire_base;
+  for (int px = left; px < right; px++, dst++) {
+    if (dst[0] & 0xff) continue;
+    const int shift = oam1 & 0x4000 ? px : 7 - px;
+    const uint32 bits = plane >> shift;
+    const int pixel = (bits >> 0) & 1 | (bits >> 7) & 2 | (bits >> 14) & 4 | (bits >> 21) & 8;
+    if (pixel == 0) continue;
+    const uint32 x = (uint32)(burn->x + col + px + 128);
+    const uint32 local_y = (uint32)(y + 128);
+    const uint32 grain = BurnNoise(x, local_y);
+    const int rank = sweep + BurnNoise(x / 3, local_y / 3) % 24 + (grain & 7);
+    const int edge = rank - burn->threshold;
+    if (edge < 0) continue;
+    if (edge < 4)
+      dst[0] = fire + ((grain & 8) ? 0x20 : 0x10);
+    else if (edge < 11)
+      dst[0] = fire + ((grain & 16) ? 0x10 : 0x00);
+    else
+      dst[0] = z + pixel;
+    if (g_light_owner_line != NULL)
+      g_light_owner_line[dst - ppu->objBuffer.data] = (uint8)((index >> 1) + 1);
+  }
+}
+
 static ALWAYSINLINE bool ppu_evaluateSpritesWith(Ppu* ppu, int line, const bool others) {
   // TODO: iterate over oam normally to determine in-range sprites,
   //   then iterate those in-range sprites in reverse for tile-fetching
@@ -1789,6 +1828,7 @@ next_span:
     // get some data for the sprite and y-flip row if needed
     int oam1 = ppu->oam[index + 1];
     int objAdr = (oam1 & 0x100) ? ppu->objTileAdr2 : ppu->objTileAdr1;
+    const int screen_row = row;
     if (oam1 & 0x8000)
       row = spriteSize - 1 - row;
     // fetch all tiles in x-range
@@ -1834,6 +1874,11 @@ next_span:
         if (g_ppu_diag)
           g_ppu_slot_drawn[index >> 1] = 1;
         PpuZbufType *dst = ppu->objBuffer.data + col + x + px_left + kPpuExtraLeftRight;
+        const EnemyBurn *burn = &g_enemy_burn_slots[index >> 1];
+        if (burn->threshold) {
+          PpuDrawBurningTile(ppu, burn, index, screen_row, col, oam1, plane, z, dst, px_left, px_right);
+          continue;
+        }
         
         for (int px = px_left; px < px_right; px++, dst++) {
           int shift = oam1 & 0x4000 ? px : 7 - px;

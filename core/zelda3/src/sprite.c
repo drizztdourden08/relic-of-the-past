@@ -19,6 +19,7 @@
 #include "game_hooks.h"
 #include "handheld/world.h"
 #include "mods/mod_answers.h"
+#include "enemies/enemy_burn.h"
 
 // True once a sprite is confirmed to sit in the wide/tall extra band (Sprite_PrepOamCoordOrDoubleRet)
 // and the idle-AI mode is selected: the sprite keeps running its handler (moves, animates, draws) but
@@ -754,7 +755,11 @@ void SpriteDeath_MainEx(int k, bool second_entry) {
   oam_ext_cur_ptr += 4;
   uint8 bak = sprite_flags2[k];
   sprite_flags2[k] -= 4;
-  SpriteActive_Main(k);
+  // The electric barrier, dispatched again by SpriteDeath_Func4, has its own appearance.
+  if (sprite_type[k] == 0x40 || sprite_type[k] == 0x1b || sprite_type[k] == 0xc)
+    SpriteActive_Main(k);
+  else
+    EnemyBurn_DrawBody(k, SpriteActive_Main);
   sprite_flags2[k] = bak;
 }
 

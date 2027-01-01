@@ -24,6 +24,7 @@
 #include "other_players.h"
 #include "handheld/handheld_view.h"
 #include "handheld/drawn_picture.h"
+#include "enemies/enemy_burn.h"
 ZeldaEnv g_zenv;
 uint8 g_ram[131072];
 
@@ -850,6 +851,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   GameHook_FluidCoverBegin();  // undone by the End call after the lines (fluid/fluid_cover.c)
   GameHook_CorrectedTilesBegin(g_zenv.ppu);  // undone by the End call after the lines (corrected_tiles.h)
   GameHook_GroundTilesBegin(g_zenv.ppu);  // undone by the End call after the lines (handheld/ground_tiles.c)
+  EnemyBurn_Begin(g_zenv.ppu);
   for (int i = 0; i <= height; i++) {
     if (irq_flag && i == GameHook_FileSelectSplitLine() + topBudget) {  // file-select BG3 split, content line shifted down by the top budget
       zelda_ppu_write(BG3HOFS, selectfile_var8);
@@ -872,6 +874,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     // The world fetch follows a scroll the transfers just moved across a 1024 px block (world_scroll_carry.c).
     GameHook_WorldFetchFollowsScroll(i == height);
   }
+  EnemyBurn_End(g_zenv.ppu);
   GameHook_GroundTilesEnd();
   GameHook_HandheldViewEnd(g_zenv.ppu);
   GameHook_CorrectedTilesEnd(g_zenv.ppu);
@@ -931,6 +934,7 @@ uint8 g_oam_player[128];  // see types.h — which slots are the player's own bo
 uint8 g_sprite_in_band[16];  // see types.h: idle-AI band flag, one entry per SPRITE slot, not OAM slot
 
 static void ClearOamBuffer() {  // 80841e
+  EnemyBurn_Clear();
   for (int i = 0; i < 128; i++) {
     oam_buf[i].y = 0xf0;
     g_oam_y_high[i] = 0;  // reset each frame; OAM helpers set it for tall sprites this frame

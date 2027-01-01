@@ -14,7 +14,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetArcheryPay', 'WasmSetArenaBoss', 'WasmSetBatGrantOverride', 'WasmSetPaintingGrantOverride', 'WasmSetBushAmbush', 'WasmSetBushRules', 'WasmSetBushSeed',
   'WasmSetBushShare', 'WasmSetCapacityBonus', 'WasmSetCapacityFixedLine', 'WasmSetCapacityGrantOverride', 'WasmSetCapacityPlanJump',
   'WasmSetCapacityProfile', 'WasmSetChestSlotOverride', 'WasmSetDeluxeEntrances', 'WasmSetDialogPacing', 'WasmSetDigSeconds', 'WasmSetDrop',
-  'WasmSetDropChance', 'WasmSetDropOverride', 'WasmSetEnemyHarm', 'WasmSetEnemyHealth', 'WasmSetEnemyKeyHolder', 'WasmSetExtraDungeonEnabled',
+  'WasmSetDropChance', 'WasmSetDropOverride', 'WasmSetEnemyBurn', 'WasmSetEnemyHarm', 'WasmSetEnemyHealth', 'WasmSetEnemyKeyHolder', 'WasmSetExtraDungeonEnabled',
   'WasmSetEnvironmentSpriteParts', 'WasmSetFeatures', 'WasmSetFeatures1', 'WasmSetFeatures2', 'WasmSetFlight', 'WasmSetFluteDigSpot', 'WasmSetFlyingTiles', 'WasmSetGateWord',
   'WasmSetGroveBallRules', 'WasmSetGroveGames', 'WasmSetGrovePotRules', 'WasmSetGrovePrizeEvery', 'WasmSetHandheldOption', 'WasmSetHarmRules', 'WasmSetHostGateWord',
   'WasmSetJapaneseGraphic', 'WasmSetMazeFinds', 'WasmSetMazeMoves', 'WasmSetMazeRace', 'WasmSetMazeTiles', 'WasmSetMedallionGates',
