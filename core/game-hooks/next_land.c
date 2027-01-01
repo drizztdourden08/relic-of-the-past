@@ -175,7 +175,9 @@ int WasmNextLands(void) {
 }
 
 // What the game does to come out of a room or down from the sky: all tiles and all colors of the outdoors.
-static void DrawAreaAnew(int area) {
+static void DrawAreaAnew(int area, bool leaving_room) {
+  // The exit loader restores the door position from the room or its cached entrance.
+  if (leaving_room) LoadOverworldFromDungeon();
   player_is_indoors = 0;
   BYTE(overworld_screen_index) = area;
   BYTE(overworld_area_index) = area;
@@ -186,7 +188,8 @@ static void DrawAreaAnew(int area) {
   Overworld_LoadPalettes(kOverworldBgPalettes[area], overworld_sprite_palettes[area]);
   Palette_SetOwBgColor();
   Overworld_CopyPalettesToCache();
-  SomeTileMapChange();
+  if (leaving_room) Overworld_DrawQuadrantsAndOverlays();
+  else SomeTileMapChange();
   if (sram_progress_indicator >= kStageAfterRain) Overworld_SetFixedColAndScroll();
 }
 
@@ -228,7 +231,7 @@ int WasmNextLandTiles(int area) {
   memcpy(s_kept_cgram, ppu->cgram, sizeof(s_kept_cgram));
   memcpy(s_colors_before, main_palette_buffer, sizeof(s_colors_before));
   const uint16 *shown = DimFlashes_ShownColors(ppu);
-  if (is_anew) DrawAreaAnew(area);
+  if (is_anew) DrawAreaAnew(area, IsInRoom());
   else DrawArea(area);
   LightTiles_Write(s_tiles);
   KeepColors(shown, is_anew);
