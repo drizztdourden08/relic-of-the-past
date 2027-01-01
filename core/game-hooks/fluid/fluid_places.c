@@ -31,6 +31,8 @@ static const Way *WayNow(void) {
 bool Fluid_PlaceBegins(void) { return Fluid_On(kFluid_Places) && subsubmodule_index <= 1 && WayNow() != NULL; }
 
 static bool IsThrough(void) {
+  // Run a pending shutter on visible frames after the arrival.
+  if (main_module_index == MODULE_DUNGEON && submodule_index == 5) return true;
   return submodule_index == 0 && (main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD || main_module_index == kModule_SpecialArea);
 }
 
