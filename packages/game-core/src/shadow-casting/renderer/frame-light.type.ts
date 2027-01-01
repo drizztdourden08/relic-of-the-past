@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind types */
 import type { BladeNow } from '../../sword-glow';
 import type { GlowEffect } from '../../entity-light-types';
-import type { Sway } from '../flame-sway';
 import type { ShadowQuality } from './renderer.type';
 
 interface FrameLight {
@@ -64,6 +63,7 @@ interface PlainPicture {
 
 interface PlacedLight extends FrameLight {
   isFixed: boolean;
+  top?: number;
   isWindow: boolean;
 }
 
@@ -83,7 +83,6 @@ interface LiveWish {
   picks: ShadowPicks;
   step: number;
   hour: number;
-  sways: readonly Sway[];
 }
 
 interface GapInputs {

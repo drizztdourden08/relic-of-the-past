@@ -7,23 +7,33 @@ import { LINTEL_PX, OVER_LINTEL_PX } from './joined-rooms.constants';
 import type { RoomWay } from './joined-rooms.type';
 
 const withOpenWays = (scene: LightScene, ways: readonly RoomWay[]): LightScene => {
-  if (ways.length === 0) return scene;
-  const plan = scene.plan.slice();
-  const placeOf = (cell: number, column: number, row: number): number => ((Math.floor(cell / SCREEN_TILES) * TILE_PX + row) * scene.width + (cell % SCREEN_TILES) * TILE_PX + column) * PLAN_CHANNELS;
-  const open = (at: number, floor: number): void => {
-    const top = plan[at] ?? 0;
-    if (top <= floor) return;
-    plan[at] = floor;
-    if (top > floor + LINTEL_PX) plan.set([floor + LINTEL_PX, top + OVER_LINTEL_PX], at + 1);
+  if (!ways.length) return scene;
+  const plan = scene.plan.slice(), marks = scene.marks.slice(), surface = scene.surface.slice();
+  const pixel = (cell: number, x: number, y: number): number =>
+    ((Math.floor(cell / SCREEN_TILES) * TILE_PX + y) * scene.width + (cell % SCREEN_TILES) * TILE_PX + x) * PLAN_CHANNELS;
+  const paintCell = (cell: number, floor: number, vertical: boolean, barred: boolean): void => {
+    const opening = barred ? { sill: 3, lintel: 12, mark: 32 } : { sill: 0, lintel: LINTEL_PX, mark: 64 };
+    for (let y = 0; y < TILE_PX; y++) for (let x = 0; x < TILE_PX; x++) {
+      const at = pixel(cell, x, y), cross = vertical ? x : y;
+      const grateHole = cross >= 2 && cross <= 4;
+      const top = Math.max(floor + LINTEL_PX + OVER_LINTEL_PX, plan[at] ?? 0);
+      if (barred && !grateHole) {
+        plan[at] = top;
+        continue;
+      }
+      plan[at] = floor + opening.sill;
+      plan[at + 1] = floor + opening.lintel;
+      plan[at + 2] = top;
+      surface[at] = surface[at + 2] = surface[at + 3] = 0;
+      surface[at + 1] = floor;
+      marks[at + 3] = opening.mark;
+    }
   };
-  const openCell = (cell: number, floor: number): void => {
-    for (let row = 0; row < TILE_PX; row += 1) for (let column = 0; column < TILE_PX; column += 1) open(placeOf(cell, column, row), floor);
-  };
-  for (const { cells, before } of ways) {
-    const floor = Math.min(...before.map((cell) => scene.plan[placeOf(cell, TILE_PX / 2, TILE_PX / 2)] ?? 0));
-    for (const cell of cells) openCell(cell, floor);
+  for (const { cells, before, vertical, shutterCells } of ways) {
+    const floor = Math.min(...before.map(cell => scene.plan[pixel(cell, 4, 4)] ?? 0));
+    for (const cell of cells) paintCell(cell, floor, vertical, shutterCells.includes(cell));
   }
-  return { ...scene, plan };
+  return { ...scene, plan, marks, surface };
 };
 
 export { withOpenWays };

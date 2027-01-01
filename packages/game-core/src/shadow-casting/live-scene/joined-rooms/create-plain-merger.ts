@@ -32,6 +32,7 @@ const createPlainMerger = (): PlainMerger => {
     if (now.data.length !== width * height * 4) now.data = new Uint8Array(width * height * 4);
     const merged = { data: now.data, width, height }, to = wordsOf(merged);
     if (played) now.data.set(played.data);
+    else now.data.fill(0);
     for (const room of dark) if (!room.seen.isPlayed) layPlain(to, mask, room, seen);
     return merged;
   };

@@ -147,7 +147,9 @@ void main() {
   }
   vec3 more = isAir ? vec3(0.0) : isSprite ? u_castLight[number].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
   vec2 place = isSprite && !isAir ? vec2(area.x, u_cast[number].y) : area;
-  bool isBeyond = !isSprite && (isGap || texelFetch(u_marks, ivec2(area), 0).a > 0.5);
+  float roofMark = texelFetch(u_marks, ivec2(area), 0).a;
+  bool tunnel = !isSprite && (abs(roofMark - 64.0 / 255.0) < 0.001 || abs(roofMark - 32.0 / 255.0) < 0.001);
+  bool isBeyond = !isSprite && !tunnel && (isGap || roofMark > 0.5);
   float open = isSprite ? 0.92 : isBeyond ? 0.0 : 1.0;
   place = clamp(place, vec2(0.5), u_size - 0.5);
   vec3 color;
@@ -158,6 +160,10 @@ void main() {
     vec3 beams = texture(u_beams, place / u_size).rgb * open * (isSprite ? 1.0 : 1.0 - 0.7 * texture(u_casts, v_at / u_frame).r);
     if (!isSprite && isThing(area)) beams *= BEAM_ON_THINGS;
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
+  }
+  if (tunnel) {
+    vec3 spill = max(vec3(0.0), lampsAt(place, more) + texture(u_beams, place / u_size).rgb - 0.01);
+    color += (1.0 - smoothstep(0.01, 0.12, topOf(art))) * (roofMark * 0.6) * (1.0 - exp(-spill));
   }
   if (isBeyond) color = (u_isDark > 0.5 ? min(game, color) : mix(color, art, u_brightBeyond)) * (1.0 - u_hidesBeyond);
   if (isSprite && !isAir && u_castLight[number].a > 0.5) color = u_isDark > 0.5 ? plain : art;

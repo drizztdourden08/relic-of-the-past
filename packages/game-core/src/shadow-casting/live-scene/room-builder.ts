@@ -8,13 +8,11 @@ import type { CoreRoom } from '../core-frame';
 import { roomSceneInSteps } from '../room-scene';
 import type { RoomStep } from '../room-scene';
 import { inAHurry } from './in-a-hurry';
-import { keepScenes } from './keep-scenes';
 import { LOOK_EVERY_FRAMES } from './live-scene.constants';
-import type { Arrival, LiveFrame, RoomState, ShadowRenderer } from './live-scene.type';
+import type { Arrival, LiveFrame, RoomState } from './live-scene.type';
 import { lookAtFires } from './look-at-fires';
 import { lostLamps } from './lost-lamps';
 import { movedOn } from './moved-on';
-import { roomScenes } from './room-scenes';
 import { roomSources } from './room-sources';
 import { sameRoom } from './same-room';
 import { tilesReady } from './tiles-ready';
@@ -35,7 +33,7 @@ const goOn = (now: RoomState, step: RoomStep): void => {
 const editIsCurrent = (now: RoomState, room: CoreRoom, words: Uint16Array): boolean =>
   !hasNewParts(now) && room.isDark === now.isDark && sameRoom(words, room.tiles().words);
 
-const roomBuilder = (now: RoomState, renderer: Pick<ShadowRenderer, 'setScenes'>, arrival: Arrival): ((frame: LiveFrame, room: CoreRoom) => void) => {
+const roomBuilder = (now: RoomState, arrival: Arrival): ((frame: LiveFrame, room: CoreRoom) => void) => {
   let pending: Uint16Array | null = null;
   let edited: Uint16Array | null = null;
 
@@ -72,8 +70,6 @@ const roomBuilder = (now: RoomState, renderer: Pick<ShadowRenderer, 'setScenes'>
     if (isNew || !now.words || !sameRoom(now.words, room.tiles().words)) build(room, project);
   };
 
-  const show = keepScenes(renderer);
-
   return (frame, room) => {
     if (now.index !== room.index) movedOn(now, room.index, arrival);
     if (edited) {
@@ -89,7 +85,6 @@ const roomBuilder = (now: RoomState, renderer: Pick<ShadowRenderer, 'setScenes'>
       if (now.coming) goOn(now, now.coming);
       return now.coming !== null;
     });
-    show(roomScenes(now));
   };
 };
 

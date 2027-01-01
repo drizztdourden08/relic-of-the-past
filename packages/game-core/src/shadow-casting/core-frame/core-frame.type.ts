@@ -29,6 +29,9 @@ interface OriginalRoom {
 
 interface CoreRoom {
   kinds: () => Uint8Array;
+  doorTypes: Uint16Array;
+  doorAddresses: Uint16Array;
+  doorDirections: Uint16Array;
   index: number;
   isDark: boolean;
   hasCone: boolean;

@@ -24,7 +24,19 @@ interface RoomKeeper {
   opened: { from: LightScene | null; mark: string; scene: LightScene | null };
 }
 
+interface DoorLane {
+  edge: number;
+  depth: number;
+  sign: number;
+  vertical: boolean;
+  stride: number;
+  shutter: boolean;
+  floor: number;
+}
+
 interface RoomWay {
+  vertical: boolean;
+  shutterCells: readonly number[];
   cells: readonly number[];
   before: readonly number[];
 }
@@ -62,4 +74,4 @@ interface RoomsNow {
   laid: readonly LightScene[];
 }
 
-export type { JoinedRooms, KeptRoom, LitRoom, RoomKeeper, RoomsNow, RoomWay, SeenRoom };
+export type { DoorLane, JoinedRooms, KeptRoom, LitRoom, RoomKeeper, RoomsNow, RoomWay, SeenRoom };

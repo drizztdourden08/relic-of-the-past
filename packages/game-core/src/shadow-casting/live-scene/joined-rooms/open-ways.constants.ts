@@ -1,12 +1,4 @@
 /* @layer bridge-wasm @kind constants */
-import { SCREEN_TILES } from '../../core-frame/core-frame.constants';
+const DOOR = { cellMask: 0x1fff, lowerFloor: 0x2000, closed: 0xf0, quarter: 32, maxDepth: 10, shutter: 68, twoWayShutter: 24 } as const;
 
-const LAST = SCREEN_TILES - 1;
-const SIDES = [
-  { at: (along: number, deep: number): number => along * SCREEN_TILES + deep },
-  { at: (along: number, deep: number): number => along * SCREEN_TILES + LAST - deep },
-  { at: (along: number, deep: number): number => deep * SCREEN_TILES + along },
-  { at: (along: number, deep: number): number => (LAST - deep) * SCREEN_TILES + along },
-] as const;
-
-export { SIDES };
+export { DOOR };

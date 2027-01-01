@@ -6,17 +6,18 @@ import { drawnOf } from './drawn-of';
 import { fadeStep } from './fade-step';
 import { fireLists } from './fire-lists';
 import { liveLights } from './live-lights';
-import { LIVE_LIMIT, LIVE_SCALE } from './renderer.constants';
+import { LIVE_LIMIT, LIVE_SCALE, NO_TOP, TOP_SOFTNESS } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, LiveLights, ShownPlace } from './renderer.type';
 import { placeScissor } from './place-scissor';
 
 const lightLists = ({ lights, channels }: LiveLights) => {
   const places = new Float32Array(LIVE_LIMIT * 4), colors = new Float32Array(LIVE_LIMIT * 4), ways = new Float32Array(LIVE_LIMIT * 4);
-  for (const [at, { x, y, height, reach, color, way, lean, isFixed, isWindow }] of lights.slice(0, LIVE_LIMIT).entries()) {
+  for (const [at, { x, y, height, reach, color, way, lean, isFixed, isWindow, top }] of lights.slice(0, LIVE_LIMIT).entries()) {
     places.set([x, y, height, isWindow ? -reach : reach], at * 4);
     colors.set([...color, isFixed ? 1 : 0], at * 4);
-    ways.set([...way, lean, channels[at] ?? -1], at * 4);
+    const direction = isFixed ? [top ?? NO_TOP[0], TOP_SOFTNESS] : way;
+    ways.set([...direction, lean, channels[at] ?? -1], at * 4);
   }
   return { u_lights: places, u_colors: colors, u_ways: ways };
 };
@@ -29,7 +30,7 @@ const drawLive = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPl
     const picks = renderer.picks[at];
     if (!picks) continue;
     const sways = frame.flame.amount > 0 ? lampSways(part.scene.lamps, frame.flame) : [];
-    const live = liveLights(part, frame.lights, { quality, picks, step: fadeStep(picks, frame.time), hour: frame.clock.hour, sways });
+    const live = liveLights(part, frame.lights, { quality, picks, step: fadeStep(picks, frame.time), hour: frame.clock.hour });
     drawShades(renderer, frame, part, live.pairs);
     const scissor = at === 0 ? undefined : placeScissor(part, frame, target, false);
     if (scissor === null || !layers.shades || !layers.moreShades) continue;

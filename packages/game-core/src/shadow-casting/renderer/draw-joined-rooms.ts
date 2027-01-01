@@ -1,10 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import type { Box } from '../gl-passes';
-import { landScissor } from '../joined-land';
+import { roomScissor } from './room-scissor';
 import { bakeBeams } from './bake-beams';
 import { drawCasts } from './draw-casts';
 import { drawLive } from './draw-live';
-import { followJoined, seenOf } from './joined-slot';
+import { followJoined } from './joined-slot';
 import { ROOM_SKY } from './renderer.constants';
 import type { Renderer } from './renderer-state.type';
 import type { JoinedRoom } from './joined-room.type';
@@ -23,12 +22,8 @@ const drawJoinedRooms = (renderer: Renderer, frame: LightFrame, part: ShownPlace
   bakeBeams(renderer, joined, played.look.day);
   drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });
   drawLive(renderer, frame, [part]);
-  const boxOf = ({ rect }: JoinedRoom): Box | null => {
-    const scissor = landScissor({ land: rect, seen: seenOf(frame), target, isFlipped: true });
-    return scissor && [...scissor];
-  };
   for (const [at, room] of rooms.entries()) {
-    const { look, lift } = room, scissor = at === 0 ? undefined : boxOf(room);
+    const { look, lift } = room, scissor = at === 0 ? undefined : roomScissor(room.rect, frame, target);
     if (scissor === null) continue;
     runRoom(renderer, frame, part, { look, lift, isFirst: at === 0, isJoined: true, ...(scissor ? { scissor } : {}) });
   }

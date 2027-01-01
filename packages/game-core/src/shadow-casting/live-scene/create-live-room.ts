@@ -1,6 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreRoom } from '../core-frame';
 import type { LightMixer } from '../moving-lights';
+import { keepScenes } from './keep-scenes';
+import { roomScenes } from './room-scenes';
+import { openScene } from './joined-rooms/open-scene';
+import type { RoomKeeper } from './joined-rooms/joined-rooms.type';
 import { burnsHere } from './burns-here';
 import { createJoinedRooms, joinsRooms } from './joined-rooms';
 import { carriedShare } from './carried-share';
@@ -13,7 +17,8 @@ import { toward } from './toward';
 const createLiveRoom = (renderer: ShadowRenderer, { mixer, arrival }: { mixer: LightMixer; arrival: Arrival }): LiveRoom => {
   const now: RoomState = { ...EMPTY_ROOM }, rooms = createJoinedRooms(renderer, arrival), shown = { strength: 0, lastTime: 0 };
 
-  const follow = roomBuilder(now, renderer, arrival);
+  const follow = roomBuilder(now, arrival), showScenes = keepScenes(renderer);
+  const opened: RoomKeeper['opened'] = { from: null, scene: null, mark: '' };
 
   const ease = (isShown: boolean, time: number): void => {
     const step = Math.min(LONGEST_STEP_MS, time - now.lastTime) * FADE_PER_MS;
@@ -51,6 +56,8 @@ const createLiveRoom = (renderer: ShadowRenderer, { mixer, arrival }: { mixer: L
       rooms.leave();
       const { core, time, view } = frame;
       follow(frame, room);
+      const scene = openScene(room, now.scene, opened);
+      showScenes(roomScenes({ before: now.before, scene }));
       const step = arrival.step(core, now.scene !== null, time);
       if (step === 'covers') {
         renderer.cover(view, core.mask);
@@ -61,7 +68,7 @@ const createLiveRoom = (renderer: ShadowRenderer, { mixer, arrival }: { mixer: L
       if (step === 'opens') now.strength = 1;
       if (!isReady || now.strength === 0) return false;
       const night = carriedShare(frame.project.rooms, room.index, hour);
-      renderer.render(roomFrame(frame, { room, hour, state: now, mixed: mixer.mix({ ...frame, night }) }));
+      renderer.render(roomFrame(frame, { room, hour, state: { ...now, scene }, mixed: mixer.mix({ ...frame, night }) }));
       return true;
     },
   };

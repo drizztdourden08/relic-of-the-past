@@ -14,7 +14,7 @@ const windowsOf = ({ seen: { home, shareAt }, keeper: { state }, daylight }: Lit
 
 const joinedRoomsScene = (window: Rect, rooms: readonly LitRoom[]): LightScene => {
   const pieces = rooms.flatMap((one) => {
-    const { room, home } = one.seen, own = openScene(one);
+    const { room, home } = one.seen, own = openScene(room, one.keeper.state.scene, one.keeper.opened);
     return own ? [{ area: room.index, home, scene: own }] : [];
   }), scene = joinedScene(window, pieces);
   return {

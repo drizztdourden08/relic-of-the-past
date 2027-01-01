@@ -11,6 +11,7 @@ const readCoreRoom = (heap: Uint8Array, at: HeaderReader): CoreRoom | null => {
   const words = (pointer: number, count: number): Uint16Array => new Uint16Array(heap.buffer, heap.byteOffset + pointer, count);
   const colors = words(at('cgram'), CGRAM_WORDS);
   return {
+    doorTypes: words(at('doorTypes'), 16), doorAddresses: words(at('doorAddresses'), 16), doorDirections: words(at('doorDirections'), 16),
     index, colors, darkness: at('darkness') / DARKEST,
     original: plain === 0 ? null : { data: heap.subarray(plain, plain + width * height * 4), width, height },
     isDark, hasCone: (light & ROOM_LIGHT.hasCone) !== 0, hasTorches: (light & ROOM_LIGHT.hasTorches) !== 0,

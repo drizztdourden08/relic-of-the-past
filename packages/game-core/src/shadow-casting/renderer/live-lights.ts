@@ -13,8 +13,8 @@ const strongestOf = (reached: readonly ReachedLight[]): ReachedLight[] => {
   return [...best.values()];
 };
 
-const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, picks, step, hour, sways }: LiveWish): LiveLights => {
-  const placed = placeLights(part, moving, hour, sways);
+const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, picks, step, hour }: LiveWish): LiveLights => {
+  const placed = placeLights(part, moving, hour);
   const bodies = part.place.casts.map((cast) => ({ cast, reached: reachedLights(part, cast, placed) }));
   picks.lights = strongestIds(strongestOf(bodies.flatMap(({ reached }) => reached)), SHADOW_LIGHTS[quality], (id) => picks.lights.has(id));
   const casting = [...picks.lights], fades = new Map<string, number>();

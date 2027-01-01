@@ -53,8 +53,19 @@ void main() {
     float shade = channel < 0 ? 0.0 : channel < 4 ? near[channel] : more[channel - 4];
     float share = u_colors[i].a > 0.5 ? -shade : 1.0 - shade;
     if (abs(share) < 0.004) continue;
-    float reach = u_lights[i].w * reachAhead(from.xy - u_lights[i].xy, u_ways[i].xy, u_ways[i].z);
-    sum += u_colors[i].rgb * share * lampShare(from, normal, u_lights[i].xyz, reach);
+    bool fixedLamp = u_colors[i].a > 0.5;
+    if (fixedLamp) share *= smoothstep(0.0, u_ways[i].y, land.y - u_ways[i].x);
+    float reach = u_lights[i].w * (fixedLamp ? 1.0 : reachAhead(from.xy - u_lights[i].xy, u_ways[i].xy, u_ways[i].z));
+    vec3 source = u_lights[i].xyz;
+    float lit;
+    if (fixedLamp && reach > 0.0) {
+      vec3 bakedFrom = from + vec3(floor(land) + 0.5 - land, 0.0);
+      lit = glowShare(bakedFrom, normal, source, reach) * underEaves(bakedFrom, normal, source);
+      if (lit > 0.0) lit *= open(bakedFrom, source, clamp(int(distance(source.xy, bakedFrom.xy)), 30, 90));
+    } else {
+      lit = lampShare(from, normal, source, reach);
+    }
+    sum += u_colors[i].rgb * share * lit;
   }
   o_live = vec4(sum * 0.25 + 0.5, breathAt(from, normal) * 0.5);
 }
