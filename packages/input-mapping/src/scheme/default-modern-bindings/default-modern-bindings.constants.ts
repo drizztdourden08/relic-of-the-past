@@ -23,7 +23,7 @@ const KEYBOARD_CORE_SOURCE: Record<CoreVerb, SnesButton> = {
   left: 'Left',
   right: 'Right',
   pause: 'Start',
-  map: 'X',
+  map: 'Select',
   confirm: 'A',
   cancel: 'B',
   prevScreen: 'L',

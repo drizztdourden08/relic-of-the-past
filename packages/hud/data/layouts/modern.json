@@ -8415,7 +8415,7 @@
     "choices": [{"id": "log-view", "values": [1, 0]}],
     "mapPresses": [{"on": "map", "act": {"do": "page", "to": "log"}}, {"on": "map", "act": {"do": "step-choice", "choice": "log-view", "to": 1}}],
     "start": "inventory",
-    "remember": true,
+    "remember": false,
     "roleButtons": true,
     "presses": [
       {"on": "map", "when": "(page_is_map == 0 or choice_log_view == 0) and carrying == 0 and bird_asked == 0 and (map_ready == 1 or world_ready == 1)", "act": {"do": "show-map"}, "hint": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}},
