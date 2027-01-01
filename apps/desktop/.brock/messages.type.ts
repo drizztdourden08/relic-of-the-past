@@ -13002,6 +13002,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:cancel-bird-travel.description': Record<never, never>;
     'settings-gameplay:allow-diving.label': Record<never, never>;
     'settings-gameplay:allow-diving.description': Record<never, never>;
+    'settings-gameplay:floor-switches.label': Record<never, never>;
+    'settings-gameplay:floor-switches.description': Record<never, never>;
     'settings-gameplay:walk-speed.label': Record<never, never>;
     'settings-gameplay:walk-speed.description': Record<never, never>;
     'settings-gameplay:walk-speed.normal': Record<never, never>;

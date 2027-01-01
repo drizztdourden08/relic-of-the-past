@@ -24,6 +24,7 @@ interface GameplaySettings {
   bugFixToggles?: Record<string, boolean>;
   archeryNeedsBow: boolean;
   extraDungeon: boolean;
+  quickFloorSwitches: boolean;
   wallmastersStayDefeated: boolean;
   groveGames: boolean;
   walkSpeed: number;

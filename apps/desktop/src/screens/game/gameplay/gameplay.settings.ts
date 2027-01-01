@@ -78,6 +78,7 @@ const sections: SectionDef[] = [
     id: 'movement', bundle: {},
     title: msg('settings-gameplay:section.movement.title'),
     items: [
+      { key: 'quickFloorSwitches', label: msg('settings-gameplay:floor-switches.label'), description: msg('settings-gameplay:floor-switches.description'), keywords: 'pressure plate floor switch movement pause shake shutters doors' },
       { key: 'walkSpeed', label: msg('settings-gameplay:walk-speed.label'), description: msg('settings-gameplay:walk-speed.description'), keywords: 'walk walking speed fast faster movement run 1.5x 2x' },
       { key: 'turnWhileDashing', label: msg('settings-gameplay:turn-while-dashing.label'), description: msg('settings-gameplay:turn-while-dashing.description'), keywords: 'dash turn pegasus boots direction' },
       { key: 'mirrorToDarkworld', label: msg('settings-gameplay:mirror-to-darkworld.label'), description: msg('settings-gameplay:mirror-to-darkworld.description'), keywords: 'mirror warp dark world light world' },

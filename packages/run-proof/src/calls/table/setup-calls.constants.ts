@@ -15,7 +15,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetBushShare', 'WasmSetCapacityBonus', 'WasmSetCapacityFixedLine', 'WasmSetCapacityGrantOverride', 'WasmSetCapacityPlanJump',
   'WasmSetCapacityProfile', 'WasmSetChestSlotOverride', 'WasmSetDeluxeEntrances', 'WasmSetDialogPacing', 'WasmSetDigSeconds', 'WasmSetDrop',
   'WasmSetDropChance', 'WasmSetDropOverride', 'WasmSetEnemyBurn', 'WasmSetEnemyHarm', 'WasmSetEnemyHealth', 'WasmSetEnemyKeyHolder', 'WasmSetExtraDungeonEnabled',
-  'WasmSetEnvironmentSpriteParts', 'WasmSetFeatures', 'WasmSetFeatures1', 'WasmSetFeatures2', 'WasmSetFlight', 'WasmSetFluteDigSpot', 'WasmSetFlyingTiles', 'WasmSetGateWord',
+  'WasmSetEnvironmentSpriteParts', 'WasmSetFeatures', 'WasmSetFeatures1', 'WasmSetFeatures2', 'WasmSetFloorSwitchFeedback', 'WasmSetFlight', 'WasmSetFluteDigSpot', 'WasmSetFlyingTiles', 'WasmSetGateWord',
   'WasmSetGroveBallRules', 'WasmSetGroveGames', 'WasmSetGrovePotRules', 'WasmSetGrovePrizeEvery', 'WasmSetHandheldOption', 'WasmSetHarmRules', 'WasmSetHostGateWord',
   'WasmSetJapaneseGraphic', 'WasmSetMazeFinds', 'WasmSetMazeMoves', 'WasmSetMazeRace', 'WasmSetMazeTiles', 'WasmSetMedallionGates',
   'WasmSetMinigameChests', 'WasmSetMinigameItem', 'WasmSetMinigameList', 'WasmSetMinigamePrices', 'WasmSetMinigamePrizeOverride',

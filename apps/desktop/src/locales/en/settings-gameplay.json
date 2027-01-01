@@ -64,6 +64,8 @@
   "cancel-bird-travel.description": "Cancel duck flight in progress by pressing the X button",
   "allow-diving.label": "Allow Diving with Flippers",
   "allow-diving.description": "Press B while swimming to duck under for a moment, out of reach of anything that would hit you.",
+  "floor-switches.label": "Keep moving on floor switches",
+  "floor-switches.description": "Pressure plates open or close their shutters as you walk. A small shake and the switch sound mark each press.",
   "walk-speed.label": "Walking Speed",
   "walk-speed.description": "How fast you walk. Dashing, swimming and the rest of the world keep their pace.",
   "walk-speed.normal": "Normal",

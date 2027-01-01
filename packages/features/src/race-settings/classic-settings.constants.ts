@@ -24,6 +24,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   environmentSpriteToggles: {},
   bugFixToggles: {},
   archeryNeedsBow: false,
+  quickFloorSwitches: false,
   wallmastersStayDefeated: false,
   groveGames: false,
   gbaRules: GBA_DEFAULTS.gbaRules,

@@ -22,6 +22,7 @@ const SETTING_RACE_GROUPS = {
   environmentSpriteToggles: 'picture',
   bugFixToggles: 'gameplay',
   archeryNeedsBow: 'gameplay',
+  quickFloorSwitches: 'gameplay',
   wallmastersStayDefeated: 'gameplay',
   groveGames: 'gameplay',
   gbaRules: 'gameplay',

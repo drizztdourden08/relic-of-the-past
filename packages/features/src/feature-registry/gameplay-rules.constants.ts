@@ -4,6 +4,19 @@ import type { FeatureDef } from '../feature.type';
 
 const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
   {
+    id: 'quickFloorSwitches',
+    label: msg('settings-gameplay:floor-switches.label'),
+    description: 'Pressure plate shutters update while the player keeps walking.',
+    userMessage: msg('settings-gameplay:floor-switches.description'),
+    group: 'Quality of life',
+    kind: 'host-event',
+    origin: 'relic',
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'wallmastersStayDefeated',
     label: msg('features:feature.wallmastersStayDefeated.label'),
     description:

@@ -65,6 +65,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   langEndingCredits: true,
   turnWhileDashing: false,
   allowDiving: false,
+  quickFloorSwitches: false,
   wallmastersStayDefeated: false,
   groveGames: false,
   walkSpeed: 1,

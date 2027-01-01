@@ -6,6 +6,7 @@ import { ONLINE_NOTICE_SETTING_KEYS } from './archipelago/online-notice-settings
 const LIVE_SETTING_KEYS = [
   'turnWhileDashing',
   'allowDiving',
+  'quickFloorSwitches',
   'wallmastersStayDefeated',
   'groveGames',
   'walkSpeed',

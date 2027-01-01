@@ -16,6 +16,7 @@ const pushFeatureWords = (mod: EmscriptenModule, settings: GameSettings): number
   callIfExported(() => mod.ccall('WasmSetFeatures1', null, ['number'], [features1]));
   callIfExported(() => mod.ccall('WasmSetFeatures2', null, ['number'], [features2]));
   callIfExported(() => mod.ccall('WasmSetGateWord', null, ['number', 'number'], [FEATURES3_GATE_WORD, buildFeatureWord3(settings)]));
+  callIfExported(() => mod.ccall('WasmSetFloorSwitchFeedback', null, ['number'], [Number(settings.quickFloorSwitches && !settings.vanillaSafe)]));
   const burn = !settings.vanillaSafe && picturePresetOf(settings) !== 'original';
   callIfExported(() => mod.ccall('WasmSetEnemyBurn', null, ['number'], [Number(burn)]));
   callIfExported(() => mod.ccall('WasmSetOriginalQuirks', null, ['number'], [buildOriginalQuirks(settings)]));
