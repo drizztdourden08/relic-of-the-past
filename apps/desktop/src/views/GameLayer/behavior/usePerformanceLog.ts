@@ -20,9 +20,11 @@ const location = (state: number, roomId: number, areaId: number, [x, y]: readonl
   const ui = useGameUIStore.getState();
   const indoor = Boolean(state & 0x10000);
   const map = { ...ui.map, isIndoors: indoor, roomIndex: roomId, overworldAreaIndex: areaId, linkX: x, linkY: y };
-  const screen = resolveCurrentScreen({ ...map, overworldScreenIndex: outdoorScreenOf(map) });
   const module = state & 255, submodule = (state >> 8) & 255;
-  return { mode: deriveUIMode(module, submodule, map.overworldScreenIndex), module, submodule, indoor, darkWorld: Boolean(state & 0x20000),
+  const mode = deriveUIMode(module, submodule, map.overworldScreenIndex);
+  if (mode === 'title' || mode === 'credits') return { mode, module, submodule };
+  const screen = resolveCurrentScreen({ ...map, overworldScreenIndex: outdoorScreenOf(map) });
+  return { mode, module, submodule, indoor, darkWorld: Boolean(state & 0x20000),
     roomId, areaId, x, y, screenId: screen?.id, screenName: screen?.name };
 };
 
