@@ -8,7 +8,8 @@ const buildBugFixSection = (): SectionDef => {
   const groups = BUNDLE_GROUPS.map((g) => ({
     id: g.id,
     title: g.title,
-    items: BUNDLE_FIXES.filter((f) => f.bundleOrigin === g.origin).map((f) => ({
+    bundle: {},
+    items: BUNDLE_FIXES.filter((f) => f.bundleOrigin === g.origin && f.id !== 'environmentSprites').map((f) => ({
       key: f.id,
       label: f.label,
       description: f.userMessage,
