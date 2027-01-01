@@ -88,16 +88,18 @@ static void FindCorners(int area, const uint16 *map, int across, int down) {
   }
 }
 
-static bool IsWay(int x) {
-  static const uint8 kWays[] = {12, 48, 114};
-  for (size_t i = 0; i < countof(kWays); i++)
-    if (x == kWays[i] || x + 1 == kWays[i]) return true;
-  return false;
+// The three south passages meet between mirrored tree edges, two tiles wide.
+// Continue both edges through the seam at the same height as the adjoining crowns.
+static uint16 CrownAtWay(int x, int row) {
+  static const uint8 ways[] = {12, 48, 114};
+  static const uint16 edges[kCrown_Rows] = {0, 0x300e, 0x300f, 0x301f};
+  for (size_t i = 0; i < countof(ways); i++) {
+    if (x == ways[i]) return edges[row];
+    if (x + 1 == ways[i]) return edges[row] ? edges[row] | 0x4000 : 0;
+  }
+  return 0xffff;
 }
 
-// The trees below the two woods begin with the lower half of their crowns. The upper half stands in the woods, in front
-// of the last trees there. The ways between the areas stay open, two columns wide, so nobody is hidden for longer than in
-// the game.
 static void FindCrowns(const uint16 *map, int across, int down) {
   static const uint16 kCrown[kCrown_Rows][kCrown_Width] = {
     {0x3013, 0x3014, 0x3015, 0x7015, 0x7014, 0x7013}, {0x3000, 0x3001, 0x3002, 0x7002, 0x7001, 0x7000},
@@ -106,7 +108,22 @@ static void FindCrowns(const uint16 *map, int across, int down) {
   if (across < kSeam_Side || down < kSeam_Side) return;
   for (int i = 0; i < kCrown_Rows * kSeam_Side; i++) {
     const int x = i % kSeam_Side, y = kSeam_Side - kCrown_Rows + i / kSeam_Side, cell = y * kSeam_Side + x;
-    if (!IsTaken(cell) && !IsWay(x)) Add(cell, map[y * across + x], kCrown[i / kSeam_Side][x % kCrown_Width], -1);
+    if (IsTaken(cell)) continue;
+    const int row = i / kSeam_Side;
+    const uint16 edge = CrownAtWay(x, row);
+    if (!edge) continue;
+    const uint16 before = map[y * across + x];
+    const uint16 word = edge == 0xffff ? kCrown[row][x % kCrown_Width] : edge;
+    if (row == 0 && edge == 0xffff) {
+      // The original top tiles include a backdrop. Lay their transparent silhouettes over
+      // the actual last row of forest so the treetops behind them continue to the outline.
+      const uint16 crown = (uint16)(word + (0x3c - 0x13));
+      const SeamPiece piece = {(uint16)cell, before, crown, before};
+      const int laid = LaidFor(&piece);
+      Add(cell, before, laid >= 0 ? crown : word, laid);
+    } else {
+      Add(cell, before, word, -1);
+    }
   }
 }
 
@@ -195,6 +212,11 @@ void SeamLaid_Compose(int laid, const uint16 *pictures, uint8 *out) {
     if (out[i] != 0) continue;
     const uint8 behind = CorrectedTiles_Pixel(pictures, ground, x, y);
     const uint16 color = behind != 0 ? main_palette_buffer[ground_row * kColorsInRow + behind] : main_palette_buffer[0];
-    out[i] = NearestIn(row, color) | kCorrected_Behind;
+    // A neighboring crown shares this palette. Keep its precise foliage colors and
+    // keep it out of the terrain classifier, which replaces marked backdrop pixels.
+    if ((ground & kNumberMask) < 0x40 && row == ground_row)
+      out[i] = behind;
+    else
+      out[i] = NearestIn(row, color) | kCorrected_Behind;
   }
 }
