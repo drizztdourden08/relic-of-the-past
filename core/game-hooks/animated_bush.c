@@ -1,28 +1,7 @@
 /* @layer core-game-hooks @kind native */
-// An original fan of narrow leaves. Only the upper leaves lean, keeping the stem rooted during the cycle.
 #include "game_hooks_internal.h"
 #include "animated_bush.h"
 #include "corrected_tiles.h"
-#include "handheld/looks.h"
-
-static const char kLeaves[16][17] = {
-  "................",
-  ".......44.......",
-  "..34...354......",
-  "...543.254..44..",
-  "...2543254.453..",
-  ".43.254254453...",
-  ".354.2543443.34.",
-  "..354.254334453.",
-  ".2.354.3544532..",
-  ".332254343532...",
-  "..2333434332344.",
-  "...23334334453..",
-  "....223334532...",
-  ".....2223322....",
-  "......12121.....",
-  ".......111......",
-};
 
 // Each listed tile word occurs only in its bush block of the supplied light or dark overworld tileset.
 int BushQuarter(uint16 word) {
@@ -32,15 +11,26 @@ int BushQuarter(uint16 word) {
   return -1;
 }
 
-void BushPixels(int quarter, int tick, bool held, uint8 *out) {
-  static const int8 breeze[] = {0, 1, 1, 0, 0, -1, -1, 0};
-  static const uint8 ground[] = {0, 9, 14, 15, 11, 12};
-  static const uint8 carried[] = {0, 9, 11, 12, 15, 14};
+int BushBend(int x, int y, int dx, int dy, int direction, int tick) {
+  static const int8 wind[] = {0, 1, 0, -1};
+  const int horizontal = (direction & 1) - ((direction >> 1) & 1);
+  const int vertical = ((direction >> 2) & 1) - ((direction >> 3) & 1);
+  if ((horizontal || vertical) && abs(dx) <= 18 && abs(dy) <= 17 &&
+      dx * horizontal + dy * vertical >= -4) {
+    if (horizontal) return horizontal * 2;
+    return dx < 0 ? -2 : 2;
+  }
+  return wind[((tick >> 4) + x / 2 + y / 4) & 3];
+}
+
+void BushGroundPixels(const uint16 *pictures, uint16 word, int bend, uint8 *out) {
+  const int quarter = BushQuarter(word);
+  const uint16 source = word & ~0x4000;
   for (int i = 0; i < 64; i++) {
     const int y = (quarter >> 1) * 8 + i / 8;
-    int phase = ((tick >> 3) + (y < 5 ? 1 : 0)) & 7;
-    const int x = (quarter & 1) * 8 + i % 8 - (y < 9 ? breeze[phase] : 0);
-    const char pixel = x >= 0 && x < 16 ? kLeaves[y][x] : '.';
-    out[i] = pixel == '.' ? 0 : (held ? carried : ground)[pixel - '0'];
+    const int shift = abs(bend) == 2 ? (y < 5 ? bend : y < 10 ? bend / 2 : 0) : (y < 6 ? bend : 0);
+    const int x = IntMin(15, IntMax(0, (quarter & 1) * 8 + i % 8 - shift));
+    const uint16 half = source | (x >= 8 ? 0x4000 : 0);
+    out[i] = CorrectedTiles_Pixel(pictures, half, x & 7, y & 7);
   }
 }

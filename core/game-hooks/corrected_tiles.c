@@ -4,7 +4,6 @@
 #include "corrected_tiles.h"
 #include "corrected_tiles_table.h"
 #include "seam_pieces.h"
-#include "animated_bush.h"
 #include "shown_area.h"
 
 enum {
@@ -58,7 +57,7 @@ bool CorrectedTiles_On(void) { return WasmCorrectsSprites() && !player_is_indoor
 
 bool CorrectedTiles_MayBeWrong(uint16 word) {
   const int number = word & kNumberMask;
-  return ((s_sprite_parts & 16) && BushQuarter(word) >= 0) || number < kTreeTiles || number == kEdgeWithShade || number == kEdgeWithRoot || number == kShade || number == kShadeAtFoot;
+  return number < kTreeTiles || number == kEdgeWithShade || number == kEdgeWithRoot || number == kShade || number == kShadeAtFoot;
 }
 
 static uint16 NeighborOf(uint16 word, int side, const TilesAround *around) {
@@ -70,10 +69,6 @@ static uint16 NeighborOf(uint16 word, int side, const TilesAround *around) {
 }
 
 int CorrectedTiles_Find(uint16 word, const TilesAround *around) {
-  if (s_sprite_parts & 16) {
-    int quarter = BushQuarter(word);
-    if (quarter >= 0) return kCorrected_Bush + quarter;
-  }
   for (int i = 0; i < kCorrected_Rows; i++) {
     const CorrectedRow *row = &kCorrectedRows[i];
     if (row->word != word || NeighborOf(word, row->side, around) != row->neighbor) continue;
@@ -86,7 +81,6 @@ int CorrectedTiles_Find(uint16 word, const TilesAround *around) {
 }
 
 uint16 CorrectedTiles_Word(int row) {
-  if (row >= kCorrected_Bush) return 0x0c00;
   return row < kCorrected_Rows ? kCorrectedRows[row].object : SeamLaid_Word(row - kCorrected_Rows); }
 
 bool CorrectedTiles_IsWhole(int row) { return row < kCorrected_Rows && kCorrectedRows[row].ground == 0; }
@@ -149,10 +143,6 @@ static void ScallopShade(const CorrectedRow *row, const uint16 *pictures, uint8 
 }
 
 void CorrectedTiles_Compose(int index, const uint16 *pictures, uint8 *out) {
-  if (index >= kCorrected_Bush) {
-    BushPixels(index - kCorrected_Bush, 0, false, out);
-    return;
-  }
   if (index >= kCorrected_Rows) {
     SeamLaid_Compose(index - kCorrected_Rows, pictures, out);
     return;

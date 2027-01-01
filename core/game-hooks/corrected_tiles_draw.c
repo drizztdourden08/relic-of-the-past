@@ -77,10 +77,36 @@ static void LayBorder(const TileMap *map) {
   }
 }
 
-static void FindPlaces(const TileMap *map) {
+static int BushRow(const TileMap *map, uint16 word, int quarter, int x, int y, int hero_x, int hero_y, int direction) {
+  const int bx = x - (quarter & 1), by = y - (quarter >> 1);
+  int dx = bx * 8 + 8 - hero_x, dy = by * 8 + 8 - hero_y;
+  if (!map->is_world) {
+    const int w = map->across * 8, h = map->down * 8;
+    dx = ((dx + w / 2) & (w - 1)) - w / 2;
+    dy = ((dy + h / 2) & (h - 1)) - h / 2;
+  }
+  const int bend = BushBend(bx, by, dx, dy, direction, frame_counter);
+  if (!bend || (quarter >= 2 && abs(bend) < 2)) return kNoRow;
+  const int family = (word & 0x3ff) == 0x183 || (word & 0x3ff) == 0x193;
+  const int pose = bend < 0 ? bend + 2 : bend + 1;
+  return kCorrected_Bush + family * 16 + pose * 4 + quarter;
+}
+
+static void FindPlaces(const TileMap *map, const BgLayer *layer) {
+  const bool bushes = (WasmEnvironmentSpriteParts() & 16) != 0;
+  const int hero_x = link_x_coord + 8 + (map->is_world ? layer->worldOffX - (BG2HOFS_copy2 & ~0x3ff) : 0);
+  const int hero_y = link_y_coord + 12 + (map->is_world ? layer->worldOffY - (BG2VOFS_copy2 & ~0x3ff) : 0);
+  const int direction = (main_module_index == MODULE_OVERWORLD || main_module_index == MODULE_OVERWORLD_SPECIAL_AREA) &&
+                        submodule_index == 0 ? joypad1H_last & 15 : 0;
   for (int y = 0; y < map->down; y++) {
     for (int x = 0; x < map->across; x++) {
       uint16 *word = WordAt(map, x, y);
+      const int quarter = bushes ? BushQuarter(*word) : -1;
+      if (quarter >= 0) {
+        const int row = BushRow(map, *word, quarter, x, y, hero_x, hero_y, direction);
+        if (row >= 0 && s_place_count < kCorrected_MaxPlaces) s_places[s_place_count++] = (Place){word, *word, row};
+        continue;
+      }
       if (!CorrectedTiles_MayBeWrong(*word)) continue;
       const TilesAround around = {Look(map, x, y - 1), Look(map, x, y + 1), Look(map, x - 1, y), Look(map, x + 1, y)};
       const int row = CorrectedTiles_Find(*word, &around);
@@ -115,13 +141,16 @@ static void WriteTile(uint16 *tile, const uint8 *pixels) {
 }
 
 // The word that shows a row in this frame, or 0 with every tile in use: then the game's own stays.
-static uint16 LayRow(uint16 *pictures, int row) {
+static uint16 LayRow(uint16 *pictures, int row, uint16 before) {
   if (CorrectedTiles_IsWhole(row)) return CorrectedTiles_Word(row);
   if (s_number[row] == 0) {
     const int number = FreeTile();
     if (number == 0) return 0;
     uint8 pixels[kCorrected_Pixels];
-    if (row >= kCorrected_Bush) BushPixels(row - kCorrected_Bush, frame_counter, false, pixels);
+    if (row >= kCorrected_Bush) {
+      const int pose = ((row - kCorrected_Bush) / 4) & 3;
+      BushGroundPixels(pictures, before, pose < 2 ? pose - 2 : pose - 1, pixels);
+    }
     else CorrectedTiles_Compose(row, pictures, pixels);
     KeptTile *kept = &s_kept[s_kept_count++];
     kept->at = &pictures[number * kCorrected_TileWords];
@@ -130,7 +159,7 @@ static uint16 LayRow(uint16 *pictures, int row) {
     s_is_used[number] = true;
     s_number[row] = (uint16)number;
   }
-  return (CorrectedTiles_Word(row) & kPriorityAndPalette) | s_number[row];
+  return ((row >= kCorrected_Bush ? before : CorrectedTiles_Word(row)) & kPriorityAndPalette) | s_number[row];
 }
 
 // The tiles the objects are laid together from are read and not shown, so they must stay too.
@@ -149,13 +178,13 @@ void GameHook_CorrectedTilesBegin(Ppu *ppu) {
   if ((!CorrectedTiles_On() && !SeamPieces_On()) || ppu->forcedBlank || ppu->mode == 7) return;
   const TileMap map = MapOf(ppu, &ppu->bgLayer[1]);
   LayBorder(&map);
-  if (CorrectedTiles_On()) FindPlaces(&map);
+  if (CorrectedTiles_On()) FindPlaces(&map, &ppu->bgLayer[1]);
   if (s_place_count == 0) return;
   MarkAllUsed(ppu);
   memset(s_number, 0, sizeof(s_number));
   for (int i = 0; i < s_place_count; i++) {
     if (s_places[i].row == kNoRow) continue;
-    const uint16 word = LayRow(&ppu->vram[ppu->bgLayer[1].tileAdr], s_places[i].row);
+    const uint16 word = LayRow(&ppu->vram[ppu->bgLayer[1].tileAdr], s_places[i].row, s_places[i].before);
     if (word != 0) *s_places[i].word = word;
   }
 }
