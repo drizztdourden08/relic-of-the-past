@@ -21,7 +21,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetMinigameChests', 'WasmSetMinigameItem', 'WasmSetMinigameList', 'WasmSetMinigamePrices', 'WasmSetMinigamePrizeOverride',
   'WasmSetModHooks', 'WasmSetModAnswers', 'WasmSetModEnemies', 'WasmSetModItems', 'WasmSetModLines', 'WasmSetModPeople', 'WasmSetModRooms', 'WasmSetModSprite', 'WasmSetModTable',
   'WasmSetNpcGrantOverride', 'WasmSetNpcGrantSpriteOverride', 'WasmSetOneHit', 'WasmSetOpenStart', 'WasmSetOpenWorld', 'WasmSetOriginalQuirks',
-  'WasmSetPalaceGateOpen', 'WasmSetPlayTogether', 'WasmSetPondAwardMessage', 'WasmSetPondClosedMessage', 'WasmSetPondDemandLines',
+  'WasmSetPalaceGateOpen', 'WasmSetPerformanceLogging', 'WasmSetPlayTogether', 'WasmSetPondAwardMessage', 'WasmSetPondClosedMessage', 'WasmSetPondDemandLines',
   'WasmSetPondPrize', 'WasmSetPondThrow', 'WasmSetProgressiveIndependent', 'WasmSetProgressiveTiers', 'WasmSetRetroBow', 'WasmSetRetroShelf',
   'WasmSetRiddleItem', 'WasmSetRiddleTeaches', 'WasmSetRoomPatches', 'WasmSetRunClock', 'WasmSetSeedGoal', 'WasmSetSellerPrices', 'WasmSetShopDigitTile', 'WasmSetShopSlotOverride',
   'WasmSetSpriteReplaceTable', 'WasmSetStandingOverride', 'WasmSetStartAmmo', 'WasmSetStartRupees', 'WasmSetTellers', 'WasmSetThiefTakes',

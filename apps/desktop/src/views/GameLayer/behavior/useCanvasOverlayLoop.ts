@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
 import { forgetBuilds } from '@rotp/game-core';
+import { performanceOverlays } from './performance-overlays';
 import { needsPicture } from './needs-picture';
 import { openArrival } from './open-arrival';
 import { openingTurn } from './opening-turn';
@@ -49,7 +50,9 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
         }
         if (state === 'ready' && (!effect || needsPicture(time))) {
           rendererRef.current = renderer;
+          const began = performanceOverlays.start();
           onFrame({ renderer, gameCanvas, fxCanvas, time });
+          performanceOverlays.end(effect ?? 'picture', began);
         }
         if (isLast) timer = setTimeout(() => { rafId = requestAnimationFrame(loop); }, 0);
         else rafId = requestAnimationFrame(loop);

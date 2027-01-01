@@ -104,7 +104,17 @@ void DrawGameFrame(void) {
 // ---------------------------------------------------------------------------
 // Frame callback for emscripten_set_main_loop
 // ---------------------------------------------------------------------------
+static bool performance_logging;
+static double last_presented;
+
+EMSCRIPTEN_KEEPALIVE void WasmSetPerformanceLogging(int enabled) {
+  performance_logging = enabled != 0;
+  last_presented = 0;
+}
+
 static void MainFrameCallback(void) {
+  double start = performance_logging ? emscripten_get_now() : 0;
+  if (g_paused) last_presented = 0;
   PaceTimerTick();
 
   // Apply deferred sub-volumes once the player/DSP are initialized
@@ -166,6 +176,7 @@ static void MainFrameCallback(void) {
   // More than one step happens when the display refreshes slower than the game runs, or while
   // turbo is held; the intermediate states are simulated but never drawn, which keeps the owed
   // speed without rendering frames nobody sees.
+  double simulation_start = performance_logging ? emscripten_get_now() : 0;
   int inputs = FileSelectHost_Input(g_input1_state);
   Replay_NoteTick(inputs, steps);
   for (int i = 0; i < steps; i++) {
@@ -175,8 +186,21 @@ static void MainFrameCallback(void) {
     Replay_AfterStep(i == steps - 1 && SdlRenderer_IsReady());
   }
 
+  double draw_start = performance_logging ? emscripten_get_now() : 0;
   DrawGameFrame();
   Replay_EndTick();
+  if (performance_logging && !g_paused && SdlRenderer_IsReady()) {
+    double end = emscripten_get_now();
+    int state = main_module_index | (submodule_index << 8) | (!!player_is_indoors << 16)
+              | (!!savegame_is_darkworld << 17);
+    EM_ASM({
+      if (Module.onPerformanceFrame)
+        Module.onPerformanceFrame($0,$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11);
+    }, end, last_presented ? end - last_presented : 0, draw_start - simulation_start,
+       end - draw_start, end - start, g_frames_run, steps, state, dungeon_room_index,
+       overworld_area_index, link_x_coord, link_y_coord);
+    last_presented = end;
+  }
 }
 
 // ---------------------------------------------------------------------------
