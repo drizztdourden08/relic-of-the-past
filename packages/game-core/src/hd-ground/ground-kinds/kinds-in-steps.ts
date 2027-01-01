@@ -26,7 +26,7 @@ const draftInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround 
   };
 };
 
-const copiedFromCore = (tiles: AreaTiles): AreaTiles => ({ ...tiles, words: tiles.words.slice(), vram: tiles.vram.slice(), cgram: tiles.cgram.slice(), corrected: copiedCorrected(tiles.corrected) });
+const copiedFromCore = (tiles: AreaTiles): AreaTiles => ({ ...tiles, words: tiles.words.slice(), vram: tiles.vram.slice(), cgram: tiles.cgram.slice(), attributes: tiles.attributes.slice(), withoutShadows: tiles.withoutShadows?.slice() ?? null, corrected: copiedCorrected(tiles.corrected) });
 
 const kindsInSteps = (tiles: AreaTiles, parts: GroundParts, around: KindsAround | null = null): (() => GroundKinds | null) => {
   const nextDraft = draftInSteps(copiedFromCore(tiles), parts, around), makers = [layLooks, cleanGround, joinLand, partThings, laySurfaces];

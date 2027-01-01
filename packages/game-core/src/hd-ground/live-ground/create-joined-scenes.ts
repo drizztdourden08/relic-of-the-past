@@ -7,8 +7,8 @@ import { createJoinedGround } from './create-joined-ground';
 import { createJoinedRoomGround } from './create-joined-room-ground';
 import type { GroundLives, GroundLook, JoinedScenes } from './live-ground.type';
 
-const createJoinedScenes = ({ cuts, lifeAt, spikesAt, bladesAt }: GroundLives): JoinedScenes => {
-  const lands = createJoinedGround(), rooms = createJoinedRoomGround();
+const createJoinedScenes = ({ store, cuts, lifeAt, spikesAt, bladesAt }: GroundLives): JoinedScenes => {
+  const lands = createJoinedGround(store), rooms = createJoinedRoomGround();
 
   const rest = (): void => {
     lands.rest();
@@ -28,12 +28,12 @@ const createJoinedScenes = ({ cuts, lifeAt, spikesAt, bladesAt }: GroundLives): 
 
   const inside = (wanted: GroundLook, key: number): GroundScene => {
     const joined = rooms.follow(wanted), { parts } = joined;
-    return { ...shared(wanted), joined, shade: NO_SHADE, spikes: spikesAt(wanted, parts), blades: bladesAt(wanted, parts.find((part) => part.key === key)) };
+    return { ...shared(wanted), joined, exit: lands.warmExit(wanted), shade: NO_SHADE, spikes: spikesAt(wanted, parts), blades: bladesAt(wanted, parts.find((part) => part.key === key)) };
   };
 
   return {
     rest,
-    prepare: lands.prepare,
+    prepare: (wanted) => ({ ...shared(wanted), joined: lands.follow(wanted).joined, isPreparing: true, shade: NO_SHADE, spikes: null, blades: null }),
     follow: (wanted, { isRoom, key }) => {
       if (isRoom && joinsRooms()) return inside(wanted, key);
       if (!isRoom && joinsLands(wanted.core.mainModule, lands.isShown())) return outside(wanted);

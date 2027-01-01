@@ -49,7 +49,9 @@ enum { kNext_Tiles,
        kNext_Words };
 enum { kList_Count,
        kList_Areas,
-       kList_Words = kList_Areas + kWays };
+       kList_CenterX = kList_Areas + kWays,
+       kList_CenterY,
+       kList_Words };
 
 static int32 s_list[kList_Words];
 static uint8 s_ram[sizeof(g_ram)];
@@ -121,9 +123,17 @@ static void Insert(Side side) {
 // seed has moved leads elsewhere; then the host is late, not wrong.
 static int AreaOutside(void) {
   const int room = dungeon_room_index;
-  if (room != kHouse && room >= kFirstPlainRoom && room < kFirstSpecialRoom) return overworld_area_index_exit;
+  if (room != kHouse && room >= kFirstPlainRoom && room < kFirstSpecialRoom) {
+    s_list[kList_CenterX] = (int16)BG2HOFS_copy2_exit + 128;
+    s_list[kList_CenterY] = (int16)BG2VOFS_copy2_exit + 112;
+    return overworld_area_index_exit;
+  }
   for (int k = (int)(kExitDataRooms_SIZE / sizeof(uint16)) - 1; k >= 0; k--)
-    if (kExitDataRooms[k] == room) return kExitData_ScreenIndex[k];
+    if (kExitDataRooms[k] == room) {
+      s_list[kList_CenterX] = (int16)kExitData_ScrollX[k] + 128;
+      s_list[kList_CenterY] = (int16)kExitData_ScrollY[k] + 112;
+      return kExitData_ScreenIndex[k];
+    }
   return -1;
 }
 
@@ -138,6 +148,7 @@ static int ListOne(int area) {
 EMSCRIPTEN_KEEPALIVE
 int WasmNextLands(void) {
   s_list[kList_Count] = 0;
+  s_list[kList_CenterX] = s_list[kList_CenterY] = -1;
   if (IsInRoom()) return ListOne(AreaOutside());
   if (IsChoosingFlight()) return ListOne(kBirdTravel_ScreenIndex[birdtravel_var1[0] & (kBirdLandings - 1)]);
   if (!IsOutdoors()) return (int)(uintptr_t)s_list;

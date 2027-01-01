@@ -69,7 +69,7 @@ interface GroundStore {
 }
 
 interface JoinedGrounds {
-  prepare: (look: GroundLook) => void;
+  warmExit: (look: GroundLook) => JoinedGround | undefined;
   isShown: () => boolean;
   follow: (look: GroundLook) => { joined: JoinedGround; cut: readonly CutSpot[]; home: readonly [x: number, y: number] };
   rest: () => void;
@@ -81,13 +81,15 @@ interface JoinedRoomGrounds {
 }
 
 interface GroundLives {
+  store: GroundStore;
   cuts: Cuts;
   lifeAt: (look: GroundLook) => GroundLife;
   spikesAt: (look: GroundLook, shown: readonly GroundPlace[]) => SpikeScene | null;
   bladesAt: (look: GroundLook, place: GroundPlace | undefined) => BladeScene | null;
 }
 
-interface JoinedScenes extends Pick<JoinedGrounds, 'prepare' | 'rest'> {
+interface JoinedScenes extends Pick<JoinedGrounds, 'rest'> {
+  prepare: (look: GroundLook) => GroundScene;
   follow: (look: GroundLook, land: Pick<LandNow, 'isRoom' | 'key'>) => GroundScene | null;
 }
 

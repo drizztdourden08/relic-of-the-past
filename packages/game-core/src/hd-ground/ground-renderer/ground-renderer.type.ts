@@ -15,6 +15,8 @@ import type { Press } from '../ground-sway';
 
 interface GroundScene {
   joined?: JoinedGround;
+  exit?: JoinedGround;
+  isPreparing?: boolean;
   shown: readonly GroundPlace[];
   ahead: readonly GroundPlace[];
   mask: FrameMask;
