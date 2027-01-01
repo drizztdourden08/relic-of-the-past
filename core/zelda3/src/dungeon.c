@@ -2333,12 +2333,7 @@ void Sprite_HandlePushedBlocks_One(int i) {
   x -= BG2HOFS_copy2;
 
   if (pushedblocks_some_index < 3) {
-    uint8 *oam = &g_ram[oam_cur_ptr];
-    oam[0] = x;
-    oam[1] = y;
-    oam[2] = 12;
-    oam[3] = 0x20;
-    g_ram[oam_ext_cur_ptr] = 2;
+    SetPushBlockOam(GetOamCurPtr(), x, y, 12);
   }
 }
 

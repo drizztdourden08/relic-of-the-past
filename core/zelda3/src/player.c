@@ -6375,7 +6375,7 @@ void Sprite_Dungeon_DrawSinglePushBlock(int j) {  // 87f0d9
   x -= BG2HOFS_copy2;
   uint8 ch = kPushedblock_Char[kPushedBlock_Tab1[pushedblocks_some_index]];
   if (ch != 0xff)
-    SetOamPlain(oam, x, y, ch, 0x20, 2);
+    SetPushBlockOam(oam, x, y, ch);
 }
 
 void Link_Initialize() {  // 87f13c

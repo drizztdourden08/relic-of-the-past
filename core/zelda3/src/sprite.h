@@ -179,6 +179,14 @@ static inline void SetOamPlain(OamEnt *oam, uint8 x, uint8 y, uint8 charnum, uin
   GameHook_OamByItsSprite(oam, true);
 }
 
+// The first push frame and the ongoing slide both have full camera-relative coordinates.
+static inline void SetPushBlockOam(OamEnt *oam, int x, int y, uint8 tile) {
+  if (g_oam_wide_budget || g_oam_tall_budget)
+    SetOamHelper0(oam, (uint16)x, (uint16)y, tile, 0x20, 2);
+  else
+    SetOamPlain(oam, (uint8)x, (uint8)y, tile, 0x20, 2);
+}
+
 // Wraps SetOamPlain for the garnish draw handlers (W-01), which call SetOamPlain directly today and so
 // truncate screen X to 8 bits. Off, this is exactly SetOamPlain. On, it routes X through the same 9-bit /
 // high-X path OamSetX already gives every other OAM helper, while keeping Y/charnum/flags/ext semantics
