@@ -7,7 +7,7 @@ export { lightJoined } from './light-joined';
 export { panePlaces } from './pane-places';
 export { seenOf } from './seen-of';
 export { dropSpares } from './drop-spares';
-export { IDLE_PICTURES } from './joined-slot.constants';
+export { BAND_PX, IDLE_PICTURES } from './joined-slot.constants';
 export { prepareJoined } from './prepare-joined';
 export { releaseSlot } from './release-slot';
 export { setJoined } from './set-joined';

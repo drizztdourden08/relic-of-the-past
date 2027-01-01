@@ -34,17 +34,21 @@ const openAnew = (gl: WebGL2RenderingContext, slot: JoinedSlot, { scene: { width
 const moveOver = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLand): Rect | null => {
   const { window, scene } = land;
   const whole = wholeOf(scene), before = slot.window, { sources } = slot;
-  if (!sources || !before || sources.surface.width !== scene.width || sources.surface.height !== scene.height || !canCopyHeights(gl)) {
+  if (!sources || !before || sources.surface.width !== scene.width || sources.surface.height !== scene.height) {
     openAnew(gl, slot, land);
     return null;
   }
   const across = window.left - before.left, down = window.top - before.top;
   if (across === 0 && down === 0) return whole;
+  if (!canCopyHeights(gl)) {
+    openAnew(gl, slot, land);
+    return null;
+  }
   showSources(gl, slot, moveSources(gl, slot, sources, [across, down]));
   moveBaked(gl, slot, [across, down], whole);
   slot.laid = slot.laid.map((piece) => ({ ...piece, left: piece.left - across, top: piece.top - down }));
   slot.ahead = null;
-  slot.changed = [];
+  slot.changed = slot.changed.map((part) => rectMoved(part, -across, -down));
   slot.waiting = slot.waiting.flatMap((part) => rectShared(rectMoved(part, -across, -down), whole) ?? []);
   return rectShared(whole, { left: -across, top: -down, right: whole.right - across, bottom: whole.bottom - down });
 };
@@ -52,15 +56,16 @@ const moveOver = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLand
 const setJoined = (gl: WebGL2RenderingContext, slot: JoinedSlot, land: JoinedLand): void => {
   const pieces = land.scene.pieces ?? [], whole = wholeOf(land.scene), kept = moveOver(gl, slot, land), { sources } = slot;
   if (!sources) return;
-  const fresh = pieces.filter((piece) => !isLaid(slot.laid, piece));
-  noteChange(slot, sourceLayers(sources));
-  for (const piece of pieces) for (const part of fresh.includes(piece) ? [whole] : rectsWithout(whole, kept)) layPiece(gl, sources, piece, part);
+  const fresh = pieces.filter((piece) => !isLaid(slot.laid, piece)), strips = rectsWithout(whole, kept);
+  const uploaded = fresh.length + strips.length > 0;
+  if (uploaded) noteChange(slot, sourceLayers(sources));
+  for (const piece of pieces) for (const part of fresh.includes(piece) ? [whole] : strips) layPiece(gl, sources, piece, part);
   if (kept) slot.changed = [...slot.changed, ...fresh.map(rectOf)];
   layPanes(gl, slot, pieces);
   Object.assign(slot, { scene: land.scene, window: land.window, laid: pieces });
   slot.lit.lamps = null;
   slot.baked.beams = '';
-  if (!sources.glass) return;
+  if (!uploaded || !sources.glass) return;
   gl.bindTexture(gl.TEXTURE_2D, sources.glass.texture);
   gl.generateMipmap(gl.TEXTURE_2D);
 };

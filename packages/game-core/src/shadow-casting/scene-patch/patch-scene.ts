@@ -5,6 +5,7 @@ import type { BuiltFrom, LightScene } from '../height-scene';
 import { drawPart } from './draw-part';
 import { inPixels } from './in-pixels';
 import { isMeeting } from './is-meeting';
+import { objectBox } from './object-box';
 import { pasteValues } from './paste-values';
 import { patchLights } from './patch-lights';
 import { planPatch } from './plan-patch';
@@ -31,14 +32,27 @@ const keepsGround = ({ isRimmed, base }: BuiltFrom, { project, screen, area, cha
 const patchScene = ({ project, screen, scene, area, changed }: PatchInput): ScenePatch | null => {
   const built = sceneMemory.get(scene);
   if (!built || changed.length === 0 || !keepsGround(built, { project, screen, area, changed })) return null;
-  const objects = screenObjects(project, screen, area), plan = planPatch(area, changed, built.objects, objects);
+  let objects = screenObjects(project, screen, area);
+  if (built.isRimmed) {
+    const cells = changed.map((cell) => ({ left: cell % area.cols, top: Math.floor(cell / area.cols) }));
+    const touched = (found: typeof objects[number]): boolean => {
+      const box = objectBox(found);
+      return cells.some(({ left, top }) => left >= box.left && left < box.right && top >= box.top && top < box.bottom);
+    };
+    if (cells.some(({ left, top }) => left === 0 || top === 0 || left === area.cols - 1 || top === area.rows - 1)) return null;
+    if (built.objects.some((found) => touched(found) && (found.isCovered === true || found.x < 0 || found.y < 0 ||
+      found.x + found.object.cols * TILE_PX > area.width || found.y + found.object.rows * TILE_PX > area.height))) return null;
+    const foot = ({ y, object }: typeof objects[number]): number => y + object.rows * TILE_PX;
+    objects = [...built.objects.filter((found) => !touched(found)), ...objects.filter(touched)].sort((a, b) => foot(a) - foot(b));
+  }
+  const plan = planPatch(area, changed, built.objects, objects);
   const hasBridge = (crop: TileBox): boolean => (screen.bridges ?? []).some(({ x, y, width, height }) => isMeeting(crop, { left: x, top: y, right: x + width, bottom: y + height }));
   if (!plan || hasBridge(plan.crop) || hasSky(scene, plan.crop)) return null;
   const part = drawPart({ project, screen, area, base: built.base }, plan);
   const { raw, lamps, panes } = patchLights({ ...built, scene }, { screen, area, objects }, part, plan);
   pasteScene(scene, part.scene, plan);
   const next = { ...scene, lamps, panes, highest: Math.max(scene.highest, part.scene.highest) };
-  sceneMemory.set(next, { objects, base: built.base, lamps: raw });
+  sceneMemory.set(next, { ...built, objects, lamps: raw });
   return { scene: next, box: plan.inner };
 };
 

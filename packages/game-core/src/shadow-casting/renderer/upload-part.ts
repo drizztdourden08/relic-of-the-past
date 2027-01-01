@@ -23,7 +23,7 @@ const uploadPart = (gl: WebGL2RenderingContext, { textures, baked }: SceneSlot, 
   for (const name of [gl.UNPACK_ROW_LENGTH, gl.UNPACK_SKIP_PIXELS, gl.UNPACK_SKIP_ROWS]) gl.pixelStorei(name, 0);
   gl.bindTexture(gl.TEXTURE_2D, textures.windows);
   if (panes) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, panes.width, panes.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, panes.data);
-  Object.assign(baked, { light: '', flash: '', lamps: '', beams: '' });
+  Object.assign(baked, { pending: null, light: '', flash: '', lamps: '', beams: '' });
 };
 
 export { uploadPart };
