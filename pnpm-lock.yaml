@@ -151,7 +151,7 @@ catalogs:
 
 patchedDependencies:
   '@drizztdourden08/brock-msu@0.137.1':
-    hash: cb69d5ea43cb36afe5518ba2c766a9da3b5617fe8845d1df26ba1eb826f8bffe
+    hash: 57f78c456580218b4a243f514e42e5d103bb88e14f4b4d54f816d11fc6bdf91b
     path: patches/@drizztdourden08__brock-msu@0.137.1.patch
   '@drizztdourden08/brock-react@0.137.1':
     hash: 8650420411d82afb5d1434a963960fa78d2239f1ab7d8705dc31c6ef73c9c933
@@ -289,7 +289,7 @@ importers:
         version: 0.137.1(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@3.25.76)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-msu':
         specifier: ^0.137.1
-        version: 0.137.1(patch_hash=cb69d5ea43cb36afe5518ba2c766a9da3b5617fe8845d1df26ba1eb826f8bffe)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        version: 0.137.1(patch_hash=57f78c456580218b4a243f514e42e5d103bb88e14f4b4d54f816d11fc6bdf91b)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/brock-port-kit':
         specifier: ^0.137.1
         version: 0.137.1(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
@@ -762,7 +762,7 @@ importers:
     dependencies:
       '@drizztdourden08/brock-msu':
         specifier: ^0.137.1
-        version: 0.137.1(patch_hash=cb69d5ea43cb36afe5518ba2c766a9da3b5617fe8845d1df26ba1eb826f8bffe)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        version: 0.137.1(patch_hash=57f78c456580218b4a243f514e42e5d103bb88e14f4b4d54f816d11fc6bdf91b)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@drizztdourden08/tessera':
         specifier: 'catalog:'
         version: 0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
@@ -1054,7 +1054,7 @@ importers:
     dependencies:
       '@drizztdourden08/brock-msu':
         specifier: ^0.137.1
-        version: 0.137.1(patch_hash=cb69d5ea43cb36afe5518ba2c766a9da3b5617fe8845d1df26ba1eb826f8bffe)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
+        version: 0.137.1(patch_hash=57f78c456580218b4a243f514e42e5d103bb88e14f4b4d54f816d11fc6bdf91b)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))
       '@rotp/features':
         specifier: workspace:*
         version: link:../features
@@ -8420,7 +8420,7 @@ snapshots:
       - supports-color
       - zod
 
-  '@drizztdourden08/brock-msu@0.137.1(patch_hash=cb69d5ea43cb36afe5518ba2c766a9da3b5617fe8845d1df26ba1eb826f8bffe)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
+  '@drizztdourden08/brock-msu@0.137.1(patch_hash=57f78c456580218b4a243f514e42e5d103bb88e14f4b4d54f816d11fc6bdf91b)(@drizztdourden08/tessera@0.154.2(patch_hash=6249a43e77f9bd80e6df1f96648d4dad2284d505063c944c1521aced1d0d9d48)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(electron@42.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zustand@5.0.14(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)))':
     dependencies:
       '@drizztdourden08/brock-core': 0.137.1
       '@drizztdourden08/brock-electron': 0.137.1(electron@42.4.0)

@@ -1,5 +1,5 @@
 diff --git a/src/player/channels/channel.type.ts b/src/player/channels/channel.type.ts
-index 8c5b3dfc978bd59661ca5b55cd2b9c1cb2951aa6..f4f4ca78d90d5375fa7ffade7be4bc9feb34d4e0 100644
+index 8c5b3dfc..f4f4ca78 100644
 --- a/src/player/channels/channel.type.ts
 +++ b/src/player/channels/channel.type.ts
 @@ -63,7 +63,7 @@ interface ChannelOptions {
@@ -12,7 +12,7 @@ index 8c5b3dfc978bd59661ca5b55cd2b9c1cb2951aa6..f4f4ca78d90d5375fa7ffade7be4bc9f
    snapshot: () => ChannelResume | null;
    restore: (state: ChannelResume | null) => void;
 diff --git a/src/player/channels/stateful-channel.ts b/src/player/channels/stateful-channel.ts
-index 1cec7c937b727b617e2682b8115c8e162db84ae1..27d55aa52946732b8a2961692376a390ba40115e 100644
+index 1cec7c93..bd6ef703 100644
 --- a/src/player/channels/stateful-channel.ts
 +++ b/src/player/channels/stateful-channel.ts
 @@ -30,7 +30,33 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
@@ -50,7 +50,7 @@ index 1cec7c937b727b617e2682b8115c8e162db84ae1..27d55aa52946732b8a2961692376a390
      const mine = generation;
      const program = byId.get(id);
      if (!program) return;
-@@ -38,24 +64,27 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
+@@ -38,24 +64,32 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
      const started = await startProgram({ ctx, name, fadeGain, loader, program, resume, isCurrent: () => mine === generation });
      if (!started) return;
  
@@ -62,8 +62,14 @@ index 1cec7c937b727b617e2682b8115c8e162db84ae1..27d55aa52946732b8a2961692376a390
    };
  
 -  const trigger = (id: number): void => {
+-    if (!restartOnRepeat && (active?.id === id || pendingId === id)) return;
 +  const trigger = (id: number, _pan?: number, seconds = 0): void => {
-     if (!restartOnRepeat && (active?.id === id || pendingId === id)) return;
++    if (!restartOnRepeat && pendingId === id) return;
++    if (!restartOnRepeat && active?.id === id) {
++      // Returning across the boundary while the other track decodes keeps this one playing.
++      if (pendingId !== null) { generation += 1; pendingId = null; }
++      return;
++    }
      const carried = carriedAcross(active, byId, id);
      generation += 1;
 -    stopActive();
@@ -81,7 +87,7 @@ index 1cec7c937b727b617e2682b8115c8e162db84ae1..27d55aa52946732b8a2961692376a390
      stopActive();
      pendingId = state?.id ?? null;
      if (!state) return;
-@@ -63,7 +92,7 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
+@@ -63,7 +97,7 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
      void start(state.id, state);
    };
  
@@ -91,7 +97,7 @@ index 1cec7c937b727b617e2682b8115c8e162db84ae1..27d55aa52946732b8a2961692376a390
    return {
      kind: 'stateful',
 diff --git a/src/player/create-msu-engine.ts b/src/player/create-msu-engine.ts
-index c8a910f7ac3a0236a4490fc8aa8199e582713ca3..c152be72f58cd9753566e7ec545afa9e09c07a86 100644
+index c8a910f7..c152be72 100644
 --- a/src/player/create-msu-engine.ts
 +++ b/src/player/create-msu-engine.ts
 @@ -44,7 +44,7 @@ const createMsuEngine = <Ctx = unknown>(options: MsuEngineOptions<Ctx>): MsuEngi
@@ -104,7 +110,7 @@ index c8a910f7ac3a0236a4490fc8aa8199e582713ca3..c152be72f58cd9753566e7ec545afa9e
  
    const isPlayingTrack = (cue: MusicCue<Ctx>): boolean => {
 diff --git a/src/types/music-cue.type.ts b/src/types/music-cue.type.ts
-index 435998df0d04e26057aa1ede4736e8da93bedad5..3b1ce2b2c37a297aef9bcec58fc8765cebd7b63c 100644
+index 435998df..3b1ce2b2 100644
 --- a/src/types/music-cue.type.ts
 +++ b/src/types/music-cue.type.ts
 @@ -1,6 +1,7 @@
