@@ -47,5 +47,8 @@ describe('modern dungeon map navigation', { tags: ['critical'] }, () => {
       ['map', 'step-floor', 1], ['face-left', 'step-floor', -1], ['trigger-left', 'step-zoom', -1],
       ['trigger-right', 'step-zoom', 1], ['shoulder-left', 'step-page', -1], ['shoulder-right', 'step-page', 1],
     ] as const) expect(resolvePress(on, state, view())?.press.act).toMatchObject({ do: action, by });
+    state = reduceMenu(state, { kind: 'press', on: 'pause' }, view()).state;
+    expect(state).toMatchObject({ open: true, path: ['inventory', 'tools'] });
+    expect(reduceMenu(state, { kind: 'press', on: 'pause' }, view()).state.open).toBe(false);
   });
 });

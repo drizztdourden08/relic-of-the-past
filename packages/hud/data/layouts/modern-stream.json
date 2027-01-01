@@ -8144,6 +8144,7 @@
         },
         "when": "carrying == 0 and bird_asked == 0"
       },
+      {"on": "pause", "when": "page_is_map == 1 and carrying == 0 and bird_asked == 0", "act": {"do": "page", "to": "inventory"}, "hint": {"words": {"en": "Inventory", "de": "Inventar", "es": "Inventario", "fr": "Inventaire", "it": "Inventario", "ja": "持ち物", "nl": "Inventaris", "pl": "Inwentarz", "pt": "Inventário", "sv": "Inventarie"}}},
       {
         "on": "pause",
         "act": {

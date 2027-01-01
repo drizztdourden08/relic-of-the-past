@@ -46,10 +46,11 @@ const chosenPress =({ moment, on, slot }: PressStep): PressCandidate | null => {
 const reducePress = (step: PressStep): HudMenuStep => {
   const { moment, on, slot } = step;
   const { state } = moment;
-  if (on === 'pause') return state.picked ? stay(endAssigning(step)) : leave(state);
+  if (on === 'pause' && state.picked) return stay(endAssigning(step));
   if (state.picked && slot > 0) return withHandFull(step);
   const match = chosenPress(step);
   if (match) return act(step, match);
+  if (on === 'pause') return leave(state);
   if (slot > 0) return placeAtOnce(step);
   return isDirection(on) ? moveCursor(step, on) : stay(state);
 };
