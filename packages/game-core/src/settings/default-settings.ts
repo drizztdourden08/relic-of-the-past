@@ -173,6 +173,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   minimapTurns: false,
   hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
 
+  glowingFileFairy: false,
   fileSelectLook: 'match',
   nameKeyboard: 'modern',
   titleScreen: 'reimagined',

@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import type { FileSelectStore } from './file-select-store.type';
 
 const useFileSelectStore = create<FileSelectStore>()((set) => ({
+  glowingFileFairy: false,
   look: 'match',
   language: null,
   view: null,

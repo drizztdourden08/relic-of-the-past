@@ -28,7 +28,7 @@ const DIALOG_BOX_KEYS = [
 
 const TITLE_KEYS = ['titleScreen', 'originalTitle', 'titleMotion', 'titleFollowsProgress', 'titleSword', 'dimFlashes', 'vanillaSafe'] as const;
 
-const FILE_SELECT_KEYS: (keyof GameSettings)[] = ['fileSelectLook', 'nameKeyboard', 'vanillaSafe'];
+const FILE_SELECT_KEYS: (keyof GameSettings)[] = ['fileSelectLook', 'glowingFileFairy', 'nameKeyboard', 'vanillaSafe'];
 
 const RESTART_TOAST_ID = 'restart-required';
 

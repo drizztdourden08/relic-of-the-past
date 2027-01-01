@@ -82,6 +82,7 @@ const LIVE_SETTING_KEYS = [
   'dialogTextureDensity',
   'dialogTextureScatter',
   'dialogGroundColor',
+  'glowingFileFairy',
   'fileSelectLook',
   'nameKeyboard',
   'titleScreen',

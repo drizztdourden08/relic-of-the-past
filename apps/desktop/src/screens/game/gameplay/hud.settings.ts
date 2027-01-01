@@ -44,6 +44,7 @@ const sections: SectionDef[] = [
       { key: 'titleSword', label: msg('settings-hud:title-sword.label'), description: msg('settings-hud:title-sword.description'), hint: msg('settings-hud:title-sword.hint'), keywords: 'title sword fighter master tempered golden progress' },
       { key: 'titleFollowsProgress', label: msg('settings-hud:title-follows-progress.label'), description: msg('settings-hud:title-follows-progress.description'), keywords: 'title progress save sword tier dark world' },
       { key: 'fileSelectLook', label: msg('settings-hud:file-select-look.label'), description: msg('settings-hud:file-select-look.description'), keywords: 'file select save copy erase name entry enhanced majora modern relic original japanese look menu' },
+      { key: 'glowingFileFairy', label: msg('settings-hud:glowing-fairy.label'), description: msg('settings-hud:glowing-fairy.description'), keywords: 'save file fairy cursor orb wings particles' },
       { key: 'nameKeyboard', label: msg('settings-hud:name-keyboard.label'), description: msg('settings-hud:name-keyboard.description'), keywords: 'name keyboard type letters modern classic grid', control: { kind: 'choice', options: nameKeyboards } },
       { key: 'prefillFileName', label: msg('settings-gameplay:prefill-file-name.label'), description: msg('settings-gameplay:prefill-file-name.description'), keywords: 'name file link new save naming end default' },
     ],

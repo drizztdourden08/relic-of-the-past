@@ -1,4 +1,6 @@
 {
+  "glowing-fairy.label": "Glowing fairy cursor",
+  "glowing-fairy.description": "Use a glowing winged orb in the enhanced save menu. Turn off to use the sprite fairy.",
   "option.draw-choices.original.label": "Original",
   "option.draw-choices.enhanced.label": "Enhanced",
   "option.enhanced-parts.main.label": "Main",

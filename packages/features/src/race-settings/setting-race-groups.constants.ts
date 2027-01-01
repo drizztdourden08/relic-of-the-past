@@ -95,6 +95,7 @@ const SETTING_RACE_GROUPS = {
   clearOldRoomEnemies: 'picture',
   coloredRupees: 'picture',
   itemSheen: 'picture',
+  glowingFileFairy: 'picture',
   fileSelectLook: 'picture',
   nameKeyboard: 'picture',
   titleScreen: 'picture',

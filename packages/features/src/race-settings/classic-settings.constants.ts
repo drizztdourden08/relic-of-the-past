@@ -96,6 +96,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   coloredRupees: false,
   itemSheen: false,
   fileSelectLook: 'original',
+  glowingFileFairy: false,
   nameKeyboard: 'classic',
   titleScreen: 'original',
   originalTitle: 'us',

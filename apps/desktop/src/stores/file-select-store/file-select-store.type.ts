@@ -3,6 +3,7 @@ import type { FileSelectLook, NameKeyboardKind } from '@rotp/features';
 import type { FilesView, KeyboardState } from '@app/file-select';
 
 interface FileSelectStore {
+  glowingFileFairy: boolean;
   look: FileSelectLook;
   language: string | null;
   view: FilesView | null;

@@ -13236,6 +13236,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-haptics:haptics.dash-vibration.description': Record<never, never>;
     'settings-haptics:haptics.environmental-effects.label': Record<never, never>;
     'settings-haptics:haptics.environmental-effects.description': Record<never, never>;
+    'settings-hud:glowing-fairy.label': Record<never, never>;
+    'settings-hud:glowing-fairy.description': Record<never, never>;
     'settings-hud:option.draw-choices.original.label': Record<never, never>;
     'settings-hud:option.draw-choices.enhanced.label': Record<never, never>;
     'settings-hud:option.enhanced-parts.main.label': Record<never, never>;
