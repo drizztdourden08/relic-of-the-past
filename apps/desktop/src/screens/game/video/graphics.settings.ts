@@ -10,7 +10,7 @@ const sections: SectionDef[] = [
     title: msg('settings-graphics:section.rendering.title'),
     subsections: [
       {
-        id: 'rendering-engine',
+        id: 'rendering-engine', bundle: {},
         title: msg('settings-graphics:section.rendering-engine.title'),
         items: [
           { key: 'newRenderer', label: msg('settings-graphics:new-renderer.label'), description: msg('settings-graphics:new-renderer.description'), keywords: 'ppu renderer engine optimized fast' },
@@ -41,7 +41,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'enhancements-indoor',
+        id: 'enhancements-indoor', bundle: {},
         title: msg('settings-graphics:section.enhancements-indoor.title'),
         items: [
           { key: 'hideSpaceBeyondWalls', label: msg('settings-graphics:hide-space-beyond-walls.label'), description: msg('settings-graphics:hide-space-beyond-walls.description'), keywords: 'hide space beyond walls backdrop background black indoor house cave sanctuary surround' },

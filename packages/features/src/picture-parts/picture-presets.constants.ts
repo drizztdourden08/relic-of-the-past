@@ -1,4 +1,6 @@
 /* @layer shared-features @kind constants */
+const PRESET_LIGHT = { lightTime: 'moves', lightDayMinutes: 24, lightHour: 12, flameStyle: 'pixel' } as const;
+
 const PRESET_MASTERS = {
   original: { postProcessingShadows: false, hdGround: false, hdWater: false, hdWeather: false, seasons: 'off', overworldEdgeEffect: false },
   calm: { postProcessingShadows: true, hdGround: true, hdWater: true, hdWeather: false, seasons: 'off', overworldEdgeEffect: true },
@@ -7,4 +9,4 @@ const PRESET_MASTERS = {
 
 const PICTURE_PRESETS = Object.keys(PRESET_MASTERS) as (keyof typeof PRESET_MASTERS)[];
 
-export { PICTURE_PRESETS, PRESET_MASTERS };
+export { PICTURE_PRESETS, PRESET_LIGHT, PRESET_MASTERS };

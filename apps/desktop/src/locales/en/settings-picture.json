@@ -1,4 +1,5 @@
 {
+  "section.offscreen.title": "Beyond the original screen",
   "option.offscreen-options.idle.label": "Idle",
   "option.offscreen-options.idle.hint": "Enemies in the extra width walk and animate normally, but will not chase, shoot or hurt you until they reach the original 4:3 screen. You can still hit them.",
   "option.offscreen-options.vanilla.label": "Act normally",

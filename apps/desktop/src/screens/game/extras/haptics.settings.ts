@@ -14,7 +14,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'haptics-combat',
+    id: 'haptics-combat', bundle: {},
     title: msg('settings-haptics:section.haptics-combat.title'),
     items: [
       { key: 'haptics.swordSwing', label: msg('settings-haptics:haptics.sword-swing.label'), description: msg('settings-haptics:haptics.sword-swing.description'), keywords: 'sword swing slash attack' },
@@ -24,7 +24,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'haptics-actions',
+    id: 'haptics-actions', bundle: {},
     title: msg('settings-haptics:section.haptics-actions.title'),
     items: [
       { key: 'haptics.itemUse', label: msg('settings-haptics:haptics.item-use.label'), description: msg('settings-haptics:haptics.item-use.description'), keywords: 'item use bomb hookshot hammer rod medallion' },

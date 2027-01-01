@@ -1,6 +1,10 @@
 {
   "title": "Improvements",
-  "section.all": "All together",
+  "section.all": "Overall appearance",
+  "section.compare": "Compare with the original picture",
+  "preset.subtle": "Subtle",
+  "preset.full": "Full",
+  "preset.custom": "Custom",
   "section.light": "Light",
   "section.ground": "Ground",
   "section.water": "Water",

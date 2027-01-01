@@ -15,7 +15,11 @@ const runKeywords = 'run timer speedrun clock splits real time game time';
 const sections: SectionDef[] = [
   { id: 'game-flow', title: msg('settings-gameplay:section.game-flow.title'), subsections: [
     {
-      id: 'save-auto',
+      id: 'save-auto', bundle: { presets: [
+      { id: 'on-quit', label: msg('settings-gameplay:preset.on-quit'), values: { autoSaveEnabled: false, saveOnQuit: true } },
+      { id: 'five-minutes', label: msg('settings-gameplay:preset.five-minutes'), values: { autoSaveEnabled: true, autoSaveIntervalSeconds: 300, autoSaveMaxEntries: 5, saveOnQuit: true } },
+      { id: 'one-minute', label: msg('settings-gameplay:preset.one-minute'), values: { autoSaveEnabled: true, autoSaveIntervalSeconds: 60, autoSaveMaxEntries: 15, saveOnQuit: true } },
+    ] },
       title: msg('settings-gameplay:section.save-auto.title'),
       items: [
         { key: 'autoSaveEnabled', label: msg('settings-gameplay:auto-save-enabled.label'), description: msg('settings-gameplay:auto-save-enabled.description'), keywords: 'auto save timer interval automatic' },
@@ -25,7 +29,7 @@ const sections: SectionDef[] = [
       ],
     },
     {
-      id: 'save-shortcuts',
+      id: 'save-shortcuts', bundle: {},
       title: msg('settings-gameplay:section.save-shortcuts.title'),
       items: [
         { key: 'enhancedSaveSlotShortcut', label: msg('settings-gameplay:enhanced-save-slot-shortcut.label'), description: msg('settings-gameplay:enhanced-save-slot-shortcut.description'), keywords: 'save state slot shortcut enhanced menu overlay' },
@@ -41,19 +45,22 @@ const sections: SectionDef[] = [
       ],
     },
   ] },
-  { id: 'run-timer', title: msg('settings-gameplay:section.run-timer.title'), items: [
+  { id: 'run-timer', bundle: {}, title: msg('settings-gameplay:section.run-timer.title'), items: [
     { key: 'runTimerEnabled', label: msg('settings-gameplay:run-timer-enabled.label'), description: msg('settings-gameplay:run-timer-enabled.description'), keywords: runKeywords },
     { key: 'runSaveStatesAllowed', label: msg('settings-gameplay:run-save-states-allowed.label'), description: msg('settings-gameplay:run-save-states-allowed.description'), keywords: `${runKeywords} save state load rule` },
     { key: 'runLoadPenaltySeconds', label: msg('settings-gameplay:run-load-penalty-seconds.label'), description: msg('settings-gameplay:run-load-penalty-seconds.description'), keywords: `${runKeywords} penalty load state seconds`, control: { kind: 'range', min: 0, max: 300, step: 5, format: asSeconds } },
     { key: 'runTurboAllowed', label: msg('settings-gameplay:run-turbo-allowed.label'), description: msg('settings-gameplay:run-turbo-allowed.description'), keywords: `${runKeywords} turbo rule` },
     { key: 'runCheatsAllowed', label: msg('settings-gameplay:run-cheats-allowed.label'), description: msg('settings-gameplay:run-cheats-allowed.description'), keywords: `${runKeywords} cheats rule` },
   ] },
-  { id: 'received-items', title: msg('settings-gameplay:section.received-items.title'), items: [
+  { id: 'received-items', bundle: { presets: [
+      { id: 'announce', label: msg('settings-gameplay:preset.announce'), values: { quietRupees: false, quietBombs: false, quietArrows: false } },
+      { id: 'quiet', label: msg('settings-gameplay:preset.quiet'), values: { quietRupees: true, quietBombs: true, quietArrows: true } },
+    ] }, title: msg('settings-gameplay:section.received-items.title'), items: [
     { key: 'quietRupees', label: msg('settings-gameplay:quiet-rupees.label'), description: msg('settings-gameplay:quiet-rupees.description'), keywords: 'quiet rupees message received randomizer archipelago online hold up' },
     { key: 'quietBombs', label: msg('settings-gameplay:quiet-bombs.label'), description: msg('settings-gameplay:quiet-bombs.description'), keywords: 'quiet bombs message received randomizer archipelago online hold up' },
     { key: 'quietArrows', label: msg('settings-gameplay:quiet-arrows.label'), description: msg('settings-gameplay:quiet-arrows.description'), keywords: 'quiet arrows message received randomizer archipelago online hold up' },
   ] },
-  { id: 'path', title: msg('path:section.title'), items: [
+  { id: 'path', bundle: {}, title: msg('path:section.title'), items: [
     { key: 'pathOnClick', label: msg('path:on-click.label'), description: msg('path:on-click.description'), keywords: 'path way route guide light ribbon click tracker check' },
     { key: 'pathLook', label: msg('path:look.label'), description: msg('path:look.description'), keywords: 'path way route guide light ribbon pixels soft look', control: { kind: 'choice', options: PATH_LOOK_CHOICES } },
     { key: 'pathColour', label: msg('path:colour.label'), description: msg('path:colour.description'), keywords: 'path way route ribbon colour color gold green blue violet', control: { kind: 'choice', options: PATH_COLOUR_CHOICES } },
@@ -62,12 +69,13 @@ const sections: SectionDef[] = [
     { key: 'pathHidden', label: msg('path:hidden.label'), description: msg('path:hidden.description'), keywords: 'path way route ribbon hidden secret bomb wall rock', control: { kind: 'choice', options: PATH_HIDDEN_CHOICES } },
     { key: 'pathScreens', label: msg('path:screens.label'), description: msg('path:screens.description'), keywords: 'path way route screens count distance' },
   ] },
-  { id: 'tracker', title: msg('settings-gameplay:section.tracker.title'), items: [
+  { id: 'tracker', bundle: {}, title: msg('settings-gameplay:section.tracker.title'), items: [
+    { key: 'trackerEnabled', label: msg('settings-gameplay:tracker-enabled.label'), description: msg('settings-gameplay:tracker-enabled.description'), keywords: 'tracker checks inventory save flags poll widget' },
     { key: 'trackerHides', label: msg('settings-gameplay:tracker-hides.label'), description: msg('settings-gameplay:tracker-hides.description'), keywords: 'tracker checks hide undiscovered items spoiler hints revealed randomizer' },
     { key: 'trackerHidesTo', label: msg('settings-gameplay:tracker-hides-to.label'), description: msg('settings-gameplay:tracker-hides-to.description'), keywords: 'tracker checks level names kinds places counts', control: { kind: 'choice', options: TRACKER_LEVEL_CHOICES } },
   ] },
   {
-    id: 'movement',
+    id: 'movement', bundle: {},
     title: msg('settings-gameplay:section.movement.title'),
     items: [
       { key: 'walkSpeed', label: msg('settings-gameplay:walk-speed.label'), description: msg('settings-gameplay:walk-speed.description'), keywords: 'walk walking speed fast faster movement run 1.5x 2x' },
@@ -77,7 +85,11 @@ const sections: SectionDef[] = [
       { key: 'allowDiving', label: msg('settings-gameplay:allow-diving.label'), description: msg('settings-gameplay:allow-diving.description'), keywords: 'dive diving swim underwater flippers b button dodge' },
     ],
   },
-  { id: 'fluid-world', title: msg('settings-gameplay:fluid-world.label'), items: [
+  { id: 'fluid-world', bundle: { presets: [
+      { id: 'off', label: msg('settings-gameplay:preset.off'), values: { fluidWorld: false } },
+      { id: 'outdoors', label: msg('settings-gameplay:preset.outdoors'), values: { fluidWorld: true, fluidLand: true, fluidDoors: false, fluidRooms: false, fluidStairs: false, fluidBird: false, fluidPlaces: false } },
+      { id: 'all', label: msg('settings-gameplay:preset.all'), values: { fluidWorld: true, fluidLand: true, fluidDoors: true, fluidRooms: true, fluidStairs: true, fluidBird: true, fluidPlaces: true } },
+    ] }, title: msg('settings-gameplay:fluid-world.label'), items: [
     { key: 'fluidWorld', label: msg('settings-gameplay:fluid-world.label'), description: msg('settings-gameplay:fluid-world.description'), keywords: 'fluid world without transitions loading borders screens fade smooth' },
     { key: 'fluidLand', label: msg('settings-gameplay:fluid-land.label'), description: msg('settings-gameplay:fluid-land.description'), keywords: 'area border land overworld scroll screen' },
     { key: 'fluidDoors', label: msg('settings-gameplay:fluid-doors.label'), description: msg('settings-gameplay:fluid-doors.description'), keywords: 'door doors house enter inside fade' },
@@ -87,7 +99,7 @@ const sections: SectionDef[] = [
     { key: 'fluidPlaces', label: msg('settings-gameplay:fluid-places.label'), description: msg('settings-gameplay:fluid-places.description'), keywords: 'whirlpool mist woods mirror river zora grove warp tile' },
   ] },
   {
-    id: 'combat',
+    id: 'combat', bundle: {},
     title: msg('settings-gameplay:section.combat.title'),
     items: [
       { key: 'collectItemsWithSword', label: msg('settings-gameplay:collect-items-with-sword.label'), description: msg('settings-gameplay:collect-items-with-sword.description'), keywords: 'sword collect slash hearts items' },
@@ -110,7 +122,11 @@ const sections: SectionDef[] = [
     title: msg('settings-gameplay:section.dialog.title'),
     subsections: [
       {
-        id: 'dialog-pacing',
+        id: 'dialog-pacing', bundle: { presets: [
+      { id: 'normal', label: msg('settings-gameplay:preset.normal'), values: { dialogSpeed: 1, dialogHoldToAccelerate: true, dialogFillOnB: true, dialogTypewriter: true } },
+      { id: 'fast', label: msg('settings-gameplay:preset.fast'), values: { dialogSpeed: 2, dialogHoldToAccelerate: true, dialogFillOnB: true, dialogTypewriter: true } },
+      { id: 'instant', label: msg('settings-gameplay:preset.instant'), values: { dialogSpeed: 0, dialogHoldToAccelerate: true, dialogFillOnB: true, dialogTypewriter: true } },
+    ] },
         title: msg('settings-gameplay:section.dialog-pacing.title'),
         items: [
           { key: 'dialogSpeed', label: msg('settings-gameplay:dialog-speed.label'), description: msg('settings-gameplay:dialog-speed.description'), keywords: 'dialog text speed fast slow instant pacing multiplier' },
@@ -120,7 +136,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'dialog-skipping',
+        id: 'dialog-skipping', bundle: {},
         title: msg('settings-gameplay:section.dialog-skipping.title'),
         items: [
           { key: 'autoSkipDialog', label: msg('settings-gameplay:auto-skip-dialog.label'), description: msg('settings-gameplay:auto-skip-dialog.description'), keywords: 'dialog text skip fast auto advance message box speed instant' },
@@ -128,7 +144,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'dialog-letters',
+        id: 'dialog-letters', bundle: {},
         title: msg('settings-gameplay:section.dialog-letters.title'),
         items: [
           { key: 'extendedLetters', label: msg('settings-gameplay:extended-letters.label'), description: msg('settings-gameplay:extended-letters.description'), keywords: 'dialog accent accented letters latin translation language name font diacritic' },
@@ -138,7 +154,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'qol',
+    id: 'qol', bundle: {},
     title: msg('settings-gameplay:section.qol.title'),
     items: [
       { key: 'disableLowHealthBeep', label: msg('settings-gameplay:disable-low-health-beep.label'), description: msg('settings-gameplay:disable-low-health-beep.description'), keywords: 'beep heart health warning annoying' },
@@ -152,7 +168,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'cut-content',
+    id: 'cut-content', bundle: {},
     title: msg('settings-gameplay:section.cut-content.title'),
     items: [
       { key: 'skullStatue', label: msg('settings-gameplay:skull-statue.label'), description: msg('settings-gameplay:skull-statue.description'), keywords: 'skull statue skull woods unused cut content decoration' },
@@ -167,7 +183,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'original-quirks',
+    id: 'original-quirks', bundle: {},
     title: msg('settings-gameplay:section.original-quirks.title'),
     items: [
       { key: 'japaneseBehaviour', label: msg('settings-gameplay:japanese-behaviour.label'), description: msg('settings-gameplay:japanese-behaviour.description'), keywords: 'japanese original first version 1.0 behaviour glitch speedrun quirks cartridge' },
@@ -183,13 +199,6 @@ const sections: SectionDef[] = [
   { id: 'cheats', title: msg('settings-gameplay:section.cheats.title'), items: [
     { key: 'cheatsEnabled', label: msg('settings-gameplay:cheats-enabled.label'), description: msg('settings-gameplay:cheats-enabled.description'), keywords: 'cheat cheats enable master gate ignore collision walk through walls noclip kill enemies magic' },
   ] },
-  {
-    id: 'tracker',
-    title: msg('settings-gameplay:section.tracker.title'),
-    items: [
-      { key: 'trackerEnabled', label: msg('settings-gameplay:tracker-enabled.label'), description: msg('settings-gameplay:tracker-enabled.description'), keywords: 'tracker checks inventory save flags poll widget' },
-    ],
-  },
   {
     id: 'vanilla-safe',
     title: msg('settings-gameplay:section.vanilla-safe.title'),
