@@ -13,7 +13,7 @@ import { createRoomWaters } from './create-room-waters';
 import { createWaterAhead } from './create-water-ahead';
 import { isWaterLoading } from './is-water-loading';
 import { ENTRY_PLANES } from './live-water.constants';
-import type { JoinedPlaces, KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook } from './live-water.type';
+import type { JoinedPlaces, JoinedWater, KnownPlace, LiveWater, PlaceNow, PlaceTiles, WaterLook } from './live-water.type';
 import { keepHeights } from './keep-heights';
 import { placeNow } from './place-now';
 import { sameList } from './same-list';
@@ -28,8 +28,10 @@ const createLiveWater = (builder: LandBuilder): LiveWater => {
   const keeper = createLifeKeeper(), ahead = createWaterAhead(builder), joined = createJoinedWater(), rooms = createRoomWaters();
   const now: { known: KnownPlace[]; sinceLook: number } = { known: [], sinceLook: 0 };
 
+  const exit: { ground: ReturnType<JoinedWater['warmExit']> } = { ground: null };
+  const aheadOf = (coming: JoinedPlaces['ahead']) => exit.ground ? [exit.ground, ...(coming ?? [])] : coming;
   const madeOf = ({ key, isRoom, home }: PlaceNow, found: PlaceTiles, here: KnownPlace | undefined): KnownPlace =>
-    ahead.take(key, found) ?? { key, isRoom, home, words: found.words, classes: found.classes, grounds: keepHeights(found.grounds(), here), hasHeights: false };
+    ahead.take(key, found) ?? { key, isRoom, home, words: found.words, classes: found.classes, grounds: isRoom ? found.grounds(here?.grounds) : keepHeights(found.grounds(), here), hasHeights: false };
 
   const look = ({ core, project }: WaterLook, place: PlaceNow): void => {
     const here = now.known.find(({ key }) => key === place.key);
@@ -40,7 +42,7 @@ const createLiveWater = (builder: LandBuilder): LiveWater => {
     if (!found) return;
     const known = here && isSame(core, here, found) ? here : null;
     if (known?.hasHeights) return;
-    now.known = [...now.known.filter((other) => other !== here).slice(-1), withHeights(known ?? madeOf(place, found, here), found.tiles, { project, builder })];
+    now.known = [...now.known.filter((other) => other !== here).slice(-1), withHeights(known ?? madeOf(place, found, here), found.tiles, { project, builder })] ;
   };
 
   const places = ({ submodule }: CoreLightFrame, here: PlaceNow): WaterPlace[] => now.known.flatMap(({ key, isRoom, home, grounds }) => {
@@ -50,24 +52,29 @@ const createLiveWater = (builder: LandBuilder): LiveWater => {
 
   const joinedNow = (wanted: WaterLook): JoinedPlaces | null => {
     const { core: { room, mainModule } } = wanted;
-    if (room) return joinsRooms() ? { places: rooms.follow(room), shores: [] } : null;
-    return joinsLands(mainModule, joined.isShown()) ? joined.follow(wanted) : null;
+    if (room) {
+      if (joinsRooms()) { exit.ground = joined.warmExit(wanted.core); return rooms.follow(room); }
+      return null;
+    }
+    return (joinsLands(mainModule, joined.isShown()) || joined.takesExit(wanted.core.area)) ? joined.follow(wanted) : null;
   };
 
   const placesNow = (wanted: WaterLook, here: PlaceNow): JoinedPlaces => {
     joined.rest();
     look(wanted, here);
     ahead.look(wanted.core, wanted.project);
-    return { places: places(wanted.core, here), shores: wanted.core.lands };
+    return { places: places(wanted.core, here), ahead: ahead.grounds(), shores: wanted.core.lands };
   };
 
   return {
+    exitGround: () => exit.ground,
     rest: () => {
-      now.known = [];
+      exit.ground = null; now.known = [];
       joined.rest();
-      rooms.rest();
+      rooms.rest(); ahead.rest();
     },
     follow: (wanted: WaterLook) => {
+      exit.ground = null;
       const { core, colors, drawnBox, goesOn, left, parts, top, time } = wanted;
       if (isPreparing()) {
         joined.prepare(core);
@@ -75,11 +82,11 @@ const createLiveWater = (builder: LandBuilder): LiveWater => {
       }
       const here = placeNow(core, [left + core.mask.width / 2, top + core.mask.height / 2]);
       if (!here || !hasColors(wanted)) return null;
-      const { places: found, shores } = joinedNow(wanted) ?? placesNow(wanted, here), shown = shownWater(parts, here.isRoom);
+      const { places: found, shores, ahead: coming } = joinedNow(wanted) ?? placesNow(wanted, here), shown = shownWater(parts, here.isRoom);
       if (found.length === 0 || !Object.values(shown).includes(true)) return null;
       const { data, width, height } = core.mask;
       const life = keeper.follow({ casts: core.casts, mask: data, entries: colors.entries, width, height, places: found, shown, left, top, time });
-      return { area: core.area, places: found, mask: core.mask, colors, life, shown, drawnBox, goesOn: goesOn && !here.isRoom, shores: here.isRoom ? [] : shoresInView(shores, [left, top]), left, top, time };
+      return { area: core.area, ahead: aheadOf(coming), places: found, mask: core.mask, colors, life, shown, drawnBox, goesOn: goesOn && !here.isRoom, shores: here.isRoom ? [] : shoresInView(shores, [left, top]), left, top, time };
     },
   };
 };

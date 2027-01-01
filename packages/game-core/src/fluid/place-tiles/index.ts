@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { hasTiles } from './has-tiles';
 export { areLandsReady } from './are-lands-ready';
 export { areaTilesNow } from './area-tiles-now';
 export { besideKnown } from './beside-known';

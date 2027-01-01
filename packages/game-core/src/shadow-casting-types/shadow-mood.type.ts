@@ -1,6 +1,7 @@
 /* @layer shared-types @kind types */
 interface MoodSun {
   direction: number;
+  rayDirection?: number;
   elevation: number;
   strength: number;
   color: string;

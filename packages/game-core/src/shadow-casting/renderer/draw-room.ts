@@ -11,6 +11,7 @@ import { uploadLamps } from './upload-lamps';
 import { uploadPlain } from './upload-plain';
 
 const drawRoom = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], look: RoomLook): void => {
+  for (const pass of renderer.doors.ground) pass.prepareExit?.();
   const [first] = shown;
   if (renderer.isJoined && first) {
     drawJoinedRooms(renderer, frame, first, frame.rooms ?? []);

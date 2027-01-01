@@ -61,6 +61,7 @@ interface SurfacePart {
 type SurfaceInputs = Pick<PassRun, 'textures' | 'floats' | 'vectors' | 'lists'>;
 
 interface WaterRenderer {
+  prepareExit: (ground: WaterGround) => void;
   setEffects: (effects: WaterEffects) => void;
   resize: (width: number, height: number) => void;
   render: (picture: HTMLCanvasElement | PlainPicture, scene: WaterScene) => void;

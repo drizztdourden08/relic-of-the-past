@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { placeSources } from '../place-tiles';
+import { hasTiles, placeSources } from '../place-tiles';
 import type { Flight } from '../flight';
 import type { Neighbours } from './create-neighbours.type';
 import type { PlacesParts } from './create-places.type';
@@ -14,7 +14,11 @@ const tellPlaceSources = ({ core, sleepers, isOpen }: PlacesParts, neighbours: N
   };
   placeSources.ahead = () => flight.lands();
   placeSources.soon = () => flight.soon();
-  placeSources.around = (by) => neighbours.around(pictureNow(core), by);
+  placeSources.around = (by) => {
+    const picture = pictureNow(core), near = neighbours.around(picture, by);
+    if (by === 0 || picture.shown > 0 || picture.isBusy) return near;
+    return [...near, ...neighbours.exits(picture.place).filter((area) => !near.includes(area) && hasTiles(area))];
+  };
 };
 
 export { tellPlaceSources };

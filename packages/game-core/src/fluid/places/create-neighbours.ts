@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
+import { areaRect } from './area-rect';
 import { areasIn } from './areas-in';
 import type { Neighbours } from './create-neighbours.type';
 import type { PlacesParts } from './create-places.type';
 import { handOverGround } from './hand-over-ground';
-import { AHEAD } from './places.constants';
+import { AHEAD, SPECIAL_PLACES } from './places.constants';
 import { prepareChoice } from './prepare-choice';
 import { prepareFlight } from './prepare-flight';
 import type { PictureNow, Rect } from './places.type';
@@ -15,6 +16,16 @@ const createNeighbours = (parts: PlacesParts): Neighbours => {
 
   const around = ({ rect, place, shown }: PictureNow, by: number): readonly number[] =>
     place < 0 ? [] : areasIn(grown(rect, by), place).filter((next) => shown > 0 || isOpen(place, next));
+
+  let from = -1, borders: readonly number[] = [];
+  const exits = (place: number): readonly number[] => {
+    if (place < 0 || place >= SPECIAL_PLACES) return [];
+    if (place !== from) {
+      from = place;
+      borders = areasIn(grown(areaRect(place), 1), place);
+    }
+    return borders.filter((next) => isOpen(place, next));
+  };
 
   const load = (place: number, needed: readonly number[], picture: PictureNow): boolean => {
     const sleeper = sleepers.copy(place, needed, picture.frame);
@@ -32,11 +43,14 @@ const createNeighbours = (parts: PlacesParts): Neighbours => {
     if (picture.isBusy) return prepareChoice(parts, picture);
     const all = around(picture, AHEAD), needed = all.slice(0, seconds.length - 1), missing = needed.find((place) => sleepers.at(place) === undefined);
     if (missing !== undefined) return load(missing, covering === null ? needed : [...needed, covering], picture);
-    pictures.want(all.filter((place) => sleepers.at(place) === undefined));
+    const needsPicture = (area: number): boolean => sleepers.at(area) === undefined;
+    const nearby = around(picture, AHEAD + AHEAD);
+    const candidates = [...new Set([...nearby, ...exits(picture.place)])].filter(needsPicture);
+    pictures.want(all.filter(needsPicture), candidates);
     return pictures.step(picture.story);
   };
 
-  return { around, prepare };
+  return { around, prepare, exits };
 };
 
 export { createNeighbours };

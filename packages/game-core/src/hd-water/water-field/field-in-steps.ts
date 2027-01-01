@@ -20,8 +20,9 @@ const fieldInSteps = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: W
   const words = cells(ground.words), solid = cells(ground.solid), atlas = numberTexture(gl, { data: ground.atlas, width: ATLAS_SIDE, height: ATLAS_SIDE });
   const natures = numberTexture(gl, { data: ground.natures, width: TILES_ACROSS, height: TILES_ACROSS }), given = numberTexture(gl, ground.heights ? { data: ground.heights, width, height } : NO_HEIGHTS);
   const classes = layer(), half = layer(), distance = layer(), spread = layer(), heights = near(), found = near();
+  const falling = hasFalls(ground);
   const field = {
-    layer: layer(), mirror: near(), falls: hasFalls(ground) ? near() : nearestLayer(gl, 1, 1), width, height, kinds: numberTexture(gl, { data: ground.kinds.classes, width: ENTRY_COUNT, height: 1 }),
+    layer: layer(), mirror: near(), falls: falling ? near() : nearestLayer(gl, 1, 1), width, height, kinds: numberTexture(gl, { data: ground.kinds.classes, width: ENTRY_COUNT, height: 1 }),
     open: shareTexture(gl, { data: ground.open, width: cols, height: rows }), things: shareTexture(gl, { data: ground.things, width: cols, height: rows }),
   };
   const twice = (pass: GlPass, target: Layer): (() => void)[] => [
@@ -37,7 +38,7 @@ const fieldInSteps = (gl: WebGL2RenderingContext, passes: FieldPasses, ground: W
     () => passes.heights.run({ target: heights, box, textures: { u_from: classes.texture, u_words: words, u_atlas: atlas, u_solid: solid, u_given: given }, floats: { u_isGiven: ground.heights ? 1 : 0 } }),
     () => passes.mirror.run({ target: found, box, textures: { u_from: classes.texture, u_heights: heights.texture } }),
     () => passes.fade.run({ target: field.mirror, box, textures: { u_from: found.texture, u_classes: classes.texture } }),
-    ...(hasFalls(ground) ? [() => fallsOf(gl, passes, ground, { classes, falls: field.falls })] : []),
+    ...(falling ? [() => fallsOf(gl, passes, ground, { classes, falls: field.falls })] : []),
     ...twice(passes.distance, distance), ...twice(passes.spread, spread),
     () => passes.field.run({ target: field.layer, box, textures: { u_classes: classes.texture, u_distance: distance.texture, u_spread: spread.texture } }),
     drop,

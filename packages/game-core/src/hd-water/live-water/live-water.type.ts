@@ -6,6 +6,7 @@ import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { CoreLightFrame, CoreRoom } from '../../shadow-casting/core-frame';
 import type { Rect } from '../../shadow-casting/joined-land';
 import type { FrameMask } from '../../shadow-casting/renderer';
+import type { WaterArea } from '../joined-water';
 import type { WaterGround, WaterPlace } from '../water-ground';
 import type { WaterLife } from '../water-life';
 import type { ShownWater, WaterParts } from '../water-parts';
@@ -21,6 +22,7 @@ interface CoreColors {
 type DrawnBox = readonly [left: number, top: number, right: number, bottom: number];
 
 interface WaterScene {
+  ahead?: readonly WaterGround[];
   area?: number;
   places: readonly WaterPlace[];
   mask: FrameMask;
@@ -51,18 +53,20 @@ interface JoinedWaterState {
   next: (() => WaterGround | null) | null;
   window: Rect | null;
   place: WaterPlace | null;
-  made: string;
-  version: number;
+  areas: readonly WaterArea[];
   turn: number;
   heights: readonly (Uint8Array | undefined)[];
 }
 
 interface JoinedPlaces {
+  ahead?: readonly WaterGround[];
   places: readonly WaterPlace[];
   shores: readonly LandPlace[];
 }
 
 interface JoinedWater {
+  warmExit: (core: CoreLightFrame) => WaterGround | null;
+  takesExit: (area: number) => boolean;
   prepare: (core: CoreLightFrame) => void;
   isShown: () => boolean;
   follow: (look: WaterLook) => JoinedPlaces;
@@ -70,11 +74,12 @@ interface JoinedWater {
 }
 
 interface RoomWaters {
-  follow: (played: CoreRoom) => readonly WaterPlace[];
+  follow: (played: CoreRoom) => JoinedPlaces;
   rest: () => void;
 }
 
 interface LiveWater {
+  exitGround: () => WaterGround | null;
   follow: (look: WaterLook) => WaterScene | null;
   rest: () => void;
 }
@@ -83,7 +88,7 @@ interface PlaceTiles {
   tiles: AreaTiles | null;
   words: Uint16Array;
   classes: Uint8Array;
-  grounds: () => WaterGround[];
+  grounds: (previous?: readonly WaterGround[]) => WaterGround[];
 }
 
 interface PlaceNow {
@@ -107,6 +112,8 @@ interface HeightSource {
 }
 
 interface WaterAhead {
+  grounds: () => readonly WaterGround[];
+  rest: () => void;
   look: (core: CoreLightFrame, project: ShadowCastingProject | null) => void;
   take: (key: number, found: PlaceTiles) => KnownPlace | null;
 }

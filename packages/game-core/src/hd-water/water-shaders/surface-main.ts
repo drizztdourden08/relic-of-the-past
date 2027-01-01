@@ -52,9 +52,11 @@ void asGame(vec2 area, uint layer, uint stamp, uint kind) {
 }
 
 void soak(vec2 area, uint layer) {
+  if (IS_RELIEF || u_still < 0.5 || layer != 1u || u_veil > 0.5) { leave(); return; }
   float away = -shoreOf(texture(u_field, area / u_size));
+  if (away <= 0.0 || away > 3.1) { leave(); return; }
   float reach = 2.2 + 0.9 * sin(u_time * 0.9 + noise((area + u_home) / 26.0) * 9.0);
-  if (IS_RELIEF || u_still < 0.5 || layer != 1u || u_veil > 0.5 || away <= 0.0 || away > reach) { leave(); return; }
+  if (away > reach) { leave(); return; }
   o_color = vec4(artAt(v_at) * mix(vec3(0.70, 0.78, 0.86), vec3(1.0), inSteps(away / reach, 0.0)), 1.0);
 }
 
@@ -92,6 +94,7 @@ void main() {
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
   float wet = texelFetch(u_field, ivec2(area), 0).r;
   bool isWet = wet > 0.5;
+  if (wet <= 0.01 && mask.r != 6u && textureSize(u_falls, 0).x == 1) { soak(area, mask.r); return; }
   uint found = stampAt(cell);
   if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
   uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, wet);
