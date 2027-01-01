@@ -1,0 +1,449 @@
+diff --git a/src/locales/en/brock-settings.json b/src/locales/en/brock-settings.json
+index beb905ee..39c9048d 100644
+--- a/src/locales/en/brock-settings.json
++++ b/src/locales/en/brock-settings.json
+@@ -1,4 +1,5 @@
+ {
++  "bundle.custom": "Custom",
+   "action.failed": "{label} failed: {error}",
+   "commands.group.commands": "Commands",
+   "commands.group.general": "General",
+diff --git a/src/search/scroll-to-anchor.ts b/src/search/scroll-to-anchor.ts
+index 204e1872..bccc3fc7 100644
+--- a/src/search/scroll-to-anchor.ts
++++ b/src/search/scroll-to-anchor.ts
+@@ -17,6 +17,13 @@ const scrollToAnchor = (anchor: string, budgetMs = ANCHOR_BUDGET_MS, label = anc
+     if (!lazyLoads.isIdle()) started = performance.now();
+     const target = document.querySelector<HTMLElement>(anchorSelector(anchor));
+     if (target) {
++      const panel = target.closest<HTMLElement>('[hidden][id]');
++      const toggle = panel && document.querySelector<HTMLButtonElement>(`button[aria-controls="${CSS.escape(panel.id)}"][aria-expanded="false"]`);
++      if (toggle && performance.now() - started < budgetMs) {
++        toggle.click();
++        requestAnimationFrame(attempt);
++        return;
++      }
+       target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+       target.classList.add(ANCHOR_FLASH_CLASS);
+       setTimeout(() => target.classList.remove(ANCHOR_FLASH_CLASS), ANCHOR_FLASH_MS);
+diff --git a/src/settings/SettingsLayout/SettingsLayout.tsx b/src/settings/SettingsLayout/SettingsLayout.tsx
+index 9a02fa9d..2820373d 100644
+--- a/src/settings/SettingsLayout/SettingsLayout.tsx
++++ b/src/settings/SettingsLayout/SettingsLayout.tsx
+@@ -1,24 +1,21 @@
+ /* @layer renderer-shell @kind component */
+ import { useCallback, useContext, useMemo } from 'react';
++import { msg } from '@drizztdourden08/brock-core/i18n';
+ import { SettingsPage, SettingsSection } from '@drizztdourden08/tessera/composites';
+-import type { SettingsSectionRow } from '@drizztdourden08/tessera/composites';
+ import { EmptyState, useTesseraStrings } from '@drizztdourden08/tessera/primitives';
+ import { useText } from '../../i18n';
+ import { resolveSectionText } from '../resolve-section-text';
+-import { readSource } from '../read-source';
+-import type { SettingItem, SettingsLayoutProps } from '../settings.type';
+-import type { ResolvedSection } from './SettingsLayout.type';
++import type { SettingsLayoutProps } from '../settings.type';
+ import { groupListSections } from './behavior/group-list-sections';
++import { sectionControls } from './behavior/section-controls';
+ import { resolveSections } from './behavior/resolve-sections';
+-import { settingRows } from './behavior/setting-rows';
+-import { sourcePatch } from './behavior/source-patch';
+ import { useActionRunner } from './behavior/useActionRunner';
+ import { useSourceRefresh } from './behavior/useSourceRefresh';
+ import { SettingsPageContext } from './behavior/settings-page-context';
+ import { SettingsPreviewLayout } from './sub-components/SettingsPreviewLayout';
+ 
+ const SettingsLayout = <S extends object>(props: SettingsLayoutProps<S>) => {
+-  const { sections: given, settings, defaults, onChange, renderControl, isDisabled, lockCauseOf, lockOverlay, emptyMessage, preview, previewPlacement, previewLabel } = props;
++  const { sections: given, settings, defaults, onChange, lockCauseOf, lockOverlay, emptyMessage, preview, previewPlacement, previewLabel } = props;
+   const text = useText();
+   const sections = useMemo(() => resolveSectionText(given, text), [given, text]);
+   const page = useContext(SettingsPageContext);
+@@ -32,15 +29,9 @@ const SettingsLayout = <S extends object>(props: SettingsLayoutProps<S>) => {
+   const resolved = useMemo(() => resolveSections(sections, query, settings), [sections, query, settings, version]);
+   const anchors = useMemo(() => resolved.map((s) => ({ id: s.id, label: s.title })), [resolved]);
+ 
+-  const rowsOf = (item: SettingItem, section: ResolvedSection): SettingsSectionRow[] => {
+-    const { source } = section;
+-    const values = source ? readSource(source, section.groups.flatMap((group) => group.items.map((entry) => entry.key))) as S : settings;
+-    const patch = source ? sourcePatch<S>(source, refresh) : onChange;
+-    const lock = source ? (lockCauseOf?.(item.key, values) ?? null) : lockOf(item.key);
+-    return settingRows(item, { settings: values, defaults: source ? undefined : defaults, onChange: patch, renderControl, disabled: isDisabled?.(item.key, values, lock) ?? false, lock, runner });
+-  };
+-
+-  const listed = groupListSections({ sections: resolved, settings, defaults, onChange, lockOf, rowsOf });
++  const custom = page?.variant === 'results' ? null : text(msg('brock-settings:bundle.custom'));
++  const { rowsOf, presetOf } = sectionControls(props, runner, refresh, custom);
++  const listed = groupListSections({ sections: resolved, settings, defaults, onChange, lockOf, rowsOf, presetOf });
+   const body = listed.length === 0
+     ? <EmptyState message={emptyMessage === undefined ? panels.settingsEmpty : text(emptyMessage)} />
+     : (
+diff --git a/src/settings/SettingsLayout/SettingsLayout.type.ts b/src/settings/SettingsLayout/SettingsLayout.type.ts
+index dec7ff7c..d151b399 100644
+--- a/src/settings/SettingsLayout/SettingsLayout.type.ts
++++ b/src/settings/SettingsLayout/SettingsLayout.type.ts
+@@ -1,9 +1,11 @@
+ /* @layer renderer-shell @kind types */
+ import type { ReactNode } from 'react';
+-import type { SettingsDescription, SettingsSectionRow } from '@drizztdourden08/tessera/composites';
+-import type { RenderControl, RunSettingActionOptions, SettingAction, SettingItem, SettingLockCause, SettingsPatch, SettingsValueSource } from '../settings.type';
++import type { SettingsDescription, SettingsGroupData, SettingsSectionRow } from '@drizztdourden08/tessera/composites';
++import type { RenderControl, RunSettingActionOptions, SettingAction, SettingBundle, SettingItem, SettingLockCause, SettingsPatch, SettingsValueSource } from '../settings.type';
+ 
+ interface ItemGroup {
++  bundle?: SettingBundle<string>;
++  members?: SettingItem[];
+   id: string | null;
+   title: string | null;
+   items: SettingItem[];
+@@ -18,12 +20,20 @@ interface ResolvedSection {
+ 
+ type SettingsRecord = Record<string, unknown>;
+ 
++interface PresetContext<S extends object> {
++  settings: S;
++  onChange: SettingsPatch<S>;
++  custom: string;
++  isBlocked: (key: string, values: S) => boolean;
++}
++
+ interface GroupListInput<S extends object> {
+   sections: readonly ResolvedSection[];
+   settings: S;
+   defaults?: S;
+   onChange: SettingsPatch<S>;
+   lockOf: (key: string) => SettingLockCause | null;
++  presetOf?: (group: ItemGroup, section: ResolvedSection) => SettingsGroupData['preset'];
+   rowsOf: (item: SettingItem, section: ResolvedSection) => SettingsSectionRow[];
+ }
+ 
+@@ -77,4 +87,4 @@ interface SettingsPageContextValue {
+   query: string;
+ }
+ 
+-export type { ActionRunner, BusyActions, ControlRowInput, GroupListInput, ItemGroup, ResolvedSection, RowActionScope, SettingRowContext, SettingsPageContextValue, SettingsRecord, SettingsRowReset };
++export type { ActionRunner, BusyActions, ControlRowInput, GroupListInput, ItemGroup, ResolvedSection, PresetContext, RowActionScope, SettingRowContext, SettingsPageContextValue, SettingsRecord, SettingsRowReset };
+diff --git a/src/settings/SettingsLayout/behavior/changed-keys.ts b/src/settings/SettingsLayout/behavior/changed-keys.ts
+index 724d6cf8..913eae44 100644
+--- a/src/settings/SettingsLayout/behavior/changed-keys.ts
++++ b/src/settings/SettingsLayout/behavior/changed-keys.ts
+@@ -22,4 +22,4 @@ const changedKeys = <S extends object>(
+   });
+ };
+ 
+-export { changedKeys };
++export { changedKeys, isSame };
+diff --git a/src/settings/SettingsLayout/behavior/defaults-patch.ts b/src/settings/SettingsLayout/behavior/defaults-patch.ts
+index 6da3266a..a334da23 100644
+--- a/src/settings/SettingsLayout/behavior/defaults-patch.ts
++++ b/src/settings/SettingsLayout/behavior/defaults-patch.ts
+@@ -10,17 +10,18 @@ const withPath = (base: SettingsRecord, path: string[], value: unknown): Setting
+   return { ...base, [head]: withPath(asRecord(base[head]) ?? {}, rest, value) };
+ };
+ 
+-const defaultsPatch = <S extends object>(keys: readonly string[], settings: S, defaults: S): Partial<S> => {
++const pathPatch = <S extends object>(settings: S, values: Readonly<Record<string, unknown>>): Partial<S> => {
+   const current = settings as SettingsRecord;
+-  const original = defaults as SettingsRecord;
+-
+-  return keys.reduce<SettingsRecord>((patch, key) => {
+-    const path = key.split('.');
++  return Object.entries(values).reduce<SettingsRecord>((patch, [key, value]) => {
++    const path = Object.hasOwn(current, key) ? [key] : key.split('.');
+     const [root] = path;
+     if (root === undefined) return patch;
+     const base = path.length === 1 || root in patch ? patch : { ...patch, [root]: current[root] };
+-    return withPath(base, path, readPath(original, path).value);
++    return withPath(base, path, value);
+   }, {}) as Partial<S>;
+ };
+ 
+-export { defaultsPatch };
++const defaultsPatch = <S extends object>(keys: readonly string[], settings: S, defaults: S): Partial<S> =>
++  pathPatch(settings, Object.fromEntries(keys.map((key) => [key, readPath(defaults as SettingsRecord, key.split('.')).value])));
++
++export { defaultsPatch, pathPatch };
+diff --git a/src/settings/SettingsLayout/behavior/group-list-sections.ts b/src/settings/SettingsLayout/behavior/group-list-sections.ts
+index 15fc340c..90db8c25 100644
+--- a/src/settings/SettingsLayout/behavior/group-list-sections.ts
++++ b/src/settings/SettingsLayout/behavior/group-list-sections.ts
+@@ -12,6 +12,7 @@ const groupListSections = <S extends object>(input: GroupListInput<S>): Settings
+     const groups = section.groups.map((group) => ({
+       id: group.id ?? undefined,
+       title: group.title ?? undefined,
++      ...(group.bundle && input.presetOf ? { preset: input.presetOf(group, section) } : {}),
+       rows: group.items.flatMap((item) => rowsOf(item, section)),
+     }));
+     if (!defaults || section.source) return { id: section.id, title: section.title, groups };
+diff --git a/src/settings/SettingsLayout/behavior/resolve-sections.ts b/src/settings/SettingsLayout/behavior/resolve-sections.ts
+index 10ed0bf4..7f9c98f1 100644
+--- a/src/settings/SettingsLayout/behavior/resolve-sections.ts
++++ b/src/settings/SettingsLayout/behavior/resolve-sections.ts
+@@ -6,8 +6,8 @@ import type { ItemGroup, ResolvedSection } from '../SettingsLayout.type';
+ 
+ const groupsOf = (section: Section): ItemGroup[] =>
+   section.subsections
+-    ? section.subsections.map((sub) => ({ id: sub.id, title: sub.title, items: sub.items }))
+-    : [{ id: null, title: null, items: section.items ?? [] }];
++    ? section.subsections.map((sub) => ({ id: sub.id, title: sub.title, items: sub.items, bundle: sub.bundle }))
++    : [{ id: null, title: null, items: section.items ?? [], bundle: section.bundle }];
+ 
+ const choiceWords = (item: SettingItem): string[] =>
+   (item.control && 'options' in item.control ? item.control.options.flatMap((option) => [option.label, option.hint ?? '']) : []);
+@@ -27,7 +27,7 @@ const resolveSections = (sections: readonly Section[], query: string, settings?:
+       title: section.title,
+       ...(section.source ? { source: section.source } : {}),
+       groups: groupsOf(section)
+-        .map((group) => ({ ...group, items: group.items.filter(shownWith(settingsOf(section, settings))).filter((i) => query === '' || matches(i, query)) }))
++        .map((group) => ({ ...group, ...(group.bundle ? { members: group.items } : {}), items: group.items.filter(shownWith(settingsOf(section, settings))).filter((i) => query === '' || matches(i, query)) }))
+         .filter((group) => group.items.length > 0),
+     }))
+     .filter((section) => section.groups.length > 0);
+diff --git a/src/settings/SettingsLayout/behavior/section-controls.ts b/src/settings/SettingsLayout/behavior/section-controls.ts
+new file mode 100644
+index 00000000..2808fe5a
+--- /dev/null
++++ b/src/settings/SettingsLayout/behavior/section-controls.ts
+@@ -0,0 +1,38 @@
++/* @layer renderer-shell @kind logic */
++import type { SettingsSectionRow } from '@drizztdourden08/tessera/composites';
++import { readSource } from '../../read-source';
++import type { SettingItem, SettingsControlProps } from '../../settings.type';
++import type { ActionRunner, ItemGroup, ResolvedSection } from '../SettingsLayout.type';
++import { settingPreset } from './setting-preset';
++import { settingRows } from './setting-rows';
++import { sourcePatch } from './source-patch';
++
++const sectionControls = <S extends object>(props: SettingsControlProps<S>, runner: ActionRunner, refresh: () => void, custom: string | null) => {
++  const { settings, defaults, onChange, renderControl, isDisabled, lockCauseOf } = props;
++  const controlsOf = (section: ResolvedSection) => {
++    const { source } = section;
++    const values = source ? readSource(source, section.groups.flatMap((group) => (group.members ?? group.items).map((entry) => entry.key))) as S : settings;
++    const patch = source ? sourcePatch<S>(source, refresh) : onChange;
++    return { values, patch, source };
++  };
++  const rowsOf = (item: SettingItem, section: ResolvedSection): SettingsSectionRow[] => {
++    const { values, patch, source } = controlsOf(section);
++    const lock = lockCauseOf?.(item.key, values) ?? null;
++    return settingRows(item, { settings: values, defaults: source ? undefined : defaults, onChange: patch, renderControl, disabled: isDisabled?.(item.key, values, lock) ?? false, lock, runner });
++  };
++
++  const presetOf = (group: ItemGroup, section: ResolvedSection) => {
++    if (custom === null) return undefined;
++    const { values, patch } = controlsOf(section);
++    return settingPreset(group, {
++      settings: values, onChange: patch, custom,
++      isBlocked: (key, at) => {
++        const cause = lockCauseOf?.(key, at) ?? null;
++        return cause !== null || (isDisabled?.(key, at, cause) ?? false);
++      },
++    });
++  };
++  return { rowsOf, presetOf };
++};
++
++export { sectionControls };
+diff --git a/src/settings/SettingsLayout/behavior/setting-input.ts b/src/settings/SettingsLayout/behavior/setting-input.ts
+index 94a82b54..57244210 100644
+--- a/src/settings/SettingsLayout/behavior/setting-input.ts
++++ b/src/settings/SettingsLayout/behavior/setting-input.ts
+@@ -1,4 +1,6 @@
+ /* @layer renderer-shell @kind logic */
++import { createElement } from 'react';
++import { PreviewSelector } from '@drizztdourden08/tessera/composites';
+ import type { SettingsInput } from '@drizztdourden08/tessera/composites';
+ import type { SettingChoiceLook, SettingControl, SettingControlKind } from '../../settings.type';
+ import { NO_ROW, SEGMENTED_MOST } from './setting-input.constants';
+@@ -13,7 +15,13 @@ const isList = (value: unknown): value is readonly string[] => Array.isArray(val
+ const lookOf = (control: Extract<SettingControl, { kind: 'choice' }>): SettingChoiceLook =>
+   control.look ?? (control.options.length > SEGMENTED_MOST ? 'select' : 'segmented');
+ 
+-const choice: SettingInputOf<'choice'> = (control, value, onChange) => (isText(value) ? { kind: lookOf(control), value, options: control.options, onChange } : null);
++const choice: SettingInputOf<'choice'> = (control, value, onChange, row) => {
++  if (!isText(value)) return null;
++  const kind = lookOf(control);
++  if (kind !== 'preview') return { kind, value, options: control.options, onChange };
++  const options = control.options.map((option) => ({ ...option, preview: option.preview, disabled: Boolean(option.disabled) }));
++  return { kind: 'custom', control: createElement(PreviewSelector<string>, { value, options, label: row.label, columns: control.columns, disabled: row.disabled, onChange }) };
++};
+ 
+ const select: SettingInputOf<'select'> = (control, value, onChange) =>
+   (isText(value) ? { kind: 'select', value, options: control.options, searchable: control.searchable, onChange } : null);
+diff --git a/src/settings/SettingsLayout/behavior/setting-preset.ts b/src/settings/SettingsLayout/behavior/setting-preset.ts
+new file mode 100644
+index 00000000..034b37b1
+--- /dev/null
++++ b/src/settings/SettingsLayout/behavior/setting-preset.ts
+@@ -0,0 +1,44 @@
++/* @layer renderer-shell @kind logic */
++import type { SettingsGroupData } from '@drizztdourden08/tessera/composites';
++import { readPath } from '../../../volume/read-path';
++import type { SettingItem } from '../../settings.type';
++import type { ItemGroup, PresetContext, SettingsRecord } from '../SettingsLayout.type';
++import { isSame } from './changed-keys';
++import { pathPatch } from './defaults-patch';
++
++const allowsValue = (item: SettingItem | undefined, value: unknown): boolean => {
++  if (!item) return false;
++  const { control } = item;
++  if (!control || !('options' in control)) return true;
++  return control.options.filter((choice) => choice.disabled).every((choice) =>
++    Array.isArray(value) ? !value.includes(choice.value) : value !== choice.value);
++};
++
++const settingPreset = <S extends object>(group: ItemGroup, ctx: PresetContext<S>): SettingsGroupData['preset'] => {
++  const { bundle } = group;
++  if (!bundle) return undefined;
++  const { settings, isBlocked, custom } = ctx;
++  const values = settings as SettingsRecord;
++  const read = (key: string): unknown => Object.hasOwn(values, key) ? values[key] : readPath(values, key);
++  const members = new Map((group.members ?? group.items).map((item) => [item.key, item]));
++  const choices = (bundle.presets ?? []).map((preset) => {
++    const changes = Object.entries(preset.values).filter(([key, value]) => !isSame(read(key), value));
++    const patch = pathPatch(settings, Object.fromEntries(changes));
++    const candidate = { ...settings, ...patch };
++    const disabled = changes.some(([key, value]) => !allowsValue(members.get(key), value) || (isBlocked(key, settings) && isBlocked(key, candidate)));
++    return { value: preset.id, label: preset.label, patch, disabled, matched: changes.length === 0 };
++  });
++  const selected = choices.find((choice) => choice.matched)?.value;
++  const options = choices.map(({ value, label, disabled }) => ({ value, label, disabled }));
++  const mixed = '';
++  if (choices.length && selected === undefined && bundle.look !== 'toggle') options.push({ value: mixed, label: custom, disabled: true });
++  return {
++    look: bundle.look, defaultOpen: bundle.defaultOpen, value: selected ?? mixed, options,
++    onChange: (value) => {
++      const choice = choices.find((option) => option.value === value);
++      if (choice && !choice.disabled && !choice.matched) ctx.onChange(choice.patch);
++    },
++  };
++};
++
++export { settingPreset };
+diff --git a/src/settings/index.ts b/src/settings/index.ts
+index 639937fe..178de0ae 100644
+--- a/src/settings/index.ts
++++ b/src/settings/index.ts
+@@ -1,6 +1,6 @@
+ /* @layer renderer-shell @kind barrel */
+ export type {
+-  LockOverlayProps, RenderControl, Section, SectionDef, SettingAction, SettingActionDef, SettingChoice, SettingChoiceDef, SettingControlDef, SettingDescriptionDef, SettingItemDef, SubSectionDef, SettingChoiceLook, SettingControl, SettingControlKind, SettingDescription, SettingItem, SettingItemFields, SettingJsonShape, SettingLayout, SettingLockCause,
++  LockOverlayProps, RenderControl, Section, SectionDef, SettingBundle, SettingAction, SettingActionDef, SettingChoice, SettingChoiceDef, SettingControlDef, SettingDescriptionDef, SettingItemDef, SubSectionDef, SettingChoiceLook, SettingControl, SettingControlKind, SettingDescription, SettingItem, SettingItemFields, SettingJsonShape, SettingLayout, SettingLockCause,
+   SettingsControlProps, SettingsLayoutProps, SettingsPatch, SettingsPreviewPlacement, SettingsValueSource, SettingVisibleWhen, SubSection, TabDef, TabRenderContext,
+ } from './settings.type';
+ export { createTabRegistry } from './tab-registry';
+diff --git a/src/settings/resolve-section-text.ts b/src/settings/resolve-section-text.ts
+index 53bd5b6e..aedc4873 100644
+--- a/src/settings/resolve-section-text.ts
++++ b/src/settings/resolve-section-text.ts
+@@ -1,20 +1,28 @@
+ /* @layer renderer-shell @kind logic */
+ import { resolveItemText } from './resolve-item-text';
+ import type { TextOf } from './resolve-item-text.type';
+-import type { Section, SectionDef, SubSection, SubSectionDef } from './settings.type';
++import type { Section, SectionDef, SettingBundle, SubSection, SubSectionDef } from './settings.type';
++
++const bundleOf = (bundle: SettingBundle | undefined, text: TextOf): { bundle?: SettingBundle<string> } => {
++  if (!bundle) return {};
++  const { presets, ...rest } = bundle;
++  return { bundle: { ...rest, presets: presets?.map((preset) => ({ ...preset, label: text(preset.label) })) } };
++};
+ 
+ const subOf = (sub: SubSectionDef, text: TextOf): SubSection => ({
+   id: sub.id,
+   title: text(sub.title),
++  ...bundleOf(sub.bundle, text),
+   items: sub.items.map((item) => resolveItemText(item, text)),
+ });
+ 
+ const resolveSectionText = (sections: readonly SectionDef[], text: TextOf): Section[] =>
+   sections.map((section) => {
+-    const { title, items, subsections, ...rest } = section;
++    const { title, items, subsections, bundle, ...rest } = section;
+     return {
+       ...rest,
+       title: text(title),
++      ...bundleOf(bundle, text),
+       ...(items === undefined ? {} : { items: items.map((item) => resolveItemText(item, text)) }),
+       ...(subsections === undefined ? {} : { subsections: subsections.map((sub) => subOf(sub, text)) }),
+     };
+diff --git a/src/settings/settings.type.ts b/src/settings/settings.type.ts
+index d841e6ed..8cb9edf3 100644
+--- a/src/settings/settings.type.ts
++++ b/src/settings/settings.type.ts
+@@ -6,6 +6,7 @@ import type { ButtonVariant, IconName } from '@drizztdourden08/tessera/primitive
+ import type { ConfirmActionOptions } from '../stores/dialog.type';
+ 
+ interface SettingChoice {
++  preview?: ReactNode;
+   value: string;
+   label: string;
+   hint?: string;
+@@ -14,12 +15,12 @@ interface SettingChoice {
+ 
+ type SettingLayout = 'inline' | 'wide';
+ 
+-type SettingChoiceLook = 'segmented' | 'select' | 'radio';
++type SettingChoiceLook = 'segmented' | 'select' | 'radio' | 'preview';
+ 
+ type SettingJsonShape = 'object' | 'array' | 'any';
+ 
+ type SettingControl =
+-  | { kind: 'choice'; options: SettingChoice[]; look?: SettingChoiceLook }
++  | { kind: 'choice'; options: SettingChoice[]; look?: SettingChoiceLook; columns?: number }
+   | { kind: 'select'; options: SettingChoice[]; searchable?: boolean }
+   | { kind: 'radio'; options: SettingChoice[] }
+   | { kind: 'range'; min: number; max: number; step?: number; format?: (value: number) => string }
+@@ -36,7 +37,7 @@ type SettingChoiceDef = Omit<SettingChoice, 'label' | 'hint'> & { label: Text; h
+ 
+ type SettingControlDef =
+   | Exclude<SettingControl, { options: SettingChoice[] }>
+-  | { kind: 'choice'; options: SettingChoiceDef[]; look?: SettingChoiceLook }
++  | { kind: 'choice'; options: SettingChoiceDef[]; look?: SettingChoiceLook; columns?: number }
+   | { kind: 'select'; options: SettingChoiceDef[]; searchable?: boolean }
+   | { kind: 'radio'; options: SettingChoiceDef[] }
+   | { kind: 'multi'; options: SettingChoiceDef[] };
+@@ -100,13 +101,21 @@ interface SettingsValueSource {
+   subscribe?: (listener: () => void) => () => void;
+ }
+ 
++interface SettingBundle<Label = Text> {
++  look?: 'segmented' | 'toggle';
++  defaultOpen?: boolean;
++  presets?: readonly { id: string; label: Label; values: SettingValues }[];
++}
++
+ interface SubSection {
++  bundle?: SettingBundle<string>;
+   id: string;
+   title: string;
+   items: SettingItem[];
+ }
+ 
+ interface Section {
++  bundle?: SettingBundle<string>;
+   id: string;
+   title: string;
+   items?: SettingItem[];
+@@ -115,12 +124,14 @@ interface Section {
+ }
+ 
+ interface SubSectionDef {
++  bundle?: SettingBundle;
+   id: string;
+   title: Text;
+   items: SettingItemDef[];
+ }
+ 
+ interface SectionDef {
++  bundle?: SettingBundle;
+   id: string;
+   title: Text;
+   items?: SettingItemDef[];
+@@ -181,6 +192,6 @@ interface TabDef<S extends object> {
+ }
+ 
+ export type {
+-  LockOverlayProps, RenderControl, RunSettingActionOptions, Section, SectionDef, SettingAction, SettingActionDef, SettingChoice, SettingChoiceDef, SettingChoiceLook, SettingControl, SettingControlDef, SettingControlKind, SettingDescription, SettingDescriptionDef, SettingItem, SettingItemDef, SettingItemFields, SettingJsonShape, SettingLayout, SettingLockCause, SettingValues,
++  LockOverlayProps, RenderControl, RunSettingActionOptions, Section, SectionDef, SettingBundle, SettingAction, SettingActionDef, SettingChoice, SettingChoiceDef, SettingChoiceLook, SettingControl, SettingControlDef, SettingControlKind, SettingDescription, SettingDescriptionDef, SettingItem, SettingItemDef, SettingItemFields, SettingJsonShape, SettingLayout, SettingLockCause, SettingValues,
+   SettingsControlProps, SettingsLayoutProps, SettingsPatch, SettingsPreviewPlacement, SettingsValueSource, SettingVisibleWhen, SubSection, SubSectionDef, TabDef, TabRenderContext,
+ };

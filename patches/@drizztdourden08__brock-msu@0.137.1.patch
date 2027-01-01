@@ -1,0 +1,117 @@
+diff --git a/src/player/channels/channel.type.ts b/src/player/channels/channel.type.ts
+index 8c5b3dfc978bd59661ca5b55cd2b9c1cb2951aa6..f4f4ca78d90d5375fa7ffade7be4bc9feb34d4e0 100644
+--- a/src/player/channels/channel.type.ts
++++ b/src/player/channels/channel.type.ts
+@@ -63,7 +63,7 @@ interface ChannelOptions {
+ interface SoundChannelApi {
+   kind: ChannelKind;
+   fadeNode: GainNode;
+-  trigger: (id: number, pan?: number) => void;
++  trigger: (id: number, pan?: number, crossfadeSeconds?: number) => void;
+   activeId: () => number | null;
+   snapshot: () => ChannelResume | null;
+   restore: (state: ChannelResume | null) => void;
+diff --git a/src/player/channels/stateful-channel.ts b/src/player/channels/stateful-channel.ts
+index 1cec7c937b727b617e2682b8115c8e162db84ae1..27d55aa52946732b8a2961692376a390ba40115e 100644
+--- a/src/player/channels/stateful-channel.ts
++++ b/src/player/channels/stateful-channel.ts
+@@ -30,7 +30,33 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
+     return state;
+   };
+ 
+-  const start = async (id: number, resume: ChannelResume | null): Promise<void> => {
++  const tails = new Map<ActiveProgram, ReturnType<typeof setTimeout>>();
++  const finish = (program: ActiveProgram): void => {
++    clearTimeout(tails.get(program));
++    tails.delete(program);
++    stopLayers(program.layers);
++  };
++  const clearTails = (): void => { tails.forEach((_, program) => finish(program)); };
++
++  const handOff = (outgoing: ActiveProgram, incoming: ActiveProgram, seconds: number): void => {
++    const now = ctx.currentTime;
++    const state = snapshot();
++    if (state) resumeById.set(state.id, state);
++    for (const layer of outgoing.layers) {
++      const level = layer.gain.gain, current = level.value;
++      level.cancelScheduledValues(now);
++      level.setValueAtTime(current, now);
++      level.linearRampToValueAtTime(0, now + seconds);
++    }
++    for (const layer of incoming.layers) {
++      const level = layer.gain.gain, target = level.value;
++      level.setValueAtTime(0, now);
++      level.linearRampToValueAtTime(target, now + seconds);
++    }
++    tails.set(outgoing, setTimeout(() => finish(outgoing), seconds * 1000));
++  };
++
++  const start = async (id: number, resume: ChannelResume | null, seconds = 0): Promise<void> => {
+     const mine = generation;
+     const program = byId.get(id);
+     if (!program) return;
+@@ -38,24 +64,27 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
+     const started = await startProgram({ ctx, name, fadeGain, loader, program, resume, isCurrent: () => mine === generation });
+     if (!started) return;
+ 
++    if (active && seconds > 0) handOff(active, started, seconds);
+     active = started;
+     pendingId = null;
+     restoreFull(fadeGain, ctx.currentTime);
+     onStart?.(id, started.layers.length, resume !== null);
+   };
+ 
+-  const trigger = (id: number): void => {
++  const trigger = (id: number, _pan?: number, seconds = 0): void => {
+     if (!restartOnRepeat && (active?.id === id || pendingId === id)) return;
+     const carried = carriedAcross(active, byId, id);
+     generation += 1;
+-    stopActive();
++    const overlap = active && active.id !== id && seconds > 0 && id !== 0 && byId.has(id);
++    if (!overlap) { clearTails(); stopActive(); }
+     pendingId = id === 0 ? null : id;
+     if (id === 0) return;
+-    void start(id, carried ?? savedResumeOf(resumeEnabled, resumeById, id));
++    void start(id, carried ?? savedResumeOf(resumeEnabled, resumeById, id), overlap ? seconds : 0);
+   };
+ 
+   const restore = (state: ChannelResume | null): void => {
+     generation += 1;
++    clearTails();
+     stopActive();
+     pendingId = state?.id ?? null;
+     if (!state) return;
+@@ -63,7 +92,7 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
+     void start(state.id, state);
+   };
+ 
+-  const stop = (): void => { generation += 1; pendingId = null; stopActive(); };
++  const stop = (): void => { generation += 1; pendingId = null; clearTails(); stopActive(); };
+ 
+   return {
+     kind: 'stateful',
+diff --git a/src/player/create-msu-engine.ts b/src/player/create-msu-engine.ts
+index c8a910f7ac3a0236a4490fc8aa8199e582713ca3..c152be72f58cd9753566e7ec545afa9e09c07a86 100644
+--- a/src/player/create-msu-engine.ts
++++ b/src/player/create-msu-engine.ts
+@@ -44,7 +44,7 @@ const createMsuEngine = <Ctx = unknown>(options: MsuEngineOptions<Ctx>): MsuEngi
+       return;
+     }
+     fadedToZero = false;
+-    music.trigger(targetTrack(config, variant, command.track, cue.context));
++    music.trigger(targetTrack(config, variant, command.track, cue.context), undefined, cue.crossfadeSeconds);
+   };
+ 
+   const isPlayingTrack = (cue: MusicCue<Ctx>): boolean => {
+diff --git a/src/types/music-cue.type.ts b/src/types/music-cue.type.ts
+index 435998df0d04e26057aa1ede4736e8da93bedad5..3b1ce2b2c37a297aef9bcec58fc8765cebd7b63c 100644
+--- a/src/types/music-cue.type.ts
++++ b/src/types/music-cue.type.ts
+@@ -1,6 +1,7 @@
+ /* @layer core @kind types */
+ interface MusicCue<Ctx = unknown> {
+   ctrl: number;
++  crossfadeSeconds?: number;
+   scene: number;
+   context: Ctx;
+ }

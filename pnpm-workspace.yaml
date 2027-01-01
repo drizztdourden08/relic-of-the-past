@@ -66,3 +66,8 @@ onlyBuiltDependencies:
   - esbuild
   - koffi
   - sharp
+
+patchedDependencies:
+  '@drizztdourden08/brock-react@0.137.1': patches/@drizztdourden08__brock-react@0.137.1.patch
+  '@drizztdourden08/tessera@0.154.2': patches/@drizztdourden08__tessera@0.154.2.patch
+  '@drizztdourden08/brock-msu@0.137.1': patches/@drizztdourden08__brock-msu@0.137.1.patch
