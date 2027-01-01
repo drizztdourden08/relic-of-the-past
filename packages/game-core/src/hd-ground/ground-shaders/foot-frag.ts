@@ -2,6 +2,15 @@
 import { GROWTH_HEAD } from './growth-head';
 
 const FOOT_FRAG = `${GROWTH_HEAD}
+bool hasGrassBelow(ivec2 root) {
+  // Crown outlines share the shade ink used on the ground beneath trees.
+  for (int down = 1; down <= 4; down += 1) {
+    int kind = landAt(root + ivec2(0, down));
+    if (kind != SHADE) return isGreen(kind);
+  }
+  return false;
+}
+
 int footAbove(ivec2 at) {
   for (int up = 1; up <= 4; up += 1) {
     int kind = kindAt(at - ivec2(0, up));
@@ -47,7 +56,7 @@ void main() {
       ivec2 root = world + ivec2(col, row), cell = ivec2(int(floor(float(root.x) / 3.0)), root.y / 5);
       if (root.x != cell.x * 3 + pick(cell, 104, 3) || !mayCover(world, root)) continue;
       int kind = landAt(root);
-      if ((!isGreen(kind) && kind != SHADE) || fieldAt(root).a > 0.0 || (meadowAt(toArea(root)) == DRY && chance(cell, 107) < 0.5)) continue;
+      if ((!isGreen(kind) && !(kind == SHADE && hasGrassBelow(root))) || fieldAt(root).a > 0.0 || (meadowAt(toArea(root)) == DRY && chance(cell, 107) < 0.5)) continue;
       int foot = footAbove(toArea(root)), tone = foot > 0 ? beforeTone(world, root, cell, foot) : isOnThing ? -1 : besideTone(world, root, cell);
       if (tone >= 0) { putRaised(tone); return; }
     }
