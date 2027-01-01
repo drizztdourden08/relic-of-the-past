@@ -31,6 +31,8 @@ const pictureAt = (ground: GroundKinds, cell: number): Uint8Array[] | null => {
   return picture[2]?.every((role, at) => at % SURFACE_BYTES !== 0 || localRoles.has(role)) ? picture : null;
 };
 
+const canPatch = (count: number, box: CellBox): boolean => count > 0 && count <= 8 && (box.right - box.left) * (box.bottom - box.top) <= 16;
+
 const blockChanges = (before: Uint16Array, after: Uint16Array): { changed: number[]; box: CellBox } | null => {
   const changed: number[] = [];
   const box = { left: ROOM_COLS, top: ROOM_COLS, right: 0, bottom: 0 };
@@ -42,7 +44,7 @@ const blockChanges = (before: Uint16Array, after: Uint16Array): { changed: numbe
     box.left = Math.min(box.left, x); box.right = Math.max(box.right, x + 1);
     box.top = Math.min(box.top, y); box.bottom = Math.max(box.bottom, y + 1);
   }
-  if (!changed.length || changed.length > 8 || (box.right - box.left) * (box.bottom - box.top) > 16) return null;
+  if (!canPatch(changed.length, box)) return null;
   return { changed, box };
 };
 
