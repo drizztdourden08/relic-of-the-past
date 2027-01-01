@@ -16,7 +16,7 @@ describe('modern dungeon map navigation', { tags: ['critical'] }, () => {
     const bindings = defaultModernBindings([]);
     bindings.core.confirm = { type: 'gamepad-button', index: SDL_BUTTON.EAST };
     const binding = { type: 'gamepad-button', index: SDL_BUTTON.DPAD_LEFT } as const;
-    const controls = menuControls({ bindings: { ...bindings, slots: [{ index: 1, binding }] }, others: [], scheme: schemeRuntime.assignments }, true);
+    const controls = menuControls({ bindings: { ...bindings, slots: [{ index: 1, label: 'Left', binding }] }, others: [], scheme: schemeRuntime.assignments }, true);
     const presses = (buttons: boolean[], axes: number[]) => controls.filter(control =>
       isBindingDown(control.binding, { keys: new Set(), pads: [{ buttons, axes }] }));
     const buttons: boolean[] = [], axes: number[] = [];
