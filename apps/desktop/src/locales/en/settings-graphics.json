@@ -12,7 +12,7 @@
   "sprite.doorPosts.label": "Door posts",
   "sprite.doorPosts.description": "Extend the posts down to the doorway threshold.",
   "sprite.animatedBush.label": "Breeze-blown bush",
-  "sprite.animatedBush.description": "Choose the original bush or an animated leafy version.",
+  "sprite.animatedBush.description": "Let the bush sway in the breeze and bend when you brush past it.",
   "section.rendering.title": "Rendering",
   "section.rendering-engine.title": "Engine",
   "new-renderer.label": "Optimized PPU",
