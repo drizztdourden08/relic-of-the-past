@@ -5,7 +5,7 @@ const clearBox = (gl: WebGL2RenderingContext, { layers: { baked, under } }: Grou
   gl.enable(gl.SCISSOR_TEST);
   gl.scissor(...box);
   gl.clearColor(0, 0, 0, 0);
-  for (const { framebuffer } of [baked, under]) {
+  for (const { framebuffer } of baked === under ? [baked] : [baked, under]) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
     gl.clear(gl.COLOR_BUFFER_BIT);
   }

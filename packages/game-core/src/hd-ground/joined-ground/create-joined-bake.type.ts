@@ -6,13 +6,17 @@ import type { JoinedGround } from './joined-ground.type';
 interface BakeJob {
   rule: BakeRule | null;
   box: Rect;
+  publish?: Rect;
 }
+
+type KnownPlace = Pick<GroundPlace, 'ground' | 'home' | 'version'>;
 
 interface JoinedState {
   bake: GroundBake | null;
   window: Rect | null;
-  laid: ReadonlyMap<number, Pick<GroundPlace, 'ground' | 'version'>>;
+  laid: ReadonlyMap<number, KnownPlace>;
   jobs: BakeJob[];
+  staging?: Pick<GroundBake['layers'], 'baked' | 'under'>;
   isWhole: boolean;
   other: GroundBake | null;
   ahead: { window: Rect; steps: (() => void)[] } | null;
@@ -42,4 +46,4 @@ interface JoinedBake {
   dispose: () => void;
 }
 
-export type { BakeJob, BakeMove, JoinedBake, JoinedState, LaidParts, ShownBakeNow };
+export type { BakeJob, BakeMove, JoinedBake, JoinedState, KnownPlace, LaidParts, ShownBakeNow };

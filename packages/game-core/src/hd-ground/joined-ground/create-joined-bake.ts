@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { rectHolds, rectMoved, rectShared, rectsWithout } from '../../shadow-casting/joined-land';
+import { rectAround, rectHolds, rectMoved, rectShared, rectsWithout } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
 import type { GroundBake, GroundPasses } from '../ground-bake';
 import type { JoinedBake, JoinedState } from './create-joined-bake.type';
@@ -21,19 +21,16 @@ const fits = ({ width, height }: GroundBake, before: Rect | null, window: Rect):
 const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): JoinedBake => {
   const now: JoinedState = { bake: null, window: null, laid: new Map(), jobs: [], isWhole: false, other: null, ahead: null, idle: 0 };
 
-  const run = (budget: number): void => { runJobs({ gl, passes }, now, budget); };
-
   const drop = (keepsFirst: boolean): void => { dropBakes(gl, now, keepsFirst); };
 
   const isMoved = (bake: GroundBake, before: Rect, joined: JoinedGround): boolean => {
     const isUrgent = !rectHolds(before, joined.seen);
     if (now.ahead?.window !== joined.window) {
-      if (now.jobs.length > 0 && !isUrgent) return false;
-      run(Infinity);
+      if (now.jobs.length > 0) return false;
       now.other ??= openJoinedBake(gl, joined.window, bake.parts, bake.isRoom);
       now.ahead = { window: joined.window, steps: moveSteps({ gl, from: bake, to: now.other, before }, joined) };
     }
-    for (const step of now.ahead.steps.splice(0, isUrgent ? Infinity : STEPS_PER_PICTURE)) step();
+    for (const step of now.ahead.steps.splice(0, isUrgent ? STEPS_PER_PICTURE * 2 : STEPS_PER_PICTURE)) step();
     return now.ahead.steps.length === 0;
   };
 
@@ -45,10 +42,11 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
   };
 
   const place = (bake: GroundBake, joined: JoinedGround): void => {
-    const fresh = layParts({ gl, bake, laid: now.laid }, joined);
-    now.laid = new Map(joined.parts.map(({ key, ground, version }) => [key, { ground, version }]));
+    const isInitial = now.laid.size === 0, fresh = layParts({ gl, bake, laid: now.laid }, joined);
+    now.laid = new Map(joined.parts.map(({ key, ground, version, home }) => [key, { ground, version, home }]));
     now.ahead = null;
-    for (const part of fresh) now.jobs.push(...jobsOver(bake, part));
+    const patches = isInitial && fresh.length > 0 ? [fresh.reduce(rectAround)] : fresh;
+    for (const part of patches) now.jobs.push(...jobsOver(bake, part));
   };
 
   const open = ({ window, parts, isRoom = false }: JoinedGround): void => {
@@ -57,7 +55,6 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
     drop(false);
     now.bake = openJoinedBake(gl, window, first.ground.surface.parts, isRoom);
     now.window = window;
-    now.jobs = [...jobsOver(now.bake, wholeOf(now.bake))];
   };
 
   return {
@@ -71,9 +68,9 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
       if (joined.parts.length === 0 || !now.bake || !now.window) return null;
       if (joined.window !== now.window && isMoved(now.bake, now.window, joined)) moveTo(now.bake, now.window, joined.window);
       const { bake, window } = now, shown = { ...joined, window };
-      if (!isAllLaid(now, shown)) place(bake, shown);
+      if (now.jobs.length === 0 && !isAllLaid(now, shown)) place(bake, shown);
       bake.hasSand = joined.parts.some(({ ground }) => ground.surface.hasSand);
-      run(JOB_PIXELS_PER_PICTURE);
+      runJobs({ gl, passes }, now, JOB_PIXELS_PER_PICTURE);
       now.isWhole ||= now.jobs.length === 0;
       return now.isWhole ? { bake, window } : null;
     },
