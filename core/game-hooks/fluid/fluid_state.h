@@ -22,7 +22,6 @@ void Fluid_BorderForget(void);
 void Fluid_LeftForget(void);
 void Fluid_ReturnForget(void);
 void Fluid_CoverForget(void);
-void Fluid_StairsForget(void);
 void Fluid_RoomForget(void);
 void Fluid_ViewForget(void);
 void Fluid_SightForget(void);
@@ -166,9 +165,6 @@ void Fluid_ShrinkView(void);  // the view of play again, after the flight
 // fluid_stairs.c
 bool Fluid_StairsBegin(void);
 bool Fluid_RunStairs(int *shift_x, int *shift_y);
-bool Fluid_IsClimbing(void);
-bool Fluid_ClimbFrame(void);     // the true core's frame while the player is on the stairs
-void Fluid_ClimbOnOldFloor(void);  // the same in the sleeping copy of the floor he comes from
 
 // fluid_places.c
 bool Fluid_PlaceBegins(void);

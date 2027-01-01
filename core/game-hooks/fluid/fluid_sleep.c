@@ -90,7 +90,6 @@ bool GameHook_FluidSleeps(void) {
   if (left != NULL) WalkHome(left);
   else Sprite_Main();
   NoNewShots();
-  Fluid_ClimbOnOldFloor();
   return true;
 }
 
