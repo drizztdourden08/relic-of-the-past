@@ -13,15 +13,8 @@ import { litRecord } from './lit-record';
 import { roomPicture } from './room-picture';
 import { tellDayClock } from './tell-day-clock';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
-import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
+import { FIRST_PATIENCE } from './useShadowCastingLoop.constants';
 import type { LitPace, LitPicture, LitRecord, ShadowLoopParams } from './useShadowCastingLoop.type';
-
-const mayDraw = (pace: LitPace, time: number): boolean => {
-  if (liveSettingsNow()?.vanillaSafe === true) return false;
-  const isResting = pace.step >= PICTURE_STEPS.length;
-  if (isResting) keepPace(pace, time);
-  return !isResting;
-};
 
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
   const { status, isWanted, canvasKey, canvasRef, pictureNow, plainNow, fxCanvasRef, shadowCanvasRef, roomWaterRef } = params;
@@ -57,7 +50,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const { project } = useLightStudioStore.getState();
       const picture = pictureNow(time);
       const pace = paceRef.current;
-      if (!mayDraw(pace, time) || !project || !picture) {
+      if (liveSettingsNow()?.vanillaSafe === true || !project || !picture) {
         arm('off');
         lit.sword.rest();
         lit.fire.rest();
