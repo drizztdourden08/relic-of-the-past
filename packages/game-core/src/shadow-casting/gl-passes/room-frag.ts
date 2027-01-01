@@ -55,7 +55,6 @@ const float UNDER_FEET = 0.55;
 const float UNDER_OVERHANG = 0.55;
 const float OWN_MARKS = 48.1;
 const float BEAM_ON_THINGS = 0.6;
-const float SKY_CAST = 0.42;
 const float FEET_CAST = 0.62;
 const float MOON_ON_WHITE = 0.45;
 
@@ -87,8 +86,8 @@ float cornered(vec2 area) {
 
 float shelter(vec2 area, vec2 frame) {
   vec4 room = texture(u_light, area / u_size), casts = texture(u_casts, frame / u_frame);
-  float under = max(casts.r * SKY_CAST, casts.g * FEET_CAST);
-  return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * overhead(room.a) * (1.0 - under);
+  // Indoor ambient light has no direction. Lamps and window beams apply their own shadow masks.
+  return mix(0.72, 1.0, room.g) * overhead(room.a) * (1.0 - casts.g * FEET_CAST);
 }
 
 vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
