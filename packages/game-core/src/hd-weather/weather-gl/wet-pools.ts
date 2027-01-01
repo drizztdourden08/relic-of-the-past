@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { FOOT_DROPS } from '../puddles/foot-drops-glsl';
 import { RAIN_LANDING } from './rain-landing';
 
 const WET_POOLS = `${RAIN_LANDING}
@@ -46,7 +47,7 @@ float bareAt(vec3 color) {
 }
 `;
 
-const WET_SOIL = `
+const WET_SOIL = `${FOOT_DROPS}
 const vec3 PUDDLE_SKY = vec3(0.105, 0.165, 0.255);
 const vec3 PUDDLE_RING = vec3(0.3, 0.36, 0.42);
 uniform float u_wet;
@@ -81,7 +82,7 @@ float ringsAt(vec2 at, float dry, vec2 more) {
   }
   return found;
 }
-vec3 withPuddle(vec3 damp, vec3 light, vec2 world) {
+vec3 poolColor(vec3 damp, vec3 light, vec2 world) {
   if (u_pools <= 0.0) return damp;
   float dry = 8.0 * (1.0 - u_pools), edge = puddleAt(world) + dry, pool = 1.0 - smoothstep(-1.6, 1.0, edge);
   float rim = (1.0 - smoothstep(0.0, 5.0, edge)) * (1.0 - pool) * smoothstep(0.0, 0.4, u_pools);
@@ -92,6 +93,10 @@ vec3 withPuddle(vec3 damp, vec3 light, vec2 world) {
   vec3 water = damp * 0.36 + mirrored * PUDDLE_SKY * (0.55 + 0.75 * sky);
   if (u_drops > 0.0 && edge < -0.5) water += mirrored * PUDDLE_RING * max(ringsAt(at, dry, vec2(0.0)), ringsAt(at, dry, vec2(607.0, 1206.0)));
   return mix(damp * (1.0 - 0.3 * rim), water, pool);
+}
+vec3 withPuddle(vec3 damp, vec3 light, vec2 world) {
+  vec3 ground = poolColor(damp, light, world);
+  return mix(ground, min(light, vec3(1.0)) * vec3(0.54, 0.75, 0.90), footDropsAt(world));
 }
 `;
 

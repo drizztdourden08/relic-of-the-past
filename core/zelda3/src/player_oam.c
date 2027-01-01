@@ -797,8 +797,7 @@ static void LinkOam_CarryWideHighX(void) {
 void LinkOam_Main() {  // 8da18e
   if (GameHook_FluidHidesPlayer()) return;
   uint16 y_coord_backup = link_y_coord;
-  const bool puddle = !draw_water_ripples_or_grass && GameHook_PuddleFootstep();
-  if (puddle) draw_water_ripples_or_grass = 1;
+  if (!draw_water_ripples_or_grass) GameHook_PuddleFootstep();
 
   if (submodule_index == 18 || submodule_index == 19) {
     int t = submodule_index == 18 ? 0 : 12;
@@ -1194,7 +1193,6 @@ continue_after_set:
 
   if (submodule_index == 18 || submodule_index == 19)
     link_y_coord = y_coord_backup;
-  if (puddle) draw_water_ripples_or_grass = 0;
 }
 
 uint8 FindMostSignificantBit(uint8 v) {  // 8daac3

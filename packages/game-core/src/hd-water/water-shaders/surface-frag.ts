@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { FOOT_DROPS } from '../../hd-weather/puddles/foot-drops-glsl';
 import { SURFACE_CALM } from './surface-calm';
 import { SURFACE_FALL_BODY } from './surface-fall-body';
 import { SURFACE_FALL_SHAPE } from './surface-fall-shape';
@@ -16,7 +17,7 @@ import { SURFACE_WHIRL } from './surface-whirl';
 
 const surfaceFrag = (isRelief: boolean): string => [
   SURFACE_UNIFORMS, `const bool IS_RELIEF = ${String(isRelief)};`,
-  SURFACE_WAVES, SURFACE_PIXEL, SURFACE_SWELL, SURFACE_POOL, SURFACE_WATER, SURFACE_MIRROR, SURFACE_WHIRL, SURFACE_CALM, SURFACE_RIM, SURFACE_FALL_SHAPE, SURFACE_FALL_BODY, SURFACE_FALLS, SURFACE_MAIN,
+  SURFACE_WAVES, SURFACE_PIXEL, SURFACE_SWELL, SURFACE_POOL, SURFACE_WATER, SURFACE_MIRROR, SURFACE_WHIRL, SURFACE_CALM, SURFACE_RIM, SURFACE_FALL_SHAPE, SURFACE_FALL_BODY, SURFACE_FALLS, FOOT_DROPS, SURFACE_MAIN,
 ].join('\n');
 
 export { surfaceFrag };

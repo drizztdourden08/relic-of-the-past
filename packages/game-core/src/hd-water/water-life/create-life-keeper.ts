@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { footDrops, NO_DROPS } from '../../hd-weather/puddles/foot-drops';
 import { blueCasts } from './blue-casts';
 import { bodiesOf } from './bodies-of';
 import { followBody } from './follow-body';
@@ -13,7 +14,7 @@ import { roomWetTile } from './room-wet-tile';
 import { stampBody } from './stamp-body';
 import { stripSplashes } from './strip-splashes';
 import { wakesOf } from './wakes-of';
-import { PARTS, PUSH_LIMIT } from './water-life.constants';
+import { LINK, PARTS, PUSH_LIMIT } from './water-life.constants';
 import type { Body, BodyPast, LifeFrame, LifeKeeper, Push, Splash, StampLayer } from './water-life.type';
 
 const createLifeKeeper = (): LifeKeeper => {
@@ -39,7 +40,14 @@ const createLifeKeeper = (): LifeKeeper => {
   return {
     follow: (frame) => {
       const { width, height, time, shown } = frame, bodies = bodiesOf(frame, blueCasts(frame));
-      roomWetTile(frame, bodies);
+      const link = bodies.find(({ cast }) => cast.kind === LINK);
+      const wetFloor = roomWetTile(frame, bodies);
+      if (link && wetFloor) {
+        link.isAtWater = false;
+        link.depth = 'dry';
+        link.sunk = 0;
+      }
+      const drops = shown.hasSplashes && link && frame.places.some(({ isRoom }) => isRoom) ? footDrops(link.x, link.foot - 1) : NO_DROPS;
       const stamps: StampLayer = { data: new Uint8Array(width * height), width, height };
       stripSplashes(frame, bodies, stamps);
       const moved = bodies.map((body) => follow(frame, body));
@@ -51,7 +59,7 @@ const createLifeKeeper = (): LifeKeeper => {
       stampSplashes(stamps, frame);
       const list = new Float32Array(PUSH_LIMIT * PARTS);
       list.set([...moved.flatMap(({ pushes }) => pushes), ...landed, ...footPushes(frame)].slice(0, PUSH_LIMIT).flat());
-      return { stamps, ...lifeLists(bodies, shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
+      return { stamps, footDrops: drops, ...lifeLists(bodies, shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
     },
   };
 };

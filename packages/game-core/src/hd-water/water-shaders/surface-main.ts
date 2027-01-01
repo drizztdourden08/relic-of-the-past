@@ -92,6 +92,13 @@ void main() {
   vec2 area = frame + u_view;
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
+  if (u_room > 0.5 && u_veil < 0.5 && u_strength > 0.0 && (mask.r == 1u || mask.r == 2u)) {
+    float droplets = footDropsAt(frame);
+    if (droplets > 0.0) {
+      o_color = IS_RELIEF ? vec4(0.5, 0.5, 0.0, 0.0) : vec4(mix(plain, vec3(0.72, 0.86, 0.95) * u_bright, droplets * u_strength), 1.0);
+      return;
+    }
+  }
   float wet = texelFetch(u_field, ivec2(area), 0).r;
   bool isWet = wet > 0.5;
   if (wet <= 0.01 && mask.r != 6u && textureSize(u_falls, 0).x == 1) { soak(area, mask.r); return; }

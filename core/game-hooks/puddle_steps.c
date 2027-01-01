@@ -1,10 +1,11 @@
 /* @layer core-game-hooks @kind native */
 // Read-only contact with puddles drawn by the renderer. Collision, swimming and the actual tile
-// attributes remain entirely under the game's control. Only the foot artwork and its slosh use this.
+// attributes remain entirely under the game's control. Only a shader droplet event and its slosh use this.
 #include "game_hooks_internal.h"
 #include "hd_weather.h"
 #include "src/player.h"
 #include <math.h>
+#include <stdlib.h>
 
 typedef struct RainCells {
   int left, top, cells, place;
@@ -20,8 +21,28 @@ typedef struct WetTile {
 } WetTile;
 static WetTile s_floor;
 
+typedef struct PuddleStep {
+  int x, y, place, direction;
+  uint32 frame;
+  bool valid;
+} PuddleStep;
+static PuddleStep s_step;
+
 static int Place(void) { return player_is_indoors ? 0x10000 + dungeon_room_index : overworld_area_index; }
-void PuddleSteps_Clear(void) { s_rain.cells = 0; }
+void PuddleSteps_Clear(void) {
+  s_rain.cells = 0;
+  if (!player_is_indoors) s_step.valid = false;
+}
+
+// Foot offsets relative to the current player survive camera movement. Zero means no visible step.
+EMSCRIPTEN_KEEPALIVE
+int WasmPuddleStep(void) {
+  uint32 age = (uint32)frame_ctr_dbg - s_step.frame;
+  if (!s_step.valid || age >= 13 || s_step.place != Place() || submodule_index) return 0;
+  int dx = s_step.x - link_x_coord, dy = s_step.y - link_y_coord;
+  if (abs(dx) > 63 || abs(dy) > 63) return 0;
+  return (dx + 64) | ((dy + 64) << 7) | ((age + 1) << 14) | (s_step.direction << 18);
+}
 
 EMSCRIPTEN_KEEPALIVE
 void WasmWeatherPuddleCells(int left, int top, int cells, float fill) {
@@ -29,8 +50,12 @@ void WasmWeatherPuddleCells(int left, int top, int cells, float fill) {
 }
 
 EMSCRIPTEN_KEEPALIVE
-void WasmRoomWetTile(int across, int down, uint32 upper, uint32 lower) {
+int WasmRoomWetTile(int across, int down, uint32 upper, uint32 lower) {
   s_floor = (WetTile){{upper, lower}, link_x_coord - across, link_y_coord - down, dungeon_room_index, frame_counter};
+  if (!player_is_indoors || draw_water_ripples_or_grass || link_is_in_deep_water || (unsigned)across >= 8 || (unsigned)down >= 8) return 0;
+  // The entire cosmetic tile is too shallow for a swimming wake. RoomAtFoot samples
+  // individual painted pixels separately to decide whether a footfall splashes.
+  return (upper | lower) != 0;
 }
 
 static float Fract(float n) { return n - floorf(n); }
@@ -90,21 +115,19 @@ static bool RoomAtFoot(void) {
   return (unsigned)x < 8 && (unsigned)y < 8 && (s_floor.rows[y / 4] & (1u << ((y % 4) * 8 + x)));
 }
 
-bool GameHook_PuddleFootstep(void) {
-  if (!(s_rain.cells || s_floor.rows[0] || s_floor.rows[1])) return false;
-  if (submodule_index || link_is_in_deep_water || link_auxiliary_state || (link_z_coord && BYTE(link_z_coord) != 0xff)) return false;
-  if (main_module_index != MODULE_DUNGEON && main_module_index != MODULE_OVERWORLD && main_module_index != MODULE_OVERWORLD_SPECIAL_AREA) return false;
-  if (link_player_handler_state != kPlayerState_Ground && link_player_handler_state != kPlayerState_StartDash) return false;
-  if (link_x_coord_prev == link_x_coord && link_y_coord_prev == link_y_coord) return false;
-  if (!RainAtFoot() && !RoomAtFoot()) return false;
-  static uint8 last_sound;
-  static bool played;
-  if (!Link_PermissionForSloshSounds() && (!played || frame_counter != last_sound)) {
-    Ancilla_Sfx2_Near(28);
-    last_sound = frame_counter;
-    played = true;
-  } else if (last_sound != frame_counter) {
-    played = false;
-  }
-  return true;
+void GameHook_PuddleFootstep(void) {
+  if (!(s_rain.cells || s_floor.rows[0] || s_floor.rows[1])) return;
+  if (submodule_index || link_is_in_deep_water || link_auxiliary_state || (link_z_coord && BYTE(link_z_coord) != 0xff)) return;
+  if (main_module_index != MODULE_DUNGEON && main_module_index != MODULE_OVERWORLD && main_module_index != MODULE_OVERWORLD_SPECIAL_AREA) return;
+  if (link_player_handler_state != kPlayerState_Ground && link_player_handler_state != kPlayerState_StartDash) return;
+  if (link_x_coord_prev == link_x_coord && link_y_coord_prev == link_y_coord) return;
+  if (!RainAtFoot() && !RoomAtFoot()) return;
+  if (Link_PermissionForSloshSounds() || (s_step.valid && s_step.frame == (uint32)frame_ctr_dbg)) return;
+  Ancilla_Sfx2_Near(28);
+  int dx = (int16)(link_x_coord - link_x_coord_prev), dy = (int16)(link_y_coord - link_y_coord_prev);
+  dx = (dx > 0) - (dx < 0);
+  dy = (dy > 0) - (dy < 0);
+  int side = (frame_counter & 16) ? 2 : -2;
+  s_step = (PuddleStep){link_x_coord + side * dy, link_y_coord - side * dx, Place(),
+                         (dy + 1) * 3 + dx + 1, (uint32)frame_ctr_dbg, true};
 }

@@ -31,7 +31,7 @@ uint8 HdWeather_Swap(uint8 kinds);
 // Around the lines of a frame (ZeldaDrawPpuFrame).
 void GameHook_HdWeatherBegin(struct Ppu *ppu);
 void GameHook_HdWeatherEnd(struct Ppu *ppu);
-bool GameHook_PuddleFootstep(void);
+void GameHook_PuddleFootstep(void);
 void PuddleSteps_Clear(void);
 
 #endif  // GAME_HOOKS_HD_WEATHER_H
