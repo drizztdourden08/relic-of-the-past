@@ -11,7 +11,7 @@ enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFe
        kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16, kModule_SpecialArea = 11, kPictureWidth = 256, kPictureHeight = 224, kFirstPacked = 0x80, kMargin = 40 };
 
 static int s_x, s_y, s_closed_count;
-static bool s_known;
+static bool s_known, s_glided;
 static uint16 s_closed[kMostClosed];
 
 static uint16 PairOf(int a, int b, bool dark) {
@@ -155,8 +155,15 @@ void Fluid_ViewMove(int x, int y) {
 }
 
 void Fluid_ViewGlide(int from_x, int from_y, float t) {
+  s_glided = true;
   t = t * t * (3 - 2 * t);
-  Fluid_ViewSet(from_x + (int)(((int)BG2HOFS_copy2 - from_x) * t), from_y + (int)(((int)BG2VOFS_copy2 - from_y) * t));
+  int x = from_x + (int)(((int)BG2HOFS_copy2 - from_x) * t);
+  int y = from_y + (int)(((int)BG2VOFS_copy2 - from_y) * t);
+  if (!hdr_dungeon_dark_with_lantern || Fluid_LightDrawsDark()) {
+    x = clampi(x, s_x - kGlidePixels, s_x + kGlidePixels);
+    y = clampi(y, s_y - kGlidePixels, s_y + kGlidePixels);
+  }
+  Fluid_ViewSet(x, y);
 }
 
 // The parts that ever draw a place from another corner than the game's camera.
@@ -186,6 +193,7 @@ static void FollowOverLand(void) {
 static int Settle(int at, int goal) {
   const int passed = (int)(Fluid_ShownFrames() - s_moved_at);
   int way = goal - at, step = FluidMin(FluidMax(1, abs(way) / kSettleShare), 1 + passed / 3);
+  if (player_is_indoors) step = FluidMin(step, kGlidePixels);
   return clampi(goal, at - step, at + step);
 }
 
@@ -206,7 +214,7 @@ static void SettleOnCamera(void) {
   Fluid_RestingPlace(&x, &y);
   // However slowly it begins, it never lets him walk out of the picture.
   Fluid_ViewSet(KeepNear(Settle(s_x, x), x, link_x_coord, kPictureWidth), KeepNear(Settle(s_y, y), y, link_y_coord, kPictureHeight));
-  if (!played || hdr_dungeon_dark_with_lantern || (s_x == x && s_y == y)) s_known = false;
+  if (!played || (hdr_dungeon_dark_with_lantern && !Fluid_LightDrawsDark()) || (s_x == x && s_y == y)) s_known = false;
 }
 
 void Fluid_ViewFollow(void) {
@@ -214,6 +222,10 @@ void Fluid_ViewFollow(void) {
   // camera at once.
   if (s_place != Fluid_PlaceNow()) s_known = false;
   Fluid_ViewArrived();
+  if (s_glided) {
+    s_glided = false;
+    return;
+  }
   if (main_module_index == MODULE_MENU) return;
   if (Fluid_OutdoorsInPlay()) FollowOverLand();
   else SettleOnCamera();
@@ -273,4 +285,4 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
   if (*top == 0 && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240)) *bottom = kRowsOf240;
 }
 
-void Fluid_ViewForget(void) { s_known = false; }
+void Fluid_ViewForget(void) { s_known = s_glided = false; }
