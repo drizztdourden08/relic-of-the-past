@@ -10,9 +10,14 @@ const createLitCover = (canvas: HTMLCanvasElement): LitCover | null => {
   const now: KeptPicture = { view: null, isTaken: false };
   return {
     keep: (layers, hasLight) => {
-      const { view } = fluidNow, [first] = layers;
+      const { view } = fluidNow, first = layers[1] ?? layers[0];
       Object.assign(fluidNow, { hasLitCover: first !== undefined && view !== null, hasLight });
-      if (!first || view?.frame === now.view?.frame) return;
+      if (!view) {
+        now.view = null;
+        now.isTaken = false;
+        return;
+      }
+      if (!first || view.frame === now.view?.frame) return;
       if (pen.canvas.width !== first.width) pen.canvas.width = first.width;
       if (pen.canvas.height !== first.height) pen.canvas.height = first.height;
       for (const layer of layers) pen.drawImage(layer, 0, 0, first.width, first.height);
