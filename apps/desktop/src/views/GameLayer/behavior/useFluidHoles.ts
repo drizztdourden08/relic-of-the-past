@@ -31,6 +31,7 @@ const useFluidHoles = (params: FluidHolesParams): HdGround => {
 
   useCanvasOverlayLoop<HolePicture>({
     status,
+    effect: 'holes',
     isWanted,
     canvasKey,
     gameCanvasRef: canvasRef,

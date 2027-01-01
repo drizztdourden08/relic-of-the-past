@@ -10,9 +10,9 @@ interface OverlayLoopContext {
   fxCanvas: HTMLCanvasElement;
 }
 
-type EffectName = 'ground' | 'seasons' | 'snow' | 'light' | 'water' | 'weather';
+type EffectName = 'ground' | 'holes' | 'cover' | 'seasons' | 'snow' | 'light' | 'water' | 'weather';
 
-type EffectArrival = () => 'building' | 'ready' | 'failed';
+type EffectArrival = (time: number) => 'building' | 'ready' | 'failed';
 
 interface CanvasOverlayLoopConfig<R extends Disposable> {
   status: string;

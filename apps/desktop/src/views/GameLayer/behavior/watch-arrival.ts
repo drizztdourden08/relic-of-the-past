@@ -7,13 +7,18 @@ import type { EffectArrival, EffectName } from './useCanvasOverlayLoop.type';
 
 const seconds = (ms: number): string => `${(ms / MS_PER_SECOND).toFixed(1)} s`;
 
+let steppedAt = -Infinity;
+
 const watchArrival = (effect: EffectName | undefined, canvas: HTMLCanvasElement): EffectArrival => {
   if (!effect) return () => 'ready';
   const from = performance.now(), word = EFFECT_WORDS[effect];
   let isHere = false;
   log.app(`[Picture] ${word}: building ${buildRecordOf(canvas)?.programs ?? 0} programs`);
-  return () => {
-    stepBuilds();
+  return (time) => {
+    if (steppedAt !== time) {
+      steppedAt = time;
+      stepBuilds();
+    }
     if (isHere) return 'ready';
     const state = buildStateOf(canvas), record = buildRecordOf(canvas);
     if (state === 'failed') tellEffectOff(effect, record);

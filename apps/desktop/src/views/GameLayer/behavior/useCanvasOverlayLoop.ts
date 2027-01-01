@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
 import { forgetBuilds } from '@rotp/game-core';
+import { needsPicture } from './needs-picture';
 import { openArrival } from './open-arrival';
 import { openingTurn } from './opening-turn';
 import { watchArrival } from './watch-arrival';
@@ -41,12 +42,12 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
       opened = renderer;
 
       const loop = (time: number) => {
-        const state = arrival();
+        const state = arrival(time);
         if (state === 'failed') {
           close();
           return;
         }
-        if (state === 'ready') {
+        if (state === 'ready' && (!effect || needsPicture(time))) {
           rendererRef.current = renderer;
           onFrame({ renderer, gameCanvas, fxCanvas, time });
         }

@@ -11,6 +11,7 @@ const useLitCover = (params: LitCoverParams): void => {
 
   useCanvasOverlayLoop<LitCover>({
     status,
+    effect: 'cover',
     isWanted,
     isLast: true,
     canvasKey,
@@ -24,7 +25,7 @@ const useLitCover = (params: LitCoverParams): void => {
       const drawn = [groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef, coverCanvasRef]
         .map(({ current }) => current).filter((canvas) => canvas !== null).filter(({ hidden, width }) => !hidden && width > 0);
       const base = fxCanvasRef.current;
-      cover.keep(base && drawn.length > 0 ? [...drawn.slice(0, 1), base, ...drawn] : [], shadowCanvasRef.current?.hidden === false);
+      cover.keep(base && drawn.length > 0 ? [base, ...drawn] : [], shadowCanvasRef.current?.hidden === false);
     },
   });
 };
