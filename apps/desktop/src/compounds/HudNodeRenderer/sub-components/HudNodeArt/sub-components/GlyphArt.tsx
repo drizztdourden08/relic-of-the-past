@@ -1,4 +1,7 @@
 /* @layer renderer-hud @kind component */
+import { ASSIGNMENT_HOLD_MS } from '@app/input/menu-presses';
+import './GlyphArt.css';
+import { ProgressRing } from '../../../../../primitives/ProgressRing';
 import { TILE, resolveValue } from '@rotp/hud';
 import { HudBox } from '../../../../../primitives/HudBox';
 import { HudGlyph } from '../../../../../composites/HudGlyph';
@@ -17,8 +20,12 @@ const GlyphArt = (props: GlyphArtProps) => {
   if (!source) return press === 'slot-any' ? <SlotGlyphs content={content} scale={scale} /> : null;
 
   return (
-    <HudBox style={{ opacity: isGlyphQuiet(slot, { content, dimmed }) ? DIMMED_GLYPH_OPACITY : 1 }}>
+    <HudBox style={{ position: 'relative', width: TILE * scale, height: TILE * scale, opacity: isGlyphQuiet(slot, { content, dimmed }) ? DIMMED_GLYPH_OPACITY : 1 }}>
       <HudGlyph source={source} scale={scale} size={TILE} />
+      {slot === dataScope.assigning_slot && Boolean(slot) && (
+        <ProgressRing progress={0} size={TILE * scale * 1.24} durationMs={ASSIGNMENT_HOLD_MS}
+          className="hud-assignment-arc" />
+      )}
     </HudBox>
   );
 };

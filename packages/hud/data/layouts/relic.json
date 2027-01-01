@@ -535,11 +535,11 @@
                   "when": "owned == 1 or carrying == 1",
                   "hint": {
                     "words": {
-                      "en": "Press a button to put it there", "de": "Zum Belegen eine Taste drücken",
-                      "es": "Pulsa un botón para ponerlo ahí", "fr": "Appuyez sur un bouton pour l'y mettre",
-                      "it": "Premi un pulsante per metterlo lì", "ja": "ボタンを押すとそこに入る",
-                      "nl": "Druk op een knop om het daar te zetten", "pl": "Naciśnij przycisk, aby go tam dać",
-                      "pt": "Aperte um botão para pôr nele", "sv": "Tryck på en knapp och lägg det där"
+                      "en": "Hold a button to assign", "de": "Zum Belegen eine Taste halten",
+                      "es": "Mantén un botón para asignarlo", "fr": "Maintenez un bouton pour l'attribuer",
+                      "it": "Tieni premuto un pulsante per assegnarlo", "ja": "ボタンを長押しして割り当てる",
+                      "nl": "Houd een knop vast om toe te wijzen", "pl": "Przytrzymaj przycisk, aby przypisać",
+                      "pt": "Segure um botão para atribuir", "sv": "Håll in en knapp för att tilldela"
                     }
                   }
                 },
@@ -977,7 +977,7 @@
                 "$comment": "Only a ring: it marks the button of the thing under the cursor and the button just pressed.",
                 "element": {"type": "spacer"},
                 "size": {"w": {"px": 14}, "h": {"px": 14}},
-                "margin": {"left": -1, "top": -1},
+                "justifySelf": "center", "alignSelf": "center",
                 "style": {"radius": 999},
                 "place": {"column": 1, "row": 1},
                 "states": [

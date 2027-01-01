@@ -2,6 +2,7 @@
 import type { CSSProperties } from 'react';
 
 interface ProgressRingProps {
+  durationMs?: number;
   size: number;
   progress: number;
   className?: string;

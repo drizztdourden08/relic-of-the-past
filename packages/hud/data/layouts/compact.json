@@ -1178,16 +1178,16 @@
               "act": {"do": "assign", "toggle": true},
               "hint": {
                 "words": {
-                  "en": "Press a button to put it there",
-                  "de": "Zum Belegen eine Taste drücken",
-                  "es": "Pulsa un botón para ponerlo ahí",
-                  "fr": "Appuyez sur un bouton pour l'y mettre",
-                  "it": "Premi un pulsante per metterlo lì",
-                  "ja": "ボタンを押すとそこに入る",
+                  "en": "Hold a button to assign",
+                  "de": "Zum Belegen eine Taste halten",
+                  "es": "Mantén un botón para asignarlo",
+                  "fr": "Maintenez un bouton pour l'attribuer",
+                  "it": "Tieni premuto un pulsante per assegnarlo",
+                  "ja": "ボタンを長押しして割り当てる",
                   "nl": "Druk op een knop ervoor",
-                  "pl": "Naciśnij przycisk, aby go tam dać",
-                  "pt": "Aperte um botão para pôr nele",
-                  "sv": "Tryck på en knapp och lägg det där"
+                  "pl": "Przytrzymaj przycisk, aby przypisać",
+                  "pt": "Segure um botão para atribuir",
+                  "sv": "Håll in en knapp för att tilldela"
                 }
               }
             }
