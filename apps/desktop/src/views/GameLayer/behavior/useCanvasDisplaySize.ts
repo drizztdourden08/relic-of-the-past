@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
 import type React from 'react';
+import { canvasSizes } from './lit-size';
 import type { DisplaySize } from '../GameLayer.type';
 
 const useCanvasDisplaySize = (
@@ -10,19 +11,29 @@ const useCanvasDisplaySize = (
   canvasKey: string | number,
 ): void => {
   useEffect(() => {
+    const observer = new ResizeObserver((entries) => {
+      for (const { target, contentRect } of entries) {
+        if (target instanceof HTMLCanvasElement && contentRect.width && contentRect.height) {
+          canvasSizes.set(target, { width: contentRect.width, height: contentRect.height });
+        }
+      }
+    });
     const applyStyles = () => {
       for (const ref of canvasRefs) {
         const canvas = ref.current;
         if (!canvas) continue;
+        if (!canvasSizes.has(canvas)) canvasSizes.set(canvas, fitSize);
+        observer.observe(canvas);
         canvas.style.width = `${fitSize.width}px`;
         canvas.style.height = `${fitSize.height}px`;
       }
     };
     applyStyles();
-    if (status === 'running') {
-      const id = requestAnimationFrame(applyStyles);
-      return () => cancelAnimationFrame(id);
-    }
+    const id = status === 'running' ? requestAnimationFrame(applyStyles) : null;
+    return () => {
+      if (id !== null) cancelAnimationFrame(id);
+      observer.disconnect();
+    };
   }, [fitSize, status, canvasKey]);
 };
 
