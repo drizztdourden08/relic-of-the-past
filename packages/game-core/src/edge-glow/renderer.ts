@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { EdgeGlowRenderer, EdgeGlowOptions } from './edge-glow.type';
+import type { DeathMagicFrame, EdgeGlowRenderer, EdgeGlowOptions } from './edge-glow.type';
+import { createDeathMagic } from './create-death-magic';
 import { createTexture } from '../webgl/gl-helpers';
 import { compilePrograms } from './compile-programs';
 import { getUniformLocations } from './get-uniform-locations';
@@ -52,14 +53,16 @@ const createEdgeGlowRenderer = (glCanvas: HTMLCanvasElement, options: EdgeGlowOp
     settings: { blurRadius, glowIntensity, noiseSpeed, noiseScale, blurPasses },
   };
 
+  const deathMagic = createDeathMagic(pipe);
   const resize = (w: number, h: number): void => resizeEdgeGlow(pipe, state, w, h);
 
-  const render = (gameCanvas: HTMLCanvasElement, time: number, cleanFrame?: CleanFrame | null): void => {
+  const render = (gameCanvas: HTMLCanvasElement, time: number, cleanFrame?: CleanFrame | null, death?: DeathMagicFrame | null): void => {
     if (gl.isContextLost()) return;
     if (gameCanvas.width !== state.width || gameCanvas.height !== state.height) {
       resize(gameCanvas.width, gameCanvas.height);
     }
     const mirrorSrcTexture = uploadEdgeGlowFrames(pipe, gameCanvas, cleanFrame);
+    if (deathMagic.render(gameCanvas, state, death)) return;
     if (!state.enabled) {
       renderPassthrough(pipe, state);
       return;
@@ -68,7 +71,10 @@ const createEdgeGlowRenderer = (glCanvas: HTMLCanvasElement, options: EdgeGlowOp
     renderComposite(pipe, state, time / 1000.0);
   };
 
-  const dispose = (): void => disposeEdgeGlow(pipe, state);
+  const dispose = (): void => {
+    deathMagic.dispose();
+    disposeEdgeGlow(pipe, state);
+  };
 
   return { render, resize, dispose, ...createEdgeGlowControls(state) };
 };
