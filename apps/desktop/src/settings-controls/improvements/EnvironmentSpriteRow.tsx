@@ -10,7 +10,7 @@ import type { ControlContext } from '../settings-controls.type';
 const EnvironmentSpriteRow = ({ settings, onChange, disabled, sprite }: ControlContext & { sprite: typeof ENVIRONMENT_SPRITES[number] }) => {
   const t = useT();
   const { id, before, after } = sprite;
-  const enabled = settings.environmentSpriteToggles?.[id] ?? id !== 'animatedBush';
+  const enabled = settings.environmentSpriteToggles?.[id] ?? sprite.enabled;
   const locked = disabled || !(settings.bugFixToggles?.environmentSprites ?? settings.miscBugFixes);
   const choices = [
     { value: 'original', label: t('settings-improvements:preset.original'), preview: <Image src={publicAsset(before)} alt="" width={112} height={80} /> },
