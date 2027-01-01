@@ -88,18 +88,6 @@ static void FindCorners(int area, const uint16 *map, int across, int down) {
   }
 }
 
-// The three south passages meet between mirrored tree edges, two tiles wide.
-// Continue both edges through the seam at the same height as the adjoining crowns.
-static uint16 CrownAtWay(int x, int row) {
-  static const uint8 ways[] = {12, 48, 114};
-  static const uint16 edges[kCrown_Rows] = {0, 0x300e, 0x300f, 0x301f};
-  for (size_t i = 0; i < countof(ways); i++) {
-    if (x == ways[i]) return edges[row];
-    if (x + 1 == ways[i]) return edges[row] ? edges[row] | 0x4000 : 0;
-  }
-  return 0xffff;
-}
-
 static void FindCrowns(const uint16 *map, int across, int down) {
   static const uint16 kCrown[kCrown_Rows][kCrown_Width] = {
     {0x3013, 0x3014, 0x3015, 0x7015, 0x7014, 0x7013}, {0x3000, 0x3001, 0x3002, 0x7002, 0x7001, 0x7000},
@@ -110,11 +98,10 @@ static void FindCrowns(const uint16 *map, int across, int down) {
     const int x = i % kSeam_Side, y = kSeam_Side - kCrown_Rows + i / kSeam_Side, cell = y * kSeam_Side + x;
     if (IsTaken(cell)) continue;
     const int row = i / kSeam_Side;
-    const uint16 edge = CrownAtWay(x, row);
-    if (!edge) continue;
     const uint16 before = map[y * across + x];
-    const uint16 word = edge == 0xffff ? kCrown[row][x % kCrown_Width] : edge;
-    if (row == 0 && edge == 0xffff) {
+    // The walkable tunnel mouth starts below this row of joined crowns.
+    const uint16 word = kCrown[row][x % kCrown_Width];
+    if (row == 0) {
       // The original top tiles include a backdrop. Lay their transparent silhouettes over
       // the actual last row of forest so the treetops behind them continue to the outline.
       const uint16 crown = (uint16)(word + (0x3c - 0x13));

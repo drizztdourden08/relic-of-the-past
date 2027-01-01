@@ -87,3 +87,23 @@ test.skipIf(!assetBlobPath())('keeps the forest wall solid beside the tunnel', a
   expect(core.get8(0x8a)).toBe(17);
   expect(core.get16(0x20)).toBeGreaterThanOrEqual(1024);
 });
+
+test.skipIf(!assetBlobPath())('continues the neighbouring tree crowns above all three southern mouths', async () => {
+  const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'woods-crowns');
+  core.loadFixture('test-sanctuary-grounds');
+  core.call('WasmFluidSet', 1);
+  core.call('WasmLightSceneArm', 3);
+  expect(core.call('WasmDevTeleportOverworld', 0, 96, 968, 1, 1)).toBe(0);
+  core.call('WasmFluidFrame', 0);
+  const record = core.heap(core.call('WasmNextLandTiles', 0), 4);
+  const pointer = new DataView(record.buffer, record.byteOffset).getUint32(0, true);
+  const map = new Uint16Array(record.buffer, pointer, 128 * 128);
+  for (const mouth of [12, 48, 114]) {
+    for (let row = 124; row < 128; row += 1) {
+      for (const column of [mouth - 1, mouth]) {
+        const tile = row * 128 + column;
+        expect(map[tile]).toBe(map[tile + 6]);
+      }
+    }
+  }
+});
