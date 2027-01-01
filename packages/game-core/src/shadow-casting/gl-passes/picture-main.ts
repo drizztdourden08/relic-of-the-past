@@ -19,6 +19,26 @@ vec3 artAt(vec2 frame) {
   return texture(u_picture, (floor(at) + 0.5 + between) / texels).rgb;
 }
 
+// The light and contact shadow change at native pixel boundaries. Keep the
+// filtered picture on its own side where foliage meets the ground underneath.
+vec3 groundArtAt(vec2 frame) {
+  vec2 area = frame + u_view;
+  ivec2 cell = ivec2(floor(area));
+  int side = fract(area.y) < 0.5 ? -1 : 1;
+  ivec2 next = cell + ivec2(0, side);
+  vec2 density = vec2(textureSize(u_picture, 0)) / u_from.zw;
+  float share = max(1.0, u_zoom / density.x);
+  float toEdge = 0.5 - abs(fract(area.y) - 0.5);
+  if (density.y >= 1.0 && toEdge < 0.5 / (density.y * share) && next.y >= 0 && next.y < int(u_size.y)) {
+    bool leafy = texelFetch(u_marks, cell, 0).r > 0.5;
+    if (leafy != (texelFetch(u_marks, next, 0).r > 0.5)) {
+      float inset = 0.5 / density.y;
+      frame.y = floor(area.y) - u_view.y + clamp(fract(area.y), inset, 1.0 - inset);
+    }
+  }
+  return artAt(frame);
+}
+
 float paleAround(vec2 frame, float own) {
   float pale = own;
   vec2 cell = floor(frame) + 0.5;
@@ -110,7 +130,10 @@ void main() {
   bool isOutside = max(past.x, past.y) > 0.0 && mask.r != 6u;
   bool isOthers = isOutside && !isGone && mask.r != 5u && all(greaterThanEqual(frame, u_drawn.xy)) && all(lessThan(frame, u_drawn.zw));
   bool isBeyond = isOutside && !isOthers;
-  if (!isOutside && !isGone && mask.r != 6u) art = artAt(clamp(frame, low - u_view + 0.5, high - u_view - 0.5));
+  if (!isOutside && !isGone && mask.r != 6u) {
+    vec2 inside = clamp(frame, low - u_view + 0.5, high - u_view - 0.5);
+    art = mask.r <= 2u ? groundArtAt(inside) : artAt(inside);
+  }
   float solid = u_gap > 0.0 ? (isBeyond ? gapShare(area, past) : 0.0) : 1.0;
   if (solid <= 0.0) discard;
   float edge = isBeyond ? max(past.x, past.y) : isGone || isOthers ? -1e3 : pastEdge(area, low, high);
