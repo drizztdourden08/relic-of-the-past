@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { Box, SegmentedControl } from '@drizztdourden08/tessera/primitives';
+import { PreviewSelector } from '@drizztdourden08/tessera/composites';
 import type { PathLook } from '@rotp/features';
 import { PATH_LOOKS } from './PathLookControl.constants';
 import type { PathLookControlProps } from './PathLookControl.type';
@@ -10,22 +10,13 @@ import './PathLookControl.css';
 
 const PathLookControl = ({ settings, onChange, disabled }: PathLookControlProps) => {
   const t = useT();
-  const options = useMemo(() => PATH_LOOKS.map((value) => ({ value, label: t(`path:look.${value}`), disabled })), [t, disabled]);
+  const options = PATH_LOOKS.map((value) => ({
+    value,
+    label: t(`path:look.${value}`),
+    preview: <PathPreview look={value} settings={settings} />,
+  }));
   const handleChange = useCallback((pathLook: PathLook) => onChange({ pathLook }), [onChange]);
-
-  return (
-    <Box className="path-look-control">
-      <SegmentedControl<PathLook>
-        aria-label={t('path:look.label')}
-        value={settings.pathLook}
-        options={options}
-        onChange={handleChange}
-      />
-      <Box className="path-look-control__previews">
-        {PATH_LOOKS.map((look) => <PathPreview key={look} look={look} settings={settings} isActive={look === settings.pathLook} />)}
-      </Box>
-    </Box>
-  );
+  return <PreviewSelector label={t('path:look.label')} value={settings.pathLook} options={options} columns={2} onChange={handleChange} disabled={disabled} />;
 };
 
 export { PathLookControl };
