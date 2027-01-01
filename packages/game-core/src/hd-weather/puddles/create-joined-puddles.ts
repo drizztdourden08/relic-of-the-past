@@ -9,11 +9,7 @@ import { BESIDE_WINDOW, GROW_MS, LIST_LENGTH, NO_PUDDLES, ROOM, ROOMS_PER_NUMBER
 import type { JoinedPuddles, PuddleInputs, PuddlesShown, PuddleWork } from './puddles.type';
 import { puddlesInSteps } from './puddles-in-steps';
 
-const sizeIn = ({ vectors: { u_puddleRooms: [left = 0, top = 0, cols = 0, rows = 0] }, lists: { u_puddles: list } }: PuddleInputs, col: number, row: number): number => {
-  if (col < left || row < top || col >= left + cols || row >= top + rows) return 0;
-  const room = (row - top) * cols + col - left;
-  return Math.floor((list[Math.floor(room / ROOMS_PER_NUMBER)] ?? 0) / 4 ** (room % ROOMS_PER_NUMBER)) % 4;
-};
+import { sizeIn } from './size-in';
 
 const joinedList = ({ left, top, right, bottom }: Rect, known: readonly PuddleInputs[]): PuddleInputs => {
   const firstCol = Math.floor(left / ROOM.x), firstRow = Math.floor(top / ROOM.y), cols = Math.ceil(right / ROOM.x) - firstCol, rows = Math.min(Math.ceil(bottom / ROOM.y) - firstRow, Math.floor(LIST_LENGTH * ROOMS_PER_NUMBER / cols));

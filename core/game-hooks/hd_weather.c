@@ -162,7 +162,10 @@ uint8 HdWeather_Swap(uint8 kinds) {
 EMSCRIPTEN_KEEPALIVE
 void WasmHdWeatherArm(int kinds) {
   s_armed = (uint8)kinds;
-  if (s_armed == 0) memset(s_header, 0, sizeof(s_header));
+  if (s_armed == 0) {
+    memset(s_header, 0, sizeof(s_header));
+    PuddleSteps_Clear();
+  }
 }
 
 // The address of the header above, or 0 while the host draws no weather.

@@ -9,6 +9,7 @@ import { isNewSplash } from './is-new-splash';
 import { lifeLists } from './life-lists';
 import { crownSplash, CROWNS, runOff } from './splashes';
 import { pushesOf } from './pushes-of';
+import { roomWetTile } from './room-wet-tile';
 import { stampBody } from './stamp-body';
 import { stripSplashes } from './strip-splashes';
 import { wakesOf } from './wakes-of';
@@ -38,6 +39,7 @@ const createLifeKeeper = (): LifeKeeper => {
   return {
     follow: (frame) => {
       const { width, height, time, shown } = frame, bodies = bodiesOf(frame, blueCasts(frame));
+      roomWetTile(frame, bodies);
       const stamps: StampLayer = { data: new Uint8Array(width * height), width, height };
       stripSplashes(frame, bodies, stamps);
       const moved = bodies.map((body) => follow(frame, body));
