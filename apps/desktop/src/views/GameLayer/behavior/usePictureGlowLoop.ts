@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useRef } from 'react';
+import { useGameUIStore } from '@app/stores/game-ui-store';
 import { createEdgeGlowRenderer } from '@rotp/game-core';
 import type { EdgeGlowRenderer } from '@rotp/game-core';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
@@ -26,7 +27,7 @@ const usePictureGlowLoop = (params: EdgeGlowLoopParams, source: GlowSource): voi
     showFlightZoom(fxCanvas);
 
     const vp = source.viewport();
-    applyGlowViewport(renderer, vp, edgeEffectRef.current, fade);
+    applyGlowViewport(renderer, vp, edgeEffectRef.current && useGameUIStore.getState().mode !== 'game_over', fade);
 
     edgeGlowFade.stepFadeOpacity(fade, dt);
     renderer.setEffectOpacity(fade.fadeOpacity);
