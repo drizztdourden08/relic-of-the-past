@@ -2621,7 +2621,7 @@ void RenderText_Draw_Finish() {  // 8eca35
 
 void VWF_RenderSingle(int c) {  // 8ecab8
   if (GameHook_DialogWideGlyph(c)) return;
-  if (c != 0x59)
+  if (c != 0x59 && !FileSelectHost_HidesStartText())
     sound_effect_2 = 12;
   vwf_line_speed_cur = vwf_line_speed;
 

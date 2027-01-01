@@ -360,7 +360,7 @@ void FileSelect_Main() {  // 8ccebd
         submodule_index = 0;
         subsubmodule_index = 0;
       } else {
-        music_control = 0xf1;
+        if (!FileSelectHost_On()) music_control = 0xf1;
         srm_var1 = selectfile_R16 * 2 + 2;
         WORD(g_ram[0]) = selectfile_R16 * 0x500;
         CopySaveToWRAM();

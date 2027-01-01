@@ -128,7 +128,7 @@ static void DrawGlyph(const uint8 *glyph, int pen, int width) {
 // The whole draw of the wide glyph |glyph| of |font|. |c| is the letter the text holds for it, which
 // is what the host's mirror of the box is told.
 static void DrawWide(int c, int glyph, MemBlk font) {
-  if (glyph != kSpaceGlyph) sound_effect_2 = kSoundBlip;
+  if (glyph != kSpaceGlyph && !FileSelectHost_HidesStartText()) sound_effect_2 = kSoundBlip;
   vwf_line_speed_cur = vwf_line_speed;
   if (vwf_flag_next_line) {
     vwf_line_ptr = kRenderPos[vwf_curline >> 1];

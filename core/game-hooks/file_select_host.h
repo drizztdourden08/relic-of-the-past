@@ -16,6 +16,8 @@ enum { kAsksSaved = 0x80,
        kNoCopy = 0x20 };
 
 bool FileSelectHost_On(void);
+bool FileSelectHost_CoversScreen(void);
+bool FileSelectHost_HidesStartText(void);
 
 // The lines of the page before the start of a game, with the bits above (file_select_start.c).
 uint8 FileSelectHost_StartLines(void);
