@@ -142,6 +142,7 @@ void main() {
   int number = isAir ? 0 : int(mask.g);
   if (u_hasAdded > 0.5 && mask.r != 6u) {
     vec4 added = texelFetch(u_added, ivec2(area), 0) * vec4(vec3(u_bright), 1.0);
+    if (added.a > 0.7 && added.a < 0.8) added.a = u_hasGlass;
     if (added.a > 0.9) plain = added.rgb;
     art = added.a > 0.9 ? added.rgb : max(vec3(0.0), art - added.rgb * step(0.3, added.a));
   }
