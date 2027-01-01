@@ -26,6 +26,6 @@ describe('continuous gameplay performance recording', { tags: ['standard'] }, ()
     await queue.flush();
     await queue.flush();
     expect(write.mock.calls.map(([records]) => records.length)).toEqual([32, 32, 16]);
-    expect(write.mock.calls[2][0][0]).toEqual({ frame: 32 });
+    expect(write.mock.calls[2]?.[0][0]).toEqual({ frame: 32 });
   });
 });
