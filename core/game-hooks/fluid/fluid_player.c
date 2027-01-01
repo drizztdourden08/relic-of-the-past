@@ -4,6 +4,7 @@
 #include "../game_hooks_internal.h"
 #include "src/misc.h"
 #include "src/player_oam.h"
+#include "src/sprite.h"
 #include "fluid_state.h"
 
 enum { kPoseStart = 0x20, kOamBuffer = 0x800, kOamBytes = 0x220 };  // where he stands, how he turns, what his arms and legs do
@@ -13,6 +14,21 @@ static bool s_hidden, s_posing;
 void Fluid_HidePlayer(bool hidden) { s_hidden = hidden; }
 
 bool GameHook_FluidHidesPlayer(void) { return !s_posing && (s_hidden || Fluid_IsSleeping() || Fluid_IsInWall()); }
+
+// The game camera stops at the border while the view follows the player. Reconstruct each piece relative
+// to his signed camera row before the view shift. At -16 the low byte is also the hidden-entry sentinel.
+void Fluid_PlayerRows(bool hidden, int count) {
+  if (!Tall_Active() || !Fluid_OutdoorsInPlay()) return;
+  const int base = (int16)(link_y_coord - BG2VOFS_copy2), first = sort_sprites_offset_into_oam_buffer >> 2;
+  for (int slot = first; slot < first + count; slot++) {
+    OamEnt *entry = &oam_buf[slot];
+    if (entry->y == 0xf0 && (hidden || !g_oam_player[slot])) {
+      g_oam_y_high[slot] = kOamY_Stock;
+      continue;
+    }
+    OamSetY(entry, (uint16)(base + (int8)(entry->y - (uint8)base)));
+  }
+}
 
 void Fluid_KeepPose(FluidPose *pose) {
   memcpy(pose->bytes, &g_ram[kPoseStart], kFluid_PoseBytes);

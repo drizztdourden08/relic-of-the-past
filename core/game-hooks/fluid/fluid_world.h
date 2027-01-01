@@ -85,5 +85,6 @@ int GameHook_FluidPad(int inputs);
 
 // ─── The player in the air (fluid_bird.c) ───
 bool GameHook_FluidHidesPlayer(void);
+void Fluid_PlayerRows(bool hidden, int count);
 
 #endif  // FLUID_WORLD_H
