@@ -3,7 +3,6 @@
 #ifndef GAME_HOOKS_SEAM_PIECES_TABLE_H
 #define GAME_HOOKS_SEAM_PIECES_TABLE_H
 
-#include "seam_pieces_desert.h"
 #include "seam_pieces_foot.h"
 #include "seam_pieces_land.h"
 #include "seam_pieces_ledge.h"
@@ -44,8 +43,6 @@ static const SeamArea kSeamAreas[] = {
   {0x29, countof(kPieces29), 0, kPieces29, NULL},
   {0x2e, countof(kPieces2E), 0, kPieces2E, NULL},
   {0x2f, countof(kPieces2F), 0, kPieces2F, NULL},
-  {0x30, countof(kPieces30), 0, kPieces30, NULL},
-  {0x32, countof(kPieces32), 0, kPieces32, NULL},
   {0x34, countof(kPieces34), 0, kPieces34, NULL},
   {0x3a, countof(kPieces3A), 0, kPieces3A, NULL},
   {0x40, countof(kPieces40), 0, kPieces40, NULL},
