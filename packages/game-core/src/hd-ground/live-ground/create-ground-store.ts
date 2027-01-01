@@ -4,11 +4,13 @@ import { KIND, kindsInSteps, patchKinds } from '../ground-kinds';
 import type { GroundParts } from '../ground-surfaces';
 import { roomInSteps } from '../room-floors';
 import { changedCells } from './changed-cells';
+import { inksOf } from './inks-of';
 import { isMarked } from './is-marked';
 import { ALL_PARTS, KEPT_GROUNDS, PART_NAMES, STEP_BUDGET_MS } from './live-ground.constants';
 import type { BuildLand, ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
 import { movesBlocksOnly } from './moves-blocks-only';
+import { patchRoomBlocks } from './patch-room-blocks';
 
 const isOtherParts = (one: GroundParts, other: GroundParts): boolean => PART_NAMES.some((name) => one[name] !== other[name]);
 
@@ -43,12 +45,20 @@ const createGroundStore = (): GroundStore => {
     },
     compare: (here, land) => {
       const { tiles, isRoom } = land, { ground, version } = here.place;
-      if (!isRoom && isMarked(here.mark, tiles)) return [];
+      if (isRoom) {
+        const inks = inksOf(tiles);
+        if (movesBlocksOnly(ground, here.mark, { words: tiles.words, inks })) return [];
+        const changed = inks === here.mark.inks && patchRoomBlocks(ground, here.mark.words, tiles.words);
+        if (changed) here.place = { ...here.place, version: version + 1, changed };
+        else build(land);
+        return [];
+      }
+      if (isMarked(here.mark, tiles)) return [];
       const mark = markOf(tiles, isRoom);
       const changed = mark.inks === here.mark.inks ? changedCells(here.mark.words, mark.words, tiles.cols) : 'all';
       if (changed === 'none') return [];
-      if (changed === 'all' || isRoom) {
-        if (!isRoom || !movesBlocksOnly(ground, here.mark, mark)) build(land);
+      if (changed === 'all') {
+        build(land);
         return [];
       }
       const stood = spotsOfKind(ground, changed, KIND.tall);

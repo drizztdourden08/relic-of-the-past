@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreRoom } from '../../shadow-casting/core-frame';
 import { seenRooms } from '../../shadow-casting/live-scene/joined-rooms';
-import type { WaterPlace } from '../water-ground';
+import type { WaterGround, WaterPlace } from '../water-ground';
 import { KEPT_ROOM_WATERS, LOOK_EVERY } from './live-water.constants';
 import type { KnownPlace, RoomWaters } from './live-water.type';
 import { roomNow } from './room-now';
@@ -13,7 +13,7 @@ const createRoomWaters = (): RoomWaters => {
   const look = (room: CoreRoom): void => {
     const { key, isRoom, home, read } = roomNow(room), here = known.get(key), found = read();
     if (!found || (here && sameList(here.words, found.words) && sameList(here.classes, found.classes))) return;
-    known.set(key, { key, isRoom, home, words: found.words, classes: found.classes, grounds: found.grounds(), hasHeights: false });
+    known.set(key, { key, isRoom, home, words: found.words, classes: found.classes, grounds: found.grounds(here?.grounds), hasHeights: false });
   };
 
   return {
@@ -24,7 +24,14 @@ const createRoomWaters = (): RoomWaters => {
       const next = missing ?? (now.turn % LOOK_EVERY === 0 ? rooms[(now.turn / LOOK_EVERY) % rooms.length] : undefined);
       if (next) look(next.room);
       for (const key of [...known.keys()].filter((one) => !keys.includes(one)).slice(0, -KEPT_ROOM_WATERS)) known.delete(key);
-      return rooms.flatMap(({ home, part }, at): WaterPlace[] => (part.right > part.left ? known.get(keys[at] ?? -1)?.grounds ?? [] : []).map((ground) => ({ ground, home, isRoom: true })));
+      const ahead: WaterGround[] = [];
+      const places = rooms.flatMap(({ home, part }, at): WaterPlace[] => {
+        const grounds = known.get(keys[at] ?? -1)?.grounds ?? [];
+        if (part.right > part.left && part.bottom > part.top) return grounds.map((ground) => ({ ground, home, isRoom: true }));
+        ahead.push(...grounds);
+        return [];
+      });
+      return { places, ahead, shores: [] };
     },
   };
 };
