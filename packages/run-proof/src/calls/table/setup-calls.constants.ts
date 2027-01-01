@@ -11,7 +11,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmClearScriptedGrantOverrides', 'WasmClearSeedGoal', 'WasmClearSeedPots', 'WasmClearSeedRiddles', 'WasmClearSessionDialogue', 'WasmClearShopSlotOverrides',
   'WasmClearSeenItems', 'WasmClearSpriteReplaceTable', 'WasmClearStandingOverrides', 'WasmClearStartItems', 'WasmClearTelepathicHints', 'WasmClearTraps',
   'WasmClearUpgradeIcons', 'WasmClearWalletJumpTable', 'WasmClearWishPondPlan', 'WasmMoveEntrance', 'WasmSetArchery', 'WasmSetArcheryGoal',
-  'WasmSetArcheryPay', 'WasmSetArenaBoss', 'WasmSetBatGrantOverride', 'WasmSetBushAmbush', 'WasmSetBushRules', 'WasmSetBushSeed',
+  'WasmSetArcheryPay', 'WasmSetArenaBoss', 'WasmSetBatGrantOverride', 'WasmSetPaintingGrantOverride', 'WasmSetBushAmbush', 'WasmSetBushRules', 'WasmSetBushSeed',
   'WasmSetBushShare', 'WasmSetCapacityBonus', 'WasmSetCapacityFixedLine', 'WasmSetCapacityGrantOverride', 'WasmSetCapacityPlanJump',
   'WasmSetCapacityProfile', 'WasmSetChestSlotOverride', 'WasmSetDeluxeEntrances', 'WasmSetDialogPacing', 'WasmSetDigSeconds', 'WasmSetDrop',
   'WasmSetDropChance', 'WasmSetDropOverride', 'WasmSetEnemyHarm', 'WasmSetEnemyHealth', 'WasmSetEnemyKeyHolder', 'WasmSetExtraDungeonEnabled',

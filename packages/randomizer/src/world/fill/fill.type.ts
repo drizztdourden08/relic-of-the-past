@@ -42,6 +42,7 @@ interface GenerateRequest {
 }
 
 interface SnapshotFillFlags {
+  kakarikoPainting: boolean;
   keyDropShuffle: boolean;
   includeNpcChecks: boolean;
   includeWorldItems: boolean;

@@ -11067,7 +11067,7 @@ void Sprite_33_RupeePull(int k) {  // 86c017
       link_need_for_pullforrupees_sprite = 0;
       if (link_state_bits & 1) {
         sprite_state[k] = 0;
-        RupeePull_SpawnPrize(k);
+        if (!GameHook_PaintingGrant()) RupeePull_SpawnPrize(k);
         Sprite_SpawnPoofGarnish(k);
       }
     }

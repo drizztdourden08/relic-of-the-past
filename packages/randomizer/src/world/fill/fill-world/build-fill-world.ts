@@ -39,6 +39,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const lockedDrops = lockedDropsOf(keyDropShuffle, keptLocations);
   const startItems = startDungeonItemsOf({ given: options.startItems, lockedDrops, lockedScope, dungeonItems, dungeonKeys, fourSwordPalace });
   const world = buildWorld({
+    kakarikoPainting: options.kakarikoPainting === true,
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
     storyGates, fourSwordPalace, tricks, bossSpots, sellers, universalKeys, enemyNumbers, elsewhere, flying, gba, goal, goalPieces,
     oneHit, traps, minigames, bossArenas, dungeonKeys, startItems, openStart, startGear, entrances, pricesAskHeld, bushes,

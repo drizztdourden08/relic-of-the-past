@@ -16,6 +16,7 @@ const widestWorldOptions = (): WorldOptions => ({
   pondPrizeLocations: POND_PRIZE_LOCATIONS,
   shops: WIDEST_SHOP_SCOPE,
   fourSwordPalace: true,
+  kakarikoPainting: true,
   goal: WIDEST_GOAL,
   storyGates: WIDEST_STORY_GATES,
   flying: WIDEST_FLYING,

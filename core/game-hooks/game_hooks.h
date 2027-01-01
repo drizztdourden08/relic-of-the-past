@@ -568,6 +568,7 @@ bool GameHook_BatGrantTaken(void);
 // Bat seam: true when the meter-upgrade moment of sprite |k|'s cutscene was
 // substituted. The hook advances the cutscene state itself; the caller returns.
 bool GameHook_OverrideBatGrant(int k);
+bool GameHook_PaintingGrant(void);
 
 // Minigame seam: the prize id the once-only top roll |t| should grant, the armed
 // substitution for this room when one applies, |rv| unchanged otherwise.

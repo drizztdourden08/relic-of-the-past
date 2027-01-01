@@ -18,8 +18,8 @@ const armCall = (params: ArmCallParams): void => {
       [target.riddle, newItem, messageId, fireId]);
     return;
   }
-  if (target.surface === 'bat') {
-    mod.ccall('WasmSetBatGrantOverride', null, ['number', 'number', 'number'],
+  if (target.surface === 'bat' || target.surface === 'painting') {
+    mod.ccall(target.surface === 'bat' ? 'WasmSetBatGrantOverride' : 'WasmSetPaintingGrantOverride', null, ['number', 'number', 'number'],
       [newItem, messageId, fireId]);
     return;
   }

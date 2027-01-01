@@ -52,6 +52,7 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   const pool = baselinePoolOf(pickBottle, meter.magicRow);
   const upgrades = [...capacityPoolItems(plans, lockedCapacityLocations), ...meter.overflow];
   pool.push(...upgrades);
+  if (world.options.kakarikoPainting) pool.push('item-055');
   removeScopeLockedFromPool(pool, lockedScope);
   const uncoveredGrants = removePondGrantsFromPool(pool, world.options.lockedPondGrants, lockedScope);
   applyProgressiveTicks(pool, tiers);

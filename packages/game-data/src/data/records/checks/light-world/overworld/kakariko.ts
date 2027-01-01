@@ -5,6 +5,18 @@ import { ITEM_GROUP_IDS } from '../../../../item-groups/ids';
 
 const LW_OVERWORLD_KAKARIKO_CHECKS: CheckRecord[] = [
   {
+    id: 'check-669',
+    gameId: { bufferIndex: 25, mask: 0x20 },
+    kind: 'npc',
+    scope: 'painting',
+    screenId: 'screen-207',
+    regionId: 'region-068',
+    name: 'Kakariko Painting',
+    vanillaItemIds: [],
+    actorId: 'actor-172',
+    sourceFunc: 'Sprite_33_RupeePull',
+  },
+  {
     id: 'check-012',
     gameId: { roomId: 285, chestIndex: 0 },
     kind: 'chest',

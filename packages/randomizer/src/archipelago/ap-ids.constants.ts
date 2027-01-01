@@ -570,6 +570,7 @@ const AP_LOCATION_IDS: Readonly<Record<LocationKey, number>> = {
   'bee-and-fairy-shop-shelf_right-slot_3': 0x52500238,
   'bee-and-fairy-shop-shelf_right-slot_4': 0x52500239,
   'bee-and-fairy-shop-shelf_right-slot_5': 0x5250023A,
+  'check-669': 0x5250023B,
 };
 
 const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
@@ -1140,6 +1141,7 @@ const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
   0x52500238: 'Bee and Fairy Shop Right (3rd)',
   0x52500239: 'Bee and Fairy Shop Right (4th)',
   0x5250023A: 'Bee and Fairy Shop Right (5th)',
+  0x5250023B: 'Kakariko Painting',
 };
 
 const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {

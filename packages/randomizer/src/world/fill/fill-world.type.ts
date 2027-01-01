@@ -49,6 +49,7 @@ interface FillWorldOptions extends SeedParts {
   dungeonItems?: DungeonItemSetting;
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
+  kakarikoPainting?: boolean;
   fourSwordPalace?: boolean;
   medallions: MedallionPair;
   pickBottle?: BottlePicker;
