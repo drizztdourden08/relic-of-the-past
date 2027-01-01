@@ -1218,6 +1218,10 @@ static FORCEINLINE const uint32 *PpuUnderRow(const Ppu *ppu, uint y) {
   return GameHook_FluidUnderRow(ppu, ppu->underPixels + (size_t)row * ppu->underWidth + ppu->extraLeftRight - kPpuExtraLeftRight);
 }
 
+static FORCEINLINE bool PpuIsWorldGap(PpuZbufType z) {
+  return ZBUF_LAYER(z) == 5 && (z & 0xff) != 0;
+}
+
 static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool others) {
   if (ppu->forcedBlank) {
     uint8 *dst = &ppu->renderBuffer[(y - 1 + (int)ppu->extraTopBottom) * ppu->renderPitch];
@@ -1236,13 +1240,26 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
+  const uint32 *under = PpuUnderRow(ppu, y);
   uint8 *plain = GameHook_LightScenePlainRow(ppu, y);
   if (plain != NULL) {
-    for (uint32 i = kPpuExtraLeftRight - ppu->extraLeftRight, end = i + 256 + ppu->extraLeftRight * 2; i < end; i++, plain += 4) {
-      const uint32 color = PpuLineColor(ppu, 0, i, others);
-      plain[0] = ppu->brightnessMult[color & 0x1f];
-      plain[1] = ppu->brightnessMult[(color >> 5) & 0x1f];
-      plain[2] = ppu->brightnessMult[(color >> 10) & 0x1f];
+    const uint32 first = kPpuExtraLeftRight - ppu->extraLeftCur, end = kPpuExtraLeftRight + 256 + ppu->extraRightCur;
+    const bool black_backdrop = (ppu->renderFlags & kPpuRenderFlags_BlackBackdrop) != 0;
+    plain += (ppu->extraLeftRight - ppu->extraLeftCur) * 4;
+    for (uint32 i = first; i < end; i++, plain += 4) {
+      // The lighting shader must see the same gaps as the compositor. The marker's
+      // palette entry is a real color, which would turn unloaded space into orange sheets.
+      if (black_backdrop && PpuIsWorldGap(ppu->bgBuffers[0].data[i])) {
+        const uint32 color = under ? under[i] : 0;
+        plain[0] = (uint8)(color >> 16);
+        plain[1] = (uint8)(color >> 8);
+        plain[2] = (uint8)color;
+      } else {
+        const uint32 color = PpuLineColor(ppu, 0, i, others);
+        plain[0] = ppu->brightnessMult[color & 0x1f];
+        plain[1] = ppu->brightnessMult[(color >> 5) & 0x1f];
+        plain[2] = ppu->brightnessMult[(color >> 10) & 0x1f];
+      }
     }
     GameHook_SeamColorLine(ppu, y, GameHook_LightScenePlainRow(ppu, y), 0);
   }
@@ -1284,7 +1301,6 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   dst += (ppu->extraLeftRight - ppu->extraLeftCur);
 
-  const uint32 *under = PpuUnderRow(ppu, y);
   uint32 windex = 0;
   do {
     uint32 left = cwin.edges[windex] + kPpuExtraLeftRight, right = cwin.edges[windex + 1] + kPpuExtraLeftRight;
@@ -1297,9 +1313,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
       uint32 i = left;
       if (ppu->renderFlags & kPpuRenderFlags_BlackBackdrop) {
         do {
-          uint8 layer = ZBUF_LAYER(ppu->bgBuffers[0].data[i]);
-          uint8 cidx = ppu->bgBuffers[0].data[i] & 0xff;
-          if (layer == 5 && cidx != 0) {  // the gap sentinel: a no-data gap, or a room's fill past its walls
+          if (PpuIsWorldGap(ppu->bgBuffers[0].data[i])) {
             dst[0] = under ? under[i] : 0;
           } else {
             uint32 color = PpuLineColor(ppu, 0, i, others);
@@ -1323,9 +1337,8 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
       // Need to check for each pixel whether to use math or not based on the main screen layer.
       uint32 i = left;
       do {
-        uint8 main_layer = ZBUF_LAYER(ppu->bgBuffers[0].data[i]);
-        uint8 cidx2 = ppu->bgBuffers[0].data[i] & 0xff;
-        if ((ppu->renderFlags & kPpuRenderFlags_BlackBackdrop) && main_layer == 5 && cidx2 != 0) {  // the gap sentinel
+        PpuZbufType main_pixel = ppu->bgBuffers[0].data[i];
+        if ((ppu->renderFlags & kPpuRenderFlags_BlackBackdrop) && PpuIsWorldGap(main_pixel)) {
           dst[0] = under ? under[i] : 0;
         } else {
           uint32 color = PpuLineColor(ppu, 0, i, others), color2;
@@ -1333,7 +1346,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
           uint32 g = (color >> 5) & clip_color_mask;
           uint32 b = (color >> 10) & clip_color_mask;
           uint8 *color_map = ppu->brightnessMult;
-          if (math_enabled_cur & (1 << main_layer)) {
+          if (math_enabled_cur & (1 << ZBUF_LAYER(main_pixel))) {
             if (math_enabled_cur & 0x100) {  // addSubscreen ?
               if ((ppu->bgBuffers[1].data[i] & 0xff) != 0)
                 color2 = PpuLineColor(ppu, 1, i, others), color_map = half_color_map;
