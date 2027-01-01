@@ -41,6 +41,8 @@ interface WeatherState {
 }
 
 interface WeatherParts {
+  canopy: boolean;
+  mist: boolean;
   showers: boolean;
   wetGround: boolean;
   lightning: boolean;
