@@ -2529,6 +2529,7 @@
     {
       "id": "object-34",
       "name": "Brothers' house, west half",
+      "litOvernight": true,
       "cols": 14,
       "rows": 12,
       "tiles": [
@@ -2759,6 +2760,7 @@
     {
       "id": "object-35",
       "name": "Brothers' house, east half",
+      "litOvernight": true,
       "cols": 14,
       "rows": 12,
       "tiles": [

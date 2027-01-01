@@ -12,7 +12,9 @@ const isInside = ({ x, y, core }: LightSpot, { hole }: LightSpot): boolean => {
 
 const lightSpots = (screenId: number, objects: readonly FoundObject[], area: AreaPixels): LightSpot[] => {
   const doors = doorSpots(screenId, objects, area);
-  return [...doors, ...windowSpots(screenId, objects, area).filter((pane) => !doors.some((door) => isInside(pane, door)))];
+  const windows = windowSpots(screenId, objects, area).filter((pane) => !doors.some((door) => isInside(pane, door)));
+  const litOvernight = new Set(objects.filter(({ object }) => object.litOvernight).map(({ key }) => key));
+  return [...doors, ...windows].map((spot) => litOvernight.has(spot.key) ? { ...spot, habit: 'steady' } : spot);
 };
 
 export { lightSpots };
