@@ -79,6 +79,7 @@ bool GameHook_FluidWaits(int k);
 // ─── The way through an inner door (fluid_room.c) ───
 // True: the player walks out of a doorway into the new room, and nothing else happens in this frame.
 bool GameHook_FluidWalksIn(void);
+void GameHook_FluidDoorPad(uint16 pad);
 
 // A spiral stair ends where it begins. The direction that led the player up it is dead until he lets it go, or he
 // would turn round at once (fluid_stairs.c).

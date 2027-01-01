@@ -970,6 +970,7 @@ static void ZeldaRunPolyLoop() {
 }
 
 void ZeldaRunFrameInternal(uint16 input, int run_what) {
+  GameHook_FluidDoorPad(input);
   if (animated_tile_data_src == 0)
     ZeldaInitializationCode();
 

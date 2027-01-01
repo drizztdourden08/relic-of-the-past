@@ -4,6 +4,7 @@
 // the doorway on the other side. He does so here at his own speed, with both rooms in the picture, while what
 // lives in the new room still sleeps, as it does during the original's scroll.
 #include "../game_hooks_internal.h"
+#include "src/dungeon.h"
 #include "src/player.h"
 #include "src/player_oam.h"
 #include "src/sprite.h"
@@ -14,6 +15,13 @@ enum { kScrollHalf = 1, kScrollRoom = 2, kShutters = 5, kRoomCap = 400, kSlowest
 
 static int s_from_x, s_from_y, s_to_x, s_to_y, s_step, s_steps, s_view_x, s_view_y;
 static bool s_in_wall;
+static uint16 s_pad;
+static uint8 s_door_tile, s_layer_changes;
+
+// The controller that the live game or replay supplied to this frame.
+void GameHook_FluidDoorPad(uint16 pad) {
+  if (!Fluid_IsHidden() && !Fluid_IsSleeping()) s_pad = pad;
+}
 
 bool Fluid_RoomBegins(void) {
   return Fluid_On(kFluid_Rooms) && main_module_index == MODULE_DUNGEON && subsubmodule_index == 0
@@ -41,6 +49,7 @@ static bool IsScrolling(void) {
 // to a room elsewhere has one, all others none.
 void Fluid_RunRoom(int *shift_x, int *shift_y) {
   int x = link_x_coord_prev, y = link_y_coord_prev;
+  s_door_tile = link_tile_below, s_layer_changes = Fluid_DoorLayerChanges();
   Fluid_ViewPlace(&s_view_x, &s_view_y);
   s_in_wall = submodule_index == kScrollRoom && WallHides(x, y);
   for (int i = 0; i < kRoomCap && IsScrolling(); i++) ZeldaRunFrame(0);
@@ -51,6 +60,9 @@ void Fluid_RunRoom(int *shift_x, int *shift_y) {
   s_step = 0;
   s_steps = FluidMax(1, way * 2 / kStepShare);
   s_view_x += *shift_x, s_view_y += *shift_y;
+  link_x_coord = link_x_coord_prev = s_from_x;
+  link_y_coord = link_y_coord_prev = s_from_y;
+  Fluid_RedrawPlayer();
 }
 
 int Fluid_WalkedFrom(void) {
@@ -66,12 +78,40 @@ static int Between(int from, int to, int part, int whole) { return from + (to - 
 bool GameHook_FluidWalksIn(void) {
   if (Fluid_IsHidden() || Fluid_IsSleeping()) return false;
   if (Fluid_ClimbFrame()) return true;
-  if (!Fluid_IsWalkingIn()) return false;
-  s_step++;
+  if (!Fluid_IsWalkingIn()) {
+    if (Fluid_On(kFluid_Rooms) && submodule_index == 0 && is_standing_in_doorway)
+      force_move_any_direction &= 0xf0;
+    return false;
+  }
+  const int back = Fluid_WalkedFrom(), ahead = back ^ 1;
+  const int walking = !!(s_pad & (0x80 >> ahead)) - !!(s_pad & (0x80 >> back));
+  if (walking < 0 && s_step == 0) {
+    // The room already loaded on the far side. Use its reciprocal door to
+    // return, keeping the current visible position for the first return frame.
+    link_x_coord_prev = link_x_coord, link_y_coord_prev = link_y_coord;
+    // The native scroll starts from the trigger in HandleDoorTransitions.
+    // Its landing routine replaces only the low coordinate byte, so starting
+    // from the middle of the far room could land a whole quadrant away.
+    link_x_coord = s_to_x, link_y_coord = s_to_y;
+    if (back == kFluid_Right) link_x_coord = ((s_to_x + 128) & ~255) - 21 + 8;
+    if (back == kFluid_Left) link_x_coord = ((s_to_x + 128) & ~255) + 7 - 8;
+    if (back == kFluid_Down) link_y_coord = ((s_to_y + 128) & ~255) - 28 + 16;
+    if (back == kFluid_Up) link_y_coord = ((s_to_y + 128) & ~255) + 17;
+    link_direction = link_direction_last = 1 << back;
+    link_tile_below = s_door_tile, room_transitioning_flags = s_layer_changes;
+    submodule_index = subsubmodule_index = 0;
+    s_steps = 0;
+    Dungeon_HandleEdgeTransitionMovement(back);
+    return true;
+  }
+  s_step += walking;
+  link_x_coord_prev = link_x_coord, link_y_coord_prev = link_y_coord;
   uint8 frozen = flag_unk1, submodule = submodule_index;
   link_x_coord = (uint16)Between(s_from_x, s_to_x, s_step, s_steps);
   link_y_coord = (uint16)Between(s_from_y, s_to_y, s_step, s_steps);
-  Link_HandleMovingAnimation_FullLongEntry();
+  link_direction = link_direction_last = walking ? 1 << (walking > 0 ? ahead : back) : 0;
+  if (walking) Link_HandleMovingAnimation_FullLongEntry();
+  else link_animation_steps = 0;
   flag_unk1 = 1, submodule_index = 0;
   Sprite_Main();
   LinkOam_Main();

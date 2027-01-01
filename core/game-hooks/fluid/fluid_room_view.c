@@ -26,7 +26,7 @@ FluidRect Fluid_ShownPart(void) {
 typedef struct {
   uint16 place;
   RoomBounds x, y;
-  uint8 across, down;
+  uint8 across, down, floor, palace;
   FluidRect part;
 } RoomView;
 
@@ -38,7 +38,11 @@ void Fluid_NoteRoomView(void) {
     s_view.place = overworld_screen_index;
     return;
   }
-  s_view = (RoomView){ .place = Fluid_PlaceNow(), .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y, .part = Fluid_UncoveredPart() };
+  s_view = (RoomView){ .place = Fluid_PlaceNow(), .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y, .floor = link_is_on_lower_level, .palace = cur_palace_index_x2, .part = Fluid_UncoveredPart() };
+}
+
+uint8 Fluid_DoorLayerChanges(void) {
+  return (s_view.floor != link_is_on_lower_level) | ((s_view.palace != cur_palace_index_x2) << 1);
 }
 
 uint16 Fluid_PlaceBefore(void) { return s_view.place; }

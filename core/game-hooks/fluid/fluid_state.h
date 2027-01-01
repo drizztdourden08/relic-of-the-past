@@ -187,6 +187,7 @@ void Fluid_RedrawPlayer(void);  // after his place was changed outside the game'
 // fluid_room_view.c
 bool Fluid_LayRoom(void);
 void Fluid_NoteRoomView(void);     // each frame of play: what part of the room is shown
+uint8 Fluid_DoorLayerChanges(void);
 uint16 Fluid_PlaceBefore(void);    // where the last frame of play was
 void Fluid_RestoreRoomView(void);  // as it was before the change of rooms began
 
