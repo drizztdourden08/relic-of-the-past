@@ -24,7 +24,7 @@ const createMenuReader = (input: MenuReaderInput): MenuReader => {
   const take = (use: ExtraVerbUse): void => {
     read = use;
     const menu = menuUse(use, roleButtons);
-    controls = menuControls(menu);
+    controls = menuControls(menu, roleButtons);
     holds = holdsForSecond?.(menu) ?? false;
     watch.drop();
     assignment.clear();

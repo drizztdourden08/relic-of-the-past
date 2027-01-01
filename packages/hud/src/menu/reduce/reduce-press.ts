@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { act, assign, endAssigning, leave, stay } from '../actions';
 import { findAddress, stepToward, withFocus } from '../cursor';
+import { roomToward } from '../cursor/room-toward';
 import { DIRECTIONS } from '../menu.constants';
 import { findPress } from '../presses';
 import type { HudFocusNeighbours, HudMenuPress } from '../../types/hud-interact';
@@ -12,7 +13,10 @@ const isDirection = (on: HudMenuPress): on is keyof HudFocusNeighbours => DIRECT
 const moveCursor = ({ moment, view }: PressStep, on: keyof HudFocusNeighbours): HudMenuStep => {
   const named = moment.located?.node.focus?.neighbours?.[on];
   const target = named === undefined ? null : findAddress(named, view);
-  return stay(withFocus(moment.state, target ?? stepToward(view.focused, view.focusables, on)));
+  const list = moment.located?.list;
+  const mapRooms = view.menu.roleButtons && (list === 'map-rooms' || list === 'map-floors');
+  const next = target ?? (mapRooms ? roomToward(view, on) : stepToward(view.focused, view.focusables, on));
+  return stay(withFocus(moment.state, next));
 };
 
 const placeOnButton = (step: PressStep, match: PressCandidate | null): HudMenuStep => (
