@@ -102,7 +102,9 @@ bool Fluid_MovesView(void) { return Fluid_IsFlying() || Fluid_On(kFluid_Land | k
 static void FollowOverLand(void) {
   if (!s_known) s_x = BG2HOFS_copy2, s_y = BG2VOFS_copy2;
   int x = Follow(s_x, link_x_coord + kFeetX, kRestLeft, kRestRight);
-  int y = Follow(s_y, link_y_coord + kFeetY, kRestTop, kRestBottom);
+  // A ledge hop moves the ground coordinate to its landing tile before Link descends.
+  const int height = allow_scroll_z && link_z_coord != 0xffff ? link_z_coord : 0;
+  int y = Follow(s_y, link_y_coord - height + kFeetY, kRestTop, kRestBottom);
   if (s_known && abs(x - s_x) <= kSnapPixels && abs(y - s_y) <= kSnapPixels) {
     x = clampi(x, s_x - kGlidePixels, s_x + kGlidePixels);
     y = clampi(y, s_y - kGlidePixels, s_y + kGlidePixels);
