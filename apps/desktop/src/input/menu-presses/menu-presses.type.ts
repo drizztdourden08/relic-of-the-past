@@ -33,6 +33,7 @@ interface MenuReaderInput {
   onHeld?: MenuHeldListener;
   onTilt?: (tilt: StickTilt) => void;
   roleButtons?: boolean;
+  navigatePad?: boolean;
   holdsForSecond?: (use: ExtraVerbUse) => boolean;
 }
 

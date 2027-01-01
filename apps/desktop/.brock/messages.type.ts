@@ -5944,6 +5944,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-items:sword-part.text': Record<never, never>;
     'hud-items:basket.name': Record<never, never>;
     'hud-items:basket.text': Record<never, never>;
+    'hud:death.title': Record<never, never>;
+    'hud:death.save-continue': Record<never, never>;
+    'hud:death.continue': Record<never, never>;
     'hud:save.done': Record<never, never>;
     'hud:save.failed': Record<never, never>;
     'hud:preset.arrow-indicator.name': Record<never, never>;

@@ -1,4 +1,7 @@
 {
+  "death.title": "Fim de jogo",
+  "death.save-continue": "Salvar e continuar",
+  "death.continue": "Continuar sem salvar",
   "save.done": "Jogo salvo.",
   "save.failed": "Não foi possível salvar o jogo.",
   "preset.arrow-indicator.name": "Indicador de flechas",

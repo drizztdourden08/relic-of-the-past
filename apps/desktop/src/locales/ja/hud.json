@@ -1,4 +1,7 @@
 {
+  "death.title": "ゲームオーバー",
+  "death.save-continue": "セーブして続ける",
+  "death.continue": "セーブせずに続ける",
   "save.done": "セーブしました。",
   "save.failed": "セーブできませんでした。",
   "preset.arrow-indicator.name": "矢のインジケーター",

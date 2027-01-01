@@ -168,6 +168,11 @@ static bool LineOpen(int line) {
 EMSCRIPTEN_KEEPALIVE
 int WasmFileSelectPoint(int line) {
   if (!FileSelectHost_On() || line < 0) return 0;
+  if (main_module_index == MODULE_GAME_OVER && submodule_index == GAME_OVER_SUB_SAVE_MENU && line < 3) {
+    if (subsubmodule_index != line) sound_effect_2 = 0x20;
+    subsubmodule_index = (uint8)line;
+    return 1;
+  }
   if (main_module_index == kModule_Start) return FileSelectHost_PointAtStart(line);
   if (!LineOpen(line)) return 0;
   if (selectfile_R16 != line) sound_effect_2 = 0x20;
@@ -202,6 +207,8 @@ bool FileSelectHost_HidesStartText(void) {
 }
 
 bool FileSelectHost_CoversScreen(void) {
+  if (main_module_index == MODULE_GAME_OVER)
+    return FileSelectHost_On() && submodule_index >= GAME_OVER_SUB_LETTERS && submodule_index <= GAME_OVER_SUB_SAVE_MENU;
   return FileSelectHost_On() && !ChoiceScreen_IsAsking() &&
       ((main_module_index >= kModule_Files && main_module_index <= kModule_Name) || main_module_index == kModule_Start);
 }

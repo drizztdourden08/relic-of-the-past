@@ -1,4 +1,7 @@
 {
+  "death.title": "Koniec gry",
+  "death.save-continue": "Zapisz i kontynuuj",
+  "death.continue": "Kontynuuj bez zapisywania",
   "save.done": "Zapisano grę.",
   "save.failed": "Nie udało się zapisać gry.",
   "preset.arrow-indicator.name": "Wskaźnik strzał",

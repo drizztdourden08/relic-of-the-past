@@ -1,4 +1,7 @@
 {
+  "death.title": "Spelet är slut",
+  "death.save-continue": "Spara och fortsätt",
+  "death.continue": "Fortsätt utan att spara",
   "save.done": "Spelet har sparats.",
   "save.failed": "Det gick inte att spara spelet.",
   "preset.arrow-indicator.name": "Pilindikator",

@@ -1,4 +1,7 @@
 {
+  "death.title": "Game Over",
+  "death.save-continue": "Save and continue",
+  "death.continue": "Continue without saving",
   "save.done": "Game saved.",
   "save.failed": "Could not save your game.",
   "preset.arrow-indicator.name": "Arrow indicator",

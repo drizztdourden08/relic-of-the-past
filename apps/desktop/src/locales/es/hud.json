@@ -1,4 +1,7 @@
 {
+  "death.title": "Fin de la partida",
+  "death.save-continue": "Guardar y continuar",
+  "death.continue": "Continuar sin guardar",
   "save.done": "Partida guardada.",
   "save.failed": "No se pudo guardar la partida.",
   "preset.arrow-indicator.name": "Indicador de flechas",

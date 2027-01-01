@@ -1,4 +1,7 @@
 {
+  "death.title": "Fine partita",
+  "death.save-continue": "Salva e continua",
+  "death.continue": "Continua senza salvare",
   "save.done": "Partita salvata.",
   "save.failed": "Impossibile salvare la partita.",
   "preset.arrow-indicator.name": "Indicatore frecce",

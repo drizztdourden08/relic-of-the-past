@@ -1,4 +1,7 @@
 {
+  "death.title": "Spiel vorbei",
+  "death.save-continue": "Speichern und fortfahren",
+  "death.continue": "Ohne Speichern fortfahren",
   "save.done": "Spiel gespeichert.",
   "save.failed": "Das Spiel konnte nicht gespeichert werden.",
   "preset.arrow-indicator.name": "Pfeilanzeige",
