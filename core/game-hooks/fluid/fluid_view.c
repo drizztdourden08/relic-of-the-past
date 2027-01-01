@@ -86,6 +86,25 @@ static void KeepFromDesertCorner(int *x, int *y, int wide, int tall, int below, 
   else *y = IntMax(*y, land.y + tall - allowance);
 }
 
+// The pond's east and south paths both open, but the east path's southern
+// wall hides the castle beyond their shared corner. Start following that
+// wall as soon as the viewport reaches it, before Link enters the east path.
+static void KeepFromCastleCorner(int *x, int *y, int wide, int below, bool gliding) {
+  if (Fluid_AreaNow() != 0x12) return;
+  const FluidRect pond = Fluid_AreaRect(0x12);
+  const int east = pond.x + pond.w, south = pond.y + pond.h;
+  if (Fluid_BorderIsOpen(Fluid_AreaAt(east, south - 1), Fluid_AreaAt(east, south))) return;
+  const int max_x = east - kBaseWidth - wide, max_y = south - kBaseHeight - below;
+  const int across = *x - max_x, down = *y - max_y;
+  if (across <= 0 || down <= 0) return;
+  if (gliding && s_x <= max_x) { *x = max_x; return; }
+  if (gliding && s_y <= max_y) { *y = max_y; return; }
+  // Taper the movement on the free axis. By the time Link crosses into
+  // the east path, the camera already tracks X at his walking speed.
+  *x -= IntMin(across, IntMax(0, 2 * down - across));
+  *y -= IntMin(down, IntMax(0, 2 * across - down));
+}
+
 static void KeepInOpenLand(int *x, int *y, bool gliding) {
   FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
   int wide = g_zenv.ppu->extraLeftRight, tall = g_zenv.ppu->extraTopBottom;
@@ -104,6 +123,7 @@ static void KeepInOpenLand(int *x, int *y, bool gliding) {
   else if (north) *y = IntMax(*y, a.y + tall);
   else if (south) *y = IntMin(*y, a.y + a.h - kBaseHeight - below);
   KeepFromDesertCorner(x, y, wide, tall, below, gliding);
+  KeepFromCastleCorner(x, y, wide, below, gliding);
 }
 
 static int Follow(int at, int feet, int low, int high) {
