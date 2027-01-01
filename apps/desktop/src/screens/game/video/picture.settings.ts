@@ -49,6 +49,7 @@ const sections: SectionDef[] = [
     title: msg('settings-picture:section.performance.title'),
     items: [
       { key: 'displayPerfInTitle', label: msg('settings-picture:display-perf-in-title.label'), description: msg('settings-picture:display-perf-in-title.description'), keywords: 'fps performance frame rate counter refresh rate hz' },
+      { key: 'performanceLogging', label: msg('settings-picture:performance-log.label'), description: msg('settings-picture:performance-log.description'), keywords: 'fps performance frame drops stutter profile timing slow room coordinates log recording' },
       { key: 'vsync', label: msg('settings-picture:vsync.label'), description: msg('settings-picture:vsync.description'), hint: msg('settings-picture:vsync.hint'), keywords: 'vsync v-sync tearing judder stutter frame pacing refresh rate smooth scrolling 60hz' },
     ],
   },

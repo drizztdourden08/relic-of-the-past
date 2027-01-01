@@ -1,4 +1,8 @@
 {
+  "performance-log.label": "Journaliser les performances",
+  "performance-log.description": "Enregistre les temps de rendu, les ralentissements et la position de Link pendant le jeu. Les anciens journaux sont remplacés automatiquement.",
+  "performance-log.open": "Ouvrir les journaux de performances",
+  "performance-log.open-error": "Impossible d’ouvrir le dossier des journaux.",
   "option.offscreen-options.idle.label": "Inactifs",
   "option.offscreen-options.idle.hint": "Les ennemis dans la largeur supplémentaire marchent et s'animent normalement, mais ne vous poursuivent, ne tirent et ne vous blessent pas avant d'atteindre l'écran 4:3 d'origine. Vous pouvez quand même les frapper.",
   "option.offscreen-options.vanilla.label": "Comportement normal",

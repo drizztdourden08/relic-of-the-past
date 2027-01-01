@@ -1,4 +1,8 @@
 {
+  "performance-log.label": "Rejestruj wydajność",
+  "performance-log.description": "Zapisuje czasy klatek, spadki wydajności i pozycję Linka podczas gry. Starsze dzienniki są automatycznie zastępowane.",
+  "performance-log.open": "Otwórz dzienniki wydajności",
+  "performance-log.open-error": "Nie udało się otworzyć folderu dzienników.",
   "option.offscreen-options.idle.label": "Bezczynni",
   "option.offscreen-options.idle.hint": "Wrogowie w dodatkowej szerokości chodzą i animują się normalnie, ale nie gonią, nie strzelają ani nie ranią cię, dopóki nie dotrą do oryginalnego ekranu 4:3. Nadal możesz ich trafić.",
   "option.offscreen-options.vanilla.label": "Działają normalnie",

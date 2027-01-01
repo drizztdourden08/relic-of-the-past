@@ -111,6 +111,7 @@ const LIVE_SETTING_KEYS = [
   'ambientVolume',
   'ambientMuted',
   'displayPerfInTitle',
+  'performanceLogging',
   'enhancedSaveSlotShortcut',
   'saveHoldDuration',
   'functionMappings',

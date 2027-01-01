@@ -1,4 +1,8 @@
 {
+  "performance-log.label": "Log frame performance",
+  "performance-log.description": "Record frame times, slow frames and Link’s location during play. Older logs rotate automatically.",
+  "performance-log.open": "Open performance logs",
+  "performance-log.open-error": "Could not open the log folder.",
   "section.offscreen.title": "Beyond the original screen",
   "option.offscreen-options.idle.label": "Idle",
   "option.offscreen-options.idle.hint": "Enemies in the extra width walk and animate normally, but will not chase, shoot or hurt you until they reach the original 4:3 screen. You can still hit them.",

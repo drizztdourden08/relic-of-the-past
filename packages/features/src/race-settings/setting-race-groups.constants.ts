@@ -213,6 +213,7 @@ const SETTING_RACE_GROUPS = {
   autoSaveIntervalSeconds: 'own',
   autoSaveMaxEntries: 'own',
   displayPerfInTitle: 'own',
+  performanceLogging: 'own',
   vsync: 'own',
   turboSpeed: 'own',
   pauseWhenAway: 'own',

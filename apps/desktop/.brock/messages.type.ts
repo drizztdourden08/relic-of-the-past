@@ -13628,6 +13628,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-online:ap-notify-death-link.label': Record<never, never>;
     'settings-online:ap-notify-chat.label': Record<never, never>;
     'settings-online:screen.title': Record<never, never>;
+    'settings-picture:performance-log.label': Record<never, never>;
+    'settings-picture:performance-log.description': Record<never, never>;
+    'settings-picture:performance-log.open': Record<never, never>;
+    'settings-picture:performance-log.open-error': Record<never, never>;
     'settings-picture:section.offscreen.title': Record<never, never>;
     'settings-picture:option.offscreen-options.idle.label': Record<never, never>;
     'settings-picture:option.offscreen-options.idle.hint': Record<never, never>;

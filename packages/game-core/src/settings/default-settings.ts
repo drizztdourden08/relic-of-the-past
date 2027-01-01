@@ -17,6 +17,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   autoSaveMaxEntries: 5,
   saveOnQuit: true,
   displayPerfInTitle: false,
+  performanceLogging: false,
   vsync: false,
   turboEnabled: false,
   turboSpeed: DEFAULT_TURBO_SPEED,

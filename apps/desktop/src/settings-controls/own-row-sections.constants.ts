@@ -8,7 +8,7 @@ import { SWIPE_KEYS } from './original-picture/original-picture.constants';
 import { STARTUP_ROW_KEYS } from './startup/startup.constants';
 
 const OWN_ROW_KEYS: ReadonlySet<string> = new Set<string>([
-  'aspectRatio', 'vsync', 'linkSprite',
+  'aspectRatio', 'vsync', 'performanceLogging', 'linkSprite',
   'turboSpeed', 'walkSpeed', 'breakPotsWithSword', 'extraDungeon', 'flyingTilesMode', 'flyingTileDesign', 'flyingTileSet', 'dialogSpeed', 'dialogHoldToAccelerate', 'saveHoldDuration',
   'enableMSU', ...DEVICE_KEYS, ...Object.keys(VOLUME_ROWS),
   'hudStyle', 'hudLayout', 'hudStreamerMode', 'hudRatio', 'fileSelectLook', 'titleSword', 'dialogFontScale', 'dialogStrokeWidth', 'dialogTextureScale', ...COLOR_KEYS,

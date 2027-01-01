@@ -1,4 +1,8 @@
 {
+  "performance-log.label": "Registrar desempenho",
+  "performance-log.description": "Registra os tempos dos quadros, as quedas de desempenho e a posição de Link durante o jogo. Os registros mais antigos são substituídos automaticamente.",
+  "performance-log.open": "Abrir registros de desempenho",
+  "performance-log.open-error": "Não foi possível abrir a pasta de registros.",
   "option.offscreen-options.idle.label": "Parados",
   "option.offscreen-options.idle.hint": "Inimigos na largura extra andam e animam normalmente, mas não perseguem, atiram nem ferem você até chegarem à tela original 4:3. Você ainda pode atingi-los.",
   "option.offscreen-options.vanilla.label": "Agir normalmente",
