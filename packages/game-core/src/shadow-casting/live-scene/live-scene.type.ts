@@ -112,6 +112,7 @@ interface AskedLands {
 }
 
 interface KnownPlaces {
+  take: (place: LivePlace) => void;
   look: (project: ShadowCastingProject, core: CoreLightFrame, beside: readonly number[]) => void;
   get: (area: number) => LivePlace | undefined;
   keep: (wanted: readonly number[]) => void;
@@ -174,12 +175,11 @@ interface JoinedState {
   scene: LightScene | null;
   laid: readonly LivePlace[];
   area: number;
-  waitsFrom: number | null;
 }
 
 interface JoinedPlaces {
   isThere: () => boolean;
-  follow: (project: ShadowCastingProject, core: CoreLightFrame, view: LiveView, time: number) => void;
+  follow: (project: ShadowCastingProject, core: CoreLightFrame, view: LiveView, exit: LivePlace | null) => void;
   frame: (frame: LiveFrame) => LightFrame['places'];
   clear: () => void;
   drop: () => void;

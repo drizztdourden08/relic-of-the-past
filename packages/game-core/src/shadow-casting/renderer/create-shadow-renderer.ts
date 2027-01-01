@@ -55,6 +55,7 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
       if (land) setJoined(gl, renderer.joined, land);
       else renderer.joined.shownFrom = null;
     },
+    prepareOutdoor: (land) => setJoined(gl, renderer.joinedLand, land),
     prepareJoined: ({ window, isInside }) => prepareJoined(gl, isInside ? renderer.joinedRooms : renderer.joinedLand, window),
     prepareScene: (scene) => prepareScene(renderer, scene),
     changeScene: (before, now, part) => {

@@ -9,7 +9,7 @@ const createSlot = (gl: WebGL2RenderingContext): SceneSlot => ({
     tint: createTexture(gl), glass: createTexture(gl), added: createTexture(gl, gl.NEAREST), windows: createTexture(gl),
   },
   layers: { raw: null, light: null, seam: null, shape: null, flash: null, shade: null, tint: null, lamps: null, beams: null },
-  baked: { light: '', seam: '', flash: '', lamps: '', beams: '' }, shownFrom: null, goneFrom: null,
+  baked: { pending: null, light: '', seam: '', flash: '', lamps: '', beams: '' }, shownFrom: null, goneFrom: null,
 });
 
 export { createSlot };

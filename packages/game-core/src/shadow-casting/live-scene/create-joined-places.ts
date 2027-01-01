@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
 import { isPreparing, landsAround, layersReady } from '../../fluid/place-tiles';
-import { shownLands } from '../../fluid/shown-lands';
 import type { LandBuilder } from '../../land-builder';
 import { joinedScene, SEEN_BESIDE, windowInTime } from '../joined-land';
 import type { LandReach, Rect } from '../joined-land';
@@ -8,13 +7,14 @@ import type { ShadowRenderer } from '../renderer';
 import { areaHome } from './area-home';
 import { createKnownPlaces } from './create-known-places';
 import { joinedFrame } from './joined-frame';
-import { AHEAD_PX, LONGEST_WAIT_MS, NO_AREA } from './live-scene.constants';
+import { holdsGround } from './holds-ground';
+import { AHEAD_PX, NO_AREA } from './live-scene.constants';
 import type { JoinedPlaces, JoinedState, LivePlace, LiveView } from './live-scene.type';
 
 const seenRect = ({ left, top, width, height }: LiveView): Rect => ({ left, top, right: left + width, bottom: top + height });
 
 const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): JoinedPlaces => {
-  const now: JoinedState = { project: null, window: null, wished: null, scene: null, laid: [], area: NO_AREA, waitsFrom: null }, reach = (): LandReach => (renderer.quality() === 'low' ? 'near' : 'full');
+  const now: JoinedState = { project: null, window: null, wished: null, scene: null, laid: [], area: NO_AREA }, reach = (): LandReach => (renderer.quality() === 'low' ? 'near' : 'full');
   const known = createKnownPlaces(renderer, builder, (before, changed) => {
     now.laid = now.laid.map((one) => (one === before ? changed : one));
     now.scene = now.scene && { ...now.scene, pieces: now.scene.pieces?.map((piece) => (piece.scene === before.scene ? { ...piece, scene: changed.scene } : piece)) ?? [] };
@@ -31,29 +31,27 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
     renderer.setJoined({ window, scene: now.scene });
   };
 
-  const isComplete = (area: number, time: number): boolean => {
-    if (!known.get(area)) return false;
-    now.waitsFrom ??= time;
-    return now.scene !== null || time - now.waitsFrom > LONGEST_WAIT_MS || shownLands().every((land) => known.get(land));
-  };
-
   const clear = (): void => {
     layersReady.delete('light');
     if (now.scene) renderer.setJoined(null);
-    Object.assign(now, { window: null, wished: null, scene: null, laid: [], waitsFrom: null });
+    Object.assign(now, { window: null, wished: null, scene: null, laid: [] });
   };
 
   return {
     isThere: () => now.scene !== null && known.get(now.area) !== undefined,
-    follow: (project, core, view, time) => {
+    follow: (project, core, view, exit) => {
       if (now.project !== project) known.drop();
       Object.assign(now, { project, area: core.area });
       layersReady.set('light', (area) => !project.screens[area] || now.laid.some((place) => place.area === area));
       const beside = landsAround(SEEN_BESIDE[reach()] + AHEAD_PX).filter((area) => project.screens[area]);
+      if (exit && exit.area === core.area && exit.project === project && !known.get(core.area)) {
+        const tiles = core.tiles();
+        if (tiles && holdsGround(exit, tiles)) known.take(exit);
+      }
       known.look(project, core, beside);
       const wanted = [core.area, ...beside].sort((one, other) => one - other);
       known.keep(wanted);
-      if (!isPreparing() && isComplete(core.area, time)) lay(view, wanted);
+      if (!isPreparing() && known.get(core.area)) lay(view, wanted);
     },
     frame: (frame) => (now.window && now.scene ? [joinedFrame(frame, now.window, now.scene, now.laid)] : []),
     clear,

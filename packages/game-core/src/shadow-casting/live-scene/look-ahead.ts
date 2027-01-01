@@ -4,18 +4,22 @@ import { nextLands } from '../../next-land';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { CoreLightFrame } from '../core-frame';
 import type { ShadowRenderer } from '../renderer';
-import { LANDS_AHEAD, LOOK_AHEAD_FRAMES } from './live-scene.constants';
+import { LANDS_AHEAD, LOOK_AHEAD_FRAMES, NO_AREA } from './live-scene.constants';
 
 const createLookAhead = (renderer: ShadowRenderer, builder: LandBuilder): ((project: ShadowCastingProject, core: CoreLightFrame) => void) => {
-  const now = { sinceLook: 0 };
+  const now = { sinceLook: LOOK_AHEAD_FRAMES - 1, next: 0, first: NO_AREA };
   return (project, core) => {
     now.sinceLook = (now.sinceLook + 1) % LOOK_AHEAD_FRAMES;
     if (now.sinceLook !== 0) return;
-    for (const [at, { area, tiles: read }] of nextLands(core).slice(0, LANDS_AHEAD).entries()) {
-      const tiles = read(), built = tiles ? builder.of({ area, project, tiles, isAhead: true }) : null;
-      if (!built) return;
-      if (at === 0 && !core.room) renderer.prepareScene(built.scene);
-    }
+    const lands = nextLands(core).slice(0, LANDS_AHEAD);
+    const first = lands[0];
+    if (!first) return;
+    const index = first.area === now.first && lands[now.next] ? now.next : 0;
+    const land = lands[index] ?? first, tiles = land.tiles();
+    const built = tiles ? builder.of({ area: land.area, project, tiles, isAhead: true }) : null;
+    now.first = first.area;
+    now.next = built && index === 0 && lands.length > 1 ? 1 : 0;
+    if (built && index === 0 && !core.room) renderer.prepareScene(built.scene);
   };
 };
 

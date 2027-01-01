@@ -20,11 +20,10 @@ import { madePlace } from './made-place';
 import { standIn } from './stand-in';
 
 const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LivePlaces => {
-  const now: { fresh: FreshTiles | null; isAnew: boolean; isThere: boolean } = { fresh: null, isAnew: false, isThere: false };
+  const now = { isAnew: false, isThere: false };
   const crossing = createCrossing(), shelf = createPlaceShelf(renderer), lookAhead = createLookAhead(renderer, builder);
 
   const change = (fresh: FreshTiles): void => {
-    now.fresh = null;
     if (!shelf.shown().includes(fresh.place)) return;
     const changed = changePlace(renderer, fresh);
     if (changed) {
@@ -35,7 +34,7 @@ const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LiveP
 
   const touch = (place: LivePlace, tiles: AreaTiles): boolean => {
     const changed = now.isAnew || !samePictures(place.pictures, tiles) ? [] : changedCells(place.words, tiles);
-    if (changed.length > 0) now.fresh = { place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed };
+    if (changed.length > 0) change({ place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed });
     return changed.length > 0;
   };
 
@@ -68,13 +67,12 @@ const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LiveP
     isThere: () => now.isThere,
     lookAhead,
     follow: (project, core, time) => {
-      if (now.fresh) change(now.fresh);
-      else look(project, core);
+      look(project, core);
       settle(core, time);
       if (shelf.shown().length === 1) lookAhead(project, core);
     },
     clear: () => {
-      Object.assign(now, { fresh: null, isAnew: false, isThere: false });
+      Object.assign(now, { isAnew: false, isThere: false });
       if (shelf.shown().length > 0) shelf.show([]);
     },
   };

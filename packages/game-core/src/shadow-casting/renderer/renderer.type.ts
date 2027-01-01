@@ -84,6 +84,7 @@ type ShadowQuality = 'high' | 'low';
 interface ShadowRenderer {
   setScenes: (scenes: readonly LightScene[]) => void;
   setJoined: (land: JoinedLand | null) => void;
+  prepareOutdoor: (land: JoinedLand) => void;
   prepareJoined: (land: Pick<JoinedLand, 'window' | 'isInside'>) => boolean;
   quality: () => ShadowQuality;
   prepareScene: (scene: LightScene) => void;
@@ -140,7 +141,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { light: string; seam: string; flash: string; lamps: string; beams: string };
+  baked: { pending: { key: string; top: number } | null; light: string; seam: string; flash: string; lamps: string; beams: string };
   shownFrom: number | null;
   goneFrom: number | null;
 }
