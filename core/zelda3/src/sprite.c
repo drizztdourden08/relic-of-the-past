@@ -3283,12 +3283,11 @@ void Sprite_CorrectOamEntries(int k, int n, uint8 islarge) {  // 86febc
     }
     if (!Tall_Active()) {
       if ((uint16)(y + 0x10 - BG2VOFS_copy2) >= 0x100)
-        oam->y = 0xf0;
+        OamHide(oam);
     } else {
       // Same representable window OamSetY uses for a tall view, instead of hiding past the stock 256 rows.
       if (!OamTallYVisible((int16)(uint16)(y - BG2VOFS_copy2))) {
-        oam->y = 0xf0;
-        g_oam_y_high[oam - oam_buf] = kOamY_Stock;
+        OamHide(oam);
       }
     }
   } while (oam++, extp++, --n >= 0);

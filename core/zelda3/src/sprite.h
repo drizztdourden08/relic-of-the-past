@@ -72,6 +72,12 @@ static inline bool OamTallYVisible(int ys) {
   return ys >= -(2 * b + 64) && ys < 224 + 2 * b + 64;
 }
 
+// An explicit hide must discard any tall coordinate set earlier in the same draw.
+static inline void OamHide(OamEnt *oam) {
+  oam->y = 0xf0;
+  g_oam_y_high[oam - oam_buf] = kOamY_Stock;
+}
+
 static inline void OamSetY(OamEnt *oam, uint16 y) {
   if (g_oam_tall_budget) {
     int16 ys = (int16)y;
@@ -79,10 +85,7 @@ static inline void OamSetY(OamEnt *oam, uint16 y) {
       oam->y = (uint8)y;
       g_oam_y_high[oam - oam_buf] = (uint8)(kOamY_Base + (ys >> 8));
     } else {
-      oam->y = 0xf0;
-      // Clear it: the OAM region allocator recycles slots within a frame, so a marker left by an earlier
-      // sprite would make this hidden entry read as a tall coordinate (the Y-axis twin of W-14).
-      g_oam_y_high[oam - oam_buf] = kOamY_Stock;
+      OamHide(oam);
     }
   } else {
     oam->y = (uint16)(y + 0x10) < 0x100 ? (uint8)y : 0xf0;
